@@ -1,0 +1,75 @@
+id: geo.riemannian.cartan-hadamard.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The exponential map as a local isometry
+gist: Jacobi fields that start at zero never return to zero, so the metric can be pulled back to the tangent space.
+body: |-
+  *The idea*
+
+  If the curvature is not positive, the length of a Jacobi field is a convex function. So neighbouring geodesics from $p$ do not meet again, not even infinitesimally.
+
+  *The argument*
+
+  By [[geo.riemannian.hopf-rinow]] $\exp_p$ is defined on $T_pM$.
+
+  *Step 1.* The derivative of $\exp_p$ is invertible at each $v\in T_pM$. At $0$ it is the identity. Let $v\ne0$ and $c(t)=\exp_p(tv)$, and let $J$ be a Jacobi field along $c$ with $J(0)=0$ and $J'(0)\ne0$. For $\varphi=|J|^2$ we get $\varphi'=2\langle J,J'\rangle$ and
+  $$\varphi''=2|J'|^2+2\langle J'',J\rangle=2|J'|^2-2R(J,c',c',J)\ge0,$$
+  because $R(J,c',c',J)$ is a sectional curvature multiplied by a square, or $0$ if $J$ and $c'$ are linearly dependent. We have $\varphi(0)=0$, $\varphi'(0)=0$ and $\varphi''(0)=2|J'(0)|^2>0$. So $\varphi>0$ for small $t>0$, and as $\varphi'\ge0$ for $t\ge0$, $\varphi$ does not decrease. So $J(1)\ne0$. By (c) of [[geo.riemannian.jacobi]] the derivative of $\exp_p$ at $v$ is invertible.
+
+  *Step 2.* There is a Riemannian metric on the manifold $T_pM$ for which it is complete and $\exp_p$ is a local isometry. By the first step the inner products of $M$ can be carried to $T_pM$ with the derivative of $\exp_p$. The curves $t\mapsto tv$ are sent to geodesics of $M$, so they are geodesics of $T_pM$. They begin at $0$ with the velocity $v$ and exist for all times. So condition (c) of [[geo.riemannian.hopf-rinow]] holds at the point $0$, and $T_pM$ is complete.
+
+  *Step 3.* The theorem holds. By [[geo.riemannian.local-isometry]] $\exp_p$ is a covering, and $T_pM$ is simply connected. Let $M$ be simply connected. By [[top.coverings.criterion]] there is a continuous $h:M\to T_pM$ with $\exp_p\circ h=\mathrm{id}$ and $h(p)=0$. The maps $h\circ\exp_p$ and $\mathrm{id}$ of $T_pM$ are both lifts of $\exp_p$ and agree at $0$. By [[top.coverings.unique-lift]] they are equal. So $\exp_p$ is bijective, and by the first step its inverse is smooth. For any $M$ the simply connected covering space $T_pM$ is the universal covering space, and it is diffeomorphic to $\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.cartan-hadamard
+requires:
+- atom: geo.riemannian.cartan-hadamard
+  capability: read
+  reason: Know the assumption on the curvature.
+- atom: geo.riemannian.jacobi
+  capability: apply
+  reason: Describe the derivative of the exponential map by Jacobi fields.
+- atom: geo.riemannian.hopf-rinow
+  capability: apply
+  reason: Show that the tangent space is complete with the new metric.
+- atom: geo.riemannian.local-isometry
+  capability: apply
+  reason: Conclude that the exponential map is a covering.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Lift the identity of a simply connected manifold.
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Show that the lifted map is the inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The derivative of $\exp_p$ is invertible at each $v\in T_pM$.
+  title: Jacobi fields do not return
+- id: s2
+  output: There is a Riemannian metric on the manifold $T_pM$ for which it is complete and $\exp_p$ is a local isometry.
+  title: A complete metric on the tangent space
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: All sectional curvatures are at most zero.
+  used_in:
+  - s1
+- hypothesis: $M$ is complete.
+  used_in:
+  - s2
+- hypothesis: $M$ is simply connected.
+  used_in:
+  - s3

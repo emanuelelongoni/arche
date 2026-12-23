@@ -1,0 +1,82 @@
+id: geo.riemannian.geodesics.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The distance from the centre grows at most with speed one
+gist: Radial lines meet the spheres around the centre at right angles, so moving sideways only makes a curve longer.
+body: |-
+  *The idea*
+
+  In the ball let $r$ be the length of the vector $\exp_p^{-1}(q)$. Along a curve $r$ grows at most as fast as the length. This is so because the direction of a radial line is perpendicular to the sets on which $r$ is constant.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f(s,t)=\exp_p(t(v+sw))$ for $0\le t\le1$ and small $|s|$, and let $S=\partial_sf$, $T=\partial_tf$. The curves $t\mapsto f(s,t)$ are geodesics with the speed $|v+sw|$. So $D_tT=0$, and by the rule for mixed derivatives
+  $$\partial_t\langle S,T\rangle=\langle D_tS,T\rangle=\langle D_sT,T\rangle=\tfrac12\partial_s|T|^2=\tfrac12\partial_s|v+sw|^2 .$$
+  For $s=0$ this is $\langle v,w\rangle$. As $f(s,0)=p$, $S=0$ for $t=0$. So $\langle S,T\rangle=\langle v,w\rangle$ for $s=0$, $t=1$. There $S=d(\exp_p)_v(w)$ and $T=d(\exp_p)_v(v)$.
+
+  *Step 2.* Let $r(q)=|\exp_p^{-1}(q)|$ on $U$, and for $q=\exp_p(v)\ne p$ let $N(q)=d(\exp_p)_v\bigl(\frac v{|v|}\bigr)$; then $|N|=1$ and $dr(u)=\langle u,N(q)\rangle$ for all $u\in T_qM$. By the first step with $w=v$ we get $|N|=1$. Write $u=d(\exp_p)_v(w)$. The derivative of $|v|$ in the direction $w$ is $\frac{\langle v,w\rangle}{|v|}$, and by the first step this is $\langle N(q),u\rangle$. So $dr(u)\le|u|$, with equality only if $u$ is a multiple $\ge0$ of $N(q)$.
+
+  *Step 3.* Part (b) holds, and a curve that begins at $p$ and does not stay in $U$ has a length of at least $\varepsilon$. Let $c:[a,b]\to M$ begin at $p$. Suppose first that $c$ stays in $U$ and ends at $q=\exp_p(v)\ne p$. Let $a_0$ be the last time with $c(a_0)=p$. By the second step
+  $$L(c)\ge\int_{a_0}^b|c'|\,dt\ge\int_{a_0}^b(r\circ c)'\,dt=r(q)=|v| .$$
+  If $c$ does not stay in $U$, let $0<\varrho<\varepsilon$. The set of all $\exp_p(w)$ with $|w|\le\varrho$ is compact, hence closed, and lies in the open set $U$. So there is a first time at which $r(c(t))=\varrho$, and up to this time $c$ lies in $U$ and has a length of at least $\varrho$. As $\varrho<\varepsilon$ was arbitrary, $L(c)\ge\varepsilon>|v|$. Now let $L(c)=|v|$. Then $c$ stays in $U$, $c$ is constant on $[a,a_0]$, and for $t>a_0$ we have $c'=\alpha N(c)$ with $\alpha=(r\circ c)'\ge0$, except at corners. For $w(t)=\exp_p^{-1}(c(t))$ this says $w'=\alpha\frac w{|w|}$ with $\alpha=|w|'$. So $\bigl(\frac w{|w|}\bigr)'=\frac{w'}{|w|}-\frac{|w|'w}{|w|^2}=0$. The direction of $w$ is constant, so it is that of $v$, and $w(t)=\frac{r(c(t))}{|v|}v$ with a function $r\circ c$ that does not decrease. For $q=p$ the claim says only that a curve of the length $0$ is constant.
+
+  *Step 4.* Part (c) holds. The geodesic $t\mapsto\exp_p(tv)$, $0\le t\le1$, has the length $|v|$. With the third step $d(p,\exp_p(v))=|v|<\varepsilon$ for $|v|<\varepsilon$. A point outside $U$ has a distance of at least $\varepsilon$ from $p$ by the third step.
+
+  *Step 5.* Part (d) holds. Let $c:[a,b]\to M$ be minimal with the constant speed $\sigma>0$. Each part of $c$ is minimal too, since otherwise $c$ could be shortened. Let $t_0\in[a,b]$, and let $W$ and $\delta$ be a neighbourhood of $c(t_0)$ and a number as in (c) of [[geo.riemannian.exponential]]. There is an interval $[t_1,t_2]\subseteq[a,b]$ that is a neighbourhood of $t_0$ in $[a,b]$, with $c([t_1,t_2])\subseteq W$. Then $c(t_2)=\exp_{c(t_1)}(v)$ with $|v|<\delta$, and the length of $c$ from $t_1$ to $t_2$ is $d(c(t_1),c(t_2))=|v|$ by the fourth step. By the third step, applied to the point $c(t_1)$, $c(t)=\exp_{c(t_1)}(\varrho(t)v)$ on $[t_1,t_2]$. As the speed is constant, $\varrho(t)=\frac{t-t_1}{t_2-t_1}$. So $c$ is a geodesic near $t_0$. If the speed is $0$, $c$ is constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.geodesics
+requires:
+- atom: geo.riemannian.geodesics
+  capability: read
+  reason: Know the ball around $p$ and the four claims.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Use the derivative at zero and the uniform neighbourhoods.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Exchange the two derivatives of a surface of geodesics.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The lemma of Gauss
+- id: s2
+  output: Let $r(q)=|\exp_p^{-1}(q)|$ on $U$, and for $q=\exp_p(v)\ne p$ let $N(q)=d(\exp_p)_v\bigl(\frac v{|v|}\bigr)$;
+    then $|N|=1$ and $dr(u)=\langle u,N(q)\rangle$ for all $u\in T_qM$.
+  title: The radial function
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds, and a curve that begins at $p$ and does not stay in $U$ has a length of at least $\varepsilon$.
+  title: Curves from the centre
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The ball
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Minimal curves
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\exp_p$ is a diffeomorphism on the ball of the radius $\varepsilon$.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $M$ is connected, so that distances are finite.
+  used_in:
+  - s4
+  - s5

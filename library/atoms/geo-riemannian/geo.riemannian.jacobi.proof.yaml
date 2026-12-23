@@ -1,0 +1,62 @@
+id: geo.riemannian.jacobi.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Differentiate the equation of a geodesic
+gist: Differentiating a family of geodesics by the parameter of the family turns the exchange of derivatives into
+  curvature.
+body: |-
+  *The idea*
+
+  A family of geodesics satisfies $D_t\partial_tf=0$ for all values of the parameter $s$. Differentiate this equation by $s$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $E_1,\ldots,E_n$ be parallel fields along $c$ that are an orthonormal basis at $0$, and so at each $t$. For $J=\sum J_iE_i$ we have $J''=\sum J_i''E_i$. So the equation is the linear system
+  $$J_i''+\sum_jR(E_j,c',c',E_i)\,J_j=0 .$$
+  It has exactly one solution on $I$ for given $J_i(0)$ and $J_i'(0)$, as a linear system of first order for the $2n$ functions $J_i,J_i'$. Moreover $\langle J,c'\rangle''=\langle J'',c'\rangle=-R(J,c',c',c')=0$. So $\langle J,c'\rangle$ is a linear function of $t$, and it is $0$ if its value and its derivative are $0$ at $t=0$.
+
+  *Step 2.* Part (b) holds. Let $S=\partial_sf$ and $T=\partial_tf$. Then $D_tS=D_sT$ and $D_tT=0$. So
+  $$D_tD_tS=D_tD_sT=D_sD_tT+R(T,S)T=R(T,S)T=-R(S,T)T .$$
+  For $s=0$ this is the equation for $J=S$.
+
+  *Step 3.* Part (c) holds. Let $t_1\in I$. For small $|s|$ the geodesics $f(s,t)=\exp_p(t(v+sw))$ are defined for all $t$ between $0$ and $t_1$, because the domain of $\exp$ is open and the interval is compact. By the second step $J(t)=\partial_sf(0,t)=d(\exp_p)_{tv}(tw)$ is a Jacobi field. We have $J(0)=0$, since $f(s,0)=p$. As $\partial_tf(s,0)=v+sw$ lies in the fixed space $T_pM$, $J'(0)=D_s\partial_tf(0,0)=w$. By the first step it is the Jacobi field with these initial values. So $d(\exp_p)_{tv}(w)=\frac1tJ(t)$ for $t\ne0$, and $J\ne0$ exactly if $w\ne0$. The derivative is not invertible if and only if it sends some $w\ne0$ to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.jacobi
+requires:
+- atom: geo.riemannian.jacobi
+  capability: read
+  reason: Know the equation and the three claims.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Choose a parallel orthonormal basis and exchange mixed derivatives.
+- atom: geo.riemannian.curvature
+  capability: apply
+  reason: Exchange two derivatives of a field along a surface.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The linear system
+- id: s2
+  output: Part (b) holds.
+  title: Families of geodesics
+- id: s3
+  output: Part (c) holds.
+  title: The exponential map
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $c$ is a geodesic.
+  used_in:
+  - s1
+  - s2
+  - s3

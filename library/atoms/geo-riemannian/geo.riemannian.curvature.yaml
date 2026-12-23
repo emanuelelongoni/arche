@@ -1,0 +1,36 @@
+id: geo.riemannian.curvature
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The curvature tensor
+gist: The failure of two derivatives of a vector field to commute depends only on vectors at one point.
+body: |-
+  Let $M$ be a Riemannian manifold with the Levi-Civita connection $\nabla$. For smooth vector fields let
+  $$R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z .$$
+
+  (a) The vector $(R(X,Y)Z)(p)$ depends only on $X(p)$, $Y(p)$ and $Z(p)$, and it is linear in each of them.
+
+  (b) For $x,y,z,w\in T_pM$ let $R(x,y,z,w)=\langle R(x,y)z,w\rangle$. Then
+  $$R(x,y,z,w)=-R(y,x,z,w)=-R(x,y,w,z),\qquad R(x,y)z+R(y,z)x+R(z,x)y=0 .$$
+
+  (c) Let $f$ be a smooth map from an open subset of the $(s,t)$-plane to $M$, and $V$ a smooth field of vectors $V(s,t)\in T_{f(s,t)}M$. Then $D_sD_tV-D_tD_sV=R(\partial_sf,\partial_tf)V$.
+
+  *Derived quantities*
+
+  If $x,y\in T_pM$ are linearly independent, the *sectional curvature* of the plane that they span is
+  $$\sec(x,y)=\frac{R(x,y,y,x)}{|x|^2|y|^2-\langle x,y\rangle^2}.$$
+  By (b) it depends only on the plane. The *Ricci curvature* of $v\in T_pM$ is $\operatorname{Ric}(v)=\sum_{i=1}^nR(e_i,v,v,e_i)$ for an orthonormal basis $e_1,\ldots,e_n$ of $T_pM$. It is the trace of the linear map $x\mapsto R(x,v)v$, so it does not depend on the basis.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.connection
+  capability: read
+  reason: Know the derivative of vector fields.
+- atom: geo.riemannian.parallel
+  capability: read
+  reason: Know the derivatives of a field along a surface.
+parts:
+- id: derived-quantities
+  title: Derived quantities

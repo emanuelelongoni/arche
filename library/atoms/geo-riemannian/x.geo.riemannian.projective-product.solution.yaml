@@ -1,0 +1,55 @@
+id: x.geo.riemannian.projective-product.solution
+kind: solution
+cluster: geo-riemannian
+status: draft
+title: An orientable covering in between
+gist: The product has a covering with two sheets that is orientable but still has a loop that cannot be contracted.
+body: |-
+  *The answer*
+
+  There is no such metric. If there were one, it would give a metric of positive curvature on a compact orientable manifold of dimension $4$ with a fundamental group of two elements, and Synge's theorem forbids this.
+
+  *The argument*
+
+  Let $S$ be the unit sphere in $\mathbb R^3$ and $\alpha(x)=-x$, so that $P=S/\{\mathrm{id},\alpha\}$. The group $G=\{\mathrm{id},\alpha\}\times\{\mathrm{id},\alpha\}$ acts on $S\times S$ without fixed points except for the identity, and $P\times P=(S\times S)/G$.
+
+  *Step 1.* Let $\beta(x,y)=(-x,-y)$; then $N=(S\times S)/\{\mathrm{id},\beta\}$ is a compact connected orientable manifold of dimension $4$ with a fundamental group of two elements, and the natural map $N\to P\times P$ is a covering. By [[top.coverings.free-quotient]] the quotient maps are coverings, since a finite group acts freely. The space $S\times S$ is simply connected, so by (b) of the same statement the fundamental group of $N$ is isomorphic to the group $\{\mathrm{id},\beta\}$. The map $\alpha$ reverses the orientation of $S$, because $-1$ has the determinant $-1$ on $\mathbb R^3$ and sends the outer normal of $S$ to the outer normal. So $\beta$, which reverses the orientation in both factors, preserves the orientation of $S\times S$, and $N$ inherits an orientation.
+
+  *Step 2.* $P\times P$ has no metric with positive sectional curvatures. Such a metric could be carried to $N$ by the covering $N\to P\times P$, which would become a local isometry. So all sectional curvatures of $N$ would be positive. As $N$ is compact, connected and orientable and has the even dimension $4$, it would be simply connected by [[geo.riemannian.synge]]. But its fundamental group has two elements. $\blacksquare$
+
+  *Remarks*
+
+  Whether $S\times S$ itself has a metric with positive sectional curvatures is a question of Heinz Hopf. Synge's theorem does not answer it, as $S\times S$ is simply connected.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.geo.riemannian.projective-product
+requires:
+- atom: x.geo.riemannian.projective-product
+  capability: read
+  reason: Know the manifold in question.
+- atom: geo.riemannian.synge
+  capability: apply
+  reason: Exclude positive curvature on the orientable covering.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Recognise the quotient maps as coverings and find the fundamental group of the quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\beta(x,y)=(-x,-y)$; then $N=(S\times S)/\{\mathrm{id},\beta\}$ is a compact connected orientable
+    manifold of dimension $4$ with a fundamental group of two elements, and the natural map $N\to P\times P$ is
+    a covering.
+  title: The manifold in between
+- id: s2
+  output: $P\times P$ has no metric with positive sectional curvatures.
+  title: No positive curvature
+  after:
+  - s1

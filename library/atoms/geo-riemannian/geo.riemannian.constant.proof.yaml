@@ -1,0 +1,78 @@
+id: geo.riemannian.constant.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The metric in polar coordinates
+gist: With constant curvature the Jacobi equation can be solved, and the solutions show all inner products in the
+  chart.
+body: |-
+  *The idea*
+
+  The inner products in the chart $\exp_p$ are given by Jacobi fields. If the curvature is constant, these are the same functions for both manifolds.
+
+  *The argument*
+
+  Let $s_\kappa$ be the solution of $s''+\kappa s=0$ with $s(0)=0$, $s'(0)=1$. So $s_\kappa(t)$ is $\frac{\sin(\sqrt\kappa\,t)}{\sqrt\kappa}$, $t$ or $\frac{\sinh(\sqrt{-\kappa}\,t)}{\sqrt{-\kappa}}$ for $\kappa>0$, $\kappa=0$ or $\kappa<0$.
+
+  *Step 1.* Let $u\in T_pM$ with $|u|=1$, $c(t)=\exp_p(tu)$, and $w\perp u$; then the Jacobi field with $J(0)=0$ and $J'(0)=w$ is $J(t)=s_\kappa(t)E(t)$, where $E$ is the parallel field along $c$ with $E(0)=w$. The field $E$ is perpendicular to the parallel field $c'$. By (c) of [[geo.riemannian.sectional]]
+  $$R(E,c')c'=\kappa\bigl(\langle c',c'\rangle E-\langle E,c'\rangle c'\bigr)=\kappa E .$$
+  So $(s_\kappa E)''+R(s_\kappa E,c')c'=(s_\kappa''+\kappa s_\kappa)E=0$, and the initial values are correct.
+
+  *Step 2.* Let $0<t<\varepsilon$, $|u|=1$, and let $a=\alpha u+w$ and $b=\beta u+z$ with $w,z\perp u$; then
+  $$\bigl\langle d(\exp_p)_{tu}(a),d(\exp_p)_{tu}(b)\bigr\rangle=\alpha\beta+\frac{s_\kappa(t)^2}{t^2}\langle w,z\rangle .$$
+  By (a) of [[geo.riemannian.geodesics]] with $v=tu$ the vector $d(\exp_p)_{tu}(u)$ has the length $1$ and is perpendicular to $d(\exp_p)_{tu}(w)$ and $d(\exp_p)_{tu}(z)$. By (c) of [[geo.riemannian.jacobi]] and the first step $d(\exp_p)_{tu}(w)=\frac{s_\kappa(t)}tE(t)$, and the same holds for $z$. Parallel transport preserves inner products.
+
+  *Step 3.* $F$ is an isometry with $F(p)=p'$ and $dF_p=A$. It is a diffeomorphism from $U$ onto $U'$, because $A$ maps one ball onto the other. The second step holds for $M'$ with the same function $s_\kappa$. As $A$ preserves inner products, it maps $u$, $w$, $z$ to vectors with the same lengths and angles. So the inner products of the images of $a$ and $b$ under $d(\exp_p)_{tu}$ and of the images of $Aa$ and $Ab$ under $d(\exp_{p'})_{tAu}$ are equal. This says that $dF$ preserves inner products at $\exp_p(tu)$. At $p$ we have $dF_p=A$, since the exponential maps have the derivative $\mathrm{id}$ at $0$. The last claim is the case $M'=\mathbb R^n$ with $\kappa=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.constant
+requires:
+- atom: geo.riemannian.constant
+  capability: read
+  reason: Know the map that has to preserve inner products.
+- atom: geo.riemannian.jacobi
+  capability: apply
+  reason: Express the derivative of the exponential map by Jacobi fields.
+- atom: geo.riemannian.sectional
+  capability: apply
+  reason: Know the whole curvature tensor.
+- atom: geo.riemannian.geodesics
+  capability: apply
+  reason: Use the lemma of Gauss for the radial direction.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Carry a vector along the radius without changing its length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u\in T_pM$ with $|u|=1$, $c(t)=\exp_p(tu)$, and $w\perp u$; then the Jacobi field with $J(0)=0$ and
+    $J'(0)=w$ is $J(t)=s_\kappa(t)E(t)$, where $E$ is the parallel field along $c$ with $E(0)=w$.
+  title: The Jacobi fields
+- id: s2
+  output: Let $0<t<\varepsilon$, $|u|=1$, and let $a=\alpha u+w$ and $b=\beta u+z$ with $w,z\perp u$; then $\bigl\langle
+    d(\exp_p)_{tu}(a),d(\exp_p)_{tu}(b)\bigr\rangle=\alpha\beta+\frac{s_\kappa(t)^2}{t^2}\langle w,z\rangle $.
+  title: The metric in the chart
+  after:
+  - s1
+- id: s3
+  output: $F$ is an isometry with $F(p)=p'$ and $dF_p=A$.
+  title: The isometry
+  after:
+  - s2
+hypotheses:
+- hypothesis: Both manifolds have the constant sectional curvature $\kappa$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Both manifolds have the same dimension.
+  used_in:
+  - s3
+- hypothesis: $\exp_p$ and $\exp_{p'}$ are diffeomorphisms on the balls.
+  used_in:
+  - s3

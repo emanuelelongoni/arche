@@ -1,0 +1,78 @@
+id: geo.riemannian.curvature.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The derivatives of the factors cancel
+gist: Insert a function as a factor and watch the terms with its derivatives disappear.
+body: |-
+  *The idea*
+
+  A derivative of a vector field at $p$ depends on the field near $p$. In the combination $R(X,Y)Z$ this dependence cancels.
+
+  *The argument*
+
+  *Step 1.* For a smooth function $f$ we have $R(fX,Y)Z=R(X,fY)Z=R(X,Y)(fZ)=f\,R(X,Y)Z$. We have $[fX,Y]=f[X,Y]-(Yf)X$, so
+  $$R(fX,Y)Z=f\nabla_X\nabla_YZ-(Yf)\nabla_XZ-f\nabla_Y\nabla_XZ-f\nabla_{[X,Y]}Z+(Yf)\nabla_XZ=f\,R(X,Y)Z .$$
+  The second factor is reduced to the first one by $R(X,Y)=-R(Y,X)$. For the third one
+  $$\nabla_X\nabla_Y(fZ)=(XYf)Z+(Yf)\nabla_XZ+(Xf)\nabla_YZ+f\nabla_X\nabla_YZ .$$
+  If we subtract the same with $X$ and $Y$ exchanged, the two middle terms cancel and $([X,Y]f)Z$ remains. It cancels with the same term in $\nabla_{[X,Y]}(fZ)$.
+
+  *Step 2.* Part (a) holds. All terms depend only on the fields near $p$, so we may work in a chart. There $X=X^i\partial_i$, $Y=Y^j\partial_j$, $Z=Z^k\partial_k$, and by the first step
+  $$(R(X,Y)Z)(p)=X^i(p)\,Y^j(p)\,Z^k(p)\,(R(\partial_i,\partial_j)\partial_k)(p) .$$
+
+  *Step 3.* Part (b) holds. By the second step we may choose the fields that extend the given vectors, and we choose fields with constant components in a chart. Their brackets are $0$, so $\nabla_XY=\nabla_YX$. The first equation is clear. The second one says $R(x,y,z,z)=0$ for all $z$. By the product rule
+  $$\tfrac12XY|Z|^2=X\langle\nabla_YZ,Z\rangle=\langle\nabla_X\nabla_YZ,Z\rangle+\langle\nabla_YZ,\nabla_XZ\rangle .$$
+  As $[X,Y]=0$, the left side does not change if $X$ and $Y$ are exchanged. So $\langle R(X,Y)Z,Z\rangle=0$. The last equation is
+  $$\nabla_X(\nabla_YZ-\nabla_ZY)+\nabla_Y(\nabla_ZX-\nabla_XZ)+\nabla_Z(\nabla_XY-\nabla_YX)=0,$$
+  with the terms ordered in a new way.
+
+  *Step 4.* Part (c) holds. Let $\Delta V=D_sD_tV-D_tD_sV$. As in the first step $\Delta(\varphi V)=\varphi\,\Delta V$ for smooth functions $\varphi(s,t)$, since $\partial_s\partial_t\varphi=\partial_t\partial_s\varphi$. So it is enough to take for $V$ the field $\partial_k$ at the points $f(s,t)$ of a chart. Then $D_tV=\partial_tf^j\,\nabla_{\partial_j}\partial_k$ and
+  $$D_sD_tV=\partial_s\partial_tf^j\,\nabla_{\partial_j}\partial_k+\partial_sf^i\,\partial_tf^j\,\nabla_{\partial_i}\nabla_{\partial_j}\partial_k .$$
+  Subtract the same with $s$ and $t$ exchanged. What remains is $\partial_sf^i\,\partial_tf^j\,R(\partial_i,\partial_j)\partial_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.curvature
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the definition of the tensor and the claims.
+- atom: geo.riemannian.connection
+  capability: apply
+  reason: Use the rules for products and the missing torsion.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Write derivatives along a surface with the coordinate fields.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a smooth function $f$ we have $R(fX,Y)Z=R(X,fY)Z=R(X,Y)(fZ)=f\,R(X,Y)Z$.
+  title: Functions can be taken out
+- id: s2
+  output: Part (a) holds.
+  title: A tensor
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The symmetries
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Derivatives along a surface
+  after:
+  - s2
+hypotheses:
+- hypothesis: The connection has no torsion.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The connection satisfies the product rule for the metric.
+  used_in:
+  - s3

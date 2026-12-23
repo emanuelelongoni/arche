@@ -1,0 +1,72 @@
+id: geo.riemannian.connection.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Three equations for one unknown
+gist: Write the product rule for the three cyclic orders of the fields and combine the equations.
+body: |-
+  *The idea*
+
+  The product rule (b) for $X$, $Y$, $Z$ contains two unknown derivatives. Written in the three cyclic orders it gives three equations, and the rule (a) allows us to exchange the two fields in a derivative. This is enough to solve for one of them.
+
+  *The argument*
+
+  *Step 1.* A connection with (a) and (b) satisfies
+  $$2\langle\nabla_XY,Z\rangle=X\langle Y,Z\rangle+Y\langle X,Z\rangle-Z\langle X,Y\rangle+\langle[X,Y],Z\rangle-\langle[X,Z],Y\rangle-\langle[Y,Z],X\rangle .$$
+  By (b) the first three terms on the right side are
+  $$\langle\nabla_XY,Z\rangle+\langle Y,\nabla_XZ\rangle+\langle\nabla_YX,Z\rangle+\langle X,\nabla_YZ\rangle-\langle\nabla_ZX,Y\rangle-\langle X,\nabla_ZY\rangle .$$
+  By (a) this is $\langle\nabla_XY+\nabla_YX,Z\rangle+\langle Y,[X,Z]\rangle+\langle X,[Y,Z]\rangle$, and $\nabla_YX=\nabla_XY-[X,Y]$. Insert this. The right side of the formula does not contain $\nabla$, and a vector is determined by its inner products with all vectors. So there is at most one such connection, on $M$ and on every open subset of $M$.
+
+  *Step 2.* For a connection $\nabla$ the vector $(\nabla_XY)(p)$ depends only on $X(p)$ and on the values of $Y$ in a neighbourhood of $p$. Let $\varphi$ be a smooth function that is $1$ near $p$ and $0$ outside a small neighbourhood $W$ of $p$. Then $\nabla_X(\varphi Y)=(X\varphi)Y+\varphi\nabla_XY$ has the value $(\nabla_XY)(p)$ at $p$, and $\varphi Y$ depends only on $Y$ in $W$. In the same way $(\nabla_{\varphi X}Y)(p)=(\nabla_XY)(p)$. If $W$ lies in a chart, then $\varphi^2X=\sum_i(\varphi X^i)(\varphi\partial_i)$ is a sum of products of functions and fields that are defined on all of $M$, and so $(\nabla_XY)(p)=\sum_iX^i(p)(\nabla_{\varphi\partial_i}Y)(p)$. In particular a connection on $M$ gives one on every open subset.
+
+  *Step 3.* On the domain of a chart the rule
+  $$\nabla_XY=\bigl(X^i\partial_iY^k+\Gamma_{ij}^kX^iY^j\bigr)\partial_k$$
+  defines a connection with (a) and (b). The rules for a connection can be read off. The functions $\Gamma_{ij}^k$ are smooth, because the entries of an inverse matrix are. As $\Gamma_{ij}^k=\Gamma_{ji}^k$, $\nabla_XY-\nabla_YX$ has the components $X^i\partial_iY^k-Y^i\partial_iX^k$, and this is (a). For (b) note that $\Gamma_{ki}^lg_{lj}=\frac12(\partial_kg_{ij}+\partial_ig_{kj}-\partial_jg_{ki})$. Add the same expression with $i$ and $j$ exchanged. The result is
+  $$\Gamma_{ki}^lg_{lj}+\Gamma_{kj}^lg_{li}=\partial_kg_{ij}.$$
+  Multiply by $X^kY^iZ^j$ and add the terms $X^k(\partial_kY^i)Z^jg_{ij}$ and $X^kY^i(\partial_kZ^j)g_{ij}$ on both sides. This is (b).
+
+  *Step 4.* There is exactly one connection with (a) and (b) on $M$, and in charts it has the given form. Where two charts overlap, the connections of the third step agree by the uniqueness in the first step. So they define $\nabla_XY$ on all of $M$, and the rules hold because they hold near each point. The uniqueness on $M$ was shown in the first step, and by the second step the restriction of the connection to a chart is the connection found there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.connection
+requires:
+- atom: geo.riemannian.connection
+  capability: read
+  reason: Know the two conditions that have to determine the connection.
+- atom: geo.riemannian.metric
+  capability: apply
+  reason: Compute with the functions $g_{ij}$ and brackets in a chart.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A connection with (a) and (b) satisfies $2\langle\nabla_XY,Z\rangle=X\langle Y,Z\rangle+Y\langle X,Z\rangle-Z\langle
+    X,Y\rangle+\langle[X,Y],Z\rangle-\langle[X,Z],Y\rangle-\langle[Y,Z],X\rangle $.
+  title: The formula of Koszul
+- id: s2
+  output: For a connection $\nabla$ the vector $(\nabla_XY)(p)$ depends only on $X(p)$ and on the values of $Y$
+    in a neighbourhood of $p$.
+  title: Connections are local
+- id: s3
+  output: On the domain of a chart the rule $\nabla_XY=\bigl(X^i\partial_iY^k+\Gamma_{ij}^kX^iY^j\bigr)\partial_k$.
+  title: The connection in a chart
+- id: s4
+  output: There is exactly one connection with (a) and (b) on $M$, and in charts it has the given form.
+  title: Put the charts together
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The inner products are nondegenerate.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The functions $g_{ij}$ are smooth.
+  used_in:
+  - s3

@@ -1,0 +1,74 @@
+id: geo.riemannian.hopf-rinow.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Walk towards the goal
+gist: Start in the direction in which a small sphere is nearest to the goal, and show that the geodesic arrives.
+body: |-
+  *The idea*
+
+  Let $\exp_p$ be defined everywhere, and let $q$ be the goal. On a small sphere around $p$ choose the point nearest to $q$ and take the geodesic from $p$ through it. We show that this geodesic loses no way: after the time $t$ exactly $d(p,q)-t$ remains.
+
+  *The argument*
+
+  *Step 1.* If $\exp_p$ is defined on $T_pM$, then every $q\in M$ is joined to $p$ by a geodesic of the length $d(p,q)$. Let $\ell=d(p,q)>0$. Choose $\delta$ with $0<\delta<\ell$ such that $\exp_p$ is a diffeomorphism on a ball with a radius larger than $\delta$. The sphere $\Sigma=\{\exp_p(v):|v|=\delta\}$ is compact and consists of the points with the distance $\delta$ from $p$. Let $m=\exp_p(\delta u)$ with $|u|=1$ be a point of $\Sigma$ with the least distance from $q$. Every curve from $p$ to $q$ meets $\Sigma$, because the distance from $p$ is continuous along it. Up to this point it has a length of at least $\delta$, and after it one of at least $d(m,q)$. So $\ell\ge\delta+d(m,q)$, and by the triangle inequality $d(m,q)=\ell-\delta$.
+
+  Let $c(t)=\exp_p(tu)$ and let $A$ be the set of all $t\in[\delta,\ell]$ with $d(c(t),q)=\ell-t$. It is closed and contains $\delta$. Let $\tau$ be its largest element and suppose $\tau<\ell$. By the same argument for the point $c(\tau)$, whose distance from $q$ is $\ell-\tau$, there is a small $\delta'>0$ with $\delta'<\ell-\tau$ and a point $m'$ with $d(c(\tau),m')=\delta'$ and $d(m',q)=\ell-\tau-\delta'$. This argument uses only small spheres around $c(\tau)$, so it needs no assumption on $\exp_{c(\tau)}$. We have $d(p,m')\ge\ell-d(m',q)=\tau+\delta'$. The curve that follows $c$ up to the time $\tau$ and then a geodesic of the length $\delta'$ to $m'$ has the length $\tau+\delta'$. So it is minimal. With constant speed it is a geodesic by (d) of [[geo.riemannian.geodesics]], and so it is the continuation of $c$. This means $m'=c(\tau+\delta')$ and $\tau+\delta'\in A$, against the choice of $\tau$. So $\tau=\ell$ and $c(\ell)=q$.
+
+  *Step 2.* (c) implies (d). Let $K$ be closed with $d(p,x)\le R$ for all $x\in K$. By the first step $K$ is contained in the image of the compact ball $|v|\le R$ of $T_pM$ under the continuous map $\exp_p$. A closed subset of a compact set is compact.
+
+  *Step 3.* (d) implies (a), (a) implies (b), and (b) implies (c). A Cauchy sequence is bounded. If (d) holds, its closure is compact, so a subsequence converges, and then the whole sequence does. This gives (a). Now let (a) hold, and let $c:(\alpha,\beta)\to M$ be a geodesic with the speed $1$ on its largest interval. Suppose that $\beta<\infty$. For $t_k\to\beta$ we have $d(c(t_k),c(t_j))\le|t_k-t_j|$. So $c(t_k)$ is a Cauchy sequence and converges to some $q\in M$. Let $W$ and $\varepsilon$ belong to $q$ as in (c) of [[geo.riemannian.exponential]]. For some $k$ we have $c(t_k)\in W$ and $\beta-t_k<\varepsilon$. The geodesic with the initial velocity $c'(t_k)$ at $c(t_k)$ exists for all times less than $\varepsilon$, so $c$ can be continued beyond $\beta$. This is a contradiction. The same argument applies to $\alpha$, and other speeds are reduced to this one. So (b) holds. That (b) implies (c) is clear, since $M$ is not empty.
+
+  *Step 4.* The last claims hold. If the conditions hold, then by (b) $\exp_p$ is defined on $T_pM$ for every $p$, and the first step gives the geodesic from $p$ to $q$. If $M$ is compact, it satisfies (d). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.hopf-rinow
+requires:
+- atom: geo.riemannian.hopf-rinow
+  capability: read
+  reason: Know the four conditions and the claim on shortest connections.
+- atom: geo.riemannian.geodesics
+  capability: apply
+  reason: Use small spheres, and that a shortest curve has no corner.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Continue geodesics for a time that is bounded below.
+- atom: geo.riemannian.distance
+  capability: apply
+  reason: Use that compact sets of the manifold are compact for the distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\exp_p$ is defined on $T_pM$, then every $q\in M$ is joined to $p$ by a geodesic of the length $d(p,q)$.
+  title: One good point suffices for shortest geodesics
+- id: s2
+  output: (c) implies (d).
+  title: Bounded sets
+  after:
+  - s1
+- id: s3
+  output: (d) implies (a), (a) implies (b), and (b) implies (c).
+  title: The other implications
+- id: s4
+  output: The last claims hold.
+  title: The last claims
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $M$ is connected.
+  used_in:
+  - s1
+  - s2
+- hypothesis: One of the four conditions holds.
+  used_in:
+  - s1
+  - s2
+  - s3

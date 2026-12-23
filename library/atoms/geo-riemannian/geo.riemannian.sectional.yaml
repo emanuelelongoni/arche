@@ -1,0 +1,25 @@
+id: geo.riemannian.sectional
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Sectional curvatures determine the tensor
+gist: A form with the symmetries of curvature is known as soon as its values on planes are known.
+body: |-
+  Let $V$ be a real vector space with an inner product. Let $R:V^4\to\mathbb R$ be linear in each of its four variables, with
+  $$R(x,y,z,w)=-R(y,x,z,w)=-R(x,y,w,z),\qquad R(x,y,z,w)+R(y,z,x,w)+R(z,x,y,w)=0$$
+  for all $x,y,z,w\in V$.
+
+  (a) $R(x,y,z,w)=R(z,w,x,y)$ for all $x,y,z,w$.
+
+  (b) If $R(x,y,y,x)=0$ for all $x,y$, then $R=0$. So two such forms $R$ and $R'$ are equal if $R(x,y,y,x)=R'(x,y,y,x)$ for all $x,y$.
+
+  (c) Let $\kappa\in\mathbb R$, and let $R(x,y,y,x)=\kappa\bigl(|x|^2|y|^2-\langle x,y\rangle^2\bigr)$ for all $x,y$. Then
+  $$R(x,y,z,w)=\kappa\bigl(\langle y,z\rangle\langle x,w\rangle-\langle x,z\rangle\langle y,w\rangle\bigr)\qquad\text{for all }x,y,z,w .$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know where these symmetries come from.

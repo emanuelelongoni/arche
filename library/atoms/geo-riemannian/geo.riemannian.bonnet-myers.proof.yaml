@@ -1,0 +1,82 @@
+id: geo.riemannian.bonnet-myers.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Move a long geodesic in all directions at once
+gist: The average of the second variations over all sideways directions contains only the Ricci curvature.
+body: |-
+  *The idea*
+
+  On the sphere of the curvature $k$ neighbouring geodesics from one point have a distance proportional to $\sin(\sqrt k\,t)$. Use such a field along a geodesic that is supposed to be too long.
+
+  *The argument*
+
+  *Step 1.* We have $d(p,q)\le\frac\pi{\sqrt k}$ for all $p,q\in M$. Let $p\ne q$ and let $c:[0,\ell]\to M$ be a geodesic with the speed $1$ from $p$ to $q$ and the length $\ell=d(p,q)$, which exists by [[geo.riemannian.hopf-rinow]]. Choose parallel fields $E_1,\ldots,E_{n-1}$ along $c$ that form with $c'$ an orthonormal basis at each point, and let $V_i(t)=\sin\frac{\pi t}\ell\,E_i(t)$. These fields are perpendicular to $c'$ and are $0$ at the ends. As $R(c',c',c',c')=0$, the sum of the numbers $R(E_i,c',c',E_i)$ is $\operatorname{Ric}(c')$, and
+  $$0\le\sum_{i=1}^{n-1}I(V_i,V_i)=\int_0^\ell\Bigl((n-1)\frac{\pi^2}{\ell^2}\cos^2\frac{\pi t}\ell-\sin^2\frac{\pi t}\ell\operatorname{Ric}(c')\Bigr)dt\le(n-1)\,\frac\ell2\Bigl(\frac{\pi^2}{\ell^2}-k\Bigr).$$
+  The first inequality is (c) of [[geo.riemannian.second-variation]]. So $\ell^2\le\frac{\pi^2}k$.
+
+  *Step 2.* $M$ is compact. It is bounded by the first step, closed in itself, and complete. By [[geo.riemannian.hopf-rinow]] it is compact.
+
+  *Step 3.* The fundamental group of $M$ is finite. Let $\pi:\widetilde M\to M$ be the universal covering. It is a smooth manifold with the inner products for which $\pi$ is a local isometry. The curvature is the same at $x$ and $\pi(x)$, so $\widetilde M$ satisfies the assumption on the Ricci curvature. It is complete: a geodesic of $M$ exists on $\mathbb R$, and its lifts are the geodesics of $\widetilde M$. By the second step $\widetilde M$ is compact. The fibre over a point is closed and discrete in $\widetilde M$, so it is finite. As $\widetilde M$ is simply connected, the fibre has as many points as the fundamental group of $M$ by [[top.coverings.fibre-action]]. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough that all Ricci curvatures are positive. The surface $z=x^2+y^2$ in space is complete and not compact, and its curvature $\frac4{(1+4x^2+4y^2)^2}$ is positive everywhere. But it has no positive lower bound.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.bonnet-myers
+requires:
+- atom: geo.riemannian.bonnet-myers
+  capability: read
+  reason: Know the assumption on the Ricci curvature.
+- atom: geo.riemannian.hopf-rinow
+  capability: apply
+  reason: Join two points by a minimal geodesic and get compactness from boundedness.
+- atom: geo.riemannian.second-variation
+  capability: apply
+  reason: Use that the index form of a minimal geodesic is not negative.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Carry an orthonormal basis along the geodesic.
+- atom: top.coverings.universal
+  capability: apply
+  reason: Take the universal covering.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Compare the fibre with the fundamental group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $d(p,q)\le\frac\pi{\sqrt k}$ for all $p,q\in M$.
+  title: The distance
+- id: s2
+  output: $M$ is compact.
+  title: Compactness
+  after:
+  - s1
+- id: s3
+  output: The fundamental group of $M$ is finite.
+  title: The fundamental group
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\operatorname{Ric}(v)\ge(n-1)k|v|^2$ with $k>0$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $M$ is complete.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1

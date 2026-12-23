@@ -1,0 +1,77 @@
+id: geo.riemannian.second-variation.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Differentiate the speed twice
+gist: The curvature enters when two derivatives are exchanged, and all other terms form a square or belong to the
+  ends.
+body: |-
+  *The idea*
+
+  Differentiate $|\partial_tf|$ under the integral sign. The rule $c''=0$ makes several terms to derivatives, whose integrals depend only on the ends.
+
+  *The argument*
+
+  Let $S=\partial_sf$ and $T=\partial_tf$. For small $|s|$ we have $T\ne0$, since $|T|=1$ for $s=0$ and $[0,\ell]$ is compact. So $L(s)=\int_0^\ell|T|\,dt$ is smooth near $s=0$, and we may differentiate under the integral sign.
+
+  *Step 1.* Part (a) holds. We have $\partial_s|T|=\frac{\langle D_sT,T\rangle}{|T|}=\frac{\langle D_tS,T\rangle}{|T|}$. For $s=0$ this is $\langle V',c'\rangle=\langle V,c'\rangle'$, since $c''=0$. Integrate.
+
+  *Step 2.* Part (b) holds. Differentiating once more gives
+  $$\partial_s^2|T|=\frac{\langle D_sD_tS,T\rangle+|D_tS|^2}{|T|}-\frac{\langle D_tS,T\rangle^2}{|T|^3}.$$
+  Here $D_sD_tS=D_tD_sS+R(S,T)S$. For $s=0$ we have $\langle D_tD_sS,T\rangle=\langle A',c'\rangle=\langle A,c'\rangle'$, and $\langle R(V,c')V,c'\rangle=-R(V,c',c',V)$. So
+  $$\partial_s^2|T|=\langle A,c'\rangle'+|V'|^2-\langle V',c'\rangle^2-R(V,c',c',V)\qquad\text{at }s=0 .$$
+  As $c'$ is parallel and has the length $1$, $(V^\perp)'=V'-\langle V',c'\rangle c'$, and the square of its length is $|V'|^2-\langle V',c'\rangle^2$. The term $R(V,c',c',V)$ does not change if a multiple of $c'$ is subtracted from $V$, because $R$ changes its sign when the first two or the last two vectors are exchanged. Integrate.
+
+  *Step 3.* Part (c) holds. Let $f(s,t)=\exp_{c(t)}(sV(t))$. This is defined and smooth for small $|s|$, because $[0,\ell]$ is compact and the domain of $\exp$ is open. For fixed $t$ the curve in $s$ is a geodesic with the velocity $V(t)$ at $s=0$, so $\partial_sf(0,\cdot)=V$ and $A=0$. As $V$ is $0$ at the ends, all curves $f(s,\cdot)$ go from $c(0)$ to $c(\ell)$. So $L(s)\ge L(0)$ for all small $|s|$, and $L''(0)\ge0$. By the second step $L''(0)=I(V,V)$, since $V^\perp=V$. $\blacksquare$
+
+  *Remarks*
+
+  The formula contains the case of closed curves. If $c$ is a closed geodesic and all curves $f(s,\cdot)$ are closed as smooth curves, that is, $f$ has the period $\ell$ in $t$, then the terms at the ends cancel in (a) and in (b).
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.second-variation
+requires:
+- atom: geo.riemannian.second-variation
+  capability: read
+  reason: Know the notation and the formulas to be shown.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Differentiate inner products along the curves of a surface.
+- atom: geo.riemannian.curvature
+  capability: apply
+  reason: Exchange $D_s$ and $D_t$ at the cost of a curvature term.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Construct curves with a given field $V$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first derivative
+- id: s2
+  output: Part (b) holds.
+  title: The second derivative
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Minimal geodesics
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $c$ is a geodesic with the speed $1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $c$ is minimal and $V$ vanishes at the ends.
+  used_in:
+  - s3

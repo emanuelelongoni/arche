@@ -1,0 +1,20 @@
+id: geo.riemannian.distance
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The distance defines the topology
+gist: A connected Riemannian manifold is a metric space whose open sets are those of the manifold.
+body: |-
+  Let $M$ be a connected Riemannian manifold.
+
+  (a) The function $d$ is a metric on the set $M$.
+
+  (b) A subset of $M$ is open for the metric $d$ if and only if it is open in the manifold $M$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.metric
+  capability: read
+  reason: Know how lengths of curves define the distance.

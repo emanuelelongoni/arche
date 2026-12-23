@@ -1,0 +1,77 @@
+id: geo.riemannian.shortest-loop.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Loops with finitely many corners
+gist: Replace a loop by a polygon of short geodesics, so that a loop is given by finitely many points of a compact
+  space.
+body: |-
+  *The idea*
+
+  A loop of bounded length can be divided into a fixed number of short pieces. Straighten each piece. What remains are finitely many points, and these lie in a compact space.
+
+  *The argument*
+
+  *Step 1.* There is $\varrho>0$ such that for each $q\in M$ the map $\exp_q$ is a diffeomorphism from the ball $|v|<\varrho$ onto $\{q':d(q,q')<\varrho\}$, and such that the vector $v$ with $|v|<\varrho$ and $\exp_q(v)=q'$ depends continuously on $(q,q')$. By (c) of [[geo.riemannian.exponential]] each point has a neighbourhood $W$ with a number $\varepsilon$. Finitely many of these sets $W$ cover $M$. There is $\varrho>0$, not larger than the finitely many $\varepsilon$, such that each set $\{q':d(q,q')<\varrho\}$ lies in one of these $W$: otherwise there would be points $q_j$ for which this fails with $\varrho=\frac1j$, and it would fail near a limit point of a subsequence. By (c) of [[geo.riemannian.geodesics]] the image of the ball $|v|<\varrho$ is the set of the points with a distance less than $\varrho$ from $q$. For $d(q,q')<\varrho$ let $[q,q']$ be the geodesic $t\mapsto\exp_q(tv)$, $0\le t\le1$, from $q$ to $q'$. It is the shortest curve from $q$ to $q'$.
+
+  *Step 2.* Let $c$ be a loop and $0=t_0<\cdots<t_N=1$ such that $c$ maps each interval $[t_{i-1},t_i]$ into the set of the points with a distance less than $\varrho$ from $c(t_{i-1})$; then $c$ is in the same class as the polygon made of the geodesics $[c(t_{i-1}),c(t_i)]$. The set of the points with a distance less than $\varrho$ from $c(t_{i-1})$ is homeomorphic to a ball by the first step. So in it any two paths with the same ends are homotopic with fixed ends. In particular each class contains curves of finite length, and polygons whose corners are moved continuously, with neighbours at distances less than $\varrho$, stay in one class.
+
+  *Step 3.* The infimum $\Lambda$ of the lengths of the curves in $\mathcal C$ is positive, and it is the length of a polygon in $\mathcal C$. A loop with a length less than $\varrho$ stays in the ball of the radius $\varrho$ around its first point. This ball is homeomorphic to an ordinary ball, so the loop is in the class of a constant loop. So $\Lambda\ge\varrho$. Let $c_j\in\mathcal C$ be curves with constant speed on $[0,1]$ and lengths $\Lambda_j\to\Lambda$ with $\Lambda_j\le\Lambda+1$. Choose $N$ with $\frac{\Lambda+1}N<\frac\varrho2$. The points $x_i^j=c_j(\frac iN)$ satisfy $d(x_{i-1}^j,x_i^j)\le\frac{\Lambda_j}N<\frac\varrho2$. As $M$ is compact, we may pass to a subsequence for which $x_i^j\to x_i$ for each $i$, with $x_N=x_0$. Then $d(x_{i-1},x_i)\le\frac\Lambda N$. Let $\gamma$ be the polygon made of the geodesics $[x_{i-1},x_i]$. Its length is at most $\Lambda$. By the second step $c_j$ is in the class of the polygon with the corners $x_i^j$. For large $j$ the points $x_i^j$ and $x_i$ have a distance less than $\frac\varrho8$. Move $x_i^j$ to $x_i$ along the short geodesic. All the time neighbouring corners have distances less than $\frac\varrho2+\frac\varrho4<\varrho$. So $\gamma\in\mathcal C$, and its length is $\Lambda$.
+
+  *Step 4.* The curve $\gamma$, continued periodically and run through with constant speed, is a geodesic. Let $\gamma$ have the constant speed $\Lambda$ on $\mathbb R$ with the period $1$. Consider an interval $[a,b]$ on which its length is less than $\varrho$; we have $b-a<1$, since $\Lambda\ge\varrho$. Replace $\gamma$ on $[a,b]$ by $[\gamma(a),\gamma(b)]$. As in the second step the new loop is in $\mathcal C$, so it is not shorter than $\gamma$. So $\gamma$ is minimal on $[a,b]$, and by (d) of [[geo.riemannian.geodesics]] it is a geodesic there. Every time lies inside such an interval. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.shortest-loop
+requires:
+- atom: geo.riemannian.shortest-loop
+  capability: read
+  reason: Know what a class of loops is.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Join near points by short geodesics that depend continuously on the ends.
+- atom: geo.riemannian.geodesics
+  capability: apply
+  reason: Use that short geodesics are minimal and minimal curves have no corners.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Choose a convergent subsequence of the corners.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $\varrho>0$ such that for each $q\in M$ the map $\exp_q$ is a diffeomorphism from the ball $|v|<\varrho$
+    onto $\{q':d(q,q')<\varrho\}$, and such that the vector $v$ with $|v|<\varrho$ and $\exp_q(v)=q'$ depends continuously
+    on $(q,q')$.
+  title: A uniform radius
+- id: s2
+  output: Let $c$ be a loop and $0=t_0<\cdots<t_N=1$ such that $c$ maps each interval $[t_{i-1},t_i]$ into the set
+    of the points with a distance less than $\varrho$ from $c(t_{i-1})$; then $c$ is in the same class as the polygon
+    made of the geodesics $[c(t_{i-1}),c(t_i)]$.
+  title: Polygons
+  after:
+  - s1
+- id: s3
+  output: The infimum $\Lambda$ of the lengths of the curves in $\mathcal C$ is positive, and it is the length of
+    a polygon in $\mathcal C$.
+  title: The least length
+  after:
+  - s2
+- id: s4
+  output: The curve $\gamma$, continued periodically and run through with constant speed, is a geodesic.
+  title: No corners
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $M$ is compact.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\mathcal C$ contains no constant loop.
+  used_in:
+  - s3

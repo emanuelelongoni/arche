@@ -1,0 +1,27 @@
+id: geo.riemannian.connection
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The connection of Levi-Civita
+gist: The inner products alone determine how to differentiate one vector field in the direction of another.
+body: |-
+  A *connection* on a manifold $M$ assigns to two smooth vector fields $X$, $Y$ a smooth vector field $\nabla_XY$ that is additive in $X$ and in $Y$ and satisfies
+  $$\nabla_{fX}Y=f\,\nabla_XY,\qquad\nabla_X(fY)=(Xf)Y+f\,\nabla_XY$$
+  for smooth functions $f$.
+
+  Let $M$ be a Riemannian manifold. There is exactly one connection on $M$ such that for all smooth vector fields $X$, $Y$, $Z$
+
+  (a) $\nabla_XY-\nabla_YX=[X,Y]$, and
+
+  (b) $X\langle Y,Z\rangle=\langle\nabla_XY,Z\rangle+\langle Y,\nabla_XZ\rangle$.
+
+  It is called the *Levi-Civita connection*. In a chart $\nabla_{\partial_i}\partial_j=\Gamma_{ij}^k\partial_k$ with the *Christoffel symbols*
+  $$\Gamma_{ij}^k=\tfrac12g^{kl}\bigl(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.metric
+  capability: read
+  reason: Know the bracket of vector fields and the functions $g_{ij}$.

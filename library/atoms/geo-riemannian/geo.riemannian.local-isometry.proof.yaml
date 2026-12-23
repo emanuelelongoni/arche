@@ -1,0 +1,66 @@
+id: geo.riemannian.local-isometry.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Lift the radii of a ball
+gist: A small ball around a point is covered by the balls of the same radius around the points that lie over its
+  centre.
+body: |-
+  *The idea*
+
+  A local isometry sends geodesics to geodesics. As $N$ is complete, every geodesic of $M$ that begins at a point $F(y)$ is the image of one that begins at $y$.
+
+  *The argument*
+
+  *Step 1.* For $x\in N$ and $v\in T_xN$ we have $F(\exp_x(v))=\exp_{F(x)}(dF_x(v))$. In particular the right side is defined. In suitable charts $F$ is the identity and the functions $g_{ij}$ are the same. So $F$ sends the geodesic $t\mapsto\exp_x(tv)$, which exists for all $t$ because $N$ is complete, to a geodesic with the initial velocity $dF_x(v)$.
+
+  *Step 2.* Let $q\in M$, and let $\varepsilon>0$ be such that $\exp_q$ is a diffeomorphism from $\{v\in T_qM:|v|<\varepsilon\}$ onto an open set $U$; then $U$ is evenly covered. For $x$ with $F(x)=q$ let $U_x=\{\exp_x(v):|v|<\varepsilon\}$. By the first step $F\circ\exp_x=\exp_q\circ\,dF_x$, and on the ball $|v|<\varepsilon$ this is a diffeomorphism onto $U$. So $\exp_x$ is injective on this ball, its derivative is invertible, $U_x$ is open, and $F$ maps $U_x$ diffeomorphically onto $U$.
+
+  Let $y\in N$ with $F(y)\in U$, say $F(y)=\exp_q(u)$ with $|u|<\varepsilon$. Let $\gamma(t)=\exp_q((1-t)u)$. This is a geodesic from $F(y)$ to $q$. By the first step it is the image of a geodesic $\widetilde\gamma$ with $\widetilde\gamma(0)=y$. Its end $x=\widetilde\gamma(1)$ lies over $q$. Run through backwards, $\widetilde\gamma$ is a geodesic from $x$ to $y$ with an initial velocity of the length $|u|<\varepsilon$. So $y\in U_x$. This shows that $F^{-1}(U)$ is the union of the sets $U_x$.
+
+  Let $y\in U_x\cap U_{x'}$, $y=\exp_x(v)=\exp_{x'}(v')$. Then $\exp_q(dF_x(v))=F(y)=\exp_q(dF_{x'}(v'))$, so $dF_x(v)=dF_{x'}(v')$. So the geodesics $\exp_x(tv)$ and $\exp_{x'}(tv')$ have the same image under $F$, and at the time $1$ both are at $y$. As $dF_y$ is injective, they have the same velocity there. So they are equal, and $x=x'$. The sets $U_x$ are disjoint.
+
+  *Step 3.* $F$ is surjective, and $M$ is complete. The image of $F$ is open, since $F$ is a local diffeomorphism, and not empty. Let $q$ be in the closure of the image and $U$ as in the second step. There is $y$ with $F(y)\in U$. In the second step we found a point over $q$. So the image is closed, and it is $M$, because $M$ is connected. Choose $x\in N$ and let $p=F(x)$. By the first step $\exp_p$ is defined on $dF_x(T_xN)=T_pM$. By [[geo.riemannian.hopf-rinow]] $M$ is complete. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.local-isometry
+requires:
+- atom: geo.riemannian.local-isometry
+  capability: read
+  reason: Know the assumptions on the two manifolds.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Compare the exponential maps of $N$ and $M$.
+- atom: geo.riemannian.hopf-rinow
+  capability: apply
+  reason: Use geodesics of $N$ for all times and get the completeness of $M$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in N$ and $v\in T_xN$ we have $F(\exp_x(v))=\exp_{F(x)}(dF_x(v))$.
+  title: Lifting geodesics
+- id: s2
+  output: Let $q\in M$, and let $\varepsilon>0$ be such that $\exp_q$ is a diffeomorphism from $\{v\in T_qM:|v|<\varepsilon\}$
+    onto an open set $U$; then $U$ is evenly covered.
+  title: The sheets
+  after:
+  - s1
+- id: s3
+  output: $F$ is surjective, and $M$ is complete.
+  title: Surjective and complete
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N$ is complete.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $M$ is connected and $N$ is not empty.
+  used_in:
+  - s3

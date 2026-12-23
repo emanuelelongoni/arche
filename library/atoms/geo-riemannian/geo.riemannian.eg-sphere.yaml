@@ -1,0 +1,50 @@
+id: geo.riemannian.eg-sphere
+kind: example
+cluster: geo-riemannian
+status: draft
+title: The curvature of a sphere
+gist: A sphere of the radius $\varrho$ has the same curvature $1/\varrho^2$ in all planes.
+body: |-
+  Let $n\ge2$, $\varrho>0$ and $S=\{x\in\mathbb R^{n+1}:|x|=\varrho\}$ with the inner product of $\mathbb R^{n+1}$ on each tangent space $T_xS=\{v:\langle v,x\rangle=0\}$.
+
+  *The connection*
+
+  Let $D_XY$ be the ordinary derivative of a field $Y:S\to\mathbb R^{n+1}$ in the direction $X$, and let $\nabla_XY$ be the tangential part of $D_XY$ for tangential $Y$. This is a connection. It satisfies the product rule, because $X\langle Y,Z\rangle=\langle D_XY,Z\rangle+\langle Y,D_XZ\rangle$ and the normal parts do not contribute. As $D_XY-D_YX=[X,Y]$ is tangential, it has no torsion. So it is the connection of Levi-Civita. Differentiating $\langle Y,x\rangle=0$ gives $\langle D_XY,x\rangle=-\langle X,Y\rangle$, so
+  $$D_XY=\nabla_XY-\frac{\langle X,Y\rangle}{\varrho^2}\,x .$$
+
+  *The geodesics*
+
+  For a curve $c$ on $S$ the derivative of $c'$ in $S$ is the tangential part of the ordinary second derivative. For unit vectors $u\perp e$ the great circle $c(t)=\varrho\cos\frac t\varrho\,u+\varrho\sin\frac t\varrho\,e$ has $c''=-\frac1{\varrho^2}c$, which has no tangential part. So great circles with constant speed are geodesics, and as they have all possible initial values, there are no others.
+
+  *The curvature*
+
+  The ordinary derivatives satisfy $D_XD_YZ-D_YD_XZ-D_{[X,Y]}Z=0$. Take tangential parts. The tangential part of $D_X\bigl(\frac{\langle Y,Z\rangle}{\varrho^2}x\bigr)$ is $\frac{\langle Y,Z\rangle}{\varrho^2}X$, because $D_Xx=X$. So
+  $$R(X,Y)Z=\frac1{\varrho^2}\bigl(\langle Y,Z\rangle X-\langle X,Z\rangle Y\bigr).$$
+  Every sectional curvature is $\frac1{\varrho^2}$, and $\operatorname{Ric}(v)=\frac{n-1}{\varrho^2}|v|^2$.
+
+  *Numbers*
+
+  For $n=2$ and $\varrho=2$ the curvature is $\frac14$ and $\operatorname{Ric}(v)=\frac14|v|^2$. Two opposite points have the distance $2\pi$. The larger the sphere, the flatter it is: for $\varrho=6371$ kilometres, the radius of the earth, the curvature is about $2.5\cdot10^{-8}$ per square kilometre.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the tensor and the curvatures derived from it.
+- atom: geo.riemannian.sectional
+  capability: read
+  reason: Know what a tensor of constant curvature looks like.
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know the equation of a geodesic.
+parts:
+- id: the-connection
+  title: The connection
+- id: the-geodesics
+  title: The geodesics
+- id: the-curvature
+  title: The curvature
+- id: numbers
+  title: Numbers

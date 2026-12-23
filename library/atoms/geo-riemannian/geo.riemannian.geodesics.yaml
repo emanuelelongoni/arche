@@ -1,0 +1,28 @@
+id: geo.riemannian.geodesics
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Short geodesics are the shortest curves
+gist: Inside a ball on which the exponential map is a chart, the straight lines from the centre are the only shortest
+  ways.
+body: |-
+  Let $M$ be a connected Riemannian manifold, $p\in M$ and $\varepsilon>0$ such that $\exp_p$ is a diffeomorphism from the ball $\{v\in T_pM:|v|<\varepsilon\}$ onto an open set $U\subseteq M$.
+
+  (a) (Lemma of Gauss) For $|v|<\varepsilon$ and $w\in T_pM$ we have $\bigl\langle d(\exp_p)_v(v),d(\exp_p)_v(w)\bigr\rangle=\langle v,w\rangle$.
+
+  (b) Let $|v|<\varepsilon$ and $q=\exp_p(v)$. Every curve from $p$ to $q$ has a length of at least $|v|$. It has the length $|v|$ only if it has the form $t\mapsto\exp_p(\varrho(t)v)$ with a function $\varrho$ that does not decrease from $0$ to $1$.
+
+  (c) $U=\{q\in M:d(p,q)<\varepsilon\}$, and $d(p,\exp_p(v))=|v|$ for $|v|<\varepsilon$.
+
+  (d) A minimal curve with constant speed between two points of $M$ is a geodesic. In particular it has no corners.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know geodesics and the exponential map.
+- atom: geo.riemannian.distance
+  capability: read
+  reason: Know the distance on a connected manifold.

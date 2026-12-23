@@ -1,0 +1,29 @@
+id: geo.riemannian.second-variation
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The second variation of the length
+gist: Where the curvature is positive, a geodesic can become shorter when it is moved to the side.
+body: |-
+  Let $M$ be a Riemannian manifold, $c:[0,\ell]\to M$ a geodesic with the speed $1$ and $\ell>0$. Let $f:(-\delta,\delta)\times[0,\ell]\to M$ be smooth with $f(0,t)=c(t)$. Let $V=\partial_sf(0,\cdot)$, $V^\perp=V-\langle V,c'\rangle c'$, and let $L(s)$ be the length of $t\mapsto f(s,t)$.
+
+  (a) $L'(0)=\langle V(\ell),c'(\ell)\rangle-\langle V(0),c'(0)\rangle$.
+
+  (b) With $A=D_s\partial_sf(0,\cdot)$ we have
+  $$L''(0)=\int_0^\ell\Bigl(\bigl|(V^\perp)'\bigr|^2-R(V^\perp,c',c',V^\perp)\Bigr)dt+\langle A(\ell),c'(\ell)\rangle-\langle A(0),c'(0)\rangle .$$
+
+  (c) For smooth fields $V$, $W$ along $c$ let $I(V,W)=\int_0^\ell\bigl(\langle V',W'\rangle-R(V,c',c',W)\bigr)dt$. This is the *index form*. If $M$ is connected and $c$ is minimal, then $I(V,V)\ge0$ for every smooth $V$ along $c$ that is perpendicular to $c'$ and satisfies $V(0)=0$, $V(\ell)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the curvature term in the formula.
+- atom: geo.riemannian.geodesics
+  capability: read
+  reason: Know minimal curves.
+- atom: ana.variations.jacobi
+  capability: read
+  reason: Know the same question for one unknown function.

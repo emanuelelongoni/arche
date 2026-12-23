@@ -1,0 +1,67 @@
+id: geo.riemannian.sectional.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Replace a vector by a sum
+gist: Inserting sums into a form that vanishes on planes shows that it changes its sign under every exchange.
+body: |-
+  *The idea*
+
+  If a quadratic expression is always $0$, so is the bilinear one that belongs to it. Use this in both variables of $R(x,y,y,x)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write the cyclic sum four times:
+  $$\begin{aligned}R(x,y,z,w)+R(y,z,x,w)+R(z,x,y,w)&=0,\\R(y,z,w,x)+R(z,w,y,x)+R(w,y,z,x)&=0,\\R(z,w,x,y)+R(w,x,z,y)+R(x,z,w,y)&=0,\\R(w,x,y,z)+R(x,y,w,z)+R(y,w,x,z)&=0.\end{aligned}$$
+  Add them. The terms $R(x,y,z,w)$ and $R(x,y,w,z)$ cancel, and so do $R(y,z,x,w)$ and $R(y,z,w,x)$, $R(z,w,y,x)$ and $R(z,w,x,y)$, $R(w,x,z,y)$ and $R(w,x,y,z)$. Changing the sign twice gives $R(x,z,w,y)=R(z,x,y,w)$ and $R(y,w,x,z)=R(w,y,z,x)$. So $2R(z,x,y,w)+2R(w,y,z,x)=0$, and $R(z,x,y,w)=-R(w,y,z,x)=R(y,w,z,x)$. This is the claim with other names for the vectors.
+
+  *Step 2.* If $R(x,y,y,x)=0$ for all $x,y$, then $R=0$. Replace $x$ by $x+z$. This gives $R(x,y,y,z)+R(z,y,y,x)=0$. By the first step $R(z,y,y,x)=R(y,x,z,y)$, and changing the sign twice gives $R(x,y,y,z)$. So $R(x,y,y,z)=0$ for all $x,y,z$. Replace $y$ by $y+w$. This gives $R(x,y,w,z)=-R(x,w,y,z)$. So $R$ changes its sign if the second and the third variable are exchanged, and also if the first and the second are. A cyclic exchange of the first three variables is made of two such exchanges, so it does not change the value. The three terms of the cyclic sum are equal, and $3R(x,y,z,w)=0$.
+
+  *Step 3.* Part (b) holds. The first claim is the second step. The difference $R-R'$ of two forms with the symmetries has them too, and it is $0$ at $(x,y,y,x)$. So it is $0$.
+
+  *Step 4.* Part (c) holds. Let $R'(x,y,z,w)=\kappa\bigl(\langle y,z\rangle\langle x,w\rangle-\langle x,z\rangle\langle y,w\rangle\bigr)$. Exchanging $x$ and $y$, or $z$ and $w$, changes the sign. In the cyclic sum each product of the form $\langle y,z\rangle\langle x,w\rangle$ occurs once with each sign. So $R'$ has the symmetries. As $R'(x,y,y,x)=\kappa(|y|^2|x|^2-\langle x,y\rangle^2)$, the third step gives $R=R'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.sectional
+requires:
+- atom: geo.riemannian.sectional
+  capability: read
+  reason: Know the symmetries that are assumed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Exchange of pairs
+- id: s2
+  output: If $R(x,y,y,x)=0$ for all $x,y$, then $R=0$.
+  title: The form is zero
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two forms
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Constant curvature
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ changes its sign if the first two or the last two variables are exchanged.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The cyclic sum over the first three variables is zero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $V$ has finite dimension.
+  used_in: []
+  note: Not assumed; the argument uses at most four vectors at a time.

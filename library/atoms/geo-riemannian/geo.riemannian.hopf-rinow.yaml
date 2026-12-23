@@ -1,0 +1,29 @@
+id: geo.riemannian.hopf-rinow
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The theorem of Hopf and Rinow
+gist: If geodesics never stop, closed bounded sets are compact and any two points have a shortest connection.
+body: |-
+  Let $M$ be a connected Riemannian manifold, not empty. The following are equivalent.
+
+  (a) The metric space $(M,d)$ is complete.
+
+  (b) Every geodesic of $M$ can be extended to a geodesic on $\mathbb R$.
+
+  (c) There is a point $p\in M$ for which $\exp_p$ is defined on all of $T_pM$.
+
+  (d) Every closed and bounded subset of $(M,d)$ is compact.
+
+  If they hold, $M$ is called *complete*, and any two points $p,q\in M$ are joined by a geodesic of the length $d(p,q)$. In particular every compact connected Riemannian manifold is complete.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know when the exponential map is defined on a whole tangent space.
+- atom: geo.riemannian.distance
+  capability: read
+  reason: Know that the manifold is a metric space.

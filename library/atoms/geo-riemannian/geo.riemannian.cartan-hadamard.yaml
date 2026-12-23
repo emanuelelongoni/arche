@@ -1,0 +1,25 @@
+id: geo.riemannian.cartan-hadamard
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The theorem of Cartan and Hadamard
+gist: Where no curvature is positive, geodesics from one point spread apart, and the exponential map unrolls the
+  manifold.
+body: |-
+  Let $M$ be a complete connected Riemannian manifold, not empty, whose sectional curvatures are all $\le0$, and let $p\in M$. Then $\exp_p:T_pM\to M$ is a covering. If $M$ is simply connected, $\exp_p$ is a diffeomorphism. So the universal covering space of $M$ is diffeomorphic to $\mathbb R^n$.
+
+  If $n\le1$, there are no planes, and the assumption on the curvature is empty.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the sign of the sectional curvature.
+- atom: geo.riemannian.hopf-rinow
+  capability: read
+  reason: Know completeness and the exponential map on the whole tangent space.
+- atom: top.coverings.covering
+  capability: read
+  reason: Know coverings.

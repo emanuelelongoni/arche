@@ -1,0 +1,83 @@
+id: geo.riemannian.parallel.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: A linear differential equation
+gist: In a chart parallel fields are the solutions of a linear system, and the product rule keeps their inner products
+  constant.
+body: |-
+  *The idea*
+
+  In a chart the equation $V'=0$ is a linear system for the components of $V$. Linear systems can be solved on the whole interval.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that there is such a map. Multiplying $V$ by a smooth function that is $1$ near $t$ and $0$ outside a small interval shows that $V'(t)$ depends only on $V$ near $t$. So we may work in a chart, where $V=V^j(t)\,\partial_j|_{c(t)}$. The rules give
+  $$V'=\frac{dV^j}{dt}\partial_j+V^j\nabla_{c'}\partial_j=\Bigl(\frac{dV^k}{dt}+\Gamma_{ij}^k\frac{dc^i}{dt}V^j\Bigr)\partial_k .$$
+  So there is at most one such map. Conversely this formula defines a map with the required properties for the part of the curve in the chart: for $V=Y\circ c$ the chain rule gives $\frac{dV^k}{dt}=\frac{dc^i}{dt}\partial_iY^k$. By uniqueness the formulas agree where two charts overlap.
+
+  *Step 2.* Part (b) holds. In a chart
+  $$\frac d{dt}g_{ij}(c)=\frac{dc^k}{dt}\,\partial_kg_{ij}=\frac{dc^k}{dt}\bigl(\Gamma_{ki}^lg_{lj}+\Gamma_{kj}^lg_{li}\bigr),$$
+  because the product rule of the connection for the fields $\partial_k,\partial_i,\partial_j$ says $\partial_kg_{ij}=\Gamma_{ki}^lg_{lj}+\Gamma_{kj}^lg_{li}$. Now differentiate $\langle V,W\rangle=g_{ij}V^iW^j$. The terms with $\Gamma$ are those that complete $\frac{dV}{dt}$ and $\frac{dW}{dt}$ to $V'$ and $W'$.
+
+  *Step 3.* For $t_0\in I$ and $v\in T_{c(t_0)}M$ there is exactly one parallel field $V$ along $c$ with $V(t_0)=v$. On a compact interval $J\subseteq I$ for which $c(J)$ lies in one chart, $V'=0$ is a linear system $\frac{dV^k}{dt}=-A_j^k(t)V^j$ with smooth coefficients. A solution exists for a short time and is unique by [[ana.contract.picard]]. As $|V(t)|\le|V(t_1)|+K\int_{t_1}^t|V|$ with a constant $K$, [[ana.contract.gronwall]] bounds it, and the length of the time steps in the theorem of Picard and Lindelöf has a positive lower bound on $J$. So the solution exists on all of $J$. A compact interval in $I$ that contains $t_0$ is divided into finitely many such intervals. Solve the equation on one after the other, in both directions from $t_0$. On overlapping intervals the solutions agree because they are unique.
+
+  *Step 4.* Part (c) holds. The first claim is the third step. Sums and multiples of parallel fields are parallel, so the map $V(a)\mapsto V(b)$ is linear. The same construction from $b$ to $a$ gives its inverse. By the second step $\langle V,W\rangle'=0$ for parallel $V$ and $W$, so inner products are preserved.
+
+  *Step 5.* Part (d) holds. In a chart the components of $D_s\partial_tf$ are $\partial_s\partial_tf^k+\Gamma_{ij}^k(f)\,\partial_sf^i\,\partial_tf^j$. As $\Gamma_{ij}^k=\Gamma_{ji}^k$, this does not change if $s$ and $t$ are exchanged. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.parallel
+requires:
+- atom: geo.riemannian.parallel
+  capability: read
+  reason: Know the rules that the derivative along a curve has to satisfy.
+- atom: geo.riemannian.connection
+  capability: apply
+  reason: Use the Christoffel symbols, their symmetry and the product rule for the metric.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Solve the linear equation for a parallel field on short intervals.
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Bound the solutions of a linear equation, so that they exist on the whole interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The derivative along a curve
+- id: s2
+  output: Part (b) holds.
+  title: The product rule
+  after:
+  - s1
+- id: s3
+  output: For $t_0\in I$ and $v\in T_{c(t_0)}M$ there is exactly one parallel field $V$ along $c$ with $V(t_0)=v$.
+  title: Parallel fields
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Parallel transport
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Mixed derivatives
+  after:
+  - s1
+hypotheses:
+- hypothesis: The connection satisfies the product rule for the metric.
+  used_in:
+  - s2
+  - s4
+- hypothesis: The connection has no torsion, so that $\Gamma_{ij}^k=\Gamma_{ji}^k$.
+  used_in:
+  - s5

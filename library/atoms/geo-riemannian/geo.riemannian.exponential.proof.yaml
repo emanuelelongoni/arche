@@ -1,0 +1,73 @@
+id: geo.riemannian.exponential.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: The inverse function theorem on the tangent bundle
+gist: The map that sends a vector to its starting point and the end of its geodesic is invertible near the zero
+  vectors.
+body: |-
+  *The idea*
+
+  A geodesic is a solution of a system of second order. Its state consists of a point and a velocity, so the system is a flow on $TM$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the product rule $(|c'|^2)'=2\langle c'',c'\rangle=0$ for a geodesic. In a chart the equation $c''=0$ is
+  $$\frac{d^2c^k}{dt^2}+\Gamma_{ij}^k(c)\frac{dc^i}{dt}\frac{dc^j}{dt}=0,\qquad\text{or}\qquad\frac{dc^k}{dt}=u^k,\quad\frac{du^k}{dt}=-\Gamma_{ij}^k(c)u^iu^j .$$
+  The second form is a differential equation of first order for $(c,u)$. Its right side is a smooth vector field on $TM$: the condition $c''=0$ does not depend on the chart. So there is exactly one solution with given initial values on a largest interval, and this interval is open. The curve $t\mapsto c_v(\lambda t)$ has the acceleration $\lambda^2c_v''=0$ and the velocity $\lambda v$ at $0$. By uniqueness it is $c_{\lambda v}$.
+
+  *Step 2.* The set $\mathcal E$ is open and contains the zero vectors, $\exp$ is smooth, and $c_v(t)=\exp_p(tv)$. The first claims follow from the smooth dependence of the solutions on the initial values, quoted in [[geo.riemannian.metric]], with the time $1$. The geodesic of a zero vector is constant. The last claim is (a) with $\lambda=t$ at the time $1$.
+
+  *Step 3.* The derivative of $\exp_p$ at $0$ is the identity of $T_pM$. The derivative sends $v$ to the velocity of $t\mapsto\exp_p(tv)=c_v(t)$ at $0$, and this is $v$. With the second step, part (b) holds.
+
+  *Step 4.* Part (c) holds. Let $p\in M$ and let $F(v)=(q,\exp_q(v))$ for $v\in\mathcal E\cap T_qM$. This is a smooth map from an open set of $TM$ to $M\times M$. Use a chart $x$ around $p$ and the coordinates $(x,v)$ on $TM$. At the zero vector of $T_pM$ the derivative of $F$ has the matrix
+  $$\begin{pmatrix}1&0\\1&1\end{pmatrix}$$
+  with $n\times n$ blocks, since $F$ sends the zero vector at $q$ to $(q,q)$ and by the third step. It is invertible. By [[ana.contract.inverse-function]] $F$ is a diffeomorphism from a neighbourhood $\mathcal V$ of this zero vector onto an open neighbourhood of $(p,p)$. The inverse map $G$ is smooth and not only continuously differentiable: its derivative at $y$ is the inverse of the derivative of $F$ at $G(y)$, so if $G$ has $m$ continuous derivatives, it has $m+1$. The set $\mathcal V$ contains a set of the form $\mathcal V'=\{v\in T_qM:q\in W',\ |v|<\varepsilon\}$ with an open neighbourhood $W'$ of $p$ and $\varepsilon>0$, because $|v|$ and the ordinary length in the chart differ near $p$ only by bounded factors. The open set $F(\mathcal V')$ contains $W\times W$ for some open $W$ with $p\in W\subseteq W'$. Let $q\in W$. On the ball $|v|<\varepsilon$ in $T_qM$ the map $\exp_q$ is injective, because $F$ is. Its derivative has the kernel $0$, since a vector in this kernel is also in the kernel of the derivative of $F$. So $\exp_q$ is a diffeomorphism from the ball onto an open set, and this set contains $W$. The vector $v$ with $\exp_q(v)=q'$ is $F^{-1}(q,q')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.exponential
+requires:
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know what has to be shown about geodesics.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Differentiate the velocity in a chart and use the product rule.
+- atom: geo.riemannian.metric
+  capability: apply
+  reason: Use the smooth dependence of solutions on their initial values.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the map near a zero vector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The equation
+- id: s2
+  output: The set $\mathcal E$ is open and contains the zero vectors, $\exp$ is smooth, and $c_v(t)=\exp_p(tv)$.
+  title: The exponential map
+  after:
+  - s1
+- id: s3
+  output: The derivative of $\exp_p$ at $0$ is the identity of $T_pM$.
+  title: The derivative at zero
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Uniform neighbourhoods
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The Christoffel symbols are smooth.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,33 @@
+id: geo.riemannian.false-complete.witness
+kind: witness
+cluster: geo-riemannian
+status: draft
+title: The edge of an open ball
+gist: In an open ball of ordinary space a straight line reaches the missing edge after a finite time.
+body: |-
+  Let $M=\{x\in\mathbb R^n:|x|<1\}$ with $n\ge1$ and the ordinary inner product on each tangent space $\mathbb R^n$. Here $g_{ij}$ is constant, so all $\Gamma_{ij}^k$ are $0$, and the equation of a geodesic is $c''=0$ in the ordinary sense. The geodesic with $c(0)=0$ and $c'(0)=e_1=(1,0,\ldots,0)$ is $c(t)=te_1$, and its largest interval is $(-1,1)$. If there were a geodesic on $\mathbb R$ that extends it, it would be $te_1$ for all $t$, but $e_1\notin M$.
+
+  *The other conditions fail too*
+
+  Segments are the shortest curves, and $M$ is convex, so $d(x,y)=|x-y|$. The points $(1-\frac1m)e_1$ form a Cauchy sequence without a limit in $M$. The set $M$ is closed in itself and bounded, but not compact.
+
+  *What is true*
+
+  By [[geo.riemannian.hopf-rinow]] the claim holds exactly for the manifolds that are complete as metric spaces, for example for all compact ones. It depends on the metric and not only on the manifold: $x\mapsto\frac x{\sqrt{1-|x|^2}}$ is a diffeomorphism from $M$ onto $\mathbb R^n$, and with the inner products that it carries over from $\mathbb R^n$ to $M$ every geodesic exists for all times.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: geo.riemannian.false-complete
+requires:
+- atom: geo.riemannian.false-complete
+  capability: read
+  reason: Test the claim on an open ball.
+- atom: geo.riemannian.hopf-rinow
+  capability: read
+  reason: Compare with the exact condition.
+parts:
+- id: the-other-conditions-fail-too
+  title: The other conditions fail too
+- id: what-is-true
+  title: What is true

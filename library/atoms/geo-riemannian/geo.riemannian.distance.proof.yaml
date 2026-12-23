@@ -1,0 +1,76 @@
+id: geo.riemannian.distance.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Compare with the length in a chart
+gist: On a small ball of a chart the Riemannian length and the ordinary length differ at most by constant factors.
+body: |-
+  *The idea*
+
+  A curve that starts at $p$ and leaves a small ball of a chart has at least a certain length. This keeps other points away from $p$.
+
+  *The argument*
+
+  Let $p\in M$. Choose a chart $x$ with $x(p)=0$ and $r>0$ such that the closed ball $|v|\le r$ lies in the image of the chart. For $0<s\le r$ let $B_s\subseteq M$ be the open set of the points of the chart with $|x|<s$.
+
+  *Step 1.* There are numbers $0<\lambda\le\Lambda$ with $\lambda|v|\le\sqrt{g_{ij}(q)v^iv^j}\le\Lambda|v|$ for all $q$ with $|x(q)|\le r$ and all $v\in\mathbb R^n$. The function $(q,v)\mapsto\sqrt{g_{ij}(q)v^iv^j}$ is continuous and positive on the compact set of all $q$ with $|x(q)|\le r$ and all $v$ with $|v|=1$. Take its least and its largest value. For other $v$ use that both sides are multiplied by $|\mu|$ if $v$ is replaced by $\mu v$.
+
+  *Step 2.* If $q\in B_r$, then $\lambda|x(q)|\le d(p,q)\le\Lambda|x(q)|$, and if $q\notin B_r$, then $d(p,q)\ge\lambda r$. The segment from $0$ to $x(q)$ gives a curve of a length of at most $\Lambda|x(q)|$. Now let $c$ be any curve from $p$ to $q$. If it stays in $B_r$, its length is at least $\lambda$ times its ordinary length in the chart, so at least $\lambda|x(q)|$. Otherwise let $0<s<r$. As $c$ begins in $B_s$ and does not stay in the closed ball $|x|\le s$, there is a first time at which $|x|=s$. Up to this time the curve lies in the chart and has a length of at least $\lambda s$. This holds for all $s<r$, so $L(c)\ge\lambda r$.
+
+  *Step 3.* Part (a) holds. A curve can be run through backwards, so $d(p,q)=d(q,p)$. A curve from $p$ to $q$ followed by one from $q$ to $m$ is a curve from $p$ to $m$, so the triangle inequality holds. The distances are finite, as $M$ is connected. A constant curve gives $d(p,p)=0$. If $q\ne p$, then either $q\in B_r$ with $x(q)\ne0$, or $q\notin B_r$. In both cases $d(p,q)>0$ by the second step.
+
+  *Step 4.* Part (b) holds. By the second step the points $q$ with $d(p,q)<\varepsilon$ lie in $B_{\varepsilon/\lambda}$ if $0<\varepsilon\le\lambda r$, and $B_s$ lies in the ball of the radius $\varepsilon$ for $d$ if $s\le r$ and $\Lambda s<\varepsilon$. The sets $B_s$ are open and get into every neighbourhood of $p$ in the manifold if $s$ is small. So every neighbourhood of $p$ of one kind contains one of the other kind. As $p$ was arbitrary, the open sets are the same. $\blacksquare$
+
+  *Remarks*
+
+  That $M$ is Hausdorff was used in the second step: the set $|x|\le s$ is compact, so it is closed in $M$, and a curve cannot leave it without meeting $|x|=s$. On a line with two origins the distance of the two origins would be $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.distance
+requires:
+- atom: geo.riemannian.metric
+  capability: apply
+  reason: Write the length of a curve in a chart.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Find the least and the largest length of the ordinary unit vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are numbers $0<\lambda\le\Lambda$ with $\lambda|v|\le\sqrt{g_{ij}(q)v^iv^j}\le\Lambda|v|$ for all
+    $q$ with $|x(q)|\le r$ and all $v\in\mathbb R^n$.
+  title: Two constants
+- id: s2
+  output: If $q\in B_r$, then $\lambda|x(q)|\le d(p,q)\le\Lambda|x(q)|$, and if $q\notin B_r$, then $d(p,q)\ge\lambda
+    r$.
+  title: Balls and distances
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: A metric
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The topology
+  after:
+  - s2
+hypotheses:
+- hypothesis: The inner products depend continuously on the point.
+  used_in:
+  - s1
+- hypothesis: $M$ is connected.
+  used_in:
+  - s3
+- hypothesis: $M$ is Hausdorff.
+  used_in:
+  - s2

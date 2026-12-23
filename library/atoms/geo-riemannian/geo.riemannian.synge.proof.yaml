@@ -1,0 +1,84 @@
+id: geo.riemannian.synge.proof
+kind: proof
+cluster: geo-riemannian
+status: draft
+title: Slide a closed geodesic to the side
+gist: Linear algebra finds a vector that returns to itself after one round, and moving along it makes the loop shorter.
+body: |-
+  *The idea*
+
+  A loop that cannot be contracted has a shortest representative. If some vector perpendicular to it comes back to itself after parallel transport around the loop, the loop can be moved in this direction, and positive curvature makes it shorter.
+
+  *The argument*
+
+  An *orientation* of $T_pM$ is a class of bases whose changes of basis have positive determinants. Along a loop an orientation of $T_pM$ is carried back to $T_pM$, for example by parallel transport. We use the known fact that $M$ is orientable if and only if every loop preserves orientations. If a loop is changed by a homotopy through loops, this property does not change, since the determinant of the parallel transport around the loop is $\pm1$ and depends continuously on the loop, first for piecewise smooth homotopies and then in general by approximation.
+
+  Two loops belong to the same *class* if there is a homotopy through loops between them. The base point may move.
+
+  *Step 1.* Let $c:\mathbb R\to M$ be a geodesic with the speed $1$ and the period $\ell$ that is shortest in its class of loops, and let $P$ be the parallel transport of $T_{c(0)}M$ along $c$ from $0$ to $\ell$; then $P$ has no fixed vector $e\ne0$ that is perpendicular to $c'(0)$. Suppose that there is one with $|e|=1$. Let $V$ be the parallel field with $V(0)=e$. Then $V$ has the period $\ell$, $|V|=1$ and $V\perp c'$. The curves $f(s,\cdot)$ with $f(s,t)=\exp_{c(t)}(sV(t))$ are closed and belong to the class of $c$. By [[geo.riemannian.second-variation]] the length $L(s)$ satisfies $L'(0)=0$ and, since $V'=0$ and $D_s\partial_sf=0$ at $s=0$,
+  $$L''(0)=-\int_0^\ell R(V,c',c',V)\,dt=-\int_0^\ell\sec(V,c')\,dt<0 .$$
+  So $L(s)<L(0)$ for small $s\ne0$, a contradiction.
+
+  *Step 2.* Part (a) holds. Suppose that $M$ is not simply connected. Then some loop is not in the class of the constant loops, and by [[geo.riemannian.shortest-loop]] its class contains a closed geodesic $c$ as in the first step. The map $P$ preserves inner products. Its determinant is $1$, as $M$ is orientable, and $P(c'(0))=c'(\ell)=c'(0)$. So $P$ maps the space $E=c'(0)^\perp$ to itself with the determinant $1$. The dimension $n-1$ of $E$ is odd. The complex eigenvalues of $P$ on $E$ that are not real occur in pairs $\lambda,\overline\lambda$ with the product $|\lambda|^2=1$. The real ones are $1$ or $-1$, and their number is odd. If all were $-1$, the determinant would be $-1$. So $1$ is an eigenvalue, against the first step.
+
+  *Step 3.* Part (b) holds. Suppose that $M$ is not orientable. Then some loop reverses orientations. It is not in the class of the constant loops, and its class contains a closed geodesic $c$ as in the first step. Now $P$ has the determinant $-1$ on $T_{c(0)}M$ and so on $E=c'(0)^\perp$, whose dimension $n-1$ is even. The number of real eigenvalues on $E$ is even, and the number of those that are $-1$ is odd. So $1$ is an eigenvalue, against the first step. $\blacksquare$
+
+  *Remarks*
+
+  Both conditions on the dimension are needed. The real projective plane has a metric of the curvature $1$, an even dimension and a fundamental group with two elements; it is not orientable. The projective space of dimension $3$ has the curvature $1$ and is orientable, but not simply connected.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.riemannian.synge
+requires:
+- atom: geo.riemannian.synge
+  capability: read
+  reason: Know the two claims on closed manifolds.
+- atom: geo.riemannian.shortest-loop
+  capability: apply
+  reason: Take a shortest loop in a class of loops.
+- atom: geo.riemannian.parallel
+  capability: apply
+  reason: Carry vectors once around the loop.
+- atom: geo.riemannian.second-variation
+  capability: apply
+  reason: Compute the second derivative of the length of the moved loops.
+- atom: geo.riemannian.exponential
+  capability: apply
+  reason: Move the loop in the direction of a field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $c:\mathbb R\to M$ be a geodesic with the speed $1$ and the period $\ell$ that is shortest in its
+    class of loops, and let $P$ be the parallel transport of $T_{c(0)}M$ along $c$ from $0$ to $\ell$; then $P$
+    has no fixed vector $e\ne0$ that is perpendicular to $c'(0)$.
+  title: A field that closes up
+- id: s2
+  output: Part (a) holds.
+  title: Even dimension
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Odd dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: All sectional curvatures are positive.
+  used_in:
+  - s1
+- hypothesis: $M$ is compact.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The parity of $n$ and the orientation are as stated.
+  used_in:
+  - s2
+  - s3

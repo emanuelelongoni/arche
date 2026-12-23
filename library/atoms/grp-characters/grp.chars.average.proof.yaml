@@ -1,0 +1,51 @@
+id: grp.chars.average.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: The conjugates are averages too
+gist: The product of all conjugates is an integer, and if one is smaller than one, the product must be zero.
+body: |-
+  *The idea*
+
+  An integer with an absolute value less than $1$ is $0$. The number $\alpha$ need not be an integer, but the product of its conjugates is one.
+
+  *The argument*
+
+  Let $f$ be the minimal polynomial of $\alpha$ over $\mathbb Q$, and let $\alpha_1=\alpha,\alpha_2,\ldots,\alpha_k$ be its roots in $\mathbb C$.
+
+  *Step 1.* Every $\alpha_i$ is an algebraic integer and an average of $n$ roots of unity. A polynomial with integer coefficients and leading coefficient $1$ that vanishes at $\alpha$ is divisible by $f$, so it vanishes at $\alpha_i$. There is a homomorphism of fields $\mathbb Q(\alpha)\to\mathbb C$ with $\alpha\mapsto\alpha_i$. It can be extended to $\mathbb Q(\zeta_1,\ldots,\zeta_n)$, because this field is algebraic over $\mathbb Q(\alpha)$. The extension sends roots of unity to roots of unity.
+
+  *Step 2.* If $|\alpha|<1$, then $\alpha=0$. By the first step $|\alpha_i|\le1$ for all $i$. So the product $\alpha_1\cdots\alpha_k$ has an absolute value less than $1$. It is an algebraic integer, and up to the sign it is the constant coefficient of $f$, so it is rational. By [[grp.chars.integers]] it is an integer. So it is $0$, and some $\alpha_i$ is $0$. As $f$ is irreducible, $f=x$ and $\alpha=0$.
+
+  *Step 3.* If $|\alpha|=1$, then all $\zeta_j$ are equal. We have $1=\alpha\overline\alpha=\frac1n\sum_j\operatorname{Re}(\zeta_j\overline\alpha)$, and each real part is at most $1$. So each is $1$. As $|\zeta_j\overline\alpha|=1$, this gives $\zeta_j\overline\alpha=1$ and $\zeta_j=\alpha$. Since always $|\alpha|\le1$, the last two steps cover all cases. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.average
+requires:
+- atom: grp.chars.integers
+  capability: apply
+  reason: Recognise a rational algebraic integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $\alpha_i$ is an algebraic integer and an average of $n$ roots of unity.
+  title: Conjugates
+- id: s2
+  output: If $|\alpha|<1$, then $\alpha=0$.
+  title: The product
+  after:
+  - s1
+- id: s3
+  output: If $|\alpha|=1$, then all $\zeta_j$ are equal.
+  title: Equality
+hypotheses:
+- hypothesis: $\alpha$ is an algebraic integer.
+  used_in:
+  - s1
+  - s2

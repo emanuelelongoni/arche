@@ -1,0 +1,69 @@
+id: grp.extensions.prime-power-class.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: An element that acts as a scalar
+gist: If a class has prime power size, some irreducible representation sends its elements to scalars, and this is
+  impossible in a simple group.
+body: |-
+  *The idea*
+
+  Let $c\in C$. The value $\chi(c)$ divided by the degree is an average of roots of unity. If the degree is not divisible by $p$, this average is an algebraic integer. So it is $0$, or $c$ acts as a scalar.
+
+  *The argument*
+
+  Let $c\in C$. Since $|C|>1$, we have $c\ne e$.
+
+  *Step 1.* There is an irreducible character $\chi$ different from the trivial one such that $p$ does not divide $\chi(e)$ and $\chi(c)\ne0$. The columns of $c$ and $e$ in the character table are orthogonal, so $1+\sum\chi(e)\chi(c)=0$, where $\chi$ runs through the other irreducible characters. If $p$ divided $\chi(e)$ whenever $\chi(c)\ne0$, then $-\frac1p=\sum\frac{\chi(e)}p\chi(c)$ would be an algebraic integer, against [[grp.chars.integers]].
+
+  *Step 2.* The element $c$ acts as a scalar in the representation $\rho$ with the character $\chi$. Choose integers $a$ and $b$ with $a|C|+b\chi(e)=1$. Then
+  $$\frac{\chi(c)}{\chi(e)}=a\,\frac{|C|\chi(c)}{\chi(e)}+b\,\chi(c)$$
+  is an algebraic integer by [[grp.chars.central-character]]. The matrix $\rho(c)$ has finite order, so it is diagonalisable, and its $\chi(e)$ eigenvalues are roots of unity. Their average is $\frac{\chi(c)}{\chi(e)}\ne0$. By [[grp.chars.average]] they are all equal.
+
+  *Step 3.* $G$ is not simple. The kernel $N$ of $\rho$ is a normal subgroup. It is not $G$, because $\rho$ is irreducible and not trivial. If $G$ were simple, $N$ would be $\{e\}$. By the second step $\rho(c)$ commutes with all $\rho(g)$. As $\rho$ would be injective, $c$ would commute with all of $G$, and $|C|=1$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.extensions.prime-power-class
+requires:
+- atom: grp.chars.central-character
+  capability: apply
+  reason: Know that classes act as algebraic integers.
+- atom: grp.chars.average
+  capability: apply
+  reason: Conclude that an average has only equal members.
+- atom: x.grp.extensions.characters.15.solution
+  capability: apply
+  reason: Use that the columns of the character table are orthogonal.
+- atom: grp.chars.integers
+  capability: apply
+  reason: See that a fraction is not an algebraic integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an irreducible character $\chi$ different from the trivial one such that $p$ does not divide
+    $\chi(e)$ and $\chi(c)\ne0$.
+  title: A suitable character
+- id: s2
+  output: The element $c$ acts as a scalar in the representation $\rho$ with the character $\chi$.
+  title: A scalar
+  after:
+  - s1
+- id: s3
+  output: $G$ is not simple.
+  title: The group is not simple
+  after:
+  - s2
+hypotheses:
+- hypothesis: $|C|=p^k$ with a prime $p$.
+  used_in:
+  - s2
+- hypothesis: $k\ge1$.
+  used_in:
+  - s1
+  - s3

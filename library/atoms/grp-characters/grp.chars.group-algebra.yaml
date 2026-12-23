@@ -1,0 +1,21 @@
+id: grp.chars.group-algebra
+kind: statement
+cluster: grp-characters
+status: draft
+title: The group algebra is a product of matrix algebras
+gist: The formal sums of group elements multiply like a list of matrices, one for each irreducible representation.
+body: |-
+  Let $G$ be a finite group. The *group algebra* $\mathbb C[G]$ is the vector space with the basis $G$, with the multiplication that extends the one of $G$. Let $V_1,\ldots,V_r$ be the irreducible representations of $G$ over $\mathbb C$, one from each isomorphism class, and let $d_i=\dim V_i$. Then $r$ is finite, and
+  $$\mathbb C[G]\cong M_{d_1}(\mathbb C)\times\cdots\times M_{d_r}(\mathbb C)$$
+  as algebras. So $|G|=d_1^2+\cdots+d_r^2$, and $r$ is the number of conjugacy classes of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: read
+  reason: Know that representations are sums of irreducible ones.
+- atom: grp.extensions.schur-lemma
+  capability: read
+  reason: Know the maps between irreducible representations.

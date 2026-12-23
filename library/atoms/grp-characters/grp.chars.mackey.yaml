@@ -1,0 +1,18 @@
+id: grp.chars.mackey
+kind: statement
+cluster: grp-characters
+status: draft
+title: When is an induced representation irreducible?
+gist: Compare the representation with its conjugates on the overlaps of the subgroup with its conjugates.
+body: |-
+  Let $H$ be a subgroup of a finite group $G$ and $\psi$ an irreducible character of $H$. For $g\in G$ let $H_g=H\cap g^{-1}Hg$, and let $\psi^g(y)=\psi(gyg^{-1})$ for $y\in H_g$. Then $\operatorname{Ind}\psi$ is irreducible if and only if
+  $$\sum_{y\in H_g}\psi^g(y)\overline{\psi(y)}=0\qquad\text{for all }g\in G\text{ with }g\notin H.$$
+  If $H$ is normal, this says that $\psi^g\ne\psi$ for all $g\notin H$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.frobenius
+  capability: read
+  reason: Know how to compute inner products of induced characters.

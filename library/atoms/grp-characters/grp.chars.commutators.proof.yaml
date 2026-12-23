@@ -1,0 +1,49 @@
+id: grp.chars.commutators.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Average over the second element
+gist: For a fixed first element the sum over the second one is a scalar, and the rest is orthogonality.
+body: |-
+  *The idea*
+
+  The number of pairs is a function of $g$ that is constant on classes. So one only has to find its inner products with the irreducible characters.
+
+  *The argument*
+
+  Let $N(g)$ be the number of pairs.
+
+  *Step 1.* For every irreducible character $\chi$ we have $\sum_gN(g)\chi(g)=\frac{|G|^2}{\chi(e)}$. Let $\rho$ be a representation with the character $\chi$. For fixed $x$ the map $\sum_y\rho(yx^{-1}y^{-1})$ commutes with all $\rho(h)$. So it is a scalar, by [[grp.extensions.schur-lemma]], and its trace is $|G|\chi(x^{-1})$. So it is $\frac{|G|\chi(x^{-1})}{\chi(e)}$, and
+  $$\sum_{x,y}\rho(xyx^{-1}y^{-1})=\frac{|G|}{\chi(e)}\sum_x\chi(x^{-1})\rho(x).$$
+  Take traces. Since $\chi(x^{-1})=\overline{\chi(x)}$, the sum on the right side becomes $\sum_x|\chi(x)|^2=|G|$.
+
+  *Step 2.* The formula holds. The function $N$ is constant on conjugacy classes. So by [[x.grp.extensions.characters.14.solution]] it is the sum of $\langle N,\chi\rangle\chi$ over all irreducible characters. As $\overline\chi$ is also an irreducible character with the same degree, the first step gives $\langle N,\chi\rangle=\frac1{|G|}\sum_gN(g)\overline{\chi(g)}=\frac{|G|}{\chi(e)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.commutators
+requires:
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Recognise the average over conjugates as a scalar.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: Compute the sum of the squares.
+- atom: x.grp.extensions.characters.14.solution
+  capability: apply
+  reason: Expand a class function in irreducible characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every irreducible character $\chi$ we have $\sum_gN(g)\chi(g)=\frac{|G|^2}{\chi(e)}$.
+  title: The sum of all commutators
+- id: s2
+  output: The formula holds.
+  title: The number of pairs
+  after:
+  - s1

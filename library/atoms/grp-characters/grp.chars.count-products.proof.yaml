@@ -1,0 +1,46 @@
+id: grp.chars.count-products.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Multiply two class sums
+gist: Compute the product of the class sums in every irreducible representation and use orthogonal columns.
+body: |-
+  *The idea*
+
+  The numbers that we look for are the coefficients of the product of two class sums. Every irreducible representation gives a linear equation for them.
+
+  *The argument*
+
+  Let $N(w)$ be the number of pairs in $C\times D$ with the product $w$.
+
+  *Step 1.* For every irreducible character $\chi$ we have
+  $$\sum_{w\in G}N(w)\chi(w)=\frac{|C||D|\chi(c)\chi(d)}{\chi(e)}.$$
+  The product of the two class sums is $\sum_wN(w)w$. By [[grp.chars.central-character]] it acts as the scalar $\frac{|C|\chi(c)}{\chi(e)}\cdot\frac{|D|\chi(d)}{\chi(e)}$. Take the trace, which is $\chi(e)$ times this scalar.
+
+  *Step 2.* The formula holds. Multiply the equation by $\overline{\chi(z)}$ and sum over all $\chi$. By the orthogonality of the columns $\sum_\chi\chi(w)\overline{\chi(z)}$ is $0$ if $w$ is not conjugate to $z$. Otherwise it is the order of the centraliser of $z$. The number $N$ is constant on classes. So the left side is $N(z)$ times the number of conjugates of $z$ times the order of its centraliser, which is $N(z)|G|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.count-products
+requires:
+- atom: grp.chars.central-character
+  capability: apply
+  reason: Replace class sums by numbers.
+- atom: x.grp.extensions.characters.15.solution
+  capability: apply
+  reason: Filter out the class of one element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every irreducible character $\chi$ we have $\sum_{w\in G}N(w)\chi(w)=\frac{|C||D|\chi(c)\chi(d)}{\chi(e)}$.
+  title: One equation for each character
+- id: s2
+  output: The formula holds.
+  title: Solve for one number
+  after:
+  - s1

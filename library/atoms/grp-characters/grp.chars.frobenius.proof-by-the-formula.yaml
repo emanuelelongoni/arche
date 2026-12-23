@@ -1,0 +1,34 @@
+id: grp.chars.frobenius.proof-by-the-formula
+kind: proof
+cluster: grp-characters
+status: draft
+title: Exchange two sums
+gist: Insert the formula for the induced character and sum over the conjugates first.
+body: |-
+  *The idea*
+
+  The left side is a sum over pairs $(x,g)$ with $gxg^{-1}\in H$. Sort the pairs by the element $gxg^{-1}$.
+
+  *The argument*
+
+  *Step 1.* Both sides are equal. By [[grp.chars.induced-formula]]
+  $$\langle\chi,\operatorname{Ind}\psi\rangle_G=\frac1{|G||H|}\sum_{g\in G}\ \sum_{\substack{x\in G\\gxg^{-1}\in H}}\chi(x)\overline{\psi(gxg^{-1})}.$$
+  For a fixed $g$ let $y=gxg^{-1}$. Then $y$ runs through $H$, and $\chi(x)=\chi(y)$. So the inner sum is $\sum_{y\in H}\chi(y)\overline{\psi(y)}$, which does not depend on $g$. Summing over $g$ gives the factor $|G|$, and $\frac1{|H|}\sum_{y\in H}\chi(y)\overline{\psi(y)}$ is left. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.frobenius
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Write the induced character as a sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both sides are equal.
+  title: The computation

@@ -1,0 +1,73 @@
+id: grp.chars.group-algebra.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Look at the maps that commute with everything
+gist: The endomorphisms of the regular representation are the right multiplications, and Schur's lemma describes
+  them as matrices.
+body: |-
+  *The idea*
+
+  An algebra can be recovered from the maps that commute with its left multiplications. For the regular representation these maps can also be computed from a decomposition into irreducible parts.
+
+  *The argument*
+
+  Let $A=\mathbb C[G]$. A representation of $G$ is the same as an $A$-module of finite dimension. Consider $A$ as a module over itself by left multiplication.
+
+  *Step 1.* The algebra $\operatorname{End}_A(A)$ is $A$ with the opposite multiplication. A map $T$ that commutes with all left multiplications satisfies $T(a)=aT(1)$, so it is the right multiplication by $T(1)$. Every right multiplication commutes with the left ones. If $T(1)=b$ and $T'(1)=b'$, then $TT'(1)=T(b')=b'b$.
+
+  *Step 2.* If $A\cong V_1^{m_1}\oplus\cdots\oplus V_r^{m_r}$ with pairwise non-isomorphic irreducible $V_i$ and $m_i\ge1$, then $\operatorname{End}_A(A)\cong M_{m_1}(\mathbb C)\times\cdots\times M_{m_r}(\mathbb C)$. There is such a decomposition by [[grp.extensions.complete-reducibility]]. An endomorphism is a matrix of maps between the summands. By [[grp.extensions.schur-lemma]] the maps from $V_i$ to $V_j$ are $0$ for $i\ne j$ and the scalars for $i=j$.
+
+  *Step 3.* Every irreducible representation $V$ of $G$ is one of the $V_i$, and $m_i=\dim V_i$. A homomorphism $T:A\to V$ is determined by the vector $T(1)$, and this can be any vector. So $\operatorname{Hom}_A(A,V)$ has the dimension $\dim V>0$. By Schur's lemma its dimension is also the number of summands of $A$ that are isomorphic to $V$.
+
+  *Step 4.* $A$ is isomorphic to the product of the algebras $M_{d_i}(\mathbb C)$. By the first three steps this holds for $A$ with the opposite multiplication. Transposition is an isomorphism from $M_d(\mathbb C)$ to $M_d(\mathbb C)$ with the opposite multiplication.
+
+  *Step 5.* $|G|=\sum d_i^2$, and $r$ is the number of conjugacy classes. The first claim compares dimensions. The centre of $M_d(\mathbb C)$ consists of the scalar matrices, so the centre of $A$ has the dimension $r$. On the other hand, $\sum_ga_gg$ commutes with every $h\in G$ exactly if $a_{hgh^{-1}}=a_g$ for all $g$ and $h$. So the centre has the sums $\sum_{g\in C}g$ as a basis, where $C$ runs through the conjugacy classes. $\blacksquare$
+
+  *Remarks*
+
+  No characters are used here. The proof with the regular character in [[grp.extensions.permutation-character]] gives the sum of squares faster, and this one shows where the squares come from: they are the dimensions of spaces of matrices.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.group-algebra
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Decompose the regular representation.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Describe the maps between the parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The algebra $\operatorname{End}_A(A)$ is $A$ with the opposite multiplication.
+  title: Right multiplications
+- id: s2
+  output: If $A\cong V_1^{m_1}\oplus\cdots\oplus V_r^{m_r}$ with pairwise non-isomorphic irreducible $V_i$ and $m_i\ge1$,
+    then $\operatorname{End}_A(A)\cong M_{m_1}(\mathbb C)\times\cdots\times M_{m_r}(\mathbb C)$.
+  title: Matrices
+- id: s3
+  output: Every irreducible representation $V$ of $G$ is one of the $V_i$, and $m_i=\dim V_i$.
+  title: The size of the matrices
+  after:
+  - s2
+- id: s4
+  output: $A$ is isomorphic to the product of the algebras $M_{d_i}(\mathbb C)$.
+  title: The algebra
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: $|G|=\sum d_i^2$, and $r$ is the number of conjugacy classes.
+  title: Dimension and centre
+  after:
+  - s4

@@ -1,0 +1,18 @@
+id: grp.chars.count-products
+kind: statement
+cluster: grp-characters
+status: draft
+title: Count products with characters
+gist: The character table tells in how many ways an element is a product of elements from two given classes.
+body: |-
+  Let $C$ and $D$ be conjugacy classes of a finite group $G$, with $c\in C$ and $d\in D$, and let $z\in G$. The number of pairs $(x,y)\in C\times D$ with $xy=z$ is
+  $$\frac{|C||D|}{|G|}\sum_\chi\frac{\chi(c)\chi(d)\overline{\chi(z)}}{\chi(e)},$$
+  where $\chi$ runs through the irreducible complex characters of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.central-character
+  capability: read
+  reason: Know how class sums act.

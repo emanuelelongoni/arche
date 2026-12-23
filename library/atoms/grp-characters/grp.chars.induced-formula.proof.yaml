@@ -1,0 +1,46 @@
+id: grp.chars.induced-formula.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Only the cosets that stay contribute
+gist: The group element permutes the cosets, and the trace sees only the ones that it keeps.
+body: |-
+  *The idea*
+
+  A function in the induced representation has one part for each coset. An element $x$ moves these parts around. Only the parts that stay in place contribute to the trace.
+
+  *The argument*
+
+  Let $W$ be the representation with the character $\psi$, and let $r_1,\ldots,r_n$ contain one element from each coset $Hg$.
+
+  *Step 1.* The space $\operatorname{Ind}W$ is the direct sum of the spaces $W_i$ of all functions in it that vanish outside $Hr_i$, and $x$ maps $W_i$ onto the space that belongs to $Hr_ix^{-1}$. The first claim is clear, since the condition on $f$ concerns each coset separately. If $f$ vanishes outside $Hr_i$, then $(xf)(g)=f(gx)$ can be different from $0$ only for $g\in Hr_ix^{-1}$.
+
+  *Step 2.* The trace of $x$ on $\operatorname{Ind}W$ is the sum of $\psi(r_ixr_i^{-1})$ over all $i$ with $r_ixr_i^{-1}\in H$. By the first step $W_i$ contributes only if $Hr_ix^{-1}=Hr_i$, so if $r_ixr_i^{-1}\in H$. Then for $f\in W_i$ we have $(xf)(r_i)=f(r_ix)=f(r_ixr_i^{-1}\cdot r_i)=(r_ixr_i^{-1})\cdot f(r_i)$. The map $f\mapsto f(r_i)$ is an isomorphism from $W_i$ to $W$. So the trace of $x$ on $W_i$ is $\psi(r_ixr_i^{-1})$.
+
+  *Step 3.* The formula holds. For $g=hr_i$ with $h\in H$ we have $gxg^{-1}=h(r_ixr_i^{-1})h^{-1}$. This lies in $H$ exactly if $r_ixr_i^{-1}$ does, and then $\psi$ has the same value on both. So each $i$ is counted $|H|$ times in the sum over $g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.induced-formula
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $\operatorname{Ind}W$ is the direct sum of the spaces $W_i$ of all functions in it that vanish
+    outside $Hr_i$, and $x$ maps $W_i$ onto the space that belongs to $Hr_ix^{-1}$.
+  title: Blocks
+- id: s2
+  output: The trace of $x$ on $\operatorname{Ind}W$ is the sum of $\psi(r_ixr_i^{-1})$ over all $i$ with $r_ixr_i^{-1}\in
+    H$.
+  title: The trace
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The average
+  after:
+  - s2

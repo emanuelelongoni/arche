@@ -1,0 +1,33 @@
+id: grp.chars.false-permutation.witness
+kind: witness
+cluster: grp-characters
+status: draft
+title: Three pairs, or four points and two
+gist: The group with four elements acts in two different ways on six points with equal numbers of fixed points.
+body: |-
+  Let $G=\{e,a,b,c\}$ with $a^2=b^2=c^2=e$ and $ab=c$.
+
+  Let $X$ consist of three pairs of points. The element $a$ fixes both points of the first pair and exchanges the points in each of the two others. In the same way $b$ fixes exactly the second pair, and $c$ fixes exactly the third. This is an action, because on each pair two of the three elements act as the exchange and the third as the identity.
+
+  Let $Y$ consist of the four elements of $G$, on which $G$ acts by multiplication, and two points that are fixed by all of $G$.
+
+  In both sets $e$ has six fixed points, and each of $a$, $b$, $c$ has two. But $Y$ contains points that are fixed by all of $G$, and $X$ contains none. So there is no such bijection.
+
+  *What is true*
+
+  The permutation representations $\mathbb C^X$ and $\mathbb C^Y$ are isomorphic, since they have the same character. So even the linear representations do not determine the action. If one counts the fixed points of all *subgroups* instead of all elements, these numbers do determine a finite action up to isomorphism. For cyclic groups the elements are enough.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.chars.false-permutation
+requires:
+- atom: grp.chars.false-permutation
+  capability: read
+  reason: Test the claim on the group with four elements.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Conclude that the linear representations are isomorphic.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,18 @@
+id: grp.chars.induced-formula
+kind: statement
+cluster: grp-characters
+status: draft
+title: The character of an induced representation
+gist: To find the value at an element, average over all of its conjugates that lie in the subgroup.
+body: |-
+  Let $H$ be a subgroup of a finite group $G$, and let $\psi$ be the character of a representation of $H$. For all $x\in G$
+  $$(\operatorname{Ind}\psi)(x)=\frac1{|H|}\sum_{\substack{g\in G\\gxg^{-1}\in H}}\psi(gxg^{-1}).$$
+  In particular the value is $0$ if no conjugate of $x$ lies in $H$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced
+  capability: read
+  reason: Know the induced representation.

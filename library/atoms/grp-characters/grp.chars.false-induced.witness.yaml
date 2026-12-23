@@ -1,0 +1,26 @@
+id: grp.chars.false-induced.witness
+kind: witness
+cluster: grp-characters
+status: draft
+title: The constant functions
+gist: Inducing the trivial representation of a proper subgroup always leaves a line that does not move.
+body: |-
+  Let $H\ne G$ and let $W=\mathbb C$ be the trivial representation of $H$. Then $\operatorname{Ind}W$ is the space of all functions on $G$ that are constant on each coset $Hg$. Its dimension is $[G:H]\ge2$. The constant functions form an invariant line. So $\operatorname{Ind}W$ is not irreducible.
+
+  For $H=\{e\}$ one gets the regular representation, which contains every irreducible representation of $G$.
+
+  *What is true*
+
+  There is a criterion [[grp.chars.mackey]]. The other direction is also useful: every irreducible representation of $G$ is contained in one that is induced from an irreducible representation of $H$, by [[grp.chars.frobenius]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.chars.false-induced
+requires:
+- atom: grp.chars.false-induced
+  capability: read
+  reason: Test the claim on the trivial representation.
+parts:
+- id: what-is-true
+  title: What is true

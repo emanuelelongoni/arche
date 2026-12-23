@@ -1,0 +1,42 @@
+id: grp.chars.eg-square-roots
+kind: example
+cluster: grp-characters
+status: draft
+title: Two groups of order eight with the same table
+gist: The character table alone does not count square roots, but the signs do.
+body: |-
+  The group $D$ of symmetries of a square and the quaternion group $Q=\{\pm1,\pm i,\pm j,\pm k\}$ have the same character table [[grp.extensions.false-character-table-determines-group.witness]]. Both have four characters of degree $1$ with values $\pm1$, and one character $\chi$ of degree $2$.
+
+  *The squares*
+
+  A real character of degree $1$ with values $\pm1$ has $\nu=1$. The character $\chi$ is $2$ at $e$, $-2$ at the other central element, and $0$ elsewhere.
+
+  In $D$ six elements have the square $e$, and the two rotations by $\pm90^\circ$ have the square $-1$, the rotation by $180^\circ$. So $\nu(\chi)=\frac18(6\cdot2-2\cdot2)=1$.
+
+  In $Q$ two elements have the square $1$, and the six others have the square $-1$. So $\nu(\chi)=\frac18(2\cdot2-6\cdot2)=-1$.
+
+  *The count*
+
+  The formula gives $4+2=6$ solutions of $x^2=e$ in $D$ and $4-2=2$ in $Q$, as it should.
+
+  *What is different*
+
+  The table does not say to which class the square of an element belongs. This additional information tells the groups apart.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.square-roots
+  capability: apply
+  reason: Count the solutions of x squared equals e.
+- atom: grp.extensions.false-character-table-determines-group.witness
+  capability: read
+  reason: Know two groups with the same character table.
+parts:
+- id: the-squares
+  title: The squares
+- id: the-count
+  title: The count
+- id: what-is-different
+  title: What is different

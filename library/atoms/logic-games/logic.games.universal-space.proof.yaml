@@ -1,0 +1,37 @@
+id: logic.games.universal-space.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Addresses with smaller and smaller balls
+gist: Cover the space by countably many small sets, each of these by smaller ones, and read a sequence of numbers
+  as an address.
+body: |-
+  *The idea*
+
+  A sequence of numbers tells at each stage which of countably many sets to choose.
+
+  *The argument*
+
+  *Step 1.* For each finite sequence $s$ of length $n$ there is a nonempty closed set $X_s\subseteq X$ of diameter at most $2^{-n}$ for $n\ge1$, with $X_\varnothing=X$ and $X_s=\bigcup_kX_{sk}$. Here $sk$ is $s$ with the additional member $k$. Let $X_s$ be chosen. The closed balls of radius $2^{-n-2}$ around the points of a countable dense subset of $X$ cover $X$. Let the $X_{sk}$ be the nonempty intersections of these balls with $X_s$, with repetitions if there are only finitely many.
+
+  *Step 2.* The map exists. For $y\in\mathcal N$ the sets $X_{y|n}$ are nonempty, closed and decreasing, and their diameters tend to $0$. As $X$ is complete, they have exactly one common point $f(y)$. If $y|n=z|n$, then $f(y)$ and $f(z)$ both lie in $X_{y|n}$, so their distance is at most $2^{-n}$. So $f$ is continuous. For $x\in X$ choose one after another $y(0),y(1),\ldots$ with $x\in X_{y|n}$ for all $n$. Then $f(y)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.universal-space
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each finite sequence $s$ of length $n$ there is a nonempty closed set $X_s\subseteq X$ of diameter
+    at most $2^{-n}$ for $n\ge1$, with $X_\varnothing=X$ and $X_s=\bigcup_kX_{sk}$.
+  title: The sets
+- id: s2
+  output: The map exists.
+  title: The map
+  after:
+  - s1

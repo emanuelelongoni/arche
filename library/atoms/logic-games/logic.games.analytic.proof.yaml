@@ -1,0 +1,50 @@
+id: logic.games.analytic.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Code the witnesses by one sequence
+gist: Infinitely many sequences can be written as one, so the witnesses for all members of an intersection fit into
+  one witness.
+body: |-
+  *The idea*
+
+  A point is in $A$ if there is a witness $y$ for it.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $A=f(\mathcal N)$, then $F=\{(x,y):f(y)=x\}$ is closed. Conversely a nonempty closed $F\subseteq X\times\mathcal N$ is a Polish space. So it is a continuous image of $\mathcal N$ by [[logic.games.universal-space]], and the projection is continuous.
+
+  *Step 2.* Part (b) holds. Let $A_n$ be the projection of the closed set $F_n$. Let $y'$ be the sequence $y$ without its first member. The union is the projection of $\{(x,y):(x,y')\in F_{y(0)}\}$. The intersection is the projection of $\{(x,y):(x,y_n)\in F_n\text{ for all }n\}$, where $y$ codes the sequences $y_0,y_1,\ldots$ as in the proof of [[logic.games.hierarchy]]. Both sets are closed. Closed sets are analytic, and open sets are countable unions of closed sets. The family of the sets $A$ for which $A$ and $X\setminus A$ are analytic contains the open sets and is closed under complements and countable unions. So it contains all Borel sets.
+
+  *Step 3.* Part (c) holds. By the same method as in [[logic.games.hierarchy]] there is a closed $V\subseteq\mathcal N\times(\mathcal N\times\mathcal N)$ whose slices $\{(x,y):(z,x,y)\in V\}$ are all closed subsets of $\mathcal N\times\mathcal N$. Let $A$ be the set of the $z$ for which some $y$ satisfies $(z,z,y)\in V$. It is analytic by (a). If its complement were analytic, there would be $z$ such that $x\notin A$ holds exactly if $(z,x,y)\in V$ for some $y$. For $x=z$ this says: $z\notin A$ if and only if $z\in A$. By (b) $A$ is no Borel set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.analytic
+requires:
+- atom: logic.games.universal-space
+  capability: apply
+  reason: Cover closed sets by the space of sequences.
+- atom: logic.games.hierarchy
+  capability: apply
+  reason: Use a universal open set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Projections
+- id: s2
+  output: Part (b) holds.
+  title: Unions and intersections
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The diagonal
+  after:
+  - s1

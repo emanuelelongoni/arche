@@ -1,0 +1,19 @@
+id: logic.games.banach-mazur
+kind: statement
+cluster: logic-games
+status: draft
+title: The game of Banach and Mazur
+gist: The second player can always avoid a set exactly if the set is a countable union of sets that are nowhere
+  dense.
+body: |-
+  Let $X\ne\varnothing$ be a topological space and $A\subseteq X$. Two players choose in turn nonempty open sets $U_1\supseteq V_1\supseteq U_2\supseteq V_2\supseteq\cdots$, where the first player chooses the $U_n$. The second player wins if $\bigcap V_n$ contains no point of $A$.
+
+  The second player has a winning strategy if and only if $A$ is *meagre*, that is, a union of countably many sets whose closures contain no nonempty open set.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: Know Polish spaces, the main examples for the game.

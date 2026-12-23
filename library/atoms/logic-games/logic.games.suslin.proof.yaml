@@ -1,0 +1,47 @@
+id: logic.games.suslin.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: If they cannot be separated, some small parts cannot
+gist: Failure of separation passes to smaller and smaller pieces and ends at two points, which can be separated.
+body: |-
+  *The idea*
+
+  Let $A=f(\mathcal N)$ and $B=g(\mathcal N)$, and suppose that they cannot be separated.
+
+  *The argument*
+
+  *Step 1.* If $P=\bigcup P_m$ and $Q=\bigcup Q_n$ and each pair $P_m,Q_n$ can be separated by a Borel set, then $P$ and $Q$ can. If $C_{mn}\supseteq P_m$ and $C_{mn}\cap Q_n=\varnothing$, take $C=\bigcup_m\bigcap_nC_{mn}$.
+
+  *Step 2.* Part (a) holds. The empty set is no problem. Suppose that $A$ and $B$ cannot be separated. We have $f([s])=\bigcup_kf([sk])$. So by the first step one finds one after another $y(0),z(0),y(1),z(1),\ldots$ such that $f([y|n])$ and $g([z|n])$ cannot be separated for any $n$. As $f(y)\in A$ and $g(z)\in B$, these points are different. They have disjoint open neighbourhoods $U$ and $V$. For large $n$ we have $f([y|n])\subseteq U$ and $g([z|n])\subseteq V$, because $f$ and $g$ are continuous. So $U$ separates these sets, a contradiction.
+
+  *Step 3.* Part (b) holds. A Borel set and its complement are analytic by [[logic.games.analytic]]. If $A$ and its complement are analytic, a Borel set $C$ that separates them is equal to $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.suslin
+requires:
+- atom: logic.games.analytic
+  capability: apply
+  reason: Know that Borel sets are analytic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P=\bigcup P_m$ and $Q=\bigcup Q_n$ and each pair $P_m,Q_n$ can be separated by a Borel set, then $P$
+    and $Q$ can.
+  title: Unions
+- id: s2
+  output: Part (a) holds.
+  title: Two points
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Suslin's theorem
+  after:
+  - s2

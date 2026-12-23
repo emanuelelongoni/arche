@@ -1,0 +1,25 @@
+id: logic.games.analytic
+kind: statement
+cluster: logic-games
+status: draft
+title: Images of closed sets
+gist: Continuous images of complete spaces form a family that contains all Borel sets and more.
+body: |-
+  A subset $A$ of a Polish space $X$ is *analytic* if $A=\varnothing$ or $A=f(\mathcal N)$ for a continuous $f:\mathcal N\to X$.
+
+  (a) $A$ is analytic if and only if it is the projection $\{x:(x,y)\in F\text{ for some }y\}$ of a closed set $F\subseteq X\times\mathcal N$.
+
+  (b) Countable unions and countable intersections of analytic sets are analytic. Every Borel set is analytic.
+
+  (c) There is an analytic set in $\mathcal N$ whose complement is not analytic. So it is no Borel set.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.universal-space
+  capability: read
+  reason: Know that the space of sequences covers all others.
+- atom: logic.games.hierarchy
+  capability: read
+  reason: Know universal sets and the diagonal.

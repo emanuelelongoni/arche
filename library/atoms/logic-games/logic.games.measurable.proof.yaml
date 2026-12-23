@@ -1,0 +1,46 @@
+id: logic.games.measurable.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Bound the witnesses
+gist: Allow at each place only finitely many values such that almost nothing is lost, and the remaining witnesses
+  form a compact set.
+body: |-
+  *The idea*
+
+  For any $E\subseteq X$ let $\mu^*(E)$ be the least value of $\mu(C)$ for Borel sets $C\supseteq E$. This is attained, by an intersection of countably many $C$. If $E_1\subseteq E_2\subseteq\cdots$ has the union $E$, then $\mu^*(E_n)\to\mu^*(E)$: with best sets $C_n\supseteq E_n$ the sets $C_n'=\bigcap_{m\ge n}C_m$ increase, have the same measures and cover $E$.
+
+  *The argument*
+
+  Let $A=f(\mathcal N)$ with a continuous $f$.
+
+  *Step 1.* There are numbers $k_0,k_1,\ldots$ such that $\mu^*(f(S_n))>\mu^*(A)-\varepsilon$ for all $n$, where $S_n$ is the set of the $y$ with $y(i)\le k_i$ for all $i<n$. Let $k_0,\ldots,k_{n-1}$ be chosen. The sets of the $y\in S_n$ with $y(n)\le k$ increase with $k$ to $S_n$. So for large $k$ the inequality holds for the smaller set.
+
+  *Step 2.* Let $S=\bigcap S_n$ and $K=f(S)$. Then $K\subseteq A$ is compact, and $\mu(K)\ge\mu^*(A)-\varepsilon$. The set $S$ is a product of finite sets, so it is compact. We show that $K=\bigcap_n\overline{f(S_n)}$. Let $x\notin K$. There is an open $U\supseteq K$ whose closure does not contain $x$. The open set $f^{-1}(U)$ contains $S$. Then it contains some $S_n$. For each $y\in S$ some $[y|m]$ lies in it, finitely many of these sets cover $S$, and if $n$ is the largest $m$, each $z\in S_n$ agrees with an element of $S$ at the first $n$ places. So $f(S_n)\subseteq U$, and $x\notin\overline{f(S_n)}$. The closed sets $\overline{f(S_n)}$ decrease and have measures larger than $\mu^*(A)-\varepsilon$. So $\mu(K)\ge\mu^*(A)-\varepsilon$.
+
+  *Step 3.* The other claims follow. Take $B$ as the union of such $K$ for $\varepsilon=1,\frac12,\frac13,\ldots$ For the Lebesgue measure divide $\mathbb R^n$ into countably many cubes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.measurable
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are numbers $k_0,k_1,\ldots$ such that $\mu^*(f(S_n))>\mu^*(A)-\varepsilon$ for all $n$, where $S_n$
+    is the set of the $y$ with $y(i)\le k_i$ for all $i<n$.
+  title: Bounds for the witnesses
+- id: s2
+  output: Let $S=\bigcap S_n$ and $K=f(S)$.
+  title: A compact set
+  after:
+  - s1
+- id: s3
+  output: The other claims follow.
+  title: The conclusion
+  after:
+  - s2

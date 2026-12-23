@@ -1,0 +1,37 @@
+id: x.logic.games.rationals.solution
+kind: solution
+cluster: logic-games
+status: draft
+title: Small sets and their complements
+gist: Two of the sets are meagre, and for the complement of a meagre set the first player can avoid the exceptions.
+body: |-
+  *The answer*
+
+  In (a) and (c) the second player wins, and in (b) the first player.
+
+  *The argument*
+
+  *Step 1.* The sets in (a) and (c) are meagre. The set $\mathbb Q$ is a countable union of points. The set in (c) is contained in the closed set of the numbers that have an expansion without $7$. Each interval contains an interval of numbers in whose expansion a $7$ occurs at some place. So this closed set contains no interval.
+
+  *Step 2.* In (b) the first player has a winning strategy. Let $q_1,q_2,\ldots$ be the rational numbers. In the $n$-th move let $U_n$ be a bounded open interval whose closure lies in $V_{n-1}$, or in $\mathbb R$ for $n=1$, and does not contain $q_n$. The closures decrease and are compact. So the intersection is not empty, and it contains no rational number. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.games.rationals
+requires:
+- atom: logic.games.banach-mazur
+  capability: apply
+  reason: Use the criterion for the second player.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets in (a) and (c) are meagre.
+  title: Two meagre sets
+- id: s2
+  output: In (b) the first player has a winning strategy.
+  title: The irrational numbers

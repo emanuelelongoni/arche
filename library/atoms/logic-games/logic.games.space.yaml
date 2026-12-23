@@ -1,0 +1,21 @@
+id: logic.games.space
+kind: definition
+cluster: logic-games
+status: draft
+title: The space of all sequences of numbers
+gist: Infinite sequences of natural numbers form a space that is a model for all complete spaces with a countable
+  dense subset.
+body: |-
+  Let $\mathcal N=\mathbb N^{\mathbb N}$ be the set of all sequences $y=(y(0),y(1),\ldots)$ of natural numbers. For a finite sequence $s$ let $[s]$ be the set of all $y\in\mathcal N$ that begin with $s$. These sets are a basis of a topology. It comes from the metric $d(y,z)=2^{-n}$, where $n$ is the first place with $y(n)\ne z(n)$, and $\mathcal N$ is complete. For $y\in\mathcal N$ let $y|n=(y(0),\ldots,y(n-1))$.
+
+  A *Polish space* is a topological space with a countable dense subset whose topology comes from a complete metric. Examples are $\mathbb R^n$, $\mathcal N$, the space $\{0,1\}^{\mathbb N}$, and closed subsets and countable products of Polish spaces.
+
+  The *Borel sets* of a space form the smallest family that contains the open sets and is closed under complements and countable unions.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Know complete metric spaces.

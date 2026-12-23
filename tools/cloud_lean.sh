@@ -70,11 +70,13 @@ P
   echo "$mark" > "$STORE/ready"
 fi
 
+project=$work
 if [ -n "$here" ]; then
   mkdir -p "$here/lean/.lake"
   if [ ! -e "$here/lean/.lake/packages" ]; then ln -s "$work/.lake/packages" "$here/lean/.lake/packages"; fi
-  echo 'import Mathlib.Data.Nat.Prime.Basic
-example : Nat.Prime 7 := by norm_num' > "$STORE/try.lean"
-  (cd "$here/lean" && lake env lean "$STORE/try.lean") || fail "Lean does not find Mathlib"
+  project=$here/lean
 fi
+echo 'import Mathlib.Tactic.NormNum.Prime
+example : Nat.Prime 7 := by norm_num' > "$STORE/try.lean"
+(cd "$project" && lake env lean "$STORE/try.lean") || fail "the test file does not compile against Mathlib"
 say "ready"

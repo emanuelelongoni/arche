@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* $N$ contains a permutation different from the identity that fixes a point. Let $\sigma\in N$ with $\sigma\ne1$, and let $j=\sigma(i)\ne i$. As $n\ge5$, there is a point $k$ different from $i$, $j$ and $\sigma(j)$. Let $\tau$ be the $3$-cycle $i\mapsto j\mapsto k\mapsto i$. The permutation $\rho=(\sigma\tau\sigma^{-1})\tau^{-1}=\sigma\,(\tau\sigma^{-1}\tau^{-1})$ is in $N$. The $3$-cycle $\sigma\tau\sigma^{-1}$ sends $j=\sigma(i)$ to $\sigma(j)$, and $\tau$ sends $j$ to $k\ne\sigma(j)$. So $\rho\ne1$. It moves only points among $i,j,k,\sigma(i),\sigma(j),\sigma(k)$. As $\sigma(i)=j$, these are at most $5<n$ points.
 
-  *Step 2.* $N=A_n$. We use induction on $n$; the case $n=5$ is [[grp.permutations.a5-simple]]. Let $H_i\cong A_{n-1}$ be the group of the elements of $A_n$ that fix $i$. By the first step $N\cap H_i\ne1$ for some $i$. It is normal in $H_i$, which is simple by the induction hypothesis. So $H_i\subseteq N$. The group $H_i$ contains a $3$-cycle, and all $3$-cycles are conjugate in $A_n$. So $N$ contains all $3$-cycles, which generate $A_n$. $\blacksquare$
+  *Step 2.* $N=A_n$. We use induction on $n$; the case $n=5$ is [[grp.permutations.a5-simple]]. Let $H_i\cong A_{n-1}$ be the group of the elements of $A_n$ that fix $i$. By the first step $N\cap H_i\ne1$ for some $i$. It is normal in $H_i$, which is simple by the induction hypothesis. So $H_i\subseteq N$. The group $H_i$ contains a $3$-cycle, since it moves at least five points. A normal subgroup of $A_n$ with a $3$-cycle is $A_n$, by [[grp.permutations.normal-subgroup-containing-a-3-cycle]]: all $3$-cycles are conjugate in $A_n$, and they generate it. $\blacksquare$
 
   *Remarks*
 
@@ -30,6 +30,9 @@ requires:
 - atom: grp.permutations.a5-simple
   capability: apply
   reason: Start the induction at degree five.
+- atom: grp.permutations.normal-subgroup-containing-a-3-cycle
+  capability: apply
+  reason: Conclude that a normal subgroup with a 3-cycle is the whole alternating group.
 parts:
 - id: idea
   title: The idea
@@ -46,3 +49,11 @@ steps:
   title: Induction
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SmallSimple/Alternating.lean
+  declaration: Arche.Lessons.SmallSimple.Alternating.alternating_simple
+  scope: 'A_n is simple for every n ≥ 5. Follows the prose: the commutator with the 3-cycle i → j → k → i gives
+    an element of N that fixes a point, then induction on the degree through the point stabiliser, and conjugacy
+    of the 3-cycles. The cited simplicity of A_5 is not taken from Mathlib but proved in the file, by the commutator
+    of an element with a 3-cycle and a finite check over the elements of A_5; Mathlib supplies that the 3-cycles
+    generate A_n and are conjugate in it.'

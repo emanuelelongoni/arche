@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* For $u\in\mathcal S(\mathbb R^3)$ the function $(Bu)(x)=-\frac Z{|x|}u(x)$ is in $H$, and $\|Bu\|\le\frac12\|Au\|+2Z^2\|u\|$. By (a) of [[ana.unbounded.hardy]] and the formula in the first step
   $$\|Bu\|^2\le4Z^2\int|\nabla u|^2=4Z^2\langle Au,u\rangle\le4Z^2\|Au\|\|u\|\le\Bigl(\tfrac12\|Au\|+2Z^2\|u\|\Bigr)^2.$$
-  In the last step we used $4cd\le(c+d)^2$ with $c=\frac12\|Au\|$ and $d=2Z^2\|u\|$.
+  The last inequality is $4cd\le(c+d)^2$ with $c=\frac12\|Au\|$ and $d=2Z^2\|u\|$.
 
   *Step 3.* The operator $C=A+B$ is symmetric and essentially self-adjoint. The operator $B$ is symmetric, because $\frac Z{|x|}$ is real. Apply (b) of [[ana.unbounded.kato-rellich]] with $a=\frac12$ and $b=2Z^2$.
 
@@ -42,10 +42,9 @@ requires:
 - atom: ana.transform.rules
   capability: apply
   reason: Turn derivatives into multiplications.
-relations:
-- relation: uses
-  target: ana.semigroups.stone
-  reason: The statement mentions the unitary group.
+- atom: ana.unbounded.self-adjoint
+  capability: apply
+  reason: Conclude from dense images that $-\Delta$ is essentially self-adjoint.
 parts:
 - id: idea
   title: The idea

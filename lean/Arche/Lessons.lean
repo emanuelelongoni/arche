@@ -1984,3 +1984,5 @@ import Arche.Lessons.Transform.Poisson
 import Arche.Lessons.Transform.Rules
 import Arche.Lessons.Transform.Sampling
 import Arche.Lessons.Transform.Sinc
+import Arche.Lessons.Index.C25
+import Arche.Lessons.Index.C26

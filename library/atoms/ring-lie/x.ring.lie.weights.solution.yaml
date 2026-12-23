@@ -13,13 +13,16 @@ body: |-
 
   *Step 1.* The multiplicities of $0,2,4,6$ are $3,2,1,0$. By [[ring.lie.sl2-reducible]] there are $3-2=1$ summand $V_0$, $2-1=1$ summand $V_2$ and $1$ summand $V_4$. The multiplicities of $1$ and $3$ are $0$, so there are no others. The dimensions $5+3+1$ have the sum $9$.
 
-  *Step 2.* The vectors sent to $0$ form a subrepresentation on which everything acts as $0$, so a sum of copies of $V_0$. In $V_2$ and $V_4$ there is no such vector except $0$, since they are irreducible and not of dimension $1$. $\blacksquare$
+  *Step 2.* The vectors sent to $0$ form a subrepresentation on which everything acts as $0$, so a sum of copies of $V_0$. In $V_2$ and $V_4$ there is no such vector except $0$, since by [[ring.lie.sl2]] they are irreducible, and their dimensions are $3$ and $5$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
 solves: x.ring.lie.weights
 requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Know that the summands are irreducible.
 - atom: ring.lie.sl2-reducible
   capability: apply
   reason: Count the summands by differences of multiplicities.
@@ -38,3 +41,13 @@ steps:
   title: Vectors sent to zero
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/Weights.lean
+  declaration: Arche.Lessons.LieAlgebras.Weights.weights
+  scope: 'The whole solution for every representation of sl₂(ℂ) of finite dimension in which the roots of the characteristic
+    polynomial of h, with multiplicities, are 4,2,2,0,0,0,-2,-2,-4. The representation is isomorphic to V₄⊕V₂⊕V₀,
+    every decomposition into irreducible representations has exactly these three summands up to the order, the dimension
+    is 9, and the space of the vectors on which all of sl₂(ℂ) acts as 0 has the dimension 1. That these multiplicities
+    are also the dimensions of the eigenspaces follows from ring.lie.sl2-reducible, since h is diagonalisable. The
+    steps follow the prose: differences of multiplicities, then no vector ≠ 0 of V₂ or V₄ is sent to 0, because
+    these are irreducible and not of dimension 1.'

@@ -6,8 +6,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 
 | Job | Folder in `lean/Arche/Lessons/` | Atoms |
 |---|---|---|
-| T70c | LieAlgebras | `ring.lie.sl2-reducible.proof`, `ring.lie.clebsch-gordan.proof`, `x.ring.lie.weights.solution` |
-| T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness`, `x.top.surfaces.recognise.solution` |
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
 

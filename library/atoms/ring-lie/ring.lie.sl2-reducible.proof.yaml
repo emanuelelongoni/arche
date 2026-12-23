@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* We may assume that there is one $m$ such that in a chain $0=U_0\subset U_1\subset\cdots\subset U_r=V$ of invariant subspaces with irreducible quotients all quotients are $V_m$. By [[lin.operator.primary]] $V$ is the direct sum of the generalised eigenspaces of $C$. They are invariant, since $C$ commutes with $e,f,h$. If $V$ is one of them, all quotients have the same value of $C$, and $m\mapsto\frac{m(m+2)}2$ is injective for $m\ge0$.
 
-  *Step 3.* Let $W$ be the generalised eigenspace of $h$ for $m$; then $\dim W=r$, and $ew=0$ and $hw=mw$ for $w\in W$. The eigenvalues of $h$ on $V$, with multiplicities, are those of the quotients. So $\dim W=r$, and $m+2$ and $-m-2$ are no eigenvalues. So $eW=0$ and $f^{m+1}W=0$, because $e$ and $f$ shift generalised eigenspaces by $2$ and $-2$. As in the proof of [[ring.lie.sl2]] for $ew=0$ one finds
+  *Step 3.* Let $W$ be the generalised eigenspace of $h$ for $m$; then $\dim W=r$, and $ew=0$ and $hw=mw$ for $w\in W$. The eigenvalues of $h$ on $V$, with multiplicities, are those of the quotients. So $\dim W=r$, and $m+2$ and $-m-2$ are no eigenvalues. So $eW=0$ and $f^{m+1}W=0$, because $e$ and $f$ shift generalised eigenspaces by $2$ and $-2$. The same induction as in the proof of [[ring.lie.sl2]], with the operator $h$ in place of the number $\mu$, gives
   $$ef^{k+1}w=(k+1)f^k(h-k)w.$$
   For $k=m$ the left side is $0$. So $f^mw'=0$ for $w'=(h-m)w\in W$. Applying $e$ repeatedly, $0=e^mf^mw'=m!\,h(h-1)\cdots(h-m+1)w'$. On $W$ the operators $h,h-1,\ldots,h-m+1$ are invertible, since $m$ is the only eigenvalue of $h$ there. So $w'=0$.
 
@@ -68,3 +68,16 @@ steps:
   title: The numbers
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/Reducible.lean
+  declaration: Arche.Lessons.LieAlgebras.Reducible.reducible
+  scope: 'The whole statement for every representation of the Lie algebra sl₂(ℂ) (a homomorphism of Lie algebras
+    to gl(V)) on a space of finite dimension, which may be 0: it is isomorphic to a finite direct sum of the irreducible
+    V_m, and in every way of writing it as a finite direct sum of irreducible representations the number of the
+    summands isomorphic to V_m plus the dimension of the eigenspace of h for m+2 is the dimension of the eigenspace
+    for m, for each m ≥ 0. The steps follow the prose: C = ef+fe+h²/2 and its value on V_m, a chain of invariant
+    subspaces with the quotients V_l, additivity of the multiplicities of h along the chain, the generalised eigenspaces
+    of C (Casimir.lean), then ef^{k+1}w = (k+1)f^k(h-k)w, the proof that W is an eigenspace, the basis of W and
+    the injectivity by a top vector in the kernel (OneHeight.lean), and the count of eigenvalues. The chain is built
+    from below with a highest vector of V/U, so its quotients are the V_l from the start. The generalised eigenspaces
+    are taken from Mathlib; its results on Weyl''s theorem and on sl₂ are not used.'

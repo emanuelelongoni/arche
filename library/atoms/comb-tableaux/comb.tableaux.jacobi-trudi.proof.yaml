@@ -1,0 +1,55 @@
+id: comb.tableaux.jacobi-trudi.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Each row is a path
+gist: The rows of a semistandard tableau become paths in a grid, and the columns are strict exactly if the paths
+  do not meet.
+body: |-
+  *The idea*
+
+  A path that goes to the right on the heights $t_1\le t_2\le\cdots$ stands for a row with these entries.
+
+  *The argument*
+
+  *Step 1.* Take the grid of the points $(x,y)$ with $1\le y\le m$ and $x$ in a large enough finite interval, with the edges to the right, of the weight $x_y$ on the height $y$, and the edges upwards, of the weight $1$. Let $a_i=(-i,1)$ and $b_j=(\lambda_j-j,m)$; then the sum of the weights of the paths from $a_i$ to $b_j$ is $h_{\lambda_j-j+i}$. Such a path makes $\lambda_j-j+i$ steps to the right on heights that do not decrease. Each such list of heights gives one path. If the number is negative, there is no path.
+
+  *Step 2.* If the paths of a family do not meet, then $a_i$ is joined to $b_i$ for all $i$. The points $a_i$ stand further to the left for larger $i$, and so do the $b_i$. If the permutation is not the identity, there are a path $A$ and a path $B$ such that $A$ begins to the left of $B$ and ends to the right of $B$. On each height a path occupies an interval. Let $y$ be the smallest height on which $A$ comes at least as far as the left end of $B$. There is one, since $A$ ends to the right of $B$. The left end of $A$ on this height is to the left of the left end of $B$: for $y=1$ by assumption, and for $y>1$ because $A$ was completely to the left of $B$ on the height $y-1$. So $A$ passes the left end of $B$ on the height $y$, a contradiction.
+
+  *Step 3.* Families of paths $p_i$ from $a_i$ to $b_i$ that do not meet are the same as semistandard tableaux of the shape $\lambda$ with entries at most $m$. Let the entries $T(i,c)$ of row $i$ be the heights of the steps of $p_i$ to the right. The step number $c$ leads from $x=c-1-i$ to $x=c-i$. For $x=c-1-i$ the path $p_i$ occupies the heights from $T(i,c-1)$ to $T(i,c)$, where one puts $1$ for $T(i,0)$ and $m$ after the last entry.
+
+  Let the columns increase strictly, and let $p_i$ and $p_{i+s}$ with $s\ge1$ both pass $x=c-1-i$. The end of $p_{i+s}$ has a smaller $x$ than the end of $p_i$. So $T(i,c)$ exists, and $p_i$ has at most this height there. The path $p_{i+s}$ arrives at this $x$ by its step $c+s-1$. So its heights there are at least $T(i+s,c+s-1)\ge T(i+s,c)>T(i,c)$. So the two paths do not meet.
+
+  Conversely let the paths not meet, and suppose that $T(i,c)\ge T(i+1,c)$ for some $i$ and $c$; take the smallest such $c$ for this $i$. For $x=c-1-i$ the path $p_{i+1}$ has the height $T(i+1,c)$ after its step $c$. The path $p_i$ occupies the heights from $T(i,c-1)$ to $T(i,c)$, and $T(i,c-1)<T(i+1,c-1)\le T(i+1,c)\le T(i,c)$ if $c>1$. For $c=1$ the lower end is $1$. So the paths meet, a contradiction.
+
+  By [[comb.tableaux.paths]] the determinant is the sum of $x^T$ over these tableaux. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.jacobi-trudi
+requires:
+- atom: comb.tableaux.paths
+  capability: apply
+  reason: Express the determinant by families of paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Take the grid of the points $(x,y)$ with $1\le y\le m$ and $x$ in a large enough finite interval, with
+    the edges to the right, of the weight $x_y$ on the height $y$, and the edges upwards, of the weight $1$.
+  title: The paths
+- id: s2
+  output: If the paths of a family do not meet, then $a_i$ is joined to $b_i$ for all $i$.
+  title: No other permutation
+  after:
+  - s1
+- id: s3
+  output: Families of paths $p_i$ from $a_i$ to $b_i$ that do not meet are the same as semistandard tableaux of
+    the shape $\lambda$ with entries at most $m$.
+  title: Strict columns
+  after:
+  - s1

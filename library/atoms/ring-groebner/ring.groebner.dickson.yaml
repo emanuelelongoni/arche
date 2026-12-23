@@ -1,0 +1,17 @@
+id: ring.groebner.dickson
+kind: statement
+cluster: ring-groebner
+status: draft
+title: Dickson's lemma
+gist: In any set of monomials finitely many divide all the others.
+body: Let $n\ge0$. For $a,b\in\mathbb N^n$ write $a\le b$ if $a_i\le b_i$ for all $i$. So $a\le b$ means that the
+  monomial $x^a=x_1^{a_1}\cdots x_n^{a_n}$ divides $x^b$. Every subset $M$ of $\mathbb N^n$ has a finite subset
+  $F$ such that for each $b\in M$ there is $a\in F$ with $a\le b$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know chain conditions.

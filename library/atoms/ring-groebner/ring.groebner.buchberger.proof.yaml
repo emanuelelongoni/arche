@@ -1,0 +1,67 @@
+id: ring.groebner.buchberger.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Lower the largest term
+gist: If large terms cancel in a representation, the cancellation can be written with the special polynomials, and
+  the terms become smaller.
+body: |-
+  *The idea*
+
+  An element of $I$ can only have an unexpected leading term if in $\sum q_ig_i$ the largest terms cancel. Every such cancellation comes from the cancellations in the $S(g_i,g_j)$.
+
+  *The argument*
+
+  We may assume that the leading coefficients of all $g_i$ are $1$, because multiplication by constants changes neither the condition nor the claim. Write $a_i=\operatorname{le}(g_i)$.
+
+  *Step 1.* If the $g_i$ form a Gröbner basis, every remainder of $S(g_i,g_j)\in I$ is $0$ by [[ring.groebner.basis]] (b).
+
+  *Step 2.* Let the condition hold, and let $0\ne f\in I$. Among all ways to write $f=\sum q_ig_i$ choose one for which the largest $d$ of the exponents $\operatorname{le}(q_ig_i)$ with $q_i\ne0$ is as small as possible. This is possible by [[ring.groebner.well-order]]. If $d=\operatorname{le}(f)$, then $a_i\le\operatorname{le}(f)$ for some $i$, as required.
+
+  *Step 3.* If $\operatorname{le}(f)\prec d$, there is a better way to write $f$. Let $N$ be the set of all $i$ with $\operatorname{le}(q_ig_i)=d$, and let $c_ix^{d-a_i}$ be the leading term of $q_i$ for $i\in N$. The coefficient of $x^d$ in $f$ is $0$, so $\sum_{i\in N}c_i=0$. Fix $k\in N$. Then
+  $$\sum_{i\in N}c_ix^{d-a_i}g_i=\sum_{i\in N,\,i\ne k}c_i\bigl(x^{d-a_i}g_i-x^{d-a_k}g_k\bigr).$$
+  The difference in the bracket is $x^{d-c}S(g_i,g_k)$, where $x^c$ is the least common multiple of $x^{a_i}$ and $x^{a_k}$, which divides $x^d$. We have $\operatorname{le}(S(g_i,g_k))\prec c$ if this polynomial is not $0$, since the leading terms cancel. As the remainder $0$ is possible, $S(g_i,g_k)=\sum_jp_jg_j$ with $\operatorname{le}(p_jg_j)\prec c$. Multiply by $x^{d-c}$: all exponents become smaller than $d$. Insert this. The other terms of the $q_ig_i$ also have exponents smaller than $d$. So we get a way to write $f$ with a smaller maximum.
+
+  *Step 4.* So $d=\operatorname{le}(f)$ for the best way, and the $g_i$ form a Gröbner basis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.buchberger
+requires:
+- atom: ring.groebner.basis
+  capability: apply
+  reason: Know that remainders of elements of the ideal are zero.
+- atom: ring.groebner.well-order
+  capability: apply
+  reason: Choose a best representation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the $g_i$ form a Gröbner basis, every remainder of $S(g_i,g_j)\in I$ is $0$ by [[ring.groebner.basis]]
+    (b).
+  title: One direction
+- id: s2
+  output: Let the condition hold, and let $0\ne f\in I$.
+  title: The best representation
+- id: s3
+  output: If $\operatorname{le}(f)\prec d$, there is a better way to write $f$.
+  title: Cancellation
+  after:
+  - s2
+- id: s4
+  output: So $d=\operatorname{le}(f)$ for the best way, and the $g_i$ form a Gröbner basis.
+  title: The criterion
+  after:
+  - s3
+hypotheses:
+- hypothesis: The $g_i$ generate $I$.
+  used_in:
+  - s2
+- hypothesis: Every $S(g_i,g_j)$ has the remainder $0$.
+  used_in:
+  - s3

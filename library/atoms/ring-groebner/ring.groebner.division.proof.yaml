@@ -1,0 +1,40 @@
+id: ring.groebner.division.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Always treat the leading term
+gist: Either the leading term can be removed by one of the divisors, or it goes into the remainder.
+body: |-
+  *The idea*
+
+  In each step the leading exponent of what is left becomes smaller.
+
+  *The argument*
+
+  *Step 1.* Suppose that $f=\sum q_ig_i+r+p$ with the required properties of the $q_i$ and $r$, where $p\ne0$ and $\operatorname{le}(p)\preceq\operatorname{le}(f)$. One can change the $q_i$ and $r$ such that $p$ gets a smaller leading exponent or becomes $0$. If $\operatorname{lt}(p)$ is a multiple $u\operatorname{lt}(g_i)$ with a term $u$, add $u$ to $q_i$ and subtract $ug_i$ from $p$. The leading terms cancel. Otherwise move $\operatorname{lt}(p)$ from $p$ to $r$.
+
+  *Step 2.* Begin with $p=f$ and $q_i=r=0$; after finitely many steps $p=0$. Otherwise the leading exponents would form an infinite decreasing sequence. This contradicts [[ring.groebner.well-order]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.division
+requires:
+- atom: ring.groebner.well-order
+  capability: apply
+  reason: Know that the process ends.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $f=\sum q_ig_i+r+p$ with the required properties of the $q_i$ and $r$, where $p\ne0$ and
+    $\operatorname{le}(p)\preceq\operatorname{le}(f)$.
+  title: One step
+- id: s2
+  output: Begin with $p=f$ and $q_i=r=0$; after finitely many steps $p=0$.
+  title: The end
+  after:
+  - s1

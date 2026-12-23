@@ -1,0 +1,24 @@
+id: comb.tableaux.false-unsigned.witness
+kind: witness
+cluster: comb-tableaux
+status: draft
+title: Two crossed edges
+gist: Exchange the names of the two ends, and the determinant becomes negative.
+body: |-
+  Let $G$ have four vertices $a_1,a_2,b_1,b_2$ and the two edges $a_1\to b_2$ and $a_2\to b_1$. There is exactly one family without common vertices. The matrix is $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, and its determinant is $-1$.
+
+  *What is true*
+
+  The determinant is the number of families if every family without common vertices joins $a_i$ to $b_i$ for all $i$. For paths in a plane grid this often follows from the position of the points.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.tableaux.false-unsigned
+requires:
+- atom: comb.tableaux.false-unsigned
+  capability: read
+  reason: Test the claim with two edges.
+parts:
+- id: what-is-true
+  title: What is true

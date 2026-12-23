@@ -1,0 +1,36 @@
+id: ring.groebner.elimination.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: The leading monomial tells everything
+gist: If the leading monomial does not contain the first variables, no other monomial does.
+body: |-
+  *The idea*
+
+  In the lexicographic order each monomial with $x_1$ is larger than each one without $x_1$.
+
+  *The argument*
+
+  *Step 1.* If the leading monomial of $g$ contains none of $x_1,\ldots,x_k$, then $g$ contains none of them. A monomial that contains one of them is larger than each monomial without them: at the first difference it has the larger exponent.
+
+  *Step 2.* Let $f\ne0$ be in $I\cap K[x_{k+1},\ldots,x_n]$; the leading monomial of some $g\in G$ that contains only $x_{k+1},\ldots,x_n$ divides that of $f$. As $G$ is a Gröbner basis, the leading monomial of some $g\in G$ divides that of $f$. It contains none of $x_1,\ldots,x_k$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.elimination
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the leading monomial of $g$ contains none of $x_1,\ldots,x_k$, then $g$ contains none of them.
+  title: The leading monomial
+- id: s2
+  output: Let $f\ne0$ be in $I\cap K[x_{k+1},\ldots,x_n]$; the leading monomial of some $g\in G$ that contains only
+    $x_{k+1},\ldots,x_n$ divides that of $f$.
+  title: The basis
+  after:
+  - s1

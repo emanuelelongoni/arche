@@ -1,0 +1,22 @@
+id: ring.groebner.basis
+kind: statement
+cluster: ring-groebner
+status: draft
+title: Gröbner bases
+gist: If the leading terms of the generators account for all leading terms of the ideal, division works as it should.
+body: |-
+  Let $I$ be an ideal of $R$, and let a monomial order be fixed. A finite list $g_1,\ldots,g_s$ of elements $\ne0$ of $I$ is a *Gröbner basis* of $I$ if for each $a\in\operatorname{le}(I)$ there is an $i$ with $\operatorname{le}(g_i)\le a$.
+
+  (a) Every ideal has a Gröbner basis, and a Gröbner basis of $I$ generates $I$.
+
+  (b) If $g_1,\ldots,g_s$ is a Gröbner basis of $I$, each $f\in R$ has exactly one remainder $r$. We have $r=0$ exactly for $f\in I$.
+
+  (c) The standard monomials of $I$ give a basis of the vector space $R/I$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.division
+  capability: read
+  reason: Know division by several polynomials.

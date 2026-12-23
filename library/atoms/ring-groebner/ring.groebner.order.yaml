@@ -1,0 +1,24 @@
+id: ring.groebner.order
+kind: definition
+cluster: ring-groebner
+status: draft
+title: Orders of monomials
+gist: To speak of a leading term one needs an order of the monomials that respects multiplication.
+body: |-
+  Let $K$ be a field and $R=K[x_1,\ldots,x_n]$. A *monomial order* is a total order $\preceq$ on $\mathbb N^n$ such that $0\preceq a$ for all $a$, and $a\preceq b$ implies $a+c\preceq b+c$.
+
+  Examples are the *lexicographic* order, in which the first difference decides, and the *graded lexicographic* order, in which first the degree $a_1+\cdots+a_n$ is compared and for equal degrees the lexicographic order decides.
+
+  Fix a monomial order. For $f\in R$ with $f\ne0$ let $\operatorname{le}(f)$ be the largest exponent that occurs in $f$, and let $\operatorname{lt}(f)$ be the term of $f$ with this exponent, including its coefficient. We have $\operatorname{le}(fg)=\operatorname{le}(f)+\operatorname{le}(g)$. For an ideal $I$ let $\operatorname{le}(I)$ be the set of all $\operatorname{le}(f)$ with $0\ne f\in I$. A monomial $x^a$ is a *standard monomial* of $I$ if $a\notin\operatorname{le}(I)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.dickson
+  capability: read
+  reason: Know divisibility of monomials.
+relations:
+- relation: generalises
+  target: fld.symm.lex-order
+  reason: The lexicographic order is one such order.

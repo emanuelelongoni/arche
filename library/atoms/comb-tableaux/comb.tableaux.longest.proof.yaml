@@ -1,0 +1,46 @@
+id: comb.tableaux.longest.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: The same recursion
+gist: The length of the first row and the length of the longest sequence satisfy the same simple rule in each cell.
+body: |-
+  *The idea*
+
+  Compare both numbers not only for the whole square but for every corner.
+
+  *The argument*
+
+  *Step 1.* In a marked cell $\rho_1=\lambda_1+1$, and in a cell without a mark $\rho_1=\max(\mu_1,\nu_1)$. This is clear in the cases (1) and (3). In case (2) the new box is in row $2$ or below.
+
+  *Step 2.* Let $L(i,j)$ be the greatest length of an increasing sequence of marks to the left of and below the corner $(i,j)$; then $L$ satisfies the same rule with $L=0$ on the lower and the left side. If the cell at the upper right end is not marked, a sequence cannot use both the last column and the last row of cells: the mark in the last column is lower than the one in the last row and to the right of it. So it lies in one of the two smaller rectangles. If the cell is marked, the longest sequences end with this mark, since each sequence without it can be continued by it: there is no other mark in the last column and the last row.
+
+  *Step 3.* So $L(i,j)=\lambda(i,j)_1$ for all corners. For $i=j=n$ this is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.longest
+requires:
+- atom: comb.tableaux.growth
+  capability: apply
+  reason: Read off how the first row changes in a cell.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a marked cell $\rho_1=\lambda_1+1$, and in a cell without a mark $\rho_1=\max(\mu_1,\nu_1)$.
+  title: The first row
+- id: s2
+  output: Let $L(i,j)$ be the greatest length of an increasing sequence of marks to the left of and below the corner
+    $(i,j)$; then $L$ satisfies the same rule with $L=0$ on the lower and the left side.
+  title: Sequences
+- id: s3
+  output: So $L(i,j)=\lambda(i,j)_1$ for all corners.
+  title: Conclusion
+  after:
+  - s1
+  - s2

@@ -1,0 +1,58 @@
+id: ring.groebner.basis.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: A remainder in the ideal is zero
+gist: A nonzero element of the ideal has a leading term that could still be reduced.
+body: |-
+  *The idea*
+
+  The definition says exactly that a remainder in $I$ cannot have a leading term.
+
+  *The argument*
+
+  *Step 1.* Let $g_1,\ldots,g_s$ be a Gröbner basis and $r\in I$ a polynomial no monomial of which is divisible by a leading monomial of a $g_i$; then $r=0$. For $r\ne0$ we would have $\operatorname{le}(r)\in\operatorname{le}(I)$. So $\operatorname{le}(g_i)\le\operatorname{le}(r)$ for some $i$.
+
+  *Step 2.* Part (a) holds. By [[ring.groebner.dickson]] there are finitely many elements of $\operatorname{le}(I)$ below which no others are needed. For each of them choose $g\in I$ with this leading exponent. This is a Gröbner basis. If $f\in I$, then its remainder $r=f-\sum q_ig_i$ is in $I$. So $r=0$.
+
+  *Step 3.* Part (b) holds. If $r$ and $r'$ are remainders of $f$, then $r-r'\in I$, and no monomial of it is divisible by a leading monomial of a $g_i$. So $r=r'$. If $f\in I$, then $r\in I$ and $r=0$. If $r=0$, then $f\in I$.
+
+  *Step 4.* Part (c) holds. The monomials that are not divisible by a leading monomial of a $g_i$ are exactly the standard monomials. Each $f$ is modulo $I$ equal to its remainder, a combination of standard monomials. A combination of standard monomials that lies in $I$ is $0$ by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.basis
+requires:
+- atom: ring.groebner.dickson
+  capability: apply
+  reason: Choose finitely many leading exponents.
+- atom: ring.groebner.division
+  capability: apply
+  reason: Divide by the Gröbner basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g_1,\ldots,g_s$ be a Gröbner basis and $r\in I$ a polynomial no monomial of which is divisible by
+    a leading monomial of a $g_i$; then $r=0$.
+  title: Remainders in the ideal
+- id: s2
+  output: Part (a) holds.
+  title: Existence and generation
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: A basis of the quotient
+  after:
+  - s2
+  - s3

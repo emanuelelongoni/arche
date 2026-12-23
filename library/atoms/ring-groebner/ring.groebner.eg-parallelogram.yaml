@@ -1,0 +1,20 @@
+id: ring.groebner.eg-parallelogram
+kind: example
+cluster: ring-groebner
+status: draft
+title: A theorem proved by division
+gist: That the diagonals of a parallelogram bisect each other is the statement that a polynomial lies in an ideal.
+body: |-
+  Let the parallelogram have the vertices $(0,0)$, $(1,0)$, $(u,v)$ and $(1+u,v)$, and let $(x,y)$ be a common point of the diagonals. It lies on the line through $(0,0)$ and $(1+u,v)$ and on the line through $(1,0)$ and $(u,v)$. So
+  $$g_1=xv-y(1+u)=0,\qquad g_2=(x-1)v-y(u-1)=0.$$
+  We want $2x=1+u$ and $2y=v$. We have $g_1-g_2=v-2y$. So $2y=v$ always holds. For $x$ we find
+  $$v\,(2x-1-u)=2g_1+(1+u)(2y-v)=2g_1-(1+u)(g_1-g_2).$$
+  So $2x=1+u$ if $v\ne0$. The polynomial $2x-1-u$ itself is not in the ideal of $g_1$ and $g_2$: for $v=y=0$ both are $0$ for every $x$. The case $v=0$ belongs to parallelograms that lie on a line. Such exceptional cases are what one has to look for in proofs of this kind.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.basis
+  capability: apply
+  reason: Decide membership by a remainder.

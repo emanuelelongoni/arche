@@ -1,0 +1,23 @@
+id: x.comb.tableaux.two-walkers
+kind: problem
+cluster: comb-tableaux
+status: draft
+title: Two walks through a square city
+gist: Count pairs of shortest walks that never touch.
+body: Let $n\ge2$. Two people walk in a grid from $(0,0)$ to $(n,n)$ by steps of length $1$ to the right or upwards.
+  How many pairs of walks are there that have only the first and the last point in common, where the first person
+  takes the upper walk?
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.paths
+  capability: read
+  reason: Know the determinant for paths without common points.
+exercises:
+- atom: comb.tableaux.paths
+  capability: apply
+cue: named
+difficulty:
+- coordination

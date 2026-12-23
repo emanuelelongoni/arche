@@ -1,0 +1,39 @@
+id: comb.tableaux.symmetry.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Reflect the square
+gist: The marks of the inverse permutation are the reflected marks, and the rule does not notice the reflection.
+body: |-
+  *The idea*
+
+  In the rule $\mu$ and $\nu$ can be exchanged.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The marks of $w^{-1}$ are the cells $(w(i),i)$. If one reflects the growth diagram of $w$ in the diagonal, the rule still holds, because it is symmetric in $\mu$ and $\nu$. So one gets the growth diagram of $w^{-1}$. The right and the upper side are exchanged.
+
+  *Step 2.* Part (b) holds. We have $w=w^{-1}$ exactly if $P(w)=Q(w)$, by (a) and since the map is a bijection. The pairs $(P,P)$ correspond to the single tableaux. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.symmetry
+requires:
+- atom: comb.tableaux.growth
+  capability: apply
+  reason: Use that the diagram is determined by the marks and the rule.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Reflection
+- id: s2
+  output: Part (b) holds.
+  title: Involutions
+  after:
+  - s1

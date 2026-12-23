@@ -1,0 +1,39 @@
+id: ring.groebner.reduced.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: Minimal exponents and their remainders
+gist: The leading exponents must be the minimal ones, and the rest of each element is determined by a remainder.
+body: |-
+  *The idea*
+
+  For each minimal exponent $a$ of $\operatorname{le}(I)$ the element must be $x^a$ minus the remainder of $x^a$.
+
+  *The argument*
+
+  Let $F$ be the finite set of the elements of $\operatorname{le}(I)$ that are minimal for $\le$. For $a\in F$ let $r_a$ be the only combination of standard monomials with $x^a-r_a\in I$.
+
+  *Step 1.* The polynomials $x^a-r_a$ with $a\in F$ form a reduced Gröbner basis. The leading monomial of $x^a-r_a$ is $x^a$, because the leading exponent is in $\operatorname{le}(I)$ and those in $r_a$ are not. So they form a Gröbner basis. The monomials in $r_a$ are not divisible by any leading monomial, and $x^a$ is not divisible by $x^b$ for $b\in F$, $b\ne a$.
+
+  *Step 2.* There is no other one. Let $G$ be reduced. The leading exponents of $G$ include $F$: below $a\in F$ there is a leading exponent of an element of $G$, and it must be $a$. If there were another one, it would be above some $a\in F$, a contradiction. Let $g\in G$ have the leading exponent $a$. The other monomials of $g$ are not divisible by the leading monomials of the other elements, and not by $x^a$, since they are smaller. So they are standard monomials, and $x^a-g=r_a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.reduced
+requires:
+- atom: ring.groebner.basis
+  capability: apply
+  reason: Use that remainders are unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials $x^a-r_a$ with $a\in F$ form a reduced Gröbner basis.
+  title: Existence
+- id: s2
+  output: There is no other one.
+  title: Uniqueness

@@ -1,0 +1,57 @@
+id: comb.tableaux.growth.proof
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: The rule can be reversed
+gist: From the three outer partitions of a cell one finds the inner one and the mark.
+body: |-
+  *The idea*
+
+  A bijection for one cell gives a bijection for the whole square, if one goes through the cells one after another.
+
+  *The argument*
+
+  Write $\lambda\le^1\mu$ if $\lambda=\mu$ or $\lambda\lessdot\mu$.
+
+  *Step 1.* Going through the cells from the lower left to the upper right, one can always apply the rule, and $\lambda(i,j)$ has as many boxes as there are marks to the left of and below the corner $(i,j)$. For two corners on a common edge this gives $\lambda\le^1\mu$, with $\lambda=\mu$ exactly if there is no mark on the corresponding side of the row or column of cells. Suppose that this holds for $\lambda,\mu,\nu$ in some cell. In case (1) $\mu$ and $\nu$ differ. If one of them is $\lambda$, then $\rho$ is the other one. If both have one box more than $\lambda$, these boxes are different, and $\rho$ has both. In case (2) $\mu_{i+1}=\lambda_{i+1}\le\lambda_i<\mu_i$. So one may add a box in row $i+1$. In case (3) this is clear for the first row. If the cell is marked, there is no other mark in its row and column. So we are in case (3). So in all cases $\rho$ has the claimed number of boxes, and $\mu,\nu\le^1\rho$.
+
+  *Step 2.* For partitions with $\mu,\nu\le^1\rho$ there are exactly one $\lambda$ and one choice of "marked" or "not marked" that fit to the rule, where a mark is only allowed in case (3). If $\mu\ne\nu$, the only possibility is $\lambda=\mu\cap\nu$, and $\lambda\le^1\mu,\nu$. Here $\mu\cup\nu=\rho$. If $\mu=\nu=\rho$, the only possibility is $\lambda=\rho$ without a mark. If $\mu=\nu\lessdot\rho$ and the new box is in the first row, the only possibility is $\lambda=\mu$ with a mark. If it is in row $i+1$ with $i\ge1$, then $\mu_i\ge\rho_{i+1}>\mu_{i+1}$. So one may remove a box of $\mu$ from row $i$. This gives $\lambda$, and it is the only possibility.
+
+  *Step 3.* Let two standard tableaux of the same shape be given. Put them on the right and on the upper side, and use the backward rule from the upper right to the lower left; one gets the marks of a permutation, and $\varnothing$ on the lower and the left side. The chains along the left side and the lower side can only grow or stay, and they end at $\lambda(0,n)=\varnothing$ and $\lambda(n,0)=\varnothing$. So they consist of $\varnothing$. In each cell $|\rho|-|\mu|-|\nu|+|\lambda|$ is $1$ if the cell is marked and $0$ otherwise. Add this over the cells of the column between $i-1$ and $i$. The sum is $|\lambda(i,n)|-|\lambda(i-1,n)|=1$. So there is exactly one mark in each column. In the same way there is one in each row.
+
+  *Step 4.* The two constructions are inverse to each other. By the first step the chains on the right and the upper side grow by one box in each step. So they are standard tableaux, and both have the shape $\lambda(n,n)$. In each cell the rule and the backward rule undo each other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.growth
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Going through the cells from the lower left to the upper right, one can always apply the rule, and $\lambda(i,j)$
+    has as many boxes as there are marks to the left of and below the corner $(i,j)$.
+  title: The rule makes sense
+- id: s2
+  output: For partitions with $\mu,\nu\le^1\rho$ there are exactly one $\lambda$ and one choice of "marked" or "not
+    marked" that fit to the rule, where a mark is only allowed in case (3).
+  title: The rule backwards
+- id: s3
+  output: Let two standard tableaux of the same shape be given.
+  title: From tableaux to a permutation
+  after:
+  - s2
+- id: s4
+  output: The two constructions are inverse to each other.
+  title: Both ways are inverse
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Every row and every column has exactly one mark.
+  used_in:
+  - s1

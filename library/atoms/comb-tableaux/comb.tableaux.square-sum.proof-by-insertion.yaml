@@ -1,0 +1,43 @@
+id: comb.tableaux.square-sum.proof-by-insertion
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Put one number after another into a tableau
+gist: Each new number pushes a number out of its row into the next one, and this can be undone.
+body: |-
+  *The idea*
+
+  This is the procedure of Schensted. Read the values $w(1),w(2),\ldots$ and put them into a tableau. A second tableau records where the new boxes arise.
+
+  *The argument*
+
+  Consider fillings of diagrams with different numbers that increase along rows and columns.
+
+  *Step 1.* Let $x$ be a number that does not occur in the filling $T$. Put $x$ into the first row in this way: if $x$ is larger than all numbers of the row, put it at the end. Otherwise it takes the place of the smallest number $y>x$ in the row, and $y$ is put into the next row in the same way; the result is again such a filling, with one more box. The rows are increasing. For the columns let $x$ take the place of $y$ in column $c$. The number below this place was larger than $y$, so it is larger than $x$. The number $y$ comes in the next row to a column $c'\le c$, because in column $c$ of this row there is a number larger than $y$ or none at all. Above its new place there is $x$, if $c'=c$, or a number to the left of $x$. Both are smaller than $y$. If $y$ is put at the end of the next row, its column is at most $c$ for the same reason. So the shape is a diagram again.
+
+  *Step 2.* If one knows the result and the new box, one can find $T$ and $x$. Let $y$ be the number in the new box. If it is in the first row, $y=x$. Otherwise $y$ has come from the row above. There it was replaced by the largest number that is smaller than $y$. There is such a number, the one directly above $y$. Put $y$ back into its place, and continue with the number that was there. For any filling and any box at the end of a row and a column this procedure can be carried out, and as in the first step it gives a filling without this box. The two procedures undo each other.
+
+  *Step 3.* So $w$ corresponds to a pair of standard tableaux of the same shape. Insert $w(1),\ldots,w(n)$ one after another. Let $P$ be the result, and let $Q$ contain $k$ in the box that is new in step $k$. Conversely, the box of $n$ in $Q$ gives $w(n)$ and the filling before by the second step, and so on. Hence there are as many pairs as permutations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.square-sum
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x$ be a number that does not occur in the filling $T$.
+  title: Insert a number
+- id: s2
+  output: If one knows the result and the new box, one can find $T$ and $x$.
+  title: Remove a box
+- id: s3
+  output: So $w$ corresponds to a pair of standard tableaux of the same shape.
+  title: The bijection
+  after:
+  - s1
+  - s2

@@ -1,0 +1,26 @@
+id: ring.groebner.false-remainder.witness
+kind: witness
+cluster: ring-groebner
+status: draft
+title: Two divisors, two results
+gist: The result can depend on which divisor is used first, and one of the results is not zero.
+body: |-
+  Take the graded lexicographic order with $x$ before $y$, $g_1=xy+1$ and $g_2=y^2-1$. For $f=xy^2-x$ we have
+  $$f=x\,g_2+0\qquad\text{and}\qquad f=y\,g_1+0\,g_2+(-x-y).$$
+  No monomial of $-x-y$ is divisible by $xy$ or $y^2$. So both $0$ and $-x-y$ are remainders of $f$, and $f\in I$.
+
+  *What is true*
+
+  If the $g_i$ form a Gröbner basis, the remainder is unique, and it is $0$ exactly for $f\in I$ [[ring.groebner.basis]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ring.groebner.false-remainder
+requires:
+- atom: ring.groebner.false-remainder
+  capability: read
+  reason: Test the claim with two polynomials.
+parts:
+- id: what-is-true
+  title: What is true

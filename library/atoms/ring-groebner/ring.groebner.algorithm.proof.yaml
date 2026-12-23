@@ -1,0 +1,40 @@
+id: ring.groebner.algorithm.proof
+kind: proof
+cluster: ring-groebner
+status: draft
+title: The leading terms grow
+gist: Each new polynomial has a leading monomial that no earlier one divides, and this cannot go on forever.
+body: |-
+  *The idea*
+
+  Each step enlarges the set of the monomials that are multiples of leading monomials.
+
+  *The argument*
+
+  *Step 1.* The process ends. Let $r_1,r_2,\ldots$ be the polynomials that are added. The leading monomial of $r_j$ is not divisible by that of an earlier $r_i$, since $r_j$ is a remainder. If there were infinitely many, let $M$ be the set of all $\operatorname{le}(r_i)$ and $F\subseteq M$ a finite set as in [[ring.groebner.dickson]]. Take $j$ larger than all indices that belong to $F$. This is a contradiction.
+
+  *Step 2.* At the end $G$ is a Gröbner basis of $I$. The added polynomials are in $I$, so $G$ still generates $I$. All chosen remainders are $0$. Use [[ring.groebner.buchberger]]. By [[ring.groebner.basis]] $f$ is in $I$ exactly if its remainder is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.groebner.algorithm
+requires:
+- atom: ring.groebner.dickson
+  capability: apply
+  reason: Conclude that the process ends.
+- atom: ring.groebner.buchberger
+  capability: apply
+  reason: Recognise a Gröbner basis at the end.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The process ends.
+  title: The process ends
+- id: s2
+  output: At the end $G$ is a Gröbner basis of $I$.
+  title: The result

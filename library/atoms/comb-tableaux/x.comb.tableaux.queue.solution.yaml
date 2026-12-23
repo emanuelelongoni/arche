@@ -1,0 +1,39 @@
+id: x.comb.tableaux.queue.solution
+kind: solution
+cluster: comb-tableaux
+status: draft
+title: A diagram with three rows
+gist: The votes of each candidate fill a row, and the condition says that the columns increase.
+body: |-
+  *The answer*
+
+  The orders correspond to the standard tableaux with three rows of length $n$.
+
+  *The argument*
+
+  *Step 1.* Write the number $t$ into the first free box of row $1$, $2$ or $3$ if vote $t$ is for $A$, $B$ or $C$. The condition says that at each moment the filled boxes form a diagram. So the orders correspond to the standard tableaux.
+
+  *Step 2.* By [[comb.tableaux.hook]] their number is $(3n)!$ divided by the product of the hooks. The hooks in the third row have the sizes $n,n-1,\ldots,1$ with the product $n!$. In the second row each one is larger by $1$, with the product $(n+1)!$. In the first row they are larger by $2$, from $n+2$ to $3$, with the product $\frac{(n+2)!}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.tableaux.queue
+requires:
+- atom: comb.tableaux.hook
+  capability: apply
+  reason: Count standard tableaux with three equal rows.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Write the number $t$ into the first free box of row $1$, $2$ or $3$ if vote $t$ is for $A$, $B$ or $C$.
+  title: Votes and tableaux
+- id: s2
+  output: By [[comb.tableaux.hook]] their number is $(3n)!$ divided by the product of the hooks.
+  title: The hooks
+  after:
+  - s1

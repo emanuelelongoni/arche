@@ -1,0 +1,67 @@
+id: geo.classical-varieties.cubic-parametric.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: Lines through the singular point
+gist: Every line through the singular point meets the cubic in one further point, and this point depends on the
+  slope by polynomials.
+body: |-
+  *The idea*
+
+  Put the singular point at $[0:0:1]$. Then $F$ has no terms with $z^3$ or $z^2$, so on each line through this point the equation for $z$ is linear.
+
+  *The argument*
+
+  *Step 1.* If $[0:0:1]$ is singular for $F$, then $F=z\,q(x,y)+c(x,y)$ with forms $q$ of degree $2$ and $c$ of degree $3$, and $q$ and $c$ have no common zero except $(0,0)$. The coefficient of $z^3$ is $0$, as $\partial_zF$ is $0$ at the point. The coefficients of $z^2x$ and $z^2y$ are the values of $\partial_xF$ and $\partial_yF$ there. If $q$ and $c$ had a common zero $(x_0,y_0)\ne(0,0)$, the linear form $y_0x-x_0y$ would divide both, and $F$ would not be irreducible. This also holds for $q=0$, since $c$ always has a zero. So let
+  $$u=s\,q(s,t),\qquad v=t\,q(s,t),\qquad w=-c(s,t).$$
+  Then $F(u,v,w)=-c\,q\cdot q^2+q^3c=0$, because $q(u,v)=q^2\cdot q$ and $c(u,v)=q^3c$. If $u=v=w=0$ at $(s,t)\ne(0,0)$, then $q$ and $c$ are $0$ there, which is excluded.
+
+  *Step 2.* (1) implies (3) and the additional claims. After a change of coordinates use the first step. Let $[x:y:z]$ be a zero of $F$ with $(x,y)\ne(0,0)$. Then $zq(x,y)=-c(x,y)$. If $q(x,y)=0$, also $c(x,y)=0$, which is excluded. So $z=-\frac{c(x,y)}{q(x,y)}$, and the point is the image of $[x:y]$. If $[s:t]$ is any point with this image, then $q(s,t)\ne0$ and $[s:t]=[x:y]$. The point $[0:0:1]$ is the image of the zeros of $q$. So the map is onto. If there were a second singular point, $F$ restricted to the line through both points would have two double zeros. A form of degree $3$ in two variables with two double zeros is $0$. So $F$ would be divisible by a linear form.
+
+  *Step 3.* (3) implies (2). Put $s=1$. If $u(1,t),v(1,t),w(1,t)$ were all constant, then $u,v,w$ would be multiples of $s^3$, and they would have the common zero $(0,1)$. So the polynomials are not all constant. They have no common zero, and $F(u,v,w)=0$, since this polynomial is $0$ at all $t\in K$.
+
+  *Step 4.* (2) implies (1). If $F$ had no singular point, the partial derivatives would have no common zero except $0$. By [[geo.plane-curves.no-parametrisation]] $u,v,w$ would be constant. $\blacksquare$
+
+  *Remarks*
+
+  The twisted cubic has no singular point, because the vector $(s^3,s^2t,st^2,t^3)$ and its two partial derivatives span a plane at each point. It is not a plane curve.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.cubic-parametric
+requires:
+- atom: geo.plane-curves.no-parametrisation
+  capability: apply
+  reason: Exclude a parametrisation of a smooth cubic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $[0:0:1]$ is singular for $F$, then $F=z\,q(x,y)+c(x,y)$ with forms $q$ of degree $2$ and $c$ of degree
+    $3$, and $q$ and $c$ have no common zero except $(0,0)$.
+  title: From a singular point to a map
+- id: s2
+  output: (1) implies (3) and the additional claims.
+  title: All zeros are reached
+  after:
+  - s1
+- id: s3
+  output: (3) implies (2).
+  title: From forms to polynomials
+- id: s4
+  output: (2) implies (1).
+  title: From a parametrisation to a singular point
+hypotheses:
+- hypothesis: F is irreducible
+  used_in:
+  - s1
+  - s2
+- hypothesis: K has characteristic zero
+  used_in:
+  - s4

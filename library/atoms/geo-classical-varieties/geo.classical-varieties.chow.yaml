@@ -1,0 +1,31 @@
+id: geo.classical-varieties.chow
+kind: statement
+cluster: geo-classical-varieties
+status: draft
+title: Conics through four points that touch a line
+gist: Exactly two conics pass through four points and touch a given line.
+body: |-
+  Let $K$ be algebraically closed of characteristic $0$. A *conic* is a quadratic form $q\ne0$ in three variables up to a factor. It is *smooth* if its partial derivatives have no common zero except $0$. A conic $q$ *touches* a line $\ell\subset\mathbb P^2$ if $q$ is not $0$ on all of $\ell$ and has exactly one zero on $\ell$.
+
+  Let $P_1,\ldots,P_4\in\mathbb P^2$ be four points, no three of which lie on a line, and let $\ell$ be a line that contains none of them.
+
+  (a) Exactly two conics are $0$ at $P_1,\ldots,P_4$ and touch $\ell$.
+
+  (b) Both are smooth if and only if $\ell$ contains none of the three points in which the line $P_iP_j$ meets the line $P_kP_l$, where $\{i,j\}$ and $\{k,l\}$ is one of the three divisions of $\{1,2,3,4\}$ into two pairs.
+
+  The conics through the four points are found in [[x.geo.projective.pencil]], and the three points in (b) are studied in [[geo.projective.quadrilateral]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know points and lines of the projective plane.
+relations:
+- relation: uses
+  target: x.geo.projective.pencil
+  reason: There the conics through four points are written down.
+- relation: uses
+  target: geo.projective.quadrilateral
+  reason: The three points in (b) are the diagonal points of the four points.

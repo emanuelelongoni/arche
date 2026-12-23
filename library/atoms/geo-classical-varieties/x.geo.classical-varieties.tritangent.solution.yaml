@@ -1,0 +1,40 @@
+id: x.geo.classical-varieties.tritangent.solution
+kind: solution
+cluster: geo-classical-varieties
+status: draft
+title: Count in two ways
+gist: Every line lies in five such planes, and every such plane has three lines.
+body: |-
+  *The answer*
+
+  There are $45$ such planes, and $216$ pairs of lines without a common point.
+
+  *The argument*
+
+  *Step 1.* There are $45$ planes that contain three different lines of $S$. By [[geo.classical-varieties.plane-sections]] (c) a plane that contains two lines of $S$ contains exactly three. By [[geo.classical-varieties.twenty-seven]] each of the $27$ lines lies in exactly five such planes. So the number of pairs of a line and such a plane that contains it is $27\cdot5=135$. It is also three times the number of the planes.
+
+  *Step 2.* There are $216$ pairs of lines on $S$ without a common point. There are $\frac{27\cdot26}2=351$ pairs of lines on $S$. Each line meets ten others, so $\frac{27\cdot10}2=135$ pairs have a common point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.classical-varieties.tritangent
+requires:
+- atom: geo.classical-varieties.twenty-seven
+  capability: apply
+  reason: Use five planes for each line and ten lines that meet it.
+- atom: geo.classical-varieties.plane-sections
+  capability: apply
+  reason: Know that a plane with two lines has exactly three.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $45$ planes that contain three different lines of $S$.
+  title: Planes
+- id: s2
+  output: There are $216$ pairs of lines on $S$ without a common point.
+  title: Pairs of lines

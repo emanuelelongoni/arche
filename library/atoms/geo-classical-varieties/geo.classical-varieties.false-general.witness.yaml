@@ -1,0 +1,32 @@
+id: geo.classical-varieties.false-general.witness
+kind: witness
+cluster: geo-classical-varieties
+status: draft
+title: Four lines of one family, and a tangent
+gist: Four lines of one ruling are met by infinitely many lines, and a line that touches the quadric leaves only
+  one.
+body: |-
+  *Infinitely many.* On the quadric $x_0x_3=x_1x_2$ take four different lines $R_{[a:b]}$ of the first family of [[geo.classical-varieties.quadric-surface]]. No two of them meet. But every line $C_{[v]}$ of the second family meets all four.
+
+  *Only one.* Let $L_1=\{(v,0)\}$, $L_2=\{(0,v)\}$, $L_3=\{(v,v)\}$ with $v\in K^2$, and
+  $$L_4=\{(r+s,s,2r,2s):r,s\in K\}.$$
+  If a point of $L_4$ lies on $L_1$, then $2r=2s=0$. If it lies on $L_2$, then $s=r+s=0$. If it lies on $L_3$, then $s=2s$ and $r+s=2r$, so $r=s=0$. So no two of the four lines have a common point. By [[x.geo.classical-varieties.three-lines.solution]] the lines that meet $L_1,L_2,L_3$ are the $C_{[v]}$ on the quadric $x_0x_3=x_1x_2$. On $L_4$ we have $x_0x_3-x_1x_2=2(r+s)s-2rs=2s^2$. So $L_4$ has only the point $(1,0,2,0)$ in common with the quadric. The only $C_{[v]}$ through this point has $v=(1,0)$. So exactly one line meets all four.
+
+  *What is true*
+
+  By [[geo.classical-varieties.four-lines]] the number of lines is $2$ exactly if the determinant there is not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.classical-varieties.false-general
+requires:
+- atom: geo.classical-varieties.quadric-surface
+  capability: apply
+  reason: Take lines from one family of a quadric.
+- atom: x.geo.classical-varieties.three-lines.solution
+  capability: apply
+  reason: Know all lines that meet the first three.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,47 @@
+id: x.geo.classical-varieties.three-lines.solution
+kind: solution
+cluster: geo-classical-varieties
+status: draft
+title: The third line is the graph of a map
+gist: Coordinates adapted to the first two lines make the third one a diagonal.
+body: |-
+  *The answer*
+
+  In suitable coordinates $q=x_0x_3-x_1x_2$, the given lines are $R_{[1:0]}$, $R_{[0:1]}$ and $R_{[1:1]}$ in the notation of [[geo.classical-varieties.quadric-surface]], and the lines that meet all three are the $C_{[v]}$.
+
+  *The argument*
+
+  *Step 1.* There are coordinates in which $L_1=\{(v,0)\}$, $L_2=\{(0,v)\}$ and $L_3=\{(v,v)\}$, where $v$ runs through $K^2$. Let $V_i\subset K^4$ be the plane that belongs to $L_i$. As $L_1$ and $L_2$ have no common point, $K^4=V_1\oplus V_2$. As $L_3$ meets neither of them, the two projections of $V_3$ to $V_1$ and to $V_2$ are bijective. So $V_3=\{w+\varphi(w):w\in V_1\}$ with an isomorphism $\varphi:V_1\to V_2$. Take a basis of $V_1$ and its image under $\varphi$ as the basis of $K^4$.
+
+  *Step 2.* The forms that are $0$ on all three lines are the multiples of $q=x_0x_3-x_1x_2$. A quadratic form that is $0$ on $L_1$ and $L_2$ is $m_{00}x_0x_2+m_{01}x_0x_3+m_{10}x_1x_2+m_{11}x_1x_3$. On $(v,v)$ it is $m_{00}v_0^2+(m_{01}+m_{10})v_0v_1+m_{11}v_1^2$. This is $0$ for all $v$ exactly if $m_{00}=m_{11}=0$ and $m_{10}=-m_{01}$. The partial derivatives of $q$ are $x_3,-x_2,-x_1,x_0$, so the quadric is smooth. The three lines are $R_{[1:0]}$, $R_{[0:1]}$ and $R_{[1:1]}$.
+
+  *Step 3.* The lines that meet all three are the $C_{[v]}$. Each $C_{[v]}$ meets every $R_{[a:b]}$. Conversely let a line meet $L_1$ in $(w,0)$ and $L_2$ in $(0,w')$. These points are different, so the line consists of the points $(aw,bw')$. It contains a point $(v,v)$ with $v\ne0$. So $aw=bw'=v$, and $w$ and $w'$ are multiples of $v$. So the line is $C_{[v]}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.classical-varieties.three-lines
+requires:
+- atom: geo.classical-varieties.quadric-surface
+  capability: apply
+  reason: Recognise the lines of the two families.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are coordinates in which $L_1=\{(v,0)\}$, $L_2=\{(0,v)\}$ and $L_3=\{(v,v)\}$, where $v$ runs through
+    $K^2$.
+  title: Coordinates
+- id: s2
+  output: The forms that are $0$ on all three lines are the multiples of $q=x_0x_3-x_1x_2$.
+  title: The quadric
+  after:
+  - s1
+- id: s3
+  output: The lines that meet all three are the $C_{[v]}$.
+  title: The lines that meet all three
+  after:
+  - s1

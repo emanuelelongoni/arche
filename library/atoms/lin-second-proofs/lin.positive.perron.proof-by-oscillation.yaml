@@ -18,7 +18,7 @@ body: |-
   $$\frac{(Ax)_i}{(Ay)_i}=m+\frac{(Au)_i}{(Ay)_i}\ge m+\frac{\alpha\sigma(u)}{\beta\sigma(y)},\qquad\frac{(Ax)_i}{(Ay)_i}=M-\frac{(Aw)_i}{(Ay)_i}\le M-\frac{\alpha\sigma(w)}{\beta\sigma(y)}.$$
   As $u+w=(M-m)y$, the difference is at most $(M-m)-\frac\alpha\beta(M-m)$.
 
-  *Step 2.* Let $x_0$ be any positive column and $x_k=A^kx_0$. There is $\rho>0$ such that all numbers $\frac{(x_{k+1})_i}{(x_k)_i}$ differ from $\rho$ by at most $Cc^k$, with $C=M(x_1,x_0)-m(x_1,x_0)$. Let $m_k=m(x_{k+1},x_k)$ and $M_k=M(x_{k+1},x_k)$. By the first step, with $x=x_{k+1}$ and $y=x_k$, $m_k$ does not decrease, $M_k$ does not increase, and $M_k-m_k\le Cc^k$. So both have the same limit $\rho\ge m_0>0$, and $m_k\le\rho\le M_k$.
+  *Step 2.* For any positive column $x_0$ and $x_k=A^kx_0$ there is $\rho>0$ such that all numbers $\frac{(x_{k+1})_i}{(x_k)_i}$ differ from $\rho$ by at most $Cc^k$, with $C=M(x_1,x_0)-m(x_1,x_0)$. Let $m_k=m(x_{k+1},x_k)$ and $M_k=M(x_{k+1},x_k)$. By the first step, with $x=x_{k+1}$ and $y=x_k$, $m_k$ does not decrease, $M_k$ does not increase, and $M_k-m_k\le Cc^k$. So both have the same limit $\rho\ge m_0>0$, and $m_k\le\rho\le M_k$.
 
   *Step 3.* $v=\lim_{k\to\infty}\rho^{-k}x_k$ exists, has positive entries, and $Av=\rho v$. Let $v_k=\rho^{-k}x_k$. By the second step $\frac{(v_{k+1})_i}{(v_k)_i}=1+\delta_{k,i}$ with $|\delta_{k,i}|\le\frac C\rho c^k$. As $\sum_kc^k$ converges, the infinite product of the numbers $1+\delta_{k,i}$, which are positive, converges to a positive number. So $(v_k)_i$ has a positive limit. From $Av_k=\rho v_{k+1}$ we get $Av=\rho v$. $\blacksquare$
 
@@ -46,7 +46,8 @@ steps:
   output: For positive $x,y$ we have $m(x,y)\le m(Ax,Ay)\le M(Ax,Ay)\le M(x,y)$ and $M(Ax,Ay)-m(Ax,Ay)\le c\,(M(x,y)-m(x,y))$.
   title: One application
 - id: s2
-  output: Let $x_0$ be any positive column and $x_k=A^kx_0$.
+  output: For any positive column $x_0$ and $x_k=A^kx_0$ there is $\rho>0$ such that all numbers $\frac{(x_{k+1})_i}{(x_k)_i}$
+    differ from $\rho$ by at most $Cc^k$, with $C=M(x_1,x_0)-m(x_1,x_0)$.
   title: The number
   after:
   - s1
@@ -55,3 +56,12 @@ steps:
   title: The vector
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LinearSecond/Oscillation.lean
+  declaration: Arche.Lessons.LinearSecond.Oscillation.perron
+  scope: 'The full statement for a nonempty finite index set. The three steps of the text: the estimate of the least
+    and greatest ratios with the factor 1-α/β, where α and β are the least and greatest entries (oneApplication);
+    the common limit ρ of the two monotone sequences with the enclosure and the error Cc^k (theNumber); and the
+    convergence of ρ^{-k}A^k x₀ to a positive eigenvector for every positive x₀ (theVector). The infinite product
+    converges to a positive number because the logarithms of its factors are summable. The remark on Hilbert''s
+    metric is not formalised.'

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Take the vertices $r_1,\ldots,r_m$, $c_1,\ldots,c_n$, $s_1,\ldots,s_m$, an edge $r_i\to c_l$ with the weight $a_{il}$ and an edge $c_l\to s_j$ with the weight $b_{lj}$ for all $i,j,l$. The sum of the weights of the paths from $r_i$ to $s_j$ is the entry $(i,j)$ of $AB$. There are no directed cycles. So by [[comb.tableaux.paths]]
+  *Step 1.* $\det(AB)$ is the sum of $\operatorname{sgn}(\sigma)w(p_1)\cdots w(p_m)$ over the permutations $\sigma$ and the families of paths $p_i$ from $r_i$ to $s_{\sigma(i)}$ without common vertices, in the graph with the edges $r_i\to c_l$ of weight $a_{il}$ and $c_l\to s_j$ of weight $b_{lj}$. The vertices are $r_1,\ldots,r_m$, $c_1,\ldots,c_n$, $s_1,\ldots,s_m$, there is one edge of each kind for all $i,j,l$, and the weight $w$ of a path is the product of the weights of its edges. The sum of the weights of the paths from $r_i$ to $s_j$ is the entry $(i,j)$ of $AB$. There are no directed cycles. So by [[comb.tableaux.paths]]
   $$\det(AB)=\sum_\sigma\operatorname{sgn}(\sigma)\sum_{(p_1,\ldots,p_m)}w(p_1)\cdots w(p_m),$$
   where $p_i$ runs from $r_i$ to $s_{\sigma(i)}$ and the paths have no common vertices.
 
@@ -39,11 +39,23 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Take the vertices $r_1,\ldots,r_m$, $c_1,\ldots,c_n$, $s_1,\ldots,s_m$, an edge $r_i\to c_l$ with the
-    weight $a_{il}$ and an edge $c_l\to s_j$ with the weight $b_{lj}$ for all $i,j,l$.
+  output: $\det(AB)$ is the sum of $\operatorname{sgn}(\sigma)w(p_1)\cdots w(p_m)$ over the permutations $\sigma$
+    and the families of paths $p_i$ from $r_i$ to $s_{\sigma(i)}$ without common vertices, in the graph with the
+    edges $r_i\to c_l$ of weight $a_{il}$ and $c_l\to s_j$ of weight $b_{lj}$.
   title: The graph
 - id: s2
   output: The right side is $\sum_S\det A_S\det B_S$.
   title: Disjoint families
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LinearSecond/CauchyBinetPaths.lean
+  declaration: Arche.Lessons.LinearSecond.CauchyBinetPaths.cauchyBinet
+  scope: The formula over every commutative ring, for all m and n; the cases m=n and m>n of the statement are the
+    declarations square and tooFew. The layered graph is a directed graph with its paths and edge weights; that
+    it has no directed cycles, that its paths from r_i to s_j are given by their middle points, and that paths of
+    a family meet only in the middle layer is proved. The certificate of comb.tableaux.paths takes the properties
+    of the exchange of two meeting paths as hypotheses; here the exchange is constructed for this graph and all
+    these properties are proved. Then σ=πτ splits the disjoint families into S, τ and π. The path determinant is
+    certified for rings in the lowest universe; the last step passes to all rings by substituting the entries for
+    indeterminates.

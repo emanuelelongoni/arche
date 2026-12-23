@@ -1,0 +1,77 @@
+id: ana.cstar.finite.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: One copy of each irreducible space
+gist: On the sum of the different irreducible representations the commutant is as small as possible, so the algebra
+  is as large as possible.
+body: |-
+  *The idea*
+
+  A space on which $A$ acts splits into irreducible pieces. If we keep one piece of each type, the operators that commute with $A$ are only the scalars on each piece. By the bicommutant theorem $A$ contains everything that commutes with these.
+
+  *The argument*
+
+  A representation of $A$ on $H\ne0$ is called *irreducible* if $0$ and $H$ are the only subspaces that are mapped to themselves by $A$. Two representations are called *equivalent* if there is a unitary map between the spaces that commutes with the action of $A$.
+
+  *Step 1.* There is an injective representation of $A$ on a space $H$ of finite dimension, and $H$ is an orthogonal sum of subspaces on which $A$ acts irreducibly. The first assertion is in [[ana.cstar.representation]]. If a subspace $E$ is mapped to itself by $A$, then so is its orthogonal complement, because $\langle ay,x\rangle=\langle y,a^*x\rangle=0$ for $x\in E$ and $y$ perpendicular to $E$. So the second assertion follows by induction on the dimension.
+
+  *Step 2.* Let $A$ act irreducibly on $H_1$ and $H_2$, and let $T:H_1\to H_2$ be linear with $Ta=aT$ for all $a\in A$. If $H_1$ and $H_2$ are not equivalent, then $T=0$. If $H_1=H_2$, then $T$ is a scalar. First let $H_1=H_2$. As $H_1$ is a complex space of finite dimension and not $0$, $T$ has an eigenvalue. The eigenspace is mapped to itself by $A$, so it is all of $H_1$, and $T$ is a scalar. Now let $T:H_1\to H_2$. From $Ta^*=a^*T$ we get $aT^*=T^*a$ for all $a\in A$. So $T^*T$ commutes with $A$, so it is a scalar $c\ge0$. If $T\ne0$, then $c>0$, and $c^{-1/2}T$ preserves the inner product. Its image is mapped to itself by $A$ and is not $0$, so it is $H_2$. Hence $H_1$ and $H_2$ are equivalent.
+
+  *Step 3.* There are irreducible representations of $A$ on spaces $H_1,\ldots,H_k$, no two of them equivalent, such that $A$ acts injectively on $H'=H_1\oplus\cdots\oplus H_k$. Choose one piece of each type in the decomposition of the first step. If $a\in A$ acts as $0$ on $H'$, then it acts as $0$ on all pieces, because equivalent pieces have the same kernel. So $a=0$.
+
+  *Step 4.* The algebra $A$ is isomorphic to $M_{n_1}\times\cdots\times M_{n_k}$ with $n_i=\dim H_i$. Regard $A$ as an algebra of operators on $H'$. An operator $T$ on $H'$ is a matrix of maps $T_{ij}:H_j\to H_i$, and it commutes with $A$ if and only if all $T_{ij}$ do. By the second step $A'$ consists of the operators that are a scalar on each $H_i$ and map each $H_i$ to itself. So $A''$ consists of all operators that map each $H_i$ to itself. By [[ana.cstar.bicommutant]] $A=A''$. So $A$ is the product of the algebras of all operators on the $H_i$. The isomorphism preserves the norm by [[ana.cstar.identity]].
+
+  *Step 5.* The numbers $n_1,\ldots,n_k$ are determined by $A$ up to order. In $B=M_{n_1}\times\cdots\times M_{n_k}$ the elements that commute with all others are the families of scalar matrices. Among them the elements $p\ne0$ with $p^2=p$ that are not a sum of two others of this kind are the families $p_i$ with the identity matrix at the place $i$ and $0$ at all other places. So the set $\{p_1,\ldots,p_k\}$ is determined by the algebra. The space $p_iB$ has the dimension $n_i^2$. An isomorphism respects all of this. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.finite
+requires:
+- atom: ana.cstar.finite
+  capability: read
+  reason: Know the claim.
+- atom: ana.cstar.representation
+  capability: apply
+  reason: Let the algebra act on a space of finite dimension.
+- atom: ana.cstar.bicommutant
+  capability: apply
+  reason: Recover the algebra from its commutant.
+- atom: ana.cstar.identity
+  capability: apply
+  reason: See that an injective homomorphism preserves the norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an injective representation of $A$ on a space $H$ of finite dimension, and $H$ is an orthogonal
+    sum of subspaces on which $A$ acts irreducibly.
+  title: A sum of irreducible spaces
+- id: s2
+  output: Let $A$ act irreducibly on $H_1$ and $H_2$, and let $T:H_1\to H_2$ be linear with $Ta=aT$ for all $a\in
+    A$.
+  title: Maps between irreducible spaces
+- id: s3
+  output: There are irreducible representations of $A$ on spaces $H_1,\ldots,H_k$, no two of them equivalent, such
+    that $A$ acts injectively on $H'=H_1\oplus\cdots\oplus H_k$.
+  title: One copy of each is enough
+  after:
+  - s1
+- id: s4
+  output: The algebra $A$ is isomorphic to $M_{n_1}\times\cdots\times M_{n_k}$ with $n_i=\dim H_i$.
+  title: The algebra is a product
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The numbers $n_1,\ldots,n_k$ are determined by $A$ up to order.
+  title: The sizes are determined
+hypotheses:
+- hypothesis: A has finite dimension
+  used_in:
+  - s1
+  - s4

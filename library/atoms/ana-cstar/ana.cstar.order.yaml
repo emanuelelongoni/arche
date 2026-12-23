@@ -1,0 +1,30 @@
+id: ana.cstar.order
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Rules for inequalities
+gist: Inequalities may be multiplied from both sides by an element and its adjoint, inverted, and under a square
+  root sign.
+body: |-
+  Let $A$ be a $C^*$-algebra and $a,b\in A$ self-adjoint.
+
+  (a) If $a\le b$ and $x\in A$, then $x^*ax\le x^*bx$.
+
+  (b) $-\|a\|\le a\le\|a\|$. If $0\le a\le b$, then $\|a\|\le\|b\|$.
+
+  (c) If $0\le a\le b$ and $a$ is invertible, then $b$ is invertible and $0\le b^{-1}\le a^{-1}$.
+
+  (d) If $0\le a\le b$, then $\sqrt a\le\sqrt b$.
+
+  There is no such rule for squares, not even for $2$ by $2$ matrices: see [[lin.inequalities.false-square]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.positive
+  capability: read
+  reason: Know the order of the self-adjoint elements.
+- atom: lin.inequalities.root-monotone
+  capability: recognise
+  reason: See the rule for square roots of matrices.

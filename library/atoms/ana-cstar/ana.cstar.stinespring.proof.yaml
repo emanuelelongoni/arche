@@ -1,0 +1,78 @@
+id: ana.cstar.stinespring.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: Sums of pairs as vectors
+gist: Finite sums of pairs of an element and a vector get an inner product from the map, and the algebra acts on
+  the first entry.
+body: |-
+  *The idea*
+
+  If $\phi(a)=V^*\pi(a)V$, then $\langle\pi(a)Vx,\pi(b)Vy\rangle=\langle\phi(b^*a)x,y\rangle$. So the inner products of the vectors $\pi(a)Vx$ are known in advance. We take symbols for these vectors and define the inner product by this formula.
+
+  *The argument*
+
+  *Step 1.* If $\phi(a)=V^*\pi(a)V$ for all $a$, then $\phi$ is completely positive. The sum in the definition is $\bigl\|\sum_j\pi(a_j)Vx_j\bigr\|^2$.
+
+  *Step 2.* Let $\phi$ be completely positive, and let $W$ be the vector space of all functions $w:A\to H$ that are $0$ except at finitely many elements of $A$. Then $\langle w,z\rangle=\sum_{a,b\in A}\langle\phi(b^*a)w(a),z(b)\rangle$ is linear in $w$, satisfies $\langle z,w\rangle=\overline{\langle w,z\rangle}$, and $\langle w,w\rangle\ge0$. The last claim is the hypothesis. As $\langle w+\lambda z,w+\lambda z\rangle$ is real for $\lambda=1$ and $\lambda=i$, the second claim follows. So the inequality of Cauchy and Schwarz holds, and $N=\{w:\langle w,w\rangle=0\}$ is a subspace that is perpendicular to $W$. Let $K$ be the completion of $W/N$. For $a\in A$ and $x\in H$ let $[a,x]\in K$ be the class of the function with the value $x$ at $a$ and $0$ elsewhere. Then
+  $$\langle[a,x],[b,y]\rangle=\langle\phi(b^*a)x,y\rangle.$$
+  This shows that $[a,x]$ is linear in $a$ and in $x$, because the right side is, and the $[b,y]$ span a dense subspace.
+
+  *Step 3.* There is a representation $\pi$ of $A$ on $K$ with $\pi(c)[a,x]=[ca,x]$. For $c\in A$ and a finite sum $w=\sum_j[a_j,x_j]$ we have to bound $w'=\sum_j[ca_j,x_j]$. By [[ana.cstar.positive]] $\|c\|^2-c^*c=k^2$ with $k=k^*$, because its spectrum is in $[0,\infty)$. So
+  $$\|c\|^2\|w\|^2-\|w'\|^2=\sum_{i,j}\langle\phi(a_i^*k^2a_j)x_j,x_i\rangle=\sum_{i,j}\langle\phi((ka_i)^*(ka_j))x_j,x_i\rangle\ge0.$$
+  Hence $\pi(c)$ is well defined on the span of the $[a,x]$ and extends to $K$ with $\|\pi(c)\|\le\|c\|$. The rules $\pi(cc')=\pi(c)\pi(c')$ and $\pi(1)=1$ are clear. And $\langle\pi(c)[a,x],[b,y]\rangle=\langle\phi(b^*ca)x,y\rangle=\langle[a,x],\pi(c^*)[b,y]\rangle$.
+
+  *Step 4.* The map $Vx=[1,x]$ is bounded, $\phi(a)=V^*\pi(a)V$, and $(K,\pi,V)$ is minimal. We have $\|Vx\|^2=\langle\phi(1)x,x\rangle\le\|\phi(1)\|\,\|x\|^2$. And $\langle\pi(a)Vx,Vy\rangle=\langle[a,x],[1,y]\rangle=\langle\phi(a)x,y\rangle$. The vectors $\pi(a)Vx=[a,x]$ span a dense subspace of $K$.
+
+  *Step 5.* Two minimal triples are related by exactly one unitary map as in (b), and $\phi(1)=1$ if and only if $V$ preserves the inner product. The map $U$ must send $\pi_1(a)V_1x$ to $\pi_2(a)V_2x$. In both spaces the inner product of the vectors for $(a,x)$ and $(b,y)$ is $\langle\phi(b^*a)x,y\rangle$. So $U$ is well defined on the span of these vectors and preserves the inner product. It extends to $K_1$, and it is onto because its image is complete and dense. With $a=1$ we get $UV_1=V_2$, and $U\pi_1(a)=\pi_2(a)U$ holds on the vectors $\pi_1(b)V_1x$. Finally $\phi(1)=V^*V$, and $V^*V=1$ means $\langle Vx,Vy\rangle=\langle x,y\rangle$ for all $x,y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.stinespring
+requires:
+- atom: ana.cstar.stinespring
+  capability: read
+  reason: Know what is to be constructed.
+- atom: ana.cstar.positive
+  capability: apply
+  reason: Write $\|c\|^2-c^*c$ as a square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\phi(a)=V^*\pi(a)V$ for all $a$, then $\phi$ is completely positive.
+  title: The easy direction
+- id: s2
+  output: Let $\phi$ be completely positive, and let $W$ be the vector space of all functions $w:A\to H$ that are
+    $0$ except at finitely many elements of $A$.
+  title: The inner product
+- id: s3
+  output: There is a representation $\pi$ of $A$ on $K$ with $\pi(c)[a,x]=[ca,x]$.
+  title: The action
+  after:
+  - s2
+- id: s4
+  output: The map $Vx=[1,x]$ is bounded, $\phi(a)=V^*\pi(a)V$, and $(K,\pi,V)$ is minimal.
+  title: The operator V
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Two minimal triples are related by exactly one unitary map as in (b), and $\phi(1)=1$ if and only if $V$
+    preserves the inner product.
+  title: Uniqueness and the case φ(1) = 1
+  after:
+  - s4
+hypotheses:
+- hypothesis: φ is completely positive
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: A has an identity
+  used_in:
+  - s4

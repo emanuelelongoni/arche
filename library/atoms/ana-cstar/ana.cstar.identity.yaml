@@ -1,0 +1,29 @@
+id: ana.cstar.identity
+kind: statement
+cluster: ana-cstar
+status: draft
+title: The algebra determines the norm
+gist: In a C*-algebra the norm can be computed from products, conjugates and inverses, so there is no choice.
+body: |-
+  A *homomorphism of $C^*$-algebras* is here a linear map $\pi:A\to B$ between $C^*$-algebras with $\pi(ab)=\pi(a)\pi(b)$, $\pi(a^*)=\pi(a)^*$ and $\pi(1)=1$. Nothing is assumed about its continuity.
+
+  (a) Let $A$ be a $C^*$-algebra. For every $a\in A$
+  $$\|a\|^2=\max\{|\lambda|:\lambda\in\mathbb C,\ \lambda-a^*a\text{ is not invertible}\}.$$
+  So a complex algebra with a given map $a\mapsto a^*$ has at most one norm that makes it a $C^*$-algebra.
+
+  (b) Every homomorphism $\pi:A\to B$ of $C^*$-algebras satisfies $\|\pi(a)\|\le\|a\|$ for all $a\in A$.
+
+  (c) If $\pi$ is injective, then $\|\pi(a)\|=\|a\|$ for all $a\in A$, and $\pi(A)$ is closed in $B$.
+
+  The map $a\mapsto a^*$ is part of the data. The algebra alone, without this map, does not determine the norm.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know what a $C^*$-algebra is.
+- atom: ana.banach-algebras.spectrum
+  capability: read
+  reason: Know the spectrum and its largest absolute value.

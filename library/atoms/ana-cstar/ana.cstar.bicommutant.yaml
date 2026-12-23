@@ -1,0 +1,30 @@
+id: ana.cstar.bicommutant
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Von Neumann's bicommutant theorem
+gist: An operator that commutes with everything that commutes with an algebra can be approximated by the algebra
+  on finitely many vectors.
+body: |-
+  Let $H$ be a complex Hilbert space, and let $M$ be a set of bounded operators on $H$ that contains the identity operator and with $S$ and $T$ also $S+T$, $ST$, $S^*$ and $\lambda S$ for $\lambda\in\mathbb C$. The *commutant* $M'$ is the set of all bounded operators that commute with all elements of $M$, and $M''=(M')'$ is the *bicommutant*.
+
+  For a bounded operator $T$ on $H$ the following are equivalent.
+
+  (a) $T\in M''$.
+
+  (b) For all $x_1,\ldots,x_n\in H$ and $\varepsilon>0$ there is $S\in M$ with $\|Tx_i-Sx_i\|<\varepsilon$ for $i=1,\ldots,n$.
+
+  (c) For all $x_1,\ldots,x_n,y_1,\ldots,y_n\in H$ and $\varepsilon>0$ there is $S\in M$ with $|\langle Tx_i-Sx_i,y_i\rangle|<\varepsilon$ for $i=1,\ldots,n$.
+
+  Condition (b) says that $T$ is in the closure of $M$ for the *strong* topology, and (c) says this for the *weak* topology of operators. If $H$ has finite dimension, then $M''=M$. The identity operator must be in $M$: see [[ana.cstar.false-bicommutant]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know the bounded operators on a Hilbert space with the adjoint.
+- atom: ring.noncomm.double-centraliser
+  capability: recognise
+  reason: Compare with the theorem for spaces of finite dimension.

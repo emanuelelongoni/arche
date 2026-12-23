@@ -1,0 +1,78 @@
+id: ana.cstar.order.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: Reduce to a comparison with the identity
+gist: Divide by the root of the larger element on both sides, then the question is about the norm of one element.
+body: |-
+  *The idea*
+
+  If $b$ is invertible, then $a\le b$ means $b^{-1/2}ab^{-1/2}\le1$. An inequality with $1$ on the right side is a statement on the spectrum of one element.
+
+  *The argument*
+
+  *Step 1.* If $a\le b$, then $x^*ax\le x^*bx$ for every $x\in A$. By [[ana.cstar.positive]] $b-a=c^2$ with $c=c^*$. So $x^*bx-x^*ax=(cx)^*(cx)\ge0$.
+
+  *Step 2.* We have $-\|a\|\le a\le\|a\|$, and $0\le a\le b$ implies $\|a\|\le\|b\|$. The spectrum of $a$ lies in $[-\|a\|,\|a\|]$, so the spectra of $\|a\|-a$ and $\|a\|+a$ are in $[0,\infty)$. If $0\le a\le b$, then $a\le b\le\|b\|$. So $\sigma(a)\subseteq[0,\|b\|]$, and the norm of $a$ is the largest spectral value.
+
+  *Step 3.* If $0\le a\le b$ and $a$ is invertible, then $b$ is invertible and $0\le b^{-1}\le a^{-1}$. The spectrum of $a$ is compact and does not contain $0$. So $a\ge\varepsilon$ for some real $\varepsilon>0$, and $b\ge\varepsilon$. Hence $b$ is invertible, and $b^{-1/2}=\frac1{\sqrt b}$ is defined. By the first step $b^{-1/2}ab^{-1/2}\le1$. Let $x=a^{1/2}b^{-1/2}$. Then $x^*x\le1$, so $\|x\|\le1$ and $\|xx^*\|\le1$. So $a^{1/2}b^{-1}a^{1/2}=xx^*\le1$. By the first step with $a^{-1/2}$ on both sides $b^{-1}\le a^{-1}$.
+
+  *Step 4.* If $0\le a\le b$ and $b$ is invertible, then $\sqrt a\le\sqrt b$. By the first step $b^{-1/2}ab^{-1/2}\le1$, so $x=a^{1/2}b^{-1/2}$ has $\|x\|\le1$. Let $c=b^{-1/4}$ and $y=ca^{1/2}c$. The elements $x=(a^{1/2}c)\,c$ and $y=c\,(a^{1/2}c)$ have the same spectral values different from $0$: if $\lambda\ne0$ and $\lambda-uv$ is invertible, then so is $\lambda-vu$, with the inverse $\lambda^{-1}(1+v(\lambda-uv)^{-1}u)$. So all spectral values of $y$ have an absolute value of at most $\|x\|\le1$. As $y$ is self-adjoint, $y\le1$. Multiply by $b^{1/4}$ on both sides: $a^{1/2}\le b^{1/2}$.
+
+  *Step 5.* If $0\le a\le b$, then $\sqrt a\le\sqrt b$. For every real $\varepsilon>0$ we have $a\le b+\varepsilon$, and $b+\varepsilon$ is invertible. By the fourth step $\sqrt{b+\varepsilon}-\sqrt a\ge0$. For $\varepsilon\to0$ the functions $\sqrt{\lambda+\varepsilon}$ converge to $\sqrt\lambda$ uniformly on $\sigma(b)$. So $\sqrt{b+\varepsilon}\to\sqrt b$, and the set of positive elements is closed [[ana.cstar.positive]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.order
+requires:
+- atom: ana.cstar.order
+  capability: read
+  reason: Know the four rules.
+- atom: ana.cstar.positive
+  capability: apply
+  reason: Write positive elements as squares and as $x^*x$.
+- atom: ana.banach-algebras.calculus
+  capability: apply
+  reason: Compute with functions of one element.
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Know that a self-adjoint element has a norm equal to its spectral radius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a\le b$, then $x^*ax\le x^*bx$ for every $x\in A$.
+  title: Multiplication from both sides
+- id: s2
+  output: We have $-\|a\|\le a\le\|a\|$, and $0\le a\le b$ implies $\|a\|\le\|b\|$.
+  title: Norms
+- id: s3
+  output: If $0\le a\le b$ and $a$ is invertible, then $b$ is invertible and $0\le b^{-1}\le a^{-1}$.
+  title: Inverses
+  after:
+  - s1
+- id: s4
+  output: If $0\le a\le b$ and $b$ is invertible, then $\sqrt a\le\sqrt b$.
+  title: Square roots of invertible elements
+  after:
+  - s1
+  - s2
+- id: s5
+  output: If $0\le a\le b$, then $\sqrt a\le\sqrt b$.
+  title: Square roots in general
+  after:
+  - s4
+hypotheses:
+- hypothesis: 0 ≤ a ≤ b
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: a is invertible, in (c)
+  used_in:
+  - s3

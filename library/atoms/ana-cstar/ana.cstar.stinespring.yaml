@@ -1,0 +1,32 @@
+id: ana.cstar.stinespring
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Stinespring's theorem
+gist: A completely positive map is a representation on a larger space, seen through one operator.
+body: |-
+  Let $A$ be a $C^*$-algebra, $H$ a complex Hilbert space and $\phi$ a linear map from $A$ to the bounded operators on $H$. We call $\phi$ *completely positive* if for all $n\ge1$, $a_1,\ldots,a_n\in A$ and $x_1,\ldots,x_n\in H$
+  $$\sum_{i,j=1}^n\langle\phi(a_i^*a_j)x_j,x_i\rangle\ge0.$$
+
+  (a) The map $\phi$ is completely positive if and only if there are a Hilbert space $K$, a representation $\pi$ of $A$ on $K$ and a bounded linear map $V:H\to K$ with
+  $$\phi(a)=V^*\pi(a)V\qquad\text{for all }a\in A.$$
+
+  (b) In this case $K$ can be chosen *minimal*: the vectors $\pi(a)Vx$ with $a\in A$ and $x\in H$ span a dense subspace of $K$. If $(K_1,\pi_1,V_1)$ and $(K_2,\pi_2,V_2)$ are minimal, there is exactly one unitary map $U:K_1\to K_2$ with $UV_1=V_2$ and $U\pi_1(a)=\pi_2(a)U$ for all $a\in A$.
+
+  (c) $\phi(1)=1$ if and only if $V$ preserves the inner product.
+
+  For $H=\mathbb C$ a map $\phi$ with $\phi(1)=1$ is completely positive if and only if it is a state, and the theorem is the construction of Gelfand, Naimark and Segal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.representation
+  capability: read
+  reason: Know representations on a Hilbert space.
+- atom: ana.quantum.kraus
+  capability: recognise
+  reason: See the case of matrices.
+- atom: ana.banach-algebras.states
+  capability: recognise
+  reason: See the case of a state, where the space is $\mathbb C$.

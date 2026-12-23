@@ -1,0 +1,18 @@
+id: ring.dimension.polynomials
+kind: statement
+cluster: ring-dimension
+status: draft
+title: One more variable, one more dimension
+gist: Over a Noetherian ring a new variable raises the dimension by exactly one.
+body: |-
+  Let $R\ne0$ be a commutative Noetherian ring, and let $\dim R$ be the supremum of the heights of its prime ideals. Then
+  $$\dim R[X]=\dim R+1.$$
+  More precisely let $Q$ be a prime ideal of $R[X]$ and $P=Q\cap R$. Then $\operatorname{ht}Q=\operatorname{ht}P$ if $Q=PR[X]$, and $\operatorname{ht}Q=\operatorname{ht}P+1$ otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.height
+  capability: read
+  reason: Know height and the number of generators.

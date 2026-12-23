@@ -1,0 +1,49 @@
+id: ring.dimension.transcendence.proof
+kind: proof
+cluster: ring-dimension
+status: draft
+title: Compare with a polynomial ring
+gist: The ring is integral over a polynomial ring, and there a prime ideal of height one is given by one equation.
+body: |-
+  *The idea*
+
+  Let $S=K[y_1,\ldots,y_m]\subseteq A$ be a polynomial ring over which $A$ is integral.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ring.comm.dimension]] $\dim A=\dim S=m$. The elements $y_1,\ldots,y_m$ are algebraically independent, and all elements of $A$ are algebraic over the field $K(y_1,\ldots,y_m)$. So $m=d$, because any two such maximal independent systems have the same number of elements.
+
+  *Step 2.* If $\operatorname{ht}P=1$, then $\dim A/P=d-1$. By [[ring.dimension.going-down]] $\mathfrak p=P\cap S$ has the height $1$, because $S$ is integrally closed. As $S$ has unique factorisation, $\mathfrak p$ contains an irreducible $f$, and $\mathfrak p=(f)$. Some variable occurs in $f$, say $y_m$. Then no nonzero polynomial in $y_1,\ldots,y_{m-1}$ is divisible by $f$, and $y_m$ is algebraic over these modulo $f$. So $\dim S/(f)=m-1$ by (a). The ring $A/P$ is integral over $S/\mathfrak p$, so it has the same dimension.
+
+  *Step 3.* Part (b) holds. Use induction on $h=\operatorname{ht}P$. For $h=0$ we have $P=0$. For $h\ge1$ take a chain $0=P_0\subset P_1\subset\cdots\subset P_h=P$. Then $\operatorname{ht}P_1=1$, since otherwise the chain could be made longer. In $A/P_1$ the image of $P$ has the height $h-1$: it is at least that, and a longer chain would give a longer one in $A$. By induction and the second step $\dim A/P=\dim A/P_1-(h-1)=d-h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.dimension.transcendence
+requires:
+- atom: ring.comm.normalisation
+  capability: apply
+  reason: Find the polynomial ring.
+- atom: ring.dimension.going-down
+  capability: apply
+  reason: Compare heights in both rings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The dimension
+- id: s2
+  output: If $\operatorname{ht}P=1$, then $\dim A/P=d-1$.
+  title: Height one
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All heights
+  after:
+  - s2

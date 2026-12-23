@@ -1,0 +1,62 @@
+id: grp.induction.brauer.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: First almost elementary groups, then elementary ones
+gist: Counting fixed cosets modulo each prime gives the constant one from groups with a cyclic normal part, and
+  Clifford's theorem reduces these to direct products.
+body: |-
+  *The idea*
+
+  As in Artin's theorem it is enough to obtain the constant function $1$. Call a finite group $H$ *almost elementary* if it has a cyclic normal subgroup $C$ whose order is prime to a prime $p$ such that $H/C$ is a $p$-group. Then $C$ consists of the elements of $H$ whose order is prime to $p$. Subgroups of almost elementary groups are almost elementary: take $C\cap H'$.
+
+  *The argument*
+
+  *Step 1.* Let $S$ be a finite set and $R$ a set of functions $S\to\mathbb Z$ that is closed under sums, differences and products. If for each $x\in S$ and each prime $p$ there is $f\in R$ with $p\nmid f(x)$, then $1\in R$. For fixed $x$ the values $f(x)$ form a subgroup of $\mathbb Z$ that is contained in no $p\mathbb Z$. So it is $\mathbb Z$, and there is $f_x\in R$ with $f_x(x)=1$. The product $\prod_x(1-f_x)$ is $0$. Expand it: $1$ is a sum of products of the $f_x$ with signs.
+
+  *Step 2.* The constant $1$ on $G$ is a sum with integer coefficients of characters $\operatorname{Ind}_H^G1_H$ with almost elementary $H$. These sums form a set $R$ as in the first step, by [[grp.induction.decomposition]] (c). Let $x\in G$ and $p$ be given. Let $C$ be the subgroup of the elements of $\langle x\rangle$ whose order is prime to $p$, let $L$ be the normaliser of $C$, and let $H/C$ be a Sylow $p$-subgroup of $L/C$. Then $H$ is almost elementary. The value of $\operatorname{Ind}1_H$ at $x$ is the number of cosets $Hg$ with $Hgx=Hg$, that is, $gxg^{-1}\in H$. For such $g$ the group $gCg^{-1}$ lies in $H$ and has an order prime to $p$. So it is contained in $C$, hence equal to $C$, and $g\in L$. On the cosets $Hg$ with $g\in L$ the group $C$ acts trivially, as $Hgc=H(gcg^{-1})g=Hg$. So $\langle x\rangle$ acts on these $[L:H]$ cosets through the $p$-group $\langle x\rangle/C$. The number of fixed cosets is congruent to $[L:H]$ modulo $p$, and this is not divisible by $p$.
+
+  *Step 3.* If $G$ is almost elementary but not elementary, the constant $1$ on $G$ is a sum with integer coefficients of characters induced from proper subgroups. Let $C$ and $p$ be as in the definition, and let $P$ be a Sylow $p$-subgroup, so $G=CP$ and $C\cap P=1$. Let $Z$ be the group of the elements of $C$ that commute with $P$. As $G$ is not elementary, $Z\ne C$. So $E=ZP$ is a proper subgroup. By [[grp.induction.decomposition]] (a), and since $G=EC$ and $E\cap C=Z$, the restriction of $\operatorname{Ind}_E^G1$ to $C$ is $\operatorname{Ind}_Z^C1$. By Frobenius reciprocity it contains $1_C$ exactly once, and all its constituents are trivial on $Z$. Also $\operatorname{Ind}_E^G1$ contains $1_G$. Let $\chi\ne1_G$ be another irreducible constituent, and let $\lambda$ be a constituent of $\operatorname{Res}_C\chi$. Then $\lambda\ne1_C$, and $\lambda$ is trivial on $Z$. Suppose that $\lambda^g=\lambda$ for all $g\in G$. Let $K$ be the kernel of $\lambda$. For $c\in C$ and $u\in P$ then $ucu^{-1}\in cK$. So $P$ acts on the set $cK$ by conjugation. Its number of elements is prime to $p$, so there is a fixed element, which lies in $Z$. So $C=ZK=K$, a contradiction. So the stabiliser of $\lambda$ is a proper subgroup, and by [[grp.induction.clifford]] $\chi$ is induced from it. Subtract all these $\chi$ from $\operatorname{Ind}_E^G1$.
+
+  *Step 4.* The theorem holds. By the second step and [[grp.induction.decomposition]] (b), multiplied with $\chi$, every character $\chi$ is a sum with integer coefficients of characters induced from almost elementary subgroups. If such a subgroup is not elementary, the third step, multiplied in the same way, leads to proper subgroups, which are again almost elementary. After finitely many steps only elementary subgroups are left. These are nilpotent. So by [[grp.induction.monomial]] their irreducible characters are induced from characters of degree $1$ of subgroups, and subgroups of elementary groups are elementary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.brauer
+requires:
+- atom: grp.induction.clifford
+  capability: apply
+  reason: Induce characters from a proper stabiliser.
+- atom: grp.induction.monomial
+  capability: apply
+  reason: Reduce to characters of degree one.
+- atom: grp.induction.decomposition
+  capability: apply
+  reason: Multiply and restrict induced characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S$ be a finite set and $R$ a set of functions $S\to\mathbb Z$ that is closed under sums, differences
+    and products.
+  title: A ring of integer functions
+- id: s2
+  output: The constant $1$ on $G$ is a sum with integer coefficients of characters $\operatorname{Ind}_H^G1_H$ with
+    almost elementary $H$.
+  title: The constant one
+  after:
+  - s1
+- id: s3
+  output: If $G$ is almost elementary but not elementary, the constant $1$ on $G$ is a sum with integer coefficients
+    of characters induced from proper subgroups.
+  title: One step down
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s2
+  - s3

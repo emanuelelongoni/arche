@@ -1,0 +1,40 @@
+id: grp.induction.clifford.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: The group permutes the isotypic parts
+gist: The parts of the space that belong to the different characters of the normal subgroup are permuted transitively,
+  and such a space is an induced one.
+body: |-
+  *The idea*
+
+  An element $g$ sends a subspace that is invariant under $N$ to another one, because $N$ is normal.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $V_{\theta'}$ be the sum of the subrepresentations of $\operatorname{Res}_NV$ with the irreducible character $\theta'$. By complete reducibility and Schur's lemma $V$ is the direct sum of these spaces. If $U\subseteq V$ is invariant under $N$ with the character $\theta'$, then for $y\in N$ we have $y\cdot gu=g\cdot(g^{-1}yg)u$. So $gU$ is invariant with the character $y\mapsto\theta'(g^{-1}yg)$. So $gV_\theta=V_{\theta^{g^{-1}}}$. The sum of all $gV_\theta$ is invariant under $G$ and not $0$, so it is $V$. So exactly the conjugates of $\theta$ occur. All $gV_\theta$ have the same dimension, and all $\theta_i$ have the same degree. So all multiplicities are equal. The number of conjugates is the index of the stabiliser $T$.
+
+  *Step 2.* Part (b) holds. $V_\theta$ is invariant under $T$. Let $\pi:V\to V_\theta$ be the projection along the other parts. It commutes with $T$, since $T$ permutes the other parts. For $v\in V$ let $f_v(g)=\pi(gv)$. Then $f_v(sg)=s\cdot f_v(g)$ for $s\in T$, so $f_v\in\operatorname{Ind}_T^GV_\theta$, and $v\mapsto f_v$ commutes with $G$. If $f_v=0$, then all components of $v$ in the parts $g^{-1}V_\theta$ are $0$, so $v=0$. Both spaces have the dimension $[G:T]\dim V_\theta$. So the map is an isomorphism. If $V_\theta$ were the direct sum of two representations of $T$ different from $0$, then $V$ would be the direct sum of the induced ones. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.clifford
+requires:
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Separate the parts with different characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The orbit
+- id: s2
+  output: Part (b) holds.
+  title: The induced representation
+  after:
+  - s1

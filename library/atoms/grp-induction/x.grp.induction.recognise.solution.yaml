@@ -1,0 +1,43 @@
+id: x.grp.induction.recognise.solution
+kind: solution
+cluster: grp-induction
+status: draft
+title: Multiply the constant one by f
+gist: The constant one is a combination of induced characters, and multiplication by f can be carried out inside
+  the subgroups.
+body: |-
+  *The answer*
+
+  Write $1=\sum n_i\operatorname{Ind}\lambda_i$ and multiply by $f$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[grp.induction.brauer]] $1=\sum_in_i\operatorname{Ind}_{E_i}^G\lambda_i$ with elementary subgroups $E_i$. For a class function $f$ the formula in [[grp.chars.induced-formula]] gives $f\cdot\operatorname{Ind}\lambda_i=\operatorname{Ind}(\operatorname{Res}f\cdot\lambda_i)$. By assumption $\operatorname{Res}f\cdot\lambda_i$ is a sum of characters of $E_i$ with integer coefficients. So $f=\sum n_i\operatorname{Ind}(\operatorname{Res}f\cdot\lambda_i)$ is one of characters of $G$.
+
+  *Step 2.* Part (b) holds. Let $f=\sum m_j\chi_j$ with the irreducible characters $\chi_j$. Then $\sum m_j^2=\langle f,f\rangle=1$. So $f=\pm\chi_j$ for one $j$, and the sign is positive, as $f(1)>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.induction.recognise
+requires:
+- atom: grp.induction.brauer
+  capability: apply
+  reason: Write the constant one with elementary subgroups.
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Multiply an induced function by a class function.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Combinations of characters
+- id: s2
+  output: Part (b) holds.
+  title: Irreducible characters
+  after:
+  - s1

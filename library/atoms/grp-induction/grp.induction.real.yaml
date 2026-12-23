@@ -1,0 +1,22 @@
+id: grp.induction.real
+kind: statement
+cluster: grp-induction
+status: draft
+title: Real and quaternionic representations
+gist: The sign that counts square roots also tells whether a representation can be written with real matrices.
+body: |-
+  Let $V$ be an irreducible complex representation of a finite group $G$ with the character $\chi$, and $\nu(\chi)=\frac1{|G|}\sum_g\chi(g^2)$. A map $J:V\to V$ is *antilinear* if it is additive and $J(cv)=\overline cJ(v)$.
+
+  (a) $\nu(\chi)=1$ if and only if there is an antilinear $J$ with $J^2=1$ that commutes with $G$, and also if and only if there is a basis in which all elements of $G$ act by real matrices.
+
+  (b) $\nu(\chi)=-1$ if and only if there is an antilinear $J$ with $J^2=-1$ that commutes with $G$. Then $V$ is a vector space over the quaternions on which $G$ acts linearly.
+
+  (c) $\nu(\chi)=0$ if and only if some value of $\chi$ is not real.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.square-roots
+  capability: read
+  reason: Know the number that belongs to a character and the invariant forms.

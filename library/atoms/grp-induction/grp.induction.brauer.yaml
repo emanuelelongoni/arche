@@ -1,0 +1,21 @@
+id: grp.induction.brauer
+kind: statement
+cluster: grp-induction
+status: draft
+title: Brauer's induction theorem
+gist: Without denominators every character comes from subgroups that are products of a cyclic group and a p-group.
+body: |-
+  A finite group is *elementary* if it is a direct product $C\times P$, where $P$ is a $p$-group for some prime $p$ and $C$ is cyclic with an order prime to $p$.
+
+  (Brauer) Let $G$ be a finite group. Every complex character of $G$ is a sum with integer coefficients of characters $\operatorname{Ind}_E^G\lambda$, where $E$ runs through elementary subgroups and $\lambda$ through characters of $E$ of degree $1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.induction.artin
+  capability: read
+  reason: Compare with the theorem that needs denominators.
+- atom: grp.induction.monomial
+  capability: read
+  reason: Know the characters of nilpotent groups.

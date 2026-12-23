@@ -1,0 +1,46 @@
+id: grp.induction.artin.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: Mark the generators of each cyclic subgroup
+gist: Every element generates exactly one cyclic subgroup, and this writes the constant function |G| as a sum of
+  induced functions.
+body: |-
+  *The idea*
+
+  It is enough to treat the constant function $|G|$ and to multiply by $\chi$.
+
+  *The argument*
+
+  For a cyclic group $C$ let $\vartheta_C(x)=|C|$ if $x$ generates $C$, and $\vartheta_C(x)=0$ for the other elements of $C$. For a class function $\varphi$ on a subgroup define $\operatorname{Ind}\varphi$ by the formula in [[grp.chars.induced-formula]].
+
+  *Step 1.* We have $\sum_C\operatorname{Ind}_C^G\vartheta_C=|G|$, where $C$ runs through all cyclic subgroups. The value of $\operatorname{Ind}\vartheta_C$ at $x$ is the number of $g\in G$ for which $gxg^{-1}$ generates $C$. For each $g$ there is exactly one such $C$.
+
+  *Step 2.* $\vartheta_C$ is a sum with integer coefficients of characters of $C$ of degree $1$. Use induction on $|C|$. The first step for the group $C$ gives $\vartheta_C=|C|-\sum_{D<C}\operatorname{Ind}_D^C\vartheta_D$. An induced character of the abelian group $C$ is a sum of characters of degree $1$.
+
+  *Step 3.* The theorem holds. Multiply the equation in the first step by $\chi$. By [[grp.induction.decomposition]] (b) $|G|\chi=\sum_C\operatorname{Ind}\bigl(\vartheta_C\operatorname{Res}\chi\bigr)$. The products $\vartheta_C\operatorname{Res}\chi$ are sums with integer coefficients of characters of $C$ of degree $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.artin
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_C\operatorname{Ind}_C^G\vartheta_C=|G|$, where $C$ runs through all cyclic subgroups.
+  title: One function for each cyclic group
+- id: s2
+  output: $\vartheta_C$ is a sum with integer coefficients of characters of $C$ of degree $1$.
+  title: Integer combinations
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2

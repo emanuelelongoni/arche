@@ -1,0 +1,61 @@
+id: grp.induction.real.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: From a bilinear form to an antilinear map
+gist: An invariant bilinear form and an invariant inner product together give an antilinear map whose square is
+  a real number.
+body: |-
+  *The idea*
+
+  A bilinear form identifies $V$ with its dual space linearly, an inner product does so antilinearly. Compare the two.
+
+  *The argument*
+
+  Choose an inner product $\langle u,v\rangle$ on $V$, linear in $v$, that is invariant under $G$. It exists by averaging.
+
+  *Step 1.* The equation $B(u,v)=\langle Ju,v\rangle$ gives a bijection between the invariant bilinear forms $B$ on $V$ and the antilinear maps $J$ that commute with $G$. For each $u$ the linear form $B(u,\cdot)$ is $\langle w,\cdot\rangle$ for a unique $w=Ju$, and $J$ is antilinear. The form is invariant exactly if $\langle Jgu,gv\rangle=\langle Ju,v\rangle=\langle gJu,gv\rangle$ for all $u,v$ and $g$.
+
+  *Step 2.* Let $B\ne0$ be symmetric or alternating. Then $J^2=c$ with a real number $c$, where $c>0$ for a symmetric and $c<0$ for an alternating form. The map $J^2$ is linear and commutes with $G$, so by Schur's lemma it is a scalar $c$. Choose $u$ with $Ju\ne0$. We have $B(u,Ju)=\langle Ju,Ju\rangle>0$ and $B(Ju,u)=\langle J^2u,u\rangle=\overline c\,\langle u,u\rangle$. The two values of $B$ are equal in the symmetric case and opposite in the alternating case.
+
+  *Step 3.* An antilinear $J$ with $J^2=1$ that commutes with $G$ exists exactly if $G$ acts by real matrices in some basis. Given $J$, let $V_0=\{v:Jv=v\}$. This is a real vector space, invariant under $G$. Each $v$ is $\frac{v+Jv}2+i\,\frac{v-Jv}{2i}$ with both parts in $V_0$, and $V_0\cap iV_0=0$, as $J(iv)=-iJ(v)$. So a real basis of $V_0$ is a complex basis of $V$. Conversely, let $J$ be the complex conjugation of the coordinates.
+
+  *Step 4.* Parts (a), (b) and (c) hold. By [[grp.chars.square-roots]] $\nu(\chi)=1$ means that there is an invariant symmetric form $B\ne0$, and $\nu(\chi)=-1$ that there is an alternating one. Divide the map $J$ of the second step by $\sqrt{|c|}$. Conversely, let $J^2=\pm1$, and let $B$ be the form of the first step. As $V$ is irreducible, the invariant bilinear forms are the multiples of one form. So $(u,v)\mapsto B(v,u)$ is a multiple of $B$, and applying this twice shows that $B$ is symmetric or alternating. By the second step the sign of $J^2$ decides which. For $J^2=-1$ the multiplications by $i$ and $J$ satisfy $iJ=-Ji$, so they define an action of the quaternions. Part (c) is contained in [[grp.chars.square-roots]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.real
+requires:
+- atom: grp.chars.square-roots
+  capability: apply
+  reason: Translate the sign into symmetric and alternating forms.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Show that the square is a scalar.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation $B(u,v)=\langle Ju,v\rangle$ gives a bijection between the invariant bilinear forms $B$ on
+    $V$ and the antilinear maps $J$ that commute with $G$.
+  title: Forms and antilinear maps
+- id: s2
+  output: Let $B\ne0$ be symmetric or alternating.
+  title: The sign of the square
+  after:
+  - s1
+- id: s3
+  output: An antilinear $J$ with $J^2=1$ that commutes with $G$ exists exactly if $G$ acts by real matrices in some
+    basis.
+  title: Real matrices
+- id: s4
+  output: Parts (a), (b) and (c) hold.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s3

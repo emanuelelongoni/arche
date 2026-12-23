@@ -1,0 +1,19 @@
+id: grp.induction.frobenius-kernel
+kind: statement
+cluster: grp-induction
+status: draft
+title: Frobenius's theorem on fixed points
+gist: If no element different from the identity fixes two points, the elements without fixed points form a normal
+  subgroup together with the identity.
+body: |-
+  (Frobenius) Let $G$ be a finite group and $H$ a subgroup with $1\ne H\ne G$ and $H\cap gHg^{-1}=1$ for all $g\in G$ with $g\notin H$. Let $N$ consist of $1$ and the elements of $G$ that lie in no $gHg^{-1}$. Then $N$ is a normal subgroup, $G=NH$ and $N\cap H=1$.
+
+  In terms of actions: let $G$ act transitively on a finite set such that only $1$ fixes two points, but some element different from $1$ fixes a point. Then the elements without fixed points and $1$ form a normal subgroup.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.frobenius
+  capability: read
+  reason: Know the reciprocity of restriction and induction.

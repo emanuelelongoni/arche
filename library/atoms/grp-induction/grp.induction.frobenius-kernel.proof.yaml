@@ -1,0 +1,57 @@
+id: grp.induction.frobenius-kernel.proof
+kind: proof
+cluster: grp-induction
+status: draft
+title: Characters of H extend to G
+gist: Every irreducible character of the subgroup is the restriction of one of the group, and the common kernel
+  of these extensions is the set in question.
+body: |-
+  *The idea*
+
+  That $N$ is closed under products is difficult to see directly, and no proof without characters is known. But a kernel of a representation is a subgroup for free.
+
+  *The argument*
+
+  *Step 1.* $N$ has $[G:H]$ elements. By assumption the normaliser of $H$ is $H$, so there are $[G:H]$ conjugates of $H$. Any two of them have only $1$ in common. So $|G|-|N|=[G:H](|H|-1)$.
+
+  *Step 2.* Let $\varphi$ be a class function on $H$ with $\varphi(1)=0$. Then $\operatorname{Res}\operatorname{Ind}\varphi=\varphi$, and $\operatorname{Ind}\varphi$ is $0$ on $N$. Let $x\in H$, $x\ne1$. If $gxg^{-1}\in H$, then $x\in H\cap g^{-1}Hg$, so $g\in H$. So the formula for the value at $x$ contains $|H|$ terms, all equal to $\varphi(x)$. At $1$ all terms are $\varphi(1)=0$. If $x\in N$ and $x\ne1$, there are no terms.
+
+  *Step 3.* For every irreducible character $\psi\ne1$ of $H$ there is an irreducible character $\chi$ of $G$ with $\operatorname{Res}\chi=\psi$ and $\chi(x)=\chi(1)$ for $x\in N$. Let $d=\psi(1)$ and $\varphi=\psi-d\cdot1_H$. By Frobenius reciprocity and the second step $\langle\operatorname{Ind}\varphi,\operatorname{Ind}\varphi\rangle=\langle\varphi,\varphi\rangle=1+d^2$ and $\langle\operatorname{Ind}\varphi,1_G\rangle=\langle\varphi,1_H\rangle=-d$. Let $\chi=\operatorname{Ind}\varphi+d\cdot1_G$. Then $\langle\chi,\chi\rangle=1+d^2-2d^2+d^2=1$. As $\chi$ is a sum of irreducible characters with integer coefficients and $\chi(1)=d>0$, it is an irreducible character. On $H$ it is $\varphi+d=\psi$, and on $N$ it is $d$.
+
+  *Step 4.* The theorem holds. Let $K$ be the intersection of the kernels of the representations that belong to the characters $\chi$ in the third step. An element with $\chi(x)=\chi(1)$ is in the kernel, because the eigenvalues have absolute value $1$ and their sum is the degree. So $N\subseteq K$. Let $x\in K$ be conjugate to $y\in H$. Then $y\in K$, and $\psi(y)=\psi(1)$ for all irreducible characters of $H$. So $y$ acts trivially in all representations of $H$, and $y=1$. So $K=N$. We have $N\cap H=1$, and $|NH|=|N||H|=|G|$ by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.induction.frobenius-kernel
+requires:
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Compute lengths of induced class functions.
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Compute values of induced class functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $N$ has $[G:H]$ elements.
+  title: Counting
+- id: s2
+  output: Let $\varphi$ be a class function on $H$ with $\varphi(1)=0$.
+  title: Induced differences
+- id: s3
+  output: For every irreducible character $\psi\ne1$ of $H$ there is an irreducible character $\chi$ of $G$ with
+    $\operatorname{Res}\chi=\psi$ and $\chi(x)=\chi(1)$ for $x\in N$.
+  title: Extended characters
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The normal subgroup
+  after:
+  - s1
+  - s3

@@ -1,0 +1,26 @@
+id: grp.induction.false-monomial.witness
+kind: witness
+cluster: grp-induction
+status: draft
+title: Twenty-four quaternions
+gist: A group of 24 quaternions has an irreducible representation of degree two but no subgroup of index two.
+body: |-
+  Let $G$ consist of the quaternions $\pm1,\pm i,\pm j,\pm k$ and the sixteen quaternions $\frac{\pm1\pm i\pm j\pm k}2$. It is a group. The first eight elements form a normal subgroup $Q$, and $G/Q$ has three elements. So $G$ is solvable. The group acts on the quaternions by multiplication from the left. This is a complex vector space of dimension $2$ if complex numbers multiply from the right. The representation is irreducible, since otherwise it would be a sum of two representations of degree $1$, and $i$ and $j$ would commute.
+
+  If it were induced from a representation of degree $1$ of a subgroup $H$, then $[G:H]=2$. A subgroup of index $2$ is normal, and it contains the squares of all elements. The element $w=\frac{-1\pm i\pm j\pm k}2$ satisfies $w^2+w+1=0$, so $w^3=1$ and $w=(w^2)^2$ is a square. There are eight such elements. Also $-1=i^2$ is a square. So $H$ contains the eight elements $w$, the eight elements $-w$ and $1$. These are $17$ elements, but $|H|=12$.
+
+  *What is true*
+
+  The claim holds for nilpotent groups by [[grp.induction.monomial]]. It also holds for groups with a chain of normal subgroups $1=N_0<N_1<\cdots<N_r=G$ of $G$ with cyclic quotients $N_i/N_{i-1}$; this is not shown here. The group $G$ of the witness has no such chain. A group for which the claim holds is always solvable, by a theorem of Taketa.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: grp.induction.false-monomial
+requires:
+- atom: grp.induction.false-monomial
+  capability: read
+  reason: Look for a subgroup of the right index.
+parts:
+- id: what-is-true
+  title: What is true

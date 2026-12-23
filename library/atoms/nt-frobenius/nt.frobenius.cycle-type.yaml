@@ -1,0 +1,20 @@
+id: nt.frobenius.cycle-type
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: Factors modulo p and cycles of roots
+gist: If a polynomial has no double root modulo p, the degrees of its factors modulo p are the cycle lengths of
+  an element of its Galois group.
+body: (Dedekind) Let $f\in\mathbb Z[x]$ have the leading coefficient $1$ and different roots $\alpha_1,\ldots,\alpha_n\in\mathbb
+  C$. Let $L=\mathbb Q(\alpha_1,\ldots,\alpha_n)$, and consider $G=\operatorname{Gal}(L/\mathbb Q)$ as a group of
+  permutations of the roots. Let $p$ be a prime such that $f$ modulo $p$ is a product of different irreducible polynomials
+  with the degrees $n_1,\ldots,n_r$. Then $p$ is unramified in $L$, and the Frobenius element of each prime ideal
+  above $p$ is a permutation with cycles of the lengths $n_1,\ldots,n_r$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.element
+  capability: read
+  reason: Know Frobenius elements.

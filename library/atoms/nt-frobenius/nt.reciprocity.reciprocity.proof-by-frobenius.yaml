@@ -1,0 +1,68 @@
+id: nt.reciprocity.reciprocity.proof-by-frobenius
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: One prime, seen in two fields
+gist: The Frobenius element of p in the field of q-th roots of unity is computed there and in its quadratic subfield,
+  and the two answers are the two Legendre symbols.
+body: |-
+  *The idea*
+
+  Let $\zeta=e^{2\pi i/q}$. The field $\mathbb Q(\zeta)$ contains a square root of $q^*=(-1)^{(q-1)/2}q$. Ask how $\operatorname{Fr}_p$ acts on it.
+
+  *The argument*
+
+  *Step 1.* The field $\mathbb Q(\zeta)$ contains $\gamma$ with $\gamma^2=q^*$, and $\sigma_a(\gamma)=\bigl(\frac aq\bigr)\gamma$. Let $\gamma=\sum_t\bigl(\frac tq\bigr)\zeta^t$. Both statements are in [[nt.reciprocity.gauss-sum-square]].
+
+  *Step 2.* We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac pq\bigr)\gamma$. By [[nt.frobenius.cyclotomic]] $\operatorname{Fr}_p=\sigma_p$.
+
+  *Step 3.* We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac{q^*}p\bigr)\gamma$. Let $Q$ be a prime ideal above $p$. Modulo $Q$ we have $\operatorname{Fr}_p(\gamma)\equiv\gamma^p=(q^*)^{(p-1)/2}\gamma\equiv\bigl(\frac{q^*}p\bigr)\gamma$ by Euler's criterion. Both sides are $\gamma$ or $-\gamma$. As $\gamma^2=q^*$ and $2$ are not in $Q$, $\gamma\not\equiv-\gamma$. So the congruence is an equality.
+
+  *Step 4.* The law holds. By the second and third step
+  $$\Bigl(\frac pq\Bigr)=\Bigl(\frac{q^*}p\Bigr)=\Bigl(\frac{-1}p\Bigr)^{\frac{q-1}2}\Bigl(\frac qp\Bigr)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}\Bigl(\frac qp\Bigr),$$
+  where [[nt.reciprocity.minus-one]] gives the last equation. $\blacksquare$
+
+  *Remarks*
+
+  In terms of splitting: $p$ splits in $\mathbb Q(\sqrt{q^*})$ exactly if $q^*$ is a square modulo $p$. As a subfield of $\mathbb Q(\zeta)$ the same field shows that $p$ splits in it exactly if $p$ is a square modulo $q$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Compute the Frobenius element.
+- atom: nt.reciprocity.gauss-sum-square
+  capability: apply
+  reason: Find the quadratic subfield.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Compute the symbol of minus one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The field $\mathbb Q(\zeta)$ contains $\gamma$ with $\gamma^2=q^*$, and $\sigma_a(\gamma)=\bigl(\frac
+    aq\bigr)\gamma$.
+  title: The quadratic subfield
+- id: s2
+  output: We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac pq\bigr)\gamma$.
+  title: The first computation
+- id: s3
+  output: We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac{q^*}p\bigr)\gamma$.
+  title: The second computation
+  after:
+  - s1
+- id: s4
+  output: The law holds.
+  title: The law
+  after:
+  - s2
+  - s3

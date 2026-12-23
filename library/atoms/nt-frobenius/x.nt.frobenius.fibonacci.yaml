@@ -1,0 +1,22 @@
+id: x.nt.frobenius.fibonacci
+kind: problem
+cluster: nt-frobenius
+status: draft
+title: Primes and Fibonacci numbers
+gist: Show that each prime divides a Fibonacci number whose index is next to the prime.
+body: Let $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$. Let $p$ be a prime different from $2$ and $5$. Show that $p$
+  divides $F_{p-1}$ if $p\equiv\pm1$ modulo $5$, and $F_{p+1}$ if $p\equiv\pm2$ modulo $5$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.element
+  capability: read
+  reason: Think of the p-th power map as a symmetry.
+exercises:
+- atom: nt.frobenius.quadratic
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

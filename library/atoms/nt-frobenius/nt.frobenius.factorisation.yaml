@@ -1,0 +1,22 @@
+id: nt.frobenius.factorisation
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: Read the prime ideals off a polynomial
+gist: If one element generates enough of the ring of integers, its polynomial modulo p shows how p splits.
+body: |-
+  (Kummer, Dedekind) Let $K$ be a number field with the ring of integers $\mathcal O$, let $\theta\in\mathcal O$ with $K=\mathbb Q(\theta)$, and let $f\in\mathbb Z[x]$ be its minimal polynomial. Let $p$ be a prime that does not divide the index $[\mathcal O:\mathbb Z[\theta]]$, and let $\bar f=\prod_i\bar f_i^{e_i}$ be the factorisation over $\mathbb F_p$ with different irreducible $\bar f_i$ of the degrees $d_i$. Then
+  $$p\mathcal O=\prod_iQ_i^{e_i},\qquad Q_i=(p,f_i(\theta)),$$
+  where $f_i\in\mathbb Z[x]$ reduces to $\bar f_i$. The $Q_i$ are different prime ideals, and $|\mathcal O/Q_i|=p^{d_i}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the ring of integers of a number field.
+relations:
+- relation: generalises
+  target: nt.ideals.split
+  reason: Quadratic fields are the case of degree two.

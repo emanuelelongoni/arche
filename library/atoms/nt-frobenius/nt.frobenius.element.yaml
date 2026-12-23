@@ -1,0 +1,24 @@
+id: nt.frobenius.element
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: The Frobenius element of a prime
+gist: For an unramified prime one element of the Galois group is singled out by acting like the p-th power on residues.
+body: |-
+  Let $L$ be a finite Galois extension of $\mathbb Q$ with the group $G$ and the ring of integers $S$. Let $p$ be a prime number, $Q$ a prime ideal of $S$ that contains $p$, and suppose that $p$ is unramified in $L$, that is, the inertia group of $Q$ is trivial.
+
+  (a) There is exactly one $\sigma\in G$ with $\sigma(x)-x^p\in Q$ for all $x\in S$. It is called the *Frobenius element* $\operatorname{Fr}_Q$. Its order is the degree $f$ of $S/Q$ over $\mathbb F_p$, and it generates the decomposition group of $Q$.
+
+  (b) $\operatorname{Fr}_{\tau Q}=\tau\operatorname{Fr}_Q\tau^{-1}$ for $\tau\in G$. So $p$ determines a conjugacy class in $G$. If $G$ is abelian, it determines one element $\operatorname{Fr}_p$.
+
+  (c) Let $L'\subseteq L$ be Galois over $\mathbb Q$ with the ring of integers $S'$. Then $\operatorname{Fr}_Q$ restricted to $L'$ is $\operatorname{Fr}_{Q\cap S'}$.
+
+  (d) The ideal $pS$ is a product of $[L:\mathbb Q]$ different prime ideals if and only if $\operatorname{Fr}_Q=1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.galois
+  capability: read
+  reason: Know the decomposition group and the inertia group.

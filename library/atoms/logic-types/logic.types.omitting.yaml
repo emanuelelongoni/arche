@@ -1,0 +1,21 @@
+id: logic.types.omitting
+kind: statement
+cluster: logic-types
+status: draft
+title: The omitting types theorem
+gist: In a countable language, a description that is not enforced by a single formula can be avoided by some countable
+  model.
+body: |-
+  Let $T$ be a theory with a model in a countable language. An $n$-type $p$ of $T$ is *isolated* if there is a formula $\varphi(x_1,\ldots,x_n)$ that is consistent with $T$ such that every $\psi\in p$ is true, in all models of $T$, for all elements for which $\varphi$ is true.
+
+  (a) If $T$ is complete and $p$ is isolated, then $p$ is realised in every model of $T$.
+
+  (b) (Henkin, Orey) Let $p_1,p_2,\ldots$ be finitely or countably many types of $T$, each in finitely many variables, none of which is isolated. Then $T$ has a finite or countable model that omits all of them.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.types.type
+  capability: read
+  reason: Know types and what it means to realise them.

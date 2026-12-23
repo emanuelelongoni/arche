@@ -1,0 +1,58 @@
+id: logic.types.indiscernibles.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: Ramsey's theorem and names for witnesses
+gist: Ramsey's theorem finds long sequences on which finitely many formulas are constant, and compactness makes
+  the sequence perfect.
+body: |-
+  *The idea*
+
+  Whether $\varphi$ is true for increasing $n$-tuples of a sequence is a colouring of the $n$-element sets with two colours.
+
+  *The argument*
+
+  *Step 1.* Let $M$ be an infinite model of $T$ with different elements $m_0,m_1,\ldots$, and let $\varphi_1,\ldots,\varphi_r$ be formulas in at most $n$ variables. There is an infinite subsequence on which the truth of each $\varphi_j$ for increasing tuples does not depend on the tuple. Regard each $\varphi_j$ as a formula in $x_1,\ldots,x_n$. Colour each set of $n$ indices, written in increasing order, with the list of the $r$ truth values. By Ramsey's theorem for $n$-element sets there is an infinite set of indices for which all $n$-element subsets have the same colour. For a formula that uses only the first $k$ variables, each increasing $k$-tuple can be completed to an $n$-tuple.
+
+  *Step 2.* Part (a) holds. Add constants $c_i$ for $i\in I$, and consider $T$ together with the sentences $c_i\ne c_j$ for $i\ne j$ and $\varphi(c_{i_1},\ldots,c_{i_n})\leftrightarrow\varphi(c_{j_1},\ldots,c_{j_n})$ for all formulas and increasing tuples. Finitely many of these sentences contain finitely many formulas and finitely many $c_i$. By the first step they are true in $M$, if these $c_i$ are given values in the subsequence in the right order. Use [[logic.models.compactness]].
+
+  *Step 3.* There are a language $L^*\supseteq L$ and a theory $T^*\supseteq T$ in it with an infinite model such that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure. For each formula $\varphi(x,y)$ of $L$ add a function symbol $f_\varphi$ and the sentence $\forall x\,(\exists y\,\varphi(x,y)\to\varphi(x,f_\varphi(x)))$. Repeat this for the new language, and so on, and take the union. The model $M$ can be given such functions step by step. In a closed subset every existential formula has a witness if it is true in the whole model. So the claim follows by induction on formulas.
+
+  *Step 4.* Part (b) holds. Apply (a) to $T^*$. Let $N$ be the set of the values of all terms of $L^*$ at elements $a_i$. This is closed under the functions, so it is a model of $T^*$, and the family is indiscernible in $N$. For $\pi$ map the value of $t(a_{i_1},\ldots,a_{i_n})$ with $i_1<\cdots<i_n$ to that of $t(a_{\pi(i_1)},\ldots,a_{\pi(i_n)})$. Whether two terms have the same value, and whether a relation holds for values of terms, is a formula about increasing tuples. So the map is well defined, injective and preserves relations and functions. The inverse of $\pi$ gives the inverse map. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.indiscernibles
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: Find an infinite subset on which finitely many formulas do not vary.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Pass from finitely many formulas to all.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $M$ be an infinite model of $T$ with different elements $m_0,m_1,\ldots$, and let $\varphi_1,\ldots,\varphi_r$
+    be formulas in at most $n$ variables.
+  title: Finitely many formulas
+- id: s2
+  output: Part (a) holds.
+  title: All formulas
+  after:
+  - s1
+- id: s3
+  output: There are a language $L^*\supseteq L$ and a theory $T^*\supseteq T$ in it with an infinite model such
+    that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure.
+  title: Functions that choose witnesses
+- id: s4
+  output: Part (b) holds.
+  title: Symmetries
+  after:
+  - s2
+  - s3

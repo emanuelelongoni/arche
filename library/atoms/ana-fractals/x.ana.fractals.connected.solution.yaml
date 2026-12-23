@@ -1,0 +1,39 @@
+id: x.ana.fractals.connected.solution
+kind: solution
+cluster: ana-fractals
+status: draft
+title: Measure the distance from one point
+gist: The distance from a point does not stretch lengths and maps a connected set onto an interval.
+body: |-
+  *The answer*
+
+  Use the map $f(z)=|z-x|$.
+
+  *The argument*
+
+  *Step 1.* We have $H^1(f(E))\ge|x-y|$. The image of the connected set $E$ under the continuous $f$ is an interval that contains $f(x)=0$ and $f(y)=|x-y|$. If sets $U_i\subseteq\mathbb R$ cover $[0,L]$, each lies in a closed interval of the length $|U_i|$. So $\sum|U_i|\ge L$.
+
+  *Step 2.* We have $H^1(E)\ge|x-y|$. As $|f(z)-f(z')|\le|z-z'|$, [[ana.fractals.rules]] (d) gives $H^1(f(E))\le H^1(E)$. So if $\dim E<1$, then $H^1(E)=0$ and also $H^1$ of each subset is $0$. So no connected subset has two points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.fractals.connected
+requires:
+- atom: ana.fractals.rules
+  capability: apply
+  reason: Use a map that does not increase distances.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $H^1(f(E))\ge|x-y|$.
+  title: An interval
+- id: s2
+  output: We have $H^1(E)\ge|x-y|$.
+  title: The conclusion
+  after:
+  - s1

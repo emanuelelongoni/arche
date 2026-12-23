@@ -1,0 +1,30 @@
+id: ana.fractals.mass.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: A covering must carry all the mass
+gist: Add the masses of the covering sets.
+body: |-
+  *The idea*
+
+  To bound a dimension from below one has to treat all coverings. A measure treats them together.
+
+  *The argument*
+
+  *Step 1.* We have $H^s_\delta(E)\ge\frac{\mu(E)}c$. Let the $U_i$ cover $E$ with $|U_i|\le\delta$. The closures have the same diameters. So
+  $$\mu(E)\le\sum_i\mu(\overline{U_i})\le c\sum_i|U_i|^s.$$
+  So $H^s(E)\ge H^s_\delta(E)\ge\frac{\mu(E)}c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.mass
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $H^s_\delta(E)\ge\frac{\mu(E)}c$.
+  title: The bound

@@ -1,0 +1,21 @@
+id: ana.fractals.self-similar
+kind: statement
+cluster: ana-fractals
+status: draft
+title: Self-similar sets
+gist: A set composed of smaller copies of itself that hardly overlap has the dimension that one finds by comparing
+  scales.
+body: |-
+  A *similarity* with the ratio $r>0$ is a map $S:\mathbb R^d\to\mathbb R^d$ with $|S(x)-S(y)|=r|x-y|$. Let $S_1,\ldots,S_m$ be similarities with ratios $r_1,\ldots,r_m\in(0,1)$ and $m\ge2$. Suppose that there is a bounded open set $V\ne\varnothing$ with $S_i(V)\subseteq V$ for all $i$ and $S_i(V)\cap S_j(V)=\varnothing$ for $i\ne j$.
+
+  (Moran, Hutchinson) There is exactly one compact set $K\ne\varnothing$ with $K=S_1(K)\cup\cdots\cup S_m(K)$. If $s$ is the number with
+  $$r_1^s+\cdots+r_m^s=1,$$
+  then $0<H^s(K)<\infty$. In particular $\dim K=s$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.eg-cantor
+  capability: read
+  reason: Know the first example.

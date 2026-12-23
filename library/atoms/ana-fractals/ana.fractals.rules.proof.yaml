@@ -1,0 +1,56 @@
+id: ana.fractals.rules.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: Transport coverings
+gist: Each rule says how a covering of one set gives a covering of another, and for the ball volume gives the bound
+  from below.
+body: |-
+  *The idea*
+
+  Every bound from above is proved by writing down a covering.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose coverings of the $E_j$ whose sums exceed $H^s_\delta(E_j)$ by at most $\varepsilon2^{-j}$, and put them together. If the sets have the distance $\eta$ and $\delta<\eta$, no $U_i$ meets both $E$ and $F$. So each covering of the union splits into two.
+
+  *Step 2.* Part (b) holds. If $|U_i|\le\delta$, then $\sum|U_i|^t\le\delta^{t-s}\sum|U_i|^s$. So $H^t_\delta(E)\le\delta^{t-s}H^s_\delta(E)$. Let $\delta\to0$.
+
+  *Step 3.* Part (c) holds. If $s>\dim E_j$ for all $j$, then $H^s(E_j)=0$ by the second step, and $H^s(\bigcup E_j)=0$ by the first one. The other inequality holds because a covering of a set covers its subsets.
+
+  *Step 4.* Part (d) holds. If the $U_i$ cover $E$ and $|U_i|\le\delta$, the sets $f(U_i\cap E)$ cover $f(E)$. Their diameters are at most $C|U_i|^\alpha\le C\delta^\alpha$, and $\sum(C|U_i|^\alpha)^{s/\alpha}=C^{s/\alpha}\sum|U_i|^s$.
+
+  *Step 5.* Part (e) holds. A cube with the side $1$ is covered by $k^d$ cubes with the diameter $\frac{\sqrt d}k$. So $H^d$ of it is at most $d^{d/2}$, and $\mathbb R^d$ has at most the dimension $d$ by the third step. Conversely let the $U_i$ cover a ball with the volume $v>0$. Each $U_i$ is contained in a ball with the radius $|U_i|$, whose volume is $v_d|U_i|^d$; if $|U_i|=0$, it is a point and has the volume $0$. So $\sum|U_i|^d\ge\frac v{v_d}$, and $H^d>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.rules
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Unions
+- id: s2
+  output: Part (b) holds.
+  title: The jump
+- id: s3
+  output: Part (c) holds.
+  title: Countable unions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Maps
+  after:
+  - s2
+- id: s5
+  output: Part (e) holds.
+  title: Balls
+  after:
+  - s2

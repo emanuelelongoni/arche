@@ -1,0 +1,43 @@
+id: x.ana.fractals.triangle.solution
+kind: solution
+cluster: ana-fractals
+status: draft
+title: Name the maps and an open set
+gist: Each set is given by similarities, and the open triangle, interval or square shows that the copies hardly
+  overlap.
+body: |-
+  *The answer*
+
+  The dimensions are $\frac{\ln3}{\ln2}$, $\frac{\ln9}{\ln10}$ and $\frac{\ln4}{\ln3}$.
+
+  *The argument*
+
+  *Step 1.* The triangle has the dimension $\frac{\ln3}{\ln2}$. It is the compact set for the three similarities with the ratio $\frac12$ that fix one corner each. The open triangle is mapped into itself, and the three images are disjoint. The equation is $3\cdot2^{-s}=1$.
+
+  *Step 2.* The set in (b) has the dimension $\frac{\ln9}{\ln10}$. It is compact and consists of its images under $x\mapsto\frac{x+i}{10}$ with $0\le i\le8$. The interval $(0,1)$ has disjoint images. The equation is $9\cdot10^{-s}=1$.
+
+  *Step 3.* The product has the dimension $\frac{\ln4}{\ln3}$. It consists of four copies with the ratio $\frac13$, one in each corner of the unit square, and the open square has disjoint images. The equation is $4\cdot3^{-s}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.fractals.triangle
+requires:
+- atom: ana.fractals.self-similar
+  capability: apply
+  reason: Compute the dimension from the ratios.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The triangle has the dimension $\frac{\ln3}{\ln2}$.
+  title: The triangle
+- id: s2
+  output: The set in (b) has the dimension $\frac{\ln9}{\ln10}$.
+  title: Digits
+- id: s3
+  output: The product has the dimension $\frac{\ln4}{\ln3}$.
+  title: The product

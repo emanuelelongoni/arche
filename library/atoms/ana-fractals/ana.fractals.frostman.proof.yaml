@@ -1,0 +1,59 @@
+id: ana.fractals.frostman.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: Reduce the mass wherever a cube has too much
+gist: Start with as much mass as allowed in the smallest cubes, correct the larger cubes one scale after the other,
+  and let the scale go to zero.
+body: |-
+  *The idea*
+
+  Use dyadic cubes. After the correction every point of $E$ lies in a cube that has exactly the allowed mass. These cubes cover $E$, so the total mass cannot be small.
+
+  *The argument*
+
+  Cubes of the level $k$ are the products of intervals $[\frac j{2^k},\frac{j+1}{2^k})$ with $0\le j<2^k$, where the last interval includes its right end. Each cube of the level $k$ is divided into $2^d$ cubes of the level $k+1$.
+
+  *Step 1.* We have $h=H^s_\infty(E)>0$. If this number were $0$, there would be coverings with arbitrarily small sums $\sum|U_i|^s$. Then all diameters are small too, so $H^s_\delta(E)=0$ for all $\delta$ and $H^s(E)=0$.
+
+  *Step 2.* For each $m$ there are numbers $\mu_m(Q)\ge0$ for all cubes $Q$ of levels $k\le m$ that are additive, $0$ if $\overline Q\cap E=\varnothing$, at most $2^{-ks}$, and with a total mass of at least $d^{-s/2}h$. Give each cube of the level $m$ whose closure meets $E$ the mass $2^{-ms}$ and the others $0$. For $k=m-1,\ldots,0$ look at each cube of the level $k$. If its mass is greater than $2^{-ks}$, multiply the masses of all cubes inside it by one factor such that it becomes $2^{-ks}$. At the end each cube of the level $m$ whose closure meets $E$ lies in some cube $Q$ of a level $k$ with the mass $2^{-ks}$: take the last correction that concerned it, or the cube itself. Take the largest such cubes. They are disjoint, and their closures cover $E$. So the total mass is $\sum2^{-ks}=\sum\bigl(d^{-1/2}|Q|\bigr)^s\ge d^{-s/2}H^s_\infty(E)$.
+
+  *Step 3.* There is a measure $\mu$ on $\mathbb R^d$ with $\mu(E)\ge d^{-s/2}h$ and $\mu(\mathbb R^d\setminus E)=0$ that gives a mass of at most $2^{-ks}$ to a set $A$ that meets the closure of only one cube of the level $k$, or $N2^{-ks}$ if it meets $N$ closures. Choose a subsequence for which $\mu_m(Q)$ converges for every cube $Q$, to $\nu(Q)$. The numbers $\nu(Q)$ are additive. So they define a probability up to a factor on the sequences $Q_0\supset Q_1\supset\cdots$ of cubes of the levels $0,1,\ldots$. Assign to such a sequence the point in all $\overline{Q_k}$, and let $\mu$ be the distribution of this point. With probability one all $\nu(Q_k)$ are positive. Then all $\overline{Q_k}$ meet $E$, and the point is in $E$, as $E$ is closed. If the point is in $A$, then $\overline{Q_k}$ meets $A$.
+
+  *Step 4.* The bound holds. Let $0<|U|\le1$ and $2^{-k-1}<|U|\le2^{-k}$. Then $U$ meets the closures of at most $4^d$ cubes of the level $k$. So $\mu(U)\le4^d2^{-ks}\le4^d2^s|U|^s$. For larger sets the total mass, which is at most $1$, is a bound. A point has the mass $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.frostman
+requires:
+- atom: ana.measure.generator
+  capability: read
+  reason: Know that a measure is given by its values on simple sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $h=H^s_\infty(E)>0$.
+  title: Positive content
+- id: s2
+  output: For each $m$ there are numbers $\mu_m(Q)\ge0$ for all cubes $Q$ of levels $k\le m$ that are additive,
+    $0$ if $\overline Q\cap E=\varnothing$, at most $2^{-ks}$, and with a total mass of at least $d^{-s/2}h$.
+  title: One finest scale
+  after:
+  - s1
+- id: s3
+  output: There is a measure $\mu$ on $\mathbb R^d$ with $\mu(E)\ge d^{-s/2}h$ and $\mu(\mathbb R^d\setminus E)=0$
+    that gives a mass of at most $2^{-ks}$ to a set $A$ that meets the closure of only one cube of the level $k$,
+    or $N2^{-ks}$ if it meets $N$ closures.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: The bound holds.
+  title: The bound
+  after:
+  - s3

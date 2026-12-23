@@ -1,0 +1,21 @@
+id: ana.fractals.measure
+kind: definition
+cluster: ana-fractals
+status: draft
+title: Hausdorff measure and dimension
+gist: Cover a set by small pieces and add the s-th powers of their diameters; for exactly one s the result changes
+  from infinity to zero.
+body: |-
+  For a set $U\subseteq\mathbb R^d$ let $|U|$ be its diameter. Let $E\subseteq\mathbb R^d$, $s\ge0$ and $0<\delta\le\infty$. Let
+  $$H^s_\delta(E)=\inf\sum_{i\ge1}|U_i|^s,\qquad H^s(E)=\lim_{\delta\to0}H^s_\delta(E)=\sup_{\delta>0}H^s_\delta(E),$$
+  where the infimum is over all sequences of sets with $E\subseteq\bigcup U_i$ and $|U_i|\le\delta$. For $s=0$ count each nonempty $U_i$ as $1$. $H^s$ is the *$s$-dimensional Hausdorff measure*. The number
+  $$\dim E=\inf\{s\ge0:H^s(E)=0\}$$
+  is the *Hausdorff dimension* of $E$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures.

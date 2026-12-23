@@ -1,0 +1,23 @@
+id: ana.fractals.eg-cantor
+kind: example
+cluster: ana-fractals
+status: draft
+title: The dimension of the Cantor set
+gist: The set of numbers without the digit one in base three has the dimension ln 2 over ln 3.
+body: |-
+  Let $C$ be the Cantor set and $s=\frac{\ln2}{\ln3}=0.6309\ldots$, so $3^s=2$. In the $n$-th step of the construction $C$ is covered by $2^n$ intervals with the length $3^{-n}$. As $2^n3^{-ns}=1$, we get $H^s(C)\le1$.
+
+  Let $\mu$ be the measure that gives the mass $2^{-n}$ to each of these intervals, the distribution of $\sum_k2X_k3^{-k}$ with independent $X_k$ that are $0$ or $1$ with the probability $\frac12$. Let $U$ be a set with $3^{-n-1}\le|U|<3^{-n}$. Different intervals of the $n$-th step have at least the distance $3^{-n}$. So $U$ meets at most one of them, and
+  $$\mu(U)\le2^{-n}=(3^{-n})^s\le(3|U|)^s=2|U|^s.$$
+  Points have the mass $0$. By [[ana.fractals.mass]] $H^s(C)\ge\frac12$. So $\dim C=s$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.mass
+  capability: apply
+  reason: Bound the dimension from below.
+- atom: ana.measure.cantor-set
+  capability: read
+  reason: Know the Cantor set.

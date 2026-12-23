@@ -1,0 +1,58 @@
+id: ana.fractals.projections.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: The mean energy of the shadows
+gist: A set has large dimension if it carries a measure of finite energy, and the mean of the energies of all projections
+  is a multiple of the energy of the measure.
+body: |-
+  *The idea*
+
+  (Kaufman) For a measure $\mu$ let $I_t(\mu)=\iint|x-y|^{-t}\,d\mu(x)\,d\mu(y)$. Unlike coverings, energies can be integrated over $\theta$.
+
+  *The argument*
+
+  *Step 1.* If $0<t<\dim E$, there is a measure $\mu$ on $E$ with $0<\mu(E)<\infty$ and $I_t(\mu)<\infty$. Choose $s$ with $t<s<\dim E$. After scaling $E\subseteq[0,1]^2$. Let $\mu$ and $c$ be as in [[ana.fractals.frostman]]. A ball with the radius $\rho$ has at most the mass $c(2\rho)^s$. So for each $x$, dividing by the size of $|x-y|$,
+  $$\int|x-y|^{-t}\,d\mu(y)\le\mu(E)+\sum_{k\ge0}2^{(k+1)t}c(2\cdot2^{-k})^s,$$
+  and this sum converges with a bound that does not depend on $x$.
+
+  *Step 2.* If a compact $F\subseteq\mathbb R$ carries a measure $\nu$ with $0<\nu(F)<\infty$ and $I_t(\nu)<\infty$, then $\dim F\ge t$. The function $\varphi(x)=\int|x-y|^{-t}\,d\nu(y)$ is finite almost everywhere. So for some $M$ the set $F'=\{x\in F:\varphi(x)\le M\}$ has positive mass. Let $\nu'$ be $\nu$ restricted to $F'$. If a set $U$ with $|U|>0$ contains $x\in F'$, then $|U|^{-t}\nu'(U)\le\varphi(x)\le M$. So $\nu'(U)\le M|U|^t$, and points have the mass $0$, since otherwise $\varphi=\infty$ there. Use [[ana.fractals.mass]].
+
+  *Step 3.* For $0<t<1$ let $\mu_\theta$ be the image of $\mu$ under $p_\theta$. Then $\int_0^\pi I_t(\mu_\theta)\,d\theta=\kappa I_t(\mu)$ with $\kappa=\int_0^\pi|\cos\theta|^{-t}\,d\theta<\infty$. For $x\ne y$ let $\beta$ be the angle of $x-y$. Then $|p_\theta(x)-p_\theta(y)|=|x-y||\cos(\theta-\beta)|$. Exchange the integrals, whose integrands are not negative. If $I_t(\mu)<\infty$, the pairs with $x=y$ have the mass $0$.
+
+  *Step 4.* The theorem holds. As $p_\theta$ does not increase distances, $\dim p_\theta(E)\le\min(\dim E,1)$ by [[ana.fractals.rules]]. Let $0<t<\min(\dim E,1)$. By the first and the third step $I_t(\mu_\theta)<\infty$ for almost all $\theta$, and then $\dim p_\theta(E)\ge t$ by the second step. Use this for a sequence of numbers $t$ that tends to the minimum. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.fractals.projections
+requires:
+- atom: ana.fractals.frostman
+  capability: apply
+  reason: Obtain an evenly spread measure.
+- atom: ana.fractals.mass
+  capability: apply
+  reason: Bound the dimension from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $0<t<\dim E$, there is a measure $\mu$ on $E$ with $0<\mu(E)<\infty$ and $I_t(\mu)<\infty$.
+  title: Finite energy
+- id: s2
+  output: If a compact $F\subseteq\mathbb R$ carries a measure $\nu$ with $0<\nu(F)<\infty$ and $I_t(\nu)<\infty$,
+    then $\dim F\ge t$.
+  title: Energy bounds the dimension
+- id: s3
+  output: For $0<t<1$ let $\mu_\theta$ be the image of $\mu$ under $p_\theta$.
+  title: The mean over the directions
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+  - s3

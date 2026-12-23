@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $W\sim aa^{-1}$, or $W\sim W'$ for a word $W'$ in which all corners are glued to one point. Suppose that the length is larger than $2$. Remove neighbours $xx^{-1}$ by (a) of [[top.surfaces.moves]], as long as the length is larger than $2$. If then there are corners of different classes, let $P$ be one of the classes. Going around the polygon there are consecutive sides $x,y$ such that the corner between them is in $P$ and the start of $x$ is not. Then $y\ne x^{-1}$, and $y\ne x$, since the start of $y$ is in $P$. Cut off the triangle with the sides $x,y$ by a diagonal $c$, and glue it at the other side with the letter of $y$. In the remaining word $y$ is replaced by $x^{-1}c$. The number of the corners in $P$ becomes smaller by one, since the new corner lies at the start of $x$. The length stays the same. Repeat this with the same class $P$, and remove neighbours $xx^{-1}$ whenever they occur; this creates no new corners in $P$. If $P$ has only one corner, both sides at this corner are glued to each other, and they are removed. So the number of classes decreases until there is one, or the length is $2$. The words of length $2$ are $aa^{-1}$ and $aa$, and in $aa$ all corners are glued to one point.
 
-  *Step 2.* We may assume in addition that letters that occur twice with the same exponent stand next to each other. Use (b) of [[top.surfaces.moves]] to replace $aXaY$ by $ccX^{-1}Y$. Pairs that already stand together stay together. All corners are still glued to one point: let $V$ be the number of the classes of corners and $E$ the number of letters. By [[top.surfaces.classification]] $V-E+1$ depends only on the space, and $E$ does not change. So $V$ stays $1$. The same holds for the moves (c), (d) and (e).
+  *Step 2.* We may assume in addition that letters that occur twice with the same exponent stand next to each other. Use (b) of [[top.surfaces.moves]] to replace $aXaY$ by $ccX^{-1}Y$. Pairs that already stand together stay together. All corners are still glued to one point. The moves consist of rotations, reflections, cuts along a diagonal and gluings along a side. The ends of a diagonal are corners, so the homeomorphisms that belong to these changes send the points that come from corners exactly to the points that come from corners. If there is only one such point before a move, there is only one after it. The same holds for the moves (c), (d) and (e).
 
   *Step 3.* We may assume in addition that all other letters occur in blocks $aba^{-1}b^{-1}$. Let $a$ occur in the form $aXa^{-1}Y$ outside of such blocks. Then some letter $b$ occurs once in $X$ and once in $Y$. Otherwise the corners in and at the ends of $X$ would only be glued to each other, and the start and the end of the side $a$ would belong to different classes. By the second step $b$ occurs with different exponents. So (d) of [[top.surfaces.moves]] makes a block of $a$ and $b$. All other blocks lie completely in one of the words $X,Y,Z,T$ there, and they are not cut. Repeat this.
 
@@ -27,9 +27,6 @@ requires:
 - atom: top.surfaces.moves
   capability: apply
   reason: Change the word step by step.
-- atom: top.surfaces.classification
-  capability: apply
-  reason: Know that the number of corner classes is preserved.
 parts:
 - id: idea
   title: The idea
@@ -55,3 +52,13 @@ steps:
   title: Only one kind
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/SurfaceWords/NormalForm.lean
+  declaration: Arche.Lessons.SurfaceWords.NormalForm.normal_form
+  scope: 'The whole statement: the space of each word is homeomorphic to that of aa^(-1), of a product of g ≥ 1
+    blocks aba^(-1)b^(-1) or of a product of k ≥ 1 blocks cc, with different letters. Steps 1 to 4 of the prose
+    are collect, crosscaps, handles and one_kind. Two differences: Step 1 is an induction on the length and then
+    on the number of corners in the class P, which starts again with any class after a pair xx^(-1) is removed;
+    and in Step 2 the fact that all corners stay one point is proved from the cuts and gluings themselves, not from
+    top.surfaces.classification. That the space of aa^(-1) is a round sphere is a name in the atom and is not shown
+    here.'

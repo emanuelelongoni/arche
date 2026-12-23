@@ -13,8 +13,7 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
 | U23b | Processes | `prob.processes.markov.proof`, `prob.processes.queue.proof`, `prob.processes.girsanov.proof`, `x.prob.processes.ruin.solution`, `prob.processes.ito.proof`, `prob.processes.ito-formula.proof` |
 | W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |
-| W08a | Surfaces | `top.surfaces.moves.proof`, `top.surfaces.normal-form.proof`, `top.surfaces.few-vertices.proof`, `top.surfaces.symmetries.proof`, `x.top.surfaces.recognise.solution`, `x.top.surfaces.klein-map.solution` |
-| W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness` |
+| W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness`, `x.top.surfaces.recognise.solution` |
 | W09b | Morse | `top.morse.heights.proof`, `top.morse.surfaces.proof`, `top.morse.false-collapsible.witness`, `x.top.morse.one-vertex.solution`, `x.top.morse.torus.solution` |
 | W10a | Cohomology | `top.cohomology.universal.proof`, `top.cohomology.carriers.proof`, `top.cohomology.subdivision.proof`, `top.cohomology.cup.proof`, `top.cohomology.torus.proof`, `top.cohomology.false-square.witness`, `x.top.cohomology.sphere-torus.solution` |
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |

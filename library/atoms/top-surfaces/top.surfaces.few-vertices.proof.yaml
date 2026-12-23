@@ -14,12 +14,18 @@ body: |-
 
   *Step 1.* The number of edges is $E=3(n-\chi)$. From $3F=2E$ and $n-E+F=\chi$ we get $n-\frac E3=\chi$.
 
-  *Step 2.* The inequality holds. As $E\le\frac{n(n-1)}2$, $n^2-7n+6\chi\ge0$. The product of the two roots of $X^2-7X+6\chi$ is $6\chi\le12$. So the smaller root is less than $4$. Since each vertex has at least $3$ neighbours, $n\ge4$. For $\chi=2$ the roots are $3$ and $4$. In all other cases the smaller root is at most $1$. So $n$ is at least the larger root, with equality exactly for $E=\frac{n(n-1)}2$. The examples have $(n,\chi)=(4,2),(6,1),(7,0)$. $\blacksquare$
+  *Step 2.* We have $\chi\le2$. A *flag* is a triangle with an order $(v,w,x)$ of its vertices. There are $6F$ flags. Let $r_0$ send $(v,w,x)$ to $(w,v,x)$, let $r_1$ send it to $(v,x,w)$, and let $r_2$ send it to $(v,w,y)$, where $y$ is the third vertex of the other triangle with the edge $vw$. These maps have the square $1$ and no fixed points. They connect all flags, since the triangles at a vertex form a cycle and $K$ is connected. So the products $\sigma=r_1r_2$ and $\alpha=r_2r_0$ have at most two orbits on the flags together. By (a) of [[comb.graphs.genus]] for each orbit, $z(\sigma)+z(\alpha)+z(\sigma\alpha)\le6F+4$, where $z$ is the number of cycles. The cycles of $\sigma$ keep the first vertex, those of $\alpha$ the first edge, and those of $\sigma\alpha=r_1r_0$ the triangle. Over each vertex, edge and triangle there are at least two cycles: if $a$ and $b$ have the square $1$ and no fixed points, $f$ and $bf$ never lie in the same cycle of $ab$. For from $(ab)^nf=bf$ with $n\ge2$ one gets $(ab)^{n-2}g=bg$ for $g=abf$, and $n=0$ or $n=1$ would give a fixed point. So $2n+2E+2F\le6F+4$. As $6F=4E$, this is $2\chi\le4$.
+
+  *Step 3.* The inequality holds. As $E\le\frac{n(n-1)}2$, $n^2-7n+6\chi\ge0$. The product of the two roots of $X^2-7X+6\chi$ is $6\chi\le12$. So the smaller root is less than $4$. Since each vertex has at least $3$ neighbours, $n\ge4$. For $\chi=2$ the roots are $3$ and $4$. In all other cases the smaller root is at most $1$. So $n$ is at least the larger root, with equality exactly for $E=\frac{n(n-1)}2$. The examples have $(n,\chi)=(4,2),(6,1),(7,0)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.surfaces.few-vertices
+requires:
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Bound the number of cycles of three permutations of the flags.
 parts:
 - id: idea
   title: The idea
@@ -30,7 +36,23 @@ steps:
   output: The number of edges is $E=3(n-\chi)$.
   title: The number of edges
 - id: s2
+  output: We have $\chi\le2$.
+  title: At most the sphere
+  after:
+  - s1
+- id: s3
   output: The inequality holds.
   title: The inequality
   after:
   - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/SurfaceWords/FewVertices.lean
+  declaration: Arche.Lessons.SurfaceWords.FewVertices.heawood
+  scope: The inequality and the case of equality for every complex with the definition in (b) of top.surfaces.words
+    (IsSurface in Complexes.lean), by E = 3(n-χ), E ≤ n(n-1)/2 and the two roots. The bound χ ≤ 2, which the prose
+    uses without an argument, is proved in Characteristic.lean with flags and the count of comb.graphs.genus. The
+    second theorem, examples, checks the definition, the characteristics 2, 1, 0, all edges and equality for the
+    border of a tetrahedron, the complex with 6 vertices and the one with 7 vertices; torus_orientable gives the
+    latter an orientation. That the spaces of the last two are the projective plane and the torus follows from these
+    numbers by top.surfaces.classification and is not formalised here.

@@ -1,0 +1,32 @@
+id: ana.hardy.poisson
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Poisson integrals and their limits on the circle
+gist: The Poisson integral of an integrable function has this function as its limit along almost all radii.
+body: |-
+  For $z\in D$ and $\zeta\in\mathbb T$ let
+  $$P(z,\zeta)=\frac{1-|z|^2}{|\zeta-z|^2}=\operatorname{Re}\frac{\zeta+z}{\zeta-z}.$$
+  For a complex measure $\mu$ on the Borel sets of $\mathbb T$ let $P[\mu](z)=\int P(z,\zeta)\,d\mu(\zeta)$, and for $g\in L^1(\mathbb T)$ let $P[g](z)=\int P(z,\zeta)g(\zeta)\,dm(\zeta)$.
+
+  (a) $P>0$ and $\int P(z,\zeta)\,dm(\zeta)=1$ for all $z\in D$. If $f$ is holomorphic on $D$ and $0\le r<1$, then $f(rz)=P[f_r](z)$ for $z\in D$. The same holds for the real part of $f$.
+
+  (b) If $g\in L^1(\mathbb T)$, then $P[g](r\zeta)\to g(\zeta)$ for $r\to1$, for almost every $\zeta\in\mathbb T$.
+
+  (c) Let $u=P[g]$ with $g\in L^p(\mathbb T)$ and $1\le p\le\infty$. Then $\|u_r\|_p\le\|g\|_p$ for all $r<1$. If $p<\infty$, then $\|u_r-g\|_p\to0$ for $r\to1$.
+
+  (d) Let $u=P[\mu]$. For every continuous $h$ on $\mathbb T$ we have $\int h\,u_r\,dm\to\int h\,d\mu$ for $r\to1$. So $\mu$ is determined by the numbers $\int\zeta^nd\mu$ with $n\in\mathbb Z$.
+
+  (e) Let $f(z)=\sum_{n\ge0}a_nz^n$ be in $H^2$. There is $f^*\in L^2(\mathbb T)$ with $f=P[f^*]$, $\hat f^*(n)=a_n$ for $n\ge0$ and $\hat f^*(n)=0$ for $n<0$. So $f(r\zeta)\to f^*(\zeta)$ for almost every $\zeta$, $\|f_r-f^*\|_2\to0$, and $\|f^*\|_2=\|f\|_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the circle, its measure and the space of the exponent two.
+relations:
+- relation: generalises
+  target: ana.fourier.disc
+  reason: There the function on the circle is continuous.

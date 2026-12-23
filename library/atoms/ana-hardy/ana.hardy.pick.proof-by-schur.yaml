@@ -1,0 +1,66 @@
+id: ana.hardy.pick.proof-by-schur
+kind: proof
+cluster: ana-hardy
+status: draft
+title: One point less in each step
+gist: The lemma of Schwarz removes one point, and the matrix changes in the same way.
+body: |-
+  *The idea*
+
+  If $f(z_1)=0$, then $f$ is the product of $\frac{z-z_1}{1-\overline{z_1}z}$ and another function that is bounded by $1$. This is Schur's algorithm.
+
+  *The argument*
+
+  For $a\in D$ let $\varphi_a(z)=\frac{z-a}{1-\bar az}$. For $|z|\le1$ we have $|\varphi_a(z)|\le1$, and the inverse map is $\varphi_{-a}$.
+
+  *Step 1.* The theorem holds for $n=1$, and for all $n$ if $|w_i|\ge1$ for some $i$. Both conditions imply $|w_i|\le1$ for all $i$, since $Q_{ii}\ge0$. For $n=1$ and $|w_1|\le1$ the constant function $w_1$ satisfies (1). Let $|w_i|=1$ for some $i$. If (1) holds, then $f$ is constant by [[ana.complex.open-mapping]], and all $w_j$ are equal to $w_i$. If (2) holds, then $Q_{ii}=0$. So $Q_{ij}=0$ for all $j$, because a positive semidefinite matrix satisfies $|Q_{ij}|^2\le Q_{ii}Q_{jj}$. So $w_i\overline{w_j}=1$ and $w_j=w_i$. If all $w_j$ are equal to $w_i$, then $Q=0$ and the constant function has the property (1).
+
+  *Step 2.* Let $n\ge2$ and $|w_i|<1$ for all $i$. For $j\ge2$ let $w_j'=\frac{\varphi_{w_1}(w_j)}{\varphi_{z_1}(z_j)}$. Then (1) holds if and only if there is a holomorphic $h:D\to\mathbb C$ with $|h|\le1$ and $h(z_j)=w_j'$ for $j=2,\ldots,n$. Let $f$ be as in (1). By [[ana.complex.open-mapping]] $|f|<1$ on $D$, because $|f(z_1)|<1$. Then $\varphi_{w_1}\circ f\circ\varphi_{-z_1}$ maps $D$ to $D$ and $0$ to $0$. By [[ana.complex.schwarz]] its quotient by $z$ is bounded by $1$. So $h=\frac{\varphi_{w_1}\circ f}{\varphi_{z_1}}$ has the property. Conversely let $h$ be given. Then $\varphi_{z_1}h$ maps $D$ to $D$, and $f=\varphi_{-w_1}\circ(\varphi_{z_1}h)$ satisfies (1).
+
+  *Step 3.* In the same case $Q$ is positive semidefinite if and only if $Q'=\Bigl(\frac{1-w_i'\overline{w_j'}}{1-z_i\overline{z_j}}\Bigr)_{i,j\ge2}$ is. For $a\in D$ and $|x|,|y|\le1$
+  $$1-\varphi_a(x)\overline{\varphi_a(y)}=\frac{(1-|a|^2)(1-x\bar y)}{(1-\bar ax)(1-a\bar y)}.$$
+  Let $s_i=\varphi_{z_1}(z_i)$ and $v_i=\varphi_{w_1}(w_i)$. By this formula the matrix $R=\Bigl(\frac{1-v_i\overline{v_j}}{1-s_i\overline{s_j}}\Bigr)$ has the entries $d_iQ_{ij}\overline{d_j}$ with numbers $d_i\ne0$. So $Q$ is positive semidefinite if and only if $R$ is. As $s_1=v_1=0$, the first row and the first column of $R$ consist of ones. So
+  $$\sum_{i,j\ge1}R_{ij}c_i\overline{c_j}=\Bigl|\sum_{i\ge1}c_i\Bigr|^2+\sum_{i,j\ge2}(R_{ij}-1)c_i\overline{c_j}.$$
+  For given $c_2,\ldots,c_n$ one can choose $c_1$ so that the first term is $0$. So $R$ is positive semidefinite if and only if $(R_{ij}-1)_{i,j\ge2}$ is. For $i,j\ge2$ we have $v_i=s_iw_i'$, and so
+  $$R_{ij}-1=\frac{s_i\overline{s_j}-v_i\overline{v_j}}{1-s_i\overline{s_j}}=s_i\overline{s_j}\,\frac{1-w_i'\overline{w_j'}}{1-s_i\overline{s_j}}.$$
+  Here $s_i\ne0$. By the formula for $1-s_i\overline{s_j}$ these are the entries $d_i'Q'_{ij}\overline{d_j'}$ with numbers $d_i'\ne0$.
+
+  *Step 4.* The theorem holds. Use induction on $n$. If some $|w_i|\ge1$ or $n=1$, use the first step. Otherwise the second and the third step replace the $n$ points by $n-1$ points on both sides. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.pick
+requires:
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Divide a function by its zero without losing the bound.
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: Move a point of the disc to the centre.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Know that a function that reaches its largest absolute value is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds for $n=1$, and for all $n$ if $|w_i|\ge1$ for some $i$.
+  title: One point and extreme values
+- id: s2
+  output: Let $n\ge2$ and $|w_i|<1$ for all $i$.
+  title: The functions
+- id: s3
+  output: In the same case $Q$ is positive semidefinite if and only if $Q'=\Bigl(\frac{1-w_i'\overline{w_j'}}{1-z_i\overline{z_j}}\Bigr)_{i,j\ge2}$
+    is.
+  title: The matrices
+- id: s4
+  output: The theorem holds.
+  title: Induction
+  after:
+  - s1
+  - s2
+  - s3

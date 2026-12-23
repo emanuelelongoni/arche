@@ -1,0 +1,41 @@
+id: x.ana.hardy.two-points.solution
+kind: solution
+cluster: ana-hardy
+status: draft
+title: A determinant of size two
+gist: A matrix of size two with positive diagonal is positive semidefinite exactly if its determinant is not negative.
+body: |-
+  *The answer*
+
+  (b) The numbers from $0$ to $\frac45$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The entries $Q_{11}$ and $Q_{22}$ of the matrix in [[ana.hardy.pick]] are positive. So $Q$ is positive semidefinite if and only if $|Q_{12}|^2\le Q_{11}Q_{22}$, that is,
+  $$\frac{(1-|w_1|^2)(1-|w_2|^2)}{|1-w_1\overline{w_2}|^2}\ge\frac{(1-|z_1|^2)(1-|z_2|^2)}{|1-z_1\overline{z_2}|^2}.$$
+  For $a,b\in D$ we have $|1-\bar ab|^2-|a-b|^2=(1-|a|^2)(1-|b|^2)$. So the left side is $1-\bigl|\frac{w_1-w_2}{1-\overline{w_1}w_2}\bigr|^2$, and the right side is the same with $z_1,z_2$.
+
+  *Step 2.* For $f(0)=\frac12$ the real values of $f(\frac12)$ are those with $0\le f(\frac12)\le\frac45$. For $z_1=0$ and $z_2=\frac12$ the right side in (a) is $\frac12$. For a real $w=f(\frac12)$ with $|w|<1$ the condition is $|\frac12-w|\le\frac12\bigl(1-\frac w2\bigr)$. This says $\frac12-w\le\frac12-\frac w4$ and $w-\frac12\le\frac12-\frac w4$, so $w\ge0$ and $w\le\frac45$. A value with $|w|=1$ is not possible, because then $f$ would be constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.hardy.two-points
+requires:
+- atom: ana.hardy.pick
+  capability: apply
+  reason: Write down the matrix for two points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The determinant
+- id: s2
+  output: For $f(0)=\frac12$ the real values of $f(\frac12)$ are those with $0\le f(\frac12)\le\frac45$.
+  title: The numbers
+  after:
+  - s1

@@ -1,0 +1,71 @@
+id: ana.hardy.factorisation.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Divide by the largest function with the same absolute value
+gist: After the zeros are removed, the quotient by the outer function is bounded by one, and its logarithm is a
+  Poisson integral.
+body: |-
+  *The idea*
+
+  Among all functions with given $|f^*|$ the outer function is the largest inside the disc.
+
+  *The argument*
+
+  *Step 1.* The factors in (a) exist. By [[ana.hardy.blaschke]] $f=Bg$ with $g\in H^p$ without zeros. As $|B^*|=1$, $|g^*|=|f^*|$ almost everywhere. By part (a) of [[ana.hardy.outer]] $k=\ln|f^*|$ is integrable. Let $F$ be the outer function for $k$ with the constant $1$. By [[ana.hardy.outer]] $F\in H^p$, $|F^*|=|f^*|$ and $|g|\le|F|$ on $D$. So $S=\frac gF$ is holomorphic without zeros, $|S|\le1$, and $|S^*|=\frac{|g^*|}{|F^*|}=1$ almost everywhere.
+
+  *Step 2.* The factors are unique. The functions $S_1$ and $F_1$ have no zeros, so the zeros of $B_1$ are those of $f$, and $B_1=B$. Further $|F_1^*|=|f^*|=|F^*|$ almost everywhere. An outer function is given by $\ln|F_1^*|$ up to a constant. So $F_1=\bar cF$ with $|c|=1$, and then $S_1=cS$.
+
+  *Step 3.* Let $S$ be an inner function without zeros, and $u=-\ln|S|\ge0$. There is a finite positive measure $\sigma$ on $\mathbb T$ with $u=P[\sigma]$. By [[ana.conformal.star]] $S=e^{-w}$ with a holomorphic $w$, and $u=\operatorname{Re}w$. By part (a) of [[ana.hardy.poisson]] $u(rz)=P[u_r](z)$, and $\int u_rdm=u(0)$. So the measures $u_rdm$ are positive and have the same total mass. The circle is compact. By [[prob.limits.helly]] there are $r_j\to1$ and a positive measure $\sigma$ of the total mass $u(0)$ with $\int hu_{r_j}dm\to\int h\,d\sigma$ for all continuous $h$ on $\mathbb T$. Take $h=P(z,\cdot)$. Then $u(z)=\lim u(r_jz)=P[\sigma](z)$.
+
+  *Step 4.* Part (b) holds. The holomorphic functions $w$ and $\int\frac{\zeta+z}{\zeta-z}d\sigma(\zeta)$ have the same real part. So their difference is an imaginary constant, and this gives the formula. By [[ana.measure.radon-nikodym]], applied to $m$ and $m+\sigma$, there are an integrable $q\ge0$ and a measure $\sigma_s$ concentrated on a set of $m$-measure $0$ with $d\sigma=q\,dm+d\sigma_s$. So $u\ge P[q]$ on $D$. For almost every $\zeta$ we have $u(r\zeta)\to-\ln|S^*(\zeta)|=0$ and $P[q](r\zeta)\to q(\zeta)$ for $r\to1$. So $q=0$ almost everywhere. $\blacksquare$
+
+  *Remarks*
+
+  Conversely every formula as in (b) gives an inner function without zeros. For this one needs that the Poisson integral of a singular measure tends to $0$ along almost all radii. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.factorisation
+requires:
+- atom: ana.hardy.blaschke
+  capability: apply
+  reason: Remove the zeros.
+- atom: ana.hardy.outer
+  capability: apply
+  reason: Compare a function with the outer function of the same absolute value on the circle.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Use the limits of Poisson integrals.
+- atom: prob.limits.helly
+  capability: apply
+  reason: Choose a convergent subsequence of measures.
+- atom: ana.measure.radon-nikodym
+  capability: apply
+  reason: Split a measure into a part with a density and a singular part.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a logarithm of a function without zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The factors in (a) exist.
+  title: The factors
+- id: s2
+  output: The factors are unique.
+  title: Uniqueness
+- id: s3
+  output: Let $S$ be an inner function without zeros, and $u=-\ln|S|\ge0$.
+  title: A measure for the logarithm
+- id: s4
+  output: Part (b) holds.
+  title: The measure is singular
+  after:
+  - s3

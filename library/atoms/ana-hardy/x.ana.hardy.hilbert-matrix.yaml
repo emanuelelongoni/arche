@@ -1,0 +1,25 @@
+id: x.ana.hardy.hilbert-matrix
+kind: problem
+cluster: ana-hardy
+status: draft
+title: The Hilbert matrix
+gist: A simple function on the circle bounds a famous infinite matrix.
+body: |-
+  (a) Compute $\displaystyle\int_{\mathbb T}\varphi(\zeta)\zeta^ndm(\zeta)$ for $n\ge0$, where $\varphi(e^{it})=i(t-\pi)e^{it}$ for $0\le t<2\pi$.
+
+  (b) Show that for all complex numbers $x_0,\ldots,x_N,y_0,\ldots,y_N$
+  $$\Bigl|\sum_{j,k=0}^N\frac{x_jy_k}{j+k+1}\Bigr|\le\pi\Bigl(\sum_{j=0}^N|x_j|^2\Bigr)^{1/2}\Bigl(\sum_{k=0}^N|y_k|^2\Bigr)^{1/2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.nehari
+  capability: read
+  reason: Know the condition for bounded Hankel matrices.
+exercises:
+- atom: ana.hardy.nehari
+  capability: apply
+cue: hinted
+difficulty:
+- idea

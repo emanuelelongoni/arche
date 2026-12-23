@@ -1,0 +1,33 @@
+id: ana.hardy.false-boundary.witness
+kind: witness
+cluster: ana-hardy
+status: draft
+title: Half of the circle is too much
+gist: If a function vanishes on a half circle, then its product with the rotated function vanishes on the whole
+  circle.
+body: |-
+  Let $E=\{\zeta\in\mathbb T:\operatorname{Im}\zeta>0\}$, so $m(E)=\frac12$, and let $p$ be arbitrary. Suppose that $f\in H^p$ has $f^*=0$ almost everywhere on $E$. Let
+  $$g(z)=f(z)f(-z).$$
+  Then $g$ is holomorphic on $D$. By the inequality of Cauchy and Schwarz $g\in H^{p/2}$, where $\frac\infty2=\infty$. For almost every $\zeta$ we have $g^*(\zeta)=f^*(\zeta)f^*(-\zeta)$. For almost all $\zeta$ one of the points $\zeta$ and $-\zeta$ lies in $E$. So $g^*=0$ almost everywhere, and $g=0$ by part (a) of [[ana.hardy.boundary]]. If $f$ were not constant $0$, then $f(z)$ and $f(-z)$ would have only isolated zeros by [[ana.complex.identity]], and $g$ would not be $0$. So $f=0$.
+
+  *What is true*
+
+  For no set $E$ with $m(E)>0$ is there such a function. By part (a) of [[ana.hardy.outer]] $\ln|f^*|$ is integrable for every $f\in H^p$ that is not constant $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.hardy.false-boundary
+requires:
+- atom: ana.hardy.boundary
+  capability: apply
+  reason: Conclude that a function with the limits zero is zero.
+- atom: ana.hardy.outer
+  capability: read
+  reason: Know that the logarithm of the values on the circle is integrable.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know that a product of two nonzero holomorphic functions is not zero.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,22 @@
+id: ana.hardy.means
+kind: statement
+cluster: ana-hardy
+status: draft
+title: The means over circles grow
+gist: The mean of a power of the absolute value over a circle does not decrease when the circle grows.
+body: |-
+  Let $0<p<\infty$.
+
+  (a) (Hardy) Let $f:D\to\mathbb C$ be holomorphic. For $0\le r\le R<1$
+  $$\int_{\mathbb T}|f_r|^pdm\le\int_{\mathbb T}|f_R|^pdm.$$
+  So the supremum in the definition of $\|f\|_p$ is a limit for $r\to1$.
+
+  (b) For $f\in H^p$ and $z\in D$ we have $\displaystyle|f(z)|^p\le\frac{\|f\|_p^p}{1-|z|^2}.$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the Hardy spaces.

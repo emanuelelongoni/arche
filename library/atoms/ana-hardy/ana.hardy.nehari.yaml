@@ -1,0 +1,25 @@
+id: ana.hardy.nehari
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Bounded Hankel matrices
+gist: A matrix whose entries depend only on the sum of the indices is bounded exactly if they are coefficients of
+  a bounded function.
+body: |-
+  (Nehari) Let $a_0,a_1,a_2,\ldots$ be complex numbers and $C\ge0$. The following are equivalent.
+
+  (1) For all $x_0,\ldots,x_N$ and $y_0,\ldots,y_N$ in $\mathbb C$ with $N\ge0$
+  $$\Bigl|\sum_{j,k=0}^Na_{j+k}x_jy_k\Bigr|\le C\Bigl(\sum|x_j|^2\Bigr)^{1/2}\Bigl(\sum|y_k|^2\Bigr)^{1/2}.$$
+
+  (2) There is $\varphi\in L^\infty(\mathbb T)$ with $\|\varphi\|_\infty\le C$ and
+  $$\int_{\mathbb T}\varphi(\zeta)\,\zeta^ndm(\zeta)=a_n\qquad(n=0,1,2,\ldots).$$
+
+  So the norm of the *Hankel matrix* $(a_{j+k})_{j,k\ge0}$ as an operator on $\ell^2$ is the smallest $\|\varphi\|_\infty$ among all $\varphi$ with these coefficients. The coefficients $\int\varphi\zeta^ndm$ with $n<0$ may be chosen freely.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the circle and its coefficients.

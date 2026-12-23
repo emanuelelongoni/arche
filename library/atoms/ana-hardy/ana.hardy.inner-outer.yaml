@@ -1,0 +1,27 @@
+id: ana.hardy.inner-outer
+kind: definition
+cluster: ana-hardy
+status: draft
+title: Inner and outer functions
+gist: An inner function has absolute value one on the circle, and an outer function is as large as its values on
+  the circle allow.
+body: |-
+  An *inner function* is a function $\theta\in H^\infty$ with $|\theta^*(\zeta)|=1$ for almost every $\zeta\in\mathbb T$. Then $|\theta|\le1$ on $D$, because $\theta=P[\theta^*]$. Blaschke products are inner functions.
+
+  Let $k:\mathbb T\to\mathbb R$ be integrable and $|c|=1$. The function
+  $$F(z)=c\,\exp\int_{\mathbb T}\frac{\zeta+z}{\zeta-z}\,k(\zeta)\,dm(\zeta)\qquad(z\in D)$$
+  is called an *outer function*. It is holomorphic and has no zeros. The real part of the integral is $P[k]$, so
+  $$\ln|F(z)|=P[k](z),\qquad\ln|F(0)|=\int k\,dm.$$
+
+  A product of an outer function and a constant $b\ne0$ is outer again: add $\ln|b|$ to $k$. A constant $c$ with $|c|=1$ is both inner and outer. There are no other functions of this kind: if $F$ is outer and $|F^*|=1$ almost everywhere, then $k=0$ by part (b) of [[ana.hardy.poisson]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.boundary
+  capability: read
+  reason: Know the limits along the radii.
+- atom: ana.hardy.poisson
+  capability: read
+  reason: Know the kernel.

@@ -1,0 +1,40 @@
+id: x.ana.hardy.hilbert-matrix.solution
+kind: solution
+cluster: ana-hardy
+status: draft
+title: A saw tooth on the circle
+gist: The entries of the matrix are coefficients of a function whose absolute value is at most pi.
+body: |-
+  *The answer*
+
+  (a) The integral is $\frac1{n+1}$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge0$ we have $\int\varphi\zeta^ndm=\frac1{n+1}$. Let $l=n+1\ge1$. As $\int_0^{2\pi}e^{ilt}dt=0$, integration by parts gives
+  $$\frac1{2\pi}\int_0^{2\pi}i(t-\pi)e^{ilt}dt=\frac i{2\pi}\int_0^{2\pi}te^{ilt}dt=\frac i{2\pi}\cdot\frac{2\pi}{il}=\frac1l.$$
+
+  *Step 2.* Part (b) holds. We have $|\varphi|\le\pi$. Use [[ana.hardy.nehari]] with $a_n=\frac1{n+1}$ and $C=\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.hardy.hilbert-matrix
+requires:
+- atom: ana.hardy.nehari
+  capability: apply
+  reason: Bound a Hankel matrix by a bounded function.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge0$ we have $\int\varphi\zeta^ndm=\frac1{n+1}$.
+  title: The coefficients
+- id: s2
+  output: Part (b) holds.
+  title: The bound
+  after:
+  - s1

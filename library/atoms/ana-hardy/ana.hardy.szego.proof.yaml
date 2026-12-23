@@ -1,0 +1,69 @@
+id: ana.hardy.szego.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Jensen's inequality and an outer function
+gist: The lower bound is the mean value property of a logarithm, and an outer function with the given absolute value
+  attains it.
+body: |-
+  *The idea*
+
+  If $w=|F^*|^2$ with an outer function $F$, one has to make $pF$ nearly constant.
+
+  *The argument*
+
+  For a finite positive measure $\nu$ let $d(\nu)$ be the infimum of $\int|p|^2d\nu$ over the polynomials with $p(0)=1$. If $\nu\le\nu'$, then $d(\nu)\le d(\nu')$.
+
+  *Step 1.* We have $d(w\,dm)\ge\exp\int\ln w\,dm$. Let $\ln w$ be integrable and $p(0)=1$. By part (a) of [[ana.hardy.outer]] $\int\ln|p|^2dm\ge\ln|p(0)|^2=0$. The exponential function is convex, so
+  $$\int|p|^2w\,dm\ge\exp\int\ln(|p|^2w)\,dm\ge\exp\int\ln w\,dm.$$
+
+  *Step 2.* If $\ln w$ is integrable, there is equality. Let $F$ be the outer function for $k=\frac12\ln w$ with the constant $1$. By [[ana.hardy.outer]] $|F^*|^2=w$ and $F\in H^2$. And $F(0)=\exp\bigl(\frac12\int\ln w\,dm\bigr)>0$. By part (b) of [[ana.hardy.beurling]] there are polynomials $q_n$ such that $q_nF$ tends in $H^2$ to the constant $F(0)$. The values at $0$ converge too, so $q_n(0)\to1$. For large $n$ let $p_n=\frac{q_n}{q_n(0)}$. Then
+  $$\int|p_n|^2w\,dm=\|p_nF\|_2^2\to F(0)^2=\exp\int\ln w\,dm.$$
+
+  *Step 3.* $d(w\,dm)=\exp\int\ln w\,dm$ holds for all $w$. If $\ln w$ is not integrable, let $\varepsilon>0$. The function $\ln(w+\varepsilon)$ is integrable, since $\ln\varepsilon\le\ln(w+\varepsilon)\le w+\varepsilon$. By the second step $d(w\,dm)\le\exp\int\ln(w+\varepsilon)dm$. For $\varepsilon\to0$ the right side tends to $0$ by monotone convergence.
+
+  *Step 4.* $d(\mu)=d(w\,dm)$. Clearly $d(\mu)\ge d(w\,dm)$. Let $d=d(\mu)>0$. Let $K$ be the closure in $L^2(\mu)$ of the polynomials $p$ with $p(0)=0$. By [[ana.measure.projection]] there is $G\in1+K$ with $G\perp K$, and $\int|G|^2d\mu=d$. For $n\ge1$ we have $\zeta^nG\in K$, because multiplication by $\zeta^n$ is continuous on $L^2(\mu)$. So $\int\zeta^n|G|^2d\mu=0$, and by conjugation the same holds for $n\le-1$. By part (d) of [[ana.hardy.poisson]] $|G|^2d\mu=d\,dm$. So $G=0$ almost everywhere for $\mu_s$, and $|G|^2w=d$ almost everywhere for $m$. Let $p$ be a polynomial with $p(0)=1$. Then $p-1\in K$ and $G-1\in K$, so $\int p\,\overline G\,d\mu=\int\overline G\,d\mu=\int|G|^2d\mu=d$. As $G$ vanishes on the singular part,
+  $$d=\int p\,\overline Gw\,dm\le\Bigl(\int|p|^2w\,dm\Bigr)^{1/2}\Bigl(\int|G|^2w\,dm\Bigr)^{1/2}=\Bigl(\int|p|^2w\,dm\Bigr)^{1/2}d^{1/2}.$$
+  So $\int|p|^2w\,dm\ge d$ for all these $p$, that is, $d(w\,dm)\ge d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.szego
+requires:
+- atom: ana.hardy.outer
+  capability: apply
+  reason: Build an outer function from the weight and bound a polynomial at the centre.
+- atom: ana.hardy.beurling
+  capability: apply
+  reason: Know that the multiples of an outer function are dense.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Find the element of smallest norm in a closed affine subspace.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Know that a measure is determined by its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $d(w\,dm)\ge\exp\int\ln w\,dm$.
+  title: The lower bound
+- id: s2
+  output: If $\ln w$ is integrable, there is equality.
+  title: Weights with an integrable logarithm
+  after:
+  - s1
+- id: s3
+  output: $d(w\,dm)=\exp\int\ln w\,dm$ holds for all $w$.
+  title: All weights
+  after:
+  - s2
+- id: s4
+  output: $d(\mu)=d(w\,dm)$.
+  title: The singular part
+  after:
+  - s3

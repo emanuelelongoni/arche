@@ -1,0 +1,43 @@
+id: ana.hardy.riesz.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: The Poisson integral is holomorphic
+gist: The Poisson integral of the measure lies in the space of the exponent one, and its limit on the circle is
+  a density.
+body: |-
+  *The idea*
+
+  The functions $f_r$ converge to $\mu$ in a weak sense. For a holomorphic $f$ they also converge in $L^1(\mathbb T)$.
+
+  *The argument*
+
+  *Step 1.* The function $f=P[\mu]$ belongs to $H^1$. By the series of the kernel $f(r\zeta)=\sum_{n\in\mathbb Z}r^{|n|}c_n\zeta^n$ with $c_n=\int\xi^{-n}d\mu(\xi)$. For $n<0$ we have $c_n=0$. So $f(z)=\sum_{n\ge0}c_nz^n$ is holomorphic on $D$. Let $|\mu|(\mathbb T)$ be the total variation of $\mu$. As $\int P(r\zeta,\xi)\,dm(\zeta)=1$ for all $\xi$, we have $\int|f_r|dm\le|\mu|(\mathbb T)$.
+
+  *Step 2.* We have $d\mu=f^*dm$. Let $h$ be continuous on $\mathbb T$. By [[ana.hardy.boundary]] $f_r\to f^*$ in $L^1(\mathbb T)$, so $\int hf_rdm\to\int hf^*dm$. By part (d) of [[ana.hardy.poisson]] the limit is also $\int h\,d\mu$. So the measures $\mu$ and $f^*dm$ have the same integrals for all continuous functions, and they are equal. If $c_0=0$ too, then $f(0)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.riesz
+requires:
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Recover a measure from its Poisson integral.
+- atom: ana.hardy.boundary
+  capability: apply
+  reason: Use convergence in the mean for the exponent one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f=P[\mu]$ belongs to $H^1$.
+  title: A function in the Hardy space
+- id: s2
+  output: We have $d\mu=f^*dm$.
+  title: The density
+  after:
+  - s1

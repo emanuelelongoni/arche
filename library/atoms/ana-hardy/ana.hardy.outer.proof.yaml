@@ -1,0 +1,66 @@
+id: ana.hardy.outer.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: The positive part converges, the negative part is bounded
+gist: Positive logarithms converge in the mean, and for the negative ones the lemma of Fatou gives the inequality.
+body: |-
+  *The idea*
+
+  Inside a smaller disc the inequality is the mean value property of the logarithm. Then the radius tends to $1$.
+
+  *The argument*
+
+  Let $\ln^+x=\max(\ln x,0)$ and $\ln^-x=\max(-\ln x,0)$ for $x>0$, and $\ln^+0=0$, $\ln^-0=\infty$.
+
+  *Step 1.* Let $f$ be as in (a), and let $r<1$ such that $f$ has no zeros with $|z|=r$. Then $\ln|f(rz)|\le P[\ln|f_r|](z)$ for $z\in D$. As in the proof of [[ana.hardy.means]] write $f=Ck$ on the disc $|z|\le r$, where $|C|\le1$, $|C|=1$ for $|z|=r$, and $k=e^g$ on a larger disc. By part (a) of [[ana.hardy.poisson]], applied to the real part of $g$,
+  $$\ln|f(rz)|\le\ln|k(rz)|=P[\ln|k_r|](z)=P[\ln|f_r|](z).$$
+
+  *Step 2.* We have $\ln^+|f_r|\to\ln^+|f^*|$ in $L^1(\mathbb T)$ for $r\to1$. Let $q=\min(p,1)$. For $a,b\ge0$ we have $|\ln^+a-\ln^+b|\le\ln(1+|a-b|)$. For if $a>b$ and $a>1$, put $c=\max(b,1)$, and then $\frac ac\le1+(a-c)\le1+(a-b)$. Further $\ln(1+x)\le\frac1q\ln(1+x^q)\le\frac{x^q}q$ for $x\ge0$, since $(1+x)^q\le1+x^q$. So the claim follows from $\int|f_r-f^*|^qdm\to0$, which is part (b) of [[ana.hardy.boundary]].
+
+  *Step 3.* Part (a) holds. Let $f(z)\ne0$, and let $r\to1$ through numbers as in the first step. Then
+  $$\int P(z,\zeta)\ln^-|f_r|dm\le\int P(z,\zeta)\ln^+|f_r|dm-\ln|f(rz)|.$$
+  For $r\to1$ the right side tends to $\int P(z,\zeta)\ln^+|f^*|dm-\ln|f(z)|$ by the second step. By [[ana.measure.fatou]] $\int P(z,\zeta)\ln^-|f^*|dm$ is at most this limit. This is the inequality, and it shows that $P(z,\zeta)\ln|f^*(\zeta)|$ is integrable. As $P(z,\cdot)$ has a positive lower bound, $\ln|f^*|$ is integrable. For $f(z)=0$ nothing is left to show.
+
+  *Step 4.* Part (b) holds. Let $k^+$ and $k^-$ be the positive and the negative part of $k$, and let $G_1$ and $G_2$ be the outer functions for $-k^+$ and $-k^-$ with $c=1$. Then $|G_1|\le1$, $|G_2|\le1$, and $F=c\frac{G_2}{G_1}$. By [[ana.hardy.boundary]] $G_1$ and $G_2$ have limits almost everywhere. By part (b) of [[ana.hardy.poisson]] $|G_1^*|=e^{-k^+}\ne0$ and $|G_2^*|=e^{-k^-}$. So $F^*$ exists almost everywhere, and $|F^*|=e^k$. Let $p<\infty$ and $e^k\in L^p(\mathbb T)$. As the exponential function is convex and $P(r\xi,\cdot)dm$ has the total mass $1$,
+  $$|F(r\xi)|^p=\exp P[pk](r\xi)\le P[e^{pk}](r\xi).$$
+  By part (c) of [[ana.hardy.poisson]] $\int|F_r|^pdm\le\int e^{pk}dm$. For $p=\infty$ the bound $|F|\le\|e^k\|_\infty$ is clear. Conversely, if $F\in H^p$, then $e^k=|F^*|\in L^p(\mathbb T)$ by [[ana.hardy.boundary]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.outer
+requires:
+- atom: ana.hardy.boundary
+  capability: apply
+  reason: Use convergence in the mean.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Use the limits of Poisson integrals.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Bound the negative part of the logarithm.
+- atom: ana.hardy.means
+  capability: apply
+  reason: Remove the zeros in a smaller disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be as in (a), and let $r<1$ such that $f$ has no zeros with $|z|=r$.
+  title: Smaller discs
+- id: s2
+  output: We have $\ln^+|f_r|\to\ln^+|f^*|$ in $L^1(\mathbb T)$ for $r\to1$.
+  title: The positive part
+- id: s3
+  output: Part (a) holds.
+  title: The logarithm
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Outer functions

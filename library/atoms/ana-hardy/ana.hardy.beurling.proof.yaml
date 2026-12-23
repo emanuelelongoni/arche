@@ -1,0 +1,65 @@
+id: ana.hardy.beurling.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: A unit vector orthogonal to the shifted space
+gist: A unit vector that is orthogonal to the shifted subspace has constant absolute value on the circle.
+body: |-
+  *The idea*
+
+  Functions on the circle are determined by their coefficients. Orthogonality to all $z^n\theta$ says that many coefficients of a product vanish.
+
+  *The argument*
+
+  For $f,g\in H^2$ we have $\langle f,g\rangle=\int f^*\overline{g^*}dm$, because both sides are $\sum a_n\overline{b_n}$ by [[ana.hardy.boundary]].
+
+  *Step 1.* The converse in (a) and the uniqueness hold. For an inner function $\theta$ we have $\|\theta h\|_2=\|h\|_2$, as one sees on the circle. So $\theta H^2$ is the image of a complete space under an isometry, and it is closed. It is preserved by the shift. If $\theta H^2=\theta_1H^2$ for two inner functions, then $\theta=\theta_1h$ and $\theta_1=\theta h_1$ with $h,h_1\in H^2$. So $hh_1=1$ and $|h^*|=|h_1^*|=1$ almost everywhere. By part (c) of [[ana.hardy.boundary]] $|h|\le1$ and $|h_1|\le1$ on $D$. So $|h|=1$ on $D$, and $h$ is constant.
+
+  *Step 2.* Let $M$ be as in (a). There is an inner function $\theta\in M$ that is orthogonal to $zM$. The space $zM$ is closed, since the shift preserves the norm. It is not $M$: if $j$ is the smallest order of the zero at $0$ among the functions in $M$, then it is at least $j+1$ for the functions in $zM$. By [[ana.measure.projection]] there is $\theta\in M$ with $\|\theta\|_2=1$ and $\theta\perp zM$. For $n\ge1$ we have $z^n\theta\in zM$, so $\int\zeta^n|\theta^*|^2dm=0$. By conjugation the same holds for $n\le-1$. So $|\theta^*|^2dm$ and $m$ have the same coefficients. By part (d) of [[ana.hardy.poisson]] $|\theta^*|=1$ almost everywhere. As $\theta=P[\theta^*]$, it is bounded.
+
+  *Step 3.* Part (a) holds. The polynomials are dense in $H^2$, and $z^n\theta\in M$. So $\theta H^2\subseteq M$. Let $h\in M$ be orthogonal to $\theta H^2$. Then $\int h^*\overline{\theta^*}\,\zeta^{-n}dm=0$ for $n\ge0$. For $n\ge1$ we have $z^nh\in zM$, so $\int\zeta^nh^*\overline{\theta^*}dm=0$. So all coefficients of the integrable function $h^*\overline{\theta^*}$ are $0$. By part (d) of [[ana.hardy.poisson]] it is $0$ almost everywhere, and as $|\theta^*|=1$, $h=0$. So $M=\theta H^2$ by [[ana.measure.projection]].
+
+  *Step 4.* Part (b) holds. The closure $M$ of the set of all $pf$ is preserved by the shift. By (a) $M=\theta H^2$ with an inner function $\theta$, and $f=\theta g$ with $g\in H^2$. Let $f$ be an outer function. By part (a) of [[ana.hardy.outer]] for the point $0$
+  $$\ln|g(0)|\le\int\ln|g^*|dm=\int\ln|f^*|dm=\ln|f(0)|=\ln|\theta(0)|+\ln|g(0)|.$$
+  Here $f(0)\ne0$, so $g(0)\ne0$ and $|\theta(0)|\ge1$. So $\theta$ is constant and $M=H^2$. Conversely let $M=H^2$. By [[ana.hardy.outer]] there is an outer function $F\in H^2$ with $|F^*|=|f^*|$ and $|f|\le|F|$. Then $\theta_1=\frac fF$ is an inner function, and all $pf=\theta_1pF$ lie in the closed space $\theta_1H^2$. So $\theta_1H^2=H^2$, and $\theta_1$ is constant by the first step. So $f=\theta_1F$ is outer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.beurling
+requires:
+- atom: ana.hardy.boundary
+  capability: apply
+  reason: Compute the inner product with the values on the circle.
+- atom: ana.hardy.outer
+  capability: apply
+  reason: Compare an outer function with its inner factor.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Find a vector that is orthogonal to a closed subspace.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Know that a measure is determined by its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The converse in (a) and the uniqueness hold.
+  title: The multiples of an inner function
+- id: s2
+  output: Let $M$ be as in (a).
+  title: An inner function in the subspace
+- id: s3
+  output: Part (a) holds.
+  title: It generates the subspace
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Dense multiples
+  after:
+  - s3

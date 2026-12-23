@@ -1,0 +1,67 @@
+id: ana.hardy.blaschke.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Jensen's formula bounds the zeros
+gist: The mean of the logarithm bounds the sum over the zeros, and finite products do not change the norm.
+body: |-
+  *The idea*
+
+  A finite Blaschke product has the absolute value $1$ on the circle. So dividing by it does not change the means near the circle.
+
+  *The argument*
+
+  *Step 1.* The product in (a) converges uniformly on every disc $|z|\le r<1$, and it has the stated zeros. For $a\ne0$
+  $$1-b_a(z)=\frac{a-|a|^2z-|a|a+|a|z}{a(1-\bar az)}=(1-|a|)\frac{a+|a|z}{a(1-\bar az)},$$
+  so $|1-b_a(z)|\le\frac2{1-r}(1-|a|)$ for $|z|\le r$. Only finitely many $a_k$ are $0$. Use [[ana.conformal.products]]. As $|b_a|\le1$ on $D$, $|B|\le1$.
+
+  *Step 2.* The limits $B^*(\zeta)$ exist and $|B^*(\zeta)|=1$ for almost every $\zeta$. As $B\in H^2$, part (e) of [[ana.hardy.poisson]] gives the limits, and $|B^*|\le1$. For $N\ge1$ let $B_N$ be the product of the first $N$ factors and $C_N=\frac B{B_N}$ the product of the others. We have $|B_N|=1$ on $\mathbb T$, so $|C_N^*|=|B^*|$ almost everywhere. If $N$ is so large that all $a_k$ with $k>N$ are different from $0$, then
+  $$\int|B^*|dm=\int|C_N^*|dm\ge\Bigl|\int C_N^*dm\Bigr|=|C_N(0)|=\prod_{k>N}|a_k|.$$
+  For $N\to\infty$ the right side tends to $1$. So $|B^*|=1$ almost everywhere.
+
+  *Step 3.* The zeros in (b) satisfy $\sum(1-|a_k|)<\infty$. We may assume $p<\infty$, because $H^\infty\subseteq H^1$. If $f$ has at $0$ a zero of order $j$, replace $f$ by $z^{-j}f$. This function has bounded means too, since they grow with $r$ by [[ana.hardy.means]] and $|z^{-j}|\le2^j$ for $|z|\ge\frac12$. So let $f(0)\ne0$. Let $r<1$ such that $f$ has no zeros with $|z|=r$. By [[ana.conformal.jensen]] and the concavity of the logarithm
+  $$\sum_{|a_k|<r}\ln\frac r{|a_k|}=\int\ln|f_r|dm-\ln|f(0)|\le\frac1p\ln\int|f_r|^pdm-\ln|f(0)|\le\ln\|f\|_p-\ln|f(0)|.$$
+  Let $r\to1$. So $\sum\ln\frac1{|a_k|}<\infty$, and $1-x\le\ln\frac1x$ for $0<x\le1$.
+
+  *Step 4.* The function $g=\frac fB$ belongs to $H^p$, has no zeros, and $\|g\|_p=\|f\|_p$. It is holomorphic without zeros, because $f$ and $B$ have the same zeros with the same orders. As $|B|\le1$, $\|f\|_p\le\|g\|_p$. Let $B_N$ be the product of the first $N$ factors. Then $|B_N(z)|\to1$ uniformly for $|z|\to1$. Let $p<\infty$. The means of $\frac f{B_N}$ have for $r\to1$ a limit of at most $\|f\|_p^p$, and they grow with $r$ by [[ana.hardy.means]]. So $\int|(f/B_N)_r|^pdm\le\|f\|_p^p$ for all $r<1$. For $N\to\infty$ and $r$ such that $f$ has no zeros with $|z|=r$, $\frac f{B_N}\to g$ uniformly for $|z|=r$. So $\int|g_r|^pdm\le\|f\|_p^p$ for these $r$, and so for all $r$. For $p=\infty$ the bound $|f/B_N|\le\|f\|_\infty$ follows in the same way from the maximum principle, and $N\to\infty$ gives $|g|\le\|f\|_\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.blaschke
+requires:
+- atom: ana.conformal.jensen
+  capability: apply
+  reason: Bound the zeros by the mean of a logarithm.
+- atom: ana.conformal.products
+  capability: apply
+  reason: Show that the infinite product converges.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Find the limits of a bounded function on the circle.
+- atom: ana.hardy.means
+  capability: apply
+  reason: Replace a supremum by a limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product in (a) converges uniformly on every disc $|z|\le r<1$, and it has the stated zeros.
+  title: The product converges
+- id: s2
+  output: The limits $B^*(\zeta)$ exist and $|B^*(\zeta)|=1$ for almost every $\zeta$.
+  title: Its values on the circle
+  after:
+  - s1
+- id: s3
+  output: The zeros in (b) satisfy $\sum(1-|a_k|)<\infty$.
+  title: The zeros of a function
+- id: s4
+  output: The function $g=\frac fB$ belongs to $H^p$, has no zeros, and $\|g\|_p=\|f\|_p$.
+  title: Dividing by the product
+  after:
+  - s1
+  - s3

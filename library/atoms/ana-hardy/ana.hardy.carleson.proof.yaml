@@ -1,0 +1,76 @@
+id: ana.hardy.carleson.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Large values lie above arcs with large averages
+gist: Where the function is large, an average of its values on the circle is large on a whole arc, and such arcs
+  are controlled by the maximal function.
+body: |-
+  *The idea*
+
+  A test function that is concentrated near one point gives the necessity. For the other direction one compares the sets where $|f|$ is large with sets on the circle.
+
+  *The argument*
+
+  *Step 1.* From (3) follows (1). Let $0<h\le1$, $a=(1-h)\zeta$ and
+  $$f(z)=\Bigl(\frac{1-|a|^2}{(1-\bar az)^2}\Bigr)^{1/p}.$$
+  The power is defined, since $1-\bar az$ has a positive real part. We have $|f(\xi)|^p=P(a,\xi)$ for $\xi\in\mathbb T$, and $f$ is continuous on the closed disc, so $\|f\|_p=1$. For $z\in S(\zeta,h)$
+  $$|1-\bar az|\le|1-\bar\zeta z|+h|\bar\zeta z|\le2h,\qquad|f(z)|^p\ge\frac{h(2-h)}{4h^2}\ge\frac1{4h}.$$
+  So $\mu(S(\zeta,h))\le4hC_p$. For $1<h\le2$ use $\mu(D)\le h\,\mu(D)$.
+
+  *Step 2.* If (2) holds for $p=2$, it holds for all $p$ with the same number. Let $f\in H^p$ be not constant $0$. By [[ana.hardy.blaschke]] $f=Bg$ with $\|g\|_p=\|f\|_p$ and $g$ without zeros. By [[ana.conformal.star]] there is a holomorphic $H$ with $|H|^2=|g|^p$. So $\|H\|_2^2=\|f\|_p^p$ and $|f|^p\le|H|^2$.
+
+  *Step 3.* For $q\in L^1(\mathbb T)$ and $\zeta\in\mathbb T$ let $Mq(\zeta)$ be the supremum of the averages of $|q|$ over all arcs $\{\eta:|\eta-\zeta|<s\}$ with $0<s\le2$, and also over $\mathbb T$. Let $z=|z|\xi\in D$ with $\xi\in\mathbb T$, and $\delta=1-|z|$. Then $P[|q|](z)\le37\,Mq(\zeta)$ for all $\zeta\in\mathbb T$ with $|\zeta-\xi|\le\delta$. For $\eta\in\mathbb T$ we have $|\eta-z|\ge\delta$, so $|\eta-\zeta|\le|\eta-z|+2\delta\le3|\eta-z|$. So
+  $$P(z,\eta)\le\frac{2\delta}{|\eta-z|^2}\le\min\Bigl(\frac2\delta,\frac{18\delta}{|\eta-\zeta|^2}\Bigr).$$
+  An arc $\{|\eta-\zeta|<s\}$ with $s\le2$ has the measure $\frac2\pi\arcsin\frac s2\le\frac s2$. So the part of the integral with $|\eta-\zeta|<\delta$ is at most $\frac2\delta\cdot\frac\delta2Mq(\zeta)$. The part with $2^{k-1}\delta\le|\eta-\zeta|<2^k\delta$ for $k\ge1$ is at most $\frac{72}{4^k\delta}\cdot\frac{2^k\delta}2Mq(\zeta)=\frac{36}{2^k}Mq(\zeta)$, where for $2^k\delta>2$ the arc is $\mathbb T$ and has the measure $1\le\frac{2^k\delta}2$. The sum of all these bounds is $37\,Mq(\zeta)$.
+
+  *Step 4.* Let (1) hold, $f\in H^2$, $q=f^*$ and $s>0$. Then $\mu(\{|f|>s\})\le2\pi C\,m(E)$ with $E=\{\zeta:37\,Mq(\zeta)>s\}$. The set $E$ is open, since the averages over an arc of fixed length depend continuously on its centre. If $E=\mathbb T$, use $\mu(D)=\mu(S(1,2))\le2C$. Otherwise $E$ is a disjoint union of open arcs $I_j=\{|\eta-\zeta_j|<h_j\}$ with $h_j\le2$. Let $|f(z)|>s$, $z=|z|\xi$ and $\delta=1-|z|$. As $|f|\le P[|q|]$, the third step says that $\{|\eta-\xi|\le\delta\}\subseteq E$. This arc is connected, so it lies in one $I_j$. So $\delta\le h_j$ and $|z-\zeta_j|\le\delta+|\xi-\zeta_j|<2h_j$. So $z\in S(\zeta_j,2h_j)$ if $h_j\le1$, and $z\in D=S(\zeta_j,2)$ otherwise. In both cases these $z$ have at most the measure $2Ch_j$. As $m(I_j)=\frac2\pi\arcsin\frac{h_j}2\ge\frac{h_j}\pi$, the sum over $j$ is at most $2\pi C\,m(E)$.
+
+  *Step 5.* From (1) follows (2), and (3) is a special case of (2). By the second step let $p=2$. By the fourth step
+  $$\int_D|f|^2d\mu=\int_0^\infty2s\,\mu(\{|f|>s\})ds\le2\pi C\int_0^\infty2s\,m(\{37Mq>s\})ds=2\pi C\cdot37^2\|Mq\|_2^2.$$
+  Let $g(t)=|q(e^{it})|$ for $|t|<3\pi$ and $g(t)=0$ for other real $t$. For $|t|\le\pi$ the number $Mq(e^{it})$ is at most the maximal function of $g$ at $t$. So by [[ana.sobolev.marcinkiewicz]] $\|Mq\|_2^2\le C'\|q\|_2^2=C'\|f\|_2^2$ with a constant $C'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.carleson
+requires:
+- atom: ana.hardy.boundary
+  capability: apply
+  reason: Write a function as a Poisson integral.
+- atom: ana.hardy.blaschke
+  capability: apply
+  reason: Reduce to the exponent two.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Bound the maximal function in the mean square.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a power of a function without zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From (3) follows (1).
+  title: The condition is necessary
+- id: s2
+  output: If (2) holds for $p=2$, it holds for all $p$ with the same number.
+  title: Reduction to the exponent two
+- id: s3
+  output: For $q\in L^1(\mathbb T)$ and $\zeta\in\mathbb T$ let $Mq(\zeta)$ be the supremum of the averages of $|q|$
+    over all arcs $\{\eta:|\eta-\zeta|<s\}$ with $0<s\le2$, and also over $\mathbb T$.
+  title: The Poisson integral and averages
+- id: s4
+  output: Let (1) hold, $f\in H^2$, $q=f^*$ and $s>0$.
+  title: The set of large values
+  after:
+  - s3
+- id: s5
+  output: From (1) follows (2), and (3) is a special case of (2).
+  title: The integral
+  after:
+  - s2
+  - s4

@@ -1,0 +1,73 @@
+id: ana.hardy.boundary.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: A power without zeros belongs to the exponent two
+gist: After the zeros are divided out, a suitable power lies in the space of the exponent two, where the limits
+  come from a series.
+body: |-
+  *The idea*
+
+  If $g\in H^p$ has no zeros, then $g^{p/2}\in H^2$.
+
+  *The argument*
+
+  Let $f$ be not constant $0$.
+
+  *Step 1.* The limits exist almost everywhere. As $H^\infty\subseteq H^2$, let $p<\infty$. By [[ana.hardy.blaschke]] $f=Bg$ with $g\in H^p$ without zeros. By [[ana.conformal.star]] $g=e^k$ on $D$. Let $h=e^{pk/2}$. Then $|h|^2=|g|^p$, so $h\in H^2$. By part (e) of [[ana.hardy.poisson]] $h(r\zeta)\to h^*(\zeta)$ for almost every $\zeta$. If $h^*(\zeta)\ne0$, the continuous logarithm $\frac{pk}2$ of $h$ converges along the radius. So $k$ converges, and $g(r\zeta)$ converges. If $h^*(\zeta)=0$, then $|g|=|h|^{2/p}$ tends to $0$ along the radius. By [[ana.hardy.blaschke]] $B$ has limits too, and so has $f=Bg$.
+
+  *Step 2.* Part (b) holds. With $h$ from the first step $|f_r|^p\le|g_r|^p=|h_r|^2$, and so $|f^*|^p\le|h^*|^2$. As $|x+y|^p\le2^p(|x|^p+|y|^p)$ for complex $x,y$,
+  $$2^p\bigl(|h_r|^2+|h^*|^2\bigr)-|f_r-f^*|^p\ge0.$$
+  For $r\to1$ the left side tends to $2^{p+1}|h^*|^2$ almost everywhere. By [[ana.measure.fatou]], and because $\int|h_r|^2dm\to\int|h^*|^2dm$,
+  $$2^{p+1}\int|h^*|^2dm\le2^{p+1}\int|h^*|^2dm-\limsup_{r\to1}\int|f_r-f^*|^pdm.$$
+  So the upper limit is $0$.
+
+  *Step 3.* Part (a) holds. Let $p<\infty$. The function $|f_r|^p$ is bounded by $|h_r|^2$, and $|h_r|^2\to|h^*|^2$ in $L^1(\mathbb T)$. So the argument of the second step, applied to $|h_r|^2+|h^*|^2-\bigl||f_r|^p-|f^*|^p\bigr|$, gives $\int|f_r|^pdm\to\int|f^*|^pdm$. By [[ana.hardy.means]] the left side tends to $\|f\|_p^p$. For $p=\infty$ clearly $\|f^*\|_\infty\le\|f\|_\infty$. By part (e) of [[ana.hardy.poisson]] $f=P[f^*]$, so $|f|\le\|f^*\|_\infty$. If $f^*=0$ almost everywhere, then $\|f\|_p=0$ and $f=0$.
+
+  *Step 4.* Part (c) holds. By part (a) of [[ana.hardy.poisson]] $f(rz)=P[f_r](z)$. For $r\to1$ we have $f_r\to f^*$ in $L^1(\mathbb T)$, and for fixed $z$ the kernel is bounded. So $f(z)=P[f^*](z)$. The $n$-th coefficient of $f_r$ is $a_nr^n$ for $n\ge0$ and $0$ for $n<0$, and it tends to $\hat f^*(n)$. Conversely let $f=P[g]$. As $\hat g(n)=0$ for $n<0$, $f(z)=\sum_{n\ge0}\hat g(n)z^n$, so $f$ is holomorphic. By parts (b) and (c) of [[ana.hardy.poisson]] $f\in H^p$ and $f^*=g$. By (a) it is the only one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.boundary
+requires:
+- atom: ana.hardy.means
+  capability: apply
+  reason: Know that the means tend to the norm.
+- atom: ana.hardy.blaschke
+  capability: apply
+  reason: Divide out the zeros.
+- atom: ana.hardy.poisson
+  capability: apply
+  reason: Use the limits for the exponent two and for Poisson integrals.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a power of a function without zeros.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Pass to the limit under an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The limits exist almost everywhere.
+  title: The limits exist
+- id: s2
+  output: Part (b) holds.
+  title: Convergence in the mean
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The norm
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Exponents from one on
+  after:
+  - s2
+  - s3

@@ -1,0 +1,29 @@
+id: ana.hardy.conjugate
+kind: statement
+cluster: ana-hardy
+status: draft
+title: The conjugate function
+gist: Changing the phases of the positive and the negative frequencies is a bounded operation for every exponent
+  strictly between one and infinity.
+body: |-
+  For a trigonometric polynomial $u(\zeta)=\sum_{|n|\le N}c_n\zeta^n$ on $\mathbb T$ let
+  $$\tilde u(\zeta)=-i\sum_{n>0}c_n\zeta^n+i\sum_{n<0}c_n\zeta^n$$
+  be the *conjugate function*. So $u+i\tilde u=c_0+2\sum_{n>0}c_n\zeta^n$. If $u$ has real values, so has $\tilde u$.
+
+  Let $1<p<\infty$.
+
+  (a) (M. Riesz) There is a number $A_p$ with $\|\tilde u\|_p\le A_p\|u\|_p$ for all trigonometric polynomials $u$.
+
+  (b) For $g\in L^p(\mathbb T)$ let $S_Ng=\sum_{|n|\le N}\hat g(n)\zeta^n$. Then $\|S_Ng-g\|_p\to0$ for $N\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the circle and its coefficients.
+relations:
+- relation: illuminates
+  target: ana.sobolev.hilbert-transform
+  reason: That is the version for functions on the line.

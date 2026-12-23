@@ -1,0 +1,59 @@
+id: ana.hardy.nehari.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Split a function into two factors of equal size
+gist: A function with integrable absolute value is a product of two functions of the exponent two, and this turns
+  the matrix into a functional.
+body: |-
+  *The idea*
+
+  Condition (1) says that $gh\mapsto\sum a_n\widehat{gh}(n)$ is bounded by $C\|g\|_2\|h\|_2$. Each function in $H^1$ is a product $gh$ with $\|g\|_2\|h\|_2$ equal to its norm.
+
+  *The argument*
+
+  *Step 1.* From (2) follows (1). With $x(\zeta)=\sum x_j\zeta^j$ and $y(\zeta)=\sum y_k\zeta^k$
+  $$\Bigl|\sum a_{j+k}x_jy_k\Bigr|=\Bigl|\int\varphi\,x\,y\,dm\Bigr|\le C\|x\|_2\|y\|_2.$$
+
+  *Step 2.* Let (1) hold. For a polynomial $f(z)=\sum c_nz^n$ let $\Lambda(f)=\sum a_nc_n$. Then $|\Lambda(f)|\le C\|f\|_1$. Let $f\ne0$ and $0<r<1$. For $x_0=1$, $y_n=1$ and all other entries $0$, (1) gives $|a_n|\le C$. By [[ana.hardy.blaschke]] $f=Bq$ with $\|q\|_1=\|f\|_1$ and $q$ without zeros. By [[ana.conformal.star]] $q=h^2$ with a holomorphic $h$. Let $g=Bh$. So $f=gh$ and $\|g\|_2\le\|h\|_2=\|f\|_1^{1/2}$. Let $g(z)=\sum g_jz^j$ and $h(z)=\sum h_kz^k$. Apply (1) to $x_j=r^jg_j$ and $y_k=r^kh_k$ with $j,k\le N$, and let $N\to\infty$. The double series converges absolutely, because $|a_n|\le C$ and the $g_j$ and $h_k$ are bounded. Its terms with $j+k=n$ add up to $a_nr^nc_n$. So
+  $$\Bigl|\sum a_nr^nc_n\Bigr|\le C\|g\|_2\|h\|_2\le C\|f\|_1.$$
+  Let $r\to1$. The sum is finite.
+
+  *Step 3.* From (1) follows (2). By [[ana.duality.extension]] $\Lambda$ extends from the polynomials on $\mathbb T$ to a linear functional on $L^1(\mathbb T)$ with $|\Lambda(f)|\le C\|f\|_1$. As $\|f\|_1\le\|f\|_2$, [[ana.measure.riesz]] gives $\varphi\in L^2(\mathbb T)$ with $\Lambda(f)=\int f\varphi\,dm$ for all $f\in L^2(\mathbb T)$. For $f=\zeta^n$ this is $a_n$. Let $\varepsilon>0$ and $E=\{|\varphi|\ge C+\varepsilon\}$. Let $f=\frac{\overline\varphi}{|\varphi|}$ on $E$ and $f=0$ elsewhere. Then
+  $$(C+\varepsilon)m(E)\le\int_E|\varphi|dm=\Lambda(f)\le C\,m(E),$$
+  so $m(E)=0$. So $|\varphi|\le C$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.nehari
+requires:
+- atom: ana.hardy.blaschke
+  capability: apply
+  reason: Take the square root of a function after its zeros are removed.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a square root of a function without zeros.
+- atom: ana.duality.extension
+  capability: apply
+  reason: Extend a functional without a larger norm.
+- atom: ana.measure.riesz
+  capability: apply
+  reason: Write a functional as an inner product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From (2) follows (1).
+  title: The easy direction
+- id: s2
+  output: Let (1) hold.
+  title: A functional on polynomials
+- id: s3
+  output: From (1) follows (2).
+  title: The bounded function
+  after:
+  - s2

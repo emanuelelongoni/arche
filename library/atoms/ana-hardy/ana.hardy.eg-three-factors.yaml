@@ -1,0 +1,46 @@
+id: ana.hardy.eg-three-factors
+kind: example
+cluster: ana-hardy
+status: draft
+title: A function with all three factors
+gist: One function with a zero, a singular factor and an outer factor, and what each of them contributes at the
+  centre.
+body: |-
+  *The function*
+
+  Let
+  $$f(z)=(1-2z)\,\exp\Bigl(-\frac{1+z}{1-z}\Bigr)\qquad(z\in D).$$
+  As $\operatorname{Re}\frac{1+z}{1-z}=\frac{1-|z|^2}{|1-z|^2}>0$, the second factor $S$ has $|S|<1$. So $|f|<3$ and $f\in H^\infty$.
+
+  *The factors*
+
+  The only zero is $\frac12$. Its Blaschke factor is
+  $$b_{1/2}(z)=\frac{\frac12-z}{1-\frac z2}=\frac{1-2z}{2-z}.$$
+  The function $S$ has no zeros. For $\zeta\ne1$ on the circle $\frac{1+r\zeta}{1-r\zeta}$ tends for $r\to1$ to $\frac{1+\zeta}{1-\zeta}$, whose real part is $0$. So $|S^*(\zeta)|=1$, and $S$ is an inner function. Its measure is the unit mass at the point $1$. For $\zeta=1$ we have $S(r)\to0$. The function $F(z)=2-z$ has a logarithm that is holomorphic on the disc $|z|<2$. So $\ln|F|$ is the Poisson integral of its values on the circle, and as $F(0)=2>0$, $F$ is outer with the constant $1$. So
+  $$f=b_{1/2}\cdot S\cdot F.$$
+
+  *What it shows*
+
+  On the circle $|f^*|=|1-2\zeta|=|2-\zeta|$, and $\int\ln|f^*|dm=\ln|F(0)|=\ln2$. At the centre
+  $$\ln|f(0)|=-1=\ln\tfrac12-1+\ln2.$$
+  The zero contributes $-\ln2$, the singular factor $-1$ and the outer factor $\ln2$. The difference between $\ln|f(0)|$ and $\int\ln|f^*|dm$ is caused by the inner factor.
+
+  By [[ana.hardy.beurling]] the multiples $pF$ with polynomials $p$ are dense in $H^2$. The multiples $pS$ are not dense, although $S$ has no zeros in $D$. They are contained in $SH^2$, and $1$ does not belong to it, because $\frac1S$ is not in $H^2$: its limits on the circle have the absolute value $1$, but its value at $0$ is $e>1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.factorisation
+  capability: apply
+  reason: Find the three factors of a function.
+- atom: ana.hardy.beurling
+  capability: apply
+  reason: Decide whether the multiples of a function are dense.
+parts:
+- id: the-function
+  title: The function
+- id: the-factors
+  title: The factors
+- id: what-it-shows
+  title: What it shows

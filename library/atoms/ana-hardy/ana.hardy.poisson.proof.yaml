@@ -1,0 +1,75 @@
+id: ana.hardy.poisson.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: The kernel is a mean of averages over arcs
+gist: The kernel decreases with the distance from its peak, so the integral is controlled by averages over small
+  arcs.
+body: |-
+  *The idea*
+
+  Most of the mass of $P(r\zeta,\cdot)$ lies near $\zeta$ if $r$ is close to $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\frac{\zeta+z}{\zeta-z}=1+2\sum_{n\ge1}z^n\zeta^{-n}$. The real part is $P(z,\zeta)$, and for $z=r\xi$ with $\xi\in\mathbb T$ it is $\sum_{n\in\mathbb Z}r^{|n|}\xi^n\zeta^{-n}$. Integrate over $\zeta$ to get $\int P\,dm=1$. For $f(z)=\sum a_nz^n$ the function $f_r$ has the coefficients $a_nr^n$ for $n\ge0$ and $0$ for $n<0$. So $P[f_r](z)=\sum a_nr^nz^n$. The kernel is real, so the real parts agree too.
+
+  *Step 2.* Part (b) holds. We may assume $\zeta=1$ and write $g(t)$ for $g(e^{it})$. Let
+  $$K_r(t)=P(r,e^{it})=\frac{1-r^2}{1-2r\cos t+r^2},$$
+  which is even and decreases on $[0,\pi]$. Suppose that $G(s)=\int_{-s}^s|g(t)-g(0)|\,dt$ satisfies $\frac{G(s)}s\to0$ for $s\to0$. By [[ana.lebesgue.differentiation]] almost every point has this property. Let $\eta>0$ and choose $\delta>0$ with $G(s)\le\eta s$ for $s\le\delta$. Integration by parts gives
+  $$\int_{-\delta}^\delta K_r(t)|g(t)-g(0)|\,dt=K_r(\delta)G(\delta)-\int_0^\delta K_r'(s)G(s)\,ds\le\eta\Bigl(\delta K_r(\delta)-\int_0^\delta sK_r'(s)\,ds\Bigr)=\eta\int_0^\delta K_r(s)\,ds\le\pi\eta,$$
+  because $-K_r'\ge0$ and $\int_0^\pi K_r(s)\,ds=\pi$. For $\delta\le|t|\le\pi$ we have $K_r(t)\le K_r(\delta)\to0$ for $r\to1$. So the upper limit of $|P[g](r)-g(0)|\le\frac1{2\pi}\int K_r|g-g(0)|dt$ is at most $\eta$.
+
+  *Step 3.* Part (c) holds. For $p<\infty$ the function $x\mapsto|x|^p$ is convex, and $P(r\xi,\cdot)\,dm$ has the total mass $1$. So $|u(r\xi)|^p\le\int P(r\xi,\zeta)|g(\zeta)|^pdm(\zeta)$. Integrate over $\xi$ and use $P(r\xi,\zeta)=P(r\zeta,\xi)$. For $p=\infty$ the bound is clear. For continuous $g$ the convergence is uniform by [[ana.fourier.disc]]. In general let $\varepsilon>0$ and choose a continuous $k$ with $\|g-k\|_p<\varepsilon$ by [[ana.measure.continuous-dense]]. Then $\|u_r-g\|_p\le2\varepsilon+\|P[k]_r-k\|_p$, and the last term tends to $0$.
+
+  *Step 4.* Part (d) holds. By [[ana.measure.fubini]] and the symmetry of the kernel $\int h\,u_r\,dm=\int P[h]_r\,d\mu$. For $r\to1$ the functions $P[h]_r$ tend to $h$ uniformly. The function $u_r$ is $\sum_nr^{|n|}c_n\zeta^n$ with $c_n=\int\zeta^{-n}d\mu$. So the numbers $c_n$ determine all $\int h\,d\mu$ with continuous $h$, and these determine $\mu$.
+
+  *Step 5.* Part (e) holds. As $\sum|a_n|^2<\infty$, the series $\sum_{n\ge0}a_n\zeta^n$ converges in $L^2(\mathbb T)$ to a function $f^*$ with the stated coefficients and $\|f^*\|_2^2=\sum|a_n|^2$. By the first step $P[f^*](z)=\sum a_nz^n=f(z)$. The rest is (b) and (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.poisson
+requires:
+- atom: ana.fourier.disc
+  capability: apply
+  reason: Know the series of the kernel and the case of continuous functions.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Know that averages over small arcs converge almost everywhere.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate by continuous functions.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange two integrals over the circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The kernel
+- id: s2
+  output: Part (b) holds.
+  title: Limits along radii
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Convergence in the mean
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Measures
+  after:
+  - s1
+- id: s5
+  output: Part (e) holds.
+  title: The exponent two
+  after:
+  - s2
+  - s3

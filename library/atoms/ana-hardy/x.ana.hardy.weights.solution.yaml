@@ -1,0 +1,47 @@
+id: x.ana.hardy.weights.solution
+kind: solution
+cluster: ana-hardy
+status: draft
+title: Spread the coefficients evenly
+gist: The product with the factor of the weight is a polynomial whose coefficients have a given sum.
+body: |-
+  *The answer*
+
+  (a) The smallest value is $1+\frac1{n+1}$. It tends to $1$, and $\int\ln|1-\zeta|^2dm=0$.
+
+  *The argument*
+
+  *Step 1.* The smallest value in (a) is $\frac{n+2}{n+1}$. The polynomials $q(z)=(1-z)p(z)$ are those of degree at most $n+1$ with $q(0)=1$ and $q(1)=0$. Let $q(z)=1+q_1z+\cdots+q_{n+1}z^{n+1}$. The integral is $1+|q_1|^2+\cdots+|q_{n+1}|^2$, and $q_1+\cdots+q_{n+1}=-1$. By the inequality of Cauchy and Schwarz $1\le(n+1)\sum|q_j|^2$, with equality for $q_j=-\frac1{n+1}$.
+
+  *Step 2.* The limit $1$ agrees with [[ana.hardy.szego]]. The infimum over all degrees is $1$ by the first step. By the theorem it is $\exp\int\ln|1-\zeta|^2dm$. So $\int\ln|1-\zeta|^2dm=0$. One can also see this from [[ana.hardy.beurling]]: by the first step there are polynomials $p$ for which $(1-z)p$ is as close to $1$ as one likes, so $1-z$ is outer, with the value $1$ at $0$.
+
+  *Step 3.* Part (b) holds. Let $w$ be $1$ on the upper half of the circle and $0$ elsewhere. Then $\int\ln w\,dm=-\infty$. By [[ana.hardy.szego]] the infimum of $\int|p|^2w\,dm$ over the polynomials with $p(0)=1$ is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.hardy.weights
+requires:
+- atom: ana.hardy.szego
+  capability: apply
+  reason: Compute the infimum from the logarithm of the weight.
+- atom: ana.hardy.beurling
+  capability: apply
+  reason: Recognise an outer function by its dense multiples.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The smallest value in (a) is $\frac{n+2}{n+1}$.
+  title: The smallest value
+- id: s2
+  output: The limit $1$ agrees with [[ana.hardy.szego]].
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The half circle

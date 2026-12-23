@@ -1,0 +1,69 @@
+id: ana.hardy.conjugate.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: The integral of an even power is zero
+gist: For an even exponent one takes the real part of the mean value of a power, and the other exponents follow
+  by interpolation and duality.
+body: |-
+  *The idea*
+
+  The function $f=u+i\tilde u$ has only frequencies $n\ge0$. So has each power of it, and the mean value of a power is the power of the mean value.
+
+  *The argument*
+
+  We use Hölder's inequality in the form $\int|gh|dm\le\|g\|_p\|h\|_{p'}$ with $\frac1p+\frac1{p'}=1$, which follows from [[ana.ineq.holder]] for functions with finitely many values.
+
+  *Step 1.* For each integer $k\ge1$ part (a) holds for $p=2k$. Let first $u$ have real values and $c_0=0$. Then $f=u+i\tilde u=2\sum_{n>0}c_n\zeta^n$ and $\int f^{2k}dm=0$. The real part is
+  $$\sum_{j=0}^k(-1)^j\binom{2k}{2j}\int u^{2k-2j}\tilde u^{2j}dm=0.$$
+  Bring the term with $j=k$ to one side. By Hölder's inequality
+  $$\|\tilde u\|_{2k}^{2k}\le\sum_{j=0}^{k-1}\binom{2k}{2j}\|u\|_{2k}^{2k-2j}\|\tilde u\|_{2k}^{2j}.$$
+  If $\|\tilde u\|_{2k}=X\|u\|_{2k}$ with $X\ge1$, then $X^{2k}\le4^kX^{2k-2}$, so $X\le2^k$. So $\|\tilde u\|_{2k}\le2^k\|u\|_{2k}$. For $c_0\ne0$ replace $u$ by $u-c_0$, which does not change $\tilde u$, and use $\|u-c_0\|_{2k}\le2\|u\|_{2k}$. For complex values treat the real and the imaginary part of $u$ separately. So $A_{2k}=4\cdot2^k$ is enough.
+
+  *Step 2.* Part (a) holds for $2\le p<\infty$. Let $2k\le p\le2k+2$. By [[ana.measure.continuous-dense]] the trigonometric polynomials are dense in $L^{2k}(\mathbb T)$ and in $L^{2k+2}(\mathbb T)$. So the map $u\mapsto\tilde u$ extends to a continuous linear map of $L^{2k}(\mathbb T)$ to itself, and it maps $L^{2k+2}(\mathbb T)\subseteq L^{2k}(\mathbb T)$ to itself with the bound of the first step. By [[ana.sobolev.riesz-thorin]] it is bounded for the norm $\|\cdot\|_p$ on functions with finitely many values. These are dense in $L^p(\mathbb T)$, so the bound holds for trigonometric polynomials too.
+
+  *Step 3.* Part (a) holds for $1<p<2$ with $A_p=A_{p'}$, where $\frac1p+\frac1{p'}=1$. For trigonometric polynomials $u$ and $v$ we have $\int\tilde uv\,dm=-\int u\tilde v\,dm$, as one sees for $u=\zeta^n$ and $v=\zeta^l$, where both sides are $0$ unless $l=-n$. So $|\int\tilde uv\,dm|\le\|u\|_pA_{p'}\|v\|_{p'}$. The supremum of the left side over all $v$ with $\|v\|_{p'}\le1$ is $\|\tilde u\|_p$, since the trigonometric polynomials are dense in $L^{p'}(\mathbb T)$.
+
+  *Step 4.* Part (b) holds. For a trigonometric polynomial $u$ let $Pu=\sum_{n\ge0}c_n\zeta^n=\frac12(u+i\tilde u+c_0)$. By (a) $\|Pu\|_p\le\frac{2+A_p}2\|u\|_p$. Further
+  $$S_Nu=\zeta^{-N}P(\zeta^Nu)-\zeta^{N+1}P(\zeta^{-N-1}u),$$
+  because the first term keeps the $n\ge-N$ and the second one those with $n\ge N+1$. So $\|S_Nu\|_p\le(2+A_p)\|u\|_p$ for all $N$, and by density $\|S_Ng\|_p\le(2+A_p)\|g\|_p$ for $g\in L^p(\mathbb T)$. Let $\varepsilon>0$ and choose a trigonometric polynomial $u$ with $\|g-u\|_p<\varepsilon$. For large $N$ we have $S_Nu=u$, so $\|S_Ng-g\|_p\le(3+A_p)\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.conjugate
+requires:
+- atom: ana.sobolev.riesz-thorin
+  capability: apply
+  reason: Interpolate between two even exponents.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate by trigonometric polynomials.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the integral of a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each integer $k\ge1$ part (a) holds for $p=2k$.
+  title: Even exponents
+- id: s2
+  output: Part (a) holds for $2\le p<\infty$.
+  title: Exponents from two on
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds for $1<p<2$ with $A_p=A_{p'}$, where $\frac1p+\frac1{p'}=1$.
+  title: Exponents below two
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Partial sums
+  after:
+  - s2
+  - s3

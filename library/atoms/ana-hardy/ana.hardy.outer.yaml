@@ -1,0 +1,23 @@
+id: ana.hardy.outer
+kind: statement
+cluster: ana-hardy
+status: draft
+title: The logarithm of the values on the circle
+gist: The logarithm of a nonzero function in a Hardy space is integrable over the circle, and it bounds the function
+  inside.
+body: |-
+  (a) Let $0<p\le\infty$, and let $f\in H^p$ be not constant $0$. Then $\ln|f^*|$ is integrable on $\mathbb T$, and for all $z\in D$
+  $$|f(z)|\le\exp\int_{\mathbb T}P(z,\zeta)\ln|f^*(\zeta)|\,dm(\zeta).$$
+  In particular $f^*(\zeta)\ne0$ for almost every $\zeta$.
+
+  (b) Let $k:\mathbb T\to\mathbb R$ be integrable, and let $F$ be an outer function that belongs to $k$. For almost every $\zeta$ the limit $F^*(\zeta)=\lim_{r\to1}F(r\zeta)$ exists, and $|F^*|=e^k$. For $0<p\le\infty$ we have $F\in H^p$ if and only if $e^k\in L^p(\mathbb T)$.
+
+  So an outer function in $H^p$ is determined by $|F^*|$ up to a constant factor of absolute value $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.inner-outer
+  capability: read
+  reason: Know outer functions.

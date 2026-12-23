@@ -1,0 +1,64 @@
+id: ana.hardy.means.proof
+kind: proof
+cluster: ana-hardy
+status: draft
+title: Remove the zeros and take a square root
+gist: Without zeros a power of the function is again holomorphic, and for the exponent two the means are sums of
+  positive terms.
+body: |-
+  *The idea*
+
+  For $p=2$ the mean is $\sum|a_n|^2r^{2n}$, which grows with $r$. The general case is reduced to this one.
+
+  *The argument*
+
+  Let $f$ be not constant $0$. By [[ana.complex.identity]] there are only finitely many zeros in each disc $|z|\le R<1$. So for all $R$ outside of a countable set, $f$ has no zeros with $|z|=R$.
+
+  *Step 1.* Let $0<R<1$ such that $f$ has no zeros with $|z|=R$. Then there is a function $h$ that is holomorphic on a neighbourhood of the disc $|z|\le R$ with $|f|^p\le|h|^2$ on this disc and $|f|^p=|h|^2$ for $|z|=R$. Let $a_1,\ldots,a_n$ be the zeros with $|z|<R$, each as often as its order says, and
+  $$C(z)=\prod_{k=1}^n\frac{R\,(z-a_k)}{R^2-\bar a_kz}.$$
+  Each factor has the absolute value $1$ for $|z|=R$, because $|R^2-\bar a_kz|=|z\bar z-\bar a_kz|=R|z-a_k|$ there. So $|C|\le1$ for $|z|\le R$ by [[ana.complex.open-mapping]]. The function $k=\frac fC$ has no zeros on a disc that is a little larger than $|z|\le R$. By [[ana.conformal.star]] $k=e^g$ there. Let $h=e^{pg/2}$. Then $|h|^2=|k|^p\ge|f|^p$, with equality for $|z|=R$.
+
+  *Step 2.* Part (a) holds. Let first $R$ be as in the first step, with $h(z)=\sum b_nz^n$. Then
+  $$\int|f_r|^pdm\le\int|h_r|^2dm=\sum|b_n|^2r^{2n}\le\sum|b_n|^2R^{2n}=\int|h_R|^2dm=\int|f_R|^pdm.$$
+  For the other $R>r$ use numbers $R'<R$ of this kind that tend to $R$. The means are continuous in $R$, because $f$ is uniformly continuous on smaller discs.
+
+  *Step 3.* Part (b) holds. For $R$ and $h$ as in the first step the inequality of Cauchy and Schwarz gives
+  $$|f(Rz)|^p\le|h(Rz)|^2\le\sum|b_n|^2R^{2n}\cdot\sum|z|^{2n}=\frac1{1-|z|^2}\int|f_R|^pdm\le\frac{\|f\|_p^p}{1-|z|^2}.$$
+  Let $R\to1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.means
+requires:
+- atom: ana.hardy.space
+  capability: apply
+  reason: Compute the mean for the exponent two from the coefficients.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a power of a function without zeros.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Bound a product inside a disc by its values on the circle.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know that there are only finitely many zeros in a smaller disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0<R<1$ such that $f$ has no zeros with $|z|=R$.
+  title: Removing the zeros
+- id: s2
+  output: Part (a) holds.
+  title: Growing means
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The value at a point
+  after:
+  - s1

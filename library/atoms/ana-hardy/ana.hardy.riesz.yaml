@@ -1,0 +1,23 @@
+id: ana.hardy.riesz
+kind: statement
+cluster: ana-hardy
+status: draft
+title: The theorem of F. and M. Riesz
+gist: A measure on the circle without negative frequencies cannot be concentrated on a set of length zero.
+body: |-
+  (F. and M. Riesz) Let $\mu$ be a complex measure on the Borel sets of $\mathbb T$ with
+  $$\int_{\mathbb T}\zeta^nd\mu(\zeta)=0\qquad(n=1,2,3,\ldots).$$
+  Then there is $f\in H^1$ with $d\mu=f^*dm$. In particular $\mu(E)=0$ for every Borel set $E$ with $m(E)=0$.
+
+  If all integrals with $n\ge0$ vanish, then $f(0)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.boundary
+  capability: read
+  reason: Know the functions on the circle that come from a Hardy space.
+- atom: ana.measure.radon-nikodym
+  capability: read
+  reason: Know measures with a density.

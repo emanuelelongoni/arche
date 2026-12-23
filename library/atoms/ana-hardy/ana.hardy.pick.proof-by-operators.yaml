@@ -1,0 +1,55 @@
+id: ana.hardy.pick.proof-by-operators
+kind: proof
+cluster: ana-hardy
+status: draft
+title: A unitary matrix that solves the problem
+gist: The matrix is a table of inner products, and a unitary matrix built from the vectors gives the function by
+  a formula.
+body: |-
+  *The idea*
+
+  Multiplication by $f$ is an operator on $H^2$ of norm at most $1$. Conversely a unitary matrix of size $n+1$ contains all the data of such a function.
+
+  *The argument*
+
+  *Step 1.* From (1) follows (2). Let $T:H^2\to H^2$, $Th=fh$. As $|f|\le1$, $\|T\|\le1$. For $h\in H^2$ and $a\in D$ we have $\langle h,T^*k_a\rangle=\langle fh,k_a\rangle=f(a)h(a)$, so $T^*k_a=\overline{f(a)}k_a$. Let $v=\sum_i\overline{c_i}k_{z_i}$. As $\langle k_a,k_b\rangle=k_a(b)=\frac1{1-\bar ab}$,
+  $$0\le\|v\|^2-\|T^*v\|^2=\sum_{i,j}\overline{c_i}c_j\,\frac{1-\overline{w_i}w_j}{1-\overline{z_i}z_j}=\sum_{i,j}Q_{ji}c_j\overline{c_i}.$$
+
+  *Step 2.* Let (2) hold. There are vectors $g_1,\ldots,g_n\in\mathbb C^n$ and a unitary map $U$ of $\mathbb C\oplus\mathbb C^n$ with $U(1,z_ig_i)=(w_i,g_i)$ for all $i$. By [[lin.spectral.square-root]] there are vectors with $\langle g_i,g_j\rangle=Q_{ij}$: if $A$ is the square root of $Q$, take the rows of $A$. Multiply by $1-z_i\overline{z_j}$ and sort the terms:
+  $$1+\langle z_ig_i,z_jg_j\rangle=w_i\overline{w_j}+\langle g_i,g_j\rangle.$$
+  So the vectors $(1,z_ig_i)$ have the same inner products as the vectors $(w_i,g_i)$. So there is a linear isometry from the span of the former to the span of the latter that takes one to the other. The orthogonal complements of the two spans have the same dimension. So the isometry extends to a unitary map.
+
+  *Step 3.* From (2) follows (1). Write $U(x,y)=(\alpha x+\ell(y),\,x\beta+Ey)$ with $\alpha\in\mathbb C$, a linear form $\ell$ on $\mathbb C^n$, a vector $\beta\in\mathbb C^n$ and a linear map $E$ of $\mathbb C^n$. As $U$ is unitary, $\|E\|\le1$. So $1-zE$ is invertible for $z\in D$. Let
+  $$g(z)=(1-zE)^{-1}\beta,\qquad f(z)=\alpha+z\,\ell(g(z)).$$
+  Both are holomorphic on $D$. From $g(z)=\beta+zEg(z)$ we get $U(1,zg(z))=(f(z),g(z))$. As $U$ preserves the norm, $1+|z|^2\|g(z)\|^2=|f(z)|^2+\|g(z)\|^2$, so
+  $$|f(z)|^2=1-(1-|z|^2)\|g(z)\|^2\le1.$$
+  By the second step $g_i=\beta+z_iEg_i$, so $g_i=g(z_i)$, and $w_i=\alpha+z_i\ell(g_i)=f(z_i)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.hardy.pick
+requires:
+- atom: ana.hardy.space
+  capability: apply
+  reason: Use the functions that represent the values at points.
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Write a positive semidefinite matrix as a table of inner products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From (1) follows (2).
+  title: The condition is necessary
+- id: s2
+  output: Let (2) hold.
+  title: A unitary matrix
+- id: s3
+  output: From (2) follows (1).
+  title: The function
+  after:
+  - s2

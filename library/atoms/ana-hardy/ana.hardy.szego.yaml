@@ -1,0 +1,23 @@
+id: ana.hardy.szego
+kind: statement
+cluster: ana-hardy
+status: draft
+title: How small can a polynomial with constant term one be?
+gist: The smallest mean square of polynomials with constant term one is the geometric mean of the weight.
+body: |-
+  (Szegő) Let $\mu$ be a finite positive measure on the Borel sets of $\mathbb T$, and write $d\mu=w\,dm+d\mu_s$ with $w\ge0$ in $L^1(\mathbb T)$ and a measure $\mu_s$ that is concentrated on a set of $m$-measure $0$. Then
+  $$\inf_p\int_{\mathbb T}|p|^2d\mu=\exp\int_{\mathbb T}\ln w\,dm,$$
+  where $p$ runs through all polynomials with $p(0)=1$. If $\ln w$ is not integrable, the right side is $0$.
+
+  As $\ln w\le w$, the integral of $\ln w$ exists as a real number or as $-\infty$. The singular part $\mu_s$ has no influence.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.outer
+  capability: read
+  reason: Know when the logarithm of a function on the circle is integrable.
+- atom: ana.measure.radon-nikodym
+  capability: read
+  reason: Know the density of a measure.

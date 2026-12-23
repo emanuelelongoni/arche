@@ -1,0 +1,71 @@
+id: ana.unbounded.hydrogen.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: The attraction is small compared with the motion
+gist: Hardy's inequality bounds the potential by the gradient, and the gradient lies between the function and its
+  second derivatives.
+body: |-
+  *The idea*
+
+  The operator $-\Delta$ alone is easy, because the Fourier transform turns it into a multiplication. The function $\frac Z{|x|}$ is not bounded, but it is small in the sense of [[ana.unbounded.kato-rellich]].
+
+  *The argument*
+
+  *Step 1.* The operator $A=-\Delta$ with the domain $\mathcal S(\mathbb R^3)$ is symmetric and essentially self-adjoint. The domain is dense in $H$. Integration by parts gives $\langle-\Delta u,v\rangle=\sum_j\int\partial_ju\,\overline{\partial_jv}=\langle u,-\Delta v\rangle$. The Fourier transform $\hat u(\xi)=\int u(x)e^{-2\pi i\langle x,\xi\rangle}dx$ is a bijection of $\mathcal S(\mathbb R^3)$, and the transform of $-\Delta u$ is $4\pi^2|\xi|^2\hat u$. This is proved as in [[ana.transform.rules]] and [[ana.transform.inversion]]. For $f\in\mathcal S(\mathbb R^3)$ the function $\frac{\hat f(\xi)}{4\pi^2|\xi|^2\pm i}$ is again a Schwartz function. So it is $\hat u$ for some $u\in\mathcal S(\mathbb R^3)$, and $(A\pm i)u=f$. The images of $A\pm i$ contain $\mathcal S(\mathbb R^3)$, so they are dense. Use [[ana.unbounded.self-adjoint]].
+
+  *Step 2.* For $u\in\mathcal S(\mathbb R^3)$ the function $(Bu)(x)=-\frac Z{|x|}u(x)$ is in $H$, and $\|Bu\|\le\frac12\|Au\|+2Z^2\|u\|$. By (a) of [[ana.unbounded.hardy]] and the formula in the first step
+  $$\|Bu\|^2\le4Z^2\int|\nabla u|^2=4Z^2\langle Au,u\rangle\le4Z^2\|Au\|\|u\|\le\Bigl(\tfrac12\|Au\|+2Z^2\|u\|\Bigr)^2.$$
+  In the last step we used $4cd\le(c+d)^2$ with $c=\frac12\|Au\|$ and $d=2Z^2\|u\|$.
+
+  *Step 3.* The operator $C=A+B$ is symmetric and essentially self-adjoint. The operator $B$ is symmetric, because $\frac Z{|x|}$ is real. Apply (b) of [[ana.unbounded.kato-rellich]] with $a=\frac12$ and $b=2Z^2$.
+
+  *Step 4.* The lower bound holds. For $u\in\mathcal S(\mathbb R^3)$ we have $\langle Cu,u\rangle=\int|\nabla u|^2-Z\int\frac{|u|^2}{|x|}$, and the bound is (b) of [[ana.unbounded.hardy]]. For $u\in D(\overline C)$ there are $u_n\in\mathcal S(\mathbb R^3)$ with $u_n\to u$ and $Cu_n\to\overline Cu$. The bound for $u_n$ passes to the limit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.hydrogen
+requires:
+- atom: ana.unbounded.hydrogen
+  capability: read
+  reason: Know the operator $C$.
+- atom: ana.unbounded.kato-rellich
+  capability: apply
+  reason: Add a small symmetric operator.
+- atom: ana.unbounded.hardy
+  capability: apply
+  reason: Bound $\frac u{\lvert x\rvert}$ by the gradient, and the energy from below.
+- atom: ana.transform.inversion
+  capability: apply
+  reason: Solve $-\Delta u+iu=f$ with the Fourier transform, here in three variables.
+- atom: ana.transform.rules
+  capability: apply
+  reason: Turn derivatives into multiplications.
+relations:
+- relation: uses
+  target: ana.semigroups.stone
+  reason: The statement mentions the unitary group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operator $A=-\Delta$ with the domain $\mathcal S(\mathbb R^3)$ is symmetric and essentially self-adjoint.
+  title: The operator of the motion
+- id: s2
+  output: For $u\in\mathcal S(\mathbb R^3)$ the function $(Bu)(x)=-\frac Z{|x|}u(x)$ is in $H$, and $\|Bu\|\le\frac12\|Au\|+2Z^2\|u\|$.
+  title: The bound for the potential
+- id: s3
+  output: The operator $C=A+B$ is symmetric and essentially self-adjoint.
+  title: Self-adjointness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The lower bound holds.
+  title: The lower bound
+  after:
+  - s3

@@ -1,0 +1,24 @@
+id: ana.unbounded.hydrogen
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: The energy operator of the hydrogen atom
+gist: The attraction of the nucleus is a small perturbation of the motion, so the energy is given by exactly one
+  self-adjoint operator.
+body: |-
+  Let $H=L^2(\mathbb R^3)$, $Z>0$ and $\Delta u=\partial_1^2u+\partial_2^2u+\partial_3^2u$. The operator
+  $$(Cu)(x)=-\Delta u(x)-\frac Z{|x|}u(x),\qquad D(C)=\mathcal S(\mathbb R^3),$$
+  takes values in $H$ and is symmetric and essentially self-adjoint. Its closure $\overline C$ satisfies
+  $$\langle\overline Cu,u\rangle\ge-\frac{Z^2}4\|u\|^2\qquad\text{for all }u\in D(\overline C).$$
+  So by [[ana.semigroups.stone]] there is a unitary group $e^{-it\overline C}$. It describes the motion of the electron.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.self-adjoint
+  capability: read
+  reason: Know essentially self-adjoint operators.
+- atom: ana.unbounded.hardy
+  capability: read
+  reason: Know Schwartz functions in space.

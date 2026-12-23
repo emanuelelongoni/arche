@@ -1,0 +1,67 @@
+id: ana.unbounded.deficiency.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Complete the Cayley transform
+gist: To extend the operator one must extend a length-preserving map from a subspace to the whole space.
+body: |-
+  *The idea*
+
+  The Cayley transform $V$ of $A$ maps $M$ to $N$. A self-adjoint extension has a unitary Cayley transform. It must map what is missing in $M$ to what is missing in $N$.
+
+  *The argument*
+
+  Let $M$ and $N$ be the images of $A+i$ and $A-i$, and $V:M\to N$ the Cayley transform.
+
+  *Step 1.* We have $K_+=M^\perp$ and $K_-=N^\perp$. By (c) of [[ana.unbounded.adjoint]] for $A+i$ the space $M^\perp$ is the kernel of $(A+i)^*=A^*-i$. The other claim is proved in the same way.
+
+  *Step 2.* Part (a) holds. Let $y\in D(A^*)$. As $M$ is closed, $(A^*+i)y=(A+i)x+k$ with $x\in D(A)$ and $k\in M^\perp=K_+$. Put $u=\frac1{2i}k\in K_+$. Then $(A^*+i)u=2iu=k$. So $v=y-x-u$ satisfies $(A^*+i)v=0$, that is, $v\in K_-$. For the uniqueness let $x+u+v=0$. Apply $A^*+i$. This gives $(A+i)x+2iu=0$, and the two terms are perpendicular. So $u=0$ and $(A+i)x=0$. As $A+i$ is injective, $x=0$, and then $v=0$.
+
+  *Step 3.* Part (b) holds. By (c) and (d) of [[ana.unbounded.cayley]] the self-adjoint extensions of $A$ correspond to the unitary maps $V'$ of $H$ that extend $V$ and for which $V'y=y$ only for $y=0$. A unitary $V'$ that extends $V$ maps $M$ onto $N$. So it maps $M^\perp=K_+$ onto $N^\perp=K_-$ by a map $W$ as in (b). Conversely each $W$ gives the unitary map $V'(y+u)=Vy+Wu$ for $y\in M$ and $u\in K_+$. The image of $1-V'$ contains $D(A)$ and is dense, so $V'$ belongs to a self-adjoint operator $B$. By (a) of [[ana.unbounded.cayley]] its domain consists of the vectors $(y-Vy)+(u-Wu)$, and $B$ maps such a vector to $A(y-Vy)+i(u+Wu)$. The vectors $y-Vy$ are the elements of $D(A)$. So $B=A_W$.
+
+  *Step 4.* Part (c) holds. By the first step $n_+=n_-=0$ says that $M=N=H$, because $M$ and $N$ are closed. A map $W$ as in (b) exists for finite dimensions exactly if they are equal: map an orthonormal basis to an orthonormal basis. If only one of the dimensions is finite, there is no bijection. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.deficiency
+requires:
+- atom: ana.unbounded.deficiency
+  capability: read
+  reason: Know the spaces $K_+$ and $K_-$.
+- atom: ana.unbounded.cayley
+  capability: apply
+  reason: Translate extensions of operators into extensions of maps.
+- atom: ana.unbounded.adjoint
+  capability: apply
+  reason: Describe $K_+$ and $K_-$ as complements of images.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $K_+=M^\perp$ and $K_-=N^\perp$.
+  title: Two complements
+- id: s2
+  output: Part (a) holds.
+  title: The domain of the adjoint
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Extensions are unitary maps
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Counting dimensions
+  after:
+  - s3
+hypotheses:
+- hypothesis: $A$ is closed and symmetric.
+  used_in:
+  - s1
+  - s2
+  - s3

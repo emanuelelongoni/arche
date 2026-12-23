@@ -1,0 +1,27 @@
+id: ana.unbounded.cayley
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: The Cayley transform
+gist: Symmetric operators correspond to maps that preserve length, and self-adjoint operators to unitary maps.
+body: |-
+  Let $H$ be a complex Hilbert space.
+
+  (a) Let $A$ be a closed symmetric operator in $H$. The images $M$ of $A+i$ and $N$ of $A-i$ are closed subspaces. There is exactly one map $V:M\to N$ with
+  $$V(A+i)x=(A-i)x\qquad\text{for all }x\in D(A).$$
+  It is linear and bijective, and $\|Vy\|=\|y\|$. It is called the *Cayley transform* of $A$. The map $1-V:M\to H$ is injective, its image is $D(A)$, and
+  $$A(y-Vy)=i(y+Vy)\qquad\text{for all }y\in M.$$
+
+  (b) Let $M,N\subseteq H$ be closed subspaces and $V:M\to N$ a linear bijection with $\|Vy\|=\|y\|$, such that the image of $1-V$ is dense in $H$. Then $V$ is the Cayley transform of exactly one closed symmetric operator.
+
+  (c) Let $A$ and $B$ be closed symmetric operators with the Cayley transforms $V_A$ and $V_B$. Then $A\subseteq B$ if and only if $V_B$ is an extension of $V_A$.
+
+  (d) $A$ is self-adjoint if and only if $M=N=H$, that is, if $V$ is a unitary map of $H$. The Cayley transforms of the self-adjoint operators are exactly the unitary maps $V:H\to H$ for which $Vy=y$ holds only for $y=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.self-adjoint
+  capability: read
+  reason: Know the criterion with the two images.

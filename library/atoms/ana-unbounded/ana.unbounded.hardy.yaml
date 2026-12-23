@@ -1,0 +1,29 @@
+id: ana.unbounded.hardy
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Hardy's inequality in space
+gist: A function cannot concentrate at a point without a large gradient, and this bounds the energy of the hydrogen
+  atom from below.
+body: |-
+  Let $\mathcal S(\mathbb R^3)$ be the space of the Schwartz functions $u:\mathbb R^3\to\mathbb C$. They have partial derivatives of all orders, and every derivative of $u$ multiplied by any polynomial is bounded. Let $u\in\mathcal S(\mathbb R^3)$, and let $|\nabla u|^2=|\partial_1u|^2+|\partial_2u|^2+|\partial_3u|^2$.
+
+  (a) (Hardy)
+  $$\int_{\mathbb R^3}\frac{|u(x)|^2}{|x|^2}dx\le4\int_{\mathbb R^3}|\nabla u(x)|^2dx.$$
+
+  (b) For every $Z>0$
+  $$\int_{\mathbb R^3}|\nabla u(x)|^2dx-Z\int_{\mathbb R^3}\frac{|u(x)|^2}{|x|}dx\ge-\frac{Z^2}4\int_{\mathbb R^3}|u(x)|^2dx.$$
+
+  In quantum mechanics the left side of (b) is, in suitable units, the energy of an electron near a nucleus with the charge $Z$. The two terms are the energy of the motion and that of the attraction. So the energy is bounded from below, although $-\frac Z{|x|}$ is not.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know Schwartz functions on the line.
+relations:
+- relation: illuminates
+  target: ana.hilbert.uncertainty
+  reason: Both say that a function near a point must change quickly.

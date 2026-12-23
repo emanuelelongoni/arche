@@ -1,0 +1,77 @@
+id: ana.unbounded.cayley.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Solve for the operator
+gist: The two equations for x and Ax are linear and can be turned round.
+body: |-
+  *The idea*
+
+  For a real number $t$ the number $\frac{t-i}{t+i}$ has the absolute value $1$, and $t$ can be computed from it. The Cayley transform does the same with operators.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the first step of [[ana.unbounded.self-adjoint.proof]] $\|(A+i)x\|=\|(A-i)x\|$, and the images $M$ and $N$ are closed. In particular $A+i$ is injective, so $V=(A-i)(A+i)^{-1}$ is the only possible map. It is linear, bijective from $M$ to $N$, and preserves lengths. For $y=(A+i)x$ we have $y-Vy=2ix$ and $y+Vy=2Ax$. So $1-V$ is injective with the image $D(A)$, and $A(y-Vy)=2iAx=i(y+Vy)$.
+
+  *Step 2.* If $V:M\to N$ is linear and preserves lengths and $1-V$ has a dense image, then $1-V$ is injective. A linear map that preserves lengths also preserves inner products. Let $Vw=w$. For $y\in M$ then $\langle w,y-Vy\rangle=\langle w,y\rangle-\langle Vw,Vy\rangle=0$. So $w$ is perpendicular to a dense subspace, and $w=0$.
+
+  *Step 3.* Part (b) holds. By (a) the only possible operator has as domain the image of $1-V$, and $A(y-Vy)=i(y+Vy)$. By the second step this defines a linear map $A$ on a dense subspace. For $y,z\in M$
+  $$\begin{aligned}\langle i(y+Vy),z-Vz\rangle&=i\langle Vy,z\rangle-i\langle y,Vz\rangle,\\\langle y-Vy,i(z+Vz)\rangle&=i\langle Vy,z\rangle-i\langle y,Vz\rangle,\end{aligned}$$
+  because $\langle y,z\rangle=\langle Vy,Vz\rangle$. So $A$ is symmetric. We have $(A+i)(y-Vy)=2iy$ and $(A-i)(y-Vy)=2iVy$. So the image of $A+i$ is $M$, and $V(A+i)x=(A-i)x$. It remains to show that $A$ is closed. Let $x_n\to x$ and $Ax_n\to z$. Then $y_n=\frac1{2i}(A+i)x_n$ converges to some $y\in M$, and $x_n=y_n-Vy_n$. So $x=y-Vy\in D(A)$ and $Ax=i(y+Vy)=\lim Ax_n=z$.
+
+  *Step 4.* Part (c) holds. If $A\subseteq B$, then $V_B(A+i)x=V_B(B+i)x=(B-i)x=(A-i)x$ for $x\in D(A)$. If $V_B$ extends $V_A$, the formulas in (a) for $D(A)$ and $A$ give $A\subseteq B$.
+
+  *Step 5.* Part (d) holds. By [[ana.unbounded.self-adjoint]] $A$ is self-adjoint exactly if $M=N=H$. By the first step then $Vy=y$ only for $y=0$. Conversely let $V$ be unitary with this property. If $w$ is perpendicular to the image of $1-V$, then $\langle w,y\rangle=\langle w,Vy\rangle$ for all $y$. For $y=V^{-1}z$ this says $\langle Vw,z\rangle=\langle w,V^{-1}z\rangle=\langle w,z\rangle$ for all $z$, so $Vw=w$ and $w=0$. Hence the image of $1-V$ is dense, and by (b) $V$ is the Cayley transform of a closed symmetric operator, which is self-adjoint. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.cayley
+requires:
+- atom: ana.unbounded.cayley
+  capability: read
+  reason: Know the four claims.
+- atom: ana.unbounded.self-adjoint.proof
+  capability: apply
+  reason: Use the formula for the length of $(A\pm i)x$.
+- atom: ana.unbounded.self-adjoint
+  capability: apply
+  reason: Conclude from surjective maps that an operator is self-adjoint.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: From the operator to the map
+- id: s2
+  output: If $V:M\to N$ is linear and preserves lengths and $1-V$ has a dense image, then $1-V$ is injective.
+  title: No fixed vectors
+- id: s3
+  output: Part (b) holds.
+  title: From the map to the operator
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Extensions
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Self-adjoint operators
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $A$ is symmetric and closed.
+  used_in:
+  - s1
+- hypothesis: The image of $1-V$ is dense in (b).
+  used_in:
+  - s2
+  - s3

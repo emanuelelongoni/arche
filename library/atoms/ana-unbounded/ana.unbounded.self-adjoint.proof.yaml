@@ -1,0 +1,73 @@
+id: ana.unbounded.self-adjoint.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: The image is closed and has no complement
+gist: For a symmetric operator the number is added with a gain in length, so closed operators have closed images.
+body: |-
+  *The idea*
+
+  For real $\lambda$ the equation $(A-\lambda)x=y$ may have no solution at all or many. For $\lambda=\pm is$ the length of $(A-\lambda)x$ controls $x$ and $Ax$.
+
+  *The argument*
+
+  *Step 1.* For $x\in D(A)$ we have $\|(A\pm is)x\|^2=\|Ax\|^2+s^2\|x\|^2$, and if $A$ is closed, the images of $A\pm is$ are closed. The mixed terms are $2\operatorname{Re}\langle Ax,\pm isx\rangle$, and this is $0$, because $\langle Ax,x\rangle=\langle x,Ax\rangle$ is real. If $(A\pm is)x_n$ converges, then the formula for differences shows that $x_n$ and $Ax_n$ converge. Let $x$ be the limit of $x_n$. If $A$ is closed, then $x\in D(A)$ and $(A\pm is)x_n\to(A\pm is)x$.
+
+  *Step 2.* Part (a) holds. The operator $\frac1sA$ is self-adjoint exactly if $A$ is. So by the first step of [[ana.semigroups.stone.proof]] the conditions (1) and (3) are equivalent. Assume (1) and (3). Then $A=A^*$ is closed by [[ana.unbounded.adjoint]]. By (c) of the same statement, applied to $A\mp is$, the kernel of $A^*\pm is$ is perpendicular to the image of $A\mp is$, which is $H$. So (2) holds. Assume (2). By the first step the images of $A\pm is$ are closed. A vector perpendicular to the image of $A\pm is$ is in the kernel of $A^*\mp is$, so it is $0$. This gives (3).
+
+  *Step 3.* Part (b) holds. By the first step, applied to $\overline A$, the image of $\overline A\pm is$ is closed. It lies in the closure of the image of $A\pm is$, since $\overline Ax$ is a limit of values $Ax_n$ with $x_n\to x$. So it is this closure. Now apply (a) to $\overline A$. If $B$ is any self-adjoint extension of $A$, it is closed, so $\overline A\subseteq B$. Then $B=B^*\subseteq(\overline A)^*=\overline A$.
+
+  *Step 4.* Part (c) holds. Let $y\in D(A^*)$. Choose $w\in D(A)$ with $(A+r)w=(A^*+r)y$. For all $x\in D(A)$
+  $$\langle(A+r)x,y\rangle=\langle x,(A^*+r)y\rangle=\langle x,(A+r)w\rangle=\langle(A+r)x,w\rangle.$$
+  As $A+r$ is surjective, $y=w\in D(A)$. So $D(A^*)=D(A)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.self-adjoint
+requires:
+- atom: ana.unbounded.self-adjoint
+  capability: read
+  reason: Know the three criteria.
+- atom: ana.semigroups.stone.proof
+  capability: apply
+  reason: Use its first step, the criterion with surjective maps.
+- atom: ana.unbounded.adjoint
+  capability: apply
+  reason: Translate the kernel of an adjoint into the complement of an image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in D(A)$ we have $\|(A\pm is)x\|^2=\|Ax\|^2+s^2\|x\|^2$, and if $A$ is closed, the images of $A\pm
+    is$ are closed.
+  title: The length formula
+- id: s2
+  output: Part (a) holds.
+  title: Three equivalent conditions
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Dense images
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: One real number
+hypotheses:
+- hypothesis: $A$ is symmetric.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $s\neq0$.
+  used_in:
+  - s1
+  - s2
+  - s3

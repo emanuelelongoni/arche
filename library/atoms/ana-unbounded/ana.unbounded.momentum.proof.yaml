@@ -1,0 +1,86 @@
+id: ana.unbounded.momentum.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Boundary terms decide
+gist: Integration by parts leaves values at the endpoints, and self-adjoint operators are those for which these
+  values cancel.
+body: |-
+  *The idea*
+
+  The function $f\overline g$ is an integral of its derivative $f'\overline g+f\overline{g'}$. So $\langle-if',g\rangle-\langle f,-ig'\rangle$ depends only on the values at the ends.
+
+  *The argument*
+
+  *Step 1.* For $f,g\in W(I)$ the number $\langle Qf,g\rangle-\langle f,Qg\rangle$ is $-i$ times the difference of the values of $f\overline g$ at the right end and at the left end of $I$, where the value at an infinite end is $0$. For $x<y$ in $\overline I$ integration by parts gives $\int_x^y(f'\overline g+f\overline{g'})=f(y)\overline{g(y)}-f(x)\overline{g(x)}$. The integrand is integrable on $I$. So $f\overline g$ has a limit at an infinite end. As $f\overline g$ is integrable too, this limit is $0$.
+
+  *Step 2.* $P$ is densely defined and symmetric, and $P^*=Q$. The space $W_0(I)$ is dense, because it contains the functions that are linear on finitely many pieces and $0$ outside a bounded closed interval in $I$. These approximate every step function. By the first step $\langle Pf,g\rangle=\langle f,Qg\rangle$ for $f\in W_0(I)$ and $g\in W(I)$. So $P$ is symmetric and $Q\subseteq P^*$.
+
+  Let now $g\in D(P^*)$ and $h=P^*g$. Let $[a,b]\subseteq\overline I$ be bounded, and let $\varphi\in L^2(a,b)$ with $\int_a^b\varphi=0$. The function $f(x)=\int_a^x\varphi$ on $[a,b]$, continued by $0$, is in $W_0(I)$. Let $k(x)=\int_a^xh$. Integration by parts gives
+  $$-i\int_a^b\varphi\overline g=\langle Pf,g\rangle=\langle f,h\rangle=\int_a^bf\,\overline h=-\int_a^b\varphi\overline k.$$
+  So $\overline k-i\overline g$, and hence $k+ig$, is perpendicular on $(a,b)$ to all functions with integral $0$. A function with this property is constant almost everywhere, since it is perpendicular to its difference from its mean. So $g=ik+c$ almost everywhere on $(a,b)$ with a constant $c$. As this holds for all $[a,b]$, $g$ is equal almost everywhere to a function in $W(I)$ with $g'=ih$, and $Qg=-ig'=h$.
+
+  *Step 3.* $P$ is closed. As $Q=P^*$ is densely defined, $P$ is closable and $\overline P=P^{**}=Q^*$ by [[ana.unbounded.adjoint]]. From $P\subseteq Q$ we get $Q^*\subseteq P^*=Q$. Let $f\in D(Q^*)$. By the first step the boundary terms of $f$ and $g$ cancel for all $g\in W(I)$. For each endpoint of $\overline I$ there is $g\in W(I)$ that is $1$ there and $0$ near the other end. So $f$ is $0$ at the endpoints, and $f\in W_0(I)$. This proves (a). On $\mathbb R$ there are no endpoints, so (b) follows.
+
+  *Step 4.* The deficiency indices are those in (c) and (d). The equation $Qf=if$ says $f'=-f$. Then $(e^xf)'=0$, so $f=ce^{-x}$. The equation $Qf=-if$ gives $f=ce^x$. On $(0,\infty)$ the function $e^{-x}$ is square integrable and $e^x$ is not. On $(0,1)$ both are. By [[ana.unbounded.deficiency]] this proves (c).
+
+  *Step 5.* On $(0,1)$ the self-adjoint extensions of $P$ are the operators $P_\theta$. First let $|\theta|=1$. For $f,g\in D(P_\theta)$ we have $f(1)\overline{g(1)}=\theta\overline\theta f(0)\overline{g(0)}=f(0)\overline{g(0)}$, so $P_\theta$ is symmetric. Let $g\in D(P_\theta^*)$. As $P\subseteq P_\theta$, we have $P_\theta^*\subseteq P^*=Q$. Take $f(x)=1+(\theta-1)x$ in $D(P_\theta)$. By the first step $\theta\overline{g(1)}=\overline{g(0)}$, and so $g(1)=\theta g(0)$. Hence $P_\theta$ is self-adjoint.
+
+  Now let $B$ be a self-adjoint extension of $P$. Then $B=B^*\subseteq P^*=Q$. We have $B\ne P$, because $P^*\ne P$. So there is $f\in D(B)$ that is not $0$ at both ends. By the first step $|f(1)|^2=|f(0)|^2$, so $f(1)=\theta f(0)$ with $|\theta|=1$ and $f(0)\ne0$. For $g\in D(B)$ the first step gives $g(1)\overline{f(1)}=g(0)\overline{f(0)}$, so $g(1)=\theta g(0)$. Therefore $B\subseteq P_\theta$, and $P_\theta=P_\theta^*\subseteq B^*=B$.
+
+  *Step 6.* The eigenvalues and eigenvectors of $P_\theta$ are those in (d). From $-if'=\lambda f$ we get $f=ce^{i\lambda x}$, and $f(1)=\theta f(0)$ says $e^{i\lambda}=e^{i\alpha}$. The functions $e^{2\pi ikx}$ are orthonormal, and by [[ana.measure.continuous-dense]] their span is dense in $L^2(0,1)$. Multiplication by $e^{i\alpha x}$ is a unitary map. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.momentum
+requires:
+- atom: ana.unbounded.momentum
+  capability: read
+  reason: Know the operators $P$, $Q$ and $P_\theta$.
+- atom: ana.unbounded.deficiency
+  capability: apply
+  reason: Conclude from the indices that there is no extension.
+- atom: ana.unbounded.adjoint
+  capability: apply
+  reason: Use $P^{**}=\overline P$.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: See that the functions $e^{2\pi ikx}$ span a dense subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f,g\in W(I)$ the number $\langle Qf,g\rangle-\langle f,Qg\rangle$ is $-i$ times the difference of
+    the values of $f\overline g$ at the right end and at the left end of $I$, where the value at an infinite end
+    is $0$.
+  title: Integration by parts
+- id: s2
+  output: $P$ is densely defined and symmetric, and $P^*=Q$.
+  title: The adjoint of P
+  after:
+  - s1
+- id: s3
+  output: $P$ is closed.
+  title: P is closed
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The deficiency indices are those in (c) and (d).
+  title: The deficiency indices
+  after:
+  - s2
+- id: s5
+  output: On $(0,1)$ the self-adjoint extensions of $P$ are the operators $P_\theta$.
+  title: The extensions on the bounded interval
+  after:
+  - s1
+  - s2
+  - s4
+- id: s6
+  output: The eigenvalues and eigenvectors of $P_\theta$ are those in (d).
+  title: The eigenvalues

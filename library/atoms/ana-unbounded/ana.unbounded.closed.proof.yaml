@@ -1,0 +1,62 @@
+id: ana.unbounded.closed.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Everything is read off the graph
+gist: A subspace of the product is a graph if it contains no vertical vector.
+body: |-
+  *The idea*
+
+  A subspace $G$ of $H\times H$ is the graph of an operator exactly if $(0,y)\in G$ only holds for $y=0$. Then for each $x$ there is at most one $y$ with $(x,y)\in G$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The closure $G$ of $G(A)$ is a closed subspace. The condition in (a) says that $(0,y)\in G$ only for $y=0$. If it holds, $G$ is the graph of an operator $\overline A$, which is closed and extends $A$. Every closed extension $B$ of $A$ has a closed graph that contains $G(A)$, so it contains $G$, and $\overline A\subseteq B$. If conversely $A$ has a closed extension $B$, then $x_n\to0$ and $Ax_n\to y$ give $y=B0=0$.
+
+  *Step 2.* Part (b) holds. If $x_n\to x$ and $(A+B)x_n\to y$, then $Bx_n\to Bx$ and $Ax_n\to y-Bx$. As $A$ is closed, $x\in D(A)$ and $Ax=y-Bx$. The graph of $A^{-1}$ is the set of all $(y,x)$ with $(x,y)\in G(A)$, so it is closed too.
+
+  *Step 3.* Part (c) holds. The first claim is [[ana.measure.closed-graph]]. For the second one apply the first to $A^{-1}$, which is closed by the second step.
+
+  *Step 4.* Part (d) holds. Let $x_n\to0$ and $Ax_n\to y$. For $z\in D(A)$ we have $\langle y,z\rangle=\lim\langle Ax_n,z\rangle=\lim\langle x_n,Az\rangle=0$. As $D(A)$ is dense, $y=0$, and $A$ is closable by the first step. For $x,z\in D(\overline A)$ choose $x_n\to x$ and $z_n\to z$ in $D(A)$ with $Ax_n\to\overline Ax$ and $Az_n\to\overline Az$. In the limit $\langle Ax_n,z_n\rangle=\langle x_n,Az_n\rangle$ becomes $\langle\overline Ax,z\rangle=\langle x,\overline Az\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.closed
+requires:
+- atom: ana.unbounded.closed
+  capability: read
+  reason: Know the four claims.
+- atom: ana.measure.closed-graph
+  capability: apply
+  reason: Conclude that a closed operator on the whole space is bounded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The closure of a graph
+- id: s2
+  output: Part (b) holds.
+  title: Sums and inverses
+- id: s3
+  output: Part (c) holds.
+  title: Bounded operators
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Symmetric operators
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is closed in (b) and (c).
+  used_in:
+  - s2
+  - s3
+- hypothesis: $A$ is symmetric and densely defined in (d).
+  used_in:
+  - s4

@@ -1,0 +1,38 @@
+id: ana.unbounded.eg-evaluation
+kind: example
+cluster: ana-unbounded
+status: draft
+title: The value at zero
+gist: A simple operator that is not closable, and whose adjoint is not densely defined.
+body: |-
+  *The operator*
+
+  Let $H=L^2(0,1)$, and let $D(E)$ be the subspace of the continuous functions on $[0,1]$. It is dense. For $f\in D(E)$ let $Ef$ be the constant function with the value $f(0)$.
+
+  *It is not closable*
+
+  Let $f_n(x)=\max(1-nx,0)$. Then $\|f_n\|^2\le\frac1n\to0$, but $Ef_n=1$ for all $n$. By (a) of [[ana.unbounded.closed]] the operator $E$ is not closable.
+
+  *Its adjoint*
+
+  Let $g\in D(E^*)$ and $h=E^*g$. So $f(0)\int_0^1\overline g=\langle f,h\rangle$ for all $f\in D(E)$. For $f=f_n$ the right side tends to $0$, hence $\int_0^1g=0$. Then $\langle f,h\rangle=0$ for all continuous $f$, and $h=0$. Conversely each $g$ with $\int_0^1g=0$ belongs to $D(E^*)$. So
+  $$D(E^*)=\Bigl\{g\in L^2(0,1):\int_0^1g=0\Bigr\},\qquad E^*=0\text{ on }D(E^*).$$
+  This is the set of the vectors perpendicular to the function $1$. It is not dense.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.closed
+  capability: apply
+  reason: Test whether an operator is closable.
+- atom: ana.unbounded.operator
+  capability: apply
+  reason: Compute an adjoint from the definition.
+parts:
+- id: the-operator
+  title: The operator
+- id: it-is-not-closable
+  title: It is not closable
+- id: its-adjoint
+  title: Its adjoint

@@ -1,0 +1,79 @@
+id: x.ana.unbounded.string.solution
+kind: solution
+cluster: ana-unbounded
+status: draft
+title: Solve the equation once
+gist: The equation can be solved by an explicit integral, and this one solution gives self-adjointness and compactness
+  at the same time.
+body: |-
+  *The answer*
+
+  The eigenvalues are $\pi^2n^2$ for $n=1,2,3,\ldots$, with the eigenvectors $e_n(x)=\sqrt2\sin(\pi nx)$. In (c) equality holds exactly for $u=c\sin(\pi x)$ with $c\in\mathbb C$.
+
+  *The argument*
+
+  *Step 1.* $A$ is symmetric, and $\langle Au,v\rangle=\int_0^1u'\,\overline{v'}$ for $u,v\in D(A)$. Integration by parts gives $-\int_0^1u''\overline v=\int_0^1u'\overline{v'}$, because $v$ is $0$ at both ends. In the same way $\langle u,Av\rangle=\int_0^1u'\overline{v'}$. The domain is dense: it contains the products $x(1-x)p(x)$ with polynomials $p$. A function perpendicular to all of them is $0$, because $x(1-x)$ times this function is perpendicular to all polynomials, and these are dense by [[ana.measure.continuous-dense]] and [[ana.integral.weierstrass]].
+
+  *Step 2.* $A$ is bijective and self-adjoint, and $A^{-1}$ is compact. If $Au=0$, then $\int|u'|^2=0$, so $u$ is constant and $u=0$. For $f\in H$ let
+  $$u(x)=x\int_0^1(1-t)f(t)\,dt-\int_0^x(x-t)f(t)\,dt.$$
+  Then $u(0)=u(1)=0$, $u'(x)=\int_0^1(1-t)f(t)\,dt-\int_0^xf(t)\,dt$ and $u''=-f$. So $u\in D(A)$ and $Au=f$. By (c) of [[ana.unbounded.self-adjoint]] with $r=0$ the operator $A$ is self-adjoint. We have $u(x)=\int_0^1k(x,t)f(t)\,dt$ with the bounded function $k(x,t)=x(1-t)-\max(x-t,0)$. By [[ana.hilbert.integral-operators]] $A^{-1}$ is compact.
+
+  *Step 3.* The eigenvalues are the numbers $\pi^2n^2$, each with the multiples of $e_n$ as eigenvectors, and the $e_n$ form an orthonormal basis. By [[ana.unbounded.resolvent]] there is an orthonormal basis of eigenvectors. Let $Au=\lambda u$ with $u\ne0$. By the first step $\lambda\|u\|^2=\int|u'|^2>0$. So $\lambda=\omega^2$ with $\omega>0$. From $u''=-\omega^2u$ and $u(0)=0$ it follows that $u(x)=c\sin(\omega x)$, and $u(1)=0$ gives $\omega=\pi n$. Conversely these functions are eigenvectors. As $\int_0^1\sin^2(\pi nx)\,dx=\frac12$, the length of $e_n$ is $1$.
+
+  *Step 4.* The inequality in (c) holds, with equality only for the multiples of $e_1$. For $u\in D(A)$ let $c_n=\langle u,e_n\rangle$. Then $\langle Au,e_n\rangle=\pi^2n^2c_n$, and by the first step
+  $$\int_0^1|u'|^2=\langle Au,u\rangle=\sum_{n\ge1}\pi^2n^2|c_n|^2\ge\pi^2\sum_{n\ge1}|c_n|^2=\pi^2\|u\|^2.$$
+  Equality holds exactly if $c_n=0$ for all $n\ge2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.unbounded.string
+requires:
+- atom: ana.unbounded.self-adjoint
+  capability: select
+  reason: Use the criterion with one real number.
+- atom: ana.unbounded.resolvent
+  capability: apply
+  reason: Conclude from a compact inverse that there is a basis.
+- atom: ana.hilbert.integral-operators
+  capability: apply
+  reason: See that the inverse is compact.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate square integrable functions by continuous ones.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate continuous functions by polynomials.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A$ is symmetric, and $\langle Au,v\rangle=\int_0^1u'\,\overline{v'}$ for $u,v\in D(A)$.
+  title: Symmetric and positive
+- id: s2
+  output: $A$ is bijective and self-adjoint, and $A^{-1}$ is compact.
+  title: The equation can be solved
+  after:
+  - s1
+- id: s3
+  output: The eigenvalues are the numbers $\pi^2n^2$, each with the multiples of $e_n$ as eigenvectors, and the
+    $e_n$ form an orthonormal basis.
+  title: The eigenvalues
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The inequality in (c) holds, with equality only for the multiples of $e_1$.
+  title: The inequality
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $u(0)=u(1)=0$ for $u\in D(A)$.
+  used_in:
+  - s1
+  - s2
+  - s3

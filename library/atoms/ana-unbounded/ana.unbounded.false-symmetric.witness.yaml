@@ -1,0 +1,43 @@
+id: ana.unbounded.false-symmetric.witness
+kind: witness
+cluster: ana-unbounded
+status: draft
+title: The derivative on the half-line
+gist: For every number in the lower half-plane one exponential function is perpendicular to the image.
+body: |-
+  *The operator*
+
+  Let $H=L^2(0,\infty)$ and let $P$ be the operator $Pf=-if'$ of [[ana.unbounded.momentum]] on the half-line, with functions that are $0$ at $0$. It is closed and symmetric.
+
+  *The image is too small*
+
+  Let $\lambda=\alpha-i\beta$ with real numbers $\alpha$ and $\beta>0$. By [[ana.unbounded.adjoint]] a function $g$ is perpendicular to the image of $P-\lambda$ exactly if $P^*g=\overline\lambda g$, that is, if $-ig'=\overline\lambda g$. The function
+  $$g(x)=e^{i\overline\lambda x}=e^{i\alpha x}e^{-\beta x}$$
+  is square integrable and solves this equation. So $P-\lambda$ is not surjective for any $\lambda$ in the lower half-plane.
+
+  *What remains true*
+
+  If $\lambda$ is not real, $P-\lambda$ is injective, because the eigenvalues of a symmetric operator are real. The claim is true for self-adjoint operators. For $\lambda=\alpha\pm i\beta$ with $\beta>0$ apply (a) of [[ana.unbounded.self-adjoint]] to $A-\alpha$ and $s=\beta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.unbounded.false-symmetric
+requires:
+- atom: ana.unbounded.momentum
+  capability: apply
+  reason: Use the operator $P$ on the half-line and its adjoint.
+- atom: ana.unbounded.adjoint
+  capability: apply
+  reason: Find the vectors perpendicular to an image.
+relations:
+- relation: contrasts-with
+  target: ana.unbounded.self-adjoint
+  reason: For a self-adjoint operator the claim is true.
+parts:
+- id: the-operator
+  title: The operator
+- id: the-image-is-too-small
+  title: The image is too small
+- id: what-remains-true
+  title: What remains true

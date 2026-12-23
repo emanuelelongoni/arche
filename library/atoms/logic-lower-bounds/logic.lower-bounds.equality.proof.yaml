@@ -42,3 +42,12 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Values of polynomials
+lean:
+  path: lean/Arche/Lessons/LowerBounds/Equality.lean
+  declaration: Arche.Lessons.LowerBounds.Equality.equality_coins
+  scope: 'Part (a) for every k and part (b), with the exact costs k+1 and 2*ceil(log_2(6n))+1; both protocols always
+    answer 1 if x = y. The coins are finite sets with the uniform probability, so an error is a quotient of two
+    numbers of elements; with private coins Alice''s bits depend only on x and alpha and Bob''s only on y and beta,
+    and (alpha,beta) is uniform on the product. The proofs are those of the prose: the pairing of T with T and l
+    together, and the polynomial over the field with p elements, 3n < p <= 6n, with Bertrand''s postulate and the
+    bound for the number of roots from Mathlib.'

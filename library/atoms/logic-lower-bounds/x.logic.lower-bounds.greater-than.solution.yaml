@@ -46,3 +46,11 @@ steps:
 - id: s2
   output: For $n=2^m$ there is a protocol as in (b).
   title: With public coins
+lean:
+  path: lean/Arche/Lessons/LowerBounds/GreaterThan.lean
+  declaration: Arche.Lessons.LowerBounds.GreaterThan.greater_than
+  scope: 'Part (a): the least cost without coins is n+1 for n >= 1. Part (b): for n = 2^m and every k a protocol
+    with public coins (uniform on a finite set), a cost of at most m(k+1)+2 and an error of at most m*2^(-k). The
+    m rounds are an induction on m: a block of digits is treated as a number, the test of the equality atom with
+    new coins compares the first halves, and each round adds 2^(-k) to the error. The numerical remark for n = 1024
+    is not formalised.'

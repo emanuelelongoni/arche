@@ -52,3 +52,11 @@ steps:
   title: An eigenvector on the chosen corners
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LowerBounds/SignedCube.lean
+  declaration: Arche.Lessons.LowerBounds.SignedCube.certificate
+  scope: 'For n ≥ 1 every set H of more than 2^(n-1) points of the cube contains a point with at least √n neighbours
+    in H; and the inputs with an even number of ones are 2^(n-1) points without neighbours among them. As in the
+    prose: the signed matrix by recursion on the last place with A² = n, the dimension 2^(n-1) of the eigenspace
+    from the trace 0, Grassmann''s formula (Mathlib''s), and a largest coordinate. The dimension is read off from
+    the trace of the projection ½(1+A/√n), instead of the trace of A in a basis made of the two eigenspaces.'

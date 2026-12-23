@@ -43,3 +43,10 @@ steps:
   output: Every protocol for this task has a cost of at least $2m$, and the least depth of a formula for the parity
     is $2m$.
   title: No protocol is better
+lean:
+  path: lean/Arche/Lessons/LowerBounds/ParityGame.lean
+  declaration: Arche.Lessons.LowerBounds.ParityGame.parity_game
+  scope: For n = 2^m with m >= 0 the least cost of a protocol for the game is 2m, and so is the least depth of a
+    formula for the parity of n bits. The protocol halves the block in m rounds with two bits each (an induction
+    on m), and the lower bound combines the certified theorems of Karchmer and Wigderson and of Khrapchenko with
+    the bound 2^c for the size.

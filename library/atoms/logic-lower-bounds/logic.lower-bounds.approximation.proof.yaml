@@ -40,3 +40,12 @@ steps:
   title: All entries
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LowerBounds/Approximation.lean
+  declaration: Arche.Lessons.LowerBounds.Approximation.certificate
+  scope: 'The full statement, for wide circuits as lists of entries (variables, constants, negations, conjunctions
+    and disjunctions of finite sets of earlier entries; negations are not counted, entries may be reused) and polynomials
+    in MvPolynomial (Fin n) (ZMod 3) with the total degree. As in the prose: the polynomial Q for one disjunction,
+    the pairing of T with T ∪ {l}, the choice of T_1,…,T_t by the average (written as a double count instead of
+    a probability), and the induction over the entries with ⋀U = ¬⋁¬u. The bound s·2^(n-t) is a real number, so
+    t > n is included.'

@@ -52,3 +52,11 @@ steps:
   title: Faster than every power
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LowerBounds/ParityCircuits.lean
+  declaration: Arche.Lessons.LowerBounds.ParityCircuits.certificate
+  scope: The bound with the real exponent for n ≥ 16 and d ≥ 1; for fixed d ≥ 1 it is greater than n^k for all large
+    n, for every k; and the parity does not belong to AC⁰ (bounded depth, size at most a real polynomial in n).
+    It uses the certificates of the approximation and of the bound for polynomials and follows the three steps,
+    with t = ⌊r⌋ and the case t = 0 by the form of circuits without gates. In step 3 the comparison is made with
+    powers and the exponential function of u = (√n/8)^(1/d) instead of logarithms.

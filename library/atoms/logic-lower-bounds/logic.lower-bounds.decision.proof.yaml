@@ -46,3 +46,12 @@ steps:
 - id: s4
   output: We have $D(f)\le C(f)^2$.
   title: Short certificates give a tree
+lean:
+  path: lean/Arche/Lessons/LowerBounds/Decision.lean
+  declaration: Arche.Lessons.LowerBounds.Decision.certificate
+  scope: 'Parts (a), (b), (c) for every n ≥ 1 and every f. D, C and s are defined as in the text; the degree is
+    that of the unique multilinear real polynomial, whose existence and uniqueness are proved in Query.lean as in
+    the definition. The four steps are those of the prose: sensitive places lie in every certificate, the path is
+    a certificate, the sum of the products over the leaves with the bit 1, and the rounds. The rounds are a recursion
+    on the number of rounds left, with the invariant that every small certificate at an input with the value 0 has
+    at most so many places that were not read.'

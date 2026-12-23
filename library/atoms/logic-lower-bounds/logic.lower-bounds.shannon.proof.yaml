@@ -45,3 +45,12 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: A circuit for every function
+lean:
+  path: lean/Arche/Lessons/LowerBounds/Shannon.lean
+  declaration: Arche.Lessons.LowerBounds.Shannon.certificate
+  scope: Both parts. A circuit is a list of binary gates, each with one of the 16 functions and two references to
+    variables or earlier gates, so values may be reused; it computes the value of its last gate. (a) For n ≥ 5,
+    of the 2^(2^n) functions at most 2^(2^(n-1)) have a circuit with at most 2^n/(4n) gates, by the count (16(n+s)²)^s,
+    unused gates put in front, and the induction for n ≤ 2^(n-2)(1-1/n). (b) For n ≥ 1 every function has a circuit
+    with at most 2^(n+1)-3 gates, by induction with the two circuits one after the other and the three gates of
+    the prose. The remark that the share is at most 2^(-2^(n-1)) is not stated separately.

@@ -1,0 +1,20 @@
+id: ana.measure.regular
+kind: statement
+cluster: ana-measure
+status: draft
+title: Open sets outside, closed sets inside
+gist: Every Borel set can be enclosed between a closed and an open set that differ very little.
+body: |-
+  (a) Let $\mu$ be a finite measure on the Borel sets of a metric space, $A$ a Borel set and $\varepsilon>0$. Then there are a closed set $F$ and an open set $U$ with $F\subseteq A\subseteq U$ and $\mu(U\setminus F)<\varepsilon$.
+
+  (b) The same holds for the Lebesgue measure on $\mathbb R$.
+
+  (c) If $A\subseteq\mathbb R$ is a Borel set of finite measure, there is a finite union $J$ of bounded intervals such that the points that belong to exactly one of $A$ and $J$ form a set of measure smaller than $\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know Borel sets and the Lebesgue measure.

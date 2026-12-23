@@ -1,0 +1,20 @@
+id: ana.measure.hilbert
+kind: definition
+cluster: ana-measure
+status: draft
+title: Hilbert spaces
+gist: A Hilbert space is a vector space with a scalar product in which every Cauchy sequence has a limit.
+body: |-
+  A *Hilbert space* is a vector space $H$ over $K=\mathbb R$ or $\mathbb C$ with a map $\langle\cdot,\cdot\rangle:H\times H\to K$ that is linear in the first variable and satisfies $\langle y,x\rangle=\overline{\langle x,y\rangle}$ and $\langle x,x\rangle>0$ for $x\ne0$, such that $H$ is complete for the norm $\|x\|=\sqrt{\langle x,x\rangle}$.
+
+  As in finite dimension one proves $|\langle x,y\rangle|\le\|x\|\,\|y\|$, the triangle inequality, and the *parallelogram identity*
+  $$\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.$$
+  The space $L^2(\mu)$ with $\langle f,g\rangle=\int f\bar g\,d\mu$ is a Hilbert space.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the complete space of square-integrable functions.

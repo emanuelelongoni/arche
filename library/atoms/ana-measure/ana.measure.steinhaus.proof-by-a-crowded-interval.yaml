@@ -1,0 +1,36 @@
+id: ana.measure.steinhaus.proof-by-a-crowded-interval
+kind: proof
+cluster: ana-measure
+status: draft
+title: Two sets with no room to avoid each other
+gist: In an interval that is almost filled by the set, the set and a slightly moved copy must overlap.
+body: |-
+  *The idea*
+
+  Two sets that both occupy more than three quarters of nearly the same interval cannot be disjoint.
+
+  *The argument*
+
+  *Step 1.* The number $\delta$ exists. By [[ana.measure.crowded]] there is an interval $I$ with $|A\cap I|>\frac34|I|$. Let $\delta=\frac12|I|$ and $|t|<\delta$. The sets $A\cap I$ and $(A\cap I)+t$ lie in $I\cup(I+t)$, an interval with a length smaller than $\frac32|I|$. The sum of their measures is larger than $\frac32|I|$. So they have a common point $x=y+t$ with $x,y\in A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.steinhaus
+requires:
+- atom: ana.measure.crowded
+  capability: apply
+  reason: Find an interval that is mostly filled.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\delta$ exists.
+  title: The overlap
+hypotheses:
+- hypothesis: $|A|>0$.
+  used_in:
+  - s1

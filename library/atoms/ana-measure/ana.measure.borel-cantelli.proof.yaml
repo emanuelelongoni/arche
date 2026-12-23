@@ -1,0 +1,44 @@
+id: ana.measure.borel-cantelli.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: A tail of a series and a product
+gist: The first half bounds a union by a sum, and in the second half the probability that nothing happens is a product
+  that tends to zero.
+body: |-
+  *The idea*
+
+  That none of many independent events happens is unlikely if the sum of their probabilities is large, because $1-p\le e^{-p}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For every $n$ we have $P(L)\le P(\bigcup_{k\ge n}A_k)\le\sum_{k\ge n}P(A_k)$. The right side tends to $0$.
+
+  *Step 2.* Part (b) holds. The complement of $L$ is the union of the sets $D_n=\bigcap_{k\ge n}(\Omega\setminus A_k)$. It is enough that $P(D_n)=0$ for each $n$. The complements of independent events are independent. So for every $m\ge n$
+  $$P(D_n)\le\prod_{k=n}^m(1-P(A_k))\le\exp\Big(-\sum_{k=n}^mP(A_k)\Big).$$
+  For $m\to\infty$ the right side tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.borel-cantelli
+requires:
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Compute measures of unions and of decreasing sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite sum
+- id: s2
+  output: Part (b) holds.
+  title: Infinite sum
+hypotheses:
+- hypothesis: The events are independent.
+  used_in:
+  - s2

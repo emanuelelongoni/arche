@@ -1,0 +1,46 @@
+id: ana.measure.recurrence.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Points that never return
+gist: The sets of points that enter a set without return at different times are disjoint and equally large.
+body: |-
+  *The idea*
+
+  Infinitely many disjoint sets of the same positive measure do not fit into a space of finite measure.
+
+  *The argument*
+
+  *Step 1.* The set $N=\{x\in A:T^n(x)\notin A\text{ for all }n\ge1\}$ has measure $0$. The sets $N,T^{-1}(N),T^{-2}(N),\ldots$ are disjoint: if $x\in T^{-i}(N)\cap T^{-j}(N)$ with $i<j$, then $y=T^i(x)\in N$ and $T^{j-i}(y)\in N\subseteq A$, a contradiction. All have the measure $\mu(N)$. As $\mu(X)<\infty$, $\mu(N)=0$.
+
+  *Step 2.* Almost every point of $A$ returns infinitely often. If $x\in A$ returns only finitely often, let $k\ge0$ be the last time with $T^k(x)\in A$. Then $T^k(x)\in N$. So $x\in\bigcup_kT^{-k}(N)$, a countable union of sets of measure $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.recurrence
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: read
+  reason: Compare with another statement on infinitely many events.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $N=\{x\in A:T^n(x)\notin A\text{ for all }n\ge1\}$ has measure $0$.
+  title: Points that never return
+- id: s2
+  output: Almost every point of $A$ returns infinitely often.
+  title: Infinitely many returns
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mu(X)<\infty$.
+  used_in:
+  - s1
+- hypothesis: $T$ preserves $\mu$.
+  used_in:
+  - s1

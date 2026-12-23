@@ -1,0 +1,39 @@
+id: ana.measure.closed-graph.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: The graph is a complete space
+gist: The projection from the graph to the first space is a bijection, and its inverse contains the map.
+body: |-
+  *The idea*
+
+  The map $x\mapsto(x,Tx)$ is the inverse of a map that is clearly continuous.
+
+  *The argument*
+
+  *Step 1.* $T$ is continuous. The space $X\times Y$ with the norm $\|x\|+\|y\|$ is complete. The graph $G=\{(x,Tx)\}$ is a subspace, and by assumption it is closed. So $G$ is complete. The map $G\to X$, $(x,Tx)\mapsto x$, is linear, continuous and bijective. By [[ana.measure.open-mapping]] there is $C$ with $\|x\|+\|Tx\|\le C\|x\|$ for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.closed-graph
+requires:
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: Invert the projection continuously.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is continuous.
+  title: The projection
+hypotheses:
+- hypothesis: $X$ and $Y$ are complete.
+  used_in:
+  - s1
+- hypothesis: The graph is closed.
+  used_in:
+  - s1

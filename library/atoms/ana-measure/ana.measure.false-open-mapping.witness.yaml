@@ -1,0 +1,24 @@
+id: ana.measure.false-open-mapping.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Two norms for continuous functions
+gist: The largest value bounds the mean, but not the other way round.
+body: |-
+  Let $X$ be the space of continuous functions on $[0,1]$ with the norm $\max|f|$, $Y$ the same space with the norm $\int_0^1|f(x)|\,dx$, and $T$ the identity. It is linear, bijective and continuous, because $\int_0^1|f(x)|\,dx\le\max|f|$. For $f_n(x)=x^n$ the norm in $Y$ is $\frac1{n+1}$ and the norm in $X$ is $1$. So the inverse map is not continuous.
+
+  *What is true*
+
+  If both spaces are complete, the claim holds [[ana.measure.open-mapping]]. So the space $Y$ in this example is not complete.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-open-mapping
+requires:
+- atom: ana.measure.false-open-mapping
+  capability: read
+  reason: Test the claim on two norms of one space.
+parts:
+- id: what-is-true
+  title: What is true

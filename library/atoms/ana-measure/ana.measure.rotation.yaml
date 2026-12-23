@@ -1,0 +1,18 @@
+id: ana.measure.rotation
+kind: statement
+cluster: ana-measure
+status: draft
+title: Irrational rotations mix up every set
+gist: A set of points on a circle that is invariant under an irrational rotation has length zero or full length.
+body: |-
+  Let $\alpha$ be irrational and $T:\mathbb R/\mathbb Z\to\mathbb R/\mathbb Z$ the map $T(x)=x+\alpha$. Let $A$ be a Borel set with $T^{-1}(A)=A$. Then the Lebesgue measure of $A$ is $0$ or $1$. One says that $T$ is *ergodic*.
+
+  For rational $\alpha=\frac pq$ this is false: the set $\bigcup_{k=0}^{q-1}\big[\frac kq,\frac kq+\frac1{2q}\big)$ is invariant and has the measure $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.recurrence
+  capability: read
+  reason: Know maps that preserve a measure.

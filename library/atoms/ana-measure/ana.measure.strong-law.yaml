@@ -1,0 +1,19 @@
+id: ana.measure.strong-law
+kind: statement
+cluster: ana-measure
+status: draft
+title: The strong law of large numbers
+gist: The averages of independent variables with bounded fourth moments converge to the expectation almost surely.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with $E(X_i^4)\le M$ for all $i$, with the same number $M$, and with the same expectation $E(X_i)=m$. Then almost surely
+  $$\frac{X_1+\cdots+X_n}n\to m.$$
+
+  The theorem is true also if the $X_i$ have the same distribution and are only integrable. The proof for this case is longer.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent random variables.

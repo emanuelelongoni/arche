@@ -1,0 +1,24 @@
+id: ana.measure.false-pointwise.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Narrow and high
+gist: Rectangles with the constant area one can become so narrow that every point is left by them.
+body: |-
+  Let $f_n(x)=n$ for $0<x<\frac1n$ and $f_n(x)=0$ otherwise. For every $x\in[0,1]$ we have $f_n(x)=0$ as soon as $n\ge\frac1x$ or $x=0$. But $\int_0^1f_n(x)\,dx=1$ for all $n$.
+
+  *What is true*
+
+  Fatou's lemma [[ana.measure.fatou]] says that the limit of the integrals cannot be smaller than the integral of the limit. With a common integrable bound both are equal. Here the smallest common bound is about $\frac1x$, which is not integrable.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-pointwise
+requires:
+- atom: ana.measure.false-pointwise
+  capability: read
+  reason: Test the claim on step functions.
+parts:
+- id: what-is-true
+  title: What is true

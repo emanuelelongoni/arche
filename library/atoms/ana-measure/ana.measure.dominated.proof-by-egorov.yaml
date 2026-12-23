@@ -1,0 +1,55 @@
+id: ana.measure.dominated.proof-by-egorov
+kind: proof
+cluster: ana-measure
+status: draft
+title: Uniform convergence on a large set
+gist: Outside a set on which the bound has a small integral the sequence converges uniformly.
+body: |-
+  *The idea*
+
+  Divide the space into three parts: one where $g$ is so small that nothing matters, one of small measure, and a large rest on which the convergence is uniform.
+
+  *The argument*
+
+  Let $\varepsilon>0$. We may assume $|f|\le g$ everywhere.
+
+  *Step 1.* There is a measurable set $E$ with $\mu(E)<\infty$ and $\int_{X\setminus E}g\,d\mu<\varepsilon$. Let $E_m=\{g>\frac1m\}$. Then $\mu(E_m)\le m\int g\,d\mu<\infty$. The functions $g1_{E_m}$ increase to $g$. By [[ana.measure.monotone]] their integrals tend to $\int g\,d\mu$.
+
+  *Step 2.* We have $\int|f_n-f|\,d\mu<6\varepsilon$ for all large $n$. By [[ana.measure.small-sets]] there is $\delta>0$ with $\int_Bg\,d\mu<\varepsilon$ whenever $\mu(B)<\delta$. By [[ana.measure.egorov]] there is $B\subseteq E$ with $\mu(B)<\delta$ such that $f_n\to f$ uniformly on $E\setminus B$. The integral over $X\setminus E$ is at most $2\int_{X\setminus E}g\,d\mu<2\varepsilon$, and that over $B$ is also smaller than $2\varepsilon$. On $E\setminus B$ we have $|f_n-f|\le\frac\varepsilon{1+\mu(E)}$ for large $n$, so that integral is at most $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.dominated
+requires:
+- atom: ana.measure.egorov
+  capability: apply
+  reason: Find a large set with uniform convergence.
+- atom: ana.measure.small-sets
+  capability: apply
+  reason: Know that the bound has small integrals over small sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a measurable set $E$ with $\mu(E)<\infty$ and $\int_{X\setminus E}g\,d\mu<\varepsilon$.
+  title: A set of finite measure
+- id: s2
+  output: We have $\int|f_n-f|\,d\mu<6\varepsilon$ for all large $n$.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|f_n|\le g$.
+  used_in:
+  - s2
+- hypothesis: $g$ is integrable.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f_n\to f$ almost everywhere.
+  used_in:
+  - s2

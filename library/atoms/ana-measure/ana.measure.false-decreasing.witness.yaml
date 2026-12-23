@@ -1,0 +1,24 @@
+id: ana.measure.false-decreasing.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Mass that moves away to infinity
+gist: Half-lines that move to the right have infinite length, but no point belongs to all of them.
+body: |-
+  On $\mathbb R$ let $f_n$ be the function that is $1$ on $[n,\infty)$ and $0$ elsewhere. The sequence decreases to $f=0$. But $\int f_n(x)\,dx=\infty$ for every $n$, and $\int f(x)\,dx=0$.
+
+  *What is true*
+
+  If $\int f_1\,d\mu<\infty$, the claim holds: use [[ana.measure.monotone]] for the increasing sequence $f_1-f_n$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-decreasing
+requires:
+- atom: ana.measure.false-decreasing
+  capability: read
+  reason: Test the claim on indicator functions.
+parts:
+- id: what-is-true
+  title: What is true

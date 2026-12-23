@@ -1,0 +1,32 @@
+id: ana.measure.fatou.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Infima of tails increase
+gist: The lower limit is an increasing limit of infima, and each infimum has a smaller integral than all later functions.
+body: |-
+  *The idea*
+
+  The lower limit is defined as the limit of the increasing sequence $g_k=\inf_{n\ge k}f_n$.
+
+  *The argument*
+
+  *Step 1.* The inequality holds. For all $n\ge k$ we have $g_k\le f_n$. So $\int g_k\,d\mu\le\inf_{n\ge k}\int f_n\,d\mu$. For $k\to\infty$ the left side tends to $\int\liminf f_n\,d\mu$ by [[ana.measure.monotone]], and the right side to $\liminf\int f_n\,d\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.fatou
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Integrate an increasing limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds.
+  title: The infima

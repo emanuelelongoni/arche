@@ -1,0 +1,37 @@
+id: ana.measure.crowded.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: One of the intervals must be above the average
+gist: An open set only slightly larger than A consists of intervals, and A cannot occupy a small share of all of
+  them.
+body: |-
+  *The idea*
+
+  If $A$ occupies a large share of a union of intervals, it occupies a large share of one of them.
+
+  *The argument*
+
+  *Step 1.* The interval $I$ exists. We may replace $A$ by $A\cap[-n,n]$ for a large $n$, so that $0<|A|<\infty$. Then $|A|<\frac1c|A|$, and by [[ana.measure.regular]] there is an open $U\supseteq A$ with $|U|<\frac1c|A|$. Write $U$ as a disjoint union of countably many open intervals, and cut each of them into countably many intervals $I_k$ of length smaller than $\eta$. If $|A\cap I_k|\le c|I_k|$ held for all $k$, then $|A|=\sum|A\cap I_k|\le c\sum|I_k|=c|U|<|A|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.crowded
+requires:
+- atom: ana.measure.regular
+  capability: apply
+  reason: Find an open set slightly larger than the given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The interval $I$ exists.
+  title: The average
+hypotheses:
+- hypothesis: $|A|>0$.
+  used_in:
+  - s1

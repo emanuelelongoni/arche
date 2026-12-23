@@ -1,0 +1,20 @@
+id: ana.measure.lp
+kind: statement
+cluster: ana-measure
+status: draft
+title: The spaces of p-integrable functions are complete
+gist: Every Cauchy sequence in the mean of order p has a limit, and a part of it converges at almost every point.
+body: |-
+  Let $1\le p<\infty$. For a measurable function $f:X\to\mathbb C$ let $\|f\|_p=\big(\int|f|^p\,d\mu\big)^{1/p}$. Let $L^p(\mu)$ be the set of all $f$ with $\|f\|_p<\infty$, where functions are identified if they are equal almost everywhere.
+
+  (a) $L^p(\mu)$ is a vector space with the norm $\|\cdot\|_p$.
+
+  (b) It is complete. If $\|f_n-f\|_p\to0$, some subsequence of $(f_n)$ converges to $f$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know integrable functions.

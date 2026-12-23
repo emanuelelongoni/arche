@@ -1,0 +1,52 @@
+id: ana.measure.rotation.proof-by-a-crowded-interval
+kind: proof
+cluster: ana-measure
+status: draft
+title: Carry a full interval around the circle
+gist: Where the set almost fills one short interval, it almost fills the images of this interval, and these cover
+  the circle.
+body: |-
+  *The idea*
+
+  The share of $A$ in an interval $I$ is the same as that in $I+k\alpha$.
+
+  *The argument*
+
+  *Step 1.* The multiples $k\alpha$ with $k\ge0$ are dense in the circle. By [[nt.approx.dirichlet]] for every $\eta>0$ there is $q\ge1$ such that $q\alpha$ has a distance smaller than $\eta$ from some integer. The distance is not $0$. So the multiples of $q\alpha$ go around the circle in steps shorter than $\eta$.
+
+  *Step 2.* If $|A|>0$, then $|A|=1$. Let $0<\varepsilon<\frac12$. By [[ana.measure.crowded]] there is an interval $I$ of length $\ell<\varepsilon$ with $|A\cap I|>(1-\varepsilon)\ell$. Let $m$ be the largest integer with $m\ell(1+\varepsilon)\le1$. Divide a part of the circle into $m$ neighbouring intervals of length $\ell(1+\varepsilon)$. By the first step for each of them there is $k_j$ such that $I+k_j\alpha$ lies in it. These translates are disjoint. As $A$ is invariant, $|A\cap(I+k_j\alpha)|=|A\cap I|$. So
+  $$|A|\ge m(1-\varepsilon)\ell\ge(1-\varepsilon)\Big(\frac1{1+\varepsilon}-\ell\Big)\ge(1-\varepsilon)\Big(\frac1{1+\varepsilon}-\varepsilon\Big).$$
+  For $\varepsilon\to0$ this tends to $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.rotation
+requires:
+- atom: ana.measure.crowded
+  capability: apply
+  reason: Find an interval that is almost filled.
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: Know that the multiples of an irrational number are dense.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The multiples $k\alpha$ with $k\ge0$ are dense in the circle.
+  title: Dense multiples
+- id: s2
+  output: If $|A|>0$, then $|A|=1$.
+  title: Cover the circle
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+- hypothesis: $A$ is invariant.
+  used_in:
+  - s2

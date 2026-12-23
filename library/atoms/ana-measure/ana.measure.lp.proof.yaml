@@ -1,0 +1,54 @@
+id: ana.measure.lp.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Add up the jumps of a fast subsequence
+gist: If the steps of a sequence are small enough, the sum of their absolute values is finite almost everywhere.
+body: |-
+  *The idea*
+
+  Convergence in the mean does not give convergence at points. But if the steps are as small as $2^{-n}$, they can be added at almost every point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $\|f\|_p=0$, then $f=0$ almost everywhere. For the triangle inequality let $\|f\|_p=a>0$ and $\|g\|_p=b>0$. As $t\mapsto t^p$ is convex on $[0,\infty)$ by [[ana.ineq.power-convex]],
+  $$\Big(\frac{|f+g|}{a+b}\Big)^p\le\Big(\frac a{a+b}\cdot\frac{|f|}a+\frac b{a+b}\cdot\frac{|g|}b\Big)^p\le\frac a{a+b}\Big(\frac{|f|}a\Big)^p+\frac b{a+b}\Big(\frac{|g|}b\Big)^p.$$
+  The integral of the right side is $1$. So $\|f+g\|_p\le a+b$.
+
+  *Step 2.* If $\|f_{n+1}-f_n\|_p\le2^{-n}$ for all $n$, then $f_n$ converges almost everywhere and in the norm. Let $G=|f_1|+\sum_n|f_{n+1}-f_n|$. The partial sums have norms of at most $\|f_1\|_p+1$. By [[ana.measure.monotone]] $\|G\|_p\le\|f_1\|_p+1$. So $G<\infty$ almost everywhere. At these points the series $f_1+\sum(f_{n+1}-f_n)$ converges absolutely. Let $f$ be its sum. We have $|f_n-f|^p\le(2G)^p$, which is integrable. By [[ana.measure.dominated]] $\|f_n-f\|_p\to0$.
+
+  *Step 3.* Part (b) holds. A Cauchy sequence has a subsequence as in the second step. Its limit in the norm is also the limit of the whole sequence. If $\|f_n-f\|_p\to0$, choose a subsequence with steps of at most $2^{-n}$. It converges almost everywhere to a function that is equal to $f$ almost everywhere, since both are limits in the norm. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.lp
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Integrate an infinite sum of steps.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit in the norm.
+- atom: ana.ineq.power-convex
+  capability: apply
+  reason: Prove the triangle inequality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The norm
+- id: s2
+  output: If $\|f_{n+1}-f_n\|_p\le2^{-n}$ for all $n$, then $f_n$ converges almost everywhere and in the norm.
+  title: A fast sequence converges
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Every Cauchy sequence
+  after:
+  - s2

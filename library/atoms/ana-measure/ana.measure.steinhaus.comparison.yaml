@@ -1,0 +1,21 @@
+id: ana.measure.steinhaus.comparison
+kind: comparison
+cluster: ana-measure
+status: draft
+title: One interval or an average over all
+gist: The first proof looks at one place where the set is dense, and the second one measures the overlap everywhere.
+body: |-
+  The proof with a crowded interval [[ana.measure.steinhaus.proof-by-a-crowded-interval]] gives an explicit $\delta$, half the length of an interval that is three quarters full.
+
+  The proof by convolution [[ana.measure.steinhaus.proof-by-convolution]] needs no special interval. It uses only that translations act continuously on sets, measured by $d$. So it works on every group with a measure that is invariant under translations and has this continuity, where there may be no intervals.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- ana.measure.steinhaus.proof-by-a-crowded-interval
+- ana.measure.steinhaus.proof-by-convolution
+requires:
+- atom: ana.measure.steinhaus
+  capability: read
+  reason: Know Steinhaus's theorem.

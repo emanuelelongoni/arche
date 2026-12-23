@@ -1,0 +1,46 @@
+id: ana.measure.steinhaus.proof-by-convolution
+kind: proof
+cluster: ana-measure
+status: draft
+title: The size of the overlap is a continuous function
+gist: The measure of the part common to the set and its translate depends continuously on the translation and is
+  positive at zero.
+body: |-
+  *The idea*
+
+  Measure the overlap: $h(t)=|A\cap(A+t)|$. If $h(t)>0$, then $t$ is a difference.
+
+  *The argument*
+
+  We may replace $A$ by $A\cap[-n,n]$ for a large $n$, so that $0<|A|<\infty$.
+
+  *Step 1.* If $h$ is continuous at $0$, the claim follows. We have $h(0)=|A|>0$. So $h(t)>0$ for all $t$ in an interval around $0$. For these $t$ there is a point $x\in A\cap(A+t)$, so $x=y+t$ with $y\in A$.
+
+  *Step 2.* The function $h$ is continuous at $0$. Let $d(B,C)$ be the measure of the set of points that belong to exactly one of $B$ and $C$. Then $|h(t)-h(0)|\le d(A,A+t)$. Let $\varepsilon>0$. By [[ana.measure.regular]] there is a finite union $J$ of $m$ intervals with $d(A,J)<\varepsilon$. Then $d(A,A+t)\le d(A,J)+d(J,J+t)+d(J+t,A+t)<2\varepsilon+2m|t|$. For small $t$ this is smaller than $3\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.steinhaus
+requires:
+- atom: ana.measure.regular
+  capability: apply
+  reason: Approximate the set by finitely many intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $h$ is continuous at $0$, the claim follows.
+  title: The function
+- id: s2
+  output: The function $h$ is continuous at $0$.
+  title: Continuity
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|A|>0$.
+  used_in:
+  - s1

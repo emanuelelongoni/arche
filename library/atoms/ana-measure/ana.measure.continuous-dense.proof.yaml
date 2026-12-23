@@ -1,0 +1,59 @@
+id: ana.measure.continuous-dense.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Round off the edge of a set
+gist: Between a closed set and a surrounding open set there is a continuous function that goes down from one to
+  zero.
+body: |-
+  *The idea*
+
+  Simple functions are dense. So it is enough to approximate the function that is $1$ on a set and $0$ outside.
+
+  *The argument*
+
+  *Step 1.* It is enough to treat $f=1_A$ with a Borel set $A$. By splitting into parts we may assume $f\ge0$. There are simple functions $s_n$ that increase to $f$. By [[ana.measure.dominated]] $\int|f-s_n|^p\,d\mu\to0$, because $|f-s_n|^p\le f^p$. A simple function is a finite combination of functions $1_A$. Use the triangle inequality.
+
+  *Step 2.* For a Borel set $A$ there is a continuous $g$ with values in $[0,1]$ and $\|1_A-g\|_p<\varepsilon$. By [[ana.measure.regular]] there are a closed $F$ and an open $U$ with $F\subseteq A\subseteq U$ and $\mu(U\setminus F)<\varepsilon^p$. If $F$ is empty, take $g=0$, and if $U=X$, take $g=1$. Otherwise let $d(x,B)$ be the distance from $x$ to $B$ and
+  $$g(x)=\frac{d(x,X\setminus U)}{d(x,X\setminus U)+d(x,F)}.$$
+  The denominator is not $0$, because $F$ and $X\setminus U$ are closed and disjoint. We have $g=1$ on $F$ and $g=0$ outside $U$. So $|1_A-g|\le1_{U\setminus F}$.
+
+  *Step 3.* On the circle finite sums of waves are dense. A continuous function on the circle is a uniform limit of such sums by [[ana.fourier.fejer]], and on a space of measure $1$ we have $\|h\|_p\le\sup|h|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.continuous-dense
+requires:
+- atom: ana.measure.regular
+  capability: apply
+  reason: Enclose a set between a closed and an open one.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Approximate by simple functions.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate continuous functions on the circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to treat $f=1_A$ with a Borel set $A$.
+  title: Reduce to sets
+- id: s2
+  output: For a Borel set $A$ there is a continuous $g$ with values in $[0,1]$ and $\|1_A-g\|_p<\varepsilon$.
+  title: One set
+  after:
+  - s1
+- id: s3
+  output: On the circle finite sums of waves are dense.
+  title: The circle
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu$ is finite.
+  used_in:
+  - s2

@@ -1,0 +1,37 @@
+id: ana.measure.small-sets.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Cut off the large values
+gist: The part of the function above a high level has a small integral, and below the level only the size of the
+  set matters.
+body: |-
+  *The idea*
+
+  For a bounded function the claim is clear.
+
+  *The argument*
+
+  *Step 1.* The number $\delta$ exists. The functions $\min(g,m)$ increase to $g$. By [[ana.measure.monotone]] there is $m\ge1$ with $\int(g-\min(g,m))\,d\mu<\frac\varepsilon2$. Let $\delta=\frac\varepsilon{2m}$. If $\mu(B)<\delta$, then $\int_Bg\,d\mu\le\frac\varepsilon2+m\,\mu(B)<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.small-sets
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Compute the integral of the function cut off at a level.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\delta$ exists.
+  title: Cut at a level
+hypotheses:
+- hypothesis: $g$ is integrable.
+  used_in:
+  - s1

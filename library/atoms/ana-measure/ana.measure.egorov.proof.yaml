@@ -1,0 +1,49 @@
+id: ana.measure.egorov.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Remove the slow points for each accuracy
+gist: For each accuracy the points that are slow after a long time form a small set, and these small sets can be
+  added up.
+body: |-
+  *The idea*
+
+  For an accuracy $\frac1k$ let $S_{k,N}$ be the set of points at which some error after the time $N$ is larger than $\frac1k$. These sets decrease with $N$ to a set of measure $0$.
+
+  *The argument*
+
+  Let $S_{k,N}=\{x:|f_n(x)-f(x)|>\frac1k\text{ for some }n\ge N\}$.
+
+  *Step 1.* For each $k$ there is $N_k$ with $\mu(S_{k,N_k})<2^{-k}\varepsilon$. The sets $S_{k,1}\supseteq S_{k,2}\supseteq\cdots$ have an intersection in which $f_n(x)$ does not tend to $f(x)$. So it has measure $0$. As $\mu(X)<\infty$, the measures tend to $0$ by [[ana.measure.continuity]].
+
+  *Step 2.* The set $B=\bigcup_kS_{k,N_k}$ has the desired property. Its measure is smaller than $\varepsilon$. For $x\notin B$ and every $k$ we have $|f_n(x)-f(x)|\le\frac1k$ for all $n\ge N_k$, and $N_k$ does not depend on $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.egorov
+requires:
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Find a slow set with small measure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $k$ there is $N_k$ with $\mu(S_{k,N_k})<2^{-k}\varepsilon$.
+  title: One accuracy
+- id: s2
+  output: The set $B=\bigcup_kS_{k,N_k}$ has the desired property.
+  title: All accuracies
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mu(X)<\infty$.
+  used_in:
+  - s1
+- hypothesis: $f_n\to f$ almost everywhere.
+  used_in:
+  - s1

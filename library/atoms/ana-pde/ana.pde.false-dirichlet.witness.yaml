@@ -1,0 +1,29 @@
+id: ana.pde.false-dirichlet.witness
+kind: witness
+cluster: ana-pde
+status: draft
+title: One point is too small
+gist: A single point in the middle of a disc cannot influence the temperature around it.
+body: |-
+  Let $U=\{x\in\mathbb R^2:0<|x|<1\}$. Its border consists of $0$ and the unit circle. Let $g(0)=1$ and $g=0$ on the circle. Suppose that $u$ is a solution, and let $m$ be the largest value of $u$.
+
+  Let $\varepsilon>0$ and $h_\varepsilon(x)=\varepsilon\ln\frac1{|x|}$. This function is harmonic in $U$, it is $0$ on the circle and tends to $\infty$ for $x\to0$. If $\delta$ is so small that $h_\varepsilon\ge m$ for $|x|=\delta$, then $u-h_\varepsilon\le0$ on the border of $\{\delta<|x|<1\}$. By [[ana.pde.maximum]] this holds inside too. As $\delta$ can be as small as one likes, $u(x)\le\varepsilon\ln\frac1{|x|}$ for all $x\in U$. Let $\varepsilon\to0$. So $u\le0$ in $U$. But $u(x)\to1$ for $x\to0$. This is a contradiction.
+
+  *What is true*
+
+  The theorem holds if there is a barrier at each point of the border, for example if each point can be touched by a ball from outside. At the centre of the disc there is no barrier.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.pde.false-dirichlet
+requires:
+- atom: ana.pde.false-dirichlet
+  capability: read
+  reason: Test the claim on a disc without its centre.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Compare two harmonic functions.
+parts:
+- id: what-is-true
+  title: What is true

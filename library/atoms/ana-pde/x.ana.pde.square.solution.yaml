@@ -1,0 +1,38 @@
+id: x.ana.pde.square.solution
+kind: solution
+cluster: ana-pde
+status: draft
+title: Add the four rotated plates
+gist: The sum of the four rotated temperatures is constant on the border, so it is constant inside.
+body: |-
+  *The answer*
+
+  At the centre $u=25$.
+
+  *The argument*
+
+  *Step 1.* The sum $v$ of $u$ and its three rotated copies is constantly $100$. Rotations do not change $\Delta$, so $v$ is harmonic inside. On the border it is $100$. The constant $100$ is harmonic too, so by [[ana.pde.maximum]] $v=100$ everywhere. At the centre the four copies have the same value. So $4u=100$. $\blacksquare$
+
+  *Remarks*
+
+  For one side at $100$ and three sides at $0$ degrees the values jump at two corners. If one replaces the jumps by short continuous transitions that keep the sum of the four values equal to $100$, the centre has exactly $25$ degrees, no matter how short the transitions are.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.pde.square
+requires:
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Determine a sum from its values on the border.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sum $v$ of $u$ and its three rotated copies is constantly $100$.
+  title: The sum

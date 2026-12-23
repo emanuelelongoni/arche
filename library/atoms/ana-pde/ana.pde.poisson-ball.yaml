@@ -1,0 +1,23 @@
+id: ana.pde.poisson-ball
+kind: statement
+cluster: ana-pde
+status: draft
+title: Poisson's formula for the ball
+gist: The temperature inside a ball is a weighted average of the temperatures on its surface.
+body: |-
+  Let $n\ge2$, let $B$ be the open unit ball in $\mathbb R^n$ and $S$ the unit sphere. For $|x|<1$ and $\theta\in S$ let
+  $$P(x,\theta)=\frac1{nv_n}\cdot\frac{1-|x|^2}{|x-\theta|^n}.$$
+  Let $g:S\to\mathbb R$ be continuous. There is exactly one continuous function $u$ on $\overline B$ that is harmonic in $B$ and equal to $g$ on $S$. For $|x|<1$ it is
+  $$u(x)=\int_SP(x,\theta)\,g(\theta)\,d\sigma(\theta).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.maximum
+  capability: read
+  reason: Know that the values on the border determine a harmonic function.
+relations:
+- relation: generalises
+  target: ana.fourier.disc
+  reason: That is the case of the disc, solved by Fourier series.

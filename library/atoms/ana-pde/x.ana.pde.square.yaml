@@ -1,0 +1,24 @@
+id: x.ana.pde.square
+kind: problem
+cluster: ana-pde
+status: draft
+title: The middle of a plate
+gist: Find the temperature in the centre of a square plate if one side is hot and the others are cold.
+body: Let $Q$ be a square plate, and let $u$ be continuous on the closed square and harmonic inside. On the border
+  let $u=g$, where $g$ is continuous and for each border point $x$ the four values of $g$ at $x$ and at its images
+  under rotation by $90^\circ$, $180^\circ$, $270^\circ$ around the centre have the sum $100$. Find $u$ at the centre.
+  What does this say about a plate with one side at $100$ degrees and three sides at $0$ degrees?
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.maximum
+  capability: read
+  reason: Know that the border determines the temperature inside.
+exercises:
+- atom: ana.pde.maximum
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,45 @@
+id: ana.pde.burgers.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Follow the points
+gist: Each value travels along a straight line with a speed equal to the value, and the solution breaks where such
+  lines meet.
+body: |-
+  *The idea*
+
+  Along a path with $x'(t)=u(x(t),t)$ the value of $u$ does not change. So the path is a straight line.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Fix $y$ and let $w(t)=u(y+tf(y),t)-f(y)$. Then $w'=u_t+f(y)u_x=u_t+(u-w)u_x=-u_x\cdot w$, where $u$ and its derivatives are taken at the point $(y+tf(y),t)$. So $w(t)=w(0)e^{-\int_0^tu_x}$, and $w(0)=0$.
+
+  *Step 2.* A solution exists for $0\le t<T^*$, with $T^*=\infty$ if $m\ge0$. Let $\varphi_t(y)=y+tf(y)$. Then $\varphi_t'(y)=1+tf'(y)\ge1+t\min(m,0)>0$. So $\varphi_t$ is a bijection $\mathbb R\to\mathbb R$, and one can define $u$ by $u(\varphi_t(y),t)=f(y)$. The map $(y,t)\mapsto(\varphi_t(y),t)$ has a derivative with the determinant $1+tf'(y)\ne0$. By [[ana.contract.inverse-function]] its inverse is continuously differentiable, and so is $u$. Differentiate $u(\varphi_t(y),t)=f(y)$ in $y$ and in $t$: $u_x\cdot(1+tf'(y))=f'(y)$ and $u_xf(y)+u_t=0$. The second equation is the claim, as $f(y)=u$. The solution is unique by (a), because $\varphi_t$ is surjective.
+
+  *Step 3.* For $m<0$ and $T>T^*$ there is no solution for $0\le t<T$. There is $y$ with $f'(y)<-\frac1T$. Let $t=-\frac1{f'(y)}<T$. If there were a solution, differentiation of (a) in $y$ would give $u_x\cdot(1+tf'(y))=f'(y)$, that is $0=f'(y)$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.burgers
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Show that the solution is differentiable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Values travel along lines
+- id: s2
+  output: A solution exists for $0\le t<T^*$, with $T^*=\infty$ if $m\ge0$.
+  title: Existence
+- id: s3
+  output: For $m<0$ and $T>T^*$ there is no solution for $0\le t<T$.
+  title: Breakdown
+  after:
+  - s1

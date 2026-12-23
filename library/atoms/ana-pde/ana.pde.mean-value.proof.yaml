@@ -1,0 +1,60 @@
+id: ana.pde.mean-value.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Let the ball grow
+gist: The average over a ball of radius r has a derivative in r that is an average of the Laplace operator.
+body: |-
+  *The idea*
+
+  Write $M_u(x,r)$ as an integral over the fixed unit ball $B$, and use that $y_i$ is the derivative of $-\frac{1-|y|^2}2$, a function that is $0$ on the border.
+
+  *The argument*
+
+  *Step 1.* If $u$ has continuous partial derivatives up to the second order, then
+  $$\frac\partial{\partial r}M_u(x,r)=\frac r{v_n}\int_B\frac{1-|y|^2}2\,\Delta u(x+ry)\,dy.$$
+  We have $M_u(x,r)=\frac1{v_n}\int_Bu(x+ry)\,dy$, and the derivative is $\frac1{v_n}\int_B\sum_i\partial_iu(x+ry)\,y_i\,dy$. For fixed values of the other coordinates integrate by parts in $y_i$. The function $\frac{1-|y|^2}2$ is $0$ at both ends of the interval, and its derivative is $-y_i$. So the integral with the index $i$ is $\int_B\frac{1-|y|^2}2\,r\,\partial_i^2u(x+ry)\,dy$.
+
+  *Step 2.* Part (a) holds. By the first step $M_u(x,r)$ does not depend on $r$. For $r\to0$ it tends to $u(x)$. By [[ana.lebesgue.polar]] $v_nr^nM_u(x,r)=\int_0^rs^{n-1}nv_nm_u(x,s)\,ds$. The left side is $v_nr^nu(x)$. Differentiate in $r$ to get $u(x)=m_u(x,r)$.
+
+  *Step 3.* A function $u$ as in (b) has continuous partial derivatives of all orders. As in the second step $u(x)=m_u(x,r)$. Let $\rho(y)=c\,e^{-1/(1-|y|^2)}$ for $|y|<1$ and $\rho(y)=0$ otherwise, where $c$ is chosen such that $\int\rho=1$. This function has continuous partial derivatives of all orders. It depends only on $|y|$, so for $\overline{B(x,\varepsilon)}\subseteq U$ integration over spheres gives
+  $$u(x)=\int_Bu(x+\varepsilon y)\rho(y)\,dy=\varepsilon^{-n}\int_Uu(z)\,\rho\Bigl(\frac{z-x}\varepsilon\Bigr)dz.$$
+  The right side can be differentiated under the integral as often as one likes.
+
+  *Step 4.* Part (b) holds. By the third and the first step $\int_B\frac{1-|y|^2}2\Delta u(x+ry)\,dy=0$ for all small $r>0$. For $r\to0$ this tends to a positive number times $\Delta u(x)$. So $\Delta u(x)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.mean-value
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Pass between balls and spheres.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $u$ has continuous partial derivatives up to the second order, then $\frac\partial{\partial r}M_u(x,r)=\frac
+    r{v_n}\int_B\frac{1-|y|^2}2\,\Delta u(x+ry)\,dy$.
+  title: The derivative of the average
+- id: s2
+  output: Part (a) holds.
+  title: Harmonic functions
+  after:
+  - s1
+- id: s3
+  output: A function $u$ as in (b) has continuous partial derivatives of all orders.
+  title: Smoothness
+- id: s4
+  output: Part (b) holds.
+  title: The converse
+  after:
+  - s1
+  - s3

@@ -1,0 +1,26 @@
+id: ana.pde.burgers
+kind: statement
+cluster: ana-pde
+status: draft
+title: Waves that break
+gist: If faster parts follow slower ones, a smooth solution of a simple nonlinear equation breaks down after a time
+  that can be computed.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ have a continuous derivative that is bounded from below, and let $m=\inf f'$. Consider
+  $$u_t+u\,u_x=0,\qquad u(x,0)=f(x).$$
+
+  (a) If $u$ has continuous first partial derivatives for $x\in\mathbb R$, $0\le t<T$ and is a solution, then $u(y+tf(y),t)=f(y)$ for all $y$ and $0\le t<T$.
+
+  (b) If $m\ge0$, there is exactly one such solution for all $t\ge0$. If $m<0$, there is exactly one for $0\le t<T^*=-\frac1m$, and there is none for $0\le t<T$ if $T>T^*$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.inverse-function
+  capability: read
+  reason: Know the inverse function theorem.
+relations:
+- relation: contrasts-with
+  target: ana.pde.wave
+  reason: Solutions of this linear equation stay smooth forever.

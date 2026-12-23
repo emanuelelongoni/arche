@@ -1,0 +1,19 @@
+id: ana.pde.liouville
+kind: statement
+cluster: ana-pde
+status: draft
+title: Liouville's theorem for harmonic functions
+gist: A harmonic function on the whole space that stays on one side of a number is constant.
+body: Let $n\ge2$, and let $u:\mathbb R^n\to\mathbb R$ be harmonic and bounded from below. Then $u$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know mean values of harmonic functions.
+relations:
+- relation: generalises
+  target: ana.complex.liouville
+  reason: The real and the imaginary part of an entire function are harmonic.

@@ -1,0 +1,54 @@
+id: ana.pde.poisson-ball.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: The weights have the sum one
+gist: The weight function is harmonic and symmetric, so its integral is constant, and near a border point almost
+  all weight lies near this point.
+body: |-
+  *The idea*
+
+  One shows that $P\ge0$, that $\int_SP(x,\theta)\,d\sigma(\theta)=1$, and that $P(x,\theta)$ is small if $x$ is near the sphere but far from $\theta$.
+
+  *The argument*
+
+  *Step 1.* For fixed $\theta$ the function $P(x,\theta)$ is harmonic in $x$. Let $w=x-\theta$. As $|\theta|=1$, we have $1-|x|^2=-|w|^2-2\langle w,\theta\rangle$. So
+  $$nv_nP(x,\theta)=-|w|^{2-n}-2\,\frac{\langle w,\theta\rangle}{|w|^n}.$$
+  The function $|w|^{2-n}$ is harmonic for $w\ne0$. The function $\frac{w_i}{|w|^n}$ is a constant multiple of the derivative of $|w|^{2-n}$ in the direction $i$, or for $n=2$ the derivative of $\ln|w|$, which is harmonic. Derivatives of harmonic functions are harmonic.
+
+  *Step 2.* We have $I(x)=\int_SP(x,\theta)\,d\sigma(\theta)=1$ for $|x|<1$. By the first step, with differentiation under the integral, $I$ is harmonic. The measure $\sigma$ does not change under rotations, so $I(x)$ depends only on $|x|$. So the average of $I$ over the sphere with the radius $|x|$ is $I(x)$, and by [[ana.pde.mean-value]] it is $I(0)$. And $I(0)=\frac{\sigma(S)}{nv_n}=1$.
+
+  *Step 3.* The theorem holds. Define $u$ by the formula in $B$ and $u=g$ on $S$. As in the second step $u$ is harmonic in $B$. Let $\theta_0\in S$ and $\varepsilon>0$. Choose $\delta>0$ with $|g(\theta)-g(\theta_0)|\le\varepsilon$ for $|\theta-\theta_0|\le\delta$, and let $K=\max|g|$. For $|x-\theta_0|<\frac\delta2$ we have $|x-\theta|\ge\frac\delta2$ whenever $|\theta-\theta_0|>\delta$. So
+  $$|u(x)-g(\theta_0)|\le\int_SP(x,\theta)|g(\theta)-g(\theta_0)|\,d\sigma(\theta)\le\varepsilon+2K\,\frac{1-|x|^2}{(\delta/2)^n}.$$
+  For $x\to\theta_0$ the last member tends to $0$. So $u$ is continuous on $\overline B$. It is the only solution by [[ana.pde.maximum]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.poisson-ball
+requires:
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Show that a symmetric harmonic function is constant.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Show that the solution is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For fixed $\theta$ the function $P(x,\theta)$ is harmonic in $x$.
+  title: The weights are harmonic
+- id: s2
+  output: We have $I(x)=\int_SP(x,\theta)\,d\sigma(\theta)=1$ for $|x|<1$.
+  title: Their sum
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The values on the border
+  after:
+  - s2

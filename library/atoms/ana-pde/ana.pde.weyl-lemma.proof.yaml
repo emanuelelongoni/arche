@@ -1,0 +1,53 @@
+id: ana.pde.weyl-lemma.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Smooth it twice
+gist: Smooth averages of u are harmonic, and harmonic functions do not change if they are averaged again.
+body: |-
+  *The idea*
+
+  Let $\rho\ge0$ be a function of $|y|$ with continuous partial derivatives of all orders, $\rho(y)=0$ for $|y|\ge1$ and $\int\rho=1$, and let $\rho_\varepsilon(y)=\varepsilon^{-n}\rho\bigl(\frac y\varepsilon\bigr)$. Consider $u_\varepsilon(x)=\int u(z)\rho_\varepsilon(z-x)\,dz$.
+
+  *The argument*
+
+  Let $U_\varepsilon$ be the open set of all $x\in U$ for which the closed ball around $x$ with the radius $\varepsilon$ is contained in $U$.
+
+  *Step 1.* The function $u_\varepsilon$ is harmonic in $U_\varepsilon$. We may differentiate under the integral. As $\Delta$ does not change under $y\to-y$ and under shifts, $\Delta u_\varepsilon(x)=\int u(z)\,\Delta_z\rho_\varepsilon(z-x)\,dz$. This is $0$ by the assumption.
+
+  *Step 2.* We have $u_\varepsilon=u_\delta$ in $U_{\varepsilon+\delta}$. By [[ana.pde.mean-value]], integrated over spheres, a harmonic function does not change if it is averaged with $\rho_\delta$. So $u_\varepsilon=(u_\varepsilon)_\delta$ in $U_{\varepsilon+\delta}$. By Fubini's theorem $(u_\varepsilon)_\delta=(u_\delta)_\varepsilon$, and this is $u_\delta$ for the same reason.
+
+  *Step 3.* The theorem holds. By the second step the functions $u_\varepsilon$ fit together to one harmonic function $h$ in $U$. By [[ana.lebesgue.differentiation]] for almost every $x$
+  $$|u_\varepsilon(x)-u(x)|\le\frac{\max\rho}{\varepsilon^n}\int_{B(x,\varepsilon)}|u(z)-u(x)|\,dz\to0.$$
+  So $u(x)=h(x)$ for these $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.weyl-lemma
+requires:
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Show that averaging does not change a harmonic function.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Show that the averages tend to the function almost everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $u_\varepsilon$ is harmonic in $U_\varepsilon$.
+  title: The averages are harmonic
+- id: s2
+  output: We have $u_\varepsilon=u_\delta$ in $U_{\varepsilon+\delta}$.
+  title: They do not depend on the radius
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s2

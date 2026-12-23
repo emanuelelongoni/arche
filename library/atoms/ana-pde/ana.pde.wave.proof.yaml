@@ -1,0 +1,49 @@
+id: ana.pde.wave.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Two quantities that travel
+gist: Two combinations of the derivatives are constant along lines, and the solution and its energy can be read
+  off from them.
+body: |-
+  *The idea*
+
+  The equation says $(\partial_t-c\partial_x)(\partial_t+c\partial_x)u=0$.
+
+  *The argument*
+
+  *Step 1.* Let $u$ be a solution, $p=u_t+cu_x$ and $q=u_t-cu_x$. Then $p(x,t)=g(x+ct)+cf'(x+ct)$ and $q(x,t)=g(x-ct)-cf'(x-ct)$. By the equation $p_t-cp_x=u_{tt}-c^2u_{xx}=0$. So the derivative of $s\mapsto p(x+c(t-s),s)$ is $0$. Compare $s=t$ and $s=0$. For $q$ exchange $c$ and $-c$.
+
+  *Step 2.* Part (a) holds. From the first step $u_t(x,t)=\frac{p+q}2$, so
+  $$u(x,t)=f(x)+\frac12\int_0^t\bigl(g(x+cs)+cf'(x+cs)+g(x-cs)-cf'(x-cs)\bigr)ds.$$
+  The members with $f'$ give $\frac{f(x+ct)-f(x)}2+\frac{f(x-ct)-f(x)}2$, and those with $g$ give the integral in the formula. So there is at most one solution. Conversely, the function in the formula has the form $F(x+ct)+G(x-ct)$, where $F$ and $G$ have continuous second derivatives. So it satisfies the equation, and one checks the values for $t=0$.
+
+  *Step 3.* Part (b) holds. We have $u_t^2+c^2u_x^2=\frac{p^2+q^2}2$. By the first step $\int p(x,t)^2dx=\int(g+cf')^2dx$ and $\int q(x,t)^2dx=\int(g-cf')^2dx$. These numbers are finite and do not depend on $t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.wave
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Recover the solution from its derivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u$ be a solution, $p=u_t+cu_x$ and $q=u_t-cu_x$.
+  title: Travelling quantities
+- id: s2
+  output: Part (a) holds.
+  title: The formula
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The energy
+  after:
+  - s1

@@ -1,0 +1,21 @@
+id: ana.pde.harnack
+kind: statement
+cluster: ana-pde
+status: draft
+title: Harnack's inequality
+gist: A positive harmonic function cannot be much larger at one point than at another point nearby.
+body: |-
+  Let $n\ge2$.
+
+  (a) Let $u\ge0$ be harmonic in the ball $B(a,R)$ in $\mathbb R^n$, and let $r=|x-a|<R$. Then
+  $$\frac{R^{n-2}(R-r)}{(R+r)^{n-1}}\,u(a)\le u(x)\le\frac{R^{n-2}(R+r)}{(R-r)^{n-1}}\,u(a).$$
+
+  (b) Let $U\subseteq\mathbb R^n$ be open and connected and $K\subseteq U$ compact. There is a constant $C$ such that $u(x)\le C\,u(y)$ for all $x,y\in K$ and all harmonic functions $u\ge0$ in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.poisson-ball
+  capability: read
+  reason: Know Poisson's formula.

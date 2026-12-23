@@ -1,0 +1,40 @@
+id: ana.pde.maximum.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Averages and second derivatives
+gist: An average is smaller than the maximum unless all values are equal, and at a maximum the second derivatives
+  are not positive.
+body: |-
+  *The idea*
+
+  At a largest value inside, the heat equation would almost be violated. A small change of $u$ makes the violation strict.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $m$ be the largest value on the compact set $\overline U$, and let $A=\{x\in U:u(x)=m\}$. This set is closed in $U$. If $x\in A$, then $m$ is the average of $u\le m$ over a ball around $x$. As $u$ is continuous, $u=m$ on this ball. So $A$ is open. If $U$ is connected and $A\ne\varnothing$, then $A=U$. In general let $x\in A$, and let $V$ be the component of $U$ with $x\in V$. Then $u=m$ on $V$ and on $\overline V$. As $V$ is bounded, it has a border point, and this lies in $\partial U$.
+
+  *Step 2.* Part (b) holds. Let $\varepsilon>0$ and $v=u-\varepsilon t$. Suppose that $v$ takes its largest value at $(x,t)$ with $x\in U$ and $t>0$. Then $\partial_tv\ge0$ there, also if $t=T$, and $\partial_i^2v\le0$ for each $i$. So $\partial_tv-\Delta v\ge0$. But $\partial_tv-\Delta v=-\varepsilon$. So $v$ takes its largest value on the set $P$ of the $(x,t)$ with $t=0$ or $x\in\partial U$. So $u\le v+\varepsilon T\le\max_Pu+\varepsilon T$ everywhere. Let $\varepsilon\to0$.
+
+  For two solutions with the same values on the border apply this to the differences $u_1-u_2$ and $u_2-u_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.maximum
+requires:
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Compare the maximum with an average.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Harmonic functions
+- id: s2
+  output: Part (b) holds.
+  title: The heat equation

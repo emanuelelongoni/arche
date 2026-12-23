@@ -1,0 +1,19 @@
+id: ana.pde.weyl-lemma
+kind: statement
+cluster: ana-pde
+status: draft
+title: Weyl's lemma
+gist: A function that satisfies Laplace's equation only after multiplication with test functions and integration
+  is still smooth.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, and let $u:U\to\mathbb R$ be measurable and integrable over each compact subset of $U$. Suppose that
+  $$\int_Uu\,\Delta\varphi\,d\lambda=0$$
+  for all $\varphi:U\to\mathbb R$ with continuous partial derivatives of all orders that are $0$ outside a compact subset of $U$. Then there is a harmonic function $h$ in $U$ with $u=h$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know mean values of harmonic functions.

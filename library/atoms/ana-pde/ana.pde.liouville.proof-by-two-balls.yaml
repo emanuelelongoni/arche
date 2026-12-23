@@ -1,0 +1,36 @@
+id: ana.pde.liouville.proof-by-two-balls
+kind: proof
+cluster: ana-pde
+status: draft
+title: Two large balls
+gist: Two large balls around different points are almost the same set, so the averages over them are almost equal.
+body: |-
+  *The idea*
+
+  A large ball around $x$ is contained in a slightly larger ball around $y$.
+
+  *The argument*
+
+  Add a constant, so that $u\ge0$.
+
+  *Step 1.* We have $u(x)\le u(y)$ for all $x,y$. Let $d=|x-y|$ and $R>0$. As $B(x,R)\subseteq B(y,R+d)$ and $u\ge0$, [[ana.pde.mean-value]] gives
+  $$u(x)=\frac1{v_nR^n}\int_{B(x,R)}u\,d\lambda\le\frac1{v_nR^n}\int_{B(y,R+d)}u\,d\lambda=\Bigl(\frac{R+d}R\Bigr)^nu(y).$$
+  Let $R\to\infty$. Exchange $x$ and $y$ to get equality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.liouville
+requires:
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Write both values as averages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $u(x)\le u(y)$ for all $x,y$.
+  title: Comparison

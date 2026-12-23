@@ -1,0 +1,25 @@
+id: ana.pde.liouville.comparison
+kind: comparison
+cluster: ana-pde
+status: draft
+title: Sets, derivatives or weights
+gist: The first proof needs only averages, the second one gives more information, and the third one follows from
+  a stronger theorem.
+body: |-
+  The proof [[ana.pde.liouville.proof-by-two-balls]] is the shortest. It uses only that $u$ is equal to its averages, and it needs no derivatives.
+
+  The proof [[ana.pde.liouville.proof-by-derivatives]] gives a bound for the derivatives in every ball. The same bound, used $k+1$ times, shows that a harmonic function that grows at most like $|x|^k$ is a polynomial of degree at most $k$.
+
+  The proof [[ana.pde.liouville.proof-by-harnack]] needs Poisson's formula. It shows Liouville's theorem as the limit case of a statement about balls of finite size, with explicit numbers.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+compares:
+- ana.pde.liouville.proof-by-two-balls
+- ana.pde.liouville.proof-by-derivatives
+- ana.pde.liouville.proof-by-harnack
+requires:
+- atom: ana.pde.liouville
+  capability: read
+  reason: Know the theorem on bounded harmonic functions.

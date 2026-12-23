@@ -1,0 +1,69 @@
+id: ana.pde.perron.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: The largest function from below
+gist: Take the least upper bound of all functions that lie below their averages and below the given values on the
+  border.
+body: |-
+  *The idea*
+
+  Call a continuous function $v$ on $\overline U$ *subharmonic* if for each $x\in U$ and all small $r$ we have $v(x)\le m_v(x,r)$. The solution must lie above all subharmonic functions that are at most $g$ on the border. So it is natural to try the smallest function above them.
+
+  *The argument*
+
+  Let $\mathcal S$ be the set of all subharmonic $v$ with $v\le g$ on $\partial U$, and let $u(x)=\sup_{v\in\mathcal S}v(x)$. The constant $\min g$ is in $\mathcal S$.
+
+  *Step 1.* Subharmonic functions take their largest value on $\partial U$. The maximum of two functions in $\mathcal S$ is in $\mathcal S$. If $v\in\mathcal S$ and $B$ is a ball with $\overline B\subseteq U$, let $v_B$ be equal to $v$ outside $B$ and in $B$ the harmonic function with the values $v$ on $\partial B$. Then $v\le v_B$ and $v_B\in\mathcal S$. The first claim follows as in [[ana.pde.maximum]], since the set of the maximum points in $U$ is open and closed in $U$. The second one is clear. In $B$ the function $v-v_B$ is subharmonic and $0$ on $\partial B$, so $v\le v_B$. For $x\in\partial B$ and small $r$ we have $v_B(x)=v(x)\le m_v(x,r)\le m_{v_B}(x,r)$. At other points of $U$ the condition is clear.
+
+  *Step 2.* Let $h_1\le h_2\le\cdots$ be harmonic in a ball $B$ and bounded by a number. Then the limit $h$ is harmonic in $B$. By [[ana.pde.harnack]] for $h_l-h_k\ge0$ with $l>k$ the convergence is uniform on compact subsets of $B$, because it holds at the centre. So $h$ is continuous and equal to its averages. Use [[ana.pde.mean-value]].
+
+  *Step 3.* The function $u$ is harmonic in $U$. By the first step all $v\in\mathcal S$ are at most $\max g$, so $u$ is finite. Let $B$ be a ball with $\overline B\subseteq U$ and $x_0\in B$. Choose $v_k\in\mathcal S$ with $v_k(x_0)\to u(x_0)$. Replace $v_k$ by the maximum of $v_1,\ldots,v_k$ and then by $(v_k)_B$. So we may assume that $v_1\le v_2\le\cdots$ and that all are harmonic in $B$. Let $h$ be the limit in $B$. It is harmonic, $h\le u$ and $h(x_0)=u(x_0)$. Suppose $h(x_1)<u(x_1)$ for some $x_1\in B$. Choose $v_k'\in\mathcal S$ with $v_k'(x_1)\to u(x_1)$, and do the same with the maxima of $v_1,v_1',\ldots,v_k,v_k'$. This gives a harmonic $h'$ in $B$ with $h\le h'\le u$ and $h'(x_1)=u(x_1)$. The harmonic function $h'-h\ge0$ is $0$ at $x_0$, so by [[ana.pde.harnack]] it is $0$ in $B$. This contradicts $h'(x_1)>h(x_1)$. So $u=h$ in $B$.
+
+  *Step 4.* Part (a) holds. Let $b\in\partial U$, let $w$ be a barrier at $b$ and $\varepsilon>0$. There is $K\ge0$ with $|g(x)-g(b)|\le\varepsilon+Kw(x)$ for all $x\in\partial U$: near $b$ this holds because $g$ is continuous, and elsewhere $w$ has a positive lower bound. The function $g(b)-\varepsilon-Kw$ is in $\mathcal S$, so it is at most $u$. For $v\in\mathcal S$ the function $v-Kw$ is subharmonic and at most $g(b)+\varepsilon$ on $\partial U$, so by the first step everywhere. So
+  $$|u(x)-g(b)|\le\varepsilon+Kw(x)\qquad(x\in U).$$
+  As $w(x)\to0$ for $x\to b$, $u$ with the values $g$ on $\partial U$ is continuous at $b$. The solution is unique by [[ana.pde.maximum]].
+
+  *Step 5.* Part (b) holds. Let $c$ be the centre and $\varrho$ the radius of the ball. For $n\ge3$ let $w(x)=\varrho^{2-n}-|x-c|^{2-n}$, and for $n=2$ let $w(x)=\ln\frac{|x-c|}\varrho$. This function is harmonic for $x\ne c$, it is $0$ at $b$, and it is positive at the other points of $\overline U$, whose distance from $c$ is larger than $\varrho$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.perron
+requires:
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Improve a function inside a ball.
+- atom: ana.pde.harnack
+  capability: apply
+  reason: Control limits of increasing harmonic functions.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Show that the solution is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Subharmonic functions take their largest value on $\partial U$.
+  title: Functions below their averages
+- id: s2
+  output: Let $h_1\le h_2\le\cdots$ be harmonic in a ball $B$ and bounded by a number.
+  title: Limits of increasing sequences
+- id: s3
+  output: The function $u$ is harmonic in $U$.
+  title: The least upper bound is harmonic
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The values on the border
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Balls outside

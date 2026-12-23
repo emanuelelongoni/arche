@@ -737,3 +737,16 @@ import Arche.Lessons.ContinuousFunctions.Chords
 import Arche.Lessons.ContinuousFunctions.Extreme
 import Arche.Lessons.ContinuousFunctions.Intermediate
 import Arche.Lessons.ContinuousFunctions.Uniform
+import Arche.Lessons.ArithmeticFunctions.IrreducibleBinary
+import Arche.Lessons.ArithmeticFunctions.IrreducibleCount
+import Arche.Lessons.ArithmeticFunctions.IrreducibleFactor
+import Arche.Lessons.ArithmeticFunctions.IrreducibleOrbits
+import Arche.Lessons.ContinuousFunctions.Additive
+import Arche.Lessons.ContinuousFunctions.Darboux
+import Arche.Lessons.ContinuousFunctions.Discontinuities
+import Arche.Lessons.ContinuousFunctions.Injective
+import Arche.Lessons.Series.Condensation
+import Arche.Lessons.Series.Dirichlet
+import Arche.Lessons.Series.Harmonic
+import Arche.Lessons.Series.MissingDigit
+import Arche.Lessons.Series.Tests

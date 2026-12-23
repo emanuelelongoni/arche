@@ -1,0 +1,22 @@
+id: nt.q-series.cube
+kind: statement
+cluster: nt-q-series
+status: draft
+title: Jacobi's formula for the cube
+gist: The third power of Euler's product has a series in which only triangular exponents occur, with the odd numbers
+  as coefficients.
+body: |-
+  As power series in $q$
+  $$\prod_{m\ge1}(1-q^m)^3=\sum_{n\ge0}(-1)^n(2n+1)q^{n(n+1)/2}=1-3q+5q^3-7q^6+9q^{10}-\cdots$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.triple-product
+  capability: read
+  reason: Know Jacobi's triple product.
+relations:
+- relation: contrasts-with
+  target: comb.partitions.pentagonal
+  reason: The first power has the pentagonal numbers as exponents.

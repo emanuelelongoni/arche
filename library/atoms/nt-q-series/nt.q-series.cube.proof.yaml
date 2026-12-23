@@ -1,0 +1,40 @@
+id: nt.q-series.cube.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Divide by a factor that vanishes
+gist: In the triple product one factor is zero at a special point, and both sides are divided by it before the point
+  is inserted.
+body: |-
+  *The idea*
+
+  A suitable substitution turns the three factors of the triple product into $1-q^m$ for $z=1$, except for one factor that becomes $0$.
+
+  *The argument*
+
+  *Step 1.* We have $\prod_{m\ge1}(1-q^m)(1-zq^m)(1-z^{-1}q^{m-1})=\sum_{n\in\mathbb Z}(-1)^nz^nq^{n(n+1)/2}$. In the triple product replace $q$ by $q^{1/2}$ and then $z$ by $-zq^{1/2}$. The left side becomes the product above, and the $n$-th term on the right $(-1)^nz^nq^{n/2+n^2/2}$.
+
+  *Step 2.* The formula holds. The terms for $n$ and for $-n-1$ have the same power of $q$ and opposite signs. So the right side is $\sum_{n\ge0}(-1)^nq^{n(n+1)/2}(z^n-z^{-n-1})$. The left side has the factor $1-z^{-1}$ for $m=1$, and $z^n-z^{-n-1}=(1-z^{-1})(z^n+z^{n-1}+\cdots+z^{-n})$. Divide by $1-z^{-1}$; this is allowed, since the coefficients are polynomials in $z$ and $z^{-1}$. Then let $z=1$. The left side becomes $\prod(1-q^m)^3$, and the sum of $2n+1$ powers becomes $2n+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.cube
+requires:
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Insert a special value of the variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\prod_{m\ge1}(1-q^m)(1-zq^m)(1-z^{-1}q^{m-1})=\sum_{n\in\mathbb Z}(-1)^nz^nq^{n(n+1)/2}$.
+  title: A special form
+- id: s2
+  output: The formula holds.
+  title: Pairs of terms
+  after:
+  - s1

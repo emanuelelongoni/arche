@@ -1,0 +1,23 @@
+id: x.nt.q-series.two-colours
+kind: problem
+cluster: nt-q-series
+status: draft
+title: Partitions in two colours
+gist: Find three classes modulo five in which all numbers of coloured partitions are divisible by five.
+body: Let $a(n)$ be the number of the partitions of $n$ in which each part is red or blue; the order of the parts
+  does not matter. For instance $a(2)=5$. Show that $a(5n+2)$, $a(5n+3)$ and $a(5n+4)$ are divisible by $5$ for
+  all $n\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.q-series.congruences
+  capability: read
+  reason: Know how to use powers of Euler's product modulo a prime.
+exercises:
+- atom: nt.q-series.cube
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

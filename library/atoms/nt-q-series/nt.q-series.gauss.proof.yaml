@@ -1,0 +1,41 @@
+id: nt.q-series.gauss.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Two special values
+gist: Both series are values of the triple product, and Euler's theorem on odd and different parts simplifies the
+  products.
+body: |-
+  *The idea*
+
+  Euler's theorem says $\prod(1+q^m)\cdot\prod(1-q^{2m-1})=1$.
+
+  *The argument*
+
+  *Step 1.* The first formula holds. The triple product for $z=-1$ is $\prod(1-q^{2m})(1-q^{2m-1})^2=\prod(1-q^m)\cdot\prod(1-q^{2m-1})$. Use Euler's theorem.
+
+  *Step 2.* The second formula holds. Replace $q$ by $q^{1/2}$ and then $z$ by $q^{1/2}$ in the triple product. This gives $\prod_{m\ge1}(1-q^m)(1+q^m)(1+q^{m-1})=\sum_{n\in\mathbb Z}q^{n(n+1)/2}$. The terms for $n$ and $-n-1$ are equal, so the right side is twice the sum over $n\ge0$. The factor $1+q^{m-1}$ for $m=1$ is $2$. So $\sum_{n\ge0}q^{n(n+1)/2}=\prod(1-q^m)(1+q^m)^2=\prod(1-q^{2m})(1+q^m)$. Use Euler's theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.gauss
+requires:
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Insert two values of the variable.
+- atom: comb.partitions.odd-distinct
+  capability: apply
+  reason: Exchange two infinite products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first formula holds.
+  title: Squares
+- id: s2
+  output: The second formula holds.
+  title: Triangular numbers

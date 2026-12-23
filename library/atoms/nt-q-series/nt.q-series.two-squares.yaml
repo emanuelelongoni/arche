@@ -1,0 +1,22 @@
+id: nt.q-series.two-squares
+kind: statement
+cluster: nt-q-series
+status: draft
+title: In how many ways is a number a sum of two squares
+gist: The number of representations is four times the excess of the divisors of one form over those of the other
+  form.
+body: |-
+  (Jacobi) For $n\ge1$ let $r(n)$ be the number of the pairs $(x,y)$ of integers with $x^2+y^2=n$. Let $d_1(n)$ and $d_3(n)$ be the numbers of the positive divisors of $n$ that leave the remainder $1$ and $3$ on division by $4$. Then
+  $$r(n)=4\bigl(d_1(n)-d_3(n)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.q-series.gauss
+  capability: read
+  reason: Know the series over the squares as a product.
+relations:
+- relation: illuminates
+  target: nt.squares.which
+  reason: A prime of the form 4k+1 gets eight representations.

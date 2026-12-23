@@ -1,0 +1,57 @@
+id: nt.q-series.congruences.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: A sum of two squares that is divisible
+gist: Powers of Euler's product have known series, and the exponents are divisible by the prime only if a coefficient
+  is too.
+body: |-
+  *The idea*
+
+  Let $E=\prod(1-q^m)$, so $\sum p(n)q^n=\frac1E$. Modulo $5$ we have $\frac1E=\frac{E^4}{E^5}$, and $E^5$ is almost a series in $q^5$. And $E^4=E\cdot E^3$ is a product of two known series.
+
+  *The argument*
+
+  Call two power series with integer coefficients congruent modulo $l$ if all their coefficients are.
+
+  *Step 1.* For a prime $l$ it is enough to show that in $q^{\delta}E^{l-1}$ all coefficients of $q^{lk}$ are divisible by $l$; then $p(lk-\delta)$ is divisible by $l$ for all $k$ with $lk\ge\delta$. We have $(1-q^m)^l\equiv1-q^{lm}$ modulo $l$. So $E^l\equiv F$ with $F=\prod(1-q^{lm})$, and $\sum p(n)q^{n+\delta}\equiv q^\delta E^{l-1}\cdot\frac1F$. As $\frac1F$ contains only powers of $q^l$, the coefficient of $q^{lk}$ in this product depends only on such coefficients of $q^\delta E^{l-1}$.
+
+  *Step 2.* The first congruence holds, with $l=5$ and $\delta=1$. By the two expansions
+  $$qE\cdot E^3=\sum_{r\in\mathbb Z}\sum_{s\ge0}(-1)^{r+s}(2s+1)q^e,\qquad e=1+\frac{r(3r+1)}2+\frac{s(s+1)}2.$$
+  We have $8e=2(r+1)^2+(2s+1)^2+10r^2+5$. If $5$ divides $e$, it divides $2(r+1)^2+(2s+1)^2$. Squares are $0$, $1$ or $4$ modulo $5$, and twice a square is $0$, $2$ or $3$. So both terms are divisible by $5$, and $5$ divides the coefficient $2s+1$. So $p(5k-1)\equiv0$.
+
+  *Step 3.* The second congruence holds, with $l=7$ and $\delta=2$. Here
+  $$q^2E^3\cdot E^3=\sum_{r,s\ge0}(-1)^{r+s}(2r+1)(2s+1)q^e,\qquad e=2+\frac{r(r+1)}2+\frac{s(s+1)}2,$$
+  and $8e=(2r+1)^2+(2s+1)^2+14$. The squares modulo $7$ are $0,1,2,4$, and a sum of two of them is $0$ only if both are $0$. So if $7$ divides $e$, it divides $2r+1$ and $2s+1$, and the coefficient. So $p(7k-2)\equiv0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.congruences
+requires:
+- atom: comb.partitions.pentagonal
+  capability: apply
+  reason: Expand the first power of the product.
+- atom: nt.q-series.cube
+  capability: apply
+  reason: Expand the third power of the product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a prime $l$ it is enough to show that in $q^{\delta}E^{l-1}$ all coefficients of $q^{lk}$ are divisible
+    by $l$; then $p(lk-\delta)$ is divisible by $l$ for all $k$ with $lk\ge\delta$.
+  title: Powers modulo a prime
+- id: s2
+  output: The first congruence holds, with $l=5$ and $\delta=1$.
+  title: Five
+  after:
+  - s1
+- id: s3
+  output: The second congruence holds, with $l=7$ and $\delta=2$.
+  title: Seven
+  after:
+  - s1

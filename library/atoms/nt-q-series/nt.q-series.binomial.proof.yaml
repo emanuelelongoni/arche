@@ -1,0 +1,42 @@
+id: nt.q-series.binomial.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Replace z by qz
+gist: The quotient satisfies a simple equation when its variable is multiplied by q, and this determines all coefficients.
+body: |-
+  *The idea*
+
+  Replacing $z$ by $qz$ removes the first factor of each infinite product.
+
+  *The argument*
+
+  *Step 1.* The function $f(z)=\frac{(az)_\infty}{(z)_\infty}$ is holomorphic for $|z|<1$, $f(0)=1$, and $(1-z)f(z)=(1-az)f(qz)$. The products converge uniformly for $|z|\le r<1$, and the denominator has no zero there. As $(z)_\infty=(1-z)(qz)_\infty$, the equation follows.
+
+  *Step 2.* The formula holds. Let $f(z)=\sum c_nz^n$. Comparing coefficients in the equation gives $c_n-c_{n-1}=q^nc_n-aq^{n-1}c_{n-1}$. So $c_n=\frac{1-aq^{n-1}}{1-q^n}c_{n-1}$, and $c_0=1$.
+
+  *Step 3.* Euler's formulas hold. The first one is the case $a=0$. The function $g(z)=(z)_\infty$ is holomorphic in the whole plane, and $g(z)=(1-z)g(qz)$. So its coefficients satisfy $d_n=q^nd_n-q^{n-1}d_{n-1}$, that is, $d_n=-\frac{q^{n-1}}{1-q^n}d_{n-1}$ with $d_0=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.binomial
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f(z)=\frac{(az)_\infty}{(z)_\infty}$ is holomorphic for $|z|<1$, $f(0)=1$, and $(1-z)f(z)=(1-az)f(qz)$.
+  title: An equation
+- id: s2
+  output: The formula holds.
+  title: The coefficients
+  after:
+  - s1
+- id: s3
+  output: Euler's formulas hold.
+  title: Euler's formulas
+  after:
+  - s2

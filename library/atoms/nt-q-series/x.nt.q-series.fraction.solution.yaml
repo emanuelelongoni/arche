@@ -1,0 +1,43 @@
+id: x.nt.q-series.fraction.solution
+kind: solution
+cluster: nt-q-series
+status: draft
+title: A recursion with three terms
+gist: The difference of two neighbouring values is a multiple of the next one, and dividing gives one step of the
+  fraction.
+body: |-
+  *The answer*
+
+  $G(z)=G(qz)+qz\,G(q^2z)$.
+
+  *The argument*
+
+  *Step 1.* The equation holds. The coefficient of $z^n$ in $G(z)-G(qz)$ is $\frac{q^{n^2}(1-q^n)}{(q)_n}=\frac{q^{n^2}}{(q)_{n-1}}$ for $n\ge1$. In $qz\,G(q^2z)$ it is $q\cdot\frac{q^{(n-1)^2}q^{2(n-1)}}{(q)_{n-1}}$, and $1+(n-1)^2+2(n-1)=n^2$.
+
+  *Step 2.* Let $c_k=\frac{G(q^k)}{G(q^{k+1})}$. Then $c_k=1+\frac{q^{k+1}}{c_{k+1}}$. Insert $z=q^k$ in the first step and divide by $G(q^{k+1})$, which is positive. So $c_0=1+\frac q{1+}\,\frac{q^2}{1+}\cdots\frac{q^n}{c_n}$ for each $n$.
+
+  *Step 3.* The finite fractions converge to $c_0=\frac{G(1)}{G(q)}$. The finite fraction $f_n$ arises if one replaces $c_n\ge1$ at the end by $1$. For $x,y\ge1$ we have $\bigl|(1+\frac{q^k}x)-(1+\frac{q^k}y)\bigr|=\frac{q^k|x-y|}{xy}\le q^k|x-y|$. So $|c_0-f_n|\le q\cdot q^2\cdots q^n\,|c_n-1|$, and $c_n\le2$. This tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.nt.q-series.fraction
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation holds.
+  title: The equation
+- id: s2
+  output: Let $c_k=\frac{G(q^k)}{G(q^{k+1})}$.
+  title: Finite fractions
+  after:
+  - s1
+- id: s3
+  output: The finite fractions converge to $c_0=\frac{G(1)}{G(q)}$.
+  title: The limit
+  after:
+  - s2

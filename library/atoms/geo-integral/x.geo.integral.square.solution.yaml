@@ -36,9 +36,17 @@ parts:
 steps:
 - id: s1
   output: Every line $\ell$ that meets $Q$ meets at least one diagonal.
-  title: One diagonal is always met ;
+  title: One diagonal is always met
 - id: s2
   output: The lines that meet both diagonals have the measure $4\sqrt2-4$.
   title: The measures
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Square.lean
+  declaration: Arche.Lessons.IntegralGeometry.Square.probability
+  scope: For every square, in any position and of any size, the conditional probability under μ that a line meeting
+    the square meets both closed diagonals is √2 - 1. The two steps are meets_diagonal (a line that meets the square
+    meets a diagonal) and μ_both (inclusion and exclusion). There is no reduction to side length 1. The perimeter
+    4 of the square is computed from the square as a sum of two segments and not from the sum of the sides of a
+    polygon. The decimal value is not formalised.

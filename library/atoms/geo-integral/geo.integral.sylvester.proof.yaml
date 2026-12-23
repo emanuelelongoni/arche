@@ -49,11 +49,11 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The mean number of sides ;
+  title: The mean number of sides
 - id: s2
   output: If $K$ is the triangle with the corners $(0,0)$, $(1,0)$ and $(0,1)$, then for every measurable $G:[0,1]\to[0,\infty)$
     $E\bigl(1_D\,G(st)\bigr)=\frac43\int_0^1\int_0^1st\,G(st)\,ds\,dt$.
-  title: Two points in a triangle ;
+  title: Two points in a triangle
 - id: s3
   output: Part (b) holds.
   title: The triangle
@@ -64,7 +64,7 @@ steps:
   output: If $K$ is the unit disc and the line through two random points has the coordinates $\theta$ and $p=\sin\psi$
     with $|\psi|\le\frac\pi2$, then $\psi$ has the density $\frac8{3\pi}\cos^4\psi$, and $F=\frac12+\frac1\pi(\psi+\sin\psi\cos\psi)$
     is the share of the area on one side.
-  title: The line through two points of a disc ;
+  title: The line through two points of a disc
 - id: s5
   output: Part (c) holds.
   title: The disc
@@ -77,3 +77,13 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Sylvester.lean
+  declaration: Arche.Lessons.IntegralGeometry.Sylvester.sylvester
+  scope: 'All three parts for four independent random points on any probability space, each uniform in K; the event
+    is that one of them lies in the convex hull of the other three, F is the share of the area on one side of the
+    line, and the mean in (a) is taken for the line through any two of the points. A triangle is the convex hull
+    of three affinely independent points, a disc has any centre and radius R > 0. The proof follows the text: the
+    number of sides (SylvesterSides.lean), the change of variables with the determinant st|alpha-beta| and affine
+    symmetry (SylvesterTriangle.lean), and the chords of the disc by geo.integral.santalo with the integral J. Affine
+    invariance is proved for the mean of F(1-F) instead of p(K).'

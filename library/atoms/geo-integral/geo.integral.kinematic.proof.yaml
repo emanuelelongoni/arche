@@ -47,7 +47,7 @@ parts:
 steps:
 - id: s1
   output: We have $M(K,L)=\int_0^{2\pi}A(K-\rho_\varphi L)\,d\varphi$.
-  title: Translations for a fixed angle ;
+  title: Translations for a fixed angle
 - id: s2
   output: For fixed $L$ the function $\Phi(K)=M(K,L)$, with $\Phi(\emptyset)=0$, is a continuous invariant valuation.
   title: A valuation
@@ -65,3 +65,10 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Kinematic.lean
+  declaration: Arche.Lessons.IntegralGeometry.Kinematic.kinematic
+  scope: 'The formula for the product measure of the set of all (z, φ) with 0 ≤ φ < 2π for which z + ρ_φ L meets
+    K, for nonempty compact convex K and L; the set is proved to be measurable. The proof follows the three steps:
+    the integral of the areas of the sets of differences, the continuous invariant valuation in K, and the coefficients
+    from Steiner''s formula on the discs of radius 0, 1 and 2. The special cases after the formula are not formalised.'

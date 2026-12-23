@@ -33,7 +33,7 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The mean number of crossings ;
+  title: The mean number of crossings
 - id: s2
   output: Part (b) holds.
   title: The short needle
@@ -46,3 +46,11 @@ hypotheses:
 - hypothesis: $L\le d$ in (b).
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Buffon.lean
+  declaration: Arche.Lessons.IntegralGeometry.Buffon.buffon
+  scope: 'Both parts, for independent random variables on any probability space, uniform in [0,2pi) and [0,d). Part
+    (a): for a continuous curve of finite length L on [a,b], the mean of the number of parameters t whose moved
+    point lies on a line y = kd is 2L/(pi d). Part (b): a segment of length 0 < L <= d meets a line with this probability.
+    The steps are those of the text; a countable set of angles, instead of a finite one, is excluded in step 2.
+    The remarks on L > d and on the circle are not formalised.'

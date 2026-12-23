@@ -37,10 +37,10 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: One direction ;
+  title: One direction
 - id: s2
   output: For every unit vector $n$ we have $\int_{\mathbb S}|\langle n,u\rangle|\,d\sigma(u)=2\pi$.
-  title: The mean of a coordinate ;
+  title: The mean of a coordinate
 - id: s3
   output: Part (b) holds.
   title: The mean of the shadows
@@ -55,3 +55,14 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/CauchySurface.lean
+  declaration: Arche.Lessons.IntegralGeometry.CauchySurface.cauchy
+  scope: Both parts for a bounded set K with interior points that is given by finitely many different half-spaces
+    <n_i,x> <= c_i with unit vectors n_i. The face i is the set of points of K with <n_i,x> = c_i; a superfluous
+    half-space is allowed, its face has area 0 and adds nothing to the sums. Areas are the two-dimensional Hausdorff
+    measure normalised to Lebesgue measure on planes, the shadow is the image under the orthogonal projection, and
+    the measure on the sphere is Mathlib's toSphere, with the total 4 pi proved. The steps are those of the text
+    (the integral over directions is in CauchyMean.lean); the factor |<n_i,u>| is found from the Gram determinant
+    of an orthonormal basis of the plane of the face instead of a basis along the common line. The example of the
+    cube is not formalised.

@@ -40,7 +40,7 @@ parts:
 steps:
 - id: s1
   output: The function $\Phi$ is a continuous invariant valuation.
-  title: The area of the neighbourhood is a valuation ;
+  title: The area of the neighbourhood is a valuation
 - id: s2
   output: The formula holds.
   title: The coefficients
@@ -51,3 +51,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Steiner.lean
+  declaration: Arche.Lessons.IntegralGeometry.Steiner.steiner
+  scope: 'The formula for every nonempty compact convex set and every r ≥ 0, with K + rB as a sum of sets. The proof
+    follows the two steps: the area of K + rB is a continuous invariant valuation, and Hadwiger''s theorem together
+    with the discs of radius 0, 1 and 2 gives the coefficients. The remarks on the drawing for a polygon are not
+    formalised.'

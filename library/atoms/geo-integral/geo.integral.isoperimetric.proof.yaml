@@ -45,10 +45,10 @@ parts:
 steps:
 - id: s1
   output: For every $x$ inside a side $\int_0^\pi\sigma(x,\alpha)^2\,d\alpha=2A$.
-  title: Chords from one point ;
+  title: Chords from one point
 - id: s2
   output: We have $\int\int_0^\pi\sigma(x,\alpha)\sin\alpha\,d\alpha\,dx=2\pi A$.
-  title: Chords counted by lines ;
+  title: Chords counted by lines
 - id: s3
   output: The inequality holds for $K$.
   title: Polygons
@@ -66,3 +66,11 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Isoperimetric.lean
+  declaration: Arche.Lessons.IntegralGeometry.Isoperimetric.isoperimetric
+  scope: 'The inequality for every nonempty compact convex set of the plane, with P the integral of the support
+    function as in geo.integral.body. The four steps are those of the text: polar coordinates around a point of
+    a side, the change of variables to the measure of lines with exactly two sides on almost every line (geo.integral.santalo,
+    geo.integral.perimeter), the integral of the square with 4A/P, and polygons with vertices in K for the limit.
+    The square is used in the form 2ab <= a^2+b^2, integrated over each side. The remark on discs is not formalised.'

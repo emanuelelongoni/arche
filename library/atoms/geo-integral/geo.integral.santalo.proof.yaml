@@ -42,11 +42,11 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: Parallel chords ;
+  title: Parallel chords
 - id: s2
   output: If $J\subseteq\mathbb R$ is an interval of length $s$, then the integral of $t'-t$ over all $t<t'$ in
     $J$ is $\frac{s^3}6$.
-  title: Two points on one line ;
+  title: Two points on one line
 - id: s3
   output: Part (b) holds.
   title: Two points in polar coordinates
@@ -58,3 +58,12 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Santalo.lean
+  declaration: Arche.Lessons.IntegralGeometry.Santalo.santalo
+  scope: 'Both parts for every compact convex set of the plane, also without interior points. The length of a chord
+    is the one-dimensional Hausdorff measure of the intersection with the line. In (b) F is any measurable function
+    on the lines with values in [0,infinity]. The steps are those of the text: Fubini along parallel lines, the
+    integral over pairs in an interval, and polar coordinates around the first point; the line in the direction
+    phi has the coordinate angle phi - pi/2 instead of phi + pi/2. The remarks after (b) on mean lengths and densities
+    are not formalised.'

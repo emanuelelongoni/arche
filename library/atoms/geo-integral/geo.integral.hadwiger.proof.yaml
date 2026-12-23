@@ -45,7 +45,7 @@ steps:
 - id: s1
   output: If $K,L\in\mathcal K$ have a convex union and $x\in K$, $y\in L$, then the segment from $x$ to $y$ contains
     a point of $K\cap L$.
-  title: A point of the intersection ;
+  title: A point of the intersection
 - id: s2
   output: Part (a) holds.
   title: The three valuations
@@ -89,3 +89,14 @@ hypotheses:
   - s3
   - s4
   - s6
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Hadwiger.lean
+  declaration: Arche.Lessons.IntegralGeometry.Hadwiger.hadwiger
+  scope: 'Parts (a) and (b) in full, with existence and uniqueness of the three coefficients. A function on the
+    compact convex sets, the empty set included, is given as a function on all sets of the plane whose values elsewhere
+    are not used; it is a valuation, invariant under rotations and translations, and continuous along sequences
+    of nonempty sets for the Hausdorff distance. The six steps of the text are followed: common point, part (a),
+    points and segments, rectangles and parallelograms by one cut, triangles by a half turn and polygons by a diagonal,
+    and limits of polygons. The parallelograms are treated in the normal position of the text, and a triangle is
+    first moved so that its longest side is horizontal; the induction is on the number of points of a finite set.
+    The remarks on valuations without continuity or invariance are not formalised.'

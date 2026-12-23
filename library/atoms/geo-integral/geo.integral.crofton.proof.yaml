@@ -41,7 +41,7 @@ parts:
 steps:
 - id: s1
   output: We have $V_k(g)\le V_{k+1}(g)$ and $V_k(g)\to V(g)$ for $k\to\infty$.
-  title: Divisions into halves are enough ;
+  title: Divisions into halves are enough
 - id: s2
   output: If $g:[a,b]\to\mathbb R$ is continuous and $n(p)$ is the number of $t$ with $g(t)=p$, then $\int_{-\infty}^\infty
     n(p)\,dp=V(g)$.
@@ -60,3 +60,12 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/CroftonContinuous.lean
+  declaration: Arche.Lessons.IntegralGeometry.CroftonContinuous.crofton
+  scope: 'For a < b and every curve that is continuous on [a,b], the length is half the integral of the number of
+    parameters over the measure of lines, as an equation in [0,infinity]. The length is Mathlib''s eVariationOn,
+    the supremum over finite monotone sequences in [a,b] (such a sequence can be extended by a and b). The three
+    steps are those of the text: divisions into 2^k intervals (iSup_V in SharedB.lean), the Banach indicatrix by
+    counting the half-open intervals (banach in SharedB.lean), and the integral over the directions. The remark
+    on rectifiable curves and almost every line is the theorem finite.'

@@ -43,16 +43,16 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The lines that meet K ;
+  title: The lines that meet K
 - id: s2
   output: Part (b) holds.
-  title: Polygons ;
+  title: Polygons
 - id: s3
   output: Part (c) holds.
-  title: Comparison of perimeters ;
+  title: Comparison of perimeters
 - id: s4
   output: In (d) we have $\limsup A(K_n)\le A(K)$.
-  title: Areas from above ;
+  title: Areas from above
 - id: s5
   output: In (d) we have $\liminf A(K_n)\ge A(K)$.
   title: Areas from below
@@ -69,3 +69,13 @@ hypotheses:
 - hypothesis: $K$ in (b) has interior points.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/Perimeter.lean
+  declaration: Arche.Lessons.IntegralGeometry.Perimeter.perimeter
+  scope: Parts (a) to (d) for nonempty compact convex sets, with the Hausdorff distance, which Body.isLeast_dist
+    identifies with the number δ of the text. In (b) the polygon is the convex hull of a finite set with interior
+    points; a side is the set of the points of K with the greatest scalar product with some direction, if this set
+    is a segment with two different end points, and its length is its diameter. The theorem says that there are
+    finitely many sides and that their lengths have the sum P(K). The proof follows the five steps, with the two
+    sides met by a line in general position as the lemma Polygon.two_sides. The closing remark on a random line
+    is the separate theorem cond_meets.

@@ -1,0 +1,26 @@
+id: prob.entropy.false-condition.witness
+kind: witness
+cluster: prob-entropy
+status: draft
+title: Two coins and their sum
+gist: Two independent coins become completely dependent as soon as one knows whether they agree.
+body: |-
+  Let $X$ and $Y$ be independent and equal to $0$ or $1$ with probability $\frac12$ each, and let $Z=1$ if $X\ne Y$ and $Z=0$ otherwise. As $X$ and $Y$ are independent, $I(X;Y)=0$.
+
+  $X$ and $Z$ are independent too, since all four pairs of values have the probability $\frac14$. So $H(X\mid Z)=H(X)=1$. But $Y$ and $Z$ together determine $X$, so $H(X\mid Y,Z)=0$. Therefore $I(X;Y\mid Z)=1$.
+
+  *What is true*
+
+  Conditional information can be greater or smaller. If $Z=X=Y$ is one coin, $I(X;Y)=1$ and $I(X;Y\mid Z)=0$. If $Z$ is a function of $Y$ alone, then $I(X;Y\mid Z)=I(X;Y)-I(X;Z)\le I(X;Y)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: prob.entropy.false-condition
+requires:
+- atom: prob.entropy.false-condition
+  capability: read
+  reason: Test the claim on two coins.
+parts:
+- id: what-is-true
+  title: What is true

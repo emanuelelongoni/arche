@@ -1,0 +1,19 @@
+id: prob.entropy.permanent
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Brégman's bound for permutations
+gist: The number of permutations that avoid forbidden places is bounded by a product over the rows.
+body: |-
+  (Brégman) Let $A$ be an $n\times n$ matrix with entries $0$ and $1$, and let $d_i\ge1$ be the number of the ones in the $i$-th row. The number of the permutations $\sigma$ of $\{1,\ldots,n\}$ with $A_{i\sigma(i)}=1$ for all $i$ is at most
+  $$\prod_{i=1}^n(d_i!)^{1/d_i}.$$
+
+  If $d$ divides $n$ and $A$ consists of $\frac nd$ square blocks of ones of size $d$ along the diagonal, equality holds.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.information
+  capability: read
+  reason: Know the chain rule for entropy.

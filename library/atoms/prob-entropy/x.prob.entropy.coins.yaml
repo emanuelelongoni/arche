@@ -1,0 +1,24 @@
+id: x.prob.entropy.coins
+kind: problem
+cluster: prob-entropy
+status: draft
+title: One false coin
+gist: Find a lower bound for the number of weighings and a plan that reaches it.
+body: |-
+  Among $n=3^k$ coins, $k\ge1$, one is lighter than the others, and each one is equally likely to be it. A balance shows which of two groups of coins is lighter, or that they have the same weight.
+
+  Show that every plan that always finds the coin needs on average at least $k$ weighings, and give a plan with exactly $k$ weighings.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know the greatest entropy of a variable with given values.
+exercises:
+- atom: prob.finite.entropy
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

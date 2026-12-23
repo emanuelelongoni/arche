@@ -1,0 +1,39 @@
+id: prob.entropy.sanov.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: The nearest table wins
+gist: There are only polynomially many tables, so the most likely one in the set decides the exponential rate.
+body: |-
+  *The idea*
+
+  A sum of few exponential terms behaves like its largest term.
+
+  *The argument*
+
+  *Step 1.* The upper bound holds. The probability is the sum of $P(p_X=p)\le e^{-nD(p\|q)}\le e^{-nD(\Gamma)}$ over the at most $(n+1)^s$ elements $p\in\Gamma\cap\mathcal P_n$.
+
+  *Step 2.* The lower bound holds. Let $p\in\Gamma^\circ$. The distributions in $\mathcal P_n$ are exactly those with values in the multiples of $\frac1n$. So there are $p_n\in\mathcal P_n$ with $p_n\to p$. For large $n$ $p_n\in\Gamma$. As all $q(a)>0$, $D(\cdot\,\|\,q)$ is continuous. So
+  $$\frac1n\ln P(p_X\in\Gamma)\ge\frac1n\ln P(p_X=p_n)\ge-\frac{s\ln(n+1)}n-D(p_n\,\|\,q)\to-D(p\,\|\,q).$$
+  This holds for each $p\in\Gamma^\circ$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.sanov
+requires:
+- atom: prob.entropy.types
+  capability: apply
+  reason: Bound the probability of each table.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The upper bound holds.
+  title: Above
+- id: s2
+  output: The lower bound holds.
+  title: Below

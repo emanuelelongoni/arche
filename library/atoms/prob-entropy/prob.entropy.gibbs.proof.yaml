@@ -1,0 +1,39 @@
+id: prob.entropy.gibbs.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: The difference is a relative entropy
+gist: The logarithm of an exponential weight is linear in the energy, so its mean depends only on the mean energy.
+body: |-
+  *The idea*
+
+  $\ln\frac1{p_\beta(x)}=\beta u(x)+\ln Z(\beta)$. The mean of this is the same for all distributions with the mean energy $U$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $U(\beta)$ be the mean of $u$ under $p_\beta$. Differentiating the quotient gives $U'(\beta)=U(\beta)^2-\sum u(x)^2p_\beta(x)$. This is the negative of the variance of $u$, so it is less than $0$, as $u$ is not constant. For $\beta\to\infty$ the weights outside the set where $u$ is minimal tend to $0$ compared with the others. So $U(\beta)\to\min u$, and similarly $U(\beta)\to\max u$ for $\beta\to-\infty$. A continuous strictly decreasing function takes each value between its limits exactly once.
+
+  *Step 2.* Part (b) holds. We have
+  $$D(p\,\|\,p_\beta)=-H(p)+\sum_xp(x)\bigl(\beta u(x)+\ln Z(\beta)\bigr)=-H(p)+\beta U+\ln Z(\beta).$$
+  For $p=p_\beta$ the left side is $0$, so $H(p_\beta)=\beta U+\ln Z(\beta)$. Therefore $H(p_\beta)-H(p)=D(p\,\|\,p_\beta)\ge0$, with equality only for $p=p_\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.gibbs
+requires:
+- atom: prob.codes.divergence
+  capability: apply
+  reason: Use that relative entropy vanishes only for equal distributions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The mean energy
+- id: s2
+  output: Part (b) holds.
+  title: Compare the entropies

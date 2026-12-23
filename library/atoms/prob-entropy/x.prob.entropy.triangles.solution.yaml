@@ -1,0 +1,32 @@
+id: x.prob.entropy.triangles.solution
+kind: solution
+cluster: prob-entropy
+status: draft
+title: Three shadows of a set of triples
+gist: The triangles are points in a space whose three projections are the edges.
+body: |-
+  *The answer*
+
+  The triangles with an order of their vertices form a set of triples, and its projections consist of edges with a direction.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Let $V$ be the set of the vertices, $t$ the number of the triangles, and $A\subseteq V^3$ the set of all $(x,y,z)$ for which $x,y,z$ form a triangle. It has $6t$ elements. If one leaves out one coordinate, the image consists of pairs of neighbours, so it has at most $2m$ elements. The inequality of Loomis and Whitney for $n=3$ gives $(6t)^2\le(2m)^3$. So $t\le\frac{(2m)^{3/2}}6=\frac{\sqrt2}3m^{3/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.entropy.triangles
+requires:
+- atom: prob.finite.shearer
+  capability: apply
+  reason: Bound a set by its three projections.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: Triples of vertices

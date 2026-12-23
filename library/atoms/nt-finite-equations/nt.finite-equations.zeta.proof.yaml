@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* We have $N_1=1+q+\cdots+q^{r-1}+\frac1q\sum\prod_{i=0}^r\bar\chi_i(a_i)g(\chi_i)$, where the sum is over all families of characters $\chi_i\ne\epsilon$ with $\chi_i^n=\epsilon$ and $\chi_0\cdots\chi_r=\epsilon$. As in the proof of [[nt.finite-equations.diagonal]] the number of the solutions in $F^{r+1}$ is $q^r+\sum\prod\bar\chi_i(a_i)J_0(\chi_0,\ldots,\chi_r)$. By [[nt.finite-equations.jacobi-sums]] $J_0=0$ if the product of the characters is not $\epsilon$, and otherwise it is $\frac{q-1}q\prod g(\chi_i)$. Subtract $1$ and divide by $q-1$.
 
-  *Step 2.* The formula for $N_s$ holds with the numbers $\alpha=(-1)^{r+1}\frac1q\prod\bar\chi_i(a_i)g(\chi_i)$. The characters of $F_s^\times$ with $n$-th power $\epsilon$ are the maps $\chi\circ N$ with $\chi^n=\epsilon$, because $N:F_s^\times\to F^\times$ is surjective and both sets have $n$ elements. We have $\chi(N(a))=\chi(a)^s$ for $a\in F$. By [[nt.finite-equations.hasse-davenport]] $g_s(\chi_i)=(-1)^{s-1}g(\chi_i)^s$. So the member of a family is
+  *Step 2.* The formula for $N_s$ holds with the numbers $\alpha=(-1)^{r+1}\frac1q\prod\bar\chi_i(a_i)g(\chi_i)$. The characters of $F_s^\times$ with $n$-th power $\epsilon$ are the maps $\chi\circ N$ with $\chi^n=\epsilon$, because $N:F_s^\times\to F^\times$ is surjective and both sets have $n$ elements. We have $\chi(N(a))=\chi(a)^s$ for $a\in F$. The trace from $F_s$ to $\mathbb Z/p$ is $T$ followed by $\operatorname{Tr}$. So $\psi\circ T$ is the character $\psi$ of the field $F_s$, and $g_s(\chi_i)$ is the Gauss sum of $\chi_i\circ N$ over $F_s$. By [[nt.finite-equations.hasse-davenport]] $g_s(\chi_i)=(-1)^{s-1}g(\chi_i)^s$. So the member of a family is
   $$\frac1{q^s}\prod\bar\chi_i(a_i)^s(-1)^{s-1}g(\chi_i)^s=(-1)^{(r+1)(s-1)}(-1)^{(r+1)s}\alpha^s=(-1)^{r+1}\alpha^s.$$
   By [[nt.finite-equations.gauss-sums]] $|\alpha|=q^{(r+1)/2-1}$.
 
@@ -51,3 +51,11 @@ steps:
   title: The rational function
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/FiniteEquations/Zeta.lean
+  declaration: Arche.Lessons.FiniteEquations.Zeta.zeta
+  scope: 'All parts: N_s counts points of the projective space over any field of degree s over F, the numbers α_i
+    do not depend on s and have absolute value q^{(r−1)/2}, and exp(Σ N_s Y^s/s) is the stated rational function
+    as an identity of formal power series, with the exponent (−1)^r written as the two cases r even and r odd. The
+    route is that of the prose (the general count with b = 0, the characters χ∘N, Hasse–Davenport, the exponential
+    of a geometric series); over the larger field the additive character is ψ∘T.'

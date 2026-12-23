@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $b\in F$ is a sum of two $n$-th powers. For $b=0$ take $0+0$. Let $b\ne0$ and let $m$ be the greatest common divisor of $n$ and $q-1$. The $n$-th powers in $F$ are the $m$-th powers, because $F^\times$ is cyclic. By [[nt.finite-equations.diagonal]] with $k=2$ the number of the solutions of $x^m+y^m=b$ is at least $q-(m-1)^2\sqrt q$. This is positive for $\sqrt q>(m-1)^2$.
+  *Step 1.* Every $b\in F$ is a sum of two $n$-th powers. For $b=0$ take $0+0$. Let $b\ne0$ and let $m$ be the greatest common divisor of $n$ and $q-1$. The $n$-th powers in $F$ are the $m$-th powers, because $F^\times$ is cyclic. For each $t$ the equations $x^n=t$ and $x^m=t$ have the same number of solutions, because $u^n=1$ and $u^m=1$ have the same solutions $u$ in $F^\times$. So $x^n+y^n=b$ and $x^m+y^m=b$ have the same number of solutions. By [[nt.finite-equations.diagonal]] with $k=2$ the number of the solutions of $x^m+y^m=b$ is at least $q-(m-1)^2\sqrt q\ge q-(n-1)^2\sqrt q$. This is positive for $\sqrt q>(n-1)^2$.
 
   *Step 2.* For $n=3$ and $q=7$ the claim is false. The cubes modulo $7$ are $0,1,6$. Their sums of two are $0,1,2,5,6$. So $3$ and $4$ are missing. Here $7<16$. $\blacksquare$
 source:
@@ -35,3 +35,10 @@ steps:
 - id: s2
   output: For $n=3$ and $q=7$ the claim is false.
   title: Seven elements
+lean:
+  path: lean/Arche/Lessons/FiniteEquations/TwoPowers.lean
+  declaration: Arche.Lessons.FiniteEquations.TwoPowers.twoPowers
+  scope: Both parts for every finite field with q > (n−1)⁴ and n ≥ 1, with the bound q−(n−1)²√q > 0 for the number
+    of solutions of xⁿ+yⁿ = b, b ≠ 0. As in the prose the exponent n is replaced by m = gcd(n, q−1) and the diagonal
+    theorem is used with k = 2, because both equations have the same number of solutions. For q = 7 the cubes and
+    their sums are found by trying all remainders.

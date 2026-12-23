@@ -3,7 +3,7 @@ kind: witness
 cluster: nt-finite-equations
 status: draft
 title: Two lines, visible or not
-gist: A sum of two squares is a product of two linear factors, perhaps in a larger field, and then there are far
+gist: The form x² - ay² is a product of two linear factors, perhaps in a larger field, and then there are far
   too many or far too few solutions.
 body: |-
   Let $p$ be odd and $f(x,y)=x^2-ay^2$ with $a\not\equiv0$.
@@ -29,3 +29,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/FiniteEquations/FalseCount.lean
+  declaration: Arche.Lessons.FiniteEquations.FalseCount.falseCount
+  scope: 'The claim is formalised with polynomials in two variables over ℤ/p and refuted for d = 2. For every odd
+    prime p and every a ≠ 0: the factors, the two lines with one common point and N = 2p−1 if a = c²; the only solution
+    (0,0), N = 1, irreducibility over ℤ/p and the two linear factors over the field with p² elements if a is no
+    square; |N−p| = p−1, larger than C√p for all large p. Weil''s theorem in "What is true" is not formalised.'

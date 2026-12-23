@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The set $f^{-1}(y)$ is finite, and its points $x_1,\ldots,x_k$ have disjoint open neighbourhoods $W_1',\ldots,W_k'$ that $f$ maps diffeomorphically onto open sets. At a point $x$ of $f^{-1}(y)$ the derivative is surjective, and so bijective, as the dimensions are equal. By [[geo.manifolds.local-form]] (c) $f$ is a diffeomorphism near $x$. So $x$ has a neighbourhood that contains no other point of $f^{-1}(y)$. As $f$ is proper, $f^{-1}(y)$ is compact. A compact set whose points are isolated is finite. As $M$ is Hausdorff, the neighbourhoods can be made disjoint.
 
-  *Step 2.* Sets $V$ and $W_i$ as in the statement exist. The set $A=M\setminus(W_1'\cup\cdots\cup W_k')$ is closed, so $f(A)$ is closed, and $y\notin f(A)$. Let
+  *Step 2.* There are an open $V\ni y$ and disjoint open sets $W_i\ni x_i$ with $f^{-1}(V)=W_1\cup\cdots\cup W_k$ such that $f$ maps each $W_i$ diffeomorphically onto $V$. The set $A=M\setminus(W_1'\cup\cdots\cup W_k')$ is closed, so $f(A)$ is closed, and $y\notin f(A)$. Let
   $$V=\bigl(f(W_1')\cap\cdots\cap f(W_k')\bigr)\setminus f(A),\qquad W_i=W_i'\cap f^{-1}(V),$$
   where the intersection is $N$ if $k=0$. The set $V$ is open and contains $y$. A point that $f$ maps to $V$ does not lie in $A$, so it lies in some $W_i$. As $V\subseteq f(W_i')$, the map $f:W_i\to V$ is a diffeomorphism. So a point of $V$ has one preimage in each $W_i$ and no others, and the derivative at each of them is bijective. $\blacksquare$
 source:
@@ -39,7 +39,8 @@ steps:
     that $f$ maps diffeomorphically onto open sets.
   title: Finitely many preimages
 - id: s2
-  output: Sets $V$ and $W_i$ as in the statement exist.
+  output: There are an open $V\ni y$ and disjoint open sets $W_i\ni x_i$ with $f^{-1}(V)=W_1\cup\cdots\cup W_k$
+    such that $f$ maps each $W_i$ diffeomorphically onto $V$.
   title: The sheets
   after:
   - s1
@@ -55,3 +56,10 @@ hypotheses:
 - hypothesis: $y$ is a regular value
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Manifolds/Records.lean
+  declaration: Arche.Lessons.Manifolds.Records.records
+  scope: 'The full statement for smooth proper maps between Hausdorff manifolds without boundary of equal dimension:
+    the finite fibre, the open set V, the disjoint sheets that are mapped diffeomorphically onto V, exactly k preimages
+    and regularity for every point of V, and the openness of the set of regular values. The two steps are those
+    of the prose, with the certified local form (c) and the fact that proper maps are closed.'

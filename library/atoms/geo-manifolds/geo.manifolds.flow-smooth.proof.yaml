@@ -44,7 +44,7 @@ requires:
   reason: It compares the solutions of two linear equations with nearly equal coefficients.
 - atom: geo.manifolds.partition
   capability: apply
-  reason: Part (b) cuts the equation off far away from one solution.
+  reason: In the first step a smooth function that is one near a solution cuts the equation off far away from it.
 parts:
 - id: idea
   title: The idea
@@ -68,5 +68,14 @@ steps:
 hypotheses:
 - hypothesis: $f$ is smooth
   used_in:
+  - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Manifolds/FlowSmooth.lean
+  declaration: Arche.Lessons.Manifolds.FlowSmooth.flow_smooth
+  scope: For a smooth map f on an open set U of any finite-dimensional real vector space, the domain D of the maximal
+    solutions of y' = f(y) is open and (t,x) -> phi_t(x) maps D smoothly into U; that phi is the family of maximal
+    solutions is the companion theorem flow_maximal. The existence of the derivative in the start value with its
+    linear equation, the dependence on the start for a Lipschitz equation and Gronwall's inequality are taken from
+    the library (as the atom cites them); positive and negative times are treated together.

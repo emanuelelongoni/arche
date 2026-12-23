@@ -83,3 +83,14 @@ hypotheses:
   - s3
   - s4
   note: The number of derivatives that is needed grows with the difference of the dimensions.
+lean:
+  path: lean/Arche/Lessons/Manifolds/Sard.lean
+  declaration: Arche.Lessons.Manifolds.Sard.sard
+  scope: 'For a smooth map between boundaryless smooth manifolds over finite-dimensional spaces, the source second
+    countable (the Hausdorff property is not needed), the critical values have measure zero in every chart, the
+    regular values are dense, and the whole image has measure zero if dim M < dim N. The proof follows the four
+    steps: reduction to P(m) by countably many charts and the change of charts, the slices of a compact set of critical
+    values for a new first coordinate, the restriction to a plane for a higher derivative, and the induction with
+    the certified flat-points theorem. The new coordinate stays at its place instead of being moved to the first
+    by a permutation; the set of critical points is closed because surjectivity is an open condition, not by determinants.
+    Steps 2 to 4 stand in SardEuclidean.lean. No Sard theorem of a library is used.'

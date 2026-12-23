@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $L$ be a manifold of dimension $1$, let $\alpha<\beta$, and let $\tau:L\to(\alpha,\beta)$ be a smooth and proper function. If $c$ and $d$ are regular values of $\tau$, then $\#\tau^{-1}(c)$ and $\#\tau^{-1}(d)$ are both even or both odd. The numbers are finite by [[geo.manifolds.records]]. The components of $L$ are open. So the compact set $\tau^{-1}(c)\cup\tau^{-1}(d)$ meets only finitely many of them. It is enough to prove the claim for one component $L'$, on which $\tau$ is proper too. At a preimage of the regular value $c$ the derivative of $\tau$ is not $0$, so $\tau-c$ changes its sign there. Between two neighbouring preimages the sign is constant. By [[geo.manifolds.one-manifolds]] $L'$ is a circle or a line. On a circle the sign returns after one turn, so the number of the changes is even, for $c$ and for $d$. On a line, for each compact interval $K\subset(\alpha,\beta)$ the points far out are not in $\tau^{-1}(K)$. So $\tau$ tends to $\alpha$ or to $\beta$ at each of the two ends of the line. The number of the changes of the sign of $\tau-c$ is odd if the two limits are different, and even if they are equal. The same holds for $d$.
+  *Step 1.* If $L$ is a manifold of dimension $1$, $\tau:L\to(\alpha,\beta)$ is a smooth and proper function to an open interval, and $c$ and $d$ are regular values of $\tau$, then $\#\tau^{-1}(c)$ and $\#\tau^{-1}(d)$ are both even or both odd. The numbers are finite by [[geo.manifolds.records]]. The components of $L$ are open. So the compact set $\tau^{-1}(c)\cup\tau^{-1}(d)$ meets only finitely many of them. It is enough to prove the claim for one component $L'$, on which $\tau$ is proper too. At a preimage of the regular value $c$ the derivative of $\tau$ is not $0$, so $\tau-c$ changes its sign there. Between two neighbouring preimages the sign is constant. By [[geo.manifolds.one-manifolds]] $L'$ is a circle or a line. On a circle the sign returns after one turn, so the number of the changes is even, for $c$ and for $d$. On a line, for each compact interval $K\subset(\alpha,\beta)$ the points far out are not in $\tau^{-1}(K)$. So $\tau$ tends to $\alpha$ or to $\beta$ at each of the two ends of the line. The number of the changes of the sign of $\tau-c$ is odd if the two limits are different, and even if they are equal. The same holds for $d$.
 
-  *Step 2.* Let $n\ge1$, and let $V\subseteq N$ be the domain of a chart whose image is an open ball in $\mathbb R^n$. If $y_0,y_1\in V$ are regular values of $f$, then $\#f^{-1}(y_0)$ and $\#f^{-1}(y_1)$ are both even or both odd. Let $y_0\ne y_1$. We replace $M$ by $f^{-1}(V)$ and use the chart, so $N=V$ is an open ball in $\mathbb R^n$. The map remains proper. By [[geo.manifolds.records]] there is $r>0$ such that all points $y$ with $|y-y_1|<r$ lie in $V$ and are regular values with $\#f^{-1}(y)=\#f^{-1}(y_1)$. Let $S$ be the unit sphere in $\mathbb R^n$ and
+  *Step 2.* If $n\ge1$, $V\subseteq N$ is the domain of a chart whose image is an open ball in $\mathbb R^n$, and $y_0,y_1\in V$ are regular values of $f$, then $\#f^{-1}(y_0)$ and $\#f^{-1}(y_1)$ are both even or both odd. Let $y_0\ne y_1$. We replace $M$ by $f^{-1}(V)$ and use the chart, so $N=V$ is an open ball in $\mathbb R^n$. The map remains proper. By [[geo.manifolds.records]] there is $r>0$ such that all points $y$ with $|y-y_1|<r$ lie in $V$ and are regular values with $\#f^{-1}(y)=\#f^{-1}(y_1)$. Let $S$ be the unit sphere in $\mathbb R^n$ and
   $$u:M\setminus f^{-1}(y_0)\to S,\qquad u(x)=\frac{f(x)-y_0}{|f(x)-y_0|}.$$
   By [[geo.manifolds.sard]] almost all $e\in S$ are regular values of $u$ and of $-u$. So there is such an $e$ for which $y_2=y_0+|y_1-y_0|e$ has a distance less than $r$ from $y_1$. If $e$ is a regular value of $-u$, then $-e$ is one of $u$. The numbers $t$ with $y_0+te\in V$ form an open interval $(\alpha,\beta)$ that contains $0$ and $t_1=|y_1-y_0|$. Let
   $$L=\{x\in M:f(x)=y_0+te\text{ for some }t\in(\alpha,\beta)\},\qquad\tau(x)=t.$$
@@ -25,7 +25,7 @@ body: |-
 
   *Step 4.* If $\deg_2(f)=1$, then $f$ is surjective. A point $y\notin f(M)$ is a regular value with $0$ preimages, and $0$ is even.
 
-  *Step 5.* The claim (c) holds. For a compact $K\subseteq N$ we have $G^{-1}(\{t\}\times K)=\{t\}\times f_t^{-1}(K)$, so $f_t$ is proper. The derivative of $G$ at $(t,p)$ sends $(1,0)$ to a vector with the first component $1$, and $(0,v)$ to $(0,Df_t(p)v)$. So it is bijective if and only if $Df_t(p)$ is. Let $y$ be a regular value of $f_t$. Then $(t,y)$ is a regular value of $G$ with $\#G^{-1}(t,y)=\#f_t^{-1}(y)$. So $\deg_2(f_t)=\deg_2(G)$ for every $t$. $\blacksquare$
+  *Step 5.* If $G(t,p)=(t,f_t(p))$ is smooth and proper, every $f_t$ is smooth and proper, and $\deg_2(f_t)$ does not depend on $t$. The map $f_t$ is smooth, because $G$ is. For a compact $K\subseteq N$ we have $G^{-1}(\{t\}\times K)=\{t\}\times f_t^{-1}(K)$, so $f_t$ is proper. The derivative of $G$ at $(t,p)$ sends $(1,0)$ to a vector with the first component $1$, and $(0,v)$ to $(0,Df_t(p)v)$. So it is bijective if and only if $Df_t(p)$ is. Let $y$ be a regular value of $f_t$. Then $(t,y)$ is a regular value of $G$ with $\#G^{-1}(t,y)=\#f_t^{-1}(y)$. So $\deg_2(f_t)=\deg_2(G)$ for every $t$. $\blacksquare$
 
   *Remarks*
 
@@ -57,11 +57,13 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $L$ be a manifold of dimension $1$, let $\alpha<\beta$, and let $\tau:L\to(\alpha,\beta)$ be a smooth
-    and proper function.
+  output: If $L$ is a manifold of dimension $1$, $\tau:L\to(\alpha,\beta)$ is a smooth and proper function to an
+    open interval, and $c$ and $d$ are regular values of $\tau$, then $\#\tau^{-1}(c)$ and $\#\tau^{-1}(d)$ are
+    both even or both odd.
   title: Functions on curves
 - id: s2
-  output: Let $n\ge1$, and let $V\subseteq N$ be the domain of a chart whose image is an open ball in $\mathbb R^n$.
+  output: If $n\ge1$, $V\subseteq N$ is the domain of a chart whose image is an open ball in $\mathbb R^n$, and
+    $y_0,y_1\in V$ are regular values of $f$, then $\#f^{-1}(y_0)$ and $\#f^{-1}(y_1)$ are both even or both odd.
   title: Two values in one ball
   after:
   - s1
@@ -76,7 +78,8 @@ steps:
   after:
   - s3
 - id: s5
-  output: The claim (c) holds.
+  output: If $G(t,p)=(t,f_t(p))$ is smooth and proper, every $f_t$ is smooth and proper, and $\deg_2(f_t)$ does
+    not depend on $t$.
   title: Families
   after:
   - s3
@@ -95,3 +98,14 @@ hypotheses:
   used_in:
   - s2
   note: A curve of solutions could end at a boundary point.
+lean:
+  path: lean/Arche/Lessons/Manifolds/DegreeTwo.lean
+  declaration: Arche.Lessons.Manifolds.DegreeTwo.degreeTwo
+  scope: 'Parts (a), (b) and (c) for smooth proper maps between manifolds without boundary of the same dimension,
+    N connected and not empty; the finiteness of the fibres is included. The proof follows the five steps: the parity
+    on a curve through its components, the line, the circle and the changes of the sign (CurveParity, with the certified
+    classification of curves), the solutions over a segment whose direction Sard''s theorem gives for u and -u on
+    the sphere (SegmentParity), then connectedness, surjectivity and families. The curve L is written as one fibre,
+    that of the component of f - y0 orthogonal to e, and it is shown to be regular by the three cases of the prose.
+    The case n = 0 needs no separate treatment. Sard, the preimage of a regular value and the covering behind the
+    stack of records are TauCeti''s.'

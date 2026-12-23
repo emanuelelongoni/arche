@@ -14,15 +14,15 @@ body: |-
 
   *Step 1.* For $r>0$ there is a smooth function $\beta:\mathbb R^m\to[0,\infty)$ with $\beta(x)>0$ for $|x|<r$ and $\beta(x)=0$ for $|x|\ge r$. Let $h(t)=e^{-1/t}$ for $t>0$ and $h(t)=0$ for $t\le0$. By induction the $k$-th derivative of $h$ for $t>0$ has the form $P_k(\frac1t)e^{-1/t}$ with a polynomial $P_k$. This tends to $0$ for $t\to0$, even after division by $t$. So all derivatives of $h$ exist at $0$ and are $0$, and $h$ is smooth. Put $\beta(x)=h(r^2-|x|^2)$.
 
-  *Step 2.* There are countably many smooth functions $b_j:M\to[0,\infty)$ such that each $b_j$ has a compact support in one of the sets, say $U_{i(j)}$, each point has a neighbourhood that meets only finitely many of these supports, and for each $p\in M$ there is $j$ with $b_j(p)>0$. The open sets with compact closure form a base of $M$, because charts exist. So those members of a countable base that have a compact closure still form a base $B_1,B_2,\ldots$. Let $K_1=\overline{B_1}$. If $K_l$ is defined, it is covered by finitely many of the $B_s$. Let $K_{l+1}$ be the union of the closures of $B_1,\ldots,B_s$ with $s\ge l+1$ so large that $K_l\subseteq B_1\cup\cdots\cup B_s$. Then the $K_l$ are compact, $K_l$ lies in the interior $K_{l+1}^\circ$, and their union is $M$. Put $K_0=K_{-1}=\varnothing$.
+  *Step 2.* There are countably many smooth functions $b_j:M\to[0,\infty)$ such that each $b_j$ has a compact support in one of the sets, say $U_{i(j)}$, each point has a neighbourhood that meets only finitely many of these supports, and for each $p\in M$ there is $j$ with $b_j(p)>0$. The open sets with compact closure form a base of $M$, because charts exist. So those members of a countable base that have a compact closure still form a base $B_1,B_2,\ldots$, where members may be repeated to get an infinite list. If $M$ is empty, there is nothing to show. Let $K_1=\overline{B_1}$. If $K_l$ is defined, it is covered by finitely many of the $B_s$. Let $K_{l+1}$ be the union of the closures of $B_1,\ldots,B_s$ with $s\ge l+1$ so large that $K_l\subseteq B_1\cup\cdots\cup B_s$. Then the $K_l$ are compact, $K_l$ lies in the interior $K_{l+1}^\circ$, and their union is $M$. Put $K_0=K_{-1}=\varnothing$.
 
   For $l\ge1$ the ring $R_l=K_l\setminus K_{l-1}^\circ$ is compact. Let $p\in R_l$. Choose $i$ with $p\in U_i$. The set $U_i\cap K_{l+1}^\circ\setminus K_{l-2}$ is open and contains $p$. Take a chart $\varphi$ whose domain lies in it, with $\varphi(p)=0$, and $r>0$ such that the points $x$ of $\mathbb R^m$, or of $H^m$, with $|x|\le r$ lie in the image of $\varphi$. The function $\beta\circ\varphi$, continued by $0$, is smooth on $M$, since its support is compact and so closed in the Hausdorff space $M$. It is positive at $p$. As $R_l$ is compact, finitely many of these functions are enough to have a positive one at each point of $R_l$. Take these for all $l$ together. The open sets $K_l^\circ$ cover $M$, and $K_l^\circ$ meets only supports that belong to the rings $R_1,\ldots,R_{l+1}$.
 
-  *Step 3.* Functions $\rho_i$ as in (a) exist. Let $S=\sum_jb_j$. Near each point this is a finite sum, so $S$ is smooth, and $S>0$. Let
+  *Step 3.* There is a smooth partition of unity $(\rho_i)$ subordinate to the cover $(U_i)$. Let $S=\sum_jb_j$. Near each point this is a finite sum, so $S$ is smooth, and $S>0$. Let
   $$\rho_i=\frac1S\sum_{i(j)=i}b_j,$$
   where an empty sum is $0$. These functions are smooth with values in $[0,1]$ and have the sum $1$. The union of the supports of the $b_j$ with $i(j)=i$ is closed, because near each point it is a finite union of closed sets. So it contains the support of $\rho_i$, and it lies in $U_i$. A set that meets only finitely many supports of the $b_j$ meets only finitely many supports of the $\rho_i$.
 
-  *Step 4.* A function $\chi$ as in (b) exists. Apply the third step to the cover of $M$ by $U$ and $M\setminus A$, and let $\chi$ be the function that belongs to $U$. On $A$ the other function is $0$, so $\chi=1$ there. $\blacksquare$
+  *Step 4.* If $A$ is closed and $U\supseteq A$ is open, there is a smooth $\chi:M\to[0,1]$ that is $1$ on $A$ and has its support in $U$. Apply the third step to the cover of $M$ by $U$ and $M\setminus A$, and let $\chi$ be the function that belongs to $U$. On $A$ the other function is $0$, so $\chi=1$ there. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -53,12 +53,13 @@ steps:
   after:
   - s1
 - id: s3
-  output: Functions $\rho_i$ as in (a) exist.
+  output: There is a smooth partition of unity $(\rho_i)$ subordinate to the cover $(U_i)$.
   title: Divide by the sum
   after:
   - s2
 - id: s4
-  output: A function $\chi$ as in (b) exists.
+  output: If $A$ is closed and $U\supseteq A$ is open, there is a smooth $\chi:M\to[0,1]$ that is $1$ on $A$ and
+    has its support in $U$.
   title: Separate a closed set
   after:
   - s3
@@ -72,3 +73,11 @@ hypotheses:
 - hypothesis: The sets $U_i$ cover $M$
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Manifolds/Partition.lean
+  declaration: Arche.Lessons.Manifolds.Partition.partitionOfUnity
+  scope: 'Parts (a) and (b) for Hausdorff second countable smooth manifolds over a finite-dimensional real space
+    with any model with corners, so with or without boundary, and for a cover with any index set; the finiteness
+    of the sum at each point is included. Mathlib''s partitions of unity and bump functions are not used: as in
+    the prose the smoothness of e^(-1/t) is proved by induction, the exhaustion is built from a countable base,
+    finitely many bumps are placed in each ring, and they are divided by their sum.'

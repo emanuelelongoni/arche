@@ -68,3 +68,12 @@ hypotheses:
 - hypothesis: $f$ is continuous
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Manifolds/BrouwerModTwo.lean
+  declaration: Arche.Lessons.Manifolds.BrouwerModTwo.brouwer
+  scope: 'Every continuous map of a nonempty compact convex set C to itself has a fixed point, for C in any finite-dimensional
+    real inner product space. The proof follows the two steps: the map (t, x) to (t, x - t g(x)) is proper, has
+    the regular value (0, 0) with one preimage and so degree one by the certified degree theorem, hence it is onto;
+    then the nearest point map with Lipschitz constant one, the positive distance to a fixed point, and the average
+    with a smooth function of integral one. The smoothness of the average and its distance from h are Mathlib''s
+    lemmas on convolution; the distance is at most half of the bound delta instead of only smaller than delta.'

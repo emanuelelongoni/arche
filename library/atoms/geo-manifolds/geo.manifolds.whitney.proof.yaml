@@ -18,9 +18,9 @@ body: |-
   $$F=(\rho_1\varphi_1,\rho_1,\ldots,\rho_s\varphi_s,\rho_s):M\to\mathbb R^{s(m+1)}.$$
   Let $F(p)=F(q)$. There is $i$ with $\rho_i(p)\ne0$. Then $\rho_i(q)=\rho_i(p)\ne0$, so $\varphi_i(p)=\varphi_i(q)$ and $p=q$. Let $DF(p)v=0$ for a tangent vector $v$ at $p$, and again let $\rho_i(p)\ne0$. Then $D\rho_i(p)v=0$ and $0=D(\rho_i\varphi_i)(p)v=\rho_i(p)D\varphi_i(p)v$. So $v=0$.
 
-  *Step 2.* Let $F:M\to\mathbb R^N$ be an immersion with $N>2m$. Then there is $a\in\mathbb R^N$, $a\ne0$, that lies in none of the spaces $DF(p)(T_pM)$. If moreover $N>2m+1$, one can choose $a$ such that it is also not a multiple of any $F(p)-F(q)$ with $p,q\in M$. In a chart $\varphi_i$ the vectors in the spaces $DF(p)(T_pM)$ are the values of the smooth map $(x,v)\mapsto D(F\circ\varphi_i^{-1})(x)v$ on $\varphi_i(W_i)\times\mathbb R^m$, a manifold of dimension $2m$. The multiples of the $F(p)-F(q)$ are the values of the smooth map $(p,q,t)\mapsto t(F(p)-F(q))$ on $M\times M\times\mathbb R$, a manifold of dimension $2m+1$. By [[geo.manifolds.sard]] the image of a manifold of a dimension less than $N$ has measure $0$ in $\mathbb R^N$. So there is a point $a$ outside these finitely many images. As $0$ is one of the values, $a\ne0$.
+  *Step 2.* If $M$ is not empty and $F:M\to\mathbb R^N$ is an immersion with $N>2m$, there is $a\in\mathbb R^N$, $a\ne0$, that lies in none of the spaces $DF(p)(T_pM)$ and, if $N>2m+1$, is also not a multiple of any $F(p)-F(q)$ with $p,q\in M$. In a chart $\varphi_i$ the vectors in the spaces $DF(p)(T_pM)$ are the values of the smooth map $(x,v)\mapsto D(F\circ\varphi_i^{-1})(x)v$ on $\varphi_i(W_i)\times\mathbb R^m$, a manifold of dimension $2m$. The multiples of the $F(p)-F(q)$ are the values of the smooth map $(p,q,t)\mapsto t(F(p)-F(q))$ on $M\times M\times\mathbb R$, a manifold of dimension $2m+1$. By [[geo.manifolds.sard]] the image of a manifold of a dimension less than $N$ has measure $0$ in $\mathbb R^N$. So there is a point $a$ outside these finitely many images. As $0$ is one of the values, $a\ne0$.
 
-  *Step 3.* The embedding and the immersion exist. Let $F$ and $a$ be as in the second step, and let $P:\mathbb R^N\to\mathbb R^{N-1}$ be a surjective linear map with the kernel $\mathbb Ra$. If $D(P\circ F)(p)v=0$, then $DF(p)v$ is a multiple of $a$. As $a$ is not in $DF(p)(T_pM)$, this multiple is $0$, and $v=0$. So $P\circ F$ is an immersion. If $F$ is injective and $N>2m+1$, then $P\circ F$ is injective: from $P(F(p))=P(F(q))$ we get $F(p)-F(q)=ca$. If $c\ne0$, then $a$ would be a multiple of $F(p)-F(q)$. So $c=0$ and $p=q$. Start with the map of the first step. If its $N$ is smaller than $2m+1$, add zero coordinates. Otherwise repeat the projection until $N=2m+1$. This gives an injective immersion in $\mathbb R^{2m+1}$, and it is an embedding by [[top.infinity.bijection]]. One more projection gives an immersion in $\mathbb R^{2m}$. $\blacksquare$
+  *Step 3.* There are an embedding of $M$ in $\mathbb R^{2m+1}$ and an immersion of $M$ in $\mathbb R^{2m}$. Let $F$ and $a$ be as in the second step, and let $P:\mathbb R^N\to\mathbb R^{N-1}$ be a surjective linear map with the kernel $\mathbb Ra$. If $D(P\circ F)(p)v=0$, then $DF(p)v$ is a multiple of $a$. As $a$ is not in $DF(p)(T_pM)$, this multiple is $0$, and $v=0$. So $P\circ F$ is an immersion. If $F$ is injective and $N>2m+1$, then $P\circ F$ is injective: from $P(F(p))=P(F(q))$ we get $F(p)-F(q)=ca$. If $c\ne0$, then $a$ would be a multiple of $F(p)-F(q)$. So $c=0$ and $p=q$. Start with the map of the first step. If its $N$ is smaller than $2m+1$, add zero coordinates. Otherwise repeat the projection until $N=2m+1$. This gives an injective immersion in $\mathbb R^{2m+1}$, and it is an embedding by [[top.infinity.bijection]]. One more projection gives an immersion in $\mathbb R^{2m}$. $\blacksquare$
 
   *Remarks*
 
@@ -52,10 +52,12 @@ steps:
   output: For some $N$ there is an injective immersion $F:M\to\mathbb R^N$.
   title: A space of high dimension
 - id: s2
-  output: Let $F:M\to\mathbb R^N$ be an immersion with $N>2m$.
+  output: If $M$ is not empty and $F:M\to\mathbb R^N$ is an immersion with $N>2m$, there is $a\in\mathbb R^N$, $a\ne0$,
+    that lies in none of the spaces $DF(p)(T_pM)$ and, if $N>2m+1$, is also not a multiple of any $F(p)-F(q)$ with
+    $p,q\in M$.
   title: A direction that is no chord and no tangent
 - id: s3
-  output: The embedding and the immersion exist.
+  output: There are an embedding of $M$ in $\mathbb R^{2m+1}$ and an immersion of $M$ in $\mathbb R^{2m}$.
   title: Lower the dimension
   after:
   - s1
@@ -66,3 +68,12 @@ hypotheses:
   - s1
   - s3
   note: It gives finitely many charts, and it makes an injective immersion an embedding.
+lean:
+  path: lean/Arche/Lessons/Manifolds/Whitney.lean
+  declaration: Arche.Lessons.Manifolds.Whitney.whitney
+  scope: 'Parts (a) and (b) for a compact Hausdorff smooth manifold without boundary of any dimension m, the empty
+    one and m = 0 included: an embedding in Euclidean space of dimension 2m+1 and an immersion in dimension 2m.
+    The three steps are those of the prose: charts times a partition of unity (Mathlib''s, the cited fact), a direction
+    outside the null sets of tangents and chords (TauCeti''s theorem that images of manifolds of smaller dimension
+    are null, the cited part of Sard''s theorem), and the repeated projection; the remark on dimension 2m for embeddings
+    is quoted in the atom and not formalised.'

@@ -17,9 +17,9 @@ body: |-
 
   *Step 2.* There are smooth vector fields $X_1,\ldots,X_n$ on $B$ with $Dg(x)X_i(x)=e_i$ for all $x\in B$. By [[geo.manifolds.local-form]] (a) each point of $B$ has a neighbourhood with a chart in which $g$ is the projection $(x_1,\ldots,x_m)\mapsto(x_1,\ldots,x_n)$, up to a translation. There the field $\partial_i$ has the property. Let $(\rho_l)$ be a smooth partition of unity on $B$ subordinate to these neighbourhoods, and let $X_i^{(l)}$ be the fields on them. Put $X_i=\sum_l\rho_lX_i^{(l)}$, where each product is continued by $0$. Then $Dg(x)X_i(x)=\sum_l\rho_l(x)e_i=e_i$.
 
-  *Step 3.* Let $\varphi^i$ be the flow of $X_i$ on $B$. For $x\in B$ and $t\in\mathbb R$ the point $\varphi^i_t(x)$ is defined if and only if $g(x)+te_i\in Q$, and then $g(\varphi^i_t(x))=g(x)+te_i$. The derivative of $t\mapsto g(\varphi^i_t(x))$ is $Dg\,X_i=e_i$. So the formula holds where the flow is defined, and there $g(x)+te_i\in Q$. Suppose that the flow through $x$ is defined only up to a time $b>0$, and $g(x)+be_i\in Q$. The segment $K$ from $g(x)$ to $g(x)+be_i$ is a compact subset of $Q$. The points $\varphi^i_t(x)$ with $0\le t<b$ lie in $g^{-1}(K)$, which is compact, as $g$ is proper. This contradicts [[geo.manifolds.flow]] (d). Negative times are treated in the same way.
+  *Step 3.* For the flow $\varphi^i$ of $X_i$ on $B$, for $x\in B$ and $t\in\mathbb R$, the point $\varphi^i_t(x)$ is defined if and only if $g(x)+te_i\in Q$, and then $g(\varphi^i_t(x))=g(x)+te_i$. The derivative of $t\mapsto g(\varphi^i_t(x))$ is $Dg\,X_i=e_i$. So the formula holds where the flow is defined, and there $g(x)+te_i\in Q$. Suppose that the flow through $x$ is defined only up to a time $b>0$, and $g(x)+be_i\in Q$. The segment $K$ from $g(x)$ to $g(x)+be_i$ is a compact subset of $Q$. The points $\varphi^i_t(x)$ with $0\le t<b$ lie in $g^{-1}(K)$, which is compact, as $g$ is proper. This contradicts [[geo.manifolds.flow]] (d). Negative times are treated in the same way.
 
-  *Step 4.* The claim (b) holds. We identify $V$ with $Q$ by $\psi$. For $v\in Q$ and $x\in F=g^{-1}(0)$ let
+  *Step 4.* There is a diffeomorphism $\Psi:V\times F\to f^{-1}(V)$ with $f(\Psi(v,x))=v$ and $\Psi(y,x)=x$. We identify $V$ with $Q$ by $\psi$. For $v\in Q$ and $x\in F=g^{-1}(0)$ let
   $$\Psi(v,x)=\varphi^1_{v_1}\circ\cdots\circ\varphi^n_{v_n}(x).$$
   By the third step this is defined, since all points $(0,\ldots,0,v_i,\ldots,v_n)$ lie in $Q$, and $g(\Psi(v,x))=v$. It is smooth, and $\Psi(0,x)=x$. For $u\in B$ let
   $$\Xi(u)=\varphi^n_{-g_n(u)}\circ\cdots\circ\varphi^1_{-g_1(u)}(u).$$
@@ -66,12 +66,13 @@ steps:
   output: There are smooth vector fields $X_1,\ldots,X_n$ on $B$ with $Dg(x)X_i(x)=e_i$ for all $x\in B$.
   title: Lifted fields
 - id: s3
-  output: Let $\varphi^i$ be the flow of $X_i$ on $B$.
+  output: For the flow $\varphi^i$ of $X_i$ on $B$, for $x\in B$ and $t\in\mathbb R$, the point $\varphi^i_t(x)$
+    is defined if and only if $g(x)+te_i\in Q$, and then $g(\varphi^i_t(x))=g(x)+te_i$.
   title: The flows of the lifted fields
   after:
   - s2
 - id: s4
-  output: The claim (b) holds.
+  output: There is a diffeomorphism $\Psi:V\times F\to f^{-1}(V)$ with $f(\Psi(v,x))=v$ and $\Psi(y,x)=x$.
   title: The product
   after:
   - s3
@@ -94,3 +95,15 @@ hypotheses:
 - hypothesis: $N$ is connected
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Manifolds/Ehresmann.lean
+  declaration: Arche.Lessons.Manifolds.Ehresmann.ehresmann
+  scope: Parts (a), (b) and (c) for a smooth map with surjective derivatives and compact preimages of compact sets
+    between Hausdorff manifolds without boundary over finite-dimensional spaces, the source second countable. The
+    fibre is a submanifold (certified here from the local form of a submersion) with the smooth structure of its
+    adapted charts, and the map in (b) is a diffeomorphism of manifolds. As in the prose the coordinate directions
+    are lifted by a partition of unity, the flows exist as long as the image stays in the cube, because segments
+    have compact preimages, the two maps are the two compositions of flows, and (c) follows from two open sets.
+    The gluing uses Mathlib's lemma on smooth sections with values in convex sets, the maximal flow and its escape
+    property are TauCeti's; no Ehresmann theorem of a library is used. The final remark on R^2 without a point is
+    not formalised.

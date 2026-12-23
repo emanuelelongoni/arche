@@ -51,3 +51,13 @@ hypotheses:
 - hypothesis: $f$ is smooth
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Manifolds/FlatPoints.lean
+  declaration: Arche.Lessons.Manifolds.FlatPoints.flat_points
+  scope: 'For f smooth on an open set U of R^m with values in R^n and (k+1)n > m, the image of the set of points
+    where all partial derivatives of the orders 1 to k vanish has Lebesgue measure zero; the companion null_iff_cubes
+    shows that this is the definition by countably many cubes. The proof follows the two steps: the bound of order
+    k+1 from the certified Taylor theorem along segments and the maximum on a compact cube, then the count of the
+    nu^m small cubes and the limit. Distances are measured by the greatest coordinate, so the factor sqrt(m) does
+    not occur, and the derivative of order k+1 is bounded as a multilinear map instead of by its single partial
+    derivatives.'

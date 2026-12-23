@@ -2152,3 +2152,14 @@ import Arche.Lessons.Induction.NormalDegree
 import Arche.Lessons.Induction.Real
 import Arche.Lessons.Induction.Recognise
 import Arche.Lessons.Induction.Splitting
+import Arche.Lessons.LieGroups.Bch
+import Arche.Lessons.LieGroups.Derivative
+import Arche.Lessons.LieGroups.FalseSurjective
+import Arche.Lessons.LieGroups.FalseTorus
+import Arche.Lessons.LieGroups.Heisenberg
+import Arche.Lessons.LieGroups.Homomorphisms
+import Arche.Lessons.LieGroups.NoCharacters
+import Arche.Lessons.LieGroups.Polar
+import Arche.Lessons.LieGroups.Products
+import Arche.Lessons.LieGroups.Torus
+import Arche.Lessons.LieGroups.Winding

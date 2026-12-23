@@ -14,7 +14,7 @@ body: |-
 
   Use a norm with $\|XY\|\le\|X\|\|Y\|$ and $\|1\|=1$.
 
-  *Step 1.* If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$. We have $X^m-Y^m=\sum_{j=0}^{m-1}X^j(X-Y)Y^{m-1-j}$, and each term has a norm of at most $e^{c(m-1)/m}\|X-Y\|$.
+  *Step 1.* Let $c\ge0$. If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$. We have $X^m-Y^m=\sum_{j=0}^{m-1}X^j(X-Y)Y^{m-1-j}$, and each term has a norm of at most $e^{c(m-1)/m}\|X-Y\|$.
 
   *Step 2.* Part (a) holds. Let $X=e^{A/k}e^{B/k}$ and $Y=e^{(A+B)/k}$. Both have a norm of at most $e^{(\|A\|+\|B\|)/k}$. The power series give $X=1+\frac{A+B}k+O(k^{-2})$ and the same for $Y$. So $\|X-Y\|=O(k^{-2})$, and by the first step with $m=k$ we have $\|X^k-e^{A+B}\|=O(k^{-1})$.
 
@@ -31,7 +31,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$.
+  output: Let $c\ge0$.
   title: Powers of close matrices
 - id: s2
   output: Part (a) holds.
@@ -43,3 +43,9 @@ steps:
   title: The commutator
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LieGroups/Products.lean
+  declaration: Arche.Lessons.LieGroups.Products.products
+  scope: Both limits are proved for complex square matrices of every size, by the telescoping estimate for m-th
+    powers and the expansions of the exponentials to first and second order, in the order of the prose. The estimate
+    of step 1 is stated for c ≥ 0, which is the case used.

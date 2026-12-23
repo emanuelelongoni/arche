@@ -1,0 +1,44 @@
+id: ana.gamma.sine.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Integrate the cotangent
+gist: The logarithm of the product has the partial fractions of the cotangent as its derivative.
+body: |-
+  *The idea*
+
+  The derivative of $\ln\sin\pi x$ is $\pi\cot\pi x$.
+
+  *The argument*
+
+  Let $P_N(x)=\pi x\prod_{n\le N}\bigl(1-\frac{x^2}{n^2}\bigr)$.
+
+  *Step 1.* The formula holds for $0\le x<1$. For $x=0$ it is clear. By [[ana.gamma.cotangent]] $\pi\cot\pi t-\frac1t=\sum\frac{2t}{t^2-n^2}$, and the series converges uniformly for $0\le t\le x$, where the left side has the value $0$ at $0$. Integrate from $0$ to $x$. The left side gives $\ln\frac{\sin\pi x}{\pi x}$, and the $n$-th member gives $\ln\bigl(1-\frac{x^2}{n^2}\bigr)$.
+
+  *Step 2.* The formula holds for all $x$. If $x$ is an integer, both sides are $0$. We have $P_N(x)=\frac{\pi(-1)^N}{N!^2}\prod_{n=-N}^N(x+n)$. So for other $x$ $P_N(x+1)=P_N(x)\frac{x+N+1}{x-N}$, and the quotient tends to $-1$. As $\sin\pi(x+1)=-\sin\pi x$, the formula holds for $x+1$ exactly if it holds for $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.sine
+requires:
+- atom: ana.gamma.cotangent
+  capability: apply
+  reason: Compare the derivatives of the logarithms.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Integrate a series member by member.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for $0\le x<1$.
+  title: Between zero and one
+- id: s2
+  output: The formula holds for all $x$.
+  title: All real numbers
+  after:
+  - s1

@@ -1,0 +1,21 @@
+id: ana.gamma.reflection.comparison
+kind: comparison
+cluster: ana-gamma
+status: draft
+title: Zeros or integrals
+gist: One proof compares zeros, and the other one computes an integral that is useful by itself.
+body: |-
+  The proof [[ana.gamma.reflection.proof-by-products]] explains the formula: the zeros of the sine are divided between $\frac1{\Gamma(x)}$ and $\frac1{\Gamma(1-x)}$. It needs $\Gamma$ as a limit of products.
+
+  The proof [[ana.gamma.reflection.proof-by-an-integral]] needs no products. It computes $\int_0^\infty\frac{s^{x-1}}{1+s}ds$ directly, and it shows that the value is a sum of partial fractions. Both proofs use the cotangent, the first one through the product for the sine.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- ana.gamma.reflection.proof-by-products
+- ana.gamma.reflection.proof-by-an-integral
+requires:
+- atom: ana.gamma.reflection
+  capability: read
+  reason: Know the reflection formula.

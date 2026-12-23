@@ -1,0 +1,17 @@
+id: ana.gamma.sine
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Euler's product for the sine
+gist: The sine is a product over its zeros, like a polynomial.
+body: |-
+  For every real $x$
+  $$\sin\pi x=\pi x\prod_{n=1}^\infty\Bigl(1-\frac{x^2}{n^2}\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.cotangent
+  capability: read
+  reason: Know the partial fractions of the cotangent.

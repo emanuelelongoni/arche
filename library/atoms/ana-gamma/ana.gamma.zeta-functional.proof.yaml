@@ -1,0 +1,55 @@
+id: ana.gamma.zeta-functional.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Fold the integral at one
+gist: The integral of the theta function from zero to infinity is folded at one by the symmetry.
+body: |-
+  *The idea*
+
+  This is Riemann's proof. Each power $n^{-s}$ is an integral of $e^{-\pi n^2t}$.
+
+  *The argument*
+
+  *Step 1.* For $s>1$ the left side is $\int_0^\infty t^{s/2-1}\omega(t)\,dt$. Put $u=\pi n^2t$ in the integral for $\Gamma\bigl(\frac s2\bigr)$. This gives $\pi^{-s/2}\Gamma\bigl(\frac s2\bigr)n^{-s}=\int_0^\infty t^{s/2-1}e^{-\pi n^2t}dt$. Add over $n$; as everything is positive, [[ana.measure.monotone]] allows this.
+
+  *Step 2.* The formula holds. We have $\theta=1+2\omega$. So [[ana.gamma.theta]] says $\omega\bigl(\frac1t\bigr)=\sqrt t\,\omega(t)+\frac{\sqrt t-1}2$. In the part from $0$ to $1$ replace $t$ by $\frac1t$:
+  $$\int_0^1t^{s/2-1}\omega(t)\,dt=\int_1^\infty t^{-s/2-1}\omega\Bigl(\frac1t\Bigr)dt=\int_1^\infty t^{(1-s)/2-1}\omega(t)\,dt+\frac12\int_1^\infty\bigl(t^{-(s+1)/2}-t^{-s/2-1}\bigr)dt.$$
+  For $s>1$ the last term is $\frac12\bigl(\frac2{s-1}-\frac2s\bigr)=\frac1{s(s-1)}$.
+
+  *Step 3.* The right side has the properties. For $t\ge1$ we have $\omega(t)\le\sum_{n\ge1}e^{-\pi nt}\le2e^{-\pi t}$. So the integral converges for every real $s$. The numbers $s(s-1)$ and the sum of the two powers do not change if one replaces $s$ by $1-s$. $\blacksquare$
+
+  *Remarks*
+
+  The formula is used to define $\zeta(s)$ for the real numbers $s<1$ with $s\ne0$ for which $\Gamma\bigl(\frac s2\bigr)$ has a meaning by the recursion.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.zeta-functional
+requires:
+- atom: ana.gamma.theta
+  capability: apply
+  reason: Replace a small argument by a large one.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Exchange the sum and the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $s>1$ the left side is $\int_0^\infty t^{s/2-1}\omega(t)\,dt$.
+  title: An integral
+- id: s2
+  output: The formula holds.
+  title: Fold it
+  after:
+  - s1
+- id: s3
+  output: The right side has the properties.
+  title: Symmetry

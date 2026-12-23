@@ -1,0 +1,23 @@
+id: ana.gamma.bernoulli
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Bernoulli numbers and sums of powers
+gist: One sequence of rational numbers gives the formulas for all sums of powers.
+body: |-
+  Define rational numbers $B_0,B_1,\ldots$ by $B_0=1$ and $\sum_{k=0}^{n-1}\binom nkB_k=0$ for $n\ge2$. So $B_1=-\frac12$, $B_2=\frac16$, $B_3=0$, $B_4=-\frac1{30}$. Let $B_n(x)=\sum_{k=0}^n\binom nkB_kx^{n-k}$.
+
+  (a) $B_n'(x)=nB_{n-1}(x)$ and $\int_0^1B_n(x)\,dx=0$ for $n\ge1$.
+
+  (b) $B_n(x+1)-B_n(x)=nx^{n-1}$ for $n\ge1$. So for integers $k\ge1$ and $N\ge1$
+  $$1^k+2^k+\cdots+(N-1)^k=\frac{B_{k+1}(N)-B_{k+1}}{k+1}.$$
+
+  (c) $B_n(1-x)=(-1)^nB_n(x)$. So $B_n=0$ for all odd $n\ge3$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know binomial coefficients.

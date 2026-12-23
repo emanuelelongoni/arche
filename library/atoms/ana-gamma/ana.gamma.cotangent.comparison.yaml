@@ -1,0 +1,21 @@
+id: ana.gamma.cotangent.comparison
+kind: comparison
+cluster: ana-gamma
+status: draft
+title: A computation and a trick
+gist: The Fourier series finds the formula, and the trick proves it once it is known.
+body: |-
+  The proof [[ana.gamma.cotangent.proof-by-fourier-series]] can be used without knowing the result. It rests on a theorem on the convergence of Fourier series.
+
+  The proof [[ana.gamma.cotangent.proof-by-doubling]] needs only continuity and the fact that a continuous periodic function has a largest value. One must know the formula before. Its idea appears again and again: two functions with the same poles and the same symmetries have a difference without poles, and symmetry leaves no room for it.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- ana.gamma.cotangent.proof-by-fourier-series
+- ana.gamma.cotangent.proof-by-doubling
+requires:
+- atom: ana.gamma.cotangent
+  capability: read
+  reason: Know the partial fractions of the cotangent.

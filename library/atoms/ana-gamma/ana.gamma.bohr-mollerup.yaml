@@ -1,0 +1,17 @@
+id: ana.gamma.bohr-mollerup
+kind: statement
+cluster: ana-gamma
+status: draft
+title: The theorem of Bohr and Mollerup
+gist: The Gamma function is the only extension of the factorials with a convex logarithm.
+body: |-
+  Let $f:(0,\infty)\to(0,\infty)$ satisfy $f(1)=1$ and $f(x+1)=xf(x)$ for all $x$, and let $\ln f$ be convex. Then $f=\Gamma$. For every $x>0$
+  $$\Gamma(x)=\lim_{n\to\infty}\frac{n!\,n^x}{x(x+1)\cdots(x+n)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know the recursion and the convexity.

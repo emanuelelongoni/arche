@@ -1,0 +1,45 @@
+id: ana.integral.gaussian.proof-by-the-reflection-formula
+kind: proof
+cluster: ana-gamma
+status: draft
+title: The Gamma function at one half
+gist: The reflection formula at its middle point gives the square of the integral.
+body: |-
+  *The idea*
+
+  At $x=\frac12$ the two factors in the reflection formula are equal.
+
+  *The argument*
+
+  *Step 1.* We have $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$. By [[ana.gamma.reflection]] $\Gamma\bigl(\frac12\bigr)^2=\frac\pi{\sin(\pi/2)}=\pi$, and $\Gamma\bigl(\frac12\bigr)>0$.
+
+  *Step 2.* The integral is $\Gamma\bigl(\frac12\bigr)$. With $t=x^2$ we get $\Gamma\bigl(\frac12\bigr)=\int_0^\infty t^{-1/2}e^{-t}dt=2\int_0^\infty e^{-x^2}dx$, and $e^{-x^2}$ is even. $\blacksquare$
+
+  *Remarks*
+
+  The reflection formula was proved from the partial fractions of the cotangent, so the argument is not a circle. Here $\pi$ comes from the period of the sine and not from the area of a disc.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.integral.gaussian
+requires:
+- atom: ana.gamma.reflection
+  capability: apply
+  reason: Take the point one half.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$.
+  title: The value at one half
+- id: s2
+  output: The integral is $\Gamma\bigl(\frac12\bigr)$.
+  title: The substitution
+  after:
+  - s1

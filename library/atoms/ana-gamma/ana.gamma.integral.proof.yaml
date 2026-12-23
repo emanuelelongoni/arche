@@ -1,0 +1,48 @@
+id: ana.gamma.integral.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Integrate by parts and compare means
+gist: One integration by parts gives the recursion, and the inequality between two means gives convexity.
+body: |-
+  *The idea*
+
+  Near $0$ the factor $t^{x-1}$ matters, and for large $t$ the factor $e^{-t}$.
+
+  *The argument*
+
+  *Step 1.* The integral converges. On $(0,1]$ the function is at most $t^{x-1}$, and $\int_0^1t^{x-1}dt=\frac1x$. For large $t$ we have $t^{x-1}\le e^{t/2}$, and $\int_1^\infty e^{-t/2}dt$ converges. As the function is positive, so is $\Gamma(x)$.
+
+  *Step 2.* Part (a) holds. We have
+  $$\int_0^\infty t^xe^{-t}dt=\bigl[-t^xe^{-t}\bigr]_0^\infty+x\int_0^\infty t^{x-1}e^{-t}dt.$$
+  The boundary terms are $0$. Further $\int_0^\infty e^{-t}dt=1$.
+
+  *Step 3.* Part (b) holds. For positive numbers $a,b$ we have $a^{1-\lambda}b^\lambda\le(1-\lambda)a+\lambda b$, because the logarithm is concave. Take $a=\frac{t^{x-1}e^{-t}}{\Gamma(x)}$ and $b=\frac{t^{y-1}e^{-t}}{\Gamma(y)}$, and integrate over $t$. The right side becomes $1$. The left side becomes $\Gamma((1-\lambda)x+\lambda y)$ divided by $\Gamma(x)^{1-\lambda}\Gamma(y)^\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.integral
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Lower the exponent by one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral converges.
+  title: Convergence
+- id: s2
+  output: Part (a) holds.
+  title: The recursion
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Convexity
+  after:
+  - s1

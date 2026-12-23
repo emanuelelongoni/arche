@@ -1,0 +1,22 @@
+id: ana.gamma.zeta-even
+kind: statement
+cluster: ana-gamma
+status: draft
+title: Euler's values of the zeta function
+gist: The sum of the reciprocal even powers is a rational multiple of a power of π.
+body: |-
+  For every integer $k\ge1$
+  $$\sum_{n=1}^\infty\frac1{n^{2k}}=(-1)^{k+1}\frac{(2\pi)^{2k}B_{2k}}{2\,(2k)!}.$$
+  So the sums for the exponents $2$, $4$, $6$ are $\frac{\pi^2}6$, $\frac{\pi^4}{90}$, $\frac{\pi^6}{945}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.bernoulli
+  capability: read
+  reason: Know Bernoulli numbers.
+relations:
+- relation: generalises
+  target: ana.series.basel
+  reason: There the exponent is two.

@@ -1,0 +1,20 @@
+id: ana.gamma.eg-euler-constant
+kind: example
+cluster: ana-gamma
+status: draft
+title: Euler's constant from ten summands
+gist: With three corrections the first ten summands give five digits of Euler's constant.
+body: |-
+  Let $H_n=1+\frac12+\cdots+\frac1n$ and $\gamma=\lim(H_n-\ln n)$. Use [[ana.gamma.euler-maclaurin]] for $f(x)=\frac1x$ on $[n,N]$ with $m=4$, and let $N\to\infty$. As $B_1=-\frac12$, $B_2=\frac16$, $B_3=0$, $B_4=-\frac1{30}$,
+  $$\gamma=H_n-\ln n-\frac1{2n}+\frac1{12n^2}-\frac1{120n^4}+R,\qquad R=-\int_n^\infty B_4(\{x\})\frac{dx}{x^5}.$$
+  On $[0,1]$ we have $B_4(x)=x^2(1-x)^2-\frac1{30}$, so $|B_4(x)|\le\frac1{30}$ and $|R|\le\frac1{120n^4}$.
+
+  For $n=10$ we have $H_{10}=\frac{7381}{2520}=2.92896825\ldots$ and $\ln10=2.30258509\ldots$. So $\gamma$ lies between $0.5772148$ and $0.5772165$. Without the corrections $H_{10}-\ln10=0.626\ldots$ is wrong already in the first digit.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.euler-maclaurin
+  capability: apply
+  reason: Compare a sum with an integral.

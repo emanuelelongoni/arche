@@ -1,0 +1,48 @@
+id: ana.gamma.cotangent.proof-by-doubling
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Herglotz's trick
+gist: Both sides satisfy the same equation under halving, and a continuous function that does so cannot have a positive
+  maximum.
+body: |-
+  *The idea*
+
+  Let $f$ and $g$ be the two sides. They have the same period, the same poles and the same rule for halving. So $h=f-g$ has no poles and the same rule, and this is possible only for $h=0$.
+
+  *The argument*
+
+  *Step 1.* Both sides have the period $1$, are odd, and satisfy $f\bigl(\frac x2\bigr)+f\bigl(\frac{x+1}2\bigr)=2f(x)$. For $\pi\cot\pi x$ the last rule is $\cot\alpha-\tan\alpha=2\cot2\alpha$ with $\alpha=\frac{\pi x}2$. Let $g_N(x)=\sum_{n=-N}^N\frac1{x+n}$. Then $g_N(x+1)-g_N(x)=\frac1{x+N+1}-\frac1{x-N}\to0$, and $g_N$ is odd. Finally
+  $$g_N\Bigl(\frac x2\Bigr)+g_N\Bigl(\frac{x+1}2\Bigr)=\sum_{n=-N}^N\Bigl(\frac2{x+2n}+\frac2{x+2n+1}\Bigr)=2g_{2N}(x)+\frac2{x+2N+1}.$$
+
+  *Step 2.* With $h(n)=0$ for integers $n$ the function $h=f-g$ is continuous on $\mathbb R$. For $|x|\le\frac12$ the series $\sum\frac{2x}{x^2-n^2}$ converges uniformly, since its members are at most $\frac1{n^2-1/4}$. So it is continuous there with the value $0$ at $0$. The same bound for $|x|\le M$ and $n>2M$ shows that $g$ is continuous outside the integers. Further $\pi\cot\pi x-\frac1x\to0$ for $x\to0$. So $h(x)\to0$ for $x\to0$, and the period does the rest.
+
+  *Step 3.* We have $h=0$. By continuity the rule $h\bigl(\frac x2\bigr)+h\bigl(\frac{x+1}2\bigr)=2h(x)$ holds for all $x$. As $h$ is continuous with period $1$, it has a largest value $m=h(x_0)$. Both summands on the left are at most $m$, and their sum is $2m$. So $h\bigl(\frac{x_0}2\bigr)=m$. Repeat this: $h\bigl(\frac{x_0}{2^k}\bigr)=m$ for all $k$. So $m=h(0)=0$. As $h$ is odd, its smallest value is $0$ too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.cotangent
+requires:
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Know that a uniform limit of continuous functions is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both sides have the period $1$, are odd, and satisfy $f\bigl(\frac x2\bigr)+f\bigl(\frac{x+1}2\bigr)=2f(x)$.
+  title: Common properties
+- id: s2
+  output: With $h(n)=0$ for integers $n$ the function $h=f-g$ is continuous on $\mathbb R$.
+  title: The difference is continuous
+  after:
+  - s1
+- id: s3
+  output: We have $h=0$.
+  title: The difference is zero
+  after:
+  - s2

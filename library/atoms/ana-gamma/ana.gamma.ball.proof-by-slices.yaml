@@ -1,0 +1,42 @@
+id: ana.gamma.ball.proof-by-slices
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Slices are balls
+gist: Each slice of a ball is a ball of one dimension less, and the slices add up to a Beta integral.
+body: |-
+  *The idea*
+
+  At the height $t$ the slice of the unit ball has the radius $\sqrt{1-t^2}$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge2$ we have $V_n=V_{n-1}\frac{\sqrt\pi\,\Gamma(\frac{n+1}2)}{\Gamma(\frac n2+1)}$. By [[ana.measure.fubini]] $V_n=V_{n-1}\int_{-1}^1(1-t^2)^{(n-1)/2}dt$. With $s=t^2$ this integral is $\int_0^1s^{-1/2}(1-s)^{(n-1)/2}ds$. Use [[ana.gamma.beta]] and $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$.
+
+  *Step 2.* The formula holds by induction. For $n=1$ we have $\Gamma\bigl(\frac32\bigr)=\frac{\sqrt\pi}2$ and $V_1=2$. The step from $n-1$ to $n$ is the first step, since the formula for $n-1$ has the denominator $\Gamma\bigl(\frac{n-1}2+1\bigr)=\Gamma\bigl(\frac{n+1}2\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.ball
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compute a volume from its slices.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Compute the integral over the slices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge2$ we have $V_n=V_{n-1}\frac{\sqrt\pi\,\Gamma(\frac{n+1}2)}{\Gamma(\frac n2+1)}$.
+  title: One dimension less
+- id: s2
+  output: The formula holds by induction.
+  title: All dimensions
+  after:
+  - s1

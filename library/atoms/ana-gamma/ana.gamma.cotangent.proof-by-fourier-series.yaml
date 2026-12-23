@@ -1,0 +1,44 @@
+id: ana.gamma.cotangent.proof-by-fourier-series
+kind: proof
+cluster: ana-gamma
+status: draft
+title: The Fourier series of a cosine
+gist: Continue a piece of a cosine periodically, and read its Fourier series at the corner.
+body: |-
+  *The idea*
+
+  A cosine with the wrong period, cut off and repeated, has the numbers $\frac1{x^2-n^2}$ in its Fourier coefficients.
+
+  *The argument*
+
+  *Step 1.* Let $f$ be the function with period $1$ and $f(t)=\cos(\pi x(2t-1))$ for $0\le t\le1$; then $\hat f(n)=\frac{\sin\pi x}\pi\cdot\frac x{x^2-n^2}$. It is continuous, since $f(0)=f(1)$. With $u=2t-1$
+  $$\hat f(n)=\frac{(-1)^n}2\int_{-1}^1\cos(\pi xu)e^{-\pi inu}du=(-1)^n\int_0^1\cos(\pi xu)\cos(\pi nu)\,du.$$
+  The last integral is $\frac12\Bigl(\frac{\sin\pi(x+n)}{\pi(x+n)}+\frac{\sin\pi(x-n)}{\pi(x-n)}\Bigr)$, and $\sin\pi(x\pm n)=(-1)^n\sin\pi x$.
+
+  *Step 2.* The formula holds. The sum of the $|\hat f(n)|$ converges. By [[ana.fourier.smooth]] (a) $f(0)=\sum\hat f(n)$, that is,
+  $$\cos\pi x=\frac{\sin\pi x}\pi\Bigl(\frac1x+\sum_{n\ge1}\frac{2x}{x^2-n^2}\Bigr).$$
+  Divide by $\frac{\sin\pi x}\pi\ne0$. The last form in the statement follows from $\frac1{x+n}+\frac1{x-n}=\frac{2x}{x^2-n^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.cotangent
+requires:
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Know that the Fourier series converges to the function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be the function with period $1$ and $f(t)=\cos(\pi x(2t-1))$ for $0\le t\le1$; then $\hat f(n)=\frac{\sin\pi
+    x}\pi\cdot\frac x{x^2-n^2}$.
+  title: The coefficients
+- id: s2
+  output: The formula holds.
+  title: The value at the corner
+  after:
+  - s1

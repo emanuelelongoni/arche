@@ -1,0 +1,39 @@
+id: ana.gamma.beta.proof-by-a-double-integral
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Integrate over all sums
+gist: The product of two Gamma values is an integral over two variables, which one orders by their sum.
+body: |-
+  *The idea*
+
+  In $e^{-s}e^{-t}$ only the sum $u=s+t$ matters.
+
+  *The argument*
+
+  *Step 1.* We have $\Gamma(x)\Gamma(y)=\int_0^\infty\int_s^\infty s^{x-1}(u-s)^{y-1}e^{-u}\,du\,ds$. For fixed $s$ put $t=u-s$ in the integral for $\Gamma(y)$.
+
+  *Step 2.* The formula holds. All functions are positive, so by [[ana.measure.fubini]] the double integral is $\int_0^\infty e^{-u}\int_0^us^{x-1}(u-s)^{y-1}ds\,du$. With $s=uv$ the inner integral is $u^{x+y-1}\int_0^1v^{x-1}(1-v)^{y-1}dv$. The remaining integral over $u$ is $\Gamma(x+y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.beta
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the order of integration.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Gamma(x)\Gamma(y)=\int_0^\infty\int_s^\infty s^{x-1}(u-s)^{y-1}e^{-u}\,du\,ds$.
+  title: One double integral
+- id: s2
+  output: The formula holds.
+  title: The other order
+  after:
+  - s1

@@ -1,0 +1,50 @@
+id: grp.small-simple.synthemes.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: Hexagons
+gist: Two synthemes without a common pair form a hexagon, and the remaining nine pairs can be completed in only
+  one way.
+body: |-
+  *The idea*
+
+  Draw the six points and the pairs as edges. A syntheme is a set of three edges that contains each point once.
+
+  *The argument*
+
+  *Step 1.* Two synthemes $s,t$ without a common pair lie in exactly one pentad. The edges of $s$ and $t$ together form cycles with an even number of edges, at least $4$. As there are $6$ points, they form one hexagon $x_1x_2x_3x_4x_5x_6$. The other nine pairs are the three long diagonals $x_ix_{i+3}$ and the sides of the triangles $x_1x_3x_5$ and $x_2x_4x_6$. A syntheme formed of these contains an odd number of long diagonals. The three long diagonals together leave two triangles, which contain no syntheme. So the three remaining synthemes contain one long diagonal each. The long diagonal $x_1x_4$ is completed only by $x_3x_5$ and $x_2x_6$, and similarly for the others. These three synthemes contain all nine pairs once.
+
+  *Step 2.* Part (a) holds. There are $5\cdot3=15$ synthemes. The syntheme $\{12,34,56\}$ has a common pair with $6$ other ones, two for each pair. So it has no common pair with $8$ ones. So there are $\frac{15\cdot8}2=60$ pairs of synthemes without a common pair, and each pentad contains $10$ of them. By the first step there are $6$ pentads. A pentad with the syntheme $s$ contains $4$ of the $8$ synthemes without a common pair with $s$. So $s$ lies in $2$ pentads. Two different pentads have at most one common syntheme by the first step. There are $15$ pairs of pentads and $15$ synthemes that lie in two pentads each. So any two pentads have exactly one in common.
+
+  *Step 3.* A transposition $\tau=(1\,2)$ fixes no pentad. So it acts on $Y$ as a product of three disjoint transpositions. Let $T$ be a pentad with $\tau T=T$. Let $s\in T$ contain the pair $13$. Then $s=\{13,2a,bc\}$, and $\tau s=\{23,1a,bc\}\in T$ is another syntheme that contains $bc$. This contradicts the definition of a pentad.
+
+  *Step 4.* Part (b) holds. If a permutation $\sigma$ of $X$ fixes all pentads, it fixes all synthemes, since each one is the only common element of two pentads. Each pair is the only common pair of two synthemes that contain it. So $\sigma$ fixes all pairs, and so all points. So the homomorphism is injective, and both groups have $720$ elements. An inner automorphism maps transpositions to transpositions, so this automorphism is not inner. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.small-simple.synthemes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two synthemes $s,t$ without a common pair lie in exactly one pentad.
+  title: Completing two synthemes
+- id: s2
+  output: Part (a) holds.
+  title: Counting
+  after:
+  - s1
+- id: s3
+  output: A transposition $\tau=(1\,2)$ fixes no pentad.
+  title: Transpositions
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The isomorphism
+  after:
+  - s3

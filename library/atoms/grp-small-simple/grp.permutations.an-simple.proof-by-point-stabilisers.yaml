@@ -1,0 +1,48 @@
+id: grp.permutations.an-simple.proof-by-point-stabilisers
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: Fix a point and go down one degree
+gist: A normal subgroup contains a permutation that fixes a point, and then the smaller alternating group does the
+  work.
+body: |-
+  *The idea*
+
+  The permutations in $A_n$ that fix a point $i$ form a copy of $A_{n-1}$. A normal subgroup of $A_n$ meets it in a normal subgroup, which is trivial or everything.
+
+  *The argument*
+
+  Let $n\ge6$ and let $N\ne1$ be a normal subgroup of $A_n$.
+
+  *Step 1.* $N$ contains a permutation different from the identity that fixes a point. Let $\sigma\in N$ with $\sigma\ne1$, and let $j=\sigma(i)\ne i$. As $n\ge5$, there is a point $k$ different from $i$, $j$ and $\sigma(j)$. Let $\tau$ be the $3$-cycle $i\mapsto j\mapsto k\mapsto i$. The permutation $\rho=(\sigma\tau\sigma^{-1})\tau^{-1}=\sigma\,(\tau\sigma^{-1}\tau^{-1})$ is in $N$. The $3$-cycle $\sigma\tau\sigma^{-1}$ sends $j=\sigma(i)$ to $\sigma(j)$, and $\tau$ sends $j$ to $k\ne\sigma(j)$. So $\rho\ne1$. It moves only points among $i,j,k,\sigma(i),\sigma(j),\sigma(k)$. As $\sigma(i)=j$, these are at most $5<n$ points.
+
+  *Step 2.* $N=A_n$. We use induction on $n$; the case $n=5$ is [[grp.permutations.a5-simple]]. Let $H_i\cong A_{n-1}$ be the group of the elements of $A_n$ that fix $i$. By the first step $N\cap H_i\ne1$ for some $i$. It is normal in $H_i$, which is simple by the induction hypothesis. So $H_i\subseteq N$. The group $H_i$ contains a $3$-cycle, and all $3$-cycles are conjugate in $A_n$. So $N$ contains all $3$-cycles, which generate $A_n$. $\blacksquare$
+
+  *Remarks*
+
+  No cycle types are listed. The method is typical for permutation groups: find an element that moves few points, and pass to the stabiliser of a point.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.permutations.an-simple
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Start the induction at degree five.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $N$ contains a permutation different from the identity that fixes a point.
+  title: A permutation with a fixed point
+- id: s2
+  output: $N=A_n$.
+  title: Induction
+  after:
+  - s1

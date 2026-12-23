@@ -1,0 +1,48 @@
+id: grp.small-simple.extension.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: Only two double cosets
+gist: A doubly transitive group is one stabiliser and one double coset, and the relation of order three controls
+  all products.
+body: |-
+  *The idea*
+
+  One must show that products of the form $xgx$ do not lead out of $G\cup GxG$.
+
+  *The argument*
+
+  *Step 1.* $G^*$ is a group. As $x=x^{-1}$, it contains the inverses. We have to show $xGx\subseteq G^*$. As $G$ is transitive on ordered pairs of points, $H$ is transitive on $\Omega\setminus a$. So $G=H\cup HtH$: for $g\in G\setminus H$ there is $h\in H$ with $ht(a)=g(a)$, so $(ht)^{-1}g\in H$. Now $xHx=H\subseteq G$. From $(tx)^3=1$ and $t^2=x^2=1$ we get $xtx=txt$. So
+  $$xHtHx=(xHx)(xtx)(xHx)=H\,txt\,H\subseteq GxG.$$
+
+  *Step 2.* The stabiliser of $\omega$ in $G^*$ is $G$. Elements of $G$ fix $\omega$. An element $gxg'$ sends $\omega$ to $g(x(\omega))=g(a)\in\Omega$.
+
+  *Step 3.* $G^*$ is $(k+1)$-transitive, and the order is as stated. $G^*$ is transitive, since $G$ is transitive on $\Omega$ and $x$ sends $\omega$ to $a$. The stabiliser $G$ of $\omega$ is $k$-transitive on the other points. Use [[grp.permutations.k-transitive-by-stabilisers]]. The order is the length of the orbit times the order of the stabiliser. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.small-simple.extension
+requires:
+- atom: grp.permutations.k-transitive-by-stabilisers
+  capability: apply
+  reason: Test transitivity in the stabiliser of a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G^*$ is a group.
+  title: A group
+- id: s2
+  output: The stabiliser of $\omega$ in $G^*$ is $G$.
+  title: The stabiliser
+  after:
+  - s1
+- id: s3
+  output: $G^*$ is $(k+1)$-transitive, and the order is as stated.
+  title: Transitivity
+  after:
+  - s2

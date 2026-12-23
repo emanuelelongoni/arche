@@ -1,0 +1,19 @@
+id: prob.learning.false-memory
+kind: refuted-claim
+cluster: prob-learning
+status: draft
+title: Does a perfect fit to the examples mean a small error?
+gist: A rule that is right on a very long list of examples should be right almost always.
+body: For all $\varepsilon,\delta$ with $0<\varepsilon,\delta<1$ there is $n$ with the following property. Let $(X,\mu)$
+  be a probability space, let $f:X\to\{0,1\}$ be measurable, and let $x_1,\ldots,x_n$ be independent random points
+  with the distribution $\mu$. Let a measurable function $g:X\to\{0,1\}$ be computed from the examples $(x_i,f(x_i))$
+  by any rule for which always $g(x_i)=f(x_i)$ for all $i$. Then $\mu(\{g\ne f\})\le\varepsilon$ with a probability
+  of at least $1-\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know random points on a probability space.

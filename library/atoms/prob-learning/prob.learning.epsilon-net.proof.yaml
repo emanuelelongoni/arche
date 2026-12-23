@@ -1,0 +1,83 @@
+id: prob.learning.epsilon-net.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: A second sample would hit often
+gist: If the first sample misses a large set, a second sample hits it often, and random exchanges make this combination
+  very rare.
+body: |-
+  *The idea*
+
+  As for uniform frequencies, a second sample reduces the question to $2m$ points. Here the first sample has no point at all in the set, and the probability of this after random exchanges is a pure power of $\frac12$.
+
+  *The argument*
+
+  Let $x'_1,\ldots,x'_m$ be a second sample, independent of the first. Let $E'$ be the event that some $A\in\mathcal C$ contains none of the $x_i$ and at least $\frac{\varepsilon m}2$ of the $x'_i$.
+
+  *Step 1.* If $m\ge\frac8\varepsilon$, then $P(E)\le2P(E')$. List the class, fix a first sample in $E$, and let $A$ be the first set in the list with $\mu(A)\ge\varepsilon$ that contains none of its points. Let $Y$ be the number of $i$ with $x'_i\in A$. Its expectation is $m\mu(A)$, and its variance is at most $m\mu(A)$. By [[prob.finite.markov-chebyshev]]
+  $$P\Bigl(Y<\frac{m\mu(A)}2\Bigr)\le\frac{m\mu(A)}{(m\mu(A)/2)^2}=\frac4{m\mu(A)}\le\frac4{m\varepsilon}\le\frac12.$$
+  So with a probability of at least $\frac12$ we have $Y\ge\frac{m\mu(A)}2\ge\frac{\varepsilon m}2$. Integrate over the first sample with [[ana.measure.fubini]].
+
+  *Step 2.* Let the $2m$ points be fixed, and for each $i$ exchange $x_i$ and $x'_i$ with probability $\frac12$, independently. After this the event $E'$ has a probability of at most $\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$. Whether $A$ has the property in $E'$ depends only on which of the $2m$ points belong to $A$. So at most $\pi_{\mathcal C}(2m)$ cases have to be considered. For one $A$ let $I$ be the set of all $i$ with $x_i\in A$ or $x'_i\in A$. If $|I|<\frac{\varepsilon m}2$, or if for some $i$ both points belong to $A$, the property never holds. Otherwise each pair with $i\in I$ has to be in one of its two orders, and this has the probability $2^{-|I|}\le2^{-\varepsilon m/2}$.
+
+  *Step 3.* Part (a) holds. Exchanges do not change the joint distribution of the $2m$ points. So $P(E')$ is the mean over all exchanges of the probability after the exchange. By the second step, used for each choice of the points, $P(E')\le\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$. Combine this with the first step.
+
+  *Step 4.* Part (b) holds. Let $u=\frac{13}\varepsilon>13$ and $m_0=\frac{8d}\varepsilon\log_2u$. As $\log_2u>3$, the condition $m\ge m_0$ implies $m\ge\frac8\varepsilon$ and $2m\ge d$. By (a) and [[prob.learning.growth]] it suffices to show
+  $$\frac{\varepsilon m}4\ge\log_2\frac2\delta\qquad\text{and}\qquad\frac{\varepsilon m}4\ge d\log_2\frac{2em}d.$$
+  The first is assumed. For the second let $\psi(m)=\frac{\varepsilon m}4-d\log_2\frac{2em}d$ for real $m>0$. Then $\psi'(m)=\frac\varepsilon4-\frac d{m\ln2}$, which is positive for $m>\frac{6d}\varepsilon$, and $m_0>\frac{6d}\varepsilon$. By [[ana.deriv.sign]] it remains to show $\psi(m_0)\ge0$, that is,
+  $$2\log_2u\ge\log_2\Bigl(\frac{16e}\varepsilon\log_2u\Bigr),\qquad\text{or}\qquad13u\ge16e\log_2u.$$
+  For $u=13$ the left side is $169$ and the right side is less than $161$. For $u\ge13$ the derivative of the left side is $13$, and that of the right side is $\frac{16e}{u\ln2}<5$. So the inequality holds for all $u\ge13$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.epsilon-net
+requires:
+- atom: prob.learning.growth
+  capability: apply
+  reason: Bound the number of traces on both samples by a power.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that the second sample hits a large set often.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Fix the first sample and integrate over the second.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Compare a linear function with a logarithm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m\ge\frac8\varepsilon$, then $P(E)\le2P(E')$.
+  title: The second sample ;
+- id: s2
+  output: Let the $2m$ points be fixed, and for each $i$ exchange $x_i$ and $x'_i$ with probability $\frac12$, independently.
+  title: Random exchanges for fixed points ;
+- id: s3
+  output: Part (a) holds.
+  title: The first bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The sample size
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\mathcal C$ is countable and its sets are measurable.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $0<\varepsilon<1$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: The points are independent with the same distribution.
+  used_in:
+  - s1
+  - s3

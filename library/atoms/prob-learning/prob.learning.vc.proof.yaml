@@ -1,0 +1,78 @@
+id: prob.learning.vc.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: Compare with a second sample and exchange at random
+gist: A second sample replaces the unknown probabilities, and random exchanges between the samples leave only finitely
+  many sets.
+body: |-
+  *The idea*
+
+  The class may be infinite, but on $2n$ points it has only $\pi_{\mathcal C}(2n)$ traces. To reach a statement about finitely many points, the number $\mu(A)$ is replaced by the frequency in a second sample.
+
+  *The argument*
+
+  Let $x'_1,\ldots,x'_n$ be further points, so that all $2n$ points are independent with the distribution $\mu$. Let $\mu'_n$ be the frequencies for the second sample. Put $\Delta=\sup_{A\in\mathcal C}|\mu_n(A)-\mu(A)|$ and $\Delta'=\sup_{A\in\mathcal C}|\mu_n(A)-\mu'_n(A)|$.
+
+  *Step 1.* If $n\varepsilon^2\ge2$, then $P(\Delta>\varepsilon)\le2P(\Delta'>\frac\varepsilon2)$. List the class as $A_1,A_2,\ldots$ Fix a first sample with $\Delta>\varepsilon$, and let $A$ be the first set in the list with $|\mu_n(A)-\mu(A)|>\varepsilon$. The number $\mu'_n(A)$ is the mean of $n$ independent variables with the values $0$ and $1$, the expectation $\mu(A)$ and a variance of at most $\frac14$. By [[prob.finite.markov-chebyshev]]
+  $$P\Bigl(|\mu'_n(A)-\mu(A)|\ge\frac\varepsilon2\Bigr)\le\frac{1/4}{n\varepsilon^2/4}=\frac1{n\varepsilon^2}\le\frac12$$
+  for the choice of the second sample. In the opposite case $|\mu_n(A)-\mu'_n(A)|>\frac\varepsilon2$. So for each such first sample $\Delta'>\frac\varepsilon2$ has at least the probability $\frac12$. Integrate over the first sample with [[ana.measure.fubini]].
+
+  *Step 2.* Let $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ be fixed points and let $\sigma_1,\ldots,\sigma_n$ be independent random signs. Then
+  $$P_\sigma\Bigl(\sup_{A\in\mathcal C}\Bigl|\frac1n\sum_{i=1}^n\sigma_i\bigl(1_A(x_i)-1_A(x'_i)\bigr)\Bigr|>\frac\varepsilon2\Bigr)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}.$$
+  The sum depends only on the values of $1_A$ at the $2n$ points, and these are at most $\pi_{\mathcal C}(2n)$ different vectors. For one $A$ the terms $\sigma_i(1_A(x_i)-1_A(x'_i))$ are independent, have the expectation $0$ and lie in $[-1,1]$. By [[prob.finite.hoeffding]] their sum is at least $\frac{n\varepsilon}2$ with a probability of at most $\exp\bigl(-\frac{2(n\varepsilon/2)^2}{4n}\bigr)=e^{-n\varepsilon^2/8}$. The same holds for the negative sum.
+
+  *Step 3.* We have $P(\Delta'>\frac\varepsilon2)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}$. For fixed signs exchange $x_i$ and $x'_i$ for all $i$ with $\sigma_i=-1$. This does not change the joint distribution of the $2n$ points, and it changes $\mu_n(A)-\mu'_n(A)$ into $\frac1n\sum\sigma_i(1_A(x_i)-1_A(x'_i))$. So $P(\Delta'>\frac\varepsilon2)$ is the probability that the supremum of these numbers exceeds $\frac\varepsilon2$, for each choice of the signs. Take the mean over all signs, exchange it with the integral over the points, and use the second step for each choice of points.
+
+  *Step 4.* Parts (a) and (b) hold. For $n\varepsilon^2\ge2$ part (a) follows from the first and the third step. For $n\varepsilon^2<2$ the right side of (a) is greater than $4e^{-1/4}>1$. For (b) use [[prob.learning.growth]] for $2n$ points. An exponential function with a negative exponent tends to $0$ faster than any power of $n$ grows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.vc
+requires:
+- atom: prob.learning.growth
+  capability: apply
+  reason: Bound the growth function by a power.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that the second sample is usually close to the true probability.
+- atom: prob.finite.hoeffding
+  capability: apply
+  reason: Bound a sum with random signs for one trace.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over one sample while the other is fixed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n\varepsilon^2\ge2$, then $P(\Delta>\varepsilon)\le2P(\Delta'>\frac\varepsilon2)$.
+  title: The second sample ;
+- id: s2
+  output: Let $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ be fixed points and let $\sigma_1,\ldots,\sigma_n$ be independent
+    random signs.
+  title: Random exchanges for fixed points ;
+- id: s3
+  output: We have $P(\Delta'>\frac\varepsilon2)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}$.
+  title: The two samples together
+  after:
+  - s2
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: The bound
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $\mathcal C$ is countable and its sets are measurable.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The points are independent with the same distribution.
+  used_in:
+  - s1
+  - s3

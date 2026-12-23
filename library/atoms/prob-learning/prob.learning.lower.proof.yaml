@@ -1,0 +1,56 @@
+id: prob.learning.lower.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: Labels that were not seen stay unknown
+gist: If all labelings of a large set are possible, the examples say nothing about the points that were not drawn.
+body: |-
+  *The idea*
+
+  Take a shattered set with $2n$ points. A sample shows at most half of them. If the labels are chosen at random, the answer at the other points is right only with probability $\frac12$.
+
+  *The argument*
+
+  Let $T\subseteq X$ be a shattered set with $2n$ elements. For $B\subseteq T$ let $f_B\in\mathcal H$ be a function with $\{t\in T:f_B(t)=1\}=B$. For $x=(x_1,\ldots,x_n)\in T^n$ let $g_{B,x}$ be the function that $L$ assigns to the examples $(x_i,f_B(x_i))$. Let $e(B,x)$ be the number of $t\in T$ with $g_{B,x}(t)\ne f_B(t)$, divided by $2n$.
+
+  *Step 1.* For every $x\in T^n$ the mean of $e(B,x)$ over all $B\subseteq T$ is at least $\frac14$. Let $t\in T$ be different from all $x_i$. Pair each $B$ that does not contain $t$ with $B\cup\{t\}$. The two functions have the same values at all $x_i$, so $L$ gives the same function $g$ for both. Exactly one of them has the value $g(t)$ at $t$. So $g_{B,x}(t)\ne f_B(t)$ for exactly half of all $B$. There are at least $n$ such points $t$. Hence the mean is at least $\frac n{2n}\cdot\frac12$.
+
+  *Step 2.* There is $B\subseteq T$ for which the expectation of $e(B,x)$ over uniformly chosen $x\in T^n$ is at least $\frac14$. By the first step the mean over all pairs $(B,x)$ is at least $\frac14$. By [[prob.finite.expectation]] it is the mean over $B$ of the expectations over $x$. So one of these expectations is at least $\frac14$.
+
+  *Step 3.* For $f=f_B$ with this $B$ the inequality of the statement holds. Let $p=P(e(B,x)\ge\frac18)$. Since $e(B,x)\le1$,
+  $$\frac14\le E(e(B,x))\le\frac18(1-p)+p=\frac18+\frac78p.$$
+  So $p\ge\frac17$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.lower
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Exchange the average over labelings with that over samples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x\in T^n$ the mean of $e(B,x)$ over all $B\subseteq T$ is at least $\frac14$.
+  title: One sample and all labelings ;
+- id: s2
+  output: There is $B\subseteq T$ for which the expectation of $e(B,x)$ over uniformly chosen $x\in T^n$ is at least
+    $\frac14$.
+  title: A bad function
+  after:
+  - s1
+- id: s3
+  output: For $f=f_B$ with this $B$ the inequality of the statement holds.
+  title: From the mean to the probability
+  after:
+  - s2
+hypotheses:
+- hypothesis: The dimension of $\mathcal H$ is infinite.
+  used_in:
+  - s2
+  note: There is a shattered set with $2n$ points.

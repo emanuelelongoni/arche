@@ -1,0 +1,74 @@
+id: prob.learning.boosting.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: The product of the normalising factors
+gist: The weights record the exponentials of the margins, and their total is a product with one factor for each
+  round.
+body: |-
+  *The idea*
+
+  An example with a small margin has a large exponential weight. The sum of these weights can be computed exactly, because every round only rescales.
+
+  *The argument*
+
+  *Step 1.* We have $Z_t=2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. All $D_t$ have the sum $1$. The examples with $h_t(x_i)=y_i$ have the total weight $1-\varepsilon_t$ and the factor $e^{-\alpha_t}$, and the others have the total weight $\varepsilon_t$ and the factor $e^{\alpha_t}$. With $e^{\alpha_t}=\sqrt{(1-\varepsilon_t)/\varepsilon_t}$ both parts are $\sqrt{\varepsilon_t(1-\varepsilon_t)}$.
+
+  *Step 2.* With $G_i=y_i\sum_t\alpha_th_t(x_i)$ we have $\frac1n\sum_ie^{-G_i}=\prod_{t=1}^TZ_t$. By the definition of the weights $D_{T+1}(i)=\frac1ne^{-G_i}\big/\prod_tZ_t$. The sum of the $D_{T+1}(i)$ is $1$.
+
+  *Step 3.* Part (a) holds. Let $a=\sum_t\alpha_t$. This is positive because $\varepsilon_t<\frac12$. If $m_i\le\theta$, then $G_i\le\theta a$ and $e^{\theta a-G_i}\ge1$. So the share of these $i$ is at most
+  $$\frac1n\sum_ie^{\theta a-G_i}=\prod_te^{\theta\alpha_t}Z_t=\prod_t\Bigl(\frac{1-\varepsilon_t}{\varepsilon_t}\Bigr)^{\theta/2}2\sqrt{\varepsilon_t(1-\varepsilon_t)},$$
+  and this is the product in (a).
+
+  *Step 4.* Part (b) holds. Put $s_t=1-2\varepsilon_t$. Then $2\gamma\le s_t<1$, and the square of the factor in (a) is $(1-s_t)^{1-\theta}(1+s_t)^{1+\theta}$. Its logarithm $\lambda(s)=(1-\theta)\ln(1-s)+(1+\theta)\ln(1+s)$ has the derivative $\lambda'(s)=\frac{2(\theta-s)}{1-s^2}$. This is negative for $\theta<s<1$. As $\theta\le\gamma<2\gamma$, by [[ana.deriv.sign]] $\lambda(s_t)\le\lambda(2\gamma)=2\ln\rho$. So each factor in (a) is at most $\rho$.
+
+  It remains to show $\lambda(2\gamma)<0$. Let $s=2\gamma$, so $\theta\le\frac s2$. As $\lambda(s)=\ln(1-s^2)+\theta\ln\frac{1+s}{1-s}$ increases with $\theta$, it is at most
+  $$\kappa(s)=\ln(1-s^2)+\frac s2\ln\frac{1+s}{1-s}.$$
+  We have $\kappa(0)=0$, $\kappa'(s)=\frac12\ln\frac{1+s}{1-s}-\frac s{1-s^2}$, $\kappa'(0)=0$ and $\kappa''(s)=-\frac{2s^2}{(1-s^2)^2}<0$ for $0<s<1$. By [[ana.deriv.sign]] $\kappa'(s)<0$ and then $\kappa(s)<0$ for $0<s<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.boosting
+requires:
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Show that the factor of one round decreases with the advantage.
+- atom: ana.ineq.exponential-tangent
+  capability: read
+  reason: Compare $1-4\gamma^2$ with an exponential in the remark for $\theta=0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Z_t=2\sqrt{\varepsilon_t(1-\varepsilon_t)}$.
+  title: One round ;
+- id: s2
+  output: With $G_i=y_i\sum_t\alpha_th_t(x_i)$ we have $\frac1n\sum_ie^{-G_i}=\prod_{t=1}^TZ_t$.
+  title: All rounds
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The share with a small margin
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The advantage is bounded below
+  after:
+  - s3
+hypotheses:
+- hypothesis: $0<\varepsilon_t<\frac12$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\varepsilon_t\le\frac12-\gamma$.
+  used_in:
+  - s4
+- hypothesis: $0\le\theta\le\gamma$.
+  used_in:
+  - s4

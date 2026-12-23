@@ -1,0 +1,22 @@
+id: prob.learning.lower
+kind: statement
+cluster: prob-learning
+status: draft
+title: Infinite dimension prevents learning for all distributions
+gist: If a class shatters arbitrarily large sets, no number of examples is enough for every distribution.
+body: |-
+  Let $\mathcal H$ be a class of functions $X\to\{0,1\}$ of infinite dimension. Let $n\ge1$, and let $L$ be any map that assigns a function $X\to\{0,1\}$ to each sequence of $n$ examples $(x_i,y_i)\in X\times\{0,1\}$. Then there are a finite nonempty set $T\subseteq X$ and a function $f\in\mathcal H$ with the following property. Let $x_1,\ldots,x_n$ be chosen independently and uniformly from $T$, and let $g=L\bigl((x_1,f(x_1)),\ldots,(x_n,f(x_n))\bigr)$. Then
+  $$P\Bigl(\frac{|\{t\in T:g(t)\ne f(t)\}|}{|T|}\ge\frac18\Bigr)\ge\frac17.$$
+
+  So for no $n$ is there a method that has an error below $\frac18$ with a probability above $\frac67$ for all distributions on finite subsets of $X$ and all $f\in\mathcal H$. The set $T$ depends on $n$. For one fixed distribution learning may still be possible. If the distribution is concentrated on one point, a single example is enough.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know classes of infinite dimension.
+- atom: prob.finite.space
+  capability: read
+  reason: Know a uniform choice from a finite set.

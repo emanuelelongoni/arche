@@ -1,0 +1,55 @@
+id: prob.learning.growth.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: Count traces on one finite set
+gist: The lemma on shattered sets bounds each trace, and a weighted binomial sum gives the power.
+body: |-
+  *The idea*
+
+  A class of dimension $d$ has traces that shatter no set with $d+1$ elements.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For every $n$ some shattered set has at least $n$ elements. Its subsets with $n$ elements are shattered, so they have $2^n$ traces, and this is the greatest possible number.
+
+  *Step 2.* Part (b) holds. Let $S\subseteq X$ have $k\le n$ elements. If the family $\mathcal C|_S$ shatters a set $T\subseteq S$, then $\mathcal C$ shatters $T$. So $\mathcal C|_S$ shatters no set with $d+1$ elements. By [[prob.learning.sauer]] it has at most $\sum_{i\le d}\binom ki\le\sum_{i\le d}\binom ni$ members.
+
+  *Step 3.* Part (c) holds. For $0\le i\le d\le n$ we have $\bigl(\frac nd\bigr)^{d-i}\ge1$. By [[comb.count.binomial-theorem]] and [[ana.ineq.exponential-tangent]]
+  $$\sum_{i=0}^d\binom ni\le\Bigl(\frac nd\Bigr)^d\sum_{i=0}^n\binom ni\Bigl(\frac dn\Bigr)^i=\Bigl(\frac nd\Bigr)^d\Bigl(1+\frac dn\Bigr)^n\le\Bigl(\frac nd\Bigr)^de^d.\ \blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.growth
+requires:
+- atom: prob.learning.sauer
+  capability: apply
+  reason: Bound the size of the trace on a finite set.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Evaluate the weighted sum of binomial coefficients.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound the power by a power of $e$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Infinite dimension ;
+- id: s2
+  output: Part (b) holds.
+  title: Finite dimension ;
+- id: s3
+  output: Part (c) holds.
+  title: The power
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mathcal C$ is not empty.
+  used_in: []
+  note: The dimension is defined only for nonempty classes.

@@ -1,0 +1,58 @@
+id: prob.learning.sauer.proof-by-shifting
+kind: proof
+cluster: prob-learning
+status: draft
+title: Push the family down
+gist: Removing one element wherever possible keeps the size of the family and creates no new shattered sets.
+body: |-
+  *The idea*
+
+  For a family that contains all subsets of its members the claim is clear, since every member is itself shattered. Any family can be changed into such a family by small steps.
+
+  *The argument*
+
+  For $x\in S$ the *shift* at $x$ replaces each $A\in\mathcal F$ with $x\in A$ and $A\setminus\{x\}\notin\mathcal F$ by $A\setminus\{x\}$. All other members stay. Let $\mathcal F_x$ be the new family.
+
+  *Step 1.* We have $|\mathcal F_x|=|\mathcal F|$, and every set that $\mathcal F_x$ shatters is shattered by $\mathcal F$. Different members stay different: a replaced set becomes a set that was not in $\mathcal F$, and two replaced sets differ outside $x$. Let $\mathcal F_x$ shatter $T$. If $x\notin T$, then $\mathcal F$ and $\mathcal F_x$ have the same trace on $T$. Let $x\in T$, and let $B\subseteq T$ with $x\in B$. There is $A\in\mathcal F_x$ with $A\cap T=B$. As $x\in A$, the set $A$ was not replaced, so $A$ and $A\setminus\{x\}$ belong to $\mathcal F$. Their intersections with $T$ are $B$ and $B\setminus\{x\}$. In this way every subset of $T$ is obtained from $\mathcal F$.
+
+  *Step 2.* There is a family $\mathcal G$ with $|\mathcal G|=|\mathcal F|$ that contains all subsets of its members, such that every set shattered by $\mathcal G$ is shattered by $\mathcal F$. Apply shifts as long as some shift changes the family. Each such shift lowers the sum of the sizes of the members, so the process ends. For the last family $\mathcal G$ we have $A\setminus\{x\}\in\mathcal G$ for all $A\in\mathcal G$ and $x\in A$. By removing elements one at a time we obtain all subsets of $A$.
+
+  *Step 3.* The family $\mathcal F$ shatters a set with $d+1$ elements. By assumption $\mathcal G$ has more members than $S$ has subsets with at most $d$ elements. So some $A\in\mathcal G$ has at least $d+1$ elements. All subsets of $A$ belong to $\mathcal G$, so $\mathcal G$ shatters $A$ and also each subset of $A$ with $d+1$ elements. By the second step $\mathcal F$ shatters such a subset. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.sauer
+requires:
+- atom: prob.learning.shatter
+  capability: apply
+  reason: Compare the shattered sets before and after a shift.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|\mathcal F_x|=|\mathcal F|$, and every set that $\mathcal F_x$ shatters is shattered by $\mathcal
+    F$.
+  title: One shift ;
+- id: s2
+  output: There is a family $\mathcal G$ with $|\mathcal G|=|\mathcal F|$ that contains all subsets of its members,
+    such that every set shattered by $\mathcal G$ is shattered by $\mathcal F$.
+  title: A family that no shift changes
+  after:
+  - s1
+- id: s3
+  output: The family $\mathcal F$ shatters a set with $d+1$ elements.
+  title: Counting
+  after:
+  - s2
+hypotheses:
+- hypothesis: $S$ is finite.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $|\mathcal F|>\sum_{i\le d}\binom ni$.
+  used_in:
+  - s3

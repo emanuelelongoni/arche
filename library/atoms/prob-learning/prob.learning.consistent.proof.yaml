@@ -1,0 +1,52 @@
+id: prob.learning.consistent.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: A fitting hypothesis is a missed set of errors
+gist: The sets of errors form a class of the same dimension, and a sample meets all large ones.
+body: |-
+  *The idea*
+
+  A hypothesis fits the examples exactly if the set where it is wrong contains none of the points.
+
+  *The argument*
+
+  For $h\in\mathcal H$ let $D_h=\{x:h(x)\ne f(x)\}$, and let $\mathcal D=\{D_h:h\in\mathcal H\}$. This is a countable class of measurable sets.
+
+  *Step 1.* The class $\mathcal D$ has the dimension $d$. Let $S\subseteq X$ be finite, and let $U=\{x\in S:f(x)=1\}$. The trace of $D_h$ on $S$ is the symmetric difference of $\{x\in S:h(x)=1\}$ and $U$. Taking the symmetric difference with $U$ is a bijection of the set of all subsets of $S$ onto itself. So $\mathcal D$ shatters $S$ if and only if $\mathcal H$ does.
+
+  *Step 2.* The statement holds. By [[prob.learning.epsilon-net]] for $\mathcal D$, with a probability of at least $1-\delta$ every $D_h$ with $\mu(D_h)\ge\varepsilon$ contains one of the points $x_i$. If this happens and $h(x_i)=f(x_i)$ for all $i$, then $D_h$ contains none of the points, and so $\mu(D_h)<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.consistent
+requires:
+- atom: prob.learning.epsilon-net
+  capability: apply
+  reason: Use that the sample meets all sets of errors with large probability.
+- atom: prob.learning.shatter
+  capability: apply
+  reason: Compare the traces of two classes on a finite set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class $\mathcal D$ has the dimension $d$.
+  title: The dimension of the sets of errors ;
+- id: s2
+  output: The statement holds.
+  title: The sample meets the large ones
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mathcal H$ is countable and its functions are measurable.
+  used_in:
+  - s2
+- hypothesis: The dimension $d$ is finite and at least $1$.
+  used_in:
+  - s1
+  - s2

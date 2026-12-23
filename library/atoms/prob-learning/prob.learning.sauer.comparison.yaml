@@ -1,0 +1,21 @@
+id: prob.learning.sauer.comparison
+kind: comparison
+cluster: prob-learning
+status: draft
+title: Moving sets or counting dimensions
+gist: Shifting shows which sets are shattered, and the polynomials turn the count into linear algebra.
+body: |-
+  The proof by shifting [[prob.learning.sauer.proof-by-shifting]] gives more than the statement. All members of the last family are shattered, so $\mathcal F$ shatters at least as many sets as it has members. The extremal families are visible as well, since the argument ends with a family that is closed under taking subsets.
+
+  The proof by polynomials [[prob.learning.sauer.proof-by-polynomials]] uses the hypothesis only as an equation, one for each set that is not shattered. It never changes the family. The same method, a space of functions with a small spanning set, bounds many other families of sets.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- prob.learning.sauer.proof-by-shifting
+- prob.learning.sauer.proof-by-polynomials
+requires:
+- atom: prob.learning.sauer
+  capability: read
+  reason: Know the bound that both arguments prove.

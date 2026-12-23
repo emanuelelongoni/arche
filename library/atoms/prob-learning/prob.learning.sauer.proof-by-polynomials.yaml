@@ -1,0 +1,54 @@
+id: prob.learning.sauer.proof-by-polynomials
+kind: proof
+cluster: prob-learning
+status: draft
+title: Monomials of low degree span all functions
+gist: If no larger set is shattered, every function on the family is a polynomial of degree at most d.
+body: |-
+  *The idea*
+
+  Count the members of $\mathcal F$ as the dimension of the space of real functions on $\mathcal F$. A subset that is missing from a trace gives an equation between polynomials, which expresses one monomial by monomials of lower degree.
+
+  *The argument*
+
+  Suppose that $\mathcal F$ shatters no set with $d+1$ elements. We show $|\mathcal F|\le\sum_{i\le d}\binom ni$. Let $V$ be the space of all functions $\mathcal F\to\mathbb R$. It has the dimension $|\mathcal F|$. For $j\in S$ let $x_j\in V$ be the function with $x_j(A)=1$ for $j\in A$ and $x_j(A)=0$ for $j\notin A$. For $I\subseteq S$ let $x_I=\prod_{j\in I}x_j$, with $x_\emptyset=1$.
+
+  *Step 1.* The functions $x_I$ with $I\subseteq S$ span $V$. The function that is $1$ at $B\in\mathcal F$ and $0$ elsewhere is $\prod_{j\in B}x_j\prod_{j\in S\setminus B}(1-x_j)$. If the product is expanded, it is a linear combination of functions $x_I$.
+
+  *Step 2.* If $|I|>d$, then $x_I$ is a linear combination of functions $x_K$ with $|K|<|I|$. Choose $J\subseteq I$ with $d+1$ elements. As $J$ is not shattered, there is $B\subseteq J$ with $A\cap J\ne B$ for all $A\in\mathcal F$. So
+  $$\prod_{j\in B}x_j\prod_{j\in J\setminus B}(1-x_j)=0\qquad\text{in }V.$$
+  Expand the product. The term with the most factors is $\pm x_J$, so $x_J$ is a linear combination of functions $x_L$ with $L\subsetneq J$. Multiply by $x_{I\setminus J}$. Since $x_Lx_{I\setminus J}=x_{L\cup(I\setminus J)}$, all index sets on the other side have fewer than $|I|$ elements.
+
+  *Step 3.* We have $|\mathcal F|\le\sum_{i=0}^d\binom ni$. By repeated use of the second step every $x_I$ is a linear combination of functions $x_K$ with $|K|\le d$. With the first step these span $V$. Their number is at most $\sum_{i\le d}\binom ni$, and a spanning set has at least $\dim V=|\mathcal F|$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.sauer
+requires:
+- atom: prob.learning.shatter
+  capability: apply
+  reason: Choose the subset that is missing from a trace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $x_I$ with $I\subseteq S$ span $V$.
+  title: Monomials span ;
+- id: s2
+  output: If $|I|>d$, then $x_I$ is a linear combination of functions $x_K$ with $|K|<|I|$.
+  title: Lowering the degree ;
+- id: s3
+  output: We have $|\mathcal F|\le\sum_{i=0}^d\binom ni$.
+  title: Counting
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $S$ is finite.
+  used_in:
+  - s1
+  - s3

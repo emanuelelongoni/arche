@@ -1,0 +1,22 @@
+id: prob.learning.contraction
+kind: statement
+cluster: prob-learning
+status: draft
+title: Random signs and contractions
+gist: Applying Lipschitz functions to the coordinates does not increase the average width of a set in the direction
+  of random signs.
+body: |-
+  For a nonempty bounded set $A\subseteq\mathbb R^n$ with $n\ge1$ let
+  $$R(A)=E\Bigl(\sup_{a\in A}\frac1n\sum_{i=1}^n\sigma_ia_i\Bigr),$$
+  where $\sigma_1,\ldots,\sigma_n$ are independent and take the values $1$ and $-1$ with probability $\frac12$ each. This is the *Rademacher average* of $A$. It is the mean of $2^n$ numbers. It is at least $0$, since for a fixed $a\in A$ the expectation of the sum is $0$.
+
+  Let $L\ge0$, and let $\varphi_1,\ldots,\varphi_n:\mathbb R\to\mathbb R$ satisfy $|\varphi_i(s)-\varphi_i(t)|\le L|s-t|$ for all $s,t\in\mathbb R$. Let $\varphi(A)$ be the set of all $(\varphi_1(a_1),\ldots,\varphi_n(a_n))$ with $a\in A$. Then
+  $$R(\varphi(A))\le L\,R(A).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know expectations over finitely many random signs.

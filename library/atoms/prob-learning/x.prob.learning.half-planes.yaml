@@ -1,0 +1,25 @@
+id: x.prob.learning.half-planes
+kind: problem
+cluster: prob-learning
+status: draft
+title: Points cut out by half-planes
+gist: How many points can be separated in every possible way by a straight line?
+body: A closed half-plane is a set $\{x\in\mathbb R^2:\langle a,x\rangle\ge c\}$ with $a\in\mathbb R^2$, $a\ne0$
+  and $c\in\mathbb R$. Find the dimension of the class of all closed half-planes. For the upper bound think about
+  the convex hulls of two groups of points.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know when a class shatters a set and what its dimension is.
+exercises:
+- atom: geo.convex.radon
+  capability: apply
+- atom: prob.learning.shatter
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,26 @@
+id: prob.learning.vc
+kind: statement
+cluster: prob-learning
+status: draft
+title: Frequencies converge uniformly over a class of finite dimension
+gist: For a class of finite dimension one sample estimates the probabilities of all its sets at the same time.
+body: |-
+  (Vapnik and Chervonenkis) Let $(X,\mu)$ be a probability space, and let $\mathcal C$ be a nonempty countable class of measurable subsets of $X$. Let $x_1,\ldots,x_n$ be independent random points of $X$ with the distribution $\mu$, where $n\ge1$, and let $\mu_n(A)=\frac1n|\{i:x_i\in A\}|$.
+
+  (a) For every $\varepsilon>0$
+  $$P\Bigl(\sup_{A\in\mathcal C}|\mu_n(A)-\mu(A)|>\varepsilon\Bigr)\le4\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}.$$
+
+  (b) If $\mathcal C$ has the finite dimension $d\ge1$ and $2n\ge d$, the right side is at most $4\bigl(\frac{2en}d\bigr)^de^{-n\varepsilon^2/8}$. This tends to $0$ for $n\to\infty$, and it does not depend on $\mu$.
+
+  The class is countable so that the supremum is a random variable. For one set the frequencies converge by the law of large numbers. The point is that the number $n$ serves for all sets of the class at once.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know the growth function of a class.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent random variables on a probability space.

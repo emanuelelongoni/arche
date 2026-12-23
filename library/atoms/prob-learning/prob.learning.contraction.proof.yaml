@@ -1,0 +1,60 @@
+id: prob.learning.contraction.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: Replace one coordinate at a time
+gist: For one random sign the two suprema can be joined, and then the Lipschitz condition applies.
+body: |-
+  *The idea*
+
+  With all signs but one fixed, the mean over the last sign is a supremum over two independent points of $A$. The difference $\varphi_i(a_i)-\varphi_i(b_i)$ appears, and it can be replaced by $L|a_i-b_i|$.
+
+  *The argument*
+
+  *Step 1.* Let $B\subseteq\mathbb R^2$ be nonempty and bounded, and let $\psi:\mathbb R\to\mathbb R$ have the Lipschitz constant $L$. Then
+  $$\sup_{(u,v)\in B}(u+\psi(v))+\sup_{(u,v)\in B}(u-\psi(v))\le\sup_{(u,v)\in B}(u+Lv)+\sup_{(u,v)\in B}(u-Lv).$$
+  The left side is the supremum of $u+u'+\psi(v)-\psi(v')$ over all $(u,v),(u',v')\in B$. This number is at most $u+u'+L|v-v'|$. If $v\ge v'$, it is at most $(u+Lv)+(u'-Lv')$, and if $v<v'$, it is at most $(u'+Lv')+(u-Lv)$. Both are at most the right side.
+
+  *Step 2.* For $0\le k\le n$ let
+  $$R_k=E\Bigl(\sup_{a\in A}\frac1n\Bigl(\sum_{i\le k}\sigma_iLa_i+\sum_{i>k}\sigma_i\varphi_i(a_i)\Bigr)\Bigr).$$
+  Then $R_{k-1}\le R_k$ for $1\le k\le n$. Fix all signs except $\sigma_k$. For $a\in A$ let $v=a_k$, and let $u$ be the sum of the terms with $i\ne k$, which are the same in $R_{k-1}$ and $R_k$. The pairs $(u,v)$ form a bounded set $B$. Half of the inequality in the first step for $\psi=\varphi_k$ compares the means over $\sigma_k$. Take the mean over the other signs by [[prob.finite.expectation]].
+
+  *Step 3.* We have $R(\varphi(A))\le L\,R(A)$. By the second step $R(\varphi(A))=R_0\le R_1\le\cdots\le R_n$, and $R_n=L\,R(A)$ since $L\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.contraction
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Take the mean over one sign first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $B\subseteq\mathbb R^2$ be nonempty and bounded, and let $\psi:\mathbb R\to\mathbb R$ have the Lipschitz
+    constant $L$.
+  title: One sign ;
+- id: s2
+  output: For $0\le k\le n$ let $R_k=E\Bigl(\sup_{a\in A}\frac1n\Bigl(\sum_{i\le k}\sigma_iLa_i+\sum_{i>k}\sigma_i\varphi_i(a_i)\Bigr)\Bigr)$.
+  title: One coordinate
+  after:
+  - s1
+- id: s3
+  output: We have $R(\varphi(A))\le L\,R(A)$.
+  title: All coordinates
+  after:
+  - s2
+hypotheses:
+- hypothesis: The functions $\varphi_i$ have the Lipschitz constant $L$.
+  used_in:
+  - s1
+- hypothesis: $A$ is nonempty and bounded.
+  used_in:
+  - s1
+  - s2
+  note: All suprema are real numbers.

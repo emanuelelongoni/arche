@@ -1,0 +1,40 @@
+id: x.prob.learning.half-planes.solution
+kind: solution
+cluster: prob-learning
+status: draft
+title: Three points can be separated and four cannot
+gist: A triangle is shattered, and two crossing convex hulls prevent this for four points.
+body: |-
+  *The answer*
+
+  The dimension is $3$.
+
+  *The argument*
+
+  *Step 1.* The three points $p_1=(0,0)$, $p_2=(1,0)$, $p_3=(0,1)$ are shattered. Let $B$ be a subset, and let $b_i=1$ for $p_i\in B$ and $b_i=-1$ otherwise. The function $l(x,y)=b_1+(b_2-b_1)x+(b_3-b_1)y$ has the value $b_i$ at $p_i$. If the $b_i$ are not all equal, $l$ is not constant, and $\{l\ge0\}$ is a closed half-plane that contains exactly the points of $B$. The half-plane $x\ge0$ contains all three points, and $x\ge2$ contains none.
+
+  *Step 2.* No set of four points is shattered. By [[geo.convex.radon]] for the plane the four points can be divided into two disjoint sets $P$ and $Q$ whose convex hulls have a common point $z$. Suppose that a closed half-plane $H$ contains all points of $P$ and none of $Q$. Since $H$ is convex, $z\in H$. The complement of $H$ is also convex and contains $Q$, so $z\notin H$. This is a contradiction. So $P$ is not in the trace. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.learning.half-planes
+requires:
+- atom: geo.convex.radon
+  capability: apply
+  reason: Divide four points into two groups whose convex hulls meet.
+- atom: prob.learning.shatter
+  capability: apply
+  reason: Check both conditions in the definition of the dimension.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three points $p_1=(0,0)$, $p_2=(1,0)$, $p_3=(0,1)$ are shattered.
+  title: Three points ;
+- id: s2
+  output: No set of four points is shattered.
+  title: Four points ;

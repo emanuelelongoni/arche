@@ -1,0 +1,20 @@
+id: prob.learning.perceptron
+kind: statement
+cluster: prob-learning
+status: draft
+title: The perceptron makes few mistakes
+gist: If two classes are separated by a margin, a simple rule of correction errs only a bounded number of times.
+body: |-
+  Let $V$ be a real vector space with a scalar product, and let $(x_1,y_1),(x_2,y_2),\ldots$ be a finite or infinite sequence with $x_t\in V$ and $y_t\in\{1,-1\}$. The *perceptron* starts with $w_1=0$. At time $t$ it makes a *mistake* if $y_t\langle w_t,x_t\rangle\le0$, and then $w_{t+1}=w_t+y_tx_t$. Otherwise $w_{t+1}=w_t$.
+
+  Suppose that there are $R>0$, $\gamma>0$ and a vector $u$ with $|u|=1$ such that $|x_t|\le R$ and $y_t\langle u,x_t\rangle\ge\gamma$ for all $t$. Then the number of mistakes is at most $\bigl(\frac R\gamma\bigr)^2$.
+
+  The bound depends neither on the length of the sequence nor on the dimension of $V$. The order of the examples may be arbitrary. The rule does not use $u$, $R$ or $\gamma$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: read
+  reason: Know the inequality between a scalar product and the lengths.

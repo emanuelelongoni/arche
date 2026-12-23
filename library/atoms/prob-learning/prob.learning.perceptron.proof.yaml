@@ -1,0 +1,58 @@
+id: prob.learning.perceptron.proof
+kind: proof
+cluster: prob-learning
+status: draft
+title: The vector grows in one direction and stays short
+gist: Each mistake adds a fixed amount in the direction of the separating vector, but the length grows only like
+  a square root.
+body: |-
+  *The idea*
+
+  Follow $\langle w,u\rangle$ and $|w|^2$ at the same time.
+
+  *The argument*
+
+  Let $k$ mistakes have happened before the time $t$, and let $w=w_t$.
+
+  *Step 1.* We have $\langle w,u\rangle\ge k\gamma$. At the start both sides are $0$. A mistake at time $s$ adds $y_s\langle x_s,u\rangle\ge\gamma$ to the left side. At other times nothing changes.
+
+  *Step 2.* We have $|w|^2\le kR^2$. A mistake at time $s$ changes $|w_s|^2$ into $|w_s|^2+2y_s\langle w_s,x_s\rangle+|x_s|^2$. The middle term is at most $0$, because it was a mistake, and the last is at most $R^2$.
+
+  *Step 3.* We have $k\le\frac{R^2}{\gamma^2}$. By [[ana.ineq.cauchy-schwarz]], which holds with the same proof for every scalar product, $k\gamma\le\langle w,u\rangle\le|w|\,|u|\le\sqrt k\,R$. For $k>0$ divide by $\sqrt k\,\gamma$ and square. As $t$ was arbitrary, the bound holds for the total number of mistakes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.learning.perceptron
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Compare the component along $u$ with the length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\langle w,u\rangle\ge k\gamma$.
+  title: The component along u ;
+- id: s2
+  output: We have $|w|^2\le kR^2$.
+  title: The length ;
+- id: s3
+  output: We have $k\le\frac{R^2}{\gamma^2}$.
+  title: Comparison
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $y_t\langle u,x_t\rangle\ge\gamma$ for all $t$.
+  used_in:
+  - s1
+- hypothesis: $|x_t|\le R$ for all $t$.
+  used_in:
+  - s2
+- hypothesis: $|u|=1$.
+  used_in:
+  - s3

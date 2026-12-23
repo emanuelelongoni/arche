@@ -1,0 +1,25 @@
+id: prob.learning.eg-distribution-function
+kind: example
+cluster: prob-learning
+status: draft
+title: The empirical distribution function
+gist: For half-lines the uniform law says that a sample shows the whole distribution function.
+body: |-
+  Let $\mu$ be a probability measure on the Borel sets of $\mathbb R$ with the distribution function $F(t)=\mu((-\infty,t])$. For a sample $x_1,\ldots,x_n$ let $F_n(t)=\frac1n|\{i:x_i\le t\}|$.
+
+  Let $\mathcal C$ be the class of the half-lines $(-\infty,t]$ with rational $t$. It is countable. On a set of $k$ points a half-line cuts out the $j$ smallest points for some $j$ with $0\le j\le k$, and every $j$ occurs. So $\pi_{\mathcal C}(n)=n+1$. The dimension is $1$, because the greater of two points is never cut out alone.
+
+  The functions $F$ and $F_n$ are continuous from the right. So the supremum of $|F_n(t)-F(t)|$ over all real $t$ is the same as over rational $t$. By [[prob.learning.vc]]
+  $$P\Bigl(\sup_{t\in\mathbb R}|F_n(t)-F(t)|>\varepsilon\Bigr)\le4(2n+1)e^{-n\varepsilon^2/8}.$$
+  For $\varepsilon=\frac1{10}$ and $n=20000$ the exponent is $-25$, and the bound is $160004\,e^{-25}<3\cdot10^{-6}$. For $n=2000$ the bound is greater than $1$ and says nothing.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.vc
+  capability: apply
+  reason: Use the bound for the class of half-lines.
+- atom: prob.learning.shatter
+  capability: apply
+  reason: Compute the growth function of the half-lines.

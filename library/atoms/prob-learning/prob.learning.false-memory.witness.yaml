@@ -1,0 +1,26 @@
+id: prob.learning.false-memory.witness
+kind: witness
+cluster: prob-learning
+status: draft
+title: A rule that only remembers
+gist: The rule repeats the labels it has seen and answers zero everywhere else.
+body: |-
+  Let $X=[0,1]$ with the Lebesgue measure, and let $f(x)=1$ for all $x$. The rule is: for examples $(x_i,y_i)$ let $g(x_i)=y_i$, and let $g(x)=0$ for all $x$ that do not occur among the $x_i$. If a point occurs with two different labels, take the first one. For examples from a function $f$ this does not happen, and $g(x_i)=f(x_i)$ for all $i$.
+
+  Here $g$ is $1$ at the points of the sample and $0$ elsewhere. The sample is a finite set and has measure $0$. So $\mu(\{g\ne f\})=1$, for every $n$ and every sample. The claim fails for $\varepsilon=\delta=\frac12$.
+
+  *What is true*
+
+  The rule can produce the indicator function of every finite set, and these functions shatter all finite sets. If $g$ has to belong to a fixed countable class of finite dimension, then a perfect fit to enough examples does give a small error [[prob.learning.consistent]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.learning.false-memory
+requires:
+- atom: prob.learning.false-memory
+  capability: read
+  reason: Test the claim on a rule without any restriction.
+parts:
+- id: what-is-true
+  title: What is true

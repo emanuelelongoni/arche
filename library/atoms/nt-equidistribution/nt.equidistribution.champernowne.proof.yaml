@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Let $10^{d-1}\le m<10^d$ and $d\ge k$. The number of occurrences of $B$ inside the integers $10^{d-1},\ldots,m$ differs from $10^{-k}d(m-10^{d-1}+1)$ by at most $(k+2)10^d$. Fix a place $i$ with $2\le i\le d-k+1$. Whether $B$ stands at the places $i,\ldots,i+k-1$ of an integer $n$ with $d$ digits depends only on the last $d-i+1$ digits. So it is periodic in $n$ with the period $10^{d-i+1}$, and it is true for exactly the share $10^{-k}$ of each period. So the number of these $n$ in the range differs from $10^{-k}(m-10^{d-1}+1)$ by at most $10^{d-i+1}$. The sum of these errors for $i\ge2$ is at most $\frac{10^d}9$. For each of the $k$ remaining places $i=1$ and $i>d-k+1$ the errors are at most $10^d$.
 
-  *Step 2.* The theorem holds. Let the first $L$ digits end inside or at the end of the integer $m$ with $d$ digits. Add the first step for the lengths $k,\ldots,d$. For shorter integers, for blocks that begin in one integer and end in a later one, and for the last integer there are at most $10^k$, $k\cdot10^d$ and $d$ further places. So the number of the places at which $B$ begins differs from $10^{-k}L$ by at most $K10^d$ with a constant $K$ that depends only on $k$. The integers with $d-1$ digits alone give $L\ge9(d-1)10^{d-2}$. So the error divided by $L$ is at most $\frac{100K}{9(d-1)}$, and $d\to\infty$. $\blacksquare$
+  *Step 2.* The theorem holds. Let the first $L$ digits end inside or at the end of the integer $m$ with $d$ digits. Add the first step for the lengths $k,\ldots,d$. For shorter integers, for blocks that begin in one integer and end in a later one, and for the last integer there are at most $k\cdot10^k$, $k\cdot10^d$ and $d$ further places. So the number of the places at which $B$ begins differs from $10^{-k}L$ by at most $K10^d$ with a constant $K$ that depends only on $k$. The integers with $d-1$ digits alone give $L\ge9(d-1)10^{d-2}$. So the error divided by $L$ is at most $\frac{100K}{9(d-1)}$, and $d\to\infty$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -33,3 +33,10 @@ steps:
   title: All places
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Equidistribution/Champernowne.lean
+  declaration: Arche.Lessons.Equidistribution.Champernowne.champernowne
+  scope: For each k ≥ 1 and each block of k decimal digits, the share of the first L places at which it begins in
+    the sequence of the digits of 1, 2, 3, … tends to 10^(-k). The count by places inside numbers of equal length,
+    with periodic conditions, follows the text; the error constant is explicit and slightly different, and the theorem
+    speaks of the digit sequence, not of the real number ξ.

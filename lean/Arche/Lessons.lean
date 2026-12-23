@@ -2223,3 +2223,13 @@ import Arche.Lessons.Species.Molecular
 import Arche.Lessons.Species.Operations
 import Arche.Lessons.Species.OrderedPartitions
 import Arche.Lessons.Species.Virtual
+import Arche.Lessons.Equidistribution.Champernowne
+import Arche.Lessons.Equidistribution.Differences
+import Arche.Lessons.Equidistribution.ErdosTuran
+import Arche.Lessons.Equidistribution.FalseLogarithm
+import Arche.Lessons.Equidistribution.Golden
+import Arche.Lessons.Equidistribution.Koksma
+import Arche.Lessons.Equidistribution.Root
+import Arche.Lessons.Equidistribution.Roth
+import Arche.Lessons.Equidistribution.SkewMap
+import Arche.Lessons.Equidistribution.ThreeGaps

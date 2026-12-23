@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* The bound holds. By [[nt.equidistribution.erdos-turan]] and the first step
   $$D_N\le\frac{168}{H+1}+\frac4\pi\sum_{h=1}^H\frac1{2\kappa N}=\frac{168}{H+1}+\frac{2H}{\pi\kappa N}.$$
-  For $H=\lfloor\sqrt N\rfloor$ this is at most $\frac1{\sqrt N}\Bigl(168+\frac2{\pi\kappa}\Bigr)$. $\blacksquare$
+  For $H=\lfloor\sqrt N\rfloor$ this is at most $\frac1{\sqrt N}\Bigl(168+\frac2{\pi\kappa}\Bigr)$.
+
+  *Step 3.* The number $\varphi=\frac{1+\sqrt5}2$ has the property with $\kappa=\frac14$. Let $\varphi'=\frac{1-\sqrt5}2$ and $t=|h\varphi-m|$. The product $(h\varphi-m)(h\varphi'-m)=m^2-hm-h^2$ is an integer, and it is not $0$, since $\varphi$ and $\varphi'$ are irrational. So $t\,|h\varphi'-m|\ge1$. If $t\ge\frac14$, nothing is to be shown. Otherwise $|h\varphi'-m|\le t+h\sqrt5<4h$, so $t>\frac1{4h}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -40,3 +42,12 @@ steps:
   title: The discrepancy
   after:
   - s1
+- id: s3
+  output: The number $\varphi=\frac{1+\sqrt5}2$ has the property with $\kappa=\frac14$.
+  title: The golden ratio
+lean:
+  path: lean/Arche/Lessons/Equidistribution/Golden.lean
+  declaration: Arche.Lessons.Equidistribution.Golden.golden
+  scope: For α and κ > 0 as in the exercise a constant C exists with discrepancy at most C/√N for all N ≥ 1; the
+    lemma bound gives C = 168 + 2/(πκ). The geometric sums and the choice H = ⌊√N⌋ are those of the text; that the
+    golden ratio has the property is proved in addition, with κ = 1/4.

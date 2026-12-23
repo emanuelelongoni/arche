@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Part (c) holds. The smallest face that contains $x$ is $P_{I(x)}$.
 
-  *Step 4.* Part (d) holds. Use induction on $\dim P$. For $\dim P=1$ it is clear. By (b) choose $u$ such that $\langle u,\cdot\rangle$ is largest on $P$ only at $v$, with the value $0$ after a translation, and values at most $-1$ at the other vertices. The points $v+t(p-v)$ with $p\in P$ and small $t$ meet the plane $\langle u,x\rangle=-\delta$ for a small $\delta>0$ in a polytope $Q=\{x\in P:\langle u,x\rangle=-\delta\}$. Some vertex $w$ of $P$ has a larger value of $c$ than $v$, and the segment from $v$ to $w$ meets $Q$ in a point with a larger value than $v$. So some vertex $q$ of $Q$ has a larger value than $v$. Let $F$ be the smallest face of $P$ that contains $q$. The point $q$ is in the inner part of $F$, and it is a vertex of $F\cap Q$. If $\dim F\ge2$, a small segment around $q$ in the plane of $F$ and in $\langle u,x\rangle=-\delta$ would lie in $Q$. So $\dim F=1$, and $F$ is an edge. As $-\delta$ lies between the values of $u$ at its ends and all vertices except $v$ have values at most $-1$, one end is $v$. Along the edge from $v$ through $q$ the value of $c$ increases. $\blacksquare$
+  *Step 4.* Part (d) holds. By (b) choose $u$ such that $\langle u,\cdot\rangle$ is largest on $P$ only at $v$, with the value $0$ after a translation, and values at most $-1$ at the other vertices. The points $v+t(p-v)$ with $p\in P$ and small $t$ meet the plane $\langle u,x\rangle=-\delta$ for a small $\delta>0$ in a polytope $Q=\{x\in P:\langle u,x\rangle=-\delta\}$. Some vertex $w$ of $P$ has a larger value of $c$ than $v$, and the segment from $v$ to $w$ meets $Q$ in a point with a larger value than $v$. So some vertex $q$ of $Q$ has a larger value than $v$. Let $F$ be the smallest face of $P$ that contains $q$. The point $q$ is in the inner part of $F$, and it is a vertex of $F\cap Q$. If $\dim F\ge2$, a small segment around $q$ in the plane of $F$ and in $\langle u,x\rangle=-\delta$ would lie in $Q$. And $q$ is not a vertex of $P$, because its value $-\delta$ lies strictly between $0$ and $-1$, so $\dim F\ge1$. So $\dim F=1$, and $F$ is an edge. As $-\delta$ lies between the values of $u$ at its ends and all vertices except $v$ have values at most $-1$, one end is $v$. Along the edge from $v$ through $q$ the value of $c$ increases. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -55,3 +55,11 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Polytopes/Faces.lean
+  declaration: Arche.Lessons.Polytopes.Faces.faces
+  scope: 'Parts (a) to (d) for a polytope P in a finite-dimensional real space and any finite system of inequalities
+    that describes it. Same route: sum of the walls, a mean point and Farkas for (a), the set P_{I(x)} for (b) and
+    (c), the plane that cuts off v and a vertex q of the section for (d). A face is nonempty by definition, so an
+    empty P has no faces. The
+    edge is given as a segment of dimension 1 between two vertices.'

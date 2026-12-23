@@ -17,13 +17,16 @@ body: |-
 
   *Step 3.* Let $|b|\ge2$. There is a solution. Let $p$ be a prime factor of $b$. Then $a$ is a square modulo $p$: this is clear for $p\mid a$ and for $p=2$. Otherwise let $z^2=ax^2+by^2$ with $x,y,z\in\mathbb Z_p$ not all divisible by $p$. If $p\mid x$, then $p\mid z$ and $p^2\mid by^2$, so $p\mid y$, a contradiction. So $x$ is a unit and $a\equiv(z/x)^2$ modulo $p$. As $b$ has no square factors, $a$ is a square modulo $b$ by the Chinese remainder theorem. So $t^2=a+bb'$ with integers $t$, $b'$ and $|t|\le\frac{|b|}2$. If $a$ is a square, there is a solution. Otherwise $b'\ne0$, and
   $$|b'|=\Bigl|\frac{t^2-a}b\Bigr|\le\frac{|b|}4+1<|b|.$$
-  The number $bb'=t^2-a$ is a norm. As these numbers form a group, over each field between $\mathbb Q$ and $\mathbb Q_v$ in which $a$ is not a square $b$ is a norm exactly if $b'$ is one, and where $a$ is a square both equations have solutions. So $(a,b')_v=(a,b)_v=1$ for all $v$. By induction, after removing square factors from $b'$, there is a rational solution for $a$ and $b'$, and so one for $a$ and $b$. $\blacksquare$
+  The number $bb'=t^2-a$ is a norm. As these numbers form a group by the proof of [[nt.quadratic.formulas]], over each field between $\mathbb Q$ and $\mathbb Q_v$ in which $a$ is not a square $b$ is a norm exactly if $b'$ is one, and where $a$ is a square both equations have solutions. So $(a,b')_v=(a,b)_v=1$ for all $v$. By induction, after removing square factors from $b'$, there is a rational solution for $a$ and $b'$, and so one for $a$ and $b$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: nt.quadratic.ternary
 requires:
+- atom: nt.quadratic.formulas
+  capability: read
+  reason: Know that the norms form a group.
 - atom: nt.quadratic.product
   capability: apply
   reason: Recover the symbol at the last place.
@@ -44,3 +47,11 @@ steps:
   title: The descent
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Ternary.lean
+  declaration: Arche.Lessons.QuadraticForms.Ternary.ternary
+  scope: 'For nonzero rational a and b the conic z² = ax² + by² has a rational point exactly if all symbols are
+    one, and it is enough to know this for all places except one. The last place comes from the product formula.
+    The descent on the sum of the absolute values of a and b for integers without square factors follows the prose:
+    a square root of a modulo each prime factor of b, the Chinese remainder theorem, t² = a + bb'' with a root t
+    of absolute value at most half that of b, and the norm group to replace b by b'' over ℚ and at every place.'

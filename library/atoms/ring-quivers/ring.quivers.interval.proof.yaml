@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Let $I=[i,n-1]$ and $J=[j,n-1]$ with $i<j$, as representations of the first $n-1$ vertices. Exactly in one direction there is a homomorphism between $I$ and $J$ that is the identity at the vertex $n-1$. Such a map is the identity at the vertices $j,\ldots,n-1$ and $0$ at the others. Only the arrow between $j-1$ and $j$ gives a condition. If it goes from $j-1$ to $j$, the map $J\to I$ is a homomorphism, and $I\to J$ is not. If it goes from $j$ to $j-1$, it is the other way round. Write $I\le J$ if there is such a map $I\to J$. As these maps can be composed, this is a total order for the intervals that end at $n-1$.
 
-  *Step 3.* Let the last arrow be $n-1\to n$. Then the representation $V$ is a sum of intervals. By induction the part on the first $n-1$ vertices is a sum of intervals. Let $I_1\le I_2\le\cdots\le I_m$ be those that end at $n-1$, and let $e_a$ be the basis vector of $I_a$ at the vertex $n-1$. Then $e_1,\ldots,e_m$ is a basis of $V_{n-1}$. Let $f:V_{n-1}\to V_n$ be the last map. Go through $a=m,m-1,\ldots,1$. If $f(e_a)$ is a combination $\sum_{b>a}c_bf(e_b)$ of the later values, replace $I_a$ by its image under the map $x\mapsto x-\sum c_bh_b(x)$, where $h_b:I_a\to I_b$ is the homomorphism of the second step. The sum remains direct, and $e_a$ is replaced by $e_a-\sum c_be_b$, which $f$ sends to $0$. At the end the nonzero ones among the $f(e_a)$ are linearly independent. So $V$ is the direct sum of the intervals that do not meet $n-1$, of $[i,n-1]$ for $I_a=[i,n-1]$ with $f(e_a)=0$, of $[i,n]$ for the others, and of copies of $[n,n]$ for the members of a basis of a complement of $f(V_{n-1})$ in $V_n$.
+  *Step 3.* Let the last arrow be $n-1\to n$. Then the representation $V$ is a sum of intervals. For $n=1$ a basis of $V_1$ gives copies of $[1,1]$. For $n\ge2$ by induction the part on the first $n-1$ vertices is a sum of intervals. Let $I_1\le I_2\le\cdots\le I_m$ be those that end at $n-1$, and let $e_a$ be the basis vector of $I_a$ at the vertex $n-1$. Then $e_1,\ldots,e_m$ is a basis of $V_{n-1}$. Let $f:V_{n-1}\to V_n$ be the last map. Go through $a=m,m-1,\ldots,1$. If $f(e_a)$ is a combination $\sum_{b>a}c_bf(e_b)$ of the later values, replace $I_a$ by its image under the map $x\mapsto x-\sum c_bh_b(x)$, where $h_b:I_a\to I_b$ is the homomorphism of the second step. The sum remains direct, and $e_a$ is replaced by $e_a-\sum c_be_b$, which $f$ sends to $0$. At the end the nonzero ones among the $f(e_a)$ are linearly independent. So $V$ is the direct sum of the intervals that do not meet $n-1$, of $[i,n-1]$ for $I_a=[i,n-1]$ with $f(e_a)=0$, of $[i,n]$ for the others, and of copies of $[n,n]$ for the members of a basis of a complement of $f(V_{n-1})$ in $V_n$.
 
   *Step 4.* The claim holds if the last arrow is $n\to n-1$. Replace all spaces by their dual spaces and all maps by their transposes. This reverses all arrows, sends intervals to intervals and direct sums to direct sums, and applied twice it gives back $V$. $\blacksquare$
 source:
@@ -50,3 +50,12 @@ steps:
   title: The other direction
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Quivers/Interval.lean
+  declaration: Arche.Lessons.Quivers.Interval.interval_decomposition
+  scope: 'For a line with n vertices and arrows in any directions the intervals are indecomposable and pairwise
+    not isomorphic, and every representation is a direct sum of intervals. The proof is the induction of the prose:
+    the order of the intervals by homomorphisms (theorem hom_iff in IntervalOrder.lean), elimination in this order,
+    a complement of the image at the new vertex, and dual spaces for the other direction. The elimination is done
+    for all intervals at once with the original later vectors instead of one after the other. A sum of intervals
+    is handled as a family of vectors that is a basis at each vertex.'

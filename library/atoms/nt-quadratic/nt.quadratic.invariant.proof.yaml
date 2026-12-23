@@ -11,15 +11,18 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Use induction on $n$. For $n\le2$ it is clear. Let $\langle a_1,\ldots,a_n\rangle\cong\langle b_1,\ldots,b_n\rangle$. Among all forms $\langle a_1',\ldots,a_n'\rangle$ that are connected with the first one choose one for which $b_1=a_1'x_1^2+\cdots+a_k'x_k^2$ with the least possible $k$. Suppose $k\ge2$. The number $c=a_1'x_1^2+a_2'x_2^2$ is not $0$, since otherwise fewer summands would be enough. By [[nt.quadratic.representing]] and the determinant $\langle a_1',a_2'\rangle\cong\langle c,a_1'a_2'c\rangle$. After this step $b_1$ is a sum of $k-1$ such terms, a contradiction. So $k=1$, and $a_1'\sim b_1$. By [[lin.forms.cancellation]] $\langle a_2',\ldots,a_n'\rangle\cong\langle b_2,\ldots,b_n\rangle$. Use induction.
+  *Step 1.* Part (a) holds. For $n=0$ it is clear. For $n=1$ an isometry is the multiplication by some $s\ne0$, so $b=as^2$. For $n\ge2$ use induction on $n$. For $n=2$ one binary step is enough. Let $n\ge3$ and $\langle a_1,\ldots,a_n\rangle\cong\langle b_1,\ldots,b_n\rangle$. Among all forms $\langle a_1',\ldots,a_n'\rangle$ that are connected with the first one choose one for which $b_1=a_1'x_1^2+\cdots+a_k'x_k^2$ with the least possible $k$. Suppose $k\ge2$. The number $c=a_1'x_1^2+a_2'x_2^2$ is not $0$, since otherwise fewer summands would be enough. By [[nt.quadratic.representing]] and the determinant $\langle a_1',a_2'\rangle\cong\langle c,a_1'a_2'c\rangle$. After this step $b_1$ is a sum of $k-1$ such terms, a contradiction. So $k=1$, and $a_1'\sim b_1$. One more binary step replaces $a_1'$ by $b_1$. By [[lin.forms.cancellation]] $\langle a_2',\ldots,a_n'\rangle\cong\langle b_2,\ldots,b_n\rangle$. Use induction.
 
-  *Step 2.* Part (b) holds. By (a) it is enough to look at a binary step from $a,b$ to $a',b'$. The determinants give $ab\sim a'b'$. We have $(a,b)_v=1$ exactly if $\langle a,b\rangle$ has the value $1$, by [[nt.quadratic.representing]]. So $(a,b)_v=(a',b')_v$. For another coefficient $c$ we have $(a,c)_v(b,c)_v=(ab,c)_v=(a'b',c)_v$. So the product does not change. $\blacksquare$
+  *Step 2.* Part (b) holds. For $n=1$ we have $\varepsilon_v(q)=1$, and the coefficients differ by a square. For $n\ge2$ by (a) it is enough to look at a binary step from $a,b$ to $a',b'$. The determinants give $ab\sim a'b'$. We have $(a,b)_v=1$ exactly if $\langle a,b\rangle$ has the value $1$, by [[nt.quadratic.representing]]. So $(a,b)_v=(a',b')_v$. For another coefficient $c$ we have $(a,c)_v(b,c)_v=(ab,c)_v=(a'b',c)_v$. So the product does not change. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: nt.quadratic.invariant
 requires:
+- atom: nt.quadratic.representing
+  capability: apply
+  reason: Split off a value, and read the symbol as a value of a binary form.
 - atom: lin.forms.cancellation
   capability: apply
   reason: Remove a common first coefficient.
@@ -37,3 +40,12 @@ steps:
   title: The invariant
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Invariant.lean
+  declaration: Arche.Lessons.QuadraticForms.Invariant.invariant
+  scope: 'Part (a) over any field with 1 + 1 not zero: isometric diagonal forms are connected by binary steps for
+    every number of variables except one, where the coefficients differ by a square. Part (b) for every place and
+    every number of variables: the Hasse invariant and the determinant modulo squares depend only on the class.
+    The proof takes a connected form that expresses the wanted coefficient by the fewest summands, joins two of
+    them, cancels the first coefficient and uses induction. The second coefficient after joining comes from splitting
+    off a vector and is not computed as a₁a₂c.'

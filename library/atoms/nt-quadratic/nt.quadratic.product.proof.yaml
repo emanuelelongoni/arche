@@ -44,3 +44,11 @@ steps:
   title: The pairs
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Product.lean
+  declaration: Arche.Lessons.QuadraticForms.Product.product
+  scope: For nonzero rational a and b all but finitely many symbols are one and the product over all primes and
+    infinity is one. The proof reduces to -1 and primes by multiplicativity and computes the pairs (-1,-1), (-1,2),
+    (-1,p), (2,p) and (p,q) at each place. The laws of quadratic reciprocity come from Mathlib and enter only after
+    these computations. The converse derives the three laws from the product formula with the computations of pairs
+    alone; as Lean has the laws anyway, this independence is visible in the proof and not in the statement.

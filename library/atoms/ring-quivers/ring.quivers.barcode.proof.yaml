@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The matrix $R$ exists. If two columns $j<k$ have their last nonzero entries in the same row, add a multiple of the column $j$ to the column $k$, so that the last nonzero entry of the column $k$ moves up or the column becomes $0$. This stops after finitely many steps. The result is $R=\partial U$, where $U$ has the entries $1$ on the diagonal and $0$ below it.
 
-  *Step 3.* The summands are as described. Let $u_j$ be the column $j$ of $U$, a chain with the last simplex $\sigma_j$, and $r_j=\partial u_j$ the column $j$ of $R$. The columns $u_1,\ldots,u_j$ are a basis of the chains of $X_j$. For each $j$ with $r_j\ne0$ let $i(j)$ be the row of its last nonzero entry. We have $\partial r_j=0$. The column $i(j)$ of $R$ is $0$: write $r_j=\sum_{k\le i(j)}c_ku_k$ with $c_{i(j)}\ne0$. Then $\sum c_kr_k=0$, and as the nonzero $r_k$ are linearly independent, $r_{i(j)}=0$. In the basis of the $u_i$ replace $u_{i(j)}$ by $r_j$ for each such $j$. This is again a basis whose first $j$ members span the chains of $X_j$. In it $\partial$ sends each $u_j$ with $r_j\ne0$ to another basis vector and all other members to $0$. So the chain complexes of the $X_j$ together are a direct sum of parts with one or two basis vectors. The part of $r_j$ and $u_j$ has a homology class from the stage $i(j)$ to the stage $j-1$. The part of a $u_i$ with $r_i=0$ that is not replaced has a class from the stage $i$ on. $\blacksquare$
+  *Step 3.* The summands are as described. Let $u_j$ be the column $j$ of $U$, a chain with the last simplex $\sigma_j$, and $r_j=\partial u_j$ the column $j$ of $R$. The columns $u_1,\ldots,u_j$ are a basis of the chains of $X_j$. For each $j$ with $r_j\ne0$ let $i(j)$ be the row of its last nonzero entry. Then $i(j)<j$, because the faces of a simplex come before it. We have $\partial r_j=0$. The column $i(j)$ of $R$ is $0$: write $r_j=\sum_{k\le i(j)}c_ku_k$ with $c_{i(j)}\ne0$. Then $\sum c_kr_k=0$, and as the nonzero $r_k$ are linearly independent, $r_{i(j)}=0$. In the basis of the $u_i$ replace $u_{i(j)}$ by $r_j$ for each such $j$. This is again a basis whose first $j$ members span the chains of $X_j$. In it $\partial$ sends each $u_j$ with $r_j\ne0$ to another basis vector and all other members to $0$. So the chain complexes of the $X_j$ together are a direct sum of parts with one or two basis vectors. The part of $r_j$ and $u_j$ has a homology class from the stage $i(j)$ to the stage $j-1$. The part of a $u_i$ with $r_i=0$ that is not replaced has a class from the stage $i$ on. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -43,3 +43,14 @@ steps:
   title: The summands
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Quivers/Barcode.lean
+  declaration: Arche.Lessons.Quivers.Barcode.barcode
+  scope: 'Part (a) for every decomposition of a sequence of maps into intervals, with r(i,j) the rank of the composite
+    map and 0 at the two borders. Part (b) for a finite set of simplices whose initial parts are complexes: column
+    operations lead to a reduced matrix, and for each reduced matrix that is reached the homology of the stages
+    is the sum of the intervals [i,j-1] and [i,N] of the statement. The proof follows the three steps: ranks of
+    one bar, termination of the reduction, and the basis in which u_{i(j)} is replaced by the column r_j. Homology
+    means the total homology (kernel modulo image on all chains, the sum over the degrees); the degree of a bar,
+    which the atom does not mention, is not recorded. That the boundary of a boundary is 0 is proved for the signed
+    faces in Homology.lean.'

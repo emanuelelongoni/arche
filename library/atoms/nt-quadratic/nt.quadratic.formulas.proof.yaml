@@ -57,3 +57,13 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Formulas.lean
+  declaration: Arche.Lessons.QuadraticForms.Formulas.formulas
+  scope: 'The symbol is defined over any field by the conic z² = ax² + by², and a place is a prime (2 included)
+    or infinity. All parts are certified: the formula for odd primes and all integer exponents, the formula for
+    p = 2, multiplicativity at every place, and a partner with symbol -1 for every number that is not a square.
+    The steps follow the prose: the norm group (Shared.lean), Chevalley-Warning and square roots of units for odd
+    p (OddPrimes.lean), remainders modulo 8 for p = 2 (TwoAdic.lean), then multiplicativity from the formulas. For
+    (2u,w) with both factors -1 the certificate uses that 2u + w is 1 modulo 8, instead of passing to the representatives
+    3 and -5 first.'

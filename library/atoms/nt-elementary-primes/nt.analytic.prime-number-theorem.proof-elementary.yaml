@@ -1,0 +1,73 @@
+id: nt.analytic.prime-number-theorem.proof-elementary
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: The remainder cannot stay away from zero
+gist: If the relative error did not tend to zero, its average would be smaller than its greatest values, and Selberg's
+  formula forbids this.
+body: |-
+  *The idea*
+
+  Let $V(\xi)=e^{-\xi}\psi(e^\xi)-1$. Suppose $|V|$ is about $\alpha>0$ again and again. In a long window $V$ either changes its sign, and then it is small for a while, or it does not, and then its integral is large. The integrals of $V$ are bounded. So the average of $|V|$ is smaller than $\alpha$ by a fixed amount. This contradicts the first bound for the remainder.
+
+  *The argument*
+
+  Let $K$ be the number of [[nt.elementary-primes.remainder]]. By part (a) of [[nt.elementary-primes.mangoldt-sums]] $|V|\le4$. Let
+  $$\alpha=\limsup_{\xi\to\infty}|V(\xi)|,\qquad\beta=\limsup_{\xi\to\infty}\frac1\xi\int_0^\xi|V(\eta)|\,d\eta.$$
+
+  *Step 1.* We have $\alpha\le\beta$. Let $\varepsilon>0$, and let $W(\zeta)=\int_0^\zeta|V(\eta)|d\eta$. There is a number $c$ with $W(\zeta)\le(\beta+\varepsilon)\zeta+c$ for all $\zeta\ge0$. So
+  $$2\int_0^\xi(\xi-\eta)|V(\eta)|d\eta=2\int_0^\xi W(\zeta)d\zeta\le(\beta+\varepsilon)\xi^2+2c\,\xi.$$
+  By part (a) of [[nt.elementary-primes.remainder]] $|V(\xi)|\le\beta+\varepsilon+\frac{2c}\xi+\frac{K(1+\xi)}{\xi^2}$.
+
+  *Step 2.* If $V$ takes positive and negative values in an interval $[a,b]$ with $a>0$, there is $\xi_0\in[a,b]$ with $|V(\xi_0)|\le\frac1{\xi_0}$. The function $V$ is continuous from the right and has limits from the left. It is continuous except at the points $\ln n$ with $\Lambda(n)>0$, where it jumps up by $\frac{\Lambda(n)}n\le\frac{\ln n}n$. Let $s<t$ be points of $[a,b]$ at which $V$ has different signs. If $V(s)>0>V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)<0$. Then $V(\xi_0)\le0$, and the limit from the left is at least $0$. As jumps only go up, $V(\xi_0)=0$. If $V(s)<0<V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)>0$. Then $V(\xi_0)\ge0$, and the limit from the left is at most $0$. So $0\le V(\xi_0)\le\xi_0e^{-\xi_0}\le\frac1{\xi_0}$.
+
+  *Step 3.* If $\alpha>0$ and $\delta=\frac{3\alpha^2+4K}{2\alpha}$, then $\delta>\alpha$, and for every $\varepsilon>0$
+  $$\int_\zeta^{\zeta+\delta}|V(\eta)|d\eta\le\alpha\delta-\frac{\alpha^2}2+\varepsilon$$
+  for all sufficiently large $\zeta$. Let $\varepsilon'>0$, and let $\zeta$ be so large that $|V|\le\alpha+\varepsilon'$ from $\zeta$ on. Let $J=[\zeta,\zeta+\delta-\alpha]$. If $V$ takes positive and negative values in $J$, choose $\xi_0\in J$ by the second step. Part (b) of [[nt.elementary-primes.remainder]] gives $|V(\xi_0+\tau)|\le\tau+\frac{K+1}{\xi_0}$. So the integral over $[\xi_0,\xi_0+\alpha]$ is at most $\frac{\alpha^2}2+\frac{(K+1)\alpha}\zeta$. The rest of the window has the length $\delta-\alpha$. The whole integral is at most $(\alpha+\varepsilon')(\delta-\alpha)+\frac{\alpha^2}2+\frac{(K+1)\alpha}\zeta$, and $\alpha(\delta-\alpha)+\frac{\alpha^2}2=\alpha\delta-\frac{\alpha^2}2$. If $V$ does not take both signs in $J$, then the integral of $|V|$ over $J$ is at most $K$ by part (c) of [[nt.elementary-primes.remainder]]. The whole integral is at most $K+(\alpha+\varepsilon')\alpha$, and by the choice of $\delta$
+  $$\alpha\delta-\frac{\alpha^2}2=\alpha^2+2K\ge\alpha^2+K.$$
+  In both cases the claim follows if $\varepsilon'$ is small and $\zeta$ is large.
+
+  *Step 4.* We have $\alpha=0$, and both limits of the theorem hold. Suppose $\alpha>0$. Divide the interval $[0,\xi]$ into windows of length $\delta$ and a shorter rest. By the third step $\beta\le\alpha-\frac{\alpha^2}{2\delta}+\frac\varepsilon\delta$ for every $\varepsilon>0$. So $\beta<\alpha$, against the first step. Hence $\alpha=0$, that is, $\frac{\psi(x)}x\to1$. By [[nt.elementary-primes.equivalents]] this gives the two limits for $\pi$ and $\vartheta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.analytic.prime-number-theorem
+requires:
+- atom: nt.analytic.prime-number-theorem
+  capability: read
+  reason: Know the two limits that are claimed.
+- atom: nt.elementary-primes.remainder
+  capability: apply
+  reason: Bound the remainder by its averages, after a zero, and in the mean.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: Know that the remainder is bounded.
+- atom: nt.elementary-primes.equivalents
+  capability: apply
+  reason: Pass from $\psi$ to $\vartheta$ and $\pi$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\alpha\le\beta$.
+  title: The greatest values are at most the averages
+- id: s2
+  output: If $V$ takes positive and negative values in an interval $[a,b]$ with $a>0$, there is $\xi_0\in[a,b]$
+    with $|V(\xi_0)|\le\frac1{\xi_0}$.
+  title: A change of sign gives a small value
+- id: s3
+  output: If $\alpha>0$ and $\delta=\frac{3\alpha^2+4K}{2\alpha}$, then $\delta>\alpha$, and for every $\varepsilon>0$
+    $\int_\zeta^{\zeta+\delta}|V(\eta)|d\eta\le\alpha\delta-\frac{\alpha^2}2+\varepsilon$.
+  title: The integral over a window
+  after:
+  - s2
+- id: s4
+  output: We have $\alpha=0$, and both limits of the theorem hold.
+  title: The limit is zero
+  after:
+  - s1
+  - s3

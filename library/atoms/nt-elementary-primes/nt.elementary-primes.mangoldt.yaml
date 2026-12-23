@@ -1,0 +1,27 @@
+id: nt.elementary-primes.mangoldt
+kind: definition
+cluster: nt-elementary-primes
+status: draft
+title: Weighted counts of the primes
+gist: Counting prime powers with the logarithm of the prime as weight gives sums that are easier to handle than
+  the number of primes.
+body: |-
+  The *von Mangoldt function* $\Lambda$ is defined for integers $n\ge1$ by $\Lambda(n)=\ln p$ if $n=p^k$ with a prime $p$ and $k\ge1$, and $\Lambda(n)=0$ otherwise. If $n=\prod p_i^{k_i}$, then $\sum_{d\mid n}\Lambda(d)=\sum k_i\ln p_i=\ln n$. So $\Lambda*\mathbf 1=\ln$.
+
+  For a real number $x>0$ let
+  $$\vartheta(x)=\sum_{p\le x}\ln p,\qquad\psi(x)=\sum_{n\le x}\Lambda(n),\qquad M(x)=\sum_{n\le x}\mu(n).$$
+  Here $p$ runs over primes, $n$ over positive integers, and $\mu$ is the Möbius function. Empty sums are $0$. In $\psi(x)$ the prime $p\le x$ is counted once for every $k\ge1$ with $p^k\le x$, so
+  $$\psi(x)=\sum_{p\le x}\Bigl\lfloor\frac{\ln x}{\ln p}\Bigr\rfloor\ln p.$$
+
+  For example $\psi(10)=3\ln2+2\ln3+\ln5+\ln7=\ln2520$, $\vartheta(10)=\ln210$ and $M(10)=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the function whose sum is M(x).
+- atom: nt.functions.arithmetic-function
+  capability: read
+  reason: Know the convolution of two arithmetic functions.

@@ -1,0 +1,70 @@
+id: nt.elementary-primes.selberg.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: An inversion formula with a logarithm
+gist: Möbius inversion of a function multiplied by a logarithm produces the primes, and it is applied to a function
+  whose sums are small.
+body: |-
+  *The idea*
+
+  Let $\gamma$ be Euler's constant. The sums of $\psi(\frac xn)$ and of $\frac xn-\gamma-1$ over $n\le x$ agree up to a multiple of $1+\ln x$. Möbius inversion turns this into information about $\psi(x)-x$. The additional factor $\ln x$ makes the error harmless.
+
+  *The argument*
+
+  *Step 1.* For every real function $F$ on $[1,\infty)$ and $G(x)=\ln x\cdot\sum_{n\le x}F\bigl(\frac xn\bigr)$ we have, for $x\ge1$,
+  $$\sum_{n\le x}\mu(n)\,G\Bigl(\frac xn\Bigr)=F(x)\ln x+\sum_{n\le x}\Lambda(n)\,F\Bigl(\frac xn\Bigr).$$
+  The left side is $\sum_{m\le x}F\bigl(\frac xm\bigr)\sum_{d\mid m}\mu(d)\ln\frac xd$, with $m=dn$. Since $\ln\frac xd=\ln\frac xm+\ln\frac md$, the inner sum is $\ln\frac xm\sum_{d\mid m}\mu(d)+\sum_{d\mid m}\mu(d)\ln\frac md$. By [[nt.functions.mobius-sum]] the first part is $\ln x$ for $m=1$ and $0$ for $m>1$. By [[nt.functions.mobius]] the second is $\Lambda(m)$, because $\ln=\Lambda*\mathbf 1$.
+
+  *Step 2.* For $F(x)=\psi(x)-x+\gamma+1$ there is $K_1$ with $\bigl|\sum_{n\le x}F(\frac xn)\bigr|\le K_1(1+\ln x)$ for all $x\ge1$. By part (b) of [[nt.elementary-primes.mangoldt-sums]] $\sum_{n\le x}\psi(\frac xn)$ is $x\ln x-x$ up to $1+\ln x$. By [[nt.functions.harmonic-sum]] $\sum_{n\le x}\frac xn$ is $x\ln x+\gamma x$ up to $2$. And $(\gamma+1)\lfloor x\rfloor$ is $(\gamma+1)x$ up to $\gamma+1$. The main terms cancel, since $-x-\gamma x+(\gamma+1)x=0$.
+
+  *Step 3.* There is $K_2$ with $\bigl|F(x)\ln x+\sum_{n\le x}\Lambda(n)F(\frac xn)\bigr|\le K_2x$ for all $x\ge1$. By the second step $|G(x)|\le K_1\ln x\,(1+\ln x)\le K_3\sqrt x$ with some $K_3$. By the first step the left side is at most
+  $$\sum_{n\le x}K_3\sqrt{\frac xn}\le K_3\sqrt x\Bigl(1+\int_1^x\frac{dt}{\sqrt t}\Bigr)\le2K_3x.$$
+
+  *Step 4.* The formula holds. By the third step $\psi(x)\ln x+\sum_{n\le x}\Lambda(n)\psi(\frac xn)$ differs by at most $K_2x$ from
+  $$(x-\gamma-1)\ln x+x\sum_{n\le x}\frac{\Lambda(n)}n-(\gamma+1)\psi(x).$$
+  By parts (a) and (c) of [[nt.elementary-primes.mangoldt-sums]] this is $2x\ln x$ up to a multiple of $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.selberg
+requires:
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Evaluate the sum of $\mu$ over divisors.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Write $\Lambda$ with the Möbius function.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Estimate the sum of the reciprocals.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: Estimate sums with $\psi$ and $\Lambda$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every real function $F$ on $[1,\infty)$ and $G(x)=\ln x\cdot\sum_{n\le x}F\bigl(\frac xn\bigr)$ we
+    have, for $x\ge1$, $\sum_{n\le x}\mu(n)\,G\Bigl(\frac xn\Bigr)=F(x)\ln x+\sum_{n\le x}\Lambda(n)\,F\Bigl(\frac
+    xn\Bigr)$.
+  title: An inversion formula
+- id: s2
+  output: For $F(x)=\psi(x)-x+\gamma+1$ there is $K_1$ with $\bigl|\sum_{n\le x}F(\frac xn)\bigr|\le K_1(1+\ln x)$
+    for all $x\ge1$.
+  title: A function with small sums
+- id: s3
+  output: There is $K_2$ with $\bigl|F(x)\ln x+\sum_{n\le x}\Lambda(n)F(\frac xn)\bigr|\le K_2x$ for all $x\ge1$.
+  title: The estimate after inversion
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The formula holds.
+  title: The formula
+  after:
+  - s3

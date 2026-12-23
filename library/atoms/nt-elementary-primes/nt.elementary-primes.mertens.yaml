@@ -1,0 +1,30 @@
+id: nt.elementary-primes.mertens
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: The product of Mertens
+gist: The share of numbers without a prime factor up to x suggests a constant, and the true constant contains Euler's
+  number gamma.
+body: |-
+  Let $\gamma$ be Euler's constant. Then
+  $$\lim_{x\to\infty}\ln x\cdot\prod_{p\le x}\Bigl(1-\frac1p\Bigr)=e^{-\gamma}=0.561\ldots$$
+
+  Three theorems carry the name of Mertens. The first one is [[nt.functions.mertens-first]], on the sum of $\frac{\ln p}p$. The second one is part (a) of [[nt.analytic.mertens]], on the sum of $\frac1p$. This is the third.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.mertens
+  capability: read
+  reason: Know that the limit exists.
+- atom: nt.functions.harmonic-sum
+  capability: read
+  reason: Know Euler's constant.
+relations:
+- relation: specialises
+  target: nt.analytic.mertens
+  reason: It gives the value of the limit in part (b) of that statement.
+- relation: confusable-with
+  target: nt.functions.mertens-first
+  reason: Both are called theorems of Mertens, and the first one has the weights ln p.

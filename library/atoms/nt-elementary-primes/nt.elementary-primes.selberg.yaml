@@ -1,0 +1,20 @@
+id: nt.elementary-primes.selberg
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: Selberg's formula
+gist: Primes and products of two primes together are counted with an error that is small compared with the main
+  term.
+body: |-
+  There is a number $K$ such that for every real $x\ge1$
+  $$\Bigl|\psi(x)\ln x+\sum_{n\le x}\Lambda(n)\,\psi\Bigl(\frac xn\Bigr)-2x\ln x\Bigr|\le Kx.$$
+
+  The sum is $\sum_{mn\le x}\Lambda(m)\Lambda(n)$, a weighted count of the products of two prime powers. The formula does not say how the total $2x\ln x$ is divided between the two terms. The prime number theorem says that each of them is about $x\ln x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: read
+  reason: Know the functions $\Lambda$ and $\psi$.

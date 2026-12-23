@@ -1,0 +1,55 @@
+id: nt.elementary-primes.smooth.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: At most one large prime factor
+gist: A number up to x has at most one prime factor above the square root of x, so the exceptions can be counted
+  prime by prime.
+body: |-
+  *The idea*
+
+  Count the numbers that are not allowed. Each of them has exactly one large prime factor $p$, and there are $\lfloor\frac xp\rfloor$ multiples of $p$.
+
+  *The argument*
+
+  Let $x\ge2$ and $y=x^{1/u}$.
+
+  *Step 1.* The claim holds for $0<u\le1$ with $C=1$. In this case $y\ge x$, so $\Psi(x,y)=\lfloor x\rfloor$. This differs from $x$ by less than $1$, and $1\le\frac x{\ln x}$.
+
+  *Step 2.* For $1\le u\le2$ we have $\Psi(x,y)=\lfloor x\rfloor-\sum_{y<p\le x}\bigl\lfloor\frac xp\bigr\rfloor$. Here $y\ge\sqrt x$. If $n\le x$ had two different prime factors $p,q>y$, then $n\ge pq>y^2\ge x$. So every $n\le x$ that is not counted by $\Psi(x,y)$ is a multiple of exactly one prime $p>y$.
+
+  *Step 3.* The claim holds for $1\le u\le2$. Suppose first $x\ge4$, so $y\ge2$. By the second step and [[nt.functions.chebyshev-order]] $\Psi(x,y)$ differs from $x-x\sum_{y<p\le x}\frac1p$ by at most $1+\pi(x)\le1+\frac{5x}{\ln x}$. By [[nt.analytic.mertens]] there is $C_1$ such that $\sum_{y<p\le x}\frac1p$ differs from $\ln\ln x-\ln\ln y$ by at most $\frac{C_1}{\ln x}+\frac{C_1}{\ln y}\le\frac{3C_1}{\ln x}$. As $\ln y=\frac{\ln x}u$, we have $\ln\ln x-\ln\ln y=\ln u$. So the claim holds with $C=6+3C_1$. For $2\le x<4$ both $\Psi(x,y)$ and $\rho(u)x$ lie between $0$ and $x$, and $\ln x<2$. So the claim holds with $C=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.smooth
+requires:
+- atom: nt.analytic.mertens
+  capability: apply
+  reason: Evaluate the sum of the reciprocals of the primes between two bounds.
+- atom: nt.functions.chebyshev-order
+  capability: apply
+  reason: Bound the number of primes up to $x$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for $0<u\le1$ with $C=1$.
+  title: The trivial range
+- id: s2
+  output: For $1\le u\le2$ we have $\Psi(x,y)=\lfloor x\rfloor-\sum_{y<p\le x}\bigl\lfloor\frac xp\bigr\rfloor$.
+  title: Counting the exceptions
+- id: s3
+  output: The claim holds for $1\le u\le2$.
+  title: The sum over the primes
+  after:
+  - s2
+hypotheses:
+- hypothesis: $u\le2$.
+  used_in:
+  - s2
+  note: Two prime factors above $x^{1/u}$ would have a product above $x$.

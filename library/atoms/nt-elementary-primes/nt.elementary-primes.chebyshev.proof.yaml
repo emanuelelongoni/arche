@@ -1,0 +1,58 @@
+id: nt.elementary-primes.chebyshev.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: A small positive integral
+gist: The integral of a polynomial with integer coefficients is a fraction whose denominator divides a least common
+  multiple.
+body: |-
+  *The idea*
+
+  A positive rational number with the denominator $L$ is at least $\frac1L$. So a very small positive number of this kind forces $L$ to be large. Such numbers are integrals of polynomials with integer coefficients that are small on the interval from $0$ to $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and $L_n\le n^{\pi(n)}$. The exponent of a prime $p\le n$ in $L_n$ is the greatest $k$ with $p^k\le n$. So $\ln L_n=\sum_{p\le n}k\ln p=\psi(n)$. Each of the $\pi(n)$ prime powers $p^k$ is at most $n$.
+
+  *Step 2.* Part (b) holds. Let $k\ge0$ and
+  $$I=\int_0^1x^k(1-x)^kdx=\sum_{j=0}^k(-1)^j\binom kj\frac1{k+j+1}.$$
+  All denominators are at most $2k+1$, so $I\cdot L_{2k+1}$ is an integer. It is positive, because the integrand is positive for $0<x<1$. Hence $I\cdot L_{2k+1}\ge1$. On the interval $x(1-x)\le\frac14$, so $I\le4^{-k}$. Together $L_{2k+1}\ge4^k$. This is the claim for odd $n=2k+1$. For even $n=2k+2$ we get $L_n\ge L_{2k+1}\ge4^k=2^{n-2}$.
+
+  *Step 3.* Part (c) holds. By the first two steps $2^{n-2}\le L_n\le n^{\pi(n)}$. Take logarithms and divide by $\ln n>0$. $\blacksquare$
+
+  *Remarks*
+
+  The proof of [[nt.functions.chebyshev-order]] uses a large binomial coefficient and the exponents of the primes in it. Here no prime is looked at until the last step. Other polynomials with integer coefficients give better constants than $\ln2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.chebyshev
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: apply
+  reason: Compare the prime powers in $L_n$ with $\psi(n)$.
+relations:
+- relation: contrasts-with
+  target: nt.functions.chebyshev-order
+  reason: Its proof factorises a binomial coefficient, and here an integral is estimated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds, and $L_n\le n^{\pi(n)}$.
+  title: The prime powers in the least common multiple
+- id: s2
+  output: Part (b) holds.
+  title: The lower bound
+- id: s3
+  output: Part (c) holds.
+  title: Many primes
+  after:
+  - s1
+  - s2

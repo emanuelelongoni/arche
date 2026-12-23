@@ -1,0 +1,27 @@
+id: nt.elementary-primes.hardy-ramanujan
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: The normal number of prime factors
+gist: Almost all numbers up to x have about as many prime factors as the logarithm of the logarithm of x.
+body: |-
+  For an integer $n\ge1$ let $\omega(n)$ be the number of different primes that divide $n$, and let $\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity.
+
+  (a) (Turán) There is a number $C$ such that for all $x\ge3$
+  $$\sum_{n\le x}\bigl(\omega(n)-\ln\ln x\bigr)^2\le C\,x\ln\ln x.$$
+
+  (b) (Hardy, Ramanujan) Let $\varepsilon>0$. The number of integers $n$ with $3\le n\le x$ and
+  $$\bigl|\omega(n)-\ln\ln n\bigr|>\varepsilon\ln\ln n,$$
+  divided by $x$, tends to $0$ for $x\to\infty$. The same holds if $\ln\ln n$ is replaced by $\ln\ln x$ in both places.
+
+  (c) Part (b) holds for $\Omega$ in place of $\omega$.
+
+  One says that $\omega$ and $\Omega$ have the *normal order* $\ln\ln n$. The exceptional numbers exist for every $x$, but their share tends to $0$. For $n=10^{100}$ we have $\ln\ln n=5.43\ldots$. So most numbers of this size have only about five or six prime factors.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.mertens
+  capability: read
+  reason: Know the sum of the reciprocals of the primes.

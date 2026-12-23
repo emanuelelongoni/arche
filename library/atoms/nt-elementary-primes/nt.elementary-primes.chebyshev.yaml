@@ -1,0 +1,27 @@
+id: nt.elementary-primes.chebyshev
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: The least common multiple of the first integers
+gist: The least common multiple of the numbers up to n grows at least like a power of two, and this gives many primes.
+body: |-
+  For an integer $n\ge1$ let $L_n$ be the least common multiple of $1,2,\ldots,n$.
+
+  (a) $L_n=e^{\psi(n)}$.
+
+  (b) $L_n\ge2^{n-2}$. If $n$ is odd, then $L_n\ge2^{n-1}$.
+
+  (c) If $n\ge2$, then the number $\pi(n)$ of primes up to $n$ satisfies
+  $$\pi(n)\ge\ln2\cdot\frac{n-2}{\ln n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: read
+  reason: Know the function $\psi$.
+relations:
+- relation: same-idea-as
+  target: nt.functions.chebyshev-order
+  reason: Both bound the number of primes from below by a large number with small prime powers.

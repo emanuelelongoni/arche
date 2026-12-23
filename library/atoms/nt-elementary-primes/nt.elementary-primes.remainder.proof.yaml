@@ -1,0 +1,93 @@
+id: nt.elementary-primes.remainder.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: Apply Selberg's formula twice
+gist: Eliminating the primes from the formula leaves weights of known density, and these can be replaced by an integral.
+body: |-
+  *The idea*
+
+  For $R(x)=\psi(x)-x$ we have $V(\xi)=e^{-\xi}R(e^\xi)$. Selberg's formula relates $R(x)$ to the numbers $R(\frac xn)$ with the weights $\Lambda(n)$, about whose density we know nothing yet. If the formula is used a second time, the weights become $\Lambda(n)\ln n+(\Lambda*\Lambda)(n)$. Their density is known, again by Selberg's formula.
+
+  *The argument*
+
+  In this proof $O(f)$ stands for a term whose absolute value is at most a constant times $f$, with the same constant for all arguments. By part (a) of [[nt.elementary-primes.mangoldt-sums]] $-x\le R(x)\le4x$ for $x\ge1$.
+
+  *Step 1.* For $x\ge1$ we have $R(x)\ln x+\sum_{n\le x}\Lambda(n)R\bigl(\frac xn\bigr)=O(x)$. By part (c) of [[nt.elementary-primes.mangoldt-sums]] $x\ln x+\sum_{n\le x}\Lambda(n)\frac xn=2x\ln x+O(x)$. Subtract this from the formula in [[nt.elementary-primes.selberg]].
+
+  *Step 2.* With $a_n=\Lambda(n)\ln n+(\Lambda*\Lambda)(n)$ we have
+  $$|R(x)|\ln^2x\le\sum_{n\le x}a_n\Bigl|R\Bigl(\frac xn\Bigr)\Bigr|+O\bigl(x(1+\ln x)\bigr)\qquad(x\ge1).$$
+  Multiply the equation of the first step by $\ln x$. Subtract from it the sum of the equations for $\frac xm$ with the weights $\Lambda(m)$, for all $m\le x$. The errors add up to $O(x\ln x)+\sum_{m\le x}\Lambda(m)O(\frac xm)=O(x(1+\ln x))$. On the left side we obtain
+  $$R(x)\ln^2x+\sum_{n\le x}\Lambda(n)R\Bigl(\frac xn\Bigr)\Bigl(\ln x-\ln\frac xn\Bigr)-\sum_{mn\le x}\Lambda(m)\Lambda(n)R\Bigl(\frac x{mn}\Bigr).$$
+  Now use the triangle inequality.
+
+  *Step 3.* For $t\ge1$ we have $A(t)=\sum_{n\le t}a_n=2t\ln t+O(t)$. The difference
+  $$\psi(t)\ln t-\sum_{n\le t}\Lambda(n)\ln n=\sum_{n\le t}\Lambda(n)\ln\frac tn=\int_1^t\frac{\psi(u)}udu$$
+  lies between $0$ and $5t$. So $A(t)$ is $\psi(t)\ln t+\sum_{n\le t}\Lambda(n)\psi(\frac tn)+O(t)$. Use [[nt.elementary-primes.selberg]].
+
+  *Step 4.* Part (a) holds. Let $x\ge1$, $N=\lfloor x\rfloor$ and $g(t)=|R(\frac xt)|$ for $t>0$, where $R(y)=-y$ for $0<y<1$. The function $H(y)=\psi(y)+y$ is increasing, and $|g(s)-g(t)|\le H(\frac xs)-H(\frac xt)$ for $0<s\le t$. Moreover
+  $$\sum_{n=1}^Nn\Bigl(H\Bigl(\frac xn\Bigr)-H\Bigl(\frac x{n+1}\Bigr)\Bigr)\le\sum_{n=1}^NH\Bigl(\frac xn\Bigr)\le\sum_{n=1}^N\frac{6x}n=O(x(1+\ln x)).\qquad(*)$$
+  Let $b_1=0$ and $b_n=2\int_{n-1}^n\ln t\,dt$ for $n\ge2$, and let $B(n)=b_1+\cdots+b_n=2(n\ln n-n+1)$. By the third step $A(n)-B(n)=O(n)$. Summation by parts gives
+  $$\sum_{n=1}^N(a_n-b_n)g(n)=\sum_{n=1}^N\bigl(A(n)-B(n)\bigr)\bigl(g(n)-g(n+1)\bigr)+\bigl(A(N)-B(N)\bigr)g(N+1).$$
+  The sum is $O(x(1+\ln x))$ by $(*)$. The last term is $O(x)$, because $g(N+1)<1$. Next, for $2\le n\le N$
+  $$\Bigl|b_ng(n)-2\int_{n-1}^ng(t)\ln t\,dt\Bigr|\le2\ln n\Bigl(H\Bigl(\frac x{n-1}\Bigr)-H\Bigl(\frac xn\Bigr)\Bigr).$$
+  Since $\ln n\le n-1$, the sum of these bounds is $O(x(1+\ln x))$, again by $(*)$. Finally $\int_N^xg(t)\ln t\,dt=O(\ln x)$, because $\frac xt<2$ there. With the second step
+  $$|R(x)|\ln^2x\le2\int_1^x\Bigl|R\Bigl(\frac xt\Bigr)\Bigr|\ln t\,dt+O(x(1+\ln x)).$$
+  Put $x=e^\xi$ and $t=e^{\xi-\eta}$. Then $dt=-e^{\xi-\eta}d\eta$ and $|R(e^\eta)|=e^\eta|V(\eta)|$, so the integral is $x\int_0^\xi|V(\eta)|(\xi-\eta)d\eta$. Divide by $x$.
+
+  *Step 5.* Part (b) holds. Let $x_0=e^\xi$ and $x=e^{\xi+\tau}$. The sum $\sum_{mn\le x}\Lambda(m)\Lambda(n)$ increases with $x$. So by [[nt.elementary-primes.selberg]]
+  $$0\le\psi(x)\ln x-\psi(x_0)\ln x_0\le2D+O(x),\qquad D=x\ln x-x_0\ln x_0\ge0.$$
+  Subtract $D$. This gives $|R(x)|\ln x\le|R(x_0)|\ln x_0+D+O(x)$. Divide by $x\ln x=x(\xi+\tau)$. As $x_0\ln x_0\le x\ln x\cdot e^{-\tau}$, we get
+  $$|V(\xi+\tau)|\le|V(\xi)|+1-\frac{\xi e^{-\tau}}{\xi+\tau}+O\Bigl(\frac1\xi\Bigr).$$
+  Here $1-\frac{\xi e^{-\tau}}{\xi+\tau}=1-e^{-\tau}+\frac{\tau e^{-\tau}}{\xi+\tau}\le\tau+\frac1\xi$.
+
+  *Step 6.* Part (c) holds. With $t=e^\eta$ and $x=e^b$ we get
+  $$\int_0^bV(\eta)d\eta=\int_1^x\frac{\psi(t)}{t^2}dt-\ln x=\sum_{n\le x}\Lambda(n)\Bigl(\frac1n-\frac1x\Bigr)-\ln x.$$
+  By parts (a) and (c) of [[nt.elementary-primes.mangoldt-sums]] this is bounded. The integral from $a$ to $b$ is a difference of two such integrals.
+
+  Take for $K$ the greatest of the constants in the last three steps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.remainder
+requires:
+- atom: nt.elementary-primes.selberg
+  capability: apply
+  reason: Relate the remainder to its values at smaller numbers.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: Bound the sums that occur as errors.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Bound the sum of the reciprocals by a logarithm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\ge1$ we have $R(x)\ln x+\sum_{n\le x}\Lambda(n)R\bigl(\frac xn\bigr)=O(x)$.
+  title: The formula for the remainder
+- id: s2
+  output: With $a_n=\Lambda(n)\ln n+(\Lambda*\Lambda)(n)$ we have $|R(x)|\ln^2x\le\sum_{n\le x}a_n\Bigl|R\Bigl(\frac
+    xn\Bigr)\Bigr|+O\bigl(x(1+\ln x)\bigr)\qquad(x\ge1)$.
+  title: The formula without primes
+  after:
+  - s1
+- id: s3
+  output: For $t\ge1$ we have $A(t)=\sum_{n\le t}a_n=2t\ln t+O(t)$.
+  title: The density of the weights
+- id: s4
+  output: Part (a) holds.
+  title: From the sum to the integral
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Slow growth
+- id: s6
+  output: Part (c) holds.
+  title: Bounded integrals

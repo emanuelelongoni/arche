@@ -1,0 +1,39 @@
+id: ring.lie-representations.enveloping.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: From the tensor algebra to the quotient
+gist: A linear map extends to the tensor algebra, and the bracket rule says that the extension is zero on the ideal.
+body: |-
+  *The idea*
+
+  A linear map from $L$ into an algebra extends to all formal products. The defining relations of $U(L)$ are the smallest set of relations that makes $\iota$ respect brackets.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $\iota$ is linear, and $xy-yx-[x,y]\in J$ is the rule for brackets. Let $\varphi:L\to A$ be as in (a). There is exactly one homomorphism $\Psi:T(L)\to A$ with $\Psi(x)=\varphi(x)$ for $x\in L$, namely $\Psi(x_1x_2\cdots x_k)=\varphi(x_1)\varphi(x_2)\cdots\varphi(x_k)$, because the right side is linear in each $x_i$. We have $\Psi(xy-yx-[x,y])=0$, so $\Psi=0$ on $J$. This gives $\Phi$. It is unique, since the elements $\iota(x)$ generate the algebra $U(L)$.
+
+  *Step 2.* Part (b) holds. A structure of a $U(L)$-module on the vector space $V$ is a homomorphism of algebras $U(L)\to\operatorname{End}(V)$. By the first step with $A=\operatorname{End}(V)$, these homomorphisms correspond to the linear maps $\rho:L\to\operatorname{End}(V)$ that respect brackets. If $\rho(x)$ maps a subspace into itself for all $x\in L$, so do all sums of products of the $\rho(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.enveloping
+requires:
+- atom: ring.lie.algebra
+  capability: apply
+  reason: Read a representation as a map into the algebra of endomorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The universal property
+- id: s2
+  output: Part (b) holds.
+  title: Modules
+  after:
+  - s1

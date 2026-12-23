@@ -1,0 +1,55 @@
+id: ring.lie-representations.powers.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Count the eigenvalues of h
+gist: The eigenvalue of h on a tensor of basis vectors depends only on how often the second basis vector occurs.
+body: |-
+  *The idea*
+
+  A representation of $\mathfrak{sl}_2(\mathbb C)$ is determined by the dimensions of the eigenspaces of $h$. In a tensor power these are binomial coefficients.
+
+  *The argument*
+
+  *Step 1.* On $V_1^{\otimes n}$ the operator $h$ is diagonalisable, and for $0\le k\le n$ the eigenspace for $n-2k$ has the dimension $\binom nk$. There are no other eigenvalues. Let $u,w$ be the basis of $V_1$ with $hu=u$ and $hw=-w$. The $2^n$ products of $n$ factors $u$ or $w$ form a basis. As $h$ acts on one factor at a time, a product with $k$ factors $w$ is an eigenvector for $(n-k)-k$. There are $\binom nk$ of these products.
+
+  *Step 2.* The number of copies of $V_{n-2k}$ is $\binom nk-\binom n{k-1}$ for $0\le k\le\frac n2$, and there are no other irreducible summands. By [[ring.lie.sl2-reducible]] $V_1^{\otimes n}$ is a direct sum of representations $V_m$, and the number of the copies of $V_m$ is the dimension of the eigenspace of $h$ for $m$ minus that for $m+2$. For $m=n-2k$ we have $m+2=n-2(k-1)$. If $m\ge0$ is not of this form, both dimensions are $0$.
+
+  *Step 3.* The space of the vectors on which $\mathfrak{sl}_2(\mathbb C)$ acts as zero has the dimension that is claimed. This space is the sum of the corresponding spaces of the summands. For $V_0$ it has the dimension $1$, and for $V_m$ with $m\ge1$ it is $0$, because $V_m$ is irreducible and has a dimension larger than $1$. So its dimension is the number of the copies of $V_0$. This is $0$ for odd $n$. For $n=2k$ we have $\binom{2k}{k-1}=\frac k{k+1}\binom{2k}k$, so the number is $\frac1{k+1}\binom{2k}k$. $\blacksquare$
+
+  *Remarks*
+
+  The dimensions give $\sum_{0\le k\le n/2}\bigl(\binom nk-\binom n{k-1}\bigr)(n-2k+1)=2^n$. The numbers $\frac1{k+1}\binom{2k}k$ are the Catalan numbers $1,2,5,14,\ldots$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.powers
+requires:
+- atom: ring.lie.sl2-reducible
+  capability: apply
+  reason: Read the number of copies from the dimensions of two eigenspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: On $V_1^{\otimes n}$ the operator $h$ is diagonalisable, and for $0\le k\le n$ the eigenspace for $n-2k$
+    has the dimension $\binom nk$.
+  title: The eigenvalues
+- id: s2
+  output: The number of copies of $V_{n-2k}$ is $\binom nk-\binom n{k-1}$ for $0\le k\le\frac n2$, and there are
+    no other irreducible summands.
+  title: The number of copies
+  after:
+  - s1
+- id: s3
+  output: The space of the vectors on which $\mathfrak{sl}_2(\mathbb C)$ acts as zero has the dimension that is
+    claimed.
+  title: Vectors with action zero
+  after:
+  - s2

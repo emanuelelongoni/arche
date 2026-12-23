@@ -1,0 +1,20 @@
+id: ring.lie-representations.casimir
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: An operator that commutes with a representation
+gist: Dual bases of a Lie algebra give a sum of products that commutes with the whole algebra.
+body: |-
+  Let $L$ be a Lie algebra of finite dimension over $\mathbb C$. Let $\beta$ be a symmetric bilinear form on $L$ that is nondegenerate and *invariant*, that is, $\beta([x,y],z)=\beta(x,[y,z])$ for all $x,y,z$. Let $x_1,\ldots,x_d$ be a basis of $L$, and let $y_1,\ldots,y_d$ be the dual basis, with $\beta(x_i,y_j)=1$ for $i=j$ and $0$ for $i\ne j$.
+
+  (a) Let $V$ be a representation of $L$. The *Casimir operator* $C=x_1y_1+\cdots+x_dy_d$ on $V$ commutes with all $z\in L$. It does not depend on the choice of the basis.
+
+  (b) Let $L$ be *semisimple*: it has no solvable ideal except $0$. Let $V$ be a representation of finite dimension such that only $x=0$ acts as zero on $V$. Then $\beta(x,y)=\operatorname{tr}_V(xy)$ is symmetric, invariant and nondegenerate, and its Casimir operator on $V$ has the trace $\dim L$. If $V$ is also irreducible, then $C$ is the multiplication by $\frac{\dim L}{\dim V}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.semisimple
+  capability: read
+  reason: Know semisimple Lie algebras by their solvable ideals.

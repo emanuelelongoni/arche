@@ -1,0 +1,95 @@
+id: ring.lie-representations.pbw.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Sort the factors in any order
+gist: Sorting a word by exchanges of neighbours gives the same result in every order, because of the Jacobi identity.
+body: |-
+  *The idea*
+
+  A word $x_{i_1}\cdots x_{i_k}$ can be sorted by exchanging neighbours. Each exchange adds a shorter term with a bracket. This shows that the ordered words span. They are independent if the result of the sorting does not depend on the choices. For three neighbours in the wrong order there are two ways to sort them, and the results agree by the Jacobi identity.
+
+  *The argument*
+
+  The words $x_{i_1}\cdots x_{i_k}$ in the basis elements form a basis of $T(L)$. The *length* of the word is $k$. An *inversion* is a pair of positions $p<q$ with $i_p>i_q$. A word is ordered if and only if it has no inversion.
+
+  *Step 1.* The ordered words span $U(L)$. We show by induction on the length, and for the same length on the number of inversions, that every word is a combination of ordered words in $U(L)$. If a word is not ordered, it is $u\,x_ix_j\,w$ with $i>j$ and words $u,w$. In $U(L)$ it is equal to $u\,x_jx_i\,w+u\,[x_i,x_j]\,w$. The first word has one inversion less. The second term is a combination of shorter words.
+
+  *Step 2.* It is enough to find a linear map $N:T(L)\to T(L)$ with the following properties. $N(w)=w$ for each ordered word $w$, and
+  $$N(u\,xy\,w)-N(u\,yx\,w)=N(u\,[x,y]\,w)\tag{1}$$
+  for all words $u,w$ and all $x,y\in L$. The ideal $J$ is spanned by the elements $u(xy-yx-[x,y])w$. So $N=0$ on $J$, and $N$ gives a linear map $U(L)\to T(L)$. It maps the ordered products to different basis elements of $T(L)$. So they are linearly independent.
+
+  *Step 3.* Definition of $N$. We define $N(w)$ for words by induction on the length, and for the same length on the number of inversions. For an ordered word let $N(w)=w$. If the word is $u\,x_ix_j\,w$ with $i>j$, let
+  $$N(u\,x_ix_j\,w)=N(u\,x_jx_i\,w)+N(u\,[x_i,x_j]\,w).\tag{2}$$
+  The right side is known already. It has to be shown that it does not depend on the chosen place $x_ix_j$. We may assume that $N$ is well defined for all shorter words and for all words of the same length with fewer inversions, so (2) holds for them at every place. For shorter words then (1) holds too: for $x=x_i$ and $y=x_j$ with $i>j$ it is (2), for $i<j$ one exchanges the names, and for $i=j$ both sides are $0$. The general case follows because both sides are linear in $x$ and in $y$.
+
+  *Step 4.* Two places without a common letter give the same value in (2). Let the word be $u\,x_ix_j\,v\,x_kx_l\,w$ with $i>j$ and $k>l$. We write $a=x_ix_j$, $a'=x_jx_i$, $\bar a=[x_i,x_j]$ and $b=x_kx_l$, $b'=x_lx_k$, $\bar b=[x_k,x_l]$. The words $u$, $v$, $w$ do not change and are left out. The first place gives $N(a'b)+N(\bar ab)$, and by (2) for the word $a'b$ this is $N(a'b')+N(a'\bar b)+N(\bar ab)$. The second place gives $N(ab')+N(a\bar b)=N(a'b')+N(\bar ab')+N(a\bar b)$. By (1) for shorter words the difference of the two values is
+  $$\bigl(N(\bar ab)-N(\bar ab')\bigr)-\bigl(N(a\bar b)-N(a'\bar b)\bigr)=N(\bar a\bar b)-N(\bar a\bar b)=0.$$
+
+  *Step 5.* Two overlapping places give the same value in (2). Let the word be $u\,xyz\,w$ with $x=x_i$, $y=x_j$, $z=x_l$ and $i>j>l$. We leave out $u$ and $w$. The place $xy$ gives, with (2) for words with fewer inversions,
+  $$N(yxz)+N([x,y]z)=N(yzx)+N(y[x,z])+N([x,y]z)=N(zyx)+N([y,z]x)+N(y[x,z])+N([x,y]z).$$
+  The place $yz$ gives in the same way
+  $$N(xzy)+N(x[y,z])=N(zxy)+N([x,z]y)+N(x[y,z])=N(zyx)+N(z[x,y])+N([x,z]y)+N(x[y,z]).$$
+  By (1) for shorter words the difference is $N(d)$ with
+  $$d=[[y,z],x]+[y,[x,z]]+[[x,y],z].$$
+  As $[[y,z],x]=-[x,[y,z]]$, $[y,[x,z]]=-[y,[z,x]]$ and $[[x,y],z]=-[z,[x,y]]$, the Jacobi identity gives $d=0$.
+
+  *Step 6.* The ordered products form a basis of $U(L)$. In a word that is not ordered, two neighbours $x_ix_j$ with $i>j$ exist, and two such places are either without a common letter or overlap in one letter. So $N$ is well defined, and (2) holds at every place. As in the third step, (1) follows for words of all lengths. Now use the first two steps. The words of length $1$ are ordered, so $\iota$ is injective. $\blacksquare$
+
+  *Remarks*
+
+  If $L$ is abelian, $U(L)$ is the algebra of the polynomials in the $x_i$. The theorem of Ado says more for a Lie algebra of finite dimension over a field of characteristic $0$: it is a Lie subalgebra of $\mathfrak{gl}(V)$ for a space $V$ of finite dimension. It is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.pbw
+requires:
+- atom: ring.lie.algebra
+  capability: apply
+  reason: Use the Jacobi identity for three basis elements.
+- atom: ring.lie-representations.enveloping
+  capability: apply
+  reason: Define a linear map on the enveloping algebra by a map that is zero on the relations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The ordered words span $U(L)$.
+  title: The ordered products span
+- id: s2
+  output: It is enough to find a linear map $N:T(L)\to T(L)$ with the following properties.
+  title: What must be shown
+- id: s3
+  output: Definition of $N$.
+  title: The value of a word
+  after:
+  - s2
+- id: s4
+  output: Two places without a common letter give the same value in (2).
+  title: Two exchanges far apart
+  after:
+  - s3
+- id: s5
+  output: Two overlapping places give the same value in (2).
+  title: Two overlapping exchanges
+  after:
+  - s3
+- id: s6
+  output: The ordered products form a basis of $U(L)$.
+  title: The end of the proof
+  after:
+  - s2
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: The Jacobi identity
+  used_in:
+  - s5
+  note: It is needed only for three neighbours in decreasing order.

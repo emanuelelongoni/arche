@@ -1,0 +1,47 @@
+id: x.ring.lie-representations.invariant-form.solution
+kind: solution
+cluster: ring-lie-representations
+status: draft
+title: Alternating signs along the ladder
+gist: The operator h leaves only one antidiagonal of values, and f connects neighbouring values with a change of
+  sign.
+body: |-
+  *The answer*
+
+  With the basis $v_0,\ldots,v_m$ of [[ring.lie.sl2]] the form is given by $\beta(v_i,v_{m-i})=(-1)^i$ and $\beta(v_i,v_j)=0$ for $i+j\ne m$. It is symmetric for even $m$ and alternating for odd $m$.
+
+  *The argument*
+
+  *Step 1.* An invariant form $\beta$ is $\beta(v_0,v_m)$ times the form in the answer. For $x=h$ the condition gives $\bigl((m-2i)+(m-2j)\bigr)\beta(v_i,v_j)=0$. So $\beta(v_i,v_j)=0$ if $i+j\ne m$. For $x=f$, $v=v_i$ and $w=v_{m-1-i}$ with $0\le i\le m-1$ it gives $\beta(v_{i+1},v_{m-1-i})=-\beta(v_i,v_{m-i})$. So $\beta(v_i,v_{m-i})=(-1)^i\beta(v_0,v_m)$.
+
+  *Step 2.* The form in the answer is invariant. It is enough to check the condition for $x=h,f,e$ on basis vectors $v_i,v_j$. For $h$ both terms are $0$ if $i+j\ne m$, and otherwise the sum of the eigenvalues is $0$. For $f$ the terms are $\beta(v_{i+1},v_j)$ and $\beta(v_i,v_{j+1})$ with $v_{m+1}=0$. They are $0$ if $i+j\ne m-1$, and otherwise their sum is $(-1)^{i+1}+(-1)^i=0$. For $e$ the terms are $i(m-i+1)\beta(v_{i-1},v_j)$ and $j(m-j+1)\beta(v_i,v_{j-1})$. They are $0$ if $i+j\ne m+1$. If $i+j=m+1$, then $1\le i,j\le m$, and $j(m-j+1)=(m+1-i)i$. So both factors are equal, and the values $(-1)^{i-1}$ and $(-1)^i$ cancel.
+
+  *Step 3.* The form $\beta$ is symmetric for even $m$ and alternating for odd $m$. We have $\beta(v_{m-i},v_i)=(-1)^{m-i}=(-1)^m\beta(v_i,v_{m-i})$. So $\beta(w,v)=(-1)^m\beta(v,w)$ for all $v,w$. For odd $m$ this gives $\beta(v,v)=-\beta(v,v)$, so $\beta(v,v)=0$. As $\beta\ne0$, a form cannot have both properties: a form that is symmetric and alternating satisfies $2\beta(v,w)=\beta(v+w,v+w)-\beta(v,v)-\beta(w,w)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.lie-representations.invariant-form
+requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Evaluate the condition on the basis vectors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An invariant form $\beta$ is $\beta(v_0,v_m)$ times the form in the answer.
+  title: Only one form is possible
+- id: s2
+  output: The form in the answer is invariant.
+  title: This form is invariant
+  after:
+  - s1
+- id: s3
+  output: The form $\beta$ is symmetric for even $m$ and alternating for odd $m$.
+  title: The symmetry
+  after:
+  - s1

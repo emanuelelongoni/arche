@@ -1,0 +1,84 @@
+id: ring.lie-representations.weyl.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Split off a line with the Casimir operator
+gist: For a subspace of codimension one the kernel of the Casimir operator is a complement, and the general case
+  is reduced to this one.
+body: |-
+  *The idea*
+
+  A complement of $U$ is the kernel of a projection onto $U$ that commutes with $L$. Such a projection is a vector on which $L$ acts as zero in the space of linear maps $V\to U$. So one must split off a line on which $L$ acts as zero. The Casimir operator does this, as it is $0$ on such a line but not on the other part.
+
+  *The argument*
+
+  *Step 1.* Every quotient $L/I$ by an ideal $I$ has no solvable ideal except $0$, and $L$ acts as zero on every representation of the dimension $1$. By [[ring.lie.semisimple]] $L=L_1\oplus\cdots\oplus L_r$ with ideals $L_i$ that are simple Lie algebras. If $i\ne j$, then $[L_i,L_j]\subseteq L_i\cap L_j=0$. Let $L_i\not\subseteq I$. Then $I\cap L_i$ is an ideal of $L_i$ different from $L_i$, so it is $0$, and $[I,L_i]\subseteq I\cap L_i=0$. Let $x\in I$, and let $x_i$ be its component in $L_i$. For $y\in L_i$ we have $[x_i,y]=[x,y]=0$. The elements of $L_i$ that commute with all of $L_i$ form an ideal of $L_i$. It is not $L_i$, since $L_i$ is not abelian, so it is $0$, and $x_i=0$. Therefore $I$ is the sum of the $L_i$ with $L_i\subseteq I$, and $L/I$ is isomorphic to the direct sum of the other ones. By [[ring.lie.semisimple]] it has no solvable ideal except $0$. On a space of the dimension $1$ all operators commute, so $[L,L]$ acts as zero. The ideal $[L_i,L_i]$ is not $0$, so $[L_i,L_i]=L_i$, and $[L,L]=L$.
+
+  *Step 2.* The theorem holds if $\dim V/U=1$ and $U$ is irreducible. By the first step $L$ acts as zero on $V/U$, so $xV\subseteq U$ for all $x\in L$. If $L$ acts as zero on $V$, every complement of $U$ is invariant. Otherwise let $I\ne L$ be the ideal of the elements that act as zero on $V$. Then $L/I\ne0$ acts on $V$, has no solvable ideal except $0$ by the first step, and only $0$ acts as zero. Let $C$ be its Casimir operator for the form $\operatorname{tr}_V(xy)$. By [[ring.lie-representations.casimir]] it commutes with $L$ and has the trace $\dim L/I>0$. We have $CV\subseteq U$. On the irreducible space $U$ the operator $C$ is a number $\gamma$, since an eigenspace of $C$ in $U$ is invariant. As $CV\subseteq U$, the trace of $C$ on $V$ is $\gamma\dim U$. So $\gamma\ne0$. Let $W=\ker C$. It is invariant, and $U\cap W=0$. As $\dim CV\le\dim U$, we have $\dim W\ge1$. So $V=U\oplus W$.
+
+  *Step 3.* The theorem holds if $\dim V/U=1$. We use induction on $\dim U$. For $U=0$ take $W=V$. If $U$ is irreducible, use the second step. Otherwise there is an invariant subspace $U'$ with $0\ne U'\ne U$ and $U'\subset U$. By induction, for $U/U'$ in $V/U'$, there is an invariant subspace $W'\supseteq U'$ of $V$ with $V/U'=U/U'\oplus W'/U'$. So $\dim W'/U'=1$ and $U\cap W'=U'$. By induction, for $U'$ in $W'$, there is an invariant line $W$ with $W'=U'\oplus W$. Now $U\cap W\subseteq U\cap W'\cap W=U'\cap W=0$, so $V=U\oplus W$.
+
+  *Step 4.* The theorem holds for every $U$. We may assume $U\ne0$. The space of the linear maps $g:V\to U$ is a representation with $(xg)(v)=x\,g(v)-g(xv)$, since
+  $$(x(yg)-y(xg))(v)=xy\,g(v)-yx\,g(v)+g(yxv)-g(xyv)$$
+  is $([x,y]g)(v)$. Let $A$ be the space of all $g$ whose restriction to $U$ is the multiplication by a number, and $B$ the space of all $g$ that are $0$ on $U$. A linear projection onto $U$ is in $A$ and not in $B$, so $\dim A/B=1$. If $g(u)=\alpha u$ for all $u\in U$, then $(xg)(u)=\alpha xu-\alpha xu=0$. So $xA\subseteq B$, and $A$ and $B$ are invariant. By the third step there is $g\in A$, $g\notin B$, that spans an invariant line, and $xg=0$ for all $x\in L$ by the first step. We may multiply $g$ by a number such that $g(u)=u$ for $u\in U$. Then $g$ is a projection onto $U$, and $x\,g(v)=g(xv)$. So $W=\ker g$ is invariant, and $V=U\oplus W$.
+
+  *Step 5.* The space $V$ is a direct sum of irreducible representations. This follows by induction on $\dim V$. If $V$ is $0$ or irreducible, there is nothing to show. Otherwise $V=U\oplus W$ with invariant subspaces of smaller dimensions. $\blacksquare$
+
+  *Remarks*
+
+  The first step contains two facts that are often useful. A semisimple Lie algebra is equal to $[L,L]$, and its ideals are the partial sums of the simple ones.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.weyl
+requires:
+- atom: ring.lie.semisimple
+  capability: apply
+  reason: Decompose the algebra into simple ideals.
+- atom: ring.lie-representations.casimir
+  capability: apply
+  reason: Use an operator that commutes with the representation and has a positive trace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every quotient $L/I$ by an ideal $I$ has no solvable ideal except $0$, and $L$ acts as zero on every representation
+    of the dimension $1$.
+  title: Images of semisimple algebras
+- id: s2
+  output: The theorem holds if $\dim V/U=1$ and $U$ is irreducible.
+  title: Codimension one, irreducible subspace
+  after:
+  - s1
+- id: s3
+  output: The theorem holds if $\dim V/U=1$.
+  title: Codimension one, any subspace
+  after:
+  - s2
+- id: s4
+  output: The theorem holds for every $U$.
+  title: Any subspace
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The space $V$ is a direct sum of irreducible representations.
+  title: The decomposition
+  after:
+  - s4
+hypotheses:
+- hypothesis: $L$ is semisimple
+  used_in:
+  - s1
+  - s2
+- hypothesis: $V$ has a finite dimension
+  used_in:
+  - s2
+  - s3
+  note: For infinite dimensions the theorem is false.

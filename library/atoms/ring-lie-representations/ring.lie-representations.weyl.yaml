@@ -1,0 +1,25 @@
+id: ring.lie-representations.weyl
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: Every invariant subspace has an invariant complement
+gist: Representations of a semisimple Lie algebra split into irreducible ones, as for finite groups.
+body: |-
+  Let $L$ be a Lie algebra of finite dimension over $\mathbb C$ that has no solvable ideal except $0$, and let $V$ be a representation of $L$ of finite dimension.
+
+  (Weyl) For every invariant subspace $U$ of $V$ there is an invariant subspace $W$ with $V=U\oplus W$. So $V$ is a direct sum of irreducible representations.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.semisimple
+  capability: read
+  reason: Know semisimple Lie algebras.
+- atom: ring.lie.sl2-reducible
+  capability: recognise
+  reason: Compare with the special case that is known already.
+relations:
+- relation: generalises
+  target: ring.lie.sl2-reducible
+  reason: The first claim there is the case of the Lie algebra of 2 by 2 matrices with trace 0.

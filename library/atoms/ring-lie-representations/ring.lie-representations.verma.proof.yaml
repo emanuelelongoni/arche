@@ -1,0 +1,61 @@
+id: ring.lie-representations.verma.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Look for the first basis vector in a subspace
+gist: An invariant subspace is spanned by basis vectors, and a subspace that starts at a later vector needs a zero
+  in the formula for e.
+body: |-
+  *The idea*
+
+  The operator $h$ has a different eigenvalue on each $v_k$. So an invariant subspace is spanned by some of the $v_k$. With $v_k$ it contains all later ones. It can miss $v_{k-1}$ only if $ev_k=0$.
+
+  *The argument*
+
+  *Step 1.* $M(\lambda)$ is a representation. We check the three brackets on $v_k$. We have
+  $$(ef-fe)v_k=\bigl((k+1)(\lambda-k)-k(\lambda-k+1)\bigr)v_k=(\lambda-2k)v_k=hv_k.$$
+  The vector $fv_k$ has the eigenvalue $\lambda-2k-2$ of $h$, so $(hf-fh)v_k=-2fv_k$. The vector $ev_k$ is $0$ or has the eigenvalue $\lambda-2k+2$, so $(he-eh)v_k=2ev_k$.
+
+  *Step 2.* The universal property holds. If $\varphi$ exists, then $\varphi(v_k)=\varphi(f^kv_0)=f^kv$. So $\varphi$ is unique. Define $\varphi$ by $\varphi(v_k)=f^kv$. It commutes with $f$. From $hf=fh-2f$ we get $hf^kv=(\lambda-2k)f^kv$ by induction. Finally $ef^kv=k(\lambda-k+1)f^{k-1}v$ for $k\ge1$. For $k=1$ this is $efv=fev+hv=\lambda v$. If it holds for $k$, then
+  $$ef^{k+1}v=fef^kv+hf^kv=\bigl(k(\lambda-k+1)+\lambda-2k\bigr)f^kv=(k+1)(\lambda-k)f^kv.$$
+
+  *Step 3.* Let $S\ne0$ be an invariant subspace of $M(\lambda)$. Then $S$ is the span of $v_k,v_{k+1},\ldots$ for some $k\ge0$, and if $k\ge1$, then $\lambda=k-1$. The eigenvalues $\lambda-2j$ of $h$ are different. So with a vector $\sum c_jv_j$ the space $S$ contains each $v_j$ with $c_j\ne0$, and $S$ is spanned by the $v_j$ in it. Let $k$ be the smallest number with $v_k\in S$. As $fv_j=v_{j+1}$, all later ones are in $S$. If $k\ge1$, then $ev_k=k(\lambda-k+1)v_{k-1}\in S$ and $v_{k-1}\notin S$, so $\lambda-k+1=0$. This proves (b).
+
+  *Step 4.* Part (c) holds. Let $\lambda=m$. By the third step a subspace different from $0$ and $M(m)$ can only be $S$. It is invariant, because $ev_{m+1}=(m+1)\cdot0\cdot v_m=0$. As $hv_{m+1}=(-m-2)v_{m+1}$, the second step gives a map $M(-m-2)\to S$ that sends the basis $v_k$ to the basis $v_{m+1+k}$. In $M(m)/S$ the images of $v_0,\ldots,v_m$ form a basis with the formulas of $V_m$ in [[ring.lie.sl2]]. A complement of $S$ would be an invariant subspace different from $0$, $S$ and $M(m)$. $\blacksquare$
+
+  *Remarks*
+
+  So the theorem of Weyl [[ring.lie-representations.weyl]] fails for representations of infinite dimension.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.verma
+requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Recognise the formulas of the finite ladder in the quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $M(\lambda)$ is a representation.
+  title: The formulas give a representation
+- id: s2
+  output: The universal property holds.
+  title: The universal property
+- id: s3
+  output: Let $S\ne0$ be an invariant subspace of $M(\lambda)$.
+  title: Invariant subspaces
+- id: s4
+  output: Part (c) holds.
+  title: The case of an integer
+  after:
+  - s1
+  - s2
+  - s3

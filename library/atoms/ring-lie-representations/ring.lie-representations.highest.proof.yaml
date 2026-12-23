@@ -1,0 +1,73 @@
+id: ring.lie-representations.highest.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Raise as far as possible
+gist: Raising matrices increase the sum of the two weights, so they end after finitely many steps, and lowering
+  matrices generate the rest.
+body: |-
+  *The idea*
+
+  The matrices $e_1,e_2$ raise the sum $a+b$ of the weight by $1$, and $f_1,f_2$ lower it by $1$. So from any weight one arrives at a highest one. Below a vector of highest weight there is no second vector of the same weight in $W$, and therefore $W$ cannot split.
+
+  *The argument*
+
+  *Step 1.* If $v$ has the weight $(a,b)$, then $e_1v,e_2v,f_1v,f_2v$ are $0$ or have the weights $(a+2,b-1)$, $(a-1,b+2)$, $(a-2,b+1)$, $(a+1,b-2)$. This follows from $[h_1,e_1]=2e_1$, $[h_2,e_1]=-e_1$, $[h_1,e_2]=-e_2$, $[h_2,e_2]=2e_2$, and from the same rules for $f_1,f_2$ with the opposite signs. For example $h_1e_1v=e_1h_1v+2e_1v=(a+2)e_1v$. We call $a+b$ the *level* of the weight. So $e_1,e_2$ raise the level by $1$, and $f_1,f_2$ lower it by $1$.
+
+  *Step 2.* Part (a) holds. As $h_1$ and $h_2$ commute, they have a common eigenvector in $V$. Vectors with different weights are linearly independent, so there are finitely many weights. Choose a vector $v$ with a weight whose level has the largest real part. By the first step $e_1v=e_2v=0$. Let now $v$ be any vector of highest weight. We have $[e_1,f_1]=h_1$ and $[h_1,f_1]=-2f_1$, so $h_1,e_1,f_1$ satisfy the relations of $h,e,f$ in $\mathfrak{sl}_2(\mathbb C)$. By [[ring.lie.sl2]] $a$ is an integer with $a\ge0$. The same argument for $h_2,e_2,f_2$ gives the claim for $b$.
+
+  *Step 3.* The space $W$ in (b) is invariant. It is spanned by the vectors $w=f_{i_1}\cdots f_{i_k}v$, and by the first step they are $0$ or have a weight. So $h_1,h_2,f_1,f_2$ map $W$ into itself. We have $[e_i,f_i]=h_i$ and $[e_1,f_2]=[e_2,f_1]=0$. So $e_if_jw=f_je_iw+[e_i,f_j]w$, and $e_iw\in W$ follows by induction on $k$. As $E_{13}=[e_1,e_2]$ and $E_{31}=[f_2,f_1]$, the matrices $h_i,e_i,f_i$ and their brackets span $\mathfrak{sl}_3(\mathbb C)$.
+
+  *Step 4.* The space $W$ is irreducible. A vector $f_{i_1}\cdots f_{i_k}v\ne0$ has the level $a+b-k$. So the vectors of the weight $(a,b)$ in $W$ are the multiples of $v$. By [[ring.lie-representations.weyl]] $W=W_1\oplus\cdots\oplus W_r$ with irreducible $W_i$. Let $v=w_1+\cdots+w_r$ with $w_i\in W_i$. From $h_1v=av$ and $h_2v=bv$ we get $h_1w_i=aw_i$ and $h_2w_i=bw_i$. So each $w_i$ is a multiple of $v$. At least one of them is not $0$, so $v\in W_i$ for this $i$. As $v$ generates $W$, we have $W=W_i$.
+
+  *Step 5.* Every vector of highest weight in $W$ is a multiple of $v$. Let $u\in W$ be such a vector with the weight $(a',b')$. By the third step the vectors that arise from $u$ by applying $f_1$ and $f_2$ span an invariant subspace of $W$. It is not $0$, so it is $W$. All weights in $W$ have the form of a weight of some $f_{i_1}\cdots f_{i_k}v$, so $a'+b'=a+b-k$ with $k\ge0$. In the same way $a+b=a'+b'-k'$ with $k'\ge0$. So $k=0$. The vectors with a weight of the level $a+b$ in $W$ are the multiples of $v$, since all other generators have a smaller level. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.highest
+requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Show that the weights are natural numbers.
+- atom: ring.lie-representations.weyl
+  capability: apply
+  reason: Split the generated subspace into irreducible ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v$ has the weight $(a,b)$, then $e_1v,e_2v,f_1v,f_2v$ are $0$ or have the weights $(a+2,b-1)$, $(a-1,b+2)$,
+    $(a-2,b+1)$, $(a+1,b-2)$.
+  title: Raising and lowering
+- id: s2
+  output: Part (a) holds.
+  title: A vector of highest weight exists
+  after:
+  - s1
+- id: s3
+  output: The space $W$ in (b) is invariant.
+  title: The generated subspace is invariant
+  after:
+  - s1
+- id: s4
+  output: The space $W$ is irreducible.
+  title: It is irreducible
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Every vector of highest weight in $W$ is a multiple of $v$.
+  title: Other vectors of highest weight
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $V$ has a finite dimension
+  used_in:
+  - s2
+  - s4

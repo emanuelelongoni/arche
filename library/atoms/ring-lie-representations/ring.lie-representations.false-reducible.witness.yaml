@@ -1,0 +1,28 @@
+id: ring.lie-representations.false-reducible.witness
+kind: witness
+cluster: ring-lie-representations
+status: draft
+title: One nilpotent matrix
+gist: The Lie algebra of dimension one acts on the plane by a matrix with only one invariant line.
+body: |-
+  Let $L=\mathbb C$ with $[x,y]=0$, and let $x\in L$ act on $\mathbb C^2$ as the matrix $\begin{pmatrix}0&x\\0&0\end{pmatrix}$. These matrices commute, so this is a representation. The element $1$ maps $(s,t)$ to $(t,0)$. So the line $\mathbb C(1,0)$ is invariant. A complement is a line spanned by a vector $(s,1)$. It is not invariant, because $(s,1)$ goes to $(1,0)$.
+
+  *What is true*
+
+  For a semisimple Lie algebra the claim holds [[ring.lie-representations.weyl]], and it holds for no other algebra [[ring.lie-representations.converse]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.lie-representations.false-reducible
+requires:
+- atom: ring.lie.algebra
+  capability: apply
+  reason: See that any single matrix gives a representation of the abelian algebra of dimension one.
+relations:
+- relation: illuminates
+  target: ring.lie-representations.converse
+  reason: There the same plane is used for every algebra that is not spanned by brackets.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,47 @@
+id: x.ring.lie-representations.square.solution
+kind: solution
+cluster: ring-lie-representations
+status: draft
+title: Symmetric tensors, alternating tensors and matrices
+gist: The first product splits into symmetric and alternating tensors, and the second one is the space of all matrices.
+body: |-
+  *The answer*
+
+  $V\otimes V\cong V(2,0)\oplus V(0,1)$ with the dimensions $6$ and $3$, and $V\otimes V^*\cong V(1,1)\oplus V(0,0)$ with the dimensions $8$ and $1$.
+
+  *The argument*
+
+  Let $u_1,u_2,u_3$ be the standard basis of $V$. For $i\le j$ let $s_{ij}=u_i\otimes u_j+u_j\otimes u_i$, and for $i<j$ let $a_{ij}=u_i\otimes u_j-u_j\otimes u_i$. The six $s_{ij}$ and the three $a_{ij}$ form a basis of $V\otimes V$. Since $x(v\otimes w)=xv\otimes w+v\otimes xw$, the span $S$ of the $s_{ij}$ and the span $A$ of the $a_{ij}$ are invariant.
+
+  *Step 1.* We have $S\cong V(2,0)$. The vector $s_{11}=2u_1\otimes u_1$ satisfies $e_1s_{11}=e_2s_{11}=0$, $h_1s_{11}=2s_{11}$ and $h_2s_{11}=0$. So it has the highest weight $(2,0)$. By [[ring.lie-representations.highest]] it generates an irreducible subspace of $S$. This subspace contains $f_1s_{11}=2s_{12}$, $f_1s_{12}=s_{22}$, $f_2s_{12}=s_{13}$, $f_1s_{13}=s_{23}$ and $f_2s_{23}=s_{33}$. So it is $S$.
+
+  *Step 2.* We have $A\cong V(0,1)$. The vector $a_{12}$ satisfies $e_1a_{12}=u_1\otimes u_1-u_1\otimes u_1=0$, $e_2a_{12}=0$, $h_1a_{12}=0$ and $h_2a_{12}=a_{12}$. So it has the highest weight $(0,1)$. It generates $A$, because $f_2a_{12}=a_{13}$ and $f_1a_{13}=a_{23}$.
+
+  *Step 3.* We have $V\otimes V^*\cong V(1,1)\oplus V(0,0)$. The linear map that sends $v\otimes\varphi$ to the matrix of $w\mapsto\varphi(w)v$ is an isomorphism from $V\otimes V^*$ to the space of all $3$ by $3$ matrices. The element $x(v\otimes\varphi)$ goes to $w\mapsto\varphi(w)xv-\varphi(xw)v$. If $v\otimes\varphi$ goes to $T$, this is $xT-Tx$. So the action on matrices is $T\mapsto[x,T]$. The matrices are the direct sum of $\mathfrak{sl}_3(\mathbb C)$ and the multiples of the unit matrix, and both are invariant. The first one is $V(1,1)$ by [[ring.lie-representations.eg-three]]. On the second one the action is zero, so it is $V(0,0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.lie-representations.square
+requires:
+- atom: ring.lie-representations.highest
+  capability: apply
+  reason: Show that a vector of highest weight generates an irreducible part.
+- atom: ring.lie-representations.eg-three
+  capability: apply
+  reason: Recognise the algebra itself as one of the parts.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $S\cong V(2,0)$.
+  title: Symmetric tensors
+- id: s2
+  output: We have $A\cong V(0,1)$.
+  title: Alternating tensors
+- id: s3
+  output: We have $V\otimes V^*\cong V(1,1)\oplus V(0,0)$.
+  title: The product with the dual space

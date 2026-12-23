@@ -1,0 +1,46 @@
+id: ring.lie-representations.converse.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Test the algebra on a plane and on itself
+gist: A representation on a plane shows that the algebra is spanned by brackets, and the algebra acting on itself
+  splits into simple ideals.
+body: |-
+  *The idea*
+
+  Two representations are enough. One is a plane on which $L$ acts through a linear map $\lambda:L\to\mathbb C$. The other one is $L$ acting on itself.
+
+  *The argument*
+
+  *Step 1.* We have $[L,L]=L$. Otherwise there is a linear map $\lambda:L\to\mathbb C$ with $\lambda\ne0$ that is $0$ on $[L,L]$. Let $x\in L$ act on $\mathbb C^2$ by $xe_1=0$ and $xe_2=\lambda(x)e_1$. All these operators commute, and $[x,y]$ acts as zero, so this is a representation. The line $\mathbb Ce_1$ is invariant. An invariant complement would be spanned by a vector $v=e_2+\alpha e_1$. But $xv=\lambda(x)e_1$ is not in $\mathbb Cv$ if $\lambda(x)\ne0$, a contradiction.
+
+  *Step 2.* $L$ has no solvable ideal except $0$. The invariant subspaces of $L$ under $\operatorname{ad}$ are the ideals. By the assumption and induction on the dimension $L=L_1\oplus\cdots\oplus L_r$, where each $L_i\ne0$ is an ideal that contains no ideals of $L$ except $0$ and $L_i$. In the induction one uses that a complement in $L$ gives a complement in an ideal $M$: if $U\subseteq M$ and $L=U\oplus W$, then $M=U\oplus(W\cap M)$. For $i\ne j$ we have $[L_i,L_j]\subseteq L_i\cap L_j=0$. So an ideal of $L_i$ is an ideal of $L$, and $L_i$ has only the ideals $0$ and $L_i$. If $L_i$ were abelian, $[L,L]$ would be contained in the sum of the other $L_j$. This contradicts the first step. So all $L_i$ are simple Lie algebras. Now use [[ring.lie.semisimple]]. For $L=0$ there is nothing to show. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.converse
+requires:
+- atom: ring.lie.semisimple
+  capability: apply
+  reason: Conclude from a decomposition into simple ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[L,L]=L$.
+  title: The algebra is spanned by brackets
+- id: s2
+  output: $L$ has no solvable ideal except $0$.
+  title: Decompose the algebra
+  after:
+  - s1
+hypotheses:
+- hypothesis: The splitting of every representation
+  used_in:
+  - s1
+  - s2
+  note: Only two representations are used.

@@ -1,0 +1,23 @@
+id: ring.lie-representations.pbw
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: Ordered products form a basis
+gist: The enveloping algebra is as large as an algebra of polynomials, because every element is a unique combination
+  of ordered products.
+body: |-
+  Let $L$ be a Lie algebra over a field $K$ with a basis $(x_i)_{i\in I}$, where $I$ is totally ordered. We write $x_i$ for $\iota(x_i)\in U(L)$ too.
+
+  (Poincaré, Birkhoff, Witt) The products
+  $$x_{i_1}x_{i_2}\cdots x_{i_k},\qquad k\ge0,\quad i_1\le i_2\le\cdots\le i_k,$$
+  form a basis of the vector space $U(L)$. The empty product, for $k=0$, is $1$.
+
+  In particular $\iota:L\to U(L)$ is injective. So every Lie algebra is a Lie subalgebra of an associative algebra.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-representations.enveloping
+  capability: state
+  reason: Know the enveloping algebra and its relations.

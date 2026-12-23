@@ -1,0 +1,71 @@
+id: ring.lie-representations.casimir.proof
+kind: proof
+cluster: ring-lie-representations
+status: draft
+title: Compare the coefficients of dual bases
+gist: The matrices of a bracket in two dual bases are negative transposes of each other, so the terms of the commutator
+  cancel.
+body: |-
+  *The idea*
+
+  The sum $\sum x_iy_i$ is built like a sum of squares in an orthonormal basis. Brackets act on $L$ like infinitesimal rotations for $\beta$, and a sum of squares does not change under rotations.
+
+  *The argument*
+
+  *Step 1.* The operator $C$ does not depend on the basis. Let $x_i'=\sum_ja_{ij}x_j$ be another basis with the dual basis $y_i'=\sum_kb_{ik}y_k$. Then $\sum_ja_{ij}b_{kj}=\beta(x_i',y_k')$, so $AB^{\mathsf T}=1$ for the matrices $A$ and $B$. Hence $A^{\mathsf T}B=1$, and $\sum_ix_i'y_i'=\sum_{j,k}\bigl(\sum_ia_{ij}b_{ik}\bigr)x_jy_k=\sum_jx_jy_j$.
+
+  *Step 2.* We have $zC=Cz$ on $V$ for $z\in L$. Let $[z,x_i]=\sum_ja_{ij}x_j$ and $[z,y_j]=\sum_ib_{ji}y_i$. Then
+  $$a_{ij}=\beta([z,x_i],y_j)=-\beta([x_i,z],y_j)=-\beta(x_i,[z,y_j])=-b_{ji}.$$
+  On $V$ we have $zx_iy_i-x_iy_iz=[z,x_i]y_i+x_i[z,y_i]$. So
+  $$zC-Cz=\sum_{i,j}a_{ij}x_jy_i+\sum_{i,j}b_{ij}x_iy_j=\sum_{i,j}(a_{ij}+b_{ji})x_jy_i=0.$$
+
+  *Step 3.* In (b) the form $\beta(x,y)=\operatorname{tr}_V(xy)$ is symmetric, invariant and nondegenerate. It is symmetric, since $\operatorname{tr}(xy)=\operatorname{tr}(yx)$. We have $\operatorname{tr}\bigl((xy-yx)z\bigr)=\operatorname{tr}(xyz)-\operatorname{tr}(xzy)=\operatorname{tr}\bigl(x(yz-zy)\bigr)$, because $\operatorname{tr}(yxz)=\operatorname{tr}(xzy)$. Let $I$ be the set of the $x\in L$ with $\beta(x,z)=0$ for all $z\in L$. It is an ideal, since $\beta([x,y],z)=\beta(x,[y,z])=0$ for $x\in I$. As only $0$ acts as zero, $I$ is isomorphic to its image in $\mathfrak{gl}(V)$. By [[ring.lie.cartan]] the image is solvable. So $I$ is a solvable ideal, and $I=0$.
+
+  *Step 4.* The remaining claims of (b) hold. We have $\operatorname{tr}C=\sum_i\operatorname{tr}(x_iy_i)=\sum_i\beta(x_i,y_i)=\dim L$. Let $V$ be irreducible, so $V\ne0$. Then $C$ has an eigenvalue $\gamma$. The space of the $v$ with $Cv=\gamma v$ is not $0$, and by the second step it is invariant. So it is $V$, and $\gamma\dim V=\operatorname{tr}C=\dim L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.lie-representations.casimir
+requires:
+- atom: ring.lie.cartan
+  capability: apply
+  reason: Show that the elements perpendicular to everything form a solvable ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operator $C$ does not depend on the basis.
+  title: The basis does not matter
+- id: s2
+  output: We have $zC=Cz$ on $V$ for $z\in L$.
+  title: The operator commutes
+- id: s3
+  output: In (b) the form $\beta(x,y)=\operatorname{tr}_V(xy)$ is symmetric, invariant and nondegenerate.
+  title: The trace form
+  after:
+  - s1
+- id: s4
+  output: The remaining claims of (b) hold.
+  title: The trace of the operator
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\beta$ is invariant
+  used_in:
+  - s2
+- hypothesis: $\beta$ is nondegenerate
+  used_in:
+  - s1
+  - s2
+  note: It gives the dual basis.
+- hypothesis: $L$ is semisimple
+  used_in:
+  - s3
+- hypothesis: Only $0$ acts as zero
+  used_in:
+  - s3

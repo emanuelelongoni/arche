@@ -1,0 +1,28 @@
+id: x.ring.lie-representations.invariant-form
+kind: problem
+cluster: ring-lie-representations
+status: draft
+title: A form that the operators respect
+gist: Each irreducible representation of the 2 by 2 matrices carries one invariant bilinear form, and the question
+  is its symmetry.
+body: |-
+  Let $V_m$ be the irreducible representation of $\mathfrak{sl}_2(\mathbb C)$ of the dimension $m+1$, with $m\ge0$. A bilinear form $\beta:V_m\times V_m\to\mathbb C$ is *invariant* if
+  $$\beta(xv,w)+\beta(v,xw)=0\quad\text{for all }x\in\mathfrak{sl}_2(\mathbb C),\ v,w\in V_m.$$
+
+  (a) Show that there is an invariant form $\beta\ne0$, and that every other one is a multiple of it.
+
+  (b) For which $m$ is it symmetric? For which $m$ is it alternating, that is, $\beta(v,v)=0$ for all $v$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.sl2
+  capability: state
+  reason: Know the basis and the formulas of the irreducible representations.
+exercises:
+- atom: ring.lie.sl2
+  capability: apply
+cue: named
+difficulty:
+- idea

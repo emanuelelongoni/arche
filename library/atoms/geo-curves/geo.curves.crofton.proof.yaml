@@ -1,0 +1,45 @@
+id: geo.curves.crofton.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: Count the values of a function
+gist: For each direction the integral of the number of intersections is the way that the projection of the point
+  travels.
+body: |-
+  *The idea*
+
+  For a fixed direction look at the shadow of the moving point on a line.
+
+  *The argument*
+
+  *Step 1.* Let $g:[a,b]\to\mathbb R$ have a continuous derivative, and let $n(p)$ be the number of $t$ with $g(t)=p$. Then $\int_{-\infty}^\infty n(p)\,dp=\int_a^b|g'(t)|\,dt$. Divide $[a,b]$ into $2^k$ equal intervals $J$, closed on the left and open on the right, where the last one is closed. Let $n_k(p)$ be the number of the $J$ with $p\in g(J)$. Then $n_k\le n_{k+1}$ and $n_k\to n$. The image $g(J)$ is an interval, and its length is at least $|\int_Jg'|$ and at most $\int_J|g'|$. So $\int n_k(p)dp$ lies between $\sum_J|\int_Jg'|$ and $\int_a^b|g'|$. As $g'$ is uniformly continuous, the first sum tends to $\int_a^b|g'|$ too. Use [[ana.measure.monotone]].
+
+  *Step 2.* The formula holds. For fixed $\theta$ use the first step for $g(t)=\langle\gamma(t),u_\theta\rangle$. So by [[ana.measure.fubini]]
+  $$\int_0^\pi\int_{-\infty}^\infty n(\theta,p)\,dp\,d\theta=\int_a^b\int_0^\pi|\langle\gamma'(t),u_\theta\rangle|\,d\theta\,dt=\int_a^b2|\gamma'(t)|\,dt,$$
+  because for a vector $v$ with the angle $\alpha$ the inner integral is $|v|\int_0^\pi|\cos(\theta-\alpha)|d\theta=2|v|$. The function $n$ is measurable as the limit of the corresponding $n_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.crofton
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Take the limit over finer divisions.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integrals over the direction and the curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g:[a,b]\to\mathbb R$ have a continuous derivative, and let $n(p)$ be the number of $t$ with $g(t)=p$.
+  title: Functions of one variable
+- id: s2
+  output: The formula holds.
+  title: All directions
+  after:
+  - s1

@@ -1,0 +1,23 @@
+id: geo.curves.frenet
+kind: statement
+cluster: geo-curves
+status: draft
+title: Curvature and torsion determine a curve in space
+gist: Two functions, how strongly a curve bends and how strongly it twists, determine it up to its position.
+body: |-
+  Let $\gamma:[0,L]\to\mathbb R^3$ have three continuous derivatives, $|\gamma'|=1$ and $\gamma''(s)\ne0$ for all $s$. Let $T=\gamma'$, $\kappa=|\gamma''|$, $N=\frac{\gamma''}\kappa$ and $B=T\times N$. Then there is a continuous function $\tau$, the *torsion*, with
+  $$T'=\kappa N,\qquad N'=-\kappa T+\tau B,\qquad B'=-\tau N.$$
+
+  Conversely let $\kappa:[0,L]\to(0,\infty)$ have a continuous derivative, and let $\tau:[0,L]\to\mathbb R$ be continuous. Let $p\in\mathbb R^3$, and let $T_0,N_0,B_0$ be orthonormal vectors with $B_0=T_0\times N_0$. There is exactly one such curve $\gamma$ with the curvature $\kappa$ and the torsion $\tau$, with $\gamma(0)=p$ and with the vectors $T_0,N_0,B_0$ at $s=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: Know the case of the plane.
+relations:
+- relation: generalises
+  target: geo.curves.curvature
+  reason: A plane curve has torsion zero.

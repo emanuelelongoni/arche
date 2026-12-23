@@ -1,0 +1,45 @@
+id: geo.curves.four-vertex.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: A line through two vertices
+gist: If the curvature only rose on one arc and only fell on the other one, a certain integral would not be zero.
+body: |-
+  *The idea*
+
+  This is a proof of Herglotz. The integral of $\kappa'$ times any linear function along the curve is $0$.
+
+  *The argument*
+
+  *Step 1.* For every function $\ell(x,y)=ax+by+c$ we have $\int_0^L\kappa'(s)\,\ell(\gamma(s))\,ds=0$. Integrate by parts. The function $\kappa\cdot(\ell\circ\gamma)$ has the period $L$. So the integral is $-\int\kappa\,\langle(a,b),T\rangle ds=\int\langle(a,b),N'\rangle ds=0$, since $N'=-\kappa T$ and $N$ has the period $L$.
+
+  *Step 2.* No line meets the curve in more than two points. Suppose three points of the curve lie on a line, and let $\gamma(s)$ be the middle one. By [[geo.curves.convex]] the two others are on the same side of the tangent at $s$ or on it. So the line is this tangent. Then all three points are at the smallest distance $0$ from the line, on whose one side the curve lies. So at all three the tangent is this line. But $\theta$ is strictly increasing and grows by $2\pi$. So each of the two directions of the line is taken only once, a contradiction.
+
+  *Step 3.* The theorem holds. If $\kappa$ is constant, all $s$ have the property. Otherwise let $\kappa$ have its largest value at $P$ and its smallest one at $Q\ne P$, and let $\ell=0$ be the equation of the line $PQ$. By the second step $\ell$ has no zeros on the two open arcs between $P$ and $Q$, and it has different signs on them, because otherwise the line would be a tangent at both points. Suppose that $\kappa$ is increasing on the arc from $Q$ to $P$ and decreasing on the arc from $P$ to $Q$. Then $\kappa'\cdot(\ell\circ\gamma)$ does not change its sign. By the first step it is $0$ everywhere, so $\kappa'=0$ everywhere, a contradiction. So on one of the arcs, for example from $Q$ to $P$, there are $s<t$ with $\kappa(s)>\kappa(t)$. On the part of this arc from $Q$ to $t$ the function $\kappa$ has its largest value at an inner point, since $\kappa(s)>\kappa(t)\ge\kappa(Q)$, and on the part from this point to $P$ it has its smallest value at an inner point. These two points together with $P$ and $Q$ are four zeros of $\kappa'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.four-vertex
+requires:
+- atom: geo.curves.convex
+  capability: apply
+  reason: Know that the curve lies on one side of each tangent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every function $\ell(x,y)=ax+by+c$ we have $\int_0^L\kappa'(s)\,\ell(\gamma(s))\,ds=0$.
+  title: An integral
+- id: s2
+  output: No line meets the curve in more than two points.
+  title: Lines and ovals
+- id: s3
+  output: The theorem holds.
+  title: Conclusion
+  after:
+  - s1
+  - s2

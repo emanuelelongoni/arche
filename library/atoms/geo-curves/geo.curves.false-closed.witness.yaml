@@ -1,0 +1,24 @@
+id: geo.curves.false-closed.witness
+kind: witness
+cluster: geo-curves
+status: draft
+title: A river
+gist: A curve that bends to the left and to the right in turn can always move forward.
+body: |-
+  Let $\kappa(s)=\cos s$, $\theta(s)=\sin s$ and $\gamma(s)=\bigl(\int_0^s\cos(\sin u)du,\int_0^s\sin(\sin u)du\bigr)$. The curvature has the period $2\pi$. As $|\sin u|\le1$, we have $\cos(\sin u)\ge\cos1>0$. So the first coordinate is strictly increasing, and $\gamma$ is not periodic.
+
+  *What is true*
+
+  Let $\kappa$ have the period $L$, and let $\alpha=\int_0^L\kappa$. Then $\gamma(s+L)$ is the image of $\gamma(s)$ under a fixed motion with the rotation angle $\alpha$. If $\frac\alpha{2\pi}=\frac mq$ is a fraction in lowest terms with $q>1$, this motion is a rotation of the order $q$, and $\gamma$ has the period $qL$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: geo.curves.false-closed
+requires:
+- atom: geo.curves.false-closed
+  capability: read
+  reason: Test the claim with the cosine.
+parts:
+- id: what-is-true
+  title: What is true

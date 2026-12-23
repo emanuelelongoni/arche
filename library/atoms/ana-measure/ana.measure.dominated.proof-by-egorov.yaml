@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  Let $\varepsilon>0$. We may assume $|f|\le g$ everywhere.
+  Let $\varepsilon>0$. As $|f_n|\le g$ almost everywhere for all $n$, also $|f|\le g$ almost everywhere. So $f$ is integrable, and we may assume $|f|\le g$ and $|f_n|\le g$ everywhere.
 
   *Step 1.* There is a measurable set $E$ with $\mu(E)<\infty$ and $\int_{X\setminus E}g\,d\mu<\varepsilon$. Let $E_m=\{g>\frac1m\}$. Then $\mu(E_m)\le m\int g\,d\mu<\infty$. The functions $g1_{E_m}$ increase to $g$. By [[ana.measure.monotone]] their integrals tend to $\int g\,d\mu$.
 
-  *Step 2.* We have $\int|f_n-f|\,d\mu<6\varepsilon$ for all large $n$. By [[ana.measure.small-sets]] there is $\delta>0$ with $\int_Bg\,d\mu<\varepsilon$ whenever $\mu(B)<\delta$. By [[ana.measure.egorov]] there is $B\subseteq E$ with $\mu(B)<\delta$ such that $f_n\to f$ uniformly on $E\setminus B$. The integral over $X\setminus E$ is at most $2\int_{X\setminus E}g\,d\mu<2\varepsilon$, and that over $B$ is also smaller than $2\varepsilon$. On $E\setminus B$ we have $|f_n-f|\le\frac\varepsilon{1+\mu(E)}$ for large $n$, so that integral is at most $\varepsilon$. $\blacksquare$
+  *Step 2.* We have $\int|f_n-f|\,d\mu<6\varepsilon$ for all large $n$. By [[ana.measure.small-sets]] there is $\delta>0$ with $\int_Bg\,d\mu<\varepsilon$ whenever $\mu(B)<\delta$. By [[ana.measure.egorov]] there is $B\subseteq E$ with $\mu(B)<\delta$ such that $f_n\to f$ uniformly on $E\setminus B$. The integral over $X\setminus E$ is at most $2\int_{X\setminus E}g\,d\mu<2\varepsilon$, and that over $B$ is also smaller than $2\varepsilon$. On $E\setminus B$ we have $|f_n-f|\le\frac\varepsilon{1+\mu(E)}$ for large $n$, so that integral is at most $\varepsilon$. So $\int|f_n-f|\,d\mu\to0$. As $\bigl|\int f_n\,d\mu-\int f\,d\mu\bigr|\le\int|f_n-f|\,d\mu$, the integrals converge too. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -25,6 +25,9 @@ requires:
 - atom: ana.measure.egorov
   capability: apply
   reason: Find a large set with uniform convergence.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Show that a large part of the integral lies on a set of finite measure.
 - atom: ana.measure.small-sets
   capability: apply
   reason: Know that the bound has small integrals over small sets.

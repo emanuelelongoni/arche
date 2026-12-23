@@ -1,0 +1,45 @@
+id: geo.curves.barbier.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: Every line meets the border twice
+gist: Apart from exceptions of measure zero a line meets a convex curve in two points or not at all.
+body: |-
+  *The idea*
+
+  For convex curves the number of intersections in Crofton's formula is known.
+
+  *The argument*
+
+  *Step 1.* Let $\min_K\langle x,u_\theta\rangle<p<\max_K\langle x,u_\theta\rangle$. Then $\ell_{\theta,p}$ meets the border of $K$ in exactly two points. The set $K$ has an interior point $c$ on this line: the interior points of $K$ are dense in $K$ and form a convex set, and there are some on both sides of the line. So $\ell_{\theta,p}\cap K$ is a segment with $c$ inside. If $x\in K$, all points between $c$ and $x$ are interior points of $K$. So exactly the two ends are on the border. If $p$ is outside the interval $[\min,\max]$, the line does not meet $K$.
+
+  *Step 2.* The theorem holds. Crofton's formula holds also for curves composed of finitely many pieces, up to finitely many points, whose lines form a set of measure $0$. By the first step the inner integral in [[geo.curves.crofton]] is $2w(\theta)$. $\blacksquare$
+
+  *Remarks*
+
+  An example different from a circle is the Reuleaux triangle: the intersection of three discs of radius $w$ around the corners of an equilateral triangle with sides $w$. It has the length $3\cdot\frac\pi3w=\pi w$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.barbier
+requires:
+- atom: geo.curves.crofton
+  capability: apply
+  reason: Compute the length from the numbers of intersections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\min_K\langle x,u_\theta\rangle<p<\max_K\langle x,u_\theta\rangle$.
+  title: Lines and convex curves
+- id: s2
+  output: The theorem holds.
+  title: The length
+  after:
+  - s1

@@ -1,0 +1,17 @@
+id: geo.curves.fenchel
+kind: statement
+cluster: geo-curves
+status: draft
+title: Fenchel's theorem
+gist: A closed curve in space must turn by at least a full angle in total.
+body: |-
+  Let $\gamma:[0,L]\to\mathbb R^3$ have two continuous derivatives, $|\gamma'|=1$, $\gamma(0)=\gamma(L)$ and $\gamma'(0)=\gamma'(L)$. Then
+  $$\int_0^L|\gamma''(s)|\,ds\ge2\pi.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.frenet
+  capability: read
+  reason: Know the curvature of a curve in space.

@@ -1,0 +1,51 @@
+id: geo.curves.rotation-index.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: Turn a chord instead of a tangent
+gist: The tangents are limits of chords, and along another path the direction of the chords is easy to follow.
+body: |-
+  *The idea*
+
+  This is a proof of Hopf. On the triangle of all pairs $(s,t)$ with $s\le t$ the direction of the chord from $\gamma(s)$ to $\gamma(t)$ is a continuous function. On the diagonal it is the direction of the tangent.
+
+  *The argument*
+
+  Move the curve and choose the starting point such that $\gamma(0)=0$ is a lowest point, so the second coordinate of $\gamma$ is never negative. Then $\gamma'(0)=\pm(1,0)$. If necessary run through the curve in the opposite direction, so let $\gamma'(0)=(1,0)$. This changes only the sign of the result. Let $\Delta=\{(s,t):0\le s\le t\le L\}$.
+
+  *Step 1.* The function $\psi:\Delta\to S^1$ with
+  $$\psi(s,t)=\frac{\gamma(t)-\gamma(s)}{|\gamma(t)-\gamma(s)|},\qquad\psi(s,s)=\gamma'(s),\qquad\psi(0,L)=-\gamma'(0)$$
+  is continuous, and there is a continuous $\Theta:\Delta\to\mathbb R$ with $\psi=(\cos\Theta,\sin\Theta)$. The quotient is defined outside the diagonal and $(0,L)$, because $\gamma$ is injective. Near the diagonal use $\gamma(t)-\gamma(s)=(t-s)\int_0^1\gamma'(s+u(t-s))du$. Near $(0,L)$ extend $\gamma$ with the period $L$, so $\gamma(t)-\gamma(s)=-(\gamma(s+L)-\gamma(t))$ with $s+L$ near $t$. For $\Theta$, lift $\psi$ along each segment from $(0,0)$ with [[top.loops.path-lifting]], always with the same starting value. The function is continuous, because $\psi$ is uniformly continuous: divide all segments into equally many parts, so small that $\psi$ varies by an angle of less than $\frac\pi2$ on each, and add the small angles.
+
+  *Step 2.* We have $\Theta(0,L)-\Theta(0,0)=\pi$ and $\Theta(L,L)-\Theta(0,L)=\pi$. For $s=0$ the vector $\gamma(t)-\gamma(0)=\gamma(t)$ has a second coordinate that is not negative. So on this side $\Theta$ stays in an interval $[2\pi k,2\pi k+\pi]$. It begins at $\Theta(0,0)=2\pi k$, the angle of $(1,0)$, and ends at the angle of $(-1,0)$, which is $2\pi k+\pi$. (Another interval would be possible only if $\Theta$ left it through a vector with a negative second coordinate.) For $t=L$ the vector $\gamma(L)-\gamma(s)=-\gamma(s)$ has a second coordinate $\le0$. In the same way $\Theta$ goes from $2\pi k+\pi$ to $2\pi k+2\pi$.
+
+  *Step 3.* The function $s\mapsto\Theta(s,s)$ is a continuous angle for $\gamma'(s)$. So $\theta(L)-\theta(0)=\Theta(L,L)-\Theta(0,0)=2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.rotation-index
+requires:
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Choose angles continuously.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\psi:\Delta\to S^1$ with $\psi(s,t)=\frac{\gamma(t)-\gamma(s)}{|\gamma(t)-\gamma(s)|},\qquad\psi(s,s)=\gamma'(s),\qquad\psi(0,L)=-\gamma'(0)$.
+  title: Directions of chords
+- id: s2
+  output: We have $\Theta(0,L)-\Theta(0,0)=\pi$ and $\Theta(L,L)-\Theta(0,L)=\pi$.
+  title: Two sides of the triangle
+  after:
+  - s1
+- id: s3
+  output: The function $s\mapsto\Theta(s,s)$ is a continuous angle for $\gamma'(s)$.
+  title: The number of turns
+  after:
+  - s1
+  - s2

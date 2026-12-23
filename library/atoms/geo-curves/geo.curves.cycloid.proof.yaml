@@ -1,0 +1,39 @@
+id: geo.curves.cycloid.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: The height is the square of the way
+gist: In terms of the arc length the height is a parabola, so the bead moves like a weight on a spring.
+body: |-
+  *The idea*
+
+  A force proportional to the distance leads to an oscillation whose period does not depend on the amplitude.
+
+  *The argument*
+
+  *Step 1.* We have $s=4r\sin\frac\varphi2$ and $y=\frac{s^2}{8r}$. As $\frac{dx}{d\varphi}=r(1+\cos\varphi)$ and $\frac{dy}{d\varphi}=r\sin\varphi$, we get $\bigl(\frac{ds}{d\varphi}\bigr)^2=2r^2(1+\cos\varphi)=4r^2\cos^2\frac\varphi2$. So $\frac{ds}{d\varphi}=2r\cos\frac\varphi2\ge0$. Integrate from $0$. Then $y=2r\sin^2\frac\varphi2=\frac{s^2}{8r}$.
+
+  *Step 2.* The claim on the time holds. By the first step $s''=-g\frac s{4r}$. By [[ana.ode.constant-coefficients]] the solution with $s(0)=s_0$ and $s'(0)=0$ is $s(t)=s_0\cos(\omega t)$ with $\omega=\frac12\sqrt{\frac gr}$. Its first zero is $t=\frac\pi{2\omega}=\pi\sqrt{\frac rg}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.cycloid
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: apply
+  reason: Solve the equation of the oscillation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s=4r\sin\frac\varphi2$ and $y=\frac{s^2}{8r}$.
+  title: Arc length
+- id: s2
+  output: The claim on the time holds.
+  title: The motion
+  after:
+  - s1

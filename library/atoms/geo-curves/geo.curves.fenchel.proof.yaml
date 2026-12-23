@@ -1,0 +1,42 @@
+id: geo.curves.fenchel.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: The directions do not fit into a half sphere
+gist: The unit tangents form a closed curve on the sphere, and a short closed curve on the sphere lies in an open
+  half sphere.
+body: |-
+  *The idea*
+
+  The curve $T=\gamma'$ on the unit sphere has the length $\int|\gamma''|$.
+
+  *The argument*
+
+  *Step 1.* There is no unit vector $m$ with $\langle T(s),m\rangle>0$ for all $s$. For $\int_0^L\langle T(s),m\rangle ds=\langle\gamma(L)-\gamma(0),m\rangle=0$.
+
+  *Step 2.* A closed curve $C$ on the unit sphere with a length less than $2\pi$ lies in an open half sphere. Recall that a curve on the sphere from $x$ to $y$ has at least the length of the angle between $x$ and $y$. Divide $C$ by two points $P$ and $Q$ into two arcs of the same length $\ell<\pi$. The angle between $P$ and $Q$ is at most $\ell$, so $Q\ne-P$. Let $m$ be the unit vector in the direction of $P+Q$. Then $\langle P,m\rangle=\langle Q,m\rangle>0$. Suppose that one of the arcs contains a point $E$ with $\langle E,m\rangle=0$. Let $\sigma$ be the rotation by $\pi$ around the axis through $m$. It exchanges $P$ and $Q$, and $\sigma(E)=-E$. The part of the arc from $E$ to $P$ and the image under $\sigma$ of the part from $Q$ to $E$, which goes from $P$ to $-E$, form a curve from $E$ to $-E$ with the length $\ell$. So $\ell\ge\pi$, a contradiction. So $\langle x,m\rangle\ne0$ on $C$, and as $C$ is connected, it is positive.
+
+  *Step 3.* If $\int|\gamma''|<2\pi$, the closed curve $T$ would lie in an open half sphere by the second step. This contradicts the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.fenchel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no unit vector $m$ with $\langle T(s),m\rangle>0$ for all $s$.
+  title: The directions
+- id: s2
+  output: A closed curve $C$ on the unit sphere with a length less than $2\pi$ lies in an open half sphere.
+  title: Short curves on the sphere
+- id: s3
+  output: If $\int|\gamma''|<2\pi$, the closed curve $T$ would lie in an open half sphere by the second step.
+  title: Conclusion
+  after:
+  - s1
+  - s2

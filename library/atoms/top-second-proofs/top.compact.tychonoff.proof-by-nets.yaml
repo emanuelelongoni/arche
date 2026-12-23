@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $\eta:N\to X$ be a net in a topological space $X$, where $N$ is a nonempty directed set. A point $x$ is a *cluster point* of $\eta$ if for every open $U$ with $x\in U$ and every $n\in N$ there is $m\ge n$ with $\eta(m)\in U$.
+  Let $\eta:N\to X$ be a net in a topological space $X$, where $N$ is a directed set as in [[top.net.stages]]: it is not empty, its relation $\le$ is reflexive and transitive, and any two elements have a common upper bound. A point $x$ is a *cluster point* of $\eta$ if for every open $U$ with $x\in U$ and every $n\in N$ there is $m\ge n$ with $\eta(m)\in U$.
 
   *Step 1.* A topological space $X$ in which every net has a cluster point is compact. Let $\mathcal C$ be an open covering of $X$ without a finite subcovering. The finite subsets $n$ of $\mathcal C$, ordered by inclusion, are a directed set. For each $n$ choose a point $\eta(n)$ outside the union of the sets in $n$. Let $x$ be a cluster point of $\eta$, and let $U\in\mathcal C$ contain $x$. There is a finite set $m\supseteq\{U\}$ with $\eta(m)\in U$. But $\eta(m)$ lies outside all sets in $m$. This is a contradiction.
 
@@ -24,7 +24,7 @@ body: |-
   $$A(n,V)=\{\eta(m)_k: m\ge n,\ \eta(m)|_J\in V\}\subseteq X_k.$$
   These sets are not empty. Given finitely many of them, $A(n_1,V_1),\ldots,A(n_r,V_r)$, choose $n$ with $n\ge n_1,\ldots,n_r$. Then $A(n,V_1\cap\cdots\cap V_r)$ is contained in each of them. So the closures of the sets $A(n,V)$ are closed sets any finitely many of which have a common point. By [[top.tube.fip]] there is $x\in X_k$ in all these closures. Let $V\subseteq X_J$ and $W\subseteq X_k$ be open with $g\in V$ and $x\in W$, and let $n\in N$. Then $W$ meets $A(n,V)$. So there is $m\ge n$ with $\eta(m)|_J\in V$ and $\eta(m)_k\in W$. The sets $V\times W$ are a base at the new point, so it is a cluster point.
 
-  *Step 4.* The net $\eta$ has a cluster point in $X$, and so $X$ is compact. By Step 2 and Zorn's lemma $\mathcal P$ has a maximal element $(J,g)$. By Step 3 $J=I$. So $g$ is a cluster point of $\eta$. As $\eta$ was an arbitrary net, Step 1 shows that $X$ is compact. $\blacksquare$
+  *Step 4.* The net $\eta$ has a cluster point in $X$, and so $X$ is compact. By Step 2 and Zorn's lemma [[grp.order.zorn]] $\mathcal P$ has a maximal element $(J,g)$. By Step 3 $J=I$. So $g$ is a cluster point of $\eta$. As $\eta$ was an arbitrary net, Step 1 shows that $X$ is compact. $\blacksquare$
 
   *Remarks*
 
@@ -35,12 +35,15 @@ source:
 references: []
 proves: top.compact.tychonoff
 requires:
-- atom: top.net.directed
+- atom: top.net.stages
   capability: read
   reason: Know directed index sets and nets.
 - atom: top.tube.fip
   capability: apply
   reason: Find a common point of closed sets in a single factor.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a largest partial cluster point.
 relations:
 - relation: contrasts-with
   target: top.compact.tychonoff.proof-by-ultrafilters

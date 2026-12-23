@@ -75,3 +75,12 @@ hypotheses:
 - hypothesis: $c$ is minimal and $V$ vanishes at the ends.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Riemannian/SecondVariation.lean
+  declaration: Arche.Lessons.Riemannian.SecondVariation.main
+  scope: Parts (a), (b) and (c) are proved for variations smooth on (-delta, delta) x [0, l] including the ends,
+    with the length of Mathlib (pathELength) and "minimal" meaning that the length equals the distance of the ends;
+    connectedness is not needed. The speed is differentiated twice under the integral sign as in the prose, and
+    (c) uses the variation exp_{c(t)}(sV(t)); TauCeti supplies the exchange rules for covariant derivatives, metric
+    compatibility, and smoothness and vanishing transverse acceleration of that variation. The remark on closed
+    geodesics is not formalised.

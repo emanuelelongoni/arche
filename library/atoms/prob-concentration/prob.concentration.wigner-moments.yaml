@@ -1,0 +1,17 @@
+id: prob.concentration.wigner-moments
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Moments of a random symmetric matrix
+gist: The mean of the powers of the eigenvalues of a large random symmetric matrix tends to a Catalan number.
+body: |-
+  Let $a_{ij}$ for $1\le i\le j$ be independent real random variables with $E(a_{ij})=0$ and $E(a_{ij}^2)=1$, and suppose that for each $k$ there is $C_k$ with $E|a_{ij}|^k\le C_k$ for all $i,j$. Let $a_{ji}=a_{ij}$, and let $W_n$ be the symmetric matrix with the entries $\frac{a_{ij}}{\sqrt n}$, $1\le i,j\le n$. For each $k\ge0$ almost surely
+  $$\frac1n\operatorname{tr}(W_n^k)\to m_k,\qquad m_{2l}=\frac1{l+1}\binom{2l}l,\quad m_{2l+1}=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: Know the Catalan numbers.

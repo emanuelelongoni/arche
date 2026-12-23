@@ -1,0 +1,20 @@
+id: prob.concentration.variance
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Bounding a variance by single changes
+gist: The variance of a function of independent variables is at most the sum of the variances that come from each
+  variable alone.
+body: |-
+  (Efron and Stein) Let $X_1,\ldots,X_n,X_1',\ldots,X_n'$ be independent, with $X_i'$ distributed like $X_i$. Let $Y=f(X_1,\ldots,X_n)$ with $E(Y^2)<\infty$, and let $Y_i$ be the value of $f$ after $X_i$ has been replaced by $X_i'$. Then
+  $$\operatorname{Var}(Y)\le\frac12\sum_{i=1}^nE\bigl((Y-Y_i)^2\bigr).$$
+
+  For a sum $Y=X_1+\cdots+X_n$ both sides are equal.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Know estimates given partial information.

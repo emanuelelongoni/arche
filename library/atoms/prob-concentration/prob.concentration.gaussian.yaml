@@ -1,0 +1,17 @@
+id: prob.concentration.gaussian
+kind: statement
+cluster: prob-concentration
+status: draft
+title: Lipschitz functions of a Gaussian vector
+gist: A function that changes slowly is almost constant on a Gaussian space, no matter how many variables it has.
+body: |-
+  Let $X$ be a random vector in $\mathbb R^n$ whose coordinates are independent standard Gaussian variables, and let $f:\mathbb R^n\to\mathbb R$ satisfy $|f(x)-f(y)|\le L|x-y|$ for all $x,y$, with $L>0$. Then for $r\ge0$
+  $$P\bigl(f(X)-E(f(X))\ge r\bigr)\le e^{-2r^2/(\pi^2L^2)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know that uncorrelated Gaussian vectors are independent.

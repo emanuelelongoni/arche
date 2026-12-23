@@ -1,0 +1,67 @@
+id: geo.integral.kinematic.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Fix the moving set and vary the other
+gist: As a function of the fixed set the measure is a continuous invariant valuation, and points and discs give
+  its coefficients.
+body: |-
+  *The idea*
+
+  For a fixed rotation the translations with a common point form the set of all differences. Its area is a valuation in $K$.
+
+  *The argument*
+
+  For $K,N\in\mathcal K$ nonempty let $K-N=\{x-y:x\in K,\ y\in N\}$. This set is compact and convex.
+
+  *Step 1.* We have $M(K,L)=\int_0^{2\pi}A(K-\rho_\varphi L)\,d\varphi$. The set $z+\rho_\varphi L$ meets $K$ if and only if $z=x-y$ with $x\in K$ and $y\in\rho_\varphi L$. The set of all these $(z,\varphi)$ is closed in $\mathbb R^2\times[0,2\pi)$, because $K$ and $L$ are compact. Use [[ana.measure.fubini]].
+
+  *Step 2.* For fixed $L$ the function $\Phi(K)=M(K,L)$, with $\Phi(\emptyset)=0$, is a continuous invariant valuation. A translation of $K$ translates $K-\rho_\varphi L$. For a rotation $\rho_\psi$ we have $\rho_\psi K-\rho_\varphi L=\rho_\psi(K-\rho_{\varphi-\psi}L)$, and the integral over a full turn does not change. If $\delta(K_n,K)\to0$, then $\delta(K_n-\rho_\varphi L,K-\rho_\varphi L)\le\delta(K_n,K)$. So the areas converge for every $\varphi$ by [[geo.integral.perimeter]]. They have a common bound, so the integrals converge. Let $K$ and $K'$ be nonempty with convex union, and let $N=\rho_\varphi L$. Then $(K\cup K')-N=(K-N)\cup(K'-N)$. Moreover $(K\cap K')-N=(K-N)\cap(K'-N)$: if $z=x-y=x'-y'$ with $x\in K$, $x'\in K'$ and $y,y'\in N$, the segment from $x$ to $x'$ is the union of its two closed nonempty parts in $K$ and $K'$. So it has a point $w=(1-t)x+tx'$ in $K\cap K'$, and $z=w-\bigl((1-t)y+ty'\bigr)$. As the area is additive, $\Phi$ is a valuation.
+
+  *Step 3.* The formula holds. By [[geo.integral.hadwiger]] there are $a,b,c$, depending on $L$, with $\Phi=a\chi+bP+cA$. For the disc $sB$ with $s\ge0$ we have $sB-\rho_\varphi L=\rho_{\varphi+\pi}L+sB$. By [[geo.integral.steiner]] its area is $A(L)+sP(L)+\pi s^2$. So
+  $$2\pi\bigl(A(L)+sP(L)+\pi s^2\bigr)=a+2\pi sb+\pi s^2c\qquad\text{for all }s\ge0.$$
+  Comparing coefficients gives $a=2\pi A(L)$, $b=P(L)$ and $c=2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.kinematic
+requires:
+- atom: geo.integral.hadwiger
+  capability: apply
+  reason: Write the measure as a combination of three valuations.
+- atom: geo.integral.steiner
+  capability: apply
+  reason: Compute the measure when the fixed set is a disc.
+- atom: geo.integral.perimeter
+  capability: apply
+  reason: Use the continuity of the area.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the translations first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $M(K,L)=\int_0^{2\pi}A(K-\rho_\varphi L)\,d\varphi$.
+  title: Translations for a fixed angle ;
+- id: s2
+  output: For fixed $L$ the function $\Phi(K)=M(K,L)$, with $\Phi(\emptyset)=0$, is a continuous invariant valuation.
+  title: A valuation
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The coefficients
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ and $L$ are compact, convex and not empty.
+  used_in:
+  - s1
+  - s2
+  - s3

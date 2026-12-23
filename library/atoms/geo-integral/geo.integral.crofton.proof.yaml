@@ -1,0 +1,62 @@
+id: geo.integral.crofton.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Count crossings of a function first
+gist: For a real function the integral of the number of solutions is the total variation, and averaging over directions
+  gives the length.
+body: |-
+  *The idea*
+
+  For one direction the points of intersection are the solutions $t$ of $\langle\gamma(t),u_\theta\rangle=p$. The integral over $p$ of their number measures how much the function goes up and down.
+
+  *The argument*
+
+  Let $T_k$ be the division of $[a,b]$ into $2^k$ intervals of equal length. For a continuous map $g$ from $[a,b]$ to $\mathbb R$ or $\mathbb R^2$ let $V_k(g)$ be the sum of $|g(t)-g(s)|$ over the intervals $[s,t]$ of $T_k$, and let $V(g)$ be the supremum of the corresponding sums over all divisions.
+
+  *Step 1.* We have $V_k(g)\le V_{k+1}(g)$ and $V_k(g)\to V(g)$ for $k\to\infty$. The first claim is the triangle inequality. Consider any division $t_0<\cdots<t_m$. For large $k$ choose the point of $T_k$ next to each $t_i$. For $k\to\infty$ these points tend to the $t_i$. As $g$ is continuous, the sum for them tends to the sum for the $t_i$, and it is at most $V_k(g)$ by the triangle inequality. So $\lim V_k(g)$ is at least every sum.
+
+  *Step 2.* If $g:[a,b]\to\mathbb R$ is continuous and $n(p)$ is the number of $t$ with $g(t)=p$, then $\int_{-\infty}^\infty n(p)\,dp=V(g)$. Take the intervals $J$ of $T_k$ closed on the left and open on the right, except the last one, which is closed. Let $n_k(p)$ be the number of the $J$ with $p\in g(J)$. Then $n_k\le n_{k+1}$ and $n_k\to n$. The image $g(J)$ is an interval, and its length is at least $|g(t)-g(s)|$ for the end points $s,t$ of $J$. It is at most the supremum of the differences $|g(t')-g(s')|$ with $s',t'\in J$. So
+  $$V_k(g)\le\int_{-\infty}^\infty n_k(p)\,dp\le V(g).$$
+  By [[ana.measure.monotone]] the middle tends to $\int n$, and by the first step the left side tends to $V(g)$.
+
+  *Step 3.* The formula holds. Let $g_\theta(t)=\langle\gamma(t),u_\theta\rangle$. For a vector $v$ we have $\int_0^\pi|\langle v,u_\theta\rangle|\,d\theta=2|v|$. So $\int_0^\pi V_k(g_\theta)\,d\theta=2V_k(\gamma)$. By the first step and [[ana.measure.monotone]], for $k\to\infty$ we obtain $\int_0^\pi V(g_\theta)\,d\theta=2V(\gamma)=2L(\gamma)$. By the second step $V(g_\theta)=\int n(\ell_{\theta,p})\,dp$. The function $n$ is measurable as a limit of the numbers $n_k$ for $g_\theta$, and by [[ana.measure.fubini]] the integral over $p$ and $\theta$ is $\int n\,d\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.crofton
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit of finer and finer divisions.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the directions first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $V_k(g)\le V_{k+1}(g)$ and $V_k(g)\to V(g)$ for $k\to\infty$.
+  title: Divisions into halves are enough ;
+- id: s2
+  output: If $g:[a,b]\to\mathbb R$ is continuous and $n(p)$ is the number of $t$ with $g(t)=p$, then $\int_{-\infty}^\infty
+    n(p)\,dp=V(g)$.
+  title: The number of solutions
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: All directions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\gamma$ is continuous.
+  used_in:
+  - s1
+  - s2
+  - s3

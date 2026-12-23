@@ -1,0 +1,71 @@
+id: geo.integral.perimeter.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Shadows and their two layers
+gist: For each direction the lines that meet the set are counted by the width, and the border covers each shadow
+  twice.
+body: |-
+  *The idea*
+
+  The shadow of a convex set on a line is an interval. A line through an inner point meets the border in exactly two points, so the sides of a polygon cover its shadow twice.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For fixed $\theta$ the numbers $\langle x,u_\theta\rangle$ with $x\in K$ form a compact interval, because $K$ is compact and convex. Its length is $w_K(\theta)$. The line $\ell_{\theta,p}$ meets $K$ exactly for the $p$ in this interval. Integrate over $0\le\theta<\pi$.
+
+  *Step 2.* Part (b) holds. Let the sides have the lengths $l_1,\ldots,l_k$ and the unit direction vectors $e_1,\ldots,e_k$. Fix $\theta$ such that $u_\theta$ is not orthogonal to any side. If $p$ is an inner point of the shadow, the line $\ell_{\theta,p}$ contains an inner point of $K$. So it meets $K$ in a segment, whose two end points are its only points on the border. Apart from finitely many $p$ these two points are inner points of two sides. The shadow of the side $i$ has the length $l_i|\langle e_i,u_\theta\rangle|$. Therefore
+  $$2w_K(\theta)=\sum_{i=1}^kl_i|\langle e_i,u_\theta\rangle|.$$
+  The integral of $|\langle e_i,u_\theta\rangle|$ over $0\le\theta<\pi$ is that of $|\cos|$ over a half period, which is $2$. So $2P(K)=2\sum l_i$.
+
+  *Step 3.* Part (c) holds. If $K\subseteq L$, then $h_K\le h_L$. If $K\subseteq L+rB$, then $h_K\le h_L+r$, and so $P(K)\le P(L)+2\pi r$. Exchange $K$ and $L$, and take $r=\delta(K,L)$.
+
+  *Step 4.* In (d) we have $\limsup A(K_n)\le A(K)$. The sets $K+rB$ decrease with $r$, and their intersection for $r>0$ is $K$, because $K$ is closed. By [[ana.measure.monotone]] for the complements in a large disc, $A(K+rB)\to A(K)$ for $r\to0$. As $K_n\subseteq K+r_nB$ with $r_n=\delta(K_n,K)$, the claim follows.
+
+  *Step 5.* In (d) we have $\liminf A(K_n)\ge A(K)$. If $K$ has no interior points, it lies on a line and $A(K)=0$. Otherwise we may move the origin so that $\rho B\subseteq K$ with some $\rho>0$. Let $n$ be so large that $r=r_n<\rho$, and put $K'=(1-\frac r\rho)K$. From $rB\subseteq\frac r\rho K$ we get $K'+rB\subseteq K\subseteq K_n+rB$. So $h_{K'}+r\le h_{K_n}+r$ and $h_{K'}\le h_{K_n}$. By [[geo.convex.separation]] a point outside $K_n$ can be separated from $K_n$ by a line, so $K'\subseteq K_n$. Hence $A(K_n)\ge(1-\frac r\rho)^2A(K)$, and $r\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.perimeter
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Show that a set whose functions are smaller is contained in the other.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Compute the area of an intersection of decreasing sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The lines that meet K ;
+- id: s2
+  output: Part (b) holds.
+  title: Polygons ;
+- id: s3
+  output: Part (c) holds.
+  title: Comparison of perimeters ;
+- id: s4
+  output: In (d) we have $\limsup A(K_n)\le A(K)$.
+  title: Areas from above ;
+- id: s5
+  output: In (d) we have $\liminf A(K_n)\ge A(K)$.
+  title: Areas from below
+  after:
+  - s4
+hypotheses:
+- hypothesis: $K$ and $L$ are compact, convex and not empty.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $K$ in (b) has interior points.
+  used_in:
+  - s2

@@ -1,0 +1,19 @@
+id: geo.integral.kinematic
+kind: statement
+cluster: geo-integral
+status: draft
+title: The kinematic formula for plane convex sets
+gist: The measure of all positions in which a moving convex set meets a fixed one depends only on areas and perimeters.
+body: |-
+  For $\varphi\in[0,2\pi)$ let $\rho_\varphi$ be the rotation around $0$ by the angle $\varphi$. Let $K$ and $L$ be nonempty compact convex subsets of $\mathbb R^2$. Let $M(K,L)$ be the measure, with respect to $dz\,d\varphi$, of the set of all $(z,\varphi)\in\mathbb R^2\times[0,2\pi)$ for which $z+\rho_\varphi L$ meets $K$. Then
+  $$M(K,L)=2\pi A(K)+P(K)P(L)+2\pi A(L).$$
+
+  If $L$ is a point, this is $2\pi A(K)$. If $K$ and $L$ are segments of the lengths $k$ and $l$, then $M=4kl$. If a disc of radius $r$ is thrown at $K$, the measure is $2\pi$ times the area $A(K)+rP(K)+\pi r^2$ of the possible centres.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.body
+  capability: read
+  reason: Know area and perimeter of a convex set.

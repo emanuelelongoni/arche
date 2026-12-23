@@ -1,0 +1,68 @@
+id: geo.integral.isoperimetric.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Chords from the points of the border
+gist: The chords that start on the border are integrated in two ways, and the integral of a square is not negative.
+body: |-
+  *The idea*
+
+  Describe a chord by its starting point on the border and the angle $\alpha$ that it makes with the border. The integral of the squares of the chords gives the area for each starting point. The integral of the chords with the weight $\sin\alpha$ is an integral over lines.
+
+  *The argument*
+
+  Let first $K$ be a polygon with interior points, that is, the convex hull of finitely many points. For a point $x$ inside a side and $0<\alpha<\pi$ let $\sigma(x,\alpha)$ be the length of the chord of $K$ that starts at $x$ and makes the angle $\alpha$ with the side, measured on the side of $K$. Let $\int dx$ be the integral over all sides with respect to length. By [[geo.integral.perimeter]] the total length is $P=P(K)$. Let $A=A(K)$.
+
+  *Step 1.* For every $x$ inside a side $\int_0^\pi\sigma(x,\alpha)^2\,d\alpha=2A$. The polygon lies on one side of the line through the side. In polar coordinates around $x$ it consists of the points with $0<\alpha<\pi$ and distance at most $\sigma(x,\alpha)$, up to a set of area $0$. By [[ana.lebesgue.polar]] $A=\int_0^\pi\frac12\sigma(x,\alpha)^2d\alpha$.
+
+  *Step 2.* We have $\int\int_0^\pi\sigma(x,\alpha)\sin\alpha\,d\alpha\,dx=2\pi A$. For one side and a fixed $\alpha$ the lines through the points $x$ are parallel. If $x$ moves along the side by a length $c$, the line moves by the distance $c\sin\alpha$. So the measure $\sin\alpha\,d\alpha\,dx$ corresponds to $\mu$ on the lines that cross this side. Almost every line that meets the interior of $K$ crosses exactly two sides, and a line that does not meet the interior has a chord of length $0$ or contains a side. So the integral is $2\int\sigma\,d\mu=2\pi A$ by [[geo.integral.santalo]].
+
+  *Step 3.* The inequality holds for $K$. The integral of $\sin^2\alpha$ over $(0,\pi)$ is $\frac\pi2$. For $\lambda=\frac{4A}P$ the first two steps give
+  $$0\le\int\int_0^\pi(\sigma-\lambda\sin\alpha)^2\,d\alpha\,dx=2AP-2\lambda\cdot2\pi A+\lambda^2\cdot\frac\pi2P=2AP-\frac{8\pi A^2}P.$$
+  Multiply by $\frac P{2A}>0$.
+
+  *Step 4.* The inequality holds for all $K$. If $K$ has no interior points, then $A(K)=0$. Otherwise for every $n$ choose finitely many points of $K$ such that every point of $K$ has a distance of at most $\frac1n$ from one of them. Let $K_n$ be their convex hull. Then $K_n\subseteq K\subseteq K_n+\frac1nB$, so $\delta(K_n,K)\le\frac1n$. By [[geo.integral.perimeter]] $P(K_n)\to P(K)$ and $A(K_n)\to A(K)>0$. So $K_n$ has interior points for large $n$, and the third step applies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.isoperimetric
+requires:
+- atom: geo.integral.santalo
+  capability: apply
+  reason: Evaluate the integral of all chord lengths.
+- atom: geo.integral.perimeter
+  capability: apply
+  reason: Approximate a convex set by polygons, and find the perimeter of a polygon.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Compute the area in polar coordinates around a point of the border.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x$ inside a side $\int_0^\pi\sigma(x,\alpha)^2\,d\alpha=2A$.
+  title: Chords from one point ;
+- id: s2
+  output: We have $\int\int_0^\pi\sigma(x,\alpha)\sin\alpha\,d\alpha\,dx=2\pi A$.
+  title: Chords counted by lines ;
+- id: s3
+  output: The inequality holds for $K$.
+  title: Polygons
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The inequality holds for all $K$.
+  title: All convex sets
+  after:
+  - s3
+hypotheses:
+- hypothesis: $K$ is compact and convex.
+  used_in:
+  - s1
+  - s2
+  - s4

@@ -1,0 +1,79 @@
+id: geo.integral.sylvester.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Count the sides of the convex hull
+gist: Four points have a hull with three or four sides, and a pair of points forms a side if the other two are together
+  on one side of its line.
+body: |-
+  *The idea*
+
+  The expected number of sides is a sum over pairs, and each pair needs only the areas on both sides of its line.
+
+  *The argument*
+
+  With probability $1$ no three of the points lie on a line. Then the convex hull is a triangle with the fourth point inside, or a quadrilateral.
+
+  *Step 1.* Part (a) holds. Let $N$ be the number of sides of the convex hull. Then $N=3$ with probability $p(K)$ and $N=4$ otherwise, so $E(N)=4-p(K)$. The segment between two of the points is a side if and only if the other two lie on the same side of the line through them. For a given line this has the probability $F^2+(1-F)^2=1-2F(1-F)$. There are $6$ pairs. So $4-p(K)=6-12\,E(F(1-F))$.
+
+  *Step 2.* If $K$ is the triangle with the corners $(0,0)$, $(1,0)$ and $(0,1)$, then for every measurable $G:[0,1]\to[0,\infty)$
+  $$E\bigl(1_D\,G(st)\bigr)=\frac43\int_0^1\int_0^1st\,G(st)\,ds\,dt,$$
+  where $D$ is the event that the line through the random points $x,y$ meets the two sides at $(0,0)$ in inner points $(s,0)$ and $(0,t)$. Such pairs are given by $x=(1-\alpha)(s,0)+\alpha(0,t)$ and $y=(1-\beta)(s,0)+\beta(0,t)$ with unique $\alpha,\beta,s,t\in(0,1)$, $\alpha\ne\beta$. The determinant of the derivatives of $(x,y)=((1-\alpha)s,\alpha t,(1-\beta)s,\beta t)$ with respect to $(\alpha,\beta,s,t)$ has the absolute value $st|\alpha-\beta|$. The density of a pair of points is $\frac1{(1/2)^2}=4$, and $\int_0^1\int_0^1|\alpha-\beta|\,d\alpha\,d\beta=\frac13$. Use [[ana.lebesgue.change-of-variables]].
+
+  *Step 3.* Part (b) holds. Every triangle is the image of the triangle in the second step under a bijective affine map. Such a map changes all areas by the same factor and keeps lines, so $p(K)$ is the same. Almost every line through two inner points meets exactly two sides in inner points. The affine maps that permute the corners show that each pair of sides contributes the same. For the sides at $(0,0)$ the line cuts off a triangle of the area $\frac{st}2$, so $F=st$. By the second step
+  $$E(F(1-F))=3\cdot\frac43\int_0^1\int_0^1st\cdot st(1-st)\,ds\,dt=4\Bigl(\frac19-\frac1{16}\Bigr)=\frac7{36}.$$
+  So $p(K)=\frac{12\cdot7}{36}-2=\frac13$.
+
+  *Step 4.* If $K$ is the unit disc and the line through two random points has the coordinates $\theta$ and $p=\sin\psi$ with $|\psi|\le\frac\pi2$, then $\psi$ has the density $\frac8{3\pi}\cos^4\psi$, and $F=\frac12+\frac1\pi(\psi+\sin\psi\cos\psi)$ is the share of the area on one side. The chord has the length $\sigma=2\cos\psi$. By [[geo.integral.santalo]] the density of the line for $\mu$ is $\frac{\sigma^3}{3\pi^2}=\frac{8\cos^3\psi}{3\pi^2}$. In coordinates $\mu$ is $dp\,d\theta$ with $dp=\cos\psi\,d\psi$, and the integral over $\theta$ gives the factor $\pi$. The area of the part of the disc with $\langle x,u_\theta\rangle\le\sin\psi$ is $\int_{-\pi/2}^\psi2\cos^2\tau\,d\tau=\psi+\frac\pi2+\sin\psi\cos\psi$. Divide it by $\pi$.
+
+  *Step 5.* Part (c) holds. A disc of any radius gives the same probability as the unit disc. With $H=\frac1\pi(\psi+\sin\psi\cos\psi)$ we have $F(1-F)=\frac14-H^2$, and so $p(K)=1-12E(H^2)$. By the fourth step $12E(H^2)=\frac{32}{\pi^3}J$ with
+  $$J=\int_{-\pi/2}^{\pi/2}(\psi+\sin\psi\cos\psi)^2\cos^4\psi\,d\psi.$$
+  Expand the square. From $\cos^4\psi=\frac38+\frac12\cos2\psi+\frac18\cos4\psi$ and integration by parts we get $\int\psi^2\cos^4\psi=\frac{\pi^3}{32}-\frac\pi4+\frac\pi{64}$. Moreover $2\int\psi\sin\psi\cos^5\psi=\frac13\int\cos^6\psi=\frac{5\pi}{48}$ and $\int\sin^2\psi\cos^6\psi=\frac{5\pi}{128}$. The sum is $J=\frac{\pi^3}{32}-\frac{35\pi}{384}$. So $12E(H^2)=1-\frac{35}{12\pi^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.sylvester
+requires:
+- atom: geo.integral.santalo
+  capability: apply
+  reason: Integrate over the line through two random points of a disc.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Describe two points of a triangle by their line and their places on it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The mean number of sides ;
+- id: s2
+  output: If $K$ is the triangle with the corners $(0,0)$, $(1,0)$ and $(0,1)$, then for every measurable $G:[0,1]\to[0,\infty)$
+    $E\bigl(1_D\,G(st)\bigr)=\frac43\int_0^1\int_0^1st\,G(st)\,ds\,dt$.
+  title: Two points in a triangle ;
+- id: s3
+  output: Part (b) holds.
+  title: The triangle
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $K$ is the unit disc and the line through two random points has the coordinates $\theta$ and $p=\sin\psi$
+    with $|\psi|\le\frac\pi2$, then $\psi$ has the density $\frac8{3\pi}\cos^4\psi$, and $F=\frac12+\frac1\pi(\psi+\sin\psi\cos\psi)$
+    is the share of the area on one side.
+  title: The line through two points of a disc ;
+- id: s5
+  output: Part (c) holds.
+  title: The disc
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: The four points are independent and uniformly distributed.
+  used_in:
+  - s1
+  - s2
+  - s4

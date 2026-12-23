@@ -1,0 +1,91 @@
+id: geo.integral.hadwiger.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Subtract what is seen on segments, then cut and turn
+gist: After three corrections the valuation vanishes on points, segments and the unit square, and then on all polygons.
+body: |-
+  *The idea*
+
+  A valuation that is $0$ on all segments adds up when a set is cut by a line. In the plane a triangle and its image under a half turn form a parallelogram, and a parallelogram can be changed into a rectangle by one cut. So such a valuation is known if it is known on rectangles.
+
+  *The argument*
+
+  *Step 1.* If $K,L\in\mathcal K$ have a convex union and $x\in K$, $y\in L$, then the segment from $x$ to $y$ contains a point of $K\cap L$. The segment lies in $K\cup L$. Its intersections with $K$ and with $L$ are closed and not empty, and together they are the whole segment. As a segment is connected, they have a common point.
+
+  *Step 2.* Part (a) holds. The invariance is clear for $\chi$ and $A$. For $P$ a rotation shifts $h_K$, and a translation by $z$ adds $\langle z,u_\theta\rangle$, whose integral over a full turn is $0$. Continuity is clear for $\chi$ and follows from [[geo.integral.perimeter]] for $P$ and $A$. The area is additive. The equation is trivial if $K$ or $L$ is empty. Otherwise $K\cap L\ne\emptyset$ by the first step, which settles $\chi$. For $P$ we have $h_{K\cup L}=\max(h_K,h_L)$, and we show $h_{K\cap L}=\min(h_K,h_L)$. The left side is not greater. For the converse take $x\in K$ and $y\in L$ with $\langle x,u_\theta\rangle=h_K(\theta)$ and $\langle y,u_\theta\rangle=h_L(\theta)$. The point of $K\cap L$ on the segment between them has a scalar product with $u_\theta$ of at least the smaller number. Now $\max+\min$ is the sum.
+
+  *Step 3.* There are real $a$ and $b$ such that $\Psi=\Phi-a\chi-bP$ is $0$ on all points and segments. Let $a$ be the value of $\Phi$ on points, which is the same for all points. Then $\Phi-a\chi$ is $0$ on points. For $l\ge0$ let $g(l)$ be its value on segments of length $l$. If a segment is cut at an inner point, the two parts have one point in common, so $g(l+l')=g(l)+g(l')$. As $g$ is continuous, $g(l)=g(1)l$. By [[geo.integral.body]] $P=2l$ on such segments, so $b=\frac12g(1)$ is right.
+
+  From now on, if $K\in\mathcal K$ is cut by a line into two parts $K'$ and $K''$, then $\Psi(K)=\Psi(K')+\Psi(K'')$, because $K'\cap K''$ is empty, a point or a segment.
+
+  *Step 4.* The function $\Omega=\Psi-cA$, where $c$ is the value of $\Psi$ on a square with sides of length $1$, is $0$ on all rectangles and parallelograms. For a rectangle with the sides $s,t>0$ let $f(s,t)$ be the value of $\Omega$. By cutting, $f(s+s',t)=f(s,t)+f(s',t)$, and the same holds for $t$. As $f$ is continuous, $f(s,t)=st\,f(1,1)=0$. Now consider a parallelogram that is not a rectangle. After a motion a longer side goes from $(0,0)$ to $(s,0)$, and the two other corners are $(r,t)$ and $(r+s,t)$ with $t>0$ and $r\ne0$. Since the other side is not longer, $|r|<s$. If $r>0$, cut along the line with first coordinate $r$ into the triangle with the corners $(0,0),(r,0),(r,t)$ and the rest. The translation by $(s,0)$ maps this triangle to the one with the corners $(s,0),(r+s,0),(r+s,t)$, which together with the same rest forms the rectangle $[r,r+s]\times[0,t]$. If $r<0$, cut along the line with first coordinate $0$ and move the triangle with the corners $(r,t),(0,t),(0,0)$ by $(s,0)$. This gives the rectangle $[0,s]\times[0,t]$. So $\Omega$ has the same value on the parallelogram as on a rectangle.
+
+  *Step 5.* $\Omega$ is $0$ on all triangles and on all convex hulls of finitely many points. Let $T$ be a triangle, and let $T'$ be its image under the half turn around the midpoint of one side. Then $T\cup T'$ is a parallelogram, and $T$ and $T'$ have only this side in common. So $2\Omega(T)=\Omega(T)+\Omega(T')=0$. A polygon with more than three corners is cut by a diagonal into two polygons with fewer corners. By induction on the number of corners $\Omega$ is $0$ on all of them. Points and segments were settled in the third step.
+
+  *Step 6.* Part (b) holds. For a nonempty $K\in\mathcal K$ and $n\ge1$ let $K_n$ be the convex hull of finitely many points of $K$ such that every point of $K$ has a distance of at most $\frac1n$ from one of them. Then $\delta(K_n,K)\le\frac1n$. By the second step $\Omega$ is continuous, so $\Omega(K)=\lim\Omega(K_n)=0$. This is $\Phi=a\chi+bP+cA$. The numbers are unique: the value on points gives $a$, that on segments then gives $b$, and that on a square gives $c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.hadwiger
+requires:
+- atom: geo.integral.perimeter
+  capability: apply
+  reason: Know that perimeter and area are continuous.
+- atom: geo.integral.body
+  capability: apply
+  reason: Use the values of the perimeter on segments.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $K,L\in\mathcal K$ have a convex union and $x\in K$, $y\in L$, then the segment from $x$ to $y$ contains
+    a point of $K\cap L$.
+  title: A point of the intersection ;
+- id: s2
+  output: Part (a) holds.
+  title: The three valuations
+  after:
+  - s1
+- id: s3
+  output: There are real $a$ and $b$ such that $\Psi=\Phi-a\chi-bP$ is $0$ on all points and segments.
+  title: Points and segments
+  after:
+  - s2
+- id: s4
+  output: The function $\Omega=\Psi-cA$, where $c$ is the value of $\Psi$ on a square with sides of length $1$,
+    is $0$ on all rectangles and parallelograms.
+  title: Rectangles and parallelograms
+  after:
+  - s3
+- id: s5
+  output: $\Omega$ is $0$ on all triangles and on all convex hulls of finitely many points.
+  title: Triangles and polygons
+  after:
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: The combination
+  after:
+  - s2
+  - s5
+hypotheses:
+- hypothesis: $\Phi$ is a valuation.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $\Phi$ is invariant under motions.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $\Phi$ is continuous.
+  used_in:
+  - s3
+  - s4
+  - s6

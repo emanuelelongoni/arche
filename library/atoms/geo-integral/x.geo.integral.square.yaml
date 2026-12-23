@@ -1,0 +1,25 @@
+id: x.geo.integral.square
+kind: problem
+cluster: geo-integral
+status: draft
+title: A random line through a square
+gist: A line that meets a square crosses one of its diagonals or both.
+body: A line is chosen at random among all lines that meet a given square, according to the measure on lines that
+  is unchanged by motions. What is the probability that it meets both diagonals of the square? Here the diagonals
+  are closed segments.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.perimeter
+  capability: read
+  reason: Know the measure of the lines that meet a convex set.
+exercises:
+- atom: geo.integral.perimeter
+  capability: apply
+- atom: geo.integral.body
+  capability: apply
+cue: hinted
+difficulty:
+- idea

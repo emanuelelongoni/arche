@@ -1,0 +1,26 @@
+id: geo.integral.crofton
+kind: statement
+cluster: geo-integral
+status: draft
+title: Length from intersections for every curve
+gist: The length of a continuous curve is half the measure of the lines, each counted as often as the curve meets
+  it.
+body: |-
+  Let $a<b$, and let $\gamma:[a,b]\to\mathbb R^2$ be continuous. Its *length* $L(\gamma)\in[0,\infty]$ is the supremum of
+  $$\sum_{i=1}^m|\gamma(t_i)-\gamma(t_{i-1})|$$
+  over all $a=t_0<t_1<\cdots<t_m=b$. For a line $\ell$ let $n(\ell)$ be the number of $t\in[a,b]$ with $\gamma(t)\in\ell$, where $\infty$ is allowed. Then
+  $$L(\gamma)=\frac12\int_{\mathcal L}n\,d\mu.$$
+
+  The number $n$ counts values of $t$ and not points of the plane. If a segment is run through twice, its length counts twice, and so does each intersection. The curve is called *rectifiable* if $L(\gamma)<\infty$. In this case almost every line meets it only finitely often.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.lines
+  capability: read
+  reason: Know the measure on the lines.
+relations:
+- relation: generalises
+  target: geo.curves.crofton
+  reason: The derivative is replaced by the length of inscribed polygons.

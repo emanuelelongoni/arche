@@ -1,0 +1,57 @@
+id: geo.integral.cauchy-surface.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Every point of the shadow has two sources
+gist: A line through the inside enters by one face and leaves by another, and each face is shortened by a cosine.
+body: |-
+  *The idea*
+
+  This is the argument for the perimeter of a polygon with one more dimension. Only the mean of $|\langle n,u\rangle|$ over all directions is new.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\pi_u$ be the orthogonal projection along $u$. If a face is not parallel to $u$, then $\pi_u$ restricted to its plane is a bijective affine map onto the plane orthogonal to $u$. It keeps lengths in the direction of the common line of the two planes, and multiplies lengths orthogonal to it by $|\langle n_i,u\rangle|$. By [[ana.lebesgue.linear]] the image of the face has the area $a_i|\langle n_i,u\rangle|$. For a face parallel to $u$ the image lies on a line, and both numbers are $0$. Let $z$ be a point of the shadow that is not in the image of an edge or of a face parallel to $u$ and not on the border of the shadow. This excludes only a set of area $0$. The line through $z$ in the direction $u$ contains an inner point of $K$. So it meets $K$ in a segment, and exactly the two end points of the segment are on the surface. They lie in two different faces and on no edge. Hence almost every point of the shadow lies in the images of exactly two faces, and $2A(u)=\sum_ia_i|\langle n_i,u\rangle|$.
+
+  *Step 2.* For every unit vector $n$ we have $\int_{\mathbb S}|\langle n,u\rangle|\,d\sigma(u)=2\pi$. Both $\sigma$ and the claim are unchanged by rotations, so let $n=(1,0,0)$. Let $I$ be the integral. By [[ana.lebesgue.polar]] the integral of $|x_1|$ over the unit ball is $\int_0^1I\,r\cdot r^2\,dr=\frac I4$. Slices with constant $x_1$ give for the same integral
+  $$2\int_0^1x\,\pi(1-x^2)\,dx=2\pi\Bigl(\frac12-\frac14\Bigr)=\frac\pi2.$$
+
+  *Step 3.* Part (b) holds. By the first two steps the integral of $A$ over the sphere is $\frac12\sum_ia_i\cdot2\pi=\pi S$. Divide by $4\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.cauchy-surface
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Compute the mean of the absolute value of a coordinate on the sphere.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Find the area of the projection of a face.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One direction ;
+- id: s2
+  output: For every unit vector $n$ we have $\int_{\mathbb S}|\langle n,u\rangle|\,d\sigma(u)=2\pi$.
+  title: The mean of a coordinate ;
+- id: s3
+  output: Part (b) holds.
+  title: The mean of the shadows
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is bounded and has interior points.
+  used_in:
+  - s1
+- hypothesis: $K$ has finitely many faces.
+  used_in:
+  - s1
+  - s3

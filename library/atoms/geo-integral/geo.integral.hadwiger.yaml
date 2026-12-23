@@ -1,0 +1,25 @@
+id: geo.integral.hadwiger
+kind: statement
+cluster: geo-integral
+status: draft
+title: Hadwiger's theorem in the plane
+gist: Every continuous way to measure convex sets that adds up and ignores motions is a combination of area, perimeter
+  and a constant.
+body: |-
+  Let $\mathcal K$ be the set of all compact convex subsets of $\mathbb R^2$. A *valuation* is a function $\Phi:\mathcal K\to\mathbb R$ with $\Phi(\emptyset)=0$ and
+  $$\Phi(K\cup L)+\Phi(K\cap L)=\Phi(K)+\Phi(L)\qquad\text{for all }K,L\in\mathcal K\text{ with }K\cup L\in\mathcal K.$$
+  It is *invariant* if $\Phi(gK)=\Phi(K)$ for every motion $g$, and *continuous* if $\Phi(K_n)\to\Phi(K)$ for all nonempty $K_n,K\in\mathcal K$ with $\delta(K_n,K)\to0$. Let $\chi(K)=1$ for $K\ne\emptyset$ and $\chi(\emptyset)=0$.
+
+  (a) The functions $\chi$, $P$ and $A$ are continuous invariant valuations.
+
+  (b) If $\Phi$ is a continuous invariant valuation, there are unique real numbers $a,b,c$ with $\Phi=a\chi+bP+cA$.
+
+  Without continuity or without invariance there are many more valuations. An example that is not invariant is $K\mapsto h_K(0)$ for $K\ne\emptyset$, the largest first coordinate of a point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.body
+  capability: read
+  reason: Know the set of all compact convex sets and the distance between two of them.

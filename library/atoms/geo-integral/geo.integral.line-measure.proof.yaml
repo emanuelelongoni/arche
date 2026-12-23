@@ -1,0 +1,81 @@
+id: geo.integral.line-measure.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Rotations fix one coordinate and translations the other
+gist: A motion shifts the angle and then shifts the distance by an amount that depends only on the angle.
+body: |-
+  *The idea*
+
+  In the coordinates $(\theta,p)$ a rotation moves $\theta$ only, and a translation moves $p$ only. So an invariant measure has to be uniform in both coordinates.
+
+  *The argument*
+
+  *Step 1.* The rotation by $\psi$ maps $\ell_{\theta,p}$ to $\ell_{\theta+\psi,p}$, and the translation by $a$ maps it to $\ell_{\theta,p+\langle a,u_\theta\rangle}$. If $\langle x,u_\theta\rangle=p$, the rotated point has the scalar product $p$ with $u_{\theta+\psi}$, and $\langle x+a,u_\theta\rangle=p+\langle a,u_\theta\rangle$.
+
+  *Step 2.* Part (a) holds. Use the formula for $\mu$ with $0\le\theta<2\pi$. A rotation shifts $\theta$ modulo $2\pi$, and a translation shifts $p$ for every fixed $\theta$. By [[ana.measure.fubini]] neither changes the integral. Every motion is a rotation followed by a translation.
+
+  *Step 3.* If $\nu$ is as in (b), there is a measure $\lambda$ on $\mathbb R$, finite on bounded sets, such that for all measurable $F:\mathcal L\to[0,\infty]$
+  $$\int F\,d\nu=\int_0^{2\pi}\int_{\mathbb R}F(\ell_{\theta,p})\,d\lambda(p)\,d\theta.$$
+  For a Borel set $M\subseteq[0,2\pi)\times\mathbb R$ let $\tilde\nu(M)=\frac12\int m\,d\nu$, where $m(\ell)$ is the number of pairs of $\ell$ in $M$. This is a measure, and $\int F\,d\nu=\int F(\ell_{\theta,p})\,d\tilde\nu$. By the first step $\tilde\nu$ does not change if $\theta$ is shifted modulo $2\pi$. For a bounded Borel set $B\subseteq\mathbb R$ the measure $A\mapsto\tilde\nu(A\times B)$ on $[0,2\pi)$ is finite and invariant under these shifts. If it is continued with the period $2\pi$, it becomes a measure on $\mathbb R$ that is invariant under all translations. By [[ana.lebesgue.unique]] it is a multiple $\lambda(B)$ of the length. As a function of $B$ the number $\lambda(B)=\frac1{2\pi}\tilde\nu([0,2\pi)\times B)$ is a measure. So $\tilde\nu$ is the product of the length and $\lambda$.
+
+  *Step 4.* Part (b) holds. Let $g:\mathbb R\to[0,\infty)$ be continuous and $0$ outside a bounded set, and let $a=(s,0)$ with $s\in\mathbb R$. For every Borel set $A\subseteq[0,2\pi)$ the translation by $a$ does not change $\tilde\nu$, so
+  $$\int_A\int_{\mathbb R}g(p+s\cos\theta)\,d\lambda(p)\,d\theta=\int_A\int_{\mathbb R}g(p)\,d\lambda(p)\,d\theta.$$
+  Hence the inner integrals are equal for almost every $\theta$. Both are continuous in $\theta$, so they are equal for $\theta=0$. Therefore $\int g(p+s)\,d\lambda(p)=\int g\,d\lambda$ for all $s$ and $g$. So $\lambda$ is invariant under translations, and by [[ana.lebesgue.unique]] it is a multiple of the length. Hence $\nu$ is a multiple of $\mu$.
+
+  *Step 5.* Part (c) holds. An invariant probability measure would satisfy the conditions of (b), so it would be $c\mu$. But $\mu(\mathcal L)=\infty$, and $c\mu(\mathcal L)$ is $0$ or $\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.line-measure
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Shift the distance for each angle separately.
+- atom: ana.lebesgue.unique
+  capability: apply
+  reason: Recognise a multiple of the length by its invariance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rotation by $\psi$ maps $\ell_{\theta,p}$ to $\ell_{\theta+\psi,p}$, and the translation by $a$ maps
+    it to $\ell_{\theta,p+\langle a,u_\theta\rangle}$.
+  title: The two kinds of motions in coordinates ;
+- id: s2
+  output: Part (a) holds.
+  title: The measure is invariant
+  after:
+  - s1
+- id: s3
+  output: If $\nu$ is as in (b), there is a measure $\lambda$ on $\mathbb R$, finite on bounded sets, such that
+    for all measurable $F:\mathcal L\to[0,\infty]$ $\int F\,d\nu=\int_0^{2\pi}\int_{\mathbb R}F(\ell_{\theta,p})\,d\lambda(p)\,d\theta$.
+  title: Rotations split a measure
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: The second factor
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: No probability
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $\nu$ is invariant under all motions.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $\nu$ is finite on the lines that meet a disc.
+  used_in:
+  - s3
+  - s4

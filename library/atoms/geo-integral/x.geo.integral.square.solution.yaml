@@ -1,0 +1,44 @@
+id: x.geo.integral.square.solution
+kind: solution
+cluster: geo-integral
+status: draft
+title: Inclusion and exclusion for two segments
+gist: Every line that meets the square meets a diagonal, so the three measures are related by one equation.
+body: |-
+  *The answer*
+
+  The probability is $\sqrt2-1=0.414\ldots$
+
+  *The argument*
+
+  Let the square $Q$ have sides of length $1$. The answer does not depend on the size, because a change of scale multiplies all measures by the same factor.
+
+  *Step 1.* Every line $\ell$ that meets $Q$ meets at least one diagonal. Otherwise the end points of each diagonal lie strictly on the same side of $\ell$. The two diagonals have the centre of $Q$ in common, so all four corners lie strictly on the side of the centre. Then $Q$, as their convex hull, does not meet $\ell$.
+
+  *Step 2.* The lines that meet both diagonals have the measure $4\sqrt2-4$. By [[geo.integral.perimeter]] the lines that meet $Q$ have the measure $P(Q)=4$. Each diagonal is a segment of length $\sqrt2$, so by [[geo.integral.body]] the lines that meet it have the measure $2\sqrt2$. By the first step $4=2\sqrt2+2\sqrt2-m$, where $m$ is the measure of the lines that meet both. So the probability is $\frac m4=\sqrt2-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.integral.square
+requires:
+- atom: geo.integral.perimeter
+  capability: apply
+  reason: Compute the measure of the lines that meet the square and each diagonal.
+- atom: geo.integral.body
+  capability: apply
+  reason: Use that the perimeter of a segment is twice its length.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every line $\ell$ that meets $Q$ meets at least one diagonal.
+  title: One diagonal is always met ;
+- id: s2
+  output: The lines that meet both diagonals have the measure $4\sqrt2-4$.
+  title: The measures
+  after:
+  - s1

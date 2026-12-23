@@ -1,0 +1,35 @@
+id: geo.integral.false-bertrand.witness
+kind: witness
+cluster: geo-integral
+status: draft
+title: Three rules and three answers
+gist: Two random end points, a random distance and a random midpoint give one third, one half and one quarter.
+body: |-
+  The number $\sqrt3$ is the side of an equilateral triangle with its corners on $C$. A chord at the distance $r$ from the centre has the length $2\sqrt{1-r^2}$, so it is longer than $\sqrt3$ if and only if $r<\frac12$.
+
+  *Two random end points.* Choose two points of $C$ independently and uniformly. The smaller angle between them, seen from the centre, is uniform in $[0,\pi]$. The chord is longer than $\sqrt3$ if this angle is greater than $\frac{2\pi}3$. The probability is $\frac13$.
+
+  *A random distance.* Choose a direction uniformly and then a distance $r$ uniformly in $[0,1]$, and take the chord orthogonal to this direction at the distance $r$. The probability of $r<\frac12$ is $\frac12$.
+
+  *A random midpoint.* Choose a point uniformly in the disc, and take the chord with this midpoint. The probability of $r<\frac12$ is the quotient of two areas, $\frac14$.
+
+  All three rules are invariant under rotations. So the claim is false.
+
+  *What is true*
+
+  Rotations alone leave the distribution of the distance open. A rule for all lines of the plane that is invariant under translations as well has to use the measure $\mu$, up to a factor [[geo.integral.line-measure]]. If it is restricted to the lines that meet $C$, the distance is uniform in $[0,1]$. This is the second rule, with the answer $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.integral.false-bertrand
+requires:
+- atom: geo.integral.false-bertrand
+  capability: read
+  reason: Test the claim on three rules.
+- atom: geo.integral.line-measure
+  capability: apply
+  reason: Find the only rule that is also unchanged by translations.
+parts:
+- id: what-is-true
+  title: What is true

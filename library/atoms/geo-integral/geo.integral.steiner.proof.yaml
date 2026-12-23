@@ -1,0 +1,53 @@
+id: geo.integral.steiner.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Test the coefficients on discs
+gist: The area of the neighbourhood is a continuous invariant valuation, so only three numbers have to be found.
+body: |-
+  *The idea*
+
+  By Hadwiger's theorem a continuous invariant valuation is known as soon as it is known on all discs.
+
+  *The argument*
+
+  Fix $r\ge0$. For $K\in\mathcal K$ let $\Phi(K)=A(K+rB)$ if $K\ne\emptyset$, and $\Phi(\emptyset)=0$.
+
+  *Step 1.* The function $\Phi$ is a continuous invariant valuation. Motions map $K+rB$ to $gK+rB$, so $\Phi$ is invariant. If $\delta(K_n,K)\to0$, then $\delta(K_n+rB,K+rB)\le\delta(K_n,K)$, so $\Phi$ is continuous by [[geo.integral.perimeter]]. Let $K,L\in\mathcal K$ be nonempty with convex union. Clearly $(K\cup L)+rB=(K+rB)\cup(L+rB)$. We show
+  $$(K\cap L)+rB=(K+rB)\cap(L+rB).$$
+  The left side is contained in the right. Let $z=x+b=y+b'$ with $x\in K$, $y\in L$ and $b,b'\in rB$. The segment from $x$ to $y$ is contained in $K\cup L$ and is the union of its two closed nonempty parts in $K$ and in $L$. So these have a common point $w=(1-t)x+ty$. Then $z-w=(1-t)b+tb'\in rB$. Hence $z$ belongs to the left side. As the area is additive, $\Phi$ is a valuation.
+
+  *Step 2.* The formula holds. By [[geo.integral.hadwiger]] there are $a,b,c$ with $\Phi=a\chi+bP+cA$. For the disc $sB$ with $s\ge0$ we have $sB+rB=(s+r)B$, so
+  $$\pi(s+r)^2=a+2\pi sb+\pi s^2c\qquad\text{for all }s\ge0.$$
+  Comparing coefficients gives $a=\pi r^2$, $b=r$ and $c=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.steiner
+requires:
+- atom: geo.integral.hadwiger
+  capability: apply
+  reason: Write the area of the neighbourhood as a combination of three valuations.
+- atom: geo.integral.perimeter
+  capability: apply
+  reason: Use that the area is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\Phi$ is a continuous invariant valuation.
+  title: The area of the neighbourhood is a valuation ;
+- id: s2
+  output: The formula holds.
+  title: The coefficients
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is compact, convex and not empty.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,22 @@
+id: geo.integral.line-measure
+kind: statement
+cluster: geo-integral
+status: draft
+title: There is one way to measure sets of lines
+gist: Up to a factor only one measure on the lines of the plane is unchanged by all motions.
+body: |-
+  A *motion* of the plane is a map $x\mapsto\rho x+a$ with a rotation $\rho$ around $0$ and $a\in\mathbb R^2$. It maps lines to lines.
+
+  (a) The measure $\mu$ on $\mathcal L$ is invariant: $\mu(g\mathcal A)=\mu(\mathcal A)$ for every motion $g$ and every measurable set $\mathcal A$ of lines.
+
+  (b) Let $\nu$ be a measure on the measurable subsets of $\mathcal L$ that is invariant under all motions and finite on the set of the lines that meet a given disc, for every disc. Then $\nu=c\mu$ with a real number $c\ge0$.
+
+  (c) There is no probability measure on $\mathcal L$ that is invariant under all motions.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.lines
+  capability: read
+  reason: Know the coordinates and the measure of sets of lines.

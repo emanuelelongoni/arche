@@ -1,0 +1,24 @@
+id: geo.integral.santalo
+kind: statement
+cluster: geo-integral
+status: draft
+title: Mean values for random chords
+gist: The mean length of a chord is the area times pi over the perimeter, and the cubes of the chords count pairs
+  of points.
+body: |-
+  Let $K\subseteq\mathbb R^2$ be compact and convex with interior points. For a line $\ell$ let $\sigma(\ell)$ be the length of $K\cap\ell$, with $\sigma(\ell)=0$ if $\ell$ does not meet $K$. For $x\ne y$ let $\ell(x,y)$ be the line through $x$ and $y$.
+
+  (a) We have $\int_{\mathcal L}\sigma\,d\mu=\pi A(K)$.
+
+  (b) For every measurable $F:\mathcal L\to[0,\infty]$
+  $$\int_K\int_KF(\ell(x,y))\,dx\,dy=\frac13\int_{\mathcal L}\sigma(\ell)^3F(\ell)\,d\mu(\ell).$$
+
+  A *random line that meets* $K$ is a line chosen according to $\mu$ divided by $P(K)$ on the set of the lines that meet $K$. By (a) its chord has the mean length $\dfrac{\pi A(K)}{P(K)}$. For the unit disc this is $\frac\pi2$. By (b) with $F=1$ we have $\int\sigma^3d\mu=3A(K)^2$. So the line through two random points of $K$ has the density $\frac{\sigma^3}{3A(K)^2}$ for $\mu$. It prefers long chords.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.perimeter
+  capability: read
+  reason: Know the measure of the lines that meet a convex set.

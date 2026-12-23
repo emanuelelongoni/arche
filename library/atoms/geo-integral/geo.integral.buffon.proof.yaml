@@ -1,0 +1,48 @@
+id: geo.integral.buffon.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Many parallel lines are one line at a random place
+gist: The heights of all lines together fill the real axis, so the mean is an integral over all lines of the plane.
+body: |-
+  *The idea*
+
+  A curve in a random position between fixed lines looks the same as a fixed curve between lines in a random position.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The height of the moved point is $s+\langle\gamma(t),v_\varphi\rangle$ with the unit vector $v_\varphi=(\sin\varphi,\cos\varphi)$. It is $kd$ exactly if $\langle\gamma(t),v_\varphi\rangle=kd-s$. For $0\le s<d$ and all integers $k$ the numbers $kd-s$ run once through $\mathbb R$. Let $n(\ell)$ be the number of $t$ with $\gamma(t)\in\ell$. Then
+  $$E(N)=\frac1{2\pi d}\int_0^{2\pi}\int_0^d\sum_{k\in\mathbb Z}n\bigl(\{x:\langle x,v_\varphi\rangle=kd-s\}\bigr)\,ds\,d\varphi=\frac1{2\pi d}\int_0^{2\pi}\int_{-\infty}^\infty n\bigl(\{x:\langle x,v_\varphi\rangle=p\}\bigr)\,dp\,d\varphi.$$
+  With $\theta=\frac\pi2-\varphi$ we have $v_\varphi=u_\theta$. So the double integral is $2\int n\,d\mu$, which is $4L$ by [[geo.integral.crofton]].
+
+  *Step 2.* Part (b) holds. The heights of the points of the needle form an interval of length at most $L\le d$. This interval contains two of the numbers $kd$ only if $L=d$ and the needle is vertical. Apart from the case of a horizontal needle, each height occurs only once on the needle. So $N\in\{0,1\}$ except for finitely many angles, which have probability $0$. Hence $P(N\ge1)=E(N)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.buffon
+requires:
+- atom: geo.integral.crofton
+  capability: apply
+  reason: Evaluate the integral of the number of meetings over all lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The mean number of crossings ;
+- id: s2
+  output: Part (b) holds.
+  title: The short needle
+  after:
+  - s1
+hypotheses:
+- hypothesis: The curve has the finite length $L$.
+  used_in:
+  - s1
+- hypothesis: $L\le d$ in (b).
+  used_in:
+  - s2

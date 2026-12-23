@@ -1,0 +1,27 @@
+id: geo.integral.cauchy-surface
+kind: statement
+cluster: geo-integral
+status: draft
+title: The mean shadow is a quarter of the surface
+gist: The shadow of a convex polyhedron, averaged over all directions, has one quarter of the area of its surface.
+body: |-
+  Let $K\subseteq\mathbb R^3$ be a bounded intersection of finitely many closed half-spaces, with interior points. Let its faces have the areas $a_1,\ldots,a_k$ and the unit normal vectors $n_1,\ldots,n_k$, and let $S=a_1+\cdots+a_k$. For a unit vector $u$ let $A(u)$ be the area of the *shadow* of $K$ in the direction $u$, which is the orthogonal projection of $K$ to the plane through $0$ orthogonal to $u$. Let $\sigma$ be the measure on the unit sphere $\mathbb S$, with $\sigma(\mathbb S)=4\pi$.
+
+  (a) For every unit vector $u$ we have $A(u)=\frac12\sum_{i=1}^ka_i|\langle n_i,u\rangle|$.
+
+  (b) (Cauchy) The mean of the areas of the shadows is
+  $$\frac1{4\pi}\int_{\mathbb S}A(u)\,d\sigma(u)=\frac S4.$$
+
+  For a cube with edges of length $1$ the shadow in the direction of an edge has the area $1$, and in the direction of a diagonal of the cube it has the area $\frac12\cdot6\cdot\frac1{\sqrt3}=\sqrt3$. The mean is $\frac64=1.5$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the measure on the unit sphere.
+relations:
+- relation: same-idea-as
+  target: geo.integral.perimeter
+  reason: In both cases the border covers the shadow twice.

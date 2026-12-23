@@ -1,0 +1,60 @@
+id: geo.integral.santalo.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Slices, and polar coordinates around one point
+gist: Parallel chords fill the area, and two points are described by their line and their places on it.
+body: |-
+  *The idea*
+
+  Two points have four coordinates. Two of them can be used for the line, and the other two for the places on the line. The change of coordinates produces the distance of the points as a factor.
+
+  *The argument*
+
+  For $\varphi\in[0,2\pi)$ let $v=u_\varphi$, and let $v'=u_{\varphi+\pi/2}$. Every $x\in\mathbb R^2$ is $pv'+tv$ with unique $p,t\in\mathbb R$. The points with fixed $p$ form the line $\ell_{\varphi+\pi/2,p}$, and $t$ measures the length on it.
+
+  *Step 1.* Part (a) holds. For fixed $\theta$ the lines $\ell_{\theta,p}$ are parallel. By [[ana.measure.fubini]] in coordinates along $u_\theta$ and orthogonal to it $\int\sigma(\ell_{\theta,p})\,dp=A(K)$. Integrate over $0\le\theta<\pi$.
+
+  *Step 2.* If $J\subseteq\mathbb R$ is an interval of length $s$, then the integral of $t'-t$ over all $t<t'$ in $J$ is $\frac{s^3}6$. For $J=[0,s]$ it is $\int_0^s\frac{t'^2}2\,dt'$.
+
+  *Step 3.* Part (b) holds. For fixed $x$ write $y=x+rv$ with $r>0$. By [[ana.lebesgue.polar]] and [[ana.measure.fubini]] the left side is
+  $$\int_0^{2\pi}\int_{\mathbb R^2}\int_0^\infty1_K(x)1_K(x+rv)F(\ell(x,x+rv))\,r\,dr\,dx\,d\varphi.$$
+  Fix $\varphi$ and write $x=pv'+tv$ and $t'=t+r$. The line is $\ell=\ell_{\varphi+\pi/2,p}$, and $K\cap\ell$ corresponds to an interval of length $\sigma(\ell)$. By the second step the integral over $t$ and $t'$ is $F(\ell)\frac{\sigma(\ell)^3}6$. So the left side is
+  $$\frac16\int_0^{2\pi}\int_{-\infty}^\infty F(\ell_{\varphi+\pi/2,p})\,\sigma(\ell_{\varphi+\pi/2,p})^3\,dp\,d\varphi=\frac16\cdot2\int_{\mathcal L}F\sigma^3\,d\mu.$$
+  The factor $2$ appears because $\varphi$ runs through a full turn. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.santalo
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the order of the integrations over points, directions and distances.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Describe the second point by its direction and distance from the first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Parallel chords ;
+- id: s2
+  output: If $J\subseteq\mathbb R$ is an interval of length $s$, then the integral of $t'-t$ over all $t<t'$ in
+    $J$ is $\frac{s^3}6$.
+  title: Two points on one line ;
+- id: s3
+  output: Part (b) holds.
+  title: Two points in polar coordinates
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is compact and convex.
+  used_in:
+  - s1
+  - s2
+  - s3

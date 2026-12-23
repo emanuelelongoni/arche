@@ -1,0 +1,70 @@
+id: comb.algebraic.cap-set.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Functions of three variables with few slices
+gist: The table that marks equal triples needs many slices, but as a polynomial it splits into few.
+body: |-
+  *The idea*
+
+  A matrix has small rank if it is a sum of few products $u(x)v(y)$. For functions of three variables use products of a function of *one* variable and a function of the *other two*, called slices. The table of the condition $x=y=z$ on $A$ needs $|A|$ slices. But this condition is the same as $x+y+z=0$, and this can be written as a polynomial of low degree. Such a polynomial splits into few slices.
+
+  *The argument*
+
+  Let $F=\mathbb F_3$. A *slice* is a function on $A^3$ of the form $u(x)v(y,z)$, $u(y)v(x,z)$ or $u(z)v(x,y)$ with values in $F$.
+
+  *Step 1.* Let $D(x,y,z)=1$ if $x=y=z$ and $D(x,y,z)=0$ otherwise; if $D$ is a sum of $k$ slices, then $k\ge|A|$. Let $j$ be the number of slices of the form $u(z)v(x,y)$ among them, with the functions $u_1,\ldots,u_j$. The functions $h:A\to F$ with $\sum_zh(z)u_i(z)=0$ for all $i\le j$ form a space $W$ of dimension at least $|A|-j$. Choose $h\in W$ with the largest possible support $T$. Then $|T|\ge\dim W$: otherwise some $h'\ne0$ in $W$ would vanish on $T$, and $h+h'$ would have a larger support.
+
+  Multiply $D$ by $h(z)$ and add over all $z$. This gives the function $h(x)$ for $x=y$ and $0$ for $x\ne y$. As a matrix it has rank $|T|$. The slices with $u_i(z)$ give $0$. Each other slice gives a product of a function of $x$ and a function of $y$, a matrix of rank at most $1$. By [[lin.rank.sum]] $|A|-j\le|T|\le k-j$.
+
+  *Step 2.* The function $D$ is a sum of $3N$ slices. For $x,y,z\in A$ the equation $x+y+z=0$ holds only if $x=y=z$: if two of them are equal, say $x=y$, then $z=-2x=x$, and three different ones are excluded. Conversely $x+x+x=0$. For $c\in F$ we have $1-c^2=1$ if $c=0$, and $1-c^2=0$ otherwise. So
+  $$D(x,y,z)=\prod_{i=1}^n\bigl(1-(x_i+y_i+z_i)^2\bigr).$$
+  Expand this. Each monomial is a product $x^ey^{e'}z^{e''}$ with exponents in $\{0,1,2\}^n$ and total degree at most $2n$. So at least one of the three parts has degree at most $\frac{2n}3$. Collect the monomials whose part in $x$ has this property by the $N$ possible parts $x^e$. This gives $N$ slices of the form $x^ev_e(y,z)$. From the remaining monomials collect those with a small part in $y$, and then the rest by the part in $z$.
+
+  *Step 3.* We have $|A|\le3N$. This follows from the first two steps.
+
+  *Step 4.* We have $N\le(2.76)^n$. For $0<t<1$ every $e$ that is counted satisfies $t^{e_1+\cdots+e_n}\ge t^{2n/3}$. So
+  $$Nt^{2n/3}\le\sum_{e\in\{0,1,2\}^n}t^{e_1+\cdots+e_n}=(1+t+t^2)^n.$$
+  For $t=0.6$ we get $N^{1/n}\le1.96\cdot0.6^{-2/3}<2.76$. $\blacksquare$
+
+  *Remarks*
+
+  The method was found by Croot, Lev and Pach in 2016. Ellenberg and Gijswijt used it for this theorem, and the form with slices is due to Tao. Before, only bounds of the size $\frac{3^n}{n^{1+c}}$ were known.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.cap-set
+requires:
+- atom: lin.rank.sum
+  capability: apply
+  reason: Bound the rank of a sum of matrices of rank one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $D(x,y,z)=1$ if $x=y=z$ and $D(x,y,z)=0$ otherwise; if $D$ is a sum of $k$ slices, then $k\ge|A|$.
+  title: The diagonal table needs many slices
+- id: s2
+  output: The function $D$ is a sum of $3N$ slices.
+  title: A polynomial with few slices
+- id: s3
+  output: We have $|A|\le3N$.
+  title: The bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $N\le(2.76)^n$.
+  title: The size of the number
+  after:
+  - s3
+hypotheses:
+- hypothesis: $A$ contains no three different elements with the sum $0$.
+  used_in:
+  - s2

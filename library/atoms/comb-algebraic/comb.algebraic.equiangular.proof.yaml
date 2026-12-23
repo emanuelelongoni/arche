@@ -1,0 +1,35 @@
+id: comb.algebraic.equiangular.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Projections as vectors
+gist: Replace each line by the matrix of the projection onto it, and these matrices are independent.
+body: |-
+  *The idea*
+
+  A line has two unit vectors, $v$ and $-v$. The matrix $vv^T$ is the same for both. These matrices are symmetric, and the space of symmetric matrices has the dimension $\frac{n(n+1)}2$.
+
+  *The argument*
+
+  *Step 1.* Let $v_i$ be a unit vector on $\ell_i$; the matrices $v_iv_i^T$ are linearly independent. Let $c=(v_i\cdot v_j)^2$ for $i\ne j$. It is the squared cosine of the angle, so it does not depend on $i$ and $j$. Since the lines are different, $c<1$. Suppose $\sum_ia_iv_iv_i^T=0$. Multiply by $v_j^T$ from the left and by $v_j$ from the right. This gives $(1-c)a_j+c\sum_ia_i=0$ for every $j$. So all $a_j$ are equal to some $a$, and $a(1-c+cm)=0$. As $1-c+cm>0$, we get $a=0$. The $m$ independent matrices lie in the space of symmetric $n$ by $n$ matrices, so $m\le\frac{n(n+1)}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.equiangular
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $v_i$ be a unit vector on $\ell_i$; the matrices $v_iv_i^T$ are linearly independent.
+  title: Independent matrices
+hypotheses:
+- hypothesis: The angles are equal.
+  used_in:
+  - s1
+- hypothesis: The lines are different.
+  used_in:
+  - s1

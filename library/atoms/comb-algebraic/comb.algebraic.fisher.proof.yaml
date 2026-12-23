@@ -1,0 +1,50 @@
+id: comb.algebraic.fisher.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: A positive definite table of intersections
+gist: The matrix of all intersection sizes has full rank, and its rank is at most the number of points.
+body: |-
+  *The idea*
+
+  Let $M$ be the $n$ by $m$ matrix whose columns are the vectors of the sets, with the real entries $0$ and $1$. The entries of $M^TM$ are the sizes of the intersections. This matrix is almost constant, with larger entries on the diagonal.
+
+  *The argument*
+
+  We may assume $m\ge2$.
+
+  *Step 1.* For $x\in\mathbb R^m$ with $x\ne0$ we have $x^TM^TMx>0$. Let $d_i=|A_i|-\lambda$. Then $d_i\ge0$, because $A_i$ contains $A_i\cap A_j$. If $d_i=0$, then $A_i\subseteq A_j$ for all $j$. So $d_i=0$ holds for at most one $i$, since two such sets would contain each other. Now
+  $$x^TM^TMx=\lambda(x_1+\cdots+x_m)^2+\sum_id_ix_i^2.$$
+  If this is $0$, then $x_i=0$ for all $i$ except perhaps one, and $x_1+\cdots+x_m=0$. So all $x_i$ are $0$.
+
+  *Step 2.* We have $m\le n$. By the first step $M^TMx=0$ only for $x=0$, so the $m$ by $m$ matrix $M^TM$ has rank $m$. By [[lin.rank.product]] this is at most the rank of $M$, which is at most $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.fisher
+requires:
+- atom: lin.rank.product
+  capability: apply
+  reason: Bound the rank of the table by the number of points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in\mathbb R^m$ with $x\ne0$ we have $x^TM^TMx>0$.
+  title: The table is positive definite
+- id: s2
+  output: We have $m\le n$.
+  title: Compare ranks
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets are different.
+  used_in:
+  - s1
+- hypothesis: $\lambda\ge1$.
+  used_in:
+  - s1

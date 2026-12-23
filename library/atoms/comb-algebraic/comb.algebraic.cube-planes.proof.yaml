@@ -1,0 +1,41 @@
+id: comb.algebraic.cube-planes.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: A polynomial of too small degree
+gist: Compare the product of the equations with the product that singles out the corner zero.
+body: |-
+  *The idea*
+
+  The product of the $m$ equations vanishes at all corners except $0$. So does the product of the $1-x_i$. Subtract them. The difference vanishes at all corners. If $m<n$, its leading term is known, and this is impossible.
+
+  *The argument*
+
+  *Step 1.* We have $m\ge n$. Since $0\notin H_k$, we can write $H_k$ as the set of all $x$ with $a_k\cdot x=1$. Let
+  $$f(x)=\prod_{k=1}^m(1-a_k\cdot x)-\prod_{i=1}^n(1-x_i).$$
+  At $x=0$ this is $1-1=0$. At every other point of $\{0,1\}^n$ both products are $0$. Suppose $m<n$. Then $f$ has degree $n$, and the coefficient of $x_1\cdots x_n$ is $-(-1)^n\ne0$. By [[comb.algebraic.nullstellensatz]] with $S_i=\{0,1\}$ and $t_i=1$ there is a point of $\{0,1\}^n$ with $f\ne0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.cube-planes
+requires:
+- atom: comb.algebraic.nullstellensatz
+  capability: apply
+  reason: Find a corner at which the polynomial is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $m\ge n$.
+  title: The polynomial
+hypotheses:
+- hypothesis: No $H_k$ contains $0$.
+  used_in:
+  - s1
+- hypothesis: Every other corner is covered.
+  used_in:
+  - s1

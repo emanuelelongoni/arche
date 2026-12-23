@@ -1,0 +1,48 @@
+id: comb.algebraic.reed-solomon.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: A polynomial has few roots
+gist: Two polynomials of degree less than k agree at no more than k − 1 points.
+body: |-
+  *The idea*
+
+  Two different polynomials of small degree cannot agree at many points.
+
+  *The argument*
+
+  *Step 1.* Different polynomials $f$ and $g$ of degree less than $k$ give words that differ in at least $n-k+1$ places. The polynomial $f-g\ne0$ has at most $k-1$ roots. In particular the linear map from polynomials to words is injective, as $n-k+1\ge1$. So the code has dimension $k$ and $q^k$ words.
+
+  *Step 2.* The distance $n-k+1$ occurs, and the Singleton bound is reached. The polynomial $(X-a_1)\cdots(X-a_{k-1})$ gives a word with exactly $k-1$ zeros, and its distance from the zero word is $n-k+1$. In part (a) of [[comb.algebraic.code-bounds]] the bound is $q^{n-d+1}=q^k$ for $d=n-k+1$, if $q^k\ge2$, which is true. $\blacksquare$
+
+  *Remarks*
+
+  So $f$ can be recovered from any $k$ of the $n$ values. Codes of this kind protect the data on compact discs and in two-dimensional barcodes.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.reed-solomon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Different polynomials $f$ and $g$ of degree less than $k$ give words that differ in at least $n-k+1$ places.
+  title: The distance
+- id: s2
+  output: The distance $n-k+1$ occurs, and the Singleton bound is reached.
+  title: The bound is reached
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $a_i$ are different.
+  used_in:
+  - s1
+- hypothesis: $k\le n$.
+  used_in:
+  - s1

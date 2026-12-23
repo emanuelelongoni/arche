@@ -1,0 +1,41 @@
+id: comb.algebraic.two-distances.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: One polynomial for each point
+gist: Each point gets a polynomial that vanishes at all other points, and these polynomials live in a small space.
+body: |-
+  *The idea*
+
+  Let $\alpha$ and $\beta$ be the squares of the two distances. The function $(|x-p_i|^2-\alpha)(|x-p_i|^2-\beta)$ is $0$ at all other points and not at $p_i$. So these functions are independent. They all have the same simple shape.
+
+  *The argument*
+
+  *Step 1.* The functions $f_i(x)=(|x-p_i|^2-\alpha)(|x-p_i|^2-\beta)$ are linearly independent. We have $f_i(p_j)=0$ for $i\ne j$ and $f_i(p_i)=\alpha\beta\ne0$. If $\sum c_if_i=0$, evaluate at $p_j$ to get $c_j=0$.
+
+  *Step 2.* All $f_i$ lie in a space of dimension at most $\frac{(n+1)(n+4)}2$. Since $|x-p|^2=|x|^2-2p\cdot x+|p|^2$, each $f_i$ is a combination of the functions
+  $$|x|^4,\quad|x|^2x_k,\quad x_kx_l,\quad x_k,\quad1$$
+  with $1\le k\le l\le n$, where $|x|^2=\sum x_k^2$ needs no function of its own. Their number is $1+n+\frac{n(n+1)}2+n+1=\frac{n^2+5n+4}2$. By the first step $m$ is at most this number. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.two-distances
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $f_i(x)=(|x-p_i|^2-\alpha)(|x-p_i|^2-\beta)$ are linearly independent.
+  title: Independent polynomials
+- id: s2
+  output: All $f_i$ lie in a space of dimension at most $\frac{(n+1)(n+4)}2$.
+  title: The space
+  after:
+  - s1
+hypotheses:
+- hypothesis: Only two distances occur.
+  used_in:
+  - s1

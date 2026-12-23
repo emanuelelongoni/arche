@@ -1,0 +1,18 @@
+id: comb.algebraic.graham-pollak
+kind: statement
+cluster: comb-algebraic
+status: draft
+title: Covering a complete graph with bipartite pieces
+gist: To divide all edges between n points into complete bipartite graphs one needs n − 1 of them.
+body: |-
+  Let $n\ge1$. Suppose that $A_1,B_1,\ldots,A_m,B_m$ are subsets of $\{1,\ldots,n\}$ with $A_k\cap B_k=\varnothing$ such that for any $i\ne j$ there is exactly one $k$ for which one of $i,j$ lies in $A_k$ and the other in $B_k$. Then $m\ge n-1$.
+
+  With $A_k=\{k\}$ and $B_k=\{k+1,\ldots,n\}$ for $1\le k<n$ the number $n-1$ is reached.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Know dimension.

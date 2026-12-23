@@ -1,0 +1,40 @@
+id: comb.algebraic.nullstellensatz.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Interpolation in each variable
+gist: The weighted sum over a set of t + 1 elements kills all lower powers and returns one for the power t.
+body: |-
+  *The idea*
+
+  In one variable this is Lagrange's interpolation formula. For several variables apply it to each monomial. The bound on the total degree excludes all monomials that could disturb.
+
+  *The argument*
+
+  *Step 1.* Let $S\subseteq F$ have $t+1$ elements, and let $w(s)=\prod_{s'\ne s}(s-s')$; then $\sum_{s\in S}\frac{s^j}{w(s)}$ is $0$ for $0\le j<t$ and $1$ for $j=t$. For $j\le t$ the polynomial $X^j$ has degree at most $t$. So it is equal to $\sum_{s\in S}s^j\prod_{s'\ne s}\frac{X-s'}{s-s'}$, because both sides agree at the $t+1$ elements of $S$. Compare the coefficients of $X^t$.
+
+  *Step 2.* The formula holds. Both sides are linear in $f$, so let $f=X_1^{j_1}\cdots X_n^{j_n}$ with $j_1+\cdots+j_n\le t_1+\cdots+t_n$. The right side is the product of the sums $\sum_{s\in S_i}\frac{s^{j_i}}{w_i(s)}$. If $j_i=t_i$ for all $i$, every factor is $1$. Otherwise $j_i<t_i$ for some $i$, and this factor is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.nullstellensatz
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S\subseteq F$ have $t+1$ elements, and let $w(s)=\prod_{s'\ne s}(s-s')$; then $\sum_{s\in S}\frac{s^j}{w(s)}$
+    is $0$ for $0\le j<t$ and $1$ for $j=t$.
+  title: One variable
+- id: s2
+  output: The formula holds.
+  title: Several variables
+  after:
+  - s1
+hypotheses:
+- hypothesis: The total degree is at most $t_1+\cdots+t_n$.
+  used_in:
+  - s2

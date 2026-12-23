@@ -1,0 +1,37 @@
+id: x.comb.algebraic.lights.solution
+kind: solution
+cluster: comb-algebraic
+status: draft
+title: A system with ones on the diagonal
+gist: Pressing buttons means solving a linear system modulo two, and the right side is the diagonal.
+body: |-
+  *The answer*
+
+  From the pattern with all lamps on it is always possible, for other patterns in general not.
+
+  *The argument*
+
+  *Step 1.* All lamps can be switched off if all are on. Let $B$ be the matrix over $\mathbb F_2$ with $b_{ij}=1$ if $i=j$ or $i$ and $j$ are neighbours, and $b_{ij}=0$ otherwise. If the buttons of a set with the vector $x$ are pressed, the lamps are changed according to $Bx$. The matrix $B$ is symmetric, and all its diagonal entries are $1$. By [[comb.algebraic.diagonal-in-image]] there is an $x$ with $Bx=(1,\ldots,1)$.
+
+  *Step 2.* For other patterns it can be impossible. Take two vertices joined by an edge. Every button changes both lamps. So if only one lamp is on, one lamp will always remain on. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.algebraic.lights
+requires:
+- atom: comb.algebraic.diagonal-in-image
+  capability: apply
+  reason: Solve the system.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All lamps can be switched off if all are on.
+  title: All lamps on
+- id: s2
+  output: For other patterns it can be impossible.
+  title: Other patterns

@@ -1,0 +1,61 @@
+id: comb.algebraic.hadamard.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Three rows, doubling, and squares in a finite field
+gist: Three rows force divisibility by four, and differences that are squares give a matrix.
+body: |-
+  *The idea*
+
+  For (a), multiply rows of the matrix entry by entry and count. For (c), let the entry at $(x,y)$ say whether $x-y$ is a square in $F$. Different rows are almost perpendicular, and one more row and column corrects the rest.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $n\ge3$, and let $u,v,w$ be three different rows. Then
+  $$\sum_k(u_k+v_k)(u_k+w_k)=\sum_ku_k^2+\sum_ku_kw_k+\sum_kv_ku_k+\sum_kv_kw_k=n.$$
+  Each factor on the left is $0$, $2$ or $-2$. So every term is divisible by $4$.
+
+  *Step 2.* Part (b) holds. The product of the new matrix with its transpose has the blocks $HH^T+HH^T=2nI$ on the diagonal and $HH^T-HH^T=0$ elsewhere. Begin with the matrix $(1)$ of order $1$.
+
+  *Step 3.* For $x\in F$ let $\chi(x)=1$ if $x$ is a square different from $0$, $\chi(0)=0$, and $\chi(x)=-1$ otherwise; then $\chi(xy)=\chi(x)\chi(y)$, $\chi(-1)=-1$, $\sum_x\chi(x)=0$, and $\sum_x\chi(x)\chi(x+c)=-1$ for $c\ne0$. The squares different from $0$ form a subgroup of index $2$ in the group $F^\times$, since $x^2=y^2$ only for $y=\pm x$, and $1\ne-1$. This gives the first and the third property. If $-1$ were a square, $F^\times$ would contain an element of order $4$, but $q-1$ is not divisible by $4$. For $x\ne0$ we have $\chi(x)\chi(x+c)=\chi(x^2)\chi(1+cx^{-1})=\chi(1+cx^{-1})$. When $x$ runs through $F^\times$, the element $1+cx^{-1}$ runs through all elements except $1$. So the last sum is $0-\chi(1)=-1$.
+
+  *Step 4.* Part (c) holds. Let $Q$ be the $q$ by $q$ matrix with the entries $\chi(x-y)$ for $x,y\in F$, let $\mathbf1$ be the column with $q$ entries $1$, and let
+  $$S=\begin{pmatrix}0&\mathbf1^T\\-\mathbf1&Q\end{pmatrix},\qquad H=I+S.$$
+  By the third step $Q^T=-Q$, so $S^T=-S$. All entries of $S$ outside the diagonal are $1$ or $-1$, and the diagonal is $0$. So $H$ has the entries $1$ and $-1$. Again by the third step $Q\mathbf1=0$, and $QQ^T$ has the entries $q-1$ on the diagonal and $-1$ elsewhere. So $SS^T=qI$. Hence $HH^T=I+S+S^T+SS^T=(q+1)I$. $\blacksquare$
+
+  *Remarks*
+
+  Nobody knows whether there is a Hadamard matrix for every multiple of $4$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.hadamard
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Three rows
+- id: s2
+  output: Part (b) holds.
+  title: Doubling
+- id: s3
+  output: For $x\in F$ let $\chi(x)=1$ if $x$ is a square different from $0$, $\chi(0)=0$, and $\chi(x)=-1$ otherwise;
+    then $\chi(xy)=\chi(x)\chi(y)$, $\chi(-1)=-1$, $\sum_x\chi(x)=0$, and $\sum_x\chi(x)\chi(x+c)=-1$ for $c\ne0$.
+  title: A sum over a field
+- id: s4
+  output: Part (c) holds.
+  title: Paley's matrix
+  after:
+  - s3
+hypotheses:
+- hypothesis: $q\equiv3\pmod4$, in part (c).
+  used_in:
+  - s3
+  - s4

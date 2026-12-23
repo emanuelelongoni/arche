@@ -1,0 +1,47 @@
+id: comb.algebraic.lines.proof-by-counting
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Conway's count
+gist: Add up suitable fractions over all pairs of a point and a line that misses it, in two ways.
+body: |-
+  *The idea*
+
+  Consider pairs of a point $x$ and a line $\ell$ that does not contain it. Give each pair a weight such that the weights for each point have the sum $\frac1n$. Another choice has the sum $\frac1b$ for each line, where $b$ is the number of lines. If there were fewer lines than points, each weight of the first kind would be larger than the one of the second kind.
+
+  *The argument*
+
+  Let $b=|\mathcal L|$. Let $r_x$ be the number of lines through $x$, and $k_\ell$ the number of points on $\ell$.
+
+  *Step 1.* If $x\notin\ell$, then $r_x\ge k_\ell$. The lines from $x$ to the points of $\ell$ are different, because a line that contains two points of $\ell$ is equal to $\ell$.
+
+  *Step 2.* We have $b\ge n$. For every point $x$ there is a line without $x$: there are lines $\ell_1\ne\ell_2$ through $x$, since one line through $x$ does not contain all points, and the line through another point of $\ell_1$ and another point of $\ell_2$ does not contain $x$. So $b-r_x>0$, and also $n-k_\ell>0$. Suppose $b<n$. For $x\notin\ell$ the first step gives $bk_\ell<nr_x$, so $n(b-r_x)<b(n-k_\ell)$. Hence
+  $$1=\sum_x\sum_{\ell\not\ni x}\frac1{n(b-r_x)}>\sum_\ell\sum_{x\notin\ell}\frac1{b(n-k_\ell)}=1,$$
+  since there are $b-r_x$ lines without $x$ and $n-k_\ell$ points outside $\ell$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.lines
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x\notin\ell$, then $r_x\ge k_\ell$.
+  title: Lines through a point off a line
+- id: s2
+  output: We have $b\ge n$.
+  title: Two sums
+  after:
+  - s1
+hypotheses:
+- hypothesis: Two points lie in exactly one line.
+  used_in:
+  - s1
+- hypothesis: No line contains all points.
+  used_in:
+  - s1
+  - s2

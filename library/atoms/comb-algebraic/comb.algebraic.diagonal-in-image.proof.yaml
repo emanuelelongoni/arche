@@ -1,0 +1,39 @@
+id: comb.algebraic.diagonal-in-image.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: The mixed terms cancel in pairs
+gist: Modulo two a symmetric form reduces to its diagonal, and this is exactly the obstruction.
+body: |-
+  *The idea*
+
+  A system has a solution unless some combination of the equations gives $0=1$. So take a row $y$ with $yB=0$ and show $yd=0$.
+
+  *The argument*
+
+  *Step 1.* If $y\in\mathbb F_2^n$ and $yB=0$, then $\sum_iy_ib_{ii}=0$. We have $0=yBy^T=\sum_{i,j}y_iy_jb_{ij}$. For $i\ne j$ the terms at $(i,j)$ and $(j,i)$ are equal, so they cancel. What remains is $\sum_iy_i^2b_{ii}=\sum_iy_ib_{ii}$. By [[lin.systems.obstruction]] the system has a solution. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.diagonal-in-image
+requires:
+- atom: lin.systems.obstruction
+  capability: apply
+  reason: Test all combinations of the equations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $y\in\mathbb F_2^n$ and $yB=0$, then $\sum_iy_ib_{ii}=0$.
+  title: Check the obstruction
+hypotheses:
+- hypothesis: $B$ is symmetric.
+  used_in:
+  - s1
+- hypothesis: The field has two elements.
+  used_in:
+  - s1

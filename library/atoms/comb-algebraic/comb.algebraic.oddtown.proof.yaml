@@ -1,0 +1,37 @@
+id: comb.algebraic.oddtown.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: The clubs are independent vectors
+gist: Write clubs as rows of zeros and ones, and calculate modulo two.
+body: |-
+  *The idea*
+
+  A club is a vector with one coordinate for each person, $1$ for members and $0$ for the others. Modulo $2$ the product of two such vectors tells whether the number of common members is odd. The conditions say that the vectors behave like perpendicular unit vectors.
+
+  *The argument*
+
+  Let $v_1,\ldots,v_m\in\mathbb F_2^n$ be the vectors of the clubs, and let $v\cdot w=\sum_kv_kw_k$.
+
+  *Step 1.* The vectors $v_1,\ldots,v_m$ are linearly independent, so $m\le n$. We have $v_i\cdot v_i=1$ and $v_i\cdot v_j=0$ for $i\ne j$. If $\sum_ic_iv_i=0$, multiply by $v_j$. This gives $c_j=0$ for every $j$. In a space of dimension $n$ there are at most $n$ independent vectors. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.oddtown
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vectors $v_1,\ldots,v_m$ are linearly independent, so $m\le n$.
+  title: Independence
+hypotheses:
+- hypothesis: Every club has an odd number of members.
+  used_in:
+  - s1
+- hypothesis: Two different clubs have an even number of common members.
+  used_in:
+  - s1

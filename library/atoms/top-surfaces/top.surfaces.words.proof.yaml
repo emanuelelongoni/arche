@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The space is a quotient of a disc by a closed relation, so it is compact, connected and Hausdorff. A point inside the disc has a small disc around it. A point inside a side lies on two sides, and two half discs form a disc. Now take a corner. Start with its sector, cross one of its sides to the glued side, enter the sector there, and go on. As each side end is glued to exactly one other one, one returns to the first sector after finitely many steps, having entered all sectors at this point. So these sectors are arranged in a cycle and form a disc.
 
-  *Step 2.* Part (b) holds. From each triangle of $K$ one can reach every other one through common edges, because the triangles at a vertex form a cycle and $K$ is connected. Start with one triangle. As long as triangles are missing, some missing triangle has a common edge with one of those already used. Attach it to the polygon along one side that belongs to this edge. The result is again a disc whose border is divided into sides. At the end the disc contains all triangles once. Each edge of $K$ lies in two triangles. So it was used for attaching, or it occurs as two sides of the polygon. There are such sides, because the border of the disc is not empty. Gluing them gives $|K|$. $\blacksquare$
+  *Step 2.* Part (b) holds. From each triangle of $K$ one can reach every other one through common edges, because the triangles at a vertex form a cycle and $K$ is connected. Start with one triangle. As long as triangles are missing, some missing triangle has a common edge with one of those already used. Attach it to the polygon along one side that belongs to this edge. The result is again a disc whose border is divided into sides. At the end the disc contains all triangles once. Each edge of $K$ lies in two triangles. So it was used for attaching, or it occurs as two sides of the polygon. There are such sides, because the border of the disc is not empty. Gluing them gives $|K|$: corners at the same vertex $v$ are glued too, because the triangles at $v$ form a cycle, so one gets from one to the next through common edges. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -32,3 +32,11 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: From triangles to a polygon
+lean:
+  path: lean/Arche/Lessons/SurfaceWords/Triangulated.lean
+  declaration: Arche.Lessons.SurfaceWords.Triangulated.words
+  scope: 'The whole statement. (a) for every word over any type of letters: |W| is compact, connected and Hausdorff,
+    and each point has an open neighbourhood homeomorphic to an open disc, with the cycle of sectors at a corner
+    as in Step 1 (SurfacePoints.lean). (b) for each complex as in the text, |K| (functions on the vertices with
+    sum 1 and support in K) is homeomorphic to |W| for a word whose letters are edges of K; the triangles are attached
+    to a polygon one after the other as in Step 2 (Plans.lean, PlanSteps.lean, Stages.lean, Fibres.lean).'

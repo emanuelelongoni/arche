@@ -56,3 +56,12 @@ hypotheses:
 - hypothesis: $|\mathcal F|>\sum_{i\le d}\binom ni$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Learning/SauerShifting.lean
+  declaration: Arche.Lessons.Learning.SauerShifting.sauer
+  scope: 'A family F of subsets of a finite set S of any type with more members than the sum of the binomial coefficients
+    up to d shatters a subset of S with d+1 elements; shattering is the definition of the text in Shatter.lean.
+    The proof follows the three steps: the shift at x keeps the number of members and creates no new shattered set,
+    repeated shifts lower the sum of the sizes until the family contains all subsets of its members, and then the
+    members are counted. Mathlib''s down-compression and its theorems on shattered sets are not used. The remark
+    that the number cannot be made smaller is the theorem SharedA.sharp.'

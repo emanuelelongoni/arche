@@ -72,3 +72,11 @@ hypotheses:
 - hypothesis: $0\le\theta\le\gamma$.
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Learning/Boosting.lean
+  declaration: Arche.Lessons.Learning.Boosting.boosting
+  scope: 'The weights, errors, coefficients and margins are defined by the recursion of the text, with the rounds
+    counted from 0. Part (a) is proved for every real theta, part (b) with rho < 1, and also the consequences: all
+    margins exceed theta if rho^T < 1/n, and all votes have the right sign for T > ln n/(2 gamma^2). The proof follows
+    the four steps, with the derivatives of lambda and kappa. The bounds and the sign of the margin are margin_facts,
+    the value and the bound of rho for theta = 0 are rho_zero, and the remark on an error 0 is right_of_err_zero.'

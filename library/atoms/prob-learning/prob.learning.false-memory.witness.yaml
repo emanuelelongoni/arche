@@ -21,6 +21,19 @@ requires:
 - atom: prob.learning.false-memory
   capability: read
   reason: Test the claim on a rule without any restriction.
+- atom: prob.learning.consistent
+  capability: read
+  reason: Contrast the rule with a class of finite dimension.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Learning/FalseMemory.lean
+  declaration: Arche.Lessons.Learning.FalseMemory.not_claim
+  scope: 'The negation of the claim, which is stated for all probability spaces, measurable f and all rules that
+    fit the examples (x_i, f(x_i)) and give measurable functions for them, with the product measure for the sample.
+    The witness is that of the text: the Lebesgue measure on [0,1], f = 1, the rule that repeats the first label
+    of a seen point and answers 0 elsewhere, and epsilon = delta = 1/2. The error is 1 for every n and every sample
+    (error_eq_one). For an event that is not measurable the outer measure is taken, which makes the refuted claim
+    weaker. The remark that the rule produces the indicator functions of all finite sets, and that these shatter
+    all finite sets, is produces_all; the reference to the statement on countable classes is not formalised here.'

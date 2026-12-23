@@ -23,3 +23,11 @@ requires:
 - atom: prob.learning.shatter
   capability: apply
   reason: Compute the growth function of the half-lines.
+lean:
+  path: lean/Arche/Lessons/Learning/DistributionFunction.lean
+  declaration: Arche.Lessons.Learning.DistributionFunction.example_distribution
+  scope: The half-lines with rational end point form a countable class with growth function n+1 and dimension 1;
+    the suprema over real and over rational t agree by continuity from the right; the bound 4(2n+1)exp(-n epsilon^2/8)
+    holds for every probability measure on the line; and both numerical cases (n = 20000 and n = 2000 for epsilon
+    = 1/10) are checked. That exactly the sets of the j smallest points are cut out, for 0 <= j <= k, is the lemma
+    trace_eq. The certified part (a) of the uniform law is used, as in the text.

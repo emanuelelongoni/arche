@@ -22,7 +22,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |
 | W06a | Percolation | `prob.percolation.critical.proof`, `prob.percolation.harris.proof`, `prob.percolation.contours.proof`, `prob.percolation.bounds.proof`, `prob.percolation.tree.proof`, `prob.percolation.russo.proof`, `prob.percolation.false-many.witness` |
 | W06b | Percolation | `prob.percolation.uniqueness.proof`, `prob.percolation.crossing.proof`, `prob.percolation.no-infinite.proof`, `x.prob.percolation.ladder.solution`, `x.prob.percolation.bridge.solution` |
-| W07a | RandomGraphs | `prob.graphs.threshold.proof`, `prob.graphs.subgraphs.proof`, `prob.graphs.isolated.proof`, `prob.graphs.connected.proof`, `prob.graphs.chromatic.proof`, `prob.graphs.ramsey.proof` |
 | W07b | RandomGraphs | `prob.graphs.giant.proof`, `prob.graphs.clique.proof`, `prob.graphs.false-expectation.witness`, `x.prob.graphs.diameter.solution`, `x.prob.graphs.cycles.solution` |
 | W08a | Surfaces | `top.surfaces.moves.proof`, `top.surfaces.normal-form.proof`, `top.surfaces.few-vertices.proof`, `top.surfaces.symmetries.proof`, `x.top.surfaces.recognise.solution`, `x.top.surfaces.klein-map.solution` |
 | W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness` |

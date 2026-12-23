@@ -15,7 +15,7 @@ body: |-
   $$\binom nkk^{k-2}p^{k-1}(1-p)^{k(n-k)}\le\frac1p\bigl(e\,np\,e^{-p(n-k)}\bigr)^k,$$
   because $\binom nk\le\bigl(\frac{en}k\bigr)^k$ and $1-p\le e^{-p}$. Let $n$ be large, so $\frac1p\le n$ and $np\le2\ln n$. For $k\le\sqrt n$ the number $pk$ is bounded, and $e^{-p(n-k)}\le\frac Cn$ with a constant $C$ that depends on $c$. So the bound is at most $n\bigl(\frac{C'\ln n}n\bigr)^k$, and the sum over $k\ge2$ tends to $0$. For $\sqrt n<k\le\frac n2$ we have $e^{-p(n-k)}\le e^{-pn/2}\le\frac C{\sqrt n}$, and the bound is at most $n\bigl(\frac{C'\ln n}{\sqrt n}\bigr)^{\sqrt n}$. Even $n$ times this tends to $0$.
 
-  *Step 2.* The theorem holds. By the first step the probability of being connected differs from the probability that no vertex is isolated by a number that tends to $0$. The latter tends to $e^{-e^{-c}}$ by [[prob.graphs.isolated]] with $j=0$. For $p=\frac{(1+\varepsilon)\ln n}n$ compare with every fixed $c$ by [[prob.graphs.threshold]]. $\blacksquare$
+  *Step 2.* The theorem holds. By the first step the probability of being connected differs from the probability that no vertex is isolated by a number that tends to $0$. The latter tends to $e^{-e^{-c}}$ by [[prob.graphs.isolated]] with $j=0$. For $p\ge\frac{(1+\varepsilon)\ln n}n$ and large $n$ we have $p\ge\frac{\ln n+c}n$ for every fixed $c$, and for $p\le\frac{(1-\varepsilon)\ln n}n$ we have $p\le\frac{\ln n+c}n$. So by part (a) of [[prob.graphs.threshold]] the probability of being connected tends to $1$ and to $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,9 @@ requires:
 - atom: comb.graphs.cayley
   capability: apply
   reason: Count the trees on a set of vertices.
+- atom: prob.graphs.threshold
+  capability: apply
+  reason: Compare the probabilities for different values of p.
 parts:
 - id: idea
   title: The idea
@@ -42,3 +45,12 @@ steps:
   title: The conclusion
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/RandomGraphs/Connected.lean
+  declaration: Arche.Lessons.RandomGraphs.Connected.connected
+  scope: The limit exp(-exp(-c)), the threshold ln n/n, and the limits 1 and 0 for (1+ε)ln n/n and (1-ε)ln n/n with
+    ε>0 (ε≤1 on the lower side, so that it is a probability). Step 1 bounds the components with 2≤k≤n/2 vertices
+    by trees without an edge to the outside, with Cayley's formula from its own certificate, and proves both estimates,
+    for k≤√n and for k>√n, with explicit constants; in the second case the fifth power of the small number is enough
+    in place of the power √n. Step 2 uses the certified theorem on isolated points and part (a) of the threshold
+    theorem for the comparison with fixed c.

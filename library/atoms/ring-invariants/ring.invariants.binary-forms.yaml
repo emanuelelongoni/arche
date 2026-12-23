@@ -1,0 +1,23 @@
+id: ring.invariants.binary-forms
+kind: statement
+cluster: ring-invariants
+status: draft
+title: Invariants of quadratic and cubic forms
+gist: For forms of degree two and three in two variables the discriminant is essentially the only invariant.
+body: |-
+  Let $V_d$ be the space of the forms $q(x,y)=c_0x^d+c_1x^{d-1}y+\cdots+c_dy^d$ with complex coefficients. The group $\mathrm{SL}_2(\mathbb C)$ acts on $V_d$ by substitutions, $(gq)(v)=q(g^{-1}v)$. If $q=\prod_{i=1}^d(\alpha_ix-\beta_iy)$, let $D(q)=\prod_{i<j}(\alpha_i\beta_j-\alpha_j\beta_i)^2$.
+
+  (a) $D$ is an invariant polynomial in the coefficients of degree $2d-2$. For $d=2$ it is $c_1^2-4c_0c_2$, and for $d=3$ it is $c_1^2c_2^2-4c_0c_2^3-4c_1^3c_3-27c_0^2c_3^2+18c_0c_1c_2c_3$.
+
+  (b) For $d=2$ and $d=3$ each invariant polynomial in the coefficients is a polynomial in $D$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.invariants.invariant
+  capability: read
+  reason: Know the action on polynomials and the invariant ones.
+- atom: ring.roots.discriminant
+  capability: read
+  reason: Know discriminants.

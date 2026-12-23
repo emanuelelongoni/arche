@@ -1,0 +1,39 @@
+id: ring.invariants.matrices.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: Look at diagonal matrices only
+gist: An invariant is known if it is known on diagonal matrices, and there it is a symmetric polynomial.
+body: |-
+  *The idea*
+
+  A matrix with $n$ different eigenvalues is conjugate to a diagonal one. Such matrices are almost all.
+
+  *The argument*
+
+  *Step 1.* On diagonal matrices an invariant $F$ is a polynomial $P(e_1,\ldots,e_n)$. For a diagonal matrix with the entries $t_1,\ldots,t_n$ the value of $F$ is a polynomial in the $t_i$. It is symmetric, because permutation matrices permute the entries. The value of $e_k$ is the elementary symmetric polynomial $s_k(t)$. Use [[fld.symm.cancel-one-term]] repeatedly. The $s_k(t)$ are algebraically independent, because by the same atom different monomials in them have different leading exponents. So the $e_k$ are independent.
+
+  *Step 2.* $F=P(e_1,\ldots,e_n)$ on all matrices. Let $\delta(A)$ be the discriminant of the characteristic polynomial. This is a polynomial in the entries, and it is not $0$, because there are $n$ different elements in $K$. If $\delta(A)\ne0$, $A$ has $n$ different eigenvalues and is conjugate to a diagonal matrix. So both sides agree at $A$. So $\delta\cdot(F-P(e_1,\ldots,e_n))$ is $0$ at all matrices. As $K$ is infinite, it is the polynomial $0$, and so is the second factor. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.matrices
+requires:
+- atom: fld.symm.cancel-one-term
+  capability: apply
+  reason: Write a symmetric polynomial as a polynomial in the elementary ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On diagonal matrices an invariant $F$ is a polynomial $P(e_1,\ldots,e_n)$.
+  title: Diagonal matrices
+- id: s2
+  output: $F=P(e_1,\ldots,e_n)$ on all matrices.
+  title: All matrices
+  after:
+  - s1

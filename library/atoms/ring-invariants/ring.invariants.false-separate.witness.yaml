@@ -1,0 +1,25 @@
+id: ring.invariants.false-separate.witness
+kind: witness
+cluster: ring-invariants
+status: draft
+title: Multiplication by all numbers
+gist: If all numbers different from zero act by multiplication, only constants are invariant, but there are two
+  orbits.
+body: |-
+  Let $G=\mathbb C^\times$ act on $\mathbb C$ by multiplication. The orbits are $\{0\}$ and $\mathbb C\setminus\{0\}$. An invariant polynomial is constant on the second orbit, so it is constant. So no invariant distinguishes $0$ from $1$.
+
+  *What is true*
+
+  For a finite group invariants separate orbits. In general polynomials are continuous, so they cannot distinguish an orbit from a point in its closure. Here $0$ is a limit of points of the other orbit. For $\mathrm{GL}_n(\mathbb C)$, acting on matrices by conjugation, the invariants determine the eigenvalues but not the Jordan form.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ring.invariants.false-separate
+requires:
+- atom: ring.invariants.false-separate
+  capability: read
+  reason: Test the claim on the simplest infinite group.
+parts:
+- id: what-is-true
+  title: What is true

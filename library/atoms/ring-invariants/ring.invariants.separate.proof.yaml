@@ -1,0 +1,35 @@
+id: ring.invariants.separate.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: Multiply instead of averaging
+gist: Take a polynomial that is one on the first orbit and zero on the second, and multiply all its translates.
+body: |-
+  *The idea*
+
+  An average would need that $|G|$ is not $0$ in $K$. A product needs nothing.
+
+  *The argument*
+
+  *Step 1.* There is a polynomial $p$ that is $1$ on the orbit of $v$ and $0$ on the orbit of $w$. For two different points $a,b$ of $V$ some coordinate is different, so there is a polynomial of degree $1$ with the value $1$ at $a$ and $0$ at $b$. For a fixed $a$ in the union $E$ of both orbits multiply these polynomials for all $b\ne a$ in $E$. The product $p_a$ is $1$ at $a$ and $0$ at the other points of $E$. Let $p$ be the sum of the $p_a$ for $a$ in the orbit of $v$.
+
+  *Step 2.* The product $F=\prod_{g\in G}gp$ has the properties. It is invariant. And $(gp)(u)=p(g^{-1}u)$ is $1$ for $u=v$ and $0$ for $u=w$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.separate
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $p$ that is $1$ on the orbit of $v$ and $0$ on the orbit of $w$.
+  title: One polynomial
+- id: s2
+  output: The product $F=\prod_{g\in G}gp$ has the properties.
+  title: The product
+  after:
+  - s1

@@ -1,0 +1,41 @@
+id: ring.invariants.noether.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: Sums of powers of the translates
+gist: The averages of all monomials are the coefficients of power sums, and only the first power sums are needed.
+body: |-
+  *The idea*
+
+  Every invariant is $R(f)=f$, so the averages $R(x^a)$ of the monomials span $K[V]^G$. One has to express those of large degree by the others.
+
+  *The argument*
+
+  *Step 1.* In $m$ variables over $K$ each symmetric polynomial is a polynomial in the power sums $p_1,\ldots,p_m$. By [[fld.symm.cancel-one-term]], used repeatedly, it is one in the elementary symmetric polynomials $s_1,\ldots,s_m$. Newton's identities $ks_k=\sum_{i=1}^k(-1)^{i-1}s_{k-i}p_i$ express these by the power sums, because the characteristic is $0$.
+
+  *Step 2.* For each exponent $a$ the average $R(x^a)$ is a polynomial in the $R(x^b)$ with $|b|\le|G|$. Let $t_1,\ldots,t_n$ be new variables and $y_g=\sum_it_i\,gx_i$ for $g\in G$. By the multinomial theorem
+  $$p_k(y)=\sum_gy_g^k=\sum_{|a|=k}\frac{k!}{a_1!\cdots a_n!}\,|G|\,R(x^a)\,t^a.$$
+  By the first step $p_k(y)$ is a polynomial in $p_1(y),\ldots,p_{|G|}(y)$. Compare the coefficients of $t^a$. The number in front of $R(x^a)$ is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.noether
+requires:
+- atom: fld.symm.cancel-one-term
+  capability: apply
+  reason: Express symmetric polynomials by the elementary ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $m$ variables over $K$ each symmetric polynomial is a polynomial in the power sums $p_1,\ldots,p_m$.
+  title: Power sums
+- id: s2
+  output: For each exponent $a$ the average $R(x^a)$ is a polynomial in the $R(x^b)$ with $|b|\le|G|$.
+  title: Averages of monomials
+  after:
+  - s1

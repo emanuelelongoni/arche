@@ -1,0 +1,37 @@
+id: ring.invariants.hilbert.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: From an ideal to a ring
+gist: Write an invariant as a combination of the generators of the ideal, and average the coefficients.
+body: |-
+  *The idea*
+
+  That an ideal is finitely generated is Hilbert's basis theorem. That a ring is finitely generated is a stronger statement, and here the average helps.
+
+  *The argument*
+
+  *Step 1.* Finitely many homogeneous invariants of positive degree generate $I$. By [[ring.chains.hilbert]] $I$ has finitely many generators. Each one is a combination of finitely many homogeneous invariants. Take all of these.
+
+  *Step 2.* Every homogeneous invariant $f$ is a polynomial in $f_1,\ldots,f_r$ with coefficients in $K$. This is clear for the degree $0$. For $\deg f>0$ we have $f\in I$, so $f=\sum h_if_i$. We may take $h_i$ homogeneous of degree $\deg f-\deg f_i$. Apply $R$. As $R(f)=f$, we get $f=\sum R(h_i)f_i$. The $R(h_i)$ are invariants of smaller degree, so by induction they are polynomials in the $f_j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.hilbert
+requires:
+- atom: ring.chains.hilbert
+  capability: apply
+  reason: Choose finitely many generators of an ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Finitely many homogeneous invariants of positive degree generate $I$.
+  title: Finitely many
+- id: s2
+  output: Every homogeneous invariant $f$ is a polynomial in $f_1,\ldots,f_r$ with coefficients in $K$.
+  title: They generate the ring

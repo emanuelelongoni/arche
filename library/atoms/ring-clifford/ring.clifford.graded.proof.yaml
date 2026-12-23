@@ -51,7 +51,15 @@ hypotheses:
 - hypothesis: $1+1\ne0$ in $k$.
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: $q(v)\ne0$ in (c).
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/CliffordAlgebras/Graded.lean
+  declaration: Arche.Lessons.CliffordAlgebras.Graded.graded
+  scope: 'All of (a), (b), (c), C⁰_{n+1} ≅ C_n and the closing remark, for finite-dimensional quadratic spaces over
+    a field with 2 ≠ 0. The steps are those of the prose: the automorphism v ↦ -v, and surjections between algebras
+    of equal dimension. The graded tensor product is Mathlib''s; its associativity is part of that definition and
+    is not proved again, while the sign rule is stated in the theorem.'

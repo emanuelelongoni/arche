@@ -66,3 +66,11 @@ hypotheses:
 - hypothesis: $1+1\ne0$ in $k$.
   used_in: []
   note: The definition of $b$ from $q$ needs it.
+lean:
+  path: lean/Arche/Lessons/CliffordAlgebras/Universal.lean
+  declaration: Arche.Lessons.CliffordAlgebras.Universal.universal
+  scope: 'Both parts for a field k, a quadratic form q and an orthogonal basis indexed by Fin n, n = 0 included,
+    with C(V,q) as Mathlib''s quotient of the tensor algebra. The proof follows the prose: descent from the tensor
+    algebra, sorting of products, the action on a space with a basis of subsets, independence. Orthogonal means
+    q(v+w) = q(v)+q(w); the condition 1+1≠0 only serves to define b in the prose and is not needed, so the Lean
+    theorem does not assume it.'

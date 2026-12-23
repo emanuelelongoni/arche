@@ -58,6 +58,13 @@ hypotheses:
 - hypothesis: $\beta$ is invariant
   used_in:
   - s2
+- hypothesis: $V$ has a finite dimension in (b)
+  used_in:
+  - s3
+  - s4
+- hypothesis: $V$ is irreducible in the last claim
+  used_in:
+  - s4
 - hypothesis: $\beta$ is nondegenerate
   used_in:
   - s1
@@ -69,3 +76,10 @@ hypotheses:
 - hypothesis: Only $0$ acts as zero
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/Casimir.lean
+  declaration: Arche.Lessons.LieRepresentations.Casimir.casimir
+  scope: 'Parts (a) and (b), with the four steps of the prose: the matrices of two pairs of dual bases, the coefficients
+    of the brackets, the perpendicular ideal with the certified criterion of Cartan, and the trace with an eigenspace.
+    The theorem includes that the dual basis exists and is unique; V may have any dimension in (a). Both parts are
+    proved for bases indexed by any finite set, and independence compares two bases with the same index set.'

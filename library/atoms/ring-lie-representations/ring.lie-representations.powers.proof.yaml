@@ -53,3 +53,12 @@ steps:
   title: Vectors with action zero
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/Powers.lean
+  declaration: Arche.Lessons.LieRepresentations.Powers.powers
+  scope: For n ≥ 1 an isomorphism of Lie modules from the tensor product of n copies of ℂ² to the direct sum of
+    the V_{n-2k} with the stated multiplicities, and the dimension of the space of vectors with action zero in both
+    forms for even n and 0 for odd n. The tensor product is built one factor at a time, V_1 ⊗ (V_1 ⊗ …). The proof
+    counts the products of basis vectors with k factors w as in the prose. The fact cited from ring.lie.sl2-reducible
+    is proved in Reducible.lean from the certified theorem of Weyl and the certified classification for sl₂. The
+    remarks after the proof are not formalised.

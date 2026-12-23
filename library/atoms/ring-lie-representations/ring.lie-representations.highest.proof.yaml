@@ -78,3 +78,14 @@ hypotheses:
   used_in:
   - s2
   - s5
+- hypothesis: $V\ne0$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/Highest.lean
+  declaration: Arche.Lessons.LieRepresentations.Highest.highest
+  scope: Parts (a) and (b) in the six steps of the prose, for Lie modules of finite dimension over the 3 by 3 matrices
+    of trace 0. W is the span of the vectors that arise by applying f₁ and f₂ in the order of a finite list. Step
+    4 (only two ideals, no solvable ideal except 0) is proved by the matrix computation of the prose in Sl3.lean.
+    Step 5 uses the certified theorem of Weyl. That a vector with a weight in W has the level a+b-k is proved with
+    the independence of the eigenspaces of h₁+h₂.

@@ -39,8 +39,18 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: $L$ has a finite dimension
+  used_in:
+  - s2
 - hypothesis: The splitting of every representation
   used_in:
   - s1
   - s2
   note: Only two representations are used.
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/Converse.lean
+  declaration: Arche.Lessons.LieRepresentations.Converse.converse
+  scope: The full statement, with the plane on which L acts through a linear map and with L acting on itself, and
+    the certified theorem on semisimple algebras at the end. The hypothesis is asked only for representations in
+    the universe of L. Each minimal ideal is shown to be simple inside the induction, with its complement in the
+    place of the sum of the other simple ideals.

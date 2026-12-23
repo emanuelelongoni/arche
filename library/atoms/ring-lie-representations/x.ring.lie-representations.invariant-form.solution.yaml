@@ -38,10 +38,15 @@ steps:
 - id: s2
   output: The form in the answer is invariant.
   title: This form is invariant
-  after:
-  - s1
 - id: s3
   output: The form $\beta$ is symmetric for even $m$ and alternating for odd $m$.
   title: The symmetry
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/InvariantForm.lean
+  declaration: Arche.Lessons.LieRepresentations.InvariantForm.invariant_form
+  scope: For every m there is a nonzero invariant bilinear form on V_m, every invariant form is a multiple of it,
+    its values on the basis are those of the answer, it is symmetric exactly for even m and alternating exactly
+    for odd m. The three steps are those of the prose. V_m is the coordinate model of ring.lie.sl2 as a Lie module
+    over the matrices of trace 0.

@@ -77,8 +77,20 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s4
 - hypothesis: $V$ has a finite dimension
   used_in:
   - s2
   - s3
+  - s4
+  - s5
   note: For infinite dimensions the theorem is false.
+lean:
+  path: lean/Arche/Lessons/LieRepresentations/Weyl.lean
+  declaration: Arche.Lessons.LieRepresentations.Weyl.weyl
+  scope: 'Every invariant subspace has an invariant complement, and V is an internal direct sum of a finite family
+    of irreducible invariant subspaces, in the five steps of the prose, with the certified Casimir operator and
+    the certified decomposition into simple ideals. L and V may live in different universes. Three details differ:
+    a solvable ideal of L/I is pulled back into the sum of the simple ideals outside I instead of applying the semisimple
+    theorem to L/I, L/I acts as the image of L in the operators on V, and the last induction runs over the invariant
+    subspaces of V.'

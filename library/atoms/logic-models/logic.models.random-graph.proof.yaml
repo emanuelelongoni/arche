@@ -1,0 +1,61 @@
+id: logic.models.random-graph.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Extend by one vertex at a time
+gist: The extension property says exactly that a finite partial isomorphism can be extended by one more vertex.
+body: |-
+  *The idea*
+
+  To extend a partial isomorphism to a new vertex $a$ one needs a vertex with the prescribed neighbours among finitely many vertices.
+
+  *The argument*
+
+  *Step 1.* Let $f$ be an isomorphism from a finite induced subgraph $A_0$ of a graph $A$ to an induced subgraph $B_0$ of a graph $B$ with the extension property, and $a\in A\setminus A_0$; then $f$ can be extended to $a$. Let $U$ be the set of the images of the neighbours of $a$ in $A_0$, and $W=B_0\setminus U$. Take for $f(a)$ a vertex of $B$ outside $B_0$ that is joined to all of $U$ and to none of $W$.
+
+  *Step 2.* The uniqueness in (a) and part (b) hold. If both graphs have the property and are countable, extend a given finite isomorphism alternately to the next vertex of $A$ and to the next vertex of $B$, as in the theorem [[logic.models.dense-orders]]. Begin with the empty map for (a), and with the given isomorphism and $A=B=R$ for (b). A graph with the property is infinite, because the vertex for $U=\varnothing$ and any finite $W$ is outside $W$.
+
+  *Step 3.* Part (c) holds. Let $A$ be a countable graph and $B=R$. Extend the empty map to all vertices of $A$ one after another.
+
+  *Step 4.* Part (d) holds. Let $U$ and $W$ be disjoint finite sets with together $k$ elements. A given vertex outside is good for them with the probability $2^{-k}$, and for different vertices these events are independent. The probability that none of $m$ given vertices is good is $(1-2^{-k})^m$. This tends to $0$. So almost surely there is a good vertex. There are only countably many pairs $(U,W)$. So almost surely the property holds for all of them.
+
+  *Step 5.* A countable graph with the extension property exists. This follows from the fourth step. An explicit example has the vertices $0,1,2,\ldots$, where $i<j$ are joined if $2^i$ occurs in the binary form of $j$. For $U$ and $W$ take $j=2^m+\sum_{u\in U}2^u$ with $m$ larger than all elements of $U\cup W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.random-graph
+requires:
+- atom: ana.measure.borel-cantelli
+  capability: read
+  reason: Compare with other events that happen almost surely.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be an isomorphism from a finite induced subgraph $A_0$ of a graph $A$ to an induced subgraph $B_0$
+    of a graph $B$ with the extension property, and $a\in A\setminus A_0$; then $f$ can be extended to $a$.
+  title: One more vertex
+- id: s2
+  output: The uniqueness in (a) and part (b) hold.
+  title: Uniqueness and symmetry
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Countable subgraphs
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Random graphs
+- id: s5
+  output: A countable graph with the extension property exists.
+  title: Existence
+hypotheses:
+- hypothesis: The graphs have the extension property.
+  used_in:
+  - s1

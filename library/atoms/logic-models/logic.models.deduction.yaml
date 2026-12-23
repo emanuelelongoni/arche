@@ -1,0 +1,22 @@
+id: logic.models.deduction
+kind: statement
+cluster: logic-models
+status: draft
+title: The deduction theorem and four rules
+gist: To derive an implication one may assume its left side and derive the right one.
+body: |-
+  (a) If $\Gamma\cup\{A\}\vdash B$, then $\Gamma\vdash A\to B$.
+
+  (b) For all formulas $A,B$ we have $\neg A\vdash A\to B$, and $\neg\neg A\vdash A$, and $A\vdash\neg\neg A$.
+
+  (c) $A\to B\vdash\neg B\to\neg A$, and $A,\neg B\vdash\neg(A\to B)$.
+
+  (d) $A\to B,\ \neg A\to B\vdash B$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: Know derivations.

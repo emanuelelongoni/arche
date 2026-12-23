@@ -1,0 +1,42 @@
+id: logic.models.nonstandard.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Ask for a large element
+gist: Every finite number of demands on a large element can be satisfied in the usual numbers.
+body: |-
+  *The idea*
+
+  The induction principle for formulas is a set of sentences that are true in $\mathbb N$. So it is true in $N$ too, although $N$ contains a set without a least element.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $T$ be the set of all sentences that are true in $\mathbb N$, and add a constant $c$ and all sentences $1+\cdots+1<c$. For a finite part choose for $c$ a large number in $\mathbb N$. By [[logic.models.compactness]] there is a model, and by [[logic.models.lowenheim-skolem]] a countable one.
+
+  *Step 2.* Part (b) holds. Suppose that $N\models\varphi(n)$ for all $n\in\mathbb N$, but $\varphi(d)$ is false for all $d\in N\setminus\mathbb N$. In $\mathbb N$ the sentence is true that says: for all values of the other variables, if $\varphi(0)$ is true and for all $x$ with $\varphi(x)$ also $\varphi(x+1)$ is true, then $\varphi(x)$ is true for all $x$. So it is true in $N$. The assumptions hold: $0\in\mathbb N$, and with $x\in\mathbb N$ also $x+1\in\mathbb N$. So $\varphi(c)$ is true, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.nonstandard
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find a model with a large element.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Make the model countable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A large element
+- id: s2
+  output: Part (b) holds.
+  title: No formula ends at the standard numbers
+  after:
+  - s1

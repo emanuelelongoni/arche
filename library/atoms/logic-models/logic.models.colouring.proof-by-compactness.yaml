@@ -1,0 +1,39 @@
+id: logic.models.colouring.proof-by-compactness
+kind: proof
+cluster: logic-models
+status: draft
+title: Write the colouring as a theory
+gist: Give a name to every vertex, and let the sentences say that neighbours have different colours.
+body: |-
+  *The idea*
+
+  A colouring is a model of a theory, and each sentence of the theory speaks only of one or two vertices.
+
+  *The argument*
+
+  *Step 1.* The graph has a colouring. Take a constant $c_v$ for each vertex $v$ and relation symbols $F_1,\ldots,F_k$ with one place. Let $T$ consist of the sentences "exactly one of $F_1(c_v),\ldots,F_k(c_v)$ is true" for each $v$, and $\neg(F_j(c_v)\wedge F_j(c_w))$ for each edge $vw$ and each $j$. A finite part of $T$ mentions only finitely many vertices. A colouring of the subgraph on them gives a model of this part. By [[logic.models.compactness]] $T$ has a model. Give $v$ the colour $j$ for which $F_j(c_v)$ is true in it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.colouring
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find a model of all conditions together.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The graph has a colouring.
+  title: The theory
+hypotheses:
+- hypothesis: Finite subgraphs can be coloured.
+  used_in:
+  - s1
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1

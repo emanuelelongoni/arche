@@ -1,0 +1,53 @@
+id: logic.models.vaught.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Move both models to the same size
+gist: A sentence that is not decided would be true in one model and false in another, and both can be made equally
+  large.
+body: |-
+  *The idea*
+
+  Isomorphic structures have the same true sentences, and so have a structure and its elementary substructures.
+
+  *The argument*
+
+  *Step 1.* $T$ is complete. Suppose that neither $\varphi$ nor $\neg\varphi$ follows from $T$. So there are models $M$ of $T\cup\{\neg\varphi\}$ and $M'$ of $T\cup\{\varphi\}$. Both are infinite. By [[logic.models.lowenheim-skolem]] there are models $N$ and $N'$ with $\kappa$ elements that are elementarily equivalent to $M$ and to $M'$: use part (a) or (b), according to the size. By assumption $N\cong N'$. But $\varphi$ is false in $N$ and true in $N'$.
+
+  *Step 2.* The two examples satisfy the assumptions for $\kappa=\aleph_0$. Both properties can be written as sets of sentences, together with the sentence that there is an element, which holds in every structure. Models are infinite. Use [[logic.models.dense-orders]] and [[logic.models.random-graph]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.vaught
+requires:
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Find models of the given size.
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: Know that countable dense orders are isomorphic.
+- atom: logic.models.random-graph
+  capability: apply
+  reason: Know that the countable random graph is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is complete.
+  title: Two models of the same size
+- id: s2
+  output: The two examples satisfy the assumptions for $\kappa=\aleph_0$.
+  title: The examples
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ has no finite model.
+  used_in:
+  - s1
+- hypothesis: Models with $\kappa$ elements are isomorphic.
+  used_in:
+  - s1

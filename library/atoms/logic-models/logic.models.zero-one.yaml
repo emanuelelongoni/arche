@@ -1,0 +1,18 @@
+id: logic.models.zero-one
+kind: statement
+cluster: logic-models
+status: draft
+title: The zero-one law for graphs
+gist: Every sentence about graphs is true in almost all finite graphs or false in almost all.
+body: Let $\varphi$ be a sentence in the language with one relation symbol for "is joined to". Let $p_n(\varphi)$
+  be the share of those graphs with the vertices $1,\ldots,n$ in which $\varphi$ is true, among all $2^{\binom n2}$
+  graphs. Then $p_n(\varphi)$ tends to $1$ or to $0$ for $n\to\infty$. It tends to $1$ exactly if $\varphi$ is true
+  in the countable random graph $R$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.random-graph
+  capability: read
+  reason: Know the extension property.

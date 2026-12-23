@@ -1,0 +1,53 @@
+id: logic.models.dense-orders.proof-by-halving
+kind: proof
+cluster: logic-models
+status: draft
+title: Put the elements on the binary fractions
+gist: In each gap take the first element of the list and give it the middle of the corresponding interval.
+body: |-
+  *The idea*
+
+  It is enough to compare every such set with one fixed set. Take the set $D$ of all fractions $\frac k{2^n}$ with $0<k<2^n$. They arise from the interval from $0$ to $1$ by halving again and again.
+
+  *The argument*
+
+  Let $A$ be a set as in the theorem, with a list $a_1,a_2,\ldots$ of its elements, each occurring once.
+
+  *Step 1.* In stage $n\ge1$ the $2^{n-1}$ fractions $\frac k{2^n}$ with odd $k$ get elements of $A$ such that the order is preserved. In stage $1$ give $\frac12$ the element $a_1$. After stage $n$ all fractions $\frac k{2^n}$ with $0<k<2^n$ have elements. They divide the rest of $A$ into $2^n$ parts: the elements below all of them, those between two neighbours, and those above all of them. Each part is not empty, because $A$ is dense and has no ends. In stage $n+1$ take in each part the element with the smallest number in the list, and give it to the fraction in the middle between the two neighbours, where $0$ and $1$ count as the outer neighbours.
+
+  *Step 2.* Every element $a_m$ is used in one of the first $m$ stages. As long as $a_m$ is not used, it lies in one part in each stage, and the element that is used in this part has a smaller number than $m$. The elements used in this way are different in different stages. There are only $m-1$ smaller numbers.
+
+  *Step 3.* The set $A$ is isomorphic to $D$, so any two such sets are isomorphic. By the first step every fraction in $D$ gets an element, and by the second step every element is used. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.dense-orders
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In stage $n\ge1$ the $2^{n-1}$ fractions $\frac k{2^n}$ with odd $k$ get elements of $A$ such that the
+    order is preserved.
+  title: The map
+- id: s2
+  output: Every element $a_m$ is used in one of the first $m$ stages.
+  title: It is defined everywhere
+  after:
+  - s1
+- id: s3
+  output: The set $A$ is isomorphic to $D$, so any two such sets are isomorphic.
+  title: All binary fractions
+  after:
+  - s1
+hypotheses:
+- hypothesis: The set is dense and has no ends.
+  used_in:
+  - s1
+- hypothesis: The set is countable.
+  used_in:
+  - s1
+  - s2

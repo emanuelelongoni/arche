@@ -1,0 +1,45 @@
+id: logic.models.dense-orders.proof-back-and-forth
+kind: proof
+cluster: logic-models
+status: draft
+title: Back and forth
+gist: Extend a finite partial isomorphism alternately by the next element of the first and of the second set.
+body: |-
+  *The idea*
+
+  Build the map step by step. At each step it is defined for finitely many elements and preserves the order. If one took elements only from the first set, the map might not become surjective. So one goes back and forth.
+
+  *The argument*
+
+  Let $A=\{a_1,a_2,\ldots\}$ and $B=\{b_1,b_2,\ldots\}$.
+
+  *Step 1.* Let $f:A_0\to B_0$ be an order-preserving bijection between finite subsets of $A$ and $B$, and let $a\in A$. Then $f$ can be extended to an order-preserving bijection between finite subsets with $a$ in the first one. We may assume $a\notin A_0$. The set $A_0$ is divided into the elements below $a$ and those above $a$. Their images are two finite sets in $B$, and every element of the first one is below every element of the second one. As $B$ is dense and has no ends, there is $b\in B$ between the two sets. This is also correct if one of them is empty. Let $f(a)=b$. By symmetry the same holds for a given $b\in B$.
+
+  *Step 2.* The sets $A$ and $B$ are isomorphic. Begin with the empty map. By the first step extend it to $a_1$, then such that $b_1$ is a value, then to $a_2$, then to the value $b_2$, and so on. The union of all these maps is defined on $A$, has every element of $B$ as a value, and preserves the order. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.dense-orders
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f:A_0\to B_0$ be an order-preserving bijection between finite subsets of $A$ and $B$, and let $a\in
+    A$.
+  title: One more element
+- id: s2
+  output: The sets $A$ and $B$ are isomorphic.
+  title: The isomorphism
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets are dense and have no ends.
+  used_in:
+  - s1
+- hypothesis: The sets are countable.
+  used_in:
+  - s2

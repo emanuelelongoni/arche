@@ -1,0 +1,24 @@
+id: logic.models.false-ax-rational.witness
+kind: witness
+cluster: logic-models
+status: draft
+title: Cubes
+gist: Different rational numbers have different cubes, but two is not a cube.
+body: |-
+  Let $f(x)=x^3$. If $x<y$, then $x^3<y^3$. So $f$ is injective. But $2$ is not the cube of a rational number: if $2=\frac{a^3}{b^3}$, then $a^3=2b^3$, and the exponent of $2$ in the prime factorisation is divisible by $3$ on the left and not on the right.
+
+  *What is true*
+
+  The theorem holds for algebraically closed fields and for finite fields. An algebraic closure of $\mathbb Q$ contains the missing values, but there $f$ is no longer injective.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: logic.models.false-ax-rational
+requires:
+- atom: logic.models.false-ax-rational
+  capability: read
+  reason: Test the claim on a power.
+parts:
+- id: what-is-true
+  title: What is true

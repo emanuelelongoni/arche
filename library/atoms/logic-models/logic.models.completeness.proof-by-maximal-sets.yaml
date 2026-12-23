@@ -1,0 +1,48 @@
+id: logic.models.completeness.proof-by-maximal-sets
+kind: proof
+cluster: logic-models
+status: draft
+title: A largest set without contradiction
+gist: If a formula cannot be derived, extend the premises as far as possible without deriving it, and read off a
+  valuation.
+body: |-
+  *The idea*
+
+  A valuation is a set of formulas, those that are true. It contains exactly one of $B$ and $\neg B$ for each $B$. So try to find such a set that contains $\Gamma$ and not $A$.
+
+  *The argument*
+
+  Here $\Gamma$ may be infinite.
+
+  *Step 1.* If $\Gamma\vdash A$, then $\Gamma\models A$. The axioms are tautologies, as one checks with the values of $A,B,C$. If $B$ and $B\to C$ are true, $C$ is true.
+
+  *Step 2.* If $\Gamma\vdash A$ is false, there is a set $\Delta\supseteq\Gamma$ from which $A$ cannot be derived and such that $\Delta\cup\{B\}\vdash A$ for every formula $B\notin\Delta$. There are only countably many formulas $B_1,B_2,\ldots$ Let $\Delta_0=\Gamma$. Let $\Delta_n=\Delta_{n-1}\cup\{B_n\}$ if $A$ cannot be derived from this set, and $\Delta_n=\Delta_{n-1}$ otherwise. Let $\Delta=\bigcup\Delta_n$. A derivation uses only finitely many formulas of $\Delta$, so $A$ cannot be derived from $\Delta$.
+
+  *Step 3.* Let $v(p_i)$ be true exactly if $p_i\in\Delta$; then every formula $B$ is true for $v$ exactly if $B\in\Delta$. So $\Gamma\models A$ is false. First, every formula that can be derived from $\Delta$ is in $\Delta$, since otherwise one could derive $A$ from $\Delta$. Second, exactly one of $B$ and $\neg B$ is in $\Delta$. If both were, one could derive $A$ by [[logic.models.deduction]] (b). If neither were, then $\Delta\vdash B\to A$ and $\Delta\vdash\neg B\to A$, so $\Delta\vdash A$ by (d). Third, $B\to C$ is in $\Delta$ exactly if $B\notin\Delta$ or $C\in\Delta$. If $B\to C$ and $B$ are in $\Delta$, so is $C$. If $\neg B\in\Delta$ or $C\in\Delta$, then $B\to C$ can be derived. So the claim follows by induction on the length of the formula. As $A\notin\Delta$ and $\Gamma\subseteq\Delta$, the valuation $v$ makes $\Gamma$ true and $A$ false. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.completeness
+requires:
+- atom: logic.models.deduction
+  capability: apply
+  reason: Work with derivations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Gamma\vdash A$, then $\Gamma\models A$.
+  title: Derivable formulas are true
+- id: s2
+  output: If $\Gamma\vdash A$ is false, there is a set $\Delta\supseteq\Gamma$ from which $A$ cannot be derived
+    and such that $\Delta\cup\{B\}\vdash A$ for every formula $B\notin\Delta$.
+  title: A largest set
+- id: s3
+  output: Let $v(p_i)$ be true exactly if $p_i\in\Delta$; then every formula $B$ is true for $v$ exactly if $B\in\Delta$.
+  title: The valuation
+  after:
+  - s2

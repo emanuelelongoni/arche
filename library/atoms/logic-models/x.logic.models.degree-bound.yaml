@@ -1,0 +1,26 @@
+id: x.logic.models.degree-bound
+kind: problem
+cluster: logic-models
+status: draft
+title: A bound that nobody computes
+gist: Use compactness to show that a bound for polynomials depends only on their degrees.
+body: Let $n,m,d\ge1$. Show that there is a number $r$ that depends only on $n,m,d$ such that for every algebraically
+  closed field $K$ and all polynomials $f_1,\ldots,f_m\in K[x_1,\ldots,x_n]$ of degree at most $d$ without a common
+  zero in $K^n$ there are $g_1,\ldots,g_m$ of degree at most $r$ with $g_1f_1+\cdots+g_mf_m=1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Know the compactness theorem.
+- atom: geo.vanish.strong
+  capability: read
+  reason: Know Hilbert's theorem on zeros.
+exercises:
+- atom: logic.models.compactness
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

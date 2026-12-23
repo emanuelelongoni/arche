@@ -1,0 +1,41 @@
+id: logic.models.games.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Small distances are copied, large ones stay large
+gist: With r rounds left the second player keeps all distances equal that are smaller than two to the r.
+body: |-
+  *The idea*
+
+  A quantifier is a move: whoever claims that some $x$ exists has to show one. In an ordered set one can detect a difference between two long intervals only by halving them again and again.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We show more: if the second player can still win from the position $a_1,\ldots,a_k;b_1,\ldots,b_k$ with $r$ rounds to go, then $M\models\varphi(a_1,\ldots,a_k)$ exactly if $N\models\varphi(b_1,\ldots,b_k)$ for every formula $\varphi$ of depth at most $r$. For atomic formulas this holds, since $a_i\mapsto b_i$ is an isomorphism. The claim passes to $\neg\varphi$ and $\varphi\wedge\psi$. Let $\varphi=\exists x\,\psi$ with $\psi$ of depth at most $r-1$, and let $M\models\psi(a_1,\ldots,a_k,a)$. If the first player chooses $a$, the second player has an answer $b$ from which the game can still be won. By induction on $r$ $N\models\psi(b_1,\ldots,b_k,b)$. The other direction is the same.
+
+  *Step 2.* Part (b) holds. Let $M=\{1,\ldots,m\}$ and $N=\{1,\ldots,m'\}$, and add the points $0$ and $m+1$, and $0$ and $m'+1$, as if they had been chosen before the game. The second player keeps the following condition with $r$ rounds to go: the chosen points are in the same order, and for neighbouring chosen points the distances $d$ in $M$ and $d'$ in $N$ are equal or both at least $2^r$. At the beginning $r=n$ and both distances are at least $2^n$. Let the first player choose a point that divides $d$ into $d_1+d_2$. If $d=d'$, copy it. Otherwise $d,d'\ge2^r$. If $d_1<2^{r-1}$, the second player takes $d_1'=d_1$. Then $d_2$ and $d_2'$ are both larger than $2^{r-1}$. If $d_2<2^{r-1}$, do the same from the other end. If both are at least $2^{r-1}$, take $d_1'=2^{r-1}$. Then $d_2'\ge2^{r-1}$. So the condition holds with $r-1$. A point that was chosen before is answered with the corresponding one. At the end the order is the same.
+
+  *Step 3.* Part (c) holds. Let $\varphi$ be such a sentence, of depth $n$. By (a) and (b) it has the same truth value in the ordered sets with $2^n$ and with $2^n+1$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.games
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Formulas and moves
+- id: s2
+  output: Part (b) holds.
+  title: Ordered sets
+- id: s3
+  output: Part (c) holds.
+  title: Even and odd
+  after:
+  - s1
+  - s2

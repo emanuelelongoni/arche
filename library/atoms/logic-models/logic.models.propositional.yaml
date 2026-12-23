@@ -1,0 +1,24 @@
+id: logic.models.propositional
+kind: definition
+cluster: logic-models
+status: draft
+title: A calculus for propositions
+gist: Three patterns of axioms and one rule are enough to write formal proofs with not and if-then.
+body: |-
+  *Propositional formulas* are built from variables $p_1,p_2,\ldots$ with $\neg$ and $\to$. A *valuation* $v$ gives each variable the value true or false. This determines a value for each formula: $\neg A$ is true if $A$ is false, and $A\to B$ is false only if $A$ is true and $B$ is false.
+
+  A formula $A$ *follows* from a set $\Gamma$ of formulas, $\Gamma\models A$, if $A$ is true for every valuation for which all formulas in $\Gamma$ are true. If $\Gamma$ is empty, $A$ is called a *tautology*.
+
+  The *axioms* are all formulas of the forms
+
+  (1) $A\to(B\to A)$,
+
+  (2) $(A\to(B\to C))\to((A\to B)\to(A\to C))$,
+
+  (3) $(\neg A\to\neg B)\to(B\to A)$.
+
+  A *derivation* of $A$ from $\Gamma$ is a finite sequence of formulas that ends with $A$, in which each member is an axiom, an element of $\Gamma$, or a formula $C$ for which there are $B$ and $B\to C$ earlier in the sequence. If there is one, we write $\Gamma\vdash A$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

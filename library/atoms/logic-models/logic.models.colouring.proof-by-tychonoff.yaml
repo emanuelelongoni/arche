@@ -1,0 +1,39 @@
+id: logic.models.colouring.proof-by-tychonoff
+kind: proof
+cluster: logic-models
+status: draft
+title: A product of finite spaces
+gist: All colourings form a compact space, and each edge excludes an open set.
+body: |-
+  *The idea*
+
+  A set of closed conditions in a compact space can be satisfied together if any finitely many of them can.
+
+  *The argument*
+
+  *Step 1.* The graph has a colouring. Let $X$ be the set of all maps $V\to\{1,\ldots,k\}$, as a product of finite discrete spaces. It is compact by [[top.compact.tychonoff]]. For an edge $e=vw$ the set $X_e=\{f:f(v)\ne f(w)\}$ is closed, because it depends only on two coordinates. For finitely many edges the $X_e$ have a common element: colour the finite subgraph that consists of these edges and their ends, and give the other vertices any colour. So all $X_e$ have a common element. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.colouring
+requires:
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Know that a product of finite spaces is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The graph has a colouring.
+  title: Closed conditions
+hypotheses:
+- hypothesis: Finite subgraphs can be coloured.
+  used_in:
+  - s1
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1

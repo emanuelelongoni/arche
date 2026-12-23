@@ -1,0 +1,24 @@
+id: ring.valuations.dedekind
+kind: statement
+cluster: ring-valuations
+status: draft
+title: Three descriptions of Dedekind domains
+gist: Factorisation of ideals, division by ideals, and three properties of the ring are the same condition.
+body: |-
+  Let $R$ be a domain with the field of fractions $K$, and suppose that $R$ is not a field. A *fractional ideal* is an $R$-submodule $I\ne0$ of $K$ with $dI\subseteq R$ for some $d\ne0$ in $R$. It is *invertible* if $IJ=R$ for some fractional ideal $J$. Then $J=\{x\in K:xI\subseteq R\}$, and we write $J=I^{-1}$. The following are equivalent.
+
+  (a) $R$ is a Dedekind domain.
+
+  (b) Every ideal $I\ne0$ of $R$ is invertible.
+
+  (c) Every ideal $I\ne0$ of $R$ is a product of prime ideals.
+
+  If they hold, the fractional ideals form a group, and $I\subseteq J$ is equivalent to $I=JL$ with an ideal $L$ of $R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.dedekind
+  capability: read
+  reason: Know Dedekind domains and the factorisation of ideals.

@@ -1,0 +1,40 @@
+id: ring.valuations.two-generators.proof
+kind: proof
+cluster: ring-valuations
+status: draft
+title: Avoid finitely many prime ideals
+gist: Choose an element of the ideal that is not divisible by an additional factor at any of the finitely many important
+  primes.
+body: |-
+  *The idea*
+
+  Part (b) contains the others. One wants $b\in I$ with $b\notin IP_i$ for all $i$.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. Let the $P_i$ be different and let $J_i=I\prod_{j\ne i}P_j$. Then $J_i\not\subseteq IP_i$: otherwise $\prod_{j\ne i}P_j\subseteq P_i$ after cancelling $I$, and some $P_j\subseteq P_i$, although both are maximal and different. Choose $b_i\in J_i$ with $b_i\notin IP_i$, and let $b=b_1+\cdots+b_k$. For $j\ne i$ we have $b_j\in IP_i$. So $b\in I$ and $b\notin IP_i$ for all $i$. So $(b)=IL$, and $L\not\subseteq P_i$, since otherwise $b\in IP_i$.
+
+  *Step 2.* Parts (a) and (c) hold. Let $(a)=IJ$, and let $P_1,\ldots,P_k$ be the prime ideals that contain $J$. There are finitely many, since they are factors of $J$. Take $b$ as in (b). No maximal ideal contains $J+L$, so $(a,b)=IJ+IL=I(J+L)=I$. If $P_1,\ldots,P_k$ are all nonzero prime ideals, $L=R$ and $I=(b)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.valuations.two-generators
+requires:
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Divide ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Avoiding primes
+- id: s2
+  output: Parts (a) and (c) hold.
+  title: The consequences
+  after:
+  - s1

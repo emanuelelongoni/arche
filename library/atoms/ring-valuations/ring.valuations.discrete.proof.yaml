@@ -1,0 +1,34 @@
+id: ring.valuations.discrete.proof
+kind: proof
+cluster: ring-valuations
+status: draft
+title: A least positive value
+gist: Growing chains of ideals are falling chains of positive values, and if these stop, every value is a multiple
+  of the least one.
+body: |-
+  *The idea*
+
+  A larger principal ideal has a smaller value.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b), and (b) implies (c). Let the values be integers and $I\ne0$ an ideal. The values of its elements are integers $\ge0$, so there is a least one, $v(a)$. Then $a$ divides all elements of $I$, and $I=(a)$. The second implication is clear.
+
+  *Step 2.* (c) implies (a). Every nonempty set of positive elements of $\Gamma$ has a least element: otherwise there are $x_i\in R$ with $v(x_1)>v(x_2)>\cdots$, and $(x_1)\subset(x_2)\subset\cdots$ is an infinite chain. As $R$ is not a field, there are positive elements. Let $\gamma$ be the least one, and let $\alpha>0$. The set of the elements $\alpha-n\gamma$ with $n\ge0$ that are positive has a least element $\alpha-n\gamma$. Then $\alpha-(n+1)\gamma\le0$. So $0<\alpha-n\gamma\le\gamma$, and as $\gamma$ is the least positive element, $\alpha=(n+1)\gamma$. So $\Gamma=\mathbb Z\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.valuations.discrete
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b), and (b) implies (c).
+  title: Integers as values
+- id: s2
+  output: (c) implies (a).
+  title: Noetherian rings

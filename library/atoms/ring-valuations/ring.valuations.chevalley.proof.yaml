@@ -1,0 +1,54 @@
+id: ring.valuations.chevalley.proof
+kind: proof
+cluster: ring-valuations
+status: draft
+title: A largest extension is a valuation ring
+gist: If neither an element nor its inverse could be added, two equations of least degree would contradict each
+  other.
+body: |-
+  *The idea*
+
+  Look at all pairs of a ring between $A$ and $K$ and an extension of $\varphi$ to it.
+
+  *The argument*
+
+  *Step 1.* There is a pair $(V,\psi)$ that cannot be extended further, and the kernel $\mathfrak m$ of $\psi$ is the only maximal ideal of $V$. The union of a chain of pairs is a pair. So Zorn's lemma applies. If $s\in V$ and $\psi(s)\ne0$, then $\psi$ extends to $V[s^{-1}]$ by $\psi(as^{-n})=\psi(a)\psi(s)^{-n}$. So $s^{-1}\in V$. So all elements outside $\mathfrak m$ are units.
+
+  *Step 2.* Let $x\in K$, $x\ne0$. Then $\mathfrak mV[x]\ne V[x]$ or $\mathfrak mV[x^{-1}]\ne V[x^{-1}]$. Otherwise there are equations
+  $$1=a_0+a_1x+\cdots+a_px^p,\qquad1=b_0+b_1x^{-1}+\cdots+b_qx^{-q}$$
+  with $a_i,b_j\in\mathfrak m$ and least possible $p$ and $q$. Then $p,q\ge1$. Let $p\ge q$; the other case is similar. As $1-b_0$ is a unit, $1=c_1x^{-1}+\cdots+c_qx^{-q}$ with $c_j\in\mathfrak m$. Multiply by $a_px^p$, and replace the last member of the first equation by $a_pc_1x^{p-1}+\cdots+a_pc_qx^{p-q}$. This gives an equation with a smaller $p$, a contradiction.
+
+  *Step 3.* Part (a) holds. By the second step we may assume $\mathfrak mV[x]\ne V[x]$, after replacing $x$ by $x^{-1}$ if necessary. Let $\mathfrak n\supseteq\mathfrak mV[x]$ be a maximal ideal of $V[x]$. Then $\mathfrak n\cap V=\mathfrak m$. The field $V[x]/\mathfrak n$ is generated as a ring by $k=V/\mathfrak m$ and one element $\bar x$. So $\bar x$ is algebraic over $k$, because a polynomial ring $k[X]$ is not a field. The embedding $k\to\Omega$ given by $\psi$ extends to $k(\bar x)$, since $\Omega$ is algebraically closed. So $\psi$ extends to $V[x]$, and $x\in V$. So for each $x\ne0$ in $K$ we have $x\in V$ or $x^{-1}\in V$.
+
+  *Step 4.* Part (b) holds. Valuation rings are integrally closed, so they contain the integral closure. Let $x\in K$ not be integral over $A$. Then $x\notin A[x^{-1}]$, since an equation $x=a_0+a_1x^{-1}+\cdots+a_mx^{-m}$ multiplied by $x^m$ would show that $x$ is integral. So $x^{-1}$ is not a unit in $A[x^{-1}]$, and it lies in a maximal ideal $\mathfrak n$. Apply (a) to $A[x^{-1}]\to A[x^{-1}]/\mathfrak n\subseteq\Omega$ with an algebraic closure $\Omega$. The valuation ring $V$ contains $A$, and $x^{-1}$ lies in its maximal ideal. So $x\notin V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.valuations.chevalley
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a pair $(V,\psi)$ that cannot be extended further, and the kernel $\mathfrak m$ of $\psi$ is
+    the only maximal ideal of $V$.
+  title: A largest extension
+- id: s2
+  output: Let $x\in K$, $x\ne0$.
+  title: An element or its inverse
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Adding an element
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Integral elements
+  after:
+  - s3

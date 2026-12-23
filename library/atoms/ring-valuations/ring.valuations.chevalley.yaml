@@ -1,0 +1,24 @@
+id: ring.valuations.chevalley
+kind: statement
+cluster: ring-valuations
+status: draft
+title: Extending a homomorphism as far as possible
+gist: Every homomorphism from a subring of a field to an algebraically closed field can be extended to a valuation
+  ring.
+body: |-
+  Let $K$ be a field and $A\subseteq K$ a subring.
+
+  (a) (Chevalley) Let $\varphi:A\to\Omega$ be a homomorphism to an algebraically closed field. There is a valuation ring $V$ with $A\subseteq V\subseteq K$ and the field of fractions $K$, and an extension of $\varphi$ to a homomorphism $V\to\Omega$ whose kernel is the maximal ideal of $V$.
+
+  (b) The integral closure of $A$ in $K$ is the intersection of all valuation rings $V$ with $A\subseteq V\subseteq K$ and the field of fractions $K$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation-ring
+  capability: read
+  reason: Know valuation rings.
+- atom: ring.comm.integral-closure
+  capability: read
+  reason: Know the integral closure.

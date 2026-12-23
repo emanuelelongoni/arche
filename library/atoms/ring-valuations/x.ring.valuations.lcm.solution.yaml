@@ -1,0 +1,39 @@
+id: x.ring.valuations.lcm.solution
+kind: solution
+cluster: ring-valuations
+status: draft
+title: Compare exponents
+gist: Sum and intersection correspond to the minimum and the maximum of the exponents.
+body: |-
+  *The answer*
+
+  Both equations follow from equations for minima and maxima of integers.
+
+  *The argument*
+
+  *Step 1.* For a prime ideal $P\ne0$ let $v_P(I)$ be the exponent of $P$ in the factorisation of $I$. Then $v_P(I+J)=\min(v_P(I),v_P(J))$ and $v_P(I\cap J)=\max(v_P(I),v_P(J))$. By [[ring.valuations.dedekind]] $I\subseteq J$ is equivalent to $v_P(I)\ge v_P(J)$ for all $P$. The ideal $I+J$ is the smallest one that contains $I$ and $J$, so its exponents are the largest ones that are at most both. The argument for $I\cap J$ is the same with the order reversed.
+
+  *Step 2.* Both equations hold. For integers $a,b,c$ we have $\min(a,b)+\max(a,b)=a+b$ and $\max(a,\min(b,c))=\min(\max(a,b),\max(a,c))$. For the second one note that both sides are $a$ if $a\ge\min(b,c)$, and otherwise $\min(b,c)$. Ideals with the same exponents are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.valuations.lcm
+requires:
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Translate inclusion into an inequality of exponents.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a prime ideal $P\ne0$ let $v_P(I)$ be the exponent of $P$ in the factorisation of $I$.
+  title: Exponents
+- id: s2
+  output: Both equations hold.
+  title: The two equations
+  after:
+  - s1

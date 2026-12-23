@@ -1,0 +1,43 @@
+id: logic.real.adjoin-i.proof-by-symmetric-functions
+kind: proof
+cluster: logic-real
+status: draft
+title: Sums and products of two roots
+gist: Combine the roots in pairs so that the degree loses one factor two each time.
+body: |-
+  *The idea*
+
+  (Laplace) A polynomial of degree $d$ has $\frac{d(d-1)}2$ pairs of roots. If $d$ is even, this number is divisible by $2$ one time less than $d$.
+
+  *The argument*
+
+  Let $C=R(i)$. As in the first proof every element of $C$ is a square in $C$: for $s^2=a^2+b^2$, $x^2=\frac{s+a}2$ and $y^2=\frac{s-a}2$ one has $(x\pm iy)^2=a+bi$ for one of the signs. So quadratic equations over $C$ can be solved in $C$.
+
+  *Step 1.* Each polynomial $f\in R[X]$ of degree $d\ge1$ has a root in $C$. Let $d=2^mu$ with $u$ odd. Use induction on $m$. For $m=0$ there is a root in $R$. Let $m\ge1$, and let $x_1,\ldots,x_d$ be the roots of $f$ in a larger field that contains $C$. For each integer $t$ let $g_t$ be the polynomial with the roots $x_j+x_k+t\,x_jx_k$ for $j<k$. A permutation of the $x_j$ permutes these numbers. So the coefficients of $g_t$ are symmetric polynomials in the $x_j$ over $R$, and they lie in $R$. The degree of $g_t$ is $2^{m-1}u(d-1)$, and $u(d-1)$ is odd. By induction one of the numbers $x_j+x_k+t\,x_jx_k$ lies in $C$. There are infinitely many $t$ and finitely many pairs. So for one pair this holds for two different $t$. Then $x_jx_k$ and $x_j+x_k$ lie in $C$, and $x_j$ is a root of a quadratic polynomial over $C$. So $x_j\in C$.
+
+  *Step 2.* Each polynomial $f\in C[X]$ of positive degree has a root in $C$. Let $\bar f$ be the polynomial with the conjugate coefficients. Then $f\bar f\in R[X]$ has a root $z\in C$ by the first step. So $f(z)=0$ or $\bar f(z)=0$, and in the second case $f(\bar z)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.adjoin-i
+compares:
+- logic.real.adjoin-i.proof
+requires:
+- atom: fld.galois.closure
+  capability: read
+  reason: Know splitting fields.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each polynomial $f\in R[X]$ of degree $d\ge1$ has a root in $C$.
+  title: Real polynomials
+- id: s2
+  output: Each polynomial $f\in C[X]$ of positive degree has a root in $C$.
+  title: All polynomials
+  after:
+  - s1

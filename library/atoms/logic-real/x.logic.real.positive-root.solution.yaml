@@ -1,0 +1,37 @@
+id: x.logic.real.positive-root.solution
+kind: solution
+cluster: logic-real
+status: draft
+title: Three cases for the constant term
+gist: The sign of the product of the roots decides which other conditions are needed.
+body: |-
+  *The answer*
+
+  $q<0\ \vee\ (p<0\wedge p^2-4q\ge0)$.
+
+  *The argument*
+
+  *Step 1.* If $q<0$, both formulas are true. The polynomial is negative at $0$ and positive at $1+|p|+|q|$. By (b) of [[logic.real.closed]] it has a positive root.
+
+  *Step 2.* If $q\ge0$, a positive root exists if and only if $p<0$ and $p^2-4q\ge0$. If $x>0$ is a root, then $(2x+p)^2=p^2-4q\ge0$ and $px=-x^2-q<0$, so $p<0$. Conversely, if $p<0$ and $p^2-4q=s^2$ with $s\ge0$, then $x=\frac{s-p}2$ is a positive root. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.real.positive-root
+requires:
+- atom: logic.real.closed
+  capability: apply
+  reason: Know that nonnegative elements are squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $q<0$, both formulas are true.
+  title: A negative product
+- id: s2
+  output: If $q\ge0$, a positive root exists if and only if $p<0$ and $p^2-4q\ge0$.
+  title: A product that is not negative

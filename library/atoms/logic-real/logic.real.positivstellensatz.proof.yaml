@@ -1,0 +1,62 @@
+id: logic.real.positivstellensatz.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Cones in a ring
+gist: A largest cone in the ring of polynomials leads to an ordered field, and in its real closure the system has
+  a solution.
+body: |-
+  *The idea*
+
+  Call a subset $P$ of a commutative ring $A$ a cone if it is closed under addition and multiplication, contains all squares, and $-1\notin P$. The set $T$ is closed under addition and multiplication and contains all squares.
+
+  *The argument*
+
+  *Step 1.* Let $P$ be a largest cone in $A$. Then $P\cup-P=A$, and $I=P\cap-P$ is a prime ideal. If $a\notin P$, then $P+aP$ is closed under both operations and larger than $P$. So $-1=p+aq$ with $p,q\in P$. If also $-a\notin P$, then $-1=p'-aq'$ with $p',q'\in P$. Then $-aq=1+p$ and $aq'=1+p'$. The product is $-a^2qq'=1+p''$ with $p''\in P$, so $-1=p''+a^2qq'\in P$, which is false. So $P\cup-P=A$. The set $I$ is closed under addition and under multiplication by $P$ and by $-P$, so it is an ideal. Let $ab\in I$ and $a,b\notin I$. After a change of signs $a,b\notin P$. Then $-aq=1+p$ and $-bq'=1+p'$ as before, and $abqq'=1+p''$. So $-1=p''-abqq'\in P$, which is false.
+
+  *Step 2.* Part (a) holds. If $-1\in T$, then $W$ is empty, since elements of $T$ are $\ge0$ on $W$. Let $-1\notin T$. By Zorn's lemma $T$ lies in a largest cone $P$. Let $K$ be the field of fractions of $A/I$. By the first step $\frac{\bar a}{\bar b}\ge0\Leftrightarrow ab\in P$ defines an order of $K$. Let $S$ be a real closure of $K$. It contains $R$, and its order extends the one of $R$. The classes $x_j$ of the $X_j$ satisfy $g_i(x)\ge0$ in $S$, because $g_i\in P$. By [[logic.real.transfer]] there is $x\in R^n$ with all $g_i(x)\ge0$. So $W$ is not empty.
+
+  *Step 3.* Part (b) holds. If $pf=1+q$, then $p(x)f(x)\ge1$ and $p(x)\ge0$ on $W$, so $f(x)>0$. Conversely let $f>0$ on $W$. Then the system $g_1\ge0,\ldots,g_m\ge0,-f\ge0$ has no solution. By (a) $-1=q-pf$ with $p,q\in T$.
+
+  *Step 4.* Part (c) holds. If $pf=f^{2k}+q$ and $f(x)<0$ for some $x\in W$, then the left side is $\le0$ at $x$ and the right side is positive. Conversely let $f\ge0$ on $W$. We may assume $f\ne0$. Add a variable $Y$. The system $g_i\ge0$, $-f\ge0$, $-(fY-1)^2\ge0$ has no solution, because at a solution $f(x)\le0$ and $f(x)\ne0$. By (a) there are $p,q,r$ with
+  $$-1=q-pf-r(fY-1)^2,$$
+  where $p$ and $q$ are sums as in $T$, but with squares in $A[Y]$. Insert $Y=\frac1f$ and multiply by a high even power $f^{2k}$. The squares become squares in $A$. So $-f^{2k}=q_1-p_1f$ with $p_1,q_1\in T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.positivstellensatz
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a largest cone.
+- atom: logic.real.closure
+  capability: apply
+  reason: Embed an ordered field in a real closed one.
+- atom: logic.real.transfer
+  capability: apply
+  reason: Find a solution in the small field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $P$ be a largest cone in $A$.
+  title: Largest cones in a ring
+- id: s2
+  output: Part (a) holds.
+  title: No solution
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Positive functions
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Functions without negative values
+  after:
+  - s2

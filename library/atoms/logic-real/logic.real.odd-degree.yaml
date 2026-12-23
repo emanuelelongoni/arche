@@ -1,0 +1,21 @@
+id: logic.real.odd-degree
+kind: statement
+cluster: logic-real
+status: draft
+title: Extending an order
+gist: An order survives if one adds the root of a positive element or a root of an irreducible polynomial of odd
+  degree.
+body: |-
+  Let $K$ be an ordered field.
+
+  (a) If $a\in K$, $a>0$, the order extends to $K(\sqrt a)$.
+
+  (b) If $f\in K[X]$ is irreducible of odd degree, the order extends to $K[X]/(f)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.orders
+  capability: read
+  reason: Know when an order extends.

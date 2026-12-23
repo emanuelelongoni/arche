@@ -1,0 +1,26 @@
+id: logic.real.closed
+kind: statement
+cluster: logic-real
+status: draft
+title: Real closed fields
+gist: Several natural properties that the field of real numbers has turn out to be the same property.
+body: |-
+  Let $R$ be an ordered field. The following are equivalent.
+
+  (a) The field $R(i)$ is algebraically closed.
+
+  (b) If $f\in R[X]$ and $a<b$ in $R$ with $f(a)<0<f(b)$ or $f(a)>0>f(b)$, then $f(c)=0$ for some $c$ with $a<c<b$.
+
+  (c) Each positive element of $R$ is a square, and each polynomial of odd degree over $R$ has a root in $R$.
+
+  (d) The order does not extend to any algebraic extension $L\ne R$.
+
+  Then $R$ is called *real closed*. In this case the order is the only one of $R$: an element is $\ge0$ exactly if it is a square. The irreducible polynomials over $R$ have the degree $1$ or are, up to a factor, of the form $(X-a)^2+b^2$ with $b\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.adjoin-i
+  capability: read
+  reason: Know when one square root of minus one is enough.

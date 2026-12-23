@@ -1,0 +1,54 @@
+id: logic.real.closed.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Around the circle
+gist: Each property gives the next one, with factorisation, the behaviour at large values and extension of orders.
+body: |-
+  *The idea*
+
+  Go from (a) to (b), then to (c) and back to (a), and connect (d) at the end.
+
+  *The argument*
+
+  *Step 1.* If (a) holds, the irreducible polynomials are as described, and (b) holds. Let $f$ be irreducible with highest coefficient $1$, and let $u+vi$ with $u,v\in R$ be a root in $R(i)$. If $v=0$, then $f=X-u$. Otherwise $u-vi$ is a root too, and $f=(X-u)^2+v^2$. The values of this polynomial are positive. So if $f\in R[X]$ is an arbitrary polynomial with different signs at $a$ and $b$, some factor $X-c$ of $f$ has different signs there, and $a<c<b$.
+
+  *Step 2.* If (b) holds, then (c) holds. For $a>0$ the polynomial $X^2-a$ is negative at $0$ and positive at $1+a$. Let $f=X^n+a_{n-1}X^{n-1}+\cdots+a_0$ with $n$ odd, and $M=1+\sum|a_j|$. Then $|\sum a_jM^j|\le(M-1)M^{n-1}<M^n$, so $f(M)>0$, and similarly $f(-M)<0$.
+
+  *Step 3.* If (c) holds, then (a) and (d) hold. The first claim is [[logic.real.adjoin-i]]. An algebraic extension $L\ne R$ embeds in the algebraic closure $R(i)$, so it is isomorphic to $R(i)$. There $-1$ is a square, and no order exists.
+
+  *Step 4.* If (d) holds, then (c) holds. If some $a>0$ were no square, or some irreducible polynomial had an odd degree larger than $1$, then by [[logic.real.odd-degree]] the order would extend to a proper extension. A polynomial of odd degree has an irreducible factor of odd degree.
+
+  Finally, if each positive element is a square, the elements $\ge0$ are the squares, and in every other order they are $\ge0$ too. So the orders agree. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.closed
+requires:
+- atom: logic.real.adjoin-i
+  capability: apply
+  reason: Close the circle.
+- atom: logic.real.odd-degree
+  capability: apply
+  reason: Know extensions to which the order extends.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If (a) holds, the irreducible polynomials are as described, and (b) holds.
+  title: From (a) to (b)
+- id: s2
+  output: If (b) holds, then (c) holds.
+  title: From (b) to (c)
+- id: s3
+  output: If (c) holds, then (a) and (d) hold.
+  title: From (c) to (a) and (d)
+  after:
+  - s1
+- id: s4
+  output: If (d) holds, then (c) holds.
+  title: From (d) to (c)

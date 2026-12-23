@@ -1,0 +1,25 @@
+id: logic.real.transfer
+kind: statement
+cluster: logic-real
+status: draft
+title: The same sentences are true
+gist: Every elementary statement about real numbers holds in all real closed fields, and there is a method to decide
+  it.
+body: |-
+  (a) Let $R\subseteq S$ be real closed fields and $\varphi$ a sentence in the language of ordered fields with constants from $R$. Then $\varphi$ is true in $R$ if and only if it is true in $S$.
+
+  (b) A sentence without such constants is true in $\mathbb R$ if and only if it is true in every real closed field.
+
+  (c) There is an algorithm that decides for every such sentence whether it is true in $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.elimination
+  capability: read
+  reason: Know that quantifiers can be removed.
+relations:
+- relation: contrasts-with
+  target: logic.models.closed-fields
+  reason: There the characteristic has to be fixed, and here it is always zero.

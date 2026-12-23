@@ -1,0 +1,61 @@
+id: nt.continued-fractions.hurwitz.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Three failures in a row are impossible
+gist: If two neighbouring convergents are bad, the quotient of their denominators lies above the golden section.
+body: |-
+  *The idea*
+
+  By the formula for the error, a convergent is good exactly if $\alpha_{k+1}+\beta_k$ is larger than $\sqrt5$. Two neighbouring sums of this kind are connected, because both contain the digit between them.
+
+  *The argument*
+
+  *Step 1.* If neither $\frac{p_{k-1}}{q_{k-1}}$ nor $\frac{p_k}{q_k}$ satisfies the inequality in (a), then $\beta_k>\frac{\sqrt5-1}2$. By (a) of [[nt.continued-fractions.error]] we have $\alpha_k+\beta_{k-1}\le\sqrt5$ and $\alpha_{k+1}+\beta_k\le\sqrt5$. Also $\alpha_k=a_k+\frac1{\alpha_{k+1}}$ and $\frac1{\beta_k}=a_k+\beta_{k-1}$. So
+  $$\frac1{\alpha_{k+1}}+\frac1{\beta_k}=\alpha_k+\beta_{k-1}\le\sqrt5.$$
+  Therefore $1=\alpha_{k+1}\cdot\frac1{\alpha_{k+1}}\le(\sqrt5-\beta_k)\bigl(\sqrt5-\frac1{\beta_k}\bigr)$, and this gives $\beta_k+\frac1{\beta_k}\le\sqrt5$. So $\beta_k$ lies between the roots $\frac{\sqrt5\pm1}2$ of $X^2-\sqrt5X+1$. As $\beta_k$ is rational, it is not equal to a root.
+
+  *Step 2.* Part (a) holds. If all three fractions failed, the first step for $k$ and for $k+1$ would give $\beta_k>\frac{\sqrt5-1}2$ and $\beta_{k+1}>\frac{\sqrt5-1}2$. Then
+  $$a_{k+1}=\frac1{\beta_{k+1}}-\beta_k<\frac{\sqrt5+1}2-\frac{\sqrt5-1}2=1,$$
+  but $a_{k+1}\ge1$. Taking $k=1,4,7,\ldots$ we get infinitely many fractions with different denominators.
+
+  *Step 3.* Part (b) holds. Let $\bar\varphi=\frac{1-\sqrt5}2$ be the other root of $X^2-X-1$. For a pair as in (b) write $p=q\varphi+\frac\theta q$ with $|\theta|<\frac1c$. The integer $p^2-pq-q^2=(p-q\varphi)(p-q\bar\varphi)$ is not $0$, because $\varphi$ and $\bar\varphi$ are irrational. So
+  $$1\le\Bigl|\frac\theta q\Bigr|\cdot\Bigl|q\sqrt5+\frac\theta q\Bigr|\le\frac{\sqrt5}c+\frac1{c^2q^2}.$$
+  Since $\frac{\sqrt5}c<1$, this bounds $q$. For each $q$ there are only finitely many $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.hurwitz
+requires:
+- atom: nt.continued-fractions.hurwitz
+  capability: read
+  reason: Know the two claims.
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: Express the error with $\alpha_{k+1}+\beta_k$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If neither $\frac{p_{k-1}}{q_{k-1}}$ nor $\frac{p_k}{q_k}$ satisfies the inequality in (a), then $\beta_k>\frac{\sqrt5-1}2$.
+  title: Two failures bound a quotient
+- id: s2
+  output: Part (a) holds.
+  title: Three failures contradict each other
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The golden ratio allows no more
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $c>\sqrt5$ in (b).
+  used_in:
+  - s3

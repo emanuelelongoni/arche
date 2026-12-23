@@ -1,0 +1,42 @@
+id: nt.continued-fractions.false-digits.witness
+kind: witness
+cluster: nt-continued-fractions
+status: draft
+title: Longer and longer blocks
+gist: Blocks of ones and twos that double in length let the average swing for ever.
+body: |-
+  *The digits*
+
+  For $k\ge1$ let $2^i$ be the largest power of $2$ with $2^i\le k$. Put $a_k=1$ if $i$ is even and $a_k=2$ if $i$ is odd. So the digits come in blocks of the lengths $1,2,4,8,\ldots$, and blocks of ones and of twos alternate:
+  $$1\mid2,2\mid1,1,1,1\mid2,2,2,2,2,2,2,2\mid\cdots$$
+  By [[nt.continued-fractions.every-sequence]] there is an irrational number $\alpha=[0;a_1,a_2,\ldots]$ with these digits.
+
+  *Two averages*
+
+  After the block with $i=2j$ there are $n=2^{2j+1}-1$ digits. The number of ones among them is $1+4+\cdots+4^j=\frac{4^{j+1}-1}3$. The share of the ones tends to $\frac23$, so the average along these $n$ tends to $\frac23+2\cdot\frac13=\frac43$.
+
+  After the block with $i=2j+1$ there are $n=4^{j+1}-1$ digits, and the number of ones is the same. The share of the ones is exactly $\frac13$, so the average is $\frac13+2\cdot\frac23=\frac53$.
+
+  *The conclusion*
+
+  The average has two different limits along two sequences of $n$. It is bounded, so it does not tend to $\infty$, and it has no limit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.continued-fractions.false-digits
+requires:
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: Choose the digits.
+relations:
+- relation: contrasts-with
+  target: ana.ergodic.digits
+  reason: For almost every number the average tends to $\infty$.
+parts:
+- id: the-digits
+  title: The digits
+- id: two-averages
+  title: Two averages
+- id: the-conclusion
+  title: The conclusion

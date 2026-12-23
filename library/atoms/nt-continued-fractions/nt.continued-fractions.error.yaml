@@ -1,0 +1,26 @@
+id: nt.continued-fractions.error
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: The exact error of a convergent
+gist: The distance from a number to its convergent is known exactly, from the digits before and after.
+body: |-
+  Let $\alpha$ be irrational, with the partial quotients $a_k$, the numbers $\alpha_k$ and the convergents $\frac{p_k}{q_k}$ of [[nt.approx.continued-fraction]]. For $k\ge0$ put $\beta_k=\frac{q_{k-1}}{q_k}$.
+
+  (a) For every $k\ge0$
+  $$\Bigl|\alpha-\frac{p_k}{q_k}\Bigr|=\frac1{(\alpha_{k+1}+\beta_k)\,q_k^2}.$$
+
+  (b) We have $\beta_0=0$ and $\frac1{\beta_k}=a_k+\beta_{k-1}$ for $k\ge1$. So $0<\beta_k\le1$ for $k\ge1$ and $\beta_k<1$ for $k\ge2$.
+
+  (c) For every $k\ge0$
+  $$\frac1{(a_{k+1}+2)\,q_k^2}<\Bigl|\alpha-\frac{p_k}{q_k}\Bigr|<\frac1{a_{k+1}\,q_k^2}.$$
+
+  So a convergent is very close to $\alpha$ exactly when the next partial quotient is large.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the numbers $a_k$, $\alpha_k$, $p_k$ and $q_k$.

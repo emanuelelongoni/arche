@@ -1,0 +1,73 @@
+id: nt.continued-fractions.every-sequence.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Nested intervals and a shift
+gist: The convergents close in on one number from both sides, and leaving out the first digit gives the next complete
+  quotient.
+body: |-
+  *The idea*
+
+  The recursion makes sense for every sequence of digits. It gives fractions on both sides of a number. That number is the candidate.
+
+  *The argument*
+
+  *Step 1.* The fractions $\frac{p_k}{q_k}$ converge to a number $\alpha$ that lies strictly between any two consecutive ones. By induction $p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}$ for all $k\ge0$, because the left side changes only its sign when $k$ grows by $1$. So for $k\ge1$
+  $$\frac{p_k}{q_k}-\frac{p_{k-1}}{q_{k-1}}=\frac{(-1)^{k-1}}{q_kq_{k-1}}.$$
+  The integers $q_1<q_2<\cdots$ increase and $q_0\le q_1$. So the differences have alternating signs, their absolute values decrease strictly, and they tend to $0$. Then the fractions with even index increase, those with odd index decrease, and both have the same limit $\alpha$. This limit is strictly between them.
+
+  *Step 2.* The number $\alpha$ is irrational. By the first step $0<|q_k\alpha-p_k|<\frac1{q_{k+1}}$. If $\alpha$ were $\frac xy$ with integers $x$ and $y\ge1$, then $|q_kx-p_ky|$ would be an integer, larger than $0$ and less than $\frac y{q_{k+1}}$. For large $k$ this is impossible. This proves (a).
+
+  *Step 3.* The partial quotients of $\alpha$ are the given numbers. Let $\alpha'$ be the limit that belongs to the sequence $a_1,a_2,\ldots$, and let $\frac{p'_k}{q'_k}$ be its fractions. By induction on $k$ we have $p_k=a_0p'_{k-1}+q'_{k-1}$ and $q_k=p'_{k-1}$ for $k\ge1$: this is true for $k=1$ and $k=2$, and both sides satisfy the same recursion. So $\frac{p_k}{q_k}=a_0+\frac{q'_{k-1}}{p'_{k-1}}$, and in the limit $\alpha=a_0+\frac1{\alpha'}$. By the first step $\alpha'$ is larger than its first fraction $a_1\ge1$. So $0<\frac1{\alpha'}<1$. Therefore $\lfloor\alpha\rfloor=a_0$ and $\alpha_1=\frac1{\alpha-a_0}=\alpha'$. The same argument for $\alpha'$ gives the partial quotient $a_1$, and so on. This proves (b).
+
+  *Step 4.* Two irrational numbers with the same partial quotients are equal. They have the same convergents. By (c) of [[nt.continued-fractions.error]] and since $q_k\to\infty$, the convergents of each number converge to this number. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.every-sequence
+requires:
+- atom: nt.continued-fractions.every-sequence
+  capability: read
+  reason: Know the three claims.
+- atom: nt.approx.continued-fraction
+  capability: apply
+  reason: Compute the partial quotients of the limit by the rule with integral parts.
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: See that the convergents of a number converge to it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The fractions $\frac{p_k}{q_k}$ converge to a number $\alpha$ that lies strictly between any two consecutive
+    ones.
+  title: The fractions converge
+- id: s2
+  output: The number $\alpha$ is irrational.
+  title: The limit is irrational
+  after:
+  - s1
+- id: s3
+  output: The partial quotients of $\alpha$ are the given numbers.
+  title: The digits are the given ones
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Two irrational numbers with the same partial quotients are equal.
+  title: The digits determine the number
+hypotheses:
+- hypothesis: $a_k\ge1$ for $k\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The $a_k$ are integers.
+  used_in:
+  - s1
+  - s2
+  - s3

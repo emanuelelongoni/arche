@@ -1,0 +1,55 @@
+id: nt.continued-fractions.error.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Insert the formula for the number
+gist: The number is a fraction in its own complete quotient, and the difference from the convergent has a numerator
+  of absolute value one.
+body: |-
+  *The idea*
+
+  The number $\alpha_{k+1}$ contains everything that comes after the digit $a_k$. In the same way $\beta_k$ contains the digits from $a_1$ to $a_k$, read backwards.
+
+  *The argument*
+
+  *Step 1.* Formula (a) holds. By [[nt.approx.convergents]] we have $\alpha=\frac{\alpha_{k+1}p_k+p_{k-1}}{\alpha_{k+1}q_k+q_{k-1}}$ and $p_kq_{k-1}-p_{k-1}q_k=\pm1$. So
+  $$\alpha-\frac{p_k}{q_k}=\frac{p_{k-1}q_k-p_kq_{k-1}}{q_k(\alpha_{k+1}q_k+q_{k-1})}=\frac{\pm1}{q_k^2(\alpha_{k+1}+\beta_k)}.$$
+
+  *Step 2.* The claims in (b) hold. From $q_{-1}=0$ we get $\beta_0=0$. For $k\ge1$ divide $q_k=a_kq_{k-1}+q_{k-2}$ by $q_{k-1}$. This gives $\frac1{\beta_k}=a_k+\beta_{k-1}\ge1$. For $k\ge2$ we have $\beta_{k-1}>0$, so $\frac1{\beta_k}>1$.
+
+  *Step 3.* The bounds in (c) hold. We have $a_{k+1}<\alpha_{k+1}<a_{k+1}+1$, since $\alpha_{k+1}$ is irrational, and $0\le\beta_k\le1$. So $a_{k+1}<\alpha_{k+1}+\beta_k<a_{k+1}+2$, and (a) gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.error
+requires:
+- atom: nt.continued-fractions.error
+  capability: read
+  reason: Know the numbers $\beta_k$ and the three claims.
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Write $\alpha$ with $\alpha_{k+1}$ and use the determinant of two neighbouring convergents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Formula (a) holds.
+  title: Compute the difference
+- id: s2
+  output: The claims in (b) hold.
+  title: Follow the quotients of the denominators
+- id: s3
+  output: The bounds in (c) hold.
+  title: Estimate
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,28 @@
+id: nt.continued-fractions.markov
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: The next constant after root five
+gist: Numbers that do not end in ones, like the golden ratio, can be approximated better by a definite amount.
+body: |-
+  (a) Let $\alpha$ be an irrational number with $a_k\ge2$ for infinitely many $k$. Then there are infinitely many fractions $\frac pq$ with
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{\sqrt8\,q^2}.$$
+
+  (b) For $\alpha=\sqrt2$ and $c>\sqrt8$ there are only finitely many pairs of integers $p$ and $q\ge1$ with $\bigl|\alpha-\frac pq\bigr|<\frac1{c\,q^2}$.
+
+  So in Hurwitz's theorem $\sqrt5$ can be replaced by $\sqrt8$, except for the numbers whose partial quotients are all equal to $1$ from some place on.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the partial quotients and what they say about the size of $\alpha_k$.
+relations:
+- relation: generalises
+  target: nt.continued-fractions.hurwitz
+  reason: There the constant is $\sqrt5$ for all irrational numbers.
+- relation: illuminates
+  target: nt.diophantine.markov
+  reason: The constants $\sqrt5$ and $\sqrt8$ belong to the first two Markov numbers $1$ and $2$.

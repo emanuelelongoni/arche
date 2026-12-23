@@ -1,0 +1,24 @@
+id: nt.continued-fractions.every-sequence
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: Every sequence of digits occurs
+gist: The partial quotients can be prescribed freely, and they determine the number.
+body: |-
+  Let $a_0$ be an integer and let $a_1,a_2,\ldots$ be integers with $a_k\ge1$. Define $p_k$ and $q_k$ by the recursion of [[nt.approx.continued-fraction]].
+
+  (a) The fractions $\frac{p_k}{q_k}$ converge to an irrational number $\alpha$.
+
+  (b) The partial quotients of $\alpha$ are $a_0,a_1,a_2,\ldots$
+
+  (c) No other irrational number has these partial quotients.
+
+  We write $\alpha=[a_0;a_1,a_2,\ldots]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the recursion for $p_k$ and $q_k$.

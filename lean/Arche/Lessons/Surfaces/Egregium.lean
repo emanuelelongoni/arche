@@ -1,278 +1,283 @@
-import Mathlib
+import Arche.Lessons.Surfaces.Curvature
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-! # Gauss's remarkable theorem
+
+`geo.surfaces.egregium`: the Gauss curvature of a patch is an explicit function of `E, F, G` and
+of their first and second partial derivatives. -/
+
 noncomputable section
-open Real
-namespace Arche.Lessons.Surfaces.Egregium
-
--- Coordinates in the moving basis Xu, Xv, N at one point.
-abbrev V := ℝ × ℝ × ℝ
-structure Metric where
-  E : ℝ
-  F : ℝ
-  G : ℝ
-
-namespace Metric
-variable (m : Metric)
-def D := m.E*m.G-m.F^2
-def u (a : V) := m.E*a.1+m.F*a.2.1
-def v (a : V) := m.F*a.1+m.G*a.2.1
-def tan (a b : V) := a.1*m.u b+a.2.1*m.v b
-def dot (a b : V) := m.tan a b+a.2.2*b.2.2
-
--- Invert the Gram matrix to pair vectors given their two covariant components.
-def pair (x y z w : ℝ) :=
-  ((m.G*x-m.F*y)*z + (m.E*y-m.F*x)*w)/m.D
-
-lemma recover (h : m.D ≠ 0) (a b : V) :
-    m.pair (m.u a) (m.v a) (m.u b) (m.v b) = m.tan a b := by
-  rw [pair,div_eq_iff h]
-  unfold tan u v D
-  ring
-
--- A,B,C stand for Xuu,Xuv,Xvv and T,S for Xuuv,Xuvv.
--- These are the product-rule coefficients of the metric jet.
-structure Data where
-  Eu : ℝ
-  Ev : ℝ
-  Fu : ℝ
-  Fv : ℝ
-  Gu : ℝ
-  Gv : ℝ
-  Evv : ℝ
-  Fuv : ℝ
-  Guu : ℝ
-
-def data (A B C T S : V) : Data :=
-  ⟨2*m.u A,2*m.u B,m.v A+m.u B,m.v B+m.u C,2*m.v B,2*m.v C,
-   2*(m.u S+m.dot B B),m.v T+m.dot A C+m.dot B B+m.u S,
-   2*(m.v T+m.dot B B)⟩
-
-def intrinsic (d : Data) :=
-  (-d.Evv/2+d.Fuv-d.Guu/2 -
-    (m.pair (d.Eu/2) (d.Fu-d.Ev/2) (d.Fv-d.Gu/2) (d.Gv/2) -
-     m.pair (d.Ev/2) (d.Gu/2) (d.Ev/2) (d.Gu/2)))/m.D
-
-def K (A B C : V) := (A.2.2*C.2.2-B.2.2^2)/m.D
-
-/-- geo.surfaces.egregium.proof, steps 1–3 on a third order jet. -/
-theorem gauss (h : m.D ≠ 0) (A B C T S : V) :
-    m.K A B C = m.intrinsic (m.data A B C T S) := by
-  let d := m.data A B C T S
-  have e : d.Eu/2 = m.u A := by simp [d,data]
-  have f : d.Fu-d.Ev/2 = m.v A := by simp [d,data]
-  have g : d.Fv-d.Gu/2 = m.u C := by simp [d,data]
-  have i : d.Gv/2 = m.v C := by simp [d,data]
-  have j : d.Ev/2 = m.u B := by simp [d,data]
-  have k : d.Gu/2 = m.v B := by simp [d,data]
-  have ac := m.recover h A C
-  have bb := m.recover h B B
-  have cancel : -d.Evv/2+d.Fuv-d.Guu/2 = m.dot A C-m.dot B B := by
-    simp only [d,data]
-    ring
-  change _ = m.intrinsic d
-  rw [intrinsic,e,f,g,i,j,k,ac,bb,cancel,K,dot,dot]
-  ring
-
-/-- geo.surfaces.egregium.proof, equality at corresponding jets. -/
-theorem invariant (h : m.D ≠ 0) (A B C T S A' B' C' T' S' : V)
-    (e : m.data A B C T S = m.data A' B' C' T' S') :
-    m.K A B C = m.K A' B' C' := by
-  rw [m.gauss h A B C T S,m.gauss h A' B' C' T' S',e]
-
-def expanded (d : Data) :=
-  (-d.Evv/2-d.Guu/2 + mTerm m.E d.Eu d.Gu d.Ev +
-    mTerm m.G d.Gv d.Ev d.Gu)/(m.E*m.G)
-where mTerm (a x y z : ℝ) := (x*y+z^2)/(4*a)
-
-/-- geo.surfaces.egregium.proof, step 4, orthogonal tangent products. -/
-theorem orthogonal (d : Data) (he : 0 < m.E) (hg : 0 < m.G)
-    (hf : m.F = 0) (hu : d.Fu = 0) (hv : d.Fv = 0) (huv : d.Fuv = 0) :
-    m.intrinsic d = m.expanded d := by
-  simp only [intrinsic,pair,D,expanded,expanded.mTerm,hf,hu,hv,huv]
-  simp only [zero_mul,sub_zero]
-  field_simp
-  ring
-
-lemma quotient {x : ℝ} {a b c : ℝ → ℝ} {a' b' c' : ℝ}
-    (da : HasDerivAt a a' x) (db : HasDerivAt b b' x) (dc : HasDerivAt c c' x)
-    (hp : 0 < a x*b x) :
-    deriv (fun t => c t / √(a t*b t)) x =
-      (c'*√(a x*b x)-c x*((a'*b x+a x*b')/(2*√(a x*b x))))/(√(a x*b x))^2 := by
-  exact (dc.div ((da.mul db).sqrt hp.ne') (sqrt_pos.2 hp).ne').deriv
-
-/-- geo.surfaces.egregium.proof, step 4 after the quotient rule. -/
-theorem divergence (d : Data) (he : 0 < m.E) (hg : 0 < m.G) :
-    let s := √(m.E*m.G)
-    m.expanded d = -1/(2*s) *
-      ((d.Guu*s-d.Gu*((d.Eu*m.G+m.E*d.Gu)/(2*s)))/s^2 +
-       (d.Evv*s-d.Ev*((d.Ev*m.G+m.E*d.Gv)/(2*s)))/s^2) := by
-  intro s
-  have hs : 0 < s := sqrt_pos.2 (mul_pos he hg)
-  have ss : s^2 = m.E*m.G := sq_sqrt (mul_pos he hg).le
-  unfold expanded expanded.mTerm
-  field_simp
-  ring_nf
-  simp only [show s^4 = (m.E*m.G)^2 by rw [← ss]; ring, ss]
-  ring
-end Metric
-
+open Filter Topology
 open scoped RealInnerProductSpace
-open Topology Filter
-abbrev U := ℝ × ℝ
-abbrev W := EuclideanSpace ℝ (Fin 3)
-def i : U := (1,0)
-def j : U := (0,1)
+namespace Arche.Lessons.Surfaces.Egregium
+open Patch Curvature
 
-def part {B : Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
-    (v : U) (x : U → B) (p : U) := fderiv ℝ x p v
+/-- The values at a point of `E, F, G` and of the partial derivatives that occur. -/
+@[ext] structure Jet where
+  (E F G Eu Ev Fu Fv Gu Gv Evv Fuv Guu : ℝ)
 
-lemma dp {x : U → W} {p : U} (h : ContDiffAt ℝ 2 x p) (v w : U) :
-    part v (part w x) p = fderiv ℝ (fderiv ℝ x) p v w := by
-  have d : ContDiffAt ℝ 1 (fderiv ℝ x) p := h.fderiv_right (by norm_num)
-  have e := (d.differentiableAt one_ne_zero).hasFDerivAt.clm_apply
-    (hasFDerivAt_const w p)
-  unfold part
-  rw [e.fderiv]
-  simp
+/-- The jet of three functions at a point. -/
+def jet (E F G : Q → ℝ) (p : Q) : Jet :=
+  ⟨E p,F p,G p,du E p,dv E p,du F p,dv F p,du G p,dv G p,dv (dv E) p,dv (du F) p,du (du G) p⟩
 
-lemma commute {x : U → W} {p : U} (h : ContDiffAt ℝ 2 x p) (v w : U) :
-    part v (part w x) p = part w (part v x) p := by
-  rw [dp h,dp h]
-  exact h.isSymmSndFDerivAt (by norm_num) _ _
+namespace Jet
+/-- The product of two tangent vectors whose products with `X_u, X_v` are `x, y` and `z, w`:
+the first one has the coefficients `(Gx-Fy)/(EG-F²)` and `(Ey-Fx)/(EG-F²)`. -/
+def pair (j : Jet) (x y z w : ℝ) : ℝ :=
+  (j.G*x-j.F*y)/(j.E*j.G-j.F^2)*z + (j.E*y-j.F*x)/(j.E*j.G-j.F^2)*w
 
-def gram (x y : U → W) (p : U) := ⟪x p,y p⟫
+/-- The explicit function that gives the Gauss curvature. -/
+def curvature (j : Jet) : ℝ :=
+  (-j.Evv/2 + j.Fuv - j.Guu/2 -
+    (j.pair (j.Eu/2) (j.Fu-j.Ev/2) (j.Fv-j.Gu/2) (j.Gv/2) -
+     j.pair (j.Ev/2) (j.Gu/2) (j.Ev/2) (j.Gu/2))) / (j.E*j.G-j.F^2)
+end Jet
 
-lemma firstProduct {p : U} {x y : U → W}
-    (hx : DifferentiableAt ℝ x p) (hy : DifferentiableAt ℝ y p) (v : U) :
-    part v (gram x y) p = ⟪x p,part v y p⟫ + ⟪part v x p,y p⟫ :=
-  fderiv_inner_apply ℝ hx hy v
+lemma part_congr {f g : Q → ℝ} {p : Q} (h : f =ᶠ[𝓝 p] g) (v : Q) : part v f p = part v g p := by
+  rw [part,part,h.fderiv_eq]
 
-lemma secondProduct {p : U} {x y : U → W}
-    (hx : ContDiffAt ℝ 2 x p) (hy : ContDiffAt ℝ 2 y p) (v w : U) :
-    part v (part w (gram x y)) p =
-      (⟪x p,part v (part w y) p⟫ + ⟪part v x p,part w y p⟫) +
-      (⟪part w x p,part v y p⟫ + ⟪part v (part w x) p,y p⟫) := by
-  have dx := hx.differentiableAt (by norm_num)
-  have dy := hy.differentiableAt (by norm_num)
-  have diff {z : U → W} (hz : ContDiffAt ℝ 2 z p) : DifferentiableAt ℝ (part w z) p := by
-    have d : ContDiffAt ℝ 1 (fderiv ℝ z) p := hz.fderiv_right (by norm_num)
-    exact (d.differentiableAt one_ne_zero).clm_apply (differentiableAt_const _)
-  have e : part w (gram x y) =ᶠ[𝓝 p] gram x (part w y) + gram (part w x) y := by
-    filter_upwards [hx.eventually (by norm_num),hy.eventually (by norm_num)] with a h k
-    exact firstProduct (h.differentiableAt (by norm_num)) (k.differentiableAt (by norm_num)) _
-  have f : DifferentiableAt ℝ (gram x (part w y)) p := dx.inner ℝ (diff hy)
-  have g : DifferentiableAt ℝ (gram (part w x) y) p := (diff hx).inner ℝ dy
-  rw [← firstProduct dx (diff hy),← firstProduct (diff hx) dy]
-  unfold part at *
-  rw [e.fderiv_eq,fderiv_add f g]
+lemma part_sub {f g : Q → ℝ} {p : Q} (hf : DifferentiableAt ℝ f p)
+    (hg : DifferentiableAt ℝ g p) (v : Q) :
+    part v (fun q => f q-g q) p = part v f p-part v g p := by
+  have k : HasFDerivAt (fun q => f q-g q) (fderiv ℝ f p-fderiv ℝ g p) p :=
+    hf.hasFDerivAt.sub hg.hasFDerivAt
+  rw [part,k.fderiv]
   rfl
 
-def measurements (E F G : U → ℝ) (p : U) : Metric.Data :=
-  ⟨part i E p,part j E p,part i F p,part j F p,part i G p,part j G p,
-   part j (part j E) p,part j (part i F) p,part i (part i G) p⟩
+lemma part_half {f : Q → ℝ} {p : Q} (hf : DifferentiableAt ℝ f p) (v : Q) :
+    part v (fun q => f q/2) p = part v f p/2 := by
+  have k : HasFDerivAt (fun q => f q/2) ((2⁻¹:ℝ) • fderiv ℝ f p) p := by
+    simpa only [div_eq_mul_inv] using hf.hasFDerivAt.mul_const (2⁻¹:ℝ)
+  rw [part,k.fderiv,div_eq_inv_mul]
+  rfl
 
--- Coordinate representation of an adapted basis at a single point.
-structure Frame (x y : W) (m : Metric) where
-  coord : W ≃ₗ[ℝ] V
-  first : coord x = (1,0,0)
-  second : coord y = (0,1,0)
-  metric : ∀ a b, ⟪a,b⟫ = m.dot (coord a) (coord b)
+lemma jet_congr {E F G E' F' G' : Q → ℝ} {p : Q} (hE : E =ᶠ[𝓝 p] E') (hF : F =ᶠ[𝓝 p] F')
+    (hG : G =ᶠ[𝓝 p] G') : jet E F G p = jet E' F' G' p := by
+  have near {f g : Q → ℝ} (h : f =ᶠ[𝓝 p] g) (v : Q) : part v f =ᶠ[𝓝 p] part v g := by
+    filter_upwards [h.eventuallyEq_nhds] with q hq using part_congr hq v
+  ext
+  exacts [hE.eq_of_nhds,hF.eq_of_nhds,hG.eq_of_nhds,part_congr hE _,part_congr hE _,
+    part_congr hF _,part_congr hF _,part_congr hG _,part_congr hG _,part_congr (near hE _) _,
+    part_congr (near hF _) _,part_congr (near hG _) _]
 
-lemma Frame.left {x y : W} {m : Metric} (e : Frame x y m) (a : W) :
-    ⟪x,a⟫ = m.u (e.coord a) := by
-  rw [e.metric,e.first]
-  simp [Metric.dot,Metric.tan]
+section Patch
+variable {U : Set Q} {X : Q → W} (h : IsPatch U X) {p : Q} (hp : p ∈ U)
+include h hp
 
-lemma Frame.right {x y : W} {m : Metric} (e : Frame x y m) (a : W) :
-    ⟪y,a⟫ = m.v (e.coord a) := by
-  rw [e.metric,e.second]
-  simp [Metric.dot,Metric.tan]
+lemma diff_part (v : Q) : DifferentiableAt ℝ (part v X) p :=
+  (h.smooth_part hp v).differentiableAt (by norm_num)
 
-set_option maxHeartbeats 800000 in
-lemma realize {p : U} {x y : U → W} (hx : ContDiffAt ℝ 2 x p)
-    (hy : ContDiffAt ℝ 2 y p) (mixed : part j x =ᶠ[𝓝 p] part i y)
-    {m : Metric} (e : Frame (x p) (y p) m) :
-    measurements (gram x x) (gram x y) (gram y y) p =
-    m.data (e.coord (part i x p)) (e.coord (part i y p)) (e.coord (part j y p))
-      (e.coord (part j (part i x) p)) (e.coord (part j (part i y) p)) := by
-  have dx := hx.differentiableAt (by norm_num)
-  have dy := hy.differentiableAt (by norm_num)
-  have t : part i (part i y) p = part j (part i x) p := by
-    rw [commute hx j i]
-    exact congrArg (fun L : U →L[ℝ] W => L i) mixed.symm.fderiv_eq
-  have s : part j (part j x) p = part j (part i y) p :=
-    congrArg (fun L : U →L[ℝ] W => L j) mixed.fderiv_eq
-  simp only [measurements,Metric.data,secondProduct hx hx,secondProduct hx hy,secondProduct hy hy,
-    firstProduct dx dx,firstProduct dx dy,firstProduct dy dy,t,s,mixed.eq_of_nhds]
-  simp only [real_inner_comm (x p),real_inner_comm (y p),e.left,e.right]
-  simp only [e.metric,Metric.Data.mk.injEq]
-  repeat' apply And.intro
-  all_goals ring
+lemma diff_second (v w : Q) : DifferentiableAt ℝ (part v (part w X)) p :=
+  (part_smooth (m := 1) (h.smooth_part hp w) (by norm_num) v).differentiableAt one_ne_zero
 
-set_option maxHeartbeats 600000 in
-/-- geo.surfaces.egregium.proof. For a C³ chart, compute curvature from the
-actual first and second derivatives of its three metric functions. -/
-theorem intrinsicCurvature (X : U → W) (p : U) (smooth : ContDiffAt ℝ 3 X p)
-    (m : Metric) (reg : m.D ≠ 0) (e : Frame (part i X p) (part j X p) m) :
-    let x := part i X
-    let y := part j X
-    m.K (e.coord (part i x p)) (e.coord (part i y p)) (e.coord (part j y p)) =
-      m.intrinsic (measurements (gram x x) (gram x y) (gram y y) p) := by
-  have d : ContDiffAt ℝ 2 (fderiv ℝ X) p := smooth.fderiv_right (by norm_num)
-  have dx (v : U) : ContDiffAt ℝ 2 (part v X) p := d.clm_apply contDiffAt_const
-  have mix : part j (part i X) =ᶠ[𝓝 p] part i (part j X) := by
-    filter_upwards [smooth.eventually (by norm_num)] with q h
-    exact commute (h.of_le (by norm_num)) j i
-  dsimp only
-  rw [realize (dx i) (dx j) mix e]
-  exact m.gauss reg _ _ _ _ _
+/-- The coefficients of the first form have two continuous derivatives. -/
+lemma smooth_form (v w : Q) : ContDiffAt ℝ 2 (fun q => ⟪part v X q,part w X q⟫) p :=
+  (h.smooth_part hp v).inner ℝ (h.smooth_part hp w)
 
-lemma line {f : U → ℝ} {p : U} (d : DifferentiableAt ℝ f p) (v : U) :
-    HasDerivAt (fun t : ℝ => f (p+t • v)) (part v f p) 0 := by
-  have h : HasDerivAt (fun t : ℝ => p+t • v) v 0 := by
-    simpa using (((hasDerivAt_id' (0:ℝ)).smul_const v).const_add p)
-  exact d.hasFDerivAt.comp_hasDerivAt_of_eq 0 h (by simp)
+/-- Step 1: the six products of second derivatives with `X_u, X_v`. -/
+lemma products :
+    ⟪du (Xu X) p,Xu X p⟫ = du (E X) p/2 ∧ ⟪dv (Xu X) p,Xu X p⟫ = dv (E X) p/2 ∧
+    ⟪dv (Xu X) p,Xv X p⟫ = du (G X) p/2 ∧ ⟪dv (Xv X) p,Xv X p⟫ = dv (G X) p/2 ∧
+    ⟪du (Xu X) p,Xv X p⟫ = du (F X) p-dv (E X) p/2 ∧
+    ⟪dv (Xv X) p,Xu X p⟫ = dv (F X) p-du (G X) p/2 := by
+  have d := diff_part h hp
+  have e (v : Q) : part v (E X) p = ⟪part v (Xu X) p,Xu X p⟫*2 :=
+    (part_inner (d (1,0)) (d (1,0)) v).trans (by rw [real_inner_comm]; ring)
+  have f (v : Q) : part v (F X) p = ⟪part v (Xv X) p,Xu X p⟫ + ⟪part v (Xu X) p,Xv X p⟫ :=
+    (part_inner (d (1,0)) (d (0,1)) v).trans (by rw [real_inner_comm])
+  have g (v : Q) : part v (G X) p = ⟪part v (Xv X) p,Xv X p⟫*2 :=
+    (part_inner (d (0,1)) (d (0,1)) v).trans (by rw [real_inner_comm]; ring)
+  have m : part (1,0) (Xv X) p = part (0,1) (Xu X) p := h.mixed hp
+  have fu := f (1,0)
+  have gu := g (1,0)
+  rw [m] at fu gu
+  refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith [e (1,0),e (0,1),f (0,1),g (0,1)]
 
-lemma differentiate {p : U} {E G C : U → ℝ} (v : U)
-    (e : DifferentiableAt ℝ E p) (g : DifferentiableAt ℝ G p)
-    (c : DifferentiableAt ℝ C p) (h : 0 < E p * G p) :
-    let r := √(E p * G p)
-    part v (fun q => C q / √(E q * G q)) p =
-      (part v C p*r-C p*((part v E p*G p+E p*part v G p)/(2*r)))/r^2 := by
-  intro r
-  have d : DifferentiableAt ℝ (fun q => C q / √(E q * G q)) p :=
-    by
-      simp only [div_eq_mul_inv]
-      refine c.mul (((e.mul g).sqrt h.ne').inv ?_)
-      exact (sqrt_pos.2 h).ne'
-  have k := Metric.quotient (line e v) (line g v) (line c v) (by simpa using h)
-  rw [← (line d v).deriv]
-  simpa only [zero_smul,add_zero] using k
+/-- Step 1: the tangent part of a vector in the basis `X_u, X_v`. -/
+lemma tangent_part (a : W) :
+    a - ⟪a,N X p⟫ • N X p =
+      ((G X p*⟪a,Xu X p⟫-F X p*⟪a,Xv X p⟫)/(E X p*G X p-F X p^2)) • Xu X p +
+      ((E X p*⟪a,Xv X p⟫-F X p*⟪a,Xu X p⟫)/(E X p*G X p-F X p^2)) • Xv X p := by
+  have reg := (h.gram_pos hp).ne'
+  rw [← sub_eq_zero]
+  set α := (G X p*⟪a,Xu X p⟫-F X p*⟪a,Xv X p⟫)/(E X p*G X p-F X p^2) with hα
+  set β := (E X p*⟪a,Xv X p⟫-F X p*⟪a,Xu X p⟫)/(E X p*G X p-F X p^2) with hβ
+  have hα' := (eq_div_iff reg).mp hα
+  have hβ' := (eq_div_iff reg).mp hβ
+  set r := a - ⟪a,N X p⟫ • N X p - (α • Xu X p + β • Xv X p) with hr
+  have nu : ⟪N X p,Xu X p⟫ = 0 := by rw [real_inner_comm,inner_Xu_N]
+  have nv : ⟪N X p,Xv X p⟫ = 0 := by rw [real_inner_comm,inner_Xv_N]
+  have vu : ⟪Xv X p,Xu X p⟫ = F X p := real_inner_comm _ _
+  have ru : ⟪r,Xu X p⟫ = 0 := by
+    simp only [hr,inner_sub_left,inner_add_left,real_inner_smul_left,nu,vu]
+    change ⟪a,Xu X p⟫ - _ * 0 - (α * E X p + β * F X p) = 0
+    apply mul_left_cancel₀ reg
+    linear_combination -E X p*hα' - F X p*hβ'
+  have rv : ⟪r,Xv X p⟫ = 0 := by
+    simp only [hr,inner_sub_left,inner_add_left,real_inner_smul_left,nv]
+    change ⟪a,Xv X p⟫ - _ * 0 - (α * F X p + β * G X p) = 0
+    apply mul_left_cancel₀ reg
+    linear_combination -F X p*hα' - G X p*hβ'
+  have mem : r ∈ tangent X p := by
+    rw [h.mem_tangent hp]
+    have nn : ⟪N X p,N X p⟫ = 1 := by rw [real_inner_self_eq_norm_sq,h.normal_unit hp,one_pow]
+    simp only [hr,inner_sub_left,inner_add_left,real_inner_smul_left,inner_Xu_N,inner_Xv_N,nn]
+    ring
+  obtain ⟨x,y,e⟩ := Submodule.mem_span_pair.mp mem
+  have rr : ⟪r,r⟫ = x*⟪r,Xu X p⟫ + y*⟪r,Xv X p⟫ := by
+    conv_lhs => rw [← e]
+    rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,e,real_inner_comm,
+      real_inner_comm r (Xv X p)]
+  rw [ru,rv,mul_zero,mul_zero,add_zero] at rr
+  exact inner_self_eq_zero.mp rr
 
-set_option maxHeartbeats 600000 in
-/-- geo.surfaces.egregium.proof, step 4 with the two coordinate derivatives. -/
-theorem perpendicular (E F G : U → ℝ) (p : U)
-    (e : ContDiffAt ℝ 2 E p) (g : ContDiffAt ℝ 2 G p)
-    (h : F =ᶠ[𝓝 p] fun _ => 0) (he : 0 < E p) (hg : 0 < G p) :
-    let m : Metric := ⟨E p,F p,G p⟩
-    m.intrinsic (measurements E F G p) = -1/(2*√(E p*G p)) *
-      (part i (fun q => part i G q / √(E q*G q)) p +
-       part j (fun q => part j E q / √(E q*G q)) p) := by
-  intro m
-  have zero (v : U) : part v F =ᶠ[𝓝 p] fun _ => 0 := by
-    filter_upwards [h.fderiv (𝕜 := ℝ)] with x hx
-    simp [part,hx]
-  have mix : part j (part i F) p = 0 := by
-    rw [part,(zero i).fderiv_eq]
-    simp
-  have d {f : U → ℝ} (df : ContDiffAt ℝ 2 f p) (v : U) :
-      DifferentiableAt ℝ (part v f) p := by
-    have a : ContDiffAt ℝ 1 (fderiv ℝ f) p := df.fderiv_right (by norm_num)
-    exact (a.differentiableAt one_ne_zero).clm_apply (differentiableAt_const _)
+/-- Step 1: the product of the tangent parts is the product minus that of the normal parts. -/
+lemma tangent_product (a b : W) :
+    ⟪a,b⟫ - ⟪a,N X p⟫*⟪b,N X p⟫ =
+      (jet (E X) (F X) (G X) p).pair ⟪a,Xu X p⟫ ⟪a,Xv X p⟫ ⟪b,Xu X p⟫ ⟪b,Xv X p⟫ := by
+  have t := congrArg (fun w => ⟪w,b⟫) (tangent_part h hp a)
+  simp only [inner_sub_left,inner_add_left,real_inner_smul_left] at t
+  rw [real_inner_comm b (N X p),real_inner_comm b (Xu X p),real_inner_comm b (Xv X p)] at t
+  exact t
+
+/-- Step 2: differentiate `⟨X_uu,X_v⟩ = F_u - E_v/2` in `v` and `⟨X_uv,X_v⟩ = G_u/2` in `u`,
+and subtract. The members with `X_uuv` cancel. -/
+lemma combination :
+    ⟪du (Xu X) p,dv (Xv X) p⟫ - ⟪dv (Xu X) p,dv (Xu X) p⟫ =
+      -dv (dv (E X)) p/2 + dv (du (F X)) p - du (du (G X)) p/2 := by
+  have d {f : Q → ℝ} (hf : ContDiffAt ℝ 2 f p) (v : Q) : DifferentiableAt ℝ (part v f) p :=
+    (part_smooth (m := 1) hf (by norm_num) v).differentiableAt one_ne_zero
+  have sE : ContDiffAt ℝ 2 (E X) p := smooth_form h hp _ _
+  have sF : ContDiffAt ℝ 2 (F X) p := smooth_form h hp _ _
+  have sG : ContDiffAt ℝ 2 (G X) p := smooth_form h hp _ _
+  have first : dv (fun q => ⟪du (Xu X) q,Xv X q⟫) p =
+      dv (du (F X)) p - dv (dv (E X)) p/2 := by
+    have e : (fun q => ⟪du (Xu X) q,Xv X q⟫) =ᶠ[𝓝 p] fun q => du (F X) q-dv (E X) q/2 := by
+      filter_upwards [h.near hp] with q hq using (products h hq).2.2.2.2.1
+    rw [dv,part_congr e]
+    have half : DifferentiableAt ℝ (fun q => dv (E X) q/2) p := by
+      simpa only [div_eq_mul_inv] using (d sE (0,1)).mul_const (2⁻¹:ℝ)
+    rw [part_sub (d sF _) half,part_half (d sE _)]
+  have second : du (fun q => ⟪dv (Xu X) q,Xv X q⟫) p = du (du (G X)) p/2 := by
+    have e : (fun q => ⟪dv (Xu X) q,Xv X q⟫) =ᶠ[𝓝 p] fun q => du (G X) q/2 := by
+      filter_upwards [h.near hp] with q hq using (products h hq).2.2.1
+    rw [du,part_congr e]
+    exact part_half (d sG _) _
+  rw [dv,part_inner (diff_second h hp _ _) (diff_part h hp _)] at first
+  rw [du,part_inner (diff_second h hp _ _) (diff_part h hp _)] at second
+  have cancel := part_comm (h.smooth_part hp (1,0)) (0,1) (1,0)
+  have m := h.mixed hp
+  change part (1,0) (part (0,1) X) p = part (0,1) (part (1,0) X) p at m
+  rw [m] at second
+  rw [cancel] at first
+  linarith
+
+/-- Step 3: the Gauss curvature from the jet of the first fundamental form. -/
+theorem gauss : K X p = (jet (E X) (F X) (G X) p).curvature := by
+  obtain ⟨a,b,c,d,e,f⟩ := products h hp
+  have uv := tangent_product h hp (du (Xu X) p) (dv (Xv X) p)
+  have mm := tangent_product h hp (dv (Xu X) p) (dv (Xu X) p)
+  rw [a,d,e,f] at uv
+  rw [b,c] at mm
+  have two := combination h hp
+  rw [(formulas h hp).1,Jet.curvature]
+  change (L X p*P X p-M X p^2)/(E X p*G X p-F X p^2) = _/(E X p*G X p-F X p^2)
+  congr 1
+  change _ - L X p*P X p = Jet.pair _ (du (E X) p/2) (du (F X) p-dv (E X) p/2)
+    (dv (F X) p-du (G X) p/2) (dv (G X) p/2) at uv
+  change _ - M X p*M X p = Jet.pair _ (dv (E X) p/2) (du (G X) p/2) (dv (E X) p/2)
+    (du (G X) p/2) at mm
+  change _ = -dv (dv (E X)) p/2 + dv (du (F X)) p - du (du (G X)) p/2 -
+    (Jet.pair _ (du (E X) p/2) (du (F X) p-dv (E X) p/2) (dv (F X) p-du (G X) p/2)
+      (dv (G X) p/2) - Jet.pair _ (dv (E X) p/2) (du (G X) p/2) (dv (E X) p/2) (du (G X) p/2))
+  rw [← uv,← mm,← two]
+  ring
+
+end Patch
+
+/-! ### Step 4: perpendicular coordinates -/
+
+/-- With `F = 0` the products of the tangent parts have a short form. -/
+lemma orthogonal (j : Jet) (he : 0 < j.E) (hg : 0 < j.G) (hf : j.F = 0) (hu : j.Fu = 0)
+    (hv : j.Fv = 0) (huv : j.Fuv = 0) :
+    j.E*j.G*j.curvature = -j.Evv/2 - j.Guu/2 + j.Eu*j.Gu/(4*j.E) + j.Ev*j.Gv/(4*j.G) +
+      j.Ev^2/(4*j.E) + j.Gu^2/(4*j.G) := by
+  have uv : j.pair (j.Eu/2) (j.Fu-j.Ev/2) (j.Fv-j.Gu/2) (j.Gv/2) =
+      -(j.Eu*j.Gu)/(4*j.E) - j.Ev*j.Gv/(4*j.G) := by
+    rw [Jet.pair,hf,hu,hv]
+    field_simp
+    ring
+  have mm : j.pair (j.Ev/2) (j.Gu/2) (j.Ev/2) (j.Gu/2) = j.Ev^2/(4*j.E) + j.Gu^2/(4*j.G) := by
+    rw [Jet.pair,hf]
+    field_simp
+    ring
+  rw [Jet.curvature,uv,mm,hf,huv]
+  field_simp
+  ring
+
+/-- The derivative of `C/√(EG)` in a direction. -/
+lemma quotient {p : Q} {E G C : Q → ℝ} (v : Q) (e : DifferentiableAt ℝ E p)
+    (g : DifferentiableAt ℝ G p) (c : DifferentiableAt ℝ C p) (pos : 0 < E p*G p) :
+    part v (fun q => C q/√(E q*G q)) p =
+      part v C p/√(E p*G p) - C p*(part v E p*G p+E p*part v G p)/(2*√(E p*G p)^3) := by
+  have s := Real.sqrt_pos.2 pos
+  have r := (e.hasFDerivAt.mul g.hasFDerivAt).sqrt pos.ne'
+  have k := c.hasFDerivAt.mul ((hasDerivAt_inv s.ne').comp_hasFDerivAt p r)
+  have k' : HasFDerivAt (fun q => C q/√(E q*G q)) _ p := k
+  unfold part
+  rw [k'.fderiv]
+  simp
+  field_simp
+  ring
+
+/-- Differentiation of the right side of the formula gives the same. -/
+lemma divergence {E G : Q → ℝ} {p : Q} (e : ContDiffAt ℝ 2 E p) (g : ContDiffAt ℝ 2 G p)
+    (he : 0 < E p) (hg : 0 < G p) :
+    E p*G p*(-1/(2*√(E p*G p)) * (du (fun q => du G q/√(E q*G q)) p +
+      dv (fun q => dv E q/√(E q*G q)) p)) =
+    -dv (dv E) p/2 - du (du G) p/2 + du E p*du G p/(4*E p) + dv E p*dv G p/(4*G p) +
+      dv E p^2/(4*E p) + du G p^2/(4*G p) := by
+  have d {f : Q → ℝ} (hf : ContDiffAt ℝ 2 f p) (v : Q) : DifferentiableAt ℝ (part v f) p :=
+    (part_smooth (m := 1) hf (by norm_num) v).differentiableAt one_ne_zero
   have de := e.differentiableAt (by norm_num)
   have dg := g.differentiableAt (by norm_num)
-  rw [m.orthogonal _ he hg h.eq_of_nhds (zero i).eq_of_nhds (zero j).eq_of_nhds mix,
-    m.divergence _ he hg,differentiate i de dg (d g i) (mul_pos he hg),
-    differentiate j de dg (d e j) (mul_pos he hg)]
-  rfl
+  rw [du,quotient _ de dg (d g _) (mul_pos he hg),dv,quotient _ de dg (d e _) (mul_pos he hg)]
+  have s := Real.sqrt_pos.2 (mul_pos he hg)
+  have ss : √(E p*G p)^2 = E p*G p := Real.sq_sqrt (mul_pos he hg).le
+  have s4 : √(E p*G p)^4 = (E p*G p)^2 := by
+    rw [show √(E p*G p)^4 = (√(E p*G p)^2)^2 by ring,ss]
+  generalize √(E p*G p) = r at *
+  field_simp
+  ring_nf
+  simp only [s4,ss]
+  ring
+
+/-- geo.surfaces.egregium.proof. (1) The Gauss curvature of every patch at every point is the
+explicit function `Jet.curvature` of `E, F, G` and of their first and second partial derivatives.
+(2) Two patches with the same first fundamental form have the same Gauss curvature. (3) The
+formula for perpendicular coordinates. -/
+theorem egregium {U : Set Q} {X : Q → W} (h : IsPatch U X) :
+    (∀ p ∈ U, K X p = (jet (E X) (F X) (G X) p).curvature) ∧
+    (∀ Y : Q → W, IsPatch U Y →
+      (∀ p ∈ U, E X p = E Y p ∧ F X p = F Y p ∧ G X p = G Y p) → ∀ p ∈ U, K X p = K Y p) ∧
+    ((∀ p ∈ U, F X p = 0) → ∀ p ∈ U,
+      K X p = -1/(2*√(E X p*G X p)) *
+        (du (fun q => du (G X) q/√(E X q*G X q)) p +
+         dv (fun q => dv (E X) q/√(E X q*G X q)) p)) := by
+  refine ⟨fun p hp => gauss h hp,?_,?_⟩
+  · intro Y hY same p hp
+    rw [gauss h hp,gauss hY hp]
+    congr 1
+    apply jet_congr <;> filter_upwards [h.near hp] with q hq
+    exacts [(same q hq).1,(same q hq).2.1,(same q hq).2.2]
+  · intro zero p hp
+    have dF {q : Q} (hq : q ∈ U) (v : Q) : part v (F X) q = 0 :=
+      part_const (by filter_upwards [h.near hq] with r hr using zero r hr) v
+    have he := h.E_pos hp
+    have hg := h.G_pos hp
+    apply mul_left_cancel₀ (mul_pos he hg).ne'
+    rw [divergence (E := E X) (G := G X) (smooth_form h hp _ _) (smooth_form h hp _ _) he hg,gauss h hp]
+    exact orthogonal (jet (E X) (F X) (G X) p) he hg (zero p hp) (dF hp _) (dF hp _)
+      (part_const (by filter_upwards [h.near hp] with r hr using dF hr _) _)
 
 end Arche.Lessons.Surfaces.Egregium

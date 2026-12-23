@@ -8,11 +8,11 @@ gist: At the highest latitude the angle with the circle of latitude is zero, and
 body: |-
   *The answer*
 
-  The highest latitude $\varphi$ satisfies $\cos\varphi=\cos\varphi_0\,|\cos\alpha_0|$. In the example it is $60^\circ$.
+  The highest latitude $\varphi$ is not negative and satisfies $\cos\varphi=\cos\varphi_0\,|\cos\alpha_0|$. In the example it is $60^\circ$.
 
   *The argument*
 
-  *Step 1.* The formula holds. Great circles, run through with constant speed, are geodesics, because their acceleration points to the centre. The distance from the axis at the latitude $\varphi$ is $R\cos\varphi$. By [[geo.surfaces.clairaut]] $\cos\varphi\cos\alpha$ is constant. If $\cos\alpha_0=0$, the plane flies along a meridian and reaches a pole, where $\cos\varphi=0$. Otherwise the product is not $0$, and the plane never comes to a pole. At the highest point the latitude has the derivative $0$, so the direction is that of the circle of latitude and $|\cos\alpha|=1$. For the numbers given $\cos\varphi=\frac12$. $\blacksquare$
+  *Step 1.* The formula holds. A great circle is compact, so it has a highest point, and $\varphi\ge0$ because it contains with each point the opposite one. Great circles, run through with constant speed, are geodesics, because their acceleration points to the centre. The distance from the axis at the latitude $\varphi$ is $R\cos\varphi$. By [[geo.surfaces.clairaut]] $\cos\varphi\cos\alpha$ is constant. If $\cos\alpha_0=0$, the plane flies along a meridian and reaches a pole, where $\cos\varphi=0$. Otherwise the product is not $0$, and the plane never comes to a pole. At the highest point the latitude has the derivative $0$, so the direction is that of the circle of latitude and $|\cos\alpha|=1$. For the numbers given $\cos\varphi=\frac12$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -31,3 +31,12 @@ steps:
 - id: s1
   output: The formula holds.
   title: The latitude
+lean:
+  path: lean/Arche/Lessons/Surfaces/Flight.lean
+  declaration: Arche.Lessons.Surfaces.Flight.highest
+  scope: 'For R > 0, |p| < π/2, any longitude and any direction cos α · east + sin α · north, the latitudes of the
+    points of the great circle (sphere cut with the plane spanned by the start and the direction) have a greatest
+    element φ, φ ≥ 0 and cos φ = cos p |cos α|; `example45` gives π/3 for 45° and 45°. The route is that of the
+    prose: the acceleration points to the centre, so cos(latitude) · cos(angle with east) is constant (`product`,
+    by the angular momentum lemma of the certified Clairaut file, which also holds at the poles); a meridian reaches
+    the pole if cos α = 0, otherwise the circle meets no pole and |cos| of the angle is 1 at a highest point. A highest point exists by compactness.'

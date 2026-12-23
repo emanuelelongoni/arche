@@ -1,0 +1,29 @@
+id: ana.duality.false-weak-star.witness
+kind: witness
+cluster: ana-duality
+status: draft
+title: Tails of a constant sequence
+gist: The tails of the constant sequence vanish for every summable test sequence but keep the limit one.
+body: |-
+  Let $X=\ell^1$, so $X^*=\ell^\infty$. Let $f_n=(0,\ldots,0,1,1,1,\ldots)$ with $n$ zeros. For $x\in\ell^1$ we have $f_n(x)=\sum_{k>n}x_k\to0$.
+
+  Let $\psi\in(\ell^\infty)^*$ be an extension of the limit from the convergent to all bounded sequences, as in part (c) of [[ana.duality.sequence-spaces]]. All $f_n$ are convergent with the limit $1$. So $\psi(f_n)=1$ for all $n$.
+
+  *What is true*
+
+  In a reflexive space both kinds of convergence agree, because every $\psi\in X^{**}$ is the evaluation at a point of $X$. For linear functions on a space that is not reflexive, weak convergence is the stronger condition.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: ana.duality.false-weak-star
+requires:
+- atom: ana.duality.false-weak-star
+  capability: read
+  reason: Test the claim on bounded sequences.
+- atom: ana.duality.sequence-spaces
+  capability: apply
+  reason: Identify bounded sequences with functions on summable ones.
+parts:
+- id: what-is-true
+  title: What is true

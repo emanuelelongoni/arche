@@ -1,0 +1,43 @@
+id: ana.duality.schur.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: A gliding hump
+gist: If the norms did not tend to zero, the mass of the sequences would move away, and one could choose signs that
+  follow it.
+body: |-
+  *The idea*
+
+  Each single coordinate tends to $0$. So almost all mass of a late $x_k$ lies far to the right, and one can find blocks that do not overlap.
+
+  *The argument*
+
+  We may assume $x=0$. If the claim is false, there are $\varepsilon>0$ and a subsequence with $\|x_k\|\ge\varepsilon$. Replace $x_k$ by $\frac{x_k}{\|x_k\|}$. The new sequence still converges weakly to $0$, and all norms are $1$. Write $x_k(n)$ for the $n$-th coordinate.
+
+  *Step 1.* There are $k_1<k_2<\cdots$ and $0=N_0<N_1<\cdots$ such that $\sum_{N_{j-1}<n\le N_j}|x_{k_j}(n)|\ge\frac34$ for all $j$. If $N_{j-1}$ is given, $\sum_{n\le N_{j-1}}|x_k(n)|\to0$ for $k\to\infty$, since each coordinate is a continuous linear function. So choose $k_j$ such that this sum is at most $\frac18$, and then $N_j$ such that the coordinates of $x_{k_j}$ after $N_j$ contribute at most $\frac18$.
+
+  *Step 2.* This is a contradiction. Let $y_n$ be the sign of $x_{k_j}(n)$ for $N_{j-1}<n\le N_j$. This is a bounded sequence. So $\varphi_y(x_{k_j})\to0$. But the block contributes at least $\frac34$ to $\varphi_y(x_{k_j})$, and the other coordinates contribute at least $-\frac14$. So $\varphi_y(x_{k_j})\ge\frac12$ for all $j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.schur
+requires:
+- atom: ana.duality.sequence-spaces
+  capability: apply
+  reason: Use bounded sequences as test functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $k_1<k_2<\cdots$ and $0=N_0<N_1<\cdots$ such that $\sum_{N_{j-1}<n\le N_j}|x_{k_j}(n)|\ge\frac34$
+    for all $j$.
+  title: Humps
+- id: s2
+  output: This is a contradiction.
+  title: Signs
+  after:
+  - s1

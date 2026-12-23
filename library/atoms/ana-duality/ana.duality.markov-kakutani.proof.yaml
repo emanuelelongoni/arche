@@ -1,0 +1,37 @@
+id: ana.duality.markov-kakutani.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Average along the orbit
+gist: The means of the first iterates are almost fixed, and by commutativity all these means have a common value.
+body: |-
+  *The idea*
+
+  A mean $\frac1n(x+Tx+\cdots+T^{n-1}x)$ changes under $T$ only by $\frac1n(T^nx-x)$.
+
+  *The argument*
+
+  For $T\in\mathcal T$ and $n\ge1$ let $T_{(n)}=\frac1n(1+T+\cdots+T^{n-1})$. This is a continuous map $K\to K$. All these maps commute, since the maps in $\mathcal T$ respect convex combinations.
+
+  *Step 1.* There is $x$ in the intersection of all sets $T_{(n)}(K)$ with $T\in\mathcal T$, $n\ge1$. These sets are compact. Finitely many of them, $S_1(K),\ldots,S_k(K)$, have in common the set $S_1S_2\cdots S_k(K)$, because the $S_i$ commute. This is not empty. So the intersection of all is not empty.
+
+  *Step 2.* $T(x)=x$ for each $T\in\mathcal T$. Let $p$ be one of the seminorms, and let $c$ be the maximum of $p(y-z)$ for $y,z\in K$. For each $n$ there is $y\in K$ with $x=T_{(n)}(y)$. So $T(x)-x=\frac1n(T^n(y)-y)$, and $p(T(x)-x)\le\frac cn$. So $p(T(x)-x)=0$ for all $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.markov-kakutani
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $x$ in the intersection of all sets $T_{(n)}(K)$ with $T\in\mathcal T$, $n\ge1$.
+  title: A common point
+- id: s2
+  output: $T(x)=x$ for each $T\in\mathcal T$.
+  title: It is fixed
+  after:
+  - s1

@@ -1,0 +1,44 @@
+id: x.ana.duality.boundary-values.solution
+kind: solution
+cluster: ana-duality
+status: draft
+title: An integral operator for both ends
+gist: The linear problem is solved by an integral with an explicit kernel, and the nonlinear one is a fixed point
+  equation for it.
+body: |-
+  *The answer*
+
+  Look for a fixed point of $(Tu)(t)=-\int_0^1G(t,s)f(s,u(s))\,ds$ with $G(t,s)=\min(t,s)\,(1-\max(t,s))$.
+
+  *The argument*
+
+  *Step 1.* For a continuous $g:[0,1]\to\mathbb R$ the function $v(t)=-\int_0^1G(t,s)g(s)ds$ satisfies $v''=g$ and $v(0)=v(1)=0$. We have $v(t)=-(1-t)\int_0^tsg(s)ds-t\int_t^1(1-s)g(s)ds$. So $v'(t)=\int_0^tsg(s)ds-\int_t^1(1-s)g(s)ds$, because the terms from the limits of integration cancel. A second derivation gives $v''(t)=tg(t)+(1-t)g(t)=g(t)$.
+
+  *Step 2.* There is a solution. Let $|f|\le M$, and let $K$ be the set of all $u:[0,1]\to\mathbb R$ with $u(0)=u(1)=0$ and $|u(t)-u(s)|\le M|t-s|$ for all $s,t$. It is convex, contains $0$ and is compact for the maximum norm by [[ana.contract.arzela-ascoli]], since $|u|\le M$ on it. For $u\in K$ the first step with $g(s)=f(s,u(s))$ shows $|(Tu)'|\le M$, so $Tu\in K$. If $u_k\to u$ uniformly in $K$, then $f(s,u_k(s))\to f(s,u(s))$ uniformly, so $Tu_k\to Tu$ uniformly. By [[ana.duality.schauder]] there is $u=Tu$, and by the first step $u''=f(t,u)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.duality.boundary-values
+requires:
+- atom: ana.duality.schauder
+  capability: apply
+  reason: Find a fixed point of the integral operator.
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Show that the set of functions is compact.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a continuous $g:[0,1]\to\mathbb R$ the function $v(t)=-\int_0^1G(t,s)g(s)ds$ satisfies $v''=g$ and
+    $v(0)=v(1)=0$.
+  title: The linear problem
+- id: s2
+  output: There is a solution.
+  title: The fixed point
+  after:
+  - s1

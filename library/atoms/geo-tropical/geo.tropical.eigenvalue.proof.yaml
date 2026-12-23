@@ -1,0 +1,57 @@
+id: geo.tropical.eigenvalue.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: Shortest paths to a point on a best cycle
+gist: After the smallest mean is made zero, the lengths of shortest paths to a point on a cycle of weight zero are
+  an eigenvector.
+body: |-
+  *The idea*
+
+  A path from $i$ to $c$ begins with a step from $i$ to some $j$ and continues from $j$ to $c$. So the weights of the shortest paths to $c$ satisfy an equation of the form $x_i=\min_j(a_{ij}+x_j)$, if one takes care of the paths with a single step.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By irreducibility there is a cycle. Call a cycle *simple* if $i_1,\ldots,i_k$ are different. There are finitely many simple cycles. Let $\lambda$ be the smallest mean of a simple cycle. Every cycle has at least the mean $\lambda$, by induction on its length: if it is not simple, some $i_g=i_h$ with $1\le g<h\le k$. The part from $i_g$ to $i_h$ is a cycle of the length $h-g<k$. If one leaves it out, a cycle of the length $k-(h-g)$ remains, and $1\le k-(h-g)<k$. Both have at least the mean $\lambda$, and the mean of the whole cycle lies between their means.
+
+  *Step 2.* Let $\lambda=0$, and let $c$ lie on a cycle of weight $0$; then for each $i$ there is a smallest weight $x_i\in\mathbb R$ of a path from $i$ to $c$. There is a path from $i$ to $c$. If a path has a length greater than $n$, then $i_g=i_h$ for some $1\le g<h$. If one leaves out the part from $i_g$ to $i_h$, which is a cycle with a weight of at least $0$, the weight does not increase, and a path of a length of at least $1$ is left. So it is enough to consider the finitely many paths of a length of at most $n$.
+
+  *Step 3.* Part (b) holds. If one subtracts $\lambda$ from all entries of $M$, all means of cycles decrease by $\lambda$, and the equation in (b) becomes the equation with $\lambda=0$. So let $\lambda=0$, and take $c$ and $x$ from Step 2. The number $\min_j(a_{ij}+x_j)$ is the smallest weight of a path from $i$ to $c$ of a length of at least $2$. So it is at least $x_i$. Let a path from $i$ to $c$ have the weight $x_i$. If its length is $1$, continue it with the cycle of weight $0$ from $c$ to $c$. So there is a path of a length of at least $2$ with the weight $x_i$, and there is equality.
+
+  *Step 4.* Part (c) holds. If $a_{ij}\ne\infty$ and $x_j\ne\infty$, then $\mu+x_i\le a_{ij}+x_j<\infty$, so $x_i\ne\infty$. By irreducibility there is a path from each $i$ to some $j$ with $x_j\ne\infty$. So all $x_i$ are real. For a cycle $i_0,\ldots,i_k=i_0$ add the inequalities $\mu+x_{i_{h-1}}\le a_{i_{h-1}i_h}+x_{i_h}$. The $x$ cancel, and $k\mu$ is at most the weight. So $\mu\le\lambda$. For each $i$ choose $\varphi(i)$ with $\mu+x_i=a_{i\varphi(i)}+x_{\varphi(i)}$. The sequence $1,\varphi(1),\varphi(\varphi(1)),\ldots$ comes back to an earlier element. This gives a cycle along which there is equality everywhere, so its mean is $\mu$, and $\lambda\le\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.eigenvalue
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The smallest mean
+- id: s2
+  output: Let $\lambda=0$, and let $c$ lie on a cycle of weight $0$; then for each $i$ there is a smallest weight
+    $x_i\in\mathbb R$ of a path from $i$ to $c$.
+  title: Shortest paths
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: An eigenvector
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Only one eigenvalue
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ is irreducible.
+  used_in:
+  - s1
+  - s2
+  - s4

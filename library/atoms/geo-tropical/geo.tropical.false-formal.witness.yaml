@@ -1,0 +1,24 @@
+id: geo.tropical.false-formal.witness
+kind: witness
+cluster: geo-tropical
+status: draft
+title: A term that is never the smallest
+gist: The middle term of a quadratic polynomial can be so large that it has no influence.
+body: |-
+  Let $n=2$ and $(a_0,a_1,a_2)=(0,1,0)$, $(b_0,b_1,b_2)=(0,2,0)$. For all $x$ we have $\min(0,2x)\le x$, because $x$ is the mean of $0$ and $2x$. So $1+x$ and $2+x$ are never the smallest terms, and both polynomials have the function $\min(0,2x)$. But $a_1\ne b_1$.
+
+  *What is true*
+
+  By [[geo.tropical.roots]] the function is $\min(x,0)+\min(x,0)$. If one multiplies the formal product $(x\oplus0)\odot(x\oplus0)$ out, one gets the coefficients $(0,0,0)$. So neither of the two polynomials is formally a product of linear factors, although their function is one. The coefficients $(0,0,0)$ are the smallest ones with this function.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.tropical.false-formal
+requires:
+- atom: geo.tropical.roots
+  capability: explain
+  reason: See that the factorisation concerns the function.
+parts:
+- id: what-is-true
+  title: What is true

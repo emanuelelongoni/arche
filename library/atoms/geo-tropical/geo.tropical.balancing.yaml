@@ -1,0 +1,22 @@
+id: geo.tropical.balancing
+kind: statement
+cluster: geo-tropical
+status: draft
+title: The balancing condition
+gist: At each point of a plane tropical curve the primitive vectors of the outgoing edges, multiplied by their weights,
+  have the sum zero.
+body: |-
+  Let $C=C_f$ be the tropical curve of $f(w)=\min_{u\in A}(a_u+u\cdot w)$, and let $w\in C$. For $d\in\mathbb R^2$, $d\ne0$, let $A_w(d)$ be the set of all $u\in A_w$ for which $u\cdot d$ is as small as possible.
+
+  (a) For all small $t>0$ the minimum at $w+td$ is attained exactly for $u\in A_w(d)$. So $w+td$ lies in $C$ for all small $t>0$ exactly if $A_w(d)$ has at least two elements. The directions $d$ of this kind are positive multiples of finitely many primitive vectors $d_1,\ldots,d_m\in\mathbb Z^2$.
+
+  (b) For these vectors $\operatorname{conv}A_w(d_i)$ is a segment. Let $\omega_i$ be its lattice length. This is the weight of $C$ at the points $w+td_i$ with small $t>0$. Then
+  $$\omega_1d_1+\cdots+\omega_md_m=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.curve
+  capability: read
+  reason: Know tropical curves, primitive vectors and lattice lengths.

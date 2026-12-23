@@ -1,0 +1,71 @@
+id: geo.tropical.determinant.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: Raise prices until everybody can be served
+gist: If the best prices do not allow a perfect assignment, Hall's theorem shows how to improve them.
+body: |-
+  *The idea*
+
+  Think of $y_i+z_j$ as a price that is never larger than the cost $a_{ij}$. If a permutation uses only pairs in which the price is equal to the cost, it is as cheap as possible. The best prices leave enough such pairs.
+
+  *The argument*
+
+  Call $(y,z)$ with $y,z\in\mathbb R^n$ *admissible* if $y_i+z_j\le a_{ij}$ for all $i,j$, and let $s(y,z)=\sum_iy_i+\sum_jz_j$.
+
+  *Step 1.* For every admissible $(y,z)$ and every permutation $\sigma$ we have $s(y,z)\le\sum_ia_{i\sigma(i)}$. Add the inequalities $y_i+z_{\sigma(i)}\le a_{i\sigma(i)}$.
+
+  *Step 2.* There is an admissible $(y,z)$ for which $s(y,z)$ is as large as possible. There are admissible pairs: take $z=0$ and all $y_i$ equal to the smallest $a_{ij}$. Let $s_0$ be the value of this pair. If one adds a number to all $y_i$ and subtracts it from all $z_j$, the pair stays admissible, and $s$ does not change. So it is enough to consider the pairs with $y_1=0$ and $s(y,z)\ge s_0$. They form a closed set. It is bounded: let $i$ and $j$ be given, and let $\sigma$ be a permutation with $\sigma(i)=j$. All sums $y_h+z_{\sigma(h)}$ are bounded above by numbers $a_{h\sigma(h)}$, and their total is at least $s_0$, so each of them is bounded below too. So all $y_i+z_j$ are bounded. With $i=1$ we see that the $z_j$ are bounded, and then the $y_i$ are. So the continuous function $s$ has a largest value on this compact set.
+
+  *Step 3.* If $(y,z)$ is admissible and $s(y,z)$ is as large as possible, there is a permutation $\sigma$ with $y_i+z_{\sigma(i)}=a_{i\sigma(i)}$ for all $i$. Call $(i,j)$ *tight* if $y_i+z_j=a_{ij}$. Suppose that there is no such permutation. By [[comb.order.hall]] there is a set $X$ of rows such that the set $N$ of all columns $j$ for which some $(i,j)$ with $i\in X$ is tight has fewer elements than $X$. For the pairs $(i,j)$ with $i\in X$ and $j\notin N$ we have $y_i+z_j<a_{ij}$. Let $\varepsilon>0$ be so small that $y_i+z_j+\varepsilon\le a_{ij}$ for all of them. Add $\varepsilon$ to $y_i$ for $i\in X$, and subtract $\varepsilon$ from $z_j$ for $j\in N$. The new pair is admissible: a sum $y_i+z_j$ increases only for $i\in X$ and $j\notin N$. And $s$ increases by $\varepsilon(|X|-|N|)>0$. This is a contradiction.
+
+  *Step 4.* Part (a) holds. Take $(y,z)$ from Step 2 and $\sigma$ from Step 3. Then $s(y,z)=\sum_ia_{i\sigma(i)}\ge\operatorname{tdet}M$. By Step 1 $s(y',z')\le\operatorname{tdet}M$ for all admissible $(y',z')$. So there is equality for $(y,z)$.
+
+  *Step 5.* Part (b) holds. $\det B$ is the sum of the terms $\pm b_{1\sigma(1)}\cdots b_{n\sigma(n)}$, and these have the valuations $\sum_ia_{i\sigma(i)}$. The valuation of a sum is at least the smallest valuation of a term, and it is equal to it if only one term has the smallest valuation. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.determinant
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Find a perfect assignment or a set of rows with too few columns.
+- atom: ring.valuations.valuation
+  capability: apply
+  reason: Estimate the valuation of a sum of products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every admissible $(y,z)$ and every permutation $\sigma$ we have $s(y,z)\le\sum_ia_{i\sigma(i)}$.
+  title: Prices are lower bounds
+- id: s2
+  output: There is an admissible $(y,z)$ for which $s(y,z)$ is as large as possible.
+  title: Best prices exist
+  after:
+  - s1
+- id: s3
+  output: If $(y,z)$ is admissible and $s(y,z)$ is as large as possible, there is a permutation $\sigma$ with $y_i+z_{\sigma(i)}=a_{i\sigma(i)}$
+    for all $i$.
+  title: Best prices allow a perfect assignment
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The equality
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Determinants over a field
+hypotheses:
+- hypothesis: All $a_{ij}$ are real numbers.
+  used_in:
+  - s1
+  - s2
+  - s3

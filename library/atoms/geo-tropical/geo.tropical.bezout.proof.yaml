@@ -1,0 +1,67 @@
+id: geo.tropical.bezout.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: The area of a sum of triangles
+gist: The dual subdivision of the product of two polynomials contains the subdivisions of both factors and one parallelogram
+  for each common point.
+body: |-
+  *The idea*
+
+  The triangle with the corners $(0,0)$, $(d,0)$, $(0,d)$ has the area $\frac{d^2}2$. In the identity
+  $$\frac{(d+e)^2}2-\frac{d^2}2-\frac{e^2}2=de$$
+  the left side is the area that remains in the large triangle when the pieces of the two small ones are taken away. It is filled by the parallelograms that belong to the common points.
+
+  *The argument*
+
+  Let $f(w)=\min_{u\in A}(a_u+u\cdot w)$ and $g(w)=\min_{v\in B}(b_v+v\cdot w)$. For sets let $P+Q=\{p+q:p\in P,q\in Q\}$.
+
+  *Step 1.* The function $h=f+g$ is the tropical polynomial with the exponents $A+B$ and the coefficients $c_s=\min\{a_u+b_v:u\in A,v\in B,u+v=s\}$, and for every $w$ we have $\Delta_w(h)=\Delta_w(f)+\Delta_w(g)$. We have $f(w)+g(w)=\min_{u,v}(a_u+b_v+(u+v)\cdot w)=\min_s(c_s+s\cdot w)$. The minimum is attained at $s$ exactly if $s=u+v$ with $a_u+u\cdot w=f(w)$ and $b_v+v\cdot w=g(w)$. So the set of the minimising $s$ is the sum of the two sets of minimising exponents. And $\operatorname{conv}(P+Q)=\operatorname{conv}P+\operatorname{conv}Q$ for finite sets, because $\sum_i\lambda_ip_i+\sum_j\mu_jq_j=\sum_{i,j}\lambda_i\mu_j(p_i+q_j)$ if both families of weights have the sum $1$.
+
+  *Step 2.* A point $w$ is a vertex of $C_h$ exactly if it is a vertex of $C_f$, a vertex of $C_g$, or a point of $C_f\cap C_g$, these three cases exclude each other, and the area of $\Delta_w(h)$ is the area of $\Delta_w(f)$, the area of $\Delta_w(g)$, or $m(w)$. If $w\in C_f\cap C_g$, both sets are segments that are not parallel, so $w$ is a vertex of neither curve, and the sum is a parallelogram with the area $m(w)$. If $w\notin C_g$, then $\Delta_w(g)$ is a point, and $\Delta_w(h)$ is a translate of $\Delta_w(f)$. It is not contained in a line exactly if $w$ is a vertex of $C_f$. The case $w\notin C_f$ is the same.
+
+  *Step 3.* The set $C_f\cap C_g$ is finite, and $\sum m(w)=de$. By Step 2 the points of $C_f\cap C_g$ are vertices of $C_h$, and by [[geo.tropical.newton]] there are finitely many. For $k\ge1$ let $T_k$ be the triangle with the corners $(0,0)$, $(k,0)$, $(0,k)$. It has the area $\frac{k^2}2$. We have $\operatorname{conv}A=T_d$ and $\operatorname{conv}B=T_e$, and $\operatorname{conv}(A+B)=T_d+T_e=T_{d+e}$. By part (d) of [[geo.tropical.newton]] the areas of the $\Delta_w(f)$ for the vertices of $C_f$ have the sum $\frac{d^2}2$, those for $g$ have the sum $\frac{e^2}2$, and those for $h$ have the sum $\frac{(d+e)^2}2$. By Step 2
+  $$\frac{(d+e)^2}2=\frac{d^2}2+\frac{e^2}2+\sum_{w\in C_f\cap C_g}m(w).$$
+
+  *Step 4.* For $w\in C_f\cap C_g$ we have $m(w)=\omega\omega'|\det(\delta,\delta')|$. Here $s=\omega s_0$ and $t=\omega't_0$ with primitive $s_0$ and $t_0$. The curve $C_f$ is near $w$ a line perpendicular to $s_0$, so its primitive direction $\delta$ is $s_0$ turned by a quarter turn in one of the two senses. The same holds for $\delta'$ and $t_0$. A rotation does not change a determinant, and a change of the sign of a vector does not change its absolute value. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.bezout
+requires:
+- atom: geo.tropical.newton
+  capability: apply
+  reason: Compute the area of a polygon from the cells of its dual subdivision.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h=f+g$ is the tropical polynomial with the exponents $A+B$ and the coefficients $c_s=\min\{a_u+b_v:u\in
+    A,v\in B,u+v=s\}$, and for every $w$ we have $\Delta_w(h)=\Delta_w(f)+\Delta_w(g)$.
+  title: The product
+- id: s2
+  output: A point $w$ is a vertex of $C_h$ exactly if it is a vertex of $C_f$, a vertex of $C_g$, or a point of
+    $C_f\cap C_g$, these three cases exclude each other, and the area of $\Delta_w(h)$ is the area of $\Delta_w(f)$,
+    the area of $\Delta_w(g)$, or $m(w)$.
+  title: The cells of the product
+  after:
+  - s1
+- id: s3
+  output: The set $C_f\cap C_g$ is finite, and $\sum m(w)=de$.
+  title: Counting areas
+  after:
+  - s2
+- id: s4
+  output: For $w\in C_f\cap C_g$ we have $m(w)=\omega\omega'|\det(\delta,\delta')|$.
+  title: The formula with weights
+hypotheses:
+- hypothesis: $f$ and $g$ have the degrees $d$ and $e$.
+  used_in:
+  - s3
+- hypothesis: The curves meet transversally.
+  used_in:
+  - s2

@@ -1,0 +1,80 @@
+id: geo.tropical.kapranov.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: Choose all coordinates but one at random
+gist: After a scaling the question concerns units, and with general units in all places but one it becomes a question
+  about one variable.
+body: |-
+  *The idea*
+
+  If $w=0$, the condition says that at least two coefficients have the smallest valuation. We look for a zero with units as coordinates. Choose units $z_2,\ldots,z_n$ such that no unnecessary cancellation happens. Then the polynomial in the variable $X_1$ that is left has two coefficients with the smallest valuation, and one of its roots is a unit.
+
+  *The argument*
+
+  Write $u\cdot w=u_1w_1+\cdots+u_nw_n$.
+
+  *Step 1.* If $F(z)=0$ with all $z_i\ne0$, then $w=(v(z_1),\ldots,v(z_n))$ lies in $T(F)$. The terms $c_uz^u$ have the valuations $v(c_u)+u\cdot w$, which are finite, and their sum is $0$. If exactly one term had the smallest valuation, the sum would have this valuation, and it would not be $0$.
+
+  *Step 2.* Let $R=\{x\in K:v(x)\ge0\}$, $\mathfrak m=\{x:v(x)>0\}$ and $k=R/\mathfrak m$; then the field $k$ is infinite. The set $\mathfrak m$ is an ideal, and all elements of $R$ outside $\mathfrak m$ are units of $R$. So $k$ is a field. Let $\bar g\in k[X]$ be a polynomial of degree $N\ge1$ with highest coefficient $1$, and let $g\in R[X]$ be a polynomial with the reduction $\bar g$ and highest coefficient $1$. It has a root $\alpha\in K$. If $v(\alpha)<0$, then $\alpha^N$ would be the only term of $g(\alpha)$ with the smallest valuation. So $\alpha\in R$, and its class is a root of $\bar g$. So $k$ is algebraically closed. If $k$ had only the elements $b_1,\ldots,b_q$, then $(X-b_1)\cdots(X-b_q)+1$ would have no root in $k$.
+
+  *Step 3.* Part (a) holds. One direction is Step 1. Let $w\in\Gamma^n\cap T(F)$. Choose $t_i\in K$ with $v(t_i)=w_i$. Replace $F$ by $F(t_1X_1,\ldots,t_nX_n)$: the coefficients become $c_ut^u$ with the valuations $v(c_u)+u\cdot w$. After division by a coefficient with the smallest valuation all coefficients lie in $R$, and at least two are not in $\mathfrak m$. We have to find a zero with $v(z_i)=0$ for all $i$, since then $(t_1z_1,\ldots,t_nz_n)$ is the zero that we want.
+
+  So let $c_u\in R$ for all $u\in A$, and let the reduction $\bar F\in k[X_1,\ldots,X_n]$ have at least two terms. Two of the exponents differ in some coordinate. Rename the variables so that it is the first one. Then $\bar F=\sum_i\bar f_i(X_2,\ldots,X_n)X_1^i$ with $\bar f_i\ne0$ for at least two $i$, say for $i=p$ and $i=q$. The polynomial $\bar f_p\bar f_qX_2\cdots X_n$ is not zero. As $k$ is infinite, it is not zero at some point $(\bar z_2,\ldots,\bar z_n)\in k^{n-1}$: a nonzero polynomial in one variable has finitely many roots, and for more variables one chooses the coordinates one after another. Let $z_2,\ldots,z_n\in R$ have these reductions. They are units of $R$.
+
+  The polynomial $g(X)=F(X,z_2,\ldots,z_n)=\sum_ig_iX^i$ has all coefficients in $R$, and $v(g_p)=v(g_q)=0$. So at $x=0$ the minimum of $v(g_i)+ix$ is attained at least twice. As $K$ is algebraically closed, $g$ is a product of linear factors. By [[geo.tropical.valuations]] $g$ has a root $z_1$ with $v(z_1)=0$. So $F(z_1,\ldots,z_n)=0$.
+
+  *Step 4.* $\Gamma$ is a vector space over $\mathbb Q$ and dense in $\mathbb R$. Let $\gamma=v(x)\in\Gamma$ and $N\ge1$. There is $y\in K$ with $y^N=x$, so $\frac\gamma N=v(y)\in\Gamma$. So $\Gamma$ contains $\mathbb Q\gamma$, and for $\gamma\ne0$ this set is dense.
+
+  *Step 5.* Part (b) holds. The set $T(F)$ is closed, because it is the union over all pairs $u\ne u'$ in $A$ of the closed sets on which the terms of $u$ and $u'$ are equal and at most as large as all others. By Step 1 it contains the closure. Now let $w\in T(F)$, and let $B\subseteq A$ be the set of the $u$ for which the minimum at $w$ is attained. Let $L$ be the set of all $w'\in\mathbb R^n$ with
+  $$(u-u')\cdot w'=v(c_{u'})-v(c_u)\qquad\text{for all }u,u'\in B.$$
+  This is a system of linear equations with integer coefficients and right sides in $\Gamma$, and $w$ is a solution. Elimination uses only rational operations. So the system has a solution $w_0\in\Gamma^n$, and the solutions of the homogeneous system are the real linear combinations of some vectors $b_1,\ldots,b_m\in\mathbb Q^n$. Write $w=w_0+\sum s_jb_j$. By Step 4 there are $s_j'\in\Gamma$ arbitrarily close to $s_j$, and $w'=w_0+\sum s_j'b_j$ lies in $L\cap\Gamma^n$. If $w'$ is close enough to $w$, the terms of all $u\in A\setminus B$ are still larger than those of $u\in B$, and the latter are equal. As $B$ has at least two elements, $w'\in T(F)$. By part (a) $w'$ is the point of valuations of a zero of $F$. So $w$ lies in the closure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.kapranov
+requires:
+- atom: geo.tropical.valuations
+  capability: apply
+  reason: Find a root with a prescribed valuation of a polynomial in one variable.
+- atom: ring.valuations.valuation
+  capability: apply
+  reason: Compare the valuations of the terms of a sum that is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $F(z)=0$ with all $z_i\ne0$, then $w=(v(z_1),\ldots,v(z_n))$ lies in $T(F)$.
+  title: Zeros give points of the hypersurface
+- id: s2
+  output: Let $R=\{x\in K:v(x)\ge0\}$, $\mathfrak m=\{x:v(x)>0\}$ and $k=R/\mathfrak m$; then the field $k$ is infinite.
+  title: The residue field
+- id: s3
+  output: Part (a) holds.
+  title: Lifting a point
+  after:
+  - s2
+- id: s4
+  output: $\Gamma$ is a vector space over $\mathbb Q$ and dense in $\mathbb R$.
+  title: The value group is dense
+- id: s5
+  output: Part (b) holds.
+  title: The closure
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: The value group is not $\{0\}$.
+  used_in:
+  - s4
+  - s5

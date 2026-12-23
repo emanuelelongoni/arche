@@ -1,0 +1,41 @@
+id: geo.tropical.semiring
+kind: definition
+cluster: geo-tropical
+status: draft
+title: Minimum as a sum
+gist: If the minimum takes the place of the sum and the sum that of the product, many rules of algebra stay valid.
+body: |-
+  The *tropical semiring* is the set $\mathbb T=\mathbb R\cup\{\infty\}$ with the two operations
+  $$a\oplus b=\min(a,b),\qquad a\odot b=a+b,$$
+  where $a+\infty=\infty$ for all $a$.
+
+  *The rules that hold*
+
+  Both operations are commutative and associative, $\infty$ is neutral for $\oplus$ and $0$ is neutral for $\odot$, and $a\odot(b\oplus c)=(a\odot b)\oplus(a\odot c)$, because $a+\min(b,c)=\min(a+b,a+c)$. Every $a\ne\infty$ has the inverse $-a$ for $\odot$.
+
+  *What is different*
+
+  There is no subtraction: $a\oplus b=\infty$ only for $a=b=\infty$. Moreover $a\oplus a=a$. The binomial formula loses its middle terms: for $n\ge1$
+  $$(a\oplus b)^{\odot n}=a^{\odot n}\oplus b^{\odot n},$$
+  since $n\min(a,b)=\min(na,nb)$.
+
+  *Polynomials*
+
+  A tropical polynomial with the coefficients $a_0,\ldots,a_n\in\mathbb T$ gives the function
+  $$f(x)=a_0\oplus(a_1\odot x)\oplus\cdots\oplus(a_n\odot x^{\odot n})=\min_{0\le i\le n}(a_i+ix)\qquad(x\in\mathbb R).$$
+  It is a minimum of affine functions with slopes in $\{0,1,\ldots,n\}$. So it is continuous and consists of finitely many affine pieces. Some authors use the maximum instead of the minimum. The map $x\mapsto-x$ translates one convention into the other.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.valuations.valuation
+  reason: A valuation nearly turns sums into minima and exactly turns products into sums.
+parts:
+- id: the-rules-that-hold
+  title: The rules that hold
+- id: what-is-different
+  title: What is different
+- id: polynomials
+  title: Polynomials

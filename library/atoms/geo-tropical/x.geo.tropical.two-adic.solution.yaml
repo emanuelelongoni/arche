@@ -1,0 +1,45 @@
+id: x.geo.tropical.two-adic.solution
+kind: solution
+cluster: geo-tropical
+status: draft
+title: Three corners
+gist: The four terms of the tropical polynomial take turns in being the smallest, and so there are three different
+  sizes.
+body: |-
+  *The answer*
+
+  (a) The valuations are $2$, $-1$ and $-2$.
+
+  (b) $F$ has no rational root.
+
+  *The argument*
+
+  *Step 1.* The three roots have the valuations $2$, $-1$ and $-2$. We have $\operatorname{trop}(F)(x)=\min(2,x,1+2x,3+3x)$. At $x=2$ the terms are $2,2,5,9$, at $x=-1$ they are $2,-1,-1,0$, and at $x=-2$ they are $2,-2,-3,-3$. So at each of these three points the minimum is attained at two consecutive exponents. By [[geo.tropical.roots]] these are three roots with the multiplicity at least $1$. As the degree is $3$, there are no others. By [[geo.tropical.valuations]] they are the valuations of the roots of $F$.
+
+  *Step 2.* $F$ has no rational root. Let $\alpha=\frac rs$ be a rational root in lowest terms. Then $s$ divides $8$ and $r$ divides $4$, because $8r^3+2r^2s+rs^2+4s^3=0$ and $r$ and $s$ have no common factor. So $\alpha=\pm2^k$ with $k=v(\alpha)$, and by Step 1 $k\in\{2,-1,-2\}$. The values are $F(4)=552$, $F(-4)=-480$, $F(\frac12)=6$, $F(-\frac12)=3$, $F(\frac14)=\frac92$ and $F(-\frac14)=\frac{15}4$. None of them is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.tropical.two-adic
+requires:
+- atom: geo.tropical.valuations
+  capability: apply
+  reason: Identify the valuations of the roots with the tropical roots.
+- atom: geo.tropical.roots
+  capability: apply
+  reason: Find the tropical roots as corners.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three roots have the valuations $2$, $-1$ and $-2$.
+  title: The tropical polynomial
+- id: s2
+  output: $F$ has no rational root.
+  title: Rational roots
+  after:
+  - s1

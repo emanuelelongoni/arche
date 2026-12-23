@@ -1,0 +1,66 @@
+id: geo.tropical.newton.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: The lower side of a polytope
+gist: Lift each exponent to the height of its coefficient, and look at the convex hull from below.
+body: |-
+  *The idea*
+
+  Put the point $(u,a_u)$ over each $u\in A$. A point $w$ of the plane gives the affine function $u\mapsto f(w)-u\cdot w$, which is at most $a_u$ for all $u\in A$ and equal to $a_u$ exactly for $u\in A_w$. So $\Delta_w$ is the shadow of a face on the lower side of the convex hull of the lifted points.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There are only finitely many subsets of $A$. Let $p\in\operatorname{conv}A$. The set of all families $(\lambda_u)$ with $\lambda_u\ge0$, $\sum\lambda_u=1$ and $\sum\lambda_uu=p$ is compact and not empty. Let $\lambda$ be a member for which $\mu=\sum\lambda_ua_u$ is as small as possible. There are no numbers $y_u\ge0$ with
+  $$\sum_{u\in A}y_u(u-p)=0,\qquad\sum_{u\in A}y_u(a_u-\mu)=-1.$$
+  Otherwise $s=\sum y_u>0$, and the family $\frac{y_u}s$ would represent $p$ with the smaller value $\mu-\frac1s$. By [[geo.convex.farkas]], applied to the matrix with the columns $(u-p,a_u-\mu)$ and the right side $(0,-1)$, there are $w\in\mathbb R^2$ and $\tau\in\mathbb R$ with $(u-p)\cdot w+\tau(a_u-\mu)\ge0$ for all $u\in A$ and $-\tau<0$. Divide by $\tau$, and write $w$ for $\frac w\tau$. Then
+  $$a_u+u\cdot w\ge\mu+p\cdot w\qquad\text{for all }u\in A.$$
+  The mean of the left sides with the weights $\lambda_u$ is equal to the right side. So there is equality for all $u$ with $\lambda_u>0$. So these $u$ lie in $A_w$, and $p\in\Delta_w$.
+
+  *Step 2.* Part (b) holds. For $u\in A$ let $\ell(u)=a_u+u\cdot w-f(w)$ and $\ell'(u)=a_u+u\cdot w'-f(w')$. These numbers are at least $0$, and they are $0$ exactly for $u\in A_w$ and for $u\in A_{w'}$. Let $p\in\Delta_w\cap\Delta_{w'}$, so $p=\sum\lambda_uu=\sum\lambda'_uu$ with convex combinations of points of $A_w$ and of $A_{w'}$. From $\sum\lambda_u\ell(u)=0\le\sum\lambda'_u\ell(u)$ we get $\sum\lambda_ua_u\le\sum\lambda'_ua_u$. By symmetry the two sums are equal, and so $\sum\lambda_u\ell'(u)=\sum\lambda'_u\ell'(u)=0$. So $\lambda_u>0$ only for $u\in A_w\cap A_{w'}$, and $p\in\operatorname{conv}(A_w\cap A_{w'})$. The other inclusion is clear.
+
+  For $u\in A_w$ we have $\ell'(u)=\ell'(u)-\ell(u)=u\cdot h-c$ with $h=w'-w$ and $c=f(w')-f(w)$. So $u\cdot h\ge c$ on $A_w$, with equality exactly on $A_w\cap A_{w'}$. This carries over to convex combinations. Exchange $w$ and $w'$ for the other polygon.
+
+  *Step 3.* Part (c) holds. Let $u_0\in A_w$. Then $A_{w'}=A_w$ holds exactly if $(u-u_0)\cdot w'=a_{u_0}-a_u$ for all $u\in A_w$ and $(u-u_0)\cdot w'>a_{u_0}-a_u$ for all $u\in A\setminus A_w$. As $w$ satisfies the equations, they say that $w'-w$ is perpendicular to all $u-u_0$ with $u\in A_w$, and so to all differences. The finitely many strict inequalities describe a convex open set. The differences span a space of the dimension $0$, $1$ or $2$ if $\Delta_w$ is a point, a segment or not contained in a line.
+
+  *Step 4.* Part (d) holds. By Step 3 a vertex $w$ is determined by the set $A_w$. So there are finitely many vertices. By Step 1 the finitely many different sets $\Delta_w$ cover $\operatorname{conv}A$. Those that are points or segments have the area $0$. Let $w\ne w'$ be vertices. By Step 2 $\Delta_w\cap\Delta_{w'}$ is contained in the set of all $u$ with $u\cdot h=c$, and this is a line because $h=w'-w\ne0$. So the intersection has the area $0$. Hence the area of $\operatorname{conv}A$ is the sum of the areas of the $\Delta_w$ for the vertices $w$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.newton
+requires:
+- atom: geo.convex.farkas
+  capability: apply
+  reason: Find an affine function under the lifted points that touches them over a given point.
+- atom: geo.convex.hull
+  capability: apply
+  reason: Compute with convex combinations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Covering
+- id: s2
+  output: Part (b) holds.
+  title: Intersections
+- id: s3
+  output: Part (c) holds.
+  title: The set of dual points
+- id: s4
+  output: Part (d) holds.
+  title: Areas
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $A$ is finite and not empty.
+  used_in:
+  - s1
+  - s3
+  - s4

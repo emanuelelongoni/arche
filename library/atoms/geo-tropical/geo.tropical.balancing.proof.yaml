@@ -1,0 +1,57 @@
+id: geo.tropical.balancing.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: Once around a point
+gist: If a direction makes a full turn, the exponent of the smallest term jumps at each edge, and the sum of all
+  jumps is zero.
+body: |-
+  *The idea*
+
+  Near $w$ the complement of the curve consists of sectors, and in each sector one exponent $u$ belongs to the smallest term. If one crosses an edge, the difference of the two exponents is perpendicular to the edge, and its length is the weight times the length of the primitive vector. After a full turn one has the first exponent again.
+
+  *The argument*
+
+  Let $J(x,y)=(-y,x)$, the rotation by a quarter turn counterclockwise.
+
+  *Step 1.* Part (a) holds. For $u\in A_w$ we have $a_u+u\cdot(w+td)=f(w)+t\,u\cdot d$, and for the other $u\in A$ the values are larger than $f(w)$ by a fixed positive amount at $t=0$. So for small $t>0$ the minimum is attained exactly on $A_w(d)$. If $A_w(d)$ contains $u\ne u'$, then $d$ is perpendicular to $u-u'$, so $d$ is a multiple of the integer vector $J(u-u')$, and thus a positive multiple of one of two primitive vectors. There are finitely many pairs.
+
+  *Step 2.* Let $d=d_i$, and let $u^-$ and $u^+$ be the points of $A_w(d)$ at which $u\cdot Jd$ is smallest and largest; then $u^+-u^-=\omega_iJd$, and for all small $\varepsilon>0$ we have $A_w(d+\varepsilon Jd)=\{u^-\}$ and $A_w(d-\varepsilon Jd)=\{u^+\}$. All differences of points of $A_w(d)$ are perpendicular to $d$. So $A_w(d)$ lies on a line with the direction $Jd$, the points $u^-$ and $u^+$ are unique, and $\operatorname{conv}A_w(d)$ is the segment between them. The vector $Jd$ is primitive. So $u^+-u^-$ is a positive multiple of $Jd$ by the lattice length. For small $\varepsilon$ the minimum of $u\cdot(d\pm\varepsilon Jd)$ on $A_w$ is attained only in $A_w(d)$, and there $u\cdot d$ is constant. So the sign of $\varepsilon$ decides which end is taken.
+
+  *Step 3.* Part (b) holds. Let the $d_i$ be numbered by their angles, counterclockwise. For directions strictly between $d_i$ and the next one $d_{i+1}$, in the cyclic order, $A_w(d)$ has one element. It is constant there: by the continuity of the finitely many functions $d\mapsto u\cdot d$ it is constant near each such direction, and these directions form a connected set. There is at least one $d_i$. Otherwise $A_w(d)$ would be the same set $\{u\}$ for all $d$, but $w\in C$, so there is $u'\ne u$ in $A_w$, and for $d=u-u'$ we have $u'\cdot d<u\cdot d$. By Step 2 it is $u_i^-$, seen from $d_i$, and $u_{i+1}^+$, seen from $d_{i+1}$. So $u_i^-=u_{i+1}^+$ for all $i$ in the cyclic order, and
+  $$\sum_i\omega_iJd_i=\sum_i(u_i^+-u_i^-)=\sum_iu_i^+-\sum_iu_{i+1}^+=0.$$
+  Apply $J^{-1}$. By Step 1 and the definition in [[geo.tropical.curve]] $\omega_i$ is the weight at $w+td_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.balancing
+requires:
+- atom: geo.tropical.curve
+  capability: apply
+  reason: Compare exponents of neighbouring regions of the curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The curve near a point
+- id: s2
+  output: Let $d=d_i$, and let $u^-$ and $u^+$ be the points of $A_w(d)$ at which $u\cdot Jd$ is smallest and largest;
+    then $u^+-u^-=\omega_iJd$, and for all small $\varepsilon>0$ we have $A_w(d+\varepsilon Jd)=\{u^-\}$ and $A_w(d-\varepsilon
+    Jd)=\{u^+\}$.
+  title: One jump
+- id: s3
+  output: Part (b) holds.
+  title: The sum of all jumps
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The exponents are integer vectors.
+  used_in:
+  - s1
+  - s2

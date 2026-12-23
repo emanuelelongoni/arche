@@ -1,0 +1,27 @@
+id: geo.tropical.roots
+kind: statement
+cluster: geo-tropical
+status: draft
+title: The fundamental theorem for tropical polynomials
+gist: The function of a tropical polynomial in one variable is a product of linear factors, and its roots are the
+  places where the slope changes.
+body: |-
+  Let $n\ge0$ and $a_0,\ldots,a_n\in\mathbb R\cup\{\infty\}$ with $a_n\ne\infty$, and let $f(x)=\min_{0\le i\le n}(a_i+ix)$ for $x\in\mathbb R$. Then there are $r_1,\ldots,r_n\in\mathbb R\cup\{\infty\}$ with
+  $$f(x)=a_n+\sum_{j=1}^n\min(x,r_j)\qquad\text{for all }x\in\mathbb R,$$
+  that is, $f(x)=a_n\odot(x\oplus r_1)\odot\cdots\odot(x\oplus r_n)$. The $r_j$ are unique up to their order. They are called the *roots* of $f$.
+
+  (a) The number of the $j$ with $r_j=\infty$ is the smallest $i$ with $a_i\ne\infty$.
+
+  (b) A real number $r$ occurs among the $r_j$ exactly if the minimum $\min_i(a_i+ir)$ is attained for at least two $i$. Its *multiplicity*, the number of the $j$ with $r_j=r$, is the difference $i_{\max}-i_{\min}$ of the largest and the smallest $i$ for which the minimum is attained at $r$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.semiring
+  capability: read
+  reason: Know the operations and the function of a tropical polynomial.
+relations:
+- relation: contrasts-with
+  target: geo.tropical.false-formal
+  reason: The factorisation is one of functions and not of lists of coefficients.

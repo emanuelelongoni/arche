@@ -1,0 +1,50 @@
+id: geo.tropical.roots.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: Slopes that go down
+gist: From left to right the slope of a minimum of affine functions decreases, and each root accounts for one unit.
+body: |-
+  *The idea*
+
+  The function $\min(x,r)$ has the slope $1$ before $r$ and $0$ after it. A sum of $n$ such functions has a slope that falls from $n$ to $0$ in steps. The graph of $f$ has the same form.
+
+  *The argument*
+
+  *Step 1.* Let $r\in\mathbb R$, and let $i_{\max}$ and $i_{\min}$ be the largest and the smallest $i$ for which $\min_i(a_i+ir)$ is attained; then there is $\varepsilon>0$ such that $f(x)=a_{i_{\max}}+i_{\max}x$ for $r-\varepsilon\le x\le r$ and $f(x)=a_{i_{\min}}+i_{\min}x$ for $r\le x\le r+\varepsilon$. For $i$ with $a_i+ir>f(r)$ the same inequality holds near $r$ in the form $a_i+ix>a_j+jx$ for every $j$ at which the minimum at $r$ is attained. So near $r$ only the indices of the minimum at $r$ matter. For them $a_i+ix=f(r)+i(x-r)$. For $x\le r$ this is smallest for the largest $i$, and for $x\ge r$ for the smallest one.
+
+  *Step 2.* There are $r_1,\ldots,r_n$ as claimed, with the numbers given in (a) and (b). Call $r\in\mathbb R$ a *corner* if the minimum at $r$ is attained at least twice. There are finitely many corners, because each one is the solution of an equation $a_i+ir=a_j+jr$ with $i\ne j$. Take each corner $r$ with the multiplicity $i_{\max}-i_{\min}$, and $\infty$ with the multiplicity $k=\min\{i:a_i\ne\infty\}$. Between two consecutive corners the index of the minimum is unique, and by Step 1 it is constant near each point, so it is constant. Before the first corner it is $n$, since for $x\to-\infty$ the term with the largest $i$ is the smallest one. After the last corner it is $k$ for the same reason. At a corner it changes from $i_{\max}$ to $i_{\min}$. So the multiplicities of the corners have the sum $n-k$, and together with $\infty$ we have $n$ numbers $r_1,\ldots,r_n$. Let $h(x)=a_n+\sum_j\min(x,r_j)$. Before the first corner $h(x)=a_n+nx=f(x)$. At each corner the slopes of $h$ and $f$ decrease by the same number. Both functions are continuous and affine between the corners. So $h=f$.
+
+  *Step 3.* The numbers $r_1,\ldots,r_n$ are determined by the function $f$ up to their order. If $f(x)=a_n+\sum_j\min(x,r_j)$, then at each real $r$ the slope of $f$ on the left minus the slope on the right is the number of the $j$ with $r_j=r$. And for large $x$ the slope is the number of the $j$ with $r_j=\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.roots
+requires:
+- atom: geo.tropical.semiring
+  capability: apply
+  reason: Read a tropical polynomial as a minimum of affine functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $r\in\mathbb R$, and let $i_{\max}$ and $i_{\min}$ be the largest and the smallest $i$ for which $\min_i(a_i+ir)$
+    is attained; then there is $\varepsilon>0$ such that $f(x)=a_{i_{\max}}+i_{\max}x$ for $r-\varepsilon\le x\le
+    r$ and $f(x)=a_{i_{\min}}+i_{\min}x$ for $r\le x\le r+\varepsilon$.
+  title: Slopes near a point
+- id: s2
+  output: There are $r_1,\ldots,r_n$ as claimed, with the numbers given in (a) and (b).
+  title: Existence and the numbers of the roots
+  after:
+  - s1
+- id: s3
+  output: The numbers $r_1,\ldots,r_n$ are determined by the function $f$ up to their order.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $a_n\ne\infty$.
+  used_in:
+  - s2

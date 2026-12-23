@@ -1,0 +1,47 @@
+id: geo.tropical.valuations.proof
+kind: proof
+cluster: geo-tropical
+status: draft
+title: The first smallest terms
+gist: In the product of two polynomials the product of the first smallest terms cannot be cancelled.
+body: |-
+  *The idea*
+
+  This is the lemma of Gauss with a weight $x$ for the variable.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F=\sum c_iX^i$, $G=\sum d_jX^j$, $FG=\sum e_kX^k$ with $e_k=\sum_{i+j=k}c_id_j$, and fix $x\in\mathbb R$. Let $\mu=\operatorname{trop}(F)(x)$ and $\nu=\operatorname{trop}(G)(x)$. For $i+j=k$ we have $v(c_id_j)+kx=(v(c_i)+ix)+(v(d_j)+jx)\ge\mu+\nu$. So $v(e_k)+kx\ge\mu+\nu$ for all $k$. Let $i_0$ be the smallest $i$ with $v(c_i)+ix=\mu$, and $j_0$ the smallest $j$ with $v(d_j)+jx=\nu$. If $i+j=i_0+j_0$ and $(i,j)\ne(i_0,j_0)$, then $i<i_0$ or $j<j_0$, and so $v(c_id_j)+(i+j)x>\mu+\nu$. So for $k=i_0+j_0$ exactly one term of the sum $e_k$ has the smallest valuation, and $v(e_k)+kx=\mu+\nu$.
+
+  *Step 2.* Part (b) holds. For $\alpha\in K$ we have $\operatorname{trop}(X-\alpha)(x)=\min(x,v(\alpha))$, and $\operatorname{trop}(c)=v(c)$. By Step 1 $\operatorname{trop}(F)(x)=v(c)+\sum_j\min(x,v(\alpha_j))$. The coefficient of $X^n$ in $F$ is $c$. So by the uniqueness in [[geo.tropical.roots]] the $v(\alpha_j)$ are the tropical roots. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.tropical.valuations
+requires:
+- atom: ring.valuations.valuation
+  capability: apply
+  reason: Use that a sum with a single smallest term has the valuation of this term.
+- atom: geo.tropical.roots
+  capability: apply
+  reason: Use that the roots of a tropical polynomial are unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products
+- id: s2
+  output: Part (b) holds.
+  title: Linear factors
+  after:
+  - s1
+hypotheses:
+- hypothesis: $v$ is a valuation with real values.
+  used_in:
+  - s1
+  - s2

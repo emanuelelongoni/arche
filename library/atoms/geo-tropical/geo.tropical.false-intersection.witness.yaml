@@ -1,0 +1,24 @@
+id: geo.tropical.false-intersection.witness
+kind: witness
+cluster: geo-tropical
+status: draft
+title: A common ray
+gist: If one moves a tropical line along one of its rays, a part of this ray stays on the line.
+body: |-
+  Let $L$ be the tropical line with the vertex $(0,0)$ and $L'$ the one with the vertex $(1,0)$. The ray of $L$ in the direction $(1,0)$ consists of the points $(t,0)$ with $t\ge0$, and that of $L'$ of the points $(t,0)$ with $t\ge1$. So all points $(t,0)$ with $t\ge1$ lie on both lines. The lines are different, because $(0,0)$ does not lie on $L'$.
+
+  *What is true*
+
+  By [[geo.tropical.lines]] two lines with different vertices meet in one point or in a ray. If one moves $L'$ to the vertex $(1,\varepsilon)$ with $\varepsilon\ne0$ and small, the vertices are not special, and there is exactly one common point: $(1-\varepsilon,0)$ for $\varepsilon>0$ and $(1,0)$ for $\varepsilon<0$. For $\varepsilon\to0$ both converge to $(1,0)$, the vertex of $L'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.tropical.false-intersection
+requires:
+- atom: geo.tropical.lines
+  capability: explain
+  reason: Compare with the lines whose vertices are not special.
+parts:
+- id: what-is-true
+  title: What is true

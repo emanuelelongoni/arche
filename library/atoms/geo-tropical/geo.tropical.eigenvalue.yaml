@@ -1,0 +1,22 @@
+id: geo.tropical.eigenvalue
+kind: statement
+cluster: geo-tropical
+status: draft
+title: The eigenvalue of a tropical matrix
+gist: An irreducible tropical matrix has exactly one eigenvalue, the smallest mean weight of a cycle.
+body: |-
+  Let $n\ge1$, and let $M=(a_{ij})$ be a matrix with $n$ rows and columns and entries in $\mathbb R\cup\{\infty\}$. A *path* of the length $k\ge1$ from $i$ to $j$ is a sequence $i=i_0,i_1,\ldots,i_k=j$ of elements of $\{1,\ldots,n\}$ with all $a_{i_{h-1}i_h}\ne\infty$. Its *weight* is $\sum_{h=1}^ka_{i_{h-1}i_h}$. A path is a *cycle* if $i_0=i_k$, and its *mean* is the weight divided by $k$. Let $M$ be *irreducible*: for all $i,j$ there is a path from $i$ to $j$.
+
+  (a) Among the means of all cycles there is a smallest one, $\lambda$.
+
+  (b) There is $x\in\mathbb R^n$ with $\min_j(a_{ij}+x_j)=\lambda+x_i$ for all $i$, that is, $M\odot x=\lambda\odot x$.
+
+  (c) If $\mu\in\mathbb R$ and $x\in(\mathbb R\cup\{\infty\})^n$, not all $x_j=\infty$, satisfy $\min_j(a_{ij}+x_j)=\mu+x_i$ for all $i$, then $\mu=\lambda$ and all $x_i$ are real.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.semiring
+  capability: read
+  reason: Know the two tropical operations.

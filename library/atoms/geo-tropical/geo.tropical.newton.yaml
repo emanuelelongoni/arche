@@ -1,0 +1,24 @@
+id: geo.tropical.newton
+kind: statement
+cluster: geo-tropical
+status: draft
+title: The dual subdivision
+gist: A plane tropical curve is dual to a division of a polygon with integer corners into smaller ones.
+body: |-
+  Let $f(w)=\min_{u\in A}(a_u+u\cdot w)$ with a finite nonempty $A\subset\mathbb Z^2$ and real $a_u$, and let $A_w$ and $\Delta_w$ for $w\in\mathbb R^2$ be as in [[geo.tropical.curve]].
+
+  (a) The sets $\Delta_w$ with $w\in\mathbb R^2$ cover $\operatorname{conv}A$, and only finitely many different sets occur.
+
+  (b) For $w,w'\in\mathbb R^2$ we have $\Delta_w\cap\Delta_{w'}=\operatorname{conv}(A_w\cap A_{w'})$. With $h=w'-w$ there is a real number $c$ such that $u\cdot h\ge c$ for all $u\in\Delta_w$, with equality exactly for $u\in\Delta_w\cap\Delta_{w'}$. So the intersection is empty or a face of both polygons.
+
+  (c) For $w\in\mathbb R^2$ the set $\{w':A_{w'}=A_w\}$ is a convex open subset of the affine space of all $w'$ for which $w'-w$ is perpendicular to all differences $u-u'$ with $u,u'\in A_w$. So it is an open set of the plane if $\Delta_w$ is a point, an open piece of a line perpendicular to $\Delta_w$ if $\Delta_w$ is a segment, and only the point $w$ if $\Delta_w$ is not contained in a line.
+
+  (d) There are finitely many vertices $w$ of $C_f$, and the area of $\operatorname{conv}A$ is the sum of the areas of the $\Delta_w$ over all vertices $w$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.curve
+  capability: read
+  reason: Know the sets of minimising exponents and their convex hulls.

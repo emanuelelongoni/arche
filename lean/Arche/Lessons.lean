@@ -669,3 +669,9 @@ import Arche.Lessons.Positive.Discs
 import Arche.Lessons.Positive.Dominant
 import Arche.Lessons.Positive.Perron
 import Arche.Lessons.Positive.Powers
+import Arche.Lessons.Convex.Birkhoff
+import Arche.Lessons.Convex.Extreme
+import Arche.Lessons.Positive.Convergence
+import Arche.Lessons.Positive.Knight
+import Arche.Lessons.Positive.Stationary
+import Arche.Lessons.Positive.TwoStates

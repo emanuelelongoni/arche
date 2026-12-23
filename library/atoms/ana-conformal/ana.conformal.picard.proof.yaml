@@ -1,0 +1,50 @@
+id: ana.conformal.picard.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Two cosines
+gist: If two values are missing, the function is a cosine of a cosine of a function whose image contains no large
+  disc.
+body: |-
+  *The idea*
+
+  This is a proof by König. The function $e^z$ covers the plane without $0$. For two missing points one needs a function that covers the plane without two points, and $\cos$ of $\cos$ does something similar.
+
+  *The argument*
+
+  *Step 1.* If an entire function $f$ has neither the value $1$ nor $-1$, there is an entire $F$ with $f=\cos\pi F$. The function $1-f^2$ has no zeros. By [[ana.conformal.star]] it is $g^2$ with an entire $g$. So $(f+ig)(f-ig)=1$. So $f+ig$ has no zeros and is $e^{i\pi F}$ with an entire $F$. Then $f-ig=e^{-i\pi F}$. Add the two.
+
+  *Step 2.* If $f$ does not have the values $0$ and $1$, there is an entire $h$ with $2f-1=\cos\pi(\cos\pi h)$. By the first step $2f-1=\cos\pi F$. If $F(z)$ were an integer, $2f(z)-1$ would be $1$ or $-1$. So $F$ has neither the value $1$ nor $-1$. Use the first step for $F$.
+
+  *Step 3.* The function $h$ is constant. For integers $m$ and $n\ge1$ let $w=m\pm\frac i\pi\ln\bigl(n+\sqrt{n^2-1}\bigr)$. Then $\cos\pi w=(-1)^mn$ is an integer. So $w$ is not a value of $h$. Every disc of radius $1$ contains such a point: the real parts are all integers, and the imaginary parts have gaps of at most $\frac1\pi\ln(2+\sqrt3)<\frac12$, because $\ln\frac{n+1+\sqrt{(n+1)^2-1}}{n+\sqrt{n^2-1}}$ is largest for $n=1$. So by [[ana.conformal.bloch]] (b) $h$ is constant, and so is $f$. If the missing values are $a$ and $b$, use this for $\frac{f-a}{b-a}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.picard
+requires:
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take logarithms and roots of functions without zeros.
+- atom: ana.conformal.bloch
+  capability: apply
+  reason: Conclude that a function without large discs in its image is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If an entire function $f$ has neither the value $1$ nor $-1$, there is an entire $F$ with $f=\cos\pi F$.
+  title: A cosine
+- id: s2
+  output: If $f$ does not have the values $0$ and $1$, there is an entire $h$ with $2f-1=\cos\pi(\cos\pi h)$.
+  title: Twice a cosine
+  after:
+  - s1
+- id: s3
+  output: The function $h$ is constant.
+  title: No large disc
+  after:
+  - s2

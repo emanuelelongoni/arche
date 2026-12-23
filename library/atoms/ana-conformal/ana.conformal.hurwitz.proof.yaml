@@ -1,0 +1,42 @@
+id: ana.conformal.hurwitz.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Compare on a small circle
+gist: On a small circle around the zero the limit function is larger than the error.
+body: |-
+  *The idea*
+
+  Use Rouché's theorem for $f$ and $f_n=f+(f_n-f)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.complex.identity]] $a$ is not a limit of other zeros. So there is a circle around $a$ with a radius smaller than $\varepsilon$ on which $f$ has no zero, and whose closed disc lies in $U$. For large $n$ we have $|f_n-f|<|f|$ on it. By [[ana.complex.rouche]] $f_n$ has a zero in the disc.
+
+  *Step 2.* Part (b) holds. Let $f$ be not constant and $f(a)=f(b)$ with $a\ne b$. Choose disjoint discs around $a$ and $b$. By (a) for the functions $f_n-f_n(a)$, whose limit is $f-f(a)$, for large $n$ the function $f_n-f_n(a)$ has a zero near $b$. So $f_n$ takes the value $f_n(a)$ at a point different from $a$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.hurwitz
+requires:
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Compare the numbers of zeros of two functions.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know that the zeros of the limit are isolated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Zeros
+- id: s2
+  output: Part (b) holds.
+  title: Injective functions
+  after:
+  - s1

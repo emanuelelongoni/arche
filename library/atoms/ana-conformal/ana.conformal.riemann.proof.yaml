@@ -1,0 +1,73 @@
+id: ana.conformal.riemann.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: The largest derivative
+gist: Among all injective maps to the disc one has the largest derivative at the point, and this one fills the disc.
+body: |-
+  *The idea*
+
+  If an injective map $f:U\to D$ misses a point $w$, a square root makes room: the image is spread out, and the derivative at $a$ grows.
+
+  *The argument*
+
+  Let $\mathcal F$ be the set of all injective holomorphic $f:U\to D$ with $f(a)=0$. For $w\in D$ let $\varphi_w(z)=\frac{z-w}{1-\bar wz}$.
+
+  *Step 1.* $\mathcal F$ is not empty. Let $c\notin U$, and let $g$ be holomorphic on $U$ with $g(z)^2=z-c$. Then $g$ is injective, and if $w\in g(U)$, then $-w\notin g(U)$, since $w\ne0$ and $w^2=(-w)^2$. The open set $g(U)$ contains a disc of a radius $r>0$ around $g(a)$. So $|g(z)+g(a)|\ge r$ for all $z\in U$. The function $k=\frac r{2(g+g(a))}$ is injective with $|k|\le\frac12$. Take $\varphi_{k(a)}\circ k$.
+
+  *Step 2.* There is $f\in\mathcal F$ with the largest $|f'(a)|$. Let $s=\sup|f'(a)|$ over $\mathcal F$, where $s=\infty$ is not excluded yet. By [[ana.conformal.injective]] $s>0$. Take $f_n\in\mathcal F$ with $|f_n'(a)|\to s$. By [[ana.conformal.montel]] a subsequence converges to a holomorphic $f$, and $f_n'(a)\to f'(a)$ along it. So $s=|f'(a)|$ is finite and $f$ is not constant. By [[ana.conformal.hurwitz]] $f$ is injective. We have $|f|\le1$, and by [[ana.complex.open-mapping]] $|f|<1$.
+
+  *Step 3.* This $f$ is surjective. Suppose $w\in D\setminus f(U)$. Then $\varphi_w\circ f$ has no zeros. Let $h$ be holomorphic with $h^2=\varphi_w\circ f$. It is injective with values in $D$. Let $F=\varphi_{h(a)}\circ h\in\mathcal F$. Then $f=G\circ F$ with $G(z)=\varphi_{-w}\bigl(\varphi_{-h(a)}(z)^2\bigr)$. The map $G:D\to D$ has $G(0)=0$ and is not injective, because the square is not. So by [[ana.complex.schwarz]] $|G'(0)|<1$. So $|f'(a)|=|G'(0)||F'(a)|<|F'(a)|$, a contradiction. Multiply $f$ by a number of absolute value $1$ to get $f'(a)>0$.
+
+  *Step 4.* There is only one such map. If $f_1$ and $f_2$ are two, then $f_1\circ f_2^{-1}$ is a bijective holomorphic map $D\to D$ that fixes $0$ and has a positive derivative there. By [[ana.complex.disc-automorphisms]] it is the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.riemann
+requires:
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Find a map with the largest derivative.
+- atom: ana.conformal.hurwitz
+  capability: apply
+  reason: Show that this map is injective.
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Compare two maps by their derivatives.
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: Move points of the disc.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Show that the values lie in the open disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathcal F$ is not empty.
+  title: There are injective maps
+- id: s2
+  output: There is $f\in\mathcal F$ with the largest $|f'(a)|$.
+  title: The largest one
+  after:
+  - s1
+- id: s3
+  output: This $f$ is surjective.
+  title: It fills the disc
+  after:
+  - s2
+- id: s4
+  output: There is only one such map.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $U\ne\mathbb C$.
+  used_in:
+  - s1
+- hypothesis: Functions without zeros have holomorphic square roots.
+  used_in:
+  - s1
+  - s3

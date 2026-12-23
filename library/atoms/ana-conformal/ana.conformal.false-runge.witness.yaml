@@ -1,0 +1,26 @@
+id: ana.conformal.false-runge.witness
+kind: witness
+cluster: ana-conformal
+status: draft
+title: A circle and its centre
+gist: The integral over a circle separates the function 1/z from all polynomials.
+body: |-
+  Let $K$ be the circle $|z|=1$ and $f(z)=\frac1z$. The integral of $f$ along $K$ is $2\pi i$. For every polynomial $p$ it is $0$, because $p$ has a primitive. So
+  $$2\pi=\Bigl|\int_K(f(z)-p(z))\,dz\Bigr|\le2\pi\max_{z\in K}|f(z)-p(z)|.$$
+  So the largest error is at least $1$ for every polynomial.
+
+  *What is true*
+
+  The complement of $K$ is not connected. If one allows rational functions with a pole at $0$, the approximation is possible.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.conformal.false-runge
+requires:
+- atom: ana.conformal.false-runge
+  capability: read
+  reason: Test the claim on a circle.
+parts:
+- id: what-is-true
+  title: What is true

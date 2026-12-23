@@ -1,0 +1,24 @@
+id: ana.conformal.false-strip.witness
+kind: witness
+cluster: ana-conformal
+status: draft
+title: An exponential of an exponential
+gist: On the border lines the inner exponential is imaginary, so the outer one only rotates.
+body: |-
+  Let $f(z)=e^{e^z}$. For $z=x\pm\frac{\pi i}2$ we have $e^z=\pm ie^x$, so $|f(z)|=1$. But on the real line $f(x)=e^{e^x}\to\infty$ for $x\to\infty$.
+
+  *What is true*
+
+  The claim holds if $f$ is bounded [[ana.conformal.three-lines]]. By the same method it is enough that $|f(x+iy)|\le Ce^{Be^{\beta|x|}}$ with some $\beta<1$. The example has $\beta=1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.conformal.false-strip
+requires:
+- atom: ana.conformal.false-strip
+  capability: read
+  reason: Test the claim with an iterated exponential.
+parts:
+- id: what-is-true
+  title: What is true

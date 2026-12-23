@@ -1,0 +1,43 @@
+id: ana.conformal.montel.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Bounds for the derivatives
+gist: Cauchy's estimate turns a bound for the functions into a bound for the derivatives, so all functions are equally
+  continuous.
+body: |-
+  *The idea*
+
+  For real functions a bound for the values says nothing about the slopes. For holomorphic functions it does.
+
+  *The argument*
+
+  *Step 1.* For each closed disc $K\subseteq U$ some subsequence converges uniformly on $K$. A slightly larger closed disc $K'$ with the same centre lies in $U$. Let $\delta$ be the difference of the radii. By [[ana.complex.analytic]] $|f_n'|\le\frac{M_{K'}}\delta$ on $K$. So $|f_n(z)-f_n(w)|\le\frac{M_{K'}}\delta|z-w|$ for $z,w\in K$. Use [[ana.contract.arzela-ascoli]].
+
+  *Step 2.* The theorem holds. Let $K_1,K_2,\ldots$ be the closed discs in $U$ with rational centres and rational radii. Choose a subsequence for $K_1$, from this one another one for $K_2$, and so on. The diagonal sequence converges uniformly on all $K_j$. Every closed disc in $U$ is covered by the interiors of finitely many $K_j$. By [[ana.complex.morera]] the limit is holomorphic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.montel
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Bound the derivative by the values on a circle.
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Select a uniformly convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each closed disc $K\subseteq U$ some subsequence converges uniformly on $K$.
+  title: One disc
+- id: s2
+  output: The theorem holds.
+  title: All discs
+  after:
+  - s1

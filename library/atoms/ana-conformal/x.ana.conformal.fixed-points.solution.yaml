@@ -1,0 +1,39 @@
+id: x.ana.conformal.fixed-points.solution
+kind: solution
+cluster: ana-conformal
+status: draft
+title: A quotient that leaves out two values
+gist: The quotient of the two displacements is never zero and never one.
+body: |-
+  *The answer*
+
+  Consider $q(z)=\frac{f(f(z))-z}{f(z)-z}$.
+
+  *The argument*
+
+  *Step 1.* The function $q$ is constant, and its value $c$ is not $0$ or $1$. A fixed point of $f$ would be one of $f\circ f$. So $q$ is holomorphic on $\mathbb C$ and has no zeros. If $q(z)=1$, then $f(f(z))=f(z)$, and $f(z)$ is a fixed point of $f$. Use [[ana.conformal.picard]].
+
+  *Step 2.* The function $f$ is a translation. Differentiate $f(f(z))-z=c\,(f(z)-z)$: $f'(z)\bigl(f'(f(z))-c\bigr)=1-c\ne0$. So $f'$ has no zeros, and $f'\circ f$ has neither the value $0$ nor $c$. So $f'\circ f$ is constant. As $f'$ has no zeros, $f$ is not constant. So by the identity theorem $f'$ is constant, since it is constant on the open set $f(\mathbb C)$. So $f(z)=az+b$. If $a\ne1$, there is a fixed point. So $a=1$, and $b\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.conformal.fixed-points
+requires:
+- atom: ana.conformal.picard
+  capability: apply
+  reason: Show that two functions are constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $q$ is constant, and its value $c$ is not $0$ or $1$.
+  title: A constant quotient
+- id: s2
+  output: The function $f$ is a translation.
+  title: The derivative
+  after:
+  - s1

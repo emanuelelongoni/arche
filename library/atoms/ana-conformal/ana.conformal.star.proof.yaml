@@ -1,0 +1,39 @@
+id: ana.conformal.star.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Integrate along rays
+gist: The integral from the centre gives a primitive, and the primitive of f′/f is a logarithm.
+body: |-
+  *The idea*
+
+  For small $h$ the triangle with the corners $c,z,z+h$ lies in $U$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F(z)$ be the integral of $f$ along the segment from $c$ to $z$. If the disc of radius $r$ around $z$ lies in $U$ and $|h|<r$, all segments from $c$ to points of the segment from $z$ to $z+h$ lie in $U$. So the whole triangle does. By [[ana.complex.goursat]] $F(z+h)-F(z)$ is the integral of $f$ along the segment from $z$ to $z+h$. As $f$ is continuous, $\frac{F(z+h)-F(z)}h\to f(z)$.
+
+  *Step 2.* Part (b) holds. Let $g'=\frac{f'}f$ by (a). Then $(fe^{-g})'=(f'-fg')e^{-g}=0$. By (a) for the function $0$, or by integrating along segments, $fe^{-g}$ is constant. It is not $0$, so it is $e^a$ for some $a$. Replace $g$ by $g+a$. Let $h=e^{g/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.star
+requires:
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Compare integrals along the sides of a triangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A primitive
+- id: s2
+  output: Part (b) holds.
+  title: Logarithm and root
+  after:
+  - s1

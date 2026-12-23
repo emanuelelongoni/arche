@@ -12,11 +12,11 @@ body: |-
 
   *Step 2.* If $g(z)=z^k$ with $k\in\mathbb Z$, then $T_fT_g-T_{fg}$ has finite rank for every continuous $f$. For $h\in H^2$
   $$T_fT_gh-T_{fg}h=P\bigl(f\,P(gh)\bigr)-P(fgh)=-P\bigl(f\,(gh-P(gh))\bigr).$$
-  For $h=e_j$ with $j\ge0$ we have $gh=e_{j+k}$. So $gh-P(gh)$ is $0$ if $j+k\ge0$ and $e_{j+k}$ otherwise. So for all $h\in H^2$ the function $gh-P(gh)$ is in the span of $e_{-1},e_{-2},\ldots,e_k$ if $k<0$, and it is $0$ if $k\ge0$.
+  For $h=e_j$ with $j\ge0$ we have $gh=e_{j+k}$. So $gh-P(gh)$ is $0$ if $j+k\ge0$ and $e_{j+k}$ otherwise. The map $h\mapsto gh-P(gh)$ is linear and continuous, and a subspace of finite dimension is closed. So for all $h\in H^2$ the function $gh-P(gh)$ is in the span of $e_{-1},e_{-2},\ldots,e_k$ if $k<0$, and it is $0$ if $k\ge0$.
 
   *Step 3.* For all continuous $f$ and $g$ the operator $T_fT_g-T_{fg}$ is compact. For trigonometric polynomials $q=\sum_{|k|\le N}c_kz^k$ the operator $T_fT_q-T_{fq}$ has finite rank by the second step. Let $\varepsilon>0$. By [[ana.fourier.fejer]] there is such a $q$ with $|g-q|\le\varepsilon$ on $S^1$. By the first step the operator $T_fT_g-T_{fg}$ differs from $T_fT_q-T_{fq}$ by $T_fT_{g-q}-T_{f(g-q)}$, and the norm of this is at most $2\varepsilon\max|f|$. So $T_fT_g-T_{fg}$ is compact by [[ana.hilbert.compact]].
 
-  *Step 4.* For $f(z)=z^n$ the operator $T_f$ is a Fredholm operator of index $-n$. We have $T_fe_j=e_{j+n}$ if $j+n\ge0$ and $T_fe_j=0$ otherwise. If $n\ge0$, then $T_f$ is injective, and its image consists of all $h\in H^2$ that are perpendicular to $e_0,\ldots,e_{n-1}$. If $n<0$, then $T_f$ is surjective, and its kernel is the span of $e_0,\ldots,e_{-n-1}$. $\blacksquare$
+  *Step 4.* For $f(z)=z^n$ the operator $T_f$ is a Fredholm operator of index $-n$. We have $T_fe_j=e_{j+n}$ if $j+n\ge0$ and $T_fe_j=0$ otherwise. So $T_f$ moves the coefficients of $h$ by $n$ places and leaves out those that would get a negative number. Let $n\ge0$, and let $g(z)=z^{-n}$. Then $T_gT_f=1$, so $T_f$ is injective and $T_g$ is surjective. The kernel of $T_g$ is the span of $e_0,\ldots,e_{n-1}$. If $h$ is perpendicular to these vectors, then $T_fT_gh=h$. So the image of $T_f$ consists of all $h\in H^2$ that are perpendicular to them. So $\operatorname{ind}T_f=-n$ and $\operatorname{ind}T_g=n$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -54,3 +54,13 @@ hypotheses:
   - s1
   - s3
   note: This makes the approximation uniform.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/ToeplitzProducts.lean
+  declaration: Arche.Lessons.FredholmOperators.ToeplitzProducts.products
+  scope: 'All of (a), (b) and (c). The circle is ℝ/ℤ with its measure of total length 1, z^k is t ↦ exp(2πikt),
+    H² is the closure of the span of the powers with k ≥ 0 in L², T_f is the projection of L² to H² after the product
+    with f, and max|f| is the norm of C(ℝ/ℤ,ℂ). The four steps are followed: the bound for the norm; the formula
+    T_fT_gh - T_{fg}h = -P(f(gh - P(gh))) with gh - P(gh) in the span of e_{-1},…,e_k; the approximation by the
+    means of the certificate of ana.fourier.fejer.proof with the bound 2 max|f| max|g - q|; and kernel and image
+    for a power. In steps 2 and 4 the statement is read off for all h at once from the coordinates ⟨h,e_j⟩, where
+    the text computes with the basis vectors.'

@@ -61,6 +61,17 @@ steps:
   title: Kernels
 hypotheses:
 - hypothesis: $H$ has a countable dense subset
-  used_in:
-  - s4
-  note: For the other steps the sums may have any index set.
+  used_in: []
+  note: The sums may have any index set. The space $L^2([0,1])$ in part (c) has a countable basis.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/HilbertSchmidt.lean
+  declaration: Arche.Lessons.FredholmOperators.HilbertSchmidt.hilbertSchmidt
+  scope: 'All of (a), (b) and (c), for any complex Hilbert space in (a) and (b): the countable dense subset is not
+    needed there. The sums lie in [0,∞], an orthonormal basis is Mathlib''s HilbertBasis, and compactness is Mathlib''s
+    IsCompactOperator. The four steps are followed: the double sum of the squared matrix entries by rows and columns;
+    a unit vector extended to a basis, and the triangle inequality in the space of square-summable families; a basis
+    extending one of FH for finite rank, and T P_s → T over finite sets of basis vectors for compactness; the exchange
+    of sum and integral by monotone convergence for the kernel. In (c) the operator is constructed from k (as an
+    element of L² of the square, for Lebesgue measure on [0,1]) and proved to be the only one with the formula of
+    the text. In step 4 the conjugate is put on the row k(s,·) instead of on the basis, so that Parseval is used
+    for the basis (e_i) itself.'

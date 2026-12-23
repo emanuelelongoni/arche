@@ -71,7 +71,14 @@ steps:
   - s3
 hypotheses:
 - hypothesis: $H$ has a countable dense subset
-  used_in:
-  - s2
-  - s3
-  note: It is used only through the definition of Hilbert–Schmidt operators.
+  used_in: []
+  note: The sums may have any index set.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Trace.lean
+  declaration: Arche.Lessons.FredholmOperators.Trace.traceClass
+  scope: 'All of (a), (b) and (c), with trace class defined as in the text as a finite sum of products of two Hilbert–Schmidt
+    operators; separability is not assumed. The five steps are followed: F = PF for finite rank; the pairing (X,Y)
+    by polarisation as a combination of four squared Hilbert–Schmidt norms, with (X,Y) = (Y*,X*); the trace as a
+    sum of such pairings; a basis extending one of W for the trace of W → W; and tr(XYB) = tr(YBX) = tr(BXY). Mathlib''s
+    inner product is linear in the second place, so ⟨Te_i,e_i⟩ is written ⟪e_i,Te_i⟫. The remark on singular values
+    is not formalised.'

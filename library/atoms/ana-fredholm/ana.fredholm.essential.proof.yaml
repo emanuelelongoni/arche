@@ -16,7 +16,7 @@ body: |-
 
   *Step 4.* If $K$ is compact, $\sigma_{\mathrm{ess}}(A+K)=\sigma_{\mathrm{ess}}(A)$. By [[ana.fredholm.perturbation]] (a) $A-\lambda$ is a Fredholm operator if and only if $A+K-\lambda$ is one.
 
-  *Step 5.* If $\lambda\in\sigma(A)$ and $B=A-\lambda$ is a Fredholm operator, then $0<\dim\ker B<\infty$, and $A-\mu$ is invertible for all $\mu\ne\lambda$ near to $\lambda$. By the first step $\lambda$ is real, so $B=B^*$. By [[ana.fredholm.atkinson]] $BH$ is closed. So $BH$ is the perpendicular complement of $\ker B^*=\ker B$, and $H=\ker B\oplus BH$. The operator $B$ maps $BH$ to itself, and this map $B_1:BH\to BH$ is injective and surjective. By [[ana.fredholm.atkinson]] there is $S$ such that $SB$ is the identity on $BH$. So $\|x\|\le\|S\|\|B_1x\|$, and $B_1$ has a bounded inverse. If $\ker B=0$, then $B$ is invertible, and $\lambda\notin\sigma(A)$. So $\ker B\ne0$. By [[ana.contract.perturbation]] $B_1-\nu$ is invertible for all small $\nu$. For $\nu\ne0$ the operator $B-\nu$ is $-\nu$ on $\ker B$ and $B_1-\nu$ on $BH$. So it is invertible for all small $\nu\ne0$. $\blacksquare$
+  *Step 5.* If $\lambda\in\sigma(A)$ and $B=A-\lambda$ is a Fredholm operator, then $0<\dim\ker B<\infty$, and $A-\mu$ is invertible for all $\mu\ne\lambda$ near to $\lambda$. By the first step $\lambda$ is real, so $B=B^*$. By [[ana.fredholm.atkinson]] $BH$ is closed. So $BH$ is the perpendicular complement of $\ker B^*=\ker B$, and $H=\ker B\oplus BH$. The operator $B$ maps $BH$ to itself, and this map $B_1:BH\to BH$ is injective and surjective. By [[ana.fredholm.atkinson]] there is $S$ such that $SB$ is the identity on $BH$. So $\|x\|\le\|S\|\|B_1x\|$, and $B_1$ has a bounded inverse. If $\ker B=0$, then $B$ is invertible, and $\lambda\notin\sigma(A)$. So $\ker B\ne0$. If $BH=0$, the map $B_1-\nu$ is invertible for all $\nu$. Otherwise it is invertible for all small $\nu$ by [[ana.contract.perturbation]]. For $\nu\ne0$ the operator $B-\nu$ is $-\nu$ on $\ker B$ and $B_1-\nu$ on $BH$. So it is invertible for all small $\nu\ne0$. $\blacksquare$
 
   *Remarks*
 
@@ -77,3 +77,14 @@ hypotheses:
 - hypothesis: $K$ is compact
   used_in:
   - s4
+- hypothesis: $K=K^*$ in part (b)
+  used_in: []
+  note: It only makes $A+K$ self-adjoint, so that its essential spectrum is defined.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Essential.lean
+  declaration: Arche.Lessons.FredholmOperators.Essential.essential
+  scope: The inclusion of the essential spectrum in the spectrum and parts (a), (b) and (c), for every self-adjoint
+    operator on a complex Hilbert space, by the five steps of the text. In step 3 the orthonormal sequence is chosen
+    one vector after the other, with the bound 1/(n+1) for the numbers n = 0, 1, …. Part (b) is proved without using
+    K = K*. The remarks on multiplication by t on L²([0,1]) are the theorem `remarks` of the same file, with an
+    explicit self-adjoint K of finite rank for which A+K has the eigenvalue 0.

@@ -153,7 +153,7 @@ private lemma quotientBasis (m : MonomialOrder (Fin n)) (I : Ideal (P n K)) :
     rw [coeff_sum]
     apply Finset.sum_eq_zero
     intro b _
-    rw [coeff_monomial,ite_eq_right (show b.val ≠ a from fun h => b.property (h ▸ hlead))]
+    rw [coeff_monomial,ite_eq_right (show a ≠ b.val from fun h => b.property (h ▸ hlead))]
   obtain ⟨G,hG⟩ := existsGB m I
   have hz := vanish hG (r := p) (fun a ha => (standardIff hG a).mp (hs a ha)) hp
   have he : p.coeff i.val = c i := by
@@ -161,7 +161,7 @@ private lemma quotientBasis (m : MonomialOrder (Fin n)) (I : Ideal (P n K)) :
     rw [coeff_sum,Finset.sum_eq_single_of_mem i hi]
     · simp [coeff_monomial]
     · intro b _ hne
-      rw [coeff_monomial,ite_eq_right (fun h => hne (Subtype.ext h))]
+      rw [coeff_monomial,ite_eq_right (fun h => hne (Subtype.ext h.symm))]
   simpa [hz] using he.symm
 
 /-- ring.groebner.basis.proof -/

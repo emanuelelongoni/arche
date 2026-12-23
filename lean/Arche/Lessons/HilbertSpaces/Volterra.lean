@@ -107,7 +107,7 @@ theorem singleton (V : E →L[ℂ] E)
     have l1 : (∫ t, ‖f t‖ ∂m) ≤ ‖f‖ := by
       rw [Lp.norm_def, integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable f),
         ← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable f)]
-      exact ENNReal.toReal_mono (Lp.memLp f).ne_top
+      exact ENNReal.toReal_mono (Lp.memLp f).eLpNorm_ne_top
         (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num))
     have pt : ∀ᵐ s ∂m, ‖(V^(n+1)) f s‖ ≤ 1 / (n.factorial : ℝ) * ‖f‖ := by
       filter_upwards [formula f n, ae_restrict_mem measurableSet_Icc] with s e hs

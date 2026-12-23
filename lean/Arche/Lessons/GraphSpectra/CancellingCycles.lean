@@ -39,12 +39,12 @@ def allCycles (f : V → V) : Perm V :=
       · exact e))
 
 lemma follows (σ : Perm V) :
-    (∀ x ∈ σ.support, σ x = f x) ↔ σ.cycleFactorsFinset ⊆ (allCycles f).cycleFactorsFinset := by
+    (∀ x ∈ σ.supportFinset, σ x = f x) ↔ σ.cycleFactorsFinset ⊆ (allCycles f).cycleFactorsFinset := by
   constructor
   · intro h c hc
     refine mem_cycleFactorsFinset_iff.mpr ⟨(mem_cycleFactorsFinset_iff.mp hc).1,fun x hx => ?_⟩
-    have xs := mem_cycleFactorsFinset_support_le hc hx
-    have it (n : ℕ) : f^[n] x = (⇑σ)^[n] x ∧ (⇑σ)^[n] x ∈ σ.support := by
+    have xs := mem_cycleFactorsFinset_supportFinset_le hc hx
+    have it (n : ℕ) : f^[n] x = (⇑σ)^[n] x ∧ (⇑σ)^[n] x ∈ σ.supportFinset := by
       induction n with
       | zero => exact ⟨rfl,xs⟩
       | succ n ih =>
@@ -61,10 +61,10 @@ lemma follows (σ : Perm V) :
     change σ x = if x ∈ periodicPts f then f x else x at e
     split at e
     · exact e
-    · exact (mem_support.mp hx e).elim
+    · exact (mem_supportFinset_iff.mp hx e).elim
 
 lemma selection (f : V → V) :
-    (∑ σ : Perm V with ∀ x ∈ σ.support, σ x = f x,
+    (∑ σ : Perm V with ∀ x ∈ σ.supportFinset, σ x = f x,
       (-1:R)^σ.cycleFactorsFinset.card) = if allCycles f = 1 then 1 else 0 := by
   trans ∑ t ∈ (allCycles f).cycleFactorsFinset.powerset, (-1:R)^t.card
   swap
@@ -261,24 +261,24 @@ lemma entry (w : Sym2 V → R) (o x z : V) :
 
 lemma signed (w : Sym2 V → R) (o : V) (σ : Perm V) (f : V → V) :
     (↑(↑(sign σ) : ℤ) : R) * ∏ x, term w o x (σ x) (f x) =
-    if ∀ x ∈ σ.support, σ x = f x then
+    if ∀ x ∈ σ.supportFinset, σ x = f x then
       (-1:R)^σ.cycleFactorsFinset.card * ∏ x, weight w o x (f x) else 0 := by
   split
   · rename_i h
     have e (x) : term w o x (σ x) (f x) =
-        (if x ∈ σ.support then (-1:R) else 1) * weight w o x (f x) := by
+        (if x ∈ σ.supportFinset then (-1:R) else 1) * weight w o x (f x) := by
       by_cases a : σ x = x
       · simp [term,a]
-      · simp [term,h x (mem_support.mpr a),show f x ≠ x by rw [← h x (mem_support.mpr a)]; exact a]
+      · simp [term,h x (mem_supportFinset_iff.mpr a),show f x ≠ x by rw [← h x (mem_supportFinset_iff.mpr a)]; exact a]
     simp_rw [e,prod_mul_distrib]
     rw [← prod_filter,filter_mem_eq_inter,univ_inter,prod_const,← mul_assoc,
       sign_of_cycleType,sum_cycleType,pow_add]
     simp [cycleType]
-    rw [mul_right_comm _ _ ((-1:R)^σ.support.card),← mul_pow]; simp
+    rw [mul_right_comm _ _ ((-1:R)^σ.supportFinset.card),← mul_pow]; simp
   · rename_i hn
     push Not at hn
     obtain ⟨x,hx,ne⟩ := hn
-    rw [prod_eq_zero (mem_univ x) (by simp [term,mem_support.mp hx,ne]),mul_zero]
+    rw [prod_eq_zero (mem_univ x) (by simp [term,mem_supportFinset_iff.mp hx,ne]),mul_zero]
 
 theorem expansion (w : Sym2 V → R) (o : V) : (pinned (lap w) o).det = trees w := by
   rw [← det_transpose,det_apply']

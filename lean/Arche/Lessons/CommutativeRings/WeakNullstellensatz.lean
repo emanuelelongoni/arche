@@ -8,7 +8,7 @@ variable {K σ : Type*} [Field K]
 noncomputable def point (a : σ → K) :=
   Ideal.span (Set.range fun i => X i - C (a i) : Set (MvPolynomial σ K))
 
-lemma kernel (a : σ → K) : point a = RingHom.ker (aeval a) := by
+lemma kernel (a : σ → K) : point a = RingHom.ker (aeval a).toRingHom := by
   apply le_antisymm
   · apply Ideal.span_le.mpr
     rintro _ ⟨i,rfl⟩

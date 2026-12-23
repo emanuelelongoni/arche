@@ -98,8 +98,8 @@ theorem follow (k n : ℤ) :
     ((covering.eq_liftPath_iff' (γ := (film n).toContinuousMap) h).mpr ⟨above, initial⟩).symm
 
 theorem fixedEnds (x : Tooth) (u v : Path start start) (h : u.Homotopic v) :
-    covering.liftPath u x.val (u.source.trans x.property.symm) 1 =
-    covering.liftPath v x.val (v.source.trans x.property.symm) 1 :=
+    covering.liftPath u.toContinuousMap x.val (u.source.trans x.property.symm) 1 =
+    covering.liftPath v.toContinuousMap x.val (v.source.trans x.property.symm) 1 :=
   covering.liftPath_apply_one_eq_of_homotopicRel h _ _ _
 
 -- The two paths even have distinct endpoints.
@@ -304,8 +304,8 @@ theorem laps : Laps := ⟨follow, cycle⟩
 
 def Monodromy : Prop :=
   (∀ (x : Tooth) (u v : Path start start), u.Homotopic v →
-    covering.liftPath u x.val (u.source.trans x.property.symm) 1 =
-    covering.liftPath v x.val (v.source.trans x.property.symm) 1) ∧
+    covering.liftPath u.toContinuousMap x.val (u.source.trans x.property.symm) 1 =
+    covering.liftPath v.toContinuousMap x.val (v.source.trans x.property.symm) 1) ∧
   (∀ (g : LoopGroup) (k : ℤ),
     covering.monodromy g.asHom (pin 0 k) = pin 0 (k + AddCircle.windingNumber g)) ∧
   (∀ (x : Tooth) (m n : ℤ),

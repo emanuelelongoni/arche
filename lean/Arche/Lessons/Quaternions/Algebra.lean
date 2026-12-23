@@ -72,7 +72,7 @@ lemma reverse (p q : ℍ) : star (p*q) = star q * star p := by
 lemma cancelMixed (q : ℍ) :
     q * star q = (‖q‖^2 : ℝ) ∧ star q * q = (‖q‖^2 : ℝ) := by
   rw [sq,← normSq_eq_norm_mul_self,normSq_def']
-  constructor <;> ext <;> simp [-Quaternion.coe_pow] <;> ring
+  constructor <;> ext <;> simp [pow_two] <;> ring
 
 lemma productLength (p q : ℍ) : ‖p*q‖ = ‖p‖ * ‖q‖ := by
   have h : ((‖p*q‖^2 : ℝ) : ℍ) = ((‖q‖^2 * ‖p‖^2 : ℝ) : ℍ) := by

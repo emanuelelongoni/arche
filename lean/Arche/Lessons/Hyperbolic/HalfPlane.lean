@@ -136,6 +136,7 @@ def rot (t : ℝ) : SL(2, ℝ) :=
   ⟨!![Real.cos t,-Real.sin t;Real.sin t,Real.cos t], by
     simp [Matrix.det_fin_two]; nlinarith [Real.sin_sq_add_cos_sq t]⟩
 
+open UpperHalfPlane (I)
 lemma atI (g : SL(2, ℝ)) : g • I = I ↔ g 0 0 = g 1 1 ∧ g 0 1 = -g 1 0 :=
   gl_smul_I_eq_I_iff_of_pos (g := (g : GL (Fin 2) ℝ)) (by simp)
 

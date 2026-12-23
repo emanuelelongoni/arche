@@ -16,7 +16,7 @@ def follow (e : Fiber p x) (g : FundamentalGroup X x) := hp.monodromy g.toPath e
 /-- top.coverings.fibre-action.proof. The quotient endpoint is the lifted endpoint. -/
 theorem endpoint (e : Fiber p x) (γ : Path x x) :
     (follow hp e (fromPath (.mk γ))).val =
-      hp.liftPath γ e (γ.source.trans e.property.symm) 1 := rfl
+      hp.liftPath γ.toContinuousMap e (γ.source.trans e.property.symm) 1 := rfl
 
 /-- top.coverings.fibre-action.proof. The prose product gh is h * g in Mathlib. -/
 theorem action (e : Fiber p x) (g h : FundamentalGroup X x) :
@@ -50,12 +50,12 @@ theorem fixed (e : E) (g : FundamentalGroup X (p e)) :
   constructor
   · obtain ⟨⟨γ⟩⟩ := g
     intro h
-    let α : Path e e := ⟨hp.liftPath γ e γ.source,hp.liftPath_zero ..,congrArg Subtype.val h⟩
+    let α : Path e e := ⟨hp.liftPath γ.toContinuousMap e γ.source,hp.liftPath_zero ..,congrArg Subtype.val h⟩
     refine ⟨fromPath (.mk α), ?_⟩
     change fromPath (.mk (α.map hp.continuous)) = fromPath (.mk γ)
     have hα : α.map hp.continuous = γ := by
       ext1
-      exact hp.liftPath_lifts γ e γ.source
+      exact hp.liftPath_lifts γ.toContinuousMap e γ.source
     rw [hα]
   · rintro ⟨a,rfl⟩
     exact hp.monodromy_map a.toPath

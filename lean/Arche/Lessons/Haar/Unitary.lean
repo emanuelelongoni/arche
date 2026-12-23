@@ -109,13 +109,13 @@ theorem invariant (hc : Continuous ρ) :
         change A (x+y) z = A x z + A y z
         unfold A
         rw [← integral_add (int x z) (int y z)]
-        simp [F]
+        simp [F, inner_add_left]
       smul_left := by
         intro x y c
         change A (c • x) y = conj c * A x y
         unfold A
         rw [← integral_const_mul]
-        simp [F, mul_comm]
+        simp [F, inner_smul_left]
       definite := by
         intro x hx
         change A x x = 0 at hx

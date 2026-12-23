@@ -122,7 +122,7 @@ lemma direction (f : MvPolynomial (Fin (n+1)) K) (hf : f ≠ 0) :
     · intro e hm hne
       have ne : tail e ≠ tail d := fun h =>
         hne (distinct e d (Finset.mem_filter.mp hm).2 he.symm h)
-      simp [coeff_monomial,ne]
+      simp [coeff_monomial,ne.symm]
   have ex : ∃ a : Fin n → K, aeval a (aeval b F) ≠ 0 := by
     by_contra! h
     exact hn (MvPolynomial.funext fun a => by simpa using h a)

@@ -63,7 +63,6 @@ lemma monicRoot (a : ℕ → ℂ) (n : ℕ) (hn : 0 < n) :
     change H (0,z) / (‖H (0,z)‖:ℂ) = ((z^n : Circle):ℂ)
     simp [H,w,mul_pow,norm_pow,abs_of_pos rp]
     field_simp
-    exact div_self (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr rp.ne'))
   have en (m : ℕ) (s : I) : e (m*s.val) = lap s ^ m := by
     induction m with
     | zero => simp

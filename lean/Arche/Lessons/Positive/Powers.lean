@@ -33,7 +33,7 @@ local notation "V" => Fin n → ℂ
 
 private theorem necessary (A : M) (h : Tendsto (fun k : ℕ => A ^ k) atTop (𝓝 0))
     (z : ℂ) (hz : z ∈ spectrum ℂ A) : ‖z‖ < 1 := by
-  rw [← Matrix.spectrum_toLin', ← hasEigenvalue_iff_mem_spectrum] at hz
+  rw [← Matrix.spectrum_mulVecLin, ← hasEigenvalue_iff_mem_spectrum] at hz
   obtain ⟨v,hv⟩ := hz.exists_hasEigenvector
   obtain ⟨i,hi⟩ := Function.ne_iff.mp hv.2
   have lim : Tendsto (fun k : ℕ => (A ^ k *ᵥ v) i / v i) atTop (𝓝 0) := by
@@ -43,7 +43,7 @@ private theorem necessary (A : M) (h : Tendsto (fun k : ℕ => A ^ k) atTop (�
     simpa [Function.comp_def] using (c.tendsto 0).comp h
   have powers (k : ℕ) : (A ^ k *ᵥ v) i / v i = z ^ k := by
     have e := hv.pow_apply k
-    rw [← Matrix.toLin'_pow, Matrix.toLin'_apply] at e
+    rw [← Matrix.mulVecLin_pow, Matrix.mulVecLin_apply] at e
     rw [e, Pi.smul_apply, smul_eq_mul, mul_div_cancel_right₀ _ hi]
   simp_rw [powers] at lim
   exact (tendsto_pow_atTop_nhds_zero_iff_norm_lt_one).mp lim
@@ -95,7 +95,7 @@ private lemma piece (F : Module.End ℂ (V)) (z : ℂ) (hz : ‖z‖ < 1)
 theorem nilpotentParts (A : M) :
     Tendsto (fun k : ℕ => A ^ k) atTop (𝓝 0) ↔ ∀ z ∈ spectrum ℂ A, ‖z‖ < 1 := by
   refine ⟨necessary A, fun hs => ?_⟩
-  let F : Module.End ℂ (V) := A.toLin'
+  let F : Module.End ℂ (V) := A.mulVecLin
   have allv (v : V) : Tendsto (fun k : ℕ => (F ^ k) v) atTop (𝓝 0) := by
     have mv : v ∈ ⨆ z, F.maxGenEigenspace z := by rw [iSup_maxGenEigenspace_eq_top]; trivial
     refine Submodule.iSup_induction _ (motive := fun x =>
@@ -111,7 +111,7 @@ theorem nilpotentParts (A : M) :
         rw [bot] at mx
         exact h mx
       have hz := hasEigenvalue_iff_mem_spectrum.mp ev
-      rw [show F = A.toLin' from rfl, Matrix.spectrum_toLin'] at hz
+      rw [show F = A.mulVecLin from rfl, Matrix.spectrum_mulVecLin] at hz
       exact piece F z (hs z hz) x e he
     · simp
     · intro x y hx hy
@@ -120,7 +120,7 @@ theorem nilpotentParts (A : M) :
   intro i
   apply tendsto_pi_nhds.mpr
   intro j
-  simpa [F, ← Matrix.toLin'_pow, Matrix.mulVec_single, Matrix.col, ← Matrix.transpose_pow] using
+  simpa [F, ← Matrix.mulVecLin_pow, Matrix.mulVec_single, Matrix.col, ← Matrix.transpose_pow] using
     (tendsto_pi_nhds.mp (allv (Pi.single j 1)) i)
 
 set_option maxHeartbeats 600000 in

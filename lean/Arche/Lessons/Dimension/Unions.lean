@@ -82,14 +82,14 @@ private lemma functional (U : Submodule K V) (h : U ≠ ⊤) :
       have z : c = 0 := by
         apply disjoint_def.mp hC.disjoint c _ hc
         rw [show c = x - u by rw [← e]; abel]
-        exact sub_mem (mem_sup_right hx) (mem_sup_left hu)
+        exact sub_mem (Submodule.mem_sup_right hx) (Submodule.mem_sup_left hu)
       exact disjoint_def.mp d x (by simpa [z] using e ▸ (show u+c ∈ U by simpa [z])) hx
     · rw [codisjoint_iff, ← sup_assoc, sup_comm L U, hC.sup_eq_top]
   let e := LinearEquiv.toSpanNonzeroSingleton K V v nz
   let p := L.projectionOnto _ hL
   refine ⟨v,e.symm.toLinearMap.comp p, ?_, ?_⟩
   · intro x hx
-    have z : p x = 0 := (projectionOnto_apply_eq_zero_iff hL).mpr (mem_sup_left hx)
+    have z : p x = 0 := (projectionOnto_apply_eq_zero_iff hL).mpr (Submodule.mem_sup_left hx)
     simp [z]
   · intro eq
     have z : p v = 0 := e.symm.injective (eq.trans (map_zero _).symm)
@@ -113,7 +113,7 @@ theorem exceptional (U : Fin k → Submodule K V) (h : ∀ i, U i ≠ ⊤) :
     rw [finsetSum_coeff, Finset.sum_eq_single j]
     · exact coeff_monomial_same _ _
     · intro a _ ha
-      rw [coeff_monomial_apply, ite_eq_right (mt Fin.ext ha)]
+      rw [coeff_monomial_apply, ite_eq_right (mt Fin.ext ha.symm)]
     · simp
   have nonzero (i) : p i ≠ 0 := fun e => nz i (by rw [← coeff i i,e,coeff_zero])
   have deg (i) : (p i).natDegree ≤ k-1 := by

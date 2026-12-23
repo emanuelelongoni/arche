@@ -195,7 +195,7 @@ noncomputable def cyclesCosetsOfStabiliser (p : X) : (Perm X ⧸ cyclesPointStab
   refine Equiv.ofBijective eval ⟨?_,?_⟩
   · intro a b eq
     revert eq
-    refine Quotient.inductionOn₂' a b ?_
+    refine Quotient.inductionOn₂ a b ?_
     intro u v he
     exact Quotient.sound (QuotientGroup.leftRel_apply.mpr
       ((cyclesCosetExactlyEvaluationFiber p v u).mpr he.symm))
@@ -453,19 +453,19 @@ private theorem cyclesOfDistinctOrbitsDisjoint {σ : Perm X} {x y : X}
   rw [Equiv.Perm.disjoint_iff_eq_or_eq]
   intro z
   by_contra! h
-  have zx := (mem_support_cycleOf_iff' nx).mp (mem_support.mpr h.1)
-  have zy := (mem_support_cycleOf_iff' ny).mp (mem_support.mpr h.2)
+  have zx := (mem_supportFinset_cycleOf_iff' nx).mp (mem_supportFinset_iff.mpr h.1)
+  have zy := (mem_supportFinset_cycleOf_iff' ny).mp (mem_supportFinset_iff.mpr h.2)
   exact distinct ((zx.trans zy.symm).cycleOf_eq)
 
 noncomputable def cyclesOrbitFactors (σ : Perm X) : Finset (Perm X) :=
-  σ.support.image σ.cycleOf
+  σ.supportFinset.image σ.cycleOf
 
 theorem cyclesOrbitFactors_areDistinctDisjoint (σ : Perm X) :
     (cyclesOrbitFactors σ : Set (Perm X)).Pairwise Equiv.Perm.Disjoint := by
   intro a ha b hb hb'
   obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
   obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hb
-  exact cyclesOfDistinctOrbitsDisjoint (mem_support.mp hx) (mem_support.mp hy) hb'
+  exact cyclesOfDistinctOrbitsDisjoint (mem_supportFinset_iff.mp hx) (mem_supportFinset_iff.mp hy) hb'
 
 /-- Proof A enumerates each nontrivial orbit once and evaluates the resulting product. -/
 theorem cyclesDecompositionFromOrbitFactors (σ : Perm X) :
@@ -493,16 +493,16 @@ theorem cyclesDecompositionFromOrbitFactors (σ : Perm X) :
         rw [cycleOf_apply]
         split_ifs <;> first | exact h | rfl
       exact (cyclesListFixesPoint L x hfix).trans h.symm
-    · have hc : σ.cycleOf x ∈ L := (mem _).mpr (Finset.mem_image.mpr ⟨x,mem_support.mpr h,rfl⟩)
-      have moves : x ∈ (σ.cycleOf x).support := mem_support.mpr (by rwa [cycleOf_apply_self])
-      exact (eq_on_support_mem_disjoint hc dj x moves).symm.trans (cycleOf_apply_self σ x)
+    · have hc : σ.cycleOf x ∈ L := (mem _).mpr (Finset.mem_image.mpr ⟨x,mem_supportFinset_iff.mpr h,rfl⟩)
+      have moves : x ∈ (σ.cycleOf x).supportFinset := mem_supportFinset_iff.mpr (by rwa [cycleOf_apply_self])
+      exact (eq_on_supportFinset_mem_disjoint hc dj x moves).symm.trans (cycleOf_apply_self σ x)
   · intro c hc
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ((mem _).mp hc)
-    exact isCycle_cycleOf σ (mem_support.mp hx)
+    exact isCycle_cycleOf σ (mem_supportFinset_iff.mp hx)
 
 theorem cyclesFactorSupportIsOrbit {c σ : Perm X} (cycle : c.IsCycle) (x : X) (moved : c x≠x)
     (agree : ∀ y, c y≠y → c y=σ y) :
-    (c.support : Set X)={y | σ.SameCycle x y} := by
+    (c.supportFinset : Set X)={y | σ.SameCycle x y} := by
   have eachPow (m : ℕ) : (σ^m) x=(c^m) x := by
     induction m with
     | zero => rfl
@@ -519,8 +519,8 @@ theorem cyclesFactorSupportIsOrbit {c σ : Perm X} (cycle : c.IsCycle) (x : X) (
   ext y
   have rew (g : Perm X) : g.SameCycle x y ↔ ∃ m : ℕ, (g^m) x=y :=
     ⟨fun h => let ⟨i,_,_,e⟩ := h.exists_pow_eq; ⟨i,e⟩,fun ⟨m,hm⟩ => ⟨m,by rwa [zpow_natCast]⟩⟩
-  change y∈c.support ↔ σ.SameCycle x y
-  rw [mem_support, ← (isCycle_iff_sameCycle moved).mp cycle, rew c, rew σ]
+  change y∈c.supportFinset ↔ σ.SameCycle x y
+  rw [mem_supportFinset_iff, ← (isCycle_iff_sameCycle moved).mp cycle, rew c, rew σ]
   simp only [eachPow]
 
 theorem cyclesAnyDisjointFactorsAreOrbitFactors (σ : Perm X) (L : List (Perm X))
@@ -532,38 +532,38 @@ theorem cyclesAnyDisjointFactorsAreOrbitFactors (σ : Perm X) (L : List (Perm X)
   · intro h
     obtain ⟨x,hx,_⟩ := cyclic c h
     have agree (y : X) (my : c y≠y) : c y=σ y :=
-      product ▸ eq_on_support_mem_disjoint h dj y (mem_support.mpr my)
+      product ▸ eq_on_supportFinset_mem_disjoint h dj y (mem_supportFinset_iff.mpr my)
     have same := cyclesFactorSupportIsOrbit (cyclic c h) x hx agree
     have σx : σ x≠x := (agree x hx) ▸ hx
-    refine Finset.mem_image.mpr ⟨x,mem_support.mpr σx,?_⟩
+    refine Finset.mem_image.mpr ⟨x,mem_supportFinset_iff.mpr σx,?_⟩
     apply Equiv.ext
     intro y
     by_cases m : c y≠y
-    · exact ((Set.ext_iff.mp same) y |>.mp (mem_support.mpr m)).cycleOf_apply.trans (agree y m).symm
+    · exact ((Set.ext_iff.mp same) y |>.mp (mem_supportFinset_iff.mpr m)).cycleOf_apply.trans (agree y m).symm
     · have exterior : ¬σ.SameCycle x y := by
         intro hy
-        exact m (mem_support.mp ((Set.ext_iff.mp same y).mpr hy))
+        exact m (mem_supportFinset_iff.mp ((Set.ext_iff.mp same y).mpr hy))
       exact (cycleOf_apply_of_not_sameCycle exterior).trans (not_ne_iff.mp m).symm
   · intro h
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp h
-    have hx' : x∈L.prod.support := product ▸ hx
-    obtain ⟨d,hd,hdx⟩ := exists_mem_support_of_mem_support_prod hx'
+    have hx' : x∈L.prod.supportFinset := product ▸ hx
+    obtain ⟨d,hd,hdx⟩ := exists_mem_supportFinset_of_mem_supportFinset_prod hx'
     have agree (y : X) (my : d y≠y) : d y=σ y :=
-      product ▸ eq_on_support_mem_disjoint hd dj y (mem_support.mpr my)
-    have same := cyclesFactorSupportIsOrbit (cyclic d hd) x (mem_support.mp hdx) agree
+      product ▸ eq_on_supportFinset_mem_disjoint hd dj y (mem_supportFinset_iff.mpr my)
+    have same := cyclesFactorSupportIsOrbit (cyclic d hd) x (mem_supportFinset_iff.mp hdx) agree
     have equiv : σ.cycleOf x=d := by
       apply Equiv.ext
       intro y
       by_cases orbit : σ.SameCycle x y
-      · exact orbit.cycleOf_apply.trans (agree y (mem_support.mp ((Set.ext_iff.mp same y).mpr orbit))).symm
+      · exact orbit.cycleOf_apply.trans (agree y (mem_supportFinset_iff.mp ((Set.ext_iff.mp same y).mpr orbit))).symm
       · rw [cycleOf_apply_of_not_sameCycle orbit]
-        exact (notMem_support.mp (fun dy => orbit ((Set.ext_iff.mp same y).mp dy))).symm
+        exact (notMem_supportFinset_iff.mp (fun dy => orbit ((Set.ext_iff.mp same y).mp dy))).symm
     rwa [equiv]
 
 theorem cyclesRemoveAnOrbit (σ : Perm X) (x : X) (moved : σ x≠x) :
     let c := σ.cycleOf x
     let ρ := c⁻¹*σ
-    ρ.support=σ.support \ c.support ∧
+    ρ.supportFinset=σ.supportFinset \ c.supportFinset ∧
       (∀ y, σ.SameCycle x y → ρ y=y) ∧
       (∀ y, ¬σ.SameCycle x y → ρ y=σ y) := by
   intro c ρ
@@ -578,7 +578,7 @@ theorem cyclesRemoveAnOrbit (σ : Perm X) (x : X) (moved : σ x≠x) :
     exact (cycleOf_apply_of_not_sameCycle (fun h => off (sameCycle_apply_right.mp h))).symm
   refine ⟨?_,onOrbit,outside⟩
   ext y
-  rw [Finset.mem_sdiff,mem_support,mem_support,mem_support_cycleOf_iff' moved]
+  rw [Finset.mem_sdiff,mem_supportFinset_iff,mem_supportFinset_iff,mem_supportFinset_cycleOf_iff' moved]
   by_cases h : σ.SameCycle x y
   · simp [onOrbit y h,h]
   · simp [outside y h,h]
@@ -607,9 +607,9 @@ theorem cyclesRemoveAnOrbitKeepsOtherCycles (σ : Perm X) (x y : X)
 /-- Proof B peels off the orbit of a moved point and recurses on strictly smaller support. -/
 theorem cyclesDecompositionBySupportInduction (σ : Perm X) :
     ∃ L : List (Perm X), L.prod=σ ∧ (∀ c ∈ L, c.IsCycle) ∧
-      L.Pairwise Equiv.Perm.Disjoint ∧ (∀ c ∈ L, ∃ y∈σ.support, c=σ.cycleOf y) := by
+      L.Pairwise Equiv.Perm.Disjoint ∧ (∀ c ∈ L, ∃ y∈σ.supportFinset, c=σ.cycleOf y) := by
   classical
-  induction σ using (measure fun g : Perm X => g.support.card).wf.induction with
+  induction σ using (measure fun g : Perm X => g.supportFinset.card).wf.induction with
   | h σ ih =>
     by_cases h : σ=1
     · exact ⟨[],by simpa only [List.prod_nil] using h.symm,by simp,by simp,by simp⟩
@@ -619,17 +619,17 @@ theorem cyclesDecompositionBySupportInduction (σ : Perm X) :
       let c := σ.cycleOf x
       let ρ := c⁻¹*σ
       have removed := (cyclesRemoveAnOrbit σ x hx).1
-      have xc : x∈c.support := (mem_support_cycleOf_iff' hx).mpr (SameCycle.refl σ x)
-      have smaller : ρ.support.card<σ.support.card := by
+      have xc : x∈c.supportFinset := (mem_supportFinset_cycleOf_iff' hx).mpr (SameCycle.refl σ x)
+      have smaller : ρ.supportFinset.card<σ.supportFinset.card := by
         rw [removed]
         exact Finset.card_lt_card ⟨Finset.sdiff_subset,
-          fun sup => (Finset.mem_sdiff.mp (sup (mem_support.mpr hx))).2 xc⟩
+          fun sup => (Finset.mem_sdiff.mp (sup (mem_supportFinset_iff.mpr hx))).2 xc⟩
       obtain ⟨L,prod,cyclic,dj,cameFrom⟩ := ih ρ smaller
-      have supports (d : Perm X) (hd : d ∈ L) : d.support ⊆ ρ.support := by
+      have supports (d : Perm X) (hd : d ∈ L) : d.supportFinset ⊆ ρ.supportFinset := by
         intro y hy
-        have eq := eq_on_support_mem_disjoint hd dj y hy
+        have eq := eq_on_supportFinset_mem_disjoint hd dj y hy
         rw [prod] at eq
-        exact mem_support.mpr (eq ▸ mem_support.mp hy)
+        exact mem_supportFinset_iff.mpr (eq ▸ mem_supportFinset_iff.mp hy)
       refine ⟨c::L,?_,?_,?_,?_⟩
       · rw [List.prod_cons,prod]
         exact mul_inv_cancel_left c σ
@@ -638,7 +638,7 @@ theorem cyclesDecompositionBySupportInduction (σ : Perm X) :
         · exact isCycle_cycleOf σ hx
         · exact cyclic _ inL
       · apply List.pairwise_cons.mpr
-        refine ⟨fun d hd => disjoint_iff_disjoint_support.mpr ?_,dj⟩
+        refine ⟨fun d hd => disjoint_iff_disjoint_supportFinset.mpr ?_,dj⟩
         apply Finset.disjoint_left.mpr
         intro y hy dy
         have yy := supports d hd dy
@@ -646,9 +646,9 @@ theorem cyclesDecompositionBySupportInduction (σ : Perm X) :
         exact (Finset.mem_sdiff.mp yy).2 hy
       · intro d hd
         rcases List.mem_cons.mp hd with rfl | inL
-        · exact ⟨x,mem_support.mpr hx,rfl⟩
+        · exact ⟨x,mem_supportFinset_iff.mpr hx,rfl⟩
         · obtain ⟨y,hy,eq⟩ := cameFrom d inL
-          rw [removed,Finset.mem_sdiff,mem_support_cycleOf_iff' hx] at hy
+          rw [removed,Finset.mem_sdiff,mem_supportFinset_cycleOf_iff' hx] at hy
           exact ⟨y,hy.1,eq.trans (cyclesRemoveAnOrbitKeepsOtherCycles σ x y hy.2)⟩
 
 /-- The deletion proof of uniqueness removes the canonical orbit cycle from both
@@ -658,7 +658,7 @@ theorem cyclesUniquenessByPeeling (σ : Perm X) (L R : List (Perm X))
     (dL : L.Pairwise Equiv.Perm.Disjoint) (dR : R.Pairwise Equiv.Perm.Disjoint) :
     L.Perm R := by
   classical
-  induction σ using (measure fun g : Perm X => g.support.card).wf.induction generalizing L R with
+  induction σ using (measure fun g : Perm X => g.supportFinset.card).wf.induction generalizing L R with
   | h σ ih =>
     by_cases id : σ=1
     · have nil (W : List (Perm X)) (pw : W.prod=σ) (cw : ∀ d ∈ W, d.IsCycle)
@@ -667,7 +667,7 @@ theorem cyclesUniquenessByPeeling (σ : Perm X) (L R : List (Perm X))
         | nil => rfl
         | cons d W =>
           obtain ⟨x,moved,_⟩ := cw d List.mem_cons_self
-          have he := eq_on_support_mem_disjoint List.mem_cons_self dw x (mem_support.mpr moved)
+          have he := eq_on_supportFinset_mem_disjoint List.mem_cons_self dw x (mem_supportFinset_iff.mpr moved)
           rw [pw,id] at he
           exact (moved he).elim
       rw [nil L pL cL dL,nil R pR cR dR]
@@ -677,11 +677,11 @@ theorem cyclesUniquenessByPeeling (σ : Perm X) (L R : List (Perm X))
       let c := σ.cycleOf x
       let ρ := c⁻¹*σ
       have removed := (cyclesRemoveAnOrbit σ x hx).1
-      have xc : x∈c.support := (mem_support_cycleOf_iff' hx).mpr (SameCycle.refl σ x)
-      have smaller : ρ.support.card<σ.support.card := by
+      have xc : x∈c.supportFinset := (mem_supportFinset_cycleOf_iff' hx).mpr (SameCycle.refl σ x)
+      have smaller : ρ.supportFinset.card<σ.supportFinset.card := by
         rw [removed]
         exact Finset.card_lt_card ⟨Finset.sdiff_subset,
-          fun sup => (Finset.mem_sdiff.mp (sup (mem_support.mpr hx))).2 xc⟩
+          fun sup => (Finset.mem_sdiff.mp (sup (mem_supportFinset_iff.mpr hx))).2 xc⟩
       have peel (W : List (Perm X)) (pw : W.prod=σ) (cw : ∀ d ∈ W, d.IsCycle)
           (dw : W.Pairwise Equiv.Perm.Disjoint) :
           W.Perm (c :: W.erase c) ∧ (W.erase c).prod=ρ ∧
@@ -689,7 +689,7 @@ theorem cyclesUniquenessByPeeling (σ : Perm X) (L R : List (Perm X))
         have can : c ∈ W := by
           apply List.mem_toFinset.mp
           rw [cyclesAnyDisjointFactorsAreOrbitFactors σ W pw cw dw]
-          exact Finset.mem_image.mpr ⟨x,mem_support.mpr hx,rfl⟩
+          exact Finset.mem_image.mpr ⟨x,mem_supportFinset_iff.mpr hx,rfl⟩
         have rearrange : (c :: W.erase c).Perm W :=
           List.cons_perm_iff_perm_erase.mpr ⟨can,List.Perm.refl _⟩
         have tail := (List.pairwise_cons.mp ((rearrange.pairwise_iff Equiv.Perm.Disjoint.symm).2 dw)).2
@@ -741,7 +741,7 @@ private theorem cyclesResidueCoordinateValue (m : ℕ) [NeZero m] (i : ZMod m) :
 /-- In a single orbit's residue coordinates the two maps are i ↦ −i and i ↦ 1−i. -/
 theorem cyclesTwoReflectionsOnOneCycle (c : Perm X) (cyclic : c.IsCycle) :
     ∃ s t : Perm X, s^2=1 ∧ t^2=1 ∧ t*s=c ∧
-      s.support⊆c.support ∧ t.support⊆c.support := by
+      s.supportFinset⊆c.supportFinset ∧ t.supportFinset⊆c.supportFinset := by
   classical
   obtain ⟨x,moved,fromX⟩ := cyclic
   let returns := cyclesFiniteSetHasPositiveReturn c x
@@ -792,9 +792,9 @@ theorem cyclesTwoReflectionsOnOneCycle (c : Perm X) (cyclic : c.IsCycle) :
       rw [Equiv.Perm.mul_apply,show s y=y from ofSubtype_apply_of_not_mem s' inCycle,
         show t y=y from ofSubtype_apply_of_not_mem t' inCycle, hfixed]
   have contained (p : Perm {y // c.SameCycle x y}) :
-      (Equiv.Perm.ofSubtype p).support⊆c.support := by
+      (Equiv.Perm.ofSubtype p).supportFinset⊆c.supportFinset := by
     intro y hy
-    apply mem_support.mpr
+    apply mem_supportFinset_iff.mpr
     intro h
     have exc : ¬c.SameCycle x y := by
       intro belong
@@ -806,13 +806,13 @@ theorem cyclesTwoReflectionsOnOneCycle (c : Perm X) (cyclic : c.IsCycle) :
         have commute := (Commute.refl c).zpow_right (-i)
         rw [← Equiv.Perm.mul_apply,commute.eq,Equiv.Perm.mul_apply,h]
       exact moved (inv ▸ fixed)
-    exact (mem_support.mp hy) (ofSubtype_apply_of_not_mem p exc)
+    exact (mem_supportFinset_iff.mp hy) (ofSubtype_apply_of_not_mem p exc)
   exact ⟨s,t,ss,tt,product,contained s',contained t'⟩
 
 private theorem cyclesTwoReflectionsOnList (L : List (Perm X)) (cyclic : ∀ c ∈ L, c.IsCycle)
     (dj : L.Pairwise Equiv.Perm.Disjoint) :
     ∃ s t : Perm X, s^2=1 ∧ t^2=1 ∧ t*s=L.prod ∧
-      s.support⊆L.prod.support ∧ t.support⊆L.prod.support := by
+      s.supportFinset⊆L.prod.supportFinset ∧ t.supportFinset⊆L.prod.supportFinset := by
   induction L with
   | nil => exact ⟨1,1,by simp,by simp,by simp,subset_rfl,subset_rfl⟩
   | cons c L ih =>
@@ -820,9 +820,9 @@ private theorem cyclesTwoReflectionsOnList (L : List (Perm X)) (cyclic : ∀ c �
     obtain ⟨s',t',ss',tt',st',hs',ht'⟩ := ih
       (fun a ha => cyclic a (List.mem_cons_of_mem _ ha)) (List.pairwise_cons.mp dj).2
     have separate : c.Disjoint L.prod := disjoint_prod_right _ (List.pairwise_cons.mp dj).1
-    have sep (a b : Perm X) (ha : a.support⊆c.support) (hb : b.support⊆L.prod.support) :
+    have sep (a b : Perm X) (ha : a.supportFinset⊆c.supportFinset) (hb : b.supportFinset⊆L.prod.supportFinset) :
         a.Disjoint b :=
-      disjoint_iff_disjoint_support.mpr (separate.disjoint_support.mono ha hb)
+      disjoint_iff_disjoint_supportFinset.mpr (separate.disjoint_supportFinset.mono ha hb)
     have scomm := (sep s s' hs hs').commute
     have tcomm := (sep t t' ht ht').commute
     have middle := (sep s t' hs ht').commute
@@ -832,10 +832,10 @@ private theorem cyclesTwoReflectionsOnList (L : List (Perm X)) (cyclic : ∀ c �
     · rw [List.prod_cons,← st,← st']
       simp only [mul_assoc]
       rw [← mul_assoc t' s s', ← middle.eq, mul_assoc]
-    · rw [List.prod_cons,separate.support_mul]
-      exact (support_mul_le s s').trans (Finset.union_subset_union hs hs')
-    · rw [List.prod_cons,separate.support_mul]
-      exact (support_mul_le t t').trans (Finset.union_subset_union ht ht')
+    · rw [List.prod_cons,separate.supportFinset_mul]
+      exact (supportFinset_mul_subset s s').trans (Finset.union_subset_union hs hs')
+    · rw [List.prod_cons,separate.supportFinset_mul]
+      exact (supportFinset_mul_subset t t').trans (Finset.union_subset_union ht ht')
 
 theorem cyclesEveryPermutationTwoInvolutions (σ : Perm X) :
     ∃ s t : Perm X, s^2=1 ∧ t^2=1 ∧ t*s=σ := by
@@ -1106,7 +1106,7 @@ private def cyclesNamedDoubleV : Equiv.Perm (Fin 4) := cycleWord [0,2]*cycleWord
 theorem cyclesNamedOverlappingCommuting :
     cyclesNamedDoubleU*cyclesNamedDoubleV=cycleWord [0,3]*cycleWord [1,2] ∧
     cyclesNamedDoubleV*cyclesNamedDoubleU=cycleWord [0,3]*cycleWord [1,2] ∧
-    cyclesNamedDoubleU.support=Finset.univ ∧ cyclesNamedDoubleV.support=Finset.univ ∧
+    cyclesNamedDoubleU.supportFinset=Finset.univ ∧ cyclesNamedDoubleV.supportFinset=Finset.univ ∧
     cyclesNamedDoubleU^2=1 ∧ cyclesNamedDoubleV^2=1 ∧
     cyclesNamedDoubleV*cyclesNamedDoubleU*cyclesNamedDoubleV⁻¹=cyclesNamedDoubleU := by decide
 
@@ -1573,8 +1573,8 @@ theorem cyclesExercise05DistinctSupportWitnesses :
     let b : Equiv.Perm (Fin 3) := cycleWord [0,1]
     let σ : Equiv.Perm (Fin 5) := cycleWord [0,1]*cycleWord [2,3,4]
     a*b=cycleWord [0,2] ∧
-    (a*b).support={0,2} ∧ a.support∪b.support=Finset.univ ∧
-    σ^2=cycleWord [2,4,3] ∧ (σ^2).support={2,3,4} ∧ σ.support=Finset.univ := by decide
+    (a*b).supportFinset={0,2} ∧ a.supportFinset∪b.supportFinset=Finset.univ ∧
+    σ^2=cycleWord [2,4,3] ∧ (σ^2).supportFinset={2,3,4} ∧ σ.supportFinset=Finset.univ := by decide
 
 theorem cyclesExercise05PowerSupport {X : Type*} (σ : Equiv.Perm X) (k : ℕ) :
     cyclesMovedSet (σ^k) ⊆ cyclesMovedSet σ := by
@@ -1649,7 +1649,7 @@ private abbrev cyclesEx07Words (n k : ℕ) :=
   {w : List (Fin n) // w.Nodup ∧ w.length=k}
 
 abbrev CyclesExerciseSevenKCycles (n k : ℕ) :=
-  {p : Equiv.Perm (Fin n) // p.IsCycle ∧ p.support.card=k}
+  {p : Equiv.Perm (Fin n) // p.IsCycle ∧ p.supportFinset.card=k}
 
 private def cyclesEx07WordsAsEmbeddings (n k : ℕ) : (Fin k ↪ Fin n) ≃ cyclesEx07Words n k where
   toFun e := ⟨List.ofFn e,List.nodup_ofFn_ofInjective e.injective,List.length_ofFn⟩
@@ -1667,8 +1667,8 @@ private def cyclesEx07WordsAsEmbeddings (n k : ℕ) : (Fin k ↪ Fin n) ≃ cycl
     exact List.ofFn_get _)
 
 private theorem cyclesEx07WordSupport {n k : ℕ} (long : 2 ≤ k) (w : cyclesEx07Words n k) :
-    w.val.formPerm.support.card=k := by
-  rw [List.support_formPerm_of_nodup _ w.property.1 (cyclesEx04NotSingleton _ (w.property.2.symm ▸ long)),
+    w.val.formPerm.supportFinset.card=k := by
+  rw [List.supportFinset_formPerm_of_nodup _ w.property.1 (cyclesEx04NotSingleton _ (w.property.2.symm ▸ long)),
     List.toFinset_card_of_nodup w.property.1,w.property.2]
 
 private def cyclesEx07Spell (n k : ℕ) (long : 2 ≤ k) : cyclesEx07Words n k → CyclesExerciseSevenKCycles n k :=
@@ -1695,8 +1695,8 @@ private def cyclesEx07FibreAsSpellings {n k : ℕ} (long : 2 ≤ k) (p : CyclesE
     omega,congrArg Subtype.val w.property⟩
   invFun w := by
     have length : w.val.length=k := by
-      have q : w.val.formPerm.support.card=k := w.property.2.2.symm ▸ p.property.2
-      rw [List.support_formPerm_of_nodup _ w.property.1
+      have q : w.val.formPerm.supportFinset.card=k := w.property.2.2.symm ▸ p.property.2
+      rw [List.supportFinset_formPerm_of_nodup _ w.property.1
         (cyclesEx04NotSingleton _ (by have := w.property.2.1; omega)),
         List.toFinset_card_of_nodup w.property.1] at q
       exact q
@@ -1974,7 +1974,7 @@ theorem cyclesExercise06SingleCyclesByChoiceCounts :
 private theorem cyclesEx06WordWithLengthShape (w : List (Fin 5)) (nodup : w.Nodup) (long : 2 ≤ w.length) :
     w.formPerm.cycleType={w.length} := by
   rw [(List.isCycle_formPerm nodup long).cycleType,
-    List.support_formPerm_of_nodup _ nodup (cyclesEx04NotSingleton _ long),List.toFinset_card_of_nodup nodup]
+    List.supportFinset_formPerm_of_nodup _ nodup (cyclesEx04NotSingleton _ long),List.toFinset_card_of_nodup nodup]
 
 private theorem cyclesEx06ChoicesGiveWholeShape {α : Type*} [DecidableEq α]
     (s : Finset α) (word : α → CyclesEx06S5) (k : ℕ)
@@ -2044,34 +2044,34 @@ open Equiv Equiv.Perm
 /-- B, D, E, F, C, G, A: use the support induction, dropping its stronger orbit conclusion. -/
 theorem cyclesExercise09SupportInduction {X : Type*} [Fintype X] [DecidableEq X] (σ : Perm X) :
     ∃ L : List (Perm X), L.prod = σ ∧ (∀ c ∈ L, c.IsCycle) ∧
-      L.Pairwise Equiv.Perm.Disjoint ∧ (∀ c ∈ L, c.support ⊆ σ.support) := by
+      L.Pairwise Equiv.Perm.Disjoint ∧ (∀ c ∈ L, c.supportFinset ⊆ σ.supportFinset) := by
   obtain ⟨L, prod, cyclic, pairwise, orbit⟩ := cyclesDecompositionBySupportInduction σ
   refine ⟨L, prod, cyclic, pairwise, fun c hc => ?_⟩
   obtain ⟨a, _, rfl⟩ := orbit c hc
   intro x hx
-  apply mem_support.mpr
+  apply mem_supportFinset_iff.mpr
   intro fixed
-  exact (mem_support.mp hx) (by rw [cycleOf_apply, fixed, ite_self])
+  exact (mem_supportFinset_iff.mp hx) (by rw [cycleOf_apply, fixed, ite_self])
 
 /-- The two omitted statements fail for the specified two disjoint swaps. -/
 theorem cyclesExercise09RejectedLines :
     let a := Equiv.swap (0 : Fin 4) 1
     let b := Equiv.swap (2 : Fin 4) 3
     let σ := a*b
-    σ.cycleOf 0 = a ∧ a.support = {0,1} ∧
-      (2 : Fin 4) ∉ a.support ∧ (a⁻¹*σ) 1 = 1 ∧ σ 1 ≠ 1 := by
+    σ.cycleOf 0 = a ∧ a.supportFinset = {0,1} ∧
+      (2 : Fin 4) ∉ a.supportFinset ∧ (a⁻¹*σ) 1 = 1 ∧ σ 1 ≠ 1 := by
   dsimp only
   have ha : ((Equiv.swap (0 : Fin 4) 1 : Perm (Fin 4))*Equiv.swap 2 3).cycleOf 0 =
       Equiv.swap 0 1 := by
-    have support : (0 : Fin 4) ∈ (Equiv.swap (0 : Fin 4) 1).support :=
-      mem_support.mpr (by decide)
+    have support : (0 : Fin 4) ∈ (Equiv.swap (0 : Fin 4) 1).supportFinset :=
+      mem_supportFinset_iff.mpr (by decide)
     have cyc : Equiv.Perm.IsCycle (Equiv.swap (0 : Fin 4) 1) :=
       isCycle_swap (by decide)
     have member : Equiv.swap (0 : Fin 4) 1 ∈
         cycleFactorsFinset ((Equiv.swap (0 : Fin 4) 1 : Perm (Fin 4))*Equiv.swap 2 3) := by
       rw [mem_cycleFactorsFinset_iff]
       refine ⟨cyc, fun x hx => ?_⟩
-      have moved := mem_support.mp hx
+      have moved := mem_supportFinset_iff.mp hx
       fin_cases x <;> first | exact False.elim (moved (by decide)) | decide
     exact (cycle_is_cycleOf support member).symm
   exact ⟨ha, by decide, by decide, by decide, by decide⟩
@@ -2095,13 +2095,13 @@ theorem cyclesExercise10HeadActsLast {X : Type*} (d : Perm X) (L : List (Perm X)
 theorem cyclesExercise10SupportAndRestriction {X : Type*} [Fintype X] [DecidableEq X]
     (d : Perm X) (L : List (Perm X)) (cyclic : d.IsCycle)
     (disjoint : ∀ e ∈ L, d.Disjoint e) (z : X) (move : d z ≠ z) :
-    (d.support : Set X) = {y | ((d::L).prod).SameCycle z y} ∧
-      (∀ y ∈ d.support, d y = ((d::L).prod) y) ∧
-      (∀ y ∉ d.support, d y = y) := by
+    (d.supportFinset : Set X) = {y | ((d::L).prod).SameCycle z y} ∧
+      (∀ y ∈ d.supportFinset, d y = ((d::L).prod) y) ∧
+      (∀ y ∉ d.supportFinset, d y = y) := by
   have agree (y : X) (h : d y ≠ y) : d y = ((d::L).prod) y :=
     (cyclesExercise10HeadActsLast d L disjoint y h).2.symm
   exact ⟨cyclesFactorSupportIsOrbit cyclic z move agree,
-    fun y hy => agree y (mem_support.mp hy), fun _ hy => notMem_support.mp hy⟩
+    fun y hy => agree y (mem_supportFinset_iff.mp hy), fun _ hy => notMem_supportFinset_iff.mp hy⟩
 
 /-- Step (4) fails at the shared label 2. The same witness refutes candidate (iv) without disjointness. -/
 theorem cyclesExercise11SharedMovedPoint :
@@ -2225,10 +2225,10 @@ theorem cyclesExercise12ReversalByOppositePairs (n : ℕ) :
     intro i
     change i.rev = (cycleExerciseReversePairs n).prod i
     rcases lt_trichotomy i i.rev with lo | mid | hi
-    · have hmove : i ∈ (Equiv.swap i i.rev).support :=
-        mem_support.mpr (by simpa only [Equiv.swap_apply_left] using lo.ne.symm)
+    · have hmove : i ∈ (Equiv.swap i i.rev).supportFinset :=
+        mem_supportFinset_iff.mpr (by simpa only [Equiv.swap_apply_left] using lo.ne.symm)
       exact (Equiv.swap_apply_left i i.rev).symm.trans
-        (eq_on_support_mem_disjoint (pairAt i lo) pairwise i hmove)
+        (eq_on_supportFinset_mem_disjoint (pairAt i lo) pairwise i hmove)
     · rw [← mid]
       apply (cyclesExerciseFixingProduct _ i ?_).symm
       intro c hc
@@ -2246,9 +2246,9 @@ theorem cyclesExercise12ReversalByOppositePairs (n : ℕ) :
     · have hrev : i.rev < i.rev.rev := by simpa only [Fin.rev_rev] using hi
       have swapAt : Equiv.swap i.rev i.rev.rev i = i.rev := by
         simp only [Fin.rev_rev, Equiv.swap_apply_right]
-      have hmove : i ∈ (Equiv.swap i.rev i.rev.rev).support :=
-        mem_support.mpr (by rw [swapAt]; exact hi.ne)
-      exact swapAt.symm.trans (eq_on_support_mem_disjoint (pairAt i.rev hrev) pairwise i hmove)
+      have hmove : i ∈ (Equiv.swap i.rev i.rev.rev).supportFinset :=
+        mem_supportFinset_iff.mpr (by rw [swapAt]; exact hi.ne)
+      exact swapAt.symm.trans (eq_on_supportFinset_mem_disjoint (pairAt i.rev hrev) pairwise i hmove)
   · change i.rev=i ↔ _
     rw [← Fin.val_inj]
     change n-(i.val+1)=i.val ↔ _
@@ -3121,19 +3121,19 @@ private noncomputable def cyclesExercise17OrbitsToFactors [Fintype G] [Decidable
     (g : G) (non : g≠1) :
     CyclesExercise17Orbits g ≃ cyclesOrbitFactors (cyclesExercise17Translation g) := by
   let τ := cyclesExercise17Translation g
-  have moves (x : G) : x ∈ τ.support :=
-    mem_support.mpr (fun h => non (mul_right_cancel (h.trans (one_mul x).symm)))
+  have moves (x : G) : x ∈ τ.supportFinset :=
+    mem_supportFinset_iff.mpr (fun h => non (mul_right_cancel (h.trans (one_mul x).symm)))
   let f : CyclesExercise17Orbits g → cyclesOrbitFactors τ :=
     Quotient.lift (fun x => ⟨τ.cycleOf x,Finset.mem_image.mpr ⟨x,moves x,rfl⟩⟩)
       (fun x y h => Subtype.ext (SameCycle.cycleOf_eq h))
   apply Equiv.ofBijective f
   constructor
   · intro a b h
-    induction a using Quotient.inductionOn' with
+    induction a using Quotient.inductionOn with
     | _ x =>
-      induction b using Quotient.inductionOn' with
+      induction b using Quotient.inductionOn with
       | _ y =>
-        exact Quotient.sound ((sameCycle_iff_cycleOf_eq_of_mem_support (moves x) (moves y)).mpr
+        exact Quotient.sound ((sameCycle_iff_cycleOf_eq_of_mem_supportFinset (moves x) (moves y)).mpr
           (congrArg (fun c : cyclesOrbitFactors τ => c.val) h))
   · rintro ⟨c,h⟩
     obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp h
@@ -3163,8 +3163,8 @@ theorem cyclesExercise17DecompositionSizes [Finite G] (g : G) :
     have inS : c ∈ cyclesOrbitFactors τ := exactL ▸ List.mem_toFinset.mpr hc
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp inS
     have same := cyclesFactorSupportIsOrbit (cyclic _ hc) x
-      (by rw [cycleOf_apply_self]; exact mem_support.mp hx)
-      (fun y hy => product ▸ eq_on_support_mem_disjoint hc disjoint y (mem_support.mpr hy))
+      (by rw [cycleOf_apply_self]; exact mem_supportFinset_iff.mp hx)
+      (fun y hy => product ▸ eq_on_supportFinset_mem_disjoint hc disjoint y (mem_supportFinset_iff.mpr hy))
     rw [(cyclic _ hc).orderOf]
     rw [← Nat.card_eq_finsetCard]
     have he := Nat.card_congr (Equiv.cast (congrArg (fun S : Set G => ↥S) same))

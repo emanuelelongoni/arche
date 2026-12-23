@@ -45,14 +45,14 @@ lemma clear (J : Ideal (MvPolynomial σ K)) (f : MvPolynomial σ K) (hn : f ≠ 
     apply Ideal.span_le.mpr
     rintro p (rfl | ⟨q,hq,rfl⟩)
     · apply Ideal.mem_comap.mpr
-      rw [ map_sub, map_one, map_mul, res, mul_comm]
+      rw [AlgHom.coe_toRingHom, map_sub, map_one, map_mul, res, mul_comm]
       unfold φ
       rw [aeval_X]
       change 1 - algebraMap R S f * IsLocalization.Away.invSelf f ∈ J.map ι
       rw [IsLocalization.Away.mul_invSelf, sub_self]
       exact Ideal.zero_mem _
     · apply Ideal.mem_comap.mpr
-      rw [ res]
+      rw [AlgHom.coe_toRingHom, res]
       exact Ideal.mem_map_of_mem _ hq
   have one := le h
   rw [Ideal.mem_comap, map_one] at one

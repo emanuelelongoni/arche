@@ -32,7 +32,7 @@ private lemma lower_degree (f g : P) (h : m.degree g = m.degree f)
   refine lt_of_le_of_ne (m.degree_sub_le.trans (by simp [h])) ?_
   intro he
   have ha := m.degree_mem_support hn
-  rw [m.toSyn.injective he,mem_support_iff,AddMonoidAlgebra.coeff_sub,Finsupp.sub_apply,hc,sub_self] at ha
+  rw [m.toSyn.injective he,mem_support_iff,AddMonoidAlgebra.coeff_sub,sub_apply,hc,sub_self] at ha
   contradiction
 
 /-- ring.groebner.hilbert-function.proof (a). The standard monomials in
@@ -71,7 +71,7 @@ theorem count (hi : I.IsHomogeneous (homogeneousSubmodule σ K)) (t : ℕ) :
       simpa [p,map_sum] using hc
     have cf (a : E) : p.val.coeff a =
         ∑ i : standard m I t, if i.val = a then c i else 0 := by
-      simp [p,v,coeff_monomial]
+      simp [p,v,coeff_monomial,eq_comm]
     have hz : p.val = 0 := by
       by_contra hn
       have hl : m.degree p.val ∈ leads m I := ⟨_,hp,hn,rfl⟩
@@ -116,7 +116,7 @@ theorem count (hi : I.IsHomogeneous (homogeneousSubmodule σ K)) (t : ℕ) :
         apply lower_degree m p.val (c • g.val) _ _ z
         · rw [m.degree_smul_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero cn)]
           exact he
-        · rw [AddMonoidAlgebra.coeff_smul,Finsupp.smul_apply,smul_eq_mul]
+        · rw [AddMonoidAlgebra.coeff_smul,smul_apply,smul_eq_mul]
           exact (div_mul_cancel₀ _ cg).symm
       rw [map_sub,map_smul] at rem
       exact (sub_add_cancel (Q p) (c • Q g)) ▸ W.add_mem rem (W.smul_mem c hg)

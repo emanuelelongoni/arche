@@ -53,10 +53,10 @@ theorem conjugacyRelabelKeepsDisjointness (q p t : Perm X) (disjoint : p.Disjoin
   exact (disjoint x).imp (congrArg q) (congrArg q)
 
 theorem conjugacyRelabelSupportImage [Fintype X] [DecidableEq X] (q p : Perm X) :
-    (q * p * q⁻¹).support = p.support.map q.toEmbedding := by
+    (q * p * q⁻¹).supportFinset = p.supportFinset.map q.toEmbedding := by
   ext x
   obtain ⟨x, rfl⟩ := q.surjective x
-  rw [Perm.mem_support, conjugacyRelabelPointMoves, Finset.mem_map_equiv, Perm.mem_support, Equiv.symm_apply_apply]
+  rw [Perm.mem_supportFinset_iff, conjugacyRelabelPointMoves, Finset.mem_map_equiv, Perm.mem_supportFinset_iff, Equiv.symm_apply_apply]
 
 theorem conjugacyRelabelPreservesType [Fintype X] [DecidableEq X] (q p : Perm X) :
     (q * p * q⁻¹).cycleType = p.cycleType := by
@@ -76,7 +76,7 @@ theorem conjugacyRelabelPreservesType [Fintype X] [DecidableEq X] (q p : Perm X)
   apply congrArg ((↑) : List ℕ → Multiset ℕ)
   apply List.map_congr_left
   intro c _
-  change (q * c * q⁻¹).support.card = c.support.card
+  change (q * c * q⁻¹).supportFinset.card = c.supportFinset.card
   rw [conjugacyRelabelSupportImage, Finset.card_map]
 
 end Relabel
@@ -145,8 +145,8 @@ theorem conjugacyWrittenRowsCoverPermutation (p : Perm X) :
   let word (c : Perm X) : List X :=
     if h : c.IsCycle then Classical.choose (orderCycleTypeIsCycleHasWord c h) else []
   have data (c : Perm X) (cyclic : c.IsCycle) :
-      (word c).Nodup ∧ (word c).length = c.support.card ∧ (word c).formPerm = c ∧
-      ∀ x, x ∈ word c ↔ x ∈ c.support := by
+      (word c).Nodup ∧ (word c).length = c.supportFinset.card ∧ (word c).formPerm = c ∧
+      ∀ x, x ∈ word c ↔ x ∈ c.supportFinset := by
     simpa only [word, dite_eq_left cyclic] using Classical.choose_spec (orderCycleTypeIsCycleHasWord c cyclic)
   let moved := cs.map word
   let fixed := (Finset.univ.filter fun x : X => p x = x).toList
@@ -159,14 +159,14 @@ theorem conjugacyWrittenRowsCoverPermutation (p : Perm X) :
       obtain ⟨c, h, rfl⟩ := List.mem_map.mp hw
       intro fix
       have each := (orderCycleTypeProductFixesIffEach cs dj x).mp (hp.symm ▸ fix)
-      exact (mem_support.mp ((data c (hc c h)).2.2.2 x |>.mp hx)) (each c h)
+      exact (mem_supportFinset_iff.mp ((data c (hc c h)).2.2.2 x |>.mp hx)) (each c h)
     · intro moves
       by_contra! h
       have each : ∀ c ∈ cs, c x = x := by
         intro c inList
         by_contra mv
         exact h (word c) (List.mem_map_of_mem inList)
-          (((data c (hc c inList)).2.2.2 x).mpr (mem_support.mpr mv))
+          (((data c (hc c inList)).2.2.2 x).mpr (mem_supportFinset_iff.mpr mv))
       exact moves (hp ▸ (orderCycleTypeProductFixesIffEach cs dj x).mpr each)
   have flattened : all.flatten = moved.flatten ++ fixed := by
     rw [List.flatten_append, conjugacySingletonFlatten]
@@ -200,19 +200,19 @@ theorem conjugacyWrittenRowsCoverPermutation (p : Perm X) :
         apply List.disjoint_left.mpr
         intro x hx hy
         exact (h x).elim
-          (mem_support.mp (((data c (hc c hc')).2.2.2 x).mp hx))
-          (mem_support.mp (((data d (hc d hd')).2.2.2 x).mp hy))
+          (mem_supportFinset_iff.mp (((data c (hc c hc')).2.2.2 x).mp hx))
+          (mem_supportFinset_iff.mp (((data d (hc d hd')).2.2.2 x).mp hy))
     · intro x hx y hy eq
       subst y
       exact (entries x).mp hx ((fixedMem x).mp hy)
   · intro x
     rw [flattened, List.mem_append, entries, fixedMem]
     exact ne_or_eq (p x) x
-  · have lengths : moved.map List.length = cs.map (Finset.card ∘ Equiv.Perm.support) := by
+  · have lengths : moved.map List.length = cs.map (Finset.card ∘ Equiv.Perm.supportFinset) := by
       rw [List.map_map]
       exact List.map_congr_left fun c hc' => (data c (hc c hc')).2.1
-    have fixedCount : fixed.length = Fintype.card X - p.support.card := by
-      have equal : (Finset.univ.filter fun x : X => p x ≠ x) = p.support := by
+    have fixedCount : fixed.length = Fintype.card X - p.supportFinset.card := by
+      have equal : (Finset.univ.filter fun x : X => p x ≠ x) = p.supportFinset := by
         ext x
         simp
       have h := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset X)) (fun x => p x ≠ x)
@@ -221,11 +221,11 @@ theorem conjugacyWrittenRowsCoverPermutation (p : Perm X) :
       have len : fixed.length = (Finset.univ.filter fun x : X => p x = x).card := Finset.length_toList _
       omega
     simp only [all, List.map_append, lengths, List.map_map]
-    change ((cs.map (Finset.card ∘ support) ++ fixed.map (fun _ => 1) : List ℕ) : Multiset ℕ) =
+    change ((cs.map (Finset.card ∘ supportFinset) ++ fixed.map (fun _ => 1) : List ℕ) : Multiset ℕ) =
       p.partition.parts
     rw [List.map_const', fixedCount]
-    change ((cs.map (Finset.card ∘ support) : List ℕ) : Multiset ℕ) +
-      Multiset.replicate (Fintype.card X - p.support.card) 1 = p.partition.parts
+    change ((cs.map (Finset.card ∘ supportFinset) : List ℕ) : Multiset ℕ) +
+      Multiset.replicate (Fintype.card X - p.supportFinset.card) 1 = p.partition.parts
     rw [← Perm.cycleType_eq cs hp hc dj, Perm.parts_partition]
 
 end SpokenDecomposition
@@ -417,8 +417,8 @@ theorem conjugacyCycleTypeOfWrittenBlocks (rows : List (List X)) (d : rows.Pairw
     rw [head.cycleType_mul, ih dr (fun w hw => nodup w (List.mem_cons_of_mem _ hw))]
     by_cases large : 2 ≤ l.length
     · have h := List.isCycle_formPerm nd large
-      have card : l.formPerm.support.card = l.length := by
-        rw [List.support_formPerm_of_nodup l nd (fun x hx => by simp [hx] at large),
+      have card : l.formPerm.supportFinset.card = l.length := by
+        rw [List.supportFinset_formPerm_of_nodup l nd (fun x hx => by simp [hx] at large),
           List.card_toFinset, List.dedup_eq_self.mpr nd]
       rw [h.cycleType, card, Multiset.filter_cons_of_pos _ large, Multiset.singleton_add]
     · have small : l.formPerm = 1 := (List.formPerm_eq_one_iff l nd).mpr (by omega)
@@ -2374,12 +2374,12 @@ theorem conjugacyBracketCycleOfNontrivialLength {n : ℕ} {m : Fin n → ℕ} {X
 theorem conjugacyBracketCycleSupportCard {n : ℕ} {m : Fin n → ℕ} {X : Type*}
     [Fintype X] [DecidableEq X] (F : orderCycleTemplateSlots m ≃ X)
     (b : ConjugacyBrackets m) (large : 1<b.1.val+1) :
-    (conjugacyBracketCycle F b).support.card=b.1.val+1 := by
+    (conjugacyBracketCycle F b).supportFinset.card=b.1.val+1 := by
   let e : ZMod (b.1.val+1) ↪ X := ⟨fun x => F (conjugacySlot b.1 b.2 x),
     fun _ _ h => conjugacyBracketSlotInjective b (F.injective h)⟩
-  have eq : (conjugacyBracketCycle F b).support = Finset.univ.map e := by
+  have eq : (conjugacyBracketCycle F b).supportFinset = Finset.univ.map e := by
     ext y
-    rw [mem_support,Finset.mem_map]
+    rw [mem_supportFinset_iff,Finset.mem_map]
     constructor
     · intro moved
       obtain ⟨⟨i,j,z⟩,rfl⟩ := F.surjective y
@@ -2554,7 +2554,7 @@ theorem conjLongCycleAgreeByFollowing {X : Type*} [Fintype X] [DecidableEq X] (p
     _ = (p ^ j) x := congrArg (fun z => (p ^ j) z) ht
 
 theorem conjLongCycleCentralizerByFollowing {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.support.card ≤ 1) :
+    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.supportFinset.card ≤ 1) :
     Subgroup.centralizer {p} = Subgroup.zpowers p := by
   apply le_antisymm _ (Subgroup.zpowers_le_centralizer_singleton p)
   intro q hq
@@ -2566,18 +2566,18 @@ theorem conjLongCycleCentralizerByFollowing {X : Type*} [Fintype X] [DecidableEq
   refine ⟨j, Equiv.ext ?_⟩
   intro x
   by_cases fixed : p x = x
-  · have card : p.supportᶜ.card ≤ 1 := by
+  · have card : p.supportFinsetᶜ.card ≤ 1 := by
       rw [Finset.card_compl]
       exact long
     have qfixed := (conjFixedPointsByCommutation p q comm x).mpr fixed
     have qx : q x = x := Finset.card_le_one_iff.mp card
-      (by simpa [Perm.mem_support] using qfixed) (by simpa [Perm.mem_support] using fixed)
+      (by simpa [Perm.mem_supportFinset_iff] using qfixed) (by simpa [Perm.mem_supportFinset_iff] using fixed)
     exact (by simpa only [zpow_natCast] using (Perm.pow_apply_eq_self_of_apply_eq_self fixed j).trans qx.symm)
   · simpa only [zpow_natCast] using (agrees x fixed).symm
 
 theorem conjLongCycleCentralizerCountByFollowing {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.support.card ≤ 1) :
-    Nat.card (Subgroup.centralizer {p}) = p.support.card := by
+    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.supportFinset.card ≤ 1) :
+    Nat.card (Subgroup.centralizer {p}) = p.supportFinset.card := by
   rw [conjLongCycleCentralizerByFollowing p cyclic long, Nat.card_zpowers, cyclic.orderOf]
 
 /-- Orbit–stabilizer for conjugation, used before counting the conjugacy class. -/
@@ -2591,12 +2591,12 @@ theorem conjClassTimesCentralizer {G : Type*} [Group G] [Fintype G] (g : G) :
   · rfl
 
 theorem conjLongCycleClassTimesLength {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.support.card ≤ 1) :
-    Nat.card {q : Perm X | IsConj p q} * p.support.card = (Fintype.card X).factorial := by
+    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.supportFinset.card ≤ 1) :
+    Nat.card {q : Perm X | IsConj p q} * p.supportFinset.card = (Fintype.card X).factorial := by
   classical
-  let k := p.support.card
-  have k2 : 2 ≤ k := cyclic.two_le_card_support
-  have sp : k ≤ Fintype.card X := p.support.card_le_univ
+  let k := p.supportFinset.card
+  have k2 : 2 ≤ k := cyclic.two_le_card_supportFinset
+  have sp : k ≤ Fintype.card X := p.supportFinset.card_le_univ
   have extra : (Fintype.card X - k).factorial = 1 := by interval_cases (Fintype.card X - k) <;> decide
   have cl : Nat.card {q : Perm X | IsConj p q} =
       (Finset.univ.filter fun q : Perm X => q.cycleType = {k}).card := by
@@ -2612,7 +2612,7 @@ theorem conjLongCycleClassTimesLength {X : Type*} [Fintype X] [DecidableEq X]
   simpa [Multiset.sum_singleton, Multiset.prod_singleton, extra, k2, sp] using arithmetic
 
 theorem conjLongCycleCentralizerByCounting {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.support.card ≤ 1) :
+    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.supportFinset.card ≤ 1) :
     Subgroup.centralizer {p} = Subgroup.zpowers p := by
   have size := conjClassTimesCentralizer p
   rw [Fintype.card_perm, ← conjLongCycleClassTimesLength p cyclic long] at size
@@ -2930,16 +2930,16 @@ section ConjugacyCentreAndLongConsequences
 open Equiv Finset
 
 theorem conjLongCycleClassByTypeCount {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.support.card ≤ 1) :
-    Nat.card {q : Perm X | IsConj p q} = (Fintype.card X).factorial / p.support.card := by
+    (p : Perm X) (cyclic : p.IsCycle) (long : Fintype.card X - p.supportFinset.card ≤ 1) :
+    Nat.card {q : Perm X | IsConj p q} = (Fintype.card X).factorial / p.supportFinset.card := by
   have size := conjLongCycleClassTimesLength p cyclic long
-  exact (Nat.div_eq_of_eq_mul_left (by have := cyclic.two_le_card_support; omega) size.symm).symm
+  exact (Nat.div_eq_of_eq_mul_left (by have := cyclic.two_le_card_supportFinset; omega) size.symm).symm
 
 theorem conjFullCycleClassFactorialCount {X : Type*} [Fintype X] [DecidableEq X]
-    (p : Perm X) (cyclic : p.IsCycle) (full : p.support.card = Fintype.card X) :
+    (p : Perm X) (cyclic : p.IsCycle) (full : p.supportFinset.card = Fintype.card X) :
     Nat.card {q : Perm X | IsConj p q} = (Fintype.card X - 1).factorial := by
   rw [conjLongCycleClassByTypeCount p cyclic (by omega), full]
-  have big := cyclic.two_le_card_support
+  have big := cyclic.two_le_card_supportFinset
   rw [full] at big
   apply Nat.div_eq_of_eq_mul_left (by omega)
   rw [mul_comm]
@@ -3154,13 +3154,13 @@ private theorem conjEx07Repair {n : ℕ} (p r g : Perm (Fin n)) (hg : conjNamedA
         _ = g * p * g⁻¹ := by rw [comm]; simp [mul_assoc]
         _ = r := hg
 
-theorem conjExercise07OnlyOneFixedPoint (p : Perm (Fin 4)) (three : p.support.card = 3) :
-    p.supportᶜ.card = 1 ∧ ¬ ∃ a b, a ≠ b ∧ p a = a ∧ p b = b := by
-  have card : p.supportᶜ.card = 1 := by rw [Finset.card_compl,Fintype.card_fin,three]
+theorem conjExercise07OnlyOneFixedPoint (p : Perm (Fin 4)) (three : p.supportFinset.card = 3) :
+    p.supportFinsetᶜ.card = 1 ∧ ¬ ∃ a b, a ≠ b ∧ p a = a ∧ p b = b := by
+  have card : p.supportFinsetᶜ.card = 1 := by rw [Finset.card_compl,Fintype.card_fin,three]
   refine ⟨card, ?_⟩
   rintro ⟨a,b,ab,fa,fb⟩
   exact ab (Finset.card_le_one_iff.mp card.le
-    (by simpa [Perm.mem_support] using fa) (by simpa [Perm.mem_support] using fb))
+    (by simpa [Perm.mem_supportFinset_iff] using fa) (by simpa [Perm.mem_supportFinset_iff] using fb))
 
 theorem conjExercise07S4FalseAndNoOddCentralizer :
     ¬ (∃ p ∈ alternatingGroup (Fin 4), conjNamedAt p conjEx06Cycle = conjEx06Cycle⁻¹) ∧
@@ -3172,7 +3172,7 @@ theorem conjExercise07S4FalseAndNoOddCentralizer :
   · rw [Perm.mem_alternatingGroup]; decide
 
 theorem conjExercise07OddRepairInS5 (p r : Perm (Fin 5)) (cp : p.IsCycle) (cr : r.IsCycle)
-    (sp : p.support.card = 3) (sr : r.support.card = 3) :
+    (sp : p.supportFinset.card = 3) (sr : r.supportFinset.card = 3) :
     ∃ g ∈ alternatingGroup (Fin 5), conjNamedAt g p = r := by
   have same : IsConj p r := Perm.isConj_iff_cycleType_eq.mpr (by rw [cp.cycleType, cr.cycleType, sp,sr])
   obtain ⟨g,hg⟩ := isConj_iff.mp same
@@ -3180,10 +3180,10 @@ theorem conjExercise07OddRepairInS5 (p r : Perm (Fin 5)) (cp : p.IsCycle) (cr : 
   · exact ⟨g,Perm.mem_alternatingGroup.mpr hgEven,hg⟩
   have dichotomy : ∀ u : ℤˣ, u = 1 ∨ u = -1 := Int.units_eq_one_or
   have oddG := (dichotomy (Perm.sign g)).resolve_left hgEven
-  have card : p.supportᶜ.card = 2 := by rw [Finset.card_compl,Fintype.card_fin,sp]
-  obtain ⟨a,ha,b,hb,ab⟩ := Finset.one_lt_card.mp (show 1 < p.supportᶜ.card by omega)
+  have card : p.supportFinsetᶜ.card = 2 := by rw [Finset.card_compl,Fintype.card_fin,sp]
+  obtain ⟨a,ha,b,hb,ab⟩ := Finset.one_lt_card.mp (show 1 < p.supportFinsetᶜ.card by omega)
   have ⟨he,h⟩ := conjEx07Repair p r g hg oddG a b ab
-    (by simpa [Perm.mem_support] using ha) (by simpa [Perm.mem_support] using hb)
+    (by simpa [Perm.mem_supportFinset_iff] using ha) (by simpa [Perm.mem_supportFinset_iff] using hb)
   exact ⟨g * Equiv.swap a b,he,h⟩
 
 /-- The two lists carry the same block pattern, so matching the slots conjugates the first product. -/
@@ -3393,14 +3393,14 @@ noncomputable def conjExercise11RotationAndFixedEquiv {n : ℕ} (a : List (Fin n
   classical
   let p := a.formPerm
   let e (g : Perm {x : Fin n // p x = x}) : Perm (Fin n) := Equiv.Perm.ofSubtype (p := fun x => p x = x) g
-  have supp : p.support = a.toFinset := List.support_formPerm_of_nodup a distinct (fun x h => by
+  have supp : p.supportFinset = a.toFinset := List.supportFinset_formPerm_of_nodup a distinct (fun x h => by
     have := congrArg List.length h
     simp at this
     omega)
-  have suppCount : p.support.card = a.length := by rw [supp,List.toFinset_card_of_nodup distinct]
+  have suppCount : p.supportFinset.card = a.length := by rw [supp,List.toFinset_card_of_nodup distinct]
   have alphaOrder : orderOf p = a.length := cyclic.orderOf.trans suppCount
   have offMem (x : Fin n) : p x ≠ x ↔ x ∈ a := by
-    rw [← Perm.mem_support,supp,List.mem_toFinset]
+    rw [← Perm.mem_supportFinset_iff,supp,List.mem_toFinset]
   have central (g : Perm {x : Fin n // p x = x}) : Commute (e g) p := by
     apply Perm.Disjoint.commute
     intro x
@@ -3457,7 +3457,7 @@ theorem conjExercise11RotationAndFixedCount {n : ℕ} (a : List (Fin n)) (distin
     Nat.card (Subgroup.centralizer {a.formPerm}) = a.length * (n - a.length).factorial := by
   rw [← Nat.card_congr (conjExercise11RotationAndFixedEquiv a distinct long cyclic),
     Nat.card_prod, Nat.card_fin, Nat.card_eq_fintype_card, Fintype.card_perm]
-  have supp : a.formPerm.support = a.toFinset := List.support_formPerm_of_nodup a distinct (fun x h => by
+  have supp : a.formPerm.supportFinset = a.toFinset := List.supportFinset_formPerm_of_nodup a distinct (fun x h => by
     have := congrArg List.length h
     simp at this
     omega)
@@ -3468,7 +3468,7 @@ theorem conjExercise11RotationAndFixedCount {n : ℕ} (a : List (Fin n)) (distin
 theorem conjExercise11OnlyPowersWhenAtMostOneFixed {n : ℕ} (a : List (Fin n)) (distinct : a.Nodup)
     (long : 2 ≤ a.length) (cyclic : a.formPerm.IsCycle) (few : n - a.length ≤ 1) :
     Subgroup.centralizer {a.formPerm} = Subgroup.zpowers a.formPerm := by
-  have supp : a.formPerm.support = a.toFinset := List.support_formPerm_of_nodup a distinct (fun x h => by
+  have supp : a.formPerm.supportFinset = a.toFinset := List.supportFinset_formPerm_of_nodup a distinct (fun x h => by
     have := congrArg List.length h
     simp at this
     omega)
@@ -4564,7 +4564,7 @@ theorem conjugacyExercise18Reflections {X : Type*} [Fintype X] [DecidableEq X] (
   · rw [← map_mul,composition]
     exact read
   · intro k hk large
-    have le : k≤Fintype.card X := (le_card_support_of_mem_cycleType hk).trans (Finset.card_le_univ _)
+    have le : k≤Fintype.card X := (le_card_supportFinset_of_mem_cycleType hk).trans (Finset.card_le_univ _)
     let i : Fin (Fintype.card X) := ⟨k-1,by omega⟩
     have length : i.val+1=k := by dsimp [i]; omega
     have im : 0 < m i := by
@@ -5111,9 +5111,9 @@ private theorem conjExercise21ExtraSwap {X : Type*} [Fintype X] [DecidableEq X]
     (large : 4≤Fintype.card X) (c : Perm X) (sw : c.IsSwap) :
     ∃ a b : Perm X, orderOf a=2 ∧ orderOf b=2 ∧ a*b=c := by
   classical
-  have count : Fintype.card ↥c.supportᶜ = Fintype.card X-2 := by
-    rw [Fintype.card_coe,Finset.card_compl,card_support_eq_two.mpr sw]
-  obtain ⟨x,y,different⟩ := Fintype.one_lt_card_iff.mp (by omega : 1<Fintype.card ↥c.supportᶜ)
+  have count : Fintype.card ↥c.supportFinsetᶜ = Fintype.card X-2 := by
+    rw [Fintype.card_coe,Finset.card_compl,card_supportFinset_eq_two.mpr sw]
+  obtain ⟨x,y,different⟩ := Fintype.one_lt_card_iff.mp (by omega : 1<Fintype.card ↥c.supportFinsetᶜ)
   let d := Equiv.swap x.val y.val
   have xy : x.val≠y.val := fun h => different (Subtype.ext h)
   have swd : d.IsSwap := ⟨x.val,y.val,xy,rfl⟩
@@ -5122,11 +5122,11 @@ private theorem conjExercise21ExtraSwap {X : Type*} [Fintype X] [DecidableEq X]
     by_cases zx : z=x.val
     · left
       subst z
-      exact notMem_support.mp (Finset.mem_compl.mp x.property)
+      exact notMem_supportFinset_iff.mp (Finset.mem_compl.mp x.property)
     · by_cases zy : z=y.val
       · left
         subst z
-        exact notMem_support.mp (Finset.mem_compl.mp y.property)
+        exact notMem_supportFinset_iff.mp (Finset.mem_compl.mp y.property)
       · exact Or.inr (Equiv.swap_apply_of_ne_of_ne zx zy)
   refine ⟨c*d,d,?_ ,swd.orderOf,?_⟩
   · rw [dj.orderOf,sw.orderOf,swd.orderOf,Nat.lcm_self]
@@ -5163,7 +5163,7 @@ theorem conjugacyExercise21TwoInvolutions {X : Type*} [Fintype X] [DecidableEq X
       have co := orders c List.mem_cons_self
       cases tail with
       | nil =>
-        have sw : c.IsSwap := card_support_eq_two.mp ((cycles c List.mem_cons_self).orderOf.symm.trans co)
+        have sw : c.IsSwap := card_supportFinset_eq_two.mp ((cycles c List.mem_cons_self).orderOf.symm.trans co)
         have eq : c=σ := by simpa using prod
         exact eq ▸ conjExercise21ExtraSwap large c sw
       | cons d more =>
@@ -5222,7 +5222,7 @@ theorem conjugacyExercise21CommutingThreeCycleWitness {X : Type*}
   have nodup : [a,b,c].Nodup := by simp [ab,ac,bc]
   have cyclic : [a,b,c].formPerm.IsCycle := List.isCycle_formPerm nodup (by simp)
   apply conjugacyExercise21CommutingFailure
-  rw [cyclic.orderOf,List.support_formPerm_of_nodup [a,b,c] nodup (by simp),List.toFinset_card_of_nodup nodup]
+  rw [cyclic.orderOf,List.supportFinset_formPerm_of_nodup [a,b,c] nodup (by simp),List.toFinset_card_of_nodup nodup]
   rfl
 
 end ConjugacyExercise21

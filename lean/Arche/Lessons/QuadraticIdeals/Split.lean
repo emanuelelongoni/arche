@@ -1,7 +1,8 @@
 import Mathlib
 noncomputable section
 namespace Arche.Lessons.QuadraticIdeals.Split
-open Polynomial Ideal
+open Polynomial hiding map
+open Ideal
 variable {p : ℕ} [Fact p.Prime] {D E : ℤ}
 def poly (p : ℕ) (D E : ℤ) : (ZMod p)[X] := X^2 - C (D:ZMod p)*X + C (E:ZMod p)
 def root (D E : ℤ) (x : ZMod p) := x^2-D*x+E = 0
@@ -123,7 +124,8 @@ lemma conjugate (x : ZMod p) :
   push_cast at e
   change map F.bar (P F x) = P F y
   unfold P
-  rw [map_span,Set.image_insert_eq,Set.image_singleton,map_natCast,map_sub,F.conj,map_natCast]
+  rw [map_span,Set.image_insert_eq,Set.image_singleton,map_natCast,map_sub,
+    show (F.bar : R →+* R) F.w = D - F.w from F.conj,map_natCast]
   apply le_antisymm <;> apply span_le.mpr <;> intro z m <;>
     simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at m <;> rcases m with rfl|rfl
   · exact subset_span (by simp)

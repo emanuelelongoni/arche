@@ -132,8 +132,8 @@ lemma cycleCentraliser :
   have cyclic : cycle.IsCycle := by
     rw [← word]
     exact List.isCycle_formPerm nd (by simp only [List.length_cons, List.length_nil]; omega)
-  have size : cycle.support.card = 3 := by
-    rw [← word, List.support_formPerm_of_nodup _ nd (by
+  have size : cycle.supportFinset.card = 3 := by
+    rw [← word, List.supportFinset_formPerm_of_nodup _ nd (by
         intro a e
         have len := congrArg List.length e
         change 3 = 1 at len

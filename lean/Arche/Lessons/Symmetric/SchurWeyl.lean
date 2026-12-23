@@ -45,7 +45,7 @@ def orbitSum (a : Degree I) : V := ∑ w with d w = a, b w
 omit [CharZero K] [Fintype I] in
 lemma coefficient (f : Module.Dual K V) (a : Degree I) :
     (test d b f).coeff a = f (orbitSum d b a) := by
-  simp [test, apply_ite f, coeff_monomial, orbitSum, map_sum, sum_filter]
+  simp [test, apply_ite f, coeff_monomial, orbitSum, map_sum, sum_filter, eq_comm]
 
 /-- grp.symmetric.schur-weyl.proof, step 2. Every sum of vectors
 of a fixed multiplicity is in the span of evaluations at invertible
@@ -101,8 +101,8 @@ lemma sameDegree (p q : Word n I × Word n I) (h : deg p = deg q) :
   let f (z : Word n I × Word n I) (i : Fin n) := (z.1 i,z.2 i)
   have count (z : Word n I × Word n I) (a : I × I) :
       Fintype.card {i // f z i = a} = deg z a := by
-    simp [Fintype.card_subtype, deg, Finsupp.finsetSum_apply,
-      Finsupp.single_apply, f, Finset.sum_boole]
+    simp [Fintype.card_subtype, deg,
+      Finsupp.single_apply, f, Finset.sum_boole, eq_comm]
   let e (a) := Fintype.equivOfCardEq ((count q a).trans (h ▸ (count p a).symm))
   let s := (Equiv.sigmaFiberEquiv (f q)).symm.trans
     ((Equiv.sigmaCongrRight e).trans (Equiv.sigmaFiberEquiv (f p)))

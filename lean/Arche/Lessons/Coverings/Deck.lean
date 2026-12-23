@@ -19,13 +19,13 @@ lemma unit (a : Fib p x) : go c a 1 = a := congrFun c.monodromy_refl a
 theorem commute (a : Fib p x) (g : Loops x) (d : deck p) :
     go c (move d a) g = move d (go c a g) := by
   obtain ⟨⟨⟨γ⟩⟩⟩ := g
-  let α := c.liftPath γ a (γ.source.trans a.property.symm)
+  let α := c.liftPath γ.toContinuousMap a (γ.source.trans a.property.symm)
   let β := (⟨d.val,d.val.continuous⟩ : C(E,E)).comp α
   have lifts : p ∘ β = γ := by
     change (p ∘ d.val) ∘ α = _
     rw [deck.comp_eq]
-    exact c.liftPath_lifts γ a (γ.source.trans a.property.symm)
-  have start : β 0 = (move d a).val := congrArg d.val (c.liftPath_zero γ a (γ.source.trans a.property.symm))
+    exact c.liftPath_lifts γ.toContinuousMap a (γ.source.trans a.property.symm)
+  have start : β 0 = (move d a).val := congrArg d.val (c.liftPath_zero γ.toContinuousMap a (γ.source.trans a.property.symm))
   exact Subtype.ext (c.monodromy_eq_apply_one (e := move d a) lifts start)
 
 abbrev proj : C(E,X) := ⟨p,c.continuous⟩
@@ -39,12 +39,12 @@ lemma fixed (a : Fib p x) (g : Loops x) :
   constructor
   · obtain ⟨⟨⟨γ⟩⟩⟩ := g
     intro h
-    let α : Path e e := ⟨c.liftPath γ e γ.source,c.liftPath_zero ..,congrArg Subtype.val h⟩
+    let α : Path e e := ⟨c.liftPath γ.toContinuousMap e γ.source,c.liftPath_zero ..,congrArg Subtype.val h⟩
     refine ⟨fromPath (.mk α), ?_⟩
     rw [mapOfEq_apply]
     have eq : α.map c.continuous = γ := by
       ext1
-      exact c.liftPath_lifts γ e γ.source
+      exact c.liftPath_lifts γ.toContinuousMap e γ.source
     change fromPath (.mk (α.map c.continuous)) = fromPath (.mk γ)
     rw [eq]
   · rintro ⟨a,ha⟩

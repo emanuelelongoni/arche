@@ -305,11 +305,11 @@ lemma fixed (e : Fiber p x) (g : FundamentalGroup X x) :
     exact hp.monodromy_map a.toPath
   · obtain ⟨⟨γ⟩⟩ := g
     intro m
-    let α : Path e e := ⟨hp.liftPath γ e γ.source,hp.liftPath_zero ..,congrArg Subtype.val m⟩
+    let α : Path e e := ⟨hp.liftPath γ.toContinuousMap e γ.source,hp.liftPath_zero ..,congrArg Subtype.val m⟩
     refine ⟨fromPath (.mk α), ?_⟩
     rw [mapOfEq_apply]
     change fromPath (.mk (α.map hp.continuous)) = fromPath (.mk γ)
-    have l : α.map hp.continuous = γ := by ext1; exact hp.liftPath_lifts γ e γ.source
+    have l : α.map hp.continuous = γ := by ext1; exact hp.liftPath_lifts γ.toContinuousMap e γ.source
     rw [l]
 
 include h in

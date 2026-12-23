@@ -321,7 +321,7 @@ lemma volumeGram (h : Reduced B u v w) :
   rw [ZLattice.covolume_eq_det_mul_measureReal L volume T e.toBasis,
     show Subtype.val ∘ ⇑T = z by funext i; fin_cases i <;> simp [T,z,Module.Basis.coe_mk],
     measureReal_def, measure_congr (ZSpan.fundamentalDomain_ae_parallelepiped _ volume)]
-  have he : volume (parallelepiped e.toBasis) = 1 := e.volume_parallelepiped
+  have he : volume (parallelepiped ℝ e.toBasis) = 1 := e.volume_parallelepiped
   rw [he,ENNReal.toReal_one,mul_one,sq_abs]
   trans (Matrix.gram ℝ z).det
   · rw [Matrix.gram_eq_conjTranspose_mul e,Matrix.det_mul,Matrix.det_conjTranspose,

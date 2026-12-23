@@ -34,14 +34,14 @@ lemma ordered (S : Rows n k) :
     rw [ite_eq_left rfl]
     convert Matrix.det_one (R := K) (n := Fin k) using 2
     ext i j
-    simp [Finsupp.single_apply, Matrix.one_apply, eq_comm]
+    simp [Finsupp.single_apply, Matrix.one_apply]
   rw [ite_eq_right h]
   obtain ⟨x,hx,hs⟩ := (Set.powersetCard.exists_mem_notMem_iff_ne T S).mp h
   obtain ⟨i, rfl⟩ := (idxRange T).ge (show x ∈ (T.val : Set (Fin n)) from hx)
   apply Matrix.det_eq_zero_of_row_eq_zero i
   intro j
   have hn : idx S j ≠ idx T i := fun e => hs ((idxRange S).le ⟨j,e⟩)
-  simp [Finsupp.single_apply, hn]
+  simp [Finsupp.single_apply, hn.symm]
 
 lemma sortIndices (a : Fin k → Fin n) (ha : Injective a) :
     ∃ (S : Rows n k) (σ : Equiv.Perm (Fin k)), a = idx S ∘ σ := by

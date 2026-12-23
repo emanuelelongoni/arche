@@ -24,7 +24,9 @@ lemma decay {f : ℝ → ℂ} (hf : Integrable f) :
   have near := h hg
   filter_upwards [Metric.tendsto_nhds.mp (𝓕 g).tendsto_cocompact (ε/2) (half_pos hε)] with x hx
   have p := (BoundedContinuousFunction.dist_coe_le_dist x).trans_lt near
-  have e : T (g.toLp 1 volume) x = 𝓕 g x := congrFun (fourierTransform_toLp (g.memLp 1 volume)) x
+  have e : T (g.toLp 1 volume) x = 𝓕 g x := by
+    rw [SchwartzMap.toLp, dite_eq_right one_ne_zero]
+    exact congrFun (fourierTransform_toLp (g.memLp 1 one_ne_zero volume)) x
   change dist (T (g.toLp 1 volume) x) (T v x) < ε/2 at p
   rw [e, dist_comm] at p
   exact (dist_triangle _ (𝓕 g x) _).trans_lt ((add_lt_add p hx).trans_eq (add_halves ε))

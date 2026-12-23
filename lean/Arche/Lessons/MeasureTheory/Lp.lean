@@ -70,7 +70,7 @@ private lemma majorant (ht : p ≠ ∞) (d : ℕ → X → ℂ) (hm : ∀ i, AES
     (Eventually.of_forall fun x i j hij => ENNReal.rpow_le_rpow (mon x hij) ENNReal.toReal_nonneg)
     (F := fun x => (∑' i, ‖d i x‖ₑ)^p.toReal)
     (Eventually.of_forall fun x => (lim x).ennrpow_const _)
-  refine lt_of_le_of_lt ?_ hs
+  refine (memLp_iff_eLpNorm_of_ne_zero (nz p)).2 <| lt_of_le_of_lt ?_ hs
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (nz p) ht m]
   simp only [eNorm_eq_self]
   apply le_of_tendsto' (mt.ennrpow_const (1/p.toReal))
@@ -91,7 +91,7 @@ private lemma series (ht : p ≠ ∞) (u : ℕ → L) (d : ℕ → X → ℂ)
   let G := fun x => ∑' i, ‖d i x‖ₑ
   have mg : MemLp G p μ := majorant ht d md hs
   have fin : ∀ᵐ x ∂μ, G x < ∞ := by
-    have e := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (nz p) ht mg
+    have e := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (nz p) ht mg.eLpNorm_lt_top
     simp only [eNorm_eq_self] at e
     filter_upwards [ae_lt_top' (mg.aemeasurable.pow_const _) e.ne] with x hx
     by_contra! h
@@ -104,14 +104,15 @@ private lemma series (ht : p ≠ ∞) (u : ℕ → L) (d : ℕ → X → ℂ)
     simpa only [tel,Function.comp_def] using h.comp (tendsto_add_atTop_nat 1)
   have bf (x) : ‖f x‖ₑ ≤ G x := eNorm_tsum_le_tsum_eNorm
   have mf := aestronglyMeasurable_of_tendsto_ae atTop m lim
-  have pf : MemLp f p μ := lt_of_le_of_lt (eLpNorm_mono_eNorm mf bf) mg
+  have pf : MemLp f p μ := (memLp_iff_eLpNorm_of_ne_zero (nz p)).2
+    (lt_of_le_of_lt (eLpNorm_mono_eNorm mf bf) mg.eLpNorm_lt_top)
   refine ⟨pf.toLp f,?_,?_⟩
   · rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm u f pf]
     have bound (n x) : ‖u n x - f x‖ₑ ≤ (G+G) x := by
       refine eNorm_sub_le.trans (add_le_add ?_ (bf x))
       rw [← tel x n]
       exact (eNorm_sum_le _ _).trans (sum_le_tsum _)
-    have big := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (nz p) ht (mg.add mg)
+    have big := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (nz p) ht (mg.add mg).eLpNorm_lt_top
     simp only [eNorm_eq_self] at big
     have conv := tendsto_lintegral_of_dominated_convergence'
       (fun x => (G+G) x ^ p.toReal) (f := fun _ => 0)

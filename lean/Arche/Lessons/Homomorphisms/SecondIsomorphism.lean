@@ -173,7 +173,7 @@ theorem productOfNormalizerSubgroupsIsJoin (H N : Subgroup G) (h : H ≤ normali
     productOfNormalizerSubgroups H N h = H ⊔ N := by
   apply le_antisymm
   · rintro _ ⟨a,ha,n,hn,rfl⟩
-    exact (H ⊔ N).mul_mem (mem_sup_left ha) (mem_sup_right hn)
+    exact (H ⊔ N).mul_mem (Subgroup.mem_sup_left ha) (Subgroup.mem_sup_right hn)
   · exact sup_le (leftLeProduct H N h) (rightLeProduct H N h)
 
 theorem normalizedSubgroupNormalInProduct (H N : Subgroup G) (h : H ≤ normalizer N) :
@@ -3153,7 +3153,7 @@ open Subgroup
 private theorem secondIso15WholeProductSelects {G : Type*} [Group G]
     (H N : Subgroup G) [N.Normal] (meet : H ⊓ N = ⊥) (all : H ⊔ N = ⊤) (h : H) :
     complementIsoOfWholeProduct H N meet all ((h.val : G) : G ⧸ N) = h := by
-  let a : (H ⊔ N : Subgroup G) := ⟨h.val,mem_sup_left h.property⟩
+  let a : (H ⊔ N : Subgroup G) := ⟨h.val,Subgroup.mem_sup_left h.property⟩
   have e : complementIsoByRestriction H N meet
       (a : (H ⊔ N : Subgroup G) ⧸ N.subgroupOf (H ⊔ N)) = h :=
     complementIsoByRestriction_selects H N meet h

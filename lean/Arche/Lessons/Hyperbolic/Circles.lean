@@ -95,6 +95,7 @@ lemma derivative (p : ℝ × ℝ) : HasFDerivAt chart (J p) p := by
 
 def atPoint (u t : ℝ) (hu : 0 ≤ u) : ℍ := ⟨⟨X u t,Y u t⟩,pos hu t⟩
 
+open UpperHalfPlane (I)
 lemma radius (u t : ℝ) (hu : 0 ≤ u) : dist (atPoint u t hu) I = u := by
   rw [circle _ _ hu, I_re, I_im]
   change (X u t - 0)^2 + (Y u t - 1*cosh u)^2 = _

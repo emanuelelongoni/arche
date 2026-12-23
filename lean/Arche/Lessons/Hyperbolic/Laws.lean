@@ -4,6 +4,7 @@ import Arche.Lessons.Hyperbolic.Parallels
 open Arche.Lessons.Hyperbolic.HalfPlane Arche.Lessons.Hyperbolic.Geodesics
 open Arche.Lessons.Hyperbolic.Parallels
 open UpperHalfPlane Set
+open UpperHalfPlane (I)
 open scoped MatrixGroups ComplexConjugate
 noncomputable section
 namespace Arche.Lessons.Hyperbolic.Laws

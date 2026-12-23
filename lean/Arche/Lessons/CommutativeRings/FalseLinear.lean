@@ -27,7 +27,7 @@ lemma generators : Algebra.adjoin k (Set.range v) = ⊤ := by
 lemma line (a b : Polynomial k) (h : a*b*(a+b) = 0) :
     ∃ φ : A →ₐ[k] Polynomial k, φ x = a ∧ φ y = b := by
   let f : R →ₐ[k] Polynomial k := aeval (fun i => if i then b else a)
-  have le : J ≤ RingHom.ker f := Ideal.span_le.mpr (by
+  have le : J ≤ RingHom.ker f.toRingHom := Ideal.span_le.mpr (by
     rintro _ (rfl : _ = _)
     simp [RingHom.mem_ker,f,h])
   let φ := Ideal.Quotient.liftₐ J f (fun p hp => le hp)
@@ -44,7 +44,7 @@ lemma axis : ∃ e : (A ⧸ Ideal.span ({x} : Set A)) ≃ₐ[k] Polynomial k,
   let I := Ideal.span ({x} : Set A)
   let π := Ideal.Quotient.mkₐ k I
   obtain ⟨φ,hx,hy⟩ := line 0 Polynomial.X (by simp)
-  have le : I ≤ RingHom.ker φ := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hx)
+  have le : I ≤ RingHom.ker φ.toRingHom := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hx)
   let f := Ideal.Quotient.liftₐ I φ (fun p hp => le hp)
   let g : Polynomial k →ₐ[k] A ⧸ I := Polynomial.aeval (π y)
   have e : f.comp π = φ := Ideal.Quotient.liftₐ_comp _ _ _

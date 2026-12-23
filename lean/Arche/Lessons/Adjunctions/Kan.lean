@@ -16,7 +16,7 @@ abbrev leg {a : A} {b : B} (f : K.obj a ⟶ b) : F.obj a ⟶ colimit (D K F b) :
 lemma compat {a a' : A} {b : B} (u : a ⟶ a') (f : K.obj a' ⟶ b) :
     F.map u ≫ leg K F f = leg K F (K.map u ≫ f) :=
   colimit.w (D K F b) (CostructuredArrow.homMk
-    (f := CostructuredArrow.mk (K.map u ≫ f)) (f' := CostructuredArrow.mk f) u rfl)
+    (f' := CostructuredArrow.mk (K.map u ≫ f)) (f := CostructuredArrow.mk f) u rfl)
 
 def move {b b' : B} (h : b ⟶ b') : colimit (D K F b) ⟶ colimit (D K F b') :=
   colimit.desc (D K F b) {

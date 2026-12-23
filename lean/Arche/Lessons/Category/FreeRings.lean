@@ -64,7 +64,7 @@ noncomputable def word (w : List X) : FreeRing X := (Finsupp.single w 1 : List X
 
 open Classical in
 theorem at_word (a w : List X) : at' (word a) w = if a = w then 1 else 0 :=
-  (Finsupp.single_apply (M := ℤ) (α := List X)).trans (by congr)
+  (Finsupp.single_apply (M := ℤ) (α := List X)).trans (by by_cases h : a = w <;> simp [h, eq_comm])
 
 noncomputable instance : One (FreeRing X) := ⟨word []⟩
 

@@ -246,11 +246,11 @@ def kernel : AddMonoidAlgebra ℝ Site := ∑ d : Dir, single (step d) 1
 
 lemma count (n : ℕ) (x : Site) : u space n x = (kernel ^ n).coeff x / 6^n := by
   induction n generalizing x with
-  | zero => simp [u, one_def, Finsupp.single_apply, eq_comm]
+  | zero => simp [u, one_def, Finsupp.single_apply]
   | succ n ih =>
     rw [u, avg, pow_succ' kernel, pow_succ]
     unfold kernel
-    simp only [ih, kernel, sum_mul, coeff_sum, Finsupp.finsetSum_apply,
+    simp only [ih, kernel, sum_mul, coeff_sum, sum_apply,
       coeff_single_mul_apply, one_mul, ← sum_div, space, sub_eq_neg_add, div_div]
     norm_num [Dir]
 
@@ -280,8 +280,8 @@ lemma expansion (n : ℕ) : U space n =
     induction s using Finset.induction_on with
     | empty => simp [one_def]
     | insert i s hi ih => rw [prod_insert hi, sum_insert hi, ih, single_pow, single_mul_single]; simp
-  rw [U,count,kernel,sum_pow_eq_sum_piAntidiag,coeff_sum,Finsupp.finsetSum_apply]
-  simp only [p, coeff_natCast_mul, coeff_single, Finsupp.single_apply, mul_ite, mul_one, mul_zero]
+  rw [U,count,kernel,sum_pow_eq_sum_piAntidiag,coeff_sum,sum_apply]
+  simp only [p, coeff_natCast_mul, coeff_single, Finsupp.single_apply, mul_ite, mul_one, mul_zero, eq_comm]
 
 lemma pairSum (v : Fin 3 → ℕ) : ∑ d, paired v d = 2 * ∑ i, v i := by
   simp [paired,Fintype.sum_prod_type,sum_add_distrib,two_mul]

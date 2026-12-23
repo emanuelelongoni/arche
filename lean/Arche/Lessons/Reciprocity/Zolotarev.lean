@@ -47,9 +47,9 @@ theorem zolotarev (ho : Odd p) (a : ℤ) (ha : (a : ZMod p) ≠ 0) :
       rw [dq, one_mul] at count
       rw [hσ, map_one, neg_one_pow_eq_pow_mod_two, show q % 2 = 0 by omega]
       simp
-    have supp : σ.support = univ.erase 0 := by
+    have supp : σ.supportFinset = univ.erase 0 := by
       ext x
-      simp only [mem_support, mem_erase, mem_univ, and_true]
+      simp only [mem_supportFinset_iff, mem_erase, mem_univ, and_true]
       change (a : ZMod p) * x ≠ x ↔ _
       constructor
       · rintro ne rfl
@@ -77,7 +77,7 @@ theorem zolotarev (ho : Odd p) (a : ℤ) (ha : (a : ZMod p) ≠ 0) :
       apply Nat.dvd_antisymm
       · exact orderOf_dvd_iff_pow_eq_one.mpr (cy.pow_eq_one_iff.mpr
           ⟨x,hx, by rw [← same, returns x nx]⟩)
-      · rw [← returns x nx, same, pow_orderOf_eq_one, one_apply]
+      · rw [← returns x nx, same, pow_orderOf_eq_one, Perm.one_apply]
     have cnt : σ.cycleType.card = q := by
       have e := Multiset.eq_replicate_of_mem lengths
       conv_lhs at size => rw [e, Multiset.sum_replicate, smul_eq_mul, mul_comm]

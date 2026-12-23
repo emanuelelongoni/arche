@@ -40,7 +40,7 @@ private lemma tail : r K ≠ 0 ∧ ∀ c ∈ (r K).support, ¬ a+b ≤ c ∧ ¬ 
   have formula (c : Fin 2 →₀ ℕ) :
       (r K).coeff c = -(if a = c then 1 else 0) - (if b = c then 1 else 0) := by
     simp [r,x,y,X,AddMonoidAlgebra.coeff_sub,AddMonoidAlgebra.coeff_neg,
-      coeff_monomial,a,b]
+      coeff_monomial,a,b,eq_comm]
   have hba : b ≠ a := by
     intro h
     simpa [a,b] using DFunLike.congr_fun h 0

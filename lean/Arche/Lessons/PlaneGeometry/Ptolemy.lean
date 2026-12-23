@@ -74,7 +74,7 @@ lemma sineRatio {a b c d} (o : ordered a b c d) : pos (Q a b c d) := by
   have t := ofReal_ne_zero.mpr bc.ne'
   have l := ofReal_ne_zero.mpr ad.ne'
   field_simp
-  linear_combination ↑(Real.sin ((B-A)/2))*↑(Real.sin ((D-C)/2))*common
+  exact common
 
 /-- geo.plane.ptolemy.proof-by-an-identity -/
 theorem identity (a b c d : ℂ) (ab : a ≠ b) (_ac : a ≠ c) (ad : a ≠ d)

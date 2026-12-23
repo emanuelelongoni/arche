@@ -128,7 +128,7 @@ lemma denseSmooth : DenseRange (SchwartzMap.toLpCLM ℝ (E := ℝ) ℂ 2 volume)
   refine ⟨_, ⟨b, rfl⟩, ?_⟩
   rw [Lp.dist_def]
   have eq : ⇑u - ⇑(b.toLp 2 volume) =ᵐ[volume] ⇑u - ⇑b :=
-    EventuallyEq.rfl.sub (b.coeFn_toLp 2 volume)
+    EventuallyEq.rfl.sub (b.coeFn_toLp (p := 2) (by norm_num) volume)
   rw [SchwartzMap.toLpCLM_apply, eLpNorm_congr_ae eq]
   rw [← sub_add_sub_cancel ⇑u g ⇑b]
   have le := (eLpNorm_add_le (f := ⇑u - g) (g := g - ⇑b) (μ := volume)
@@ -153,13 +153,13 @@ lemma joint {f : ℝ → ℂ} (h₁ : MemLp f 1 volume) (h₂ : MemLp f 2 volume
     apply subset_closure
     refine ⟨b, Prod.ext ?_ ?_⟩
     · apply Lp.ext
-      filter_upwards [b.coeFn_toLp 1 volume, localize_ae (p := 2) (q := 1) n (g.toLp 2 volume),
-        g.coeFn_toLp 2 volume] with x hx hy hz
+      filter_upwards [b.coeFn_toLp (p := 1) one_ne_zero volume, localize_ae (p := 2) (q := 1) n (g.toLp 2 volume),
+        g.coeFn_toLp (p := 2) (by norm_num) volume] with x hx hy hz
       change b.toLp 1 volume x = localize (p := 2) (q := 1) n (g.toLp 2 volume) x
       rw [hx, hy, hz]; rfl
     · apply Lp.ext
-      filter_upwards [b.coeFn_toLp 2 volume, localize_ae (p := ⊤) (q := 2) n (g.toLp 2 volume),
-        g.coeFn_toLp 2 volume] with x hx hy hz
+      filter_upwards [b.coeFn_toLp (p := 2) (by norm_num) volume, localize_ae (p := ⊤) (q := 2) n (g.toLp 2 volume),
+        g.coeFn_toLp (p := 2) (by norm_num) volume] with x hx hy hz
       change b.toLp 2 volume x = localize (p := ⊤) (q := 2) n (g.toLp 2 volume) x
       rw [hx, hy, hz]; rfl
   have both := (recover (p := 2) ENNReal.one_ne_top h₁ h₂).prodMk_nhds
@@ -205,12 +205,12 @@ theorem extension :
   have pt (x : ℝ) : Tendsto (fun n => 𝓕 (g n) x) atTop (𝓝 (𝓕 f x)) := by
     have e := (show Continuous (fun v : BoundedContinuousFunction ℝ ℂ => v x) by
       fun_prop).tendsto _ |>.comp uniform
-    simpa only [Function.comp_def, Real.Lp.fourierTransformCLM_apply, SchwartzMap.toLp,
+    simpa only [Function.comp_def, Real.Lp.fourierTransformCLM_apply, SchwartzMap.toLp, dite_eq_right one_ne_zero,
       fourierTransform_toLp] using! e
   have sq := (F.continuous.tendsto _).comp h2
   simp only [Function.comp_def, agrees] at sq
   obtain ⟨k, hk, lim⟩ := (tendstoInMeasure_of_tendsto_Lp sq).exists_seq_tendsto_ae
-  filter_upwards [lim, ae_all_iff.mpr (fun n => (𝓕 (g (k n))).coeFn_toLp 2 volume)] with x hx ex
+  filter_upwards [lim, ae_all_iff.mpr (fun n => (𝓕 (g (k n))).coeFn_toLp (p := 2) (by norm_num) volume)] with x hx ex
   exact tendsto_nhds_unique hx (((pt x).comp hk.tendsto_atTop).congr
     fun n => (ex n).symm)
 

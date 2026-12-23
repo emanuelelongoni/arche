@@ -79,11 +79,11 @@ lemma construct (he : p e₀ = f a₀) (le : condition cov he) :
     have ⟨γ, hγ⟩ := U_conn.joinedIn _ (mem_of_mem_nhds haU) _ hxU
     let Γ' : Path e₀ ((p.symm ∘ f) a) :=
       ⟨Γ _ (somePath a₀ a).source, Γ_0 .., by simp [← this, hep, F]⟩
-    specialize uniq ((somePath a₀ a).trans γ) _ (Γ'.trans <| γ.map' <| p.continuousOn_symm.comp
-      (by fun_prop) <| by rintro _ ⟨t, rfl⟩; exact hUp (hγ _)) _ (by simp)
+    specialize uniq ((somePath a₀ a).trans γ).toContinuousMap _ (Γ'.trans <| γ.map' <| p.continuousOn_symm.comp
+      (by fun_prop) <| by rintro _ ⟨t, rfl⟩; exact hUp (hγ _)).toContinuousMap _ (by simp)
       (somePath a₀ x).source (by simp) (Γ_0 _ (somePath a₀ x).source) _ (Γ_lifts ..) (by simp)
     · ext
-      simp only [Function.comp, ContinuousMap.coe_ofClass, Path.trans_apply, ContinuousMap.coe_comp]
+      simp only [Function.comp, Path.coe_toContinuousMap, Path.trans_apply, one_div, ContinuousMap.comp_apply]
       split_ifs
       · apply congr_fun (Γ_lifts ..)
       · simp [Path.map', p.right_inv (hUp (hγ _))]
@@ -91,7 +91,7 @@ lemma construct (he : p e₀ = f a₀) (le : condition cov he) :
   · exact uniq _ (.const I a₀) _ (.const I e₀) (somePath a₀ a₀).source rfl (Γ_0 ..) rfl (Γ_lifts ..)
       (by simpa) (Path.target _)
   · let γ := somePath a₀ a
-    simpa using uniq _ _ (F'.comp γ) (Γ _ γ.source) γ.source γ.source (by simpa) (Γ_0 ..)
+    simpa using uniq _ _ (F'.comp γ.toContinuousMap) (Γ _ γ.source) γ.source γ.source (by simpa) (Γ_0 ..)
       (by simp [← Function.comp_assoc, hpF']) (Γ_lifts ..) rfl
 
 /-- top.coverings.criterion.proof. Based existence, uniqueness and the range test. -/

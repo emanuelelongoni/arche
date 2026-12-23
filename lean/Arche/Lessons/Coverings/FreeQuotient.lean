@@ -96,10 +96,10 @@ theorem endpointIso [SimplyConnectedSpace E] (e : E) :
     rintro ⟨⟨⟨γ⟩⟩⟩ hg
     have he := (h.fiberEquivGroup_eq_iff a (endpt (fromPath (.mk γ))) 1).mp hg
     rw [one_smul] at he
-    let α : Path e e := ⟨c.liftPath γ e γ.source,c.liftPath_zero ..,he⟩
+    let α : Path e e := ⟨c.liftPath γ.toContinuousMap e γ.source,c.liftPath_zero ..,he⟩
     have eq : α.map c.continuous = γ := by
       ext1
-      exact c.liftPath_lifts γ e γ.source
+      exact c.liftPath_lifts γ.toContinuousMap e γ.source
     have hn := congrArg (FundamentalGroup.map ⟨q,c.continuous⟩ e)
       (Subsingleton.elim (fromPath (.mk α)) 1)
     rw [map_one] at hn

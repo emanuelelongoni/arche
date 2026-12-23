@@ -29,7 +29,7 @@ private lemma factors (s t l : ℕ) :
   rw [Nat.factorization_mul (by positivity) (by positivity),
     Nat.factorization_pow,Nat.factorization_pow,Nat.prime_two.factorization,
     (show Nat.Prime 5 by decide).factorization]
-  simp [Finsupp.single_apply]
+  simp [Finsupp.single_apply, eq_comm]
 
 private lemma decimal (m p q : ℕ) (hm : 1 ≤ m) (hq : 0 < q) (e : m^q = 10^p) :
     ∃ s : ℕ, m = 10^s := by

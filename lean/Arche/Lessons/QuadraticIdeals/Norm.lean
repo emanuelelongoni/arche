@@ -59,7 +59,9 @@ lemma pair (a b : R) (ha : a ≠ 0) :
       exact_mod_cast this
     have db := map_dvd F.bar dz
     rw [map_natCast] at db
-    rw [map_span,Set.image_insert_eq,Set.image_singleton,span_pair_mul_span_pair,
+    rw [map_span,Set.image_insert_eq,Set.image_singleton,span_pair_mul_span_pair]
+    change span {a * F.bar a, a * F.bar b, b * F.bar a, b * F.bar b} = span {(g:R)}
+    rw [
       F.norm,F.norm,mul_comm b,← bz]
     let J : Ideal R := span {(F.nm a:R),z,F.bar z,(F.nm b:R)}
     have ma : (F.nm a:R) ∈ J := subset_span (by simp)
@@ -240,7 +242,7 @@ lemma product (I : Ideal R) (h : I ≠ ⊥) :
     · rintro z l u rfl; apply pull F; rw [Int.cast_natCast]; exact l
   have ga : (g:ℤ) ∣ a := by
     have m : t*(a:R) ∈ J * map F.bar J := Ideal.mul_mem_mul tm
-      (by simpa using (mem_map_of_mem F.bar atmem))
+      (by have hm := mem_map_of_mem (F.bar : R →+* R) atmem; rw [map_intCast] at hm; exact hm)
     rw [show J * map F.bar J = _ from eg,mem_span_singleton] at m
     obtain ⟨z,hz⟩ := m
     obtain ⟨x,y,rfl⟩ := F.coords z
@@ -272,7 +274,7 @@ theorem norm (I J : Ideal R) (i : I ≠ ⊥) (j : J ≠ ⊥) (z : R) (nz : z ≠
   · rw [← (product F (I*J) (mul_ne_zero i j)).2,Ideal.map_mul,mul_mul_mul_comm,
       p,(product F J j).2,span_singleton_mul_span_singleton,Nat.cast_mul]
   · rw [← (product F (span {z}) (by simp [nz])).2,map_span,Set.image_singleton,
-      span_singleton_mul_span_singleton,F.norm]
+      span_singleton_mul_span_singleton,show z * (F.bar : R →+* R) z = (F.nm z:R) from F.norm z]
     rcases le_total 0 (F.nm z) with h|h
     · have e := Int.natAbs_of_nonneg h
       rw [show ((F.nm z).natAbs:R) = F.nm z by simpa only [Int.cast_natCast,Int.cast_neg] using congrArg (Int.cast : ℤ → R) e]

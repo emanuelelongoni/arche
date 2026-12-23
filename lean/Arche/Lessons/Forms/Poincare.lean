@@ -83,7 +83,7 @@ lemma dH (p v : ℝ × E) : fderiv ℝ H p v = v.1 • p.2 + p.1 • v.2 := by
 lemma space (W : E → A E n) (x : E) (t : ℝ) (v : Fin n → E) :
     pull W (t,x) (V ∘ v) = (t^n • W (t • x)) v := by
   simp only [pull,compContinuousLinearMap_apply,Function.comp_def,dH,V,zero_smul,zero_add,H]
-  rw [map_smul_univ]
+  rw [ContinuousAlternatingMap.map_smul_univ]
   simp
 
 lemma time (W : E → A E (n+1)) (x : E) (t : ℝ) (v : Fin n → E) :
@@ -95,7 +95,7 @@ lemma time (W : E → A E (n+1)) (x : E) (t : ℝ) (v : Fin n → E) :
   unfold pull
   rw [compContinuousLinearMap_apply,he]
   change (W (H (t,x))).curryLeft x (fun j => t • v j) = _
-  rw [map_smul_univ]
+  rw [ContinuousAlternatingMap.map_smul_univ]
   simp [α,H]
 
 
@@ -151,7 +151,7 @@ lemma contraction (W : E → A E (n+1)) (x : E) (t : ℝ)
   have hz : (0 : Fin (n+2)).removeNth z = V ∘ v := by funext j; simp [Fin.removeNth,z]
   simp only [hz,show z 0 = T from rfl,h0,hs,Fin.val_zero,pow_zero,one_smul,Fin.val_succ,
     pow_succ,mul_neg_one,neg_smul,Finset.sum_neg_distrib] at h
-  rw [ContinuousAlternatingMap.add_apply, extDeriv_apply da,h]
+  rw [_root_.add_apply, extDeriv_apply da,h]
   abel
 
 

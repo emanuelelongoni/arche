@@ -55,3 +55,13 @@ steps:
 - id: s4
   output: We have $f'=g$ almost everywhere.
   title: The derivative
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/AbsolutelyContinuous.lean
+  declaration: Arche.Lessons.LebesgueMeasure.AbsolutelyContinuous.absolutelyContinuous
+  scope: 'Full statement: (1) and (2) are equivalent for every real function on [a,b], and for every integrable
+    g as in (2) the derivative of f is g(x) at almost every x. Follows the prose: the measure of growth from the
+    least point where a level is reached, null sets covered by the components of an open set, Radon-Nikodym, the
+    variation V and V-f, and Lebesgue''s differentiation theorem. V is Mathlib''s variation (the same least upper
+    bound of sums), and its additivity over adjacent intervals is taken from Mathlib; that it is finite and absolutely
+    continuous is proved here. The growth over a component is computed from the values of the measure on the intervals
+    [a,x] and the fact that single points have measure 0, not directly from the levels t.'

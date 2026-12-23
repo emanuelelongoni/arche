@@ -39,7 +39,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$ the steep and the flat points of $(\alpha,\beta)$ have the following two coverings.
+  output: For $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$ the steep and the flat points of $(\alpha,\beta)$ have
+    the following two coverings.
   title: Two coverings
 - id: s2
   output: The derivative exists and is finite almost everywhere.
@@ -60,3 +61,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Monotone.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Monotone.monotone
+  scope: 'Full statement: a continuous increasing f on [a,b] has a finite derivative at almost every point of (a,b),
+    and the integral of f'' is at most f(b)-f(a); that f'' is integrable is proved too. Follows the prose: the two
+    coverings by the rising sun lemma (reflected for the flat points), the factor (c/C)^m by induction on m, the
+    reflection -f(-x), and Fatou for the difference quotients. The four one-sided derivatives are expressed by slopes
+    that occur arbitrarily close to x instead of by upper and lower limits.'

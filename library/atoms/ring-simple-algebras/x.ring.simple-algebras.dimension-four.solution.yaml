@@ -1,0 +1,40 @@
+id: x.ring.simple-algebras.dimension-four.solution
+kind: solution
+cluster: ring-simple-algebras
+status: draft
+title: A quadratic subfield
+gist: A division algebra of dimension four contains a quadratic extension, and this extension is cyclic.
+body: |-
+  *The answer*
+
+  Either $A\cong M_2(K)\cong(1,1)_K$, or $A$ contains a field $K(\sqrt a)$ and an element $j$ that induces its symmetry.
+
+  *The argument*
+
+  *Step 1.* If $A$ is not a division algebra, then $A\cong M_2(K)\cong(1,1)_K$. By [[ring.noncomm.simple-algebra]] $A\cong M_r(D)$ with $4=r^2\dim D$ and $r\ge2$. The equation $x^2+y^2=z^2$ has the solution $(1,0,1)$, so [[ring.simple-algebras.conic]] applies.
+
+  *Step 2.* If $A$ is a division algebra, then $A\cong(a,b)_K$ for some $a,b$. Take $x\in A\setminus K$. The field $K(x)$ has the degree $2$: the degree divides $4$, and it is not $4$, since $A$ is not commutative. As $2\ne0$, $K(x)=K(i)$ with $i^2=a\in K^\times$. This is a cyclic extension with $\sigma(i)=-i$. By [[ring.simple-algebras.cyclic]] $A$ has the basis $1,i,j,ij$ with $ji=-ij$ and $j^2=b\in K^\times$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.simple-algebras.dimension-four
+requires:
+- atom: ring.simple-algebras.cyclic
+  capability: apply
+  reason: Describe an algebra that contains a cyclic extension.
+- atom: ring.simple-algebras.conic
+  capability: apply
+  reason: Recognise the matrix algebra.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is not a division algebra, then $A\cong M_2(K)\cong(1,1)_K$.
+  title: Matrices
+- id: s2
+  output: If $A$ is a division algebra, then $A\cong(a,b)_K$ for some $a,b$.
+  title: Division algebras

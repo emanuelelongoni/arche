@@ -1,0 +1,27 @@
+id: ring.simple-algebras.centraliser
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: Subalgebras and their centralisers
+gist: In a central simple algebra a simple subalgebra and the elements that commute with it determine each other,
+  and their dimensions multiply to the whole.
+body: |-
+  Let $K$ be a field, let $A$ be a central simple $K$-algebra of finite dimension, and let $B\subseteq A$ be a simple subalgebra that contains $1$. Let $C=\{c\in A:cb=bc\text{ for all }b\in B\}$ be its *centraliser*. Then
+
+  (a) $C$ is simple, and $\dim_KB\cdot\dim_KC=\dim_KA$.
+
+  (b) The centraliser of $C$ is $B$.
+
+  (c) If the centre of $B$ is $K$, then $B\otimes C\to A$, $b\otimes c\mapsto bc$ is an isomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: read
+  reason: Know central simple algebras.
+relations:
+- relation: illuminates
+  target: ring.noncomm.maximal-subfield
+  reason: That is the case of a commutative field that is its own centraliser.

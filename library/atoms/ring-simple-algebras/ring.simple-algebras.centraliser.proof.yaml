@@ -1,0 +1,57 @@
+id: ring.simple-algebras.centraliser.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: The algebra as a module over two algebras
+gist: The centraliser is the ring of endomorphisms of the big algebra as a module over a simple algebra, and for
+  these modules everything is known.
+body: |-
+  *The idea*
+
+  Let $A^{op}$ be $A$ with the multiplication in the opposite order. The algebra $E=B\otimes A^{op}$ acts on $A$ by $(b\otimes a)x=bxa$.
+
+  *The argument*
+
+  *Step 1.* The endomorphisms of the $E$-module $A$ are the maps $x\mapsto cx$ with $c\in C$. A map that commutes with all multiplications from the right is $x\mapsto cx$ with $c$ the image of $1$. It commutes with the multiplications by $B$ from the left exactly if $c\in C$.
+
+  *Step 2.* Part (a) holds. By [[ring.noncomm.central-tensor]] $E$ is simple. So $E\cong M_r(D)$ with a division algebra $D$. Let $S=D^r$ be the simple module and $\delta=\dim_KD$. Then $A\cong S^k$ for some $k$. The endomorphisms of $S$ form $D^{op}$, so $C\cong M_k(D^{op})$. This is simple. We have $\dim B\cdot\dim A=r^2\delta$, $\dim A=kr\delta$ and $\dim C=k^2\delta$. So $\dim B\cdot\dim C=\frac{r^2\delta\,k^2\delta}{\dim A}=\dim A$.
+
+  *Step 3.* Part (b) holds. The centraliser of $C$ contains $B$. By (a), used for $C$, it has the dimension $\frac{\dim A}{\dim C}=\dim B$.
+
+  *Step 4.* Part (c) holds. The map is a homomorphism, since $B$ and $C$ commute. By [[ring.noncomm.central-tensor]] $B\otimes C$ is simple, so the map is injective. By (a) the dimensions agree. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.centraliser
+requires:
+- atom: ring.noncomm.simple-algebra
+  capability: apply
+  reason: Describe modules over a simple algebra.
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: See that the acting algebra is simple.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The endomorphisms of the $E$-module $A$ are the maps $x\mapsto cx$ with $c\in C$.
+  title: The centraliser as a ring of endomorphisms
+- id: s2
+  output: Part (a) holds.
+  title: Dimensions
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Twice the centraliser
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Central subalgebras
+  after:
+  - s2

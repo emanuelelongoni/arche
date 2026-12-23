@@ -1,0 +1,22 @@
+id: ring.simple-algebras.norm
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: The reduced norm
+gist: Every central simple algebra has a determinant with values in the ground field.
+body: |-
+  Let $A$ be a central simple algebra over $K$ with $\dim_KA=n^2$. Let $L$ be a finite Galois extension of $K$ and $\varphi:A\otimes L\to M_n(L)$ an isomorphism of $L$-algebras. For $a\in A$ let $\chi_a$ be the characteristic polynomial of the matrix $\varphi(a\otimes1)$.
+
+  (a) $\chi_a$ has coefficients in $K$ and does not depend on $L$ and $\varphi$.
+
+  (b) Let $\operatorname{Nrd}(a)$ be the determinant and $\operatorname{Trd}(a)$ the trace of $\varphi(a\otimes1)$. Then $\operatorname{Nrd}(ab)=\operatorname{Nrd}(a)\operatorname{Nrd}(b)$, the map $\operatorname{Trd}$ is linear over $K$, and $a$ is a unit exactly if $\operatorname{Nrd}(a)\ne0$.
+
+  (c) The characteristic polynomial of the linear map $x\mapsto ax$ on $A$ over $K$ is $\chi_a^n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.simple-algebras.splitting
+  capability: read
+  reason: Know splitting fields.

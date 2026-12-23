@@ -1,0 +1,23 @@
+id: ring.simple-algebras.brauer
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: The Brauer group
+gist: Central simple algebras over a field form a group under the tensor product if matrix algebras are neglected.
+body: |-
+  Let $K$ be a field. Two central simple $K$-algebras $A$ and $B$ of finite dimension are called *similar* if $M_r(A)\cong M_s(B)$ for some $r,s\ge1$. This is an equivalence relation. Let $[A]$ be the class of $A$.
+
+  (a) Each class contains exactly one division algebra up to isomorphism.
+
+  (b) $[A][B]=[A\otimes B]$ is well defined, and the classes form an abelian group $\operatorname{Br}(K)$ with the identity $[K]$. The inverse of $[A]$ is the class of the algebra $A^{op}$ with the opposite multiplication.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: read
+  reason: Know tensor products of central simple algebras.
+- atom: ring.noncomm.simple-algebra
+  capability: read
+  reason: Know that simple algebras are matrix algebras over division algebras.

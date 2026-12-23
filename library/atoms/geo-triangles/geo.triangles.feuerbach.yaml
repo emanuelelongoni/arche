@@ -1,0 +1,20 @@
+id: geo.triangles.feuerbach
+kind: statement
+cluster: geo-triangles
+status: draft
+title: Feuerbach's theorem
+gist: The circle through the midpoints of the sides touches all four circles that touch the side lines.
+body: |-
+  Let a triangle have the circumradius $R$, the inradius $r$ and the exradii $r_A,r_B,r_C$. Let $N$ be the centre of its nine-point circle, which has the radius $\frac R2$.
+
+  (a) $|NI|=\frac R2-r$. If the triangle is not equilateral, the incircle lies inside the nine-point circle and touches it in exactly one point. If the triangle is equilateral, the two circles are the same.
+
+  (b) $|NI_A|=\frac R2+r_A$, and in the same way for $B$ and $C$. So each of the three excircles touches the nine-point circle from outside in exactly one point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the nine-point circle, the incircle and the excircles.

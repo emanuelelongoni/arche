@@ -1,0 +1,19 @@
+id: geo.plane.euler-line.comparison
+kind: comparison
+cluster: geo-triangles
+status: draft
+title: Length by length, or the whole figure at once
+gist: One proof checks the nine points by computing distances, the other one moves the circumcircle.
+body: |-
+  Both proofs begin with the same two maps, which shrink the plane towards $g$ and towards $h$.
+
+  In [[geo.plane.euler-line.proof]] the maps are the idea, but the work is done with scalar products. That $h$ is on the altitudes follows from $|b|^2=|c|^2$, and the feet of the altitudes are found from a diameter. Each claim is checked for itself, and the proof is short.
+
+  In [[geo.plane.euler-line.proof-by-homotheties]] nothing is computed twice. The altitudes meet because the perpendicular bisectors meet. The nine points are on a circle because they are images of points of the circumcircle. This also explains the number nine: three points come from the vertices by one map, and three vertices and three further points of the circumcircle give the others by the second map.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- geo.plane.euler-line.proof
+- geo.plane.euler-line.proof-by-homotheties

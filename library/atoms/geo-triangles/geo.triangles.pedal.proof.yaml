@@ -1,0 +1,63 @@
+id: geo.triangles.pedal.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: The feet as complex numbers
+gist: The unit circle makes the foot of a perpendicular a simple expression, and the signed area factors.
+body: |-
+  *The idea*
+
+  On the unit circle $\bar a=\frac1a$. So everything can be written with $a,b,c$ and the numbers $p$ and $\bar p$.
+
+  *The argument*
+
+  Choose $O$ as the origin of the complex plane and the scale so that $R=1$. Let $a,b,c,p$ be the numbers of the points $A,B,C,P$.
+
+  *Step 1.* The feet of the perpendiculars from $p$ to $bc$, $ca$, $ab$ are
+  $$d=\tfrac12(p+b+c-bc\bar p),\qquad e=\tfrac12(p+c+a-ca\bar p),\qquad f=\tfrac12(p+a+b-ab\bar p).$$
+  The line $bc$ consists of the numbers $z$ with $z+bc\bar z=b+c$, because $b$ and $c$ satisfy this equation. For the number $d$ we have $bc\bar d=\frac12(bc\bar p+c+b-p)$, so $d+bc\bar d=b+c$, and $d$ is on the line. A number $z$ is parallel to $c-b$ if $z+bc\bar z=0$, because $b-c$ has this property. And it is perpendicular to $c-b$ if $z=bc\bar z$. The difference $p-d=\frac12(p-b-c+bc\bar p)$ satisfies the last equation. So $d$ is the foot. The other two feet are found in the same way.
+
+  *Step 2.* The signed area of $d,e,f$ is $\frac{1-|p|^2}4$ times the signed area of $a,b,c$. The signed area of three numbers $x,y,z$ is $\frac1{4i}(T-\overline T)$ with $T=\overline{(y-x)}(z-x)$. For $a,b,c$ we get
+  $$T=\frac{(a-b)(c-a)}{ab},\qquad\overline T=\frac{(a-b)(c-a)}{ac},\qquad T-\overline T=\frac{(a-b)(c-a)(c-b)}{abc}.$$
+  For the feet, $e-d=\frac12(a-b)(1-c\bar p)$ and $f-d=\frac12(a-c)(1-b\bar p)$. This gives
+  $$T'=\frac{(a-b)(c-a)}{4abc}\bigl(c-p-bc\bar p+b|p|^2\bigr),\qquad\overline{T'}=\frac{(a-b)(c-a)}{4abc}\bigl(b-p-bc\bar p+c|p|^2\bigr).$$
+  So $T'-\overline{T'}=\frac{(a-b)(c-a)(c-b)}{4abc}(1-|p|^2)=\frac{1-|p|^2}4(T-\overline T)$.
+
+  *Step 3.* The claims hold. In the first scale the factor is $\frac{R^2-|OP|^2}{4R^2}$. Its absolute value gives the area. Its sign is positive inside the circumcircle and negative outside, and a positive factor keeps the orientation. The signed area of $A,B,C$ is not $0$, so the product is $0$ exactly for $|OP|=R$, and three points have the area $0$ exactly if they lie on one line. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.pedal
+requires:
+- atom: geo.triangles.pedal
+  capability: read
+  reason: Know the formula and the claim on the orientation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The feet of the perpendiculars from $p$ to $bc$, $ca$, $ab$ are $d=\tfrac12(p+b+c-bc\bar p),\qquad e=\tfrac12(p+c+a-ca\bar
+    p),\qquad f=\tfrac12(p+a+b-ab\bar p)$.
+  title: Find the feet
+- id: s2
+  output: The signed area of $d,e,f$ is $\frac{1-|p|^2}4$ times the signed area of $a,b,c$.
+  title: Compute the signed area
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: Read off the claims
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A,B,C$ lie on a circle about $O$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s3

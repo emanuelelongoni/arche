@@ -1,0 +1,29 @@
+id: geo.triangles.centres
+kind: definition
+cluster: geo-triangles
+status: draft
+title: The names in a triangle
+gist: The circle through the vertices and the circles that touch the side lines are named once, together with their
+  centres and radii.
+body: |-
+  Let $A,B,C$ be the vertices of a triangle in the plane, that is, points that are not on one line. The *side lines* are the lines $BC$, $CA$ and $AB$. The *sides* are the segments on them, with the lengths $a=|BC|$, $b=|CA|$ and $c=|AB|$.
+
+  The *circumcircle* is the circle through $A,B,C$. Its centre is the *circumcentre* and its radius $R$ is the *circumradius*.
+
+  A point $P$ that is not on a side line has the same distance from all three side lines in exactly four cases, because it must lie on one of the two bisectors of the lines at $A$ and on one of the two bisectors of the lines at $B$. One of these four points is inside the triangle.
+
+  (a) The *incentre* $I$ is the one inside. Its distance $r$ from the side lines is the *inradius*. The circle about $I$ with radius $r$ touches all three sides and is the *incircle*.
+
+  (b) The *excentre* $I_A$ opposite $A$ lies on the other side of the line $BC$ than $A$, on the same side of $CA$ as $B$ and on the same side of $AB$ as $C$. Its distance $r_A$ from the side lines is an *exradius*, and the circle about $I_A$ with radius $r_A$ is an *excircle*. The excentres $I_B$ and $I_C$ are defined in the same way.
+
+  The *orthocentre* $H$ is the common point of the three altitudes. The *nine-point circle* contains the midpoints of the sides. By [[geo.plane.euler-line]] it has the radius $\frac R2$, and its centre is the midpoint between $H$ and the circumcentre.
+
+  A *cevian* is a line through a vertex and a point of the opposite side line that is not a vertex.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.euler-line
+  capability: recognise
+  reason: Meet the nine-point circle and the orthocentre again.

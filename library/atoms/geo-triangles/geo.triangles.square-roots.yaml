@@ -1,0 +1,27 @@
+id: geo.triangles.square-roots
+kind: statement
+cluster: geo-triangles
+status: draft
+title: The incentre from three square roots
+gist: On the unit circle the points that have equal distance from the sides are polynomials in square roots of the
+  vertices.
+body: |-
+  Let $a,b,c$ be three different complex numbers with $|a|=|b|=|c|=1$. They are the vertices of a triangle with the circumcentre $0$ and the circumradius $1$. Let $i$ be its incentre and $r$ its inradius. Let $i_a$ be the excentre opposite $a$ and $r_a$ its exradius.
+
+  There are complex numbers $u,v,w$ with $u^2=a$, $v^2=b$, $w^2=c$ such that the following hold.
+
+  (a) $i=-(uv+vw+wu)$ and $i_a=uv+wu-vw$.
+
+  (b) $|i|=|u+v+w|$ and $|i|^2=1-2r$.
+
+  (c) $|i_a|=|-u+v+w|$ and $|i_a|^2=1+2r_a$.
+
+  The formulas for $i_b$ and $i_c$ arise from those for $i_a$ by exchanging the letters.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the incentre, the excentres and their radii.

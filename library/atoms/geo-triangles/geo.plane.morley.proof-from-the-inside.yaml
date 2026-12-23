@@ -1,0 +1,74 @@
+id: geo.plane.morley.proof-from-the-inside
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Begin with the equilateral triangle
+gist: Six triangles are fitted around an equilateral one, and what results is a copy of the given triangle.
+body: |-
+  *The idea*
+
+  It is hard to begin with an arbitrary triangle and to end with an equilateral one. It is easier to go the other way. We begin with an equilateral triangle and build around it a triangle with the angles $3\alpha,3\beta,3\gamma$. This is the idea of the proof of John Conway.
+
+  *The argument*
+
+  We measure angles in degrees, so $\alpha+\beta+\gamma=60$. Write $\theta^+=\theta+60$ and $\theta^{++}=\theta+120$.
+
+  *Step 1.* Let $p,q,r$ be an equilateral triangle with side $1$, in counterclockwise order. There are points $a,b,c$ outside of it such that the triangle $apr$ has the angles $\alpha,\beta^+,\gamma^+$ at $a,p,r$, the triangle $bqp$ has the angles $\beta,\gamma^+,\alpha^+$ at $b,q,p$, and the triangle $crq$ has the angles $\gamma,\alpha^+,\beta^+$ at $c,r,q$. In each case the sum of the angles is $\alpha+\beta+\gamma+120=180$, so there is such a triangle on the given side.
+
+  By the law of sines, with the side $1$ opposite to the angle at $a$ or $b$,
+  $$|ap|=\frac{\sin\gamma^+}{\sin\alpha},\qquad|bp|=\frac{\sin\gamma^+}{\sin\beta}.$$
+
+  *Step 2.* The triangle $abp$ has the angles $\alpha,\beta,\gamma^{++}$ at $a,b,p$, and it is in counterclockwise order. Go once around the point $p$ counterclockwise. From $pq$ to $pr$ the angle is $60$, from $pr$ to $pa$ it is $\beta^+$, and from $pb$ to $pq$ it is $\alpha^+$. So the angle from $pa$ to $pb$ is
+  $$360-60-\beta^+-\alpha^+=180-\alpha-\beta=\gamma^{++},$$
+  and this is less than $180$. The two sides at $p$ have the ratio $|ap|:|bp|=\sin\beta:\sin\alpha$. A triangle with the angles $\alpha,\beta,\gamma^{++}$ has the same angle between two sides with the same ratio. So the two triangles are similar.
+
+  In the same way the triangle $bcq$ has the angles $\beta,\gamma,\alpha^{++}$, and the triangle $car$ has the angles $\gamma,\alpha,\beta^{++}$. Everything is the same after a cyclic exchange of the letters.
+
+  *Step 3.* The triangle $abc$ is in counterclockwise order and has the angles $3\alpha,3\beta,3\gamma$, and $p,q,r$ are the intersections of its trisectors as in the theorem. The triangles $abp$, $apr$ and $arc$ are all in counterclockwise order and have the angle $\alpha$ at $a$. So the ray from $a$ through $b$ is turned counterclockwise by $\alpha$ into the ray through $p$, then by $\alpha$ into the ray through $r$, and then by $\alpha$ into the ray through $c$. So the angle at $a$ is $3\alpha$, which is less than $180$, and $p$ lies on the trisector next to $ab$ and $r$ on the one next to $ca$. At $b$ and $c$ the argument is the same.
+
+  *Step 4.* The claim holds for the given triangle. It has the same angles as the triangle built here, and the same orientation. So there is a similarity that keeps the orientation and sends one to the other. It sends trisectors to trisectors, and so it sends the equilateral triangle $p,q,r$ to the triangle of the theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.plane.morley
+requires:
+- atom: geo.plane.morley
+  capability: read
+  reason: Know which of the points $p,q,r$ lies next to which side.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p,q,r$ be an equilateral triangle with side $1$, in counterclockwise order.
+  title: Put three triangles on the sides
+- id: s2
+  output: The triangle $abp$ has the angles $\alpha,\beta,\gamma^{++}$ at $a,b,p$, and it is in counterclockwise
+    order.
+  title: Find the triangles in the gaps
+  after:
+  - s1
+- id: s3
+  output: The triangle $abc$ is in counterclockwise order and has the angles $3\alpha,3\beta,3\gamma$, and $p,q,r$
+    are the intersections of its trisectors as in the theorem.
+  title: The large triangle has the right angles
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The claim holds for the given triangle.
+  title: Compare with the given triangle
+  after:
+  - s3
+hypotheses:
+- hypothesis: $3\alpha,3\beta,3\gamma$ are the angles of a triangle.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $a,b,c$ are in counterclockwise order.
+  used_in:
+  - s4

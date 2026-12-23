@@ -1,0 +1,79 @@
+id: geo.plane.ceva.proof-by-areas
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Ratios of areas
+gist: Two triangles with a common height have areas in the ratio of their bases.
+body: |-
+  *The idea*
+
+  Let $P$ be a common point of the three lines. The triangles $ABP$ and $APC$ have the side $AP$ in common. Their areas are in the same ratio as the distances of $B$ and $C$ from the line $AP$, and this is the ratio in which $D$ divides $BC$. If the areas have signs, this is true for every position of $P$ and over every field.
+
+  *The argument*
+
+  For three points let $[XYZ]=\det(Y-X,Z-X)$. Over $\mathbb R$ this is twice the area of the triangle, with a sign for the orientation. It changes its sign when two points are exchanged. It is $0$ exactly when the points are on one line. If one point is replaced by $(1-t)Z+tZ'$, the value is $(1-t)$ times the value for $Z$ plus $t$ times the value for $Z'$. For a point $P$ put
+  $$u=[PBC],\qquad v=[PCA],\qquad w=[PAB].$$
+  Then $u+v+w=[ABC]\ne0$.
+
+  *Step 1.* The point $P$ lies on $AD$ if and only if $xv=(1-x)w$, on $BE$ if and only if $yw=(1-y)u$, and on $CF$ if and only if $zu=(1-z)v$. Indeed
+  $$[PAD]=(1-x)[PAB]+x[PAC]=(1-x)w-xv.$$
+  The other two lines are treated in the same way.
+
+  If two of these equations hold, then none of $u,v,w$ is $0$. All factors are different from $0$, so if one of the numbers $u,v,w$ were $0$, all three would be, but their sum is not $0$.
+
+  *Step 2.* If the three lines have a common point, the product of the ratios is $1$. By the first step
+  $$\frac x{1-x}\cdot\frac y{1-y}\cdot\frac z{1-z}=\frac wv\cdot\frac uw\cdot\frac vu=1.$$
+
+  *Step 3.* If the product is $1$ and two of the lines have a common point $P$, then $P$ is on the third line. Let $P$ be on $AD$ and $BE$; for the other pairs exchange the letters. Then $\frac x{1-x}=\frac wv$ and $\frac y{1-y}=\frac uw$. So $\frac z{1-z}=\frac vu$, and this is the equation of $CF$.
+
+  *Step 4.* If two of the lines are parallel, then the product is $1$ if and only if all three are parallel. Let $AD$ and $BE$ be parallel, and let $e\ne0$ be a vector in their direction. Put $\delta(X)=\det(X,e)$ and
+  $$u'=\delta(C)-\delta(B),\qquad v'=\delta(A)-\delta(C),\qquad w'=\delta(B)-\delta(A),$$
+  so that $u'+v'+w'=0$. The line $AD$ has the direction $e$ exactly when $\delta(D)=\delta(A)$, and this says $(1-x)w'=xv'$. For $BE$ and $CF$ the equations are $(1-y)u'=yw'$ and $(1-z)v'=zu'$. If two of them hold and one of $u',v',w'$ is $0$, then all are $0$, and $A,B,C$ are on one line, which is false. So $\frac x{1-x}=\frac{w'}{v'}$ and $\frac y{1-y}=\frac{u'}{w'}$. The product is $1$ if and only if $\frac z{1-z}=\frac{v'}{u'}$, that is, if and only if $CF$ has the direction $e$ too.
+
+  Two lines in the plane have a common point or are parallel. So the four steps together prove the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.plane.ceva
+requires:
+- atom: geo.plane.ceva
+  capability: read
+  reason: Know the points $D,E,F$ and the condition on $x,y,z$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $P$ lies on $AD$ if and only if $xv=(1-x)w$, on $BE$ if and only if $yw=(1-y)u$, and on $CF$
+    if and only if $zu=(1-z)v$.
+  title: Read the ratios from areas
+- id: s2
+  output: If the three lines have a common point, the product of the ratios is $1$.
+  title: A common point gives the product one
+  after:
+  - s1
+- id: s3
+  output: If the product is $1$ and two of the lines have a common point $P$, then $P$ is on the third line.
+  title: The product one gives a common point
+  after:
+  - s1
+- id: s4
+  output: If two of the lines are parallel, then the product is $1$ if and only if all three are parallel.
+  title: Treat parallel lines
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $x,y,z$ are different from $0$ and $1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

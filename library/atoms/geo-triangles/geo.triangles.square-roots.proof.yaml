@@ -1,0 +1,91 @@
+id: geo.triangles.square-roots.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: One signed distance for all three sides
+gist: A symmetric expression is the distance from each side, and its sign tells the incentre from the excentres.
+body: |-
+  *The idea*
+
+  The midpoints of the arcs between the vertices are products of two square roots, such as $\pm vw$. The bisectors of the angles pass through them. So one expects a formula for the incentre in terms of $u,v,w$. The signs of the roots decide which of the four points is meant.
+
+  *The argument*
+
+  *Step 1.* Let $v^2=b$ and $w^2=c$. For every $z\in\mathbb C$ the number
+  $$f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$$
+  is real, and $|f_a(z)|$ is the distance of $z$ from the line $bc$. Since $\overline{vw}=\frac1{vw}$, we have $f_a(z)=\operatorname{Re}(z\overline{vw})-\frac{b+c}{2vw}$, and $\frac{b+c}{2vw}=\frac12\bigl(\frac vw+\frac wv\bigr)$ is real. Because $|vw|=1$, the function $\operatorname{Re}(z\overline{vw})$ measures lengths in one direction. So $|f_a(z)|$ is the distance of $z$ from the line on which $f_a$ is $0$. By $b\bar b=c\bar c=1$ this line contains $b$ and $c$. In the same way let $f_b$ belong to the line $ca$ with $wu$, and $f_c$ to the line $ab$ with $uv$.
+
+  *Step 2.* Let $u^2=a$, $v^2=b$, $w^2=c$ with any choice of the signs, and put
+  $$p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}.$$
+  Then $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$. We have $\bar p=-\frac{u+v+w}{uvw}$, and this gives $|p|=|u+v+w|$. The identity
+  $$(u+v+w)(uv+vw+wu)=(u+v)(v+w)(w+u)+uvw$$
+  gives $p\bar p=q+1$. In particular $q$ is real. Finally
+  $$p+bc\bar p-b-c=-(v+w)^2-u(v+w)-\frac{vw(v+w)}u=-\frac{(v+w)(u+v)(u+w)}u.$$
+  Division by $2vw$ gives $f_a(p)=-\frac q2$. This is symmetric in $u,v,w$, so $f_b(p)$ and $f_c(p)$ have the same value.
+
+  *Step 3.* The points $p$ for the different choices of signs are exactly the incentre and the three excentres. A change of all three signs does not change $p$. So there are at most four points, and any two of them arise from each other by the change of one sign. If $u$ is replaced by $-u$, then $p$ changes by $2u(v+w)$. This is not $0$, because $v^2\ne w^2$. So there are four different points. By the second step each has the same distance $\frac{|q|}2$ from all three side lines, and $q\ne0$, because $a,b,c$ are different. By [[geo.triangles.centres]] there are only four such points.
+
+  *Step 4.* Choose the signs so that $p=i$. Then $r=-\frac q2$ and $|i|^2=1-2r$. The incentre is inside the triangle, so it is inside the unit circle, and $1+q=|i|^2<1$. So $q<0$, and the distance $\frac{|q|}2$ is $-\frac q2$. This proves (b) and the first part of (a).
+
+  *Step 5.* For the same $u,v,w$ the point $p'=uv+wu-vw$ is the excentre opposite $a$, and $|p'|^2=1+2r_a$. The point $p'$ belongs to the roots $-u,v,w$. Let $q'$ be the value of $q$ for these roots. The sign of $u$ occurs in $f_b$ and $f_c$ but not in $f_a$. So by the second step
+  $$f_a(p')=-\frac{q'}2,\qquad f_b(p')=f_c(p')=\frac{q'}2,$$
+  whereas $f_a$, $f_b$ and $f_c$ are all positive at $i$.
+
+  Suppose that $q'<0$. Then $p'$ is on the same side of $bc$ as $i$, and on the other side of $ca$ and of $ab$. So $p'=a+s(a-b)+t(a-c)$ with $s,t>0$. Let $d$ be the common distance of $p'$ from the three lines, and let $h_a,h_b,h_c$ be the altitudes of the triangle. The three distances are $(1+s+t)h_a$, $sh_b$ and $th_c$. So $1=\frac d{h_a}-\frac d{h_b}-\frac d{h_c}$. But $\frac1{h_a},\frac1{h_b},\frac1{h_c}$ are proportional to the lengths of the sides, so by the triangle inequality the right side is negative. This is a contradiction.
+
+  So $q'>0$. Then $p'$ is on the other side of $bc$, and on the same side as $i$ of the other two lines. So $p'=i_a$ and $r_a=\frac{q'}2$. The second step gives $|i_a|^2=1+q'=1+2r_a$ and $|i_a|=|-u+v+w|$. This proves (c) and the rest of (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.square-roots
+requires:
+- atom: geo.triangles.square-roots
+  capability: read
+  reason: Know what is to be shown for $i$ and $i_a$.
+- atom: geo.triangles.centres
+  capability: apply
+  reason: Tell the four points with equal distances apart by the sides of the lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $v^2=b$ and $w^2=c$.
+  title: Measure the distance from a side
+- id: s2
+  output: Let $u^2=a$, $v^2=b$, $w^2=c$ with any choice of the signs, and put $p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$.
+  title: The three distances are equal
+  after:
+  - s1
+- id: s3
+  output: The points $p$ for the different choices of signs are exactly the incentre and the three excentres.
+  title: The four choices of signs give the four points
+  after:
+  - s2
+- id: s4
+  output: Choose the signs so that $p=i$.
+  title: Find the inradius
+  after:
+  - s2
+  - s3
+- id: s5
+  output: For the same $u,v,w$ the point $p'=uv+wu-vw$ is the excentre opposite $a$, and $|p'|^2=1+2r_a$.
+  title: Find the exradius
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $a,b,c$ are different.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $|a|=|b|=|c|=1$.
+  used_in:
+  - s1
+  - s2
+  - s4

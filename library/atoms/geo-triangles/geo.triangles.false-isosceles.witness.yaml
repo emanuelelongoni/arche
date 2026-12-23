@@ -1,0 +1,45 @@
+id: geo.triangles.false-isosceles.witness
+kind: witness
+cluster: geo-triangles
+status: draft
+title: The triangle with sides three, four and five
+gist: One foot lies on its side and the other foot lies outside, so one length is a sum and the other is a difference.
+body: |-
+  *The triangle*
+
+  Let $A=(0,0)$, $B=(4,0)$ and $C=(0,3)$. Then $|AB|=4$ and $|AC|=3$, so the claim is false. It remains to find the mistake in the argument.
+
+  *The points of the argument*
+
+  The bisector at $A$ is the line $x_1=x_2$. The perpendicular bisector of $BC$ consists of the points $(2+3t,\frac32+4t)$. The two lines meet for $t=\frac12$, in the point $K=(\frac72,\frac72)$. The feet of the perpendiculars are $E=(\frac72,0)$ and $F=(0,\frac72)$.
+
+  Everything that is said about congruent triangles is true: $|AE|=|AF|=\frac72$, $|KB|=|KC|$ and $|EB|=|FC|=\frac12$.
+
+  *The mistake*
+
+  The point $E$ lies between $A$ and $B$, and $4=\frac72+\frac12$. But $F$ does not lie between $A$ and $C$. It lies beyond $C$. So $|AC|=|AF|-|FC|=\frac72-\frac12=3$. The last line of the argument takes a sum where there is a difference.
+
+  *What the drawing hides*
+
+  The false drawing shows $K$ inside the triangle and both feet on the sides. In fact $K$ is on the circumcircle, which has the centre $(2,\frac32)$ and the radius $\frac52$: the distance of $K$ from the centre is $\sqrt{\frac94+4}=\frac52$. So $K$ is outside the triangle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.triangles.false-isosceles
+requires:
+- atom: geo.triangles.false-isosceles
+  capability: read
+  reason: Know the argument that is to be tested.
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the circumcircle.
+parts:
+- id: the-triangle
+  title: The triangle
+- id: the-points-of-the-argument
+  title: The points of the argument
+- id: the-mistake
+  title: The mistake
+- id: what-the-drawing-hides
+  title: What the drawing hides

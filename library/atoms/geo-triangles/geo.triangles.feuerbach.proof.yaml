@@ -1,0 +1,65 @@
+id: geo.triangles.feuerbach.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: A square appears
+gist: The difference of the two centres is half the square of a sum whose length is already known.
+body: |-
+  *The idea*
+
+  Two circles touch if the distance of their centres is the sum or the difference of their radii. So only two distances have to be computed.
+
+  *The argument*
+
+  Choose the circumcentre as the origin of the complex plane, and choose the scale so that $R=1$. Let $a,b,c$ be the vertices, and let $u,v,w$ be the square roots of [[geo.triangles.square-roots]]. By [[geo.plane.euler-line]] the centre of the nine-point circle is $n=\frac{a+b+c}2=\frac{u^2+v^2+w^2}2$.
+
+  *Step 1.* The distance of $n$ from the incentre $i$ is $\frac12-r$. Since $i=-(uv+vw+wu)$, we have
+  $$n-i=\frac{u^2+v^2+w^2+2uv+2vw+2wu}2=\frac{(u+v+w)^2}2.$$
+  So $|n-i|=\frac12|u+v+w|^2=\frac12|i|^2=\frac12(1-2r)$.
+
+  *Step 2.* The distance of $n$ from the excentre $i_a$ is $\frac12+r_a$. Since $i_a=uv+wu-vw$, we have $n-i_a=\frac{(-u+v+w)^2}2$. So $|n-i_a|=\frac12|i_a|^2=\frac12(1+2r_a)$. For the other excentres exchange the letters.
+
+  *Step 3.* The circles touch as claimed. In the first scale the distances are $\frac R2-r$ and $\frac R2+r_A$. In (b) the distance of the centres is the sum of the radii, so the circles have exactly one common point, and neither contains a point inside the other. In (a) the distance is the difference of the radii. By [[geo.triangles.euler-distance]] it is $0$ exactly for equilateral triangles. In that case the centres and the radii agree, and the circles are the same. In all other cases the smaller circle lies inside the larger one and has exactly one point in common with it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.feuerbach
+requires:
+- atom: geo.triangles.feuerbach
+  capability: read
+  reason: Know the two distances that are to be computed.
+- atom: geo.triangles.square-roots
+  capability: apply
+  reason: Write the centres with the roots $u,v,w$ and know the lengths of the sums.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: Know the centre and the radius of the nine-point circle.
+- atom: geo.triangles.euler-distance
+  capability: apply
+  reason: Decide when $R=2r$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The distance of $n$ from the incentre $i$ is $\frac12-r$.
+  title: Compute the distance from the incentre
+- id: s2
+  output: The distance of $n$ from the excentre $i_a$ is $\frac12+r_a$.
+  title: Compute the distance from an excentre
+- id: s3
+  output: The circles touch as claimed.
+  title: Read off how the circles meet
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The nine-point circle has the radius $\frac R2$.
+  used_in:
+  - s3
+- hypothesis: The triangle is or is not equilateral.
+  used_in:
+  - s3

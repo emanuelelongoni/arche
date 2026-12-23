@@ -1,0 +1,62 @@
+id: geo.plane.menelaus.proof-by-areas
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Distances from the transversal
+gist: Each ratio on a side is the ratio of the distances of two vertices from one line, and in the product every
+  distance cancels.
+body: |-
+  *The idea*
+
+  Let a line $g$ cut the three side lines. The distances of $B$ and $C$ from $g$ have the same ratio as the distances of $B$ and $C$ from the point $D$ where $g$ cuts $BC$. If the distances have signs, the vertices on different sides of $g$ get different signs.
+
+  *The argument*
+
+  For a line $g$ through the different points $P$ and $Q$ and for any point $X$ put $\delta(X)=\det(Q-P,X-P)$. Over $\mathbb R$ this is the distance of $X$ from $g$, multiplied by $|PQ|$ and with a sign for the side of $g$. It is $0$ exactly for the points of $g$, and $\delta((1-t)X+tY)=(1-t)\delta(X)+t\delta(Y)$.
+
+  *Step 1.* If $D,E,F$ lie on a line $g$, the product of the ratios is $-1$. No vertex is on $g$. If $B$ were on $g$, then $g$ would contain $B$ and $D$, so also $C$, and it would contain $B$ and $F$, so also $A$. For $A$ and $C$ the argument is the same. From $\delta(D)=0$ we get $(1-x)\delta(B)+x\delta(C)=0$, and so on. So
+  $$\frac x{1-x}\cdot\frac y{1-y}\cdot\frac z{1-z}=\Bigl(-\frac{\delta(B)}{\delta(C)}\Bigr)\Bigl(-\frac{\delta(C)}{\delta(A)}\Bigr)\Bigl(-\frac{\delta(A)}{\delta(B)}\Bigr)=-1.$$
+
+  *Step 2.* If the product is $-1$, then $D,E,F$ lie on one line. The points $D$ and $E$ are different, because the lines $BC$ and $CA$ meet only in $C$. Let $g$ be the line through $D$ and $E$. As in the first step $\delta(C)\ne0$, since otherwise $g$ would contain $C$ and $D$, so also $B$, and $C$ and $E$, so also $A$. So $\delta(A)$ and $\delta(B)$ are not $0$ either, because $(1-x)\delta(B)=-x\delta(C)$ and $y\delta(A)=-(1-y)\delta(C)$. The product of the first two ratios is $\frac{\delta(B)}{\delta(A)}$. So $\frac z{1-z}=-\frac{\delta(A)}{\delta(B)}$. This says $\delta(F)=(1-z)\delta(A)+z\delta(B)=0$, so $F$ is on $g$. $\blacksquare$
+
+  *Remarks*
+
+  If a line $g$ is parallel to a side line, say to $AB$, then $\delta(A)=\delta(B)$, and the product of the other two ratios is $1$. Then no $z$ gives the product $-1$, because $\frac z{1-z}=-1$ is impossible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.plane.menelaus
+requires:
+- atom: geo.plane.menelaus
+  capability: read
+  reason: Know the points $D,E,F$ and the condition on $x,y,z$.
+relations:
+- relation: contrasts-with
+  target: geo.plane.ceva.proof-by-areas
+  reason: There a point is compared with the three sides, here a line with the three vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $D,E,F$ lie on a line $g$, the product of the ratios is $-1$.
+  title: A line that meets the sides gives the product minus one
+- id: s2
+  output: If the product is $-1$, then $D,E,F$ lie on one line.
+  title: The product minus one gives a line
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $x,y,z$ are different from $0$ and $1$.
+  used_in:
+  - s1
+  - s2

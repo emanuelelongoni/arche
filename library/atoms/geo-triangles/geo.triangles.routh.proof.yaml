@@ -1,0 +1,58 @@
+id: geo.triangles.routh.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: One determinant with a square in it
+gist: The three points are averages of the vertices, and the determinant of their weights is the ratio of the areas.
+body: |-
+  *The idea*
+
+  Write each point as an average $\alpha A+\beta B+\gamma C$ with weights of sum $1$. A cevian fixes the ratio of two weights. So the weights of the points $P,Q,T$ can be written down at once.
+
+  *The argument*
+
+  *Step 1.* Let $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$. The area of the triangle $P_1P_2P_3$ is $|\det M|\,S$, where $M$ is the matrix with the rows $(\alpha_i,\beta_i,\gamma_i)$. Give each point $X=(x_1,x_2)$ of the plane the row $(1,x_1,x_2)$. Twice the area of a triangle is the absolute value of the determinant of the rows of its vertices. The rows of $P_1,P_2,P_3$ form the product of $M$ with the matrix of the rows of $A,B,C$. The first column is right because the weights have the sum $1$.
+
+  *Step 2.* The three points are
+  $$P=\frac{\lambda\mu A+B+\lambda C}{\lambda\mu+\lambda+1},\qquad Q=\frac{\mu A+\mu\nu B+C}{\mu\nu+\mu+1},\qquad T=\frac{A+\nu B+\nu\lambda C}{\nu\lambda+\nu+1}.$$
+  The point $D$ is $\frac{B+\lambda C}{1+\lambda}$. A point whose weights at $B$ and $C$ are positive and in the ratio $1:\lambda$ is an average of $A$ and $D$, so it is on $AD$. In the same way the ratio of the weights at $C$ and $A$ is $1:\mu$ on $BE$, and the ratio of those at $A$ and $B$ is $1:\nu$ on $CF$. The given points satisfy these conditions. Two different cevians have only one common point.
+
+  *Step 3.* The area of $PQT$ is as claimed. Take the common denominators out of the rows. The determinant that remains is
+  $$\det\begin{pmatrix}\lambda\mu&1&\lambda\\\mu&\mu\nu&1\\1&\nu&\nu\lambda\end{pmatrix}=\lambda\mu\cdot\nu(\lambda\mu\nu-1)-(\lambda\mu\nu-1)+\lambda\cdot0=(\lambda\mu\nu-1)^2.$$
+  The denominators are positive. With the first step this gives the formula. It is $0$ exactly for $\lambda\mu\nu=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.routh
+requires:
+- atom: geo.triangles.routh
+  capability: read
+  reason: Know the ratios and the names of the three points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$.
+  title: Areas from weights
+- id: s2
+  output: The three points are $P=\frac{\lambda\mu A+B+\lambda C}{\lambda\mu+\lambda+1},\qquad Q=\frac{\mu A+\mu\nu
+    B+C}{\mu\nu+\mu+1},\qquad T=\frac{A+\nu B+\nu\lambda C}{\nu\lambda+\nu+1}$.
+  title: Find the three points
+- id: s3
+  output: The area of $PQT$ is as claimed.
+  title: Compute the determinant
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\lambda,\mu,\nu>0$.
+  used_in:
+  - s2
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s2

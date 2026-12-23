@@ -1,0 +1,75 @@
+id: geo.plane.euler-line.proof-by-homotheties
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Half the triangle, turned over
+gist: The triangle of the midpoints is a copy of the triangle, and the three centres are carried along with it.
+body: |-
+  *The idea*
+
+  A *homothety* with centre $z$ and factor $t\ne0$ is the map $x\mapsto z+t(x-z)$. It sends each line to a parallel line and each circle of radius $\rho$ to a circle of radius $|t|\rho$, and it keeps right angles. One homothety sends the triangle to the triangle of the midpoints of its sides. So every centre of the triangle goes to the same kind of centre of the smaller triangle, and some of these are already known.
+
+  *The argument*
+
+  *Step 1.* The homothety $\sigma$ with the centre $g$ and the factor $-\frac12$ sends each vertex to the midpoint of the opposite side, and $g$ is the common point of the medians. We have $\sigma(x)=\frac{3g-x}2$, so $\sigma(a)=\frac{b+c}2$, and in the same way for $b$ and $c$. The points $a$, $g$ and $\sigma(a)$ are on one line, which is the median from $a$. Two medians are different lines, because $a,b,c$ are not on one line. So $g$ is their only common point.
+
+  *Step 2.* The three altitudes have exactly one common point, namely $h=\sigma^{-1}(0)=3g$. The altitude from $a$ goes to a line through the midpoint of $bc$ that is perpendicular to $bc$. This is the perpendicular bisector of $bc$, and it contains the centre $0$ of the circumcircle. So each altitude contains $\sigma^{-1}(0)$. From $\sigma(x)=\frac{3g-x}2=0$ we get $x=3g$. Two altitudes have different directions, so they have no other common point. This proves (a).
+
+  *Step 3.* The circle with the centre $\frac h2$ and the radius $\frac R2$ contains the midpoints of the sides and the midpoints between $h$ and the vertices. The map $\sigma$ sends the circumcircle to a circle through the midpoints of the sides, with the centre $\sigma(0)=\frac{3g}2=\frac h2$ and the radius $\frac R2$. The homothety $\tau$ with the centre $h$ and the factor $\frac12$ sends $0$ to $\frac h2$ as well. So it sends the circumcircle to the same circle, and it sends each vertex to the midpoint between it and $h$.
+
+  *Step 4.* The feet of the altitudes are on this circle. Let $a'=-a$ be the point of the circumcircle opposite to $a$, and let $s$ be the foot of the perpendicular from $a'$ to the altitude from $a$. Then $s=a$ or there is a right angle at $s$ between $a$ and $a'$. So $s$ is on the circle with the diameter $aa'$, which is the circumcircle. The point $\tau(s)$ is on the circle with the centre $\frac h2$. We show that it is the foot of the altitude. It is on the altitude, because $s$ and $h$ are. The line through $a'$ and perpendicular to the altitude contains $s$ and is parallel to $bc$. Its image under $\tau$ is parallel to $bc$ and contains
+  $$\tau(a')=\frac{h-a}2=\frac{b+c}2,$$
+  so it is the line $bc$. So $\tau(s)$ is also on $bc$. This proves (b). $\blacksquare$
+
+  *Remarks*
+
+  The last step shows more: the point $s$, where the altitude meets the circumcircle again, is the mirror image of $h$ in the side line $bc$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.plane.euler-line
+requires:
+- atom: geo.plane.euler-line
+  capability: read
+  reason: Know the points $g$ and $h$ and the nine points on the circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The homothety $\sigma$ with the centre $g$ and the factor $-\frac12$ sends each vertex to the midpoint
+    of the opposite side, and $g$ is the common point of the medians.
+  title: The triangle of the midpoints is a copy
+- id: s2
+  output: The three altitudes have exactly one common point, namely $h=\sigma^{-1}(0)=3g$.
+  title: The altitudes meet in the point h
+  after:
+  - s1
+- id: s3
+  output: The circle with the centre $\frac h2$ and the radius $\frac R2$ contains the midpoints of the sides and
+    the midpoints between $h$ and the vertices.
+  title: Three circles have the same image
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The feet of the altitudes are on this circle.
+  title: The feet of the altitudes are on the circle
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $a,b,c$ are not on one line.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The origin is the centre of the circle through $a,b,c$.
+  used_in:
+  - s2
+  - s3
+  - s4

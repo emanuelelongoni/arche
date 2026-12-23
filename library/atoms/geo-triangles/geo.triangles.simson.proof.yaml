@@ -1,0 +1,67 @@
+id: geo.triangles.simson.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: One direction for all differences
+gist: For a point of the circumcircle all differences of the feet have the same direction, which can be read off
+  from the product of the vertices.
+body: |-
+  *The idea*
+
+  Two complex numbers $x,y\ne0$ have the same or the opposite direction exactly if $\frac x{\bar x}=\frac y{\bar y}$. So it is enough to compute this quotient for the differences.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The feet lie on one line exactly if the area of the triangle $DEF$ is $0$. By [[geo.triangles.pedal]] this happens exactly if $P$ is on the circumcircle.
+
+  *Step 2.* Let $P$ be on the circumcircle. Then the difference of any two feet is $0$ or a number $x$ with $\frac x{\bar x}=\frac{abc}p$, and at most one of the three differences is $0$. Here the circumcentre is the origin, the circumradius is $1$, and $a,b,c,p$ are the numbers of $A,B,C,P$. By the formulas in [[geo.triangles.pedal.proof]] and $\bar p=\frac1p$ we have
+  $$e-d=\frac{(a-b)(p-c)}{2p}.$$
+  The conjugate of this number is $\frac{(b-a)(c-p)}{2abc}$. So $e-d=\frac{abc}p\,\overline{(e-d)}$. This is symmetric in $a,b,c$, so it holds for the other differences too. The difference $e-d$ is $0$ only for $p=c$, and $p$ is equal to at most one of $a,b,c$.
+
+  *Step 3.* The midpoint $m$ between $P$ and $H$ is on the line through the feet. By [[geo.plane.euler-line]] the orthocentre is $a+b+c$, so $m=\frac{p+a+b+c}2$. Therefore
+  $$m-d=\frac12\Bigl(a+\frac{bc}p\Bigr)=\frac{ap+bc}{2p},\qquad\overline{m-d}=\frac{bc+ap}{2abc}.$$
+  So $m-d=\frac{abc}p\,\overline{(m-d)}$. So $m=d$, or $m-d$ has the direction of the line. In both cases $m$ is on the line. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.simson
+requires:
+- atom: geo.triangles.simson
+  capability: read
+  reason: Know the two claims.
+- atom: geo.triangles.pedal
+  capability: apply
+  reason: Decide when the area of the triangle of the feet is zero.
+- atom: geo.triangles.pedal.proof
+  capability: apply
+  reason: Use the formulas for the feet on the unit circle.
+- atom: geo.plane.euler-line
+  capability: apply
+  reason: Write the orthocentre as the sum of the vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Decide when the feet are on one line
+- id: s2
+  output: Let $P$ be on the circumcircle.
+  title: Find the direction of the line
+- id: s3
+  output: The midpoint $m$ between $P$ and $H$ is on the line through the feet.
+  title: The midpoint is on the line
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P$ is on the circumcircle in (b).
+  used_in:
+  - s2
+  - s3

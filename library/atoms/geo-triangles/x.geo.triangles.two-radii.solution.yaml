@@ -1,0 +1,67 @@
+id: x.geo.triangles.two-radii.solution
+kind: solution
+cluster: geo-triangles
+status: draft
+title: One is impossible, and one is not alone
+gist: The distance of the centres answers the first two questions, and an isosceles triangle in the same two circles
+  answers the third.
+body: |-
+  *The answer*
+
+  (a) No. (b) The distance is $\sqrt5$. (c) No.
+
+  *The argument*
+
+  *Step 1.* There is no triangle with $R=3$ and $r=2$. By [[geo.triangles.euler-distance]] we have $R\ge2r$ in every triangle, but $3<4$.
+
+  *Step 2.* The triangle with the sides $6,8,10$ has $R=5$ and $r=2$, and its centres have the distance $\sqrt5$. Because of the right angle the longest side is a diameter of the circumcircle, so $R=5$. With the right angle at $(0,0)$ and the other vertices $(6,0)$ and $(0,8)$, the longest side is on the line $4x_1+3x_2=24$. The point $(2,2)$ is inside the triangle. It has the distance $2$ from both axes and the distance $\frac{|8+6-24|}5=2$ from this line. So it is the incentre, and $r=2$. The square of the distance of the centres is $R^2-2Rr=25-20=5$.
+
+  *Step 3.* The isosceles triangle with the vertices $A=(0,5)$, $B=(-d,\sqrt5-2)$ and $C=(d,\sqrt5-2)$, where $d=\sqrt{16+4\sqrt5}$, has the circumradius $5$ and the inradius $2$. We have
+  $$d^2+(\sqrt5-2)^2=16+4\sqrt5+9-4\sqrt5=25,$$
+  so all three vertices have the distance $5$ from $(0,0)$. Let $J=(0,\sqrt5)$. It is inside the triangle and has the distance $2$ from the line $BC$. The line $AC$ has the direction $(d,\sqrt5-7)$, and
+  $$d^2+(7-\sqrt5)^2=16+4\sqrt5+54-14\sqrt5=70-10\sqrt5.$$
+  So the square of the distance of $J$ from the line $AC$ is
+  $$\frac{d^2(5-\sqrt5)^2}{70-10\sqrt5}=\frac{(16+4\sqrt5)(30-10\sqrt5)}{70-10\sqrt5}=\frac{280-40\sqrt5}{70-10\sqrt5}=4.$$
+  By symmetry the distance from $AB$ is also $2$. So $J$ is the incentre, and the inradius is $2$.
+
+  *Step 4.* This triangle has no right angle. If it had one, one side would be a diameter of the circumcircle, and $(0,0)$ would be its midpoint. But the midpoint of $BC$ is $(0,\sqrt5-2)$, and the midpoints of the other two sides have the first coordinates $\pm\frac d2\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.triangles.two-radii
+requires:
+- atom: geo.triangles.euler-distance
+  capability: apply
+  reason: Compute the distance of the centres from the radii.
+- atom: geo.triangles.centres
+  capability: read
+  reason: Recognise the incentre by its distances from the sides.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no triangle with $R=3$ and $r=2$.
+  title: Exclude the first pair of radii
+- id: s2
+  output: The triangle with the sides $6,8,10$ has $R=5$ and $r=2$, and its centres have the distance $\sqrt5$.
+  title: Find both radii of the right triangle
+- id: s3
+  output: The isosceles triangle with the vertices $A=(0,5)$, $B=(-d,\sqrt5-2)$ and $C=(d,\sqrt5-2)$, where $d=\sqrt{16+4\sqrt5}$,
+    has the circumradius $5$ and the inradius $2$.
+  title: Build an isosceles triangle with the same radii
+- id: s4
+  output: This triangle has no right angle.
+  title: It has no right angle
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R=3$ and $r=2$ in (a).
+  used_in:
+  - s1
+- hypothesis: The sides are $6,8,10$ in (b).
+  used_in:
+  - s2

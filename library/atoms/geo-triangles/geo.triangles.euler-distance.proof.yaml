@@ -1,0 +1,48 @@
+id: geo.triangles.euler-distance.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Scale the circumcircle to the unit circle
+gist: After a change of scale the formulas are part of what is known about the square roots of the vertices.
+body: |-
+  *The idea*
+
+  All lengths in the claims are multiplied by the same factor when the triangle is enlarged. So it is enough to treat $R=1$.
+
+  *The argument*
+
+  *Step 1.* The formulas (a) and (b) hold. Choose the circumcentre as the origin of the complex plane and divide all points by $R$. Then the vertices are on the unit circle, and the two radii become $\frac rR$ and $\frac{r_A}R$. By [[geo.triangles.square-roots]]
+  $$\frac{|OI|^2}{R^2}=1-\frac{2r}R,\qquad\frac{|OI_A|^2}{R^2}=1+\frac{2r_A}R.$$
+
+  *Step 2.* We have $R\ge2r$, with equality exactly for the equilateral triangles. The left side of (a) is at least $0$, so $R^2\ge2Rr$. Equality holds exactly when $O=I$. If $O=I$, all three side lines have the distance $r$ from the centre of the circumcircle. So the sides are chords of the same length $2\sqrt{R^2-r^2}$. Conversely, in an equilateral triangle the rotation through $120^\circ$ that exchanges the vertices fixes both $O$ and $I$, and it has only one fixed point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.euler-distance
+requires:
+- atom: geo.triangles.euler-distance
+  capability: read
+  reason: Know the three claims.
+- atom: geo.triangles.square-roots
+  capability: apply
+  reason: Take the two distances for the circumradius one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formulas (a) and (b) hold.
+  title: Compute both distances
+- id: s2
+  output: We have $R\ge2r$, with equality exactly for the equilateral triangles.
+  title: Compare the radii
+  after:
+  - s1
+hypotheses:
+- hypothesis: The triangle has the circumradius $R$ and the inradius $r$.
+  used_in:
+  - s1
+  - s2

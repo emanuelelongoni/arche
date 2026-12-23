@@ -1,0 +1,19 @@
+id: geo.plane.ceva.comparison
+kind: comparison
+cluster: geo-triangles
+status: draft
+title: Equations or areas
+gist: Both proofs of Ceva's theorem solve the same three equations, and one of them says what the unknowns measure.
+body: |-
+  In [[geo.plane.ceva.proof]] a point is written as $\alpha A+\beta B+\gamma C$. Each cevian gives a homogeneous equation between two of the coordinates. A solution with sum different from $0$ is a common point, and one with sum $0$ is a common direction. So both cases are treated at once.
+
+  In [[geo.plane.ceva.proof-by-areas]] the unknowns are the areas of the triangles that a point forms with the three sides. These areas are the coordinates $\alpha,\beta,\gamma$, multiplied by the area of $ABC$. So the equations are the same. What is new is the reason for them: triangles with a common height are compared. The case of parallel lines needs its own step, because a direction forms no triangle with a side.
+
+  The first proof is shorter. The second one can be seen in a drawing.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- geo.plane.ceva.proof
+- geo.plane.ceva.proof-by-areas

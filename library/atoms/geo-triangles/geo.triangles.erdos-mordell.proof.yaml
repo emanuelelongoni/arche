@@ -1,0 +1,72 @@
+id: geo.triangles.erdos-mordell.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: Reflect in the bisector
+gist: An obvious inequality for areas becomes useful when the point is first reflected in the bisector of the angle.
+body: |-
+  *The idea*
+
+  Let $a,b,c$ be the lengths of the sides. Compare areas with the vertex $A$. One finds $a|PA|\ge cz+by$. This is true but does not help. For the mirror image of $P$ in the bisector of the angle at $A$, the distances $y$ and $z$ are exchanged, and $|PA|$ is the same. The resulting inequality $a|PA|\ge cy+bz$ is the right one.
+
+  *The argument*
+
+  *Step 1.* Let $X$ be a point in the angle at $A$, that is, $X=A+s(B-A)+t(C-A)$ with $s,t\ge0$. Let $\eta$ and $\zeta$ be its distances from the lines $CA$ and $AB$. Then $a|XA|\ge b\eta+c\zeta$, and equality holds exactly if $X=A$ or $XA$ is perpendicular to $BC$. Let $S$ be the area of the triangle. Its altitudes are $\frac{2S}a$, $\frac{2S}b$ and $\frac{2S}c$. So $\eta=s\frac{2S}b$ and $\zeta=t\frac{2S}c$, and $b\eta+c\zeta=2S(s+t)$. Let $n$ be the vector of length $1$ that is perpendicular to $BC$ and points from $A$ towards the line $BC$. Then $\langle B-A,n\rangle=\langle C-A,n\rangle=\frac{2S}a$, so
+  $$a|XA|\ge a\langle X-A,n\rangle=2S(s+t)=b\eta+c\zeta.$$
+  Equality holds exactly if $X-A$ is a multiple of $n$ with a factor at least $0$. The factor cannot be negative, since $s+t\ge0$.
+
+  *Step 2.* We have $a|PA|\ge cy+bz$, $b|PB|\ge cx+az$ and $c|PC|\ge bx+ay$. The point $P$ is in the angle at $A$. Let $X$ be its mirror image in the bisector of this angle. Then $X$ is in the angle too, $|XA|=|PA|$, and the distances from the two lines $CA$ and $AB$ are exchanged: $\eta=z$ and $\zeta=y$. The first step gives the first inequality. The other two follow by exchanging the letters.
+
+  *Step 3.* The inequality holds. Divide by $a$, $b$, $c$ and add:
+  $$|PA|+|PB|+|PC|\ge x\Bigl(\frac cb+\frac bc\Bigr)+y\Bigl(\frac ca+\frac ac\Bigr)+z\Bigl(\frac ba+\frac ab\Bigr)\ge2(x+y+z),$$
+  because $\lambda+\frac1\lambda\ge2$ for every $\lambda>0$, with equality only for $\lambda=1$.
+
+  *Step 4.* Equality holds exactly for the centre of an equilateral triangle. For the centre of an equilateral triangle $|PA|=|PB|=|PC|=2x$ and $x=y=z$, so equality holds. Now let equality hold.
+
+  Suppose first that $P$ is a vertex, say $A$. Then the left side is $c+b$ and the right side is $2x$, twice the altitude from $A$. The altitude is at most $b$ and at most $c$, and it is not equal to both, because $B\ne C$. So the inequality is strict, a contradiction. So $P$ is not a vertex, and at most one of $x,y,z$ is $0$. So at least two of the three equalities $b=c$, $c=a$, $a=b$ must hold, and the triangle is equilateral.
+
+  By the first step the mirror image of $P$ in the bisector at $A$ lies on the altitude from $A$. In an equilateral triangle this altitude is the bisector, so $P$ itself is on it. The same holds at $B$ and $C$. So $P$ is the centre. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.erdos-mordell
+requires:
+- atom: geo.triangles.erdos-mordell
+  capability: read
+  reason: Know the meaning of $x,y,z$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X$ be a point in the angle at $A$, that is, $X=A+s(B-A)+t(C-A)$ with $s,t\ge0$.
+  title: Compare a distance with two heights
+- id: s2
+  output: We have $a|PA|\ge cy+bz$, $b|PB|\ge cx+az$ and $c|PC|\ge bx+ay$.
+  title: Reflect the point
+  after:
+  - s1
+- id: s3
+  output: The inequality holds.
+  title: Add the three inequalities
+  after:
+  - s2
+- id: s4
+  output: Equality holds exactly for the centre of an equilateral triangle.
+  title: Find the cases of equality
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $P$ is inside the triangle or on its boundary.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+  - s4

@@ -1,0 +1,42 @@
+id: geo.triangles.eg-one-seventh
+kind: example
+cluster: geo-triangles
+status: draft
+title: One seventh of a triangle
+gist: Three cevians to points at one third of the sides cut out a triangle whose area is not one ninth, as one might
+  guess.
+body: |-
+  *The points*
+
+  Let $A=(0,0)$, $B=(7,0)$ and $C=(0,7)$. Divide each side in the ratio $2:1$, so that $|BD|=2|DC|$, $|CE|=2|EA|$ and $|AF|=2|FB|$. Then
+  $$D=\tfrac13(7,14),\qquad E=\tfrac13(0,7),\qquad F=\tfrac13(14,0).$$
+
+  *The small triangle*
+
+  The line $AD$ is $x_2=2x_1$. The line $BE$ is $x_1+3x_2=7$. The line $CF$ is $3x_1+2x_2=14$. They meet in
+  $$P=(1,2),\qquad Q=(4,1),\qquad T=(2,4),$$
+  where $P$ is on $AD$ and $BE$, $Q$ is on $BE$ and $CF$, and $T$ is on $CF$ and $AD$.
+
+  *The areas*
+
+  The large triangle has the area $\frac{49}2$. For the small one, $Q-P=(3,-1)$ and $T-P=(1,2)$ give the area $\frac12(3\cdot2+1\cdot1)=\frac72$. This is one seventh.
+
+  The formula of [[geo.triangles.routh]] with $\lambda=\mu=\nu=2$ gives the same: $\frac{(8-1)^2}{(4+2+1)^3}=\frac{49}{343}=\frac17$. It also shows that the result is the same for every triangle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.routh
+  capability: apply
+  reason: Put equal ratios into the formula.
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know what a cevian is.
+parts:
+- id: the-points
+  title: The points
+- id: the-small-triangle
+  title: The small triangle
+- id: the-areas
+  title: The areas

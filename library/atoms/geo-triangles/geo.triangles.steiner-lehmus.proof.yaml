@@ -1,0 +1,59 @@
+id: geo.triangles.steiner-lehmus.proof
+kind: proof
+cluster: geo-triangles
+status: draft
+title: The longer side has the shorter bisector
+gist: The length of a bisector is computed from the sides, and the comparison is then a matter of two terms.
+body: |-
+  *The idea*
+
+  The theorem looks like a mirror image of an easy fact: in an isosceles triangle two bisectors are equal. The converse has no symmetry to begin with. But if one can compare the bisectors for $a<b$, the case $a=b$ is the only one that remains.
+
+  *The argument*
+
+  *Step 1.* The formula (a) holds. Put $U=B-A$ and $V=C-A$, so $|U|=c$ and $|V|=b$. The vectors $bU$ and $cV$ have the same length $bc$. So their sum is the diagonal of a rhombus and has the direction of the bisector. The point
+  $$A+\frac{bU+cV}{b+c}=\frac{bB+cC}{b+c}$$
+  is on the side $BC$ and on the bisector. So $w_A=\frac{|bU+cV|}{b+c}$. With $2\langle U,V\rangle=b^2+c^2-a^2$ we get
+  $$|bU+cV|^2=2b^2c^2+bc(b^2+c^2-a^2)=bc\bigl((b+c)^2-a^2\bigr).$$
+  Division by $(b+c)^2$ gives (a).
+
+  *Step 2.* If $a<b$, then $w_A>w_B$. By the first step
+  $$w_A^2=bc-abc\cdot\frac a{(b+c)^2},\qquad w_B^2=ac-abc\cdot\frac b{(a+c)^2}.$$
+  We have $bc>ac$. And $\frac a{(b+c)^2}<\frac b{(a+c)^2}$, because the numerator on the left is smaller and the denominator is larger. So less is subtracted from the larger number, and $w_A^2>w_B^2$. This is (b).
+
+  *Step 3.* If $w_A=w_B$, then $a=b$. By the second step $a<b$ is impossible. Exchanging the letters, $b<a$ is impossible too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.triangles.steiner-lehmus
+requires:
+- atom: geo.triangles.steiner-lehmus
+  capability: read
+  reason: Know which bisector ends on which side.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula (a) holds.
+  title: Compute the length of a bisector
+- id: s2
+  output: If $a<b$, then $w_A>w_B$.
+  title: Compare two bisectors
+  after:
+  - s1
+- id: s3
+  output: If $w_A=w_B$, then $a=b$.
+  title: Conclude for equal bisectors
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A,B,C$ are not on one line.
+  used_in:
+  - s1
+- hypothesis: $w_A=w_B$ in the last claim.
+  used_in:
+  - s3

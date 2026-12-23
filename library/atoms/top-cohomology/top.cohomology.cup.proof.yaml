@@ -52,3 +52,16 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Cup.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Cup.cup_product
+  scope: 'All three parts, for every commutative ring, every finite simplicial complex and every choice of directions
+    of the edges that totally orders the vertices of each simplex, without a total order of all vertices: the formula
+    for f ∪ g on ordered simplices, δ(f ∪ g), the associative law for cochains and classes, the product of classes
+    with the class of the constant function 1 as unit, its independence of the directions, y ∪ x = (-1)^{pq} x ∪
+    y, and φ*(x ∪ y) = φ*x ∪ φ*y for simplicial maps between complexes with unrelated directions. A product of degrees
+    p and q lies in a degree n with a proof of p + q = n. The proof follows the prose. Pairs.lean has C_*(K) ⊗ C_*(K)
+    as the span of the products a ⊗ b in the tensor square of the exterior algebra of Chains.lean, and shows by
+    induction on the length of an ordered simplex that Δ is a chain map, so Step 2 comes first and the formula of
+    Step 1 is read off from it. Cup.lean proves ∂H + H∂ = 1 - η ⊗ η, and applies top.cohomology.carriers to two
+    choices of directions, to τΔ and Δ, and to the two maps for φ.'

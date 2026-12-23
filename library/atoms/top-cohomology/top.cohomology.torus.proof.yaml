@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The homology groups of $T$ and $W$ agree. For $W$ the groups in positive degrees are the direct sums of those of the three parts, since a cycle splits into cycles of the parts. So $H_0\cong\mathbb Z$, $H_1\cong\mathbb Z^2$ and $H_2\cong\mathbb Z$, as for $T$.
+  *Step 1.* The homology groups of $T$ and $W$ agree. The three parts of $W$ have one common vertex. So by [[top.simplicial.mayer-vietoris]], applied twice, the groups of $W$ in positive degrees are the direct sums of those of the parts, and these are the borders of simplices, whose groups are given in [[top.simplicial.cone]]. So $H_0\cong\mathbb Z$, $H_1\cong\mathbb Z^2$ and $H_2\cong\mathbb Z$. For $T$ this is [[top.simplicial.torus]].
 
   *Step 2.* Part (a) holds. Let $f$ have the values $1,0,1$ on all edges from $i$ to $i+1,i+2,i+3$, and let $g$ have the values $0,1,1$. Both are cocycles, because on both kinds of triangles the values for $+1$ and $+2$ add up to the one for $+3$. Then $f\cup g$ is $f[i,i+1]\,g[i+1,i+3]=1$ on the first kind and $f[i,i+2]\,g[i+2,i+3]=0$ on the second kind. The chain $z=\sum_i[i,i+1,i+3]-\sum_i[i,i+2,i+3]$ is a cycle: the edge from $i$ to $i+1$ occurs in the first sum as the first edge of a triangle and in the second one as the last edge, the edges of the kind $+2$ similarly, and the edges of the kind $+3$ cancel at once. As $(f\cup g)(z)=7\ne0$, $f\cup g$ is no coboundary.
 
-  *Step 3.* Part (b) holds. Let $f$ be a cocycle of degree $1$ on $W$. On the border of the tetrahedron, whose first homology is $0$, $f$ is a coboundary $\delta u$. Extend $u$ by its value at the common vertex to a function on all vertices, and replace $f$ by $f-\delta u$. So each class has a representative that is $0$ on the edges of the tetrahedron. All triangles of $W$ lie there. So the product of two such representatives is $0$. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $f$ be a cocycle of degree $1$ on $W$. The first homology of the border of the tetrahedron is $0$. So $f$ is a coboundary $\delta u$ there, by (a) of [[top.cohomology.universal]]. Extend $u$ by its value at the common vertex to a function on all vertices, and replace $f$ by $f-\delta u$. So each class has a representative that is $0$ on the edges of the tetrahedron. All triangles of $W$ lie there. So the product of two such representatives is $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -25,6 +25,18 @@ requires:
 - atom: top.cohomology.cup
   capability: apply
   reason: Multiply two cocycles of degree one.
+- atom: top.simplicial.mayer-vietoris
+  capability: apply
+  reason: Glue three complexes at one point.
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Know the homology of the border of a simplex.
+- atom: top.simplicial.torus
+  capability: read
+  reason: Know the homology of the torus.
+- atom: top.cohomology.universal
+  capability: apply
+  reason: Know that a cocycle is a coboundary if the homology is zero.
 parts:
 - id: idea
   title: The idea
@@ -40,3 +52,15 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: The bouquet
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Torus.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Torus.torus_bouquet
+  scope: 'The whole statement for the torus on ℤ/7 and for one concrete W, the borders of the tetrahedron {0,1,2,3}
+    and of the triangles {0,4,5} and {0,6,7}: isomorphic integral homology in every degree, classes x and y of degree
+    1 over ℚ with x ∪ y ≠ 0 on the torus for every choice of directions, all products of classes of degree 1 over
+    ℚ equal to 0 on W, and no family of bijective additive maps, one in each degree, that preserves the products
+    of classes of degree 1. Isomorphisms that do not respect the degrees are not treated. TorusProducts.lean has
+    Steps 2 and 3 with the cocycles, the cycle z and the value 7 of the prose. TorusHomology.lean links the integral
+    chains of the complex to the coordinates of top.simplicial.torus and takes its homology from there. BouquetHomology.lean
+    gets the direct sums of Step 1 from the Mayer-Vietoris sequence with a one-point intersection instead of splitting
+    a cycle by hand.'

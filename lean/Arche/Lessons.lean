@@ -2254,4 +2254,5 @@ import Arche.Lessons.Index.W05
 import Arche.Lessons.Index.W08
 import Arche.Lessons.Index.W09
 import Arche.Lessons.Index.W03
+import Arche.Lessons.Index.W10
 import Arche.Lessons.Index.W21

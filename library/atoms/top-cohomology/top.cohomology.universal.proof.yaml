@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Over $\mathbb Z$ the complex $C_*$ is a direct sum of complexes of the forms $\mathbb Z$ in one degree, and $\mathbb Z\xrightarrow{\ d\ }\mathbb Z$ in two consecutive degrees with an integer $d\ge1$. As $C_n/Z_n\cong B_{n-1}$ is free, $C_n=Z_n\oplus W_n$ with $\partial:W_n\to Z_{n-1}$ injective. By Smith's normal form there are bases of $W_n$ and $Z_{n-1}$ for which $\partial w_i=d_iz_i$ with $d_i\ge1$. The basis of $Z_{n-1}$ consists of the $z_i$ with $i\le\operatorname{rank}W_n$ and further elements. These bases give the pieces.
 
-  *Step 3.* Part (b) holds. Homology and cohomology are direct sums over the pieces. A piece $\mathbb Z$ in degree $n$ contributes $\mathbb Z$ to $H_n$ and to $H^n$. A piece $\mathbb Z\xrightarrow{d}\mathbb Z$ from degree $n$ to degree $n-1$ contributes $\mathbb Z/d$ to $H_{n-1}$. The dual map goes from degree $n-1$ to degree $n$ and is again the multiplication by $d$. So it contributes $\mathbb Z/d$ to $H^n$. $\blacksquare$
+  *Step 3.* Part (b) holds. Homology and cohomology are direct sums over the pieces. A piece $\mathbb Z$ in degree $n$ contributes $\mathbb Z$ to $H_n$ and to $H^n$. A piece $\mathbb Z\xrightarrow{d}\mathbb Z$ from degree $n$ to degree $n-1$ contributes $\mathbb Z/d$ to $H_{n-1}$. The dual map goes from degree $n-1$ to degree $n$ and is again the multiplication by $d$. So it contributes $\mathbb Z/d$ to $H^n$. If $\mathbb Z^b\oplus T\cong\mathbb Z^{b'}\oplus T'$ with finite groups $T$ and $T'$, then $T\cong T'$, as these are the elements of finite order, and $b=b'$, as the quotients by them are isomorphic. So the numbers $b_n$ and the groups $T_n$ of the statement are those that come from the pieces. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -44,3 +44,15 @@ steps:
   title: Integers
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Universal.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Universal.universal
+  scope: 'Both parts for every finite simplicial complex. Part (a), for every field R and every n, gives a linear
+    isomorphism of H^n(K;R) with the dual space of H_n(K;R) whose value on the classes of f and z is f(z). Part
+    (b) takes any numbers b_n and any finite groups T_n with H_n(K;ℤ) ≅ ℤ^{b_n} ⊕ T_n for all n and gives H^0 ≅
+    ℤ^{b_0} and H^{n+1} ≅ ℤ^{b_{n+1}} ⊕ T_n. The steps follow the prose: linear functions on cycles and on boundaries
+    are extended for (a). For (b), SmallPieces.lean writes C_{n+1} as cycles plus a complement, takes Smith''s normal
+    form of the boundaries inside the cycles from Mathlib, and computes homology and cohomology on the resulting
+    bases. That file works over any principal ideal domain, with entries d ≠ 0 where the prose takes d ≥ 1 by changing
+    signs. A last lemma, not mentioned in the prose, shows that the free part and the finite part of a group ℤ^b
+    ⊕ T are determined up to isomorphism.'

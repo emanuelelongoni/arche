@@ -33,6 +33,12 @@ requires:
 - atom: nt.approx.rational-root
   capability: apply
   reason: Look for the rational roots of a polynomial with integer coefficients.
+- atom: geo.constructions.marked-ruler
+  capability: read
+  reason: See which other tool divides the angle.
+- atom: geo.constructions.origami
+  capability: read
+  reason: See that folding paper also divides the angle.
 parts:
 - id: the-equation
   title: The equation
@@ -42,3 +48,11 @@ parts:
   title: The conclusion
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Constructions/Trisect.lean
+  declaration: Arche.Lessons.Constructions.Trisect.no_trisection
+  scope: 'For x = 2cos 20°: the equation x³ - 3x - 1 = 0, irreducible because it has no rational root, and degree
+    3. So neither the number cos 20° nor the point (cos 20°, sin 20°) can be marked by ruler and compass from (0,0)
+    and (1,0), although the point at 60° can. For 90° the points at 90° and at 30° can be marked. The step from
+    a marked point to its first coordinate uses the criterion with towers of fields. The references to the marked
+    ruler and to folding are certified with their own atoms.'

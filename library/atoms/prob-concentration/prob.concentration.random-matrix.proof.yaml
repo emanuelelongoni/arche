@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* Let $N$ and $N'$ be nets for $\delta=\frac14$ on the spheres of $\mathbb R^n$ and $\mathbb R^m$. Then $\|A\|\le2\max_{x\in N,y\in N'}\langle Ax,y\rangle$. Choose unit vectors $u,v$ with $\langle Au,v\rangle=\|A\|$, and $x\in N$, $y\in N'$ with $|u-x|,|v-y|\le\frac14$. Then $\langle Au,v\rangle-\langle Ax,y\rangle=\langle A(u-x),v\rangle+\langle Ax,v-y\rangle\le\frac12\|A\|$.
 
-  *Step 3.* Part (b) holds. For fixed unit vectors $x,y$ the number $\langle Ax,y\rangle=\sum a_{ij}x_jy_i$ is a sum of independent variables with mean $0$, and the $(i,j)$-th one lies in an interval of the length $2|x_jy_i|$. The sum of the squares of these lengths is $4$. So $P(\langle Ax,y\rangle\ge t)\le e^{-t^2/2}$; the inequality of Hoeffding for general random variables has the same proof as on finite spaces. By (a) there are at most $9^{m+n}$ pairs. So $P(\|A\|>2t)\le9^{m+n}e^{-t^2/2}$. Take $t^2=2(m+n)\ln9+2s$. $\blacksquare$
+  *Step 3.* Part (b) holds. For fixed unit vectors $x,y$ the number $\langle Ax,y\rangle=\sum a_{ij}x_jy_i$ is a sum of independent variables with mean $0$, and the $(i,j)$-th one lies in an interval of the length $2|x_jy_i|$. The sum of the squares of these lengths is $4$. So $P(\langle Ax,y\rangle\ge t)\le e^{-t^2/2}$; the inequality of Hoeffding for general random variables has the same proof as on finite spaces. By (a) there are at most $9^{m+n}$ pairs. So $P(\|A\|>2t)\le9^{m+n}e^{-t^2/2}$. Take $t^2=2(m+n)\ln9+2s$.
+
+  The last sentence of the theorem holds too. If all entries of $A$ are $1$, then $|Ax|=\sqrt m\,\bigl|\sum x_j\bigr|\le\sqrt{mn}\,|x|$ by the inequality of Cauchy and Schwarz, with equality for $x=(1,\ldots,1)$. The matrix with independent entries $\pm1$, each with probability $\frac12$, takes this value with positive probability. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -45,3 +47,12 @@ steps:
   title: All directions together
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Concentration/RandomMatrix.lean
+  declaration: Arche.Lessons.Concentration.RandomMatrix.randomMatrix
+  scope: 'Part (a), part (b) for all m, n ≥ 1 on any probability space, and the closing sentence: ‖A‖ ≤ C√(m+n)
+    with C = 2√(2 ln 9 + 2) except with probability e^{-(m+n)}, while the matrix with all entries 1 has the norm
+    √(mn). ‖A‖ is the operator norm, shown to be the greatest value on the sphere (attained). The steps are those
+    of the prose: a separated set with as many points as possible and a comparison of volumes, nets for δ = 1/4,
+    Hoeffding''s inequality (from Mathlib) for one pair of directions, and the union over at most 9^{m+n} pairs.
+    That random signs give the matrix of ones with positive probability is not formalised.'

@@ -37,3 +37,10 @@ steps:
   title: Many vectors
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Concentration/ManyDirections.lean
+  declaration: Arche.Lessons.Concentration.ManyDirections.solution
+  scope: For 0 < ε < 1 and n ≥ 1 there is a finite set of unit vectors as in the statement. The proof takes N independent
+    random vectors with coordinates ±1/√n, where N is the least integer with N ≥ ½e^{ε²n/4}. For one pair (theorem
+    two) the products n u_i v_i are independent signs and Hoeffding's inequality, taken from Mathlib, bounds the
+    sum and its negative. The union over the N(N-1)/2 pairs has probability below ½.

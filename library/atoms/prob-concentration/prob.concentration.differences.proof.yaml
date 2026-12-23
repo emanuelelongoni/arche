@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. For $s>0$ let $D=M_t-M_{t-1}$. The function $x\mapsto e^{sx}$ is convex. So on the interval $[A_t,A_t+c_t]$ it lies below the line through its values at the ends. Take the conditional expectation given $\mathcal F_{t-1}$, where $E(D\mid\mathcal F_{t-1})=0$. The result is at most what one gets for a variable with mean $0$ that takes only the values $A_t$ and $A_t+c_t$, and by [[prob.finite.hoeffding]] this is at most $e^{s^2c_t^2/8}$. So
+  *Step 1.* Part (a) holds. For $s>0$ let $D=M_t-M_{t-1}$. The function $x\mapsto e^{sx}$ is convex. So on the interval $[A_t,A_t+c_t]$ it lies below the line through its values at the ends. Take the conditional expectation given $\mathcal F_{t-1}$, where $E(D\mid\mathcal F_{t-1})=0$. So $A_t\le0\le A_t+c_t$ and $|D|\le c_t$ almost surely, and all exponential means are finite. The result is at most what one gets for a variable with mean $0$ that takes only the values $A_t$ and $A_t+c_t$, and by [[prob.finite.hoeffding]] this is at most $e^{s^2c_t^2/8}$. So
   $$E(e^{s(M_t-M_0)})=E\bigl(e^{s(M_{t-1}-M_0)}E(e^{sD}\mid\mathcal F_{t-1})\bigr)\le e^{s^2c_t^2/8}E(e^{s(M_{t-1}-M_0)}).$$
   By induction $E(e^{s(M_n-M_0)})\le e^{s^2c/8}$. So $P(M_n-M_0\ge r)\le e^{-sr+s^2c/8}$. Take $s=\frac{4r}c$.
 
@@ -39,3 +39,14 @@ steps:
   title: Independent variables
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Concentration/Differences.lean
+  declaration: Arche.Lessons.Concentration.Differences.both
+  scope: 'Both parts are proved: part (a) (martingale) for a martingale over 0,…,n on any probability space with
+    random ends A_t known at the time t-1, with the inequalities only almost surely; that M_0 is constant is not
+    needed. As in the prose the line through the ends bounds the exponential, the conditional mean gives the variable
+    with two values, Hoeffding''s lemma of Mathlib bounds that one, and induction and Markov follow. Part (b) (mcdiarmid)
+    is the theorem of McDiarmid for independent variables in any measurable spaces and a bounded measurable f; the
+    successive means are written as integrals on the product of the distributions and shown to be conditional expectations
+    there, A_t is the essential infimum of the prose (its measurability is proved), and part (a) is applied on that
+    product space.'

@@ -41,3 +41,10 @@ steps:
 - id: s2
   output: $P(|Z-E(Z)|\ge r)\le2e^{-2r^2/m}$.
   title: The deviation
+lean:
+  path: lean/Arche/Lessons/Concentration/EmptyBins.lean
+  declaration: Arche.Lessons.Concentration.EmptyBins.solution
+  scope: The mean n(1-1/n)^m and the bound for all r ≥ 0, for independent and evenly distributed boxes X_1,…,X_m
+    on any probability space. As in the prose the mean is added up over the boxes, one moved ball changes the number
+    by at most one, and part (b) of the theorem is applied to Z and to -Z. For m = 0, where the exponent r²/m has
+    no meaning, Lean reads the quotient as 0.

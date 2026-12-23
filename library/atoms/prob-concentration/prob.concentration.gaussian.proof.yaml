@@ -19,9 +19,9 @@ body: |-
   $$e^{s(f(X)-f(Y))}\le\frac2\pi\int_0^{\pi/2}e^{\frac{\pi s}2\langle\nabla f(X_\theta),X_\theta'\rangle}d\theta.$$
   Given $X_\theta$, the inner product is a Gaussian variable with the variance $|\nabla f(X_\theta)|^2\le L^2$. The exponential mean of a Gaussian variable with variance $\sigma^2$ at $u$ is $e^{u^2\sigma^2/2}$. So each mean on the right is at most $e^{\pi^2s^2L^2/8}$.
 
-  *Step 3.* The bound holds. By Jensen's inequality for $Y$, $E(e^{-sf(Y)})\ge e^{-sE(f(Y))}$. So $E(e^{s(f(X)-E(f(X)))})\le e^{\pi^2s^2L^2/8}$, and the probability is at most $e^{-sr+\pi^2s^2L^2/8}$. Take $s=\frac{4r}{\pi^2L^2}$.
+  *Step 3.* The bound holds. By Jensen's inequality for $Y$, $E(e^{-sf(Y)})\ge e^{-sE(f(Y))}$. The product $E(e^{sf(X)})E(e^{-sf(Y)})$ is finite by the second step and both factors are positive, so both are finite. So $E(e^{s(f(X)-E(f(X)))})\le e^{\pi^2s^2L^2/8}$, and the probability is at most $e^{-sr+\pi^2s^2L^2/8}$. Take $s=\frac{4r}{\pi^2L^2}$.
 
-  *Step 4.* The bound holds for all $f$ as in the theorem. The mean values $f_\delta(x)=E(f(x+\delta X))$ are continuously differentiable for $\delta>0$ and satisfy the same Lipschitz condition. They tend to $f$ uniformly, since $|f_\delta-f|\le L\delta E|X|$. So $P(f(X)-E(f(X))\ge r)\le e^{-2(r-\eta)^2/(\pi^2L^2)}$ for each $\eta$ with $0<\eta<r$. $\blacksquare$
+  *Step 4.* The bound holds for all $f$ as in the theorem. The mean values $f_\delta(x)=E(f(x+\delta X))$ satisfy the same Lipschitz condition. For $\delta>0$ they are continuously differentiable: substitute $y=x+\delta z$ in the integral over the values $z$ of $X$. Then $x$ stands only in the density $(2\pi\delta^2)^{-n/2}e^{-|y-x|^2/(2\delta^2)}$, and one may differentiate under the integral, since $f$ grows at most linearly. They tend to $f$ uniformly, since $|f_\delta-f|\le L\delta E|X|$. So $P(f(X)-E(f(X))\ge r)\le e^{-2(r-\eta)^2/(\pi^2L^2)}$ for each $\eta$ with $0<\eta<r$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -56,3 +56,12 @@ steps:
   title: Functions without derivatives
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Concentration/Gaussian.lean
+  declaration: Arche.Lessons.Concentration.Gaussian.maureyPisier
+  scope: 'The bound for every f with the Lipschitz condition for the Euclidean norm and independent standard Gaussian
+    coordinates on any probability space. The proof follows Maurey and Pisier as in the prose: position and velocity
+    on the quarter turn are jointly Gaussian and uncorrelated, hence independent; the path integral, Jensen''s inequality
+    over the angle and the exponential mean of a Gaussian variable; Jensen''s inequality for Y; and the means f_δ(x)=E(f(x+δX)).
+    That these are continuously differentiable, satisfy the same Lipschitz condition and tend to f uniformly is
+    proved in the auxiliary file GaussianSmoothing.lean.'

@@ -1,0 +1,55 @@
+id: x.prob.statistics.growing-urn.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: The colours decide, not the order
+gist: The chance of a sequence of colours is a product whose factors can be sorted, and the result is a Beta integral.
+body: |-
+  *The answer*
+
+  (a) $\nu$ is the uniform law on $[0,1]$. (b) $\frac{n+1}{n+2}$, the same as for the coin.
+
+  *The argument*
+
+  *Step 1.* If $e_1,\ldots,e_n\in\{0,1\}$ have the sum $k$, then $P(X_1=e_1,\ldots,X_n=e_n)=\dfrac{k!\,(n-k)!}{(n+1)!}$. Before the $i$th draw the urn has $i+1$ balls. If $j$ white balls have been drawn so far, $j+1$ balls are white and $i-j$ are black. So the chance of the sequence is a fraction with the denominator $2\cdot3\cdots(n+1)$. The numerators at the $k$ white draws are $1,2,\ldots,k$ in this order, and those at the $n-k$ black draws are $1,2,\ldots,n-k$.
+
+  *Step 2.* The sequence is exchangeable, and $\nu$ is the uniform law on $[0,1]$. The result of the first step depends only on $n$ and $k$. By [[ana.gamma.beta]] with the parameters $k+1$ and $n-k+1$
+  $$\int_0^1p^k(1-p)^{n-k}\,dp=\frac{k!\,(n-k)!}{(n+1)!}.$$
+  So the uniform law satisfies the formula in [[prob.statistics.de-finetti]], and it is the only one.
+
+  *Step 3.* If the first $n$ balls were white, the next one is white with the chance $\frac{n+1}{n+2}$. The urn then has $n+2$ balls, and $n+1$ of them are white. For the coin the law of the results is the same by the second step, so the answer is the same. It is also the mean of the posterior in [[prob.statistics.bayes]] for $a=b=1$ and $k=n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.statistics.growing-urn
+requires:
+- atom: prob.statistics.de-finetti
+  capability: apply
+  reason: Identify the law by the formula for finite sequences.
+- atom: prob.statistics.bayes
+  capability: apply
+  reason: Read the second answer as a posterior mean.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Evaluate an integral of powers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $e_1,\ldots,e_n\in\{0,1\}$ have the sum $k$, then $P(X_1=e_1,\ldots,X_n=e_n)=\dfrac{k!\,(n-k)!}{(n+1)!}$.
+  title: The chance of a sequence
+- id: s2
+  output: The sequence is exchangeable, and $\nu$ is the uniform law on $[0,1]$.
+  title: The hidden law
+  after:
+  - s1
+- id: s3
+  output: If the first $n$ balls were white, the next one is white with the chance $\frac{n+1}{n+2}$.
+  title: The next ball
+  after:
+  - s1
+  - s2

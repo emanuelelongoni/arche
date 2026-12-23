@@ -1,0 +1,21 @@
+id: prob.statistics.uniform
+kind: statement
+cluster: prob-statistics
+status: draft
+title: From single points to the whole line
+gist: Increasing functions that converge at suitable countably many points to a distribution function converge uniformly.
+body: |-
+  For a distribution function $G(t)=P(Y\le t)$ of a real random variable $Y$ let $G(t-)=P(Y<t)$. Let $F$ be a distribution function.
+
+  (a) There is a countable set $D\subset\mathbb R$ that depends only on $F$ and has the following property. If $G_1,G_2,\ldots$ are distribution functions with $G_n(t)\to F(t)$ and $G_n(t-)\to F(t-)$ for all $t\in D$, then
+  $$\sup_{t\in\mathbb R}|G_n(t)-F(t)|\to0.$$
+
+  (b) (Pólya) If $F$ is continuous and $G_n(t)\to F(t)$ for all real $t$, then $\sup_t|G_n(t)-F(t)|\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know distribution functions.

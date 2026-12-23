@@ -1,0 +1,78 @@
+id: prob.statistics.cramer-rao.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The score has mean zero
+gist: Differentiating two integrals under the integral sign shows how the estimator and the score are correlated,
+  and the inequality of Cauchy and Schwarz does the rest.
+body: |-
+  *The idea*
+
+  The derivative of $\int p_\theta\,d\mu=1$ says that the score has the mean $0$. The derivative of $\int Sp_\theta\,d\mu=m(\theta)$ says that $m'(\theta)$ is the covariance of $S$ and the score.
+
+  *The argument*
+
+  *Step 1.* For every $\theta$ we have $E_\theta(\ell_\theta)=0$, and $m$ is differentiable with $m'(\theta)=E_\theta(S\ell_\theta)$. Let $\theta_0\in\Theta$ with $U,H$ as in (3), and let $\theta_j\to\theta_0$ with $\theta_j\in U$, $\theta_j\ne\theta_0$. By the mean value theorem
+  $$\Bigl|\frac{p_{\theta_j}(x)-p_{\theta_0}(x)}{\theta_j-\theta_0}\Bigr|\le H(x).$$
+  The quotients converge to $p'_{\theta_0}(x)$. So $p'_{\theta_0}$ is measurable. By [[ana.measure.dominated]] with the bounds $H$ and $|S|H$,
+  $$0=\int p'_{\theta_0}\,d\mu,\qquad m'(\theta_0)=\int S\,p'_{\theta_0}\,d\mu.$$
+  At a point $x$ with $p_{\theta_0}(x)=0$ we have $p_\theta(x)=0$ for all $\theta$ by (1), and so $p'_{\theta_0}(x)=0$. Hence $p'_{\theta_0}=\ell_{\theta_0}p_{\theta_0}$ everywhere, and the two integrals are $E_{\theta_0}(\ell_{\theta_0})$ and $E_{\theta_0}(S\ell_{\theta_0})$.
+
+  *Step 2.* Parts (a) and (b) hold. By the first step $m'(\theta)=E_\theta\bigl((S-m(\theta))\ell_\theta\bigr)$. Both factors are square-integrable under $P_\theta$, so the Cauchy–Schwarz inequality gives $m'(\theta)^2\le\operatorname{Var}_\theta(S)\,I(\theta)$. Divide by $I(\theta)$. If $S$ is unbiased for $\theta$, then $m(\theta)=\theta$ and $m'(\theta)=1$.
+
+  For (b) let $c=\frac{m'(\theta)}{I(\theta)}$. Then
+  $$E_\theta\bigl((S-m(\theta)-c\,\ell_\theta)^2\bigr)=\operatorname{Var}_\theta(S)-2c\,m'(\theta)+c^2I(\theta)=\operatorname{Var}_\theta(S)-\frac{m'(\theta)^2}{I(\theta)}.$$
+  If equality holds in (a), this is $0$, and $S-m(\theta)=c\,\ell_\theta$ almost surely. Conversely, let $S-m(\theta)=c\,\ell_\theta$ almost surely for some $c$. Then $\operatorname{Var}_\theta(S)=c^2I(\theta)$ and $m'(\theta)=E_\theta(c\,\ell_\theta^2)=c\,I(\theta)$. So equality holds.
+
+  *Step 3.* Part (c) holds. The density of $(X_1,\ldots,X_n)$ is $q_\theta(x)=p_\theta(x_1)\cdots p_\theta(x_n)$. By (1) the set where it is positive does not depend on $\theta$. On this set the product rule gives
+  $$\frac{q'_\theta(x)}{q_\theta(x)}=\sum_{i=1}^n\frac{p'_\theta(x_i)}{p_\theta(x_i)}=\sum_{i=1}^n\ell_\theta(x_i).$$
+  The set has the probability $1$. The variables $\ell_\theta(X_i)$ are independent, have the mean $0$ by the first step, and have the second moment $I(\theta)<\infty$. So the products of two different ones have the expectation $0$, and the expectation of the square of the sum is $n\,I(\theta)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.cramer-rao
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the integral sign.
+- atom: ana.measure.hilbert
+  capability: apply
+  reason: Use the Cauchy–Schwarz inequality in the space of square-integrable functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\theta$ we have $E_\theta(\ell_\theta)=0$, and $m$ is differentiable with $m'(\theta)=E_\theta(S\ell_\theta)$.
+  title: Two derivatives
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The inequality and the case of equality
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Several observations
+  after:
+  - s1
+hypotheses:
+- hypothesis: the set where the density is positive does not depend on the parameter
+  used_in:
+  - s1
+  - s3
+- hypothesis: the densities are differentiable in the parameter
+  used_in:
+  - s1
+  - s3
+- hypothesis: the derivatives have an integrable bound
+  used_in:
+  - s1
+- hypothesis: the information is positive and finite, in parts (a) and (b)
+  used_in:
+  - s2
+- hypothesis: the information is finite, in part (c)
+  used_in:
+  - s3

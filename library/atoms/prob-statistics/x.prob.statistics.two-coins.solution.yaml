@@ -1,0 +1,50 @@
+id: x.prob.statistics.two-coins.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: Count the heads
+gist: The quotient of the two probabilities grows with the number of heads, so the best test accuses the coin when
+  there are many heads.
+body: |-
+  *The answer*
+
+  (a) $\dfrac{137781}{262144}$, about $0.526$. (b) $\dfrac{649539}{1310720}$, about $0.496$.
+
+  *The argument*
+
+  *Step 1.* A test that is $1$ for more than $8$ heads, $0$ for fewer than $8$ heads, and has a constant value $\gamma\in[0,1]$ for exactly $8$ heads is a likelihood ratio test. Let $x$ be a sequence of ten results with $h$ heads. Its probability is $p_0(x)=2^{-10}$ for the fair coin and $p_1(x)=\bigl(\frac34\bigr)^h\bigl(\frac14\bigr)^{10-h}=3^h4^{-10}$ for the false one. So $\frac{p_1(x)}{p_0(x)}=\frac{3^h}{2^{10}}$, which increases with $h$. Take $k=\frac{3^8}{2^{10}}$ in the definition in [[prob.statistics.neyman-pearson]].
+
+  *Step 2.* The answer to (a) is $\frac{137781}{262144}$. There are $45,10,1$ sequences with $8,9,10$ heads. The test of the first step with $\gamma=1$ has the size $\frac{45+10+1}{1024}=\frac7{128}$. By (a) of [[prob.statistics.neyman-pearson]] no test with at most this size has a greater power. The power is
+  $$\frac{45\cdot3^8+10\cdot3^9+3^{10}}{4^{10}}=\frac{3^8\cdot84}{4^{10}}=\frac{137781}{262144}.$$
+
+  *Step 3.* The answer to (b) is $\frac{649539}{1310720}$. The size of the test of the first step is $\frac{11+45\gamma}{1024}$. It is $\frac1{20}$ for $\gamma=\frac{67}{75}$. Again this test has the greatest power, which is
+  $$\frac{3^8(39+45\gamma)}{4^{10}}=\frac{6561\cdot\frac{396}5}{4^{10}}=\frac{649539}{1310720}.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.statistics.two-coins
+requires:
+- atom: prob.statistics.neyman-pearson
+  capability: apply
+  reason: Conclude that the test by the number of heads is best.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A test that is $1$ for more than $8$ heads, $0$ for fewer than $8$ heads, and has a constant value $\gamma\in[0,1]$
+    for exactly $8$ heads is a likelihood ratio test.
+  title: The quotient
+- id: s2
+  output: The answer to (a) is $\frac{137781}{262144}$.
+  title: The bound of (a)
+  after:
+  - s1
+- id: s3
+  output: The answer to (b) is $\frac{649539}{1310720}$.
+  title: The bound of (b)
+  after:
+  - s1

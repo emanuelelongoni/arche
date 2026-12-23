@@ -1,0 +1,70 @@
+id: prob.statistics.de-finetti.proof-by-frequencies
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The proportion of ones converges
+gist: The proportion of ones has a limit in mean square, and this limit is the random chance of the coin.
+body: |-
+  *The idea*
+
+  If the theorem is true, the hidden chance must be the limit of the proportion of ones. So prove that this limit exists, and take its law.
+
+  *The argument*
+
+  Let $M_n=\frac{X_1+\cdots+X_n}n$. By exchangeability, for each $j$ and all pairwise different indices $i_1,\ldots,i_j$, the vector $(X_{i_1},\ldots,X_{i_j})$ has the same law as $(X_1,\ldots,X_j)$. To see this, take a permutation of $\{1,\ldots,N\}$ for a large $N$ that moves these places to the front, and sum over the values at the other places.
+
+  *Step 1.* There is a random variable $Y$ with $0\le Y\le1$ and $E((M_n-Y)^2)\to0$. Let $a=E(X_1)=E(X_1^2)$ and $b=E(X_1X_2)$. For $m\le n$ the product $mnM_mM_n$ is the sum of all $X_iX_j$ with $i\le m$, $j\le n$. In $m$ of these products $i=j$. So
+  $$E(M_mM_n)=\frac{ma+(mn-m)b}{mn}=b+\frac{a-b}n,$$
+  and therefore
+  $$E\bigl((M_m-M_n)^2\bigr)=\Bigl(b+\frac{a-b}m\Bigr)-2\Bigl(b+\frac{a-b}n\Bigr)+\Bigl(b+\frac{a-b}n\Bigr)=(a-b)\Bigl(\frac1m-\frac1n\Bigr).$$
+  So $(M_n)$ is a Cauchy sequence in $L^2$. By [[ana.measure.lp]] it has a limit $Y$, and a subsequence converges to $Y$ almost surely. So $0\le Y\le1$ almost surely, and we may change $Y$ on a set of probability $0$.
+
+  *Step 2.* The law $\nu$ of $Y$ satisfies the formula of the theorem. Let $e_1,\ldots,e_n$ have the sum $k$, and let $A$ be the event $X_1=e_1,\ldots,X_n=e_n$. By exchangeability we may assume that $e_1=\cdots=e_k=1$ and that the others are $0$. For $N\ge n$ multiply out:
+  $$E\bigl(M_N^k(1-M_N)^{n-k}\bigr)=\frac1{N^n}\sum_{i_1,\ldots,i_n=1}^NE\bigl(X_{i_1}\cdots X_{i_k}(1-X_{i_{k+1}})\cdots(1-X_{i_n})\bigr).$$
+  If $i_1,\ldots,i_n$ are pairwise different, the term is $P(A)$. All terms lie in $[0,1]$. For each of the $\binom n2$ pairs of places, the proportion of index lists with equal entries at the two places is $\frac1N$. So the left side differs from $P(A)$ by at most $\binom n2\frac1N$. Let $N\to\infty$ along the subsequence of the first step. The left side tends to $E(Y^k(1-Y)^{n-k})$ by [[ana.measure.dominated]]. So $P(A)=E(Y^k(1-Y)^{n-k})$.
+
+  *Step 3.* If a probability measure $\nu'$ satisfies the formula, it is the law of $Y$. Let $f:[0,1]\to\mathbb R$ be continuous. Summing the formula over all $e_1,\ldots,e_n$ gives
+  $$E(f(M_n))=\int_{[0,1]}B_n(p)\,d\nu'(p),\qquad B_n(p)=\sum_{k=0}^n\binom nkp^k(1-p)^{n-k}f\Bigl(\frac kn\Bigr).$$
+  The number $B_n(p)$ is the expectation of $f$ at the proportion of heads in $n$ independent tosses of a coin with the fixed chance $p$. By (c) of [[prob.finite.markov-chebyshev]] this proportion is within any given distance of $p$ with a probability that tends to $1$. As $f$ is continuous and bounded, $B_n(p)\to f(p)$. By [[ana.measure.dominated]] $E(f(M_n))\to\int f\,d\nu'$. Along the subsequence of the first step $E(f(M_n))\to E(f(Y))$. So $\int f\,d\nu'=E(f(Y))$ for every continuous $f$. For $0\le t<1$ the function that is $1$ on $[0,t]$ and $0$ elsewhere on $[0,1]$ is the limit of a decreasing sequence of continuous functions with values in $[0,1]$. So $\nu'([0,t])=P(Y\le t)$, and these numbers determine the measure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.de-finetti
+requires:
+- atom: ana.measure.lp
+  capability: apply
+  reason: Find a limit in the complete space of square-integrable functions.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit in expectations.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that a coin with a fixed chance has the expected proportion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a random variable $Y$ with $0\le Y\le1$ and $E((M_n-Y)^2)\to0$.
+  title: The proportions converge in mean square
+- id: s2
+  output: The law $\nu$ of $Y$ satisfies the formula of the theorem.
+  title: The limit gives the formula
+  after:
+  - s1
+- id: s3
+  output: If a probability measure $\nu'$ satisfies the formula, it is the law of $Y$.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: the sequence is exchangeable
+  used_in:
+  - s1
+  - s2
+- hypothesis: the sequence is infinite
+  used_in:
+  - s1

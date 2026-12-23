@@ -1,0 +1,54 @@
+id: prob.statistics.bayes-consistent.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Every rival loses against the truth
+gist: The posterior weights of the other parameters, divided by that of the true one, are the density quotients
+  that tend to zero.
+body: |-
+  *The idea*
+
+  Compare each parameter with the true one. There are only finitely many comparisons.
+
+  *The argument*
+
+  *Step 1.* Almost surely $\pi_n(\theta_0)=\frac1{1+U_n}$ for all $n$, where $U_n=\sum_{\theta\ne\theta_0}\frac{\pi(\theta)}{\pi(\theta_0)}R_{\theta,n}$ and $R_{\theta,n}=\prod_{i=1}^n\frac{p_\theta(X_i)}{p_{\theta_0}(X_i)}$. By [[prob.statistics.affinity]] almost surely $p_{\theta_0}(X_i)>0$ for all $i$. Divide the numerator and the denominator of $\pi_n(\theta_0)$ by the numerator, which is positive.
+
+  *Step 2.* The weight $\pi_n(\theta_0)$ tends to $1$ almost surely, and the bound for its expectation holds. For each $\theta\ne\theta_0$ we have $R_{\theta,n}\to0$ almost surely by (b) of [[prob.statistics.affinity]]. The sum $U_n$ has finitely many terms, so $U_n\to0$ almost surely. For numbers $u_j\ge0$ with the sum $u$ we have
+  $$\frac u{1+u}=\sum_j\frac{u_j}{1+u}\le\sum_j\frac{u_j}{1+u_j}\le\sum_j\sqrt{u_j},$$
+  because $\frac v{1+v}\le\sqrt v$ for $v\ge0$. Apply this to $1-\pi_n(\theta_0)=\frac{U_n}{1+U_n}$, and take expectations. By (b) of [[prob.statistics.affinity]] $E(\sqrt{R_{\theta,n}})=\rho_\theta^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.bayes-consistent
+requires:
+- atom: prob.statistics.affinity
+  capability: apply
+  reason: Show that the density quotients tend to zero and bound their roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost surely $\pi_n(\theta_0)=\frac1{1+U_n}$ for all $n$, where $U_n=\sum_{\theta\ne\theta_0}\frac{\pi(\theta)}{\pi(\theta_0)}R_{\theta,n}$
+    and $R_{\theta,n}=\prod_{i=1}^n\frac{p_\theta(X_i)}{p_{\theta_0}(X_i)}$.
+  title: The weight as a function of the quotients
+- id: s2
+  output: The weight $\pi_n(\theta_0)$ tends to $1$ almost surely, and the bound for its expectation holds.
+  title: Convergence and speed
+  after:
+  - s1
+hypotheses:
+- hypothesis: there are finitely many parameters
+  used_in:
+  - s2
+- hypothesis: the prior weight of the true parameter is positive
+  used_in:
+  - s1
+  - s2
+- hypothesis: the other laws are different from the true one
+  used_in:
+  - s2

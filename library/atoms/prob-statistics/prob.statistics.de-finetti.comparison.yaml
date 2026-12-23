@@ -1,0 +1,31 @@
+id: prob.statistics.de-finetti.comparison
+kind: comparison
+cluster: prob-statistics
+status: draft
+title: A compactness argument or a limit one can see
+gist: One proof finds the hidden law as a limit of laws, and the other finds the hidden chance itself as a random
+  variable.
+body: |-
+  *What each proof uses*
+
+  [[prob.statistics.de-finetti.proof]] works with laws only. It compares two ways to draw from an urn, with an explicit error, and Helly's theorem gives a limit of the laws of the proportions. It does not show that the proportions themselves converge.
+
+  [[prob.statistics.de-finetti.proof-by-frequencies]] computes one second moment and finds that the proportions form a Cauchy sequence in mean square. Completeness gives a limit $Y$ on the same probability space. No theorem on the convergence of laws is needed.
+
+  *What each proof gives*
+
+  The first proof contains a statement on finite sequences. If only $X_1,\ldots,X_N$ are given and exchangeable, the law of the first $n$ of them differs little from a mixture of coins if $n^2$ is small compared with $N$.
+
+  The second proof explains the theorem. The measure $\nu$ is the law of the limit of the proportion of ones, so an observer of the whole sequence can find out the chance of the coin.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- prob.statistics.de-finetti.proof
+- prob.statistics.de-finetti.proof-by-frequencies
+parts:
+- id: what-each-proof-uses
+  title: What each proof uses
+- id: what-each-proof-gives
+  title: What each proof gives

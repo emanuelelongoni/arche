@@ -1,0 +1,74 @@
+id: prob.statistics.bootstrap.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The same normal limit on both sides
+gist: The bootstrap sample has the variance of the data, and its characteristic function has the same limit as in
+  the central limit theorem.
+body: |-
+  *The idea*
+
+  For fixed data the bootstrap sample consists of independent bounded variables. Their law changes with $n$, so the central limit theorem for one fixed law does not apply. But its proof by characteristic functions does, once the variances converge.
+
+  *The argument*
+
+  Let $V_n=\frac1n\sum_{i=1}^n(X_i-M_n)^2=\frac1n\sum_{i=1}^nX_i^2-M_n^2$.
+
+  *Step 1.* Almost surely $V_n\to s^2$. By [[ana.measure.strong-law]] for the bounded variables $X_i$ and $X_i^2$ almost surely $M_n\to m$ and $\frac1n\sum X_i^2\to E(X_1^2)=s^2+m^2$.
+
+  *Step 2.* If the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt n(M^*_n-M_n)\le t)\to P(Z\le t)$ for every real $t$. Let $Y_j=X_{J_j}-M_n$. For fixed data and fixed $n$ these are independent variables with the same law, $|Y_j|\le2C$, the mean $0$ and the variance $V_n$, and $\sqrt n(M^*_n-M_n)=\frac{Y_1+\cdots+Y_n}{\sqrt n}$. Let $u$ be real, and let $a_n=E^*(e^{iuY_1/\sqrt n})$. For real $y$ we have $|e^{iy}-1-iy+\frac{y^2}2|\le\frac{|y|^3}6$. So
+  $$\Bigl|a_n-\Bigl(1-\frac{u^2V_n}{2n}\Bigr)\Bigr|\le\frac{(2C|u|)^3}{6n^{3/2}}.$$
+  Let $b_n=e^{-u^2s^2/(2n)}$. For $y\ge0$ we have $0\le e^{-y}-1+y\le\frac{y^2}2$. So
+  $$\Bigl|b_n-\Bigl(1-\frac{u^2V_n}{2n}\Bigr)\Bigr|\le\frac{u^2|V_n-s^2|}{2n}+\frac{u^4s^4}{8n^2}.$$
+  Since $|a_n|\le1$ and $|b_n|\le1$, we have $|a_n^n-b_n^n|\le n|a_n-b_n|$, and by the two estimates this tends to $0$. So the characteristic function $a_n^n$ of $\sqrt n(M^*_n-M_n)$ tends to $b_n^n=e^{-u^2s^2/2}$ at every $u$. This is the characteristic function of $Z$. By (c) and (b) of [[prob.limits.levy]] the variables converge in distribution to $Z$, and the distribution function of $Z$ is continuous.
+
+  *Step 3.* The theorem holds. By the first two steps, for almost every outcome the bootstrap distribution functions converge to that of $Z$ at every $t$. By (b) of [[prob.statistics.uniform]] they converge uniformly. By [[prob.limits.clt]] $P(\sqrt n(M_n-m)\le t)\to P(Z\le t)$ for every $t$, again uniformly by [[prob.statistics.uniform]]. The difference of the two probabilities is at most the sum of the two distances to $P(Z\le t)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.bootstrap
+requires:
+- atom: ana.measure.strong-law
+  capability: apply
+  reason: Show that the variance of the data converges.
+- atom: prob.limits.levy
+  capability: apply
+  reason: Conclude from characteristic functions to distributions.
+- atom: prob.limits.clt
+  capability: apply
+  reason: Find the limit for the original observations.
+- atom: prob.statistics.uniform
+  capability: apply
+  reason: Obtain uniform convergence from convergence at each point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost surely $V_n\to s^2$.
+  title: The variance of the data
+- id: s2
+  output: If the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt n(M^*_n-M_n)\le
+    t)\to P(Z\le t)$ for every real $t$.
+  title: The bootstrap distribution for one outcome
+- id: s3
+  output: The theorem holds.
+  title: Uniform convergence
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the variables are independent with the same law
+  used_in:
+  - s1
+  - s3
+- hypothesis: the variables are bounded
+  used_in:
+  - s1
+  - s2
+- hypothesis: the variance is positive
+  used_in:
+  - s3

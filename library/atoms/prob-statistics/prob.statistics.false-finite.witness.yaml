@@ -1,0 +1,26 @@
+id: prob.statistics.false-finite.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: Two balls from an urn with two balls
+gist: If exactly one of two results is a one, the results repel each other, and mixtures of coins never do this.
+body: |-
+  An urn contains one ball with the number $1$ and one with the number $0$. Both are drawn, one after the other. Then
+  $$P(X_1=1,X_2=0)=P(X_1=0,X_2=1)=\frac12,\qquad P(X_1=1,X_2=1)=0.$$
+  Suppose that $\nu$ is as claimed. Then $\int p^2\,d\nu=P(X_1=1,X_2=1)=0$, so $p=0$ for $\nu$-almost all $p$. Hence $\int p(1-p)\,d\nu=0$, but this should be $P(X_1=1,X_2=0)=\frac12$. So there is no such $\nu$.
+
+  *What is true*
+
+  For a mixture of coins $P(X_1=1,X_2=1)-P(X_1=1)^2=\int p^2\,d\nu-\bigl(\int p\,d\nu\bigr)^2\ge0$. The results can only attract each other. Here this difference is $-\frac14$. In an infinite exchangeable sequence such a repulsion is impossible by [[prob.statistics.de-finetti]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.statistics.false-finite
+requires:
+- atom: prob.statistics.false-finite
+  capability: read
+  reason: Test the claim on two draws without replacement.
+parts:
+- id: what-is-true
+  title: What is true

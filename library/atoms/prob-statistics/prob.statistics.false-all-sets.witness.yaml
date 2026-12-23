@@ -1,0 +1,25 @@
+id: prob.statistics.false-all-sets.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: The set of the observations
+gist: A set may be chosen after the observations, and then it can contain all of them and still have probability
+  zero.
+body: |-
+  Let the $X_i$ be uniformly distributed on $[0,1]$. For each outcome and each $n$ let $A=\{X_1,\ldots,X_n\}$. This is a finite set, so it is a Borel set with $P_0(A)=0$. But all of the first $n$ observations lie in $A$. So the supremum is at least $1$ for every $n$ and every outcome, and it does not tend to $0$.
+
+  *What is true*
+
+  For a single fixed set $A$ the proportion converges to $P_0(A)$ almost surely by the law of large numbers. By [[prob.statistics.glivenko]] this is uniform for the sets $(-\infty,t]$. For all Borel sets at once there are too many ways to adapt the set to the data.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.statistics.false-all-sets
+requires:
+- atom: prob.statistics.false-all-sets
+  capability: read
+  reason: Test the claim on the uniform distribution.
+parts:
+- id: what-is-true
+  title: What is true

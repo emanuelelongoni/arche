@@ -1,0 +1,16 @@
+id: prob.statistics.false-unbiased
+kind: refuted-claim
+cluster: prob-statistics
+status: draft
+title: Is an unbiased estimator always at least as good?
+gist: Perhaps no biased estimator can beat an unbiased one for all parameters at once.
+body: Let $S$ be an unbiased estimator for $g(\theta)$ and $S'$ a biased one. Then it is impossible that $S'$ has
+  a smaller mean square error than $S$ for every $\theta\in\Theta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know bias and mean square error.

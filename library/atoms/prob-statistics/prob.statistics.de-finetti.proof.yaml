@@ -1,0 +1,76 @@
+id: prob.statistics.de-finetti.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Draw from a long urn
+gist: The first few results are a sample without replacement from a long part of the sequence, and in a long urn
+  it does not matter whether one replaces.
+body: |-
+  *The idea*
+
+  Given the number of ones among the first $N$ results, all orders are equally likely. So the first $n$ results are drawn without replacement from an urn with $N$ balls. For $N\to\infty$ this becomes drawing with replacement from an urn with a random proportion of ones.
+
+  *The argument*
+
+  Fix $n$ and $e_1,\ldots,e_n$ with the sum $k$, and let $A$ be the event $X_1=e_1,\ldots,X_n=e_n$. For $N\ge n$ let $S_N=X_1+\cdots+X_N$. Write $(a)_j=a(a-1)\cdots(a-j+1)$.
+
+  *Step 1.* If $P(S_N=m)>0$, then $P(A\mid S_N=m)=\dfrac{(m)_k(N-m)_{n-k}}{(N)_n}$. By exchangeability all $\binom Nm$ sequences of length $N$ with $m$ ones have the same probability. So the conditional probability is the proportion of those that begin with $e_1,\ldots,e_n$. If $m\ge k$ and $N-m\ge n-k$, there are $\binom{N-n}{m-k}$ of them, and
+  $$\binom{N-n}{m-k}\Big/\binom Nm=\frac{(N-n)!\,m!\,(N-m)!}{N!\,(m-k)!\,(N-m-n+k)!},$$
+  which is the claimed value. Otherwise there are none, and one of the factors on the right side of the claim is $0$.
+
+  *Step 2.* For $0\le m\le N$ and $q=\frac mN$ the number $w=\frac{(m)_k(N-m)_{n-k}}{(N)_n}$ satisfies $\bigl|w-q^k(1-q)^{n-k}\bigr|\le\frac{2n^2}N$. The product
+  $$w'=w\cdot\frac{(N)_n}{N^n}=\frac{(m)_k(N-m)_{n-k}}{N^n}$$
+  has $n$ factors of the form $\frac{m-i}N$ or $\frac{N-m-i}N$ with $0\le i<n$. They have at most the absolute value $1$, and they differ by at most $\frac nN$ from $q$ or $1-q$. Changing one factor after the other gives $|w'-q^k(1-q)^{n-k}|\le\frac{n^2}N$. The number $w$ is a proportion as in the first step, so $0\le w\le1$. The quotient $\frac{(N)_n}{N^n}$ is at most $1$ and at least $\bigl(1-\frac nN\bigr)^n\ge1-\frac{n^2}N$. So $|w-w'|\le\frac{n^2}N$.
+
+  *Step 3.* There is a measure $\nu$ as claimed. The first two steps give, after summing over $m$ with the weights $P(S_N=m)$,
+  $$\Bigl|P(A)-E\Bigl(\Bigl(\frac{S_N}N\Bigr)^k\Bigl(1-\frac{S_N}N\Bigr)^{n-k}\Bigr)\Bigr|\le\frac{2n^2}N.$$
+  The variables $\frac{S_N}N$ lie in $[0,1]$. By [[prob.limits.helly]] a subsequence converges in distribution to a random variable $Y$. For real $x$ let $c(x)$ be the point of $[0,1]$ nearest to $x$. The function $\min(1,|x-c(x)|)$ is bounded and continuous and is $0$ on $[0,1]$. By [[prob.limits.weak]] its expectation at $Y$ is $0$, so $Y\in[0,1]$ almost surely. The function $c(x)^k(1-c(x))^{n-k}$ is also bounded and continuous. So along the subsequence the last inequality becomes $P(A)=E(Y^k(1-Y)^{n-k})$. The subsequence and $Y$ do not depend on $n$ and $e_1,\ldots,e_n$. Let $\nu$ be the law of $Y$, considered on $[0,1]$.
+
+  *Step 4.* There is at most one such measure. Let $\nu$ and $\nu'$ both satisfy the formula. For $e_1=\cdots=e_n=1$ it gives $\int p^n\,d\nu=\int p^n\,d\nu'$ for all $n\ge1$, and for $n=0$ both sides are $1$. So the integrals of all polynomials agree. By [[ana.integral.weierstrass]] every continuous function on $[0,1]$ can be approximated by polynomials within any error, and so its integrals agree. For $0\le t<1$ the continuous functions that are $1$ on $[0,t]$, $0$ from $t+\frac1j$ on, and linear between, decrease to the function that is $1$ on $[0,t]$ and $0$ elsewhere. They are bounded by $1$, so $\nu([0,t])=\nu'([0,t])$. The intervals $[0,t]$ with $0\le t\le1$ are closed under intersections and generate the Borel sets of $[0,1]$. By [[ana.measure.generator]] the measures are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.de-finetti
+requires:
+- atom: prob.limits.helly
+  capability: apply
+  reason: Find a limit of the laws of the proportions.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass to the limit in expectations of continuous functions.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate continuous functions by polynomials.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Show that a law is determined by its distribution function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P(S_N=m)>0$, then $P(A\mid S_N=m)=\dfrac{(m)_k(N-m)_{n-k}}{(N)_n}$.
+  title: A sample without replacement
+- id: s2
+  output: For $0\le m\le N$ and $q=\frac mN$ the number $w=\frac{(m)_k(N-m)_{n-k}}{(N)_n}$ satisfies $\bigl|w-q^k(1-q)^{n-k}\bigr|\le\frac{2n^2}N$.
+  title: Almost the same as with replacement
+  after:
+  - s1
+- id: s3
+  output: There is a measure $\nu$ as claimed.
+  title: Existence
+  after:
+  - s2
+- id: s4
+  output: There is at most one such measure.
+  title: Uniqueness
+hypotheses:
+- hypothesis: the sequence is exchangeable
+  used_in:
+  - s1
+- hypothesis: the sequence is infinite
+  used_in:
+  - s3

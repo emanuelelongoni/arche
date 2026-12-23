@@ -1,0 +1,52 @@
+id: prob.statistics.sufficient.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Divide by the sum over a fibre
+gist: Summing the product formula over all observations with the same summary gives the law of the summary, and
+  the parameter cancels.
+body: |-
+  *The idea*
+
+  Among the observations with the same value of $T$, the first factor $g$ is constant. So the proportions between their probabilities are those between the values of $h$.
+
+  *The argument*
+
+  *Step 1.* If $T$ is sufficient, the product formula holds. Take $g(\theta,t)=P_\theta(T(X)=t)$ and $h=\kappa$.
+
+  *Step 2.* If the product formula holds, $T$ is sufficient. For $t\in T(\mathcal X)$ let $H(t)=\sum_{x:T(x)=t}h(x)\in[0,\infty]$. Summing the product formula over these $x$ gives
+  $$P_\theta(T(X)=t)=g(\theta,t)\,H(t)\qquad\text{with }0\cdot\infty=0.$$
+  If $0<H(t)<\infty$, let $\kappa(x)=\frac{h(x)}{H(t)}$ for all $x$ with $T(x)=t$. The sum of these numbers is $1$, and $P_\theta(X=x)=g(\theta,t)h(x)=P_\theta(T(X)=t)\kappa(x)$.
+
+  If $H(t)=0$ or $H(t)=\infty$, choose one $x_t$ with $T(x_t)=t$, let $\kappa(x_t)=1$, and let $\kappa(x)=0$ for the other $x$ with $T(x)=t$. Then $P_\theta(T(X)=t)=0$ for all $\theta$. This is clear for $H(t)=0$. For $H(t)=\infty$ it holds because $g(\theta,t)H(t)\le1$ forces $g(\theta,t)=0$. So also $P_\theta(X=x)=0$ for all $x$ with $T(x)=t$, and both sides of the required equation are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.sufficient
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Sum a countable family of nonnegative numbers in any order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T$ is sufficient, the product formula holds.
+  title: From the kernel to the product
+- id: s2
+  output: If the product formula holds, $T$ is sufficient.
+  title: From the product to the kernel
+hypotheses:
+- hypothesis: the observations form a countable set
+  used_in:
+  - s2
+- hypothesis: T is sufficient, in one direction
+  used_in:
+  - s1
+- hypothesis: the product formula holds, in the other direction
+  used_in:
+  - s2

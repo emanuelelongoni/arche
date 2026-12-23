@@ -1,0 +1,47 @@
+id: prob.statistics.maximum.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Finitely many duels
+gist: The estimator can be wrong only if one of the finitely many density quotients is at least one.
+body: |-
+  *The idea*
+
+  Compare each wrong parameter with the true one. Every such duel is won by the true parameter in the long run.
+
+  *The argument*
+
+  For $\theta\ne\theta_0$ let $R_{\theta,n}=\frac{L_n(\theta)}{L_n(\theta_0)}$. By (b) of [[prob.statistics.affinity]] almost surely $L_n(\theta_0)>0$ for all $n$.
+
+  *Step 1.* Part (a) holds. If $\hat\theta_n=\theta\ne\theta_0$, then $L_n(\theta)\ge L_n(\theta_0)$, so $R_{\theta,n}\ge1$ almost surely on this event. By (b) of [[prob.statistics.affinity]] with $c=1$ its probability is at most $\rho_\theta^n$. Sum over $\theta\ne\theta_0$.
+
+  *Step 2.* Part (b) holds. By (b) of [[prob.statistics.affinity]] almost surely $R_{\theta,n}\to0$ for each of the finitely many $\theta\ne\theta_0$. So almost surely there is $n_0$ with $R_{\theta,n}<1$ for all $n\ge n_0$ and all these $\theta$. Then $\theta_0$ is the only parameter at which $L_n$ has its greatest value. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.maximum
+requires:
+- atom: prob.statistics.affinity
+  capability: apply
+  reason: Bound the chance that a wrong parameter explains the data at least as well.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The chance of an error
+- id: s2
+  output: Part (b) holds.
+  title: From some time on
+hypotheses:
+- hypothesis: there are finitely many parameters
+  used_in:
+  - s1
+  - s2
+- hypothesis: the other laws are different from the true one
+  used_in:
+  - s2

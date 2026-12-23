@@ -1,0 +1,70 @@
+id: prob.statistics.stein-paradox.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The mixed term is a divergence
+gist: Integration by parts turns the unknown mixed term into an expectation that does not contain the unknown mean.
+body: |-
+  *The idea*
+
+  Let $h(x)=\frac x{|x|^2}$ for $x\ne0$ and $h(0)=0$. Then $\delta(X)-\theta=(X-\theta)-(d-2)\sigma^2h(X)$. The square of the second term is known. The mixed term $(X-\theta)\cdot h(X)$ contains $\theta$, but its expectation can be found by parts.
+
+  *The argument*
+
+  *Step 1.* For every $\theta$ we have $0<E_\theta(|X|^{-2})<\infty$. The part of the expectation where $|X|>1$ is at most $1$. The density of $X$ is at most $b=(2\pi\sigma^2)^{-d/2}$. For $j\ge0$ the set of all $x$ with $2^{-j-1}<|x|\le2^{-j}$ lies in a cube with the side $2\cdot2^{-j}$, and on it $|x|^{-2}<4^{j+1}$. So the part where $0<|X|\le1$ is at most
+  $$b\sum_{j=0}^\infty4^{j+1}\cdot2^d\cdot2^{-jd}=4b\,2^d\sum_{j=0}^\infty2^{-(d-2)j}<\infty,$$
+  because $d\ge3$. The point $0$ has the probability $0$. The expectation is positive, because $|X|^{-2}$ is.
+
+  *Step 2.* The variable $(X-\theta)\cdot h(X)$ is integrable, and
+  $$E_\theta\bigl((X-\theta)\cdot h(X)\bigr)=(d-2)\sigma^2E_\theta\Bigl(\frac1{|X|^2}\Bigr).$$
+  Since $|h(X)|^2=|X|^{-2}$ almost surely, both $X-\theta$ and $h(X)$ have square-integrable coordinates by the first step. So the products $(X_i-\theta_i)h_i(X)$ are integrable. Fix $i$ and the values $x_j$ of the other coordinates, and let $r=\sum_{j\ne i}x_j^2$. We may assume $r>0$, because $r=0$ has the probability $0$. As a function of $x_i$,
+  $$h_i=\frac{x_i}{x_i^2+r},\qquad\frac{\partial h_i}{\partial x_i}=\frac1{x_i^2+r}-\frac{2x_i^2}{(x_i^2+r)^2},$$
+  and the derivative is continuous and bounded by $\frac3r$. By [[prob.statistics.stein-lemma]] the expectation over $X_i$ alone of $(X_i-\theta_i)h_i$ is $\sigma^2$ times that of the derivative. The derivative has at most the absolute value $\frac3{|x|^2}$, which is integrable by the first step. So [[ana.measure.fubini]] gives
+  $$E_\theta\bigl((X_i-\theta_i)h_i(X)\bigr)=\sigma^2E_\theta\Bigl(\frac1{|X|^2}-\frac{2X_i^2}{|X|^4}\Bigr).$$
+  Sum over $i=1,\ldots,d$.
+
+  *Step 3.* The formula for the error of $\delta$ holds, and the error is less than $d\sigma^2$. With $a=(d-2)\sigma^2$ we have $\delta(X)-\theta=(X-\theta)-a\,h(X)$, and the first two steps give
+  $$E_\theta\bigl(|\delta(X)-\theta|^2\bigr)=d\sigma^2-2a\cdot(d-2)\sigma^2E_\theta\Bigl(\frac1{|X|^2}\Bigr)+a^2E_\theta\Bigl(\frac1{|X|^2}\Bigr)=d\sigma^2-a^2E_\theta\Bigl(\frac1{|X|^2}\Bigr).$$
+  Here $a>0$, since $d\ge3$, and the last expectation is positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.stein-paradox
+requires:
+- atom: prob.statistics.stein-lemma
+  capability: apply
+  reason: Compute the mixed term in each coordinate.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over one coordinate first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\theta$ we have $0<E_\theta(|X|^{-2})<\infty$.
+  title: The expectation of 1/|X|^2
+- id: s2
+  output: The variable $(X-\theta)\cdot h(X)$ is integrable, and $E_\theta\bigl((X-\theta)\cdot h(X)\bigr)=(d-2)\sigma^2E_\theta\Bigl(\frac1{|X|^2}\Bigr)$.
+  title: The mixed term
+  after:
+  - s1
+- id: s3
+  output: The formula for the error of $\delta$ holds, and the error is less than $d\sigma^2$.
+  title: The error
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the dimension is at least 3
+  used_in:
+  - s1
+  - s3
+- hypothesis: the coordinates are independent and normal with the same known variance
+  used_in:
+  - s1
+  - s2
+  - s3

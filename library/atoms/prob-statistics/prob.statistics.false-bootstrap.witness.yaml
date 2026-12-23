@@ -1,0 +1,27 @@
+id: prob.statistics.false-bootstrap.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: The largest value is drawn again too often
+gist: A bootstrap sample contains the largest observation with a chance of more than one half, but the largest observation
+  never is the end of the range.
+body: |-
+  Take $t=0$. Let $i$ be an index with $X_i=M_n$. If $i$ is among $J_1,\ldots,J_n$, then $M^*_n=M_n$. So for every outcome and every $n\ge1$
+  $$P^*\bigl(n(M_n-M^*_n)\le0\bigr)\ge1-\Bigl(1-\frac1n\Bigr)^n\ge1-\frac1e,$$
+  because $1-\frac1n\le e^{-1/n}$. On the other hand $n(\theta-M_n)\le0$ means $M_n=\theta$ up to an event of probability $0$, and this has the probability $0$, since each $X_i$ is equal to $\theta$ with the probability $0$. So the supremum is at least $1-\frac1e>0.6$ for all $n$, and it does not tend to $0$.
+
+  *What is true*
+
+  The mean changes little if one observation is left out, and [[prob.statistics.bootstrap]] holds for it. The largest value depends on a single observation. The true law of $n(\theta-M_n)$ has no jump, but the bootstrap gives a jump at $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.statistics.false-bootstrap
+requires:
+- atom: prob.statistics.false-bootstrap
+  capability: read
+  reason: Compare the two probabilities at one point.
+parts:
+- id: what-is-true
+  title: What is true

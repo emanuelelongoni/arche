@@ -1,0 +1,67 @@
+id: prob.statistics.rao-blackwell.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The error splits at a right angle
+gist: On each set of observations with the same summary the difference between the estimator and its average has
+  the mean zero.
+body: |-
+  *The idea*
+
+  On the set $T=t$ the number $\bar S(t)$ is the conditional expectation of $S$. So $S-\bar S(T)$ is orthogonal to every function of $T$, and the constant $g(\theta)$ is such a function.
+
+  *The argument*
+
+  Fix $\theta$, and write $P,E$ for $P_\theta,E_\theta$.
+
+  *Step 1.* If $P(T=t)>0$, the series for $\bar S(t)$ converges absolutely, $E(S1_{\{T=t\}})=P(T=t)\bar S(t)$, and $P(T=t)\bar S(t)^2\le E(S^21_{\{T=t\}})$. Since $P(X=x)=P(T=t)\kappa(x)$ for $T(x)=t$, we have
+  $$P(T=t)\sum_{x:T(x)=t}\kappa(x)|S(x)|=E(|S|1_{\{T=t\}})<\infty.$$
+  Without the absolute values the same computation gives the second claim. By the Cauchy–Schwarz inequality for the weights $\kappa(x)$, whose sum is $1$, we have $\bar S(t)^2\le\sum\kappa(x)S(x)^2$. Multiply by $P(T=t)$.
+
+  *Step 2.* The expectation $E(\bar S(T)^2)$ is finite, and for every $f:T(\mathcal X)\to\mathbb R$ with $E(f(T)^2)<\infty$ we have $E\bigl((S-\bar S(T))f(T)\bigr)=0$. Summing the last inequality of the first step over all $t$ with $P(T=t)>0$ gives $E(\bar S(T)^2)\le E(S^2)<\infty$. So $S-\bar S(T)$ and $f(T)$ are square-integrable, and their product is integrable. By [[ana.measure.dominated]] its expectation is the sum over all $t$ with $P(T=t)>0$ of
+  $$f(t)\bigl(E(S1_{\{T=t\}})-\bar S(t)P(T=t)\bigr)=0.$$
+
+  *Step 3.* Parts (a) and (b) hold. For (a) take $f=1$ in the second step. For (b) take $f(t)=\bar S(t)-g(\theta)$. In
+  $$S-g(\theta)=\bigl(S-\bar S(T)\bigr)+\bigl(\bar S(T)-g(\theta)\bigr)$$
+  the product of the two terms on the right has the expectation $0$. So the expectations of the squares add up. The last claim of the theorem follows, because $E((S-\bar S(T))^2)=0$ only if $S=\bar S(T)$ almost surely. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.rao-blackwell
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange a sum over the values of T with an expectation.
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Use the Cauchy–Schwarz inequality for square-integrable functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P(T=t)>0$, the series for $\bar S(t)$ converges absolutely, $E(S1_{\{T=t\}})=P(T=t)\bar S(t)$, and
+    $P(T=t)\bar S(t)^2\le E(S^21_{\{T=t\}})$.
+  title: The average on one fibre
+- id: s2
+  output: The expectation $E(\bar S(T)^2)$ is finite, and for every $f:T(\mathcal X)\to\mathbb R$ with $E(f(T)^2)<\infty$
+    we have $E\bigl((S-\bar S(T))f(T)\bigr)=0$.
+  title: A right angle
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The two parts
+  after:
+  - s2
+hypotheses:
+- hypothesis: T is sufficient
+  used_in:
+  - s1
+- hypothesis: S has a finite second moment
+  used_in:
+  - s1
+  - s2

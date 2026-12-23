@@ -1,0 +1,19 @@
+id: prob.statistics.false-all-sets
+kind: refuted-claim
+cluster: prob-statistics
+status: draft
+title: Uniformly for all sets?
+gist: Perhaps the proportion of observations in a set approaches its probability uniformly for all sets, not only
+  for half-lines.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent real random variables with the same law $P_0$. Then almost surely
+  $$\sup_A\Bigl|\frac1n\bigl|\{i\le n:X_i\in A\}\bigr|-P_0(A)\Bigr|\to0,$$
+  where $A$ runs through all Borel sets of $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.glivenko
+  capability: read
+  reason: Know uniform convergence for half-lines.

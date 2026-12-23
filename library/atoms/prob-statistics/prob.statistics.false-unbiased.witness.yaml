@@ -1,0 +1,37 @@
+id: prob.statistics.false-unbiased.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: An estimator that says one or minus one
+gist: To estimate a certain number between zero and one, the only unbiased rule answers with one or minus one.
+body: |-
+  Let $X$ have the Poisson distribution with the parameter $\lambda>0$, and let $g(\lambda)=e^{-2\lambda}$. This is the chance that two further independent observations of this kind are both $0$. Let $S=(-1)^X$. Then
+  $$E_\lambda(S)=e^{-\lambda}\sum_{k=0}^\infty\frac{(-\lambda)^k}{k!}=e^{-2\lambda}.$$
+  So $S$ is unbiased. Let $S'=1$ if $X$ is even, and $S'=0$ if $X$ is odd. Then $S'=\frac{1+S}2$ has the expectation $\frac{1+e^{-2\lambda}}2\ne e^{-2\lambda}$, and $S'$ is biased.
+
+  If $X$ is even, both estimators have the same error. If $X$ is odd, the error of $S'$ is $e^{-2\lambda}$, and the error of $S$ is $1+e^{-2\lambda}$, which is larger. As $X$ is odd with a positive probability, the mean square error of $S'$ is smaller than that of $S$ for every $\lambda>0$.
+
+  *There is no better unbiased one*
+
+  Let $a_0,a_1,\ldots$ be the values of an unbiased estimator at $0,1,\ldots$ Then $\sum_ka_k\frac{\lambda^k}{k!}=e^\lambda e^{-2\lambda}=e^{-\lambda}$ for all $\lambda>0$. The coefficients of a power series are determined by its values, so $a_k=(-1)^k$. Hence $S$ is the only unbiased estimator for $e^{-2\lambda}$.
+
+  *What is true*
+
+  The mean square error is the variance plus the square of the bias, as in [[prob.statistics.model]]. A small bias can be worth its price if it saves much variance.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.statistics.false-unbiased
+requires:
+- atom: prob.statistics.false-unbiased
+  capability: read
+  reason: Compare two estimators for one quantity.
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the Poisson distribution.
+parts:
+- id: there-is-no-better-unbiased-one
+  title: There is no better unbiased one
+- id: what-is-true
+  title: What is true

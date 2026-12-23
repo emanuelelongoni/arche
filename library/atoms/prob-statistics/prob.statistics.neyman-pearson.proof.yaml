@@ -1,0 +1,57 @@
+id: prob.statistics.neyman-pearson.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Integrate a product of two equal signs
+gist: At every point the difference of the two tests and the difference of the densities have the same sign.
+body: |-
+  *The idea*
+
+  Where $p_1$ is larger than $kp_0$, the test $\varphi^*$ has its greatest possible value, and where it is smaller, the least possible one. So replacing $\varphi$ by $\varphi^*$ gains more under $P_1$ than $k$ times what it costs under $P_0$.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (c) hold. For every $x$
+  $$\bigl(\varphi^*(x)-\varphi(x)\bigr)\bigl(p_1(x)-k\,p_0(x)\bigr)\ge0,$$
+  because $\varphi^*(x)-\varphi(x)\ge0$ if the second factor is positive, and $\varphi^*(x)-\varphi(x)\le0$ if it is negative. Integration for $\mu$ gives
+  $$E_1(\varphi^*)-E_1(\varphi)\ge k\bigl(E_0(\varphi^*)-E_0(\varphi)\bigr)\ge0.$$
+  This is (a). In (c) the left side is $0$. So the integral of the nonnegative product is $-k\bigl(E_0(\varphi^*)-E_0(\varphi)\bigr)\le0$. Hence it is $0$, and the product is $0$ almost everywhere. Where its second factor is not $0$, the first one is.
+
+  *Step 2.* Part (b) holds. For $k\ge0$ let $G(k)=P_0(p_1>k\,p_0)$. This function does not increase. If $p_1(x)>k\,p_0(x)$ for all integers $k\ge0$, then $p_0(x)=0$, and the set of these $x$ has the probability $0$ under $P_0$. By [[ana.measure.continuity]] $G(k)\to0$ for $k\to\infty$. So there is a least upper bound of all $k\ge0$ with $G(k)>\alpha$, if there are any. Let $k$ be this bound, and let $k=0$ if there are none.
+
+  We have $G(k)\le\alpha$. The set where $p_1>k\,p_0$ and $p_0>0$ is the union of the increasing sets where $p_1>(k+\frac1j)p_0$ and $p_0>0$, for $j=1,2,\ldots$ As points with $p_0=0$ do not count under $P_0$, it follows that $G(k)=\lim_jG(k+\frac1j)\le\alpha$.
+
+  We also have $P_0(p_1\ge k\,p_0)\ge\alpha$. For $k=0$ the left side is $1$. For $k>0$ the set where $p_1\ge k\,p_0$ and $p_0>0$ is the intersection of the decreasing sets where $p_1>(k-\frac1j)p_0$ and $p_0>0$, for all $j>\frac1k$. Since $G(k-\frac1j)>\alpha$, the limit is at least $\alpha$.
+
+  Let $q=P_0(p_1=k\,p_0)$. We have shown $G(k)\le\alpha\le G(k)+q$. So there is $\gamma\in[0,1]$ with $G(k)+\gamma q=\alpha$. The likelihood ratio test with the number $k$ and the value $\gamma$ where $p_1=k\,p_0$ has the size $\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.neyman-pearson
+requires:
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Find the limits of probabilities of increasing and decreasing sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (c) hold.
+  title: One inequality for (a) and (c)
+- id: s2
+  output: Part (b) holds.
+  title: The threshold
+hypotheses:
+- hypothesis: phi* is a likelihood ratio test
+  used_in:
+  - s1
+- hypothesis: the size of phi is at most that of phi*, in parts (a) and (c)
+  used_in:
+  - s1
+- hypothesis: alpha is between 0 and 1, in part (b)
+  used_in:
+  - s2

@@ -1,0 +1,17 @@
+id: prob.statistics.false-bootstrap
+kind: refuted-claim
+cluster: prob-statistics
+status: draft
+title: Does it work for the largest value too?
+gist: Perhaps drawing again from the data also shows how far the largest observation is from the end of the range.
+body: |-
+  Let $\theta>0$, let $X_1,X_2,\ldots$ be independent and uniformly distributed on $[0,\theta]$, let $M_n$ be the largest of $X_1,\ldots,X_n$, and let $M^*_n$ be the largest value in a bootstrap sample $X_{J_1},\ldots,X_{J_n}$. Then almost surely
+  $$\sup_{t\in\mathbb R}\Bigl|P^*\bigl(n(M_n-M^*_n)\le t\bigr)-P\bigl(n(\theta-M_n)\le t\bigr)\Bigr|\to0.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.bootstrap
+  capability: read
+  reason: Know bootstrap samples and the theorem for the mean.

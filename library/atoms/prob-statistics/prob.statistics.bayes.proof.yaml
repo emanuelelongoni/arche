@@ -1,0 +1,61 @@
+id: prob.statistics.bayes.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Only the powers change
+gist: Multiplying a Beta density by the chance of the observed tosses only raises the two exponents.
+body: |-
+  *The idea*
+
+  The posterior density is proportional to the prior density multiplied by $p_\theta(x)$. A constant factor need not be computed, since it is determined by the total mass $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.measure.fubini]] $\int c\,d\mu=\int_\Theta\int p_\theta\,d\mu\,d\pi=1$. So $c(x)<\infty$ for $\mu$-almost all $x$. The law of $X$ has the density $c$ for $\mu$, again by exchanging the integrals. So $c(X)<\infty$ almost surely, and the set where $c=0$ has the probability $\int_{\{c=0\}}c\,d\mu=0$. The probability of $\theta\in A$ and $X\in B$ is
+  $$\int_B\int_Ap_\theta(x)\,d\pi(\theta)\,d\mu(x).$$
+  Where $c(x)=0$, the inner integral is $0$, and $c(x)=\infty$ happens only on a set of $\mu$-measure $0$. On the rest $B'$ of $B$ the inner integral is $\pi(A\mid x)c(x)$.
+
+  *Step 2.* Part (b) holds. A sequence $x$ of $n$ tosses with $k$ heads has the probability $p_\theta(x)=\theta^k(1-\theta)^{n-k}$. So the posterior has a density on $(0,1)$ that is a constant multiple of
+  $$\theta^{a-1}(1-\theta)^{b-1}\cdot\theta^k(1-\theta)^{n-k}=\theta^{a+k-1}(1-\theta)^{b+n-k-1}.$$
+  By [[ana.gamma.beta]] the integral of this function is finite and positive, and the constant that gives the total mass $1$ is that of the Beta law with the parameters $a+k$ and $b+n-k$. If one is told only the number $k$ of heads, $p_\theta$ has the additional factor $\binom nk$. It cancels in the posterior.
+
+  *Step 3.* Part (c) holds. By [[ana.gamma.beta]] and $\Gamma(x+1)=x\Gamma(x)$ from [[ana.gamma.integral]] the mean is
+  $$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}\cdot\frac{\Gamma(a+1)\Gamma(b)}{\Gamma(a+b+1)}=\frac a{a+b}.$$
+  Apply this to the parameters $a+k$ and $b+n-k$, whose sum is $a+b+n$. The formula with the weights follows, since $\frac{a+b}{a+b+n}\cdot\frac a{a+b}=\frac a{a+b+n}$ and $\frac n{a+b+n}\cdot\frac kn=\frac k{a+b+n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.bayes
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the parameter and the observation in either order.
+- atom: ana.gamma.integral
+  capability: apply
+  reason: Use the functional equation of the Gamma function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The posterior is a conditional law
+- id: s2
+  output: Part (b) holds.
+  title: The Beta law after the tosses
+- id: s3
+  output: Part (c) holds.
+  title: The mean
+  after:
+  - s2
+hypotheses:
+- hypothesis: the density is measurable in both variables together
+  used_in:
+  - s1
+- hypothesis: a and b are positive
+  used_in:
+  - s2
+  - s3

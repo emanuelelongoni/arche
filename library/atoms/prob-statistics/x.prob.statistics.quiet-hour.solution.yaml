@@ -1,0 +1,55 @@
+id: x.prob.statistics.quiet-hour.solution
+kind: solution
+cluster: prob-statistics
+status: draft
+title: Each call misses the first hour
+gist: Given the total number of calls, each call falls into the first hour with the chance one over the number of
+  hours.
+body: |-
+  *The answer*
+
+  $\bigl(1-\frac1n\bigr)^T$.
+
+  *The argument*
+
+  *Step 1.* The sum $T$ is sufficient, and one can take $\kappa(x)=\dfrac{t!}{n^t\,x_1!\cdots x_n!}$ for $x=(x_1,\ldots,x_n)$ with the sum $t$. The probability of $x$ is
+  $$\prod_{i=1}^ne^{-\lambda}\frac{\lambda^{x_i}}{x_i!}=e^{-n\lambda}\lambda^t\cdot\frac1{x_1!\cdots x_n!}.$$
+  This is a product as in [[prob.statistics.sufficient]] with $h(x)=\frac1{x_1!\cdots x_n!}$. By the multinomial theorem the sum of $h(x)$ over all $x$ with the sum $t$ is $\frac{(1+\cdots+1)^t}{t!}=\frac{n^t}{t!}$. Dividing by it gives $\kappa$.
+
+  *Step 2.* The average of $S$ is $\bar S(t)=\bigl(1-\frac1n\bigr)^t$. It is the sum of $\kappa(x)$ over all $x$ with the sum $t$ and $x_1=0$. By the multinomial theorem for $n-1$ variables it equals
+  $$\frac{t!}{n^t}\cdot\frac{(n-1)^t}{t!}=\Bigl(1-\frac1n\Bigr)^t.$$
+
+  *Step 3.* The estimator $\bigl(1-\frac1n\bigr)^T$ is unbiased for $e^{-\lambda}$ and has a smaller mean square error than $S$ for every $\lambda>0$. Since $E_\lambda(S)=P(X_1=0)=e^{-\lambda}$, it is unbiased by (a) of [[prob.statistics.rao-blackwell]]. For $T=1$ its value is $1-\frac1n$, which is neither $0$ nor $1$, because $n\ge2$. So it differs from $S$ on the event $T=1$, which has a positive probability. By (b) of the theorem the error is smaller. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.statistics.quiet-hour
+requires:
+- atom: prob.statistics.sufficient
+  capability: apply
+  reason: See that the total number is sufficient.
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+  reason: Average the crude estimator.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum $T$ is sufficient, and one can take $\kappa(x)=\dfrac{t!}{n^t\,x_1!\cdots x_n!}$ for $x=(x_1,\ldots,x_n)$
+    with the sum $t$.
+  title: The total number is sufficient
+- id: s2
+  output: The average of $S$ is $\bar S(t)=\bigl(1-\frac1n\bigr)^t$.
+  title: The average
+  after:
+  - s1
+- id: s3
+  output: The estimator $\bigl(1-\frac1n\bigr)^T$ is unbiased for $e^{-\lambda}$ and has a smaller mean square error
+    than $S$ for every $\lambda>0$.
+  title: The error is smaller
+  after:
+  - s2

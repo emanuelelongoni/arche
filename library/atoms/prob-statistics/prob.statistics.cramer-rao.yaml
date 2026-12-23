@@ -1,0 +1,40 @@
+id: prob.statistics.cramer-rao
+kind: statement
+cluster: prob-statistics
+status: draft
+title: A lower bound for the variance
+gist: If the densities change smoothly with the parameter, no unbiased estimator can have a variance below the reciprocal
+  of the information.
+body: |-
+  Let $\Theta\subseteq\mathbb R$ be an open interval, and let $(P_\theta)_{\theta\in\Theta}$ have the densities $p_\theta$ for a $\sigma$-finite measure $\mu$ on $\mathcal X$. Let $S:\mathcal X\to\mathbb R$ be measurable with $E_\theta(S^2)<\infty$ for all $\theta$. Suppose:
+
+  (1) The set $\{x:p_\theta(x)>0\}$ is the same for all $\theta$.
+
+  (2) For every $x$ the function $\theta\mapsto p_\theta(x)$ is differentiable on $\Theta$, with the derivative $p'_\theta(x)$.
+
+  (3) For every $\theta_0\in\Theta$ there are an open interval $U\subseteq\Theta$ around $\theta_0$ and a measurable $H\ge0$ with $|p'_\theta(x)|\le H(x)$ for all $\theta\in U$ and all $x$, and $\int(1+|S|)H\,d\mu<\infty$.
+
+  The *score* is $\ell_\theta(x)=\frac{p'_\theta(x)}{p_\theta(x)}$ where $p_\theta(x)>0$, and $0$ elsewhere. The *information* is $I(\theta)=E_\theta(\ell_\theta^2)\in[0,\infty]$.
+
+  (a) (Cramér and Rao) The function $m(\theta)=E_\theta(S)$ is differentiable. If $0<I(\theta)<\infty$, then
+  $$\operatorname{Var}_\theta(S)\ge\frac{m'(\theta)^2}{I(\theta)}.$$
+  In particular $\operatorname{Var}_\theta(S)\ge\frac1{I(\theta)}$ if $S$ is unbiased for $\theta$.
+
+  (b) If $0<I(\theta)<\infty$, equality holds in (a) if and only if there is a real number $c$ with $S-m(\theta)=c\,\ell_\theta$ almost surely under $P_\theta$.
+
+  (c) Suppose that (1), (2) and (3) hold for one observation with $S=0$, and that $I(\theta)<\infty$. Then the score of $n$ independent observations is $\ell_\theta(x_1)+\cdots+\ell_\theta(x_n)$ almost surely under $P_\theta$, and their information is $n\,I(\theta)$.
+
+  *An example*
+
+  One toss of a coin with the chance $\theta\in(0,1)$ for heads has the score $\frac1\theta$ for heads and $-\frac1{1-\theta}$ for tails. The information is $\frac1\theta+\frac1{1-\theta}=\frac1{\theta(1-\theta)}$. For $n$ tosses the bound for unbiased estimators of $\theta$ is $\frac{\theta(1-\theta)}n$. The proportion of heads is unbiased and has exactly this variance.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know densities and estimators.
+parts:
+- id: an-example
+  title: An example

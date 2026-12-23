@@ -1,0 +1,18 @@
+id: prob.statistics.stein-lemma
+kind: statement
+cluster: prob-statistics
+status: draft
+title: Integration by parts for the normal distribution
+gist: For a normal variable, multiplying a function by the deviation from the mean has the same average effect as
+  differentiating it.
+body: |-
+  (Stein) Let $Z$ be normally distributed with the mean $m$ and the variance $s^2>0$, which means that it has the density $f(z)=\frac1{s\sqrt{2\pi}}e^{-(z-m)^2/(2s^2)}$. Let $g:\mathbb R\to\mathbb R$ be differentiable with a continuous derivative and $E|g'(Z)|<\infty$. Then $(Z-m)g(Z)$ is integrable, and
+  $$E\bigl((Z-m)g(Z)\bigr)=s^2E\bigl(g'(Z)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know expectations.

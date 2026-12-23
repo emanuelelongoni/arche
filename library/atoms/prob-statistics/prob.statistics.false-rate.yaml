@@ -1,0 +1,17 @@
+id: prob.statistics.false-rate
+kind: refuted-claim
+cluster: prob-statistics
+status: draft
+title: Is one over n always the limit?
+gist: Perhaps the variance of an unbiased estimator can never fall faster than one divided by the number of observations.
+body: Let $(P_\theta)_{\theta>0}$ be a model with densities $p_\theta$ on $\mathbb R$. For every $\theta>0$ there
+  is $c>0$ such that for all $n\ge1$ every unbiased estimator $S$ for $\theta$ from $n$ independent observations
+  satisfies $\operatorname{Var}_\theta(S)\ge\frac cn$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.cramer-rao
+  capability: read
+  reason: Know the lower bound for smooth families.

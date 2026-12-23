@@ -1,0 +1,57 @@
+id: prob.statistics.stein-lemma.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: Write the function as an integral of its derivative
+gist: The tails of the normal density multiplied by the deviation have the density itself as their integral.
+body: |-
+  *The idea*
+
+  Since $-s^2f'(z)=(z-m)f(z)$, the claim is an integration by parts. To avoid limits at infinity, write $g(z)-g(m)$ as an integral and exchange the order.
+
+  *The argument*
+
+  *Step 1.* For all real $u$ we have $\int_u^\infty(z-m)f(z)\,dz=s^2f(u)$ and $\int_{-\infty}^u(m-z)f(z)\,dz=s^2f(u)$. The function $-s^2f$ has the derivative $(z-m)f(z)$, and $f(z)\to0$ for $z\to\pm\infty$.
+
+  *Step 2.* The variable $(Z-m)(g(Z)-g(m))$ is integrable, and its expectation is $s^2E(g'(Z))$. For $z>m$ we have $g(z)-g(m)=\int_m^zg'(u)\,du$. By [[ana.measure.fubini]] and the first step
+  $$\int_m^\infty(z-m)f(z)\int_m^zg'(u)\,du\,dz=\int_m^\infty g'(u)\int_u^\infty(z-m)f(z)\,dz\,du=s^2\int_m^\infty g'(u)f(u)\,du.$$
+  The exchange is allowed. With $|g'|$ in place of $g'$ all functions are nonnegative, the exchange is always correct, and the result is at most $s^2E|g'(Z)|<\infty$. For $z<m$ we have $g(z)-g(m)=-\int_z^mg'(u)\,du$, and in the same way
+  $$\int_{-\infty}^m(m-z)f(z)\int_z^mg'(u)\,du\,dz=\int_{-\infty}^mg'(u)\int_{-\infty}^u(m-z)f(z)\,dz\,du=s^2\int_{-\infty}^mg'(u)f(u)\,du.$$
+  The sum of the two results is $s^2E(g'(Z))$.
+
+  *Step 3.* The lemma holds. The variable $(Z-m)g(m)$ is integrable and has the expectation $0$. Add it to the variable in the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.stein-lemma
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange two integrals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all real $u$ we have $\int_u^\infty(z-m)f(z)\,dz=s^2f(u)$ and $\int_{-\infty}^u(m-z)f(z)\,dz=s^2f(u)$.
+  title: The tails
+- id: s2
+  output: The variable $(Z-m)(g(Z)-g(m))$ is integrable, and its expectation is $s^2E(g'(Z))$.
+  title: The function without its value at the mean
+  after:
+  - s1
+- id: s3
+  output: The lemma holds.
+  title: The constant
+  after:
+  - s2
+hypotheses:
+- hypothesis: g has a continuous derivative
+  used_in:
+  - s2
+- hypothesis: the expectation of |g'(Z)| is finite
+  used_in:
+  - s2

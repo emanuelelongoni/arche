@@ -1,0 +1,32 @@
+id: prob.statistics.false-rate.witness
+kind: witness
+cluster: prob-statistics
+status: draft
+title: The largest observation
+gist: For uniform observations on an interval of unknown length the largest one is much closer to the end than one
+  divided by the root of their number.
+body: |-
+  Let $p_\theta(x)=\frac1\theta$ for $0\le x\le\theta$ and $p_\theta(x)=0$ otherwise. Let $M$ be the largest of $n$ independent observations. For $0\le x\le\theta$ we have $P_\theta(M\le x)=\bigl(\frac x\theta\bigr)^n$. So $M$ has the density $\frac{nx^{n-1}}{\theta^n}$ on $[0,\theta]$, and
+  $$E_\theta(M)=\frac n{n+1}\theta,\qquad E_\theta(M^2)=\frac n{n+2}\theta^2.$$
+  The estimator $S=\frac{n+1}nM$ is unbiased for $\theta$, and
+  $$\operatorname{Var}_\theta(S)=\Bigl(\frac{(n+1)^2}{n(n+2)}-1\Bigr)\theta^2=\frac{\theta^2}{n(n+2)}.$$
+  If the claim were true, we would have $\frac{\theta^2}{n+2}\ge c>0$ for all $n$. This is false for large $n$.
+
+  *What is true*
+
+  The bound in [[prob.statistics.cramer-rao]] needs that the set where the density is positive does not depend on the parameter. Here this set is $[0,\theta]$, and a single observation can exclude all smaller parameters with certainty.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.statistics.false-rate
+requires:
+- atom: prob.statistics.false-rate
+  capability: read
+  reason: Test the claim on uniform distributions.
+- atom: prob.statistics.cramer-rao
+  capability: recognise
+  reason: See which condition fails.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,30 @@
+id: prob.statistics.bayes-consistent
+kind: statement
+cluster: prob-statistics
+status: draft
+title: The posterior finds the truth
+gist: If finitely many laws are possible and the true one was not excluded at the beginning, the observations will
+  make it almost certain.
+body: |-
+  Let $\Theta$ be finite, and let the laws $P_\theta$ on $\mathcal X$ have the densities $p_\theta$ for a $\sigma$-finite measure $\mu$. Let $\pi(\theta)\ge0$ for $\theta\in\Theta$ be numbers with the sum $1$. Let $\theta_0\in\Theta$ with $\pi(\theta_0)>0$ and $P_\theta\ne P_{\theta_0}$ for all $\theta\ne\theta_0$. Let $X_1,X_2,\ldots$ be independent with the law $P_{\theta_0}$. The posterior weight of $\theta_0$ after $n$ observations is
+  $$\pi_n(\theta_0)=\frac{\pi(\theta_0)\,p_{\theta_0}(X_1)\cdots p_{\theta_0}(X_n)}{\sum_{\theta\in\Theta}\pi(\theta)\,p_\theta(X_1)\cdots p_\theta(X_n)}.$$
+  Then $\pi_n(\theta_0)\to1$ almost surely. With the affinity $\rho_\theta<1$ of $P_{\theta_0}$ and $P_\theta$,
+  $$E\bigl(1-\pi_n(\theta_0)\bigr)\le\sum_{\theta\ne\theta_0}\sqrt{\frac{\pi(\theta)}{\pi(\theta_0)}}\;\rho_\theta^n.$$
+
+  *Both conditions are needed*
+
+  If $\pi(\theta_0)=0$, the posterior weight of $\theta_0$ is $0$ as long as it is defined, whatever is observed. If $P_\theta=P_{\theta_0}$ for some $\theta\ne\theta_0$ with $\pi(\theta)>0$, the quotient of the posterior weights of $\theta$ and $\theta_0$ is almost surely the same as before the observations.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.bayes
+  capability: read
+  reason: Know the prior and the posterior.
+- atom: prob.statistics.affinity
+  capability: read
+  reason: Know the affinity of two laws.
+parts:
+- id: both-conditions-are-needed
+  title: Both conditions are needed

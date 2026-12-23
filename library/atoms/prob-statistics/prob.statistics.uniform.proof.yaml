@@ -1,0 +1,57 @@
+id: prob.statistics.uniform.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: A grid of equal steps in height
+gist: Points are chosen so that the function rises by at most a small amount between two of them, and monotony controls
+  everything between.
+body: |-
+  *The idea*
+
+  Divide the height, not the line. A jump of $F$ is no obstacle, because the left limits are controlled too.
+
+  *The argument*
+
+  *Step 1.* For every integer $j\ge2$ there are real numbers $t_1\le\cdots\le t_{j-1}$ with $F(t_i-)\le\frac ij\le F(t_i)$. Let $t_i$ be the greatest lower bound of the set of all $t$ with $F(t)\ge\frac ij$. This set is not empty and has a lower bound, because $F$ has the limits $1$ and $0$ at $\infty$ and $-\infty$. As $F$ is continuous from the right, $F(t_i)\ge\frac ij$. For $t<t_i$ we have $F(t)<\frac ij$, so $F(t_i-)\le\frac ij$.
+
+  *Step 2.* Part (a) holds, where $D$ is the set of all points $t_i$ for all $j\ge2$. Fix $j$, and let $\varepsilon_n$ be the greatest of the numbers $|G_n(t_i)-F(t_i)|$ and $|G_n(t_i-)-F(t_i-)|$ for $1\le i\le j-1$. Then $\varepsilon_n\to0$. Let $t$ be real. If $t_i\le t<t_{i+1}$ for some $i$ with $1\le i\le j-2$, then
+  $$G_n(t)\le G_n(t_{i+1}-)\le F(t_{i+1}-)+\varepsilon_n\le\frac{i+1}j+\varepsilon_n\le F(t)+\frac1j+\varepsilon_n,$$
+  $$G_n(t)\ge G_n(t_i)\ge F(t_i)-\varepsilon_n\ge\frac ij-\varepsilon_n\ge F(t)-\frac1j-\varepsilon_n.$$
+  The last inequality in the first line holds because $F(t)\ge F(t_i)\ge\frac ij$, and the last one in the second line because $F(t)\le F(t_{i+1}-)\le\frac{i+1}j$. For $t<t_1$ the first line holds with $i=0$, and $G_n(t)\ge0\ge F(t)-\frac1j$. For $t\ge t_{j-1}$ the second line holds with $i=j-1$, and $G_n(t)\le1\le F(t)+\frac1j$. So $\sup_t|G_n(t)-F(t)|\le\frac1j+\varepsilon_n$, and this is less than $\frac2j$ for all large $n$. As $j$ was arbitrary, (a) follows.
+
+  *Step 3.* Part (b) holds. By (a) it is enough to show $G_n(t-)\to F(t-)=F(t)$ for every $t$. For $\delta>0$ we have $G_n(t-\delta)\le G_n(t-)\le G_n(t)$. The outer terms tend to $F(t-\delta)$ and $F(t)$. Since $F$ is continuous, $F(t-\delta)$ is as close to $F(t)$ as we like for small $\delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.uniform
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every integer $j\ge2$ there are real numbers $t_1\le\cdots\le t_{j-1}$ with $F(t_i-)\le\frac ij\le
+    F(t_i)$.
+  title: The grid
+- id: s2
+  output: Part (a) holds, where $D$ is the set of all points $t_i$ for all $j\ge2$.
+  title: Between two points
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The continuous case
+  after:
+  - s2
+hypotheses:
+- hypothesis: F is a distribution function
+  used_in:
+  - s1
+- hypothesis: the functions converge at the points of D, with their left limits, in part (a)
+  used_in:
+  - s2
+- hypothesis: F is continuous, in part (b)
+  used_in:
+  - s3

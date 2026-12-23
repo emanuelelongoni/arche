@@ -1,0 +1,22 @@
+id: prob.statistics.glivenko
+kind: statement
+cluster: prob-statistics
+status: draft
+title: The data show the whole distribution
+gist: The proportion of observations up to a point converges to its probability, and it does so uniformly for all
+  points.
+body: |-
+  (Glivenko and Cantelli) Let $X_1,X_2,\ldots$ be independent real random variables with the same distribution function $F(t)=P(X_1\le t)$. The *empirical distribution function* is
+  $$F_n(t)=\frac1n\bigl|\{i\le n:X_i\le t\}\bigr|.$$
+  Then almost surely
+  $$\sup_{t\in\mathbb R}|F_n(t)-F(t)|\to0.$$
+
+  No assumption is made on $F$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know distribution functions.

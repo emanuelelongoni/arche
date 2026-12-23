@@ -1,0 +1,24 @@
+id: prob.statistics.affinity
+kind: statement
+cluster: prob-statistics
+status: draft
+title: How fast two laws can be told apart
+gist: The product of the density quotients of independent observations tends to zero, with a speed given by one
+  number between zero and one.
+body: |-
+  Let $P_0$ and $P_1$ be probability measures on $\mathcal X$ with the densities $p_0$ and $p_1$ for a $\sigma$-finite measure $\mu$. Their *affinity* is
+  $$\rho=\int\sqrt{p_0p_1}\,d\mu.$$
+
+  (a) $0\le\rho\le1$, and $\rho=1$ holds if and only if $P_0=P_1$.
+
+  (b) Let $X_1,X_2,\ldots$ be independent with the law $P_0$. Then almost surely $p_0(X_i)>0$ for all $i$. Let
+  $$R_n=\prod_{i=1}^n\frac{p_1(X_i)}{p_0(X_i)}.$$
+  For all $n\ge1$ and $c>0$ we have $E(\sqrt{R_n})=\rho^n$ and $P(R_n\ge c)\le\frac{\rho^n}{\sqrt c}$. If $P_0\ne P_1$, then $R_n\to0$ almost surely.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know densities of independent observations.

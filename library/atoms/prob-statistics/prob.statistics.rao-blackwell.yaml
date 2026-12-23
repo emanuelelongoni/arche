@@ -1,0 +1,25 @@
+id: prob.statistics.rao-blackwell
+kind: statement
+cluster: prob-statistics
+status: draft
+title: Averaging improves an estimator
+gist: An estimator becomes better, and keeps its expectation, if it is averaged over all observations with the same
+  sufficient summary.
+body: |-
+  (Rao and Blackwell) Let $\mathcal X$ be countable, and let $T:\mathcal X\to\mathcal Y$ be sufficient for the model $(P_\theta)_{\theta\in\Theta}$, with $\kappa$ as in [[prob.statistics.sufficient]]. Let $S:\mathcal X\to\mathbb R$ be an estimator with $E_\theta(S^2)<\infty$ for all $\theta$, and let $g:\Theta\to\mathbb R$. For $t\in T(\mathcal X)$ let
+  $$\bar S(t)=\sum_{x:T(x)=t}\kappa(x)S(x)$$
+  if this series converges absolutely, and $\bar S(t)=0$ otherwise. Then $\bar S(T(X))$ is an estimator that does not depend on $\theta$. For every $\theta\in\Theta$ it satisfies:
+
+  (a) $E_\theta\bigl(\bar S(T)\bigr)=E_\theta(S)$. In particular $\bar S(T)$ is unbiased for $g(\theta)$ if $S$ is.
+
+  (b) $E_\theta\bigl((S-g(\theta))^2\bigr)=E_\theta\bigl((\bar S(T)-g(\theta))^2\bigr)+E_\theta\bigl((S-\bar S(T))^2\bigr)$.
+
+  So the mean square error does not increase, and it decreases unless $S=\bar S(T)$ with the probability $1$ under $P_\theta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.sufficient
+  capability: read
+  reason: Know sufficient maps and their conditional probabilities.

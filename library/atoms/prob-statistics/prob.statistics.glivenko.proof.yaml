@@ -1,0 +1,47 @@
+id: prob.statistics.glivenko.proof
+kind: proof
+cluster: prob-statistics
+status: draft
+title: The law of large numbers at countably many points
+gist: The strong law gives convergence at each single point, and countably many points are enough.
+body: |-
+  *The idea*
+
+  For one point $t$ the claim is the law of large numbers. But the exceptional event of probability $0$ depends on $t$, and there are uncountably many $t$. So one has to get along with countably many.
+
+  *The argument*
+
+  *Step 1.* Let $D$ be the countable set for $F$ in (a) of [[prob.statistics.uniform]]; almost surely $F_n(t)\to F(t)$ and $F_n(t-)\to F(t-)$ for all $t\in D$. Fix $t$. The number $F_n(t)$ is the mean of the first $n$ of the independent variables that are $1$ if $X_i\le t$ and $0$ otherwise. They have the expectation $F(t)$ and are bounded. By [[ana.measure.strong-law]] $F_n(t)\to F(t)$ almost surely. In the same way $F_n(t-)$, the proportion of all $i\le n$ with $X_i<t$, converges to $P(X_1<t)=F(t-)$ almost surely. A countable union of events of probability $0$ has the probability $0$.
+
+  *Step 2.* Almost surely $\sup_t|F_n(t)-F(t)|\to0$. For each outcome $F_n$ is a distribution function, namely that of a number chosen from $X_1,\ldots,X_n$ with the chance $\frac1n$ for each index. So (a) of [[prob.statistics.uniform]] applies to every outcome for which the convergence in the first step holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.statistics.glivenko
+requires:
+- atom: prob.statistics.uniform
+  capability: apply
+  reason: Reduce uniform convergence to countably many points.
+- atom: ana.measure.strong-law
+  capability: apply
+  reason: Obtain convergence of proportions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $D$ be the countable set for $F$ in (a) of [[prob.statistics.uniform]]; almost surely $F_n(t)\to F(t)$
+    and $F_n(t-)\to F(t-)$ for all $t\in D$.
+  title: Countably many points
+- id: s2
+  output: Almost surely $\sup_t|F_n(t)-F(t)|\to0$.
+  title: All points
+  after:
+  - s1
+hypotheses:
+- hypothesis: the observations are independent with the same distribution
+  used_in:
+  - s1

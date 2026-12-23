@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  An *orientation* of $T_pM$ is a class of bases whose changes of basis have positive determinants. Along a loop an orientation of $T_pM$ is carried back to $T_pM$, for example by parallel transport. We use the known fact that $M$ is orientable if and only if every loop preserves orientations. If a loop is changed by a homotopy through loops, this property does not change, since the determinant of the parallel transport around the loop is $\pm1$ and depends continuously on the loop, first for piecewise smooth homotopies and then in general by approximation.
+  An *orientation* of $T_pM$ is a class of bases whose changes of basis have positive determinants. Along a loop an orientation of $T_pM$ is carried back to $T_pM$, for example by parallel transport. We use the known fact that $M$ is orientable if and only if every loop preserves orientations. If a loop is changed by a homotopy through loops, this property does not change. For the pairs of a point of $M$ and an orientation of its tangent space form a covering of $M$ with two sheets, and a loop preserves orientations exactly if its lifts to this covering are closed. Lift the homotopy. The two ends of the lifted loops move along lifts of one and the same path, and by [[top.coverings.unique-lift]] they are always equal or always different.
 
   Two loops belong to the same *class* if there is a homotopy through loops between them. The base point may move.
 
@@ -47,6 +47,12 @@ requires:
 - atom: geo.riemannian.exponential
   capability: apply
   reason: Move the loop in the direction of a field.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift a homotopy of loops to the covering by orientations.
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Compare the two ends of the lifted loops.
 parts:
 - id: idea
   title: The idea
@@ -82,3 +88,10 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Riemannian/Synge.lean
+  declaration: Arche.Lessons.Riemannian.Synge.main
+  scope: Both parts for compact connected smooth Riemannian manifolds, with the shortest loop, the second variation
+    and the count of the eigenvalues of the parallel transport as in the prose. That a homotopy of loops preserves
+    the behaviour on orientations is proved, as in the text, by lifting to TauCeti's double covering of M by orientations
+    (M is orientable iff it has a continuous section).

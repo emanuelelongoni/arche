@@ -46,3 +46,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Homological/Lifting.lean
+  declaration: Arche.Lessons.Homological.Lifting.certificate
+  scope: Both parts, with the degree-by-degree construction of the prose (values in a kernel, which is the image
+    of the next module, then a lift from a projective module), for a complex of projectives and an exact sequence
+    of modules over a commutative ring in arbitrary universes. Tor and Ext are defined as the homology of P ⊗ N
+    and Hom(P,N), as in the definition atom; all lifts of a map induce the same maps on them by the homotopy, the
+    induced maps respect identities and compositions, and for two resolutions of one module they are bijective.
+    The two definitions are compared with Mathlib's Tor' and Abelian.Ext in Comparison.lean (tor_mathlib, ext_mathlib),
+    for modules in the universe of the ring.

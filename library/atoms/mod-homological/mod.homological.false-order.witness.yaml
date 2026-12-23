@@ -11,7 +11,9 @@ body: |-
 
   *What is true*
 
-  The Koszul complexes for both orders are isomorphic, so its homology vanishes in positive degrees for both. If $S$ is graded, $M$ is a graded module with finitely many generators and the $x_i$ are homogeneous of positive degree, then conversely the vanishing implies that the sequence is regular. So in this case the order does not matter.
+  The Koszul complexes for both orders are isomorphic: send $m\,e_I$ to $\pm m\,e_{I'}$, where $I'$ is the set of the new places of the elements with places in $I$, and the sign is that of the permutation that sorts them. So for a regular sequence the homology vanishes in positive degrees for both orders.
+
+  Let now $S$ be graded, $M=\bigoplus_{d\ge0}M_d$ a graded module and the $x_i$ homogeneous of positive degree. Then conversely the vanishing implies that the sequence is regular. Let $K$ and $K'$ be the complexes for $x_1,\ldots,x_n$ and $x_1,\ldots,x_{n-1}$. By the long sequence in the proof of [[mod.homological.koszul]] the multiplication by $x_n$ is surjective on $H_p(K')$ for $p\ge1$, as $H_p(K)=0$, and injective on $H_0(K')=M/(x_1M+\cdots+x_{n-1}M)$, as $H_1(K)=0$. The module $H_p(K')$ is graded with a least degree if it is not $0$, and $x_n$ raises degrees. So the surjectivity gives $H_p(K')=0$ for $p\ge1$. By induction $x_1,\ldots,x_{n-1}$ is regular, and the injectivity adds $x_n$. So in this case the order does not matter.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -21,6 +23,19 @@ requires:
 - atom: mod.homological.false-order
   capability: read
   reason: Test the claim on polynomials in three variables.
+- atom: mod.homological.koszul
+  capability: apply
+  reason: Its long exact sequence shows when the order does not matter.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Homological/FalseOrder.lean
+  declaration: Arche.Lessons.Homological.FalseOrder.certificate
+  scope: 'Over any field, x, y(1−x), z(1−x) is regular on k[x,y,z] (the second and third elements are treated modulo
+    the variables before them, as in the prose) and its reordering y(1−x), z(1−x), x is not, because z(1−x)·y is
+    a multiple of y(1−x) and y is not. The remarks under "What is true" are proved too: an explicit isomorphism
+    of the Koszul complexes for any permutation, so the homology of both vanishes in positive degrees, and for a
+    module graded by the natural numbers and homogeneous elements of positive degree the vanishing implies regularity,
+    by the long exact sequence and Nakayama''s lemma in graded form. The finiteness of the module is not needed
+    there.'

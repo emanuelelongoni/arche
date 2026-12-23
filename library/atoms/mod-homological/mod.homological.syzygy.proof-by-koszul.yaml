@@ -49,3 +49,13 @@ steps:
   title: Its length
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Homological/SyzygyKoszul.lean
+  declaration: Arche.Lessons.Homological.SyzygyKoszul.certificate
+  scope: 'For a field k, S=k[x_1,…,x_n] and a finitely generated S-module M=⨁M_d with x_iM_d⊆M_{d+1}, a sequence
+    of free modules S^{r_i} with r_i=0 for i>n, with degrees for the basis elements, exact everywhere, all maps
+    preserving degrees. As in the prose: Nakayama''s lemma in graded form, homogeneous elements whose classes are
+    a basis of M/𝔪M, a minimal resolution whose maps have their image in 𝔪F, then F_p⊗k=Tor_p(M,k)≅Tor_p(k,M) by
+    the certificate of mod.homological.balance.proof, which vanishes for p>n because the Koszul resolution of k
+    has no terms there, and F_p=0 by Nakayama. The definitions and the graded lemmas shared with the other proof
+    are in SharedB.lean.'

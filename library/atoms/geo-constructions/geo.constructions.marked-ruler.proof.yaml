@@ -1,0 +1,53 @@
+id: geo.constructions.marked-ruler.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: Two isosceles triangles
+gist: The segments OB, OC and CD have the same length, so all angles of the figure are multiples of the angle at
+  D.
+body: |-
+  *The idea*
+
+  Let $\alpha$ be the angle at $D$. As $CD=CO$, the angle $COD$ is $\alpha$ too, so $\angle OCB=2\alpha$. As $OC=OB$, also $\angle OBC=2\alpha$. Then the angle $AOB$ is the outer angle of the triangle $DOB$ at $O$, and it is $\alpha+2\alpha$. The calculation makes this exact and shows that there is only one figure.
+
+  *The argument*
+
+  Let $O=(0,0)$, $A=(1,0)$ and $B=(\cos\theta,\sin\theta)$ with $\sin\theta>0$.
+
+  *Step 1.* The pairs $C$, $D$ with $C\in\Gamma$ above the line $OA$, with $D$ on this line on the other side of $O$ than $A$ and with $CD=1$ are the pairs
+  $$D=(-2\cos\alpha,0),\qquad C=(-\cos\alpha,\sin\alpha)\qquad\text{with }0<\alpha<\frac\pi2.$$
+  These have the properties. Conversely let $D=(-d,0)$ with $d>0$. As $CO=CD=1$, $C$ has the first coordinate $-\frac d2$. As $C$ is on $\Gamma$ and above the line, there is exactly one $\alpha$ with $0<\alpha<\frac\pi2$ and $C=(-\cos\alpha,\sin\alpha)$, and $d=2\cos\alpha$. If $C$ is strictly between $D$ and $B$, it is above the line, since $B$ is.
+
+  *Step 2.* For such a pair $C$ is strictly between $D$ and $B$ if and only if $\alpha=\frac\theta3$. The points beyond $C$ on the ray from $D$ through $C$ are $D+s(\cos\alpha,\sin\alpha)$ with $s>1$. The square of the distance from $O$ is
+  $$4\cos^2\alpha-4s\cos^2\alpha+s^2=1+(s-1)(s+1-4\cos^2\alpha).$$
+  So the ray meets $\Gamma$ beyond $C$ if and only if $s=4\cos^2\alpha-1>1$, which means $\alpha<\frac\pi4$. The point is then
+  $$\bigl(4\cos^3\alpha-3\cos\alpha,\ (4\cos^2\alpha-1)\sin\alpha\bigr)=(\cos3\alpha,\sin3\alpha).$$
+  Here $0<3\alpha<\frac{3\pi}4$. So it is $B$ if and only if $3\alpha=\theta$. As $\theta<\frac{3\pi}4$, the number $\alpha=\frac\theta3$ satisfies $\alpha<\frac\pi4$. So there is exactly one pair.
+
+  *Step 3.* The angle $ODB$ is $\frac\theta3$. The ray from $D$ to $O$ has the direction $(1,0)$, and the ray from $D$ to $B$ has the direction $(\cos\alpha,\sin\alpha)$ with $\alpha=\frac\theta3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.marked-ruler
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The pairs $C$, $D$ with $C\in\Gamma$ above the line $OA$, with $D$ on this line on the other side of $O$
+    than $A$ and with $CD=1$ are the pairs $D=(-2\cos\alpha,0),\qquad C=(-\cos\alpha,\sin\alpha)\qquad\text{with
+    }0<\alpha<\frac\pi2$.
+  title: The figure in coordinates
+- id: s2
+  output: For such a pair $C$ is strictly between $D$ and $B$ if and only if $\alpha=\frac\theta3$.
+  title: The point B on the line
+  after:
+  - s1
+- id: s3
+  output: The angle $ODB$ is $\frac\theta3$.
+  title: The angle
+  after:
+  - s2

@@ -1,0 +1,22 @@
+id: geo.constructions.ruler-only
+kind: statement
+cluster: geo-constructions
+status: draft
+title: What a ruler alone cannot do
+gist: Without a compass one can neither halve a segment nor find the centre of a circle that is already drawn.
+body: |-
+  (a) Let $A$ and $B$ be two different points. The midpoint of $AB$ cannot be constructed from $\{A,B\}$ with a ruler.
+
+  (b) (Hilbert) Let a circle $\Gamma$ be drawn. Its centre cannot be constructed from the empty set of points with a ruler.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.ruler
+  capability: read
+  reason: Know what a construction with free choices is.
+relations:
+- relation: contrasts-with
+  target: geo.constructions.poncelet-steiner
+  reason: With one circle and its centre a ruler can do everything.

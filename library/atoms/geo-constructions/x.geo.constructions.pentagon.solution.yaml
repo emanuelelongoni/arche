@@ -1,0 +1,46 @@
+id: x.geo.constructions.pentagon.solution
+kind: solution
+cluster: geo-constructions
+status: draft
+title: The two cosines of the pentagon
+gist: The cosines for one and two fifths of the full angle have a simple sum and a simple product.
+body: |-
+  *The answer*
+
+  (a) The equation is $x^2+x-1=0$. The circle around $\bigl(-\frac12,0\bigr)$ through $(0,1)$ marks $x$ as the positive number. (b) Two fifths of the full angle minus one third of it are one fifteenth.
+
+  *The argument*
+
+  *Step 1.* The number $x$ is the positive root of $x^2+x-1=0$. Let $c_k=2\cos\frac{2\pi k}5$. The real parts of the five numbers $e^{2\pi ik/5}$ have the sum $0$, so $1+c_1+c_2=0$. And $c_1c_2=c_3+c_1=c_2+c_1=-1$. So $c_1$ and $c_2$ are the roots of $x^2+x-1=0$. As $\frac{2\pi}5<\frac\pi2$, $c_1>0$, and $c_2=-\frac1{c_1}<0$.
+
+  *Step 2.* The circle around $\bigl(-\frac12,0\bigr)$ through $(0,1)$ meets the horizontal axis in $(c_1,0)$ and $(c_2,0)$. By [[geo.constructions.carlyle]] with $s=-1$ and $q=-1$ one takes the circle with the diameter from $(0,1)$ to $(-1,-1)$. Its centre is $\bigl(-\frac12,0\bigr)$.
+
+  *Step 3.* The vertex of the pentagon at the angle $2\cdot\frac{2\pi}5$ and the vertex of the triangle at the angle $\frac{2\pi}3$ are neighbouring vertices of a regular polygon with $15$ sides. The difference of the angles is $2\pi\bigl(\frac25-\frac13\bigr)=\frac{2\pi}{15}$. Both angles are multiples of $\frac{2\pi}{15}$, with the factors $6$ and $5$. Carry the distance of these two points around the circle to get all vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.constructions.pentagon
+requires:
+- atom: geo.constructions.carlyle
+  capability: apply
+  reason: Write down the circle for the equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $x$ is the positive root of $x^2+x-1=0$.
+  title: The equation
+- id: s2
+  output: The circle around $\bigl(-\frac12,0\bigr)$ through $(0,1)$ meets the horizontal axis in $(c_1,0)$ and
+    $(c_2,0)$.
+  title: The circle
+  after:
+  - s1
+- id: s3
+  output: The vertex of the pentagon at the angle $2\cdot\frac{2\pi}5$ and the vertex of the triangle at the angle
+    $\frac{2\pi}3$ are neighbouring vertices of a regular polygon with $15$ sides.
+  title: Fifteen sides

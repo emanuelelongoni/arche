@@ -1,0 +1,45 @@
+id: geo.constructions.parallel.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: The complete quadrilateral
+gist: Four lines through the ends and the midpoint of the segment determine a point at the same height as P.
+body: |-
+  *The idea*
+
+  In a trapezoid the line through the midpoint of one parallel side and the intersection of the legs also passes through the intersection of the diagonals. Build the trapezoid from its side $AB$ and the vertex $P$.
+
+  *The argument*
+
+  Let $A$ be the origin of the plane and write points as vectors. Then $M=\frac12B$, and $P$ and $B$ form a basis.
+
+  *Step 1.* Mark the following points. Choose any $T=\beta B+\pi P$ with $0<\beta<1$ and $\pi>1$. These points form a nonempty open set. Let $Q$ be the intersection of the lines $AP$ and $BT$, let $X$ be that of $PB$ and $QM$, and let $R$ be that of $AX$ and $QB$.
+
+  *Step 2.* These points exist, and $R=P+\frac{s-1}sB$ with a number $s>1$. So $R\ne P$ lies on the parallel to $AB$ through $P$. The point $B+\frac1{1-\beta}(T-B)=\frac\pi{1-\beta}P$ lies on both $BT$ and $AP$. So $Q=sP$ with $s=\frac\pi{1-\beta}>1$. Let $v=\frac{2(s-1)}{2s-1}$, so that $0<v<1$ and $s(1-v)=1-\frac v2$. Then
+  $$X=(1-v)Q+vM=\Bigl(1-\frac v2\Bigr)P+\frac v2B$$
+  lies on $QM$ and on $PB$. The multiple of $X$ by $\bigl(1-\frac v2\bigr)^{-1}=\frac{2s-1}s$ is
+  $$P+\frac{s-1}sB=\frac1sQ+\frac{s-1}sB,$$
+  and this lies on $QB$. In each of the three pairs the two lines are different. The line $AP$ contains $Q$, and it contains neither $B$ nor $M$ nor $X$. So $BT$ and $AP$ are different, $PB$ and $QM$ meet $AP$ in the different points $P$ and $Q$, and $AX$ and $QB$ meet it in the different points $A$ and $Q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.parallel
+requires:
+- atom: geo.constructions.ruler
+  capability: apply
+  reason: Use one free choice and then only intersections of lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Mark the following points.
+  title: The points
+- id: s2
+  output: These points exist, and $R=P+\frac{s-1}sB$ with a number $s>1$.
+  title: They exist and give the parallel
+  after:
+  - s1

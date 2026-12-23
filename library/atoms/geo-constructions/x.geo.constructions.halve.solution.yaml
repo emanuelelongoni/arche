@@ -1,0 +1,43 @@
+id: x.geo.constructions.halve.solution
+kind: solution
+cluster: geo-constructions
+status: draft
+title: Complete the triangle
+gist: Choose the top of a triangle over the segment, cut it with the parallel, and join the top with the intersection
+  of the diagonals.
+body: |-
+  *The answer*
+
+  Choose a point $T$ on the other side of $CD$ than $AB$. Let $P$ and $Q$ be the points in which $TA$ and $TB$ meet the line $CD$, and let $X$ be the intersection of $AQ$ and $BP$. The line $TX$ meets $AB$ in the midpoint. Without the parallel this is impossible.
+
+  *The argument*
+
+  *Step 1.* The construction can be carried out for every such $T$. Let $T$ be the origin and write points as vectors. As $T$ is not on the line $AB$, $A$ and $B$ form a basis. The line $CD$ is parallel to $AB$ and separates it from $T$. So it consists of the points $rA+r'B$ with $r+r'=k$ for some number $k$ with $0<k<1$. It meets $TA$ in $P=kA$ and $TB$ in $Q=kB$. The points $T$ that are allowed form an open half plane.
+
+  *Step 2.* The line $TX$ meets $AB$ in $\frac12(A+B)$. The point $X=\frac k{1+k}(A+B)$ lies on $AQ$ and on $BP$, since $X=\frac k{1+k}A+\frac1{1+k}Q=\frac k{1+k}B+\frac1{1+k}P$, and the weights have the sum $1$. So $TX$ contains $\frac12(A+B)$, and this is a point of $AB$. By part (a) of [[geo.constructions.ruler-only]] the midpoint cannot be constructed from $A$ and $B$ alone. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.constructions.halve
+requires:
+- atom: geo.constructions.ruler
+  capability: apply
+  reason: Choose one free point and check that every choice in an open set works.
+- atom: geo.constructions.ruler-only
+  capability: apply
+  reason: See that the parallel is necessary.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The construction can be carried out for every such $T$.
+  title: The construction
+- id: s2
+  output: The line $TX$ meets $AB$ in $\frac12(A+B)$.
+  title: It gives the midpoint
+  after:
+  - s1

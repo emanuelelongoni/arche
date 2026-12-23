@@ -1,0 +1,44 @@
+id: geo.constructions.gauss-wantzel.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: When is Euler's function a power of two?
+gist: Factor the number of sides and look at each prime power on its own.
+body: |-
+  *The idea*
+
+  The condition of the theorem is a condition on $\varphi(n)$. This number is a product with one factor for each prime that divides $n$.
+
+  *The argument*
+
+  By [[fld.galois.polygons]] the polygon can be constructed if and only if $\varphi(n)$ is a power of $2$.
+
+  *Step 1.* If $m\ge1$ and $2^m+1$ is a prime, then $m=2^k$ for some $k\ge0$. Otherwise $m=uv$ with an odd number $u>1$. For odd $u$ the number $x^u+1$ is divisible by $x+1$, since $(-1)^u=-1$. With $x=2^v$ we see that $2^v+1$ divides $2^m+1$. And $1<2^v+1<2^m+1$, a contradiction.
+
+  *Step 2.* The number $\varphi(n)$ is a power of $2$ if and only if $n$ has the form in the theorem. Let $n=2^ap_1^{e_1}\cdots p_r^{e_r}$ with different odd primes $p_i$ and $e_i\ge1$. By [[grp.foundations.totient-multiplicative]] $\varphi(n)$ is the product of $\varphi(2^a)$, which is a power of $2$, and of the numbers $p_i^{e_i-1}(p_i-1)$. So it is a power of $2$ if and only if all $e_i=1$ and all $p_i-1$ are powers of $2$. As $p_i\ge3$, $p_i=2^m+1$ with $m\ge1$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.gauss-wantzel
+requires:
+- atom: fld.galois.polygons
+  capability: apply
+  reason: Replace the construction by the condition that $\varphi(n)$ is a power of $2$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Compute $\varphi(n)$ from the prime powers in $n$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m\ge1$ and $2^m+1$ is a prime, then $m=2^k$ for some $k\ge0$.
+  title: Primes that are one more than a power of two
+- id: s2
+  output: The number $\varphi(n)$ is a power of $2$ if and only if $n$ has the form in the theorem.
+  title: Which numbers are possible
+  after:
+  - s1

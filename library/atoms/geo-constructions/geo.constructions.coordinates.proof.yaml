@@ -1,0 +1,71 @@
+id: geo.constructions.coordinates.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: Parallels carry numbers from one axis to the other
+gist: With parallels to the axes and to the two diagonals each operation takes two or three lines.
+body: |-
+  *The idea*
+
+  (Hilbert and von Staudt) A calculation with numbers becomes a drawing in which the numbers are lengths on two axes.
+
+  *The argument*
+
+  "Constructed" means from $S$ with a ruler. A construction may be continued with any point that has been constructed. If two different points of each of two lines are marked, their intersection can be marked. The point $R$ of a parallel depends on a choice, but the parallel does not.
+
+  *Step 1.* Through each constructed point one can draw the parallels to the two axes and to the lines $x+y=0$ and $x-y=0$, and use them as lines through two marked points. By [[geo.constructions.parallel]] this holds for the axes, since $(0,0)$ is the midpoint of the segments from $(-1,0)$ to $(1,0)$ and from $(0,-1)$ to $(0,1)$. If the point lies on the axis itself, there is nothing to do. The parallels through $(1,0)$ and $(0,1)$ meet in $(1,1)$. The line through this point and $(0,0)$ meets the line through $(1,0)$ and $(0,1)$ in the midpoint of these two points. So parallels to $x+y=0$ can be drawn. In the same way $(-1,1)$ gives the midpoint of $(-1,0)$ and $(0,1)$ and the parallels to $x-y=0$.
+
+  *Step 2.* Part (a) holds. If $(x,y)$ is constructed, the parallels to the axes through it give $(x,0)$ and $(0,y)$, and conversely. The parallel to $x+y=0$ through $(0,y)$ meets the horizontal axis in $(y,0)$, and conversely one gets from $(y,0)$ to $(0,y)$. So $(0,y)$ can be constructed if and only if $y\in F$.
+
+  *Step 3.* If $x,y\in F$, then $x+y\in F$ and $-x\in F$. The parallel to $x+y=0$ through $(x,y)$ meets the horizontal axis in $(x+y,0)$. The parallel to $x-y=0$ through $(0,x)$ meets it in $(-x,0)$.
+
+  *Step 4.* If $x,y\in F$, then $xy\in F$, and $\frac1x\in F$ for $x\ne0$. For $x=0$ the first claim is clear. Let $x\ne0$. The line through $(0,0)$ and $(1,y)$ meets the vertical line through $(x,0)$ in $(x,xy)$. The line through $(0,0)$ and $(x,1)$ meets the vertical line through $(1,0)$ in $\bigl(1,\frac1x\bigr)$. Use the second step. As $0,1\in F$, part (b) holds.
+
+  *Step 5.* Part (c) holds. Let $t\in F$ with $t\ge0$, and let $y=\frac{1-t}{1+t}\in F$. The horizontal line through $(0,y)$ meets $\Gamma$ in the point $\bigl(\frac{2\sqrt t}{1+t},y\bigr)$, because
+  $$\frac{4t}{(1+t)^2}+\frac{(1-t)^2}{(1+t)^2}=1.$$
+  So $\frac{2\sqrt t}{1+t}\in F$. Multiply by $\frac{1+t}2\in F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.coordinates
+requires:
+- atom: geo.constructions.parallel
+  capability: apply
+  reason: Draw parallels to a segment whose midpoint is marked.
+- atom: geo.constructions.ruler
+  capability: apply
+  reason: Put constructions one after the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Through each constructed point one can draw the parallels to the two axes and to the lines $x+y=0$ and
+    $x-y=0$, and use them as lines through two marked points.
+  title: Parallels to the axes and the diagonals
+- id: s2
+  output: Part (a) holds.
+  title: Coordinates
+  after:
+  - s1
+- id: s3
+  output: If $x,y\in F$, then $x+y\in F$ and $-x\in F$.
+  title: Sums and negatives
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $x,y\in F$, then $xy\in F$, and $\frac1x\in F$ for $x\ne0$.
+  title: Products and quotients
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: Square roots
+  after:
+  - s1
+  - s2

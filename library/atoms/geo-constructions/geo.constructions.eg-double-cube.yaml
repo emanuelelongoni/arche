@@ -1,0 +1,34 @@
+id: geo.constructions.eg-double-cube
+kind: example
+cluster: geo-constructions
+status: draft
+title: Fold the cube root of two
+gist: The fold brings two given points to places whose coordinates can be written with the cube root of 2.
+body: |-
+  *The fold*
+
+  Take $a=b=0$ and $c=-2$. So $P=(0,1)$ has to come onto the line $y=-1$ and $Q=(-2,0)$ onto the line $x=2$. By [[geo.constructions.origami]] there is exactly one such fold. With $t=\sqrt[3]2=1.2599\ldots$ it is the line
+  $$y=tx-t^2.$$
+
+  *Check*
+
+  The image of $P$ is $(2t,-1)$. The midpoint of $P$ and this point is $(t,0)$, which lies on the line, and the vector $(2t,-2)$ between them is perpendicular to the direction $(1,t)$. The image of $Q$ is $(2,-2t^2)$. The midpoint is $(0,-t^2)$, which lies on the line, and the vector $(4,-2t^2)$ is perpendicular to $(1,t)$, because $4-2t^3=0$.
+
+  *How to read the result*
+
+  The point $P$ comes to lie at the distance $2t=2.5198\ldots$ from the vertical axis. The line meets the horizontal axis in $(t,0)$. A cube with the side $t$ has twice the volume of a cube with the side $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.origami
+  capability: apply
+  reason: Use the theorem for the equation $t^3-2=0$.
+parts:
+- id: the-fold
+  title: The fold
+- id: check
+  title: Check
+- id: how-to-read-the-result
+  title: How to read the result

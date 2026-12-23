@@ -1,0 +1,55 @@
+id: geo.constructions.origami.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: Calculate the mirror images
+gist: Each of the two conditions is one equation for the slope and the height of the line, and one can eliminate
+  the height.
+body: |-
+  *The idea*
+
+  A line has two parameters. Each condition removes one of them. So one expects finitely many folds.
+
+  *The argument*
+
+  *Step 1.* The line $\ell$ is not vertical. The reflection at a vertical line does not change the second coordinate. So it takes $P$ to a point with the second coordinate $1$, and this is not on $g$.
+
+  Let $\ell$ be the line $y=tx+u$. The mirror image of a point $(x_0,y_0)$ at $\ell$ is
+  $$\Bigl(x_0-\frac{2t\,(tx_0-y_0+u)}{1+t^2},\ y_0+\frac{2\,(tx_0-y_0+u)}{1+t^2}\Bigr).$$
+
+  *Step 2.* The image of $P=(a,1)$ lies on $g$ if and only if $u=-at-t^2$. The condition is $1+\frac{2(ta-1+u)}{1+t^2}=-1$. Multiply by $\frac{1+t^2}2$ to get $1+t^2+ta-1+u=0$.
+
+  *Step 3.* If $u=-at-t^2$, the image of $Q=(c,b)$ lies on $h$ if and only if $t^3+at^2+bt+c=0$. The condition is $c-\frac{2t(tc-b+u)}{1+t^2}=-c$. Multiply by $\frac{1+t^2}2$ to get $c(1+t^2)=t(tc-b+u)$, which means $c=t(u-b)$. Insert $u$ to get $c=-at^2-t^3-bt$. Together with the first two steps this proves the theorem.
+
+  *Step 4.* The two examples are right. The function $t^3$ increases, so $t^3=2$ has only one real solution. From $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ with $\varphi=\frac\alpha3$ we get $(2\cos\varphi)^3-3(2\cos\varphi)=2\cos\alpha$. Here $c=-2\cos\alpha\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  The first condition says that $\ell$ touches the parabola with the focus $P$ and the directrix $g$, and the second one says the same for $Q$ and $h$. So the fold finds the common tangents of two parabolas.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.origami
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The line $\ell$ is not vertical.
+  title: No vertical fold
+- id: s2
+  output: The image of $P=(a,1)$ lies on $g$ if and only if $u=-at-t^2$.
+  title: The first condition
+- id: s3
+  output: If $u=-at-t^2$, the image of $Q=(c,b)$ lies on $h$ if and only if $t^3+at^2+bt+c=0$.
+  title: The second condition
+  after:
+  - s2
+- id: s4
+  output: The two examples are right.
+  title: The two examples

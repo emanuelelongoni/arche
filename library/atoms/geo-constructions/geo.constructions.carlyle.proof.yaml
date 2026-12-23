@@ -1,0 +1,35 @@
+id: geo.constructions.carlyle.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: A right angle over the diameter
+gist: A point lies on the circle if and only if it sees the diameter under a right angle.
+body: |-
+  *The idea*
+
+  (Thales) The circle consists of the points from which the diameter is seen under a right angle. The condition for a right angle is an equation.
+
+  *The argument*
+
+  *Step 1.* A point $z$ of the plane lies on the circle with the diameter from $u$ to $v$ if and only if $(z-u)\cdot(z-v)=0$. Let $m=\frac{u+v}2$ and $w=\frac{u-v}2$. Then $(z-u)\cdot(z-v)=(z-m-w)\cdot(z-m+w)=|z-m|^2-|w|^2$, and $|w|$ is the radius.
+
+  *Step 2.* For $u=(0,1)$, $v=(s,q)$ and $z=(x,0)$ the condition is $x(x-s)+(-1)(-q)=0$. This is $x^2-sx+q=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.carlyle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A point $z$ of the plane lies on the circle with the diameter from $u$ to $v$ if and only if $(z-u)\cdot(z-v)=0$.
+  title: The equation of the circle
+- id: s2
+  output: For $u=(0,1)$, $v=(s,q)$ and $z=(x,0)$ the condition is $x(x-s)+(-1)(-q)=0$.
+  title: The points on the axis
+  after:
+  - s1

@@ -1,0 +1,41 @@
+id: geo.constructions.ruler-only.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: Pictures that are distorted but correct
+gist: A projective map takes lines to lines, but it moves midpoints and centres.
+body: |-
+  *The idea*
+
+  A ruler sees only which points lie on which lines. A projective map preserves this. So one looks for a set of points that is the image of points with simple coordinates, and in which the midpoint or the centre is missing.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose $C$ outside the line $AB$, and let $M$ be the set of all points
+  $$\frac{xA+\sqrt2\,yB+zC}{x+\sqrt2\,y+z}\qquad\text{with }x,y,z\in\mathbb Q,\ x+\sqrt2\,y+z\ne0.$$
+  We check the conditions of [[geo.constructions.invariant]]. Each point of the plane is $\xi A+\eta B+\zeta C$ with $\xi+\eta+\zeta=1$. Take rational numbers $x,y,z$ close to $\xi$, $\frac\eta{\sqrt2}$ and $\zeta$. So $M$ is dense. The line through two different points of $M$ with the numbers $(x,y,z)$ and $(x',y',z')$ consists of the points that belong to the real solutions of an equation $ux+vy+wz=0$ with rational $u,v,w$ that are not all $0$. Two such equations that belong to different lines are not proportional. So they have a common rational solution different from $0$, and all common real solutions are multiples of it. If the lines meet, their common point belongs to a multiple of this solution, so it lies in $M$. The points $A$ and $B$ belong to $(1,0,0)$ and $(0,1,0)$. If the midpoint were in $M$, there would be rational numbers with $z=0$ and $x=\sqrt2\,y\ne0$. This is impossible.
+
+  *Step 2.* Part (b) holds. Choose coordinates such that $\Gamma$ is the circle $X^2+Y^2=1$. Let $F$ be the field of the real algebraic numbers, and let $c$ be a transcendental number with $0<c<1$. Let $M$ be the set of all points
+  $$\Bigl(\frac{x+cz}{z+cx},\ \frac{\sqrt{1-c^2}\,y}{z+cx}\Bigr)\qquad\text{with }x,y,z\in F,\ z+cx\ne0.$$
+  We have $(x+cz)^2+(1-c^2)y^2-(z+cx)^2=(1-c^2)(x^2+y^2-z^2)$. So such a point lies on $\Gamma$ if and only if $x^2+y^2=z^2$. Every point $(X,Y)$ of the plane has this form with real numbers $x,y,z$: take $x=X-c$, $y=\sqrt{1-c^2}\,Y$ and $z=1-cX$, for which $z+cx=1-c^2\ne0$. Approximate these numbers by elements of $F$. So $M$ is dense. If $(X,Y)$ is on $\Gamma$, then $x^2+y^2=z^2$, and $z\ne0$, since otherwise $x=y=z=0$. So $\bigl(\frac xz,\frac yz\bigr)$ is on $\Gamma$ and is a limit of points $\bigl(\frac{x'}{z'},\frac{y'}{z'}\bigr)$ on $\Gamma$ with rational $x',y',z'$. The points of $M$ that belong to $(x',y',z')$ lie on $\Gamma$ and converge to $(X,Y)$. So $M\cap\Gamma$ is dense in $\Gamma$. As in the first step, with $F$ in the place of $\mathbb Q$, the set $M$ contains the intersections of its lines. Let $P$ be a point of $\Gamma$ on the line through two points of $M$ with the triples $u$ and $v$ in $F^3$. It belongs to $u$, up to a factor, or to $tu+v$ with a real number $t$ that satisfies an equation $\alpha t^2+\beta t+\gamma=0$ with coefficients in $F$. The coefficients are not all $0$, since a line has at most two points on a circle. So $t$ is algebraic, and $P\in M$. If the centre $(0,0)$ were in $M$, then $x=-cz$ and $y=0$, and $z+cx=(1-c^2)z\ne0$. So $c=-\frac xz$ would be algebraic, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.ruler-only
+requires:
+- atom: geo.constructions.invariant
+  capability: apply
+  reason: Show that the wanted point is outside of a dense set that a ruler cannot leave.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A set without the midpoint
+- id: s2
+  output: Part (b) holds.
+  title: A set without the centre

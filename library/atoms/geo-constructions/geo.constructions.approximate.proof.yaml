@@ -1,0 +1,38 @@
+id: geo.constructions.approximate.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: One right triangle
+gist: The segment is the longest side of a right triangle with the legs 2 and 3 minus the tangent of 30 degrees.
+body: |-
+  *The idea*
+
+  The number $\pi^2=9.8696\ldots$ is close to $\frac{40}3-2\sqrt3=9.8692\ldots$ So the figure is made for its result, and one only has to measure it.
+
+  *The argument*
+
+  *Step 1.* We have $BD^2=\frac{40}3-2\sqrt3$. The triangle $OAC$ has a right angle at $A$, and $OA=1$. So $AC=\tan30°=\frac1{\sqrt3}$. As $CD=3>AC$, the point $A$ lies between $C$ and $D$, and $AD=3-\frac1{\sqrt3}$. The triangle $BAD$ has a right angle at $A$ and $AB=2$. So
+  $$BD^2=4+\Bigl(3-\frac1{\sqrt3}\Bigr)^2=4+9-2\sqrt3+\frac13=\frac{40}3-2\sqrt3.$$
+
+  *Step 2.* We have $0<\pi-BD<6\cdot10^{-5}$. From $1.73205^2<3<1.732051^2$ we get
+  $$9.869231<BD^2<9.869234.$$
+  As $3.141533^2=9.86922959\ldots$ and $3.141534^2=9.86923587\ldots$, we have $3.141533<BD<3.141534$. With $3.141592<\pi<3.141593$ the difference $\pi-BD$ is greater than $5.8\cdot10^{-5}$ and less than $6\cdot10^{-5}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.approximate
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $BD^2=\frac{40}3-2\sqrt3$.
+  title: The length
+- id: s2
+  output: We have $0<\pi-BD<6\cdot10^{-5}$.
+  title: The error
+  after:
+  - s1

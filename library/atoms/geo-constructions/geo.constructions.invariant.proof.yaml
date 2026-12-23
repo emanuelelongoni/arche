@@ -1,0 +1,39 @@
+id: geo.constructions.invariant.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: The opponent stays in the set
+gist: Every free choice may be made inside the dense set, and all other new points lie in it anyway.
+body: |-
+  *The idea*
+
+  A construction must succeed for all choices. So it must also succeed if all choices are made in $M$.
+
+  *The argument*
+
+  We go through the rules by which $p$ can be constructed from $S\subseteq M$, and we suppose that the claim holds for the sets $S\cup\{q\}$ to which a rule refers.
+
+  *Step 1.* The claim passes through the rules (1), (2) and (3). In (1) $p\in S\subseteq M$. In (2) and (3) the point $q$ lies in $M$ by the hypothesis on $M$. So $S\cup\{q\}\subseteq M$, and $p\in M$.
+
+  *Step 2.* The claim passes through the rules (4) and (5). In (4) the open set $U$ contains a point $q$ of $M$, because $M$ is dense. In (5) there is a point $q$ of $M$ in $U\cap\Gamma$. As $p$ can be constructed from $S\cup\{q\}$ for every $q$ that is allowed, it can be constructed for this one. Now $S\cup\{q\}\subseteq M$, so $p\in M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.invariant
+requires:
+- atom: geo.constructions.ruler
+  capability: apply
+  reason: Go through the rules one after the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim passes through the rules (1), (2) and (3).
+  title: The rules without a choice
+- id: s2
+  output: The claim passes through the rules (4) and (5).
+  title: The rules with a choice

@@ -1,0 +1,53 @@
+id: geo.constructions.poncelet-steiner.proof
+kind: proof
+cluster: geo-constructions
+status: draft
+title: Two axes from one circle
+gist: The circle gives two perpendicular axes with units, and then everything is a calculation with square roots.
+body: |-
+  *The idea*
+
+  A diameter is a segment whose midpoint is known. So one can draw parallels to it. From two parallel chords one gets a right angle.
+
+  *The argument*
+
+  Choose the unit of length such that $\Gamma$ has the radius $1$. Let $O\in D$ be its centre. The point $A\in\Gamma$ is chosen freely. Take coordinates with $O=(0,0)$ and $A=(1,0)$. They depend on the choice of $A$, but the points in $D$ and the point $p$ do not.
+
+  *Step 1.* The points $(-1,0)$, $(0,1)$ and $(0,-1)$ can be marked. The line $OA$ meets $\Gamma$ again in $A'=(-1,0)$. Choose any $B=(b_1,b_2)\in\Gamma$ with $b_1>0$ and $b_2>0$. As $O$ is the midpoint of $A'A$, one can draw the parallel to $OA$ through $B$ by [[geo.constructions.parallel]]. It meets $\Gamma$ again in $C=(-b_1,b_2)$. The line $OC$ meets $\Gamma$ again in $B'=(b_1,-b_2)$. The lines $BB'$ and $OA$ meet in $(b_1,0)$, the midpoint of $BB'$. So one can draw the parallel to $BB'$ through $O$. It meets $\Gamma$ in $(0,1)$ and $(0,-1)$.
+
+  *Step 2.* The point $p$ can be constructed. Let $S$ be the set $D$ together with the four points $(\pm1,0)$ and $(0,\pm1)$, and let $F$ be the field of [[geo.constructions.coordinates]] for $S$. By part (a) all points of $D$ have coordinates in $F$. By part (c) $F$ contains the square roots of its nonnegative elements. Suppose that $p_1,\ldots,p_{i-1}$ have coordinates in $F$. Then the figures allowed for $p_i$ have equations with coefficients in $F$. So the coordinates of $p_i$ lie in $F$, by [[fld.draw.cross]] for two lines, [[fld.draw.cut]] for a line and a circle and [[fld.draw.circles]] for two circles. So $p$ has coordinates in $F$. By part (a) it can be constructed from $S$. This holds for every choice of $A$ and $B$, so $p$ can be constructed from $D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.constructions.poncelet-steiner
+requires:
+- atom: geo.constructions.coordinates
+  capability: apply
+  reason: Use that the constructible numbers form a field with square roots.
+- atom: geo.constructions.parallel
+  capability: apply
+  reason: Draw parallels to a diameter, whose midpoint is the centre.
+- atom: fld.draw.cut
+  capability: apply
+  reason: Find the points of a line on a circle without leaving the field.
+- atom: fld.draw.circles
+  capability: apply
+  reason: Find the common points of two circles without leaving the field.
+- atom: fld.draw.cross
+  capability: apply
+  reason: Find the common point of two lines without leaving the field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The points $(-1,0)$, $(0,1)$ and $(0,-1)$ can be marked.
+  title: Two axes
+- id: s2
+  output: The point $p$ can be constructed.
+  title: Every point with ruler and compass
+  after:
+  - s1

@@ -9,7 +9,7 @@ body: |-
   $$\binom Nj\frac{N-j}N=\binom N{j+1}\frac{j+1}N.$$
   So $\pi$ is stationary. The chain is irreducible. By Kac's formula the expected time until the first dog is empty again is $2^N$ if it is empty at the beginning. For $N=100$ this is more than $10^{30}$ steps.
 
-  The expected distance to the mean decreases: $E(X_{t+1})-\frac N2=\bigl(1-\frac2N\bigr)\bigl(E(X_t)-\frac N2\bigr)$. But $X_t$ is alternately even and odd. So the distribution of $X_t$ does not converge.
+  The expectation satisfies $E(X_{t+1})-\frac N2=\bigl(1-\frac2N\bigr)\bigl(E(X_t)-\frac N2\bigr)$. So for $N\ge2$ it tends to $\frac N2$, whatever the beginning is. But $X_t$ is alternately even and odd. So the distribution of $X_t$ does not converge.
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -21,3 +21,9 @@ requires:
 - atom: prob.chains.kac
   capability: apply
   reason: Compute the time until a rare state returns.
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Ehrenfest.lean
+  declaration: Arche.Lessons.MarkovChains.Ehrenfest.ehrenfest
+  scope: For the stated transition matrix proves stochasticity, binomial stationarity, reachability, the return
+    value using Kac as input, the numerical bound, mean drift and nonconvergence by parity. Does not assert monotonicity
+    of expected absolute distance.

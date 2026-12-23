@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are $n\ge1$ and $\varepsilon>0$ with $P_x(T\le n)\ge\varepsilon$ for all $x$. For each of the finitely many $x$ there is a time at which $A$ is reached with positive probability. Take the largest of these times and the least of the probabilities.
+  *Step 1.* There are $n\ge1$ and $\varepsilon>0$ with $P_x(T\le n)\ge\varepsilon$ for all $x$. For each of the finitely many $x$ there is a time at which $A$ is reached with positive probability. Let $n$ be the largest of these times, but at least $1$, and $\varepsilon$ the least of the probabilities.
 
   *Step 2.* We have $P_x(T>jn)\le(1-\varepsilon)^j$, and the claim follows. By [[prob.chains.steps]] (b) $P_x(T>(j+1)n)\le(1-\varepsilon)P_x(T>jn)$: sum over the state at time $jn$. For $jn\le t<(j+1)n$ use $P_x(T>t)\le P_x(T>jn)$. For $\varepsilon<1$ let $\theta=(1-\varepsilon)^{1/n}$ and $c=\frac1{1-\varepsilon}$. For $\varepsilon=1$ any $\theta$ with $0<\theta<1$ and $c=\theta^{-n}$ will do. The sum of $c\,\theta^t$ is finite. For the first $t\ge1$ make one step and start afresh. $\blacksquare$
 source:
@@ -37,3 +37,9 @@ steps:
   title: Many blocks
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/MarkovChains/HittingFinite.lean
+  declaration: Arche.Lessons.MarkovChains.HittingFinite.geometric
+  scope: Positive paths give a uniform block bound, iterated by cutting the avoidance sum, then converted to geometric
+    decay and summability for both time conventions. The block length is at least one even when all starting states
+    are targets.

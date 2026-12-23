@@ -60,9 +60,8 @@ references:
 - grp.linear.false-double-cosets-equal-size
 annotations:
   related_uses:
-  - '[[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.linear.false-double-cosets-equal-size]], of
-    which (a) is the witness; the double cosets of the upper triangular matrices in a general linear group
-    are [[grp.linear.bruhat]].'
+  - '[[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.linear.false-double-cosets-equal-size]], of which
+    (a) is the witness; the double cosets of the upper triangular matrices in a general linear group are [[grp.linear.bruhat]].'
 title: Counting double cosets by fixed cosets
 gist: Both examples have two double cosets, of sizes $2,4$ and $8,16$ respectively.
 requires:
@@ -123,3 +122,9 @@ parts:
 - id: argument
   title: The argument
   reason: The two averages give the counts before the sizes are checked.
+lean:
+  path: lean/Arche/Lessons/IterationOne/FixedCosets.lean
+  declaration: Arche.Lessons.IterationOne.FixedCosets.four
+  scope: Theorems three and four identify double cosets with orbits, average conjugation tests on three representatives,
+    and subtract the identity class to get the other size. Finite checks on representatives replace the general
+    normality argument and include the four-element intersection and size check.

@@ -2,12 +2,12 @@ id: top.compact.subbase.proof
 kind: proof
 cluster: top-compact
 status: draft
-title: A largest bad covering
+title: A maximal bad covering
 gist: Enlarge a bad covering as far as possible, and look at a point that its simple sets do not cover.
 body: |-
   *The idea*
 
-  Call a covering by open sets bad if it contains no finite covering. If there is a bad one, there is a largest one. A set that does not belong to it can be used to produce a finite covering.
+  Call a covering by open sets bad if it contains no finite covering. If there is a bad one, there is a maximal one, to which no open set can be added. A set that does not belong to it can be used to produce a finite covering.
 
   *The argument*
 
@@ -41,3 +41,8 @@ hypotheses:
 - hypothesis: Coverings by sets of $\mathcal S$ contain finite coverings.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Subbase.lean
+  declaration: Arche.Lessons.CompactSpaces.Subbase.alexander
+  scope: The local finite intersection condition expresses generation by the subbase. Zorn gives a maximal bad cover
+    and the finite families obtained by adjoining missing subbasic sets yield a contradiction.

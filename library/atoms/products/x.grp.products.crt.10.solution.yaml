@@ -17,8 +17,13 @@ references:
 - grp.products.false-crt-without-coprime
 annotations:
   technique_note:
-  - None from the registry. The flaw is the confusion of "divisible by each" with "divisible by the product",
-    which is (E2) used without its hypothesis.
+  - None from the registry. The flaw is the confusion of "divisible by each" with "divisible by the product", which
+    is (E2) used without its hypothesis.
   related_uses:
-  - '[[grp.products.false-crt-without-coprime]]; [[grp.products.crt.proof-kernel-and-counting]], where
-    the kernel is computed correctly as $\operatorname{lcm}(m, n)\mathbb{Z}$; Exercise 20.'
+  - '[[grp.products.false-crt-without-coprime]]; [[grp.products.crt.proof-kernel-and-counting]], where the kernel
+    is computed correctly as $\operatorname{lcm}(m, n)\mathbb{Z}$; Exercise 20.'
+lean:
+  path: lean/Arche/Lessons/IterationOne/FailedProduct.lean
+  declaration: Arche.Lessons.IterationOne.FailedProduct.failure
+  scope: Reduction modulo two and four has kernel zero and four modulo eight. The divisibility counterexample, conditional
+    injectivity and bijectivity steps, and element-order obstruction to any additive isomorphism are proved.

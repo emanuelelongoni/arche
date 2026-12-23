@@ -13,7 +13,7 @@ body: |-
 
   As $U$ is a countable union of closed cubes, let $Q\subset U$ be a closed cube with side $s$. Let $A$ be the maximum of $\|Df\|$ on $Q$.
 
-  *Step 1.* For each $\varepsilon\in(0,1]$ there is $\delta>0$ such that for every cube $Q'\subseteq Q$ with diameter $d\le\delta$ that contains a critical point the image $f(Q')$ lies in a set of the volume $2^nA'^{\,n-1}\varepsilon d^n$, where $A'=A+1$. As $Df$ is uniformly continuous on $Q$, for small $d$ we have $|f(y)-f(x)-Df(x)(y-x)|\le\varepsilon|y-x|$ for $x,y\in Q'$. Let $x$ be critical. The vectors $Df(x)(y-x)$ lie in a hyperplane and have a length at most $Ad$. So $f(Q')$ lies in a box around $f(x)$ with the side $2\varepsilon d$ perpendicular to this hyperplane and $n-1$ sides $2(A+\varepsilon)d$ along it.
+  *Step 1.* For each $\varepsilon\in(0,1]$ there is $\delta>0$ such that for every cube $Q'\subseteq Q$ with diameter $d\le\delta$ that contains a critical point the image $f(Q')$ lies in a set of the volume $2^nA'^{\,n-1}\varepsilon d^n$, where $A'=A+1$. As $Df$ is uniformly continuous on $Q$ by [[top.compact.heine-cantor]], for small $d$ we have $|f(y)-f(x)-Df(x)(y-x)|\le\varepsilon|y-x|$ for $x,y\in Q'$. Let $x$ be critical. The vectors $Df(x)(y-x)$ lie in a hyperplane and have a length at most $Ad$. So $f(Q')$ lies in a box around $f(x)$ with the side $2\varepsilon d$ perpendicular to this hyperplane and $n-1$ sides $2(A+\varepsilon)d$ along it. A rotation does not change volumes, by [[ana.lebesgue.linear]]. So the volume of the box is the product of its sides.
 
   *Step 2.* The image of the critical points in $Q$ has measure $0$. Cut $Q$ into $N^n$ cubes with the side $\frac sN$ and the diameter $d=\frac{s\sqrt n}N$. By the first step for large $N$ the images of those that contain critical points have together at most the volume $N^n2^nA'^{\,n-1}\varepsilon d^n=(2s\sqrt n)^nA'^{\,n-1}\varepsilon$. Here $\varepsilon$ is arbitrary. $\blacksquare$
 source:
@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: top.morse.sard
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compute the volume of a box in any position.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Know that the derivative is uniformly continuous on a cube.
 parts:
 - id: idea
   title: The idea
@@ -37,3 +44,13 @@ steps:
   title: All cubes
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Morse/Sard.lean
+  declaration: Arche.Lessons.Morse.Sard.sard
+  scope: 'For every n, every open U in ℝⁿ with the Euclidean norm and every continuously differentiable f on U the
+    image of the set of the points with det Df(x) = 0 has the Lebesgue measure 0. Mathlib''s theorems on the measure
+    of images are not used. The steps follow the prose: a countable union of closed cubes, uniform continuity of
+    Df and the mean value inequality on a small cube, a box around f(x) with one side 2εd perpendicular to a hyperplane
+    that contains the image of Df(x) and the other sides 2(A+ε)d, then the division into Nⁿ cubes and the bound
+    (2s√n)ⁿA''ⁿ⁻¹ε. The volume of the rotated box comes from an orthonormal basis, whose coordinates preserve the
+    Lebesgue measure. In dimension 0 there are no critical points.'

@@ -15,13 +15,16 @@ body: |-
 
   *Step 2.* The inequalities hold. Let $s_n=\sum_{i\le n}(-1)^{n-i}(c_i-b_i)$. For the empty complex all $s_n=0$. Build $K$ as in [[top.morse.building]]. Pairs change neither the $c_i$ nor the $b_i$. For a critical simplex of dimension $m$ let first $b_m$ increase by $1$. Then $c_m-b_m$ does not change, and no $s_n$ changes. Now let $b_{m-1}$ decrease by $1$. Then $c_m-b_m$ and $c_{m-1}-b_{m-1}$ both increase by $1$. So $s_{m-1}$ increases by $1$, and in all other $s_n$ the changes cancel or do not occur. So $s_n\ge0$ at the end.
 
-  *Step 3.* The other claims hold. $c_n-b_n=s_n+s_{n-1}\ge0$. For $n>\dim K$ we have $c_n=b_n=0$, so $s_n=-s_{n-1}$. As both are $\ge0$, they are $0$. This is the last equation. $\blacksquare$
+  *Step 3.* The other claims hold. $c_n-b_n=s_n+s_{n-1}\ge0$. For $n>\dim K$ we have $c_n=b_n=0$, so $s_n=-s_{n-1}$. As both are $\ge0$, they are $0$. This is $\sum(-1)^nc_n=\sum(-1)^nb_n$. By [[top.simplicial.euler]] the right side is $\chi(K)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.morse.inequalities
 requires:
+- atom: top.simplicial.euler
+  capability: apply
+  reason: Compute the Euler characteristic from the homology.
 - atom: top.morse.building
   capability: apply
   reason: Build the complex step by step.
@@ -48,3 +51,14 @@ steps:
   title: Consequences
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Morse/Inequalities.lean
+  declaration: Arche.Lessons.Morse.Inequalities.inequalities
+  scope: 'For every field and every n: the inequality between the alternating sums, c_n ≥ b_n, the equality of the
+    alternating sums of all c_n and all b_n, and their equality with the alternating number of simplices, which
+    is χ(K). The homology is the one of the folder Simplicial with coefficients in the field, in the version that
+    is not reduced, so b_0 counts the components. The sums over all n stop at the number of vertices, and the certificate
+    shows that c_n = b_n = 0 from there on. The steps follow the prose: OneSimplex.lean shows with the two cases
+    for ∂τ that one simplex increases b_m or decreases b_{m-1}, then the sums s_n are followed along the sequence
+    from top.morse.building, where pairs change nothing by top.simplicial.collapse. The last equality with χ(K)
+    uses the certified formula of top.simplicial.euler.'

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* There is no closed path of blocks. Suppose there is one. Let it enter a block $A$ at a simplex $x$ and leave it from $y$. If $x=y$, or $x$ is the smaller and $y$ the larger member of a pair, there is a path of arrows between simplices from $x$ to $y$. In the remaining case $A=\{\sigma,\tau\}$ with $\sigma\prec\tau$, $x=\tau$, $y=\sigma$, and the next block $B$ is entered at some $\nu\prec\sigma$. Let $\sigma'\ne\sigma$ be the other simplex with $\nu\prec\sigma'\prec\tau$. Then $\tau\to\sigma'$ is an arrow. If $\{\nu,\sigma'\}$ is a pair, it is $B$, and we enter $B$ at $\sigma'$ instead. Otherwise $\sigma'\to\nu$ is an arrow, and we get from $\tau$ to $\nu$. In all cases we get a closed path of simplices, which is impossible.
 
-  *Step 2.* Part (a) holds. By the first step the blocks can be ordered such that all arrows go to earlier blocks. Let $K_i$ be the union of the first $i$ blocks. All faces of its simplices with one vertex less lie in $K_i$, so it is a subcomplex. If the $i$-th block is a pair $\{\sigma,\tau\}$, then each $\tau'\succ\sigma$ with $\tau'\ne\tau$ lies in a later block. So $\tau$ is the only simplex of $K_i$ that contains $\sigma$ properly.
+  *Step 2.* Part (a) holds. By the first step the blocks can be ordered such that all arrows go to earlier blocks. Let $K_i$ be the union of the first $i$ blocks. All faces of its simplices with one vertex less lie in $K_i$, so it is a subcomplex. If the $i$-th block is a pair $\{\sigma,\tau\}$, then each $\tau'\succ\sigma$ with $\tau'\ne\tau$ lies in a later block. A simplex of $K_i$ with at least two vertices more than $\sigma$ that contains $\sigma$ would contain some $\tau'\succ\sigma$ with $\tau'\ne\tau$, and this $\tau'$ would lie in $K_i$. So $\tau$ is the only simplex of $K_i$ that contains $\sigma$ properly.
 
   *Step 3.* Part (b) holds. The blocks in $L$ have only arrows to blocks in $L$. So one can choose the order such that these come first. All later blocks are pairs, and $K$ collapses to $L$ by removing them from the end. $\blacksquare$
 source:
@@ -40,3 +40,14 @@ steps:
   title: The subcomplex
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Morse/Building.lean
+  declaration: Arche.Lessons.Morse.Building.building
+  scope: 'Both parts for every finite simplicial complex with an acyclic matching. Part (a) gives a strictly increasing
+    sequence of subcomplexes from the complex without simplices to K. Each step adds one critical simplex, or a
+    pair {σ,τ} where σ is a free face of τ in the new complex, and removing the pair is the collapse of top.simplicial.collapse.
+    Part (b) holds for each subcomplex that contains the critical simplices and with one member of each pair the
+    other one. The steps follow the prose: Blocks.lean proves that there is no closed path of blocks, with the exchange
+    of σ for σ'' in the remaining case; then the blocks get numbers that decrease along the arrows, and the block
+    with the largest number outside L is taken away. The paths between blocks are taken from largest member to largest
+    member, instead of from the simplex where a block is entered.'

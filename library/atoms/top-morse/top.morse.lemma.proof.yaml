@@ -12,17 +12,20 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are symmetric matrices $B(x)$ with smooth entries and $f(x)=f(0)+x^TB(x)x$. The matrix $2B(0)$ is the one of the second derivatives at $0$. For $\varphi(t)=f(tx)$ we have $\varphi'(0)=0$, so $f(x)-f(0)=\int_0^1(1-t)\varphi''(t)\,dt$. So we can take $B(x)=\int_0^1(1-t)D^2f(tx)\,dt$.
+  *Step 1.* There are symmetric matrices $B(x)$ with smooth entries and $f(x)=f(0)+x^TB(x)x$. The matrix $2B(0)$ is the one of the second derivatives at $0$. For $\varphi(t)=f(tx)$ we have $\varphi'(0)=0$, so $f(x)-f(0)=\int_0^1(1-t)\varphi''(t)\,dt$. So we can take $B(x)=\int_0^1(1-t)D^2f(tx)\,dt$ for all $x$ in a ball around $0$ on which $f$ is defined. Its entries are smooth, because one may differentiate under the integral sign: all derivatives of $D^2f$ are continuous.
 
-  *Step 2.* Let $B_0=B(0)$. For each symmetric $B$ near $B_0$ there is a matrix $C(B)$ that depends smoothly on $B$ with $C(B)^TB_0C(B)=B$ and $C(B_0)=1$. Let $W$ be the space of all $C$ for which $B_0C$ is symmetric. As $B_0$ is invertible, $C\mapsto B_0C$ is an isomorphism from $W$ to the space of the symmetric matrices. The map $C\mapsto C^TB_0C$ from $W$ to the symmetric matrices has at $C=1$ the derivative $X\mapsto X^TB_0+B_0X=2B_0X$. This is an isomorphism. By the inverse function theorem there is a smooth inverse map near $B_0$.
+  *Step 2.* For each symmetric matrix $B$ near $B_0=B(0)$ there is a matrix $C(B)$ that depends smoothly on $B$ with $C(B)^TB_0C(B)=B$ and $C(B_0)=1$. Let $W$ be the space of all $C$ for which $B_0C$ is symmetric. As $B_0$ is invertible, $C\mapsto B_0C$ is an isomorphism from $W$ to the space of the symmetric matrices. The map $C\mapsto C^TB_0C$ from $W$ to the symmetric matrices has at $C=1$ the derivative $X\mapsto X^TB_0+B_0X=2B_0X$. This is an isomorphism. By [[ana.contract.inverse-function]] there is an inverse map $G$ near $B_0$. It is smooth, as the inverse of a smooth map $F$ satisfies $DG(y)=DF(G(y))^{-1}$: if $G$ has continuous derivatives up to the order $m$, so has $DG$.
 
-  *Step 3.* The lemma holds. Let $z(x)=C(B(x))\,x$. The derivative of $z$ at $0$ is $C(B_0)=1$. So by the inverse function theorem $z$ is a system of coordinates near $0$, and $f=f(0)+z^TB_0z$. A constant linear change of the coordinates brings $z^TB_0z$ to the form in the statement, and $k$ is the number of negative eigenvalues of $B_0$. $\blacksquare$
+  *Step 3.* The lemma holds. Let $z(x)=C(B(x))\,x$. The derivative of $z$ at $0$ is $C(B_0)=1$. So by the inverse function theorem $z$ is a system of coordinates near $0$, and $f=f(0)+z^TB_0z$. The inverse of $z$ is smooth for the same reason as $G$. By [[lin.spectral.real-spectral]] a constant linear change of the coordinates brings $z^TB_0z$ to the form in the statement, and $k$ is the number of negative eigenvalues of $B_0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.morse.lemma
 requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Bring a symmetric matrix to diagonal form.
 - atom: ana.contract.inverse-function
   capability: apply
   reason: Solve a matrix equation and invert the new coordinates.
@@ -36,7 +39,8 @@ steps:
   output: There are symmetric matrices $B(x)$ with smooth entries and $f(x)=f(0)+x^TB(x)x$.
   title: A variable quadratic form
 - id: s2
-  output: Let $B_0=B(0)$.
+  output: For each symmetric matrix $B$ near $B_0=B(0)$ there is a matrix $C(B)$ that depends smoothly on $B$ with
+    $C(B)^TB_0C(B)=B$ and $C(B_0)=1$.
   title: A matrix equation
 - id: s3
   output: The lemma holds.
@@ -44,3 +48,15 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Morse/MorseLemma.lean
+  declaration: Arche.Lessons.Morse.MorseLemma.morseLemma
+  scope: 'For every n and every smooth f on an open set around 0 with a nondegenerate critical point at 0: a bijection
+    y between open neighbourhoods of 0 with y(0) = 0, smooth in both directions, in which f is f(0) minus the squares
+    of the first k coordinates plus the squares of the others. Here k is the number of negative eigenvalues of the
+    matrix of the second derivatives, counted with multiplicity. The steps follow the prose: B(x) as an integral
+    with a parameter (SecondOrder.lean), the smooth inverse of C ↦ CᵀB₀C on the space W of all C with B₀C symmetric
+    (SmoothSquareRoot.lean), the coordinates z = C(B(x))x, and a constant linear change along an orthonormal basis
+    of eigenvectors (SignedSquares.lean). Matrices are operators on ℝⁿ, and the transpose is the adjoint. The smooth
+    form of the inverse function theorem comes from Mathlib. That k is the same in all such coordinates is not part
+    of the theorem.'

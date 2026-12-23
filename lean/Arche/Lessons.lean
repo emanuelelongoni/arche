@@ -2251,3 +2251,4 @@ import Arche.Lessons.Equidistribution.Roth
 import Arche.Lessons.Equidistribution.SkewMap
 import Arche.Lessons.Equidistribution.ThreeGaps
 import Arche.Lessons.Index.W05
+import Arche.Lessons.Index.W09

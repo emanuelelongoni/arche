@@ -39,3 +39,13 @@ steps:
 - id: s2
   output: Nondegenerate critical points are isolated.
   title: Isolated points
+lean:
+  path: lean/Arche/Lessons/Morse/Generic.lean
+  declaration: Arche.Lessons.Morse.Generic.generic
+  scope: 'For every n, every open U and every twice continuously differentiable f on U, almost all a have this property:
+    at each point of U where all partial derivatives of f_a vanish, the matrix of its second partial derivatives
+    is invertible, and this point has an open neighbourhood in U without other critical points of f_a. The steps
+    follow the prose: the derivative of the gradient is the matrix of the second derivatives, the tilt moves the
+    gradient by a and does not change the second derivatives, and the certificate of top.morse.sard is applied to
+    the gradient. The points are isolated by the certificate of ana.contract.inverse-function for n ≥ 1; for n =
+    0 there is only one point.'

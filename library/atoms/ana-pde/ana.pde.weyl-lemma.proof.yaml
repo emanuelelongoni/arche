@@ -7,19 +7,21 @@ gist: Smooth averages of u are harmonic, and harmonic functions do not change if
 body: |-
   *The idea*
 
-  Let $\rho\ge0$ be a function of $|y|$ with continuous partial derivatives of all orders, $\rho(y)=0$ for $|y|\ge1$ and $\int\rho=1$, and let $\rho_\varepsilon(y)=\varepsilon^{-n}\rho\bigl(\frac y\varepsilon\bigr)$. Consider $u_\varepsilon(x)=\int u(z)\rho_\varepsilon(z-x)\,dz$.
+  Let $\rho\ge0$ be a function of $|y|$ with continuous partial derivatives of all orders, $\rho(y)=0$ for $|y|\ge1$ and $\int\rho=1$. For instance, take a constant times $e^{-1/(1-|y|^2)}$ for $|y|<1$. Let $\rho_\varepsilon(y)=\varepsilon^{-n}\rho\bigl(\frac y\varepsilon\bigr)$. Consider $u_\varepsilon(x)=\int u(z)\rho_\varepsilon(z-x)\,dz$.
 
   *The argument*
 
   Let $U_\varepsilon$ be the open set of all $x\in U$ for which the closed ball around $x$ with the radius $\varepsilon$ is contained in $U$.
 
-  *Step 1.* The function $u_\varepsilon$ is harmonic in $U_\varepsilon$. We may differentiate under the integral. As $\Delta$ does not change under $y\to-y$ and under shifts, $\Delta u_\varepsilon(x)=\int u(z)\,\Delta_z\rho_\varepsilon(z-x)\,dz$. This is $0$ by the assumption.
+  *Step 1.* The function $u_\varepsilon$ is harmonic in $U_\varepsilon$. For $x$ near a point $x_0\in U_\varepsilon$ the functions $z\mapsto\rho_\varepsilon(z-x)$ are $0$ outside one compact subset of $U$, where $u$ is integrable, and all their derivatives are bounded there. So $u_\varepsilon$ has continuous partial derivatives of all orders, and we may differentiate under the integral. As $\Delta$ does not change under $y\to-y$ and under shifts, $\Delta u_\varepsilon(x)=\int u(z)\,\Delta_z\rho_\varepsilon(z-x)\,dz$. This is $0$ by the assumption for $\varphi(z)=\rho_\varepsilon(z-x)$, which is $0$ outside the closed ball around $x$ with the radius $\varepsilon$.
 
-  *Step 2.* We have $u_\varepsilon=u_\delta$ in $U_{\varepsilon+\delta}$. By [[ana.pde.mean-value]], integrated over spheres, a harmonic function does not change if it is averaged with $\rho_\delta$. So $u_\varepsilon=(u_\varepsilon)_\delta$ in $U_{\varepsilon+\delta}$. By Fubini's theorem $(u_\varepsilon)_\delta=(u_\delta)_\varepsilon$, and this is $u_\delta$ for the same reason.
+  *Step 2.* We have $u_\varepsilon=u_\delta$ in $U_{\varepsilon+\delta}$. Let $x\in U_{\varepsilon+\delta}$. The closed ball around $x$ with the radius $\delta$ is contained in $U_\varepsilon$, where $u_\varepsilon$ is harmonic. By [[ana.pde.mean-value]] the average of $u_\varepsilon$ over each sphere around $x$ with a radius at most $\delta$ is $u_\varepsilon(x)$. The function $\rho_\delta(z-x)$ is constant on these spheres and has the integral $1$, so $\int u_\varepsilon(z)\rho_\delta(z-x)\,dz=u_\varepsilon(x)$. Write this as $(u_\varepsilon)_\delta(x)=u_\varepsilon(x)$. By Fubini's theorem
+  $$(u_\varepsilon)_\delta(x)=\int u(y)\Bigl(\int\rho_\varepsilon(y-z)\rho_\delta(z-x)\,dz\Bigr)dy.$$
+  The substitution $z\to x+y-z$ exchanges $\varepsilon$ and $\delta$ in the inner integral, because $\rho(-y)=\rho(y)$. So $(u_\varepsilon)_\delta(x)=(u_\delta)_\varepsilon(x)$, and this is $u_\delta(x)$ for the same reason.
 
-  *Step 3.* The theorem holds. By the second step the functions $u_\varepsilon$ fit together to one harmonic function $h$ in $U$. By [[ana.lebesgue.differentiation]] for almost every $x$
+  *Step 3.* The theorem holds. For $x\in U$ let $h(x)$ be the value $u_\varepsilon(x)$ for all $\varepsilon$ with $x\in U_{2\varepsilon}$. By the second step it does not depend on $\varepsilon$, because $x\in U_{\varepsilon+\delta}$ if $x\in U_{2\varepsilon}$ and $x\in U_{2\delta}$. In the open set $U_{2\varepsilon}$ we have $h=u_\varepsilon$, so $h$ is harmonic in $U$. By [[ana.lebesgue.differentiation]] for almost every $x$
   $$|u_\varepsilon(x)-u(x)|\le\frac{\max\rho}{\varepsilon^n}\int_{B(x,\varepsilon)}|u(z)-u(x)|\,dz\to0.$$
-  So $u(x)=h(x)$ for these $x$. $\blacksquare$
+  As $u_\varepsilon(x)=h(x)$ for all small $\varepsilon$, we have $u(x)=h(x)$ for these $x$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true

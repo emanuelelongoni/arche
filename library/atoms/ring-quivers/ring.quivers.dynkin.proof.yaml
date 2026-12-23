@@ -43,3 +43,15 @@ steps:
   title: The remaining graphs
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Quivers/Dynkin.lean
+  declaration: Arche.Lessons.Quivers.Dynkin.dynkin
+  scope: A connected finite graph (a quiver whose directions are ignored, with loops and several edges admitted,
+    and with at least one vertex) has a form that is positive on all real vectors different from 0 if and only if
+    there are bijections of the vertices and of the edges, compatible with the ends, to a path with n >= 1 vertices
+    or to three paths with a common end and (2,2,n-2) with n >= 4, (2,3,3), (2,3,4) or (2,3,5) vertices. The proof
+    follows the three steps with the vectors of the prose. That a graph without the forbidden parts consists of
+    three paths with a common end, which the prose leaves to the reader, is proved by making three such paths as
+    long as possible (Paths.lean, Forbidden.lean); the vector (1,...,1) is then needed only once, on the whole graph.
+    The null vectors are integers, so positivity on the integer vectors is already enough (theorem onList_of_pos);
+    this is what Gabriel's theorem uses.

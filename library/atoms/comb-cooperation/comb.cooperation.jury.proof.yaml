@@ -17,7 +17,9 @@ body: |-
   The two binomial coefficients are equal. Take out $(pq)^{m+1}$. This leaves the factor $p-q$, which is positive because $p>\frac12$. For $p<1$ also $pq>0$. For $m=0$ there is one juror, and $P_0=p$.
 
   *Step 2.* Part (b) holds. Let $n=2m+1$, and let $S$ be the number of correct decisions among $n$ jurors. It is a sum of $n$ independent variables with the values $1$ and $0$, so $E(S)=np$ and $\operatorname{Var}(S)=npq\le\frac n4$. If the majority is wrong, then $S\le\frac n2$, so $|S-np|\ge n\bigl(p-\frac12\bigr)$. By [[prob.finite.markov-chebyshev]]
-  $$1-P_m\le\frac{n/4}{n^2(p-\frac12)^2}=\frac1{4n(p-\frac12)^2}\to0.\qquad\blacksquare$$
+  $$1-P_m\le\frac{n/4}{n^2(p-\frac12)^2}=\frac1{4n(p-\frac12)^2}\to0.$$
+
+  $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

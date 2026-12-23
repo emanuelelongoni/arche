@@ -1,0 +1,53 @@
+id: comb.matroids.union.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Choose a matroid for each element
+gist: Dividing a set into independent parts means to choose representatives, and the formula defines a rank function.
+body: |-
+  *The idea*
+
+  To divide $A$, choose for each $a\in A$ a number $i$, that is, an element of $\{a\}\times\{1,\ldots,k\}$. The choice must be independent in a suitable matroid.
+
+  *The argument*
+
+  Let $f(Y)=r_1(Y)+\cdots+r_k(Y)$.
+
+  *Step 1.* A set $A\subseteq E$ is a union of independent sets $A_i$ of $M_i$ if and only if $|Y|\le f(Y)$ for all $Y\subseteq A$. On $E\times\{1,\ldots,k\}$ call a set independent if for each $i$ the elements $e$ with $(e,i)$ in the set form an independent set in $M_i$. This is a matroid, and the rank of $Y\times\{1,\ldots,k\}$ is $f(Y)$. If $A$ is such a union, one may assume that the $A_i$ are disjoint, by making them smaller. So $A$ is such a union exactly if the sets $\{a\}\times\{1,\ldots,k\}$ with $a\in A$ have independent representatives. Use [[comb.matroids.rado]].
+
+  *Step 2.* The function $r$ satisfies the three conditions of a rank function. All values are at least $0$, and $Y=\varnothing$ gives $r(X)\le|X|$. Let $X\subseteq X'$, and let $Y'$ give the minimum for $X'$. Then $r(X)\le|X\setminus Y'|+f(X\cap Y')\le|X'\setminus Y'|+f(Y')=r(X')$. Finally let $Y$ and $Y'$ give the minima for any two sets $X$ and $X'$. We have
+  $$|X\setminus Y|+|X'\setminus Y'|=|(X\cup X')\setminus(Y\cup Y')|+|(X\cap X')\setminus(Y\cap Y')|,$$
+  because every element is counted equally often on both sides: twice if it is in both sets on the left, once if it is in exactly one of them. The function $f$ satisfies the inequality for unions and intersections, as a sum of rank functions. So $r(X)+r(X')\ge r(X\cup X')+r(X\cap X')$.
+
+  *Step 3.* The theorem holds. By [[comb.matroids.rank]] $r$ is the rank function of the matroid with the independent sets $A$ for which $r(A)=|A|$. This means $|A\setminus Y|+f(Y)\ge|A|$, that is $f(Y)\ge|Y|$, for all $Y\subseteq A$. By the first step these are the unions in the theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.union
+requires:
+- atom: comb.matroids.rado
+  capability: apply
+  reason: Divide a set into independent parts.
+- atom: comb.matroids.rank
+  capability: apply
+  reason: Recognise a matroid by its rank function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A set $A\subseteq E$ is a union of independent sets $A_i$ of $M_i$ if and only if $|Y|\le f(Y)$ for all
+    $Y\subseteq A$.
+  title: When a set can be divided
+- id: s2
+  output: The function $r$ satisfies the three conditions of a rank function.
+  title: The formula gives a rank function
+- id: s3
+  output: The theorem holds.
+  title: The same independent sets
+  after:
+  - s1
+  - s2

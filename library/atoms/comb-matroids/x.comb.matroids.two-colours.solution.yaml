@@ -1,0 +1,44 @@
+id: x.comb.matroids.two-colours.solution
+kind: solution
+cluster: comb-matroids
+status: draft
+title: No cycle and no colour twice
+gist: Both conditions define matroids, and the worst set of edges consists of complete colours.
+body: |-
+  *The answer*
+
+  Use the matroid of the graph and the matroid of the sets of edges in which no colour occurs twice.
+
+  *The argument*
+
+  *Step 1.* There is such a tree if and only if $n-c(Y)+f(E\setminus Y)\ge n-1$ for all $Y\subseteq E$, where $f(Z)$ is the number of colours that occur in $Z$ and $c(Y)$ the number of components of the graph with the edges in $Y$. The sets without a repeated colour form a matroid with the rank function $f$: if $|A|<|B|$, some colour occurs in $B$ and not in $A$. The tree is a common independent set with $n-1$ elements, and no set without cycles is larger. Use [[comb.matroids.intersection]] and [[comb.matroids.graphic]].
+
+  *Step 2.* This is the condition in the problem. The inequality says $c(Y)\le f(E\setminus Y)+1$. For given $q$ colours let $Y$ be the set of all edges with other colours. Then $f(E\setminus Y)\le q$, and the condition follows. Conversely let $Y$ be given, and let $q=f(E\setminus Y)$. If one removes all edges with these $q$ colours, the remaining edges are in $Y$. So $c(Y)$ is at most the number of components after the removal, which is at most $q+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.matroids.two-colours
+requires:
+- atom: comb.matroids.intersection
+  capability: apply
+  reason: Find a set that is independent in two matroids.
+- atom: comb.matroids.graphic
+  capability: apply
+  reason: Express the rank by components.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is such a tree if and only if $n-c(Y)+f(E\setminus Y)\ge n-1$ for all $Y\subseteq E$, where $f(Z)$
+    is the number of colours that occur in $Z$ and $c(Y)$ the number of components of the graph with the edges in
+    $Y$.
+  title: Two matroids
+- id: s2
+  output: This is the condition in the problem.
+  title: Complete colours
+  after:
+  - s1

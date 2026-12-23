@@ -1,0 +1,46 @@
+id: comb.matroids.graphic.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Count the components
+gist: Each new edge of a graph without cycles joins two components, so many edges leave few components.
+body: |-
+  *The idea*
+
+  A set of edges without a cycle has exactly $n-|A|$ components. So more edges mean fewer components.
+
+  *The argument*
+
+  *Step 1.* If $A$ contains no cycle, then $c(A)=n-|A|$. Each component is a tree, and by [[comb.graphs.tree]] it has one edge less than vertices. Add this over all components.
+
+  *Step 2.* The three rules hold. The first two are clear. Let $A$ and $B$ be without cycles and $|A|<|B|$. Then $c(A)>c(B)$ by the first step. If both ends of each edge in $B$ were in the same component of $A$, every component of $B$ would lie in a component of $A$, and $c(B)\ge c(A)$. So some $b\in B$ joins two components of $A$. Then $A+b$ contains no cycle.
+
+  *Step 3.* We have $r(X)=n-c(X)$. Let $A\subseteq X$ be a largest set without a cycle. No edge in $X$ joins two components of $A$, because it could be added. So $A$ and $X$ have the same components. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.graphic
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Know the number of edges of a tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ contains no cycle, then $c(A)=n-|A|$.
+  title: Edges and components
+- id: s2
+  output: The three rules hold.
+  title: The exchange rule
+  after:
+  - s1
+- id: s3
+  output: We have $r(X)=n-c(X)$.
+  title: The rank
+  after:
+  - s1

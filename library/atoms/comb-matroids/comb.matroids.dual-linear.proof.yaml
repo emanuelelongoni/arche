@@ -1,0 +1,46 @@
+id: comb.matroids.dual-linear.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Restrict and extend by zero
+gist: A set is a basis exactly if the vectors of the subspace can be read off from their coordinates in this set.
+body: |-
+  *The idea*
+
+  Describe a basis without vectors $v_e$: the restriction $U\to K^B$ is bijective. This condition turns into the one for the complement if one passes to $U^\perp$.
+
+  *The argument*
+
+  For $B\subseteq E$ let $\pi_B:U\to K^B$ be the restriction. We regard $K^B$ also as the set of those vectors in $K^E$ that are zero outside $B$.
+
+  *Step 1.* A set $B$ is a basis of $M(U)$ if and only if $\pi_B$ is bijective. With respect to the basis $u_1,\ldots,u_k$ the matrix of $\pi_B$ has the rows $v_e$ with $e\in B$. It is square and invertible exactly if these $v_e$ form a basis of $K^k$. The $v_e$ with $e\in E$ span $K^k$, because the $u_i$ are linearly independent and row rank equals column rank [[lin.rank.row-is-column]]. So the bases of $M(U)$ are exactly these sets.
+
+  *Step 2.* If $B$ is a basis of $M(U)$, then $E\setminus B$ is a basis of $M(U^\perp)$. The dimension of $U^\perp$ is $|E|-k=|E\setminus B|$. By the first step and [[lin.dimension.injective-iff-surjective]] it is enough that the restriction $U^\perp\to K^{E\setminus B}$ is injective. Let $w\in U^\perp$ be zero on $E\setminus B$. Then $\sum_{e\in B}u(e)w(e)=0$ for all $u\in U$. As $\pi_B$ is surjective, one can choose $u$ with $u(e)=1$ for one given $e\in B$ and $u=0$ on the rest of $B$. So $w(e)=0$, and $w=0$.
+
+  As $U^{\perp\perp}=U$, the converse also holds. So the bases of $M(U^\perp)$ are the complements of the bases of $M(U)$. For any finite family of vectors with rank $k$ the rows of its matrix span a subspace $U$ of dimension $k$, and the family has the same independent sets as $M(U)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.dual-linear
+requires:
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Compare injective and surjective maps between spaces of equal dimension.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: See that the vectors of the coordinates span the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A set $B$ is a basis of $M(U)$ if and only if $\pi_B$ is bijective.
+  title: Bases and coordinates
+- id: s2
+  output: If $B$ is a basis of $M(U)$, then $E\setminus B$ is a basis of $M(U^\perp)$.
+  title: The perpendicular space
+  after:
+  - s1

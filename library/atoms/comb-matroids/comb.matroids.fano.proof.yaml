@@ -1,0 +1,49 @@
+id: comb.matroids.fano.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Six lines determine the seventh
+gist: Six of the dependent triples fix all vectors up to scaling, and the last triple gives the equation two equals
+  zero.
+body: |-
+  *The idea*
+
+  Choose coordinates such that as many vectors as possible are known. The dependent triples then determine the others.
+
+  *The argument*
+
+  Write $100$, $010$ and so on for the vectors in $\mathbb F_2^3$.
+
+  *Step 1.* If $K$ has characteristic $2$, then $F$ is linear over $K$. The field $K$ contains $\mathbb F_2$. By [[lin.rank.extension-field]] the same seven vectors in $K^3$ have the same independent subsets.
+
+  *Step 2.* Let $v_{100},\ldots,v_{111}$ be vectors over $K$ with the independent sets of $F$; then in suitable coordinates $v_{110}$, $v_{101}$, $v_{011}$ are multiples of $(1,1,0)$, $(1,0,1)$, $(0,1,1)$. The whole matroid has rank $3$, so we may work in a space of dimension $3$. The vectors $v_{100},v_{010},v_{001}$ are independent. Take them as the unit vectors. Since $111$ together with any two of $100,010,001$ is independent, all coordinates of $v_{111}$ are different from $0$. Scale the unit vectors such that $v_{111}=(1,1,1)$. In $F$ the triples $100,010,110$ and $001,111,110$ are dependent, and no two elements are dependent. So $v_{110}$ lies in the span of the first two unit vectors and in the span of $(0,0,1)$ and $(1,1,1)$. So it is a multiple of $(1,1,0)$. For the other two the argument is the same.
+
+  *Step 3.* If $F$ is linear over $K$, then $K$ has characteristic $2$. In $\mathbb F_2^3$ we have $110+101+011=0$. So the three vectors of the second step are dependent, and
+  $$0=\det\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}=-2.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.fano
+requires:
+- atom: lin.rank.extension-field
+  capability: apply
+  reason: Keep independence over a larger field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $K$ has characteristic $2$, then $F$ is linear over $K$.
+  title: Characteristic two
+- id: s2
+  output: Let $v_{100},\ldots,v_{111}$ be vectors over $K$ with the independent sets of $F$; then in suitable coordinates
+    $v_{110}$, $v_{101}$, $v_{011}$ are multiples of $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
+  title: Coordinates
+- id: s3
+  output: If $F$ is linear over $K$, then $K$ has characteristic $2$.
+  title: The last line
+  after:
+  - s2

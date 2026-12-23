@@ -1,0 +1,56 @@
+id: comb.matroids.rado.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Make the sets smaller
+gist: As long as a set has two elements, one of them can be removed without destroying the condition.
+body: |-
+  *The idea*
+
+  If removing $x$ and removing $x'$ both destroyed the condition, the two violations together would contradict the inequality for ranks.
+
+  *The argument*
+
+  For $J\subseteq\{1,\ldots,n\}$ let $A_J$ be the union of the $A_i$ with $i\in J$.
+
+  *Step 1.* The condition is necessary. The set $A_J$ contains the $|J|$ independent elements $x_i$ with $i\in J$.
+
+  *Step 2.* If the condition holds and some $A_i$, say $A_1$, contains two different elements $x$ and $x'$, one can remove one of them from $A_1$ such that the condition still holds. Suppose not. A violation must concern the first set. So there are $J,K\subseteq\{2,\ldots,n\}$ with
+  $$r\bigl((A_1-x)\cup A_J\bigr)\le|J|,\qquad r\bigl((A_1-x')\cup A_K\bigr)\le|K|.$$
+  The union of the two sets is $A_1\cup A_{J\cup K}$, with rank at least $|J\cup K|+1$. Their intersection contains $A_{J\cap K}$, with rank at least $|J\cap K|$. By [[comb.matroids.rank]]
+  $$|J|+|K|\ge|J\cup K|+1+|J\cap K|=|J|+|K|+1,$$
+  a contradiction.
+
+  *Step 3.* The condition is sufficient. By the second step we may remove elements until every $A_i$ has at most one element. By the condition for $J=\{i\}$ no $A_i$ is empty. So $A_i=\{x_i\}$. For $J=\{1,\ldots,n\}$ the condition says $r(\{x_1,\ldots,x_n\})\ge n$. So the $x_i$ are different and independent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.rado
+requires:
+- atom: comb.matroids.rank
+  capability: apply
+  reason: Use the inequality for unions and intersections.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The condition is necessary.
+  title: The condition is necessary
+- id: s2
+  output: If the condition holds and some $A_i$, say $A_1$, contains two different elements $x$ and $x'$, one can
+    remove one of them from $A_1$ such that the condition still holds.
+  title: Remove an element
+- id: s3
+  output: The condition is sufficient.
+  title: Sets with one element
+  after:
+  - s2
+hypotheses:
+- hypothesis: The rank condition holds for all $J$.
+  used_in:
+  - s2
+  - s3

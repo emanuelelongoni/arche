@@ -1,0 +1,34 @@
+id: comb.matroids.greedy-converse.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Weights that lead into a trap
+gist: Make a smaller set slightly heavier element by element, and the procedure takes it and gets stuck.
+body: |-
+  *The idea*
+
+  If $A$ cannot be enlarged by elements of a larger set $B$, give the elements of $A$ a little more weight than those of $B$.
+
+  *The argument*
+
+  *Step 1.* The exchange rule holds. Suppose that $A,B\in\mathcal I$ with $|A|<|B|$, but no $A+b$ with $b\in B\setminus A$ is in $\mathcal I$. We have $|A\setminus B|<|B\setminus A|$. So there is a number $t$ with $0<t<1$ and $t\,|B\setminus A|>|A\setminus B|$. Let $w(e)=1$ for $e\in A$, $w(e)=t$ for $e\in B\setminus A$, and $w(e)=0$ otherwise. The procedure first takes all elements of $A$, then no element of $B\setminus A$, and then perhaps elements of weight $0$. So the result has the weight $|A|$. But
+  $$w(B)=|A\cap B|+t\,|B\setminus A|>|A\cap B|+|A\setminus B|=|A|,$$
+  a contradiction. The first two rules hold by assumption. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.greedy-converse
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The exchange rule holds.
+  title: The weights
+hypotheses:
+- hypothesis: The greedy procedure is right for all weights.
+  used_in:
+  - s1

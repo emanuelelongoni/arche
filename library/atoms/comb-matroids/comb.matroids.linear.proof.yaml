@@ -1,0 +1,35 @@
+id: comb.matroids.linear.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: A larger set does not fit into a smaller subspace
+gist: If no vector of the larger set could be added, all of them would lie in the span of the smaller one.
+body: |-
+  *The idea*
+
+  A vector can be added to an independent family exactly if it is not in its span.
+
+  *The argument*
+
+  *Step 1.* The three rules hold. The first two are clear. Let $A$ and $B$ be independent with $|A|<|B|$. The span of the vectors of $A$ has dimension $|A|$. So it cannot contain the $|B|$ independent vectors of $B$. Take $b\in B$ with $v_b$ outside the span. Then $b\notin A$, and $A+b$ is independent.
+
+  *Step 2.* The rank is the dimension of the span. A largest independent subset $A$ of $X$ spans all $v_e$ with $e\in X$, because otherwise one could add an element. So its elements give a basis of the span. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.linear
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three rules hold.
+  title: The rules
+- id: s2
+  output: The rank is the dimension of the span.
+  title: The rank
+  after:
+  - s1

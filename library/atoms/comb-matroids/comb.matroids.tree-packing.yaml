@@ -1,0 +1,21 @@
+id: comb.matroids.tree-packing
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Disjoint spanning trees and covers by forests
+gist: A graph contains several separate spanning trees unless some division of the vertices has too few edges between
+  the parts.
+body: |-
+  Let $G$ be a finite graph with at least one vertex, and let $k\ge1$.
+
+  (a) $G$ contains $k$ spanning trees of which no two have a common edge if and only if for every division of the vertices into $p\ge1$ nonempty parts there are at least $k(p-1)$ edges between different parts.
+
+  (b) The edges of $G$ can be divided into $k$ sets without cycles if and only if for every nonempty set $U$ of vertices at most $k(|U|-1)$ edges have both ends in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.graphic
+  capability: read
+  reason: Know the matroid of a graph.

@@ -1,0 +1,46 @@
+id: comb.matroids.intersection.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Unite the first matroid with the dual of the second
+gist: A common independent set lies in a basis of the second matroid, and its complement is a basis of the dual.
+body: |-
+  *The idea*
+
+  To avoid a basis $B$ of $M_2$ means to be in a basis of the dual. So a large intersection of $A$ and $B$ becomes a large union of $A$ and $E\setminus B$.
+
+  *The argument*
+
+  Let $m$ be the largest size of a common independent set, and let $r$ be the rank function of the union of $M_1$ and $M_2^*$.
+
+  *Step 1.* We have $r(E)=|E|-r_2(E)+m$. The number $r(E)$ is the largest value of $|A\cup(E\setminus B)|$ for independent sets $A$ of $M_1$ and bases $B$ of $M_2$. This number is $|E|-|B|+|A\cap B|$, and $|B|=r_2(E)$. The set $A\cap B$ is independent in both matroids. Conversely every common independent set $C$ is contained in a basis $B$ of $M_2$, and with $A=C$ we get $A\cap B=C$. So the largest value of $|A\cap B|$ is $m$.
+
+  *Step 2.* The formula holds. By [[comb.matroids.union]] and [[comb.matroids.dual]]
+  $$r(E)=\min_Y\bigl(|E\setminus Y|+r_1(Y)+|Y|-r_2(E)+r_2(E\setminus Y)\bigr)=|E|-r_2(E)+\min_Y\bigl(r_1(Y)+r_2(E\setminus Y)\bigr).$$
+  Compare this with the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.intersection
+requires:
+- atom: comb.matroids.union
+  capability: apply
+  reason: Compute the rank of a union of two matroids.
+- atom: comb.matroids.dual
+  capability: apply
+  reason: Know the rank function of the dual.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $r(E)=|E|-r_2(E)+m$.
+  title: The largest union
+- id: s2
+  output: The formula holds.
+  title: Compute the rank
+  after:
+  - s1

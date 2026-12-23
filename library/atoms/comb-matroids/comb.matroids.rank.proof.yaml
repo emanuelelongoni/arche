@@ -1,0 +1,59 @@
+id: comb.matroids.rank.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: What cannot be added singly cannot be added together
+gist: The third condition says that an element which adds nothing to a small set adds nothing to a larger one.
+body: |-
+  *The idea*
+
+  Condition (3) is the rule for dimensions of subspaces, with an inequality. It lets one pass from single elements to sets.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Only (3) needs a proof. Let $A$ be a largest independent subset of $X\cap Y$, and enlarge it to a largest independent subset $B$ of $X\cup Y$. The sets $B\cap X$ and $B\cap Y$ are independent, and $B\cap X\cap Y$ contains $A$. So
+  $$r(X)+r(Y)\ge|B\cap X|+|B\cap Y|=|B|+|B\cap X\cap Y|\ge|B|+|A|.$$
+
+  *Step 2.* Part (c) holds. Add the elements of $X$ one after another. Suppose that $S\subseteq X$ and $r(A\cup S)=r(A)$, and let $x\in X$ be outside $A\cup S$. The sets $A\cup S$ and $A+x$ have the union $A\cup S+x$ and the intersection $A$. By (3) $r(A\cup S+x)\le r(A\cup S)+r(A+x)-r(A)=r(A)$. By (2) there is equality.
+
+  *Step 3.* The sets $A$ with $r(A)=|A|$ are the independent sets of a matroid. By (1) $r(\varnothing)=0$. Let $r(B)=|B|$ and $A\subseteq B$. By (3) $|B|=r(B)\le r(A)+r(B\setminus A)\le|A|+|B\setminus A|=|B|$. So $r(A)=|A|$. Let $r(A)=|A|<|B|=r(B)$. If $r(A+b)=r(A)$ for all $b\in B\setminus A$, then $r(A\cup B)=r(A)$ by the second step, so $|B|=r(B)\le|A|$ by (2), a contradiction. So there is $b\in B\setminus A$ with $r(A+b)\ge|A|+1$, and by (1) $r(A+b)=|A+b|$.
+
+  *Step 4.* The function $r$ is the rank function of this matroid, and only of this one. Let $A$ be a largest independent subset of $X$. For $x\in X\setminus A$ the set $A+x$ is not independent. So $r(A)\le r(A+x)<|A|+1$, and $r(A+x)=r(A)$. By the second step $r(X)=r(A)=|A|$. In every matroid the independent sets are those with $r(A)=|A|$. So the matroid is determined by $r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.rank
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The rank function of a matroid
+- id: s2
+  output: Part (c) holds.
+  title: Adding several elements
+- id: s3
+  output: The sets $A$ with $r(A)=|A|$ are the independent sets of a matroid.
+  title: The matroid of a function
+  after:
+  - s2
+- id: s4
+  output: The function $r$ is the rank function of this matroid, and only of this one.
+  title: The same rank
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Condition (3) holds for $r$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: Conditions (1) and (2) hold for $r$.
+  used_in:
+  - s2
+  - s3
+  - s4

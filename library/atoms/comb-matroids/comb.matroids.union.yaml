@@ -1,0 +1,18 @@
+id: comb.matroids.union
+kind: statement
+cluster: comb-matroids
+status: draft
+title: The union of matroids
+gist: Sets that can be divided into independent parts for several matroids form a matroid again, with a formula
+  for the rank.
+body: |-
+  Let $M_1,\ldots,M_k$ be matroids on the same finite set $E$ with rank functions $r_1,\ldots,r_k$. The sets $A_1\cup\cdots\cup A_k$, where $A_i$ is independent in $M_i$, are the independent sets of a matroid. Its rank function is
+  $$r(X)=\min_{Y\subseteq X}\Bigl(|X\setminus Y|+r_1(Y)+\cdots+r_k(Y)\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.rank
+  capability: read
+  reason: Know how a matroid is given by its rank.

@@ -1,0 +1,47 @@
+id: comb.matroids.dual.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Exchange in the other direction
+gist: One may also prescribe the element that comes in and look for the one that goes out.
+body: |-
+  *The idea*
+
+  Exchanging an element of $E\setminus B$ means to put it into $B$ and to take another one out.
+
+  *The argument*
+
+  *Step 1.* If $B$ and $B'$ are bases of $M$ and $x\in B'\setminus B$, there is $y\in B\setminus B'$ such that $B+x-y$ is a basis. The set $(B\cap B')+x$ is a subset of $B'$, so it is independent. Enlarge it by elements of $B$ until it has $|B|$ elements. The result is a subset of $B+x$ with $|B|$ elements that contains $x$. So it is $B+x-y$ for some $y\in B$. As it contains $B\cap B'$, we have $y\notin B'$.
+
+  *Step 2.* The complements of the bases are the bases of a matroid. There is at least one. Let $B$ and $B'$ be bases of $M$ and $x\in(E\setminus B)\setminus(E\setminus B')=B'\setminus B$. For the $y$ of the first step $(E\setminus B)-x+y=E\setminus(B+x-y)$, and $y\in(E\setminus B')\setminus(E\setminus B)$. Use [[comb.matroids.bases]] (b). Taking complements twice gives $M^{**}=M$.
+
+  *Step 3.* The formula for $r^*$ holds. The number $r^*(X)$ is the largest value of $|X\setminus B|$ for all bases $B$ of $M$. We have $|X\setminus B|=|X|-|B\cap X|=|X|-r(E)+|B\setminus X|$. The largest value of $|B\setminus X|$ is $r(E\setminus X)$, because every independent subset of $E\setminus X$ is contained in a basis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.dual
+requires:
+- atom: comb.matroids.bases
+  capability: apply
+  reason: Recognise a matroid by its bases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B$ and $B'$ are bases of $M$ and $x\in B'\setminus B$, there is $y\in B\setminus B'$ such that $B+x-y$
+    is a basis.
+  title: The other exchange
+- id: s2
+  output: The complements of the bases are the bases of a matroid.
+  title: The dual matroid
+  after:
+  - s1
+- id: s3
+  output: The formula for $r^*$ holds.
+  title: The rank
+  after:
+  - s2

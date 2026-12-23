@@ -1,0 +1,18 @@
+id: comb.matroids.greedy-converse
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Only matroids are greedy
+gist: If the greedy procedure is right for all weights, the exchange rule must hold.
+body: Let $E$ be a finite set and $\mathcal I$ a nonempty family of subsets of $E$ that contains with each set all
+  its subsets. Suppose that for all weights $w(e)\ge0$ and every order of the elements with decreasing weights the
+  greedy procedure gives a member of $\mathcal I$ of largest weight. Then $\mathcal I$ is the family of independent
+  sets of a matroid.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.greedy
+  capability: read
+  reason: Know the greedy procedure.

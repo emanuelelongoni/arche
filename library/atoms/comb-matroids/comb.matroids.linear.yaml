@@ -1,0 +1,18 @@
+id: comb.matroids.linear
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Matroids from vectors
+gist: Linear independence of finitely many vectors satisfies the rules of a matroid.
+body: |-
+  Let $(v_e)_{e\in E}$ be a finite family of vectors in a vector space over a field $K$. Call $A\subseteq E$ independent if the family $(v_e)_{e\in A}$ is linearly independent. This gives a matroid on $E$, and $r(X)$ is the dimension of the subspace spanned by the $v_e$ with $e\in X$.
+
+  A matroid that arises in this way is called *linear over $K$*.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: Know the three rules.

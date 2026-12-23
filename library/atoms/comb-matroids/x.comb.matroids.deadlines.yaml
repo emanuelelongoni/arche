@@ -1,0 +1,24 @@
+id: x.comb.matroids.deadlines
+kind: problem
+cluster: comb-matroids
+status: draft
+title: Tasks with deadlines
+gist: Decide which tasks to finish in time if each one takes a day and lateness costs a fee.
+body: 'Each of finitely many tasks takes one day, and only one can be done per day, beginning with day $1$. Task
+  $i$ has a deadline $d_i\ge1$, an integer, and a fee $w_i\ge0$ that must be paid if it is not finished by the end
+  of day $d_i$. Show that the following rule leads to the smallest total fee: go through the tasks in the order
+  of decreasing fees, and accept a task if it and all tasks accepted before can be finished in time.'
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.greedy
+  capability: read
+  reason: Know the greedy procedure.
+exercises:
+- atom: comb.matroids.greedy
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

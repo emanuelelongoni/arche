@@ -6,6 +6,12 @@ title: Rows and columns that turn together
 gist: Without diagonals each row and each column can turn by itself, and a diagonal forces a row and a column to
   turn equally fast.
 body: |-
+  *The answer*
+
+  (a) The statement holds. (b) The smallest number is $m+n-1$.
+
+  *The argument*
+
   (a) Let $u$ be an infinitesimal motion, and let $u(i,j)=(v(i,j),w(i,j))$. A horizontal rod gives $v(i-1,j)=v(i,j)$. So $v(i,j)=f(j)$ depends only on $j$. A vertical rod gives $w(i,j-1)=w(i,j)$. So $w(i,j)=g(i)$ depends only on $i$. Conversely, all functions $f$ on $\{0,\ldots,n\}$ and $g$ on $\{0,\ldots,m\}$ give an infinitesimal motion of the grid without diagonals.
 
   Let $\varphi_j=f(j-1)-f(j)$ for each row $j$ and $\gamma_i=g(i)-g(i-1)$ for each column $i$. Consider a diagonal in the square in the column $i$ and the row $j$. If it joins $(i-1,j-1)$ and $(i,j)$, the condition is $(f(j)-f(j-1))+(g(i)-g(i-1))=0$. If it joins $(i-1,j)$ and $(i,j-1)$, the condition is $(f(j-1)-f(j))-(g(i)-g(i-1))=0$. Both say
@@ -30,6 +36,11 @@ requires:
 - atom: comb.graphs.tree
   capability: apply
   reason: Know the smallest number of edges of a connected graph.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
 lean:
   path: lean/Arche/Lessons/Rigidity/Grid.lean
   declaration: Arche.Lessons.Rigidity.Grid.grids

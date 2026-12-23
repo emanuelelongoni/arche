@@ -1,0 +1,42 @@
+id: top.cohomology.torus.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Constant cocycles
+gist: On the torus with seven vertices there are cocycles that depend only on the direction of an edge.
+body: |-
+  *The idea*
+
+  Every edge of $T$ joins $i$ to $i+1$, $i+2$ or $i+3$ in exactly one way. Direct it from $i$ to the larger one of these. Then the triangles are ordered as $i,i+1,i+3$ and $i,i+2,i+3$.
+
+  *The argument*
+
+  *Step 1.* The homology groups of $T$ and $W$ agree. For $W$ the groups in positive degrees are the direct sums of those of the three parts, since a cycle splits into cycles of the parts. So $H_0\cong\mathbb Z$, $H_1\cong\mathbb Z^2$ and $H_2\cong\mathbb Z$, as for $T$.
+
+  *Step 2.* Part (a) holds. Let $f$ have the values $1,0,1$ on all edges from $i$ to $i+1,i+2,i+3$, and let $g$ have the values $0,1,1$. Both are cocycles, because on both kinds of triangles the values for $+1$ and $+2$ add up to the one for $+3$. Then $f\cup g$ is $f[i,i+1]\,g[i+1,i+3]=1$ on the first kind and $f[i,i+2]\,g[i+2,i+3]=0$ on the second kind. The chain $z=\sum_i[i,i+1,i+3]-\sum_i[i,i+2,i+3]$ is a cycle: the edge from $i$ to $i+1$ occurs in the first sum as the first edge of a triangle and in the second one as the last edge, the edges of the kind $+2$ similarly, and the edges of the kind $+3$ cancel at once. As $(f\cup g)(z)=7\ne0$, $f\cup g$ is no coboundary.
+
+  *Step 3.* Part (b) holds. Let $f$ be a cocycle of degree $1$ on $W$. On the border of the tetrahedron, whose first homology is $0$, $f$ is a coboundary $\delta u$. Extend $u$ by its value at the common vertex to a function on all vertices, and replace $f$ by $f-\delta u$. So each class has a representative that is $0$ on the edges of the tetrahedron. All triangles of $W$ lie there. So the product of two such representatives is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.torus
+requires:
+- atom: top.cohomology.cup
+  capability: apply
+  reason: Multiply two cocycles of degree one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The homology groups of $T$ and $W$ agree.
+  title: Homology of the bouquet
+- id: s2
+  output: Part (a) holds.
+  title: The torus
+- id: s3
+  output: Part (b) holds.
+  title: The bouquet

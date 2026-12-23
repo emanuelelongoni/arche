@@ -1,0 +1,22 @@
+id: top.cohomology.cochains
+kind: definition
+cluster: top-cohomology
+status: draft
+title: Cohomology of a simplicial complex
+gist: Functions on simplices instead of sums of simplices give groups that carry a product.
+body: |-
+  Let $K$ be a finite simplicial complex and $R$ a commutative ring. A *cochain* of degree $n$ is an $R$-linear map $f:C_n(K)\to R$. So $f$ is a function on the ordered simplices $[v_0,\ldots,v_n]$ that changes its sign when two vertices are exchanged. The cochains of degree $n$ form the module $C^n(K)=C^n(K;R)$. Let
+  $$\delta f=f\circ\partial:C_{n+1}(K)\to R,\qquad(\delta f)[v_0,\ldots,v_{n+1}]=\sum_{i=0}^{n+1}(-1)^if[v_0,\ldots,\widehat{v_i},\ldots,v_{n+1}].$$
+  From $\partial\partial=0$ we get $\delta\delta=0$. Cochains with $\delta f=0$ are *cocycles*, and those of the form $\delta g$ are *coboundaries*. The *cohomology* is $H^n(K)=\ker(\delta|C^n)/\delta C^{n-1}$.
+
+  A simplicial map $\varphi:K\to L$ gives maps $\varphi^*f=f\circ\varphi_*$ with $\varphi^*\delta=\delta\varphi^*$, and so maps $H^n(L)\to H^n(K)$. They go in the opposite direction.
+
+  For example $H^0(K)$ consists of the functions that are constant on each component. A cochain $f$ of degree $1$ is a cocycle if $f[u,v]+f[v,w]=f[u,w]$ for each triangle, and a coboundary if $f[u,v]=g(v)-g(u)$ for a function $g$ on the vertices.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.boundary
+  capability: read
+  reason: Know chains, boundaries and homology.

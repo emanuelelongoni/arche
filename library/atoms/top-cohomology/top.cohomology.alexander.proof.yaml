@@ -1,0 +1,38 @@
+id: top.cohomology.alexander.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Complements of missing sets
+gist: The missing sets of the complex form a complex themselves, and passing to complements reverses the direction
+  of the boundary map.
+body: |-
+  *The idea*
+
+  (Björner and Tancer) The complex of all subsets of $V$ has no homology. So the sets in $K$ and the sets not in $K$ carry the same information.
+
+  *The argument*
+
+  Number the elements of $V$ from $1$ to $n$, and orient all sets by this order.
+
+  *Step 1.* Let $F$ be the complex of all subsets of $V$ and $Q=\widetilde C(F)/\widetilde C(K)$. Then $\widetilde H_i(K)\cong H_{i+1}(Q)$. As $n\ge1$, $F$ is a cone, and with the empty set all its homology is $0$. If $z$ is a cycle in $Q$ of degree $i+1$, represented by $c\in\widetilde C_{i+1}(F)$, then $\partial c\in\widetilde C_i(K)$ is a cycle. This gives a map on classes. It is surjective, because a cycle in $\widetilde C_i(K)$ is a boundary in $F$. It is injective: if $\partial c=\partial c'$ with $c'\in\widetilde C_{i+1}(K)$, then $c-c'$ is a cycle in $F$, so a boundary.
+
+  *Step 2.* $H_{i+1}(Q)\cong\widetilde H^{n-i-3}(K^\vee)$. The group $Q_{i+1}$ has the sets $\tau\notin K$ with $i+2$ elements as a basis. Their complements are the sets in $K^\vee$ with $n-i-2$ elements, that is, of dimension $n-i-3$. Send $\tau$ to $s(\tau)$ times the cochain that is $1$ on $V\setminus\tau$ and $0$ on the other sets, where $s(\tau)=(-1)^{\sum_{j\in\tau}j}$. In $\partial\tau$ the set $\tau\setminus\{j\}$ has the sign $(-1)^{k}$, where $k$ is the number of the elements of $\tau$ below $j$. In the coboundary of the cochain for $V\setminus\tau$ the set $(V\setminus\tau)\cup\{j\}$ has the sign $(-1)^l$, where $l$ is the number of the elements of $V\setminus\tau$ below $j$. We have $k+l=j-1$ and $s(\tau\setminus\{j\})=(-1)^js(\tau)$. So $s(\tau\setminus\{j\})(-1)^k=-(-1)^ls(\tau)$. So the maps $\partial$ and $\delta$ agree up to the factor $-1$, and the homology groups agree. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.alexander
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F$ be the complex of all subsets of $V$ and $Q=\widetilde C(F)/\widetilde C(K)$.
+  title: The missing sets
+- id: s2
+  output: $H_{i+1}(Q)\cong\widetilde H^{n-i-3}(K^\vee)$.
+  title: Complements
+  after:
+  - s1

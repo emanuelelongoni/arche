@@ -1,0 +1,43 @@
+id: top.cohomology.carriers.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Fill in one simplex after the other
+gist: The obstruction to the next value is a cycle in an acyclic piece, so it is a boundary.
+body: |-
+  *The idea*
+
+  Choose $h$ on the simplices of dimension $0,1,2,\ldots$ in this order.
+
+  *The argument*
+
+  *Step 1.* For a vertex $v$ there is $h[v]\in D_{\{v\}}$ with $\partial h[v]=\varphi[v]-\psi[v]$. The right side lies in $D_{\{v\}}$ and has the augmentation $0$. By exactness it is a boundary.
+
+  *Step 2.* If $h$ is defined below the dimension $n\ge1$, it can be defined for a simplex $s$ on $\sigma$ with $n+1$ vertices. The element $c=\varphi(s)-\psi(s)-h(\partial s)$ lies in $D_\sigma$, since the faces of $\sigma$ have smaller pieces. We have $\partial c=(\varphi-\psi)(\partial s)-\partial h(\partial s)=h(\partial\partial s)=0$. So $c=\partial d$ for some $d\in D_\sigma$. Let $h(s)=d$.
+
+  *Step 3.* The maps on homology and cohomology agree. For a cycle $z$ we have $\varphi(z)-\psi(z)=\partial h(z)$. For a linear function $f$ on $D_n$ with $f\partial=0$ we have $f\varphi-f\psi=f\partial h+fh\partial=\delta(fh)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.carriers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a vertex $v$ there is $h[v]\in D_{\{v\}}$ with $\partial h[v]=\varphi[v]-\psi[v]$.
+  title: Vertices
+- id: s2
+  output: If $h$ is defined below the dimension $n\ge1$, it can be defined for a simplex $s$ on $\sigma$ with $n+1$
+    vertices.
+  title: Higher simplices
+  after:
+  - s1
+- id: s3
+  output: The maps on homology and cohomology agree.
+  title: Equal maps
+  after:
+  - s2

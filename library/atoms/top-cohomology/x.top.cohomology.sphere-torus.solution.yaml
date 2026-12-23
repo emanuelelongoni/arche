@@ -1,0 +1,40 @@
+id: x.top.cohomology.sphere-torus.solution
+kind: solution
+cluster: top-cohomology
+status: draft
+title: The generator is a product
+gist: The class of degree two on the torus is a product of classes that vanish on the sphere.
+body: |-
+  *The answer*
+
+  The first claim follows from the product. In the other direction there are such maps.
+
+  *The argument*
+
+  *Step 1.* The map on $H_2$ is zero. By [[top.cohomology.torus]] there are $x,y\in H^1(T;\mathbb Q)$ with $x\cup y\ne0$. As $H^2(T;\mathbb Q)$ is dual to $H_2(T;\mathbb Q)\cong\mathbb Q$, it has dimension $1$ and is spanned by $x\cup y$. As $H^1(S;\mathbb Q)=0$, $\varphi^*(x\cup y)=\varphi^*x\cup\varphi^*y=0$. So $\varphi^*=0$ on $H^2$, and for a cycle $z$ in $S$ all classes in $H^2(T;\mathbb Q)$ vanish on $\varphi_*z$.
+
+  *Step 2.* There is a simplicial map from a triangulated torus that is not zero on $H_2$. Take a triangulated torus and a triangle $t=\{u,v,w\}$ in it. Send $u,v,w$ to three vertices $A,B,C$ of the tetrahedron and all other vertices to the fourth one. This is simplicial, since the border of the tetrahedron contains all sets of at most three vertices, and a triangle of the torus has at most three images. The only triangle that is mapped onto $\{A,B,C\}$ is $t$. So the image of the cycle that contains all triangles with the coefficients $\pm1$ contains $\{A,B,C\}$ with the coefficient $\pm1$, and it is not $0$. There are no boundaries of degree $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.cohomology.sphere-torus
+requires:
+- atom: top.cohomology.torus
+  capability: apply
+  reason: Write a class of degree two as a product.
+- atom: top.cohomology.universal
+  capability: apply
+  reason: Pass between homology and cohomology.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map on $H_2$ is zero.
+  title: From the sphere to the torus
+- id: s2
+  output: There is a simplicial map from a triangulated torus that is not zero on $H_2$.
+  title: From the torus to the sphere

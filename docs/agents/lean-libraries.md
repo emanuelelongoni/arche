@@ -4,7 +4,7 @@ The owner ruled on 23 December 2026 that verification may use TauCeti and Hex be
 
 - **[TauCeti](https://github.com/TauCetiProject/TauCeti)** is a very large library on top of Mathlib, written by AI and checked by Lean. It has definitions and lemmas that Mathlib lacks, for example knot diagrams, the representations of $\mathrm{SU}(2)$, and Specht modules.
 - **[Hex](https://github.com/leanprover/hex)** is verified computer algebra. It turns a finite computation into a proof.
-- **[Foundation](https://github.com/FormalizedFormalLogic/Foundation)** is a library of mathematical logic: completeness, Gödel's theorems, arithmetic, modal and provability logic, models of set theory. Use it for families on logic and foundations.
+- **[Foundation](https://github.com/FormalizedFormalLogic/Foundation)** is a library of mathematical logic: Gödel's theorems, arithmetic, propositional and provability logic, models of set theory. Use it for families on logic and foundations. Its files on the syntax of arithmetic take many minutes to compile, so import the smallest module that holds the lemma.
 
 ## Search before you prove
 

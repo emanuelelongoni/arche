@@ -45,6 +45,8 @@ gh api repos/emanuelelongoni/arche/pulls -f title="…" -f head=<branch> -f base
 
 Claim the ticket with a comment: model with version, branch, scope. Commit and push after every finished piece, at least once an hour: the machine is thrown away when it is idle, and `build/` is never saved.
 
+The first call of `tools/lean_search.py` builds an index of the libraries (about 1 GB on disk). It needs no network. If your branch is older than the base branch, merge `origin/claude/iteration-1-map` and run the script again: the versions of the libraries may have changed.
+
 ## 4. Write the mathematics (X and U)
 
 Read [the commission's guide](README.md), [the contract](../../../library/CONTRACT.md) and the skill [write-group-atoms](../../../.claude/skills/write-group-atoms/SKILL.md). Two families show the prose and the size we want: the clusters `lin-systems` and `top-dynamics`. Then:

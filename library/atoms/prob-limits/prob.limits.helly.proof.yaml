@@ -1,0 +1,49 @@
+id: prob.limits.helly.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Rational points first
+gist: Make the distribution functions converge at all rational points, and fill in the others by monotonicity.
+body: |-
+  *The idea*
+
+  Countably many bounded sequences of numbers have a common subsequence along which all converge.
+
+  *The argument*
+
+  Let $F_n=F_{X_n}$.
+
+  *Step 1.* There are a subsequence and a function $G$ on the rational numbers with $F_n(q)\to G(q)$ along it for every rational $q$. Take subsequences for one rational number after another, and then the diagonal sequence. Let $F(t)=\inf\{G(q):q>t\}$. This function is increasing. It is continuous from the right, since for $G(q)<F(t)+\varepsilon$ and $t\le t'<q$ also $F(t')\le G(q)$.
+
+  *Step 2.* Along the subsequence $F_n(t)\to F(t)$ where $F$ is continuous. For rational $q<t<q'$ we have $F_n(q)\le F_n(t)\le F_n(q')$. So all limits of subsequences of $F_n(t)$ lie between $G(q)$ and $G(q')$. For $s<q<t<q'$ we have $F(s)\le G(q)$. If $s\to t$ and $q'\to t$, both bounds tend to $F(t)$.
+
+  *Step 3.* There is a random variable $X$ with $F_X=F$. For $\varepsilon>0$ and $c$ as in the definition $F_n(-c')\le\varepsilon$ and $F_n(c')\ge1-\varepsilon$ for $c'>c$. So $F(t)\to0$ for $t\to-\infty$ and $F(t)\to1$ for $t\to\infty$. On the interval $(0,1)$ with the Lebesgue measure let $X(u)=\min\{t:F(t)\ge u\}$. The minimum exists, because $F$ is continuous from the right. We have $X(u)\le t$ exactly if $u\le F(t)$. So $P(X\le t)=F(t)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.helly
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a subsequence and a function $G$ on the rational numbers with $F_n(q)\to G(q)$ along it for
+    every rational $q$.
+  title: A limit function
+- id: s2
+  output: Along the subsequence $F_n(t)\to F(t)$ where $F$ is continuous.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: There is a random variable $X$ with $F_X=F$.
+  title: A random variable
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence is tight.
+  used_in:
+  - s3

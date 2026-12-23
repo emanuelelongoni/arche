@@ -1,0 +1,44 @@
+id: x.prob.limits.half.solution
+kind: solution
+cluster: prob-limits
+status: draft
+title: A sum of Poisson variables
+gist: The expression is the probability that a sum of n independent variables is at most its mean.
+body: |-
+  *The answer*
+
+  The limit is $\frac12$.
+
+  *The argument*
+
+  *Step 1.* The expression is $P(Y_1+\cdots+Y_n\le n)$ for independent $Y_i$ with the Poisson distribution with the parameter $1$. By the second step in [[prob.limits.poisson.proof-by-coupling]] the sum has the Poisson distribution with the parameter $n$.
+
+  *Step 2.* The variables $Y_i$ have the mean $\sum_kk\frac{e^{-1}}{k!}=1$ and, since $E(Y_i(Y_i-1))=1$, the variance $1+1-1=1$. By [[prob.limits.clt]] the probability $P\bigl(\frac{Y_1+\cdots+Y_n-n}{\sqrt n}\le0\bigr)$ tends to $\frac1{\sqrt{2\pi}}\int_{-\infty}^0e^{-x^2/2}dx=\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.limits.half
+requires:
+- atom: prob.limits.clt
+  capability: apply
+  reason: Find the limit of the probability.
+- atom: prob.limits.poisson.proof-by-coupling
+  capability: apply
+  reason: Know that sums of Poisson variables are Poisson distributed.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The expression is $P(Y_1+\cdots+Y_n\le n)$ for independent $Y_i$ with the Poisson distribution with the
+    parameter $1$.
+  title: A probability
+- id: s2
+  output: The variables $Y_i$ have the mean $\sum_kk\frac{e^{-1}}{k!}=1$ and, since $E(Y_i(Y_i-1))=1$, the variance
+    $1+1-1=1$.
+  title: The limit
+  after:
+  - s1

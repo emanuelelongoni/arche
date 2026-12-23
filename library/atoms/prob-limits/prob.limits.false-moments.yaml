@@ -1,0 +1,16 @@
+id: prob.limits.false-moments
+kind: refuted-claim
+cluster: prob-limits
+status: draft
+title: Moments determine the distribution
+gist: Perhaps two random variables with the same mean powers have the same distribution.
+body: Let $X,Y$ be random variables with $E(|X|^k),E(|Y|^k)<\infty$ and $E(X^k)=E(Y^k)$ for all integers $k\ge0$.
+  Then $F_X=F_Y$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know distribution functions.

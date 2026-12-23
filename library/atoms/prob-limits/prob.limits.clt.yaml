@@ -1,0 +1,20 @@
+id: prob.limits.clt
+kind: statement
+cluster: prob-limits
+status: draft
+title: The central limit theorem
+gist: A sum of many independent equal random variables is almost normally distributed, whatever their distribution
+  is.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with the same distribution, $E(X_i)=m$ and $E((X_i-m)^2)=s^2$ with $0<s<\infty$. Then
+  $$S_n=\frac{X_1+\cdots+X_n-nm}{s\sqrt n}$$
+  converges in distribution to a random variable with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. That is, for all real $a<b$
+  $$P(a<S_n\le b)\to\frac1{\sqrt{2\pi}}\int_a^be^{-x^2/2}dx.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know convergence in distribution.

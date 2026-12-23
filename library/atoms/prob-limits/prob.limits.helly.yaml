@@ -1,0 +1,17 @@
+id: prob.limits.helly
+kind: statement
+cluster: prob-limits
+status: draft
+title: Helly's selection theorem
+gist: If no mass escapes to infinity, some subsequence of distributions converges.
+body: Let $X_1,X_2,\ldots$ be random variables such that for every $\varepsilon>0$ there is $c$ with $P(|X_n|>c)\le\varepsilon$
+  for all $n$. Such a sequence is called *tight*. Then a subsequence converges in distribution to some random variable
+  $X$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know convergence in distribution.

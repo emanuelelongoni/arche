@@ -1,0 +1,48 @@
+id: prob.limits.normal-numbers.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Blocks without overlap
+gist: Blocks that do not overlap are independent, and the places are divided into finitely many classes of such
+  blocks.
+body: |-
+  *The idea*
+
+  The blocks that begin at the places $k$ and $k+1$ overlap, so they are not independent. Those that begin at $r,r+m,r+2m,\ldots$ are.
+
+  *The argument*
+
+  *Step 1.* For the Lebesgue measure on $[0,1)$ the digits $d_1,d_2,\ldots$ are independent, and each value has the probability $\frac1b$. The numbers with given first $n$ digits form an interval of the length $b^{-n}$.
+
+  *Step 2.* For fixed $b$, $m$ and $w$ the claim holds for almost all $x$. Let $Y_k=1$ if the block $w$ begins at the place $k$, and $Y_k=0$ otherwise. For each $r\in\{1,\ldots,m\}$ the variables $Y_r,Y_{r+m},Y_{r+2m},\ldots$ are independent with the mean $b^{-m}$, because they depend on different digits. By [[ana.measure.strong-law]] their averages tend to $b^{-m}$ almost surely. The average of $Y_1,\ldots,Y_n$ is a mean of these $m$ averages, with weights that tend to $\frac1m$.
+
+  *Step 3.* There are only countably many triples $(b,m,w)$. For each of them the claim fails only on a set of measure $0$. The union of these sets has the measure $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.normal-numbers
+requires:
+- atom: ana.measure.strong-law
+  capability: apply
+  reason: Compute the frequency in one class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For the Lebesgue measure on $[0,1)$ the digits $d_1,d_2,\ldots$ are independent, and each value has the
+    probability $\frac1b$.
+  title: Digits are independent
+- id: s2
+  output: For fixed $b$, $m$ and $w$ the claim holds for almost all $x$.
+  title: One block
+  after:
+  - s1
+- id: s3
+  output: There are only countably many triples $(b,m,w)$.
+  title: All blocks and bases
+  after:
+  - s2

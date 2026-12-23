@@ -1,0 +1,37 @@
+id: prob.limits.poisson.proof-by-generating-functions
+kind: proof
+cluster: prob-limits
+status: draft
+title: A product becomes an exponential
+gist: The generating function of the sum is a product, and its logarithm is almost linear.
+body: |-
+  *The idea*
+
+  For $Y$ with the values $0,1,2,\ldots$ let $G_Y(z)=E(z^Y)$ for $0\le z<1$. For the Poisson distribution $G(z)=e^{\lambda(z-1)}$.
+
+  *The argument*
+
+  Let $S_n=\sum_iX_{n,i}$.
+
+  *Step 1.* We have $G_{S_n}(z)\to e^{\lambda(z-1)}$ for $0\le z<1$. By independence $G_{S_n}(z)=\prod_i\bigl(1+p_{n,i}(z-1)\bigr)$. For $|x|\le\frac12$ we have $|\ln(1+x)-x|\le x^2$. So for large $n$ the logarithm of the product differs from $(z-1)\sum_ip_{n,i}$ by at most $\sum_ip_{n,i}^2\le\max_ip_{n,i}\cdot\sum_ip_{n,i}\to0$.
+
+  *Step 2.* The probabilities converge. Every subsequence has a subsequence along which $P(S_n=k)$ has a limit $c_k$ for each $k$. For $0\le z<1$ the series $\sum_kP(S_n=k)z^k$ has the bound $\sum z^k$ for all $n$. So one may take the limit in each member, and $\sum c_kz^k=e^{\lambda(z-1)}$. So $c_k=e^{-\lambda}\frac{\lambda^k}{k!}$, because a power series determines its coefficients. As the limit is always the same, the whole sequence converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.poisson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $G_{S_n}(z)\to e^{\lambda(z-1)}$ for $0\le z<1$.
+  title: Convergence of the generating functions
+- id: s2
+  output: The probabilities converge.
+  title: Convergence of the probabilities
+  after:
+  - s1

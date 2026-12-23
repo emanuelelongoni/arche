@@ -1,0 +1,32 @@
+id: prob.limits.random-signs.proof-by-martingales
+kind: proof
+cluster: prob-limits
+status: draft
+title: A fair game with bounded stakes
+gist: The partial sums are a martingale whose second moments are bounded.
+body: |-
+  *The idea*
+
+  The next sign is independent of the past, so the game is fair.
+
+  *The argument*
+
+  *Step 1.* The partial sums $S_n=\sum_{k\le n}\varepsilon_ka_k$ are a martingale with bounded means $E(|S_n|)$. Let $\mathcal F_n$ be the smallest $\sigma$-algebra for which $\varepsilon_1,\ldots,\varepsilon_n$ are measurable. For $A\in\mathcal F_n$ we have $E(\varepsilon_{n+1}a_{n+1}1_A)=a_{n+1}E(\varepsilon_{n+1})P(A)=0$. Further $E(|S_n|)^2\le E(S_n^2)=\sum_{k\le n}a_k^2$, since $E(\varepsilon_j\varepsilon_k)=0$ for $j\ne k$. Use [[prob.limits.martingale]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.random-signs
+requires:
+- atom: prob.limits.martingale
+  capability: apply
+  reason: Conclude that the partial sums converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The partial sums $S_n=\sum_{k\le n}\varepsilon_ka_k$ are a martingale with bounded means $E(|S_n|)$.
+  title: A bounded martingale

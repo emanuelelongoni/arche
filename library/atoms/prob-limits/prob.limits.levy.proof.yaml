@@ -1,0 +1,64 @@
+id: prob.limits.levy.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Blur, then sharpen
+gist: After adding a small normal error the density is an integral of the characteristic function, and the error
+  can be made to vanish.
+body: |-
+  *The idea*
+
+  The function $\varphi_X$ near $0$ shows how much mass of $X$ lies far out. All of $\varphi_X$ together determines $X$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Continuity follows from [[ana.measure.dominated]], and the product rule from the independence of $e^{itX}$ and $e^{itY}$.
+
+  *Step 2.* Part (b) holds. For $\sigma>0$ let $h_\sigma(y)=\frac1{\sigma\sqrt{2\pi}}e^{-y^2/(2\sigma^2)}$. By the first step in [[ana.gamma.theta.proof]] $h_\sigma(y)=\frac1{2\pi}\int e^{-\sigma^2t^2/2}e^{ity}dt$. Put $y-X$ in place of $y$ and exchange the integrals:
+  $$E(h_\sigma(y-X))=\frac1{2\pi}\int_{-\infty}^\infty e^{-\sigma^2t^2/2}e^{ity}\varphi_X(-t)\,dt.$$
+  So $\varphi_X$ determines $\int g(y)E(h_\sigma(y-X))dy=E\bigl(\int g(X+\sigma z)h_1(z)dz\bigr)$ for each bounded continuous $g$ that is $0$ outside an interval. For $\sigma\to0$ this tends to $E(g(X))$. The indicator function of $(a,b]$ is a pointwise limit of bounded functions of this kind. So $\varphi_X$ determines $P(a<X\le b)$ for all $a<b$, and so $F_X$.
+
+  *Step 3.* In (c) the sequence is tight. For $\delta>0$ we have
+  $$\frac1\delta\int_{-\delta}^\delta\bigl(1-\varphi_{X_n}(t)\bigr)dt=E\Bigl(2-\frac{2\sin\delta X_n}{\delta X_n}\Bigr)\ge P\Bigl(|X_n|\ge\frac2\delta\Bigr),$$
+  because the expression in the mean is never negative and it is at least $1$ for $|\delta X_n|\ge2$. For $n\to\infty$ the left side tends to $\frac1\delta\int_{-\delta}^\delta(1-\varphi(t))dt$. As $\varphi(0)=1$ and $\varphi$ is continuous at $0$, this is less than $\varepsilon$ for a small $\delta$. So $P(|X_n|\ge\frac2\delta)<\varepsilon$ for all large $n$. For the finitely many others take a larger bound.
+
+  *Step 4.* Part (c) holds. By [[prob.limits.helly]] every subsequence has a subsequence that converges in distribution to some $X$. Then $\varphi_{X_n}(t)\to\varphi_X(t)$ along it, by [[prob.limits.weak]]. So $\varphi_X=\varphi$, and by (b) the distribution of $X$ is always the same. If $F_{X_n}(t)$ did not tend to $F_X(t)$ at a point of continuity, some subsequence would stay away from it, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.levy
+requires:
+- atom: ana.gamma.theta.proof
+  capability: apply
+  reason: Know the integral of a bell and a wave.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take limits under the integral.
+- atom: prob.limits.helly
+  capability: apply
+  reason: Choose convergent subsequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Simple properties
+- id: s2
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: In (c) the sequence is tight.
+  title: No mass escapes
+- id: s4
+  output: Part (c) holds.
+  title: Convergence
+  after:
+  - s1
+  - s2
+  - s3

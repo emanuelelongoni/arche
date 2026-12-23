@@ -1,0 +1,43 @@
+id: x.prob.limits.radius.solution
+kind: solution
+cluster: prob-limits
+status: draft
+title: The first coefficients do not matter
+gist: The radius does not change if finitely many coefficients are changed, so its distribution takes only the values
+  zero and one.
+body: |-
+  *The answer*
+
+  For bounded variables with the same distribution $c=1$.
+
+  *The argument*
+
+  *Step 1.* There is such a $c$. By the formula for the radius, $\frac1R$ is the upper limit of $|X_n|^{1/n}$. This does not depend on the first coefficients. So $\{R\le t\}$ is a tail event for each $t$, and by [[prob.limits.zero-one]] its probability is $0$ or $1$. Let $c$ be the infimum of the $t\in[0,\infty]$ for which it is $1$. As $\{R\le c\}$ is the intersection of the events $\{R\le t\}$ for rational $t>c$, its probability is $1$, and $P(R<c)=0$ in the same way.
+
+  *Step 2.* We have $c=1$ in the special case. As the coefficients are bounded, $R\ge1$. There is $\delta>0$ with $P(|X_n|\ge\delta)=q>0$ for all $n$. The sum of these probabilities is infinite. By [[ana.measure.borel-cantelli]] (b) almost surely $|X_n|\ge\delta$ for infinitely many $n$. So the series does not converge for $z=1$, and $R\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.limits.radius
+requires:
+- atom: prob.limits.zero-one
+  capability: apply
+  reason: Show that the distribution of the radius is trivial.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Find infinitely many large coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is such a $c$.
+  title: Not random
+- id: s2
+  output: We have $c=1$ in the special case.
+  title: Equal distributions
+  after:
+  - s1

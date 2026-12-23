@@ -1,0 +1,21 @@
+id: prob.limits.clt.comparison
+kind: comparison
+cluster: prob-limits
+status: draft
+title: Transform or compare
+gist: One proof computes the limit, and the other one explains why the limit does not depend on the summands.
+body: |-
+  The proof [[prob.limits.clt.proof-by-characteristic-functions]] turns the sum into a power. The normal distribution comes out of the computation. The work lies in Lévy's theorem.
+
+  The proof [[prob.limits.clt.proof-by-replacement]] uses no complex numbers. It shows that the limit is the same for all distributions with the same mean and variance, and the normal distribution enters only because its sums are known. The method also works for functions of independent variables other than sums. With a bound for $E(|X_1|^3)$ the error is at most a constant times $\frac1{\sqrt n}$ for smooth $g$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- prob.limits.clt.proof-by-characteristic-functions
+- prob.limits.clt.proof-by-replacement
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know the central limit theorem.

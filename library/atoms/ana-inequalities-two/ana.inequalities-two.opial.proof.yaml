@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* The inequality in (b) holds. Use the second step for $a=\frac h2$. If $f(h)=0$, then $f(h-x)=\int_0^x-g(h-t)\,dt$. So the second step also holds for the functions $x\mapsto f(h-x)$ and $x\mapsto-g(h-x)$, and it gives $\int_{h/2}^h|fg|\le\frac h4\int_{h/2}^hg^2$. Add the two inequalities.
 
-  *Step 4.* Equality in (b) holds exactly for $f(x)=c\min(x,h-x)$. For these functions $|g|=|c|$ almost everywhere, so the right side is $\frac{c^2h^2}4$, and the left side is $2c^2\int_0^{h/2}x\,dx=\frac{c^2h^2}4$.
+  *Step 4.* Equality in (b) holds exactly for $f(x)=c\min(x,h-x)$. For these functions $g=f'$ almost everywhere by [[ana.lebesgue.absolutely-continuous]], and so $|g|=|c|$ almost everywhere. Therefore the right side is $\frac{c^2h^2}4$, and the left side is $2c^2\int_0^{h/2}x\,dx=\frac{c^2h^2}4$.
 
   Conversely suppose equality. Then both inequalities of the second step are equations for $a=\frac h2$, and the same is true for the reflected functions. By the case of equality in [[ana.inequalities-two.hoelder]] $|g|$ is almost everywhere a constant $c_1$ on $[0,\frac h2]$ and a constant $c_2$ on $[\frac h2,h]$. Moreover $\int_0^{h/2}(y-|f|)|g|=0$. If $c_1>0$, then $|f|=y$ almost everywhere on $[0,\frac h2]$. By continuity $|f(\frac h2)|=y(\frac h2)$, that is, $\bigl|\int_0^{h/2}g\bigr|=\int_0^{h/2}|g|$. So $g$ has one sign almost everywhere on $[0,\frac h2]$, and it is a constant $c$ there. If $c_1=0$, this holds with $c=0$. By reflection $g$ is almost everywhere a constant $c'$ on $[\frac h2,h]$. From $f(h)=0$ we get $c'=-c$. So $f(x)=cx$ for $x\le\frac h2$ and $f(x)=c(h-x)$ for $x\ge\frac h2$. $\blacksquare$
 source:
@@ -33,6 +33,9 @@ requires:
 - atom: ana.inequalities-two.hoelder
   capability: apply
   reason: Bound the square of an integral, with the case of equality for $p=2$.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: apply
+  reason: Recover $g$ almost everywhere from the function $f$.
 parts:
 - id: idea
   title: The idea
@@ -69,3 +72,12 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/InequalitiesTwo/Opial.lean
+  declaration: Arche.Lessons.InequalitiesTwo.Opial.opial
+  scope: Parts (a) and (b) and both directions of equality for g almost everywhere measurable and square integrable
+    on [0,h], with integrability of g and of |fg|. Step 1 is Fubini on the two triangles, step 2 uses the certified
+    Hölder inequality for p = q = 2 with its case of equality, and steps 3 and 4 use the reflected function. That
+    |g| is constant for f = c·min(x,h-x), which the prose states without proof, comes from Lebesgue's differentiation
+    theorem. The last remark, on f with a continuous derivative, is the separate theorem continuousDerivative; the
+    description by absolutely continuous functions is cited in the atom and not formalised.

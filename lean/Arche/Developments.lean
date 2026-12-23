@@ -66,6 +66,9 @@ import Arche.Developments.BurnsideCountingOrbits.Check06
 import Arche.Developments.BurnsideCountingOrbits.Check07
 import Arche.Developments.BurnsideCountingOrbits.Check08
 import Arche.Developments.BurnsideCountingOrbits.Check09
+import Arche.Developments.BurnsideCountingOrbits.Claim1
+import Arche.Developments.BurnsideCountingOrbits.Claim2
+import Arche.Developments.BurnsideCountingOrbits.Claim3
 import Arche.Developments.ActionsCauchyRotatingTuples.Check01
 import Arche.Developments.ActionsCauchyRotatingTuples.Check02
 import Arche.Developments.ActionsCauchyRotatingTuples.Check03

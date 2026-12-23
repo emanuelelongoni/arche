@@ -1,0 +1,59 @@
+id: ana.complex-dynamics.fatou-julia.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Large values run away
+gist: Outside a large disc the orbits go to infinity, and this divides the plane into bounded orbits, escaping orbits
+  and their common boundary.
+body: |-
+  *The idea*
+
+  A polynomial of degree at least $2$ grows faster than $|z|$. So an orbit that once leaves a certain disc goes to infinity. Inside $K(P)$ all iterates are bounded by the same number, and a theorem of Montel applies.
+
+  *The argument*
+
+  Let $K=K(P)$ and $J=J(P)$.
+
+  *Step 1.* Part (a) holds. As $d\ge2$, the quotient $\frac{|P(z)|}{|z|}$ tends to $\infty$ for $|z|\to\infty$, so $R$ exists. If $|P^m(z)|>R$ for some $m\ge0$, then $|P^{m+n}(z)|\ge2^nR$ for all $n$, so $z\notin K$. This describes $K$ by $R$, and shows that $K$ is closed and bounded. If $z\notin K$, choose $m$ with $|P^m(z)|>R$. By continuity this holds on a disc around $z$, and there $|P^{m+n}|\ge2^nR$. The equation $P(z)-z=0$ has a solution by [[ana.complex.fundamental-algebra]], and it lies in $K$. The orbits of $z$ and $P(z)$ are both bounded or both unbounded, so $P^{-1}(K)=K$.
+
+  *Step 2.* Part (b) holds. If $a$ is an interior point of $K$, there is an open disc $U\subseteq K$ around $a$. On $U$ all iterates are bounded by $R$, and by [[ana.conformal.montel]] the sequence is normal at $a$. If $a\notin K$, the sequence is normal at $a$ by the first step. Let now $a\in J$, and suppose that a subsequence converges uniformly on a closed disc $V$ with the centre $a$. As $K$ is closed, $a\in K$ and $|P^n(a)|\le R$, so the limit is not $\infty$. The interior of $V$ contains a point $w\notin K$, and $|P^n(w)|\to\infty$. So the limit has no finite value at $w$. This contradiction shows that the sequence is not normal at $a$.
+
+  *Step 3.* Part (c) holds. $J$ is closed and contained in $K$, so it is compact. If the boundary of $K$ were empty, $K$ would be open and closed, so $K=\varnothing$ or $K=\mathbb C$, which is impossible. For a continuous open map $P$ the set $P^{-1}(\partial K)$ is the boundary of $P^{-1}(K)$: a disc around $z$ goes to a neighbourhood of $P(z)$, so $z$ is a limit of points outside $P^{-1}(K)$ if and only if $P(z)$ is a limit of points outside $K$. By [[ana.complex.open-mapping]] $P$ is open. So $P^{-1}(J)=\partial P^{-1}(K)=\partial K=J$. By [[ana.complex.fundamental-algebra]] $P$ is surjective, and $P(J)=P(P^{-1}(J))=J$. If the numbers $P^{kn}(z)$ are bounded for $n\ge0$, then the whole orbit is bounded, because $P,\ldots,P^{k-1}$ are bounded on bounded sets. So $K(P^k)=K$ and $J(P^k)=J$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.fatou-julia
+requires:
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Select convergent subsequences where the iterates are bounded.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Find a fixed point and preimages.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Carry boundary points to boundary points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Escape
+- id: s2
+  output: Part (b) holds.
+  title: Normal points
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The Julia set is invariant
+  after:
+  - s1
+hypotheses:
+- hypothesis: The degree is at least $2$
+  used_in:
+  - s1

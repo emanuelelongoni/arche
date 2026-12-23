@@ -1,0 +1,65 @@
+id: ana.complex-dynamics.koenigs.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Iterate and divide by the power of the multiplier
+gist: The functions obtained by applying the map n times and dividing by the n-th power of the multiplier converge.
+body: |-
+  *The idea*
+
+  If $\varphi$ exists, then $\varphi(z)=\lambda^{-n}\varphi(f^n(z))$, and for large $n$ the point $f^n(z)$ is close to $0$, where $\varphi(w)$ is almost $w$. So $\varphi$ should be the limit of $\lambda^{-n}f^n$.
+
+  *The argument*
+
+  *Step 1.* For $|\lambda|<1$ there is such a function $\varphi$. Choose $s$ with $|\lambda|<s<1$ and $s^2<|\lambda|$. There are $r>0$ and $C>0$ with $|f(z)|\le s|z|$ and $|f(z)-\lambda z|\le C|z|^2$ for $|z|\le r$. So $|f^n(z)|\le s^nr$ for $|z|\le r$. Let $\varphi_n=\lambda^{-n}f^n$. Then
+  $$|\varphi_{n+1}(z)-\varphi_n(z)|=\frac{|f(f^n(z))-\lambda f^n(z)|}{|\lambda|^{n+1}}\le\frac{Cr^2}{|\lambda|}\Bigl(\frac{s^2}{|\lambda|}\Bigr)^n.$$
+  So the $\varphi_n$ converge uniformly for $|z|\le r$. By [[ana.complex.morera]] the limit $\varphi$ is holomorphic for $|z|<r$. As $\varphi_n(0)=0$ and $\varphi_n'(0)=1$, the same holds for $\varphi$. From $\varphi_n(f(z))=\lambda\varphi_{n+1}(z)$ we get $\varphi(f(z))=\lambda\varphi(z)$.
+
+  *Step 2.* For $|\lambda|>1$ there is such a function too. As $f'(0)\ne0$, $f$ is injective on a disc around $0$, and by [[ana.conformal.injective]] it has a holomorphic inverse $g$ near $0$ with $g(0)=0$ and $g'(0)=\lambda^{-1}$. By the first step there is $\varphi$ with $\varphi(g(w))=\lambda^{-1}\varphi(w)$ near $0$. For $w=f(z)$ this says $\varphi(z)=\lambda^{-1}\varphi(f(z))$.
+
+  *Step 3.* Two such functions $\varphi$ and $\psi$ agree near $0$. As $\varphi'(0)=1$, $\varphi$ has a holomorphic inverse near $0$. Let $h=\psi\circ\varphi^{-1}$. Near $0$ we have $h(\lambda w)=\psi(f(\varphi^{-1}(w)))=\lambda h(w)$. Let $h(w)=\sum_{k\ge1}h_kw^k$. Comparing coefficients we get $\lambda^kh_k=\lambda h_k$. For $k\ge2$ we have $|\lambda^k|\ne|\lambda|$, so $h_k=0$. As $h'(0)=1$, we have $h(w)=w$ and $\psi=\varphi$. $\blacksquare$
+
+  *Remarks*
+
+  If $|\lambda|=1$, the statement can fail. For $\lambda=1$ and $f(z)=z+z^2$ it would imply $f(z)=z$. If $\lambda=e^{2\pi i\theta}$ with irrational $\theta$, the answer depends on how well $\theta$ can be approximated by fractions.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.koenigs
+requires:
+- atom: ana.complex.morera
+  capability: apply
+  reason: See that a uniform limit of holomorphic functions is holomorphic.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Invert a map with a derivative different from 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $|\lambda|<1$ there is such a function $\varphi$.
+  title: Attracting fixed points
+- id: s2
+  output: For $|\lambda|>1$ there is such a function too.
+  title: Repelling fixed points
+  after:
+  - s1
+- id: s3
+  output: Two such functions $\varphi$ and $\psi$ agree near $0$.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $\lambda\ne0$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $|\lambda|\ne1$
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,60 @@
+id: ana.complex-dynamics.mandelbrot.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: The radius two
+gist: An orbit that leaves the disc of radius 2 grows by a constant factor in each step, and each iterate of 0 is
+  a polynomial in the parameter.
+body: |-
+  *The idea*
+
+  If $|z|>2$ and $|z|\ge|c|$, then $z^2$ is so large that adding $c$ cannot bring the point back.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\kappa=|z|-1>1$. Then $|f_c(z)|\ge|z|^2-|c|\ge|z|^2-|z|=\kappa|z|$. So $f_c(z)$ satisfies the conditions in (a) too, and with $|f_c(z)|-1\ge\kappa$. By induction $|f_c^n(z)|\ge\kappa^n|z|$.
+
+  *Step 2.* Part (b) holds. If $|f_c^n(0)|\le2$ for all $n\ge1$, then $c\in\mathcal M$. Conversely let $|f_c^n(0)|>2$ for some $n\ge1$. If $|c|\le2$, use (a) for $z=f_c^n(0)$. If $|c|>2$, use (a) for $z=c$. In both cases $c\notin\mathcal M$. As $f_c^n(0)$ is a polynomial in $c$, each condition $|f_c^n(0)|\le2$ describes a closed set. For $n=1$ it is $|c|\le2$.
+
+  *Step 3.* Part (c) holds. By (b) $c\notin\mathcal M$ for $c<-2$. If $c>\frac14$, then $f_c(x)-x=(x-\frac12)^2+c-\frac14\ge c-\frac14>0$ for real $x$. So the orbit of $0$ grows by at least $c-\frac14$ in each step and is not bounded. Let $-2\le c\le\frac14$, and let $\beta=\frac{1+\sqrt{1-4c}}2$. Then $\beta\ge\frac12$ and $\beta^2+c=\beta$. For $|x|\le\beta$ we have $c\le f_c(x)\le\beta$. We show $c\ge-\beta$. This is clear for $c\ge0$. For $c<0$ the inequality $-2c-1\le\sqrt{1-4c}$ is clear if the left side is negative. Otherwise it follows from $(2c+1)^2-(1-4c)=4c(c+2)\le0$. So $f_c$ maps $[-\beta,\beta]$ into itself, and the orbit of $0$ is bounded.
+
+  *Step 4.* Part (d) holds. The set $\{|c|>2\}$ is connected and disjoint from $\mathcal M$. Suppose that $\mathbb C\setminus\mathcal M$ is not connected. Then it has a component $\Omega$ that does not meet $\{|c|>2\}$, so $\Omega$ is a bounded nonempty open set. Its boundary points are in $\mathcal M$: a boundary point outside of $\mathcal M$ would have a disc around it in $\mathbb C\setminus\mathcal M$ that meets $\Omega$, and this disc would be contained in $\Omega$. So $|f_c^n(0)|\le2$ on the boundary of $\Omega$ for all $n\ge1$. By [[ana.complex.open-mapping]] (b) the polynomial $c\mapsto f_c^n(0)$ has its largest absolute value on the closure of $\Omega$ at a boundary point. So $|f_c^n(0)|\le2$ for $c\in\Omega$, and $\Omega\subseteq\mathcal M$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The set $\mathcal M$ itself is connected too. This is a theorem of Douady and Hubbard, which is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.mandelbrot
+requires:
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Use that a polynomial has its largest absolute value on the boundary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Escape
+- id: s2
+  output: Part (b) holds.
+  title: The bound two
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Real parameters
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: No holes
+  after:
+  - s2

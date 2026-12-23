@@ -1,0 +1,66 @@
+id: ana.complex-dynamics.boettcher.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: An infinite product of roots
+gist: The m to the n-th root of the n-th iterate can be written as a product whose factors have well chosen roots
+  and converge quickly to 1.
+body: |-
+  *The idea*
+
+  If $\varphi$ exists, then $\varphi(z)=\varphi(f^n(z))^{1/m^n}$. So $\varphi$ should be the limit of the roots $f^n(z)^{1/m^n}$. The choice of the roots is settled by writing the iterates as products.
+
+  *The argument*
+
+  *Step 1.* We may assume $f(z)=z^mg(z)$ near $0$ with a holomorphic $g$ and $g(0)=1$. By [[ana.complex.local-form]] $f(z)=z^mg(z)$ with $g(0)=\alpha\ne0$. Choose $\beta$ with $\beta^{m-1}=\alpha$, and let $\tilde f(z)=\beta f(\frac z\beta)$. Then $\tilde f(z)=z^m\beta^{1-m}g(\frac z\beta)$. If $\tilde\varphi$ solves the problem for $\tilde f$, then $\varphi(z)=\tilde\varphi(\beta z)$ solves it for $f$, since $\varphi(f(z))=\tilde\varphi(\tilde f(\beta z))$. This gives a bijection between the solutions.
+
+  *Step 2.* There is $r>0$ such that for $|z|\le r$ all $f^k(z)$ are defined with $|f^k(z)|\le r$, and there are holomorphic functions $l$ and $S$ for $|z|<r$ with $e^{l}=g$, $l(0)=0$ and $S(z)=\sum_{k\ge0}\frac{l(f^k(z))}{m^{k+1}}$. Choose $r\le\frac12$ such that $|g(z)-1|\le\frac12$ for $|z|\le r$. Then $|f(z)|\le\frac32|z|^m\le|z|$. For $|u|\le\frac12$ the series $\ln(1+u)=u-\frac{u^2}2+\cdots$ converges and has the exponential $1+u$. So let $l(z)=\ln\bigl(1+(g(z)-1)\bigr)$, with $|l|\le1$. The series for $S$ converges uniformly, since its terms are at most $m^{-k-1}$. By [[ana.complex.morera]] $S$ is holomorphic.
+
+  *Step 3.* The function $\varphi(z)=z\,e^{S(z)}$ has the claimed properties. We have $\varphi(0)=0$ and $\varphi'(0)=e^{S(0)}=1$. From $S(f(z))=\sum_{k\ge1}\frac{l(f^k(z))}{m^k}=mS(z)-l(z)$ we get
+  $$\varphi(f(z))=z^mg(z)\,e^{mS(z)-l(z)}=\bigl(ze^{S(z)}\bigr)^m.$$
+
+  *Step 4.* If $\psi$ has the same properties, then $\psi=\omega\varphi$ near $0$ with $\omega^{m-1}=1$. As $\varphi'(0)\ne0$, $\varphi$ has a holomorphic inverse near $0$. Let $h=\psi\circ\varphi^{-1}$. Then $h(w^m)=h(w)^m$ near $0$. Let $h(w)=\omega w+\eta w^j+\cdots$, where $\omega\ne0$, and suppose that $j\ge2$ is the smallest exponent of a further term with a coefficient $\eta\ne0$. Then
+  $$h(w)^m=\omega^mw^m+m\,\omega^{m-1}\eta\,w^{m-1+j}+\cdots,\qquad h(w^m)=\omega w^m+\eta w^{jm}+\cdots.$$
+  As $(j-1)(m-1)>0$, we have $m<m-1+j<jm$. So the power $w^{m-1+j}$ occurs on the left with a coefficient different from $0$ and does not occur on the right. This is a contradiction. So $h(w)=\omega w$, and $\omega^m=\omega$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.boettcher
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Write the map as a power times a function without zeros.
+- atom: ana.complex.morera
+  capability: apply
+  reason: See that a uniform limit of holomorphic functions is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume $f(z)=z^mg(z)$ near $0$ with a holomorphic $g$ and $g(0)=1$.
+  title: The leading coefficient
+- id: s2
+  output: There is $r>0$ such that for $|z|\le r$ all $f^k(z)$ are defined with $|f^k(z)|\le r$, and there are holomorphic
+    functions $l$ and $S$ for $|z|<r$ with $e^{l}=g$, $l(0)=0$ and $S(z)=\sum_{k\ge0}\frac{l(f^k(z))}{m^{k+1}}$.
+  title: The product
+  after:
+  - s1
+- id: s3
+  output: The function $\varphi(z)=z\,e^{S(z)}$ has the claimed properties.
+  title: The equation
+  after:
+  - s2
+- id: s4
+  output: If $\psi$ has the same properties, then $\psi=\omega\varphi$ near $0$ with $\omega^{m-1}=1$.
+  title: Uniqueness
+  after:
+  - s3
+hypotheses:
+- hypothesis: $m\ge2$
+  used_in:
+  - s2
+  - s4

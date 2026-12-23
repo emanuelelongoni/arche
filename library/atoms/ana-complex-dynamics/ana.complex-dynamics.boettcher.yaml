@@ -1,0 +1,24 @@
+id: ana.complex-dynamics.boettcher
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Power coordinates near a critical fixed point
+gist: If the derivative at a fixed point is 0, the map is a pure power in suitable coordinates.
+body: |-
+  Let $f$ be holomorphic on an open set that contains $0$, and let $f$ have a zero of the order $m\ge2$ at $0$.
+
+  (Böttcher) There is a holomorphic function $\varphi$ on a disc around $0$ with $\varphi(0)=0$, $\varphi'(0)\ne0$ and
+  $$\varphi(f(z))=\varphi(z)^m\quad\text{for all }z\text{ in a disc around }0.$$
+  If $\psi$ has the same properties, there is a number $\omega$ with $\omega^{m-1}=1$ and $\psi=\omega\varphi$ on a disc around $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.local-form
+  capability: read
+  reason: Know the order of a zero of a holomorphic function.
+relations:
+- relation: same-idea-as
+  target: ana.complex-dynamics.koenigs
+  reason: There the map is a multiplication in the new coordinate, here it is a power.

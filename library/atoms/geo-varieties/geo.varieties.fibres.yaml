@@ -1,0 +1,22 @@
+id: geo.varieties.fibres
+kind: statement
+cluster: geo-varieties
+status: draft
+title: The dimension of most fibres
+gist: For a map with dense image almost every fibre has the difference of the dimensions as its dimension.
+body: |-
+  Let $K$ be algebraically closed, let $X$ and $Y$ be irreducible closed sets in affine spaces, and let $\varphi:X\to Y$ be a polynomial map with dense image. Then $\dim X\ge\dim Y$, and there is a nonempty open set $U\subseteq Y$ with $U\subseteq\varphi(X)$ and
+  $$\dim\varphi^{-1}(y)=\dim X-\dim Y\qquad\text{for all }y\in U.$$
+
+  Over points outside $U$ the fibre can be empty or larger. For $(x,y)\mapsto(x,xy)$ on $K^2$ the fibre over $(0,0)$ is a line.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.affine
+  capability: read
+  reason: Know polynomial maps and the dimension of a closed set.
+- atom: ring.dimension.transcendence
+  capability: read
+  reason: Know the dimension as a number of independent elements.

@@ -1,0 +1,45 @@
+id: geo.varieties.correspondence.proof
+kind: proof
+cluster: geo-varieties
+status: draft
+title: The Nullstellensatz and the images of the coordinates
+gist: One direction is Hilbert's theorem, and a homomorphism is determined by what it does to the coordinate functions.
+body: |-
+  *The idea*
+
+  Everything about $X$ can be said with functions on $X$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Ideals of $K[X]$ are ideals of the polynomial ring that contain $I(X)$. For closed $Z$ we have $V(I(Z))=Z$, and $I(V(J))=\sqrt J$ by [[geo.vanish.strong]]. Small sets have large ideals. So points correspond to maximal ideals, as stated in [[ring.comm.weak-nullstellensatz]]. If $Z=Z_1\cup Z_2$ with closed proper subsets, take $f_i$ that is $0$ on $Z_i$ but not on $Z$. Then $f_1f_2\in I(Z)$, so $I(Z)$ is not prime. Conversely let $f_1f_2\in I(Z)$ and $f_i\notin I(Z)$. Then $Z$ is the union of the closed proper subsets $Z\cap V(f_i)$.
+
+  *Step 2.* Part (b) holds. Let $\alpha:K[Y]\to K[X]$ be a homomorphism, let $y_1,\ldots,y_m$ be the coordinate functions on $Y$, and $\varphi=(\alpha(y_1),\ldots,\alpha(y_m)):X\to K^m$. For $g\in I(Y)$ we have $g(\varphi(x))=\alpha(g(y_1,\ldots,y_m))(x)=0$. So $\varphi$ maps $X$ to $V(I(Y))=Y$, and $\varphi^*=\alpha$ on the generators $y_j$. The map is determined, as $\varphi^*y_j$ is its $j$-th coordinate.
+
+  *Step 3.* Part (c) holds. A set of closed subsets has a minimal element, because ascending chains of ideals become constant. If some closed set were not a finite union of irreducible ones, take a minimal $Z$ of this kind. It is not irreducible, so $Z=Z_1\cup Z_2$ with smaller closed sets, which are finite unions, a contradiction. Omit the sets that are contained in others. If $X=\bigcup X_i=\bigcup X_j'$ in this way, then $X_i=\bigcup_j(X_i\cap X_j')$, so $X_i\subseteq X_j'$ for some $j$, and $X_j'\subseteq X_k$ for some $k$. So $i=k$ and $X_i=X_j'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.varieties.correspondence
+requires:
+- atom: geo.vanish.strong
+  capability: apply
+  reason: Recover a radical ideal from its zeros.
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Identify the maximal ideals with points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Ideals
+- id: s2
+  output: Part (b) holds.
+  title: Maps
+- id: s3
+  output: Part (c) holds.
+  title: Components

@@ -1,0 +1,45 @@
+id: geo.varieties.projective-null.proof
+kind: proof
+cluster: geo-varieties
+status: draft
+title: Look at the cone
+gist: The zeros of a homogeneous ideal in affine space form a cone, to which the affine theorem applies.
+body: |-
+  *The idea*
+
+  Let $C\subseteq K^{n+1}$ be the set of all zeros of $J$ in affine space. It consists of the lines that belong to $V(J)$, together with $0$ if $J\ne S$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $V(J)=\emptyset$ means $C\subseteq\{0\}$. By [[geo.vanish.strong]] this holds exactly if all $x_i$ are in $\sqrt J$. If $x_i^k\in J$ for all $i$, then $S_d\subseteq J$ for $d=(n+1)k$, since each monomial of degree $d$ contains some $x_i^k$. The converse is clear.
+
+  *Step 2.* Part (b) holds. If $V(J)\ne\emptyset$, a form of positive degree is $0$ on $V(J)$ exactly if it is $0$ on $C$, that is, if it is in $\sqrt J$. Nonzero constants are neither $0$ on $V(J)$ nor in $\sqrt J$. The ideal $\sqrt J$ is homogeneous: if $f$ is $0$ on $C$, then $f(\lambda x)=\sum\lambda^df_d(x)=0$ for all $\lambda\in K$ and $x\in C$, so all $f_d(x)=0$, as $K$ is infinite.
+
+  *Step 3.* Part (c) holds. By (b) the ideal of a nonempty closed set determines the set and is a radical homogeneous ideal, and every such ideal with $V(J)\ne\emptyset$ occurs. By (a) the radical ideals with $V(J)=\emptyset$ contain all $x_i$, so they are $(x_0,\ldots,x_n)$ and $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.varieties.projective-null
+requires:
+- atom: geo.vanish.strong
+  capability: apply
+  reason: Find the radical of the ideal of a cone.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No zeros
+- id: s2
+  output: Part (b) holds.
+  title: The ideal of a set
+- id: s3
+  output: Part (c) holds.
+  title: The correspondence
+  after:
+  - s1
+  - s2

@@ -1,0 +1,49 @@
+id: x.geo.varieties.plane-product.solution
+kind: solution
+cluster: geo-varieties
+status: draft
+title: Do two curves always meet
+gist: In the plane any two infinite closed sets meet, and in the product there are parallel lines.
+body: |-
+  *The answer*
+
+  In $\mathbb P^2$ any two infinite closed sets have a common point, but in $\mathbb P^1\times\mathbb P^1$ this is false.
+
+  *The argument*
+
+  *Step 1.* The sets $\{p\}\times\mathbb P^1$ and $\{p'\}\times\mathbb P^1$ with $p\ne p'$ are closed, infinite and disjoint.
+
+  *Step 2.* Two infinite closed sets in $\mathbb P^2$ have a common point. We show first that an infinite closed set $Z$ contains $\{f=0\}$ for a form $f$ of positive degree. Let $Z$ be given by forms $f_1,\ldots,f_r$, and let $f$ be their greatest common divisor, a form. If all $f_i$ are $0$, there is nothing to show. The forms $\frac{f_i}f$ have no common factor, so they have only finitely many common zeros: in each of the three copies of $K^2$ two polynomials without a common factor have finitely many common zeros, since a combination of them is a nonzero polynomial in one variable, for each of the two variables. So $f$ is not constant. Now let $f,g$ be forms of positive degree. If they had no common zero in $\mathbb P^2$, the radical of $(f,g)$ would be $(x_0,x_1,x_2)$ by [[geo.varieties.projective-null]]. But this prime ideal has the height $3$, and by [[ring.dimension.height]] a prime ideal that is minimal over an ideal with two generators has at most the height $2$.
+
+  *Step 3.* A bijection as in the problem would carry disjoint infinite closed sets to disjoint infinite closed sets. This contradicts the first two steps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.varieties.plane-product
+requires:
+- atom: geo.varieties.projective-null
+  capability: apply
+  reason: Find a common zero of two forms.
+- atom: ring.dimension.height
+  capability: apply
+  reason: Bound the height of an ideal with two generators.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $\{p\}\times\mathbb P^1$ and $\{p'\}\times\mathbb P^1$ with $p\ne p'$ are closed, infinite and
+    disjoint.
+  title: The product
+- id: s2
+  output: Two infinite closed sets in $\mathbb P^2$ have a common point.
+  title: The plane
+- id: s3
+  output: A bijection as in the problem would carry disjoint infinite closed sets to disjoint infinite closed sets.
+  title: Comparison
+  after:
+  - s1
+  - s2

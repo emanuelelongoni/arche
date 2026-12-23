@@ -1,0 +1,68 @@
+id: ring.clifford.universal.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Let the algebra act on a space with a basis of subsets
+gist: The relations allow every product to be sorted, and an explicit action shows that the sorted products are
+  independent.
+body: |-
+  *The idea*
+
+  It is easy to see that the products $e_I$ span. To show that no further relations are hidden, find one module on which these products act in a linearly independent way.
+
+  *The argument*
+
+  Let $a_i=q(e_i)$.
+
+  *Step 1.* Part (a) holds. The map $\varphi$ extends in exactly one way to a homomorphism $T(V)\to A$. It is $0$ on all $v\otimes v-q(v)$, so it defines a homomorphism on $C(V,q)$. This is the only one, because $V$ generates $C(V,q)$. If elements $a_i'\in A$ with $a_i'^2=q(e_i)$ and $a_i'a_j'=-a_j'a_i'$ for $i\ne j$ are given, let $\varphi(\sum x_ie_i)=\sum x_ia_i'$. In the square of this sum the mixed products cancel, and $\sum x_i^2q(e_i)=q(\sum x_ie_i)$ remains.
+
+  *Step 2.* The $e_I$ span $C(V,q)$. Every element is a linear combination of products of the $e_i$. In such a product neighbours in the wrong order can be exchanged with a change of sign, and two equal neighbours can be replaced by the number $a_i$. After finitely many steps a multiple of some $e_I$ remains.
+
+  *Step 3.* The algebra $C(V,q)$ acts on the vector space $W$ with a basis of elements $f_J$ for all $J\subseteq\{1,\ldots,n\}$, by a homomorphism to the linear maps of $W$ that maps $e_i$ to
+  $$E_i(f_J)=(-1)^{|\{j\in J:\,j<i\}|}\cdot\begin{cases}f_{J\cup\{i\}}&(i\notin J)\\a_i\,f_{J\setminus\{i\}}&(i\in J).\end{cases}$$
+  Applying $E_i$ twice gives the same sign twice and the factor $a_i$ once, so $E_i^2=a_i$. Let $i<l$. The sign of $E_i$ does not depend on whether $l\in J$. The sign of $E_l$ changes if $i$ is added to $J$ or removed. So $E_lE_i=-E_iE_l$. Use the first step.
+
+  *Step 4.* Part (b) holds. Let $I=\{i_1<\cdots<i_m\}$. The map of $e_I$ sends $f_\emptyset$ to $E_{i_1}\cdots E_{i_m}f_\emptyset=f_I$, because the greatest index is added first, and no smaller index is present when an index is added. If $\sum_Ic_Ie_I=0$, apply this element to $f_\emptyset$. Then $\sum_Ic_If_I=0$, and all $c_I$ are $0$. With the second step the $e_I$ form a basis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.universal
+requires:
+- atom: ring.clifford.algebra
+  capability: apply
+  reason: Use the relations between the generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The universal property
+- id: s2
+  output: The $e_I$ span $C(V,q)$.
+  title: The products span
+- id: s3
+  output: The algebra $C(V,q)$ acts on the vector space $W$ with a basis of elements $f_J$ for all $J\subseteq\{1,\ldots,n\}$,
+    by a homomorphism to the linear maps of $W$ that maps $e_i$ to $E_i(f_J)=(-1)^{|\{j\in J:\,j<i\}|}\cdot\begin{cases}f_{J\cup\{i\}}&(i\notin
+    J)\\a_i\,f_{J\setminus\{i\}}&(i\in J).\end{cases}$.
+  title: An action
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: Independence
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The basis is orthogonal.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $1+1\ne0$ in $k$.
+  used_in: []
+  note: The definition of $b$ from $q$ needs it.

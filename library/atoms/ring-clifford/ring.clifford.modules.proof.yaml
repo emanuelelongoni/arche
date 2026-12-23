@@ -1,0 +1,51 @@
+id: ring.clifford.modules.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Column spaces of matrix algebras
+gist: The table shows that every module is a sum of column spaces, and all column spaces for one algebra have the
+  same dimension.
+body: |-
+  *The idea*
+
+  A module over $C_n$ is a real vector space with $n$ anticommuting maps with the square $-1$. The table of the algebras lists the simple modules.
+
+  *The argument*
+
+  *Step 1.* The statements (2) and (3) are equivalent. A module of real dimension $m$ is, after the choice of a basis, a homomorphism $C_n\to M_m(\mathbb R)$. By [[ring.clifford.universal]] this is the same as matrices $J_1,\ldots,J_n$ as in (3).
+
+  *Step 2.* All simple modules over $C_n$ have the real dimension $d_n$. Let $D$ be $\mathbb R$, $\mathbb C$ or $\mathbb H$, and let $\delta$ be its real dimension. By [[ring.noncomm.wedderburn]] the simple modules over $M_l(D)$ and over $M_l(D)\times M_l(D)$ are the column spaces $D^l$, with real dimension $\delta l$. By [[ring.clifford.small]] $\delta l$ is $1,2,4,4,8,8,8,8$ for $n=0,\ldots,7$. If $C_n$ is $M_l(D)$ or $M_l(D)^2$, then $C_{n+8}\cong M_{16}(C_n)$ is $M_{16l}(D)$ or $M_{16l}(D)^2$, and the dimension is multiplied by $16$.
+
+  *Step 3.* The statements (1) and (2) are equivalent. By [[ring.noncomm.wedderburn]] every module over $C_n$ is a direct sum of simple modules. So its dimension is a multiple of $d_n$ if it is finite. Conversely, a sum of $\frac m{d_n}$ copies of a simple module has the dimension $m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.modules
+requires:
+- atom: ring.clifford.small
+  capability: apply
+  reason: Write each Clifford algebra as a matrix algebra or a product of two.
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Translate between modules and matrices.
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Decompose every module into column spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The statements (2) and (3) are equivalent.
+  title: Modules and matrices
+- id: s2
+  output: All simple modules over $C_n$ have the real dimension $d_n$.
+  title: Simple modules
+- id: s3
+  output: The statements (1) and (2) are equivalent.
+  title: All dimensions
+  after:
+  - s2

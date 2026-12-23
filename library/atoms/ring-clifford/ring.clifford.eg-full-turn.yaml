@@ -1,0 +1,24 @@
+id: ring.clifford.eg-full-turn
+kind: example
+cluster: ring-clifford
+status: draft
+title: A full turn changes the sign
+gist: The spin element of a rotation in a plane contains half of the angle.
+body: |-
+  For $n\ge2$ and $t\in\mathbb R$ let
+  $$x_t=\cos\frac t2+\sin\frac t2\,e_1e_2\in C_n.$$
+  We have $(e_1e_2)^2=-e_1^2e_2^2=-1$. So $x_sx_t=x_{s+t}$ and $x_t^{-1}=x_{-t}$. As in the proof of [[ring.clifford.spin]], $x_t=e_1\bigl(-\cos\frac t2e_1+\sin\frac t2e_2\bigr)$ belongs to $\operatorname{Spin}(n)$.
+
+  The vectors $e_1$ and $e_2$ anticommute with $e_1e_2$. So $x_te_1x_t^{-1}=x_tx_te_1=x_{2t}e_1$. With $e_1e_2e_1=-e_1^2e_2=e_2$ this is
+  $$\pi(x_t)e_1=\cos t\,e_1+\sin t\,e_2,\qquad\pi(x_t)e_2=\cos t\,e_2-\sin t\,e_1.$$
+  For $i\ge3$ the vector $e_i$ commutes with $e_1e_2$ and is fixed. So $\pi(x_t)$ is the rotation by the angle $t$ in the plane of $e_1$ and $e_2$.
+
+  After a full turn $\pi(x_{2\pi})=1$, but $x_{2\pi}=-1$. Only after two full turns $x_{4\pi}=1$. For $t=\frac\pi2$ the element is $\frac1{\sqrt2}(1+e_1e_2)$, and it maps $e_1$ to $e_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.spin
+  capability: apply
+  reason: Compute the rotation that belongs to one element.

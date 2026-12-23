@@ -1,0 +1,21 @@
+id: ring.clifford.universal
+kind: statement
+cluster: ring-clifford
+status: draft
+title: Universal property and basis
+gist: Maps out of a Clifford algebra are given by vectors with the right squares, and its dimension is a power of
+  two.
+body: |-
+  Let $k$ be a field with $1+1\ne0$, and let $V$ be a vector space over $k$ with a quadratic form $q$ and an orthogonal basis $e_1,\ldots,e_n$, where $n\ge0$.
+
+  (a) Let $A$ be a $k$-algebra, and let $\varphi:V\to A$ be linear with $\varphi(v)^2=q(v)\cdot1$ for all $v\in V$. There is exactly one homomorphism of algebras $C(V,q)\to A$ that extends $\varphi$. It is enough to have elements $a_1,\ldots,a_n\in A$ with $a_i^2=q(e_i)$ and $a_ia_j=-a_ja_i$ for $i\ne j$, and to put $\varphi(e_i)=a_i$.
+
+  (b) For $I=\{i_1<\cdots<i_m\}\subseteq\{1,\ldots,n\}$ let $e_I=e_{i_1}\cdots e_{i_m}$, with $e_\emptyset=1$. The $2^n$ elements $e_I$ form a basis of $C(V,q)$. In particular $\dim C(V,q)=2^n$, and $V$ is contained in $C(V,q)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.algebra
+  capability: read
+  reason: Know the definition by generators and relations.

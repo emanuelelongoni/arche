@@ -1,0 +1,31 @@
+id: ring.clifford.small
+kind: statement
+cluster: ring-clifford
+status: draft
+title: The table of the real Clifford algebras
+gist: The algebras with up to eight generators are matrix algebras over the real numbers, the complex numbers and
+  the quaternions, or squares of these.
+body: |-
+  There are isomorphisms of real algebras
+
+  | $n$ | $C_n$ | $C_n'$ |
+  |---|---|---|
+  | $0$ | $\mathbb R$ | $\mathbb R$ |
+  | $1$ | $\mathbb C$ | $\mathbb R\times\mathbb R$ |
+  | $2$ | $\mathbb H$ | $M_2(\mathbb R)$ |
+  | $3$ | $\mathbb H\times\mathbb H$ | $M_2(\mathbb C)$ |
+  | $4$ | $M_2(\mathbb H)$ | $M_2(\mathbb H)$ |
+  | $5$ | $M_4(\mathbb C)$ | $M_2(\mathbb H)\times M_2(\mathbb H)$ |
+  | $6$ | $M_8(\mathbb R)$ | $M_4(\mathbb H)$ |
+  | $7$ | $M_8(\mathbb R)\times M_8(\mathbb R)$ | $M_8(\mathbb C)$ |
+  | $8$ | $M_{16}(\mathbb R)$ | $M_{16}(\mathbb R)$ |
+
+  In each row the real dimensions are $2^n$. For larger $n$ use $C_{n+8}\cong M_{16}(C_n)$, and in the same way $C_{n+8}'\cong M_{16}(C_n')$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.periodicity
+  capability: read
+  reason: Know how two more generators change the algebra.

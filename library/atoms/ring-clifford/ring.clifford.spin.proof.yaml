@@ -1,0 +1,86 @@
+id: ring.clifford.spin.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: A unit vector acts as a reflection up to a sign
+gist: Conjugation by unit vectors gives negative reflections, and the elements that act trivially are found from
+  the basis of the algebra.
+body: |-
+  *The idea*
+
+  If $u$ is a unit vector, then $v\mapsto uvu^{-1}$ fixes $u$ and changes the sign of all vectors orthogonal to $u$. This is $-1$ times the reflection $s_u$. For an even number of unit vectors the signs cancel.
+
+  *The argument*
+
+  *Step 1.* For a unit vector $u$ we have $u^{-1}=-u$ and $uvu^{-1}=-s_u(v)$ for all $v\in\mathbb R^n$, where $s_u$ is the reflection that maps $u$ to $-u$. The first claim is $u^2=-1$. If $v=u$, both sides of the second are $u$. If $v$ is orthogonal to $u$, then $uv=-vu$, so $uvu^{-1}=-v=-s_u(v)$. Both sides are linear in $v$.
+
+  *Step 2.* Part (a) holds, and $\pi$ is a homomorphism. Products of elements of $\operatorname{Spin}(n)$ belong to it, and $(v_1\cdots v_{2k})^{-1}=(-v_{2k})\cdots(-v_1)$ does as well. By the first step $\pi(v_1\cdots v_{2k})=(-1)^{2k}s_{v_1}\cdots s_{v_{2k}}$. This is an orthogonal map with the determinant $(-1)^{2k}=1$. The formula $xy\,v\,(xy)^{-1}=x(yvy^{-1})x^{-1}$ gives $\pi(xy)=\pi(x)\pi(y)$.
+
+  *Step 3.* The map $\pi$ is surjective. By [[lin.second.reflections]] every $g\in SO(n)$ is a product of $m\le n$ reflections $s_{v_1}\cdots s_{v_m}$ with unit vectors $v_i$. As $\det g=1$, $m$ is even. So $g=\pi(v_1\cdots v_m)$.
+
+  *Step 4.* The kernel of $\pi$ is $\{1,-1\}$. We have $-1=e_1e_1\in\operatorname{Spin}(n)$, and $\pi(-1)=1$. Let $\pi(x)=1$. Then $x$ commutes with all $e_i$. By [[ring.clifford.universal]] $x=\sum c_Ie_I$ with real $c_I$, where only sets $I$ with an even number of elements occur, because $x$ is a product of an even number of vectors. For $i\in I$ the element $e_i$ commutes with one factor of $e_I$ and anticommutes with the other $|I|-1$, which is an odd number. So $e_ie_Ie_i^{-1}=-e_I$. For $i\notin I$ it anticommutes with an even number of factors, and $e_ie_Ie_i^{-1}=e_I$. Comparing coefficients in $e_ixe_i^{-1}=x$ gives $c_I=0$ if $i\in I$. Hence $x=c_\emptyset$ is a real number. By the universal property there is a linear map $a\mapsto\bar a$ of $C_n$ to itself with $\overline{ab}=\bar b\,\bar a$ and $\bar v=-v$ for vectors: it is the homomorphism of $C_n$ to the algebra with the opposite product that extends $v\mapsto-v$. For a unit vector $v\bar v=-v^2=1$. So $x\bar x=1$ for every $x\in\operatorname{Spin}(n)$. For $x=c_\emptyset$ this means $c_\emptyset^2=1$.
+
+  *Step 5.* Part (c) holds. Let $2k$ be the greatest even number with $2k\le\max(n,2)$. By the third and fourth steps every element of $\operatorname{Spin}(n)$ is $\pm v_1\cdots v_m$ with an even $m\le n$. Since $e_1e_1=-1$ and $(-e_1)e_1=1$, and $-v_1$ is a unit vector, it is a product of exactly $2k$ unit vectors: for $m\ge2$ add pairs $(-e_1)e_1$ and put the sign into $v_1$, and for $m=0$ use $e_1e_1$ or $(-e_1)e_1$ first. So $\operatorname{Spin}(n)$ is the image of a product of $2k$ spheres under a continuous map, and it is compact. The group $\{1,-1\}$ acts on it by multiplication. As $x\ne-x$, every point has a neighbourhood $U$ with $U\cap-U=\emptyset$. By [[top.coverings.free-quotient]] the map to the space of the pairs $\{x,-x\}$ is a covering. The map from this compact space to $SO(n)$ that is defined by $\pi$ is continuous and bijective by the third and fourth steps. Since $SO(n)$ is a Hausdorff space, it is a homeomorphism.
+
+  *Step 6.* Part (d) holds. The unit sphere of $\mathbb R^n$ is path connected for $n\ge2$. Move all factors of $v_1\cdots v_{2k}$ to $e_1$ along paths in the sphere. This joins the element to $e_1^{2k}=\pm1$ within $\operatorname{Spin}(n)$. The elements
+  $$e_1\bigl(-\cos t\,e_1+\sin t\,e_2\bigr)=\cos t+\sin t\,e_1e_2\qquad(0\le t\le\pi)$$
+  belong to $\operatorname{Spin}(n)$ and join $1$ to $-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.spin
+requires:
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Compare coefficients in the basis, and define an antiautomorphism.
+- atom: lin.second.reflections
+  capability: apply
+  reason: Write a rotation as a product of at most n reflections.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Recognise the quotient by a sign as a covering.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a unit vector $u$ we have $u^{-1}=-u$ and $uvu^{-1}=-s_u(v)$ for all $v\in\mathbb R^n$, where $s_u$
+    is the reflection that maps $u$ to $-u$.
+  title: One unit vector
+- id: s2
+  output: Part (a) holds, and $\pi$ is a homomorphism.
+  title: The group and its action
+  after:
+  - s1
+- id: s3
+  output: The map $\pi$ is surjective.
+  title: Every rotation occurs
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The kernel of $\pi$ is $\{1,-1\}$.
+  title: The kernel
+  after:
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: Compactness and covering
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (d) holds.
+  title: Paths
+hypotheses:
+- hypothesis: $v^2=-|v|^2$ for all vectors.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $n\ge2$ in (d).
+  used_in:
+  - s6

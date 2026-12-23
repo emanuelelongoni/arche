@@ -1,0 +1,69 @@
+id: ring.clifford.exceptional.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Matrices of quaternions with the right squares
+gist: The universal property gives the maps, and the known kernels for quaternions show that they are bijective
+  on the spin groups.
+body: |-
+  *The idea*
+
+  Both sides cover the same rotation group, and in both cases two elements have the same image exactly if they differ by a sign. So an equivariant map between them that respects the sign is bijective. That it is injective follows from the dimension of the even part.
+
+  *The argument*
+
+  *Step 1.* The homomorphism $\Psi$ exists, and it is bijective from the even part $C_3^0$ to $\mathbb H$. For a pure quaternion $v^2=-|v|^2$, so $\Psi$ exists by [[ring.clifford.universal]]. The image of $C_3^0$ contains $1$, $jk=i$, $ki=j$ and $ij=k$. By [[ring.clifford.graded]] $\dim C_3^0=4$.
+
+  *Step 2.* Part (a) holds. An element $x$ of $\operatorname{Spin}(3)$ is a product of an even number of unit vectors. So $x\in C_3^0$, and $\Psi(x)$ is a product of pure quaternions of length $1$, which belongs to $S^3$. By the first step $\Psi$ is injective on $\operatorname{Spin}(3)$. Applying $\Psi$ to $\pi(x)v=xvx^{-1}$ gives $\pi(x)=\rho_{\Psi(x)}$. Let $q\in S^3$. By [[geo.quaternions.rotation]] $\rho_q$ is a rotation, and by [[ring.clifford.spin]] it is $\pi(x)$ for some $x\in\operatorname{Spin}(3)$. So $\rho_q=\rho_{\Psi(x)}$, hence $q=\pm\Psi(x)=\Psi(\pm x)$.
+
+  *Step 3.* The homomorphism $\Theta$ exists, and it is bijective from the even part $C_4^0$ to the algebra of the diagonal matrices. The square of the matrix $\Theta(v)$ is $-v\bar v=-|v|^2$ times the unit matrix, so $\Theta$ exists. For $v,w\in\mathbb H$
+  $$\Theta(v)\Theta(w)=\begin{pmatrix}-v\bar w&0\\0&-\bar vw\end{pmatrix}.$$
+  So $C_4^0$ is mapped to diagonal matrices. Write $[p,q]$ for the diagonal matrix with the entries $p,q$. For $v=-1$ we see that all $[\bar w,w]$ are in the image. Hence the image contains $[\bar w,w][\bar z,z]-[\overline{zw},zw]=[0,wz-zw]$, because $\bar w\bar z=\overline{zw}$. For suitable $w,z$ this is $[0,2k]$, $[0,2i]$ or $[0,2j]$. Products give $[0,1]$. So the image contains all $[0,q]$, and then all $[\bar w,0]$. It has the dimension $8=\dim C_4^0$.
+
+  *Step 4.* Part (b) holds. If $x$ is a product of an even number of unit vectors, then $\Theta(x)$ is a product of diagonal matrices with entries $-v\bar w$ and $-\bar vw$ of length $1$. So $\Theta(x)=[p,q]$ with $p,q\in S^3$. By the third step $x\mapsto(p,q)$ is injective. From $xvx^{-1}=\pi(x)v$ we get
+  $$\Theta(\pi(x)v)=[p,q]\begin{pmatrix}0&v\\-\bar v&0\end{pmatrix}[\bar p,\bar q]=\begin{pmatrix}0&pv\bar q\\-q\bar v\bar p&0\end{pmatrix},$$
+  so $\pi(x)=\sigma_{p,q}$. Let $(p,q)\in S^3\times S^3$. By [[geo.quaternions.four]] $\sigma_{p,q}$ is a rotation. By [[ring.clifford.spin]] it is $\pi(x)=\sigma_{p',q'}$ for some $x$ with $\Theta(x)=[p',q']$. So $(p,q)=\pm(p',q')$, and this is the pair of $\pm x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.exceptional
+requires:
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Define the homomorphisms from vectors, and compare dimensions.
+- atom: ring.clifford.graded
+  capability: apply
+  reason: Know the dimension of the even part.
+- atom: ring.clifford.spin
+  capability: apply
+  reason: Find an element of the spin group for a given rotation.
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: Compare two unit quaternions with the same rotation.
+- atom: geo.quaternions.four
+  capability: apply
+  reason: Compare two pairs of unit quaternions with the same rotation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The homomorphism $\Psi$ exists, and it is bijective from the even part $C_3^0$ to $\mathbb H$.
+  title: The map in dimension three
+- id: s2
+  output: Part (a) holds.
+  title: The group in dimension three
+  after:
+  - s1
+- id: s3
+  output: The homomorphism $\Theta$ exists, and it is bijective from the even part $C_4^0$ to the algebra of the
+    diagonal matrices.
+  title: The map in dimension four
+- id: s4
+  output: Part (b) holds.
+  title: The group in dimension four
+  after:
+  - s3

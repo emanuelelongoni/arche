@@ -1,0 +1,61 @@
+id: ring.clifford.small.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Fill the table from the top
+gist: Each row follows from the row two lines above it in the other column.
+body: |-
+  *The idea*
+
+  By part (a) of the periodicity theorem $C_{n+2}\cong C_n'\otimes\mathbb H$ and $C_{n+2}'\cong C_n\otimes M_2(\mathbb R)$. So only tensor products of $\mathbb R,\mathbb C,\mathbb H$ have to be known.
+
+  *The argument*
+
+  *Step 1.* The rows $n=0$ and $n=1$ hold. For $n=0$ the algebra is $\mathbb R$. By [[ring.clifford.universal]] there are homomorphisms $C_1\to\mathbb C$ with $e_1\mapsto i$ and $C_1'\to\mathbb R\times\mathbb R$ with $e_1\mapsto(1,-1)$. They map the basis $1,e_1$ to a basis.
+
+  *Step 2.* We have $M_m(A)\otimes M_l(\mathbb R)\cong M_{ml}(A)$ for every real algebra $A$, $\mathbb C\otimes\mathbb H\cong M_2(\mathbb C)$ and $\mathbb H\otimes\mathbb H\cong M_4(\mathbb R)$. The first is the division of a matrix into blocks. For the second, part (a) of [[ring.clifford.periodicity]] with $n=0$ gives $C_2\cong\mathbb H$, and then part (d) with $n=0$ is $\mathbb H\otimes\mathbb C\cong M_2(\mathbb C)$. For the third, $p\otimes q$ acts on $\mathbb H\cong\mathbb R^4$ by $x\mapsto px\bar q$. This homomorphism $\mathbb H\otimes\mathbb H\to M_4(\mathbb R)$ is injective, because $\mathbb H\otimes\mathbb H$ is simple by [[ring.noncomm.central-tensor]], and both sides have the dimension $16$.
+
+  *Step 3.* The rows $2$ to $8$ hold. By part (a) of [[ring.clifford.periodicity]] and the second step the first column is
+  $$\begin{aligned}C_2&\cong\mathbb R\otimes\mathbb H,&C_3&\cong(\mathbb R\times\mathbb R)\otimes\mathbb H,&C_4&\cong M_2(\mathbb R)\otimes\mathbb H\cong M_2(\mathbb H),\\C_5&\cong M_2(\mathbb C)\otimes\mathbb H\cong M_4(\mathbb C),&C_6&\cong M_2(\mathbb H)\otimes\mathbb H\cong M_8(\mathbb R),&C_7&\cong(M_2(\mathbb H)\times M_2(\mathbb H))\otimes\mathbb H\cong M_8(\mathbb R)\times M_8(\mathbb R),\end{aligned}$$
+  and $C_8\cong M_4(\mathbb H)\otimes\mathbb H\cong M_{16}(\mathbb R)$. In the second column each entry is the entry of $C_n$ two rows higher with matrices of twice the size. The rows are filled in the order of $n$, so the entry that is used is always known.
+
+  *Step 4.* We have $C_{n+8}'\cong M_{16}(C_n')$. By part (a) of [[ring.clifford.periodicity]] $C'_{n+4}\cong C_{n+2}\otimes M_2(\mathbb R)\cong C'_n\otimes\mathbb H\otimes M_2(\mathbb R)$. Use this twice, together with $\mathbb H\otimes\mathbb H\cong M_4(\mathbb R)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.small
+requires:
+- atom: ring.clifford.periodicity
+  capability: apply
+  reason: Obtain each row from an earlier row.
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Find the algebras with at most one generator.
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: Identify the tensor product of two quaternion algebras.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rows $n=0$ and $n=1$ hold.
+  title: At most one generator
+- id: s2
+  output: We have $M_m(A)\otimes M_l(\mathbb R)\cong M_{ml}(A)$ for every real algebra $A$, $\mathbb C\otimes\mathbb
+    H\cong M_2(\mathbb C)$ and $\mathbb H\otimes\mathbb H\cong M_4(\mathbb R)$.
+  title: Three products
+- id: s3
+  output: The rows $2$ to $8$ hold.
+  title: The rows two to eight
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $C_{n+8}'\cong M_{16}(C_n')$.
+  title: Eight more generators in the second column
+  after:
+  - s2

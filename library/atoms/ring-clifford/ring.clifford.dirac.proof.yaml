@@ -1,0 +1,38 @@
+id: ring.clifford.dirac.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: The mixed derivatives cancel
+gist: Second derivatives are symmetric in the two indices, and products of different generators are antisymmetric.
+body: |-
+  *The idea*
+
+  The operator is a sum over one index, so its square is a double sum. The terms with different indices cancel in pairs.
+
+  *The argument*
+
+  *Step 1.* We have $D(Du)=-\Delta u$. Multiplication by $e_l$ is a linear map of $M$, so it commutes with partial derivatives. Hence
+  $$D(Du)=\sum_{i,l}e_ie_l\,\partial_i\partial_lu=\sum_ie_i^2\,\partial_i^2u+\sum_{i<l}(e_ie_l+e_le_i)\,\partial_i\partial_lu.$$
+  Here $\partial_i\partial_lu=\partial_l\partial_iu$, because the second derivatives are continuous. The first sum is $-\Delta u$, and the second is $0$ since $e_ie_l+e_le_i=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.dirac
+requires:
+- atom: ring.clifford.algebra
+  capability: apply
+  reason: Use that different generators anticommute.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $D(Du)=-\Delta u$.
+  title: The square of the operator
+hypotheses:
+- hypothesis: The second partial derivatives of $u$ are continuous.
+  used_in:
+  - s1

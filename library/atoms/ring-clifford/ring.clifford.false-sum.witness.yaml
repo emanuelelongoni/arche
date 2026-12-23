@@ -1,0 +1,32 @@
+id: ring.clifford.false-sum.witness
+kind: witness
+cluster: ring-clifford
+status: draft
+title: Three times five
+gist: Three and five are sums of three squares, and fifteen is not.
+body: |-
+  We have $3=1^2+1^2+1^2$ and $5=2^2+1^2+0^2$. The product is $15=8+7$, and by [[nt.squares.not-three]] a number of the form $8b+7$ is not a sum of three squares of integers. This can also be checked by hand: from $15$ one can subtract $0,1,4,9$ and obtains $15,14,11,6$, and none of these is a sum of two squares.
+
+  *What is true*
+
+  For one, two, four and eight squares there are formulas. In them the entries of the product are bilinear in the two lists of numbers, as in
+  $$(x_1^2+x_2^2)(y_1^2+y_2^2)=(x_1y_1-x_2y_2)^2+(x_1y_2+x_2y_1)^2.$$
+  For three squares there is no such formula even with real coefficients, since $\rho(3)=1<3$ in [[ring.clifford.hurwitz]]. For real numbers the claim itself is true but empty, because every nonnegative real number is a square.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.clifford.false-sum
+requires:
+- atom: ring.clifford.false-sum
+  capability: read
+  reason: Test the claim on small numbers.
+- atom: nt.squares.not-three
+  capability: apply
+  reason: Show that fifteen is not a sum of three squares.
+- atom: ring.clifford.hurwitz
+  capability: apply
+  reason: Explain why there is no formula for three squares.
+parts:
+- id: what-is-true
+  title: What is true

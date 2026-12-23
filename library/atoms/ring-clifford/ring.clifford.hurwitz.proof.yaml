@@ -1,0 +1,61 @@
+id: ring.clifford.hurwitz.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: The map is a module over a Clifford algebra
+gist: The first vectors act as orthogonal maps, and after one normalisation these are anticommuting roots of minus
+  one.
+body: |-
+  *The idea*
+
+  Fix the first argument. Then $f(x,\cdot)$ is a linear map of $\mathbb R^n$ that multiplies all lengths by $|x|$. The rule for sums $x+x'$ gives equations between these maps.
+
+  *The argument*
+
+  *Step 1.* If $f$ exists, there are $r-1$ real $n\times n$ matrices with the square $-1$ that anticommute in pairs. Let $A_i$ be the matrix of $y\mapsto f(e_i,y)$ for the standard basis $e_1,\ldots,e_r$ of $\mathbb R^r$. For all $x$ and $y$
+  $$\Bigl|\sum_ix_iA_iy\Bigr|^2=\sum_ix_i^2\,|y|^2,\qquad\text{so}\qquad A_i^{\mathsf T}A_l+A_l^{\mathsf T}A_i=2\delta_{il}.$$
+  Here two symmetric matrices with the same quadratic form in $y$ are equal, and the coefficients of $x_ix_l$ are compared. In particular every $A_i$ is orthogonal. The matrices $A_r^{-1}A_i$ satisfy the same equations, so we may assume $A_r=1$. For $i<r$ the equation with $l=r$ is $A_i^{\mathsf T}=-A_i$. Then $A_i^2=-A_i^{\mathsf T}A_i=-1$, and $A_iA_l+A_lA_i=0$ for $i\ne l$.
+
+  *Step 2.* If there are real $n\times n$ matrices $J_1,\ldots,J_{r-1}$ with the square $-1$ that anticommute in pairs, then $f$ exists. By [[ring.clifford.universal]] they define an action of $C_{r-1}$ on $\mathbb R^n$. The elements $\pm e_I$ of $C_{r-1}$ form a finite group $G$ under multiplication. Let $\langle y,z\rangle'=\sum_{g\in G}\langle gy,gz\rangle$. This is an inner product for which all $J_i$ are orthogonal. In an orthonormal basis for it the matrices of the maps $J_i$ are orthogonal, so we may assume this from the beginning. Then $J_i^{\mathsf T}=J_i^{-1}=-J_i$. Put $f(x,y)=x_ry+\sum_{i<r}x_iJ_iy$. The matrix $A=x_r+\sum_{i<r}x_iJ_i$ satisfies
+  $$A^{\mathsf T}A=\Bigl(x_r-\sum_{i<r}x_iJ_i\Bigr)\Bigl(x_r+\sum_{i<r}x_iJ_i\Bigr)=x_r^2-\Bigl(\sum_{i<r}x_iJ_i\Bigr)^2=|x|^2,$$
+  and so $|f(x,y)|=|x||y|$.
+
+  *Step 3.* The map $f$ exists if and only if $r\le\rho(n)$. By the first two steps and [[ring.clifford.modules]] it exists if and only if $d_{r-1}$ divides $n=2^{4a+b}c$. The numbers $d_0,d_1,\ldots$ are powers of $2$ and do not decrease. So the condition is $d_{r-1}\le2^{4a+b}$. Since $d_{8a+s}=2^{4a}d_s$ for $0\le s\le7$ and $d_{8a+8}=2^{4a+4}$, the greatest index $m$ with $d_m\le2^{4a+b}$ is $8a+s$ with the greatest $s\le7$ for which $d_s\le2^b$. This $s$ is $0,1,3,7$ for $b=0,1,2,3$, that is, $2^b-1$. So the condition is $r-1\le8a+2^b-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.hurwitz
+requires:
+- atom: ring.clifford.modules
+  capability: apply
+  reason: Decide for which dimensions there are enough anticommuting matrices.
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Average over the finite group of the signed basis elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ exists, there are $r-1$ real $n\times n$ matrices with the square $-1$ that anticommute in pairs.
+  title: From the product to matrices
+- id: s2
+  output: If there are real $n\times n$ matrices $J_1,\ldots,J_{r-1}$ with the square $-1$ that anticommute in pairs,
+    then $f$ exists.
+  title: From matrices to the product
+- id: s3
+  output: The map $f$ exists if and only if $r\le\rho(n)$.
+  title: Counting
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $|f(x,y)|=|x||y|$.
+  used_in:
+  - s1
+- hypothesis: The values of $f$ lie in the same space $\mathbb R^n$ as the second argument.
+  used_in:
+  - s1

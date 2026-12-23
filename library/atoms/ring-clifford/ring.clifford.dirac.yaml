@@ -1,0 +1,29 @@
+id: ring.clifford.dirac
+kind: statement
+cluster: ring-clifford
+status: draft
+title: A square root of the Laplace operator
+gist: With coefficients in a Clifford algebra a second-order operator is the square of a first-order one.
+body: |-
+  Let $n\ge1$, let $M$ be a module over $C_n$ of finite real dimension, and let $U\subseteq\mathbb R^n$ be open. For a function $u:U\to M$ with continuous partial derivatives let
+  $$Du=\sum_{i=1}^ne_i\,\partial_iu.$$
+  This is the *Dirac operator*. If $u$ has continuous second partial derivatives, then
+  $$D(Du)=-\Delta u,\qquad\Delta u=\sum_{i=1}^n\partial_i^2u.$$
+  In particular $\Delta u=0$ if $Du=0$.
+
+  The sign comes from $e_i^2=-1$. With generators of square $1$ the same computation gives $D^2=\Delta$.
+
+  For $n=1$ and $M=\mathbb C$ we have $D=i\frac d{dx}$. For $n=3$ let $M=\mathbb H$, where $e_1,e_2,e_3$ act as multiplication by $i,j,k$ from the left. For a function $u=f+F$ with a real part $f$ and a pure part $F$, a vector field, we get
+  $$Du=-\operatorname{div}F+(\operatorname{grad}f+\operatorname{curl}F).$$
+  Then $D^2u=-\Delta u$ contains the rule $\operatorname{curl}\operatorname{curl}F=\operatorname{grad}\operatorname{div}F-\Delta F$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.algebra
+  capability: read
+  reason: Know the relations between the generators.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know derivatives of functions with values in a vector space.

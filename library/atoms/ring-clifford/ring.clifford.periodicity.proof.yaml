@@ -1,0 +1,82 @@
+id: ring.clifford.periodicity.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Multiply the old generators by the product of the new ones
+gist: The product of two new generators has the square minus one and repairs the signs in an ordinary tensor product.
+body: |-
+  *The idea*
+
+  Let $f_1,f_2$ be two anticommuting generators with squares $\pm1$ of the same sign. Then $(f_1f_2)^2=-1$, and $f_1f_2$ anticommutes with $f_1$ and $f_2$. In an ordinary tensor product, old generators multiplied by $f_1f_2$ anticommute with the new ones. The price is a change of the sign of their squares.
+
+  *The argument*
+
+  *Step 1.* We have $C_2\cong\mathbb H$ and $C_2'\cong M_2(\mathbb R)$. By [[ring.clifford.universal]] there are homomorphisms with
+  $$e_1\mapsto i,\ e_2\mapsto j\qquad\text{and}\qquad e_1\mapsto\begin{pmatrix}1&0\\0&-1\end{pmatrix},\ e_2\mapsto\begin{pmatrix}0&1\\1&0\end{pmatrix},$$
+  because these elements have the squares $-1$ and $1$ and anticommute. The images of $1,e_1,e_2,e_1e_2$ are bases of $\mathbb H$ and of $M_2(\mathbb R)$.
+
+  *Step 2.* Part (a) holds. Let $f_1,f_2$ be the generators of $C_2$, and $e'_1,\ldots,e'_n$ those of $C_n'$. In $C_n'\otimes C_2$ the elements
+  $$e'_1\otimes f_1f_2,\ \ldots,\ e'_n\otimes f_1f_2,\ 1\otimes f_1,\ 1\otimes f_2$$
+  have the square $-1$. The first $n$ of them anticommute because the $e'_i$ do. They anticommute with the last two because $f_1f_2$ does. By [[ring.clifford.universal]] there is a homomorphism $C_{n+2}\to C_n'\otimes C_2$ that maps the generators to these elements. Its image contains $1\otimes C_2$, so it contains $e'_i\otimes1$ and is everything. Both sides have the dimension $2^{n+2}$. The second isomorphism is obtained in the same way with the generators $f_1,f_2$ of $C_2'$ and $e_i$ of $C_n$. Here $(e_i\otimes f_1f_2)^2=(-1)(-1)=1$.
+
+  *Step 3.* Part (b) holds. By the second step $C_{n+4}\cong C'_{n+2}\otimes\mathbb H\cong C_n\otimes M_2(\mathbb R)\otimes\mathbb H$, and $M_2(\mathbb R)\otimes\mathbb H\cong M_2(\mathbb H)$.
+
+  *Step 4.* We have $\mathbb H\otimes\mathbb H\cong M_4(\mathbb R)$. Let $p\otimes q$ act on the real vector space $\mathbb H$ by $x\mapsto px\bar q$. As $\overline{qq'}=\bar q'\bar q$, this is a homomorphism of algebras to the linear maps of $\mathbb H=\mathbb R^4$. By [[ring.noncomm.central-tensor]] $\mathbb H\otimes\mathbb H$ is simple, because $\mathbb H$ is a division ring with the centre $\mathbb R$. So the kernel is $0$, and both sides have the dimension $16$.
+
+  *Step 5.* Part (c) holds. By (b), used twice, $C_{n+8}\cong C_n\otimes M_2(\mathbb H)\otimes M_2(\mathbb H)$. By the fourth step $M_2(\mathbb H)\otimes M_2(\mathbb H)\cong M_4(\mathbb H\otimes\mathbb H)\cong M_{16}(\mathbb R)$, and $C_n\otimes M_{16}(\mathbb R)\cong M_{16}(C_n)$.
+
+  *Step 6.* Part (d) holds. In $C_n\otimes\mathbb C$ the elements $e_j\otimes i$ have the square $1$ and anticommute. They define an isomorphism $C_n'\otimes\mathbb C\cong C_n\otimes\mathbb C$ of complex algebras, since they generate and the dimensions agree. In the same way $\mathbb H\otimes\mathbb C\cong C_2\otimes\mathbb C\cong C_2'\otimes\mathbb C\cong M_2(\mathbb C)$. So by (a)
+  $$C_{n+2}\otimes\mathbb C\cong(C_n'\otimes\mathbb C)\otimes_{\mathbb C}(\mathbb H\otimes\mathbb C)\cong(C_n\otimes\mathbb C)\otimes_{\mathbb C}M_2(\mathbb C)\cong M_2(C_n\otimes\mathbb C).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.periodicity
+requires:
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Define the homomorphisms on generators, and compare dimensions.
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: Show that the action of two quaternion algebras from both sides is faithful.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $C_2\cong\mathbb H$ and $C_2'\cong M_2(\mathbb R)$.
+  title: Two generators
+- id: s2
+  output: Part (a) holds.
+  title: Adding two generators
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Adding four generators
+  after:
+  - s2
+- id: s4
+  output: We have $\mathbb H\otimes\mathbb H\cong M_4(\mathbb R)$.
+  title: Two quaternion algebras
+- id: s5
+  output: Part (c) holds.
+  title: Adding eight generators
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (d) holds.
+  title: Complex coefficients
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The form is $-|v|^2$ for $C_n$ and $|v|^2$ for $C_n'$.
+  used_in:
+  - s1
+  - s2

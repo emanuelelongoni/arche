@@ -1,0 +1,27 @@
+id: ring.clifford.graded
+kind: statement
+cluster: ring-clifford
+status: draft
+title: Even and odd parts
+gist: Products of an even number of vectors form a subalgebra, and orthogonal sums correspond to tensor products
+  with a sign rule.
+body: |-
+  Let $k$ be a field with $1+1\ne0$, and let $(V,q)$ be a quadratic space of dimension $n$ over $k$. Let $C^0(V,q)$ and $C^1(V,q)$ be the subspaces of $C(V,q)$ that are spanned by the products of an even and of an odd number of vectors.
+
+  (a) We have $C(V,q)=C^0(V,q)\oplus C^1(V,q)$, and $C^iC^j\subseteq C^{i+j}$ with $i+j$ taken modulo $2$. So $C^0(V,q)$ is a subalgebra. For $n\ge1$ both parts have the dimension $2^{n-1}$.
+
+  (b) Let $(W,q')$ be another quadratic space of finite dimension. On $C(V,q)\otimes C(W,q')$ define the product
+  $$(a\otimes b)(a'\otimes b')=(-1)^{jl}\,aa'\otimes bb'\qquad\text{for }b\in C^j(W,q'),\ a'\in C^l(V,q).$$
+  With this product, written $\hat\otimes$, there is an isomorphism of algebras $C(V\oplus W,q\oplus q')\to C(V,q)\mathbin{\hat\otimes}C(W,q')$ with $(v,w)\mapsto v\otimes1+1\otimes w$.
+
+  (c) Let $v\in V$ with $q(v)\ne0$, and let $U$ be the space of all vectors orthogonal to $v$. Then $C^0(V,q)$ is isomorphic to $C(U,-q(v)\,q)$ as an algebra. In particular $C_{n+1}^0\cong C_n$ for the real algebras $C_n$.
+
+  For the usual tensor product (b) is false. In it $v\otimes1$ and $1\otimes w$ commute, but in $C(V\oplus W)$ orthogonal vectors anticommute.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.universal
+  capability: read
+  reason: Know the basis of a Clifford algebra.

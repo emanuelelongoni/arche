@@ -1,0 +1,43 @@
+id: ring.clifford.fields.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Orthogonal maps that anticommute
+gist: Applying a product that respects lengths to a fixed second vector maps an orthonormal basis to orthonormal
+  vectors.
+body: |-
+  *The idea*
+
+  For a fixed unit vector $y$ the map $x\mapsto f(x,y)$ preserves lengths. So it maps orthonormal vectors to orthonormal vectors.
+
+  *The argument*
+
+  Let $r=\rho(n)=m+1$.
+
+  *Step 1.* There is a bilinear map $f:\mathbb R^r\times\mathbb R^n\to\mathbb R^n$ with $|f(x,y)|=|x||y|$ for all $x,y$ and $f(e_r,y)=y$ for all $y$. By [[ring.clifford.hurwitz]] there is such a map without the last condition. The linear map $A:y\mapsto f(e_r,y)$ preserves lengths, so it is orthogonal. Replace $f$ by $A^{-1}f$.
+
+  *Step 2.* The maps $J_i:y\mapsto f(e_i,y)$ for $i\le m$ have the required property. Let $|y|=1$. The linear map $x\mapsto f(x,y)$ from $\mathbb R^r$ to $\mathbb R^n$ preserves lengths, and therefore inner products. So the images $J_1y,\ldots,J_my,y$ of $e_1,\ldots,e_r$ are orthonormal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.fields
+requires:
+- atom: ring.clifford.hurwitz
+  capability: apply
+  reason: Take a product of vectors that respects lengths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a bilinear map $f:\mathbb R^r\times\mathbb R^n\to\mathbb R^n$ with $|f(x,y)|=|x||y|$ for all
+    $x,y$ and $f(e_r,y)=y$ for all $y$.
+  title: A normalised product
+- id: s2
+  output: The maps $J_i:y\mapsto f(e_i,y)$ for $i\le m$ have the required property.
+  title: Orthonormal vectors
+  after:
+  - s1

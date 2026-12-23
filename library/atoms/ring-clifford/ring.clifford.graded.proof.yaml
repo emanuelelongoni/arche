@@ -1,0 +1,57 @@
+id: ring.clifford.graded.proof
+kind: proof
+cluster: ring-clifford
+status: draft
+title: Three uses of the universal property
+gist: A change of sign separates the parts, and in the other cases two algebras of equal dimension are compared
+  by generators.
+body: |-
+  *The idea*
+
+  A homomorphism between algebras of the same finite dimension is an isomorphism if it is surjective, and for this only generators have to be checked.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The relations hold for the vectors $-v$ in $C(V,q)$ as well. So by [[ring.clifford.universal]] there is a homomorphism $\alpha$ of $C(V,q)$ to itself with $\alpha(v)=-v$. It is $1$ on $C^0$ and $-1$ on $C^1$. As $1\ne-1$, the two spaces intersect in $0$. Together they contain all products of vectors. The rule for products is clear. The space $V$ has an orthogonal basis, so $C^0$ is spanned by the $e_I$ with an even number of elements in $I$. For $n\ge1$ there are $2^{n-1}$ such $I$.
+
+  *Step 2.* Part (b) holds. The product is associative, because for homogeneous elements both $((a\otimes b)(a'\otimes b'))(a''\otimes b'')$ and the other bracket have the sign with the exponent $jl'+jl''+j'l''$, where $j,j'$ are the degrees of $b,b'$ and $l',l''$ those of $a',a''$. Let $x=v\otimes1+1\otimes w$. Since $(1\otimes w)(v\otimes1)=-v\otimes w$, we get $x^2=q(v)+q'(w)$. By [[ring.clifford.universal]] there is a homomorphism as stated. Its image contains all $v\otimes1$ and $1\otimes w$, and these generate the algebra on the right. So it is surjective. Both sides have the dimension $2^{\dim V+\dim W}$.
+
+  *Step 3.* Part (c) holds. As $q(v)\ne0$, we have $V=kv\oplus U$. For $u\in U$ the vectors $u$ and $v$ anticommute, so
+  $$(vu)^2=vuvu=-v^2u^2=-q(v)q(u).$$
+  By [[ring.clifford.universal]] there is a homomorphism $\psi:C(U,-q(v)q)\to C^0(V,q)$ with $\psi(u)=vu$. For $u,u'\in U$ the image contains $(vu)(vu')=-q(v)uu'$, and so it contains $uu'$, $vu$ and $uv=-vu$. As $v^2=q(v)$ is a number, the image contains all products of two vectors of $V$, and these generate $C^0(V,q)$. So $\psi$ is surjective. Both sides have the dimension $2^{\dim U}$. For $C_{n+1}$ take $v=e_{n+1}$. Then $-q(v)q=q$ on $U=\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.clifford.graded
+requires:
+- atom: ring.clifford.universal
+  capability: apply
+  reason: Construct homomorphisms from vectors, and compare dimensions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The parts
+- id: s2
+  output: Part (b) holds.
+  title: Orthogonal sums
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The even part
+  after:
+  - s1
+hypotheses:
+- hypothesis: $1+1\ne0$ in $k$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $q(v)\ne0$ in (c).
+  used_in:
+  - s3

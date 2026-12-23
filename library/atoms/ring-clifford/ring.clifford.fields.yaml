@@ -1,0 +1,20 @@
+id: ring.clifford.fields
+kind: statement
+cluster: ring-clifford
+status: draft
+title: Vector fields on spheres
+gist: Anticommuting orthogonal maps give tangent vector fields that are orthonormal at every point of a sphere.
+body: |-
+  Let $n\ge1$, let $S^{n-1}$ be the unit sphere of $\mathbb R^n$, and let $m=\rho(n)-1$ with the number $\rho(n)$ of [[ring.clifford.hurwitz]]. There are linear maps $J_1,\ldots,J_m:\mathbb R^n\to\mathbb R^n$ such that for every $x\in S^{n-1}$ the vectors
+  $$x,\ J_1x,\ \ldots,\ J_mx$$
+  are orthonormal. So $x\mapsto J_ix$ are $m$ continuous tangent vector fields on $S^{n-1}$ that are linearly independent at every point.
+
+  For $n=2,4,8$ we have $m=n-1$, and the vector fields form a basis of the tangent space at every point. For even $n$ we have $m\ge1$. For odd $n$ the number is $0$. Adams proved that $S^{n-1}$ never has more than $\rho(n)-1$ continuous vector fields that are linearly independent at every point. This deeper theorem is not used or proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.hurwitz
+  capability: read
+  reason: Know the number of Hurwitz and Radon.

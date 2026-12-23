@@ -1,0 +1,40 @@
+id: x.ring.clifford.twelve.solution
+kind: solution
+cluster: ring-clifford
+status: draft
+title: Three copies of the quaternions
+gist: Twelve is divisible by four and not by eight, so three matrices are possible and four are not.
+body: |-
+  *The answer*
+
+  The greatest number is $3$.
+
+  *The argument*
+
+  *Step 1.* Three such matrices exist. On the real vector space $\mathbb H^3$ of dimension $12$ let $J_1,J_2,J_3$ be the multiplications of all three coordinates from the left by $i$, $j$ and $k$. By [[geo.quaternions.algebra]] they have the square $-1$ and anticommute.
+
+  *Step 2.* Four such matrices do not exist. By [[ring.clifford.modules]] they exist in size $m$ only if $d_4=8$ divides $m$. But $8$ does not divide $12$. If there were more than four matrices, four of them would satisfy the same conditions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.clifford.twelve
+requires:
+- atom: ring.clifford.modules
+  capability: apply
+  reason: Decide which numbers of matrices are possible.
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Use multiplication by the quaternion units.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Three such matrices exist.
+  title: Three matrices
+- id: s2
+  output: Four such matrices do not exist.
+  title: Not more than three

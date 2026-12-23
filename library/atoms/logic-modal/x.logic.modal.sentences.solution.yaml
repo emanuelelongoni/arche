@@ -11,7 +11,7 @@ body: |-
 
   (a) $\neg\Box\bot$, (b) $\top$, (c) $\Box\bot$, (d) $\Box q\to q$.
 
-  So the first sentence says that there is no contradiction, the second one is a theorem, the third one says that there is a contradiction, and the fourth one is an instance of Löb's formula.
+  So the first sentence says that there is no contradiction, the second one is a theorem, the third one says that there is a contradiction, and the fourth one says that $q$ is true if it can be proved. The fourth one is not a theorem of $\mathrm{GL}$: it is false at a state that sees no state if $q$ is false there.
 
   *The argument*
 
@@ -52,3 +52,11 @@ steps:
   title: The four equations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Modal/Sentences.lean
+  declaration: Arche.Lessons.Modal.Sentences.sentences
+  scope: For p ≠ q, each of the four given formulas does not contain p and solves its equation in GL, and the solutions
+    are exactly the formulas equivalent to it in GL. As in the prose, the solution for one box is D(□B(D(⊤))), obtained
+    from the recursion of FixedPoints.lean for n = 1, and it is simplified with the rule that B ↔ C ∈ GL implies
+    □B ↔ □C ∈ GL. The readings of the sentences in words are not formalised. The lemma reflection_not_theorem shows
+    that the fourth solution is not a theorem of GL.

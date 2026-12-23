@@ -9,7 +9,7 @@
 set -uo pipefail
 REPO=https://github.com/emanuelelongoni/arche.git
 STORE=${ARCHE_LEAN:-/opt/arche-lean}
-BRANCH=${1:-claude/iteration-1-map}
+BRANCH=${1:-claude/inquiry-uniform-fibres}
 say() { echo "[cloud_lean] $*"; }
 fail() { say "FAILED: $*"; exit 1; }
 

@@ -18,8 +18,10 @@ At claude.ai/code, create an environment for this repository.
 - **Setup script**:
 
 ```sh
-curl -sSfL https://raw.githubusercontent.com/emanuelelongoni/arche/claude/iteration-1-map/tools/cloud_lean.sh | bash -s -- claude/iteration-1-map || true
+curl -sSfL https://raw.githubusercontent.com/emanuelelongoni/arche/claude/inquiry-uniform-fibres/tools/cloud_lean.sh | bash -s -- claude/inquiry-uniform-fibres || true
 ```
+
+The base branch was `claude/iteration-1-map` until its pull request 798 was merged on 23 December 2026. An environment whose script still names that branch must be changed, and a pull request that was opened against it gets the new base `claude/inquiry-uniform-fibres`.
 
 ## 2. Lanes
 
@@ -28,7 +30,7 @@ A label such as `cloud-d3` is a lane: a list of tickets for one session at a tim
 ## 3. Start
 
 ```sh
-git fetch origin && git checkout -B claude/issue-<number>-<slug> origin/claude/iteration-1-map
+git fetch origin && git checkout -B claude/issue-<number>-<slug> origin/claude/inquiry-uniform-fibres
 bash tools/cloud_lean.sh        # quick when the environment is cached, otherwise some minutes: run it in the background
 export PATH="$HOME/.elan/bin:$PATH"
 ```
@@ -40,12 +42,12 @@ If the app gave the session a branch with a generated name, keep one branch for 
 ```sh
 gh api "repos/emanuelelongoni/arche/issues?labels=cloud-d3&state=open&per_page=100&sort=created&direction=asc" --jq '.[]|"\(.number) \(.title)"'
 gh api repos/emanuelelongoni/arche/issues/<number>/comments -f body="…"
-gh api repos/emanuelelongoni/arche/pulls -f title="…" -f head=<branch> -f base=claude/iteration-1-map -F draft=true -F body=@build/pr.md
+gh api repos/emanuelelongoni/arche/pulls -f title="…" -f head=<branch> -f base=claude/inquiry-uniform-fibres -F draft=true -F body=@build/pr.md
 ```
 
 Claim the ticket with a comment: model with version, branch, scope. Commit and push after every finished piece, at least once an hour: the machine is thrown away when it is idle, and `build/` is never saved.
 
-The first call of `tools/lean_search.py` builds an index of the libraries (about 1 GB on disk). It needs no network. If your branch is older than the base branch, merge `origin/claude/iteration-1-map` and run the script again: the versions of the libraries may have changed.
+The first call of `tools/lean_search.py` builds an index of the libraries (about 1 GB on disk). It needs no network. If your branch is older than the base branch, merge `origin/claude/inquiry-uniform-fibres` and run the script again: the versions of the libraries may have changed.
 
 ## 4. Write the mathematics (X and U)
 
@@ -111,11 +113,11 @@ A proof that cannot be finished stays without certificate. Do not attach a part 
 
 ## 7. The pull request
 
-One for each ticket, as a draft, against `claude/iteration-1-map`. The commits name the model with its version ("Opus 5.6"), and the pull request says "Lean by Opus 5.6 subagents, checked by the Opus 5.6 session that wrote the text", if that is what happened. Put first what a reviewer should look at: items left out or changed, statements corrected, proofs without certificate. Then the table of `python3 tools/validate_atoms.py --report` for your clusters, the output of `python3 tools/lint_atom_edits.py --base origin/claude/iteration-1-map`, and the number of atoms, proofs and certificates.
+One for each ticket, as a draft, against `claude/inquiry-uniform-fibres`. The commits name the model with its version ("Opus 5.6"), and the pull request says "Lean by Opus 5.6 subagents, checked by the Opus 5.6 session that wrote the text", if that is what happened. Put first what a reviewer should look at: items left out or changed, statements corrected, proofs without certificate. Then the table of `python3 tools/validate_atoms.py --report` for your clusters, the output of `python3 tools/lint_atom_edits.py --base origin/claude/inquiry-uniform-fibres`, and the number of atoms, proofs and certificates.
 
 - Atoms stay `draft`. Nobody merges but the owner, and nothing here counts as an independent review: that is a separate session.
 - Change only the files of your ticket. If another cluster has a mistake, write it under "Noticed, not changed".
-- If `claude/iteration-1-map` moved, merge it into your branch. Do not rebase and do not force a push. On a conflict in a count file, run `python3 tools/atom_bundle.py inventory <cluster>`.
+- If `claude/inquiry-uniform-fibres` moved, merge it into your branch. Do not rebase and do not force a push. On a conflict in a count file, run `python3 tools/atom_bundle.py inventory <cluster>`.
 - The repository is public. No personal details, no home-directory paths, nothing about accounts or limits.
 
 Comment on the ticket when the pull request is open, with its number and what is left. Leave the ticket open for the owner.

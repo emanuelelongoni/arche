@@ -1,0 +1,21 @@
+id: nt.dedekind-zeta.lattice-points
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: Lattice points in a growing body
+gist: A large copy of a body contains about as many lattice points as its volume divided by the covolume.
+body: |-
+  Let $\Lambda$ be a lattice in $\mathbb R^n$ with the covolume $v$, and let $B\subset\mathbb R^n$ be a bounded Borel set whose boundary has measure $0$. Then
+  $$\frac{|\Lambda\cap tB|}{t^n}\to\frac{\operatorname{vol}(B)}v\qquad(t\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know a lattice and its covolume.
+relations:
+- relation: generalises
+  target: geo.lattice.gauss-circle
+  reason: There the body is a disc, and the error is bounded.

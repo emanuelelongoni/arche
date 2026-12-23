@@ -1,0 +1,49 @@
+id: nt.dedekind-zeta.gauss-sum.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Substitute, then add the squares
+gist: For numbers that are not coprime to the modulus the sum vanishes because the character is primitive.
+body: |-
+  *The idea*
+
+  The sum in (a) can be computed twice when one adds the squares of the absolute values over all $n$.
+
+  *The argument*
+
+  Let $T(n)$ be the left side in (a). It depends only on $n$ modulo $m$.
+
+  *Step 1.* If $n$ is coprime to $m$, then $T(n)=\overline{\chi(n)}g(\chi)$. With $a$ also $b=na$ runs through all classes modulo $m$, and $\chi(a)=\overline{\chi(n)}\chi(b)$.
+
+  *Step 2.* If $n$ is not coprime to $m$, then $T(n)=0$. Let $k>1$ be the greatest common divisor of $n$ and $m$, and $c=\frac mk<m$. As $\chi$ is primitive, there is $b\equiv1\pmod c$ coprime to $m$ with $\chi(b)\ne1$. The number $n(b-1)$ is divisible by $kc=m$. So $e^{2\pi inba/m}=e^{2\pi ina/m}$ for all $a$. Replace $a$ by $ba$ in the sum. This gives $T(n)=\chi(b)T(n)$, so $T(n)=0$. As $\chi(n)=0$, part (a) holds.
+
+  *Step 3.* $|g(\chi)|^2=m$. Let $\varphi(m)$ be the number of the classes modulo $m$ that are coprime to $m$. By (a) $\sum_{n=1}^m|T(n)|^2=\varphi(m)|g(\chi)|^2$. On the other hand
+  $$\sum_{n=1}^m|T(n)|^2=\sum_{a,b}\chi(a)\overline{\chi(b)}\sum_{n=1}^me^{2\pi in(a-b)/m}=m\sum_a|\chi(a)|^2=m\varphi(m),$$
+  because the inner sum is $m$ for $a=b$ and $0$ otherwise. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.gauss-sum
+requires:
+- atom: nt.dedekind-zeta.primitive
+  capability: apply
+  reason: Find a residue with a value different from one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n$ is coprime to $m$, then $T(n)=\overline{\chi(n)}g(\chi)$.
+  title: Coprime numbers
+- id: s2
+  output: If $n$ is not coprime to $m$, then $T(n)=0$.
+  title: The other numbers
+- id: s3
+  output: $|g(\chi)|^2=m$.
+  title: The absolute value
+  after:
+  - s1
+  - s2

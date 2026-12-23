@@ -1,0 +1,38 @@
+id: nt.dedekind-zeta.quadratic
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: The zeta function of a quadratic field
+gist: It is the zeta function of Riemann times one L-function, whose value at one contains the class number.
+body: |-
+  Let $K$ be a quadratic field with the discriminant $D$ and the class number $h$. For a prime $p$ let $\chi_D(p)$ be $1$, $-1$ or $0$, if $p\mathcal O$ is a product of two different prime ideals, a prime ideal, or the square of a prime ideal. Let $\chi_D(1)=1$ and $\chi_D(kn)=\chi_D(k)\chi_D(n)$ for all $k,n\ge1$.
+
+  (a) There is exactly one Dirichlet character modulo $|D|$ with these values at the positive integers. It is primitive and not principal, and $\chi_D(-1)=1$ for $D>0$ and $\chi_D(-1)=-1$ for $D<0$.
+
+  (b) For $\operatorname{Re}s>1$ we have $\zeta_K(s)=\zeta(s)L(s,\chi_D)$.
+
+  (c) If $D>0$ and $\varepsilon>1$ is the fundamental unit, then
+  $$L(1,\chi_D)=\frac{2h\ln\varepsilon}{\sqrt D}.$$
+  If $D<0$ and $w$ is the number of the roots of unity in $K$, then
+  $$L(1,\chi_D)=\frac{2\pi h}{w\sqrt{|D|}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know the zeta function of a number field.
+- atom: nt.dedekind-zeta.primitive
+  capability: read
+  reason: Know primitive characters.
+- atom: nt.ideals.split
+  capability: read
+  reason: Know how a prime number factors in a quadratic field.
+- atom: nt.units.real-quadratic
+  capability: read
+  reason: Know the fundamental unit of a real quadratic field.
+relations:
+- relation: generalises
+  target: nt.units.class-number-formula
+  reason: That is the case of a negative discriminant.

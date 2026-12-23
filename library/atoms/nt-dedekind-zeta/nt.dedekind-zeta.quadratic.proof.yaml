@@ -1,0 +1,73 @@
+id: nt.dedekind-zeta.quadratic.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: The character is seen in a cyclotomic field
+gist: The quadratic field lies in a cyclotomic field, whose symmetries say how each prime factors.
+body: |-
+  *The idea*
+
+  A symmetry of a cyclotomic field either fixes $\sqrt D$ or changes its sign. For the Frobenius element of $p$ this tells whether $p$ splits.
+
+  *The argument*
+
+  Let $m=|D|$, $\zeta_m=e^{2\pi i/m}$ and $L=\mathbb Q(\zeta_m)$. For $a$ coprime to $m$ let $\sigma_a$ be the automorphism of $L$ with $\sigma_a(\zeta_m)=\zeta_m^a$. By [[nt.frobenius.quadratic]] $K\subseteq L$. By [[nt.ideals.split]] $\chi_D(p)=0$ holds exactly for the primes $p$ that divide $D$.
+
+  *Step 1.* Part (a) holds except for the word primitive. For $a$ coprime to $m$ let $\chi(a)=1$ if $\sigma_a$ is the identity on $K$, and $\chi(a)=-1$ otherwise. Put $\chi(a)=0$ for the other $a$. As $\sigma_{ab}=\sigma_a\sigma_b$ and $K$ has only two automorphisms, $\chi$ is a Dirichlet character modulo $m$. It is not principal, because $K\ne\mathbb Q$ is not fixed by all $\sigma_a$. For $p\nmid m$ the Frobenius element of $p$ in $K$ is the restriction of $\sigma_p$, by [[nt.frobenius.cyclotomic]] and part (c) of [[nt.frobenius.element]]. By part (d) of the latter it is $1$ if and only if $p\mathcal O$ is a product of two different prime ideals. So $\chi(p)=\chi_D(p)$ for all primes $p$, and so $\chi(n)=\chi_D(n)$ for all $n\ge1$. A character modulo $m$ is given by its values at the positive integers. Finally $\sigma_{-1}$ is the complex conjugation. It fixes $K$ if and only if $D>0$.
+
+  *Step 2.* $\chi$ is primitive. Suppose that $\chi(n)=1$ for all $n$ coprime to $m$ with $n\equiv1\pmod c$, where $c$ is a divisor of $m$ and $c<m$. We may enlarge $c$, so let $c=\frac m\ell$ with a prime $\ell$. The automorphisms $\sigma_n$ with $n\equiv1\pmod c$ are those that fix $\mathbb Q(\zeta_c)$, where $\zeta_c=e^{2\pi i/c}$. They fix $K$, so $K\subseteq\mathbb Q(\zeta_c)$. The prime $\ell$ divides $D$, so it is ramified in $K$, and so also in $\mathbb Q(\zeta_c)$. By part (b) of [[nt.frobenius.cyclotomic]] $\varphi(\ell^k)>1$ for the greatest power $\ell^k$ that divides $c$. So $\ell^2$ divides $m$, and $\ell^k\ne2$. As $D$ is square-free or $4$ times a square-free number, $\ell=2$ and $D=4\delta$ with $\delta=2b$ and an odd square-free number $b$. Then $c=4|b|$. The field $\mathbb Q(\zeta_c)$ contains $i$, $\sqrt\delta\in K$ and $\sqrt b$, the last one by [[nt.frobenius.quadratic]]. So it contains $\sqrt2$ and $\frac{1+i}{\sqrt2}=e^{2\pi i/8}$. In $\mathbb Q(e^{2\pi i/8})$ the prime $2$ has the ramification index $\varphi(8)=4$, and in $\mathbb Q(\zeta_c)$ it has the index $\varphi(4)=2$. This is a contradiction, because the index in a subfield divides the index in the field.
+
+  *Step 3.* Part (b) holds. Let $x=p^{-s}$. By the definition of $\chi_D(p)$ the prime ideals that contain $p$ contribute to $\zeta_K(s)$ the factor $\frac1{(1-x)^2}$, $\frac1{1-x^2}$ or $\frac1{1-x}$ for $\chi_D(p)=1,-1,0$. In each case this is $\frac1{1-x}\cdot\frac1{1-\chi_D(p)x}$. Multiply over all $p$ and use [[nt.dedekind-zeta.euler]] and [[nt.analytic.characters]].
+
+  *Step 4.* Part (c) holds. By (b) and $(s-1)\zeta(s)\to1$, the limit of $(s-1)\zeta_K(s)$ for $s\to1$ is $L(1,\chi_D)$, since $L(s,\chi_D)$ is continuous at $1$. Use [[nt.dedekind-zeta.class-number-formula]], where the discriminant is $D$. For $D>0$ we have $r_1=2$, $r_2=0$, $w=2$ and $R=\ln\varepsilon$, and the limit is $\frac{4h\ln\varepsilon}{2\sqrt D}$. For $D<0$ we have $r_1=0$, $r_2=1$ and $R=1$, and the limit is $\frac{2\pi h}{w\sqrt{|D|}}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.quadratic
+requires:
+- atom: nt.frobenius.quadratic
+  capability: apply
+  reason: Embed the quadratic field in a cyclotomic field.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Know the Frobenius elements and the ramification in cyclotomic fields.
+- atom: nt.frobenius.element
+  capability: apply
+  reason: Decide with the Frobenius element whether a prime splits.
+- atom: nt.ideals.split
+  capability: apply
+  reason: Know that exactly the divisors of the discriminant are ramified.
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: Compare the factors for each prime.
+- atom: nt.dedekind-zeta.class-number-formula
+  capability: apply
+  reason: Compute the limit at one.
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Use the product and the continuity at one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds except for the word primitive.
+  title: A character
+- id: s2
+  output: $\chi$ is primitive.
+  title: It is primitive
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The product
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: The value at one
+  after:
+  - s3

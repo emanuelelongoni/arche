@@ -1,0 +1,50 @@
+id: nt.dedekind-zeta.class-number-formula.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: From the count to the sum
+gist: The mean number of ideals becomes the limit, because the sum over the ideals is an integral over the counting
+  function.
+body: |-
+  *The idea*
+
+  A series $\sum a_nn^{-s}$ with the mean value $\kappa$ of the $a_n$ behaves at $1$ like $\kappa\sum n^{-s}$.
+
+  *The argument*
+
+  Let $A(x)$ be the number of the ideals with $N(I)\le x$, and let $\kappa$ be the right side of the formula. By [[nt.dedekind-zeta.count]] $\frac{A(x)}x\to\kappa$ for $x\to\infty$.
+
+  *Step 1.* For real $s>1$ we have $\zeta_K(s)=s\int_1^\infty A(x)x^{-s-1}dx$. For each ideal $I$ we have $N(I)^{-s}=s\int_{N(I)}^\infty x^{-s-1}dx$. Add over all $I$. The terms are nonnegative, so sum and integral may be exchanged.
+
+  *Step 2.* $(s-1)\zeta_K(s)\to\kappa$. As $s\int_1^\infty\kappa x\cdot x^{-s-1}dx=\frac{\kappa s}{s-1}$, we have
+  $$(s-1)\zeta_K(s)-\kappa s=(s-1)s\int_1^\infty\frac{A(x)-\kappa x}{x^{s+1}}\,dx.$$
+  Let $\eta>0$, and choose $X\ge1$ with $|A(x)-\kappa x|\le\eta x$ for $x\ge X$. The part of the integral up to $X$ is at most $\int_1^X|A(x)-\kappa x|dx$ in absolute value, which does not depend on $s$. The rest is at most $\eta\int_1^\infty x^{-s}dx=\frac\eta{s-1}$. So for $s\to1$ the right side has an upper limit of at most $\eta$ in absolute value. This holds for every $\eta>0$. All factors in $\kappa$ are positive. $\blacksquare$
+
+  *Remarks*
+
+  (Hecke) The function $\zeta_K$ has a holomorphic continuation to $\mathbb C$ without the point $1$, and it has a simple pole at $1$. So $\kappa$ is its residue there. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.class-number-formula
+requires:
+- atom: nt.dedekind-zeta.count
+  capability: apply
+  reason: Use the mean number of ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For real $s>1$ we have $\zeta_K(s)=s\int_1^\infty A(x)x^{-s-1}dx$.
+  title: An integral
+- id: s2
+  output: $(s-1)\zeta_K(s)\to\kappa$.
+  title: The limit
+  after:
+  - s1

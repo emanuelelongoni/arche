@@ -1,0 +1,62 @@
+id: nt.dedekind-zeta.euler.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Multiply out finitely many factors
+gist: The finite products bound the partial sums, and they differ from the whole sum only by ideals of large norm.
+body: |-
+  *The idea*
+
+  This is Euler's proof for $\zeta$. The new point is that only a bounded number of prime ideals belong to each prime number.
+
+  *The argument*
+
+  *Step 1.* Each prime number $p$ lies in at least one and at most $n$ prime ideals, and their norms are $p^f$ with $f\ge1$. By [[ring.valuations.extension]] $p\mathcal O=Q_1^{e_1}\cdots Q_g^{e_g}$ with $e_1f_1+\cdots+e_gf_g=n$, where $N(Q_i)=p^{f_i}$ and the $Q_i$ are all prime ideals that contain $p$. So $1\le g\le n$. Each prime ideal contains exactly one prime number, because its residue field is finite.
+
+  *Step 2.* For $\operatorname{Re}s>1$ the series converges absolutely, it is equal to the product, and (c) holds. Let $\sigma=\operatorname{Re}s$. For $x\ge1$ there are finitely many prime ideals with $N(P)\le x$. By [[ring.valuations.dedekind]] and since norms are multiplicative,
+  $$\prod_{N(P)\le x}\frac1{1-N(P)^{-s}}=\prod_{N(P)\le x}\bigl(1+N(P)^{-s}+N(P)^{-2s}+\cdots\bigr)$$
+  is the sum of $N(I)^{-s}$ over all ideals $I$ whose prime factors have norms at most $x$. All ideals with $N(I)\le x$ are among them. For $s=\sigma$ the first step gives
+  $$\sum_{N(I)\le x}N(I)^{-\sigma}\le\prod_{N(P)\le x}\frac1{1-N(P)^{-\sigma}}\le\prod_{p\le x}\Bigl(\frac1{1-p^{-\sigma}}\Bigr)^n\le\zeta(\sigma)^n,$$
+  since each prime ideal with $N(P)\le x$ contains a prime $p\le x$, and $N(P)\ge p$. So the series converges absolutely, and $\zeta_K(\sigma)\le\zeta(\sigma)^n$. The finite product differs from $\zeta_K(s)$ by at most $\sum_{N(I)>x}N(I)^{-\sigma}$, which tends to $0$.
+
+  *Step 3.* $\zeta_K$ is holomorphic for $\operatorname{Re}s>1$ and has no zero there. For $\operatorname{Re}s\ge\sigma_0>1$ the terms are at most $N(I)^{-\sigma_0}$ in absolute value. So the convergence is uniform there, and [[ana.complex.morera]] applies. Further
+  $$\prod_{N(P)\le x}|1-N(P)^{-s}|\le\prod_{N(P)\le x}(1+N(P)^{-\sigma})\le\zeta_K(\sigma).$$
+  So all the finite products have an absolute value of at least $\frac1{\zeta_K(\sigma)}>0$, and so has their limit $\zeta_K(s)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.euler
+requires:
+- atom: ring.valuations.extension
+  capability: apply
+  reason: Factor the ideal of a prime number and count the factors.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Factor an ideal into prime ideals in one way.
+- atom: nt.units.integers
+  capability: apply
+  reason: Multiply norms and count the ideals of a given norm.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Pass to a uniform limit of holomorphic functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each prime number $p$ lies in at least one and at most $n$ prime ideals, and their norms are $p^f$ with
+    $f\ge1$.
+  title: The primes above p
+- id: s2
+  output: For $\operatorname{Re}s>1$ the series converges absolutely, it is equal to the product, and (c) holds.
+  title: Convergence and the product
+  after:
+  - s1
+- id: s3
+  output: $\zeta_K$ is holomorphic for $\operatorname{Re}s>1$ and has no zero there.
+  title: Holomorphic and not zero
+  after:
+  - s2

@@ -1,0 +1,33 @@
+id: nt.dedekind-zeta.cyclotomic
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: The zeta function of a cyclotomic field
+gist: It is the product of the L-functions of all characters for the modulus, each replaced by its primitive character.
+body: |-
+  Let $q\ge1$ and $K=\mathbb Q(e^{2\pi i/q})$. For a Dirichlet character $\chi$ modulo $q$ let $\chi^*$ be the primitive character that belongs to it.
+
+  (a) For $\operatorname{Re}s>1$
+  $$\zeta_K(s)=\prod_\chi L(s,\chi^*),$$
+  where the product is over all Dirichlet characters $\chi$ modulo $q$. The principal character contributes the factor $\zeta(s)$.
+
+  (b) With the numbers $r_1,r_2,h,R,w,d$ of $K$ as in [[nt.dedekind-zeta.class-number-formula]]
+  $$\prod_{\chi\ne\chi_0}L(1,\chi^*)=\frac{2^{r_1}(2\pi)^{r_2}hR}{w\sqrt{|d|}}.$$
+  So $L(1,\chi^*)\ne0$ and $L(1,\chi)\ne0$ for every Dirichlet character $\chi$ modulo $q$ that is not principal.
+
+  If one takes the characters $\chi$ themselves in (a), the factors for the primes that divide $q$ are lost.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know the zeta function of a number field.
+- atom: nt.dedekind-zeta.primitive
+  capability: read
+  reason: Know the primitive character that belongs to a character.
+relations:
+- relation: illuminates
+  target: nt.analytic.l-one
+  reason: The class number formula gives another reason why the values at one are not zero.

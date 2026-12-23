@@ -1,0 +1,80 @@
+id: nt.dedekind-zeta.count.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: One generator from each orbit of the units
+gist: A cone contains exactly one point from each orbit of the fundamental units, and its lattice points of bounded
+  norm are counted by a volume.
+body: |-
+  *The idea*
+
+  The ideals of one class correspond to the elements of a lattice up to units. The units act on the logarithms by translations. So one can choose the elements with logarithms in a fixed box.
+
+  *The argument*
+
+  Let $n=r_1+2r_2$, $m=r_1+r_2$, $V=\mathbb R^{r_1}\times\mathbb C^{r_2}$ and $\varphi=(\sigma_1,\ldots,\sigma_m):K\to V$. With $e_i$ as in [[nt.dedekind-zeta.regulator]] let $N(y)=\prod|y_i|^{e_i}$ for $y\in V$. If all $y_i\ne0$, let $\ell(y)=(e_1\ln|y_1|,\ldots,e_m\ln|y_m|)\in\mathbb R^m$. So $N(\varphi(\alpha))=|N(\alpha)|$ and $\ell(\varphi(\alpha))=L(\alpha)$ for $\alpha\ne0$ in $K$.
+
+  *Step 1.* Let $C$ be a class and $J$ an ideal in the inverse class. The map $I\mapsto IJ$ is a bijection from the ideals $I\in C$ with $N(I)\le x$ to the principal ideals $(\alpha)$ with $0\ne\alpha\in J$ and $|N(\alpha)|\le x\,N(J)$. Indeed $IJ$ is principal and contained in $J$, and $N(IJ)=N(I)N(J)$. Conversely, each ideal contained in $J$ has the form $IJ$ with exactly one $I$.
+
+  *Step 2.* There is a set $F\subset V$ with $\lambda F=F$ for all real $\lambda>0$ such that each principal ideal $(\alpha)\ne0$ has exactly $w$ generators $\beta$ with $\varphi(\beta)\in F$. Let $e=(e_1,\ldots,e_m)$ and $r=m-1$. The vectors $L(\varepsilon_1),\ldots,L(\varepsilon_r)$ are independent and lie in the hyperplane where the sum of the coordinates is $0$, and the sum for $e$ is $n$. So together with $e$ they form a basis of $\mathbb R^m$. Let $F$ be the set of all $y$ with all $y_i\ne0$ and
+  $$\ell(y)=t_0e+t_1L(\varepsilon_1)+\cdots+t_rL(\varepsilon_r),\qquad t_0\in\mathbb R,\quad0\le t_j<1\text{ for }j\ge1.$$
+  As $\ell(\lambda y)=\ell(y)+\ln\lambda\cdot e$, we have $\lambda F=F$. The generators of $(\alpha)$ are $\alpha\zeta\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ with a root of unity $\zeta$ and $k_j\in\mathbb Z$. The exponents $k_j$ add to the numbers $t_j$, and $\zeta$ does not change them. So exactly one choice of the $k_j$ leads to $F$, for each of the $w$ roots of unity.
+
+  *Step 3.* The set $B=\{y\in F:N(y)\le1\}$ is bounded, its boundary has measure $0$, and its volume is $2^{r_1}\pi^{r_2}R$. The sum of the coordinates of $\ell(y)$ is $\ln N(y)=nt_0$. So $B$ is given by $t_0\le0$ and $0\le t_j<1$. Then the coordinates of $\ell(y)$ are bounded from above, and $B$ is bounded. For the volume use the absolute values $\rho_i=|y_i|$. The two signs give the factor $2$ for each real coordinate, and the angle gives $2\pi$ for each complex one, with the density $\rho_i\,d\rho_i$. Put $u_i=e_i\ln\rho_i$. Then $d\rho_i=e^{u_i}du_i$ for a real coordinate and $\rho_i\,d\rho_i=\frac12e^{u_i}du_i$ for a complex one. So by [[ana.lebesgue.change-of-variables]]
+  $$\operatorname{vol}(B)=2^{r_1}\pi^{r_2}\int e^{u_1+\cdots+u_m}du=2^{r_1}\pi^{r_2}\,|\det A|\int_{-\infty}^0e^{nt_0}dt_0=2^{r_1}\pi^{r_2}\,\frac{|\det A|}n,$$
+  where $A$ has the columns $e,L(\varepsilon_1),\ldots,L(\varepsilon_r)$. Add all other rows to the last row. It becomes $(n,0,\ldots,0)$, so $|\det A|=nR$. The points of $V$ where some $y_i$ is $0$ have measure $0$. Each other point of the boundary of $B$ satisfies $t_0=0$ or $t_j\in\{0,1\}$ for some $j\ge1$, because the $t_j$ depend continuously on $y$. By the same change of variables these points have measure $0$ too.
+
+  *Step 4.* The theorem holds. Put $t=(x\,N(J))^{1/n}$. As $N(ty)=t^nN(y)$ and $tF=F$, the $y\in F$ with $N(y)\le x\,N(J)$ form the set $tB$. By the first two steps
+  $$w\cdot\bigl|\{I\in C:N(I)\le x\}\bigr|=|\varphi(J)\cap tB|.$$
+  By [[nt.units.integers]] the lattice $\varphi(J)$ has the covolume $2^{-r_2}\sqrt{|d|}\,N(J)$. By [[nt.dedekind-zeta.lattice-points]] the right side, divided by $t^n=x\,N(J)$, tends to $\frac{2^{r_1}\pi^{r_2}R\cdot2^{r_2}}{\sqrt{|d|}\,N(J)}$. Multiply by $\frac{N(J)}w$. This is (a). For (b) add over the $h$ classes. $\blacksquare$
+
+  *Remarks*
+
+  With more care about the boundary of $B$ one obtains an error of the order $x^{1-1/n}$ for the number of the ideals. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.count
+requires:
+- atom: nt.dedekind-zeta.lattice-points
+  capability: apply
+  reason: Count the points of a lattice in a cone.
+- atom: nt.units.integers
+  capability: apply
+  reason: Use the covolume of the image of an ideal.
+- atom: nt.units.dirichlet
+  capability: apply
+  reason: Write each unit with fundamental units and a root of unity.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the volume with logarithmic coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $C$ be a class and $J$ an ideal in the inverse class.
+  title: From ideals to elements
+- id: s2
+  output: There is a set $F\subset V$ with $\lambda F=F$ for all real $\lambda>0$ such that each principal ideal
+    $(\alpha)\ne0$ has exactly $w$ generators $\beta$ with $\varphi(\beta)\in F$.
+  title: A cone
+  after:
+  - s1
+- id: s3
+  output: The set $B=\{y\in F:N(y)\le1\}$ is bounded, its boundary has measure $0$, and its volume is $2^{r_1}\pi^{r_2}R$.
+  title: The volume
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The count
+  after:
+  - s1
+  - s2
+  - s3

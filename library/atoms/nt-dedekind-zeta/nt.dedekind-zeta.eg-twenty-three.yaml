@@ -1,0 +1,45 @@
+id: nt.dedekind-zeta.eg-twenty-three
+kind: example
+cluster: nt-dedekind-zeta
+status: draft
+title: The field of the square root of -23
+gist: 'Three ways to see the number three: signs, a value of an L-function and a count of ideals.'
+body: |-
+  *The character*
+
+  Let $K=\mathbb Q(\sqrt{-23})$. As $-23\equiv1\pmod4$, the discriminant is $D=-23$. There are $w=2$ roots of unity. The character $\chi$ modulo $23$ has real values and is not principal. So $\chi(n)=1$ for the squares modulo $23$, which are
+  $$1,2,3,4,6,8,9,12,13,16,18,$$
+  and $\chi(n)=-1$ for the other classes that are not $0$.
+
+  *The class number*
+
+  Among $1,\ldots,11$ there are seven squares, $1,2,3,4,6,8,9$, and four other numbers, $5,7,10,11$. As $\chi(2)=1$, part (b) of [[nt.dedekind-zeta.finite-sums]] gives $h=\frac{2}{2\cdot1}\,|7-4|=3$. Part (a) gives the same. The sum of the squares in the list is $92$, and the sum of all numbers from $1$ to $22$ is $253$. So $\sum a\chi(a)=92-161=-69$, and $h=\frac2{46}\cdot69=3$.
+
+  *The ideals*
+
+  By [[nt.dedekind-zeta.quadratic]]
+  $$L(1,\chi)=\frac{2\pi\cdot3}{2\sqrt{23}}=\frac{3\pi}{\sqrt{23}}\approx1.965.$$
+  By [[nt.dedekind-zeta.count]] this is the mean number of ideals with a given norm. The number of the ideals with the norm $n$ is $\sum_{k\mid n}\chi(k)$, because $\zeta_K(s)=\zeta(s)L(s,\chi)$. For $n=1,\ldots,10$ this is
+  $$1,2,2,3,0,4,0,4,3,0.$$
+  The sum is $19$, and $10\cdot1.965=19.65$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.finite-sums
+  capability: apply
+  reason: Compute a class number from signs.
+- atom: nt.dedekind-zeta.quadratic
+  capability: apply
+  reason: Compute the value of the L-function at one.
+- atom: nt.dedekind-zeta.count
+  capability: read
+  reason: Know the mean number of ideals.
+parts:
+- id: the-character
+  title: The character
+- id: the-class-number
+  title: The class number
+- id: the-ideals
+  title: The ideals

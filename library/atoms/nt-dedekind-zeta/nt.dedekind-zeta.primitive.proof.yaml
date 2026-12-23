@@ -1,0 +1,51 @@
+id: nt.dedekind-zeta.primitive.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: The admissible moduli are closed under common divisors
+gist: The Chinese remainder theorem shows that the possible moduli have a least element that divides all others.
+body: |-
+  *The idea*
+
+  A divisor $c$ of $q$ is admissible if $\chi(n)$ depends only on $n$ modulo $c$, as long as $n$ is coprime to $q$.
+
+  *The argument*
+
+  Call a divisor $c$ of $q$ *admissible* if $\chi(n)=1$ for all $n$ that are coprime to $q$ with $n\equiv1\pmod c$. The number $q$ is admissible.
+
+  *Step 1.* If $c$ and $c'$ are admissible, so is their greatest common divisor $b$. So the least admissible number divides all others. Let $n$ be coprime to $q$ and $n\equiv1\pmod b$. By the Chinese remainder theorem there is $k$ with $k\equiv1\pmod c$ and $k\equiv n\pmod{c'}$. This $k$ is coprime to $c$ and to $c'$. By adding a multiple of the least common multiple of $c$ and $c'$ we can make it coprime to $q$: a prime that divides $q$ but neither $c$ nor $c'$ excludes one residue class for the multiple. Now $\chi(k)=1$. Let $n'$ be an integer with $nn'\equiv1\pmod q$. Then $kn'\equiv1\pmod{c'}$, so $\chi(k)\chi(n)^{-1}=1$. So $\chi(n)=1$.
+
+  *Step 2.* Part (a) holds. Let $c$ be the least admissible number. For an integer $a$ coprime to $c$ choose $n\equiv a\pmod c$ that is coprime to $q$, and let $\chi^*(a)=\chi(n)$. Another choice $k$ gives the same value, because $kn'\equiv1\pmod c$ for the inverse $n'$ of $n$ modulo $q$. So $\chi^*$ is a character modulo $c$ that agrees with $\chi$ on the $n$ coprime to $q$. If it were not primitive, a smaller divisor of $c$ would be admissible for $\chi$. Conversely let $\psi$ be a primitive character modulo a divisor $c'$ of $q$ that agrees with $\chi$ on the $n$ coprime to $q$. Then $c'$ is admissible, so $c\mid c'$. If $n$ is coprime to $c'$ with $n\equiv1\pmod c$, choose $k\equiv n\pmod{c'}$ coprime to $q$. Then $k\equiv1\pmod c$, so $\psi(n)=\psi(k)=\chi(k)=1$. As $\psi$ is primitive, $c=c'$. Both $\psi$ and $\chi^*$ agree with $\chi$ on the integers coprime to $q$, and every class coprime to $c$ contains such an integer. So $\psi=\chi^*$.
+
+  *Step 3.* Part (b) holds. For $\operatorname{Re}s>1$ compare the products of [[nt.analytic.characters]]. For $p\nmid q$ the factors are equal. For $p\mid q$ the factor of $L(s,\chi)$ is $1$, and that of $L(s,\chi^*)$ is $\frac1{1-\chi^*(p)p^{-s}}$. If $\chi$ is not principal, $\chi^*$ is not principal either, and both sides are holomorphic for $\operatorname{Re}s>0$. So they agree there by [[ana.complex.identity]]. At $s=1$ the finitely many factors are not $0$, because $|\chi^*(p)p^{-1}|<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.primitive
+requires:
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Use the product and the convergence of the series.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Extend an equation of holomorphic functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c$ and $c'$ are admissible, so is their greatest common divisor $b$.
+  title: The least modulus
+- id: s2
+  output: Part (a) holds.
+  title: The primitive character
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The L-functions
+  after:
+  - s2

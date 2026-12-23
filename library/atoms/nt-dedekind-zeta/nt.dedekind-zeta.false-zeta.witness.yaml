@@ -1,0 +1,40 @@
+id: nt.dedekind-zeta.false-zeta.witness
+kind: witness
+cluster: nt-dedekind-zeta
+status: draft
+title: The eighth roots of 3 and of 48
+gist: Modulo every odd prime 16 is an eighth power, but it is not one in the rational numbers.
+body: |-
+  Let $\alpha=\sqrt[8]3$ and $\beta=\sqrt[8]{48}$ be the positive real roots, and $K=\mathbb Q(\alpha)$, $K'=\mathbb Q(\beta)$. The polynomials $x^8-3$ and $x^8-48$ are irreducible by the criterion of Eisenstein for the prime $3$. So both fields have the degree $8$. We show that for each prime $p$ the prime ideals above $p$ have the same norms in $K$ and in $K'$. Then $\zeta_K=\zeta_{K'}$ by [[nt.dedekind-zeta.euler]].
+
+  *Primes from 5 on.* Let $p\ge5$. One of the numbers $-1$, $2$, $-2$ is a square modulo $p$, because the product of two nonsquares is a square. If $u^2=-1$, then $(1+u)^8=(2u)^4=16$. If $u^2=2$ or $u^2=-2$, then $u^8=16$. So $16=c^8$ in $\mathbb F_p$ for some $c$, and $x^8-48=c^8\bigl((x/c)^8-3\bigr)$. So the irreducible factors of $x^8-3$ and $x^8-48$ over $\mathbb F_p$ have the same degrees. The discriminants of the two polynomials are only divisible by $2$ and $3$, so $p$ does not divide the indices of $\mathbb Z[\alpha]$ and $\mathbb Z[\beta]$ in the rings of integers. By [[nt.frobenius.factorisation]] the degrees of the factors give the norms.
+
+  *The primes 2 and 3.* In both fields there is only one prime ideal above $2$, with the norm $2$, and only one above $3$, with the norm $3$. Let $Q$ be a prime ideal above $p$, let $v$ be the exponent of $Q$ in the factorisation of an element, and let $e=v(p)$. By $\sum e_if_i=8$ it is enough to show that $e$ is divisible by $8$. If $\theta$ is a root of a monic integer polynomial of degree $j$ whose other coefficients are divisible by $p$, with a constant term not divisible by $p^2$, then $v(\theta)>0$, and $v(\theta^j)$ is the exponent of the constant term, since the exponents of the other terms are larger. So $j\,v(\theta)=e$.
+
+  For $p=3$ use $\alpha$ and $\beta$ with $j=8$. For $p=2$ and $K$ use $\alpha-1$, a root of $(x+1)^8-3$, whose constant term is $-2$. For $p=2$ and $K'$ let $\delta=\frac{\beta^2}2$. Then $\delta^4=3$, and $\pi=\delta-1$ is a root of $(x+1)^4-3=x^4+4x^3+6x^2+4x-2$. So $e=4k$ with $k=v(\pi)$. This equation also says $\pi^4=2w$ with $w=1-2\pi-3\pi^2-2\pi^3$. For $\eta=\frac\beta{\pi^2}$ we get $\eta^2=\frac{2\delta}{2w}=\frac\delta w$ and
+  $$(\eta-1)(\eta+1)=\frac{\delta-w}w=\frac{\pi\,(3+3\pi+2\pi^2)}w.$$
+  Here $w$ and $3+3\pi+2\pi^2$ have the exponent $0$. So $v(\eta-1)+v(\eta+1)=k$. The difference of the two numbers is $2$, with $v(2)=4k$. If one of the exponents were at least $4k$, so would be the other one, and the sum would be too large. So both are smaller than $4k$, and then they are equal. So $k$ is even, and $8$ divides $e$.
+
+  *The fields are not isomorphic.* Suppose that they are. Then $K$ contains an element $\gamma$ with $\gamma^8=48$. As $K\subset\mathbb R$, $\gamma=\pm\sqrt2\,\alpha$, so $\sqrt2\in K$. The residue field of the prime ideal of $K$ above $3$ has $3$ elements. The class of $\sqrt2$ in it would be a root of $x^2-2$. But $2$ is not a square modulo $3$.
+
+  *What is true*
+
+  Two finite Galois extensions of $\mathbb Q$ with the same zeta function are isomorphic. From the zeta function one reads the number of the prime ideals with the norm $p$, and so the primes that split completely. Then [[nt.dedekind-zeta.split]] applies.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.dedekind-zeta.false-zeta
+requires:
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: Compute the zeta function from the norms of the prime ideals.
+- atom: nt.frobenius.factorisation
+  capability: apply
+  reason: Read the prime ideals above a prime off a polynomial.
+- atom: nt.dedekind-zeta.split
+  capability: read
+  reason: Know what the primes say about Galois extensions.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,28 @@
+id: nt.dedekind-zeta.euler
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: The product over the prime ideals
+gist: Unique factorisation of ideals turns the sum over all ideals into a product over the prime ideals.
+body: |-
+  Let $K$ be a number field of degree $n$.
+
+  (a) The series $\zeta_K(s)=\sum_IN(I)^{-s}$ converges absolutely for $\operatorname{Re}s>1$, and $\zeta_K$ is holomorphic there.
+
+  (b) For $\operatorname{Re}s>1$
+  $$\zeta_K(s)=\prod_P\frac1{1-N(P)^{-s}}\ne0,$$
+  where the product is over all prime ideals of $\mathcal O$.
+
+  (c) For each prime number $p$ there are at least one and at most $n$ prime ideals that contain $p$, and their norms are powers of $p$. For real $s>1$ we have $\zeta_K(s)\le\zeta(s)^n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know the sum over the ideals.
+relations:
+- relation: generalises
+  target: nt.analytic.zeta
+  reason: For the rational numbers this is Euler's product.

@@ -1,0 +1,70 @@
+id: nt.dedekind-zeta.finite-sums.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Expand the character in sines
+gist: The Gauss sum writes the character as a combination of sines, and the series over the positive integers becomes
+  a sum of linear terms.
+body: |-
+  *The idea*
+
+  The value $L(1,\chi)=\frac{2\pi h}{w\sqrt m}$ is known. Here it is computed in a second way.
+
+  *The argument*
+
+  By [[nt.dedekind-zeta.quadratic]] $\chi$ is primitive with real values, and $\chi(-1)=-1$. Let $S=\sum_{a=1}^{m-1}a\chi(a)$.
+
+  *Step 1.* For $0<x<1$ we have $\sum_{n\ge1}\frac{\sin(2\pi nx)}n=\pi\bigl(\frac12-x\bigr)$. Let $z=e^{2\pi ix}\ne1$. The sums $z+z^2+\cdots+z^n$ are bounded by $\frac2{|1-z|}$, so $\sum\frac{z^n}n$ converges by [[ana.series.dirichlet-test]]. For $0\le r<1$ we have $\sum\frac{(rz)^n}n=-\ln(1-rz)$ with the branch of the logarithm that is real on the positive numbers. By [[ana.series.abel]] $\sum\frac{z^n}n=-\ln(1-z)$. The imaginary part is $-\arg(1-z)$. As $1-z=2\sin(\pi x)\,e^{i(\pi x-\pi/2)}$, it is $\frac\pi2-\pi x$.
+
+  *Step 2.* Part (a) holds. Let $G=\sum_a\chi(a)\sin\frac{2\pi a}m$. As $\chi(-a)=-\chi(a)$, the cosines cancel, and $\sum_a\chi(a)e^{2\pi ina/m}=i\sum_a\chi(a)\sin\frac{2\pi na}m$. So [[nt.dedekind-zeta.gauss-sum]] says $\sum_a\chi(a)\sin\frac{2\pi na}m=\chi(n)G$ for all $n$, and $|G|=\sqrt m$. Divide by $n$ and add over $n$. With the first step
+  $$G\,L(1,\chi)=\sum_{a=1}^{m-1}\chi(a)\,\pi\Bigl(\frac12-\frac am\Bigr)=-\frac\pi mS,$$
+  because $\sum_a\chi(a)=0$. So $|S|=\frac{m\sqrt m}\pi\cdot\frac{2\pi h}{w\sqrt m}=\frac{2mh}w$.
+
+  *Step 3.* Part (b) holds. Let $A=\sum_{a<m/2}\chi(a)$ and $B=\sum_{a<m/2}a\chi(a)$. We show $(2-\chi(2))S=-mA$. Then (b) follows from (a). If $m$ is even, then $\chi\bigl(\frac m2\bigr)=0$, since $4\mid m$. So in all cases, from the pairs $a,m-a$,
+  $$S=B+\sum_{a<m/2}(m-a)\chi(m-a)=2B-mA.$$
+  Let $m$ be odd. Each of the numbers $1,\ldots,m-1$ is either $2a$ or $m-2a$ with exactly one $a<\frac m2$. So
+  $$S=\sum_{a<m/2}2a\,\chi(2a)+\sum_{a<m/2}(m-2a)\chi(m-2a)=\chi(2)(4B-mA).$$
+  As $\chi(2)^2=1$, this gives $\chi(2)S=4B-mA$, and $2S-\chi(2)S=(4B-2mA)-(4B-mA)=-mA$. Let $m$ be even. Then $\chi(2)=0$ and $4\mid m$. The number $c=1+\frac m2$ is coprime to $m$, and $c^2\equiv1\pmod m$, so $\chi(c)=\pm1$. If it were $1$, then $\chi(n)=1$ for all $n\equiv1\pmod{\frac m2}$, and $\chi$ would not be primitive. So $\chi(c)=-1$. For odd $a$ we have $a+\frac m2\equiv ac\pmod m$, so $\chi\bigl(a+\frac m2\bigr)=-\chi(a)$. For even $a$ both sides are $0$. So $S=\sum_{a<m/2}\bigl(a-(a+\tfrac m2)\bigr)\chi(a)=-\frac m2A$. $\blacksquare$
+
+  *Remarks*
+
+  The sum in (a) is always negative, and the sum in (b) is always positive. This is a deeper fact. It is equivalent to $g(\chi)=i\sqrt m$ for the Gauss sum, whose sign Gauss determined, and it is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.finite-sums
+requires:
+- atom: nt.dedekind-zeta.quadratic
+  capability: apply
+  reason: Use the value at one and the properties of the character.
+- atom: nt.dedekind-zeta.gauss-sum
+  capability: apply
+  reason: Write the character with sines.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: Show that the series of sines converges.
+- atom: ana.series.abel
+  capability: apply
+  reason: Compute the sum of the series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $0<x<1$ we have $\sum_{n\ge1}\frac{\sin(2\pi nx)}n=\pi\bigl(\frac12-x\bigr)$.
+  title: A series of sines
+- id: s2
+  output: Part (a) holds.
+  title: The sum over a period
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The sum over half a period
+  after:
+  - s2

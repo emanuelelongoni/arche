@@ -1,0 +1,64 @@
+id: nt.dedekind-zeta.cyclotomic.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Compare the factors for each prime
+gist: At a prime only the characters matter whose conductor it does not divide, and their values are roots of unity,
+  each equally often.
+body: |-
+  *The idea*
+
+  Both sides are products over the prime numbers. So one can compare them prime by prime.
+
+  *The argument*
+
+  Let $p$ be a prime number and $q=p^km$ with $p\nmid m$. Let $f$ be the order of $p$ in $(\mathbb Z/m)^\times$ and $g=\frac{\varphi(m)}f$, where $\varphi(m)$ is the order of this group.
+
+  *Step 1.* For every complex number $x$ we have $\prod_\chi(1-\chi^*(p)x)=(1-x^f)^g$, where $\chi$ runs through the characters modulo $q$. The value $\chi^*(p)$ is not $0$ if and only if $p$ does not divide the conductor of $\chi$, that is, the conductor divides $m$. These $\chi$ correspond to the characters $\psi$ modulo $m$, where $\psi$ and $\chi$ agree on the integers coprime to $q$. Then $\psi$ and $\chi$ have the same primitive character, and $\chi^*(p)=\psi(p)$ because $p\nmid m$. The characters of the subgroup of $(\mathbb Z/m)^\times$ that $p$ generates all extend to the whole group in the same number of ways, and this number is $g$. So among the numbers $\psi(p)$ each $f$-th root of unity appears $g$ times. The product of $1-\omega x$ over all $f$-th roots of unity $\omega$ is $1-x^f$.
+
+  *Step 2.* Part (a) holds. By part (b) of [[nt.frobenius.cyclotomic]] there are $g$ prime ideals above $p$, and each has the norm $p^f$. So by the first step with $x=p^{-s}$
+  $$\prod_{P\ni p}\frac1{1-N(P)^{-s}}=\frac1{(1-p^{-fs})^g}=\prod_\chi\frac1{1-\chi^*(p)p^{-s}}.$$
+  Multiply over all $p$. By [[nt.dedekind-zeta.euler]] and [[nt.analytic.characters]] all products converge to the functions in (a). For the principal character $\chi^*$ is the character modulo $1$, and $L(s,\chi^*)=\zeta(s)$.
+
+  *Step 3.* Part (b) holds. If $\chi$ is not principal, neither is $\chi^*$. So $L(s,\chi^*)$ is continuous at $1$. Multiply (a) by $s-1$ and let the real number $s>1$ tend to $1$. As $(s-1)\zeta(s)\to1$, the right side tends to the product of the $L(1,\chi^*)$, and the left side has the limit in [[nt.dedekind-zeta.class-number-formula]]. This limit is positive, so no factor is $0$. By part (b) of [[nt.dedekind-zeta.primitive]] $L(1,\chi)$ is not $0$ either. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.cyclotomic
+requires:
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Read off the number and the norms of the prime ideals above a prime.
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: Write the zeta function as a product.
+- atom: nt.dedekind-zeta.primitive
+  capability: apply
+  reason: Decide which primitive characters vanish at a prime.
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Use the product and the continuity at one.
+- atom: nt.dedekind-zeta.class-number-formula
+  capability: apply
+  reason: Let the exponent tend to one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every complex number $x$ we have $\prod_\chi(1-\chi^*(p)x)=(1-x^f)^g$, where $\chi$ runs through the
+    characters modulo $q$.
+  title: The characters at a prime
+- id: s2
+  output: Part (a) holds.
+  title: The factors agree
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The values at one
+  after:
+  - s2

@@ -1,0 +1,55 @@
+id: nt.dedekind-zeta.split.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Count the prime ideals of degree one twice
+gist: Almost all prime ideals of the larger field lie above primes that split completely, in groups of the size
+  of the degree.
+body: |-
+  *The idea*
+
+  A prime ideal of $L$ whose norm is a prime number has no room for a residue degree. So its prime in $K$ splits completely, unless it is ramified.
+
+  *The argument*
+
+  For an extension $L$ of $K$ a prime ideal $P$ of $K$ satisfies $\sum e_if_i=[L:K]$ in the notation of [[ring.valuations.extension]]. So $P$ splits completely in $L$ if and only if all $e_i$ and all $f_i$ are $1$.
+
+  *Step 1.* Part (a) holds. Let $n=[L:K]$, and let $Q$ be a prime ideal of $L$ whose norm is a prime number $p$. Let $P$ be the prime ideal of $K$ below $Q$. As $N(P)\ge p$ and $N(Q)=N(P)^{f}$ with the residue degree $f$ of $Q$ over $P$, we have $f=1$ and $N(P)=p$. If $p$ does not divide the discriminant of $L$, then $Q$ has the ramification index $1$ over $p$ by [[nt.frobenius.discriminant]], and so over $P$ too. As $L$ is a Galois extension, all prime ideals of $L$ above $P$ have the same $e$ and $f$. So $P\in\operatorname{Spl}(L)$. So up to finitely many, all prime ideals $Q$ of $L$ whose norm is a prime number lie above $\operatorname{Spl}(L)$. By [[nt.dedekind-zeta.primes]], applied to $L$, the sum of $N(Q)^{-s}$ over all $Q$ above $\operatorname{Spl}(L)$ is $\ln\frac1{s-1}+O(1)$ for $1<s\le2$. Each $P\in\operatorname{Spl}(L)$ lies below exactly $n$ such $Q$, and $N(Q)=N(P)$. So
+  $$n\sum_{P\in\operatorname{Spl}(L)}\frac1{N(P)^s}=\ln\frac1{s-1}+O(1).$$
+
+  *Step 2.* For $L$ and $M$ as in (b) let $LM$ be the smallest field that contains both. Then $\operatorname{Spl}(LM)=\operatorname{Spl}(L)\cap\operatorname{Spl}(M)$. The numbers $e$ and $f$ are multiplicative in towers. So if $P$ splits completely in $LM$, it does so in each field between $K$ and $LM$. Conversely let $P\in\operatorname{Spl}(L)\cap\operatorname{Spl}(M)$, and let $Q$ be a prime ideal of $LM$ above $P$. Let $\sigma\in\operatorname{Gal}(LM/K)$ with $\sigma(Q)=Q$. The restriction of $\sigma$ to $L$ fixes the prime ideal of $L$ below $Q$. The decomposition group of that one has $ef=1$ elements by [[ring.valuations.galois]]. So $\sigma$ is the identity on $L$, and in the same way on $M$. So $\sigma=1$. The decomposition group of $Q$ is trivial, so $e=f=1$ for $Q$.
+
+  *Step 3.* Part (b) and the consequences hold. If $L\subseteq M$, then $\operatorname{Spl}(M)\subseteq\operatorname{Spl}(L)$. Conversely let all but finitely many elements of $\operatorname{Spl}(M)$ belong to $\operatorname{Spl}(L)$. By the second step $\operatorname{Spl}(LM)$ and $\operatorname{Spl}(M)$ differ by finitely many elements. So they have the same density, and $[LM:K]=[M:K]$ by the first step. So $LM=M$ and $L\subseteq M$. For the last sentence take $M=K$, where every prime ideal splits completely. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.split
+requires:
+- atom: nt.dedekind-zeta.primes
+  capability: apply
+  reason: Ignore the prime ideals whose norm is not a prime number.
+- atom: nt.frobenius.discriminant
+  capability: apply
+  reason: Know that only finitely many primes are ramified.
+- atom: ring.valuations.galois
+  capability: apply
+  reason: Use that all prime ideals above one have the same degree and index.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The density
+- id: s2
+  output: For $L$ and $M$ as in (b) let $LM$ be the smallest field that contains both.
+  title: The composite field
+- id: s3
+  output: Part (b) and the consequences hold.
+  title: The theorem of Bauer
+  after:
+  - s1
+  - s2

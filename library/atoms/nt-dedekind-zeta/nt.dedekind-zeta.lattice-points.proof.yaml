@@ -1,0 +1,44 @@
+id: nt.dedekind-zeta.lattice-points.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: The sum as an integral of a step function
+gist: Attach a small cube to each lattice point, and the count becomes an integral that converges.
+body: |-
+  *The idea*
+
+  The number of the integer points in $tB$, divided by $t^n$, is a Riemann sum for the volume of $B$.
+
+  *The argument*
+
+  *Step 1.* It is enough to consider $\Lambda=\mathbb Z^n$. We have $\Lambda=V\mathbb Z^n$ with an invertible matrix $V$ and $v=|\det V|$. So $|\Lambda\cap tB|=|\mathbb Z^n\cap tV^{-1}B|$. The set $V^{-1}B$ is bounded, and its boundary $V^{-1}\partial B$ has measure $0$. By [[ana.lebesgue.linear]] its volume is $\frac{\operatorname{vol}(B)}v$.
+
+  *Step 2.* For $\Lambda=\mathbb Z^n$ the limit is $\operatorname{vol}(B)$. For $t\ge1$ and $y\in\mathbb R^n$ let $z_t(y)\in\mathbb Z^n$ be the point with $ty\in z_t(y)+[0,1)^n$. Let $f_t(y)=1$ if $\frac{z_t(y)}t\in B$, and $f_t(y)=0$ otherwise. For each $z\in\mathbb Z^n$ the $y$ with $z_t(y)=z$ form a cube of volume $t^{-n}$. So
+  $$\int f_t(y)\,dy=\frac{|\mathbb Z^n\cap tB|}{t^n}.$$
+  The distance of $\frac{z_t(y)}t$ and $y$ is at most $\frac{\sqrt n}t$. So if $y$ is not on the boundary of $B$, then $f_t(y)$ is equal to $1_B(y)$ for all large $t$. All the functions $f_t$ are at most $1$, and they vanish outside of the bounded set of points with a distance of at most $\sqrt n$ from $B$. By [[ana.measure.dominated]] $\int f_t\to\operatorname{vol}(B)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.lattice-points
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange the limit and the integral.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Reduce to the lattice of integer points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to consider $\Lambda=\mathbb Z^n$.
+  title: Integer points suffice
+- id: s2
+  output: For $\Lambda=\mathbb Z^n$ the limit is $\operatorname{vol}(B)$.
+  title: The integer points
+  after:
+  - s1

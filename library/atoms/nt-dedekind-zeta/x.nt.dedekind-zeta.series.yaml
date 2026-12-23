@@ -1,0 +1,26 @@
+id: x.nt.dedekind-zeta.series
+kind: problem
+cluster: nt-dedekind-zeta
+status: draft
+title: Two series with a logarithm
+gist: Two series with changing signs are the values at one that belong to two real quadratic fields.
+body: |-
+  Compute the sums of the following two series. The terms are $\frac1n$ with a sign. Which quadratic fields belong to them?
+
+  (a) $1-\frac12-\frac13+\frac14+\frac16-\frac17-\frac18+\frac19+\cdots$. The multiples of $5$ are left out. The sign is $+$ for $n\equiv\pm1$ and $-$ for $n\equiv\pm2$ modulo $5$.
+
+  (b) $1-\frac13-\frac15+\frac17+\frac19-\frac1{11}-\frac1{13}+\frac1{15}+\cdots$. Only odd $n$ appear. The sign is $+$ for $n\equiv\pm1$ and $-$ for $n\equiv\pm3$ modulo $8$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.quadratic
+  capability: read
+  reason: Know the value at one for a real quadratic field.
+exercises:
+- atom: nt.dedekind-zeta.quadratic
+  capability: apply
+cue: hinted
+difficulty:
+- idea

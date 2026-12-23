@@ -1,0 +1,23 @@
+id: nt.dedekind-zeta.primitive
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: Every character comes from a primitive one
+gist: A Dirichlet character has a smallest modulus, and passing to it changes only finitely many factors of the
+  L-function.
+body: |-
+  Let $\chi$ be a Dirichlet character modulo $q\ge1$. It is called *primitive* if for no divisor $c<q$ of $q$ we have $\chi(n)=1$ for all $n$ that are coprime to $q$ with $n\equiv1\pmod c$. The only character modulo $1$ is primitive. It is $1$ for all integers.
+
+  (a) There is exactly one pair of a divisor $c$ of $q$ and a primitive character $\chi^*$ modulo $c$ with $\chi(n)=\chi^*(n)$ for all $n$ coprime to $q$. The number $c$ is the *conductor* of $\chi$.
+
+  (b) For $\operatorname{Re}s>1$
+  $$L(s,\chi)=L(s,\chi^*)\prod_{p\mid q}\bigl(1-\chi^*(p)p^{-s}\bigr).$$
+  If $\chi$ is not principal, the same holds for $\operatorname{Re}s>0$. In particular $L(1,\chi)=0$ if and only if $L(1,\chi^*)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.characters
+  capability: read
+  reason: Know Dirichlet characters and their L-functions.

@@ -1,0 +1,23 @@
+id: nt.dedekind-zeta.function
+kind: definition
+cluster: nt-dedekind-zeta
+status: draft
+title: A zeta function for each number field
+gist: Instead of the positive integers one adds up the ideals, each with a power of its norm.
+body: |-
+  Let $K$ be a number field, that is, a field of finite degree over $\mathbb Q$, with the ring of integers $\mathcal O$. In this family an ideal is always an ideal $\ne0$ of $\mathcal O$, and a prime ideal is a prime ideal $\ne0$. The norm of $I$ is $N(I)=|\mathcal O/I|$. The *Dedekind zeta function* of $K$ is
+  $$\zeta_K(s)=\sum_I\frac1{N(I)^s}=\sum_{n\ge1}\frac{a_K(n)}{n^s}\qquad(\operatorname{Re}s>1),$$
+  where the first sum is over all ideals and $a_K(n)$ is the number of the ideals with the norm $n$. By [[nt.units.integers]] this number is finite.
+
+  For $K=\mathbb Q$ the ideals are $(n)$ with $n\ge1$, and $N((n))=n$. So $\zeta_{\mathbb Q}$ is the function $\zeta$ of [[nt.analytic.zeta]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the ring of integers and the norm of an ideal.
+- atom: nt.analytic.zeta
+  capability: read
+  reason: Know the zeta function of Riemann.

@@ -1,0 +1,51 @@
+id: x.nt.dedekind-zeta.class-numbers.solution
+kind: solution
+cluster: nt-dedekind-zeta
+status: draft
+title: Count the plus signs and the minus signs
+gist: Half of a prime modulus contains an odd number of signs, so their sum is odd.
+body: |-
+  *The answer*
+
+  (a) The class numbers are $2$ and $5$.
+
+  *The argument*
+
+  Use part (b) of [[nt.dedekind-zeta.finite-sums]]. In all cases $w=2$. For a prime $\ell$ that does not divide $D$, [[nt.ideals.split]] says that $\chi(\ell)=1$ if and only if $D$ is a square modulo $\ell$ for odd $\ell$, and if and only if $D\equiv1\pmod8$ for $\ell=2$.
+
+  *Step 1.* $\mathbb Q(\sqrt{-5})$ has the class number $2$. As $-5\equiv3\pmod4$, $D=-20$, $m=20$ and $\chi(2)=0$. The numbers below $10$ that are coprime to $20$ are $1,3,7,9$. We have $-20\equiv1\pmod3$ and $-20\equiv1\pmod7$. So $\chi(3)=\chi(7)=1$ and $\chi(9)=1$. The sum is $4$, and $h=\frac42=2$.
+
+  *Step 2.* $\mathbb Q(\sqrt{-47})$ has the class number $5$. Here $D=-47\equiv1\pmod8$, so $\chi(2)=1$. For the odd primes up to $23$ we have
+  $$-47\equiv1\ (3),\quad3\ (5),\quad2\ (7),\quad8\ (11),\quad5\ (13),\quad4\ (17),\quad10\ (19),\quad22\ (23).$$
+  The squares modulo $5$ are $1,4$, modulo $7$ they are $1,2,4$, modulo $11$ they are $1,3,4,5,9$, modulo $13$ they are $1,3,4,9,10,12$, and modulo $19$ they are $1,4,5,6,7,9,11,16,17$. And $22\equiv-1$ is not a square modulo $23$. So $\chi$ is $1$ at $2,3,7,17$ and $-1$ at $5,11,13,19,23$. Among $1,\ldots,23$ the sign is $-1$ at the nine numbers
+  $$5,10,11,13,15,19,20,22,23$$
+  and $1$ at the other fourteen. So $h=\frac1{2-1}(14-9)=5$.
+
+  *Step 3.* For a prime $p>3$ with $p\equiv3\pmod4$ the class number is odd. As $-p\equiv1\pmod4$, $D=-p$. The sum $\sum_{a<p/2}\chi(a)$ has $\frac{p-1}2$ terms, each $1$ or $-1$. This number of terms is odd, so the sum is odd. By the formula it is $\pm(2-\chi(2))h$. So $h$ is odd. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.dedekind-zeta.class-numbers
+requires:
+- atom: nt.dedekind-zeta.finite-sums
+  capability: apply
+  reason: Add the signs up to half of the modulus.
+- atom: nt.ideals.split
+  capability: apply
+  reason: Find the sign of a prime from a square modulo that prime.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathbb Q(\sqrt{-5})$ has the class number $2$.
+  title: The discriminant -20
+- id: s2
+  output: $\mathbb Q(\sqrt{-47})$ has the class number $5$.
+  title: The discriminant -47
+- id: s3
+  output: For a prime $p>3$ with $p\equiv3\pmod4$ the class number is odd.
+  title: Prime discriminants

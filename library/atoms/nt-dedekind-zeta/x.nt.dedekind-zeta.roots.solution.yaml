@@ -1,0 +1,51 @@
+id: x.nt.dedekind-zeta.roots.solution
+kind: solution
+cluster: nt-dedekind-zeta
+status: draft
+title: Roots are prime ideals of degree one
+gist: Some primes give many roots, so others must give none, because the average is one.
+body: |-
+  *The answer*
+
+  (a) The roots of $f$ in $\mathbb F_p$ correspond to the prime ideals of norm $p$ in $\mathbb Q(\theta)$, where $\theta$ is a root of $f$.
+
+  *The argument*
+
+  Let $\theta\in\mathbb C$ be a root of $f$, $K=\mathbb Q(\theta)$ and $\mathcal O$ its ring of integers.
+
+  *Step 1.* Part (a) holds. Let $p$ be a prime that does not divide the index of $\mathbb Z[\theta]$ in $\mathcal O$. By [[nt.frobenius.factorisation]] the prime ideals of norm $p$ in $\mathcal O$ correspond to the different irreducible factors of degree $1$ of $f$ over $\mathbb F_p$, that is, to the roots. Only finitely many $p$ are left out, and $r(p)\le n$. So
+  $$\sum_p\frac{r(p)}{p^s}=\sum_{N(P)\text{ prime}}\frac1{N(P)^s}+O(1)=\ln\frac1{s-1}+O(1)\qquad(1<s\le2)$$
+  by [[nt.dedekind-zeta.primes]].
+
+  *Step 2.* Part (b) holds. Suppose that $r(p)\ge1$ for all but finitely many $p$. Let $L\supseteq K$ be the splitting field of $f$ in $\mathbb C$, and let $M$ be the set of the primes that split completely in $L$. By [[nt.dedekind-zeta.split]] $M$ has the density $\frac1{[L:\mathbb Q]}>0$. The primes in $M$ split completely in $K$ too. So $r(p)=n$ for all but finitely many $p\in M$. So
+  $$\sum_p\frac{r(p)}{p^s}\ge\sum_p\frac1{p^s}+(n-1)\sum_{p\in M}\frac1{p^s}+O(1).$$
+  Divide by $\ln\frac1{s-1}$. The limit of the right side is $1+\frac{n-1}{[L:\mathbb Q]}>1$, but by (a) the left side tends to $1$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.dedekind-zeta.roots
+requires:
+- atom: nt.dedekind-zeta.primes
+  capability: apply
+  reason: Compute the sum over the prime ideals whose norm is a prime number.
+- atom: nt.dedekind-zeta.split
+  capability: apply
+  reason: Find many primes with the full number of roots.
+- atom: nt.frobenius.factorisation
+  capability: apply
+  reason: Match the roots with prime ideals.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The average
+- id: s2
+  output: Part (b) holds.
+  title: Primes without a root
+  after:
+  - s1

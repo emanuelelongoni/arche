@@ -1,0 +1,24 @@
+id: nt.dedekind-zeta.class-number-formula
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: The class number formula
+gist: The behaviour of the zeta function at the point one combines all the main numbers of the field.
+body: |-
+  (Dirichlet, Dedekind) Let $K$ be a number field with $r_1$ real homomorphisms and $r_2$ pairs of other ones, the discriminant $d$, the regulator $R$, the class number $h$, and $w$ roots of unity. For real $s>1$
+  $$\lim_{s\to1}(s-1)\zeta_K(s)=\frac{2^{r_1}(2\pi)^{r_2}hR}{w\sqrt{|d|}}.$$
+  This number is positive. In particular $\zeta_K(s)\to\infty$ for $s\to1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.euler
+  capability: read
+  reason: Know that the zeta function is defined for exponents greater than one.
+- atom: nt.dedekind-zeta.regulator
+  capability: read
+  reason: Know the regulator.
+- atom: nt.units.minkowski
+  capability: read
+  reason: Know the class number.

@@ -2196,3 +2196,13 @@ import Arche.Lessons.Frobenius.Hermite
 import Arche.Lessons.Frobenius.Quadratic
 import Arche.Lessons.Frobenius.Reciprocity
 import Arche.Lessons.Frobenius.Symmetric
+import Arche.Lessons.TopologicalCombinatorics.Antipodal
+import Arche.Lessons.TopologicalCombinatorics.FalseSharp
+import Arche.Lessons.TopologicalCombinatorics.Gale
+import Arche.Lessons.TopologicalCombinatorics.Kneser
+import Arche.Lessons.TopologicalCombinatorics.OddCycle
+import Arche.Lessons.TopologicalCombinatorics.Radon
+import Arche.Lessons.TopologicalCombinatorics.Schrijver
+import Arche.Lessons.TopologicalCombinatorics.SphereBound
+import Arche.Lessons.TopologicalCombinatorics.Tetrahedron
+import Arche.Lessons.TopologicalCombinatorics.VanKampenFlores

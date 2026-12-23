@@ -8,7 +8,7 @@ gist: Without a cycle of length four one of two opposite points always sees a si
 body: |-
   By [[comb.graphs.girth]] there is a finite graph $G$ without cycles of length at most $4$ that cannot be coloured with $3$ colours. We show that there is no such covering with $d=2$.
 
-  Suppose that there is one. There are continuous $\varphi_v:S^2\to[0,1]$ with $\sum_v\varphi_v=1$ and $\varphi_v(x)=0$ for $x\notin U_v$, for example the distances from the complements, divided by their sum. Let $V(x)$ be the set of the $v$ with $\varphi_v(x)>0$. Each vertex in $V(x)$ is a neighbour of each vertex in $V(-x)$. If both sets had two elements, there would be a cycle of length $4$. So one of the two sets has only one element.
+  Suppose that there is one. No $U_v$ is the whole sphere, since $v$ would be its own neighbour. There are continuous $\varphi_v:S^2\to[0,1]$ with $\sum_v\varphi_v=1$ and $\varphi_v(x)=0$ for $x\notin U_v$, for example the distances from the complements, divided by their sum. Let $V(x)$ be the set of the $v$ with $\varphi_v(x)>0$. Each vertex in $V(x)$ is a neighbour of each vertex in $V(-x)$. If both sets had two elements, there would be a cycle of length $4$. So one of the two sets has only one element.
 
   Let $a(x)=\max_v\varphi_v(x)$. Then $a(x)=1$ or $a(-x)=1$. Let $q(x)=\max(0,2a(x)-1)$ and
   $$\theta(x)=\frac\pi2\bigl(1+q(-x)-q(x)\bigr)\in[0,\pi].$$
@@ -37,3 +37,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/TopologicalCombinatorics/FalseSharp.lean
+  declaration: Arche.Lessons.TopologicalCombinatorics.FalseSharp.witness
+  scope: 'There is a finite graph that cannot be coloured with 3 colours and has no covering of the sphere of dimension
+    2 as in the claim, so the claim is false. The graph comes from the certified theorem on graphs without short
+    cycles, and the odd map to the circle is built as in the prose; the auxiliary theorem noCovering excludes coverings
+    for all d ≥ 2 and all finite graphs without cycles of length four. The theorem of Borsuk and Ulam is not assumed:
+    it is imported from this library, where it is proved in all dimensions by the mapping degree. The remark on
+    Kneser graphs is not part of this certificate.'

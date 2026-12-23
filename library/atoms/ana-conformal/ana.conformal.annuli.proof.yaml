@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We may assume that $|f(z)|\to1$ for $|z|\to1$ and $|f(z)|\to s$ for $|z|\to r$. As $f^{-1}$ is continuous, the preimage of the circle $|w|=\sqrt s$ is compact. So for some $\varepsilon>0$ the image of the ring $1<|z|<1+\varepsilon$ does not meet this circle. As this image is connected, it lies on one side. If necessary replace $f$ by $\frac sf$. So let $|f(z)|<\sqrt s$ there. For $1<t<\sqrt s$ the preimage of the ring $t\le|w|\le\sqrt s$ is compact, so near $|z|=1$ we have $|f(z)|<t$. So $|f(z)|\to1$. In the same way $|f|$ tends to $1$ or to $s$ for $|z|\to r$. If it were $1$, $|f|$ would have a largest value on $A_r$, but every number below $s$ is a value.
+  *Step 1.* We may assume that $|f(z)|\to1$ for $|z|\to1$ and $|f(z)|\to s$ for $|z|\to r$. As $f^{-1}$ is continuous, the preimage of the circle $|w|=\sqrt s$ is compact. So for some $\varepsilon>0$ the image of the ring $1<|z|<1+\varepsilon$ does not meet this circle. As this image is connected, it lies on one side. If necessary replace $f$ by $\frac sf$. So let $|f(z)|<\sqrt s$ there. For $1<t<\sqrt s$ the preimage of the ring $t\le|w|\le\sqrt s$ is compact, so near $|z|=1$ we have $|f(z)|<t$. So $|f(z)|\to1$. In the same way $|f|$ tends to $1$ or to $s$ for $|z|\to r$. If it were $1$, $|f|$ would have a largest value on $A_r$, but every number strictly between $1$ and $s$ is a value of $|f|$.
 
   *Step 2.* With $\alpha=\frac{\ln s}{\ln r}$ we have $|f(z)|=|z|^\alpha$. The function $u(z)=\ln|f(z)|-\alpha\ln|z|$ tends to $0$ at both boundaries. If $u$ is not $0$, then $u$ or $-u$ has a positive largest value at some $z_0\in A_r$. On a disc around $z_0$ the functions $f$ and $z$ have holomorphic logarithms by [[ana.conformal.star]], so $u=\operatorname{Re}g$ with a holomorphic $g$. Then $|e^{g}|$ or $|e^{-g}|$ has a largest value, and by [[ana.complex.open-mapping]] $g$ is constant near $z_0$. So the set where $u$ has this value is open. It is also closed, and $A_r$ is connected. So $u$ is constant, a contradiction.
 
@@ -25,6 +25,9 @@ requires:
 - atom: ana.conformal.injective
   capability: apply
   reason: Know that the inverse map is continuous.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take logarithms on a disc.
 - atom: ana.complex.open-mapping
   capability: apply
   reason: Conclude that a function without a largest value on the inside is constant.

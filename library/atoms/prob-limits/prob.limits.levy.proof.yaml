@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* In (c) the sequence is tight. For $\delta>0$ we have
   $$\frac1\delta\int_{-\delta}^\delta\bigl(1-\varphi_{X_n}(t)\bigr)dt=E\Bigl(2-\frac{2\sin\delta X_n}{\delta X_n}\Bigr)\ge P\Bigl(|X_n|\ge\frac2\delta\Bigr),$$
-  because the expression in the mean is never negative and it is at least $1$ for $|\delta X_n|\ge2$. For $n\to\infty$ the left side tends to $\frac1\delta\int_{-\delta}^\delta(1-\varphi(t))dt$. As $\varphi(0)=1$ and $\varphi$ is continuous at $0$, this is less than $\varepsilon$ for a small $\delta$. So $P(|X_n|\ge\frac2\delta)<\varepsilon$ for all large $n$. For the finitely many others take a larger bound.
+  where the quotient is read as $1$ if $X_n=0$. Indeed the expression in the mean is never negative and it is at least $1$ for $|\delta X_n|\ge2$. For $n\to\infty$ the left side tends to $\frac1\delta\int_{-\delta}^\delta(1-\varphi(t))dt$. As $\varphi(0)=1$ and $\varphi$ is continuous at $0$, this is less than $\varepsilon$ for a small $\delta$. So $P(|X_n|\ge\frac2\delta)<\varepsilon$ for all large $n$. For the finitely many others take a larger bound.
 
   *Step 4.* Part (c) holds. By [[prob.limits.helly]] every subsequence has a subsequence that converges in distribution to some $X$. Then $\varphi_{X_n}(t)\to\varphi_X(t)$ along it, by [[prob.limits.weak]]. So $\varphi_X=\varphi$, and by (b) the distribution of $X$ is always the same. If $F_{X_n}(t)$ did not tend to $F_X(t)$ at a point of continuity, some subsequence would stay away from it, a contradiction. $\blacksquare$
 source:
@@ -62,3 +62,9 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/Levy.lean
+  declaration: Arche.Lessons.LimitTheorems.Levy.levy
+  scope: Proves (a)–(c) by dominated convergence and independence, Gaussian smoothing and interval approximation,
+    then tightness and subsequence uniqueness. Uses the Gaussian transform in reciprocal-variance form and Mathlib’s
+    integrated characteristic-function bound for strict tails.

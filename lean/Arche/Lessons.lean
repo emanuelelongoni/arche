@@ -2141,3 +2141,14 @@ import Arche.Lessons.Inequalities.HoffmanWielandt
 import Arche.Lessons.Inequalities.NumericalRange
 import Arche.Lessons.Inequalities.RootMonotone
 import Arche.Lessons.Inequalities.Trace
+import Arche.Lessons.Induction.Artin
+import Arche.Lessons.Induction.Brauer
+import Arche.Lessons.Induction.Clifford
+import Arche.Lessons.Induction.Decomposition
+import Arche.Lessons.Induction.FalseMonomial
+import Arche.Lessons.Induction.FrobeniusKernel
+import Arche.Lessons.Induction.Monomial
+import Arche.Lessons.Induction.NormalDegree
+import Arche.Lessons.Induction.Real
+import Arche.Lessons.Induction.Recognise
+import Arche.Lessons.Induction.Splitting

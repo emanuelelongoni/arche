@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The function $\theta$ has no zeros in $\mathbb H$, $\theta(z+2)=\theta(z)$ and $\theta(-\frac1z)^4=-z^2\theta(z)^4$. By [[comb.partitions.triple-product]] $\theta=\prod_{m\ge1}(1-p^{2m})(1+p^{2m-1})^2$, and no factor is $0$. The formula in [[ana.gamma.theta]] says $\theta(-\frac1z)=\sqrt{z/i}\,\theta(z)$ for $z=it$, and so for all $z$.
+  *Step 1.* The function $\theta$ has no zeros in $\mathbb H$, $\theta(z+2)=\theta(z)$ and $\theta(-\frac1z)^4=-z^2\theta(z)^4$. By [[comb.partitions.triple-product]] with $z=1$ we have $\sum_np^{n^2}=\prod_{m\ge1}(1-p^{2m})(1+p^{2m-1})^2$ as power series in $p$. This is also an equation of numbers for $|p|<1$: each coefficient of a finite partial product has at most the absolute value of the same coefficient of $\prod_{m\ge1}(1+p^{2m})(1+p^{2m-1})^2$, whose coefficients are $\ge0$ and which converges at $|p|$. So the limit may be taken in each coefficient. As $\sum|p|^m$ converges and no factor is $0$, the product is not $0$. The formula in [[ana.gamma.theta]] says $\theta(-\frac1z)=\sqrt{z/i}\,\theta(z)$ for $z=it$, and so for all $z$.
 
   *Step 2.* We have $E(z+2)=E(z)$ and $E(-\frac1z)=-z^2E(z)$. By [[nt.modforms.eisenstein-two]] $E_2(-\frac2z)=\frac{z^2}4E_2(\frac z2)+\frac{3z}{\pi i}$ and $E_2(-\frac1{2z})=4z^2E_2(2z)+\frac{12z}{\pi i}$. So $3E(-\frac1z)=z^2E_2(\frac z2)-4z^2E_2(2z)$. For the first equation use $E_2(z+1)=E_2(z)$.
 
@@ -23,7 +23,7 @@ body: |-
   because $uw=-(2w+1)$ and $u^2w+u=u(uw+1)=2(2w+1)$. As $2w+1=z$, we get
   $$3E\Bigl(1-\frac1z\Bigr)=z^2\Bigl(E_2\bigl(\tfrac z2\bigr)-E_2\bigl(\tfrac{z-1}2\bigr)\Bigr)=-24z^2\sum_{n\ge1}\sigma_1(n)\bigl(1-(-1)^n\bigr)e^{\pi inz}=-z^2\bigl(48e^{\pi iz}+\cdots\bigr).$$
 
-  *Step 4.* We have $E=\theta^4$. Let $Q=\frac E{\theta^4}$. This is holomorphic on $\mathbb H$ and does not change under $z\mapsto z+2$ and $z\mapsto-\frac1z$. As in the first step of [[nt.modforms.generators.proof]] each point can be moved by these two maps into $D=\{z\in\mathbb H:|\operatorname{Re}z|\le1,\ |z|\ge1\}$. In $D$ we have $Q\to1$ for $\operatorname{Im}z\to\infty$, since both functions begin with $1$. If $z'\in D$ tends to $1$, write $z'=1-\frac1z$. The two sides of $D$ that meet at $1$ correspond to the lines $\operatorname{Re}z=0$ and $\operatorname{Re}z=\frac12$, so $\operatorname{Im}z\to\infty$, and $Q\to1$ by the third step. The same holds at $-1$, by the shift by $2$. So if $Q-1\ne0$, then $|Q-1|$ takes a largest value on $D$, and this is a maximum on $\mathbb H$. By [[ana.complex.open-mapping]] $Q-1$ is constant, and it is $0$.
+  *Step 4.* We have $E=\theta^4$. Let $Q=\frac E{\theta^4}$. This is holomorphic on $\mathbb H$ and does not change under $z\mapsto z+2$ and $z\mapsto-\frac1z$. As in the first step of [[nt.modforms.generators.proof]] each point can be moved by these two maps into $D=\{z\in\mathbb H:|\operatorname{Re}z|\le1,\ |z|\ge1\}$. In $D$ we have $Q\to1$ for $\operatorname{Im}z\to\infty$, since both functions begin with $1$. If $z'\in D$ tends to $1$, write $z'=1-\frac1z$. As $|z'|\ge1$, we have $|1-z'|^2=1-2\operatorname{Re}z'+|z'|^2\ge2(1-\operatorname{Re}z')$, so $0\le\operatorname{Re}z=\frac{1-\operatorname{Re}z'}{|1-z'|^2}\le\frac12$. As $|z|\to\infty$, also $\operatorname{Im}z\to\infty$, and $Q\to1$ by the third step. If $z'\in D$ tends to $-1$, then $z'+2$ tends to $1$ and satisfies $|1+z'|^2\ge2(1+\operatorname{Re}z')$. So now $-\frac12\le\operatorname{Re}z\le0$, and again $Q\to1$. Suppose that $\varepsilon=|Q(z_0)-1|>0$ for some $z_0\in D$. Then $|Q-1|<\varepsilon$ on $D$ outside of a set $K=\{w\in D:\operatorname{Im}w\le Y,\ |w-1|\ge\delta,\ |w+1|\ge\delta\}$. This set is compact and lies in $\mathbb H$, since $1$ and $-1$ are the only real numbers $w$ with $|w|\le1$ and $|w|\ge1$. So $|Q-1|$ takes a largest value on $D$, and this is a maximum on $\mathbb H$. By [[ana.complex.open-mapping]] $Q-1$ is constant, and it is $0$.
 
   *Step 5.* The formula holds. We have $E_2(\frac z2)=1-24\sum\sigma_1(n)p^n$ and $E_2(2z)=1-24\sum\sigma_1(n)p^{4n}$. So the coefficient of $p^n$ in $E$ is $8\sigma_1(n)-32\sigma_1(\frac n4)$, where the second member is missing if $4\nmid n$. And $4\sigma_1(\frac n4)$ is the sum of the divisors of $n$ that are divisible by $4$. $\blacksquare$
 source:
@@ -74,3 +74,13 @@ steps:
   title: The coefficients
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/ModularForms/FourSquares.lean
+  declaration: Arche.Lessons.ModularForms.FourSquares.fourSquares
+  scope: 'The full statement for every n ≥ 1, with r₄(n) the number of integral quadruples. All five steps are followed:
+    θ has no zeros by the triple product, obtained for complex p from the certified finite identity by a limit;
+    the transformation of E from the certified one of E₂; the behaviour near the point 1, with leading terms 16e^{πiz}
+    and −48e^{πiz} up to the factor −z² (files FourSquaresTheta, FourSquaresEisenstein); the reduction by z ↦ z
+    + 2 and z ↦ −1/z, and the maximum of |Q − 1| on the region with the certified open mapping theorem (FourSquaresQuotient);
+    and the comparison of coefficients. The limit in the triple product and the inequalities near ±1 are written
+    out where the text only names them.'

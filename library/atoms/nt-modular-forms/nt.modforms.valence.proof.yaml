@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $\frac{f^{12}}{\Delta^k}=P(j)$ with a polynomial $P$ of degree $k-12v_\infty(f)$. At $q=0$ the function has a pole of the order $k-12v_\infty(f)$, or a zero if this number is negative. In the second case it would be a modular form of weight $0$ that is $0$ at $\infty$, so it would be $0$. So the number is $\ge0$, and the claim follows from [[nt.modforms.j]] (b), since $P(j)$ has a pole whose order is the degree of $P$.
+  *Step 1.* We have $\frac{f^{12}}{\Delta^k}=P(j)$ with a polynomial $P$ of degree $k-12v_\infty(f)$. Here $k\ge0$, since by [[nt.modforms.structure]] there is no $f\ne0$ of negative weight. At $q=0$ the function has a pole of the order $k-12v_\infty(f)$, or a zero if this number is negative. In the second case it would be a modular form of weight $0$ that is $0$ at $\infty$, so by [[nt.modforms.structure]] it would be $0$. So the number is $\ge0$, and the claim follows from [[nt.modforms.j]] (b), since $P(j)$ has a pole whose order is the degree of $P$.
 
   *Step 2.* The formula holds. Let $P=c\prod_l(X-c_l)$. By [[nt.modforms.j]] each $c_l$ is the value of $j$ on exactly one orbit, and there $j-c_l$ has zeros of the order $e_z$. So for each orbit $12v_z(f)=e_z\cdot|\{l:c_l=j(z)\}|$. Divide by $e_z$ and add over all orbits. The sum is the degree of $P$. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ requires:
 - atom: nt.modforms.delta
   capability: apply
   reason: Divide by a form without zeros.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Exclude negative weights and nonzero cusp forms of weight zero.
 parts:
 - id: idea
   title: The idea
@@ -40,3 +43,11 @@ steps:
   title: Counting
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/ModularForms/Valence.lean
+  declaration: Arche.Lessons.ModularForms.Valence.valence
+  scope: The formula in ℚ for every nonzero form of integer weight and every set of representatives of the orbits,
+    with the finiteness of all orders and of the set of nonzero members. As in the prose, reduction applies part
+    (b) of nt.modforms.j to f¹²/Δᵏ, excludes a zero at q = 0 and reads the degree k - 12v∞ from the pole, and pointwise
+    compares the orders of the zeros of f and of j - c. Negative weights, which the prose does not mention, are
+    excluded by nt.modforms.structure.

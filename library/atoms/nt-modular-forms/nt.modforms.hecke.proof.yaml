@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The functions $f$ on $\mathbb H$ with $f|_k\gamma=f$ for all $\gamma\in\Gamma$ correspond one to one to the functions $F$ on the set of all lattices in $\mathbb C$ with $F(u\Lambda)=u^{-k}F(\Lambda)$ for $u\ne0$, by $F(\mathbb Zz+\mathbb Z)=f(z)$. Every lattice is $u(\mathbb Zz+\mathbb Z)$ with $z\in\mathbb H$. If $u(\mathbb Zz+\mathbb Z)=u'(\mathbb Zz'+\mathbb Z)$, then $u'z'=u(az+b)$ and $u'=u(cz+d)$ with an integer matrix $\gamma$ of determinant $\pm1$. So $z'=\gamma z$, and the determinant is $1$, because $z,z'\in\mathbb H$. Then $f(z')=(cz+d)^kf(z)$, so $u'^{-k}f(z')=u^{-k}f(z)$, and $F$ is well defined. Conversely every such $F$ gives an $f$ with $f|_k\gamma=f$.
 
-  *Step 2.* Part (a) holds. Let $F'(\Lambda)=p^{k-1}\sum F(\Lambda')$, where $\Lambda'$ runs through the sublattices of index $p$. Then $F'(u\Lambda)=u^{-k}F'(\Lambda)$. The sublattices of index $p$ in $\mathbb Zz+\mathbb Z$ are $\mathbb Zpz+\mathbb Z$ and $\mathbb Z(z+b)+\mathbb Zp$ for $0\le b<p$, because they correspond to the lines in $(\mathbb Z/p)^2$. As $\mathbb Z(z+b)+\mathbb Zp=p\bigl(\mathbb Z\frac{z+b}p+\mathbb Z\bigr)$, the function that belongs to $F'$ is
+  *Step 2.* Part (a) holds. Let $F'(\Lambda)=p^{k-1}\sum F(\Lambda')$, where $\Lambda'$ runs through the sublattices of index $p$. Then $F'(u\Lambda)=u^{-k}F'(\Lambda)$. The sublattices of index $p$ in $\mathbb Zz+\mathbb Z$ are $\mathbb Zpz+\mathbb Z$ and $\mathbb Z(z+b)+\mathbb Zp$ for $0\le b<p$. For such a sublattice $\Lambda'$ contains $p(\mathbb Zz+\mathbb Z)$, and it is the kernel of a map $mz+n\mapsto mx+ny$ to $\mathbb Z/p$ with $(x,y)\ne(0,0)$. If $y=0$, it is $\mathbb Zpz+\mathbb Z$. If $y\ne0$, it is $\mathbb Z(z+b)+\mathbb Zp$ with $b\equiv-\frac xy$ modulo $p$. All these kernels are different and have the index $p$. As $\mathbb Z(z+b)+\mathbb Zp=p\bigl(\mathbb Z\frac{z+b}p+\mathbb Z\bigr)$, the function that belongs to $F'$ is
   $$p^{k-1}f(pz)+\frac1p\sum_{b=0}^{p-1}f\Bigl(\frac{z+b}p\Bigr).$$
   The first member has the expansion $p^{k-1}\sum a_nq^{pn}$. In the second one the average of $e^{2\pi in(z+b)/p}$ over $b$ is $0$ if $p\nmid n$ and $q^{n/p}$ otherwise. So this function is $T_pf$. It is holomorphic, also at $q=0$. Its constant coefficient is $(1+p^{k-1})a_0$.
 
@@ -50,3 +50,11 @@ steps:
   title: The numbers τ(n)
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/ModularForms/Hecke.lean
+  declaration: Arche.Lessons.ModularForms.Hecke.hecke
+  scope: 'Both parts are formalised, for all k ≥ 1 and all primes p; T_p f is given by its expansion on ℍ and by
+    the coefficients. The proof follows the prose: Lattices.correspondence is step 1, Sublattices.sublattices, average_homogeneous
+    and average_base are the sum over the sublattices of index p, and newForm and recursion give the average of
+    the Fourier modes, S₁₂ = ℂΔ and the induction on prime powers. A lattice is a group ℤa+ℤb with a, b independent
+    over ℝ, and τ(n) is the coefficient of Mathlib''s discriminant.'

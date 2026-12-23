@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$. Then $L^*=L$. We have $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$ and $L\subseteq L^*$. So $A=(A^{\mathsf T})^{-1}B$ with an integer matrix $B=A^{\mathsf T}A$, and $\det B=1$. So $B\mathbb Z^n=\mathbb Z^n$.
+  *Step 1.* The dual lattice $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$ is equal to $L$. We have $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$ and $L\subseteq L^*$. So $A=(A^{\mathsf T})^{-1}B$ with an integer matrix $B=A^{\mathsf T}A$, and $\det B=1$. So $B\mathbb Z^n=\mathbb Z^n$.
 
-  *Step 2.* For $t>0$ we have $\sum_{x\in L}e^{-\pi t|x|^2}=t^{-n/2}\sum_{y\in L^*}e^{-\pi|y|^2/t}$. Let $h(s)=\sum_{m\in\mathbb Z^n}e^{-\pi t|A(s+m)|^2}$ for $s\in\mathbb R^n$. This function is continuous and has the period $1$ in each variable. Its Fourier coefficient for $k\in\mathbb Z^n$ is, with $x=As$ and $y=(A^{\mathsf T})^{-1}k$,
+  *Step 2.* For $t>0$ we have $\sum_{x\in L}e^{-\pi t|x|^2}=t^{-n/2}\sum_{y\in L^*}e^{-\pi|y|^2/t}$. Let $h(s)=\sum_{m\in\mathbb Z^n}e^{-\pi t|A(s+m)|^2}$ for $s\in\mathbb R^n$. As $|A(s+m)|^2\ge\frac12|Am|^2-|As|^2$ and $|Am|^2\ge\delta|m|^2$ for some $\delta>0$, the sum converges uniformly for $s$ in a bounded set. So $h$ is continuous, and it may be integrated member by member. It has the period $1$ in each variable. Its Fourier coefficient for $k\in\mathbb Z^n$ is, with $x=As$ and $y=(A^{\mathsf T})^{-1}k$,
   $$\int_{\mathbb R^n}e^{-\pi t|As|^2-2\pi i\langle k,s\rangle}ds=\int_{\mathbb R^n}e^{-\pi t|x|^2-2\pi i\langle y,x\rangle}dx=t^{-n/2}e^{-\pi|y|^2/t}.$$
   The last integral is a product of integrals in one variable, each of which is known from the Gaussian integral by completing the square. The sum of these coefficients converges absolutely. So $h$ is equal to its Fourier series, by [[ana.fourier.unique]] in one variable after the other. Let $s=0$.
 
@@ -42,7 +42,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$.
+  output: The dual lattice $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$ is equal
+    to $L$.
   title: The dual lattice
 - id: s2
   output: For $t>0$ we have $\sum_{x\in L}e^{-\pi t|x|^2}=t^{-n/2}\sum_{y\in L^*}e^{-\pi|y|^2/t}$.
@@ -59,3 +60,13 @@ steps:
   title: The dimension
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/ModularForms/ThetaLattices.lean
+  declaration: Arche.Lessons.ModularForms.ThetaLattices.thetaLattices
+  scope: 'The full statement for every n (n = 0 included): 8 divides n, each r_L(m) counts a finite set, and the
+    absolutely convergent theta series is a modular form of weight n/2 for SL₂(ℤ) with the expansion ∑ r_L(m)q^m.
+    All four steps are followed: L* = L by the Gram matrix; Poisson''s formula from the periodic sum h, with its
+    Fourier coefficients computed by x = As and the Gaussian integral, and with uniqueness of Fourier coefficients
+    on the torus reduced to the certified theorem in one variable after the other (files Torus and Poisson); continuation
+    from the imaginary axis (ThetaInversion); and the sums L ⊕ L with (ST)³ = −I. The two generators suffice by
+    the certified theorem on generators.'

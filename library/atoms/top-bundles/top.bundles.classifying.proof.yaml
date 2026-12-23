@@ -10,7 +10,7 @@ body: |-
 
   If $f:X\to G_k(K^N)$ is continuous, $f^*\gamma$ is the bundle $E_f$ of the family $f$ of projections.
 
-  *Step 1.* Every vector bundle of rank $k$ over $X$ is isomorphic to $f^*\gamma$ for some $N$ and $f:X\to G_k(K^N)$. By [[top.bundles.complement]] it is isomorphic to $E_f$ with a continuous family $f$ of orthogonal projections. The trace of a projection is the dimension of its image. So $f(x)\in G_k(K^N)$.
+  *Step 1.* Every vector bundle of rank $k$ over $X$ is isomorphic to $f^*\gamma$ for some $N$ and $f:X\to G_k(K^N)$. By [[top.bundles.complement]] it is isomorphic to $E_f$ with a continuous family $f$ of orthogonal projections. The trace of a projection is the dimension of its image. So $f(x)\in G_k(K^N)$. If $X$ is empty, take $N=k$.
 
   *Step 2.* If $j\circ f$ and $j\circ g$ are homotopic, then $f^*\gamma\cong g^*\gamma$. Let $\gamma'$ be the bundle over $G_k(K^{2N})$. The map $v\mapsto(v,0)$ gives an isomorphism $\gamma\cong j^*\gamma'$. By [[top.bundles.homotopy]] (b)
   $$f^*\gamma\cong(j\circ f)^*\gamma'\cong(j\circ g)^*\gamma'\cong g^*\gamma.$$
@@ -57,3 +57,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Classifying.lean
+  declaration: Arche.Lessons.VectorBundles.Classifying.classifying
+  scope: The rank of γ and parts (a) and (b) over ℝ and ℂ, by the three steps of the text. G_k(K^N) is the space
+    of the matrices q with q² = q = q* and trace k, and j(q) is the block matrix with the blocks q and 0. The homotopy
+    uses the angle πs/2 with s in [0,1]; the second homotopy of step 3 is the first one for the identity of E_g,
+    run backwards. In (a) also k ≤ N is proved, with N = k for the empty space. The remark on G_k(K^∞) is not formalised,
+    as the text does not prove it.

@@ -7,7 +7,7 @@ gist: The class of a complement is a geometric series, and its last term needs a
 body: |-
   *The argument*
 
-  *Step 1.* If $\gamma\oplus F$ is trivial, then $w(F)=1+a+a^2+\cdots+a^n$. By the properties 1, 3 and 4 we have $(1+a)\,w(F)=w(\gamma\oplus F)=1$. In $A$ we have
+  *Step 1.* If $\gamma\oplus F$ is trivial, then $w(F)=1+a+a^2+\cdots+a^n$. By the properties 3 and 4 we have $(1+a)\,w(F)=w(\gamma\oplus F)=1$. In $A$ we have
   $$(1+a)(1+a+\cdots+a^n)=1+2(a+\cdots+a^n)+a^{n+1}=1.$$
   So $1+a$ is invertible, and its inverse is unique.
 
@@ -43,7 +43,20 @@ hypotheses:
 - hypothesis: $\gamma\oplus F$ is trivial
   used_in:
   - s1
-- hypothesis: The classes have the properties 1 to 4
+- hypothesis: The classes have the properties 2 to 4
   used_in:
   - s1
   - s2
+  note: The property 1 belongs to the usual list and is not needed here.
+- hypothesis: $n\ge1$
+  used_in: []
+  note: For $n=0$ the space is a point and the bound says nothing.
+lean:
+  path: lean/Arche/Lessons/VectorBundles/StiefelWhitney.lean
+  declaration: Arche.Lessons.VectorBundles.StiefelWhitney.complement_rank
+  scope: 'For the actual bundle of lines over ℝPⁿ with the quotient topology, and for every function w from the
+    real bundles over ℝPⁿ to 𝔽₂[a]/(a^(n+1)) with the four quoted properties, which are the only assumptions: if
+    γ⊕F is trivial, the rank of F is at least n. Step 1 is the theorem `class_complement`, and step 2 compares the
+    coefficients of aⁿ. The remark that the bound is reached by the vectors perpendicular to a line is the theorem
+    `bound_reached`. Bundles are those whose fibres live in the lowest universe of Lean; that such classes exist
+    is not proved, as in the text.'

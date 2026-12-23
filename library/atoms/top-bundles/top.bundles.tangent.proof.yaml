@@ -39,7 +39,18 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s2
+  note: The theorem on tangent fields is used for these spheres.
 - hypothesis: $n$ is even in part (b)
   used_in:
   - s2
   note: For $n=1$ the field $(x_1,x_2)\mapsto(-x_2,x_1)$ shows that $TS^1$ is trivial.
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Tangent.lean
+  declaration: Arche.Lessons.VectorBundles.Tangent.tangent
+  scope: Both parts for every n ≥ 1. TSⁿ is the set of the pairs (x,v) with v·x = 0 as a subspace of Sⁿ × ℝ^(n+1),
+    and it is E_p for p = 1 - xxᵀ; the normal line is trivial by (x,c) ↦ (x,cx), and the sum is that of the projections
+    p and 1 - p. The rank n is read off from TSⁿ⊕1 ≅ n+1. In step 2 the image of the first basis vector is a field
+    without zeros, against the certified top.degree.hairy-ball.

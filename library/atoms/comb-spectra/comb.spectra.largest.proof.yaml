@@ -1,0 +1,46 @@
+id: comb.spectra.largest.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Test vectors and a largest coordinate
+gist: The constant function gives the lower bound, and the largest coordinate of an eigenvector gives the upper
+  one.
+body: |-
+  *The idea*
+
+  The number $\lambda_1$ is the largest value of $\frac{f^TAf}{f^Tf}$. Each function $f$ gives a lower bound.
+
+  *The argument*
+
+  *Step 1.* We have $\lambda_1\ge\bar d$. By [[lin.spectral.courant-fischer]] $\lambda_1\ge\frac{f^TAf}{f^Tf}$ for all $f\ne0$. For $f=\mathbf 1$ the numerator is the sum of all degrees and the denominator is $n$.
+
+  *Step 2.* We have $\lambda_1\le\Delta$. Let $Af=\lambda_1f$ with $f\ne0$, and choose $x$ such that $|f(x)|$ is as large as possible. Then
+  $$\lambda_1|f(x)|\le\Bigl|\sum_{y\sim x}f(y)\Bigr|\le\Delta|f(x)|.$$
+
+  *Step 3.* Part (b) holds. Extend a function on the vertices of $H$ by $0$. This changes neither $f^TAf$ nor $f^Tf$. So the maximum for $H$ is at most that for $G$. Use the first step for $H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.largest
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: apply
+  reason: Describe the largest eigenvalue as a maximum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda_1\ge\bar d$.
+  title: The lower bound
+- id: s2
+  output: We have $\lambda_1\le\Delta$.
+  title: The upper bound
+- id: s3
+  output: Part (b) holds.
+  title: Fewer vertices
+  after:
+  - s1

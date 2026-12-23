@@ -1,0 +1,40 @@
+id: x.comb.spectra.bipartite-trees.solution
+kind: solution
+cluster: comb-spectra
+status: draft
+title: Four kinds of eigenvectors
+gist: Functions with sum zero on one side are eigenvectors, and only two dimensions are left.
+body: |-
+  *The answer*
+
+  There are $m^{n-1}n^{m-1}$ spanning trees.
+
+  *The argument*
+
+  *Step 1.* The eigenvalues of $L$ are $0$ once, $n$ exactly $m-1$ times, $m$ exactly $n-1$ times, and $m+n$ once, where equal numbers are added up. A vertex on the side with $m$ elements has the degree $n$. A function that is $0$ on the other side and has the sum $0$ on this side satisfies $Lf=nf$. These functions form a space of dimension $m-1$. In the same way one gets the eigenvalue $m$ on a space of dimension $n-1$. The constant function has the eigenvalue $0$. The function with the value $n$ on the side with $m$ elements and $-m$ on the other one has the eigenvalue $m+n$: at the first side $n\cdot n-n\cdot(-m)=(m+n)n$, and at the second $m\cdot(-m)-m\cdot n=(m+n)(-m)$. These spaces are perpendicular to each other, and their dimensions have the sum $m+n$.
+
+  *Step 2.* By [[comb.spectra.tree-eigenvalues]] the number of spanning trees is $\frac{n^{m-1}m^{n-1}(m+n)}{m+n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.spectra.bipartite-trees
+requires:
+- atom: comb.spectra.tree-eigenvalues
+  capability: apply
+  reason: Multiply the eigenvalues.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The eigenvalues of $L$ are $0$ once, $n$ exactly $m-1$ times, $m$ exactly $n-1$ times, and $m+n$ once,
+    where equal numbers are added up.
+  title: The eigenvalues
+- id: s2
+  output: By [[comb.spectra.tree-eigenvalues]] the number of spanning trees is $\frac{n^{m-1}m^{n-1}(m+n)}{m+n}$.
+  title: The number of trees
+  after:
+  - s1

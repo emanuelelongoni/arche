@@ -1,0 +1,20 @@
+id: comb.spectra.tree-eigenvalues
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Spanning trees from eigenvalues
+gist: The product of the nonzero eigenvalues of the Laplace matrix counts the spanning trees.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices, and let $0=\mu_1\le\mu_2\le\cdots\le\mu_n$ be the eigenvalues of its Laplace matrix. The number of spanning trees of $G$ is
+  $$\frac{\mu_2\mu_3\cdots\mu_n}n.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.laplace
+  capability: read
+  reason: Know the eigenvalues of the Laplace matrix.
+- atom: comb.graphs.matrix-tree
+  capability: read
+  reason: Know the theorem on trees and determinants.

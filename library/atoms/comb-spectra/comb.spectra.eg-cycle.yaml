@@ -1,0 +1,19 @@
+id: comb.spectra.eg-cycle
+kind: example
+cluster: comb-spectra
+status: draft
+title: A long cycle
+gist: For a cycle the bottleneck has the size of the square root of the eigenvalue, so the upper bound cannot be
+  improved in order.
+body: |-
+  Let $G$ be the cycle with $n=2m$ vertices, $m\ge2$, so $d=2$. The functions $x\mapsto\cos\frac{2\pi kx}n$ and $x\mapsto\sin\frac{2\pi kx}n$ are eigenvectors of $L$, or $0$, with the eigenvalue $2-2\cos\frac{2\pi k}n$. For $0\le k\le m$ they span all functions. So $\mu_2=2-2\cos\frac{2\pi}n$ and
+  $$\nu=1-\cos\frac{2\pi}n\le\frac{2\pi^2}{n^2}.$$
+  A set $S$ with $0<|S|\le m$ has at least two edges in its boundary, and an arc with $m$ vertices has exactly two. So $h=\frac2{2m}=\frac2n$. The bound $\sqrt{2\nu}$ is at most $\frac{2\pi}n$. So $h$ and $\sqrt{2\nu}$ differ at most by the factor $\pi$, for all $n$. The lower bound $\frac\nu2$ is much smaller.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.cheeger
+  capability: read
+  reason: Know both inequalities.

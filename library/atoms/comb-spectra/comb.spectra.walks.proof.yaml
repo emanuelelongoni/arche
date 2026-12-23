@@ -1,0 +1,35 @@
+id: comb.spectra.walks.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Divide a walk before its last step
+gist: Matrix multiplication adds over all possible places before the last step.
+body: |-
+  *The idea*
+
+  A walk of length $k+1$ is a walk of length $k$ and one more step.
+
+  *The argument*
+
+  *Step 1.* The entry of $A^k$ at $(x,y)$ is the number of the walks. For $k=0$ there is one walk from $x$ to $x$ and none to other vertices. The entry of $A^{k+1}$ at $(x,y)$ is the sum of $(A^k)_{xz}A_{zy}$ over all $z$. This counts the walks of length $k$ from $x$ to a neighbour $z$ of $y$.
+
+  *Step 2.* The statements on eigenvalues hold. The trace of $A^k$ is the number of closed walks, and it is $\sum\lambda_i^k$, since $A$ is diagonalisable. There is no closed walk of length $1$. A closed walk of length $2$ goes along an edge and back, and begins at one of its two ends. A closed walk of length $3$ goes round a triangle, with three beginnings and two directions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.walks
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The entry of $A^k$ at $(x,y)$ is the number of the walks.
+  title: The entries
+- id: s2
+  output: The statements on eigenvalues hold.
+  title: Traces
+  after:
+  - s1

@@ -1,0 +1,32 @@
+id: x.comb.spectra.three-petersen.solution
+kind: solution
+cluster: comb-spectra
+status: draft
+title: Two large eigenspaces must meet
+gist: Two copies have a common eigenvector, and the third copy would get an eigenvalue that it does not have.
+body: |-
+  *The answer*
+
+  No.
+
+  *The argument*
+
+  *Step 1.* The division is impossible. Let $A,B,C$ be the adjacency matrices of the three graphs. Then $A+B+C=J-I$, where all entries of $J$ are $1$. By [[comb.spectra.eg-petersen]] $A$ and $B$ both have the eigenvalue $1$ with an eigenspace of dimension $5$, and both eigenspaces lie in the space of dimension $9$ of the functions perpendicular to $\mathbf 1$. As $5+5>9$, there is a common eigenvector $f\ne0$. We have $Jf=0$. So $Cf=-f-f-f=-3f$. But the eigenvalues of $C$ are $3$, $1$ and $-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.spectra.three-petersen
+requires:
+- atom: comb.spectra.eg-petersen
+  capability: apply
+  reason: Use the eigenvalues and multiplicities.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The division is impossible.
+  title: A common eigenvector

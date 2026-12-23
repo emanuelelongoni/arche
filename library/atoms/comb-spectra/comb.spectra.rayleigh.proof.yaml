@@ -1,0 +1,43 @@
+id: comb.spectra.rayleigh.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: The voltage has the least energy
+gist: Any change of the voltage that keeps the two ends fixed is perpendicular to it.
+body: |-
+  *The idea*
+
+  Compare any function with the voltage. The mixed term vanishes because of the equations for the voltage.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\varphi$ be the function in [[comb.spectra.resistance]] with $\varphi(b)=0$, and $R=R_{ab}=\varphi(a)$. We have $R=\varphi^TL\varphi>0$, since $\varphi$ is not constant. Let $\psi=\frac1R\varphi$. Then $\psi(a)=1$ and $\psi(b)=0$. For a function $f$ with the same two values let $g=f-\psi$. As $g(a)=g(b)=0$, we have $g^TL\psi=\frac1R(g(a)-g(b))=0$. So by [[comb.spectra.laplace]]
+  $$f^TLf=\psi^TL\psi+g^TLg\ge\psi^TL\psi=\frac1{R^2}\varphi^TL\varphi=\frac1R.$$
+
+  *Step 2.* Part (b) holds. An additional edge adds a term $(f(x)-f(y))^2\ge0$ for every function $f$. So the least value does not become smaller. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.rayleigh
+requires:
+- atom: comb.spectra.laplace
+  capability: apply
+  reason: Write the energy as a quadratic form.
+- atom: comb.spectra.resistance
+  capability: apply
+  reason: Take the voltage as test function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The least energy
+- id: s2
+  output: Part (b) holds.
+  title: Additional edges
+  after:
+  - s1

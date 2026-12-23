@@ -1,0 +1,41 @@
+id: comb.spectra.bipartite.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Change the sign on one side
+gist: In a bipartite graph a change of signs turns eigenvectors into eigenvectors, and a symmetric spectrum excludes
+  odd cycles.
+body: |-
+  *The idea*
+
+  Every step of a walk in a bipartite graph changes the side. So a closed walk has an even length. The odd powers of the eigenvalues know this.
+
+  *The argument*
+
+  *Step 1.* If the graph is bipartite, the spectrum is symmetric. Let the vertices be divided into two sides such that every edge joins them. Let $S$ be the diagonal matrix with $1$ for the vertices of one side and $-1$ for the others. Then $SAS=-A$, because $A_{xy}\ne0$ only if the signs at $x$ and $y$ are different. As $S^2=I$, the matrices $A$ and $-A$ are similar.
+
+  *Step 2.* If the spectrum is symmetric, the graph is bipartite. For odd $k$ we have $\sum\lambda_i^k=0$. By [[comb.spectra.walks]] there is no closed walk of odd length, so no cycle of odd length. Use [[comb.graphs.bipartite]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.bipartite
+requires:
+- atom: comb.spectra.walks
+  capability: apply
+  reason: Count closed walks by eigenvalues.
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Recognise bipartite graphs by their cycles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the graph is bipartite, the spectrum is symmetric.
+  title: Change signs
+- id: s2
+  output: If the spectrum is symmetric, the graph is bipartite.
+  title: No odd cycles

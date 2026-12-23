@@ -1,0 +1,22 @@
+id: x.comb.spectra.bipartite-trees
+kind: problem
+cluster: comb-spectra
+status: draft
+title: Spanning trees of a complete bipartite graph
+gist: Count spanning trees by finding all eigenvalues without computing a determinant.
+body: Let $m,n\ge1$. The graph $K_{m,n}$ has $m$ vertices on one side and $n$ on the other, and two vertices are
+  joined exactly if they are on different sides. How many spanning trees does it have?
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.tree-eigenvalues
+  capability: read
+  reason: Know the formula with eigenvalues.
+exercises:
+- atom: comb.spectra.tree-eigenvalues
+  capability: apply
+cue: named
+difficulty:
+- notation

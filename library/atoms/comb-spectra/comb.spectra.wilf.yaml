@@ -1,0 +1,19 @@
+id: comb.spectra.wilf
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Wilf's bound for colourings
+gist: The largest eigenvalue bounds the number of colours better than the maximal degree does.
+body: Let $\lambda_1$ be the largest eigenvalue of a finite graph with at least one vertex. The vertices can be
+  coloured with at most $1+\lambda_1$ colours such that the ends of each edge have different colours.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know proper colourings and the bound by the maximal degree.
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the eigenvalues of a graph.

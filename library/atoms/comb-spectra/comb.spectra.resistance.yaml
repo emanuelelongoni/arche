@@ -1,0 +1,25 @@
+id: comb.spectra.resistance
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Electrical resistance and spanning trees
+gist: The resistance between two points of a network is a quotient of two numbers of forests.
+body: |-
+  Let $G$ be a connected finite graph and $a\ne b$ two vertices. Regard each edge as a wire with resistance $1$.
+
+  (a) There is a function $\varphi$ on the vertices with $(L\varphi)(a)=1$, $(L\varphi)(b)=-1$ and $(L\varphi)(x)=0$ for the other $x$. It is unique up to a constant. The number $R_{ab}=\varphi(a)-\varphi(b)$ is called the *resistance* between $a$ and $b$.
+
+  (b) Let $\tau$ be the number of spanning trees of $G$, and $\tau_{ab}$ the number of sets of edges without cycles that connect all vertices into exactly two components, one with $a$ and one with $b$. Then $R_{ab}=\frac{\tau_{ab}}\tau$.
+
+  (c) If $ab$ is an edge, $R_{ab}$ is the share of the spanning trees that contain this edge. The sum of $R_{ab}$ over all edges is $n-1$, where $n$ is the number of vertices.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.laplace
+  capability: read
+  reason: Know the kernel of the Laplace matrix.
+- atom: comb.graphs.matrix-tree
+  capability: read
+  reason: Know the weighted theorem on trees.

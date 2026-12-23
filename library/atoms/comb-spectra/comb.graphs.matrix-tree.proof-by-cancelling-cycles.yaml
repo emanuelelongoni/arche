@@ -1,0 +1,57 @@
+id: comb.graphs.matrix-tree.proof-by-cancelling-cycles
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Let the cycles cancel each other
+gist: Expand the determinant completely, and all terms that contain a cycle appear equally often with both signs.
+body: |-
+  *The idea*
+
+  Every term of the determinant chooses for each vertex an edge that leads away from it. If one follows these edges, one either arrives at the vertex $i$ or runs into a cycle. A cycle can come from the diagonal or from a permutation, and these two possibilities have opposite signs.
+
+  *The argument*
+
+  Let $V'$ be the set of the numbers $1,\ldots,n$ without $i$.
+
+  *Step 1.* We have
+  $$\det L^{(i)}=\sum_f\Bigl(\prod_{x\in V'}w_{x\,f(x)}\Bigr)\sum_C(-1)^{|C|},$$
+  where $f$ runs through all maps $V'\to\{1,\ldots,n\}$ with $f(x)\ne x$ for all $x$, and $C$ through all sets of cycles of $f$. By definition the determinant is the sum of $\operatorname{sgn}(\sigma)\prod_xL_{x\,\sigma(x)}$ over all permutations $\sigma$ of $V'$. For the fixed points $x$ of $\sigma$ expand $L_{xx}=\sum_{y\ne x}w_{xy}$, and call the chosen $y$ now $f(x)$. For the other $x$ let $f(x)=\sigma(x)$. So each term belongs to a map $f$ and the set $C$ of the cycles of $\sigma$ with length at least $2$, which are cycles of $f$. Conversely $f$ and a set of cycles of $f$ determine $\sigma$. A cycle of length $l$ contributes $(-1)^{l-1}$ to the sign of $\sigma$, and $(-1)^l$ because of $L_{xy}=-w_{xy}$. The product is $-1$.
+
+  *Step 2.* Only the maps $f$ without cycles remain. If $f$ has $m\ge1$ cycles, the sum over $C$ is $(1-1)^m=0$. If it has none, the sum is $1$.
+
+  *Step 3.* The maps $f$ without cycles correspond to the trees with the vertices $1,\ldots,n$, where $T$ has the edges $xf(x)$. If $f$ has no cycle, then following $f$ from each vertex one arrives at $i$. So the edges $xf(x)$ form a connected graph. It has $n-1$ edges, so it is a tree by [[comb.graphs.tree]]. Here the edges are different: from $xf(x)=yf(y)$ with $x\ne y$ one gets $f(x)=y$ and $f(y)=x$, a cycle. Conversely, in a tree let $f(x)$ be the next vertex on the path from $x$ to $i$. These two constructions are inverse to each other. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no other theorem on determinants. It also works for weights with $w_{xy}\ne w_{yx}$. Then one counts trees in which all edges are directed towards $i$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.graphs.matrix-tree
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Direct the edges of a tree towards one vertex.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\det L^{(i)}=\sum_f\Bigl(\prod_{x\in V'}w_{x\,f(x)}\Bigr)\sum_C(-1)^{|C|}$.
+  title: Expand the determinant
+- id: s2
+  output: Only the maps $f$ without cycles remain.
+  title: Cancel
+  after:
+  - s1
+- id: s3
+  output: The maps $f$ without cycles correspond to the trees with the vertices $1,\ldots,n$, where $T$ has the
+    edges $xf(x)$.
+  title: Maps without cycles are trees
+  after:
+  - s2

@@ -1,0 +1,61 @@
+id: comb.spectra.cheeger.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Test with a set, and cut an eigenvector at all levels
+gist: A bottleneck gives a test function, and an eigenvector gives many sets, one of which must have a small boundary.
+body: |-
+  *The idea*
+
+  A function with values only $0$ and $1$ is a set. For a general function consider the sets on which it exceeds a level. On average over all levels their boundaries are controlled by the function.
+
+  *The argument*
+
+  *Step 1.* We have $\nu\le2h$. By [[lin.spectral.courant-fischer]] $\mu_2$ is the least value of $\frac{f^TLf}{f^Tf}$ for $f\ne0$ perpendicular to $\mathbf 1$. Let $s=|S|$, and let $f$ be $1-\frac sn$ on $S$ and $-\frac sn$ elsewhere. By [[comb.spectra.laplace]] $f^TLf=|\partial S|$, and $f^Tf=s\bigl(1-\frac sn\bigr)\ge\frac s2$. So $\mu_2\le\frac{2|\partial S|}s$.
+
+  *Step 2.* There is a function $g\ge0$ with $g\ne0$ that is positive at no more than $\frac n2$ vertices and satisfies $g^TLg\le\mu_2\,g^Tg$. Let $Lf=\mu_2f$ with $f\ne0$ perpendicular to $\mathbf 1$. It has positive and negative values. Replace $f$ by $-f$ if there are more than $\frac n2$ positive ones. Let $g(x)=\max(f(x),0)$. If $f(x)>0$, then
+  $$(Lg)(x)=d\,f(x)-\sum_{y\sim x}g(y)\le d\,f(x)-\sum_{y\sim x}f(y)=\mu_2f(x)=\mu_2g(x).$$
+  Multiply by $g(x)$ and add.
+
+  *Step 3.* For this $g$ we have $\sum_{xy}|g(x)^2-g(y)^2|\ge h\,d\,g^Tg$, where the sum runs over the edges. For $t\ge0$ let $S_t$ be the set of all $x$ with $g(x)^2>t$. An edge $xy$ is in $\partial S_t$ exactly if $t$ lies between $g(x)^2$ and $g(y)^2$, the larger number excluded. So the left side is $\int_0^\infty|\partial S_t|\,dt$. The set $S_t$ has at most $\frac n2$ elements. So $|\partial S_t|\ge h\,d\,|S_t|$, also if $S_t$ is empty. Finally $\int_0^\infty|S_t|\,dt=\sum g(x)^2$.
+
+  *Step 4.* We have $h\le\sqrt{2\nu}$. By the inequality of Cauchy and Schwarz
+  $$\sum_{xy}|g(x)^2-g(y)^2|\le\Bigl(\sum_{xy}(g(x)-g(y))^2\Bigr)^{1/2}\Bigl(\sum_{xy}(g(x)+g(y))^2\Bigr)^{1/2}.$$
+  The first sum is $g^TLg\le d\nu\,g^Tg$. In the second one use $(a+b)^2\le2a^2+2b^2$. Each vertex lies on $d$ edges, so this sum is at most $2d\,g^Tg$. With the third step $h\,d\,g^Tg\le d\sqrt{2\nu}\,g^Tg$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.cheeger
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: apply
+  reason: Describe the second eigenvalue as a minimum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\nu\le2h$.
+  title: From a set to the eigenvalue
+- id: s2
+  output: There is a function $g\ge0$ with $g\ne0$ that is positive at no more than $\frac n2$ vertices and satisfies
+    $g^TLg\le\mu_2\,g^Tg$.
+  title: The positive part of an eigenvector
+- id: s3
+  output: For this $g$ we have $\sum_{xy}|g(x)^2-g(y)^2|\ge h\,d\,g^Tg$, where the sum runs over the edges.
+  title: Cut at all levels
+- id: s4
+  output: We have $h\le\sqrt{2\nu}$.
+  title: From the eigenvalue to a set
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The graph is regular of degree $d\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s4

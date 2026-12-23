@@ -1,0 +1,25 @@
+id: comb.spectra.matrices
+kind: definition
+cluster: comb-spectra
+status: draft
+title: The matrices of a graph
+gist: One matrix says which vertices are joined, and another one measures how much a function changes along the
+  edges.
+body: |-
+  Let $G$ be a finite graph with the vertices $1,\ldots,n$, where $n\ge1$. We write $x\sim y$ if $x$ and $y$ are joined by an edge. The *adjacency matrix* $A$ has the entry $1$ at $(x,y)$ if $x\sim y$, and $0$ otherwise. Let $D$ be the diagonal matrix of the degrees. The *Laplace matrix* is $L=D-A$.
+
+  Both are real symmetric matrices. So they have real eigenvalues, which we write with multiplicities. We regard vectors in $\mathbb R^n$ as functions on the vertices, and $\mathbf 1$ is the constant function $1$. For a function $f$
+  $$(Af)(x)=\sum_{y\sim x}f(y),\qquad(Lf)(x)=\sum_{y\sim x}\bigl(f(x)-f(y)\bigr).$$
+
+  A graph is *regular* of degree $d$ if every vertex has the degree $d$. Then $A\mathbf 1=d\,\mathbf 1$ and $L=dI-A$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and degrees.
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know that symmetric matrices have an orthonormal basis of eigenvectors.

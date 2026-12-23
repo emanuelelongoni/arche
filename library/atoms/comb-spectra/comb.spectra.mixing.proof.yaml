@@ -1,0 +1,41 @@
+id: comb.spectra.mixing.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Constant part and remainder
+gist: The constant parts of the two sets give the expected number, and the rest is bounded by the eigenvalues.
+body: |-
+  *The idea*
+
+  Write the functions of $S$ and $T$ as a constant plus a remainder. The remainders are shorter than the functions themselves.
+
+  *The argument*
+
+  Let $f$ and $g$ be the functions that are $1$ on $S$ and on $T$ and $0$ elsewhere.
+
+  *Step 1.* The inequality holds. We have $e(S,T)=f^TAg$. Let $f=\frac{|S|}n\mathbf 1+f'$ and $g=\frac{|T|}n\mathbf 1+g'$ with $f',g'$ perpendicular to $\mathbf 1$. As $A\mathbf 1=d\mathbf 1$ and $A$ is symmetric, the mixed terms vanish, and
+  $$f^TAg=\frac{|S|\,|T|}{n^2}\,d\,n+f'^TAg'.$$
+  By the inequality of Cauchy and Schwarz $|f'^TAg'|\le|f'|\,\lambda|g'|\le\lambda|f|\,|g|=\lambda\sqrt{|S|\,|T|}$.
+
+  *Step 2.* The last statement holds. The functions perpendicular to $\mathbf 1$ are sent to such functions by $A$. By [[lin.spectral.real-spectral]] there is an orthonormal basis of them that consists of eigenvectors. Together with $\mathbf 1$ they give all eigenvalues. For $f=\sum c_jf_j$ in this basis $|Af|^2=\sum\lambda_j^2c_j^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.mixing
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Compute the norm on the functions perpendicular to the constants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds.
+  title: Split both functions
+- id: s2
+  output: The last statement holds.
+  title: The best number

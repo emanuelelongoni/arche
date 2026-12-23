@@ -1,0 +1,56 @@
+id: comb.spectra.resistance.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: Cramer's rule counts trees twice
+gist: Solve the equations for the voltages by determinants, and interpret both determinants by trees.
+body: |-
+  *The idea*
+
+  In physical terms $\varphi$ is the voltage if a current of strength $1$ enters at $a$ and leaves at $b$. The equations say that no current is lost at the other vertices.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[comb.spectra.laplace]] the kernel of $L$ consists of the constants. As $L$ is symmetric, its image is the space of all functions perpendicular to $\mathbf 1$. The function with the values $1$ at $a$, $-1$ at $b$ and $0$ elsewhere is one of them.
+
+  *Step 2.* Part (b) holds. Choose $\varphi$ with $\varphi(b)=0$. Leave out the row and the column of $b$ in the equations. This is a system with the matrix $L^{(b)}$. By [[comb.graphs.matrix-tree]] $\det L^{(b)}=\tau>0$. By Cramer's rule $\varphi(a)=\frac{\det L^{(ab)}}\tau$, where the rows and columns of $a$ and $b$ are left out in $L^{(ab)}$.
+
+  Now unite $a$ and $b$ to one vertex $c$, and give the pair $cx$ the weight $w_{ax}+w_{bx}$, where $w$ is $1$ for edges and $0$ otherwise. The matrix of these weights without the row and column of $c$ is $L^{(ab)}$ too. So its determinant is the sum over the trees $T$ of the new graph of the products of the weights. Multiply out: for each edge $cx$ of $T$ choose one of the edges $ax$ and $bx$ of $G$. This gives exactly the sets of edges that $\tau_{ab}$ counts.
+
+  *Step 3.* Part (c) holds. If one removes the edge $ab$ from a spanning tree that contains it, one gets a set of the kind that $\tau_{ab}$ counts, and conversely. So $\tau_{ab}$ is the number of the spanning trees that contain $ab$. The sum of these numbers over all edges counts each spanning tree $n-1$ times. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.resistance
+requires:
+- atom: comb.graphs.matrix-tree
+  capability: apply
+  reason: Interpret both determinants.
+- atom: comb.spectra.laplace
+  capability: apply
+  reason: Know the kernel and the image of the Laplace matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The voltages exist
+- id: s2
+  output: Part (b) holds.
+  title: Two determinants
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Edges
+  after:
+  - s2
+hypotheses:
+- hypothesis: The graph is connected.
+  used_in:
+  - s1
+  - s2

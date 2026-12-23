@@ -12,7 +12,13 @@ body: |-
 
   *The argument*
 
+  The multiplicity of a point on a line $y=\lambda x+\mu$ is that of a root of $f(x)-(\lambda x+\mu)^2$, where $f(x)$ is the right side of the equation of the curve. In the first two steps it has to be compared with the multiplicity of a root in the parameter.
+
   *Step 1.* Part (a) holds. For $t=\frac xy\ne0$ the point is $(t^{-2},t^{-3})$. So the map is bijective. The points on $\alpha x+\beta y=1$ are given by $t^3-\alpha t-\beta=0$, where the root $t=0$ stands for $O$ and occurs exactly for the vertical lines $\beta=0$. The case $\alpha=\beta=0$ belongs to the line at infinity, which meets the curve three times at $O$. The sum of the three roots is $0$, since there is no member with $t^2$. Conversely three numbers with the sum $0$ are the roots of such an equation.
+
+  The multiplicities agree. Let $\beta\ne0$, let $t_1,t_2,t_3$ be the roots, and let $x_i=t_i^{-2}$. The line is $y=\lambda x+\mu$ with $\lambda=-\frac\alpha\beta$ and $\mu=\frac1\beta$. On the curve
+  $$f(x)-(\lambda x+\mu)^2=y^2-(\lambda x+\mu)^2=-(y-\lambda x-\mu)(-y-\lambda x-\mu).$$
+  The point $(x,-y)$ has the parameter $-t$. So, up to a constant factor and a power of $t$, this is $\prod(t-t_i)(t+t_i)$. The same holds for $\prod(x-x_i)$, since $x-x_i=\frac{t_i^2-t^2}{t^2t_i^2}$. So the two polynomials in $x$ agree up to a constant factor and a power of $t$. As they have the same degree and the leading coefficient $1$, they are equal.
 
   *Step 2.* Part (b) holds. Let $u=\frac{y-sx}{y+sx}$. Then $\frac yx=s\frac{1+u}{1-u}$, and $x=\bigl(\frac yx\bigr)^2-c$ gives
   $$x=\frac{4s^2u}{(1-u)^2},\qquad y=\frac{4s^3u(1+u)}{(1-u)^3}.$$
@@ -20,7 +26,10 @@ body: |-
   $$(1-u)^3-4s^2\alpha\,u(1-u)-4s^3\beta\,u(1+u)=0.$$
   The coefficients of $u^3$ and of $1$ are $-1$ and $1$. So the product of the three roots is $1$. The root $u=1$ occurs exactly for $\beta=0$ and stands for $O$. Conversely, let three numbers have the product $1$. The polynomial $-(u-u_1)(u-u_2)(u-u_3)-(1-u)^3$ has the form $\kappa u+\kappa'u^2$, and $u(1-u)$ and $u(1+u)$ span all such polynomials, as $2\ne0$.
 
-  *Step 3.* Part (c) holds. By the second step $C$ is a subset of $K(\sqrt c)^\times$. For $x,y\in K$ the conjugate of $u$ is $\frac{y+sx}{y-sx}=u^{-1}$. Conversely let $u\overline u=1$ and $u\ne1$. The formulas for $x$ and $y$ do not change if $u$ is replaced by $u^{-1}$ and $s$ by $-s$. So $x,y\in K$. $\blacksquare$
+  The multiplicities agree for the same reason as in the first step. The point $(x,-y)$ has the parameter $u^{-1}$, and
+  $$x-x_i=\frac{4s^2(u-u_i)(1-uu_i)}{(1-u)^2(1-u_i)^2}.$$
+
+  *Step 3.* Part (c) holds. By the second step $C$ is a subset of $K(\sqrt c)^\times$. For $x,y\in K$ the conjugate of $u$ is $\frac{y+sx}{y-sx}=u^{-1}$. Conversely let $u\overline u=1$ and $u\ne1$. The formulas for $x$ and $y$ do not change if $u$ is replaced by $u^{-1}$ and $s$ by $-s$. So $x,y\in K$. If three elements of this group have the product $1$, the second step gives a line through the three points with coefficients in $K(\sqrt c)$. Its coefficients are in $K$: if it is not vertical, its slope is $\frac{y_1-y_2}{x_1-x_2}$ for two different points on it, and $\frac{f'(x_1)}{2y_1}$ if all three are equal. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -43,3 +52,14 @@ steps:
   title: No square root
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Singular.lean
+  declaration: Arche.Lessons.EllipticCurves.Singular.singular
+  scope: 'All three parts. C is the set of points of y² = x²(x+c) without (0,0), with O; three points are on a line
+    if f-(lx+m)² = (x-x₁)(x-x₂)(x-x₃), or in the cases with O (vertical lines, line at infinity). Exactly one commutative
+    group structure with neutral element O gives such triples the sum O, only they have the sum O, and the maps
+    of the atom are isomorphisms onto (K,+), Kˣ and the elements of norm one in L = K(s), s² = c, whose conjugation
+    is constructed. The parametrisations and the cubic equations in t and u follow the prose (helper file SingularLines).
+    The multiplicities in the parameter and in x are compared by coefficients, where the prose compares two products:
+    the triples with sum O are shown to lie on a line, and the converse follows because two points determine the
+    third point of their line; in (c), as in the prose, the line is shown to have coefficients in K.'

@@ -14,13 +14,13 @@ body: |-
 
   *Step 1.* Part (a) holds. If $v(x)<0$, the member $x^3$ has the smallest exponent on the right side, so $2v(y)=3v(x)$. For such a point $v(t)=s$ and $v(w)=3s$. For $O$ let $t=w=0$.
 
-  *Step 2.* Let $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$. Then $P_3\in E_r$ and $v(t_1+t_2+t_3)\ge5r$. Suppose first that $t_1\ne t_2$. Subtract the equations for both points:
+  *Step 2.* If $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$, then $P_3\in E_r$ and $v(t_1+t_2+t_3)\ge5r$. Suppose first that $t_1\ne t_2$. Subtract the equations for both points:
   $$w_1-w_2=(t_1^3-t_2^3)+a(t_1-t_2)w_1^2+at_2(w_1^2-w_2^2)+b(w_1^3-w_2^3).$$
   So the slope $\lambda=\frac{w_1-w_2}{t_1-t_2}$ satisfies
   $$\lambda\bigl(1-at_2(w_1+w_2)-b(w_1^2+w_1w_2+w_2^2)\bigr)=t_1^2+t_1t_2+t_2^2+aw_1^2.$$
-  The factor of $\lambda$ has the exponent $0$, so $v(\lambda)\ge2r$. The same formula shows that $t_1=t_2$ implies $w_1=w_2$. If $P_1=P_2$, the tangent has the slope given by this formula with $t_1=t_2$, $w_1=w_2$. Let $w=\lambda t+\mu$ be the line. Then $v(\mu)=v(w_1-\lambda t_1)\ge3r$. Insert the line in the equation of the curve:
+  The factor of $\lambda$ has the exponent $0$, so $v(\lambda)\ge2r$. The same formula shows that $t_1=t_2$ implies $w_1=w_2$. If $P_1=P_2$, the tangent has the slope given by this formula with $t_1=t_2$, $w_1=w_2$, since differentiating the equation gives $(1-2atw-3bw^2)\,dw=(3t^2+aw^2)\,dt$. Let $w=\lambda t+\mu$ be the line. Then $v(\mu)=v(w_1-\lambda t_1)\ge3r$. Insert the line in the equation of the curve:
   $$(1+a\lambda^2+b\lambda^3)\,t^3+(2a\lambda\mu+3b\lambda^2\mu)\,t^2+\cdots=0.$$
-  Its three roots are $t_1,t_2,t_3$, so $t_1+t_2+t_3=-\frac{2a\lambda\mu+3b\lambda^2\mu}{1+a\lambda^2+b\lambda^3}$ has an exponent of at least $5r$. So $v(t_3)\ge r$ and $v(w_3)=v(\lambda t_3+\mu)\ge3r$. If $P_3\ne O$, then $v(y_3)\le-3r$, so $v(x_3)<0$, and $P_3\in E_r$ by the first step.
+  The factor of $t^3$ has the exponent $0$, so it is not $0$. The change from $(x,y)$ to $(t,w)$ is a projective change of coordinates. It sends lines to lines and keeps the multiplicities of intersections. A point with $y=0$ on the line would lower the degree of the equation in $t$, so there is none. So the three roots are $t_1,t_2,t_3$, and $t_1+t_2+t_3=-\frac{2a\lambda\mu+3b\lambda^2\mu}{1+a\lambda^2+b\lambda^3}$ has an exponent of at least $5r$. So $v(t_3)\ge r$ and $v(w_3)=v(\lambda t_3+\mu)\ge3r$. If $P_3\ne O$, then $v(y_3)\le-3r$, so $v(x_3)<0$, and $P_3\in E_r$ by the first step.
 
   *Step 3.* Part (b) holds. The point $-P$ has the coordinates $-t$, $-w$. So $E_r$ is closed under $P\mapsto-P$, and by the second step under addition. Moreover $t(P+Q)\equiv t(P)+t(Q)$ modulo $p^{5r}$ for $P,Q\in E_r$.
 
@@ -40,7 +40,7 @@ steps:
   output: Part (a) holds.
   title: The denominators
 - id: s2
-  output: Let $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$.
+  output: If $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$, then $P_3\in E_r$ and $v(t_1+t_2+t_3)\ge5r$.
   title: Lines near the origin
   after:
   - s1
@@ -55,3 +55,12 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Reduction.lean
+  declaration: Arche.Lessons.EllipticCurves.Reduction.reduction
+  scope: 'All three parts, for Mathlib''s group of points of the curve, with E_r defined by v(x)=-2s, v(y)=-3s,
+    s≥r, together with O. As in the prose: the divided difference bounds the slope and the intercept of the line
+    in the coordinates t=x/y, w=1/y, inserting the line gives v(t1+t2+t3)≥5r and P3 in E_r, and a multiple of prime
+    order contradicts t(lP)≡l t(P). That the line of the group law is this line, with the third point finite in
+    the chart, is proved by comparing coefficients in x and y (Line.lean); the cases with O or with P1=-P2 are treated
+    separately.'

@@ -66,3 +66,14 @@ hypotheses:
 - hypothesis: $2\ne0$ in $K$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Group.lean
+  declaration: Arche.Lessons.EllipticCurves.Group.group
+  scope: 'For 2 ≠ 0 and 4a³+27b² ≠ 0, all laws of an abelian group for the addition by chords and tangents on O
+    and all solutions of y² = x³+ax+b, and for every field L over K an injective map E(K) → E(L) that respects the
+    sum, O and negatives. The proof follows the prose: A as pairs u+vy with the norm u²-fv² and its degree, I_P
+    I_{-P} = (x-x₀), the product of the three ideals of a line, injectivity of the ideal classes, then associativity
+    (helper files GroupIdeals and GroupClasses). The set and the operations are Mathlib''s Affine.Point, but neither
+    its group structure nor its class group map is used. That I_P is the kernel of evaluation at P is not formalised,
+    since the proof does not use it; commutativity, clear from the definition in the prose, is read off from the
+    ideal classes.'

@@ -13,10 +13,10 @@ body: |-
 
   *Step 1.* The coordinates $x$ and $y$ are integers. By [[nt.elliptic.reduction]] no prime divides the denominator of $x$. So $x$ is an integer, and so is $y$, whose square is an integer.
 
-  *Step 2.* Let $y\ne0$. Then $y^2\mid D$. The point $2P\ne O$ has finite order, so by the first step and [[nt.elliptic.two-torsion]] $\frac{F(x)}{4y^2}$ is an integer. So $y^2$ divides $F(x)$ and $f(x)=y^2$. One checks the identity
+  *Step 2.* If $y\ne0$, then $y^2\mid D$. The point $2P\ne O$ has finite order, so by the first step and [[nt.elliptic.two-torsion]] $\frac{F(x)}{4y^2}$ is an integer. So $y^2$ divides $F(x)$ and $f(x)=y^2$. One checks the identity
   $$(3x^2+4a)F(x)-(3x^3-5ax-27b)f(x)=4a^3+27b^2.$$
 
-  *Step 3.* Part (b) holds. The reduced curve is an elliptic curve over $\mathbb F_p$, since $p\nmid2D$. By the first step the reduction is defined on all points of finite order, with $O\mapsto O$. It sends $-P$ to minus the image. Let $P_1,P_2,P_3$ be the three points of a line $y=\lambda x+\mu$, all of finite order. Suppose that the exponent of $p$ in $\lambda$ is $-s<0$. Multiply $f-(\lambda x+\mu)^2=\prod(x-x_i)$ by $p^{2s}$ and reduce modulo $p$. As $\mu=y_1-\lambda x_1$, the left side becomes minus the square of a polynomial of degree $1$, and the right side becomes $0$. This is impossible. So $\lambda$ and $\mu$ can be reduced modulo $p$, and the equation shows that the images are the three points of the reduced line. Their sum is $O$ by the second step in [[nt.elliptic.group.proof]]. So the map is a homomorphism. Only $O$ is sent to $O$, so it is injective. $\blacksquare$
+  *Step 3.* Part (b) holds. The reduced curve is an elliptic curve over $\mathbb F_p$, since $p\nmid2D$. By the first step the reduction is defined on all points of finite order, with $O\mapsto O$. It sends $-P$ to minus the image, which settles all sums in which one of the points is $O$ or two are opposite. Otherwise the line through two of the points is not vertical. Let $P_1,P_2,P_3$ be the three points of a line $y=\lambda x+\mu$, all of finite order. Suppose that the exponent of $p$ in $\lambda$ is $-s<0$. Multiply $f-(\lambda x+\mu)^2=\prod(x-x_i)$ by $p^{2s}$ and reduce modulo $p$. As $\mu=y_1-\lambda x_1$, the left side becomes minus the square of a polynomial of degree $1$, and the right side becomes $0$. This is impossible. So $\lambda$ and $\mu$ can be reduced modulo $p$, and the equation shows that the images are the three points of the reduced line. Their sum is $O$ by the second step in [[nt.elliptic.group.proof]]. So the map is a homomorphism. Only $O$ is sent to $O$, so it is injective. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: nt.elliptic.two-torsion
   capability: apply
   reason: Use the formula for doubling.
+- atom: nt.elliptic.group.proof
+  capability: read
+  reason: Know that three points of a line have the sum O, also over the field with p elements.
 parts:
 - id: idea
   title: The idea
@@ -39,7 +42,7 @@ steps:
   output: The coordinates $x$ and $y$ are integers.
   title: Integers
 - id: s2
-  output: Let $y\ne0$.
+  output: If $y\ne0$, then $y^2\mid D$.
   title: The second coordinate
   after:
   - s1
@@ -57,3 +60,13 @@ hypotheses:
 - hypothesis: $p\nmid2D$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Torsion.lean
+  declaration: Arche.Lessons.EllipticCurves.Torsion.torsion
+  scope: 'Both parts: integer coordinates with y=0 or y^2 dividing D, and for a prime p not dividing 2D an injective
+    homomorphism on the whole torsion subgroup that reduces the coordinates, so that this subgroup is finite and
+    its order divides the number of points modulo p. As in the prose: no prime divides a denominator, the double
+    of the point and the polynomial identity give y^2 | D, and the slope of a line through points of finite order
+    has no denominator, so the line and its three intersections reduce. The contradiction for the slope is read
+    off from the coefficient of x^2 alone, for every prime, so the slope is an integer; that three collinear points
+    have the sum O, multiplicities included, is proved from the chord and tangent rules.'

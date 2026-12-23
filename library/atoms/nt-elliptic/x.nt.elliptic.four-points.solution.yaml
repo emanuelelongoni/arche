@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The number $N$ of points of finite order is $4$. The four points have the order $1$ or $2$, so $4\mid N$. By [[nt.elliptic.torsion]] and [[nt.elliptic.count]] $N\mid p+1$ for all primes $p\equiv3$ modulo $4$ that do not divide $2D$ with $D=-4n^6$. If $8\mid N$, take a large prime $p\equiv3$ modulo $8$, by [[nt.analytic.dirichlet]]. Then $8\nmid p+1$. If an odd prime $l$ divides $N$, take a large prime $p$ with $p\equiv3$ modulo $4$ and $p\equiv1$ modulo $l$. Then $l\nmid p+1$. So $N=4$.
+  *Step 1.* The number $N$ of points of finite order is $4$. By [[nt.elliptic.torsion]] $N$ is finite. The four points have the order $1$ or $2$, so $4\mid N$. By [[nt.elliptic.torsion]] and [[nt.elliptic.count]] $N\mid p+1$ for all primes $p\equiv3$ modulo $4$ that do not divide $2D$ with $D=-4n^6$. If $8\mid N$, take a large prime $p\equiv3$ modulo $8$, by [[nt.analytic.dirichlet]]. Then $8\nmid p+1$. If an odd prime $l$ divides $N$, take a large prime $p$ with $p\equiv3$ modulo $4$ and $p\equiv1$ modulo $l$. Then $l\nmid p+1$. So $N=4$.
 
-  *Step 2.* One triangle gives infinitely many. By [[nt.elliptic.congruent]] there is a point $P$ with $y\ne0$. By the first step it has infinite order. All its odd multiples have $y\ne0$, since $2kP\ne O$ for $k\ne0$. A triangle comes from at most finitely many points: from $A$, $B$, $C$ one finds $x$ up to finitely many possibilities, because $\frac{2nx}{x^2+n^2}=\pm\frac BC$. $\blacksquare$
+  *Step 2.* One triangle gives infinitely many. By [[nt.elliptic.congruent]] there is a point $P$ with $y\ne0$. By the first step it has infinite order. So its odd multiples are pairwise different, and they have $y\ne0$, since $2kP\ne O$ for $k\ne0$. A triangle comes from at most finitely many points: from $A$, $B$, $C$ one finds $x$ up to finitely many possibilities, because $\frac{2nx}{x^2+n^2}=\pm\frac BC$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -43,3 +43,11 @@ steps:
   title: Triangles
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/FourPoints.lean
+  declaration: Arche.Lessons.EllipticCurves.FourPoints.fourPoints
+  scope: 'The points of finite order on y^2=x^3-n^2x are exactly the four named, and one rational right triangle
+    of area n gives infinitely many triples of sides. As in the prose: the four points are the kernel of doubling,
+    N divides p+1 for all large primes p≡3 modulo 4 by reduction and the point count, and Dirichlet''s theorem (from
+    Mathlib) excludes 8 and the odd primes; the odd multiples of the point of the triangle are off the axis, and
+    each triangle comes from finitely many points. A triangle is an ordered triple (A,B,C) of positive rationals.'

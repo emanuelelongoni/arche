@@ -25,7 +25,7 @@ body: |-
   $$\frac{\cos u}{\cos v}\cdot\frac{\cos v}{\cos u}-\frac{\sin u\sin v}{\cos^2v}\cdot\frac{\sin u\sin v}{\cos^2u}=1-x^2y^2>0,\qquad(x,y)=\Phi(u,v).$$
   By [[ana.lebesgue.change-of-variables]] the integral is $\int_\Delta\frac{1-x^2y^2}{1-x^2y^2}\,du\,dv$, which is the area of $\Delta$. This is a right triangle whose two short sides have the length $\frac\pi2$. Its area is $\frac12\cdot\frac{\pi^2}4$.
 
-  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges, and so do its even and odd parts by [[ana.series.comparison-test]]. The even members are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$ by the first and the third step. $\blacksquare$
+  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges by [[ana.series.eg-powers]], and so do its even and odd parts by [[ana.series.comparison-test]]. The even members are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$ by the first and the third step. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -43,7 +43,10 @@ requires:
   reason: Turn the integral into an area.
 - atom: ana.series.comparison-test
   capability: apply
-  reason: Know that the series and its even part converge.
+  reason: Know that the even and the odd part of the series converge.
+- atom: ana.series.eg-powers
+  capability: state
+  reason: Know that the sum of the reciprocal squares is finite.
 parts:
 - id: idea
   title: The idea

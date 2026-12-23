@@ -2163,3 +2163,11 @@ import Arche.Lessons.LieGroups.Polar
 import Arche.Lessons.LieGroups.Products
 import Arche.Lessons.LieGroups.Torus
 import Arche.Lessons.LieGroups.Winding
+import Arche.Lessons.Presentations.Balanced
+import Arche.Lessons.Presentations.FalseLinear
+import Arche.Lessons.Presentations.FreeQuotients
+import Arche.Lessons.Presentations.Golod
+import Arche.Lessons.Presentations.Inequality
+import Arche.Lessons.Presentations.Maltsev
+import Arche.Lessons.Presentations.Relations
+import Arche.Lessons.Presentations.Table

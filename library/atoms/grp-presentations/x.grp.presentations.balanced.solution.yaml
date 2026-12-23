@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The bound gives $d>\frac{d^2}4$, so $d<4$.
+  *Step 1.* Part (a) holds. For $G=1$ we have $d=0$. Otherwise the bound gives $d>\frac{d^2}4$, so $d<4$.
 
   *Step 2.* The second presentation gives the quaternion group. In $G=\langle a,b\mid a^2=b^2,\ bab^{-1}=a^{-1}\rangle$ conjugation by $b$ sends $a^2$ to $a^{-2}$ and $b^2$ to itself. So $a^2=a^{-2}$ and $a^4=1$. Every element is $a^ib^j$ with $0\le i<4$ and $0\le j<2$, since $ba=a^{-1}b$ and $b^2=a^2$. So $|G|\le8$. The quaternions $i,j$ satisfy the relations and generate a group of order $8$. It needs two generators, as it is not cyclic. The relator $abab^{-1}$ says $bab^{-1}=a^{-1}$.
 
@@ -43,3 +43,10 @@ steps:
 - id: s3
   output: The numbers in (c) are right.
   title: An abelian group
+lean:
+  path: lean/Arche/Lessons/Presentations/Balanced.lean
+  declaration: Arche.Lessons.Presentations.Balanced.solution
+  scope: 'All parts: d is at most 3; the group of a^p has order p and rank 1; the second presentation gives the
+    quaternion group, with order 8 and rank 2; six generators of (Z/p)^6 need at least 10 relators, and the obvious
+    presentation presents this group with 21 relators. The normal form a^i b^j bounds the order by 8 as in the prose.
+    The case G = 1 in (a), which the bound does not cover, is treated separately.'

@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The orders are not bounded: the exponent $N_j$ depends on the element. The group is residually finite, because the quotients of $A$ by the parts of degree at least $n$ are finite rings, and an element of $A$ that is $0$ in all of them is $0$.
+  The exponent $N_j$ depends on the element, so the proof gives no common bound for the orders. In fact there is none, but this is a deep theorem of Zelmanov on residually finite groups. The group is residually finite, because the quotients of $A$ by the parts of degree at least $n$ are finite rings, and an element of $A$ that is $0$ in all of them is $0$.
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -56,3 +56,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Presentations/Golod.lean
+  declaration: Arche.Lessons.Presentations.Golod.golod
+  scope: 'For each prime p and each d at least 2 there is an infinite group with d generators in which each order
+    is a power of p. The proof follows the prose: relations from the homogeneous parts of the powers u_j^{N_j},
+    growth by the certified inequality, the elements 1 + u, and the span of a finite group. The remark on residual
+    finiteness is included; the remark that the orders are not bounded is not formalised.'

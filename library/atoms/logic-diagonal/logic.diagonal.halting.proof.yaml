@@ -30,3 +30,8 @@ steps:
 - id: s1
   output: $K$ is not decidable.
   title: The opposite program
+lean:
+  path: lean/Arche/Lessons/Undecidable/Halting.lean
+  declaration: Arche.Lessons.Undecidable.Halting.halting
+  scope: On positive diagonal answers the constructed program searches for a zero of successor, and otherwise returns
+    zero. Its own index refutes the test, then diagonal restriction rules out a general test.

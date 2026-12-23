@@ -1,0 +1,60 @@
+id: ana.several-complex.preparation.proof
+kind: proof
+cluster: ana-several-complex
+status: draft
+title: The zeros in one disc
+gist: For each value of the other variables there are m zeros in a small disc, and their power sums are integrals
+  that depend holomorphically on these variables.
+body: |-
+  *The idea*
+
+  One zero alone need not depend holomorphically on $z'$, since zeros can change places. Symmetric expressions in all zeros do.
+
+  *The argument*
+
+  *Step 1.* There are $\rho,\delta>0$ such that for $|z'|<\delta$ the function $w\mapsto f(z',w)$ has exactly $m$ zeros $w_1,\ldots,w_m$ with $|w|<\rho$, counted with their orders, and none with $|w|=\rho$. Choose $\rho$ such that $f(0,w)\ne0$ for $0<|w|\le\rho$, and then $\delta$ such that $f(z',w)\ne0$ for $|z'|<\delta$, $|w|=\rho$. By [[ana.complex.argument]] the number of the zeros is $\frac1{2\pi i}\int_{|w|=\rho}\frac{\partial f/\partial w}f\,dw$. It is continuous in $z'$ and an integer.
+
+  *Step 2.* The coefficients $a_j$ of $P(z',w)=\prod_i(w-w_i)$ are holomorphic for $|z'|<\delta$, and $a_j(0)=0$. Near a zero $w_i$ of order $\mu$ the function $w^k\frac{\partial f/\partial w}f$ is $\mu\frac{w^k}{w-w_i}$ plus a holomorphic function. So by [[ana.complex.residue]]
+  $$\sum_iw_i^k=\frac1{2\pi i}\int_{|w|=\rho}w^k\frac{\partial f/\partial w}f\,dw.$$
+  The integrand is holomorphic in $z'$, so the integral is, too. Call these sums $s_k$. The identity $\prod_i(1-w_it)=\exp\bigl(-\sum_{k\ge1}\frac{s_kt^k}k\bigr)$ of power series in $t$ shows that the $a_j$ are polynomials in $s_1,\ldots,s_m$. For $z'=0$ all zeros are $0$.
+
+  *Step 3.* The quotient $u=\frac fP$ is holomorphic for $|z'|<\delta$, $|w|<\rho$ and has no zeros. For fixed $z'$ it has only removable singularities in $w$, and after removing them no zeros. By Cauchy's formula $u(z',w)=\frac1{2\pi i}\int_{|\eta|=\rho}\frac{f(z',\eta)}{P(z',\eta)(\eta-w)}\,d\eta$, and the integrand is continuous and holomorphic in $(z',w)$, as $P\ne0$ for $|\eta|=\rho$.
+
+  *Step 4.* The factors are unique. In a second representation the zeros of the polynomial for small $z'$ are close to $0$, because its coefficients are. So they are the zeros of $f(z',\cdot)$ near $0$ with their orders, and the polynomial is $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.several-complex.preparation
+requires:
+- atom: ana.complex.argument
+  capability: apply
+  reason: Count zeros by an integral.
+- atom: ana.complex.residue
+  capability: apply
+  reason: Express power sums of zeros by an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\rho,\delta>0$ such that for $|z'|<\delta$ the function $w\mapsto f(z',w)$ has exactly $m$
+    zeros $w_1,\ldots,w_m$ with $|w|<\rho$, counted with their orders, and none with $|w|=\rho$.
+  title: A constant number of zeros
+- id: s2
+  output: The coefficients $a_j$ of $P(z',w)=\prod_i(w-w_i)$ are holomorphic for $|z'|<\delta$, and $a_j(0)=0$.
+  title: Holomorphic coefficients
+  after:
+  - s1
+- id: s3
+  output: The quotient $u=\frac fP$ is holomorphic for $|z'|<\delta$, $|w|<\rho$ and has no zeros.
+  title: The other factor
+  after:
+  - s2
+- id: s4
+  output: The factors are unique.
+  title: Uniqueness
+  after:
+  - s1

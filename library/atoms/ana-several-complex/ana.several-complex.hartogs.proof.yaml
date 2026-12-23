@@ -1,0 +1,53 @@
+id: ana.several-complex.hartogs.proof
+kind: proof
+cluster: ana-several-complex
+status: draft
+title: Cut off and correct
+gist: Make the function zero near the hole, measure the failure to be holomorphic, and correct it by a function
+  that vanishes far out.
+body: |-
+  *The idea*
+
+  (Ehrenpreis) A smooth continuation is easy. The error has compact support, and so has the correction.
+
+  *The argument*
+
+  We may assume $K\ne\varnothing$. Let $\chi:\mathbb C^n\to[0,1]$ be smooth with compact support $L\subseteq\Omega$ and $\chi=1$ near $K$.
+
+  *Step 1.* There is a smooth $u$ with compact support such that $F=(1-\chi)f-u$ is holomorphic on $\Omega$, where $(1-\chi)f$ means $0$ near $K$. The functions $g_j=\frac{\partial}{\partial\overline z_j}\bigl((1-\chi)f\bigr)=-f\frac{\partial\chi}{\partial\overline z_j}$ are smooth with support in $L$. Continue them by $0$. They satisfy the condition in [[ana.several-complex.dbar]], as they are derivatives of one function. Take the solution $u$.
+
+  *Step 2.* We have $F=f$ on $\Omega\setminus K$. Outside $L$ all $g_j$ are $0$, so $u$ is holomorphic there. Let $W$ be the component of $\mathbb C^n\setminus L$ that contains all points of large absolute value. As $u$ has compact support, $u=0$ on $W$. A border point of $W$ lies in $L\subseteq\Omega$, so $W\cap\Omega\ne\varnothing$. On this open set $\chi=0$ and $u=0$, so $F=f$. As $\Omega\setminus K$ is connected, $F=f$ there. The same argument shows that $F$ is unique.
+
+  *Step 3.* The last statement holds. For an isolated singularity take for $\Omega$ a ball and for $K$ its centre. If $f$ had an isolated zero $a$, then $\frac1f$ would have a continuation $F$ to $a$ with $Ff=1$ near $a$, but $f(a)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.several-complex.hartogs
+requires:
+- atom: ana.several-complex.dbar
+  capability: apply
+  reason: Correct a smooth function to a holomorphic one.
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Compare two holomorphic functions on an open set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a smooth $u$ with compact support such that $F=(1-\chi)f-u$ is holomorphic on $\Omega$, where
+    $(1-\chi)f$ means $0$ near $K$.
+  title: The correction
+- id: s2
+  output: We have $F=f$ on $\Omega\setminus K$.
+  title: Agreement
+  after:
+  - s1
+- id: s3
+  output: The last statement holds.
+  title: Singularities and zeros
+  after:
+  - s2

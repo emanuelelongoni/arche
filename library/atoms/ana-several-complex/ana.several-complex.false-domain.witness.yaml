@@ -1,0 +1,28 @@
+id: ana.several-complex.false-domain.witness
+kind: witness
+cluster: ana-several-complex
+status: draft
+title: A shell in two variables
+gist: Every holomorphic function on a spherical shell in at least two variables is the restriction of one on the
+  whole ball.
+body: |-
+  Let $n=2$ and $\Omega=\{z\in\mathbb C^2:1<|z|<2\}$. Let $f$ be holomorphic on $\Omega$. Let $B=\{|z|<2\}$ and $K=\{|z|\le1\}$. Then $K$ is compact and $B\setminus K=\Omega$ is connected. By [[ana.several-complex.hartogs]] $f$ is the restriction of a holomorphic function on $B$.
+
+  *What is true*
+
+  For $n=1$ the claim holds. For $n\ge2$ it holds for example for convex $\Omega$: if $b$ is a border point, there is a linear function with $\operatorname{Re}\ell(z)<\operatorname{Re}\ell(b)$ on $\Omega$, and $\frac1{\ell(z)-\ell(b)}$ cannot be continued to $b$. A sum of such functions for a dense sequence of border points gives one $f$. The domains with this property, the *domains of holomorphy*, are a central subject of the theory.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.several-complex.false-domain
+requires:
+- atom: ana.several-complex.false-domain
+  capability: read
+  reason: Look for a domain with a hole.
+- atom: ana.several-complex.hartogs
+  capability: apply
+  reason: Fill the hole.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,50 @@
+id: ana.several-complex.cartan.proof
+kind: proof
+cluster: ana-several-complex
+status: draft
+title: Repeat the map
+gist: The first term beyond the identity would be added again at each repetition, but the coefficients of a bounded
+  map are bounded.
+body: |-
+  *The idea*
+
+  If $\varphi(z)=z+P(z)+\cdots$, then $\varphi(\varphi(z))=z+2P(z)+\cdots$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a=0$. Suppose $\varphi\ne\operatorname{id}$ near $0$. Then $\varphi(z)=z+P(z)+\cdots$, where $P\ne0$ is homogeneous of a degree $k\ge2$ and the other terms have larger degrees. By induction the $m$-fold composition is $\varphi^m(z)=z+mP(z)+\cdots$. The maps $\varphi^m:\Omega\to\Omega$ are bounded by one constant. So by [[ana.several-complex.cauchy]] (b) the coefficients of $mP$ are bounded for all $m$, and $P=0$, a contradiction. So $\varphi=\operatorname{id}$ near $0$ and on $\Omega$.
+
+  *Step 2.* Part (b) holds. For real $\theta$ let $\psi(z)=\varphi^{-1}\bigl(e^{-i\theta}\varphi(e^{i\theta}z)\bigr)$. This maps $\Omega_1$ to itself, $\psi(0)=0$ and $D\psi(0)=E$. By (a) $\varphi(e^{i\theta}z)=e^{i\theta}\varphi(z)$. For the homogeneous part $\varphi_k$ of degree $k$ of the power series of $\varphi$ this says $e^{ik\theta}\varphi_k=e^{i\theta}\varphi_k$ for all $\theta$. So $\varphi_k=0$ for $k\ne1$.
+
+  *Step 3.* Part (c) holds. Let $\varphi$ be such a map from the polydisc $D$ to the ball $B$, and $\varphi(c)=0$. By [[ana.complex.disc-automorphisms]] there are bijective holomorphic maps of the unit disc that send $0$ to $c_j$. Used in each coordinate, they allow us to assume $c=0$. By (b) $\varphi$ is linear, and it is bijective on $\mathbb C^n$. So it maps the border of $D$ to the border of $B$. The border of $D$ contains the segment from $(1,0,0,\ldots)$ to $(1,\frac12,0,\ldots)$. Its image is a segment in the sphere, but a sphere contains no segment. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.several-complex.cartan
+requires:
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Bound the coefficients of a power series.
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: Move a point of the polydisc to the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The identity
+- id: s2
+  output: Part (b) holds.
+  title: Rotations
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The ball and the polydisc
+  after:
+  - s2

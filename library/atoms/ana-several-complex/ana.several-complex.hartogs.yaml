@@ -1,0 +1,23 @@
+id: ana.several-complex.hartogs
+kind: statement
+cluster: ana-several-complex
+status: draft
+title: Holes are filled automatically
+gist: In at least two complex variables a holomorphic function around a compact hole can always be continued into
+  the hole.
+body: |-
+  (Hartogs) Let $n\ge2$, let $\Omega\subseteq\mathbb C^n$ be open and connected, and let $K\subseteq\Omega$ be compact such that $\Omega\setminus K$ is connected. For each holomorphic $f:\Omega\setminus K\to\mathbb C$ there is exactly one holomorphic $F:\Omega\to\mathbb C$ with $F=f$ on $\Omega\setminus K$.
+
+  In particular a holomorphic function of at least two variables has no isolated singularities and no isolated zeros.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know holomorphic functions of several variables.
+relations:
+- relation: contrasts-with
+  target: ana.complex.removable
+  reason: In one variable the function must be bounded near a point, and larger holes cannot be filled.

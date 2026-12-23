@@ -1,0 +1,47 @@
+id: ana.several-complex.cauchy.proof
+kind: proof
+cluster: ana-several-complex
+status: draft
+title: One variable after the other
+gist: Apply the formula in each variable, expand the kernel into geometric series, and spread zeros along a connected
+  set.
+body: |-
+  *The idea*
+
+  All statements reduce to one variable, as long as the integrals may be combined. Continuity allows this.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Fix $z_2,\ldots,z_n$ and use [[ana.complex.cauchy-formula]] for $z_1$. For each $\zeta_1$ use it for $z_2$, and so on.
+
+  *Step 2.* Part (b) holds. For $|\zeta_j-a_j|=r$ we have $\frac1{\zeta_j-z_j}=\sum_{k\ge0}\frac{(z_j-a_j)^k}{(\zeta_j-a_j)^{k+1}}$, uniformly in $\zeta_j$. The product of these series converges absolutely and uniformly. As $f$ is bounded on the torus, integrate each term. This gives $c_k=\frac1{(2\pi i)^n}\int\frac{f(\zeta)}{\prod(\zeta_j-a_j)^{k_j+1}}d\zeta$ and the bound. Power series can be differentiated term by term.
+
+  *Step 3.* Part (c) holds. Let $V$ be the set of the $a\in U$ such that $f=0$ near $a$. It is open and not empty. Let $a\in U$ be a limit of points of $V$. All derivatives of $f$ are continuous and vanish on $V$, so they vanish at $a$. The coefficients $c_k$ at $a$ are multiples of them. So $f=0$ near $a$, and $a\in V$. As $U$ is connected, $V=U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.several-complex.cauchy
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Integrate in one variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The formula
+- id: s2
+  output: Part (b) holds.
+  title: The series
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Zeros
+  after:
+  - s2

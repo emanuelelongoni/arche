@@ -1,0 +1,73 @@
+id: nt.adeles.finiteness.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Two open subgroups of a compact group
+gist: The ideal of an idele and the logarithms of its absolute values are read off from the compact quotient.
+body: |-
+  *The argument*
+
+  Let $J^1=K^\times E$ with a compact set $E$, as in [[nt.adeles.ideles]].
+
+  *Step 1.* The class group is finite. For an idele $a$ let $I(a)=\prod_PP^{k_P}$ with $|a_P|_P=N(P)^{-k_P}$. The map $a\mapsto I(a)$ is a homomorphism from $J^1$ to the group of the fractional ideals. It is onto: choose $a_P$ with the given exponents, and choose a component at an infinite place so that $|a|=1$. For $x\in K^\times$ it gives $x\mathcal O$. So each class is the class of some $I(e)$ with $e\in E$. The set of all $a\in J^1$ with $a_v\in\mathcal O_v^\times$ for all finite $v$ is open, and $I$ is constant on its cosets. Finitely many cosets cover $E$. So there are only finitely many classes.
+
+  *Step 2.* Let $J_S$ be the group of all $a\in J^1$ with $|a_v|_v=1$ for all $v\notin S$; there is a number $R$ such that every $a\in J_S$ is $ue$ with $u\in\mathcal O_S^\times$ and $e\in J_S$ and $|\ln|e_v|_v|\le R$ for all $v\in S$. The group $J_S$ is open in $J^1$. So $E$ is covered by finitely many cosets of $J_S$. Consider those cosets that contain an element $xa$ with $x\in K^\times$ and $a\in J_S$, and choose such an $x$ for each. Let $x_1,\ldots,x_m$ be the chosen elements, so the cosets are $x_iJ_S$. Let $a\in J_S$. Then $a=xe'$ with $x\in K^\times$ and $e'\in E$. As $e'=x^{-1}a$, we have $e'\in x_iJ_S$ for some $i$. Let $e=x_i^{-1}e'\in J_S$ and $u=xx_i$. Then $a=ue$, and $u=ae^{-1}\in J_S\cap K^\times=\mathcal O_S^\times$. The functions $a\mapsto\ln|a_v|_v$ are continuous on $J$, so they are bounded on the compact set $x_1^{-1}E\cup\cdots\cup x_m^{-1}E$.
+
+  *Step 3.* For $a\in J_S$ let $L(a)=(\ln|a_v|_v)_{v\in S}\in\mathbb R^S$; then every bounded set contains only finitely many elements of $L(\mathcal O_S^\times)$, and the $S$-units with $L(u)=0$ form the group $\mu$, which is finite and cyclic. For $\rho\ge0$ the adeles with $|x_v|_v\le e^\rho$ for $v\in S$ and $x_v\in\mathcal O_v$ for $v\notin S$ form a compact set. By [[nt.adeles.adeles]] (b) it contains only finitely many elements of $K$. This gives the first claim. For $\rho=0$ it shows that the $S$-units with $L(u)=0$ form a finite group. So they are roots of unity. Conversely, if $\zeta^k=1$, then $|\zeta|_v^k=1$ and $|\zeta|_v=1$ for all $v$. A finite subgroup of $K^\times$ is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]].
+
+  *Step 4.* The vectors $L(u)$ with $u\in\mathcal O_S^\times$ span the space $H=\{t\in\mathbb R^S:\sum t_v=0\}$. They are in $H$, because $|u|=1$. Suppose that they do not span $H$. Then there is a linear map $\ell:H\to\mathbb R$ with $\ell\ne0$ and $\ell(L(u))=0$ for all $u\in\mathcal O_S^\times$. By the second step $\ell\circ L$ is bounded on $J_S$. It is a homomorphism to $\mathbb R$, and a bounded one is $0$. But let $w\in S$ be an infinite place, and let $v\in S$ be another place. Choose $a_v\in K_v$ with $|a_v|_v\ne0,1$, choose $a_w$ with $|a_w|_w=|a_v|_v^{-1}$, and let all other components be $1$. For this $a\in J_S$ the vector $L(a)$ has exactly two components different from $0$, those at $v$ and $w$. These vectors for all $v\ne w$ in $S$ form a basis of $H$. So $\ell=0$, a contradiction.
+
+  *Step 5.* There are $\varepsilon_1,\ldots,\varepsilon_r$ as in (b) with $r=|S|-1$. By the third step and [[geo.lattice.discrete]] there are linearly independent vectors $v_1,\ldots,v_r$ such that $L(\mathcal O_S^\times)$ consists of all $\sum k_iv_i$ with $k_i\in\mathbb Z$. By the fourth step they form a basis of $H$, so $r=|S|-1$. Choose $\varepsilon_i\in\mathcal O_S^\times$ with $L(\varepsilon_i)=v_i$. For an $S$-unit $u$ there is exactly one choice of $k_1,\ldots,k_r$ with $L(u)=\sum k_iL(\varepsilon_i)$. Then $\zeta=u\,\varepsilon_1^{-k_1}\cdots\varepsilon_r^{-k_r}$ is in $\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.finiteness
+requires:
+- atom: nt.adeles.ideles
+  capability: apply
+  reason: Use that the ideles of absolute value one are compact modulo the field.
+- atom: nt.adeles.adeles
+  capability: apply
+  reason: Use that a compact set contains only finitely many principal adeles.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Find a basis of a discrete group of vectors.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: state
+  reason: Know that finite groups of numbers are cyclic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class group is finite.
+  title: The class group
+- id: s2
+  output: Let $J_S$ be the group of all $a\in J^1$ with $|a_v|_v=1$ for all $v\notin S$; there is a number $R$ such
+    that every $a\in J_S$ is $ue$ with $u\in\mathcal O_S^\times$ and $e\in J_S$ and $|\ln|e_v|_v|\le R$ for all
+    $v\in S$.
+  title: Representatives for the S-units
+- id: s3
+  output: For $a\in J_S$ let $L(a)=(\ln|a_v|_v)_{v\in S}\in\mathbb R^S$; then every bounded set contains only finitely
+    many elements of $L(\mathcal O_S^\times)$, and the $S$-units with $L(u)=0$ form the group $\mu$, which is finite
+    and cyclic.
+  title: Discrete logarithms
+- id: s4
+  output: The vectors $L(u)$ with $u\in\mathcal O_S^\times$ span the space $H=\{t\in\mathbb R^S:\sum t_v=0\}$.
+  title: The logarithms span
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There are $\varepsilon_1,\ldots,\varepsilon_r$ as in (b) with $r=|S|-1$.
+  title: The units
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $S$ is finite and contains the infinite places
+  used_in:
+  - s2
+  - s3
+  - s4

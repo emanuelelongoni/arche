@@ -1,0 +1,25 @@
+id: nt.adeles.ideles
+kind: statement
+cluster: nt-adeles
+status: draft
+title: Ideles of absolute value one modulo the field
+gist: The multiplicative group of the field is discrete in the ideles of absolute value one, and the quotient is
+  compact.
+body: |-
+  Let $K$ be a number field with the idele group $J$, and let $J^1$ be the group of the ideles with $|a|=1$.
+
+  (a) $J^1$ is closed in $J$, and $K^\times$ is a discrete subgroup of $J^1$.
+
+  (b) There is a compact set $E\subseteq J^1$ with $J^1=K^\times E$. So the quotient $J^1/K^\times$ is compact.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the idele group and its topology.
+relations:
+- relation: analogous-to
+  target: nt.adeles.adeles
+  reason: The same statement for addition, where no condition on the absolute value is needed.

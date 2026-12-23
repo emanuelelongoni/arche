@@ -1,0 +1,51 @@
+id: nt.adeles.minkowski.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: The finite places give a lattice, the infinite ones a body
+gist: The conditions at the finite places define an ideal, and those at the infinite places a convex body.
+body: |-
+  *The argument*
+
+  Let $F$ be the product of $|a_v|_v$ over the finite places, and $E$ the product over the infinite ones. So $|a|=EF$. Let $\iota:K\to\mathbb R^{r_1}\times\mathbb C^{r_2}=\mathbb R^n$ be the map in [[nt.units.integers]].
+
+  *Step 1.* Let $I$ be the set of all $x\in K$ with $|x|_v\le|a_v|_v$ for all finite $v$; then $\iota(I)$ is a lattice with the covolume $2^{-r_2}\sqrt{|d|}\,F^{-1}$. For a prime ideal $P$ let $|a_P|_P=N(P)^{-k_P}$. Almost all $k_P$ are $0$, and $I$ is the fractional ideal $\prod_PP^{k_P}$. Choose an integer $m\ge1$ with $mI\subseteq\mathcal O$. The ideal $mI$ has the norm
+  $$N(mI)=N(m\mathcal O)\prod_PN(P)^{k_P}=m^nF^{-1}.$$
+  So $\iota(mI)$ has the covolume $2^{-r_2}\sqrt{|d|}\,m^nF^{-1}$. Divide by $m$ in $\mathbb R^n$.
+
+  *Step 2.* If $|a|\ge c=\bigl(\frac2\pi\bigr)^{r_2}\sqrt{|d|}$, there is $x\ne0$ in $I$ with $|x|_v\le|a_v|_v$ for all infinite $v$. Let $B$ be the set of all points of $\mathbb R^{r_1}\times\mathbb C^{r_2}$ whose real coordinates satisfy $|y_v|\le|a_v|_v$ and whose complex coordinates satisfy $|z_v|^2\le|a_v|_v$. It is compact and convex, and $-B=B$. It is a product of intervals and discs, and its volume is $2^{r_1}\pi^{r_2}E$. As $n=r_1+2r_2$,
+  $$2^n\cdot2^{-r_2}\sqrt{|d|}\,F^{-1}=2^{r_1}\pi^{r_2}\,cF^{-1}\le2^{r_1}\pi^{r_2}E.$$
+  By [[geo.lattice.minkowski-compact]] there is $x\ne0$ in $I$ with $\iota(x)\in B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.minkowski
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Find a point of the lattice in a convex body.
+- atom: nt.units.integers
+  capability: apply
+  reason: Compute the covolume of an ideal.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Describe an ideal by the exponents of its prime ideals.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $I$ be the set of all $x\in K$ with $|x|_v\le|a_v|_v$ for all finite $v$; then $\iota(I)$ is a lattice
+    with the covolume $2^{-r_2}\sqrt{|d|}\,F^{-1}$.
+  title: The lattice
+- id: s2
+  output: If $|a|\ge c=\bigl(\frac2\pi\bigr)^{r_2}\sqrt{|d|}$, there is $x\ne0$ in $I$ with $|x|_v\le|a_v|_v$ for
+    all infinite $v$.
+  title: The body
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|a|\ge c$
+  used_in:
+  - s2

@@ -1,0 +1,39 @@
+id: nt.units.dirichlet.proof-by-ideles
+kind: proof
+cluster: nt-adeles
+status: draft
+title: The units as S-units for the infinite places
+gist: The theorem on the units follows from the compactness of the ideles of absolute value one modulo the field.
+body: |-
+  *The argument*
+
+  *Step 1.* An element $u\in\mathcal O$ is a unit exactly if $N(u)=\pm1$. For $u\ne0$ we have $|N(u)|=N(u\mathcal O)=|\mathcal O/u\mathcal O|$. This is $1$ exactly if $u\mathcal O=\mathcal O$.
+
+  *Step 2.* The roots of unity in $K$ form a finite cyclic group $\mu$, and there are units $\varepsilon_1,\ldots,\varepsilon_r$ with $r=r_1+r_2-1$ such that every unit is $\zeta\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ in exactly one way. Let $S$ be the set of the infinite places. It has $r_1+r_2$ elements. An element $x\in K^\times$ and its inverse are both in $\mathcal O$ if and only if $|x|_v\le1$ and $|x|_v^{-1}\le1$ for all finite $v$. So $\mathcal O_S^\times=\mathcal O^\times$. Apply [[nt.adeles.finiteness]] (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.units.dirichlet
+requires:
+- atom: nt.adeles.finiteness
+  capability: apply
+  reason: Apply the theorem on S-units to the infinite places.
+- atom: nt.adeles.places
+  capability: read
+  reason: Know that integrality can be tested at the finite places.
+- atom: nt.units.integers
+  capability: state
+  reason: Know the norm of a principal ideal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An element $u\in\mathcal O$ is a unit exactly if $N(u)=\pm1$.
+  title: Units and the norm
+- id: s2
+  output: The roots of unity in $K$ form a finite cyclic group $\mu$, and there are units $\varepsilon_1,\ldots,\varepsilon_r$
+    with $r=r_1+r_2-1$ such that every unit is $\zeta\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ in exactly one
+    way.
+  title: The rank

@@ -1,0 +1,69 @@
+id: nt.adeles.adeles.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Remove the denominators first
+gist: A number of the field takes away the finitely many denominators of an adele, and an integer then brings the
+  infinite components into a parallelepiped.
+body: |-
+  *The argument*
+
+  For a finite set $S$ of places that contains the infinite ones let $\mathbb A_S=\prod_{v\in S}K_v\times\prod_{v\notin S}\mathcal O_v$.
+
+  *Step 1.* $\mathbb A$ is a locally compact topological ring and a Hausdorff space. The set $\mathbb A_S$ is open in $\mathbb A$, and the topology of $\mathbb A$ gives the product topology on it. By [[nt.adeles.completions]] and [[top.compact.tychonoff]] it is a product of finitely many locally compact spaces and a compact one. So it is locally compact. It is a Hausdorff space, and sums and products are continuous on it. Any two adeles lie in $\mathbb A_S$ for some $S$. So these properties hold for $\mathbb A$.
+
+  *Step 2.* $K$ is discrete and closed in $\mathbb A$, and a compact set contains only finitely many elements of $K$. Let $U$ be the set of all adeles with $|x_v|_v<1$ for the infinite $v$ and $x_v\in\mathcal O_v$ for the finite ones. It is open. If $x\in K\cap U$ and $x\ne0$, then $\prod_v|x|_v<1$, which contradicts [[nt.adeles.product-formula]]. So $K\cap U=\{0\}$. As subtraction is continuous, there is an open $V$ with $0\in V$ and $V-V\subseteq U$. For each $a\in\mathbb A$ the open set $a+V$ contains at most one element of $K$. So no point of $\mathbb A$ is a limit point of $K$, and $K$ is discrete and closed. Finitely many sets $a+V$ cover a compact set.
+
+  *Step 3.* For every $x\in\mathbb A$ there is $y\in K$ with $x_v-y\in\mathcal O_v$ for all finite $v$. There are only finitely many finite places with $x_v\notin\mathcal O_v$. A positive integer that is divisible by a high power of the prime number in $P$ has a small absolute value at $P$. So there is an integer $m\ge1$ with $mx_v\in\mathcal O_v$ for all finite $v$. Let $P_1,\ldots,P_r$ be the prime ideals that contain $m$. By [[nt.adeles.completions]] there are $z_i\in\mathcal O$ with $|mx_{P_i}-z_i|_{P_i}\le|m|_{P_i}$. By [[ring.crt.family]] for powers of the $P_i$ there is $z\in\mathcal O$ with $|z-z_i|_{P_i}\le|m|_{P_i}$ for all $i$. Let $y=\frac zm$. For $v=P_i$ we have $|x_v-y|_v=|m|_v^{-1}|mx_v-z|_v\le1$. For the other finite $v$ we have $|m|_v=1$, so $x_v=m^{-1}(mx_v)$ and $y$ are in $\mathcal O_v$.
+
+  *Step 4.* There is a compact set $C$ with $\mathbb A=K+C$. Let $\omega_1,\ldots,\omega_n$ be a basis of $\mathcal O$ over $\mathbb Z$. By [[nt.units.integers]] (b) their images form a basis of the real vector space $K_\infty=\prod_{v\text{ infinite}}K_v$. Let
+  $$C=\Bigl\{\sum t_i\omega_i:0\le t_i\le1\Bigr\}\times\prod_{v\text{ finite}}\mathcal O_v.$$
+  It is compact by [[top.compact.tychonoff]]. Let $x\in\mathbb A$, and take $y$ from the third step. The infinite part of $x-y$ is $\sum s_i\omega_i$ with real $s_i$. Let $u=\sum\lfloor s_i\rfloor\omega_i\in\mathcal O$. Then $x-y-u\in C$. The quotient $\mathbb A/K$ is the image of $C$, so it is compact. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.adeles
+requires:
+- atom: nt.adeles.completions
+  capability: apply
+  reason: Use compact rings and approximate by integers of the field.
+- atom: nt.adeles.product-formula
+  capability: apply
+  reason: Show that a small principal adele is zero.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Show that a product of compact sets is compact.
+- atom: ring.crt.family
+  capability: apply
+  reason: Approximate at several finite places at once.
+- atom: nt.units.integers
+  capability: apply
+  reason: Use a basis of the ring of integers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathbb A$ is a locally compact topological ring and a Hausdorff space.
+  title: Locally compact
+- id: s2
+  output: $K$ is discrete and closed in $\mathbb A$, and a compact set contains only finitely many elements of $K$.
+  title: Discrete
+  after:
+  - s1
+- id: s3
+  output: For every $x\in\mathbb A$ there is $y\in K$ with $x_v-y\in\mathcal O_v$ for all finite $v$.
+  title: Denominators
+- id: s4
+  output: There is a compact set $C$ with $\mathbb A=K+C$.
+  title: The compact set
+  after:
+  - s3
+hypotheses:
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

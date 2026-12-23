@@ -1,0 +1,29 @@
+id: nt.units.dirichlet.comparison
+kind: comparison
+cluster: nt-adeles
+status: draft
+title: Two proofs of the theorem on units
+gist: One proof constructs units one after the other, the other finds that there must be enough of them because
+  a group is compact.
+body: |-
+  Both proofs map the units by logarithms to a hyperplane and show that the image is discrete. They differ in the way they find enough units.
+
+  [[nt.units.dirichlet.proof]] constructs them. For each infinite place Minkowski's theorem gives a sequence of integers of bounded norm that become small at all other places. Two of them generate the same ideal, and their quotient is a unit. A lemma on matrices shows that these units are independent.
+
+  [[nt.units.dirichlet.proof-by-ideles]] uses that $J^1/K^\times$ is compact. If the logarithms of the units did not span the hyperplane, a linear map would give a bounded homomorphism to $\mathbb R$ that is not zero. Minkowski's theorem is used only once, in [[nt.adeles.minkowski]].
+
+  The first proof needs less preparation, and with explicit bounds it leads to a method to find units. The second treats finite and infinite places alike. So it gives the theorem for $S$-units with no additional work, and the same compact group gives the finite class number.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- nt.units.dirichlet.proof
+- nt.units.dirichlet.proof-by-ideles
+requires:
+- atom: nt.units.dirichlet.proof
+  capability: read
+  reason: Know the proof with lattices.
+- atom: nt.units.dirichlet.proof-by-ideles
+  capability: read
+  reason: Know the proof with ideles.

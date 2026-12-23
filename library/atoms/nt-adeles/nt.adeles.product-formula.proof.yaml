@@ -1,0 +1,51 @@
+id: nt.adeles.product-formula.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Compute the norm in two ways
+gist: The norm of an integer is the product over the infinite places, and its inverse is the product over the finite
+  ones.
+body: |-
+  *The argument*
+
+  *Step 1.* It suffices to consider $x\in\mathcal O$ with $x\ne0$. Every element of $K$ different from $0$ is a quotient of two such elements, and all $|\cdot|_v$ are multiplicative.
+
+  *Step 2.* For $x\in\mathcal O$ with $x\ne0$ we have $|x|_v=1$ for all but finitely many $v$, and the product over the finite places is $|N(x)|^{-1}$. Let $x\mathcal O=\prod_PP^{v_P(x)}$. Only finitely many exponents are different from $0$. The norm of ideals is multiplicative. So
+  $$|N(x)|=N(x\mathcal O)=\prod_PN(P)^{v_P(x)}=\prod_P|x|_P^{-1}.$$
+
+  *Step 3.* For $x\in\mathcal O$ with $x\ne0$ the product over all places is $1$. The number $N(x)$ is the product of $\sigma(x)$ over all homomorphisms $\sigma:K\to\mathbb C$. A real one contributes $|\sigma(x)|$ to the absolute value, and a pair $\sigma,\bar\sigma$ contributes $|\sigma(x)|^2$. So the product over the infinite places is $|N(x)|$. Multiply with the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.product-formula
+requires:
+- atom: nt.units.integers
+  capability: apply
+  reason: Use that the norm of a principal ideal is that of its generator.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Factor an ideal into prime ideals.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It suffices to consider $x\in\mathcal O$ with $x\ne0$.
+  title: Reduction to integers
+- id: s2
+  output: For $x\in\mathcal O$ with $x\ne0$ we have $|x|_v=1$ for all but finitely many $v$, and the product over
+    the finite places is $|N(x)|^{-1}$.
+  title: The finite places
+- id: s3
+  output: For $x\in\mathcal O$ with $x\ne0$ the product over all places is $1$.
+  title: The infinite places
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $x\ne0$
+  used_in:
+  - s1
+  - s2
+  - s3

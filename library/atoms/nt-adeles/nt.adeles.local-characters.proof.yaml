@@ -1,0 +1,67 @@
+id: nt.adeles.local-characters.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Values at the powers of p
+gist: A character is trivial on a small ball, and its values at the negative powers of p give the digits of a p-adic
+  number.
+body: |-
+  *The argument*
+
+  Every subgroup of $S^1$ that is contained in $\{z:|z-1|<1\}$ is trivial. Indeed, let $z=e^{i\varphi}$ with $0<|\varphi|<\frac\pi3$. The first of the numbers $|\varphi|,2|\varphi|,4|\varphi|,\ldots$ that is at least $\frac\pi3$ is less than $\frac{2\pi}3$. So a power of $z$ has at least the distance $1$ from $1$.
+
+  *Step 1.* The map $\psi_p$ is well defined, and it is a character with the kernel $\mathbb Z_p$. Let $r$ be the sum of the terms with negative exponents in the expansion of $x$ in powers of $p$. If $r'$ is another number as in (a), then $r-r'\in\mathbb Z_p$ is a rational number whose denominator is a power of $p$. So it is an integer, and $e^{2\pi ir}=e^{2\pi ir'}$. If $r$ belongs to $x$ and $s$ to $y$, then $r+s$ belongs to $x+y$. So $\psi_p$ is a homomorphism. We have $\psi_p(x)=1$ if and only if $r\in\mathbb Z$, and this means $x\in\mathbb Z_p$. As the kernel is open, $\psi_p$ is continuous.
+
+  *Step 2.* For every character $\chi$ of $\mathbb Q_p$ there is $k\in\mathbb Z$ with $\chi(x)=1$ for all $x\in p^k\mathbb Z_p$. As $\chi$ is continuous, there is $k$ with $|\chi(x)-1|<1$ for all $x\in p^k\mathbb Z_p$. The image of the group $p^k\mathbb Z_p$ is a subgroup of $S^1$. So it is trivial.
+
+  *Step 3.* For every character $\chi$ there is $y\in\mathbb Q_p$ with $\chi(x)=\psi_p(xy)$ for all $x$. If this holds for the character $x\mapsto\chi(p^kx)$ with the number $y$, it holds for $\chi$ with $p^{-k}y$. So by the second step we may assume that $\chi$ is trivial on $\mathbb Z_p$. For $n\ge0$ the number $\chi(p^{-n})$ satisfies $\chi(p^{-n})^{p^n}=\chi(1)=1$. So $\chi(p^{-n})=e^{2\pi ir_n/p^n}$ with exactly one integer $r_n$ with $0\le r_n<p^n$. As $\chi(p^{-n-1})^p=\chi(p^{-n})$, we have $r_{n+1}\equiv r_n$ modulo $p^n$. By [[nt.padic.inverse-limit]] there is $y\in\mathbb Z_p$ with $y-r_n\in p^n\mathbb Z_p$ for all $n$. So $p^{-n}y-p^{-n}r_n\in\mathbb Z_p$, and $\psi_p(p^{-n}y)=e^{2\pi ir_n/p^n}=\chi(p^{-n})$. The characters $x\mapsto\psi_p(xy)$ and $\chi$ are both trivial on $\mathbb Z_p$, and they agree at all $p^{-n}$. Each $x\in\mathbb Q_p$ is the sum of an integral multiple of some $p^{-n}$ and an element of $\mathbb Z_p$. So they are equal.
+
+  *Step 4.* If $\psi_p(xy)=\psi_p(xy')$ for all $x\in\mathbb Q_p$, then $y=y'$. Otherwise let $x=\frac1{p(y-y')}$. Then $\psi_p(xy)\,\psi_p(xy')^{-1}=\psi_p\bigl(\frac1p\bigr)=e^{2\pi i/p}\ne1$.
+
+  *Step 5.* The map $y\mapsto\psi_p(\cdot\,y)$ is a homeomorphism from $\mathbb Q_p$ to the dual group. It is an isomorphism of groups by the third and the fourth step. So it is enough to compare neighbourhoods of $0$ and of the trivial character. Let $C\subseteq\mathbb Q_p$ be compact and $\varepsilon>0$. Then $C\subseteq p^{-n}\mathbb Z_p$ for some $n$. For $y\in p^n\mathbb Z_p$ we have $\psi_p(xy)=1$ for all $x\in C$. So the map is continuous. Conversely, let $n\in\mathbb Z$, and let $|\psi_p(xy)-1|<1$ for all $x$ in the compact group $p^{-n}\mathbb Z_p$. Then $\psi_p(xy)=1$ for these $x$, and so $p^{-n}y\in\mathbb Z_p$. So the inverse map is continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.local-characters
+requires:
+- atom: nt.padic.expansion
+  capability: apply
+  reason: Split a p-adic number into a fraction and an integral part.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Put compatible remainders together to a p-adic integer.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\psi_p$ is well defined, and it is a character with the kernel $\mathbb Z_p$.
+  title: The standard character
+- id: s2
+  output: For every character $\chi$ of $\mathbb Q_p$ there is $k\in\mathbb Z$ with $\chi(x)=1$ for all $x\in p^k\mathbb
+    Z_p$.
+  title: Trivial on a ball
+- id: s3
+  output: For every character $\chi$ there is $y\in\mathbb Q_p$ with $\chi(x)=\psi_p(xy)$ for all $x$.
+  title: Existence
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $\psi_p(xy)=\psi_p(xy')$ for all $x\in\mathbb Q_p$, then $y=y'$.
+  title: Uniqueness
+  after:
+  - s1
+- id: s5
+  output: The map $y\mapsto\psi_p(\cdot\,y)$ is a homeomorphism from $\mathbb Q_p$ to the dual group.
+  title: The topology
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The characters are continuous
+  used_in:
+  - s2
+  note: Without this there are many more homomorphisms.

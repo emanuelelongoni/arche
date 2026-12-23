@@ -18,7 +18,7 @@ body: |-
   $$P\Bigl(|\mu'_n(A)-\mu(A)|\ge\frac\varepsilon2\Bigr)\le\frac{1/4}{n\varepsilon^2/4}=\frac1{n\varepsilon^2}\le\frac12$$
   for the choice of the second sample. In the opposite case $|\mu_n(A)-\mu'_n(A)|>\frac\varepsilon2$. So for each such first sample $\Delta'>\frac\varepsilon2$ has at least the probability $\frac12$. Integrate over the first sample with [[ana.measure.fubini]].
 
-  *Step 2.* Let $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ be fixed points and let $\sigma_1,\ldots,\sigma_n$ be independent random signs. Then
+  *Step 2.* For fixed points $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ and independent random signs $\sigma_1,\ldots,\sigma_n$ we have
   $$P_\sigma\Bigl(\sup_{A\in\mathcal C}\Bigl|\frac1n\sum_{i=1}^n\sigma_i\bigl(1_A(x_i)-1_A(x'_i)\bigr)\Bigr|>\frac\varepsilon2\Bigr)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}.$$
   The sum depends only on the values of $1_A$ at the $2n$ points, and these are at most $\pi_{\mathcal C}(2n)$ different vectors. For one $A$ the terms $\sigma_i(1_A(x_i)-1_A(x'_i))$ are independent, have the expectation $0$ and lie in $[-1,1]$. By [[prob.finite.hoeffding]] their sum is at least $\frac{n\varepsilon}2$ with a probability of at most $\exp\bigl(-\frac{2(n\varepsilon/2)^2}{4n}\bigr)=e^{-n\varepsilon^2/8}$. The same holds for the negative sum.
 
@@ -51,11 +51,12 @@ parts:
 steps:
 - id: s1
   output: If $n\varepsilon^2\ge2$, then $P(\Delta>\varepsilon)\le2P(\Delta'>\frac\varepsilon2)$.
-  title: The second sample ;
+  title: The second sample
 - id: s2
-  output: Let $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ be fixed points and let $\sigma_1,\ldots,\sigma_n$ be independent
-    random signs.
-  title: Random exchanges for fixed points ;
+  output: |-
+    For fixed points $x_1,\ldots,x_n,x'_1,\ldots,x'_n$ and independent random signs $\sigma_1,\ldots,\sigma_n$ we have
+    $$P_\sigma\Bigl(\sup_{A\in\mathcal C}\Bigl|\frac1n\sum_{i=1}^n\sigma_i\bigl(1_A(x_i)-1_A(x'_i)\bigr)\Bigr|>\frac\varepsilon2\Bigr)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}.$$
+  title: Random exchanges for fixed points
 - id: s3
   output: We have $P(\Delta'>\frac\varepsilon2)\le2\,\pi_{\mathcal C}(2n)\,e^{-n\varepsilon^2/8}$.
   title: The two samples together

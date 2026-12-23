@@ -18,7 +18,7 @@ body: |-
   $$P\Bigl(Y<\frac{m\mu(A)}2\Bigr)\le\frac{m\mu(A)}{(m\mu(A)/2)^2}=\frac4{m\mu(A)}\le\frac4{m\varepsilon}\le\frac12.$$
   So with a probability of at least $\frac12$ we have $Y\ge\frac{m\mu(A)}2\ge\frac{\varepsilon m}2$. Integrate over the first sample with [[ana.measure.fubini]].
 
-  *Step 2.* Let the $2m$ points be fixed, and for each $i$ exchange $x_i$ and $x'_i$ with probability $\frac12$, independently. After this the event $E'$ has a probability of at most $\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$. Whether $A$ has the property in $E'$ depends only on which of the $2m$ points belong to $A$. So at most $\pi_{\mathcal C}(2m)$ cases have to be considered. For one $A$ let $I$ be the set of all $i$ with $x_i\in A$ or $x'_i\in A$. If $|I|<\frac{\varepsilon m}2$, or if for some $i$ both points belong to $A$, the property never holds. Otherwise each pair with $i\in I$ has to be in one of its two orders, and this has the probability $2^{-|I|}\le2^{-\varepsilon m/2}$.
+  *Step 2.* If the $2m$ points are fixed and for each $i$ the points $x_i$ and $x'_i$ are exchanged with probability $\frac12$, independently, then $E'$ holds afterwards with a probability of at most $\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$. Whether $A$ has the property in $E'$ depends only on which of the $2m$ points belong to $A$. So at most $\pi_{\mathcal C}(2m)$ cases have to be considered. For one $A$ let $I$ be the set of all $i$ with $x_i\in A$ or $x'_i\in A$. If $|I|<\frac{\varepsilon m}2$, or if for some $i$ both points belong to $A$, the property never holds. Otherwise each pair with $i\in I$ has to be in one of its two orders, and this has the probability $2^{-|I|}\le2^{-\varepsilon m/2}$.
 
   *Step 3.* Part (a) holds. Exchanges do not change the joint distribution of the $2m$ points. So $P(E')$ is the mean over all exchanges of the probability after the exchange. By the second step, used for each choice of the points, $P(E')\le\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$. Combine this with the first step.
 
@@ -53,10 +53,11 @@ parts:
 steps:
 - id: s1
   output: If $m\ge\frac8\varepsilon$, then $P(E)\le2P(E')$.
-  title: The second sample ;
+  title: The second sample
 - id: s2
-  output: Let the $2m$ points be fixed, and for each $i$ exchange $x_i$ and $x'_i$ with probability $\frac12$, independently.
-  title: Random exchanges for fixed points ;
+  output: |-
+    If the $2m$ points are fixed and for each $i$ the points $x_i$ and $x'_i$ are exchanged with probability $\frac12$, independently, then $E'$ holds afterwards with a probability of at most $\pi_{\mathcal C}(2m)2^{-\varepsilon m/2}$.
+  title: Random exchanges for fixed points
 - id: s3
   output: Part (a) holds.
   title: The first bound

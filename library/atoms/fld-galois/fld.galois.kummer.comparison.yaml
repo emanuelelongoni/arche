@@ -1,0 +1,21 @@
+id: fld.galois.kummer.comparison
+kind: comparison
+cluster: fld-galois
+status: draft
+title: Linear algebra or a norm
+gist: One proof finds an eigenvector, and the other applies a theorem that has many other uses.
+body: |-
+  The proof by eigenvectors [[fld.galois.kummer.proof-by-eigenvectors]] needs only the independence of automorphisms. It shows even more: $L$ is the direct sum of $n$ lines over $K$, one for each root of unity, and $1,a,\ldots,a^{n-1}$ generate them.
+
+  The proof by theorem 90 [[fld.galois.kummer.proof-by-theorem-90]] is shorter if that theorem is known. It also gives a formula for $a$, the sum $x+\zeta^{-1}\sigma(x)+\cdots+\zeta^{-(n-1)}\sigma^{n-1}(x)$ of Lagrange, whenever this is not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- fld.galois.kummer.proof-by-eigenvectors
+- fld.galois.kummer.proof-by-theorem-90
+requires:
+- atom: fld.galois.kummer
+  capability: read
+  reason: Know cyclic extensions with roots of unity.

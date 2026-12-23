@@ -1,0 +1,46 @@
+id: fld.galois.kummer.proof-by-eigenvectors
+kind: proof
+cluster: fld-galois
+status: draft
+title: An automorphism has eigenvalues
+gist: The generator of the group is a linear map whose minimal polynomial has all n-th roots of unity as roots.
+body: |-
+  *The idea*
+
+  An automorphism $\sigma$ of $L$ over $K$ is a linear map of the vector space $L$. An eigenvector for the eigenvalue $\zeta$ is what we need.
+
+  *The argument*
+
+  Let $\sigma$ be a generator of the group.
+
+  *Step 1.* There is $a\ne0$ in $L$ with $\sigma(a)=\zeta a$. The $K$-linear map $\sigma$ satisfies $\sigma^n=\mathrm{id}$, and no polynomial of a smaller degree vanishes at $\sigma$, because $1,\sigma,\ldots,\sigma^{n-1}$ are linearly independent by [[fld.galois.independence]]. So its minimal polynomial is $x^n-1=\prod_{i=0}^{n-1}(x-\zeta^i)$. Every root of the minimal polynomial is an eigenvalue.
+
+  *Step 2.* $a^n\in K$ and $L=K(a)$. We have $\sigma(a^n)=\zeta^na^n=a^n$, so $a^n$ is fixed by the group. The elements $\sigma^i(a)=\zeta^ia$ with $0\le i<n$ are different. So only the identity fixes $K(a)$, and $K(a)=L$ by the correspondence between fields and subgroups. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.kummer
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: Find the minimal polynomial of an automorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $a\ne0$ in $L$ with $\sigma(a)=\zeta a$.
+  title: An eigenvector
+- id: s2
+  output: $a^n\in K$ and $L=K(a)$.
+  title: It generates the field
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\zeta\in K$ has the order $n$.
+  used_in:
+  - s1
+  - s2

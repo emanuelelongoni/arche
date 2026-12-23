@@ -1,0 +1,59 @@
+id: fld.galois.polygons.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: A chain of square roots in an abelian group
+gist: An abelian group whose order is a power of two has a chain of subgroups with index two, and each step is a
+  square root.
+body: |-
+  *The idea*
+
+  A construction is a chain of quadratic extensions. The Galois group shows whether there is such a chain.
+
+  *The argument*
+
+  Let $\zeta=e^{2\pi i/n}$, $L=\mathbb Q(\zeta)$ and $c=\cos\frac{2\pi}n=\frac12(\zeta+\zeta^{-1})$.
+
+  *Step 1.* The field $\mathbb Q(c)$ consists of real numbers and has the degree $\frac{\varphi(n)}2$ over $\mathbb Q$. The number $\zeta$ is a root of $x^2-2cx+1$, and it is not real. So $[L:\mathbb Q(c)]=2$. Use $[L:\mathbb Q]=\varphi(n)$ from [[fld.galois.cyclotomic]].
+
+  *Step 2.* If $c$ can be constructed, then $\varphi(n)$ is a power of $2$. By [[fld.draw.criterion]] $c$ lies in the last field of a tower whose steps have degree $2$. The degree of this field is a power of $2$, and $[\mathbb Q(c):\mathbb Q]$ divides it.
+
+  *Step 3.* If $\varphi(n)$ is a power of $2$, then $c$ can be constructed. The group of $L/\mathbb Q$ is abelian. So $\mathbb Q(c)/\mathbb Q$ is Galois, and its group $G$ has $2^m$ elements. By [[grp.pgroups.subgroups-of-every-order]] there is a chain $G=G_0\supset G_1\supset\cdots\supset G_m=\{e\}$ in which each group has index $2$ in the one before. By [[fld.galois.correspondence]] the fixed fields form a tower of real fields from $\mathbb Q$ to $\mathbb Q(c)$ with steps of degree $2$. Use [[fld.draw.criterion]]. For the examples note $\varphi(17)=16$ and $\varphi(7)=\varphi(9)=6$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.polygons
+requires:
+- atom: fld.draw.criterion
+  capability: apply
+  reason: Translate constructions into towers of quadratic extensions.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: Find the degree and the group.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Turn a chain of subgroups into a chain of fields.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Find subgroups of index two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The field $\mathbb Q(c)$ consists of real numbers and has the degree $\frac{\varphi(n)}2$ over $\mathbb
+    Q$.
+  title: The real field
+- id: s2
+  output: If $c$ can be constructed, then $\varphi(n)$ is a power of $2$.
+  title: Constructible implies a power of two
+  after:
+  - s1
+- id: s3
+  output: If $\varphi(n)$ is a power of $2$, then $c$ can be constructed.
+  title: A power of two implies constructible
+  after:
+  - s1

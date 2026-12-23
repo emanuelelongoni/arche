@@ -1,0 +1,37 @@
+id: fld.galois.independence.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: A shortest relation can be shortened
+gist: Multiply a relation in two ways, subtract, and one term disappears.
+body: |-
+  *The idea*
+
+  In a relation one may replace $x$ by $yx$. This multiplies the $i$-th term by $\chi_i(y)$. One may also multiply the whole relation by $\chi_1(y)$.
+
+  *The argument*
+
+  *Step 1.* There is no relation in which some coefficient is not $0$. Otherwise choose one with as few coefficients different from $0$ as possible. After renumbering it is $c_1\chi_1+\cdots+c_k\chi_k=0$ with all $c_i\ne0$. We have $k\ge2$, because $\chi_1(1)=1$. Choose $y$ with $\chi_1(y)\ne\chi_k(y)$. For all $x$ we have
+  $$\sum_{i=1}^kc_i\chi_i(y)\chi_i(x)=0\qquad\text{and}\qquad\sum_{i=1}^kc_i\chi_1(y)\chi_i(x)=0.$$
+  Subtract. The first term vanishes, and the coefficient of $\chi_k$ is $c_k(\chi_k(y)-\chi_1(y))\ne0$. This is a relation with fewer terms, a contradiction. For automorphisms take $M=L$ with its multiplication. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.independence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no relation in which some coefficient is not $0$.
+  title: A shorter relation
+hypotheses:
+- hypothesis: The maps are multiplicative.
+  used_in:
+  - s1
+- hypothesis: The maps are different.
+  used_in:
+  - s1

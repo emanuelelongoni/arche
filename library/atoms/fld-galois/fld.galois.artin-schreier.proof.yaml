@@ -1,0 +1,56 @@
+id: fld.galois.artin-schreier.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Addition instead of multiplication
+gist: The generator of the group minus the identity is nilpotent, and this gives an element that is moved by one.
+body: |-
+  *The idea*
+
+  In characteristic $p$ we have $x^p-1=(x-1)^p$. So $\sigma$ has only the eigenvalue $1$. Instead of $\sigma(a)=\zeta a$ we look for $\sigma(a)=a+1$.
+
+  *The argument*
+
+  *Step 1.* In (a) there is $a\in L$ with $\sigma(a)=a+1$, where $\sigma$ generates the group. Let $\delta=\sigma-\mathrm{id}$, a $K$-linear map. Then $\delta^p=\sigma^p-\mathrm{id}=0$. By [[fld.galois.independence]] $\delta^{p-1}\ne0$, because it is a combination of $1,\sigma,\ldots,\sigma^{p-1}$ in which $\sigma^{p-1}$ has the coefficient $1$. Choose $b$ with $c=\delta^{p-1}(b)\ne0$. As $\delta(c)=0$, we have $c\in K$. Let $a=\frac1c\delta^{p-2}(b)$. Then $\delta(a)=1$.
+
+  *Step 2.* Part (a) holds. We have $\sigma(a^p-a)=(a+1)^p-(a+1)=a^p-a$. So $a^p-a\in K$. As $a\notin K$ and $[L:K]$ is a prime, $K(a)=L$.
+
+  *Step 3.* Part (b) holds. If $a$ is a root in some extension, then so are $a,a+1,\ldots,a+p-1$, since $(a+j)^p-(a+j)=a^p+j^p-a-j=a^p-a$ for $j$ in the field with $p$ elements. So $x^p-x-c=\prod_j(x-a-j)$. Let $g$ be a factor over $K$ of degree $d$ with $1\le d<p$ and leading coefficient $1$. The sum of its roots is $da+m$ with $m$ in the prime field, and it is in $K$. As $d\ne0$ in $K$, we get $a\in K$, against the assumption. So the polynomial is irreducible. It is separable, and $K(a)$ is its splitting field. By [[fld.galois.equivalent]] the extension is Galois of degree $p$, and a group of prime order is cyclic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.artin-schreier
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: Find an element that a high power does not kill.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Recognise the whole field.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a Galois extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there is $a\in L$ with $\sigma(a)=a+1$, where $\sigma$ generates the group.
+  title: An element that moves by one
+- id: s2
+  output: Part (a) holds.
+  title: It generates the field
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The converse
+hypotheses:
+- hypothesis: The characteristic is $p$.
+  used_in:
+  - s1
+  - s2
+  - s3

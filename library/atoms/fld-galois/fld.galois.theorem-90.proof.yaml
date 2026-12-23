@@ -1,0 +1,47 @@
+id: fld.galois.theorem-90.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Take a weighted sum over the group
+gist: A sum over all automorphisms with the given weights is an element with the required property.
+body: |-
+  *The idea*
+
+  If all $c_\tau$ were $1$, the sum $\sum_\tau\tau(x)$ would be fixed by $G$. With the weights $c_\tau$ the sum changes under $\sigma$ by the factor $c_\sigma^{-1}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[fld.galois.independence]] there is $x\in L$ such that $b=\sum_{\tau\in G}c_\tau\,\tau(x)\ne0$. For $\sigma\in G$ we get
+  $$c_\sigma\,\sigma(b)=\sum_\tau c_\sigma\,\sigma(c_\tau)\,\sigma\tau(x)=\sum_\tau c_{\sigma\tau}\,\sigma\tau(x)=b.$$
+
+  *Step 2.* Part (b) holds. Let $n$ be the order of $\sigma$, and for $i\ge0$ let $c_{\sigma^i}=a\,\sigma(a)\cdots\sigma^{i-1}(a)$. This depends only on $\sigma^i$, because the product of $n$ consecutive factors is the norm $1$. And $c_{\sigma^{i+j}}=c_{\sigma^i}\,\sigma^i(c_{\sigma^j})$. By (a) there is $b$ with $a=c_\sigma=\frac b{\sigma(b)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.theorem-90
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: Choose an element for which the sum is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Families
+- id: s2
+  output: Part (b) holds.
+  title: Cyclic groups
+  after:
+  - s1
+hypotheses:
+- hypothesis: $c_{\sigma\tau}=c_\sigma\sigma(c_\tau)$.
+  used_in:
+  - s1
+- hypothesis: $a$ has the norm $1$.
+  used_in:
+  - s2

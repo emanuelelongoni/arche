@@ -1,0 +1,61 @@
+id: fld.galois.quintic.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Three real roots and two others
+gist: Complex conjugation exchanges exactly two roots, and an irreducible polynomial of prime degree then has the
+  full group.
+body: |-
+  *The idea*
+
+  A group of permutations of five things that moves each thing to every place and contains a transposition is the full symmetric group.
+
+  *The argument*
+
+  *Step 1.* $f$ is irreducible over $\mathbb Q$. Use [[ring.reduction.eisenstein]] with the prime $2$: it divides $4$ and $2$, and $4$ does not divide $2$.
+
+  *Step 2.* $f$ has exactly three real roots. We have $f(-2)=-22$, $f(0)=2$, $f(1)=-1$ and $f(2)=26$. So there are at least three. The derivative $5x^4-4$ has two real roots. By [[ana.deriv.rolle]] $f$ has at most three real roots.
+
+  *Step 3.* The group $G$ is $S_5$. It acts on the five roots, which are different. The degree of the splitting field is divisible by $5$, the degree of one root. So $G$ contains an element of order $5$, which permutes the five roots in a cycle, and $G$ acts transitively. The complex conjugation maps the splitting field to itself. It fixes the three real roots and exchanges the two others. By [[grp.permutations.prime-degree-with-a-transposition]] $G=S_5$. By [[grp.solvable.eg-derived-series-of-s5]] this group is not solvable. Use [[fld.galois.radicals]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.quintic
+requires:
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Show that the polynomial is irreducible.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find real roots.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Bound the number of real roots.
+- atom: grp.permutations.prime-degree-with-a-transposition
+  capability: apply
+  reason: Recognise the symmetric group.
+- atom: grp.solvable.eg-derived-series-of-s5
+  capability: apply
+  reason: Know that this group is not solvable.
+- atom: fld.galois.radicals
+  capability: apply
+  reason: Translate this into radicals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $f$ is irreducible over $\mathbb Q$.
+  title: The polynomial is irreducible
+- id: s2
+  output: $f$ has exactly three real roots.
+  title: Three real roots
+- id: s3
+  output: The group $G$ is $S_5$.
+  title: The group
+  after:
+  - s1
+  - s2

@@ -1,0 +1,56 @@
+id: fld.galois.correspondence.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Artin's theorem twice
+gist: Going from a group to its field and back is Artin's theorem, and the other way uses splitting fields.
+body: |-
+  *The idea*
+
+  Both compositions have to be the identity. For the second one it is important that $L$ is also Galois over every field in between.
+
+  *The argument*
+
+  *Step 1.* For each subgroup $H$ we have $\operatorname{Aut}(L/L^H)=H$ and $[L:L^H]=|H|$. This is [[fld.galois.artin]].
+
+  *Step 2.* For each field $M$ with $K\subseteq M\subseteq L$ the extension $L/M$ is Galois, so the fixed field of $\operatorname{Aut}(L/M)$ is $M$. By [[fld.galois.equivalent]] $L$ is a splitting field over $K$ of a separable polynomial. It is also a splitting field of the same polynomial over $M$.
+
+  *Step 3.* The remaining claims hold. If $H\subseteq H'$, then $L^{H'}\subseteq L^H$, and if $M\subseteq M'$, then $\operatorname{Aut}(L/M')\subseteq\operatorname{Aut}(L/M)$. By [[fld.tower.degree]] $[M:K]=\frac{[L:K]}{[L:M]}=\frac{|G|}{|H|}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.correspondence
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: Recover a group from its fixed field.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: See that the extension is Galois over each intermediate field.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Compute the lower degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each subgroup $H$ we have $\operatorname{Aut}(L/L^H)=H$ and $[L:L^H]=|H|$.
+  title: From a group and back
+- id: s2
+  output: For each field $M$ with $K\subseteq M\subseteq L$ the extension $L/M$ is Galois, so the fixed field of
+    $\operatorname{Aut}(L/M)$ is $M$.
+  title: From a field and back
+- id: s3
+  output: The remaining claims hold.
+  title: Degrees
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $L/K$ is Galois.
+  used_in:
+  - s2

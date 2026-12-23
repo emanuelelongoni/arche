@@ -1,0 +1,19 @@
+id: fld.galois.correspondence
+kind: statement
+cluster: fld-galois
+status: draft
+title: The Galois correspondence
+gist: The fields between the two ends of a Galois extension correspond exactly to the subgroups of its group.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$. The maps
+  $$H\mapsto L^H\qquad\text{and}\qquad M\mapsto\operatorname{Aut}(L/M)$$
+  are inverse bijections between the subgroups $H$ of $G$ and the fields $M$ with $K\subseteq M\subseteq L$. They reverse inclusions. If $H$ and $M$ correspond, then $L/M$ is Galois with the group $H$, and
+  $$[L:M]=|H|,\qquad[M:K]=[G:H].$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.equivalent
+  capability: read
+  reason: Know Galois extensions.

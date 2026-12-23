@@ -14,7 +14,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* An irreducible character $\chi$ of $G$ occurs in $\operatorname{Ind}\psi$ with the multiplicity $\frac1q(\chi(1)-\chi(u_1))$. By [[grp.chars.frobenius]] the multiplicity is $\frac1q\sum_{x\in F}\chi(u(x))\overline{\psi(x)}$. For $x\ne0$ the matrix $u(x)$ is conjugate to $u_1$, by a diagonal matrix. And $\sum_{x\ne0}\overline{\psi(x)}=-1$, because the sum over all $x$ is $0$.
+  *Step 1.* An irreducible character $\chi$ of $G$ occurs in $\operatorname{Ind}\psi$ with the multiplicity $\frac1q(\chi(1)-\chi(u_1))$. By [[grp.chars.frobenius]] the multiplicity is $\frac1q\sum_{x\in F}\chi(u(x))\overline{\psi(x)}$. For $x\ne0$ the matrix $u(x)$ is conjugate to $u_1$, by a diagonal matrix. And $\sum_{x\ne0}\overline{\psi(x)}=-1$, because the sum over all $x$ is $0$ by part (1) of [[grp.abelian.orthogonality-relations]], as $\psi$ is not trivial.
 
   *Step 2.* The multiplicity is $0$ for $\alpha\circ\det$ and $1$ for the other rows of the table. The values of $\chi(1)-\chi(u_1)$ in [[grp.finite-linear.table]] are $1-1=0$ for $\alpha\circ\det$, $q-0$ for $\operatorname{St}_\alpha$, $(q+1)-1$ for $I(\alpha,\beta)$ and $(q-1)+1$ for $\pi_\theta$. For $q\ge3$ the degrees $q$, $q+1$ and $q-1$ are greater than $1$. For $q=2$ the calculation is the same, but $\pi_\theta$ has the degree $1$. $\blacksquare$
 source:
@@ -29,6 +29,9 @@ requires:
 - atom: grp.finite-linear.table
   capability: apply
   reason: Read off two values for each row.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Add the values of a character that is not trivial.
 parts:
 - id: answer
   title: The answer

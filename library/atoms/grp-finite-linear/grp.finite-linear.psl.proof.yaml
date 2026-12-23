@@ -14,7 +14,7 @@ body: |-
 
   Let $G=GL_2(F)$ and $Z$ the group of scalar matrices. The group $F\setminus\{0\}$ is cyclic of the even order $q-1$. Let $\eta$ be its character with the values $1$ on squares and $-1$ on the other elements.
 
-  *Step 1.* The group $N=Z\cdot SL_2(F)$ is the kernel of $\eta\circ\det$, it has the index $2$ in $G$, and $N/Z\cong PSL_2(F)$. If $\det g=a^2$, then $g=(a\cdot1)(a^{-1}g)$, and $a^{-1}g$ has the determinant $1$. The determinant of an element of $N$ is a square. As $\det$ is surjective, so is $\eta\circ\det:G\to\{1,-1\}$. Finally $Z\cap SL_2(F)=\{1,-1\}$. So the irreducible characters of $PSL_2(F)$ are those of $N$ that are trivial on $Z$. By part (d) of [[grp.finite-linear.index-two]] each one occurs in $\operatorname{Res}\chi$ for an irreducible character $\chi$ of $G$. The matrices in $Z$ commute with all of $G$, so each of them acts by one scalar on the representation of $\chi$, by Schur's lemma. As a part of its restriction is trivial on $Z$, these scalars are $1$, and $Z$ acts trivially.
+  *Step 1.* The group $N=Z\cdot SL_2(F)$ is the kernel of $\eta\circ\det$, it has the index $2$ in $G$, and $N/Z\cong PSL_2(F)$. If $\det g=a^2$, then $g=(a\cdot1)(a^{-1}g)$, and $a^{-1}g$ has the determinant $1$. The determinant of an element of $N$ is a square. As $\det$ is surjective, so is $\eta\circ\det:G\to\{1,-1\}$. Finally $Z\cap SL_2(F)=\{1,-1\}$. So the irreducible characters of $PSL_2(F)$ are those of $N$ that are trivial on $Z$. By part (d) of [[grp.finite-linear.index-two]] each one occurs in $\operatorname{Res}\chi$ for an irreducible character $\chi$ of $G$. The matrices in $Z$ commute with all of $G$, so each of them acts by one scalar on the representation of $\chi$, by [[grp.extensions.schur-endomorphisms-are-scalars]]. As a part of its restriction is trivial on $Z$, these scalars are $1$, and $Z$ acts trivially.
 
   *Step 2.* The irreducible characters of $G$ on which $Z$ acts trivially are $1$, $\eta\circ\det$, $\operatorname{St}$, $\operatorname{St}_\eta$, the $I(\alpha,\alpha^{-1})$ with $\alpha^2\ne1$, and the $\pi_\theta$ for which $\theta$ is trivial on $F\setminus\{0\}$ and $\theta^2\ne1$. Look at the first column of the table in [[grp.finite-linear.table]]. For the first two rows the condition is $\alpha^2=1$, and so $\alpha$ is $1$ or $\eta$. In the third row it is $\beta=\alpha^{-1}$. In the fourth it is that $\theta$ is trivial on $F\setminus\{0\}$. Then $\theta(z)^{q+1}=\theta(z^{q+1})=1$, because $z^{q+1}\in F$. So $\theta^q=\theta^{-1}$, and the condition $\theta^q\ne\theta$ says that $\theta^2\ne1$.
 
@@ -38,6 +38,9 @@ requires:
 - atom: grp.extensions.new-characters-from-old
   capability: apply
   reason: Pass between a group and its quotient.
+- atom: grp.extensions.schur-endomorphisms-are-scalars
+  capability: apply
+  reason: See that central elements act by scalars.
 parts:
 - id: idea
   title: The idea

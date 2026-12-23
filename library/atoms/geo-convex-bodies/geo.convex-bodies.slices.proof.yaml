@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $A(-t)=A(t)$, $\int A(t)\,dt=1$ and $\int t^2A(t)\,dt=\frac1{12}$, and $A(t)=0$ for $|t|>\sqrt n$. As $Q=-Q$, we have $Q_{-t}=-Q_t$. By Fubini's theorem $\int A(t)\,dt=\lambda(Q)=1$ and
   $$\int t^2A(t)\,dt=\int_Q(x\cdot u)^2dx=\sum_{i,j}u_iu_j\int_Qx_ix_j\,dx=\sum_iu_i^2\cdot\frac1{12}=\frac1{12},$$
-  because $\int_{-1/2}^{1/2}s\,ds=0$ and $\int_{-1/2}^{1/2}s^2ds=\frac1{12}$. Points of $Q$ have $|x\cdot u|\le|x|\le\sqrt n$.
+  because $\int_{-1/2}^{1/2}s\,ds=0$ and $\int_{-1/2}^{1/2}s^2ds=\frac1{12}$. Points of $Q$ have $|x\cdot u|\le|x|\le\sqrt n$. For $u=e_1$ all slices with $|t|\le\frac12$ are the same cube and the others are empty, so $A(0)=\int A(t)\,dt=1$.
 
   *Step 2.* For $a,b\in\mathbb R$ and $0<r<1$ we have $A((1-r)a+rb)\ge A(a)^{1-r}A(b)^r$, and $A(t)\le M$ for all $t$. If $y\in Q_a$ and $y'\in Q_b$, then $(1-r)y+ry'\in Q_{(1-r)a+rb}$, because $Q$ is convex. So [[geo.discrete.prekopa]] in the space $H$, for the functions that are $1$ on these three sets and $0$ elsewhere, gives the inequality. For $a=t$, $b=-t$ and $r=\frac12$ it says $M\ge A(t)^{1/2}A(-t)^{1/2}=A(t)$. In particular $M>0$, since $\int A=1$.
 
@@ -73,3 +73,12 @@ hypotheses:
 - hypothesis: $|u|=1$
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/ConvexBodies/Slices.lean
+  declaration: Arche.Lessons.ConvexBodies.Slices.slices
+  scope: 'For every n ≥ 2 and every unit vector u the slice has a volume between 1 and √6, and the volume is 1 for
+    each standard basis vector. The volume is Lebesgue measure on the hyperplane u^⊥ as a Euclidean space, whose
+    dimension n − 1 is part of the theorem. The four steps are those of the prose: Fubini for x = y + tu with the
+    moments of the cube, Prékopa–Leindler (from TauCeti) in u^⊥, and the comparisons with a constant on an interval
+    and with M·exp(−2M|t|). The value 1 for a basis vector, which the prose does not prove, comes from the total
+    1; the remarks on Ball''s theorem are not formalised.'

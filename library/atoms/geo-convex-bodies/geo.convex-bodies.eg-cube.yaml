@@ -5,7 +5,7 @@ status: draft
 title: The cube and its polar set
 gist: The polar set of the cube has two corners on each axis, one for each face of the cube.
 body: |-
-  Let $Q=[-1,1]^n$. For $y\in\mathbb R^n$ the largest value of $x\cdot y=\sum x_iy_i$ with $x\in Q$ is $\sum|y_i|$, reached if $x_i$ is $1$ for $y_i\ge0$ and $-1$ for $y_i<0$. So
+  Let $n\ge1$ and $Q=[-1,1]^n$. For $y\in\mathbb R^n$ the largest value of $x\cdot y=\sum x_iy_i$ with $x\in Q$ is $\sum|y_i|$, reached if $x_i$ is $1$ for $y_i\ge0$ and $-1$ for $y_i<0$. So
   $$Q^\circ=\Bigl\{y\in\mathbb R^n:\sum_{i=1}^n|y_i|\le1\Bigr\}.$$
   It is the convex hull of the $2n$ points $\pm e_i$: a point $y$ with $\sum|y_i|\le1$ is $\sum|y_i|\,(\pm e_i)+\bigl(1-\sum|y_i|\bigr)\,0$, and $0=\frac12e_1+\frac12(-e_1)$. For $n=3$ this is the regular octahedron.
 
@@ -18,3 +18,11 @@ requires:
 - atom: geo.convex-bodies.polar
   capability: apply
   reason: Compute a polar set from the definition, and check the bipolar theorem.
+lean:
+  path: lean/Arche/Lessons/ConvexBodies/CubePolar.lean
+  declaration: Arche.Lessons.ConvexBodies.CubePolar.cube_polar
+  scope: The largest value ∑|y_i| and the point where it is reached, the formula for Q°, the convex hull of the
+    points ±e_i with the weights of the prose, and Q°° = Q computed directly. The corners are shown to be exactly
+    the extreme points of Q°, and the 2n corners and the 2n faces x_i = ±1 are counted. The convex hull and the
+    extreme points need n ≥ 1, which the atom does not say. For the octahedron only the equal distance √2 of any
+    two corners that are not opposite is proved; the name is not formalised.

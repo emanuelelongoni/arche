@@ -7,7 +7,7 @@ gist: Random column switches make each row unbalanced, and the row switch turns 
 body: |-
   *The answer*
 
-  (a) Choose the column switches such that the sum of the absolute values of the row sums is at least its mean, and then switch each row with a negative sum. (b) The bound follows from the inequality of Cauchy and Schwarz. For $n=4$ one can take the rows $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$, $(1,-1,-1,1)$ and reach $8$ by switching only the last column.
+  (a) Choose the column switches such that the sum of the absolute values of the row sums is at least its mean, and then switch each row with a negative sum. (b) The bound follows from the inequality of Cauchy and Schwarz. For $n=4$ one can take the rows $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$, $(1,-1,-1,1)$ and reach $8$ by switching the last column and the last row.
 
   *The argument*
 
@@ -43,3 +43,10 @@ steps:
   title: Four rows
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/ConvexBodies/Switches.lean
+  declaration: Arche.Lessons.ConvexBodies.Switches.solution
+  scope: Both parts for every n ≥ 1, the surplus as lamps on minus lamps off, and for the given matrix of order
+    4 the perpendicular rows, the switches (last column, then last row) that reach 8, and the bound 8. (a) uses
+    the certified file for geo.convex-bodies.khinchin and a choice of columns at least as good as the mean; (b)
+    uses the orthogonal matrix A/√n and Cauchy–Schwarz.

@@ -1,0 +1,27 @@
+id: geo.inversion.apollonius
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Circles that touch three given circles
+gist: Signs turn the problem into linear equations and one quadratic equation, so there are at most eight solutions
+  if the centres are not on a line.
+body: |-
+  For $i=1,2,3$ let $K_i$ be the circle with centre $a_i\in\mathbb C$ and radius $r_i>0$.
+
+  (a) The circle $C$ with centre $x$ and radius $\rho>0$ touches $K_i$ if and only if $C\neq K_i$ and there is a sign $\varepsilon_i\in\{1,-1\}$ with
+  $$|x-a_i|^2=(\rho+\varepsilon_ir_i)^2.\tag{1}$$
+  The sign is determined by $C$ and $K_i$.
+
+  (b) Suppose that $a_1,a_2,a_3$ do not lie on a line. For fixed signs $\varepsilon_1,\varepsilon_2,\varepsilon_3$ the three equations (1) have at most two solutions $(x,\rho)\in\mathbb C\times\mathbb R$.
+
+  (c) Suppose that $a_1,a_2,a_3$ do not lie on a line. Then at most eight circles touch $K_1$, $K_2$ and $K_3$. For the centres $0$, $4$, $4i$ and the radii $1$ there are exactly eight.
+
+  (d) If the centres lie on a line, then it can happen that no circle touches the three circles, and also that infinitely many do.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Know when two circles touch.

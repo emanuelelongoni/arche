@@ -1,0 +1,22 @@
+id: geo.inversion.ptolemy
+kind: statement
+cluster: geo-inversion
+status: draft
+title: When equality holds in Ptolemy's inequality
+gist: The four points lie on a circle in their order, or on a line with the two pairs separating each other.
+body: |-
+  Let $a,b,c,d$ be four different points of the plane. Then
+  $$|a-c|\,|b-d|=|a-b|\,|c-d|+|b-c|\,|a-d|$$
+  holds if and only if one of these two cases occurs.
+
+  (a) The four points lie on a circle, and $b$ and $d$ lie on different sides of the line through $a$ and $c$.
+
+  (b) The four points lie on a line, and exactly one of $b$ and $d$ lies between $a$ and $c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.ptolemy
+  capability: read
+  reason: Know the inequality and its case of equality in complex numbers.

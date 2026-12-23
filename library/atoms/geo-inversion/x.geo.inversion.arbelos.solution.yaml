@@ -1,0 +1,48 @@
+id: x.geo.inversion.arbelos.solution
+kind: solution
+cluster: geo-inversion
+status: draft
+title: A stack of equal circles
+gist: The two circles become parallel lines, and the chain becomes a stack of equal circles between them.
+body: |-
+  *The idea*
+
+  The circles $K$ and $L$ touch at $0$. If this point goes to $\infty$, they become parallel lines. Between parallel lines all circles of the chain have the same size.
+
+  *The argument*
+
+  Let $I(z)=1/\bar z$ be the inversion in the unit circle.
+
+  *Step 1.* For $n\ge0$ the circle $I(P_n)$ has the radius $\rho=\frac12\bigl(\frac1c-1\bigr)$ and the centre $\frac12\bigl(\frac1c+1\bigr)+2n\rho i$. The circles $K$ and $L$ pass through $0$ and are symmetric in the real axis. So $I(K)$ and $I(L)$ are the lines $\operatorname{Re}z=1$ and $\operatorname{Re}z=\frac1c$. The disc of $K$ goes to $\operatorname{Re}z>1$, and the points outside the closed disc of $L$ go to $\operatorname{Re}z<\frac1c$. No circle $P_n$ passes through $0$. Otherwise it would have the same tangent at $0$ as $K$, because its disc lies in the disc of $K$. So its centre would be a positive real number, and its disc would have common points with the disc of $L$. So $I(P_n)$ is a circle between the two lines that touches both. It has the radius $\rho$, and its centre has the real part $\frac12(\frac1c+1)$. For $n=0$ the centre is real by symmetry. Two circles that follow each other touch and have disjoint discs, so the imaginary parts of the centres differ by $2\rho$. By the formula for the centre of an image, the centre of $P_n$ is a positive multiple of the centre of $I(P_n)$, because $0$ lies outside $I(P_n)$. So the centre of $I(P_1)$ has a positive imaginary part, and the first step goes up. Since $P_{n+1}\ne P_{n-1}$, all further steps go up too.
+
+  *Step 2.* The centre of $P_n$ has the imaginary part $2n\rho_n$. We have $P_n=I(I(P_n))$. Let $a$ be the centre of $I(P_n)$. The point $0$ lies outside this circle, so $\lambda=\frac1{|a|^2-\rho^2}$ is positive. By [[geo.inversion.circles]] the circle $P_n$ has the centre $\lambda a$ and the radius $\rho_n=\lambda\rho$. So the imaginary part of its centre is $\lambda\cdot2n\rho=2n\rho_n$. $\blacksquare$
+
+  *Check*
+
+  For $n=0$ the centre of $P_0$ is real. For $c=\frac12$ we have $\rho=\frac12$ and $a=\frac32+i$ for $n=1$, so $\lambda=\frac1{13/4-1/4}=\frac13$. The circle $P_1$ has the centre $\frac12+\frac13i$ and the radius $\frac16$, and its height is $2\cdot\frac16$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.inversion.arbelos
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Compute the images of the circles and their centres.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: check
+  title: Check
+steps:
+- id: s1
+  output: For $n\ge0$ the circle $I(P_n)$ has the radius $\rho=\frac12\bigl(\frac1c-1\bigr)$ and the centre $\frac12\bigl(\frac1c+1\bigr)+2n\rho
+    i$.
+  title: The picture after inversion
+- id: s2
+  output: The centre of $P_n$ has the imaginary part $2n\rho_n$.
+  title: Back to the chain
+  after:
+  - s1

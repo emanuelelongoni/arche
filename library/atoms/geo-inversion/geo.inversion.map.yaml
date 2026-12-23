@@ -1,0 +1,32 @@
+id: geo.inversion.map
+kind: definition
+cluster: geo-inversion
+status: draft
+title: Inversion in a circle
+gist: Send each point to the point on the same ray from the centre whose distance is the square of the radius divided
+  by the old distance.
+body: |-
+  We consider the plane as $\mathbb C$ and write $\hat{\mathbb C}=\mathbb C\cup\{\infty\}$. A generalised circle is a circle of positive radius or a line together with $\infty$, as in [[geo.projective.mobius-circles]].
+
+  *Inversion*
+
+  Let $c\in\mathbb C$ and $r>0$. The *inversion* in the circle with centre $c$ and radius $r$ is the map $I\colon\hat{\mathbb C}\to\hat{\mathbb C}$ with
+  $$I(z)=c+\frac{r^2}{\overline{z-c}}\quad(z\in\mathbb C,\ z\ne c),\qquad I(c)=\infty,\qquad I(\infty)=c.$$
+  For $z\ne c$ in $\mathbb C$ the points $z$ and $I(z)$ lie on the same ray from $c$, and $|z-c|\,|I(z)-c|=r^2$. The *inversion in a line* is the reflection in this line, with $\infty\mapsto\infty$.
+
+  *Touching*
+
+  Two different generalised circles *touch* if they have exactly one common point in $\hat{\mathbb C}$. So two parallel lines touch at $\infty$, and a line touches a circle if it is a tangent.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.mobius-circles
+  capability: read
+  reason: Know the extended plane and generalised circles.
+parts:
+- id: inversion
+  title: Inversion
+- id: touching
+  title: Touching

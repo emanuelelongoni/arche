@@ -1,0 +1,88 @@
+id: geo.inversion.mohr-mascheroni.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Invert the lines into circles
+gist: An inversion can be carried out with the compass, and it turns the lines of a move into circles.
+body: |-
+  We say that a point is *found* from given points if it is constructible from them with the compass alone. We write $C(x,\rho)$ for the circle with centre $x$ and radius $\rho$. In the steps the given points form a set $T$ with at least two points.
+
+  *Step 1.* The following points can be found.
+
+  - From $a\ne b$ the two points $a+(b-a)e^{\pm i\pi/3}$. They are the common points of $C(a,|b-a|)$ and $C(b,|b-a|)$.
+  - From $a\neq b$ the point $2b-a$. With the first construction for the pair $b,a$ we find $b+(a-b)e^{i\pi/3}$. Apply it to $b$ and this point, and then once more. This gives $b+(a-b)e^{i\pi}=2b-a$. By repetition we find $a+2^j(b-a)$ for all $j\ge0$.
+  - From $a\ne b$ and a point $x$ that is not on the line $ab$ the mirror image of $x$ in this line. It is the second common point of $C(a,|x-a|)$ and $C(b,|x-b|)$.
+  - From $x$ and two points $p\ne q$ a point of $C(x,|p-q|)$. If $x=p$, take $q$, and if $x=q$, take $p$. Otherwise $x+p-q$ is a common point of the different circles $C(x,|p-q|)$ and $C(p,|x-q|)$.
+
+  *Step 2.* Let $C(o,r)$ be a circle over $T$, and let $x\in T$ with $x\neq o$. Then the image $x'$ of $x$ under the inversion in $C(o,r)$ can be found. We may assume that $o=0$. First let $|x|>\frac r2$. The circles $C(0,r)$ and $C(x,|x|)$ have two different common points $u$ and $v$, because the distance $|x|$ of their centres satisfies $|r-|x||<|x|<r+|x|$. We have $|u|^2=r^2$, and $|u-x|^2=|x|^2$ gives $2\operatorname{Re}(\bar xu)=r^2$. With $x'=r^2/\bar x$,
+  $$|x'-u|^2=\frac{r^4}{|x|^2}-\frac{2r^2\operatorname{Re}(\bar xu)}{|x|^2}+r^2=r^2.$$
+  The same holds for $v$. So $0$ and $x'$ are the common points of $C(u,r)$ and $C(v,r)$, and $x'$ is found. Now let $|x|\le\frac r2$. Choose $j$ with $2^j|x|>\frac r2$. By Step 1 we find $2^jx$, then its image $2^{-j}x'$, and by Step 1 again $2^j\cdot2^{-j}x'=x'$.
+
+  *Step 3.* Let $\ell$ be a line over $T$, let $o\in T$ be a point that is not on $\ell$, and let $I$ be the inversion in a circle over $T$ with centre $o$. Then $I(\ell)$ is a circle through $o$ whose centre can be found. Let $o^*$ be the mirror image of $o$ in $\ell$, and let $f=\frac12(o+o^*)$ be the foot of the perpendicular. The circle $I(\ell)$ contains $o=I(\infty)$ and $I(f)$, and it is symmetric in the line through $o$ and $f$. So these two points are the ends of a diameter. From $o^*-o=2(f-o)$ we get $I(o^*)-o=\frac12(I(f)-o)$. So $I(o^*)$ is the centre. By Steps 1 and 2 it can be found.
+
+  *Step 4.* Let $\ell$ be the line through $a\ne b$ in $T$, and let $X$ be a line different from $\ell$ or a circle. Then a point $o$ that lies neither on $\ell$ nor on $X$ can be found. By Step 1 we find the points $a+2^j(b-a)e^{i\pi/3}$ and $a+2^j(b-a)e^{-i\pi/3}$ for $j\ge0$. They lie on two different lines through $a$, and none of them lies on $\ell$. If $X$ is a line, then it is different from one of these two lines and has at most one common point with it. If $X$ is a circle, then it has at most two common points with each of them. So one of the points is not on $X$.
+
+  *Step 5.* A common point $z$ of two different lines $\ell_1$ and $\ell_2$ over $T$ can be found. Choose $o$ as in Step 4 for these lines, and let $I$ be the inversion in $C(o,|o-a|)$, where $a$ is a point of $T$ on $\ell_1$. By Step 3 the centres of the circles $I(\ell_1)$ and $I(\ell_2)$ can be found. Both circles pass through $o$. So they are circles over the set of the points found so far. They are different, and $I(z)$ is a common point. So $I(z)$ can be found. It is not $o$, because $z\neq\infty$. By Step 2 we find $z=I(I(z))$.
+
+  *Step 6.* A common point $z$ of a line $\ell$ over $T$ and a circle $K=C(x,|p-q|)$ over $T$ can be found. If $x$ is not on $\ell$, let $x^*$ be the mirror image of $x$ in $\ell$. By Step 1 it can be found. The circle $C(x^*,|p-q|)$ is the mirror image of $K$, it is different from $K$, and it contains $z$. So $z$ can be found.
+
+  Now let $x$ be on $\ell$. Choose $o$ as in Step 4 for $\ell$ and $K$, and let $I$ be the inversion in $C(o,|o-a|)$, where $a\in T$ is on $\ell$. Since $o\ne x$, by Step 2 we find the image $n$ of $o$ under the inversion in $K$. Since $o$ is not on $K$, we have $n\ne o$. By [[geo.inversion.false-centre.witness]] the point $I(n)$ is the centre of the circle $I(K)$, and it can be found. By Step 1 we find a point $e$ of $K$ and by Step 2 the point $I(e)$ of $I(K)$. So $I(K)$ is a circle over the points found so far. By Step 3 the same holds for $I(\ell)$. The two circles are different, because $\ell\ne K$, and $I(z)$ is a common point. So we find $I(z)$ and, as in Step 5, also $z$.
+
+  *Step 7.* Every point that is constructible with ruler and compass can be found. A common point of two different circles over $T$ is added by a compass move. By Steps 5 and 6 each other move with ruler and compass can be replaced by finitely many compass moves. Do this for each move of a construction, one after the other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.mohr-mascheroni
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Compute images of lines and circles.
+- atom: geo.inversion.false-centre.witness
+  capability: apply
+  reason: Find the centre of the image of a circle.
+- atom: geo.inversion.compass
+  capability: apply
+  reason: Check that each circle is admissible.
+steps:
+- id: s1
+  output: The following points can be found.
+  title: Four small constructions
+- id: s2
+  output: Let $C(o,r)$ be a circle over $T$, and let $x\in T$ with $x\neq o$.
+  title: Inversion
+  after:
+  - s1
+- id: s3
+  output: Let $\ell$ be a line over $T$, let $o\in T$ be a point that is not on $\ell$, and let $I$ be the inversion
+    in a circle over $T$ with centre $o$.
+  title: The image of a line
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $\ell$ be the line through $a\ne b$ in $T$, and let $X$ be a line different from $\ell$ or a circle.
+  title: A point off the figures
+  after:
+  - s1
+- id: s5
+  output: A common point $z$ of two different lines $\ell_1$ and $\ell_2$ over $T$ can be found.
+  title: Two lines
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: A common point $z$ of a line $\ell$ over $T$ and a circle $K=C(x,|p-q|)$ over $T$ can be found.
+  title: A line and a circle
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+- id: s7
+  output: Every point that is constructible with ruler and compass can be found.
+  title: The conclusion
+  after:
+  - s5
+  - s6

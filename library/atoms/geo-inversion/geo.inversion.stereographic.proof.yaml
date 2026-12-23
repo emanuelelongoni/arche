@@ -1,0 +1,57 @@
+id: geo.inversion.stereographic.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Compute with the inverse map
+gist: Every assertion is read off from the formula for the inverse.
+body: |-
+  *Step 1.* Part (a) holds. Let $z\in\mathbb C$ and let $P=(x,y,t)$ be the point given by the formula. Then $x^2+y^2+t^2=\frac{4|z|^2+(|z|^2-1)^2}{(1+|z|^2)^2}=1$ and $1-t=\frac2{1+|z|^2}\ne0$. So $P\in S\setminus\{N\}$ and $\varphi(P)=z$. Conversely let $P=(x,y,t)\in S\setminus\{N\}$ and $z=\varphi(P)$. Then $t\neq1$ and
+  $$1+|z|^2=\frac{(1-t)^2+1-t^2}{(1-t)^2}=\frac2{1-t}.$$
+  So $\frac{2z}{1+|z|^2}=x+iy$ and $\frac{|z|^2-1}{1+|z|^2}=1-(1-t)=t$, and the formula gives back $P$. The point $N+\frac1{1-t}(P-N)$ of the line through $N$ and $P$ is $(\operatorname{Re}z,\operatorname{Im}z,0)$.
+
+  *Step 2.* Part (b) holds. For two points of $S$ we have $|P-P'|^2=2-2P\cdot P'$, where the dot is the usual inner product. With $P=\varphi^{-1}(z)$ and $P'=\varphi^{-1}(w)$,
+  $$1-P\cdot P'=\frac{(1+|z|^2)(1+|w|^2)-4\operatorname{Re}(z\bar w)-(|z|^2-1)(|w|^2-1)}{(1+|z|^2)(1+|w|^2)}=\frac{2|z-w|^2}{(1+|z|^2)(1+|w|^2)}.$$
+  Also $|P-N|^2=2-2t=\frac4{1+|z|^2}$.
+
+  *Step 3.* Part (c) holds. Every plane has an equation $\alpha x+\beta y+\gamma t=\delta$ with $(\alpha,\beta,\gamma)\ne(0,0,0)$. Its distance from $0$ is $|\delta|/\sqrt{\alpha^2+\beta^2+\gamma^2}$, so it meets $S$ in more than one point if and only if $\alpha^2+\beta^2+\gamma^2>\delta^2$. Put $w=-(\alpha+i\beta)$, $k=\gamma-\delta$ and $m=-(\gamma+\delta)$. Multiply the equation by $1+|z|^2$ and insert the formula in (a). Then $\varphi^{-1}(z)$ lies on the plane if and only if
+  $$k|z|^2-2\operatorname{Re}(\bar wz)+m=0,$$
+  and $N$ lies on it if and only if $k=0$. The condition on the plane says $|w|^2-km>0$. So after multiplication with a positive number $(k,w,m)$ is an oriented circle, and the plane section corresponds to its generalised circle. Conversely $\gamma=\frac{k-m}2$, $\delta=-\frac{k+m}2$ and $\alpha+i\beta=-w$ give back a plane for each oriented circle. Here $(\alpha,\beta,\gamma)\ne(0,0,0)$, because $\alpha^2+\beta^2+\gamma^2>\delta^2\ge0$. The map is injective on circles, because $\varphi$ is a bijection of points.
+
+  *Step 4.* Part (d) holds. The map $\varphi^{-1}$ is differentiable on $\mathbb C=\mathbb R^2$, because its entries are quotients of polynomials with a denominator that is never $0$. Let $A$ be its derivative at $z$. For $h\ne0$ and real $s\to0$, $s\ne0$, part (b) gives
+  $$|Ah|=\lim_{s\to0}\frac{|\varphi^{-1}(z+sh)-\varphi^{-1}(z)|}{|s|}=\frac{2|h|}{1+|z|^2}.$$
+  The inner product of two vectors is determined by lengths, $4\,Ah\cdot Ah'=|A(h+h')|^2-|A(h-h')|^2$. So $A$ multiplies inner products by $\bigl(\frac2{1+|z|^2}\bigr)^2$ and preserves angles.
+
+  *Step 5.* Part (e) holds. The points $N$ and $(0,0,-1)$ are exchanged, and they correspond to $\infty$ and $0$. For $z\ne0$ in $\mathbb C$ insert $1/\bar z$ in the formula in (a). The first two entries belong to $\frac{2/\bar z}{1+|z|^{-2}}=\frac{2z}{1+|z|^2}$ and do not change, and the third becomes $\frac{|z|^{-2}-1}{1+|z|^{-2}}=-\frac{|z|^2-1}{1+|z|^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.stereographic
+requires:
+- atom: geo.inversion.oriented
+  capability: apply
+  reason: Recognise the equation of a generalised circle.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inverse
+- id: s2
+  output: Part (b) holds.
+  title: Distances
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Circles
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Angles
+  after:
+  - s2
+- id: s5
+  output: Part (e) holds.
+  title: The reflection
+  after:
+  - s1

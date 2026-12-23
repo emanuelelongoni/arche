@@ -1,0 +1,44 @@
+id: geo.inversion.moebius.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Matrices with the same characteristic polynomial
+gist: Scale the matrices so that trace and determinant agree, and then both are conjugate to the same companion
+  matrix.
+body: |-
+  *Step 1.* Two matrices $M$ and $N$ of size $2$ over $F$ that are not multiples of the unit matrix and have the same trace $t$ and the same determinant $\delta$ are conjugate by an invertible matrix over $F$. There is a vector $x\in F^2$ that is not an eigenvector of $M$ and not $0$. Otherwise $(1,0)$, $(0,1)$ and $(1,1)$ are eigenvectors, and this forces $M$ to be a multiple of the unit matrix. So $x,Mx$ is a basis. By the theorem of Cayley and Hamilton $M(Mx)=tMx-\delta x$. In this basis $M$ becomes the matrix $\begin{pmatrix}0&-\delta\\1&t\end{pmatrix}$. The same holds for $N$.
+
+  *Step 2.* Part (a) holds. If $f_M$ and $f_N$ are conjugate, then $N=\lambda AMA^{-1}$ with $\lambda\in F$, $\lambda\neq0$, and an invertible matrix $A$. So $\operatorname{tr}N=\lambda\operatorname{tr}M$ and $\det N=\lambda^2\det M$. This gives $\tau(f_N)=\tau(f_M)$, and $\det N/\det M$ is a square. Conversely let first $\tau(f_M)=\tau(f_N)\ne0$. Then both traces are not $0$. Multiply $N$ by $\operatorname{tr}M/\operatorname{tr}N$. This does not change $f_N$. Now the traces agree, and because $\tau$ agrees, the determinants do. By Step 1 the matrices are conjugate, and so are the maps. Now let $\tau(f_M)=\tau(f_N)=0$ and $\det N=\lambda^2\det M$. Then $\lambda M$ and $N$ have the trace $0$ and the same determinant, and Step 1 applies again.
+
+  *Step 3.* Part (b) holds. Let $f=f_M$. The discriminant of the characteristic polynomial of $M$ is $(\operatorname{tr}M)^2-4\det M$, and it is $0$ if and only if $\tau(f)=4$. Fixed points of $f$ correspond to eigenlines of $M$. If $\tau(f)\ne4$, there are two different eigenvalues $\mu_1,\mu_2$ and exactly two eigenlines. In a basis of eigenvectors $M$ is diagonal, so $f$ is conjugate to $z\mapsto\kappa z$ with $\kappa=\mu_1/\mu_2\ne1$. For this map $\tau=\frac{(\kappa+1)^2}\kappa=\kappa+\frac1\kappa+2$. The equation determines $\{\kappa,\kappa^{-1}\}$, because it is quadratic in $\kappa$ and the product of its roots is $1$. If $\tau(f)=4$, there is one eigenvalue. If there were two eigenlines, then $M$ would be a multiple of the unit matrix, and $f$ the identity. So there is exactly one fixed point. The map $z\mapsto z+1$ belongs to $\begin{pmatrix}1&1\\0&1\end{pmatrix}$, is not the identity and has $\tau=4$. By (a) it is conjugate to $f$.
+
+  *Step 4.* Part (c) holds. Put $s=\tau(f)-2$. The numbers $\kappa$ and $\kappa^{-1}$ are the roots of $X^2-sX+1$. If $|\kappa|=1$, then $s=\kappa+\bar\kappa=2\operatorname{Re}\kappa\in[-2,2]$, and $s\ne2$ because $\kappa\neq1$. Conversely let $s$ be real with $-2\le s<2$. Then the polynomial has real coefficients and a discriminant $s^2-4\le0$. So its roots are complex conjugates of each other, or they are equal and real. In both cases $\kappa^{-1}=\bar\kappa$, and $|\kappa|=1$. If $\kappa>0$ and $\kappa\ne1$, then $s=2+\frac{(\kappa-1)^2}\kappa>2$. Conversely if $s$ is real with $s>2$, then the discriminant is positive, the roots are real with product $1$ and sum $s>0$, and so they are positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.moebius
+requires:
+- atom: grp.linear.mobius-fixed-points-from-eigenlines
+  capability: apply
+  reason: Count fixed points by eigenlines.
+steps:
+- id: s1
+  output: Two matrices $M$ and $N$ of size $2$ over $F$ that are not multiples of the unit matrix and have the same
+    trace $t$ and the same determinant $\delta$ are conjugate by an invertible matrix over $F$.
+  title: Companion matrices
+- id: s2
+  output: Part (a) holds.
+  title: Any field
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The complex numbers
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The multiplier
+  after:
+  - s3

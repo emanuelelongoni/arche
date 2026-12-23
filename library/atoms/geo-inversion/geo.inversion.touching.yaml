@@ -1,0 +1,23 @@
+id: geo.inversion.touching
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Inversion as a reflection of vectors
+gist: Inversion acts on oriented circles as a reflection, and touching circles have inner product minus one.
+body: |-
+  Let $n$ be an oriented circle, and let $I$ be the inversion in $K_n$. Let $\sigma(x)=x-2\langle x,n\rangle n$ for $x\in E$.
+
+  (a) The map $\sigma$ is linear, $\sigma\circ\sigma$ is the identity, and $\langle\sigma(x),\sigma(y)\rangle=\langle x,y\rangle$. For every oriented circle $v$ the vector $\sigma(v)$ is an oriented circle, and $I$ maps $K_v$ onto $K_{\sigma(v)}$ and $D_v$ onto $D_{\sigma(v)}$.
+
+  (b) If $k,k'\ne0$ are the curvatures of the oriented circles $v,v'$ and $\delta$ is the distance of their centres, then with $s=1/k$ and $s'=1/k'$
+  $$\langle v,v'\rangle=\frac{s^2+s'^2-\delta^2}{2ss'}.$$
+
+  (c) If $K_v$ and $K_{v'}$ touch and $D_v\cap D_{v'}=\varnothing$, then $\langle v,v'\rangle=-1$, and $v+v'$ is a multiple of $p(z)$, where $z$ is the common point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.oriented
+  capability: read
+  reason: Know the vector of an oriented circle.

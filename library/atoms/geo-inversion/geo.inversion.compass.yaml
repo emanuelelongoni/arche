@@ -1,0 +1,37 @@
+id: geo.inversion.compass
+kind: definition
+cluster: geo-inversion
+status: draft
+title: Constructions with the compass alone
+gist: What a move with ruler and compass is, and what a move with the compass alone is.
+body: |-
+  Let $T\subseteq\mathbb C$ be a set of points.
+
+  *Figures over $T$*
+
+  A *circle over $T$* has as its centre a point of $T$ and as its radius the distance of two different points of $T$. A *line over $T$* passes through two different points of $T$.
+
+  *Moves*
+
+  A *compass move* adds to $T$ a common point of two different circles over $T$. A *move with ruler and compass* adds to $T$ a common point of two different figures over $T$, where each figure is a circle or a line.
+
+  *Constructible points*
+
+  Let $S\subseteq\mathbb C$ be a set with at least two points. A point is *constructible from $S$ with the compass alone* if it belongs to $S$ or is added by the last of finitely many compass moves that begin with $S$. In the same way we speak of points that are constructible from $S$ with ruler and compass.
+
+  With $S=\{0,1\}$ every point that can be marked by the rules in [[fld.draw.rules]] is constructible with ruler and compass. The circle centred at $a$ through $b\neq a$ has as its radius the distance of $a$ and $b$. No circle has the radius $0$ here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.draw.rules
+  capability: read
+  reason: Compare with the rules for ruler and compass.
+parts:
+- id: figures-over-t
+  title: Figures over $T$
+- id: moves
+  title: Moves
+- id: constructible-points
+  title: Constructible points

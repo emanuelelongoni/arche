@@ -1,0 +1,40 @@
+id: geo.inversion.steiner.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Make the two circles concentric
+gist: Between concentric circles all beads are equal and a chain moves by a fixed angle.
+body: |-
+  *Step 1.* The assertions hold if $K$ and $L$ have the same centre. Let it be $0$. A bead with centre $x$ and radius $s$ satisfies $|x|=R-s$ and $|x|=r+s$. So $s=\frac{R-r}2$ and $|x|=\frac{R+r}2$. Conversely all such circles are beads. Two beads with centres $\frac{R+r}2e^{i\theta}$ and $\frac{R+r}2e^{i\varphi}$ are neighbours if and only if the distance of the centres is $2s$, that is
+  $$(R+r)\Bigl|\sin\frac{\varphi-\theta}2\Bigr|=R-r.$$
+  Let $\alpha\in(0,\frac\pi2)$ be the angle with $\sin\alpha=\frac{R-r}{R+r}$. The condition says that $\varphi-\theta$ is $2\alpha$ or $-2\alpha$ up to multiples of $2\pi$. These two are different, because $0<4\alpha<2\pi$. This proves (a). In a chain the angle grows by $2\alpha$ in each step, or it falls by $2\alpha$ in each step. So $B_n=B_0$ if and only if $2n\alpha=2\pi q$ for an integer $q$. This condition does not contain the chain, and it gives $B_{n+j}=B_j$ for all $j$. This is (b). From $\alpha=\frac{\pi q}n$ and $0<\alpha<\frac\pi2$ we get $0<q<\frac n2$ and the equation in (c). Conversely such a $q$ gives $\frac{\pi q}n=\alpha$, because the sine is injective on $(0,\frac\pi2)$.
+
+  *Step 2.* If $K$ and $L$ have different centres, there is an inversion $I$ with a centre outside the closed disc of $K$ such that $I(K)$ and $I(L)$ have the same centre. By [[geo.inversion.coaxal]] there are two limiting points $z,z'$, and neither lies on $K$ or $L$. The point $\infty$ is not one of them, because otherwise the plane spanned by the two vectors contains $p(\infty)$, and $K$ and $L$ have the same centre. Let $J$ be an inversion with the centre $z$. By the proof of that theorem $J(K)$ and $J(L)$ have the same centre $a$. The plane of their vectors contains $p(a)$ and $p(\infty)$, because a circle with centre $a$ and curvature $k$ has the vector $kp(a)-\frac1kp(\infty)$. So $J(z')=a$ and $J(z)=\infty$. These two points are separated by the ring between $J(K)$ and $J(L)$, and neither lies in the closed ring. Hence $z$ and $z'$ do not lie in the closed ring between $K$ and $L$, and one of them lies in the disc of $L$ and the other outside the closed disc of $K$. Take the one outside as the centre of $I$.
+
+  *Step 3.* The assertions hold in general. If $K$ and $L$ have the same centre, this is Step 1. Otherwise let $I$ be the inversion in Step 2. Let $D$ be the open disc of $K$. The centre of $I$ is not in the closure of $D$, so $I(D)$ is the open disc of $I(K)$. The same holds for every open disc contained in $D$. So $I$ sends $L$ to a circle whose closed disc lies in the open disc of $I(K)$. It sends beads to beads, neighbours to neighbours and chains to chains, because it is a bijection and touching means one common point. The centre of $I$ is $I(\infty)$, and it is not in the closed disc of $I(K)$, since $\infty$ is not in the closed disc of $K$. So $I=I^{-1}$ also sends the beads between $I(K)$ and $I(L)$ to beads between $K$ and $L$. Parts (a) and (b) follow from Step 1. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.steiner
+requires:
+- atom: geo.inversion.coaxal
+  capability: apply
+  reason: Find an inversion that makes two disjoint circles concentric.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Follow discs and touching circles under an inversion.
+steps:
+- id: s1
+  output: The assertions hold if $K$ and $L$ have the same centre.
+  title: Concentric circles
+- id: s2
+  output: If $K$ and $L$ have different centres, there is an inversion $I$ with a centre outside the closed disc
+    of $K$ such that $I(K)$ and $I(L)$ have the same centre.
+  title: An inversion with its centre outside
+- id: s3
+  output: The assertions hold in general.
+  title: The general case
+  after:
+  - s1
+  - s2

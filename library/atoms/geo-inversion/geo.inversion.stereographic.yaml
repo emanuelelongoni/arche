@@ -1,0 +1,30 @@
+id: geo.inversion.stereographic
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Stereographic projection
+gist: The sphere without its north pole is the plane, with circles, angles and an explicit formula for distances.
+body: |-
+  Let $S=\{(x,y,t)\in\mathbb R^3:x^2+y^2+t^2=1\}$ and $N=(0,0,1)$. Define $\varphi\colon S\to\hat{\mathbb C}$ by
+  $$\varphi(x,y,t)=\frac{x+iy}{1-t}\quad\text{for }(x,y,t)\ne N,\qquad\varphi(N)=\infty.$$
+  For $P\ne N$ the points $N$, $P$ and $(\operatorname{Re}\varphi(P),\operatorname{Im}\varphi(P),0)$ lie on a line.
+
+  (a) The map $\varphi$ is a bijection, and for $z\in\mathbb C$
+  $$\varphi^{-1}(z)=\frac{1}{1+|z|^2}\bigl(2\operatorname{Re}z,\ 2\operatorname{Im}z,\ |z|^2-1\bigr).$$
+
+  (b) For $z,w\in\mathbb C$ the distances in $\mathbb R^3$ are
+  $$|\varphi^{-1}(z)-\varphi^{-1}(w)|=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}},\qquad|\varphi^{-1}(z)-N|=\frac2{\sqrt{1+|z|^2}}.$$
+
+  (c) A *circle on $S$* is the intersection of $S$ with a plane that contains more than one point. The map $\varphi$ gives a bijection between the circles on $S$ and the generalised circles. The circles through $N$ belong to the lines.
+
+  (d) The derivative of $\varphi^{-1}$ at $z\in\mathbb C$ multiplies all lengths by $\frac2{1+|z|^2}$. So $\varphi^{-1}$ preserves the unsigned angle between two directions.
+
+  (e) The reflection $(x,y,t)\mapsto(x,y,-t)$ of $S$ corresponds under $\varphi$ to the inversion in the unit circle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Know the extended plane and generalised circles.

@@ -1,0 +1,47 @@
+id: geo.inversion.circles.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: A fractional linear map after a reflection
+gist: Inversion is complex conjugation followed by a fractional linear map, and both factors are understood.
+body: |-
+  *Step 1.* Part (a) holds. For $z\in\mathbb C\setminus\{c\}$ we have $\overline{I(z)-c}=r^2/(z-c)$, so $I(I(z))=c+(z-c)=z$. The points $c$ and $\infty$ are exchanged. The equation $I(z)=z$ means $|z-c|^2=r^2$. For $z,w\in\mathbb C\setminus\{c\}$,
+  $$\overline{I(z)-I(w)}=\frac{r^2}{z-c}-\frac{r^2}{w-c}=\frac{r^2(w-z)}{(z-c)(w-c)}.$$
+  Take absolute values.
+
+  *Step 2.* Part (b) holds. We have $I(z)=g(\bar z)$ with the fractional linear map $g(z)=\frac{cz+r^2-c\bar c}{z-\bar c}$, whose determinant is $-r^2\ne0$. The reflection $z\mapsto\bar z$ sends circles to circles and lines to lines, and $g$ sends generalised circles to generalised circles. So $I$ does. A generalised circle is a line if and only if it contains $\infty$, and $I$ exchanges $c$ and $\infty$. This gives the kinds of the images. A line through $c$ goes to itself because $I$ preserves each line through $c$. Now let $K$ be the circle with centre $a$ and radius $s\ne|a-c|$. Put $d=a-c$. A point $z\ne c$ with $\zeta=I(z)-c$ satisfies $z-c=r^2/\bar\zeta$. It lies on $K$ if and only if $|r^2-d\bar\zeta|^2=s^2|\zeta|^2$, that is
+  $$(|d|^2-s^2)|\zeta|^2-2r^2\operatorname{Re}(\bar d\zeta)+r^4=0.$$
+  Divide by $D=|d|^2-s^2$ and complete the square. This becomes $\left|\zeta-\frac{r^2d}{D}\right|^2=\frac{r^4|d|^2}{D^2}-\frac{r^4}{D}=\frac{r^4s^2}{D^2}$, as claimed.
+
+  *Step 3.* Parts (c) and (d) hold. Conjugation replaces a cross ratio by its conjugate, as the formula shows, and $g$ preserves cross ratios. This is (c). For (d) let $h$ be the fractional linear map that sends $z_1,z_2,z_3$ to $\infty,0,1$. The only generalised circle through $\infty,0,1$ is $\mathbb R\cup\{\infty\}$. So $z_1,\ldots,z_4$ lie on a generalised circle if and only if $h(z_4)\in\mathbb R\cup\{\infty\}$. Here $h(z_4)=\operatorname{cr}(z_1,z_2,z_3,z_4)$, and it is not $\infty$ because $z_4\ne z_1$.
+
+  *Step 4.* Part (e) holds. For small $h\ne0$ the formula in Step 1 gives
+  $$I(z+h)-I(z)=\frac{-r^2\,\bar h}{\overline{(z+h-c)}\;\overline{(z-c)}},$$
+  and this differs from $-r^2\bar h/\overline{(z-c)}^{\,2}$ by an error that is small compared with $|h|$. The derivative is conjugation followed by the multiplication with a complex number different from $0$. Conjugation preserves the unsigned angle between two directions and reverses the orientation. The multiplication preserves both. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.circles
+requires:
+- atom: geo.projective.mobius-circles
+  capability: apply
+  reason: Fractional linear maps send generalised circles to generalised circles.
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: Use that fractional linear maps preserve the cross ratio.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Distances
+- id: s2
+  output: Part (b) holds.
+  title: Generalised circles
+- id: s3
+  output: Parts (c) and (d) hold.
+  title: Cross ratios
+  after:
+  - s2
+- id: s4
+  output: Part (e) holds.
+  title: Angles

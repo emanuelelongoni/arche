@@ -1,0 +1,44 @@
+id: geo.inversion.ptolemy.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: The angles at which one sees the diagonal
+gist: Positivity of one complex number says at once that the four points are concyclic and that b and d are separated.
+body: |-
+  *Step 1.* Equality holds if and only if there is a number $q>0$ with $u=-qv$, where
+  $$u=\frac{a-b}{c-b},\qquad v=\frac{a-d}{c-d}.$$
+  By [[geo.plane.ptolemy]] equality holds if and only if $\frac{(a-b)(c-d)}{(b-c)(a-d)}$ is a positive real number. This number is $-u/v$. It is also $-\operatorname{cr}(d,b,c,a)$.
+
+  *Step 2.* The points $b$ and $d$ lie on different sides of the line $\ell$ through $a$ and $c$ if and only if $\operatorname{Im}u$ and $\operatorname{Im}v$ have different signs and neither is $0$. For $z\in\mathbb C$ put
+  $$s(z)=\operatorname{Im}\bigl((a-z)\overline{(c-z)}\bigr)=\operatorname{Im}(a\bar c-a\bar z-z\bar c).$$
+  This is a real polynomial of degree at most $1$ in the real and imaginary part of $z$. It vanishes at $a$ and at $c$, so it vanishes on $\ell$. At $z=a+i(c-a)$ its value is $\operatorname{Im}\bigl(-i(c-a)\overline{(1-i)(c-a)}\bigr)=-|c-a|^2\ne0$. So it vanishes on $\ell$ only and has different signs on the two sides. Moreover $\operatorname{Im}u=s(b)/|c-b|^2$ and $\operatorname{Im}v=s(d)/|c-d|^2$.
+
+  *Step 3.* The condition in Step 1 holds if and only if case (a) or case (b) occurs. First let $u=-qv$ with $q>0$. If $\operatorname{Im}v\ne0$, then $\operatorname{Im}u$ has the other sign, so $b$ and $d$ lie on different sides of $\ell$. The cross ratio $\operatorname{cr}(d,b,c,a)=-q$ is real. So the four points lie on a generalised circle, and it is not a line because $b\notin\ell$. This is case (a). If $\operatorname{Im}v=0$, then $\operatorname{Im}u=0$ too, and all four points lie on $\ell$. A point $z$ of $\ell$ different from $a$ and $c$ lies between them if and only if $(a-z)/(c-z)$ is negative. Since $u$ and $v$ have different signs, this holds for exactly one of $b$ and $d$. This is case (b).
+
+  Conversely, in case (b) the numbers $u$ and $v$ are real with different signs, so $q=-u/v>0$. In case (a) the cross ratio is real, so $q=-u/v$ is real and not $0$. From $\operatorname{Im}u=-q\operatorname{Im}v$ and the different signs we get $q>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.ptolemy
+requires:
+- atom: geo.plane.ptolemy
+  capability: apply
+  reason: Replace equality by the condition that q is positive.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Four points with a real cross ratio lie on a generalised circle.
+steps:
+- id: s1
+  output: Equality holds if and only if there is a number $q>0$ with $u=-qv$, where $u=\frac{a-b}{c-b},\qquad v=\frac{a-d}{c-d}$.
+  title: The condition
+- id: s2
+  output: The points $b$ and $d$ lie on different sides of the line $\ell$ through $a$ and $c$ if and only if $\operatorname{Im}u$
+    and $\operatorname{Im}v$ have different signs and neither is $0$.
+  title: Sides of the line
+- id: s3
+  output: The condition in Step 1 holds if and only if case (a) or case (b) occurs.
+  title: The two cases
+  after:
+  - s1
+  - s2

@@ -1,0 +1,53 @@
+id: geo.inversion.touching.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Follow the points
+gist: The reflection sends the vector of a point to a positive multiple of the vector of its image.
+body: |-
+  *Step 1.* The map $\sigma$ is linear, is its own inverse and preserves the form. We have $\langle n,n\rangle=1$. So $\langle\sigma(x),n\rangle=-\langle x,n\rangle$ and $\sigma(\sigma(x))=x$. Further $\langle\sigma(x),\sigma(y)\rangle=\langle x,y\rangle-4\langle x,n\rangle\langle y,n\rangle+4\langle x,n\rangle\langle y,n\rangle=\langle x,y\rangle$.
+
+  *Step 2.* For every $z\in\hat{\mathbb C}$ there is $\lambda>0$ with $\sigma(p(z))=\lambda\,p(I(z))$. Let $n=(k,w,m)$. A vector $(1,\zeta,\mu)$ with $|\zeta|^2-\mu=0$ is $p(\zeta)$. Since $\sigma$ preserves the form, it is enough to find the first two entries of $\sigma(p(z))$ when the first is positive. For $z\in\mathbb C$ put $f=-2\langle p(z),n\rangle$. Then $\sigma(p(z))=p(z)+fn$ has the first entries $1+fk$ and $z+fw$.
+
+  If $k=0$, then $f=m-2\operatorname{Re}(\bar wz)$ and $\lambda=1$, and $z+fw$ is the mirror image of $z$ in the line $\operatorname{Re}(\bar wz)=\frac m2$. Also $\sigma(p(\infty))=p(\infty)$, because $\langle p(\infty),n\rangle=0$.
+
+  If $k\ne0$, let $c=w/k$ and $r=1/|k|$. Then $f=k(|z-c|^2-r^2)$ and $1+fk=k^2|z-c|^2$. For $z\ne c$ this is positive. The second entry divided by the first is
+  $$\frac{z+k^2(|z-c|^2-r^2)c}{k^2|z-c|^2}=c+\frac{r^2(z-c)}{|z-c|^2}=I(z).$$
+  For $z=\infty$ we have $-2\langle p(\infty),n\rangle=k$ and $\sigma(p(\infty))=(k^2,kw,1+km)=k^2p(c)$, because $1+km=|w|^2$. Apply $\sigma$ again: $\sigma(p(c))=k^{-2}p(\infty)$.
+
+  *Step 3.* Part (a) holds. By Step 1, $\langle\sigma(v),\sigma(v)\rangle=1$. By Steps 1 and 2 the numbers $\langle v,p(z)\rangle$ and $\langle\sigma(v),p(I(z))\rangle$ have the same sign. So $z\in D_v$ if and only if $I(z)\in D_{\sigma(v)}$, and the same holds for $K_v$ and $K_{\sigma(v)}$. The map $I$ is a bijection.
+
+  *Step 4.* Part (b) holds. Let $a,a'$ be the centres. Then $w=ka$ and $m=k(|a|^2-s^2)$, and similarly for $v'$. So
+  $$\langle v,v'\rangle=kk'\Bigl(\operatorname{Re}(a\bar a')-\tfrac12(|a'|^2-s'^2)-\tfrac12(|a|^2-s^2)\Bigr)=\frac{kk'}2(s^2+s'^2-|a-a'|^2).$$
+
+  *Step 5.* Part (c) holds. If the common point is $z\in\mathbb C$, take for $I$ an inversion in a circle with centre $z$. By (a) the numbers and the relations in (c) do not change if we replace the two oriented circles by their images, and $p(z)$ goes to a multiple of $p(\infty)$. So we may assume that the common point is $\infty$. Then $v=(0,w,m)$ and $v'=(0,w',m')$, and the two lines are parallel, so $w'=\pm w$. If $w'=w$, then the interiors are half-planes of the same direction and have common points. So $w'=-w$ and $\langle v,v'\rangle=-|w|^2=-1$. Moreover $v+v'=(0,0,m+m')=(m+m')\,p(\infty)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.touching
+requires:
+- atom: geo.inversion.map
+  capability: apply
+  reason: Compare with the formula for inversion.
+steps:
+- id: s1
+  output: The map $\sigma$ is linear, is its own inverse and preserves the form.
+  title: The reflection
+- id: s2
+  output: For every $z\in\hat{\mathbb C}$ there is $\lambda>0$ with $\sigma(p(z))=\lambda\,p(I(z))$.
+  title: Points go to points
+- id: s3
+  output: Part (a) holds.
+  title: Circles go to circles
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The formula with centres
+- id: s5
+  output: Part (c) holds.
+  title: Touching
+  after:
+  - s3

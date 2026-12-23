@@ -1,0 +1,23 @@
+id: geo.inversion.steiner
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Steiner's porism
+gist: Whether a ring of circles between two circles closes does not depend on where it starts.
+body: |-
+  Let $K$ and $L$ be circles such that the closed disc of $L$ lies in the open disc of $K$. A *bead* is a circle of positive radius that touches $K$ and $L$ and whose open disc lies in the disc of $K$ and outside the disc of $L$. Two beads are *neighbours* if they touch and their open discs are disjoint. A *chain* is a sequence $B_0,B_1,B_2,\ldots$ of beads such that $B_j$ and $B_{j+1}$ are neighbours for $j\ge0$ and $B_{j+1}\ne B_{j-1}$ for $j\ge1$.
+
+  (a) Every bead has exactly two neighbours. So for each bead $B_0$ and each neighbour $B_1$ of $B_0$ there is exactly one chain that begins with $B_0,B_1$.
+
+  (b) (Steiner) Let $n\ge1$. If $B_n=B_0$ holds for one chain, then every chain satisfies $B_{n+j}=B_j$ for all $j\ge0$.
+
+  (c) If $K$ and $L$ have the same centre and the radii $R>r$, then the chains satisfy $B_n=B_0$ if and only if there is an integer $q$ with $0<q<\frac n2$ and
+  $$\sin\frac{\pi q}n=\frac{R-r}{R+r}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Know when circles touch.

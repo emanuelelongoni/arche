@@ -1,0 +1,39 @@
+id: geo.inversion.miquel.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: A product of four cross ratios
+gist: Four cross ratios multiply to the product of the last two, so if five are real, the sixth is real.
+body: |-
+  *Step 1.* Part (a) holds. Some point of $\mathbb C$ is different from the eight points. A fractional linear map sends it to $\infty$. It sends generalised circles to generalised circles. So we may assume that all eight points are in $\mathbb C$. For different $a,b,c,d\in\mathbb C$ put
+  $$[a,b;c,d]=\frac{(a-c)(b-d)}{(a-d)(b-c)}.$$
+  This is $\operatorname{cr}(d,c,b,a)$. So it is not $0$, and it is real if and only if $a,b,c,d$ lie on a generalised circle. We have the identity
+  $$\frac{[z_1,w_2;z_2,w_1]\,[z_3,w_4;z_4,w_3]}{[z_2,w_3;z_3,w_2]\,[z_4,w_1;z_1,w_4]}=[z_1,z_3;z_2,z_4]\,[w_1,w_3;w_2,w_4].$$
+  To see it, write out the left side. The differences $z_j-w_j$ occur in the numerator as $(z_2-w_2)(w_3-z_3)(z_4-w_4)(w_1-z_1)$ and in the denominator as $(z_1-w_1)(w_2-z_2)(z_3-w_3)(w_4-z_4)$. These products are equal, because there are four changes of sign. What remains is
+  $$\frac{(z_1-z_2)(z_3-z_4)}{(z_2-z_3)(z_4-z_1)}\cdot\frac{(w_2-w_1)(w_4-w_3)}{(w_3-w_2)(w_1-w_4)},$$
+  and this is the right side. The four cross ratios on the left are real by hypothesis, and so is $[z_1,z_3;z_2,z_4]$. None of them is $0$. So $[w_1,w_3;w_2,w_4]$ is real, and $w_1,w_2,w_3,w_4$ lie on a generalised circle.
+
+  *Step 2.* Part (b) holds. Put
+  $$z_1=\infty,\quad z_2=a,\quad z_3=f,\quad z_4=b,\quad w_1=c,\quad w_2=e,\quad w_3=m,\quad w_4=d.$$
+  These points are different, because $d,e,f$ lie on different sides of the triangle and are not vertices. The sets $\{\infty,a,c,e\}$, $\{b,\infty,d,c\}$ and $\{\infty,a,f,b\}$ lie on the three lines. The sets $\{a,f,e,m\}$ and $\{f,b,m,d\}$ lie on the two given circles. So by (a) the points $c,e,m,d$ lie on a generalised circle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.miquel
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Four points lie on a generalised circle exactly if their cross ratio is real.
+- atom: geo.projective.mobius-circles
+  capability: apply
+  reason: Move the point at infinity without changing the hypotheses.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite points
+- id: s2
+  output: Part (b) holds.
+  title: The triangle
+  after:
+  - s1

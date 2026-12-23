@@ -1,0 +1,43 @@
+id: geo.inversion.descartes.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Invert the table of inner products
+gist: The four vectors form a basis whose inner products are known, and the inverse table contains Descartes' equation.
+body: |-
+  *Step 1.* The matrix $G=(\langle v_i,v_j\rangle)$ is $2E-U$, where $E$ is the unit matrix and $U$ is the matrix with all entries $1$. The diagonal entries are $1$, and the others are $-1$ by [[geo.inversion.touching]]. From $U^2=4U$ we get $(2E-U)(\frac12E-\frac14U)=E$. So $G$ is invertible and $G^{-1}=\frac12E-\frac14U$.
+
+  *Step 2.* Parts (a) and (b) hold. Write $w_j=x_j+iy_j$. Let $V$ be the real matrix with the rows $(k_j,x_j,y_j,m_j)$, and let $Q$ be the matrix of the form in these coordinates. Then $VQV^T=G$. So $V$ and $Q$ are invertible, and $V^TG^{-1}V=Q^{-1}$. The entry of $Q$ is $1$ at the two middle places of the diagonal and $-\frac12$ at the two corners off the diagonal. So $Q^{-1}$ has the same shape with $-2$ in place of $-\frac12$. For two columns $e=(e_j)$ and $f=(f_j)$ of $V$ the entry of $V^TG^{-1}V$ is $\frac12\sum e_jf_j-\frac14\sum e_j\sum f_j$. With $e=f=(k_j)$ the entry of $Q^{-1}$ is $0$. This is (a). The entries for $(x,x)$, $(y,y)$ and $(x,y)$ are $1$, $1$ and $0$. Therefore
+  $$\tfrac12\sum w_j^2-\tfrac14\Bigl(\sum w_j\Bigr)^2=1-1+2i\cdot0=0,$$
+  and this is (b).
+
+  *Step 3.* Part (c) holds. Put $n=\frac12(v_4-v_1-v_2-v_3)$. By Step 1, $\langle n,v_1\rangle=\frac12(-1-1+1+1)=0$, and in the same way $\langle n,v_2\rangle=\langle n,v_3\rangle=0$. Further $\langle n,v_4\rangle=\frac12(1+3)=2$, and so $\langle n,n\rangle=\frac12\langle n,v_4\rangle=1$. So $n$ is an oriented circle, and the reflection $\sigma(x)=x-2\langle x,n\rangle n$ fixes $v_1,v_2,v_3$ and sends $v_4$ to $v_4-4n=v_4'$. By [[geo.inversion.touching]] the inversion in $K_n$ sends the circles and interiors of $v_1,v_2,v_3,v_4$ to those of $v_1,v_2,v_3,v_4'$. It is a bijection of $\hat{\mathbb C}$. So touching and disjoint interiors are preserved. If $z$ is the common point of $K_{v_1}$ and $K_{v_2}$, then $v_1+v_2=\lambda p(z)$ with $\lambda\in\mathbb R$. Here $\lambda\ne0$, because $K_{v_1}\ne K_{v_2}$. So $\langle n,p(z)\rangle=0$ and $z\in K_n$, and the same holds for the other two pairs. If two of the three points were equal, then this point would lie on all three circles. Move it to $\infty$ by an inversion. Then there are three pairwise disjoint half-planes whose boundaries are parallel. This is impossible, because two of the half-planes have the same direction.
+
+  *Step 4.* Part (d) holds. By (c) the new four circles satisfy the hypothesis again. The curvature of $v_4'$ is $2(k_1+k_2+k_3)-k_4$. So if the four curvatures are integers, the new four are integers. The same holds if another circle is exchanged. Use induction on the number of exchanges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.descartes
+requires:
+- atom: geo.inversion.touching
+  capability: apply
+  reason: Touching circles with disjoint interiors have inner product -1, and inversions act as reflections.
+steps:
+- id: s1
+  output: The matrix $G=(\langle v_i,v_j\rangle)$ is $2E-U$, where $E$ is the unit matrix and $U$ is the matrix
+    with all entries $1$.
+  title: The table
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The two equations
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The exchange
+- id: s4
+  output: Part (d) holds.
+  title: Integers
+  after:
+  - s3

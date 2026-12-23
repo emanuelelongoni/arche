@@ -1,0 +1,28 @@
+id: geo.inversion.descartes
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Four circles that touch each other
+gist: Descartes' equation for the four curvatures, the same equation for the centres, and packings with integer
+  curvatures.
+body: |-
+  Let $v_j=(k_j,w_j,m_j)$ for $j=1,2,3,4$ be oriented circles such that each two of the circles $K_{v_j}$ touch and the four interiors are pairwise disjoint. For $k_j\ne0$ the number $w_j$ is $k_j$ times the centre.
+
+  (a) (Descartes) $(k_1+k_2+k_3+k_4)^2=2(k_1^2+k_2^2+k_3^2+k_4^2)$.
+
+  (b) $(w_1+w_2+w_3+w_4)^2=2(w_1^2+w_2^2+w_3^2+w_4^2)$.
+
+  (c) Put $v_4'=2(v_1+v_2+v_3)-v_4$. Then $v_1,v_2,v_3,v_4'$ are again four oriented circles whose circles touch pairwise and whose interiors are pairwise disjoint. The three points at which two of the circles $K_{v_1},K_{v_2},K_{v_3}$ touch are different, and $K_{v_4'}$ is the image of $K_{v_4}$ under the inversion in the generalised circle through these points.
+
+  (d) If $k_1,k_2,k_3,k_4$ are integers, then all circles that arise by repeating the exchange in (c), each time for any one of the four circles, have integers as curvatures.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.oriented
+  capability: read
+  reason: Give curvature and interior of an oriented circle.
+- atom: geo.inversion.map
+  capability: read
+  reason: Know when circles touch and what inversion is.

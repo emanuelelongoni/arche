@@ -1,0 +1,45 @@
+id: geo.inversion.false-centre.witness
+kind: witness
+cluster: geo-inversion
+status: draft
+title: The circle through 1 and 3
+gist: Its image has the diameter from 1/3 to 1, and the middle of it is not 1/2.
+body: |-
+  *The example*
+
+  Let $I(z)=1/\bar z$ be the inversion in the unit circle, and let $K$ be the circle with centre $2$ and radius $1$.
+
+  *Why it refutes the claim*
+
+  *Step 1.* The centre of $K$ goes to $\frac12$, and the centre of $I(K)$ is $\frac23$. The first is $I(2)$. By the formula for the image, with $|a-c|^2-s^2=4-1=3$, the circle $I(K)$ has the centre $\frac23$ and the radius $\frac13$. It has the diameter from $I(3)=\frac13$ to $I(1)=1$.
+
+  *Step 2.* The claim fails for every circle $K$ whose centre $a$ is not $c$. Let $s$ be the radius of $K$ and $r$ that of the circle of inversion. The centre of the image and the image of the centre are
+  $$c+\frac{r^2(a-c)}{|a-c|^2-s^2}\qquad\text{and}\qquad c+\frac{r^2(a-c)}{|a-c|^2},$$
+  and they are different because $a\ne c$ and $s>0$. If $a=c$, then the centre goes to $\infty$, which is not a centre. So the claim is never true.
+
+  *What is true instead*
+
+  The centre of $I(K)$ is $I(n)$, where $n$ is the image of $c$ under the inversion in $K$. If $a\neq c$, then $n=a+\frac{s^2(c-a)}{|c-a|^2}$, so $n-c=(a-c)\,\frac{|a-c|^2-s^2}{|a-c|^2}$, and $I(n)$ is the centre found in Step 2. If $a=c$, then $n=\infty$ and $I(n)=c$, which is the centre of $I(K)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.inversion.false-centre
+requires:
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Compute the centre of an image.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: what-is-true-instead
+  title: What is true instead
+steps:
+- id: s1
+  output: The centre of $K$ goes to $\frac12$, and the centre of $I(K)$ is $\frac23$.
+  title: The two centres
+- id: s2
+  output: The claim fails for every circle $K$ whose centre $a$ is not $c$.
+  title: All other circles

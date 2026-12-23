@@ -1,0 +1,21 @@
+id: geo.inversion.false-centre
+kind: refuted-claim
+cluster: geo-inversion
+status: draft
+title: The centre goes to the centre
+gist: Inversion sends circles to circles, so one expects that it also sends their centres to centres.
+body: |-
+  *The claim*
+
+  Let $I$ be the inversion in a circle with centre $c$, and let $K$ be a circle that does not pass through $c$. Then $I$ sends the centre of $K$ to the centre of the circle $I(K)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.circles
+  capability: read
+  reason: Compare with the formula for the centre of the image.
+parts:
+- id: the-claim
+  title: The claim

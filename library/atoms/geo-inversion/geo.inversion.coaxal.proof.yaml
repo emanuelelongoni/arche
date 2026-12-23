@@ -1,0 +1,48 @@
+id: geo.inversion.coaxal.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: The form on a plane
+gist: The three types correspond to the number of isotropic lines in the plane spanned by the two vectors.
+body: |-
+  *Step 1.* Part (a) holds. The circle $K_1$ has infinitely many points and is not contained in $K_2$, because two generalised circles with three common points are equal. Choose $z\in K_1\setminus K_2$ with $z\ne\infty$. An inversion in a circle with centre $z$ changes neither $g$ nor the number of common points. After it $K_1$ is a line and $K_2$ does not contain $\infty$, so it is a circle. Let $v_1=(0,w,m)$ with $|w|=1$, and let $K_2$ have the centre $a$ and the curvature $k\neq0$. Then $v_2=(k,ka,m_2)$ and
+  $$g=k\Bigl(\operatorname{Re}(\bar wa)-\frac m2\Bigr).$$
+  The bracket is up to its sign the distance of $a$ from the line $K_1$. So $|g|$ is this distance divided by the radius of $K_2$. The line has two, one or no common points with the circle if this quotient is less than, equal to or greater than $1$.
+
+  *Step 2.* Let $u=(k,w,m)\ne0$ and $z\in\hat{\mathbb C}$ satisfy $\langle u,p(z)\rangle=0$. Then $\langle u,u\rangle\ge0$, and equality holds only if $u$ is a multiple of $p(z)$. If $z\in\mathbb C$, then $m=2\operatorname{Re}(\bar wz)-k|z|^2$ and $\langle u,u\rangle=|w|^2-km=|w-kz|^2$. If this is $0$, then $w=kz$ and $m=k|z|^2$. If $z=\infty$, then $k=0$ and $\langle u,u\rangle=|w|^2$, and if this is $0$, then $u=(0,0,m)$. Moreover every $u\ne0$ with $\langle u,u\rangle=0$ is a multiple of some $p(z)$. For $k\ne0$ take $z=w/k$, and for $k=0$ we have $w=0$ and take $z=\infty$.
+
+  *Step 3.* Part (c) holds. The vectors $v_1$ and $v_2$ are linearly independent, because oriented circles that are multiples of each other differ only by a sign and $K_1\ne K_2$. Since $z$ is not on both circles, the vectors $u\in P$ with $\langle u,p(z)\rangle=0$ form a line $\mathbb Ru_0$. By Step 2 there are two cases. If $\langle u_0,u_0\rangle>0$, then the line contains exactly two oriented circles $\pm u$, and $K_u$ is the only member of the pencil through $z$. Here $p(z)\notin P$, because $p(z)$ would be a multiple of $u_0$. If $\langle u_0,u_0\rangle=0$, then $z$ is on no member and $p(z)\in P$.
+
+  It remains to count the points $z$ with $p(z)\in P$ that are not on both circles. For $x,y\in\mathbb R$ we have
+  $$\langle xv_1+yv_2,xv_1+yv_2\rangle=x^2+2gxy+y^2.$$
+  If $|g|<1$, this vanishes only for $x=y=0$, and there is no such $z$. If $|g|=1$, it is $(x+gy)^2$, so $p(z)$ is a multiple of $v_1-gv_2$. This vector is orthogonal to $v_1$ and to $v_2$, so $z$ is on both circles. If $|g|>1$, the form vanishes on exactly two lines in $P$. By Step 2 they are spanned by $p(z)$ and $p(z')$ with $z\ne z'$. Neither point is on both circles, because by (a) these have no common point.
+
+  *Step 4.* Part (b) holds. If $|g|\le1$, there is a common point $z$. Let $J$ be the identity if $z=\infty$ and otherwise an inversion in a circle with centre $z$. Then $J(K_1)$ and $J(K_2)$ are two different lines. By (a) and because $J$ preserves the number of common points, they cross in $\mathbb C$ if $|g|<1$ and are parallel if $|g|=1$. If $|g|>1$, let $z$ be a limiting point and choose $J$ in the same way. Then the plane spanned by the vectors $v_1'$ and $v_2'$ of $J(K_1)$ and $J(K_2)$ contains $p(\infty)=(0,0,1)$. The point $z$ is on neither circle, because by (c) it is on no member of the pencil. So $J(K_1)$ and $J(K_2)$ do not contain $\infty$, and they are circles. Since $v_1'$ and $p(\infty)$ span the plane, $v_2'=xv_1'+yp(\infty)$ with $x\ne0$. The first two entries of $v_2'$ are $x$ times those of $v_1'$. Their quotient is the centre, so both circles have the same centre. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.coaxal
+requires:
+- atom: geo.inversion.touching
+  capability: apply
+  reason: Move circles by inversions without changing the form.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Counting common points
+- id: s2
+  output: Let $u=(k,w,m)\ne0$ and $z\in\hat{\mathbb C}$ satisfy $\langle u,p(z)\rangle=0$.
+  title: Orthogonal vectors
+- id: s3
+  output: Part (c) holds.
+  title: Limiting points
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Normal forms
+  after:
+  - s1
+  - s3

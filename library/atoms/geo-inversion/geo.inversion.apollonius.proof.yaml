@@ -1,0 +1,55 @@
+id: geo.inversion.apollonius.proof
+kind: proof
+cluster: geo-inversion
+status: draft
+title: Subtract the equations
+gist: Differences of the equations are linear, so the centre moves on a line as the radius changes.
+body: |-
+  *Step 1.* Part (a) holds. Let $\delta=|x-a_i|$. Two different circles with radii $\rho$ and $r_i$ and the distance $\delta$ of the centres have exactly one common point if and only if $\delta=\rho+r_i$ or $\delta=|\rho-r_i|$. In the second case $\delta>0$ holds automatically, because $\delta=0$ gives $\rho=r_i$ and $C=K_i$. The two equations are (1) for $\varepsilon_i=1$ and $\varepsilon_i=-1$. They cannot both hold, because $(\rho+r_i)^2-(\rho-r_i)^2=4\rho r_i>0$.
+
+  *Step 2.* Part (b) holds. Subtract the equations (1) for $i=2$ and $i=3$ from the one for $i=1$. This gives
+  $$2\operatorname{Re}\bigl(\overline{(a_i-a_1)}\,x\bigr)=|a_i|^2-|a_1|^2+r_1^2-r_i^2+2\rho(\varepsilon_1r_1-\varepsilon_ir_i)\qquad(i=2,3).$$
+  Since $a_2-a_1$ and $a_3-a_1$ are linearly independent over $\mathbb R$, these two linear equations have exactly one solution $x$ for each $\rho$, and $x=p+\rho q$ with $p,q\in\mathbb C$ that depend only on the data. Put this into (1) for $i=1$. We get an equation of degree at most $2$ for $\rho$. It has at most two solutions, unless all its coefficients are $0$. Suppose that they are $0$. Then (1) holds for all $\rho\in\mathbb R$ with $x=p+\rho q$ and for $i=1,2,3$. Compare the coefficients:
+  $$|q|^2=1,\qquad\operatorname{Re}\bigl(\bar q(p-a_i)\bigr)=\varepsilon_ir_i,\qquad|p-a_i|^2=r_i^2.$$
+  So $|\operatorname{Re}(\bar q(p-a_i))|=|\bar q(p-a_i)|$. Hence $\bar q(p-a_i)$ is real, and $a_i$ lies on the line $p+\mathbb Rq$ for $i=1,2,3$. This contradicts the hypothesis.
+
+  *Step 3.* At most eight circles touch the three circles. If $(x,\rho)$ solves (1) for the signs $\varepsilon_i$, then $(x,-\rho)$ solves (1) for the signs $-\varepsilon_i$. So for each circle that touches $K_1,K_2,K_3$ there is a solution $(x,\pm\rho)$ for a choice of signs with $\varepsilon_1=1$. There are four such choices, each with at most two solutions, and a solution determines the circle.
+
+  *Step 4.* For the centres $0,4,4i$ and the radii $1$ there are exactly eight such circles. Let $\varepsilon_1=1$, and let $e_i=\frac12(1-\varepsilon_i)\in\{0,1\}$ for $i=2,3$. Put $e=e_2+e_3$. The linear equations give $x=(2+\frac\rho2e_2)+i(2+\frac\rho2e_3)$. Then (1) for $i=1$ becomes $8+2\rho e+\frac{\rho^2}4e=(\rho+1)^2$, that is
+  $$\Bigl(1-\frac e4\Bigr)\rho^2+2(1-e)\rho-7=0,\qquad e\in\{0,1,2\}.$$
+  The product of the roots is negative, so there are two real roots, and neither is $0$. This gives eight solutions with $\varepsilon_1=1$. For each of them the circle $C$ with centre $x$ and radius $|\rho|$ satisfies (1), with the signs $\varepsilon_i$ if $\rho>0$ and $-\varepsilon_i$ if $\rho<0$. Neither $\rho=1$ nor $\rho=-1$ is a root, because the left side is then $-6-\frac e4\pm2(1-e)$, which is negative in all cases. So $|\rho|\neq1$, $C\ne K_i$, and $C$ touches $K_1,K_2,K_3$ by (a). The eight circles are different, because the signs belonging to a circle are determined by (a). They tell whether $\rho$ is positive or negative and which of the four choices was made.
+
+  *Step 5.* Part (d) holds. Let the three circles have the centre $0$ and the radii $1,2,3$. If a circle with centre $x$ and radius $\rho$ touches the first and the third, then $|x|\in\{1+\rho,|1-\rho|\}$ and $|x|\in\{3+\rho,|3-\rho|\}$. This gives $\rho=1$, $|x|=2$ or $\rho=2$, $|x|=1$. Touching the second circle needs $|x|\in\{2+\rho,|2-\rho|\}$, which is $\{3,1\}$ or $\{4,0\}$. So no circle touches all three. Now let the centres be $1,2,3$ and the radii $1,2,3$. For each $\rho>3$ the circle with centre $\rho$ and radius $\rho$ touches all three at $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.inversion.apollonius
+requires:
+- atom: geo.inversion.map
+  capability: apply
+  reason: Decide when two circles have one common point.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The signs
+- id: s2
+  output: Part (b) holds.
+  title: Two solutions for each choice of signs
+- id: s3
+  output: At most eight circles touch the three circles.
+  title: At most eight
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For the centres $0,4,4i$ and the radii $1$ there are exactly eight such circles.
+  title: Exactly eight
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Centres on a line
+  after:
+  - s1

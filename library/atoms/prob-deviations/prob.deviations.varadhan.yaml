@@ -1,0 +1,19 @@
+id: prob.deviations.varadhan
+kind: statement
+cluster: prob-deviations
+status: draft
+title: Varadhan's lemma
+gist: An integral of exponentials with a large factor is decided by the best compromise between a large exponent
+  and a small rate.
+body: |-
+  Let $X$ be a metric space, let the probability measures $\mu_1,\mu_2,\ldots$ on $X$ satisfy the large deviation principle with the rate function $I$, and let $F:X\to\mathbb R$ be bounded and continuous. Then
+  $$\lim_{n\to\infty}\frac1n\ln\int_Xe^{nF}d\mu_n=\sup_{x\in X}\bigl(F(x)-I(x)\bigr),$$
+  and this number is finite. The rate function need not be good.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.principle
+  capability: read
+  reason: Know the bounds for closed and for open sets.

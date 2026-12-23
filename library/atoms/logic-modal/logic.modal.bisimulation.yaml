@@ -1,0 +1,27 @@
+id: logic.modal.bisimulation
+kind: statement
+cluster: logic-modal
+status: draft
+title: Bisimulations
+gist: Two states that can imitate each other step by step make the same formulas true, and the converse holds if
+  every state sees only finitely many others.
+body: |-
+  Let $(W,R,V)$ and $(W',R',V')$ be models. A *bisimulation* is a relation $Z\subseteq W\times W'$ such that $wZw'$ implies:
+
+  - $w\in V(p)$ if and only if $w'\in V'(p)$, for every variable $p$;
+  - if $wRv$, there is $v'$ with $w'R'v'$ and $vZv'$;
+  - if $w'R'v'$, there is $v$ with $wRv$ and $vZv'$.
+
+  States $w$ and $w'$ are *bisimilar* if $wZw'$ for some bisimulation $Z$.
+
+  (a) At bisimilar states the same modal formulas are true.
+
+  (b) (Hennessy, Milner) Suppose that in both models every state sees only finitely many states. If the same modal formulas are true at $w$ and at $w'$, then $w$ and $w'$ are bisimilar.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: Know models and truth at a state.

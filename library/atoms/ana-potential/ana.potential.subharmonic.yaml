@@ -1,0 +1,30 @@
+id: ana.potential.subharmonic
+kind: definition
+cluster: ana-potential
+status: draft
+title: Subharmonic functions
+gist: A subharmonic function is at each point at most as large as its averages over small balls, and it may take
+  the value minus infinity.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, $n\ge1$. A function $v:U\to\mathbb R\cup\{-\infty\}$ is *upper semicontinuous* if for all $x\in U$ and all real $c>v(x)$ we have $v<c$ in a neighbourhood of $x$. Such a function is Borel measurable and bounded from above on every compact set. So for a closed ball $\overline{B(x,r)}\subseteq U$ with $r>0$ the averages
+  $$M_v(x,r)=\frac1{v_nr^n}\int_{B(x,r)}v\,d\lambda,\qquad m_v(x,r)=\frac1{nv_n}\int_Sv(x+r\theta)\,d\sigma(\theta)$$
+  are defined as elements of $\mathbb R\cup\{-\infty\}$. Here $v_n$ is the volume of the unit ball, $S$ the unit sphere, and $\sigma$ the measure of surface area on $S$.
+
+  The function $v$ is *subharmonic* if it is upper semicontinuous and each $x\in U$ has a number $r_x>0$ with
+  $$v(x)\le M_v(x,r)\qquad\text{for }0<r<r_x.$$
+  A function $w$ with values in $\mathbb R\cup\{\infty\}$ is *superharmonic* if $-w$ is subharmonic.
+
+  *First examples*
+
+  Harmonic functions are subharmonic and superharmonic, by [[ana.pde.mean-value]]. The constant $-\infty$ is subharmonic. If $v_1$ and $v_2$ are subharmonic, then so are $\max(v_1,v_2)$ and $av_1+bv_2$ for real $a,b>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know averages over balls and spheres.
+parts:
+- id: first-examples
+  title: First examples

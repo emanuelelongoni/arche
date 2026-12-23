@@ -661,3 +661,11 @@ import Arche.Lessons.Forms.Cancellation
 import Arche.Lessons.Forms.Conics
 import Arche.Lessons.Forms.FiniteFields
 import Arche.Lessons.Forms.Reflections
+import Arche.Lessons.Exterior.Alternating
+import Arche.Lessons.Exterior.CauchyBinet
+import Arche.Lessons.Exterior.Vandermonde
+import Arche.Lessons.Positive.Balance
+import Arche.Lessons.Positive.Discs
+import Arche.Lessons.Positive.Dominant
+import Arche.Lessons.Positive.Perron
+import Arche.Lessons.Positive.Powers

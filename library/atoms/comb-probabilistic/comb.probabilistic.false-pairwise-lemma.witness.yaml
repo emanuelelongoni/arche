@@ -1,0 +1,27 @@
+id: comb.probabilistic.false-pairwise-lemma.witness
+kind: witness
+cluster: comb-probabilistic
+status: draft
+title: Four lines through one point
+gist: In the plane over three elements the four lines through the origin are pairwise independent events, and they
+  cover everything.
+body: |-
+  Choose a point $(x,y)$ of $\mathbb F_3^2$ uniformly. Let $A_1,\ldots,A_4$ be the events that the point lies on the line $x=0$, $y=0$, $x=y$ or $x=-y$. Each line has three of the nine points, so $P(A_i)=\frac13$. Two different lines meet only in the origin, so $P(A_i\cap A_j)=\frac19=P(A_i)P(A_j)$. Each line has two points different from the origin, and these $4\cdot2=8$ points are different. So together with the origin they are all nine points, and one of the events always happens.
+
+  With pairwise independence in the place of the condition in [[comb.probabilistic.local-lemma]] one could take all $D_i$ empty and $x_i=\frac13$. The lemma would promise a point outside the lines with a probability of at least $\frac{16}{81}$.
+
+  *What is true*
+
+  Each $A_i$ must be independent of all events formed from the events outside $D_i$ together. Here $A_1$ is not independent of the event that $A_2$ and $A_3$ happen, which means that the point is the origin. If all events together are independent, the probability of avoiding them is $\prod(1-P(A_i))>0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: comb.probabilistic.false-pairwise-lemma
+requires:
+- atom: comb.probabilistic.false-pairwise-lemma
+  capability: read
+  reason: Test the claim on a finite plane.
+parts:
+- id: what-is-true
+  title: What is true

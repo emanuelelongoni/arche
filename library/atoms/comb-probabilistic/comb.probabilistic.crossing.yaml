@@ -1,0 +1,23 @@
+id: comb.probabilistic.crossing
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: The crossing lemma
+gist: A graph with many edges cannot be drawn in the plane with few crossings, and a random part shows how many
+  there must be.
+body: |-
+  (Ajtai, Chvátal, Newborn, Szemerédi; Leighton) Consider drawings of a finite graph in the plane in which the vertices are different points, the edges are curves that pass through no other vertices, and edges with a common end do not cross. Let $\operatorname{cr}$ be the number of pairs of edges that cross.
+
+  We use Euler's formula in this form: if $\operatorname{cr}=0$ and there are $n\ge3$ vertices, there are at most $3n-6$ edges.
+
+  (a) For $n$ vertices and $e$ edges $\operatorname{cr}\ge e-3n$.
+
+  (b) If $e\ge4n$ and $n\ge1$, then $\operatorname{cr}\ge\dfrac{e^3}{64n^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.genus
+  capability: read
+  reason: Know the bound for the edges of a plane graph.

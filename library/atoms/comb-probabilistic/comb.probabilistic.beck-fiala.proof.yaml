@@ -1,0 +1,37 @@
+id: comb.probabilistic.beck-fiala.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Move until a value becomes fixed
+gist: Colours between minus one and one are moved along a line that keeps the large sets balanced, until all colours
+  are extreme.
+body: |-
+  *The idea*
+
+  Begin with the colours $0$, which balance every set. Move them towards $\pm1$, and give up a set only when few of its colours can still change.
+
+  *The argument*
+
+  *Step 1.* Let $c:V\to[-1,1]$, let $F$ be the nonempty set of the $v$ with $|c(v)|<1$, and call $S_i$ active if $|S_i\cap F|>t$. If $\sum_{v\in S_i}c(v)=0$ for the active sets, then $c$ can be changed on $F$ such that these sums remain $0$, all values are in $[-1,1]$ and fewer of them are strictly between $-1$ and $1$. Count the pairs $(v,i)$ with $v\in S_i\cap F$ and $S_i$ active. There are at most $t|F|$, and more than $t$ for each active set. If there are active sets, their number is therefore less than $|F|$; if there are none, this is clear. So there is $u\ne0$ on $F$ with $\sum_{v\in S_i\cap F}u(v)=0$ for all active sets. Let $\lambda$ be the largest number for which all values of $c+\lambda u$ are in $[-1,1]$. Then at least one of the values on $F$ is $\pm1$.
+
+  *Step 2.* The final colouring has the property. Begin with $c=0$ and repeat the step until $F$ is empty. A set that is active in one step was active in all earlier ones, as $F$ becomes smaller. Consider a set $S_i$ and the first moment when it is not active. Then its sum is $0$: at the beginning, or because it was active in the step before. It has at most $t$ elements in $F$. Only their colours change from now on, each by less than $2$, since they begin strictly between $-1$ and $1$. So at the end the sum has an absolute value less than $2t$ if there are such elements, and it is $0$ otherwise. It is an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.beck-fiala
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $c:V\to[-1,1]$, let $F$ be the nonempty set of the $v$ with $|c(v)|<1$, and call $S_i$ active if $|S_i\cap
+    F|>t$.
+  title: One move
+- id: s2
+  output: The final colouring has the property.
+  title: The final colouring
+  after:
+  - s1

@@ -1,0 +1,17 @@
+id: nt.sieves.large
+kind: statement
+cluster: nt-sieves
+status: draft
+title: The large sieve inequality
+gist: A trigonometric sum cannot be large at many points that are far from each other.
+body: |-
+  We write $e(x)=e^{2\pi ix}$, and $\|x\|$ for the distance of the real number $x$ from the nearest integer. Let $0<\delta\le\frac12$, and let $\alpha_1,\ldots,\alpha_R$ be real numbers with $\|\alpha_r-\alpha_s\|\ge\delta$ for $r\ne s$. There is an absolute constant $c$ such that for all integers $M$ and $N\ge1$ and all complex numbers $a_{M+1},\ldots,a_{M+N}$ the sum $S(\alpha)=\sum_{n=M+1}^{M+N}a_ne(n\alpha)$ satisfies
+  $$\sum_{r=1}^R|S(\alpha_r)|^2\le c\,\bigl(N+\delta^{-1}\bigr)\sum_n|a_n|^2.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know the mean square of a trigonometric sum.

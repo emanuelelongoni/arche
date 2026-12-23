@@ -1,0 +1,20 @@
+id: nt.sieves.twins
+kind: statement
+cluster: nt-sieves
+status: draft
+title: The right order for pairs of primes
+gist: The number of prime pairs has at most the size that one expects from the primes as random numbers.
+body: There is a constant $C$ such that for all $x\ge2$ the number of primes $p\le x$ for which $p+2$ is a prime
+  is at most $\dfrac{Cx}{(\ln x)^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.selberg
+  capability: read
+  reason: Know Selberg's upper bound.
+relations:
+- relation: generalises
+  target: nt.additive.brun
+  reason: Two factors of the iterated logarithm are removed.

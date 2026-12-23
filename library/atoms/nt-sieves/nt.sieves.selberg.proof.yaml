@@ -1,0 +1,56 @@
+id: nt.sieves.selberg.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Minimise a quadratic form
+gist: The main term is a quadratic form in the free coefficients, and in suitable coordinates it is a sum of squares.
+body: |-
+  *The idea*
+
+  Let $\lambda_1=1$, and let $\lambda_d$ be arbitrary real numbers for the other $d\mid P$ with $d\le z$. For every $n$ the number $\bigl(\sum_{d\mid\gcd(n,P)}\lambda_d\bigr)^2$ is at least $0$, and it is $1$ if $\gcd(n,P)=1$.
+
+  *The argument*
+
+  *Step 1.* $S\le XQ+\sum_{d_1,d_2}|\lambda_{d_1}\lambda_{d_2}r_{[d_1,d_2]}|$ with $Q=\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}g([d_1,d_2])$. Multiply the square by $w(n)$ and add over $n$. The numbers $n$ that are divisible by $d_1$ and $d_2$ are the multiples of $[d_1,d_2]$.
+
+  *Step 2.* With $y_k=\sum_{k\mid d}\lambda_dg(d)$ for $k\mid P$, $k\le z$, we have $Q=\sum_k\frac{y_k^2}{h(k)}$ and $\sum_k\mu(k)y_k=\lambda_1=1$. We have $g([d_1,d_2])=\frac{g(d_1)g(d_2)}{g(\gcd(d_1,d_2))}$, and $\frac1{g(m)}=\sum_{k\mid m}\frac1{h(k)}$ for $m\mid P$, because $\frac1{g(p)}=1+\frac{1-g(p)}{g(p)}$. This gives the formula for $Q$. Moreover $\lambda_dg(d)=\sum_{d\mid k}\mu\bigl(\frac kd\bigr)y_k$, as one sees by inserting the definition of $y_k$. The numbers $y_k$ can be chosen freely, with the one condition that $\lambda_1=1$.
+
+  *Step 3.* The choice $y_k=\frac{\mu(k)h(k)}H$ gives $Q=\frac1H$. The condition holds, as $\mu(k)^2=1$. And $Q=\sum_k\frac{h(k)}{H^2}$. By the inequality of Cauchy and Schwarz $1=\bigl(\sum\mu(k)y_k\bigr)^2\le Q\cdot H$ for every choice, so this one is the best.
+
+  *Step 4.* For this choice $|\lambda_d|\le1$, and the theorem follows. Write $k=dm$. Then
+  $$\lambda_d=\frac1{g(d)}\sum_{d\mid k}\mu\Bigl(\frac kd\Bigr)\frac{\mu(k)h(k)}H=\mu(d)\frac{h(d)}{g(d)}\cdot\frac1H\sum_{\substack{m\le z/d\\\gcd(m,d)=1}}h(m),$$
+  where $m\mid P$. As $\frac{h(p)}{g(p)}=\frac1{1-g(p)}=1+h(p)$, we have $\frac{h(d)}{g(d)}=\sum_{l\mid d}h(l)$. So $H|\lambda_d|=\sum_{l\mid d}\sum_mh(lm)$. The numbers $lm$ are different divisors of $P$, and $lm\le z$. So the sum is at most $H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.selberg
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Find the least value of the quadratic form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S\le XQ+\sum_{d_1,d_2}|\lambda_{d_1}\lambda_{d_2}r_{[d_1,d_2]}|$ with $Q=\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}g([d_1,d_2])$.
+  title: A square
+- id: s2
+  output: With $y_k=\sum_{k\mid d}\lambda_dg(d)$ for $k\mid P$, $k\le z$, we have $Q=\sum_k\frac{y_k^2}{h(k)}$ and
+    $\sum_k\mu(k)y_k=\lambda_1=1$.
+  title: Coordinates
+  after:
+  - s1
+- id: s3
+  output: The choice $y_k=\frac{\mu(k)h(k)}H$ gives $Q=\frac1H$.
+  title: The least value
+  after:
+  - s2
+- id: s4
+  output: For this choice $|\lambda_d|\le1$, and the theorem follows.
+  title: The coefficients are small
+  after:
+  - s3

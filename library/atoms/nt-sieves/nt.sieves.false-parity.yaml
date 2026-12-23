@@ -1,0 +1,19 @@
+id: nt.sieves.false-parity
+kind: refuted-claim
+cluster: nt-sieves
+status: draft
+title: Good distribution gives primes
+gist: If a weight is evenly distributed over the multiples of all small numbers, one would like to conclude that
+  it does not avoid the primes.
+body: |-
+  Let $w_x(n)\ge0$ be weights for $1\le n\le x$, one family for each $x$. Suppose that for every $\varepsilon>0$ and all sufficiently large $x$
+  $$\Bigl|\sum_{\substack{n\le x\\d\mid n}}w_x(n)-\frac xd\Bigr|\le\varepsilon\frac xd\qquad\text{for all }d\le\sqrt x.$$
+  Then $\sum_{p\le x}w_x(p)>0$ for all sufficiently large $x$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.legendre
+  capability: read
+  reason: Know what information a sieve uses.

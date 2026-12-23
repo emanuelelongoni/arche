@@ -1,0 +1,46 @@
+id: nt.sieves.large.proof-by-differentiation
+kind: proof
+cluster: nt-sieves
+status: draft
+title: A value and a mean nearby
+gist: The value at a point is bounded by a mean over a neighbourhood and by the derivative, and the neighbourhoods
+  are disjoint.
+body: |-
+  *The idea*
+
+  (Gallagher) If $|S|^2$ is large at a point but small in the mean over an interval around it, its derivative must be large there. This proof gives $c=\pi$, and more precisely the factor $\pi N+\delta^{-1}$.
+
+  *The argument*
+
+  *Step 1.* For a continuously differentiable $f$ on $I=\bigl[\alpha-\frac\delta2,\alpha+\frac\delta2\bigr]$ we have $|f(\alpha)|\le\frac1\delta\int_I|f|+\frac12\int_I|f'|$. For $\beta\in\bigl[\alpha,\alpha+\frac\delta2\bigr]$ we have $f(\alpha)=f(\beta)-\int_\alpha^\beta f'$. Take the mean over these $\beta$. The derivative at the point $t$ gets a weight of at most $1$. So $|f(\alpha)|\le\frac2\delta\int_\alpha^{\alpha+\delta/2}|f|+\int_\alpha^{\alpha+\delta/2}|f'|$. The same holds on the left side. Take half of the sum of both.
+
+  *Step 2.* The inequality holds with the factor $\pi N+\delta^{-1}$. Multiplying $S$ by $e(-m\alpha)$ with $m=M+\frac{N+1}2$ does not change $|S|$. So we may assume that the sum is over numbers $n$ with $|n|\le\frac N2$, which differ by integers. Then $|S|^2$ has the period $1$. Apply the first step to $f=S^2$ at each $\alpha_r$. Modulo $1$ the intervals overlap at most at their ends. So
+  $$\sum_r|S(\alpha_r)|^2\le\frac1\delta\int_0^1|S|^2+\int_0^1|S||S'|\le\frac1\delta\sum|a_n|^2+\Bigl(\sum|a_n|^2\Bigr)^{\frac12}\Bigl(\sum|2\pi na_n|^2\Bigr)^{\frac12}.$$
+  The last factor is at most $\pi N\bigl(\sum|a_n|^2\bigr)^{1/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.large
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Compute the mean square of the sum and of its derivative.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the integral of a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a continuously differentiable $f$ on $I=\bigl[\alpha-\frac\delta2,\alpha+\frac\delta2\bigr]$ we have
+    $|f(\alpha)|\le\frac1\delta\int_I|f|+\frac12\int_I|f'|$.
+  title: One interval
+- id: s2
+  output: The inequality holds with the factor $\pi N+\delta^{-1}$.
+  title: All points
+  after:
+  - s1

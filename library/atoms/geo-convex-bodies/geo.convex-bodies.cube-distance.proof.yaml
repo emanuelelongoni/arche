@@ -1,0 +1,54 @@
+id: geo.convex-bodies.cube-distance.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: The mean over all signs
+gist: The mean squared length of a sum of n long vectors with random signs is at least n, so one corner of the cube
+  is sent far away.
+body: |-
+  *The idea*
+
+  A linear map $T$ from the cube norm to the Euclidean length sends the $2^n$ corners of the cube to the sums $\sum\pm Te_i$. If no $Te_i$ is short, one of these sums is long, whatever the angles between the $Te_i$ are.
+
+  *The argument*
+
+  *Step 1.* For $a_1,\ldots,a_n\in\mathbb R^n$ the mean of $|\varepsilon_1a_1+\cdots+\varepsilon_na_n|^2$ over all $2^n$ choices of signs $\varepsilon_i=\pm1$ is $|a_1|^2+\cdots+|a_n|^2$. The square is $\sum_{i,j}\varepsilon_i\varepsilon_j\,a_i\cdot a_j$. For $i\ne j$ the mean of $\varepsilon_i\varepsilon_j$ is $0$, because changing the sign $\varepsilon_i$ pairs the choices with opposite values.
+
+  *Step 2.* We have $d(\ell_\infty^n,\ell_2^n)\ge\sqrt n$. Let $T$ be a linear bijection. After multiplication by a number we may assume $\|T^{-1}\|=1$, and then $\|x\|_\infty\le|Tx|\le c\,\|x\|_\infty$ with $c=\|T\|\|T^{-1}\|$. As $\|e_i\|_\infty=1$, we have $|Te_i|\ge1$. By the first step there are signs with $|\sum\varepsilon_iTe_i|^2\ge\sum|Te_i|^2\ge n$. The vector $x=\sum\varepsilon_ie_i$ has $\|x\|_\infty=1$, so $c\ge|Tx|\ge\sqrt n$.
+
+  *Step 3.* We have $d(\ell_\infty^n,\ell_2^n)\le\sqrt n$. For all $x$
+  $$\|x\|_\infty\le|x|\le\sqrt n\,\|x\|_\infty,$$
+  so the identity map has $\|T\|\|T^{-1}\|\le\sqrt n$. $\blacksquare$
+
+  *Remarks*
+
+  This shows that the bound in [[geo.convex-bodies.john-bound]] cannot be improved. The lower bound uses only the values of $T$ at the corners of the cube and at the centres of its faces.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.cube-distance
+relations:
+- relation: illuminates
+  target: geo.convex-bodies.john-bound
+  reason: The cube reaches the general bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $a_1,\ldots,a_n\in\mathbb R^n$ the mean of $|\varepsilon_1a_1+\cdots+\varepsilon_na_n|^2$ over all
+    $2^n$ choices of signs $\varepsilon_i=\pm1$ is $|a_1|^2+\cdots+|a_n|^2$.
+  title: The mean over all signs
+- id: s2
+  output: We have $d(\ell_\infty^n,\ell_2^n)\ge\sqrt n$.
+  title: The lower bound
+  after:
+  - s1
+- id: s3
+  output: We have $d(\ell_\infty^n,\ell_2^n)\le\sqrt n$.
+  title: The identity map

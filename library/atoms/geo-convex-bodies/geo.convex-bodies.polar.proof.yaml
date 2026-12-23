@@ -1,0 +1,54 @@
+id: geo.convex-bodies.polar.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: Separate a point outside
+gist: A half-space that separates a point from the set gives an element of the polar set that detects the point.
+body: |-
+  *The idea*
+
+  A point outside $K$ is separated from $K$ by a hyperplane. As $0\in K$, the hyperplane does not pass through $0$, and one can write it as $x\cdot y=1$. Then $y$ is in the polar set and shows that the point is not in $K^{\circ\circ}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For each $x$ the set $\{y:x\cdot y\le1\}$ is closed and convex and contains $0$. The set $K^\circ$ is the intersection of these sets for $x\in K$. A larger set $L$ gives more conditions, so $L^\circ\subseteq K^\circ$. As $(Tx)\cdot y=x\cdot T^{\mathsf T}y$, we have $y\in(TK)^\circ$ if and only if $T^{\mathsf T}y\in K^\circ$. Now let $K$ be the closed unit ball. If $|y|\le1$, then $x\cdot y\le|x||y|\le1$ for all $x\in K$. If $|y|>1$, then $x=\frac y{|y|}$ is in $K$ and $x\cdot y=|y|>1$.
+
+  *Step 2.* Part (b) holds. For every set $K$ we have $K\subseteq K^{\circ\circ}$, since $x\cdot y\le1$ for $x\in K$ and $y\in K^\circ$. Let $K$ be closed and convex with $0\in K$, and let $z\notin K$. By [[geo.convex.separation]] there are $u$ and a number $c$ with $u\cdot x<c<u\cdot z$ for all $x\in K$. For $x=0$ this gives $c>0$. The vector $y=\frac uc$ is in $K^\circ$, and $z\cdot y>1$. So $z\notin K^{\circ\circ}$. This proves $K^{\circ\circ}=K$. Now let $K$ be any set, and let $C$ be the intersection of all closed convex sets that contain $K$ and $0$. For $y\in K^\circ$ the set $\{x:x\cdot y\le1\}$ is one of these, so it contains $C$, and $y\in C^\circ$. Hence $K^\circ\subseteq C^\circ$, and $C^\circ\subseteq K^\circ$ by the first step. So $K^{\circ\circ}=C^{\circ\circ}=C$.
+
+  *Step 3.* Part (c) holds. Let $B$ be the closed unit ball. There are $r,R>0$ with $rB\subseteq K\subseteq RB$. By the first step $(rB)^\circ=\frac1rB$ and $(RB)^\circ=\frac1RB$, so $\frac1RB\subseteq K^\circ\subseteq\frac1rB$. So $K^\circ$ is bounded and has $0$ in its interior. It is closed and convex by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.polar
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Separate a closed convex set from a point outside it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Simple properties
+- id: s2
+  output: Part (b) holds.
+  title: The bipolar set
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Compact sets with 0 in the interior
+  after:
+  - s1
+hypotheses:
+- hypothesis: $0\in K$
+  used_in:
+  - s2
+  note: It makes the separating number positive, so that one can divide by it.
+- hypothesis: $K$ is closed and convex
+  used_in:
+  - s2

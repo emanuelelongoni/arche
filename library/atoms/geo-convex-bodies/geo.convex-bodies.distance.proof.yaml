@@ -1,0 +1,56 @@
+id: geo.convex-bodies.distance.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: A best bijection exists by compactness
+gist: Normalised bijections with bounded distortion form a compact set.
+body: |-
+  *The idea*
+
+  Multiplying $T$ by a number does not change $\|T\|\|T^{-1}\|$. So one can assume $\|T\|=1$. In a finite dimension a sequence of such maps has a convergent subsequence. The limit is still a bijection, because the maps do not shrink vectors too much.
+
+  *The argument*
+
+  *Step 1.* If $T:X\to Y$ is a linear bijection with $\|T\|\le1$ and $\|T^{-1}\|\le c$, then $\frac1c\|x\|\le\|Tx\|\le\|x\|$ for all $x$; conversely, if a linear map $T:X\to Y$ has this property for a number $c>0$, it is a bijection with $\|T\|\,\|T^{-1}\|\le c$. The first claim follows from $\|x\|=\|T^{-1}Tx\|\le c\|Tx\|$. For the converse, $Tx=0$ implies $x=0$, so $T$ is injective, and it is bijective because the dimensions are equal. The bounds say $\|T\|\le1$ and $\|T^{-1}\|\le c$.
+
+  *Step 2.* There is a linear bijection $T$ with $\|T\|\,\|T^{-1}\|=d(X,Y)$. Let $T_k$ be linear bijections with $c_k=\|T_k\|\|T_k^{-1}\|\to d=d(X,Y)$. Multiply $T_k$ by a number such that $\|T_k\|=1$. The linear maps $X\to Y$ form a space of finite dimension, so a subsequence converges to a linear map $T$. By the first step $\frac1{c_k}\|x\|\le\|T_kx\|\le\|x\|$. We have $1=\|T_kT_k^{-1}\|\le c_k$, so $d\ge1$. In the limit $\frac1d\|x\|\le\|Tx\|\le\|x\|$. By the first step $T$ is a bijection with $\|T\|\|T^{-1}\|\le d$, and equality holds by the definition of $d$.
+
+  *Step 3.* We have $d(X,Y)=1$ if and only if there is a linear bijection $T$ with $\|Tx\|=\|x\|$ for all $x$. If $d(X,Y)=1$, the map of the second step satisfies $\|x\|\le\|Tx\|\le\|x\|$. Conversely such a $T$ has $\|T\|=\|T^{-1}\|=1$.
+
+  *Step 4.* Part (b) holds. The number $\|T\|\|T^{-1}\|$ is the same for $T$ and $T^{-1}$. For bijections $T:X\to Y$ and $S:Y\to Z$ we have $\|ST\|\,\|(ST)^{-1}\|\le\|S\|\|T\|\,\|T^{-1}\|\|S^{-1}\|$. Take the infimum over $T$ and $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.distance
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T:X\to Y$ is a linear bijection with $\|T\|\le1$ and $\|T^{-1}\|\le c$, then $\frac1c\|x\|\le\|Tx\|\le\|x\|$
+    for all $x$; conversely, if a linear map $T:X\to Y$ has this property for a number $c>0$, it is a bijection
+    with $\|T\|\,\|T^{-1}\|\le c$.
+  title: Bounds for a bijection
+- id: s2
+  output: There is a linear bijection $T$ with $\|T\|\,\|T^{-1}\|=d(X,Y)$.
+  title: The infimum is attained
+  after:
+  - s1
+- id: s3
+  output: We have $d(X,Y)=1$ if and only if there is a linear bijection $T$ with $\|Tx\|=\|x\|$ for all $x$.
+  title: Distance one
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Symmetry and three spaces
+  after:
+  - s1
+hypotheses:
+- hypothesis: The dimension is finite
+  used_in:
+  - s2
+  note: It makes bounded sets of linear maps relatively compact.

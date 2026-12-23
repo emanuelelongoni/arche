@@ -1,0 +1,20 @@
+id: geo.convex-bodies.selection
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: A convergent subsequence of convex sets
+gist: From bounded convex sets one can always select a sequence that converges to a convex set.
+body: |-
+  Let $B$ be the closed unit ball in $\mathbb R^n$. The *Hausdorff distance* $\varrho(K,L)$ of two nonempty compact sets $K,L\subseteq\mathbb R^n$ is the least number $r\ge0$ such that each point of $K$ has a distance of at most $r$ from $L$ and each point of $L$ has a distance of at most $r$ from $K$. In other words, $K\subseteq L+rB$ and $L\subseteq K+rB$.
+
+  (Blaschke) Let $K_1,K_2,\ldots$ be nonempty compact convex sets that are all contained in one ball $RB$. Then there are a subsequence $K_{k_1},K_{k_2},\ldots$ and a nonempty compact convex set $K\subseteq RB$ with $\varrho(K_{k_j},K)\to0$.
+
+  The limit of sets with interior points can have no interior points. The rectangles $[0,1]\times[0,\frac1k]$ converge to the segment $[0,1]\times\{0\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: recognise
+  reason: Compare with the same kind of selection for functions.

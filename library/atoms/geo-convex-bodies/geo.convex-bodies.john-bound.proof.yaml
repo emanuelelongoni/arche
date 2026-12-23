@@ -1,0 +1,56 @@
+id: geo.convex-bodies.john-bound.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: Between an ellipsoid and its multiple
+gist: The unit ball lies between its largest ellipsoid and root n times this ellipsoid.
+body: |-
+  *The idea*
+
+  The unit ball $K$ of $X$ is symmetric. By John's theorem it lies between an ellipsoid $E$ and $\sqrt n\,E$. An ellipsoid is the unit ball of a Euclidean length in other coordinates.
+
+  *The argument*
+
+  *Step 1.* After the choice of a basis we may take $X=\mathbb R^n$ with a norm $\|\cdot\|$, and then $K=\{x:\|x\|\le1\}$ is compact and convex, has interior points, and $K=-K$. The norm is continuous, since $\|x\|\le\sum|x_i|\|e_i\|$. So $K$ is closed and contains a small ball around $0$. The minimum $m$ of the norm on the Euclidean unit sphere is positive, so $K$ is contained in the ball with the radius $\frac1m$. Convexity and symmetry follow from the rules for a norm.
+
+  *Step 2.* We have $d(X,\ell_2^n)\le\sqrt n$. By [[geo.discrete.john]] there is an ellipsoid $E$ with the centre $0$ and $E\subseteq K\subseteq\sqrt n\,E$. Let $E=SB$ with an invertible linear map $S$ and the Euclidean unit ball $B$. If $x\ne0$, then $\frac x{\|x\|}\in K\subseteq\sqrt n\,SB$, so $|S^{-1}x|\le\sqrt n\,\|x\|$. And $\frac{x}{|S^{-1}x|}\in SB\subseteq K$, so $\|x\|\le|S^{-1}x|$. The map $T=S^{-1}$ satisfies $\|x\|\le|Tx|\le\sqrt n\,\|x\|$. So $\|T\|\,\|T^{-1}\|\le\sqrt n$.
+
+  *Step 3.* We have $d(X,Y)\le n$. By [[geo.convex-bodies.distance]] $d(X,Y)\le d(X,\ell_2^n)\,d(\ell_2^n,Y)\le\sqrt n\cdot\sqrt n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.john-bound
+requires:
+- atom: geo.discrete.john
+  capability: apply
+  reason: Place a symmetric convex body between an ellipsoid and its multiple by the root of n.
+- atom: geo.convex-bodies.distance
+  capability: apply
+  reason: Combine two bounds by the inequality for three spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After the choice of a basis we may take $X=\mathbb R^n$ with a norm $\|\cdot\|$, and then $K=\{x:\|x\|\le1\}$
+    is compact and convex, has interior points, and $K=-K$.
+  title: The unit ball is a convex body
+- id: s2
+  output: We have $d(X,\ell_2^n)\le\sqrt n$.
+  title: The distance to the Euclidean space
+  after:
+  - s1
+- id: s3
+  output: We have $d(X,Y)\le n$.
+  title: Any two spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is a real normed space of the finite dimension $n$
+  used_in:
+  - s1
+  - s2
+  - s3

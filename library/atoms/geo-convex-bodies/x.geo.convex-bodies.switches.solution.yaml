@@ -1,0 +1,45 @@
+id: x.geo.convex-bodies.switches.solution
+kind: solution
+cluster: geo-convex-bodies
+status: draft
+title: Set the columns at random and the rows by hand
+gist: Random column switches make each row unbalanced, and the row switch turns the imbalance to the right side.
+body: |-
+  *The answer*
+
+  (a) Choose the column switches such that the sum of the absolute values of the row sums is at least its mean, and then switch each row with a negative sum. (b) The bound follows from the inequality of Cauchy and Schwarz. For $n=4$ one can take the rows $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$, $(1,-1,-1,1)$ and reach $8$ by switching only the last column.
+
+  *The argument*
+
+  *Step 1.* There are signs with $\sum_{i,j}a_{ij}x_iy_j\ge\frac{n^{3/2}}{\sqrt3}$. Let the $y_j$ be independent random signs and $R_i=\sum_ja_{ij}y_j$. The numbers $a_{i1},\ldots,a_{in}$ have the sum of squares $n$. By [[geo.convex-bodies.khinchin]] $E(|R_i|)\ge\sqrt{\frac n3}$. So $E\bigl(\sum_i|R_i|\bigr)\ge n\sqrt{\frac n3}=\frac{n^{3/2}}{\sqrt3}$, and for at least one choice of the $y_j$ the sum $\sum_i|R_i|$ is at least as large. Let $x_i=1$ for $R_i\ge0$ and $x_i=-1$ otherwise. Then $\sum_{i,j}a_{ij}x_iy_j=\sum_ix_iR_i=\sum_i|R_i|$.
+
+  *Step 2.* If the rows of $A=(a_{ij})$ are perpendicular to each other, then $\sum_{i,j}a_{ij}x_iy_j\le n^{3/2}$ for all signs. Each row has the length $\sqrt n$, so $AA^{\mathsf T}=nI$, and $\frac1{\sqrt n}A$ is an orthogonal matrix. So $|Ay|=\sqrt n\,|y|=n$ for a vector $y$ of signs, and $x\cdot Ay\le|x||Ay|=\sqrt n\cdot n$.
+
+  *Step 3.* For $n=4$ and the given matrix the largest surplus is $8$. The products of any two different rows have the sum $0$. So the second step gives the bound $4^{3/2}=8$. If only the last column is switched, the rows become $(1,1,1,-1)$, $(1,-1,1,1)$, $(1,1,-1,1)$ and $(1,-1,-1,-1)$, with the sums $2,2,2,-2$. Now switch the last row. The surplus is $8$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.convex-bodies.switches
+requires:
+- atom: geo.convex-bodies.khinchin
+  capability: apply
+  reason: Bound the mean imbalance of a row from below.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are signs with $\sum_{i,j}a_{ij}x_iy_j\ge\frac{n^{3/2}}{\sqrt3}$.
+  title: Random switches for the columns
+- id: s2
+  output: If the rows of $A=(a_{ij})$ are perpendicular to each other, then $\sum_{i,j}a_{ij}x_iy_j\le n^{3/2}$
+    for all signs.
+  title: Perpendicular rows
+- id: s3
+  output: For $n=4$ and the given matrix the largest surplus is $8$.
+  title: Four rows
+  after:
+  - s2

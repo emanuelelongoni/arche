@@ -1,0 +1,21 @@
+id: geo.convex-bodies.false-ball.witness
+kind: witness
+cluster: geo-convex-bodies
+status: draft
+title: Dimension six after dimension five
+gist: The volume in dimension six is smaller than in dimension five, because pi is less than 16/5.
+body: |-
+  By [[ana.gamma.ball]] $V_5=\frac{\pi^{5/2}}{\Gamma(\frac72)}$ and $V_6=\frac{\pi^3}{\Gamma(4)}$. With $\Gamma(\frac72)=\frac52\cdot\frac32\cdot\frac12\sqrt\pi=\frac{15}8\sqrt\pi$ and $\Gamma(4)=6$ this gives
+  $$V_5=\frac{8\pi^2}{15},\qquad V_6=\frac{\pi^3}6,\qquad\frac{V_6}{V_5}=\frac{5\pi}{16}.$$
+  As $\pi<\frac{16}5=3.2$, we have $V_6<V_5$. The numbers are about $5.26$ and $5.17$.
+
+  The unit ball is not a natural unit of volume. It fits into the cube $[-1,1]^n$ with the volume $2^n$, and its share of this cube becomes smaller in every step.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.convex-bodies.false-ball
+requires:
+- atom: ana.gamma.ball
+  capability: apply
+  reason: Compute the volumes in dimension five and six.

@@ -1,0 +1,21 @@
+id: geo.convex-bodies.eg-triangle
+kind: example
+cluster: geo-convex-bodies
+status: draft
+title: A triangle and its hexagon of differences
+gist: For a triangle the set of differences has six times the area, which is the largest possible factor in the
+  plane.
+body: |-
+  Let $K$ be the triangle with the corners $(0,0)$, $(1,0)$ and $(0,1)$, that is, the set of all $(x,y)$ with $x,y\ge0$ and $x+y\le1$. Its area is $\frac12$. We claim
+  $$K-K=\{(x,y):|x|\le1,\ |y|\le1,\ |x+y|\le1\}.$$
+  For two points of $K$ the coordinates $x$, $y$ and the sum $x+y$ lie between $0$ and $1$, so the differences have the three properties. Conversely let $(x,y)$ have them. Let $a$ have the coordinates $\max(x,0)$ and $\max(y,0)$, and let $b$ have the coordinates $\max(-x,0)$ and $\max(-y,0)$. Then $a-b=(x,y)$, and $a,b\in K$: the sum of the coordinates of $a$ is $0$, $x$, $y$ or $x+y$, and similarly for $b$.
+
+  The set is a hexagon. It arises from the square $[-1,1]^2$ with the area $4$ by removing two corners, the triangles $x+y>1$ and $x+y<-1$, each with the area $\frac12$. So the area is $3=6\cdot\frac12$, and $\binom42=6$ is reached. For the square $L=[0,1]^2$ we have $L-L=[-1,1]^2$ with the area $4=2^2\cdot1$, and the lower bound is reached.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex-bodies.difference
+  capability: apply
+  reason: Compare both bounds with a concrete body.

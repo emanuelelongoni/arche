@@ -1,0 +1,75 @@
+id: geo.convex-bodies.slices.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: The slices as a density
+gist: The volumes of the parallel slices form a log-concave density with the variance 1/12, and this fixes the size
+  of its middle value.
+body: |-
+  *The idea*
+
+  Let $A(t)$ be the volume of the slice $x\cdot u=t$. This is the density of $x\cdot u$ for a random point $x$ of the cube. Its variance does not depend on the direction $u$. A density with a given variance cannot be small everywhere, so $A(0)$ is not small. And a density that falls at least as fast as a certain exponential function cannot have a high peak without having a small variance.
+
+  *The argument*
+
+  Write $x=y+tu$ with $y$ in the space $H=u^\perp$. For $t\in\mathbb R$ let $Q_t=\{y\in H:y+tu\in Q\}$, and let $A(t)$ be its volume of dimension $n-1$. Let $M=A(0)$.
+
+  *Step 1.* We have $A(-t)=A(t)$, $\int A(t)\,dt=1$ and $\int t^2A(t)\,dt=\frac1{12}$, and $A(t)=0$ for $|t|>\sqrt n$. As $Q=-Q$, we have $Q_{-t}=-Q_t$. By Fubini's theorem $\int A(t)\,dt=\lambda(Q)=1$ and
+  $$\int t^2A(t)\,dt=\int_Q(x\cdot u)^2dx=\sum_{i,j}u_iu_j\int_Qx_ix_j\,dx=\sum_iu_i^2\cdot\frac1{12}=\frac1{12},$$
+  because $\int_{-1/2}^{1/2}s\,ds=0$ and $\int_{-1/2}^{1/2}s^2ds=\frac1{12}$. Points of $Q$ have $|x\cdot u|\le|x|\le\sqrt n$.
+
+  *Step 2.* For $a,b\in\mathbb R$ and $0<r<1$ we have $A((1-r)a+rb)\ge A(a)^{1-r}A(b)^r$, and $A(t)\le M$ for all $t$. If $y\in Q_a$ and $y'\in Q_b$, then $(1-r)y+ry'\in Q_{(1-r)a+rb}$, because $Q$ is convex. So [[geo.discrete.prekopa]] in the space $H$, for the functions that are $1$ on these three sets and $0$ elsewhere, gives the inequality. For $a=t$, $b=-t$ and $r=\frac12$ it says $M\ge A(t)^{1/2}A(-t)^{1/2}=A(t)$. In particular $M>0$, since $\int A=1$.
+
+  *Step 3.* We have $M\ge1$. Let $c=\frac1{2M}$, and let $\varphi(t)=M$ for $|t|\le c$ and $\varphi(t)=0$ otherwise. Then $\int\varphi=1$. For $|t|\le c$ we have $A(t)\le\varphi(t)$, and for $|t|>c$ we have $A(t)\ge\varphi(t)$. So $(t^2-c^2)(A(t)-\varphi(t))\ge0$ for all $t$. Integrate, and use $\int A=\int\varphi$:
+  $$\frac1{12}=\int t^2A\,dt\ge\int t^2\varphi\,dt=\frac{2Mc^3}3=\frac1{12M^2}.$$
+
+  *Step 4.* We have $M\le\sqrt6$. Let $\psi(t)=Me^{-2M|t|}$. Then $\int\psi=1$ and $\int t^2\psi(t)\,dt=\frac1{2M^2}$. If $t>0$ and $A(t)\ge\psi(t)$, then for $0<s<t$ the second step with $a=0$, $b=t$ and $r=\frac st$ gives
+  $$A(s)\ge M^{1-r}\bigl(Me^{-2Mt}\bigr)^r=Me^{-2Ms}=\psi(s).$$
+  So the set of the $t\ge0$ with $A(t)\ge\psi(t)$ is an interval that begins at $0$. It is bounded, because $A(t)=0<\psi(t)$ for $t>\sqrt n$. Let $c$ be its right end. Then $A(t)\ge\psi(t)$ for $|t|<c$ and $A(t)<\psi(t)$ for $|t|>c$, so $(c^2-t^2)(A(t)-\psi(t))\ge0$ for $|t|\ne c$. Integrate, and use $\int A=\int\psi$:
+  $$\frac1{12}=\int t^2A\,dt\le\int t^2\psi\,dt=\frac1{2M^2}.$$
+  So $M^2\le6$. $\blacksquare$
+
+  *Remarks*
+
+  The best upper bound is $\sqrt2$. This is a theorem of Ball, which is not proved here. It is reached for $u=\frac1{\sqrt2}(e_1+e_2)$, where the slice is the product of a diagonal of a square and a cube of dimension $n-2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.slices
+requires:
+- atom: geo.discrete.prekopa
+  capability: apply
+  reason: Compare parallel slices of the cube.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $A(-t)=A(t)$, $\int A(t)\,dt=1$ and $\int t^2A(t)\,dt=\frac1{12}$, and $A(t)=0$ for $|t|>\sqrt
+    n$.
+  title: Total and variance
+- id: s2
+  output: For $a,b\in\mathbb R$ and $0<r<1$ we have $A((1-r)a+rb)\ge A(a)^{1-r}A(b)^r$, and $A(t)\le M$ for all
+    $t$.
+  title: The middle slice is the largest one
+- id: s3
+  output: We have $M\ge1$.
+  title: The lower bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $M\le\sqrt6$.
+  title: The upper bound
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $|u|=1$
+  used_in:
+  - s1

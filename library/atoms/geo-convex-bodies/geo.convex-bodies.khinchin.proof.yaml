@@ -1,0 +1,49 @@
+id: geo.convex-bodies.khinchin.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: Only even powers survive
+gist: Expand the power, keep the terms with even exponents, and get the first mean from the second and the fourth.
+body: |-
+  *The idea*
+
+  In the expansion of $S^{2m}$ a term with an odd exponent has the mean $0$. The other terms can be compared one by one with the terms of $(a_1^2+\cdots+a_n^2)^m$. If $|S|$ were small on average, then $S^2$ could have its mean only through rare large values, and the mean of $S^4$ excludes this.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The multinomial theorem gives $S^{2m}$ as a sum of the terms $\frac{(2m)!}{j_1!\cdots j_n!}\prod_i\varepsilon_i^{j_i}a_i^{j_i}$ with $j_1+\cdots+j_n=2m$. If some $j_i$ is odd, the mean of $\prod\varepsilon_i^{j_i}$ is $0$, as the change of the sign $\varepsilon_i$ shows. If all $j_i=2k_i$ are even, the product of the signs is $1$. So
+  $$E(S^{2m})=\sum_{k_1+\cdots+k_n=m}\frac{(2m)!}{(2k_1)!\cdots(2k_n)!}\prod_ia_i^{2k_i},\qquad|a|^{2m}=\sum_{k_1+\cdots+k_n=m}\frac{m!}{k_1!\cdots k_n!}\prod_ia_i^{2k_i}.$$
+  We have $(2k)!=k!\,(k+1)(k+2)\cdots(2k)\ge2^kk!$, since for $k\ge1$ each of the $k$ factors after $k!$ is at least $2$. So $\prod(2k_i)!\ge2^m\prod k_i!$, and each coefficient in the first sum is at most $\frac{(2m)!}{2^mm!}$ times the one in the second sum. The terms $\prod a_i^{2k_i}$ are not negative. This proves the inequality. For $m=1$ the factor is $1$, and both sums are equal.
+
+  *Step 2.* Part (b) holds. By the inequality of Cauchy and Schwarz $E(|S|)\le\sqrt{E(S^2)}=|a|$. For the lower bound write $S^2=|S|^{2/3}\cdot|S|^{4/3}$. By [[ana.ineq.holder]] with the exponents $\frac32$ and $3$
+  $$|a|^2=E(S^2)\le E(|S|)^{2/3}\,E(S^4)^{1/3}\le E(|S|)^{2/3}\,3^{1/3}|a|^{4/3}.$$
+  For $a\ne0$ divide by $|a|^{4/3}$ and take the power $\frac32$. This gives $|a|\le\sqrt3\,E(|S|)$. For $a=0$ both sides are $0$. $\blacksquare$
+
+  *Remarks*
+
+  The best constant in (b) is $\frac1{\sqrt2}$ in place of $\frac1{\sqrt3}$. This is a theorem of Szarek, which is not proved here. For $n=2$ and $a=(1,1)$ the mean of $|S|$ is $1=\frac1{\sqrt2}|a|$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.khinchin
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Compare the second mean with the first and the fourth one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Even powers
+- id: s2
+  output: Part (b) holds.
+  title: The first mean
+  after:
+  - s1

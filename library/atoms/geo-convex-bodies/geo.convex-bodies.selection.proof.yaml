@@ -1,0 +1,62 @@
+id: geo.convex-bodies.selection.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: Let the distance functions converge
+gist: Describe each set by its distance function, select a uniformly convergent sequence of these functions, and
+  take the zeros of the limit.
+body: |-
+  *The idea*
+
+  A compact set $K$ is the set of the zeros of the function $d(x,K)$, the distance of $x$ from $K$. These functions are all equally continuous. So the theorem of Arzelà and Ascoli selects a convergent sequence of functions, and its limit describes the limit set.
+
+  *The argument*
+
+  Let $f_k(x)=\min_{y\in K_k}|x-y|$ for $x\in RB$. We may assume $R>0$, since all sets are $\{0\}$ for $R=0$.
+
+  *Step 1.* A subsequence of the $f_k$ converges uniformly on $RB$ to a function $f\ge0$. We have $0\le f_k\le2R$. For $x,x'\in RB$ and the point $y\in K_k$ closest to $x'$ we get $f_k(x)\le|x-y|\le|x-x'|+f_k(x')$. So $|f_k(x)-f_k(x')|\le|x-x'|$ for all $k$. Apply [[ana.contract.arzela-ascoli]]. In the following we write $f_k$ and $K_k$ for the members of the subsequence.
+
+  *Step 2.* The set $K=\{x\in RB:f(x)=0\}$ is compact, convex and not empty. It is closed, because $f$ is continuous. Let $x_k\in K_k$. A subsequence of the $x_k$ converges to a point $x\in RB$. As $f_k(x_k)=0$, we have $f(x)\le|f(x)-f(x_k)|+|f(x_k)-f_k(x_k)|$, and for the members of this subsequence both terms tend to $0$. So $x\in K$. For the convexity we show that each $f_k$ is convex. Let $x,x'\in RB$ and let $y,y'$ be the closest points in $K_k$. For $0\le t\le1$ the point $(1-t)y+ty'$ is in $K_k$, so
+  $$f_k\bigl((1-t)x+tx'\bigr)\le\bigl|(1-t)(x-y)+t(x'-y')\bigr|\le(1-t)f_k(x)+tf_k(x').$$
+  This inequality passes to the limit $f$. If $f(x)=f(x')=0$, then $f=0$ on the segment between $x$ and $x'$.
+
+  *Step 3.* We have $\varrho(K_k,K)\to0$. Each $x\in K$ satisfies $d(x,K_k)=f_k(x)-f(x)\le\sup|f_k-f|$, which tends to $0$. It remains to show that $\max_{x\in K_k}d(x,K)\to0$. Otherwise there are $\varepsilon>0$ and points $x_k\in K_k$ with $d(x_k,K)\ge\varepsilon$ for infinitely many $k$. A subsequence of these points converges to a point $x$, and $x\in K$ by the argument in the second step. But then $d(x_k,K)\le|x_k-x|$ becomes smaller than $\varepsilon$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.selection
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Select a uniformly convergent subsequence of the distance functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A subsequence of the $f_k$ converges uniformly on $RB$ to a function $f\ge0$.
+  title: The distance functions converge
+- id: s2
+  output: The set $K=\{x\in RB:f(x)=0\}$ is compact, convex and not empty.
+  title: The limit set
+  after:
+  - s1
+- id: s3
+  output: We have $\varrho(K_k,K)\to0$.
+  title: The distance tends to zero
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: All sets are contained in $RB$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The sets $K_k$ are convex
+  used_in:
+  - s2
+  note: It is used only to see that the limit is convex.

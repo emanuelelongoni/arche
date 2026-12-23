@@ -1,0 +1,20 @@
+id: geo.convex-bodies.eg-cube
+kind: example
+cluster: geo-convex-bodies
+status: draft
+title: The cube and its polar set
+gist: The polar set of the cube has two corners on each axis, one for each face of the cube.
+body: |-
+  Let $Q=[-1,1]^n$. For $y\in\mathbb R^n$ the largest value of $x\cdot y=\sum x_iy_i$ with $x\in Q$ is $\sum|y_i|$, reached if $x_i$ is $1$ for $y_i\ge0$ and $-1$ for $y_i<0$. So
+  $$Q^\circ=\Bigl\{y\in\mathbb R^n:\sum_{i=1}^n|y_i|\le1\Bigr\}.$$
+  It is the convex hull of the $2n$ points $\pm e_i$: a point $y$ with $\sum|y_i|\le1$ is $\sum|y_i|\,(\pm e_i)+\bigl(1-\sum|y_i|\bigr)\,0$, and $0=\frac12e_1+\frac12(-e_1)$. For $n=3$ this is the regular octahedron.
+
+  The cube has $2n$ faces $x_i=\pm1$, and its polar set has $2n$ corners. The polar set of $Q^\circ$ is $Q$ again: if $x\cdot y\le1$ for all $y\in Q^\circ$, then $y=\pm e_i$ gives $|x_i|\le1$, and conversely $|x_i|\le1$ for all $i$ gives $x\cdot y\le\sum|y_i|\le1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex-bodies.polar
+  capability: apply
+  reason: Compute a polar set from the definition, and check the bipolar theorem.

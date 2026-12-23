@@ -1,0 +1,24 @@
+id: geo.convex-bodies.polar
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: The polar set
+gist: A closed convex set around the origin is recovered from the list of all half-spaces that contain it.
+body: |-
+  For a set $K\subseteq\mathbb R^n$ the *polar set* is
+  $$K^\circ=\{y\in\mathbb R^n:x\cdot y\le1\ \text{for all }x\in K\}.$$
+  For $y\ne0$ the condition says that $K$ lies in the half-space $\{x:x\cdot y\le1\}$. So $K^\circ$ is a list of the half-spaces that contain $K$ and have $0$ in their interior.
+
+  (a) $K^\circ$ is closed and convex and contains $0$. If $K\subseteq L$, then $L^\circ\subseteq K^\circ$. For an invertible $n$ by $n$ matrix $T$ we have $(TK)^\circ=(T^{\mathsf T})^{-1}K^\circ$. The closed unit ball is its own polar set.
+
+  (b) (Bipolar theorem) If $K$ is closed and convex and contains $0$, then $K^{\circ\circ}=K$. For any set $K$ the set $K^{\circ\circ}$ is the smallest closed convex set that contains $K$ and $0$.
+
+  (c) If $K$ is compact and convex and has $0$ in its interior, then $K^\circ$ has the same three properties.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Use convex sets and convex hulls in the usual notation.

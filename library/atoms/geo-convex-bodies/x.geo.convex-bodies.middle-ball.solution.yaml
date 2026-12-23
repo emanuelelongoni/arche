@@ -1,0 +1,49 @@
+id: x.geo.convex-bodies.middle-ball.solution
+kind: solution
+cluster: geo-convex-bodies
+status: draft
+title: The diagonal is long
+gist: The centres of the corner balls are at the distance root n from the middle, while the walls stay at the distance
+  two.
+body: |-
+  *The answer*
+
+  (a) is shown in the first step. (b) $r_n=\sqrt n-1$. (c) The middle ball has the radius $1$ for $n=4$. It reaches outside the cube for $n\ge10$, and for $n=9$ it touches the walls.
+
+  *The argument*
+
+  We use this fact: two balls with the radii $r,s>0$ and the distance $d$ of their centres have a common interior point if and only if $d<r+s$. If $|x-p|<r$ and $|x-q|<s$, then $|p-q|<r+s$. Conversely, if $|p-q|<r+s$, the point $x=p+\frac r{r+s}(q-p)$ is an interior point of both.
+
+  *Step 1.* The $2^n$ balls are contained in $W$, and no two of them have a common interior point. A point with the distance at most $1$ from $(\pm1,\ldots,\pm1)$ has coordinates that differ by at most $1$ from $\pm1$. So they lie in $[-2,2]$. Two different centres differ by $2$ in some coordinate, so their distance is at least $2=1+1$.
+
+  *Step 2.* We have $r_n=\sqrt n-1$. Each centre has the distance $\sqrt n$ from $0$. So for $r>0$ the ball around $0$ with the radius $r$ has no interior point in common with the others if and only if $\sqrt n\ge r+1$. For $n=1$ this holds for no $r>0$, and $r_1=0$.
+
+  *Step 3.* We have $r_n=1$ exactly for $n=4$, and the middle ball is contained in $W$ exactly for $n\le9$. The first claim follows from the second step. A ball around $0$ with the radius $r$ contains the point $re_1$, and all coordinates of its points are at most $r$ in absolute value. So it is contained in $W$ if and only if $r\le2$, that is, $\sqrt n\le3$. $\blacksquare$
+
+  *Remarks*
+
+  The walls of the cube always have the distance $2$ from the middle, but the corners have the distance $2\sqrt n$. In a high dimension a cube consists mostly of its corners, and between the balls in the corners there is a lot of room.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.convex-bodies.middle-ball
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The $2^n$ balls are contained in $W$, and no two of them have a common interior point.
+  title: The balls in the corners
+- id: s2
+  output: We have $r_n=\sqrt n-1$.
+  title: The middle ball
+- id: s3
+  output: We have $r_n=1$ exactly for $n=4$, and the middle ball is contained in $W$ exactly for $n\le9$.
+  title: Its size compared with the cube
+  after:
+  - s2

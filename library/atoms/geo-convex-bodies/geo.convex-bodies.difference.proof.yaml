@@ -1,0 +1,60 @@
+id: geo.convex-bodies.difference.proof
+kind: proof
+cluster: geo-convex-bodies
+status: draft
+title: Shift the body and look at the common part
+gist: The part that a body shares with its shifted copy is large as long as the shift is small compared with the
+  differences.
+body: |-
+  *The idea*
+
+  Let $g(x)$ be the volume of the common part of $K$ and $x+K$. It is positive only for $x\in K-K$, and its integral is $\lambda(K)^2$. If $x$ is a small multiple of a difference, the common part contains a large copy of $K$. So the integral is large if $K-K$ is large.
+
+  *The argument*
+
+  Let $D=K-K$ and $V=\lambda(K)>0$. The set $D$ is compact and convex.
+
+  *Step 1.* We have $\lambda(D)\ge2^nV$. Let $f$ be the function that is $1$ on $K$ and $0$ elsewhere, $g$ the same for $-K$, and $h$ the same for $\frac12D$. If $f(x)=g(y)=1$, then $\frac12(x+y)\in\frac12D$. So [[geo.discrete.prekopa]] with $t=\frac12$ gives $\lambda(\frac12D)\ge\lambda(K)^{1/2}\lambda(-K)^{1/2}=V$, and $\lambda(\frac12D)=2^{-n}\lambda(D)$.
+
+  *Step 2.* If $z\in D$ and $0\le r\le1$, then $\lambda\bigl(K\cap(rz+K)\bigr)\ge(1-r)^nV$. Let $z=a-b$ with $a,b\in K$. We show that $(1-r)K+ra$ is contained in $K\cap(rz+K)$. Let $x\in K$. The point $(1-r)x+ra$ is in $K$ because $K$ is convex. It is equal to $rz+\bigl((1-r)x+rb\bigr)$, and the point in brackets is in $K$ too. The volume of $(1-r)K+ra$ is $(1-r)^nV$.
+
+  *Step 3.* We have $\lambda(D)\le\binom{2n}nV$. Let $g(x)=\lambda\bigl(K\cap(x+K)\bigr)$. By Fubini's theorem
+  $$\int_{\mathbb R^n}g(x)\,dx=\int_K\lambda(\{x:y-x\in K\})\,dy=V^2.$$
+  For $0\le s\le1$ let $r=1-s^{1/n}$. By the second step $g\ge sV$ on the set $rD$, whose volume is $r^n\lambda(D)$. So
+  $$V^2=\int_{\mathbb R^n}g\,dx\ge\int_0^1V\,\lambda(\{x:g(x)\ge sV\})\,ds\ge V\lambda(D)\int_0^1\bigl(1-s^{1/n}\bigr)^nds.$$
+  With $s=u^n$ the last integral is $n\int_0^1u^{n-1}(1-u)^ndu=n\,\frac{(n-1)!\,n!}{(2n)!}=\binom{2n}n^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.convex-bodies.difference
+requires:
+- atom: geo.discrete.prekopa
+  capability: apply
+  reason: Bound the volume of half of the differences from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda(D)\ge2^nV$.
+  title: The lower bound
+- id: s2
+  output: If $z\in D$ and $0\le r\le1$, then $\lambda\bigl(K\cap(rz+K)\bigr)\ge(1-r)^nV$.
+  title: The common part of K and a shifted copy
+- id: s3
+  output: We have $\lambda(D)\le\binom{2n}nV$.
+  title: The upper bound
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is convex
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is compact with interior points
+  used_in:
+  - s1
+  - s3

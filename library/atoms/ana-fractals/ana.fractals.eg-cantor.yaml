@@ -21,3 +21,10 @@ requires:
 - atom: ana.measure.cantor-set
   capability: read
   reason: Know the Cantor set.
+lean:
+  path: lean/Arche/Lessons/Fractals/Cantor.lean
+  declaration: Arche.Lessons.Fractals.Cantor.cantor
+  scope: Proves 1/2 ≤ H^s(C) ≤ 1 and dim C = s for s = ln 2/ln 3. The upper bound uses the 2^n pieces of length
+    at most 3^-n; the lower one uses the measure with mass 2^-n on each piece, the distance 3^-n between pieces,
+    and the mass distribution principle. The measure is given by its values on finite digit words, not as a law
+    of independent variables.

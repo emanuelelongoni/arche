@@ -43,3 +43,13 @@ steps:
   title: The sign
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/KummerLemma.lean
+  declaration: Arche.Lessons.NumberFieldUnits.KummerLemma.kummerLemma
+  scope: 'For an odd prime p and ζ=e^{2πi/p}, every unit u of ℤ[ζ]⊂ℂ is ζ^k v with k∈ℤ and a unit v of ℤ[ζ] whose
+    imaginary part is 0. As in the prose: the automorphism ζ↦ζ^{-1} becomes complex conjugation in every embedding,
+    so u/ū has absolute value 1 in all embeddings; only finitely many integers have this, so two powers agree; roots
+    of unity whose order does not divide 2p are excluded by the degrees of the fields of order lcm(r,p) for r=4,
+    p² and an odd prime q≠p (the case 4p of the prose is contained in the case 4); the sign is excluded by residues
+    modulo π; k with 2k≡j. Mathlib''s theorems on CM fields, on roots of unity in cyclotomic fields and Kronecker''s
+    theorem are not used.'

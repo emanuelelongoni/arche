@@ -17,7 +17,7 @@ body: |-
   *Step 2.* For $k\ge0$ we have $p_k^2-dq_k^2=(-1)^{k+1}Q_{k+1}$. Let $P=P_{k+1}$ and $Q=Q_{k+1}$. From $\sqrt d\,(\alpha_{k+1}q_k+q_{k-1})=\alpha_{k+1}p_k+p_{k-1}$ we get, comparing rational and irrational parts, $dq_k=Pp_k+Qp_{k-1}$ and $Pq_k+Qq_{k-1}=p_k$. So
   $$p_k^2-dq_k^2=p_k(Pq_k+Qq_{k-1})-q_k(Pp_k+Qp_{k-1})=Q(p_kq_{k-1}-p_{k-1}q_k)=(-1)^{k-1}Q.$$
 
-  *Step 3.* For $k\ge1$ we have $Q_k=1$ if and only if $l$ divides $k$, and never $Q_k=-1$. As $\alpha_k$ is reduced, $\alpha_k-\bar\alpha_k=\frac{2\sqrt d}{Q_k}>0$. If $Q_k=1$, then $-1<P_k-\sqrt d<0$, so $P_k=a_0$ and $\alpha_{k+1}=\frac1{\sqrt d-a_0}=\alpha_1$. So $l$ divides $k$. If $l$ divides $k$, then $\alpha_{k+1}=\alpha_1$ and $\alpha_k=a_k+\frac1{\alpha_1}=a_k-a_0+\sqrt d$, so $Q_k=1$.
+  *Step 3.* For $k\ge1$ we have $Q_k=1$ if and only if $l$ divides $k$, and never $Q_k=-1$. As $\alpha_k$ is reduced, $\alpha_k-\bar\alpha_k=\frac{2\sqrt d}{Q_k}>0$. Let $Q_k=1$. The two equations of the second step, with $k-1$ in place of $k$, show that $P_kp_{k-1}$ and $P_kq_{k-1}$ are integers. As $p_{k-1}$ and $q_{k-1}$ have no common divisor, $P_k$ is an integer. Also $-1<\bar\alpha_k=P_k-\sqrt d<0$, so $P_k=a_0$ and $\alpha_{k+1}=\frac1{\sqrt d-a_0}=\alpha_1$. So $l$ divides $k$. If $l$ divides $k$, then $\alpha_{k+1}=\alpha_1$ and $\alpha_k=a_k+\frac1{\alpha_1}=a_k-a_0+\sqrt d$, so $Q_k=1$.
 
   *Step 4.* The theorem holds. By the second and the third step the pairs $(p_{jl-1},q_{jl-1})$ are solutions with the sign $(-1)^{jl}$, and no other convergents are solutions. Let $x,y\ge1$ with $x^2-dy^2=\pm1$. Then $x^2\ge dy^2-1\ge y^2$ and $\bigl|\sqrt d-\frac xy\bigr|=\frac1{y(x+y\sqrt d)}<\frac1{2y^2}$. By [[nt.units.half-square]] $\frac xy$ is a convergent, and $x,y$ have no common divisor. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ source:
 references: []
 proves: nt.units.pell-fraction
 requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Express the root by a complete quotient and two convergents, and use their determinant.
 - atom: nt.units.periodic
   capability: apply
   reason: Show that the sequence is periodic.
@@ -55,3 +58,11 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/PellFraction.lean
+  declaration: Arche.Lessons.NumberFieldUnits.PellFraction.certificate
+  scope: 'For d ≥ 2 not a square: a₁, a₂, … of √d is periodic from the beginning; for its least period l the pairs
+    x, y ≥ 1 with x² - dy² = ±1 are exactly (p_{jl-1}, q_{jl-1}), j ≥ 1, with the sign (-1)^{jl}; and x² - dy² =
+    -1 is solvable in integers exactly if l is odd. The proof follows the four steps with the certified nt.units.periodic
+    and nt.units.half-square, and no theorem on Pell equations from Mathlib. One detail is added: P_k is an integer
+    when Q_k = 1 (from Step 2 and gcd(p,q) = 1), which the prose uses for P_k = a_0.'

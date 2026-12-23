@@ -24,6 +24,9 @@ source:
 references: []
 proves: nt.units.minkowski
 requires:
+- atom: nt.units.integers
+  capability: apply
+  reason: Use the covolume of an ideal, the product rule for norms and the finiteness of the ideals of a given norm.
 - atom: geo.lattice.minkowski-compact
   capability: apply
   reason: Find a lattice point in the body.
@@ -57,3 +60,13 @@ steps:
   title: The discriminant
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/Minkowski.lean
+  declaration: Arche.Lessons.NumberFieldUnits.Minkowski.certificate
+  scope: 'Parts (a), (b), (c) with N(I) = |𝓞/I| and the certified nt.units.integers. The volume of the body is computed
+    in BodyVolume.lean by the induction of the prose: one more real coordinate, or one more complex coordinate in
+    polar coordinates, with the two integrals. Then Minkowski''s theorem for compact bodies (Mathlib) and the inequality
+    of the means give (a), the inverse class gives an ideal of norm at most M, finitely many ideals of given norm
+    give the finite group, and the growth of c_n gives (c). The class group is Mathlib''s group ClassGroup; the
+    certificate states that two ideals have the same class exactly if αI = βJ with α, β ≠ 0. Mathlib''s volume of
+    the body, Minkowski bound, finiteness of the class group and bound for the discriminant are not used.'

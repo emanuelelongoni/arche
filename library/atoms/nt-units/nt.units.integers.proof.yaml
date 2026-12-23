@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Part (b) holds. The determinant of the real coordinates of the images of $\omega_1,\ldots,\omega_n$ arises from $\det(\tau_k(\omega_i))$ by replacing each pair of rows $\sigma,\bar\sigma$ by $\operatorname{Re}\sigma,\operatorname{Im}\sigma$. This divides the determinant by $-2i$ each time. So its absolute value is $2^{-r_2}\sqrt{|d|}$.
 
-  *Step 4.* Part (c) holds. If $\alpha\ne0$ is in $I$, then $N(\alpha)\in I$, since $\frac{N(\alpha)}\alpha$ is integral and in $K$. So $I$ contains $m\mathcal O$ for some $m\ge1$, and $\mathcal O/I$ is finite. The covolume of a subgroup is multiplied by its index. Multiplication by $\alpha$ is a linear map of $\mathbb R^{r_1}\times\mathbb C^{r_2}$ whose determinant has the absolute value $\prod|\sigma_i(\alpha)|^{e_i}=|N(\alpha)|$, with $e_i=1$ for $i\le r_1$ and $e_i=2$ otherwise. So $N((\alpha))=|N(\alpha)|$. For the product it is enough to show $|I/IQ|=|\mathcal O/Q|$ for a prime ideal $Q\ne0$. As there is no ideal strictly between $IQ$ and $I$, the vector space $I/IQ$ over the field $\mathcal O/Q$ has dimension $1$. Finally $N(I)=m$ implies $m\mathcal O\subseteq I$, and $\mathcal O/m\mathcal O$ is finite. $\blacksquare$
+  *Step 4.* Part (c) holds. If $\alpha\ne0$ is in $I$, then $N(\alpha)\in I$, since $\frac{N(\alpha)}\alpha$ is integral and in $K$. So $I$ contains $m\mathcal O$ for some $m\ge1$, and $\mathcal O/I$ is finite. The covolume of a subgroup $L'$ of finite index in a lattice $L$ is that of $L$ times the index: a basis of $L'$ arises from one of $L$ by an integer matrix $U$, integer row and column operations make $U$ diagonal without changing $|\det U|$ or the index, and for a diagonal matrix both are the product of the absolute values of the entries. Multiplication by $\alpha$ is a linear map of $\mathbb R^{r_1}\times\mathbb C^{r_2}$ whose determinant has the absolute value $\prod|\sigma_i(\alpha)|^{e_i}=|N(\alpha)|$, with $e_i=1$ for $i\le r_1$ and $e_i=2$ otherwise. So $N((\alpha))=|N(\alpha)|$. For the product it is enough to show $|I/IQ|=|\mathcal O/Q|$ for a prime ideal $Q\ne0$. As there is no ideal strictly between $IQ$ and $I$, the vector space $I/IQ$ over the field $\mathcal O/Q$ has dimension $1$. Finally $N(I)=m$ implies $m\mathcal O\subseteq I$, and $\mathcal O/m\mathcal O$ is finite. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -55,3 +55,15 @@ steps:
   title: Ideals
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/Integers.lean
+  declaration: Arche.Lessons.NumberFieldUnits.Integers.certificate
+  scope: 'All of (a), (b), (c) for a number field K, with the count n = r₁ + 2r₂ of the homomorphisms and N as the
+    product of the conjugates. As in the prose: the matrix of conjugates squares to that of the traces and is nonzero
+    by Vandermonde for a primitive element; integral bases differ by a determinant ±1; real and imaginary parts
+    replace conjugate pairs; 𝓞/I is finite by N(α)/α integral; N((α)) = |N(α)| by the determinant of the multiplication
+    on ℝ^{r₁}×ℂ^{r₂}; |I/IQ| = |𝓞/Q| by the absence of ideals between; finitely many ideals of given index. The
+    map to ℝ^{r₁}×ℂ^{r₂}, its coordinate basis and the determinant of the block matrix for Re and Im are taken from
+    Mathlib, as are finite generation of 𝓞 over ℤ, the Dedekind property and the rule that index equals the determinant
+    of a change of basis; its theorems on the covolume, on the norm of ideals and on the discriminant are not used.
+    A lattice is given by a real basis, its covolume by the volume of the box.'

@@ -65,3 +65,16 @@ steps:
   title: Odd discriminants
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/ClassNumberFormula.lean
+  declaration: Arche.Lessons.NumberFieldUnits.ClassNumberFormula.classNumberFormula
+  scope: 'For every quadratic number field K with discriminant D<0 (class number h, w roots of unity) and every
+    function χ that is multiplicative with χ(1)=1 and has the value 1, −1 or 0 at a prime p according to the splitting
+    of (p) (such a χ is shown to exist): w=4, 6, 2 for D=−4, D=−3, otherwise; ∑χ(n)n^{−s} converges absolutely for
+    s>1 and tends to 2πh/(w√|D|) for s→1; for odd D, χ(n)=(n/|D|) for all n≥1 and ∑_{n≤N}(n/|D|)/n tends to the
+    same value. As in the prose, in the files ClassNumberLattice, ClassNumberIdeals, ClassNumberDivisors, ClassNumberSeries
+    and ClassNumberJacobi: lattice points in discs with parallelograms attached, the ideals counted class by class
+    with w generators each and error O(√N); a(n)=∑_{d∣n}χ(d) by coprime norms and prime powers; the integral s∫A(X)X^{−s−1}dX
+    and (s−1)ζ(s)→1; the splitting law (certificate of nt.ideals.split.proof), reciprocity, a value −1, bounded
+    sums and partial summation uniformly for s≥1. In step 3 the integral is applied to a(n)−c. The class number
+    formulas of Mathlib and TauCeti for zeta functions are not used. The remarks (D=−4, D=−3) are not formalised.'

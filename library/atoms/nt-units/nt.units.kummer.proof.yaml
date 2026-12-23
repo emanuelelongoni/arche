@@ -71,3 +71,13 @@ steps:
   title: The end
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/NumberFieldUnits/Kummer.lean
+  declaration: Arche.Lessons.NumberFieldUnits.Kummer.kummer
+  scope: 'For an odd prime p that does not divide the class number of ℚ(e^{2πi/p})⊂ℂ there are no integers x,y,z
+    with x^p+y^p=z^p of which none is divisible by p. As in the prose, one lemma for each step: division by the
+    common divisor, cubes modulo 9 for p=3, the ideals (x+ζ^iy) are pairwise coprime because a common prime ideal
+    would be (π), unique factorisation of ideals and the order of a class give x+ζy=uα^p, Kummer''s lemma and complex
+    conjugation give the congruence modulo p, comparing coefficients gives x≡y, and the exchange of −z and y ends
+    the proof. The four-element part of a basis is used in the form that all coefficients of ∑_{i<p}c_iζ^i∈p𝒪 are
+    congruent modulo p. The remarks (other cases, irregular primes) are not formalised.'

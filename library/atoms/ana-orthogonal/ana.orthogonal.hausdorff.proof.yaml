@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* If the condition holds, let $\mu_n$ have the mass $\binom nkL(x^k(1-x)^{n-k})\ge0$ at $\frac kn$ for $0\le k\le n$. Then $\int f\,d\mu_n=L(B_nf)$ with $B_nf=\sum_kf\bigl(\frac kn\bigr)\binom nkx^k(1-x)^{n-k}$. This is the definition.
 
-  *Step 3.* We have $\int x^m\,d\mu_n\to m_m$ for $n\to\infty$. For $0\le i\le m$ let $q_i(x)=\binom{nx}i\big/\binom ni$, a polynomial in $x$ with $q_i\bigl(\frac kn\bigr)=\binom ki/\binom ni$. As $\binom nk\binom ki=\binom ni\binom{n-i}{k-i}$, the binomial theorem gives $B_nq_i=x^i$. And $q_i(x)=\frac{nx(nx-1)\cdots(nx-i+1)}{n(n-1)\cdots(n-i+1)}$, so its coefficients tend to those of $x^i$. So $x^m=q_m+\sum_{i\le m}\varepsilon_{n,i}q_i$ with $\varepsilon_{n,i}\to0$, and $B_n(x^m)=x^m+\sum_{i\le m}\varepsilon_{n,i}x^i$. Apply $L$.
+  *Step 3.* We have $\int x^m\,d\mu_n\to m_m$ for $n\to\infty$. Let $n\ge m$. For $0\le i\le m$ let $q_i(x)=\binom{nx}i\big/\binom ni$, a polynomial in $x$ with $q_i\bigl(\frac kn\bigr)=\binom ki/\binom ni$. As $\binom nk\binom ki=\binom ni\binom{n-i}{k-i}$, the binomial theorem gives $B_nq_i=x^i$. And $q_i(x)=\frac{nx(nx-1)\cdots(nx-i+1)}{n(n-1)\cdots(n-i+1)}$, so its coefficients tend to those of $x^i$. So $x^m=q_m+\sum_{i\le m}\varepsilon_{n,i}q_i$ with $\varepsilon_{n,i}\to0$, and $B_n(x^m)=x^m+\sum_{i\le m}\varepsilon_{n,i}x^i$. Apply $L$.
 
   *Step 4.* There is exactly one measure. The total mass of $\mu_n$ is $L(1)=m_0$. If $m_0=0$, all $\mu_n$ are $0$, so all $m_k=0$, and $\mu=0$ is the only solution. Otherwise, by [[prob.limits.helly]] a subsequence of $\frac1{m_0}\mu_n$ converges to a measure on $[0,1]$. As $x^m$ is bounded and continuous on $[0,1]$, the moments of the limit are $\frac{m_k}{m_0}$. If two measures on $[0,1]$ have the same moments, they give the same integrals for polynomials, hence by [[ana.integral.weierstrass]] for all continuous functions. So they are equal: intervals can be approximated by continuous functions. $\blacksquare$
 source:
@@ -56,3 +56,10 @@ steps:
   title: Existence and uniqueness
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Orthogonal/Hausdorff.lean
+  declaration: Arche.Lessons.Orthogonal.Hausdorff.hausdorff
+  scope: The alternating differences characterize unique finite moment representation on [0,1]. Binomial grid measures
+    reproduce the falling-factorial basis, whose triangular multiplication recurrence gives moment convergence,
+    and compactness at fixed mass replaces normalized Helly selection including at zero mass, with uniqueness by
+    Weierstrass.

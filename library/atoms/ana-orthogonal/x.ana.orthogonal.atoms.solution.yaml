@@ -8,13 +8,13 @@ gist: The mass is the integral of a function that is one at the point and zero e
 body: |-
   *The answer*
 
-  The right side is the smallest value of $\int f^2\,d\mu$ for $f(y)=1$.
+  The right side is the smallest value of $\int f^2\,d\mu$ for polynomials $f$ of a degree of at most $n$ with $f(y)=1$.
 
   *The argument*
 
   *Step 1.* Part (a) holds. By [[ana.orthogonal.christoffel]] (c) the right side is $\int f^2\,d\mu$ for some polynomial with $f(y)=1$. This is at least $f(y)^2\mu(\{y\})$.
 
-  *Step 2.* Part (b) holds. The right sides decrease with $n$, so they have a limit $\ell\ge\mu(\{y\})$. Let the interval have a length less than $R$ and contain $y$, which we may assume by enlarging it. Let $f_m(x)=\Bigl(1-\frac{(x-y)^2}{R^2}\Bigr)^m$. This is a polynomial with $f_m(y)=1$, and for all other $x$ of the interval $0<f_m(x)<1$ and $f_m(x)\to0$. By dominated convergence $\int f_m^2\,d\mu\to\mu(\{y\})$. By [[ana.orthogonal.christoffel]] (c) $\ell\le\int f_m^2\,d\mu$ for all $m$. $\blacksquare$
+  *Step 2.* Part (b) holds. The right sides decrease with $n$, so they have a limit $\ell\ge\mu(\{y\})$. Let the interval have a length less than $R$ and contain $y$, which we may assume by enlarging it. For $m\ge1$ let $f_m(x)=\Bigl(1-\frac{(x-y)^2}{R^2}\Bigr)^m$. This is a polynomial with $f_m(y)=1$, and for all other $x$ of the interval $0<f_m(x)<1$ and $f_m(x)\to0$. By dominated convergence $\int f_m^2\,d\mu\to\mu(\{y\})$. By [[ana.orthogonal.christoffel]] (c) with $n=2m$ we have $\ell\le\int f_m^2\,d\mu$ for all $m$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -38,3 +38,8 @@ steps:
   title: The limit
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Orthogonal/Atoms.lean
+  declaration: Arche.Lessons.Orthogonal.Atoms.limit
+  scope: The singleton bound mass uses the minimizing polynomial, then decreasing minima converge to the mass by
+    dominated convergence of the specified powers. Bounded support is expressed by an almost sure radius about y.

@@ -7,7 +7,7 @@ gist: The derivative of the Poisson average of the partial sums is the integrand
 body: |-
   *The idea*
 
-  The numbers $e^{-t}\frac{t^n}{n!}$ are positive with the sum $1$. For large $t$ their weight lies at large $n$.
+  The numbers $e^{-t}\frac{t^n}{n!}$ are at least $0$ for $t\ge0$, with the sum $1$. For large $t$ their weight lies at large $n$.
 
   *The argument*
 
@@ -46,3 +46,9 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: The geometric series
+lean:
+  path: lean/Arche/Lessons/Tauberian/Borel.lean
+  declaration: Arche.Lessons.Tauberian.Borel.borel
+  scope: Proves regularity by the Poisson estimate, termwise differentiation and integration by parts via the product
+    rule. Evaluates the geometric integral and proves the precise criterion and value, using a half-period shift
+    on the nonconstant boundary.

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\varphi'$ has no zero on the interval outside which $g$ vanishes, the integral is $O(\lambda^{-1})$. It is $-\frac1{i\lambda}\int\bigl(\frac g{\varphi'}\bigr)'e^{i\lambda\varphi}\,dt$.
+  *Step 1.* If $g$ is $0$ near every zero of $\varphi'$, the integral is $O(\lambda^{-1})$. Let $\frac g{\varphi'}$ be $0$ where $g$ is $0$. It is infinitely often differentiable and $0$ outside a bounded interval. The integral is $-\frac1{i\lambda}\int\bigl(\frac g{\varphi'}\bigr)'e^{i\lambda\varphi}\,dt$.
 
   *Step 2.* Near $c$ there is an infinitely often differentiable coordinate $u$ with $u(c)=0$, $u'(c)=\sqrt{\frac{|\varphi''(c)|}2}$ and $\varphi=\varphi(c)+\epsilon u^2$. By Taylor's formula with an integral as remainder $\varphi(t)-\varphi(c)=(t-c)^2\psi(t)$ with an infinitely often differentiable $\psi$ and $\psi(c)=\frac{\varphi''(c)}2$. Put $u=(t-c)\sqrt{|\psi(t)|}$. Its derivative at $c$ is not $0$, so it is a coordinate near $c$.
 
@@ -40,7 +40,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $\varphi'$ has no zero on the interval outside which $g$ vanishes, the integral is $O(\lambda^{-1})$.
+  output: If $g$ is $0$ near every zero of $\varphi'$, the integral is $O(\lambda^{-1})$.
   title: Without a stationary point
 - id: s2
   output: Near $c$ there is an infinitely often differentiable coordinate $u$ with $u(c)=0$, $u'(c)=\sqrt{\frac{|\varphi''(c)|}2}$

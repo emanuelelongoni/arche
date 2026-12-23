@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The formula is true for $n=0,1$, and $2\cos\theta\sin((n+1)\theta)=\sin((n+2)\theta)+\sin(n\theta)$ gives the recurrence. For $\theta=\frac{j\pi}{n+1}$ with $1\le j\le n$ the values are $0$. These are $n$ different zeros.
+  *Step 1.* Part (a) holds. Let $\sin\theta\ne0$. The formula is true for $n=0,1$, and $2\cos\theta\sin((n+1)\theta)=\sin((n+2)\theta)+\sin(n\theta)$ gives the recurrence. For $\theta=\frac{j\pi}{n+1}$ with $1\le j\le n$ the values are $0$. These are $n$ different zeros.
 
   *Step 2.* Part (b) holds. With $x=2\cos\theta$, $dx=-2\sin\theta\,d\theta$ and $\sqrt{4-x^2}=2\sin\theta$
   $$\frac1{2\pi}\int_{-2}^2p_m(x)p_n(x)\sqrt{4-x^2}\,dx=\frac2\pi\int_0^\pi\sin((m+1)\theta)\sin((n+1)\theta)\,d\theta,$$
@@ -46,3 +46,9 @@ steps:
   title: The moments
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Orthogonal/Semicircle.lean
+  declaration: Arche.Lessons.Orthogonal.Semicircle.moment
+  scope: The trig identity is cleared of its denominator, zeros enumerates all roots, and orth proves orthonormality
+    by cosine substitution. The recurrence expands the integral one step at a time, counting nonnegative return
+    paths by first step.

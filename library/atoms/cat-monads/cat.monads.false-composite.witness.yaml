@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  If the composite of the two monads comes from a distributive law, as for rings over abelian groups over sets, the composite functor is monadic. In general condition (1) of Beck's theorem passes to composites, but condition (2) may fail. Here multiplication by $2$ on $\mathbb Z$ and the zero map lead to a quotient that is not in $\mathcal E$.
+  If the composite of the two monads comes from a distributive law, as for rings over abelian groups over sets, the composite functor is monadic. In general condition (1) of Beck's theorem passes to composites, but condition (2) may fail. Here take $f,g:\mathbb Z^2\to\mathbb Z$ with $f(m,n)=m$ and $g(m,n)=m+2n$. Their coequaliser in $\mathbf{Ab}$ is $\mathbb Z/2$, which is not in $\mathcal E$. In $\mathbf{Set}$ it splits: choose the representatives $0$ and $1$, and send $k$ with the representative $r$ to $(k,\frac{r-k}2)$.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -30,3 +30,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Monads/FalseComposite.lean
+  declaration: Arche.Lessons.Monads.FalseComposite.witness
+  scope: Proves monadicity of the torsion-free inclusion by reflection and of the abelian-group forgetful functor
+    by the split quotient argument, then excludes the two-element group from the comparison for the same monad.
+    The closing remarks are outside the certificate.

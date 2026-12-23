@@ -7,7 +7,7 @@ gist: A first move without any effect turns the second player into the first one
 body: |-
   *The idea*
 
-  The second player wins for the open complement of $W$.
+  The second player wins a play exactly if its sequence is not in $W$. So this player has an open winning set. So the known result applies after an exchange of the players.
 
   *The argument*
 
@@ -36,3 +36,8 @@ steps:
 - id: s1
   output: One of the players has a winning strategy.
   title: The exchanged game
+lean:
+  path: lean/Arche/Lessons/Games/ClosedGames.lean
+  declaration: Arche.Lessons.Games.ClosedGames.cert
+  scope: For any nonempty move type and payoff with prefix-open complement, an extra first move gives an open game.
+    Both winning strategies transfer back with the appropriate initial move, using zero-based turns.

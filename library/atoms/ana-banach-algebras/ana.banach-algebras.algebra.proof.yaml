@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Let $a$ be invertible and $\|h\|\le\frac1{2\|a^{-1}\|}$. Then $a-h=a(1-a^{-1}h)$ is invertible with the inverse $\sum_n(a^{-1}h)^na^{-1}$. It differs from $a^{-1}$ by at most $\sum_{n\ge1}\|a^{-1}h\|^n\|a^{-1}\|\le2\|a^{-1}\|^2\|h\|$.
 
-  *Step 3.* The limit in (c) exists and is the infimum. Let $r$ be the infimum and $\varepsilon>0$. Choose $m$ with $\|a^m\|\le(r+\varepsilon)^m$. For $n=qm+s$ with $0\le s<m$ we have $\|a^n\|\le(r+\varepsilon)^{qm}\|a\|^s$. The $n$-th root of the right side tends to $r+\varepsilon$.
+  *Step 3.* The limit in (c) exists and is the infimum. Let $r$ be the infimum and $\varepsilon>0$. Choose $m$ with $\|a^m\|\le(r+\varepsilon)^m$. For $n=qm+s$ with $0\le s<m$ we have $\|a^n\|\le(r+\varepsilon)^{qm}K$ with $K=\max(1,\|a\|)^m$, since $\|a^s\|\le K$. The $n$-th root of the right side tends to $r+\varepsilon$.
 
   *Step 4.* If $|\lambda|>r(a)$, the series $\sum\lambda^{-n-1}a^n$ converges, since $\|a^n\|\le\rho^n$ for large $n$ with some $\rho<|\lambda|$. Its sum is the inverse of $\lambda-a$, as in the first step. $\blacksquare$
 source:
@@ -46,3 +46,10 @@ steps:
   title: Large numbers
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/BanachAlgebras/Algebra.lean
+  declaration: Arche.Lessons.BanachAlgebras.Algebra.algebra
+  scope: 'Parts (a), (b) and (c) for a complete normed complex algebra with ‖1‖ = 1, and the remark that the spectrum
+    is closed and lies in the disc of radius r(a) ≤ ‖a‖. The four steps are those of the prose: partial sums of
+    the geometric series, the estimate 2‖a⁻¹‖²‖h‖, the division n = qm + s, and the series for |λ| > r(a). The two
+    examples of Banach algebras named in the statement are not formalised.'

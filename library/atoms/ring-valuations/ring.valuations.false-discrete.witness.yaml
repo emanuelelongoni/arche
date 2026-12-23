@@ -27,3 +27,13 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Valuations/FalseDiscrete.lean
+  declaration: Arche.Lessons.Valuations.FalseDiscrete.witness
+  scope: 'For every field k: the least exponent in the order of a dictionary defines a valuation v of k(x,y) with
+    v(f/g) = v(f) - v(g) and with all pairs of integers as values; the least positive value is (0,1) = v(y), and
+    v(x) = (1,0) > v(y^n) for all n. In the ring of v the ideals are totally ordered, (y) is maximal, all powers
+    of y divide x, and x is not a unit times a power of y, so the refuted claim is false. The part "What is true"
+    is formalised as well: the claim for Noetherian rings (derived from the least positive value found in the proof
+    of ring.valuations.discrete), the infinite chain (x) < (x/y) < (x/y^2) < ..., and the prime ideal strictly between
+    0 and (y).'

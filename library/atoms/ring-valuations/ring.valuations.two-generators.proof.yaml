@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (b) holds. Let the $P_i$ be different and let $J_i=I\prod_{j\ne i}P_j$. Then $J_i\not\subseteq IP_i$: otherwise $\prod_{j\ne i}P_j\subseteq P_i$ after cancelling $I$, and some $P_j\subseteq P_i$, although both are maximal and different. Choose $b_i\in J_i$ with $b_i\notin IP_i$, and let $b=b_1+\cdots+b_k$. For $j\ne i$ we have $b_j\in IP_i$. So $b\in I$ and $b\notin IP_i$ for all $i$. So $(b)=IL$, and $L\not\subseteq P_i$, since otherwise $b\in IP_i$.
 
-  *Step 2.* Parts (a) and (c) hold. Let $(a)=IJ$, and let $P_1,\ldots,P_k$ be the prime ideals that contain $J$. There are finitely many, since they are factors of $J$. Take $b$ as in (b). No maximal ideal contains $J+L$, so $(a,b)=IJ+IL=I(J+L)=I$. If $P_1,\ldots,P_k$ are all nonzero prime ideals, $L=R$ and $I=(b)$. $\blacksquare$
+  *Step 2.* Parts (a) and (c) hold. Let $(a)=IJ$, and let $P_1,\ldots,P_k$ be the prime ideals that contain $J$. There are finitely many, since they are factors of $J$. Take $b$ as in (b). No maximal ideal contains $J+L$, so $(a,b)=IJ+IL=I(J+L)=I$. For (c) let $P_1,\ldots,P_k$ be all nonzero prime ideals. If there are none, $R$ is a field, and its ideals are $(0)$ and $(1)$. Otherwise all maximal ideals are among the $P_i$. So $L$ is contained in no maximal ideal, $L=R$ and $I=(b)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -38,3 +38,11 @@ steps:
   title: The consequences
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Valuations/TwoGenerators.lean
+  declaration: Arche.Lessons.Valuations.TwoGenerators.twoGenerators
+  scope: 'For a Dedekind domain R, parts (a), (b) and (c): the second generator, the element b of I with (b) = IL
+    and L contained in none of finitely many nonzero prime ideals, and one generator for every ideal if there are
+    finitely many prime ideals. The proof follows the two steps, with the division and cancellation of ideals taken
+    from the certificate of ring.valuations.dedekind. If R is a field, the construction in the prose gives L = 0
+    in part (c), so this case is treated separately.'

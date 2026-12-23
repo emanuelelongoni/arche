@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* There is a pair $(V,\psi)$ that cannot be extended further, and the kernel $\mathfrak m$ of $\psi$ is the only maximal ideal of $V$. The union of a chain of pairs is a pair. So Zorn's lemma applies. If $s\in V$ and $\psi(s)\ne0$, then $\psi$ extends to $V[s^{-1}]$ by $\psi(as^{-n})=\psi(a)\psi(s)^{-n}$. So $s^{-1}\in V$. So all elements outside $\mathfrak m$ are units.
 
-  *Step 2.* Let $x\in K$, $x\ne0$. Then $\mathfrak mV[x]\ne V[x]$ or $\mathfrak mV[x^{-1}]\ne V[x^{-1}]$. Otherwise there are equations
+  *Step 2.* For every $x\ne0$ in $K$ we have $\mathfrak mV[x]\ne V[x]$ or $\mathfrak mV[x^{-1}]\ne V[x^{-1}]$. Otherwise there are equations
   $$1=a_0+a_1x+\cdots+a_px^p,\qquad1=b_0+b_1x^{-1}+\cdots+b_qx^{-q}$$
   with $a_i,b_j\in\mathfrak m$ and least possible $p$ and $q$. Then $p,q\ge1$. Let $p\ge q$; the other case is similar. As $1-b_0$ is a unit, $1=c_1x^{-1}+\cdots+c_qx^{-q}$ with $c_j\in\mathfrak m$. Multiply by $a_px^p$, and replace the last member of the first equation by $a_pc_1x^{p-1}+\cdots+a_pc_qx^{p-q}$. This gives an equation with a smaller $p$, a contradiction.
 
@@ -37,7 +37,7 @@ steps:
     the only maximal ideal of $V$.
   title: A largest extension
 - id: s2
-  output: Let $x\in K$, $x\ne0$.
+  output: For every $x\ne0$ in $K$ we have $\mathfrak mV[x]\ne V[x]$ or $\mathfrak mV[x^{-1}]\ne V[x^{-1}]$.
   title: An element or its inverse
   after:
   - s1
@@ -52,3 +52,12 @@ steps:
   title: Integral elements
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Valuations/Chevalley.lean
+  declaration: Arche.Lessons.Valuations.Chevalley.chevalley
+  scope: 'For a subring A of a field K: (a) every homomorphism from A to an algebraically closed field extends to
+    a homomorphism on a valuation ring V of K that contains A and has the field of fractions K, and its kernel is
+    the maximal ideal of V; (b) the integral closure of A in K is the intersection of these valuation rings. The
+    proof follows the four steps, with Zorn''s lemma, the two equations of least degree and the field V[x]/n. A
+    pair of a subring and a homomorphism is encoded by its graph in the product of K and the closed field, so that
+    extending means containing.'

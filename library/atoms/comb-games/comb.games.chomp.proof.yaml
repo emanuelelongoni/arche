@@ -1,0 +1,42 @@
+id: comb.games.chomp.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Steal the strategy
+gist: If the second player could answer every opening, the first player could have opened with the answer.
+body: |-
+  *The idea*
+
+  Try the smallest possible move: eat only the piece in the upper right corner. Whatever the second player answers, the first player could have done it at once.
+
+  *The argument*
+
+  *Step 1.* The first player has a winning strategy. Otherwise the second player has one, by [[comb.games.zermelo]]. Let the first player eat the piece $e$ in the upper right corner. It is not the poisoned one, because there are at least two pieces. The strategy answers with a piece $p$, and the position after this is won for the player who made this move. But every choice of $p$ also removes $e$, because $e$ lies neither below $p$ nor to the left of it. So the first player can choose $p$ as the opening move and gets the same position, now as the player who made the move. So the first player wins, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  For square bars there is an explicit strategy: choose the piece diagonally next to the poisoned one, and then copy the moves of the other player across the diagonal. For general bars no rule is known.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.chomp
+requires:
+- atom: comb.games.zermelo
+  capability: apply
+  reason: Know that one of the players has a winning strategy.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The first player has a winning strategy.
+  title: The opening with the last piece
+hypotheses:
+- hypothesis: There are at least two pieces.
+  used_in:
+  - s1

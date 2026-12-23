@@ -1,0 +1,20 @@
+id: comb.games.wythoff
+kind: statement
+cluster: comb-games
+status: draft
+title: Two heaps and the golden ratio
+gist: If one may also take equally many stones from both heaps, the lost positions follow the golden ratio.
+body: |-
+  There are two heaps with $a$ and $b$ stones. A move takes at least one stone from one heap, or equally many stones, at least one, from both. A player who cannot move loses. Let $\varphi=\frac{1+\sqrt5}2$ and
+  $$a_n=\lfloor n\varphi\rfloor,\qquad b_n=\lfloor n\varphi^2\rfloor=a_n+n\qquad(n\ge0).$$
+  The player to move loses against perfect play exactly if the heaps have $a_n$ and $b_n$ stones for some $n$, in any order.
+
+  The first of these pairs are $(0,0),(1,2),(3,5),(4,7),(6,10),(8,13)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.game
+  capability: read
+  reason: Know impartial games.

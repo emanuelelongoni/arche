@@ -1,0 +1,51 @@
+id: comb.games.solitaire.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Colours that add up to zero
+gist: Colour the points with the three nonzero elements of a group of order four such that any three neighbours
+  in a line have all colours.
+body: |-
+  *The idea*
+
+  In the group $V=\{0,a,b,c\}$ with $x+x=0$ and $a+b=c$ each of the three nonzero elements is the sum of the other two. If three neighbours carry the colours $a,b,c$ in some order, a move does not change the sum over all pegs.
+
+  *The argument*
+
+  *Step 1.* Colour $(x,y)$ with $a$, $b$ or $c$ according to the remainder of $x+y$ modulo $3$; then the sum of the colours of all pegs does not change in a move. Three neighbouring points in a line have three different colours. The colours of the first two are removed, and the third is added, which is their sum. The same holds for the colouring by $x-y$.
+
+  *Step 2.* At the beginning both sums are equal to the colour of $(0,0)$. There are $33$ points. In each colouring every colour occurs $11$ times: divide the board into $11$ groups of three neighbours in a line. So the sum over all points is $11(a+b+c)=0$. Without the point $(0,0)$ it is the colour of $(0,0)$.
+
+  *Step 3.* The last peg is on one of the five points. By the first two steps it is on a point $(x,y)$ with $x+y\equiv0$ and $x-y\equiv0\pmod3$. So $2x\equiv0$, and $x$ and $y$ are divisible by $3$. On the board these are exactly the five points. $\blacksquare$
+
+  *Remarks*
+
+  It is possible to end at $(0,0)$. The invariant does not show this. One has to find such a game.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.solitaire
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Colour $(x,y)$ with $a$, $b$ or $c$ according to the remainder of $x+y$ modulo $3$; then the sum of the
+    colours of all pegs does not change in a move.
+  title: An invariant
+- id: s2
+  output: At the beginning both sums are equal to the colour of $(0,0)$.
+  title: The value at the beginning
+  after:
+  - s1
+- id: s3
+  output: The last peg is on one of the five points.
+  title: The last peg
+  after:
+  - s1
+  - s2

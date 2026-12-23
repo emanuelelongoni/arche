@@ -1,0 +1,21 @@
+id: comb.games.bars.comparison
+kind: comparison
+cluster: comb-games
+status: draft
+title: Many colours or one complex weight
+gist: Both proofs give each square a value, and one of them lets algebra do the counting.
+body: |-
+  The proof by colours [[comb.games.bars.proof-by-colours]] needs only counting. One has to look at the remaining small rectangle and find a colour that occurs too often.
+
+  The proof by roots of unity [[comb.games.bars.proof-by-roots-of-unity]] uses the same colours as exponents. The sum over a rectangle is a product, and a product vanishes only if a factor does. So the small rectangle need not be considered. The idea extends to boxes in every dimension, and to rectangles whose sides are not integers [[comb.games.integer-side]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.games.bars.proof-by-colours
+- comb.games.bars.proof-by-roots-of-unity
+requires:
+- atom: comb.games.bars
+  capability: read
+  reason: Know when bars can cover a rectangle.

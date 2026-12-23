@@ -1,0 +1,22 @@
+id: comb.games.open-games
+kind: statement
+cluster: comb-games
+status: draft
+title: Infinite games with an open goal
+gist: If one player wins by reaching a goal at some finite time, then one of the two players can force a win.
+body: |-
+  Let $M$ be a nonempty set. Two players choose in turn elements $x_1,x_2,x_3,\ldots$ of $M$, where the first player chooses $x_1,x_3,\ldots$ Let $W$ be a set of infinite sequences. The first player wins if the sequence belongs to $W$, and otherwise the second player wins.
+
+  Suppose that $W$ is *open*: if $(x_1,x_2,\ldots)\in W$, there is $n$ such that every sequence that begins with $x_1,\ldots,x_n$ belongs to $W$. Then one of the players has a winning strategy. (Gale and Stewart)
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.zermelo
+  capability: read
+  reason: Know the theorem for finite games.
+relations:
+- relation: generalises
+  target: comb.games.zermelo
+  reason: Here a play may have infinitely many moves.

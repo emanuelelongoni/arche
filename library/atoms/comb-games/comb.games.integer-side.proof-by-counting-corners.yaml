@@ -1,0 +1,51 @@
+id: comb.games.integer-side.proof-by-counting-corners
+kind: proof
+cluster: comb-games
+status: draft
+title: Count corners with integer coordinates
+gist: Each small rectangle has an even number of integral corners, and each integral point inside is a corner of
+  an even number of them.
+body: |-
+  *The idea*
+
+  Call a point integral if both coordinates are integers. Count in two ways the pairs of a small rectangle and an integral point that is one of its corners.
+
+  *The argument*
+
+  Put the lower left corner of $R$ at $(0,0)$.
+
+  *Step 1.* Each small rectangle has $0$, $2$ or $4$ integral corners. Let its horizontal side, say, have integer length. Then the two ends of its lower side are both integral or both not. The same holds for the upper side.
+
+  *Step 2.* An integral point that is not a corner of $R$ is a corner of $0$, $2$ or $4$ small rectangles. In the interior of $R$ consider the four quarters around the point. Near the point each quarter lies in one small rectangle. If four different ones meet there, the point is a corner of all four. If one of them fills exactly two neighbouring quarters, the others are corners in $2$ rectangles, or in none, if the remaining two are also filled by one. On a side of $R$ there are two quarters, which belong to two rectangles or to one.
+
+  *Step 3.* $R$ has an integer side. A corner of $R$ is a corner of exactly one small rectangle. By the first step the number of all pairs is even. By the second step the number of integral corners of $R$ is even too. Since $(0,0)$ is one of them, there is another. So $a$ or $b$ is an integer, where $a$ and $b$ are the sides of $R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.integer-side
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each small rectangle has $0$, $2$ or $4$ integral corners.
+  title: Corners of one small rectangle
+- id: s2
+  output: An integral point that is not a corner of $R$ is a corner of $0$, $2$ or $4$ small rectangles.
+  title: Small rectangles at one point
+- id: s3
+  output: $R$ has an integer side.
+  title: The corners of the large rectangle
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Each small rectangle has an integer side.
+  used_in:
+  - s1
+- hypothesis: There are finitely many small rectangles.
+  used_in:
+  - s3

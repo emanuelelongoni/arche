@@ -1,0 +1,18 @@
+id: comb.games.fifteen
+kind: statement
+cluster: comb-games
+status: draft
+title: The fifteen puzzle
+gist: Exactly half of all arrangements of the tiles can be reached.
+body: |-
+  In a frame with $4\times4$ cells lie $15$ tiles, and one cell is empty. A move shifts a tile from a neighbouring cell into the empty one. Begin with some arrangement in which the lower right cell is empty. An arrangement with the same empty cell can be reached if and only if it differs from the first one by an even permutation of the tiles.
+
+  So the tiles $14$ and $15$ alone cannot be exchanged.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.sign
+  capability: read
+  reason: Know even permutations.

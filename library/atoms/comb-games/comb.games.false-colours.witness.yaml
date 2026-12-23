@@ -1,0 +1,24 @@
+id: comb.games.false-colours.witness
+kind: witness
+cluster: comb-games
+status: draft
+title: A lonely corner
+gist: A square without neighbours cannot be covered, whatever the numbers are.
+body: |-
+  Remove the two squares that have a common side with the lower left corner. They have the same colour. Remove also two squares of the other colour far away from there. Then $30$ squares of each colour are left. But the corner has no neighbour any more, so no domino covers it.
+
+  *What is true*
+
+  The exact condition is given by the marriage theorem [[comb.order.hall]]: there is a covering if and only if the numbers of white and black squares are equal and every set of $k$ white squares has at least $k$ black neighbours in total.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.games.false-colours
+requires:
+- atom: comb.games.false-colours
+  capability: read
+  reason: Test the claim near a corner.
+parts:
+- id: what-is-true
+  title: What is true

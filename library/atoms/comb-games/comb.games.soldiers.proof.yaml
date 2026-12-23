@@ -1,0 +1,52 @@
+id: comb.games.soldiers.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: The whole army weighs too little
+gist: Give each point a weight that no move can increase. All points below the line together weigh as much as the
+  goal.
+body: |-
+  *The idea*
+
+  Conway's weights decrease with the distance from the goal like powers of the golden ratio. Then a move towards the goal keeps the total weight, and all other moves reduce it.
+
+  *The argument*
+
+  Let the goal be $(0,5)$, let $w=\frac{\sqrt5-1}2$, so that $w+w^2=1$ and $0<w<1$, and give the point $(x,y)$ the weight $w^{|x|+|y-5|}$.
+
+  *Step 1.* The total weight of all pegs never increases. Let a peg jump from a point with the distance $d=|x|+|y-5|$ from the goal over its neighbour to a third point. If the third point has the distance $d-2$, the middle one has $d-1$, and $w^d+w^{d-1}=w^{d-2}(w^2+w)=w^{d-2}$. In all other cases the third point has a distance of at least $d$. Then the new weight is at most $w^d$, which is less than the old one.
+
+  *Step 2.* All points with $y\le0$ together have the weight $1$. The point $(0,y)$ has the distance $5-y$. So the sum is
+  $$\sum_{k\ge5}w^k\Bigl(1+2\sum_{x\ge1}w^x\Bigr)=\frac{w^5}{1-w}\cdot\frac{1+w}{1-w}.$$
+  Here $1-w=w^2$ and $1+w=\frac1w$, so this is $\frac{w^5}{w^2\cdot w\cdot w^2}=1$.
+
+  *Step 3.* The goal is not reached. Finitely many pegs have a total weight less than $1$ at the beginning, and by the first step at all times. A peg on the goal alone has the weight $1$. By symmetry the same holds for every other point with $y=5$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.soldiers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The total weight of all pegs never increases.
+  title: Weights
+- id: s2
+  output: All points with $y\le0$ together have the weight $1$.
+  title: The weight of the lower half
+  after:
+  - s1
+- id: s3
+  output: The goal is not reached.
+  title: Finitely many pegs weigh less
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: There are finitely many pegs.
+  used_in:
+  - s3

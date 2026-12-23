@@ -1,0 +1,31 @@
+id: comb.games.false-determined.witness
+kind: witness
+cluster: comb-games
+status: draft
+title: Defeat one strategy after another
+gist: There are not more strategies than sequences, so each strategy can be given its own defeat.
+body: |-
+  Let $C$ be the set of all infinite sequences of zeros and ones. A strategy is a function from finite sequences to $\{0,1\}$, so the set of all strategies of both players has the size of $C$. With the axiom of choice one can well-order it such that every strategy has fewer predecessors than $C$ has elements.
+
+  Go through the strategies in this order, and decide for some sequences whether they belong to $W$. Let $\sigma$ be the next strategy. The other player can choose the moves freely, and different choices give different plays. So there are as many plays with $\sigma$ as there are elements of $C$. Up to now fewer sequences have been decided, at most one for each earlier strategy. Choose a play with $\sigma$ that has not been decided yet. If $\sigma$ is a strategy for the first player, decide that this play does not belong to $W$. If it is one for the second player, decide that it does. In the end let all other sequences be outside $W$.
+
+  Now every strategy loses at least one play. So nobody has a winning strategy.
+
+  *What is true*
+
+  The claim holds for open sets $W$ [[comb.games.open-games]] and also for their complements. Martin proved it for all sets that arise from open sets by countable unions and complements. The set constructed here is not of this kind.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.games.false-determined
+requires:
+- atom: comb.games.false-determined
+  capability: read
+  reason: Test the claim with the axiom of choice.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Use a well-order from the axiom of choice.
+parts:
+- id: what-is-true
+  title: What is true

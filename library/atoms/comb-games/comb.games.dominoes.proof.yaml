@@ -1,0 +1,33 @@
+id: comb.games.dominoes.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Count colours and walk around
+gist: Every domino covers both colours, and a round trip through all squares gives a covering.
+body: |-
+  *The idea*
+
+  For (a) use the colours of the board. For (b) go through all squares on a closed path. The two missing squares cut it into two pieces.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each domino covers a white and a black square. Opposite corners have the same colour. So $32$ squares of one colour and $30$ of the other are left.
+
+  *Step 2.* Part (b) holds. There is a closed path that visits each of the $64$ squares once, from each square to one with a common side: go along the first row, and then return through the other seven squares of the columns, down one column and up the next. This works, because the number of columns is even. The colours alternate along the path. Remove two squares of different colours. The path falls into two pieces, one of which may be empty. Each piece has an even number of squares, because its ends have different colours. So each piece can be covered by dominoes one after another. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.dominoes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two corners
+- id: s2
+  output: Part (b) holds.
+  title: Two squares of different colours

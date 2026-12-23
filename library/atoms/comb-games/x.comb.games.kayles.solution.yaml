@@ -1,0 +1,39 @@
+id: x.comb.games.kayles.solution
+kind: solution
+cluster: comb-games
+status: draft
+title: Split and copy
+gist: After a symmetric opening every move can be answered on the other side.
+body: |-
+  *The answer*
+
+  Knock down the middle pin if $n$ is odd, and the two middle pins if $n$ is even. Then copy each move of the other player on the other side.
+
+  *The argument*
+
+  *Step 1.* After this opening there are two separate rows of equal length. For odd $n$ both have $\frac{n-1}2$ pins, for even $n$ both have $\frac{n-2}2$ pins.
+
+  *Step 2.* The player who opened wins. Every move takes place in one of the two rows and can be repeated in the other. So this player always has an answer, and the other one is the first who cannot move. In the language of [[comb.games.sprague-grundy]] the position $G+G$ has the number $g(G)\oplus g(G)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.games.kayles
+requires:
+- atom: comb.games.sprague-grundy
+  capability: apply
+  reason: Compute the number of two equal games.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After this opening there are two separate rows of equal length.
+  title: The opening
+- id: s2
+  output: The player who opened wins.
+  title: The answers
+  after:
+  - s1

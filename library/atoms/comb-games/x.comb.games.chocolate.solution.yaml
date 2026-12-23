@@ -1,0 +1,28 @@
+id: x.comb.games.chocolate.solution
+kind: solution
+cluster: comb-games
+status: draft
+title: Count the parts
+gist: Every move increases the number of parts by one, so the length of the game is fixed.
+body: |-
+  *The answer*
+
+  The first player wins if $mn$ is even, and the second player if $mn$ is odd. The way of playing has no influence.
+
+  *The argument*
+
+  *Step 1.* Every play has exactly $mn-1$ moves. In the beginning there is one part, and each move increases the number of parts by $1$. A part with more than one piece can still be broken. So the play ends when there are $mn$ parts. If $mn-1$ is odd, the first player makes the last move. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.games.chocolate
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every play has exactly $mn-1$ moves.
+  title: The number of moves

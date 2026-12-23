@@ -1,0 +1,29 @@
+id: comb.games.eg-subtraction
+kind: example
+cluster: comb-games
+status: draft
+title: Taking one, three or four stones
+gist: The numbers of a simple game repeat with a period, and so one can play it perfectly.
+body: |-
+  There is one heap, and a move takes $1$, $3$ or $4$ stones. The number of a heap of $n$ stones is the mex of the numbers for $n-1$, $n-3$ and $n-4$ stones, as far as these exist. One finds for $n=0,1,2,\ldots$
+
+  $$0,1,0,1,2,3,2,\ 0,1,0,1,2,3,2,\ 0,\ldots$$
+
+  The number for $n$ depends only on the four numbers before it. The numbers for $n=7,8,9,10$ are $0,1,0,1$, as for $n=0,1,2,3$. So the sequence has the period $7$ from there on.
+
+  The player to move loses exactly if $n$ leaves the remainder $0$ or $2$ modulo $7$.
+
+  *Three heaps*
+
+  Let there be heaps of $4$, $5$ and $8$ stones, and let a move take $1$, $3$ or $4$ stones from one heap. The numbers are $2$, $3$ and $1$, and $2\oplus3\oplus1=0$. So the player to move loses against perfect play.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.sprague-grundy
+  capability: read
+  reason: Know the number of a position.
+parts:
+- id: three-heaps
+  title: Three heaps

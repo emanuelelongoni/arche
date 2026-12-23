@@ -1,0 +1,43 @@
+id: comb.games.bars.proof-by-roots-of-unity
+kind: proof
+cluster: comb-games
+status: draft
+title: Give each square a number
+gist: Weights that are powers of a root of unity add up to zero on every bar.
+body: |-
+  *The idea*
+
+  Give the square in row $i$ and column $j$ the weight $\zeta^{i+j}$, where $\zeta=e^{2\pi i/k}$. On each bar the weights add up to $0$.
+
+  *The argument*
+
+  If $k$ divides $m$ or $n$, a covering is clear. For $k=1$ there is nothing to show. Let $k\ge2$, and let $\zeta$ be the complex number with $|\zeta|=1$ and the angle $\frac{2\pi}k$.
+
+  *Step 1.* The sum of the weights on each bar is $0$. It is a power of $\zeta$ times $1+\zeta+\cdots+\zeta^{k-1}=\frac{\zeta^k-1}{\zeta-1}=0$.
+
+  *Step 2.* If there is a covering, $k$ divides $m$ or $n$. The sum of all weights is
+  $$\sum_{i=0}^{m-1}\sum_{j=0}^{n-1}\zeta^{i+j}=\frac{\zeta^m-1}{\zeta-1}\cdot\frac{\zeta^n-1}{\zeta-1}.$$
+  By the first step it is $0$. So $\zeta^m=1$ or $\zeta^n=1$. The powers of $\zeta$ that are $1$ are exactly those with an exponent divisible by $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.bars
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum of the weights on each bar is $0$.
+  title: The sum over a bar
+- id: s2
+  output: If there is a covering, $k$ divides $m$ or $n$.
+  title: The sum over the rectangle
+  after:
+  - s1
+hypotheses:
+- hypothesis: There is a covering.
+  used_in:
+  - s2

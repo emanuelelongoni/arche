@@ -1,0 +1,42 @@
+id: comb.games.zermelo.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Think from the end
+gist: A player who can move to a position that is won wins, and if there is no such move, the other player wins.
+body: |-
+  *The idea*
+
+  Look at the last positions first. Then a position is good for the player to move if one of the moves leads to a position that is good for this player.
+
+  *The argument*
+
+  *Step 1.* At most one player has a winning strategy. If both followed theirs, both would win the same play.
+
+  *Step 2.* One of the players has a winning strategy. Use induction on the greatest number of moves that a play from the position can have. If there is no move, the rule names the winner. Otherwise let it be the turn of $A$. By induction after every move of $A$ one of the players has a winning strategy. If this is $A$ for some move, then $A$ makes this move and wins. If it is the other player $B$ for every move, then $B$ waits for the move of $A$ and follows the strategy that belongs to it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.zermelo
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At most one player has a winning strategy.
+  title: Not both
+- id: s2
+  output: One of the players has a winning strategy.
+  title: One of them
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every play ends after at most $N$ moves.
+  used_in:
+  - s2
+- hypothesis: There are no draws.
+  used_in:
+  - s2

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $v_1,\ldots,v_n$ be a basis, and let $\varphi(t)=t_1v_1+\cdots+t_nv_n$ for $t\in\mathbb R^n$. This map is continuous, since $\|\varphi(t)-\varphi(s)\|\le\sum|t_i-s_i|\|v_i\|$. By [[ana.line.bolzano-weierstrass]], used for one coordinate after another, closed bounded sets in $\mathbb R^n$ are sequentially compact. So $\|\varphi(t)\|$ has a least value $m$ on the set of all $t$ with $|t|=1$, and $m>0$, because $\varphi$ is injective. Hence $\|\varphi(t)\|\ge m|t|$ for all $t$. So the $t$ with $\|\varphi(t)\|\le1$ form a closed bounded set. Its image under $\varphi$ is the unit ball, which is therefore sequentially compact.
+  *Step 1.* Part (a) holds. For $V=\{0\}$ the ball is a single point. Otherwise let $v_1,\ldots,v_n$ be a basis, and let $\varphi(t)=t_1v_1+\cdots+t_nv_n$ for $t\in\mathbb R^n$. This map is continuous, since $\|\varphi(t)-\varphi(s)\|\le\sum|t_i-s_i|\|v_i\|$. By [[ana.line.bolzano-weierstrass]], used for one coordinate after another, closed bounded sets in $\mathbb R^n$ are sequentially compact. So $\|\varphi(t)\|$ has a least value $m$ on the set of all $t$ with $|t|=1$, and $m>0$, because $\varphi$ is injective. Hence $\|\varphi(t)\|\ge m|t|$ for all $t$. So the $t$ with $\|\varphi(t)\|\le1$ form a closed bounded set. Its image under $\varphi$ is the unit ball, which is therefore sequentially compact.
 
   *Step 2.* Part (b) holds. Let $w_1,w_2,\ldots$ be a sequence in a subspace $W$ of finite dimension that tends to some $v\in V$. The sequence is bounded. By the first step a subsequence converges in $W$. So $v\in W$.
 
@@ -47,3 +47,9 @@ steps:
   title: Finitely many points span everything
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/RieszBall.lean
+  declaration: Arche.Lessons.CompactSpaces.RieszBall.parts
+  scope: Coordinate subsequences and the positive minimum on the coordinate sphere give compact balls, then subsequences
+    prove finite-dimensional subspaces closed. The coordinate norm is the maximum norm, the empty sphere is handled
+    separately, and iterating the half-ball cover gives a finite spanning set.

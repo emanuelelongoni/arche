@@ -7,7 +7,7 @@ gist: Returning surely means returning infinitely often, so add up the probabili
 body: |-
   *The idea*
 
-  The expected number of visits to $0$ is $\sum u_n$. If a return is certain, there are infinitely many. If not, the number of visits is finite on average. So one has to estimate $u_n$. It is about $n^{-d/2}$, and the sum of these numbers is finite only for $d\ge3$.
+  The expected number of visits to $0$ is $\sum u_n$. If a return is certain, there are infinitely many. If not, the number of visits is finite on average. So one has to estimate $u_n$. At odd times it is $0$, and $u_{2n}$ is about $n^{-d/2}$ up to a constant factor, and the sum of these numbers is finite only for $d\ge3$.
 
   *The argument*
 
@@ -58,3 +58,10 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Polya.lean
+  declaration: Arche.Lessons.FiniteChance.Polya.polya
+  scope: The first-return generating function gives the recurrence criterion for any uniform finite step rule, and
+    the central binomial ratio and rotated coordinates give recurrence in dimensions one and two. In dimension three
+    the proof counts paired steps, bounds the squared trinomial weights by balancing factorials, applies Stirling
+    bounds and compares nearby even times to obtain summability and return probability strictly below one.

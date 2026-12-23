@@ -1,0 +1,58 @@
+id: comb.chromatic.vizing.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Turn a fan
+gist: To colour one more edge, shift the colours around one of its ends, after exchanging two colours along a path
+  if necessary.
+body: |-
+  *The idea*
+
+  At each vertex at least one colour is missing. If the same colour is missing at both ends of the new edge, use it. Otherwise shift the colours of edges at one end.
+
+  *The argument*
+
+  Use induction on the number of edges. Let all edges except $uv_0$ be coloured in the required way. Say that a colour is *missing* at a vertex if no edge at this vertex has it. There is such a colour at each vertex, since there are $\Delta+1$ colours.
+
+  *Step 1.* Let $v_0,v_1,\ldots,v_k$ be a sequence of different neighbours of $u$ such that for $i\ge1$ the colour of $uv_i$ is missing at $v_{i-1}$, and which cannot be continued. If a colour $d$ is missing at $u$ and at $v_i$ for some $i\le k$, all edges can be coloured. Give $uv_0$ the colour of $uv_1$, then $uv_1$ the colour of $uv_2$, and so on, and at last $uv_i$ the colour $d$. At $u$ the colours are only exchanged among the edges, and $d$ is new. At $v_{l}$ the new colour was missing before.
+
+  *Step 2.* Let $c$ be missing at $u$ and $d$ at $v_k$; if $d$ is missing at $u$, we are done by the first step. Otherwise some edge at $u$ has the colour $d$. As the sequence cannot be continued, this edge is $uv_j$ for some $j$ with $1\le j\le k$. So $d$ is missing at $v_{j-1}$.
+
+  *Step 3.* The edges with the colours $c$ and $d$ form paths and cycles, because each vertex lies on at most one edge of each colour. Let $W$ be the path among them that begins at $u$, with the edge $uv_j$. Exchange $c$ and $d$ on $W$. The colouring is still correct, and now $d$ is missing at $u$. Suppose first that $W$ does not end at $v_{j-1}$. As $d$ is missing at $v_{j-1}$, this vertex could only be an end of $W$. So it is not on $W$, and $d$ is still missing there. The colours of $uv_1,\ldots,uv_{j-1}$ are neither $c$ nor $d$. So they have not changed, and they are still missing at the vertices before. By the first step, used for $v_0,\ldots,v_{j-1}$ and $d$, we are done.
+
+  *Step 4.* If $W$ ends at $v_{j-1}$, we are done too. The last edge of $W$ had the colour $c$ and now has $d$. So $c$ is now missing at $v_{j-1}$. The edge $uv_j$ now has the colour $c$. The other edges $uv_i$ have colours different from $c$ and $d$, as before. So $v_0,\ldots,v_k$ still has the property that the colour of $uv_i$ is missing at $v_{i-1}$. The vertex $v_k$ is neither $u$ nor $v_{j-1}$, and $d$ was missing there. So it was not on $W$, and $d$ is still missing there. Use the first step for $v_0,\ldots,v_k$ and $d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.vizing
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $v_0,v_1,\ldots,v_k$ be a sequence of different neighbours of $u$ such that for $i\ge1$ the colour
+    of $uv_i$ is missing at $v_{i-1}$, and which cannot be continued.
+  title: Fans
+- id: s2
+  output: Let $c$ be missing at $u$ and $d$ at $v_k$; if $d$ is missing at $u$, we are done by the first step.
+  title: The easy case
+  after:
+  - s1
+- id: s3
+  output: The edges with the colours $c$ and $d$ form paths and cycles, because each vertex lies on at most one
+    edge of each colour.
+  title: Exchange two colours
+  after:
+  - s1
+- id: s4
+  output: If $W$ ends at $v_{j-1}$, we are done too.
+  title: The other end of the path
+  after:
+  - s3
+hypotheses:
+- hypothesis: There are no two edges between the same vertices.
+  used_in:
+  - s1

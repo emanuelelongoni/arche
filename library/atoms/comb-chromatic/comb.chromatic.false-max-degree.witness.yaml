@@ -1,0 +1,24 @@
+id: comb.chromatic.false-max-degree.witness
+kind: witness
+cluster: comb-chromatic
+status: draft
+title: A triangle
+gist: The three edges of a triangle meet in pairs.
+body: |-
+  In a triangle every vertex has two neighbours. Any two of the three edges have a common end. So one needs three colours.
+
+  *What is true*
+
+  For bipartite graphs $\Delta$ colours are enough. In general one more colour is enough [[comb.chromatic.vizing]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.chromatic.false-max-degree
+requires:
+- atom: comb.chromatic.false-max-degree
+  capability: read
+  reason: Test the claim on three vertices.
+parts:
+- id: what-is-true
+  title: What is true

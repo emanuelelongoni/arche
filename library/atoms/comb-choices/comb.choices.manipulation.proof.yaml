@@ -1,0 +1,67 @@
+id: comb.choices.manipulation.proof
+kind: proof
+cluster: comb-choices
+status: draft
+title: Compare two alternatives by lifting them
+gist: Let two alternatives be on top for everybody and see which one wins, and this defines a voting rule.
+body: |-
+  *The idea*
+
+  The function $f$ names only the winner. One finds out who would be second by moving pairs of alternatives to the top.
+
+  *The argument*
+
+  *Step 1.* Let $f(R)=x$, and let $R'$ be a profile such that for each voter every $y$ that is below $x$ in $R$ is also below $x$ in $R'$; then $f(R')=x$. It is enough to change the preference of one voter $i$. Let $f(R')=y\ne x$. As $i$ cannot gain in $R$, we have $x>_iy$ in $R$. So $x>_iy$ also in $R'$. But then $i$ would gain in $R'$ by stating the preference of $R$, a contradiction.
+
+  *Step 2.* If all voters have the elements of a nonempty set $Y$ above all others, then $f(R)\in Y$. Let $x\in Y$. There is a profile with the value $x$. Move $x$ to the first place for everybody. The value is still $x$ by the first step. So by the first step the value is $x$ in every profile in which $x$ is first for everybody. Now suppose that $f(R)=y\notin Y$. Move $x$ to the first place for everybody. Below $y$ there are still the same elements. So the value is still $y$, a contradiction.
+
+  *Step 3.* For a profile $R$ and $x\ne y$ let $R^{xy}$ be the profile in which every voter moves $x$ and $y$ to the first two places, in the same order as before; let $x\succ y$ if $f(R^{xy})=x$. This is a voting rule with unanimity and independence. By the second step $f(R^{xy})$ is $x$ or $y$. If all voters prefer $x$ to $y$, then $x$ is first for everybody in $R^{xy}$, so $x\succ y$. If in $R$ and $R'$ the same voters prefer $x$ to $y$, the first step gives $f(R^{xy})=f(R'^{xy})$. It remains to show that $\succ$ is an order. For three alternatives move all of them to the first three places. By the second step the value is one of them, say $x$. If one moves $z$ down behind the first two places, everything below $x$ remains below $x$. So $x\succ y$, and in the same way $x\succ z$. So in every set of three there is one that is preferred to both others, and there is no circle.
+
+  *Step 4.* There is a voter $d$ as claimed. By [[comb.choices.arrow]] the rule $\succ$ has a dictator $d$. Let $f(R)=x$. For each $y\ne x$ the first step gives $f(R^{xy})=x$, since everything below $x$ in $R$ is below $x$ in $R^{xy}$. So $x\succ y$ for all $y$. If $d$ preferred some $y$ to $x$, then $y\succ x$. So $x$ is the first alternative of $d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.manipulation
+requires:
+- atom: comb.choices.arrow
+  capability: apply
+  reason: Find the dictator of the constructed rule.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f(R)=x$, and let $R'$ be a profile such that for each voter every $y$ that is below $x$ in $R$ is
+    also below $x$ in $R'$; then $f(R')=x$.
+  title: Winners keep winning
+- id: s2
+  output: If all voters have the elements of a nonempty set $Y$ above all others, then $f(R)\in Y$.
+  title: Unanimous wishes
+  after:
+  - s1
+- id: s3
+  output: For a profile $R$ and $x\ne y$ let $R^{xy}$ be the profile in which every voter moves $x$ and $y$ to the
+    first two places, in the same order as before; let $x\succ y$ if $f(R^{xy})=x$.
+  title: A voting rule
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is a voter $d$ as claimed.
+  title: The dictator
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: Nobody can gain by a false statement.
+  used_in:
+  - s1
+- hypothesis: Every alternative occurs as a value.
+  used_in:
+  - s2
+- hypothesis: There are at least three alternatives.
+  used_in:
+  - s4

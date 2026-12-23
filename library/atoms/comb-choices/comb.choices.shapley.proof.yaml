@@ -1,0 +1,41 @@
+id: comb.choices.shapley.proof
+kind: proof
+cluster: comb-choices
+status: draft
+title: Pay everybody at the door
+gist: The random order has the four properties, and simple games show that there is no other value.
+body: |-
+  *The idea*
+
+  In every order the contributions add up to $v(N)$. Taking the mean over all orders treats all players alike.
+
+  *The argument*
+
+  *Step 1.* The value defined by a random order has the four properties. In each order the contributions $v(S\cup\{i\})-v(S)$ telescope to $v(N)-v(\varnothing)$. This gives (1). For (2) exchange $i$ and $j$ in each order. This is a bijection of the orders. The contribution of $i$ in one order equals that of $j$ in the other one: if $i$ comes before $j$, both are $v(S\cup\{i\})-v(S)=v(S\cup\{j\})-v(S)$. If $j$ comes before $i$, the set before $i$ is $S\cup\{j\}$, and in the other order the set before $j$ is $S\cup\{i\}$, with the same value of $v$ and with the same union. (3) and (4) are clear.
+
+  *Step 2.* For a nonempty set $T\subseteq N$ and a real number $c$ let $u$ be the game with $u(S)=c$ if $T\subseteq S$ and $u(S)=0$ otherwise; then (1), (2) and (3) determine $\varphi(u)$. For $i\notin T$ we have $\varphi_i(u)=0$ by (3). Any two players in $T$ satisfy the condition of (2): a set without them does not contain $T$, also after one of them is added. So all $\varphi_i(u)$ with $i\in T$ are equal, and by (1) they are $\frac c{|T|}$.
+
+  *Step 3.* Every game is a sum of games of the second step, so (4) determines $\varphi$. Subtract from $v$ one after another games of this kind, for the sets $T$ in the order of increasing size, such that the remaining game is $0$ at $T$. A game that belongs to $T$ is $0$ at all other sets that are not larger than $T$. So the zeros already reached are preserved. At the end the game is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.shapley
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The value defined by a random order has the four properties.
+  title: The random order
+- id: s2
+  output: For a nonempty set $T\subseteq N$ and a real number $c$ let $u$ be the game with $u(S)=c$ if $T\subseteq
+    S$ and $u(S)=0$ otherwise; then (1), (2) and (3) determine $\varphi(u)$.
+  title: Simple games
+- id: s3
+  output: Every game is a sum of games of the second step, so (4) determines $\varphi$.
+  title: All games
+  after:
+  - s2

@@ -1,0 +1,26 @@
+id: comb.choices.shapley
+kind: statement
+cluster: comb-choices
+status: draft
+title: The Shapley value
+gist: There is exactly one fair way to share a gain, if fairness means four simple conditions.
+body: |-
+  Let $N$ be a finite nonempty set of players. A *game* is a function $v$ from the subsets of $N$ to $\mathbb R$ with $v(\varnothing)=0$, where $v(S)$ is what the group $S$ can gain by itself. A *value* $\varphi$ gives for each game and each player $i$ a number $\varphi_i(v)$. There is exactly one value with the following properties.
+
+  (1) $\sum_i\varphi_i(v)=v(N)$.
+
+  (2) If $v(S\cup\{i\})=v(S\cup\{j\})$ for all $S$ that contain neither $i$ nor $j$, then $\varphi_i(v)=\varphi_j(v)$.
+
+  (3) If $v(S\cup\{i\})=v(S)$ for all $S$, then $\varphi_i(v)=0$.
+
+  (4) $\varphi_i(v+w)=\varphi_i(v)+\varphi_i(w)$.
+
+  It is the following: let the players arrive in a random order, all orders having the same probability. Then $\varphi_i(v)$ is the expected value of $v(S\cup\{i\})-v(S)$, where $S$ is the set of the players who arrive before $i$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Know mean values.

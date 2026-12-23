@@ -1,0 +1,35 @@
+id: x.comb.choices.new-road.solution
+kind: solution
+cluster: comb-choices
+status: draft
+title: Everybody uses the new road
+gist: The narrow roads are always faster for a single driver, and so all drivers use both of them.
+body: |-
+  *The answer*
+
+  Before the opening everybody needs $65$ minutes, and after it $80$.
+
+  *The argument*
+
+  *Step 1.* Without the new road the stable situations are those with $20$ drivers on each route, and everybody needs $20+45=65$ minutes. If $n$ drivers go over $U$ and $40-n$ over $V$ with $n>20$, a driver on the first route needs $n+45$ minutes. After a change it would be $41-n+45$, which is less. For $n<20$ exchange the routes. For $n=20$ a change would lead to $66$ minutes.
+
+  *Step 2.* With the new road the situation in which everybody goes $P,U,V,Q$ is stable, and everybody needs $80$ minutes. It takes $40+0+40$ minutes. A driver who changes to one of the old routes needs $40+45=85$ minutes. There is no other stable situation. Whoever uses $PV$ with $45$ minutes can go over $PU$ and $UV$ instead in at most $40$ minutes, and the rest of the way does not change. Whoever uses $UQ$ can go over $UV$ and $VQ$ in at most $40$ minutes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.choices.new-road
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Without the new road the stable situations are those with $20$ drivers on each route, and everybody needs
+    $20+45=65$ minutes.
+  title: Before
+- id: s2
+  output: With the new road the situation in which everybody goes $P,U,V,Q$ is stable, and everybody needs $80$
+    minutes.
+  title: After

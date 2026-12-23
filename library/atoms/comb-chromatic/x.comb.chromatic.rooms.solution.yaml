@@ -1,0 +1,28 @@
+id: x.comb.chromatic.rooms.solution
+kind: solution
+cluster: comb-chromatic
+status: draft
+title: Give out the rooms in the order of the beginnings
+gist: When a meeting begins, all meetings that disturb it take place at this moment.
+body: |-
+  *The answer*
+
+  Go through the meetings in the order of their beginnings, and give each one any free room.
+
+  *The argument*
+
+  *Step 1.* With $m$ rooms there is always a free one. Order the meetings such that $a_1\le a_2\le\cdots$ Let meeting $i$ have its turn. The earlier meetings $j<i$ whose times have a common point with $[a_i,b_i]$ satisfy $a_j\le a_i\le b_j$. So all of them and meeting $i$ take place at the moment $a_i$. So there are at most $m-1$ of them, and one of the $m$ rooms is free. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.chromatic.rooms
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $m$ rooms there is always a free one.
+  title: One meeting after another

@@ -1,0 +1,60 @@
+id: comb.choices.arrow.proof-by-decisive-sets
+kind: proof
+cluster: comb-choices
+status: draft
+title: The strong groups form an ultrafilter
+gist: The groups that can force their will are closed under intersection, and so they shrink to a single voter.
+body: |-
+  *The idea*
+
+  Call a group strong if it gets its way when everybody else disagrees. Strong groups behave like the large sets of an ultrafilter. On a finite set each ultrafilter belongs to one point.
+
+  *The argument*
+
+  Say that $U\subseteq N$ *forces* $(x,y)$ if $x\succ y$ holds whenever exactly the voters in $U$ prefer $x$ to $y$. By independence, for $x\ne y$ either $U$ forces $(x,y)$ or $N\setminus U$ forces $(y,x)$.
+
+  *Step 1.* If $U$ forces one pair $(x,y)$ of different alternatives, it forces all pairs; call $U$ strong in this case. Let $z$ be a third alternative. Let the voters in $U$ have $x>y>z$ and the others $y>z>x$. Then $x\succ y$, and by unanimity $y\succ z$. So $x\succ z$, and exactly the voters in $U$ prefer $x$ to $z$. So $U$ forces $(x,z)$. Now let the voters in $U$ have $z>x>y$ and the others $y>z>x$. Then $z\succ x$ and $x\succ y$, so $z\succ y$, and exactly those in $U$ prefer $z$ to $y$. So $U$ forces $(z,y)$. So one may replace each of the two members of a pair by a third alternative. As there are at least three, one reaches all pairs in this way.
+
+  *Step 2.* If $U$ and $V$ are strong, so is $U\cap V$. Take three alternatives. Let the voters have the following preferences:
+  $$U\cap V:\ x>y>z,\quad U\setminus V:\ z>x>y,\quad V\setminus U:\ y>z>x,\quad\text{the others: }z>y>x.$$
+  Exactly those in $U$ prefer $x$ to $y$, and exactly those in $V$ prefer $y$ to $z$. So $x\succ y\succ z$. Exactly those in $U\cap V$ prefer $x$ to $z$.
+
+  *Step 3.* There is a dictator. By unanimity $N$ is strong and $\varnothing$ is not. For each $U$ either $U$ or $N\setminus U$ is strong, by the first step. Let $U$ be a strong set with as few elements as possible, and $d\in U$. If $N\setminus\{d\}$ were strong, so would be $U\setminus\{d\}$, by the second step, a contradiction. So $\{d\}$ is strong. Let $x>_dy$, and let $W$ be the set of all voters who prefer $x$ to $y$. If $W$ were not strong, $N\setminus W$ would be, and so $\{d\}\cap(N\setminus W)=\varnothing$. So $W$ is strong, and $x\succ y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.arrow
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U$ forces one pair $(x,y)$ of different alternatives, it forces all pairs; call $U$ strong in this
+    case.
+  title: One success is enough
+- id: s2
+  output: If $U$ and $V$ are strong, so is $U\cap V$.
+  title: Two strong groups
+  after:
+  - s1
+- id: s3
+  output: There is a dictator.
+  title: One voter
+  after:
+  - s2
+hypotheses:
+- hypothesis: There are at least three alternatives.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There are finitely many voters.
+  used_in:
+  - s3
+- hypothesis: The rule satisfies unanimity and independence.
+  used_in:
+  - s1
+  - s2
+  - s3

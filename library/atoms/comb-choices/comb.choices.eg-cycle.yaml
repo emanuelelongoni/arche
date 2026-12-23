@@ -1,0 +1,19 @@
+id: comb.choices.eg-cycle
+kind: example
+cluster: comb-choices
+status: draft
+title: Majorities that run in a circle
+gist: Three voters can prefer the first to the second, the second to the third and the third to the first, each
+  time by a majority.
+body: Let the three voters have the preferences $x>y>z$, $y>z>x$ and $z>x>y$. Two of three prefer $x$ to $y$, two
+  prefer $y$ to $z$, and two prefer $z$ to $x$. So the majority does not define an order. It is a rule that satisfies
+  unanimity and independence, but its results are not always orders. For two alternatives and an odd number of voters
+  this problem does not arise.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.choices.voting
+  capability: read
+  reason: Know preferences and profiles.

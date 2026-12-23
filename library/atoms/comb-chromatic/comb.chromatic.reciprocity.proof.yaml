@@ -1,0 +1,47 @@
+id: comb.chromatic.reciprocity.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Remove an edge and contract it
+gist: Both sides satisfy the same recursion, once with a minus sign and once with a plus sign.
+body: |-
+  *The idea*
+
+  For $G$ with an edge $e=uv$ let $G-e$ be the graph without $e$. Let $G/e$ be the graph in which $u$ and $v$ are united to one vertex and several edges between the same vertices are replaced by one.
+
+  *The argument*
+
+  *Step 1.* We have $P_G(q)=P_{G-e}(q)-P_{G/e}(q)$ for all numbers $q$. A proper colouring of $G-e$ is one of $G$ if $u$ and $v$ have different colours, and otherwise it is one of $G/e$. This holds for all positive integers $q$, so for the polynomials.
+
+  *Step 2.* We have $\overline P_G(q)=\overline P_{G-e}(q)+\overline P_{G/e}(q)$ for $q\ge1$. Take a pair of an acyclic orientation of $G-e$ and a map $f$ that does not increase along its edges. Count in how many ways $e$ can be directed such that one gets a pair for $G$. If $f(u)\ne f(v)$, only one direction fits to $f$. It gives no directed cycle, since $f$ does not increase along edges and would be constant on a cycle. Let $f(u)=f(v)$. Then both directions fit to $f$. The direction $u\to v$ gives a cycle exactly if there is a directed path from $v$ to $u$. There cannot be directed paths both from $u$ to $v$ and from $v$ to $u$. So at least one direction is allowed. Both are allowed exactly if there is neither of the two paths. This means that the orientation gives an acyclic orientation of $G/e$: two edges $uw$ and $vw$ then have the same direction with respect to $w$, because otherwise there would be a path through $w$. Conversely each pair for $G/e$ comes from exactly one such pair for $G-e$. So the number of pairs for $G$ is the number of pairs for $G-e$ plus the number for $G/e$.
+
+  *Step 3.* The theorem holds. Use induction on the number of edges. Without edges $P(q)=q^n$ and $\overline P(q)=q^n$. The graph $G/e$ has $n-1$ vertices. So by the first step
+  $$(-1)^nP_G(-q)=(-1)^nP_{G-e}(-q)+(-1)^{n-1}P_{G/e}(-q).$$
+  Compare this with the second step. For $q=1$ there is only one map $f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.reciprocity
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: apply
+  reason: Know that the number of colourings is a polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P_G(q)=P_{G-e}(q)-P_{G/e}(q)$ for all numbers $q$.
+  title: The recursion for colourings
+- id: s2
+  output: We have $\overline P_G(q)=\overline P_{G-e}(q)+\overline P_{G/e}(q)$ for $q\ge1$.
+  title: The recursion for orientations
+- id: s3
+  output: The theorem holds.
+  title: Compare
+  after:
+  - s1
+  - s2

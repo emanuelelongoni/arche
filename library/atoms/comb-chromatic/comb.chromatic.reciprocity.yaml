@@ -1,0 +1,19 @@
+id: comb.chromatic.reciprocity
+kind: statement
+cluster: comb-chromatic
+status: draft
+title: Colourings with a negative number of colours
+gist: The value of the polynomial at minus one counts, up to the sign, the orientations of the edges without a directed
+  cycle.
+body: |-
+  Let $G$ be a finite graph with $n$ vertices. An *orientation* gives each edge one of its two directions. It is *acyclic* if there is no directed cycle. For $q\ge1$ let $\overline P(q)$ be the number of pairs of an acyclic orientation and a map $f$ from the vertices to $\{1,\ldots,q\}$ with $f(u)\ge f(v)$ for each directed edge $u\to v$. Then
+  $$\overline P(q)=(-1)^nP(-q).$$
+  In particular $G$ has $(-1)^nP(-1)$ acyclic orientations.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: read
+  reason: Know the polynomial that counts colourings.

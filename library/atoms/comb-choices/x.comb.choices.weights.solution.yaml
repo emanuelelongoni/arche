@@ -1,0 +1,32 @@
+id: x.comb.choices.weights.solution
+kind: solution
+cluster: comb-choices
+status: draft
+title: Who turns a losing group into a winning one?
+gist: In each of the six orders exactly one party brings the decisive votes.
+body: |-
+  *The answer*
+
+  The values are $\frac23$, $\frac16$ and $\frac16$.
+
+  *The argument*
+
+  *Step 1.* In each order exactly one party contributes $1$, the one with which the sum reaches $4$. In the order $ABC$ this is $B$, and in $ACB$ it is $C$. In the four orders $BAC$, $BCA$, $CAB$, $CBA$ it is $A$: the parties $B$ and $C$ have only $3$ votes together. So the means are $\frac46$, $\frac16$, $\frac16$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.choices.weights
+requires:
+- atom: comb.choices.shapley
+  capability: apply
+  reason: Take the mean over all orders.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In each order exactly one party contributes $1$, the one with which the sum reaches $4$.
+  title: Six orders

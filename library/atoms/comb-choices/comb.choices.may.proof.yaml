@@ -1,0 +1,35 @@
+id: comb.choices.may.proof
+kind: proof
+cluster: comb-choices
+status: draft
+title: Begin with a tie
+gist: If both sides are equally strong, symmetry forces a tie, and one more vote decides.
+body: |-
+  *The idea*
+
+  Exchanging the two alternatives and permuting the voters leads back to the same votes if there are as many votes for each side.
+
+  *The argument*
+
+  *Step 1.* If $\sum v_i=0$, then $f(v)=0$. There are as many votes $1$ as $-1$. So $-v$ is a permutation of $v$. By (1) and (2) $f(v)=f(-v)=-f(v)$.
+
+  *Step 2.* If $\sum v_i>0$, then $f(v)=1$, and if $\sum v_i<0$, then $f(v)=-1$. Let there be $p$ votes $1$ and $m<p$ votes $-1$. Change $p-m$ of the votes $1$ to $0$. For the result $w$ we have $f(w)=0$ by the first step. So $f(v)=1$ by (3). The other case follows from (2). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.may
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sum v_i=0$, then $f(v)=0$.
+  title: Ties
+- id: s2
+  output: If $\sum v_i>0$, then $f(v)=1$, and if $\sum v_i<0$, then $f(v)=-1$.
+  title: Majorities
+  after:
+  - s1

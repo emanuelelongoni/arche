@@ -1,0 +1,33 @@
+id: comb.chromatic.gallai-roy.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Colour a vertex by the longest path that ends there
+gist: In a largest part without directed cycles the lengths of paths give a proper colouring of the whole graph.
+body: |-
+  *The idea*
+
+  If there were no directed cycles, the number of vertices of a longest path that ends at $v$ would be a proper colouring. The few edges that disturb this cause no harm.
+
+  *The argument*
+
+  *Step 1.* Every orientation has a directed path with $\chi$ vertices. Choose a set $F$ of directed edges without a directed cycle that cannot be enlarged. Let $c(v)$ be the largest number of vertices of a directed path in $F$ that ends at $v$. If $u\to v$ is in $F$, then $c(v)>c(u)$: a longest path that ends at $u$ does not contain $v$, since $F$ has no cycle, and it can be continued to $v$. If $u\to v$ is not in $F$, adding it would create a cycle. So $F$ contains a path from $v$ to $u$, and $c(u)>c(v)$. So $c$ is a proper colouring. It uses at least $\chi$ colours, so some $c(v)$ is at least $\chi$.
+
+  *Step 2.* Some orientation has no path with more than $\chi$ vertices. Take a proper colouring with the colours $1,\ldots,\chi$, and direct each edge to the end with the larger colour. The colours increase along a directed path. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.gallai-roy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every orientation has a directed path with $\chi$ vertices.
+  title: A proper colouring
+- id: s2
+  output: Some orientation has no path with more than $\chi$ vertices.
+  title: A good orientation

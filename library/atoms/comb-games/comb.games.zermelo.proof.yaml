@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* At most one player has a winning strategy. If both followed theirs, both would win the same play.
 
-  *Step 2.* One of the players has a winning strategy. Use induction on the greatest number of moves that a play from the position can have. If there is no move, the rule names the winner. Otherwise let it be the turn of $A$. By induction after every move of $A$ one of the players has a winning strategy. If this is $A$ for some move, then $A$ makes this move and wins. If it is the other player $B$ for every move, then $B$ waits for the move of $A$ and follows the strategy that belongs to it. $\blacksquare$
+  *Step 2.* One of the players has a winning strategy. Go through the pairs of a position and a player who has to move, in the order of the greatest number of moves that a play can still have. Mark each pair with one of the players. If there is no move, mark it with the player whom the rule names as the winner. Otherwise let it be the turn of $A$. All pairs that $A$ can reach by one move are already marked. If one of them is marked with $A$, mark the pair with $A$, and choose one such move for it. If all are marked with $B$, mark the pair with $B$. Now the player with whom a pair is marked follows the chosen moves. Then every pair in the play has the same mark: a chosen move preserves it, and so does every move of the other player. At the end the mark names the winner. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true

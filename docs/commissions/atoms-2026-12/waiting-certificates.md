@@ -21,7 +21,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |
 | W11a | Fibrations | `top.fibrations.bundles.proof`, `top.fibrations.sequence.proof`, `top.fibrations.coverings.proof`, `top.fibrations.hopf.proof`, `top.fibrations.linked.proof`, `top.fibrations.false-section.witness` |
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
-| W21b | Games | `logic.games.analytic-size.proof`, `logic.games.measurable.proof`, `logic.games.banach-mazur.proof`, `logic.games.kuratowski-ulam.proof`, `logic.games.false-projection.witness`, `x.logic.games.uncountable.solution`, `x.logic.games.rationals.solution` |
 
 ## Begun, not finished
 

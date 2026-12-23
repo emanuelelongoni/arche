@@ -35,3 +35,12 @@ steps:
 - id: s2
   output: In (b) the first player has a winning strategy.
   title: The irrational numbers
+lean:
+  path: lean/Arche/Lessons/Games/DecimalGame.lean
+  declaration: Arche.Lessons.Games.DecimalGame.rationals
+  scope: The second player has a winning strategy for ℚ and for every set of numbers that have a decimal expansion
+    without 7 (so for each convention about numbers with two expansions), the first player for the irrational numbers,
+    by every strategy that chooses in the n-th move a bounded open interval whose closure lies in the last move
+    and does not contain the n-th rational number; the other player never has a winning strategy. The proof has
+    the two steps of the prose and uses the direction "meagre implies strategy" of the game of Banach and Mazur
+    (BanachMazur.lean); expansions are the series of Mathlib's `Real.ofDigits`.

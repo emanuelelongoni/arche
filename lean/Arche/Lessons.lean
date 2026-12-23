@@ -2252,3 +2252,4 @@ import Arche.Lessons.Equidistribution.SkewMap
 import Arche.Lessons.Equidistribution.ThreeGaps
 import Arche.Lessons.Index.W05
 import Arche.Lessons.Index.W09
+import Arche.Lessons.Index.W21

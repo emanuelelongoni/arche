@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If $A$ is meagre, $A_x$ is meagre for all $x$ outside a meagre set. The set $A$ is contained in a countable union of closed sets as in the first step.
 
-  *Step 3.* If $A$ is not meagre, the set of the $x$ with $A_x$ not meagre is not meagre. Let $A$ differ from the open set $O$ only by points of a meagre set $M$. Then $O$ is not meagre. It is a countable union of sets $U\times V$ with open $U$ and $V$. So one of these is not meagre. If $U$ or $V$ were meagre, $U\times V$ would be meagre. So both are not. For all $x\in U$ outside a meagre set $M_x$ is meagre by the second step, and $A_x\supseteq V\setminus M_x$ is not meagre. $\blacksquare$
+  *Step 3.* If $A$ is not meagre, the set of the $x$ with $A_x$ not meagre is not meagre. Let $A$ differ from the open set $O$ only by points of a meagre set $M$. Then $O$ is not meagre. It is a countable union of sets $U\times V$ with open $U$ and $V$. So one of these is not meagre. If $U$ or $V$ were meagre, $U\times V$ would be meagre, since $N\times Y$ is nowhere dense if $N$ is nowhere dense in $X$, and in the same way for $Y$. So both are not. For all $x\in U$ outside a meagre set $M_x$ is meagre by the second step, and $A_x\supseteq V\setminus M_x$ is not meagre. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -41,3 +41,11 @@ steps:
   title: The converse
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Games/KuratowskiUlam.lean
+  declaration: Arche.Lessons.Games.KuratowskiUlam.kuratowskiUlam
+  scope: 'For all topological spaces X and Y with countable bases and every A ⊆ X × Y whose symmetric difference
+    from some open set is meagre, both directions of the equivalence, with Mathlib''s notion of meagre sets (countable
+    unions of nowhere dense sets). The proof has the three steps of the prose: the open dense sets Gₙ for the basic
+    open sets of Y, countable unions, and a rectangle U × V inside the open set that is not meagre; that U × V is
+    meagre if U or V is so comes from Mathlib''s lemma on preimages of meagre sets under open continuous maps.'

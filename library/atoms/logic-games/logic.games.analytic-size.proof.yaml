@@ -14,12 +14,19 @@ body: |-
 
   *Step 1.* Each large $s$ has two large extensions $s'$ and $s''$ such that $f([s'])$ and $f([s''])$ have disjoint closures. If $t$ is not large, $f([t])$ is countable, and there are only countably many finite sequences. So all but countably many points of $f([s])$ have the form $f(y)$ with $y\in[s]$ for which all $y|n$ are large. Take two different such points $f(y)$ and $f(z)$. They have open neighbourhoods with disjoint closures. For large $n$ the sets $f([y|n])$ and $f([z|n])$ lie in them. Take $s'=y|n$ and $s''=z|n$.
 
-  *Step 2.* The map exists. By the first step choose for each finite sequence $u$ of zeros and ones a large $s_u$ such that $s_{u0}$ and $s_{u1}$ are proper extensions of $s_u$ whose images have disjoint closures. For $v\in\{0,1\}^{\mathbb N}$ the sequences $s_{v|n}$ grow to an element $h(v)\in\mathcal N$. The map $h$ is continuous, and $f\circ h$ is injective, since the images are separated at the first place where two sequences differ. $\blacksquare$
+  *Step 2.* The map exists. By the first step choose for each finite sequence $u$ of zeros and ones a large $s_u$ such that $s_{u0}$ and $s_{u1}$ are proper extensions of $s_u$ whose images have disjoint closures. For $v\in\{0,1\}^{\mathbb N}$ the sequences $s_{v|n}$ grow to an element $h(v)\in\mathcal N$. The map $h$ is continuous, and $f\circ h$ is injective, since the images are separated at the first place where two sequences differ. So $A$ has at least as many elements as $\{0,1\}^{\mathbb N}$. It has at most as many as $\mathcal N$. By [[set.size.continuum]] both have as many elements as $\mathbb R$, and by [[set.size.schroeder-bernstein]] so has $A$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: logic.games.analytic-size
+requires:
+- atom: set.size.continuum
+  capability: apply
+  reason: Count the sequences.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Combine two injective maps to a bijection.
 parts:
 - id: idea
   title: The idea
@@ -35,3 +42,11 @@ steps:
   title: The map
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Games/AnalyticSize.lean
+  declaration: Arche.Lessons.Games.AnalyticSize.analyticSize
+  scope: For every uncountable analytic subset A of a Polish space, a continuous injective map {0,1}^ℕ → A and a
+    bijection of A with ℝ. The proof has the two steps of the prose (two large proper extensions whose images have
+    disjoint closures, then the tree of large sequences s_u and the limit map h); the bijection with ℝ, which the
+    prose only states, follows from the theorem of Schröder and Bernstein with an injection A → ℕ^ℕ. Mathlib's theorems
+    on perfect subsets of analytic sets are not used.

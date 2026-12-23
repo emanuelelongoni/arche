@@ -1,0 +1,24 @@
+id: ana.ergodic.birkhoff
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: The pointwise ergodic theorem
+gist: For almost every starting point the mean of a quantity along the orbit converges, and in the indivisible case
+  it converges to the mean over the space.
+body: |-
+  Let $\mu$ be a measure on $X$ with $\mu(X)=1$, and let $T:X\to X$ preserve $\mu$. For $f\in L^1(\mu)$ let
+  $$A_nf=\frac1n\bigl(f+f\circ T+\cdots+f\circ T^{n-1}\bigr).$$
+  Then $A_nf(x)$ converges for almost every $x$ to a number $f^*(x)$. The function $f^*$ is integrable, $f^*\circ T=f^*$ almost everywhere, $\int f^*\,d\mu=\int f\,d\mu$ and $\int|A_nf-f^*|\,d\mu\to0$.
+
+  The map $T$ is called *ergodic* if every measurable $A$ with $T^{-1}(A)=A$ has the measure $0$ or $1$. In this case $f^*=\int f\,d\mu$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.recurrence
+  capability: read
+  reason: Know maps that preserve a measure.
+- atom: ana.measure.mean-ergodic
+  capability: read
+  reason: Compare convergence in the mean square.

@@ -1,0 +1,61 @@
+id: ana.ergodic.birkhoff.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: A maximal inequality
+gist: Where the partial sums become positive at some time, the integral of the function is not negative, and this
+  forbids oscillation.
+body: |-
+  *The idea*
+
+  Compare the largest partial sum at $x$ with the largest one at $Tx$.
+
+  *The argument*
+
+  Let $f$ be real, and $S_kg=g+g\circ T+\cdots+g\circ T^{k-1}$.
+
+  *Step 1.* Let $g$ be integrable and $E=\{x:S_kg(x)>0\text{ for some }k\ge1\}$. Then $\int_Eg\,d\mu\ge0$. Let $M_n=\max(0,S_1g,\ldots,S_ng)$ and $E_n=\{M_n>0\}$. For $1\le k\le n$ we have $S_kg=g+(S_{k-1}g)\circ T\le g+M_n\circ T$. So on $E_n$ we get $M_n\le g+M_n\circ T$. As $M_n=0$ outside $E_n$ and $M_n\circ T\ge0$,
+  $$\int_{E_n}g\,d\mu\ge\int_{E_n}M_n\,d\mu-\int_{E_n}M_n\circ T\,d\mu\ge\int M_n\,d\mu-\int M_n\circ T\,d\mu=0.$$
+  The sets $E_n$ increase to $E$.
+
+  *Step 2.* $A_nf$ converges almost everywhere in $[-\infty,\infty]$. Otherwise there are rational numbers $a<b$ for which the set $D$ of all $x$ with $\liminf A_nf(x)<a<b<\limsup A_nf(x)$ has positive measure. We have $T^{-1}(D)=D$, because $A_nf(Tx)=\frac{n+1}nA_{n+1}f(x)-\frac{f(x)}n$. Use the first step on $D$ instead of $X$, for $g=f-b$ and for $g=a-f$. In both cases $E$ is the whole of $D$. So $\int_D(f-b)\,d\mu\ge0$ and $\int_D(a-f)\,d\mu\ge0$. The sum is $(a-b)\mu(D)\ge0$, a contradiction.
+
+  *Step 3.* The claims on $f^*$ hold. By [[ana.measure.fatou]] $\int|f^*|\,d\mu\le\liminf\int|A_nf|\,d\mu\le\int|f|\,d\mu$. The formula for $A_nf(Tx)$ shows $f^*\circ T=f^*$. If $f$ is bounded, $\int|A_nf-f^*|\,d\mu\to0$ by [[ana.measure.dominated]]. In general choose a bounded $h$ with $\int|f-h|\,d\mu\le\varepsilon$. Then $\int|A_nf-A_nh|\,d\mu\le\varepsilon$ and $\int|f^*-h^*|\,d\mu\le\varepsilon$. From $\int A_nf\,d\mu=\int f\,d\mu$ we get $\int f^*\,d\mu=\int f\,d\mu$.
+
+  *Step 4.* If $T$ is ergodic, $f^*$ is constant almost everywhere. For real $c$ the set of the $x$ with $\limsup A_nf(x)>c$ is equal to its preimage, so it has the measure $0$ or $1$. The constant is the integral. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.birkhoff
+requires:
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Show that the limit is integrable.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange limit and integral for bounded functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g$ be integrable and $E=\{x:S_kg(x)>0\text{ for some }k\ge1\}$.
+  title: The maximal inequality
+- id: s2
+  output: $A_nf$ converges almost everywhere in $[-\infty,\infty]$.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: The claims on $f^*$ hold.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: If $T$ is ergodic, $f^*$ is constant almost everywhere.
+  title: Ergodic maps
+  after:
+  - s3

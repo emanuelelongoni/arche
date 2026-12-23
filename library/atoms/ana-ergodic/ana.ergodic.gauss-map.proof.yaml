@@ -1,0 +1,49 @@
+id: ana.ergodic.gauss-map.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: The branches are nearly linear
+gist: On each interval with given first digits the iterated map is stretched almost evenly, so an invariant set
+  has nearly the same share everywhere.
+body: |-
+  *The idea*
+
+  A set that is invariant has in each small interval at least half of its share in the whole. So its complement cannot have positive measure.
+
+  *The argument*
+
+  *Step 1.* $G$ preserves $\gamma$. It is enough to look at $A=(0,t)$ with $0<t<1$. We have $G(x)<t$ exactly if $\frac1{k+t}<x<\frac1k$ for some $k\ge1$. So
+  $$\ln2\cdot\gamma(G^{-1}A)=\sum_{k\ge1}\Bigl(\ln\frac{k+1}k-\ln\frac{k+t+1}{k+t}\Bigr)=\sum_{k\ge1}\Bigl(\ln\frac{k+t}k-\ln\frac{k+1+t}{k+1}\Bigr)=\ln(1+t).$$
+
+  *Step 2.* Let $I$ be the set of all $x\in X$ with given digits $a_1,\ldots,a_n$. Then $\lambda(G^{-n}A\cap I)\ge\frac12\lambda(A)\lambda(I)$ for every Borel set $A\subseteq X$. The elements of $I$ are $x=\frac{p_n+tp_{n-1}}{q_n+tq_{n-1}}$ with $t=G^n(x)\in X$. The derivative in $t$ has the absolute value $(q_n+tq_{n-1})^{-2}\ge(q_n+q_{n-1})^{-2}$, and $\lambda(I)=\frac1{q_n(q_n+q_{n-1})}$. So $\lambda(G^{-n}A\cap I)\ge\frac{\lambda(A)}{(q_n+q_{n-1})^2}=\frac{q_n}{q_n+q_{n-1}}\lambda(A)\lambda(I)$, and $q_{n-1}\le q_n$.
+
+  *Step 3.* $G$ is ergodic. Let $G^{-1}(A)=A$. By the second step $\lambda(A\cap I)\ge\frac12\lambda(A)\lambda(I)$ for all intervals $I$ of this kind and all $n$. Their lengths tend to $0$, because $q_n\to\infty$. So every interval is up to an arbitrarily small measure a disjoint union of such $I$, and by [[ana.measure.regular]] the inequality holds for all Borel sets $B$ instead of $I$. For $B=X\setminus A$ we get $0\ge\frac12\lambda(A)\lambda(X\setminus A)$. As $\gamma$ and $\lambda$ have the same sets of measure $0$, the claim follows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.gauss-map
+requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Write a number by its first digits and the rest.
+- atom: ana.measure.regular
+  capability: apply
+  reason: Approximate a set by intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ preserves $\gamma$.
+  title: Invariance
+- id: s2
+  output: Let $I$ be the set of all $x\in X$ with given digits $a_1,\ldots,a_n$.
+  title: Bounded distortion
+- id: s3
+  output: $G$ is ergodic.
+  title: Ergodicity
+  after:
+  - s2

@@ -1,0 +1,44 @@
+id: ana.ergodic.ergodic.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: From sets to functions and back
+gist: An invariant function has invariant level sets, up to sets of measure zero that can be repaired.
+body: |-
+  *The idea*
+
+  The means of $1_A$ along an orbit tell how often the orbit is in $A$.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $f$ be real with $f\circ T=f$ almost everywhere. Then $g=\limsup f\circ T^n$ satisfies $g\circ T=g$ everywhere and $g=f$ almost everywhere. The sets $\{g>c\}$ are equal to their preimages, so they have the measure $0$ or $1$. So $g$ is constant almost everywhere.
+
+  *Step 2.* (b) implies (c). By [[ana.ergodic.birkhoff]] $A_n1_A$ converges almost everywhere to an invariant bounded function with the integral $\mu(A)$. By (b) it is the constant $\mu(A)$. Multiply by $1_B$ and integrate. The functions are bounded by $1$.
+
+  *Step 3.* (c) implies (a). Let $T^{-1}(A)=A$ and take $B=A$. Then $\mu(A)=\mu(A)^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.ergodic
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: Compute the means of an indicator function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Functions
+- id: s2
+  output: (b) implies (c).
+  title: Means
+  after:
+  - s1
+- id: s3
+  output: (c) implies (a).
+  title: Sets

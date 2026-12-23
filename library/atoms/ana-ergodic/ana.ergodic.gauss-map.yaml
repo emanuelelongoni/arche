@@ -1,0 +1,21 @@
+id: ana.ergodic.gauss-map
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Gauss's map
+gist: The map that shifts the digits of a continued fraction preserves a measure that Gauss found, and it is ergodic.
+body: |-
+  Let $X$ be the set of the irrational numbers in $(0,1)$ and $G(x)=\frac1x-\lfloor\frac1x\rfloor$. If $x=[0;a_1,a_2,\ldots]$, then $G(x)=[0;a_2,a_3,\ldots]$. Let
+  $$\gamma(A)=\frac1{\ln2}\int_A\frac{dx}{1+x}.$$
+  Then $\gamma(X)=1$, $G$ preserves $\gamma$, and $G$ is ergodic.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Know ergodic maps.
+- atom: nt.approx.convergents
+  capability: read
+  reason: Know continued fractions and their convergents.

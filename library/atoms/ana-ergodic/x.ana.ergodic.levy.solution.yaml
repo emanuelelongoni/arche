@@ -1,0 +1,42 @@
+id: x.ana.ergodic.levy.solution
+kind: solution
+cluster: ana-ergodic
+status: draft
+title: A product of the points of the orbit
+gist: The product of the first points of the orbit is about the reciprocal of the denominator.
+body: |-
+  *The answer*
+
+  Show that $x\cdot G(x)\cdots G^{n-1}(x)$ lies between $\frac1{2q_n}$ and $\frac1{q_n}$.
+
+  *The argument*
+
+  *Step 1.* We have $\frac1{2q_n}\le\prod_{i=0}^{n-1}G^i(x)\le\frac1{q_n}$. Let $x_i=G^i(x)$. From $x=\frac{p_n+x_np_{n-1}}{q_n+x_nq_{n-1}}$ we get $|q_{n-1}x-p_{n-1}|=\frac1{q_n+x_nq_{n-1}}$. And $|q_nx-p_n|=x_n|q_{n-1}x-p_{n-1}|$. With $|q_{-1}x-p_{-1}|=1$ and $|q_0x-p_0|=x=x_0$ this gives $x_0\cdots x_{n-1}=|q_{n-1}x-p_{n-1}|$. As $q_{n-1}\le q_n$ and $x_n<1$, the bounds follow.
+
+  *Step 2.* The limit is as claimed. We have $\frac1n\ln q_n=-\frac1n\sum_{i<n}\ln G^i(x)+O(\frac1n)$. The function $-\ln x$ is integrable for $\gamma$. By [[ana.ergodic.birkhoff]] the limit is $\frac1{\ln2}\int_0^1\frac{-\ln x}{1+x}\,dx$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.ergodic.levy
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: Take the mean of the logarithm.
+- atom: ana.ergodic.gauss-map
+  capability: apply
+  reason: Know the invariant measure.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac1{2q_n}\le\prod_{i=0}^{n-1}G^i(x)\le\frac1{q_n}$.
+  title: The product
+- id: s2
+  output: The limit is as claimed.
+  title: The limit
+  after:
+  - s1

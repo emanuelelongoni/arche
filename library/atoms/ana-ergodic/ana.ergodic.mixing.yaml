@@ -1,0 +1,25 @@
+id: ana.ergodic.mixing
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Mixing
+gist: The doubling map distributes every set evenly after a long time, but a rotation only carries it around.
+body: |-
+  A map $T$ that preserves $\mu$ with $\mu(X)=1$ is called *mixing* if $\mu(T^{-n}A\cap B)\to\mu(A)\mu(B)$ for all measurable $A$ and $B$.
+
+  (a) A mixing map is ergodic.
+
+  (b) Let $\mathcal E$ be a set of measurable sets such that for every measurable $A$ and $\varepsilon>0$ there is a finite union $A'$ of disjoint members of $\mathcal E$ for which the points in exactly one of $A,A'$ form a set of measure less than $\varepsilon$. If the condition holds for all $A,B\in\mathcal E$, then $T$ is mixing.
+
+  (c) The map $D(x)=2x$ on $\mathbb R/\mathbb Z$ preserves the Lebesgue measure and is mixing. A rotation $x\mapsto x+\alpha$ is not mixing.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.ergodic
+  capability: read
+  reason: Know ergodic maps.
+- atom: top.dynamics.doubling
+  capability: read
+  reason: Know the doubling map.

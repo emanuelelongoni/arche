@@ -1,0 +1,24 @@
+id: ana.ergodic.false-power.witness
+kind: witness
+cluster: ana-ergodic
+status: draft
+title: Two points that change places
+gist: The exchange of two points moves everything, but its square moves nothing.
+body: |-
+  Let $X=\{0,1\}$ with the measure $\frac12$ for each point, and let $T$ exchange the two points. The only sets with $T^{-1}(A)=A$ are $\varnothing$ and $X$, so $T$ is ergodic. But $T^2$ is the identity, and $\{0\}$ is an invariant set of the measure $\frac12$.
+
+  *What is true*
+
+  If $T$ is mixing, all powers $T^k$ with $k\ge1$ are mixing, and so ergodic. This follows from the definition with $kn$ instead of $n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.ergodic.false-power
+requires:
+- atom: ana.ergodic.false-power
+  capability: read
+  reason: Test the claim on the smallest example.
+parts:
+- id: what-is-true
+  title: What is true

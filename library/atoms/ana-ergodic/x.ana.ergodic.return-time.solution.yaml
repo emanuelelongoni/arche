@@ -1,0 +1,35 @@
+id: x.ana.ergodic.return-time.solution
+kind: solution
+cluster: ana-ergodic
+status: draft
+title: Add up the waiting times
+gist: The waiting times along an orbit fill the time without gaps, and the visits have a known frequency.
+body: |-
+  *The answer*
+
+  Let $g(x)=r(x)$ for $x\in A$ and $g(x)=0$ otherwise. Its means along almost every orbit tend to $1$.
+
+  *The argument*
+
+  *Step 1.* We have $\int g\,d\mu=1$. By [[ana.measure.recurrence]] $r$ is finite almost everywhere on $A$. By [[ana.ergodic.birkhoff]] for $\min(g,M)$ and $M\to\infty$ the means $A_ng(x)$ tend to $\int g\,d\mu$ almost everywhere, also if this is infinite: in this case use that $A_ng\ge A_n\min(g,M)$. Almost every orbit visits $A$ infinitely often. Let $x\in A$ be a typical point, and let $0=n_0<n_1<n_2<\cdots$ be the times of its visits. For $n=n_k$ the sum $\sum_{i<n}g(T^ix)$ is $(n_1-n_0)+\cdots+(n_k-n_{k-1})=n$. So $A_ng(x)=1$ for infinitely many $n$, and the limit is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.ergodic.return-time
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: Count visits and add up waiting times along one orbit.
+- atom: ana.measure.recurrence
+  capability: apply
+  reason: Know that almost every orbit returns.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int g\,d\mu=1$.
+  title: Two counts

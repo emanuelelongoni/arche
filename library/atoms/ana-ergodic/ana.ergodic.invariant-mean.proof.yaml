@@ -1,0 +1,46 @@
+id: ana.ergodic.invariant-mean.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Choose a subsequence for a dense sequence of functions
+gist: The error that the motion causes in a mean over n points is at most two divided by n.
+body: |-
+  *The idea*
+
+  We have $|A_n(f\circ T)(x)-A_nf(x)|\le\frac2n\|f\|$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There is a dense sequence $f_1,f_2,\ldots$ in $C(X)$: take the polynomials with rational coefficients in the distances from the points of a countable dense set, by [[top.compact.stone-weierstrass]]. For each $j$ the numbers $A_{n_k}f_j(x_k)$ are bounded. By a diagonal choice there is a subsequence along which they converge for all $j$. As $|A_nf(x)-A_ng(x)|\le\|f-g\|$, they converge for all $f$. The limit is linear, positive and $1$ for $f=1$, and it is invariant by the inequality above.
+
+  *Step 2.* Part (b) holds. If $A_nf\to c$ uniformly, then $I(f)=I(A_nf)\to c$ for each invariant mean $I$, so there is only one. Conversely let $I$ be the only one, and suppose that $A_nf$ does not converge uniformly to $I(f)$. Then there are $\varepsilon>0$, $n_k\to\infty$ and $x_k$ with $|A_{n_k}f(x_k)-I(f)|\ge\varepsilon$. By (a) a subsequence gives an invariant mean $J$ with $J(f)\ne I(f)$.
+
+  *Step 3.* Part (c) holds. Let $f(x)=e^{2\pi imx}$ with $m\ne0$. Then $|A_nf|=\Bigl|\frac{e^{2\pi inm\alpha}-1}{n(e^{2\pi im\alpha}-1)}\Bigr|\to0$ uniformly. So the claim holds for trigonometric polynomials. These are dense by [[top.compact.stone-weierstrass]], and $\|A_nf-A_ng\|\le\|f-g\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.invariant-mean
+requires:
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions by countably many ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Limits of means
+- id: s2
+  output: Part (b) holds.
+  title: One mean
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Rotations
+  after:
+  - s2

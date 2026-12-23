@@ -1,0 +1,26 @@
+id: x.ana.ergodic.return-time
+kind: problem
+cluster: ana-ergodic
+status: draft
+title: How long until the return?
+gist: Compute the mean waiting time until an orbit returns to a set.
+body: Let $T$ be ergodic with $\mu(X)=1$, let $\mu(A)>0$, and for $x\in A$ let $r(x)$ be the least $n\ge1$ with
+  $T^nx\in A$. Show that $\int_Ar\,d\mu=1$. So the mean of $r$ over $A$ is $\frac1{\mu(A)}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Know the ergodic theorem.
+relations:
+- relation: generalises
+  target: prob.chains.kac
+  reason: That is the case of a Markov chain and one state.
+exercises:
+- atom: ana.ergodic.birkhoff
+  capability: select
+cue: unnamed
+difficulty:
+- idea

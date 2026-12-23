@@ -5,6 +5,14 @@ status: draft
 body: '**Theorem (the cube).** Let $R$ be the group of the $24$ rotations of the cube with corners $(\pm
   1, \pm 1, \pm 1)$, described in [[grp.zoo.pair-diagonals-and-pairings]]. Recording each rotation by
   the permutation it makes of the four long diagonals is an isomorphism $R \to S_4$.'
+lean:
+  path: lean/Arche/Lessons/Zoo/CubeRotations.lean
+  declaration: Arche.Lessons.Zoo.CubeRotations.actOnTheFourDiagonals
+  scope: R is Rot cube of SolidModels, the subgroup of Mathlib's special orthogonal group of real 3 by 3 matrices
+    that maps the eight corners onto themselves; cubeStep there shows that these are the signed permutation matrices
+    of determinant 1. The theorem proves cubeAction (an isomorphism of R with the symmetric group on four labels,
+    compatible with the action on the four antipodal pairs of corners, labelled as in the statement) and that R
+    has order 24. No hypothesis.
 source:
   path: lessons/groups/zoo/10-symmetric-group-s4.md
   first: 208

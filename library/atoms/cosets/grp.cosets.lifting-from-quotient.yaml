@@ -10,6 +10,15 @@ body: |-
   3. If $N$ and $G/N$ are periodic, so is $G$. Precisely: if $gN$ has finite order $k$ and $g$ has finite order, then $g^k \in N$ and $|g| = k \cdot |g^k|$.
 
   Being abelian and being cyclic do not pass from $N$ and $G/N$ to $G$ ([[grp.cosets.false-abelian-by-abelian]], Exercise 4).
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/LiftingFromQuotient.lean
+  declaration: Arche.Lessons.Cosets.Statements.LiftingFromQuotient.liftingFromQuotient
+  scope: The finite-size formula assumes a finite subgroup and finite coset space and supplies finiteness of the
+    ambient group, both for arbitrary subgroups and for normal subgroups with the quotient group. For normal subgroups,
+    generation is expressed by subgroup closure and stated for arbitrary sets of generators, which includes the
+    finite lists in the prose, and the finite-generation implication is explicit. The theorem also gives periodicity
+    from finite element orders in the kernel and quotient and states the power membership and exact order formula
+    when the element and its coset have finite order.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 231

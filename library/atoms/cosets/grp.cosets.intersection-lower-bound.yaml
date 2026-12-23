@@ -6,6 +6,13 @@ body: |-
   *The bound*
 
   Let $H,K$ be subgroups of a finite group $G$. Then $|H\cap K|\ge |H|\,|K|/|G|$. In particular, if $|H|\,|K|>|G|$, then $H\cap K\ne\lbrace e\rbrace$.
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.intersectionLowerBoundByFitsInGroup
+  scope: For two subgroups of a finite group, Nat.card counts elements and subgroup meet is intersection. The theorem
+    gives the bound after multiplying by the positive order of the ambient group, so the division in the prose is
+    interpreted exactly, and it explicitly gives nontrivial intersection when the product of orders exceeds the
+    ambient order.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 131

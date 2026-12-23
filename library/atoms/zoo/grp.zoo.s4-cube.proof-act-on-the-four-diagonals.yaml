@@ -21,6 +21,20 @@ body: |-
 
 
   The pair [[grp.zoo.pair-diagonals-and-pairings]] shows more than the theorem: rotations of each geometric kind go to one cycle type, so the five kinds are the five conjugacy classes of $R$.
+lean:
+  path: lean/Arche/Lessons/Zoo/CubeRotations.lean
+  declaration: Arche.Lessons.Zoo.CubeRotations.actOnTheFourDiagonals
+  scope: 'The theorem treats the four steps in order; R is Rot cube of SolidModels, and cubeStep there identifies
+    it with the signed permutation matrices of determinant 1, the description quoted from grp.zoo.pair-diagonals-and-pairings.
+    order: six and four count the possible first and second columns, countPairs multiplies them; remaining, orth,
+    flipDet and completion show that the two candidates for the third column have opposite determinants and exactly
+    one has determinant 1; readPair and pairBijective make the first two columns a bijection from the group onto
+    the 24 pairs. homomorphism: corner, corners, distinct, vertices, labels, moves and recording build θ on the
+    four antipodal pairs. injective (the core step): fixesDiagonals follows the prose, with the four signs, the
+    relation u₂ + u₃ + u₄ = u₁ (combination), equal coefficients from the determinant 4, agreement with a scalar
+    matrix on a basis (agree), and -1 excluded by its determinant. surjective: Nat.bijective_iff_injective_and_card
+    compares the two sets of 24 elements. The second count by orbit and stabiliser, given in the prose as a check,
+    is not formalised.'
 source:
   path: lessons/groups/zoo/10-symmetric-group-s4.md
   first: 364

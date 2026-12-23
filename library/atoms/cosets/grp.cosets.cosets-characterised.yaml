@@ -9,6 +9,14 @@ body: |-
   2. For a non-empty subset $S$ of $G$ the following are equivalent: (i) $S$ is a left coset of some subgroup; (ii) $S$ is a right coset of some subgroup; (iii) $a b^{-1} c \in S$ for all $a, b, c \in S$. In that case, for any $s \in S$, the only subgroup of which $S$ is a left coset is $s^{-1} S$, and $S = s(s^{-1}S)$; the only subgroup of which $S$ is a right coset is $S s^{-1}$, which equals $s (s^{-1} S) s^{-1}$.
 
   So the cosets of subgroups, left or right, are exactly the non-empty subsets closed under $(a, b, c) \mapsto a b^{-1} c$. Every left coset of one subgroup is a right coset of a subgroup, possibly a different one, and every right coset of one subgroup is a left coset of a subgroup.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CosetsCharacterised.lean
+  declaration: Arche.Lessons.Cosets.Statements.CosetsCharacterised.cosetsCharacterised
+  scope: Cosets and translates are subsets of an arbitrary group, and subgroups are identified by their carriers.
+    The declaration states the subgroup criterion for a left coset and its equality with the original subgroup when
+    the criterion holds. For any nonempty subset it gives equivalence of left coset status, right coset status,
+    and ternary closure, and for each point of a ternary-closed subset it states the translated subgroups, their
+    uniqueness across all choices of representative, the reconstruction formulas, and the conjugacy identity.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 163

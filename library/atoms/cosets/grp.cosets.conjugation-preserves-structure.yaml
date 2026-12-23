@@ -14,6 +14,15 @@ body: |-
   7. For subsets $S, T$ of $G$: $g(ST)g^{-1} = (g S g^{-1})(g T g^{-1})$; $h(g S g^{-1})h^{-1} = (hg) S (hg)^{-1}$; and $g S g^{-1} = g T g^{-1}$ if and only if $S = T$.
 
   So $c_g$ is an isomorphism from $G$ to itself, an automorphism. Part 3 is also [[grp.foundations.conjugate-power]].
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/ConjugationPreservesStructure.lean
+  declaration: Arche.Lessons.Cosets.Statements.ConjugationPreservesStructure.conjugationPreservesStructure
+  scope: For any group and elements g and h, the theorem gives the bijection c_g(x) = gxg⁻¹ with two-sided inverse
+    c_(g⁻¹), and preservation of products, identity, inverses and all integer powers. Bijectivity and product preservation
+    express the automorphism claim, and the theorem also gives preservation of commuting pairs and equality of element
+    orders using orderOf, which encodes infinite order as zero. It gives the composition and identity laws on elements
+    and shows that conjugation preserves pointwise subset products, composes on subset images and preserves and
+    reflects equality of subsets.
 source:
   path: lessons/groups/cosets/07-conjugation.md
   first: 177

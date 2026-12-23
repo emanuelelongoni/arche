@@ -36,6 +36,22 @@ annotations:
   - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
   packaging:
   - Direct.
+lean:
+  path: lean/Arche/Lessons/Zoo/TetrahedronRotations.lean
+  declaration: Arche.Lessons.Zoo.TetrahedronRotations.actOnTheFourVertices
+  scope: 'The theorem treats the seven steps in order; T is Rot tetra of SolidModels, the stabiliser of the four
+    vertices in Mathlib''s special orthogonal group of real 3 by 3 matrices. group: labels, moves and recording
+    build the homomorphism ρ to the permutations of the four labels. injective: agree and faithful use the determinant
+    4 of the first three vertices. orbit: turns, Dmem, first and fullOrbit show that the half turns lie in the group
+    and that the orbit of the first vertex is the whole set. stabiliser (the core step): cycleImages, C and second
+    give the three powers of the cycle; normalLine and fixesTwo are part (b) as in the prose, with a vector n orthogonal
+    to the two fixed vertices, g n = c n with c = 1 or -1, and the determinant read in the basis of the two vertices
+    and n; determined and stabiliser give part (c) and the order 3. order: countOrbit of SolidModels stands for
+    the quoted grp.actions.orbit-stabiliser-finite-count. image: Mathlib''s Equiv.Perm.eq_alternatingGroup_of_index_eq_two
+    stands for the quoted grp.zoo.a4-unique-subgroup-of-order-12-in-s4, and the range of ρ is transported to the
+    alternating group. list: products and separate show that the twelve products D cyc^k are different, so they
+    are all of the group. The remark on the reflection of determinant -1 and the description of the eight products
+    as thirds of a turn are not formalised.'
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply

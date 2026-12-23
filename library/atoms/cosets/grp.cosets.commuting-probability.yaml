@@ -14,6 +14,14 @@ body: |-
   and $|P| = \frac58 |G|^2$ exactly when $[G : Z(G)] = 4$. Equivalently, $G$ has at most $\frac58 |G|$ conjugacy classes, with equality exactly when $[G : Z(G)] = 4$. In words: two elements chosen independently and uniformly at random from a finite non-abelian group commute with probability at most $5/8$.
 
   Finiteness is needed for the counts to make sense; it is the only use of it.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CommutingProbability.lean
+  declaration: Arche.Lessons.Cosets.Statements.CommutingProbability.commutingProbability
+  scope: For a finite nonabelian group the commuting pairs are the subtype of pairs satisfying the multiplication
+    equality, and the class count is the cardinality of ConjClasses. The theorem states the centraliser sum and
+    class-count product identities and both bounds in the chain, clearing denominators in the inequalities between
+    counts. It gives the 5/8 bound on the rational commuting probability and both count equality criteria at centre
+    index four.
 source:
   path: lessons/groups/cosets/13-quotient-by-centre.md
   first: 193

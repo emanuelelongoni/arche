@@ -13,7 +13,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-private theorem chooseOutside (H : Subgroup G) (proper : H ≠ ⊤) : ∃ a : G, a ∉ H := by
+theorem chooseOutside (H : Subgroup G) (proper : H ≠ ⊤) : ∃ a : G, a ∉ H := by
   by_contra! h
   exact proper (eq_top_iff.mpr fun x _ => h x)
 
@@ -43,12 +43,12 @@ theorem finiteProperSubgroupAtMostHalf [Finite G] (H : Subgroup G) (proper : H �
   refine ⟨Nat.mul_le_mul_left _ two, ?_⟩
   exact ⟨fun eq => (Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := ↥H)) eq).symm, fun h => by rw [h]⟩
 
-private theorem indexTwoProper (H : Subgroup G) (idx : H.index = 2) : H ≠ ⊤ := by
+theorem indexTwoProper (H : Subgroup G) (idx : H.index = 2) : H ≠ ⊤ := by
   intro eq
   rw [eq, index_top] at idx
   omega
 
-private theorem twoPointExhaustion {X : Type*} [Finite X] (two : Nat.card X = 2)
+theorem twoPointExhaustion {X : Type*} [Finite X] (two : Nat.card X = 2)
     {a b : X} (different : a ≠ b) (x : X) : x = a ∨ x = b := by
   classical
   let : Fintype X := Fintype.ofFinite _
@@ -58,7 +58,7 @@ private theorem twoPointExhaustion {X : Type*} [Finite X] (two : Nat.card X = 2)
   have m : x ∈ ({a,b} : Finset X) := full.symm ▸ Finset.mem_univ _
   simpa only [Finset.mem_insert, Finset.mem_singleton] using m
 
-private theorem indexTwoLeftExhaustion (H : Subgroup G) (idx : H.index = 2) {a : G}
+theorem indexTwoLeftExhaustion (H : Subgroup G) (idx : H.index = 2) {a : G}
     (outside : a ∉ H) (x : G ⧸ H) : x = ((1 : G) : G ⧸ H) ∨ x = (a : G ⧸ H) := by
   let : Finite (G ⧸ H) := index_ne_zero_iff_finite.mp (by rw [idx]; decide)
   have ne : ((1 : G) : G ⧸ H) ≠ (a : G ⧸ H) := fun eq => outside (by simpa using QuotientGroup.eq.mp eq)
@@ -167,9 +167,9 @@ variable {G : Type*} [Group G]
 abbrev ParitySign := Multiplicative (ZMod 2)
 def signMinus : ParitySign := Multiplicative.ofAdd 1
 
-private theorem signsExhaust : ∀ s : ParitySign, s = 1 ∨ s = signMinus := by decide
-private theorem signsDistinct : signMinus ≠ (1 : ParitySign) := by decide
-private theorem signMinusSquare : signMinus * signMinus = 1 := by decide
+theorem signsExhaust : ∀ s : ParitySign, s = 1 ∨ s = signMinus := by decide
+theorem signsDistinct : signMinus ≠ (1 : ParitySign) := by decide
+theorem signMinusSquare : signMinus * signMinus = 1 := by decide
 private theorem signMinusInverse : signMinus⁻¹ = signMinus := by decide
 
 private theorem insideOfInverse (H : Subgroup G) (a : G) : a⁻¹ ∈ H ↔ a ∈ H :=
@@ -321,7 +321,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-private theorem oddOrderIsOwnSquare {g : G} (odd : Odd (orderOf g)) :
+theorem oddOrderIsOwnSquare {g : G} (odd : Odd (orderOf g)) :
     ∃ k : ℕ, (g ^ k) ^ 2 = g := by
   obtain ⟨m, hm⟩ := odd
   refine ⟨m + 1, ?_⟩
@@ -393,7 +393,7 @@ theorem indexTwoContainsSquareClosure (H : Subgroup G) (idx : H.index = 2) :
   rintro _ ⟨g, rfl⟩
   exact (indexTwoSquaresByParity H idx).1 g
 
-private theorem productWithIndexTwoOutside (H K : Subgroup G) (idx : H.index = 2)
+theorem productWithIndexTwoOutside (H K : Subgroup G) (idx : H.index = 2)
     {k : G} (mem : k ∈ K) (outside : k ∉ H) :
     (K : Set G) * (H : Set G) = Set.univ ∧ (H : Set G) * (K : Set G) = Set.univ := by
   constructor
@@ -476,7 +476,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-private theorem distinctIndexTwoIncomparable (H K : Subgroup G) (hh : H.index = 2)
+theorem distinctIndexTwoIncomparable (H K : Subgroup G) (hh : H.index = 2)
     (hk : K.index = 2) (different : H ≠ K) : ¬ H ≤ K := by
   intro sub
   have tower := relIndex_mul_index sub
@@ -484,7 +484,7 @@ private theorem distinctIndexTwoIncomparable (H K : Subgroup G) (hh : H.index = 
   have one : H.relIndex K = 1 := by omega
   exact different (le_antisymm sub (relIndex_eq_one.mp one))
 
-private noncomputable def indexTwoThirdParity (H K : Subgroup G) (hh : H.index = 2) (hk : K.index = 2) :
+noncomputable def indexTwoThirdParity (H K : Subgroup G) (hh : H.index = 2) (hk : K.index = 2) :
     G →* ParitySign where
   toFun x := indexTwoParityMap H hh x * indexTwoParityMap K hk x
   map_one' := by simp
@@ -508,7 +508,7 @@ theorem indexTwoThirdMembers (H K : Subgroup G) (hh : H.index = 2) (hk : K.index
   · rw [(indexTwoParityMapMinusIff H hh g).mpr a, (indexTwoParityMapMinusIff K hk g).mpr b]
     simp [a, b, signMinusSquare]
 
-private theorem parityPairSameCoset (H K : Subgroup G) (hh : H.index = 2) (hk : K.index = 2)
+theorem parityPairSameCoset (H K : Subgroup G) (hh : H.index = 2) (hk : K.index = 2)
     (x y : G) :
     y ∈ x • (↑(H ⊓ K) : Set G) ↔
       indexTwoParityMap H hh x = indexTwoParityMap H hh y ∧
@@ -526,7 +526,7 @@ private theorem parityPairSameCoset (H K : Subgroup G) (hh : H.index = 2) (hk : 
   change x⁻¹ * y ∈ H ∧ x⁻¹ * y ∈ K ↔ _
   rw [forOne H hh, forOne K hk]
 
-private theorem parityPairSameMembership (H : Subgroup G) (hh : H.index = 2) (x y : G) :
+theorem parityPairSameMembership (H : Subgroup G) (hh : H.index = 2) (x y : G) :
     indexTwoParityMap H hh x = indexTwoParityMap H hh y ↔ (x ∈ H ↔ y ∈ H) := by
   classical
   by_cases a : x ∈ H <;> by_cases b : y ∈ H <;>
@@ -595,7 +595,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-private theorem indexTwoContainingSubgroupAsTwoCosets (D M : Subgroup G)
+theorem indexTwoContainingSubgroupAsTwoCosets (D M : Subgroup G)
     (inc : D ≤ M) (rel : D.relIndex M = 2) {m : G} (mM : m ∈ M) (mD : m ∉ D) :
     (M : Set G) = (D : Set G) ∪ (m • (D : Set G)) := by
   ext x

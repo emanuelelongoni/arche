@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  If $f$ is constant, (a) and (b) are clear, and (d) is meant for functions that are not constant. So let $f$ be not constant. In each step choose $a$ such that the finitely many classes of points that matter there have no point on the border $\partial P$ of $P_a$. This is no restriction, since equivalent points can be exchanged. Let $\omega_1,\omega_2$ be numbered such that the border $a,a+\omega_1,a+\omega_1+\omega_2,a+\omega_2$ runs counterclockwise.
+  If $f$ is constant, (a) and (b) are clear, and (d) is meant for functions that are not constant. So let $f$ be not constant. In each step choose $a$ such that the finitely many classes of points that matter there have no point on the border $\partial P$ of $P_a$. Such an $a$ exists, because its coordinates with respect to $\omega_1,\omega_2$ have to avoid only finitely many classes of numbers modulo $1$. The choice is no restriction. If $P_a$ is replaced by $P_{a'}$, each zero and each pole is replaced by an equivalent point with the same order. So the sums in (b) and (c) do not change, and the difference in (d) changes by an element of $\Lambda$. Let $\omega_1,\omega_2$ be numbered such that the border $a,a+\omega_1,a+\omega_1+\omega_2,a+\omega_2$ runs counterclockwise.
 
   *Step 1.* Part (a) holds. A continuous function is bounded on the closure of $P_a$. So $f$ is bounded on $\mathbb C$. Use [[ana.complex.liouville]].
 
-  *Step 2.* If $g$ is holomorphic on a convex open set that contains the closure of $P_a$, except for poles inside $P_a$, then $\int_{\partial P}g\,dz$ is $2\pi i$ times the sum of the residues. Subtract from $g$ the principal parts $\sum\frac{c_k}{(z-b)^k}$ at the poles. The rest is holomorphic, and by [[ana.conformal.star]] its integral is $0$. For $k\ge2$ the function $\frac1{(z-b)^k}$ has a primitive, and $\int_{\partial P}\frac{dz}{z-b}=2\pi i$. For the elliptic function $f$ the integrals along opposite sides cancel. This is (b): a single simple pole has a residue different from $0$.
+  *Step 2.* If $g$ is holomorphic on a convex open set that contains the closure of $P_a$, except for poles inside $P_a$, then $\int_{\partial P}g\,dz$ is $2\pi i$ times the sum of the residues. Subtract from $g$ the principal parts $\sum\frac{c_k}{(z-b)^k}$ at the poles. The rest is holomorphic, and by [[ana.conformal.star]] its integral is $0$. For $k\ge2$ the function $\frac1{(z-b)^k}$ has a primitive, and $\int_{\partial P}\frac{dz}{z-b}=2\pi i$. For an elliptic function without poles on $\partial P$ there is such a convex set, because the poles have no limit point: a small convex neighbourhood of the closure of $P_a$ contains no poles except those inside $P_a$. For the elliptic function $f$ the integrals along opposite sides cancel. This is (b): a single simple pole has a residue different from $0$.
 
   *Step 3.* Part (c) holds. The function $g=\frac{f'}{f-c}$ is elliptic. Choose $a$ such that no pole of $f$ and no zero of $f-c$ lies on $\partial P$. At a zero of order $m$ of $f-c$ it has the residue $m$, and at a pole of order $m$ the residue $-m$. By (b) the number of zeros of $f-c$ is the number of poles of $f$.
 
@@ -58,3 +58,15 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Elliptic/Liouville.lean
+  declaration: Arche.Lessons.Elliptic.Liouville.liouville
+  scope: 'All four parts, for every lattice, every elliptic function (holomorphic except for poles, with the periods
+    of the lattice at the points where it is holomorphic; nothing is assumed about the value that a Lean function
+    has at a pole) and every parallelogram P_a. The residue is the coefficient of 1/(z-b) in an expansion with a
+    principal part. In (b) also the order does not depend on a and is never 1; in (c) every value c, with the sum
+    of the orders of the zeros of f-c; in (d) all lists of zeros and poles repeated by their orders. The route is
+    that of the text, in the files ParallelogramResidue, GoodCorner, ResidueSum, CountValues and ZeroPoleSum: principal
+    parts are subtracted, the rest is integrated on a convex set by ana.conformal.star, 1/(z-b) gives 2πi by logarithms
+    along the four sides, opposite sides cancel, and then f''/(f-c) and zf''/f are integrated. The choice of a,
+    both orders of the periods, and the change of the sum in (d) by a lattice element when a changes are proved.'

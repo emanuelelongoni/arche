@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Near $0$ we have $\wp(z)=\frac1{z^2}+3G_4z^2+5G_6z^4+\cdots$. For $|z|<|\omega|$ the geometric series gives $\frac1{(z-\omega)^2}-\frac1{\omega^2}=\sum_{k\ge1}\frac{(k+1)z^k}{\omega^{k+2}}$. Add over $\omega$. For odd $k$ the sums are $0$, because $\omega$ and $-\omega$ cancel.
+  *Step 1.* Near $0$ we have $\wp(z)=\frac1{z^2}+3G_4z^2+5G_6z^4+\cdots$. For $|z|<|\omega|$ the geometric series gives $\frac1{(z-\omega)^2}-\frac1{\omega^2}=\sum_{k\ge1}\frac{(k+1)z^k}{\omega^{k+2}}$. Add over $\omega$, for $|z|<\rho=\min|\omega|$. The sums may be exchanged, because the double series converges absolutely: its terms are at most $(k+1)|z|\,q^{k-1}|\omega|^{-3}$ in absolute value, with $q=|z|/\rho<1$. For odd $k$ the sums are $0$, because $\omega$ and $-\omega$ cancel.
 
   *Step 2.* The equation holds. By the first step
   $$\wp'(z)^2=\frac4{z^6}-\frac{24G_4}{z^2}-80G_6+\cdots,\qquad4\wp(z)^3=\frac4{z^6}+\frac{36G_4}{z^2}+60G_6+\cdots.$$
@@ -46,3 +46,12 @@ steps:
   title: The roots
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Elliptic/Equation.lean
+  declaration: Arche.Lessons.Elliptic.Equation.equation
+  scope: 'For every lattice: the expansion of Step 1 as a convergent series for 0 < |z| < min |ω|, the equation
+    at every point outside the lattice, e₁, e₂, e₃ different, the factorisation for every x, and g₂³ - 27g₃² = 16∏(eᵢ-eⱼ)²
+    ≠ 0. The route is that of the text: the geometric series for each ω, an absolutely convergent double series,
+    the odd sums vanish; the principal parts cancel, and ana.elliptic.liouville (a), as certified in Liouville.lean,
+    gives the constant; ℘-℘(η) has a double zero at a half period η and by (c) no other. The file Expansion.lean
+    has Step 1, the file OrderTwo.lean the zeros of ℘-c.'

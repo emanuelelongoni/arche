@@ -37,3 +37,14 @@ steps:
   title: All functions
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/Field.lean
+  declaration: Arche.Lessons.Elliptic.Field.field
+  scope: For every lattice and every elliptic function f there is exactly one pair of rational functions R, S with
+    f = R(℘) + S(℘)℘'. The equation between the functions is meant outside a set without limit points; it is also
+    proved at every point z outside the lattice for which ℘(z) is no zero of the denominators of R and S. If f(-z)
+    = f(z) wherever f is holomorphic, then S = 0. As in the text, an even function is multiplied by powers of finitely
+    many ℘-℘(u), with the order at u halved for 2u ∈ Λ, until it has no zeros and poles outside the lattice, and
+    the equal numbers of zeros and poles from the proof of ana.elliptic.liouville (c) settle the point 0; then come
+    the even and the odd part. For the uniqueness the text says that ℘ takes every value; here ℘ takes the finitely
+    many zeros and poles of R ≠ 0 only on a set without limit points. Step 1 is in the file EvenFunctions.lean.

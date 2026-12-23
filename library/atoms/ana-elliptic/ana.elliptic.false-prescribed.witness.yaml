@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  The condition $\sum a_i-\sum b_i\in\Lambda$ is needed and is enough. For $n=1$ it says that $a_1$ and $b_1$ are equivalent.
+  The condition $\sum a_i-\sum b_i\in\Lambda$ is needed, by [[ana.elliptic.liouville]] (d), and it is enough, by [[ana.elliptic.sigma]]. For $n=1$ it says that $a_1$ and $b_1$ are equivalent.
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -19,6 +19,21 @@ requires:
 - atom: ana.elliptic.false-prescribed
   capability: read
   reason: Test the claim with one zero and one pole.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Know that the residues in a parallelogram add up to zero.
+relations:
+- relation: uses
+  target: ana.elliptic.sigma
+  reason: The condition on the sums is also enough.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Elliptic/FalsePrescribed.lean
+  declaration: Arche.Lessons.Elliptic.FalsePrescribed.witness
+  scope: 'The claim is stated for a lattice with lists of zeros and poles, repeated by their orders, and it is refuted
+    for every lattice with n = 1: for two different points of any P_a there is no elliptic function with the one
+    as its only zero and the other as its only pole. As in the text, the one residue is not 0 and ana.elliptic.liouville
+    (b) says that the sum is 0. Of "What is true", it is proved for every n that the condition on the sums is needed.
+    That the condition is enough is a theorem of ana.elliptic.sigma and is not certified here.'

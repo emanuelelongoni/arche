@@ -24,7 +24,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T79b | Surfaces | `geo.surfaces.girard.proof`, `geo.surfaces.polyhedra.proof`, `geo.surfaces.gauss-bonnet.proof`, `geo.surfaces.minimal.proof` |
 | T80b | Hyperbolic | `geo.hyperbolic.area.proof`, `geo.hyperbolic.angles.proof`, `x.geo.hyperbolic.thin.solution` |
 | T82c | LebesgueMeasure | `ana.lebesgue.monotone.proof`, `ana.lebesgue.absolutely-continuous.proof`, `ana.lebesgue.brunn-minkowski.proof`, `ana.lebesgue.isoperimetric.proof` |
-| T84a | Elliptic | `ana.elliptic.liouville.proof`, `ana.elliptic.equation.proof`, `ana.elliptic.field.proof`, `ana.elliptic.false-prescribed.witness` |
 | T84b | Elliptic | `ana.elliptic.addition.proof-by-a-line`, `ana.elliptic.addition.proof-by-poles`, `ana.elliptic.curve.proof`, `ana.elliptic.sigma.proof` |
 | T85a | EllipticCurves | `nt.elliptic.group.proof`, `nt.elliptic.reduction.proof`, `nt.elliptic.torsion.proof`, `nt.elliptic.singular.proof` |
 | T85b | EllipticCurves | `nt.elliptic.descent.proof`, `nt.elliptic.height.proof`, `nt.elliptic.mordell.proof` |

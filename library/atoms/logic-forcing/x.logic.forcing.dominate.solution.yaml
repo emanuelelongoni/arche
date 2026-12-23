@@ -12,16 +12,20 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $F=\{f_1,f_2,\ldots\}$ let $g(n)=\max(f_1(n),\ldots,f_n(n))$ for $n\ge1$ and $g(0)=0$. Then $g(n)\ge f_k(n)$ for $n\ge k$.
+  *Step 1.* For a countable $F$ there is such a function $g$ without $\mathrm{MA}$. Let $j:F\to\mathbb N$ be injective; $F$ may be finite or empty. For each $n$ only finitely many $f\in F$ have $j(f)\le n$. Let $g(n)$ be the maximum of $0$ and the numbers $f(n)$ for these $f$. Then $g(n)\ge f(n)$ for all $n\ge j(f)$.
 
   *Step 2.* Let $P$ be the set of the pairs $(s,E)$ with a finite sequence $s=(s_0,\ldots,s_{m-1})$ in $\mathbb N$ and a finite $E\subseteq F$. Let $(s',E')\le(s,E)$ if $s'$ continues $s$, $E\subseteq E'$, and $s'_n\ge f(n)$ for all $f\in E$ and all places $n$ of $s'$ that are not places of $s$. This is a partial order with the ccc. Conditions with the same $s$ are compatible, and there are countably many $s$.
 
-  *Step 3.* The function exists. For $m\in\mathbb N$ the set of the $(s,E)$ in which $s$ has at least $m$ places is dense, since one can continue $s$ by numbers that are large enough for the finitely many $f\in E$. For $f\in F$ the set of the $(s,E)$ with $f\in E$ is dense. Let $G$ be a filter that meets all these sets, and $g$ the union of the $s$ with $(s,E)\in G$. For $f\in F$ let $(s,E)\in G$ with $f\in E$. If $n$ is not a place of $s$, there is $(s',E')\in G$ below $(s,E)$ with the place $n$, so $g(n)\ge f(n)$. $\blacksquare$
+  *Step 3.* The function exists. For $m\in\mathbb N$ the set of the $(s,E)$ in which $s$ has at least $m$ places is dense, since one can continue $s$ by numbers that are large enough for the finitely many $f\in E$. For $f\in F$ the set of the $(s,E)$ with $f\in E$ is dense. These are at most $\aleph_0+\kappa=\kappa$ sets, as $\kappa$ is infinite in [[logic.forcing.martin]]. By Step 2 and $\mathrm{MA}_\kappa$ there is a filter $G$ that meets all of them. Let $G$ be such a filter, and $g$ the union of the $s$ with $(s,E)\in G$. For $f\in F$ let $(s,E)\in G$ with $f\in E$. If $n$ is not a place of $s$, there is $(s',E')\in G$ below $(s,E)$ with the place $n$, so $g(n)\ge f(n)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
 solves: x.logic.forcing.dominate
+requires:
+- atom: logic.forcing.martin
+  capability: apply
+  reason: Find a filter that meets all the dense sets.
 parts:
 - id: answer
   title: The answer
@@ -29,7 +33,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $F=\{f_1,f_2,\ldots\}$ let $g(n)=\max(f_1(n),\ldots,f_n(n))$ for $n\ge1$ and $g(0)=0$.
+  output: For a countable $F$ there is such a function $g$ without $\mathrm{MA}$.
   title: Countably many functions
 - id: s2
   output: Let $P$ be the set of the pairs $(s,E)$ with a finite sequence $s=(s_0,\ldots,s_{m-1})$ in $\mathbb N$

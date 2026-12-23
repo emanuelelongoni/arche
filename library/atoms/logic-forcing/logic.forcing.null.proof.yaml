@@ -14,16 +14,23 @@ body: |-
 
   Let $\varepsilon>0$, and let $\mu$ be the Lebesgue measure. Let $P$ be the set of all open $p\subseteq\mathbb R$ with $\mu(p)<\varepsilon$, where $q\le p$ means $q\supseteq p$. Two conditions are compatible exactly if $\mu(p\cup q)<\varepsilon$.
 
-  *Step 1.* For $\alpha<\kappa$ the set $D_\alpha=\{p:N_\alpha\subseteq p\}$ is dense. For $p\in P$ there is an open $u\supseteq N_\alpha$ with $\mu(u)<\varepsilon-\mu(p)$. Then $p\cup u\in D_\alpha$.
+  *Step 1.* For $\alpha<\kappa$ the set $D_\alpha=\{p:N_\alpha\subseteq p\}$ is dense. Let $p\in P$. As $N_\alpha$ has the measure $0$, by the definition in [[ana.lebesgue.existence]] it is covered by countably many bounded intervals whose lengths have a sum less than $\frac12(\varepsilon-\mu(p))$. Enlarge the $k$-th one to an open interval that is longer by $2^{-k-1}(\varepsilon-\mu(p))$ for $k\ge1$. The union $u$ of these open intervals is open, contains $N_\alpha$ and satisfies $\mu(u)<\varepsilon-\mu(p)$. This needs no assumption that $N_\alpha$ is a Borel set. Then $p\cup u\in D_\alpha$.
 
-  *Step 2.* $P$ satisfies the ccc. Let $A\subseteq P$ be uncountable. There is $\delta>0$ such that $\mu(p)<\varepsilon-3\delta$ for uncountably many $p\in A$. An open set is a countable union of intervals with rational ends. So for each of these $p$ there is a finite union $r(p)\subseteq p$ of such intervals with $\mu(p\setminus r(p))<\delta$. There are only countably many possible $r(p)$, so there are $p\ne q$ with $r(p)=r(q)$. Then $\mu(p\cup q)\le\mu(p)+\mu(q\setminus r(q))<\varepsilon-2\delta$. So $p$ and $q$ are compatible.
+  *Step 2.* $P$ satisfies the ccc. Let $A\subseteq P$ be uncountable. There is $\delta>0$ such that $\mu(p)<\varepsilon-3\delta$ for uncountably many $p\in A$. An open set is a countable union of intervals with rational ends. The finite unions of the first $n$ of them increase to $p$, and $\mu(p)<\infty$. So by part (a) of [[ana.measure.continuity]] for each of these $p$ there is a finite union $r(p)\subseteq p$ of such intervals with $\mu(p\setminus r(p))<\delta$. There are only countably many possible $r(p)$, so there are $p\ne q$ with $r(p)=r(q)$. Then $\mu(p\cup q)\le\mu(p)+\mu(q\setminus r(q))<\varepsilon-2\delta$. So $p$ and $q$ are compatible.
 
-  *Step 3.* The union of all $N_\alpha$ has the measure $0$. Let $G$ be a filter that meets all $D_\alpha$, and $W=\bigcup G$. Then $W$ is open and contains all $N_\alpha$. Each point of $W$ lies in an interval with rational ends that is contained in some $p\in G$. So $W$ is the union of countably many $p_1,p_2,\ldots\in G$. For each $n$ there is $r\in G$ with $r\supseteq p_1\cup\cdots\cup p_n$. So $\mu(p_1\cup\cdots\cup p_n)<\varepsilon$, and $\mu(W)\le\varepsilon$. As $\varepsilon$ was arbitrary, the claim follows. $\blacksquare$
+  *Step 3.* The union of all $N_\alpha$ has the measure $0$. Let $G$ be a filter that meets all $D_\alpha$, and $W=\bigcup G$. Then $W$ is open and contains all $N_\alpha$. Each point of $W$ lies in an interval with rational ends that is contained in some $p\in G$. So $W$ is the union of countably many $p_1,p_2,\ldots\in G$. For each $n$ there is $r\in G$ with $r\supseteq p_1\cup\cdots\cup p_n$. So $\mu(p_1\cup\cdots\cup p_n)<\varepsilon$, and $\mu(W)\le\varepsilon$ by part (a) of [[ana.measure.continuity]]. As $\varepsilon$ was arbitrary, the claim follows. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
 proves: logic.forcing.null
+requires:
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: Cover a set of measure zero by short intervals.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass from finite unions to countable ones.
 parts:
 - id: idea
   title: The idea

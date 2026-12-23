@@ -1,0 +1,40 @@
+id: x.top.coverings.circle-maps.solution
+kind: solution
+cluster: top-coverings
+status: draft
+title: Lift to a space that can be contracted
+gist: The map lifts to a Euclidean space, and there everything can be pulled to zero along straight lines.
+body: |-
+  *The answer*
+
+  The map factors through $\mathbb R^m$, which can be contracted.
+
+  *The argument*
+
+  *Step 1.* Every continuous $f:Y\to(S^1)^m$ is homotopic to a constant map. By [[top.coverings.criterion]] $f=p\circ\widetilde f$ with the covering $p:\mathbb R^m\to(S^1)^m$. The maps $y\mapsto p\big((1-t)\widetilde f(y)\big)$ with $0\le t\le1$ lead from $f$ to a constant map.
+
+  *Step 2.* For $n\ge2$ every continuous $r:P^n(\mathbb R)\to S^1$ is homotopic to a constant map. By [[top.coverings.examples]] the fundamental group of $P^n(\mathbb R)$ has two elements, and that of $S^1$ is $\mathbb Z$. A homomorphism from a group with two elements to $\mathbb Z$ is trivial. So the condition of [[top.coverings.criterion]] holds for the covering $\mathbb R\to S^1$, and $r$ can be lifted. Contract as in the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.coverings.circle-maps
+requires:
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Lift the map to the covering by a Euclidean space.
+- atom: top.coverings.examples
+  capability: apply
+  reason: Know the fundamental groups of the torus and of projective spaces.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every continuous $f:Y\to(S^1)^m$ is homotopic to a constant map.
+  title: Simply connected spaces
+- id: s2
+  output: For $n\ge2$ every continuous $r:P^n(\mathbb R)\to S^1$ is homotopic to a constant map.
+  title: Projective spaces

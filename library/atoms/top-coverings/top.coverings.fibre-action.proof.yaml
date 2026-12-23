@@ -1,0 +1,52 @@
+id: top.coverings.fibre-action.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Lift and read off the end
+gist: Everything follows from the fact that lifts of homotopic paths have the same end.
+body: |-
+  *The idea*
+
+  A loop below becomes a path above. It is again a loop exactly if it comes back to its beginning.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[top.coverings.homotopy-lifting]] the end depends only on the class of $\gamma$. The lift of $\gamma\cdot\delta$ that begins at $e$ is the lift of $\gamma$ to $e\cdot[\gamma]$, followed by the lift of $\delta$ that begins there. A constant path has a constant lift.
+
+  *Step 2.* Part (b) holds. Let $\alpha$ be a loop at $e$ such that $p\circ\alpha$ is homotopic to a constant path. The lifts of these two paths that begin at $e$ are $\alpha$ and a constant path. So they are homotopic, and $p_*$ is injective. A class $[\gamma]$ fixes $e$ exactly if the lift of $\gamma$ from $e$ is a loop $\alpha$, so if $[\gamma]=p_*[\alpha]$.
+
+  *Step 3.* Part (c) holds. For $e,e'$ in the fibre there is a path $\alpha$ in $E$ from $e$ to $e'$. The loop $p\circ\alpha$ has the lift $\alpha$, so $e\cdot[p\circ\alpha]=e'$. By [[grp.actions.orbit-stabiliser-bijection]], used for the left action $g\cdot e=e\cdot g^{-1}$, the fibre corresponds to the cosets of the stabiliser. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.fibre-action
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift paths and homotopies.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Count the fibre by cosets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An action
+- id: s2
+  output: Part (b) holds.
+  title: The stabiliser
+- id: s3
+  output: Part (c) holds.
+  title: Transitive
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $E$ is path connected.
+  used_in:
+  - s3

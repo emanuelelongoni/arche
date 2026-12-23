@@ -1,0 +1,24 @@
+id: top.coverings.homotopy-lifting
+kind: statement
+cluster: top-coverings
+status: draft
+title: Paths and homotopies can be lifted
+gist: If the beginning of a movement is lifted to a covering, the whole movement can be lifted in exactly one way.
+body: |-
+  Let $p:E\to X$ be a covering and $Y$ any space. Let $F:Y\times[0,1]\to X$ and $f:Y\to E$ be continuous with $p(f(y))=F(y,0)$ for all $y$. Then there is exactly one lift $\widetilde F:Y\times[0,1]\to E$ of $F$ with $\widetilde F(y,0)=f(y)$ for all $y$.
+
+  (a) If $Y$ is a point, this says: for every path $\gamma$ in $X$ and every $e$ over $\gamma(0)$ there is exactly one lift $\widetilde\gamma$ of $\gamma$ with $\widetilde\gamma(0)=e$.
+
+  (b) If $\gamma$ and $\delta$ are homotopic paths from $x$ to $x'$, their lifts that begin at the same point also end at the same point and are homotopic.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Know what a lift is.
+relations:
+- relation: generalises
+  target: top.loops.path-lifting
+  reason: There the covering is the line over the circle.

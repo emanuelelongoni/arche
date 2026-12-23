@@ -1,0 +1,46 @@
+id: x.top.coverings.figure-eight.solution
+kind: solution
+cluster: top-coverings
+status: draft
+title: Pairs of permutations
+gist: A covering is given by two permutations of the sheets, and one counts the transitive pairs up to renaming.
+body: |-
+  *The answer*
+
+  There are $7$ coverings, and $4$ of them are normal.
+
+  *The argument*
+
+  *Step 1.* The coverings correspond to the pairs $(\sigma,\tau)$ of permutations of $\{1,2,3\}$ that generate a transitive group, up to renaming the three numbers. By [[top.coverings.graph-free]] $\pi_1(X)$ is free on two generators. By [[top.coverings.classification]] coverings correspond to subgroups of index $3$ up to conjugation, so to transitive actions on three points up to isomorphism. An action of a free group is given by any two permutations.
+
+  *Step 2.* There are $7$ classes. A transitive group of permutations of three points is the group $A_3$ of the rotations or $S_3$. There are $3^2-1=8$ pairs that generate $A_3$. Renaming by a rotation does not change such a pair, since $A_3$ is commutative, and renaming by a transposition replaces both by their inverses. So each class has $2$ members, and there are $4$ classes. The pairs in $S_3$ that do not generate a transitive group are the pairs in one of the three groups of order two, and there are $1+3\cdot3=10$ of them. So $36-10-8=18$ pairs generate $S_3$. No renaming except the identity commutes with all of $S_3$, so each class has $6$ members, and there are $3$ classes. By [[top.coverings.deck]] a covering is normal if the deck transformations are transitive on the fibre. They are the renamings that commute with $\sigma$ and $\tau$. For $A_3$ these are the three rotations, and for $S_3$ only the identity. So $4$ coverings are normal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.coverings.figure-eight
+requires:
+- atom: top.coverings.classification
+  capability: apply
+  reason: Translate coverings into subgroups up to conjugation.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Translate subgroups into transitive actions.
+- atom: top.coverings.deck
+  capability: apply
+  reason: Recognise normal coverings.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coverings correspond to the pairs $(\sigma,\tau)$ of permutations of $\{1,2,3\}$ that generate a transitive
+    group, up to renaming the three numbers.
+  title: Translation
+- id: s2
+  output: There are $7$ classes.
+  title: Count
+  after:
+  - s1

@@ -1,0 +1,52 @@
+id: grp.free.nielsen-schreier.proof-coverings-of-graphs
+kind: proof
+cluster: top-coverings
+status: draft
+title: A subgroup is the group of loops of a covering graph
+gist: Every subgroup of a free group is the fundamental group of a graph, and so it is free.
+body: |-
+  *The idea*
+
+  A free group is the group of loops of a graph with one vertex. Coverings of a graph are graphs, and their groups of loops are the subgroups.
+
+  *The argument*
+
+  Let $F$ be free on the set $B$ and $H\le F$.
+
+  *Step 1.* Let $\widetilde\Gamma$ be the graph with the vertices $g\in F$ and an edge from $g$ to $gb$ for each $g\in F$ and $b\in B$. It is a tree, and $F$ acts on it by multiplication from the left such that every point has a neighbourhood that is disjoint from its other images. This is the unfolded graph in the proof of [[top.coverings.graph-free]] for the graph with one vertex and the set $B$ of edges.
+
+  *Step 2.* $H$ is free. The subgroup $H$ also acts on the tree in this way. By [[top.coverings.free-quotient]] $H$ is isomorphic to the fundamental group of $\Delta=\widetilde\Gamma/H$. The space $\Delta$ is the space of a connected graph: its vertices are the cosets $Hg$, and its edges lead from $Hg$ to $Hgb$. By [[top.coverings.graph-free]] its fundamental group is free.
+
+  *Step 3.* If $B$ has $n$ elements and $H$ has the index $k$, both finite, then $H$ has the rank $k(n-1)+1$. The graph $\Delta$ has $k$ vertices and $kn$ edges. By [[top.coverings.graph-free]] the rank is $kn-k+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: grp.free.nielsen-schreier
+requires:
+- atom: top.coverings.graph-free
+  capability: apply
+  reason: Know that fundamental groups of graphs are free.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Divide a tree by the subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\widetilde\Gamma$ be the graph with the vertices $g\in F$ and an edge from $g$ to $gb$ for each $g\in
+    F$ and $b\in B$.
+  title: A tree with an action
+- id: s2
+  output: $H$ is free.
+  title: The quotient graph
+  after:
+  - s1
+- id: s3
+  output: If $B$ has $n$ elements and $H$ has the index $k$, both finite, then $H$ has the rank $k(n-1)+1$.
+  title: The number of generators
+  after:
+  - s2

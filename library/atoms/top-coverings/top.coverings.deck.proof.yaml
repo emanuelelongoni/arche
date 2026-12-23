@@ -1,0 +1,66 @@
+id: top.coverings.deck.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Which points look alike?
+gist: A deck transformation can move one point of a fibre to another exactly if the same loops are closed at both.
+body: |-
+  *The idea*
+
+  Loops act on the fibre from the right and deck transformations from the left. The two actions commute.
+
+  *The argument*
+
+  *Step 1.* For a deck transformation $\varphi$, a point $e'$ of the fibre and $g\in\pi_1(X,x)$ we have $\varphi(e'\cdot g)=\varphi(e')\cdot g$. If $\alpha$ is the lift of $\gamma$ from $e'$, then $\varphi\circ\alpha$ is the lift from $\varphi(e')$.
+
+  *Step 2.* There is a deck transformation $\varphi$ with $\varphi(e)=e\cdot g$ if and only if $g\in N$, and then it is unique. The stabiliser of $e\cdot g$ is $g^{-1}Hg$. By the first step $e$ and $\varphi(e)$ have the same stabiliser. So $g\in N$. Conversely let $g\in N$. The space $E$ is locally path connected. By [[top.coverings.criterion]] $p$ has a lift $\varphi:E\to E$ with $\varphi(e)=e\cdot g$, and also a lift $\psi$ with $\psi(e\cdot g)=e$. The compositions agree with the identity at one point, so they are the identity. Uniqueness is part of the criterion.
+
+  *Step 3.* Part (a) holds. For $g,h\in N$ the first step gives $\varphi_g(\varphi_h(e))=\varphi_g(e\cdot h)=(e\cdot g)\cdot h=e\cdot gh$. So $\varphi_g\varphi_h=\varphi_{gh}$. We have $\varphi_g=1$ exactly if $e\cdot g=e$, so if $g\in H$. As the fibre is one orbit of the loops, every deck transformation is some $\varphi_g$ by the second step.
+
+  *Step 4.* Part (b) holds. Every point of the fibre is $e\cdot g$ with some $g$. It is an image of $e$ under a deck transformation exactly for $g\in N$, up to elements of $H$ on the left, and $Hg\subseteq N$ if $g\in N$. So the deck transformations are transitive if and only if $N=\pi_1(X,x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.deck
+requires:
+- atom: top.coverings.criterion
+  capability: apply
+  reason: Construct deck transformations as lifts.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Know the stabilisers in the fibre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a deck transformation $\varphi$, a point $e'$ of the fibre and $g\in\pi_1(X,x)$ we have $\varphi(e'\cdot
+    g)=\varphi(e')\cdot g$.
+  title: Deck transformations and the action
+- id: s2
+  output: There is a deck transformation $\varphi$ with $\varphi(e)=e\cdot g$ if and only if $g\in N$, and then
+    it is unique.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The group
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Normal coverings
+  after:
+  - s3
+hypotheses:
+- hypothesis: $E$ is path connected.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $X$ is locally path connected.
+  used_in:
+  - s2

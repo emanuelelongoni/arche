@@ -1,0 +1,21 @@
+id: top.coverings.graph-free
+kind: statement
+cluster: top-coverings
+status: draft
+title: The fundamental group of a graph
+gist: Loops in a connected graph form a free group, with one generator for each edge outside a spanning tree.
+body: |-
+  Let $\Gamma$ be the space of a connected graph, $v$ a vertex, $T$ a spanning tree and $S$ the set of all edges that are not in $T$. For $s\in S$ let $\gamma_s$ be the loop that goes in $T$ from $v$ to the beginning of $s$, then along $s$, and then in $T$ back to $v$. Then $\pi_1(\Gamma,v)$ is a free group, and the classes $[\gamma_s]$ with $s\in S$ form a free basis.
+
+  If the graph has finitely many edges and vertices, the rank is $|E|-|V|+1$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.graph
+  capability: read
+  reason: Know graphs and spanning trees.
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group.

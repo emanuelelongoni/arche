@@ -1,0 +1,67 @@
+id: ana.finfourier.prime-minors.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Take out the obvious factors and set all variables to one
+gist: After division by the Vandermonde factors an integer remains that is not divisible by p.
+body: |-
+  *The idea*
+
+  Replace $\zeta^{a_i}$ by a variable $z_i$. The determinant is a polynomial that vanishes whenever two variables are equal. Divide by all differences $z_j-z_i$. The quotient at $(1,\ldots,1)$ is an integer that can be computed. It is not divisible by $p$. If the quotient were $0$ at the roots of unity, it would be divisible by $p$.
+
+  *The argument*
+
+  We may assume $0\le b_j<p$. Let $D(z_1,\ldots,z_k)$ be the determinant of the matrix with the entries $z_i^{b_j}$.
+
+  *Step 1.* There is a polynomial $P$ with integer coefficients and $D=P\cdot\prod_{i<j}(z_j-z_i)$. If we replace $z_j$ by $z_i$ in $D$, two rows are equal, so we get $0$. So $D$ is divisible by $z_j-z_i$. These factors are different primes in the ring of polynomials with integer coefficients, which has unique factorisation. So $D$ is divisible by their product.
+
+  *Step 2.* The integer $P(1,\ldots,1)$ is not divisible by $p$. Let $\theta_i$ be the operation $z_i\frac{\partial}{\partial z_i}$. It multiplies $z_i^b$ by $b$. Apply $\theta_i$ exactly $i-1$ times for each $i$, and then set all variables to $1$. From $D$ we get the determinant of the matrix with the entries $b_j^{\,i-1}$. By [[lin.exterior.vandermonde]] it is $\prod_{i<j}(b_j-b_i)$.
+
+  On the other side use the product rule. There are $\frac{k(k-1)}2$ derivatives and equally many factors $z_j-z_i$. A term survives only if every factor is differentiated exactly once, and then $P$ is not differentiated. So the result is $c\,P(1,\ldots,1)$, where the integer $c$ does not depend on the $b_j$. For $b_j=j-1$ we have $P=1$, so $c=\prod_{i<j}(j-i)$. Hence
+  $$P(1,\ldots,1)\prod_{i<j}(j-i)=\prod_{i<j}(b_j-b_i).$$
+  No factor on the right is divisible by $p$.
+
+  *Step 3.* The determinant is not $0$. The numbers $\zeta^{a_i}$ are different, so it is enough to show $P(\zeta^{a_1},\ldots,\zeta^{a_k})\ne0$. We may take $a_i\ge0$. Let $Q(X)=P(X^{a_1},\ldots,X^{a_k})$, a polynomial with integer coefficients. If $Q(\zeta)=0$, then $Q$ is divisible by $1+X+\cdots+X^{p-1}$, which is irreducible [[ring.reduction.prime-sum]] and has $\zeta$ as a root. The quotient has integer coefficients, because we divide by a polynomial with leading coefficient $1$. With $X=1$ it follows that $p$ divides $Q(1)=P(1,\ldots,1)$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.prime-minors
+requires:
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: Compute the determinant of the matrix of powers of the exponents.
+- atom: ring.reduction.prime-sum
+  capability: apply
+  reason: Know that the polynomial of the p-th roots of unity is irreducible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $P$ with integer coefficients and $D=P\cdot\prod_{i<j}(z_j-z_i)$.
+  title: Divide by differences
+- id: s2
+  output: The integer $P(1,\ldots,1)$ is not divisible by $p$.
+  title: The value at one
+  after:
+  - s1
+- id: s3
+  output: The determinant is not $0$.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The $a_i$ are different modulo $p$.
+  used_in:
+  - s3
+- hypothesis: The $b_j$ are different modulo $p$.
+  used_in:
+  - s2

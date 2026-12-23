@@ -1,0 +1,56 @@
+id: ana.finfourier.three-terms.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: The middle term counts twice
+gist: Three elements form a progression when the outer two add up to twice the middle one.
+body: |-
+  *The idea*
+
+  The elements $x,y,z$ form a progression if and only if $x+z-2y=0$. The sum of all characters at an element tells us whether it is $0$. The trivial character gives the main term $|A|^3/n$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. The pairs $(x,d)$ correspond to the triples $(x,y,z)$ with $x+z=2y$ by $y=x+d$ and $z=x+2d$. By [[grp.abelian.orthogonality-relations]] the sum of $\overline{\chi(x+z-2y)}$ over all $\chi$ is $n$ if $x+z=2y$, and $0$ otherwise. So
+  $$nT=\sum_\chi\sum_{x,y,z\in A}\overline{\chi(x)}\,\overline{\chi(z)}\,\overline{\chi^{-2}(y)}=\sum_\chi\hat1_A(\chi)^2\hat1_A(\chi^{-2}).$$
+
+  *Step 2.* The estimate holds. The term for $\chi=1$ is $|A|^3$. For the others take out one factor $|\hat1_A(\chi)|\le M$. By the Cauchy–Schwarz inequality
+  $$\sum_{\chi\ne1}|\hat1_A(\chi)||\hat1_A(\chi^{-2})|\le\Bigl(\sum_\chi|\hat1_A(\chi)|^2\Bigr)^{1/2}\Bigl(\sum_\chi|\hat1_A(\chi^{-2})|^2\Bigr)^{1/2}.$$
+  The group $\widehat G$ has the odd order $n$, so $\chi\mapsto\chi^{-2}$ is a bijection. By [[ana.finfourier.transform]] both sums are equal to $n|A|$. So $|nT-|A|^3|\le M\cdot n|A|$. $\blacksquare$
+
+  *Remarks*
+
+  The count includes the $|A|$ trivial progressions with $d=0$. A set without other progressions therefore has a large coefficient $\hat1_A(\chi)$ for some $\chi\ne1$, if $|A|$ is not too small. Then $A$ is denser than average on a smaller structure. This is how Roth proved that sets without progressions of length three have density zero.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.three-terms
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Use the sum of squares of the transform.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Detect the equation x + z = 2y by characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula holds.
+  title: The formula
+- id: s2
+  output: The estimate holds.
+  title: The estimate
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n$ is odd.
+  used_in:
+  - s1
+  - s2

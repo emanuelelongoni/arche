@@ -1,0 +1,18 @@
+id: ana.finfourier.random-walk
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: A random walk on a circle
+gist: Steps to the left and right on a circle with an odd number of places mix, at a rate that is a cosine.
+body: |-
+  Let $n\ge3$ be odd. A walk on $\mathbb Z/n$ starts at $0$ and in each step adds $1$ or $-1$, each with probability $\frac12$ and independently of the past. Let $P_t(x)$ be the probability that it is at $x$ after $t$ steps, and let $\rho=\cos\frac\pi n<1$. For all $t\ge0$
+  $$\rho^t\le\sum_{x\in\mathbb Z/n}\Bigl|P_t(x)-\frac1n\Bigr|\le\sqrt n\,\rho^t.$$
+  So the distribution tends to the uniform one. For even $n$ it does not: after $t$ steps the walk is at a place with the same parity as $t$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.convolution
+  capability: read
+  reason: Know how the transform treats a convolution.

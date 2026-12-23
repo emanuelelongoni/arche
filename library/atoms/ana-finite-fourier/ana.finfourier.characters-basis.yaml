@@ -1,0 +1,24 @@
+id: ana.finfourier.characters-basis
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: Characters are the common eigenvectors of all shifts
+gist: Shifting a character only multiplies it by a number, and no other functions behave like this.
+body: |-
+  Let $G$ be a finite abelian group, and let $V$ be the space of all functions $G\to\mathbb C$. For $a\in G$ let $T_a:V\to V$ be the shift $(T_af)(x)=f(xa)$.
+
+  (a) A function $f\ne0$ is an eigenvector of all shifts if and only if it is a multiple of a character.
+
+  (b) The characters form a basis of $V$. In particular $|\widehat G|=|G|$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know characters as functions on the group.
+relations:
+- relation: illuminates
+  target: grp.abelian.character-extension
+  reason: It finds the number of characters without a decomposition of the group.

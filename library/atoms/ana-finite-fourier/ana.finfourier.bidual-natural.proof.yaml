@@ -1,0 +1,28 @@
+id: ana.finfourier.bidual-natural.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Evaluate both sides
+gist: Both ways send an element to the evaluation at its image.
+body: |-
+  *The idea*
+
+  There is only one thing to do with an element of $G$ and a character of $H$: map the element to $H$ and evaluate.
+
+  *The argument*
+
+  *Step 1.* For $g\in G$ and $\psi\in\widehat H$ both sides give $\psi(\varphi(g))$. On the right $\mathrm{ev}_H(\varphi(g))(\psi)=\psi(\varphi(g))$. On the left $\widehat{\widehat\varphi}(\mathrm{ev}_G(g))=\mathrm{ev}_G(g)\circ\widehat\varphi$, and at $\psi$ this is $\widehat\varphi(\psi)(g)=\psi(\varphi(g))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.bidual-natural
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $g\in G$ and $\psi\in\widehat H$ both sides give $\psi(\varphi(g))$.
+  title: The two sides at a character

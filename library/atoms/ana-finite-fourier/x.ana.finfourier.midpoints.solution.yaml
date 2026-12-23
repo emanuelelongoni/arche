@@ -1,0 +1,40 @@
+id: x.ana.finfourier.midpoints.solution
+kind: solution
+cluster: ana-finite-fourier
+status: draft
+title: One eigenvalue decides
+gist: Taking midpoints is a circulant matrix, and its eigenvalue vanishes only at the frequency that alternates.
+body: |-
+  *The answer*
+
+  For odd $n$ there is always exactly one solution. For even $n$ there is a solution only if the $m_j$ with even $j$ have the same sum as those with odd $j$, and then there are infinitely many.
+
+  *The argument*
+
+  Regard the points as complex numbers. The map $z\mapsto m$ with $m_j=\frac12(z_j+z_{j+1})$ is given by a circulant matrix with $c_0=c_{-1}=\frac12$.
+
+  *Step 1.* For odd $n$ the map is invertible. By [[ana.finfourier.circulant]] its eigenvalues are $\frac12(1+\zeta^k)$ with $\zeta=e^{2\pi i/n}$ and $0\le k<n$. Such a number is $0$ only if $\zeta^k=-1$. This is impossible for odd $n$, since $(\zeta^k)^n=1$.
+
+  *Step 2.* For even $n$ there is a solution if and only if $m_0-m_1+m_2-\cdots-m_{n-1}=0$, and then there are infinitely many. The condition is necessary, because in the alternating sum of the numbers $\frac12(z_j+z_{j+1})$ every $z_j$ occurs with both signs. If it holds, choose $z_0$ arbitrarily and let $z_{j+1}=2m_j-z_j$ for $0\le j<n-1$. The last condition $z_0=2m_{n-1}-z_{n-1}$ holds, because $z_{n-1}=2(m_{n-2}-m_{n-3}+\cdots+m_0)-z_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.finfourier.midpoints
+requires:
+- atom: ana.finfourier.circulant
+  capability: apply
+  reason: Compute the eigenvalues.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For odd $n$ the map is invertible.
+  title: The eigenvalues
+- id: s2
+  output: For even $n$ there is a solution if and only if $m_0-m_1+m_2-\cdots-m_{n-1}=0$, and then there are infinitely
+    many.
+  title: Even numbers of points

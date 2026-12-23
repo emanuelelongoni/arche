@@ -1,0 +1,40 @@
+id: ana.finfourier.convolution.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: A character splits a product of elements
+gist: Write x as y times z, and the double sum falls apart into two sums.
+body: |-
+  *The idea*
+
+  The convolution collects all products $f(y)g(z)$ with $yz=x$. A character satisfies $\chi(yz)=\chi(y)\chi(z)$. So the sum over $y$ and the sum over $z$ separate.
+
+  *The argument*
+
+  *Step 1.* We have $\widehat{f*g}=\hat f\,\hat g$. With $x=yz$,
+  $$\sum_x\sum_yf(y)g(y^{-1}x)\overline{\chi(x)}=\sum_y\sum_zf(y)g(z)\overline{\chi(y)}\,\overline{\chi(z)}=\hat f(\chi)\hat g(\chi).$$
+
+  *Step 2.* The formula for $\widehat{fg}$ holds. Insert $f(x)=\frac1{|G|}\sum_\psi\hat f(\psi)\psi(x)$ from [[ana.finfourier.transform]]. Then
+  $$\sum_xf(x)g(x)\overline{\chi(x)}=\frac1{|G|}\sum_\psi\hat f(\psi)\sum_xg(x)\overline{(\psi^{-1}\chi)(x)},$$
+  and the inner sum is $\hat g(\psi^{-1}\chi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.convolution
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Recover a function from its transform.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\widehat{f*g}=\hat f\,\hat g$.
+  title: The transform of a convolution
+- id: s2
+  output: The formula for $\widehat{fg}$ holds.
+  title: The transform of a product

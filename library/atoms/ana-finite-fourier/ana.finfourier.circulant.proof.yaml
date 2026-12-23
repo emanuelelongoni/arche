@@ -1,0 +1,47 @@
+id: ana.finfourier.circulant.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: A matrix that is a convolution
+gist: Multiplying by a circulant matrix is convolution, and characters are its eigenvectors.
+body: |-
+  *The idea*
+
+  The product $Cv$ is the convolution of $c$ and $v$ on the group $\mathbb Z/n$.
+
+  *The argument*
+
+  *Step 1.* We have $Cv_k=\hat c(k)v_k$. The entry of $Cv_k$ at the place $i$ is $\sum_jc_{i-j}\zeta^{kj}$. With $m=i-j$ this is $\sum_mc_m\zeta^{k(i-m)}=\zeta^{ki}\hat c(k)$.
+
+  *Step 2.* The formula for the determinant holds. The $v_k$ are the characters of $\mathbb Z/n$, and by [[ana.finfourier.characters-basis]] they form a basis. In this basis $C$ is diagonal with the entries $\hat c(k)$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=3$ and $c=(a,b,c)$ we get
+  $$a^3+b^3+c^3-3abc=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)$$
+  with $\omega=e^{2\pi i/3}$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.circulant
+requires:
+- atom: ana.finfourier.characters-basis
+  capability: apply
+  reason: Use the characters as a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $Cv_k=\hat c(k)v_k$.
+  title: The eigenvectors
+- id: s2
+  output: The formula for the determinant holds.
+  title: The determinant
+  after:
+  - s1

@@ -1,0 +1,42 @@
+id: x.ana.finfourier.energy.solution
+kind: solution
+cluster: ana-finite-fourier
+status: draft
+title: The square of a convolution
+gist: The number of ways to write an element as a sum is a convolution, and the quadruples are counted by its squares.
+body: |-
+  *The answer*
+
+  Count the ways to write $x$ as $a+b$ with $a,b\in A$, and add the squares.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $r=1_A*1_A$. Then $r(x)$ is the number of pairs in $A^2$ with the sum $x$, and $E=\sum_xr(x)^2$. By [[ana.finfourier.convolution]] $\hat r=\hat1_A^2$. By [[ana.finfourier.transform]] $\sum_xr(x)^2=\frac1{|G|}\sum_\chi|\hat r(\chi)|^2$.
+
+  *Step 2.* Part (b) holds. The term for the trivial character is $|A|^4$, and all others are not negative. If equality holds, then $\hat1_A(\chi)=0$ for all $\chi\ne1$. By the inversion formula $1_A$ is constant, so $A=\varnothing$ or $A=G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.finfourier.energy
+requires:
+- atom: ana.finfourier.convolution
+  capability: apply
+  reason: Compute the transform of the number of representations.
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Compare sums of squares.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The formula
+- id: s2
+  output: Part (b) holds.
+  title: The lower bound
+  after:
+  - s1

@@ -1,0 +1,18 @@
+id: ana.finfourier.circulant
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: Circulant matrices
+gist: If each row is the row above it moved by one place, the eigenvalues can be written down.
+body: |-
+  Let $c_0,\ldots,c_{n-1}$ be complex numbers with $n\ge1$, with indices read modulo $n$. Let $C$ be the $n$ by $n$ matrix with the entry $c_{i-j}$ in row $i$ and column $j$, where $0\le i,j<n$, and let $\zeta=e^{2\pi i/n}$. For $0\le k<n$ the vector $v_k=(1,\zeta^k,\zeta^{2k},\ldots,\zeta^{(n-1)k})$ is an eigenvector of $C$ with the eigenvalue
+  $$\hat c(k)=\sum_{m=0}^{n-1}c_m\zeta^{-km}.$$
+  The $v_k$ form a basis, so $\det C=\hat c(0)\hat c(1)\cdots\hat c(n-1)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.convolution
+  capability: read
+  reason: Know how the transform treats a convolution.

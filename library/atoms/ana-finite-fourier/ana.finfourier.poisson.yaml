@@ -1,0 +1,17 @@
+id: ana.finfourier.poisson
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: Poisson summation on a finite group
+gist: The average over a subgroup is a sum of the transform over the characters that do not see the subgroup.
+body: |-
+  Let $H$ be a subgroup of the finite abelian group $G$, and let $H^\perp$ be the group of all $\chi\in\widehat G$ with $\chi(h)=1$ for all $h\in H$. For every $f:G\to\mathbb C$
+  $$\frac1{|H|}\sum_{h\in H}f(h)=\frac1{|G|}\sum_{\chi\in H^\perp}\hat f(\chi).$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know the transform.

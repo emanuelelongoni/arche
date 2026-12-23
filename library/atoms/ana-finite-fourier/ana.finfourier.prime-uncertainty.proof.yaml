@@ -1,0 +1,46 @@
+id: ana.finfourier.prime-uncertainty.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: As many equations as unknowns
+gist: A function on k points is determined by any k values of its transform.
+body: |-
+  *The idea*
+
+  Let $f$ be supported on $k$ points. If $\hat f$ vanished at $k$ places, we would have $k$ equations for $k$ unknown values. The determinant is a minor of the Fourier matrix, so there would be only the zero solution.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A=\operatorname{supp}f$ and $k=|A|$. Suppose that $\hat f(b_1)=\cdots=\hat f(b_k)=0$ for $k$ different $b_j$. Then $\sum_{a\in A}f(a)\zeta^{-ab_j}=0$ for all $j$. By [[ana.finfourier.prime-minors]] the matrix is invertible, so $f=0$, a contradiction. So $\hat f$ vanishes at fewer than $k$ places, and $|\operatorname{supp}\hat f|\ge p-k+1$.
+
+  *Step 2.* Part (b) holds. The functions that vanish outside $A$ form a space of dimension $|A|$. The condition that $\hat f$ vanishes outside $B$ consists of $p-|B|=|A|-1$ linear equations. So there is a function $f\ne0$ that satisfies them. Then $\operatorname{supp}f\subseteq A$ and $\operatorname{supp}\hat f\subseteq B$. By part (a) the two supports have together at least $p+1=|A|+|B|$ elements. So both inclusions are equalities. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.prime-uncertainty
+requires:
+- atom: ana.finfourier.prime-minors
+  capability: apply
+  reason: Solve a square system of equations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inequality
+- id: s2
+  output: Part (b) holds.
+  title: All supports occur
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+- hypothesis: $|A|+|B|=p+1$, in part (b).
+  used_in:
+  - s2

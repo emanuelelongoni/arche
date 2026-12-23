@@ -1,0 +1,23 @@
+id: x.ana.finfourier.midpoints
+kind: problem
+cluster: ana-finite-fourier
+status: draft
+title: Polygons with given midpoints
+gist: Can one find a polygon if only the midpoints of its sides are known?
+body: Let $n\ge3$, and let $m_0,\ldots,m_{n-1}$ be points in the plane. We look for points $z_0,\ldots,z_{n-1}$,
+  not necessarily different, such that $m_j$ is the midpoint of $z_j$ and $z_{j+1}$ for all $j$, where $z_n=z_0$.
+  For which $n$ is there exactly one solution for all given $m_j$? What happens for the other $n$?
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.circulant
+  capability: read
+  reason: Know the eigenvalues of a circulant matrix.
+exercises:
+- atom: ana.finfourier.circulant
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

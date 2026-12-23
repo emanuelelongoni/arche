@@ -1,0 +1,43 @@
+id: ana.finfourier.fast.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Even and odd places
+gist: Separate the sum into even and odd terms, and both halves appear twice.
+body: |-
+  *The idea*
+
+  The two smaller transforms are needed for $k$ and again for $k+m$. Nothing is computed twice.
+
+  *The argument*
+
+  *Step 1.* The two formulas hold. We have $\zeta^2=e^{2\pi i/m}$. So for every $k$
+  $$\hat f(k)=\sum_{y=0}^{m-1}f(2y)\zeta^{-2ky}+\sum_{y=0}^{m-1}f(2y+1)\zeta^{-k(2y+1)}=\hat e(k)+\zeta^{-k}\hat o(k).$$
+  For $k+m$ the values $\hat e(k+m)=\hat e(k)$ and $\hat o(k+m)=\hat o(k)$ are the same, and $\zeta^{-(k+m)}=-\zeta^{-k}$, because $\zeta^m=-1$.
+
+  *Step 2.* The numbers of operations are as claimed. For $r=0$ nothing has to be computed. From $r-1$ to $r$ we compute two transforms of length $2^{r-1}$, and then $2^{r-1}$ products $\zeta^{-k}\hat o(k)$ and $2^r$ sums and differences. For the multiplications $2(r-1)2^{r-2}+2^{r-1}=r2^{r-1}$, and for the additions $2(r-1)2^{r-1}+2^r=r2^r$. $\blacksquare$
+
+  *Remarks*
+
+  The definition of the transform needs about $4^r$ multiplications. For $r=20$ this is about $10^{12}$, compared with about $10^7$. Since convolution becomes multiplication [[ana.finfourier.convolution]], long numbers and polynomials can be multiplied quickly in this way.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.fast
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The two formulas hold.
+  title: The recursion
+- id: s2
+  output: The numbers of operations are as claimed.
+  title: The number of operations
+  after:
+  - s1

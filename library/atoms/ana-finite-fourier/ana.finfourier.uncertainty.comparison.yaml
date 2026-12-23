@@ -1,0 +1,21 @@
+id: ana.finfourier.uncertainty.comparison
+kind: comparison
+cluster: ana-finite-fourier
+status: draft
+title: Estimates or linear algebra
+gist: One proof uses absolute values, and the other works over any field with enough roots of unity.
+body: |-
+  The proof by largest values [[ana.finfourier.uncertainty.proof-by-largest-values]] is short. It also shows when equality holds: then $|\hat f|$ is constant on its support, and so is $|f|$.
+
+  The proof by rank [[ana.finfourier.uncertainty.proof-by-rank]] uses no absolute values. So it holds for functions with values in any field that contains enough roots of unity and in which $|G|\ne0$. It also turns the inequality into a general fact about matrices in which every row has few nonzero entries.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.finfourier.uncertainty.proof-by-largest-values
+- ana.finfourier.uncertainty.proof-by-rank
+requires:
+- atom: ana.finfourier.uncertainty
+  capability: read
+  reason: Know the inequality for the two supports.

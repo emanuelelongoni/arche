@@ -1,0 +1,17 @@
+id: ana.finfourier.prime-minors
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: Chebotarev's theorem on minors
+gist: In the table of p-th roots of unity, for a prime p, no square part has determinant zero.
+body: Let $p$ be a prime and $\zeta=e^{2\pi i/p}$. Let $a_1,\ldots,a_k$ be integers that are different modulo $p$,
+  and let $b_1,\ldots,b_k$ be integers that are different modulo $p$. Then the $k$ by $k$ matrix with the entries
+  $\zeta^{a_ib_j}$ has a determinant different from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.vandermonde
+  capability: read
+  reason: Know the determinant of a table of powers.

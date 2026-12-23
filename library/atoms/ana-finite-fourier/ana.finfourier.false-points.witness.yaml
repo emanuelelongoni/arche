@@ -1,0 +1,24 @@
+id: ana.finfourier.false-points.witness
+kind: witness
+cluster: ana-finite-fourier
+status: draft
+title: Subgroups
+gist: The function that is one on a subgroup has a transform of the same kind.
+body: |-
+  Let $G=\mathbb Z/4$ and $f(0)=f(2)=1$, $f(1)=f(3)=0$. Then $\hat f(k)=1+i^{-2k}=1+(-1)^k$. So $\hat f$ has the value $2$ at $k=0$ and $k=2$, and it is $0$ otherwise. Both supports have two elements, and $2\cdot2=4=|G|$.
+
+  *What is true*
+
+  For every subgroup $H$ the function that is $1$ on $H$ and $0$ elsewhere has the transform $|H|$ on $H^\perp$ and $0$ elsewhere, and $|H|\,|H^\perp|=|G|$. In general equality holds only for functions that arise from these by a shift, multiplication by a character and multiplication by a number. If $|G|$ is a prime, there are no other subgroups, and a much stronger inequality holds [[ana.finfourier.prime-uncertainty]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.finfourier.false-points
+requires:
+- atom: ana.finfourier.false-points
+  capability: read
+  reason: Test the claim on the indicator function of a subgroup.
+parts:
+- id: what-is-true
+  title: What is true

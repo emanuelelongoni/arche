@@ -1,0 +1,38 @@
+id: ana.finfourier.uncertainty.proof-by-largest-values
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Compare the largest values
+gist: The transform is at most the sum of the values, and the function at most the average of the transform.
+body: |-
+  *The idea*
+
+  Let $M$ be the largest value of $|f|$. The transform is at most $M$ times the size of the support. Going back, the same estimate leads to a multiple of $M$, which must be at least $M$.
+
+  *The argument*
+
+  *Step 1.* The inequality holds. Let $M>0$ be the largest value of $|f(x)|$. For every $\chi$ we have $|\hat f(\chi)|\le\sum_x|f(x)|\le M\,|\operatorname{supp}f|$, since $|\chi(x)|=1$. By the inversion formula in [[ana.finfourier.transform]], for the $x$ with $|f(x)|=M$,
+  $$M\le\frac1{|G|}\sum_\chi|\hat f(\chi)|\le\frac1{|G|}|\operatorname{supp}\hat f|\cdot M\,|\operatorname{supp}f|.$$
+  Divide by $M$ and multiply by $|G|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.uncertainty
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Write the function by its transform.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds.
+  title: Two estimates
+hypotheses:
+- hypothesis: $f\ne0$.
+  used_in:
+  - s1

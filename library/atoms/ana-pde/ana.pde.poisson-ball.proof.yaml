@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* The theorem holds. Define $u$ by the formula in $B$ and $u=g$ on $S$. As in the second step $u$ is harmonic in $B$. Let $\theta_0\in S$ and $\varepsilon>0$. Choose $\delta>0$ with $|g(\theta)-g(\theta_0)|\le\varepsilon$ for $|\theta-\theta_0|\le\delta$, and let $K=\max|g|$. For $|x-\theta_0|<\frac\delta2$ we have $|x-\theta|\ge\frac\delta2$ whenever $|\theta-\theta_0|>\delta$. So
   $$|u(x)-g(\theta_0)|\le\int_SP(x,\theta)|g(\theta)-g(\theta_0)|\,d\sigma(\theta)\le\varepsilon+2K\,\frac{1-|x|^2}{(\delta/2)^n}.$$
-  For $x\to\theta_0$ the last member tends to $0$. So $u$ is continuous on $\overline B$. It is the only solution by [[ana.pde.maximum]]. $\blacksquare$
+  For $x\to\theta_0$ the last fraction tends to $0$, so the right side is less than $2\varepsilon$ for all $x$ close to $\theta_0$. So $u$ is continuous on $\overline B$. It is the only solution by [[ana.pde.maximum]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -52,3 +52,9 @@ steps:
   title: The values on the border
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Pde/PoissonBall.lean
+  declaration: Arche.Lessons.Pde.PoissonBall.poisson
+  scope: The unique continuous harmonic extension on the closed unit ball and its integral formula, with uniqueness
+    restricted to the closed ball. The proof differentiates the radial potential, normalizes by symmetry and the
+    sphere mean, then uses a near and far estimate with half the error budget for each.

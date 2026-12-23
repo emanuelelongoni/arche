@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The formula holds. Let $\omega=P\,dx+Q\,dy$. Then $d\omega=\bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\bigr)dx\wedge dy$. The determinant of $Dc$ is $2\pi R^2r>0$ for $r>0$. By [[ana.lebesgue.change-of-variables]], without the sets of measure $0$ where $r=0$ or $s\in\{0,1\}$, $\int_cd\omega$ is the right side. By [[ana.forms.stokes]] it is $\int_{c_1^1}\omega-\int_{c_1^0}\omega-\int_{c_2^1}\omega+\int_{c_2^0}\omega$. The first member is $\int_\gamma\omega$. The second one is $0$, because $c$ is constant for $r=0$. The other two cancel, because $c(r,0)=c(r,1)$. $\blacksquare$
+  *Step 1.* The formula holds. Let $\omega=P\,dx+Q\,dy$. Then $d\omega=\bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\bigr)dx\wedge dy$. The determinant of $Dc$ is $2\pi R^2r>0$ for $r>0$. The map $c$ is injective on the open square $(0,1)^2$, and its image is the disc without the circle around it, without the centre and without one radius. These sets have measure $0$, and so has the border of the square. By [[ana.lebesgue.change-of-variables]] on the open square $\int_cd\omega$ is the right side. By [[ana.forms.stokes]] it is $\int_{c_1^1}\omega-\int_{c_1^0}\omega-\int_{c_2^1}\omega+\int_{c_2^0}\omega$. The first member is $\int_\gamma\omega$. The second one is $0$, because $c$ is constant for $r=0$. The other two cancel, because $c(r,0)=c(r,1)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -33,3 +33,9 @@ steps:
 - id: s1
   output: The formula holds.
   title: The square
+lean:
+  path: lean/Arche/Lessons/Forms/Green.lean
+  declaration: Arche.Lessons.Forms.Green.green
+  scope: On a closed disc in the complex plane a real one-form with coefficients given by its values on 1 and i
+    satisfies Green's formula. Polar change of variables, the determinant and square Stokes give the result after
+    the constant and repeated sides drop out and the circle is reparametrised.

@@ -7,7 +7,7 @@ gist: The clauses and variables are represented by small graphs that force the r
 body: |-
   *The idea*
 
-  Both problems are in $\mathbf{NP}$, since a set of vertices or a colouring is a certificate. So one has to translate formulas into graphs. Clauses with less than three literals are filled up by repeating a literal.
+  Both problems are in $\mathbf{NP}$, since a set of vertices or a colouring is a certificate. So one has to translate formulas into graphs. Clauses with one or two literals are filled up by repeating a literal. If there is a clause without literals, the formula cannot be made true. Then translate it into one fixed instance with the answer no: a graph with one vertex and the number $2$ for cliques, and four vertices joined to each other for colourings.
 
   *The argument*
 

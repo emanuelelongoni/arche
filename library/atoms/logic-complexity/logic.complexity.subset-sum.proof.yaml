@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  A set $I$ is a certificate, so the problem is in $\mathbf{NP}$. Let clauses $c_1,\ldots,c_m$ with at most three different literals in the variables $v_1,\ldots,v_n$ be given, where no clause contains both $v$ and $\overline v$.
+  A set $I$ is a certificate, so the problem is in $\mathbf{NP}$. Let clauses $c_1,\ldots,c_m$ with at most three different literals in the variables $v_1,\ldots,v_n$ be given, where no clause contains both $v$ and $\overline v$. Let $n\ge1$. For $n=0$ add a variable that occurs in no clause.
 
   *Step 1.* Define numbers with $n+m$ decimal digits, one for each variable and one for each clause. For each literal $l\in\{v_i,\overline{v_i}\}$ let $a_l$ have the digit $1$ at the place of $v_i$ and at the places of the clauses that contain $l$, and $0$ elsewhere. For each clause $c_j$ take two numbers $b_j=b_j'$ with a single digit $1$ at the place of $c_j$. Let $s$ have the digit $1$ at the places of the variables and $3$ at the places of the clauses. In each place the sum of all digits of all these numbers is at most $5$. So no carries occur.
 

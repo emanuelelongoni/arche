@@ -23,6 +23,9 @@ requires:
 - atom: logic.real.elimination
   capability: apply
   reason: Assume that the formula has no quantifiers.
+- atom: logic.real.closed
+  capability: apply
+  reason: Know that a polynomial keeps its sign between its roots.
 parts:
 - id: idea
   title: The idea
@@ -38,3 +41,13 @@ steps:
   title: The number of pieces
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/RealClosed/Semialgebraic.lean
+  declaration: Arche.Lessons.RealClosed.Semialgebraic.semialgebraic
+  scope: 'For every formula φ(x, y₁, …, y_m) of the language of ordered rings there is one N, the same for all c
+    and also for all real closed fields R of a universe, such that the set is a union of at most N sets, each a
+    point or an open interval, bounded or not, with ends in R; for R = ℝ it has finitely many connected components,
+    at most N. As in the prose: the polynomials of the formula without quantifiers from logic.real.elimination,
+    N = 2D + 1 with D the sum of their degrees in x, at most D roots and D + 1 intervals between them, and the constant
+    signs by (b) of logic.real.closed. The language has ≤ as its symbol, and x < y stands for the negation of y
+    ≤ x.'

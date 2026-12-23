@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a polynomial $P\ne0$ with $P(x,f(x))=0$ for all $x$. By [[logic.real.elimination]] the graph is a finite union of sets, each given by equations $p=0$ and inequalities $q>0$. Let $P$ be the product of all polynomials $p\ne0$ that occur in the equations. For a given $x$ the point $(x,f(x))$ lies in one of these sets. If its equations were satisfied for every $y$, all $y$ near $f(x)$ would satisfy the whole system, but only one $y$ is allowed. So the system contains an equation $p=0$ with $p(x,\cdot)\ne0$. This $p$ is a factor of $P$, and $p(x,f(x))=0$.
+  *Step 1.* There is a polynomial $P\ne0$ with $P(x,f(x))=0$ for all $x$. Replace the constants in $\varphi$ by new variables, remove the quantifiers by [[logic.real.elimination]], and insert the constants again. So the graph is a finite union of sets, each given by equations $p=0$ and inequalities $q>0$. Let $P$ be the product of all polynomials $p\ne0$ that occur in the equations. For a given $x$ the point $(x,f(x))$ lies in one of these sets. If its equations were satisfied for every $y$, all $y$ near $f(x)$ would satisfy the whole system, but only one $y$ is allowed. So the system contains an equation $p=0$ with $p(x,\cdot)\ne0$. This $p$ is a factor of $P$, and $p(x,f(x))=0$.
 
   *Step 2.* We have $|f(x)|\le x^N$ for large $x$. Write $P=\sum_{j=0}^da_j(x)y^j$ with $a_d\ne0$. For large $x$ we have $a_d(x)\ne0$. So $d\ge1$, since $P(x,f(x))=0$. A root $y$ of $\sum a_j(x)y^j$ satisfies $|y|\le1+\sum_{j<d}\bigl|\frac{a_j(x)}{a_d(x)}\bigr|$. The right side is at most $x^N$ for a suitable $N$ and all large $x$.
 
@@ -46,3 +46,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/RealClosed/Growth.lean
+  declaration: Arche.Lessons.RealClosed.Growth.growth
+  scope: 'For f : ℝ → ℝ whose graph is given by a formula of the language of ordered rings with a constant for each
+    real number (the constants become parameters before the elimination, and p ≠ 0 is meant after they are put in):
+    a polynomial P ≠ 0 in two variables, as a polynomial in y over ℝ[x], with P(x, f(x)) = 0 for all x; numbers
+    N and x₀ with |f(x)| ≤ x^N for x ≥ x₀; and exp and sin have no such formula. The three steps are those of the
+    prose: the product of the polynomials in the equations of the formula without quantifiers, the bound of a root
+    by the sum of the quotients of the coefficients, the growth of exp, and the infinitely many zeros of P(·, s)
+    for s in [-1, 1].'

@@ -15,7 +15,11 @@ body: |-
 
   *Step 2.* The identity holds, and its right side is a sum of squares. We have $(s+1)(s-2)^2=s^3-3s^2+4$. So
   $$t(s+1)(s-2)^2+s^2-4t=ts^3-3ts^2+s^2=s^2M.$$
-  The first member on the right of the identity is the sum of the squares of $x^2y(s-2)$, $xy^2(s-2)$ and $xy(s-2)$. One sees that $M$ is $0$ exactly for $x^2=y^2=1$. $\blacksquare$
+  The first member on the right of the identity is the sum of the squares of $x^2y(s-2)$, $xy^2(s-2)$ and $xy(s-2)$. So $M\ge0$ for $(x,y)\ne(0,0)$, and $M(0,0)=1$. If $M=0$, both members on the right are $0$. For $t=0$ we have $M=1$, so $t\ne0$, and hence $s=2$ and $x^2=y^2=1$. There $M$ is $0$.
+
+  *Step 3.* $M$ is not a sum of squares. Suppose that $M=\sum g_i^2$. The squares of the coefficients of the highest power of $y$ cannot cancel, so $g_i=a_i+q_iy+h_iy^2$ with polynomials $a_i,q_i,h_i$ in $x$. Then $\sum a_i^2=1$ and $\sum h_i^2=x^2$, so $a_i$ is constant and $h_i=c_ix$ with a constant $c_i$. The coefficient of $y^2$ gives
+  $$x^4-3x^2=\sum q_i^2+2x\sum a_ic_i.$$
+  For $x=0$ we see that $q_i(0)=0$ for all $i$. So $\sum q_i^2$ has no term with $x$, and the coefficient of $x^2$ in it is a sum of squares. But it is $-3$, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -39,3 +43,14 @@ steps:
   title: The identity
   after:
   - s1
+- id: s3
+  output: $M$ is not a sum of squares.
+  title: No sum of squares
+lean:
+  path: lean/Arche/Lessons/RealClosed/Motzkin.lean
+  declaration: Arche.Lessons.RealClosed.Motzkin.motzkin
+  scope: 'For polynomials in two variables over the real numbers: the identity by way of s = x²+y² and t = x²y²,
+    p = (x²+y²)² is not 0, the right side as the sum of the squares of four polynomials, and M = 0 exactly for x²
+    = y² = 1, all as in the prose. Two claims of the exercise that the solution does not prove are proved too: M
+    has no negative values (from the identity, and M(0,0) = 1), and M is not a sum of squares of polynomials, by
+    comparison of the coefficients of the powers of y and then of x²y².'

@@ -22,7 +22,7 @@ solves: x.logic.real.positive-root
 requires:
 - atom: logic.real.closed
   capability: apply
-  reason: Know that nonnegative elements are squares.
+  reason: Know that nonnegative elements are squares and that a polynomial that changes its sign has a root.
 parts:
 - id: answer
   title: The answer
@@ -35,3 +35,11 @@ steps:
 - id: s2
   output: If $q\ge0$, a positive root exists if and only if $p<0$ and $p^2-4q\ge0$.
   title: A product that is not negative
+lean:
+  path: lean/Arche/Lessons/RealClosed/PositiveRoot.lean
+  declaration: Arche.Lessons.RealClosed.PositiveRoot.positiveRoot
+  scope: 'For every real closed field R and all p, q in R: the statement with the quantifier holds if and only if
+    q < 0 or (p < 0 and p² - 4q ≥ 0). The two steps of the prose: a change of sign between 0 and 1+|p|+|q| for q
+    < 0, by property (b) of logic.real.closed, and the square root of the discriminant for q ≥ 0. For the formulas
+    as objects of the language, with an answer that has no quantifiers, see the corollary PositiveRootFormula.positiveRoot
+    in PositiveRootFormula.lean.'

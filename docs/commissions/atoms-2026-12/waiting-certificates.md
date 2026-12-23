@@ -33,7 +33,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
 | W12b | Dimension | `ring.dimension.hilbert.proof`, `ring.dimension.false-finite.witness`, `x.ring.dimension.cubic.solution`, `x.ring.dimension.plane-curve.solution` |
 | W20b | RealClosed | `logic.real.elimination.proof`, `logic.real.elimination.proof-by-closures`, `logic.real.transfer.proof`, `logic.real.seventeen.proof`, `logic.real.positivstellensatz.proof`, `logic.real.false-archimedean.witness` |
-| W20c | RealClosed | `logic.real.semialgebraic.proof`, `logic.real.growth.proof`, `logic.real.false-integers.witness`, `x.logic.real.positive-root.solution`, `x.logic.real.motzkin.solution`, `x.logic.real.orders-of-functions.solution` |
 | W21b | Games | `logic.games.analytic-size.proof`, `logic.games.measurable.proof`, `logic.games.banach-mazur.proof`, `logic.games.kuratowski-ulam.proof`, `logic.games.false-projection.witness`, `x.logic.games.uncountable.solution`, `x.logic.games.rationals.solution` |
 
 ## Begun, not finished

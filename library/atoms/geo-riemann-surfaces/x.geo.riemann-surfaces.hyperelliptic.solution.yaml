@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The map $x:X\to\widehat{\mathbb C}$ has the degree $2$. It is ramified over the $m$ zeros of $P$, and over $\infty$ exactly if $m$ is odd. The polynomial $y^2-P$ is irreducible, because $P$ is not a square. Outside the zeros of $P$ and $\infty$ there are two sheets $\pm y$. If one goes once around a zero of $P$, which is simple, then $y$ becomes $-y$. On a large circle all $m$ zeros are inside, and $y$ is multiplied by $(-1)^m$. So the two sheets are exchanged exactly in the cases above, and then there is one point with $e=2$.
 
-  *Step 2.* The genus is as stated. The number $r$ of the ramified points is $m$ for even $m$ and $m+1$ for odd $m$. By [[geo.riemann-surfaces.riemann-hurwitz]] $2-2g=2\cdot2-r$. So $g=\frac r2-1$. $\blacksquare$
+  *Step 2.* The genus is as stated. The number $r$ of the ramified points is $m$ for even $m$ and $m+1$ for odd $m$. By [[geo.riemann-surfaces.riemann-hurwitz]] $2-2g=2\cdot2-r$. So $g=\frac r2-1$. A compact Riemann surface is orientable, because holomorphic changes of coordinates preserve the orientation. By [[top.surfaces.normal-form]] an orientable closed surface is determined by its genus up to homeomorphism. So $X$ is a sphere exactly for $g=0$ and a torus exactly for $g=1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: geo.riemann-surfaces.punctures
   capability: apply
   reason: Find the points over a value from a small loop.
+- atom: top.surfaces.normal-form
+  capability: apply
+  reason: Recognise the sphere and the torus by the genus.
 parts:
 - id: answer
   title: The answer
@@ -40,3 +43,13 @@ steps:
   title: The genus
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/RiemannSurfaces/Hyperelliptic.lean
+  declaration: Arche.Lessons.RiemannSurfaces.Hyperelliptic.hyperelliptic
+  scope: 'For every compact surface of y^2 = P(x) with m different zeros: x has degree 2 and is ramified exactly
+    over the zeros and, for odd m, over ∞, with one point each; the genus is (m-1)/2 or (m-2)/2 through triangulations;
+    the surface is homeomorphic to the sphere exactly for m = 1, 2 and to a torus ℂ/Λ (each lattice Λ) exactly for
+    m = 3, 4. The indices come from the order of 2·ord(y) = ord(P(x)) and a continuous square root, not from turning
+    around the zeros. The prose cites the classification of surfaces; here homeomorphisms are constructed: even
+    degree is reduced to odd by 1/(x-a), the zeros are moved by a homeomorphism of the plane, and the torus is the
+    curve of ℘ and ℘''.'

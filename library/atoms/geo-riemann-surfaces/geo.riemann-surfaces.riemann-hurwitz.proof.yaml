@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The formula holds. Let $Y$ have $v$ vertices, $k$ edges and $t$ triangles. $X$ has $dk$ edges and $dt$ triangles. Over a vertex $q$ there are $\sum_{f(p)=q}1=d-\sum_{f(p)=q}(e_p-1)$ vertices. So $\chi(X)=dv-\sum(e_p-1)-dk+dt$.
 
-  *Step 3.* The last claim holds. Let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function of degree $d$. The sphere can be divided into triangles with prescribed vertices, and $\chi(\widehat{\mathbb C})=2=-k(\widehat{\mathbb C})$. By the second step and [[geo.riemann-surfaces.canonical]] (c)
+  *Step 3.* The last claim holds. Let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function of degree $d$. The sphere can be divided into triangles with prescribed vertices, and $\chi(\widehat{\mathbb C})=2=-k(\widehat{\mathbb C})$. The number $\chi(X)$ does not depend on the division, by [[top.surfaces.classification]] (b), so we may use the preimages of these triangles. By the second step and [[geo.riemann-surfaces.canonical]] (c)
   $$k(X)=-2d+\sum(e_p-1)=-\chi(X).$$
   So $k(X)=2g-2$. $\blacksquare$
 source:
@@ -30,6 +30,9 @@ requires:
 - atom: top.coverings.criterion
   capability: apply
   reason: Lift edges and triangles to the surface above.
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Use that the Euler number does not depend on the triangles.
 parts:
 - id: idea
   title: The idea
@@ -50,3 +53,13 @@ steps:
   title: Forms
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/RiemannSurfaces/RiemannHurwitz.lean
+  declaration: Arche.Lessons.RiemannSurfaces.RiemannHurwitz.riemann_hurwitz
+  scope: Both claims. A division into triangles is a finite family of injective continuous images of the closed
+    triangle that cover the surface, whose open faces are equal or disjoint, so two triangles meet in a union of
+    common faces; the triangles are lifted through the covering outside the vertices and extended to the corners,
+    and vertices, edges and triangles are counted as in the prose. For the last claim an octahedron, z ↦ z^n and
+    a homeomorphism that moves points give a division of the sphere with prescribed vertices and χ = 2, and the
+    independence of χ of the division, which the prose cites, is proved here through a first cohomology group with
+    two coefficients.

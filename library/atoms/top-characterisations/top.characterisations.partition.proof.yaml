@@ -1,0 +1,59 @@
+id: top.characterisations.partition.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Few distances, and components
+gist: In a countable space most spheres are empty, and in a compact one the clopen sets around a point shrink to
+  its component.
+body: |-
+  *The idea*
+
+  A ball has a boundary only if some points have exactly the radius as distance from the centre. A countable space has only countably many distances.
+
+  *The argument*
+
+  *Step 1.* A countable metrizable space $X$ is zero-dimensional and separable. It is its own countable dense subset. Let $x\in O$ with $O$ open. Choose $r>0$ such that the ball of radius $r$ around $x$ lies in $O$ and no point has the distance $r$ from $x$. This is possible, because only countably many numbers are distances. The ball is clopen, because it is also the set of all $y$ with $d(x,y)\le r$.
+
+  *Step 2.* A compact totally disconnected metrizable space $X$ is zero-dimensional and separable. For each $n$ finitely many balls of radius $\frac1n$ cover $X$, and all their centres together form a countable dense set. Let $x\in X$, and let $Q$ be the intersection of all clopen sets that contain $x$. We show that $Q$ is connected. Let $Q=A\cup B$ with disjoint closed sets $A$ and $B$ and $x\in A$. There are disjoint open sets $U\supseteq A$ and $V\supseteq B$, for example the sets of the points that are closer to $A$ than to $B$, and closer to $B$ than to $A$. (If $B=\varnothing$, there is nothing to show.) The complements of the clopen sets that contain $x$ cover the compact set $X\setminus(U\cup V)$. Finitely many are enough. So there is a clopen set $C$ with $x\in C\subseteq U\cup V$. The set $C\cap U=C\setminus V$ is open and closed and contains $x$. Hence $Q\subseteq U$, and $B=\varnothing$. So $Q$ is connected, and $Q=\{x\}$.
+
+  Let now $x\in O$ with $O$ open. The complements of the clopen sets that contain $x$ cover the compact set $X\setminus O$. Again finitely many are enough, so there is a clopen set $C$ with $x\in C\subseteq O$.
+
+  *Step 3.* $C$ is the union of a sequence of pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$. Each $x\in C$ lies in a clopen set $W_x\subseteq C$ of diameter at most $\varepsilon$. Let $\mathcal B$ be a countable base. For each set in $\mathcal B$ that is contained in some $W_x$ choose one such $W_x$. The chosen sets still cover $C$, and there are countably many of them. Let $W_1,W_2,\ldots$ be a list. The sets $W_n\setminus(W_1\cup\cdots\cup W_{n-1})$ are clopen and pairwise disjoint, and their union is $C$. Leave out the empty ones. If $C$ is compact, a covering by disjoint nonempty open sets is finite, because no set can be left out.
+
+  *Step 4.* If $C$ is not compact, there is an infinite sequence of this kind. By [[top.compact.three-forms]] there is a sequence $(y_n)$ in $C$ without a subsequence that converges in $C$. So every $x\in C$ has a neighbourhood that contains $y_n$ for only finitely many $n$. Choose the sets $W_x$ in the third step so small that they lie in such neighbourhoods. Then each piece contains $y_n$ for only finitely many $n$. So finitely many pieces do not cover $C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.partition
+requires:
+- atom: top.characterisations.partition
+  capability: read
+  reason: Know the two claims.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Find a sequence without a convergent subsequence in a space that is not compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A countable metrizable space $X$ is zero-dimensional and separable.
+  title: Countable spaces
+- id: s2
+  output: A compact totally disconnected metrizable space $X$ is zero-dimensional and separable.
+  title: Compact spaces
+- id: s3
+  output: $C$ is the union of a sequence of pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$.
+  title: Disjoint small pieces
+- id: s4
+  output: If $C$ is not compact, there is an infinite sequence of this kind.
+  title: Infinitely many pieces
+  after:
+  - s3
+hypotheses:
+- hypothesis: $C$ is not compact in the last claim.
+  used_in:
+  - s4

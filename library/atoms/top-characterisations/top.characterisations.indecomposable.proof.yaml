@@ -1,0 +1,50 @@
+id: top.characterisations.indecomposable.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Two of three points
+gist: Of the two endpoints and the middle two lie in the same part, and then one fold covers everything.
+body: |-
+  *The idea*
+
+  A subcontinuum of $X$ is seen in each coordinate as an interval. If an interval contains two of the points $0,\frac12,1$, its image under $T$ is all of $[0,1]$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $X_n$ be the set of all $x\in[0,1]^{\mathbb N}$ with $T(x_{k+1})=x_k$ for all $k<n$. This is a closed subset of the compact metrizable space $[0,1]^{\mathbb N}$. A point of $X_n$ is known from $x_n,x_{n+1},\ldots$, and these numbers can be chosen freely. So $X_n$ is a continuous image of $[0,1]^{\mathbb N}$, which is connected, and $X_n$ is connected. We have $X_0\supseteq X_1\supseteq\cdots$, and $X$ is the intersection. It is compact, and not empty. Suppose that $X$ is the union of two disjoint nonempty closed sets. There are disjoint open sets $O$ and $P$ in $[0,1]^{\mathbb N}$ that contain them. By compactness $X_n\subseteq O\cup P$ for some $n$. Both $O$ and $P$ meet $X_n$, because they meet $X$. This contradicts that $X_n$ is connected. As $T$ is surjective, for each $t\in[0,1]$ there is $x\in X$ with $x_0=t$. So $X$ has more than one point.
+
+  *Step 2.* If $A\subseteq X$ is a continuum with $A\ne X$, then there is $m$ such that $\pi_n(A)\neq[0,1]$ for all $n\ge m$, where $\pi_n(x)=x_n$. Let $z\in X\setminus A$. As $A$ is closed, there are $n$ and an open set $O\subseteq[0,1]^{\mathbb N}$ that contains $z$, does not meet $A$, and restricts only the coordinates $x_0,\ldots,x_n$. If some $x\in A$ had $x_n=z_n$, then $x_k=z_k$ for all $k\le n$, because $x_k$ is obtained from $x_n$ with $T$. So $x\in O$, which is impossible. Hence $z_n\notin\pi_n(A)$. If $\pi_{k+1}(A)=[0,1]$, then $\pi_k(A)=T(\pi_{k+1}(A))=[0,1]$. So $\pi_k(A)\ne[0,1]$ for all $k\ge n$.
+
+  *Step 3.* Part (b) holds. Suppose that $X=A\cup B$ with continua $A\ne X$ and $B\ne X$. By the second step there is $n$ with $\pi_n(A)\ne[0,1]$ and $\pi_n(B)\ne[0,1]$. For each $t\in[0,1]$ there is $x\in X$ with $x_{n+1}=t$. So $\pi_{n+1}(A)\cup\pi_{n+1}(B)=[0,1]$. Two of the three points $0,\frac12,1$ are in the same one of these sets, say in $\pi_{n+1}(A)$. This set is connected, so it contains $[0,\frac12]$ or $[\frac12,1]$. The map $T$ sends each of these intervals onto $[0,1]$. So $\pi_n(A)=T(\pi_{n+1}(A))=[0,1]$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.indecomposable
+requires:
+- atom: top.characterisations.indecomposable
+  capability: read
+  reason: Know the space $X$.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that $[0,1]^{\mathbb N}$ is compact and metrizable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: X is a continuum
+- id: s2
+  output: If $A\subseteq X$ is a continuum with $A\ne X$, then there is $m$ such that $\pi_n(A)\neq[0,1]$ for all
+    $n\ge m$, where $\pi_n(x)=x_n$.
+  title: Continua in X are seen in the coordinates
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: X is indecomposable
+  after:
+  - s2

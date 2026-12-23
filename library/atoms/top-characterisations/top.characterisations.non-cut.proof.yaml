@@ -1,0 +1,57 @@
+id: top.characterisations.non-cut.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Smaller and smaller branches
+gist: If every point of a branch were a cut point, one could go outwards for ever and would reach a point with nothing
+  behind it.
+body: |-
+  *The idea*
+
+  Think of a tree and of the branch $U$ that begins at $x$. If a point $u$ of the branch is a cut point, a smaller branch begins at $u$. We follow smaller and smaller branches. By compactness they have a common point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $U\cup\{x\}$ is the complement of the open set $V$, so it is closed. Suppose that it is the union of two disjoint nonempty closed sets $S$ and $T$ with $x\in S$. Then $T\subseteq U$ is closed in $X$. It is also open in $X$, because it is equal to the open set $U\setminus S$. This contradicts that $X$ is connected.
+
+  *Step 2.* If every point of $U$ is a cut point of $X$, one can choose for each $u\in U$ a nonempty open set $U_u\subseteq U$ with $u\notin U_u$ such that $U_u\cup\{u\}$ is closed and $U_w\cup\{w\}\subseteq U_u$ for all $w\in U_u$. For $u\in U$ let $X\setminus\{u\}=U_u\cup V_u$ with disjoint nonempty open sets and $x\in V_u$. The set $V\cup\{x\}$ is connected by the first step and does not contain $u$. So it is contained in $V_u$, and $U_u\subseteq U$. By the first step $U_u\cup\{u\}$ is closed. Let $w\in U_u$. The set $V_u\cup\{u\}$ is connected, contains $x$ and does not contain $w$. So $V_u\cup\{u\}\subseteq V_w$, and for the complements $U_w\cup\{w\}\subseteq U_u$.
+
+  *Step 3.* Part (b) holds. Suppose that every point of $U$ is a cut point, and choose the sets $U_u$ as in the second step. Let $d_1,d_2,\ldots$ be a dense sequence in $X$. Let $u_1\in U$, and for $n\ge1$ let $u_{n+1}$ be the first member of the sequence $(d_i)$ that lies in $U_{u_n}$. The sets $K_n=U_{u_n}\cup\{u_n\}$ are compact and not empty, and $K_{n+1}\subseteq U_{u_n}\subseteq K_n$. So there is a point $z$ in all $K_n$, and then $z\in U_{u_n}$ for all $n$. By the second step $U_z\subseteq U_{u_n}$ for all $n$. The nonempty open set $U_z$ contains some $d_i$. As $d_i\in U_{u_n}$, the point $u_{n+1}$ is one of $d_1,\ldots,d_i$, for every $n$. But the points $u_1,u_2,\ldots$ are all different, because $u_n\notin U_{u_n}$ and $u_m\in U_{u_n}$ for $m>n$. This is a contradiction. The same argument applies to $V$.
+
+  Let now $X$ have more than one point. If it has a cut point, (b) gives two points that are not cut points. If not, all points are of this kind. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.non-cut
+requires:
+- atom: top.characterisations.non-cut
+  capability: read
+  reason: Know the sets $U$ and $V$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Both sides are connected
+- id: s2
+  output: If every point of $U$ is a cut point of $X$, one can choose for each $u\in U$ a nonempty open set $U_u\subseteq
+    U$ with $u\notin U_u$ such that $U_u\cup\{u\}$ is closed and $U_w\cup\{w\}\subseteq U_u$ for all $w\in U_u$.
+  title: Branches inside branches
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A sequence of branches
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is connected.
+  used_in:
+  - s1
+- hypothesis: $X$ is compact and metrizable.
+  used_in:
+  - s3

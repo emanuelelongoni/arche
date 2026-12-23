@@ -1,0 +1,61 @@
+id: top.characterisations.sorgenfrey.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: The falling diagonal
+gist: On the line with slope minus one all points become isolated, and this gives too many closed sets.
+body: |-
+  *The idea*
+
+  A basic open set in $S\times S$ is a square that contains its lower left corner. It meets the line $y=-x$ through this corner only in the corner.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $[x,y)$ is open by definition. Its complement $(-\infty,x)\cup[y,\infty)$ is open too. If $x<y$, then $[x,y)$ and $[y,y+1)$ are disjoint open sets that contain $x$ and $y$, so $S$ is a Hausdorff space. Let $A$ and $B$ be disjoint closed sets. For $a\in A$ choose $\varepsilon_a>0$ such that $[a,a+\varepsilon_a)$ does not meet $B$, and for $b\in B$ choose $\varepsilon_b$ such that $[b,b+\varepsilon_b)$ does not meet $A$. Let $U$ and $V$ be the unions of these intervals. If $[a,a+\varepsilon_a)$ and $[b,b+\varepsilon_b)$ had a common point, then for $a<b$ the point $b$ would be in $[a,a+\varepsilon_a)$, and for $b<a$ the point $a$ would be in $[b,b+\varepsilon_b)$. Both are impossible. So $U$ and $V$ are disjoint.
+
+  *Step 2.* $\mathbb Q$ is dense in $S$, and every family of open sets with the union $S$ contains countably many sets with the union $S$. The first claim is clear, since every $[x,x+\varepsilon)$ contains a rational number. Let $(O_i)$ be a family of open sets with the union $S$. Let $W$ be the union of all open intervals $(x,y)$ that are contained in some $O_i$. For each such interval with rational ends choose one $O_i$ that contains it. These countably many sets cover $W$. Let $x\notin W$. There are $i$ and $\varepsilon_x>0$ with $[x,x+\varepsilon_x)\subseteq O_i$, and so $(x,x+\varepsilon_x)\subseteq W$. For two different points $x<y$ outside $W$ therefore $y\geq x+\varepsilon_x$, and the intervals $(x,x+\varepsilon_x)$ and $(y,y+\varepsilon_y)$ are disjoint. Each of them contains a rational number. So the complement of $W$ is countable, and countably many further sets $O_i$ cover it.
+
+  *Step 3.* $S$ has no countable base, and its topology does not come from a metric. Let $\mathcal B$ be a base. For each $x$ there is $B_x\in\mathcal B$ with $x\in B_x\subseteq[x,x+1)$. The smallest element of $B_x$ is $x$. So the sets $B_x$ are different from each other, and $\mathcal B$ is not countable. In a metric space with a countable dense subset the balls with rational radii around the points of this subset form a countable base. By the second step $\mathbb Q$ is dense in $S$. So $S$ has no metric. This proves (b).
+
+  *Step 4.* Every subset of the falling diagonal $\Delta=\{(x,-x):x\in\mathbb R\}$ is closed in $S\times S$, and there is an open covering of $S\times S$ from which no countable covering can be chosen. Let $E\subseteq\Delta$. A point $(x,y)$ with $y>-x$ has the neighbourhood $[x,x+1)\times[y,y+1)$, which does not meet $\Delta$. For $y<-x$ and $\varepsilon=\frac{-x-y}2$ the neighbourhood $[x,x+\varepsilon)\times[y,y+\varepsilon)$ does not meet $\Delta$. The neighbourhood $[x,x+1)\times[-x,-x+1)$ of a point of $\Delta$ meets $\Delta$ only in this point. So the complement of $E$ is open. The complement of $\Delta$ and all the sets $[x,x+1)\times[-x,-x+1)$ cover $S\times S$. None of the latter sets can be left out, and they are not countably many.
+
+  *Step 5.* $S\times S$ is not normal. Suppose it is. For each $E\subseteq\Delta$ the sets $E$ and $\Delta\setminus E$ are closed by the fourth step. So there is an open set $U_E\supseteq E$ whose closure does not meet $\Delta\setminus E$. Let $R=\mathbb Q\times\mathbb Q$ and $r(E)=U_E\cap R$. As $R$ is dense in $S\times S$, the closure of $r(E)$ is the closure of $U_E$. So $E=\Delta\cap\overline{r(E)}$, and $r$ is an injective map from the set of all subsets of $\Delta$ to the set of all subsets of $R$. By [[set.size.continuum]] the set of all subsets of the countable set $R$ has the size of $\mathbb R$, hence of $\Delta$. But by Cantor's theorem there is no injective map from the set of all subsets of $\Delta$ to $\Delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.sorgenfrey
+requires:
+- atom: top.characterisations.sorgenfrey
+  capability: read
+  reason: Know the open sets of $S$.
+- atom: set.size.continuum
+  capability: apply
+  reason: Compare the number of subsets of $\mathbb R$ and of $\mathbb N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: S is normal
+- id: s2
+  output: $\mathbb Q$ is dense in $S$, and every family of open sets with the union $S$ contains countably many
+    sets with the union $S$.
+  title: Countable coverings
+- id: s3
+  output: $S$ has no countable base, and its topology does not come from a metric.
+  title: No countable base
+  after:
+  - s2
+- id: s4
+  output: Every subset of the falling diagonal $\Delta=\{(x,-x):x\in\mathbb R\}$ is closed in $S\times S$, and there
+    is an open covering of $S\times S$ from which no countable covering can be chosen.
+  title: The falling diagonal
+- id: s5
+  output: $S\times S$ is not normal.
+  title: The square is not normal
+  after:
+  - s4

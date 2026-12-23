@@ -1,0 +1,79 @@
+id: top.characterisations.rationals.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Addresses that end in zeros
+gist: Give each piece a chosen point and let the piece with this point have the number zero.
+body: |-
+  *The idea*
+
+  Let $E\subseteq\mathbb N^{\mathbb N}$ be the subspace of the sequences $a=(a_1,a_2,\ldots)$ of natural numbers $0,1,2,\ldots$ with $a_n=0$ for all large $n$. We show that $X$ is homeomorphic to $E$. As $\mathbb Q$ satisfies the hypotheses too, it is also homeomorphic to $E$, and so to $X$.
+
+  *The argument*
+
+  Fix a metric on $X$ and a list $x_0,x_1,\ldots$ of all points of $X$. Let the *number* of a point be the first $k$ with $x=x_k$.
+
+  *Step 1.* Each nonempty clopen set $C\subseteq X$ is for each $\varepsilon>0$ the union of an infinite sequence of pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$. By [[top.characterisations.partition]] it is enough that $C$ is not compact. As $C$ is countable and metrizable, it is zero-dimensional, and so it is totally disconnected: a connected subset with two points would be split by a clopen set. It has no isolated points, since $C$ is open in $X$. If $C$ were compact, it would be homeomorphic to $\{0,1\}^{\mathbb N}$ by [[top.characterisations.cantor]]. But this space is not countable.
+
+  *Step 2.* There are nonempty clopen sets $C_s$ and points $p_s\in C_s$, one for each finite sequence $s$ of natural numbers, with the following properties. We have $C_\varnothing=X$, and each $C_s$ is the disjoint union of the sets $C_{sn}$ with $n\in\mathbb N$. If $s$ has the length $k\ge1$, the diameter of $C_s$ is at most $\frac1k$. We have $p_{s0}=p_s$, and for $n\ge1$ the point $p_{sn}$ is the point of $C_{sn}$ with the smallest number. To see this, let $p_\varnothing$ be any point. If $C_s$ and $p_s$ are defined, use the first step, and give the piece that contains $p_s$ the number $0$.
+
+  *Step 3.* The map that sends $x\in X$ to the sequence $a(x)\in\mathbb N^{\mathbb N}$ with $x\in C_{(a_1,\ldots,a_k)}$ for all $k$ is a bijection from $X$ to $E$. Let $x=x_j$ and write $C_k$ and $p_k$ for the set and the point that belong to $(a_1,\ldots,a_k)$. If $a_k\ne0$, then $p_k$ is the point of $C_k$ with the smallest number, so its number is at most $j$. If $a_k\ne0$ and $a_l\neq0$ with $k<l$ and only zeros between them, then $p_k=p_{l-1}$ lies in the piece of $C_{l-1}$ with the number $0$. So $p_k\notin C_l$. Hence the points $p_k$ with $a_k\ne0$ are all different from each other, and there are at most $j+1$ of them. This shows $a(x)\in E$. The map is injective, since the diameters tend to $0$. If $a\in E$ and $a_n=0$ for $n>k$, then the point $p_k$ lies in all sets that belong to $a$. So the map is surjective.
+
+  *Step 4.* The bijection $X\to E$ is a homeomorphism. It maps $C_s$ to the set $E\cap[s]$. Every open set in $E$ is a union of sets $E\cap[s]$. Every open set $O$ in $X$ is a union of sets $C_s$: if $x\in O$, then for large $k$ the set $C_s$ with $x\in C_s$ and $s$ of length $k$ lies in $O$, because its diameter is at most $\frac1k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.rationals
+requires:
+- atom: top.characterisations.rationals
+  capability: read
+  reason: Know the three hypotheses.
+- atom: top.characterisations.partition
+  capability: apply
+  reason: Cut clopen sets into infinitely many small clopen sets.
+- atom: top.characterisations.cantor
+  capability: apply
+  reason: See that a countable space without isolated points is not compact.
+- atom: set.size.continuum
+  capability: apply
+  reason: Know that there are uncountably many sequences of zeros and ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each nonempty clopen set $C\subseteq X$ is for each $\varepsilon>0$ the union of an infinite sequence
+    of pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$.
+  title: Infinitely many pieces
+- id: s2
+  output: There are nonempty clopen sets $C_s$ and points $p_s\in C_s$, one for each finite sequence $s$ of natural
+    numbers, with the following properties.
+  title: A tree of clopen sets with chosen points
+  after:
+  - s1
+- id: s3
+  output: The map that sends $x\in X$ to the sequence $a(x)\in\mathbb N^{\mathbb N}$ with $x\in C_{(a_1,\ldots,a_k)}$
+    for all $k$ is a bijection from $X$ to $E$.
+  title: All addresses end in zeros
+  after:
+  - s2
+- id: s4
+  output: The bijection $X\to E$ is a homeomorphism.
+  title: The homeomorphism
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $X$ is countable.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $X$ has no isolated points.
+  used_in:
+  - s1
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s2

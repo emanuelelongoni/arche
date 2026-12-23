@@ -1,0 +1,57 @@
+id: top.characterisations.universal.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Distances as coordinates
+gist: A point is known from its distances to a dense sequence of points.
+body: |-
+  *The idea*
+
+  In the plane the distances from three points determine the position. In a general separable space we use the distances from countably many points.
+
+  *The argument*
+
+  *Step 1.* Every separable metrizable space $X$ is homeomorphic to a subspace of $Q$. If $X=\varnothing$, this is clear. Otherwise let $d$ be a metric and $x_1,x_2,\ldots$ a dense sequence in $X$. Let
+  $$f(x)=\bigl(\min(1,d(x,x_1)),\min(1,d(x,x_2)),\ldots\bigr).$$
+  Every coordinate is continuous, so $f:X\to Q$ is continuous. Let $f(y_n)\to f(y)$ in $Q$. We show $y_n\to y$. Then $f$ is injective, as one sees with a constant sequence, and the inverse map on $f(X)$ is continuous. Let $0<\varepsilon<1$, and choose $i$ with $d(y,x_i)<\varepsilon$. For all large $n$ then $d(y_n,x_i)<\varepsilon$, because $\min(1,d(y_n,x_i))\to d(y,x_i)$. So $d(y_n,y)<2\varepsilon$.
+
+  *Step 2.* Every subspace $Y$ of $Q$ is separable and metrizable. By [[top.compact.countable-product]] $Q$ has a metric, and $Y$ has the same metric. The cube $Q$ has a countable base: take all sets that restrict finitely many coordinates to open intervals with rational ends. The intersections with $Y$ are a countable base of $Y$. This proves (a).
+
+  *Step 3.* Part (b) holds. By [[top.compact.three-forms]] a compact metrizable space is totally bounded, so it is separable. By the first step it is homeomorphic to a subspace of $Q$. This subspace is compact, so it is closed. Conversely a closed subspace of the compact metrizable space $Q$ is compact and metrizable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.universal
+requires:
+- atom: top.characterisations.universal
+  capability: read
+  reason: Know the two claims.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that $Q$ is compact and metrizable and what convergence in $Q$ means.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: See that compact metric spaces are totally bounded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every separable metrizable space $X$ is homeomorphic to a subspace of $Q$.
+  title: The embedding
+- id: s2
+  output: Every subspace $Y$ of $Q$ is separable and metrizable.
+  title: Subspaces of the cube
+- id: s3
+  output: Part (b) holds.
+  title: Compact spaces
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The space is separable in (a).
+  used_in:
+  - s1

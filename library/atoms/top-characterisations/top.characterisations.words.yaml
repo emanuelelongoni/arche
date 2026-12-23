@@ -1,0 +1,39 @@
+id: top.characterisations.words
+kind: definition
+cluster: top-characterisations
+status: draft
+title: Words for spaces of dust and for connected spaces
+gist: The properties by which a few famous spaces can be recognised.
+body: |-
+  *Spaces and metrics*
+
+  A topological space is *metrizable* if its topology comes from a metric. A metrizable space is *separable* if it has a countable dense subset. It is equivalent that there are countably many open sets such that every open set is a union of some of them. We call such a family a *countable base*. A space is *Polish* if it is separable and its topology comes from a metric for which it is complete.
+
+  *Spaces of dust*
+
+  A subset of a space is *clopen* if it is open and closed. A metrizable space is *zero-dimensional* if every open set is a union of clopen sets. A space is *totally disconnected* if all its connected subsets have at most one point. A point $x$ is *isolated* if $\{x\}$ is open. A metrizable space is *nowhere locally compact* if no compact subset contains a nonempty open set.
+
+  *Three examples*
+
+  The *Cantor space* $\{0,1\}^{\mathbb N}$ and the *Baire space* $\mathbb N^{\mathbb N}$ consist of all sequences of zeros and ones and of all sequences of natural numbers. They have the product topology: the sets $[s]$ of all sequences that begin with a given finite sequence $s$ are open, and every open set is a union of such sets. The third example is $\mathbb Q$ with the usual topology.
+
+  *Connected spaces*
+
+  A *continuum* is a nonempty compact connected metrizable space. A point $x$ of a connected space $X$ is a *cut point* if $X\setminus\{x\}$ is not connected.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact and complete metric spaces.
+parts:
+- id: spaces-and-metrics
+  title: Spaces and metrics
+- id: spaces-of-dust
+  title: Spaces of dust
+- id: three-examples
+  title: Three examples
+- id: connected-spaces
+  title: Connected spaces

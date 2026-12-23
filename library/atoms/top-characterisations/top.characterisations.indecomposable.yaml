@@ -1,0 +1,26 @@
+id: top.characterisations.indecomposable
+kind: statement
+cluster: top-characterisations
+status: draft
+title: A continuum that is not made of two parts
+gist: One folds an interval infinitely often and gets a connected space that is never the union of two smaller continua.
+body: |-
+  Let $T:[0,1]\to[0,1]$ be the *tent map*, $T(x)=2x$ for $x\le\frac12$ and $T(x)=2-2x$ for $x\ge\frac12$. Let
+  $$X=\{(x_0,x_1,x_2,\ldots)\in[0,1]^{\mathbb N}:T(x_{n+1})=x_n\text{ for all }n\ge0\}.$$
+
+  (a) $X$ is a continuum with more than one point.
+
+  (b) If $A,B\subseteq X$ are continua with $X=A\cup B$, then $A=X$ or $B=X$.
+
+  A continuum with more than one point and the property (b) is called *indecomposable*. An interval is not of this kind, because $[0,1]=[0,\frac12]\cup[\frac12,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.characterisations.words
+  capability: read
+  reason: Know continua.
+- atom: top.compact.countable-product
+  capability: read
+  reason: Know the topology of a countable product.

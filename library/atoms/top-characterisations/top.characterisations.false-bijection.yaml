@@ -1,0 +1,21 @@
+id: top.characterisations.false-bijection
+kind: refuted-claim
+cluster: top-characterisations
+status: draft
+title: Continuous bijections in both directions
+gist: For sets two injections are enough for a bijection, but for spaces even two continuous bijections are not
+  enough.
+body: Let $X$ and $Y$ be metrizable spaces. If there are continuous bijections $X\to Y$ and $Y\to X$, then $X$ and
+  $Y$ are homeomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.characterisations.words
+  capability: read
+  reason: Know cut points.
+relations:
+- relation: contrasts-with
+  target: set.size.schroeder-bernstein
+  reason: For sets without a topology the corresponding claim is true.

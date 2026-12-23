@@ -57,3 +57,15 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Tilings/Aztec.lean
+  declaration: Arche.Lessons.Tilings.Aztec.certificate
+  scope: 'For n >= 1 the set of all domino tilings of the Aztec diamond (rows of 2, 4, ..., 2n, 2n, ..., 4, 2 squares,
+    symmetric to a vertical line; each tiling an actual set of dominoes) has 2^(n(n+1)/2) elements. All four steps
+    of the prose are carried out: tilings correspond to families of Schroeder paths without common vertices, with
+    the forced steps up and down at the ends (AztecTilings, AztecFollow, Aztec); P_n and S_n are the two determinants,
+    with the proof that crossing paths have a common vertex (AztecPaths); S_n = P_{n-1} by removing the first path
+    and two steps at both ends of the others, and P_n = 2^n S_n by r_k = 2s_k (AztecRecursion). Differences: the
+    bijection is first proved for the diamond together with the dominoes of the forced steps, which are then removed;
+    the cited theorem on families of paths is taken from TauCeti (Lindstroem, Gessel, Viennot), while its hypothesis
+    that only the identity matching is possible is proved here.'

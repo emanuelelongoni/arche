@@ -31,10 +31,20 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: 'If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts.'
+  output: If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners
+    in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in
+    V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts.
   title: A new area
 - id: s2
   output: The theorem holds.
   title: Conclusion
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Tilings/Squares.lean
+  declaration: Arche.Lessons.Tilings.Squares.dehn
+  scope: 'For a, b > 0, a rectangle with sides a and b has a division into finitely many squares (positive sides,
+    union the rectangle, disjoint interiors) exactly if a/b is rational. As in the prose: the grid of all extended
+    sides, the additive value f(c)f(d) for a rational-linear f on a subspace V of the reals that contains all coordinates,
+    a basis of V containing a and b, and pq squares for the converse. All squares have sides parallel to those of
+    the rectangle, as in the statement.'

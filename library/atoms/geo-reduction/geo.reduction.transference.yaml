@@ -1,0 +1,22 @@
+id: geo.reduction.transference
+kind: statement
+cluster: geo-reduction
+status: draft
+title: The dual lattice and one transference bound
+gist: The successive minima of a lattice and of its dual are linked in both directions.
+body: |-
+  Let $L$ be a lattice in $\mathbb R^n$, $n\ge1$, with a basis matrix $M$, and let $L^*$ be its dual lattice.
+
+  (a) $L^*$ is the lattice with the basis matrix $(M^{\mathsf T})^{-1}$. So $\Delta(L^*)=\Delta(L)^{-1}$ and $L^{**}=L$.
+
+  (b) $\lambda_i(L)\,\lambda_{n+1-i}(L^*)\ge1$ for $i=1,\ldots,n$.
+
+  (c) $\lambda_1(L)\,\lambda_1(L^*)\le n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.setting
+  capability: read
+  reason: Know successive minima and the dual lattice.

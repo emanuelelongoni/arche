@@ -1,0 +1,31 @@
+id: geo.reduction.lll
+kind: statement
+cluster: geo-reduction
+status: draft
+title: The LLL algorithm
+gist: Size reduction and swaps produce a basis whose first vector is at most 2^{(n-1)/2} times a shortest vector.
+body: |-
+  (Lenstra, Lenstra, Lovász) Let $b_1,\ldots,b_n$ be linearly independent vectors in $\mathbb R^m$, with $n\ge1$, and let $L$ be the set of their integer combinations. We use the Gram–Schmidt vectors $b_i^*$ and the numbers $\mu_{ij}$ of [[geo.reduction.gram-schmidt]], and we put $\Delta(L)=|b_1^*|\cdots|b_n^*|$. The basis is *LLL-reduced* if
+
+  (i) $|\mu_{ij}|\le\frac12$ for all $j<i$, and
+
+  (ii) $|b_i^*|^2\ge\bigl(\frac34-\mu_{i,i-1}^2\bigr)|b_{i-1}^*|^2$ for $2\le i\le n$.
+
+  Let $\lambda_1(L)$ be the length of a shortest vector of $L$ different from $0$.
+
+  (a) If the basis is LLL-reduced, then $|b_j^*|^2\le2^{i-j}|b_i^*|^2$ for $j\le i$, and
+  $$|b_1|\le2^{(n-1)/2}\lambda_1(L),\qquad|b_1|\le2^{(n-1)/4}\Delta(L)^{1/n}.$$
+
+  (b) Consider the following procedure. Begin with $k=2$. While $k\le n$, do this: for $j=k-1,k-2,\ldots,1$ replace $b_k$ by $b_k-c\,b_j$, where $c$ is an integer nearest to the current $\mu_{kj}$. Then, if (ii) holds for $i=k$, increase $k$ by $1$. Otherwise exchange $b_{k-1}$ and $b_k$, and replace $k$ by $\max(k-1,2)$.
+
+  Each step keeps a basis of $L$. The procedure stops, and then the basis is LLL-reduced. More precisely, let $d_i=|b_1^*|^2\cdots|b_i^*|^2$ and $D=d_1\cdots d_{n-1}$ at the start. Then there are at most $s$ exchanges and at most $n-1+2s$ passes of the loop, where
+  $$s\le\log_{4/3}\frac{D}{D_{\min}},\qquad D_{\min}=\prod_{i=1}^{n-1}\Bigl(\frac{\lambda_1(L)^2}{i}\Bigr)^{i}.$$
+  If all $b_i$ have integer coordinates, then $s\le\log_{4/3}D$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.gram-schmidt
+  capability: read
+  reason: Know the Gram–Schmidt vectors and the numbers μ.

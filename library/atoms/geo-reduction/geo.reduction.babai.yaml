@@ -1,0 +1,21 @@
+id: geo.reduction.babai
+kind: statement
+cluster: geo-reduction
+status: draft
+title: The nearest plane algorithm
+gist: Rounding along the Gram–Schmidt vectors of a reduced basis finds a lattice point at most 2^{n/2} times as
+  far as the nearest one.
+body: |-
+  (Babai) Let $b_1,\ldots,b_n$ be an LLL-reduced basis of the lattice $L$ in $\mathbb R^m$, let $V$ be its span, and let $t\in V$. Put $s=t$. For $i=n,n-1,\ldots,1$ let $c_i$ be an integer nearest to $\langle s,b_i^*\rangle/|b_i^*|^2$, and replace $s$ by $s-c_ib_i$. Let $x=c_1b_1+\cdots+c_nb_n$, so that the final $s$ is $t-x$.
+
+  (a) $t-x=\sum_ie_ib_i^*$ with $|e_i|\le\frac12$. So $|t-x|^2\le\frac14\sum_i|b_i^*|^2$.
+
+  (b) $|t-x|\le2^{n/2}|t-y|$ for every $y\in L$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.lll
+  capability: read
+  reason: Know LLL-reduced bases.

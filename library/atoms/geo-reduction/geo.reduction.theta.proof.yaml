@@ -1,0 +1,57 @@
+id: geo.reduction.theta.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: Poisson summation for a lattice
+gist: The periodised Gaussian has Gaussian Fourier coefficients, indexed by the dual lattice.
+body: |-
+  Let $M$ be a basis matrix of $L$, so $\Delta(L)=|\det M|$.
+
+  *Step 1.* Part (a) holds. Let $\sigma>0$ be such that $|Mk|\ge\sigma|k|$ for all $k\in\mathbb R^n$, for example $\sigma=1/\|M^{-1}\|$. For $\operatorname{Im}z\ge\eta$ we have $|e^{\pi iz|x|^2}|=e^{-\pi\operatorname{Im}z\,|x|^2}\le e^{-\pi\eta|x|^2}$, and
+  $$\sum_{k\in\mathbb Z^n}e^{-\pi\eta|Mk|^2}\le\sum_{k\in\mathbb Z^n}e^{-\pi\eta\sigma^2|k|^2}=\Bigl(\sum_{l\in\mathbb Z}e^{-\pi\eta\sigma^2l^2}\Bigr)^n<\infty.$$
+  So the series converges absolutely and uniformly there. A uniform limit of holomorphic functions is holomorphic.
+
+  *Step 2.* For $t>0$
+  $$\sum_{x\in L}e^{-\pi t|x|^2}=\frac{t^{-n/2}}{\Delta(L)}\sum_{y\in L^*}e^{-\pi|y|^2/t}.$$
+  Let $h(s)=\sum_{k\in\mathbb Z^n}e^{-\pi t|M(s+k)|^2}$ for $s\in\mathbb R^n$. By Step 1 the sum converges uniformly on bounded sets, so $h$ is continuous, and it has the period $1$ in each variable. Its Fourier coefficient for $l\in\mathbb Z^n$ is
+  $$\int_{[0,1]^n}h(s)e^{-2\pi i\langle l,s\rangle}ds=\int_{\mathbb R^n}e^{-\pi t|Ms|^2-2\pi i\langle l,s\rangle}ds=\frac1{\Delta(L)}\int_{\mathbb R^n}e^{-\pi t|x|^2-2\pi i\langle y,x\rangle}dx,$$
+  with $x=Ms$ and $y=(M^{\mathsf T})^{-1}l$, because $\langle l,M^{-1}x\rangle=\langle y,x\rangle$. The last integral is the product of the integrals $\int_{\mathbb R}e^{-\pi tu^2-2\pi iy_ju}du=t^{-1/2}e^{-\pi y_j^2/t}$. These come from the Gaussian integral by completing the square. So the coefficient is $\Delta(L)^{-1}t^{-n/2}e^{-\pi|y|^2/t}$. By [[geo.reduction.transference]] the vectors $y$ run through $L^*$ when $l$ runs through $\mathbb Z^n$, and the coefficients are summable by Step 1 for $L^*$. So $h$ equals the sum of its Fourier series. In one variable this is [[ana.fourier.unique]], applied to the sum of the series and to $h$. In several variables apply it in one variable after the other. Put $s=0$.
+
+  *Step 3.* Part (b) holds. Both sides are holomorphic in $z\in\mathbb H$. For $z=it$ with $t>0$ the left side is $\sum_{x\in L}e^{-\pi|x|^2/t}$, and the right side is $\Delta(L)^{-1}t^{n/2}\sum_{y\in L^*}e^{-\pi t|y|^2}$. They agree by Step 2 with $1/t$ in place of $t$. Two holomorphic functions on the connected set $\mathbb H$ that agree on the positive imaginary axis agree everywhere.
+
+  *Step 4.* Part (c) holds. Integrality gives $L\subseteq L^*$. By [[geo.lattice.basis-change]] a basis matrix of $L$ is a basis matrix of $L^*$ times an integer matrix $U$ with $|\det U|=\Delta(L)/\Delta(L^*)=\Delta(L)^2=1$. So $L=L^*$. Since $|x|^2=\langle x,x\rangle$ is an integer, $e^{\pi i(z+2)|x|^2}=e^{\pi iz|x|^2}$. The lattice $\mathbb Z^n$ is integral with $\Delta=1$, and the sum over $\mathbb Z^n$ is the product of $n$ sums over $\mathbb Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.theta
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: A continuous periodic function with summable Fourier coefficients equals its Fourier series.
+- atom: geo.reduction.transference
+  capability: apply
+  reason: Write the dual lattice with the inverse transposed matrix.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: A sublattice with the same covolume is the whole lattice.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Convergence
+- id: s2
+  output: For $t>0$ $\sum_{x\in L}e^{-\pi t|x|^2}=\frac{t^{-n/2}}{\Delta(L)}\sum_{y\in L^*}e^{-\pi|y|^2/t}$.
+  title: Imaginary arguments
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All arguments
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Unimodular lattices
+  after:
+  - s3

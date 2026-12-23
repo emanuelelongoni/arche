@@ -1,0 +1,54 @@
+id: x.geo.reduction.d4.solution
+kind: solution
+cluster: geo-reduction
+status: draft
+title: Twenty-four vectors of squared length two
+gist: D₄ has index two in the integer lattice, and its shortest vectors are the ±e_i±e_j.
+body: |-
+  *The idea*
+
+  Vectors of $\mathbb Z^4$ with an odd squared length have an odd sum. So no vector of $D_4$ has the length $1$.
+
+  *The argument*
+
+  *Step 1.* $\Delta(D_4)=2$. The vectors $(1,1,0,0)$, $(1,-1,0,0)$, $(0,1,-1,0)$, $(0,0,1,-1)$ lie in $D_4$, and the determinant of the matrix with these columns is $-2$. They generate $D_4$. Let $x\in D_4$. Add an integer multiple of the last vector so that the fourth coordinate becomes $0$, and then a multiple of the third vector so that the third coordinate becomes $0$. The sum of the coordinates stays even. What remains is $(a,b,0,0)$ with $a+b$ even, which is $\frac{a+b}2(1,1,0,0)+\frac{a-b}2(1,-1,0,0)$.
+
+  *Step 2.* $\lambda_1(D_4)=\sqrt2$, and there are $24$ vectors of this length. For $x\in\mathbb Z^4$ we have $|x|^2\equiv x_1+\cdots+x_4$ modulo $2$. So $|x|^2$ is even and at least $2$ for $x\in D_4\setminus\{0\}$. The vectors with $|x|^2=2$ have two coordinates $\pm1$ and two coordinates $0$. There are $\binom42\cdot4=24$ of them.
+
+  *Step 3.* $\gamma_4\ge\sqrt2$, and Minkowski's bounds hold. We have $\lambda_1(D_4)^2/\Delta(D_4)^{1/2}=2/\sqrt2=\sqrt2$, so $\gamma_4\ge\sqrt2$. The four vectors $(1,\pm1,0,0)$, $(0,0,1,\pm1)$ are independent and have length $\sqrt2$. So $\lambda_1=\cdots=\lambda_4=\sqrt2$, and $\lambda_1\cdots\lambda_4V_4=4\cdot\frac{\pi^2}2=2\pi^2\approx19.74$. Minkowski's bounds are $\frac{2^4\cdot2}{4!}=\frac43$ and $2^4\cdot2=32$. $\blacksquare$
+
+  *Check*
+
+  Theorem [[geo.reduction.hermite]] gives $\gamma_4\le4V_4^{-1/2}=4\sqrt2/\pi\approx1.80$, and $\sqrt2\approx1.41$ is below this.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.reduction.d4
+requires:
+- atom: geo.reduction.hermite
+  capability: apply
+  reason: Compare with the definition of Hermite's constant.
+- atom: geo.reduction.minima
+  capability: apply
+  reason: Check Minkowski's second theorem in an example.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: check
+  title: Check
+steps:
+- id: s1
+  output: $\Delta(D_4)=2$.
+  title: Covolume
+- id: s2
+  output: $\lambda_1(D_4)=\sqrt2$, and there are $24$ vectors of this length.
+  title: Shortest vectors
+- id: s3
+  output: $\gamma_4\ge\sqrt2$, and Minkowski's bounds hold.
+  title: The bounds
+  after:
+  - s1
+  - s2

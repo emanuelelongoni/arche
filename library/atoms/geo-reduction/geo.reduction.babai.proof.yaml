@@ -1,0 +1,42 @@
+id: geo.reduction.babai.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: The nearest hyperplane or a smaller lattice
+gist: If a closest point lies in another hyperplane, it is far away anyway; otherwise induct in one dimension less.
+body: |-
+  *Step 1.* Part (a) holds. We have $\langle b_i,b_j^*\rangle=0$ for $i<j$ and $\langle b_j,b_j^*\rangle=|b_j^*|^2$. So the step with index $i$ lowers $\langle s,b_i^*\rangle/|b_i^*|^2$ by $c_i$ and changes $\langle s,b_j^*\rangle$ for no $j>i$. After this step the number $\langle s,b_i^*\rangle/|b_i^*|^2$ lies between $-\frac12$ and $\frac12$, and it stays there. At the end $s\in V$ has the coordinates $e_i=\langle s,b_i^*\rangle/|b_i^*|^2$ in the orthogonal basis $b_1^*,\ldots,b_n^*$.
+
+  *Step 2.* Let $y=k_1b_1+\cdots+k_nb_n\in L$ with $k_n\neq c_n$. Then $|t-x|\le2^{n/2}|t-y|$. Let $a=\langle t,b_n^*\rangle/|b_n^*|^2$. Then $\langle t-y,b_n^*\rangle=(a-k_n)|b_n^*|^2$. The integer $c_n$ is nearest to $a$, and $k_n\neq c_n$, so $|a-k_n|\ge\frac12$. Hence $|t-y|\ge|a-k_n|\,|b_n^*|\ge\frac12|b_n^*|$. By (a) and [[geo.reduction.lll]],
+  $$|t-x|^2\le\frac14\sum_{i=1}^n2^{n-i}|b_n^*|^2<\frac{2^n}4|b_n^*|^2\le2^n|t-y|^2.$$
+
+  *Step 3.* Part (b) holds. Use induction on $n$. For $n=1$ every $y\ne c_1b_1$ is covered by Step 2, and $y=x$ is trivial. Let $n\ge2$ and $y=\sum k_ib_i$ with $k_n=c_n$. Let $W$ be the span of $b_1,\ldots,b_{n-1}$, and write $u=t-c_nb_n=t'+h$ with $t'\in W$ and $h$ orthogonal to $W$. For $i<n$ the vectors $b_i$ and $b_i^*$ lie in $W$. So the algorithm for the basis $b_1,\ldots,b_{n-1}$ and the target $t'$ chooses the same $c_1,\ldots,c_{n-1}$. This basis is LLL-reduced. Put $x'=\sum_{i<n}c_ib_i$ and $y'=\sum_{i<n}k_ib_i$. By induction $|t'-x'|^2\le2^{n-1}|t'-y'|^2$. Since $t-x=(t'-x')+h$ and $t-y=(t'-y')+h$ with $h$ orthogonal to $W$,
+  $$|t-x|^2=|t'-x'|^2+|h|^2\le2^{n-1}|t'-y'|^2+|h|^2\le2^n|t-y|^2.$$
+  Together with Step 2 this gives (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.babai
+requires:
+- atom: geo.reduction.lll
+  capability: apply
+  reason: The lengths of the Gram–Schmidt vectors of a reduced basis fall at most by a factor of two.
+- atom: geo.reduction.gram-schmidt
+  capability: apply
+  reason: Use orthogonality of the Gram–Schmidt vectors.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The coefficients
+- id: s2
+  output: Let $y=k_1b_1+\cdots+k_nb_n\in L$ with $k_n\neq c_n$.
+  title: Another hyperplane
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The same hyperplane
+  after:
+  - s1
+  - s2

@@ -1,0 +1,52 @@
+id: geo.reduction.lll.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: A quantity that falls with every exchange
+gist: Size reduction does not change the Gram–Schmidt vectors, and every exchange multiplies one of the numbers
+  d_i by less than 3/4.
+body: |-
+  *Step 1.* Part (a) holds. By (i) and (ii) we have $|b_i^*|^2\ge\frac12|b_{i-1}^*|^2$, so $|b_j^*|^2\le2^{i-j}|b_i^*|^2$. Since $b_1=b_1^*$, we get $|b_1|^2\le2^{i-1}|b_i^*|^2\le2^{n-1}|b_i^*|^2$ for each $i$. By [[geo.reduction.gram-schmidt]] some $|b_i^*|$ is at most $\lambda_1(L)$. This is the first bound. Multiply the inequalities $|b_1|^2\le2^{i-1}|b_i^*|^2$ for $i=1,\ldots,n$. This gives $|b_1|^{2n}\le2^{n(n-1)/2}\Delta(L)^2$.
+
+  *Step 2.* Replacing $b_k$ by $b_k-c\,b_j$ with $j<k$ changes no $b_i^*$, replaces $\mu_{kj}$ by $\mu_{kj}-c$, replaces $\mu_{kl}$ by $\mu_{kl}-c\mu_{jl}$ for $l<j$, and changes no other $\mu$. The spans $V_i$ do not change, and $b_k^*$ is still the part of $b_k$ orthogonal to $V_{k-1}$. The other claims follow from $\langle b_j,b_l^*\rangle=\mu_{jl}|b_l^*|^2$ for $l<j$ and $\langle b_j,b_j^*\rangle=|b_j^*|^2$, and $\langle b_j,b_l^*\rangle=0$ for $l>j$. So after the loop over $j=k-1,\ldots,1$ we have $|\mu_{kj}|\le\frac12$ for all $j<k$: once $\mu_{kj}$ is made small, the later replacements with smaller $j$ do not change it. These replacements are invertible integer operations, so the basis stays a basis of $L$.
+
+  *Step 3.* Let (ii) fail for $k$, and write $\mu=\mu_{k,k-1}$. After the exchange the new vector $b_{k-1}^*$ is $b_k^*+\mu b_{k-1}^*$, and
+  $$|b_k^*+\mu b_{k-1}^*|^2=|b_k^*|^2+\mu^2|b_{k-1}^*|^2<\tfrac34|b_{k-1}^*|^2.$$
+  The numbers $d_i$ with $i\ne k-1$ do not change, and $d_{k-1}$ is multiplied by a number less than $\frac34$. The new $b_{k-1}$ is $b_k=b_k^*+\mu b_{k-1}^*+v$ with $v\in V_{k-2}$, and its part orthogonal to $V_{k-2}$ is $b_k^*+\mu b_{k-1}^*$. The spans $V_i$ with $i\ne k-1$ are unchanged. So $b_i^*$ with $i\notin\{k-1,k\}$ do not change. By [[geo.reduction.gram-schmidt]] $d_i$ is the determinant of the matrix $(\langle b_a,b_c\rangle)_{a,c\le i}$. For $i\ge k$ the exchange permutes the rows and columns of this matrix in the same way, so $d_i$ does not change.
+
+  *Step 4.* At the beginning of each pass of the loop, (i) and (ii) hold for all indices less than $k$. This is clear for $k=2$. A pass with an increase of $k$ makes (i) hold for $k$ by Step 2 and checks (ii) for $k$. The vectors $b_1,\ldots,b_{k-1}$ are not changed during the pass, and their Gram–Schmidt vectors depend only on them. An exchange changes only $b_{k-1}$ and $b_k$, and afterwards $k$ is at most the old $k-1$. So when the loop ends with $k=n+1$, the basis is LLL-reduced.
+
+  *Step 5.* The bounds on the number of steps hold. Let $L_i$ be the set of integer combinations of $b_1,\ldots,b_i$, a lattice in $V_i$ of dimension $i$. Identify $V_i$ with $\mathbb R^i$ by an orthonormal basis. Then $L_i$ has the covolume $\sqrt{d_i}$, by [[geo.reduction.gram-schmidt]]. The cube of side $2d_i^{1/(2i)}$ around $0$ has the volume $2^i\sqrt{d_i}$, so by [[geo.lattice.minkowski-compact]] it contains a vector of $L_i\setminus\{0\}$. Its length is at most $\sqrt i\,d_i^{1/(2i)}$, and it is at least $\lambda_1(L)$. So $d_i\ge(\lambda_1(L)^2/i)^i$ and $D\geq D_{\min}$ at every moment. If all $b_i$ have integer coordinates, then all $d_i$ are positive integers, and $D\ge1$. By Steps 2 and 3, $D$ does not change in size reduction and is multiplied by less than $\frac34$ in each exchange. This gives the bounds on $s$. In each pass $k$ increases by $1$ or decreases by at most $1$, and it goes from $2$ to $n+1$. So there are at most $n-1+s$ increases, and at most $n-1+2s$ passes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.lll
+requires:
+- atom: geo.reduction.gram-schmidt
+  capability: apply
+  reason: Read determinants and lower bounds from the Gram–Schmidt vectors.
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Bound the shortest vector of a sublattice by its covolume.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bounds
+- id: s2
+  output: Replacing $b_k$ by $b_k-c\,b_j$ with $j<k$ changes no $b_i^*$, replaces $\mu_{kj}$ by $\mu_{kj}-c$, replaces
+    $\mu_{kl}$ by $\mu_{kl}-c\mu_{jl}$ for $l<j$, and changes no other $\mu$.
+  title: Size reduction
+- id: s3
+  output: Let (ii) fail for $k$, and write $\mu=\mu_{k,k-1}$.
+  title: The exchange
+- id: s4
+  output: At the beginning of each pass of the loop, (i) and (ii) hold for all indices less than $k$.
+  title: The invariant
+  after:
+  - s2
+- id: s5
+  output: The bounds on the number of steps hold.
+  title: Termination
+  after:
+  - s3

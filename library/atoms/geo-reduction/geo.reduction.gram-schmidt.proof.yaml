@@ -1,0 +1,37 @@
+id: geo.reduction.gram-schmidt.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: A triangular change of basis
+gist: The two bases differ by a triangular matrix with ones on the diagonal.
+body: |-
+  *Step 1.* Part (a) holds. Use induction on $i$. Let $b_1^*,\ldots,b_{i-1}^*$ be nonzero, pairwise orthogonal and span $V_{i-1}$. For $l<i$ we get $\langle b_i^*,b_l^*\rangle=\langle b_i,b_l^*\rangle-\mu_{il}|b_l^*|^2=0$. The vector $b_i^*$ differs from $b_i$ by an element of $V_{i-1}$. Since $b_i\notin V_{i-1}$, we have $b_i^*\ne0$, and $b_i^*$ and $V_{i-1}$ span the same subspace as $b_i$ and $V_{i-1}$.
+
+  *Step 2.* Part (b) holds. Let $B$ be the $m\times i$ matrix with the columns $b_1,\ldots,b_i$, and $B^*$ the one with the columns $b_1^*,\ldots,b_i^*$. Then $B=B^*U$, where $U$ is the upper triangular matrix with $1$ on the diagonal and $\mu_{ca}$ in the place $(a,c)$ for $a<c$. So
+  $$\det(B^{\mathsf T}B)=\det U^{\mathsf T}\det(B^{*\mathsf T}B^*)\det U=|b_1^*|^2\cdots|b_i^*|^2,$$
+  since $B^{*\mathsf T}B^*$ is diagonal by (a). If $m=n$, then $\det(B^{\mathsf T}B)=(\det B)^2$ and $\Delta(L)=|\det B|$.
+
+  *Step 3.* Part (c) holds. The vectors $b_1,\ldots,b_{r-1}$ lie in $V_{r-1}$, and $b_r=b_r^*+v$ with $v\in V_{r-1}$. So $x=k_rb_r^*+w$ with $w\in V_{r-1}$, and $w$ is orthogonal to $b_r^*$. Hence $|x|^2\ge k_r^2|b_r^*|^2\ge|b_r^*|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.gram-schmidt
+requires:
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compute the covolume from a basis.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Orthogonality
+- id: s2
+  output: Part (b) holds.
+  title: Determinants
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Short vectors
+  after:
+  - s1

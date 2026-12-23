@@ -1,0 +1,41 @@
+id: geo.reduction.setting
+kind: definition
+cluster: geo-reduction
+status: draft
+title: Successive minima
+gist: The i-th minimum is the least factor by which a convex body must be blown up to contain i independent lattice
+  vectors.
+body: |-
+  Let $n\ge1$ and let $L$ be a lattice in $\mathbb R^n$ with the covolume $\Delta(L)$.
+
+  *Convex bodies*
+
+  A *symmetric convex body* is a compact convex set $K\subseteq\mathbb R^n$ with $-K=K$ that has $0$ as an interior point. Let $\operatorname{int}K$ be its interior. For $\lambda>0$ let $\lambda K=\{\lambda x:x\in K\}$.
+
+  *Successive minima*
+
+  For $1\le i\le n$ the $i$-th *successive minimum* $\lambda_i(K,L)$ is the infimum of the numbers $\lambda>0$ such that $\lambda K$ contains $i$ linearly independent vectors of $L$. The set of these $\lambda$ is not empty, because $K$ contains a ball around $0$, and so every vector of a basis of $L$ lies in $\lambda K$ for large $\lambda$. Clearly $\lambda_1(K,L)\le\cdots\le\lambda_n(K,L)$.
+
+  For the closed unit ball $B$ we write $\lambda_i(L)=\lambda_i(B,L)$. So $\lambda_1(L)$ is the length of a shortest vector of $L$ different from $0$.
+
+  *Dual lattice*
+
+  The *dual lattice* of $L$ is $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know lattices and the covolume.
+- atom: geo.lattice.discrete
+  capability: read
+  reason: Bounded sets contain only finitely many lattice points.
+parts:
+- id: convex-bodies
+  title: Convex bodies
+- id: successive-minima
+  title: Successive minima
+- id: dual-lattice
+  title: Dual lattice

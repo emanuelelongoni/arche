@@ -1,0 +1,24 @@
+id: geo.reduction.gram-schmidt
+kind: statement
+cluster: geo-reduction
+status: draft
+title: Gram–Schmidt vectors of a basis
+gist: The orthogonal parts of a basis give the covolume and a lower bound for the shortest vector.
+body: |-
+  Let $b_1,\ldots,b_n$ be linearly independent vectors in $\mathbb R^m$, with the usual inner product $\langle\cdot,\cdot\rangle$ and length $|\cdot|$. Define recursively
+  $$b_i^*=b_i-\sum_{j<i}\mu_{ij}b_j^*,\qquad\mu_{ij}=\frac{\langle b_i,b_j^*\rangle}{|b_j^*|^2}\quad(j<i).$$
+  Let $L=\{k_1b_1+\cdots+k_nb_n:k_i\in\mathbb Z\}$.
+
+  (a) The vectors $b_1^*,\ldots,b_n^*$ are not $0$ and pairwise orthogonal, and $b_1,\ldots,b_i$ and $b_1^*,\ldots,b_i^*$ span the same subspace $V_i$ for each $i$. So $b_i^*$ is the part of $b_i$ orthogonal to $V_{i-1}$.
+
+  (b) For each $i$ the determinant of the matrix $(\langle b_a,b_c\rangle)_{a,c\le i}$ is $|b_1^*|^2\cdots|b_i^*|^2$. If $m=n$, the covolume of $L$ is $\Delta(L)=|b_1^*|\cdots|b_n^*|$.
+
+  (c) Let $x=k_1b_1+\cdots+k_nb_n$ with integers $k_i$ that are not all $0$, and let $r$ be the largest index with $k_r\ne0$. Then $|x|\ge|b_r^*|$. In particular every vector of $L$ different from $0$ has at least the length $\min_i|b_i^*|$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know lattices, bases and the covolume.

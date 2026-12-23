@@ -1,0 +1,30 @@
+id: geo.reduction.simultaneous.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: A small vector of a lattice with a tiny last coordinate
+gist: The last coordinate counts the denominator and the others measure the errors.
+body: |-
+  *Step 1.* We have $\Delta(L)=c$. The matrix with the columns $e_1,\ldots,e_k,b$ is upper triangular with the diagonal $1,\ldots,1,c$.
+
+  *Step 2.* The vector $b_1$ has the required form. Every vector of $L$ is $qb-\sum p_ie_i=(q\alpha_1-p_1,\ldots,q\alpha_k-p_k,qc)$ with integers $q,p_i$. By [[geo.reduction.lll]] with $n=k+1$,
+  $$|b_1|\le2^{k/4}c^{1/(k+1)}=2^{k/4}\,2^{-k/4}\varepsilon=\varepsilon.$$
+  So $|q\alpha_i-p_i|\le\varepsilon$ and $|q|c\le\varepsilon$. If $q=0$, then $b_1=-(p_1,\ldots,p_k,0)$ is a vector with integer coordinates, not $0$, and of length at most $\varepsilon<1$, which is impossible. Replace $b_1$ by $-b_1$ if necessary, so that $q\ge1$. Then $q\le\varepsilon/c=2^{k(k+1)/4}\varepsilon^{-k}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.simultaneous
+requires:
+- atom: geo.reduction.lll
+  capability: apply
+  reason: The first vector of a reduced basis is short compared with the covolume.
+steps:
+- id: s1
+  output: We have $\Delta(L)=c$.
+  title: The covolume
+- id: s2
+  output: The vector $b_1$ has the required form.
+  title: The vector
+  after:
+  - s1

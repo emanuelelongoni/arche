@@ -1,0 +1,59 @@
+id: geo.reduction.false-basis.witness
+kind: witness
+cluster: geo-reduction
+status: draft
+title: The four unit vectors and a half
+gist: Adding the point with all coordinates one half to the integer lattice keeps the minima at one.
+body: |-
+  *The example*
+
+  Let $h=(\frac12,\frac12,\frac12,\frac12)$ and $L=\mathbb Z^4+\mathbb Zh$, the set of the sums of an integer vector and an integer multiple of $h$. Let $v_i=e_i$ be the unit vectors.
+
+  *Why it refutes the claim*
+
+  *Step 1.* $L$ is a lattice with the basis $e_1,e_2,e_3,h$ and the covolume $\frac12$. These four vectors lie in $L$, and $e_4=2h-e_1-e_2-e_3$. So they generate $L$. The determinant of the matrix with these columns is $\frac12$. Since $2h\in\mathbb Z^4$, every element of $L$ lies in $\mathbb Z^4$ or in $\mathbb Z^4+h$.
+
+  *Step 2.* $\lambda_1(L)=\cdots=\lambda_4(L)=1$. A nonzero vector of $\mathbb Z^4$ has length at least $1$. A vector of $\mathbb Z^4+h$ has four coordinates in $\frac12+\mathbb Z$, so its length is at least $\sqrt{4\cdot\frac14}=1$. The four vectors $e_i$ are linearly independent and have length $1$.
+
+  *Step 3.* The vectors $e_1,\ldots,e_4$ do not form a basis of $L$. They generate $\mathbb Z^4$, which does not contain $h$. Its covolume is $1=2\Delta(L)$, so it has the index $2$ in $L$.
+
+  *What is true instead*
+
+  Independent vectors $v_1,\ldots,v_n$ with $|v_i|=\lambda_i(L)$ generate a sublattice of finite index. By [[lin.svd.hadamard]] and Minkowski's second theorem [[geo.reduction.minima]] the index $|\det(v_1,\ldots,v_n)|/\Delta(L)$ is at most $\lambda_1\cdots\lambda_n/\Delta(L)\le2^n/V_n$, where $V_n$ is the volume of the unit ball. For $n=4$ this is $32/\pi^2<4$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.reduction.false-basis
+requires:
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compute covolumes from bases.
+- atom: lin.svd.hadamard
+  capability: apply
+  reason: Bound the determinant by the product of the lengths.
+- atom: geo.reduction.minima
+  capability: apply
+  reason: Bound the product of the minima by the covolume.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: what-is-true-instead
+  title: What is true instead
+steps:
+- id: s1
+  output: $L$ is a lattice with the basis $e_1,e_2,e_3,h$ and the covolume $\frac12$.
+  title: The lattice
+- id: s2
+  output: $\lambda_1(L)=\cdots=\lambda_4(L)=1$.
+  title: The minima
+  after:
+  - s1
+- id: s3
+  output: The vectors $e_1,\ldots,e_4$ do not form a basis of $L$.
+  title: No basis
+  after:
+  - s1
+  - s2

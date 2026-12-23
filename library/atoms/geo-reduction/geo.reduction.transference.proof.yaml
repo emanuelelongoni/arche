@@ -1,0 +1,39 @@
+id: geo.reduction.transference.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: A vector of each that are not orthogonal
+gist: Too many short vectors in both lattices would force a short vector orthogonal to many independent ones.
+body: |-
+  *Step 1.* Part (a) holds. A vector $y$ lies in $L^*$ if and only if $\langle Mk,y\rangle=k^{\mathsf T}M^{\mathsf T}y$ is an integer for all $k\in\mathbb Z^n$, that is, if $M^{\mathsf T}y\in\mathbb Z^n$. So $L^*=(M^{\mathsf T})^{-1}\mathbb Z^n$. The determinant of this matrix is $1/\det M$. Applying this twice gives the basis matrix $M$ for $L^{**}$.
+
+  *Step 2.* Part (b) holds. By [[geo.reduction.minima]] there are linearly independent $v_1,\ldots,v_i\in L$ with $|v_l|\le\lambda_i(L)$ and linearly independent $w_1,\ldots,w_{n+1-i}\in L^*$ with $|w_l|\le\lambda_{n+1-i}(L^*)$. The vectors orthogonal to all $w_l$ form a subspace of dimension $i-1$. It cannot contain $v_1,\ldots,v_i$. So $\langle v_a,w_c\rangle\ne0$ for some $a,c$. This number is an integer, so
+  $$1\le|\langle v_a,w_c\rangle|\le|v_a|\,|w_c|\le\lambda_i(L)\,\lambda_{n+1-i}(L^*).$$
+
+  *Step 3.* Part (c) holds. The cube $[-\Delta(L)^{1/n},\Delta(L)^{1/n}]^n$ has the volume $2^n\Delta(L)$. By [[geo.lattice.minkowski-compact]] it contains a vector of $L$ different from $0$, and its length is at most $\sqrt n\,\Delta(L)^{1/n}$. In the same way $\lambda_1(L^*)\le\sqrt n\,\Delta(L^*)^{1/n}=\sqrt n\,\Delta(L)^{-1/n}$. Multiply. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.transference
+requires:
+- atom: geo.reduction.minima
+  capability: apply
+  reason: The successive minima are attained.
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: A cube of volume 2^n Δ contains a lattice point.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The dual basis
+- id: s2
+  output: Part (b) holds.
+  title: The lower bound
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The upper bound
+  after:
+  - s1

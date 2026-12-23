@@ -1,0 +1,75 @@
+id: geo.reduction.minima.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: Expand the body along a flag
+gist: Blow up the half body step by step outside the span of the first minima so that no two points differ by a
+  lattice vector.
+body: |-
+  Let $V_j$ be the span of $v_1,\ldots,v_j$, once these vectors are found, and $V_0=\{0\}$. Let $r>0$ and $R>0$ be such that the ball of radius $r$ around $0$ lies in $K$ and $K$ lies in the ball of radius $R$.
+
+  *Step 1.* For $x\in K$ and $0\le s<1$ the point $sx$ lies in $\operatorname{int}K$. Hence for $\lambda>0$ a point $p$ lies in $\lambda\operatorname{int}K$ if and only if $p\in\mu K$ for some $\mu<\lambda$, and $\operatorname{vol}(\operatorname{int}K)=\operatorname{vol}(K)$. The ball of radius $(1-s)r$ around $sx$ consists of the points $s x+(1-s)u$ with $|u|<r$, and they lie in $K$ by convexity. If $p\in\mu K$ with $\mu<\lambda$, then $p/\lambda=(\mu/\lambda)(p/\mu)$ is in $\operatorname{int}K$. Conversely, if $p/\lambda\in\operatorname{int}K$, then $(1+\varepsilon)p/\lambda\in K$ for small $\varepsilon>0$. Finally $K\subseteq(1+\varepsilon)\operatorname{int}K$ for every $\varepsilon>0$, so $\operatorname{vol}(K)\le(1+\varepsilon)^n\operatorname{vol}(\operatorname{int}K)$.
+
+  *Step 2.* Part (a) holds. There is $\delta>0$ with $|x|\ge\delta$ for all $x\in L\setminus\{0\}$, since the ball of radius $1$ contains only finitely many points of $L$. A point of $\lambda K$ has length at most $\lambda R$. So $\lambda K$ contains no point of $L\setminus\{0\}$ for $\lambda<\delta/R$, and $\lambda_1\ge\delta/R>0$. Let $v_1,\ldots,v_{i-1}$ be chosen. For every $\mu>\lambda_i$ the set $\mu K$ contains $i$ linearly independent vectors of $L$, and one of them is not in $V_{i-1}$. The set $F$ of the points of $L\cap(\lambda_i+1)K$ outside $V_{i-1}$ is finite. So one point $v_i\in F$ lies in $\mu K$ for a sequence of numbers $\mu>\lambda_i$ that tends to $\lambda_i$. Then $v_i/\mu\in K$, and since $K$ is closed, $v_i/\lambda_i\in K$.
+
+  *Step 3.* The lower bound holds. The vectors $u_i=v_i/\lambda_i$ lie in $K$, and so do $-u_i$. Since $K$ is convex, it contains the set $C$ of the points $\sum t_iu_i$ with $\sum|t_i|\le1$. This set is the image of $\{t:\sum|t_i|\le1\}$ under the linear map with the columns $u_i$. The first set consists of $2^n$ simplices of volume $\frac1{n!}$. So
+  $$\operatorname{vol}(K)\ge\operatorname{vol}(C)=\frac{2^n}{n!}\,\frac{|\det(v_1,\ldots,v_n)|}{\lambda_1\cdots\lambda_n}.$$
+  The vectors $v_1,\ldots,v_n$ form a basis of a lattice $L'\subseteq L$. By [[geo.lattice.basis-change]] its basis matrix is the basis matrix of $L$ times an integer matrix with a determinant different from $0$. So $|\det(v_1,\ldots,v_n)|\ge\Delta(L)$.
+
+  *Step 4.* Let $1\le j\le n$ and $p=\#\{i:\lambda_i<\lambda_j\}$. Then every vector of $L$ in $\lambda_j\operatorname{int}K$ lies in $V_p$. Here $p<j$. Let $x\in L\cap\lambda_j\operatorname{int}K$. By Step 1 there is $\mu<\lambda_j$ with $x\in\mu K$, and we may take $\mu\ge\lambda_i$ for all $i\le p$. Then $v_1,\ldots,v_p$ lie in $\mu K$ as well. If $x\notin V_p$, then $\mu K$ contains $p+1$ linearly independent vectors of $L$, and $\lambda_{p+1}\le\mu<\lambda_j$. This contradicts the choice of $p$.
+
+  *Step 5.* Let $1\le j<n$, let $S$ be a bounded open convex set with $-S=S$, and let $\mu\ge1$. Write each point of $\mathbb R^n$ as $y+z$ with $y\in V_j$ and $z\in W_j$, the span of $v_{j+1},\ldots,v_n$. Then there is a bijection $\Psi$ from $S$ onto a subset of $\mu S$ such that $\Psi(y+z)-y-\mu z$ depends only on $z$ and $\operatorname{vol}\Psi(A)=\mu^{n-j}\operatorname{vol}(A)$ for every measurable $A\subseteq S$. Let $U$ be the set of the $z$ for which the fibre $S_z=\{y\in V_j:y+z\in S\}$ is not empty. Each fibre is open, bounded and convex. Let $c(z)$ be its centroid, the mean value of $y$ over $S_z$. It lies in $S_z$. Otherwise, by separating a point from an open convex set, there is a linear function $\ell$ with $\ell(y)<\ell(c(z))$ for all $y\in S_z$. But the mean value of $\ell$ over $S_z$ is $\ell(c(z))$. Both integrals in the mean value depend measurably on $z$. Put
+  $$\Psi(y+z)=y+(\mu-1)c(z)+\mu z.$$
+  For $y\in S_z$ the point $\frac y\mu+\bigl(1-\frac1\mu\bigr)c(z)$ is in $S_z$ by convexity. So $\Psi(y+z)=\mu\bigl(\frac y\mu+(1-\frac1\mu)c(z)+z\bigr)\in\mu S$. The map $\Psi$ is injective, since $\mu z$ determines $z$ and then $y$. It moves the fibre over $z$ by a translation to the fibre over $\mu z$. By Fubini's theorem, in coordinates with respect to $v_1,\ldots,v_n$, the volume is multiplied by $\mu^{n-j}$.
+
+  *Step 6.* The upper bound holds. Let $S_j=\frac{\lambda_j}2\operatorname{int}K$. If $x,x'\in S_j$, then $x-x'=\frac12(2x)+\frac12(-2x')\in\lambda_j\operatorname{int}K$. So by Step 4, if $x-x'\in L$, then $x-x'\in V_{j-1}$. We construct sets $T_j\subseteq S_j$ with
+  $$\operatorname{vol}(T_j)=\lambda_1\cdots\lambda_{j-1}\lambda_j^{n-j+1}\frac{\operatorname{vol}(K)}{2^n}$$
+  such that no two different points of $T_j$ differ by a vector of $L$. Put $T_1=S_1$. Here $V_0=\{0\}$, and by Step 1 its volume is as stated. Given $T_j$ with $j<n$, apply Step 5 to $S=S_j$ and $\mu=\lambda_{j+1}/\lambda_j$, and put $T_{j+1}=\Psi(T_j)\subseteq S_{j+1}$. Its volume is $\mu^{n-j}\operatorname{vol}(T_j)$, as claimed. Let $\Psi(x)-\Psi(x')\in L$ with $x=y+z$ and $x'=y'+z'$ in $T_j$. Both points lie in $S_{j+1}$, so the difference lies in $V_j$. Its part in $W_j$ is $\mu(z-z')$. So $z=z'$, and $\Psi(x)-\Psi(x')=x-x'$. By the property of $T_j$ we get $x=x'$.
+
+  Let $L=M\mathbb Z^n$ with a basis matrix $M$. The set $M^{-1}T_n$ has no two different points whose difference has integer coordinates. By [[geo.lattice.blichfeldt]] with $m=1$ its volume is at most $1$. So $\operatorname{vol}(T_n)\le|\det M|=\Delta(L)$, and this is the upper bound. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.minima
+requires:
+- atom: geo.lattice.blichfeldt
+  capability: apply
+  reason: A set without two points that differ by a lattice vector has volume at most the covolume.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Bounded sets contain only finitely many lattice points.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compare the determinant of lattice vectors with the covolume.
+steps:
+- id: s1
+  output: For $x\in K$ and $0\le s<1$ the point $sx$ lies in $\operatorname{int}K$.
+  title: Interior points
+- id: s2
+  output: Part (a) holds.
+  title: The minima are attained
+  after:
+  - s1
+- id: s3
+  output: The lower bound holds.
+  title: The lower bound
+  after:
+  - s2
+- id: s4
+  output: Let $1\le j\le n$ and $p=\#\{i:\lambda_i<\lambda_j\}$.
+  title: Short differences lie in a subspace
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Let $1\le j<n$, let $S$ be a bounded open convex set with $-S=S$, and let $\mu\ge1$.
+  title: The expansion map
+  after:
+  - s1
+- id: s6
+  output: The upper bound holds.
+  title: The upper bound
+  after:
+  - s4
+  - s5

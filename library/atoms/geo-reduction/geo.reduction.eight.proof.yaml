@@ -1,0 +1,45 @@
+id: geo.reduction.eight.proof
+kind: proof
+cluster: geo-reduction
+status: draft
+title: Count the two kinds of vectors
+gist: Integer vectors with an even sum and half-integer vectors are treated separately.
+body: |-
+  *Step 1.* The vectors $x\ne0$ of $E_8$ with integer coordinates satisfy $|x|^2\ge2$, and exactly $112$ of them have $|x|^2=2$. Since $x_i^2\equiv x_i$ modulo $2$, the number $|x|^2=\sum x_i^2$ is even. So $|x|^2\ge2$. Equality holds exactly if two coordinates are $\pm1$ and the others $0$. The sum is then even. There are $\binom82\cdot4=112$ such vectors.
+
+  *Step 2.* The vectors of $E_8$ with coordinates in $\frac12+\mathbb Z$ satisfy $|x|^2\ge2$, and exactly $128$ of them have $|x|^2=2$. Each coordinate satisfies $x_i^2\ge\frac14$, with equality exactly for $x_i=\pm\frac12$. So $|x|^2\ge2$, with equality exactly if all coordinates are $\pm\frac12$. If $m$ of them are $-\frac12$, the sum is $\frac{8-2m}2=4-m$. It is even exactly if $m$ is even. There are $2^7=128$ such sign patterns.
+
+  *Step 3.* Parts (b) and (c) hold. Part (a) gives $\lambda_1(E_8)=\sqrt2$, and with $\Delta(E_8)=1$ the definition of [[geo.reduction.hermite]] gives $\gamma_8\ge2$. By [[geo.packing.density]] the lattice packing has the density $V_8(\sqrt2/2)^8/1=\frac{\pi^4}{24}\cdot\frac1{16}$, since $V_8=\frac{\pi^4}{24}$. Two balls of radius $\frac1{\sqrt2}$ touch if the distance of their centres is $\sqrt2$. The balls around the points $p+v$ with $|v|^2=2$ touch the ball around $p$. There are $240$ of them by (a). The balls around the other points have centres at a distance $|v|\geq2$ from $p$, since $|v|^2$ is even. Multiply all lengths by $\sqrt2$. Then the balls have radius $1$, and [[geo.packing.delsarte]] bounds the number of balls touching one ball by $240$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.reduction.eight
+requires:
+- atom: nt.modforms.e8
+  capability: apply
+  reason: Use that E₈ is even and unimodular.
+- atom: geo.packing.density
+  capability: apply
+  reason: Compute the density of a lattice packing.
+- atom: geo.packing.delsarte
+  capability: apply
+  reason: Bound the number of balls touching one ball.
+- atom: geo.reduction.hermite
+  capability: apply
+  reason: Compare with the definition of Hermite's constant.
+steps:
+- id: s1
+  output: The vectors $x\ne0$ of $E_8$ with integer coordinates satisfy $|x|^2\ge2$, and exactly $112$ of them have
+    $|x|^2=2$.
+  title: Integer vectors
+- id: s2
+  output: The vectors of $E_8$ with coordinates in $\frac12+\mathbb Z$ satisfy $|x|^2\ge2$, and exactly $128$ of
+    them have $|x|^2=2$.
+  title: Half-integer vectors
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Consequences
+  after:
+  - s1
+  - s2

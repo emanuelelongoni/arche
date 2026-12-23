@@ -1,0 +1,30 @@
+id: geo.reduction.theta
+kind: statement
+cluster: geo-reduction
+status: draft
+title: The theta function of a lattice
+gist: Poisson summation turns the theta function of a lattice at -1/z into the theta function of the dual lattice.
+body: |-
+  Let $L$ be a lattice in $\mathbb R^n$, $n\geq1$, let $L^*$ be its dual lattice, and let $\mathbb H$ be the upper half plane. For $z\in\mathbb H$ let
+  $$\Theta_L(z)=\sum_{x\in L}e^{\pi iz|x|^2}.$$
+
+  (a) The series converges absolutely and uniformly on each set $\{\operatorname{Im}z\ge\eta\}$ with $\eta>0$. So $\Theta_L$ is holomorphic on $\mathbb H$.
+
+  (b) For all $z\in\mathbb H$
+  $$\Theta_L\Bigl(-\frac1z\Bigr)=\frac1{\Delta(L)}\Bigl(\frac zi\Bigr)^{n/2}\Theta_{L^*}(z),$$
+  where $(z/i)^{n/2}=e^{\frac n2\log(z/i)}$ with the logarithm that is real on the positive real numbers. This makes sense, since $z/i$ has a positive real part.
+
+  (c) Let $L$ be *integral and unimodular*: $\langle x,y\rangle\in\mathbb Z$ for all $x,y\in L$, and $\Delta(L)=1$. Then $L^*=L$, and
+  $$\Theta_L(z+2)=\Theta_L(z),\qquad\Theta_L\Bigl(-\frac1z\Bigr)=\Bigl(\frac zi\Bigr)^{n/2}\Theta_L(z).$$
+  For example $\mathbb Z^n$ is integral and unimodular, and $\Theta_{\mathbb Z^n}(z)=\vartheta(z)^n$ with $\vartheta(z)=\sum_{k\in\mathbb Z}e^{\pi ik^2z}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.transference
+  capability: read
+  reason: Know the dual lattice and its covolume.
+- atom: nt.modforms.theta-lattices
+  capability: read
+  reason: Compare with the case of even unimodular lattices.

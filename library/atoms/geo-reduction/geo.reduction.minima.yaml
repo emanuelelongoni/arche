@@ -1,0 +1,26 @@
+id: geo.reduction.minima
+kind: statement
+cluster: geo-reduction
+status: draft
+title: Minkowski's second theorem
+gist: The product of the successive minima times the volume lies between 2^n Δ/n! and 2^n Δ.
+body: |-
+  (Minkowski) Let $L$ be a lattice in $\mathbb R^n$, $n\geq1$, let $K$ be a symmetric convex body, and let $\lambda_i=\lambda_i(K,L)$.
+
+  (a) We have $\lambda_1>0$, and there are linearly independent vectors $v_1,\ldots,v_n\in L$ with $v_i\in\lambda_iK$.
+
+  (b) We have
+  $$\frac{2^n}{n!}\,\Delta(L)\le\lambda_1\lambda_2\cdots\lambda_n\operatorname{vol}(K)\le2^n\Delta(L).$$
+
+  Since $\lambda_1^n\le\lambda_1\cdots\lambda_n$, the upper bound contains Minkowski's first theorem [[geo.lattice.minkowski-compact]]: if $\operatorname{vol}(K)\ge2^n\Delta(L)$, then $\lambda_1\le1$, so $K$ contains a lattice point different from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.setting
+  capability: read
+  reason: Know successive minima of a symmetric convex body.
+- atom: geo.lattice.minkowski-compact
+  capability: read
+  reason: Compare with the first theorem.

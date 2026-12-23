@@ -1,0 +1,25 @@
+id: geo.reduction.eight
+kind: statement
+cluster: geo-reduction
+status: draft
+title: The shortest vectors of E₈
+gist: E₈ has 240 vectors of squared length two and none shorter, which gives its packing and its kissing configuration.
+body: |-
+  Let $E_8$ be the lattice of [[nt.modforms.e8]], the set of all $x\in\mathbb R^8$ whose coordinates are all integers or all in $\frac12+\mathbb Z$, with an even sum of the coordinates. By that theorem $\Delta(E_8)=1$, and $|x|^2$ is an even integer for $x\in E_8$.
+
+  (a) Every $x\in E_8\setminus\{0\}$ satisfies $|x|^2\ge2$. The vectors with $|x|^2=2$ are the $112$ vectors with two coordinates $\pm1$ and six coordinates $0$, and the $128$ vectors with all coordinates $\pm\frac12$ and an even number of coordinates $-\frac12$. So $E_8$ has exactly $240$ vectors of length $\sqrt2$.
+
+  (b) $\lambda_1(E_8)=\sqrt2$, and so $\gamma_8\ge2$.
+
+  (c) The balls of radius $\frac1{\sqrt2}$ around the points of $E_8$ form a lattice packing of density $\frac{\pi^4}{384}$. Each of these balls touches exactly $240$ others, and by [[geo.packing.delsarte]] no packing of equal balls in $\mathbb R^8$ allows more balls touching one ball.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.e8
+  capability: read
+  reason: Know the lattice E₈ and that it is even and unimodular.
+- atom: geo.packing.delsarte
+  capability: read
+  reason: Know the bound 240 for kissing numbers in dimension eight.

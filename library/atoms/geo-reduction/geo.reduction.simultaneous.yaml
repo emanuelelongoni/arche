@@ -1,0 +1,24 @@
+id: geo.reduction.simultaneous
+kind: statement
+cluster: geo-reduction
+status: draft
+title: Simultaneous approximation by a reduced basis
+gist: The first vector of a reduced basis of a suitable lattice gives one denominator for several approximations.
+body: |-
+  Let $k\ge1$, let $\alpha_1,\ldots,\alpha_k$ be real numbers and $0<\varepsilon<1$. Let $c=2^{-k(k+1)/4}\varepsilon^{k+1}$, and let $L\subseteq\mathbb R^{k+1}$ be the lattice with the basis $e_1,\ldots,e_k$ and $b=(\alpha_1,\ldots,\alpha_k,c)$. Let $b_1$ be the first vector of an LLL-reduced basis of $L$. Then
+  $$b_1=\pm(q\alpha_1-p_1,\ldots,q\alpha_k-p_k,qc)$$
+  with integers $p_1,\ldots,p_k,q$ such that
+  $$1\le q\le2^{k(k+1)/4}\varepsilon^{-k},\qquad|q\alpha_i-p_i|\le\varepsilon\quad(i=1,\ldots,k).$$
+
+  Such a basis is produced by the procedure of [[geo.reduction.lll]]. By [[geo.lattice.linear-forms]] there is even a $q$ with $1\le q\le\varepsilon^{-k}$. That theorem only asserts existence, while here the factor $2^{k(k+1)/4}$ is the price for a procedure that finds $q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.reduction.lll
+  capability: read
+  reason: Bound the first vector of a reduced basis by the covolume.
+- atom: geo.lattice.linear-forms
+  capability: read
+  reason: Compare with the bound that only asserts existence.

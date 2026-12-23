@@ -1,0 +1,23 @@
+id: nt.units.half-square
+kind: statement
+cluster: nt-units
+status: draft
+title: Good approximations are convergents
+gist: A fraction whose distance from a number is less than half the inverse square of its denominator occurs in
+  the continued fraction.
+body: |-
+  (Legendre) Let $\alpha$ be irrational, and let $p$ and $q\ge1$ be integers without a common divisor greater than $1$ and with
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{2q^2}.$$
+  Then $\frac pq$ is a convergent of $\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.convergents
+  capability: read
+  reason: Know how near the convergents of a number are.
+relations:
+- relation: contrasts-with
+  target: nt.approx.dirichlet
+  reason: Without the factor one half there are other fractions too.

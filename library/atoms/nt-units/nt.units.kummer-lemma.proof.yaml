@@ -1,0 +1,45 @@
+id: nt.units.kummer-lemma.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Compare a unit with its complex conjugate
+gist: The quotient of a unit by its conjugate has absolute value one in all embeddings, so it is a root of unity.
+body: |-
+  *The idea*
+
+  $K=\mathbb Q(\zeta)$ is commutative over $\mathbb Q$: complex conjugation commutes with all embeddings.
+
+  *The argument*
+
+  *Step 1.* $\frac u{\bar u}=\pm\zeta^j$ for some $j$ and some sign. For every embedding $\sigma$ we have $\sigma(\bar u)=\overline{\sigma(u)}$, since both sides are obtained by replacing $\zeta$ by a power of $\zeta^{-1}$. So $\bigl|\sigma\bigl(\frac u{\bar u}\bigr)\bigr|=1$. The integers of $K$ form a lattice, so only finitely many of them have the absolute value $1$ in all embeddings. The powers of $\frac u{\bar u}$ are among them, so two of them agree, and $\frac u{\bar u}$ is a root of unity. If $K$ contained a root of unity whose order $m$ is not a divisor of $2p$, it would contain one of the order $4$, $p^2$, $4p$ or $pq$ or $q$ with an odd prime $q\ne p$. Together with $\zeta$ it would generate a field of degree $2(p-1)$, $p(p-1)$ or $(p-1)(q-1)$. This is greater than $p-1$.
+
+  *Step 2.* The sign is $+$, and the claim follows. Let $u\equiv a\pmod\pi$ with an integer $a$. As $\bar\pi=1-\zeta^{-1}$ is $\pi$ times a unit, $\bar u\equiv a$. If $u=-\zeta^j\bar u$, then $a\equiv-a$, so $\pi$ divides $2a$ and $p$ divides $a$. But $u$ is a unit, a contradiction. So $u=\zeta^j\bar u$. Choose $k$ with $2k\equiv j\pmod p$. Then $v=\zeta^{-k}u$ satisfies $\bar v=\zeta^k\bar u=\zeta^{k-j}u=\zeta^{-k}u=v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.kummer-lemma
+requires:
+- atom: nt.units.integers
+  capability: apply
+  reason: Know that only finitely many integers are bounded in all embeddings.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: Exclude further roots of unity by degrees.
+- atom: nt.units.cyclotomic-integers
+  capability: apply
+  reason: Exclude the wrong sign with residues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\frac u{\bar u}=\pm\zeta^j$ for some $j$ and some sign.
+  title: The quotient
+- id: s2
+  output: The sign is $+$, and the claim follows.
+  title: The sign
+  after:
+  - s1

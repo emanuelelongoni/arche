@@ -1,0 +1,27 @@
+id: ana.quantum.false-marginal.witness
+kind: witness
+cluster: ana-quantum
+status: draft
+title: Two Bell states
+gist: Two orthogonal vectors have the same parts, and a joint measurement distinguishes them with certainty.
+body: |-
+  Let $\Phi=\frac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1)$ and $\Phi'=\frac1{\sqrt2}(e_0\otimes e_0-e_1\otimes e_1)$. Both are Schmidt decompositions, the second one with $-e_1$ in the second factor. By [[ana.quantum.schmidt]] all four parts are $\frac12$. But $\langle\Phi,\Phi'\rangle=0$. So the states are different, and a measurement in a basis that contains $\Phi$ and $\Phi'$ distinguishes them.
+
+  *What is true*
+
+  If one of the parts is pure, the vector is a product, and then the parts determine the state. In general all products of measurements determine the state: the numbers $\operatorname{tr}(\rho\,(E\otimes F))$ for all $E,F$ determine $\rho$, since the operators $E\otimes F$ span all operators. One needs the statistics of both outcomes together.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.quantum.false-marginal
+requires:
+- atom: ana.quantum.false-marginal
+  capability: read
+  reason: Test the claim on two qubits.
+- atom: ana.quantum.schmidt
+  capability: apply
+  reason: Compute the states of the parts.
+parts:
+- id: what-is-true
+  title: What is true

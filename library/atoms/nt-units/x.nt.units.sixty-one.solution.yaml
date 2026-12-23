@@ -1,0 +1,42 @@
+id: x.nt.units.sixty-one.solution
+kind: solution
+cluster: nt-units
+status: draft
+title: The sixth power of a small unit
+gist: In the full ring of integers there is a small unit of norm minus one, and the smaller ring and the sign require
+  its sixth power.
+body: |-
+  *The answer*
+
+  $x=1766319049$ and $y=226153980$.
+
+  *The argument*
+
+  *Step 1.* The fundamental unit of $\mathbb Q(\sqrt{61})$ is $\varepsilon=\frac{39+5\sqrt{61}}2$, and $N(\varepsilon)=-1$. We have $61\equiv5\pmod8$. The integers are $\frac{a+b\sqrt{61}}2$ with $a\equiv b\pmod2$. A unit greater than $1$ has $a,b\ge1$, because $\varepsilon,\varepsilon^{-1},-\varepsilon,-\varepsilon^{-1}$ are $\frac{\pm a\pm b\sqrt{61}}2$ and the greatest of them is the one with two positive signs. It satisfies $a^2=61b^2\pm4$. For $b=1,2,3,4$ the numbers $61b^2\pm4$ are $57,65$; $240,248$; $545,553$; $972,980$. None is a square. For $b=5$ we have $1521=39^2$, and $1529$ is not a square. The powers $\varepsilon^k$ have increasing $b$, so this is the least unit.
+
+  *Step 2.* The solutions are $\varepsilon^{6j}$ with $j\ge1$, and the least one is $\varepsilon^6$. A solution is a unit of norm $1$ in $\mathbb Z[\sqrt{61}]$. As $\varepsilon$ is not in this ring, the units in it are $\pm\varepsilon^{3k}$ by [[nt.units.real-quadratic]]. The norm is $(-1)^{3k}$, so $k$ is even. We compute $\varepsilon^2=\frac{1523+195\sqrt{61}}2$ and $\varepsilon^3=29718+3805\sqrt{61}$. So
+  $$\varepsilon^6=(29718^2+61\cdot3805^2)+2\cdot29718\cdot3805\sqrt{61}=1766319049+226153980\sqrt{61}.$$
+  This is the answer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.nt.units.sixty-one
+requires:
+- atom: nt.units.real-quadratic
+  capability: apply
+  reason: Find which powers of the unit are solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The fundamental unit of $\mathbb Q(\sqrt{61})$ is $\varepsilon=\frac{39+5\sqrt{61}}2$, and $N(\varepsilon)=-1$.
+  title: The fundamental unit
+- id: s2
+  output: The solutions are $\varepsilon^{6j}$ with $j\ge1$, and the least one is $\varepsilon^6$.
+  title: The right power
+  after:
+  - s1

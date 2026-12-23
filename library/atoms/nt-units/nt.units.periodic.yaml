@@ -1,0 +1,20 @@
+id: nt.units.periodic
+kind: statement
+cluster: nt-units
+status: draft
+title: Periodic continued fractions
+gist: The continued fraction of a number becomes periodic exactly if the number satisfies a quadratic equation.
+body: |-
+  Let $\alpha$ be irrational with the partial quotients $a_0,a_1,\ldots$ and the numbers $\alpha_k$ of [[nt.approx.continued-fraction]].
+
+  (a) (Lagrange) There are $l\ge1$ and $k_0$ with $a_{k+l}=a_k$ for all $k\ge k_0$ if and only if $\alpha$ is a root of a quadratic polynomial with integer coefficients.
+
+  (b) (Galois) Let $\alpha$ be such a root, and let $\bar\alpha$ be the other root. Then one can take $k_0=0$ if and only if $\alpha>1$ and $-1<\bar\alpha<0$. Such an $\alpha$ is called *reduced*.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know partial quotients and complete quotients.

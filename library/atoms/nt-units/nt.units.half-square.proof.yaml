@@ -1,0 +1,44 @@
+id: nt.units.half-square.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Convergents win for their denominators
+gist: No fraction with a smaller denominator than the next convergent does better, so two different good fractions
+  would be too close.
+body: |-
+  *The idea*
+
+  Compare $\frac pq$ with the last convergent whose denominator is at most $q$.
+
+  *The argument*
+
+  Let $q_k\le q<q_{k+1}$ and $\delta_k=q_k\alpha-p_k$.
+
+  *Step 1.* $|q\alpha-p|\ge|\delta_k|$. By (a) of [[nt.approx.convergents]] there are integers $u,v$ with $p=up_k+vp_{k+1}$ and $q=uq_k+vq_{k+1}$. As $0<q<q_{k+1}$, we have $u\ne0$, and $u$ and $v$ have opposite signs if $v\ne0$. By (c) $\delta_k$ and $\delta_{k+1}$ have opposite signs too. So $|q\alpha-p|=|u||\delta_k|+|v||\delta_{k+1}|\ge|\delta_k|$.
+
+  *Step 2.* $\frac pq=\frac{p_k}{q_k}$. Otherwise the two fractions differ by at least $\frac1{qq_k}$. By the first step $|q_k\alpha-p_k|\le|q\alpha-p|<\frac1{2q}$. So
+  $$\frac1{qq_k}\le\Bigl|\alpha-\frac pq\Bigr|+\Bigl|\alpha-\frac{p_k}{q_k}\Bigr|<\frac1{2q^2}+\frac1{2qq_k},$$
+  which gives $q<q_k$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.half-square
+requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Use the determinant and the signs of the errors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $|q\alpha-p|\ge|\delta_k|$.
+  title: Best approximation
+- id: s2
+  output: $\frac pq=\frac{p_k}{q_k}$.
+  title: Two close fractions
+  after:
+  - s1

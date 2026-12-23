@@ -1,0 +1,20 @@
+id: ana.quantum.deutsch-jozsa
+kind: statement
+cluster: ana-quantum
+status: draft
+title: One question instead of many
+gist: A single use of a function on a superposition decides whether it is constant or balanced.
+body: |-
+  (Deutsch, Jozsa) Let $n\ge1$, $N=2^n$, and let $f:\{0,1\}^n\to\{0,1\}$ be either constant or *balanced*, that is, it takes the value $1$ exactly $\frac N2$ times. Let $H$ have the orthonormal basis $e_x$, $x\in\{0,1\}^n$. Let $O_f$ be the operator with $O_fe_x=(-1)^{f(x)}e_x$ and $W$ the operator with
+  $$We_x=\frac1{\sqrt N}\sum_y(-1)^{x\cdot y}e_y,\qquad x\cdot y=\sum x_iy_i.$$
+  Measure $WO_fWe_0$ in the basis $(e_x)$. If $f$ is constant, the outcome is $0$ with certainty, and if $f$ is balanced, the outcome is never $0$.
+
+  An ordinary method that is always right must in the worst case ask for $\frac N2+1$ values of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Know measurements in an orthonormal basis.

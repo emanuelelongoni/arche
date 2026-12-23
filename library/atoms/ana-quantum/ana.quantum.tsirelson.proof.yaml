@@ -1,0 +1,39 @@
+id: ana.quantum.tsirelson.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: A sum of two squares
+gist: The difference between the bound and the operator is written as a sum of squares.
+body: |-
+  *The idea*
+
+  An operator is at least $0$ if it is a sum of squares of self-adjoint operators.
+
+  *The argument*
+
+  Let $C=A_0(B_0+B_1)+A_1(B_0-B_1)$.
+
+  *Step 1.* We have
+  $$\frac1{\sqrt2}\bigl(A_0^2+A_1^2+B_0^2+B_1^2\bigr)-C=\frac1{\sqrt2}\Bigl(A_0-\frac{B_0+B_1}{\sqrt2}\Bigr)^2+\frac1{\sqrt2}\Bigl(A_1-\frac{B_0-B_1}{\sqrt2}\Bigr)^2.$$
+  Expand the right side. As the $A_i$ commute with the $B_j$, the mixed terms give $-A_0(B_0+B_1)-A_1(B_0-B_1)$. The squares of $B_0\pm B_1$ have the sum $2B_0^2+2B_1^2$.
+
+  *Step 2.* The bound holds. The left side in the first step is at most $2\sqrt2-C$, and the right side is at least $0$. So $C\le2\sqrt2$, and $\operatorname{tr}(\rho C)\le2\sqrt2$. Replace $A_i$ by $-A_i$ for the other sign. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.tsirelson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac1{\sqrt2}\bigl(A_0^2+A_1^2+B_0^2+B_1^2\bigr)-C=\frac1{\sqrt2}\Bigl(A_0-\frac{B_0+B_1}{\sqrt2}\Bigr)^2+\frac1{\sqrt2}\Bigl(A_1-\frac{B_0-B_1}{\sqrt2}\Bigr)^2$.
+  title: The identity
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1

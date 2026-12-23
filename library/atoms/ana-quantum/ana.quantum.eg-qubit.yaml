@@ -1,0 +1,21 @@
+id: ana.quantum.eg-qubit
+kind: example
+cluster: ana-quantum
+status: draft
+title: One and two qubits
+gist: The states of a two-dimensional system form a ball, and two such systems have a state that no pair of separate
+  states describes.
+body: |-
+  *One qubit.* Let $H=\mathbb C^2$ with the basis $e_0,e_1$ and
+  $$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+  The self-adjoint matrices of trace $1$ are $\rho=\frac12(1+xX+yY+zZ)$ with real $x,y,z$. The determinant is $\frac14(1-x^2-y^2-z^2)$. So $\rho$ is a state exactly if $x^2+y^2+z^2\le1$, and it is pure exactly on the sphere.
+
+  *Two qubits.* Let $\Phi=\frac1{\sqrt2}(e_0\otimes e_0+e_1\otimes e_1)$, the *Bell state*. If both parts are measured in the basis $e_0,e_1$, the results are $00$ and $11$ with the probability $\frac12$ each. So the two results agree. The vector $\Phi$ is not of the form $v\otimes w$: the coordinates $v_iw_j$ of such a vector satisfy $(v_0w_0)(v_1w_1)=(v_0w_1)(v_1w_0)$, but for $\Phi$ the two sides are $\frac12$ and $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Compute states and probabilities in small cases.

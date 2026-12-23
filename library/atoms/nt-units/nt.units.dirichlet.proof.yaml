@@ -1,0 +1,62 @@
+id: nt.units.dirichlet.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Take logarithms
+gist: Logarithms turn units into vectors of a hyperplane, where they form a lattice, and small elements provide
+  enough of them.
+body: |-
+  *The idea*
+
+  A unit has the norm $\pm1$. So if it is small in all embeddings but one, it is large in that one. Such units exist, because among infinitely many integers of bounded norm two generate the same ideal.
+
+  *The argument*
+
+  Let $m=r_1+r_2$, $e_i=1$ for $i\le r_1$ and $e_i=2$ for $i>r_1$. For $u\in\mathcal O^\times$ let $L(u)=(e_1\ln|\sigma_1(u)|,\ldots,e_m\ln|\sigma_m(u)|)\in\mathbb R^m$.
+
+  *Step 1.* $u\in\mathcal O$ is a unit exactly if $N(u)=\pm1$. If $uv=1$, then $N(u)N(v)=1$ with integers $N(u),N(v)$. If $N(u)=\pm1$, then $\pm\frac{N(u)}u=u^{-1}$ up to sign is integral, being a product of conjugates, and lies in $K$.
+
+  *Step 2.* The kernel of $L$ is $\mu$, it is finite and cyclic, and the image of $L$ is $\{\sum k_iv_i:k_i\in\mathbb Z\}$ with linearly independent vectors $v_1,\ldots,v_s$, where $s\le m-1$. A bounded set of vectors $L(u)$ comes from $u$ with bounded $|\sigma_i(u)|$. These are finitely many, as $\mathcal O$ is a lattice. So the kernel is finite, and its elements are roots of unity. Conversely roots of unity have $L=0$. A finite subgroup of $K^\times$ is cyclic. The image has finitely many elements in each bounded set, so [[geo.lattice.discrete]] applies. It lies in the hyperplane $\sum x_i=0$, because $\sum L(u)_i=\ln|N(u)|=0$.
+
+  *Step 3.* For each $k\le m$ there is a unit $u$ with $|\sigma_i(u)|<1$ for all $i\ne k$. Let $c=\bigl(\frac2\pi\bigr)^{r_2}\sqrt{|d|}$. For positive $c_1,\ldots,c_m$ with $\prod c_i^{e_i}=c$ the body $\{|y_i|\le c_i\text{ for all }i\}$ has the volume $2^{r_1}\pi^{r_2}c=2^n\cdot2^{-r_2}\sqrt{|d|}$. By [[geo.lattice.minkowski-compact]] there is $\alpha\ne0$ in $\mathcal O$ with $|\sigma_i(\alpha)|\le c_i$ for all $i$, and so $|N(\alpha)|\le c$. Choose $\alpha_1$ in this way. If $\alpha_j$ is found, choose $c_i<|\sigma_i(\alpha_j)|$ for $i\ne k$ and then $c_k$, and so obtain $\alpha_{j+1}$. There are only finitely many ideals of norm at most $c$. So $(\alpha_j)=(\alpha_l)$ for some $j<l$, and $u=\frac{\alpha_l}{\alpha_j}$ is such a unit.
+
+  *Step 4.* We have $s=m-1$, and the theorem follows. Let $u_k$ be the units of the third step, and let $A$ be the matrix with the rows $L(u_k)$, $k=1,\ldots,m-1$, without the last column. Its entries outside of the diagonal are negative, and the sum of each row is $-L(u_k)_m>0$. Such a matrix is invertible: if $Ax=0$ with $x\ne0$, let $|x_k|$ be largest, and we may assume $x_k>0$. Then $0=\sum_iA_{ki}x_i\ge\sum_iA_{ki}x_k>0$. So $s\ge m-1$. Choose $\varepsilon_i$ with $L(\varepsilon_i)=v_i$. For a unit $u$ there are unique $k_i$ with $L(u)=\sum k_iL(\varepsilon_i)$, and then $u\prod\varepsilon_i^{-k_i}\in\mu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.dirichlet
+requires:
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Describe the group of the logarithms.
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Find integers with prescribed bounds for all embeddings.
+- atom: nt.units.integers
+  capability: apply
+  reason: Know that only finitely many ideals have a given norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $u\in\mathcal O$ is a unit exactly if $N(u)=\pm1$.
+  title: Units and norms
+- id: s2
+  output: The kernel of $L$ is $\mu$, it is finite and cyclic, and the image of $L$ is $\{\sum k_iv_i:k_i\in\mathbb
+    Z\}$ with linearly independent vectors $v_1,\ldots,v_s$, where $s\le m-1$.
+  title: The logarithms
+  after:
+  - s1
+- id: s3
+  output: For each $k\le m$ there is a unit $u$ with $|\sigma_i(u)|<1$ for all $i\ne k$.
+  title: Special units
+- id: s4
+  output: We have $s=m-1$, and the theorem follows.
+  title: The rank
+  after:
+  - s2
+  - s3

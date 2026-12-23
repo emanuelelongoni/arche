@@ -1,0 +1,38 @@
+id: nt.thue.false-effective.witness
+kind: witness
+cluster: nt-thue
+status: draft
+title: Sets with one large element
+gist: A set with a single element satisfies the condition, and this element can be as large as one likes.
+body: |-
+  *The witness*
+
+  $Q=1$, $R(q)=q+1$, and the sets $S=\{n\}$ for $n=1,2,3,\ldots$
+
+  *The argument*
+
+  *Step 1.* Each set $S=\{n\}$ satisfies the condition, and there is no common bound for their elements. For $q_1=q_2=n$ the condition says $n<n+1$. If $B$ is any number, the set $\{B+1\}$ has an element greater than $B$. $\blacksquare$
+
+  *Remarks*
+
+  This shows which step of the proof does not give a bound: the choice of the first good $q_1\ge Q$. If there is no such $q_1$, then $Q$ is a bound, but the proof does not tell whether there is one. It does not follow that no bound can be computed. Other methods give one: Baker's theorem on linear forms in logarithms leads to a computable bound for the solutions of $F(x,y)=m$. This is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.thue.false-effective
+requires:
+- atom: nt.thue.false-effective
+  capability: read
+  reason: Know the condition on the set.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each set $S=\{n\}$ satisfies the condition, and there is no common bound for their elements.
+  title: One element

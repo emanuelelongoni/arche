@@ -1,0 +1,43 @@
+id: nt.thue.thue-equation.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: The exponent is smaller than the degree
+gist: One half of n plus one is less than n for all n greater than two.
+body: |-
+  *The idea*
+
+  The reduction needs an exponent $\kappa<n$. Thue's theorem gives every $\kappa>\frac n2+1$.
+
+  *The argument*
+
+  *Step 1.* For $m=0$ the only solution is $(0,0)$. The polynomial $F(t,1)$ is irreducible of degree $n\ge3$: we have $c_n\ne0$, since otherwise $y$ would divide $F$, and a factorisation of $F(t,1)$ would give one of $F$. So it has no rational zero. If $F(x,y)=0$ and $y\ne0$, then $\frac xy$ would be a rational zero. If $y=0$, then $c_nx^n=0$, so $x=0$.
+
+  *Step 2.* For $m\ne0$ there are only finitely many solutions. As $n\ge3$, there is $\kappa$ with $\frac n2+1<\kappa<n$. Each real zero $\theta$ of $F(t,1)$ is an algebraic number of degree $n$. By [[nt.thue.thue]] there is $c>0$ with $\bigl|\theta-\frac pq\bigr|\ge\frac c{q^\kappa}$ for all integers $p$ and $q\ge1$. This is the assumption of [[nt.diophantine.thue]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.thue-equation
+requires:
+- atom: nt.thue.thue-equation
+  capability: read
+  reason: Know the claim.
+- atom: nt.thue.thue
+  capability: apply
+  reason: Supply the inequality for the real zeros of the form.
+- atom: nt.diophantine.thue
+  capability: apply
+  reason: Conclude that there are finitely many solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m=0$ the only solution is $(0,0)$.
+  title: The value zero
+- id: s2
+  output: For $m\ne0$ there are only finitely many solutions.
+  title: Other values

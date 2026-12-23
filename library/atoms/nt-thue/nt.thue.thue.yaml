@@ -1,0 +1,26 @@
+id: nt.thue.thue
+kind: statement
+cluster: nt-thue
+status: draft
+title: Thue's theorem on approximation
+gist: An algebraic number of degree d has only finitely many rational approximations with an exponent greater than
+  one half of d plus one.
+body: |-
+  Let $\alpha$ be a real algebraic number of degree $d\ge2$ over $\mathbb Q$, and let $\varepsilon>0$. There are only finitely many reduced fractions $\frac pq$ with $q>0$ and
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{q^{d/2+1+\varepsilon}}.$$
+
+  So for every $\kappa>\frac d2+1$ there is a number $c>0$ with $\bigl|\alpha-\frac pq\bigr|\ge\frac c{q^\kappa}$ for all integers $p$ and $q\ge1$.
+
+  For $d\ge3$ this is better than Liouville's exponent $d$. It is known that the exponent $\frac d2+1+\varepsilon$ can be replaced by $2+\varepsilon$ for every $d$ (Roth). A theorem of Schmidt, the subspace theorem, extends this to several numbers at the same time. Neither is proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Know Liouville's inequality, with the exponent $d$.
+relations:
+- relation: contrasts-with
+  target: nt.approx.liouville
+  reason: Liouville's inequality has the exponent $d$, but a constant that can be computed.

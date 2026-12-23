@@ -1,0 +1,77 @@
+id: nt.thue.two-approximations.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: A fraction that is too small to be different from zero
+gist: The auxiliary polynomial at the two approximations is a nonzero fraction with a known denominator, and it
+  is smaller than one over this denominator.
+body: |-
+  *The idea*
+
+  Let $P(X,Y)=A(X)+YB(X)$ be the auxiliary polynomial. Its value at $\bigl(\frac{p_1}{q_1},\frac{p_2}{q_2}\bigr)$ is small, because both fractions are close to $\alpha$. As a fraction with the denominator $q_1^mq_2$ it cannot be very small without being $0$. The order $k$ of vanishing is chosen such that $q_1^k$ is about as large as $q_2$.
+
+  *The argument*
+
+  *Step 1.* Let $\kappa=\frac d2+1+\varepsilon$ with $\varepsilon>0$ and $\delta=\frac\varepsilon{d(1+2\kappa)}$; let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, and let $k\ge1$ be the integer with $q_1^k\le q_2<q_1^{k+1}$. As $\kappa>\varepsilon$, we have $\delta d<\frac12$, so also $\delta<1$. Let $P=A+YB$, $m$ and $C$ be as in [[nt.thue.auxiliary]] for these $\delta$ and $k$. Let $r_1=\frac{p_1}{q_1}$ and $r_2=\frac{p_2}{q_2}$. By [[nt.thue.nonvanishing]] there is $j\le\delta dk+d+1$ with $P_j(r_1,r_2)\ne0$. If $k\ge2d+2$, then $j<\frac12k+d+1\le k$. We assume this from now on.
+
+  *Step 2.* We have $|P_j(r_1,r_2)|\ge\frac1{q_1^mq_2}$. The polynomial $P_j$ has integer coefficients, the degree at most $m$ in $X$ and at most $1$ in $Y$. So $q_1^mq_2P_j(r_1,r_2)$ is an integer, and it is not $0$.
+
+  *Step 3.* There is a number $C_1\ge1$ that depends only on $\alpha$ and $\kappa$ with
+  $$|P_j(r_1,r_2)|\le C_1^k\bigl(q_1^{-\kappa(k-j)}+q_2^{-\kappa}\bigr).$$
+  Let $T=|\alpha|+1$. Then $|r_1|\le T$. All coefficients of $A$ and $B$ are at most $C^k$ in absolute value, and binomial coefficients $\binom ni$ with $n\le m$ are at most $2^m$. So with $K=2(m+1)2^mC^kT^{m+1}$ we have $|P_l(\alpha,\alpha)|\le K$ for all $l$, and $|P_j(r_1,r_2)-P_j(r_1,\alpha)|\le K\,|r_2-\alpha|$, since this difference is $r_2-\alpha$ times the value at $r_1$ of $\frac1{j!}B^{(j)}$. The polynomial $P_j(X,\alpha)$ in $X$ has at $\alpha$ the expansion
+  $$P_j(X,\alpha)=\sum_{i\ge k-j}\binom{i+j}jP_{i+j}(\alpha,\alpha)(X-\alpha)^i,$$
+  because $P_{i+j}(\alpha,\alpha)=0$ for $i+j<k$. It has at most $m+1$ terms. As $|r_1-\alpha|\le1$, we get $|P_j(r_1,\alpha)|\le(m+1)2^mK\,|r_1-\alpha|^{k-j}$. As $m\le dk$, the numbers $K$ and $(m+1)2^mK$ are at most $C_1^k$ with a suitable $C_1$.
+
+  *Step 4.* The theorem holds. By the second and third steps
+  $$1\le C_1^k\bigl(q_1^{m}q_2\,q_1^{-\kappa(k-j)}+q_1^mq_2^{1-\kappa}\bigr).$$
+  We have $m\le\frac{dk}2+\frac{\delta dk}2$. In the first summand $q_2<q_1^{k+1}$, so the exponent of $q_1$ is at most
+  $$\frac{dk}2+\frac{\delta dk}2+k+1-\kappa k+\kappa(\delta dk+d+1)=-\varepsilon k+\delta dk\Bigl(\frac12+\kappa\Bigr)+c_0=-\frac{\varepsilon k}2+c_0,\qquad c_0=1+\kappa(d+1).$$
+  In the second summand $q_2^{1-\kappa}\le q_1^{(1-\kappa)k}$, so the exponent is at most $\frac{dk}2+\frac{\delta dk}2-\frac{dk}2-\varepsilon k\le-\frac{\varepsilon k}2$. So $1\le2C_1^kq_1^{-\varepsilon k/2+c_0}$. Choose $Q\ge2$ with $Q^{\varepsilon/4}\ge C_1$. For $q_1\ge Q$ we get $1\le2q_1^{-\varepsilon k/4+c_0}$. So $\frac{\varepsilon k}4\le c_0+1$, because $q_1\ge2$. So $k$ is at most $k_0=\max\bigl(2d+2,\frac4\varepsilon(c_0+1)\bigr)$, and $q_2<q_1^{k_0+1}$. Let $R(q_1)=q_1^{k_0+1}$. This is also right for $q_2<q_1$. $\blacksquare$
+
+  *Remarks*
+
+  All numbers in this proof can be computed from $\alpha$ and $\kappa$, in particular $Q$ and $R(q_1)$. But a bound for all good $q$ follows only if one good $q_1\ge Q$ is known.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.two-approximations
+requires:
+- atom: nt.thue.two-approximations
+  capability: read
+  reason: Know what is to be shown.
+- atom: nt.thue.auxiliary
+  capability: apply
+  reason: Take a polynomial with small coefficients and many zeros.
+- atom: nt.thue.nonvanishing
+  capability: apply
+  reason: Choose a derivative that is not zero at the two fractions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\kappa=\frac d2+1+\varepsilon$ with $\varepsilon>0$ and $\delta=\frac\varepsilon{d(1+2\kappa)}$;
+    let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, and let $k\ge1$ be the integer with $q_1^k\le
+    q_2<q_1^{k+1}$.
+  title: The choice of the numbers
+- id: s2
+  output: We have $|P_j(r_1,r_2)|\ge\frac1{q_1^mq_2}$.
+  title: A lower bound
+  after:
+  - s1
+- id: s3
+  output: There is a number $C_1\ge1$ that depends only on $\alpha$ and $\kappa$ with $|P_j(r_1,r_2)|\le C_1^k\bigl(q_1^{-\kappa(k-j)}+q_2^{-\kappa}\bigr)$.
+  title: An upper bound
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The contradiction
+  after:
+  - s2
+  - s3

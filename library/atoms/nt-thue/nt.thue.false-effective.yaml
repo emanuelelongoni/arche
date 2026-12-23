@@ -1,0 +1,31 @@
+id: nt.thue.false-effective
+kind: refuted-claim
+cluster: nt-thue
+status: draft
+title: A bound from the comparison of two approximations
+gist: It seems that a computable rule that excludes a second large approximation also bounds the first one.
+body: |-
+  *The false claim*
+
+  Let $Q$ be a natural number and $R:\mathbb N\to\mathbb N$ a function. There is a number $B$ that depends only on $Q$ and $R$ with the following property. Let $S$ be a set of natural numbers such that for all $q_1,q_2\in S$ with $q_1\ge Q$ we have $q_2<R(q_1)$. Then all elements of $S$ are at most $B$.
+
+  *Why it is tempting*
+
+  In the proof of Thue's theorem $S$ is the set of good denominators. The numbers $Q$ and $R(q_1)$ can be computed. Each such set $S$ is finite: if it has an element $q_1\ge Q$, all elements are less than $R(q_1)$. So it seems that the proof also computes a bound for the solutions of Thue's equation.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.thue.two-approximations
+  capability: read
+  reason: Know the statement with the two numbers.
+relations:
+- relation: contrasts-with
+  target: nt.thue.two-approximations
+  reason: The claim draws a stronger conclusion from the same information.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

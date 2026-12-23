@@ -1,0 +1,31 @@
+id: x.nt.thue.cubes
+kind: problem
+cluster: nt-thue
+status: draft
+title: How close can a cube be to twice a cube?
+body: |-
+  (a) Show that for every $M$ there are only finitely many pairs of integers $(x,y)$ with $|x^3-2y^3|\le M$.
+
+  (b) Let $0<\varepsilon<\frac12$. Show that there is a number $c>0$ with
+  $$|x^3-2y^3|\ge c\,|y|^{1/2-\varepsilon}\qquad\text{for all integers }x,y\text{ with }y\ne0.$$
+
+  (c) Which inequality of this kind follows from Liouville's theorem instead of Thue's?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.thue.thue-equation
+  capability: read
+  reason: Know Thue's theorem on equations.
+- atom: nt.thue.thue
+  capability: read
+  reason: Know the inequality for algebraic numbers.
+exercises:
+- atom: nt.thue.thue-equation
+  capability: apply
+- atom: nt.thue.thue
+  capability: apply
+cue: named
+difficulty:
+- idea

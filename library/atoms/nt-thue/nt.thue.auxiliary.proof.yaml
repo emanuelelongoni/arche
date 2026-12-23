@@ -1,0 +1,55 @@
+id: nt.thue.auxiliary.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: Fewer equations than coefficients
+gist: Each condition at the algebraic number is d equations with integer coefficients.
+body: |-
+  *The idea*
+
+  The coefficients of $A$ and $B$ are $2(m+1)$ unknown integers. There are $k$ conditions, and each of them says that $d$ rational numbers are $0$. As $2(m+1)>dk$, there are more unknowns than equations.
+
+  *The argument*
+
+  *Step 1.* Let $H\ge1$ be the largest absolute value of a coefficient of $f$; then for all $n\ge0$ we have $\alpha^n=\sum_{i=0}^{d-1}c_{n,i}\alpha^i$ with integers $|c_{n,i}|\le(1+H)^n$. For $n<d$ this is clear. Let $f=X^d+f_{d-1}X^{d-1}+\cdots+f_0$. Multiply the equation for $n$ by $\alpha$ and replace $\alpha^d$. This gives $c_{n+1,i}=c_{n,i-1}-c_{n,d-1}f_i$ with $c_{n,-1}=0$. So the bound grows at most by the factor $1+H$.
+
+  *Step 2.* The conditions follow from $dk$ linear equations for the $2(m+1)$ coefficients of $A=\sum a_nX^n$ and $B=\sum b_nX^n$, and the coefficients of these equations are integers of absolute value at most $2^m(1+H)^{m+1}$. We have
+  $$P_j(\alpha,\alpha)=\sum_{n=j}^m\binom nj\bigl(a_n\alpha^{n-j}+b_n\alpha^{n-j+1}\bigr).$$
+  By the first step this is $\sum_{i<d}\alpha^i\sum_{n=j}^m\binom nj(c_{n-j,i}\,a_n+c_{n-j+1,i}\,b_n)$. It is $0$ if for each $i$ the inner sum is $0$. Here $\binom nj\le2^m$.
+
+  *Step 3.* The theorem holds. Let $M=dk$ and $N=2(m+1)$. By the choice of $m$ we have $N>(1+\delta)M$, so $\frac M{N-M}<\frac1\delta$. Also $m<dk$, since $\delta<1$. By [[nt.transc.siegel]] there is a solution in integers, not all $0$, whose absolute values are at most
+  $$\bigl(N\cdot2^m(1+H)^{m+1}\bigr)^{1/\delta}\le\bigl(4^{dk}\cdot2^{dk}\cdot(1+H)^{2dk}\bigr)^{1/\delta}=C^k,\qquad C=\bigl(8(1+H)^2\bigr)^{d/\delta}.$$
+  Here we used $N\le2dk\le4^{dk}$ and $m+1\le dk\le2dk$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.auxiliary
+requires:
+- atom: nt.thue.auxiliary
+  capability: read
+  reason: Know the required properties.
+- atom: nt.transc.siegel
+  capability: apply
+  reason: Find a small solution of the equations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $H\ge1$ be the largest absolute value of a coefficient of $f$; then for all $n\ge0$ we have $\alpha^n=\sum_{i=0}^{d-1}c_{n,i}\alpha^i$
+    with integers $|c_{n,i}|\le(1+H)^n$.
+  title: Powers of the number
+- id: s2
+  output: The conditions follow from $dk$ linear equations for the $2(m+1)$ coefficients of $A=\sum a_nX^n$ and
+    $B=\sum b_nX^n$, and the coefficients of these equations are integers of absolute value at most $2^m(1+H)^{m+1}$.
+  title: The equations
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: A small solution
+  after:
+  - s2

@@ -1,0 +1,51 @@
+id: nt.thue.thue.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: One large approximation excludes all larger ones
+gist: Infinitely many approximations would contain two that are far apart.
+body: |-
+  *The idea*
+
+  If there were infinitely many approximations, one could take a first one with a large denominator, and then a second one with a denominator as large as one likes.
+
+  *The argument*
+
+  *Step 1.* Let $a\ge1$ be the leading coefficient of an irreducible polynomial $g$ of degree $d$ with integer coefficients and $g(\alpha)=0$; then $\beta=a\alpha$ is a zero of an irreducible polynomial of degree $d$ with integer coefficients and the leading coefficient $1$. Let $g=aX^d+g_{d-1}X^{d-1}+\cdots+g_0$. Then $a^{d-1}g\bigl(\frac Xa\bigr)=X^d+g_{d-1}X^{d-1}+ag_{d-2}X^{d-2}+\cdots+a^{d-1}g_0$. It has the zero $\beta$. It is irreducible over $\mathbb Q$ because $g$ is, and as its leading coefficient is $1$, also over $\mathbb Z$.
+
+  *Step 2.* There are only finitely many reduced fractions as in the theorem. Let $\kappa=\frac d2+1+\varepsilon$ and $\kappa'=\frac d2+1+\frac\varepsilon2$. If $\frac pq$ is such a fraction with $q^{\varepsilon/2}\ge a$, then $\bigl|\beta-\frac{ap}q\bigr|<aq^{-\kappa}\le q^{-\kappa'}$. So $q$ is good in the sense of [[nt.thue.two-approximations]] for $\beta$ and $\kappa'$. If infinitely many such $q$ existed, there would be one with $q\ge Q$, and then another one that is at least $R(q)$. This is impossible. So the numbers $q$ are bounded. For each $q$ there are only finitely many integers $p$ with $|\alpha q-p|<q$.
+
+  *Step 3.* The number $c$ exists. Let $\kappa=\frac d2+1+\varepsilon$. For the finitely many reduced fractions $\frac pq$ of the second step the numbers $q^\kappa\bigl|\alpha-\frac pq\bigr|$ are positive, because $\alpha$ is irrational. Let $c$ be the smallest of these numbers and $1$. For a fraction that is not reduced, $q$ is larger than the reduced denominator, so the inequality follows from the one for the reduced fraction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.thue
+requires:
+- atom: nt.thue.thue
+  capability: read
+  reason: Know the two claims.
+- atom: nt.thue.two-approximations
+  capability: apply
+  reason: Exclude two approximations that are far apart.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a\ge1$ be the leading coefficient of an irreducible polynomial $g$ of degree $d$ with integer coefficients
+    and $g(\alpha)=0$; then $\beta=a\alpha$ is a zero of an irreducible polynomial of degree $d$ with integer coefficients
+    and the leading coefficient $1$.
+  title: Leading coefficient one
+- id: s2
+  output: There are only finitely many reduced fractions as in the theorem.
+  title: Finitely many fractions
+  after:
+  - s1
+- id: s3
+  output: The number $c$ exists.
+  title: The constant
+  after:
+  - s2

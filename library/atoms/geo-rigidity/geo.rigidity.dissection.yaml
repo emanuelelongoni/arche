@@ -1,0 +1,23 @@
+id: geo.rigidity.dissection
+kind: definition
+cluster: geo-rigidity
+status: draft
+title: Cutting plane figures into pieces
+gist: Two figures are compared by cutting one of them with straight cuts and putting the pieces together again.
+body: |-
+  A *piece* is a bounded subset of $\mathbb R^2$ that is the intersection of finitely many closed half planes and has inner points. Its inner points are those of the open half planes with the same boundary lines. We say that two sets *do not overlap* if they have no common inner point.
+
+  A *polygonal set* is a union of finitely many pieces, no two of which overlap. The region that is bounded by a simple closed polygon is of this kind: the lines through its sides divide it into pieces.
+
+  Two polygonal sets $P$ and $Q$ are *equidecomposable* if there are pieces $P_1,\ldots,P_k$, no two of which overlap, and isometries $g_1,\ldots,g_k$ of the plane such that no two of the pieces $g_1(P_1),\ldots,g_k(P_k)$ overlap and
+  $$P=P_1\cup\cdots\cup P_k,\qquad Q=g_1(P_1)\cup\cdots\cup g_k(P_k).$$
+
+  Only the boundaries of the pieces are counted twice, and they have the area $0$. So equidecomposable sets have the same area.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.isometry
+  capability: read
+  reason: Know the maps of the plane that keep distances.

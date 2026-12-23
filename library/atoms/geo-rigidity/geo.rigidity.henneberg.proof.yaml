@@ -1,0 +1,76 @@
+id: geo.rigidity.henneberg.proof
+kind: proof
+cluster: geo-rigidity
+status: draft
+title: Remove a vertex of small degree
+gist: Some vertex has degree two or three, and full parts of the graph show how to close the gap that it leaves.
+body: |-
+  *The idea*
+
+  A vertex of degree two can be removed. A vertex of degree three is removed too, and an edge between two of its neighbours is added. This is not allowed if the two neighbours lie in a part of the graph that is already full. Not all three pairs of neighbours can be blocked in this way.
+
+  *The argument*
+
+  *Step 1.* A graph that arises from a Laman graph by a Henneberg move is a Laman graph. Both moves increase the number of edges by $2$, so the total is right. Let $W$ be a set of at least two vertices of the new graph. If $z\notin W$, no new edge lies in $W$. Let $z\in W$ and $W'=W\setminus\{z\}$. If $|W'|=1$, there is at most one edge in $W$, and $2|W|-3=1$. Let $|W'|\ge2$. If at most two new edges lie in $W$, their number is at most $2|W'|-3+2=2|W|-3$. If three do, the move is the second one and $a,b,c\in W$. Then the edge $ab$ of $W'$ was removed, and the number is at most $2|W'|-3-1+3$.
+
+  *Step 2.* In a Laman graph with $n\ge3$ vertices all degrees are at least $2$, and there is a vertex of degree $2$ or $3$. For a vertex $x$ apply the condition to the set of the other $n-1\ge2$ vertices. This gives $2n-3-d(x)\le2(n-1)-3$, so $d(x)\ge2$. The sum of all degrees is $2(2n-3)<4n$, so some degree is less than $4$.
+
+  *Step 3.* If $z$ is a vertex of degree $2$ in a Laman graph $G$ with $n\ge3$ vertices, then $G$ without $z$ is a Laman graph, and $G$ arises from it by the first move. The number of edges is $2n-3-2=2(n-1)-3$. The condition for the sets $W$ holds since it holds in $G$.
+
+  *Step 4.* Let $G$ be a Laman graph, and call a set $W$ with $|W|\ge2$ tight if $i_G(W)=2|W|-3$; if $W_1$ and $W_2$ are tight and $|W_1\cap W_2|\ge2$, then $W_1\cup W_2$ is tight. An edge that lies in both sets lies in the intersection. So
+  $$i_G(W_1)+i_G(W_2)\le i_G(W_1\cup W_2)+i_G(W_1\cap W_2).$$
+  Here $i_G(W_1\cap W_2)\le2|W_1\cap W_2|-3$. As $|W_1|+|W_2|=|W_1\cup W_2|+|W_1\cap W_2|$, this gives $i_G(W_1\cup W_2)\ge2|W_1\cup W_2|-3$.
+
+  *Step 5.* If $z$ is a vertex of degree $3$ in a Laman graph $G$, then $G$ arises by the second move from a Laman graph with one vertex less. Let $a,b,c$ be the neighbours of $z$. First, no tight set $W$ with $z\notin W$ contains all of $a,b,c$. Otherwise the set $W\cup\{z\}$ would contain $2|W|-3+3=2|W|$ edges, and at most $2(|W|+1)-3$ are allowed.
+
+  Suppose that each of the three pairs lies in a tight set without $z$: let $a,b\in W_c$, $a,c\in W_b$ and $b,c\in W_a$. If two of these sets had two common elements, their union would be tight by the fourth step, and it would contain $a,b,c$. So $W_b\cap W_c=\{a\}$, $W_a\cap W_c=\{b\}$ and $W_a\cap W_b=\{c\}$. No element lies in all three sets. Let $U$ be the union. Then $|U|=|W_a|+|W_b|+|W_c|-3$. An edge has two ends, so it lies in at most one of the three sets. So
+  $$i_G(U)\ge2(|W_a|+|W_b|+|W_c|)-9=2(|U|+3)-9=2|U|-3.$$
+  So $U$ is tight, contains $a,b,c$ and not $z$, a contradiction.
+
+  So for one pair, say $a,b$, there is no tight set that contains $a$ and $b$ but not $z$. In particular $ab$ is not an edge, since otherwise $\{a,b\}$ would be tight. Let $G'$ be the graph $G$ without $z$ and with the additional edge $ab$. It has $2n-3-3+1=2(n-1)-3$ edges. A set $W$ of its vertices with $a,b\in W$ is not tight in $G$, so with the new edge it has at most $2|W|-3$ edges. For all other $W$ the number of edges is the same as in $G$. So $G'$ is a Laman graph, and the second move for $ab$ and $c$ gives $G$.
+
+  *Step 6.* The theorem holds. The graph with two vertices and one edge is a Laman graph, so by the first step all graphs that arise from it are. Conversely, let $G$ be a Laman graph with $n$ vertices. For $n=2$ it has exactly one edge. For $n\ge3$ it arises by a move from a Laman graph with $n-1$ vertices, by the second, the third and the fifth step. By induction this graph arises from the graph with one edge. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.rigidity.henneberg
+requires:
+- atom: geo.rigidity.laman-graph
+  capability: apply
+  reason: Count the edges inside sets of vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A graph that arises from a Laman graph by a Henneberg move is a Laman graph.
+  title: The moves keep the counts
+- id: s2
+  output: In a Laman graph with $n\ge3$ vertices all degrees are at least $2$, and there is a vertex of degree $2$
+    or $3$.
+  title: A vertex of degree two or three
+- id: s3
+  output: If $z$ is a vertex of degree $2$ in a Laman graph $G$ with $n\ge3$ vertices, then $G$ without $z$ is a
+    Laman graph, and $G$ arises from it by the first move.
+  title: Degree two
+- id: s4
+  output: Let $G$ be a Laman graph, and call a set $W$ with $|W|\ge2$ tight if $i_G(W)=2|W|-3$; if $W_1$ and $W_2$
+    are tight and $|W_1\cap W_2|\ge2$, then $W_1\cup W_2$ is tight.
+  title: Unions of tight sets
+- id: s5
+  output: If $z$ is a vertex of degree $3$ in a Laman graph $G$, then $G$ arises by the second move from a Laman
+    graph with one vertex less.
+  title: Degree three
+  after:
+  - s4
+- id: s6
+  output: The theorem holds.
+  title: Induction
+  after:
+  - s1
+  - s2
+  - s3
+  - s5

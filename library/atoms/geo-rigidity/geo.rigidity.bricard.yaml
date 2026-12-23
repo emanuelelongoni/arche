@@ -1,0 +1,31 @@
+id: geo.rigidity.bricard
+kind: statement
+cluster: geo-rigidity
+status: draft
+title: A flexible octahedron
+gist: Six joints and twelve rods, connected like the corners and edges of an octahedron, can move without changing
+  the length of a rod.
+body: |-
+  For $1<t<2$ let
+  $$r=\sqrt{9-t^2},\qquad s=\sqrt{4-t^2},\qquad c=3\sqrt{1-\frac1{t^2}},$$
+  and consider the six points
+  $$A=\Bigl(\frac{r+s}2,\,0,\,\frac t2-\frac{rs}{2t}\Bigr),\qquad B=\Bigl(\frac{r-s}2,\,0,\,-\frac t2-\frac{rs}{2t}\Bigr),\qquad C=(0,c,0),$$
+  and $A',B',C'$, which arise from $A,B,C$ by changing the signs of the first two coordinates. The octahedron has these six corners and twelve edges, which join all pairs except $AA'$, $BB'$, $CC'$. Its faces are the eight triangles with one corner from each of the three pairs.
+
+  (a) The lengths of the edges do not depend on $t$. We have $|AB|=|A'B'|=2$, and all other ten edges have the length $3$. So four faces have the sides $2,3,3$, and four faces have the sides $3,3,3$.
+
+  (b) The distance $|AA'|$ decreases strictly from values near $\sqrt8+\sqrt3$ to values near $\sqrt5$ as $t$ goes from $1$ to $2$. So the octahedron changes its shape.
+
+  (c) The six corners are different, and the edges $AB'$ and $A'B$ cross at an inner point of both. So the surface of the octahedron meets itself.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: read
+  reason: Know frameworks of rods and joints.
+relations:
+- relation: contrasts-with
+  target: geo.rigidity.convex
+  reason: An octahedron that is convex cannot move in this way.

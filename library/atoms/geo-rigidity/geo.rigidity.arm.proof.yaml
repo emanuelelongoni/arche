@@ -1,0 +1,71 @@
+id: geo.rigidity.arm.proof
+kind: proof
+cluster: geo-rigidity
+status: draft
+title: Compare the shadows on the base line
+gist: After a suitable rotation each segment of the new chain is less inclined to the base line than the old one.
+body: |-
+  *The idea*
+
+  Project both chains to the first axis. The projection of the old chain covers exactly the distance $D$. The old chain first goes down and then up, so there is a place where its direction changes from below the axis to above it. Turn the new chain so that it fits the old one at this place. Farther away both chains turn, and the new one turns less.
+
+  *The argument*
+
+  By assumption $\sum_il_i\cos\theta_i=D$ and $\sum_il_i\sin\theta_i=0$. A rotation of the new chain adds one number to all $\theta'_i$ and does not change $|q_n-q_0|$.
+
+  *Step 1.* Under the assumption in (a) the new chain can be rotated so that $|\theta'_i|\le|\theta_i|$ for all $i$. If $\theta_1>0$, all $\theta_i$ would be in $(0,\pi]$ and all $\sin\theta_i\ge0$. As the sum of the $l_i\sin\theta_i$ is $0$, all $\theta_i$ would be $\pi$, and $D<0$. So $\theta_1\le0$. Let $k$ be the largest index with $\theta_k\le0$.
+
+  Let first $k=n$. Then all $\theta_i$ are in $[-\pi,0]$, and in the same way all of them are $-\pi$ or $0$. As $D>0$, not all are $-\pi$, so $\theta_n=0$. Rotate so that $\theta'_n=0$. For all $i$ we get $|\theta'_i|=|\theta'_n-\theta'_i|\le\theta_n-\theta_i=|\theta_i|$.
+
+  Now let $k<n$, so $\theta_k\le0<\theta_{k+1}$. Let $\delta=\theta'_{k+1}-\theta'_k$. We look for a number $t$ with $|t|\le|\theta_k|$ and $|t+\delta|\le\theta_{k+1}$. The first condition describes an interval with the centre $0$ and half the length $-\theta_k$, the second one an interval with the centre $-\delta$ and half the length $\theta_{k+1}$. They have a common point, since $|\delta|\le\theta_{k+1}-\theta_k$. Rotate so that $\theta'_k=t$. Then $\theta'_{k+1}=t+\delta$. For $i\le k$
+  $$|\theta'_i|\le|\theta'_k|+|\theta'_k-\theta'_i|\le-\theta_k+(\theta_k-\theta_i)=|\theta_i|.$$
+  For $i\ge k+1$ in the same way $|\theta'_i|\le\theta_{k+1}+(\theta_i-\theta_{k+1})=|\theta_i|$.
+
+  *Step 2.* Under the assumption in (a) we have $|q_n-q_0|\ge D$. Rotate as in the first step. The cosine is even and decreases on $[0,\pi]$. So $\cos\theta'_i\ge\cos\theta_i$ for all $i$. The first coordinate of $q_n-q_0$ is $\sum_il_i\cos\theta'_i\ge\sum_il_i\cos\theta_i=D$.
+
+  *Step 3.* Under the assumption in (b) we have $|q_n-q_0|>D$. Suppose that $|q_n-q_0|=D$, and rotate as in the first step. By the second step the first coordinate of $q_n-q_0$ is $D$, so the second one is $0$. Moreover $\cos\theta'_i=\cos\theta_i$ for all $i$, because no summand can be larger. So $\theta'_i=\theta_i$ or $\theta'_i=-\theta_i$ for each $i$. Adding the inequalities in (b) gives $\theta'_n-\theta'_1<\theta_n-\theta_1$. So $\theta'_n\ne\theta_n$ or $\theta'_1\ne\theta_1$.
+
+  Let $\theta'_n=-\theta_n\ne\theta_n$. If $\theta_n<0$, all $\theta_i$ are in $[-\pi,0)$. As $\sum_il_i\sin\theta_i=0$, all of them are $-\pi$, and $D<0$, a contradiction. If $\theta_n>0$, then $\theta'_i\le\theta'_n<0$ for all $i$, because the $\theta'_i$ increase too. They are at least $-\pi$. As $\sum_il_i\sin\theta'_i=0$, all of them are $-\pi$, and the first coordinate of $q_n-q_0$ is negative, a contradiction.
+
+  The case $\theta'_1=-\theta_1\ne\theta_1$ is the same after a reflection in the first axis and a reversal of the order: replace $\theta_i$ by $-\theta_{n+1-i}$, $\theta'_i$ by $-\theta'_{n+1-i}$ and $l_i$ by $l_{n+1-i}$. $\blacksquare$
+
+  *Remarks*
+
+  In (a) the new chain may also turn to the other side. Cauchy used the corresponding lemma for convex chains of arcs on a sphere in his proof that a convex polyhedron is determined by its faces. The projection to a line is not available there, and the proof is different.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.rigidity.arm
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Under the assumption in (a) the new chain can be rotated so that $|\theta'_i|\le|\theta_i|$ for all $i$.
+  title: A suitable rotation
+- id: s2
+  output: Under the assumption in (a) we have $|q_n-q_0|\ge D$.
+  title: The comparison
+  after:
+  - s1
+- id: s3
+  output: Under the assumption in (b) we have $|q_n-q_0|>D$.
+  title: The strict inequality
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The numbers $\theta_i$ increase from at least $-\pi$ to at most $\pi$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p_n=(D,0)$ with $D>0$
+  used_in:
+  - s1
+  - s3

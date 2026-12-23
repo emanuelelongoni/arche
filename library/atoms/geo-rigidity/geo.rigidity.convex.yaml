@@ -1,0 +1,23 @@
+id: geo.rigidity.convex
+kind: statement
+cluster: geo-rigidity
+status: draft
+title: Dehn's theorem on convex polyhedra
+gist: The edges of a convex polyhedron carry no stress, and if all its faces are triangles they form a rigid framework.
+body: |-
+  Let $P\subseteq\mathbb R^3$ be a polytope that is not contained in a plane. Consider the framework whose joints are the vertices of $P$ and whose rods are the edges of $P$.
+
+  (a) The only stress of this framework is $0$.
+
+  (b) If all facets of $P$ are triangles, the framework is infinitesimally rigid.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: read
+  reason: Know stresses and infinitesimal rigidity.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know the vertices, edges and facets of a polytope.

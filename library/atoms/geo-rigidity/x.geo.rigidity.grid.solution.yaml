@@ -1,0 +1,32 @@
+id: x.geo.rigidity.grid.solution
+kind: solution
+cluster: geo-rigidity
+status: draft
+title: Rows and columns that turn together
+gist: Without diagonals each row and each column can turn by itself, and a diagonal forces a row and a column to
+  turn equally fast.
+body: |-
+  (a) Let $u$ be an infinitesimal motion, and let $u(i,j)=(v(i,j),w(i,j))$. A horizontal rod gives $v(i-1,j)=v(i,j)$. So $v(i,j)=f(j)$ depends only on $j$. A vertical rod gives $w(i,j-1)=w(i,j)$. So $w(i,j)=g(i)$ depends only on $i$. Conversely, all functions $f$ on $\{0,\ldots,n\}$ and $g$ on $\{0,\ldots,m\}$ give an infinitesimal motion of the grid without diagonals.
+
+  Let $\varphi_j=f(j-1)-f(j)$ for each row $j$ and $\gamma_i=g(i)-g(i-1)$ for each column $i$. Consider a diagonal in the square in the column $i$ and the row $j$. If it joins $(i-1,j-1)$ and $(i,j)$, the condition is $(f(j)-f(j-1))+(g(i)-g(i-1))=0$. If it joins $(i-1,j)$ and $(i,j-1)$, the condition is $(f(j-1)-f(j))-(g(i)-g(i-1))=0$. Both say
+  $$\varphi_j=\gamma_i.$$
+
+  The trivial motions are $u(x)=c(-x_2,x_1)+b$ with a number $c$ and a vector $b$. For them $f(j)=-cj+b_1$ and $g(i)=ci+b_2$, so all $\varphi_j$ and all $\gamma_i$ are equal to $c$. Conversely, if all $\varphi_j$ and $\gamma_i$ are equal to one number $c$, then $f(j)=f(0)-cj$ and $g(i)=g(0)+ci$, and $u$ is trivial.
+
+  Let $H$ be connected. For each infinitesimal motion of the framework the numbers $\varphi_j$ and $\gamma_i$ at the two ends of an edge of $H$ are equal. So all of them are equal, and the motion is trivial.
+
+  Let $H$ not be connected. Give the vertices of one component the number $1$ and all other vertices the number $0$. There are functions $f$ and $g$ with these numbers as $\varphi_j$ and $\gamma_i$: let $f(0)=g(0)=0$ and add up. They satisfy the conditions of all diagonals. So they give an infinitesimal motion that is not trivial.
+
+  (b) The number is $m+n-1$. The graph $H$ has $m+n$ vertices. By [[comb.graphs.tree]] a connected graph with $m+n$ vertices has at least $m+n-1$ edges. This number is enough: brace all squares in the first column and all squares in the first row. These are $n+m-1$ squares. Then each row is joined to the first column and each column to the first row, so $H$ is connected. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.rigidity.grid
+requires:
+- atom: geo.rigidity.framework
+  capability: apply
+  reason: Write down the conditions for a motion.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Know the smallest number of edges of a connected graph.

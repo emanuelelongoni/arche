@@ -1,0 +1,49 @@
+id: geo.rigidity.maxwell.proof
+kind: proof
+cluster: geo-rigidity
+status: draft
+title: A matrix and its transpose
+gist: Motions are the kernel of a matrix with one row for each rod, and stresses are the kernel of its transpose.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\dim M-\dim S=dn-m$. Consider the linear map
+  $$R:(\mathbb R^d)^V\to\mathbb R^E,\qquad(Ru)_{xy}=\langle p(x)-p(y),u(x)-u(y)\rangle.$$
+  The right side does not change if $x$ and $y$ are exchanged. The kernel of $R$ is $M$. For $\omega\in\mathbb R^E$
+  $$\sum_{xy\in E}\omega_{xy}(Ru)_{xy}=\sum_{x\in V}\Bigl\langle\sum_{y:\,xy\in E}\omega_{xy}(p(x)-p(y)),\,u(x)\Bigr\rangle,$$
+  since each edge contributes one term for each of its ends. So the transpose of $R$ maps $\omega$ to the family of the sums in the definition of a stress, and its kernel is $S$. By [[lin.rank.row-is-column]] $R$ and its transpose have the same rank $r$. So $\dim M=dn-r$ and $\dim S=m-r$.
+
+  *Step 2.* The set $T$ is a subspace of $M$ of dimension at most $\frac{d(d+1)}2$, with equality if the points $p(x)$ do not all lie in a hyperplane, or if $d=2$ and two of them are different. If $A^{\mathsf T}=-A$, then $\langle z,Az\rangle=0$ for all $z$. With $z=p(x)-p(y)$ this shows $T\subseteq M$. The pairs $(A,b)$ form a space of dimension $\frac{d(d-1)}2+d=\frac{d(d+1)}2$, and $T$ is its image under a linear map. Suppose that $(A,b)$ is mapped to $0$. Then $A(p(x)-p(y))=0$ for all $x,y$. If the points do not lie in a hyperplane, these differences span $\mathbb R^d$, so $A=0$ and then $b=0$. If $d=2$, then $A=\begin{pmatrix}0&-c\\c&0\end{pmatrix}$ with a number $c$. This matrix is invertible for $c\ne0$. So if some difference is not $0$, then $c=0$, and again $b=0$. In both cases the linear map is injective.
+
+  *Step 3.* If $\dim T=\frac{d(d+1)}2$, then $\dim(M/T)-\dim S=dn-\frac{d(d+1)}2-m$. Subtract $\dim T$ in the first step. If the framework is infinitesimally rigid, $M=T$, and so $m-(dn-\frac{d(d+1)}2)=\dim S\ge0$. This number is $0$ if and only if $S=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.rigidity.maxwell
+requires:
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Compare the kernel of a matrix with that of its transpose.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\dim M-\dim S=dn-m$.
+  title: Motions and stresses
+- id: s2
+  output: The set $T$ is a subspace of $M$ of dimension at most $\frac{d(d+1)}2$, with equality if the points $p(x)$
+    do not all lie in a hyperplane, or if $d=2$ and two of them are different.
+  title: Trivial motions
+- id: s3
+  output: If $\dim T=\frac{d(d+1)}2$, then $\dim(M/T)-\dim S=dn-\frac{d(d+1)}2-m$.
+  title: The difference
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The points do not lie in a hyperplane, or $d=2$ and two of them are different
+  used_in:
+  - s2
+  note: In all other cases only the upper bound for the dimension is claimed.

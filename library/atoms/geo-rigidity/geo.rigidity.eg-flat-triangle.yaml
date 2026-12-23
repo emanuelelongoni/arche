@@ -1,0 +1,31 @@
+id: geo.rigidity.eg-flat-triangle
+kind: example
+cluster: geo-rigidity
+status: draft
+title: A triangle with its corners on a line
+gist: A framework that cannot move may still have a velocity that is not trivial.
+body: |-
+  Let $G$ be the graph with three vertices $1,2,3$ and all three edges. In the plane let $p(1)=(0,0)$, $p(2)=(1,0)$ and $p(3)=(2,0)$.
+
+  Let $u(1)=u(3)=(0,0)$ and $u(2)=(0,1)$. All differences $p(x)-p(y)$ are horizontal and all differences $u(x)-u(y)$ are vertical. So $u$ is an infinitesimal motion. It is not trivial. A trivial motion in the plane has the form $u(x)=c\,(-p(x)_2,p(x)_1)+b$ with a number $c$ and a vector $b$. From $u(1)=0$ we get $b=0$, from $u(3)=0$ we get $c=0$, and so $u(2)=0$.
+
+  Still the framework cannot change its shape. The three rods determine the distances of all joints, and these determine the triangle up to an isometry.
+
+  There is also a stress that is not $0$. Let $\omega_{12}=\omega_{23}=2$ and $\omega_{13}=-1$. At the joint $1$ the sum is $2\cdot(-1)-1\cdot(-2)=0$ in the first coordinate, at the joint $2$ it is $2\cdot1+2\cdot(-1)=0$, and at the joint $3$ it is $2\cdot1-1\cdot2=0$. By [[geo.rigidity.maxwell]] this must be so: there are $6$ coordinates of velocities and $3$ rods, and the infinitesimal motions form a space of dimension at least $4$.
+
+  For three points that are not on a line all infinitesimal motions are trivial.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: apply
+  reason: Check the definitions for three joints.
+- atom: geo.rigidity.maxwell
+  capability: apply
+  reason: Compare the number of motions with the number of stresses.
+relations:
+- relation: example-of
+  target: geo.rigidity.framework
+  reason: The two notions of motion differ for joints in a special position.

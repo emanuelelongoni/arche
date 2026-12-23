@@ -1,0 +1,48 @@
+id: geo.rigidity.false-spatial-count.witness
+kind: witness
+cluster: geo-rigidity
+status: draft
+title: Two bananas
+gist: Two parts that share only two joints can turn against each other, although the number of rods is right everywhere.
+body: |-
+  *The example*
+
+  Let $G$ have the eight vertices $a,b,x_1,x_2,x_3,y_1,y_2,y_3$. The edges are the three edges between the $x_i$, the three edges between the $y_i$, and the twelve edges that join $a$ and $b$ to all $x_i$ and $y_i$. These are $18=3\cdot8-6$ edges. The vertices $a$ and $b$ are not joined.
+
+  *The counts are right.* Let $W$ contain $e$ of the vertices $a,b$, $s$ of the $x_i$ and $t$ of the $y_i$, with $e+s+t\ge3$. The number of edges in $W$ is $e(s+t)+\binom s2+\binom t2$. We have to show
+  $$3(e+s+t)-6-e(s+t)-\binom s2-\binom t2\ge0.$$
+  For $e=2$ the left side is $\bigl(s-\binom s2\bigr)+\bigl(t-\binom t2\bigr)$. The numbers $s-\binom s2$ for $s=0,1,2,3$ are $0,1,1,0$. For $e=1$ it is $\bigl(2s-\binom s2\bigr)+\bigl(2t-\binom t2\bigr)-3$. The numbers $2s-\binom s2$ are $0,2,3,3$. As $s+t\ge2$, the sum of two of them is at least $3$. For $e=0$ it is $\bigl(3s-\binom s2\bigr)+\bigl(3t-\binom t2\bigr)-6$. The numbers $3s-\binom s2$ are $0,3,5,6$. As $s+t\ge3$, the sum of two of them is at least $6$.
+
+  *There is always a stress.* Let $p:V\to\mathbb R^3$ be any map. We show that $(G,p)$ has a stress that is not $0$.
+
+  Let first $p(a)=p(b)$. The three vectors $p(a)-p(x_i)$ and the three vectors $p(a)-p(y_i)$ are six vectors in $\mathbb R^3$. So there are numbers $\mu_i,\nu_i$, not all $0$, with
+  $$\sum_i\mu_i(p(a)-p(x_i))+\sum_i\nu_i(p(a)-p(y_i))=0.$$
+  Let $\omega_{ax_i}=\mu_i$, $\omega_{bx_i}=-\mu_i$, $\omega_{ay_i}=\nu_i$, $\omega_{by_i}=-\nu_i$, and let $\omega$ be $0$ on all other edges. At $x_i$ and at $y_i$ two terms cancel because $p(a)=p(b)$. At $a$ and at $b$ the sum is $0$ by the choice of the numbers. So $\omega$ is a stress.
+
+  Now let $p(a)\ne p(b)$. There are numbers $\lambda_v$ for the five vertices $v\in\{a,b,x_1,x_2,x_3\}$, not all $0$, with $\sum_v\lambda_vp(v)=0$ and $\sum_v\lambda_v=0$, since these are four linear equations for five unknowns. If all $\lambda_{x_i}$ were $0$, then $\lambda_b=-\lambda_a\ne0$ and $p(a)=p(b)$. So some $\lambda_{x_i}$ is not $0$. For each pair of these five vertices let $\omega_{vw}=\lambda_v\lambda_w$. For each $v$
+  $$\sum_{w\ne v}\omega_{vw}(p(v)-p(w))=\lambda_v\Bigl(p(v)\sum_w\lambda_w-\sum_w\lambda_wp(w)\Bigr)=0.$$
+  So $\omega$ is a stress of the complete graph with these five vertices. It is not $0$, since the sum of the $\lambda_v$ is $0$ and so at least two of them are not $0$. In the same way we get a stress $\omega'\ne0$ of the complete graph with the vertices $a,b,y_1,y_2,y_3$. If $\omega_{ab}=0$, then $\omega$ is a stress of $(G,p)$, and if $\omega'_{ab}=0$, then $\omega'$ is one. If both numbers are not $0$, then $\omega'_{ab}\,\omega-\omega_{ab}\,\omega'$ is $0$ on the pair $ab$. So it is a stress of $(G,p)$. Its value on the edge $ax_i$ is $\omega'_{ab}\lambda_a\lambda_{x_i}$. As $\lambda_a\lambda_b=\omega_{ab}\ne0$, this is not $0$ for some $i$.
+
+  *The framework is not rigid.* Suppose that $(G,p)$ is infinitesimally rigid. With the notation in [[geo.rigidity.maxwell]] we have $M=T$, so $\dim M\le6$. By part (a) $\dim S=\dim M-3\cdot8+18\le0$. But there is a stress that is not $0$.
+
+  *What is true*
+
+  A framework in space that is infinitesimally rigid, and whose joints do not all lie in a plane, has at least $3n-6$ rods. This is [[geo.rigidity.maxwell]] (c). In the plane the count for all parts is sufficient, by [[geo.rigidity.laman]]. For most positions of the joints the motion in the example is easy to see: one of the two parts turns about the line through $p(a)$ and $p(b)$. No condition of this simple kind that is necessary and sufficient in space is known.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.rigidity.false-spatial-count
+requires:
+- atom: geo.rigidity.maxwell
+  capability: apply
+  reason: Show that a rigid framework with this number of rods has no stress.
+relations:
+- relation: contrasts-with
+  target: geo.rigidity.laman
+  reason: In the plane the analogous counts are sufficient.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true

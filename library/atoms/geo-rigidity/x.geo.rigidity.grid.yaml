@@ -1,0 +1,31 @@
+id: x.geo.rigidity.grid
+kind: problem
+cluster: geo-rigidity
+status: draft
+title: Bracing a grid of squares
+gist: Which squares of a plane grid need a diagonal rod so that nothing can be pushed out of shape?
+body: |-
+  Let $m,n\ge1$. The joints are the points $(i,j)$ in the plane with integers $0\le i\le m$ and $0\le j\le n$. Rods join each two joints at the distance $1$. This gives a grid of $mn$ squares. The square with the corners $(i-1,j-1)$ and $(i,j)$ is the square in the column $i$ and the row $j$. In some of the squares one diagonal rod is added, in either of the two directions. Call these squares braced.
+
+  Let $H$ be the graph with a vertex for each of the $m$ columns and for each of the $n$ rows. The column $i$ and the row $j$ are joined by an edge if the square in this column and this row is braced.
+
+  (a) Show that the framework is infinitesimally rigid if and only if $H$ is connected.
+
+  (b) What is the smallest number of diagonal rods that make the grid infinitesimally rigid?
+
+  *Hint.* What does an infinitesimal motion do with a whole horizontal line of the grid?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: apply
+  reason: Compute the infinitesimal motions of a given framework.
+exercises:
+- atom: geo.rigidity.framework
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- length

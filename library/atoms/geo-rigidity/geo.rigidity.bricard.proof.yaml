@@ -1,0 +1,60 @@
+id: geo.rigidity.bricard.proof
+kind: proof
+cluster: geo-rigidity
+status: draft
+title: Four joints on a circle
+gist: A plane quadrilateral with crossing sides can move while its corners stay on a circle, and the other two joints
+  lie above and below the centre.
+body: |-
+  *The idea*
+
+  The four points $A,B,A',B'$ lie in the plane $y=0$. The segments $AA'$ and $BB'$ are parallel and have a common axis of symmetry. So the four points lie on a circle. Its centre is the origin. A point on the line through the centre at right angles to the plane has the same distance from all four points.
+
+  *The argument*
+
+  Let $a=\frac{r+s}2$ and $b=\frac{r-s}2$, and let $h$ and $k$ be the last coordinates of $A$ and $B$. Then $a+b=r$, $a-b=s$, $h-k=t$ and $h+k=-\frac{rs}t$. We have $r>s>0$, so $a>b>0$. Moreover $A'=(-a,0,h)$, $B'=(-b,0,k)$ and $C'=(0,-c,0)$.
+
+  *Step 1.* We have $|AB|=|A'B'|=2$ and $|AB'|=|A'B|=3$. For
+  $$|AB|^2=(a-b)^2+(h-k)^2=s^2+t^2=4,\qquad|AB'|^2=(a+b)^2+(h-k)^2=r^2+t^2=9.$$
+  The map that changes the signs of the first two coordinates keeps distances. It exchanges $A$ with $A'$ and $B$ with $B'$.
+
+  *Step 2.* The points $C$ and $C'$ have the distance $3$ from each of the points $A,B,A',B'$. First,
+  $$4(a^2+h^2)=(r+s)^2+\Bigl(t-\frac{rs}t\Bigr)^2=r^2+s^2+t^2+\frac{r^2s^2}{t^2},$$
+  because $2rs$ and $-2rs$ cancel. For $b^2+k^2$ we get the same number, with $-2rs$ and $2rs$. As $r^2+s^2=13-2t^2$ and $r^2s^2=36-13t^2+t^4$, the sum is $\frac{36}{t^2}$. So $a^2+h^2=b^2+k^2=\frac9{t^2}$. The square of each of the eight distances is
+  $$\frac9{t^2}+c^2=\frac9{t^2}+9-\frac9{t^2}=9.$$
+
+  *Step 3.* The distance $|AA'|=r+s$ decreases strictly for $1<t<2$, with the limits $\sqrt8+\sqrt3$ at $t=1$ and $\sqrt5$ at $t=2$. Here $|AA'|=2a=\sqrt{9-t^2}+\sqrt{4-t^2}$, and both roots decrease strictly and are continuous.
+
+  *Step 4.* The six corners are different, and the edges $AB'$ and $A'B$ cross at an inner point of both. The corners $C$ and $C'$ are not in the plane $y=0$, since $c>0$, and they are different. The points $A,A',B,B'$ have the first coordinates $a,-a,b,-b$, and $a>b>0$. The point
+  $$X=\frac b{a+b}A+\frac a{a+b}B'$$
+  has the first coordinate $0$. So it does not change under the map that changes the signs of the first two coordinates, and it is also $\frac b{a+b}A'+\frac a{a+b}B$. Both weights are positive. So $X$ is an inner point of the segments $AB'$ and $A'B$. The first of them belongs to the face $AB'C$, and the second one to the face $A'BC$. $\blacksquare$
+
+  *Remarks*
+
+  One can build the model from rods or from paper, if one leaves out some faces so that the others can pass. Bricard found all flexible octahedra in 1897. All of them meet themselves. In 1977 Connelly found a flexible polyhedron whose surface does not meet itself. We quote both results without proof.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.rigidity.bricard
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $|AB|=|A'B'|=2$ and $|AB'|=|A'B|=3$.
+  title: Edges in the plane
+- id: s2
+  output: The points $C$ and $C'$ have the distance $3$ from each of the points $A,B,A',B'$.
+  title: Edges to the other two corners
+- id: s3
+  output: The distance $|AA'|=r+s$ decreases strictly for $1<t<2$, with the limits $\sqrt8+\sqrt3$ at $t=1$ and
+    $\sqrt5$ at $t=2$.
+  title: The change of shape
+- id: s4
+  output: The six corners are different, and the edges $AB'$ and $A'B$ cross at an inner point of both.
+  title: The crossing

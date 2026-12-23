@@ -1,0 +1,22 @@
+id: geo.rigidity.arm
+kind: statement
+cluster: geo-rigidity
+status: draft
+title: The arm lemma in the plane
+gist: If a convex chain is straightened at its joints, the distance between its ends does not become smaller.
+body: |-
+  Let $n\ge1$ and $l_1,\ldots,l_n>0$. For real numbers $\theta_1,\ldots,\theta_n$ let $p_0=0$ and
+  $$p_i=p_{i-1}+l_i(\cos\theta_i,\sin\theta_i)\quad(1\le i\le n).$$
+  So $\theta_i$ is the direction of the $i$-th segment of a chain, and $\theta_{i+1}-\theta_i$ is the angle by which the chain turns at $p_i$.
+
+  Suppose that
+  $$-\pi\le\theta_1\le\theta_2\le\cdots\le\theta_n\le\pi,$$
+  and that $p_n=(D,0)$ with $D>0$. This is the case if $p_0,p_1,\ldots,p_n$ are the corners of a convex polygon, passed counterclockwise, whose side from $p_0$ to $p_n$ lies on the first axis. Let $q_0,\ldots,q_n$ be the chain with the same lengths $l_i$ and with other directions $\theta'_1,\ldots,\theta'_n$.
+
+  (a) If $|\theta'_{i+1}-\theta'_i|\le\theta_{i+1}-\theta_i$ for $1\le i<n$, then $|q_n-q_0|\ge|p_n-p_0|$.
+
+  (b) If $0\le\theta'_{i+1}-\theta'_i\le\theta_{i+1}-\theta_i$ for $1\le i<n$, and if at least one of the inequalities on the right is strict, then $|q_n-q_0|>|p_n-p_0|$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

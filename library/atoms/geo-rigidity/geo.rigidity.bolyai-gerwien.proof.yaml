@@ -1,0 +1,66 @@
+id: geo.rigidity.bolyai-gerwien.proof
+kind: proof
+cluster: geo-rigidity
+status: draft
+title: Turn everything into rectangles of width one
+gist: Triangles become rectangles, rectangles get the width one by a step-shaped cut, and then they are stacked.
+body: |-
+  *The argument*
+
+  Write $P\sim Q$ if $P$ and $Q$ are equidecomposable.
+
+  *Step 1.* The relation $\sim$ is an equivalence relation; and if $P$ is the union of polygonal sets $P^1,\ldots,P^m$ of which no two overlap, $Q$ is such a union of $Q^1,\ldots,Q^m$, and $P^j\sim Q^j$ for all $j$, then $P\sim Q$. The second claim is clear: take all pieces together. The relation is reflexive and symmetric. Let $P\sim Q$ with pieces $P_i$ and isometries $g_i$, and $Q\sim R$ with pieces $Q_j$ and isometries $h_j$. Consider the sets $Q_{ij}=g_i(P_i)\cap Q_j$ that have inner points. They are pieces, and no two of them overlap. For fixed $i$ their union is $g_i(P_i)$. To see this, let $x\in g_i(P_i)$. Then $x$ is the limit of inner points of $g_i(P_i)$ that lie on no boundary line of any $Q_j$. Each of these lies in the inner part of some $Q_j$. One $j$ occurs infinitely often. For this $j$ the set $Q_{ij}$ has inner points, and $x$ is a limit of points of $Q_{ij}$. As $Q_{ij}$ is closed, $x\in Q_{ij}$. In the same way for fixed $j$ the union of the $Q_{ij}$ is $Q_j$. So $P$ is the union of the pieces $g_i^{-1}(Q_{ij})$, and $R$ is the union of the pieces $h_j(Q_{ij})$. The isometries $h_jg_i$ show $P\sim R$.
+
+  *Step 2.* Every triangle is equidecomposable with a rectangle. Place the longest side on the first axis, with the ends $(0,0)$ and $(c,0)$, and let the third corner be $(e,h)$ with $h>0$. The angles at the longest side are acute, so $0<e<c$. Cut along the line at the height $\frac h2$ and cut the upper part along the vertical line through $(e,h)$. The upper part consists of two right-angled triangles. The left one has the corners $(\frac e2,\frac h2)$, $(e,\frac h2)$, $(e,h)$. A half-turn about $(\frac e2,\frac h2)$ maps it to the triangle with the corners $(\frac e2,\frac h2)$, $(0,\frac h2)$, $(0,0)$. In the same way a half-turn about $(\frac{e+c}2,\frac h2)$ maps the right one to the triangle with the corners $(\frac{e+c}2,\frac h2)$, $(c,\frac h2)$, $(c,0)$. Together with the lower part they form the rectangle $[0,c]\times[0,\frac h2]$.
+
+  *Step 3.* For $a,b>0$ the rectangles $[0,a]\times[0,b]$ and $[0,1]\times[0,ab]$ are equidecomposable. If one cuts a rectangle in the middle and puts one half on top of the other, $[0,a]\times[0,b]\sim[0,\frac a2]\times[0,2b]$. By doing this or the opposite several times we reach $1\le a<2$. For $a=1$ nothing is left to do. Let $1<a<2$ and $d=ab$, so $b<d<2b$. Cut the rectangle $[0,a]\times[0,b]$ along the line $y=d(1-\frac xa)$, and cut the lower part along the line $x=1$. The cutting line contains the points $(a-1,b)$, $(1,d-b)$ and $(a,0)$, because $d\cdot\frac{a-1}a=d-b$ and $d\cdot\frac1a=b$. As $d-b<b$, this gives three pieces:
+
+  - the triangle $X$ above the line, with the corners $(a-1,b)$, $(a,b)$, $(a,0)$,
+  - the triangle $Y$ below the line with $x\ge1$, with the corners $(1,0)$, $(a,0)$, $(1,d-b)$,
+  - the pentagon $Z$ below the line with $x\le1$.
+
+  Move $X$ by the vector $(1-a,d-b)$. It gets the corners $(0,d)$, $(1,d)$, $(1,d-b)$. Move $Y$ by $(-1,b)$. It gets the corners $(0,b)$, $(a-1,b)$, $(0,d)$. The pentagon $Z$ is the part of $[0,1]\times[0,b]$ below the cutting line. The new place of $Y$ is the part of $[0,1]\times[b,d]$ below this line, and the new place of $X$ is the part of $[0,1]\times[0,d]$ above it. So the three pieces form $[0,1]\times[0,d]$.
+
+  *Step 4.* Two nonempty polygonal sets are equidecomposable if and only if they have the same area. If they are equidecomposable, the areas are equal, since isometries do not change an area. For the converse it is enough to show $P\sim[0,1]\times[0,S]$ for each polygonal set $P$ with the area $S>0$. By [[geo.polytopes.two-descriptions]] a piece is a convex polygon. The diagonals from one corner divide it into triangles. So $P$ is a union of triangles of which no two overlap. Let their areas be $s_1,\ldots,s_m$. By the second and the third step each of them is equidecomposable with a rectangle of width $1$ and height $s_i$. Put these rectangles on top of each other. This gives $[0,1]\times[0,S]$, and the claim follows from the first step. $\blacksquare$
+
+  *Remarks*
+
+  The isometries that are used are translations, half-turns and the motions that bring a triangle to the position in the second step. No reflection is needed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.rigidity.bolyai-gerwien
+requires:
+- atom: geo.rigidity.dissection
+  capability: apply
+  reason: Use the definition of equidecomposable sets.
+- atom: geo.polytopes.two-descriptions
+  capability: apply
+  reason: Describe a piece by its corners.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The relation $\sim$ is an equivalence relation; and if $P$ is the union of polygonal sets $P^1,\ldots,P^m$
+    of which no two overlap, $Q$ is such a union of $Q^1,\ldots,Q^m$, and $P^j\sim Q^j$ for all $j$, then $P\sim
+    Q$.
+  title: Equivalence and union
+- id: s2
+  output: Every triangle is equidecomposable with a rectangle.
+  title: Triangles
+- id: s3
+  output: For $a,b>0$ the rectangles $[0,a]\times[0,b]$ and $[0,1]\times[0,ab]$ are equidecomposable.
+  title: Rectangles of width one
+  after:
+  - s1
+- id: s4
+  output: Two nonempty polygonal sets are equidecomposable if and only if they have the same area.
+  title: The theorem
+  after:
+  - s1
+  - s2
+  - s3

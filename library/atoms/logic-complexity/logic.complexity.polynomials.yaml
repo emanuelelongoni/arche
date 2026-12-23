@@ -1,0 +1,17 @@
+id: logic.complexity.polynomials
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Multiplying polynomials fast
+gist: Polynomials are multiplied quickly if one passes to their values at roots of unity and back.
+body: Let $f$ and $g$ be polynomials with complex coefficients and degrees less than $m\ge1$. All coefficients of
+  $fg$ can be computed with at most $C\,m\,(1+\log_2m)$ additions, subtractions and multiplications of complex numbers,
+  where $C$ is a constant.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.fast
+  capability: read
+  reason: Know the fast Fourier transform.

@@ -1,0 +1,33 @@
+id: logic.complexity.three-sat.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Cut long clauses
+gist: A long clause is replaced by a chain of short ones that pass on the duty to be true.
+body: |-
+  *The idea*
+
+  Use new variables $y_i$ with the meaning that one of the later literals is true.
+
+  *The argument*
+
+  *Step 1.* For $r\ge4$ and truth values of the variables in $l_1,\ldots,l_r$ the clause $l_1\vee\cdots\vee l_r$ is true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make all clauses
+  $$l_1\vee l_2\vee y_1,\quad\overline{y_1}\vee l_3\vee y_2,\quad\ldots,\quad\overline{y_{r-4}}\vee l_{r-2}\vee y_{r-3},\quad\overline{y_{r-3}}\vee l_{r-1}\vee l_r$$
+  true. If $l_i$ is true, let $y_j$ be true for $j\le i-2$ and false for the others. Conversely, if all $l_i$ are false, then the clauses force $y_1$, then $y_2$, and so on, to be true, and the last clause is false. Replace each long clause in this way, with new variables for each. This is a reduction of SAT to 3-SAT, so [[logic.complexity.np-facts]] gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.three-sat
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $r\ge4$ and truth values of the variables in $l_1,\ldots,l_r$ the clause $l_1\vee\cdots\vee l_r$ is
+    true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make all clauses $l_1\vee l_2\vee y_1,\quad\overline{y_1}\vee
+    l_3\vee y_2,\quad\ldots,\quad\overline{y_{r-4}}\vee l_{r-2}\vee y_{r-3},\quad\overline{y_{r-3}}\vee l_{r-1}\vee
+    l_r$.
+  title: One clause

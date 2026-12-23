@@ -1,0 +1,16 @@
+id: logic.complexity.sorting
+kind: statement
+cluster: logic-complexity
+status: draft
+title: How many comparisons does sorting need?
+gist: Each comparison can at best halve the number of the possible orders.
+body: An algorithm sorts $n\ge1$ different numbers and learns about them only by comparing two of them at a time.
+  In the worst case it needs at least $\lceil\log_2n!\rceil$ comparisons. This is at least $n\log_2n-n\log_2e$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Compare another way to measure the work of an algorithm.

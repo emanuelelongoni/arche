@@ -1,0 +1,45 @@
+id: logic.complexity.cook-levin.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Write down the whole computation
+gist: The table of all configurations of a computation can be described by variables, and its rules are local.
+body: |-
+  *The idea*
+
+  A step of a machine changes the tape only near the head. So the correctness of a computation can be tested by looking at small windows.
+
+  *The argument*
+
+  SAT is in $\mathbf{NP}$: the truth values are a certificate. Let $L\in\mathbf{NP}$ with $R$ and the bound $m=C(n+1)^k$ for the length of certificates.
+
+  *Step 1.* We may assume that $R$ is decided by a machine $M$ with only one tape, which contains $x$, a separating mark and $w$ at the beginning, in time $q(n)$ with a polynomial $q$, where $n=|x|$. Several tapes can be written on one tape, and each step is then simulated by a run over the tape. The time remains polynomial. Let $N=q(n)$. The computation is described by a table with the rows $0,\ldots,N$, one for each time, and the columns $-N,\ldots,N$ for the cells. The entry $(i,j)$ is the symbol in the cell $j$ at the time $i$, and in addition the state if the head is there. If the machine stops earlier, the last row is repeated. The number of possible entries is a constant $e$. The entry $(i+1,j)$ is determined by the three entries $(i,j-1),(i,j),(i,j+1)$.
+
+  *Step 2.* For each $x$ one can write down in polynomial time a set of clauses of the following kind. The variables are $v_{i,j,a}$, with the meaning that the entry $(i,j)$ is $a$. The clauses say: each place has exactly one entry; row $0$ is a beginning with the word $x$, the mark and an arbitrary word of length at most $m$ over $0$ and $1$, followed by blanks; each entry $(i+1,j)$ is the one that belongs to the three entries over it, where places outside the table are treated as blank; the last row contains the accepting state. Each condition concerns at most four places, or it is one disjunction. A condition on a constant number of variables can be written as a constant number of clauses. There are at most $e(N+1)(2N+1)$ variables, and the number of clauses is at most a constant times this number.
+
+  *Step 3.* The clauses can be made true if and only if $x\in L$. If $x\in L$, take a certificate $w$ and the truth values given by the table of the computation on $(x,w)$. Conversely, truth values that satisfy all clauses determine a word $w$ in row $0$ and, row by row, the computation of $M$ on $(x,w)$, and this accepts. So $x\in L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.cook-levin
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $R$ is decided by a machine $M$ with only one tape, which contains $x$, a separating
+    mark and $w$ at the beginning, in time $q(n)$ with a polynomial $q$, where $n=|x|$.
+  title: The table
+- id: s2
+  output: For each $x$ one can write down in polynomial time a set of clauses of the following kind.
+  title: The clauses
+  after:
+  - s1
+- id: s3
+  output: The clauses can be made true if and only if $x\in L$.
+  title: The equivalence
+  after:
+  - s2

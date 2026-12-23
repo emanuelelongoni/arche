@@ -1,0 +1,40 @@
+id: x.logic.complexity.two-sat.solution
+kind: solution
+cluster: logic-complexity
+status: draft
+title: Follow the implications
+gist: A clause with two literals is an implication, and a contradiction is a way from a variable to its negation
+  and back.
+body: |-
+  *The answer*
+
+  Draw an arrow from $\overline a$ to $b$ and from $\overline b$ to $a$ for each clause $a\vee b$, where a clause $a$ is read as $a\vee a$. The clauses can be made true if and only if there is no variable $v$ with a way from $v$ to $\overline v$ and a way back.
+
+  *The argument*
+
+  *Step 1.* If there is a way from $a$ to $b$, then there is a way from $\overline b$ to $\overline a$. And if $a$ is true in a solution, all literals that can be reached from $a$ are true. The arrows have these two properties. So a solution cannot exist if there are ways from $v$ to $\overline v$ and back.
+
+  *Step 2.* If there is no such $v$, there is a solution. Choose a variable without a value and one of its literals $a$ such that there is no way from $a$ to $\overline a$. Make $a$ and all literals that can be reached from $a$ true. These literals do not contradict each other: if $b$ and $\overline b$ can be reached from $a$, then by the first step there is a way from $b$ to $\overline a$, so from $a$ to $\overline a$. They do not contradict earlier choices: if $\overline b$ was made true earlier and $b$ can be reached from $a$, then $\overline a$ can be reached from $\overline b$ and has already the value true. Go on until all variables have a value. Then each clause $a\vee b$ is true, because if $\overline a$ is true, $b$ was made true too. The ways in a graph can be found in polynomial time. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.logic.complexity.two-sat
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know the class P.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a way from $a$ to $b$, then there is a way from $\overline b$ to $\overline a$.
+  title: The graph
+- id: s2
+  output: If there is no such $v$, there is a solution.
+  title: The criterion
+  after:
+  - s1

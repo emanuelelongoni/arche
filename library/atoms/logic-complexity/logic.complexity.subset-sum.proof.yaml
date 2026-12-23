@@ -1,0 +1,42 @@
+id: logic.complexity.subset-sum.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Digits as separate accounts
+gist: Each decimal digit of the numbers belongs to one variable or one clause, and no carries occur.
+body: |-
+  *The idea*
+
+  If all sums of digits are less than ten, an equation between numbers is an equation for each digit.
+
+  *The argument*
+
+  A set $I$ is a certificate, so the problem is in $\mathbf{NP}$. Let clauses $c_1,\ldots,c_m$ with at most three different literals in the variables $v_1,\ldots,v_n$ be given, where no clause contains both $v$ and $\overline v$.
+
+  *Step 1.* Define numbers with $n+m$ decimal digits, one for each variable and one for each clause. For each literal $l\in\{v_i,\overline{v_i}\}$ let $a_l$ have the digit $1$ at the place of $v_i$ and at the places of the clauses that contain $l$, and $0$ elsewhere. For each clause $c_j$ take two numbers $b_j=b_j'$ with a single digit $1$ at the place of $c_j$. Let $s$ have the digit $1$ at the places of the variables and $3$ at the places of the clauses. In each place the sum of all digits of all these numbers is at most $5$. So no carries occur.
+
+  *Step 2.* Some of the numbers have the sum $s$ if and only if all clauses can be made true. The digit of $v_i$ says that exactly one of $a_{v_i}$ and $a_{\overline{v_i}}$ is chosen. This means a choice of truth values. The digit of $c_j$ is the number of true literals in $c_j$ plus $0$, $1$ or $2$. It can be made $3$ exactly if at least one literal is true.
+
+  *Step 3.* The second claim holds. For $i=0,\ldots,r$ find the set $S_i$ of all sums $\le s$ that can be formed from $a_1,\ldots,a_i$: $S_i=S_{i-1}\cup\{x+a_i:x\in S_{i-1},\ x+a_i\le s\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.subset-sum
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Define numbers with $n+m$ decimal digits, one for each variable and one for each clause.
+  title: The numbers
+- id: s2
+  output: Some of the numbers have the sum $s$ if and only if all clauses can be made true.
+  title: The equivalence
+  after:
+  - s1
+- id: s3
+  output: The second claim holds.
+  title: A table

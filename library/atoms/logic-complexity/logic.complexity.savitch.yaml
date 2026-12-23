@@ -1,0 +1,17 @@
+id: logic.complexity.savitch
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Savitch's theorem
+gist: Guessing saves at most a square root of the space.
+body: Let $s:\mathbb N\to\mathbb N$ with $s(n)\ge\log_2(n+2)$ be such that some machine marks exactly $s(n)$ cells
+  in space $C\,s(n)$ for each input of length $n$. If a nondeterministic machine accepts $L$ in space $s$, then
+  a deterministic machine decides $L$ in space $C'\,s(n)^2$ for some constant $C'$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know space bounds and nondeterministic machines.

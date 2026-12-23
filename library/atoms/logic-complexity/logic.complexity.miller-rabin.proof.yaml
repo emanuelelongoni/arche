@@ -1,0 +1,52 @@
+id: logic.complexity.miller-rabin.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: A small subgroup contains all liars
+gist: The numbers that do not reveal a composite number lie in a subgroup, whose size is computed prime by prime.
+body: |-
+  *The idea*
+
+  Modulo a prime $1$ has only the two square roots $1$ and $-1$. Modulo a composite number there are usually more, and the test looks for them.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $n$ be a prime. Then $a^{2^sm}\equiv1$. If $a^m\not\equiv1$, take the largest $i<s$ with $a^{2^im}\not\equiv1$. Its square is $1$, so it is $-1$.
+
+  *Step 2.* Let $n=\prod_{j=1}^rp_j^{a_j}$ be composite, and let $2^\nu$ be the largest power of $2$ that divides all $p_j-1$. All numbers that are not witnesses lie in the subgroup $B=\{x:x^{2^{\nu-1}m}=\pm1\}$ of $(\mathbb Z/n)^\times$. Let $x$ not be a witness. It is a unit. If $x^m=1$, then $x\in B$. Let $x^{2^im}=-1$. Then modulo each $p_j$ the order of $x^m$ is $2^{i+1}$. So $2^{i+1}\mid p_j-1$ for all $j$, and $i+1\le\nu$. So $x^{2^{\nu-1}m}$ is $-1$ or $1$.
+
+  *Step 3.* Let $\varphi_j=p_j^{a_j-1}(p_j-1)$ and $g_j=\gcd(m,\varphi_j)$. Then $\varphi_j=2^\nu g_jk_j$ with an integer $k_j$, and $\frac{\varphi(n)}{|B|}=2^{r-1}k_1\cdots k_r$. By [[grp.homs.units-mod-odd-prime-power]] the group of units modulo $p_j^{a_j}$ is cyclic of order $\varphi_j$. So the equation $x^{2^{\nu-1}m}=1$ has exactly $\gcd(2^{\nu-1}m,\varphi_j)=2^{\nu-1}g_j$ solutions there. The equation with $-1$ has the same number of solutions, because it has a solution: a generator raised to $\frac{\varphi_j}{2^\nu}$ has the order $2^\nu$, and its $2^{\nu-1}m$-th power is $-1$, as $m$ is odd. By the Chinese remainder theorem $|B|=2\prod_j2^{\nu-1}g_j$.
+
+  *Step 4.* Part (b) holds. It is enough to show $\frac{\varphi(n)}{|B|}\ge4$, except for $n=9$. For $r\ge3$ this is clear. Let $r=2$. If it fails, then $k_1=k_2=1$, so $\varphi_j=2^\nu g_j$ divides $2^\nu m$, and this divides $n-1$, because $n\equiv1$ modulo $2^\nu$. As $p_j\nmid n-1$, we have $a_j=1$, and $p_1-1$ divides $n-1=(p_1-1)p_2+(p_2-1)$, so $p_1-1\mid p_2-1$. In the same way $p_2-1\mid p_1-1$. So $p_1=p_2$, a contradiction. Let $r=1$ and $n=p^a$ with $a\ge2$. As $p\nmid m$, $k_1$ is divisible by $p^{a-1}$, which is at least $5$ except for $n=9$. For $n=9$ we have $m=1$, $s=3$, and only $1$ and $8$ are not witnesses. These are $2=\frac84$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.miller-rabin
+requires:
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: Count solutions of power congruences modulo prime powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Primes
+- id: s2
+  output: Let $n=\prod_{j=1}^rp_j^{a_j}$ be composite, and let $2^\nu$ be the largest power of $2$ that divides
+    all $p_j-1$.
+  title: A subgroup
+- id: s3
+  output: Let $\varphi_j=p_j^{a_j-1}(p_j-1)$ and $g_j=\gcd(m,\varphi_j)$.
+  title: Its size
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Three cases
+  after:
+  - s3

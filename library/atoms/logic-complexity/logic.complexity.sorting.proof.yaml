@@ -1,0 +1,33 @@
+id: logic.complexity.sorting.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: An opponent who gives the worst answers
+gist: An opponent answers each comparison such that at least half of the possible orders remain.
+body: |-
+  *The idea*
+
+  At the beginning $n!$ orders are possible. At the end the algorithm must know the order.
+
+  *The argument*
+
+  *Step 1.* The first claim holds. Let the opponent keep the set $S$ of all orders that agree with the answers so far. For each question "is $x_i<x_j$?" the set $S$ is divided into two parts. The opponent gives the answer that belongs to the larger part. After $q$ questions $|S|\ge\frac{n!}{2^q}$. If two orders remain, the algorithm cannot give a result that is right for both. So $\frac{n!}{2^q}\le1$ at the end.
+
+  *Step 2.* The bound for $n!$ holds. From $e^n\ge\frac{n^n}{n!}$ we get $n!\ge\bigl(\frac ne\bigr)^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.complexity.sorting
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first claim holds.
+  title: The opponent
+- id: s2
+  output: The bound for $n!$ holds.
+  title: The size of the number

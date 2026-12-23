@@ -1,0 +1,35 @@
+id: logic.diagonal.tarski.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: The liar
+gist: If truth were expressible, there would be a sentence that is true exactly if it is not true.
+body: |-
+  *The idea*
+
+  This is the sentence "I am not true". The assumptions allow the language to form it.
+
+  *The argument*
+
+  *Step 1.* The set $S$ of the numbers of all true sentences is not expressible. Otherwise the set of all $n$ with $\ulcorner F_n(n)\urcorner\in S$ is expressible, and so is its complement. So there is $k$ such that $F_k(n)$ is true exactly if $F_n(n)$ is not true, for all $n$. For $n=k$ this is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.tarski
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ of the numbers of all true sentences is not expressible.
+  title: The sentence
+hypotheses:
+- hypothesis: Expressible sets are closed under complements.
+  used_in:
+  - s1
+- hypothesis: One can express the substitution of a number into the formula with this number.
+  used_in:
+  - s1

@@ -1,0 +1,23 @@
+id: logic.diagonal.incompleteness
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Truths without a proof
+gist: If a theory proves only true sentences and its theorems can be listed, some true sentence about programs is
+  not provable.
+body: |-
+  Let $\Sigma\subseteq\mathbb N$ be a set whose elements we call sentences, with a subset of *true* sentences and a subset of *provable* sentences. Suppose:
+
+  every provable sentence is true, and the set of provable sentences is listable;
+
+  for every $e\in\mathbb N$ there is a sentence $\nu(e)$ that is true if and only if $\varphi_e(e)$ is not defined, and $\nu$ is a total computable function.
+
+  Then there is $e$ such that $\nu(e)$ is true but not provable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.halting-listable
+  capability: read
+  reason: Know that the programs that do not stop cannot be listed.

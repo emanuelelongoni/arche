@@ -1,0 +1,39 @@
+id: logic.diagonal.rice.proof-by-self-reference
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Do what you should not do
+gist: A program finds out to which side it belongs and then behaves like a program of the other side.
+body: |-
+  *The idea*
+
+  Suppose somebody claims to be able to decide the question. Write a program that asks what is said about itself, and then does the opposite.
+
+  *The argument*
+
+  *Step 1.* $S$ is empty or all of $\mathbb N$. Otherwise choose $a\in S$ and $b\notin S$. Let $g(x,y)=\varphi_b(y)$ if $x\in S$ and $g(x,y)=\varphi_a(y)$ if $x\notin S$. This is computable, because $S$ is decidable. By [[logic.diagonal.recursion-theorem]] there is $e$ with $\varphi_e(y)=g(e,y)$ for all $y$. If $e\in S$, then $\varphi_e=\varphi_b$, so $b\in S$. If $e\notin S$, then $\varphi_e=\varphi_a$ and $a\in S$, so $e\in S$. Both are contradictions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.rice
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+  reason: Let a program use its own number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S$ is empty or all of $\mathbb N$.
+  title: A contradictory program
+hypotheses:
+- hypothesis: $S$ is decidable.
+  used_in:
+  - s1
+- hypothesis: $S$ depends only on what programs do.
+  used_in:
+  - s1

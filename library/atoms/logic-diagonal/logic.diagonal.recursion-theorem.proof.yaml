@@ -1,0 +1,47 @@
+id: logic.diagonal.recursion-theorem.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Apply a program to itself
+gist: The function that applies programs to themselves makes a fixed point out of any change.
+body: |-
+  *The idea*
+
+  Consider the table of the functions $\varphi_{\varphi_x(z)}$ with rows $x$ and columns $z$. Its diagonal is itself a row, because it is computable. A change by $f$ sends this row to another row. The two rows agree on the diagonal.
+
+  *The argument*
+
+  *Step 1.* There is a total computable $d$ such that $\varphi_{d(x)}=\varphi_{\varphi_x(x)}$ whenever $\varphi_x(x)$ is defined. The partial function $(x,y)\mapsto\varphi_{\varphi_x(x)}(y)$ is computable. Use part (b) of [[logic.diagonal.universal]].
+
+  *Step 2.* Part (a) holds. The function $x\mapsto f(d(x))$ is total and computable, so it is $\varphi_v$ for some $v$. Let $e=d(v)$. Then $\varphi_e=\varphi_{d(v)}=\varphi_{\varphi_v(v)}=\varphi_{f(d(v))}=\varphi_{f(e)}$.
+
+  *Step 3.* Part (b) holds. By [[logic.diagonal.universal]] there is a total computable $s$ with $\varphi_{s(x)}(y)=g(x,y)$. By (a) there is $e$ with $\varphi_e=\varphi_{s(e)}$, so $\varphi_e(y)=g(e,y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.recursion-theorem
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Turn a parameter into a part of a program.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a total computable $d$ such that $\varphi_{d(x)}=\varphi_{\varphi_x(x)}$ whenever $\varphi_x(x)$
+    is defined.
+  title: The diagonal
+- id: s2
+  output: Part (a) holds.
+  title: A fixed point
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The second form
+  after:
+  - s2

@@ -1,0 +1,31 @@
+id: logic.diagonal.quine
+kind: example
+cluster: logic-diagonal
+status: draft
+title: A program that prints itself
+gist: There is a program whose output is its own text, and one can write it down.
+body: |-
+  *By the theorem*
+
+  Let $g(x,y)=x$. By [[logic.diagonal.recursion-theorem]] there is $e$ with $\varphi_e(y)=e$ for all $y$. This program ignores its input and prints its own number.
+
+  *In words*
+
+  The proof of the theorem contains a recipe. In ordinary language it looks like this.
+
+  Write the following text twice, the second time in quotation marks: "Write the following text twice, the second time in quotation marks:"
+
+  Whoever obeys the instruction writes down exactly the instruction. The first half acts, and the second half is the material on which it acts. In the proof the number $v$ plays both parts: $d(v)$ is made from the program $v$, applied to $v$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: read
+  reason: Know that programs can use their own number.
+parts:
+- id: by-the-theorem
+  title: By the theorem
+- id: in-words
+  title: In words

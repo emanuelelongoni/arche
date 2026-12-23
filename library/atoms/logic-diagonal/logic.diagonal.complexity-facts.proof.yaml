@@ -1,0 +1,45 @@
+id: logic.diagonal.complexity-facts.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: The first word that needs a long description
+gist: Counting shows that long descriptions are common, but a program that finds one would describe it briefly.
+body: |-
+  *The idea*
+
+  "The first word that cannot be described with fewer than a million letters" is a short description. If $C$ were computable, this would be a contradiction.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $V=V_e$ for some $e$. So $U(1^e0w)=V(w)$, and $c=e+1$ is suitable. For the last claim take $V(w)=w$.
+
+  *Step 2.* Part (b) holds. There are $1+2+\cdots+2^{n-k-1}=2^{n-k}-1$ words of length less than $n-k$. Each is a description of at most one word.
+
+  *Step 3.* Part (c) holds. Suppose $C$ is computable. For $n\ge1$ let $V$ send the binary expansion of $n$ to the first word $x$, in a fixed computable order of all words, with $C(x)\ge n$. Such a word exists by (b) with $k=0$. Then $V$ is computable. The binary expansion of $n$ has a length of at most $1+\log_2n$. So by (a) $n\le C(x)\le1+\log_2n+c$ for all $n\ge1$. This is false for large $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.complexity-facts
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Find each function in the list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Every method of description
+- id: s2
+  output: Part (b) holds.
+  title: Counting
+- id: s3
+  output: Part (c) holds.
+  title: A paradox
+  after:
+  - s1
+  - s2

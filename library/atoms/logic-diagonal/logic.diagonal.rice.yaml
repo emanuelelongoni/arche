@@ -1,0 +1,18 @@
+id: logic.diagonal.rice
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Rice's theorem
+gist: Nothing about what programs do can be decided by looking at them.
+body: |-
+  Let $S\subseteq\mathbb N$ be a decidable set with this property: if $\varphi_e=\varphi_{e'}$ and $e\in S$, then $e'\in S$. Then $S=\varnothing$ or $S=\mathbb N$.
+
+  For example, no program can decide for all $e$ whether $\varphi_e$ is total, whether it has the value $0$ somewhere, or whether it is equal to a given computable function.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.halting
+  capability: read
+  reason: Know the halting problem.

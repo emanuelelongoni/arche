@@ -1,0 +1,43 @@
+id: logic.diagonal.universal.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Programs are finite expressions
+gist: An expression can be coded by a number, and its evaluation with a bounded amount of time is primitive recursive.
+body: |-
+  *The idea*
+
+  A computable function is described by a finite expression that says how it is built. Expressions can be numbered. To evaluate one, simply follow it. A clock takes care that each evaluation ends.
+
+  *The argument*
+
+  *Step 1.* The computable partial functions $\mathbb N\rightharpoonup\mathbb N$ are described by finite expressions with numbers $e$, so that the parts of an expression have smaller numbers. Work with functions of one variable and represent several variables by pairs. The basic expressions stand for $0$, for $n\mapsto n+1$ and for the two coordinates of a pair. From expressions $a$ and $b$ one builds expressions for the pairing $x\mapsto(a(x),b(x))$, the composition, the primitive recursion and the search. Give the basic expressions the numbers $0$ to $3$, and give the $i$-th construction from expressions with the numbers $a$ and $b$ the number $4+4\langle a,b\rangle+i$ with $i\in\{0,1,2,3\}$, where $\langle a,b\rangle\ge a,b$ is the number of the pair. The search uses only $a$. Every number belongs to an expression, and the functions of these expressions are all computable functions of one variable.
+
+  *Step 2.* Part (a) holds. Define $T(e,x,t)$ by recursion on $t$ and, for fixed $t$, on $e$. Let $T(e,x,0)=0$, and let $T(e,x,t)=0$ if $x\ge t$. Otherwise follow the expression $e$. For the parts use $T$ with the same $t$. In a primitive recursion and in a search, go from one stage to the next by using the same expression $e$ with the bound $t-1$. For a fixed $t$ only the values for smaller $t$ and for smaller $e$ are needed, so $T$ is primitive recursive. If a value is found with the bound $t$, the same value is found with every larger bound. A computation that ends uses finitely many numbers and stages, so it is found for some $t$. So $\varphi_e(x)$ is obtained by searching for the least $t$ with $T(e,x,t)>0$.
+
+  *Step 3.* Part (b) holds. There is an expression $a$ with $a(\langle x,y\rangle)=g(x,y)$. For each $x$ there is an expression $c_x$ for the constant function $x$, which is built from $c_{x-1}$ by composition with $n\mapsto n+1$. So its number is a computable function of $x$. The expression "first form the pair of $c_x$ and the identity, then apply $a$" has a number $s(x)$ that is computed from $c_x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.universal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The computable partial functions $\mathbb N\rightharpoonup\mathbb N$ are described by finite expressions
+    with numbers $e$, so that the parts of an expression have smaller numbers.
+  title: Codes
+- id: s2
+  output: Part (a) holds.
+  title: Evaluation with a clock
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Build in an input
+  after:
+  - s1

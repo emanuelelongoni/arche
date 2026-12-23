@@ -1,0 +1,46 @@
+id: logic.diagonal.ackermann.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Every loop costs one level
+gist: Each construction of a primitive recursive function raises the level of its bound by a fixed amount.
+body: |-
+  *The idea*
+
+  The function $A(m,\cdot)$ repeats $A(m-1,\cdot)$ again and again. So one level more is as strong as one more loop. A primitive recursive function has a fixed number of loops, but $A$ itself uses all levels.
+
+  *The argument*
+
+  *Step 1.* $A(m,n)>n$; $A$ increases strictly in $n$ and does not decrease in $m$; and $A(m,n+1)\le A(m+1,n)$. The first two claims for $n$ follow by induction on $m$ and then on $n$: $A(m+1,n+1)=A(m,A(m+1,n))>A(m+1,n)$, and so $A(m+1,n)\ge A(m+1,0)+n=A(m,1)+n>n$. For the last claim use induction on $n$. For $n=0$ we have equality. Since $A(m+1,n)\ge n+1$, and even $A(m+1,n)\ge A(m,n+1)\ge n+2$, we get $A(m+1,n+1)=A(m,A(m+1,n))\ge A(m,n+2)$. In particular $A(m,n)\le A(m,n+1)\le A(m+1,n)$.
+
+  *Step 2.* Part (a) holds. Let $C$ be the class of all functions with such a bound. The basic functions are bounded by $A(1,\cdot)$, because $A(1,n)=n+2$. *Composition:* if the inner functions are bounded by $A(l,n)$ and the outer one by $A(m,\cdot)$, where $n$ is the largest argument, we may take $l=m$ by increasing the smaller level. Then the result is less than $A(m,A(m,n))\le A(m,A(m+1,n))=A(m+1,n+1)\le A(m+2,n)$. *Primitive recursion:* let $f(x,0)=g(x)$ and $f(x,i+1)=h(x,i,f(x,i))$, with $g$ and $h$ bounded at the level $m$, and let $z$ be the largest entry of $x$. By induction on $i$ we have $f(x,i)<A(m+1,z+i)$. For $i=0$ this is clear. For $i+1$ the largest argument of $h$ is at most $A(m+1,z+i)-1$, or $z$ or $i$, which are smaller than $A(m+1,z+i)$. So $f(x,i+1)<A(m,A(m+1,z+i))=A(m+1,z+i+1)$. Finally $z+i\le2n+3=A(2,n)$ for the largest argument $n$ of $f$. So $f$ is bounded by a composition of $A(m+1,\cdot)$ and $A(2,\cdot)$, which is bounded by one level.
+
+  *Step 3.* Part (b) holds. If $A$ were primitive recursive, then so would be $f(n)=A(n,n)$. By (a) there is $m$ with $A(n,n)<A(m,n)$ for all $n$, which is false for $n=m$. But $A$ is computable. The value $A(m,n)$ is found by the following rule for finite lists: replace the last two entries $m,n$ by $n+1$ if $m=0$, by $m-1,1$ if $m>0$ and $n=0$, and by $m-1,m,n-1$ otherwise. One step is primitive recursive, and one searches for the number of steps after which a single number is left. This always happens, by induction on $m$ and then on $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.ackermann
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Recognise that the function is computable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A(m,n)>n$; $A$ increases strictly in $n$ and does not decrease in $m$; and $A(m,n+1)\le A(m+1,n)$.
+  title: Rules for the function
+- id: s2
+  output: Part (a) holds.
+  title: Levels
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Conclusion
+  after:
+  - s2

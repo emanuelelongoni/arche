@@ -1,0 +1,16 @@
+id: logic.diagonal.inseparable
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Two sets that no program can tell apart
+gist: There are two disjoint listable sets such that every decidable set makes a mistake about one of them.
+body: Let $A$ be the set of all $e$ with $\varphi_e(e)=0$, and $B$ the set of all $e$ with $\varphi_e(e)=1$. Both
+  sets are listable and they are disjoint. There is no decidable set $C$ with $A\subseteq C$ and $B\cap C=\varnothing$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know listable and decidable sets.

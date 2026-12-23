@@ -1,0 +1,37 @@
+id: x.logic.diagonal.decidable-part.solution
+kind: solution
+cluster: logic-diagonal
+status: draft
+title: Keep only the records
+gist: If a list is increasing, one knows when to stop waiting.
+body: |-
+  *The answer*
+
+  Take those members of the list that are larger than all chosen before.
+
+  *The argument*
+
+  Let $S$ be the set of values of a total computable $f$.
+
+  *Step 1.* There is a total computable $g$ with $g(0)<g(1)<\cdots$ and values in $S$. Let $g(0)=f(0)$, and let $g(n+1)=f(m)$ for the least $m$ with $f(m)>g(n)$. There is such an $m$, because $S$ is infinite.
+
+  *Step 2.* The set $D$ of values of $g$ is infinite and decidable. Since $g(n)\ge n$, a number $x$ belongs to $D$ exactly if it is one of $g(0),\ldots,g(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.logic.diagonal.decidable-part
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a total computable $g$ with $g(0)<g(1)<\cdots$ and values in $S$.
+  title: An increasing list
+- id: s2
+  output: The set $D$ of values of $g$ is infinite and decidable.
+  title: It can be decided
+  after:
+  - s1

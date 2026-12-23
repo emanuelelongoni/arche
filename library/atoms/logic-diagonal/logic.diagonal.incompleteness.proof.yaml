@@ -1,0 +1,58 @@
+id: logic.diagonal.incompleteness.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Proofs would list what cannot be listed
+gist: If all true sentences of this kind were provable, searching for proofs would list the programs that do not
+  stop.
+body: |-
+  *The idea*
+
+  A proof can be found by a search. A true sentence without a proof is a truth that no search finds.
+
+  *The argument*
+
+  Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined.
+
+  *Step 1.* The set $P$ of all $e$ for which $\nu(e)$ is provable is listable, and $P\subseteq\mathbb N\setminus K$. The provable sentences are the domain of a computable partial function $g$ by [[logic.diagonal.listable]]. So $P$ is the domain of $g\circ\nu$. If $\nu(e)$ is provable, it is true, so $e\notin K$.
+
+  *Step 2.* There is $e\notin K$ with $e\notin P$. By [[logic.diagonal.halting-listable]] $\mathbb N\setminus K$ is not listable. So $P\ne\mathbb N\setminus K$. For such $e$ the sentence $\nu(e)$ is true but not provable. $\blacksquare$
+
+  *Remarks*
+
+  One can even name such an $e$. Let $\varphi_e=g\circ\nu$ with the function $g$ of the proof. If $\varphi_e(e)$ were defined, $\nu(e)$ would be provable and so true, and $\varphi_e(e)$ would not be defined. So $\varphi_e(e)$ is not defined, $\nu(e)$ is true, and it is not provable. The sentence $\nu(e)$ says of itself, in a sense, that it is not provable. To apply the result to a theory of arithmetic one has to express in its language that a computation ends. This work is not done here.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.incompleteness
+requires:
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Know that the complement of K is not listable.
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Recognise a listable set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $P$ of all $e$ for which $\nu(e)$ is provable is listable, and $P\subseteq\mathbb N\setminus K$.
+  title: The provable sentences
+- id: s2
+  output: There is $e\notin K$ with $e\notin P$.
+  title: One that is missing
+  after:
+  - s1
+hypotheses:
+- hypothesis: The provable sentences are listable.
+  used_in:
+  - s1
+- hypothesis: Provable sentences are true.
+  used_in:
+  - s1

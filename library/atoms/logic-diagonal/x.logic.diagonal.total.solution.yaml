@@ -1,0 +1,40 @@
+id: x.logic.diagonal.total.solution
+kind: solution
+cluster: logic-diagonal
+status: draft
+title: A new diagonal and an old one
+gist: A list of all total programs would allow a new one, and a list of the others would solve the halting problem.
+body: |-
+  *The answer*
+
+  For $T$ change the diagonal of a list. For the complement of $T$ use the complement of $K$.
+
+  *The argument*
+
+  *Step 1.* $T$ is not listable. It is not empty. If $T$ is the set of values of a total computable $g$, then $h(n)=\varphi_{g(n)}(n)+1$ is total and computable. So $h=\varphi_{g(n)}$ for some $n$, and $h(n)=\varphi_{g(n)}(n)=h(n)-1$, a contradiction.
+
+  *Step 2.* The complement of $T$ is not listable. By [[logic.diagonal.universal]] there is a total computable $s$ with $\varphi_{s(x)}(y)=\varphi_x(x)$ for all $x,y$. Then $s(x)\notin T$ exactly if $x\notin K$. If the complement of $T$ is the domain of a computable $g$, then the complement of $K$ is the domain of $g\circ s$, against [[logic.diagonal.halting-listable]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.logic.diagonal.total
+requires:
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Know that the complement of K is not listable.
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Build an input into a program.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is not listable.
+  title: The total programs
+- id: s2
+  output: The complement of $T$ is not listable.
+  title: The others

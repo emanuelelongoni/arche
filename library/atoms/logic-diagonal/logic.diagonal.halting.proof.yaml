@@ -1,0 +1,32 @@
+id: logic.diagonal.halting.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: A program that does the opposite
+gist: From a decision one could build a program that stops exactly when it does not stop.
+body: |-
+  *The idea*
+
+  Write a table with a row for each program and a column for each input. Change the diagonal. The changed diagonal is not a row. If $K$ were decidable, it would be one.
+
+  *The argument*
+
+  *Step 1.* $K$ is not decidable. Otherwise let $g(x)$ be undefined for $x\in K$ and $g(x)=0$ for $x\notin K$. This partial function is computable: decide whether $x\in K$; if so, search for an $n$ with $n+1=0$. So $g=\varphi_e$ for some $e$. If $e\in K$, then $\varphi_e(e)$ is defined, but $g(e)$ is not. If $e\notin K$, then $g(e)=0$ is defined, but $\varphi_e(e)$ is not. Both are impossible. If one could decide for all $e$ and $x$ whether $\varphi_e(x)$ is defined, one could do so for $x=e$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.halting
+requires:
+- atom: logic.diagonal.universal
+  capability: apply
+  reason: Find the program in the list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $K$ is not decidable.
+  title: The opposite program

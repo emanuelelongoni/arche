@@ -1,0 +1,34 @@
+id: logic.diagonal.russell.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Does it contain itself?
+gist: If the new set belonged to the old one, it would contain itself exactly if it did not.
+body: |-
+  *The idea*
+
+  This is the diagonal of the table that says which element of $A$ belongs to which.
+
+  *The argument*
+
+  *Step 1.* The set $R$ is not an element of $A$. Suppose $R\in A$. By definition an element $x$ of $A$ belongs to $R$ exactly if $x\notin x$. For $x=R$ this says that $R\in R$ exactly if $R\notin R$, which is impossible. $\blacksquare$
+
+  *Remarks*
+
+  Russell found this in 1901 as a contradiction in the assumption that every property defines a set. In today's set theory a property only selects a part of a given set. So the contradiction becomes a theorem.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.russell
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $R$ is not an element of $A$.
+  title: Ask about the set itself

@@ -1,0 +1,22 @@
+id: logic.diagonal.tarski
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Truth cannot be expressed
+gist: A language that can speak about its own sentences cannot contain a formula for being true.
+body: |-
+  Let $F_0,F_1,F_2,\ldots$ be a list whose members we call formulas. For all $i,n\in\mathbb N$ let $F_i(n)$ be a sentence, which is either true or not true, and let $\ulcorner F_i(n)\urcorner\in\mathbb N$ be its number, where different sentences have different numbers. A set $S\subseteq\mathbb N$ is called *expressible* if there is $i$ such that for all $n$ the sentence $F_i(n)$ is true exactly if $n\in S$. Suppose:
+
+  the complement of an expressible set is expressible;
+
+  if $S$ is expressible, then so is the set of all $n$ with $\ulcorner F_n(n)\urcorner\in S$.
+
+  Then the set of the numbers of all true sentences is not expressible.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: read
+  reason: Know the diagonal argument.

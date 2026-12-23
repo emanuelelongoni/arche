@@ -73,4 +73,6 @@ lean:
     d = D(Γ) is the least value of the relative entropy on Γ, and the interior is taken in the simplex. The proof
     follows the three steps: the product H of the quotients p*/q with expectation 1 (computed as a sum over all
     sequences of length n), the points between p* and an interior point without zeros, and the limit. The lower
-    bound of Sanov''s theorem for a set with an interior point is proved in Types.lean by the method of types.'
+    bound of Sanov''s theorem for a set with an interior point is proved in Types.lean by the method of types.
+    The limit is written with the real logarithm of Mathlib, which has the value 0 at 0. This changes nothing: the proof
+    shows from the lower bound that the probabilities are positive for all large n, so the limit is that of the atom.'

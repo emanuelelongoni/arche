@@ -1,0 +1,29 @@
+id: top.symbolic.language
+kind: statement
+cluster: top-symbolic
+status: draft
+title: A subshift and its words
+gist: A subshift is given by the words that are forbidden in it, and its entropy is the growth rate of the number
+  of allowed words.
+body: |-
+  Let $A$ be a finite nonempty set. For a set $\mathcal F$ of words over $A$ let $X_{\mathcal F}$ be the set of all $x\in A^{\mathbb Z}$ in which no member of $\mathcal F$ occurs.
+
+  (a) Each $X_{\mathcal F}$ is a subshift. For each subshift $X$ we have $X=X_{\mathcal F}$, where $\mathcal F$ is the set of all words that are not in $L(X)$. So two subshifts with the same language are equal.
+
+  (b) Let $X$ be a subshift that is not empty. Then the limit
+  $$h(X)=\lim_{n\to\infty}\frac{\ln|L_n(X)|}n$$
+  exists, and it is the infimum of these numbers: $h(X)=\inf_{n\ge1}\frac{\ln|L_n(X)|}n$. It is called the *entropy* of $X$.
+
+  (c) For $n\ge1$ there are at most $|L_n(X)|\le|A|^n$ sequences $x\in X$ with $\sigma^n(x)=x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know subshifts and their languages.
+relations:
+- relation: illuminates
+  target: top.dynamics.entropy
+  reason: There the same growth rate is the topological entropy of the shift on sequences with a beginning.

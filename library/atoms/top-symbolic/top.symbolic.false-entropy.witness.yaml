@@ -1,0 +1,27 @@
+id: top.symbolic.false-entropy.witness
+kind: witness
+cluster: top-symbolic
+status: draft
+title: Ones at equal distances
+gist: For each period there is a sequence with a single one in each period, and together these sequences have very
+  few words.
+body: |-
+  Let $X$ be the set of all $x\in\{0,1\}^{\mathbb Z}$ for which the set $E(x)=\{i:x_i=1\}$ is empty, has one element, or is $a+q\mathbb Z$ for some $a\in\mathbb Z$ and $q\ge1$. Clearly $\sigma(X)=X$. The set $X$ is closed: let $x$ be a limit of members of $X$ and suppose that $E(x)$ has at least two elements. Let $i<j$ be two successive ones. Every member $y$ of $X$ that is close enough to $x$ has successive ones at $i$ and $j$, so $E(y)=i+(j-i)\mathbb Z$. So $x$ is this sequence.
+
+  A word of length $n\ge1$ in a member of $X$ contains no $1$, or one $1$, or it is determined by the places of its first two ones. So $|L_n(X)|\le1+n+n^2$, and $h(X)=0$. But for each $q\ge1$ the sequence with ones exactly at the multiples of $q$ is periodic with the least period $q$. So there are infinitely many periodic points in $X$.
+
+  *What is true*
+
+  By [[top.symbolic.language]] for each $n$ there are at most $|L_n(X)|$ sequences $x\in X$ with $\sigma^n(x)=x$, whatever the entropy is. For $h(X)=0$ their number grows more slowly than $e^{\varepsilon n}$ for every $\varepsilon>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.symbolic.false-entropy
+requires:
+- atom: top.symbolic.language
+  capability: explain
+  reason: Compare with the bound for each single period.
+parts:
+- id: what-is-true
+  title: What is true

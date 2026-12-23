@@ -1,0 +1,64 @@
+id: top.symbolic.sturmian.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Intervals on a circle
+gist: The word of length n at some place is determined by the interval that contains a point of the circle, and
+  there are exactly n plus one intervals.
+body: |-
+  *The idea*
+
+  Let $\theta_k$ be the fractional part of $k\alpha+\beta$. The word at the place $k$ depends only on $\theta_k$, and it changes when $\theta$ passes one of $n$ points.
+
+  *The argument*
+
+  For a real number $t$ let $\{t\}=t-\lfloor t\rfloor$.
+
+  *Step 1.* We have $x_n\in\{0,1\}$, and part (b) holds. The sum $s(k,n)$ is $\lfloor(k+n)\alpha+\beta\rfloor-\lfloor k\alpha+\beta\rfloor$. The difference of two integer parts differs from the difference $n\alpha$ of the numbers by less than $1$. For $n=1$ this gives $-1<x_k-\alpha<1$, so $x_k$ is an integer between $-1$ and $2$, without the ends. In an open interval of length $2$ with the centre $n\alpha$, which is not an integer for $n\ge1$, there are exactly two integers, and they are neighbours.
+
+  *Step 2.* Let $n\ge1$ and $0\le\theta<1$, and let $w(\theta)$ be the word with the letters $\lfloor(i+1)\alpha+\theta\rfloor-\lfloor i\alpha+\theta\rfloor$ for $0\le i<n$; then $w$ takes exactly $n+1$ different values, each on an interval $[c,c')$ with $c<c'$. The word determines the numbers $\lfloor i\alpha+\theta\rfloor$ for $1\le i\le n$ and is determined by them, because $\lfloor\theta\rfloor=0$. The number $\lfloor i\alpha+\theta\rfloor$ is $\lfloor i\alpha\rfloor$ for $\theta<c_i$ and $\lfloor i\alpha\rfloor+1$ for $\theta\ge c_i$, where $c_i=1-\{i\alpha\}$. The numbers $c_1,\ldots,c_n$ lie between $0$ and $1$ and are different, because $\alpha$ is irrational. They divide $[0,1)$ into $n+1$ intervals. On each one $w$ is constant, and for two different intervals some $c_i$ lies between them, so the words are different.
+
+  *Step 3.* Part (a) holds. The word $x_kx_{k+1}\cdots x_{k+n-1}$ is $w(\{k\alpha+\beta\})$, because the integer $\lfloor k\alpha+\beta\rfloor$ cancels. So $p_x(n)\le n+1$. The points $\{k\alpha+\beta\}$ with $k\ge0$ are dense in $[0,1)$, since $\alpha$ is irrational. So each of the $n+1$ intervals contains one of them. Hence $p_x(n)=n+1$. For $n=0$ both sides are $1$.
+
+  *Step 4.* Part (c) holds. By (a) $p_x$ is not bounded. By [[top.symbolic.morse-hedlund]] $x$ is not periodic from any place on, and all sequences with this property have at least $n+1$ words of length $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.sturmian
+requires:
+- atom: top.symbolic.morse-hedlund
+  capability: apply
+  reason: Exclude sequences that are periodic in the end.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x_n\in\{0,1\}$, and part (b) holds.
+  title: The number of ones
+- id: s2
+  output: Let $n\ge1$ and $0\le\theta<1$, and let $w(\theta)$ be the word with the letters $\lfloor(i+1)\alpha+\theta\rfloor-\lfloor
+    i\alpha+\theta\rfloor$ for $0\le i<n$; then $w$ takes exactly $n+1$ different values, each on an interval $[c,c')$
+    with $c<c'$.
+  title: Words and intervals
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Every interval is visited
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Not periodic
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s2
+  - s3
+  - s4

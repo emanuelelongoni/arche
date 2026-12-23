@@ -1,0 +1,39 @@
+id: top.symbolic.strong-shift.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Regroup the steps
+gist: Walk alternately along edges of two kinds, and group the steps in pairs in one way or in the other.
+body: |-
+  *The idea*
+
+  A walk $\ldots r_0s_0r_1s_1\ldots$ can be read as the sequence of the pairs $r_ks_k$ or of the pairs $s_kr_{k+1}$.
+
+  *The argument*
+
+  *Step 1.* If $M=RS$ and $N=SR$, then $X_M$ and $X_N$ are conjugate. Let $I$ and $J$ be the index sets of $M$ and $N$, which we take to be disjoint. Draw $R_{ij}$ edges from $i\in I$ to $j\in J$, called $R$-edges, and $S_{ji}$ edges from $j$ to $i$, called $S$-edges. The number of the pairs $rs$ of an $R$-edge $r$ from $i$ to some $j$ and an $S$-edge $s$ from this $j$ to $i'$ is $\sum_jR_{ij}S_{ji'}=M_{ii'}$. So we may take these pairs as the edges in the graph of $M$. In the same way we take the pairs $sr$ of an $S$-edge and an $R$-edge that begins at its end as the edges in the graph of $N$. A member of $X_M$ is a sequence $(r_ks_k)_k$ in which the end of $s_k$ is the beginning of $r_{k+1}$. Let $\varphi$ carry it to the sequence $(s_kr_{k+1})_k$. This is a member of $X_N$. The map $\varphi$ is continuous and commutes with the shift, as the new member with the number $k$ depends only on the old ones with the numbers $k$ and $k+1$. The inverse map carries $(s_kr_{k+1})_k$ to $(r_ks_k)_k$, and it is continuous for the same reason.
+
+  *Step 2.* Parts (a) and (b) hold. Compositions of conjugacies are conjugacies, so (a) follows from Step 1 along the chain. A different choice of the names of the edges changes an edge shift by a conjugacy. For (b) it is enough to consider one step: $\operatorname{tr}(RS)^n=\operatorname{tr}\bigl(R\,(SR)^{n-1}S\bigr)=\operatorname{tr}\bigl((SR)^{n-1}SR\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.strong-shift
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $M=RS$ and $N=SR$, then $X_M$ and $X_N$ are conjugate.
+  title: One step of the chain
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Chains and traces
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ and $S$ have nonnegative integers as entries.
+  used_in:
+  - s1

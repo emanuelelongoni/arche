@@ -1,0 +1,61 @@
+id: top.symbolic.sofic.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: The graph of futures
+gist: The possible futures of a word depend only on the places where a labelled path can end, and conversely the
+  sets of futures are the vertices of a graph.
+body: |-
+  *The idea*
+
+  A labelled path is a memory with finitely many states. For the future only the present state matters.
+
+  *The argument*
+
+  For the empty subshift all three conditions hold, with an empty graph. Let $X$ be nonempty. Then the empty word lies in $L(X)$.
+
+  *Step 1.* Condition (a) implies (b). By [[top.symbolic.edge-shifts]] we may assume that $\varphi:X_M\to X$ is a factor map from an edge shift. By [[top.symbolic.hedlund]] it is given by $\Phi$ on windows of length $2r+1$. Let $G$ be the graph whose edges are the paths $u\in L_{2r+1}(X_M)$ and whose vertices are, for $r\ge1$, the words of length $2r$ that occur at the beginning or at the end of these. The edge $u$ goes from its first $2r$ letters to its last $2r$ letters. For $r=0$ take the graph of $X_M$ itself. The walks in $G$ are the sequences $(x_{[k-r,k+r]})_k$ with $x\in X_M$, because being in $X_M$ is a condition on words of length $2$. With the labels $\ell(u)=\Phi(u)$ the walks give exactly the sequences $\varphi(x)$.
+
+  *Step 2.* Condition (b) implies (a). The map $(e_k)\mapsto(\ell(e_k))$ on the edge shift of the graph is continuous, commutes with the shift and has the image $X$.
+
+  *Step 3.* Condition (b) implies (c). Remove all edges that do not occur in a doubly infinite walk. This does not change $X$, and now every path is a part of a doubly infinite walk: each of its edges occurs in one, so its first edge can be preceded and its last edge can be continued without end. So $L(X)$ is the set of the labels of paths. For $w\in L(X)$ let $E(w)$ be the set of the vertices at which a path with the label $w$ ends, and for the empty word the set of all vertices. Then $v\in F(w)$ exactly if a path with the label $v$ begins at a vertex in $E(w)$. So $F(w)$ is determined by $E(w)$, and there are only finitely many sets of vertices.
+
+  *Step 4.* Condition (c) implies (b). Let the vertices be the sets $F(w)$ with $w\in L(X)$. For each letter $a$ with $a\in F(w)$ let there be an edge from $F(w)$ to $F(wa)$ with the label $a$. This makes sense, because $F(wa)=\{v:av\in F(w)\}$ depends only on $F(w)$ and $a$. So the graph is finite. A path with the label $v$ that begins at $F(w)$ exists exactly if $wv\in L(X)$. So labels of paths lie in $L(X)$, because every part of a word in $L(X)$ is in $L(X)$. By [[top.symbolic.language]] the labels of doubly infinite walks lie in $X$. Conversely let $x\in X$. For each $n$ there is a path with the label $x_{[-n,n]}$ that begins at $F(\text{empty word})=L(X)$. Number its edges from $-n$ to $n$. As there are finitely many edges, one can choose an infinite set of $n$ for which the edges with the number $0$ agree, in it an infinite set for which the edges with the numbers $-1,0,1$ agree, and so on. In the limit this gives a doubly infinite walk with the label $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.sofic
+requires:
+- atom: top.symbolic.hedlund
+  capability: apply
+  reason: Describe a factor map by a window.
+- atom: top.symbolic.edge-shifts
+  capability: apply
+  reason: Replace a shift of finite type by an edge shift.
+- atom: top.symbolic.language
+  capability: apply
+  reason: Recognise the members of a subshift by their words.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Condition (a) implies (b).
+  title: From a factor to a graph
+- id: s2
+  output: Condition (b) implies (a).
+  title: From a graph to a factor
+- id: s3
+  output: Condition (b) implies (c).
+  title: From a graph to finitely many futures
+- id: s4
+  output: Condition (c) implies (b).
+  title: From futures to a graph
+hypotheses:
+- hypothesis: The graph is finite.
+  used_in:
+  - s2
+  - s3

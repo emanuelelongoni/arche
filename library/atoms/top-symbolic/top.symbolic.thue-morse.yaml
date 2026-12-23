@@ -1,0 +1,22 @@
+id: top.symbolic.thue-morse
+kind: statement
+cluster: top-symbolic
+status: draft
+title: The Thue–Morse sequence
+gist: The parities of the binary digit sums form a sequence in which no word is ever repeated three times in a row.
+body: |-
+  For $n\ge0$ let $t_n\in\{0,1\}$ be the parity of the number of ones in the binary representation of $n$. So $t=0110\,1001\,1001\,0110\ldots$
+
+  (a) $t$ is fixed by the substitution $\zeta(0)=01$, $\zeta(1)=10$. Both letters have the frequency $\frac12$, uniformly, and every word in $t$ occurs in every sufficiently long word of $t$.
+
+  (b) There are no $i\ge0$ and $q\ge1$ with $t_{k+q}=t_k$ for all $k$ with $i\le k\le i+q$. So no word of the form $www$ with a nonempty $w$ occurs in $t$.
+
+  (c) $t$ is not periodic from any place on.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.substitution
+  capability: read
+  reason: Know substitutions and their fixed sequences.

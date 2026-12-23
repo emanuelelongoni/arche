@@ -1,0 +1,21 @@
+id: top.symbolic.hedlund
+kind: statement
+cluster: top-symbolic
+status: draft
+title: The theorem of Curtis, Hedlund and Lyndon
+gist: A continuous map between subshifts that commutes with the shift looks only at a window of fixed length.
+body: |-
+  Let $X\subseteq A^{\mathbb Z}$ and $Y\subseteq B^{\mathbb Z}$ be subshifts. A map $\varphi:X\to Y$ is a *block code* if there are $r\ge0$ and a map $\Phi:L_{2r+1}(X)\to B$ with
+  $$\varphi(x)_i=\Phi(x_{i-r}\,x_{i-r+1}\cdots x_{i+r})\qquad\text{for all }x\in X\text{ and }i\in\mathbb Z.$$
+
+  (a) A map $\varphi:X\to Y$ is a block code if and only if it is continuous and $\varphi\circ\sigma=\sigma\circ\varphi$.
+
+  (b) If $\varphi$ is a bijective block code, then $\varphi^{-1}$ is a block code too. So bijective block codes are the same as conjugacies.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know subshifts and maps between them.

@@ -1,0 +1,50 @@
+id: top.symbolic.hedlund.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Uniform continuity at the place zero
+gist: On a compact space the member at the place zero depends on a window of bounded size, and the shift carries
+  this to all places.
+body: |-
+  *The idea*
+
+  The map $x\mapsto\varphi(x)_0$ has values in a finite set. A continuous map of this kind on a compact metric space is constant on small balls of a fixed radius, and such balls are given by windows.
+
+  *The argument*
+
+  *Step 1.* A block code is continuous and commutes with the shift. If $x$ and $y$ agree on $[-n-r,n+r]$, then $\varphi(x)$ and $\varphi(y)$ agree on $[-n,n]$. And $\varphi(\sigma(x))_i=\Phi(x_{i+1-r}\cdots x_{i+1+r})=\varphi(x)_{i+1}$.
+
+  *Step 2.* If $\varphi$ is continuous and commutes with the shift, then it is a block code. The space $X$ is compact, as a closed subset of $A^{\mathbb Z}$. So $\varphi$ is uniformly continuous. Hence there is $r\ge0$ such that $\varphi(x)_0=\varphi(y)_0$ for all $x,y\in X$ that agree on $[-r,r]$. So $\varphi(x)_0=\Phi(x_{[-r,r]})$ with a map $\Phi:L_{2r+1}(X)\to B$. For $i\in\mathbb Z$ we have $\varphi(x)_i=\sigma^i(\varphi(x))_0=\varphi(\sigma^i(x))_0=\Phi(x_{[i-r,i+r]})$.
+
+  *Step 3.* Part (b) holds. By Step 1 $\varphi$ is continuous. A continuous bijection from a compact space to a metric space has a continuous inverse. From $\varphi\circ\sigma=\sigma\circ\varphi$ we get $\sigma\circ\varphi^{-1}=\varphi^{-1}\circ\sigma$. Use Step 2 for $\varphi^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.hedlund
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A block code is continuous and commutes with the shift.
+  title: Block codes are continuous
+- id: s2
+  output: If $\varphi$ is continuous and commutes with the shift, then it is a block code.
+  title: A window for the place zero
+- id: s3
+  output: Part (b) holds.
+  title: Inverse maps
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varphi\circ\sigma=\sigma\circ\varphi$.
+  used_in:
+  - s2

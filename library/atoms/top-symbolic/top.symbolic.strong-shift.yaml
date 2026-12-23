@@ -1,0 +1,27 @@
+id: top.symbolic.strong-shift
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Strong shift equivalence
+gist: If a matrix is a product and the other one is the product in the opposite order, the two edge shifts are conjugate.
+body: |-
+  Let $M$ and $N$ be square matrices of nonnegative integers, perhaps of different sizes. They are *elementary strong shift equivalent* if there are matrices $R$ and $S$ of nonnegative integers with $M=RS$ and $N=SR$. They are *strong shift equivalent* if they are connected by a finite chain of matrices in which neighbours are elementary strong shift equivalent.
+
+  (a) If $M$ and $N$ are strong shift equivalent, then $X_M$ and $X_N$ are conjugate.
+
+  (b) Then also $\operatorname{tr}M^n=\operatorname{tr}N^n$ for all $n\ge1$.
+
+  *Without proof*
+
+  (Williams) The converse of (a) is true for matrices without zero rows and zero columns: if $X_M$ and $X_N$ are conjugate, then $M$ and $N$ are strong shift equivalent. A weaker relation is *shift equivalence*: there are $l\ge1$ and nonnegative integer matrices $R,S$ with $MR=RN$, $SM=NS$, $M^l=RS$ and $N^l=SR$. It follows from strong shift equivalence, but Kim and Roush found matrices that are shift equivalent and not strong shift equivalent.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.finite-type
+  capability: read
+  reason: Know edge shifts.
+parts:
+- id: without-proof
+  title: Without proof

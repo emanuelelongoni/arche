@@ -1,0 +1,25 @@
+id: top.symbolic.sofic
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Sofic shifts
+gist: The factors of shifts of finite type are described by finite graphs with labels, and they can be recognised
+  by finitely many possible futures.
+body: |-
+  (Weiss) Let $X$ be a subshift over $A$. For $w\in L(X)$ let $F(w)=\{v:wv\in L(X)\}$, the set of the *futures* of $w$. The following are equivalent.
+
+  (a) $X$ is a factor of a shift of finite type.
+
+  (b) There are a finite directed graph and a map $\ell$ from its edges to $A$ such that $X$ is the set of all sequences $(\ell(e_k))_{k\in\mathbb Z}$ for doubly infinite walks $(e_k)$ in the graph.
+
+  (c) There are only finitely many different sets $F(w)$ with $w\in L(X)$.
+
+  A subshift with these properties is called *sofic*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.finite-type
+  capability: read
+  reason: Know shifts of finite type and graphs.

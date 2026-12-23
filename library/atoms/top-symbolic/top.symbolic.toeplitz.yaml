@@ -1,0 +1,25 @@
+id: top.symbolic.toeplitz
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Toeplitz sequences
+gist: If every single member of a sequence is repeated at regular distances, every word returns with bounded gaps,
+  but frequencies need a further condition.
+body: |-
+  Let $A$ be a finite set. A sequence $x\in A^{\mathbb N}$ is a *Toeplitz sequence* if for each $n\ge0$ there is $q\ge1$ with $x_{n+iq}=x_n$ for all $i\ge0$. For $q\ge1$ let $r_q$ be the number of the $n$ with $0\le n<q$ and $x_{n+iq}=x_n$ for all $i\ge0$.
+
+  (a) Every word $w$ that occurs in a Toeplitz sequence $x$ occurs in every word of a certain length $n_0$ of $x$.
+
+  (b) Suppose that for each $\varepsilon>0$ there is $q\ge1$ with $r_q\ge(1-\varepsilon)q$. Then each letter $a$ has a frequency $\nu_a$ in $x$, uniformly: for each $\varepsilon>0$ there is $n_0$ such that for all $n\ge n_0$ and $k\ge0$ the number of the letters $a$ in $x_k\cdots x_{k+n-1}$ differs from $n\nu_a$ by at most $\varepsilon n$.
+
+  (c) For $n\ge0$ let $x_n=0$ if the largest power of $2$ that divides $n+1$ has an even exponent, and $x_n=1$ otherwise. This is a Toeplitz sequence that satisfies the condition in (b). It is fixed by the substitution $0\mapsto01$, $1\mapsto00$, and the letter $0$ has the frequency $\frac23$.
+
+  A Toeplitz sequence with the property in (b) is called *regular*. There are Toeplitz sequences without frequencies, but we do not construct one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know words and sequences with a beginning.

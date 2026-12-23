@@ -1,0 +1,52 @@
+id: top.symbolic.edge-shifts.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Overlapping words
+gist: Read the sequence through a window that moves by one place, and two neighbouring windows overlap in all but
+  one letter.
+body: |-
+  *The idea*
+
+  Being allowed is a condition on windows of a fixed length. If the windows are the edges of a graph, the condition is built into the edges.
+
+  *The argument*
+
+  *Step 1.* Let $X$ be of finite type over $A$; then there is $m\ge1$ such that for every $m'\ge m$ a sequence $x\in A^{\mathbb Z}$ lies in $X$ if and only if all its words of length $m'+1$ lie in $L(X)$. Let $X=X_{\mathcal F}$ and $m\ge1$ be such that all members of $\mathcal F$ have at most the length $m+1$. If all words of length $m'+1$ of $x$ lie in $L(X)$, then no member of $\mathcal F$ occurs in $x$, because it would occur in one of these words. The other direction is clear. Conversely, a subshift for which such a number exists is of finite type, since one can forbid the finitely many words of length $m+1$ that are not in $L(X)$.
+
+  *Step 2.* Part (a) holds. Take $m$ as in Step 1. Let the vertices be the words of length $m$ over $A$ and the edges the words $u\in L_{m+1}(X)$, where $u$ goes from its first $m$ letters to its last $m$ letters. For $x\in X$ let $\varphi(x)_k=x_{[k,k+m]}$. This is a walk in the graph. The map $\varphi$ is continuous, injective and commutes with the shift. Let $(e_k)$ be any walk, and let $x_k$ be the first letter of $e_k$. As the last $m$ letters of $e_k$ are the first $m$ letters of $e_{k+1}$, we get $e_k=x_{[k,k+m]}$. So all words of length $m+1$ of $x$ lie in $L(X)$, and $x\in X$ by Step 1. So $\varphi$ is a bijection from $X$ to the edge shift. Use [[top.symbolic.hedlund]].
+
+  *Step 3.* Part (b) holds. Let $\varphi:Y\to X$ be a conjugacy, $X$ of finite type, and $m$ as in Step 1 for $X$. By [[top.symbolic.hedlund]] $\varphi$ and $\varphi^{-1}$ are block codes with windows $[-r,r]$, given by $\Phi$ and $\Psi$. Let $N=m+1+4r$, and let $y$ be a sequence whose words of length $N$ all lie in $L(Y)$. Then $x_i=\Phi(y_{[i-r,i+r]})$ is defined, and each word of length $m+1$ of $x$ is a word of $\varphi(y')$ for some $y'\in Y$. So $x\in X$. Moreover $\Psi(x_{[i-r,i+r]})$ depends only on $y_{[i-2r,i+2r]}$, which is a word of some $y'\in Y$. There it gives the member in the middle. So $\varphi^{-1}(x)=y$, and $y\in Y$. So $Y$ is given by forbidding the words of length $N$ that are not in $L(Y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.edge-shifts
+requires:
+- atom: top.symbolic.hedlund
+  capability: apply
+  reason: Describe a conjugacy and its inverse by windows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X$ be of finite type over $A$; then there is $m\ge1$ such that for every $m'\ge m$ a sequence $x\in
+    A^{\mathbb Z}$ lies in $X$ if and only if all its words of length $m'+1$ lie in $L(X)$.
+  title: Words of one length
+- id: s2
+  output: Part (a) holds.
+  title: The graph of overlapping words
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Conjugate subshifts
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are finitely many forbidden words.
+  used_in:
+  - s1

@@ -1,0 +1,60 @@
+id: top.symbolic.perron.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Counting paths
+gist: Words are paths, and the number of paths grows like the powers of the largest eigenvalue.
+body: |-
+  *The idea*
+
+  The numbers $(M^n)_{ij}$ count paths. Their sum is a norm of $M^n$, and the growth of the norms of the powers is governed by the spectral radius.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A sequence $x\in X_M$ with $\sigma^n(x)=x$ is the repetition of the path $x_0\cdots x_{n-1}$, which ends where it begins. Conversely every closed path of length $n$ gives such a sequence. There are $\sum_i(M^n)_{ii}$ closed paths.
+
+  *Step 2.* If no row and no column of $M$ is zero, then $L_n(X_M)$ is the set of the paths of length $n$. Every word of length $n$ in a walk is a path. Conversely each vertex is the beginning of some edge and the end of some edge. So a path can be continued without end in both directions. The number of the paths is $\|M^n\|=\sum_{i,j}(M^n)_{ij}$.
+
+  *Step 3.* Part (b) holds. The sum of the absolute values of the entries is a norm on the complex matrices with $\|PQ\|\le\|P\|\|Q\|$. By the formula for the spectral radius, which we use without proof, $\|M^n\|^{1/n}\to\varrho(M)$. As $\|M^n\|\ge1$ for all $n$, by Step 2, we have $\varrho(M)\ge1$. Take logarithms.
+
+  *Step 4.* Part (c) holds. Let $c$ be the smallest and $C$ the largest entry of $v$. Then $c\sum_j(M^n)_{ij}\le\sum_j(M^n)_{ij}v_j=\lambda^nv_i\le C\sum_j(M^n)_{ij}$. Add over $i$. So $\frac1C\lambda^n\sum_iv_i\le|L_n(X_M)|\le\frac1c\lambda^n\sum_iv_i$. As $|L_n(X_M)|\ge1$, $\lambda$ is positive. Take logarithms and divide by $n$. Now let $M^k$ have only positive entries. By [[lin.positive.perron]] there are $\mu>0$ and a positive column $u$ with $M^ku=\mu u$. Let $\lambda=\mu^{1/k}$ and $v=\sum_{j=0}^{k-1}\lambda^{-j}M^ju$. Then $v$ is positive, since $u$ is and the other terms are not negative, and $Mv=\lambda\sum_{j=1}^k\lambda^{-j}M^ju=\lambda v$, because $\lambda^{-k}M^ku=u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.perron
+requires:
+- atom: top.symbolic.finite-type
+  capability: apply
+  reason: Count paths with the powers of the matrix.
+- atom: lin.positive.perron
+  capability: apply
+  reason: Find a positive eigenvector of a positive matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Periodic points
+- id: s2
+  output: If no row and no column of $M$ is zero, then $L_n(X_M)$ is the set of the paths of length $n$.
+  title: Words are paths
+- id: s3
+  output: Part (b) holds.
+  title: The largest eigenvalue
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: A positive eigenvector
+  after:
+  - s2
+hypotheses:
+- hypothesis: No row and no column of $M$ is zero.
+  used_in:
+  - s2
+  - s3
+  - s4

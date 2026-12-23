@@ -1,0 +1,57 @@
+id: top.symbolic.thue-morse.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Halve the period
+gist: A repetition with an even distance gives one with half the distance, and one with an odd distance forces the
+  letters to alternate.
+body: |-
+  *The idea*
+
+  A word of the form in (b) has the length $2q+1$ and the period $q$. One such word with an even $q$ leads to one with $\frac q2$. So it is enough to exclude odd $q$.
+
+  *The argument*
+
+  *Step 1.* We have $t_{2n}=t_n$ and $t_{2n+1}=1-t_n$ for all $n\ge0$, and part (a) holds. The binary representation of $2n$ is that of $n$ followed by $0$, and for $2n+1$ it is followed by $1$. So the word $t_{2n}t_{2n+1}$ is $\zeta(t_n)$, and $\zeta(t)=t$. Each $\zeta(b)$ contains both letters. So $\zeta$ is primitive with the matrix that has all entries $1$, and the column $v$ has the entries $\frac12$. Use [[top.symbolic.substitution]].
+
+  Call $(i,q)$ with $i\ge0$, $q\ge1$ *bad* if $t_{k+q}=t_k$ for all $k$ with $i\le k\le i+q$.
+
+  *Step 2.* If $(i,q)$ is bad and $q$ is even, then there is a bad pair $(i',\frac q2)$. Let $q=2q'$. If $i=2i'$, take $k=2m$ with $i'\le m\le i'+q'$. Then $i\le k\le i+q$, and $t_{m+q'}=t_{2m+q}=t_{2m}=t_m$. If $i=2i'+1$, take $k=2m+1$ with $i'\le m\le i'+q'$. Then $i\le k\le i+q$, and $1-t_{m+q'}=t_{2m+1+q}=t_{2m+1}=1-t_m$.
+
+  *Step 3.* There is no bad pair $(i,q)$ with an odd $q$. Suppose there is one. Let $i\le k<i+q$. If $k$ is even, then $t_k\ne t_{k+1}$ by Step 1. If $k$ is odd, then $k+q$ is even, and $t_k=t_{k+q}\ne t_{k+q+1}=t_{k+1}$. So the letters $t_i,t_{i+1},\ldots,t_{i+q}$ alternate. As $q$ is odd, $t_{i+q}\ne t_i$. This contradicts $t_{i+q}=t_i$.
+
+  *Step 4.* Parts (b) and (c) hold. If there were a bad pair, take one with the smallest $q$. By Step 2 $q$ is odd, which contradicts Step 3. If $www$ occurs at the place $i$ and $q\ge1$ is the length of $w$, then $t_{k+q}=t_k$ for $i\le k<i+2q$, and as $i+q<i+2q$ the pair $(i,q)$ is bad. If $t_{k+q}=t_k$ for all $k\ge k_0$, then $(k_0,q)$ is bad. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.thue-morse
+requires:
+- atom: top.symbolic.substitution
+  capability: apply
+  reason: Find frequencies and returning words of a primitive substitution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $t_{2n}=t_n$ and $t_{2n+1}=1-t_n$ for all $n\ge0$, and part (a) holds.
+  title: The substitution
+- id: s2
+  output: If $(i,q)$ is bad and $q$ is even, then there is a bad pair $(i',\frac q2)$.
+  title: An even distance
+  after:
+  - s1
+- id: s3
+  output: There is no bad pair $(i,q)$ with an odd $q$.
+  title: An odd distance
+  after:
+  - s1
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: Cubes and periods
+  after:
+  - s2
+  - s3

@@ -1,0 +1,48 @@
+id: top.symbolic.morse-hedlund.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: No choice left
+gist: If the number of words does not grow from one length to the next, each word has only one continuation.
+body: |-
+  *The idea*
+
+  A strictly increasing sequence of integers that begins with $1$ is at least $n+1$ at $n$. So with few words there is a length at which the number stays the same.
+
+  *The argument*
+
+  *Step 1.* If $p_x(n)\le n$ for some $n\ge1$, then there is $m\ge0$ with $p_x(m)=p_x(m+1)$, and then every word of length $m$ that occurs in $x$ is continued to the right by the same letter at all places where it occurs. Every word of length $m$ in $x$ is the beginning of a word of length $m+1$ in $x$. So $p_x(m)\le p_x(m+1)$. If the inequality were strict for all $m<n$, we would have $p_x(n)\ge n+1$. If $p_x(m)=p_x(m+1)$, then the map that leaves out the last letter is a surjection between two finite sets with the same number of elements, and so it is a bijection.
+
+  *Step 2.* In (a) the second condition implies the third. Take $m$ from Step 1. As there are finitely many words of length $m$, there are $i<j$ with $x_{[i,i+m-1]}=x_{[j,j+m-1]}$, where both words are empty for $m=0$. By Step 1 the next letters agree, and so the words of length $m$ that begin at $i+1$ and at $j+1$ agree. By induction $x_{i+k}=x_{j+k}$ for all $k\ge0$. Take $q=j-i$ and $k_0=i$.
+
+  *Step 3.* In (b) the second condition implies the third. As in Step 2 we find $i<j$ with $x_{i+k}=x_{j+k}$ for all $k\ge0$. In a doubly infinite sequence each word of length $m$ is also the end of a word of length $m+1$. So with $p_x(m)=p_x(m+1)$ the letter before a word of length $m$ is determined by the word too. So $x_{i+k}=x_{j+k}$ for all $k<0$ as well, by induction.
+
+  *Step 4.* The third condition implies the first one, and the first one implies the second one. If $x_{k+q}=x_k$ for all $k\ge k_0$, then a word that begins at a place $k\ge k_0$ depends only on its length and on $k-k_0$ modulo $q$. So $p_x(n)\le k_0+q$, where we take $k_0\ge0$. For doubly infinite sequences $p_x(n)\le q$. If $p_x\le C$, then $p_x(n)\le n$ for each integer $n\ge\max(C,1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.morse-hedlund
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p_x(n)\le n$ for some $n\ge1$, then there is $m\ge0$ with $p_x(m)=p_x(m+1)$, and then every word of
+    length $m$ that occurs in $x$ is continued to the right by the same letter at all places where it occurs.
+  title: A length without growth
+- id: s2
+  output: In (a) the second condition implies the third.
+  title: Sequences with a beginning
+  after:
+  - s1
+- id: s3
+  output: In (b) the second condition implies the third.
+  title: Doubly infinite sequences
+  after:
+  - s1
+- id: s4
+  output: The third condition implies the first one, and the first one implies the second one.
+  title: Periodic sequences

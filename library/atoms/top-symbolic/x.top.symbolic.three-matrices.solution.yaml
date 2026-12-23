@@ -1,0 +1,45 @@
+id: x.top.symbolic.three-matrices.solution
+kind: solution
+cluster: top-symbolic
+status: draft
+title: A factorisation and a trace
+gist: The first two matrices are products of the same two factors, and the third edge shift has fewer fixed points.
+body: |-
+  *The answer*
+
+  All three have the entropy $\ln2$. Only $X_K$ and $X_M$ are conjugate.
+
+  *The argument*
+
+  *Step 1.* The entropy of each of the three edge shifts is $\ln2$. No row and no column is zero. The columns $(1)$, $\begin{pmatrix}1\\1\end{pmatrix}$ and $\begin{pmatrix}2\\1\end{pmatrix}$ are positive, and $K$, $M$ and $N$ multiply them by $2$. Use part (c) of [[top.symbolic.perron]].
+
+  *Step 2.* The shifts $X_K$ and $X_M$ are conjugate. With $R=\begin{pmatrix}1&1\end{pmatrix}$ and $S=\begin{pmatrix}1\\1\end{pmatrix}$ we have $RS=K$ and $SR=M$. Use [[top.symbolic.strong-shift]].
+
+  *Step 3.* The shift $X_N$ is conjugate neither to $X_K$ nor to $X_M$. A conjugacy carries the sequences with $\sigma(x)=x$ to those with the same property. By part (a) of [[top.symbolic.perron]] there are $\operatorname{tr}K=2$, $\operatorname{tr}M=2$ and $\operatorname{tr}N=1$ of them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.symbolic.three-matrices
+requires:
+- atom: top.symbolic.strong-shift
+  capability: apply
+  reason: Find a conjugacy from a factorisation.
+- atom: top.symbolic.perron
+  capability: apply
+  reason: Compute entropies and numbers of fixed points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The entropy of each of the three edge shifts is $\ln2$.
+  title: The entropies
+- id: s2
+  output: The shifts $X_K$ and $X_M$ are conjugate.
+  title: Two conjugate shifts
+- id: s3
+  output: The shift $X_N$ is conjugate neither to $X_K$ nor to $X_M$.
+  title: The third shift

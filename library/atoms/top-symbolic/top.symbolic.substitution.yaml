@@ -1,0 +1,23 @@
+id: top.symbolic.substitution
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Frequencies in substitution sequences
+gist: If a substitution mixes all letters, every letter has a frequency in the sequences that it generates, and
+  it is an entry of Perron's eigenvector.
+body: |-
+  Let $A$ be a finite set with at least two elements. A *substitution* is a map $\zeta$ from $A$ to the set of the nonempty words over $A$. It is applied to a word or to a sequence $x\in A^{\mathbb N}$ letter by letter, and the results are written one after another. Let $M_{ab}$ be the number of the letters $a$ in $\zeta(b)$. Suppose that $\zeta$ is *primitive*: there is $k\ge1$ such that every letter occurs in $\zeta^k(b)$ for every $b\in A$.
+
+  (a) There are $j\ge1$ and $x\in A^{\mathbb N}$ with $\zeta^j(x)=x$.
+
+  (b) There is exactly one column $v=(v_a)_{a\in A}$ with positive entries and the sum $1$ such that $Mv=\varrho v$ for some real $\varrho$. For $x$ as in (a) each letter $a$ has the frequency $v_a$, uniformly: for every $\varepsilon>0$ there is $n_0$ such that for all $n\ge n_0$ and all $k\ge0$ the number of the letters $a$ in $x_kx_{k+1}\cdots x_{k+n-1}$ differs from $nv_a$ by at most $\varepsilon n$.
+
+  (c) For $x$ as in (a) and every word $w$ that occurs in $x$ there is $n_0$ such that $w$ occurs in every word of length $n_0$ of $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know words and sequences with a beginning.

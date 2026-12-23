@@ -1,0 +1,26 @@
+id: top.symbolic.false-factor.witness
+kind: witness
+cluster: top-symbolic
+status: draft
+title: The even shift
+gist: That the number of zeros between two ones is even cannot be seen in a window of bounded length.
+body: |-
+  Let $X$ be the set of all $x\in\{0,1\}^{\mathbb Z}$ for which the number of the zeros between any two successive ones is even. Take the graph with two vertices $p,q$ and three edges: one from $p$ to $p$ with the label $1$, one from $p$ to $q$ and one from $q$ to $p$, both with the label $0$. The labels of the doubly infinite walks are exactly the members of $X$: a walk returns to $p$ after every pair of zeros, and a one can only be read at $p$. For a sequence in $X$ with at least one $1$ the walk is determined, and for the sequence of zeros there are two walks. So $X$ is a factor of the edge shift of this graph, and $X$ is a subshift.
+
+  Suppose that $X=X_{\mathcal F}$ with a finite $\mathcal F$, and let $m$ be at least the length of every member of $\mathcal F$. Let $x$ be the sequence with $x_0=1$, $x_{2m+2}=1$ and $x_i=0$ for all other $i$. There are $2m+1$ zeros between the two ones, so $x\notin X$. A word of length at most $m$ in $x$ contains at most one $1$. So it occurs in the sequence with a single $1$, which is in $X$, or in the sequence of zeros. So no member of $\mathcal F$ occurs in $x$, and $x\in X_{\mathcal F}$. This is a contradiction.
+
+  *What is true*
+
+  A subshift that is conjugate to a shift of finite type is of finite type. The factors of the shifts of finite type are the sofic shifts of [[top.symbolic.sofic]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.symbolic.false-factor
+requires:
+- atom: top.symbolic.sofic
+  capability: explain
+  reason: See the class of all factors of shifts of finite type.
+parts:
+- id: what-is-true
+  title: What is true

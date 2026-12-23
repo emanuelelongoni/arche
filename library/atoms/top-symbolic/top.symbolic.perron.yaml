@@ -1,0 +1,32 @@
+id: top.symbolic.perron
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Entropy and eigenvalues
+gist: The entropy of an edge shift is the logarithm of the largest eigenvalue of its matrix, and the traces of the
+  powers count periodic points.
+body: |-
+  Let $M$ be a square matrix of integers $M_{ij}\ge0$ with the finite nonempty index set $I$.
+
+  (a) For $n\ge1$ the number of $x\in X_M$ with $\sigma^n(x)=x$ is the trace of $M^n$.
+
+  (b) Suppose that no row and no column of $M$ is zero. Then $|L_n(X_M)|=\sum_{i,j}(M^n)_{ij}$ for $n\ge1$, and
+  $$h(X_M)=\ln\varrho(M),$$
+  where $\varrho(M)$ is the largest absolute value of a complex eigenvalue of $M$.
+
+  (c) If in addition $Mv=\lambda v$ for a real number $\lambda$ and a column $v$ with positive entries, then $h(X_M)=\ln\lambda$. There is such a pair if some power of $M$ has only positive entries.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.finite-type
+  capability: read
+  reason: Know edge shifts and the number of paths.
+- atom: top.symbolic.language
+  capability: read
+  reason: Know the entropy of a subshift.
+relations:
+- relation: generalises
+  target: top.dynamics.golden
+  reason: The matrix there has the entries one, one, one, zero.

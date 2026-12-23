@@ -1,0 +1,46 @@
+id: top.symbolic.language.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Move the window to the middle
+gist: If all words of a sequence are allowed, members of the subshift agree with it on longer and longer windows.
+body: |-
+  *The idea*
+
+  Closeness in $A^{\mathbb Z}$ means agreement on a long window around the place $0$. A shift brings any window there.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If a word of $\mathcal F$ occurs in $x$, then it occurs in all sequences that agree with $x$ on a certain window. So the complement of $X_{\mathcal F}$ is open. And $\sigma(X_{\mathcal F})=X_{\mathcal F}$, because $x$ and $\sigma(x)$ contain the same words. Now let $X$ be a subshift and $\mathcal F$ the set of the words not in $L(X)$. Clearly $X\subseteq X_{\mathcal F}$. Let $x\in X_{\mathcal F}$. For each $n$ the word $x_{[-n,n]}$ occurs in some member of $X$. A translate $y^{(n)}\in X$ of this member agrees with $x$ on $[-n,n]$. So $y^{(n)}\to x$, and $x\in X$, because $X$ is closed.
+
+  *Step 2.* Part (b) holds. A word of length $m+n$ in $L(X)$ consists of one of length $m$ and one of length $n$, both in $L(X)$. So $|L_{m+n}(X)|\le|L_m(X)|\,|L_n(X)|$, and these numbers are at least $1$, as $X$ is not empty. So $a_n=\ln|L_n(X)|\ge0$ satisfies $a_{m+n}\le a_m+a_n$. By [[ana.series.fekete]] $\frac{a_n}n$ converges to its infimum.
+
+  *Step 3.* Part (c) holds. If $\sigma^n(x)=x$, then $x_{i+n}=x_i$ for all $i$. So $x$ is determined by the word $x_{[0,n-1]}\in L_n(X)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.language
+requires:
+- atom: ana.series.fekete
+  capability: apply
+  reason: Find the limit of a sequence whose logarithms are subadditive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Forbidden words
+- id: s2
+  output: Part (b) holds.
+  title: The limit
+- id: s3
+  output: Part (c) holds.
+  title: Periodic sequences
+hypotheses:
+- hypothesis: $X$ is closed.
+  used_in:
+  - s1

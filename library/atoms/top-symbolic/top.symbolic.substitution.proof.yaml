@@ -1,0 +1,70 @@
+id: top.symbolic.substitution.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Cut the sequence into long blocks
+gist: The sequence consists of the images of single letters under a high power, and in each of these the frequencies
+  are almost right.
+body: |-
+  *The idea*
+
+  For the powers of $\zeta$ the numbers of letters are the entries of the powers of $M$. After division by the lengths, the columns of $M^m$ approach the same vector $v$.
+
+  *The argument*
+
+  The number of the letters $a$ in $\zeta^m(b)$ is $(M^m)_{ab}$. Let $k$ be as in the definition of a primitive substitution. Then $M^k$ has only positive entries, and so has $M^{k'}$ for all $k'\ge k$, because no column of $M$ is zero. All powers $\zeta^j$ with $j\ge1$ are primitive.
+
+  *Step 1.* Part (a) holds. Let $f(a)$ be the first letter of $\zeta(a)$. As $A$ is finite, there are $a\in A$ and $j\ge1$ with $f^j(a)=a$. Then $\zeta^j(a)$ begins with $a$, and so $\zeta^{j(m+1)}(a)$ begins with $\zeta^{jm}(a)$ for all $m\ge0$. The lengths of these words tend to $\infty$: each $\zeta^k(b)$ contains every letter and has at least the length $2$. So there is exactly one $x\in A^{\mathbb N}$ that begins with all words $\zeta^{jm}(a)$, and $\zeta^j(x)=x$.
+
+  *Step 2.* There is a column $v$ with positive entries and the sum $1$ and $\varrho>0$ with $Mv=\varrho v$. By [[lin.positive.perron]] there are $\mu>0$ and a positive column $u$ with $M^ku=\mu u$. Let $\varrho=\mu^{1/k}$. The column $\sum_{i=0}^{k-1}\varrho^{-i}M^iu$ is positive, and $M$ multiplies it by $\varrho$. Divide it by its sum.
+
+  *Step 3.* For every $b\in A$ the quotient $\frac{(M^m)_{ab}}{\sum_c(M^m)_{cb}}$ converges to $v_a$ for $m\to\infty$; in particular $v$ is unique. For a nonzero column $y\ge0$ let $s(y)$ be the largest $s$ with $y\ge sv$ and $S(y)$ the smallest $S$ with $y\le Sv$. Let $y_m=\varrho^{-m}M^me_b$, where $e_b$ is the column with the entry $1$ at $b$ and $0$ elsewhere. As $M\ge0$ and $\varrho^{-1}Mv=v$, the numbers $s(y_m)$ increase and the numbers $S(y_m)$ decrease. Let $P=\varrho^{-k}M^k$, and let $\delta>0$ be such that $(Py)_a\ge\delta\,v_a\sum_cy_c$ for all $y\ge0$ and all $a$. As the entries of $v$ have the sum $1$, one of the columns $y-s(y)v$ and $S(y)v-y$, which are not negative, has at least the sum $\frac12(S(y)-s(y))$. If it is the first one, then $Py\ge\bigl(s(y)+\frac\delta2(S(y)-s(y))\bigr)v$, and in the other case $Py\le\bigl(S(y)-\frac\delta2(S(y)-s(y))\bigr)v$. So in both cases $S(Py)-s(Py)\le(1-\frac\delta2)(S(y)-s(y))$. Hence $S(y_m)-s(y_m)\to0$, and $y_m\to\lambda v$ with some $\lambda\ge s(y_k)>0$. Divide by the sum of the entries. If $v'$ is another column as in (b), with $Mv'=\varrho'v'$, then $\frac{M^mv'}{\sum_c(M^mv')_c}=v'$ for all $m$. As $v'$ is a sum of positive multiples of the $e_b$, the left side converges to $v$. So $v'=v$.
+
+  *Step 4.* Part (b) holds. Let $x$ be as in (a) and $\varepsilon>0$. By Step 3 there is a multiple $m$ of $j$ such that for all $b$ the number of the letters $a$ in $\zeta^m(b)$ differs from $v_a|\zeta^m(b)|$ by at most $\frac\varepsilon2|\zeta^m(b)|$, where $|w|$ is the length of $w$. Let $\Lambda$ be the largest of the lengths $|\zeta^m(b)|$. As $x=\zeta^m(x)=\zeta^m(x_0)\zeta^m(x_1)\cdots$, a word of length $n$ in $x$ consists of whole blocks $\zeta^m(x_i)$ and of at most two pieces at the ends with lengths of at most $\Lambda$. For a piece the number of the letters $a$ differs from $v_a$ times the length by at most $\Lambda$. So for the whole word the difference is at most $\frac\varepsilon2n+2\Lambda$, and this is at most $\varepsilon n$ for $n\ge\frac{4\Lambda}\varepsilon$.
+
+  *Step 5.* Part (c) holds. Let $a=x_0$. As $\zeta^j(x)=x$, the sequence $x$ begins with $\zeta^{jm}(a)$ for all $m$. The lengths tend to $\infty$, so $w$ occurs in $\zeta^{jm}(a)$ for some $m$. Every $\zeta^{jk}(b)$ contains the letter $a$. So $\zeta^{jm+jk}(b)$ contains $\zeta^{jm}(a)$, and so $w$, for every $b$. The sequence $x$ consists of blocks of this form. If $\Lambda'$ is the largest length of such a block, every word of length $2\Lambda'$ in $x$ contains a whole block. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.substitution
+requires:
+- atom: lin.positive.perron
+  capability: apply
+  reason: Find a positive eigenvector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A fixed sequence
+- id: s2
+  output: There is a column $v$ with positive entries and the sum $1$ and $\varrho>0$ with $Mv=\varrho v$.
+  title: The eigenvector
+- id: s3
+  output: For every $b\in A$ the quotient $\frac{(M^m)_{ab}}{\sum_c(M^m)_{cb}}$ converges to $v_a$ for $m\to\infty$;
+    in particular $v$ is unique.
+  title: The blocks
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Uniform frequencies
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Every word returns
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\zeta$ is primitive.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5

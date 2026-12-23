@@ -1,0 +1,48 @@
+id: top.symbolic.toeplitz.proof
+kind: proof
+cluster: top-symbolic
+status: draft
+title: Fill the holes step by step
+gist: On most places the sequence is periodic, and the other places are too few to change the frequencies.
+body: |-
+  *The idea*
+
+  A finite word consists of finitely many members, and a common multiple of their distances repeats the whole word.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $w=x_k\cdots x_{k+l-1}$ with $l\ge1$. For each $n$ with $k\le n<k+l$ choose $q_n$ as in the definition, and let $q$ be the product of the $q_n$. Then $x_{n+iq}=x_n$ for all these $n$ and all $i\ge0$. So $w$ occurs at the places $k,k+q,k+2q,\ldots$. Every word of length $n_0=k+q+l$ in $x$ contains one of these occurrences.
+
+  *Step 2.* If $r_q\ge(1-\varepsilon)q$, then the numbers of the letters $a$ in two words of the same length $n\ge\frac q\varepsilon$ of $x$ differ by at most $2\varepsilon n$. For $r_q$ of the residues modulo $q$ the sequence $x$ is constant on the whole residue class. Let $c$ be the number of those at which the constant is $a$. A word of length $n$ in $x$ consists of $\lfloor\frac nq\rfloor$ sections of length $q$ and a rest that is shorter than $q$. In each section every residue occurs once. So the number of the letters $a$ in a section is at least $c$ and at most $c+\varepsilon q$. So the number in the word lies between $\lfloor\frac nq\rfloor c$ and $\lfloor\frac nq\rfloor(c+\varepsilon q)+q\le\lfloor\frac nq\rfloor c+2\varepsilon n$. The bounds do not depend on the place of the word, and the difference is at most $2\varepsilon n$.
+
+  *Step 3.* Part (b) holds. Let $f(k,n)$ be the number of the letters $a$ in $x_k\cdots x_{k+n-1}$, divided by $n$. By Step 2 for each $\varepsilon>0$ there is $n_1$ with $|f(k,n)-f(k',n)|\le\varepsilon$ for all $n\ge n_1$ and all $k,k'$. Let $m,n\ge n_1$. The number $f(0,mn)$ is the mean of the $m$ numbers $f(in,n)$ with $0\le i<m$, and so $|f(0,mn)-f(0,n)|\le\varepsilon$. In the same way $|f(0,mn)-f(0,m)|\le\varepsilon$. So the $f(0,n)$ form a Cauchy sequence. Let $\nu_a$ be the limit. Then $|f(k,n)-\nu_a|\le|f(k,n)-f(0,n)|+|f(0,n)-\nu_a|$, and both terms are small for large $n$, uniformly in $k$.
+
+  *Step 4.* Part (c) holds. Let $2^e$ be the largest power of $2$ that divides $n+1$. Then it is also the largest one that divides $n+1+i2^{e+1}$ for $i\ge0$. So $x$ is a Toeplitz sequence, and for $q=2^m$ all $n$ with $0\le n<q-1$ count for $r_q$, because then $e<m$. So $r_q\ge q-1$. We have $x_{2n}=0$, as $2n+1$ is odd, and $x_{2n+1}=1-x_n$, because $2n+2=2(n+1)$. So the word $x_{2n}x_{2n+1}$ is the image of $x_n$ under the substitution. Let $\nu$ be the frequency of $0$. Among the first $2n$ members there are $n$ zeros at the even places, and at the odd places as many zeros as there are ones among the first $n$ members. So $2\nu=1+(1-\nu)$, and $\nu=\frac23$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.symbolic.toeplitz
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Words return
+- id: s2
+  output: If $r_q\ge(1-\varepsilon)q$, then the numbers of the letters $a$ in two words of the same length $n\ge\frac
+    q\varepsilon$ of $x$ differ by at most $2\varepsilon n$.
+  title: Frequencies up to a small error
+- id: s3
+  output: Part (b) holds.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The example
+  after:
+  - s3

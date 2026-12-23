@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The number $\alpha_i\beta_j-\alpha_j\beta_i$ is a determinant of two linear forms. It does not change under a substitution with the determinant $1$. If one factor is multiplied by $c$ and another by $c^{-1}$, $D$ does not change, because each factor occurs in $2(d-1)$ members of the product. For $c_0=1$ and $\alpha_i=1$ it is the discriminant of a polynomial with the zeros $\beta_i$, so a polynomial in the coefficients. In general $D(q)=c_0^{2d-2}\prod_{i<j}(z_i-z_j)^2$ with the zeros $z_i$ of $q(z,1)$. In each $z_i$ the product has the degree $2d-2$. So it is a symmetric polynomial whose expression by the elementary symmetric ones $\pm\frac{c_k}{c_0}$ has at most the degree $2d-2$. So $D$ is a polynomial, and it is homogeneous of degree $2d-2$. For $d=2,3$ one computes the given formulas.
+  *Step 1.* Part (a) holds. The number $\alpha_i\beta_j-\alpha_j\beta_i$ is a determinant of two linear forms. It does not change under a substitution with the determinant $1$. If one factor is multiplied by $c$ and another by $c^{-1}$, $D$ does not change, because each factor occurs in $2(d-1)$ members of the product. For $c_0=1$ and $\alpha_i=1$ it is the discriminant of a polynomial with the zeros $\beta_i$, so a polynomial in the coefficients. For $c_0\ne0$ we have $D(q)=c_0^{2d-2}\prod_{i<j}(z_i-z_j)^2$ with the zeros $z_i$ of $q(z,1)$. In each $z_i$ the product has the degree $2d-2$. So it is a symmetric polynomial whose expression by the elementary symmetric ones $\pm\frac{c_k}{c_0}$ has at most the degree $2d-2$. So for $c_0\ne0$ the number $D(q)$ is the value of a homogeneous polynomial of degree $2d-2$ in the coefficients. Both are polynomials in the $\alpha_i$ and $\beta_i$, and $c_0=\prod\alpha_i$ is not the zero polynomial. So they are equal for $c_0=0$ too. For $d=2,3$ one computes the given formulas.
 
   *Step 2.* Let $D(q)\ne0$. For $d=2$ some $g\in\mathrm{SL}_2(\mathbb C)$ makes $q$ equal to $s\,xy$ with $s^2=D(q)$, and for $d=3$ to $s\,xy(x+y)$ with $s^4=D(q)$. The factors of $q$ are not multiples of each other. A linear map sends the zeros of two factors to those of $x$ and $y$, and a diagonal matrix moves a third zero to that of $x+y$. The determinant can be made $1$ by a scalar factor. Then only a constant factor $s$ is left, and $D(xy)=1$, $D(xy(x+y))=1$, where $D(sq)=s^{2d-2}D(q)$.
 
@@ -41,3 +41,9 @@ steps:
   title: All invariants
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Invariants/BinaryForms.lean
+  declaration: Arche.Lessons.Invariants.BinaryForms.binaryForms
+  scope: For positive degree the symmetric bracket product is homogenized in the coefficients and extended across
+    zero leading coefficient by cancellation. The two formulas and generation in degrees two and three use explicit
+    factorizations, determinant-one normalizations and the scalar symmetries.

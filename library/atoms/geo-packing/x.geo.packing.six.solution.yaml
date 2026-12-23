@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* At most six discs can touch. The centres of two of them have the distance $2$ from the centre of the given disc and at least the distance $2$ from each other. So they are seen under an angle of at least $60^\circ$. The angles between neighbouring directions have the sum $360^\circ$. With six discs around a coin in a hexagon the number is attained.
 
-  *Step 2.* In space the same argument gives only that caps of the angular radius $30^\circ$ around the directions are disjoint. Such a cap has the share $\frac{1-\cos30^\circ}2=0.0669\ldots$ of the sphere, so there are at most $14$. The twelve vectors $(\pm1,\pm1,0)$, $(\pm1,0,\pm1)$, $(0,\pm1,\pm1)$ show that $12$ is possible. The caps leave gaps, and to decide whether a thirteenth ball fits one has to study how the caps can lie. The answer is no, but this was proved only in 1953. $\blacksquare$
+  *Step 2.* In space the same argument gives only that the open caps of the angular radius $30^\circ$ around the directions are disjoint. Such a cap has the share $\frac{1-\cos30^\circ}2=0.0669\ldots$ of the sphere, so there are at most $14$. The twelve vectors $(\pm1,\pm1,0)$, $(\pm1,0,\pm1)$, $(0,\pm1,\pm1)$ show that $12$ is possible. The caps leave gaps, and to decide whether a thirteenth ball fits one has to study how the caps can lie. The answer is no, but this was proved only in 1953. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -34,6 +34,12 @@ steps:
   output: At most six discs can touch.
   title: In the plane
 - id: s2
-  output: In space the same argument gives only that caps of the angular radius $30^\circ$ around the directions
+  output: In space the same argument gives only that the open caps of the angular radius $30^\circ$ around the directions
     are disjoint.
   title: In space
+lean:
+  path: lean/Arche/Lessons/Packing/Six.lean
+  declaration: Arche.Lessons.Packing.Six.certificate
+  scope: Ordered polar angles at radius two give the bound six and the regular hexagon attains it. The spatial comparison
+    proves open-cap disjointness, evaluates the polar area test giving 14 and checks twelve directions before normalization,
+    without deriving the spherical area element or proving the exact spatial maximum.

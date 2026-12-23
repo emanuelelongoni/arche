@@ -42,3 +42,9 @@ steps:
   title: The contradiction
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Optimisation/Simplex.lean
+  declaration: Arche.Lessons.Optimisation.Simplex.termination
+  scope: Rules out every infinite run of equivalent slack dictionaries by comparing objective slopes at the largest
+    restless index, using both least-index rules. The lemmas advance and stops handle the ratio step and both stopping
+    tests, with pivoting expressed as a basis exchange between equivalent dictionaries.

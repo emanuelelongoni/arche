@@ -14,7 +14,7 @@ body: |-
 
   This proves that $T$ is ergodic. Let $v,w\in\mathbb R^2$ be eigenvectors of $M$ for $\mu^{-1}<1$ and $\mu>1$.
 
-  *Step 1.* Let $f$ be continuous on the torus. The limits $f^+=\lim A_nf$ for $T$ and $f^-$ for $T^{-1}$ exist and are equal almost everywhere. If $f^+(x)$ exists, then $f^+(x+sv)=f^+(x)$ for all real $s$, and $f^-(x+sw)=f^-(x)$ if $f^-(x)$ exists. The limits exist by [[ana.ergodic.birkhoff]]. The averages over the future and over the past converge in $L^2$ to the projection of $f$ to the functions that are invariant under $T$ and under $T^{-1}$, and these are the same functions. The distance of $T^n(x+sv)$ and $T^nx$ is at most $|s|\mu^{-n}|v|\to0$, and $f$ is uniformly continuous. For $w$ use $T^{-1}$.
+  *Step 1.* For continuous $f$ on the torus the limits $f^+=\lim A_nf$ for $T$ and $f^-$ for $T^{-1}$ exist and are equal almost everywhere, and for all real $s$ we have $f^+(x+sv)=f^+(x)$ where $f^+(x)$ exists and $f^-(x+sw)=f^-(x)$ where $f^-(x)$ exists. The limits exist by [[ana.ergodic.birkhoff]]. The averages over the future and over the past converge in $L^2$ to the projection of $f$ to the functions that are invariant under $T$ and under $T^{-1}$, and these are the same functions. The distance of $T^n(x+sv)$ and $T^nx$ is at most $|s|\mu^{-n}|v|\to0$, and $f$ is uniformly continuous. For $w$ use $T^{-1}$.
 
   *Step 2.* $T$ is ergodic. Use the coordinates $x=sv+tw$ in the plane. Regard $f^\pm$ as functions on the plane. There $f^+$ depends only on $t$ and $f^-$ only on $s$, and they are equal for almost all $(s,t)$. By [[ana.measure.fubini]] there is $s_0$ with $f^+(t)=f^-(s_0)$ for almost all $t$. So $f^+$ is constant almost everywhere, and the constant is $\int f$. Let $g\in L^2$ be invariant, and let $f$ be continuous with $\|g-f\|_2\le\varepsilon$. As $A_ng=g$, we get $\|g-f^+\|_2\le\varepsilon$. So $g$ is a limit of constants. By [[ana.ergodic.ergodic]] $T$ is ergodic. $\blacksquare$
 source:
@@ -38,10 +38,17 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $f$ be continuous on the torus.
+  output: For continuous $f$ on the torus the limits $f^+=\lim A_nf$ for $T$ and $f^-$ for $T^{-1}$ exist and are
+    equal almost everywhere, and for all real $s$ we have $f^+(x+sv)=f^+(x)$ where $f^+(x)$ exists and $f^-(x+sw)=f^-(x)$
+    where $f^-(x)$ exists.
   title: Two families of lines
 - id: s2
   output: $T$ is ergodic.
   title: Constant functions
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Ergodic/TorusDirections.lean
+  declaration: Arche.Lessons.Ergodic.TorusDirections.directions
+  scope: Ergodicity alone follows via Birkhoff, equal forward and backward projections, contracting eigenlines and
+    density in L². Fubini uses Haar translations decomposed in the two directions instead of plane coordinates.

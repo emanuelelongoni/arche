@@ -14,7 +14,7 @@ body: |-
 
   Let $H=L^2(\mu)$, $Uf=f\circ T$, and let $P_q$ be the projection to the space $F_q=\{f:U^qf=f\}$. If $q$ divides $r$, then $F_q\subseteq F_r$.
 
-  *Step 1.* Let $x\in H$ be perpendicular to all $F_q$, $q\ge1$. Then $\frac1N\sum_{n\le N}U^{(qn)^2}x\to0$ for each $q\ge1$. Let $u_n=U^{(qn)^2}x$. As $U$ preserves the scalar product, $\langle u_{n+h},u_n\rangle=\langle U^{2q^2hn}U^{q^2h^2}x,x\rangle$. By [[ana.measure.mean-ergodic]] for $U^{2q^2h}$ the mean over $n$ tends to $\langle P_{2q^2h}U^{q^2h^2}x,x\rangle=\langle U^{q^2h^2}x,P_{2q^2h}x\rangle=0$. Use [[ana.ergodic.van-der-corput]].
+  *Step 1.* If $x\in H$ is perpendicular to all $F_q$, $q\ge1$, then $\frac1N\sum_{n\le N}U^{(qn)^2}x\to0$ for each $q\ge1$. Let $u_n=U^{(qn)^2}x$. As $U$ preserves the scalar product, $\langle u_{n+h},u_n\rangle=\langle U^{2q^2hn}U^{q^2h^2}x,x\rangle$. By [[ana.measure.mean-ergodic]] for $U^{2q^2h}$ the mean over $n$ tends to $\langle P_{2q^2h}U^{q^2h^2}x,x\rangle=\langle U^{q^2h^2}x,P_{2q^2h}x\rangle=0$. Use [[ana.ergodic.van-der-corput]].
 
   *Step 2.* Part (a) holds. Let $f=1_A$ and let $f=y+x$, where $y$ lies in the closure of the union of the $F_{q!}$ and $x$ is perpendicular to it. Let $\varepsilon>0$ and choose $q$ with $|y-P_qy|\le\varepsilon$. We have $U^{(qn)^2}P_qy=P_qy$. So by the first step
   $$\liminf_N\frac1N\sum_{n\le N}\langle U^{(qn)^2}f,f\rangle\ge\langle P_qy,f\rangle-\varepsilon=|P_qf|^2-\varepsilon.$$
@@ -40,7 +40,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $x\in H$ be perpendicular to all $F_q$, $q\ge1$.
+  output: If $x\in H$ is perpendicular to all $F_q$, $q\ge1$, then $\frac1N\sum_{n\le N}U^{(qn)^2}x\to0$ for each
+    $q\ge1$.
   title: The part without periods
 - id: s2
   output: Part (a) holds.
@@ -52,3 +53,9 @@ steps:
   title: Sets of integers
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Ergodic/Squares.lean
+  declaration: Arche.Lessons.Ergodic.Squares.squares
+  scope: Both conclusions follow via linear correlations, van der Corput, projection onto the closure of periodic
+    vectors and the binary shift. The diagonal extraction covers all continuous tests including cylinders, and Riesz
+    representation constructs the consistent shift measure.

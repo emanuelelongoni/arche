@@ -12,7 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every homomorphism $\chi:G\to\mathbb C^\times$ is trivial. The commutator subgroup $G'$ is mapped onto $G/\{1,-1\}\cong A_5$, because $A_5$ is simple and not abelian. If $-1\notin G'$, then $G'\cong A_5$, and $G'$ would contain elements of order $2$. But the only element of order $2$ in $\mathrm{SL}_2(\mathbb C)$ is $-1$. So $G'=G$. So a form whose zeros, with multiplicities, are permuted by $G$ is invariant: $gF=\chi(g)F$.
+  *Step 1.* The group $G$ has $120$ elements, $G/\{1,-1\}\cong A_5$ is the rotation group of the icosahedron, and every homomorphism $\chi:G\to\mathbb C^\times$ is trivial. Let $A$ and $B$ be the two matrices. Both are unitary with the determinant $1$, so they act on the sphere as rotations. $A$ acts as $z\mapsto\varepsilon z$. The trace of $B$ is $0$, so $B^2=-1$, and $B$ acts as a half turn. It exchanges $\infty$ and $v=\frac{\varepsilon^4-\varepsilon}{\varepsilon^2-\varepsilon^3}=\varepsilon^2+\varepsilon^3$.
+
+  The zeros of $z^{10}+11z^5-1$ are the numbers $\varepsilon^k(\varepsilon^2+\varepsilon^3)$ and $\varepsilon^k(\varepsilon+\varepsilon^4)$, with the absolute values $\frac{\sqrt5+1}2$ and $\frac{\sqrt5-1}2$. On the unit sphere they have the heights $\frac1{\sqrt5}$ and $-\frac1{\sqrt5}$, and the two regular pentagons are turned against each other by $36^\circ$. So with $0$ and $\infty$ they are the vertices of an icosahedron, and $v$ is a neighbour of $\infty$. A half turn that exchanges two points which are not opposite has its axis through the middle between them. So $B$ is the half turn about the midpoint of an edge, and it maps the icosahedron to itself, as $A$ does.
+
+  So $G/\{1,-1\}$ is a subgroup of the rotation group, which is $A_5$ by [[grp.zoo.a5-icosahedron]]. The orbit of $\infty$ contains $\infty$ and the five points $\varepsilon^kv$, and the powers of $A$ fix $\infty$. So the subgroup has at least $6\cdot5$ elements. $A_5$ has no subgroup of index $2$, because it is simple. So the subgroup is $A_5$.
+
+  Now let $\chi$ be given. The commutator subgroup $G'$ is mapped onto $G/\{1,-1\}\cong A_5$, because $A_5$ is simple and not abelian. If $-1\notin G'$, then $G'\cong A_5$, and $G'$ would contain elements of order $2$. But the only element of order $2$ in $\mathrm{SL}_2(\mathbb C)$ is $-1$. So $G'=G$. So a form whose zeros, with multiplicities, are permuted by $G$ is invariant: $gF=\chi(g)F$.
 
   *Step 2.* The forms $f$, $H$, $T$ are invariant, and their zeros are the orbits with $12$, $20$ and $30$ points. For $f$ this is the first step. The two determinants are multiplied by a power of $\det g=1$ under a substitution, as the chain rule shows. So $H$ and $T$ are invariant. Their zeros are unions of orbits, and $12a+20b+30c=20$ has only the solution $b=1$, and $12a+20b+30c=30$ only $c=1$.
 
@@ -35,8 +41,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Every homomorphism $\chi:G\to\mathbb C^\times$ is trivial.
-  title: No characters
+  output: The group $G$ has $120$ elements, $G/\{1,-1\}\cong A_5$ is the rotation group of the icosahedron, and
+    every homomorphism $\chi:G\to\mathbb C^\times$ is trivial.
+  title: The group and its characters
 - id: s2
   output: The forms $f$, $H$, $T$ are invariant, and their zeros are the orbits with $12$, $20$ and $30$ points.
   title: The three forms

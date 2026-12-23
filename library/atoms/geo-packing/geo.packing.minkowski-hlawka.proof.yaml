@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* For large $p$ some $\Lambda_\ell$ has no point except $0$ in the ball $B'=p^{\frac{n-1}n}B$. For large $p$ the radius of $B'$ is less than $p$, so no $x\ne0$ in $\mathbb Z^n\cap B'$ is divisible by $p$. Let $N$ be the number of these $x$. The number of the points of $\mathbb Z^n$ in a large ball divided by its volume tends to $1$. So $\frac N{p^{n-1}}$ tends to the volume of $B$, and $N<2p^{n-1}$ for large $p$. By the first step the $\Lambda_\ell$ have together $N$ points except $0$ in $B'$. So one of them has fewer than two such points, and then none. The lattice $p^{-\frac{n-1}n}\Lambda_\ell$ has the covolume $1$ and the claimed property.
 
-  *Step 3.* The last claim holds. Let $B$ have the radius $r$ and the volume $2^n\eta<2$. All vectors except $0$ in the lattice are longer than $r$. So balls of radius slightly more than $\frac r2$ form a packing, whose density is more than $V_n(\frac r2)^n=\eta$. $\blacksquare$
+  *Step 3.* The last claim holds. Choose $\eta'$ with $\max(0,\eta)<\eta'<2^{1-n}$. Let $B$ have the radius $r$ and the volume $2^n\eta'<2$. All vectors except $0$ in the lattice have at least the length $r$. So the balls of radius $\frac r2$ around its points form a packing with the density $V_n(\frac r2)^n=\eta'>\eta$. $\blacksquare$
 
   *Remarks*
 
@@ -51,3 +51,9 @@ steps:
   title: The density
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Packing/MinkowskiHlawka.lean
+  declaration: Arche.Lessons.Packing.MinkowskiHlawka.minkowskiHlawka
+  scope: In dimensions at least two, reduction modulo a prime, the line index, paired counting and rescaling give
+    a covolume-one lattice avoiding all nonzero points of the closed ball of volume below two. Choosing an intermediate
+    positive target gives a lattice packing of upper density above any η < 2/2^n, including nonpositive η.

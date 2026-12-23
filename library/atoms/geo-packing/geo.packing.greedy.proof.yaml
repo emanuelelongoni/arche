@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a packing $P$ to which no point can be added. Number the points of $\mathbb R^n$ with rational coordinates. Go through them, and take each one that has at least the distance $2$ from all points taken before. The set $P_0$ is a packing, and each rational point has a distance less than $2$ from some point of $P_0$. So each point of $\mathbb R^n$ has at most the distance $2$ from a point of $P_0$, because only finitely many points of $P_0$ are near. For the density this is enough.
+  *Step 1.* There is a packing $P_0$ such that each point of $\mathbb R^n$ has at most the distance $2$ from a point of $P_0$. Number the points of $\mathbb R^n$ with rational coordinates. Go through them, and take each one that has at least the distance $2$ from all points taken before. The set $P_0$ is a packing, and each rational point has a distance less than $2$ from some point of $P_0$. So each point of $\mathbb R^n$ has at most the distance $2$ from a point of $P_0$, because only finitely many points of $P_0$ are near.
 
   *Step 2.* We have $\delta(P_0)\ge2^{-n}$. The balls of radius $2$ around the points of $P_0$ with $|p|\le R$ cover the ball of radius $R-2$. So $|(P_0)_R|\,2^nV_n\ge(R-2)^nV_n$. Divide by $2^nV_nR^n$ and let $R\to\infty$. $\blacksquare$
 source:
@@ -26,10 +26,17 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: There is a packing $P$ to which no point can be added.
-  title: A maximal packing
+  output: There is a packing $P_0$ such that each point of $\mathbb R^n$ has at most the distance $2$ from a point
+    of $P_0$.
+  title: A packing without large gaps
 - id: s2
   output: We have $\delta(P_0)\ge2^{-n}$.
   title: Its density
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Packing/Greedy.lean
+  declaration: Arche.Lessons.Packing.Greedy.greedy
+  scope: For every positive dimension, greedy selection along a rational enumeration gives a packing with upper
+    density at least (1/2)^n by coverage with closed doubled balls. Maximality is unnecessary for the bound and
+    is supplied separately for an extension by Zorn's lemma.

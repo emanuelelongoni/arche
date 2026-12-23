@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $\Gamma\vdash A$ and all formulas of $\Gamma$ are known at $w$, then $w\Vdash A$. By induction on $A$ what is known at $w$ is known at all $v\ge w$. Now use induction on the deduction. If $A\to B$ comes from a deduction of $B$ from $\Gamma$ and $A$, let $v\ge w$ with $v\Vdash A$. All of $\Gamma$ is known at $v$, so $v\Vdash B$. The other rules are clear.
 
-  *Step 2.* Call $\Delta\subseteq\Phi$ a *state* if $\Delta\nvdash\bot$, every $A\in\Phi$ with $\Delta\vdash A$ is in $\Delta$, and $A\lor B\in\Delta$ implies $A\in\Delta$ or $B\in\Delta$. If $\Gamma\subseteq\Phi$ and $\Gamma\nvdash C$, there is a state $\Delta\supseteq\Gamma$ with $\Delta\nvdash C$. Let $\Delta\subseteq\Phi$ be a largest set with $\Gamma\subseteq\Delta$ and $\Delta\nvdash C$. Then $\Delta\nvdash\bot$. If $\Delta\vdash A$ and $A\in\Phi$, then $\Delta\cup\{A\}\nvdash C$, so $A\in\Delta$. If $A\lor B\in\Delta$ and neither $A$ nor $B$ is in $\Delta$, then $C$ follows from $\Delta$ and $A$, and also from $\Delta$ and $B$. So it follows from $\Delta$, a contradiction.
+  *Step 2.* Call $\Delta\subseteq\Phi$ a *state* if $\Delta\nvdash\bot$, every $A\in\Phi$ with $\Delta\vdash A$ is in $\Delta$, and $A\lor B\in\Delta$ implies $A\in\Delta$ or $B\in\Delta$. If $\Gamma\subseteq\Phi$ and $\Gamma\nvdash C$, there is a state $\Delta\supseteq\Gamma$ with $\Delta\nvdash C$. Among the finitely many sets $\Delta\subseteq\Phi$ with $\Gamma\subseteq\Delta$ and $\Delta\nvdash C$ take one that is maximal under inclusion. Then $\Delta\nvdash\bot$. If $\Delta\vdash A$ and $A\in\Phi$, then $\Delta\cup\{A\}\nvdash C$, so $A\in\Delta$. If $A\lor B\in\Delta$ and neither $A$ nor $B$ is in $\Delta$, then $C$ follows from $\Delta$ and $A$, and also from $\Delta$ and $B$. So it follows from $\Delta$, a contradiction.
 
   *Step 3.* Let $W$ be the set of the states, ordered by inclusion, and let $V(p)$ be the set of those that contain $p$. Then $\Delta\Vdash A$ if and only if $A\in\Delta$, for each $A\in\Phi$. Use induction on $A$. Only the implication needs an argument. If $A\to B\in\Delta$ and $\Delta'\supseteq\Delta$ contains $A$, then $\Delta'\vdash B$ and $B\in\Delta'$. If $A\to B\notin\Delta$, then $\Delta\cup\{A\}\nvdash B$. By the second step there is a state $\Delta'\supseteq\Delta\cup\{A\}$ without $B$. So $A\to B$ is not known at $\Delta$.
 
@@ -49,3 +49,8 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Lambda/Kripke.lean
+  declaration: Arche.Lessons.Lambda.Kripke.finiteDecision
+  scope: Persistence, soundness, maximal extension and the truth lemma give finite completeness. The decision procedure
+    searches inclusion models drawn from the subformula powerset, using maximality rather than a greatest extension.

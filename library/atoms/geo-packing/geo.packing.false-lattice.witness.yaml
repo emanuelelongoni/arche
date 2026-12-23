@@ -12,7 +12,7 @@ body: |-
 
   *What is true*
 
-  If the $k$-th layer is moved by $kd$, one gets the lattice packing of Gauss. In each step there are two choices for the next layer, so there are infinitely many different packings with this density. Crystals of metals use both ways.
+  If the layer at the height $k\eta$ is $A+kd$ for every $k$, one gets the lattice packing of Gauss. In each step there are two choices for the next layer, so there are infinitely many different packings with this density. Crystals of metals use both ways.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -25,3 +25,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Packing/FalseLattice.lean
+  declaration: Arche.Lessons.Packing.FalseLattice.witness
+  scope: The even layers and their translate form a packing containing zero with upper density π/√18, yet the translate
+    vector cannot be doubled within it. Counts for the two cosets justify the volume per centre, while the remarks
+    on other stackings and crystals are outside the witness.

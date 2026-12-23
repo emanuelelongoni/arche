@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. By renaming the symbols let the first row of each square be $1,2,\ldots,n$. The entries in the second row at the first place are not $1$. In two orthogonal squares they are different, because each pair $(j,j)$ occurs already in the first row. So there are at most $n-1$ squares.
 
-  *Step 2.* If there are $n-1$ squares, they give an affine plane. There are $n+1$ classes of $n$ lines each, and each line has $n$ points. Lines of the same class have no common point, and lines of different classes have exactly one, by the definitions. So two points lie on at most one line. A point lies on $n+1$ lines, which contain $(n+1)(n-1)=n^2-1$ other points, and these are all. The line through a point $p$ in the class of $\ell$ is the only one through $p$ without a point on $\ell$. There are three points that do not lie on one line, because $n\ge2$.
+  *Step 2.* If there are $n-1$ squares, they give an affine plane. There are $n+1$ classes of $n$ lines each, and each line has $n$ points. Lines of the same class have no common point, and lines of different classes have exactly one, by the definitions. So two points lie on at most one line. A point lies on $n+1$ lines, which contain $(n+1)(n-1)=n^2-1$ other points, and these are all. For a point $p$ that is not on a line $\ell$, the line through $p$ in the class of $\ell$ is the only one through $p$ without a point on $\ell$. There are three points that do not lie on one line, because $n\ge2$.
 
   *Step 3.* An affine plane with $n$ points on each line gives $n-1$ squares. For a point $p$ that is not on a line $\ell$, the lines through $p$ are the $n$ lines to the points of $\ell$ and the parallel one. So each point lies on $n+1$ lines, there are $n+1$ classes of parallel lines, and $1+(n+1)(n-1)=n^2$ points. A class contains $n$ lines. Take two classes as rows and columns. Number the lines in each of the other classes, and write at each place the number of the line through it. Lines of different classes have exactly one common point. This says that we get Latin squares and that they are orthogonal.
 
@@ -47,3 +47,9 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Fields
+lean:
+  path: lean/Arche/Lessons/Designs/Latin.lean
+  declaration: Arche.Lessons.Designs.Latin.latin
+  scope: Normalising the first row gives the bound, parallel classes give both directions of the affine plane equivalence
+    from the incidence axioms, and nonzero field slopes give the prime-power construction. Latin and orthogonality
+    conditions use injectivity between finite sets of equal size.

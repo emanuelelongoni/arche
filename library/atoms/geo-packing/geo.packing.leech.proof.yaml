@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $L$ is a subgroup of $\mathbb Z^{24}$. The word $1=(1,\ldots,1)$ lies in $G$. Let $x,x'\in L$. If $m=m'=1$, then $x+x'$ belongs to $0$, and the places with odd $\frac{x_i+x_i'}2$ form the word $1+c+c'\in G$. In the other cases they form $c+c'$. The sum of the entries is divisible by $8$ after subtraction of $4(m+m')$, and $4\cdot2$ is divisible by $8$. For $-x$ with $m=1$ the word is $1+c$, and $-4$ and $4$ have the same remainder.
+  *Step 1.* $L$ is a subgroup of $\mathbb Z^{24}$. The word $1=(1,\ldots,1)$ lies in $G$. Let $x,x'\in L$. If $m=m'=1$, then $x+x'$ belongs to $0$, and the places with odd $\frac{x_i+x_i'}2$ form the word $1+c+c'\in G$. In the other cases $x+x'$ belongs to $m+m'$, and the places with odd $\frac{x_i+x_i'-m-m'}2$ form the word $c+c'$. The sum of the entries is divisible by $8$ after subtraction of $4(m+m')$, and $4\cdot2$ is divisible by $8$. For $-x$ with $m=1$ the word is $1+c$, and $-4$ and $4$ have the same remainder.
 
   *Step 2.* For $x,y\in L$ the number $\langle x,x\rangle$ is divisible by $16$ and $\langle x,y\rangle$ by $8$. For $m=0$ the square of the length is $4\operatorname{wt}(c)+16\sum(c_iz_i+z_i^2)$, which is divisible by $16$. For $m=1$ we have $(1+2c_i+4z_i)^2=1+8c_i+8z_i+16(c_iz_i+z_i^2)$. So the sum has modulo $16$ the same remainder as $24+8\operatorname{wt}(c)+8\sum z_i$, and this is divisible by $16$, because $\sum z_i$ is odd. The second claim follows from $2\langle x,y\rangle=|x+y|^2-|x|^2-|y|^2$.
 
@@ -58,3 +58,10 @@ steps:
   title: No short vectors
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Packing/Leech.lean
+  declaration: Arche.Lessons.Packing.Leech.certificate
+  scope: In integer coordinates the Golay congruences define a subgroup with squares divisible by 16, products divisible
+    by 8 and nonzero squares at least 32. The proof enumerates cosets of the scaled even-sum lattice by parity and
+    codeword and evaluates the resulting covolume formula, without constructing a real lattice or deriving the index-to-volume
+    rule.

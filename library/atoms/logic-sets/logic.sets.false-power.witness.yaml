@@ -1,0 +1,24 @@
+id: logic.sets.false-power.witness
+kind: witness
+cluster: logic-sets
+status: draft
+title: Two to the power ω
+gist: As a power of ordinals this is only ω, but there are uncountably many sequences of zeros and ones.
+body: |-
+  We have $2^\omega=\sup_n2^n=\omega$. This is a countable set. The functions $\omega\to2$ are the sequences of zeros and ones, and there are uncountably many.
+
+  *What is true*
+
+  For finite $\beta$ the claim holds. In general $\alpha^\beta$ has as many elements as the set of functions $\beta\to\alpha$ that are $0$ outside a finite set, as the normal form shows for $\alpha=\omega$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: logic.sets.false-power
+requires:
+- atom: logic.sets.false-power
+  capability: read
+  reason: Test the claim with two and ω.
+parts:
+- id: what-is-true
+  title: What is true

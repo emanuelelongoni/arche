@@ -1,0 +1,37 @@
+id: x.logic.sets.closed-under-sums.solution
+kind: solution
+cluster: logic-sets
+status: draft
+title: Exactly the powers of ω
+gist: A normal form with one member and the factor one cannot be split into two smaller parts.
+body: |-
+  *The answer*
+
+  Exactly for $\alpha=\omega^\delta$ with an ordinal $\delta$.
+
+  *The argument*
+
+  *Step 1.* The ordinals $\omega^\delta$ have the property. For $\delta=0$ only $0+0<1$ is to be checked. Let $\delta>0$ and $\beta,\gamma<\omega^\delta$. By the normal forms there are $\varepsilon<\delta$ and an integer $c$ with $\beta,\gamma<\omega^\varepsilon c$. So $\beta+\gamma\le\omega^\varepsilon c+\omega^\varepsilon c=\omega^\varepsilon\cdot2c<\omega^{\varepsilon+1}\le\omega^\delta$.
+
+  *Step 2.* No other ordinal has it. If $\alpha$ is not a power of $\omega$, its normal form gives $\alpha=\omega^{\beta_1}+\rho$ with $\rho>0$. We have $\omega^{\beta_1}<\alpha$. The normal form of $\rho$ has the factor $c_1-1$ in place of $c_1$, so $\rho<\alpha$ by [[logic.sets.normal-form]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.logic.sets.closed-under-sums
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: Write the ordinal in normal form.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ordinals $\omega^\delta$ have the property.
+  title: Powers of ω
+- id: s2
+  output: No other ordinal has it.
+  title: Other ordinals

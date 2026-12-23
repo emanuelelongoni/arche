@@ -1,0 +1,41 @@
+id: logic.sets.ulam.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: A table with countably many rows
+gist: Number the predecessors of each countable ordinal and look at who gets which number.
+body: |-
+  *The idea*
+
+  This is a proof of Ulam. In each column of a table one stationary set is found, and uncountably many of them must lie in the same row.
+
+  *The argument*
+
+  For each $\alpha<\omega_1$ choose an injective map $g_\alpha:\alpha\to\mathbb N$. For $n\in\mathbb N$ and $\beta<\omega_1$ let $A_{n,\beta}=\{\alpha>\beta:g_\alpha(\beta)=n\}$.
+
+  *Step 1.* For each $\beta$ there is $n$ such that $A_{n,\beta}$ is stationary. Otherwise there are closed unbounded sets $C_n$ with $C_n\cap A_{n,\beta}=\emptyset$. By [[logic.sets.omega-one]] (b) their intersection has an element $\alpha>\beta$. But $\alpha\in A_{n,\beta}$ for $n=g_\alpha(\beta)$, a contradiction.
+
+  *Step 2.* The theorem holds. Let $n_\beta$ be such a number $n$ for $\beta$. As $\omega_1$ is uncountable, there is $n$ with $n_\beta=n$ for uncountably many $\beta$. For two of these, $\beta\ne\beta'$, the sets $A_{n,\beta}$ and $A_{n,\beta'}$ are disjoint, because $g_\alpha$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.ulam
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Intersect countably many closed unbounded sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\beta$ there is $n$ such that $A_{n,\beta}$ is stationary.
+  title: The table
+- id: s2
+  output: The theorem holds.
+  title: One row
+  after:
+  - s1

@@ -1,0 +1,40 @@
+id: logic.sets.aronszajn.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Maps that almost agree
+gist: Construct for each countable ordinal an injective map such that any two of them differ only at finitely many
+  places.
+body: |-
+  *The idea*
+
+  One cannot find injective maps $e_\alpha:\alpha\to\mathbb N$ that all continue each other, because $\omega_1$ would be countable. But one can do so up to finitely many exceptions.
+
+  *The argument*
+
+  For maps $s,t$ on the same set write $s\sim t$ if they differ at only finitely many places.
+
+  *Step 1.* There are injective maps $e_\alpha:\alpha\to\mathbb N$ for all $\alpha<\omega_1$ that leave out infinitely many numbers, and with $e_\alpha|_\beta\sim e_\beta$ for $\beta<\alpha$. Construct them by recursion. For $e_{\alpha+1}$ take $e_\alpha$, and send $\alpha$ to a number that is left out. Let $\alpha$ be a limit ordinal. Choose $\beta_0<\beta_1<\cdots$ with the least upper bound $\alpha$. We construct injective $t_n:\beta_n\to\mathbb N$ with $t_n\sim e_{\beta_n}$, such that $t_{n+1}$ continues $t_n$, and different numbers $k_0,k_1,\ldots$ such that $t_n$ leaves out $k_0,\ldots,k_n$. Start with $t_0=e_{\beta_0}$. If $t_n$ is given, let $s$ be equal to $t_n$ on $\beta_n$ and equal to $e=e_{\beta_{n+1}}$ on the rest of $\beta_{n+1}$. Then $s\sim e$, because $e|_{\beta_n}\sim e_{\beta_n}\sim t_n$. Only finitely many $\gamma\ge\beta_n$ have $s(\gamma)=t_n(\delta)$ for some $\delta<\beta_n$, since then $e(\delta)\ne e(\gamma)=t_n(\delta)$. Only finitely many have $s(\gamma)\in\{k_0,\ldots,k_n\}$. Change $s$ at these $\gamma$ to new different numbers that are not $k_0,\ldots,k_n$ and not values of $s$. This gives $t_{n+1}$. It leaves out infinitely many numbers, so there is $k_{n+1}$. Let $e_\alpha$ be the common continuation of all $t_n$. It is injective and leaves out all $k_n$. For $\beta<\alpha$ choose $n$ with $\beta<\beta_n$. Then $e_\alpha|_\beta=t_n|_\beta\sim e_{\beta_n}|_\beta\sim e_\beta$.
+
+  *Step 2.* The set $T$ of all injective $t:\alpha\to\mathbb N$ with $\alpha<\omega_1$ and $t\sim e_\alpha$ has the three properties. For (a) we have $t|_\beta\sim e_\alpha|_\beta\sim e_\beta$. For (b), a map $t\sim e_\alpha$ is given by a finite subset of a countable set and finitely many numbers. An uncountable set as in (c) contains by (b) maps on arbitrarily large $\alpha<\omega_1$. Together they give an injective map $\omega_1\to\mathbb N$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.aronszajn
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are injective maps $e_\alpha:\alpha\to\mathbb N$ for all $\alpha<\omega_1$ that leave out infinitely
+    many numbers, and with $e_\alpha|_\beta\sim e_\beta$ for $\beta<\alpha$.
+  title: Almost continuing maps
+- id: s2
+  output: The set $T$ of all injective $t:\alpha\to\mathbb N$ with $\alpha<\omega_1$ and $t\sim e_\alpha$ has the
+    three properties.
+  title: The tree
+  after:
+  - s1

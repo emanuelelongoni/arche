@@ -1,0 +1,26 @@
+id: logic.sets.false-commutative.witness
+kind: witness
+cluster: logic-sets
+status: draft
+title: One before infinitely many
+gist: A new first element does not change the order type of the natural numbers, and a new last element does.
+body: |-
+  We have $1+\omega=\sup_n(1+n)=\omega$. But $\omega+1>\omega$. So $1+\omega\ne\omega+1$.
+
+  For the second equation let $\alpha=\omega$ and $\beta=1$. Then $(\omega+1)\cdot2=\omega+1+\omega+1=\omega+\omega+1=\omega\cdot2+1$, and $\omega\cdot2+1\cdot2=\omega\cdot2+2$.
+
+  *What is true*
+
+  The sum is associative, and $\gamma(\alpha+\beta)=\gamma\alpha+\gamma\beta$ holds with the sum in the second factor.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: logic.sets.false-commutative
+requires:
+- atom: logic.sets.false-commutative
+  capability: read
+  reason: Test the claim with one and ω.
+parts:
+- id: what-is-true
+  title: What is true

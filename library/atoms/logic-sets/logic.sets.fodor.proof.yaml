@@ -1,0 +1,32 @@
+id: logic.sets.fodor.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: The diagonal of the exceptions
+gist: If every value is taken only on a small set, one ordinal in the diagonal set avoids its own value.
+body: |-
+  *The idea*
+
+  Collect for each $\beta$ a closed unbounded set on which $\beta$ is not chosen, and combine them.
+
+  *The argument*
+
+  *Step 1.* Suppose that the claim is false. Then for each $\beta<\omega_1$ there is a closed unbounded $C_\beta$ with $f(\alpha)\ne\beta$ for all $\alpha\in S\cap C_\beta$. By [[logic.sets.omega-one]] (c) the set $D$ of all $\alpha$ with $\alpha\in C_\beta$ for all $\beta<\alpha$ is closed and unbounded. So there is $\alpha\in S\cap D$. For $\beta=f(\alpha)<\alpha$ we have $\alpha\in C_\beta$, so $f(\alpha)\ne\beta$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.fodor
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Form the diagonal of uncountably many closed unbounded sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that the claim is false.
+  title: The contradiction

@@ -1,0 +1,49 @@
+id: logic.sets.hydra.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: An ordinal for every hydra
+gist: Each round replaces one power of ω by finitely many smaller ones.
+body: |-
+  *The idea*
+
+  A subtree that has lost a head has a smaller ordinal. Even a million copies of $\omega^\gamma$ are less than one $\omega^\beta$ with $\beta>\gamma$.
+
+  *The argument*
+
+  Give each vertex $v$ an ordinal $o(v)$ from the top down to the root. A vertex without vertices above it gets $0$. If $v_1,\ldots,v_m$ are directly above $v$, numbered such that $o(v_1)\ge\cdots\ge o(v_m)$, let $o(v)=\omega^{o(v_1)}+\cdots+\omega^{o(v_m)}$.
+
+  *Step 1.* If one member $\omega^\beta$ of such an ordered sum is taken away or replaced by finitely many members $\omega^\gamma$ with $\gamma<\beta$, the sum becomes smaller. In the normal form the factors for exponents larger than $\beta$ stay the same, and the factor for $\beta$ becomes smaller by one. Use [[logic.sets.normal-form]].
+
+  *Step 2.* In each round the ordinal of the root decreases. By the first step $o(p)$ decreases to some $\gamma<o(p)$ when $h$ is cut off. If $p$ is the root, this is the claim. Otherwise in the sum for $g$ the member $\omega^{o(p)}$ is replaced by $n+1$ members $\omega^\gamma$. So $o(g)$ decreases. Then in the sum for the vertex below $g$ one member is replaced by a smaller one, and so on down to the root.
+
+  *Step 3.* Hercules wins. There is no infinite decreasing sequence of ordinals. The game ends only when there is no head left. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.hydra
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: Show that the ordinal decreases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If one member $\omega^\beta$ of such an ordered sum is taken away or replaced by finitely many members
+    $\omega^\gamma$ with $\gamma<\beta$, the sum becomes smaller.
+  title: Smaller powers
+- id: s2
+  output: In each round the ordinal of the root decreases.
+  title: One round
+  after:
+  - s1
+- id: s3
+  output: Hercules wins.
+  title: The end
+  after:
+  - s2

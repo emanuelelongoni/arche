@@ -1,0 +1,50 @@
+id: logic.sets.omega-one.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Climb and take the limit
+gist: Go up in countably many steps through all the given sets, and the limit lies in each of them.
+body: |-
+  *The idea*
+
+  A sequence of countable ordinals never reaches the end of $\omega_1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Every countable ordinal is the order type of a well-order on a subset of $\mathbb N$. So $\omega_1$ is a set. The elements of a countable ordinal are countable ordinals. So by [[logic.sets.ordinals]] $\omega_1$ is an ordinal. If it were countable, then $\omega_1\in\omega_1$, which is impossible for an ordinal. The least upper bound of countably many countable ordinals is their union, and by [[set.size.countable-union]] it is countable.
+
+  *Step 2.* Part (b) holds. The intersection is closed. Let $\alpha<\omega_1$. Choose a sequence $n_1,n_2,\ldots$ in which each number $n\ge0$ appears infinitely often, and then $\alpha<\gamma_1<\gamma_2<\cdots$ with $\gamma_k\in C_{n_k}$. Let $\lambda$ be the least upper bound. For each $n$ infinitely many $\gamma_k$ lie in $C_n$, so $\lambda\in C_n$.
+
+  *Step 3.* Part (c) holds. Let $D$ be the set. It is closed: let $D\cap\lambda$ be unbounded in $\lambda$ and $\beta<\lambda$. The elements $\delta\in D$ with $\beta<\delta<\lambda$ lie in $C_\beta$. So $\lambda\in C_\beta$. It is unbounded: let $\alpha_0<\omega_1$. By (b) there are $\alpha_0<\alpha_1<\alpha_2<\cdots$ with $\alpha_{k+1}\in C_\beta$ for all $\beta\le\alpha_k$, because these are countably many $\beta$. Let $\lambda$ be the least upper bound, and let $\beta<\lambda$. Then $\beta\le\alpha_k$ for some $k$. So $\alpha_j\in C_\beta$ for all $j>k$, and $\lambda\in C_\beta$. So $\lambda\in D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.omega-one
+requires:
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: Compare ordinals and form least upper bounds.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Show that a limit of countable ordinals is countable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The ordinal
+- id: s2
+  output: Part (b) holds.
+  title: Countably many sets
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The diagonal
+  after:
+  - s1
+  - s2

@@ -1,0 +1,52 @@
+id: logic.sets.ordinals.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Replace each element by what lies below it
+gist: The intersection of two ordinals is one of them, and every well-order can be rebuilt from its predecessors.
+body: |-
+  *The idea*
+
+  In an ordinal each element is the set of its predecessors. This property alone forces the order.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\in\alpha$. Then $x\subseteq\alpha$, so $x$ is well-ordered by $\in$. If $z\in y\in x$, then $y,z\in\alpha$, and $z\in x$ because $\in$ is an order on $\alpha$. So $y\subseteq x$.
+
+  *Step 2.* Part (b) holds. Let $\gamma=\alpha\cap\beta$. If $\gamma\ne\alpha$, let $x$ be the smallest element of $\alpha\setminus\gamma$. The elements of $x$ lie in $\alpha$ and are smaller than $x$, so $x\subseteq\gamma$. Conversely let $y\in\gamma$. Then $y\ne x$, and $x\in y$ would give $x\in\gamma$, since $y\subseteq\alpha\cap\beta$. So $y\in x$. This shows $\gamma=x\in\alpha$. In the same way $\gamma=\beta$ or $\gamma\in\beta$. If $\gamma\in\alpha$ and $\gamma\in\beta$, then $\gamma\in\gamma$. This is impossible, as $\in$ is a strict order on $\alpha$. So $\gamma=\alpha$ or $\gamma=\beta$, and one of the three cases holds. Two of them together would give $\alpha\in\alpha$, which is impossible for the same reason. Now let $S$ be a nonempty set of ordinals and $\alpha\in S$. If $\alpha\cap S=\emptyset$, then $\alpha$ is the smallest element. Otherwise it is the smallest element of $\alpha\cap S$.
+
+  *Step 3.* If a set $U$ of ordinals contains with each element all elements of that element, then $U$ is an ordinal, by (b). The union of a set $S$ of ordinals has this property. So it is an ordinal. It contains or equals each $\alpha\in S$, and every upper bound of $S$ contains it. This is (c).
+
+  *Step 4.* Part (d) holds. Define $f$ on $W$ by recursion as $f(w)=\{f(v):v<w\}$. By induction $f(w)$ is an ordinal: its elements are ordinals, and an element of $f(v)$ with $v<w$ is $f(u)$ with $u<v$, so it is in $f(w)$. For the same reason $\alpha=f(W)$ is an ordinal. For $v<w$ we have $f(v)\in f(w)$. So $f$ is injective and preserves the order. If $g:W\to\beta$ is another such map, then $g(w)$ is the set of its predecessors in $\beta$, so $g(w)=\{g(v):v<w\}$. By induction $g=f$, and $\beta=g(W)=\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.ordinals
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Elements
+- id: s2
+  output: Part (b) holds.
+  title: Comparison
+  after:
+  - s1
+- id: s3
+  output: If a set $U$ of ordinals contains with each element all elements of that element, then $U$ is an ordinal,
+    by (b).
+  title: Unions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Well-ordered sets
+  after:
+  - s2
+  - s3

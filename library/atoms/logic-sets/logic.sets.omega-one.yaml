@@ -1,0 +1,25 @@
+id: logic.sets.omega-one
+kind: statement
+cluster: logic-sets
+status: draft
+title: The first uncountable ordinal
+gist: The countable ordinals form an uncountable set in which every countable part is bounded.
+body: |-
+  Let $\omega_1$ be the set of all countable ordinals, where finite ones are included. A set $C\subseteq\omega_1$ is *closed* if it contains each limit ordinal $\lambda<\omega_1$ for which $C\cap\lambda$ has no upper bound smaller than $\lambda$. It is *unbounded* if for each $\alpha<\omega_1$ it has an element larger than $\alpha$.
+
+  (a) $\omega_1$ is an ordinal, and it is uncountable. Every countable subset has a least upper bound in $\omega_1$.
+
+  (b) If $C_0,C_1,C_2,\ldots\subseteq\omega_1$ are closed and unbounded, so is $\bigcap_nC_n$.
+
+  (c) If $C_\beta\subseteq\omega_1$ is closed and unbounded for each $\beta<\omega_1$, so is $\{\alpha<\omega_1:\alpha\in C_\beta\text{ for all }\beta<\alpha\}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Know ordinals.
+- atom: set.size.countable-union
+  capability: read
+  reason: Know countable unions of countable sets.

@@ -1,0 +1,39 @@
+id: logic.sets.sierpinski-plane.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Order the line in the type of the countable ordinals
+gist: In an order in which every element has only countably many predecessors, divide the plane along the diagonal.
+body: |-
+  *The idea*
+
+  If each real number has only countably many predecessors, the half planes below and above the diagonal are thin in one direction each.
+
+  *The argument*
+
+  The set $\mathbb R$ can be well-ordered. So every uncountable subset of $\mathbb R$ has a subset of the size of $\omega_1$.
+
+  *Step 1.* (1) implies (2). By (1) $\mathbb R$ has the size of $\omega_1$. So there is a well-order $\prec$ of $\mathbb R$ in which every element has only countably many predecessors. Let $A$ be the set of all $(x,y)$ with $y\prec x$ or $y=x$, and $B$ the set of all $(x,y)$ with $x\prec y$. For a given $x$ there are countably many $y$ with $(x,y)\in A$, and for a given $y$ countably many $x$ with $(x,y)\in B$.
+
+  *Step 2.* (2) implies (1). Let $U\subseteq\mathbb R$ have the size of $\omega_1$. Let $Y$ be the set of all $y$ with $(u,y)\in A$ for some $u\in U$. For each $u$ there are countably many, so $|Y|\le|\omega_1|$. If $y\notin Y$, then $(u,y)\in B$ for all $u\in U$. These are uncountably many points on a horizontal line, a contradiction. So $Y=\mathbb R$, and $|\mathbb R|\le|\omega_1|$. As every uncountable subset of $\mathbb R$ has at least the size of $\omega_1$, (1) holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.sierpinski-plane
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Know that every countable ordinal has countably many predecessors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: From the hypothesis to the sets
+- id: s2
+  output: (2) implies (1).
+  title: From the sets to the hypothesis

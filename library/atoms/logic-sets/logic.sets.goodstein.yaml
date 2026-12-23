@@ -1,0 +1,18 @@
+id: logic.sets.goodstein
+kind: statement
+cluster: logic-sets
+status: draft
+title: Goodstein's theorem
+gist: A sequence of numbers that at first grows enormously always comes down to zero.
+body: |-
+  Let $b\ge2$. Write a positive integer $n$ in base $b$ as $n=b^{e_1}c_1+\cdots+b^{e_k}c_k$ with $e_1>\cdots>e_k\ge0$ and $1\le c_i<b$. Write the exponents in base $b$ too, then their exponents, and so on. This is the *hereditary* expression of $n$ in base $b$. For example $19=2^{2^2}+2+1$ in base $2$. Let $n[b]$ be the number that one gets if each $b$ in this expression is replaced by $b+1$. So $19[2]=3^{3^3}+3+1$.
+
+  Start with an integer $n_0\ge0$. For $k\ge0$ let $n_{k+1}=n_k[k+2]-1$ if $n_k>0$, and let the sequence end if $n_k=0$. For every $n_0$ the sequence ends.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Know Cantor's normal form.

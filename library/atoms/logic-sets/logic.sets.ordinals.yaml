@@ -1,0 +1,24 @@
+id: logic.sets.ordinals
+kind: statement
+cluster: logic-sets
+status: draft
+title: Ordinals
+gist: Every well-ordered set has the same order as exactly one set of a special kind, in which "smaller" means "element".
+body: |-
+  A set $\alpha$ is an *ordinal* if every element of $\alpha$ is also a subset of $\alpha$, and if $\alpha$ is well-ordered by the relation $\in$. The first ordinals are $0=\emptyset$, $1=\{0\}$, $2=\{0,1\}$, and so on, and $\omega=\{0,1,2,\ldots\}$ is an ordinal too. For ordinals write $\alpha<\beta$ if $\alpha\in\beta$.
+
+  (a) The elements of an ordinal are ordinals. So $\alpha$ is the set of all ordinals smaller than $\alpha$.
+
+  (b) For ordinals $\alpha,\beta$ exactly one of $\alpha<\beta$, $\alpha=\beta$, $\beta<\alpha$ holds. Every nonempty set of ordinals has a smallest element.
+
+  (c) Every set $S$ of ordinals has a least upper bound, which is the union of $S$.
+
+  (d) For every well-ordered set $W$ there are exactly one ordinal $\alpha$ and exactly one bijection $W\to\alpha$ that preserves the order.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: set.size.hartogs
+  capability: read
+  reason: Know well-ordered sets.

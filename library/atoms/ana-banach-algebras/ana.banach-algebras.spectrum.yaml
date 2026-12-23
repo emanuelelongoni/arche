@@ -1,0 +1,22 @@
+id: ana.banach-algebras.spectrum
+kind: statement
+cluster: ana-banach-algebras
+status: draft
+title: The spectrum is not empty
+gist: Every element of a complex Banach algebra has a spectral value, and the largest one is given by the growth
+  of the powers.
+body: |-
+  (Gelfand) Let $A$ be a Banach algebra and $a\in A$. There is $\lambda\in\sigma(a)$ with $|\lambda|=r(a)$. In particular $\sigma(a)\ne\emptyset$ and
+  $$\max\{|\lambda|:\lambda\in\sigma(a)\}=\lim_{n\to\infty}\|a^n\|^{1/n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.algebra
+  capability: read
+  reason: Know the spectrum and the number r(a).
+relations:
+- relation: generalises
+  target: ana.hilbert.spectrum
+  reason: There the elements are operators on a Hilbert space.

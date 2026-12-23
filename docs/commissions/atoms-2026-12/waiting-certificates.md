@@ -101,11 +101,7 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | U04b | Orthogonal | `ana.orthogonal.favard.proof`, `ana.orthogonal.hamburger.proof` |
 | U05a | SeveralComplex | `ana.several-complex.cauchy.proof`, `ana.several-complex.cartan.proof`, `x.ana.several-complex.convergence.solution` |
 | U05b | SeveralComplex | `ana.several-complex.dbar.proof`, `ana.several-complex.hartogs.proof`, `ana.several-complex.preparation.proof`, `ana.several-complex.false-domain.witness` |
-| U15a | Equidistribution | `nt.equidistribution.polynomials.proof-by-differences`, `nt.equidistribution.koksma.proof`, `nt.equidistribution.three-gaps.proof`, `nt.equidistribution.false-logarithm.witness`, `x.nt.equidistribution.root.solution`, `nt.equidistribution.roth.proof` |
-| U15b | Equidistribution | `nt.equidistribution.erdos-turan.proof`, `x.nt.equidistribution.golden.solution`, `nt.equidistribution.champernowne.proof`, `nt.equidistribution.polynomials.proof-by-a-skew-map` |
-| U16a | Probabilistic | `comb.probabilistic.local-lemma.proof`, `comb.probabilistic.resampling.proof`, `comb.probabilistic.alteration.proof`, `comb.probabilistic.subset-sums.proof`, `comb.probabilistic.derandomise.proof`, `comb.probabilistic.false-pairwise-lemma.witness` |
-| U16b | Probabilistic | `comb.probabilistic.random-choice.proof`, `comb.probabilistic.janson.proof`, `comb.probabilistic.crossing.proof`, `comb.probabilistic.incidences.proof`, `comb.probabilistic.beck-fiala.proof`, `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
-| U18a | Species | `comb.species.operations.proof`, `comb.species.connected.proof`, `comb.species.virtual.proof`, `comb.species.molecular.proof`, `comb.species.false-equal-counts.witness`, `x.comb.species.ordered-partitions.solution` |
+| U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
 | W03b | Variations | `ana.variations.brachistochrone.proof`, `ana.variations.chain.proof`, `ana.variations.jacobi.proof`, `ana.variations.direct.proof` |
 | W19b | Lambda | `logic.lambda.system-t.proof` |
@@ -115,6 +111,13 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | W27a | Ergodic | `ana.ergodic.digits.proof` |
 | W28a | Invariants | `ring.invariants.molien.proof`, `ring.invariants.chevalley.proof` |
 | W28b | Invariants | `ring.invariants.klein.proof` |
+
+## Notes for a second attempt
+
+- `x.comb.probabilistic.cycles.solution`: use `Arche.Lessons.FiniteChance.LocalLemma.localLemma` with the uniform law, and `independentCount` in `Probabilistic/Shared.lean` for its independence hypothesis. Choose from the fibres of the partition of `ZMod (11 n)`. Two parts have at most 22 vertices, so at most 42 other edges meet them.
+- `x.comb.probabilistic.progressions.solution`: the same lemma with d + 1 = 2kN. With q = k-1 the number M of progressions satisfies N(N-q)/(2q) ≤ M ≤ N(N-q)/(2q) + q/8.
+- `comb.species.plethysm.proof`: `Species/Operations.lean` proves the sum, product and substitution formulas for structures with weights in any commutative ℚ-algebra (`series_add`, `series_mul`, `series_lists`, `series_comp`). Take the pairs (σ, a) with F[σ]a = a, weighted by the product of p over the lengths of the cycles of σ.
+- `comb.species.dissymmetry.proof`: define the centre by removing all vertices with fewer than two neighbours at once, while at least three vertices remain. A vertex off the centre has exactly one neighbour that is closer to it (`IsTree.dist_ne_of_adj`).
 
 ## Copied lemmas to merge
 

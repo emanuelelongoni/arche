@@ -1,0 +1,45 @@
+id: lin.inequalities.schur-horn.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: Rotate in one plane at a time
+gist: The squares of the entries of a unitary matrix form a doubly stochastic matrix, and conversely each transfer
+  is carried out by a rotation.
+body: |-
+  *The idea*
+
+  A rotation in the plane of two coordinates changes only two diagonal entries, and their sum remains the same.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A=U\operatorname{diag}(\lambda)U^*$ with a unitary $U$. Then $d_i=\sum_j|u_{ij}|^2\lambda_j$. The matrix with the entries $|u_{ij}|^2$ is doubly stochastic, since the rows and columns of $U$ have the length $1$. Use [[lin.inequalities.majorisation]].
+
+  *Step 2.* Let $A$ be a real symmetric matrix with the diagonal $y$, and let $y'$ be obtained from $y$ by a transfer. There is an orthogonal $R$ such that $RAR^{\mathsf T}$ has the diagonal $y'$. Let the transfer change the places $j$ and $l$. Let $R_\varphi$ be the rotation by the angle $\varphi$ in the plane of the coordinates $j$ and $l$. The diagonal entries of $R_\varphi AR_\varphi^{\mathsf T}$ at the other places are those of $A$. The sum of the entries at $j$ and $l$ is constant, as the trace is. The entry at $j$ is a continuous function of $\varphi$. It is $y_j$ for $\varphi=0$ and $y_l$ for $\varphi=\frac\pi2$. So by the intermediate value theorem it takes the value $y'_j$, which lies between them. Then the entry at $l$ is $y'_l$.
+
+  *Step 3.* Part (b) holds. By [[lin.inequalities.majorisation]] $d$ is obtained from $\lambda$ by transfers and a permutation. Begin with $\operatorname{diag}(\lambda)$, and use the second step for each transfer and a permutation matrix at the end. The eigenvalues do not change. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.schur-horn
+requires:
+- atom: lin.inequalities.majorisation
+  capability: apply
+  reason: Reach the diagonal by transfers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Diagonals are averages
+- id: s2
+  output: Let $A$ be a real symmetric matrix with the diagonal $y$, and let $y'$ be obtained from $y$ by a transfer.
+  title: Every transfer is a rotation
+- id: s3
+  output: Part (b) holds.
+  title: All diagonals
+  after:
+  - s2

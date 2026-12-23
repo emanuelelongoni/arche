@@ -1,0 +1,43 @@
+id: x.lin.inequalities.determinant.solution
+kind: solution
+cluster: lin-inequalities
+status: draft
+title: Two convex functions
+gist: The diagonal is majorised by the eigenvalues, so sums of convex functions compare, and strict convexity decides
+  equality.
+body: |-
+  *The answer*
+
+  Both follow from convexity, and equality holds exactly for diagonal matrices.
+
+  *The argument*
+
+  *Step 1.* The inequalities hold. All $d_i=\langle e_i,Ae_i\rangle$ and all eigenvalues $\lambda_i$ are positive. By [[lin.inequalities.schur-horn]] $d=D\lambda$ with a doubly stochastic $D$. For a convex $f$ on $(0,\infty)$ this gives $\sum f(d_i)\le\sum f(\lambda_i)$ by Jensen's inequality, as in [[lin.inequalities.majorisation]]. Take $f(t)=-\ln t$ and $f(t)=\frac1t$. The eigenvalues of $A^{-1}$ are $\frac1{\lambda_i}$.
+
+  *Step 2.* Equality holds exactly if $A$ is diagonal. Both functions are strictly convex, and $d_i=\sum_j|u_{ij}|^2\lambda_j$. If there is equality, for each $i$ all $\lambda_j$ with $u_{ij}\ne0$ are equal, and so they are equal to $d_i$. Then $a_{ik}=\sum_ju_{ij}\lambda_j\overline{u_{kj}}=d_i\sum_ju_{ij}\overline{u_{kj}}=0$ for $i\ne k$. For a diagonal matrix the $d_i$ are the eigenvalues. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.lin.inequalities.determinant
+requires:
+- atom: lin.inequalities.schur-horn
+  capability: apply
+  reason: Know that the eigenvalues majorise the diagonal.
+- atom: lin.inequalities.majorisation
+  capability: apply
+  reason: Insert convex functions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequalities hold.
+  title: The inequalities
+- id: s2
+  output: Equality holds exactly if $A$ is diagonal.
+  title: Equality
+  after:
+  - s1

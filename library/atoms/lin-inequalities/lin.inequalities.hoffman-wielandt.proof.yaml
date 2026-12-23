@@ -1,0 +1,46 @@
+id: lin.inequalities.hoffman-wielandt.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: A linear function on doubly stochastic matrices
+gist: The distance of the matrices is a linear function of a doubly stochastic matrix, and it is smallest at a permutation.
+body: |-
+  *The idea*
+
+  Compare the two orthonormal bases of eigenvectors.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_{i,j}|a_{ij}-b_{ij}|^2=\sum_{i,j}w_{ij}|\alpha_i-\beta_j|^2$ with a doubly stochastic matrix $(w_{ij})$. Let $e_i$ and $f_j$ be orthonormal bases with $Ae_i=\alpha_ie_i$ and $Bf_j=\beta_jf_j$. As $A$ is normal, $A^*e_i=\overline{\alpha_i}e_i$. The left side is $\sum_{i,j}|\langle e_i,(A-B)f_j\rangle|^2$, because it does not change under unitary matrices. Here $\langle e_i,(A-B)f_j\rangle=\langle A^*e_i,f_j\rangle-\beta_j\langle e_i,f_j\rangle=(\alpha_i-\beta_j)\langle e_i,f_j\rangle$. Let $w_{ij}=|\langle e_i,f_j\rangle|^2$.
+
+  *Step 2.* A permutation as claimed exists. By [[geo.convex.birkhoff]] $(w_{ij})$ is a mean of permutation matrices with weights $t_\pi\ge0$. So the right side in the first step is $\sum_\pi t_\pi\sum_i|\alpha_i-\beta_{\pi(i)}|^2$. At least one of the inner sums is at most the mean. $\blacksquare$
+
+  *Remarks*
+
+  Without the assumption that the matrices are normal this is false. For $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $B=\begin{pmatrix}0&1\\\varepsilon&0\end{pmatrix}$ with $0<\varepsilon<1$ the distance is $\varepsilon$, but the eigenvalues are $0,0$ and $\pm\sqrt\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.hoffman-wielandt
+requires:
+- atom: geo.convex.birkhoff
+  capability: apply
+  reason: Write the weights as a mean of permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sum_{i,j}|a_{ij}-b_{ij}|^2=\sum_{i,j}w_{ij}|\alpha_i-\beta_j|^2$ with a doubly stochastic matrix
+    $(w_{ij})$.
+  title: The distance
+- id: s2
+  output: A permutation as claimed exists.
+  title: A permutation
+  after:
+  - s1

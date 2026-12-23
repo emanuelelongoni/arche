@@ -1,0 +1,45 @@
+id: lin.inequalities.numerical-range.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: The shadow of a sphere
+gist: In dimension two the unit vectors form a sphere in space, and the values are a linear picture of it in the
+  plane, which is the same as the picture of the ball.
+body: |-
+  *The idea*
+
+  A sphere is not convex, but its shadow in a plane is.
+
+  *The argument*
+
+  *Step 1.* For $n=2$ the set $W(A)$ is convex. For a unit vector $v$ let $\rho=vv^*$. Then $\langle v,Av\rangle=\operatorname{tr}(A\rho)$. The matrices $\rho$ are exactly the Hermitian matrices with the trace $1$ and the determinant $0$. These are
+  $$\rho=\frac12\begin{pmatrix}1+z&x-iy\\x+iy&1-z\end{pmatrix},\qquad x^2+y^2+z^2=1.$$
+  So $W(A)$ is the image of the unit sphere in $\mathbb R^3$ under a map $L:\mathbb R^3\to\mathbb C$, a linear map followed by a translation. Its linear part has a kernel different from $0$. So through each point of the closed ball there is a line on which $L$ is constant, and this line meets the sphere. So $L$ has the same image on the sphere as on the ball. The image of the ball is convex.
+
+  *Step 2.* $W(A)$ is convex for all $n$. Let $v$ and $w$ be unit vectors with different values. They are linearly independent, since a factor of modulus $1$ does not change the value. Let $E$ be their span and $e_1,e_2$ an orthonormal basis of $E$. For $u=c_1e_1+c_2e_2$ we have $\langle u,Au\rangle=\langle c,A'c\rangle$ with the matrix $A'$ of the entries $\langle e_i,Ae_j\rangle$. By the first step the segment between the two values consists of values on unit vectors of $E$.
+
+  *Step 3.* The other statements hold. $W(A)$ is the continuous image of a compact set. For a unit eigenvector the value is the eigenvalue. If $A$ is normal with the orthonormal eigenvectors $e_j$ and $v=\sum c_je_j$, the value is $\sum|c_j|^2\alpha_j$, and the $|c_j|^2$ are any numbers at least $0$ with the sum $1$. For the example the value is $2\overline{v_1}v_2$ with $|v_1|^2+|v_2|^2=1$. Its modulus takes all values from $0$ to $1$, and its argument is arbitrary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.numerical-range
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=2$ the set $W(A)$ is convex.
+  title: Two dimensions
+- id: s2
+  output: $W(A)$ is convex for all $n$.
+  title: Convexity
+  after:
+  - s1
+- id: s3
+  output: The other statements hold.
+  title: The other statements
+  after:
+  - s2

@@ -1,0 +1,45 @@
+id: lin.inequalities.majorisation.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: Take from the rich and give to the poor
+gist: One transfer after another makes the more uneven list equal to the other one in at least one more place.
+body: |-
+  *The idea*
+
+  If $x\prec y$ and $x\ne y$, some coordinate of $y$ is too large and a later one too small. Move the difference.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). We may assume that $x$ and $y$ are in decreasing order and $x\ne y$. Let $j$ be the largest index with $x_j<y_j$. It exists, since at the first index where they differ $x_i<y_i$. There is an index $l>j$ with $x_l>y_l$. Otherwise $x_i=y_i$ for all $i>j$, and then the sums over $i\le j$ are equal, so $\sum_{i<j}x_i>\sum_{i<j}y_i$, against (1). Let $l$ be the smallest such index. So $x_i=y_i$ for $j<i<l$. Let $\delta=\min(y_j-x_j,x_l-y_l)>0$, and let $y'$ be $y$ with $y_j-\delta$ and $y_l+\delta$ in the places $j$ and $l$. As $y_j>x_j\ge x_l>y_l$, we have $2\delta\le y_j-y_l$, so this is a transfer. $y'$ is in decreasing order, because $y'_j\ge x_j$, $y'_l\le x_l$, and $x$ and $y$ agree between these places. And $x\prec y'$: only the partial sums with $j\le k<l$ have changed. They are $\sum_{i<j}y_i+y'_j+\sum_{j<i\le k}y_i$, and each part is at least the corresponding one for $x$. Finally $y'$ agrees with $x$ at one of the places $j$ and $l$, where $y$ did not, and all earlier agreements remain. When $n-1$ coordinates agree, the last one does too, as the sums are equal.
+
+  *Step 2.* (2) implies (3). A transfer is the multiplication with the matrix $t\cdot1+(1-t)Q$, where $Q$ exchanges two coordinates. This matrix is doubly stochastic. So are permutation matrices and products of doubly stochastic matrices.
+
+  *Step 3.* (3) implies (4). By convexity $f(x_i)=f\bigl(\sum_jd_{ij}y_j\bigr)\le\sum_jd_{ij}f(y_j)$. Add over $i$ and use $\sum_id_{ij}=1$.
+
+  *Step 4.* (4) implies (1). The functions $f(t)=t$ and $f(t)=-t$ show that the sums are equal. For $k<n$ let $f(t)=\max(t-y_k^\downarrow,0)$. Then
+  $$\sum_{i\le k}(x_i^\downarrow-y_k^\downarrow)\le\sum_if(x_i)\le\sum_if(y_i)=\sum_{i\le k}(y_i^\downarrow-y_k^\downarrow).$$
+  This is the inequality for the partial sums. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.majorisation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: Transfers
+- id: s2
+  output: (2) implies (3).
+  title: From transfers to matrices
+- id: s3
+  output: (3) implies (4).
+  title: From matrices to convex functions
+- id: s4
+  output: (4) implies (1).
+  title: Back to the partial sums

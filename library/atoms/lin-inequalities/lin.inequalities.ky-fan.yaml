@@ -1,0 +1,26 @@
+id: lin.inequalities.ky-fan
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: The sum of the largest eigenvalues
+gist: The sum of the k largest eigenvalues is the largest trace of the matrix on a k-dimensional subspace, and so
+  it is a convex function.
+body: |-
+  (Fan) Let $A$ be a Hermitian $n$ by $n$ matrix with the eigenvalues $\lambda_1(A)\ge\cdots\ge\lambda_n(A)$, and $1\le k\le n$. Then
+  $$\lambda_1(A)+\cdots+\lambda_k(A)=\max\sum_{i=1}^k\langle Au_i,u_i\rangle,$$
+  where $u_1,\ldots,u_k$ runs through the orthonormal systems with $k$ vectors.
+
+  So for Hermitian $A$ and $B$ and $0\le t\le1$
+  $$\sum_{i\le k}\lambda_i(A+B)\le\sum_{i\le k}\lambda_i(A)+\sum_{i\le k}\lambda_i(B),\qquad\sum_{i\le k}\lambda_i(tA+(1-t)B)\le t\sum_{i\le k}\lambda_i(A)+(1-t)\sum_{i\le k}\lambda_i(B).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Expand vectors in an orthonormal basis of eigenvectors.
+relations:
+- relation: contrasts-with
+  target: lin.spectral.courant-fischer
+  reason: A single maximum describes the sum, while each eigenvalue needs a maximum of minima.

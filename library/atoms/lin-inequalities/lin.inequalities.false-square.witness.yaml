@@ -1,0 +1,28 @@
+id: lin.inequalities.false-square.witness
+kind: witness
+cluster: lin-inequalities
+status: draft
+title: Two by two
+gist: Adding a positive matrix that does not commute can spoil the order of the squares.
+body: |-
+  Let
+  $$A=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad B=\begin{pmatrix}2&1\\1&1\end{pmatrix}.$$
+  The eigenvalues of $A$ are $2$ and $0$, and $B-A=\begin{pmatrix}1&0\\0&0\end{pmatrix}\ge0$. But
+  $$B^2-A^2=\begin{pmatrix}5&3\\3&2\end{pmatrix}-\begin{pmatrix}2&2\\2&2\end{pmatrix}=\begin{pmatrix}3&1\\1&0\end{pmatrix}$$
+  has the determinant $-1$. So it has a negative eigenvalue.
+
+  *What is true*
+
+  If $A$ and $B$ commute, they can be diagonalised together, and the claim follows from the one for numbers. In general $A\le B$ implies $\lambda_k(A)\le\lambda_k(B)$ for all $k$, by [[lin.inequalities.weyl]]. So the eigenvalues of the squares are in order, and $\operatorname{tr}A^2\le\operatorname{tr}B^2$. For the root the order is preserved, by [[lin.inequalities.root-monotone]].
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: lin.inequalities.false-square
+requires:
+- atom: lin.inequalities.false-square
+  capability: read
+  reason: Test the claim with small matrices.
+parts:
+- id: what-is-true
+  title: What is true

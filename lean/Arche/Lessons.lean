@@ -927,3 +927,12 @@ import Arche.Lessons.FourierSeries.Disc
 import Arche.Lessons.FourierSeries.Divergence
 import Arche.Lessons.FourierSeries.Heat
 import Arche.Lessons.FourierSeries.UniformBoundedness
+import Arche.Lessons.CountingAlgebra.CapSet
+import Arche.Lessons.CountingAlgebra.CodeBounds
+import Arche.Lessons.CountingAlgebra.CubePlanes
+import Arche.Lessons.CountingAlgebra.FewZeros
+import Arche.Lessons.CountingAlgebra.Hadamard
+import Arche.Lessons.CountingAlgebra.Kakeya
+import Arche.Lessons.CountingAlgebra.MacWilliams
+import Arche.Lessons.CountingAlgebra.Nullstellensatz
+import Arche.Lessons.CountingAlgebra.ReedSolomon

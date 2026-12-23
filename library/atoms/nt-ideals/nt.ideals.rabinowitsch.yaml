@@ -1,0 +1,22 @@
+id: nt.ideals.rabinowitsch
+kind: statement
+cluster: nt-ideals
+status: draft
+title: Primes in a row and the class number one
+gist: The values of Euler's polynomial are prime for so long exactly because a ring has only principal ideals.
+body: |-
+  Let $q\ge2$ be an integer such that $D=1-4q$ is the discriminant of a quadratic field, that is, no square greater than $1$ divides $4q-1$. The following are equivalent.
+
+  (1) The numbers $n^2+n+q$ with $0\le n\le q-2$ are prime.
+
+  (2) Every ideal of $\mathcal O$ is principal.
+
+  They hold for $q=2,3,5,11,17,41$, that is, for $D=-7,-11,-19,-43,-67,-163$. So the values of $n^2+n+41$ for $0\le n\le39$ are prime. For $n=40$ the value is $41^2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.small-elements
+  capability: read
+  reason: Know the bound for ideal classes.

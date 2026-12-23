@@ -1,0 +1,42 @@
+id: x.nt.ideals.twenty-three.solution
+kind: solution
+cluster: nt-ideals
+status: draft
+title: The prime ideals above two
+gist: The bound leaves two ideals of norm two, and an element of norm eight shows the relation.
+body: |-
+  *The answer*
+
+  The classes are $1$, $[P]$ and $[\bar P]$, where $(2)=P\bar P$.
+
+  *The argument*
+
+  *Step 1.* Every class contains $\mathcal O$, an ideal of norm $2$ or an ideal of norm $3$. The bound is $\frac2\pi\sqrt{23}<3.1$. So the norm is at most $3$. As $-23\equiv1\pmod8$, $(2)=P\bar P$ with two different ideals of norm $2$, and they are the only ones. As $-23\equiv1\pmod3$, also $(3)=Q\bar Q$ with ideals of norm $3$.
+
+  *Step 2.* The class group has the order $3$. Let $\eta=\frac{1+\sqrt{-23}}2$, so $N(x+y\eta)=x^2+xy+6y^2$. This is never $2$ or $3$, since for $y\ne0$ it is at least $\frac{23}4$. So $P$ is not principal. We have $N(\eta)=6$. So $(\eta)$ is a product of an ideal of norm $2$ and one of norm $3$, and the ideals of norm $3$ belong to the classes of $P$ and $\bar P$. We have $N(1+\eta)=8$, and $2$ does not divide $1+\eta$. So $(1+\eta)$ is not divisible by $P\bar P$, and it is $P^3$ or $\bar P^3$. So $[P]^3=1$, and $[P]\ne1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.nt.ideals.twenty-three
+requires:
+- atom: nt.ideals.split
+  capability: apply
+  reason: Factor the number two.
+- atom: nt.ideals.small-elements
+  capability: apply
+  reason: Bound the norms.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every class contains $\mathcal O$, an ideal of norm $2$ or an ideal of norm $3$.
+  title: The candidates
+- id: s2
+  output: The class group has the order $3$.
+  title: An element of norm eight
+  after:
+  - s1

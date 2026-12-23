@@ -1,0 +1,25 @@
+id: geo.quaternions.algebra
+kind: statement
+cluster: geo-quaternions
+status: draft
+title: Quaternions
+gist: Four real numbers can be multiplied such that lengths are multiplied too and every number except zero has
+  an inverse.
+body: |-
+  Let $\mathbb H$ be the real vector space with the basis $1,i,j,k$. It has a bilinear associative multiplication with the unit $1$ and
+  $$i^2=j^2=k^2=-1,\quad ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j.$$
+  For $q=t+xi+yj+zk$ let $\bar q=t-xi-yj-zk$ and $|q|=\sqrt{t^2+x^2+y^2+z^2}$. We call $q$ *pure* if $t=0$, and identify pure quaternions with vectors in $\mathbb R^3$.
+
+  (a) $\overline{pq}=\bar q\,\bar p$, $q\bar q=\bar qq=|q|^2$ and $|pq|=|p||q|$. For $q\ne0$ the inverse is $\bar q/|q|^2$.
+
+  (b) For pure $u,v$ we have $uv=-u\cdot v+u\times v$, with the inner product and the vector product of $\mathbb R^3$.
+
+  (c) $q^2=-1$ holds exactly for the pure $q$ with $|q|=1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.euler-four
+  capability: read
+  reason: Know the identity for sums of four squares.

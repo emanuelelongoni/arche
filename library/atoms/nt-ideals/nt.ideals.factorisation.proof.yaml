@@ -1,0 +1,46 @@
+id: nt.ideals.factorisation.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: Divide with the conjugate
+gist: Multiplying by the conjugate ideal turns division by an ideal into division by an integer.
+body: |-
+  *The idea*
+
+  To divide by $I$, multiply by $\bar I$ and divide by the integer $N(I)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $IK=IK'$, multiply by $\bar I$: $N(I)K=N(I)K'$, so $K=K'$. Let $J\subseteq I$. Then $J\bar I\subseteq I\bar I=(N(I))$. So $K=\frac1{N(I)}J\bar I$ is an ideal of $\mathcal O$, and $IK=\frac1{N(I)}JI\bar I=J$.
+
+  *Step 2.* Every ideal $J\ne0$ is a product of prime ideals. Use induction on $N(J)$. If $N(J)=1$, then $J=\mathcal O$ is the product without factors. Otherwise take a maximal ideal $P\supseteq J$; there is one, since $\mathcal O/J$ is finite. By (a) $J=PK$, and $N(K)=N(J)/N(P)<N(J)$.
+
+  *Step 3.* The factors are unique. Let $P_1\cdots P_r=Q_1\cdots Q_s$ with prime ideals $\ne0$. The prime ideal $P_1$ contains a product of the $Q_j$, so it contains some $Q_j$. The ring $\mathcal O/Q_j$ is a finite domain and so a field. So $Q_j$ is maximal, and $P_1=Q_j$. By (a) one can cancel this factor. Continue with the rest. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.factorisation
+requires:
+- atom: nt.ideals.norm
+  capability: apply
+  reason: Replace an ideal times its conjugate by an integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Division
+- id: s2
+  output: Every ideal $J\ne0$ is a product of prime ideals.
+  title: Factors exist
+  after:
+  - s1
+- id: s3
+  output: The factors are unique.
+  title: Uniqueness
+  after:
+  - s1

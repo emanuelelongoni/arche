@@ -1,0 +1,21 @@
+id: geo.quaternions.rotation.comparison
+kind: comparison
+cluster: geo-quaternions
+status: draft
+title: Where the half angle comes from
+gist: The computation finds a square, and the reflections show two mirrors.
+body: |-
+  In [[geo.quaternions.rotation.proof-by-computation]] the angle is doubled because $q$ acts from both sides, and in the plane both actions are the same: $qvq^{-1}=q^2v$.
+
+  In [[geo.quaternions.rotation.proof-by-reflections]] a quaternion is a pair of mirrors. This gives a method to compose two rotations with a drawing: choose the mirrors such that the second one of the first rotation is the first one of the second rotation. The proof also extends to spaces of any dimension, where products of unit vectors take the place of quaternions.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- geo.quaternions.rotation.proof-by-computation
+- geo.quaternions.rotation.proof-by-reflections
+requires:
+- atom: geo.quaternions.rotation
+  capability: read
+  reason: Know how quaternions describe rotations.

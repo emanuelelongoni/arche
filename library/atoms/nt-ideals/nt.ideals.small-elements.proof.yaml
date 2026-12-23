@@ -1,0 +1,59 @@
+id: nt.ideals.small-elements.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: A disc and a square
+gist: The ideal is a lattice in the plane, and one looks for a lattice point in a disc or in a square that stands
+  on its corner.
+body: |-
+  *The idea*
+
+  Draw $\alpha$ as a complex number for $D<0$, and as the point $(\alpha,\bar\alpha)$ for $D>0$.
+
+  *The argument*
+
+  *Step 1.* In this way $I$ becomes a lattice with the covolume $\frac12\sqrt{|D|}\,N(I)$ for $D<0$ and $\sqrt D\,N(I)$ for $D>0$. For $I=\mathcal O$ with the basis $1,\omega$ the determinant is the imaginary part $\frac12\sqrt{|D|}$ of $\omega$ in the first case and $\bar\omega-\omega=-\sqrt D$ in the second one. By the second step in the proof of [[nt.ideals.norm]] $I$ has a basis $ca,\,cb+c\omega$ with $c^2a=N(I)$. So the determinant is multiplied by $N(I)$.
+
+  *Step 2.* For $D<0$ take the disc with radius $r$ around $0$ with $\pi r^2=4\cdot\frac12\sqrt{|D|}\,N(I)$. By [[geo.lattice.minkowski-compact]] it contains some $\alpha\ne0$ of $I$. We have $N(\alpha)=|\alpha|^2\le r^2=\frac2\pi\sqrt{|D|}\,N(I)$.
+
+  *Step 3.* For $D>0$ take the set $|x|+|y|\le r$ with the area $2r^2=4\sqrt D\,N(I)$. It contains a point $(\alpha,\bar\alpha)$ with $\alpha\ne0$ in $I$. So $|N(\alpha)|=|\alpha||\bar\alpha|\le\bigl(\frac{|\alpha|+|\bar\alpha|}2\bigr)^2\le\frac{r^2}4=\frac12\sqrt D\,N(I)$.
+
+  *Step 4.* Every class contains an ideal of norm at most $c$. For $[I]^{-1}$ write $(\alpha)=IK$. Then $K$ is in this class, and $N(K)=|N(\alpha)|/N(I)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.small-elements
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Find a lattice point.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compute the covolume.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In this way $I$ becomes a lattice with the covolume $\frac12\sqrt{|D|}\,N(I)$ for $D<0$ and $\sqrt D\,N(I)$
+    for $D>0$.
+  title: The covolume
+- id: s2
+  output: For $D<0$ take the disc with radius $r$ around $0$ with $\pi r^2=4\cdot\frac12\sqrt{|D|}\,N(I)$.
+  title: Negative discriminant
+  after:
+  - s1
+- id: s3
+  output: For $D>0$ take the set $|x|+|y|\le r$ with the area $2r^2=4\sqrt D\,N(I)$.
+  title: Positive discriminant
+  after:
+  - s1
+- id: s4
+  output: Every class contains an ideal of norm at most $c$.
+  title: Classes
+  after:
+  - s2
+  - s3

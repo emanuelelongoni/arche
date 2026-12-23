@@ -1,0 +1,48 @@
+id: geo.quaternions.rotation.proof-by-computation
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Compute in the plane of the rotation
+gist: The axis commutes with the quaternion, and in the plane perpendicular to it one multiplies by its square.
+body: |-
+  *The idea*
+
+  A vector $v$ perpendicular to $n$ satisfies $nv=-vn$. So one can bring $q^{-1}$ to the other side, and it becomes $q$.
+
+  *The argument*
+
+  Every $q$ with $|q|=1$ has the form $\cos\frac\theta2+\sin\frac\theta2\,n$ with a pure $n$ of length $1$.
+
+  *Step 1.* Part (a) holds. We have $qn=nq$, so $\rho_q(n)=n$. Let $v$ be pure and perpendicular to $n$. Then $nv=n\times v=-vn$, so $vq^{-1}=v\bar q=qv$. So
+  $$\rho_q(v)=q^2v=(\cos\theta+\sin\theta\,n)v=\cos\theta\,v+\sin\theta\,(n\times v).$$
+  The vectors $v$ and $n\times v$ are perpendicular and equally long. So this is the rotation by $\theta$ in the plane perpendicular to $n$.
+
+  *Step 2.* Every rotation occurs, by (a), since it has an axis $n$ and an angle $\theta$. The formula $\rho_{pq}=\rho_p\rho_q$ is clear.
+
+  *Step 3.* If $\rho_p=\rho_q$, then $p=\pm q$. The quaternion $r=q^{-1}p$ has $\rho_r=\operatorname{id}$. So it commutes with $i$, $j$ and $k$. If $r=t+u$ with a pure $u$, then $2u\times v=uv-vu=0$ for all $v$. So $u=0$ and $r=\pm1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.rotation
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Express products by the inner product and the vector product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The axis and the plane
+- id: s2
+  output: Every rotation occurs, by (a), since it has an axis $n$ and an angle $\theta$.
+  title: All rotations
+  after:
+  - s1
+- id: s3
+  output: If $\rho_p=\rho_q$, then $p=\pm q$.
+  title: The two preimages

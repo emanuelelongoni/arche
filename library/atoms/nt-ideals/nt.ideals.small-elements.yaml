@@ -1,0 +1,20 @@
+id: nt.ideals.small-elements
+kind: statement
+cluster: nt-ideals
+status: draft
+title: Minkowski's bound for quadratic fields
+gist: Areas in the plane show how small an element of an ideal can be made.
+body: Let $c=\frac2\pi\sqrt{|D|}$ for $D<0$ and $c=\frac12\sqrt D$ for $D>0$. Every ideal $I\ne0$ of $\mathcal O$
+  contains an element $\alpha\ne0$ with $|N(\alpha)|\le c\,N(I)$, and every ideal class contains an ideal of norm
+  at most $c$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.classes
+  capability: read
+  reason: Know ideal classes.
+- atom: geo.lattice.minkowski-compact
+  capability: read
+  reason: Know lattice points in symmetric convex sets.

@@ -1,0 +1,52 @@
+id: geo.quaternions.algebra.proof
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Matrices and conjugation
+gist: Complex matrices show that multiplication is associative, and conjugation gives the rest.
+body: |-
+  *The idea*
+
+  One does not have to check associativity by hand if one finds the quaternions among matrices.
+
+  *The argument*
+
+  *Step 1.* The multiplication exists and is associative. The complex matrices $\begin{pmatrix}\alpha&\beta\\-\bar\beta&\bar\alpha\end{pmatrix}$ form a real vector space of dimension $4$ that is closed under multiplication. Let $1$ be the unit matrix and
+  $$i=\begin{pmatrix}\sqrt{-1}&0\\0&-\sqrt{-1}\end{pmatrix},\quad j=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad k=ij.$$
+  Then $i^2=j^2=-1$ and $ij=-ji$. The other rules follow from these.
+
+  *Step 2.* Part (a) holds. The rule $\overline{pq}=\bar q\,\bar p$ is linear in $p$ and in $q$. So it is enough to check it for $1,i,j,k$, where it follows from the table. In $q\bar q$ the mixed terms cancel, and the squares remain. So $|pq|^2=pq\,\bar q\,\bar p=p|q|^2\bar p=|p|^2|q|^2$.
+
+  *Step 3.* Part (b) holds. Both sides are bilinear, and for $i,j,k$ the formula is the table.
+
+  *Step 4.* Part (c) holds. If $q$ is pure and $|q|=1$, then $q^2=-q\bar q=-1$. Conversely $q^2=-1$ implies $|q|=1$. So $\bar q=q^{-1}=-q$, and $q$ is pure. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.algebra
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The multiplication exists and is associative.
+  title: The multiplication
+- id: s2
+  output: Part (a) holds.
+  title: Conjugation and length
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Pure quaternions
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Square roots of minus one
+  after:
+  - s2
+  - s3

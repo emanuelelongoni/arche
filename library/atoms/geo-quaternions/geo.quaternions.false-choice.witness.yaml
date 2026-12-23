@@ -1,0 +1,24 @@
+id: geo.quaternions.false-choice.witness
+kind: witness
+cluster: geo-quaternions
+status: draft
+title: One full turn
+gist: Follow the choice during one full turn, and it arrives at the other quaternion.
+body: |-
+  Suppose that $s$ exists. For $0\le\theta\le2\pi$ let $A_\theta$ be the rotation about $k$ by the angle $\theta$, and let $q_\theta=\cos\frac\theta2+\sin\frac\theta2\,k$. Then $s(A_\theta)=\varepsilon(\theta)\,q_\theta$ with $\varepsilon(\theta)=\pm1$. As $\varepsilon(\theta)=s(A_\theta)\overline{q_\theta}$ is continuous, it is constant. But $A_0=A_{2\pi}$, and $q_0=1$, $q_{2\pi}=-1$. This is a contradiction.
+
+  *What is true*
+
+  One can choose continuously along each path of rotations if one gives up that the same rotation always gets the same quaternion. After two full turns one is back at the first quaternion.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: geo.quaternions.false-choice
+requires:
+- atom: geo.quaternions.false-choice
+  capability: read
+  reason: Follow the choice along rotations about one axis.
+parts:
+- id: what-is-true
+  title: What is true

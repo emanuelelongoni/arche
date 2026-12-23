@@ -1,0 +1,46 @@
+id: nt.ideals.split.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: The ring modulo p
+gist: The residue ring modulo p is a quotient of a polynomial ring, and its ideals can be read off.
+body: |-
+  *The idea*
+
+  We have $\mathcal O\cong\mathbb Z[X]/(f)$. So $\mathcal O/(p)\cong\mathbb F_p[X]/(f)$.
+
+  *The argument*
+
+  *Step 1.* If $f$ has no root modulo $p$, then $\mathcal O/(p)$ is a field with $p^2$ elements, and $(p)$ is a prime ideal. A polynomial of degree $2$ without a root is irreducible.
+
+  *Step 2.* Let $r$ be a root of $f$ modulo $p$; then $P=(p,\omega-r)$ has the norm $p$ and is a prime ideal, and $(p)=P\bar P$ with $\bar P=(p,\omega-s)$, where $s=D-r$ is the other root. We have $\mathcal O/P\cong\mathbb F_p[X]/(X-r)\cong\mathbb F_p$. By [[nt.ideals.norm]] $P\bar P=(p)$. Since $\bar\omega=D-\omega$, $\bar P=(p,D-\omega-r)=(p,\omega-s)$. If $r\equiv s$, then $\bar P=P$. If $r\not\equiv s$, then $\bar P\ne P$, because $\omega$ has different values in the two residue fields.
+
+  *Step 3.* The conditions with $D$ hold. The discriminant of $f$ is $D^2-(D^2-D)=D$. For odd $p$ the polynomial has a double root exactly for $p\mid D$, and otherwise it has roots exactly if $D$ is a square modulo $p$. For $p=2$ and even $D$ we have $D=4d$ and $f\equiv X^2+\frac{D^2-D}4=X^2+4d^2-d\equiv(X+d)^2$. For odd $D$ we have $f\equiv X^2+X+\frac{D(D-1)}4$. It has the two roots $0$ and $1$ if $\frac{D-1}4$ is even, and otherwise no root. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.split
+requires:
+- atom: nt.ideals.norm
+  capability: apply
+  reason: Compute the norms and the product of an ideal with its conjugate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ has no root modulo $p$, then $\mathcal O/(p)$ is a field with $p^2$ elements, and $(p)$ is a prime
+    ideal.
+  title: The ring modulo p
+- id: s2
+  output: Let $r$ be a root of $f$ modulo $p$; then $P=(p,\omega-r)$ has the norm $p$ and is a prime ideal, and
+    $(p)=P\bar P$ with $\bar P=(p,\omega-s)$, where $s=D-r$ is the other root.
+  title: Roots
+  after:
+  - s1
+- id: s3
+  output: The conditions with $D$ hold.
+  title: Discriminants

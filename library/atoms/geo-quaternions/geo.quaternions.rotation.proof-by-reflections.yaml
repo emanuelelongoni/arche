@@ -1,0 +1,47 @@
+id: geo.quaternions.rotation.proof-by-reflections
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Two mirrors
+gist: A pure quaternion of length one describes a reflection, and two reflections make a rotation by twice the angle
+  between the mirrors.
+body: |-
+  *The idea*
+
+  The half angle has a simple reason: a rotation by $\theta$ is the product of the reflections in two planes that form the angle $\frac\theta2$.
+
+  *The argument*
+
+  *Step 1.* For a pure $a$ with $|a|=1$ the map $v\mapsto ava$ is the reflection in the plane perpendicular to $a$. We have $a\cdot a\cdot a=-a$. For $v$ perpendicular to $a$ we have $av=-va$ and $ava=-a^2v=v$.
+
+  *Step 2.* Let $a$ and $b$ be pure of length $1$. The product of the reflection in the plane perpendicular to $a$ and then the one that belongs to $b$ is $\rho_{ba}$. It is $v\mapsto bavab$, and $(ba)^{-1}=\overline{ba}=\bar a\bar b=ab$. The planes form the same angle $\varphi$ as $a$ and $b$. So this is the rotation about $a\times b$ by the angle $2\varphi$ from $a$ towards $b$. And $ba=-a\cdot b-a\times b=-(\cos\varphi+\sin\varphi\,n)$, where $n$ is the unit vector in the direction of $a\times b$.
+
+  *Step 3.* So the statement holds. Every $q=\cos\frac\theta2+\sin\frac\theta2\,n$ is of the form $-ba$: choose $a,b$ perpendicular to $n$ with the angle $\frac\theta2$ from $a$ to $b$. If $n$ and $\theta$ are given, the same choice gives the rotation. We have $\rho_{-q}=\rho_q$. If $\rho_q$ is the identity, $\theta$ is a multiple of $2\pi$, so $q=\pm1$. The multiplication rule is clear, and so $\rho_p=\rho_q$ only for $p=\pm q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.rotation
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Multiply pure quaternions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a pure $a$ with $|a|=1$ the map $v\mapsto ava$ is the reflection in the plane perpendicular to $a$.
+  title: One mirror
+- id: s2
+  output: Let $a$ and $b$ be pure of length $1$.
+  title: Two mirrors
+  after:
+  - s1
+- id: s3
+  output: So the statement holds.
+  title: The whole statement
+  after:
+  - s2

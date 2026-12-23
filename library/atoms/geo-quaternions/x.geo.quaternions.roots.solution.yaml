@@ -1,0 +1,37 @@
+id: x.geo.quaternions.roots.solution
+kind: solution
+cluster: geo-quaternions
+status: draft
+title: A sphere of solutions
+gist: Completing the square leads to square roots of minus one, and there is a whole sphere of them.
+body: |-
+  *The answer*
+
+  The solutions are $q=1+2u$ with a pure $u$ of length $1$.
+
+  *The argument*
+
+  *Step 1.* These are all solutions. Real numbers commute with $q$. So the equation is $(q-1)^2=-4$, or $\bigl(\frac{q-1}2\bigr)^2=-1$. Use [[geo.quaternions.algebra]] (c).
+
+  *Step 2.* In the usual proof one writes the polynomial as $(X-r)(X-s)$ and inserts $q$. If $X$ commutes with the coefficients and one inserts $q$, then $(X-r)(X-s)=X^2-(r+s)X+rs$ becomes $q^2-(r+s)q+rs$. But $(q-r)(q-s)=q^2-rq-qs+rs$. The two values agree only if $qs=sq$. So a root need not be $r$ or $s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.geo.quaternions.roots
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Find all square roots of minus one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: These are all solutions.
+  title: The solutions
+- id: s2
+  output: In the usual proof one writes the polynomial as $(X-r)(X-s)$ and inserts $q$.
+  title: The usual proof

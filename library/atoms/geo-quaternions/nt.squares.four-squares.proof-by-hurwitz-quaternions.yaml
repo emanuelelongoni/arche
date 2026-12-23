@@ -1,0 +1,66 @@
+id: nt.squares.four-squares.proof-by-hurwitz-quaternions
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Division with remainder for quaternions
+gist: Quaternions whose coordinates are all integers or all halves of odd numbers admit division with remainder,
+  and primes factor there.
+body: |-
+  *The idea*
+
+  A number is a sum of four squares of integers exactly if it is $N(q)=q\bar q$ for a quaternion $q$ with integer coordinates. So one wants to factor a prime number $p$ as $q\bar q$. For this one needs division with remainder, and for division one needs some halves.
+
+  *The argument*
+
+  *Step 1.* Let $\mathcal H$ be the set of all quaternions whose four coordinates are all integers or all halves of odd integers. This is a ring, and $N(q)$ is an integer for $q\in\mathcal H$. Let $h=\frac12(1+i+j+k)$. Then $\mathcal H$ is the set of all $ah+bi+cj+dk$ with integers $a,b,c,d$. For the products it is enough to see that $h^2=h-1$, and that $ih$, $jh$, $kh$, $hi$, $hj$, $hk$ have the coordinates $\pm\frac12$. If all coordinates are halves of odd integers, the sum of their squares is $\frac14$ times a sum of four odd squares, and this sum is divisible by $4$.
+
+  *Step 2.* Every left ideal of $\mathcal H$ is of the form $\mathcal H\delta$. For every quaternion $x$ there is $q\in\mathcal H$ with $N(x-q)<1$: choose integers next to the coordinates of $x$. Each square is at most $\frac14$, and the sum is at most $1$. It is $1$ only if all coordinates are halves of odd integers, and then $x\in\mathcal H$. So for $\alpha,\beta\in\mathcal H$ with $\beta\ne0$ there is $q$ with $N(\alpha-q\beta)=N(\alpha\beta^{-1}-q)N(\beta)<N(\beta)$. As usual an element $\delta\ne0$ of smallest norm generates the ideal.
+
+  *Step 3.* For every odd prime $p$ there is $\delta\in\mathcal H$ with $N(\delta)=p$. The $\frac{p+1}2$ numbers $a^2$ and the $\frac{p+1}2$ numbers $-1-b^2$ modulo $p$ cannot all be different. So $p$ divides $N(\alpha)$ for some $\alpha=1+ai+bj$. Let $\mathcal Hp+\mathcal H\alpha=\mathcal H\delta$, $p=\beta\delta$ and $\alpha=\gamma\delta$. Then $p^2=N(\beta)N(\delta)$. If $N(\delta)=1$, the ideal is $\mathcal H$, and $1=\xi p+\eta\alpha$. So $\bar\alpha=\xi\bar\alpha p+\eta N(\alpha)\in p\mathcal H$. But the first coordinate of $\frac{\bar\alpha}p$ is $\frac1p$, which is neither an integer nor a half. If $N(\delta)=p^2$, then $N(\beta)=1$, and $\alpha=\gamma\beta^{-1}p\in p\mathcal H$. This is impossible for the same reason. So $N(\delta)=p$.
+
+  *Step 4.* For every $\delta\in\mathcal H$ there is a quaternion with integer coordinates and the same norm. Let all coordinates of $\delta$ be halves of odd integers. Choose $\varepsilon=\frac12(\pm1\pm i\pm j\pm k)$ such that all coordinates of $\delta-\varepsilon$ are even integers: an odd integer has the form $4m\pm1$. So $\delta=\varepsilon+2\zeta$ with integer coordinates of $\zeta$. Then $\bar\varepsilon\delta=1+2\bar\varepsilon\zeta$ has integer coordinates, and $N(\bar\varepsilon\delta)=N(\delta)$, since $N(\varepsilon)=1$.
+
+  *Step 5.* So every odd prime is a sum of four squares of integers. For $0$, $1$ and $2=1+1$ this is clear. Every other number is a product of such numbers. Use [[nt.squares.euler-four]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.squares.four-squares
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Multiply quaternions and their norms.
+- atom: nt.squares.euler-four
+  capability: apply
+  reason: Reduce to prime numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\mathcal H$ be the set of all quaternions whose four coordinates are all integers or all halves of
+    odd integers.
+  title: The ring
+- id: s2
+  output: Every left ideal of $\mathcal H$ is of the form $\mathcal H\delta$.
+  title: Division
+  after:
+  - s1
+- id: s3
+  output: For every odd prime $p$ there is $\delta\in\mathcal H$ with $N(\delta)=p$.
+  title: Factor a prime
+  after:
+  - s2
+- id: s4
+  output: For every $\delta\in\mathcal H$ there is a quaternion with integer coordinates and the same norm.
+  title: Remove the halves
+  after:
+  - s1
+  - s3
+- id: s5
+  output: So every odd prime is a sum of four squares of integers.
+  title: All numbers
+  after:
+  - s4

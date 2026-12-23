@@ -1,0 +1,47 @@
+id: nt.ideals.integers.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: Trace and norm
+gist: The sum and the product with the conjugate must be integers, and this leaves only halves with a condition
+  on parity.
+body: |-
+  *The idea*
+
+  An element is a root of $X^2-(\alpha+\bar\alpha)X+\alpha\bar\alpha$.
+
+  *The argument*
+
+  *Step 1.* The number $\alpha$ is integral exactly if $\alpha+\bar\alpha$ and $\alpha\bar\alpha$ are integers. If they are, use the polynomial above. If $\alpha$ is integral, so is $\bar\alpha$, since it is a root of the same polynomials with integer coefficients. So the sum and the product are integral and rational, and so they are integers.
+
+  *Step 2.* These elements are the $a+b\omega$ with integers $a,b$. Let $u=2x$ and $x^2-dy^2$ be integers, and let $v=2y$. Then $dv^2=u^2-4(x^2-dy^2)$ is an integer. As no square greater than $1$ divides $d$, $v$ is an integer. The condition is now $u^2\equiv dv^2\pmod4$. If $d\equiv1\pmod4$, this means that $u$ and $v$ have the same parity. Then $\alpha=\frac{u+v\sqrt d}2$ is in $\mathbb Z+\mathbb Z\frac{1+\sqrt d}2$. If $d\equiv2$ or $3\pmod4$, both $u$ and $v$ must be even, and $\alpha\in\mathbb Z+\mathbb Z\sqrt d$. Conversely all these elements satisfy the condition. In both cases this is $\mathbb Z+\mathbb Z\omega$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.integers
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Know that sums and products of integral elements are integral.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Know that a rational number is integral only if it is an integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\alpha$ is integral exactly if $\alpha+\bar\alpha$ and $\alpha\bar\alpha$ are integers.
+  title: Trace and norm
+- id: s2
+  output: These elements are the $a+b\omega$ with integers $a,b$.
+  title: The denominators
+  after:
+  - s1
+hypotheses:
+- hypothesis: No square greater than $1$ divides $d$.
+  used_in:
+  - s2

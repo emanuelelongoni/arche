@@ -1,0 +1,53 @@
+id: nt.ideals.five.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: Two classes separate the residues
+gist: A prime factor of p is principal or becomes principal after multiplication by the ideal above two.
+body: |-
+  *The idea*
+
+  If $(p)=P\bar P$, then $P$ or $PT$ is principal. Its generator has the norm $p$ or $2p$.
+
+  *The argument*
+
+  Here $D=-20$, and $N(x+y\sqrt{-5})=x^2+5y^2$.
+
+  *Step 1.* Part (a) holds. The bound in [[nt.ideals.small-elements]] is $\frac2\pi\sqrt{20}<3$. The only ideal of norm $1$ is $\mathcal O$. As $2$ divides $D$, there is exactly one of norm $2$, and it is $T$: we have $(1+\sqrt{-5})^2\in(2)$. It is not principal, since $x^2+5y^2=2$ has no solution. We have $T^2=(2)$.
+
+  *Step 2.* There is an ideal of norm $p$ exactly if $p\equiv1,3,7,9\pmod{20}$. By [[nt.ideals.split]] the condition is that $-20$, or equivalently $-5$, is a square modulo $p$. By [[nt.reciprocity.reciprocity]] $\bigl(\frac{-5}p\bigr)=\bigl(\frac{-1}p\bigr)\bigl(\frac p5\bigr)$. This is $1$ if $p\equiv1\pmod4$ and $p\equiv\pm1\pmod5$, or if $p\equiv3\pmod4$ and $p\equiv\pm2\pmod5$.
+
+  *Step 3.* Part (b) holds. If $p=x^2+5y^2$ or $2p=x^2+5y^2$, then $-5$ is a square modulo $p$, since $p$ does not divide $y$. In the first case $p$ is a square modulo $5$. In the second case $2p$ is one, and so $p$ is not. So $p\equiv1,9$ in the first case and $p\equiv3,7$ in the second case. Conversely let $p\equiv1,3,7$ or $9$ modulo $20$, and let $P$ have the norm $p$. By (a) $P$ or $PT$ is principal, because $[P]=[T]$ implies $[PT]=[T]^2=1$. The norm of a generator is $p$ or $2p$. So one of the two equations has a solution, and by the first part it is the right one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.five
+requires:
+- atom: nt.ideals.small-elements
+  capability: apply
+  reason: Consider only ideals of norm at most two.
+- atom: nt.ideals.split
+  capability: apply
+  reason: Find the ideals above a prime.
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: Decide when −5 is a square modulo p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The classes
+- id: s2
+  output: There is an ideal of norm $p$ exactly if $p\equiv1,3,7,9\pmod{20}$.
+  title: Primes that split
+- id: s3
+  output: Part (b) holds.
+  title: The class of a factor
+  after:
+  - s1
+  - s2

@@ -1,0 +1,22 @@
+id: geo.quaternions.general
+kind: statement
+cluster: geo-quaternions
+status: draft
+title: Quaternion algebras over any field
+gist: A quaternion algebra has either no divisors of zero at all, or it is the algebra of all two by two matrices.
+body: |-
+  Let $K$ be a field in which $2\ne0$, and let $a,b\in K$ with $a,b\ne0$. Let $A$ be the algebra with the basis $1,i,j,ij$ and $i^2=a$, $j^2=b$, $ij=-ji$. It is associative. For $q=x+yi+zj+wij$ let $\bar q=x-yi-zj-wij$ and $N(q)=q\bar q=x^2-ay^2-bz^2+abw^2$. The following are equivalent.
+
+  (1) $A$ is not a division ring.
+
+  (2) There is $q\ne0$ in $A$ with $N(q)=0$.
+
+  (3) $A$ is isomorphic to the algebra of all $2\times2$ matrices over $K$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.algebra
+  capability: read
+  reason: Know the quaternions over the real numbers.

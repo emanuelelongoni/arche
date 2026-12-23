@@ -2184,3 +2184,15 @@ import Arche.Lessons.Diophantine.SquarePlus
 import Arche.Lessons.Diophantine.Squeeze
 import Arche.Lessons.Diophantine.Three
 import Arche.Lessons.Diophantine.Thue
+import Arche.Lessons.Frobenius.CycleType
+import Arche.Lessons.Frobenius.Cyclotomic
+import Arche.Lessons.Frobenius.Density
+import Arche.Lessons.Frobenius.Discriminant
+import Arche.Lessons.Frobenius.Element
+import Arche.Lessons.Frobenius.Factorisation
+import Arche.Lessons.Frobenius.FalseMonogenic
+import Arche.Lessons.Frobenius.Fibonacci
+import Arche.Lessons.Frobenius.Hermite
+import Arche.Lessons.Frobenius.Quadratic
+import Arche.Lessons.Frobenius.Reciprocity
+import Arche.Lessons.Frobenius.Symmetric

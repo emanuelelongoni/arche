@@ -7,7 +7,7 @@ gist: The integral does not change under x to 1 − x, and the reflection formul
 body: |-
   *The answer*
 
-  Both $\Gamma(x)$ and $\Gamma(1-x)$ give the same integral.
+  The integral is $\frac12\ln(2\pi)$. For the proof use that $\Gamma(x)$ and $\Gamma(1-x)$ give the same integral.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* We have $S=-\ln2$. As $\sin\pi x=2\sin\frac{\pi x}2\cos\frac{\pi x}2$,
   $$S=\ln2+\int_0^1\ln\sin\frac{\pi x}2dx+\int_0^1\ln\cos\frac{\pi x}2dx.$$
-  The two integrals are equal, by $x\mapsto1-x$. The first one is $2\int_0^{1/2}\ln\sin\pi u\,du=S$, since $\sin\pi u=\sin\pi(1-u)$. So $S=\ln2+2S$. $\blacksquare$
+  The two integrals are equal, by $x\mapsto1-x$. The first one is $2\int_0^{1/2}\ln\sin\pi u\,du=S$, since $\sin\pi u=\sin\pi(1-u)$. So $S=\ln2+2S$, and $J=\frac12\ln\pi+\frac12\ln2=\frac12\ln(2\pi)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true

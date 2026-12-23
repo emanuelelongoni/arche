@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. For $x\in S^2$ with $x\ne-i$ let $s(x)=\dfrac{1-xi}{|1-xi|}$. We have $xi=-1$ only for $x=i$ and $xi=1$ only for $x=-i$, so the denominator is not $0$. As $x^2=i^2=-1$, $(1-xi)i=i+x=x(1-xi)$. So $h(s(x))=x$. The map $(x,z)\mapsto s(x)z$ is a homeomorphism from $(S^2\setminus\{-i\})\times S^1$ to $h^{-1}(S^2\setminus\{-i\})$, with the inverse $q\mapsto(h(q),s(h(q))^{-1}q)$. For $x\ne i$ use $s'(x)=js(\bar jxj)$, which has $h(s'(x))=x$, since $\bar jxj\neq-i$ for $x\ne i$.
 
-  *Step 2.* Part (b) holds. The groups $H_n$ of $S^3$ and $S^2$ have no positive degree in common in which both are different from $0$. Suppose that $h$ is homotopic to a constant map. Triangulate $S^3$ and lift the homotopy to $S^3$, beginning with the identity: extend the lift over the products of the simplices with $I$, one dimension after the other, by [[top.fibrations.bundles]]. So the identity of $S^3$ is homotopic to a map $S^3\to S^3$ with values in one fibre, which is a circle. A map from $S^3$ to a circle is homotopic to a constant map. So the identity of $S^3$ is homotopic to a constant map. As $S^3$ is simply connected, the homotopy can be chosen such that one point is fixed. This contradicts $\pi_3(S^3)\ne0$. $\blacksquare$
+  *Step 2.* Part (b) holds. In positive degrees only $H_3$ of $S^3$ and $H_2$ of $S^2$ are different from $0$, by [[top.simplicial.cone]] for the borders of simplices. So $h$ is zero on homology there. Suppose that $h$ is homotopic to a constant map by $H$. Lift $H$ to $S^3$, beginning with the identity, as follows. Let $c:I^3\to S^3$ be a map that sends $\partial I^3$ to one point $a$ and the interior homeomorphically to the rest. By [[top.fibrations.bundles]] first lift $H$ over $\{a\}\times I$, beginning with $a$. Then lift $H(c(x),t)$ over $I^3\times I$, beginning with $c$ and with the first lift on $\partial I^3\times I$. This lift has equal values at points with the same image under $c\times\mathrm{id}$, so it is a lift of $H$. So the identity of $S^3$ is homotopic to a map $S^3\to S^3$ with values in one fibre, which is a circle. A map from $S^3$ to a circle is homotopic to a constant map. So the identity of $S^3$ is homotopic to a constant map. By [[top.degree.essential]] the identity, as a map from $S^3$ to $\mathbb R^4\setminus\{0\}$, is essential, because it is odd. So the constant map would be essential too. But it extends to the ball without a zero. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -27,9 +27,12 @@ requires:
 - atom: x.top.coverings.circle-maps
   capability: apply
   reason: Contract maps from a sphere to a circle.
-- atom: top.fibrations.pi-n
+- atom: top.degree.essential
   capability: apply
   reason: Know that the identity of a sphere cannot be contracted.
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Know the homology of a sphere.
 parts:
 - id: idea
   title: The idea
@@ -44,3 +47,9 @@ steps:
   title: No contraction
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Fibrations/HopfEssential.lean
+  declaration: Arche.Lessons.Fibrations.HopfEssential.hopfMap
+  scope: 'The whole statement: (a) local triviality with the two explicit homeomorphisms (x, z) ↦ s(x)z and (x,
+    z) ↦ s''(x)z as in the prose; (b) the Hopf map is not homotopic to a constant map, and it induces zero on singular
+    homology in all positive degrees for any coefficients. As in the prose, the homotopy is lifted over the cube I³ whose border is pinched to a point (first over that point, then relative to the border), and the identity of S³ is not homotopic to a constant map by top.degree.essential. The homology of spheres is proved by Mayer–Vietoris in SphereHomology.lean.'

@@ -5,13 +5,13 @@ status: draft
 title: The Hopf map has no section
 gist: A section would make the three-sphere a product with a circle, but it is simply connected.
 body: |-
-  Take the Hopf map $h:S^3\to S^2$ with $h(q)=qi\bar q$. Its fibres are circles. Suppose that $s:S^2\to S^3$ is continuous with $h(s(x))=x$. Then
+  Take the Hopf map $h:S^3\to S^2$ with $h(q)=qi\bar q$. By [[top.fibrations.hopf]] its fibres are circles. Suppose that $s:S^2\to S^3$ is continuous with $h(s(x))=x$. Then
   $$S^2\times S^1\to S^3,\qquad(x,z)\mapsto s(x)z$$
-  is continuous and bijective, because the fibre over $x$ is $\{s(x)z:z\in S^1\}$. The inverse map $q\mapsto(h(q),s(h(q))^{-1}q)$ is continuous too. So $S^3$ is homeomorphic to $S^2\times S^1$. But in $S^2\times S^1$ the loop $z\mapsto(x_0,z)$ is not homotopic to a constant loop, as its projection to $S^1$ is not. In $S^3$ every loop can be contracted. This is a contradiction.
+  is continuous and bijective, because the fibre over $x$ is $\{s(x)z:z\in S^1\}$. The inverse map $q\mapsto(h(q),s(h(q))^{-1}q)$ is continuous too. So $S^3$ is homeomorphic to $S^2\times S^1$. But in $S^2\times S^1$ the loop $z\mapsto(x_0,z)$ is not homotopic to a constant loop, as its projection to $S^1$ is not, by [[top.coverings.examples]]. In $S^3$ every loop can be contracted. This is a contradiction.
 
   *What is true*
 
-  There is a section over $S^2$ without one point. If the base is a cube, a section always exists: lift the identity of the cube by [[top.fibrations.bundles]].
+  There is a section over $S^2$ without one point. By [[top.fibrations.bundles]] one can lift a map from the square to $S^2$ that sends the border to that point and the interior homeomorphically to the rest. If the base is a cube, a section always exists: lift the homotopy $H(x,t)=tx$, beginning with a constant map, over the products of the faces of the cube with $I$, one dimension after the other. At the end $t=1$ this is a section.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -24,6 +24,26 @@ requires:
 - atom: top.loops.sphere
   capability: apply
   reason: Know that the three-sphere is simply connected.
+- atom: top.fibrations.hopf
+  capability: apply
+  reason: Know the fibres of the Hopf map.
+- atom: top.coverings.examples
+  capability: apply
+  reason: Know the fundamental group of the circle.
+- atom: top.fibrations.bundles
+  capability: apply
+  reason: Lift maps of cubes.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Fibrations/FalseSection.lean
+  declaration: Arche.Lessons.Fibrations.FalseSection.falseSection
+  scope: 'The negation of the claim (for the sphere of pure unit quaternions, with any total space and any path
+    connected fibre), proved with the Hopf map as in the prose: a section gives the homeomorphism (x,z) ↦ s(x)z
+    of S²×S¹ with S³, S³ is simply connected by the certified theorem for top.loops.sphere, and the loop (x₀,z)
+    is not contractible by the winding number of its projection. Under "What is true": the formula s is a section
+    of the Hopf map over the sphere without -i, every bundle over the sphere with a path connected fibre has a section
+    over the sphere without any given point (lift the square with its border pinched to this point), and every such
+    bundle over a cube Iⁿ has a section. For the last statement the homotopy H(x,t) = tx is lifted, beginning with
+    a constant map, because the lifting theorem needs a lift on the box.'

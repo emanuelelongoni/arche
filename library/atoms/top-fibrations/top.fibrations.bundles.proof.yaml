@@ -14,7 +14,9 @@ body: |-
 
   *Step 1.* The statement holds if $H$ maps the whole cube into an open set $U$ over which $p$ is a product. The lift on $J$ is then given by $H$ and a continuous map $u:J\to F$. Let $r:I^n\times I\to J$ be the projection from the point $(\frac12,\ldots,\frac12,2)$. It is continuous, and $r=1$ on $J$. So $u\circ r$ extends $u$, and $(H,u\circ r)$ is the lift.
 
-  *Step 2.* The statement holds in general. By compactness one can divide $I^n$ into equal small cubes $Q$ and $I$ into equal small intervals $[s_j,s_{j+1}]$ such that $H$ maps each $Q\times[s_j,s_{j+1}]$ into a set $U$ of this kind. Work through $j=0,1,\ldots$ in this order. For a fixed $j$ extend the lift to the sets $P\times[s_j,s_{j+1}]$, where $P$ runs through the faces of the cubes $Q$ of dimension $0$, then of dimension $1$, and so on, up to the cubes $Q$ themselves. Leave out the faces in $\partial I^n$, where the lift is given. When $P$ is reached, the lift is known on $P\times\{s_j\}\cup\partial P\times[s_j,s_{j+1}]$, and the first step applies with the dimension of $P$. $\blacksquare$
+  *Step 2.* The statement holds in general. By compactness one can divide $I^n$ into equal small cubes $Q$ and $I$ into equal small intervals $[s_j,s_{j+1}]$ such that $H$ maps each $Q\times[s_j,s_{j+1}]$ into a set $U$ of this kind. Work through $j=0,1,\ldots$ in this order. For a fixed $j$ extend the lift to the sets $P\times[s_j,s_{j+1}]$, where $P$ runs through the faces of the cubes $Q$ of dimension $0$, then of dimension $1$, and so on, up to the cubes $Q$ themselves. Leave out the faces in $\partial I^n$, where the lift is given. When $P$ is reached, the lift is known on $P\times\{s_j\}\cup\partial P\times[s_j,s_{j+1}]$, and the first step applies with the dimension of $P$.
+
+  *Step 3.* The extension is not unique in general. Let $B$ be a point and $E=F=\mathbb R$. Then every continuous function on $I^n\times I$ is a lift. The functions $0$ and $s\prod_ix_i(1-x_i)$, where $s$ is the last coordinate, agree on $J$ and are different. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -34,3 +36,15 @@ steps:
   title: All small cubes
   after:
   - s1
+- id: s3
+  output: The extension is not unique in general.
+  title: Not unique
+lean:
+  path: lean/Arche/Lessons/Fibrations/CubeLifting.lean
+  declaration: Arche.Lessons.Fibrations.CubeLifting.bundles
+  scope: The whole statement, for every locally trivial map with any fibre in the sense of the atom and every n
+    ≥ 0; that the extension is not unique is shown by an example for every n (the line over a point). The steps
+    follow the prose. Step 1 (oneCube in CubeRetraction.lean) uses the projection from the point (1/2,…,1/2,2),
+    given by a formula. Step 2 divides the cube and the time into m equal parts by a Lebesgue number and works through
+    the intervals of time and, for each, through the faces of the small cubes that are not in the border of the
+    cube, one dimension after the other (SmallCubes.lean).

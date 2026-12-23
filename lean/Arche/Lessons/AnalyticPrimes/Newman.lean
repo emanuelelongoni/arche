@@ -1,7 +1,7 @@
-import Mathlib
+import Arche.Lessons.AnalyticPrimes.NewmanContour
 
 namespace Arche.Lessons.AnalyticPrimes.Newman
-open Complex Filter MeasureTheory Set
+open Complex Filter MeasureTheory Set NewmanContour
 open scoped Topology ComplexConjugate
 noncomputable section
 
@@ -84,16 +84,12 @@ theorem circleBounds (hm : Measurable f) (hf : ∀ t ≥ 0, ‖f t‖ ≤ B)
   · intro hx
     exact cancel hR hz hx.ne _ (leftTrunc hf hx T)
 
-open Real in
-def arc (r : ℝ) (u : ℂ → ℂ) :=
-  ∫ θ in (-(π/2))..(π/2), deriv (circleMap 0 r) θ * u (circleMap 0 r θ)
-
 private lemma arcBound (hR : 0 < R) (hb : 0 ≤ B) {r : ℝ} (hr : |r| = R)
     (u : ℂ → ℂ) (hu : ∀ w : ℂ, ‖w‖ = R → 0 < r * w.re →
       ‖u w * weight R T w‖ ≤ 2*B/R^2) :
     ‖arc r (fun w => u w * weight R T w)‖ ≤ 2 * Real.pi * B / R := by
   have hp := Real.pi_pos
-  unfold arc
+  unfold arc along
   refine (intervalIntegral.norm_integral_le_of_norm_le_const (C := R * (2*B/R^2)) ?_).trans ?_
   · intro θ hθ
     rw [uIoc_of_le (by linarith)] at hθ
@@ -114,22 +110,195 @@ private lemma arcBound (hR : 0 < R) (hb : 0 ≤ B) {r : ℝ} (hr : |r| = R)
   · rw [abs_of_pos (by linarith : 0 < Real.pi / 2 - -(Real.pi / 2))]
     exact le_of_eq (by field_simp; ring)
 
-/-- nt.analytic.newman.proof. Integrating each bound gives 2πB/R. -/
+/-- nt.analytic.newman.proof, steps 2 and 3. Integrating each bound gives 2πB/R. Here `G` is any
+function that is the transform for `Re z > 0`. -/
 theorem semicircles (hm : Measurable f) (hf : ∀ t ≥ 0, ‖f t‖ ≤ B)
-    (ht : 0 ≤ T) (hR : 0 < R) :
-    ‖arc R (fun w => ((∫ t in Ioi 0, integrand f w t) - truncG f T w) * weight R T w)‖ ≤
-      2 * Real.pi * B / R ∧
+    (ht : 0 ≤ T) (hR : 0 < R) {G : ℂ → ℂ}
+    (hg : ∀ z : ℂ, 0 < z.re → G z = ∫ t in Ioi (0:ℝ), integrand f z t) :
+    ‖arc R (fun w => (G w - truncG f T w) * weight R T w)‖ ≤ 2 * Real.pi * B / R ∧
     ‖arc (-R) (fun w => truncG f T w * weight R T w)‖ ≤ 2 * Real.pi * B / R := by
   have hb := (norm_nonneg _).trans (hf 0 le_rfl)
   constructor
-  · exact arcBound hR hb (abs_of_pos hR)
-      (fun w => (∫ t in Ioi 0, integrand f w t) - truncG f T w) fun w hw hx =>
-        (circleBounds hm hf ht hR hw).1 (pos_of_mul_pos_right hx hR.le)
+  · refine arcBound hR hb (abs_of_pos hR) (fun w => G w - truncG f T w) fun w hw hx => ?_
+    have hx := pos_of_mul_pos_right hx hR.le
+    rw [hg w hx]
+    exact (circleBounds hm hf ht hR hw).1 hx
   · refine arcBound hR hb (by rw [abs_neg, abs_of_pos hR]) (truncG f T) ?_
     intro w hw hx
     apply (circleBounds hm hf ht hR hw).2
     by_contra! h
     exact hx.not_ge (mul_nonpos_of_nonpos_of_nonneg (by linarith) h)
+
+/-- The truncated transform is entire. -/
+theorem truncG_entire (hm : Measurable f) (hf : ∀ t ≥ 0, ‖f t‖ ≤ B) (T : ℝ) :
+    Differentiable ℂ (truncG f T) := by
+  intro z
+  have hb := (norm_nonneg _).trans (hf 0 le_rfl)
+  have bd (w : ℂ) (hw : w ∈ Metric.ball z 1) (t : ℝ) (ht : t ∈ Ioc 0 T) :
+      ‖integrand f w t‖ ≤ B * Real.exp ((‖z‖+1) * T) := by
+    refine (major hf ht.1.le).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hb)
+    have h1 : -w.re ≤ ‖z‖ + 1 := by
+      have := norm_sub_norm_le w z
+      rw [mem_ball_iff_norm] at hw
+      linarith [neg_abs_le w.re, abs_re_le_norm w]
+    exact (mul_le_mul_of_nonneg_right h1 ht.1.le).trans
+      (mul_le_mul_of_nonneg_left ht.2 (by positivity))
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := volume.restrict (Ioc 0 T)) (F := integrand f)
+    (F' := fun w t => integrand f w t * (-t))
+    (bound := fun _ => B * Real.exp ((‖z‖+1) * T) * T)
+    (Metric.ball_mem_nhds z one_pos)
+    (Eventually.of_forall fun w => by unfold integrand; fun_prop)
+    ?_ (by unfold integrand; fun_prop) ?_ (integrableOn_const (by simp)) ?_).2.differentiableAt
+  · refine (integrableOn_const (C := B * Real.exp ((‖z‖+1) * T)) (by simp)).mono'
+      (by unfold integrand; fun_prop) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact bd z (Metric.mem_ball_self one_pos) t ht
+  · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht w hw
+    rw [norm_mul, norm_neg, Complex.norm_of_nonneg ht.1.le]
+    exact mul_le_mul (bd w hw t ht) ht.2 ht.1.le (by positivity)
+  · filter_upwards with t w _
+    have := (((hasDerivAt_id' w).neg.mul_const (t:ℂ)).cexp).const_mul (f t)
+    refine this.congr_deriv ?_
+    simp only [integrand, Pi.neg_apply]
+    ring
+
+/-- The compactness step: a number `δ = R sin α` and an open convex set between `K` and `U`. -/
+theorem room (hR : 0 < R) {U : Set ℂ} (hU : IsOpen U) (hsub : {z : ℂ | 0 ≤ z.re} ⊆ U) :
+    ∃ α : ℝ, 0 < α ∧ α < Real.pi/2 ∧ ∃ V : Set ℂ, IsOpen V ∧ Convex ℝ V ∧
+      K R (R * Real.sin α) ⊆ V ∧ V ⊆ U := by
+  let D : Set ℂ := Metric.closedBall 0 R ∩ {z | 0 ≤ z.re}
+  have cD : IsCompact D := (isCompact_closedBall 0 R).inter_right
+    (isClosed_le continuous_const continuous_re)
+  have vD : Convex ℝ D := (convex_closedBall 0 R).inter (convex_halfSpace_re_ge 0)
+  obtain ⟨ε, he, h⟩ := cD.exists_thickening_subset_open hU (fun z hz => hsub hz.2)
+  have hq : 0 < ε / (2*R) := by positivity
+  refine ⟨min (Real.pi/4) (ε / (2*R)), lt_min (by positivity) hq,
+    (min_le_left _ _).trans_lt (by linarith [Real.pi_pos]),
+    _, Metric.isOpen_thickening, vD.thickening ε, ?_, h⟩
+  have small : R * Real.sin (min (Real.pi/4) (ε / (2*R))) < ε := by
+    have h1 := (Real.sin_le (lt_min (by positivity) hq).le).trans
+      (min_le_right (Real.pi/4) (ε / (2*R)))
+    have h2 := mul_le_mul_of_nonneg_left h1 hR.le
+    have h3 : R * (ε / (2*R)) = ε / 2 := by field_simp
+    linarith
+  rintro z ⟨hz, hx⟩
+  rw [Metric.mem_thickening_iff]
+  by_cases p : 0 ≤ z.re
+  · exact ⟨z, ⟨by simpa using hz, p⟩, by simpa using he⟩
+  push Not at p
+  refine ⟨z.im * I, ⟨by simpa using (abs_im_le_norm z).trans hz, by simp⟩, ?_⟩
+  rw [dist_eq, show z - z.im * I = (z.re : ℂ) by
+    apply Complex.ext <;> simp, norm_real, Real.norm_eq_abs, abs_of_neg p]
+  linarith
+
+/-- nt.analytic.newman.proof, steps 1 to 3 together for one radius: `2π|g(0) - g_T(0)|` is at
+most `4πB/R` plus a term that tends to `0`. -/
+theorem oneRadius (hm : Measurable f) (hf : ∀ t ≥ 0, ‖f t‖ ≤ B) (hR : 0 < R)
+    {G : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U) (hsub : {z : ℂ | 0 ≤ z.re} ⊆ U)
+    (hG : DifferentiableOn ℂ G U)
+    (hg : ∀ z : ℂ, 0 < z.re → G z = ∫ t in Ioi (0:ℝ), integrand f z t) :
+    ∃ E : ℝ → ℂ, Tendsto E atTop (𝓝 0) ∧ ∀ T ≥ 0,
+      2 * Real.pi * ‖G 0 - truncG f T 0‖ ≤ 2 * (2 * Real.pi * B / R) + ‖E T‖ := by
+  obtain ⟨α, h0, h1, V, oV, cV, hK, hV⟩ := room hR hU hsub
+  have dG := hG.mono hV
+  have hS : ∀ z ∈ S R (R * Real.sin α), z ≠ 0 := fun z hz => hz.2.2
+  have cG : ContinuousOn G (S R (R * Real.sin α)) := dG.continuousOn.mono fun z hz => hK hz.1
+  have cW (T : ℝ) : ContinuousOn (weight R T) (S R (R * Real.sin α)) :=
+    quotient_cont (h := fun z => exp (z * T) * (1 + z^2 / (R:ℂ)^2))
+      (by fun_prop : Continuous fun z : ℂ => exp (z * T) * (1 + z^2 / (R:ℂ)^2)).continuousOn hS
+  refine ⟨fun T => left R α (fun z => G z * weight R T z), ?_, fun T hT => ?_⟩
+  · have cq : Continuous fun z : ℂ => 1 + z^2 / (R:ℂ)^2 := by fun_prop
+    have cu : ContinuousOn (fun z => G z * (1 + z^2 / (R:ℂ)^2) / z) (S R (R * Real.sin α)) :=
+      quotient_cont (h := fun z => G z * (1 + z^2 / (R:ℂ)^2)) (cG.mul cq.continuousOn) hS
+    have := left_tendsto hR h0 h1 cu
+    refine this.congr fun T => ?_
+    congr 1
+    ext z
+    unfold weight
+    ring
+  have dT := truncG_entire hm hf T
+  have dW : Differentiable ℂ fun z : ℂ => exp (z * T) * (1 + z^2 / (R:ℂ)^2) := by fun_prop
+  -- Step 1
+  have s1 := residue hR h0 h1 oV cV hK
+    (h := fun z => (G z - truncG f T z) * (exp (z * T) * (1 + z^2 / (R:ℂ)^2)))
+    ((dG.sub dT.differentiableOn).mul dW.differentiableOn)
+  -- Step 3, the replacement of the path
+  have s3 := deform hR h0 h1 (dT.mul dW)
+  simp only [Pi.mul_apply, mul_div_assoc] at s1 s3
+  have ew (z : ℂ) : exp (z * T) * ((1 + z^2 / (R:ℂ)^2) / z) = weight R T z := by
+    rw [weight, mul_div_assoc]
+  simp only [ew] at s1 s3
+  simp only [sub_mul (G _)] at s1
+  rw [left_sub hR h0 h1 (u := fun z => G z * weight R T z)
+    (v := fun z => truncG f T z * weight R T z) (cG.mul (cW T))
+    (dT.continuous.continuousOn.mul (cW T)), s3] at s1
+  simp only [← sub_mul (G _)] at s1
+  obtain ⟨b1, b2⟩ := semicircles hm hf hT hR hg
+  have e : 2 * Real.pi * I * (G 0 - truncG f T 0) =
+      arc R (fun w => (G w - truncG f T w) * weight R T w) +
+      (left R α (fun z => G z * weight R T z) -
+        arc (-R) (fun w => truncG f T w * weight R T w)) := by
+    rw [s1]
+    simp
+  have n := congrArg norm e
+  rw [norm_mul, norm_mul, norm_mul, norm_I, norm_ofNat, norm_real, Real.norm_eq_abs,
+    abs_of_pos Real.pi_pos, mul_one] at n
+  rw [n]
+  refine (norm_add_le _ _).trans ?_
+  have := norm_sub_le (left R α (fun z => G z * weight R T z))
+    (arc (-R) (fun w => truncG f T w * weight R T w))
+  linarith
+
+/-- nt.analytic.newman.proof, step 4, for a function measurable on the whole line. -/
+theorem limit (hm : Measurable f) (hf : ∀ t ≥ 0, ‖f t‖ ≤ B)
+    {G : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U) (hsub : {z : ℂ | 0 ≤ z.re} ⊆ U)
+    (hG : DifferentiableOn ℂ G U)
+    (hg : ∀ z : ℂ, 0 < z.re → G z = ∫ t in Ioi (0:ℝ), integrand f z t) :
+    Tendsto (fun T => truncG f T 0) atTop (𝓝 (G 0)) := by
+  have hb := (norm_nonneg _).trans (hf 0 le_rfl)
+  rw [Metric.tendsto_nhds]
+  intro ε he
+  obtain ⟨R, hR⟩ := exists_gt (4 * B / ε)
+  have hR0 : 0 < R := lt_of_le_of_lt (by positivity) hR
+  obtain ⟨E, hE, h⟩ := oneRadius hm hf hR0 hU hsub hG hg
+  have hp := Real.pi_pos
+  filter_upwards [eventually_ge_atTop 0, hE.norm.eventually
+    (gt_mem_nhds (show ‖(0:ℂ)‖ < Real.pi * ε by simpa using mul_pos hp he))] with T hT hET
+  have a := h T hT
+  have b : 2 * (2 * Real.pi * B / R) < Real.pi * ε := by
+    rw [div_lt_iff₀ he] at hR
+    rw [← mul_div_assoc, div_lt_iff₀ hR0]
+    nlinarith
+  rw [dist_eq, norm_sub_rev]
+  by_contra! c
+  nlinarith
+
+/-- nt.analytic.newman.proof. Newman's theorem. The function `f` is measurable and bounded on
+`[0,∞)`; its values elsewhere play no role. -/
+theorem newman {f : ℝ → ℂ} (hm : Measurable ((Ici (0:ℝ)).domRestrict f))
+    (hf : ∃ B, ∀ t ≥ 0, ‖f t‖ ≤ B) {G : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
+    (hsub : {z : ℂ | 0 ≤ z.re} ⊆ U) (hG : DifferentiableOn ℂ G U)
+    (hg : ∀ z : ℂ, 0 < z.re → G z = ∫ t in Ioi (0:ℝ), f t * exp (-z * t)) :
+    Tendsto (fun T : ℝ => ∫ t in (0:ℝ)..T, f t) atTop (𝓝 (G 0)) := by
+  obtain ⟨B, hB⟩ := hf
+  let F := (Ici (0:ℝ)).indicator f
+  have eF {t : ℝ} (ht : 0 ≤ t) : F t = f t := indicator_of_mem (s := Ici (0:ℝ)) ht f
+  have mF : Measurable F := by
+    refine measurable_of_restrict_of_restrict_compl (measurableSet_Ici (a := (0:ℝ))) ?_ ?_
+    · exact (show (Ici (0:ℝ)).domRestrict f = (Ici (0:ℝ)).domRestrict F from
+        funext fun t => (eF t.2).symm) ▸ hm
+    · exact (show (fun _ => (0:ℂ)) = (Ici (0:ℝ))ᶜ.domRestrict F from
+        funext fun t => (indicator_of_notMem t.2 f).symm) ▸ measurable_const
+  have L := limit mF (B := B) (fun t ht => by rw [eF ht]; exact hB t ht) hU hsub hG (fun z hz => by
+    rw [hg z hz]
+    exact setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) => by
+      simp only [integrand, eF ht.le])
+  refine L.congr' ?_
+  filter_upwards [eventually_ge_atTop 0] with T hT
+  rw [intervalIntegral.integral_of_le hT, truncG]
+  exact setIntegral_congr_fun measurableSet_Ioc fun t ht => by
+    simp only [integrand, eF ht.1.le, neg_zero, zero_mul, exp_zero, mul_one]
 
 end
 end Arche.Lessons.AnalyticPrimes.Newman

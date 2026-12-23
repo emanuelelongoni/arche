@@ -19,7 +19,7 @@ body: |-
 
   *Step 2.* The integral over $C_+$ is at most $\frac{2\pi B}R$ in absolute value. For $x>0$ we have $|g(z)-g_T(z)|\le B\int_T^\infty e^{-xt}dt=\frac{Be^{-xT}}x$. For $|z|=R$ we have $\bigl|e^{zT}\bigl(1+\frac{z^2}{R^2}\bigr)\frac1z\bigr|=e^{xT}\frac{2|x|}{R^2}$, because $\frac1z+\frac z{R^2}=\frac{2x}{R^2}$. The product is at most $\frac{2B}{R^2}$, and the path has the length $\pi R$.
 
-  *Step 3.* On $C_-$ treat $g$ and $g_T$ separately. The function $g_T$ is holomorphic on $\mathbb C$. So one may replace $C_-$ by the half circle $|z|=R$, $x\le0$, without changing the integral; the region between does not contain $0$ and lies in the convex half plane $x<0$ except for its two ends. There $|g_T(z)|\le B\int_0^Te^{-xt}dt\le\frac{Be^{-xT}}{|x|}$. So this integral is at most $\frac{2\pi B}R$ as in the second step. In the integral with $g$ the function is bounded by a number that does not depend on $T$, since $|e^{zT}|\le1$. For $x<0$ it tends to $0$ as $T\to\infty$. By [[ana.measure.dominated]] the integral tends to $0$.
+  *Step 3.* On $C_-$ the integral with $g_T$ is at most $\frac{2\pi B}R$ in absolute value, and the integral with $g$ tends to $0$ as $T\to\infty$. The function $g_T$ is holomorphic on $\mathbb C$. So $g_T(z)e^{zT}\bigl(1+\frac{z^2}{R^2}\bigr)\frac1z$ is holomorphic on the plane without the half line $[0,\infty)$. This set is star-shaped about $-1$, so by [[ana.conformal.star]] the function has a primitive there. The set contains $C_-$ and the half circle $|z|=R$, $x\le0$, which have the same ends. So one may replace $C_-$ by this half circle without changing the integral. There, for $x<0$, $|g_T(z)|\le B\int_0^Te^{-xt}dt\le\frac{Be^{-xT}}{|x|}$. So this integral is at most $\frac{2\pi B}R$ as in the second step. In the integral with $g$ the function is bounded by a number that does not depend on $T$, since $|e^{zT}|\le1$. For $x<0$ it tends to $0$ as $T\to\infty$. By [[ana.measure.dominated]] the integral tends to $0$.
 
   *Step 4.* The theorem holds. The upper limit of $|g(0)-g_T(0)|$ for $T\to\infty$ is at most $\frac{2B}R$. As $R$ is arbitrary, it is $0$. $\blacksquare$
 source:
@@ -49,7 +49,7 @@ steps:
   after:
   - s1
 - id: s3
-  output: On $C_-$ treat $g$ and $g_T$ separately.
+  output: On $C_-$ the integral with $g_T$ is at most $\frac{2\pi B}R$ in absolute value, and the integral with $g$ tends to $0$ as $T\to\infty$.
   title: The left side
   after:
   - s1
@@ -59,3 +59,13 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/Newman.lean
+  declaration: Arche.Lessons.AnalyticPrimes.Newman.newman
+  scope: 'The statement for complex-valued f, measurable and bounded on [0,∞), with G holomorphic on an open set
+    that contains the closed right half plane and equal to the transform for Re z > 0: the integral over [0,T] tends
+    to G(0) for real T → ∞. As in the prose: an open convex set around K by compactness, the integral formula with
+    the factor e^{zT}(1+z²/R²) over C, the bound 2πB/R on both half circles, dominated convergence for g on C₋,
+    and 4πB/R for R → ∞. The path C₋ is two arcs and a vertical edge with δ = R sin α (its geometry is in NewmanContour.lean);
+    2πi and the change to the left half circle for g_T come from a primitive of (h(z)-h(0))/z, by the certified
+    theorem on star-shaped sets, with log z and log(-z), not from a homotopy.'

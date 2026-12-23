@@ -39,3 +39,13 @@ parts:
   title: Dirichlet's sums
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/FalseDensity.lean
+  declaration: Arche.Lessons.AnalyticPrimes.FalseDensity.witness
+  scope: 'For the primes A in the blocks [4^k, 2*4^k): the quotient of Dirichlet''s sum by ln(1/(s-1)) tends to
+    1/2 for s -> 1, s > 1; the part of the primes p <= x in A tends to 2/3 along 2*4^k and to 1/3 along 4^(k+1),
+    so it has no limit, and the general claim is false. As in the prose: the geometric series 4/3, partial summation
+    uniform for 1 < s <= 2 (BlockSums.lean), the factor 2^(1-s) between neighbouring blocks, B/A -> 1, and the sum
+    over all primes equal to ln(1/(s-1)) + O(1). The remark "What is true" (a limit of the parts is a limit of the
+    quotients) is stated without proof in the atom and is proved here by partial summation (NaturalDensity.lean);
+    the counting is in BlockCounts.lean.'

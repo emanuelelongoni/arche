@@ -44,3 +44,11 @@ steps:
   title: The number of primes
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/PrimeNumberTheorem.lean
+  declaration: Arche.Lessons.AnalyticPrimes.PrimeNumberTheorem.primeNumberTheorem
+  scope: 'Both limits, for real x tending to infinity: pi(x) ln x / x tends to 1 and (1/x) times the sum of ln p
+    over p <= x tends to 1. The proof follows the prose: the convergent integral (from the certified theta-integral),
+    the windows from x to cx and from cx to x with the substitution t = xu, then the two finite comparisons with
+    x^(1-eps), x to infinity first and eps to 0 afterwards. No prime number theorem or Tauberian theorem of a library
+    is used.'

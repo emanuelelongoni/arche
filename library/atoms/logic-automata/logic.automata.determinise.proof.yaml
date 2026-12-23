@@ -26,3 +26,8 @@ steps:
 - id: s1
   output: The following deterministic automaton accepts the same words.
   title: The set of reachable states
+lean:
+  path: lean/Arche/Lessons/Automata/Determinise.lean
+  declaration: Arche.Lessons.Automata.Determinise.cert
+  scope: Induction identifies the reachable subset with all path endpoints from the initial set. Acceptance is stated
+    by existence of an accepting path and the full powerset has at most 2^n states.

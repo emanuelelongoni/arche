@@ -30,3 +30,8 @@ hypotheses:
 - hypothesis: The word has at least $n$ letters.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Automata/Pumping.lean
+  declaration: Arche.Lessons.Automata.Pumping.cert
+  scope: Uses a collision among the first n+1 prefix states to extract a nonempty loop ending by position n. Induction
+    on repetitions proves acceptance for all exponents including zero.

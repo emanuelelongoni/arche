@@ -15,9 +15,9 @@ body: |-
 
   *Step 1.* If a subtree gives a word with at least $n$ letters, some path from its root to a leaf contains at least $m+1$ variables. A tree in which every path has at most $m$ variables gives a word with at most $b^m$ letters, because each node has at most $b$ children.
 
-  *Step 2.* Let $w\in L$ with $|w|\ge n$. Take a derivation tree of $w$ with as few nodes as possible, and in it a longest path from the root to a leaf. Among the last $m+1$ variables on it some $X$ occurs twice. Let the upper one give the word $vxy$ and the lower one $x$, and let $w=uvxyz$. Replace the lower subtree by the upper one again and again, or the upper one by the lower one. This gives trees for $uv^kxy^kz$ with $k\ge1$, and with $k=0$.
+  *Step 2.* Let $w\in L$ with $|w|\ge n$. Take a derivation tree of $w$ with as few nodes as possible, and in it a path from the root to a leaf that contains as many variables as possible. Among the last $m+1$ variables on it some $X$ occurs twice. Let the upper one give the word $vxy$ and the lower one $x$, and let $w=uvxyz$. Replace the lower subtree by the upper one again and again, or the upper one by the lower one. This gives trees for $uv^kxy^kz$ with $k\ge1$, and with $k=0$.
 
-  *Step 3.* We have $vy\ne\varepsilon$ and $|vxy|\le n$. If $vy=\varepsilon$, replacing the upper subtree by the lower one would give a smaller tree for $w$. The path is a longest one. So below the upper $X$ no path contains more than $m+1$ variables, the upper $X$ included. So $|vxy|\le b^{m+1}=n$. $\blacksquare$
+  *Step 3.* We have $vy\ne\varepsilon$ and $|vxy|\le n$. If $vy=\varepsilon$, replacing the upper subtree by the lower one would give a smaller tree for $w$. No path contains more variables than the chosen one. So below the upper $X$ no path contains more than $m+1$ variables, the upper $X$ included. So $|vxy|\le b^{m+1}=n$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -44,3 +44,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Automata/ContextFree.lean
+  declaration: Arche.Lessons.Automata.ContextFree.pumping
+  scope: Uses ordered derivation trees for finite grammars, bounds yields by branching and height, and repeats a
+    variable on a branch maximising the number of variables of a minimum-node tree. Context substitution proves
+    all powers including zero and minimality excludes an empty pumped pair.

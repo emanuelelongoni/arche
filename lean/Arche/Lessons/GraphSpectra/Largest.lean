@@ -1,0 +1,128 @@
+import Mathlib
+
+open Finset Matrix SimpleGraph
+noncomputable section
+namespace Arche.Lessons.GraphSpectra.Largest
+
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+def nbr (s : Finset V) (x : V) := s.filter (G.Adj x)
+
+def form (s : Finset V) (f : V → ℝ) :=
+  ∑ x ∈ s, f x * ∑ y ∈ nbr G s x, f y
+
+def mass (s : Finset V) (f : V → ℝ) := ∑ x ∈ s, f x * f x
+
+-- Courant–Fischer characterization, with the eigenvector equation.
+structure TopRoot (s : Finset V) (r : ℝ) : Prop where
+  bound : ∀ f, form G s f ≤ r * mass s f
+  vec : ∃ f : V → ℝ, (∃ x ∈ s, f x ≠ 0) ∧
+    ∀ x ∈ s, ∑ y ∈ nbr G s x, f y = r * f x
+
+omit [Fintype V] [DecidableEq V] in
+lemma average {s : Finset V} {r : ℝ} (h : TopRoot G s r) :
+    (∑ x ∈ s, ((nbr G s x).card : ℝ)) ≤ r * s.card := by
+  simpa [form, mass] using h.bound (fun _ => 1)
+
+lemma extend_bound {r : ℝ} (h : TopRoot G univ r) (s : Finset V) (f : V → ℝ) :
+    form G s f ≤ r * mass s f := by
+  let g := fun x => if x ∈ s then f x else 0
+  have a : mass univ g = mass s f := by
+    simp [mass, g, ite_mul]
+  have b : form G univ g = form G s f := by
+    unfold form
+    rw [← sum_subset (subset_univ s) (by intro x _ hx; simp [g,hx])]
+    refine sum_congr rfl fun x hx => ?_
+    simp only [g, ite_eq_left hx, nbr, ← sum_filter, filter_filter]
+    simp [and_comm, ← filter_filter]
+  rw [← a, ← b]
+  exact h.bound g
+
+def induced (s : Finset V) : Matrix s s ℝ := (G.adjMatrix ℝ).submatrix Subtype.val Subtype.val
+
+omit [Fintype V] [DecidableEq V] in
+lemma herm (s : Finset V) : (induced G s).IsHermitian :=
+  (G.isHermitian_adjMatrix ℝ).submatrix _
+
+def LargestOn (s : Finset V) (r : ℝ) :=
+  IsGreatest (Set.range (herm G s).eigenvalues) r
+
+omit [Fintype V] [DecidableEq V] in
+lemma action (s : Finset V) (f : V → ℝ) (i : s) :
+    (induced G s *ᵥ fun j => f j.val) i = ∑ j ∈ nbr G s i, f j := by
+  simp only [induced,mulVec,dotProduct,submatrix_apply,adjMatrix_apply,
+    ite_mul,one_mul,zero_mul,nbr,sum_filter]
+  exact sum_attach s (fun j => if G.Adj i.val j then f j else 0)
+
+open scoped RealInnerProductSpace
+omit [Fintype V] in
+lemma variational {s : Finset V} {r : ℝ} (hr : LargestOn G s r) : TopRoot G s r := by
+  let h := herm G s
+  let b := h.eigenvectorBasis
+  let T := (induced G s).toEuclideanLin
+  have sym : T.IsSymmetric := isSymmetric_toEuclideanLin_iff.mpr h
+  have eig (i : s) : T (b i) = h.eigenvalues i • b i := by
+    apply WithLp.ofLp_injective 2
+    simpa [b] using! h.mulVec_eigenvectorBasis i
+  constructor
+  · intro f
+    let x : EuclideanSpace ℝ s := WithLp.toLp 2 (fun j : s => f j.val)
+    have aux : ⟪T x,x⟫ ≤ r * ⟪x,x⟫ := by
+      rw [← b.sum_inner_mul_inner x x,← b.sum_inner_mul_inner (T x) x,mul_sum]
+      refine sum_le_sum fun i _ => ?_
+      rw [sym x (b i),eig,real_inner_smul_right,real_inner_comm (b i) x,mul_assoc]
+      exact mul_le_mul_of_nonneg_right (hr.2 ⟨i,rfl⟩) (mul_self_nonneg _)
+    rw [EuclideanSpace.inner_eq_star_dotProduct,EuclideanSpace.inner_eq_star_dotProduct,
+      star_trivial,star_trivial] at aux
+    change (∑ i : s, f i * (induced G s *ᵥ fun j => f j.val) i) ≤
+      r * ∑ i : s, f i * f i at aux
+    simp_rw [action G s f] at aux
+    unfold form mass
+    rw [← sum_attach s,← sum_attach s (fun i => f i * f i)]
+    exact aux
+  · obtain ⟨i,hi⟩ := hr.1
+    let f := fun j => if h' : j ∈ s then b i ⟨j,h'⟩ else 0
+    have eq : (fun j : s => f j.val) = (b i).ofLp := by ext j; simp [f]
+    refine ⟨f,?_,?_⟩
+    · by_contra! hz
+      apply b.orthonormal.ne_zero i
+      apply WithLp.ofLp_injective 2
+      rw [← eq]
+      exact funext fun j => hz j j.property
+    · intro j hj
+      have e := h.mulVec_eigenvectorBasis i
+      change induced G s *ᵥ (b i).ofLp = (herm G s).eigenvalues i • (b i).ofLp at e
+      rw [← eq,hi] at e
+      exact (action G s f ⟨j,hj⟩).symm.trans (congrFun e ⟨j,hj⟩)
+/-- comb.spectra.largest.proof. Averages are written after clearing cardinalities. -/
+theorem largest {r : ℝ} (root : LargestOn G univ r) :
+    (∑ x, ((nbr G univ x).card : ℝ)) ≤ r * Fintype.card V ∧
+    (∀ D : ℝ, (∀ x, ((nbr G univ x).card : ℝ) ≤ D) → r ≤ D) ∧
+    ∀ s t, LargestOn G s t → t ≤ r ∧
+      (∑ x ∈ s, ((nbr G s x).card : ℝ)) ≤ r * s.card := by
+  have h := variational G root
+  refine ⟨by simpa using average G h, ?_, ?_⟩
+  · intro D hd
+    obtain ⟨f, ⟨z,hz,hf⟩, e⟩ := h.vec
+    obtain ⟨x,hx,m⟩ := exists_max_image univ (fun i => |f i|) ⟨z,hz⟩
+    have p := lt_of_lt_of_le (abs_pos.mpr hf) (m z hz)
+    apply le_of_mul_le_mul_right _ p
+    calc
+      _ ≤ |r * f x| := by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (le_abs_self _) p.le
+      _ = |∑ y ∈ nbr G univ x, f y| := by rw [e x hx]
+      _ ≤ ∑ y ∈ nbr G univ x, |f y| := abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _y ∈ nbr G univ x, |f x| := sum_le_sum fun y _ => m y (mem_univ _)
+      _ ≤ D * |f x| := by simpa using mul_le_mul_of_nonneg_right (hd x) p.le
+  · intro s t ht'
+    have ht := variational G ht'
+    obtain ⟨f, ⟨z,hz,hf⟩, e⟩ := ht.vec
+    have p : 0 < mass s f := sum_pos' (fun i _ => mul_self_nonneg _) ⟨z,hz,mul_self_pos.mpr hf⟩
+    have eq : form G s f = t * mass s f := by
+      unfold form mass
+      rw [mul_sum]
+      exact sum_congr rfl fun x hx => by rw [e x hx]; ring
+    have le := le_of_mul_le_mul_right (eq ▸ extend_bound G h s f : t * mass s f ≤ _) p
+    exact ⟨le, (average G ht).trans (mul_le_mul_of_nonneg_right le (by positivity))⟩
+
+
+end Arche.Lessons.GraphSpectra.Largest

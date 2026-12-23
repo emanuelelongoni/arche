@@ -1,0 +1,66 @@
+id: ana.fredholm.hilbert-schmidt.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Sum the squares of a matrix by rows and by columns
+gist: The double sum over the entries of a matrix with respect to two bases gives the operator and its adjoint at
+  once.
+body: |-
+  *The argument*
+
+  *Step 1.* For all orthonormal bases $(e_i)$ and $(f_j)$ we have $\sum_i\|Te_i\|^2=\sum_j\|T^*f_j\|^2$. By [[ana.hilbert.orthonormal]] (b)
+  $$\sum_i\|Te_i\|^2=\sum_i\sum_j|\langle Te_i,f_j\rangle|^2=\sum_j\sum_i|\langle e_i,T^*f_j\rangle|^2=\sum_j\|T^*f_j\|^2.$$
+  The left side does not depend on $(f_j)$, and the right side does not depend on $(e_i)$. So neither side depends on the basis. For $(f_j)=(e_i)$ we see that the sum is the same for $T$ and $T^*$.
+
+  *Step 2.* $\|T\|\le\|T\|_2$, $\|ATB\|_2\le\|A\|\|T\|_2\|B\|$, and $\|\cdot\|_2$ is a norm on the vector space of the Hilbert–Schmidt operators. A vector $x$ with $\|x\|=1$ belongs to an orthonormal basis. So $\|Tx\|\le\|T\|_2$. From $\|ATe_i\|\le\|A\|\|Te_i\|$ we get $\|AT\|_2\le\|A\|\|T\|_2$. With the first step $\|TB\|_2=\|B^*T^*\|_2\le\|B^*\|\|T^*\|_2=\|B\|\|T\|_2$. As $\|T\|_2$ is the norm of the family $(Te_i)$ in the space of all square-summable families in $H$, it satisfies the triangle inequality, and it is $0$ only for $T=0$.
+
+  *Step 3.* Operators of finite rank are Hilbert–Schmidt operators, and Hilbert–Schmidt operators are compact. Let $F$ have finite rank, and choose an orthonormal basis that consists of a basis of $FH$ and one of its perpendicular complement. If $f$ is perpendicular to $FH$, then $F^*f=0$. So $\sum_j\|F^*f_j\|^2$ has only finitely many terms, and it is finite. Now let $\|T\|_2<\infty$, and let $P_m$ be the perpendicular projection to the span of $e_1,\ldots,e_m$. By the second step $\|T-TP_m\|^2\le\|T-TP_m\|_2^2=\sum_{i>m}\|Te_i\|^2$. This tends to $0$, and $TP_m$ has finite rank. So $T$ is compact by [[ana.hilbert.compact]].
+
+  *Step 4.* For the operator with the kernel $k$ we have $\|T\|_2=\|k\|_2$. Let $e_1,e_2,\ldots$ be an orthonormal basis of $L^2([0,1])$. Then $\overline{e_1},\overline{e_2},\ldots$ is one too. For almost all $s$ the function $k(s,\cdot)$ is in $L^2([0,1])$, and $(Te_i)(s)=\langle k(s,\cdot),\overline{e_i}\rangle$. So
+  $$\sum_i\|Te_i\|^2=\int_0^1\sum_i|\langle k(s,\cdot),\overline{e_i}\rangle|^2\,ds=\int_0^1\int_0^1|k(s,t)|^2\,dt\,ds=\|k\|_2^2.$$
+  The sum and the integral may be exchanged by [[ana.measure.monotone]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.hilbert-schmidt
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: Compute a norm from the coefficients in an orthonormal basis.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Recognise a limit of operators of finite rank as compact.
+- atom: ana.hilbert.integral-operators
+  capability: state
+  reason: Know the operator with a square-integrable kernel.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Exchange a sum of nonnegative functions with an integral.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all orthonormal bases $(e_i)$ and $(f_j)$ we have $\sum_i\|Te_i\|^2=\sum_j\|T^*f_j\|^2$.
+  title: The basis does not matter
+- id: s2
+  output: $\|T\|\le\|T\|_2$, $\|ATB\|_2\le\|A\|\|T\|_2\|B\|$, and $\|\cdot\|_2$ is a norm on the vector space of
+    the Hilbert–Schmidt operators.
+  title: Norms and products
+  after:
+  - s1
+- id: s3
+  output: Operators of finite rank are Hilbert–Schmidt operators, and Hilbert–Schmidt operators are compact.
+  title: Compact and finite rank
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For the operator with the kernel $k$ we have $\|T\|_2=\|k\|_2$.
+  title: Kernels
+hypotheses:
+- hypothesis: $H$ has a countable dense subset
+  used_in:
+  - s4
+  note: For the other steps the sums may have any index set.

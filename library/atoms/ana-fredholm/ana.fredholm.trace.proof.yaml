@@ -1,0 +1,77 @@
+id: ana.fredholm.trace.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: The trace is an inner product
+gist: The trace of a product of two Hilbert–Schmidt operators is their inner product, and this can be expressed
+  by norms that do not depend on the basis.
+body: |-
+  *The argument*
+
+  *Step 1.* The trace class operators form a vector space that contains $AT$ and $TA$ with $T$, they are compact, and operators of finite rank are among them. This follows from [[ana.fredholm.hilbert-schmidt]] (b): if $X$ and $Y$ are Hilbert–Schmidt operators, so are $AX$ and $YA$, and $XY$ is compact. If $F$ has finite rank, let $P$ be the perpendicular projection to $FH$. Then $F=PF$, and both factors have finite rank.
+
+  *Step 2.* For Hilbert–Schmidt operators $X,Y$ the series $(X,Y)=\sum_i\langle Xe_i,Ye_i\rangle$ converges absolutely, it does not depend on the basis, and $(X,Y)=(Y^*,X^*)$. We have $2|\langle Xe_i,Ye_i\rangle|\le\|Xe_i\|^2+\|Ye_i\|^2$. From $4\langle x,y\rangle=\sum_{r=0}^3i^r\|x+i^ry\|^2$, where $i$ is the imaginary unit, we get
+  $$4(X,Y)=\sum_{r=0}^3i^r\|X+i^rY\|_2^2.$$
+  The right side does not depend on the basis. By [[ana.fredholm.hilbert-schmidt]] (a) $\|X+i^rY\|_2=\|X^*+i^{-r}Y^*\|_2=\|Y^*+i^rX^*\|_2$. So the right side is also $4(Y^*,X^*)$.
+
+  *Step 3.* For a trace class operator $T$ the series $\sum_i\langle Te_i,e_i\rangle$ converges absolutely, its value does not depend on the basis, and it is linear in $T$. For $T=\sum_rA_rB_r$ we have $\langle Te_i,e_i\rangle=\sum_r\langle B_re_i,A_r^*e_i\rangle$. By the second step the series converges absolutely, and its value is $\sum_r(B_r,A_r^*)$.
+
+  *Step 4.* If $TH\subseteq W$ with $\dim W<\infty$, then $\operatorname{tr}T$ is the trace of $T:W\to W$. Choose an orthonormal basis of $H$ that consists of a basis of $W$ and one of its perpendicular complement. If $e_i$ is in the complement, $\langle Te_i,e_i\rangle=0$.
+
+  *Step 5.* $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ if $A$ and $B$ are Hilbert–Schmidt operators, and also if $A$ is a trace class operator and $B$ any operator. In the first case $\operatorname{tr}(AB)=(B,A^*)=(A,B^*)=\operatorname{tr}(BA)$ by the second and the third step. In the second case we may assume $A=XY$ with Hilbert–Schmidt operators $X,Y$. Apply the first case to $X$ and $YB$ and then to $Y$ and $BX$:
+  $$\operatorname{tr}(XYB)=\operatorname{tr}(YBX)=\operatorname{tr}(BXY).$$
+  This proves (c). $\blacksquare$
+
+  *Remarks*
+
+  Often an operator is called trace class if the sum of its singular values is finite. This gives the same operators. The proof does not use it.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.trace
+requires:
+- atom: ana.fredholm.hilbert-schmidt
+  capability: apply
+  reason: Use the norm of Hilbert–Schmidt operators and its rules.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The trace class operators form a vector space that contains $AT$ and $TA$ with $T$, they are compact,
+    and operators of finite rank are among them.
+  title: The ideal
+- id: s2
+  output: For Hilbert–Schmidt operators $X,Y$ the series $(X,Y)=\sum_i\langle Xe_i,Ye_i\rangle$ converges absolutely,
+    it does not depend on the basis, and $(X,Y)=(Y^*,X^*)$.
+  title: The inner product
+- id: s3
+  output: For a trace class operator $T$ the series $\sum_i\langle Te_i,e_i\rangle$ converges absolutely, its value
+    does not depend on the basis, and it is linear in $T$.
+  title: The trace
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $TH\subseteq W$ with $\dim W<\infty$, then $\operatorname{tr}T$ is the trace of $T:W\to W$.
+  title: Operators of finite rank
+  after:
+  - s1
+  - s3
+- id: s5
+  output: $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ if $A$ and $B$ are Hilbert–Schmidt operators, and also if
+    $A$ is a trace class operator and $B$ any operator.
+  title: Exchanging the factors
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $H$ has a countable dense subset
+  used_in:
+  - s2
+  - s3
+  note: It is used only through the definition of Hilbert–Schmidt operators.

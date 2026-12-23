@@ -1,0 +1,59 @@
+id: ana.fredholm.atkinson.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Invert the part that can be inverted
+gist: On a complement of the kernel the operator is bijective onto its image, and a complement of the image completes
+  it to a bijection.
+body: |-
+  *The argument*
+
+  *Step 1.* If $T$ is a Fredholm operator, then $TH$ is closed, and there is $S$ such that $1-ST$ is the perpendicular projection to $\ker T$ and $1-TS$ is a projection of the rank $\dim H/TH$. Let $V$ be the perpendicular complement of $\ker T$, and let $W$ be a subspace of finite dimension with $H=TH\oplus W$. The map
+  $$V\times W\to H,\qquad(v,w)\mapsto Tv+w$$
+  is linear, continuous and bijective. Both sides are complete. By [[ana.measure.open-mapping]] the inverse map $y\mapsto(Ay,By)$ is continuous. So $TH=\{y:By=0\}$ is closed. Let $S=A$, considered as a map $H\to V\subseteq H$. If $x=v+u$ with $v\in V$ and $u\in\ker T$, then $Tx=Tv$ and $STx=v$. So $1-ST$ is the perpendicular projection to $\ker T$. For $y\in H$ we have $y=TSy+By$. So $1-TS=B$, and this is the projection to $W$ with the kernel $TH$.
+
+  *Step 2.* If $K$ is compact, there are an invertible operator $R$ and an operator $F$ of finite rank with $1-K=R-F$; the kernel of $1-K$ has finite dimension, and its image has finite codimension. By [[ana.hilbert.compact]] there is $F$ of finite rank with $\|K-F\|<1$. By [[ana.contract.perturbation]] $R=1-(K-F)$ is invertible, and $1-K=R-F$. If $(1-K)x=0$, then $x=R^{-1}Fx$. So the kernel is contained in $R^{-1}FH$. The image contains $\{Rx:Fx=0\}$. This is the image of $\ker F$ under a bijective map, and the codimension of $\ker F$ is $\dim FH$.
+
+  *Step 3.* If $1-ST$ and $1-TS'$ are compact, then $T$ is a Fredholm operator. We have $\ker T\subseteq\ker(ST)$ and $TH\supseteq TS'H$. The operators $ST$ and $TS'$ are $1-K$ and $1-K'$ with compact $K,K'$. Apply the second step. As operators of finite rank are compact, (b) implies (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.atkinson
+requires:
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: Show that the inverse of a bijective continuous linear map is continuous.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Use perpendicular complements of closed subspaces.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Approximate a compact operator by one of finite rank.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert an operator near the identity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T$ is a Fredholm operator, then $TH$ is closed, and there is $S$ such that $1-ST$ is the perpendicular
+    projection to $\ker T$ and $1-TS$ is a projection of the rank $\dim H/TH$.
+  title: From Fredholm to an inverse
+- id: s2
+  output: If $K$ is compact, there are an invertible operator $R$ and an operator $F$ of finite rank with $1-K=R-F$;
+    the kernel of $1-K$ has finite dimension, and its image has finite codimension.
+  title: Compact perturbations of the identity
+- id: s3
+  output: If $1-ST$ and $1-TS'$ are compact, then $T$ is a Fredholm operator.
+  title: From inverses to Fredholm
+  after:
+  - s2
+hypotheses:
+- hypothesis: The kernel has finite dimension and the image finite codimension
+  used_in:
+  - s1
+- hypothesis: $1-ST$ and $1-TS'$ are compact
+  used_in:
+  - s3

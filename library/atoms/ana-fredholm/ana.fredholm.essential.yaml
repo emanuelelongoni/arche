@@ -1,0 +1,26 @@
+id: ana.fredholm.essential
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Weyl's theorem on the essential spectrum
+gist: The part of the spectrum that is not made of isolated eigenvalues of finite multiplicity does not change under
+  compact perturbations.
+body: |-
+  Let $A$ be an operator on $H$ with $A=A^*$. Its *essential spectrum* $\sigma_{\mathrm{ess}}(A)$ is the set of all $\lambda\in\mathbb C$ for which $A-\lambda$ is not a Fredholm operator. It is contained in the spectrum $\sigma(A)$.
+
+  (a) A number $\lambda\in\mathbb C$ is in $\sigma_{\mathrm{ess}}(A)$ if and only if there is an orthonormal sequence $e_1,e_2,\ldots$ in $H$ with $\|Ae_n-\lambda e_n\|\to0$.
+
+  (b) If $K$ is compact with $K=K^*$, then $\sigma_{\mathrm{ess}}(A+K)=\sigma_{\mathrm{ess}}(A)$.
+
+  (c) If $\lambda\in\sigma(A)$ is not in $\sigma_{\mathrm{ess}}(A)$, then $\lambda$ is an eigenvalue of $A$ with an eigenspace of finite dimension, and there is $\varepsilon>0$ such that $\sigma(A)$ contains no other number $\mu$ with $|\mu-\lambda|<\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know Fredholm operators.
+- atom: ana.hilbert.spectrum
+  capability: read
+  reason: Know the spectrum of an operator.

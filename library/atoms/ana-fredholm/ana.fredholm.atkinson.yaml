@@ -1,0 +1,25 @@
+id: ana.fredholm.atkinson
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Atkinson's theorem
+gist: An operator is Fredholm exactly if it has an inverse up to compact operators, and then also one up to operators
+  of finite rank.
+body: |-
+  Let $T$ be an operator on $H$. The following are equivalent.
+
+  (a) $T$ is a Fredholm operator.
+
+  (b) There is an operator $S$ such that $1-ST$ and $1-TS$ have finite rank.
+
+  (c) There are operators $S$ and $S'$ such that $1-ST$ and $1-TS'$ are compact.
+
+  If they hold, the image $TH$ is closed, and $S$ in (b) can be chosen such that $1-ST$ is the perpendicular projection to $\ker T$ and $1-TS$ is a projection whose rank is $\dim H/TH$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know Fredholm operators and compact operators.

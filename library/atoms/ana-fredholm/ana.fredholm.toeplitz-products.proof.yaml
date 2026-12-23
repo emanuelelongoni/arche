@@ -1,0 +1,56 @@
+id: ana.fredholm.toeplitz-products.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Trigonometric polynomials push only finitely many powers out
+gist: For a power of the variable the difference has finite rank, and every continuous function is a uniform limit
+  of combinations of powers.
+body: |-
+  *The argument*
+
+  *Step 1.* $T_f$ is linear in $f$, $T_1=1$, and $\|T_f\|\le\max|f|$. The first two claims are clear. For $h\in H^2$ we have $\|P(fh)\|\le\|fh\|\le\max|f|\,\|h\|$.
+
+  *Step 2.* If $g(z)=z^k$ with $k\in\mathbb Z$, then $T_fT_g-T_{fg}$ has finite rank for every continuous $f$. For $h\in H^2$
+  $$T_fT_gh-T_{fg}h=P\bigl(f\,P(gh)\bigr)-P(fgh)=-P\bigl(f\,(gh-P(gh))\bigr).$$
+  For $h=e_j$ with $j\ge0$ we have $gh=e_{j+k}$. So $gh-P(gh)$ is $0$ if $j+k\ge0$ and $e_{j+k}$ otherwise. So for all $h\in H^2$ the function $gh-P(gh)$ is in the span of $e_{-1},e_{-2},\ldots,e_k$ if $k<0$, and it is $0$ if $k\ge0$.
+
+  *Step 3.* For all continuous $f$ and $g$ the operator $T_fT_g-T_{fg}$ is compact. For trigonometric polynomials $q=\sum_{|k|\le N}c_kz^k$ the operator $T_fT_q-T_{fq}$ has finite rank by the second step. Let $\varepsilon>0$. By [[ana.fourier.fejer]] there is such a $q$ with $|g-q|\le\varepsilon$ on $S^1$. By the first step the operator $T_fT_g-T_{fg}$ differs from $T_fT_q-T_{fq}$ by $T_fT_{g-q}-T_{f(g-q)}$, and the norm of this is at most $2\varepsilon\max|f|$. So $T_fT_g-T_{fg}$ is compact by [[ana.hilbert.compact]].
+
+  *Step 4.* For $f(z)=z^n$ the operator $T_f$ is a Fredholm operator of index $-n$. We have $T_fe_j=e_{j+n}$ if $j+n\ge0$ and $T_fe_j=0$ otherwise. If $n\ge0$, then $T_f$ is injective, and its image consists of all $h\in H^2$ that are perpendicular to $e_0,\ldots,e_{n-1}$. If $n<0$, then $T_f$ is surjective, and its kernel is the span of $e_0,\ldots,e_{-n-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.toeplitz-products
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate a continuous function by trigonometric polynomials.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Recognise a limit of operators of finite rank as compact.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T_f$ is linear in $f$, $T_1=1$, and $\|T_f\|\le\max|f|$.
+  title: The norm
+- id: s2
+  output: If $g(z)=z^k$ with $k\in\mathbb Z$, then $T_fT_g-T_{fg}$ has finite rank for every continuous $f$.
+  title: The difference for a power
+- id: s3
+  output: For all continuous $f$ and $g$ the operator $T_fT_g-T_{fg}$ is compact.
+  title: The difference in general
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $f(z)=z^n$ the operator $T_f$ is a Fredholm operator of index $-n$.
+  title: The index for a power
+hypotheses:
+- hypothesis: The symbols are continuous
+  used_in:
+  - s1
+  - s3
+  note: This makes the approximation uniform.

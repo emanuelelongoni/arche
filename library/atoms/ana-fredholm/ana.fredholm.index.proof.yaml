@@ -1,0 +1,51 @@
+id: ana.fredholm.index.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Count dimensions along a product
+gist: One space of finite dimension appears in the kernel and in the codimension of a product with opposite signs.
+body: |-
+  *The argument*
+
+  *Step 1.* If $S$ and $T$ are Fredholm operators, so is $ST$, and $\operatorname{ind}(ST)=\operatorname{ind}S+\operatorname{ind}T$. Let $a=\dim(TH\cap\ker S)$. The map $T$ sends $\ker(ST)$ onto $TH\cap\ker S$ with the kernel $\ker T$. So
+  $$\dim\ker(ST)=\dim\ker T+a.$$
+  The codimension of $STH$ is that of $SH$ plus $\dim SH/STH$. The map $S$ induces an isomorphism from $H/(TH+\ker S)$ to $SH/STH$. The space $(TH+\ker S)/TH$ is isomorphic to $\ker S/(TH\cap\ker S)$, and its dimension is $\dim\ker S-a$. So
+  $$\dim H/STH=\dim H/SH+\dim H/TH-(\dim\ker S-a).$$
+  All these numbers are finite. Subtract, and $a$ cancels.
+
+  *Step 2.* If $T$ is a Fredholm operator, so is $T^*$, and $\dim\ker T^*=\dim H/TH$ and $\operatorname{ind}T^*=-\operatorname{ind}T$. A vector $y$ is perpendicular to $TH$ if and only if $\langle x,T^*y\rangle=0$ for all $x$, which means $T^*y=0$. By [[ana.fredholm.atkinson]] $TH$ is closed. So $H=TH\oplus\ker T^*$, and $\dim H/TH=\dim\ker T^*$. Take $S$ from [[ana.fredholm.atkinson]] (b). The adjoint of an operator of finite rank has finite rank. So $1-T^*S^*$ and $1-S^*T^*$ have finite rank, and $T^*$ is a Fredholm operator. The same formula for $T^*$ gives $\dim H/T^*H=\dim\ker T$. So $\operatorname{ind}T^*=\dim\ker T^*-\dim\ker T=-\operatorname{ind}T$.
+
+  *Step 3.* If $F$ has finite rank, $1+F$ is a Fredholm operator of index $0$. Let $U=FH$. The operator $1+F$ maps $U$ to $U$; let $B:U\to U$ be this map. If $(1+F)x\in U$, then $x=(1+F)x-Fx\in U$. So $\ker(1+F)=\ker B$ and $U\cap(1+F)H=BU$. As $x=(1+F)x-Fx$ for all $x$, we have $H=(1+F)H+U$. So $H/(1+F)H$ is isomorphic to $U/BU$. The space $U$ has finite dimension, so $\dim\ker B=\dim U/BU$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.index
+requires:
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Know that the image is closed and that there is an inverse up to finite rank.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Compute a codimension by the perpendicular complement.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ and $T$ are Fredholm operators, so is $ST$, and $\operatorname{ind}(ST)=\operatorname{ind}S+\operatorname{ind}T$.
+  title: Products
+- id: s2
+  output: If $T$ is a Fredholm operator, so is $T^*$, and $\dim\ker T^*=\dim H/TH$ and $\operatorname{ind}T^*=-\operatorname{ind}T$.
+  title: The adjoint
+- id: s3
+  output: If $F$ has finite rank, $1+F$ is a Fredholm operator of index $0$.
+  title: The identity plus finite rank
+hypotheses:
+- hypothesis: $S$ and $T$ are Fredholm operators
+  used_in:
+  - s1
+  - s2
+- hypothesis: $F$ has finite rank
+  used_in:
+  - s3

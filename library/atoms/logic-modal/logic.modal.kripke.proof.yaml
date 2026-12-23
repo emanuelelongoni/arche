@@ -2,13 +2,13 @@ id: logic.modal.kripke.proof
 kind: proof
 cluster: logic-modal
 status: draft
-title: The largest consistent sets as states
-gist: Take all largest consistent sets of formulas as states and let one see another if it contains everything that
+title: Maximal consistent sets as states
+gist: Take all maximal consistent sets of formulas as states and let one see another if it contains everything that
   the first one puts under a box.
 body: |-
   *The idea*
 
-  One model serves for all formulas that are not theorems. Its states are the largest consistent sets, and it is built such that a formula is true at a state exactly if it belongs to it.
+  One model serves for all formulas that are not theorems. Its states are the maximal consistent sets, those that are not contained in a larger consistent set, and it is built such that a formula is true at a state exactly if it belongs to it.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Call $\Gamma$ consistent if $\Gamma\nvdash_{\mathrm K}\bot$; then every consistent set is contained in a consistent set $\Delta$ that contains $B$ or $\neg B$ for each formula $B$. There are countably many formulas $B_1,B_2,\ldots$ Let $\Delta_0=\Gamma$. If $\Delta_{n-1}$ is consistent, one of the sets $\Delta_{n-1}\cup\{B_n\}$ and $\Delta_{n-1}\cup\{\neg B_n\}$ is consistent, because from $\Delta_{n-1}\vdash_{\mathrm K}B_n\to\bot$ and $\Delta_{n-1}\vdash_{\mathrm K}\neg B_n\to\bot$ follows $\Delta_{n-1}\vdash_{\mathrm K}\bot$. Let $\Delta_n$ be a consistent one of them. The union $\Delta$ of all $\Delta_n$ is consistent, as only finitely many formulas are used at a time.
 
-  We call such a $\Delta$ a *full* set. If $\Delta\vdash_{\mathrm K}B$, then $B\in\Delta$, because otherwise $\neg B\in\Delta$ and $\Delta$ is not consistent. So $\bot\notin\Delta$, and $B\to C\in\Delta$ exactly if $B\notin\Delta$ or $C\in\Delta$.
+  We call such a $\Delta$ a *full* set. The full sets are the maximal consistent sets, because a consistent set does not contain both $B$ and $\neg B$. If $\Delta\vdash_{\mathrm K}B$, then $B\in\Delta$, because otherwise $\neg B\in\Delta$ and $\Delta$ is not consistent. So $\bot\notin\Delta$, and $B\to C\in\Delta$ exactly if $B\notin\Delta$ or $C\in\Delta$.
 
   *Step 3.* If $\Delta$ is full and $\Box A\notin\Delta$, there is a full set $\Theta$ with $A\notin\Theta$ that contains all $B$ with $\Box B\in\Delta$. The set $\{B:\Box B\in\Delta\}\cup\{\neg A\}$ is consistent. Otherwise there are $\Box B_1,\ldots,\Box B_m\in\Delta$ with $B_1\land\cdots\land B_m\to A\in\mathrm K$. Then $\Box B_1\land\cdots\land\Box B_m\to\Box A\in\mathrm K$, and $\Box A\in\Delta$. Use Step 2.
 
@@ -44,7 +44,7 @@ steps:
 - id: s2
   output: Call $\Gamma$ consistent if $\Gamma\nvdash_{\mathrm K}\bot$; then every consistent set is contained in
     a consistent set $\Delta$ that contains $B$ or $\neg B$ for each formula $B$.
-  title: Largest consistent sets
+  title: Maximal consistent sets
 - id: s3
   output: If $\Delta$ is full and $\Box A\notin\Delta$, there is a full set $\Theta$ with $A\notin\Theta$ that contains
     all $B$ with $\Box B\in\Delta$.

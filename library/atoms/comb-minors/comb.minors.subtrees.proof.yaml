@@ -13,7 +13,7 @@ body: |-
 
   Let $r$ be a vertex of $T$, the *root*. For a subtree $S$ let $m(S)$ be its vertex with the smallest distance from $r$. For every $s\in S$ the path from $s$ to $r$ passes $m(S)$, and its part from $s$ to $m(S)$ lies in $S$. To see this, follow the path from $s$ to $m(S)$, which lies in $S$, and then the path from $m(S)$ to $r$. All vertices of the second path except $m(S)$ are nearer to $r$ than $m(S)$, so they are not in $S$. So no vertex occurs twice, and this is the path from $s$ to $r$. In particular every $s\ne m(S)$ in $S$ is farther from $r$, so $m(S)$ is the only vertex of this kind.
 
-  *Step 1.* Let $S$ and $S'$ be subtrees with a common vertex, and let $m(S)$ be at least as far from $r$ as $m(S')$. Then $m(S)\in S'$. Let $s$ be a common vertex. The path from $s$ to $r$ passes $m(S)$ and $m(S')$. As $m(S)$ is not nearer to $r$, it lies on the part from $s$ to $m(S')$, and this part is contained in $S'$.
+  *Step 1.* If $S$ and $S'$ are subtrees with a common vertex and $m(S)$ is at least as far from $r$ as $m(S')$, then $m(S)\in S'$. Let $s$ be a common vertex. The path from $s$ to $r$ passes $m(S)$ and $m(S')$. As $m(S)$ is not nearer to $r$, it lies on the part from $s$ to $m(S')$, and this part is contained in $S'$.
 
   *Step 2.* If finitely many subtrees of $T$ meet in pairs, they all have a common vertex. Let $S$ be one of them for which $m(S)$ is as far from $r$ as possible. By the first step $m(S)$ is in each of the others. For an empty family every vertex of $T$ is common.
 
@@ -33,6 +33,9 @@ requires:
 - atom: comb.minors.chordal
   capability: apply
   reason: Work with simplicial vertices instead of cycles.
+- atom: comb.minors.tree-width
+  capability: read
+  reason: Know tree decompositions and their bags.
 parts:
 - id: idea
   title: The idea
@@ -42,7 +45,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $S$ and $S'$ be subtrees with a common vertex, and let $m(S)$ be at least as far from $r$ as $m(S')$.
+  output: If $S$ and $S'$ are subtrees with a common vertex and $m(S)$ is at least as far from $r$ as $m(S')$, then
+    $m(S)\in S'$.
   title: Two subtrees that meet
 - id: s2
   output: If finitely many subtrees of $T$ meet in pairs, they all have a common vertex.
@@ -66,3 +70,12 @@ hypotheses:
 - hypothesis: G is described by subtrees, in the other direction
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Subtrees.lean
+  declaration: Arche.Lessons.GraphMinors.Subtrees.subtrees
+  scope: 'A finite graph with at least one vertex is chordal if and only if it is described by subtrees of a finite
+    tree. The proof follows the prose: the vertex of a subtree nearest to a root, the lemma on two subtrees that
+    meet, the common vertex of finitely many subtrees that meet in pairs, a new leaf for a simplicial vertex, and
+    in the other direction the subtree that begins farthest from the root. Of the examples, intervals of a finite
+    path and the cycle of length 4 are included; intervals of the real line are not formalised, and neither is the
+    remark on tree decompositions.'

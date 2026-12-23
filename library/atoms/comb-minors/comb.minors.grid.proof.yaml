@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* The following sets are connected, and any two of them touch: for $1\le i,j\le k-1$ the cross $C_{ij}$ of all $(i,l)$ and all $(l,j)$ with $1\le l\le k-1$; the last row $R$ of all $(k,l)$ with $1\le l\le k$; and the rest $S$ of the last column, that is, all $(l,k)$ with $1\le l\le k-1$. A cross consists of a row and a column of the smaller grid with $k-1$ lines, which meet at $(i,j)$. Two crosses $C_{ij}$ and $C_{i'j'}$ have the vertex $(i,j')$ in common. The vertex $(k-1,j)$ of $C_{ij}$ is a neighbour of $(k,j)$ in $R$, and $(i,k-1)$ is a neighbour of $(i,k)$ in $S$. Finally $(k,k)$ in $R$ is a neighbour of $(k-1,k)$ in $S$.
 
-  *Step 3.* The tree-width is at least $k$. Let $X$ be a set of vertices that meets all sets of the second step. Then $X$ has at least $k-1$ elements in the smaller grid. Otherwise one of its $k-1$ rows and one of its $k-1$ columns would contain no element of $X$, and the corresponding cross would not be met. The sets $R$ and $S$ are disjoint from each other and from the smaller grid, and $X$ has an element in each. So $X$ has at least $k+1$ elements. By [[comb.minors.brambles]] the tree-width is at least $k$. $\blacksquare$
+  *Step 3.* The tree-width is at least $k$. Let $X$ be a set of vertices that meets all sets of the second step. Then $X$ has at least $k-1$ elements in the smaller grid. Otherwise one of its $k-1$ rows and one of its $k-1$ columns would contain no element of $X$, and the corresponding cross would not be met. The sets $R$ and $S$ are disjoint from each other and from the smaller grid, and $X$ has an element in each. So $X$ has at least $k+1$ elements. By [[comb.minors.brambles]] the tree-width is at least $k$.
+
+  For $k=1$ the single bag with the one vertex is a tree decomposition of width $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -50,3 +52,11 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Grid.lean
+  declaration: Arche.Lessons.GraphMinors.Grid.grid_treeWidth
+  scope: The tree-width of the k by k grid is k for every k at least 2, and 0 for k = 1. As in the prose, the bags
+    of k+1 consecutive vertices along a path give the upper bound, and the crosses, the last row and the rest of
+    the last column are connected, touch each other and need k+1 vertices, which gives the lower bound by the certificate
+    of comb.minors.brambles. Rows and columns are numbered from 0. The case k = 1, which the prose of the proof
+    leaves out, is settled by the decomposition with one bag.

@@ -36,3 +36,10 @@ steps:
 - id: s2
   output: For the cycle of length $5$ we have $\omega=2$, but two colours are not enough.
   title: A graph that is not chordal
+lean:
+  path: lean/Arche/Lessons/GraphMinors/ChordalColours.lean
+  declaration: Arche.Lessons.GraphMinors.ChordalColours.chordal_colours
+  scope: For a finite chordal graph with at least one vertex the least number of colours equals the largest number
+    of vertices that are neighbours of each other; the cycle of length 5 is not chordal, and there the two numbers
+    are 3 and 2. As in the text, the vertices are coloured one after another in the reverse of an order from the
+    certificate of comb.minors.chordal, and two colours cannot alternate along the cycle of length 5.

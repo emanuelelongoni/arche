@@ -27,6 +27,9 @@ requires:
 - atom: comb.minors.wagner
   capability: apply
   reason: Conclude from a minor that the graph is not planar.
+- atom: comb.minors.kuratowski
+  capability: apply
+  reason: Say which subdivision the graph must contain.
 parts:
 - id: answer
   title: The answer
@@ -41,3 +44,9 @@ steps:
 - id: s2
   output: Petersen's graph contains no subdivision of $K_5$.
   title: No subdivision
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Petersen.lean
+  declaration: Arche.Lessons.GraphMinors.Petersen.petersen
+  scope: 'Both answers: Petersen''s graph is not planar (in the combinatorial sense of comb.minors.planar), by the
+    branch sets {a_i,b_i} and Wagner''s theorem, and it contains no subdivision of K5, because its vertices have
+    three neighbours. The remark that it contains a subdivision of K33 is certified too.'

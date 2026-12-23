@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $a,b$ be vertices of a chordal graph $G$ that are different and not neighbours, and let $X$ be a set that separates $a$ from $b$, contains neither of them, and has as few elements as possible. Then $X$ is complete, and each $x\in X$ has a neighbour in the component $A$ of $a$ and in the component $B$ of $b$ of the graph without $X$. If $x$ had no neighbour in $A$, one could leave $x$ out of $X$, and the component of $a$ would still be $A$. The same holds for $B$. Let $x,y\in X$ be different, and suppose that they are not neighbours. There are paths from $x$ to $y$ whose inner vertices are in $A$. Let $P$ be a shortest one. Let $Q$ be a shortest one whose inner vertices are in $B$. Both have length at least $2$, so together they form a cycle of length at least $4$. No edge leads from $A$ to $B$. An edge between two vertices of $P$ that are not consecutive would give a shorter path, and similarly for $Q$. So the cycle has no chord, a contradiction.
+  *Step 1.* If $a,b$ are different vertices of a chordal graph $G$ that are not neighbours, and $X$ is a set with as few elements as possible that separates $a$ from $b$ and contains neither of them, then $X$ is complete, and each $x\in X$ has a neighbour in the component $A$ of $a$ and in the component $B$ of $b$ of the graph without $X$. If $x$ had no neighbour in $A$, one could leave $x$ out of $X$, and the component of $a$ would still be $A$. The same holds for $B$. Let $x,y\in X$ be different, and suppose that they are not neighbours. There are paths from $x$ to $y$ whose inner vertices are in $A$. Let $P$ be a shortest one. Let $Q$ be a shortest one whose inner vertices are in $B$. Both have length at least $2$, so together they form a cycle of length at least $4$. No edge leads from $A$ to $B$. An edge between two vertices of $P$ that are not consecutive would give a shorter path, and similarly for $Q$. So the cycle has no chord, a contradiction.
 
   *Step 2.* A chordal graph $G$ with at least one vertex is complete, or it has two simplicial vertices that are not neighbours. Use induction on the number of vertices. Let $a,b$ be different and not neighbours, and take $X,A,B$ from the first step. The subgraph induced by $A\cup X$ is chordal and does not contain $b$. By induction it is complete, or it has two simplicial vertices that are not neighbours. In the first case let $s$ be any vertex in $A$. In the second case one of the two is not in $X$, because $X$ is complete, and we call it $s$. In both cases $s$ is in $A$ and simplicial in the subgraph. All neighbours of $s$ in $G$ are in $A\cup X$. So $s$ is simplicial in $G$. In the same way there is a simplicial vertex in $B$. No edge joins the two. In a complete graph every vertex is simplicial.
 
@@ -29,8 +29,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $a,b$ be vertices of a chordal graph $G$ that are different and not neighbours, and let $X$ be a set
-    that separates $a$ from $b$, contains neither of them, and has as few elements as possible.
+  output: If $a,b$ are different vertices of a chordal graph $G$ that are not neighbours, and $X$ is a set with
+    as few elements as possible that separates $a$ from $b$ and contains neither of them, then $X$ is complete,
+    and each $x\in X$ has a neighbour in the component $A$ of $a$ and in the component $B$ of $b$ of the graph without
+    $X$.
   title: Separating sets are complete
 - id: s2
   output: A chordal graph $G$ with at least one vertex is complete, or it has two simplicial vertices that are not
@@ -48,3 +50,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Chordal.lean
+  declaration: Arche.Lessons.GraphMinors.Chordal.chordal
+  scope: 'For a finite graph: the equivalence of (a) chordal, (b) simplicial vertices in all nonempty induced subgraphs
+    and (c) the order of the vertices, and the last claim on two simplicial vertices that are not neighbours. The
+    proof is Dirac''s argument as in the prose: a smallest separating set is complete because two shortest paths
+    through the two components would form a cycle without a chord; then the induction with two components; then
+    one vertex after another is taken away, and the first vertex of a cycle gives a chord. Induced subgraphs are
+    treated as sets of vertices of the one graph.'

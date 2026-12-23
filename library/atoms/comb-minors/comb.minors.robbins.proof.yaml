@@ -24,6 +24,10 @@ source:
   original: true
 references: []
 proves: comb.minors.robbins
+requires:
+- atom: comb.minors.ears
+  capability: read
+  reason: Compare round trips with ears.
 parts:
 - id: idea
   title: The idea
@@ -38,11 +42,10 @@ steps:
 - id: s2
   output: A connected graph $G$ without a bridge has a strong orientation.
   title: Round trips
-  after:
-  - s1
 hypotheses:
 - hypothesis: G is connected
   used_in:
+  - s1
   - s2
 - hypothesis: G has no bridge, in one direction
   used_in:
@@ -55,3 +58,10 @@ techniques:
   citation: A largest subgraph with a strong orientation is considered.
   span:
   - s2
+lean:
+  path: lean/Arche/Lessons/GraphMinors/Robbins.lean
+  declaration: Arche.Lessons.GraphMinors.Robbins.robbins
+  scope: 'For a finite connected graph: a strong orientation exists if and only if there is no bridge, together
+    with the two examples of the statement (one vertex; a tree with at least two vertices). As in the prose, the
+    chosen way back avoids an oriented edge, and a largest subgraph with a strong orientation (vertices and edges
+    counted together) is enlarged by a round trip that may end where it began.'

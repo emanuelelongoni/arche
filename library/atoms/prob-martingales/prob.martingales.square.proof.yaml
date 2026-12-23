@@ -1,0 +1,42 @@
+id: prob.martingales.square.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Pythagoras and a maximal inequality
+gist: The mean squares of the steps have a finite sum, so the martingale converges in the mean square and hardly
+  moves later on.
+body: |-
+  *The idea*
+
+  A step of a martingale is orthogonal to everything that is known before.
+
+  *The argument*
+
+  *Step 1.* $E((M_n-M_m)^2)=E(M_n^2)-E(M_m^2)$ for $m\le n$, and $M_n$ converges in the mean square to some $M$. As $E(M_n\mid\mathcal F_m)=M_m$, $M_n-M_m$ is orthogonal to all bounded variables that are measurable for $\mathcal F_m$, and so to $M_m$, which is a limit of these in the mean square. This gives the formula. The numbers $E(M_n^2)$ increase and are bounded. So $(M_n)$ is a Cauchy sequence in the mean square.
+
+  *Step 2.* $M_n\to M$ almost surely. For fixed $m$ the variables $M_k-M_m$ with $k\ge m$ form a martingale. By Doob's second inequality and monotone convergence
+  $$E\bigl(\sup_{k\ge m}|M_k-M_m|^2\bigr)\le4\sup_{k\ge m}E((M_k-M_m)^2),$$
+  and this tends to $0$ for $m\to\infty$. Let $D_m=\sup_{k,l\ge m}|M_k-M_l|\le2\sup_{k\ge m}|M_k-M_m|$. The $D_m$ decrease, and $E(D_m^2)\to0$. So $D_m\to0$ almost surely. Therefore $M_n$ converges almost surely, and the limit is $M$, because a subsequence converges almost surely to $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.square
+requires:
+- atom: prob.martingales.doob
+  capability: apply
+  reason: Bound the greatest later deviation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E((M_n-M_m)^2)=E(M_n^2)-E(M_m^2)$ for $m\le n$, and $M_n$ converges in the mean square to some $M$.
+  title: Orthogonal steps
+- id: s2
+  output: $M_n\to M$ almost surely.
+  title: Almost sure convergence
+  after:
+  - s1

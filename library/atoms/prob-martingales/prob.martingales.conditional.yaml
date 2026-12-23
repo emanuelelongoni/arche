@@ -1,0 +1,29 @@
+id: prob.martingales.conditional
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Conditional expectation
+gist: Given partial information, there is a best estimate of a random variable, and it is characterised by its means
+  over the known events.
+body: |-
+  Let $\mathcal G$ be a $\sigma$-algebra of events and $X$ an integrable random variable.
+
+  (a) There is an integrable random variable $Y$ that is measurable for $\mathcal G$ with $E(Y1_A)=E(X1_A)$ for all $A\in\mathcal G$. Two such variables are almost surely equal. Write $E(X\mid\mathcal G)$ for $Y$.
+
+  (b) If $E(X^2)<\infty$, then $Y$ is the variable that is measurable for $\mathcal G$ and has the least mean square error $E((X-Y)^2)$.
+
+  (c) $E(\cdot\mid\mathcal G)$ is linear, and $X\le X'$ implies $E(X\mid\mathcal G)\le E(X'\mid\mathcal G)$ almost surely. If $Z$ is bounded and measurable for $\mathcal G$, then $E(ZX\mid\mathcal G)=Z\,E(X\mid\mathcal G)$. If $\mathcal H\subseteq\mathcal G$, then $E(E(X\mid\mathcal G)\mid\mathcal H)=E(X\mid\mathcal H)$.
+
+  (d) (Jensen) If $\varphi:\mathbb R\to\mathbb R$ is convex and $\varphi(X)$ is integrable, then $\varphi(E(X\mid\mathcal G))\le E(\varphi(X)\mid\mathcal G)$ almost surely. In particular $E|E(X\mid\mathcal G)|\le E|X|$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.projection
+  capability: read
+  reason: Know the projection to a closed subspace.
+relations:
+- relation: generalises
+  target: prob.finite.martingale
+  reason: On a finite space the estimate is a mean over each set of a division.

@@ -1,0 +1,44 @@
+id: prob.martingales.stopping.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: The stopped game is a martingale
+gist: Stopping means that one bets nothing from some time on, and the limit of the stopped game is its final value.
+body: |-
+  *The idea*
+
+  The decision whether to bet in the round $n+1$ is made with the knowledge of the time $n$.
+
+  *The argument*
+
+  *Step 1.* $N_n=M_{\min(n,\tau)}$ is a martingale. We have $N_{n+1}-N_n=1_{\{\tau>n\}}(M_{n+1}-M_n)$, and the event $\tau>n$ belongs to $\mathcal F_n$. So the conditional expectation of this difference given $\mathcal F_n$ is $0$.
+
+  *Step 2.* The formula holds. As $\tau<\infty$ almost surely, $N_n\to M_\tau$ almost surely, since $N_n=M_\tau$ for $n\ge\tau$. By [[prob.martingales.closed]] $N_n$ converges in the mean too, and to the same limit. So $E(M_\tau)=\lim E(N_n)=E(N_0)=E(M_0)$.
+
+  *Step 3.* Both conditions are sufficient. For (a) this is clear. For (b) $|N_n|\le|M_0|+c\tau=:Z$ for all $n$, and $E(|N_n|1_{\{|N_n|>r\}})\le E(Z1_{\{Z>r\}})\to0$, since $Z$ is integrable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.stopping
+requires:
+- atom: prob.martingales.closed
+  capability: apply
+  reason: Pass to the limit in the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $N_n=M_{\min(n,\tau)}$ is a martingale.
+  title: The stopped martingale
+- id: s2
+  output: The formula holds.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Both conditions are sufficient.
+  title: Two sufficient conditions

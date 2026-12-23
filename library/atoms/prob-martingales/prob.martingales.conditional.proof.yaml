@@ -1,0 +1,54 @@
+id: prob.martingales.conditional.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Project, then approximate
+gist: For square integrable variables one projects orthogonally, and for the others one takes a limit in the mean.
+body: |-
+  *The idea*
+
+  The random variables with $E(X^2)<\infty$ form a space with the inner product $E(XY)$. Those that are measurable for $\mathcal G$ form a closed subspace.
+
+  *The argument*
+
+  *Step 1.* If $E(X^2)<\infty$, the orthogonal projection $Y$ of $X$ to this subspace satisfies (a) and (b), and $E|Y|\le E|X|$. As $X-Y$ is orthogonal to $1_A$ for $A\in\mathcal G$, $E(Y1_A)=E(X1_A)$. Take for $A$ the events $Y>0$ and $Y\le0$. Then $E|Y|=E(X1_{Y>0})-E(X1_{Y\le0})\le E|X|$.
+
+  *Step 2.* Part (a) holds. Let $X_n$ be $X$ where $|X|\le n$ and $0$ elsewhere, and $Y_n$ its projection. By the first step $E|Y_n-Y_m|\le E|X_n-X_m|$, which tends to $0$. So $Y_n$ converges in the mean to a variable $Y$, which can be chosen measurable for $\mathcal G$. The equations for $Y_n$ and $X_n$ give the one for $Y$ and $X$. If $Y'$ is another such variable, the event $A=\{Y>Y'\}$ gives $E((Y-Y')1_A)=0$, so $P(A)=0$, and by symmetry $Y=Y'$ almost surely.
+
+  *Step 3.* Part (c) holds. In each case one checks that the claimed variable has the property in (a). If $X\le X'$ and $A$ is the event $E(X\mid\mathcal G)>E(X'\mid\mathcal G)$, the means over $A$ show $P(A)=0$. The rule for $Z$ is clear for $Z=1_B$ with $B\in\mathcal G$, so for linear combinations of these, and by uniform approximation for bounded $Z$. The last rule holds since events of $\mathcal H$ belong to $\mathcal G$.
+
+  *Step 4.* Part (d) holds. A convex function on $\mathbb R$ is the supremum of countably many functions $l_i(x)=a_ix+b_i$, for instance of its tangents, or supporting lines, at rational points. By (c) $l_i(E(X\mid\mathcal G))=E(l_i(X)\mid\mathcal G)\le E(\varphi(X)\mid\mathcal G)$ almost surely, for all $i$ together. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.conditional
+requires:
+- atom: ana.measure.projection
+  capability: apply
+  reason: Project to the variables that depend only on the information.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $E(X^2)<\infty$, the orthogonal projection $Y$ of $X$ to this subspace satisfies (a) and (b), and $E|Y|\le
+    E|X|$.
+  title: Square integrable variables
+- id: s2
+  output: Part (a) holds.
+  title: Integrable variables
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Rules
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Convex functions
+  after:
+  - s3

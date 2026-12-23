@@ -1,0 +1,49 @@
+id: prob.martingales.reverse.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: Read the sequence backwards
+gist: Every finite part of the sequence, read backwards, is a martingale, and its maximum is bounded by its last
+  value.
+body: |-
+  *The idea*
+
+  Here no condition is needed, since a backward martingale has a last member $E(X\mid\mathcal F_1)$ that controls all others.
+
+  *The argument*
+
+  Let $X_n=E(X\mid\mathcal F_n)$.
+
+  *Step 1.* $X_n$ converges in the mean. Let first $E(X^2)<\infty$. The $X_n$ are orthogonal projections of $X$ to smaller and smaller subspaces. So for $m\le n$ $E((X_m-X_n)^2)=E(X_m^2)-E(X_n^2)$. The numbers $E(X_n^2)\ge0$ decrease, so $(X_n)$ is a Cauchy sequence. For an integrable $X$ and $\varepsilon>0$ take $X'$ with $E(X'^2)<\infty$ and $E|X-X'|\le\varepsilon$. Then $E|X_n-E(X'\mid\mathcal F_n)|\le\varepsilon$ for all $n$. So $(X_n)$ is a Cauchy sequence in the mean.
+
+  *Step 2.* The limit is $Y=E(X\mid\mathcal F_\infty)$. A subsequence converges almost surely to it. So it can be chosen measurable for each $\mathcal F_n$, for example as the upper limit of this subsequence where it is finite, and so for $\mathcal F_\infty$. For $A\in\mathcal F_\infty$ we have $E(X_n1_A)=E(X1_A)$ for all $n$, so $E(Y1_A)=E(X1_A)$.
+
+  *Step 3.* $X_n\to Y$ almost surely. As $Y$ is measurable for $\mathcal F_k$, $X_k-Y=E(X-Y\mid\mathcal F_k)$. So for $m\le n$ the variables $X_n-Y,X_{n-1}-Y,\ldots,X_m-Y$ in this order form a martingale. By Doob's first inequality $P(\max_{m\le k\le n}|X_k-Y|\ge r)\le\frac1rE|X_m-Y|$. For $n\to\infty$ we get $P(\sup_{k\ge m}|X_k-Y|>r)\le\frac1rE|X_m-Y|$, which tends to $0$ for $m\to\infty$. So $\limsup|X_k-Y|\le r$ almost surely, for each $r>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.reverse
+requires:
+- atom: prob.martingales.doob
+  capability: apply
+  reason: Bound the greatest deviation from the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $X_n$ converges in the mean.
+  title: Convergence in the mean
+- id: s2
+  output: The limit is $Y=E(X\mid\mathcal F_\infty)$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: $X_n\to Y$ almost surely.
+  title: Almost sure convergence
+  after:
+  - s2

@@ -1,0 +1,16 @@
+id: prob.martingales.square
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Martingales with bounded squares
+gist: A martingale whose mean squares stay bounded converges, because its steps are orthogonal to each other.
+body: Let $(M_n)$ be a martingale with $E(M_n^2)\le c$ for all $n$. Then there is a random variable $M$ with $E((M_n-M)^2)\to0$
+  and $M_n\to M$ almost surely.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: Know martingales on a general probability space.

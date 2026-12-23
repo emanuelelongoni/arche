@@ -1,0 +1,45 @@
+id: ring.noncomm.weyl.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Commutators lower the degree
+gist: The commutator with one generator differentiates by the other one, and after enough steps a constant remains.
+body: |-
+  *The idea*
+
+  The map $u\mapsto pu-up$ behaves like a derivative with respect to $q$. If one differentiates a polynomial often enough, one obtains a constant. All of this stays inside a two-sided ideal.
+
+  *The argument*
+
+  *Step 1.* We have $pq^ip^j-q^ip^jp=iq^{i-1}p^j$ and $q^ip^jq-qq^ip^j=jq^ip^{j-1}$. From $pq=qp+1$ one gets $pq^i=q^ip+iq^{i-1}$ and $p^jq=qp^j+jp^{j-1}$ by induction. In particular every element of $A$ is a combination of products $q^ip^j$, because in a product of generators each $p$ can be moved to the right.
+
+  *Step 2.* A two-sided ideal $I\ne0$ contains a nonzero element of $K$. Let $0\ne u=\sum c_{ij}q^ip^j\in I$, and let $m$ be the largest $i$ for which some $c_{ij}\ne0$. The map $u\mapsto pu-up$ sends $I$ to $I$. Apply it $m$ times. By the first step this gives $m!\sum_jc_{mj}p^j\in I$. Let $n$ be the largest $j$ with $c_{mj}\ne0$. Apply the map $v\mapsto vq-qv$ to this element $n$ times. This gives $m!\,n!\,c_{mn}\in I$. In characteristic $0$ it is a nonzero element of $K$, so a unit. So $I=A$. $\blacksquare$
+
+  *Remarks*
+
+  It was not needed that the products $q^ip^j$ are linearly independent. The proof shows this too: a combination of them that is $0$ would lead to $m!\,n!\,c_{mn}=0$ in $A\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.weyl
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $pq^ip^j-q^ip^jp=iq^{i-1}p^j$ and $q^ip^jq-qq^ip^j=jq^ip^{j-1}$.
+  title: Commutators
+- id: s2
+  output: A two-sided ideal $I\ne0$ contains a nonzero element of $K$.
+  title: A constant in every ideal
+  after:
+  - s1
+hypotheses:
+- hypothesis: The characteristic of $K$ is $0$.
+  used_in:
+  - s2

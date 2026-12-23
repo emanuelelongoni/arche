@@ -1,0 +1,36 @@
+id: ring.noncomm.eg-group-algebras
+kind: example
+cluster: ring-noncommutative
+status: draft
+title: Two group algebras of small groups
+gist: The group algebra of the symmetric group on three letters over the complex numbers and that of the quaternion
+  group over the real numbers are products of matrix rings.
+body: |-
+  *Three letters*
+
+  Let $R=\mathbb C[S_3]$, let $c$ be a cycle of length $3$ and $e=\frac13(1+c+c^2)$. Then $e^2=e$, and $e$ commutes with all elements of $R$. So $R=Re\times R(1-e)$. In $Re$ the element $c$ acts as $1$. So $Re\cong\mathbb C[S_3/\langle c\rangle]$, the group algebra of a group of order $2$, and this is $\mathbb C\times\mathbb C$. So $R(1-e)$ has dimension $4$.
+
+  The group $S_3$ acts on the plane $V=\{x\in\mathbb C^3:x_1+x_2+x_3=0\}$ by exchanging coordinates. A line in $V$ that is mapped to itself by all of $S_3$ would be spanned by a common eigenvector of the transpositions. A transposition has in $V$ the eigenvectors with $x_i=x_j$ and those that are multiples of $e_i-e_j$. No nonzero vector is of one of these two kinds for all three transpositions. By [[ring.noncomm.burnside]] the map $R\to M_2(\mathbb C)$ is surjective. It sends $e$ to $0$. So $R(1-e)\cong M_2(\mathbb C)$, and
+  $$\mathbb C[S_3]\cong\mathbb C\times\mathbb C\times M_2(\mathbb C).$$
+
+  *Quaternion group*
+
+  Let $Q=\{\pm1,\pm i,\pm j,\pm k\}$ and $R=\mathbb R[Q]$. We write $z$ for the group element $-1$. The elements $e=\frac12(1+z)$ and $1-e=\frac12(1-z)$ commute with all of $R$. In $Re$ the element $z$ acts as $1$. So $Re$ is the group algebra of $Q/\{1,z\}$, a group with four elements in which all squares are $1$. This is $\mathbb R^4$. The rest $R(1-e)$ has dimension $4$. The map from $R$ to the quaternions $\mathbb H$ that sends each group element to itself is surjective, and it sends $e$ to $0$. So
+  $$\mathbb R[Q]\cong\mathbb R\times\mathbb R\times\mathbb R\times\mathbb R\times\mathbb H.$$
+  Here a division ring that is not commutative appears.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.wedderburn
+  capability: read
+  reason: Know what the result must look like.
+- atom: ring.noncomm.burnside
+  capability: apply
+  reason: Recognise all matrices.
+parts:
+- id: three-letters
+  title: Three letters
+- id: quaternion-group
+  title: Quaternion group

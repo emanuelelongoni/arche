@@ -1,0 +1,45 @@
+id: ring.noncomm.density.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Kill all but one
+gist: If everything that kills the first elements also kills the last one, the last one depends on them.
+body: |-
+  *The idea*
+
+  It is enough to find for each $i$ an element of $R$ that kills all $x_j$ with $j\ne i$ and not $x_i$. If there is none, one can define a map that expresses $x_i$ by the others.
+
+  *The argument*
+
+  We use induction on $n$. For $n=0$ nothing is claimed.
+
+  *Step 1.* For $J=\{r\in R:rx_1=\cdots=rx_{n-1}=0\}$ we have $Jx_n\ne0$. Suppose $Jx_n=0$. By induction every element of $M^{n-1}$ is $(rx_1,\ldots,rx_{n-1})$ for some $r\in R$. Let $\theta(rx_1,\ldots,rx_{n-1})=rx_n$. This is well defined: if $r$ and $r'$ give the same element, then $r-r'\in J$. So $\theta:M^{n-1}\to M$ is an $R$-linear map. It has the form $\theta(m_1,\ldots,m_{n-1})=\sum\theta_i(m_i)$ with $\theta_i\in D$. For $r=1$ we get $x_n=\sum\theta_i(x_i)$, against the independence.
+
+  *Step 2.* The required $r$ exists. The set $Jx_n$ is a submodule of $M$, because $J$ is a left ideal. So $Jx_n=M$. So there is $r_n$ with $r_nx_n=y_n$ and $r_nx_j=0$ for $j<n$. In the same way there are $r_1,\ldots,r_{n-1}$ for the other places. Let $r=r_1+\cdots+r_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.density
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $J=\{r\in R:rx_1=\cdots=rx_{n-1}=0\}$ we have $Jx_n\ne0$.
+  title: One element survives
+- id: s2
+  output: The required $r$ exists.
+  title: Arbitrary values
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ is simple.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The $x_i$ are linearly independent over $D$.
+  used_in:
+  - s1

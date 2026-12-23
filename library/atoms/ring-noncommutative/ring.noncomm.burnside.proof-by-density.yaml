@@ -1,0 +1,42 @@
+id: ring.noncomm.burnside.proof-by-density
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Prescribe the images of a basis
+gist: By Schur's lemma independence over the endomorphisms is ordinary independence, and density does the rest.
+body: |-
+  *The idea*
+
+  A linear map is determined by its values on a basis. The density theorem says that $A$ can produce all values.
+
+  *The argument*
+
+  *Step 1.* Every linear map $T:V\to V$ is in $A$. By assumption $V$ is a simple $A$-module. By [[ring.noncomm.schur]] $\operatorname{End}_A(V)=K$. Let $x_1,\ldots,x_n$ be a basis of $V$ over $K$. By [[ring.noncomm.density]] there is $a\in A$ with $ax_i=T(x_i)$ for all $i$. So $a=T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.burnside
+requires:
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: Identify the endomorphisms with the field.
+- atom: ring.noncomm.density
+  capability: apply
+  reason: Prescribe the values on a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every linear map $T:V\to V$ is in $A$.
+  title: All linear maps
+hypotheses:
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s1
+- hypothesis: There are no other invariant subspaces.
+  used_in:
+  - s1

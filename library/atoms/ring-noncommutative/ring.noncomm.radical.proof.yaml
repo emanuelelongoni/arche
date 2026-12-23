@@ -1,0 +1,52 @@
+id: ring.noncomm.radical.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Around the circle
+gist: Each description leads to the next one, and the last one does not distinguish left from right.
+body: |-
+  *The idea*
+
+  If $x$ is contained in all maximal left ideals, then $1-rx$ is contained in none. So it generates everything.
+
+  *The argument*
+
+  *Step 1.* (a) implies (c). If $1-rx$ had no left inverse, then $R(1-rx)\ne R$ would lie in a maximal left ideal $\mathfrak m$. As $x\in\mathfrak m$, also $1\in\mathfrak m$, a contradiction.
+
+  *Step 2.* (c) implies (b). Let $M$ be simple and $xm\ne0$ for some $m\in M$. Then $Rxm=M$, so $m=rxm$ for some $r$, and $(1-rx)m=0$. As $1-rx$ has a left inverse, $m=0$, a contradiction.
+
+  *Step 3.* (b) implies (a). For a maximal left ideal $\mathfrak m$ the module $R/\mathfrak m$ is simple. So $x$ kills the class of $1$, and $x\in\mathfrak m$.
+
+  *Step 4.* The elements with (b) form a two-sided ideal $J$. If $x$ kills all simple modules, so does $rxs$, because $sM\subseteq M$. Sums are clear.
+
+  *Step 5.* (b) and (d) are equivalent. (d) implies (c) with $s=1$. Conversely let $x\in J$ and $y=rxs\in J$. By (c) there is $u$ with $u(1-y)=1$. So $u=1+uy$, and as $-uy\in J$, by (c) $u$ has a left inverse too. An element with a left inverse and a right inverse is a unit. So $u$ is a unit, and so is $1-y=u^{-1}$. Condition (d) is symmetric in left and right. So right modules give the same ideal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.radical
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (c).
+  title: From ideals to left inverses
+- id: s2
+  output: (c) implies (b).
+  title: From left inverses to modules
+- id: s3
+  output: (b) implies (a).
+  title: From modules to ideals
+- id: s4
+  output: The elements with (b) form a two-sided ideal $J$.
+  title: A two-sided ideal
+  after:
+  - s3
+- id: s5
+  output: (b) and (d) are equivalent.
+  title: Units
+  after:
+  - s4

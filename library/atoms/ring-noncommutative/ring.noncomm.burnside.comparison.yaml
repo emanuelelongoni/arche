@@ -1,0 +1,21 @@
+id: ring.noncomm.burnside.comparison
+kind: comparison
+cluster: ring-noncommutative
+status: draft
+title: A general theorem or a direct construction
+gist: One proof reads the claim as a statement on modules, and the other builds the matrices one after the other.
+body: |-
+  The proof by density [[ring.noncomm.burnside.proof-by-density]] separates two reasons. The density theorem holds for every ring. The field enters only in Schur's lemma. So one sees what remains true over other fields: $A$ consists of all maps that are linear over $D=\operatorname{End}_A(V)$.
+
+  The proof by maps of rank one [[ring.noncomm.burnside.proof-by-rank-one]] uses only linear algebra. The field enters through one eigenvalue.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- ring.noncomm.burnside.proof-by-density
+- ring.noncomm.burnside.proof-by-rank-one
+requires:
+- atom: ring.noncomm.burnside
+  capability: read
+  reason: Know Burnside's theorem.

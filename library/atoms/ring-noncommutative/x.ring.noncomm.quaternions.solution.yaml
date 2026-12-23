@@ -1,0 +1,40 @@
+id: x.ring.noncomm.quaternions.solution
+kind: solution
+cluster: ring-noncommutative
+status: draft
+title: Multiply from both sides
+gist: One factor acts from the left, the other from the right with a conjugation, and the dimensions agree.
+body: |-
+  *The answer*
+
+  The element $a\otimes b$ corresponds to the linear map $x\mapsto ax\bar b$ of $\mathbb H\cong\mathbb R^4$.
+
+  *The argument*
+
+  *Step 1.* There is a homomorphism of rings $\Phi:\mathbb H\otimes\mathbb H\to\operatorname{End}_{\mathbb R}(\mathbb H)$ with $\Phi(a\otimes b)(x)=ax\bar b$. The expression is bilinear in $a$ and $b$. Because of $\overline{bb'}=\bar b'\bar b$ we have $a(a'x\bar b')\bar b=(aa')x\overline{bb'}$.
+
+  *Step 2.* $\Phi$ is an isomorphism. The algebra $\mathbb H$ is a division ring, so it is simple. Its centre is $\mathbb R$: an element that commutes with $i$ has the form $a+bi$, and if it commutes with $j$, then $b=0$. By [[ring.noncomm.central-tensor]] $\mathbb H\otimes\mathbb H$ is simple. So $\Phi$ is injective. Both sides have dimension $16$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ring.noncomm.quaternions
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: Conclude that the action is injective.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a homomorphism of rings $\Phi:\mathbb H\otimes\mathbb H\to\operatorname{End}_{\mathbb R}(\mathbb
+    H)$ with $\Phi(a\otimes b)(x)=ax\bar b$.
+  title: The action
+- id: s2
+  output: $\Phi$ is an isomorphism.
+  title: An isomorphism
+  after:
+  - s1

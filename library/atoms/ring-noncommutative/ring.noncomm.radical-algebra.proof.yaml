@@ -1,0 +1,55 @@
+id: ring.noncomm.radical-algebra.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Powers that stop
+gist: The powers of the radical become constant, and a constant value different from zero would have a simple quotient
+  that the radical does not kill.
+body: |-
+  *The idea*
+
+  The radical kills all simple modules. So multiplication by it makes every module of finite dimension smaller.
+
+  *The argument*
+
+  Let $J=J(A)$.
+
+  *Step 1.* We have $J^k=0$ for some $k$. The dimensions of the powers decrease, so $J^k=J^{k+1}$ for some $k$. Suppose $J^k\ne0$. Let $N$ be a submodule of $J^k$ different from $J^k$ with the largest possible dimension. Then $J^k/N$ is simple, so $J$ kills it. So $J^{k+1}\subseteq N$, a contradiction.
+
+  *Step 2.* A left ideal $L$ with $L^m=0$ is contained in $J$. For $x\in L$ and $r\in A$ we have $rx\in L$, so $(rx)^m=0$. Then $1+rx+\cdots+(rx)^{m-1}$ is an inverse of $1-rx$. By [[ring.noncomm.radical]] $x\in J$.
+
+  *Step 3.* Part (b) holds. If $A$ is a sum of simple left ideals, then $J$ kills them all, so $J=J\cdot1=0$. Conversely let $J=0$. Because of the finite dimension there are finitely many maximal left ideals $\mathfrak m_1,\ldots,\mathfrak m_k$ whose intersection is $0$. So $A$ is isomorphic to a submodule of the direct sum of the simple modules $A/\mathfrak m_i$. By [[ring.noncomm.semisimple]] it is semisimple. The maximal left ideals of $A/J$ are the $\mathfrak m/J$, and their intersection is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.radical-algebra
+requires:
+- atom: ring.noncomm.radical
+  capability: apply
+  reason: Use the descriptions with simple modules and with units.
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Recognise submodules of semisimple modules.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $J^k=0$ for some $k$.
+  title: The radical is nilpotent
+- id: s2
+  output: A left ideal $L$ with $L^m=0$ is contained in $J$.
+  title: Nilpotent left ideals
+- id: s3
+  output: Part (b) holds.
+  title: Semisimple algebras
+  after:
+  - s1
+hypotheses:
+- hypothesis: The dimension of $A$ is finite.
+  used_in:
+  - s1
+  - s3

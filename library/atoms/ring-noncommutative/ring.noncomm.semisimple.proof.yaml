@@ -1,0 +1,46 @@
+id: ring.noncomm.semisimple.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Add simple modules as long as the sum is direct
+gist: A maximal choice of simple submodules fills the whole module, because the next one would either fit or be
+  contained.
+body: |-
+  *The idea*
+
+  A simple submodule $S$ meets another submodule either in $0$ or in all of $S$. So one can choose simple submodules one after the other, as one chooses the members of a basis.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b) and (c). Let $M$ be the sum of simple submodules $S_i$, and let $N$ be a submodule. By [[grp.order.zorn]] there is a maximal set $J$ of indices for which the sum of $N$ and all $S_j$ with $j\in J$ is direct, since a relation involves only finitely many members. Let $M'$ be this sum. If some $S_i$ were not contained in $M'$, then $S_i\cap M'=0$, and $i$ could be added to $J$. So $M'=M$. This gives (c), and for $N=0$ it gives (b).
+
+  *Step 2.* (c) implies (a). Let $N$ be the sum of all simple submodules, and $M=N\oplus C$. Suppose $C$ contains $x\ne0$. By [[grp.order.zorn]] there is a maximal submodule $L$ among those submodules of $Rx$ that do not contain $x$. Let $M=L\oplus L'$. Then $Rx=L\oplus(L'\cap Rx)$. The module $L'\cap Rx\cong Rx/L$ is simple, because a submodule of $Rx$ that is larger than $L$ contains $x$. It is contained in $C$ and in $N$, a contradiction. So $C=0$.
+
+  *Step 3.* Submodules and quotients of a semisimple module $M$ are semisimple. The image of a simple module is simple or $0$. So a quotient of $M$ is again a sum of simple modules. A submodule $N$ with $M=N\oplus C$ is isomorphic to the quotient $M/C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.semisimple
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find maximal families and maximal submodules.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b) and (c).
+  title: Complements from simple submodules
+- id: s2
+  output: (c) implies (a).
+  title: Simple submodules from complements
+- id: s3
+  output: Submodules and quotients of a semisimple module $M$ are semisimple.
+  title: Submodules and quotients
+  after:
+  - s1
+  - s2

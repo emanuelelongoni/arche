@@ -1,0 +1,43 @@
+id: ring.noncomm.schur.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Kernel, image and one eigenvalue
+gist: The kernel and the image are submodules, and there are only two of those.
+body: |-
+  *The idea*
+
+  A simple module leaves no room for a kernel or an image in between.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f:M\to N$ be linear and not $0$. Its kernel is a submodule of $M$ and not $M$, so it is $0$. Its image is a submodule of $N$ and not $0$, so it is $N$. The inverse map is linear as well.
+
+  *Step 2.* Part (b) holds. Let $f:M\to M$ be $A$-linear. It is linear over $K$, and $M\ne0$ has finite dimension. So $f$ has an eigenvalue $\lambda\in K$. The map $f-\lambda$ is $A$-linear and not injective. By part (a) it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.schur
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Zero or invertible
+- id: s2
+  output: Part (b) holds.
+  title: Eigenvalues
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ and $N$ are simple.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s2

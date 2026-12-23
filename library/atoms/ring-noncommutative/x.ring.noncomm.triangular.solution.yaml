@@ -1,0 +1,42 @@
+id: x.ring.noncomm.triangular.solution
+kind: solution
+cluster: ring-noncommutative
+status: draft
+title: Zeros on the diagonal
+gist: The matrices with zeros on the diagonal form a nilpotent ideal, and the quotient is a product of fields.
+body: |-
+  *The answer*
+
+  $J(A)$ consists of the upper triangular matrices with zeros on the diagonal. There are $n$ simple modules. Each has dimension $1$, and on the $i$-th one a matrix acts as its $i$-th diagonal entry.
+
+  *The argument*
+
+  *Step 1.* Let $N$ be the set of matrices in $A$ with zeros on the diagonal; then $J(A)=N$. The map $A\to K^n$ that sends a matrix to its diagonal is a surjective homomorphism of rings with the kernel $N$. So $N$ is an ideal. A product of $n$ elements of $N$ is $0$. By [[ring.noncomm.radical-algebra]] $N\subseteq J(A)$. Conversely $K^n$ is semisimple. An element $x\in J(A)$ acts as $0$ on all simple modules of $K^n$, since they are also simple modules of $A$. So its diagonal is $0$.
+
+  *Step 2.* The simple modules are those of $K^n$. The radical acts as $0$ on every simple $A$-module. So it is a simple module of $A/N\cong K^n$. By [[ring.noncomm.wedderburn]] there are $n$ of them, one for each factor. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ring.noncomm.triangular
+requires:
+- atom: ring.noncomm.radical-algebra
+  capability: apply
+  reason: Recognise the radical.
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: List the simple modules of the quotient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $N$ be the set of matrices in $A$ with zeros on the diagonal; then $J(A)=N$.
+  title: The radical
+- id: s2
+  output: The simple modules are those of $K^n$.
+  title: Simple modules
+  after:
+  - s1

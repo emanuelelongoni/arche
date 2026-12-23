@@ -1,0 +1,24 @@
+id: ring.noncomm.false-weyl.witness
+kind: witness
+cluster: ring-noncommutative
+status: draft
+title: The derivative does not see x to the power p
+gist: In characteristic l multiplication by the l-th power of x commutes with differentiation and generates an ideal.
+body: |-
+  Let $K$ have the characteristic $\ell>0$, and let $z=q^\ell$ be the multiplication by $x^\ell$. The derivative of $x^\ell f$ is $\ell x^{\ell-1}f+x^\ell f'=x^\ell f'$. So $z$ commutes with $p$ and with $q$, and so with all of $A$. Therefore $zA$ is a two-sided ideal. It is not $0$. Every operator in it has only values that are divisible by $x^\ell$. So the identity is not in $zA$, and $A$ is not simple.
+
+  *What is true*
+
+  In characteristic $0$ the ring is simple [[ring.noncomm.weyl]]. In characteristic $\ell$ the relation $pq-qp=1$ can even be satisfied by $\ell\times\ell$ matrices, for example by $p$ and $q$ on $K[x]/(x^\ell)$. In characteristic $0$ this is impossible [[lin.charpoly.commutator]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.noncomm.false-weyl
+requires:
+- atom: ring.noncomm.false-weyl
+  capability: read
+  reason: Test the claim in positive characteristic.
+parts:
+- id: what-is-true
+  title: What is true

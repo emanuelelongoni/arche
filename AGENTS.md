@@ -13,14 +13,13 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 
-Work only the ticket or task named in your prompt. If you were given none, ask the owner. Tickets are GitHub issues ([docs/agents/issue-tracker.md](docs/agents/issue-tracker.md), labels in [docs/agents/triage-labels.md](docs/agents/triage-labels.md)). The two standing trackers for group theory are issue 54 (authoring the blueprint gaps) and issue 71 (curating the inherited catalogue).
+Work only the ticket or task named in your prompt. If you were given none, ask the owner. Tickets are GitHub issues ([docs/agents/issue-tracker.md](docs/agents/issue-tracker.md), labels in [docs/agents/triage-labels.md](docs/agents/triage-labels.md)). The tracker for new families of atoms is issue 740; what is left of the older group theory plan is issue 120. Reading books into atoms is suspended (R5 of the vision).
 
 ## Who does what
 
 | Role | Model | Runs in | Does |
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
-| Writer, book to atoms | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Writes the atoms of the tickets under issue 408. Opus 5.6 reviews them on the PR. |
 | Verifier | GPT-6.3 Astra | OpenAI Codex, called by a local writer's session through the Codex plugin for Claude Code | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. |
 | Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |

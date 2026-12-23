@@ -13,7 +13,7 @@ body: |-
 
   For $1\le r\le n$ let $q_r(x)=\frac L8\Bigl(x_1^2+\sum_{i=1}^{r-1}(x_i-x_{i+1})^2+x_r^2\Bigr)-\frac L4x_1$, and let $f=q_n$.
 
-  *Step 1.* The function $f$ is convex and $L$-smooth, and the minimum of $q_r$ is $-\frac L8\bigl(1-\frac1{r+1}\bigr)$, attained at $x_i=1-\frac i{r+1}$ for $i\le r$. The quadratic part is $\frac L8\langle x,Ax\rangle$ with $0\le\langle x,Ax\rangle\le4|x|^2$, because $(a-b)^2\le2a^2+2b^2$. So the matrix $\frac L4A$ of the second derivatives has eigenvalues between $0$ and $L$. The gradient is $0$ exactly if $2x_1-x_2=1$, $2x_i=x_{i-1}+x_{i+1}$ and $2x_r=x_{r-1}$. So the $x_i$ fall linearly from $1$ at the place $0$ to $0$ at the place $r+1$. At a zero of the gradient of a quadratic function with the linear part $-\frac L4x_1$ the value is half of the linear part, $-\frac L8x_1$.
+  *Step 1.* The function $f$ is convex and $L$-smooth, and the minimum of $q_r$ is $-\frac L8\bigl(1-\frac1{r+1}\bigr)$, attained at $x_i=1-\frac i{r+1}$ for $i\le r$. The quadratic part is $\frac L8\langle x,Ax\rangle$ with $0\le\langle x,Ax\rangle\le4|x|^2$, because $(a-b)^2\le2a^2+2b^2$. So the matrix $\frac L4A$ of the second derivatives has eigenvalues between $0$ and $L$. Put $x_0=1$ and $x_{r+1}=0$. The gradient is $0$ exactly if $2x_i=x_{i-1}+x_{i+1}$ for $1\le i\le r$. So the $x_i$ fall linearly from $1$ at the place $0$ to $0$ at the place $r+1$. At a zero of the gradient of a quadratic function with the linear part $-\frac L4x_1$ the value is half of the linear part, $-\frac L8x_1$.
 
   *Step 2.* For $j\le k$ the vector $x_j$ has only zeros after the place $j$. If $x$ has only zeros after the place $i$, then $\nabla f(x)$ has only zeros after the place $i+1$, since the second derivatives couple only neighbours. The claim follows by induction.
 
@@ -44,3 +44,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Optimisation/LowerBound.lean
+  declaration: Arche.Lessons.Optimisation.LowerBound.chain
+  scope: The chain is written using successive differences, with the shorter chains represented by restriction to
+    vectors with zero tails. The spectral bound, stationary linear ramps including length one, span induction and
+    sum of squares give the claimed constant.

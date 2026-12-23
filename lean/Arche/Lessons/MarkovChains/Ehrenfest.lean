@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.MarkovChains.Kac
 
 namespace Arche.Lessons.MarkovChains.Ehrenfest
 
@@ -161,16 +162,78 @@ lemma oscillates (hn : 0 < N) (a : State N) :
   simp only [mag,show L = 0 by linarith,abs_zero] at h
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds h)
 
+noncomputable def model (hn : 0 < N) : Kac.Chain (State N) :=
+  ⟨chain N,(stochastic hn).1,(stochastic hn).2⟩
+
+lemma paths (hn : 0 < N) (i j : State N) : Kac.Reach (model hn) i j := by
+  obtain ⟨t,h⟩ := reachable hn i j
+  induction t generalizing j with
+  | zero =>
+    by_cases e : i = j
+    · subst j; exact .refl
+    simp [e] at h
+  | succ t ih =>
+    rw [pow_succ,Matrix.mul_apply] at h
+    obtain ⟨x,hx⟩ : ∃ x, 0 < (chain N ^ t) i x * chain N x j := by
+      by_contra! hneg
+      exact h.not_ge (sum_nonpos fun x _ => hneg x)
+    rcases mul_pos_iff.mp hx with ⟨u,v⟩|⟨u,_⟩
+    · exact .tail (ih x u) v
+    · exact False.elim (u.not_ge ((powers (stochastic hn) t).1 i x))
+
+-- A is the set of fleas on dog one. Count the choices sending the count to j.
+lemma fleaCount (A : Finset (Fin N)) (j : State N) :
+    (∑ x : Fin N, if (if x ∈ A then j.val+1 = A.card else A.card+1 = j.val)
+      then (1:ℝ)/N else 0) = chain N ⟨A.card,by
+        have h := card_le_univ A
+        simp at h
+        omega⟩ j := by
+  have splitChoice (x : Fin N) :
+      (if (if x ∈ A then j.val+1 = A.card else A.card+1 = j.val)
+        then (1:ℝ)/N else 0) =
+      (if x ∈ A then (if j.val+1 = A.card then (1:ℝ)/N else 0) else 0) +
+      (if x ∈ Aᶜ then (if A.card+1 = j.val then (1:ℝ)/N else 0) else 0) := by
+    by_cases h : x ∈ A <;> simp [h]
+  have le : A.card ≤ N := by simpa using card_le_univ A
+  simp only [splitChoice,sum_add_distrib]
+  rw [← sum_filter,← sum_filter (p := fun x => x ∈ Aᶜ)]
+  simp only [filter_mem_eq_inter,univ_inter,
+    sum_const,nsmul_eq_mul,card_compl,Fintype.card_fin,Nat.cast_sub le,chain,of_apply]
+  split_ifs <;> ring
+
+lemma limitMean (h : 2 ≤ N) (p : State N → ℝ) (hp : ∑ i, p i = 1) :
+    Tendsto (fun t : ℕ => ∑ j, (p ᵥ* (chain N ^ t)) j * j.val) atTop (𝓝 ((N:ℝ)/2)) := by
+  have hn : 0 < N := by omega
+  let r := 1-2/(N:ℝ)
+  let m := fun t : ℕ => ∑ j, (p ᵥ* (chain N ^ t)) j * j.val
+  have recEq (t : ℕ) : m (t+1) - (N:ℝ)/2 = r*(m t - (N:ℝ)/2) := by
+    unfold m
+    rw [pow_succ,← vecMul_vecMul]
+    apply drift hn
+    simp only [vecMul,dotProduct]
+    rw [sum_comm]
+    simp only [← mul_sum,(powers (stochastic hn) t).2,mul_one,hp]
+  have form (t : ℕ) : m t = r^t * (m 0 - (N:ℝ)/2) + (N:ℝ)/2 := by
+    induction t with
+    | zero => ring
+    | succ t ih => rw [pow_succ]; nlinarith [recEq t, congrArg (r * ·) ih]
+  have low : 0 ≤ r := sub_nonneg.mpr ((div_le_one (by positivity : (0:ℝ)<N)).mpr
+    (by exact_mod_cast h))
+  have hi : r < 1 := sub_lt_self _ (by positivity)
+  change Tendsto m _ _
+  rw [funext form]
+  simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one low hi).mul_const
+    (m 0 - (N:ℝ)/2)).add_const ((N:ℝ)/2)
+
 /-- prob.chains.eg-ehrenfest -/
-theorem ehrenfest (hn : 0 < N) (T : ℝ)
-    (kac : (∀ i j, ∃ t : ℕ, 0 < (chain N ^ t) i j) →
-      ∀ p : State N → ℝ, (∀ i, 0 ≤ p i) → ∑ i, p i = 1 →
-      p ᵥ* chain N = p → p 0 = 1/T) :
+theorem ehrenfest (hn : 0 < N) :
     Stoch (chain N) ∧ (∑ i, weight N i) = 1 ∧ weight N ᵥ* chain N = weight N ∧
-    (∀ i j, ∃ t : ℕ, 0 < (chain N ^ t) i j) ∧ T = 2^N ∧ (10:ℝ)^30 < 2^100 ∧
+    (∀ i j, ∃ t : ℕ, 0 < (chain N ^ t) i j) ∧ (∑' t, Kac.later (model hn) {0} t 0) = 2^N ∧ (10:ℝ)^30 < 2^100 ∧
     (∀ p : State N → ℝ, ∑ i, p i = 1 →
       (∑ j, (p ᵥ* chain N) j * j.val) - (N:ℝ)/2 =
       (1-2/(N:ℝ))*((∑ i, p i * i.val) - (N:ℝ)/2)) ∧
+    (2 ≤ N → ∀ p : State N → ℝ, ∑ i, p i = 1 →
+      Tendsto (fun t : ℕ => ∑ j, (p ᵥ* (chain N ^ t)) j * j.val) atTop (𝓝 ((N:ℝ)/2))) ∧
     ∀ a : State N, ¬ ∃ p : State N → ℝ,
       ∀ j, Tendsto (fun t : ℕ => (chain N ^ t) a j) atTop (𝓝 (p j)) := by
   have norm : ∑ i, weight N i = 1 := by
@@ -187,8 +250,13 @@ theorem ehrenfest (hn : 0 < N) (T : ℝ)
     funext j
     change ∑ i, weight N i * chain N i j = weight N j
     simp only [fun i => bal i j,← mul_sum,(stochastic hn).2,mul_one]
-  have ret := kac (reachable hn) _ (fun i => by unfold weight; positivity) norm stat
+  obtain ⟨π,_,uniq,retEq⟩ := Kac.kac (model hn) (paths hn)
+  have eq := uniq (weight N) ⟨fun i => by unfold weight; positivity,norm,congrFun stat⟩
+  have ret := (retEq 0).1
+  rw [← eq] at ret
   simp [weight] at ret
-  exact ⟨stochastic hn,norm,stat,reachable hn,ret.symm,by norm_num,drift hn,oscillates hn⟩
+  exact ⟨stochastic hn,norm,stat,reachable hn,ret.symm,by norm_num,drift hn,limitMean,oscillates hn⟩
 
 end Arche.Lessons.MarkovChains.Ehrenfest
+
+

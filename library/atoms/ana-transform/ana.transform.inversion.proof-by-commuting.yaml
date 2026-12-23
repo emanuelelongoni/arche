@@ -20,7 +20,7 @@ body: |-
 
   *Remarks*
 
-  Without the last computation one sees from $S(f')=(Sf)'$ that $c'f=0$ for all $f$. So $c$ is a constant for any map that commutes with both operations. In quantum mechanics this says that position and momentum together act irreducibly.
+  Without the last computation one sees from $S(f')=(Sf)'$ that $c'f=0$ for all $f$. So $c$ is a constant for any map that commutes with both operations. In the language of quantum mechanics: only multiples of the identity commute with position and momentum.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -54,3 +54,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Transform/InversionCommuting.lean
+  declaration: Arche.Lessons.Transform.InversionCommuting.inversion
+  scope: Both commutations are proved, and the integral of the derivative gives a smooth quotient whose decay follows
+    by differentiating the factorization. The Gaussian fixes the multiplier, giving inversion, bijectivity and the
+    fourth power, excluding the informal physics remark.

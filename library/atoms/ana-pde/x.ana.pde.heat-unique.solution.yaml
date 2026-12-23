@@ -30,3 +30,10 @@ steps:
 - id: s1
   output: We have $u(x,t)\le\varepsilon(|x|^2+2nt)$ for all $(x,t)$ and $\varepsilon>0$.
   title: Comparison
+lean:
+  path: lean/Arche/Lessons/Pde/HeatUnique.lean
+  declaration: Arche.Lessons.Pde.HeatUnique.unique
+  scope: In arbitrary finite dimension the quadratic heat barrier bounds both signs on expanding balls, using a
+    strict time perturbation to prove the parabolic maximum comparison and then letting the coefficients vanish.
+    Only pure spatial second derivatives and the time derivative within the interval are needed, without continuity
+    of derivatives or mixed partials.

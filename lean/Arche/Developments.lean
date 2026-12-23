@@ -318,6 +318,11 @@ import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check04
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check05
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check06
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check07
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim1
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim2
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim3
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim4
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim5
 import Arche.Developments.RingSplittingIdempotentOneElement.Check01
 import Arche.Developments.RingSplittingIdempotentOneElement.Check02
 import Arche.Developments.RingSplittingIdempotentOneElement.Check03

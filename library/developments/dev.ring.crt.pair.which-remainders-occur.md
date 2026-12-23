@@ -2,304 +2,188 @@
 id: dev.ring.crt.pair.which-remainders-occur
 title: Which pairs of remainders occur?
 status: draft
-commission: issue 726; the entry "pair" in docs/vision/maps/ring-splitting.md (inquiry "splitting", the spine)
+commission: reading 6 in docs/vision/maps/iteration-1.md
 checks: dev.ring.crt.pair.which-remainders-occur/checks/
-purpose: >-
-  Two remainders are prescribed, one modulo each of two ideals, and one element of the ring is asked
-  to have both. Two systems of congruences, one with a solution and one without, raise the question.
-  The reader finds that the only obstruction is what the two remainders say in common, which is a
-  remainder modulo the sum of the ideals, and that the solutions, when there are any, form one class
-  modulo their intersection. When the sum is the whole ring, one equation a + b = 1 solves every
-  system. This construction is set beside the proof by counting that is available for coprime
-  integers, and beside the values of an integer polynomial at 1 and -1, where the quotients are
-  infinite and not every pair is reached.
+mathematics: dev.ring.crt.pair.which-remainders-occur/mathematics.yaml
 assumes:
   - {atom: ring.divisors.ring, capability: state}
-  - {atom: ring.divisors.laws, capability: apply}
-  - {atom: ring.divisors.rows, capability: apply}
   - {atom: ring.split.ideals, capability: apply}
-  - {atom: ring.ideals.principal, capability: apply}
   - {atom: ring.quotient.ring, capability: apply}
-  - {atom: ring.forced.map, capability: read}
-  - {atom: ring.forced.kernel, capability: apply}
   - {atom: ring.forced.classeslaw, capability: apply}
-  - {atom: ring.forced.descent, capability: apply}
-  - {atom: ring.forced.image, capability: apply}
-  - {atom: ring.poly.evaluation, capability: apply}
-  - {atom: grp.foundations.eg-residues-under-addition, capability: apply}
-  - {atom: grp.foundations.lattice-of-z-gcd-and-lcm, capability: apply}
-  - {atom: grp.homs.fibres-of-homomorphism, capability: state}
-  - {atom: grp.homs.first-isomorphism, capability: apply}
-  - {atom: tech.compare-sizes-to-force-equality, capability: apply}
-  - {atom: tech.check-well-definedness, capability: read}
-  - {atom: cat.quotients.bijection, capability: apply}
+  - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
 ---
 
-Is there an integer that leaves remainder $3$ on division by $8$ and remainder $7$ on division by $12$? There is. One is $19$, because $19 = 2 \cdot 8 + 3$ and $19 = 12 + 7$.
+Is there an integer that leaves the remainder $3$ on division by $8$ and the remainder $7$ on division by $12$? Yes, for example $19 = 2 \cdot 8 + 3 = 12 + 7$.
 
-Is there an integer that leaves remainder $3$ on division by $8$ and remainder $6$ on division by $12$? There is not. The first condition makes the integer odd, and the second makes it even.
+And the remainders $3$ and $6$? No. The first makes the integer odd, and the second makes it even.
 
-What about remainders $3$ and $5$? Now both conditions make the integer odd, so parity raises no objection. Let us look. The positive integers with remainder $3$ modulo $8$ are
+:::pause
+What about the remainders $3$ and $5$? Now both make the integer odd. Look for one before you read on.
++++
+There is none. The positive integers with remainder $3$ on division by $8$ are $3, 11, 19, 27, 35, \dots$. Their remainders on division by $12$ are $3, 11, 7, 3, 11, \dots$. Three steps of $8$ make $24$, which is a multiple of $12$, so the list repeats, and $5$ is not in it.
+:::
 
-$$3,\ 11,\ 19,\ 27,\ 35,\ 43,\ \dots$$
+So more can go wrong than odd against even. What must two remainders agree on? And if they agree on it, is there always a number that has both?
 
-and their remainders modulo $12$ are $3, 11, 7, 3, 11, 7, \dots$. The list repeats, because three steps of $8$ make $24$, which is a multiple of $12$. The remainder $5$ does not appear. This time the obstruction is found modulo $4$. An integer $8k + 3$ has remainder $3$ modulo $4$, and an integer $12k + 5$ has remainder $1$.
+## What two remainders have in common
 
-So some pairs of remainders occur together and others do not. This development asks which ones do, and how to find an element that has them. We ask it first for integers and then in any ring.
+Divide by $4$ instead. An integer $8k + 3$ leaves the remainder $3$ on division by $4$, and an integer $12l + 5$ leaves the remainder $1$. No integer does both.
 
-You are assumed to know what was done in the development on making elements zero. For a two-sided ideal $I$ of a ring $R$ there is a quotient ring $R/I$, whose elements are the cosets $r + I$ ([[ring.quotient.ring]]). Two elements have the same coset exactly when their difference lies in $I$ ([[ring.forced.classeslaw]]). A ring map out of $R/I$ is a ring map out of $R$ that sends $I$ to zero ([[ring.forced.descent]]), and the quotient of $R$ by the kernel of a ring map is isomorphic to the image ([[ring.forced.image]]). In $\mathbb{Z}$ the ideal generated by two integers, not both $0$, is generated by their greatest common divisor. As before, a ring has an identity, its multiplication need not be commutative, and a ring map sends $1$ to $1$.
+This is a test for every pair $(r, s)$. If $x$ has the remainder $r$ modulo $8$ and $s$ modulo $12$, then $8$ divides $x - r$ and $12$ divides $x - s$. So $4$ divides both differences, and it divides $r - s$.
 
-From group theory you should know that the fibres of a homomorphism are the cosets of its kernel ([[grp.homs.fibres-of-homomorphism]]), and be able to use the first isomorphism theorem and the least common multiple of two integers. Section 6 uses polynomials with integer and with rational coefficients, and the fact that substituting a number for $x$ is a ring map.
+There are $8 \cdot 12 = 96$ pairs. For each $r$ there are three numbers $s$ that pass the test, so [$24$ pairs pass][^grid]. Do all of them occur?
 
-## 1. A count
+[^grid]: ![grid]
+  The row gives the remainder modulo $8$, and the column the remainder modulo $12$. The dots mark the pairs whose difference is divisible by $4$. The circle is the pair $(3, 7)$ of the number $19$.
 
-There are $8$ remainders modulo $8$ and $12$ remainders modulo $12$, so there are $96$ pairs $(r, s)$. We say that the pair $(r, s)$ **occurs** if some integer $x$ has remainder $r$ modulo $8$ and remainder $s$ modulo $12$.
-
-*An upper bound.* Suppose $x$ has the remainders $r$ and $s$. Then $8$ divides $x - r$ and $12$ divides $x - s$. So $4$ divides both differences, and it divides $r - s = (x - s) - (x - r)$. How many of the $96$ pairs pass this test? For each of the $8$ choices of $r$, the number $s$ has to be one of the integers from $0$ to $11$ that differ from $r$ by a multiple of $4$, and there are $3$ of them. So $24$ pairs pass, and no other pair can occur.
-
-*The number that do occur.* Two integers $x$ and $y$ give the same pair exactly when $8$ and $12$ both divide $x - y$. The integers divisible by $8$ and by $12$ are the multiples of $24$. Indeed, if $z$ is such an integer, then $8$ and $3$ divide it. So $24$ divides $3z$ and $8z$, and it divides $9z - 8z = z$. The converse holds because $24$ is a multiple of both. So the integers $0, 1, \dots, 23$ give $24$ different pairs, and every other integer gives one of these pairs again.
-
-So $24$ pairs occur, and they are among the $24$ pairs that pass the test. Therefore every pair that passes the test occurs. For the moduli $8$ and $12$, **the pair $(r, s)$ occurs exactly when $r - s$ is divisible by $4$.**
+Count the pairs that occur. Two integers have the same pair of remainders exactly when their difference is divisible by $8$ and by $12$, that is, by their least common multiple $24$. So the numbers $0, 1, \dots, 23$ have $24$ different pairs. All of these pass the test, and only $24$ pairs pass it. So every pair that passes the test occurs.
 
 ::check check-01
 
-The argument is short, and it settles the question for these two moduli. It leaves two things to be desired. It tells us that some integer has remainders $3$ and $7$, but it does not say which. We found $19$ by looking. And it compares two finite numbers, so it cannot be repeated when there are infinitely many remainders.
+The count is short, but it does not find the number. And it says nothing where there are infinitely many remainders. So let us look for a reason.
 
-## 2. Two remainders at once
+## Remainders modulo an ideal
 
-Let $I$ and $J$ be two-sided ideals of a ring $R$. We say that $x \in R$ **has remainder $r$ modulo $I$** if $x - r \in I$, that is, if $x + I = r + I$. For $R = \mathbb{Z}$ and $I = (8)$ this says that $8$ divides $x - r$ ([[ring.crt.integer-congruence]]). A remainder now has many names. The numbers $3$, $11$ and $-5$ name the same remainder modulo $8$, and none of them is preferred.
+Let $I$ be an ideal of a ring $R$. The ring has a $1$, but its multiplication need not commute, and ideals are two-sided. We say that $x$ *has the remainder $r$ modulo $I$* if $x - r \in I$. For the ideal $(8)$ of the multiples of $8$ in $\mathbb{Z}$ this says that $8$ divides $x - r$. A remainder now has many names: $3$, $11$ and $-5$ are one and the same remainder modulo $8$, namely the class $3 + (8)$. The classes $r + I$ are the elements of [the ring $R/I$](/atom/ring.quotient.ring).
 
-An element $x$ has one remainder modulo $I$ and one modulo $J$. Taking both at once is a map.
+Take two ideals $I$ and $J$. Then each element has two remainders.
 
-::atom ring.crt.kernel
+:::atom ring.crt.kernel | Both remainders at once
+The map
 
-The reason is short. A pair is added and multiplied one coordinate at a time, and each coordinate of $\varphi$ is a projection onto a quotient ring, so $\varphi$ preserves sums, products and the identity. The pair $(x + I,\ x + J)$ is zero exactly when $x$ lies in $I$ and in $J$.
+$$\varphi : R \to R/I \times R/J, \qquad \varphi(x) = (x + I,\ x + J)$$
 
-This tells us what is lost if we keep only the two remainders of an element: two elements have the same pair of remainders exactly when they differ by an element of $I \cap J$. It also tells us something about the pairs that occur. They form the image of $\varphi$, and the image is isomorphic to $R/(I \cap J)$. For the moduli $8$ and $12$ this is $\mathbb{Z}/24$, which has $24$ elements, as we counted. But knowing the image up to isomorphism does not tell us whether a given pair belongs to it.
+is a ring homomorphism, and its kernel is $I \cap J$.
+:::
 
-### What the two remainders have in common
+Pairs are added and multiplied one coordinate at a time, so $\varphi$ respects sums and products. And $\varphi(x)$ is zero exactly when $x$ is in $I$ and in $J$.
 
-Go back to the obstruction for $8$ and $12$. If you are told the remainder of an integer modulo $8$, you can work out its remainder modulo $4$. If you are told its remainder modulo $12$, you can work out its remainder modulo $4$ as well. The two answers must agree, if they are about one integer.
+So two elements have the same pair of remainders exactly when they differ by an element of $I \cap J$. For $(8)$ and $(12)$ this ideal is $(24)$.
 
-In general, let $K$ be an ideal that contains both $I$ and $J$. The projection $R \to R/K$ sends $I$ to zero. So it induces a ring map $R/I \to R/K$ with $r + I \mapsto r + K$. In the same way there is a ring map $R/J \to R/K$ with $s + J \mapsto s + K$. Now suppose that one element $x$ has remainder $r$ modulo $I$ and $s$ modulo $J$. Both maps lead to the class of $x$, and
+And what takes the place of $4$? The elements $i + j$ with $i \in I$ and $j \in J$ form an ideal $I + J$, [the smallest one that contains both](/atom/ring.ideals.binary-sum). If $x$ has the remainders $r$ and $s$, then
 
-$$r + K = x + K = s + K .$$
+$$r - s = (x - s) - (x - r),$$
 
-So $r - s \in K$. Each ideal $K$ that contains $I$ and $J$ gives a condition of this kind. The smaller $K$ is, the more the condition demands, so we should look for the smallest one.
+and here $x - s$ is in $J$ and $x - r$ is in $I$. So $r - s$ is in $I + J$. For $(8)$ and $(12)$ the sum is $(4)$. It contains $4 = 12 - 8$, and all its elements are multiples of $4$.
 
-Let $I + J$ be the set of all sums $i + j$ with $i \in I$ and $j \in J$. It is a two-sided ideal: sums and negatives of such elements are again of this form, and $r(i + j) = ri + rj$ and $(i + j)r = ir + jr$ are too. It contains $I$ and $J$, since either summand may be $0$. And an ideal that contains $I$ and $J$ contains every sum $i + j$. So $I + J$ is the smallest ideal that contains both ([[ring.ideals.binary-sum]]).
+## Nothing else can go wrong
 
-We have found a necessary condition. **If the pair of remainders $r$ modulo $I$ and $s$ modulo $J$ occurs, then $r - s \in I + J$.** For $I = (8)$ and $J = (12)$ the sum is $(4)$, since $4$ is the greatest common divisor of $8$ and $12$. The ideals of $\mathbb{Z}$ that contain $(8)$ and $(12)$ are $(4)$, $(2)$ and $(1)$. The ideal $(2)$ gave the objection from parity, $(1)$ gives no condition at all, and $(4)$ gives the strongest one.
+:::pause
+Suppose that $r - s$ is in $I + J$, so that $r - s = i + j$ with $i \in I$ and $j \in J$. Can you write down an element with the remainders $r$ and $s$?
++++
+Take $x = r - i$. It differs from $r$ by an element of $I$. And $r - i = s + j$, so it differs from $s$ by an element of $J$.
+:::
 
-## 3. Nothing else obstructs
+:::atom ring.crt.image | Which pairs occur
+Let $I$ and $J$ be ideals of a ring $R$, and let $r, s \in R$. Some element has the remainder $r$ modulo $I$ and the remainder $s$ modulo $J$ exactly when $r - s \in I + J$.
 
-Suppose that $r - s \in I + J$. Is there an $x$ with the two remainders? In section 1 a count said yes. Here we have no count, so let us try to write $x$ down.
+If $r - s = i + j$ with $i \in I$ and $j \in J$, then $x = r - i = s + j$ is one. The others are the elements of $x + (I \cap J)$.
+:::
 
-The elements with remainder $r$ modulo $I$ are the elements $r - i$ with $i \in I$. The elements with remainder $s$ modulo $J$ are the elements $s + j$ with $j \in J$. We are looking for an element that can be written in both ways, that is, for $i \in I$ and $j \in J$ with
+We have seen that the condition is necessary. It is enough, because $r - i$ differs from $r$ by an element of $I$, and it is also $s + j$, which differs from $s$ by an element of $J$.
 
-$$r - i = s + j .$$
-
-So everything depends on the difference $r - s$.
-
-::atom ring.crt.image
-
-::atom ring.crt.image.proof
-
-So the condition of section 2 is the only one. The proof also does what the count could not do, since it produces a solution as soon as $r - s$ has been written as $i + j$.
+This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4 = 8 - 12$. So $i = 8$, and $x = 3 - 8 = -5$. The others are the numbers $-5 + 24k$, and one of them is $19$.
 
 ::check check-02
 
-### Why a sum in one place and an intersection in the other
+Two ideals have come in, and they do different things. To come from $s$ to $r$ you may take two steps, one in $J$ and one in $I$. This is what $I + J$ is made of. To come from one solution to another you take a single step, and it must not change either remainder. So it lies in $I \cap J$.
 
-It is easy to confuse the two ideals, and it helps to think of adding an element as taking a step.
+If $R/I$ and $R/J$ are finite, [a count ties the two together][^diamond]:
 
-To find a solution we go from $s$ to $r$ in two steps, one in $J$ and one in $I$. Each step has to satisfy one ideal only, and the two may be chosen independently. The elements that can be reached from $0$ by two such steps form $I + J$, which contains both ideals.
+$$|R/(I \cap J)| \cdot |R/(I + J)| = |R/I| \cdot |R/J| .$$
 
-To go from one solution to another we take a single step, and it must disturb neither remainder. So it has to satisfy both ideals at once. The steps that do form $I \cap J$, which is contained in both.
+[^diamond]: ![diamond]
+  How many classes there are modulo each of the four ideals, for $I = (8)$ and $J = (12)$. A line joins an ideal to a larger one below it. Left times right is the same as top times bottom.
 
-For finite quotients the two ideals are tied together by a count. Suppose that $R/I$ and $R/J$ are finite, and fix a remainder $r + I$. The classes $s + J$ that occur with it are those which the map $R/J \to R/(I + J)$ sends to $r + (I + J)$. This map is a homomorphism of additive groups and is onto. So the classes sent to a given value form a coset of its kernel, and there are $|R/J| / |R/(I + J)|$ of them, whichever value it is. There are $|R/I|$ choices for $r + I$, and the pairs that occur number $|R/(I \cap J)|$. Hence
+First look at $8$ and $12$. Sort the $96$ pairs by what $r - s$ is modulo $4$. There are four kinds. The dots in the grid are the pairs of the first kind. Move all dots one place to the right, and let those that leave the grid come in again at the left. This gives the pairs of another kind. So there are $24$ pairs of each kind, and $96 = 24 \cdot 4$.
 
-$$|R/(I \cap J)| = \frac{|R/I| \cdot |R/J|}{|R/(I + J)|} .$$
+In general, send the pair $(r + I,\ s + J)$ to the class of $r - s$ modulo $I + J$. Other names for $r$ and $s$ lead to the same class, because $I$ and $J$ are contained in $I + J$. The map respects addition. Every class is reached, since $(t + I,\ 0 + J)$ goes to the class of $t$. So [it takes each of its $|R/(I + J)|$ values equally often](/atom/grp.homs.fibres-of-homomorphism).
 
-For $8$ and $12$ this reads $24 = 8 \cdot 12 / 4$. Of all $|R/I| \cdot |R/J|$ pairs, the fraction that occurs is $1/|R/(I + J)|$. So if the numbers of remainders modulo $I$ and modulo $J$ are kept fixed, then the more the two remainders have in common, the fewer pairs occur.
-
-## 4. When nothing obstructs
-
-When does every pair occur? This is the case if $I + J = R$, because then the condition is empty. Conversely, suppose that every pair occurs. Then the pair $(1, 0)$ does, so $1 = 1 - 0$ lies in $I + J$, and an ideal that contains $1$ is the whole ring. So **every pair occurs if and only if $I + J = R$**, and the single pair $(1, 0)$ decides the matter.
-
-Two-sided ideals with $I + J = R$ are called **comaximal**. In a commutative ring they are also called **coprime** ([[ring.crt.comaximal]]). For integers $m, n \ge 1$ we have $(m) + (n) = (g)$, where $g$ is the greatest common divisor of $m$ and $n$. So the ideals $(m)$ and $(n)$ are coprime exactly when the numbers are.
-
-One can also see directly how all pairs come from $(1, 0)$ and its companion $(0, 1)$. Suppose that $b$ has remainders $(1, 0)$ and that $a$ has remainders $(0, 1)$. Let $r$ and $s$ be any elements of $R$. Then
-
-$$\begin{aligned}
-\varphi(rb + sa) &= \varphi(r)\,(1, 0) + \varphi(s)\,(0, 1) \\
-&= (r + I,\ 0) + (0,\ s + J) \\
-&= (r + I,\ s + J) .
-\end{aligned}$$
-
-An element of the ring can multiply the two special pairs, and so all pairs are reached from two.
-
-Where do $a$ and $b$ come from? Write $1 = a + b$ with $a \in I$ and $b \in J$, as we can when $I + J = R$. Then $b$ has remainder $0$ modulo $J$. Since $b = 1 - a$, it has remainder $1$ modulo $I$. For $a$ the ideals change places. In short,
-
-$$\begin{aligned}
-\varphi(a) &= (0, 1) && \text{for } a \in I, \\
-\varphi(b) &= (1, 0) && \text{for } b \in J .
-\end{aligned}$$
-
-::atom ring.crt.preimage
-
-Take the moduli $8$ and $15$. From $1 = 16 - 15$ we get $a = 16 \in (8)$ and $b = -15 \in (15)$. So an integer with remainder $r$ modulo $8$ and $s$ modulo $15$ is
-
-$$x = -15r + 16s .$$
-
-For the remainders $3$ and $7$ this gives $-45 + 112 = 67$, and indeed $67 = 8 \cdot 8 + 3 = 4 \cdot 15 + 7$. The remainders $3$ and $6$, which could not occur together modulo $8$ and $12$, now give $-45 + 96 = 51 = 6 \cdot 8 + 3 = 3 \cdot 15 + 6$. The equation $1 = 16 - 15$ was found once and serves for all $120$ pairs.
-
-::check check-03
-
-::check check-04
-
-Here is the proof.
-
-::atom ring.crt.preimage.proof
-
-Step 2 is the computation we made with pairs, written out for elements. Steps 3 to 7 turn it into a statement about rings. You could shorten them: since $\varphi$ is onto and its kernel is $I \cap J$, the theorem on kernels and images gives the isomorphism $\bar\varphi$ at once. What the longer proof adds is the formula for the inverse.
-
-How does the formula $x = rb + sa$ fit with the solution $x = r - i$ of section 3? Multiply $1 = a + b$ on the left by $r - s$:
-
-$$r - s = (r - s)a + (r - s)b .$$
-
-The first term lies in $I$ and the second in $J$. So this is a way of writing $r - s$ as $i + j$, with $i = (r - s)a$. The solution of section 3 is then
-
-$$r - i = r - (r - s)a = r(1 - a) + sa = rb + sa .$$
-
-The two theorems give the same element. In section 3 every difference $r - s$ had to be split separately. When $I + J = R$ it is enough to split $1$, because the ring can multiply the splitting.
-
-### Which side the multipliers stand on
-
-Left ideals are enough for solving the two conditions, but not for the isomorphism. You have seen the reason in the development on making elements zero. The cosets of a left ideal that is not a two-sided ideal cannot be multiplied through their names.
-
-In Step 4 absorption on the right could be avoided. If $r - r' \in I$ and $s - s' \in J$, then $rb + sa$ and $r'b + s'a$ both have remainder $r$ modulo $I$ and $s$ modulo $J$, so their difference lies in $I$ and in $J$.
+How often is the value $0$ taken? The pairs that go to $0$ are those with $r - s \in I + J$, and these are the pairs that occur. There are as many of them as classes modulo $I \cap J$. So each value is taken $|R/(I \cap J)|$ times.
 
 ::check check-05
 
-## 5. The same theorem by counting
+## When every pair occurs
 
-For coprime integers you may have met this theorem in group theory, with another proof. Here it is, with one more equivalent condition, about cyclic groups, that we do not need.
+If $I + J = R$, there is no condition left, and every pair occurs. Conversely, suppose we only know that the pair $(1, 0)$ occurs. Then $1 = 1 - 0$ is in $I + J$, and an ideal that contains $1$ is the whole ring. So this one pair decides about all the others.
 
-::atom grp.products.crt
+It also helps to find the others. Write $1 = a + b$ with $a \in I$ and $b \in J$. Then $b = 1 - a$ has the remainders $1$ and $0$, and $a = 1 - b$ has the remainders $0$ and $1$. Remainders can be multiplied and added. So $rb + sa$ has the remainder $r \cdot 1 + s \cdot 0 = r$ modulo $I$, and $r \cdot 0 + s \cdot 1 = s$ modulo $J$.
 
-::atom grp.products.crt.proof-kernel-and-counting
+:::atom ring.crt.preimage | One formula for all pairs
+Let $I$ and $J$ be ideals of a ring $R$ with $I + J = R$, and let $1 = a + b$ with $a \in I$ and $b \in J$. For all $r, s \in R$ the element
 
-This is the count of section 1, made for any two moduli. The isomorphism here is one of additive groups. But when $m$ and $n$ are coprime, the integers divisible by both are the multiples of $mn$, so $\theta$ is the map $\bar\varphi$ of the last section for the ideals $(m)$ and $(n)$. That map preserves products as well.
+$$x = rb + sa$$
 
-Set the two proofs side by side, and ask of each what it needs and what it gives.
+has the remainder $r$ modulo $I$ and the remainder $s$ modulo $J$. The rings $R/(I \cap J)$ and $R/I \times R/J$ are isomorphic, by $x + (I \cap J) \mapsto (x + I,\ x + J)$.
+:::
 
-**The count.** It needs the number of pairs to be finite, because it concludes from $l = mn$ that a subset with $mn$ elements is the whole set. It also needs to know that $\operatorname{lcm}(m, n) \cdot \gcd(m, n) = mn$. In return it treats all moduli together, whether they are coprime or not, and it gives both directions of the equivalence. It shows that every system with coprime moduli has a solution, and it does not find one.
+The last sentence holds because $\varphi$ is now onto, and its kernel is $I \cap J$. This is the *Chinese remainder theorem*.
 
-**The construction.** It needs one equation $a + b = 1$ with $a \in I$ and $b \in J$, and nothing else. The ring may be infinite, the quotients may be infinite, and the multiplication need not be commutative. In return it gives a solution by a formula in which $r$ and $s$ can be anything. But the equation has to be found. For coprime integers $m$ and $n$ we know that there is one, since $(m) + (n) = (1)$, and in small cases it can be found by looking for a multiple of $m$ and a multiple of $n$ that differ by $1$.
+Take the moduli $8$ and $15$. Here $1 = 16 - 15$, so $a = 16$ and $b = -15$, and the formula is $x = -15r + 16s$. For the remainders $3$ and $7$ it gives $-45 + 112 = 67$, and indeed $67 = 8 \cdot 8 + 3 = 4 \cdot 15 + 7$. The equation $1 = 16 - 15$ was found once, and it serves for all $120$ pairs.
 
-The point at which finiteness enters can be stated in general. Two elements with the same pair of remainders differ by an element of $I \cap J$. So the induced map
+::check check-03
 
-$$\bar\varphi : R/(I \cap J) \to R/I \times R/J$$
+For integers one can also put the whole question into one equation. A number with the remainder $r$ modulo $m$ is $r + mu$ for some integer $u$. If it also has the remainder $s$ modulo $n$, it is $s + nv$ for some integer $v$.
 
-is injective for *all* two-sided ideals $I$ and $J$, comaximal or not. An injective map between finite sets of the same size is onto ([[tech.compare-sizes-to-force-equality]]). For infinite sets this is false, and the next section shows it failing for a map $\bar\varphi$.
+:::atom ring.crt.as-one-equation | Two remainders, one equation
+Let $m, n \ge 1$ and $r, s$ be integers. The integers $x$ with remainder $r$ modulo $m$ and $s$ modulo $n$ correspond one to one to the integer solutions $(u, v)$ of
 
-::check check-06
+$$mu - nv = s - r,$$
 
-## 6. Two values of a polynomial
+by $x = r + mu = s + nv$. There is a solution exactly when the greatest common divisor of $m$ and $n$ divides $r - s$.
+:::
 
-Let $\mathbb{Z}[x]$ be the ring of polynomials with integer coefficients. Send a polynomial $f$ to its values at $1$ and at $-1$:
+For the remainders $3$ and $7$ modulo $8$ and $12$ the equation is $8u - 12v = 4$. One solution is $u = 2$ and $v = 1$, which gives $19$. For $3$ and $5$ it is $8u - 12v = 2$, and the left side is always divisible by $4$. Over a field one could divide by $8$. Over the integers, divisibility can stand in the way.
 
-$$f \mapsto (f(1),\ f(-1)) \in \mathbb{Z} \times \mathbb{Z} .$$
+::check check-04
 
-Which pairs of integers are reached? This is again a question about pairs of remainders, because the value of a polynomial at an integer is a remainder.
+## Two values of a polynomial
 
-Let $c$ be an integer. In the quotient ring $\mathbb{Z}[x]/(x - c)$ the class of $x$ equals the class of $c$. A polynomial is built from $x$ and integers by sums and products, and the projection preserves these. So the class of $f$ equals the class of the integer $f(c)$, which says that $f - f(c) \in (x - c)$. It follows that, for an integer $u$,
+:::pause
+Is there a polynomial $f$ with integer coefficients and with $f(1) = 1$ and $f(-1) = 0$?
++++
+No. A term $cx^k$ has the same value at $1$ and at $-1$ if $k$ is even. If $k$ is odd, the values are $c$ and $-c$, and their difference is $2c$. So $f(1) - f(-1)$ is even.
+:::
 
-$$f(c) = u \quad\text{if and only if}\quad f - u \in (x - c) .$$
+This is again a question about two remainders. For an integer $c$ each difference $x^k - c^k$ is a multiple of $x - c$, and so $f - f(c)$ is a multiple of $x - c$ too. So the value $f(c)$ is a remainder of $f$ modulo the ideal $(x - c)$ of $\mathbb{Z}[x]$. No other integer $u$ is one: if $f - u$ is a multiple of $x - c$, put in $c$ for $x$, and $f(c) = u$. We are asking about the ideals $I = (x - 1)$ and $J = (x + 1)$.
 
-From left to right this is what we have just seen. From right to left, let $f - u = (x - c)g$. Substituting $c$ for $x$ is a ring map ([[ring.poly.evaluation]]), so $f(c) - u = 0 \cdot g(c) = 0$.
+Their sum contains $(x + 1) - (x - 1) = 2$, and so it contains every even number. So every pair of integers with an even difference occurs. An odd difference is impossible. In $f(1) - f(-1)$ the terms with even exponents cancel, and the terms with odd exponents count twice.
 
-So a polynomial with $f(1) = u$ and $f(-1) = v$ is a polynomial with remainder $u$ modulo $I = (x - 1)$ and remainder $v$ modulo $J = (x + 1)$. By the theorem of section 3 there is one exactly when $u - v \in I + J$. Which integers lie in this sum?
+:::atom ring.crt.values-at-one-and-minus-one | The values at 1 and −1
+The map $f \mapsto (f(1), f(-1))$ from $\mathbb{Z}[x]$ to $\mathbb{Z} \times \mathbb{Z}$ is a ring homomorphism. The pairs $(r, s)$ that it reaches are [those with $r - s$ even][^values]. Its kernel is the ideal $(x^2 - 1)$.
+:::
 
-The integer $2 = (x + 1) - (x - 1)$ does, and so every even integer does. No odd integer does. An element of the sum has the form $(x - 1)g + (x + 1)h$ with $g, h \in \mathbb{Z}[x]$, and its value at $1$ is $2h(1)$, which is even. If the element is an integer, it is its own value at $1$.
+[^values]: ![values]
+  The pairs $(r, s)$ near $(0, 0)$. Only the full dots are reached. The pair $(1, 0)$, just to the right of the middle, is not.
 
-So **the pair $(u, v)$ is reached exactly when $u - v$ is even.** The theorem gives a polynomial too. If $u - v = 2k$, then
+Why this kernel? If $f(1) = 0$, then $f = (x - 1)g$ for some $g$, and $f(-1) = -2g(-1)$. If this is $0$ too, then $g$ is a multiple of $x + 1$, and $f$ is a multiple of $(x - 1)(x + 1) = x^2 - 1$.
 
-$$u - v = -k(x - 1) + k(x + 1),$$
+If $r - s = 2k$, then $f = r + k(x - 1)$ has the two values. For $8$ and $4$ this is $2x + 6$.
 
-so $i = -k(x - 1)$, and $f = u - i = u + k(x - 1)$. For the values $8$ and $4$ we have $k = 2$, and $f = 8 + 2(x - 1) = 2x + 6$.
+Now allow rational coefficients. Then one can divide by $2$, and $1 = \tfrac12 (1 - x) + \tfrac12 (1 + x)$. Every pair of rational numbers occurs, and the formula $rb + sa$ gives
 
-What the two values have in common is their parity. One can see this in the quotient by the sum. Modulo $I + J$ every polynomial $f$ has the class of the integer $f(1)$, and the integers that become zero are the even ones. So $\mathbb{Z}[x]/(I + J)$ has two elements.
-
-The kernel of the map is the set of polynomials that are zero at $1$ and at $-1$, which is $(x - 1) \cap (x + 1)$. It is the ideal $(x^2 - 1)$ ([[ring.crt.values-at-one-and-minus-one]]). So the induced map
-
-$$\mathbb{Z}[x]/(x^2 - 1) \to \mathbb{Z} \times \mathbb{Z}$$
-
-is injective, and it is not onto, since it does not reach $(1, 0)$. The two sides nevertheless have the same size. The set $\mathbb{Z} \times \mathbb{Z}$ is countably infinite, and the injective map makes the left side countable too. The left side is also infinite, because the classes of the integers $n$ are sent to the pairs $(n, n)$, which are all different. So both sides are countably infinite. This is the failure announced in section 5: an injective map between infinite sets of the same size need not be onto, and here a count of elements would not have helped.
-
-Now allow rational coefficients. In $\mathbb{Q}[x]$ the number $2$ has an inverse, so the equation $2 = (x + 1) - (x - 1)$ can be divided by $2$:
-
-$$\begin{aligned}
-1 &= a + b, \\
-a &= \tfrac12(1 - x) \in (x - 1), \\
-b &= \tfrac12(1 + x) \in (x + 1) .
-\end{aligned}$$
-
-The sum of the two ideals is the whole ring, and every pair $(u, v)$ of rational numbers is reached. What we said about values and remainders holds for rational $c$ and $u$ and for polynomials in $\mathbb{Q}[x]$, with the same proof. So the formula $rb + sa$ gives
-
-$$f = \tfrac12 u(1 + x) + \tfrac12 v(1 - x),$$
-
-and you can check that $f(1) = u$ and $f(-1) = v$. The quotients $\mathbb{Q}[x]/(x - 1)$ and $\mathbb{Q}[x]/(x + 1)$ are infinite, since the class of $f$ contains exactly one rational number, which is the value $f(1)$ or $f(-1)$. The construction works all the same.
-
-In the last development, making $2$ zero left the odd integers standing in $\mathbb{Z}$ and left nothing in $\mathbb{Q}$. That is the difference we meet again here. The number $2$ lies in $I + J$ in both cases. In $\mathbb{Z}[x]$ this leaves a quotient with two elements, and in $\mathbb{Q}[x]$ it leaves the zero ring, so that agreement modulo $I + J$ is no condition.
+$$f = \tfrac12 r (1 + x) + \tfrac12 s (1 - x) .$$
 
 ::check check-07
 
-## 7. The intersection and the product
+## What did we use?
 
-When $I + J = R$, the solutions of a system form one class modulo $I \cap J$. For $(8)$ and $(15)$ the intersection is $(120)$, and $120$ is the product of the moduli. We can see this from the equation $1 = 16 - 15$. If $8$ and $15$ divide $z$, then in
+To find out which pairs occur we only added and subtracted. So the answer is the same for two subgroups $I$ and $J$ of any abelian group. Multiplication came in when $I + J$ was all of $R$. Without it we would have to split each difference $r - s$ separately. With it we split $1$ once, and multiply.
 
-$$z = 16z - 15z$$
+At the beginning we could count, because the number of pairs was finite. An injective map between two finite sets of the same size reaches everything. For infinite sets this is false. Different classes modulo $(x^2 - 1)$ have different pairs of values, and there are infinitely many of both, and still $(1, 0)$ is not reached.
 
-the number $16z$ is a multiple of $16 \cdot 15$, and $15z$ is a multiple of $15 \cdot 8$. So both terms are multiples of $120$, and $z$ is too. Conversely, $8$ and $15$ divide every multiple of $120$.
+::check check-06
 
-The argument uses nothing special to integers. In general a product of ideals takes the place of the product of the moduli.
+## What to take with you
 
-::atom ring.crt.product
+- Two remainders can be prescribed together exactly when they agree on what they have in common, the remainder modulo $I + J$.
+- Two solutions differ by an element of $I \cap J$.
+- If $1 = a + b$ with $a \in I$ and $b \in J$, then $rb + sa$ has the remainder $r$ modulo $I$ and $s$ modulo $J$.
 
-::atom ring.crt.product.proof
+## Problems
 
-In $\mathbb{Z}$ we have $(m)(n) = (mn)$, since a product of a multiple of $m$ and a multiple of $n$ is a multiple of $mn$, and $mn$ is itself such a product. So for coprime integers $m, n \ge 1$ the rings $\mathbb{Z}/mn$ and $\mathbb{Z}/m \times \mathbb{Z}/n$ are isomorphic. A computation in the first can be done as two smaller computations in the second. To multiply $67$ and $51$ modulo $120$, take their remainders $(3, 7)$ and $(3, 6)$ modulo $8$ and $15$. The product of the pairs is $(9, 42) = (1, 12)$. The formula $-15r + 16s$ turns this into $-15 + 192 = 177$, which is $57$ modulo $120$. And $67 \cdot 51 = 3417 = 28 \cdot 120 + 57$.
-
-If $I + J$ is not the whole ring, the product can be smaller than the intersection even among integers. For $(8)$ and $(12)$ the product is $(96)$ and the intersection is $(24)$.
-
-::check check-08
-
-Without commutativity the order of the factors matters, and one order may not be enough.
-
-::atom ring.crt.false-product-any-ring
-
-::atom ring.crt.false-product-any-ring.witness
-
-You met the integer version of this ring in the development on making elements zero, where the upper left entry gave a ring map from upper triangular matrices onto $\mathbb{Z}$. Here the two diagonal entries are the two remainders. Reading them off is reducing modulo $I$ and modulo $J$, and the equation $e_{22} + e_{11} = 1$ says that they can be prescribed independently. What the two remainders do not see is the entry in the upper right corner, and that entry is what one loses on passing to $R/I \times R/J$.
-
-## Looking back
-
-We asked which pairs of remainders occur, for two moduli and then for two ideals. If one element has remainder $r$ modulo $I$ and $s$ modulo $J$, then $r$ and $s$ agree modulo every ideal that contains $I$ and $J$, and the strongest of these conditions is agreement modulo $I + J$. There is no other obstruction, because a way of writing $r - s$ as $i + j$ gives the solution $r - i$. The solutions then form one class modulo $I \cap J$.
-
-When $I + J = R$, one equation $a + b = 1$ solves every system by the formula $x = rb + sa$, and $R/(I \cap J)$ is isomorphic to $R/I \times R/J$. For coprime integers a count proves the same thing without giving a solution. The count depends on finiteness. The values of integer polynomials at $1$ and $-1$ show what can happen without it: the map from $\mathbb{Z}[x]/(x^2 - 1)$ to the pairs of integers is injective, and it reaches only the pairs of equal parity.
-
-One observation to end with. When $1 = a + b$ with $a \in I$ and $b \in J$, look at the classes of $a$ and $b$ in the ring $R/(I \cap J)$. Under the isomorphism with $R/I \times R/J$ they correspond to $(0, 1)$ and $(1, 0)$. For the moduli $8$ and $15$ they are the classes of $16$ and $105$ in $\mathbb{Z}/120$. These two elements are what the next development takes up.
-
-## Work
-
-The problems are in increasing order of demand. The solution of the first uses the orders of elements in a group.
+In the first problem one step of a proof is wrong. In the second there are three remainders, and you can begin by joining two of them into one. There $x \equiv r \pmod m$ says that $x$ has the remainder $r$ modulo $m$.
 
 ::problem x.grp.products.crt.10
 
-::problem x.grp.products.crt.11
-
-::problem x.ring.crt.principal
-
-::problem x.grp.products.crt.20
+::problem x.ring.crt.three-moduli

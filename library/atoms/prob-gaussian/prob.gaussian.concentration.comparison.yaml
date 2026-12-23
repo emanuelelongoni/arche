@@ -19,6 +19,9 @@ compares:
 - prob.gaussian.concentration.proof-by-log-sobolev
 - prob.gaussian.concentration.proof-by-covariance
 requires:
+- atom: prob.concentration.gaussian.proof
+  capability: read
+  reason: Compare with the proof of the weaker exponent.
 - atom: prob.gaussian.concentration
   capability: read
   reason: Know the bound that both proofs show.

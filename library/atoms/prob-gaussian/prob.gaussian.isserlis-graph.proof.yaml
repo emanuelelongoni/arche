@@ -35,6 +35,10 @@ requires:
 - atom: comb.graphs.genus
   capability: apply
   reason: Replace the number of faces by the genus.
+relations:
+- relation: illuminates
+  target: prob.concentration.wigner-moments
+  reason: There the limits are computed for real symmetric matrices.
 parts:
 - id: idea
   title: The idea

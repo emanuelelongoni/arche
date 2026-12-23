@@ -24,6 +24,9 @@ source:
 references: []
 proves: prob.gaussian.sphere
 requires:
+- atom: prob.gaussian.vector.proof
+  capability: read
+  reason: Know that a characteristic function determines the law of a vector.
 - atom: prob.gaussian.vector
   capability: apply
   reason: Know that the standard law is invariant under orthogonal maps.

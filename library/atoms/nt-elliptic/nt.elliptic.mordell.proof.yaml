@@ -49,3 +49,12 @@ steps:
   title: Finitely many generators
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Mordell.lean
+  declaration: Arche.Lessons.EllipticCurves.Mordell.mordell
+  scope: 'The full statement: for integers a, b with 4a³+27b² ≠ 0 such that x³+ax+b splits into three rational linear
+    factors, Mathlib''s group of rational points of y² = x³+ax+b is finitely generated. The roots are shown to be
+    different integers with the sum 0, so the certified descent theorem gives finitely many classes; step 1 (smaller)
+    uses one constant for all −Q_i in part (b) and for part (c) of the certified height theorem, and step 2 (generated)
+    shows that the Q_i and the points with h ≤ 2c+1 generate, by induction on a whole number that bounds the remaining
+    repetitions. No descent or Mordell–Weil theorem of a library is used; the remarks of the prose are not formalised.'

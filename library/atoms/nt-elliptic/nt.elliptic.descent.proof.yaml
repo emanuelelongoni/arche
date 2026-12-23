@@ -18,9 +18,9 @@ body: |-
 
   *Step 2.* The kernel is $2E(\mathbb Q)$. It contains all $2Q$, since $\varphi(Q)^2=1$. Let $P=(x_0,y_0)$ be in the kernel. Then $x_0-e_i=z_i^2$ with rational $z_i$. This holds also for $P=(e_i,0)$: then $z_i=0$, and the other two are squares by assumption. Choose the signs such that $y_0=-z_1z_2z_3$. Let $s_1=z_1+z_2+z_3$, $s_2=z_1z_2+z_1z_3+z_2z_3$, $s_3=z_1z_2z_3$, and write $x=x_0+X$. Then
   $$f=\prod(X+z_i^2)=X^3+(s_1^2-2s_2)X^2+(s_2^2-2s_1s_3)X+s_3^2,\qquad f-(-s_1X+s_3)^2=X(X-s_2)^2.$$
-  So the line $y=-s_1X+s_3$ contains $(x_0,s_3)=-P$, and it is the tangent at the point $Q$ with $X=s_2$, or $Q=-P$ if $s_2=0$ and the root is triple. So $2Q+(-P)=O$.
+  So the line $y=-s_1X+s_3$ contains $(x_0,s_3)=-P$ and the point $Q$ with $X=s_2$. The second coordinate of $Q$ is $s_3-s_1s_2=-(z_1+z_2)(z_1+z_3)(z_2+z_3)$. It is not $0$, because the squares $z_i^2=x_0-e_i$ are different. So the double root means that the line is the tangent at $Q$, with $Q=-P$ if $s_2=0$ and the root is triple. So $2Q+(-P)=O$.
 
-  *Step 3.* The image is finite. Let $P=(x,y)$ with $y\ne0$. Then $x=\frac m{d^2}$ and $y=\frac n{d^3}$ with integers, where $d$ is coprime to $m$ and $n$, by part (a) of [[nt.elliptic.reduction]]. So $n^2=\prod(m-e_id^2)$, and $\varphi_i(P)$ is the class of $m-e_id^2$. If a prime $p$ has an odd exponent in $m-e_1d^2$, it divides also $m-e_2d^2$ or $m-e_3d^2$. So it divides $(e_1-e_j)d^2$ for some $j$. As $p\mid d$ would imply $p\mid m$, it divides $e_1-e_j$. The same holds for the other indices. So only finitely many classes occur, given by a sign and a set of primes that divide $(e_1-e_2)(e_1-e_3)(e_2-e_3)$. $\blacksquare$
+  *Step 3.* The image is finite. The point $O$ and the three points $(e_i,0)$ give at most four values. So let $P=(x,y)$ with $y\ne0$. Then $x=\frac m{d^2}$ and $y=\frac n{d^3}$ with integers, where $d$ is coprime to $m$ and $n$, by part (a) of [[nt.elliptic.reduction]]. So $n^2=\prod(m-e_id^2)$, and $\varphi_i(P)$ is the class of $m-e_id^2$. If a prime $p$ has an odd exponent in $m-e_1d^2$, it divides also $m-e_2d^2$ or $m-e_3d^2$. So it divides $(e_1-e_j)d^2$ for some $j$. As $p\mid d$ would imply $p\mid m$, it divides $e_1-e_j$. The same holds for the other indices. So only finitely many classes occur, given by a sign and a set of primes that divide $(e_1-e_2)(e_1-e_3)(e_2-e_3)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -54,4 +54,16 @@ hypotheses:
 - hypothesis: The numbers $e_i$ are integers and different.
   used_in:
   - s1
+  - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Descent.lean
+  declaration: Arche.Lessons.EllipticCurves.Descent.descent
+  scope: 'The full statement for Mathlib''s group of rational points: the map with three components, defined by
+    cases with values in the nonzero rationals modulo squares, is a homomorphism, its kernel is exactly the set
+    of doubles, its image is finite, and the group modulo doubles is finite. The three steps of the prose are followed:
+    the product over the three points of a line with the cases of no root, one root and the axis; the explicit half
+    of a point from three square roots; and the primes with odd exponent in m−e_i d², which divide a difference
+    of the e_i, where the form m/d², n/d³ comes from the certified valuations of nt.elliptic.reduction (a). The
+    curve is given in the expanded form without x² term, and its equation with the three factors is part of the
+    theorem; the points O and (e_i,0), which step 3 of the prose passes over, are added to the finite image.'

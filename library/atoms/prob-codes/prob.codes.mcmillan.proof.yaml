@@ -1,0 +1,52 @@
+id: prob.codes.mcmillan.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Take a high power
+gist: The sum raised to a power counts long words, and there are not enough of them for exponential growth.
+body: |-
+  *The idea*
+
+  This is the proof of Karush. If the sum were greater than $1$, its powers would grow exponentially. But the $k$-th power is at most a multiple of $k$.
+
+  *The argument*
+
+  Let $s=\sum q^{-l_i}$, and let $l$ be the largest of the $l_i$.
+
+  *Step 1.* For $k\ge1$ we have $s^k\le kl$. Multiply out: $s^k$ is the sum of $q^{-|w_{i_1}\cdots w_{i_k}|}$ over all sequences $(i_1,\ldots,i_k)$. By assumption different sequences give different words. No $w_i$ is empty, because the empty word could otherwise be written in several ways. So the lengths lie between $k$ and $kl$. For each length $m$ there are at most $q^m$ words, and their contribution is at most $1$.
+
+  *Step 2.* We have $s\le1$. For $s>1$ the powers $s^k$ would grow faster than $kl$.
+
+  *Step 3.* For $q=2$ there is a prefix code with these lengths by [[prob.finite.source-coding]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.mcmillan
+requires:
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: Find a prefix code with the same lengths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge1$ we have $s^k\le kl$.
+  title: Powers of the sum
+- id: s2
+  output: We have $s\le1$.
+  title: No exponential growth
+  after:
+  - s1
+- id: s3
+  output: For $q=2$ there is a prefix code with these lengths by [[prob.finite.source-coding]] (a).
+  title: A prefix code
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every word can be read in at most one way.
+  used_in:
+  - s1

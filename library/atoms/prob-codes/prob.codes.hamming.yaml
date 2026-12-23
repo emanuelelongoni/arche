@@ -1,0 +1,22 @@
+id: prob.codes.hamming
+kind: statement
+cluster: prob-codes
+status: draft
+title: Hamming codes fill the space
+gist: Around the words of a Hamming code balls of radius one cover every word exactly once.
+body: |-
+  Let $K$ be a finite field with $q$ elements, $r\ge2$ and $n=\frac{q^r-1}{q-1}$. Choose from each of the $n$ one-dimensional subspaces of $K^r$ one vector different from $0$, and let $h_1,\ldots,h_n$ be these vectors. Let
+  $$C=\{x\in K^n:x_1h_1+\cdots+x_nh_n=0\}.$$
+  Then $C$ is a subspace of dimension $n-r$. For every $y\in K^n$ there is exactly one $x\in C$ that differs from $y$ in at most one place. The minimum distance is $3$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.code-bounds
+  capability: read
+  reason: Know the bound by disjoint balls.
+relations:
+- relation: generalises
+  target: grp.pgroups.hamming-code
+  reason: There the field has two elements.

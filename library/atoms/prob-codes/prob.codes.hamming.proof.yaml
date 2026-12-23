@@ -1,0 +1,40 @@
+id: prob.codes.hamming.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: The sum tells the place and the size of the error
+gist: Every nonzero vector is a multiple of exactly one of the chosen vectors.
+body: |-
+  *The idea*
+
+  For a word $y$ compute $s=\sum y_jh_j$. If only one place $j$ is wrong by $c$, then $s=ch_j$.
+
+  *The argument*
+
+  *Step 1.* The dimension of $C$ is $n-r$. The $h_j$ span $K^r$, since every vector is a multiple of one of them. So the linear map $x\mapsto\sum x_jh_j$ is surjective, and $C$ is its kernel.
+
+  *Step 2.* For each $y$ there is exactly one $x\in C$ that differs in at most one place. Let $s=\sum y_jh_j$. A word that differs from $y$ only by $-c$ at place $j$ is in $C$ exactly if $s=ch_j$. If $s=0$, this is so only for $c=0$, and $x=y$. If $s\ne0$, there is exactly one $j$ and one $c$ with $s=ch_j$.
+
+  *Step 3.* The minimum distance is $3$. If two different words of $C$ had a distance of at most $2$, there would be a word that differs from each of them in at most one place. So the distance is at least $3$. As $r\ge2$, there are $h_1$ and $h_2$, and $h_1+h_2$ is a multiple $ch_j$ with $j\ne1,2$. This gives a word of $C$ with three places different from $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.hamming
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The dimension of $C$ is $n-r$.
+  title: The dimension
+- id: s2
+  output: For each $y$ there is exactly one $x\in C$ that differs in at most one place.
+  title: One correction
+- id: s3
+  output: The minimum distance is $3$.
+  title: The distance
+  after:
+  - s2

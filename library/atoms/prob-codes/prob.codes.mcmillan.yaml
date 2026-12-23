@@ -1,0 +1,20 @@
+id: prob.codes.mcmillan
+kind: statement
+cluster: prob-codes
+status: draft
+title: McMillan's inequality
+gist: Even if one only asks that messages can be read in one way, short code words are limited exactly as for prefix
+  codes.
+body: |-
+  Let $q\ge2$, and let $w_1,\ldots,w_n$ be words over an alphabet with $q$ letters, with the lengths $l_1,\ldots,l_n$ and $n\ge1$. Suppose that every word over the alphabet can be written in at most one way as $w_{i_1}w_{i_2}\cdots w_{i_k}$ with $k\ge0$. Then
+  $$q^{-l_1}+\cdots+q^{-l_n}\le1.$$
+
+  So for $q=2$ there is a prefix code with the same lengths. One loses nothing by using only prefix codes.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Know prefix codes and Kraft's inequality.

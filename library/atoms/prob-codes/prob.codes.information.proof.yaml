@@ -1,0 +1,45 @@
+id: prob.codes.information.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Ask first whether the guess was right
+gist: Describe the true value by saying whether the guess is right and, if not, which other value it is.
+body: |-
+  *The idea*
+
+  Whoever knows the guess $Z$ needs only the answer to one question with two outcomes, and with the probability $e$ one of $m-1$ values in addition.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $P(X=x,Y=y)=P(Y=y)P(X=x\mid Y=y)$. Take the logarithm in the definition of $H(X,Y)$. This gives $H(Y)$ plus the mean of the $H(X\mid Y=y)$. The second formula follows from $H(X\mid Y)=H(X,Y)-H(Y)$, since the sum telescopes.
+
+  *Step 2.* Part (b) holds. As $Z$ is a function of $Y$, the pair $(Y,Z)$ has the same entropy as $Y$, also together with $X$. So $H(X\mid Y,Z)=H(X\mid Y)$. By [[prob.finite.entropy]] (c) $H(X\mid Y,Z)\le H(X\mid Z)$.
+
+  *Step 3.* Part (c) holds. Let $E$ be $1$ if $Z\ne X$ and $0$ otherwise. As $E$ is a function of $X$ and $Z$, we have $H(X\mid Z)=H(X,E\mid Z)=H(E\mid Z)+H(X\mid E,Z)$. Here $H(E\mid Z)\le H(E)=h(e)$. By (a) $H(X\mid E,Z)$ is a mean over the values of $(E,Z)$. For $E=0$ we know $X=Z$, and the entropy is $0$. For $E=1$ there are at most $m-1$ values, and the entropy is at most $\log_2(m-1)$. So $H(X\mid E,Z)\le e\log_2(m-1)$. By (b) $H(X\mid Y)\le H(X\mid Z)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.information
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Use the inequalities for conditional entropy.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Conditional entropy as a mean
+- id: s2
+  output: Part (b) holds.
+  title: Functions of an observation
+- id: s3
+  output: Part (c) holds.
+  title: Fano's inequality
+  after:
+  - s1
+  - s2

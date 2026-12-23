@@ -1,0 +1,36 @@
+id: prob.codes.random-code.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: A wrong word is a random point
+gist: For a random matrix the difference of two code words is uniformly distributed, so it rarely falls into a small
+  ball.
+body: |-
+  *The idea*
+
+  Compute the mean of the error over all matrices. Some matrix is at least as good as the mean.
+
+  *The argument*
+
+  *Step 1.* For a fixed $G$ the probability of an error is the same for all $u$. An error can occur only if $z$ has more than $t$ ones, or if $vG$ differs from $y=uG+z$ in at most $t$ places for some $v\ne u$. With $w=v-u$ the last condition says that $wG-z$ has at most $t$ ones for some $w\ne0$. This does not contain $u$, and an error occurs exactly if one of the two conditions holds.
+
+  *Step 2.* The mean of this probability over all $2^{kn}$ matrices is at most the given number. Let $w\ne0$, say $w_j=1$. For fixed other rows, $wG$ takes each value in $\mathbb F_2^n$ for exactly one choice of the row $j$. So $wG$ is uniformly distributed, and independent of $z$. So $wG-z$ is uniformly distributed too, and it has at most $t$ ones with the probability $2^{-n}\sum_{i\le t}\binom ni$. There are fewer than $2^k$ words $w\ne0$. Add the probabilities. Some $G$ is at least as good as the mean. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.random-code
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a fixed $G$ the probability of an error is the same for all $u$.
+  title: Errors do not depend on the word
+- id: s2
+  output: The mean of this probability over all $2^{kn}$ matrices is at most the given number.
+  title: A random matrix
+  after:
+  - s1

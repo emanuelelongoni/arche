@@ -1,0 +1,20 @@
+id: prob.codes.secrecy
+kind: statement
+cluster: prob-codes
+status: draft
+title: Perfect secrecy
+gist: A cipher from which nothing at all can be learned needs as many keys as there are messages.
+body: |-
+  Let $M$, $K$ and $C$ be finite nonempty sets of messages, keys and ciphers, and let $E:K\times M\to C$. A key $k$ is chosen at random with probabilities $\pi_k$, and the message $m$ is sent as $E(k,m)$. Suppose that for each $k$ with $\pi_k>0$ the map $m\mapsto E(k,m)$ is injective. The cipher is *perfectly secret* if for each $c\in C$ the probability that $E(k,m)=c$ is the same for all $m\in M$.
+
+  (a) If it is perfectly secret, there are at least $|M|$ keys with $\pi_k>0$.
+
+  (b) Let $G$ be a finite group and $M=K=C=G$, let $E(k,m)=km$, and let all keys have the same probability. This cipher is perfectly secret.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know probabilities on a finite set.

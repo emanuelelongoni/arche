@@ -1,0 +1,17 @@
+id: prob.codes.ball
+kind: statement
+cluster: prob-codes
+status: draft
+title: The size of a ball of words
+gist: The number of words with few ones is governed by the entropy of the share of ones.
+body: |-
+  Let $0\le t\le\frac n2$ with integers $t$ and $n\ge1$, and let $h(\lambda)=\lambda\log_2\frac1\lambda+(1-\lambda)\log_2\frac1{1-\lambda}$, $h(0)=0$. Then
+  $$\sum_{i=0}^t\binom ni\le2^{\,n\,h(t/n)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know entropy.

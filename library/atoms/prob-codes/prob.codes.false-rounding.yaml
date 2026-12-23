@@ -1,0 +1,16 @@
+id: prob.codes.false-rounding
+kind: refuted-claim
+cluster: prob-codes
+status: draft
+title: Round up the logarithms
+gist: Words whose lengths are the rounded logarithms of the inverse probabilities might form a best code.
+body: Let $p_1,\ldots,p_n>0$ have the sum $1$. A prefix code with the word lengths $l_i=\lceil\log_2\frac1{p_i}\rceil$
+  has the smallest possible average length.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.huffman
+  capability: read
+  reason: Know best prefix codes.

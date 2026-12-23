@@ -1,0 +1,57 @@
+id: prob.codes.huffman.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: The longest word has a twin
+gist: In a best code the last letter of a longest word must be needed, so the word that differs only there belongs
+  to the code too.
+body: |-
+  *The idea*
+
+  One may assume that the two least probable signs have words $v0$ and $v1$. Then they can be treated as one sign with the word $v$ until the last letter.
+
+  *The argument*
+
+  *Step 1.* The least value $L(p)$ exists. There is some prefix code. As all $p_i$ are positive, only finitely many lists of lengths give an average that is not larger.
+
+  *Step 2.* In a best code let $w$ be a longest word, and let $w'$ be $w$ with the last letter changed; then $w'$ is in the code. As $n\ge2$, no word is empty. Suppose that $w'$ is not in the code. Let $v$ be $w$ without its last letter, and replace $w$ by $v$. No other word is an initial part of $v$, because it would be one of $w$. If $v$ is an initial part of another word $u$, then $u=v$ is impossible, since $v$ is an initial part of $w$. So $u$ is longer than $v$. Since $w$ is a longest word, $u$ is $w$ or $w'$, a contradiction. So we have a prefix code with a smaller average.
+
+  *Step 3.* There is a best code in which the words of the signs $n-1$ and $n$ are $v0$ and $v1$. Take a best code and $w,w'$ as in the second step. Exchange words such that $w$ and $w'$ belong to $n-1$ and $n$. If a word of length $l$ of a sign with probability $p_i$ is exchanged for one of length $l'\le l$ of a sign with $p_j\le p_i$, where the more probable sign now gets the shorter word, the average does not become larger. So the code is still a best one.
+
+  *Step 4.* The formula holds. Take the code of the third step and use the one word $v$ for the two last signs together. As in the second step this is a prefix code. Its average for $p'$ is $L(p)-p_{n-1}-p_n$. So $L(p')\le L(p)-p_{n-1}-p_n$. Conversely split the last word of a best code for $p'$ as in the statement. This gives a prefix code for $p$ with the average $L(p')+p_{n-1}+p_n\ge L(p)$. So there is equality in both, and this code is a best one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.huffman
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least value $L(p)$ exists.
+  title: Best codes exist
+- id: s2
+  output: In a best code let $w$ be a longest word, and let $w'$ be $w$ with the last letter changed; then $w'$
+    is in the code.
+  title: Twins
+- id: s3
+  output: There is a best code in which the words of the signs $n-1$ and $n$ are $v0$ and $v1$.
+  title: The last two signs
+  after:
+  - s2
+- id: s4
+  output: The formula holds.
+  title: Join and split
+  after:
+  - s3
+hypotheses:
+- hypothesis: All $p_i$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The $p_i$ are listed in decreasing order.
+  used_in:
+  - s3

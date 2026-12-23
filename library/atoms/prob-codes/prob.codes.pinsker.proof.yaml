@@ -1,0 +1,44 @@
+id: prob.codes.pinsker.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Only two outcomes
+gist: Forget everything except whether the event happens, and compare two functions of one variable.
+body: |-
+  *The idea*
+
+  If one only observes whether $A$ happens, the relative entropy becomes smaller. So it is enough to treat sets with two elements.
+
+  *The argument*
+
+  Let $a=p(A)$ and $b=q(A)$.
+
+  *Step 1.* We have $D(p\,\|\,q)\ge a\ln\frac ab+(1-a)\ln\frac{1-a}{1-b}$, where terms with $a=0$ or $1-a=0$ are left out. Use [[prob.codes.divergence]] (b) for the sum over $A$ and for the sum over the complement, without the elements with $q(x)=0$, where also $p(x)=0$. If $p(A)=0$, the sum over $A$ is empty.
+
+  *Step 2.* The right side is at least $2(a-b)^2$. If $b=0$ or $b=1$, then $a=b$ by the assumption on $p$ and $q$, and there is nothing to show. For fixed $a$ and $0<b<1$ let $g(b)$ be the right side minus $2(a-b)^2$. Then $g(a)=0$, where for $a=0$ or $a=1$ this is meant as a limit, and
+  $$g'(b)=-\frac ab+\frac{1-a}{1-b}+4(a-b)=(b-a)\Bigl(\frac1{b(1-b)}-4\Bigr).$$
+  As $b(1-b)\le\frac14$, the bracket is not negative. So $g$ falls for $b<a$ and grows for $b>a$. So $g\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.pinsker
+requires:
+- atom: prob.codes.divergence
+  capability: apply
+  reason: Combine many terms into two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $D(p\,\|\,q)\ge a\ln\frac ab+(1-a)\ln\frac{1-a}{1-b}$, where terms with $a=0$ or $1-a=0$ are left
+    out.
+  title: Two outcomes
+- id: s2
+  output: The right side is at least $2(a-b)^2$.
+  title: One variable
+  after:
+  - s1

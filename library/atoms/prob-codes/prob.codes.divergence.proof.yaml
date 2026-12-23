@@ -1,0 +1,37 @@
+id: prob.codes.divergence.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: A tangent to the logarithm
+gist: The logarithm lies below its tangent at one, and nothing more is needed.
+body: |-
+  *The idea*
+
+  We have $\ln t\le t-1$ for $t>0$, with equality only for $t=1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $S'$ be the set of all $x$ with $p(x)>0$. Then
+  $$-D(p\,\|\,q)=\sum_{x\in S'}p(x)\ln\frac{q(x)}{p(x)}\le\sum_{x\in S'}p(x)\Bigl(\frac{q(x)}{p(x)}-1\Bigr)=\sum_{x\in S'}q(x)-1\le0.$$
+  If there is equality, then $q(x)=p(x)$ for all $x\in S'$. So $\sum_{S'}q(x)=1$, and $q(x)=0=p(x)$ for the other $x$.
+
+  *Step 2.* Part (b) holds. Use (a) for $p(i)=\frac{a_i}a$ and $q(i)=\frac{b_i}b$. This gives $0\le\sum\frac{a_i}a\bigl(\ln\frac{a_i}{b_i}-\ln\frac ab\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.divergence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The tangent
+- id: s2
+  output: Part (b) holds.
+  title: Sums of any size
+  after:
+  - s1

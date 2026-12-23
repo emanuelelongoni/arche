@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $L$ be a finite Galois extension of $K$ of degree $n$ that splits $D$, and let $D$ be similar to the crossed product $A_c$ for $L$. The simple $A_c$-module $S$ has the dimension $m$ over $L$. We have $A_c\cong M_r(D)$ with $n^2=r^2m^2$, so $n=rm$. The simple module is $D^r$ and has the dimension $rm^2=nm$ over $K$, so $m$ over $L$.
+  *Step 1.* Let $L$ be a finite Galois extension of $K$ of degree $n$ that splits $D$, and let $D$ be similar to the crossed product $A_c$ for $L$. Such an $L$ exists by [[ring.simple-algebras.splitting]] (c). The simple $A_c$-module $S$ has the dimension $m$ over $L$. We have $A_c\cong M_r(D)$ with $n^2=r^2m^2$, so $n=rm$. The simple module is $D^r$ and has the dimension $rm^2=nm$ over $K$, so $m$ over $L$.
 
   *Step 2.* The factor set $c^m$ is equivalent to $1$, so $[D]^m=1$. Choose a basis of $S$ over $L$. The symbol $u_\sigma$ acts on $S=L^m$ by $x\mapsto U_\sigma\,\sigma(x)$ with an invertible matrix $U_\sigma$ over $L$, because $u_\sigma(yx)=\sigma(y)u_\sigma x$ for $y\in L$. The rule $u_\sigma u_\tau=c_{\sigma,\tau}u_{\sigma\tau}$ becomes $U_\sigma\,\sigma(U_\tau)=c_{\sigma,\tau}U_{\sigma\tau}$. Let $b_\sigma=\det U_\sigma$. Then $b_\sigma\,\sigma(b_\tau)=c_{\sigma,\tau}^m\,b_{\sigma\tau}$. So $c^m$ is equivalent to $1$. By [[ring.simple-algebras.crossed]] $[D]^m$ is the class of the crossed product with the factor set $c^m$. $\blacksquare$
 source:
@@ -24,6 +24,9 @@ requires:
 - atom: ring.simple-algebras.crossed
   capability: apply
   reason: Represent the class by a factor set.
+- atom: ring.simple-algebras.splitting
+  capability: apply
+  reason: Split the algebra by a finite Galois extension.
 parts:
 - id: idea
   title: The idea
@@ -39,3 +42,10 @@ steps:
   title: Determinants
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Exponent.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Exponent.exponent
+  scope: 'The whole statement: [D]^m = 1, the tensor power of D with m factors (bracketed from the left) is a matrix
+    algebra over K, and every element of Br(K) has finite order. As in the prose A_c ≅ M_r(D) gives n = rm, A_c
+    acts on S = D^r of dimension m over L by matrices U_σ, and their determinants show that c^m is equivalent to
+    1. That S is the simple module is not needed and not stated.'

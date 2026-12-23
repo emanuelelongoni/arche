@@ -26,6 +26,9 @@ requires:
 - atom: ring.simple-algebras.conic
   capability: apply
   reason: Recognise the matrix algebra.
+- atom: ring.noncomm.simple-algebra
+  capability: apply
+  reason: Write the algebra as matrices over a division algebra.
 parts:
 - id: answer
   title: The answer
@@ -38,3 +41,11 @@ steps:
 - id: s2
   output: If $A$ is a division algebra, then $A\cong(a,b)_K$ for some $a,b$.
   title: Division algebras
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/DimensionFour.lean
+  declaration: Arche.Lessons.SimpleAlgebras.DimensionFour.dimensionFour
+  scope: The whole statement, by the two cases of the prose. For a division algebra K(x) is K[X] modulo the minimal
+    polynomial of x; that its degree divides 4 comes from the dimensions of a subalgebra and its centraliser. The
+    element j comes from the theorem of Skolem and Noether, j² ∈ K from the lemma on cyclic extensions that also
+    gives part (a) of the cyclic algebras, and (a,b) → A is bijective because it is injective and both dimensions
+    are 4.

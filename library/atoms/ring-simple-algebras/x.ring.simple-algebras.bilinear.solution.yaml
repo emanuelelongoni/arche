@@ -15,16 +15,16 @@ body: |-
 
   *Step 1.* The elements $I=i\otimes1$ and $J=j\otimes j'$ generate a subalgebra $B\cong(a,bc)_K$, and $I'=1\otimes j'$ and $J'=i\otimes i'$ generate $B'\cong(c,a^2)_K$. All elements of $B$ commute with those of $B'$. We have $I^2=a$, $J^2=bc$, $IJ=-JI$, and $I'^2=c$, $J'^2=a^2$, $I'J'=-J'I'$. The element $J$ commutes with $J'$, because both $ij=-ji$ and $i'j'=-j'i'$ change the sign. The other pairs clearly commute.
 
-  *Step 2.* The product is as claimed. By [[ring.simple-algebras.conic]] $B'\cong M_2(K)$, since $cx^2+a^2y^2=z^2$ has the solution $(0,1,a)$. The homomorphism $B\otimes B'\to(a,b)_K\otimes(a,c)_K$ is injective, as $B\otimes B'$ is simple, and both sides have the dimension $16$. For $c=b$ we get $[(a,b)_K]^2=[(a,b^2)_K]=1$, again by the solution $(0,1,b)$ of $ax^2+b^2y^2=z^2$. $\blacksquare$
+  *Step 2.* The product is as claimed. By [[ring.simple-algebras.conic]] $B'\cong M_2(K)$, since $cx^2+a^2y^2=z^2$ has the solution $(0,1,a)$. The homomorphism $B\otimes B'\to(a,b)_K\otimes(a,c)_K$ is injective, as $B\otimes B'$ is simple by [[ring.noncomm.central-tensor]], and both sides have the dimension $16$. For $c=b$ we get $[(a,b)_K]^2=[(a,b^2)_K]=1$, again by the solution $(0,1,b)$ of $ax^2+b^2y^2=z^2$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 solves: x.ring.simple-algebras.bilinear
 requires:
-- atom: ring.simple-algebras.centraliser
+- atom: ring.noncomm.central-tensor
   capability: apply
-  reason: Split off a central simple subalgebra.
+  reason: Know that the product of the two subalgebras is simple.
 - atom: ring.simple-algebras.conic
   capability: apply
   reason: Recognise a matrix algebra.
@@ -43,3 +43,10 @@ steps:
   title: The product
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Bilinear.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Bilinear.bilinear
+  scope: Both claims, with Mathlib's quaternion algebra ℍ[K,a,b]. The two commuting subalgebras are given by the
+    homomorphisms from (a,bc) and (c,a²) that send the generators to i⊗1, j⊗j' and to 1⊗j', i⊗i'; the map from their
+    tensor product is bijective because this product is simple and both dimensions are 16. The matrix algebras are
+    recognised by the conic, as in the prose.

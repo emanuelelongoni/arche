@@ -31,6 +31,9 @@ requires:
 - atom: ring.simple-algebras.centraliser
   capability: apply
   reason: Compute dimensions of centralisers.
+- atom: ring.simple-algebras.splitting
+  capability: apply
+  reason: Split an algebra by a field that it contains.
 parts:
 - id: idea
   title: The idea
@@ -55,3 +58,16 @@ steps:
   title: Products
   after:
   - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Crossed.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Crossed.crossed
+  scope: 'All three parts, for a finite Galois extension L of K, with an algebra A_c built here from the multiplication
+    table (the associative law is proved from the condition on c). The four steps are those of the prose and stand
+    in CrossedAlgebra, CrossedSimple, CrossedForm, CrossedCorner and Crossed: the element with the least number
+    of coefficients in an ideal, the units of Skolem and Noether, the centraliser of B = A^op in the K-linear maps
+    of L^m, and R ≅ M_n(eRe) with eRe ≅ A_cd. H² is the quotient of the group of factor sets by those of the form
+    b_σσ(b_τ)/b_στ, not Mathlib''s cohomology group; the isomorphism is stated as an injective homomorphism to Br(K)
+    whose image consists of the classes split by L. That the n idempotents of L⊗L have the sum 1 is proved with
+    the trace instead of being read off from L⊗L ≅ L^n. K, L and the algebras lie in one universe.'

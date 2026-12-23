@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $\tau$ be the time at which the collection is complete. Then $E(\tau)$ is the integral. By [[prob.processes.thinning]], applied $n-1$ times, the packets with the picture $i$ form a Poisson process with the rate $p_i$, and these processes are independent. So the first times $\tau_i$ are independent and exponential with the rates $p_i$, and $\tau=\max\tau_i$. So $P(\tau>t)=1-\prod(1-e^{-p_it})$, and $E(\tau)=\int_0^\infty P(\tau>t)dt$.
+  *Step 1.* Let $\tau$ be the time at which the collection is complete. Then $E(\tau)$ is the integral. By [[prob.processes.thinning]], applied $n-1$ times, the packets with the picture $i$ form a Poisson process with the rate $p_i$, and these processes are independent. For this split off one picture after the other: if it is known when the packets arrive and which of them contain the picture $1$, the pictures of the others are still independent, with the probabilities $\frac{p_i}{1-p_1}$, and so on. So the first times $\tau_i$ are independent and exponential with the rates $p_i$, and $\tau=\max\tau_i$ is almost surely finite. So $K$ is almost surely finite too. So $P(\tau>t)=1-\prod(1-e^{-p_it})$, and $E(\tau)=\int_0^\infty P(\tau>t)dt$.
 
   *Step 2.* We have $E(\tau)=E(K)$. The number $K$ depends only on the pictures in the packets, and these are independent of the arrival times. The time $\tau$ is the sum of the first $K$ waiting times, each of which has the mean $1$. So $E(\tau)=\sum_kP(K=k)\,k=E(K)$.
 
@@ -44,3 +44,13 @@ steps:
   title: Equal probabilities
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Processes/Collector.lean
+  declaration: Arche.Lessons.Processes.Collector.collector
+  scope: 'For independent packets that contain the picture i with the probability p_i > 0 (the sum of the p_i is
+    then 1, which is proved and not assumed): the number K of packets is almost surely finite, it has a finite mean
+    given by the integral formula, and for p_i = 1/n the mean is n(1 + 1/2 + … + 1/n). As in the text: the packets
+    arrive in a Poisson process with rate 1 on a product space, the tail of the time τ comes from the independent
+    processes of the n pictures, E(τ) = E(K) by integrating over the arrival times first, and the substitution u
+    = 1 − e^{−t/n}. The splitting is done for all n pictures at once and not by n − 1 applications of the statement
+    with two colours.'

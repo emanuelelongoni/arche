@@ -6,7 +6,7 @@ title: Collecting with a random clock
 gist: Let the pictures of a collector arrive in a Poisson process and compute the mean time until the collection
   is complete.
 body: |-
-  A collector buys packets with one picture each. There are $n$ different pictures, and a packet contains the picture $i$ with the probability $p_i>0$, independently of all others. Let $K$ be the number of packets until the collector has all pictures. Show that
+  A collector buys packets with one picture each. There are $n$ different pictures, and a packet contains the picture $i$ with the probability $p_i>0$, where $p_1+\cdots+p_n=1$, independently of all others. Let $K$ be the number of packets until the collector has all pictures. Show that
   $$E(K)=\int_0^\infty\Bigl(1-\prod_{i=1}^n(1-e^{-p_it})\Bigr)dt,$$
   and compute it for $p_i=\frac1n$.
 source:

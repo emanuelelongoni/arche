@@ -26,6 +26,10 @@ source:
   original: true
 references: []
 proves: prob.processes.increments
+requires:
+- atom: prob.processes.poisson
+  capability: apply
+  reason: Use the independent exponential waiting times.
 parts:
 - id: idea
   title: The idea
@@ -50,3 +54,12 @@ steps:
   title: The converse
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Processes/MemoryIncrements.lean
+  declaration: Arche.Lessons.Processes.MemoryIncrements.increments
+  scope: 'Both parts, for a Poisson process defined by independent exponential waiting times (Poisson.lean). As
+    in the text: under fixed values of T_1, …, T_n and S_n ≤ s < S_{n+1} the waiting times after s are independent
+    and exponential (Memory.lean, for the whole path up to s and not only for finitely many times), the recursion
+    for P(N_t = n) by the value of T_1, and induction on the number of intervals. Part (b) is formalised for measurable
+    M_t and paths with the stated properties for almost every ω; its proof, by the joint distribution at the rational
+    times, is the lemma Jumps.converse, which both proofs of the statement share.'

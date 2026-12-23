@@ -24,6 +24,10 @@ source:
   original: true
 references: []
 proves: prob.processes.increments
+requires:
+- atom: prob.processes.poisson
+  capability: apply
+  reason: Use the independent exponential waiting times.
 parts:
 - id: idea
   title: The idea
@@ -49,3 +53,11 @@ steps:
   title: The converse
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Processes/UniformPoints.lean
+  declaration: Arche.Lessons.Processes.UniformPoints.increments
+  scope: 'The same statement as for the proof by memory, with an independent proof of part (a). As in the text:
+    P(N_t = n, (S_1, …, S_n) ∈ A) = e^{-λt} λ^n vol(A) for A ⊆ D_n from the density of (T_1, …, T_n) and the map
+    with determinant 1 (ArrivalDensity.lean); by the n! orders of the coordinates P(N_t = n) is the Poisson probability
+    and (S_1, …, S_n) is distributed like n independent uniform points of [0, t] put in order; the multinomial formula
+    (Multinomial.lean) gives the joint law of the increments. Part (b) is the common lemma Jumps.converse.'

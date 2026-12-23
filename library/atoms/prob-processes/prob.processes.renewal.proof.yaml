@@ -14,13 +14,13 @@ body: |-
 
   *Step 1.* Part (a) holds. By the strong law $\frac{S_n}n\to\mu$; for $\mu=\infty$ apply the law to $\min(T_i,c)$ and let $c\to\infty$. So $S_n\to\infty$, all $N_t$ are finite, and $N_t\to\infty$, as all $S_n$ are finite. From $S_{N_t}\le t<S_{N_t+1}$ we get $\frac{S_{N_t}}{N_t}\le\frac t{N_t}<\frac{S_{N_t+1}}{N_t}$. Both sides tend to $\mu$.
 
-  *Step 2.* Part (b) holds. By Fatou's lemma and the first step $\liminf\frac{E(N_t)}t\ge\frac1\mu$. For $c>0$ let $T_i^c=\min(T_i,c)$, $\mu_c$ its mean, and $S^c_n$, $N^c_t$ the corresponding sums and numbers. Then $N_t\le N_t^c$. The event $N_t^c+1\ge k$ means $S^c_{k-1}\le t$, so it is independent of $T_k^c$. So
+  *Step 2.* Part (b) holds. By [[ana.measure.fatou]] and the first step $\liminf\frac{E(N_t)}t\ge\frac1\mu$. For $c>0$ let $T_i^c=\min(T_i,c)$, $\mu_c$ its mean, and $S^c_n$, $N^c_t$ the corresponding sums and numbers. Then $N_t\le N_t^c$. The event $N_t^c+1\ge k$ means $S^c_{k-1}\le t$, so it is independent of $T_k^c$. So
   $$E(S^c_{N_t^c+1})=\sum_{k\ge1}E(T_k^c1_{\{N_t^c+1\ge k\}})=\mu_c\sum_{k\ge1}P(N_t^c+1\ge k)=\mu_cE(N^c_t+1).$$
   The left side is at most $t+c$. So $\limsup\frac{E(N_t)}t\le\frac1{\mu_c}$. For $c\to\infty$ we have $\mu_c\to\mu$.
 
   *Step 3.* Let $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$. Then $u_n=\sum_{k\ge1}p_ku_{n-k}$ for $n\ge1$, and $\sum_{k=0}^nr_ku_{n-k}=1$ for $n\ge0$. For the first equation consider the value of $T_1$. For the second consider the last of the numbers $0,S_1,\ldots$ that is at most $n$. It is $n-k$ with the probability $u_{n-k}r_k$. Note that $\sum_{k\ge0}r_k=\mu$.
 
-  *Step 4.* Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$. Then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$. If not, there is a subsequence along which all limits $w_k=\lim u_{n_j-k}$, $k\in\mathbb Z$, exist and some $w_k$ with $k\ge0$ is not $\alpha$. We have $0\le w_k\le\alpha$, $w_0=\alpha$, and by the third step $w_k=\sum_ip_iw_{k+i}$, since $\sum p_i=1$ allows the limit under the sum. If $w_k=\alpha$, then $w_{k+i}=\alpha$ for all $i$ with $p_i>0$. So $w_k=\alpha$ for all sums $k$ of such numbers $i$. As they have no common divisor, these sums contain all integers from some $k_0$ on. If $w_l=\alpha$ for all $l>k$, then $w_k=\sum p_iw_{k+i}=\alpha$. So $w_k=\alpha$ for all $k$, a contradiction.
+  *Step 4.* Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$. Then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$. If not, there is a subsequence along which all limits $w_k=\lim u_{n_j-k}$, $k\in\mathbb Z$, exist and some $w_k$ with $k\ge0$ is not $\alpha$. We have $0\le w_k\le\alpha$, $w_0=\alpha$, and by the third step $w_k=\sum_ip_iw_{k+i}$, since $\sum p_i=1$ allows the limit under the sum. If $w_k=\alpha$, then $w_{k+i}=\alpha$ for all $i$ with $p_i>0$. So $w_k=\alpha$ for all sums $k$ of such numbers $i$. As they have no common divisor, these sums contain all integers from some $k_0$ on, by Step 2 of [[prob.chains.aperiodic.proof]]. If $w_l=\alpha$ for all $l>k$, then $w_k=\sum p_iw_{k+i}=\alpha$. So $w_k=\alpha$ for all $k$, a contradiction.
 
   *Step 5.* Part (c) holds. In $\sum_{k\ge0}r_ku_{n_j-k}=1$ let $j\to\infty$. As $\sum r_k=\mu<\infty$, the limit under the sum is allowed, and $\alpha\mu=1$. With the lower limit in the place of the upper limit the same argument works, with all inequalities reversed. So the lower limit is $\frac1\mu$ too. $\blacksquare$
 source:
@@ -32,6 +32,13 @@ requires:
 - atom: prob.martingales.strong-law
   capability: apply
   reason: Find the growth of the sums.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Bound the lower limit of the means.
+relations:
+- relation: uses
+  target: prob.chains.aperiodic.proof
+  reason: Its second step finds all large integers among the sums.
 parts:
 - id: idea
   title: The idea
@@ -60,3 +67,13 @@ steps:
   after:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Processes/RenewalIntegers.lean
+  declaration: Arche.Lessons.Processes.RenewalIntegers.renewal
+  scope: All three parts for one sequence of independent, almost surely positive times with the same distribution;
+    the mean lies in (0, ∞], and in (a) and (b) it may be ∞. The finiteness of N_t and of E(N_t) is part of the
+    result. Steps 1 and 2 (strong law, cut-off, Fatou, Wald's identity) are in Renewal.lean, the two equations of
+    step 3 are derived from the waiting times, and steps 4 and 5 (RenewalLimit.lean) take the limits along subsequences;
+    the subsequence with all limits w_k is used directly for step 5, without first proving u_{n_j-k} → α along the
+    whole sequence n_j. The strong law and the fact that sums of numbers without common divisor contain all large
+    integers are Mathlib's.

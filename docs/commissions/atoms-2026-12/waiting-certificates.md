@@ -11,7 +11,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T72c | HilbertSpaces | `ana.hilbert.integral-operators.proof`, `ana.hilbert.spectrum.proof`, `ana.hilbert.von-neumann.proof` |
 | T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
-| U23a | Processes | `prob.processes.increments.proof-by-memory`, `prob.processes.increments.proof-by-uniform-points`, `prob.processes.thinning.proof`, `prob.processes.false-inspection.witness`, `x.prob.processes.collector.solution`, `prob.processes.renewal.proof`, `prob.processes.critical-branching.proof` |
 | U23b | Processes | `prob.processes.markov.proof`, `prob.processes.queue.proof`, `prob.processes.girsanov.proof`, `x.prob.processes.ruin.solution`, `prob.processes.ito.proof`, `prob.processes.ito-formula.proof` |
 | W05b | Brownian | `prob.brownian.markov.proof`, `prob.brownian.reflection.proof`, `prob.brownian.zeros.proof`, `prob.brownian.arcsine.proof`, `prob.brownian.stopping.proof`, `prob.brownian.exit.proof`, `x.prob.brownian.hitting.solution` |
 | W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |

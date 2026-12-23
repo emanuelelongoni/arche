@@ -1,0 +1,60 @@
+id: ana.elliptic.liouville.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Integrate around a parallelogram
+gist: The integrals along opposite sides cancel, so the residues inside add up to zero.
+body: |-
+  *The idea*
+
+  Opposite sides are run through in opposite directions, and $f$ has the same values on them.
+
+  *The argument*
+
+  Choose $a$ such that no zeros or poles lie on the border $\partial P$ of $P_a$. This is no restriction, since equivalent points can be exchanged. Let $\omega_1,\omega_2$ be numbered such that the border $a,a+\omega_1,a+\omega_1+\omega_2,a+\omega_2$ runs counterclockwise.
+
+  *Step 1.* Part (a) holds. A continuous function is bounded on the closure of $P_a$. So $f$ is bounded on $\mathbb C$. Use [[ana.complex.liouville]].
+
+  *Step 2.* If $g$ is holomorphic on a convex open set that contains the closure of $P_a$, except for poles inside $P_a$, then $\int_{\partial P}g\,dz$ is $2\pi i$ times the sum of the residues. Subtract from $g$ the principal parts $\sum\frac{c_k}{(z-b)^k}$ at the poles. The rest is holomorphic, and by [[ana.conformal.star]] its integral is $0$. For $k\ge2$ the function $\frac1{(z-b)^k}$ has a primitive, and $\int_{\partial P}\frac{dz}{z-b}=2\pi i$. For the elliptic function $f$ the integrals along opposite sides cancel. This is (b): a single simple pole has a residue different from $0$.
+
+  *Step 3.* Part (c) holds. The function $g=\frac{f'}{f-c}$ is elliptic. At a zero of order $m$ of $f-c$ it has the residue $m$, and at a pole of order $m$ the residue $-m$. By (b) the number of zeros of $f-c$ is the number of poles of $f$.
+
+  *Step 4.* Part (d) holds. By the second step for $g=\frac{zf'(z)}{f(z)}$ the difference in (d) is $\frac1{2\pi i}\int_{\partial P}\frac{zf'}fdz$. The sides from $a$ to $a+\omega_1$ and from $a+\omega_1+\omega_2$ to $a+\omega_2$ together give
+  $$\int_a^{a+\omega_1}\frac{(z-(z+\omega_2))f'(z)}{f(z)}\,dz=-\omega_2\int_a^{a+\omega_1}\frac{f'}f\,dz.$$
+  Along this side $f$ runs through a closed path without $0$, because $f(a)=f(a+\omega_1)$. If $l$ is a continuous logarithm of $f$ along the side, the integral is $l(a+\omega_1)-l(a)\in2\pi i\mathbb Z$. So these two sides contribute a multiple of $\omega_2$, and the other two in the same way a multiple of $\omega_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.liouville
+requires:
+- atom: ana.complex.liouville
+  capability: apply
+  reason: Know that bounded entire functions are constant.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Know that closed integrals vanish in convex sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No poles
+- id: s2
+  output: If $g$ is holomorphic on a convex open set that contains the closure of $P_a$, except for poles inside
+    $P_a$, then $\int_{\partial P}g\,dz$ is $2\pi i$ times the sum of the residues.
+  title: Residues
+- id: s3
+  output: Part (c) holds.
+  title: Numbers of zeros
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Positions of zeros
+  after:
+  - s2
+  - s3

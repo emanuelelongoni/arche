@@ -1,0 +1,21 @@
+id: ana.elliptic.addition.comparison
+kind: comparison
+cluster: ana-elliptic
+status: draft
+title: Geometry or comparison
+gist: The line explains where the formula comes from, and the comparison of poles only confirms it.
+body: |-
+  The proof [[ana.elliptic.addition.proof-by-a-line]] finds the formula. It shows that addition of parameters means: draw a line through two points of the cubic curve and take the third point. This also defines a group on the points of the curve over other fields, where no function $\wp$ exists.
+
+  The proof [[ana.elliptic.addition.proof-by-poles]] needs the formula in advance. It uses neither the differential equation nor the sum of the zeros, only that a function without poles is constant. The same method proves almost every identity between elliptic functions.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+compares:
+- ana.elliptic.addition.proof-by-a-line
+- ana.elliptic.addition.proof-by-poles
+requires:
+- atom: ana.elliptic.addition
+  capability: read
+  reason: Know the addition theorem.

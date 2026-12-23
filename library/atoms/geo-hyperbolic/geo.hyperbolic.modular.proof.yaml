@@ -1,0 +1,42 @@
+id: geo.hyperbolic.modular.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Move all pieces into the region
+gist: Cut the set into countably many pieces that are moved into the region, where they do not overlap.
+body: |-
+  *The idea*
+
+  The maps of $SL_2(\mathbb Z)$ do not change areas, and there are only countably many of them.
+
+  *The argument*
+
+  *Step 1.* We have $\mu(\mathcal F)=\frac\pi3$. The sides are two vertical lines and a part of the circle $|z|=1$. The corners are $e^{\pi i/3}$, $e^{2\pi i/3}$ and $\infty$. The angles at the first two are $\frac\pi3$. By [[geo.hyperbolic.area]] the area is $\pi-\frac{2\pi}3$.
+
+  *Step 2.* The claim on $E$ holds. Number the maps of $SL_2(\mathbb Z)$ as $g_1,g_2,\ldots$ By [[geo.lattice.half-plane]] each $z\in E$ has a smallest $n$ with $g_n(z)\in\mathcal F$. Let $E_n$ be the set of the $z\in E$ with this number $n$. The sets $g_n(E_n)\subseteq\mathcal F$ are disjoint: a common point of two of them would come from two points of $E$ in the same orbit, so from the same point, which has only one number. So $\mu(E)=\sum\mu(E_n)=\sum\mu(g_n(E_n))\le\mu(\mathcal F)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.modular
+requires:
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: Compute the area from the angles.
+- atom: geo.lattice.half-plane
+  capability: apply
+  reason: Move each point into the region.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mu(\mathcal F)=\frac\pi3$.
+  title: The area of the region
+- id: s2
+  output: The claim on $E$ holds.
+  title: Other sets
+  after:
+  - s1

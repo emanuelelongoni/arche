@@ -1,0 +1,29 @@
+id: geo.hyperbolic.false-similar.witness
+kind: witness
+cluster: geo-hyperbolic
+status: draft
+title: Angles determine the area
+gist: Equal angles give equal areas and equal sides, so the hyperbolic plane has a natural unit of length.
+body: |-
+  Take the triangle with three angles $\frac\pi4$. By the second law of cosines each side $c$ satisfies
+  $$\cosh c=\frac{\cos\frac\pi4+\cos^2\frac\pi4}{\sin^2\frac\pi4}=1+\sqrt2.$$
+  So every triangle with these angles has these sides, and none has sides twice as long.
+
+  *What is true*
+
+  In the half-plane the map $z\mapsto2z$ looks like an enlargement. But it does not change any hyperbolic length. Similar triangles are congruent.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: geo.hyperbolic.false-similar
+requires:
+- atom: geo.hyperbolic.false-similar
+  capability: read
+  reason: Test the claim on triangles with equal angles.
+- atom: geo.hyperbolic.laws
+  capability: apply
+  reason: Compute the sides from the angles.
+parts:
+- id: what-is-true
+  title: What is true

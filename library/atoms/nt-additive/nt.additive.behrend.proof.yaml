@@ -1,0 +1,46 @@
+id: nt.additive.behrend.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: Points on a sphere
+gist: A sphere contains no three points with equal distances on a line, and digits turn points into numbers.
+body: |-
+  *The idea*
+
+  If $x$, $y$, $z$ lie on a sphere and $y$ is the midpoint of $x$ and $z$, then $x=y=z$.
+
+  *The argument*
+
+  Let $d\ge3$ and $m\ge1$ be integers, and $X=\{0,\ldots,m-1\}^d$. For $x\in X$ let $\varphi(x)=1+\sum_{i=1}^dx_i(2m)^{i-1}$.
+
+  *Step 1.* If $S\subseteq X$ lies on a sphere $\sum x_i^2=r$, then $\varphi(S)$ has as many elements as $S$ and contains no three different numbers in progression. Let $\varphi(x)+\varphi(z)=2\varphi(y)$. The numbers $x_i+z_i$ and $2y_i$ are less than $2m$, so they are digits in the base $2m$. So $x_i+z_i=2y_i$ for all $i$, and $y$ is the midpoint of $x$ and $z$. Then $\sum\bigl(\frac{x_i-z_i}2\bigr)^2=\frac{r+r}2-r=0$, so $x=z=y$. By the uniqueness of digits $\varphi$ is injective.
+
+  *Step 2.* Some sphere contains at least $\frac{m^{d-2}}d$ points of $X$. The number $\sum x_i^2$ takes at most $d(m-1)^2+1\le dm^2$ values on the $m^d$ points.
+
+  *Step 3.* The theorem holds. The numbers $\varphi(x)$ are at most $(2m)^d$. Let $d=\lceil\sqrt{\ln N}\rceil$, and let $m$ be the integer part of $\frac12N^{1/d}$. Then $(2m)^d\le N$. For large $N$ we have $N^{1/d}\ge4$, so $m\ge\frac14N^{1/d}$. So
+  $$|A|\ge\frac{m^{d-2}}d\ge\frac{N^{1-2/d}}{4^dd}=N\exp\Bigl(-\frac{2\ln N}d-d\ln4-\ln d\Bigr).$$
+  As $\sqrt{\ln N}\le d\le\sqrt{\ln N}+1$, the exponent is at least $-c\sqrt{\ln N}$ with a constant $c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.behrend
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S\subseteq X$ lies on a sphere $\sum x_i^2=r$, then $\varphi(S)$ has as many elements as $S$ and contains
+    no three different numbers in progression.
+  title: From points to numbers
+- id: s2
+  output: Some sphere contains at least $\frac{m^{d-2}}d$ points of $X$.
+  title: Many points on one sphere
+- id: s3
+  output: The theorem holds.
+  title: The size
+  after:
+  - s1
+  - s2

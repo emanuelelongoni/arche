@@ -1,0 +1,39 @@
+id: ana.elliptic.field.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Even functions first
+gist: An even function has its zeros and poles in pairs, and each pair is the zero set of ℘ minus a constant.
+body: |-
+  *The idea*
+
+  The function $\wp(z)-\wp(u)$ has exactly the zeros $u$ and $-u$.
+
+  *The argument*
+
+  *Step 1.* If $f\ne0$ is even, then $f=R(\wp)$. Let $u\notin\Lambda$. If $2u\notin\Lambda$, then $\wp-\wp(u)$ has simple zeros at $u$ and $-u$, and $f$ has the same order at $u$ and at $-u$. If $2u\in\Lambda$, then $\wp-\wp(u)$ has a double zero at $u$. The function $h\mapsto f(u+h)$ is even, because $f(u-h)=f(-u+h)=f(u+h)$. So the order of $f$ at $u$ is even. So one can multiply $f$ by powers with integer exponents of finitely many functions $\wp-\wp(u)$, such that the product $g$ has neither zeros nor poles outside $\Lambda$. By [[ana.elliptic.liouville]] (c) the numbers of zeros and poles are equal. So $g$ has neither at $0$ too, and it is constant.
+
+  *Step 2.* The theorem holds. The function $f$ is the sum of the even function $\frac{f(z)+f(-z)}2$ and an odd function, and an odd function is $\wp'$ times an even one. If $R(\wp)+S(\wp)\wp'=0$, take the even and the odd part: $R(\wp)=0$ and $S(\wp)=0$. As $\wp$ takes every value, $R=S=0$. This shows that $R$ and $S$ are unique. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.field
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Compare two functions with the same zeros and poles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f\ne0$ is even, then $f=R(\wp)$.
+  title: Even functions
+- id: s2
+  output: The theorem holds.
+  title: All functions
+  after:
+  - s1

@@ -1,0 +1,51 @@
+id: geo.hyperbolic.circles.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Compute with the Euclidean circle
+gist: The formula for the distance is the equation of a circle, and then length and area are integrals.
+body: |-
+  *The idea*
+
+  One may assume $z_0=i$, since a shift and a scaling do not change lengths and areas.
+
+  *The argument*
+
+  *Step 1.* The set is the given Euclidean circle. The equation $d(x+iy,i)=r$ is $x^2+(y-1)^2=2y(\cosh r-1)$, that is, $x^2+(y-\cosh r)^2=\cosh^2r-1=\sinh^2r$.
+
+  *Step 2.* The length is $2\pi\sinh r$. With $x=\sinh r\sin t$ and $y=\cosh r+\sinh r\cos t$ it is
+  $$\int_0^{2\pi}\frac{\sinh r}{\cosh r+\sinh r\cos t}\,dt=2\pi\sinh r,$$
+  because $\int_0^{2\pi}\frac{dt}{p+q\cos t}=\frac{2\pi}{\sqrt{p^2-q^2}}$ for $p>|q|$, and $\cosh^2r-\sinh^2r=1$.
+
+  *Step 3.* The area is $2\pi(\cosh r-1)$. In the coordinates $(r,t)$ the determinant of the derivative of $(x,y)$ has the absolute value
+  $$\bigl|\cosh r\sin t\cdot(-\sinh r\sin t)-\sinh r\cos t\,(\sinh r+\cosh r\cos t)\bigr|=\sinh r\,(\cosh r+\sinh r\cos t)=y\sinh r.$$
+  So the area is $\int_0^r\int_0^{2\pi}\frac{\sinh\rho}{\cosh\rho+\sinh\rho\cos t}\,dt\,d\rho=\int_0^r2\pi\sinh\rho\,d\rho$ by the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.circles
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: apply
+  reason: Write the distance as an equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set is the given Euclidean circle.
+  title: The circle
+- id: s2
+  output: The length is $2\pi\sinh r$.
+  title: The length
+  after:
+  - s1
+- id: s3
+  output: The area is $2\pi(\cosh r-1)$.
+  title: The area
+  after:
+  - s1
+  - s2

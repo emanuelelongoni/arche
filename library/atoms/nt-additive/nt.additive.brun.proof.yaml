@@ -1,0 +1,65 @@
+id: nt.additive.brun.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: Stop the sieve in time
+gist: Inclusion and exclusion has too many terms, but if one stops after an even number of steps one still has an
+  upper bound.
+body: |-
+  *The idea*
+
+  Count the $n\le x$ for which $n(n+2)$ has no prime divisor up to $y$. If $n$ and $n+2$ are primes larger than $y$, then $n$ is counted.
+
+  *The argument*
+
+  Let $y\ge2$, let $\mathcal D$ be the set of all products $d$ of different primes $p\le y$, with $1\in\mathcal D$, and let $\omega(d)$ be the number of prime factors. Let $\rho(d)$ be the number of residues $n$ modulo $d$ with $d\mid n(n+2)$. By the Chinese remainder theorem $\rho(d)=\prod_{p\mid d}\rho(p)$, with $\rho(2)=1$ and $\rho(p)=2$ for $p>2$.
+
+  *Step 1.* For every even $r\ge0$ the number $S$ of the $n\le x$ for which $n(n+2)$ is not divisible by any prime $p\le y$ satisfies
+  $$S\le\sum_{d\in\mathcal D,\ \omega(d)\le r}(-1)^{\omega(d)}N_d,\qquad N_d=|\{n\le x:d\mid n(n+2)\}|.$$
+  If exactly $m$ primes $p\le y$ divide $n(n+2)$, then $n$ is counted $\sum_{j\le r}(-1)^j\binom mj$ times on the right. This is $1$ for $m=0$, and $(-1)^r\binom{m-1}r\ge0$ for $m\ge1$.
+
+  *Step 2.* Let $T=\sum_{p\le y}\frac{\rho(p)}p$, and let $r\ge e^2T$ be even. Then
+  $$S\le x\prod_{p\le y}\Bigl(1-\frac{\rho(p)}p\Bigr)+2xe^{-r}+(2y)^r.$$
+  We have $\bigl|N_d-\frac{x\rho(d)}d\bigr|\le\rho(d)$. The errors with $\omega(d)\le r$ add up to at most $\bigl(1+\sum_{p\le y}\rho(p)\bigr)^r\le(2y)^r$. The main terms for all $d\in\mathcal D$ together give the product. Those with $\omega(d)>r$, which are missing, add up in absolute value to at most
+  $$x\sum_{k>r}\frac{T^k}{k!}\le x\sum_{k>r}\Bigl(\frac{eT}k\Bigr)^k\le x\sum_{k>r}e^{-k}\le2xe^{-r}.$$
+
+  *Step 3.* The bound for $\pi_2(x)$ holds. By [[nt.analytic.mertens]] there are constants with $T\le2\ln\ln y+c_1$ and $T\ge2\ln\ln y-c_1$ for $y\ge3$, and $\prod_{p\le y}\bigl(1-\frac{\rho(p)}p\bigr)\le2\prod_{p\le y}\bigl(1-\frac1p\bigr)^2\le\frac{c_2}{\ln^2y}$, since $1-\frac2p\le\bigl(1-\frac1p\bigr)^2$ and the factor for $p=2$ is $\frac12=2\cdot\frac14$. Let $r$ be the smallest even integer $\ge e^2T$. Then $e^{-r}\le e^{-T}\le\frac{e^{c_1}}{\ln^2y}$. Let $y=x^{1/(K\ln\ln x)}$ with a large constant $K$. Then $r\le c_3\ln\ln x$ for large $x$, and
+  $$\ln\,(2y)^r\le c_3\ln\ln x\Bigl(\ln2+\frac{\ln x}{K\ln\ln x}\Bigr)\le\frac12\ln x$$
+  for $K=4c_3$ and large $x$. So $\pi_2(x)\le y+S\le y+\frac{c_4x}{\ln^2y}+\sqrt x$, and $\ln y=\frac{\ln x}{K\ln\ln x}$. This is the claim for large $x$. For the other $x\ge16$ enlarge $C$.
+
+  *Step 4.* The sum converges. The part with $2^k<p\le2^{k+1}$ is at most $\frac{\pi_2(2^{k+1})}{2^k}\le2C\Bigl(\frac{\ln((k+1)\ln2)}{(k+1)\ln2}\Bigr)^2$ for $k\ge3$. The sum of these numbers over $k$ converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.brun
+requires:
+- atom: nt.analytic.mertens
+  capability: apply
+  reason: Estimate sums and products over primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every even $r\ge0$ the number $S$ of the $n\le x$ for which $n(n+2)$ is not divisible by any prime
+    $p\le y$ satisfies $S\le\sum_{d\in\mathcal D,\ \omega(d)\le r}(-1)^{\omega(d)}N_d,\qquad N_d=|\{n\le x:d\mid
+    n(n+2)\}|$.
+  title: A sieve that is cut off
+- id: s2
+  output: Let $T=\sum_{p\le y}\frac{\rho(p)}p$, and let $r\ge e^2T$ be even.
+  title: Three estimates
+  after:
+  - s1
+- id: s3
+  output: The bound for $\pi_2(x)$ holds.
+  title: The choice of the numbers
+  after:
+  - s2
+- id: s4
+  output: The sum converges.
+  title: The sum
+  after:
+  - s3

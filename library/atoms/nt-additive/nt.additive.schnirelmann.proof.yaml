@@ -1,0 +1,45 @@
+id: nt.additive.schnirelmann.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: Fill the gaps
+gist: In each gap of the first set one finds shifted elements of the second set.
+body: |-
+  *The idea*
+
+  After each $a\in A$ the numbers $a+b$ with small $b\in B$ lie in the gap up to the next element of $A$.
+
+  *The argument*
+
+  Let $\alpha=\sigma(A)$ and $\beta=\sigma(B)$.
+
+  *Step 1.* Part (a) holds. Let $n\ge1$, and let $0=a_0<a_1<\cdots<a_k$ be the elements of $A$ up to $n$, so $k=A(n)$. Let $l_i=a_{i+1}-a_i-1$ for $i<k$ and $l_k=n-a_k$ be the lengths of the gaps. So $\sum l_i=n-k$. The numbers $a_i+b$ with $b\in B$ and $1\le b\le l_i$ lie in the gap after $a_i$. There are at least $\beta l_i$ of them. Together with $a_1,\ldots,a_k$ we get
+  $$(A+B)(n)\ge k+\beta(n-k)=(1-\beta)k+\beta n\ge\bigl((1-\beta)\alpha+\beta\bigr)n.$$
+  And $1-(1-\beta)\alpha-\beta=(1-\alpha)(1-\beta)$.
+
+  *Step 2.* Part (b) holds. Let $n\ge1$. If $n\in A$ or $n\in B$, then $n\in A+B$. Otherwise the $A(n)$ elements $a\in A$ and the $B(n)$ numbers $n-b$ with $b\in B$, $1\le b\le n$, all lie between $1$ and $n-1$. As $A(n)+B(n)\ge n$, two of them are equal, $a=n-b$.
+
+  *Step 3.* Part (c) holds. By (a) and induction the set $kA$ of all sums of $k$ elements of $A$ satisfies $1-\sigma(kA)\le(1-\alpha)^k$. For large $k$ this is at most $\frac12$. By (b) $kA+kA$ contains everything. Let $h=2k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.schnirelmann
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Counting in the gaps
+- id: s2
+  output: Part (b) holds.
+  title: Two large sets
+- id: s3
+  output: Part (c) holds.
+  title: Many summands
+  after:
+  - s1
+  - s2

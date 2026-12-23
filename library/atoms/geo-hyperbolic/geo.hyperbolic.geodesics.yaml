@@ -1,0 +1,22 @@
+id: geo.hyperbolic.geodesics
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: The shortest paths
+gist: Shortest paths in the hyperbolic plane run on vertical lines and on half circles that stand on the real axis.
+body: |-
+  A *hyperbolic line* is a set $\{z\in\mathbb H:\operatorname{Re}z=c\}$ or $\{z\in\mathbb H:|z-c|=r\}$ with real $c$ and $r>0$.
+
+  (a) Through two different points $z,w\in\mathbb H$ there is exactly one hyperbolic line. The part between $z$ and $w$ has the length $d(z,w)$, and every other path from $z$ to $w$ that does not run on this part only, or runs back on it, is longer.
+
+  (b) $\displaystyle\cosh d(z,w)=1+\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$.
+
+  (c) $d(z,w)=d(z,u)+d(u,w)$ holds exactly if $u$ is on this part.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.half-plane
+  capability: read
+  reason: Know lengths in the hyperbolic plane.

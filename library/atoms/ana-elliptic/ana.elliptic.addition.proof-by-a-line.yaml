@@ -1,0 +1,44 @@
+id: ana.elliptic.addition.proof-by-a-line
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Three points on a line
+gist: A line meets the cubic curve in three points, and the parameters of these points have the sum zero.
+body: |-
+  *The idea*
+
+  Choose $A,B$ such that $\wp'(z)-A\wp(z)-B$ vanishes for $z=u$ and $z=v$. Its third zero is known.
+
+  *The argument*
+
+  As $u\pm v\notin\Lambda$, we have $\wp(u)\ne\wp(v)$. Let $A=\frac{\wp'(u)-\wp'(v)}{\wp(u)-\wp(v)}$ and $B=\wp'(u)-A\wp(u)$.
+
+  *Step 1.* The zeros of $f=\wp'-A\wp-B$ are, up to equivalence, $u$, $v$ and $w=-u-v$, with orders. The only pole of $f$ in a parallelogram is $0$, and it has the order $3$. So by [[ana.elliptic.liouville]] $f$ has three zeros, and their sum is in $\Lambda$. Two of them are $u$ and $v$.
+
+  *Step 2.* The formula holds. Suppose first that $\wp(w)$ is different from $\wp(u)$ and $\wp(v)$. At the three zeros $\wp'=A\wp+B$. By [[ana.elliptic.equation]] $\wp(u),\wp(v),\wp(w)$ are the roots of $4x^3-g_2x-g_3-(Ax+B)^2$. The sum of the roots is $\frac{A^2}4$. As $\wp(w)=\wp(u+v)$, this is the formula. For fixed $v$ the condition excludes only $u$ with $2u+v\in\Lambda$ or $u+2v\in\Lambda$. These are isolated points, and both sides are continuous there. If $v$ itself is such that $\wp(w)=\wp(v)$ for all $u$, one would have $u\in\Lambda$ or $u+2v\in\Lambda$ for all $u$, which is false. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.addition
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Compute the sum of the zeros of a function.
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Write the three values as roots of a polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The zeros of $f=\wp'-A\wp-B$ are, up to equivalence, $u$, $v$ and $w=-u-v$, with orders.
+  title: The third point
+- id: s2
+  output: The formula holds.
+  title: The sum of the roots
+  after:
+  - s1

@@ -1,0 +1,32 @@
+id: nt.additive.roth.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: The density cannot grow forever
+gist: Pass to denser and denser pieces, and after a fixed number of steps the density would be larger than one.
+body: |-
+  *The idea*
+
+  A progression $P=\{a,a+q,\ldots,a+(L-1)q\}$ looks like $\{1,\ldots,L\}$. The map $a+(j-1)q\mapsto j$ preserves equal distances.
+
+  *The argument*
+
+  *Step 1.* The theorem holds. Let $A\subseteq\{1,\ldots,N\}$ have at least $\delta N$ elements and contain no three such numbers. By [[nt.additive.increment]], if $N\ge N_0(\delta)$, there is a progression $P$ of length $N'\ge\frac{\delta^3}{800}\sqrt N$ on which $A$ has at least the density $\delta+\frac{\delta^3}{112}$. The image of $A\cap P$ in $\{1,\ldots,N'\}$ has no three such numbers either. Repeat. In each step the density grows by at least $\frac{\delta^3}{112}$. After more than $\frac{112}{\delta^3}$ steps it would be larger than $1$, which is impossible. This number of steps depends only on $\delta$. If $N$ is large enough, the lengths in all these steps are at least $N_0(\delta)$, since each length is at least a constant times the root of the length before. So for these $N$ there is no such $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.roth
+requires:
+- atom: nt.additive.increment
+  capability: apply
+  reason: Pass to a denser progression again and again.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds.
+  title: Repetition

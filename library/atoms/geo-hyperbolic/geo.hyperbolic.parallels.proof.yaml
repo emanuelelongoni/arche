@@ -1,0 +1,32 @@
+id: geo.hyperbolic.parallels.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Move the line to the imaginary axis
+gist: For the imaginary axis one can see both kinds of lines at once.
+body: |-
+  *The idea*
+
+  By a map of the hyperbolic plane one may assume that $m$ is the imaginary axis.
+
+  *The argument*
+
+  *Step 1.* The claim holds for $m=\{iy:y>0\}$ and $z=x_0+iy_0$ with $x_0>0$. If $x_0<0$, use $z\mapsto-\bar z$. The line through $z$ and $iy$ exists for each $y>0$. Two different ones have only $z$ in common, so these are infinitely many lines that meet $m$. For a real $c$ the half circle around $c$ through $z$ has the radius $r=\sqrt{(x_0-c)^2+y_0^2}$. It does not meet $m$ if $c\ge r$, that is, if $c\ge\frac{x_0^2+y_0^2}{2x_0}$. There are infinitely many such $c$. The maps of [[geo.hyperbolic.half-plane]] send lines to lines, and by (b) there every line can be sent to $m$: send a point of it to $i$ and its direction to the upward one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.parallels
+requires:
+- atom: geo.hyperbolic.half-plane
+  capability: apply
+  reason: Move the line to the imaginary axis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds for $m=\{iy:y>0\}$ and $z=x_0+iy_0$ with $x_0>0$.
+  title: Two kinds of lines

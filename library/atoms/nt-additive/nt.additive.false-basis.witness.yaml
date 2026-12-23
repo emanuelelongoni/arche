@@ -1,0 +1,26 @@
+id: nt.additive.false-basis.witness
+kind: witness
+cluster: nt-additive
+status: draft
+title: Divide the binary digits
+gist: Let one part of the set use only the even places and the other part only the odd places.
+body: |-
+  Let $A$ be the set of all integers $\ge0$ whose binary digits $1$ are all at even places, or all at odd places. The places are counted from the right, beginning with $0$. Every $n$ is the sum of its part at the even places and its part at the odd places. So $A+A$ contains all integers $\ge0$.
+
+  Below $4^k$ there are $2^k$ numbers of each kind. So $A(4^k-1)<2\cdot2^k$, and $\frac{A(4^k-1)}{4^k-1}\to0$. So $\sigma(A)=0$.
+
+  *What is true*
+
+  A set with $A+A=\{0,1,2,\ldots\}$ has at least about $\sqrt{2n}$ elements up to $n$, because $\frac{(k+1)(k+2)}2$ sums must give $n+1$ numbers, where $k=A(n)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: nt.additive.false-basis
+requires:
+- atom: nt.additive.false-basis
+  capability: read
+  reason: Test the claim on a set defined by binary digits.
+parts:
+- id: what-is-true
+  title: What is true

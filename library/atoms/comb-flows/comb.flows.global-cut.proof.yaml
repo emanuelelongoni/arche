@@ -1,0 +1,83 @@
+id: comb.flows.global-cut.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: A small cut is rarely hit
+gist: Every class has at least the capacity of a smallest cut around it, so the cut is only a small part of the
+  total capacity.
+body: |-
+  *The idea*
+
+  A smallest cut has little capacity compared with the whole network. So a random choice probably does not fall on it. If no choice falls on it, the two classes at the end are the two sides of the cut.
+
+  *The argument*
+
+  Let $k>0$ be the value of a smallest cut.
+
+  *Step 1.* If $V$ is divided into $j\ge2$ classes, the sum $C$ of $c(A,B)$ over all sets $\{A,B\}$ of two different classes is at least $\frac{jk}2$. For each class $A$ the sum of $c(A,B)$ over the other classes $B$ is $d(A)$, and $d(A)\ge k$ since $A$ is neither empty nor $V$. If these $j$ numbers are added, every set $\{A,B\}$ is counted twice.
+
+  *Step 2.* If $\{S,V\setminus S\}$ is a smallest cut and each of $j\ge3$ classes lies in $S$ or in $V\setminus S$, this is still true after the next choice with a probability of at least $1-\frac2j=\frac{j-2}j$. It fails only if one of the two chosen classes lies in $S$ and the other one in $V\setminus S$. The sum of $c(A,B)$ over these sets $\{A,B\}$ is $d(S)=k$. So by the first step the probability of failure is $\frac kC\le\frac2j$.
+
+  *Step 3.* Each smallest cut $\{S,V\setminus S\}$ is the result with a probability of at least $\frac2{n(n-1)}$. At the beginning each class has one point, so it lies in $S$ or in $V\setminus S$. The number $j$ of classes runs from $n$ down to $3$. By the second step all classes always lie on one side with a probability of at least
+  $$\prod_{j=3}^n\frac{j-2}j=\frac{1\cdot2\cdots(n-2)}{3\cdot4\cdots n}=\frac2{n(n-1)}.$$
+  In this case the two classes at the end are $S$ and $V\setminus S$, because each of these sets is not empty and is a union of classes. For $n=2$ no choice is made, and the probability is $1$.
+
+  *Step 4.* There are at most $\frac{n(n-1)}2$ smallest cuts. Random contraction has one result. So for different smallest cuts the events that they are the result exclude each other, and the sum of their probabilities is at most $1$. By the third step the number of smallest cuts times $\frac2{n(n-1)}$ is at most $1$.
+
+  *Step 5.* The circle with $n\ge3$ points has exactly $\frac{n(n-1)}2$ smallest cuts. The value $d(S)$ is the number of the pairs of neighbours of which exactly one belongs to $S$. If one goes around the circle once, one enters $S$ as often as one leaves it. So $d(S)$ is even, and it is positive for a division. So the smallest value is at least $2$. A division with the value $2$ is obtained by taking away two of the $n$ connections, and the two pieces that remain are its sets. Different choices of two connections give different divisions, since they are the pairs of neighbours that are divided. So there are $\frac{n(n-1)}2$ of them. $\blacksquare$
+
+  *Remarks*
+
+  If random contraction is repeated $n(n-1)$ times, a given smallest cut is missed with a probability of at most $\bigl(1-\frac2{n(n-1)}\bigr)^{n(n-1)}\le e^{-2}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.global-cut
+requires:
+- atom: comb.flows.uncrossing
+  capability: apply
+  reason: The value of a set equals that of its complement, so a division has one value.
+- atom: prob.finite.space
+  capability: apply
+  reason: Multiply the probabilities of successive choices, and add those of different results.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $V$ is divided into $j\ge2$ classes, the sum $C$ of $c(A,B)$ over all sets $\{A,B\}$ of two different
+    classes is at least $\frac{jk}2$.
+  title: The total capacity
+- id: s2
+  output: If $\{S,V\setminus S\}$ is a smallest cut and each of $j\ge3$ classes lies in $S$ or in $V\setminus S$,
+    this is still true after the next choice with a probability of at least $1-\frac2j=\frac{j-2}j$.
+  title: The probability of one choice
+  after:
+  - s1
+- id: s3
+  output: Each smallest cut $\{S,V\setminus S\}$ is the result with a probability of at least $\frac2{n(n-1)}$.
+  title: One smallest cut
+  after:
+  - s2
+- id: s4
+  output: There are at most $\frac{n(n-1)}2$ smallest cuts.
+  title: The number of smallest cuts
+  after:
+  - s3
+- id: s5
+  output: The circle with $n\ge3$ points has exactly $\frac{n(n-1)}2$ smallest cuts.
+  title: The circle
+hypotheses:
+- hypothesis: The network is connected
+  used_in:
+  - s1
+  note: Otherwise the total capacity between the classes could be zero.
+- hypothesis: $\{S,V\setminus S\}$ is a smallest cut
+  used_in:
+  - s1
+  - s2

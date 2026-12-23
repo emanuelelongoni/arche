@@ -1,0 +1,88 @@
+id: comb.flows.dual.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: A circulation is a difference of heights
+gist: In genus zero every circulation comes from heights of the faces, and the best heights are distances.
+body: |-
+  *The idea*
+
+  Send the value of the flow back from $t$ to $s$ along the auxiliary edge. This gives a circulation. In the plane each circulation is described by heights of the faces: what goes along an edge is the difference of the heights of the two faces beside it. The bounds $g(d)\le c(d)$ say that the height rises by at most $c(d)$ when one crosses $d$. So the question is how large the difference of two heights can be, and the answer is a distance.
+
+  *The argument*
+
+  A *circulation* is a function $h:D\to\mathbb R$ with $h(\alpha d)=-h(d)$ for all $d$, for which the sum over the darts at each vertex is $0$. For a real function $p$ on the set of the faces let $\delta p(d)=p(F(d))-p(F(\alpha d))$.
+
+  *Step 1.* The circulations are exactly the functions $\delta p$, where $p$ is a real function on the set of the faces. Clearly $\delta p(\alpha d)=-\delta p(d)$. As $\varphi(\alpha d)=\sigma(d)$, we have $F(\alpha d)=F(\sigma d)$. So the sum of $\delta p$ over the darts of a cycle of $\sigma$ is $\sum\bigl(p(F(d))-p(F(\sigma d))\bigr)=0$, and $\delta p$ is a circulation. Now compare dimensions with [[lin.dimension.quotient]], which says that the dimensions of the kernel and of the image of a linear map add up to that of the space, since the image is isomorphic to the quotient by the kernel. Let $V,E,F$ be the numbers of vertices, edges and faces. If $\delta p=0$, the function $d\mapsto p(F(d))$ does not change under $\alpha$ and under $\varphi$. So it does not change under $\sigma=\varphi\alpha$, and by the definition of a map it is constant. So the functions $\delta p$ form a space of dimension $F-1$. The functions $h$ with $h(\alpha d)=-h(d)$ form a space $A$ of dimension $E$. Let $L:A\to\mathbb R^V$ assign to $h$ its sums at the vertices. Let $\sum_xq(x)L(h)(x)=0$ for all $h\in A$, where $q$ is a function on the vertices. For the function $h$ with $h(d)=1$, $h(\alpha d)=-1$ and $0$ elsewhere this says that $q$ has the same value at the vertices of $d$ and $\alpha d$. So $q$ is constant, again since all darts are connected by $\sigma$ and $\alpha$. So the image of $L$ has the dimension $V-1$, and its kernel, the space of circulations, has the dimension $E-V+1$. By [[comb.graphs.genus]] this is $F-1$. As one space contains the other one, they are equal.
+
+  *Step 2.* The value of a flow $g$ is at most the length of each way. Let $v$ be the value. The sum of $g$ over all darts is $0$, because $g(d)+g(\alpha d)=0$. So the sum of $g$ over the darts at $t$ is $-v$. Let $h(\varepsilon)=-v$, $h(\alpha\varepsilon)=v$ and $h=g$ on all other darts. The dart $\varepsilon$ is at $s$ and $\alpha\varepsilon$ at $t$. So $h$ is a circulation, and by the first step $h=\delta p$ for some $p$. For a way $d_1,\ldots,d_k$ the differences add up:
+  $$v=p(F(\alpha\varepsilon))-p(F(\varepsilon))=\sum_{i=1}^k\bigl(p(F(d_i))-p(F(\alpha d_i))\bigr)=\sum_{i=1}^kg(d_i)\le\sum_{i=1}^kc(d_i).$$
+
+  *Step 3.* Every face can be reached from $F(\varepsilon)$ by crossing edges of darts different from $\varepsilon$ and $\alpha\varepsilon$. Let $p$ be $1$ on the faces that can be reached and $0$ on the others. As each edge can be crossed in both directions, $\delta p(d)=0$ for $d\ne\varepsilon,\alpha\varepsilon$. By the first step $\delta p$ is a circulation. The dart $\alpha\varepsilon$ is not at $s$, since $s\ne t$. So the sum over the darts at $s$ is $\delta p(\varepsilon)$, and this is $0$. So $\delta p=0$, and $p$ is constant. As $p(F(\varepsilon))=1$, all faces can be reached.
+
+  *Step 4.* There are a way with the smallest length $m$ and a flow with the value $m$. For a face $u$ let $p(u)$ be the smallest length of a way from $F(\varepsilon)$ to $u$. There is such a way by the third step. A smallest length exists, because one may leave out the part of a way between two visits of a face, which does not make it longer, and there are finitely many ways without repeated faces. Then $p(F(\varepsilon))=0$ and $p(F(\alpha\varepsilon))=m$. For $d\ne\varepsilon,\alpha\varepsilon$ a shortest way to $F(\alpha d)$ can be continued across $d$. So $p(F(d))\le p(F(\alpha d))+c(d)$, which means $\delta p(d)\le c(d)$. Let $g=\delta p$ on these darts and $g(\varepsilon)=g(\alpha\varepsilon)=0$. By the first step the sum of $g$ at each vertex different from $s$ and $t$ is $0$, and at $s$ it is $-\delta p(\varepsilon)=p(F(\alpha\varepsilon))-p(F(\varepsilon))=m$. So $g$ is a flow with the value $m$.
+
+  *Step 5.* The largest value of a flow and the smallest length of a way exist and are equal. By the fourth step there are a flow $g$ and a way of the same value and length $m$, and no way is shorter. By the second step no flow has a value larger than $m$. $\blacksquare$
+
+  *Remarks*
+
+  If the auxiliary edge is absent, the common face has to be divided in two parts, one on each side of a line from $s$ to $t$. For a source and a sink on different faces the largest flow is not a distance between two faces, because the shortest closed curves around one of the points have to be considered instead.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.dual
+requires:
+- atom: comb.graphs.genus
+  capability: apply
+  reason: The formula V − E + F = 2 makes two dimensions equal.
+- atom: comb.graphs.maps
+  capability: apply
+  reason: Every dart can be reached from every other one by the two permutations.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The image of a linear map is a quotient by the kernel, so the dimensions of kernel and image add up to
+    that of the space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The circulations are exactly the functions $\delta p$, where $p$ is a real function on the set of the
+    faces.
+  title: Circulations and heights
+- id: s2
+  output: The value of a flow $g$ is at most the length of each way.
+  title: No flow exceeds a way
+  after:
+  - s1
+- id: s3
+  output: Every face can be reached from $F(\varepsilon)$ by crossing edges of darts different from $\varepsilon$
+    and $\alpha\varepsilon$.
+  title: Every face can be reached
+  after:
+  - s1
+- id: s4
+  output: There are a way with the smallest length $m$ and a flow with the value $m$.
+  title: Distances give a flow
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The largest value of a flow and the smallest length of a way exist and are equal.
+  title: The two numbers are equal
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The genus is $0$
+  used_in:
+  - s1
+  note: On other surfaces there are circulations that do not come from heights.
+- hypothesis: The vertices $s$ and $t$ are different
+  used_in:
+  - s3

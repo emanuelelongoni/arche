@@ -1,0 +1,42 @@
+id: x.comb.flows.rounding.solution
+kind: solution
+cluster: comb-flows
+status: draft
+title: The table as a flow in a circle
+gist: The entries flow from rows to columns, and the total flows back.
+body: |-
+  *The answer*
+
+  It is always possible. The numbers of the table, the sums and the total form a circulation whose bounds are the rounded values. A circulation with integer values within these bounds is the new table.
+
+  *The argument*
+
+  *Step 1.* The numbers $a_{ij}$, the sums $R_i$ of the rows, the sums $C_j$ of the columns and the total $A$ form a circulation. Take the points $s,t$, a point $\rho_i$ for each row and a point $\gamma_j$ for each column. Let
+  $$f(s,\rho_i)=R_i,\qquad f(\rho_i,\gamma_j)=a_{ij},\qquad f(\gamma_j,t)=C_j,\qquad f(t,s)=A,$$
+  and let $f$ be $0$ for all other pairs. The balance is $\sum_ja_{ij}-R_i=0$ at $\rho_i$ and $C_j-\sum_ia_{ij}=0$ at $\gamma_j$. It is $\sum_iR_i-A=0$ at $s$ and $A-\sum_jC_j=0$ at $t$. Negative values are allowed for a circulation. For each pair let $l=\lfloor f\rfloor$ and $c=\lceil f\rceil$. Then $l\le f\le c$.
+
+  *Step 2.* There is a table $(b_{ij})$ of integers as required. By [[comb.flows.circulation]] (b) there is a circulation $g$ with integer values and $\lfloor f\rfloor\le g\le\lceil f\rceil$. Let $b_{ij}=g(\rho_i,\gamma_j)$. As $g$ is an integer, it is $\lfloor f\rfloor$ or $\lceil f\rceil$ for each pair. For all other pairs $f=0$, so $g=0$. The balance of $g$ at $\rho_i$ says $\sum_jb_{ij}=g(s,\rho_i)$, which is a rounded value of $R_i$. The balance at $\gamma_j$ says $\sum_ib_{ij}=g(\gamma_j,t)$, a rounded value of $C_j$. The balance at $s$ says $\sum_{i,j}b_{ij}=\sum_ig(s,\rho_i)=g(t,s)$, a rounded value of $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.flows.rounding
+requires:
+- atom: comb.flows.circulation
+  capability: apply
+  reason: Part (b) replaces a circulation with real values by one with integer values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $a_{ij}$, the sums $R_i$ of the rows, the sums $C_j$ of the columns and the total $A$ form
+    a circulation.
+  title: The table is a circulation
+- id: s2
+  output: There is a table $(b_{ij})$ of integers as required.
+  title: Integers instead of real numbers
+  after:
+  - s1

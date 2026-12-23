@@ -1,0 +1,49 @@
+id: comb.flows.false-termination.witness
+kind: witness
+cluster: comb-flows
+status: draft
+title: Amounts that shrink like the golden ratio
+gist: Three small capacities can be used up in turn for ever, and each round sends less than the one before.
+body: |-
+  Let $r=\frac{\sqrt5-1}2$. Then $r+r^2=1$, so $r^k-r^{k+1}=r^{k+2}$ for all $k\ge0$. Take six points $s,t,v_1,v_2,v_3,v_4$ with the capacities
+  $$c(v_2,v_1)=1,\qquad c(v_4,v_3)=r,\qquad c(v_2,v_3)=1,$$
+  and the capacity $5$ for the six pairs $(s,v_1),(s,v_2),(s,v_4),(v_1,t),(v_3,t),(v_4,t)$. All other capacities are $0$.
+
+  We write $e_1,e_2,e_3$ for the three small steps, from $v_2$ to $v_1$, from $v_4$ to $v_3$ and from $v_2$ to $v_3$. We use the paths
+  $$P_1=s,v_4,v_3,v_2,v_1,t,\qquad P_2=s,v_2,v_3,v_4,t,\qquad P_3=s,v_1,v_2,v_3,t.$$
+  The path $P_1$ uses $e_2$ and $e_1$ forwards and $e_3$ backwards. The path $P_2$ uses $e_3$ forwards and $e_2$ backwards. The path $P_3$ uses $e_3$ forwards and $e_1$ backwards.
+
+  First send $1$ along $s,v_2,v_3,t$. Now $e_1,e_2,e_3$ have the room $1,r,0$. This is the case $k=0$ of the state $(r^k,r^{k+1},0)$. In this state use $P_1,P_2,P_1,P_3$ one after the other. The room changes as follows.
+
+  | path | amount | $e_1$ | $e_2$ | $e_3$ |
+  |---|---|---|---|---|
+  | | | $r^k$ | $r^{k+1}$ | $0$ |
+  | $P_1$ | $r^{k+1}$ | $r^{k+2}$ | $0$ | $r^{k+1}$ |
+  | $P_2$ | $r^{k+1}$ | $r^{k+2}$ | $r^{k+1}$ | $0$ |
+  | $P_1$ | $r^{k+2}$ | $0$ | $r^{k+3}$ | $r^{k+2}$ |
+  | $P_3$ | $r^{k+2}$ | $r^{k+2}$ | $r^{k+3}$ | $0$ |
+
+  This is the state for $k+2$. The amounts are the largest possible ones, for two reasons. In each row one of the small steps of the path has exactly this room, and the others have at least this room. For a small step that is used backwards the room is its capacity minus its room forwards. This is $1$ for $e_3$, it is $r$ for $e_2$, and it is $1$ for $e_1$, since the room forwards is $0$ at this moment. The large steps are used only forwards, and in all rounds together one sends at most
+  $$1+2\sum_{i\ge1}r^i=1+\frac{2r}{1-r}=1+\frac2r=2+\sqrt5<4.3.$$
+  So the large steps always have a room of more than $0.7>r$.
+
+  So the process never ends. The values do not even come near to the largest one. They stay below $4.3$, but one can send $5$ along $s,v_1,t$, then $5$ along $s,v_4,t$, and $1$ along $s,v_2,v_3,t$.
+
+  *What is true*
+
+  If all capacities are integers, each amount is an integer, so the value grows by at least $1$ in each round and the process ends. This is the argument in [[comb.order.max-flow]]. For arbitrary capacities the process ends if one always chooses a path with the smallest number of steps, by [[comb.flows.edmonds-karp]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.flows.false-termination
+requires:
+- atom: comb.flows.edmonds-karp
+  capability: apply
+  reason: It says which choice of paths makes the claim true.
+- atom: comb.order.max-flow
+  capability: apply
+  reason: For integer capacities each round gains at least one.
+parts:
+- id: what-is-true
+  title: What is true

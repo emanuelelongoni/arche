@@ -1,0 +1,23 @@
+id: ana.inequalities-two.power-means
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: The means with an exponent
+gist: One family contains the harmonic, geometric, arithmetic and quadratic means, and it increases with the exponent.
+body: |-
+  Let $n\ge1$, let $x_1,\ldots,x_n>0$, and let $w_1,\ldots,w_n>0$ with $w_1+\cdots+w_n=1$. Put
+  $$M_r=\Bigl(\sum_{i=1}^nw_ix_i^r\Bigr)^{1/r}\quad(r\in\mathbb R,\ r\ne0),\qquad M_0=\prod_{i=1}^nx_i^{w_i}.$$
+
+  (a) If $r<s$, then $M_r\le M_s$. Equality holds if and only if $x_1=\cdots=x_n$.
+
+  (b) We have $M_r\to M_0$ for $r\to0$, $M_r\to\max x_i$ for $r\to\infty$ and $M_r\to\min x_i$ for $r\to-\infty$.
+
+  For equal weights $M_{-1}$ is the harmonic, $M_0$ the geometric, $M_1$ the arithmetic and $M_2$ the quadratic mean. For the numbers $1$ and $4$ these are $1.6$, $2$, $2.5$ and $\sqrt{8.5}=2.915\ldots$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know that differentiable functions are continuous, for the limit at the exponent zero.

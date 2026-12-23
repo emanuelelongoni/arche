@@ -1,0 +1,77 @@
+id: ana.inequalities-two.carleman.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Balance the factors before comparing the means
+gist: The terms are multiplied by numbers whose geometric means are known, and then the arithmetic mean is used.
+body: |-
+  *The idea*
+
+  The inequality between the means is sharp only for equal numbers, and the terms of a convergent series are far from equal. For the critical sequence $a_k=\frac1k$ the products $ka_k$ are equal. So the terms are first multiplied by numbers $c_k$ of about the size $ek$.
+
+  *The argument*
+
+  Let $x_k=\bigl(1+\frac1k\bigr)^k$ and $c_k=kx_k=\frac{(k+1)^k}{k^{k-1}}$. The product telescopes: $c_1c_2\cdots c_n=(n+1)^n$.
+
+  *Step 1.* For $n\ge1$ we have $(a_1\cdots a_n)^{1/n}\le\frac1{n(n+1)}\sum_{k=1}^nc_ka_k$. By [[ana.ineq.amgm]]
+  $$(a_1\cdots a_n)^{1/n}=\frac{(c_1a_1\cdots c_na_n)^{1/n}}{n+1}\le\frac1{n+1}\cdot\frac{c_1a_1+\cdots+c_na_n}n.$$
+
+  *Step 2.* The strict inequality holds. We have $\sum_{n\ge k}\frac1{n(n+1)}=\sum_{n\ge k}\bigl(\frac1n-\frac1{n+1}\bigr)=\frac1k$. All terms are nonnegative, so the order of summation may be exchanged, and the first step gives
+  $$\sum_{n=1}^\infty(a_1\cdots a_n)^{1/n}\le\sum_{k=1}^\infty c_ka_k\sum_{n\ge k}\frac1{n(n+1)}=\sum_{k=1}^\infty x_ka_k.$$
+  By [[ana.ineq.exponential-tangent]] $1+\frac1k<e^{1/k}$, so $x_k<e$. Since some $a_k$ is positive, the last sum is less than $e\sum a_k$.
+
+  *Step 3.* For $g_n=\bigl(1\cdot\frac12\cdots\frac1n\bigr)^{1/n}$ we have $\lim_{n\to\infty}ng_n=e$. From $x_k=\frac{c_k}k$ we get $x_1\cdots x_n=\frac{(n+1)^n}{n!}$, so $(n+1)g_n=(x_1\cdots x_n)^{1/n}$. This is at most $e$. By [[ana.series.compound-interest]] the $x_k$ increase, and by [[ana.series.e-limit]] their limit is $e$. For fixed $K$ and $n>K$ the factors with $k>K$ are at least $x_K$, and the others are at least $1$. So
+  $$x_K^{(n-K)/n}\le(n+1)g_n\le e.$$
+  For $n\to\infty$ the left side tends to $x_K$, and $x_K$ is as close to $e$ as we like. So $(n+1)g_n\to e$, and $\frac n{n+1}\to1$.
+
+  *Step 4.* If $C$ is as in the statement, then $C\ge e$. Let $\varepsilon>0$. By the third step there is $K$ with $g_n\ge\frac{e-\varepsilon}n$ for $n>K$. For $N>K$ take $a_n=\frac1n$ for $n\le N$ and $a_n=0$ for $n>N$. With $H_n=1+\frac12+\cdots+\frac1n$ we get
+  $$CH_N\ge\sum_{n=K+1}^Ng_n\ge(e-\varepsilon)(H_N-H_K).$$
+  Divide by $H_N$ and let $N\to\infty$. As $H_N\to\infty$, this gives $C\ge e-\varepsilon$ for every $\varepsilon>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.carleman
+requires:
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Compare the geometric mean of the weighted terms with their arithmetic mean.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Show that $(1+\frac1k)^k$ is less than $e$.
+- atom: ana.series.compound-interest
+  capability: apply
+  reason: Use that the numbers $(1+\frac1k)^k$ increase.
+- atom: ana.series.e-limit
+  capability: apply
+  reason: Know that the numbers $(1+\frac1k)^k$ have the limit $e$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $(a_1\cdots a_n)^{1/n}\le\frac1{n(n+1)}\sum_{k=1}^nc_ka_k$.
+  title: One geometric mean ;
+- id: s2
+  output: The strict inequality holds.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: For $g_n=\bigl(1\cdot\frac12\cdots\frac1n\bigr)^{1/n}$ we have $\lim_{n\to\infty}ng_n=e$.
+  title: The geometric means of the reciprocals ;
+- id: s4
+  output: If $C$ is as in the statement, then $C\ge e$.
+  title: The constant
+  after:
+  - s3
+hypotheses:
+- hypothesis: The numbers $a_n$ are nonnegative and $\sum a_n$ converges.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Some $a_n$ is not $0$.
+  used_in:
+  - s2

@@ -1,0 +1,71 @@
+id: ana.inequalities-two.opial.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Replace the function by its total variation
+gist: The integral of the absolute value grows at least as fast as the function, and its product with its derivative
+  can be integrated.
+body: |-
+  *The idea*
+
+  Let $y(x)=\int_0^x|g|$. Then $|f|\le y$, and $yy'$ is the derivative of $\frac12y^2$. With zeros at both ends one can start from the nearer end, and each half has only the length $\frac h2$.
+
+  *The argument*
+
+  *Step 1.* For $0<a\le h$ we have $\int_0^ay(x)|g(x)|\,dx=\frac12y(a)^2$. The left side is the integral of $|g(t)||g(x)|$ over the triangle $0\le t<x\le a$. By [[ana.measure.fubini]] and symmetry the triangle $x<t$ gives the same number. The diagonal has measure $0$, and the integral over the whole square is $y(a)^2$.
+
+  *Step 2.* For $0<a\le h$ we have $\int_0^a|fg|\,dx\le\frac12y(a)^2\le\frac a2\int_0^ag^2\,dx$. The first inequality follows from $|f|\le y$ and the first step. The second is [[ana.inequalities-two.hoelder]] for $|g|$ and the constant $1$ on $[0,a]$ with $p=q=2$. For $a=h$ this is part (a).
+
+  *Step 3.* The inequality in (b) holds. Use the second step for $a=\frac h2$. If $f(h)=0$, then $f(h-x)=\int_0^x-g(h-t)\,dt$. So the second step also holds for the functions $x\mapsto f(h-x)$ and $x\mapsto-g(h-x)$, and it gives $\int_{h/2}^h|fg|\le\frac h4\int_{h/2}^hg^2$. Add the two inequalities.
+
+  *Step 4.* Equality in (b) holds exactly for $f(x)=c\min(x,h-x)$. For these functions $|g|=|c|$ almost everywhere, so the right side is $\frac{c^2h^2}4$, and the left side is $2c^2\int_0^{h/2}x\,dx=\frac{c^2h^2}4$.
+
+  Conversely suppose equality. Then both inequalities of the second step are equations for $a=\frac h2$, and the same is true for the reflected functions. By the case of equality in [[ana.inequalities-two.hoelder]] $|g|$ is almost everywhere a constant $c_1$ on $[0,\frac h2]$ and a constant $c_2$ on $[\frac h2,h]$. Moreover $\int_0^{h/2}(y-|f|)|g|=0$. If $c_1>0$, then $|f|=y$ almost everywhere on $[0,\frac h2]$. By continuity $|f(\frac h2)|=y(\frac h2)$, that is, $\bigl|\int_0^{h/2}g\bigr|=\int_0^{h/2}|g|$. So $g$ has one sign almost everywhere on $[0,\frac h2]$, and it is a constant $c$ there. If $c_1=0$, this holds with $c=0$. By reflection $g$ is almost everywhere a constant $c'$ on $[\frac h2,h]$. From $f(h)=0$ we get $c'=-c$. So $f(x)=cx$ for $x\le\frac h2$ and $f(x)=c(h-x)$ for $x\ge\frac h2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.opial
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compute the integral over a triangle as half of that over a square.
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: Bound the square of an integral, with the case of equality for $p=2$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<a\le h$ we have $\int_0^ay(x)|g(x)|\,dx=\frac12y(a)^2$.
+  title: Half of a square ;
+- id: s2
+  output: For $0<a\le h$ we have $\int_0^a|fg|\,dx\le\frac12y(a)^2\le\frac a2\int_0^ag^2\,dx$.
+  title: One end
+  after:
+  - s1
+- id: s3
+  output: The inequality in (b) holds.
+  title: Both ends
+  after:
+  - s2
+- id: s4
+  output: Equality in (b) holds exactly for $f(x)=c\min(x,h-x)$.
+  title: Equality
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $g$ is square integrable.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $f(h)=0$.
+  used_in:
+  - s3
+  - s4

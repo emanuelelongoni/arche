@@ -1,0 +1,19 @@
+id: ana.inequalities-two.hilbert
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Hilbert's inequality
+gist: The double series with the coefficients one over m plus n is bounded by the product of two norms.
+body: |-
+  Let $p,q>1$ with $\frac1p+\frac1q=1$. Let $a_1,a_2,\ldots\ge0$ and $b_1,b_2,\ldots\ge0$ be real numbers for which $\sum a_m^p$ and $\sum b_n^q$ converge. Then
+  $$\sum_{m=1}^\infty\sum_{n=1}^\infty\frac{a_mb_n}{m+n}\le\frac\pi{\sin(\pi/p)}\Bigl(\sum_{m=1}^\infty a_m^p\Bigr)^{1/p}\Bigl(\sum_{n=1}^\infty b_n^q\Bigr)^{1/q}.$$
+
+  In particular the double series converges. For $p=q=2$ the constant is $\pi$. The factor $\frac1{m+n}$ alone is not summable: $\sum_n\frac1{m+n}$ diverges for every $m$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.sequence-spaces
+  capability: read
+  reason: Know the norms of sequences.

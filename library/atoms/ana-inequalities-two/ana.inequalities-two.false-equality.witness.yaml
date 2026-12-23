@@ -1,0 +1,36 @@
+id: ana.inequalities-two.false-equality.witness
+kind: witness
+cluster: ana-inequalities-two
+status: draft
+title: The only candidate has an infinite norm
+gist: Equality would force the p-th power of the function to be a multiple of one over x.
+body: |-
+  Let $p>1$ and $q=\frac p{p-1}$, and suppose that $f$ is such a function. The proof of the inequality [[ana.inequalities-two.hardy.proof]] uses one estimate, for each $x>0$:
+  $$F(x)^p\le q^{p-1}x^{(p-1)/q}\int_0^xf(t)^pt^{1/q}\,dt.$$
+  It is multiplied by $x^{-p}$ and integrated over $x$, and all other steps are equations. The integrals are finite. So equality in the result requires equality in the estimate for almost every $x$.
+
+  The estimate is Hölder's inequality on $(0,x)$ for the functions $f(t)t^{1/(pq)}$ and $t^{-1/(pq)}$. The integrals of $f(t)^pt^{1/q}\le x^{1/q}f(t)^p$ and of $t^{-1/p}$ over $(0,x)$ are finite. By [[ana.inequalities-two.hoelder]] equality gives numbers $\alpha,\beta\ge0$, not both $0$, with $\alpha f(t)^pt^{1/q}=\beta t^{-1/p}$ for almost all $t<x$. Here $\alpha\ne0$, since $t^{-1/p}>0$. With $c=\frac\beta\alpha$ we get
+  $$f(t)^p=\frac ct\qquad\text{for almost all }t\in(0,x).$$
+  If $c>0$, then $\int_0^xf^p=\infty$. So $c=0$, and $f=0$ almost everywhere on $(0,x)$. This holds for arbitrarily large $x$, so $\int_0^\infty f^p=0$, against the assumption.
+
+  *What is true*
+
+  The inequality is strict for every $f$ with $0<\int f^p<\infty$. The constant is still the best possible. It is approached by restrictions of $x^{-1/p}$ to longer and longer intervals, and these have no limit in the space of functions with finite norm.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.inequalities-two.false-equality
+requires:
+- atom: ana.inequalities-two.false-equality
+  capability: read
+  reason: Test the claim by following the cases of equality.
+- atom: ana.inequalities-two.hardy.proof
+  capability: read
+  reason: Find the only inequality in the proof.
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: Use the condition for equality.
+parts:
+- id: what-is-true
+  title: What is true

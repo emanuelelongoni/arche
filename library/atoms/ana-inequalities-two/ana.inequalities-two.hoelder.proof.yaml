@@ -1,0 +1,66 @@
+id: ana.inequalities-two.hoelder.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Integrate the inequality for two numbers
+gist: After scaling, the inequality between a weighted geometric and arithmetic mean holds at every point.
+body: |-
+  *The idea*
+
+  Both sides are multiplied by the same factor if $f$ or $g$ is scaled. For functions of norm $1$ the inequality follows from one for numbers. An integral of a nonnegative function is $0$ only if the function is $0$ almost everywhere, and this gives the case of equality.
+
+  *The argument*
+
+  *Step 1.* For real $s,t\ge0$ we have $s^{1/p}t^{1/q}\le\frac sp+\frac tq$, with equality if and only if $s=t$. For $s,t>0$ this is $M_0\le M_1$ in [[ana.inequalities-two.power-means]] for the numbers $s,t$ with the weights $\frac1p,\frac1q$. If $s$ or $t$ is $0$, the left side is $0$. Then the right side is $0$ only for $s=t=0$.
+
+  *Step 2.* If $\int f^p=0$ or $\int g^q=0$, then both sides are $0$, and numbers $\alpha,\beta$ as in the statement exist. In the first case $f=0$ almost everywhere, so $fg=0$ almost everywhere, and $\alpha=1$, $\beta=0$ are possible. The second case is the same with $\alpha=0$, $\beta=1$.
+
+  *Step 3.* If $\int f^p=\int g^q=1$, then $\int fg\le1$, with equality if and only if $f^p=g^q$ almost everywhere. By the first step for $s=f(x)^p$ and $t=g(x)^q$ the function $d=\frac1pf^p+\frac1qg^q-fg$ is nonnegative, and $\int d=\frac1p+\frac1q-\int fg=1-\int fg$. This is $0$ if and only if $d=0$ almost everywhere, which means $f^p=g^q$ almost everywhere.
+
+  *Step 4.* The statement holds if $A=\int f^p$ and $B=\int g^q$ are positive. Use the third step for $A^{-1/p}f$ and $B^{-1/q}g$. It gives the inequality, with equality if and only if $\frac1Af^p=\frac1Bg^q$ almost everywhere. So equality gives $\alpha=\frac1A$ and $\beta=\frac1B$. Conversely let $\alpha f^p=\beta g^q$ almost everywhere, with $\alpha,\beta$ not both $0$. Integration gives $\alpha A=\beta B$, so both numbers are positive, and division gives $\frac1Af^p=\frac1Bg^q$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.hoelder
+requires:
+- atom: ana.inequalities-two.power-means
+  capability: apply
+  reason: Compare the geometric with the arithmetic mean of two numbers, and settle equality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For real $s,t\ge0$ we have $s^{1/p}t^{1/q}\le\frac sp+\frac tq$, with equality if and only if $s=t$.
+  title: Two numbers ;
+- id: s2
+  output: If $\int f^p=0$ or $\int g^q=0$, then both sides are $0$, and numbers $\alpha,\beta$ as in the statement
+    exist.
+  title: One function vanishes ;
+- id: s3
+  output: If $\int f^p=\int g^q=1$, then $\int fg\le1$, with equality if and only if $f^p=g^q$ almost everywhere.
+  title: Both norms are one
+  after:
+  - s1
+- id: s4
+  output: The statement holds if $A=\int f^p$ and $B=\int g^q$ are positive.
+  title: Scaling
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\frac1p+\frac1q=1$ with $p,q>1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The integrals of $f^p$ and $g^q$ are finite.
+  used_in:
+  - s3
+  - s4
+- hypothesis: The functions are nonnegative.
+  used_in:
+  - s1
+  - s2

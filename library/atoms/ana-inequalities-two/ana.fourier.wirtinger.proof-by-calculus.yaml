@@ -1,0 +1,87 @@
+id: ana.fourier.wirtinger.proof-by-calculus
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Complete a square with the cotangent
+gist: Between two suitable zeros the difference of the two integrals is the integral of a square.
+body: |-
+  *The idea*
+
+  For $s(x)=\sin2\pi x$ equality holds, and $s'=2\pi s\cot2\pi x$. For another function $w$ integrate the square of $w'-2\pi w\cot2\pi x$. The cotangent has two poles in each period, so $w$ has to vanish at two points at the distance $\frac12$. A constant can be subtracted from the function to reach this.
+
+  *The argument*
+
+  Let first $f=u$ be real, and put $k=2\pi$.
+
+  *Step 1.* There is a real $z$ with $u(z)=u(z+\frac12)$. The function $d(x)=u(x)-u(x+\frac12)$ is continuous, and $d(x+\frac12)=-d(x)$ by periodicity. So $0$ lies between $d(0)$ and $d(\frac12)$. Use [[ana.cont.intermediate]].
+
+  *Step 2.* Let $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$. For $J=(z,z+\frac12)$ and for $J=(z+\frac12,z+1)$ we have
+  $$\int_J\bigl(w'^2-k^2w^2\bigr)dx=\int_J\bigl(w'-kw\kappa\bigr)^2dx.$$
+  On $J$ we have $\kappa'=-k(1+\kappa^2)$, and so
+  $$\bigl(w'-kw\kappa\bigr)^2=w'^2-k^2w^2-k\bigl(w^2\kappa\bigr)'.$$
+  Integrate over a closed interval inside $J$ with [[ana.integral.fundamental-two]] and let its ends tend to those of $J$. The function $w$ is $0$ at the ends of $J$. Since $w'$ is bounded, $|w(x)|$ is at most a constant times the distance $\delta$ from $x$ to the nearer end. As $|\kappa(x)|$ is at most a constant times $\frac1\delta$, the function $w^2\kappa$ tends to $0$, and $w\kappa$ is bounded. So the limit of the integrals exists and is the stated equation.
+
+  *Step 3.* We have $\int_0^1u'^2\,dx\ge k^2\int_0^1u^2\,dx+k^2b^2$. Add the second step for the two intervals. By periodicity the integrals over $[z,z+1]$ are those over $[0,1]$. So $\int_0^1w'^2\ge k^2\int_0^1w^2$. Here $w'=u'$, and $\int_0^1w^2=\int_0^1u^2+b^2$ because $\int_0^1u=0$.
+
+  *Step 4.* If $\int_0^1u'^2=k^2\int_0^1u^2$, then $u(x)=A\sin2\pi(x-z)$ with a real number $A$. By the third step $b=0$, so $w=u$, and the squares in the second step have the integral $0$. They are continuous, so $u'=ku\kappa$ on both intervals. Therefore the quotient of $u$ and $\sin k(x-z)$ has the derivative $0$ on each of them. By [[ana.deriv.sign]] it is a constant $A$ on the first and $A'$ on the second. The derivative of $u$ at $z+\frac12$ is $-kA$ from the left and $-kA'$ from the right. So $A=A'$.
+
+  *Step 5.* The statement holds for complex $f$. Write $f=u+iv$ with real $u$ and $v$. Both satisfy the hypotheses, and $|f|^2=u^2+v^2$, $|f'|^2=u'^2+v'^2$. Add the inequalities of the third step. Equality for $f$ gives equality for $u$ and for $v$. By the fourth step both are combinations of $e^{2\pi ix}$ and $e^{-2\pi ix}$, and so is $f$. Conversely let $f(x)=ae^{2\pi ix}+be^{-2\pi ix}$ with complex $a$ and $b$. Then $f'(x)=2\pi i\bigl(ae^{2\pi ix}-be^{-2\pi ix}\bigr)$. The mixed products have the integral $0$, so $\int_0^1|f|^2=|a|^2+|b|^2$ and $\int_0^1|f'|^2=4\pi^2(|a|^2+|b|^2)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier.wirtinger
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find two points at distance one half with the same value.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Integrate a derivative over the inner part of each half period.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Conclude that a quotient with derivative zero is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a real $z$ with $u(z)=u(z+\frac12)$.
+  title: Two equal values at half a period ;
+- id: s2
+  output: Let $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$.
+  title: The square
+  after:
+  - s1
+- id: s3
+  output: We have $\int_0^1u'^2\,dx\ge k^2\int_0^1u^2\,dx+k^2b^2$.
+  title: The inequality for real functions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $\int_0^1u'^2=k^2\int_0^1u^2$, then $u(x)=A\sin2\pi(x-z)$ with a real number $A$.
+  title: Equality for real functions
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The statement holds for complex $f$.
+  title: Complex functions
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $f$ has a continuous derivative.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $f$ has the period $1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\int_0^1f\,dx=0$.
+  used_in:
+  - s3

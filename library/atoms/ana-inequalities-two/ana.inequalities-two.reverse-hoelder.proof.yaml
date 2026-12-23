@@ -1,0 +1,55 @@
+id: ana.inequalities-two.reverse-hoelder.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Move one factor to the other side
+gist: The usual inequality for the exponent one over p, applied to a product that is the p-th power of f.
+body: |-
+  *The idea*
+
+  Write $f^p=(fg)^p\cdot g^{-p}$. The first factor has the finite norm $\int fg$ for the exponent $\frac1p$, which is greater than $1$.
+
+  *The argument*
+
+  *Step 1.* We have
+  $$\int f^p\,d\mu\le\Bigl(\int fg\,d\mu\Bigr)^p\Bigl(\int g^q\,d\mu\Bigr)^{1-p}.$$
+  The exponents $P=\frac1p$ and $Q=\frac1{1-p}$ are greater than $1$, and $\frac1P+\frac1Q=1$. Let $F=(fg)^p$ and $G=g^{-p}$. Then $FG=f^p$, $F^P=fg$ and $G^Q=g^{-p/(1-p)}=g^q$. Use [[ana.inequalities-two.hoelder]] for $F$, $G$, $P$ and $Q$.
+
+  *Step 2.* The integral of $f^p$ is finite, and the reversed inequality holds. The right side of the first step is finite. Take the power $\frac1p$ of both sides. As $\frac{1-p}p=-\frac1q$,
+  $$\Bigl(\int f^p\,d\mu\Bigr)^{1/p}\le\int fg\,d\mu\cdot\Bigl(\int g^q\,d\mu\Bigr)^{-1/q}.$$
+  Multiply by the positive number $\bigl(\int g^q\,d\mu\bigr)^{1/q}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.reverse-hoelder
+requires:
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: Bound the integral of $f^p$ by those of $fg$ and $g^q$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int f^p\,d\mu\le\Bigl(\int fg\,d\mu\Bigr)^p\Bigl(\int g^q\,d\mu\Bigr)^{1-p}$.
+  title: The usual inequality ;
+- id: s2
+  output: The integral of $f^p$ is finite, and the reversed inequality holds.
+  title: Solve for the product
+  after:
+  - s1
+hypotheses:
+- hypothesis: $0<p<1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $g$ is positive.
+  used_in:
+  - s1
+- hypothesis: The integrals of $fg$ and $g^q$ are finite, and the second is positive.
+  used_in:
+  - s1
+  - s2

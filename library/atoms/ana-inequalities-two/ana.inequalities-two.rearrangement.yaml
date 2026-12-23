@@ -1,0 +1,30 @@
+id: ana.inequalities-two.rearrangement
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Both bounds for sums of products
+gist: Opposite order gives the least sum of products and equal order the greatest, and all cases of equality are
+  known.
+body: |-
+  Let $n\ge1$, let $a_1\le\cdots\le a_n$ and $b_1\le\cdots\le b_n$ be real numbers, and let $\sigma$ be a permutation of $\{1,\ldots,n\}$.
+
+  (a) We have
+  $$\sum_{i=1}^na_ib_{n+1-i}\le\sum_{i=1}^na_ib_{\sigma(i)}\le\sum_{i=1}^na_ib_i.$$
+
+  (b) The second inequality is an equation if and only if there are no $i,j$ with $a_i<a_j$ and $b_{\sigma(i)}>b_{\sigma(j)}$.
+
+  (c) The first inequality is an equation if and only if there are no $i,j$ with $a_i<a_j$ and $b_{\sigma(i)}<b_{\sigma(j)}$.
+
+  For $a=b=(1,2,3)$ the six sums are $10,11,11,13,13,14$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.rearrangement
+  capability: read
+  reason: Know the upper bound, which is completed here.
+relations:
+- relation: generalises
+  target: ana.ineq.rearrangement
+  reason: The lower bound and the cases of equality are added.

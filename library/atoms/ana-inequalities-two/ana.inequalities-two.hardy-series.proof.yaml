@@ -1,0 +1,79 @@
+id: ana.inequalities-two.hardy-series.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: A telescoping sum of powers of averages
+gist: The averages satisfy an inequality whose error terms cancel from one index to the next.
+body: |-
+  *The idea*
+
+  Express $a_n$ by the averages: $a_n=n\alpha_n-(n-1)\alpha_{n-1}$. Then the difference of $\alpha_n^p$ and a multiple of $\alpha_n^{p-1}a_n$ is bounded by a difference of consecutive terms, which can be summed.
+
+  *The argument*
+
+  Let $q=\frac p{p-1}$ and $\alpha_0=0$.
+
+  *Step 1.* For $n\ge1$ we have
+  $$\alpha_n^p-q\alpha_n^{p-1}a_n\le\frac{(n-1)\alpha_{n-1}^p-n\alpha_n^p}{p-1}.$$
+  By [[ana.ineq.young]] for $\alpha_{n-1}$ and $\alpha_n^{p-1}$ we have $\alpha_n^{p-1}\alpha_{n-1}\le\frac1p\alpha_{n-1}^p+\frac1q\alpha_n^p$. Insert $a_n=n\alpha_n-(n-1)\alpha_{n-1}$ and use $\frac qp=\frac1{p-1}$:
+  $$\alpha_n^p-q\alpha_n^{p-1}a_n=(1-qn)\alpha_n^p+q(n-1)\alpha_n^{p-1}\alpha_{n-1}\le(1-qn+n-1)\alpha_n^p+\frac{n-1}{p-1}\alpha_{n-1}^p.$$
+  Here $n-qn=-\frac n{p-1}$.
+
+  *Step 2.* For $N\ge1$ we have $\sum_{n\le N}\alpha_n^p\le q\sum_{n\le N}\alpha_n^{p-1}a_n$. Sum the first step over $n\le N$. The right sides add up to $-\frac{N\alpha_N^p}{p-1}\le0$.
+
+  *Step 3.* Part (a) holds. Let $S=\sum_{n\le N}\alpha_n^p$. By the second step and [[ana.ineq.holder]], since $(p-1)q=p$,
+  $$S\le q\Bigl(\sum_{n\le N}a_n^p\Bigr)^{1/p}S^{1/q}.$$
+  If $S>0$, divide by $S^{1/q}$ and take the $p$-th power. In every case $S\le q^p\sum_{n\le N}a_n^p\le q^p\sum_{n=1}^\infty a_n^p$. This holds for all $N$.
+
+  *Step 4.* Part (b) holds. Let $N>K\ge1$ be integers, and let $a_n=n^{-1/p}$ for $n\le N$ and $a_n=0$ for $n>N$. Let $H_n=1+\frac12+\cdots+\frac1n$. Then $\sum a_n^p=H_N$. Since $x^{-1/p}$ is decreasing, for $K<n\le N$
+  $$\alpha_n\ge\frac1n\int_1^nx^{-1/p}dx=\frac{q(n^{1/q}-1)}n=qn^{-1/p}\bigl(1-n^{-1/q}\bigr)\ge qn^{-1/p}\bigl(1-K^{-1/q}\bigr).$$
+  So $CH_N\ge q^p(1-K^{-1/q})^p(H_N-H_K)$. Divide by $H_N$ and let $N\to\infty$. As $H_N\to\infty$, this gives $C\ge q^p(1-K^{-1/q})^p$. Let $K\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.hardy-series
+requires:
+- atom: ana.ineq.young
+  capability: apply
+  reason: Separate the averages with the indices $n$ and $n-1$.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the sum of products of powers of averages with the terms of the sequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $\alpha_n^p-q\alpha_n^{p-1}a_n\le\frac{(n-1)\alpha_{n-1}^p-n\alpha_n^p}{p-1}$.
+  title: One index ;
+- id: s2
+  output: For $N\ge1$ we have $\sum_{n\le N}\alpha_n^p\le q\sum_{n\le N}\alpha_n^{p-1}a_n$.
+  title: The first N indices
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The inequality
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The constant ;
+hypotheses:
+- hypothesis: $p>1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The numbers $a_n$ are nonnegative.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\sum a_n^p$ converges.
+  used_in:
+  - s3

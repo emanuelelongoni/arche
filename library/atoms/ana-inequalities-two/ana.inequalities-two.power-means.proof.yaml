@@ -1,0 +1,81 @@
+id: ana.inequalities-two.power-means.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Compare first with the exponent zero
+gist: Tangent lines give both comparisons, and reciprocals exchange positive and negative exponents.
+body: |-
+  *The idea*
+
+  A convex function lies above its tangents, and it touches a tangent only once if it is strictly convex. The exponential function compares $M_r$ with $M_0$, and a power function compares two positive exponents.
+
+  *The argument*
+
+  *Step 1.* We have $M_r<M_0$ for $r<0$ and $M_0<M_r$ for $r>0$, unless all $x_i$ are equal. Put $u_i=r\ln(x_i/M_0)$. By the definition of $M_0$ we have $\sum w_iu_i=0$. By [[ana.ineq.exponential-tangent]]
+  $$\sum_iw_i\Bigl(\frac{x_i}{M_0}\Bigr)^r=\sum_iw_ie^{u_i}\ge\sum_iw_i(1+u_i)=1,$$
+  with equality only if all $u_i$ are $0$, that is, if all $x_i$ are $M_0$. So $\sum w_ix_i^r>M_0^r$ if the $x_i$ are not all equal. Taking the power $\frac1r$ keeps the inequality for $r>0$ and reverses it for $r<0$.
+
+  *Step 2.* We have $M_r<M_s$ for $0<r<s$, unless all $x_i$ are equal. Let $p=\frac sr>1$. For $z>0$ the function $h(z)=z^p-1-p(z-1)$ has the derivative $p(z^{p-1}-1)$, which is negative for $z<1$ and positive for $z>1$. By [[ana.deriv.sign]] $h(z)>h(1)=0$ for $z\ne1$. Use this for $z_i=(x_i/M_r)^r$. Since $\sum w_iz_i=1$,
+  $$\sum_iw_i\Bigl(\frac{x_i}{M_r}\Bigr)^s=\sum_iw_iz_i^p\ge1+p\sum_iw_i(z_i-1)=1,$$
+  with equality only if all $z_i$ are $1$. Take the power $\frac1s$.
+
+  *Step 3.* Part (a) holds. If all $x_i$ are equal to $x$, then $M_r=x$ for every $r$. Suppose that they are not all equal. The first two steps settle $r<0\le s$, $r\le0<s$ and $0<r<s$. For $r<s<0$ let $M'_t$ be the means of the numbers $\frac1{x_i}$ with the same weights. Then $M_t=\frac1{M'_{-t}}$ for $t\ne0$. As $0<-s<-r$, the second step gives $M'_{-s}<M'_{-r}$, and so $M_r<M_s$.
+
+  *Step 4.* We have $M_r\to M_0$ for $r\to0$. Let $\varphi(r)=\ln\sum_iw_ix_i^r$. Then $\varphi(0)=0$ and $\varphi'(0)=\sum_iw_i\ln x_i=\ln M_0$. By the definition of the derivative [[ana.deriv.derivative]] $\ln M_r=\frac{\varphi(r)-\varphi(0)}r\to\ln M_0$. The exponential function is continuous.
+
+  *Step 5.* We have $M_r\to\max x_i$ for $r\to\infty$ and $M_r\to\min x_i$ for $r\to-\infty$. Let $x_m$ be the greatest of the numbers. For $r>0$
+  $$w_mx_m^r\le\sum_iw_ix_i^r\le x_m^r,\qquad\text{so}\qquad w_m^{1/r}x_m\le M_r\le x_m,$$
+  and $w_m^{1/r}\to1$ for $r\to\infty$. For the second limit use $M_{-r}=\frac1{M'_r}$, with the means $M'_r$ of the reciprocals, and $\max\frac1{x_i}=\frac1{\min x_i}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.power-means
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Compare the mean of exponentials with the exponential of the mean.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Find the least value of a power minus a linear function.
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Read the limit at exponent zero as a derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $M_r<M_0$ for $r<0$ and $M_0<M_r$ for $r>0$, unless all $x_i$ are equal.
+  title: Comparison with the geometric mean ;
+- id: s2
+  output: We have $M_r<M_s$ for $0<r<s$, unless all $x_i$ are equal.
+  title: Two positive exponents ;
+- id: s3
+  output: Part (a) holds.
+  title: Any two exponents
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $M_r\to M_0$ for $r\to0$.
+  title: The exponent tends to zero ;
+- id: s5
+  output: We have $M_r\to\max x_i$ for $r\to\infty$ and $M_r\to\min x_i$ for $r\to-\infty$.
+  title: The exponent tends to infinity ;
+hypotheses:
+- hypothesis: All $x_i$ are positive.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: The weights are positive and have the sum $1$.
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5

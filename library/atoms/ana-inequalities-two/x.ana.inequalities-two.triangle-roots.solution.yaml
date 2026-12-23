@@ -1,0 +1,57 @@
+id: x.ana.inequalities-two.triangle-roots.solution
+kind: solution
+cluster: ana-inequalities-two
+status: draft
+title: One list majorises the other
+gist: The numbers under the roots on the left majorise the sides, and the square root is concave.
+body: |-
+  *The answer*
+
+  The inequality holds for every triangle, with equality exactly for the equilateral triangles.
+
+  *The argument*
+
+  Both sides are symmetric in $a,b,c$. So let $a\ge b\ge c$. Put $y=(a+b-c,\ a+c-b,\ b+c-a)$ and $x=(a,b,c)$. The coordinates of $y$ are positive.
+
+  *Step 1.* The list $y$ majorises $x$. Both lists are in decreasing order and have the sum $a+b+c$. We have $a+b-c\ge a$, and the sum of the first two coordinates of $y$ is $2a\ge a+b$.
+
+  *Step 2.* The inequality holds. By [[lin.inequalities.majorisation]] there is a doubly stochastic matrix $D=(d_{ij})$ with $x_i=\sum_jd_{ij}y_j$. The function $t\mapsto-\sqrt t$ is convex on $(0,\infty)$, so $\sqrt{x_i}\ge\sum_jd_{ij}\sqrt{y_j}$ by [[ana.ineq.jensen]]. Sum over $i$. The column sums of $D$ are $1$, so the right side becomes $\sum_j\sqrt{y_j}$.
+
+  *Step 3.* Equality holds if and only if $a=b=c$. For $a=b=c$ both sides are $3\sqrt a$. For the converse use that $(\sqrt s+\sqrt t)^2\le2(s+t)$ for $s,t>0$, with equality only for $s=t$. This gives
+  $$\sqrt{a+b-c}+\sqrt{a+c-b}\le2\sqrt a$$
+  and two similar inequalities for $2\sqrt b$ and $2\sqrt c$. Their sum is twice the inequality of the problem. So equality there requires equality in all three. The first requires $b=c$, and the second requires $a=c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.inequalities-two.triangle-roots
+requires:
+- atom: lin.inequalities.majorisation
+  capability: apply
+  reason: Write the sides as averages of the numbers on the left.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Use that the negative of the square root is convex.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The list $y$ majorises $x$.
+  title: The majorisation ;
+- id: s2
+  output: The inequality holds.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: Equality holds if and only if $a=b=c$.
+  title: Equality ;
+hypotheses:
+- hypothesis: $a,b,c$ are the sides of a triangle.
+  used_in:
+  - s2
+  - s3
+  note: They make the three numbers on the left positive.

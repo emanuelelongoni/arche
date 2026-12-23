@@ -1,0 +1,64 @@
+id: ana.inequalities-two.hardy.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Distribute a power of the variable over two factors
+gist: A small power of the variable is inserted before Hölder's inequality, and then the order of integration is
+  exchanged.
+body: |-
+  *The idea*
+
+  If $f(t)=t^{-1/p}$, the average on $(0,x)$ is exactly $qx^{-1/p}$. This function has an infinite norm, but it tells which power has to be inserted, and its restrictions to bounded intervals show that the constant cannot be improved.
+
+  *The argument*
+
+  *Step 1.* For every $x>0$ we have $F(x)^p\le q^{p-1}x^{(p-1)/q}\int_0^xf(t)^pt^{1/q}dt$. If the integral on the right is infinite, there is nothing to prove. Otherwise write $f(t)=f(t)t^{1/(pq)}\cdot t^{-1/(pq)}$. By [[ana.inequalities-two.hoelder]] on $(0,x)$
+  $$F(x)\le\Bigl(\int_0^xf(t)^pt^{1/q}dt\Bigr)^{1/p}\Bigl(\int_0^xt^{-1/p}dt\Bigr)^{1/q},\qquad\int_0^xt^{-1/p}dt=qx^{1/q}.$$
+  Take the $p$-th power and use $\frac pq=p-1$.
+
+  *Step 2.* Part (a) holds. We have $\frac{p-1}q-p=-1-\frac1q$, because $\frac pq=p-1$ and $\frac1p=1-\frac1q$ give $\frac{p-1}q=p-1-\frac1q$. By the first step and [[ana.measure.fubini]]
+  $$\int_0^\infty\frac{F(x)^p}{x^p}\,dx\le q^{p-1}\int_0^\infty f(t)^pt^{1/q}\Bigl(\int_t^\infty x^{-1-1/q}dx\Bigr)dt=q^p\int_0^\infty f(t)^p\,dt,$$
+  since the inner integral is $qt^{-1/q}$.
+
+  *Step 3.* Part (b) holds. Let $R>K>1$, and let $f(x)=x^{-1/p}$ for $1\le x\le R$ and $f(x)=0$ for all other $x$. Then $\int f^p=\ln R$. For $K\le x\le R$
+  $$\frac{F(x)}x=\frac{q(x^{1/q}-1)}x=qx^{-1/p}\bigl(1-x^{-1/q}\bigr)\ge qx^{-1/p}\bigl(1-K^{-1/q}\bigr).$$
+  So $C\ln R\ge q^p(1-K^{-1/q})^p(\ln R-\ln K)$. Divide by $\ln R$ and let $R\to\infty$ with $K$ fixed. This gives $C\ge q^p(1-K^{-1/q})^p$. Now let $K\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.hardy
+requires:
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: Separate $f$ from the inserted power on the interval from $0$ to $x$.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate first over $x$ and then over $t$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x>0$ we have $F(x)^p\le q^{p-1}x^{(p-1)/q}\int_0^xf(t)^pt^{1/q}dt$.
+  title: A bound at one point ;
+- id: s2
+  output: Part (a) holds.
+  title: Integrate over all points
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Functions close to a forbidden one ;
+hypotheses:
+- hypothesis: $p>1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ is measurable and nonnegative.
+  used_in:
+  - s1
+  - s2

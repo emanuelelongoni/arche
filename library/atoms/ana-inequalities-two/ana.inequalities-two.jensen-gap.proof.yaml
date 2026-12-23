@@ -1,0 +1,61 @@
+id: ana.inequalities-two.jensen-gap.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Subtract a parabola
+gist: The function minus a suitable multiple of the square is still convex.
+body: |-
+  *The idea*
+
+  The gap depends linearly on the function, and for $x^2$ it is exactly the variance.
+
+  *The argument*
+
+  For a function $\varphi:I\to\mathbb R$ let $G(\varphi)=\sum_iw_i\varphi(x_i)-\varphi(\bar x)$. This is linear in $\varphi$. The point $\bar x$ lies in $I$ by [[ana.ineq.jensen]].
+
+  *Step 1.* For $\varphi(x)=x^2$ we have $G(\varphi)=V$. Expand the square: $V=\sum_iw_ix_i^2-2\bar x\sum_iw_ix_i+\bar x^2=\sum_iw_ix_i^2-\bar x^2$.
+
+  *Step 2.* We have $G(f)\ge\frac m2V$. The function $f(x)-\frac m2x^2$ has the second derivative $f''(x)-m\ge0$. By [[ana.deriv.convex]] it is convex, and by [[ana.ineq.jensen]] its gap is at least $0$. By linearity and the first step this gap is $G(f)-\frac m2V$.
+
+  *Step 3.* We have $G(f)\le\frac M2V$. The function $\frac M2x^2-f(x)$ has the second derivative $M-f''(x)\ge0$. So it is convex, and its gap $\frac M2V-G(f)$ is at least $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.jensen-gap
+requires:
+- atom: ana.deriv.convex
+  capability: apply
+  reason: Recognise convexity from the second derivative.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Use the inequality for the two corrected functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\varphi(x)=x^2$ we have $G(\varphi)=V$.
+  title: The gap of the square ;
+- id: s2
+  output: We have $G(f)\ge\frac m2V$.
+  title: The lower bound
+  after:
+  - s1
+- id: s3
+  output: We have $G(f)\le\frac M2V$.
+  title: The upper bound
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m\le f''\le M$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The weights are nonnegative and have the sum $1$.
+  used_in:
+  - s1
+  - s2
+  - s3

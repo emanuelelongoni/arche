@@ -1,0 +1,55 @@
+id: ana.inequalities-two.rearrangement.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Exchange a bad pair, and change signs
+gist: An exchange raises the sum strictly, and the lower bound is the upper bound for the negative numbers.
+body: |-
+  *The idea*
+
+  If the sum has the greatest possible value, no exchange of two terms can raise it. This gives the condition for equality. It is also sufficient, because then both lists can be sorted at the same time.
+
+  *The argument*
+
+  *Step 1.* If $a_i<a_j$ and $b_{\sigma(i)}>b_{\sigma(j)}$ for some $i,j$, then $\sum_ka_kb_{\sigma(k)}<\sum_ka_kb_k$. Let $\sigma'$ be the permutation that agrees with $\sigma$ except that the values at $i$ and $j$ are exchanged. Then
+  $$\sum_ka_kb_{\sigma'(k)}-\sum_ka_kb_{\sigma(k)}=(a_j-a_i)\bigl(b_{\sigma(i)}-b_{\sigma(j)}\bigr)>0,$$
+  and the sum for $\sigma'$ is at most $\sum_ka_kb_k$ by [[ana.ineq.rearrangement]].
+
+  *Step 2.* If there are no such $i,j$, then $\sum_ka_kb_{\sigma(k)}=\sum_ka_kb_k$. List the indices as $\tau(1),\ldots,\tau(n)$ by increasing $a_i$, and indices with equal $a_i$ by increasing $b_{\sigma(i)}$. Then the numbers $a_{\tau(k)}$ increase with $k$. The numbers $b_{\sigma(\tau(k))}$ also increase: for $k<l$ either $a_{\tau(k)}=a_{\tau(l)}$, and the choice of the list decides, or $a_{\tau(k)}<a_{\tau(l)}$, and the hypothesis applies. An increasing list with the same entries as $a_1,\ldots,a_n$ is this list. So $a_{\tau(k)}=a_k$ and $b_{\sigma(\tau(k))}=b_k$ for all $k$, and the two sums have the same terms.
+
+  *Step 3.* Parts (a), (b) and (c) hold. The upper bound in (a) is [[ana.ineq.rearrangement]], and (b) is the first two steps. For the lower bound let $b'_i=-b_{n+1-i}$. These numbers increase, and $-b_{\sigma(i)}=b'_{\sigma'(i)}$ with the permutation $\sigma'(i)=n+1-\sigma(i)$. The upper bound for $a$, $b'$ and $\sigma'$ is
+  $$-\sum_ia_ib_{\sigma(i)}\le-\sum_ia_ib_{n+1-i}.$$
+  By (b) equality holds if and only if there are no $i,j$ with $a_i<a_j$ and $-b_{\sigma(i)}>-b_{\sigma(j)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.rearrangement
+requires:
+- atom: ana.ineq.rearrangement
+  capability: apply
+  reason: Use the upper bound for every permutation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a_i<a_j$ and $b_{\sigma(i)}>b_{\sigma(j)}$ for some $i,j$, then $\sum_ka_kb_{\sigma(k)}<\sum_ka_kb_k$.
+  title: A bad pair prevents equality ;
+- id: s2
+  output: If there are no such $i,j$, then $\sum_ka_kb_{\sigma(k)}=\sum_ka_kb_k$.
+  title: Without a bad pair there is equality ;
+- id: s3
+  output: Parts (a), (b) and (c) hold.
+  title: The lower bound
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Both lists increase.
+  used_in:
+  - s1
+  - s2
+  - s3

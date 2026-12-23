@@ -1,0 +1,25 @@
+id: ana.inequalities-two.opial
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Opial's inequality
+gist: If a function vanishes at both ends, the integral of its product with its derivative is controlled by the
+  derivative alone.
+body: |-
+  Let $h>0$, and let $g:[0,h]\to\mathbb R$ be measurable with $\int_0^hg^2\,dx<\infty$. Let $f(x)=\int_0^xg(t)\,dt$.
+
+  (a) We have $\int_0^h|f(x)g(x)|\,dx\le\frac h2\int_0^hg(x)^2\,dx$.
+
+  (b) If also $f(h)=0$, then
+  $$\int_0^h|f(x)g(x)|\,dx\le\frac h4\int_0^hg(x)^2\,dx.$$
+  Equality holds in (b) if and only if there is a real number $c$ with $f(x)=c\min(x,h-x)$ for all $x\in[0,h]$.
+
+  By [[ana.lebesgue.absolutely-continuous]] the functions $f$ are the absolutely continuous functions with $f(0)=0$ and a square integrable derivative, and $g=f'$ almost everywhere. In particular the inequalities hold with $g=f'$ if $f$ has a continuous derivative and $f(0)=0$. Then equality in (b) holds only for $f=0$, because the graph of $c\min(x,h-x)$ has a corner for $c\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.absolutely-continuous
+  capability: read
+  reason: Know which functions are integrals of their derivatives.

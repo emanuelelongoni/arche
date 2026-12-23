@@ -1,0 +1,21 @@
+id: ana.inequalities-two.jensen-gap
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: The gap in Jensen's inequality
+gist: Bounds for the second derivative turn Jensen's inequality into an estimate from both sides by the variance.
+body: |-
+  Let $I$ be an open interval, and let $f:I\to\mathbb R$ be twice differentiable with $m\le f''(x)\le M$ for all $x\in I$, where $m$ and $M$ are real numbers. Let $n\ge1$, let $x_1,\ldots,x_n\in I$, and let $w_1,\ldots,w_n\ge0$ with $w_1+\cdots+w_n=1$. Put
+  $$\bar x=\sum_{i=1}^nw_ix_i,\qquad V=\sum_{i=1}^nw_i(x_i-\bar x)^2.$$
+  Then
+  $$\frac m2V\le\sum_{i=1}^nw_if(x_i)-f(\bar x)\le\frac M2V.$$
+
+  The numbers $m$ and $M$ may be negative. For $f(x)=x^2$ and $m=M=2$ both inequalities are equations. The logarithm gives an example with numbers. Let $f(x)=-\ln x$ on an interval slightly larger than $[1,2]$, so that $m$ is close to $\frac14$ and $M$ to $1$. For the points $1$ and $2$ with equal weights $V=\frac14$, and the gap is $\ln1.5-\frac12\ln2=0.0588\ldots$ It lies between $\frac1{32}=0.03125$ and $\frac18=0.125$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.jensen
+  capability: read
+  reason: Know the inequality whose two sides are compared.

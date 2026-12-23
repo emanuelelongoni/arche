@@ -1,0 +1,24 @@
+id: ana.inequalities-two.hoelder
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Hölder's inequality for integrals
+gist: The integral of a product is at most the product of two norms with conjugate exponents.
+body: |-
+  Let $p,q>1$ with $\frac1p+\frac1q=1$. Let $(X,\mu)$ be a measure space, and let $f,g:X\to[0,\infty)$ be measurable. Suppose that $\int f^p\,d\mu$ and $\int g^q\,d\mu$ are finite. Then
+  $$\int fg\,d\mu\le\Bigl(\int f^p\,d\mu\Bigr)^{1/p}\Bigl(\int g^q\,d\mu\Bigr)^{1/q}.$$
+  Equality holds if and only if there are real numbers $\alpha,\beta\ge0$, not both $0$, with $\alpha f^p=\beta g^q$ almost everywhere.
+
+  If one of the two integrals on the right is $0$, both sides are $0$, and one of the functions is $0$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and integrals of nonnegative functions.
+relations:
+- relation: generalises
+  target: ana.ineq.holder
+  reason: Finite sums are integrals for the counting measure on a finite set.

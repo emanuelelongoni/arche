@@ -1,0 +1,77 @@
+id: ana.inequalities-two.hilbert.proof
+kind: proof
+cluster: ana-inequalities-two
+status: draft
+title: Weights that depend on the quotient
+gist: A power of the quotient of the indices is inserted, and each row sum is compared with an integral of the Gamma
+  function.
+body: |-
+  *The idea*
+
+  Hölder's inequality without preparation leads to the sums $\sum_n\frac1{m+n}$, which diverge. If a power of $\frac mn$ is inserted, the sums converge, and their bounds do not depend on $m$, because the terms depend only on $\frac nm$ up to a factor.
+
+  *The argument*
+
+  Let $K=\frac\pi{\sin(\pi/p)}$. As $\frac\pi q=\pi-\frac\pi p$, we also have $K=\frac\pi{\sin(\pi/q)}$.
+
+  *Step 1.* For $m\ge1$ we have $\sum_{n=1}^\infty\frac1{m+n}\bigl(\frac mn\bigr)^{1/q}\le K$. The function $x\mapsto\frac1{m+x}\bigl(\frac mx\bigr)^{1/q}$ is decreasing on $(0,\infty)$. So its value at $n$ is at most its integral from $n-1$ to $n$. With $x=ms$ and [[ana.gamma.reflection]] for the argument $\frac1p=1-\frac1q$, the sum is at most
+  $$\int_0^\infty\frac1{m+x}\Bigl(\frac mx\Bigr)^{1/q}dx=\int_0^\infty\frac{s^{-1/q}}{1+s}\,ds=\frac\pi{\sin(\pi/p)}.$$
+
+  *Step 2.* For $n\ge1$ we have $\sum_{m=1}^\infty\frac1{m+n}\bigl(\frac nm\bigr)^{1/p}\le K$. This is the first step with $p$ and $q$ exchanged.
+
+  *Step 3.* For all $M,N\ge1$ the sum of $\frac{a_mb_n}{m+n}$ over $m\le M$, $n\le N$ is at most $K\bigl(\sum_{m\le M}a_m^p\bigr)^{1/p}\bigl(\sum_{n\le N}b_n^q\bigr)^{1/q}$. Write
+  $$\frac{a_mb_n}{m+n}=\frac{a_m}{(m+n)^{1/p}}\Bigl(\frac mn\Bigr)^{1/(pq)}\cdot\frac{b_n}{(m+n)^{1/q}}\Bigl(\frac nm\Bigr)^{1/(pq)}$$
+  and use [[ana.ineq.holder]] for the finite list of all pairs $(m,n)$. The sum of the $p$-th powers of the first factors is
+  $$\sum_{m\le M}a_m^p\sum_{n\le N}\frac1{m+n}\Bigl(\frac mn\Bigr)^{1/q}\le K\sum_{m\le M}a_m^p$$
+  by the first step. In the same way the sum of the $q$-th powers of the second factors is at most $K\sum_{n\le N}b_n^q$ by the second step. Finally $K^{1/p}K^{1/q}=K$.
+
+  *Step 4.* The inequality of the statement holds. The bound of the third step is at most $K\bigl(\sum a_m^p\bigr)^{1/p}\bigl(\sum b_n^q\bigr)^{1/q}$ for all $M$ and $N$. The terms are nonnegative, so the double series converges and has the same bound. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.inequalities-two.hilbert
+requires:
+- atom: ana.gamma.reflection
+  capability: apply
+  reason: Evaluate the integral that bounds the rows and columns.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Separate the two sequences on a finite set of pairs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m\ge1$ we have $\sum_{n=1}^\infty\frac1{m+n}\bigl(\frac mn\bigr)^{1/q}\le K$.
+  title: The row sums ;
+- id: s2
+  output: For $n\ge1$ we have $\sum_{m=1}^\infty\frac1{m+n}\bigl(\frac nm\bigr)^{1/p}\le K$.
+  title: The column sums ;
+- id: s3
+  output: For all $M,N\ge1$ the sum of $\frac{a_mb_n}{m+n}$ over $m\le M$, $n\le N$ is at most $K\bigl(\sum_{m\le
+    M}a_m^p\bigr)^{1/p}\bigl(\sum_{n\le N}b_n^q\bigr)^{1/q}$.
+  title: Finitely many terms
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The inequality of the statement holds.
+  title: The double series
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\frac1p+\frac1q=1$ with $p,q>1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: All terms are nonnegative.
+  used_in:
+  - s3
+  - s4
+- hypothesis: The series $\sum a_m^p$ and $\sum b_n^q$ converge.
+  used_in:
+  - s4

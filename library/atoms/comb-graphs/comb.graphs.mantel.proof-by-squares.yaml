@@ -1,0 +1,51 @@
+id: comb.graphs.mantel.proof-by-squares
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Add the degrees along the edges
+gist: The ends of an edge have few neighbours together, and the squares of the degrees cannot be too small.
+body: |-
+  *The idea*
+
+  Compute $\sum d(x)^2$ in two ways. It is the sum of $d(x)+d(y)$ over all edges $xy$.
+
+  *The argument*
+
+  Let $m$ be the number of edges.
+
+  *Step 1.* We have $\sum_xd(x)^2\le nm$. In the sum of $d(x)+d(y)$ over all edges each vertex $x$ contributes $d(x)$ for each of its $d(x)$ edges. The neighbours of $x$ and of $y$ form disjoint sets, so $d(x)+d(y)\le n$.
+
+  *Step 2.* We have $(2m)^2\le n\sum_xd(x)^2$. This is [[ana.ineq.cauchy-schwarz]] for the degrees and the constant $1$, since $\sum d(x)=2m$.
+
+  *Step 3.* The bound holds. Together $4m^2\le n^2m$, so $m\le\frac{n^2}4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.mantel
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Compare the sum of squares with the square of the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_xd(x)^2\le nm$.
+  title: An upper bound
+- id: s2
+  output: We have $(2m)^2\le n\sum_xd(x)^2$.
+  title: A lower bound
+- id: s3
+  output: The bound holds.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: There are no triangles.
+  used_in:
+  - s1

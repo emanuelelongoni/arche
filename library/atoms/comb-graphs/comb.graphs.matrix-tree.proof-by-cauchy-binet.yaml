@@ -1,0 +1,54 @@
+id: comb.graphs.matrix-tree.proof-by-cauchy-binet
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Factor the matrix over the edges
+gist: The matrix is a product of an incidence matrix with its transpose, and each choice of n − 1 edges contributes
+  separately.
+body: |-
+  *The idea*
+
+  Give each edge a direction, and describe it by a column with one entry $1$ and one entry $-1$. Then $L$ is a product. The formula of Cauchy and Binet writes the determinant as a sum over sets of $n-1$ edges.
+
+  *The argument*
+
+  Let $m$ be the number of pairs $\{x,y\}$. Let $B$ be the $n\times m$ matrix whose column for the pair $x<y$ has the entry $1$ in row $x$, the entry $-1$ in row $y$, and $0$ elsewhere. Let $W$ be the diagonal matrix of the weights, and let $B_i$ be $B$ without row $i$.
+
+  *Step 1.* We have $L=BWB^{\mathsf T}$ and $L^{(i)}=(B_iW)B_i^{\mathsf T}$. The entry of $BWB^{\mathsf T}$ at $(x,x)$ is the sum of the weights of all pairs that contain $x$. At $(x,y)$ only the pair $\{x,y\}$ contributes, namely $-w_{xy}$.
+
+  *Step 2.* For a set $S$ of $n-1$ pairs let $B_S$ be the square part of $B_i$ with the columns in $S$; then $\det B_S=\pm1$ if $S$ is the edge set of a tree, and $\det B_S=0$ otherwise. If $S$ does not form a tree, the graph with the edges $S$ is not connected, by [[comb.graphs.tree]]. It has a component without $i$. The sum of the rows of this component is $0$, since each column has both or none of its entries there. So the determinant is $0$. If $S$ forms a tree and $n\ge2$, there is a leaf $v\ne i$. Row $v$ has a single entry that is not $0$, and it is $\pm1$. Expand along this row. What remains belongs to the tree without $v$. Continue in this way until only $i$ is left.
+
+  *Step 3.* The formula holds. By [[lin.exterior.cauchy-binet]] $\det L^{(i)}$ is the sum of $\det B_S\cdot\prod_{e\in S}w_e\cdot\det B_S$ over all $S$. Use the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.matrix-tree
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+  reason: Expand the determinant of a product of rectangular matrices.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Use leaves and the number of components.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $L=BWB^{\mathsf T}$ and $L^{(i)}=(B_iW)B_i^{\mathsf T}$.
+  title: The factorisation
+- id: s2
+  output: For a set $S$ of $n-1$ pairs let $B_S$ be the square part of $B_i$ with the columns in $S$; then $\det
+    B_S=\pm1$ if $S$ is the edge set of a tree, and $\det B_S=0$ otherwise.
+  title: Which edge sets contribute
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The sum
+  after:
+  - s1
+  - s2

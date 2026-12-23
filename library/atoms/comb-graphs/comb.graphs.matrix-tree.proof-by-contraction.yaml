@@ -1,0 +1,49 @@
+id: comb.graphs.matrix-tree.proof-by-contraction
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Without the edge or with the edge contracted
+gist: Both sides are linear in each weight, and the coefficient belongs to a graph with one vertex fewer.
+body: |-
+  *The idea*
+
+  A spanning tree either avoids a given edge or uses it. If it uses the edge, contract the edge to a point. The determinant follows the same rule.
+
+  *The argument*
+
+  Use induction on $n$. For $n=1$ both sides are $1$. Let $n\ge2$ and fix $i$. For $j\ne i$ let $w'$ be the weights on $\{1,\ldots,n\}\setminus\{i\}$ that arise when $i$ is merged with $j$: $w'_{jx}=w_{jx}+w_{ix}$, and $w'_{xy}=w_{xy}$ for $x,y\ne j$.
+
+  *Step 1.* We have $\det L^{(i)}=D_0+w_{ij}D_1$, where $D_0$ is the determinant for $w_{ij}=0$, and $D_1$ is the corresponding determinant for $w'$ with row and column $j$ removed. The weight $w_{ij}$ occurs in $L^{(i)}$ only once, in the diagonal entry of $j$. So the determinant is linear in $w_{ij}$, and the coefficient is the determinant of $L$ without the rows and columns $i$ and $j$. The other diagonal entries for $w$ and $w'$ agree, because $w_{xi}+w_{xj}=w'_{xj}$.
+
+  *Step 2.* The sum over the trees has the form $F_0+w_{ij}F_1$, where $F_0$ is the sum for $w_{ij}=0$ and $F_1$ is the sum over the trees for $w'$. The trees without the edge $ij$ give $F_0$. In a tree with the edge $ij$ merge $i$ and $j$. This gives a connected graph with $n-1$ vertices and $n-2$ edges, so a tree. No two edges become equal, because $ix$ and $jx$ would form a cycle with $ij$. Conversely from a tree $T'$ on the set without $i$ one gets all trees that lead to it by choosing for each edge $jx$ of $T'$ either $jx$ or $ix$. The sum over these choices replaces $w_{jx}+w_{ix}$ by its two terms.
+
+  *Step 3.* Both sides are equal. By induction $D_1=F_1$. So it is enough to prove the claim after $w_{ij}$ has been replaced by $0$. Do this for all $j\ne i$. Then the sum over the trees is $0$, because every tree has an edge at $i$. The rows of $L^{(i)}$ now have the sum $0$ each, so the determinant is $0$ as well. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.matrix-tree
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Recognise trees by connectedness and number of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det L^{(i)}=D_0+w_{ij}D_1$, where $D_0$ is the determinant for $w_{ij}=0$, and $D_1$ is the
+    corresponding determinant for $w'$ with row and column $j$ removed.
+  title: The determinant and one weight
+- id: s2
+  output: The sum over the trees has the form $F_0+w_{ij}F_1$, where $F_0$ is the sum for $w_{ij}=0$ and $F_1$ is
+    the sum over the trees for $w'$.
+  title: The trees and one weight
+- id: s3
+  output: Both sides are equal.
+  title: Induction
+  after:
+  - s1
+  - s2

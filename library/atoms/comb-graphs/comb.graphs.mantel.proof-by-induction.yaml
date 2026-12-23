@@ -1,0 +1,32 @@
+id: comb.graphs.mantel.proof-by-induction
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Remove an edge with its ends
+gist: Every other vertex is joined to at most one end of an edge.
+body: |-
+  *The idea*
+
+  Take away two neighbours. They meet few edges, because no other vertex is a neighbour of both.
+
+  *The argument*
+
+  *Step 1.* The bound holds for all $n$ by induction. For $n\le1$ and for graphs without edges it is clear. Let $xy$ be an edge. Each of the other $n-2$ vertices is a neighbour of at most one of $x$ and $y$. So $x$ and $y$ meet at most $1+(n-2)$ edges. The rest has at most $\frac{(n-2)^2}4$ edges by induction. The sum is $\frac{n^2}4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.mantel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds for all $n$ by induction.
+  title: Two vertices fewer
+hypotheses:
+- hypothesis: There are no triangles.
+  used_in:
+  - s1

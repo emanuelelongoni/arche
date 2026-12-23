@@ -1,0 +1,24 @@
+id: comb.graphs.false-degrees.witness
+kind: witness
+cluster: comb-graphs
+status: draft
+title: One hexagon or two triangles
+gist: All vertices have two neighbours in both graphs, but only one graph is connected.
+body: |-
+  Let the first graph be the cycle $1,2,3,4,5,6$. Let the second one consist of the triangles $1,2,3$ and $4,5,6$. In both graphs every vertex has the degree $2$. The first graph is connected and has no triangle. The second has two components. A renaming preserves both properties, so none turns one graph into the other.
+
+  *What is true*
+
+  One can always pass from one graph to the other by exchanges: replace two edges $ab$ and $cd$ by $ac$ and $bd$, if these are not yet edges. Such an exchange preserves all degrees. In the example replace the edges $34$ and $61$ of the hexagon by $31$ and $46$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.graphs.false-degrees
+requires:
+- atom: comb.graphs.false-degrees
+  capability: read
+  reason: Test the claim on six vertices.
+parts:
+- id: what-is-true
+  title: What is true

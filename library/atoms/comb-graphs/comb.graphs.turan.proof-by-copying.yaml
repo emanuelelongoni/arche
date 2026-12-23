@@ -1,0 +1,43 @@
+id: comb.graphs.turan.proof-by-copying
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Copy the best vertices
+gist: Replace a vertex by a copy of another one with a larger degree. In an extreme graph nothing can be gained,
+  so it consists of groups.
+body: |-
+  *The idea*
+
+  This is Zykov's symmetrisation. A copy of a vertex $x$ has the same neighbours as $x$ and is not joined to $x$. Copying never creates a larger complete part.
+
+  *The argument*
+
+  Let $G$ be a graph as in the theorem with the largest possible number of edges.
+
+  *Step 1.* If $x,y$ are not neighbours and $y,z$ are not neighbours, then $x,z$ are not neighbours. Suppose $xz$ is an edge. If $d(y)<d(x)$, replace $y$ by a copy of $x$. The number of edges grows by $d(x)-d(y)$, and $r+1$ vertices that are all joined do not arise, because $x$ and its copy are not joined. This contradicts the choice of $G$. The same holds for $d(y)<d(z)$. Otherwise $d(y)\ge d(x)$ and $d(y)\ge d(z)$. Replace $x$ and $z$ by two copies of $y$. We lose $d(x)+d(z)-1$ edges, because $xz$ is counted twice, and gain $2d(y)$. So the number of edges grows, again a contradiction.
+
+  *Step 2.* $G$ has at most $t_r(n)$ edges. By the first step the vertices are divided into groups such that two vertices are neighbours exactly if they lie in different groups. There are at most $r$ groups. Add empty ones if there are fewer. If one group has $a$ vertices and another has $b\le a-2$, move a vertex from the first to the second. The number of edges grows by $(a-1)-b\ge1$. So in $G$ the sizes differ by at most $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.turan
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x,y$ are not neighbours and $y,z$ are not neighbours, then $x,z$ are not neighbours.
+  title: Not being joined is transitive
+- id: s2
+  output: $G$ has at most $t_r(n)$ edges.
+  title: Equal groups are best
+  after:
+  - s1
+hypotheses:
+- hypothesis: No $r+1$ vertices are all joined.
+  used_in:
+  - s1
+  - s2

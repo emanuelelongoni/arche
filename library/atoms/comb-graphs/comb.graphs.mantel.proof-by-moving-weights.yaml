@@ -1,0 +1,42 @@
+id: comb.graphs.mantel.proof-by-moving-weights
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Move the weights together
+gist: Spread weights over the vertices and move them until they sit on neighbours only.
+body: |-
+  *The idea*
+
+  Give each vertex a weight, and add the products of the weights along all edges. One can move weight between two vertices that are not neighbours without making the sum smaller. In the end everything sits on one edge.
+
+  *The argument*
+
+  Let $p_x\ge0$ with $\sum_xp_x=1$, and let $f(p)$ be the sum of $p_xp_y$ over all edges $xy$.
+
+  *Step 1.* Let $x\ne y$ not be neighbours with $p_x,p_y>0$; then one can move the whole weight of one of them to the other so that $f$ does not become smaller. Let $s_x$ be the sum of the weights of the neighbours of $x$. The terms of $f$ that contain $p_x$ or $p_y$ add up to $p_xs_x+p_ys_y$, and $s_x$ and $s_y$ do not depend on $p_x$ and $p_y$. If $s_x\ge s_y$, move the weight of $y$ to $x$. The terms become $(p_x+p_y)s_x$.
+
+  *Step 2.* We have $f(p)\le\frac14$ for all $p$, and so $m\le\frac{n^2}4$ for the number $m$ of edges. Each move reduces the number of vertices with positive weight. So after finitely many moves any two vertices with positive weight are neighbours. As there is no triangle, at most two are left. Then $f\le t(1-t)\le\frac14$. For $n\ge1$ take $p_x=\frac1n$ at the beginning. Then $f(p)=\frac m{n^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.mantel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x\ne y$ not be neighbours with $p_x,p_y>0$; then one can move the whole weight of one of them to
+    the other so that $f$ does not become smaller.
+  title: Move a weight
+- id: s2
+  output: We have $f(p)\le\frac14$ for all $p$, and so $m\le\frac{n^2}4$ for the number $m$ of edges.
+  title: The largest value
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are no triangles.
+  used_in:
+  - s2

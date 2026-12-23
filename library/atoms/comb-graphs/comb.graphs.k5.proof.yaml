@@ -1,0 +1,40 @@
+id: comb.graphs.k5.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Faces are not too small
+gist: Every face has at least three sides, or four if all cycles are even, so there are few faces.
+body: |-
+  *The idea*
+
+  Each edge has two darts, and each dart lies on one face. If all faces have many sides, there are few faces.
+
+  *The argument*
+
+  *Step 1.* In a map that belongs to a graph with all degrees at least $2$ every face has at least $3$ darts, and at least $4$ if the graph has no triangles. Following a face gives a closed walk in the graph whose length is the number of darts. A closed walk of length $1$ does not exist. If a face has two darts, the second leads back to the start. In a graph it must be the reverse of the first. So $\sigma$ fixes a dart, and its vertex has degree $1$. A closed walk of length $3$ is a triangle.
+
+  *Step 2.* The genus is at least $1$. For $K_5$ we have $V=5$ and $E=10$, and $3F\le2E=20$, so $F\le6$ and $V-E+F\le1$. For $K_{3,3}$, which has no triangles, $V=6$ and $E=9$, and $4F\le18$, so $F\le4$ and $V-E+F\le1$. By [[comb.graphs.genus]] $2-2g\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.k5
+requires:
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Compute the genus from the number of faces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a map that belongs to a graph with all degrees at least $2$ every face has at least $3$ darts, and
+    at least $4$ if the graph has no triangles.
+  title: The length of a face
+- id: s2
+  output: The genus is at least $1$.
+  title: Count the faces
+  after:
+  - s1

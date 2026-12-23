@@ -1,0 +1,39 @@
+id: comb.graphs.colouring.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: One vertex after another
+gist: When a vertex is coloured, at most D colours are forbidden.
+body: |-
+  *The idea*
+
+  Colour the vertices in any order, and use each time a colour that no neighbour has.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. When it is the turn of a vertex, its neighbours use at most $D$ colours. One of the $D+1$ colours is free.
+
+  *Step 2.* Part (b) holds. The vertices of one colour have no edges between them, so there are at most $a$ of them. The $\chi(G)$ colours together cover all $n$ vertices. $\blacksquare$
+
+  *Remarks*
+
+  In a complete graph and in an odd cycle $D+1$ colours are needed. Brooks proved that all other connected graphs can be coloured with $D$ colours.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.colouring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The upper bound
+- id: s2
+  output: Part (b) holds.
+  title: The lower bound

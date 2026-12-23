@@ -1,0 +1,40 @@
+id: comb.graphs.bipartite.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Colour by the parity of a walk
+gist: If all closed walks are even, the parity of a walk from a fixed vertex depends only on its end.
+body: |-
+  *The idea*
+
+  Along every walk the colours must alternate. So the colour of one vertex determines the colours of its whole component. The only danger is a contradiction, and this means an odd closed walk.
+
+  *The argument*
+
+  *Step 1.* If there is such a colouring, all cycles have even length. The colours alternate along a cycle, and the last vertex has the colour of the first.
+
+  *Step 2.* If there is a closed walk of odd length, then a shortest one $v_0,\ldots,v_k$ is a cycle. If $v_i=v_j$ with $1\le i<j\le k$, the walk falls into the closed walks $v_i,\ldots,v_j$ and $v_0,\ldots,v_i,v_{j+1},\ldots,v_k$. One of them has odd length and is shorter. So $v_1,\ldots,v_k$ are different. The length is not $1$, because neighbours are different. So $k\ge3$.
+
+  *Step 3.* If there is no odd cycle, there is a colouring. In every component choose a vertex $a$. Give $x$ the first colour if a walk of even length leads from $a$ to $x$, and the second if one of odd length does. Not both can happen, because a walk of even length to $x$ and one of odd length back would form a closed walk of odd length. Neighbours have different colours, since a walk can be extended by one edge. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.bipartite
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is such a colouring, all cycles have even length.
+  title: Odd cycles prevent it
+- id: s2
+  output: If there is a closed walk of odd length, then a shortest one $v_0,\ldots,v_k$ is a cycle.
+  title: Odd closed walks contain odd cycles
+- id: s3
+  output: If there is no odd cycle, there is a colouring.
+  title: The colouring
+  after:
+  - s2

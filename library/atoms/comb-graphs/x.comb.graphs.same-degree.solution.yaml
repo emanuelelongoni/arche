@@ -1,0 +1,28 @@
+id: x.comb.graphs.same-degree.solution
+kind: solution
+cluster: comb-graphs
+status: draft
+title: Nobody and everybody exclude each other
+gist: The degrees 0 and n − 1 cannot both occur.
+body: |-
+  *The answer*
+
+  There are $n$ vertices but at most $n-1$ different degrees.
+
+  *The argument*
+
+  *Step 1.* Two vertices have the same degree. All degrees lie in $\{0,1,\ldots,n-1\}$. A vertex of degree $n-1$ is a neighbour of all others, so then there is no vertex of degree $0$. So $0$ and $n-1$ do not both occur, and there are at most $n-1$ different degrees for $n$ vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.graphs.same-degree
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two vertices have the same degree.
+  title: Possible degrees

@@ -1,0 +1,39 @@
+id: x.comb.graphs.leaves.solution
+kind: solution
+cluster: comb-graphs
+status: draft
+title: Words without a letter
+gist: A vertex is a leaf exactly if it does not occur in the code.
+body: |-
+  *The answer*
+
+  In $(n-1)^{n-2}$ trees. On average the proportion of leaves is about $\frac1e\approx0.37$.
+
+  *The argument*
+
+  *Step 1.* The vertex $1$ is a leaf in $(n-1)^{n-2}$ trees. By [[comb.graphs.cayley.proof-by-words]] the trees correspond to the words of length $n-2$, and a vertex is a leaf exactly if it does not occur in the word. There are $(n-1)^{n-2}$ words without the letter $1$.
+
+  *Step 2.* The average proportion of leaves is $\bigl(1-\frac1n\bigr)^{n-2}$, which tends to $\frac1e$. By symmetry the first step holds for every vertex. Divide by the number $n^{n-2}$ of all trees. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.graphs.leaves
+requires:
+- atom: comb.graphs.cayley.proof-by-words
+  capability: apply
+  reason: Translate leaves into missing letters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vertex $1$ is a leaf in $(n-1)^{n-2}$ trees.
+  title: Trees in which the first vertex is a leaf
+- id: s2
+  output: The average proportion of leaves is $\bigl(1-\frac1n\bigr)^{n-2}$, which tends to $\frac1e$.
+  title: The average
+  after:
+  - s1

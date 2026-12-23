@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Given finite sequences $\sigma,\tau$ and $e$ there are extensions $\sigma^*\supseteq\sigma$, $\tau^*\supseteq\tau$ such that $\chi_A\ne\varphi_e^B$ for all $A,B$ whose functions begin with $\sigma^*$ and $\tau^*$. They can be found with the oracle $\varnothing'$. Let $x=|\sigma|$. The question whether there is $\tau^*\supseteq\tau$ for which $\varphi_e^{\tau^*}(x)$ is defined is a question on a listable set. If the answer is yes, search for such $\tau^*$, and let $\sigma^*$ be $\sigma$ followed by $1$ if the value is $0$, and by $0$ otherwise. If the answer is no, let $\tau^*=\tau$ and $\sigma^*$ be $\sigma$ followed by $0$. In this case $\varphi^B_e(x)$ is not defined for any $B$ that begins with $\tau$.
+  *Step 1.* Given finite sequences $\sigma,\tau$ and $e$ there are extensions $\sigma^*\supseteq\sigma$, $\tau^*\supseteq\tau$ such that $\chi_A\ne\varphi_e^B$ for all $A,B$ whose functions begin with $\sigma^*$ and $\tau^*$. They can be found with the oracle $\varnothing'$. Let $x=|\sigma|$. The question whether there is $\tau^*\supseteq\tau$ for which $\varphi_e^{\tau^*}(x)$ is defined is a question on a listable set. If the answer is yes, search for such $\tau^*$, and let $\sigma^*$ be $\sigma$ followed by $1$ if the value is $0$, and by $0$ otherwise. If the answer is no, let $\tau^*=\tau$ and $\sigma^*$ be $\sigma$ followed by $0$. In this case $\varphi^B_e(x)$ is not defined for any $B$ that begins with $\tau$, because a value found with a beginning of $\chi_B$ stays the same for each longer beginning.
 
   *Step 2.* The sets exist. Begin with empty sequences. In the step $2e$ use the first step for $\chi_A\ne\varphi_e^B$, in the step $2e+1$ with exchanged roles for $\chi_B\ne\varphi_e^A$. Each of the sequences becomes longer infinitely often, so they define $\chi_A$ and $\chi_B$. The whole construction is computable from $\varnothing'$.
 
@@ -48,3 +48,11 @@ steps:
   title: Strictly between
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Degrees/Incomparable.lean
+  declaration: Arche.Lessons.Degrees.Incomparable.incomparable
+  scope: 'There are A, B ≤_T ∅'' with A ≰_T B and B ≰_T A, and ∅ <_T A <_T ∅''. The construction is the one of the
+    prose: the question about an extension τ* is listable and answered by ∅'' through part (b) of the jump, the
+    step puts 1 or 0 at the place |σ|, the steps 2e and 2e+1 exchange the roles, and the whole sequence of beginnings
+    is proved computable from ∅''. That a longer sequence keeps each value, which the case without an extension
+    needs and the prose does not say, is proved too. TauCeti''s own Kleene-Post theorem is not used.'

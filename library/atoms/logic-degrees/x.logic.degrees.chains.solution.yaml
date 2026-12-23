@@ -8,7 +8,7 @@ gist: A linear order in which each element has only countably many below it cann
 body: |-
   *The answer*
 
-  Below each degree there are at most countably many others.
+  Below each degree there are at most countably many others. So $\mathcal C$ has at most $\aleph_1$ elements, and since each degree is a countable set of sets, there are $2^{\aleph_0}$ degrees.
 
   *The argument*
 
@@ -36,3 +36,10 @@ steps:
 - id: s2
   output: A set $\mathcal C$ as in the problem has at most $\aleph_1$ elements.
   title: Lines
+lean:
+  path: lean/Arche/Lessons/Degrees/Chains.lean
+  declaration: Arche.Lessons.Degrees.Chains.chains
+  scope: 'Degrees are the classes of sets of natural numbers under A ≤_T B ≤_T A, with the induced order. Below
+    each degree there are countably many, there are 2^ℵ₀ degrees, and each set of pairwise comparable degrees has
+    at most ℵ₁ elements. The steps are those of the prose: κ·ℵ₀ = 2^ℵ₀ from the countable classes, then a subset
+    𝒟 with exactly ℵ₁ elements and an element c that is below none of them.'

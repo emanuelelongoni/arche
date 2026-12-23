@@ -30,6 +30,12 @@ requires:
 - atom: nt.quadratic.local
   capability: apply
   reason: Decide the question over the two-adic numbers.
+- atom: nt.quadratic.hasse-minkowski
+  capability: apply
+  reason: Pass from the local solutions to a rational one.
+- atom: nt.quadratic.representing
+  capability: apply
+  reason: Turn a zero of the longer form into a value.
 - atom: nt.squares.not-three
   capability: apply
   reason: Exclude the numbers of the special form.
@@ -52,3 +58,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/ThreeSquares.lean
+  declaration: Arche.Lessons.QuadraticForms.ThreeSquares.threeSquares
+  scope: 'Both directions for all positive integers n. The certificate follows the prose: ⟨1,1,1⟩ has the value
+    n over ℝ and every ℚ_p, for p = 2 because n is not similar to -1, so n is a sum of three rational squares by
+    the certified theorem of Hasse and Minkowski; then the descent of Davenport and Cassels on the least denominator
+    with the identities of the text. The other direction is the certificate of nt.squares.not-three.'

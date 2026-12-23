@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* The theorem holds for $n=4$. Let $h=\langle a_1,a_2\rangle$ and $g=\langle-a_3,-a_4\rangle$. For $v\in\Sigma$ let $t_v\ne0$ be a common value over $\mathbb Q_v$, by [[nt.quadratic.representing]]. Let $m=\pm\prod p^{k_p}$, where the product is over the primes in $\Sigma$, $k_p$ is the exponent of $p$ in $t_p$, and the sign is that of $t_\infty$. By the Chinese remainder theorem and [[nt.analytic.dirichlet]] there is a prime $\ell\notin\Sigma$ such that $\frac{\ell m}{t_p}\equiv1$ modulo $p$ for odd $p\in\Sigma$ and modulo $8$ for $p=2$. Let $t=\ell m$. Then $t\sim t_v$ in $\mathbb Q_v$ for all $v\in\Sigma$. So the forms $h\perp\langle-t\rangle$ and $g\perp\langle-t\rangle$ in three variables are isotropic over $\mathbb Q_v$ for $v\in\Sigma$. They are for $v\notin\Sigma$, $v\ne\ell$, because all coefficients are units and the formula with $\alpha=\beta=0$ applies. By [[nt.quadratic.ternary]] the only remaining place $\ell$ can be neglected, and both forms are isotropic over $\mathbb Q$. So $h$ and $g$ have the common value $t$ over $\mathbb Q$, and $q$ is isotropic.
 
-  *Step 3.* The theorem holds for $n\ge5$. Use induction. Let $h=\langle a_1,a_2\rangle$ and $g=\langle-a_3,\ldots,-a_n\rangle$. For $v\in\Sigma$ let $t_v\ne0$ be a common value, $t_v=h(x_v,y_v)$. Rational numbers $x,y$ can be chosen as close as one likes to $x_v,y_v$ for all $v\in\Sigma$ at the same time. As numbers close to $1$ are squares in $\mathbb Q_v$, we can get $t=h(x,y)\sim t_v$ for all $v\in\Sigma$. The form $\langle t\rangle\perp(-g)$ has $n-1$ variables. Over $\mathbb Q_v$ with $v\in\Sigma$ it is isotropic, because $g$ has the value $t$. For $v\notin\Sigma$ the form $-g$ has at least three variables and units as coefficients, so it is isotropic. By induction $\langle t\rangle\perp(-g)$ is isotropic over $\mathbb Q$. As $h$ has the value $t$, $q$ is isotropic. The additional claim follows from (c) of [[nt.quadratic.local]].
+  *Step 3.* The theorem holds for $n\ge5$. Use induction. Let $h=\langle a_1,a_2\rangle$ and $g=\langle-a_3,\ldots,-a_n\rangle$. For $v\in\Sigma$ let $t_v\ne0$ be a common value, $t_v=h(x_v,y_v)$. Rational numbers $x,y$ can be chosen as close as one likes to $x_v,y_v$ for all $v\in\Sigma$ at the same time. For the primes this is the Chinese remainder theorem. Then add $Mr$, where the integer $M$ is divisible by high powers of the primes in $\Sigma$ and $r$ is a fraction whose denominator is prime to them. This changes little at the primes, and it can bring the number near to $x_\infty$. As numbers close to $1$ are squares in $\mathbb Q_v$, we can get $t=h(x,y)\sim t_v$ for all $v\in\Sigma$. The form $\langle t\rangle\perp(-g)$ has $n-1$ variables. Over $\mathbb Q_v$ with $v\in\Sigma$ it is isotropic, because $g$ has the value $t$. For $v\notin\Sigma$ the form $-g$ has at least three variables and units as coefficients, so it is isotropic. By induction $\langle t\rangle\perp(-g)$ is isotropic over $\mathbb Q$. As $h$ has the value $t$, $q$ is isotropic. The additional claim follows from (c) of [[nt.quadratic.local]].
 
   *Step 4.* Part (b) holds. Let $q$ and $q'$ be isometric over all $\mathbb Q_v$, and let $t\ne0$ be a value of $q$ over $\mathbb Q$. Then $q'\perp\langle-t\rangle$ is isotropic over all $\mathbb Q_v$, so over $\mathbb Q$, and $t$ is a value of $q'$. So $q\cong\langle t\rangle\perp q_1$ and $q'\cong\langle t\rangle\perp q_1'$. By [[lin.forms.cancellation]] $q_1$ and $q_1'$ are isometric over all $\mathbb Q_v$. Use induction on the number of variables. $\blacksquare$
 source:
@@ -33,6 +33,15 @@ requires:
 - atom: nt.quadratic.ternary
   capability: apply
   reason: Neglect one place.
+- atom: nt.quadratic.representing
+  capability: apply
+  reason: Find a common value of the two pieces.
+- atom: nt.quadratic.local
+  capability: apply
+  reason: Find zeros of forms in five variables over the p-adic numbers.
+- atom: lin.forms.cancellation
+  capability: apply
+  reason: Split off one variable from two isometric forms.
 parts:
 - id: idea
   title: The idea
@@ -57,3 +66,13 @@ steps:
   title: Isometry
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/HasseMinkowski.lean
+  declaration: Arche.Lessons.QuadraticForms.HasseMinkowski.hasseMinkowski
+  scope: 'Both parts and the claim on at least five variables, for nondegenerate quadratic forms on finite-dimensional
+    spaces over ℚ; the form over ℚ_v is Mathlib''s extension of scalars. The steps follow the prose: at most three
+    variables, four variables with a prime from the Chinese remainder theorem and Dirichlet''s theorem and one neglected
+    place (Quaternary.lean), the induction with a rational value of h near to the local ones (Approximation.lean),
+    then isometry by cancellation. The coefficients stay rational instead of becoming integers, and Σ is any finite
+    set of places that contains ∞, 2 and all primes at which some coefficient is not a unit. Dirichlet''s theorem
+    and the simultaneous approximation of finitely many places by rational numbers come from Mathlib.'

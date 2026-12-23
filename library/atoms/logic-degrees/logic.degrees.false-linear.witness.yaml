@@ -22,6 +22,16 @@ requires:
 - atom: logic.degrees.incomparable
   capability: apply
   reason: Take two sets that cannot be computed from each other.
+- atom: logic.degrees.friedberg-muchnik
+  capability: read
+  reason: Know that the two sets can even be listable.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Degrees/FalseLinear.lean
+  declaration: Arche.Lessons.Degrees.FalseLinear.falseLinear
+  scope: 'The claim is refuted by the sets of logic.degrees.incomparable. The two listable sets are cited, as in
+    the prose, from the theorem of Friedberg and Muchnik, here in TauCeti''s proof. From "What is true" the file
+    proves that {2x : x ∈ A} ∪ {2x+1 : x ∈ B} gives the least upper bound, for sets and for degrees. The remark
+    on the undecidable problems of ordinary mathematics is an observation and is not formalised.'

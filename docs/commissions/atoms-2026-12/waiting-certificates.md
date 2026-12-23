@@ -11,7 +11,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T72c | HilbertSpaces | `ana.hilbert.integral-operators.proof`, `ana.hilbert.spectrum.proof`, `ana.hilbert.von-neumann.proof` |
 | T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
-| U20a | Degrees | `logic.degrees.oracle.proof`, `logic.degrees.jump.proof`, `logic.degrees.incomparable.proof`, `logic.degrees.false-linear.witness`, `x.logic.degrees.chains.solution` |
 | U20b | Degrees | `logic.degrees.hierarchy.proof`, `logic.degrees.friedberg-muchnik.proof`, `logic.degrees.trees.proof`, `logic.degrees.randomness.proof`, `x.logic.degrees.total.solution` |
 | U21a | Nonstandard | `logic.nonstandard.hyperreals.proof`, `logic.nonstandard.internal.proof`, `logic.nonstandard.calculus.proof`, `logic.nonstandard.mean.proof`, `logic.nonstandard.false-transfer.witness`, `x.logic.nonstandard.intermediate.solution` |
 | U21b | Nonstandard | `ana.contract.peano.proof-by-infinitesimal-steps`, `logic.nonstandard.loeb.proof`, `x.logic.nonstandard.ramsey.solution` |
@@ -41,7 +40,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W14a | SimpleAlgebras | `ring.simple-algebras.centraliser.proof`, `ring.simple-algebras.brauer.proof`, `ring.simple-algebras.splitting.proof`, `ring.simple-algebras.norm.proof`, `ring.simple-algebras.conic.proof`, `ring.simple-algebras.false-division.witness` |
 | W14b | SimpleAlgebras | `ring.simple-algebras.crossed.proof`, `ring.simple-algebras.cyclic.proof`, `ring.simple-algebras.exponent.proof`, `x.ring.simple-algebras.dimension-four.solution`, `x.ring.simple-algebras.bilinear.solution` |
 | W15b | Quivers | `ring.quivers.tits-form.proof`, `ring.quivers.dynkin.proof`, `ring.quivers.gabriel.proof`, `x.ring.quivers.three-subspaces.solution`, `x.ring.quivers.circle.solution` |
-| W16b | QuadraticForms | `nt.quadratic.hasse-minkowski.proof`, `nt.quadratic.three-squares.proof`, `nt.quadratic.triangular.proof`, `nt.quadratic.false-integers.witness`, `x.nt.quadratic.conics.solution`, `x.nt.quadratic.four-variables.solution` |
 | W18a | PadicAnalysis | `nt.padic-analysis.sums.proof`, `nt.padic-analysis.logarithm.proof`, `nt.padic-analysis.strassmann.proof`, `nt.padic-analysis.mahler.proof`, `nt.padic-analysis.mahler.proof-by-differences`, `nt.padic-analysis.newton-polygon.proof`, `nt.padic-analysis.false-derivative.witness` |
 | W18b | PadicAnalysis | `nt.padic-analysis.extension.proof`, `nt.padic-analysis.skolem.proof`, `nt.padic-analysis.von-staudt.proof`, `nt.padic-analysis.gamma.proof`, `nt.padic-analysis.not-complete.proof`, `x.nt.padic-analysis.factorials.solution`, `x.nt.padic-analysis.powers.solution` |
 | W20a | RealClosed | `logic.real.orders.proof`, `logic.real.odd-degree.proof`, `logic.real.adjoin-i.proof`, `logic.real.adjoin-i.proof-by-symmetric-functions`, `logic.real.closed.proof`, `logic.real.sturm.proof`, `logic.real.closure.proof` |

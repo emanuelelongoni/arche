@@ -1,0 +1,33 @@
+id: comb.species.plethysm
+kind: statement
+cluster: comb-species
+status: draft
+title: The cycle index series of the operations
+gist: One series contains both the labelled and the unlabelled count, and substitution of species becomes a substitution
+  in which the k-th variable is spread by k.
+body: |-
+  Let $F$ and $G$ be species.
+
+  (a) $F(x)=Z_F(x,0,0,\ldots)$ and $\widetilde F(x)=Z_F(x,x^2,x^3,\ldots)$.
+
+  (b) $Z_{F+G}=Z_F+Z_G$ and $Z_{FG}=Z_FZ_G$.
+
+  (c) If $G[\emptyset]=\emptyset$, then
+  $$Z_{F\circ G}(p_1,p_2,\ldots)=Z_F\bigl(Z_G(p_1,p_2,p_3,\ldots),Z_G(p_2,p_4,p_6,\ldots),Z_G(p_3,p_6,p_9,\ldots),\ldots\bigr).$$
+
+  (d) $Z_E=\exp\Bigl(p_1+\frac{p_2}2+\frac{p_3}3+\cdots\Bigr)$, and so $\widetilde{E\circ G}(x)=\exp\Bigl(\sum_{k\ge1}\frac{\widetilde G(x^k)}k\Bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.cycle-series
+  capability: read
+  reason: Know the cycle index series.
+- atom: comb.species.operations
+  capability: read
+  reason: Know the operations on species.
+relations:
+- relation: generalises
+  target: comb.species.operations
+  reason: The first variable alone gives the exponential series.

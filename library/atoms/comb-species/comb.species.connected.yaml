@@ -1,0 +1,21 @@
+id: comb.species.connected
+kind: statement
+cluster: comb-species
+status: draft
+title: Connected structures
+gist: If every structure is a set of connected ones, the series of the connected ones is the logarithm.
+body: |-
+  Let $F$ and $G$ be species with $G[\emptyset]=\emptyset$ and $F\cong E\circ G$. Then
+  $$F(x)=e^{G(x)},\qquad f_0=1,\qquad f_{n+1}=\sum_{k=0}^n\binom nkg_{k+1}f_{n-k}.$$
+
+  In particular, the numbers $c_n$ of connected graphs on $\{1,\ldots,n\}$ are determined by
+  $$2^{\binom{n+1}2}=\sum_{k=0}^n\binom nkc_{k+1}2^{\binom{n-k}2},$$
+  which gives $c_1,\ldots,c_5=1,1,4,38,728$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.operations
+  capability: read
+  reason: Use the series of a substitution.

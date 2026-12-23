@@ -1,0 +1,23 @@
+id: comb.species.virtual
+kind: statement
+cluster: comb-species
+status: draft
+title: Subtracting species
+gist: With formal differences the species of sets has an inverse for the product, and the connected structures can
+  be recovered from all structures.
+body: |-
+  A *virtual species* is a class of pairs $F-G$ of species, where $F-G=H-K$ means that $F+K\cong H+G$.
+
+  (a) For species $F+K\cong G+K$ implies $F\cong G$. So the relation is an equivalence relation, and species are contained in virtual species. The virtual species form a commutative ring.
+
+  (b) Let $F$ be a species with exactly one structure on $\emptyset$, and $F_+$ the species that agrees with $F$ on nonempty sets and has no structure on $\emptyset$. Then $F$ has the inverse
+  $$F^{-1}=\sum_{k\ge0}(-1)^k(F_+)^k$$
+  for the product. For $F=E$ the species $(E_+)^k$ consists of the ordered partitions into $k$ blocks, and $E^{-1}$ has the series $e^{-x}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.operations
+  capability: read
+  reason: Know sums and products of species.

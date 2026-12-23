@@ -675,3 +675,14 @@ import Arche.Lessons.Positive.Convergence
 import Arche.Lessons.Positive.Knight
 import Arche.Lessons.Positive.Stationary
 import Arche.Lessons.Positive.TwoStates
+import Arche.Lessons.Convex.Cone
+import Arche.Lessons.Convex.Duality
+import Arche.Lessons.Convex.Elimination
+import Arche.Lessons.Convex.Helly
+import Arche.Lessons.Convex.Hull
+import Arche.Lessons.Convex.Minimax
+import Arche.Lessons.Convex.Separation
+import Arche.Lessons.SumsOfSquares.Descent
+import Arche.Lessons.SumsOfSquares.Forms
+import Arche.Lessons.SumsOfSquares.Identity
+import Arche.Lessons.SumsOfSquares.Thue

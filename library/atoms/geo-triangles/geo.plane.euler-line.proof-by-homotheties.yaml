@@ -53,7 +53,7 @@ steps:
 - id: s3
   output: The circle with the centre $\frac h2$ and the radius $\frac R2$ contains the midpoints of the sides and
     the midpoints between $h$ and the vertices.
-  title: Three circles have the same image
+  title: The circumcircle has the same image under both maps
   after:
   - s1
   - s2
@@ -73,3 +73,13 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Triangles/NinePoints.lean
+  declaration: Arche.Lessons.Triangles.NinePoints.euler
+  scope: '(a) and (b) in the same words as the certified statement EulerLine.euler, of which only the definitions
+    are used: g is the only common point of the medians, h of the altitudes, h=3g, and the nine points are on the
+    circle about h/2 with radius R/2. As in the prose: the homothety σ with centre g and factor -1/2 sends vertices
+    to midpoints and altitudes to perpendicular bisectors, so h goes to 0; σ and the homothety τ with centre h and
+    factor 1/2 send the circumcircle to the same circle; the foot of an altitude is τ(s), where s is the foot of
+    the perpendicular from -a to the altitude and lies on the circumcircle. The remark that s is the mirror image
+    of h is not formalised.'

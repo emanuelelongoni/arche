@@ -63,9 +63,6 @@ steps:
 - id: s4
   output: If two of the lines are parallel, then the product is $1$ if and only if all three are parallel.
   title: Treat parallel lines
-  after:
-  - s2
-  - s3
 hypotheses:
 - hypothesis: $A,B,C$ are not on one line.
   used_in:
@@ -77,3 +74,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Triangles/AreaProofs.lean
+  declaration: Arche.Lessons.Triangles.AreaProofs.ceva
+  scope: 'For points A, B, C of K² not on one line, over every field K, and x, y, z different from 0 and 1: the
+    lines AD, BE, CF have a common point or are all parallel if and only if the product of the three ratios is 1.
+    Lines are sets of points (1-t)X+tY. As in the prose: the determinants [PBC], [PCA], [PAB], a cevian as an equation
+    between two of them, none of the three is 0, the product, and for parallel lines the same argument with differences
+    of det(X,e). The third line is always taken to be CF, since AD and BE already either meet or are parallel.'

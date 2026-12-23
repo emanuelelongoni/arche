@@ -13,7 +13,7 @@ body: |-
 
   We measure angles in degrees, so $\alpha+\beta+\gamma=60$. Write $\theta^+=\theta+60$ and $\theta^{++}=\theta+120$.
 
-  *Step 1.* Let $p,q,r$ be an equilateral triangle with side $1$, in counterclockwise order. There are points $a,b,c$ outside of it such that the triangle $apr$ has the angles $\alpha,\beta^+,\gamma^+$ at $a,p,r$, the triangle $bqp$ has the angles $\beta,\gamma^+,\alpha^+$ at $b,q,p$, and the triangle $crq$ has the angles $\gamma,\alpha^+,\beta^+$ at $c,r,q$. In each case the sum of the angles is $\alpha+\beta+\gamma+120=180$, so there is such a triangle on the given side.
+  *Step 1.* For an equilateral triangle $p,q,r$ with side $1$, in counterclockwise order, there are points $a,b,c$ outside of it such that the triangle $apr$ has the angles $\alpha,\beta^+,\gamma^+$ at $a,p,r$, the triangle $bqp$ has the angles $\beta,\gamma^+,\alpha^+$ at $b,q,p$, and the triangle $crq$ has the angles $\gamma,\alpha^+,\beta^+$ at $c,r,q$. In each case the sum of the angles is $\alpha+\beta+\gamma+120=180$, so there is such a triangle on the given side.
 
   By the law of sines, with the side $1$ opposite to the angle at $a$ or $b$,
   $$|ap|=\frac{\sin\gamma^+}{\sin\alpha},\qquad|bp|=\frac{\sin\gamma^+}{\sin\beta}.$$
@@ -43,7 +43,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $p,q,r$ be an equilateral triangle with side $1$, in counterclockwise order.
+  output: For an equilateral triangle $p,q,r$ with side $1$, in counterclockwise order, there are points $a,b,c$
+    outside of it such that the triangle $apr$ has the angles $\alpha,\beta^+,\gamma^+$ at $a,p,r$, the triangle
+    $bqp$ has the angles $\beta,\gamma^+,\alpha^+$ at $b,q,p$, and the triangle $crq$ has the angles $\gamma,\alpha^+,\beta^+$
+    at $c,r,q$.
   title: Put three triangles on the sides
 - id: s2
   output: The triangle $abp$ has the angles $\alpha,\beta,\gamma^{++}$ at $a,b,p$, and it is in counterclockwise
@@ -72,3 +75,13 @@ hypotheses:
 - hypothesis: $a,b,c$ are in counterclockwise order.
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Triangles/MorleyInside.lean
+  declaration: Arche.Lessons.Triangles.MorleyInside.morley
+  scope: 'For every triangle abc in counterclockwise order, with 3α, 3β, 3γ its angles (arguments of the quotients
+    of the sides): the two trisecting rays next to each side meet in exactly one point, and p, q, r are different,
+    have equal distances and are in counterclockwise order. The certified statement PlaneGeometry.Morley is given
+    here with the rays themselves instead of doubled phases. As in the prose: three triangles on the sides of an
+    equilateral one, the angle γ+120° and the ratio of the sides in the gap at p, the three angles α that add up
+    to 3α at a, and the similarity that carries the figure and its rays to the given triangle. The sum of the angles
+    is proved; the figure starts from 0, 1 and exp(iπ/3).'

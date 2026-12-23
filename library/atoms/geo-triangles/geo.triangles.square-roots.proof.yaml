@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $v^2=b$ and $w^2=c$. For every $z\in\mathbb C$ the number
+  *Step 1.* If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number
   $$f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$$
   is real, and $|f_a(z)|$ is the distance of $z$ from the line $bc$. Since $\overline{vw}=\frac1{vw}$, we have $f_a(z)=\operatorname{Re}(z\overline{vw})-\frac{b+c}{2vw}$, and $\frac{b+c}{2vw}=\frac12\bigl(\frac vw+\frac wv\bigr)$ is real. Because $|vw|=1$, the function $\operatorname{Re}(z\overline{vw})$ measures lengths in one direction. So $|f_a(z)|$ is the distance of $z$ from the line on which $f_a$ is $0$. By $b\bar b=c\bar c=1$ this line contains $b$ and $c$. In the same way let $f_b$ belong to the line $ca$ with $wu$, and $f_c$ to the line $ab$ with $uv$.
 
-  *Step 2.* Let $u^2=a$, $v^2=b$, $w^2=c$ with any choice of the signs, and put
-  $$p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}.$$
-  Then $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$. We have $\bar p=-\frac{u+v+w}{uvw}$, and this gives $|p|=|u+v+w|$. The identity
+  *Step 2.* For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers
+  $$p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$$
+  satisfy $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$. We have $\bar p=-\frac{u+v+w}{uvw}$, and this gives $|p|=|u+v+w|$. The identity
   $$(u+v+w)(uv+vw+wu)=(u+v)(v+w)(w+u)+uvw$$
   gives $p\bar p=q+1$. In particular $q$ is real. Finally
   $$p+bc\bar p-b-c=-(v+w)^2-u(v+w)-\frac{vw(v+w)}u=-\frac{(v+w)(u+v)(u+w)}u.$$
@@ -25,7 +25,7 @@ body: |-
 
   *Step 3.* The points $p$ for the different choices of signs are exactly the incentre and the three excentres. A change of all three signs does not change $p$. So there are at most four points, and any two of them arise from each other by the change of one sign. If $u$ is replaced by $-u$, then $p$ changes by $2u(v+w)$. This is not $0$, because $v^2\ne w^2$. So there are four different points. By the second step each has the same distance $\frac{|q|}2$ from all three side lines, and $q\ne0$, because $a,b,c$ are different. By [[geo.triangles.centres]] there are only four such points.
 
-  *Step 4.* Choose the signs so that $p=i$. Then $r=-\frac q2$ and $|i|^2=1-2r$. The incentre is inside the triangle, so it is inside the unit circle, and $1+q=|i|^2<1$. So $q<0$, and the distance $\frac{|q|}2$ is $-\frac q2$. This proves (b) and the first part of (a).
+  *Step 4.* If the signs are chosen so that $p=i$, then $r=-\frac q2$ and $|i|^2=1-2r$. By the third step there is such a choice. The incentre is inside the triangle, so it is inside the unit circle, and $1+q=|i|^2<1$. So $q<0$, and the distance $\frac{|q|}2$ is $-\frac q2$. This proves (b) and the first part of (a).
 
   *Step 5.* For the same $u,v,w$ the point $p'=uv+wu-vw$ is the excentre opposite $a$, and $|p'|^2=1+2r_a$. The point $p'$ belongs to the roots $-u,v,w$. Let $q'$ be the value of $q$ for these roots. The sign of $u$ occurs in $f_b$ and $f_c$ but not in $f_a$. So by the second step
   $$f_a(p')=-\frac{q'}2,\qquad f_b(p')=f_c(p')=\frac{q'}2,$$
@@ -53,10 +53,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $v^2=b$ and $w^2=c$.
+  output: If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number $f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$.
   title: Measure the distance from a side
 - id: s2
-  output: Let $u^2=a$, $v^2=b$, $w^2=c$ with any choice of the signs, and put $p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$.
+  output: For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers $p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$.
   title: The three distances are equal
   after:
   - s1
@@ -66,7 +66,7 @@ steps:
   after:
   - s2
 - id: s4
-  output: Choose the signs so that $p=i$.
+  output: If the signs are chosen so that $p=i$, then $r=-\frac q2$ and $|i|^2=1-2r$.
   title: Find the inradius
   after:
   - s2
@@ -89,3 +89,15 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Triangles/SquareRoots.lean
+  declaration: Arche.Lessons.Triangles.SquareRoots.square_roots
+  scope: 'For three different points of the unit circle: they form a triangle whose only circumcircle has centre
+    0 and radius 1, the incentre and the three excentres exist, and for these there is one choice of roots u, v,
+    w with (a), (b), (c) for i and for all three excentres. Incentre and excentres are defined by position (inside;
+    on the stated sides of the side lines) and by equal distances (infima) from the side lines. The proof follows
+    the five steps: the signed distance f_a, the identities for p and q, the four choices of signs as the four points,
+    and the signs at i and at the excentre. The cited fact that exactly four points have equal distances is proved
+    for every triangle in Centres.lean and CentresExist.lean (four_centres), with existence, uniqueness and positive
+    radii, by quotients of areas instead of the two bisectors. The contradiction with the triangle inequality in
+    step 5 is written with areas and side lengths instead of the reciprocal altitudes.'

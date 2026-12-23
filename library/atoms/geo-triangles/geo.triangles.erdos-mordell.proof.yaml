@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $X$ be a point in the angle at $A$, that is, $X=A+s(B-A)+t(C-A)$ with $s,t\ge0$. Let $\eta$ and $\zeta$ be its distances from the lines $CA$ and $AB$. Then $a|XA|\ge b\eta+c\zeta$, and equality holds exactly if $X=A$ or $XA$ is perpendicular to $BC$. Let $S$ be the area of the triangle. Its altitudes are $\frac{2S}a$, $\frac{2S}b$ and $\frac{2S}c$. So $\eta=s\frac{2S}b$ and $\zeta=t\frac{2S}c$, and $b\eta+c\zeta=2S(s+t)$. Let $n$ be the vector of length $1$ that is perpendicular to $BC$ and points from $A$ towards the line $BC$. Then $\langle B-A,n\rangle=\langle C-A,n\rangle=\frac{2S}a$, so
+  *Step 1.* If a point $X$ in the angle at $A$ has the distances $\eta$ and $\zeta$ from the lines $CA$ and $AB$, then $a|XA|\ge b\eta+c\zeta$, and equality holds exactly if $X=A$ or $XA$ is perpendicular to $BC$. That $X$ is in the angle means $X=A+s(B-A)+t(C-A)$ with $s,t\ge0$. Let $S$ be the area of the triangle. Its altitudes are $\frac{2S}a$, $\frac{2S}b$ and $\frac{2S}c$. So $\eta=s\frac{2S}b$ and $\zeta=t\frac{2S}c$, and $b\eta+c\zeta=2S(s+t)$. Let $n$ be the vector of length $1$ that is perpendicular to $BC$ and points from $A$ towards the line $BC$. Then $\langle B-A,n\rangle=\langle C-A,n\rangle=\frac{2S}a$, so
   $$a|XA|\ge a\langle X-A,n\rangle=2S(s+t)=b\eta+c\zeta.$$
   Equality holds exactly if $X-A$ is a multiple of $n$ with a factor at least $0$. The factor cannot be negative, since $s+t\ge0$.
 
@@ -42,7 +42,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $X$ be a point in the angle at $A$, that is, $X=A+s(B-A)+t(C-A)$ with $s,t\ge0$.
+  output: If a point $X$ in the angle at $A$ has the distances $\eta$ and $\zeta$ from the lines $CA$ and $AB$,
+    then $a|XA|\ge b\eta+c\zeta$, and equality holds exactly if $X=A$ or $XA$ is perpendicular to $BC$.
   title: Compare a distance with two heights
 - id: s2
   output: We have $a|PA|\ge cy+bz$, $b|PB|\ge cx+az$ and $c|PC|\ge bx+ay$.
@@ -70,3 +71,13 @@ hypotheses:
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Triangles/ErdosMordell.lean
+  declaration: Arche.Lessons.Triangles.ErdosMordell.erdos_mordell
+  scope: 'For every triangle and every point P of the closed triangle (its convex hull) the inequality, and equality
+    exactly if the triangle is equilateral and P is the mean of the vertices, which is then shown to have equal
+    distances from them (lemma centre). The distances x, y, z are infima of distances from points of the side lines.
+    As in the prose: a|XA| against the two products bη, cζ with equality exactly for XA perpendicular to BC or X=A;
+    the mirror image in the bisector, shown to exchange the two distances and to keep |PA|; the sum with λ+1/λ≥2;
+    the vertices excluded, two equalities of sides, and the bisectors at A and B. In step 1 the comparison with
+    the component along the normal is written as |BC|²|XA|² = (perpendicular part)² + (parallel part)².'

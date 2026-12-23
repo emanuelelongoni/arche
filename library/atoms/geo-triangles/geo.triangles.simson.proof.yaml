@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The feet lie on one line exactly if the area of the triangle $DEF$ is $0$. By [[geo.triangles.pedal]] this happens exactly if $P$ is on the circumcircle.
 
-  *Step 2.* Let $P$ be on the circumcircle. Then the difference of any two feet is $0$ or a number $x$ with $\frac x{\bar x}=\frac{abc}p$, and at most one of the three differences is $0$. Here the circumcentre is the origin, the circumradius is $1$, and $a,b,c,p$ are the numbers of $A,B,C,P$. By the formulas in [[geo.triangles.pedal.proof]] and $\bar p=\frac1p$ we have
+  *Step 2.* If $P$ is on the circumcircle, then the difference of any two feet is $0$ or a number $x$ with $\frac x{\bar x}=\frac{abc}p$, and at most one of the three differences is $0$. Here the circumcentre is the origin, the circumradius is $1$, and $a,b,c,p$ are the numbers of $A,B,C,P$. By the formulas in [[geo.triangles.pedal.proof]] and $\bar p=\frac1p$ we have
   $$e-d=\frac{(a-b)(p-c)}{2p}.$$
   The conjugate of this number is $\frac{(b-a)(c-p)}{2abc}$. So $e-d=\frac{abc}p\,\overline{(e-d)}$. This is symmetric in $a,b,c$, so it holds for the other differences too. The difference $e-d$ is $0$ only for $p=c$, and $p$ is equal to at most one of $a,b,c$.
 
@@ -49,7 +49,8 @@ steps:
   output: Part (a) holds.
   title: Decide when the feet are on one line
 - id: s2
-  output: Let $P$ be on the circumcircle.
+  output: If $P$ is on the circumcircle, then the difference of any two feet is $0$ or a number $x$ with $\frac
+    x{\bar x}=\frac{abc}p$, and at most one of the three differences is $0$.
   title: Find the direction of the line
 - id: s3
   output: The midpoint $m$ between $P$ and $H$ is on the line through the feet.
@@ -65,3 +66,12 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Triangles/Simson.lean
+  declaration: Arche.Lessons.Triangles.Simson.simson
+  scope: 'For every triangle: (a) the feet are on one line exactly if P is on the circumcircle, from the certified
+    theorem on the area of the feet; (b) then at most one of the three differences of the feet is 0, so the feet
+    are not all equal, and the line through any two different feet contains all three feet and the midpoint between
+    P and H. The orthocentre is defined by the three altitudes and is a+b+c on the unit circle by the certified
+    theorem on the Euler line. The proof follows the three steps, with the common quotient abc/p of each difference
+    and its conjugate.'

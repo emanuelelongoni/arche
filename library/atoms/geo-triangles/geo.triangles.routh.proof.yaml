@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$. The area of the triangle $P_1P_2P_3$ is $|\det M|\,S$, where $M$ is the matrix with the rows $(\alpha_i,\beta_i,\gamma_i)$. Give each point $X=(x_1,x_2)$ of the plane the row $(1,x_1,x_2)$. Twice the area of a triangle is the absolute value of the determinant of the rows of its vertices. The rows of $P_1,P_2,P_3$ form the product of $M$ with the matrix of the rows of $A,B,C$. The first column is right because the weights have the sum $1$.
+  *Step 1.* If $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$, then the area of the triangle $P_1P_2P_3$ is $|\det M|\,S$, where $M$ is the matrix with the rows $(\alpha_i,\beta_i,\gamma_i)$. Give each point $X=(x_1,x_2)$ of the plane the row $(1,x_1,x_2)$. Twice the area of a triangle is the absolute value of the determinant of the rows of its vertices. The rows of $P_1,P_2,P_3$ form the product of $M$ with the matrix of the rows of $A,B,C$. The first column is right because the weights have the sum $1$.
 
   *Step 2.* The three points are
   $$P=\frac{\lambda\mu A+B+\lambda C}{\lambda\mu+\lambda+1},\qquad Q=\frac{\mu A+\mu\nu B+C}{\mu\nu+\mu+1},\qquad T=\frac{A+\nu B+\nu\lambda C}{\nu\lambda+\nu+1}.$$
@@ -36,7 +36,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$.
+  output: If $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ for $i=1,2,3$, then the area
+    of the triangle $P_1P_2P_3$ is $|\det M|\,S$, where $M$ is the matrix with the rows $(\alpha_i,\beta_i,\gamma_i)$.
   title: Areas from weights
 - id: s2
   output: The three points are $P=\frac{\lambda\mu A+B+\lambda C}{\lambda\mu+\lambda+1},\qquad Q=\frac{\mu A+\mu\nu
@@ -56,3 +57,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Triangles/Routh.lean
+  declaration: Arche.Lessons.Triangles.Routh.routh
+  scope: 'For every triangle and points D, E, F inside the sides with the ratios λ, μ, ν: the three common points
+    of the lines exist and are unique, the triangle PQT has the stated area, and this is 0 exactly for λμν=1. Area
+    is the Lebesgue measure of the convex hull; its value |det|/2, which the prose takes as known, is proved in
+    TriangleArea.lean. As in the prose: rows (1,x₁,x₂) and the product of matrices, the weights of the three points,
+    and the determinant (λμν-1)². The word cevian and the comparison with the theorem of Ceva are not formalised.'

@@ -61,6 +61,8 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: The density
+  after:
+  - s2
 hypotheses:
 - hypothesis: C is symmetric and positive semidefinite
   used_in:
@@ -68,3 +70,15 @@ hypotheses:
 - hypothesis: C is invertible in (d)
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Vector.lean
+  declaration: Arche.Lessons.GaussianVectors.Vector.vector
+  scope: 'All four parts in one declaration, for laws on R^ι with a finite index set ι; a random vector enters through
+    its law, and "Gaussian" is the definition of the atom (k ≥ 1, a real matrix A with A Aᵀ = C, the image of the
+    standard law under μ + A z), so singular C is included. In (c) "normal or almost surely constant" is "of the
+    form N(m,v) with v ≥ 0", where N(m,0) is the point mass; (d) says that the law is Lebesgue measure with the
+    stated density. As in the prose: the first step is proved in R^m and not quoted (the blurred law as an integral
+    of the characteristic function, Fubini, blur to 0 by dominated convergence), then the symmetric square root
+    and the product of characteristic functions, then the combinations ⟨t,X⟩, then the substitution x = μ + A z.
+    The last sentence of the first step, from continuous functions to boxes, is Mathlib''s theorem that the integrals
+    of bounded continuous functions determine a finite measure.'

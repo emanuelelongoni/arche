@@ -71,3 +71,16 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/IsserlisGraph.lean
+  declaration: Arche.Lessons.GaussianVectors.IsserlisGraph.isserlisGraph
+  scope: 'For all N ≥ 1, k ≥ 1 and any probability space with independent normal ξ_ab (a ≤ b), η_ab (a < b): the
+    mean of the trace of the true matrix power H^(2k) is Σ_α N^f(α) and Σ_g ε_g(k) N^(k+1-2g), with f the number
+    of cycles of σα (α first, fixed points counted, from the certificate of comb.graphs.genus); the mean is 0 for
+    all odd powers; the limit (b) for N → ∞; and for k = 2 three α, ε_0 = 2, ε_1 = 1 and the mean 2N³ + N. ε_g(k)
+    is defined through the genus: the number of α for which vertices minus edges plus faces of (σ,α) is 2 - 2g;
+    f = k+1-2g is then derived from the genus theorem, together with transitivity and the k edges. The steps are
+    those of the prose: covariances of the entries, the trace as a sum over closed walks, one pairing gives 1 exactly
+    if the indices are constant on the cycles of σα, sorting by genus. One difference: that Wick''s formula holds
+    for complex linear combinations is not deduced by linearity but taken from Wick.lean, where the recursion is
+    proved for such combinations at once. The remark on Catalan numbers is not formalised.'

@@ -18,6 +18,10 @@ body: |-
   On the left the function is constant and equal to $\hat\mu(t)$ for each $t$ with $|t|=r$. On the right it is $\hat\nu(t)$. So $\hat\mu=\hat\nu$. By the first step of [[prob.gaussian.vector.proof]] $\mu=\nu$.
 
   *Step 3.* Part (b) holds. Let $Z_1,Z_2,\ldots$ be independent and standard on one probability space, and let $\varrho_n=\sqrt{Z_1^2+\cdots+Z_n^2}$. By the first two steps $U^{(n)}$ has the law of $\frac1{\varrho_n}(Z_1,\ldots,Z_n)$. The variables $Z_i^2$ are independent with the mean $1$, and their fourth moments are finite and equal. By [[ana.measure.strong-law]] $\frac{\varrho_n^2}n\to1$ almost surely. So $\frac{\sqrt n}{\varrho_n}Z_i\to Z_i$ almost surely for $i=1,\ldots,k$. As $g$ is bounded and continuous, the claim follows from [[ana.measure.dominated]]. $\blacksquare$
+
+  *Remarks*
+
+  The coordinates of $U^{(n)}$ all have the same law, because exchanging two coordinates is an orthogonal map. Their squares have the sum $1$. So the mean of each square is $\frac1n$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -44,6 +48,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: If $Z$ is standard in $\mathbb R^n$, the law of $\frac Z{|Z|}$ on $S^{n-1}$ is invariant under all orthogonal
@@ -58,3 +64,14 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Sphere.lean
+  declaration: Arche.Lessons.GaussianVectors.Sphere.sphere
+  scope: 'On the unit sphere of Euclidean space R^n: (a) for every n ≥ 1 exactly one probability law is invariant
+    under all linear isometries, and for a standard vector Z on any probability space Z is almost surely not 0 and
+    Z/|Z| has this law; (b) for every k ≥ 1, every bounded continuous g on R^k and the uniform laws for n ≥ k, the
+    limit n → ∞ as stated; also that the mean of each squared coordinate is 1/n, and that each fixed coordinate
+    without the factor √n tends to 0 in probability. As in the prose: OZ is standard, the characteristic function
+    of an invariant law depends only on |t| (a reflection moves t to t''), Fubini gives equality of the two characteristic
+    functions and step 1 of prob.gaussian.vector.proof (certified in Vector.lean) equality of the laws; then one
+    sequence of independent normal variables, the strong law of large numbers for the squares and dominated convergence.'

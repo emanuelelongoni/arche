@@ -66,3 +66,13 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/ConcentrationEntropy.lean
+  declaration: Arche.Lessons.GaussianVectors.ConcentrationEntropy.concentration
+  scope: 'For every L > 0 and every L-Lipschitz f on Euclidean ℝⁿ: f(Z) and exp(λ(f(Z) - E f(Z))) are integrable,
+    (a) for all real λ, (b) for all r ≥ 0; equality in (a) for each coordinate with L = 1, and no smaller constant
+    than 1/2 in the exponent of (a). As in the prose (Herbst): the certified logarithmic Sobolev inequality for
+    exp(λf/2), the function K(λ) = ln H(λ)/λ with speed at most L²/2 and limit E f(Z) at 0, smoothing by E f(x +
+    δZ) with the variable moved into the density, cutting at ±k with dominated convergence and Fatou, and the choice
+    λ = r/L² in the tail bound. Steps 2 to 4 are lemmas in SharedAnalysis.lean, shared with the other proof, whose
+    prose has the same steps.'

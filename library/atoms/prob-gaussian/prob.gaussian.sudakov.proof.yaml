@@ -56,6 +56,19 @@ steps:
   output: If $X_1,\ldots,X_n$ are normal with mean $0$ and variance $1$, then $E(\max_iX_i)\le\sqrt{2\ln n}$.
   title: The order is right
 hypotheses:
+- hypothesis: X is a Gaussian vector with mean zero
+  used_in:
+  - s3
 - hypothesis: the increments are at least a in mean square
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Sudakov.lean
+  declaration: Arche.Lessons.GaussianVectors.Sudakov.sudakov
+  scope: 'For n ≥ 1, a Gaussian vector X with mean 0 (singular covariance allowed) and a ≥ 0: the maximum is integrable
+    and E max X_i ≥ (a/3)√(ln n), natural logarithm; also E max X_i ≤ √(2 ln n) for normal variables with mean 0
+    and variance 1 without independence, and independent ones form a Gaussian vector with E(X_i - X_j)² = 2, so
+    a = √2 is allowed. As in the prose: the 2^k signed sums with maximum Σ|Z_j| and E|Z| = √(2/π), the certified
+    comparison (b) of Fernique, the integer k with 2^k ≤ n < 2^(k+1), a second comparison with (a/√2)V, 4π ln 2
+    < 9, and Jensen''s inequality for the upper bound. In Steps 1 and 2 the variables V_i are given as a Gaussian
+    vector with covariance matrix 1.'

@@ -61,6 +61,20 @@ hypotheses:
 - hypothesis: both vectors are Gaussian with mean zero
   used_in:
   - s1
-- hypothesis: the variances agree in (a)
+- hypothesis: the variances agree and the covariances are ordered in (a)
   used_in:
   - s2
+- hypothesis: the increments of X are at least those of Y in (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Slepian.lean
+  declaration: Arche.Lessons.GaussianVectors.Slepian.slepian
+  scope: 'For random vectors X, Y, each on its own probability space, that are Gaussian with mean 0 in the sense
+    of prob.gaussian.vector (law of AZ), with coordinates numbered by any finite nonempty set and possibly singular
+    covariance matrices: (a) for all thresholds u_i, with the consequence for the maxima, (b) for the means of the
+    maxima, whose integrability is a conclusion. As in the prose: the derivative along √s X + √(1-s) Y for functions
+    with bounded continuous second derivatives, by dominated convergence and integration by parts in the coordinates
+    of Z; products of decreasing smooth cut-off functions and δ → 0; the smooth maximum (1/β) ln Σ exp(βx_i) with
+    the weights p_i and β → ∞. X and Y are not assumed independent or on one space; independent copies are taken
+    inside the proof.'

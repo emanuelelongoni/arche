@@ -57,3 +57,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/ConcentrationCovariance.lean
+  declaration: Arche.Lessons.GaussianVectors.ConcentrationCovariance.concentration
+  scope: 'Exactly the same statement as for the proof by the logarithmic Sobolev inequality. Step 1 is different
+    and follows this atom: the mean is subtracted, the derivative of ψ(λ) = E exp(λf(Z)) is the covariance of f(Z)
+    and exp(λf(Z)), the certified covariance formula bounds it by λL²ψ(λ), and ψ(λ)exp(-λ²L²/2) does not increase
+    for λ ≥ 0; negative λ by -f. The entropy is not used. The passage to all Lipschitz functions (cutting at ±k,
+    then smoothing) and the tail bound are the lemmas in SharedAnalysis.lean.'

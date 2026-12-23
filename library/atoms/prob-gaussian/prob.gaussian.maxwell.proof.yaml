@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* There is $\sigma\ge0$ with $\varphi(t)=e^{-\sigma^2t^2/2}$ for all $t$. For $u\ge0$ let $F(u)=\varphi(\sqrt u)$. This function is continuous, $F(0)=1$, $|F|\le1$, and $F(u+v)=F(u)F(v)$ by the second step. So $F(u)=F(2^{-k}u)^{2^k}$ for every $k\ge1$. For large $k$ the number $F(2^{-k}u)$ is close to $1$, so $F(u)>0$. Then $\ell=-\ln F\ge0$ is continuous with $\ell(u+v)=\ell(u)+\ell(v)$. So $\ell(q)=q\,\ell(1)$ for rational $q\ge0$, and by continuity for all real $q\ge0$. Let $\sigma^2=2\ell(1)$. Then $\varphi(t)=F(t^2)=e^{-\sigma^2t^2/2}$. By [[prob.limits.levy]] (b) this gives (2).
 
-  *Step 4.* (2) implies (1). By [[prob.gaussian.vector]] $X$ has the distribution $N(0,\sigma^2I)$, and $OX$ is Gaussian with the mean $0$ and the covariance matrix $O\sigma^2IO^{\mathsf T}=\sigma^2I$. $\blacksquare$
+  *Step 4.* (2) implies (1). By independence and [[prob.gaussian.vector]] $X$ has the distribution $N(0,\sigma^2I)$, and $OX$ is Gaussian with the mean $0$ and the covariance matrix $O\sigma^2IO^{\mathsf T}=\sigma^2I$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -59,6 +59,7 @@ hypotheses:
 - hypothesis: the coordinates are independent
   used_in:
   - s2
+  - s4
 - hypothesis: the law is invariant under rotations
   used_in:
   - s1
@@ -66,3 +67,13 @@ hypotheses:
 - hypothesis: there are at least two coordinates
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Maxwell.lean
+  declaration: Arche.Lessons.GaussianVectors.Maxwell.maxwell
+  scope: 'The equivalence for all n ≥ 2 and arbitrary independent real random variables on any probability space,
+    with all orthogonal matrices in (1); that a normal law with σ = 0 means X = 0 almost surely; and for n = 1 that
+    (1) says exactly that X_1 and -X_1 have one law. As in the prose: exchange of two coordinates and -I, the rotation
+    of the first two coordinates for φ(s)φ(t) = φ(√(s²+t²)), then the continuous function F(u) = φ(√u), which is
+    positive by F(u) = F(2^(-k)u)^(2^k), and -ln F is additive, hence linear on rational and then on all u ≥ 0.
+    That a characteristic function determines a law on the line is quoted, as in the prose; the converse uses the
+    linear images of prob.gaussian.vector.'

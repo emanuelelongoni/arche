@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $f,g$ as in (a) the function $h(\tau)=E(f(Z)g(U_\tau))$ is continuous on $[0,1]$, and $h'(\tau)=E\langle\nabla f(Z),\nabla g(U_\tau)\rangle$ for $0<\tau<1$. Continuity follows from [[ana.measure.dominated]]. Let $\kappa=\sqrt{1-\tau^2}$. As $|\nabla g|$ is bounded and $|Z|+|Z'|$ has a finite mean, one may differentiate under the mean:
+  *Step 1.* For $f,g$ as in (a) the function $h(\tau)=E(f(Z)g(U_\tau))$ is continuous on $[0,1]$, and $h'(\tau)=E\langle\nabla f(Z),\nabla g(U_\tau)\rangle$ for $0<\tau<1$. Continuity follows from [[ana.measure.dominated]]. Let $\kappa=\sqrt{1-\tau^2}$. As $|\nabla g|$ is bounded, $|Z|+|Z'|$ has a finite mean and $\frac\tau\kappa$ is bounded as long as $\tau$ stays away from $1$, one may differentiate under the mean:
   $$h'(\tau)=E\Bigl(f(Z)\Bigl\langle\nabla g(U_\tau),Z-\frac\tau\kappa Z'\Bigr\rangle\Bigr)=\frac1\kappa E\bigl(f(Z)\langle\nabla g(U_\tau),V\rangle\bigr),\qquad V=\kappa Z-\tau Z'.$$
   The pair $(U_\tau,V)$ arises from $(Z,Z')$ by an orthogonal matrix, because $\tau^2+\kappa^2=1$. So $U_\tau$ and $V$ are independent standard vectors by [[prob.gaussian.vector]]. Also $Z=\tau U_\tau+\kappa V$. Fix the value $u$ of $U_\tau$. For a bounded function $k$ on $\mathbb R^n$ with bounded continuous first derivatives $E(V_lk(V))=E(\partial_lk(V))$, by integration by parts in one variable. Take $k(v)=f(\tau u+\kappa v)$, where $\partial_lk(v)=\kappa\,\partial_lf(\tau u+\kappa v)$. Multiply by $\partial_lg(u)$ and add over $l$. Then take the mean over $U_\tau$. The factor $\kappa$ cancels $\frac1\kappa$.
 
@@ -58,6 +58,10 @@ steps:
   after:
   - s3
 hypotheses:
+- hypothesis: f and g have continuous first derivatives
+  used_in:
+  - s1
+  - s4
 - hypothesis: f and g and their gradients are bounded in (a)
   used_in:
   - s1
@@ -65,3 +69,13 @@ hypotheses:
 - hypothesis: the square of f has a finite mean in (b)
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Poincare.lean
+  declaration: Arche.Lessons.GaussianVectors.Poincare.poincare
+  scope: 'For independent standard Gaussian vectors Z, Z'' in Euclidean ℝⁿ on any probability space, every n, "continuous
+    first partial derivatives" as ContDiff ℝ 1: (a) continuity on [0,1], the derivative on (0,1) and the covariance
+    formula, for bounded f, g with bounded gradients; (b) for every C¹ function with E f(Z)² finite, with the right
+    side in [0,∞]; equality for all linear functions, and for n ≥ 1 no smaller constant. As in the prose: differentiation
+    under the mean, the orthogonal change to (U_τ, V), integration by parts coordinate by coordinate for a fixed
+    value of U_τ, the fundamental theorem of calculus, and a cut-off χ(x/R). In Step 3 the inequality ⟨a,b⟩ ≤ (|a|²+|b|²)/2
+    stands in for the inequality of Cauchy and Schwarz.'

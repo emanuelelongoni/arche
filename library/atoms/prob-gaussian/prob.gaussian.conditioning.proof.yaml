@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The $i$-th row of $BC_{YY}$ is a combination of the rows of $C_{YY}$. So we need that each row of $C_{XY}$ lies in the row space of $C_{YY}$. As $C_{YY}$ is symmetric, this space is the orthogonal complement of its kernel. Let $C_{YY}v=0$. Then the variance of $\langle v,Y\rangle$ is $\langle v,C_{YY}v\rangle=0$, so $\langle v,Y\rangle$ is almost surely constant, and its covariance with $X_i$ is $0$. This covariance is $(C_{XY}v)_i$. So $C_{XY}v=0$, as required.
+  *Step 1.* Part (a) holds. The $i$-th row of $BC_{YY}$ is a combination of the rows of $C_{YY}$. So we need that each row of $C_{XY}$ lies in the row space of $C_{YY}$. As $C_{YY}$ is symmetric, this space is the orthogonal complement of its kernel. Let $C_{YY}v=0$. Then the variance of $\langle v,Y\rangle$ is $\langle v,C_{YY}v\rangle=0$, so $\langle v,Y\rangle$ is almost surely constant, and its covariance with $X_i$ is $0$. This covariance is $(C_{XY}v)_i$. So $C_{XY}v=0$, as required. If $C_{YY}$ is invertible, multiply $BC_{YY}=C_{XY}$ by the inverse from the right.
 
   *Step 2.* Part (b) holds. The vector $(R,Y-\mu_Y)$ is a linear image of $(X-\mu_X,Y-\mu_Y)$, so it is Gaussian with mean $0$. The matrix of the covariances of $R$ with $Y$ is $C_{XY}-BC_{YY}=0$. By [[prob.brownian.gaussian]] (b) $R$ and $Y$ are independent. So the covariance matrix of $R$ is equal to the matrix of the covariances of $R$ with $R+B(Y-\mu_Y)=X-\mu_X$, and this is $C_{XX}-BC_{YX}$.
 
@@ -64,3 +64,15 @@ hypotheses:
 - hypothesis: the covariance matrix of the known part may be singular
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/GaussianVectors/Conditioning.lean
+  declaration: Arche.Lessons.GaussianVectors.Conditioning.conditioning
+  scope: 'All three parts for random vectors X in R^ι and Y in R^κ (finite index sets) on any probability space
+    whose pair is Gaussian with the given means and covariance blocks; C_YY may be singular, and (b) and (c) hold
+    for every B with B C_YY = C_XY. In (c) h is any bounded Borel function, D any Borel set, and ν_y the law N(μ_X
+    + B(y - μ_Y), S), whose existence and uniqueness for each y are included. As in the prose: a combination of
+    Y without variance is almost surely constant and has covariance 0 with X, so the rows of C_XY lie in the row
+    space of C_YY; (R, Y - μ_Y) is a linear image without mixed covariances, hence independent parts by the product
+    of characteristic functions (Vector.indep, which is part (b) of the cited atom prob.brownian.gaussian); then
+    Fubini with the mean over R first. The remark that two choices of B give the same prediction is the separate
+    theorem samePrediction.'

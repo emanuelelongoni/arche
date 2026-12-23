@@ -1,0 +1,47 @@
+id: comb.order.littlewood-offord.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: The sets of plus signs
+gist: Changing a minus into a plus moves the sum by at least two.
+body: |-
+  *The idea*
+
+  We may assume that all $a_i$ are positive. Describe a choice of signs by the set of plus signs. A larger set gives a sum that is larger by at least $2$.
+
+  *The argument*
+
+  Replacing $a_i$ by $-a_i$ only permutes the choices of signs. So let $a_i\ge1$ for all $i$. For $S\subseteq\{1,\ldots,n\}$ let $x_S$ be the sum with plus signs exactly for $i\in S$.
+
+  *Step 1.* The sets $S$ with $x_S\in J$ do not contain each other. If $S\subset T$ and $S\ne T$, then $x_T-x_S=2\sum_{i\in T\setminus S}a_i\ge2$. Two numbers in $J$ differ by less than $2$. So [[comb.order.sperner]] gives the bound. $\blacksquare$
+
+  *Remarks*
+
+  For $a_1=\cdots=a_n=1$ and an interval around $0$ the bound is reached. For a closed interval of length $2$ it fails: for $n=1$ and $a_1=1$ both sums $1$ and $-1$ lie in $[-1,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.littlewood-offord
+requires:
+- atom: comb.order.sperner
+  capability: apply
+  reason: Bound a family without inclusions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sets $S$ with $x_S\in J$ do not contain each other.
+  title: No inclusions
+hypotheses:
+- hypothesis: $|a_i|\ge1$.
+  used_in:
+  - s1
+- hypothesis: The interval is half-open and has length $2$.
+  used_in:
+  - s1

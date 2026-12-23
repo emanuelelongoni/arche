@@ -1,0 +1,49 @@
+id: comb.order.sperner.proof-by-random-chains
+kind: proof
+cluster: comb-order
+status: draft
+title: How often does a chain meet the family?
+gist: Each full chain of subsets meets the family at most once, and small and large sets lie on many chains.
+body: |-
+  *The idea*
+
+  Build a chain from $\varnothing$ to $\{1,\ldots,n\}$ by adding one element after another. There are $n!$ such chains, and each contains at most one member of $\mathcal F$. Count how many chains pass through a given set.
+
+  *The argument*
+
+  *Step 1.* We have $\displaystyle\sum_{S\in\mathcal F}\binom n{|S|}^{-1}\le1$. A set $S$ with $k$ elements lies on $k!\,(n-k)!$ chains: first add its elements in any order and then the others. No chain contains two members of $\mathcal F$. So $\sum_{S\in\mathcal F}|S|!\,(n-|S|)!\le n!$. Divide by $n!$.
+
+  *Step 2.* We have $\binom nk\le\binom n{\lfloor n/2\rfloor}$ for all $k$. The quotient $\binom n{k+1}/\binom nk=\frac{n-k}{k+1}$ is at least $1$ exactly when $2k+1\le n$. So the numbers grow up to the middle and fall after it.
+
+  *Step 3.* The claim holds. By the first two steps $|\mathcal F|\binom n{\lfloor n/2\rfloor}^{-1}\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.sperner
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Compare binomial coefficients with the middle one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\displaystyle\sum_{S\in\mathcal F}\binom n{|S|}^{-1}\le1$.
+  title: Count chains
+- id: s2
+  output: We have $\binom nk\le\binom n{\lfloor n/2\rfloor}$ for all $k$.
+  title: The middle is largest
+- id: s3
+  output: The claim holds.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: No member of $\mathcal F$ contains another.
+  used_in:
+  - s1

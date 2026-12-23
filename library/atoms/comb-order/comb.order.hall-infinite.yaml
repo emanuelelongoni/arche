@@ -1,0 +1,20 @@
+id: comb.order.hall-infinite
+kind: statement
+cluster: comb-order
+status: draft
+title: Hall's theorem for infinitely many finite choices
+gist: If each element has finitely many candidates, it is enough to look at finite groups.
+body: Let $A$ be any set, and let $N(a)$ be a finite set for each $a\in A$. If $|N(S)|\ge|S|$ for all finite $S\subseteq
+  A$, then there is a matching of $A$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: read
+  reason: Know the theorem for finite sets.
+relations:
+- relation: generalises
+  target: comb.order.hall
+  reason: There the set is finite.

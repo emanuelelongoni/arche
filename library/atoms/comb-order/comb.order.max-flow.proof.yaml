@@ -1,0 +1,52 @@
+id: comb.order.max-flow.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Paths with room left
+gist: As long as some path has room, send more; when none is left, the reachable points form a cut.
+body: |-
+  *The idea*
+
+  Begin with no flow. Look for a path from $s$ to $t$ along which more can be sent. An existing flow in the opposite direction may be reduced as well. If there is no such path, the points that can still be reached from $s$ form a cut that is used completely.
+
+  *The argument*
+
+  *Step 1.* For a flow $f$ and a cut $S$ the value of $f$ is $\sum\bigl(f(x,y)-f(y,x)\bigr)$ over all $x\in S$ and $y\notin S$; it is at most the capacity of $S$. Add the equations for all $x\in S$, where the one for $s$ gives the value. The terms with both points in $S$ cancel. Now use $f(x,y)\le c(x,y)$ and $f(y,x)\ge0$.
+
+  *Step 2.* Let $f$ be a flow with integer values, and call a step from $x$ to $y$ open if $f(x,y)<c(x,y)$ or $f(y,x)>0$; if $t$ can be reached from $s$ by open steps, there is a flow with integer values whose value is larger by $1$. Take a path of open steps without repeated points. On each step raise $f(x,y)$ by $1$ or, if this is not possible, lower $f(y,x)$ by $1$. At the points between $s$ and $t$ the balance does not change.
+
+  *Step 3.* There are a flow with integer values and a cut with the same number. Begin with $f=0$ and use the second step as long as possible. By the first step the value is bounded, so the process ends. Let $S$ be the set of points that can be reached from $s$ by open steps. Then $t\notin S$. For $x\in S$ and $y\notin S$ the step is not open, so $f(x,y)=c(x,y)$ and $f(y,x)=0$. By the first step the value of $f$ is the capacity of $S$. So the flow is as large and the cut as small as possible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.max-flow
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a flow $f$ and a cut $S$ the value of $f$ is $\sum\bigl(f(x,y)-f(y,x)\bigr)$ over all $x\in S$ and
+    $y\notin S$; it is at most the capacity of $S$.
+  title: Every flow is limited by every cut
+- id: s2
+  output: Let $f$ be a flow with integer values, and call a step from $x$ to $y$ open if $f(x,y)<c(x,y)$ or $f(y,x)>0$;
+    if $t$ can be reached from $s$ by open steps, there is a flow with integer values whose value is larger by $1$.
+  title: Improve along a path
+- id: s3
+  output: There are a flow with integer values and a cut with the same number.
+  title: The end of the process
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The capacities are integers.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $V$ is finite.
+  used_in:
+  - s2
+  - s3

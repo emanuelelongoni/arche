@@ -1,0 +1,41 @@
+id: comb.order.konig.proof-by-halls-theorem
+kind: proof
+cluster: comb-order
+status: draft
+title: A smallest cover can be matched
+gist: If the points of a smallest cover could not be matched, some of them could be replaced by fewer.
+body: |-
+  *The idea*
+
+  Every cover needs one point for each independent edge. Conversely take a smallest cover. Its points in $A$ can be matched with points of $B$ outside the cover, since otherwise a smaller cover would exist.
+
+  *The argument*
+
+  *Step 1.* Every cover has at least as many elements as any set of independent edges. It contains an end of each of these edges, and the ends are different.
+
+  *Step 2.* If $C$ is a smallest cover, there are $|C|$ independent edges. Let $C=A_1\cup B_1$ with $A_1\subseteq A$ and $B_1\subseteq B$. For $a\in A_1$ let $N(a)$ be the set of $b\in B\setminus B_1$ with $(a,b)\in E$. If $|N(S)|<|S|$ for some $S\subseteq A_1$, replace $S$ in $C$ by $N(S)$. The result is still a cover, and it is smaller, a contradiction. By [[comb.order.hall]] $A_1$ can be matched with elements of $B\setminus B_1$. In the same way $B_1$ can be matched with elements of $A\setminus A_1$. All these edges together are independent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.konig
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Match each part of the cover to the outside.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every cover has at least as many elements as any set of independent edges.
+  title: One inequality
+- id: s2
+  output: If $C$ is a smallest cover, there are $|C|$ independent edges.
+  title: Match the cover
+hypotheses:
+- hypothesis: $C$ is a cover with the least number of elements.
+  used_in:
+  - s2

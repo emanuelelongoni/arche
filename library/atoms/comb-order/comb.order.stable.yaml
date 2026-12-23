@@ -1,0 +1,16 @@
+id: comb.order.stable
+kind: statement
+cluster: comb-order
+status: draft
+title: Stable matchings
+gist: Applicants and places can always be matched such that no pair would rather have each other.
+body: |-
+  Let $A$ be a set of $n$ applicants and $B$ a set of $n$ places. Each applicant has a strict order of preference for all places, and each place has one for all applicants. A bijection $f:A\to B$ is *stable* if there are no $a$ and $b$ with $f(a)\ne b$ such that $a$ prefers $b$ to $f(a)$ and $b$ prefers $a$ to its applicant $f^{-1}(b)$.
+
+  (a) There is a stable bijection.
+
+  (b) There is a stable bijection in which every applicant gets the best place that he or she has in any stable bijection.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

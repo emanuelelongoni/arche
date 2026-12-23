@@ -1,0 +1,54 @@
+id: comb.order.menger.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Vertices that let one unit through
+gist: Split each vertex into an entrance and an exit, joined by a passage of capacity one.
+body: |-
+  *The idea*
+
+  A path uses each vertex at most once. So give each vertex the capacity one. Then an integer flow is a collection of paths, and a small cut consists of vertices.
+
+  *The argument*
+
+  One inequality is clear: $k$ separate paths need $k$ different vertices to be blocked.
+
+  *Step 1.* Build a network: for each vertex $v\ne s,t$ take two points $v^-$ and $v^+$ with $c(v^-,v^+)=1$; for each edge between $u$ and $v$ let $c(u^+,v^-)=c(v^+,u^-)=N$, where $N$ is larger than the number of vertices; here $s^\pm=s$ and $t^\pm=t$, edges into $s$ and out of $t$ are left out, and all other capacities are $0$. Let $k$ be the value of a largest flow with integer values. It exists by [[comb.order.max-flow]].
+
+  *Step 2.* There are $k$ separate paths. Follow one unit of the flow from $s$. At each point it can go on until it reaches $t$. If it returns to a point, leave out the circle between the visits. Subtract $1$ along this path. A flow of value $k-1$ remains, so by induction we find $k$ paths. Through each passage from $v^-$ to $v^+$ at most one unit flows, so no vertex is used twice.
+
+  *Step 3.* There are $k$ vertices that separate $s$ from $t$. By [[comb.order.max-flow]] there is a cut $S$ with the capacity $k$. The set of all $v^-$, together with $s$, is a cut with a capacity less than $N$, because $s$ and $t$ are not joined: only the edges from $s$ would have the capacity $N$, and they lead to points $v^-$ in this set. So $k<N$, and no step of capacity $N$ leads out of $S$. Hence only passages lead out of $S$, and there are $k$ of them. Every path from $s$ to $t$ leaves $S$ somewhere, so it uses one of these $k$ vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.menger
+requires:
+- atom: comb.order.max-flow
+  capability: apply
+  reason: Compare the largest flow with the smallest cut.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'Build a network: for each vertex $v\ne s,t$ take two points $v^-$ and $v^+$ with $c(v^-,v^+)=1$; for
+    each edge between $u$ and $v$ let $c(u^+,v^-)=c(v^+,u^-)=N$, where $N$ is larger than the number of vertices;
+    here $s^\pm=s$ and $t^\pm=t$, edges into $s$ and out of $t$ are left out, and all other capacities are $0$.'
+  title: The network
+- id: s2
+  output: There are $k$ separate paths.
+  title: From flows to paths
+  after:
+  - s1
+- id: s3
+  output: There are $k$ vertices that separate $s$ from $t$.
+  title: From cuts to vertices
+  after:
+  - s1
+hypotheses:
+- hypothesis: $s$ and $t$ are not joined.
+  used_in:
+  - s3

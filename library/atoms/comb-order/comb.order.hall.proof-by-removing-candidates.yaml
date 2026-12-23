@@ -1,0 +1,53 @@
+id: comb.order.hall.proof-by-removing-candidates
+kind: proof
+cluster: comb-order
+status: draft
+title: Fewer and fewer candidates
+gist: Remove candidates as long as the condition survives, and at the end everyone has exactly one.
+body: |-
+  *The idea*
+
+  Throw away candidates as long as condition (b) remains true. We show that this is possible as long as somebody has two candidates. At the end each $N(a)$ has one element, and the condition says that these are different.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b), because the $f(a)$ with $a\in S$ are different elements of $N(S)$.
+
+  *Step 2.* If (b) holds and $x\ne y$ are two elements of $N(a)$, then (b) still holds after $x$ or after $y$ is removed from $N(a)$. Suppose not. Then there are $S,T\subseteq A$ without $a$ such that the sets
+  $$P=N(S)\cup(N(a)\setminus\{x\}),\qquad Q=N(T)\cup(N(a)\setminus\{y\})$$
+  satisfy $|P|\le|S|$ and $|Q|\le|T|$. We have $P\cup Q=N(S\cup T\cup\{a\})$ and $P\cap Q\supseteq N(S\cap T)$. So by (b)
+  $$|S|+|T|\ge|P|+|Q|=|P\cup Q|+|P\cap Q|\ge|S\cup T|+1+|S\cap T|=|S|+|T|+1,$$
+  a contradiction.
+
+  *Step 3.* There is a matching. Remove candidates by the second step until every $N(a)$ has one element. By (b) none is empty. Let $f(a)$ be the element of $N(a)$. For $a\ne a'$ the set $N(\{a,a'\})$ has at least two elements, so $f(a)\ne f(a')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.hall
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (b), because the $f(a)$ with $a\in S$ are different elements of $N(S)$.
+  title: The easy direction
+- id: s2
+  output: If (b) holds and $x\ne y$ are two elements of $N(a)$, then (b) still holds after $x$ or after $y$ is removed
+    from $N(a)$.
+  title: Two candidates are one too many
+- id: s3
+  output: There is a matching.
+  title: One candidate for each
+  after:
+  - s2
+hypotheses:
+- hypothesis: Condition (b) holds.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The sets are finite.
+  used_in:
+  - s3

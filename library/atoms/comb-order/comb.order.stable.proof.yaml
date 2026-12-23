@@ -1,0 +1,54 @@
+id: comb.order.stable.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Offers that are kept for the time being
+gist: Applicants ask one place after another, and each place keeps the best applicant so far.
+body: |-
+  *The idea*
+
+  Each applicant without a place asks the best place that has not yet refused. A place that has several applicants keeps the best one and refuses the others. Nothing is final until the end.
+
+  *The argument*
+
+  *Step 1.* The procedure ends with a bijection. An applicant never asks the same place twice, so there are at most $n^2$ requests. A place that has once been asked always keeps some applicant. If an applicant were refused by all places, all $n$ places would keep other applicants, but there are only $n-1$ others.
+
+  *Step 2.* The result $f$ is stable. Let $a$ prefer $b$ to $f(a)$. Then $a$ asked $b$ before and was refused at some time in favour of a better applicant. Later $b$ changes only to even better ones. So $b$ prefers $f^{-1}(b)$ to $a$.
+
+  *Step 3.* No applicant is ever refused by a place that he or she has in some stable bijection. Suppose the opposite, and consider the first time this happens: $b$ refuses $a$ in favour of $a'$, and there is a stable bijection $g$ with $g(a)=b$. Until now $a'$ has not been refused by any place that $a'$ has in a stable bijection. So $a'$ has not been refused by $g(a')$, and since $a'$ now asks $b$ or is kept there, $a'$ prefers $b$ to $g(a')$. Also $b$ prefers $a'$ to $a=g^{-1}(b)$. So $g$ is not stable, a contradiction. Hence everyone gets the best possible place. $\blacksquare$
+
+  *Remarks*
+
+  The procedure is due to Gale and Shapley. For the places the result is the worst among all stable ones. So it matters who asks.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.stable
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The procedure ends with a bijection.
+  title: The procedure
+- id: s2
+  output: The result $f$ is stable.
+  title: The result is stable
+  after:
+  - s1
+- id: s3
+  output: No applicant is ever refused by a place that he or she has in some stable bijection.
+  title: It is the best for all applicants
+  after:
+  - s1
+hypotheses:
+- hypothesis: Preferences are strict.
+  used_in:
+  - s1
+  - s2
+  - s3

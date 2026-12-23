@@ -1,0 +1,14 @@
+id: comb.order.birkhoff
+kind: statement
+cluster: comb-order
+status: draft
+title: Finite distributive lattices are lattices of sets
+gist: Every finite distributive lattice consists of the lower sets of a smaller ordered set.
+body: |-
+  Let $L$ be a finite lattice with $x\wedge(y\vee z)=(x\wedge y)\vee(x\wedge z)$ for all $x,y,z$. An element $p\in L$ is called *irreducible* if it is not the least element $0$ and if $p=x\vee y$ implies $p=x$ or $p=y$. Let $J$ be the set of irreducible elements with the order of $L$. A subset $D\subseteq J$ is called a *lower set* if $q\le p\in D$ and $q\in J$ imply $q\in D$. The map
+  $$x\mapsto D(x)=\{p\in J:p\le x\}$$
+  is a bijection from $L$ to the set of lower sets of $J$, and $D(x\wedge y)=D(x)\cap D(y)$, $D(x\vee y)=D(x)\cup D(y)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

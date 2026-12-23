@@ -1,0 +1,25 @@
+id: comb.order.mobius
+kind: statement
+cluster: comb-order
+status: draft
+title: Möbius inversion on ordered sets
+gist: If a function is summed over all smaller elements, a universal set of weights undoes the summation.
+body: |-
+  Let $P$ be a partially ordered set in which every $x$ has only finitely many smaller elements. There is exactly one function $\mu(y,x)$ with integer values, defined for all $y\le x$ in $P$, such that
+  $$\mu(x,x)=1,\qquad\sum_{y\le z\le x}\mu(y,z)=0\quad\text{for }y<x.$$
+
+  (a) For functions $f$ and $g$ from $P$ to an abelian group, $f(x)=\sum_{y\le x}g(y)$ for all $x$ if and only if $g(x)=\sum_{y\le x}\mu(y,x)f(y)$ for all $x$.
+
+  (b) For $y\le x$ let $c_k$ be the number of chains $y=z_0<z_1<\cdots<z_k=x$. Then $\mu(y,x)=c_0-c_1+c_2-\cdots$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: read
+  reason: Know the special case of subsets.
+relations:
+- relation: generalises
+  target: comb.count.inclusion-exclusion
+  reason: There the ordered set consists of the subsets of a finite set.

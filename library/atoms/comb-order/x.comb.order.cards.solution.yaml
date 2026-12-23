@@ -1,0 +1,36 @@
+id: x.comb.order.cards.solution
+kind: solution
+cluster: comb-order
+status: draft
+title: Piles and ranks
+gist: Join a pile to a rank for every card, and each has degree four.
+body: |-
+  *The answer*
+
+  The piles and the ranks form a regular bipartite graph.
+
+  *The argument*
+
+  *Step 1.* There is a choice as required. Let each card be an edge between its pile and its rank. Every pile is an end of four edges, and so is every rank. By [[comb.order.regular]] with $k=4$ there is a bijection between piles and ranks in which each pile contains a card of its rank. Choose these cards. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.order.cards
+requires:
+- atom: comb.order.regular
+  capability: apply
+  reason: Find a perfect matching in a regular graph.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a choice as required.
+  title: The graph
+hypotheses:
+- hypothesis: Every rank occurs four times, and every pile has four cards.
+  used_in:
+  - s1

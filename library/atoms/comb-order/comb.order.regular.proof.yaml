@@ -1,0 +1,43 @@
+id: comb.order.regular.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Counting the edges of a group
+gist: A group with few neighbours would have to press too many edges into them.
+body: |-
+  *The idea*
+
+  From a group $S$ there are $k|S|$ edges. They end in $N(S)$, where there is room for only $k|N(S)|$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $S\subseteq A$ the $k|S|$ edges that begin in $S$ end in $N(S)$, so $k|S|\le k|N(S)|$. By [[comb.order.hall]] there is an injective $f$ with $f(a)$ joined to $a$. Counting all edges gives $k|A|=k|B|$, so $f$ is bijective. Remove one edge between $a$ and $f(a)$ for every $a$. The rest has $k-1$ edges at every element. Continue in this way.
+
+  *Step 2.* Part (b) holds. Let $r<n$. Join a column to a symbol if the symbol does not occur in it. Every column is joined to $n-r$ symbols. Every symbol occurs once in each of the $r$ rows, in different columns, so it is joined to $n-r$ columns. By (a) with $k=n-r\ge1$ each column can get a new symbol, and all symbols are different. This is a new row. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.regular
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Check the condition for a matching.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Regular graphs
+- id: s2
+  output: Part (b) holds.
+  title: One more row
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every element is an end of $k\ge1$ edges.
+  used_in:
+  - s1

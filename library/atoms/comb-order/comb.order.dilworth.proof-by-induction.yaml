@@ -1,0 +1,49 @@
+id: comb.order.dilworth.proof-by-induction
+kind: proof
+cluster: comb-order
+status: draft
+title: Remove a maximal element
+gist: The highest useful elements of the chains form an antichain, and the removed element fits above one of them
+  or extends it.
+body: |-
+  *The idea*
+
+  An antichain has at most one element in each chain. For the other direction remove a maximal element $a$ and cover the rest by chains. In each chain mark the highest element that lies in some largest antichain. The marked elements form an antichain. Compare $a$ with them.
+
+  *The argument*
+
+  *Step 1.* A covering by chains needs at least as many chains as any antichain has elements. Different elements of an antichain lie in different chains.
+
+  For the converse use induction on $|P|$. For $P=\varnothing$ both numbers are $0$. Let $a$ be a maximal element of $P$, let $P'=P\setminus\{a\}$, and let $k$ be the largest size of an antichain in $P'$. By induction $P'$ is the union of $k$ disjoint chains $C_1,\ldots,C_k$.
+
+  *Step 2.* Let $x_i$ be the greatest element of $C_i$ that lies in some antichain of $P'$ with $k$ elements; then $x_1,\ldots,x_k$ exist and form an antichain. An antichain with $k$ elements has exactly one element in each $C_i$, so $x_i$ exists. Suppose $x_i<x_j$. Let $T$ be an antichain with $k$ elements that contains $x_j$, and let $y$ be its element in $C_i$. Then $y\le x_i<x_j$, although $y$ and $x_j$ both lie in $T$. This is a contradiction.
+
+  *Step 3.* The claim holds for $P$. If $a$ is not comparable with any $x_i$, then $\{a,x_1,\ldots,x_k\}$ is an antichain with $k+1$ elements, and $C_1,\ldots,C_k,\{a\}$ are $k+1$ chains. Otherwise $x_i<a$ for some $i$, because $a$ is maximal. Let $K$ consist of $a$ and all $z\in C_i$ with $z\le x_i$. This is a chain. By the choice of $x_i$ the set $P\setminus K$ contains no antichain with $k$ elements. By induction it is a union of $k-1$ chains or fewer. With $K$ there are at most $k$ chains, and $P$ has an antichain with $k$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.dilworth
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A covering by chains needs at least as many chains as any antichain has elements.
+  title: One inequality
+- id: s2
+  output: Let $x_i$ be the greatest element of $C_i$ that lies in some antichain of $P'$ with $k$ elements; then
+    $x_1,\ldots,x_k$ exist and form an antichain.
+  title: An antichain of highest elements
+- id: s3
+  output: The claim holds for $P$.
+  title: Put the element back
+  after:
+  - s2
+hypotheses:
+- hypothesis: $P$ is finite.
+  used_in:
+  - s2
+  - s3

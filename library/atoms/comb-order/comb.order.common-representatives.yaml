@@ -1,0 +1,20 @@
+id: comb.order.common-representatives
+kind: statement
+cluster: comb-order
+status: draft
+title: Common representatives of left and right cosets
+gist: One list of elements can represent all left cosets and all right cosets at the same time.
+body: Let $G$ be a group and $H$ a subgroup of finite index $n$. There are $g_1,\ldots,g_n\in G$ such that $g_1H,\ldots,g_nH$
+  are all left cosets and $Hg_1,\ldots,Hg_n$ are all right cosets of $H$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.hall
+  capability: read
+  reason: Know the condition for a matching.
+relations:
+- relation: generalises
+  target: x.grp.cosets.cosets.19.solution
+  reason: There the group is finite.

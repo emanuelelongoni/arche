@@ -1,0 +1,49 @@
+id: comb.order.hall-infinite.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Compactness of a product of finite sets
+gist: Every finite part has a solution, and a compact space contains a common one.
+body: |-
+  *The idea*
+
+  Consider all choices $f$ with $f(a)\in N(a)$. The condition $f(a)\ne f(a')$ concerns only two places. Finitely many such conditions can be satisfied by the finite theorem. Compactness passes from finitely many to all.
+
+  *The argument*
+
+  Let $X=\prod_{a\in A}N(a)$ be the set of all choices $f$, with the product topology of the discrete finite sets $N(a)$. By Tychonoff's theorem $X$ is compact.
+
+  *Step 1.* For $a\ne a'$ the set $D_{a,a'}$ of all $f\in X$ with $f(a)\ne f(a')$ is closed. Its complement is the union of the sets of all $f$ with $f(a)=b$ and $f(a')=b$ over all $b$, and these are open.
+
+  *Step 2.* There is a matching. Finitely many of the sets $D_{a,a'}$ involve only a finite set $S\subseteq A$. By [[comb.order.hall]] $S$ has a matching. All $N(a)$ are nonempty, so it extends to some $f\in X$, which lies in these finitely many sets. Since $X$ is compact, all $D_{a,a'}$ have a common element. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.hall-infinite
+requires:
+- atom: comb.order.hall
+  capability: apply
+  reason: Match finite subsets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a\ne a'$ the set $D_{a,a'}$ of all $f\in X$ with $f(a)\ne f(a')$ is closed.
+  title: Closed conditions
+- id: s2
+  output: There is a matching.
+  title: A common solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every $N(a)$ is finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The condition holds for finite subsets.
+  used_in:
+  - s2

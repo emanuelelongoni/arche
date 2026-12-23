@@ -67,3 +67,12 @@ steps:
   title: The singular part
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/HardySpaces/Szego.lean
+  declaration: Arche.Lessons.HardySpaces.Szego.szego
+  scope: 'For a finite measure μ = w dm + σ with w ≥ 0 integrable and σ singular to m, the infimum is exp ∫ ln w
+    dm if ln w is integrable, and 0 otherwise. As Lean sets ln 0 = 0, "ln w is integrable" is written as: w > 0
+    almost everywhere and log w integrable. The four steps are those of the prose: convexity with the bound for
+    outer functions, Beurling''s theorem for the outer function, monotone convergence for w + ε, and the projection
+    in L²(μ) for the singular part (Singular.lean). The last inequality of Step 4 uses the inequality of the arithmetic
+    and geometric means in place of Cauchy–Schwarz.'

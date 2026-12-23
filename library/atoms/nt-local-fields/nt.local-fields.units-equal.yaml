@@ -1,0 +1,23 @@
+id: nt.local-fields.units-equal
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Principal units in characteristic p
+gist: In characteristic p the principal units are a product of infinitely many copies of the p-adic integers.
+body: |-
+  Let $K$ be a local field of characteristic $p$ with a uniformiser $\pi$, and let $T$ be the subfield of all $x$ with $x^q=x$. Let $\omega_1,\ldots,\omega_g$ be a basis of $T$ over $\mathbb F_p$. Let $J$ be the infinite set of all pairs $(m,j)$ with $m\ge1$, $p\nmid m$ and $1\le j\le g$. For every family $(c_{m,j})$ of elements of $\mathbb Z_p$ with indices in $J$ the product
+  $$\prod_{(m,j)\in J}(1+\omega_j\pi^m)^{c_{m,j}}$$
+  converges, and every element of $U_1$ is such a product for exactly one family.
+
+  So $U_1$ is isomorphic to the group of all families $(c_{m,j})$, a product of infinitely many copies of $\mathbb Z_p$. It has no element of finite order except $1$, and it is not a finitely generated $\mathbb Z_p$-module.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.units
+  capability: read
+  reason: Know powers with exponents in $\mathbb Z_p$.
+- atom: nt.local-fields.units-mixed
+  capability: recognise
+  reason: Compare with characteristic $0$, where finitely many copies are enough.

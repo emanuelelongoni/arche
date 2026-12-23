@@ -1,0 +1,27 @@
+id: nt.local-fields.lubin-tate-series
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Power series that commute with a lift of the Frobenius map
+gist: A linear form extends in exactly one way to a power series that is compatible with two given series.
+body: |-
+  Let $K$ be a local field with a uniformiser $\pi$ and residue fields with $q$ elements. Let $\mathcal F_\pi$ be the set of all power series $f\in\mathcal O[\![X]\!]$ such that
+
+  - $f-\pi X$ has only terms of degree at least $2$, and
+  - all coefficients of $f-X^q$ are divisible by $\pi$.
+
+  For example $\pi X+X^q$ is in $\mathcal F_\pi$. For $K=\mathbb Q_p$ and $\pi=p$ also $(1+X)^p-1$ is in $\mathcal F_p$.
+
+  Let $f,g\in\mathcal F_\pi$, let $r\ge1$ and $a_1,\ldots,a_r\in\mathcal O$. Then there is exactly one power series $\phi\in\mathcal O[\![X_1,\ldots,X_r]\!]$ such that $\phi-(a_1X_1+\cdots+a_rX_r)$ has only terms of degree at least $2$ and
+  $$f(\phi(X_1,\ldots,X_r))=\phi(g(X_1),\ldots,g(X_r)).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.field
+  capability: read
+  reason: Know the notation for a local field.
+- atom: ring.seq.series
+  capability: read
+  reason: Know formal power series and their products.

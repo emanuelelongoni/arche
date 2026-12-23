@@ -1,0 +1,70 @@
+id: nt.local-fields.expansion.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Remove one digit after another
+gist: The class of a number gives the first digit, and what is left is divisible by the uniformiser.
+body: |-
+  *The idea*
+
+  This is the usual way to find digits. The class of $x$ modulo $\mathfrak p$ determines $a_0$, and $\frac{x-a_0}\pi$ is again in $\mathcal O$.
+
+  *The argument*
+
+  *Step 1.* Every ideal $I\ne0$ of $\mathcal O$ is $\mathfrak p^m$ for some $m\ge0$. Let $m$ be the smallest value of $v$ on $I$, and let $y\in I$ with $v(y)=m$. Every $x$ with $v(x)\ge m$ is $\frac xy\cdot y$ with $\frac xy\in\mathcal O$, so it is in $I$.
+
+  *Step 2.* Every series $\sum a_i\pi^i$ with $a_i\in\mathcal O$ converges, and its sum is in $\mathcal O$. Let $s_n$ be the sum of the terms with $i<n$. Then $v(s_{n+1}-s_n)\ge n$, so $s_n\to s$ for some $s\in K$. For large $n$ we have $v(s-s_n)\ge0$, so $v(s)\ge0$. In the same way $v(s-s_n)\ge n$ for all $n$.
+
+  *Step 3.* Every $x\in\mathcal O$ has exactly one expansion with $a_i\in R$, and $v(x)$ is the smallest $i$ with $a_i\ne0$ if $x\ne0$. Put $x_0=x$. If $x_i\in\mathcal O$ is found, let $a_i\in R$ be in the class of $x_i$, and let $x_{i+1}=\frac{x_i-a_i}\pi\in\mathcal O$. Then $x=a_0+a_1\pi+\cdots+a_{n-1}\pi^{n-1}+\pi^nx_n$. So the series converges to $x$. Let $\sum a_i\pi^i=\sum b_i\pi^i$ with $a_i,b_i\in R$, and suppose that $j$ is the first index with $a_j\ne b_j$. Then $a_j-b_j$ is a unit, and the difference of the two series has the value $j$, not $\infty$. This is a contradiction. The comparison with the expansion of $0$, which has all digits $0$, gives the formula for $v(x)$.
+
+  *Step 4.* The ring $\mathcal O/\mathfrak p^m$ has $q^m$ elements. By the third step each class contains exactly one sum $\sum_{i<m}a_i\pi^i$ with $a_i\in R$, and $R$ has $q$ elements.
+
+  *Step 5.* Every sequence in $\mathcal O$ has a convergent subsequence. Since $R$ is finite, infinitely many members of the sequence have the same digit $a_0$. Among them infinitely many have the same digit $a_1$, and so on. Choose $n_0<n_1<n_2<\cdots$ such that the member with the index $n_j$ has the digits $a_0,\ldots,a_j$. These members converge to $\sum a_i\pi^i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.expansion
+requires:
+- atom: nt.local-fields.expansion
+  capability: read
+  reason: Know the three assertions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every ideal $I\ne0$ of $\mathcal O$ is $\mathfrak p^m$ for some $m\ge0$.
+  title: The ideals
+- id: s2
+  output: Every series $\sum a_i\pi^i$ with $a_i\in\mathcal O$ converges, and its sum is in $\mathcal O$.
+  title: Series converge
+- id: s3
+  output: Every $x\in\mathcal O$ has exactly one expansion with $a_i\in R$, and $v(x)$ is the smallest $i$ with
+    $a_i\ne0$ if $x\ne0$.
+  title: The digits
+  after:
+  - s2
+- id: s4
+  output: The ring $\mathcal O/\mathfrak p^m$ has $q^m$ elements.
+  title: The number of residues
+  after:
+  - s3
+- id: s5
+  output: Every sequence in $\mathcal O$ has a convergent subsequence.
+  title: Convergent subsequences
+  after:
+  - s3
+hypotheses:
+- hypothesis: K is complete
+  used_in:
+  - s2
+- hypothesis: the residue field is finite
+  used_in:
+  - s4
+  - s5
+- hypothesis: R has one element in each class and contains 0
+  used_in:
+  - s3

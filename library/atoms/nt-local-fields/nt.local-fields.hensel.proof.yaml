@@ -1,0 +1,75 @@
+id: nt.local-fields.hensel.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Newton's method with divisibility
+gist: Each step of Newton's method doubles the value of the error.
+body: |-
+  *The idea*
+
+  Replace $a$ by $a-\frac{f(a)}{f'(a)}$. The derivative is a unit, so the division does no harm, and the new value of $f$ is divisible by $f(a)^2$.
+
+  *The argument*
+
+  For $x,h\in\mathcal O$ the binomial formula gives $f(x+h)=f(x)+f'(x)h+ch^2$ with some $c\in\mathcal O$.
+
+  *Step 1.* There is $b\in\mathcal O$ with $f(b)=0$ and $b-a\in\mathfrak p$. Put $a_0=a$ and $a_{n+1}=a_n+h_n$ with $h_n=-\frac{f(a_n)}{f'(a_n)}$. By induction $a_n-a\in\mathfrak p$ and $v(f(a_n))\ge n+1$. For $n=0$ this is the hypothesis. If it holds for $n$, then $f'(a_n)$ is in the class of $f'(a)$, so it is a unit, and $v(h_n)=v(f(a_n))\ge n+1$. So $a_{n+1}-a\in\mathfrak p$ and $f(a_{n+1})=ch_n^2$ has a value of at least $2n+2\ge n+2$. The $a_n$ converge to some $b$ with $b-a\in\mathfrak p$. Since $f(b)-f(a_n)$ is divisible by $b-a_n$, we have $f(b)=0$.
+
+  *Step 2.* There is only one such root. Let $f(b)=f(b+h)=0$ with $b-a\in\mathfrak p$ and $h\in\mathfrak p$. Then $0=h\,(f'(b)+ch)$. The second factor is a unit, so $h=0$.
+
+  *Step 3.* The set $T$ has exactly one element in each class modulo $\mathfrak p$, and $\mu_{q-1}=T\setminus\{0\}$ is a cyclic group of order $q-1$. An element with $x^q=x$ is $0$ or satisfies $x^{q-1}=1$, so $v(x)\ge0$. Let $f=X^q-X$. For each $a\in\mathcal O$ we have $f(a)\in\mathfrak p$ [[fld.finite.quoted-power-identity]]. And $f'(a)=qa^{q-1}-1\notin\mathfrak p$, since $q$ is $0$ in $k$. By the first two steps the class of $a$ contains exactly one root. So $T$ has $q$ elements. The elements different from $0$ form a finite subgroup of the group of nonzero elements of $K$, so this group is cyclic [[grp.abelian.finite-subgroup-of-field-cyclic]].
+
+  *Step 4.* If $K$ has characteristic $p$, then $T$ is a subfield, and $T\to k$ is an isomorphism. As $q$ is a power of $p$, repeated use of [[ring.characteristic.additive-power]] gives $(x+y)^q=x^q+y^q$, and $(-x)^q=-x^q$. So $T$ is closed under sums, negatives, products and inverses. The map $T\to k$ is a homomorphism, and it is bijective by the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.hensel
+requires:
+- atom: nt.local-fields.hensel
+  capability: read
+  reason: Know the three assertions.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: See that the roots of unity form a cyclic group.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Know that every element of the residue field satisfies $x^q=x$.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Add elements of $T$ in characteristic $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $b\in\mathcal O$ with $f(b)=0$ and $b-a\in\mathfrak p$.
+  title: Existence of the root
+- id: s2
+  output: There is only one such root.
+  title: Uniqueness of the root
+- id: s3
+  output: The set $T$ has exactly one element in each class modulo $\mathfrak p$, and $\mu_{q-1}=T\setminus\{0\}$
+    is a cyclic group of order $q-1$.
+  title: The Teichmüller representatives
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $K$ has characteristic $p$, then $T$ is a subfield, and $T\to k$ is an isomorphism.
+  title: Characteristic p
+  after:
+  - s3
+hypotheses:
+- hypothesis: K is complete
+  used_in:
+  - s1
+- hypothesis: f'(a) is a unit
+  used_in:
+  - s1
+  - s2
+- hypothesis: the residue field has q elements
+  used_in:
+  - s3

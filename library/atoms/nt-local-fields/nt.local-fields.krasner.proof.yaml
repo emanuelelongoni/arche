@@ -1,0 +1,57 @@
+id: nt.local-fields.krasner.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Automorphisms keep the distance
+gist: An automorphism that fixes β moves α to a conjugate at the same distance from β, and there is only one such
+  conjugate.
+body: |-
+  *The idea*
+
+  Let $\sigma$ fix $\beta$. Then $\sigma(\alpha)$ is as close to $\beta$ as $\alpha$ is. So $\sigma(\alpha)$ is very close to $\alpha$. The only conjugate that close is $\alpha$ itself.
+
+  *The argument*
+
+  Let $L=K(\beta)(\alpha_1,\ldots,\alpha_n)$. It is a splitting field over $K(\beta)$ of the minimal polynomial of $\alpha$ over $K$, which is separable. So $L/K(\beta)$ is Galois [[fld.galois.equivalent]].
+
+  *Step 1.* Every $\sigma\in\operatorname{Gal}(L/K(\beta))$ satisfies $\sigma(\alpha)=\alpha$. By [[nt.local-fields.extension]] $w(\sigma(\alpha)-\beta)=w(\sigma(\alpha-\beta))=w(\alpha-\beta)$. So
+  $$w(\sigma(\alpha)-\alpha)\ge\min\bigl(w(\sigma(\alpha)-\beta),w(\beta-\alpha)\bigr)=w(\beta-\alpha).$$
+  The element $\sigma(\alpha)$ is one of the $\alpha_i$. By hypothesis it is not one with $i\ge2$. So it is $\alpha$.
+
+  *Step 2.* The element $\alpha$ is in $K(\beta)$. It is in the fixed field of $\operatorname{Gal}(L/K(\beta))$, and this field is $K(\beta)$, since $L/K(\beta)$ is Galois. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.krasner
+requires:
+- atom: nt.local-fields.krasner
+  capability: read
+  reason: Know the hypothesis on the distances.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: Know that automorphisms do not change the valuation.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a splitting field as Galois.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $\sigma\in\operatorname{Gal}(L/K(\beta))$ satisfies $\sigma(\alpha)=\alpha$.
+  title: An automorphism over K(β) fixes α
+- id: s2
+  output: The element $\alpha$ is in $K(\beta)$.
+  title: α is in K(β)
+  after:
+  - s1
+hypotheses:
+- hypothesis: β is closer to α than the other conjugates are
+  used_in:
+  - s1
+- hypothesis: α is separable over K
+  used_in:
+  - s2

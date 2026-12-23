@@ -1,0 +1,70 @@
+id: nt.local-fields.units-mixed.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: The logarithm makes a small group additive
+gist: A subgroup of finite index is isomorphic to the integers of the field, and the structure theorem does the
+  rest.
+body: |-
+  *The idea*
+
+  Very close to $1$ the logarithm is an isomorphism from multiplication to addition. So a subgroup of finite index in $U_1$ looks like $\mathcal O$, and $\mathcal O$ is $\mathbb Z_p^n$. The rest is finite.
+
+  *The argument*
+
+  *Step 1.* For large $s$ the group $U_s$ is isomorphic to $\mathbb Z_p^n$ as a $\mathbb Z_p$-module, and $U_1/U_s$ is finite. The absolute value $|x|=p^{-v(x)/v(p)}$ extends the one of $\mathbb Q_p$. Let $s>\frac{v(p)}{p-1}$. Then $\mathfrak p^s$ is contained in the set of all $x$ with $|x|<p^{-1/(p-1)}$. By [[nt.padic-analysis.logarithm]] the logarithm is a homomorphism $U_s\to\mathfrak p^s$ with the inverse $\exp$, and $|\log(1+x)|=|x|$. So it is an isomorphism of groups. It is continuous, so $\log(u^c)=c\log u$ for $c\in\mathbb Z_p$, first for integers and then for limits. By [[nt.local-fields.extension]] $\mathcal O\cong\mathbb Z_p^n$ as a $\mathbb Z_p$-module, and $\mathfrak p^s=\pi^s\mathcal O\cong\mathcal O$. By [[nt.local-fields.units]] $U_1/U_s$ has $q^{s-1}$ elements.
+
+  *Step 2.* As a $\mathbb Z_p$-module $U_1\cong\mathbb Z/p^a\times\mathbb Z_p^n$. By the first step $U_1$ is a finitely generated $\mathbb Z_p$-module. By [[mod.pid.structure]] it is the product of $\mathbb Z_p^{n'}$ and a finite group. We have $n'=n$: the intersection of $U_s\cong\mathbb Z_p^n$ with the factor $\mathbb Z_p^{n'}$ has finite index in both, so it is free of rank $n$ and of rank $n'$. The finite group consists of all elements of finite order in $U_1$. By [[nt.local-fields.units]] these are the roots of unity of $p$-power order in $K$: such a root of unity is $\zeta u$ with $\zeta\in\mu_{q-1}$, and $\zeta=1$ because the order of $\zeta$ divides $q-1$ and a power of $p$. The group is cyclic [[grp.abelian.finite-subgroup-of-field-cyclic]]. This proves (a) with the decomposition of $K^*$ in [[nt.local-fields.units]].
+
+  *Step 3.* For $m\ge1$ we have $[K^*:K^{*m}]=m\cdot r_m\cdot q^{v(m)}$. The index is the product of the indices for the factors in (a). For $\mathbb Z$ it is $m$. For the finite group $F=\mathbb Z/(q-1)\times\mathbb Z/p^a$ the index of the $m$-th powers is the number of elements of $F$ with $x^m=1$, because $x\mapsto x^m$ is a homomorphism. This number is $r_m$, since $\mathbb Z$ and $\mathbb Z_p^n$ have no elements of finite order except the neutral one. For $\mathbb Z_p^n$ the index is $p^{n\,v_p(m)}$. Let $e=v(p)$ and $q=p^f$. Then $n=ef$ and $v(m)=e\,v_p(m)$, so $p^{n\,v_p(m)}=q^{v(m)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.units-mixed
+requires:
+- atom: nt.local-fields.units-mixed
+  capability: read
+  reason: Know the two assertions.
+- atom: nt.padic-analysis.logarithm
+  capability: apply
+  reason: Turn units near one into an additive group.
+- atom: nt.local-fields.units
+  capability: apply
+  reason: Compare $U_1$ with $U_m$ and split off the rest of the group.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: Know that the integers are a free $\mathbb Z_p$-module of rank $n$.
+- atom: mod.pid.structure
+  capability: apply
+  reason: Decompose a finitely generated $\mathbb Z_p$-module.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: See that the torsion is cyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For large $s$ the group $U_s$ is isomorphic to $\mathbb Z_p^n$ as a $\mathbb Z_p$-module, and $U_1/U_s$
+    is finite.
+  title: A free subgroup of finite index
+- id: s2
+  output: As a $\mathbb Z_p$-module $U_1\cong\mathbb Z/p^a\times\mathbb Z_p^n$.
+  title: The structure of the principal units
+  after:
+  - s1
+- id: s3
+  output: For $m\ge1$ we have $[K^*:K^{*m}]=m\cdot r_m\cdot q^{v(m)}$.
+  title: The index of the powers
+  after:
+  - s2
+hypotheses:
+- hypothesis: K has characteristic 0
+  used_in:
+  - s1
+- hypothesis: K has finite degree n over Q_p
+  used_in:
+  - s1

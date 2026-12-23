@@ -1,0 +1,93 @@
+id: nt.local-fields.different.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Euler's formula for the dual basis
+gist: The derivative of the minimal polynomial turns the integers into their dual, and its value can be computed
+  in each case.
+body: |-
+  *The idea*
+
+  For $\mathcal O_L=\mathcal O_K[\alpha]$ the traces of the elements $\frac{\alpha^i}{g'(\alpha)}$ are $0$ for small $i$ and $1$ for $i=n-1$. So $\frac1{g'(\alpha)}\mathcal O_L$ is the dual of $\mathcal O_L$.
+
+  *The argument*
+
+  *Step 1.* Let $L=K(\alpha)$ have degree $n$, and let $g$ be the minimal polynomial of $\alpha$. Then $\operatorname{Tr}\bigl(\frac{\alpha^i}{g'(\alpha)}\bigr)$ is $0$ for $0\le i\le n-2$ and $1$ for $i=n-1$. Let $\alpha_1,\ldots,\alpha_n$ be the conjugates of $\alpha$. They are different. The polynomial $X^i$ with $i<n$ is determined by its values at them [[ring.interpolation.lagrange]]:
+  $$X^i=\sum_{j=1}^n\alpha_j^i\,\frac{g(X)}{(X-\alpha_j)\,g'(\alpha_j)}.$$
+  Compare the coefficients of $X^{n-1}$. The fractions $\frac{g(X)}{X-\alpha_j}$ are monic of degree $n-1$. So $\sum_j\frac{\alpha_j^i}{g'(\alpha_j)}$ is $1$ for $i=n-1$ and $0$ for smaller $i$.
+
+  *Step 2.* If $\mathcal O_L=\mathcal O_K[\alpha]$, then $\operatorname{Tr}(yx)\in\mathcal O_K$ for all $x\in\mathcal O_L$ if and only if $v_L(y)\ge-v_L(g'(\alpha))$. The powers $1,\alpha,\ldots,\alpha^{n-1}$ are a basis of $\mathcal O_L$ over $\mathcal O_K$. Write $y=\frac1{g'(\alpha)}\sum_{i<n}c_i\alpha^i$ with $c_i\in K$. The condition on $y$ says that the numbers $\operatorname{Tr}(y\alpha^j)=\sum_ic_it_{i+j}$ are in $\mathcal O_K$ for $0\le j<n$, where $t_m=\operatorname{Tr}\bigl(\frac{\alpha^m}{g'(\alpha)}\bigr)$. All $t_m$ are in $\mathcal O_K$, because $\alpha^m$ is a combination of $1,\ldots,\alpha^{n-1}$ with coefficients in $\mathcal O_K$. By the first step the matrix $(t_{i+j})$ has $0$ where $i+j<n-1$ and $1$ where $i+j=n-1$. So its determinant is $\pm1$, and the condition means that all $c_i$ are in $\mathcal O_K$. This says $g'(\alpha)\,y\in\mathcal O_L$. By [[nt.local-fields.monogenic]] there is always such an $\alpha$. So $d$ exists, $d=v_L(g'(\alpha))\ge0$, and (a) holds.
+
+  *Step 3.* If $L/K$ is unramified, then $d(L/K)=0$. In general let $K'$ be the largest unramified extension of $K$ in $L$. Then $d(L/K)=d(L/K')$. For the first assertion let $\mathcal O_L=\mathcal O_K[\alpha]$. The class of $\alpha$ generates $k_L$ over $k_K$, and this extension has degree $[L:K]$. So the class of $g$ is the minimal polynomial of the class of $\alpha$. It has simple roots because $k_K$ is finite [[ring.multiple.finite]], so $g'(\alpha)$ is a unit. For the second assertion let $y\in L$, and let $I$ be the set of all $\operatorname{Tr}_{L/K'}(yx)$ with $x\in\mathcal O_L$. It is a module over $\mathcal O_{K'}$. By transitivity of the trace the condition for $L/K$ says $\operatorname{Tr}_{K'/K}(I)\subseteq\mathcal O_K$. By the first assertion for $K'/K$ this means $I\subseteq\mathcal O_{K'}$, which is the condition for $L/K'$.
+
+  *Step 4.* We have $d\ge e-1$, with equality if and only if $p$ does not divide $e$. By the third step we may replace $K$ by $K'$ and assume that $L/K$ is totally ramified of degree $e$ [[nt.local-fields.unramified]]. Let $\pi$ be a uniformiser of $L$ with the minimal polynomial $g=X^e+\sum_{i<e}a_iX^i$, an Eisenstein polynomial [[nt.local-fields.totally]]. By the second step
+  $$d=v_L(g'(\pi))=v_L\Bigl(e\pi^{e-1}+\sum_{i=1}^{e-1}ia_i\pi^{i-1}\Bigr).$$
+  Each term in the sum over $i$ has a value of at least $e+i-1\ge e$. The first term has the value $v_L(e)+e-1$. If $p$ does not divide $e$, then $v_L(e)=0$ and $d=e-1$. If $p$ divides $e$, then $v_L(e)\ge1$ and $d\ge e$. In particular $d=0$ implies $e=1$: for $e>1$ we have $d\ge e-1>0$.
+
+  *Step 5.* If $L/K$ is Galois, then $d=\sum_{i\ge0}(|G_i|-1)$. Let $\mathcal O_L=\mathcal O_K[\alpha]$. Then $g'(\alpha)=\prod_{\sigma\ne1}(\alpha-\sigma(\alpha))$. Since $\alpha$ generates $\mathcal O_L$ over $\mathcal O_K$, an automorphism $\sigma$ is in $G_i$ if and only if $v_L(\sigma(\alpha)-\alpha)\ge i+1$. So for $\sigma\ne1$ the number $v_L(\sigma(\alpha)-\alpha)$ is the number of all $i\ge0$ with $\sigma\in G_i$. The sum over all $\sigma\ne1$ is $\sum_{i\ge0}(|G_i|-1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.different
+requires:
+- atom: nt.local-fields.different
+  capability: read
+  reason: Know the number $d$ and the three formulas.
+- atom: nt.local-fields.monogenic
+  capability: apply
+  reason: Choose a generator of the integers.
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Write a power of $X$ by its values at the conjugates.
+- atom: nt.local-fields.unramified
+  capability: apply
+  reason: Split the extension at the largest unramified part.
+- atom: nt.local-fields.totally
+  capability: apply
+  reason: Use an Eisenstein polynomial for the ramified part.
+- atom: nt.local-fields.ramification-groups
+  capability: apply
+  reason: Test membership in $G_i$ on a generator.
+- atom: ring.multiple.finite
+  capability: apply
+  reason: Know that irreducible polynomials over the residue field have simple roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $L=K(\alpha)$ have degree $n$, and let $g$ be the minimal polynomial of $\alpha$.
+  title: Euler's formula
+- id: s2
+  output: If $\mathcal O_L=\mathcal O_K[\alpha]$, then $\operatorname{Tr}(yx)\in\mathcal O_K$ for all $x\in\mathcal
+    O_L$ if and only if $v_L(y)\ge-v_L(g'(\alpha))$.
+  title: The number d
+  after:
+  - s1
+- id: s3
+  output: If $L/K$ is unramified, then $d(L/K)=0$.
+  title: The unramified part
+  after:
+  - s2
+- id: s4
+  output: We have $d\ge e-1$, with equality if and only if $p$ does not divide $e$.
+  title: The bound by e
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If $L/K$ is Galois, then $d=\sum_{i\ge0}(|G_i|-1)$.
+  title: The ramification groups
+  after:
+  - s2
+hypotheses:
+- hypothesis: L/K is separable
+  used_in:
+  - s1
+  - s2
+- hypothesis: L/K is Galois, in (c)
+  used_in:
+  - s5

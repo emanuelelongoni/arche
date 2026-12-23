@@ -1,0 +1,25 @@
+id: nt.local-fields.classification
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: All local fields
+gist: A local field is a finite extension of a field of p-adic numbers or a field of Laurent series over a finite
+  field.
+body: |-
+  Let $K$ be a local field with the residue field $k$ of characteristic $p$ and with $q$ elements.
+
+  (a) Let $K$ have characteristic $0$. Then there is a homomorphism $\mathbb Q_p\to K$ such that $K$ has finite degree over the image. The degree is $v(p)\cdot[k:\mathbb F_p]$, and $v(x)=v(p)\,v_p(x)$ for $x\in\mathbb Q_p$, where $v_p$ is the $p$-adic valuation.
+
+  (b) Let $K$ have a characteristic different from $0$. Then this characteristic is $p$, and there is an isomorphism $K\cong\mathbb F_q((t))$ that respects the valuations. A given uniformiser of $K$ can be sent to $t$.
+
+  Conversely all finite extensions of $\mathbb Q_p$ and of $\mathbb F_q((t))$ are local fields by [[nt.local-fields.extension]].
+
+  So in characteristic different from $0$ a local field is determined by the number $q$, up to isomorphism. In particular every finite extension of $\mathbb F_q((t))$ is isomorphic to some $\mathbb F_{q'}((t))$. In characteristic $0$ the number $q$ does not determine the field. For example $\mathbb Q_3$ and $\mathbb Q_3(\sqrt3)$ both have the residue field $\mathbb F_3$, but $3$ is a square only in the second one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know the ramification index and the residue degree.

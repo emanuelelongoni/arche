@@ -1,0 +1,96 @@
+id: nt.local-fields.extension.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Compactness bounds the elements with an integral norm
+gist: The elements whose norm is an integer form a bounded set, so they are integral, and integral elements can
+  be added.
+body: |-
+  *The idea*
+
+  The formula $v_K(N(x))$ is a homomorphism and is the only candidate, up to a factor. The problem is the inequality for sums. It says that $1+x$ has an integral norm if $x$ has one. This is clear once we know that "integral norm" means "integral over $\mathcal O_K$".
+
+  *The argument*
+
+  Let $\pi$ be a uniformiser of $K$ and $e_1,\ldots,e_n$ a basis of $L$ over $K$. For $x=\sum x_ie_i$ let $m(x)=\min v_K(x_i)$, and let $M$ be the set of all $x$ with $m(x)\ge0$.
+
+  *Step 1.* The set $A$ of all $x\in L$ with $N(x)\in\mathcal O_K$ is the integral closure of $\mathcal O_K$ in $L$, and $A\subseteq\pi^{-r}M$ for some $r\ge0$. The norm $N(x)$ is a homogeneous polynomial of degree $n$ in the coordinates $x_i$ with coefficients in $K$. There is a number $c\ge0$ with $v_K(N(x))\le c$ for all $x$ with $m(x)=0$. Otherwise there are $x_1,x_2,\ldots$ with $m(x_j)=0$ and $v_K(N(x_j))\to\infty$. By [[nt.local-fields.expansion]] we may pass to a subsequence for which all coordinates converge. The limit $x$ has $m(x)=0$ and $N(x)=0$. This is impossible, since $x\ne0$ is invertible in $L$. For every $x\ne0$ the element $\pi^{-m(x)}x$ has $m=0$. So $v_K(N(x))\le c+n\,m(x)$, and $x\in A$ implies $m(x)\ge-c$. This gives the inclusion with $r=c$.
+
+  Let $x\in A$. Then all powers of $x$ are in $A$, so $\mathcal O_K[x]\subseteq\pi^{-r}M$. As $\mathcal O_K$ is Noetherian, $\mathcal O_K[x]$ is a finitely generated module [[ring.comm.noetherian-modules]], and $x$ is integral [[ring.comm.integral]]. Conversely let $x$ be integral. Then $M'=\mathcal O_K[x]M$ is a finitely generated $\mathcal O_K$-module without torsion, so it is free [[mod.pid.torsion-free]]. It contains a basis of $L$, so a basis of $M'$ is a basis of $L$. Since $xM'\subseteq M'$, the multiplication by $x$ has a matrix with entries in $\mathcal O_K$ in this basis. So $N(x)\in\mathcal O_K$.
+
+  *Step 2.* The set $A$ is a ring and a free $\mathcal O_K$-module of rank $n$. It is a ring by [[ring.comm.integral-closure]]. It is a submodule of $\pi^{-r}M$, so it is finitely generated, and it has no torsion. Hence it is free [[mod.pid.torsion-free]]. Its rank is at most $n$, because independent elements over $\mathcal O_K$ are independent over $K$. It is $n$, because $\pi^se_i\in A$ for large $s$.
+
+  *Step 3.* There is a valuation $v_L$ with the value $1$ whose ring is $A$, and $L$ is a local field with it. The map $x\mapsto v_K(N(x))$ is a homomorphism from the nonzero elements of $L$ to $\mathbb Z$, and $\pi$ has the image $n>0$. So the image is $d\mathbb Z$ with some $d\ge1$. Put $v_L(x)=\frac1dv_K(N(x))$. Then $v_L(x)\ge0$ if and only if $x\in A$. Let $x,y\ne0$ with $v_L(x)\ge v_L(y)$. Then $\frac xy\in A$, so $1+\frac xy\in A$ by the second step, and $v_L(x+y)\ge v_L(y)$. So $v_L$ is a valuation. For $x\in K$ we have $N(x)=x^n$, so $v_L(x)=\frac ndv_K(x)$, and $e=\frac nd$. The residue field is finite, since it is a quotient of $A/\pi A$, which has $q^n$ elements. For completeness let $v_L(x_{j+1}-x_j)\to\infty$. If $v_L(x)\ge es$, then $\pi^{-s}x\in A$ and $m(x)\ge s-r$. So $m(x_{j+1}-x_j)\to\infty$, and the coordinates of the $x_j$ converge in $K$. Let $x$ have the limits as coordinates. Then $v_L(x-x_j)\ge e\,m(x-x_j)+\min_iv_L(e_i)\to\infty$.
+
+  *Step 4.* We have $n=ef$, and $v_K(N(x))=f\,v_L(x)$. Since $v_L(\pi)=e$, we have $\pi A=\mathfrak p_L^e$. The ring $A/\pi A$ has $q^n$ elements by the second step, and $A/\mathfrak p_L^e$ has $(q^f)^e$ elements by [[nt.local-fields.expansion]] for $L$. So $n=ef$, and $d=\frac ne=f$.
+
+  *Step 5.* The valuation $v_L$ is the only one with the properties in (a), and (d) holds. Let $v'$ be another one. Its ring contains $\mathcal O_K$ and is integrally closed [[ring.valuations.valuation-ring]], so it contains $A$ by the first step. If $v_L(x)=0$, then $x$ and $x^{-1}$ are in $A$, so $v'(x)=0$. Let $\pi_L$ be a uniformiser of $L$. Then $v'(x)=v_L(x)\,v'(\pi_L)$ for all $x\ne0$. As $v'$ takes the value $1$ and $v'(\pi_L)\ge0$, we get $v'(\pi_L)=1$ and $v'=v_L$. The map $x\mapsto v_{L'}(\sigma(x))$ has the properties in (a), so it is $v_L$. For $K\subseteq L\subseteq M$ the valuation $v_M$ is the same for $M/L$ and for $M/K$ by uniqueness, because $\mathcal O_K\subseteq\mathcal O_L$. So $v_M(\pi)=e(M/L)\,v_L(\pi)$, and the residue degrees multiply because degrees of fields do. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.extension
+requires:
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know the assertions.
+- atom: nt.local-fields.expansion
+  capability: apply
+  reason: Take convergent subsequences and count the residues modulo a power of the maximal ideal.
+- atom: ring.comm.integral
+  capability: apply
+  reason: Recognise integral elements by finitely generated modules.
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Add integral elements.
+- atom: ring.comm.noetherian-modules
+  capability: apply
+  reason: See that submodules of finitely generated modules are finitely generated.
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: Find a basis of the ring of integers.
+- atom: ring.valuations.valuation-ring
+  capability: apply
+  reason: Know that the ring of a valuation is integrally closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $A$ of all $x\in L$ with $N(x)\in\mathcal O_K$ is the integral closure of $\mathcal O_K$ in $L$,
+    and $A\subseteq\pi^{-r}M$ for some $r\ge0$.
+  title: Integral norm means integral
+- id: s2
+  output: The set $A$ is a ring and a free $\mathcal O_K$-module of rank $n$.
+  title: A free module of rank n
+  after:
+  - s1
+- id: s3
+  output: There is a valuation $v_L$ with the value $1$ whose ring is $A$, and $L$ is a local field with it.
+  title: The valuation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $n=ef$, and $v_K(N(x))=f\,v_L(x)$.
+  title: The degree
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The valuation $v_L$ is the only one with the properties in (a), and (d) holds.
+  title: Uniqueness and towers
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: '[L:K] is finite'
+  used_in:
+  - s1
+  - s2
+- hypothesis: K is complete with a finite residue field
+  used_in:
+  - s1
+  - s3

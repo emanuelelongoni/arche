@@ -1,0 +1,77 @@
+id: nt.local-fields.classification.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Expand the elements in two ways
+gist: In characteristic zero the powers of p can be collected, and in characteristic p the digits form a field.
+body: |-
+  *The idea*
+
+  Every element is a series in $\pi$ with digits from a finite set. In characteristic $0$ one can use $p$ in place of some of the powers of $\pi$, and then finitely many elements generate everything over $\mathbb Z_p$. In characteristic $p$ the digits can be added without carrying.
+
+  *The argument*
+
+  *Step 1.* If $K$ has characteristic $0$, there is a homomorphism $\mathbb Q_p\to K$ with $v(x)=v(p)\,v_p(x)$ for $x\in\mathbb Q_p$. The field $K$ contains $\mathbb Q$. Let $e=v(p)$. We have $1\le e<\infty$, because $p$ is $0$ in $k$ and not $0$ in $K$. An integer that is not divisible by $p$ is not $0$ in $k$, so it has the value $0$. Hence $v(x)=e\,v_p(x)$ for all $x\in\mathbb Q$. A Cauchy sequence of rational numbers for $|\cdot|_p$ therefore converges in $K$, and two such sequences have the same limit in $K$ if their difference tends to $0$ in $\mathbb Q_p$. This defines a map $\mathbb Q_p\to K$. It respects sums, products and the valuations up to the factor $e$.
+
+  *Step 2.* In this case the degree of $K$ over the image of $\mathbb Q_p$ is $e\cdot[k:\mathbb F_p]$. Regard $\mathbb Q_p$ as a subfield. Let $g=[k:\mathbb F_p]$, and let $\omega_1,\ldots,\omega_g\in\mathcal O$ represent a basis of $k$ over $\mathbb F_p$. The sums $\sum_jc_j\omega_j$ with $c_j\in\{0,1,\ldots,p-1\}$ represent all classes of $\mathcal O/\mathfrak p$ once. By [[nt.local-fields.expansion]] every $x\in\mathcal O$ is congruent modulo $\pi^e\mathcal O=p\mathcal O$ to a sum $y_0$ of the elements $\omega_j\pi^i$ with $0\le i<e$ and coefficients in $\{0,\ldots,p-1\}$. Apply this to $\frac{x-y_0}p$ and repeat. This gives $x=y_0+py_1+p^2y_2+\cdots$ with sums $y_s$ of the same kind. For each pair $(i,j)$ the coefficients form a series that converges in $\mathbb Z_p$. So $x$ is a combination of the $eg$ elements $\omega_j\pi^i$ with coefficients in $\mathbb Z_p$. As every element of $K$ is $p^{-s}x$ with $x\in\mathcal O$, the degree is finite. By [[nt.local-fields.extension]] $v$ is the valuation of this extension, the ramification index is $e$, and the residue degree is $g$. So the degree is $eg$.
+
+  *Step 3.* If the characteristic of $K$ is a prime $\ell$, then $\ell=p$, and $K\cong\mathbb F_q((t))$ with $\pi\mapsto t$. Since $\ell=0$ in $K$, also $\ell=0$ in $k$, and $\ell=p$. By [[nt.local-fields.hensel]] the set $T$ is a subfield of $K$ with $q$ elements that represents all classes modulo $\mathfrak p$. Let
+  $$\Phi:T((t))\to K,\qquad\sum_{i\ge m}a_it^i\mapsto\sum_{i\ge m}a_i\pi^i.$$
+  The series converge. By [[nt.local-fields.expansion]], applied after multiplication with a power of $\pi$, the map $\Phi$ is bijective and respects the valuations. It respects sums, because $T$ is closed under sums. For products let $x,y$ be series without negative powers of $t$. Modulo $t^n$ they are polynomials, and $\Phi$ respects products of polynomials. So $\Phi(xy)-\Phi(x)\Phi(y)$ is divisible by $\pi^n$ for all $n$, and it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.classification
+requires:
+- atom: nt.local-fields.classification
+  capability: read
+  reason: Know the two cases.
+- atom: nt.local-fields.expansion
+  capability: apply
+  reason: Write elements as series in a uniformiser.
+- atom: nt.local-fields.hensel
+  capability: apply
+  reason: Choose digits that form a field in characteristic $p$.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: Compute the degree from the ramification index and the residue degree.
+- atom: nt.padic.numbers
+  capability: apply
+  reason: Extend a map from the rational numbers to their limits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $K$ has characteristic $0$, there is a homomorphism $\mathbb Q_p\to K$ with $v(x)=v(p)\,v_p(x)$ for
+    $x\in\mathbb Q_p$.
+  title: The field of p-adic numbers in K
+- id: s2
+  output: In this case the degree of $K$ over the image of $\mathbb Q_p$ is $e\cdot[k:\mathbb F_p]$.
+  title: The degree is finite
+  after:
+  - s1
+- id: s3
+  output: If the characteristic of $K$ is a prime $\ell$, then $\ell=p$, and $K\cong\mathbb F_q((t))$ with $\pi\mapsto
+    t$.
+  title: Characteristic p
+hypotheses:
+- hypothesis: K has characteristic 0
+  used_in:
+  - s1
+  - s2
+- hypothesis: K has a characteristic different from 0
+  used_in:
+  - s3
+- hypothesis: K is complete
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: the residue field is finite
+  used_in:
+  - s2
+  - s3

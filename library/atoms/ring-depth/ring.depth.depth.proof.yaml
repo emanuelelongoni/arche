@@ -1,0 +1,53 @@
+id: ring.depth.depth.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Each regular element lowers the degree by one
+gist: Dividing by a regular element shifts the first nonzero Ext by one, so the length of a maximal sequence can
+  be read off.
+body: |-
+  *Step 1.* For $x\in\mathfrak m$ the multiplication by $x$ on $\operatorname{Ext}^i(k,M)$ is $0$. Let $P_\bullet$ be a projective resolution of $k$. The multiplication by $x$ on $\operatorname{Hom}(P_i,M)$ is also induced by the multiplication by $x$ on $P_i$. These maps $P_i\to P_i$ lift the map $x\colon k\to k$, which is $0$. The zero maps lift it too. So by [[mod.homological.lifting]] they induce the same map on $\operatorname{Ext}^i(k,M)$, namely $0$.
+
+  *Step 2.* Let $x\in\mathfrak m$ be regular on $M$, and let $e(M)$ be the least $i$ with $\operatorname{Ext}^i(k,M)\ne0$, or $\infty$ if there is none. Then $e(M)=e(M/xM)+1$, and $e(M)=0$ if and only if $M$ has no regular element in $\mathfrak m$. The sequence $0\to M\xrightarrow xM\to M/xM\to0$ is exact. By Step 1 its long sequence consists of the short exact sequences
+  $$0\to\operatorname{Ext}^i(k,M)\to\operatorname{Ext}^i(k,M/xM)\to\operatorname{Ext}^{i+1}(k,M)\to0\qquad(i\ge0),$$
+  and $\operatorname{Hom}(k,M)=0$, because $x$ is injective on $M$ and is $0$ on $\operatorname{Hom}(k,M)$. So $\operatorname{Ext}^i(k,M/xM)=0$ if and only if $\operatorname{Ext}^i(k,M)=0$ and $\operatorname{Ext}^{i+1}(k,M)=0$. Since $e(M)\ge1$, the least $i$ with $\operatorname{Ext}^i(k,M/xM)\ne0$ is $e(M)-1$. This is the first assertion. For the second one, $\operatorname{Hom}(k,M)\ne0$ if and only if there is $z\ne0$ in $M$ with $\mathfrak mz=0$. If $\mathfrak m$ consists of zero divisors on $M$, there is such a $z$ by [[ring.depth.associated]]. The converse is clear.
+
+  *Step 3.* Part (a) holds. Let $x_1,\ldots,x_n\in\mathfrak m$ be a regular sequence on $M$ and $N_i=x_1M+\cdots+x_iM$. Then $M/N_{i-1}\neq0$ by Nakayama's lemma. Since $x_i$ is regular on $M/N_{i-1}$, we have $x_iM\not\subseteq N_{i-1}$. So $N_0\subset N_1\subset\cdots\subset N_n$ is strictly increasing. If a sequence could be extended again and again, there would be an infinite strictly increasing sequence of submodules of $M$. This is impossible.
+
+  *Step 4.* Parts (b), (c) and (d) hold. Let $x_1,\ldots,x_n$ be a maximal regular sequence on $M$, and let $M'=M/(x_1M+\cdots+x_nM)$. Then $M'\ne0$, and $\mathfrak m$ contains no regular element on $M'$. So $e(M')=0$ by Step 2, and $e(M)=n$ by $n$ applications of Step 2. The number $e(M)$ does not depend on the sequence. This is (b) and (c). Part (d) is Step 2 again. The last remark is (c) for the degree $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.depth
+requires:
+- atom: ring.depth.associated
+  capability: apply
+  reason: An ideal of zero divisors kills one element.
+- atom: mod.homological.long
+  capability: apply
+  reason: Use the long exact sequence of Ext.
+- atom: mod.homological.lifting
+  capability: apply
+  reason: Homotopic maps of resolutions induce the same map.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Quotients by elements of the maximal ideal are not zero.
+steps:
+- id: s1
+  output: For $x\in\mathfrak m$ the multiplication by $x$ on $\operatorname{Ext}^i(k,M)$ is $0$.
+  title: The maximal ideal kills Ext
+- id: s2
+  output: Let $x\in\mathfrak m$ be regular on $M$, and let $e(M)$ be the least $i$ with $\operatorname{Ext}^i(k,M)\ne0$,
+    or $\infty$ if there is none.
+  title: The shift
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Maximal sequences exist
+- id: s4
+  output: Parts (b), (c) and (d) hold.
+  title: Their length
+  after:
+  - s2

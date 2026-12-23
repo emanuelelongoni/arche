@@ -1,0 +1,59 @@
+id: ring.depth.serre.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Divide by an element outside the square of the maximal ideal
+gist: The Koszul complex gives one direction. For the other the residue field is a direct summand of m/xm.
+body: |-
+  *Step 1.* If $R$ is regular and $d=\dim R$, then $\operatorname{pd}k=d$ and $\operatorname{pd}M\le d$ for all finitely generated $M$. Let $\mathfrak m=(x_1,\ldots,x_d)$. By [[ring.dimension.regular]] the ring $R/(x_1,\ldots,x_{i-1})$ is a domain and has a larger dimension than $R/(x_1,\ldots,x_i)$. So $x_i$ is not $0$ in it, and $x_1,\ldots,x_d$ is a regular sequence on $R$. By [[mod.homological.koszul]] the Koszul complex $K(x_1,\ldots,x_d;R)$ is a free resolution of $k$ of length $d$. It is minimal, because its matrices have the entries $0$ and $\pm x_i$. The module in degree $d$ is $R\ne0$. By [[ring.depth.minimal]] $\operatorname{pd}k=d$ and $\operatorname{pd}M\le\operatorname{pd}k$. So (a) implies (b), and (b) implies (c).
+
+  *Step 2.* If $\operatorname{pd}k<\infty$ and $\mathfrak m\ne0$, then there is $x\in\mathfrak m\setminus\mathfrak m^2$ that is regular on $R$. If $\operatorname{depth}R=0$, then $k$ would be free by [[ring.depth.auslander-buchsbaum]]. This is impossible, because $\mathfrak mk=0$ and $\mathfrak m\ne0$. So $\operatorname{depth}R>0$, and $\mathfrak m$ is not contained in any $P\in\operatorname{Ass}R$. By Nakayama's lemma there is $z\in\mathfrak m\setminus\mathfrak m^2$. Let $P_1,\ldots,P_r$ be the maximal members of $\operatorname{Ass}R$, numbered so that $z$ is in $P_1,\ldots,P_s$ and not in the others. The ideal $\mathfrak m^2P_{s+1}\cdots P_r$ is not contained in any of $P_1,\ldots,P_s$. By [[ring.comm.avoidance]] it contains some $w$ outside $P_1\cup\cdots\cup P_s$. For $s=0$ take $w=0$. Then $x=z+w$ is in no $P_i$ and not in $\mathfrak m^2$. By [[ring.depth.associated]] it is regular on $R$.
+
+  *Step 3.* If $x\in\mathfrak m\setminus\mathfrak m^2$ is regular on $R$, then $k$ is isomorphic to a direct summand of the $R/(x)$-module $\mathfrak m/x\mathfrak m$. Choose $x_2,\ldots,x_n\in\mathfrak m$ such that the images of $x,x_2,\ldots,x_n$ form a basis of $\mathfrak m/\mathfrak m^2$. By Nakayama's lemma these elements generate $\mathfrak m$. Let $J=(x_2,\ldots,x_n)$. The module $\mathfrak m/x\mathfrak m$ is the sum of the images of $(x)$ and of $J$. The first image is $(x)/x\mathfrak m$. It is isomorphic to $R/\mathfrak m=k$, because $x$ is regular on $R$. The two images have the intersection $0$. To see this let $ax=b+xc$ with $a\in R$, $b\in J$ and $c\in\mathfrak m$. Then $(a-c)x\in J$. If $a$ were a unit, then $a-c$ would be one and $x\in J$. This is impossible, because the images in $\mathfrak m/\mathfrak m^2$ are linearly independent. So $a\in\mathfrak m$ and $ax\in x\mathfrak m$.
+
+  *Step 4.* If $\operatorname{pd}k<\infty$, then $R$ is regular. Use induction on $\dim R$. If $\mathfrak m=0$, then $R$ is a field and regular. Otherwise take $x$ from Step 2 and put $\bar R=R/(x)$. By [[ring.depth.cohen-macaulay]] $\dim\bar R=\dim R-1$. So the case $\dim R=0$ does not occur here. The sequence $0\to\mathfrak m\to R\to k\to0$ is exact. In a minimal resolution of $k$ the module $F_0$ is $R$ and the kernel of $F_0\to k$ is $\mathfrak m$. So $\operatorname{pd}\mathfrak m<\infty$. The element $x$ is regular on $R$ and on $\mathfrak m\subseteq R$. By [[ring.depth.minimal]] $\operatorname{pd}_{\bar R}\mathfrak m/x\mathfrak m<\infty$. By Step 3 $k$ is a direct summand of this module. So $\operatorname{Tor}_i^{\bar R}(k,k)$ is a direct summand of $\operatorname{Tor}_i^{\bar R}(\mathfrak m/x\mathfrak m,k)$ and is $0$ for large $i$. Hence $\operatorname{pd}_{\bar R}k<\infty$. By induction $\bar R$ is regular, and its maximal ideal has $\dim R-1$ generators. Together with $x$ we get $\dim R$ generators of $\mathfrak m$. So $R$ is regular. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.serre
+requires:
+- atom: mod.homological.koszul
+  capability: apply
+  reason: A regular sequence gives a free resolution.
+- atom: ring.dimension.regular
+  capability: apply
+  reason: The generators of the maximal ideal generate prime ideals one after the other.
+- atom: ring.depth.minimal
+  capability: apply
+  reason: Compare projective dimensions with Tor of the residue field.
+- atom: ring.depth.auslander-buchsbaum
+  capability: apply
+  reason: Show that a ring that is not a field has a regular element.
+- atom: ring.depth.cohen-macaulay
+  capability: apply
+  reason: A regular element lowers the dimension by one.
+- atom: ring.comm.avoidance
+  capability: apply
+  reason: Choose an element outside finitely many prime ideals.
+steps:
+- id: s1
+  output: If $R$ is regular and $d=\dim R$, then $\operatorname{pd}k=d$ and $\operatorname{pd}M\le d$ for all finitely
+    generated $M$.
+  title: Regular rings
+- id: s2
+  output: If $\operatorname{pd}k<\infty$ and $\mathfrak m\ne0$, then there is $x\in\mathfrak m\setminus\mathfrak
+    m^2$ that is regular on $R$.
+  title: A good element
+- id: s3
+  output: If $x\in\mathfrak m\setminus\mathfrak m^2$ is regular on $R$, then $k$ is isomorphic to a direct summand
+    of the $R/(x)$-module $\mathfrak m/x\mathfrak m$.
+  title: A direct summand
+  after:
+  - s2
+- id: s4
+  output: If $\operatorname{pd}k<\infty$, then $R$ is regular.
+  title: Finite projective dimension
+  after:
+  - s2
+  - s3

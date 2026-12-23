@@ -1,0 +1,20 @@
+id: ring.depth.unique-factorisation
+kind: statement
+cluster: ring-depth
+status: draft
+title: Regular local rings of dimension two are factorial
+gist: A prime ideal of height one is projective, hence free, hence principal.
+body: 'Let $R$ be a regular local ring of dimension $2$. Then every prime ideal of height $1$ in $R$ is principal,
+  and $R$ is a factorial domain: every element that is neither $0$ nor a unit is a product of irreducible elements,
+  and this product is essentially unique.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.regular
+  capability: read
+  reason: Know regular local rings.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Know factorisations into irreducible elements.

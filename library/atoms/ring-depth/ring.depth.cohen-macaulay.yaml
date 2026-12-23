@@ -1,0 +1,31 @@
+id: ring.depth.cohen-macaulay
+kind: statement
+cluster: ring-depth
+status: draft
+title: Cohen–Macaulay modules are unmixed
+gist: The depth is at most the dimension of each associated piece, and if it equals the dimension, all pieces have
+  the same dimension.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, and let $M\ne0$ be a finitely generated $R$-module. The *dimension* of $M$ is $\dim M=\dim R/\operatorname{ann}M$. The module is *Cohen–Macaulay* if $\operatorname{depth}M=\dim M$. The ring $R$ is Cohen–Macaulay if it is so as a module over itself.
+
+  (a) For each $P\in\operatorname{Ass}M$ we have $\operatorname{depth}M\le\dim R/P\le\dim M$.
+
+  (b) If $M$ is Cohen–Macaulay, then $\dim R/P=\dim M$ for all $P\in\operatorname{Ass}M$, and $\operatorname{Ass}M$ consists of the prime ideals that are minimal over $\operatorname{ann}M$.
+
+  (c) Let $x\in\mathfrak m$. Then $\dim M/xM\ge\dim M-1$. Equality holds if $x$ is regular on $M$. In this case $M$ is Cohen–Macaulay if and only if $M/xM$ is.
+
+  (d) (Unmixedness) Let $M$ be Cohen–Macaulay, and let $x_1,\ldots,x_r\in\mathfrak m$ and $M'=M/(x_1M+\cdots+x_rM)$. If $\dim M'=\dim M-r$, then $x_1,\ldots,x_r$ is a regular sequence on $M$, the module $M'$ is Cohen–Macaulay, and $\dim R/P=\dim M-r$ for all $P\in\operatorname{Ass}M'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.depth.depth
+  capability: read
+  reason: Know depth and regular sequences.
+- atom: ring.depth.associated
+  capability: read
+  reason: Know associated prime ideals.
+- atom: ring.comm.dimension
+  capability: read
+  reason: Know the dimension of a ring.

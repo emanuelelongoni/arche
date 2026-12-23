@@ -1,0 +1,54 @@
+id: ring.depth.cohen-macaulay.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Associated prime ideals grow when we divide
+gist: Dividing by a regular element turns an associated prime ideal into a strictly larger one.
+body: |-
+  *Step 1.* Part (a) holds. If $P\in\operatorname{Ass}M$, then $\operatorname{ann}M\subseteq P$, and so $\dim R/P\le\dim M$. We show $\operatorname{depth}M\le\dim R/P$ by induction on $\operatorname{depth}M$. For depth $0$ there is nothing to show. Otherwise let $x\in\mathfrak m$ be regular on $M$, and let $N=\{z\in M:Pz=0\}$. Then $N\ne0$. We claim that $N\not\subseteq xM$. Otherwise each $z\in N$ is $z=xz'$, and $x(Pz')=Pz=0$ gives $Pz'=0$ and $z'\in N$. So $N=xN$ and $N=0$ by Nakayama's lemma, a contradiction. So there is $z\in N$ whose image $\bar z$ in $M/xM$ is not $0$. It is killed by $P$ and by $x$. By [[ring.depth.associated]] there is $Q\in\operatorname{Ass}(M/xM)$ with $P+(x)\subseteq Q$. The element $x$ is not in $P$, because $P$ consists of zero divisors on $M$. So $P\subset Q$ and $P\neq Q$. By induction
+  $$\operatorname{depth}M-1=\operatorname{depth}M/xM\le\dim R/Q\le\dim R/P-1.$$
+  The last dimensions are finite by [[ring.dimension.height]].
+
+  *Step 2.* Part (b) holds. If $\operatorname{depth}M=\dim M$, then all numbers in (a) are equal. Let $P\in\operatorname{Ass}M$. If $P$ were not minimal over $\operatorname{ann}M$, there would be a prime ideal $P'\subset P$, $P'\ne P$, that contains $\operatorname{ann}M$, and $\dim M\ge\dim R/P'>\dim R/P$. This is a contradiction. Conversely the prime ideals that are minimal over $\operatorname{ann}M$ are associated to $M$ by [[ring.depth.associated]].
+
+  *Step 3.* Part (c) holds. Let $J=\operatorname{ann}M$. A prime ideal $P$ contains $\operatorname{ann}(M/xM)$ if and only if it contains $J+(x)$. One direction is clear, since $J+(x)\subseteq\operatorname{ann}(M/xM)$. For the other let $P\supseteq J+(x)$, and suppose that $P\not\supseteq\operatorname{ann}(M/xM)$. Then there is $s\notin P$ with $sM\subseteq xM$, so $M_P=xM_P$ and $M_P=0$ by Nakayama's lemma. Since $M$ is finitely generated, some $s'\notin P$ satisfies $s'M=0$, which contradicts $J\subseteq P$. So $\dim M/xM=\dim R/(J+(x))$.
+
+  Let $e$ be this dimension. By [[ring.dimension.height]] the maximal ideal of $R/(J+(x))$ is minimal over an ideal with $e$ generators. So the maximal ideal of $R/J$ is minimal over an ideal with $e+1$ generators, and $\dim R/J\le e+1$. Now let $x$ be regular on $M$. A chain of $e+1$ prime ideals that contain $J+(x)$ begins with a prime ideal $Q$. It contains a prime ideal $P$ that is minimal over $J$. By [[ring.depth.associated]] $P$ is associated to $M$, and so $x\notin P$ and $P\ne Q$. We can put $P$ before $Q$, and $\dim M\ge e+1$. So $\dim M/xM=\dim M-1$. By [[ring.depth.depth]] the depth is also lowered by $1$, and the last assertion follows.
+
+  *Step 4.* Part (d) holds. By (c) each of the $r$ divisions lowers the dimension by at most $1$. So it is lowered by exactly $1$ in each step. By induction it is enough to show for $x\in\mathfrak m$ with $\dim M/xM=\dim M-1$ that $x$ is regular on $M$. Then $M/xM$ is Cohen–Macaulay by (c), and we can go on. If $x$ is not regular, then $x\in P$ for some $P\in\operatorname{Ass}M$, and $\dim R/P=\dim M$ by (b). As $P$ contains $\operatorname{ann}M+(x)$, we get $\dim M/xM\ge\dim R/P=\dim M$, a contradiction. The last assertion is (b) for $M'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.cohen-macaulay
+requires:
+- atom: ring.depth.depth
+  capability: apply
+  reason: Dividing by a regular element lowers the depth by one.
+- atom: ring.depth.associated
+  capability: apply
+  reason: Find associated prime ideals that contain a given annihilator.
+- atom: ring.dimension.height
+  capability: apply
+  reason: Compare the number of equations with the height.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: A module N with N=xN is zero.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The depth is at most the dimension of a piece
+- id: s2
+  output: Part (b) holds.
+  title: Equality
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The dimension of a quotient
+- id: s4
+  output: Part (d) holds.
+  title: Unmixedness
+  after:
+  - s2
+  - s3

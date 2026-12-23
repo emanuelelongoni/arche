@@ -1,0 +1,21 @@
+id: ring.depth.permute
+kind: statement
+cluster: ring-depth
+status: draft
+title: The order in a regular sequence in a local ring
+gist: For finitely generated modules over local rings a regular sequence may be written in every order.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, and let $M$ be a finitely generated $R$-module. If $x_1,\ldots,x_n\in\mathfrak m$ is a regular sequence on $M$, then $x_{\pi(1)},\ldots,x_{\pi(n)}$ is a regular sequence on $M$ for every permutation $\pi$ of $1,\ldots,n$.
+
+  For $M\ne0$ and $x_1,\ldots,x_n\in\mathfrak m$ the quotient $M/(x_1M+\cdots+x_nM)$ is not $0$. This follows from Nakayama's lemma. Without the assumption on the ring the statement is false, see [[mod.homological.false-order]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.koszul
+  capability: read
+  reason: Know what a regular sequence on a module is.
+- atom: mod.homological.false-order
+  capability: read
+  reason: See that the order matters in general.

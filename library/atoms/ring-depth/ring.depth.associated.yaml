@@ -1,0 +1,25 @@
+id: ring.depth.associated
+kind: statement
+cluster: ring-depth
+status: draft
+title: Associated prime ideals
+gist: The zero divisors on a finitely generated module lie in finitely many prime ideals, and each of these kills
+  one element.
+body: |-
+  Let $R$ be a commutative Noetherian ring and $M\ne0$ a finitely generated $R$-module. For $z\in M$ let $\operatorname{ann}z=\{a\in R:az=0\}$, and let $\operatorname{ann}M=\{a\in R:aM=0\}$. A prime ideal $P$ is *associated* to $M$ if $P=\operatorname{ann}z$ for some $z\in M$. Let $\operatorname{Ass}M$ be the set of these prime ideals. An element $a\in R$ is *regular* on $M$ if $az\ne0$ for all $z\ne0$ in $M$, and otherwise it is a *zero divisor* on $M$.
+
+  (a) For each $z\ne0$ in $M$ there is $P\in\operatorname{Ass}M$ with $\operatorname{ann}z\subseteq P$. So the set of zero divisors on $M$ is the union of the $P\in\operatorname{Ass}M$.
+
+  (b) The set $\operatorname{Ass}M$ is finite and not empty.
+
+  (c) If an ideal $I$ consists of zero divisors on $M$, then there is $z\ne0$ in $M$ with $Iz=0$.
+
+  (d) Every prime ideal that is minimal over $\operatorname{ann}M$ is associated to $M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.noetherian-modules
+  capability: read
+  reason: Know Noetherian rings and finitely generated modules.

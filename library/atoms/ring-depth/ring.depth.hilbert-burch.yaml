@@ -1,0 +1,32 @@
+id: ring.depth.hilbert-burch
+kind: statement
+cluster: ring-depth
+status: draft
+title: The theorem of Hilbert and Burch
+gist: Ideals of grade two with a resolution of length two are the ideals of maximal minors of a matrix with one
+  more row than columns.
+body: |-
+  Let $R\ne0$ be a commutative Noetherian ring. We say that an ideal $I$ *has grade at least two* if there are $a,b\in I$ such that $a$ is regular on $R$ and $b$ is regular on $R/(a)$. Here an element is regular on the zero module.
+
+  Let $n\ge0$ and let $\varphi$ be a matrix over $R$ with $n+1$ rows and $n$ columns, considered as a map $R^n\to R^{n+1}$. For $1\le i\le n+1$ let $\delta_i$ be $(-1)^i$ times the determinant of $\varphi$ without the row $i$. Let $I(\varphi)=(\delta_1,\ldots,\delta_{n+1})$, and let $\delta\colon R^{n+1}\to R$ be the map $u\mapsto\sum\delta_iu_i$. For $n=0$ we have $\delta_1=-1$.
+
+  (a) If $I(\varphi)$ has grade at least two, then the sequence
+  $$0\to R^n\xrightarrow{\varphi}R^{n+1}\xrightarrow{\delta}R\to R/I(\varphi)\to0$$
+  is exact.
+
+  (b) Let $I$ be an ideal of grade at least two, and let
+  $$0\to R^n\xrightarrow{\varphi}R^{n+1}\xrightarrow{\psi}R\to R/I\to0$$
+  be exact. Then $I=I(\varphi)$, and there is a unit $c\in R$ with $\delta=c\psi$.
+
+  (c) Let $R$ have exactly one maximal ideal, and let $I\ne R$ be an ideal of grade at least two with $\operatorname{pd}R/I\le2$. Then there are a number $n\ge1$ and a matrix $\varphi$ as in (b), with all entries in the maximal ideal. So $I$ is the ideal of the $n$-rowed minors of $\varphi$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.koszul
+  capability: read
+  reason: Know regular sequences.
+- atom: mod.homological.dimension
+  capability: read
+  reason: Know projective dimension.

@@ -1,0 +1,49 @@
+id: x.ring.depth.square.solution
+kind: solution
+cluster: ring-depth
+status: draft
+title: Two obvious relations
+gist: The relations y·x^2=x·xy and y·xy=x·y^2 are the two columns.
+body: |-
+  *The idea*
+
+  Relations between the generators are the columns of the matrix. Two of them are visible at once: $y\cdot x^2-x\cdot xy=0$ and $y\cdot xy-x\cdot y^2=0$.
+
+  *The argument*
+
+  *Step 1.* The sequence $0\to S^2\xrightarrow\varphi S^3\xrightarrow{\psi}S\to S/I\to0$ with
+  $$\varphi=\begin{pmatrix}y&0\\-x&y\\0&-x\end{pmatrix},\qquad\psi=(x^2,\ xy,\ y^2)$$
+  is exact. The minors without the row $1$, $2$, $3$ are $x^2$, $-xy$, $y^2$. So $\delta=(-x^2,-xy,-y^2)=-\psi$, and $I(\varphi)=I$. The ideal $I$ has grade at least two: $x^2$ is regular on $S$, and $y^2$ is regular on $S/(x^2)$, because $x^2\mid y^2f$ implies $x^2\mid f$ for $f\in S$. So the sequence is exact by [[ring.depth.hilbert-burch]].
+
+  *Step 2.* The socle of $S/I$ has the dimension $2$, and $S/I$ is not Gorenstein. The images of $1,x,y$ form a basis of $S/I$, because $I$ consists of the polynomials without terms of degree less than $2$. The product of $x$ with $\alpha+\beta x+\gamma y$ is $\alpha x$ in $S/I$. So the socle consists of the elements with $\alpha=0$ and has the basis $x,y$. The ring $S/I$ has exactly one prime ideal $(x,y)/I$, because $x^2=y^2=0$ in it. So it is a local ring of dimension $0$, and by [[ring.depth.gorenstein]] it is not Gorenstein. $\blacksquare$
+
+  *Check*
+
+  The dimensions over $K$ in the polynomial degree $d\ge3$ agree: $(d+1)-3(d-1)+2(d-2)=0$, where the columns of $\varphi$ belong to degree $3$ and the generators to degree $2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.depth.square
+requires:
+- atom: ring.depth.hilbert-burch
+  capability: apply
+  reason: Conclude that a sequence with minors is exact.
+- atom: ring.depth.gorenstein
+  capability: apply
+  reason: Decide from the socle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: check
+  title: Check
+steps:
+- id: s1
+  output: The sequence $0\to S^2\xrightarrow\varphi S^3\xrightarrow{\psi}S\to S/I\to0$ with $\varphi=\begin{pmatrix}y&0\\-x&y\\0&-x\end{pmatrix},\qquad\psi=(x^2,\
+    xy,\ y^2)$.
+  title: The resolution
+- id: s2
+  output: The socle of $S/I$ has the dimension $2$, and $S/I$ is not Gorenstein.
+  title: The socle

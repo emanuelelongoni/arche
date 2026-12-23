@@ -1,0 +1,41 @@
+id: ring.depth.unique-factorisation.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: The formula leaves only one step
+gist: The quotient by a prime ideal of height one has positive depth, so by the Auslander–Buchsbaum formula its
+  projective dimension is at most one.
+body: |-
+  *Step 1.* Every prime ideal $P$ of height $1$ is principal. Let $\mathfrak m=(x_1,x_2)$. By [[ring.dimension.regular]] $R$ is a domain and $(x_1)$ is a prime ideal different from $\mathfrak m$. So $x_1,x_2$ is a regular sequence on $R$, and $\operatorname{depth}R\ge2$. By [[ring.depth.cohen-macaulay]] $\operatorname{depth}R\leq\dim R=2$. The ring $R/P$ is a domain and not a field, because $P\ne\mathfrak m$. So there is an element of $\mathfrak m$ that is regular on $R/P$, and $\operatorname{depth}R/P\ge1$. By [[ring.depth.serre]] $\operatorname{pd}R/P$ is finite, and by [[ring.depth.auslander-buchsbaum]] $\operatorname{pd}R/P=2-\operatorname{depth}R/P\le1$. The sequence $0\to P\to R\to R/P\to0$ is exact. So $P$ is projective by [[mod.homological.dimension]], and it is free by [[ring.depth.minimal]]. Two elements $a,b\in P$ satisfy $b\cdot a-a\cdot b=0$. So a basis of $P$ has at most one element. Since $P\ne0$, it has exactly one, and $P$ is principal.
+
+  *Step 2.* The ring $R$ is a factorial domain. First, every element $a$ that is neither $0$ nor a unit is a product of irreducible elements. Otherwise choose $a$ without such a product so that the ideal $(a)$ is as large as possible. This is possible because $R$ is Noetherian. Then $a$ is not irreducible, so $a=bc$ where $b$ and $c$ are not units. The ideals $(b)$ and $(c)$ are larger than $(a)$. So $b$ and $c$ are products of irreducible elements, and so is $a$. This is a contradiction. Second, every irreducible element $q$ generates a prime ideal. Let $P$ be a prime ideal that is minimal over $(q)$. Its height is at most $1$ by [[ring.comm.principal-ideal]]. It is not $0$, because $0\ne q\in P$, and $0$ is a prime ideal. So its height is $1$, and by Step 1 $P=(b)$. Then $b$ divides $q$ and is not a unit, so $(q)=(b)=P$. Finally let $q_1\cdots q_r=b_1\cdots b_s$ with irreducible factors. The prime ideal $(q_1)$ contains some $b_j$, and so $q_1$ and $b_j$ are associates. Divide by $q_1$ and use induction on $r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.unique-factorisation
+requires:
+- atom: ring.depth.auslander-buchsbaum
+  capability: apply
+  reason: Bound the projective dimension by the depth.
+- atom: ring.depth.serre
+  capability: apply
+  reason: Modules over a regular ring have finite projective dimension.
+- atom: ring.depth.cohen-macaulay
+  capability: apply
+  reason: Compute the depth of the ring.
+- atom: ring.depth.minimal
+  capability: apply
+  reason: Finitely generated projective modules are free.
+- atom: ring.comm.principal-ideal
+  capability: apply
+  reason: Find a prime ideal of height one that contains an element.
+steps:
+- id: s1
+  output: Every prime ideal $P$ of height $1$ is principal.
+  title: Prime ideals of height one
+- id: s2
+  output: The ring $R$ is a factorial domain.
+  title: Factorisation
+  after:
+  - s1

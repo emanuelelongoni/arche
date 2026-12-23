@@ -1,0 +1,47 @@
+id: ring.depth.auslander-buchsbaum.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Shift Ext along the first syzygy
+gist: Passing to the kernel of a smallest free cover raises the depth by one and lowers the projective dimension
+  by one.
+body: |-
+  Let $\mathfrak m$ be the maximal ideal, $k=R/\mathfrak m$, $t=\operatorname{depth}R$ and $p=\operatorname{pd}M$. We write $E^i(M)$ for $\operatorname{Ext}^i(k,M)$. By [[ring.depth.depth]] $\operatorname{depth}M$ is the least $i$ with $E^i(M)\ne0$.
+
+  *Step 1.* The formula holds for $p=0$. By [[ring.depth.minimal]] $M\cong R^b$ with $b\ge1$. So $E^i(M)\cong E^i(R)^b$, and $\operatorname{depth}M=t$.
+
+  *Step 2.* The formula holds for $p=1$. A minimal resolution is $0\to N\xrightarrow jF\to M\to0$ with $F=R^b$, $N=R^c$, $c\ge1$, and $j$ is given by a matrix with entries in $\mathfrak m$. The induced map $E^i(N)=E^i(R)^c\to E^i(R)^b=E^i(F)$ is given by the same matrix. It is $0$, because $\mathfrak m$ kills $E^i(R)$, as its elements act as $0$ on $k$. The long exact sequence gives the exact sequences
+  $$0\to E^{i}(F)\to E^{i}(M)\to E^{i+1}(N)\to0\qquad(i\ge0),$$
+  and $E^0(N)\to E^0(F)$ is injective, so $E^0(N)=0$ and $t\ge1$. For $i<t-1$ both outer modules are $0$, and for $i=t-1$ the module $E^t(N)\cong E^t(R)^c$ is not $0$. So $\operatorname{depth}M=t-1$.
+
+  *Step 3.* The formula holds for all $p$. Use induction on $p\ge2$. Let $0\to N\to F\to M\to0$ be exact with $F$ free of finite rank and $N$ the first kernel of a minimal resolution. Then $N\neq0$ and $\operatorname{pd}N=p-1$. By induction $s=\operatorname{depth}N=t-p+1$, so $s<t$. Since $E^0(F)=0$ and $E^0(N)$ is a submodule of it, $s\ge1$. For $i\le s-1$ we have $i+1\le s<t$. So $E^i(F)=E^{i+1}(F)=0$ and $E^i(M)\cong E^{i+1}(N)$. This is $0$ for $i<s-1$ and not $0$ for $i=s-1$. So $\operatorname{depth}M=s-1=t-p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.auslander-buchsbaum
+requires:
+- atom: ring.depth.depth
+  capability: apply
+  reason: Read the depth from Ext.
+- atom: ring.depth.minimal
+  capability: apply
+  reason: Take the first step of a minimal resolution.
+- atom: mod.homological.long
+  capability: apply
+  reason: Use the long exact sequence of Ext.
+steps:
+- id: s1
+  output: The formula holds for $p=0$.
+  title: Free modules
+- id: s2
+  output: The formula holds for $p=1$.
+  title: Projective dimension one
+  after:
+  - s1
+- id: s3
+  output: The formula holds for all $p$.
+  title: The induction
+  after:
+  - s1
+  - s2

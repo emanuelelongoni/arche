@@ -1,0 +1,30 @@
+id: ring.depth.gorenstein
+kind: statement
+cluster: ring-depth
+status: draft
+title: Gorenstein rings of dimension zero
+gist: For a local ring of dimension zero, being injective over itself, having a one-dimensional socle and double
+  annihilators are the same.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, let $\dim R=0$ and $k=R/\mathfrak m$. For an ideal $I$ let $\operatorname{ann}I=\{a\in R:aI=0\}$. The *socle* of $R$ is $\operatorname{ann}\mathfrak m$, which is a vector space over $k$. The following are equivalent.
+
+  (a) The socle of $R$ has the dimension $1$ over $k$.
+
+  (b) $R$ is an injective $R$-module.
+
+  (c) $\operatorname{ann}(\operatorname{ann}I)=I$ for every ideal $I$ of $R$.
+
+  (d) If $I$ and $J$ are ideals with $I\ne0$ and $J\neq0$, then $I\cap J\ne0$.
+
+  Such a ring is called *Gorenstein* of dimension $0$. For example $K[x]/(x^n)$ with a field $K$ and $n\ge1$ is Gorenstein, and $K[x,y]/(x^2,xy,y^2)$ is not, because its socle has the basis $x,y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.baer
+  capability: read
+  reason: Know injective modules.
+- atom: ring.comm.dimension
+  capability: read
+  reason: Know the dimension of a ring.

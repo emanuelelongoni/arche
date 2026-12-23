@@ -1,0 +1,59 @@
+id: ring.depth.gorenstein.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Count composition factors
+gist: Maps into the ring cannot be longer than the module itself, and equality for the ring forces equality everywhere.
+body: |-
+  *Step 1.* Every finitely generated $R$-module $M$ has a finite chain of submodules $0=M_0\subset\cdots\subset M_\ell=M$ with quotients isomorphic to $k$. The number $\ell=\ell(M)$ depends only on $M$, and $\ell(M)=\ell(M')+\ell(M'')$ for an exact sequence $0\to M'\to M\to M''\to0$. Since $\dim R=0$, the ideal $\mathfrak m$ is the only prime ideal. By the chain in the proof of [[ring.depth.associated]], $M$ has a finite chain of submodules with quotients $R/\mathfrak m=k$. By the theorem of Jordan and Hölder the length does not depend on the chain, and it is additive. Every module $M\ne0$ contains an element $z\ne0$ with $\mathfrak mz=0$, because $\operatorname{Ass}M=\{\mathfrak m\}$.
+
+  *Step 2.* Conditions (a) and (d) are equivalent. By Step 1 the socle is not $0$, and every ideal $I\ne0$ contains an element that is not $0$ of the socle. If the socle has the dimension $1$, then it is contained in every ideal $I\ne0$, and (d) holds. If its dimension is at least $2$, it contains two different lines $I$ and $J$. They are ideals with $I\cap J=0$.
+
+  *Step 3.* If the socle has the dimension $1$, then $\ell(\operatorname{Hom}(M,R))\le\ell(M)$ for every finitely generated module $M$. Use induction on $\ell(M)$. The case $M=0$ is clear. Otherwise there is an exact sequence $0\to k\to M\to M''\to0$. It gives an exact sequence $0\to\operatorname{Hom}(M'',R)\to\operatorname{Hom}(M,R)\to\operatorname{Hom}(k,R)$. Here $\operatorname{Hom}(k,R)$ is isomorphic to the socle and has the length $1$. So $\ell(\operatorname{Hom}(M,R))\le\ell(M'')+1=\ell(M)$.
+
+  *Step 4.* Condition (a) implies (b) and (c). Let $I$ be an ideal. The exact sequence $0\to\operatorname{Hom}(R/I,R)\to\operatorname{Hom}(R,R)\xrightarrow\rho\operatorname{Hom}(I,R)$ and Step 3 give
+  $$\ell(R)=\ell(\operatorname{Hom}(R,R))\le\ell(\operatorname{Hom}(R/I,R))+\ell(\operatorname{Hom}(I,R))\le\ell(R/I)+\ell(I)=\ell(R).$$
+  So equality holds everywhere, and $\rho$ is surjective. By [[mod.exact.baer]] $R$ is injective. Moreover $\operatorname{Hom}(R/I,R)\cong\operatorname{ann}I$, so $\ell(\operatorname{ann}I)=\ell(R)-\ell(I)$. Apply this twice: $\ell(\operatorname{ann}(\operatorname{ann}I))=\ell(I)$. Since $I\subseteq\operatorname{ann}(\operatorname{ann}I)$, the two ideals are equal.
+
+  *Step 5.* Condition (b) implies (a), and (c) implies (a). Let $R$ be injective, and let $s\ne0$ and $t$ be elements of the socle. The ideals $Rs$ and $k$ are isomorphic, so there is a linear map $Rs\to R$ with $s\mapsto t$. It can be extended to a map $R\to R$, which is the multiplication by some $a\in R$. So $t=as$, and the socle has the dimension $1$. Now let (c) hold. Let $V$ be a line in the socle, which is not $0$ by Step 1. Then $V$ is an ideal with $\mathfrak mV=0$, so $\operatorname{ann}V\supseteq\mathfrak m$, and $\operatorname{ann}V=\mathfrak m$ because $V\ne0$. So $V=\operatorname{ann}(\operatorname{ann}V)=\operatorname{ann}\mathfrak m$ is the socle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.gorenstein
+requires:
+- atom: mod.exact.baer
+  capability: apply
+  reason: Test injectivity on ideals.
+- atom: mod.exact.hom
+  capability: apply
+  reason: Maps into a fixed module give a left exact sequence.
+- atom: ring.depth.associated
+  capability: apply
+  reason: Find an element killed by the maximal ideal.
+steps:
+- id: s1
+  output: Every finitely generated $R$-module $M$ has a finite chain of submodules $0=M_0\subset\cdots\subset M_\ell=M$
+    with quotients isomorphic to $k$.
+  title: Finite length
+- id: s2
+  output: Conditions (a) and (d) are equivalent.
+  title: Small ideals
+  after:
+  - s1
+- id: s3
+  output: If the socle has the dimension $1$, then $\ell(\operatorname{Hom}(M,R))\le\ell(M)$ for every finitely
+    generated module $M$.
+  title: Counting maps
+  after:
+  - s1
+- id: s4
+  output: Condition (a) implies (b) and (c).
+  title: From (a) to (b) and (c)
+  after:
+  - s3
+- id: s5
+  output: Condition (b) implies (a), and (c) implies (a).
+  title: The way back
+  after:
+  - s1

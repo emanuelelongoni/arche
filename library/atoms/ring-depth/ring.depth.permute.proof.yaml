@@ -1,0 +1,31 @@
+id: ring.depth.permute.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: Exchange two neighbours
+gist: The kernel of the second element is divisible by the first one as often as we like.
+body: |-
+  *Step 1.* If $x,y\in\mathfrak m$ is a regular sequence on $M$, then so is $y,x$. Let $K=\{z\in M:yz=0\}$, and let $z\in K$. The image of $z$ in $M/xM$ is killed by $y$, so $z=xz'$ with $z'\in M$. Then $x(yz')=yz=0$, and $yz'=0$, because $x$ is regular on $M$. So $z'\in K$, and $K=xK$. Since $K$ is finitely generated, $K=0$ by Nakayama's lemma. So $y$ is regular on $M$. Now let $z\in M$ with $xz\in yM$, say $xz=yz'$. Then $yz'\in xM$, so $z'=xz''$ because $y$ is regular on $M/xM$. From $x(z-yz'')=0$ we get $z=yz''\in yM$. So $x$ is regular on $M/yM$.
+
+  *Step 2.* The sequence may be written in every order. Every permutation is a composition of exchanges of two neighbours. Exchange $x_i$ and $x_{i+1}$. Let $M'=M/(x_1M+\cdots+x_{i-1}M)$. The pair $x_i,x_{i+1}$ is a regular sequence on $M'$, and by Step 1 so is $x_{i+1},x_i$. The conditions for the other members of the sequence do not change, because the submodules $x_1M+\cdots+x_jM$ with $j<i$ or $j>i$ are the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.permute
+requires:
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Show that a finitely generated module is zero.
+- atom: ring.comm.noetherian-modules
+  capability: apply
+  reason: Submodules of M are finitely generated.
+steps:
+- id: s1
+  output: If $x,y\in\mathfrak m$ is a regular sequence on $M$, then so is $y,x$.
+  title: Two elements
+- id: s2
+  output: The sequence may be written in every order.
+  title: All permutations
+  after:
+  - s1

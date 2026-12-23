@@ -1,0 +1,39 @@
+id: ring.depth.koszul.proof
+kind: proof
+cluster: ring-depth
+status: draft
+title: The same shift for the Koszul complex
+gist: Koszul homology is killed by the elements, so dividing by a regular element raises the top degree by one.
+body: |-
+  *Step 1.* We have $\mathfrak mH_p(M)=0$ for all $p$. It is enough to show $x_iH_p(M)=0$. For $I\subseteq\{1,\ldots,n\}$ let $h(m\,e_I)=0$ if $i\in I$, and otherwise $h(m\,e_I)=(-1)^{s}m\,e_{I\cup\{i\}}$, where $s$ is the number of elements of $I$ that are less than $i$. This defines linear maps $h\colon K_p\to K_{p+1}$, and we claim that $\partial h+h\partial$ is the multiplication by $x_i$. First let $i\notin I$. In $\partial h(m\,e_I)$ the term in which $i$ is removed is $(-1)^{s}(-1)^{s}x_im\,e_I$. The other terms remove some $j\in I$. If $j$ has the place $t$ in $I$, the terms in $\partial h$ and $h\partial$ are, up to the common factor $x_jm\,e_{I\cup\{i\}\setminus\{j\}}$, the signs $(-1)^s(-1)^{t-1}$ and $(-1)^{t-1}(-1)^{s-1}$ for $j<i$, and $(-1)^s(-1)^{t}$ and $(-1)^{t-1}(-1)^{s}$ for $j>i$. In both cases their sum is $0$. Now let $i\in I$, and let $s$ be the number of elements of $I$ less than $i$. Then $h(m\,e_I)=0$, and in $h\partial(m\,e_I)$ only the term in which $i$ is removed contributes. It is $(-1)^s(-1)^sx_im\,e_I$. So a cycle $c$ satisfies $x_ic=\partial h(c)$.
+
+  *Step 2.* If $\operatorname{depth}M=0$, then $H_n(M)\ne0$. The only $n$-element set is $I=\{1,\ldots,n\}$, and $K_{n+1}=0$. So $H_n(M)\cong\{z\in M:x_iz=0\text{ for all }i\}=\{z\in M:\mathfrak mz=0\}$, and this is not $0$ for depth $0$ by [[ring.depth.depth]].
+
+  *Step 3.* The formula holds. Use induction on $\operatorname{depth}M$. Since $K_p=0$ for $p>n$, depth $0$ is Step 2. Let $\operatorname{depth}M>0$, and let $y\in\mathfrak m$ be regular on $M$. The exact sequence $0\to M\xrightarrow yM\to M/yM\to0$ gives an exact sequence of Koszul complexes. By Step 1 the multiplication by $y$ on $H_p(M)$ is $0$. So the long exact sequence gives exact sequences
+  $$0\to H_p(M)\to H_p(M/yM)\to H_{p-1}(M)\to0$$
+  for all $p$, where $H_{-1}(M)=0$. By [[ring.depth.depth]] and induction the largest $q$ with $H_q(M/yM)\ne0$ is $n-\operatorname{depth}M+1$. In this degree $q$ we have $H_{q}(M)=0$. Otherwise $H_{q+1}(M/yM)\ne0$. So $H_{q-1}(M)\cong H_q(M/yM)\ne0$. For $p\geq q$ the sequence for $p+1$ shows $H_p(M)=0$. So $q-1=n-\operatorname{depth}M$ is the largest degree with $H_{q-1}(M)\neq0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.depth.koszul
+requires:
+- atom: ring.depth.depth
+  capability: apply
+  reason: Dividing by a regular element lowers the depth by one.
+- atom: mod.exact.long
+  capability: apply
+  reason: Use the long exact sequence of homology.
+steps:
+- id: s1
+  output: We have $\mathfrak mH_p(M)=0$ for all $p$.
+  title: The maximal ideal kills the homology
+- id: s2
+  output: If $\operatorname{depth}M=0$, then $H_n(M)\ne0$.
+  title: Depth zero
+- id: s3
+  output: The formula holds.
+  title: Induction
+  after:
+  - s1
+  - s2

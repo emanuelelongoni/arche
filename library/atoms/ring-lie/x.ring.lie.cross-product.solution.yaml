@@ -3,7 +3,7 @@ kind: solution
 cluster: ring-lie
 status: draft
 title: Commutators of quaternions
-gist: The vector product is half a commutator of pure quaternions, and no element acts by real eigenvalues.
+gist: The vector product is half a commutator of pure quaternions, and no element acts with a nonzero real eigenvalue.
 body: |-
   *The answer*
 
@@ -42,3 +42,9 @@ steps:
   title: Not isomorphic
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/CrossProduct.lean
+  declaration: Arche.Lessons.LieAlgebras.CrossProduct.noIso
+  scope: The companion theorems lie and simple use the half-quaternion embedding and the perpendicular plane to
+    establish the Lie identities, noncommutativity and simplicity. The eigenvalue two in the trace-zero matrices
+    precludes even an injective bracket-preserving linear map into the cross-product algebra.

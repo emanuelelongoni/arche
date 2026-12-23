@@ -19,7 +19,7 @@ body: |-
   $$|I(\Delta)|\le4^n|I(\Delta_n)|,$$
   circumference $2^{-n}\ell$ and diameter $2^{-n}d$. Choose a point in each $\Delta_n$. By [[ana.contract.compact]] a subsequence converges to a point $z_0$, and $z_0$ lies in every $\Delta_n$. Let $\varepsilon>0$. Near $z_0$ we have $f(z)=f(z_0)+f'(z_0)(z-z_0)+\rho(z)$ with $|\rho(z)|\le\varepsilon|z-z_0|$. The first two terms have an antiderivative, so their integral around $\Delta_n$ is $0$. For large $n$ hence $|I(\Delta_n)|\le\varepsilon\,2^{-n}d\,2^{-n}\ell$ and $|I(\Delta)|\le\varepsilon d\ell$. This holds for every $\varepsilon>0$.
 
-  *Step 3.* We have $I(\Delta)=0$ in every case. Let $p\in\Delta$ and $n\ge1$. Divide $\Delta$ by repeated use of the first step into $4^n$ triangles. At most $6$ of them contain $p$, and by the second step only these contribute. If $|f|\le M$ on $\Delta$, then $|I(\Delta)|\le6M2^{-n}\ell$. Let $n\to\infty$. $\blacksquare$
+  *Step 3.* We have $I(\Delta)=0$ in every case. If the three corners lie on a line, each part of the path is passed in both directions, and the integral is $0$. Otherwise let $p\in\Delta$ and $n\ge1$. Divide $\Delta$ by repeated use of the first step into $4^n$ triangles. At most $6$ of them contain $p$, and by the second step only these contribute. If $|f|\le M$ on $\Delta$, then $|I(\Delta)|\le6M2^{-n}\ell$. Let $n\to\infty$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -58,3 +58,9 @@ hypotheses:
 - hypothesis: $f$ is continuous on $U$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Goursat.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Goursat.goursat
+  scope: Midpoint cancellation and nested heavy triangles give vanishing away from the exception, using the perimeter
+    to bound the diameter. Barycentric coordinates bound the surviving contributions by six, with collinear vertices
+    treated by segment cancellation.

@@ -14,3 +14,16 @@ and the added package Foundation, made all of them stale.
   stale before: its statement now says that the ring has an identity, as the Lean theorem assumes.
 
 This repeats Lean checks. It is not a review of the mathematics. Run by Opus 5.6.
+
+## Four records renewed after the port for ticket 168
+
+The four records of `tests/swap_classes.lean` went stale because private lemmas in
+`Cosets/NormalSubgroups.lean` and `Cosets/SubgroupProducts.lean` became public. No statement
+or proof there changed.
+
+- Commit: `37bed3548c8dce22e9b31241a5737bed679c44f1`.
+- Build: every module that imports a changed file, directly or not, exit code 0.
+- Test: the file was compiled without its line `import Arche`, so against the modules it names and
+  not against the whole library. Exit code 0, and the axioms are among the three standard ones.
+
+Run by Opus 5.6.

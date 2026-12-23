@@ -1,0 +1,42 @@
+id: x.grp.amenable.return.solution
+kind: solution
+cluster: grp-amenable
+status: draft
+title: A function that shrinks
+gist: A function that decreases with the distance is made smaller by the averages by a fixed factor.
+body: |-
+  *The answer*
+
+  The limit $\frac{\sqrt3}2<1$ is the norm of $M$, so by Kesten's criterion the free group is not amenable.
+
+  *The argument*
+
+  Let $|g|$ be the length of the reduced word of $g$. For $g\ne1$ one of the four elements $sg$ with $s\in S$ has the length $|g|-1$, and three have the length $|g|+1$.
+
+  *Step 1.* $p_n\le\bigl(\frac{\sqrt3}2\bigr)^n$. Let $f(g)=3^{-|g|/2}$. For $g\ne1$ we get $(Mf)(g)=\frac14\bigl(\sqrt3+3\cdot\frac1{\sqrt3}\bigr)f(g)=\frac{\sqrt3}2f(g)$. For $g=1$ we get $(Mf)(1)=\frac1{\sqrt3}\le\frac{\sqrt3}2$. So $Mf\le\frac{\sqrt3}2f$ at all places, and $M^nf\le\bigl(\frac{\sqrt3}2\bigr)^nf$, as $M$ has no negative coefficients. Since $f\ge0$ and $f(1)=1$, $p_n\le(M^nf)(1)\le\bigl(\frac{\sqrt3}2\bigr)^n$.
+
+  *Step 2.* $\lim p_{2n}^{1/2n}=\frac{\sqrt3}2$. The walks of length $2n$ from $1$ to $1$ have a pattern of $n$ steps away from $1$ and $n$ steps back, which is a balanced sequence. For a given pattern there are at least three choices for each step away, and one for each step back. So there are at least $3^nC_n$ such walks with the Catalan number $C_n=\frac1{n+1}\binom{2n}n\ge\frac{4^n}{(n+1)(2n+1)}$. So $p_{2n}\ge\frac{12^n}{16^n(n+1)(2n+1)}$, and the roots tend to $\sqrt{\frac{12}{16}}=\frac{\sqrt3}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.grp.amenable.return
+requires:
+- atom: comb.count.catalan
+  capability: apply
+  reason: Count the walks by balanced sequences.
+- atom: grp.amenable.kesten
+  capability: apply
+  reason: Conclude that the group is not amenable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $p_n\le\bigl(\frac{\sqrt3}2\bigr)^n$.
+  title: The upper bound
+- id: s2
+  output: $\lim p_{2n}^{1/2n}=\frac{\sqrt3}2$.
+  title: The lower bound

@@ -1,0 +1,35 @@
+id: x.grp.amenable.end-point.solution
+kind: solution
+cluster: grp-amenable
+status: draft
+title: Make room as in an infinite hotel
+gist: An infinite sequence of points with an irrational distance moves up by one place and leaves room for the end
+  point.
+body: |-
+  *The answer*
+
+  Three pieces are enough. The two sets have the same length, so a motion between them is no paradox.
+
+  *The argument*
+
+  *Step 1.* There is a piecewise motion from $[0,1]$ onto $[0,1)$ with three pieces. Let $\alpha\in(0,1)$ be irrational, and let $x_n\in[0,1)$ be the number with $x_n-n\alpha\in\mathbb Z$ for $n\ge1$. These numbers are different. Send $1$ to $x_1$, $x_n$ to $x_{n+1}$, and keep all other points. This is a bijection onto $[0,1)$. We have $x_{n+1}=x_n+\alpha$ or $x_{n+1}=x_n+\alpha-1$. So the translations that are used are those by $\alpha-1$, by $\alpha$ and by $0$. The point $1$ goes to $x_1=\alpha=1+(\alpha-1)$, so it can be put in one piece with the points $x_n$ that are moved by $\alpha-1$. $\blacksquare$
+
+  *Remarks*
+
+  A paradox would give two copies of the interval, and this is excluded by [[grp.amenable.solvable]].
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.grp.amenable.end-point
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a piecewise motion from $[0,1]$ onto $[0,1)$ with three pieces.
+  title: The motion

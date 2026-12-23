@@ -1,0 +1,42 @@
+id: grp.amenable.equidecomposable.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: Back and forth
+gist: The points that are missed are followed back and forth, and only on these the first map is used.
+body: |-
+  *The idea*
+
+  $A\sim B$ means that there is a bijection $\varphi:A\to B$ and a finite set $S\subseteq G$ such that for each $x\in A$ there is $s\in S$ with $\varphi(x)=sx$. Call such a map a *piecewise motion*.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Given a piecewise motion, choose for each $x$ the first suitable $s$ in a list of $S$. This divides $A$ into finitely many pieces. The inverse of a piecewise motion is one with $S^{-1}$, and a composition is one with the products. A restriction to a subset is a piecewise motion too.
+
+  *Step 2.* Part (b) holds. Let $\varphi:A\to B_1$ and $\psi:B\to A_1$ be piecewise motions. Let $C_0=A\setminus A_1$, $C_{n+1}=\psi(\varphi(C_n))$ and $C=\bigcup_nC_n$. We have $A\setminus C\subseteq A_1$. The map $\psi$ sends $B\setminus\varphi(C)$ onto $A\setminus C$: a point $\psi(y)$ lies in $C$ exactly if it lies in some $C_{n+1}=\psi(\varphi(C_n))$, that is, if $y\in\varphi(C)$. So $\varphi$ on $C$ and $\psi^{-1}$ on $A\setminus C$ together form a piecewise motion from $A$ onto $B$.
+
+  *Step 3.* Part (c) holds. If $\varphi:A\to B$ is a piecewise motion and $A=A'\sqcup A''$ with $A'\sim A\sim A''$, then $B=\varphi(A')\sqcup\varphi(A'')$, and $\varphi(A')\sim A'\sim A\sim B$. Now let $A'$ and $A''$ be disjoint subsets of $A$ with $A'\sim A\sim A''$. Then $A''\subseteq A\setminus A'\subseteq A$. By (b) $A\setminus A'\sim A$. So $A=A'\sqcup(A\setminus A')$ is as required. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.equidecomposable
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An equivalence relation
+- id: s2
+  output: Part (b) holds.
+  title: Banach's theorem
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Paradoxical sets
+  after:
+  - s2

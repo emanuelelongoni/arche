@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* With $x-e_i$ for the vector in which $x_i$ is replaced by $x_i-1$ we have
   $$\sum_{i=1}^kx_i\,\Delta(x-e_i)=\Bigl(x_1+\cdots+x_k-\binom k2\Bigr)\Delta(x).$$
-  Let $G=\sum_ix_i\,\Delta(x+te_i)$, a polynomial in $x_1,\ldots,x_k,t$. It changes its sign if two of the $x_i$ are exchanged. So it is divisible by all $x_i-x_j$ and by $\Delta(x)$. It is homogeneous, and its degree is that of $\Delta$ plus $1$. So $G=(s+bt)\Delta$ with a linear form $s$ in the $x_i$ and a number $b$. For $t=0$ one finds $s=x_1+\cdots+x_k$. The coefficient of $t$ in $G$ is $\sum_ix_i\frac{\partial\Delta}{\partial x_i}$. This is $\binom k2\Delta$, because $\Delta$ is homogeneous of the degree $\binom k2$. Now put $t=-1$.
+  Let $G=\sum_ix_i\,\Delta(x+te_i)$, a polynomial in $x_1,\ldots,x_k,t$. It changes its sign if two of the $x_i$ are exchanged. So it becomes $0$ if one puts $x_i=x_j$, and it is divisible by all $x_i-x_j$ with $i<j$. These are prime polynomials, and none is a constant multiple of another one. So $G$ is divisible by their product $\Delta(x)$. It is homogeneous, and its degree is that of $\Delta$ plus $1$. So $G=(s+bt)\Delta$ with a linear form $s$ in the $x_i$ and a number $b$. For $t=0$ one finds $s=x_1+\cdots+x_k$. The coefficient of $t$ in $G$ is $\sum_ix_i\frac{\partial\Delta}{\partial x_i}$. This is $\binom k2\Delta$, because $\Delta$ is homogeneous of the degree $\binom k2$. Now put $t=-1$.
 
   *Step 3.* Let $F(\lambda)=n!\,\Delta(l)/(l_1!\cdots l_k!)$; then $F(\lambda)=\sum_{\mu\lessdot\lambda}F(\mu)$ for $n\ge1$, and so $F(\lambda)=f^\lambda$. If one can remove a box from row $i$, the result $\mu$ has the numbers $l-e_i$, and $F(\mu)=(n-1)!\,l_i\,\Delta(l-e_i)/(l_1!\cdots l_k!)$. If one cannot, this expression is $0$: either $l_i-1=l_{i+1}$, or $i=k$ and $l_k=0$. So the sum over $\mu$ is the sum of these expressions over all $i$. By the second step and $\sum l_i=n+\binom k2$ it is $F(\lambda)$. The numbers $f^\lambda$ satisfy the same recursion, because the box with $n$ can be any box that can be removed. Finally $F(\varnothing)=1=f^\varnothing$. $\blacksquare$
 source:
@@ -45,3 +45,12 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/HookRecursion.lean
+  declaration: Arche.Lessons.TableauxAndPaths.HookRecursion.certificate
+  scope: 'For every Young diagram the number of standard tableaux (fillings with 1,…,n, each once, increasing in
+    rows and columns) is n! divided by the product of the hook lengths, as an identity in the rational numbers.
+    As in the prose: the hooks of a row and the differences l_i-l_j are together 1,…,l_i; G = ∑ x_i Δ(x+te_i) changes
+    sign under exchanges, is divisible by Δ, has degree one more, and is found from t=0 and the coefficient of t
+    by Euler''s identity; then n!Δ(l)/∏l_i! and f^λ satisfy the same recursion over the corners. The fact that differences
+    of variables which divide a polynomial have a product which divides it is taken from TauCeti (TauCeti.RingTheory.MvPolynomial.Prime).'

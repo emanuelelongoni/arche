@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Fix $t$ with $1\le t<m$. The cases of one row and one column are clear from the definition.
+  Fix $t$ with $1\le t<m$. The cases of one row and one column follow from the definition: a row is a list $t_1\le\cdots\le t_k$, and each monomial of degree $k$ comes from exactly one such list; a column is a list $t_1<\cdots<t_k$, and each product of $k$ different variables comes from exactly one.
 
   *Step 1.* In a semistandard tableau call an entry $t$ or $t+1$ *bound* if the other one of the two numbers stands directly below or above it in the same column, and otherwise *free*. In each row the free entries $t$ and $t+1$ stand in neighbouring boxes. A column contains each number at most once, and if it contains $t$ and $t+1$, they are neighbours. In a row the entries $t$ with a $t+1$ below them stand to the left of the free entries $t$. For if $t$ in column $c$ has a $t+1$ below it, each earlier $t$ in the row has below it a number that is greater than $t$ and at most $t+1$. In the same way the entries $t+1$ with a $t$ above them stand to the right of the free entries $t+1$. So the free ones are neighbours.
 
@@ -38,3 +38,14 @@ steps:
   title: The exchange
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/Schur.lean
+  declaration: Arche.Lessons.TableauxAndPaths.Schur.certificate
+  scope: 'For every partition and every number m of variables, over every commutative semiring, the sum of x^T over
+    the semistandard tableaux (Mathlib''s SemistandardYoungTableau with entries 0,…,m-1) is invariant under all
+    permutations of the variables; for one row of k boxes it is h_k and for one column of k boxes it is e_k. The
+    proof is the exchange of Bender and Knuth: bound and free entries, the free entries of a row stand in neighbouring
+    boxes, the free part of each row is read from the other end with t and t+1 exchanged (so a, b become b, a),
+    the result is semistandard with the same free entries, the operation is an involution, bound entries are paired
+    in columns, and neighbouring exchanges generate all permutations. The cases of one row and one column, which
+    the prose calls clear, are proved by sorting.'

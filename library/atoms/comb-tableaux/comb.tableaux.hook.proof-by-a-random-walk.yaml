@@ -52,3 +52,12 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/HookWalk.lean
+  declaration: Arche.Lessons.TableauxAndPaths.HookWalk.certificate
+  scope: 'The same statement by the walk of Greene, Nijenhuis and Wilf. The walk is a probability distribution (Mathlib''s
+    PMF) on finite paths, with a uniform first box and uniform jumps in the hook. As in the prose: the probability
+    of visiting exactly the rows I and the columns J and ending in a corner is the product p(I,J), by induction
+    on |I|+|J| with h_{aβ}+h_{αb}=h_{ab}+1; the sum over I and J is F(μ)/F(λ); the walk ends in some corner, so
+    these probabilities have the sum 1 and F satisfies the recursion of f^λ. The recursion of f^λ over the corners
+    is shared with the other proof (Shared.lean), the main argument is not.'

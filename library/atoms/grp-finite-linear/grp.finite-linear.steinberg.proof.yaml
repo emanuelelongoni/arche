@@ -1,0 +1,61 @@
+id: grp.finite-linear.steinberg.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: Take the constants away
+gist: The permutation representation on the lines has exactly two parts, and one of them consists of the constant
+  functions.
+body: |-
+  *The idea*
+
+  By the count of inner products $I(1,1)$ has exactly two irreducible parts. One of them is visible.
+
+  *The argument*
+
+  *Step 1.* The representation $\operatorname{St}$ is irreducible, and $I(1,1)\cong1\oplus\operatorname{St}$. The value of $I(1,1)$ at $x$ is the number of the lines that $x$ fixes, by part (a) of [[grp.finite-linear.principal]]: it is $q+1$, $1$, $2$ and $0$ for the four families. This is the character of the representation of $G$ on all functions on the set of lines. The constant functions form a trivial subrepresentation, and the functions with the sum $0$ are a complement, because $q+1\ne0$ in $\mathbb C$. So $I(1,1)\cong1\oplus\operatorname{St}$. By part (d) of [[grp.finite-linear.principal]] $I(1,1)$ is a sum of two irreducible representations, so $\operatorname{St}$ is irreducible.
+
+  *Step 2.* Parts (a) and (b) hold. By [[grp.finite-linear.classes]] $\alpha\circ\det$ has the values $\alpha(a^2)$, $\alpha(a^2)$, $\alpha(ab)$ and $\alpha(z^{q+1})$. The character of $I(\alpha,\alpha)$ is the product of $\alpha\circ\det$ and the character of $I(1,1)$, by the table in [[grp.finite-linear.principal]]. So (a) follows from Step 1. The character of $\operatorname{St}$ has the values $q$, $0$, $1$, $-1$, and those of $\operatorname{St}_\alpha$ are their products with $\alpha\circ\det$. By [[grp.extensions.new-characters-from-old]] $\operatorname{St}_\alpha$ is irreducible.
+
+  *Step 3.* Part (c) holds. Let $\alpha\ne\gamma$. The inner product of $I(\alpha,\alpha)$ and $I(\gamma,\gamma)$ is $0$. So they have no common irreducible part. Now use (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.steinberg
+requires:
+- atom: grp.finite-linear.classes
+  capability: apply
+  reason: Know the determinants of the representatives.
+- atom: grp.finite-linear.principal
+  capability: apply
+  reason: Use the values and the inner products of the principal series.
+- atom: grp.extensions.new-characters-from-old
+  capability: apply
+  reason: Multiply a representation by a character of degree one.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Compare representations by their characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The representation $\operatorname{St}$ is irreducible, and $I(1,1)\cong1\oplus\operatorname{St}$.
+  title: The trivial character
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The twist
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Different characters
+  after:
+  - s2
+hypotheses:
+- hypothesis: $F$ is finite.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,26 @@
+id: grp.finite-linear.index-two
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: Restriction to a subgroup of index two
+gist: An irreducible character stays irreducible on a subgroup of index two, unless it vanishes outside, and then
+  it splits into two parts of the same degree.
+body: |-
+  Let $G$ be a finite group, $N$ a subgroup of index $2$, and $\eta:G\to\{1,-1\}$ the homomorphism with the kernel $N$. Let $\chi$ and $\chi'$ be irreducible complex characters of $G$. Then $\eta\chi$ is an irreducible character, and
+  $$\langle\operatorname{Res}\chi,\operatorname{Res}\chi'\rangle_N=\langle\chi,\chi'\rangle_G+\langle\chi,\eta\chi'\rangle_G.$$
+
+  (a) If $\eta\chi\ne\chi$, then $\operatorname{Res}\chi$ is irreducible.
+
+  (b) If $\eta\chi=\chi$, then $\operatorname{Res}\chi=\psi_1+\psi_2$ with two different irreducible characters of $N$ of the same degree.
+
+  (c) If $\chi'$ is neither $\chi$ nor $\eta\chi$, then $\operatorname{Res}\chi$ and $\operatorname{Res}\chi'$ have no common irreducible part.
+
+  (d) Every irreducible character of $N$ occurs in $\operatorname{Res}\chi$ for some $\chi$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+relations:
+- relation: specialises
+  target: grp.induction.clifford
+  reason: This is the case of index two, with a criterion that can be read off from the character.

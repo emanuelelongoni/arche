@@ -1,0 +1,23 @@
+id: grp.finite-linear.psl
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: The degrees for the projective special linear groups
+gist: For an odd number of elements exactly one character of the full matrix group splits into halves, and the remainder
+  modulo four decides which one.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $q$ odd, and let $PSL_2(F)=SL_2(F)/\{1,-1\}$. The irreducible complex representations of $PSL_2(F)$ have the following degrees.
+
+  (a) If $q$ leaves the remainder $1$ on division by $4$: once $1$, once $q$, twice $\frac{q+1}2$, and $\frac{q-5}4$ times $q+1$ and $\frac{q-1}4$ times $q-1$.
+
+  (b) If $q$ leaves the remainder $3$: once $1$, once $q$, twice $\frac{q-1}2$, and $\frac{q-3}4$ times $q+1$ and $\frac{q-3}4$ times $q-1$.
+
+  In both cases there are $\frac{q+5}2$ irreducible representations. For $q=3$ the list is $1,3,1,1$, for $q=5$ it is $1,5,3,3,4$, and for $q=7$ it is $1,7,3,3,8,6$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.table
+  capability: read
+  reason: Know the irreducible characters of the full matrix group.

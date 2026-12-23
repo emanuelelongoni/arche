@@ -1,0 +1,28 @@
+id: grp.finite-linear.principal
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: When is a principal series representation irreducible?
+gist: Two different characters give an irreducible representation, and their order does not matter.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $G=GL_2(F)$, and let $\alpha,\beta,\gamma,\delta$ be characters of $F\setminus\{0\}$.
+
+  (a) With the representatives of [[grp.finite-linear.classes]], $I(\alpha,\beta)$ has the values
+  $$\begin{array}{c|c|c|c}a\cdot1&u_a&d_{a,b}\ (a\ne b)&m_z\ (z\notin F)\\\hline(q+1)\,\alpha(a)\beta(a)&\alpha(a)\beta(a)&\alpha(a)\beta(b)+\alpha(b)\beta(a)&0\end{array}$$
+
+  (b) The number $\langle I(\alpha,\beta),I(\gamma,\delta)\rangle_G$ is the number of the true ones among the two assertions $(\alpha,\beta)=(\gamma,\delta)$ and $(\alpha,\beta)=(\delta,\gamma)$.
+
+  (c) If $\alpha\ne\beta$, then $I(\alpha,\beta)$ is irreducible. We have $I(\alpha,\beta)\cong I(\gamma,\delta)$ if and only if $(\gamma,\delta)$ is $(\alpha,\beta)$ or $(\beta,\alpha)$. The $\frac{(q-1)(q-2)}2$ sets $\{\alpha,\beta\}$ with $\alpha\ne\beta$ give as many different irreducible representations of the degree $q+1$.
+
+  (d) $I(\alpha,\alpha)$ is a sum of two irreducible representations that are not isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.setting
+  capability: read
+  reason: Know the representations of the principal series.
+- atom: grp.finite-linear.classes
+  capability: read
+  reason: Know representatives of the conjugacy classes.

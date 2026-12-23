@@ -1,0 +1,29 @@
+id: grp.finite-linear.false-one-dimensional.witness
+kind: witness
+cluster: grp-finite-linear
+status: draft
+title: The sign of a permutation of three vectors
+gist: For the field with two elements the sign is not trivial on the triangular matrices, and so it does not occur.
+body: |-
+  Let $F$ have two elements. The group $GL_2(F)$ permutes the three nonzero vectors $e_1,e_2,e_1+e_2$. Let $\sigma(g)$ be the sign of this permutation. This is a representation of the degree $1$, so it is irreducible.
+
+  The group $F\setminus\{0\}$ has one element. So there is only one representation in the principal series, $I(1,1)$. It is induced from the trivial character of $B=\{1,u(1)\}$. The matrix $u(1)$ fixes $e_1$ and exchanges $e_2$ and $e_1+e_2$. So $\sigma(u(1))=-1$, and the restriction of $\sigma$ to $B$ is not trivial. By [[grp.chars.frobenius]] $\sigma$ does not occur in $I(1,1)$.
+
+  *What is true*
+
+  Over every finite field the representations $\pi_\theta$ of [[grp.finite-linear.cuspidal]] do not occur in the principal series. For all $F$ there are such $\theta$, since $\frac{q(q-1)}2>0$. If one allows arbitrary representations of $B$, everything occurs: an irreducible representation $V$ of a finite group occurs in the representation induced from $W$, for every irreducible part $W$ of its restriction to a subgroup, by Frobenius reciprocity.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.finite-linear.false-one-dimensional
+requires:
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Decide whether a representation occurs in an induced one.
+- atom: grp.finite-linear.cuspidal
+  capability: explain
+  reason: See the same obstacle over every finite field.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,82 @@
+id: grp.finite-linear.psl.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: Pairs under the quadratic character
+gist: The characters that are trivial on scalar matrices come in pairs with the same restriction, and one character
+  is its own partner.
+body: |-
+  *The idea*
+
+  Let $\eta$ be the character of $F\setminus\{0\}$ of the order two. The characters $\chi$ and $(\eta\circ\det)\chi$ have the same restriction to $SL_2(F)$. A character splits exactly if it is equal to its partner.
+
+  *The argument*
+
+  Let $G=GL_2(F)$ and $Z$ the group of scalar matrices. The group $F\setminus\{0\}$ is cyclic of the even order $q-1$. Let $\eta$ be its character with the values $1$ on squares and $-1$ on the other elements.
+
+  *Step 1.* The group $N=Z\cdot SL_2(F)$ is the kernel of $\eta\circ\det$, it has the index $2$ in $G$, and $N/Z\cong PSL_2(F)$. If $\det g=a^2$, then $g=(a\cdot1)(a^{-1}g)$, and $a^{-1}g$ has the determinant $1$. The determinant of an element of $N$ is a square. As $\det$ is surjective, so is $\eta\circ\det:G\to\{1,-1\}$. Finally $Z\cap SL_2(F)=\{1,-1\}$. So the irreducible characters of $PSL_2(F)$ are those of $N$ that are trivial on $Z$. By part (d) of [[grp.finite-linear.index-two]] each one occurs in $\operatorname{Res}\chi$ for an irreducible character $\chi$ of $G$. The matrices in $Z$ commute with all of $G$, so each of them acts by one scalar on the representation of $\chi$, by Schur's lemma. As a part of its restriction is trivial on $Z$, these scalars are $1$, and $Z$ acts trivially.
+
+  *Step 2.* The irreducible characters of $G$ on which $Z$ acts trivially are $1$, $\eta\circ\det$, $\operatorname{St}$, $\operatorname{St}_\eta$, the $I(\alpha,\alpha^{-1})$ with $\alpha^2\ne1$, and the $\pi_\theta$ for which $\theta$ is trivial on $F\setminus\{0\}$ and $\theta^2\ne1$. Look at the first column of the table in [[grp.finite-linear.table]]. For the first two rows the condition is $\alpha^2=1$, and so $\alpha$ is $1$ or $\eta$. In the third row it is $\beta=\alpha^{-1}$. In the fourth it is that $\theta$ is trivial on $F\setminus\{0\}$. Then $\theta(z)^{q+1}=\theta(z^{q+1})=1$, because $z^{q+1}\in F$. So $\theta^q=\theta^{-1}$, and the condition $\theta^q\ne\theta$ says that $\theta^2\ne1$.
+
+  *Step 3.* Among the $\frac{q-3}2$ characters $I(\alpha,\alpha^{-1})$ with $\alpha^2\ne1$, multiplication by $\eta\circ\det$ fixes exactly one if $4$ divides $q-1$, and none otherwise. There are $q-3$ characters $\alpha$ with $\alpha^2\ne1$, and $\alpha$ and $\alpha^{-1}$ give the same representation. By the table $(\eta\circ\det)I(\alpha,\alpha^{-1})=I(\alpha\eta,\alpha^{-1}\eta)$. As $\alpha\eta\ne\alpha$, this is equal to $I(\alpha,\alpha^{-1})$ exactly if $\alpha\eta=\alpha^{-1}$, that is, if $\alpha^2=\eta$. The characters of a cyclic group of the order $q-1$ form a cyclic group of the order $q-1$, and $\eta$ is its element of the order $2$. It is a square exactly if $4$ divides $q-1$. Then there are two solutions $\alpha$, and they are inverse to each other, because $\alpha^{-1}=\alpha\eta$ is a solution too.
+
+  *Step 4.* Among the $\frac{q-1}2$ characters $\pi_\theta$ in Step 2, multiplication by $\eta\circ\det$ fixes exactly one if $4$ divides $q+1$, and none otherwise. The characters $\theta$ that are trivial on $F\setminus\{0\}$ are those of the quotient of $E\setminus\{0\}$ by $F\setminus\{0\}$, which is cyclic of the order $q+1$. Two of them satisfy $\theta^2=1$. The other $q-1$ form pairs $\{\theta,\theta^{-1}\}$, and these correspond to the $\pi_\theta$. Let $\eta_E(z)=\eta(z^{q+1})$. This character is trivial on $F\setminus\{0\}$, because $a^{q+1}=a^2$ there. It is not trivial: if $\zeta$ generates $E\setminus\{0\}$, then $\zeta^{q+1}$ generates $F\setminus\{0\}$. So it is the element of the order $2$ in the cyclic group of these characters. By the table $(\eta\circ\det)\pi_\theta=\pi_{\theta\eta_E}$. As in Step 3 this is $\pi_\theta$ exactly if $\theta^2=\eta_E$, and this has solutions exactly if $4$ divides $q+1$. Then there are two, inverse to each other.
+
+  *Step 5.* The lists in the statement are right. By [[grp.finite-linear.index-two]] the irreducible characters of $N$ that are trivial on $Z$ are obtained as follows from the characters in Step 2: a pair of partners $\chi\ne(\eta\circ\det)\chi$ gives one character of the same degree, a character that is its own partner gives two of half the degree, and all these are different. The pairs $1,\eta\circ\det$ and $\operatorname{St},\operatorname{St}_\eta$ give the degrees $1$ and $q$. If $4$ divides $q-1$, one $I(\alpha,\alpha^{-1})$ gives twice $\frac{q+1}2$, the others give $\frac12\left(\frac{q-3}2-1\right)=\frac{q-5}4$ times $q+1$, and the $\pi_\theta$ give $\frac{q-1}4$ times $q-1$. If $4$ divides $q-3$, then $4$ divides $q+1$. The $I(\alpha,\alpha^{-1})$ give $\frac{q-3}4$ times $q+1$. One $\pi_\theta$ gives twice $\frac{q-1}2$, and the others give $\frac12\left(\frac{q-1}2-1\right)=\frac{q-3}4$ times $q-1$. The number of all characters is $4+\frac{q-5}4+\frac{q-1}4=\frac{q+5}2$ in the first case and $4+2\cdot\frac{q-3}4=\frac{q+5}2$ in the second. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.psl
+requires:
+- atom: grp.finite-linear.table
+  capability: apply
+  reason: List the characters that are trivial on the scalar matrices.
+- atom: grp.finite-linear.index-two
+  capability: apply
+  reason: Restrict them to a subgroup of index two.
+- atom: grp.extensions.new-characters-from-old
+  capability: apply
+  reason: Pass between a group and its quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $N=Z\cdot SL_2(F)$ is the kernel of $\eta\circ\det$, it has the index $2$ in $G$, and $N/Z\cong
+    PSL_2(F)$.
+  title: A subgroup of index two
+- id: s2
+  output: The irreducible characters of $G$ on which $Z$ acts trivially are $1$, $\eta\circ\det$, $\operatorname{St}$,
+    $\operatorname{St}_\eta$, the $I(\alpha,\alpha^{-1})$ with $\alpha^2\ne1$, and the $\pi_\theta$ for which $\theta$
+    is trivial on $F\setminus\{0\}$ and $\theta^2\ne1$.
+  title: Characters that are trivial on scalars
+- id: s3
+  output: Among the $\frac{q-3}2$ characters $I(\alpha,\alpha^{-1})$ with $\alpha^2\ne1$, multiplication by $\eta\circ\det$
+    fixes exactly one if $4$ divides $q-1$, and none otherwise.
+  title: Partners in the principal series
+  after:
+  - s2
+- id: s4
+  output: Among the $\frac{q-1}2$ characters $\pi_\theta$ in Step 2, multiplication by $\eta\circ\det$ fixes exactly
+    one if $4$ divides $q+1$, and none otherwise.
+  title: Partners among the cuspidal characters
+  after:
+  - s2
+- id: s5
+  output: The lists in the statement are right.
+  title: The lists
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $q$ is odd.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

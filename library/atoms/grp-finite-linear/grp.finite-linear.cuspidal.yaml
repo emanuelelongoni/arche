@@ -1,0 +1,29 @@
+id: grp.finite-linear.cuspidal
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: Cuspidal representations
+gist: The multiplicative group of the quadratic extension gives irreducible representations that do not occur in
+  the principal series.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $E\supset F$ a field with $q^2$ elements, and $G=GL_2(F)$. Let $\theta$ be a character of $E\setminus\{0\}$ with $\theta^q\ne\theta$.
+
+  (a) There is an irreducible representation $\pi_\theta$ of $G$ of the degree $q-1$ whose character has the values
+  $$\begin{array}{c|c|c|c}a\cdot1&u_a&d_{a,b}\ (a\ne b)&m_z\ (z\notin F)\\\hline(q-1)\,\theta(a)&-\theta(a)&0&-\theta(z)-\theta(z^q)\end{array}$$
+
+  (b) For two such characters $\theta,\theta'$ we have $\pi_\theta\cong\pi_{\theta'}$ if and only if $\theta'=\theta$ or $\theta'=\theta^q$. There are $\frac{q(q-1)}2$ different representations $\pi_\theta$.
+
+  (c) In $\pi_\theta$ only the vector $0$ is fixed by all elements of $U$. So $\pi_\theta$ does not occur in any $I(\alpha,\beta)$.
+
+  An irreducible representation in which only $0$ is fixed by $U$ is called *cuspidal*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.setting
+  capability: read
+  reason: Know the subgroups and the principal series.
+- atom: grp.finite-linear.classes
+  capability: read
+  reason: Know the matrices of the multiplications in the quadratic extension.

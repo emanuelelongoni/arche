@@ -1,0 +1,69 @@
+id: grp.finite-linear.unipotent.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: Split off the nilpotent part
+gist: Every matrix consists of a nilpotent and an invertible part, and this gives an equation for the unknown numbers.
+body: |-
+  *The idea*
+
+  All $q^{n^2}$ matrices are counted by the size of their nilpotent part. The unknown numbers appear in a sum from which they can be found by a subtraction.
+
+  *The argument*
+
+  Let $g_n$ be the number of invertible and $N_n$ the number of nilpotent matrices with $n$ rows and columns, with $g_0=N_0=1$.
+
+  *Step 1.* For $0\le k\le n$ there are $\frac{g_n}{g_k\,g_{n-k}}$ pairs $(W,W')$ of subspaces of $F^n$ with $F^n=W\oplus W'$ and $\dim W=k$. The group of invertible matrices permutes these pairs. Any pair can be carried to any other one, because one can prescribe the images of a basis. The matrices that fix a pair are given by an invertible map of $W$ and one of $W'$.
+
+  *Step 2.* For all $n\ge0$ we have $\frac{q^{n^2}}{g_n}=\sum_{k=0}^n\frac{N_k}{g_k}$. By [[grp.series.fitting-decomposition-of-a-linear-map]] every linear map $T$ of $F^n$ gives a pair $W=\ker T^n$, $W'=\operatorname{im}T^n$ with $F^n=W\oplus W'$ such that $T$ is nilpotent on $W$ and invertible on $W'$. Conversely, a pair with a nilpotent map of $W$ and an invertible map of $W'$ gives a linear map $T$, and for it $\ker T^n=W$ and $\operatorname{im}T^n=W'$. So by Step 1
+  $$q^{n^2}=\sum_{k=0}^n\frac{g_n}{g_k\,g_{n-k}}\,N_k\,g_{n-k}.$$
+  Divide by $g_n$.
+
+  *Step 3.* For $n\ge1$ we have $N_n=q^{n^2-n}$. By [[grp.linear.order-of-gl]] $\frac{q^{n^2}}{g_n}=\prod_{i=1}^n\frac1{1-q^{-i}}$. Call this number $a_n$, with $a_0=1$. By Step 2 for $n$ and for $n-1$
+  $$\frac{N_n}{g_n}=a_n-a_{n-1}=a_n\bigl(1-(1-q^{-n})\bigr)=a_nq^{-n}.$$
+  So $N_n=g_na_nq^{-n}=q^{n^2-n}$.
+
+  *Step 4.* The assertions on unipotent matrices hold. The map $x\mapsto x-1$ is a bijection from the unipotent to the nilpotent matrices. If $y$ is nilpotent with $y^m=0$, then $1+y$ has the inverse $1-y+y^2-\cdots\pm y^{m-1}$. An upper triangular matrix with $1$ on the diagonal has $\frac{n(n-1)}2$ free entries. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.unipotent
+requires:
+- atom: grp.series.fitting-decomposition-of-a-linear-map
+  capability: apply
+  reason: Divide a space into a nilpotent and an invertible part.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Insert the order of the group of invertible matrices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le k\le n$ there are $\frac{g_n}{g_k\,g_{n-k}}$ pairs $(W,W')$ of subspaces of $F^n$ with $F^n=W\oplus
+    W'$ and $\dim W=k$.
+  title: Pairs of subspaces
+- id: s2
+  output: For all $n\ge0$ we have $\frac{q^{n^2}}{g_n}=\sum_{k=0}^n\frac{N_k}{g_k}$.
+  title: An equation
+  after:
+  - s1
+- id: s3
+  output: For $n\ge1$ we have $N_n=q^{n^2-n}$.
+  title: The solution
+  after:
+  - s2
+- id: s4
+  output: The assertions on unipotent matrices hold.
+  title: Unipotent matrices
+  after:
+  - s3
+hypotheses:
+- hypothesis: $F$ has $q$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3

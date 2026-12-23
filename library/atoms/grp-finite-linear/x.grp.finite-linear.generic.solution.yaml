@@ -1,0 +1,45 @@
+id: x.grp.finite-linear.generic.solution
+kind: solution
+cluster: grp-finite-linear
+status: draft
+title: One value of the character
+gist: All unipotent matrices except the identity are conjugate, so the multiplicity depends on two values of the
+  character.
+body: |-
+  *The answer*
+
+  (a) The multiplicity of $\chi$ is $\frac{\chi(1)-\chi(u_1)}q$, and this is $0$ for the characters of degree $1$ and $1$ for all others.
+
+  (b) For $q=2$ the cuspidal representation has the degree $1$. The induced representation contains the cuspidal one and the Steinberg representation once each, and the trivial one not at all.
+
+  *The argument*
+
+  *Step 1.* An irreducible character $\chi$ of $G$ occurs in $\operatorname{Ind}\psi$ with the multiplicity $\frac1q(\chi(1)-\chi(u_1))$. By [[grp.chars.frobenius]] the multiplicity is $\frac1q\sum_{x\in F}\chi(u(x))\overline{\psi(x)}$. For $x\ne0$ the matrix $u(x)$ is conjugate to $u_1$, by a diagonal matrix. And $\sum_{x\ne0}\overline{\psi(x)}=-1$, because the sum over all $x$ is $0$.
+
+  *Step 2.* The multiplicity is $0$ for $\alpha\circ\det$ and $1$ for the other rows of the table. The values of $\chi(1)-\chi(u_1)$ in [[grp.finite-linear.table]] are $1-1=0$ for $\alpha\circ\det$, $q-0$ for $\operatorname{St}_\alpha$, $(q+1)-1$ for $I(\alpha,\beta)$ and $(q-1)+1$ for $\pi_\theta$. For $q\ge3$ the degrees $q$, $q+1$ and $q-1$ are greater than $1$. For $q=2$ the calculation is the same, but $\pi_\theta$ has the degree $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.finite-linear.generic
+requires:
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Compute a multiplicity in an induced representation on the subgroup.
+- atom: grp.finite-linear.table
+  capability: apply
+  reason: Read off two values for each row.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An irreducible character $\chi$ of $G$ occurs in $\operatorname{Ind}\psi$ with the multiplicity $\frac1q(\chi(1)-\chi(u_1))$.
+  title: The multiplicity
+- id: s2
+  output: The multiplicity is $0$ for $\alpha\circ\det$ and $1$ for the other rows of the table.
+  title: The four rows
+  after:
+  - s1

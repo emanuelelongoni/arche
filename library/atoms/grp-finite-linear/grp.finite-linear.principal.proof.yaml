@@ -1,0 +1,66 @@
+id: grp.finite-linear.principal.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: Sums over fixed lines
+gist: The character adds one term for each line that the matrix fixes, and the inner products follow from the orthogonality
+  of the characters of the multiplicative group.
+body: |-
+  *The idea*
+
+  A conjugate $gxg^{-1}$ lies in $B$ exactly if $x$ fixes the line $g^{-1}\langle e_1\rangle$. So the induced character is a sum over the fixed lines.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[grp.chars.induced-formula]] the value at $x$ is the sum of the values of the character of $B$ at $gxg^{-1}$ over all $g$ with $gxg^{-1}\in B$, divided by $|B|$. The $g$ in one coset $Bg$ give the same value. So there is one term for each line $L=g^{-1}\langle e_1\rangle$ with $xL=L$. The first diagonal entry of $gxg^{-1}$ is the eigenvalue $a$ of $x$ on $L$, and the second one is the eigenvalue $b$ on $F^2/L$. The term is $\alpha(a)\beta(b)$. The matrix $a\cdot1$ fixes all $q+1$ lines, $u_a$ only $\langle e_1\rangle$, $d_{a,b}$ the lines $\langle e_1\rangle$ and $\langle e_2\rangle$, and $m_z$ with $z\notin F$ no line, since it has no eigenvalue in $F$.
+
+  *Step 2.* Part (b) holds. Let $\lambda=\alpha\beta\overline\gamma\overline\delta$ and $S=\sum_{a\ne0}\lambda(a)$. By Step 1 and the sizes of the classes $|G|\cdot\langle I(\alpha,\beta),I(\gamma,\delta)\rangle$ is equal to
+  $$(q+1)^2S+(q^2-1)S+q(q+1)\cdot\frac12\sum_{a\ne b}\bigl(\alpha(a)\beta(b)+\alpha(b)\beta(a)\bigr)\overline{\bigl(\gamma(a)\delta(b)+\gamma(b)\delta(a)\bigr)}.$$
+  If one multiplies out, the four products give in pairs the same sum, by the exchange of $a$ and $b$. So half of the last sum is
+  $$\sum_{a\ne b}\bigl(\alpha\overline\gamma(a)\,\beta\overline\delta(b)+\alpha\overline\delta(a)\,\beta\overline\gamma(b)\bigr)=(q-1)^2N-2S.$$
+  Here $N$ is the number of the true assertions in (b). For this add over all pairs $a,b$ first, use that $\sum_a\chi(a)$ is $q-1$ for the trivial character $\chi$ and $0$ for the others, and subtract the terms with $a=b$. The factor of $S$ is $(q+1)^2+(q^2-1)-2q(q+1)=0$. As $|G|=q(q+1)(q-1)^2$, the inner product is $N$.
+
+  *Step 3.* Parts (c) and (d) hold. Use [[grp.extensions.character-determines-representation]]. If $\alpha\ne\beta$, then $(\alpha,\beta)\ne(\beta,\alpha)$, and $\langle I(\alpha,\beta),I(\alpha,\beta)\rangle=1$. So $I(\alpha,\beta)$ is irreducible. If $(\gamma,\delta)$ is $(\alpha,\beta)$ or $(\beta,\alpha)$, the characters are equal by Step 1, and otherwise the inner product is $0$. There are $q-1$ characters of the group $F\setminus\{0\}$, which is abelian and has $q-1$ elements. For $\alpha=\beta$ the inner product of $I(\alpha,\alpha)$ with itself is $2$. If $m_1,m_2,\ldots$ are the multiplicities of the irreducible representations in it, then $\sum m_i^2=2$. So two of them are $1$ and the others $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.principal
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Compute the values of an induced character.
+- atom: grp.finite-linear.classes
+  capability: apply
+  reason: Add over the conjugacy classes with their sizes.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Read off irreducibility and isomorphism from inner products.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Add the values of a character of a finite abelian group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The values
+- id: s2
+  output: Part (b) holds.
+  title: The inner products
+  after:
+  - s1
+- id: s3
+  output: Parts (c) and (d) hold.
+  title: The conclusions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $F$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3

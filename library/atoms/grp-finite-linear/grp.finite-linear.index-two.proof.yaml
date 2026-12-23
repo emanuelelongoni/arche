@@ -1,0 +1,70 @@
+id: grp.finite-linear.index-two.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: Half of the sum over the group
+gist: The function that is two on the subgroup and zero elsewhere is the sum of two characters.
+body: |-
+  *The idea*
+
+  The function $1+\eta$ is $2$ on $N$ and $0$ outside.
+
+  *The argument*
+
+  *Step 1.* The function $\eta\chi$ is an irreducible character, and the formula holds. The first assertion is part 2 of [[grp.extensions.new-characters-from-old]]. As $|G|=2|N|$,
+  $$\frac1{|N|}\sum_{y\in N}\chi(y)\overline{\chi'(y)}=\frac1{|G|}\sum_{g\in G}(1+\eta(g))\,\chi(g)\overline{\chi'(g)}.$$
+
+  *Step 2.* If $\eta\chi\ne\chi$, then $\operatorname{Res}\chi$ is irreducible, and otherwise it is the sum of two different irreducible characters. By Step 1 $\langle\operatorname{Res}\chi,\operatorname{Res}\chi\rangle$ is $1$ in the first case and $2$ in the second. It is the sum of the squares of the multiplicities of the irreducible parts, by [[grp.extensions.character-determines-representation]].
+
+  *Step 3.* If $\operatorname{Res}\chi=\psi_1+\psi_2$ with different irreducible $\psi_1,\psi_2$, then $\psi_1$ and $\psi_2$ have the same degree. Let $g\in G$, $g\notin N$. For a character $\psi$ of $N$ let $\psi^g(y)=\psi(gyg^{-1})$, which is an irreducible character if $\psi$ is one. As $\operatorname{Res}\chi$ is not changed by $\psi\mapsto\psi^g$, either $\psi_1^g=\psi_2$, and then the degrees are equal, or $\psi_1^g=\psi_1$. Suppose the second. By the formula in [[grp.chars.induced-formula]] $\operatorname{Res}\operatorname{Ind}\psi_1=\psi_1+\psi_1^g=2\psi_1$. By [[grp.chars.frobenius]] $\chi$ occurs in $\operatorname{Ind}\psi_1$. So $\operatorname{Res}\chi$ has only $\psi_1$ as irreducible part. This is a contradiction.
+
+  *Step 4.* Parts (c) and (d) hold. In (c) both inner products on the right side of the formula are $0$, because $\eta\chi'=\chi$ would give $\chi'=\eta\chi$. In (d) let $\psi$ be an irreducible character of $N$ and $\chi$ an irreducible part of $\operatorname{Ind}\psi$. By [[grp.chars.frobenius]] $\psi$ occurs in $\operatorname{Res}\chi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.index-two
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Restrict an induced character to the subgroup.
+- atom: grp.extensions.new-characters-from-old
+  capability: apply
+  reason: Multiply a character by one of degree one.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Read off the decomposition from inner products.
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Compare restriction and induction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\eta\chi$ is an irreducible character, and the formula holds.
+  title: The formula
+- id: s2
+  output: If $\eta\chi\ne\chi$, then $\operatorname{Res}\chi$ is irreducible, and otherwise it is the sum of two
+    different irreducible characters.
+  title: Irreducible or two parts
+  after:
+  - s1
+- id: s3
+  output: If $\operatorname{Res}\chi=\psi_1+\psi_2$ with different irreducible $\psi_1,\psi_2$, then $\psi_1$ and
+    $\psi_2$ have the same degree.
+  title: The same degree
+  after:
+  - s2
+- id: s4
+  output: Parts (c) and (d) hold.
+  title: Common parts and occurrence
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N$ has the index $2$.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,67 @@
+id: grp.finite-linear.table.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: The squares of the degrees
+gist: The sum of the squares of the degrees that are already known is the order of the group, so nothing is missing.
+body: |-
+  *The idea*
+
+  The irreducible characters in the four rows are known. It is enough to compare the sum of the squares of their degrees with $|G|$.
+
+  *The argument*
+
+  *Step 1.* Characters from different rows are different. The values at $u_1$ are $1$, $0$, $1$ and $-1$. The first and the third row differ in the degrees $1$ and $q+1$. The coincidences within a row, and the numbers, are given in [[grp.finite-linear.principal]], [[grp.finite-linear.steinberg]] and [[grp.finite-linear.cuspidal]].
+
+  *Step 2.* Every irreducible character of $G$ is in the table. The sum of the squares of the degrees of the characters in the table is
+  $$(q-1)+(q-1)q^2+\frac{(q-1)(q-2)}2(q+1)^2+\frac{q(q-1)}2(q-1)^2=\frac{q-1}2\,(2q^3-2q)=q(q-1)^2(q+1).$$
+  This is $|G|$. By [[grp.extensions.permutation-character]] the sum over all irreducible characters is $|G|$ as well. The number of the characters is $2(q-1)+\frac{(q-1)(q-2)}2+\frac{q(q-1)}2=q^2-1$.
+
+  *Step 3.* An irreducible representation is cuspidal if and only if it does not occur in the principal series. The characters $\alpha\circ\det$ and $\operatorname{St}_\alpha$ occur in $I(\alpha,\alpha)$, and the third row consists of members of the principal series. If an irreducible representation occurs in $I(\alpha,\beta)$, then by [[grp.chars.frobenius]] its restriction to $B$ contains a character that is trivial on $U$, and so it is not cuspidal. The $\pi_\theta$ are cuspidal and do not occur, by [[grp.finite-linear.cuspidal]]. $\blacksquare$
+
+  *Remarks*
+
+  As a check, the columns of $1$ and of $u_1$ have to be orthogonal. The products of the values have the sum
+  $$(q-1)+0+\frac{(q-1)(q-2)}2(q+1)-\frac{q(q-1)}2(q-1)=\frac{q-1}2\bigl(2+(q^2-q-2)-(q^2-q)\bigr)=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.table
+requires:
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Translate occurrence in the principal series.
+- atom: grp.finite-linear.principal
+  capability: apply
+  reason: Take the irreducible principal series with their number.
+- atom: grp.finite-linear.steinberg
+  capability: apply
+  reason: Take the characters of the degrees one and q.
+- atom: grp.finite-linear.cuspidal
+  capability: apply
+  reason: Take the cuspidal characters with their number.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: Use that the squares of all degrees have the order of the group as their sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Characters from different rows are different.
+  title: No further coincidences
+- id: s2
+  output: Every irreducible character of $G$ is in the table.
+  title: Nothing is missing
+  after:
+  - s1
+- id: s3
+  output: An irreducible representation is cuspidal if and only if it does not occur in the principal series.
+  title: Cuspidal representations
+  after:
+  - s2

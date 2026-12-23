@@ -1,0 +1,22 @@
+id: grp.finite-linear.unipotent
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: Counting unipotent matrices
+gist: The number of nilpotent matrices of a given size over a finite field is a power of the number of elements.
+body: |-
+  Let $F$ be a finite field with $q$ elements and $n\ge1$. A matrix $x$ with $n$ rows and columns over $F$ is *unipotent* if $x-1$ is nilpotent.
+
+  There are exactly $q^{n^2-n}$ nilpotent matrices with $n$ rows and columns over $F$, and as many unipotent ones. All unipotent matrices are invertible. Their number is the square of the number $q^{n(n-1)/2}$ of the upper triangular matrices with all diagonal entries equal to $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.order-of-gl
+  capability: read
+  reason: Know the order of the group of invertible matrices.
+relations:
+- relation: confusable-with
+  target: grp.linear.complete-flag-count-by-dimension
+  reason: Here all unipotent matrices are counted, there the complete flags that some of them fix.

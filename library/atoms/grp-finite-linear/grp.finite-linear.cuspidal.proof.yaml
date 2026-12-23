@@ -1,0 +1,98 @@
+id: grp.finite-linear.cuspidal.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: A difference of two induced characters
+gist: Two induced representations are known only by their characters, but the difference of these has norm one,
+  and so it is the character of a representation.
+body: |-
+  *The idea*
+
+  The function in the table is $\operatorname{Ind}\omega-\operatorname{Ind}\theta$ for a character $\omega$ of the abelian group $ZU$ and the character $\theta$ of the abelian group $K$ of all matrices $m_z$. An integer combination of characters with the norm $1$ and a positive value at $1$ is an irreducible character.
+
+  *The argument*
+
+  Let $K=\{m_z:z\in E\setminus\{0\}\}$, a subgroup of $G$ with $q^2-1$ elements. It contains $Z$, because $m_a=a\cdot1$ for $a\in F$. Let $\psi$ be a character of the additive group $F$ that is not trivial. As $|F|>1$, there is one. Let $\omega(a\,u(x))=\theta(a)\psi(x)$. This is a character of the group $ZU$, which has $q(q-1)$ elements.
+
+  *Step 1.* The function $\operatorname{Ind}_{ZU}^G\omega-\operatorname{Ind}_K^G\theta$ has the values in the table. We use [[grp.chars.induced-formula]]. For $x=a\cdot1$ the values of the two induced characters are $[G:ZU]\,\theta(a)=(q^2-1)\theta(a)$ and $[G:K]\,\theta(a)=(q^2-q)\theta(a)$. Let $x=u_a$. The conjugates of $u_a$ in $ZU$ are the matrices $a\,u(y)$ with $y\ne0$. The $g$ with $gxg^{-1}=a\,u(y)$ form a coset of the centraliser of $u_a$, which has $q(q-1)=|ZU|$ elements. So the first value is $\theta(a)\sum_{y\ne0}\psi(y)=-\theta(a)$. No conjugate of $u_a$ lies in $K$, because the elements of $K$ outside $Z$ have no eigenvalue in $F$. So the second value is $0$. No conjugate of $d_{a,b}$ with $a\ne b$ lies in $ZU$ or in $K$, and both values are $0$. Let $x=m_z$ with $z\notin F$. It has no conjugate in $ZU$. Its conjugates in $K$ are $m_z$ and $m_{z^q}$, by [[grp.finite-linear.classes]]. Each belongs to $q^2-1=|K|$ elements $g$. So the second value is $\theta(z)+\theta(z^q)$.
+
+  *Step 2.* Let $\theta,\theta'$ be characters of $E\setminus\{0\}$, and let $\chi_\theta,\chi_{\theta'}$ be the functions with the values in the table; then $\langle\chi_\theta,\chi_{\theta'}\rangle_G$ is the number of the true ones among the assertions $\theta'=\theta$ and $\theta'=\theta^q$. Let $M$ be this number, and $S=\sum_{a\in F,a\ne0}\theta(a)\overline{\theta'(a)}$. With the sizes of the classes $|G|\cdot\langle\chi_\theta,\chi_{\theta'}\rangle$ is equal to
+  $$(q-1)^2S+(q^2-1)S+q(q-1)\cdot\frac12\sum_{z\in E\setminus F}\bigl(\theta(z)+\theta(z^q)\bigr)\overline{\bigl(\theta'(z)+\theta'(z^q)\bigr)}.$$
+  The same sum over all $z\ne0$ in $E$ is $2(q^2-1)M$. Indeed, multiply out. The products $\theta\overline{\theta'}$ and $\theta^q\overline{\theta'^q}$ have the same sum, because $z\mapsto z^q$ permutes the elements of $E$, and so have $\theta^q\overline{\theta'}$ and $\theta\overline{\theta'^q}$, as $z^{q^2}=z$. The part with $z\in F$ is $4S$, because $z^q=z$ there. So the last term is $q(q-1)\bigl((q^2-1)M-2S\bigr)$. The factor of $S$ is $(q-1)^2+(q^2-1)-2q(q-1)=0$. As $|G|=q(q-1)(q^2-1)$, the inner product is $M$.
+
+  *Step 3.* Part (a) holds, and so does the first sentence of (b). By Step 1 $\chi_\theta$ is a combination $\sum_im_i\chi_i$ of the irreducible characters of $G$ with integers $m_i$. As $\theta^q\ne\theta$, Step 2 gives $\sum m_i^2=\langle\chi_\theta,\chi_\theta\rangle=1$. So $\chi_\theta=\chi_i$ or $\chi_\theta=-\chi_i$ for one $i$, and $\chi_\theta(1)=q-1>0$ excludes the second case. Two irreducible characters are equal exactly if their inner product is not $0$. Use Step 2 again.
+
+  *Step 4.* There are $\frac{q(q-1)}2$ different $\pi_\theta$. The group $E\setminus\{0\}$ is abelian and has $q^2-1$ elements, so it has $q^2-1$ characters. It is cyclic. We have $\theta^q=\theta$ exactly if $\theta(z^{q-1})=1$ for all $z$, that is, if $\theta(\zeta)^{q-1}=1$ for a generator $\zeta$. This holds for $q-1$ characters, as $q-1$ divides $q^2-1$. The other $q^2-q$ characters are divided into pairs $\{\theta,\theta^q\}$, since $\theta^{q^2}=\theta$.
+
+  *Step 5.* Part (c) holds. The dimension of the space of the vectors fixed by $U$ is $\frac1q\sum_{x\in F}\chi_\theta(u(x))$. For $x\ne0$ the matrix $u(x)$ is conjugate to $u_1$. So the sum is $(q-1)-(q-1)=0$. If $\pi_\theta$ occurred in $I(\alpha,\beta)$, then by [[grp.chars.frobenius]] its restriction to $B$ would contain a character of the degree $1$ that is trivial on $U$. So there would be a vector different from $0$ that is fixed by $U$. $\blacksquare$
+
+  *Remarks*
+
+  The character $\pi_\theta$ does not depend on the choice of $\psi$. The proof does not give a space on which $\pi_\theta$ lives. The Weil representation does this, by operators on the functions on $E$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.cuspidal
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Compute the values of two induced characters.
+- atom: grp.finite-linear.classes
+  capability: apply
+  reason: Know centralisers, coincidences and sizes of the classes.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Write characters as combinations of irreducible ones.
+- atom: grp.chars.frobenius
+  capability: apply
+  reason: Translate occurrence in an induced representation.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Add the values of a character of a finite abelian group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $\operatorname{Ind}_{ZU}^G\omega-\operatorname{Ind}_K^G\theta$ has the values in the table.
+  title: Two induced characters
+- id: s2
+  output: Let $\theta,\theta'$ be characters of $E\setminus\{0\}$, and let $\chi_\theta,\chi_{\theta'}$ be the functions
+    with the values in the table; then $\langle\chi_\theta,\chi_{\theta'}\rangle_G$ is the number of the true ones
+    among the assertions $\theta'=\theta$ and $\theta'=\theta^q$.
+  title: Inner products
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds, and so does the first sentence of (b).
+  title: The representation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There are $\frac{q(q-1)}2$ different $\pi_\theta$.
+  title: How many
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: No fixed vectors
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\theta^q\ne\theta$.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $F$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5

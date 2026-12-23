@@ -1,0 +1,26 @@
+id: grp.finite-linear.classes
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: The conjugacy classes of invertible two by two matrices
+gist: A matrix that is not scalar is determined up to conjugation by its characteristic polynomial, and this polynomial
+  can factor in three ways.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $E$ a field with $q^2$ elements that contains $F$, and $G=GL_2(F)$. Choose a basis of the $F$-vector space $E$. For $z\in E$, $z\ne0$, let $m_z\in G$ be the matrix of the multiplication by $z$. For $a,b\in F$, not $0$, let
+  $$a\cdot1=\begin{pmatrix}a&0\\0&a\end{pmatrix},\qquad u_a=\begin{pmatrix}a&1\\0&a\end{pmatrix},\qquad d_{a,b}=\begin{pmatrix}a&0\\0&b\end{pmatrix}.$$
+
+  Every element of $G$ is conjugate to a matrix from exactly one of the following families.
+
+  (a) $a\cdot1$. There are $q-1$ classes, each with $1$ element.
+
+  (b) $u_a$. There are $q-1$ classes, each with $q^2-1$ elements.
+
+  (c) $d_{a,b}$ with $a\ne b$. Here $d_{a,b}$ and $d_{b,a}$ are conjugate, and there are no other coincidences. So there are $\frac{(q-1)(q-2)}2$ classes, each with $q(q+1)$ elements.
+
+  (d) $m_z$ with $z\in E$, $z\notin F$. Here $m_z$ and $m_{z^q}$ are conjugate, and there are no other coincidences. So there are $\frac{q(q-1)}2$ classes, each with $q(q-1)$ elements.
+
+  Together there are $q^2-1$ classes. We have $\det m_z=z^{q+1}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

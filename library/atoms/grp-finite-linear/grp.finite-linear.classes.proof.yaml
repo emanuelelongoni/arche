@@ -1,0 +1,64 @@
+id: grp.finite-linear.classes.proof
+kind: proof
+cluster: grp-finite-linear
+status: draft
+title: A vector that is not an eigenvector
+gist: A matrix that is not scalar moves some vector out of its line, and in the basis that arises only the characteristic
+  polynomial is visible.
+body: |-
+  *The idea*
+
+  If $v$ is not an eigenvector of $x$, then $v,xv$ is a basis, and the matrix of $x$ in this basis has only the coefficients of the characteristic polynomial as entries.
+
+  *The argument*
+
+  *Step 1.* Two matrices $x,y$ with two rows over $F$ that are not scalar are conjugate under $G$ if and only if they have the same characteristic polynomial. If every nonzero vector is an eigenvector of $x$, then the eigenvalues of $e_1$, $e_2$ and $e_1+e_2$ are equal, and $x$ is scalar. So there is $v$ such that $v,xv$ is a basis. Let $X^2-tX+n$ be the characteristic polynomial. Then $x(xv)=t\,xv-n\,v$. So $x$ is conjugate to the matrix with the columns $(0,1)$ and $(-n,t)$. The converse is clear.
+
+  *Step 2.* The four families contain every class, and there are only the coincidences that are named. Let $x\in G$ not be scalar, with the characteristic polynomial $P$. If $P=(X-a)^2$, then $x$ is conjugate to $u_a$ by Step 1. If $P=(X-a)(X-b)$ with $a\ne b$, then $x$ is conjugate to $d_{a,b}$. Otherwise $P$ is irreducible, because it has the degree $2$ and no root in $F$. An irreducible polynomial of degree $2$ over $F$ has a root $z$ in the field $E$ with $q^2$ elements, and its roots are $z$ and $z^q$, which are different. The matrix $m_z$ satisfies $P(m_z)=m_{P(z)}=0$. It is not scalar, and so $P$ is its characteristic polynomial. So $x$ is conjugate to $m_z$, and $\det m_z=z\cdot z^q$. Conversely, for $z\in E$, $z\notin F$, the polynomial $(X-z)(X-z^q)$ is not changed by $y\mapsto y^q$, so it has coefficients in $F$, and it has no root in $F$. So it is the characteristic polynomial of $m_z$. The coincidences are those of the polynomials: $a$, or $\{a,b\}$, or $\{z,z^q\}$ is determined by $P$. For $z\in F$ we have $\det m_z=z^2=z^{q+1}$ too.
+
+  *Step 3.* The centralisers of $u_a$, $d_{a,b}$ with $a\ne b$ and $m_z$ with $z\notin F$ have the orders $q(q-1)$, $(q-1)^2$ and $q^2-1$. Let $x$ not be scalar and $v,xv$ a basis. If $y$ commutes with $x$ and $yv=sv+t\,xv$ with $s,t\in F$, then $y$ and $s+tx$ agree on $v$ and on $xv$. So $y=s+tx$. Hence the centraliser consists of the $q^2$ matrices $s+tx$ that are invertible. For $x=u_a$ they are those with $s+ta\ne0$, and there are $q^2-q$. For $x=d_{a,b}$ they are those with $s+ta\ne0$ and $s+tb\ne0$. As $(s,t)\mapsto(s+ta,s+tb)$ is bijective, there are $(q-1)^2$. For $x=m_z$ the matrices are $m_{s+tz}$, and all of them but $0$ are invertible.
+
+  *Step 4.* The numbers in the statement are right. By [[grp.linear.order-of-gl]] $|G|=(q^2-1)(q^2-q)=q(q-1)^2(q+1)$. The size of a class is this number divided by the order of the centraliser: $q^2-1$, $q(q+1)$ and $q(q-1)$. By Step 2 there are $q-1$ scalar classes, $q-1$ classes of the $u_a$, as many classes in (c) as sets $\{a,b\}$, and $\frac{q^2-q}2$ classes in (d). The sum is
+  $$2(q-1)+\frac{(q-1)(q-2)}2+\frac{q(q-1)}2=(q-1)(2+q-1)=q^2-1.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.finite-linear.classes
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Divide the order of the group by the order of a centraliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two matrices $x,y$ with two rows over $F$ that are not scalar are conjugate under $G$ if and only if they
+    have the same characteristic polynomial.
+  title: The characteristic polynomial is enough
+- id: s2
+  output: The four families contain every class, and there are only the coincidences that are named.
+  title: The four families
+  after:
+  - s1
+- id: s3
+  output: The centralisers of $u_a$, $d_{a,b}$ with $a\ne b$ and $m_z$ with $z\notin F$ have the orders $q(q-1)$,
+    $(q-1)^2$ and $q^2-1$.
+  title: The centralisers
+  after:
+  - s1
+- id: s4
+  output: The numbers in the statement are right.
+  title: The numbers
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $F$ has $q$ elements.
+  used_in:
+  - s2
+  - s3
+  - s4

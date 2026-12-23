@@ -11,7 +11,7 @@ body: |-
 
   Then in every round $i\le s-1$, so that $b$ is defined. The procedure stops after at most $s-1$ rounds, and at the end $R^2\equiv a\pmod p$.
 
-  If $p\equiv3\pmod4$, then $s=1$ and there is no round: $a^{(p+1)/4}$ is a square root of $a$. In general half of the numbers $1,\ldots,p-1$ can serve as $z$. The method is due to Tonelli and Shanks.
+  If $p\equiv3\pmod4$, then $s=1$ and there is no round: $a^{(p+1)/4}$ is a square root of $a$. In general half of the numbers $1,\ldots,p-1$ can serve as $z$ [[nt.reciprocity.half]]. The method is due to Tonelli and Shanks.
 
   For $p=13$ we have $s=2$ and $m=3$. Take $z=2$, so $c=8$, and $a=10$. The start is $R=10^2\equiv9$ and $t=10^3\equiv-1$. Then $i=1$ and $b=c=8$. The new values are $R=72\equiv7$ and $t=-64\equiv1$. Indeed $7^2=49\equiv10$.
 source:
@@ -22,3 +22,6 @@ requires:
 - atom: nt.reciprocity.euler-criterion
   capability: read
   reason: Know what a nonresidue is and how a power recognises it.
+- atom: nt.reciprocity.half
+  capability: recognise
+  reason: See how many choices of $z$ there are.

@@ -66,3 +66,11 @@ hypotheses:
 - hypothesis: gcd(a,n) = 1, in (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Computation/AksIdentity.lean
+  declaration: Arche.Lessons.Computation.AksIdentity.aks_identity
+  scope: Both parts in (Z/n)[X] for all integers a, and the consequence that one a coprime to n decides whether
+    n is prime. The prime case compares coefficients; the composite case shows that q^k does not divide the binomial
+    coefficient (n choose q) by the two formulas of the prose (step_two), and that the coefficients of X^q differ
+    for every prime factor q (step_three). The remark on the cost of computing all coefficients and the example
+    n = 4 are not formalised.

@@ -36,6 +36,9 @@ requires:
 - atom: ring.poly.root-bound
   capability: apply
   reason: Bound the number of roots by the degree, once in $X$ and once in $Y$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Count the powers of $\zeta$ by the classes of their exponents.
 - atom: nt.computation.aks-exponents
   capability: apply
   reason: Pass from linear factors to their products with part (b).
@@ -82,3 +85,10 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Computation/AksCounting.lean
+  declaration: Arche.Lessons.Computation.AksCounting.aks_counting
+  scope: Both parts, for an arbitrary set H of positive integers, finite or infinite, and t the number of classes
+    in Z/r that meet H. The values f_T(zeta) are different, not 0, and 2^s in number; two congruent elements m1
+    > m2 of H give 2^s < m1. The lemmas step_one to step_five are the steps of the prose; the bound for the number
+    of roots is Mathlib's.

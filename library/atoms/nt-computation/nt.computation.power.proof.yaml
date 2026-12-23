@@ -55,3 +55,13 @@ hypotheses:
 - hypothesis: the powers of a up to n are different from each other and from all later powers
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Computation/Power.lean
+  declaration: Arche.Lessons.Computation.Power.power
+  scope: Both parts, for an arbitrary semigroup, with powers defined for exponents n >= 1 because there is no neutral
+    element. (a) The procedure runs on the list of the binary digits after the first one and counts squarings and
+    other multiplications separately; the value is a^n, k is the floor of log_2 n, there are k squarings and at
+    most k other products, and at most 2 log_2 n in all; existence of the digits is proved too. (b) A sequence of
+    multiplications starts with a alone and each new element is a product of two found before; the exponents lie
+    between 1 and 2^j, and log_2 n is a lower bound under the assumption of the prose on the powers. The steps are
+    step_one, step_two and power_b_range. The example n = 13 is included.

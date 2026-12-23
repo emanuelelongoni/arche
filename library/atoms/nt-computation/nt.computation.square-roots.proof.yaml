@@ -71,3 +71,12 @@ hypotheses:
 - hypothesis: m is odd
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Computation/SquareRoots.lean
+  declaration: Arche.Lessons.Computation.SquareRoots.squareRoots
+  scope: The procedure is defined as in the statement, with i the least exponent and b = c^(2^(s−i−1)), and computes
+    in ℤ/p. There is a number N ≤ s−1 of rounds with t ≠ 1 before each round and t = 1 after the last; in every
+    round i exists and is at most s−1, the numbers i decrease strictly, and at the end R² = a. The four steps of
+    the prose are followed, with Euler's criterion from Mathlib as the cited input. The case p ≡ 3 mod 4 (threeModFour),
+    the count of the nonsquares (halfNonsquares, by the sum of the quadratic character, which the prose does not
+    prove) and the example p = 13 (example_thirteen) are separate theorems. Running time is not treated.

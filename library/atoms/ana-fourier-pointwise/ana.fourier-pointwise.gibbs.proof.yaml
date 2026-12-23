@@ -18,7 +18,7 @@ body: |-
   $$J_N-\frac1{2N+1}=S_Nw\Bigl(\frac1{2N+1}\Bigr)\le\max_xS_Nw(x)\le\max\bigl(\tfrac12,J_N\bigr).$$
   Substitute $u=(2N+1)\pi t$ to get
   $$J_N=\frac1\pi\int_0^\pi\frac{\sin u}{(2N+1)\sin\frac u{2N+1}}\,du.$$
-  For $N\to\infty$ the function under the integral tends to $\frac{\sin u}u$ uniformly on $(0,\pi]$, because $\frac{\sin v}v\to1$ for $v\to0$. So $J_N\to G$. By (c) we have $G>\frac12$, and both bounds for the maximum tend to $G$.
+  For $N\to\infty$ the function under the integral tends to $\frac{\sin u}u$ uniformly on $(0,\pi]$, because $\frac{\sin v}v\to1$ for $v\to0$. So $J_N\to G$. By (c) we have $G>\frac12$, and both bounds for the maximum tend to $G$. Let $N$ be so large that the maximum is greater than $\frac12$, and let it be attained at $x\in[0,1)$. Then $0<x<\frac12$ and $J_N-\frac1{2N+1}\le S_Nw(x)\le J_N-x$. So $x\le\frac1{2N+1}$.
 
   *Step 3.* Part (c) holds. For $u\ge0$ we have $\sin u\ge u-\frac{u^3}6+\frac{u^5}{120}-\frac{u^7}{5040}$. Divide by $u$ and integrate:
   $$G\ge1-\frac{\pi^2}{18}+\frac{\pi^4}{600}-\frac{\pi^6}{35280}>0.58.$$
@@ -54,3 +54,14 @@ steps:
   title: The number G
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Gibbs.lean
+  declaration: Arche.Lessons.FourierPointwise.Gibbs.gibbs
+  scope: 'Parts (a), (b), (c) for the sawtooth function w: the formula for the partial sums and the limit w(x) at
+    every real x, the limit G at 1/(2N+1), the maximum over all real x (attained for every N, as IsGreatest) with
+    the limit G, and G > 0.58; also w < 1/2. As in the prose: integration by parts for the coefficients, Dini''s
+    condition with exponent 1 at the points that are not integers, S_N w(x) as the integral of the kernel minus
+    x, the substitution u = (2N+1)πt with the uniform estimate by v/sin v → 1, and the polynomial of degree 7 under
+    the sine, which is proved by repeated integration of signs. The closing remark is included: for all large N
+    some value is above 0.58, and every maximum in [0,1) lies in (0, 1/(2N+1)]. For N = 1 this is false: theorem
+    first_sum_small shows S_1 w < 0.32 everywhere.'

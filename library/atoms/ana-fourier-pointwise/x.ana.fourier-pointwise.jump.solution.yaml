@@ -42,3 +42,13 @@ steps:
   title: The size of the overshoot
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Jump.lean
+  declaration: Arche.Lessons.FourierPointwise.Jump.jump
+  scope: 'For real c and L, g real with |g(x)-g(y)| ≤ L|x-y| on [c,c+1], f of period 1 with f = g on (c,c+1) and
+    any complex values on c+ℤ, J = g(c)-g(c+1): the partial sums at c+1/(2N+1) tend to g(c)+(G-1/2)J, g(c) is the
+    limit of f from the right, and for J > 0 their real part exceeds g(c)+0.08J for all large N. As in the solution:
+    the continuous periodic rest h with the Lipschitz constant L+|J| (added over the intervals between points of
+    c+ℤ), equality outside a countable set, the certified theorem on absolute convergence with exponent 1 for h,
+    and the certified Gibbs theorem for the sawtooth function. The translation of the partial sums by c is obtained
+    from the integral formula of the kernel theorem.'

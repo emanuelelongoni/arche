@@ -40,3 +40,13 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/FalseHalf.lean
+  declaration: Arche.Lessons.FourierPointwise.FalseHalf.falseHalf
+  scope: 'The negation of the claim, for all f with period 1 and all real L. The theorem `witness` in the same file
+    states the facts about the function f = Σ 2^(-k) e_{2^k} P_k of the text: period 1, |f(x) - f(y)| ≤ 90|x - y|^(1/2)
+    for all real x, y, and the |f̂(n)| are not summable. Steps as in the prose: Shapiro''s polynomials with coefficients
+    1 or -1 and |P_k|² + |Q_k|² = 2^(k+1), the formula p''(x) = 2πin ∫ p(x-t)e_n(t)F_n(t)dt with Fejér''s kernel,
+    the coefficients of absolute value 2^(-k) in the block 2^k ≤ n < 2^(k+1), and the two geometric series split
+    at 2^k ≤ 1/|x - y|. The bound for p'' is stated for the differences |p(x) - p(y)|. The closing remark under
+    "What is true" is the certificate of ana.fourier-pointwise.absolutely.'

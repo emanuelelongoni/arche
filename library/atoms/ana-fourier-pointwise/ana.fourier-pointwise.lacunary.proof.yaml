@@ -59,3 +59,14 @@ hypotheses:
 - hypothesis: the frequencies grow at least by the factor q
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Lacunary.lean
+  declaration: Arche.Lessons.FourierPointwise.Lacunary.lacunary
+  scope: 'For every real q > 1 there is one C such that for all sequences of integers λ_k ≥ 1 with λ_{k+1} ≥ qλ_k
+    and all continuous f with period 1 whose coefficients vanish at every integer that is not a λ_k: |f| has a largest
+    value |f(x₀)|, Σ_k |f̂(λ_k)| converges and is at most C|f(x₀)|, the family of all |f̂(n)| is summable, and S_N
+    f → f uniformly. Steps as in the prose: the number r of classes, the Riesz product (from the certificate of
+    ana.fourier-pointwise.riesz-products) for an arbitrary finite set of indices in one class, the test integral
+    with u_k = c_k/|c_k|, and the averages σ_N f with C = 2r. The bound max|σ_N f| ≤ max|f| is proved from the kernel
+    identities in the certificate of ana.fourier.fejer. The averages are used in the form with the weights 1 - |n|/N.
+    The name "Sidon set" is only terminology and has no counterpart.'

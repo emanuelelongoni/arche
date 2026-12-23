@@ -50,3 +50,11 @@ steps:
   title: The partial sums at zero
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/FejerPolynomials.lean
+  declaration: Arche.Lessons.FourierPointwise.FejerPolynomials.divergence
+  scope: 'There is a continuous function ℝ → ℂ of period 1 whose partial sums at 0 are unbounded, so they have no
+    limit. As in the prose: the polynomials Q_n with |Q_n| ≤ 2π by part (d) of the kernel theorem, Q_n(0) = 0 and
+    the harmonic sum as the middle partial sum, f = Σ Q_{n_j}/j² with n_j = 2^(j³), coefficients term by term by
+    dominated convergence, and S_{2n_j}f(0) ≥ j log 2. The function has complex values; the sequence is counted
+    from j = 0 with j+1 in place of j. Independent of the certificate by uniform boundedness.'

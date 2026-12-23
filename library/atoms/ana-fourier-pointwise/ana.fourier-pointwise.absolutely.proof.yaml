@@ -48,3 +48,13 @@ hypotheses:
 - hypothesis: the exponent is greater than one half
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Absolutely.lean
+  declaration: Arche.Lessons.FourierPointwise.Absolutely.absolutely
+  scope: 'For every f : ℝ → ℂ with period 1 and all real L and α > 1/2 (also α > 1) with |f(x) - f(y)| ≤ L|x - y|^α
+    for all x, y: the family of the |f̂(n)| over ℤ is summable, and S_N f → f uniformly on ℝ, with the coefficients
+    as integrals over [0,1] and the symmetric partial sums. Steps as in the prose: the difference of the translates
+    by ±h with h = 2^(-m-2) has the coefficients 2i sin(2πnh) f̂(n), Parseval''s equation bounds the square sum
+    over B_m, Cauchy–Schwarz and a geometric series give the sum of all blocks. Of the size of B_m only the bound
+    |B_m| ≤ 2^m is proved and used. Parseval''s equation and "absolute convergence implies uniform convergence"
+    come from the certificates of ana.fourier.parseval and ana.fourier.smooth.'

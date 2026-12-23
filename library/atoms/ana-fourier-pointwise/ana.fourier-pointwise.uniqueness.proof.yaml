@@ -68,3 +68,13 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Uniqueness.lean
+  declaration: Arche.Lessons.FourierPointwise.Uniqueness.uniqueness
+  scope: 'For an arbitrary family of complex numbers c_n (n ∈ ℤ): if the symmetric partial sums tend to 0 at every
+    real x, all c_n are 0. If two such series have at every x the same limit s(x), for any function s, their coefficients
+    agree. Steps as in the prose: |c_n| + |c_{-n}| → 0 by dominated convergence for g_n along a subsequence, the
+    continuous function F with the series Σ A_n(x)/(4π²n²), its second differences by part (a) of ana.fourier-pointwise.second-differences
+    (imported) and the symmetry h → -h, and part (b); then c_0 = a = 0 since the periodic side is bounded, and integration
+    term by term. The integration term by term uses dominated convergence with the constant bounds of the uniformly
+    convergent series.'

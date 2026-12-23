@@ -1,0 +1,35 @@
+id: grp.symmetric.submodule.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Two numbers in one row and one column
+gist: If two numbers stand in one row of one numbering and in one column of the other, the alternating sum is zero.
+body: |-
+  *The idea*
+
+  If $i$ and $j$ are in one row of $s$ and in one column of $t$, then the transposition $\tau=(i\,j)$ fixes $\{s\}$ and belongs to $C_t$. So the members for $\pi$ and $\pi\tau$ in $k_t\{s\}$ cancel.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $k_t\{s\}\ne0$. Then the numbers of each row of $s$ lie in different columns of $t$. So the numbers of the first $i$ rows of $s$ occur at most $i$ times in each column of $t$. Move the numbers within the columns of $t$ upwards, such that these numbers lie in the first $i$ rows. This gives $\mu_1+\cdots+\mu_i\le\lambda_1+\cdots+\lambda_i$. If $\lambda=\mu$, one can choose, beginning with the first row, a $\pi\in C_t$ for which the numbers of each row of $s$ are in the same row of $\pi t$: the $\lambda_1$ numbers of the first row lie in the $\lambda_1$ different columns, so move each of them to the top of its column, and go on with the other rows. So $\{s\}=\pi\{t\}$ and $k_t\{s\}=k_t\pi\{t\}=\operatorname{sgn}(\pi)e_t$.
+
+  *Step 2.* Part (b) holds. Let $u\in U$ and $t$ be a numbering of $\lambda$. By (a) $k_tu=ce_t$ with $c\in K$. If $c\ne0$ for some $u$ and $t$, then $e_t\in U$, and so $S^\lambda\subseteq U$. Otherwise $k_tu=0$ for all $u,t$. As $\langle\pi x,y\rangle=\langle x,\pi^{-1}y\rangle$, we get $\langle u,e_t\rangle=\langle u,k_t\{t\}\rangle=\langle k_tu,\{t\}\rangle=0$. So $U\subseteq(S^\lambda)^\perp$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.submodule
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Numbers in rows and columns
+- id: s2
+  output: Part (b) holds.
+  title: Invariant subspaces
+  after:
+  - s1

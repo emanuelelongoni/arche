@@ -1,0 +1,22 @@
+id: grp.symmetric.schur-weyl
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: Schur–Weyl duality
+gist: On a tensor power, the permutations of the factors and the linear maps that act equally on all factors determine
+  each other.
+body: |-
+  Let $V$ be a vector space of finite dimension over a field $K$ of characteristic $0$, and $n\ge1$. The group $S_n$ acts on $V^{\otimes n}$ by exchanging the factors, and $g\in\mathrm{GL}(V)$ acts by $g\otimes\cdots\otimes g$. Let $A$ be the image of $K[S_n]$ in $\operatorname{End}(V^{\otimes n})$ and $B$ the subspace spanned by all $g\otimes\cdots\otimes g$ with $g\in\mathrm{GL}(V)$.
+
+  Then $B$ is the set of all linear maps that commute with $A$, and $A$ is the set of all linear maps that commute with $B$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.double-centraliser
+  capability: read
+  reason: Know the double centraliser theorem.
+- atom: ring.noncomm.semisimple
+  capability: read
+  reason: Know semisimple modules.

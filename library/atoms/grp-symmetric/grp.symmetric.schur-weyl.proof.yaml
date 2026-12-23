@@ -1,0 +1,51 @@
+id: grp.symmetric.schur-weyl.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Symmetric tensors are sums of powers
+gist: Maps that commute with all permutations are symmetric tensors of maps, and these are combinations of powers
+  of invertible maps.
+body: |-
+  *The idea*
+
+  We have $\operatorname{End}(V^{\otimes n})=\operatorname{End}(V)^{\otimes n}$, and $S_n$ acts on it by exchanging the factors.
+
+  *The argument*
+
+  *Step 1.* The maps that commute with $A$ are the symmetric elements of $E^{\otimes n}$, where $E=\operatorname{End}(V)$. For $\sigma\in S_n$ the map $\sigma(a_1\otimes\cdots\otimes a_n)\sigma^{-1}$ is the tensor with the factors $a_i$ exchanged according to $\sigma$.
+
+  *Step 2.* Every symmetric element of $E^{\otimes n}$ is a combination of elements $g\otimes\cdots\otimes g$ with $g\in\mathrm{GL}(V)$. Suppose that a linear function $\ell$ on the space of the symmetric elements is $0$ on all these powers. Let $a_1,\ldots,a_N$ be a basis of $E$. Then $P(x)=\ell\bigl((\sum x_ia_i)^{\otimes n}\bigr)$ is a polynomial in $x_1,\ldots,x_N$ with $P(x)\det(\sum x_ia_i)=0$ for all $x\in K^N$. As $K$ is infinite and the determinant is not the zero polynomial, $P=0$. The coefficients of $P$ are the values of $\ell$ on the sums of all different rearrangements of $a_{i_1}\otimes\cdots\otimes a_{i_n}$. These span the space of the symmetric elements, so $\ell=0$.
+
+  *Step 3.* The second claim holds. By [[ring.noncomm.maschke]] $V^{\otimes n}$ is a semisimple module over $K[S_n]$, so over $A$. By [[ring.noncomm.double-centraliser]] $A$ is the set of all maps that commute with everything that commutes with $A$, that is, with $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.schur-weyl
+requires:
+- atom: ring.noncomm.double-centraliser
+  capability: apply
+  reason: Conclude the second claim from the first one.
+- atom: ring.noncomm.maschke
+  capability: apply
+  reason: Know that the tensor power is semisimple.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps that commute with $A$ are the symmetric elements of $E^{\otimes n}$, where $E=\operatorname{End}(V)$.
+  title: Symmetric tensors
+- id: s2
+  output: Every symmetric element of $E^{\otimes n}$ is a combination of elements $g\otimes\cdots\otimes g$ with
+    $g\in\mathrm{GL}(V)$.
+  title: Powers
+  after:
+  - s1
+- id: s3
+  output: The second claim holds.
+  title: The other half
+  after:
+  - s2

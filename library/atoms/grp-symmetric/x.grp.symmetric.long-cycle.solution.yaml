@@ -1,0 +1,39 @@
+id: x.grp.symmetric.long-cycle.solution
+kind: solution
+cluster: grp-symmetric
+status: draft
+title: Only hooks survive
+gist: The whole diagram must be one rim hook, and this happens only for hooks.
+body: |-
+  *The answer*
+
+  For $\lambda=(n-k,1,\ldots,1)$ with $k$ ones, $0\le k<n$, the value is $(-1)^k$. For all other $\lambda$ it is $0$.
+
+  *The argument*
+
+  *Step 1.* The values are as claimed. By the rule $\chi^\lambda(\pi)$ is $(-1)^h$ if the whole diagram is a rim hook of the height $h$, and otherwise $0$. The diagram contains no $2$ by $2$ square exactly if it consists of the first row and the first column.
+
+  *Step 2.* The sum of the squares is $n$. There are $n$ hooks. The permutations that commute with $\pi$ are the $n$ powers of $\pi$: such a permutation is determined by the image of $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.grp.symmetric.long-cycle
+requires:
+- atom: grp.symmetric.murnaghan-nakayama
+  capability: apply
+  reason: Remove one hook with n boxes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The values are as claimed.
+  title: The values
+- id: s2
+  output: The sum of the squares is $n$.
+  title: The sum of the squares
+  after:
+  - s1

@@ -1,0 +1,47 @@
+id: logic.lambda.normalisation.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Ask more of functions
+gist: An induction on terms fails for applications, so one proves the stronger property that a function sends good
+  arguments to good results.
+body: |-
+  *The idea*
+
+  Call a term *finite* if no infinite sequence of steps starts from it. For terms with types define by induction on the type when a term is *good*. For a basic type good means finite. A term $M:A\to B$ is good if $MN$ is good for every good $N:A$. Contexts may be enlarged as needed. A term is *neutral* if it is not an abstraction.
+
+  *The argument*
+
+  *Step 1.* For each type $A$ the following holds. (i) Good terms are finite. (ii) If $M$ is good and $M\to M'$, then $M'$ is good. (iii) If $M$ is neutral and each $M'$ with $M\to M'$ is good, then $M$ is good. In particular variables are good. For basic types this is clear. Let the claims hold for $A$ and $B$, and let $M:A\to B$. For (i) take a variable $x:A$. It is good by (iii), so $Mx$ is good and finite, and so is $M$. For (ii) let $N$ be good. Then $MN\to M'N$, and $M'N$ is good by (ii) for $B$. For (iii) let $N$ be good. By (i) $N$ is finite, and we use induction on the length of the longest sequence of steps from $N$, which exists because only finitely many steps are possible at each term. A step from $MN$ leads to $M'N$, which is good by assumption, or to $MN'$, which is good by induction. As $M$ is not an abstraction, there is no other step. By (iii) for $B$ the term $MN$ is good.
+
+  *Step 2.* If $P[x:=N]$ is good for each good $N:A$, then $\lambda x.P$ is good. We have to show that $(\lambda x.P)N$ is good for good $N$. The term $P=P[x:=x]$ is good, so $P$ and $N$ are finite. Use induction on the sum of the longest lengths for $P$ and $N$. A step leads to $P[x:=N]$, which is good by assumption, or to $(\lambda x.P')N$ or $(\lambda x.P)N'$. By (ii) these satisfy the assumptions again. So they are good by induction. Use (iii).
+
+  *Step 3.* Every typed term is good. More generally let $M$ have the free variables $x_1:A_1,\ldots,x_k:A_k$, and let $N_i:A_i$ be good. Then $M[x_1:=N_1,\ldots,x_k:=N_k]$ is good. Use induction on $M$. For a variable this is the assumption, for an application the definition, and for an abstraction the second step. Take $N_i=x_i$. So $M$ is good, and it is finite by (i). By [[logic.lambda.church-rosser]] the normal form is unique. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.normalisation
+requires:
+- atom: logic.lambda.church-rosser
+  capability: apply
+  reason: Conclude that the normal form is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each type $A$ the following holds.
+  title: Three properties
+- id: s2
+  output: If $P[x:=N]$ is good for each good $N:A$, then $\lambda x.P$ is good.
+  title: Abstractions
+  after:
+  - s1
+- id: s3
+  output: Every typed term is good.
+  title: All terms
+  after:
+  - s2

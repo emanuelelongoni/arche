@@ -1,0 +1,16 @@
+id: logic.lambda.normalisation
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Typed computations always stop
+gist: A term with a simple type cannot be reduced forever, in whatever order the steps are chosen.
+body: (Tait) If $\Gamma\vdash M:A$, there is no infinite sequence $M\to M_1\to M_2\to\cdots$. So $M$ has exactly
+  one normal form, and it can be computed by any order of the steps.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.simple-types
+  capability: read
+  reason: Know simple types.

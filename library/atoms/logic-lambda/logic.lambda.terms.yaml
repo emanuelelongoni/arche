@@ -1,0 +1,24 @@
+id: logic.lambda.terms
+kind: definition
+cluster: logic-lambda
+status: draft
+title: Terms that are only functions
+gist: The lambda calculus has one kind of object, functions, and one rule, inserting an argument.
+body: |-
+  The *terms* of the lambda calculus are the variables $x,y,\ldots$, the applications $(MN)$ of a term $M$ to a term $N$, and the abstractions $\lambda x.M$, read as the function that sends $x$ to $M$. We write $MNP$ for $((MN)P)$ and $\lambda xy.M$ for $\lambda x.(\lambda y.M)$. The $x$ in $\lambda x.M$ is *bound*, and its name does not matter: $\lambda x.x$ and $\lambda y.y$ are the same term. A term without free variables is *closed*.
+
+  Let $M[x:=N]$ arise from $M$ when $N$ is inserted for each free $x$. Bound variables in $M$ are renamed before, such that no variable of $N$ becomes bound.
+
+  A *redex* is a term $(\lambda x.M)N$. A step $M\to M'$ replaces one redex $(\lambda x.P)Q$ inside $M$ by $P[x:=Q]$. We write $M\twoheadrightarrow M'$ for finitely many steps, possibly none. A term without a redex is *normal*. Two terms are *convertible*, $M=_\beta N$, if they are connected by steps forwards and backwards.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Compare another description of computable functions.
+relations:
+- relation: contrasts-with
+  target: cat.closed.lambda
+  reason: There the terms have types from the beginning.

@@ -1,0 +1,29 @@
+id: logic.lambda.false-normal.witness
+kind: witness
+cluster: logic-lambda
+status: draft
+title: A term that reproduces itself
+gist: A function that applies its argument to itself never stops if it is applied to itself.
+body: |-
+  Let $\omega=\lambda x.xx$ and $\Omega=\omega\omega$. The only redex in $\Omega$ is $\Omega$ itself, and the step gives $(xx)[x:=\omega]=\omega\omega=\Omega$. So $\Omega$ can be reduced only to itself, and it is not normal.
+
+  The order of the steps can matter too. The term $(\lambda x.\lambda y.y)\,\Omega$ becomes $\lambda y.y$ in one step, but one can also reduce $\Omega$ forever.
+
+  *What is true*
+
+  Every term with a simple type has a normal form, whatever steps one chooses. So $\omega$ has no simple type: in $xx$ the variable $x$ would need a type $A$ with $A=A\to B$, and $A\to B$ is longer than $A$. If a term has a normal form at all, one reaches it by always choosing the redex that begins furthest to the left.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: logic.lambda.false-normal
+requires:
+- atom: logic.lambda.false-normal
+  capability: read
+  reason: Test the claim on self-application.
+- atom: logic.lambda.normalisation
+  capability: read
+  reason: Compare terms with types.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,51 @@
+id: logic.lambda.kripke.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: States are sets of formulas
+gist: Take as states the sets of formulas that a person could know who draws all conclusions and decides every known
+  alternative.
+body: |-
+  *The idea*
+
+  Fix a finite set $\Phi$ of formulas that contains with a formula all its parts.
+
+  *The argument*
+
+  *Step 1.* If $\Gamma\vdash A$ and all formulas of $\Gamma$ are known at $w$, then $w\Vdash A$. By induction on $A$ what is known at $w$ is known at all $v\ge w$. Now use induction on the deduction. If $A\to B$ comes from a deduction of $B$ from $\Gamma$ and $A$, let $v\ge w$ with $v\Vdash A$. All of $\Gamma$ is known at $v$, so $v\Vdash B$. The other rules are clear.
+
+  *Step 2.* Call $\Delta\subseteq\Phi$ a *state* if $\Delta\nvdash\bot$, every $A\in\Phi$ with $\Delta\vdash A$ is in $\Delta$, and $A\lor B\in\Delta$ implies $A\in\Delta$ or $B\in\Delta$. If $\Gamma\subseteq\Phi$ and $\Gamma\nvdash C$, there is a state $\Delta\supseteq\Gamma$ with $\Delta\nvdash C$. Let $\Delta\subseteq\Phi$ be a largest set with $\Gamma\subseteq\Delta$ and $\Delta\nvdash C$. Then $\Delta\nvdash\bot$. If $\Delta\vdash A$ and $A\in\Phi$, then $\Delta\cup\{A\}\nvdash C$, so $A\in\Delta$. If $A\lor B\in\Delta$ and neither $A$ nor $B$ is in $\Delta$, then $C$ follows from $\Delta$ and $A$, and also from $\Delta$ and $B$. So it follows from $\Delta$, a contradiction.
+
+  *Step 3.* Let $W$ be the set of the states, ordered by inclusion, and let $V(p)$ be the set of those that contain $p$. Then $\Delta\Vdash A$ if and only if $A\in\Delta$, for each $A\in\Phi$. Use induction on $A$. Only the implication needs an argument. If $A\to B\in\Delta$ and $\Delta'\supseteq\Delta$ contains $A$, then $\Delta'\vdash B$ and $B\in\Delta'$. If $A\to B\notin\Delta$, then $\Delta\cup\{A\}\nvdash B$. By the second step there is a state $\Delta'\supseteq\Delta\cup\{A\}$ without $B$. So $A\to B$ is not known at $\Delta$.
+
+  *Step 4.* The theorem holds. One direction is the first step. If $\nvdash A$, let $\Phi$ be the set of the parts of $A$. By the second step for $\Gamma=\varnothing$ and $C=A$ there is a state that does not contain $A$, and there $A$ is not known. The model has at most $2^{|\Phi|}$ states. So one can test all models of this size. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.kripke
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Gamma\vdash A$ and all formulas of $\Gamma$ are known at $w$, then $w\Vdash A$.
+  title: Deductions are correct
+- id: s2
+  output: Call $\Delta\subseteq\Phi$ a *state* if $\Delta\nvdash\bot$, every $A\in\Phi$ with $\Delta\vdash A$ is
+    in $\Delta$, and $A\lor B\in\Delta$ implies $A\in\Delta$ or $B\in\Delta$.
+  title: Enough states
+- id: s3
+  output: Let $W$ be the set of the states, ordered by inclusion, and let $V(p)$ be the set of those that contain
+    $p$.
+  title: Known means contained
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s3

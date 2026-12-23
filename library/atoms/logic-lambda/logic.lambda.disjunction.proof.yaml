@@ -1,0 +1,32 @@
+id: logic.lambda.disjunction.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: A new state below two models
+gist: Put one state below a model that refutes the first part and one that refutes the second part.
+body: |-
+  *The idea*
+
+  A state that knows less than two others knows neither what the first nor what the second does not know.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Suppose that $\nvdash A$ and $\nvdash B$. By [[logic.lambda.kripke]] there are models $W_1$ and $W_2$ with states $w_1\nVdash A$ and $w_2\nVdash B$. Keep only the states above $w_1$ and above $w_2$. This does not change what is known there. Take the disjoint union and add one state $w_0$ below all others, at which no variable is known. If $w_0\Vdash A$, then $w_1\Vdash A$. If $w_0\Vdash B$, then $w_2\Vdash B$. So $w_0\nVdash A\lor B$. By the same theorem $\nvdash A\lor B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.disjunction
+requires:
+- atom: logic.lambda.kripke
+  capability: apply
+  reason: Obtain two models and evaluate a third.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: Gluing two models

@@ -1,0 +1,34 @@
+id: logic.lambda.fixed-point.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Apply a term to itself
+gist: In both parts a term is applied to itself or to its own code.
+body: |-
+  *The idea*
+
+  A function that applies its argument to itself can be applied to itself.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $W=\lambda x.F(xx)$ with a variable $x$ that is not free in $F$. Then $YF\to WW\to F(WW)$. And $F(YF)\to F(WW)$.
+
+  *Step 2.* Part (b) holds. Let $W=\lambda x.F(A\,x\,(C\,x))$ and $X=W\ulcorner W\urcorner$. Then
+  $$X=_\beta F(A\ulcorner W\urcorner(C\ulcorner W\urcorner))=_\beta F(A\ulcorner W\urcorner\ulcorner\ulcorner W\urcorner\urcorner)=_\beta F\ulcorner W\ulcorner W\urcorner\urcorner=F\ulcorner X\urcorner.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.fixed-point
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Without codes
+- id: s2
+  output: Part (b) holds.
+  title: With codes

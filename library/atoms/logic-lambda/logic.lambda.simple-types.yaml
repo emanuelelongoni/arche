@@ -1,0 +1,24 @@
+id: logic.lambda.simple-types
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Simple types
+gist: Give each variable a type, and allow only applications of a function to an argument of the right type.
+body: |-
+  *Types* are formed from basic types $a,b,\ldots$ by $A\to B$. We write $A\to B\to C$ for $A\to(B\to C)$. A *context* $\Gamma$ gives types to finitely many variables. We define when a term $M$ has the type $A$ in the context $\Gamma$, in symbols $\Gamma\vdash M:A$, by three rules.
+
+  (1) $\Gamma\vdash x:A$ if $\Gamma$ gives $x$ the type $A$.
+
+  (2) If $\Gamma\vdash M:A\to B$ and $\Gamma\vdash N:A$, then $\Gamma\vdash MN:B$.
+
+  (3) If $\Gamma,x:A\vdash M:B$, then $\Gamma\vdash\lambda x.M:A\to B$.
+
+  Reduction preserves types: if $\Gamma\vdash M:A$ and $M\to M'$, then $\Gamma\vdash M':A$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.terms
+  capability: read
+  reason: Know terms and reduction.

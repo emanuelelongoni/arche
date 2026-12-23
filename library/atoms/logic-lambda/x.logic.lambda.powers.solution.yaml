@@ -1,0 +1,47 @@
+id: x.logic.lambda.powers.solution
+kind: solution
+cluster: logic-lambda
+status: draft
+title: Repeating a repetition
+gist: Applying the instruction to repeat n times again and again multiplies the numbers of repetitions.
+body: |-
+  *The answer*
+
+  $c_mc_n=_\beta c_{n^m}$. Addition is $\lambda mnfx.mf(nfx)$, and multiplication is $\lambda mnf.m(nf)$.
+
+  *The argument*
+
+  Write $f^k(x)$ for $k$ applications of $f$ to $x$, so $c_kfx=_\beta f^k(x)$.
+
+  *Step 1.* The terms for addition and multiplication are right. We have $c_mf(c_nfx)=_\beta f^m(f^n(x))=f^{m+n}(x)$. And $c_nf=_\beta\lambda x.f^n(x)$, so $c_m(c_nf)=_\beta\lambda x.(c_nf)^m(x)$, which is $\lambda x.f^{mn}(x)$.
+
+  *Step 2.* $c_mc_n=_\beta c_{n^m}$ for $m\ge1$. We have $c_mc_n=_\beta\lambda x.c_n(c_n(\cdots(c_nx)))$ with $m$ letters $c_n$. For $m=1$ this is $\lambda x.c_nx=_\beta\lambda x.\lambda y.x^n(y)=c_n$. If $c_n^{m}(x)=_\beta\lambda y.x^{n^m}(y)$, then $c_n(c_n^m(x))=_\beta\lambda y.(\lambda y'.x^{n^m}(y'))^n(y)=_\beta\lambda y.x^{n^{m+1}}(y)$. $\blacksquare$
+
+  *Remarks*
+
+  For $m=0$ one gets $\lambda x.x$. This is not convertible to $c_1=\lambda fx.fx$, although both terms describe the same function.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.lambda.powers
+requires:
+- atom: logic.lambda.terms
+  capability: read
+  reason: Carry out the reductions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The terms for addition and multiplication are right.
+  title: Multiplication and addition
+- id: s2
+  output: $c_mc_n=_\beta c_{n^m}$ for $m\ge1$.
+  title: Powers
+  after:
+  - s1

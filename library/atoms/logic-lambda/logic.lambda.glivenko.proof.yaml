@@ -1,0 +1,40 @@
+id: logic.lambda.glivenko.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: The highest states are classical
+gist: In a finite order every state lies below a highest one, and there the truth values are the ordinary ones.
+body: |-
+  *The idea*
+
+  At a state with nothing above it the condition for $A\to B$ is the usual truth table.
+
+  *The argument*
+
+  *Step 1.* At a highest state $v$ of a Kripke model exactly those formulas are known that are true for the truth values given by the variables known at $v$. This follows by induction on the formula.
+
+  *Step 2.* The theorem holds. Let $A$ be true for all truth values, and let $w$ be a state in a finite model. For each $v\ge w$ there is a highest state $u\ge v$, and $u\Vdash A$ by the first step. So $v\nVdash\neg A$. So $w\Vdash\neg\neg A$. By [[logic.lambda.kripke]] $\vdash\neg\neg A$. Conversely let $\vdash\neg\neg A$. A model with one state gives for each choice of truth values that $\neg\neg A$ is true, so $A$ is true. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.glivenko
+requires:
+- atom: logic.lambda.kripke
+  capability: apply
+  reason: Test the formula in finite models.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At a highest state $v$ of a Kripke model exactly those formulas are known that are true for the truth
+    values given by the variables known at $v$.
+  title: Highest states
+- id: s2
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1

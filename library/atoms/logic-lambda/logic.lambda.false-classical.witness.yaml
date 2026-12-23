@@ -1,0 +1,27 @@
+id: logic.lambda.false-classical.witness
+kind: witness
+cluster: logic-lambda
+status: draft
+title: Two states
+gist: At a state where a statement is not known but will be known later, neither it nor its negation is known.
+body: |-
+  Take two states $w<v$ and one variable $p$ that is known only at $v$. Then $w\nVdash p$. And $w\nVdash\neg p$, since $v\Vdash p$. So $w\nVdash p\lor\neg p$. By [[logic.lambda.kripke]] there is no intuitionistic proof of $p\lor\neg p$. In the same model $w\nVdash\neg\neg p\to p$, because at $w$ and $v$ the formula $\neg p$ is not known, so $w\Vdash\neg\neg p$. With a variable $q$ that is known nowhere, $w\nVdash((p\to q)\to p)\to p$.
+
+  *What is true*
+
+  The double negation of each such formula has an intuitionistic proof, by Glivenko's theorem. And a formula that has an intuitionistic proof is true for all truth values.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: logic.lambda.false-classical
+requires:
+- atom: logic.lambda.false-classical
+  capability: read
+  reason: Test the claim on the law of the excluded middle.
+- atom: logic.lambda.kripke
+  capability: apply
+  reason: Evaluate formulas in a small model.
+parts:
+- id: what-is-true
+  title: What is true

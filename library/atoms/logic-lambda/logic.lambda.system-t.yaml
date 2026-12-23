@@ -1,0 +1,28 @@
+id: logic.lambda.system-t
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Numbers and recursion with types
+gist: With numbers and a recursion rule for all types every program still stops, so not every computable total function
+  can be written.
+body: |-
+  *Gödel's system T* has the basic type $\mathsf N$, the simple types over it, and the typed terms with the additional constants $0:\mathsf N$, $s:\mathsf N\to\mathsf N$ and $R_A:A\to(\mathsf N\to A\to A)\to\mathsf N\to A$ for each type $A$, with the additional steps
+  $$R_A\,M\,F\,0\to M,\qquad R_A\,M\,F\,(sN)\to F\,N\,(R_A\,M\,F\,N).$$
+  Let $\overline n=s(s(\cdots0))$ with $n$ letters $s$.
+
+  (a) Every closed term of type $\mathsf N$ can be reduced to exactly one $\overline n$. So every closed $F:\mathsf N\to\mathsf N$ defines a total computable function.
+
+  (b) All primitive recursive functions are defined in this way, and also Ackermann's function, which is not primitive recursive.
+
+  (c) Some total computable function $\mathbb N\to\mathbb N$ is not defined by any term.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.normalisation
+  capability: read
+  reason: Know typed terms and the idea of good terms.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know computable functions.

@@ -5,7 +5,7 @@ status: draft
 title: An angle that never closes
 gist: The product of the reflections is a rotation by twice the angle between the lines, and this angle may be irrational.
 body: |-
-  Let the angle between the two lines be $\theta=\pi\sqrt2$. By [[grp.linear.rotation-reflection-rules]] the product $st$ is a rotation by $2\theta$ or $-2\theta$. Its $k$-th power is the identity only if $2k\theta$ is a multiple of $2\pi$, so only if $k\sqrt2$ is an integer. For $k\ge1$ this is impossible. So $st$ has infinite order.
+  Let the angle between the two lines be $\theta=\pi(\sqrt2-1)$. By [[grp.linear.rotation-reflection-rules]] the product $st$ is a rotation by $2\theta$ or $-2\theta$. Its $k$-th power is the identity only if $2k\theta$ is a multiple of $2\pi$, so only if $k(\sqrt2-1)$ is an integer. For $k\ge1$ this is impossible. So $st$ has infinite order.
 
   *What is true*
 
@@ -25,3 +25,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Reflections/Infinite.lean
+  declaration: Arche.Lessons.Reflections.Infinite.witness
+  scope: In angular coordinates modulo one turn, two reflections give translation by the directed mirror separation
+    divided by π, with infinite order at √2 and the rational orders and group sizes by two cosets. The auxiliary
+    simpleAngle uses the simple-root sign property in the rank-two section as input.

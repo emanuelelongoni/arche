@@ -17,9 +17,18 @@ source:
 references: []
 refutes: prob.statistics.false-all-sets
 requires:
+- atom: prob.statistics.glivenko
+  capability: read
+  reason: Compare all sets with half-lines.
 - atom: prob.statistics.false-all-sets
   capability: read
   reason: Test the claim on the uniform distribution.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Statistics/FalseAllSets.lean
+  declaration: Arche.Lessons.Statistics.FalseAllSets.witness
+  scope: For uniform observations on [0,1] the set of the first n observations is Borel, has probability zero and
+    contains them all, so the supremum is at least one at every outcome and the claim fails. A uniform sequence
+    exists by Mathlib, and the true statements for one fixed Borel set and for half-lines are included.

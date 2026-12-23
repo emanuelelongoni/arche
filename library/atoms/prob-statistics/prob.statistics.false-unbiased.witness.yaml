@@ -24,6 +24,9 @@ source:
 references: []
 refutes: prob.statistics.false-unbiased
 requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Split the error into variance and bias.
 - atom: prob.statistics.false-unbiased
   capability: read
   reason: Compare two estimators for one quantity.
@@ -35,3 +38,10 @@ parts:
   title: There is no better unbiased one
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Statistics/FalseUnbiased.lean
+  declaration: Arche.Lessons.Statistics.FalseUnbiased.falseUnbiased
+  scope: 'The negation of the claim (with mean square errors in [0,infinity]), and every statement of the witness:
+    the meaning of exp(-2 lambda), the two expectations, the comparison of the errors for every parameter, the uniqueness
+    of the unbiased estimator by comparison of power series coefficients, and the formula variance plus square of
+    the bias.'

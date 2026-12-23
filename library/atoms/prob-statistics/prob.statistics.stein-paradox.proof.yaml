@@ -62,9 +62,17 @@ hypotheses:
 - hypothesis: the dimension is at least 3
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: the coordinates are independent and normal with the same known variance
   used_in:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Statistics/SteinParadox.lean
+  declaration: Arche.Lessons.Statistics.SteinParadox.steinParadox
+  scope: 'For every d >= 3, sigma > 0 and theta in R^d, with the product of the normal laws on R^d: the expectation
+    of |X|^-2 is finite and positive, and the exact error of the estimator, which is smaller than d sigma^2, the
+    error of X. The proof bounds the expectation by dyadic cubes, applies the certified lemma of Stein in each coordinate
+    after Fubini, and expands the square. |x|^2 is written as the sum of the squares of the coordinates.'

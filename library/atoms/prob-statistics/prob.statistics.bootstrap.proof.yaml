@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* Almost surely $V_n\to s^2$. By [[ana.measure.strong-law]] for the bounded variables $X_i$ and $X_i^2$ almost surely $M_n\to m$ and $\frac1n\sum X_i^2\to E(X_1^2)=s^2+m^2$.
 
-  *Step 2.* If the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt n(M^*_n-M_n)\le t)\to P(Z\le t)$ for every real $t$. Let $Y_j=X_{J_j}-M_n$. For fixed data and fixed $n$ these are independent variables with the same law, $|Y_j|\le2C$, the mean $0$ and the variance $V_n$, and $\sqrt n(M^*_n-M_n)=\frac{Y_1+\cdots+Y_n}{\sqrt n}$. Let $u$ be real, and let $a_n=E^*(e^{iuY_1/\sqrt n})$. For real $y$ we have $|e^{iy}-1-iy+\frac{y^2}2|\le\frac{|y|^3}6$. So
+  *Step 2.* If $s^2>0$ and the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt n(M^*_n-M_n)\le t)\to P(Z\le t)$ for every real $t$. Let $Y_j=X_{J_j}-M_n$. For fixed data and fixed $n$ these are independent variables with the same law, $|Y_j|\le2C$, the mean $0$ and the variance $V_n$, and $\sqrt n(M^*_n-M_n)=\frac{Y_1+\cdots+Y_n}{\sqrt n}$. Let $u$ be real, and let $a_n=E^*(e^{iuY_1/\sqrt n})$. For real $y$ we have $|e^{iy}-1-iy+\frac{y^2}2|\le\frac{|y|^3}6$. So
   $$\Bigl|a_n-\Bigl(1-\frac{u^2V_n}{2n}\Bigr)\Bigr|\le\frac{(2C|u|)^3}{6n^{3/2}}.$$
   Let $b_n=e^{-u^2s^2/(2n)}$. For $y\ge0$ we have $0\le e^{-y}-1+y\le\frac{y^2}2$. So
   $$\Bigl|b_n-\Bigl(1-\frac{u^2V_n}{2n}\Bigr)\Bigr|\le\frac{u^2|V_n-s^2|}{2n}+\frac{u^4s^4}{8n^2}.$$
@@ -51,8 +51,8 @@ steps:
   output: Almost surely $V_n\to s^2$.
   title: The variance of the data
 - id: s2
-  output: If the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt n(M^*_n-M_n)\le
-    t)\to P(Z\le t)$ for every real $t$.
+  output: If $s^2>0$ and the values $X_1,X_2,\ldots$ are fixed with $|X_i|\le C$ and $V_n\to s^2$, then $P^*(\sqrt
+    n(M^*_n-M_n)\le t)\to P(Z\le t)$ for every real $t$.
   title: The bootstrap distribution for one outcome
 - id: s3
   output: The theorem holds.
@@ -71,4 +71,12 @@ hypotheses:
   - s2
 - hypothesis: the variance is positive
   used_in:
+  - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Statistics/Bootstrap.lean
+  declaration: Arche.Lessons.Statistics.Bootstrap.bootstrap
+  scope: The bootstrap probability is the uniform measure on the lists of n indices with the data fixed. The variance
+    of the data converges by the certified strong law, the characteristic function of the bootstrap error is a power
+    that is compared with the normal one by the two estimates of the text, and Lévy's and Pólya's theorems give
+    all three uniform limits. The central limit theorem for the original observations is Mathlib's.

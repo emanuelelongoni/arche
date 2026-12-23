@@ -31,6 +31,9 @@ requires:
 - atom: ana.measure.fubini
   capability: apply
   reason: Integrate over the parameter and the observation in either order.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Find the constant and the mean of the Beta law.
 - atom: ana.gamma.integral
   capability: apply
   reason: Use the functional equation of the Gamma function.
@@ -55,7 +58,18 @@ hypotheses:
 - hypothesis: the density is measurable in both variables together
   used_in:
   - s1
+- hypothesis: the prior is a probability measure
+  used_in:
+  - s1
 - hypothesis: a and b are positive
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Statistics/Bayes.lean
+  declaration: Arche.Lessons.Statistics.Bayes.bayes
+  scope: 'Part (a) for any measurable parameter space and densities for a sigma-finite measure, jointly measurable:
+    the law of the pair is that of the two-stage choice, 0 < c(X) < infinity almost surely, and the formula for
+    theta in A and X in B. Parts (b) and (c) for the Beta law as a measure on (0,1), for the whole sequence of tosses
+    and for the number of heads alone. The constant is found from the total mass as in the prose; the Beta integral
+    is Mathlib''s, which the prose cites.'

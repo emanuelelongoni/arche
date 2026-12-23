@@ -4,7 +4,7 @@ cluster: prob-statistics
 status: draft
 title: The largest value is drawn again too often
 gist: A bootstrap sample contains the largest observation with a chance of more than one half, but the largest observation
-  never is the end of the range.
+  is almost surely not the end of the range.
 body: |-
   Take $t=0$. Let $i$ be an index with $X_i=M_n$. If $i$ is among $J_1,\ldots,J_n$, then $M^*_n=M_n$. So for every outcome and every $n\ge1$
   $$P^*\bigl(n(M_n-M^*_n)\le0\bigr)\ge1-\Bigl(1-\frac1n\Bigr)^n\ge1-\frac1e,$$
@@ -19,9 +19,19 @@ source:
 references: []
 refutes: prob.statistics.false-bootstrap
 requires:
+- atom: prob.statistics.bootstrap
+  capability: read
+  reason: Compare the largest value with the mean.
 - atom: prob.statistics.false-bootstrap
   capability: read
   reason: Compare the two probabilities at one point.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Statistics/FalseBootstrap.lean
+  declaration: Arche.Lessons.Statistics.FalseBootstrap.witness
+  scope: Counts the index lists that miss an index of the largest value to get the jump of at least 1-1/e at zero,
+    while the event that the largest observation reaches the end of the range is null, so the supremum is more than
+    0.6 for every positive n and every outcome. A uniform sequence exists by Mathlib, and the remark that the true
+    law of n(θ-Mₙ) has no jump is included.

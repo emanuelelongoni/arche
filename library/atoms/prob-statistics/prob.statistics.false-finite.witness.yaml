@@ -18,9 +18,19 @@ source:
 references: []
 refutes: prob.statistics.false-finite
 requires:
+- atom: prob.statistics.de-finetti
+  capability: read
+  reason: Compare with infinite sequences.
 - atom: prob.statistics.false-finite
   capability: read
   reason: Test the claim on two draws without replacement.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Statistics/FalseFinite.lean
+  declaration: Arche.Lessons.Statistics.FalseFinite.witness
+  scope: 'The two draws are the two orders of the balls with equal chances, and a mixing law would be concentrated
+    at zero, which contradicts the chance one half of a one followed by a zero. The remarks are proved as well:
+    mixtures attract, the difference here is -1/4, and by de Finetti''s theorem the first two results of an infinite
+    exchangeable sequence never repel each other.'

@@ -58,6 +58,10 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: the observations form a countable set
+  used_in:
+  - s1
+  - s2
 - hypothesis: T is sufficient
   used_in:
   - s1
@@ -65,3 +69,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Statistics/RaoBlackwell.lean
+  declaration: Arche.Lessons.Statistics.RaoBlackwell.raoBlackwell
+  scope: Parts (a) and (b), the comparison of the errors and the strict decrease unless S equals its average almost
+    surely, for a countable set of observations and any g. The average is 0 where the series does not converge absolutely.
+    The proof goes fibre by fibre and through the orthogonality to functions of T, as in the prose; the inequality
+    of Cauchy and Schwarz for weights is proved by expanding a square.

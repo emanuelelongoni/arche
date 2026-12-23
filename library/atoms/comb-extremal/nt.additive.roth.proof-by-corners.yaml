@@ -1,0 +1,40 @@
+id: nt.additive.roth.proof-by-corners
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Look at differences in the plane
+gist: A set of numbers becomes a union of slanted lines in a square, and a corner in it gives three numbers in progression.
+body: |-
+  *The idea*
+
+  At the three points of a corner the function $x-y$ takes the values $a$, $a+h$ and $a-h$.
+
+  *The argument*
+
+  *Step 1.* For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ let $B$ be the set of all $(x,y)\in\{1,\ldots,2N\}^2$ with $x-y\in A$. Then $|B|\ge\frac\delta4(2N)^2$. For each $a\in A$ there are $2N-a\ge N$ pairs with $x-y=a$. So $|B|\ge\delta N\cdot N$.
+
+  *Step 2.* For large $N$ the set $A$ contains a progression as claimed. By [[comb.extremal.corners]] there are $x,y$ and $h\ne0$ with $(x,y),(x+h,y),(x,y+h)\in B$. So $a-h$, $a$ and $a+h$ with $a=x-y$ belong to $A$. Take $d=|h|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.additive.roth
+requires:
+- atom: comb.extremal.corners
+  capability: apply
+  reason: Find a corner in a set of the plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ let $B$ be the set of all $(x,y)\in\{1,\ldots,2N\}^2$
+    with $x-y\in A$.
+  title: A set in the plane
+- id: s2
+  output: For large $N$ the set $A$ contains a progression as claimed.
+  title: The progression
+  after:
+  - s1

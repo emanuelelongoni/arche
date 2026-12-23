@@ -1,0 +1,22 @@
+id: comb.extremal.motzkin-straus
+kind: statement
+cluster: comb-extremal
+status: draft
+title: Weights on a graph
+gist: The largest value of a quadratic form of a graph tells how many vertices can be neighbours of each other.
+body: |-
+  (Motzkin and Straus) Let $G$ be a graph with a finite nonempty vertex set $V$, and let $\omega$ be the greatest number of vertices any two of which are neighbours. Then the maximum of
+  $$f(p)=\sum_{xy\text{ an edge}}p_xp_y$$
+  over all families $p=(p_x)_{x\in V}$ with $p_x\ge0$ and $\sum p_x=1$ is $\frac12\bigl(1-\frac1\omega\bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs, edges and neighbours.
+relations:
+- relation: illuminates
+  target: comb.graphs.turan
+  reason: Equal weights give the bound of Turán's theorem up to rounding.

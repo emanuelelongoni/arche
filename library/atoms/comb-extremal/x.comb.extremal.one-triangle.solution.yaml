@@ -1,0 +1,32 @@
+id: x.comb.extremal.one-triangle.solution
+kind: solution
+cluster: comb-extremal
+status: draft
+title: Few triangles that are hard to destroy
+gist: The number of triangles is at most quadratic, but one has to remove an edge from each of them.
+body: |-
+  *The answer*
+
+  The triangles have no common edges, so their number is a third of the number of edges, and it is also the number of edges that must be removed.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Let $m$ be the number of the edges. There are $\frac m3\le\frac{n^2}6$ triangles, any two of them without a common edge. Let $\delta$ belong to $\frac\varepsilon3$ in the removal lemma. For $n\ge\frac1{6\delta}$ there are at most $\delta n^3$ triangles. So at most $\frac\varepsilon3n^2$ edges can be removed such that no triangle is left. Each triangle loses an edge, and these edges are different. So $\frac m3\le\frac\varepsilon3n^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.comb.extremal.one-triangle
+requires:
+- atom: comb.extremal.removal
+  capability: apply
+  reason: Destroy the triangles with few edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: Count the triangles

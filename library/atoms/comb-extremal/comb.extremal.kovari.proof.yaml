@@ -1,0 +1,37 @@
+id: comb.extremal.kovari.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Count the sets below each vertex
+gist: Each vertex contributes the small sets among its neighbours, and no such set is contributed too often.
+body: |-
+  *The idea*
+
+  Count the pairs of a vertex $v$ and a set $T$ of $t$ neighbours of $v$.
+
+  *The argument*
+
+  Let $d(v)$ be the degree of $v$, and $d=\frac{2m}n$ the mean degree.
+
+  *Step 1.* $\sum_v\binom{d(v)}t\le(s-1)\binom nt$. The left side is the number of these pairs. For each $T$ there are at most $s-1$ vertices $v$.
+
+  *Step 2.* The bound holds. For $d<t-1$ nothing is to be shown. The function $g$ with $g(x)=\frac{x(x-1)\cdots(x-t+1)}{t!}$ for $x\ge t-1$ and $g(x)=0$ for $x<t-1$ is convex, and $g(d(v))=\binom{d(v)}t$. So $ng(d)\le(s-1)\binom nt$. As $g(d)\ge\frac{(d-t+1)^t}{t!}$ and $\binom nt\le\frac{n^t}{t!}$, we get $(d-t+1)^t\le(s-1)n^{t-1}$. So $d\le(s-1)^{1/t}n^{1-1/t}+t-1$, and $m=\frac{dn}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.kovari
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\sum_v\binom{d(v)}t\le(s-1)\binom nt$.
+  title: Count twice
+- id: s2
+  output: The bound holds.
+  title: Use the mean degree
+  after:
+  - s1

@@ -1,0 +1,43 @@
+id: comb.extremal.removal.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Clean the graph
+gist: After removing the edges in bad pairs of parts, a single remaining triangle would already bring many others.
+body: |-
+  *The idea*
+
+  In regular pairs that are not too thin there are about as many triangles as in a random graph of the same density.
+
+  *The argument*
+
+  We may assume $\varepsilon\le1$. Let $\eta=\frac\varepsilon4$, and let $V_1,\ldots,V_k$ with $k\le M$ be the division for $\eta$.
+
+  *Step 1.* Remove all edges between $V_i$ and $V_j$, where $i=j$ is allowed, if the pair is not $\eta$-regular, or if $d(V_i,V_j)<2\eta$, or if one of the two parts has fewer than $\frac{\eta n}{2M}$ elements. At most $\varepsilon n^2$ edges are removed. For the first reason there are at most $\eta n^2$, for the second one at most $2\eta n^2$. The small parts have fewer than $\frac{\eta n}2$ elements together, so at most $\eta n^2$ edges go for the third reason.
+
+  *Step 2.* If a triangle is left, the graph has more than $\delta n^3$ triangles with a $\delta>0$ that depends only on $\varepsilon$. Let its vertices lie in $V_i,V_j,V_l$; these need not be different. All three pairs are $\eta$-regular with a density of at least $2\eta$. The set $X'$ of the $x\in V_i$ with fewer than $\eta|V_j|$ neighbours in $V_j$ has fewer than $\eta|V_i|$ elements, since $d(X',V_j)<\eta\le d(V_i,V_j)-\eta$. The same holds for $V_l$. So at least $(1-2\eta)|V_i|$ elements $x\in V_i$ have at least $\eta|V_j|$ neighbours in $V_j$ and at least $\eta|V_l|$ in $V_l$. Between these two sets of neighbours the density is at least $\eta$. So there are at least $(1-2\eta)|V_i|\cdot\eta^3|V_j||V_l|\ge\frac12\eta^3\bigl(\frac{\eta n}{2M}\bigr)^3$ triples $(x,y,z)$ that form a triangle, and each triangle belongs to at most $6$ of them. So $\delta=\frac{\eta^6}{100M^3}$ is suitable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.removal
+requires:
+- atom: comb.extremal.regularity
+  capability: apply
+  reason: Divide the vertices into few parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Remove all edges between $V_i$ and $V_j$, where $i=j$ is allowed, if the pair is not $\eta$-regular, or
+    if $d(V_i,V_j)<2\eta$, or if one of the two parts has fewer than $\frac{\eta n}{2M}$ elements.
+  title: Remove edges
+- id: s2
+  output: If a triangle is left, the graph has more than $\delta n^3$ triangles with a $\delta>0$ that depends only
+    on $\varepsilon$.
+  title: One triangle gives many
+  after:
+  - s1

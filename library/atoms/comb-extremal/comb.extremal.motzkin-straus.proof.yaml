@@ -1,0 +1,37 @@
+id: comb.extremal.motzkin-straus.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Collect the weight on a clique
+gist: Weight can be moved between vertices that are not neighbours without loss, until it sits on vertices that
+  are all neighbours.
+body: |-
+  *The idea*
+
+  If $x$ and $y$ are not neighbours, $f$ is linear in the direction in which weight moves from $x$ to $y$. So one of the two directions does not decrease it.
+
+  *The argument*
+
+  *Step 1.* If the weight sits only on $k$ vertices that are neighbours of each other, then $f(p)\le\frac12\bigl(1-\frac1k\bigr)$, with equality for equal weights. We have $2f(p)=\bigl(\sum p_x\bigr)^2-\sum p_x^2=1-\sum p_x^2$, and $\sum p_x^2\ge\frac1k$ by the inequality of Cauchy and Schwarz.
+
+  *Step 2.* For each $p$ there is $p'$ on such a set of vertices with $f(p')\ge f(p)$. Let $x\ne y$ have positive weights and not be neighbours. The terms of $f$ with $p_x$ or $p_y$ are $p_xs_x+p_ys_y$, where $s_x$ is the sum of the weights of the neighbours of $x$. These sums do not contain $p_x$ or $p_y$. If $s_x\ge s_y$, move all weight of $y$ to $x$, otherwise that of $x$ to $y$. Then $f$ does not decrease, and one vertex fewer has a positive weight. After finitely many moves all vertices with positive weight are neighbours. There are $k\le\omega$ of them. So $f(p)\le\frac12\bigl(1-\frac1\omega\bigr)$ by the first step, and the value is reached on a set of $\omega$ vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.motzkin-straus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the weight sits only on $k$ vertices that are neighbours of each other, then $f(p)\le\frac12\bigl(1-\frac1k\bigr)$,
+    with equality for equal weights.
+  title: A clique
+- id: s2
+  output: For each $p$ there is $p'$ on such a set of vertices with $f(p')\ge f(p)$.
+  title: Moving weight
+  after:
+  - s1

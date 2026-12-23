@@ -1,0 +1,30 @@
+id: comb.extremal.stability.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: The neighbours of a busiest vertex
+gist: The neighbours of a vertex of the greatest degree form one side, and the edges within the other side are counted
+  twice.
+body: |-
+  *The idea*
+
+  The neighbours of a vertex have no edges between them. So only the edges in the rest have to be removed.
+
+  *The argument*
+
+  *Step 1.* Let $x$ be a vertex with the greatest degree $\Delta$, $A$ the set of its neighbours and $B$ the set of the other vertices. The number $b$ of the edges within $B$ is at most $\frac{n^2}4-m$. There are no edges within $A$, as they would give a triangle. So each edge has one or two ends in $B$, and the sum of the degrees of the vertices in $B$ is $m+b$. It is at most $|B|\Delta=(n-\Delta)\Delta\le\frac{n^2}4$. After the removal of the $b$ edges every edge joins $A$ and $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.stability
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x$ be a vertex with the greatest degree $\Delta$, $A$ the set of its neighbours and $B$ the set of
+    the other vertices.
+  title: Count the degrees

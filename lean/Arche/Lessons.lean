@@ -650,3 +650,14 @@ import Arche.Lessons.Forms.Basics
 import Arche.Lessons.Forms.Definite
 import Arche.Lessons.Forms.Diagonal
 import Arche.Lessons.Forms.Inertia
+import Arche.Lessons.Exterior.Adjugate
+import Arche.Lessons.Exterior.Determinant
+import Arche.Lessons.Exterior.Endomorphisms
+import Arche.Lessons.Exterior.Exchange
+import Arche.Lessons.Exterior.Permanent
+import Arche.Lessons.Exterior.Powers
+import Arche.Lessons.Exterior.Product
+import Arche.Lessons.Forms.Cancellation
+import Arche.Lessons.Forms.Conics
+import Arche.Lessons.Forms.FiniteFields
+import Arche.Lessons.Forms.Reflections

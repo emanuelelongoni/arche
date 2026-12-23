@@ -25,6 +25,9 @@ source:
 references: []
 proves: grp.permutation-groups.multiply
 requires:
+- atom: grp.permutation-groups.multiply-transitive
+  capability: apply
+  reason: Pass from the group to a point stabiliser.
 - atom: grp.actions.cauchy
   capability: apply
   reason: Find an element of prime order.

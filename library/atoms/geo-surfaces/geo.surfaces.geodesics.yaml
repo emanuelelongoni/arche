@@ -1,0 +1,25 @@
+id: geo.surfaces.geodesics
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: Shortest curves on a surface
+gist: Along a shortest curve the acceleration is perpendicular to the surface.
+body: |-
+  Let $X:U\to\mathbb R^3$ be a patch. A curve $\gamma=X\circ c$ with $c:I\to U$ and two continuous derivatives is a *geodesic* if $\gamma''(t)$ is a multiple of the normal $N$ for every $t$.
+
+  (a) A geodesic has constant speed $|\gamma'|$.
+
+  (b) Let $\gamma=X\circ c:[a,b]\to\mathbb R^3$ have constant positive speed and two continuous derivatives. Suppose that no curve $X\circ\widetilde c$ with two continuous derivatives, the same end points and $|\widetilde c(t)-c(t)|<\varepsilon$ for all $t$ is shorter, for some $\varepsilon>0$. Then $\gamma$ is a geodesic.
+
+  (c) For each point $p\in U$ and each $w\in\mathbb R^2$ there is an interval around $0$ with exactly one geodesic $X\circ c$ with $c(0)=p$ and $c'(0)=w$. The equations for $c$ contain only $E,F,G$ and their first derivatives.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.patch
+  capability: read
+  reason: Know lengths of curves on a surface.
+- atom: ana.contract.picard
+  capability: read
+  reason: Know differential equations.

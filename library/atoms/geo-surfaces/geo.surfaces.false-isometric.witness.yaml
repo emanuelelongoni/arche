@@ -1,0 +1,27 @@
+id: geo.surfaces.false-isometric.witness
+kind: witness
+cluster: geo-surfaces
+status: draft
+title: A rolled sheet of paper
+gist: A plane can be rolled to a cylinder without stretching, and only the mean curvature changes.
+body: |-
+  Let $X(u,v)=(u,v,0)$ and $\widetilde X(u,v)=(\cos u,\sin u,v)$ on $U=(0,\pi)\times\mathbb R$. For both $E=G=1$ and $F=0$. For the plane $L=M=P=0$, so $H=0$. For the cylinder $N=(\cos u,\sin u,0)$, $L=-1$ and $M=P=0$, so $H=-\frac12$.
+
+  *What is true*
+
+  Both surfaces have $K=0$, as Gauss's theorem demands. A sphere has $K>0$, so no piece of a sphere can be drawn on a plane map without distortion.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: geo.surfaces.false-isometric
+requires:
+- atom: geo.surfaces.false-isometric
+  capability: read
+  reason: Test the claim on a plane and a cylinder.
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Compute both curvatures.
+parts:
+- id: what-is-true
+  title: What is true

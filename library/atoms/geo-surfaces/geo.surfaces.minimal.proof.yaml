@@ -1,0 +1,48 @@
+id: geo.surfaces.minimal.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Differentiate the area
+gist: A motion in the direction of the normal changes the area by the trace of the shape operator.
+body: |-
+  *The idea*
+
+  If one moves a piece of a curved surface outwards, it is stretched by $1-s\kappa_i$ in each principal direction.
+
+  *The argument*
+
+  *Step 1.* The formula for $\mathcal A'(0)$ holds. We have $X^s_u=X_u+sh_uN+shN_u$. So for $s=0$ the derivatives of $E,F,G$ in $s$ are $-2hL,-2hM,-2hP$, because $N$ is perpendicular to $X_u$, $X_v$. The derivative of $\sqrt{EG-F^2}$ is
+  $$\frac{-2hLG-2hPE+4hMF}{2\sqrt{EG-F^2}}=-2hH\sqrt{EG-F^2}$$
+  by [[geo.surfaces.curvature]]. Integrate over $C$.
+
+  *Step 2.* The second claim holds. If $H(p)\ne0$, choose $h\ge0$ with $h(p)>0$ that is $0$ outside a small disc on which $H$ does not change its sign. Then the integral is not $0$.
+
+  *Step 3.* The claims on the examples hold. For the catenoid $E=G=\cosh^2v$, $F=0$. With $N=\frac1{\cosh v}(\cos u,\sin u,-\sinh v)$ one gets $L=-1$, $P=1$, $M=0$. For the helicoid $Y_u=(\sinh v\cos u,\sinh v\sin u,1)$ and $Y_v=(\cosh v\sin u,-\cosh v\cos u,0)$, so again $E=G=\cosh^2v$, $F=0$. Its normal is $\frac1{\cosh v}(\cos u,\sin u,-\sinh v)$. This gives $L=P=0$ and $M=1$. In both cases $EP-2FM+GL=0$. $\blacksquare$
+
+  *Remarks*
+
+  A stationary area need not be a smallest one, as for a wide catenoid between two circles. By [[geo.surfaces.egregium]] both surfaces have the same Gauss curvature $-\cosh^{-4}v$. One can bend the catenoid without stretching into the helicoid: $X\cos s+Y\sin s$ has the same first fundamental form for all $s$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.minimal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula for $\mathcal A'(0)$ holds.
+  title: The derivative of the area
+- id: s2
+  output: The second claim holds.
+  title: When is it zero?
+  after:
+  - s1
+- id: s3
+  output: The claims on the examples hold.
+  title: The two examples

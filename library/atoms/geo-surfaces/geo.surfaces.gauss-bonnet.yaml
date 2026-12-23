@@ -1,0 +1,25 @@
+id: geo.surfaces.gauss-bonnet
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: Curvature and turning
+gist: On a curved surface a closed curve does not turn by a full angle, and the difference is the total curvature
+  inside.
+body: |-
+  Let $X:U\to\mathbb R^3$ be a patch with four continuous derivatives, let the closed unit disc $D$ be contained in $U$, and let $\gamma(t)=X(\cos t,\sin t)$, $0\le t\le2\pi$. Let $T=\frac{\gamma'}{|\gamma'|}$, and let $\kappa_g\,ds=\langle T',N\times T\rangle\,dt$ be the *geodesic curvature* multiplied by the element of length. Then
+  $$\int_DK\sqrt{EG-F^2}\,du\,dv+\int_\gamma\kappa_g\,ds=2\pi.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.egregium
+  capability: read
+  reason: Know the Gauss curvature.
+- atom: ana.forms.green
+  capability: read
+  reason: Know Green's theorem for a disc.
+relations:
+- relation: generalises
+  target: geo.curves.rotation-index
+  reason: In the plane the curvature inside is zero.

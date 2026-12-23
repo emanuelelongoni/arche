@@ -1,0 +1,39 @@
+id: geo.surfaces.girard.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Six lunes
+gist: The pairs of planes at the three corners cut out lunes that cover the sphere and overlap only in the triangle
+  and its opposite.
+body: |-
+  *The idea*
+
+  The area of the piece between two half planes through a diameter is proportional to the angle.
+
+  *The argument*
+
+  *Step 1.* The two opposite pieces of the sphere between two planes through $0$ that meet at the angle $\alpha$ have together the area $4\alpha R^2$. The area does not change under rotations, and it is additive. So the area of a piece between two half planes is proportional to the angle, and for the angle $2\pi$ it is $4\pi R^2$.
+
+  *Step 2.* The formula holds. Write each point as $x_1a+x_2b+x_3c$. The three planes $x_i=0$ divide the sphere into eight triangles, given by the signs of the $x_i$. The double piece at the corner $a$ with the angle $\alpha$ consists of the points where $x_2$ and $x_3$ have the same sign. Similarly for $b$ and $c$. A point with all three signs equal lies in all three double pieces, and every other point outside the planes lies in exactly one, because exactly one pair of signs is equal. The points with equal signs form $T$ and $-T$, which have the same area $|T|$. So
+  $$4R^2(\alpha+\beta+\gamma)=4\pi R^2+2\cdot2|T|.\qquad$$
+  Solve for $|T|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.girard
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two opposite pieces of the sphere between two planes through $0$ that meet at the angle $\alpha$ have
+    together the area $4\alpha R^2$.
+  title: Lunes
+- id: s2
+  output: The formula holds.
+  title: Counting
+  after:
+  - s1

@@ -1,0 +1,28 @@
+id: geo.surfaces.clairaut.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Angular momentum
+gist: The acceleration points to the axis or along it, so the angular momentum around the axis is conserved.
+body: |-
+  *The idea*
+
+  The normal of a surface of revolution lies in one plane with the axis. So the force that holds the point on the surface has no moment around the axis.
+
+  *The argument*
+
+  *Step 1.* The number $\langle\gamma',X_u\rangle=r\cos\alpha$ is constant. We have $|X_u|=r$. Let $e_3$ be the direction of the axis. Then $X_u=e_3\times X$, so $\langle\gamma',X_u\rangle=\langle\gamma',e_3\times\gamma\rangle$ along $\gamma$. The derivative is $\langle\gamma'',e_3\times\gamma\rangle+\langle\gamma',e_3\times\gamma'\rangle$. The second member is $0$. The first one is $\langle\gamma'',X_u\rangle=0$, because $\gamma''$ is a multiple of the normal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.clairaut
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\langle\gamma',X_u\rangle=r\cos\alpha$ is constant.
+  title: Conservation

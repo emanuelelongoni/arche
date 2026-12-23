@@ -1,0 +1,32 @@
+id: geo.surfaces.compact.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: The farthest point
+gist: At the farthest point the second derivative of the squared distance is not positive in every direction.
+body: |-
+  *The idea*
+
+  Compare the surface with the sphere around $0$ through its farthest point.
+
+  *The argument*
+
+  *Step 1.* Let $p\in M$ have the largest distance $R$ from $0$. Then $K(p)\ge\frac1{R^2}>0$. We have $R>0$, because $M$ contains a patch. Let $\gamma$ be a curve on the patch near $p$ with $\gamma(0)=p$ and $|\gamma'|=1$, and $g(t)=|\gamma(t)|^2$. As $g$ is largest at $0$, $g'(0)=2\langle\gamma'(0),p\rangle=0$. This holds for all directions, so $p=\pm RN$ at this point. And $g''(0)=2+2\langle\gamma''(0),p\rangle\le0$. So $\pm R\langle\gamma''(0),N\rangle\le-1$. By [[geo.surfaces.curvature]] this holds with $\langle A\gamma',\gamma'\rangle$ for all directions $\gamma'$, so $\pm\kappa_1\le-\frac1R$ and $\pm\kappa_2\le-\frac1R$ with the same sign. So $\kappa_1\kappa_2\ge\frac1{R^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.compact
+requires:
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Compare the acceleration of curves with the principal curvatures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p\in M$ have the largest distance $R$ from $0$.
+  title: The farthest point

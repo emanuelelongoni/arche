@@ -1,0 +1,33 @@
+id: prob.gaussian.isserlis-graph
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Gaussian matrices count maps
+gist: The mean trace of a power of a random matrix is a polynomial in the size, and its coefficients count maps
+  by their genus.
+body: |-
+  Let $N\ge1$. Let $H$ be the random complex $N$ by $N$ matrix with $H_{aa}=\xi_{aa}$, and $H_{ab}=\frac{\xi_{ab}+\sqrt{-1}\,\eta_{ab}}{\sqrt2}$ and $H_{ba}=\overline{H_{ab}}$ for $a<b$, where all $\xi_{ab}$ ($a\le b$) and $\eta_{ab}$ ($a<b$) are independent and normal with mean $0$ and variance $1$.
+
+  Let $k\ge1$, and let $\sigma$ be the permutation $q\mapsto q+1$ of $\{1,\ldots,2k\}$, with $2k\mapsto1$. For each permutation $\alpha$ of $\{1,\ldots,2k\}$ with $\alpha^2=1$ and without fixed points, $(\sigma,\alpha)$ is a map with one vertex and $k$ edges. Let $f(\alpha)$ be the number of its faces, that is, of the cycles of $\sigma\alpha$. Let $\varepsilon_g(k)$ be the number of these $\alpha$ for which the map has the genus $g$.
+
+  (a) We have
+  $$E(\operatorname{tr}H^{2k})=\sum_\alpha N^{f(\alpha)}=\sum_{g\ge0}\varepsilon_g(k)\,N^{k+1-2g},$$
+  and $E(\operatorname{tr}H^m)=0$ for odd $m$.
+
+  (b) For $N\to\infty$ the number $N^{-k-1}E(\operatorname{tr}H^{2k})$ tends to $\varepsilon_0(k)$, the number of planar maps among them.
+
+  For $k=2$ there are three $\alpha$. Two of them are planar and one has the genus $1$, so $E(\operatorname{tr}H^4)=2N^3+N$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.wick
+  capability: read
+  reason: Know the sum over pairings for a mean of a product.
+- atom: comb.graphs.maps
+  capability: read
+  reason: Know maps as pairs of permutations.
+- atom: comb.graphs.genus
+  capability: read
+  reason: Know the genus of a map.

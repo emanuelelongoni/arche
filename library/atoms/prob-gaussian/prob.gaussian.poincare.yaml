@@ -1,0 +1,26 @@
+id: prob.gaussian.poincare
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: A covariance formula and Poincaré's inequality
+gist: The variance of a function of Gaussian variables is at most the mean of its squared gradient, whatever the
+  number of variables is.
+body: |-
+  Let $Z$ and $Z'$ be independent standard Gaussian vectors in $\mathbb R^n$, and let $U_\tau=\tau Z+\sqrt{1-\tau^2}\,Z'$ for $0\le\tau\le1$. Let $f,g:\mathbb R^n\to\mathbb R$ have continuous first partial derivatives.
+
+  (a) Suppose that $f$, $g$, $|\nabla f|$ and $|\nabla g|$ are bounded. Then $\tau\mapsto E(f(Z)g(U_\tau))$ is continuous on $[0,1]$, and for $0<\tau<1$ it has the derivative $E\langle\nabla f(Z),\nabla g(U_\tau)\rangle$. So
+  $$E(f(Z)g(Z))-E(f(Z))E(g(Z))=\int_0^1E\langle\nabla f(Z),\nabla g(U_\tau)\rangle\,d\tau.$$
+
+  (b) If $E(f(Z)^2)<\infty$, then
+  $$E(f(Z)^2)-E(f(Z))^2\le E\bigl(|\nabla f(Z)|^2\bigr),$$
+  where the right side may be $\infty$.
+
+  For $f(x)=\langle a,x\rangle$ both sides of (b) are $|a|^2$. So the inequality cannot be improved by a constant.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know standard Gaussian vectors.

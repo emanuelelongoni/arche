@@ -1,0 +1,68 @@
+id: prob.gaussian.concentration.proof-by-log-sobolev
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Herbst's argument
+gist: Applied to exponentials, the logarithmic Sobolev inequality becomes a differential inequality for the logarithm
+  of the exponential mean.
+body: |-
+  *The idea*
+
+  This argument is due to Herbst. The entropy of $e^{\lambda f}$ is, up to a factor, the derivative of $\frac1\lambda\ln E(e^{\lambda f})$ in $\lambda$. The logarithmic Sobolev inequality bounds this derivative by a constant.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds if $f$ is bounded and has continuous first derivatives. The Lipschitz condition gives $|\nabla f|\le L$. As $-f$ satisfies the same conditions, it is enough to treat $\lambda>0$. Let $H(\lambda)=E(e^{\lambda f(Z)})$. Use [[prob.gaussian.log-sobolev]] for $e^{\lambda f/2}$, whose gradient is $\frac\lambda2e^{\lambda f/2}\nabla f$:
+  $$\lambda H'(\lambda)-H(\lambda)\ln H(\lambda)\le\frac{\lambda^2}2E\bigl(|\nabla f(Z)|^2e^{\lambda f(Z)}\bigr)\le\frac{\lambda^2L^2}2H(\lambda).$$
+  Let $K(\lambda)=\frac1\lambda\ln H(\lambda)$. Then $K'(\lambda)=\frac{\lambda H'(\lambda)-H(\lambda)\ln H(\lambda)}{\lambda^2H(\lambda)}\le\frac{L^2}2$. For $\lambda\to0$ we have $K(\lambda)\to\frac{H'(0)}{H(0)}=E(f(Z))$. So $K(\lambda)\le E(f(Z))+\frac{\lambda L^2}2$, and this is (a).
+
+  *Step 2.* If $f$ is bounded, then for $\delta>0$ the function $f_\delta(x)=E(f(x+\delta Z))$ is bounded, has continuous first derivatives, satisfies the same Lipschitz condition as $f$, and $|f_\delta-f|\le L\delta E(|Z|)$. Substitution gives $f_\delta(x)=\int f(y)\,\delta^{-n}p\bigl(\frac{y-x}\delta\bigr)dy$ with the density $p$ of $Z$. Here one may differentiate in $x$ under the integral. The other claims follow from the definition.
+
+  *Step 3.* Part (a) holds for every $f$ as in the theorem. As $|f(x)|\le|f(0)|+L|x|$, $E(|f(Z)|)<\infty$. If $f$ is bounded, the first step holds for $f_\delta$, and $f_\delta\to f$ uniformly for $\delta\to0$. In general let $f_k=\max(-k,\min(f,k))$. It is bounded and satisfies the same Lipschitz condition, so $E(e^{\lambda f_k(Z)})\le e^{\lambda E(f_k(Z))+\lambda^2L^2/2}$. For $k\to\infty$ we have $E(f_k(Z))\to E(f(Z))$ by [[ana.measure.dominated]], and $E(e^{\lambda f(Z)})$ is at most the lower limit of the left sides by [[ana.measure.fatou]].
+
+  *Step 4.* Part (b) holds. For $\lambda>0$ the probability is at most $e^{-\lambda r}E(e^{\lambda(f(Z)-E(f(Z)))})\le e^{-\lambda r+\lambda^2L^2/2}$. Take $\lambda=\frac r{L^2}$. For $r=0$ the claim is trivial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.concentration
+requires:
+- atom: prob.gaussian.log-sobolev
+  capability: apply
+  reason: Bound the entropy of an exponential function.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Keep the bound when a function is approximated.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Let the means of cut functions converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds if $f$ is bounded and has continuous first derivatives.
+  title: Smooth bounded functions
+- id: s2
+  output: If $f$ is bounded, then for $\delta>0$ the function $f_\delta(x)=E(f(x+\delta Z))$ is bounded, has continuous
+    first derivatives, satisfies the same Lipschitz condition as $f$, and $|f_\delta-f|\le L\delta E(|Z|)$.
+  title: Smoothing
+- id: s3
+  output: Part (a) holds for every $f$ as in the theorem.
+  title: All functions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The tail
+  after:
+  - s3
+hypotheses:
+- hypothesis: f satisfies the Lipschitz condition
+  used_in:
+  - s1
+  - s2
+  - s3

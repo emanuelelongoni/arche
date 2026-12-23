@@ -1,0 +1,27 @@
+id: prob.gaussian.concentration
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Gaussian concentration with the best exponent
+gist: A function that changes slowly in every direction is nearly constant on Gaussian space, however many variables
+  it has.
+body: |-
+  Let $Z$ be a standard Gaussian vector in $\mathbb R^n$, let $L>0$, and let $f:\mathbb R^n\to\mathbb R$ satisfy $|f(x)-f(y)|\le L|x-y|$ for all $x,y$. Then $E(|f(Z)|)<\infty$, and:
+
+  (a) $E\bigl(e^{\lambda(f(Z)-E(f(Z)))}\bigr)\le e^{\lambda^2L^2/2}$ for all real $\lambda$.
+
+  (b) $P\bigl(f(Z)-E(f(Z))\ge r\bigr)\le e^{-r^2/(2L^2)}$ for all $r\ge0$.
+
+  For $f(x)=x_1$ and $L=1$ there is equality in (a). So the exponent cannot be improved.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know standard Gaussian vectors.
+relations:
+- relation: generalises
+  target: prob.concentration.gaussian
+  reason: There the exponent is smaller by the factor four over pi squared.

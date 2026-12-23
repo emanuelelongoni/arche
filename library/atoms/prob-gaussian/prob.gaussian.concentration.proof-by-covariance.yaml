@@ -1,0 +1,59 @@
+id: prob.gaussian.concentration.proof-by-covariance
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: The covariance with the own exponential
+gist: The derivative of the exponential mean is a covariance, and the covariance formula bounds it at once.
+body: |-
+  *The idea*
+
+  Let $f$ have the mean $0$. The derivative of $E(e^{\lambda f(Z)})$ in $\lambda$ is $E(f(Z)e^{\lambda f(Z)})$. This is the covariance of $f(Z)$ and $e^{\lambda f(Z)}$. In the covariance formula two gradients of $f$ appear, and each has at most the length $L$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds if $f$ is bounded and has continuous first derivatives. The Lipschitz condition gives $|\nabla f|\le L$. We may subtract the mean from $f$, so let $E(f(Z))=0$. As $-f$ satisfies the same conditions, it is enough to treat $\lambda\ge0$. Let $\psi(\lambda)=E(e^{\lambda f(Z)})$. By [[prob.gaussian.poincare]] (a) for the functions $f$ and $e^{\lambda f}$
+  $$\psi'(\lambda)=E\bigl(f(Z)e^{\lambda f(Z)}\bigr)=\int_0^1E\bigl\langle\nabla f(Z),\lambda e^{\lambda f(U_\tau)}\nabla f(U_\tau)\bigr\rangle d\tau\le\lambda L^2\int_0^1E\bigl(e^{\lambda f(U_\tau)}\bigr)d\tau=\lambda L^2\psi(\lambda),$$
+  since each $U_\tau$ has the distribution of $Z$. So the derivative of $\psi(\lambda)e^{-\lambda^2L^2/2}$ is not positive for $\lambda\ge0$. At $\lambda=0$ this function is $1$. So $\psi(\lambda)\le e^{\lambda^2L^2/2}$.
+
+  *Step 2.* Part (a) holds for every $f$ as in the theorem. As $|f(x)|\le|f(0)|+L|x|$, $E(|f(Z)|)<\infty$. For $k\ge1$ let $f_k=\max(-k,\min(f,k))$, and for $\delta>0$ let $f_{k,\delta}(x)=E(f_k(x+\delta Z))$. The function $f_{k,\delta}$ is bounded and satisfies the same Lipschitz condition. It has continuous first derivatives, because it is the integral of $f_k(y)$ times a smooth density in $y-x$. As $|f_{k,\delta}-f_k|\le L\delta E(|Z|)$, the first step for $f_{k,\delta}$ gives (a) for $f_k$ when $\delta\to0$. For $k\to\infty$ use [[ana.measure.dominated]] for the means $E(f_k(Z))$ and [[ana.measure.fatou]] for $E(e^{\lambda f_k(Z)})$.
+
+  *Step 3.* Part (b) holds. For $\lambda>0$ the probability is at most $e^{-\lambda r}E(e^{\lambda(f(Z)-E(f(Z)))})\le e^{-\lambda r+\lambda^2L^2/2}$. For $r>0$ take $\lambda=\frac r{L^2}$. For $r=0$ the claim is trivial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.concentration
+requires:
+- atom: prob.gaussian.poincare
+  capability: apply
+  reason: Write the covariance of a function and its exponential with gradients.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Keep the bound when a function is approximated.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate the exponential mean and let the means of cut functions converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds if $f$ is bounded and has continuous first derivatives.
+  title: Smooth bounded functions
+- id: s2
+  output: Part (a) holds for every $f$ as in the theorem.
+  title: All functions
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The tail
+  after:
+  - s2
+hypotheses:
+- hypothesis: f satisfies the Lipschitz condition
+  used_in:
+  - s1
+  - s2

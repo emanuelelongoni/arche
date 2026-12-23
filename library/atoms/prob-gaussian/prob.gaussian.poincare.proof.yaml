@@ -1,0 +1,67 @@
+id: prob.gaussian.poincare.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Turn an independent copy into the vector itself
+gist: Move from an independent copy to the vector along a quarter circle, and compute the speed of the covariance.
+body: |-
+  *The idea*
+
+  For $\tau=0$ the vectors $Z$ and $U_\tau$ are independent, and for $\tau=1$ they are equal. So the covariance of $f(Z)$ and $g(Z)$ is the change of $E(f(Z)g(U_\tau))$ from $\tau=0$ to $\tau=1$. The speed is found by an integration by parts in a direction that is independent of $U_\tau$.
+
+  *The argument*
+
+  *Step 1.* For $f,g$ as in (a) the function $h(\tau)=E(f(Z)g(U_\tau))$ is continuous on $[0,1]$, and $h'(\tau)=E\langle\nabla f(Z),\nabla g(U_\tau)\rangle$ for $0<\tau<1$. Continuity follows from [[ana.measure.dominated]]. Let $\kappa=\sqrt{1-\tau^2}$. As $|\nabla g|$ is bounded and $|Z|+|Z'|$ has a finite mean, one may differentiate under the mean:
+  $$h'(\tau)=E\Bigl(f(Z)\Bigl\langle\nabla g(U_\tau),Z-\frac\tau\kappa Z'\Bigr\rangle\Bigr)=\frac1\kappa E\bigl(f(Z)\langle\nabla g(U_\tau),V\rangle\bigr),\qquad V=\kappa Z-\tau Z'.$$
+  The pair $(U_\tau,V)$ arises from $(Z,Z')$ by an orthogonal matrix, because $\tau^2+\kappa^2=1$. So $U_\tau$ and $V$ are independent standard vectors by [[prob.gaussian.vector]]. Also $Z=\tau U_\tau+\kappa V$. Fix the value $u$ of $U_\tau$. For a bounded function $k$ on $\mathbb R^n$ with bounded continuous first derivatives $E(V_lk(V))=E(\partial_lk(V))$, by integration by parts in one variable. Take $k(v)=f(\tau u+\kappa v)$, where $\partial_lk(v)=\kappa\,\partial_lf(\tau u+\kappa v)$. Multiply by $\partial_lg(u)$ and add over $l$. Then take the mean over $U_\tau$. The factor $\kappa$ cancels $\frac1\kappa$.
+
+  *Step 2.* Part (a) holds. We have $h(1)=E(f(Z)g(Z))$, and $h(0)=E(f(Z))E(g(Z'))=E(f(Z))E(g(Z))$. The derivative from the first step is bounded and continuous in $\tau$, so $h(1)-h(0)=\int_0^1h'(\tau)d\tau$.
+
+  *Step 3.* The inequality in (b) holds if $f$ and $|\nabla f|$ are bounded. Put $g=f$ in (a). For each $\tau$ the vector $U_\tau$ is standard. By the inequality of Cauchy and Schwarz $E\langle\nabla f(Z),\nabla f(U_\tau)\rangle\le E(|\nabla f(Z)|^2)$.
+
+  *Step 4.* Part (b) holds. Let $E(f(Z)^2)$ and $E(|\nabla f(Z)|^2)$ be finite. Let $\chi:\mathbb R^n\to[0,1]$ have continuous first derivatives with $|\nabla\chi|\le c$, $\chi(x)=1$ for $|x|\le1$ and $\chi(x)=0$ for $|x|\ge2$. For $R\ge1$ let $f_R(x)=\chi\bigl(\frac xR\bigr)f(x)$. This function and its gradient are bounded, so the third step applies to it. For $R\to\infty$ we have $f_R\to f$ and $\nabla f_R\to\nabla f$ at every point, $|f_R|\le|f|$ and $|\nabla f_R|\le|\nabla f|+c|f|$. By [[ana.measure.dominated]] all the means in the inequality converge. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.poincare
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Know that a rotation of two independent standard vectors gives two independent standard vectors.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the mean and remove a cut-off.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f,g$ as in (a) the function $h(\tau)=E(f(Z)g(U_\tau))$ is continuous on $[0,1]$, and $h'(\tau)=E\langle\nabla
+    f(Z),\nabla g(U_\tau)\rangle$ for $0<\tau<1$.
+  title: The derivative
+- id: s2
+  output: Part (a) holds.
+  title: The formula
+  after:
+  - s1
+- id: s3
+  output: The inequality in (b) holds if $f$ and $|\nabla f|$ are bounded.
+  title: The inequality for bounded functions
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The general case
+  after:
+  - s3
+hypotheses:
+- hypothesis: f and g and their gradients are bounded in (a)
+  used_in:
+  - s1
+  - s2
+- hypothesis: the square of f has a finite mean in (b)
+  used_in:
+  - s4

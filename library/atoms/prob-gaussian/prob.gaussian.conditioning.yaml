@@ -1,0 +1,26 @@
+id: prob.gaussian.conditioning
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Conditional laws of Gaussian vectors
+gist: If one part of a Gaussian vector is known, the rest is Gaussian around a linear prediction, with an error
+  that does not depend on the known value.
+body: |-
+  Let $(X,Y)$ be a Gaussian vector with $X$ in $\mathbb R^m$ and $Y$ in $\mathbb R^k$. Let $\mu_X,\mu_Y$ be the means, and let $C_{XX}$, $C_{XY}$, $C_{YX}=C_{XY}^{\mathsf T}$ and $C_{YY}$ be the blocks of the covariance matrix, so $(C_{XY})_{ij}$ is the covariance of $X_i$ and $Y_j$.
+
+  (a) There is a real $m$ by $k$ matrix $B$ with $BC_{YY}=C_{XY}$. If $C_{YY}$ is invertible, $B=C_{XY}C_{YY}^{-1}$.
+
+  (b) For each such $B$ the vector $R=X-\mu_X-B(Y-\mu_Y)$ is independent of $Y$ and has the distribution $N(0,S)$ with $S=C_{XX}-BC_{YX}$.
+
+  (c) For $y\in\mathbb R^k$ let $\nu_y=N(\mu_X+B(y-\mu_Y),S)$. For every bounded Borel function $h:\mathbb R^m\to\mathbb R$ and every Borel set $D\subseteq\mathbb R^k$
+  $$E\bigl(h(X)1_D(Y)\bigr)=E\Bigl(1_D(Y)\int h\,d\nu_Y\Bigr).$$
+
+  Part (c) says that $\nu_y$ is a conditional distribution of $X$ given $Y=y$. Such a family is determined only for almost every $y$ with respect to the distribution of $Y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know the Gaussian law with a given mean and covariance matrix.

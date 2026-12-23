@@ -1,0 +1,24 @@
+id: x.prob.gaussian.quadrant
+kind: problem
+cluster: prob-gaussian
+status: draft
+title: Both variables are positive
+gist: Find the probability that two correlated normal variables are positive at the same time.
+body: |-
+  Let $(X,Y)$ be a Gaussian vector with mean $0$, $E(X^2)=E(Y^2)=1$ and $E(XY)=\rho$. Compute $P(X>0,Y>0)$. For which $\rho$ is it $\frac13$?
+
+  Hint: the direction of a standard Gaussian vector in the plane is uniform.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know that the covariances determine the law.
+exercises:
+- atom: prob.gaussian.vector
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,42 @@
+id: x.prob.gaussian.quadrant.solution
+kind: solution
+cluster: prob-gaussian
+status: draft
+title: Measure an angle
+gist: In coordinates in which the law is round, the event is a wedge, and its probability is its angle.
+body: |-
+  *The answer*
+
+  $P(X>0,Y>0)=\frac14+\frac{\arcsin\rho}{2\pi}$. It is $\frac13$ for $\rho=\frac12$.
+
+  *The argument*
+
+  As $|E(XY)|\le1$, we have $\rho=\sin\theta$ with $\theta=\arcsin\rho\in[-\frac\pi2,\frac\pi2]$.
+
+  *Step 1.* The probability is that of the event $\cos\Psi>0$ and $\sin(\Psi+\theta)>0$, where $\Psi$ is uniformly distributed on $(-\pi,\pi)$. Let $Z_1,Z_2$ be independent and standard. The pair $(Z_1,Z_1\sin\theta+Z_2\cos\theta)$ is Gaussian with mean $0$, variances $1$ and the covariance $\sin\theta=\rho$. By [[prob.gaussian.vector]] (a) it has the distribution of $(X,Y)$. In polar coordinates $Z_1=r\cos\Psi$, $Z_2=r\sin\Psi$ the density $\frac1{2\pi}e^{-r^2/2}r$ does not depend on the angle, so $\Psi$ is uniform. And $Z_1\sin\theta+Z_2\cos\theta=r\sin(\Psi+\theta)$.
+
+  *Step 2.* The formula holds. The first condition says $-\frac\pi2<\Psi<\frac\pi2$. Then $-\pi<\Psi+\theta<\pi$, and the second condition says $\Psi>-\theta$. So $\Psi$ lies in the interval from $-\theta$ to $\frac\pi2$, which has the length $\frac\pi2+\theta$. Divide by $2\pi$. The value $\frac13$ means $\arcsin\rho=\frac\pi6$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.gaussian.quadrant
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Replace the pair by a linear image of a standard vector.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The probability is that of the event $\cos\Psi>0$ and $\sin(\Psi+\theta)>0$, where $\Psi$ is uniformly
+    distributed on $(-\pi,\pi)$.
+  title: A round picture
+- id: s2
+  output: The formula holds.
+  title: The wedge
+  after:
+  - s1

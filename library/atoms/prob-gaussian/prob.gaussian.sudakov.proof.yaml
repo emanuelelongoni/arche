@@ -1,0 +1,61 @@
+id: prob.gaussian.sudakov.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: All signs at once
+gist: The maximum over all choices of signs can be computed exactly, and comparison carries it over to independent
+  variables.
+body: |-
+  *The idea*
+
+  One needs a family of $2^k$ Gaussian variables whose maximum is easy to compute. Take all sums $\pm Z_1\pm\cdots\pm Z_k$. The largest of them is $|Z_1|+\cdots+|Z_k|$.
+
+  *The argument*
+
+  *Step 1.* If $V_1,\ldots,V_N$ are independent normal variables with mean $0$ and variance $1$ and $N=2^k$ with $k\ge1$, then $E(\max_iV_i)\ge\sqrt{\frac k\pi}$. Let $Z_1,\ldots,Z_k$ be of the same kind, and for $e\in\{1,-1\}^k$ let $Y_e=\sum_je_jZ_j$. If $e$ and $e'$ differ at $d$ places, then $E((Y_e-Y_{e'})^2)=4d\le4k$. Number the $V_i$ by the $e$ too. For $e\ne e'$ we have $E((\sqrt{2k}\,V_e-\sqrt{2k}\,V_{e'})^2)=4k$. By [[prob.gaussian.slepian]] (b)
+  $$\sqrt{2k}\,E(\max_eV_e)\ge E(\max_eY_e)=\sum_{j=1}^kE(|Z_j|)=k\sqrt{\frac2\pi}.$$
+
+  *Step 2.* If $V_1,\ldots,V_n$ are independent normal variables with mean $0$ and variance $1$ and $n\ge2$, then $E(\max_iV_i)\ge\sqrt{\frac{\ln n}{2\pi\ln2}}$. Let $k\ge1$ be the integer with $2^k\le n<2^{k+1}$. Then $\log_2n<k+1\le2k$. The maximum of all $V_i$ is at least that of the first $2^k$. By the first step its mean is at least $\sqrt{\frac k\pi}\ge\sqrt{\frac{\log_2n}{2\pi}}$.
+
+  *Step 3.* The lower bound holds. For $n=1$ both sides are $0$. For $n\ge2$ let $V_1,\ldots,V_n$ be as in the second step. Then $E\bigl(\bigl(\frac a{\sqrt2}V_i-\frac a{\sqrt2}V_j\bigr)^2\bigr)=a^2\le E((X_i-X_j)^2)$ for $i\ne j$. By [[prob.gaussian.slepian]] (b)
+  $$E(\max_iX_i)\ge\frac a{\sqrt2}E(\max_iV_i)\ge\frac{a\sqrt{\ln n}}{2\sqrt{\pi\ln2}},$$
+  and $2\sqrt{\pi\ln2}<3$, because $4\pi\ln2<4\cdot3.15\cdot0.7=8.82$.
+
+  *Step 4.* If $X_1,\ldots,X_n$ are normal with mean $0$ and variance $1$, then $E(\max_iX_i)\le\sqrt{2\ln n}$. For $\lambda>0$ the convexity of the exponential function gives $e^{\lambda E(\max_iX_i)}\le E(e^{\lambda\max_iX_i})\le\sum_iE(e^{\lambda X_i})=ne^{\lambda^2/2}$. So $E(\max_iX_i)\le\frac{\ln n}\lambda+\frac\lambda2$. For $n\ge2$ take $\lambda=\sqrt{2\ln n}$. For $n=1$ let $\lambda\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.sudakov
+requires:
+- atom: prob.gaussian.slepian
+  capability: apply
+  reason: Compare the mean of the maximum for two families of increments.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V_1,\ldots,V_N$ are independent normal variables with mean $0$ and variance $1$ and $N=2^k$ with $k\ge1$,
+    then $E(\max_iV_i)\ge\sqrt{\frac k\pi}$.
+  title: Powers of two
+- id: s2
+  output: If $V_1,\ldots,V_n$ are independent normal variables with mean $0$ and variance $1$ and $n\ge2$, then
+    $E(\max_iV_i)\ge\sqrt{\frac{\ln n}{2\pi\ln2}}$.
+  title: Independent variables
+  after:
+  - s1
+- id: s3
+  output: The lower bound holds.
+  title: The lower bound
+  after:
+  - s2
+- id: s4
+  output: If $X_1,\ldots,X_n$ are normal with mean $0$ and variance $1$, then $E(\max_iX_i)\le\sqrt{2\ln n}$.
+  title: The order is right
+hypotheses:
+- hypothesis: the increments are at least a in mean square
+  used_in:
+  - s3

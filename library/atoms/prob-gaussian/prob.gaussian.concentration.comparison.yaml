@@ -1,0 +1,24 @@
+id: prob.gaussian.concentration.comparison
+kind: comparison
+cluster: prob-gaussian
+status: draft
+title: Entropy or covariance
+gist: Both proofs study the exponential mean as a function of its parameter, and they bound its growth by different
+  inequalities.
+body: |-
+  The proof [[prob.gaussian.concentration.proof-by-log-sobolev]] needs only one inequality for the law of $Z$. So it works for every law with a logarithmic Sobolev inequality, and such an inequality passes from two laws to their product. This is the usual way to concentration for laws that are not Gaussian.
+
+  The proof [[prob.gaussian.concentration.proof-by-covariance]] is shorter and does not need the entropy. But it uses the exact formula for the covariance, which belongs to the Gaussian law.
+
+  The proof [[prob.concentration.gaussian.proof]] also compares $Z$ with an independent copy along an arc. It bounds the exponential of the whole change by Jensen's inequality, and this costs the factor $\frac{\pi^2}4$ in the exponent. Here the derivative in $\lambda$ is taken first, and nothing is lost.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- prob.gaussian.concentration.proof-by-log-sobolev
+- prob.gaussian.concentration.proof-by-covariance
+requires:
+- atom: prob.gaussian.concentration
+  capability: read
+  reason: Know the bound that both proofs show.

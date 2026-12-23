@@ -1,0 +1,70 @@
+id: prob.gaussian.vector.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: One function knows the whole law
+gist: The characteristic function of a vector determines its law, and for Gaussian vectors it contains only the
+  mean and the covariances.
+body: |-
+  *The idea*
+
+  For a random vector $X$ in $\mathbb R^m$ let $\varphi_X(t)=E(e^{i\langle t,X\rangle})$. The value at $t$ is the value at $1$ of the characteristic function of the single number $\langle t,X\rangle$. So statements about all combinations of the coordinates are statements about $\varphi_X$.
+
+  *The argument*
+
+  *Step 1.* If $\varphi_X=\varphi_Y$ for two random vectors in $\mathbb R^m$, then $X$ and $Y$ have the same distribution. For $\sigma>0$ let $h_\sigma(x)=(\sigma\sqrt{2\pi})^{-m}e^{-|x|^2/(2\sigma^2)}$, the density of $\sigma$ times a standard vector. It is a product of $m$ functions of one variable, and the formula for these in the second step of [[prob.limits.levy.proof]] gives
+  $$h_\sigma(x)=\frac1{(2\pi)^m}\int_{\mathbb R^m}e^{-\sigma^2|t|^2/2}e^{i\langle t,x\rangle}dt,\qquad E(h_\sigma(y-X))=\frac1{(2\pi)^m}\int_{\mathbb R^m}e^{-\sigma^2|t|^2/2}e^{i\langle t,y\rangle}\varphi_X(-t)\,dt.$$
+  So $\varphi_X$ determines $\int g(y)E(h_\sigma(y-X))dy=E\bigl(\int g(X+\sigma z)h_1(z)dz\bigr)$ for every continuous $g$ that is $0$ outside a ball. For $\sigma\to0$ this tends to $E(g(X))$ by [[ana.measure.dominated]]. The indicator function of a closed box is the limit of a decreasing sequence of such $g$. So $\varphi_X$ determines the probability of every closed box, and so the distribution of $X$.
+
+  *Step 2.* Parts (a) and (b) hold. By [[lin.spectral.square-root]] there is a symmetric matrix $A$ with $A^2=C$, so $AA^{\mathsf T}=C$ and $X=\mu+AZ$ is as required. Now let $A$ be any matrix with $AA^{\mathsf T}=C$. The mean and the covariances of $\mu+AZ$ follow from $E(Z_j)=0$ and $E(Z_jZ_l)=1$ for $j=l$ and $0$ otherwise. The characteristic function of a normal variable with mean $0$ and variance $1$ is $e^{-s^2/2}$. With $s=A^{\mathsf T}t$ and independence
+  $$E(e^{i\langle t,\mu+AZ\rangle})=e^{i\langle t,\mu\rangle}\prod_jE(e^{is_jZ_j})=e^{i\langle t,\mu\rangle-|s|^2/2},\qquad|s|^2=\langle A^{\mathsf T}t,A^{\mathsf T}t\rangle=\langle t,Ct\rangle.$$
+  This is (b). The right side depends only on $\mu$ and $C$. By the first step the distribution does too.
+
+  *Step 3.* Part (c) holds. If $X$ has the distribution of $\mu+AZ$, put $ut$ with a real number $u$ in place of $t$ in (b). So $\langle t,X\rangle$ has the characteristic function $e^{iu\langle t,\mu\rangle-u^2\langle t,Ct\rangle/2}$ in $u$. It is normal if $\langle t,Ct\rangle>0$, and almost surely constant otherwise. Conversely let all $\langle t,X\rangle$ be normal or constant. Then the coordinates of $X$ have finite second moments. Let $\mu$ be the mean and $C$ the matrix of the covariances. The number $\langle t,X\rangle$ has the mean $\langle t,\mu\rangle$ and the variance $\langle t,Ct\rangle\ge0$. So $\varphi_X(t)=e^{i\langle t,\mu\rangle-\frac12\langle t,Ct\rangle}$, and $X$ has the distribution $N(\mu,C)$ by (b) and the first step.
+
+  *Step 4.* Part (d) holds. Let $A$ be the symmetric matrix of the second step. As $(\det A)^2=\det C\ne0$, it is invertible. The vector $Z$ in $\mathbb R^m$ has the density $(2\pi)^{-m/2}e^{-|z|^2/2}$. Substitute $x=\mu+Az$. Then $|z|^2=|A^{-1}(x-\mu)|^2=\langle x-\mu,C^{-1}(x-\mu)\rangle$, and the volume changes by the factor $|\det A|=\sqrt{\det C}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.vector
+requires:
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Write a covariance matrix as a product of a matrix with its transpose.
+- atom: prob.limits.levy.proof
+  capability: read
+  reason: Know the integral formula for a narrow normal density on the line.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Let the added blur tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\varphi_X=\varphi_Y$ for two random vectors in $\mathbb R^m$, then $X$ and $Y$ have the same distribution.
+  title: Characteristic functions of vectors
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Existence and uniqueness
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Combinations of the coordinates
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The density
+hypotheses:
+- hypothesis: C is symmetric and positive semidefinite
+  used_in:
+  - s2
+- hypothesis: C is invertible in (d)
+  used_in:
+  - s4

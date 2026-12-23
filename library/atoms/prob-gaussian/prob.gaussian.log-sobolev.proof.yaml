@@ -1,0 +1,75 @@
+id: prob.gaussian.log-sobolev.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Entropy along the path to independence
+gist: Let the function be averaged more and more, and compare at every moment the speed at which the entropy falls
+  with the gradient at the start.
+body: |-
+  *The idea*
+
+  Let $F>0$ be a function. The mean values $G_\tau(x)=E\bigl(F(\tau x+\sqrt{1-\tau^2}\,Z')\bigr)$ join the constant $E(F(Z))$ for $\tau=0$ with $F$ for $\tau=1$. The entropy grows along this path from $0$ to the entropy of $F$. Its speed contains the gradient of $G_\tau$, and this is an average of the gradient of $F$.
+
+  *The argument*
+
+  Let $Z'$ and $U_\tau$ be as in [[prob.gaussian.poincare]]. In the first three steps let $F$ have continuous first derivatives, let $|\nabla F|$ be bounded, and let $0<a\le F\le b$ with constants $a,b$. For $0\le\tau\le1$ let $G_\tau(x)=E(F(\tau x+\sqrt{1-\tau^2}Z'))$ and $H_\tau(x)=E(\nabla F(\tau x+\sqrt{1-\tau^2}Z'))$, and let $\Lambda(\tau)=E(G_\tau(Z)\ln G_\tau(Z))$.
+
+  *Step 1.* The function $\Lambda$ is continuous on $[0,1]$, and $\Lambda'(\tau)=\tau\,E\Bigl(\frac{|H_\tau(Z)|^2}{G_\tau(Z)}\Bigr)$ for $0<\tau<1$. We have $a\le G_\tau\le b$, and by [[ana.measure.dominated]] $G_\tau$ has the gradient $\tau H_\tau$, which is continuous and bounded. Also $G_\tau(x)$ is continuous in $\tau$ on $[0,1]$ and has for $0<\tau<1$ a derivative in $\tau$, which is at most a constant times $1+|x|$ as long as $\tau$ stays away from $1$. So one may differentiate under the mean. The derivative of $y\ln y$ is $\ln y+1$. Fix $\tau_0$ with $0<\tau_0<1$ and let $w=\ln G_{\tau_0}+1$. Then
+  $$\Lambda'(\tau_0)=E\Bigl(w(Z)\,\frac{\partial}{\partial\tau}G_\tau(Z)\Big|_{\tau=\tau_0}\Bigr)=\frac d{d\tau}E\bigl(w(Z)F(U_\tau)\bigr)\Big|_{\tau=\tau_0}=E\langle\nabla w(Z),\nabla F(U_{\tau_0})\rangle.$$
+  The last equation is [[prob.gaussian.poincare]] (a) for the functions $w$ and $F$. Take the mean over $Z'$ first. As $\nabla w=\frac{\tau_0H_{\tau_0}}{G_{\tau_0}}$, this gives the claim.
+
+  *Step 2.* For $0<\tau<1$ we have $\Lambda'(\tau)\le\tau\,E\Bigl(\frac{|\nabla F(Z)|^2}{F(Z)}\Bigr)$. Fix $x$ and let $y=\tau x+\sqrt{1-\tau^2}Z'$. Write $\nabla F(y)=\frac{\nabla F(y)}{\sqrt{F(y)}}\sqrt{F(y)}$. The inequality of Cauchy and Schwarz gives
+  $$|H_\tau(x)|^2\le E\Bigl(\frac{|\nabla F(y)|^2}{F(y)}\Bigr)G_\tau(x).$$
+  Divide by $G_\tau(x)$, put $x=Z$ and take the mean. Then $y$ becomes $U_\tau$, which is standard.
+
+  *Step 3.* We have $E(F(Z)\ln F(Z))-E(F(Z))\ln E(F(Z))\le\frac12E\Bigl(\frac{|\nabla F(Z)|^2}{F(Z)}\Bigr)$. The left side is $\Lambda(1)-\Lambda(0)$. The function $\Lambda(\tau)-\frac{\tau^2}2E\bigl(\frac{|\nabla F(Z)|^2}{F(Z)}\bigr)$ is continuous on $[0,1]$ and does not increase, by the second step.
+
+  *Step 4.* The theorem holds. First let $f$ and $|\nabla f|$ be bounded. For $\varepsilon>0$ use the third step for $F=f^2+\varepsilon$. As $\nabla F=2f\nabla f$, we have $\frac{|\nabla F|^2}F=\frac{4f^2|\nabla f|^2}{f^2+\varepsilon}\le4|\nabla f|^2$. For $\varepsilon\to0$ this gives the inequality for $f$. In the general case let $E(|\nabla f(Z)|^2)<\infty$, and let $f_R(x)=\chi\bigl(\frac xR\bigr)f(x)$, where $\chi:\mathbb R^n\to[0,1]$ has bounded continuous first derivatives, $\chi(x)=1$ for $|x|\le1$ and $\chi(x)=0$ for $|x|\ge2$. The inequality holds for $f_R$. For $R\to\infty$ we have $E(f_R(Z)^2)\to E(f(Z)^2)$ and $E(|\nabla f_R(Z)|^2)\to E(|\nabla f(Z)|^2)$ by [[ana.measure.dominated]], since $|\nabla f_R|\le|\nabla f|+c|f|$ for $R\ge1$ with a bound $c$ of $|\nabla\chi|$. By [[ana.measure.fatou]] for the functions $f_R(Z)^2\ln f_R(Z)^2+\frac1e\ge0$, the mean of $f(Z)^2\ln f(Z)^2$ is at most the lower limit of the means for $f_R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.log-sobolev
+requires:
+- atom: prob.gaussian.poincare
+  capability: apply
+  reason: Compute the derivative of a mean along the path.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the mean and pass to limits.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Keep the inequality for the entropy when the cut-off is removed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\Lambda$ is continuous on $[0,1]$, and $\Lambda'(\tau)=\tau\,E\Bigl(\frac{|H_\tau(Z)|^2}{G_\tau(Z)}\Bigr)$
+    for $0<\tau<1$.
+  title: The speed of the entropy
+- id: s2
+  output: For $0<\tau<1$ we have $\Lambda'(\tau)\le\tau\,E\Bigl(\frac{|\nabla F(Z)|^2}{F(Z)}\Bigr)$.
+  title: The speed is bounded
+  after:
+  - s1
+- id: s3
+  output: We have $E(F(Z)\ln F(Z))-E(F(Z))\ln E(F(Z))\le\frac12E\Bigl(\frac{|\nabla F(Z)|^2}{F(Z)}\Bigr)$.
+  title: Positive functions
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The general case
+  after:
+  - s3
+hypotheses:
+- hypothesis: f has continuous first derivatives
+  used_in:
+  - s1
+  - s4
+- hypothesis: the square of f has a finite mean
+  used_in:
+  - s4

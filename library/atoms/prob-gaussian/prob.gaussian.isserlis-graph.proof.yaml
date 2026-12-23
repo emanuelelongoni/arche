@@ -1,0 +1,69 @@
+id: prob.gaussian.isserlis-graph.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Indices that must agree along the faces
+gist: Each pairing of the factors forces equalities between the indices, and the free indices are the faces of a
+  map.
+body: |-
+  *The idea*
+
+  Write the trace as a sum over closed walks of indices. In the mean, every pairing of the $2k$ factors contributes. Two paired factors give $1$ if their indices fit and $0$ otherwise. So one only has to count the free indices.
+
+  *The argument*
+
+  *Step 1.* For all $a,b,c,d$ we have $E(H_{ab}H_{cd})=1$ if $a=d$ and $b=c$, and $E(H_{ab}H_{cd})=0$ otherwise. If $\{a,b\}\ne\{c,d\}$, the two entries are independent with mean $0$. We have $E(H_{aa}^2)=1$. For $a\ne b$ we have $E(H_{ab}H_{ba})=\frac12E(\xi^2+\eta^2)=1$ and $E(H_{ab}^2)=\frac12E(\xi^2-\eta^2+2\sqrt{-1}\,\xi\eta)=0$, where $\xi$ and $\eta$ are the two real variables that belong to $a$ and $b$.
+
+  *Step 2.* We have $E(\operatorname{tr}H^{2k})=\sum_\alpha N^{f(\alpha)}$, and $E(\operatorname{tr}H^m)=0$ for odd $m$. We have $\operatorname{tr}H^m=\sum H_{i_1i_2}H_{i_2i_3}\cdots H_{i_mi_1}$, where the indices run from $1$ to $N$. The real and the imaginary parts of the entries form a Gaussian vector. Both sides of the formula in [[prob.gaussian.wick]] are linear in each factor. So it holds for complex linear combinations of the coordinates of a Gaussian vector too. For odd $m$ this gives $0$. For $m=2k$ the pairings are the permutations $\alpha$ of the theorem. By the first step the pair $\{q,\alpha(q)\}$ gives the factor $1$ if $i_q=i_{\sigma\alpha(q)}$ and $i_{\sigma(q)}=i_{\alpha(q)}$, and $0$ otherwise. The second condition is the first one for $\alpha(q)$ in place of $q$. So the product for $\alpha$ is $1$ if $i_q=i_{\sigma\alpha(q)}$ for all $q$, and $0$ otherwise. This says that $q\mapsto i_q$ is constant on the cycles of $\sigma\alpha$. There are $N^{f(\alpha)}$ such choices of the indices.
+
+  *Step 3.* Parts (a) and (b) hold. The pair $(\sigma,\alpha)$ is a map, because $\sigma$ alone moves every element to every other one. It has one vertex, $k$ edges and $f(\alpha)$ faces. By [[comb.graphs.genus]] (b) $1-k+f(\alpha)=2-2g$ with an integer $g\ge0$, so $f(\alpha)=k+1-2g$. Sort the sum in the second step by $g$. This is (a). Divide by $N^{k+1}$. All terms with $g\ge1$ tend to $0$.
+
+  *Step 4.* For $k=2$ we have $E(\operatorname{tr}H^4)=2N^3+N$. For $\alpha=(1\,2)(3\,4)$ the permutation $\sigma\alpha$ sends $1\mapsto3$, $3\mapsto1$ and fixes $2$ and $4$, so $f=3$. For $\alpha=(1\,4)(2\,3)$ one also gets $f=3$, by a rotation of the numbers. For $\alpha=(1\,3)(2\,4)$ it sends $1\mapsto4\mapsto3\mapsto2\mapsto1$, so $f=1$. $\blacksquare$
+
+  *Remarks*
+
+  The numbers $\varepsilon_0(k)$ are the Catalan numbers. This agrees with the limits for real symmetric matrices in [[prob.concentration.wigner-moments]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.isserlis-graph
+requires:
+- atom: prob.gaussian.wick
+  capability: apply
+  reason: Expand the mean of a product of matrix entries.
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Replace the number of faces by the genus.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $a,b,c,d$ we have $E(H_{ab}H_{cd})=1$ if $a=d$ and $b=c$, and $E(H_{ab}H_{cd})=0$ otherwise.
+  title: Covariances of the entries
+- id: s2
+  output: We have $E(\operatorname{tr}H^{2k})=\sum_\alpha N^{f(\alpha)}$, and $E(\operatorname{tr}H^m)=0$ for odd
+    $m$.
+  title: One pairing
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The sum
+  after:
+  - s2
+- id: s4
+  output: For $k=2$ we have $E(\operatorname{tr}H^4)=2N^3+N$.
+  title: The example
+  after:
+  - s3
+hypotheses:
+- hypothesis: the entries are Gaussian and independent up to symmetry
+  used_in:
+  - s1
+  - s2

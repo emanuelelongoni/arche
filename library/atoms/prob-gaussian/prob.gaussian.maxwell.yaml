@@ -1,0 +1,22 @@
+id: prob.gaussian.maxwell
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Maxwell's characterisation of the normal law
+gist: Independence of the coordinates and symmetry under rotations together leave only the normal distribution.
+body: |-
+  Let $n\ge2$, and let $X_1,\ldots,X_n$ be independent real random variables. The following are equivalent.
+
+  (1) For every orthogonal $n$ by $n$ matrix $O$ the vector $OX$ has the same distribution as $X=(X_1,\ldots,X_n)$.
+
+  (2) There is $\sigma\ge0$ such that every $X_i$ is normal with mean $0$ and variance $\sigma^2$. For $\sigma=0$ this means that $X_i=0$ almost surely.
+
+  For $n=1$ the condition (1) says only that $X_1$ and $-X_1$ have the same distribution.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.levy
+  capability: read
+  reason: Know the characteristic function of a random variable.

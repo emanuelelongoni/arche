@@ -1,0 +1,57 @@
+id: prob.gaussian.sphere.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Divide a Gaussian vector by its length
+gist: The direction of a Gaussian vector is uniform, and its length is almost the square root of the dimension.
+body: |-
+  *The idea*
+
+  Let $Z_1,Z_2,\ldots$ be independent and standard. By the law of large numbers $Z_1^2+\cdots+Z_n^2\approx n$. So to divide $(Z_1,\ldots,Z_n)$ by its length and to multiply by $\sqrt n$ changes almost nothing.
+
+  *The argument*
+
+  *Step 1.* If $Z$ is standard in $\mathbb R^n$, the law of $\frac Z{|Z|}$ on $S^{n-1}$ is invariant under all orthogonal maps. The length is almost surely not $0$. For an orthogonal matrix $O$ we have $O\frac Z{|Z|}=\frac{OZ}{|OZ|}$, and $OZ$ is standard by [[prob.gaussian.vector]], since $OO^{\mathsf T}=I$.
+
+  *Step 2.* Two probability laws $\mu$ and $\nu$ on $S^{n-1}$ that are invariant under all orthogonal maps are equal. For $t\in\mathbb R^n$ the number $\hat\mu(t)=\int e^{i\langle t,x\rangle}d\mu(x)$ depends only on $|t|$, because for each other $t'$ with the same length there is an orthogonal map that sends $t$ to $t'$. The same holds for $\hat\nu$. Let $r\ge0$. By [[ana.measure.fubini]]
+  $$\int\hat\mu(ry)\,d\nu(y)=\iint e^{ir\langle y,x\rangle}d\mu(x)d\nu(y)=\int\hat\nu(rx)\,d\mu(x).$$
+  On the left the function is constant and equal to $\hat\mu(t)$ for each $t$ with $|t|=r$. On the right it is $\hat\nu(t)$. So $\hat\mu=\hat\nu$. By the first step of [[prob.gaussian.vector.proof]] $\mu=\nu$.
+
+  *Step 3.* Part (b) holds. Let $Z_1,Z_2,\ldots$ be independent and standard on one probability space, and let $\varrho_n=\sqrt{Z_1^2+\cdots+Z_n^2}$. By the first two steps $U^{(n)}$ has the law of $\frac1{\varrho_n}(Z_1,\ldots,Z_n)$. The variables $Z_i^2$ are independent with the mean $1$, and their fourth moments are finite and equal. By [[ana.measure.strong-law]] $\frac{\varrho_n^2}n\to1$ almost surely. So $\frac{\sqrt n}{\varrho_n}Z_i\to Z_i$ almost surely for $i=1,\ldots,k$. As $g$ is bounded and continuous, the claim follows from [[ana.measure.dominated]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.sphere
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Know that the standard law is invariant under orthogonal maps.
+- atom: ana.measure.strong-law
+  capability: apply
+  reason: Compute the length of a long Gaussian vector.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from almost sure convergence to the means.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange two integrals over the sphere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Z$ is standard in $\mathbb R^n$, the law of $\frac Z{|Z|}$ on $S^{n-1}$ is invariant under all orthogonal
+    maps.
+  title: Existence
+- id: s2
+  output: Two probability laws $\mu$ and $\nu$ on $S^{n-1}$ that are invariant under all orthogonal maps are equal.
+  title: Uniqueness
+- id: s3
+  output: Part (b) holds.
+  title: The limit
+  after:
+  - s1
+  - s2

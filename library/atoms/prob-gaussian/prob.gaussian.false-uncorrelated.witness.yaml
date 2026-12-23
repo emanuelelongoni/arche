@@ -1,0 +1,29 @@
+id: prob.gaussian.false-uncorrelated.witness
+kind: witness
+cluster: prob-gaussian
+status: draft
+title: A fair sign
+gist: Multiply a normal variable by an independent fair sign, and the size stays the same.
+body: |-
+  Let $X$ be normal with mean $0$ and variance $1$, and let $e$ be independent of $X$ with $P(e=1)=P(e=-1)=\frac12$. Let $Y=eX$. As $X$ and $-X$ have the same distribution, $P(Y\le y)=\frac12P(X\le y)+\frac12P(-X\le y)=P(X\le y)$. So $Y$ is normal with mean $0$ and variance $1$. We have $E(XY)=E(e)E(X^2)=0$.
+
+  But $|X|=|Y|$. So $P(|X|\le1,|Y|>1)=0$, while $P(|X|\le1)P(|Y|>1)>0$. The variables are not independent.
+
+  *What is true*
+
+  The sum $X+Y$ is $0$ with the probability $\frac12$, and otherwise it is $2X$. So it is neither normal nor constant, and by [[prob.gaussian.vector]] (c) the pair $(X,Y)$ is not a Gaussian vector. For the parts of a Gaussian vector the claim is true by [[prob.brownian.gaussian]] (b).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.gaussian.false-uncorrelated
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Recognise that the pair is not a Gaussian vector.
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know the true statement for Gaussian vectors.
+parts:
+- id: what-is-true
+  title: What is true

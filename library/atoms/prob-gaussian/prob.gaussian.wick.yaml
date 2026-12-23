@@ -1,0 +1,22 @@
+id: prob.gaussian.wick
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Mean values of products and pairings
+gist: The mean of a product of Gaussian variables is a sum over all ways to divide the factors into pairs.
+body: |-
+  Let $(X_1,\ldots,X_n)$ be a Gaussian vector with mean $0$ and the covariances $C_{ij}=E(X_iX_j)$. A *pairing* of $\{1,\ldots,n\}$ is a partition of this set into sets with two elements.
+
+  (a) If $n$ is odd, $E(X_1X_2\cdots X_n)=0$.
+
+  (b) If $n$ is even, $\displaystyle E(X_1X_2\cdots X_n)=\sum_{P}\prod_{\{i,j\}\in P}C_{ij}$, where $P$ runs through all pairings of $\{1,\ldots,n\}$.
+
+  For example $E(X_1X_2X_3X_4)=C_{12}C_{34}+C_{13}C_{24}+C_{14}C_{23}$. The variables need not be different. If all of them are equal to $Z$ with variance $1$, the formula says that $E(Z^n)$ is the number of pairings, which is $(n-1)(n-3)\cdots3\cdot1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know Gaussian vectors and their covariances.

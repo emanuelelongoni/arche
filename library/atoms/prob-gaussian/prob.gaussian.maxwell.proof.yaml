@@ -1,0 +1,68 @@
+id: prob.gaussian.maxwell.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Pythagoras turns sums of squares into products
+gist: The characteristic function depends only on the length, and it is a product, so it is an exponential of the
+  square.
+body: |-
+  *The idea*
+
+  Let $\varphi$ be the characteristic function of one coordinate. In the plane, the point $(s,t)$ can be rotated to $(\sqrt{s^2+t^2},0)$. Independence turns the value at the first point into a product.
+
+  *The argument*
+
+  Assume (1) in the first three steps.
+
+  *Step 1.* All $X_i$ have the same characteristic function $\varphi$, and it is real. The matrices that exchange two coordinates are orthogonal, so the $X_i$ have the same distribution. The matrix $-I$ is orthogonal, so $X_1$ and $-X_1$ have the same distribution, and $\varphi(t)=E(\cos tX_1)$.
+
+  *Step 2.* For all $s,t\in\mathbb R$ we have $\varphi(s)\varphi(t)=\varphi(\sqrt{s^2+t^2})$. Let $r=\sqrt{s^2+t^2}$. There is a rotation $O$ of the first two coordinates that sends $w=(r,0,0,\ldots,0)$ to $(s,t,0,\ldots,0)$. As $\langle Ow,X\rangle=\langle w,O^{\mathsf T}X\rangle$ and $O^{\mathsf T}$ is orthogonal, $sX_1+tX_2$ has the same distribution as $rX_1$. Take the characteristic functions at $1$ and use the independence of $X_1$ and $X_2$.
+
+  *Step 3.* There is $\sigma\ge0$ with $\varphi(t)=e^{-\sigma^2t^2/2}$ for all $t$. For $u\ge0$ let $F(u)=\varphi(\sqrt u)$. This function is continuous, $F(0)=1$, $|F|\le1$, and $F(u+v)=F(u)F(v)$ by the second step. So $F(u)=F(2^{-k}u)^{2^k}$ for every $k\ge1$. For large $k$ the number $F(2^{-k}u)$ is close to $1$, so $F(u)>0$. Then $\ell=-\ln F\ge0$ is continuous with $\ell(u+v)=\ell(u)+\ell(v)$. So $\ell(q)=q\,\ell(1)$ for rational $q\ge0$, and by continuity for all real $q\ge0$. Let $\sigma^2=2\ell(1)$. Then $\varphi(t)=F(t^2)=e^{-\sigma^2t^2/2}$. By [[prob.limits.levy]] (b) this gives (2).
+
+  *Step 4.* (2) implies (1). By [[prob.gaussian.vector]] $X$ has the distribution $N(0,\sigma^2I)$, and $OX$ is Gaussian with the mean $0$ and the covariance matrix $O\sigma^2IO^{\mathsf T}=\sigma^2I$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.maxwell
+requires:
+- atom: prob.limits.levy
+  capability: apply
+  reason: Recognise the normal law by its characteristic function.
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Know that a rotated standard vector is standard.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All $X_i$ have the same characteristic function $\varphi$, and it is real.
+  title: One function for all coordinates
+- id: s2
+  output: For all $s,t\in\mathbb R$ we have $\varphi(s)\varphi(t)=\varphi(\sqrt{s^2+t^2})$.
+  title: An equation for this function
+  after:
+  - s1
+- id: s3
+  output: There is $\sigma\ge0$ with $\varphi(t)=e^{-\sigma^2t^2/2}$ for all $t$.
+  title: The solution
+  after:
+  - s2
+- id: s4
+  output: (2) implies (1).
+  title: The converse
+hypotheses:
+- hypothesis: the coordinates are independent
+  used_in:
+  - s2
+- hypothesis: the law is invariant under rotations
+  used_in:
+  - s1
+  - s2
+- hypothesis: there are at least two coordinates
+  used_in:
+  - s2

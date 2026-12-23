@@ -1,0 +1,66 @@
+id: prob.gaussian.slepian.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Exchange the covariances slowly
+gist: Along a path from one vector to the other, the change of a smooth mean is a sum of second derivatives times
+  differences of covariances.
+body: |-
+  *The idea*
+
+  Realise $X$ and $Y$ as independent vectors and move from $Y$ to $X$ by $\sqrt s\,X+\sqrt{1-s}\,Y$. The covariances then change on straight lines. The derivative of a mean contains only second derivatives with two different indices, if the variances agree. For a product of decreasing functions of single coordinates these are not negative.
+
+  *The argument*
+
+  Let $C$ and $D$ be the covariance matrices of $X$ and $Y$. The claims depend only on the two distributions, so let $X$ and $Y$ be independent. For $0\le s\le1$ let $W_s=\sqrt s\,X+\sqrt{1-s}\,Y$.
+
+  *Step 1.* Let $F:\mathbb R^n\to\mathbb R$ have continuous second partial derivatives, all of them bounded; then $s\mapsto E(F(W_s))$ is continuous on $[0,1]$, and for $0<s<1$ it has the derivative $\frac12\sum_{i,j}(C_{ij}-D_{ij})E(\partial_i\partial_jF(W_s))$. The gradient of $F$ grows at most linearly and $F$ at most quadratically. So by [[ana.measure.dominated]] the function is continuous, and
+  $$\frac d{ds}E(F(W_s))=\frac12\sum_iE\Bigl(\partial_iF(W_s)\Bigl(\frac{X_i}{\sqrt s}-\frac{Y_i}{\sqrt{1-s}}\Bigr)\Bigr).$$
+  If $k$ has continuous bounded first derivatives, then $E(X_ik(X))=\sum_jC_{ij}E(\partial_jk(X))$. To see this write $X=AZ$ with a standard vector $Z$ and $AA^{\mathsf T}=C$ and integrate by parts in each coordinate of $Z$. Use this for a fixed value $y$ of $Y$ and $k(x)=\partial_iF(\sqrt s\,x+\sqrt{1-s}\,y)$, where $\partial_jk$ contains the factor $\sqrt s$. So $E\bigl(\partial_iF(W_s)\frac{X_i}{\sqrt s}\bigr)=\sum_jC_{ij}E(\partial_i\partial_jF(W_s))$. For $Y$ one gets the same with $D_{ij}$.
+
+  *Step 2.* Part (a) holds. Let $\delta>0$. For each $i$ let $\varphi_i:\mathbb R\to[0,1]$ be a decreasing function with continuous second derivative that is $1$ on $(-\infty,u_i]$ and $0$ on $[u_i+\delta,\infty)$. Let $F(x)=\varphi_1(x_1)\cdots\varphi_n(x_n)$. For $i\ne j$ the derivative $\partial_i\partial_jF$ is a product of $\varphi_i'\le0$, $\varphi_j'\le0$ and functions $\ge0$, so it is not negative. As $C_{ii}=D_{ii}$ and $C_{ij}\le D_{ij}$, the derivative in the first step is not positive. So
+  $$P(X_i\le u_i\text{ for all }i)\le E(F(X))\le E(F(Y))\le P(Y_i\le u_i+\delta\text{ for all }i).$$
+  For $\delta\to0$ the right side tends to $P(Y_i\le u_i\text{ for all }i)$.
+
+  *Step 3.* Part (b) holds. For $\beta>0$ let $F_\beta(x)=\frac1\beta\ln\sum_ie^{\beta x_i}$. Then $\max_ix_i\le F_\beta(x)\le\max_ix_i+\frac{\ln n}\beta$. With $p_i=\frac{e^{\beta x_i}}{\sum_le^{\beta x_l}}$ we have $\partial_iF_\beta=p_i$, $\partial_i\partial_jF_\beta=-\beta p_ip_j$ for $i\ne j$, and $\partial_i\partial_iF_\beta=\beta(p_i-p_i^2)$. These are bounded. Let $M=C-D$. As $\sum_jp_j=1$,
+  $$\sum_{i,j}M_{ij}\,\partial_i\partial_jF_\beta=\beta\Bigl(\sum_iM_{ii}p_i-\sum_{i,j}M_{ij}p_ip_j\Bigr)=\frac\beta2\sum_{i,j}p_ip_j(M_{ii}+M_{jj}-2M_{ij}).$$
+  Here $M_{ii}+M_{jj}-2M_{ij}=E((X_i-X_j)^2)-E((Y_i-Y_j)^2)\ge0$. So by the first step $E(F_\beta(X))\ge E(F_\beta(Y))$. Let $\beta\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.slepian
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Write a Gaussian vector as a linear image of a standard one.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F:\mathbb R^n\to\mathbb R$ have continuous second partial derivatives, all of them bounded; then
+    $s\mapsto E(F(W_s))$ is continuous on $[0,1]$, and for $0<s<1$ it has the derivative $\frac12\sum_{i,j}(C_{ij}-D_{ij})E(\partial_i\partial_jF(W_s))$.
+  title: The derivative along the path
+- id: s2
+  output: Part (a) holds.
+  title: Slepian's inequality
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Fernique's inequality
+  after:
+  - s1
+hypotheses:
+- hypothesis: both vectors are Gaussian with mean zero
+  used_in:
+  - s1
+- hypothesis: the variances agree in (a)
+  used_in:
+  - s2

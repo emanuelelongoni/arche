@@ -1,0 +1,50 @@
+id: prob.gaussian.wick.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Find a partner for the first factor
+gist: Integration by parts moves the first factor onto one of the others, and what remains is a shorter product.
+body: |-
+  *The idea*
+
+  For one normal variable $Z$ with mean $0$ and variance $1$, $E(Zg(Z))=E(g'(Z))$. For vectors the same rule contains the covariances.
+
+  *The argument*
+
+  *Step 1.* For every Gaussian vector $X$ in $\mathbb R^m$ with mean $0$ and covariances $C_{ij}$, every polynomial $g$ in $m$ variables and every $i$ we have $E(X_ig(X))=\sum_{j=1}^mC_{ij}E(\partial_jg(X))$. We may assume that $X=AZ$ with a standard vector $Z=(Z_1,\ldots,Z_k)$ and $AA^{\mathsf T}=C$. For a polynomial $G$ in $k$ variables integration by parts in the variable $z_l$ gives $E(Z_lG(Z))=E(\partial_lG(Z))$, because $z_le^{-z_l^2/2}$ is the derivative of $-e^{-z_l^2/2}$ and the boundary terms vanish. Use this for $G(z)=g(Az)$, where $\partial_lG(z)=\sum_jA_{jl}\,\partial_jg(Az)$. As $X_i=\sum_lA_{il}Z_l$,
+  $$E(X_ig(X))=\sum_l\sum_jA_{il}A_{jl}E(\partial_jg(X))=\sum_jC_{ij}E(\partial_jg(X)).$$
+
+  *Step 2.* The theorem holds. Use induction on $n$. For $n=0$ the empty product is $1$, and the empty set has one pairing, with the empty product $1$. For $n=1$ the mean is $0$. Let $n\ge2$. The first step for $i=1$ and $g(x)=x_2x_3\cdots x_n$ gives
+  $$E(X_1X_2\cdots X_n)=\sum_{j=2}^nC_{1j}\,E\Bigl(\prod_{l\ne1,j}X_l\Bigr).$$
+  The products on the right have $n-2$ factors, which form a Gaussian vector. If $n$ is odd, they have the mean $0$. If $n$ is even, the mean is the sum over the pairings of $\{2,\ldots,n\}\setminus\{j\}$. A pairing of $\{1,\ldots,n\}$ consists of the partner $j$ of $1$ and such a pairing. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.wick
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Write the variables as linear combinations of independent ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every Gaussian vector $X$ in $\mathbb R^m$ with mean $0$ and covariances $C_{ij}$, every polynomial
+    $g$ in $m$ variables and every $i$ we have $E(X_ig(X))=\sum_{j=1}^mC_{ij}E(\partial_jg(X))$.
+  title: Integration by parts
+- id: s2
+  output: The theorem holds.
+  title: The recursion
+  after:
+  - s1
+hypotheses:
+- hypothesis: the vector is Gaussian
+  used_in:
+  - s1
+- hypothesis: the means are zero
+  used_in:
+  - s1

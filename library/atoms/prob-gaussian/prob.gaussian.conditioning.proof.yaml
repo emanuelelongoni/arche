@@ -1,0 +1,66 @@
+id: prob.gaussian.conditioning.proof
+kind: proof
+cluster: prob-gaussian
+status: draft
+title: Subtract the best prediction
+gist: Choose the linear prediction so that the error has no covariance with the known part, and then the error is
+  independent of it.
+body: |-
+  *The idea*
+
+  For Gaussian vectors, no covariance means independence. So look for a linear function of $Y$ such that the rest of $X$ has the covariance $0$ with $Y$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The $i$-th row of $BC_{YY}$ is a combination of the rows of $C_{YY}$. So we need that each row of $C_{XY}$ lies in the row space of $C_{YY}$. As $C_{YY}$ is symmetric, this space is the orthogonal complement of its kernel. Let $C_{YY}v=0$. Then the variance of $\langle v,Y\rangle$ is $\langle v,C_{YY}v\rangle=0$, so $\langle v,Y\rangle$ is almost surely constant, and its covariance with $X_i$ is $0$. This covariance is $(C_{XY}v)_i$. So $C_{XY}v=0$, as required.
+
+  *Step 2.* Part (b) holds. The vector $(R,Y-\mu_Y)$ is a linear image of $(X-\mu_X,Y-\mu_Y)$, so it is Gaussian with mean $0$. The matrix of the covariances of $R$ with $Y$ is $C_{XY}-BC_{YY}=0$. By [[prob.brownian.gaussian]] (b) $R$ and $Y$ are independent. So the covariance matrix of $R$ is equal to the matrix of the covariances of $R$ with $R+B(Y-\mu_Y)=X-\mu_X$, and this is $C_{XX}-BC_{YX}$.
+
+  *Step 3.* Part (c) holds. We have $X=\mu_X+B(Y-\mu_Y)+R$. As $R$ and $Y$ are independent, [[ana.measure.fubini]] allows to take the mean over $R$ first, for a fixed value $y$ of $Y$. The vector $\mu_X+B(y-\mu_Y)+R$ has the distribution $\nu_y$. So the mean of $h(X)1_D(Y)$ over $R$ is $1_D(y)\int h\,d\nu_y$. $\blacksquare$
+
+  *Remarks*
+
+  If $C_{YY}$ is singular, there are several matrices $B$. They give the same prediction $B(Y-\mu_Y)$ almost surely, because $(B-B')C_{YY}=0$ implies that the variance of each coordinate of $(B-B')Y$ is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.gaussian.conditioning
+requires:
+- atom: prob.gaussian.vector
+  capability: apply
+  reason: Know that linear images of Gaussian vectors are Gaussian.
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Conclude independence from vanishing covariances.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the error for a fixed value of the known part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The matrix of the prediction
+- id: s2
+  output: Part (b) holds.
+  title: The error is independent
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The conditional law
+  after:
+  - s2
+hypotheses:
+- hypothesis: the two parts are jointly Gaussian
+  used_in:
+  - s2
+- hypothesis: the covariance matrix of the known part may be singular
+  used_in:
+  - s1

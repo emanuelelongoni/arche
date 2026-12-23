@@ -1,0 +1,31 @@
+id: geo.lattice-polytopes.half-open
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: A cone cut into half-open pieces
+gist: A cone over finitely many points is a disjoint union of cones over bases, if some walls are given to one side
+  only.
+body: |-
+  Let $V$ be a real vector space of finite dimension $D\ge1$, let $h:V\to\mathbb R$ be linear, and let $w_1,\ldots,w_N\in V$ be vectors that generate $V$ and have $h(w_i)=1$. Let
+  $$C=\Bigl\{\sum_{i=1}^N\lambda_iw_i:\lambda_i\ge0\Bigr\}.$$
+  A set $I\subseteq\{1,\ldots,N\}$ is called a *base* if the $w_i$ with $i\in I$ are a basis of $V$. Call $y\in C$ *generic* if for every base $I$ all coordinates of $y$ in the basis $(w_i)_{i\in I}$ are different from $0$.
+
+  (a) There are generic points in $C$, and every generic point is an interior point of $C$.
+
+  (b) There is a set $\mathcal B$ of bases such that the following holds for every generic $y$. For $I\in\mathcal B$ let $I^-$ be the set of all $i\in I$ for which the coordinate of $y$ is negative, and $I^+$ the set of all others. Let
+  $$K_I=\Bigl\{\sum_{i\in I}\lambda_iw_i:\lambda_i\ge0\text{ for all }i,\ \lambda_i>0\text{ for }i\in I^-\Bigr\},$$
+  $$K_I^\circ=\Bigl\{\sum_{i\in I}\lambda_iw_i:\lambda_i\ge0\text{ for all }i,\ \lambda_i>0\text{ for }i\in I^+\Bigr\}.$$
+  Then $C$ is the disjoint union of the sets $K_I$, and the interior of $C$ is the disjoint union of the sets $K_I^\circ$, where $I$ runs over $\mathcal B$. For each $I\in\mathcal B$ the set $I^+$ is not empty.
+
+  For example, let $V=\mathbb R^2$, $h(a,b)=b$ and $w_1=(0,1)$, $w_2=(1,1)$, $w_3=(2,1)$. For $\mathcal B$ one can take $\{1,2\}$ and $\{2,3\}$. The two cones have the ray through $w_2$ in common. It is given to the cone on the side of $y$, and for the interior of $C$ to the other one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know the points over which the cones are taken.
+- atom: lin.coords.basis
+  capability: read
+  reason: Know coordinates in a basis.

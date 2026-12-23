@@ -1,0 +1,47 @@
+id: geo.lattice-polytopes.unimodular.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: Cut as long as there is another lattice point
+gist: A further lattice point divides a triangle into smaller ones, and the areas cannot shrink for ever.
+body: |-
+  *The idea*
+
+  The area of a lattice triangle is a multiple of $\frac12$. So a process that makes the areas smaller ends.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In [[geo.plane.pick]] we have $I=0$ and $B=3$. So the area is $0+\frac32-1=\frac12$.
+
+  *Step 2.* Every lattice triangle $T$ is the union of finitely many lattice triangles of area $\frac12$ with disjoint interiors. If the vertices of $T$ are $a,b,c$, its area is $\frac12|\det(b-a,c-a)|$, so it is $\frac k2$ with an integer $k\ge1$. We use induction on $k$. If $T$ has no lattice points other than $a,b,c$, use the first step. Otherwise let $q\in T$ be another one. Consider the three triangles $qab$, $qbc$ and $qca$. Some of them may be segments, and we leave these out. The others cover $T$, and their interiors are disjoint. If only one of them were left, $q$ would lie on two of the lines through the sides of $T$, so it would be a vertex. So at least two are left, and each has a smaller area than $T$. By the induction hypothesis each of them can be divided as claimed.
+
+  *Step 3.* Part (b) holds. Let $p_1,\ldots,p_m$ be the vertices of $P$ in their order on the boundary, $m\ge3$. As $P$ is convex, it is the union of the triangles $p_1p_ip_{i+1}$ with $2\le i\le m-1$, and their interiors are disjoint. Three vertices of a convex polygon do not lie on one line. So these are lattice triangles. Use the second step for each. As the interiors are disjoint, the area of $P$ is the number of the small triangles times $\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.unimodular
+requires:
+- atom: geo.plane.pick
+  capability: apply
+  reason: Compute the area of a triangle with only three lattice points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The smallest triangles
+- id: s2
+  output: Every lattice triangle $T$ is the union of finitely many lattice triangles of area $\frac12$ with disjoint
+    interiors.
+  title: Triangles
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Polygons
+  after:
+  - s2

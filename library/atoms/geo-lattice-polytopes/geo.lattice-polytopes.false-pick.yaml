@@ -1,0 +1,35 @@
+id: geo.lattice-polytopes.false-pick
+kind: refuted-claim
+cluster: geo-lattice-polytopes
+status: draft
+title: A formula of Pick's kind in space
+gist: It seems that the volume of a lattice polytope in space can be computed from the numbers of its inner and
+  its outer lattice points.
+body: |-
+  *The false claim*
+
+  There is a function $f$ such that every lattice polytope $P\subseteq\mathbb R^3$ of dimension $3$ has the volume $f(I,B)$, where $I$ is the number of lattice points in the interior of $P$ and $B$ is the number of lattice points on its boundary.
+
+  *Why it is tempting*
+
+  In the plane the area is $I+\frac B2-1$. One expects a similar formula in space with other coefficients. The lattice points of $P$ as a set do determine $P$ and its volume, because $P$ is their convex hull. The claim is that their numbers are enough.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.pick
+  capability: read
+  reason: Know the formula in the plane.
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know lattice polytopes and their interior.
+relations:
+- relation: contrasts-with
+  target: geo.lattice-polytopes.pick
+  reason: In the plane the two numbers determine the area.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

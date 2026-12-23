@@ -1,0 +1,26 @@
+id: geo.lattice-polytopes.unimodular
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Every lattice polygon is made of smallest triangles
+gist: A convex lattice polygon can be cut into lattice triangles of area one half, and their number is twice the
+  area.
+body: |-
+  A *lattice triangle* is a triangle in the plane whose vertices are lattice points and do not lie on one line.
+
+  (a) If the vertices of a lattice triangle are its only lattice points, its area is $\frac12$.
+
+  (b) Every convex lattice polygon $P$, that is, every lattice polytope of dimension $2$ in $\mathbb R^2$, is the union of finitely many lattice triangles with the area $\frac12$ whose interiors are disjoint. Their number is twice the area of $P$.
+
+  In space there is no such theorem: a tetrahedron without further lattice points can have a large volume [[geo.lattice-polytopes.reeve]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.pick
+  capability: read
+  reason: Know lattice triangles and the formula for their area.
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know lattice polytopes.

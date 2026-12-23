@@ -1,0 +1,58 @@
+id: geo.lattice-polytopes.reciprocity.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: Turn each box around
+gist: The point reflection of a box exchanges the faces that belong to it with the faces that do not.
+body: |-
+  *The idea*
+
+  The cone $C$ and its interior are divided by the same bases. The only difference is which walls are included. For a box this difference is a point reflection.
+
+  *The argument*
+
+  Use the notation of [[geo.lattice-polytopes.ehrhart.proof]]: $w_i=(v_i,1)$, the space $V$ of dimension $d+1$ and the cone $C$. Fix a generic point $y$ as in [[geo.lattice-polytopes.half-open]].
+
+  *Step 1.* For $t\ge1$ the lattice points in the relative interior of $tP$ correspond to the lattice points in the interior of $C$, as a subset of $V$, with the last coordinate $t$. The map $(x,s)\mapsto\frac xs$ from the part of $V$ with $s>0$ to $\operatorname{aff}(P)$ is continuous, and $(x,s)\in C$ exactly if $\frac xs\in P$. So $(x,t)$ is an interior point of $C$ if $\frac xt$ is an interior point of $P$ in $\operatorname{aff}(P)$. The converse holds because $x'\mapsto(tx',t)$ is continuous on $\operatorname{aff}(P)$.
+
+  *Step 2.* Let $I\in\mathcal B$, and let $\Pi$ be the box for $A=I^-$, that is, the set of all lattice points $\sum_{i\in I}\theta_iw_i$ with $0<\theta_i\le1$ for $i\in I^-$ and $0\le\theta_i<1$ for $i\in I^+$; then for $t\ge1$ the number of lattice points in $K_I^\circ$ with the last coordinate $t$ is $\sum_{p\in\Pi}\binom{t+h(p)-1}d$. Let $\Pi^\circ$ be the box for $A=I^+$. The map $p\mapsto\sum_{i\in I}w_i-p$ replaces each $\theta_i$ by $1-\theta_i$. So it is a bijection $\Pi\to\Pi^\circ$, and the last coordinate becomes $d+1-h(p)$. As in the proof for $K_I$, each lattice point of $K_I^\circ$ is in exactly one way the sum of a point of $\Pi^\circ$ and a combination of the $w_i$ with integers $m_i\ge0$. So the number is the sum over $p\in\Pi$ of the numbers of tuples $(m_i)$ with the sum $t-(d+1-h(p))$. By [[comb.count.stars-and-bars]] this is $\binom{t+h(p)-1}d$, if $t\ge d+1-h(p)$. If $1\le t<d+1-h(p)$, there are no tuples, and $0\le t+h(p)-1<d$, so the binomial coefficient is $0$ too.
+
+  *Step 3.* The theorem holds. For all integers $s$ we have $\binom{-s}d=(-1)^d\binom{s+d-1}d$. With $s=t+h(p)-d$ this is
+  $$\binom{-t-h(p)+d}d=(-1)^d\binom{t+h(p)-1}d.$$
+  Add over all $I\in\mathcal B$ and $p\in\Pi$. On the left side we get $L_P(-t)$, because $L_P(t)=\sum_I\sum_p\binom{t-h(p)+d}d$ is an equation between polynomials. On the right side we get $(-1)^d$ times the number of lattice points in the interior of $C$ with the last coordinate $t$, by the second step and [[geo.lattice-polytopes.half-open]] (b). Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.reciprocity
+requires:
+- atom: geo.lattice-polytopes.half-open
+  capability: apply
+  reason: Divide the interior of the cone into cones with the opposite walls.
+- atom: geo.lattice-polytopes.ehrhart.proof
+  capability: apply
+  reason: Use the count of lattice points in one half-open cone.
+- atom: comb.count.stars-and-bars
+  capability: apply
+  reason: Count tuples of whole numbers again.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $t\ge1$ the lattice points in the relative interior of $tP$ correspond to the lattice points in the
+    interior of $C$, as a subset of $V$, with the last coordinate $t$.
+  title: The interior of the cone
+- id: s2
+  output: Let $I\in\mathcal B$, and let $\Pi$ be the box for $A=I^-$, that is, the set of all lattice points $\sum_{i\in
+    I}\theta_iw_i$ with $0<\theta_i\le1$ for $i\in I^-$ and $0\le\theta_i<1$ for $i\in I^+$; then for $t\ge1$ the
+    number of lattice points in $K_I^\circ$ with the last coordinate $t$ is $\sum_{p\in\Pi}\binom{t+h(p)-1}d$.
+  title: The opposite box
+- id: s3
+  output: The theorem holds.
+  title: Compare the sums
+  after:
+  - s1
+  - s2

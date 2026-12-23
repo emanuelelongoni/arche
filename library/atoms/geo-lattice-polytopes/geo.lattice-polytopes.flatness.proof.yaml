@@ -1,0 +1,65 @@
+id: geo.lattice-polytopes.flatness.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: A set that is wide in all directions covers the plane
+gist: Measure integer vectors by the set of differences; two short basis vectors in a set give a parallelogram,
+  and its translates cover everything.
+body: |-
+  *The idea*
+
+  If $K$ contains a translate of a parallelogram spanned by a basis of $\mathbb Z^2$, then it contains a lattice point. So $K$ cannot contain the differences of two short basis vectors. If the shorter one of them is short, the other one must be long, and this makes $K$ thin.
+
+  *The argument*
+
+  *Step 1.* We may assume that $K$ has interior points. The distance from $K$ to the closed set $\mathbb Z^2$ is a positive number $2\varepsilon$, because $K$ is compact. The set of all points at a distance of at most $\varepsilon$ from $K$ is compact and convex, has interior points and contains no lattice point. If the claim holds for it, it holds for $K$ with the same $c$.
+
+  Let $D=\{x-y:x,y\in K\}$. This is a compact convex set with $-D=D$, and $0$ is an interior point. For $z\in\mathbb R^2$ let $\|z\|$ be the least $s\ge0$ with $z\in sD$. This is a norm. If $c\in\mathbb Z^2$, then $\max_{x\in D}\langle c,x\rangle$ is the difference in the claim.
+
+  *Step 2.* There is a basis $u,v$ of $\mathbb Z^2$ and $c\in\mathbb Z^2$ with $\langle c,u\rangle=0$, $\langle c,v\rangle=1$ and $\|u\|\le\|v\|\le\|z\|$ for all $z\in\mathbb Z^2$ with $\langle c,z\rangle=1$. Bounded sets contain only finitely many lattice points. So there is $u\in\mathbb Z^2\setminus\{0\}$ with the least norm. Its coordinates $u_1,u_2$ are coprime, since otherwise a proper part of $u$ would be a shorter lattice vector. Let $c=(-u_2,u_1)$. Then $\langle c,u\rangle=0$, and there are $z\in\mathbb Z^2$ with $\langle c,z\rangle=1$. Let $v$ be one with the least norm. The determinant of $u,v$ is $u_1v_2-u_2v_1=\langle c,v\rangle=1$. So $u,v$ is a basis by [[geo.lattice.basis-change]].
+
+  *Step 3.* We have $\|u\|+\|v\|>1$. Let $\alpha=\|u\|$ and $\beta=\|v\|$, and suppose that $\alpha+\beta\le1$. As $u\in\alpha D$ and $v\in\beta D$, there are $x,x',y,y'\in K$ with $u=\alpha(x-x')$ and $v=\beta(y-y')$. Take any $q\in K$. Then $K$ contains
+  $$\alpha\bigl((1-s)x'+sx\bigr)+\beta\bigl((1-r)y'+ry\bigr)+(1-\alpha-\beta)q=p+su+rv$$
+  for all $s,r\in[0,1]$, with the fixed point $p=\alpha x'+\beta y'+(1-\alpha-\beta)q$. Write $-p=au+bv$ with real $a,b$. Let $s$ be the number in $[0,1)$ for which $s-a$ is an integer, and $r$ the one for which $r-b$ is an integer. Then $p+su+rv=(s-a)u+(r-b)v\in\mathbb Z^2$. This contradicts the assumption on $K$.
+
+  *Step 4.* With $w=\max_{x\in D}\langle c,x\rangle$ we have $w<4$. By the third step and $\alpha\le\beta$ we have $\beta>\frac12$. Let $x\in D$ with $\langle c,x\rangle=w$. As $0$ is an interior point of $D$, $w>0$. The vector $\frac xw$ has a norm of at most $\frac1w$, and $\langle c,\frac xw\rangle=1$. So $v-\frac xw$ is a multiple of $u$. Subtract an integral multiple of $u$ from $v$. We get $z\in\mathbb Z^2$ with $\langle c,z\rangle=1$ and $z=\frac xw+su$, where $|s|\le\frac12$. So
+  $$\beta\le\|z\|\le\frac1w+\frac\alpha2\le\frac1w+\frac\beta2.$$
+  So $\frac1w\ge\frac\beta2>\frac14$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.flatness
+requires:
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Recognise a basis of the lattice by its determinant.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Find shortest lattice vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $K$ has interior points.
+  title: Enlarge the set
+- id: s2
+  output: There is a basis $u,v$ of $\mathbb Z^2$ and $c\in\mathbb Z^2$ with $\langle c,u\rangle=0$, $\langle c,v\rangle=1$
+    and $\|u\|\le\|v\|\le\|z\|$ for all $z\in\mathbb Z^2$ with $\langle c,z\rangle=1$.
+  title: Two short vectors
+  after:
+  - s1
+- id: s3
+  output: We have $\|u\|+\|v\|>1$.
+  title: The set would cover the plane
+  after:
+  - s2
+- id: s4
+  output: With $w=\max_{x\in D}\langle c,x\rangle$ we have $w<4$.
+  title: The width
+  after:
+  - s2
+  - s3

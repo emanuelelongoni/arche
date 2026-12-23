@@ -1,0 +1,26 @@
+id: geo.lattice-polytopes.pick
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Pick's theorem for convex polygons
+gist: The area of a convex lattice polygon is the number of inner lattice points plus half of the number of outer
+  ones minus one.
+body: |-
+  Let $P\subseteq\mathbb R^2$ be a lattice polytope of dimension $2$, with $I$ lattice points in its interior and $B$ lattice points on its boundary. Then the area of $P$ is
+  $$I+\frac B2-1,$$
+  and its Ehrhart polynomial is $L_P(t)=\bigl(I+\frac B2-1\bigr)t^2+\frac B2\,t+1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.pick
+  capability: read
+  reason: Know the formula for triangles.
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know lattice polytopes and their interior.
+relations:
+- relation: generalises
+  target: geo.plane.pick
+  reason: The triangle is the case with three vertices.

@@ -1,0 +1,21 @@
+id: geo.lattice-polytopes.polytope
+kind: definition
+cluster: geo-lattice-polytopes
+status: draft
+title: Lattice polytopes and their counting function
+gist: A polytope with integer corners is magnified by whole numbers, and the integer points in it are counted.
+body: |-
+  A *lattice point* is a point of $\mathbb Z^n$. A *lattice polytope* in $\mathbb R^n$ is the convex hull $P$ of finitely many lattice points $v_1,\ldots,v_N$, $N\ge1$. Equivalently, it is a polytope whose vertices are lattice points. Its *dimension* $d$ is the dimension of the smallest affine subspace $\operatorname{aff}(P)$ that contains it. The *relative interior* of $P$ is its interior as a subset of $\operatorname{aff}(P)$, and the *relative boundary* is the rest of $P$. A single point has the dimension $0$, and it is its own relative interior.
+
+  For an integer $t\ge0$ let $tP=\{tx:x\in P\}$ and
+  $$L_P(t)=|tP\cap\mathbb Z^n|.$$
+
+  For the square $P=[0,1]^2$ we have $L_P(t)=(t+1)^2$. The interior of $tP$ contains $(t-1)^2$ lattice points for $t\ge1$. This is the value of the polynomial $(t+1)^2$ at $-t$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: read
+  reason: Know polytopes and their vertices.

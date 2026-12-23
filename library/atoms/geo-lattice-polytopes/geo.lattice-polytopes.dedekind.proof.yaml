@@ -1,0 +1,67 @@
+id: geo.lattice-polytopes.dedekind.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: Count one rectangle in two ways
+gist: The sum of the squares of the remainders is known, and the squares of the integer parts count lattice points
+  below a diagonal.
+body: |-
+  *The idea*
+
+  The multiples $hi$ have modulo $k$ the remainders $1,\ldots,k-1$ in some order. The integer parts $\lfloor\frac{hi}k\rfloor$ count the lattice points in the columns of a rectangle below its diagonal.
+
+  *The argument*
+
+  If $k=1$ or $h=1$, some sums are empty, and the following equations remain true. Let
+  $$A=\sum_{i=1}^{k-1}i\Bigl\lfloor\frac{hi}k\Bigr\rfloor,\qquad B=\sum_{j=1}^{h-1}j\Bigl\lfloor\frac{kj}h\Bigr\rfloor,\qquad S_k=\sum_{i=1}^{k-1}i^2=\frac{(k-1)k(2k-1)}6.$$
+
+  *Step 1.* We have $s(h,k)=\frac{h(k-1)(2k-1)}{6k}-\frac{k-1}4-\frac Ak$. As $h$ and $k$ are coprime, there are integers $a,b$ with $ah+bk=1$ [[ring.divisibility.coprime]]. So $k$ divides $hi$ only if it divides $i=ahi+bki$. So $\frac{hi}k$ is not an integer for $1\le i\le k-1$, and the numbers $hi$ have different remainders modulo $k$. So $\sum_i((\frac{hi}k))=\sum_{r=1}^{k-1}\bigl(\frac rk-\frac12\bigr)=0$. So in the first factor we can replace $((\frac ik))=\frac ik-\frac12$ by $\frac ik$. This gives
+  $$s(h,k)=\sum_{i=1}^{k-1}\frac ik\Bigl(\frac{hi}k-\Bigl\lfloor\frac{hi}k\Bigr\rfloor-\frac12\Bigr)=\frac h{k^2}S_k-\frac Ak-\frac{k-1}4.$$
+
+  *Step 2.* We have $\frac{2h}kA=\frac{h^2-1}{k^2}S_k+\sum_{i=1}^{k-1}\bigl\lfloor\frac{hi}k\bigr\rfloor^2$. The numbers $\frac{hi}k-\lfloor\frac{hi}k\rfloor$ are $\frac1k,\ldots,\frac{k-1}k$ in some order. So the sum of their squares is $\frac1{k^2}S_k$. Expand the squares: this sum is also $\frac{h^2}{k^2}S_k-\frac{2h}kA+\sum_i\lfloor\frac{hi}k\rfloor^2$.
+
+  *Step 3.* We have $\sum_{i=1}^{k-1}\bigl\lfloor\frac{hi}k\bigr\rfloor^2=(k-1)(h-1)^2-2B+\frac{(h-1)(k-1)}2$. As $m^2=\sum_{j=1}^m(2j-1)$, the left side is the sum of $2j-1$ over all pairs $(i,j)$ with $1\le i\le k-1$ and $1\le j\le\frac{hi}k$. Here $j\le h-1$, and $j\le\frac{hi}k$ means $i\ge\frac{kj}h$. This quotient is not an integer for $1\le j\le h-1$, so there are $k-1-\lfloor\frac{kj}h\rfloor$ such $i$. So the left side is
+  $$\sum_{j=1}^{h-1}(2j-1)\Bigl(k-1-\Bigl\lfloor\frac{kj}h\Bigr\rfloor\Bigr)=(k-1)(h-1)^2-2B+\sum_{j=1}^{h-1}\Bigl\lfloor\frac{kj}h\Bigr\rfloor.$$
+  The last sum is $\sum_j\frac{kj}h-\sum_j\frac jh=\frac{(k-1)(h-1)}2$, because the remainders of the $kj$ modulo $h$ are $1,\ldots,h-1$ in some order.
+
+  *Step 4.* The formula holds. By the second and third steps
+  $$\frac Ak+\frac Bh=\frac1{2h}\Bigl(\frac{h^2-1}{k^2}S_k+(k-1)(h-1)^2+\frac{(h-1)(k-1)}2\Bigr).$$
+  Add the formula of the first step for $s(h,k)$ and the one for $s(k,h)$, and insert this:
+  $$s(h,k)+s(k,h)=\frac{h(k-1)(2k-1)}{6k}+\frac{k(h-1)(2h-1)}{6h}-\frac{k-1}4-\frac{h-1}4-\frac Ak-\frac Bh.$$
+  Multiply by $12hk$. The five parts are $2h^2(k-1)(2k-1)$, $2k^2(h-1)(2h-1)$, $-3hk(k-1)$, $-3hk(h-1)$ and $-\bigl((h^2-1)(k-1)(2k-1)+6k(k-1)(h-1)^2+3k(h-1)(k-1)\bigr)$. Their sum is $h^2+k^2+1-3hk$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.dedekind
+requires:
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: See that the multiples have different remainders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s(h,k)=\frac{h(k-1)(2k-1)}{6k}-\frac{k-1}4-\frac Ak$.
+  title: The sum in terms of integer parts
+- id: s2
+  output: We have $\frac{2h}kA=\frac{h^2-1}{k^2}S_k+\sum_{i=1}^{k-1}\bigl\lfloor\frac{hi}k\bigr\rfloor^2$.
+  title: The remainders
+- id: s3
+  output: We have $\sum_{i=1}^{k-1}\bigl\lfloor\frac{hi}k\bigr\rfloor^2=(k-1)(h-1)^2-2B+\frac{(h-1)(k-1)}2$.
+  title: The rectangle
+- id: s4
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: The lattice points below the diagonal are counted by columns and by rows.
+  span:
+  - s3

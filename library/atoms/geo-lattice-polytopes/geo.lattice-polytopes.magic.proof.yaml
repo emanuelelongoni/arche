@@ -1,0 +1,57 @@
+id: geo.lattice-polytopes.magic.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: Six permutation matrices with one relation
+gist: Every table is a sum of permutation matrices, and only one exchange leads from one such sum to another.
+body: |-
+  *The idea*
+
+  The three rotations of the table, as permutation matrices, have the same sum as the three reflections, namely the table with only ones. This is the only relation.
+
+  *The argument*
+
+  *Step 1.* Every table in which all rows and columns have the sum $r$ is a sum of $r$ permutation matrices. We use induction on $r$. For $r=0$ all entries are $0$. Let $r\ge1$. A set of $a$ rows has the total sum $ar$. If the positive entries of these rows lie in $b$ columns, then $ar\le br$, so $b\ge a$. By Hall's theorem [[comb.order.hall]] we can choose a positive entry in each row, all in different columns. Subtract the corresponding permutation matrix. All sums are now $r-1$.
+
+  *Step 2.* Let $E_1,E_2,E_3$ be the permutation matrices of the even permutations of three elements and $O_1,O_2,O_3$ those of the odd ones; then $\sum a_iE_i+\sum b_iO_i=\sum a'_iE_i+\sum b'_iO_i$ with integers holds exactly if there is an integer $m$ with $a'_i=a_i+m$ and $b'_i=b_i-m$ for $i=1,2,3$. Each of the nine places is occupied by exactly one $E_i$ and exactly one $O_j$, and each pair $(i,j)$ belongs to exactly one place, because an even and an odd permutation of three elements agree at exactly one element. So the entry at this place is $a_i+b_j$. The two tables are equal exactly if $a'_i-a_i=b_j-b'_j$ for all $i,j$. This says that all these differences are one number $m$.
+
+  *Step 3.* Part (a) holds. By the first two steps each table comes from exactly one choice of integers $a_i,b_i\ge0$ with the sum $r$ and $\min(b_1,b_2,b_3)=0$: take any choice and move the minimum of the $b_i$ to the $a_i$. All choices with the sum $r$ are $\binom{r+5}5$ by [[comb.count.stars-and-bars]]. Those with all $b_i\ge1$ are $\binom{r+2}5$, as one sees by subtracting $1$ from each $b_i$. The difference is $\binom{r+5}5-\binom{r+2}5=\binom{r+4}4+\binom{r+3}4+\binom{r+2}4$ by Pascal's rule.
+
+  *Step 4.* Part (b) holds. Let $e$ be the entry in the middle. The middle row, the middle column and the two diagonals have together the sum $4r$. They contain each entry once, and the middle one three more times. So $4r=3r+3e$, and $r=3e$. So $r=3s$ and $e=s$. Let the first row begin with $s+a$ and end with $s+b$. The diagonals, the first row, and the first and last columns determine the other entries. The table is
+  $$\begin{pmatrix}s+a&s-a-b&s+b\\s-a+b&s&s+a-b\\s-b&s+a+b&s-a\end{pmatrix}.$$
+  For all integers $a,b$ its sums are right. The entries are at least $0$ exactly if $|a|\le s$, $|b|\le s$, $|a+b|\le s$ and $|a-b|\le s$, that is, if $|a|+|b|\le s$. For $a=0$ there are $2s+1$ values of $b$, and for $a=\pm i$ with $1\le i\le s$ there are $2(s-i)+1$ values. The number is $2s+1+2\sum_{i=1}^s(2(s-i)+1)=2s+1+2s^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.magic
+requires:
+- atom: comb.count.stars-and-bars
+  capability: apply
+  reason: Count six numbers with a given sum.
+- atom: comb.order.hall
+  capability: apply
+  reason: Find a permutation matrix below a table.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every table in which all rows and columns have the sum $r$ is a sum of $r$ permutation matrices.
+  title: Sums of permutation matrices
+- id: s2
+  output: Let $E_1,E_2,E_3$ be the permutation matrices of the even permutations of three elements and $O_1,O_2,O_3$
+    those of the odd ones; then $\sum a_iE_i+\sum b_iO_i=\sum a'_iE_i+\sum b'_iO_i$ with integers holds exactly
+    if there is an integer $m$ with $a'_i=a_i+m$ and $b'_i=b_i-m$ for $i=1,2,3$.
+  title: The relation
+- id: s3
+  output: Part (a) holds.
+  title: The first count
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The second count

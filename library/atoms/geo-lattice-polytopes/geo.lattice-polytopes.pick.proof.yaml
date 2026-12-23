@@ -1,0 +1,45 @@
+id: geo.lattice-polytopes.pick.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: A polynomial of degree two has three coefficients
+gist: The values of the counting polynomial at one, zero and minus one contain the formula.
+body: |-
+  *The idea*
+
+  The formula with $I$ and $B$ is a statement about one polynomial. It needs no triangles.
+
+  *The argument*
+
+  *Step 1.* We have $L_P(t)=\alpha t^2+\beta t+1$ with $\alpha+\beta+1=I+B$ and $\alpha-\beta+1=I$. By [[geo.lattice-polytopes.ehrhart]] $L_P$ has the degree $2$ and the value $1$ at $0$. The number of lattice points in $P$ is $L_P(1)=I+B$. By [[geo.lattice-polytopes.reciprocity]] $L_P(-1)=I$.
+
+  *Step 2.* The area is $\alpha=I+\frac B2-1$, and $\beta=\frac B2$. Add and subtract the two equations of the first step. By [[geo.lattice-polytopes.leading]] (a) $\alpha$ is the area. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.pick
+requires:
+- atom: geo.lattice-polytopes.ehrhart
+  capability: apply
+  reason: Know the form of the counting function in the plane.
+- atom: geo.lattice-polytopes.reciprocity
+  capability: apply
+  reason: Compute the value at $-1$.
+- atom: geo.lattice-polytopes.leading
+  capability: apply
+  reason: Identify the first coefficient with the area.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $L_P(t)=\alpha t^2+\beta t+1$ with $\alpha+\beta+1=I+B$ and $\alpha-\beta+1=I$.
+  title: Three values
+- id: s2
+  output: The area is $\alpha=I+\frac B2-1$, and $\beta=\frac B2$.
+  title: The area
+  after:
+  - s1

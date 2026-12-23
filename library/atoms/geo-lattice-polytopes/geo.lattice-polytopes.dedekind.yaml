@@ -1,0 +1,25 @@
+id: geo.lattice-polytopes.dedekind
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Dedekind sums and their reciprocity
+gist: Two sums over fractional parts, which are hard to compute one by one, have a simple sum.
+body: |-
+  For a real number $x$ let $\lfloor x\rfloor$ be the largest integer that is at most $x$. Let $((x))=x-\lfloor x\rfloor-\frac12$ if $x$ is not an integer, and $((x))=0$ if it is. For coprime integers $h,k\ge1$ the *Dedekind sum* is
+  $$s(h,k)=\sum_{i=1}^{k-1}\Bigl(\Bigl(\frac ik\Bigr)\Bigr)\Bigl(\Bigl(\frac{hi}k\Bigr)\Bigr).$$
+  Then
+  $$s(h,k)+s(k,h)=-\frac14+\frac1{12}\Bigl(\frac hk+\frac kh+\frac1{hk}\Bigr).$$
+
+  As $s(h,k)$ depends only on $h$ modulo $k$, this gives a fast method like Euclid's algorithm. For example, $s(1,k)=\frac{(k-1)(k-2)}{12k}$, because $s(k,1)=0$. And $s(5,7)=-\frac14+\frac1{12}\bigl(\frac57+\frac75+\frac1{35}\bigr)-s(2,5)=-\frac1{14}$, because $s(7,5)=s(2,5)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.coprime
+  capability: read
+  reason: Know coprime integers.
+relations:
+- relation: illuminates
+  target: geo.lattice-polytopes.ehrhart
+  reason: Such sums occur in the counting functions of tetrahedra.

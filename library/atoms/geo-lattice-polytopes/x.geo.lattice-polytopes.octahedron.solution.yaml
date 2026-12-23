@@ -1,0 +1,46 @@
+id: x.geo.lattice-polytopes.octahedron.solution
+kind: solution
+cluster: geo-lattice-polytopes
+status: draft
+title: Choose the coordinates, the signs and the partial sums
+gist: Positive numbers with a bounded sum correspond to subsets, by taking partial sums.
+body: |-
+  *The answer*
+
+  (a) $L_P(t)=\sum_{k=0}^n2^k\binom nk\binom tk$. For $n=3$ this is $\frac43t^3+2t^2+\frac83t+1$.
+
+  (b) There are $L_P(t-1)$ lattice points in the interior of $tP$. So $L_P(-t)=(-1)^nL_P(t-1)$.
+
+  *The argument*
+
+  *Step 1.* We have $L_P(t)=\sum_{k=0}^n2^k\binom nk\binom tk$ for all integers $t\ge0$. Consider the lattice points in $tP$ with exactly $k$ coordinates that are not $0$. There are $\binom nk$ choices for the places and $2^k$ for the signs. The absolute values are $k$ integers $y_1,\ldots,y_k\ge1$ with the sum at most $t$. The partial sums $y_1,\ y_1+y_2,\ \ldots,\ y_1+\cdots+y_k$ form a set of $k$ numbers in $\{1,\ldots,t\}$, and every such set comes from exactly one tuple. So there are $\binom tk$ tuples.
+
+  *Step 2.* For $n=3$ the polynomial is $\frac43t^3+2t^2+\frac83t+1$. The formula gives $1+6t+12\cdot\frac{t(t-1)}2+8\cdot\frac{t(t-1)(t-2)}6=1+6t+6t^2-6t+\frac43(t^3-3t^2+2t)$.
+
+  *Step 3.* For $t\ge1$ the interior of $tP$ contains exactly $L_P(t-1)$ lattice points, and $L_P(-t)=(-1)^nL_P(t-1)$. The interior of $tP$ is the set of all $x$ with $|x_1|+\cdots+|x_n|<t$. For a lattice point the sum is an integer, so this means that the sum is at most $t-1$. By [[geo.lattice-polytopes.reciprocity]] the number is also $(-1)^nL_P(-t)$, since $P$ has the dimension $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.lattice-polytopes.octahedron
+requires:
+- atom: geo.lattice-polytopes.reciprocity
+  capability: apply
+  reason: Compare the interior points with the values at negative numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $L_P(t)=\sum_{k=0}^n2^k\binom nk\binom tk$ for all integers $t\ge0$.
+  title: The formula
+- id: s2
+  output: For $n=3$ the polynomial is $\frac43t^3+2t^2+\frac83t+1$.
+  title: Three dimensions
+  after:
+  - s1
+- id: s3
+  output: For $t\ge1$ the interior of $tP$ contains exactly $L_P(t-1)$ lattice points, and $L_P(-t)=(-1)^nL_P(t-1)$.
+  title: The interior

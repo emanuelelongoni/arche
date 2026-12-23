@@ -1,0 +1,51 @@
+id: geo.lattice-polytopes.reeve.proof
+kind: proof
+cluster: geo-lattice-polytopes
+status: draft
+title: Four numbers determine the polynomial
+gist: The first two coordinates of a lattice point in the tetrahedron can only be zero or one.
+body: |-
+  *The idea*
+
+  Seen from above, the tetrahedron is the unit square, and over each corner of the square there is only one point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A point of $T_h$ is $a(1,0,0)+b(0,1,0)+c(1,1,h)=(a+c,\,b+c,\,ch)$ with $a,b,c\ge0$ and $a+b+c\le1$. Let it be a lattice point. The coordinates $a+c$ and $b+c$ lie between $0$ and $1$, so each of them is $0$ or $1$. If both are $1$, then $c=(a+c)+(b+c)-(a+b+c)\ge1$, so $c=1$ and $a=b=0$. If $a+c=1$ and $b+c=0$, then $b=c=0$ and $a=1$. If $a+c=0$, then $a=c=0$, and $b\in\{0,1\}$. In each case the point is a vertex.
+
+  *Step 2.* Part (b) holds. The volume is $\frac16$ of the absolute value of the determinant with the rows $(1,0,0)$, $(0,1,0)$, $(1,1,h)$. This determinant is $h$.
+
+  *Step 3.* Part (c) holds. Let $L(t)=c_3t^3+c_2t^2+c_1t+c_0$. By [[geo.lattice-polytopes.leading]] (a) $c_3=\frac h6$. By [[geo.lattice-polytopes.ehrhart]] $c_0=1$. By the first step $L(1)=4$. There are no lattice points in the interior, so $L(-1)=0$ by [[geo.lattice-polytopes.reciprocity]]. So $c_3+c_2+c_1=3$ and $-c_3+c_2-c_1=-1$. The sum of these equations is $2c_2=2$, and then $c_1=2-c_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.lattice-polytopes.reeve
+requires:
+- atom: geo.lattice-polytopes.ehrhart
+  capability: apply
+  reason: Know that the counting function is a polynomial of degree $3$ with the value $1$ at $0$.
+- atom: geo.lattice-polytopes.reciprocity
+  capability: apply
+  reason: Compute the value at $-1$ from the interior.
+- atom: geo.lattice-polytopes.leading
+  capability: apply
+  reason: Read the first coefficient from the volume.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The lattice points
+- id: s2
+  output: Part (b) holds.
+  title: The volume
+- id: s3
+  output: Part (c) holds.
+  title: The polynomial
+  after:
+  - s1
+  - s2

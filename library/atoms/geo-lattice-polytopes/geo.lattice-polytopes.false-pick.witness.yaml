@@ -1,0 +1,38 @@
+id: geo.lattice-polytopes.false-pick.witness
+kind: witness
+cluster: geo-lattice-polytopes
+status: draft
+title: Two tetrahedra with four points each
+gist: The same two numbers belong to different volumes.
+body: |-
+  *The witness*
+
+  The tetrahedra $T_1$ and $T_2$ with the vertices $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ and $(1,1,h)$ for $h=1$ and $h=2$.
+
+  *The argument*
+
+  *Step 1.* Both tetrahedra have $I=0$ and $B=4$, and their volumes are $\frac16$ and $\frac13$. By [[geo.lattice-polytopes.reeve]] the only lattice points are the four vertices, which lie on the boundary, and the volumes are $\frac h6$. $\blacksquare$
+
+  *Remarks*
+
+  In space one more number is necessary. The Ehrhart polynomial has the degree $3$ and the value $1$ at $0$. So the number of lattice points in $P$, the number in its interior and the number in $2P$ determine it, and with it the volume.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.lattice-polytopes.false-pick
+requires:
+- atom: geo.lattice-polytopes.reeve
+  capability: apply
+  reason: Take two of these tetrahedra.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both tetrahedra have $I=0$ and $B=4$, and their volumes are $\frac16$ and $\frac13$.
+  title: The same numbers, different volumes

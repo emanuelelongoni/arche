@@ -20,7 +20,7 @@ body: |-
   $$\sum_jb_j^p(\alpha+c)^j-\sum_jb_j\alpha^j=c\,\alpha^{p-1}.$$
   Compare the coefficients of $\alpha^{p-1}$. In the first sum only $j=p-1$ contributes. So $b_{p-1}^p-b_{p-1}=c$, and $x^p-x-c$ has a root in $K$. This is a contradiction.
 
-  *Step 3.* Let $K\subseteq C$ be a subfield such that $C/K$ is Galois of prime degree $\ell$. Then $\ell=2$, and $-1$ is not a square in $K$. By the second step $\ell$ is not the characteristic. Let $\zeta\in C$ be a root of unity of order $\ell$. Its degree over $K$ is at most $\ell-1$ and divides $\ell$. So $\zeta\in K$. By [[fld.galois.kummer]] $C=K(\alpha)$ with $a=\alpha^\ell\in K$. Then $a$ is not an $\ell$-th power in $K$. The conjugates of $\alpha$ are $\zeta^j\alpha$ with $0\le j<\ell$, so the norm of $\alpha$ is
+  *Step 3.* If $K\subseteq C$ is a subfield such that $C/K$ is Galois of prime degree $\ell$, then $\ell=2$, and $-1$ is not a square in $K$. By the second step $\ell$ is not the characteristic. Let $\zeta\in C$ be a root of unity of order $\ell$. Its degree over $K$ is at most $\ell-1$ and divides $\ell$. So $\zeta\in K$. By [[fld.galois.kummer]] $C=K(\alpha)$ with $a=\alpha^\ell\in K$. Then $a$ is not an $\ell$-th power in $K$. The conjugates of $\alpha$ are $\zeta^j\alpha$ with $0\le j<\ell$, so the norm of $\alpha$ is
   $$\zeta^{\ell(\ell-1)/2}\alpha^\ell=(-1)^{\ell-1}a.$$
   Choose $\beta\in C$ with $\beta^\ell=\alpha$, and let $b\in K$ be the norm of $\beta$. Then $b^\ell=(-1)^{\ell-1}a$. If $\ell$ is odd, then $a=b^\ell$, which is excluded. So $\ell=2$ and $b^2=-a$. If $-1=d^2$ with $d\in K$, then $a=(db)^2$, which is excluded.
 
@@ -67,7 +67,8 @@ steps:
   output: If $K\subseteq C$ is a subfield of characteristic $p>0$, then $C/K$ is not Galois of degree $p$.
   title: The degree is not the characteristic
 - id: s3
-  output: Let $K\subseteq C$ be a subfield such that $C/K$ is Galois of prime degree $\ell$.
+  output: If $K\subseteq C$ is a subfield such that $C/K$ is Galois of prime degree $\ell$, then $\ell=2$, and $-1$
+    is not a square in $K$.
   title: A prime degree is two, and −1 is not a square
   after:
   - s2
@@ -93,3 +94,13 @@ hypotheses:
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/InfiniteGalois/RealClosed.lean
+  declaration: Arche.Lessons.InfiniteGalois.RealClosed.realClosed
+  scope: 'Parts (a) and (b), with C/R given as a finite field extension that is not surjective; the order is a linear
+    order compatible with the field operations, given by "y - x is a square", and every such order is this one.
+    The five steps of the prose are followed. Differences: the radical that generates a cyclic extension of prime
+    degree is taken from Mathlib, the generator in characteristic p is rederived from part (c) of hilbert-ninety,
+    the norm of α is read off from the constant coefficient of its minimal polynomial instead of the product of
+    the conjugates, and step 1 proves only that the root of x^(p^m) - a has degree at least p^m, which is what is
+    used.'

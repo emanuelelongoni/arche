@@ -47,3 +47,12 @@ hypotheses:
 - hypothesis: Each pair is separated by exactly one $k$.
   used_in:
   - s1
+- hypothesis: The two parts of each graph are disjoint.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/GrahamPollak.lean
+  declaration: Arche.Lessons.CountingAlgebra.GrahamPollak.bound
+  scope: Summing the two orientations of each rectangle gives the square identity, then a nonzero solution annihilating
+    the total and the left sums contradicts positivity. GrahamPollak.sharp also constructs the optimal partition
+    by smaller endpoint.

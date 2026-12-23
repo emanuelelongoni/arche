@@ -915,3 +915,15 @@ import Arche.Lessons.FourierSeries.Smooth
 import Arche.Lessons.FourierSeries.Weyl
 import Arche.Lessons.FourierSeries.Wirtinger
 import Arche.Lessons.FourierSeries.Zeta
+import Arche.Lessons.CountingAlgebra.Clubs
+import Arche.Lessons.CountingAlgebra.Distances
+import Arche.Lessons.CountingAlgebra.Equiangular
+import Arche.Lessons.CountingAlgebra.Fisher
+import Arche.Lessons.CountingAlgebra.GrahamPollak
+import Arche.Lessons.CountingAlgebra.Lights
+import Arche.Lessons.CountingAlgebra.Lines
+import Arche.Lessons.FourierSeries.Baire
+import Arche.Lessons.FourierSeries.Disc
+import Arche.Lessons.FourierSeries.Divergence
+import Arche.Lessons.FourierSeries.Heat
+import Arche.Lessons.FourierSeries.UniformBoundedness

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $S_Nf(0)=\int_{-1/2}^{1/2}f(t)D_N(t)\,dt$ with $D_N(t)=\sum_{n=-N}^Ne^{2\pi int}=\frac{\sin(2N+1)\pi t}{\sin\pi t}$. The first formula follows from the definition of the coefficients, because $D_N(-t)=D_N(t)$. The second one is a geometric sum.
+  *Step 1.* We have $S_Nf(0)=\int_{-1/2}^{1/2}f(t)D_N(t)\,dt$ with $D_N(t)=\sum_{n=-N}^Ne^{2\pi int}=\frac{\sin(2N+1)\pi t}{\sin\pi t}$. The first formula follows from the definition of the coefficients, because $D_N(-t)=D_N(t)$. The second one is a geometric sum. It holds for every $t$ that is not an integer, and for integers $D_N(t)=2N+1$.
 
   *Step 2.* We have $\displaystyle\int_{-1/2}^{1/2}|D_N(t)|\,dt\ge\frac4{\pi^2}\sum_{k=1}^N\frac1k$. Use $|\sin\pi t|\le\pi|t|$ and substitute $s=(2N+1)t$:
   $$\int_{-1/2}^{1/2}|D_N|\ge\frac2\pi\int_0^{N+1/2}\frac{|\sin\pi s|}s\,ds\ge\frac2\pi\sum_{k=1}^N\frac1k\int_{k-1}^k|\sin\pi s|\,ds=\frac2\pi\sum_{k=1}^N\frac1k\cdot\frac2\pi.$$
@@ -54,3 +54,9 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Divergence.lean
+  declaration: Arche.Lessons.FourierSeries.Divergence.divergence
+  scope: On AddCircle 1 the paired Fourier sums at zero of a continuous real function are unbounded and divergent.
+    The geometric identity is telescoped in real form without division, then the harmonic lower bound, regularised
+    sign and uniform boundedness give the witness.

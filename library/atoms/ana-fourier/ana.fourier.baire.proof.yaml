@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If no $F_n$ contains a ball, there are $x_n\in X$ and $0<r_n\le2^{-n}$ such that the closed balls $B_n=\{y:d(x_n,y)\le r_n\}$ satisfy $B_{n+1}\subseteq B_n$ and $B_n\cap F_n=\varnothing$ for all $n\ge1$. Let $B_0$ be any closed ball of positive radius. Given $B_{n-1}$, the open ball with the same centre and radius is not contained in $F_n$. So it contains a point $x_n\notin F_n$. Since $F_n$ is closed, a small closed ball around $x_n$ avoids $F_n$ and lies in $B_{n-1}$.
+  *Step 1.* If no $F_n$ contains a ball, there are $x_n\in X$ and $0<r_n\le2^{-n}$ such that the closed balls $B_n=\{y:d(x_n,y)\le r_n\}$ satisfy $B_{n+1}\subseteq B_n$ and $B_n\cap F_n=\varnothing$ for all $n\ge1$. Let $B_0$ be any closed ball of positive radius, which exists because $X$ is not empty. Given $B_{n-1}$, the open ball with the same centre and radius is not contained in $F_n$. So it contains a point $x_n\notin F_n$. Since $F_n$ is closed, a small closed ball around $x_n$ avoids $F_n$ and lies in $B_{n-1}$.
 
   *Step 2.* This is impossible. For $m\ge n$ we have $x_m\in B_n$, so $d(x_n,x_m)\le2^{-n}$. So the $x_n$ form a Cauchy sequence. Its limit $x$ lies in every $B_n$, because $B_n$ is closed. Hence $x$ lies in no $F_n$, although $X$ is their union. $\blacksquare$
 source:
@@ -38,6 +38,17 @@ hypotheses:
 - hypothesis: $X$ is complete.
   used_in:
   - s2
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s1
 - hypothesis: The $F_n$ are closed.
   used_in:
   - s1
+- hypothesis: $X$ is the union of the $F_n$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Baire.lean
+  declaration: Arche.Lessons.FourierSeries.Baire.cover
+  scope: For a countable closed cover of a nonempty complete metric space, nested closed balls of geometrically
+    decreasing radii force some member to contain an open ball.

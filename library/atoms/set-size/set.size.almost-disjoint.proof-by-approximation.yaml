@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is such a family of subsets of $\mathbb Q$. For $x\in\mathbb R$ choose by [[ana.line.dense]] different rational numbers $q_1,q_2,\ldots$ with $|q_n-x|<\frac1n$, and let $A_x$ be the set of these numbers. It is infinite. Let $x\ne y$. If $A_x\cap A_y$ were infinite, its elements would form a subsequence of both sequences. It would converge to $x$ and to $y$, against [[ana.line.unique]]. A bijection $\mathbb Q\to\mathbb N$ carries the sets to $\mathbb N$. $\blacksquare$
+  *Step 1.* There is such a family of subsets of $\mathbb Q$. For $x\in\mathbb R$ choose by [[ana.line.dense]] different rational numbers $q_1,q_2,\ldots$ with $|q_n-x|<\frac1n$, and let $A_x$ be the set of these numbers. It is infinite. Let $x\ne y$. Suppose that $A_x\cap A_y$ is infinite, and let $r_1,r_2,\ldots$ be different elements of it. Each $r_k$ has a place in the sequence for $x$ and a place in the sequence for $y$. Only finitely many $r_k$ have a place below a given bound, so both places tend to infinity with $k$. So $|r_k-x|$ and $|r_k-y|$ tend to $0$. But $|x-y|\le|r_k-x|+|r_k-y|$, a contradiction. A bijection $\mathbb Q\to\mathbb N$ carries the sets to $\mathbb N$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
@@ -21,9 +21,6 @@ requires:
 - atom: ana.line.dense
   capability: apply
   reason: Find fractions close to a real number.
-- atom: ana.line.unique
-  capability: apply
-  reason: Conclude that sequences with different limits part.
 parts:
 - id: idea
   title: The idea

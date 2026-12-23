@@ -2,8 +2,8 @@ id: set.size.square.proof
 kind: proof
 cluster: set-size
 status: draft
-title: The largest part for which it holds
-gist: Take a largest subset that has the size of its square, and show that it is as large as the whole set.
+title: A maximal part for which it holds
+gist: Take a maximal subset that has the size of its square, and show that it is as large as the whole set.
 body: |-
   *The idea*
 
@@ -29,10 +29,13 @@ requires:
   reason: Combine injective maps in both directions.
 - atom: set.size.countable-union
   capability: apply
-  reason: Begin with a countably infinite subset.
+  reason: Know that a countably infinite set has the size of its square.
+- atom: set.size.countable-subset
+  capability: apply
+  reason: Find a countably infinite subset.
 - atom: grp.order.zorn
   capability: apply
-  reason: Find a largest partial solution.
+  reason: Find a maximal partial solution.
 parts:
 - id: idea
   title: The idea
@@ -42,7 +45,7 @@ steps:
 - id: s1
   output: There is a maximal pair $(Y,f)$ of an infinite subset $Y\subseteq X$ and a bijection $f:Y\to Y\times Y$,
     where $(Y,f)\le(Z,g)$ means that $Y\subseteq Z$ and $g$ extends $f$.
-  title: A largest partial solution
+  title: A maximal partial solution
 - id: s2
   output: If $|Z|=|Y|$, then $|Y\sqcup Z|=|Y|$, and the disjoint union of three copies of $Y$ has the size of $Y$.
   title: Sums inside the partial solution

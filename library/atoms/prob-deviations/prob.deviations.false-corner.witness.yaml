@@ -1,0 +1,25 @@
+id: prob.deviations.false-corner.witness
+kind: witness
+cluster: prob-deviations
+status: draft
+title: Two points and nothing between them
+gist: A variable that is one or minus one gives a limit function with a corner, and its transform does not see the
+  gap.
+body: |-
+  Let $P(Z_n=1)=P(Z_n=-1)=\frac12$ for all $n$. Then $\frac12e^{n|t|}\le E(e^{ntZ_n})\le e^{n|t|}$, so $\Lambda(t)=|t|$ for all $t$. The transform is $I(x)=0$ for $|x|\le1$ and $I(x)=\infty$ for $|x|>1$. For the open set $G=(-\frac12,\frac12)$ the principle would give $\liminf\frac1n\ln P(Z_n\in G)\ge0$. But $P(Z_n\in G)=0$ for all $n$.
+
+  *What is true*
+
+  These variables satisfy the principle with another rate function: $0$ at the points $1$ and $-1$, and $\infty$ everywhere else. This function is not convex. The transform of $\Lambda$ is always convex, so it cannot be the right rate function here. If $\Lambda$ is differentiable, [[prob.deviations.gaertner]] applies. Here $\Lambda$ is not differentiable at $0$, and the points strictly between $-1$ and $1$ are not slopes of $\Lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.deviations.false-corner
+requires:
+- atom: prob.deviations.gaertner
+  capability: explain
+  reason: See which hypothesis is violated.
+parts:
+- id: what-is-true
+  title: What is true

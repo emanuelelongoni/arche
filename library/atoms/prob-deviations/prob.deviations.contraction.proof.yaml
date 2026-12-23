@@ -1,0 +1,65 @@
+id: prob.deviations.contraction.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Preimages of closed and of open sets
+gist: The bounds pass to preimages, and compactness makes the new rate function a rate function.
+body: |-
+  *The idea*
+
+  The preimage of a closed set is closed, and the preimage of an open set is open. So the two bounds carry over at once. That $J$ has closed level sets is the only point where something can go wrong, and it is the reason for the assumption that $I$ is good.
+
+  *The argument*
+
+  *Step 1.* If $J(y)<\infty$, there is $x$ with $f(x)=y$ and $I(x)=J(y)$. Let $c>J(y)$ be real. The set $f^{-1}(\{y\})\cap\{I\le c'\}$ is compact for every real $c'$, because $\{I\le c'\}$ is compact and the preimage of a point is closed. For $J(y)<c'\le c$ these sets are not empty, and they decrease with $c'$. So they have a common point $x$. It satisfies $f(x)=y$ and $I(x)\le J(y)$.
+
+  *Step 2.* The function $J$ is a good rate function. We have $J\ge0$. By Step 1 $\{J\le c\}=f(\{I\le c\})$ for every real $c\ge0$. This is the image of a compact set under a continuous map, so it is compact, and it is closed in the metric space $Y$.
+
+  *Step 3.* The measures $\nu_n$ satisfy (U) and (L) with $J$. For every set $B\subseteq Y$ we have $\inf_{f^{-1}(B)}I=\inf_BJ$, because $f^{-1}(B)$ is the union of the preimages of the points of $B$. If $B$ is closed, $f^{-1}(B)$ is closed, and (U) for $\mu_n$ and $f^{-1}(B)$ is (U) for $\nu_n$ and $B$. The same holds for open sets and (L). $\blacksquare$
+
+  *Remarks*
+
+  Without the assumption that $I$ is good, $J$ need not be a rate function. Let $X=(0,1)$, and let every $\mu_n$ be the uniform law on $X$. The principle holds with $I=0$, which is not good. For the inclusion $f:(0,1)\to\mathbb R$ we get $J=0$ on $(0,1)$ and $J=\infty$ outside, and $\{J\le0\}=(0,1)$ is not closed in $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.contraction
+requires:
+- atom: prob.deviations.principle
+  capability: apply
+  reason: Use the two bounds for the preimage of a set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $J(y)<\infty$, there is $x$ with $f(x)=y$ and $I(x)=J(y)$.
+  title: The infimum is attained ;
+- id: s2
+  output: The function $J$ is a good rate function.
+  title: The new rate function is good
+  after:
+  - s1
+- id: s3
+  output: The measures $\nu_n$ satisfy (U) and (L) with $J$.
+  title: The two bounds
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $I$ is a good rate function.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The measures $\mu_n$ satisfy the principle with $I$.
+  used_in:
+  - s3

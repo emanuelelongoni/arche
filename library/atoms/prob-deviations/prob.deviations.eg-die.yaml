@@ -1,0 +1,45 @@
+id: prob.deviations.eg-die
+kind: example
+cluster: prob-deviations
+status: draft
+title: A die that shows four and a half on average
+gist: If many throws of a fair die have the mean four and a half, the single throws look like those of a certain
+  loaded die.
+body: |-
+  *The question*
+
+  A fair die is thrown $n$ times, and $n$ is large. We are told that the mean of the numbers is at least $4.5$. How often was a six thrown?
+
+  *The answer of the theory*
+
+  Let $S=\{1,\ldots,6\}$, $q(a)=\frac16$ and $u(a)=a$. The set $\Gamma$ of all distributions with the mean at least $4.5$ is closed and convex. It has interior points, for example near the distribution with $p(6)=\frac34$ and $p(a)=\frac1{20}$ for $a<6$, whose mean is $5.25$. By [[prob.deviations.projection]] the nearest distribution is
+  $$p^*(a)=\frac{x^a}{x+x^2+\cdots+x^6},$$
+  where $x>1$ is determined by the condition that the mean is $4.5$. Numerically $x\approx1.449$, and
+
+  | $a$ | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | $p^*(a)$ | 0.054 | 0.079 | 0.114 | 0.165 | 0.240 | 0.347 |
+
+  By [[prob.deviations.gibbs]] about $35$ percent of the throws were sixes, with a conditional probability that tends to $1$. And the law of the first throw under the condition is close to $p^*$.
+
+  *How rare it is*
+
+  The relative entropy is $D(p^*\,\|\,q)=4.5\ln x-\ln\frac{x+\cdots+x^6}6\approx0.178$. So the probability of a mean of at least $4.5$ is at most $e^{-0.178n}$, by [[prob.deviations.sanov]]. For $n=100$ this is less than $2\cdot10^{-8}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.gibbs
+  capability: apply
+  reason: Find the law of a single throw under the condition.
+- atom: prob.deviations.projection
+  capability: apply
+  reason: Compute the nearest distribution for a condition on the mean.
+parts:
+- id: the-question
+  title: The question
+- id: the-answer-of-the-theory
+  title: The answer of the theory
+- id: how-rare-it-is
+  title: How rare it is

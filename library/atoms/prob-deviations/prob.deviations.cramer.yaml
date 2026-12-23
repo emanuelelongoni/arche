@@ -1,0 +1,28 @@
+id: prob.deviations.cramer
+kind: statement
+cluster: prob-deviations
+status: draft
+title: Cramér's theorem on the line
+gist: The probability that a mean of independent observations is far from its expected value decreases exponentially,
+  and the rate is the Legendre transform.
+body: |-
+  Let $X,X_1,X_2,\ldots$ be independent real random variables with the same law, and suppose that $\Lambda(t)=\ln E(e^{tX})$ is finite for all $t$ in some interval around $0$. Let $m=E(X)$, let $I$ be the rate function of $X$, and let $M_n=\frac{X_1+\cdots+X_n}n$.
+
+  (a) For all $n\ge1$ we have $P(M_n\ge x)\le e^{-nI(x)}$ if $x\ge m$, and $P(M_n\le x)\le e^{-nI(x)}$ if $x\le m$.
+
+  (b) The sequence $M_1,M_2,\ldots$ satisfies the large deviation principle on $\mathbb R$ with the good rate function $I$.
+
+  (c) If $x\ge m$ and $P(X>x)>0$, then $\frac1n\ln P(M_n\ge x)\to-I(x)$, and $I(x)<\infty$.
+
+  The variable $X$ may be constant, bounded, or without exponential moments for large $|t|$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.rate
+  capability: read
+  reason: Know the rate function of one observation.
+- atom: prob.deviations.principle
+  capability: read
+  reason: Know what a large deviation principle asserts.

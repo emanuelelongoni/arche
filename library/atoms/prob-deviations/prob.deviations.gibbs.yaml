@@ -1,0 +1,38 @@
+id: prob.deviations.gibbs
+kind: statement
+cluster: prob-deviations
+status: draft
+title: What a rare event looks like
+gist: If the observed frequencies are known to lie in a set that is unlikely, they are almost certainly close to
+  one distribution, and single observations follow it.
+body: |-
+  Let $S$ be a finite set, $q$ a distribution on $S$ with $q(a)>0$ for all $a$, $X_1,X_2,\ldots$ independent with the law $q$, and $\hat p_n(a)$ the proportion of the $i\le n$ with $X_i=a$. Let $\Gamma$ be a set of distributions on $S$ with the closure $\overline\Gamma$ and the interior $\Gamma^\circ$ in the space of all distributions on $S$. Suppose:
+
+  - there is exactly one $p^*\in\overline\Gamma$ with $D(p^*\,\|\,q)=\min_{p\in\overline\Gamma}D(p\,\|\,q)$;
+  - $\Gamma^\circ$ is not empty, and $\inf_{p\in\Gamma^\circ}D(p\,\|\,q)=D(p^*\,\|\,q)$.
+
+  Then $P(\hat p_n\in\Gamma)>0$ for all large $n$, and the following holds.
+
+  (a) For every $\varepsilon>0$ there is $c>0$ such that for all large $n$
+  $$P\Bigl(\max_{a\in S}|\hat p_n(a)-p^*(a)|\ge\varepsilon\Bigm|\hat p_n\in\Gamma\Bigr)\le e^{-cn}.$$
+
+  (b) For every $k\ge1$ and all $a_1,\ldots,a_k\in S$
+  $$P(X_1=a_1,\ldots,X_k=a_k\mid\hat p_n\in\Gamma)\to p^*(a_1)\cdots p^*(a_k)\qquad(n\to\infty).$$
+
+  Both conditions hold for every closed convex set $\Gamma$ with an interior point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.types
+  capability: read
+  reason: Know the observed frequencies of a sequence.
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know relative entropy.
+relations:
+- relation: illuminates
+  target: prob.entropy.gibbs
+  reason: The distributions with exponential weights appear there as those with the largest entropy, and here as
+    laws under a condition.

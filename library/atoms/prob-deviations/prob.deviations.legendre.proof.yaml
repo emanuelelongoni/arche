@@ -1,0 +1,87 @@
+id: prob.deviations.legendre.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: A line between a point and a graph
+gist: Through each point under the graph of a convex function there is a line that stays under the graph.
+body: |-
+  *The idea*
+
+  The inequality $f(t)\ge tx-c$ for all $t$ says that the line with the slope $x$ and the value $-c$ at $0$ lies under the graph of $f$. The least such $c$ is $f^*(x)$. So the theorem says that $f$ is the supremum of all lines under its graph. The work is to find such a line close to a given point of the graph.
+
+  *The argument*
+
+  *Step 1.* There is a real number $C\ge0$ with $f(t)\ge-C(1+|t|)$ for all $t$. Choose $p$ with $f(p)<\infty$. The function $f$ is bounded below on $[p-1,p+1]$: otherwise there are points $t_k$ of this interval with $f(t_k)\le-k$, a subsequence converges to some $t$, and as the sets $\{f\le-k\}$ are closed, $f(t)\le-k$ for all $k$. This is impossible. So there is $M\ge0$ with $f\ge-M$ on $[p-1,p+1]$. Now let $|t-p|>1$, and let $r$ be the point between $p$ and $t$ at the distance $1$ from $p$. With $\lambda=\frac1{|t-p|}$ we have $r=(1-\lambda)p+\lambda t$, so $f(r)\le(1-\lambda)f(p)+\lambda f(t)$, and
+  $$f(t)\ge f(p)+|t-p|\,(f(r)-f(p))\ge-|f(p)|-|t-p|\,(M+|f(p)|).$$
+  As $|t-p|\le|t|+|p|$, a suitable $C$ exists for these $t$, and for the $t$ with $|t-p|\le1$ any $C\ge M$ will do.
+
+  *Step 2.* For every real $s$ and every real $a<f(s)$ there is a real $x$ with $f(t)\ge a+x(t-s)$ for all $t$. The set $\{f\le a\}$ is closed and does not contain $s$. So there is $\delta>0$ with $f>a$ on $[s-\delta,s+\delta]$. Let
+  $$L=\sup_{u<s}\frac{a-f(u)}{s-u},\qquad R=\inf_{t>s}\frac{f(t)-a}{t-s}.$$
+  We look for $x$ with $L\le x\le R$, because these are exactly the numbers with the required property.
+
+  First, $L\le R$. Let $u<s<t$. By convexity
+  $$a<f(s)\le\frac{(t-s)f(u)+(s-u)f(t)}{t-u}.$$
+  So $(t-s)(f(u)-a)+(s-u)(f(t)-a)>0$. If $f(u)$ and $f(t)$ are finite, division by $(s-u)(t-s)$ gives $\frac{f(t)-a}{t-s}>\frac{a-f(u)}{s-u}$. If one of them is $\infty$, this is clear too.
+
+  Second, $L<\infty$ and $R>-\infty$. For $s-\delta\le u<s$ the quotient in $L$ is negative. For $u<s-\delta$ it is at most $\frac{|a|+C(1+|u|)}{s-u}$ by Step 1, and this is bounded for $u<s-\delta$. The same estimate holds for $R$ on the other side.
+
+  So there is a real $x$ with $L\le x\le R$.
+
+  *Step 3.* Part (a) holds. By Step 2 there are real numbers $s$, $a$, $x$ with $f(t)\ge a+x(t-s)$ for all $t$. So $f^*(x)\le sx-a<\infty$. Let $f(p)<\infty$. Then $f^*(x)\ge px-f(p)>-\infty$ for all $x$. For each $t$ with $f(t)<\infty$ the function $x\mapsto tx-f(t)$ is affine and continuous, and $f^*$ is the supremum of these functions. A supremum of affine functions is convex. The set $\{f^*\le c\}$ is the intersection of the closed sets $\{x:tx-f(t)\le c\}$, so it is closed.
+
+  *Step 4.* Part (b) holds. By the definition $f^*(x)\ge tx-f(t)$, so $tx-f^*(x)\le f(t)$ for all $x$ and $t$. This gives $f^{**}\le f$. For the other direction let $a<f(s)$, and take $x$ from Step 2. Then $tx-f(t)\le sx-a$ for all $t$. So $f^*(x)\le sx-a$, and $f^{**}(s)\ge sx-f^*(x)\ge a$. As $a<f(s)$ was arbitrary, $f^{**}(s)\ge f(s)$.
+
+  *Step 5.* Part (c) holds. Let $x=f'(t_0)$. We show $f(t)\ge f(t_0)+x(t-t_0)$ for all $t$. Let $t\ne t_0$ and $0<\lambda<1$. By convexity $f(t_0+\lambda(t-t_0))\le f(t_0)+\lambda(f(t)-f(t_0))$. So
+  $$f(t)-f(t_0)\ge\frac{f(t_0+\lambda(t-t_0))-f(t_0)}\lambda,$$
+  and the right side tends to $x(t-t_0)$ for $\lambda\to0$. So $tx-f(t)\le t_0x-f(t_0)$ for all $t$, with equality for $t=t_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.legendre
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Compare the derivative at one point with the slopes of chords.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a real number $C\ge0$ with $f(t)\ge-C(1+|t|)$ for all $t$.
+  title: A lower bound ;
+- id: s2
+  output: For every real $s$ and every real $a<f(s)$ there is a real $x$ with $f(t)\ge a+x(t-s)$ for all $t$.
+  title: Lines under the graph
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The transform
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Transforming twice
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Points with a tangent ;
+hypotheses:
+- hypothesis: $f$ is not $\infty$ everywhere.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f$ is convex.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: $f$ is lower semicontinuous.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,68 @@
+id: prob.deviations.sanov.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: One inequality for all types at once
+gist: The logarithm of a quotient of two distributions has a large sum for all observations with frequencies in
+  the convex set.
+body: |-
+  *The idea*
+
+  A convex set lies on one side of a hyperplane through its nearest point. The probability of a half space of frequencies can be estimated by one exponential moment. It is not necessary to count the possible frequencies.
+
+  *The argument*
+
+  Let $p^*$ be the distribution in $\Gamma$ with $D(p^*\,\|\,q)=D(\Gamma)$, and $A=\{a:p^*(a)>0\}$.
+
+  *Step 1.* Part (a) holds. Define $h(a)=\frac{p^*(a)}{q(a)}$ for $a\in S$. Then $E(h(X_i))=\sum_ap^*(a)=1$. So by independence the product $H=h(X_1)\cdots h(X_n)$ has the expectation $1$. Suppose that $\hat p_n\in\Gamma$. By part (b) of [[prob.deviations.projection]] $\hat p_n$ vanishes outside $A$, so all $X_i$ lie in $A$, and
+  $$\frac1n\ln H=\sum_{a\in A}\hat p_n(a)\ln\frac{p^*(a)}{q(a)}=D(\hat p_n\,\|\,q)-D(\hat p_n\,\|\,p^*)\ge D(\Gamma).$$
+  So $\hat p_n\in\Gamma$ implies $H\ge e^{nD(\Gamma)}$. As $H\ge0$ and $E(H)=1$, the probability of this is at most $e^{-nD(\Gamma)}$.
+
+  *Step 2.* If $\Gamma$ has an interior point, then the infimum of $D(\cdot\,\|\,q)$ over the interior $\Gamma^\circ$ is $D(\Gamma)$. The set $\Gamma^\circ$ is open. So it contains a point $p_0$ with $p_0(a)>0$ for all $a$: mix one of its points with a little of the uniform distribution. Choose $\varepsilon>0$ such that $\varepsilon\le p_0(a)$ for all $a$, and all distributions $p$ with $|p(a)-p_0(a)|<\varepsilon$ for all $a$ lie in $\Gamma$. Let $0<\lambda\le1$ and $p_\lambda=(1-\lambda)p^*+\lambda p_0$. Then $p_\lambda\in\Gamma^\circ$. Indeed, let $r$ be a distribution with $|r(a)-p_\lambda(a)|<\lambda\varepsilon$ for all $a$, and let $p'=p_0+\frac1\lambda(r-p_\lambda)$. The values of $p'$ have the sum $1$, they are positive, and they differ from those of $p_0$ by less than $\varepsilon$. So $p'\in\Gamma$, and $r=(1-\lambda)p^*+\lambda p'\in\Gamma$. The function $p\mapsto D(p\,\|\,q)$ is continuous, so $D(p_\lambda\,\|\,q)\to D(p^*\,\|\,q)$ for $\lambda\to0$.
+
+  *Step 3.* Part (b) holds. By Step 2 and [[prob.entropy.sanov]] the lower limit of $\frac1n\ln P(\hat p_n\in\Gamma)$ is at least $-D(\Gamma)$. By Step 1 the upper limit is at most $-D(\Gamma)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.sanov
+requires:
+- atom: prob.deviations.projection
+  capability: apply
+  reason: Replace the condition on the frequencies by one inequality for a sum.
+- atom: prob.entropy.sanov
+  capability: apply
+  reason: Obtain the lower bound from the interior of the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The upper bound ;
+- id: s2
+  output: If $\Gamma$ has an interior point, then the infimum of $D(\cdot\,\|\,q)$ over the interior $\Gamma^\circ$
+    is $D(\Gamma)$.
+  title: The interior ;
+- id: s3
+  output: Part (b) holds.
+  title: The limit
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $q(a)>0$ for all $a$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\Gamma$ is closed and convex.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\Gamma$ has an interior point.
+  used_in:
+  - s2
+  - s3

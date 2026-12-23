@@ -1,0 +1,74 @@
+id: prob.deviations.projection.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Move from the minimum towards another point
+gist: The relative entropy cannot decrease when one leaves its minimum in a direction that stays in the convex set.
+body: |-
+  *The idea*
+
+  At the point of a convex set that is nearest to a given point, the angle to every other point of the set is not acute. This gives an inequality between three squares of distances. Here the relative entropy takes the place of the square of the distance.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $\varphi(x)=x\ln x$ with $\varphi(0)=0$ is continuous on $[0,1]$, and it is strictly convex, since $\varphi''(x)=\frac1x>0$ for $x>0$. We have $D(p\,\|\,q)=\sum_a\varphi(p(a))-\sum_ap(a)\ln q(a)$. So $p\mapsto D(p\,\|\,q)$ is continuous and strictly convex. The set of all distributions on $S$ is compact, so $\Gamma$ is compact, and the function has a smallest value on it. If it were attained at two points, the value at their midpoint, which lies in $\Gamma$, would be smaller.
+
+  *Step 2.* For every $p\in\Gamma$ we have $p(a)=0$ whenever $p^*(a)=0$, and with $A=\{a:p^*(a)>0\}$
+  $$\sum_{a\in A}p(a)\ln\frac{p^*(a)}{q(a)}\ge D(p^*\,\|\,q).$$
+  For $0<\lambda\le1$ let $p_\lambda=(1-\lambda)p^*+\lambda p\in\Gamma$. Then $\frac1\lambda\bigl(D(p_\lambda\,\|\,q)-D(p^*\,\|\,q)\bigr)\ge0$. Consider the contribution of each $a\in S$ for $\lambda\to0$. For $a\in A$ it tends to the derivative $(p(a)-p^*(a))\bigl(\ln\frac{p^*(a)}{q(a)}+1\bigr)$. For $a\notin A$ it is $p(a)\ln\frac{\lambda p(a)}{q(a)}$, which is $0$ if $p(a)=0$, and tends to $-\infty$ otherwise. As the sum is never negative, $p(a)=0$ for all $a\notin A$. So $\sum_{a\in A}(p(a)-p^*(a))=1-1=0$, and in the limit
+  $$0\le\sum_{a\in A}(p(a)-p^*(a))\ln\frac{p^*(a)}{q(a)}.$$
+  This is the claim.
+
+  *Step 3.* Part (b) holds. By Step 2 $p$ vanishes outside $A$. So $D(p\,\|\,p^*)$ is finite, and
+  $$D(p\,\|\,q)-D(p\,\|\,p^*)=\sum_{p(a)>0}p(a)\ln\frac{p^*(a)}{q(a)}\ge D(p^*\,\|\,q).$$
+
+  *Step 4.* Part (c) holds. For $t\in\mathbb R$ let $r_t(a)=\frac{q(a)e^{tu(a)}}{Z(t)}$ with $Z(t)=\sum_bq(b)e^{tu(b)}$, and let $m(t)=\sum_ar_t(a)u(a)$. The derivative $m'(t)=\sum_ar_t(a)(u(a)-m(t))^2$ is positive, because $u$ is not constant. We have $m(0)=\sum_aq(a)u(a)<U$. For $t\to\infty$ the distributions $r_t$ give the total mass $1$ in the limit to the points where $u$ is largest, so $m(t)\to\max u>U$. So there is exactly one $t>0$ with $m(t)=U$. Let $r=r_t$. It lies in $\Gamma$. For $p\in\Gamma$
+  $$D(p\,\|\,q)-D(p\,\|\,r)=\sum_ap(a)\ln\frac{r(a)}{q(a)}=t\sum_ap(a)u(a)-\ln Z(t)\ge tU-\ln Z(t)=D(r\,\|\,q).$$
+  As $D(p\,\|\,r)\ge0$ by [[prob.codes.divergence]], $r$ is a point of $\Gamma$ with the least value of $D(\cdot\,\|\,q)$. By Step 1 it is $p^*$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.projection
+requires:
+- atom: prob.codes.divergence
+  capability: apply
+  reason: Use that relative entropy is not negative and vanishes only for equal distributions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence and uniqueness ;
+- id: s2
+  output: For every $p\in\Gamma$ we have $p(a)=0$ whenever $p^*(a)=0$, and with $A=\{a:p^*(a)>0\}$ $\sum_{a\in A}p(a)\ln\frac{p^*(a)}{q(a)}\ge
+    D(p^*\,\|\,q)$.
+  title: The derivative at the minimum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The inequality
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: A bound on a mean
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q(a)>0$ for all $a$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\Gamma$ is closed.
+  used_in:
+  - s1
+- hypothesis: $\Gamma$ is convex.
+  used_in:
+  - s1
+  - s2

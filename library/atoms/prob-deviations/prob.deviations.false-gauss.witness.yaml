@@ -1,0 +1,26 @@
+id: prob.deviations.false-gauss.witness
+kind: witness
+cluster: prob-deviations
+status: draft
+title: Only heads
+gist: The chance that a fair coin always shows heads is known exactly, and the normal law gives a wrong exponent.
+body: |-
+  Let $P(X_i=1)=P(X_i=0)=\frac12$ and $a=1$. Then $m=\frac12$ and $s^2=\frac14$, so the claimed rate is $\frac{(1/2)^2}{2/4}=\frac12$. But $M_n\ge1$ means that all $X_i$ are $1$, so $P(M_n\ge1)=2^{-n}$, and the limit is $-\ln2\approx-0.693$.
+
+  For $a>1$ the difference is even greater: the probability is $0$, and the claimed limit is a finite number.
+
+  *What is true*
+
+  The central limit theorem describes deviations of the size $\frac1{\sqrt n}$ from the mean, and its error is not small compared with probabilities of the size $e^{-cn}$. By [[prob.deviations.coin]] the true rate is $D(a)\ge2(a-\frac12)^2$, and the right side is the rate of the normal law. The two rates have the same second derivative at $\frac12$, so they agree up to terms of higher order for $a\to\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.deviations.false-gauss
+requires:
+- atom: prob.deviations.coin
+  capability: explain
+  reason: Compare the true rate with the square.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,121 @@
+id: prob.deviations.cramer.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Change the law so that the rare value becomes the mean
+gist: Under a law with exponential weights the rare event is typical, and the change of the law costs the exponential
+  factor.
+body: |-
+  *The idea*
+
+  Give each value $x$ of $X$ the new weight $e^{\eta x-\Lambda(\eta)}$. Choose $\eta$ so that the new law has the rare value as its mean. By the law of large numbers the mean of the observations is then near this value with high probability. The quotient of the old and the new probability of an outcome depends only on $M_n$, and this gives the exact exponential rate.
+
+  If $X$ is unbounded, there may be no such $\eta$. Then one first cuts off the large values. If all values of $X$ lie on one side of the rare value, there is no such $\eta$ either, but then the outcome can be reached in one way only.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By independence $\ln E(e^{t(X_1+\cdots+X_n)})=n\Lambda(t)$. So the rate function of $X_1+\cdots+X_n$ at the point $nx$ is $\sup_t(tnx-n\Lambda(t))=nI(x)$, and the mean of this sum is $nm$. Part (d) of [[prob.deviations.rate]] gives the claim.
+
+  *Step 2.* The condition (U) of the principle holds, and $I$ is a good rate function. The sets $\{I\le c\}$ are compact by [[prob.deviations.rate]]. Let $F\subseteq\mathbb R$ be closed. If $F=\emptyset$ or $m\in F$, nothing is to be shown, since $I(m)=0$. Otherwise let $b$ be the smallest point of $F\cap[m,\infty)$ and $a$ the largest point of $F\cap(-\infty,m]$, if they exist. By Step 1
+  $$P(M_n\in F)\le P(M_n\ge b)+P(M_n\le a)\le e^{-nI(b)}+e^{-nI(a)}\le2e^{-n\inf_FI},$$
+  where a term is left out if its point does not exist. Take logarithms and divide by $n$.
+
+  *Step 3.* If for every real random variable $Y$ and every $\delta>0$ the mean $N_n$ of $n$ independent variables with the law of $Y$ satisfies
+  $$\liminf_{n\to\infty}\frac1n\ln P(|N_n|<\delta)\ge\inf_{t\in\mathbb R}\ln E(e^{tY}),\qquad(*)$$
+  then the condition (L) of the principle holds. Let $G$ be open and $y\in G$. Choose $\delta>0$ with $(y-\delta,y+\delta)\subseteq G$, and let $Y=X-y$. Then $N_n=M_n-y$ and $\ln E(e^{tY})=\Lambda(t)-ty$. So the infimum in $(*)$ is $-I(y)$, and $\liminf\frac1n\ln P(M_n\in G)\ge-I(y)$. This holds for all $y\in G$.
+
+  *Step 4.* The inequality $(*)$ holds if $Y$ is bounded, $P(Y>0)>0$ and $P(Y<0)>0$. Let $\ell(t)=\ln E(e^{tY})$. It is finite for all $t$, so by [[prob.deviations.rate]] it is differentiable. There is $r>0$ with $P(Y\ge r)>0$ and $P(Y\le-r)>0$. So $\ell(t)\ge|t|r+\ln\min(P(Y\ge r),P(Y\le-r))$, and $\ell$ tends to $\infty$ for $|t|\to\infty$. Hence it has a smallest value at some $\eta$, and $\ell'(\eta)=0$.
+
+  Let $\tilde Y$ have the law with the density $e^{\eta y-\ell(\eta)}$ with respect to the law of $Y$. The total mass is $1$, and the mean is $\ell'(\eta)=0$. Let $\tilde N_n$ be the mean of $n$ independent variables with this law. The product of the densities is $e^{n\eta N_n-n\ell(\eta)}$. Let $0<\varepsilon\le\delta$. Then
+  $$P(|N_n|<\delta)\ge P(|N_n|<\varepsilon)=E\bigl(e^{n\ell(\eta)-n\eta\tilde N_n};|\tilde N_n|<\varepsilon\bigr)\ge e^{n\ell(\eta)-n|\eta|\varepsilon}P(|\tilde N_n|<\varepsilon).$$
+  Since $\tilde Y$ is bounded with the mean $0$, we have $E(\tilde N_n^2)=\frac1nE(\tilde Y^2)$, so $\varepsilon^2P(|\tilde N_n|\ge\varepsilon)\le\frac1nE(\tilde Y^2)$. Hence $P(|\tilde N_n|<\varepsilon)\to1$, and the lower limit in $(*)$ is at least $\ell(\eta)-|\eta|\varepsilon$. As $\varepsilon$ can be arbitrarily small, it is at least $\ell(\eta)$.
+
+  *Step 5.* The inequality $(*)$ holds if $P(Y>0)>0$ and $P(Y<0)>0$. Choose an integer $K$ with $P(0<Y\le K)>0$ and $P(-K\le Y<0)>0$. For $k\ge K$ let $Y^{(k)}$ have the law of $Y$ under the condition $|Y|\le k$, and let
+  $$\ell_k(t)=\ln E(e^{tY};|Y|\le k)=\ln P(|Y|\le k)+\ln E(e^{tY^{(k)}}).$$
+  If all $n$ variables lie in $[-k,k]$, which has the probability $P(|Y|\le k)^n$, they are independent with the law of $Y^{(k)}$. So by Step 4 the lower limit in $(*)$ is at least $\ln P(|Y|\le k)+\inf_t\ln E(e^{tY^{(k)}})=\inf_t\ell_k(t)$.
+
+  Let $c_k=\inf_t\ell_k(t)$. The functions $\ell_k$ increase with $k$, so the numbers $c_k$ increase, and $c_k\le\ell_k(0)\le0$. Let $c=\lim c_k$. It is finite, because $c_K$ is finite by the estimate in Step 4. The set $T_k=\{t:\ell_k(t)\le c\}$ is compact, since $\ell_k$ is continuous and tends to $\infty$ for $|t|\to\infty$. It is not empty, since the smallest value $c_k$ is attained. And $T_K\supseteq T_{K+1}\supseteq\cdots$. So there is a point $t$ in all $T_k$. For $k\to\infty$ [[ana.measure.monotone]] gives $\ell_k(t)\to\ln E(e^{tY})$. So $\inf_t\ln E(e^{tY})\le c$, and $c$ is a lower bound for the lower limit in $(*)$.
+
+  *Step 6.* The inequality $(*)$ holds if $P(Y<0)=0$ or $P(Y>0)=0$. Let $P(Y<0)=0$. Then $E(e^{tY})\to P(Y=0)$ for $t\to-\infty$ by [[ana.measure.dominated]]. So the right side of $(*)$ is at most $\ln P(Y=0)$. On the other hand $P(|N_n|<\delta)\ge P(Y=0)^n$. If $P(Y>0)=0$, let $t\to\infty$.
+
+  *Step 7.* Part (b) holds. The three cases of Steps 4 to 6 show $(*)$ for every $Y$. So (L) holds by Step 3, and Step 2 gives the rest.
+
+  *Step 8.* Part (c) holds. Let $x\ge m$ and $P(X>x)>0$. Then there is $x'>x$ with $P(X\ge x')>0$. For $t\ge0$ we have $E(e^{tX})\ge e^{tx'}P(X\ge x')$, so $tx'-\Lambda(t)\le-\ln P(X\ge x')$, and $I(x')<\infty$ by part (c) of [[prob.deviations.rate]]. For $0<\lambda<1$ let $x_\lambda=(1-\lambda)x+\lambda x'$. As $I$ is convex and $x$ lies in $[m,x']$, $I(x)$ is finite, and $I(x_\lambda)\le(1-\lambda)I(x)+\lambda I(x')$. The set $(x,\infty)$ is open and contains $x_\lambda$. So by (L)
+  $$\liminf_{n\to\infty}\frac1n\ln P(M_n\ge x)\ge-I(x_\lambda)\ge-(1-\lambda)I(x)-\lambda I(x').$$
+  Let $\lambda\to0$. The other direction is Step 1. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.cramer
+requires:
+- atom: prob.deviations.rate
+  capability: apply
+  reason: Bound one tail and use the shape of the rate function.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Compute the limit of the exponential moments of a nonnegative variable for exponents that tend to minus
+    infinity.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit when the values are cut off at larger and larger numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Chernoff's bound for the mean ;
+- id: s2
+  output: The condition (U) of the principle holds, and $I$ is a good rate function.
+  title: Closed sets
+  after:
+  - s1
+- id: s3
+  output: If for every real random variable $Y$ and every $\delta>0$ the mean $N_n$ of $n$ independent variables
+    with the law of $Y$ satisfies $\liminf_{n\to\infty}\frac1n\ln P(|N_n|<\delta)\ge\inf_{t\in\mathbb R}\ln E(e^{tY}),\qquad(*)$.
+  title: Reduction to a neighbourhood of zero ;
+- id: s4
+  output: The inequality $(*)$ holds if $Y$ is bounded, $P(Y>0)>0$ and $P(Y<0)>0$.
+  title: Bounded variables with values on both sides
+  after:
+  - s3
+- id: s5
+  output: The inequality $(*)$ holds if $P(Y>0)>0$ and $P(Y<0)>0$.
+  title: Unbounded variables with values on both sides
+  after:
+  - s4
+- id: s6
+  output: The inequality $(*)$ holds if $P(Y<0)=0$ or $P(Y>0)=0$.
+  title: Variables with values on one side
+  after:
+  - s3
+- id: s7
+  output: Part (b) holds.
+  title: Open sets
+  after:
+  - s3
+  - s4
+  - s5
+  - s6
+- id: s8
+  output: Part (c) holds.
+  title: Half lines
+  after:
+  - s1
+  - s7
+hypotheses:
+- hypothesis: The variables are independent with the same law.
+  used_in:
+  - s1
+  - s4
+  - s5
+  - s6
+- hypothesis: $\Lambda$ is finite near $0$.
+  used_in:
+  - s1
+  - s2
+  - s7
+  - s8

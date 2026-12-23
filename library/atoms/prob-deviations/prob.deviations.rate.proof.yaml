@@ -1,0 +1,74 @@
+id: prob.deviations.rate.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: The tangent at zero
+gist: The slope of the logarithm of the exponential moments at zero is the mean, and this decides on which side
+  the supremum is taken.
+body: |-
+  *The idea*
+
+  A convex function lies over its tangents. The tangent of $\Lambda$ at $0$ is $t\mapsto tm$. So $tm-\Lambda(t)\le0$, and everything about the position of $x$ relative to $m$ follows from this line.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and $E|X|<\infty$. We have $\Lambda(0)=\ln1=0$, and $E(e^{tX})>0$, so $\Lambda(t)>-\infty$. For convexity let $\Lambda(s)$ and $\Lambda(t)$ be finite and $0<\lambda<1$. The exponential function is convex, so
+  $$e^{(1-\lambda)(sX-\Lambda(s))+\lambda(tX-\Lambda(t))}\le(1-\lambda)e^{sX-\Lambda(s)}+\lambda e^{tX-\Lambda(t)}.$$
+  The right side has the expectation $1$. So $\Lambda((1-\lambda)s+\lambda t)\le(1-\lambda)\Lambda(s)+\lambda\Lambda(t)$. If $t_k\to t$ and $\Lambda(t_k)\le c$ for all $k$, then $E(e^{tX})\le e^c$ by [[ana.measure.fatou]]. So the sets $\{\Lambda\le c\}$ are closed.
+
+  Let $t$ be an inner point of $\{\Lambda<\infty\}$, and choose $\eta>0$ such that $\Lambda$ is finite at $t-2\eta$ and $t+2\eta$. For $0<|h|\le\eta$ the mean value theorem and $\eta|X|\le e^{\eta|X|}$ give
+  $$\Bigl|\frac{e^{(t+h)X}-e^{tX}}h\Bigr|\le|X|e^{tX+\eta|X|}\le\frac1\eta e^{tX+2\eta|X|}\le\frac1\eta\bigl(e^{(t+2\eta)X}+e^{(t-2\eta)X}\bigr).$$
+  The right side has a finite expectation. For $h\to0$ the quotient on the left tends to $Xe^{tX}$. By [[ana.measure.dominated]] the function $t\mapsto E(e^{tX})$ has the derivative $E(Xe^{tX})$, and $E|Xe^{tX}|<\infty$. The chain rule gives the formula for $\Lambda'(t)$. For $t=0$ this says $E|X|<\infty$ and $\Lambda'(0)=m$.
+
+  *Step 2.* Part (b) holds. By Step 1 and [[prob.deviations.legendre]] $I$ is convex and lower semicontinuous, and $\Lambda$ is the transform of $I$. The term with $t=0$ shows $I\ge0$. Let $0<s<\tau$. The terms with $t=s$ and $t=-s$ show $I(x)\ge s|x|-\max(\Lambda(s),\Lambda(-s))$. So the closed set $\{I\le c\}$ is bounded, and it is compact.
+
+  As $\Lambda$ is convex with $\Lambda(0)=0$ and $\Lambda'(0)=m$, it lies over its tangent at $0$: $\Lambda(t)\ge tm$ for all $t$. This is the inequality in the proof of part (c) of [[prob.deviations.legendre]]. So $I(m)\le0$, and $I(m)=0$. If $x\ne m$, the function $t\mapsto tx-\Lambda(t)$ has the value $0$ and the derivative $x-m\ne0$ at $t=0$. So it has a positive value at some $t$ near $0$, and $I(x)>0$.
+
+  *Step 3.* Part (c) holds. Let $x\ge m$ and $t<0$. Then $tx-\Lambda(t)\le tm-\Lambda(t)\le0$, and $0$ is the term for $t=0$. So negative $t$ can be left out of the supremum. For $x\le m$ and $t>0$ the same inequalities hold.
+
+  *Step 4.* Part (d) holds. Let $x\ge m$ and $t\ge0$. If $X\ge x$, then $e^{tX}\ge e^{tx}$. So $e^{tx}P(X\ge x)\le E(e^{tX})$, that is, $P(X\ge x)\le e^{-(tx-\Lambda(t))}$. Take the infimum over $t\ge0$ and use Step 3. For $x\le m$ use $t\le0$ in the same way. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.rate
+requires:
+- atom: prob.deviations.legendre
+  capability: apply
+  reason: Recover the logarithm of the exponential moments from its transform.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate the exponential moment under the expectation.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Show that the exponential moment can only jump down in a limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and $E|X|<\infty$.
+  title: The logarithm of the moments ;
+- id: s2
+  output: Part (b) holds.
+  title: The rate function
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One side is enough
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Chernoff's bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\Lambda(t)<\infty$ for $|t|<\tau$.
+  used_in:
+  - s1
+  - s2

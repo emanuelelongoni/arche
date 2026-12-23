@@ -1,0 +1,29 @@
+id: prob.deviations.coin
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The rate function of a coin
+gist: For a coin the rate is a relative entropy, finite also at the two certain outcomes, and it grows at least
+  like a square.
+body: |-
+  Let $0<p<1$ and $P(X=1)=p$, $P(X=0)=1-p$. With $0\ln0=0$ let
+  $$D(x)=x\ln\frac xp+(1-x)\ln\frac{1-x}{1-p}\qquad(0\le x\le1).$$
+
+  (a) The rate function of $X$ is $I(x)=D(x)$ for $0\le x\le1$ and $I(x)=\infty$ for all other $x$. So $I(0)=\ln\frac1{1-p}$ and $I(1)=\ln\frac1p$.
+
+  (b) $D(x)\ge2(x-p)^2$ for $0\le x\le1$.
+
+  (c) Let $S_n$ be the sum of $n$ independent variables with the law of $X$. Then
+  $$\lim_{n\to\infty}\frac1n\ln P(S_n\ge an)=-D(a)\ \text{ for }p\le a\le1,\qquad\lim_{n\to\infty}\frac1n\ln P(S_n\le bn)=-D(b)\ \text{ for }0\le b\le p.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.rate
+  capability: read
+  reason: Know the rate function of a random variable.
+relations:
+- relation: generalises
+  target: prob.limits.large-deviations
+  reason: There the frequency lies strictly between the chance and one, and only the upper side is treated.

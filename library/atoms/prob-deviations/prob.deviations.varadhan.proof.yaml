@@ -1,0 +1,70 @@
+id: prob.deviations.varadhan.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Finitely many levels
+gist: Divide the space by the values of the function, and use that a sum of few exponential terms behaves like its
+  largest term.
+body: |-
+  *The idea*
+
+  Where $F$ is nearly equal to $c$, the integral is nearly $e^{nc}$ times a probability of the size $e^{-nI}$. As $F$ is bounded, finitely many levels are enough.
+
+  *The argument*
+
+  Let $\Sigma=\sup_X(F-I)$, and let $M>0$ with $|F|\le M$.
+
+  *Step 1.* The lower limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at least $\Sigma$. Let $x\in X$ and $\varepsilon>0$. The set $G=\{F>F(x)-\varepsilon\}$ is open and contains $x$. So $\int e^{nF}d\mu_n\ge e^{n(F(x)-\varepsilon)}\mu_n(G)$, and by (L) the lower limit is at least $F(x)-\varepsilon-\inf_GI\ge F(x)-\varepsilon-I(x)$. Let $\varepsilon\to0$, and take the supremum over $x$.
+
+  *Step 2.* The upper limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at most $\Sigma$. Let $N\ge1$, and let $c_j=-M+\frac{2Mj}N$ for $0\le j\le N$. The sets $F_j=\{c_{j-1}\le F\le c_j\}$ with $1\le j\le N$ are closed and cover $X$. So
+  $$\int e^{nF}d\mu_n\le\sum_{j=1}^Ne^{nc_j}\mu_n(F_j)\le N\max_{1\le j\le N}e^{nc_j}\mu_n(F_j).$$
+  By (U) the upper limit is at most the largest of the numbers $c_j-\inf_{F_j}I$. On $F_j$ we have $c_j\le F+\frac{2M}N$, so $c_j-I(x)\le F(x)-I(x)+\frac{2M}N\le\Sigma+\frac{2M}N$ for all $x\in F_j$. For an empty $F_j$ the number is $-\infty$. So the upper limit is at most $\Sigma+\frac{2M}N$. Let $N\to\infty$.
+
+  *Step 3.* The limit exists, it is $\Sigma$, and $-M\le\Sigma\le M$. The first two assertions are Steps 1 and 2. As $-M\le F\le M$ and the $\mu_n$ are probability measures, all numbers $\frac1n\ln\int e^{nF}d\mu_n$ lie in $[-M,M]$. $\blacksquare$
+
+  *Remarks*
+
+  For $\mu_n$ equal to one fixed measure $\mu$ the integral tends to the supremum of $F$ on the support of $\mu$, and this is the simplest case: the principle holds with $I=0$ on the support and $I=\infty$ outside.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.varadhan
+requires:
+- atom: prob.deviations.principle
+  capability: apply
+  reason: Estimate the measures of neighbourhoods and of level sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The lower limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at least $\Sigma$.
+  title: The lower bound ;
+- id: s2
+  output: The upper limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at most $\Sigma$.
+  title: The upper bound ;
+- id: s3
+  output: The limit exists, it is $\Sigma$, and $-M\le\Sigma\le M$.
+  title: The limit
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The principle holds with the rate function $I$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $F$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $F$ is bounded.
+  used_in:
+  - s2
+  - s3

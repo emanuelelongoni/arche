@@ -1,0 +1,76 @@
+id: prob.deviations.gibbs.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Given the frequencies, only the order is random
+gist: The conditional law gathers at one type, and for a fixed type the first observations are drawn from a large
+  urn.
+body: |-
+  *The idea*
+
+  Among the ways in which a rare event can happen, the least unlikely one is exponentially more likely than the others. So under the condition the frequencies are near $p^*$. If the frequencies are given, all orders of the observations are equally likely. So the first $k$ observations are drawn without replacement from an urn with $n$ balls, and for large $n$ this is almost the same as drawing with replacement.
+
+  *The argument*
+
+  Let $s$ be the number of elements of $S$ and $D^*=D(p^*\,\|\,q)$, which is finite.
+
+  *Step 1.* We have $P(\hat p_n\in\Gamma)>0$ for all large $n$, and part (a) holds. By [[prob.entropy.sanov]] and the second condition $\liminf\frac1n\ln P(\hat p_n\in\Gamma)\ge-D^*$. So the probability is positive for large $n$. Let $\varepsilon>0$, and let $\Gamma_\varepsilon$ be the set of all $p\in\overline\Gamma$ with $|p(a)-p^*(a)|\ge\varepsilon$ for some $a$. If it is empty, the probability in (a) is $0$. Otherwise it is compact, and the continuous function $D(\cdot\,\|\,q)$ has a smallest value $d$ on it. By the first condition $d>D^*$. By [[prob.entropy.sanov]] $P(\hat p_n\in\Gamma_\varepsilon)\le(n+1)^se^{-nd}$. So the upper limit of $\frac1n\ln$ of the conditional probability is at most $-(d-D^*)$, and any $c$ with $0<c<d-D^*$ has the required property.
+
+  *Step 2.* Let $p$ be a possible value of $\hat p_n$, let $n>k$ and $a_1,\ldots,a_k\in S$; then
+  $$\bigl|P(X_1=a_1,\ldots,X_k=a_k\mid\hat p_n=p)-p(a_1)\cdots p(a_k)\bigr|\le\frac{k^2}{n-k}.$$
+  A sequence with the frequencies $p$ has the probability $\prod_aq(a)^{np(a)}$, which depends only on $p$. So under the condition $\hat p_n=p$ all orders of the $n$ values are equally likely, and the first $k$ values are drawn without replacement. Let $r_j$ be the number of $i<j$ with $a_i=a_j$. The conditional probability is the product of the numbers
+  $$w_j=\frac{\max(np(a_j)-r_j,0)}{n-j+1}\qquad(j=1,\ldots,k).$$
+  Here $0\le w_j\le1$, and with $v_j=\frac{np(a_j)-r_j}{n-j+1}$ we have
+  $$|w_j-p(a_j)|\le|v_j-p(a_j)|=\frac{|(j-1)p(a_j)-r_j|}{n-j+1}\le\frac{k}{n-k},$$
+  because $0\le r_j\le j-1$ and $p(a_j)\ge0$. Two products of $k$ factors from $[0,1]$ differ by at most the sum of the differences of the factors.
+
+  *Step 3.* Part (b) holds. Let $f(p)=p(a_1)\cdots p(a_k)$. By Step 2 the conditional probability in (b) differs by at most $\frac{k^2}{n-k}$ from the conditional expectation $E(f(\hat p_n)\mid\hat p_n\in\Gamma)$. Let $\varepsilon>0$. If $|\hat p_n(a)-p^*(a)|<\varepsilon$ for all $a$, then $|f(\hat p_n)-f(p^*)|\le k\varepsilon$, and always $|f(\hat p_n)-f(p^*)|\le1$. So by Step 1 the conditional expectation differs from $f(p^*)$ by at most $k\varepsilon+e^{-cn}$ for large $n$. As $\varepsilon$ was arbitrary, it tends to $f(p^*)$.
+
+  *Step 4.* A closed convex set $\Gamma$ with an interior point satisfies both conditions. The first one is part (a) of [[prob.deviations.projection]], and the second one is Step 2 of [[prob.deviations.sanov.proof]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.gibbs
+requires:
+- atom: prob.entropy.sanov
+  capability: apply
+  reason: Compare the probabilities of two sets of frequencies.
+- atom: prob.deviations.projection
+  capability: apply
+  reason: Find the unique minimum in a closed convex set.
+- atom: prob.deviations.sanov.proof
+  capability: apply
+  reason: Know that the interior of a convex set has the same least relative entropy.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P(\hat p_n\in\Gamma)>0$ for all large $n$, and part (a) holds.
+  title: The frequencies ;
+- id: s2
+  output: Let $p$ be a possible value of $\hat p_n$, let $n>k$ and $a_1,\ldots,a_k\in S$; then $\bigl|P(X_1=a_1,\ldots,X_k=a_k\mid\hat
+    p_n=p)-p(a_1)\cdots p(a_k)\bigr|\le\frac{k^2}{n-k}$.
+  title: Drawing from an urn ;
+- id: s3
+  output: Part (b) holds.
+  title: The first observations
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A closed convex set $\Gamma$ with an interior point satisfies both conditions.
+  title: Convex sets ;
+hypotheses:
+- hypothesis: $q(a)>0$ for all $a$.
+  used_in:
+  - s1
+- hypothesis: There is exactly one $p^*$ in the closure with the least relative entropy.
+  used_in:
+  - s1
+- hypothesis: The interior of $\Gamma$ is not empty and has the same infimum.
+  used_in:
+  - s1

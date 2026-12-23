@@ -1,0 +1,27 @@
+id: prob.deviations.sanov
+kind: statement
+cluster: prob-deviations
+status: draft
+title: Sanov's bound for convex sets
+gist: If the set of frequencies is convex, the exponential bound needs no additional factor.
+body: |-
+  Let $S$ be a finite set, $q$ a distribution on $S$ with $q(a)>0$ for all $a$, and $X_1,X_2,\ldots$ independent with the law $q$. For $n\ge1$ let $\hat p_n(a)$ be the proportion of the $i\le n$ with $X_i=a$. Let $\Gamma$ be a nonempty closed convex set of distributions on $S$ and $D(\Gamma)=\min_{p\in\Gamma}D(p\,\|\,q)$.
+
+  (a) For all $n\ge1$ we have $P(\hat p_n\in\Gamma)\le e^{-nD(\Gamma)}$.
+
+  (b) If $\Gamma$ has an interior point in the space of all distributions on $S$, then $\frac1n\ln P(\hat p_n\in\Gamma)\to-D(\Gamma)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.entropy.types
+  capability: read
+  reason: Know the observed frequencies of a sequence.
+- atom: prob.deviations.projection
+  capability: read
+  reason: Know the least relative entropy in a convex set.
+relations:
+- relation: contrasts-with
+  target: prob.entropy.sanov
+  reason: For arbitrary sets the bound there has a factor that grows with the number of observations.

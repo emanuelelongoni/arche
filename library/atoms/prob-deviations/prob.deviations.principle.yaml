@@ -1,0 +1,31 @@
+id: prob.deviations.principle
+kind: definition
+cluster: prob-deviations
+status: draft
+title: The large deviation principle
+gist: A rate function records how fast the probability near each point decreases, on an exponential scale.
+body: |-
+  Put $\ln0=-\infty$, $\inf\emptyset=\infty$ and $\sup\emptyset=-\infty$. Let $X$ be a metric space.
+
+  A *rate function* is a function $I:X\to[0,\infty]$ such that for every real $c\ge0$ the set $\{x\in X:I(x)\le c\}$ is closed. If all these sets are compact, $I$ is called a *good* rate function.
+
+  For $n\ge1$ let $\mu_n$ be a probability measure on the Borel sets of $X$. The sequence $\mu_1,\mu_2,\ldots$ satisfies the *large deviation principle* with the rate function $I$ if the following two conditions hold.
+
+  (U) For every closed $F\subseteq X$: $\displaystyle\limsup_{n\to\infty}\frac1n\ln\mu_n(F)\le-\inf_{x\in F}I(x)$.
+
+  (L) For every open $G\subseteq X$: $\displaystyle\liminf_{n\to\infty}\frac1n\ln\mu_n(G)\ge-\inf_{x\in G}I(x)$.
+
+  If $Z_n$ is a random variable with the law $\mu_n$, one also says that $Z_1,Z_2,\ldots$ satisfies the principle.
+
+  *Two remarks*
+
+  For $F=X$ condition (U) says that $0\le-\inf_XI$. So $\inf_XI=0$.
+
+  Let $A$ be a Borel set such that $I$ has the same infimum $r$ over the interior of $A$ and over the closure of $A$. Then (U) and (L) give $\frac1n\ln\mu_n(A)\to-r$. For other sets the two conditions leave a gap. If $\mu_n$ is the law that has all its mass in the point $\frac1n$ of $\mathbb R$, the principle holds with $I(0)=0$ and $I(x)=\infty$ for $x\ne0$. The set $A=\{0\}$ has $\mu_n(A)=0$ for all $n$, although $I(0)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+parts:
+- id: two-remarks
+  title: Two remarks

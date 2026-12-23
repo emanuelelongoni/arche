@@ -1,0 +1,19 @@
+id: prob.deviations.legendre
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The Legendre transform on the line
+gist: A convex function can be recovered from the heights of its supporting lines.
+body: |-
+  Let $f:\mathbb R\to(-\infty,\infty]$ be a function that is not $\infty$ everywhere. Let $f$ be *convex*, that is, $f((1-\lambda)s+\lambda t)\le(1-\lambda)f(s)+\lambda f(t)$ for all real $s,t$ and $0<\lambda<1$. Let $f$ be *lower semicontinuous*, that is, let $\{t:f(t)\le c\}$ be closed for every real $c$. The *Legendre transform* of $f$ is
+  $$f^*(x)=\sup_{t\in\mathbb R}\bigl(tx-f(t)\bigr)\qquad(x\in\mathbb R).$$
+
+  (a) The function $f^*$ has values in $(-\infty,\infty]$, it is convex and lower semicontinuous, and it is not $\infty$ everywhere.
+
+  (b) $f^{**}=f$.
+
+  (c) If $f$ is finite near $t_0$ and differentiable at $t_0$, then for $x=f'(t_0)$ we have $f^*(x)=t_0x-f(t_0)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

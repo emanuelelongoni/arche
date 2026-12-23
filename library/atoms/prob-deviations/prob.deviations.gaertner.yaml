@@ -1,0 +1,29 @@
+id: prob.deviations.gaertner
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The theorem of Gärtner and Ellis on the line
+gist: Independence is not needed for a large deviation principle, if the scaled logarithms of the exponential moments
+  converge to a differentiable function.
+body: |-
+  Let $Z_1,Z_2,\ldots$ be real random variables, which need not be defined on the same probability space, and
+  $$\Lambda_n(t)=\frac1n\ln E(e^{ntZ_n})\in(-\infty,\infty]\qquad(t\in\mathbb R).$$
+  Suppose that for every real $t$ the limit $\Lambda(t)=\lim_{n\to\infty}\Lambda_n(t)$ exists and is finite, and that $\Lambda$ is differentiable on $\mathbb R$. Then $Z_1,Z_2,\ldots$ satisfies the large deviation principle on $\mathbb R$ with the good rate function
+  $$I(x)=\sup_{t\in\mathbb R}\bigl(tx-\Lambda(t)\bigr).$$
+  Moreover $I(x)=0$ holds only for $x=\Lambda'(0)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.principle
+  capability: read
+  reason: Know what a large deviation principle asserts.
+- atom: prob.deviations.legendre
+  capability: read
+  reason: Know the transform that gives the rate.
+relations:
+- relation: generalises
+  target: prob.deviations.cramer
+  reason: For means of independent variables with finite exponential moments of all orders the functions do not
+    depend on the number of observations.

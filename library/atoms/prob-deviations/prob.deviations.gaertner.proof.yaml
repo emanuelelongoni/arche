@@ -1,0 +1,91 @@
+id: prob.deviations.gaertner.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: Exponential weights without independence
+gist: The upper bound for the changed laws replaces the law of large numbers.
+body: |-
+  *The idea*
+
+  Give the values of $Z_n$ the weights $e^{ntz-n\Lambda_n(t)}$. For the changed variables the limit of the scaled logarithms is $s\mapsto\Lambda(t+s)-\Lambda(t)$, with the slope $\Lambda'(t)$ at $0$. The upper bound, applied to them, shows that they gather at $\Lambda'(t)$. So the points $\Lambda'(t)$ are reached. Differentiability guarantees that there are enough of them.
+
+  *The argument*
+
+  *Step 1.* The function $\Lambda$ is convex with $\Lambda(0)=0$, the function $I$ is convex with values in $[0,\infty]$, its sets $\{I\le c\}$ are compact, and with $m=\Lambda'(0)$ we have $I(x)=0$ only for $x=m$. Moreover $I(x)=\sup_{t\ge0}(tx-\Lambda(t))$ for $x\ge m$ and $I(x)=\sup_{t\le0}(tx-\Lambda(t))$ for $x\le m$. Each $\Lambda_n$ is convex: if $\Lambda_n(s)$ and $\Lambda_n(t)$ are finite and $0<\lambda<1$, then by the convexity of the exponential function
+  $$e^{(1-\lambda)n(sZ_n-\Lambda_n(s))+\lambda n(tZ_n-\Lambda_n(t))}\le(1-\lambda)e^{n(sZ_n-\Lambda_n(s))}+\lambda e^{n(tZ_n-\Lambda_n(t))},$$
+  and the right side has the expectation $1$. The inequality of convexity passes to the limit. And $\Lambda_n(0)=0$. By [[prob.deviations.legendre]] $I$ is convex and lower semicontinuous. The term with $t=0$ gives $I\ge0$, and the terms with $t=\pm1$ give $I(x)\ge|x|-\max(\Lambda(1),\Lambda(-1))$, so $\{I\le c\}$ is bounded and closed. By [[ana.deriv.convex]] $\Lambda(t)\ge tm$ for all $t$, so $I(m)=0$. If $x\ne m$, then $t\mapsto tx-\Lambda(t)$ has the value $0$ and the derivative $x-m\ne0$ at $0$, so it has a positive value, and $I(x)>0$. If $x\ge m$ and $t<0$, then $tx-\Lambda(t)\le tm-\Lambda(t)\le0$, and these $t$ can be left out. The case $x\le m$ is symmetric.
+
+  *Step 2.* The condition (U) of the principle holds. Let $x\ge m$ and $t\ge0$. Then $e^{ntx}P(Z_n\ge x)\le E(e^{ntZ_n})$, so $\frac1n\ln P(Z_n\ge x)\le-tx+\Lambda_n(t)$, and the upper limit is at most $-(tx-\Lambda(t))$. By Step 1 it is at most $-I(x)$. In the same way the upper limit of $\frac1n\ln P(Z_n\le x)$ is at most $-I(x)$ for $x\le m$. Let $F$ be closed. If $F=\emptyset$ or $m\in F$, nothing is to be shown. Otherwise let $b$ be the smallest point of $F\cap[m,\infty)$ and $a$ the largest one of $F\cap(-\infty,m]$, if they exist. Then $P(Z_n\in F)\le P(Z_n\ge b)+P(Z_n\le a)$. The sum of two terms is at most twice the larger one. So the upper limit of $\frac1n\ln P(Z_n\in F)$ is at most $-\min(I(a),I(b))\le-\inf_FI$.
+
+  *Step 3.* For every $\varepsilon>0$ we have $P(|Z_n-m|<\varepsilon)\to1$. The set $F=\{x:|x-m|\ge\varepsilon\}$ is closed. By Step 1 $I$ has a positive infimum on $F$: the set $F\cap\{I\le1\}$ is compact, and if it is not empty, the lower semicontinuous function $I$ has a smallest value on it, which is not $0$. So by Step 2 $P(Z_n\in F)$ decreases exponentially.
+
+  *Step 4.* If $y=\Lambda'(t)$ for some real $t$ and $\delta>0$, then $\liminf\frac1n\ln P(|Z_n-y|<\delta)\ge-I(y)$. For large $n$ the number $\Lambda_n(t)$ is finite. Let $\tilde Z_n$ have the law with the density $e^{ntz-n\Lambda_n(t)}$ with respect to the law of $Z_n$. Then
+  $$\frac1n\ln E(e^{ns\tilde Z_n})=\Lambda_n(t+s)-\Lambda_n(t)\to\Lambda(t+s)-\Lambda(t).$$
+  As a function of $s$ this limit is finite and differentiable, and its derivative at $0$ is $y$. So Step 3 applies to the $\tilde Z_n$. Let $0<\varepsilon\le\delta$. Then
+  $$P(|Z_n-y|<\varepsilon)=E\bigl(e^{n\Lambda_n(t)-nt\tilde Z_n};|\tilde Z_n-y|<\varepsilon\bigr)\ge e^{n(\Lambda_n(t)-ty-|t|\varepsilon)}P(|\tilde Z_n-y|<\varepsilon).$$
+  The last probability tends to $1$. So the lower limit in question is at least $\Lambda(t)-ty-|t|\varepsilon$. For $\varepsilon\to0$ we get $\Lambda(t)-ty$, and this is $-I(y)$ by part (c) of [[prob.deviations.legendre]].
+
+  *Step 5.* The condition (L) of the principle holds. Let $G$ be open and $y\in G$ with $I(y)<\infty$. We show that the lower limit of $\frac1n\ln P(Z_n\in G)$ is at least $-I(y)$. Let $J=\{\Lambda'(t):t\in\mathbb R\}$. By [[ana.deriv.darboux]] this is an interval. If $y\in J$, use Step 4 with a neighbourhood of $y$ in $G$.
+
+  Suppose that $y\ge z$ for all $z\in J$ and $y\notin J$. By the mean value theorem $\Lambda(t)=\Lambda(0)+t\Lambda'(\xi)$ with some $\xi$ between $0$ and $t$. If $y>b=\sup J$, then $ty-\Lambda(t)\ge t(y-b)\to\infty$ for $t\to\infty$, so $I(y)=\infty$, which was excluded. So $y=b$, and $b$ does not lie in $J$. Take $z\in J$. For $0<\lambda<1$ the point $z_\lambda=(1-\lambda)b+\lambda z$ lies strictly between $z$ and $b$, so it lies in $J$, and for small $\lambda$ it lies in $G$. By Step 4 the lower limit is at least $-I(z_\lambda)\ge-(1-\lambda)I(b)-\lambda I(z)$. Here $I(z)$ is finite by part (c) of [[prob.deviations.legendre]]. Let $\lambda\to0$. If $y$ is at most every element of $J$, the argument is the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.gaertner
+requires:
+- atom: prob.deviations.legendre
+  capability: apply
+  reason: Compute the rate at the slopes of the limit function.
+- atom: ana.deriv.convex
+  capability: apply
+  reason: Use that the derivative of a differentiable convex function does not decrease.
+- atom: ana.deriv.darboux
+  capability: apply
+  reason: Know that the slopes form an interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\Lambda$ is convex with $\Lambda(0)=0$, the function $I$ is convex with values in $[0,\infty]$,
+    its sets $\{I\le c\}$ are compact, and with $m=\Lambda'(0)$ we have $I(x)=0$ only for $x=m$.
+  title: The limit function and the rate ;
+- id: s2
+  output: The condition (U) of the principle holds.
+  title: The upper bound
+  after:
+  - s1
+- id: s3
+  output: For every $\varepsilon>0$ we have $P(|Z_n-m|<\varepsilon)\to1$.
+  title: Concentration
+  after:
+  - s2
+- id: s4
+  output: If $y=\Lambda'(t)$ for some real $t$ and $\delta>0$, then $\liminf\frac1n\ln P(|Z_n-y|<\delta)\ge-I(y)$.
+  title: The lower bound at a slope
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The condition (L) of the principle holds.
+  title: The lower bound for open sets
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: The limit $\Lambda(t)$ exists and is finite for every $t$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $\Lambda$ is differentiable.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

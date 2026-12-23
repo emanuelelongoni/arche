@@ -1,0 +1,17 @@
+id: prob.deviations.false-corner
+kind: refuted-claim
+cluster: prob-deviations
+status: draft
+title: A limit with a corner
+gist: Perhaps convergence of the scaled logarithms of exponential moments alone gives a large deviation principle.
+body: Let $Z_1,Z_2,\ldots$ be real random variables such that for every real $t$ the limit $\Lambda(t)=\lim_{n\to\infty}\frac1n\ln
+  E(e^{ntZ_n})$ exists and is finite. Then $Z_1,Z_2,\ldots$ satisfies the large deviation principle on $\mathbb
+  R$ with the rate function $I(x)=\sup_t(tx-\Lambda(t))$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.principle
+  capability: read
+  reason: Know what a large deviation principle asserts.

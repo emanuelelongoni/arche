@@ -1,0 +1,19 @@
+id: prob.deviations.contraction
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The contraction principle
+gist: A continuous image of a family with a large deviation principle has one too, and each value takes the cheapest
+  way in which it can arise.
+body: |-
+  Let $X$ and $Y$ be metric spaces, let $f:X\to Y$ be continuous, and let the probability measures $\mu_1,\mu_2,\ldots$ on $X$ satisfy the large deviation principle with a good rate function $I$. Let $\nu_n(B)=\mu_n(f^{-1}(B))$ for Borel sets $B\subseteq Y$, and
+  $$J(y)=\inf\{I(x):x\in X,\ f(x)=y\}\qquad(y\in Y),$$
+  where the infimum of the empty set is $\infty$. Then $J$ is a good rate function, and $\nu_1,\nu_2,\ldots$ satisfy the large deviation principle with $J$. If $J(y)<\infty$, the infimum is attained.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.principle
+  capability: read
+  reason: Know good rate functions and the two bounds.

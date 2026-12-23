@@ -1,0 +1,20 @@
+id: prob.deviations.false-gauss
+kind: refuted-claim
+cluster: prob-deviations
+status: draft
+title: Rare events and the normal law
+gist: Perhaps the normal approximation of a mean also gives the exponential rate at which large deviations become
+  rare.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent with the same law, with $E(e^{tX_i})<\infty$ for all real $t$, the mean $m$ and the variance $s^2>0$. Let $M_n=\frac{X_1+\cdots+X_n}n$. Then for every $a>m$
+  $$\lim_{n\to\infty}\frac1n\ln P(M_n\ge a)=-\frac{(a-m)^2}{2s^2}.$$
+
+  This is the rate for normal variables with the mean $m$ and the variance $\frac{s^2}n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know in which sense a sum of many variables is nearly normal.

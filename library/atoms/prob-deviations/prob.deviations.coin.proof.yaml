@@ -1,0 +1,67 @@
+id: prob.deviations.coin.proof
+kind: proof
+cluster: prob-deviations
+status: draft
+title: The best exponent for a coin
+gist: The supremum is attained at one exponent for frequencies between zero and one, and only in the limit at the
+  two ends.
+body: |-
+  *The idea*
+
+  Here $E(e^{tX})=1-p+pe^t$ is finite for all $t$, and the supremum in the rate function can be computed.
+
+  *The argument*
+
+  Let $\Lambda(t)=\ln(1-p+pe^t)$ and $g_x(t)=tx-\Lambda(t)$.
+
+  *Step 1.* Part (a) holds. Let first $0<x<1$. The derivative $g_x'(t)=x-\frac{pe^t}{1-p+pe^t}$ is strictly decreasing, and it is $0$ exactly if $e^t=\frac{x(1-p)}{(1-x)p}$. For this $t$ we have $1-p+pe^t=\frac{1-p}{1-x}$, so the largest value of $g_x$ is
+  $$x\ln\frac{x(1-p)}{(1-x)p}-\ln\frac{1-p}{1-x}=x\ln\frac xp+(1-x)\ln\frac{1-x}{1-p}=D(x).$$
+  For $x=0$ the function $g_0(t)=-\ln(1-p+pe^t)$ is decreasing, and its supremum is the limit for $t\to-\infty$, which is $-\ln(1-p)=D(0)$. For $x=1$ the function $g_1(t)=-\ln((1-p)e^{-t}+p)$ is increasing, and its supremum is the limit for $t\to\infty$, which is $-\ln p=D(1)$. For $x>1$ we have $g_x(t)=(x-1)t+g_1(t)\to\infty$ for $t\to\infty$. For $x<0$ we have $g_x(t)=xt+g_0(t)\to\infty$ for $t\to-\infty$.
+
+  *Step 2.* Part (b) holds. For $0<x<1$ we have $D'(x)=\ln\frac{x(1-p)}{(1-x)p}$ and $D''(x)=\frac1{x(1-x)}\ge4$, and $D(p)=D'(p)=0$. By [[ana.deriv.taylor]] there is $\xi$ between $p$ and $x$ with $D(x)=\frac12D''(\xi)(x-p)^2\ge2(x-p)^2$. As $x\ln x\to0$ for $x\to0$, the function $D$ is continuous on $[0,1]$. So the inequality holds at $0$ and $1$ too.
+
+  *Step 3.* Part (c) holds. For $a=1$ we have $P(S_n\ge n)=p^n$, and $\ln p=-D(1)$. For $p\le a<1$ we have $P(X>a)=p>0$, and part (c) of [[prob.deviations.cramer]] gives the first limit. The second one follows if one exchanges the two sides of the coin: $n-S_n$ is the sum for the chance $1-p$, the condition $S_n\le bn$ says $n-S_n\ge(1-b)n$, and $D$ does not change if $p$ and $x$ are replaced by $1-p$ and $1-x$. $\blacksquare$
+
+  *Remarks*
+
+  For $a>1$ the probability $P(S_n\ge an)$ is $0$, in agreement with $I(a)=\infty$. The rate jumps from $\ln\frac1p$ to $\infty$ at $a=1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.deviations.coin
+requires:
+- atom: prob.deviations.rate
+  capability: apply
+  reason: Compute the supremum and use Chernoff's bound for the certain outcomes.
+- atom: prob.deviations.cramer
+  capability: apply
+  reason: Obtain the limits from the rate function.
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: Compare the rate with a square by its second derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The supremum ;
+- id: s2
+  output: Part (b) holds.
+  title: The comparison with a square ;
+- id: s3
+  output: Part (c) holds.
+  title: The limits
+  after:
+  - s1
+hypotheses:
+- hypothesis: $0<p<1$.
+  used_in:
+  - s1
+  - s2
+  - s3

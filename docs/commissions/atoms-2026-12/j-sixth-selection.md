@@ -2,7 +2,7 @@
 
 Selected by Opus 5.6 on 23 December 2026. The conventions are those of [README.md](README.md). A bold word is the last part of an atom's ID. An item marked *two proofs* gets two genuinely different ones and a comparison. An item marked (check held) is written only if the library does not have it.
 
-# U01 | Inequalities for eigenvalues | lin-eigenvalue-inequalities | lin.eigenvalue-inequalities
+# U01 | Inequalities for eigenvalues | lin-inequalities | lin.inequalities
 Needs: T07, T08, T11.
 - **weyl** Eigenvalues of a sum of Hermitian matrices. **ky-fan** The sum of the largest k eigenvalues as a maximum. **majorisation** Hardy–Littlewood–Pólya: majorisation and doubly stochastic matrices. **schur-horn** Diagonals of Hermitian matrices with given eigenvalues, both directions. **trace** Von Neumann's trace inequality. **hoffman-wielandt** **numerical-range** The Toeplitz–Hausdorff theorem. **loewner** The square root is operator monotone, the square is not. **golden-thompson** **false-square**
 

@@ -7,7 +7,7 @@ gist: A function grows from zero to one, but only on the Cantor set, which has m
 body: |-
   Let $C$ be the set of all $x=\sum a_k3^{-k}$ with $a_k\in\{0,2\}$, and let $\varphi(x)=\sum\frac{a_k}22^{-k}$ for such $x$. If $x<x'$ are in $C$ and $k$ is the first place where the digits differ, then $a_k=0$ and $a_k'=2$, and $\varphi(x)\le\varphi(x')$. By binary expansions $\varphi(C)=[0,1]$.
 
-  For $x\in[0,1]$ let $f(x)$ be the largest value $\varphi(c)$ with $c\in C$ and $c\le x$. This function is increasing, and all numbers in $[0,1]$ are values. So it has no jumps, and it is continuous. We have $f(0)=0$ and $f(1)=1$. On each interval without points of $C$ it is constant. So $f'(x)=0$ for all $x\notin C$. By [[ana.measure.cantor-set]] this is almost everywhere. So $\int_0^1f'=0$.
+  For $x\in[0,1]$ let $f(x)$ be the largest value $\varphi(c)$ with $c\in C$ and $c\le x$. It exists, because $C$ is closed: the set $\{c\in C:c\le x\}$ contains $0$ and has a largest element, and $\varphi$ is increasing on $C$. This function is increasing, and all numbers in $[0,1]$ are values. So it has no jumps, and it is continuous. We have $f(0)=0$ and $f(1)=1$. On each interval without points of $C$ it is constant. So $f'(x)=0$ for all $x\notin C$. By [[ana.measure.cantor-set]] this is almost everywhere. So $\int_0^1f'=0$.
 
   *What is true*
 
@@ -27,3 +27,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Staircase.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Staircase.witness
+  scope: The first differing digit orders the binary values, whose maximum over admissible ternary codes defines
+    a continuous increasing surjection with endpoints zero and one. Local constancy off the null Cantor set gives
+    derivative zero almost everywhere and integral zero.

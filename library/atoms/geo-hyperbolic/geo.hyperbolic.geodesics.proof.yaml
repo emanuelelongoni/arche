@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $q>p>0$ we have $d(ip,iq)=\ln\frac qp$, and the vertical segment is the only shortest path. The path $t\mapsto it$ for $p\le t\le q$ has the length $\int_p^q\frac{dt}t$. For every path $\ell(\gamma)\ge\int\frac{|y'|}y\,dt\ge\int\frac{y'}y\,dt=\ln\frac qp$. If there is equality, $x'=0$ and $y'\ge0$ everywhere. So the path runs upwards on the vertical segment.
+  *Step 1.* For $q>p>0$ we have $d(ip,iq)=\ln\frac qp$, and the vertical segment is the only shortest path. The path $t\mapsto it$ for $p\le t\le q$ has the length $\int_p^q\frac{dt}t$. For every path $\ell(\gamma)\ge\int\frac{|y'|}y\,dt\ge\int\frac{y'}y\,dt=\ln\frac qp$. If there is equality, $x'=0$ and $y'\ge0$ on each piece on which the path has a continuous derivative. So the path runs upwards on the vertical segment.
 
   *Step 2.* Part (a) holds. If $\operatorname{Re}z=\operatorname{Re}w$, exactly one vertical line contains both points, and no circle with its centre on the real axis does. Otherwise exactly one point $c$ of the real axis has the same Euclidean distance to both, so there is exactly one half circle. Let it meet the real axis at $u<v$. The map $g(\zeta)=\frac{\zeta-u}{v-\zeta}$ has the determinant $v-u>0$, so after division of the coefficients by $\sqrt{v-u}$ it is one of the maps in [[geo.hyperbolic.half-plane]]. It sends $u$ to $0$ and $v$ to $\infty$. By [[geo.projective.mobius-circles]] the image of the circle is a line through $0$. It is the imaginary axis, since $g\bigl(\frac{u+v}2+i\frac{v-u}2\bigr)=i$. So the first step applies to the images of $z$ and $w$. Vertical lines are moved to the imaginary axis by a translation.
 
@@ -55,3 +55,10 @@ steps:
   title: Equality
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Hyperbolic/Geodesics.lean
+  declaration: Arche.Lessons.Hyperbolic.Geodesics.formula
+  scope: Vertical integration, straightening and the invariant quotient give attainment and the cosh formula for
+    the infimum of finite concatenations of C¹ pieces. Theorems uniqueLine, strictExcess and between identify the
+    line and segment in ordered vertical coordinates and detect excursions or reversals by two ordered cuts, with
+    splitPiece justifying subdivision.

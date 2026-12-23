@@ -25,6 +25,9 @@ requires:
 - atom: nt.analytic.zeta
   capability: apply
   reason: Write the logarithm as a sum over primes.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Know the continuation and the pole at one.
 parts:
 - id: idea
   title: The idea
@@ -39,3 +42,9 @@ steps:
   title: A zero is impossible
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/LineOne.lean
+  declaration: Arche.Lessons.AnalyticPrimes.LineOne.nonzero
+  scope: The real parts of the logarithmic Euler factors give the 3, 4, 1 inequality by the cosine square identity.
+    Using the established residue and differentiability of zeta, a hypothetical zero off the real axis on the line
+    forces the product to tend to zero.

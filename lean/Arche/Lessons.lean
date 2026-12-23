@@ -851,3 +851,13 @@ import Arche.Lessons.Ramsey.Pigeonhole
 import Arche.Lessons.Ramsey.Schur
 import Arche.Lessons.Ramsey.Sierpinski
 import Arche.Lessons.Ramsey.Six
+import Arche.Lessons.Matchings.BirkhoffLattice
+import Arche.Lessons.Matchings.Dilworth
+import Arche.Lessons.Matchings.ErdosKoRado
+import Arche.Lessons.Matchings.Flow
+import Arche.Lessons.Matchings.Konig
+import Arche.Lessons.Matchings.Menger
+import Arche.Lessons.Matchings.Mobius
+import Arche.Lessons.Matchings.SignedSums
+import Arche.Lessons.Matchings.Sperner
+import Arche.Lessons.Matchings.Stable

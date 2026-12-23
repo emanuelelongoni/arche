@@ -1,0 +1,30 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-07
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.image
+capability: apply
+form: choice
+question: |-
+  For which of these pairs $(u, v)$ is there a polynomial $f$ with *integer* coefficients such that $f(0) = u$ and $f(3) = v$? Choose every one.
+choice:
+  multiple: true
+  options:
+  - '$(1, 7)$'
+  - '$(2, 0)$'
+  - '$(5, 5)$'
+  - '$(0, 1)$'
+  - '$(-1, 2)$'
+  answer: [0, 2, 4]
+explanation: |-
+  Now the ideals are $I = (x)$ and $J = (x - 3)$ in $\mathbb{Z}[x]$. Their sum contains $3 = x - (x - 3)$. An element $xg + (x - 3)h$ of the sum has the value $-3h(0)$ at $0$, so the integers in the sum are the multiples of $3$. The pair $(u, v)$ is reached exactly when $u - v$ is divisible by $3$.
+
+  For $(1, 7)$, $(5, 5)$ and $(-1, 2)$ the differences are $-6$, $0$ and $-3$. The polynomials $1 + 2x$, $5$ and $x - 1$ have these values.
+
+  For $(2, 0)$ and $(0, 1)$ the differences are $2$ and $-1$. That these cannot be reached can also be seen directly. All terms of $f(3) - f(0)$ are multiples of $3$, since the constant term cancels.
+lean:
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check07.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check07.certificate
+  scope: "Proves that there are polynomials f with integer coefficients with (f(0), f(3)) equal to (1, 7), (5, 5) and (-1, 2), and none with (2, 0) or (0, 1)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

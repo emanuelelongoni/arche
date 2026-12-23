@@ -1,0 +1,126 @@
+# The mathematical claims made in the prose of the reading that no statement shown in it already states.
+- id: m1
+  place: 'the opening and From one element to a product'
+  claim: >-
+    In Z/6 the map r -> 3r takes the values 0 and 3, three times each, and r -> 4r takes the values 0, 2 and 4,
+    twice each, and r is determined by 3r and 4r. Also
+    (3r)(3s) = 3rs and (4r)(4s) = 4rs. In general let e be an idempotent of a ring R and f = 1 - e. Then
+    f is idempotent, the map r -> re is additive with kernel Rf, it takes each of its values equally often, and if
+    R is finite, then |R| = |Re| · |Rf|.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim1.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim1.certificate
+    scope: >-
+      Proves the values of r ↦ 3r and r ↦ 4r on Z/6, how often each is taken, that both together determine r, and that
+      (3r)(3s) = 3rs and (4r)(4s) = 4rs. For every ring and every idempotent e, central or not, proves that 1 - e is
+      idempotent, that r ↦ re is additive with kernel R(1 - e) and image Re, that any two of its fibres are in
+      bijection, and that |R| = |Re|·|R(1 - e)| if R is finite.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'What a product looks like from inside, From two ideals to one element and From one element to a product'
+  claim: >-
+    The ordered pairs (I, J) of ideals of a ring R with R = I ⊕ J correspond one to one to the central idempotents e
+    of R, by I = Re and J = R(1 - e), and e is the part of 1 in I. If R is finite, then |R| = |I| · |J|. In Z/15
+    the multiples of 3 and the multiples of 5 belong to e = 6, and 1 = 6 + 10. To e = 0 belongs I = {0}, and to e = 1 belongs
+    J = {0}. A ring is isomorphic to a product of two nonzero rings exactly when it has a central idempotent other
+    than 0 and 1.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim2.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim2.certificate
+    scope: >-
+      For every ring R, gives an explicit bijection between the central idempotents e and the ordered pairs of
+      two-sided ideals with R = I ⊕ J, by I = Re and J = R(1 - e), with e the part of 1 in I; 0 and 1 belong exactly
+      to I = {0} and J = {0}. Proves |R| = |I|·|J| for finite R = I ⊕ J, and that in Z/15 the multiples of 3 and of 5
+      are such a pair, belonging to e = 6, with 1 = 6 + 10. Proves that R is isomorphic to a product of two nonzero
+      rings exactly when it has a central idempotent other than 0 and 1 (factors in the universe of R; for "product
+      gives idempotent", in any universe). Uses the shared certificates in Lessons/Rings/Splitting.lean.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'From one element to a product'
+  claim: >-
+    Let K and L be ideals of a ring S, and let 1 = a + b with a in K and b in L. Under the isomorphism of S/(K ∩ L)
+    with S/K x S/L the class of b goes to (1, 0) and the class of a to (0, 1). So both classes are central
+    idempotents, and their sum is 1. For the ideals (2) and (3) of the integers, whose intersection is (6), and 1 = 4 + (-3) they are the classes
+    of 3 and 4 modulo 6.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim3.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim3.certificate
+    scope: >-
+      For every ring S and two-sided ideals K and L, proves the images of the two classes under the isomorphism that
+      sends the class of r to its two remainders, and that both classes are central idempotents with sum 1. Proves the
+      example in the integers, including (2) ∩ (3) = (6). The isomorphism is the one of ring.crt.preimage, from
+      Lessons/Rings/Remainders.lean.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'How much choice is left? and What did we use?'
+  claim: >-
+    In the group V_4 = {1, a, b, ab} the subgroup {1, a} has exactly the two complements {1, b} and {1, ab}. In the
+    ring Z/2 x Z/2 exactly two additive subgroups complete the ideal of the pairs (a, 0), namely the ideal of the
+    pairs (0, b) and {(0,0), (1,1)}, which is not an ideal. If all products in V_4, written with addition, are 0, then
+    every subgroup absorbs products from both sides.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim4.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim4.certificate
+    scope: >-
+      For every group with four elements in which each square is 1, and any two different elements a and b other than
+      1, proves that {1, a} has exactly the two complements {1, b} and {1, ab}. Proves the same for the ideal of the
+      pairs (a, 0) in Z/2 × Z/2, and that {(0,0), (1,1)} is not an ideal. Proves that zero products make every
+      subgroup absorb products from both sides, and that such a ring without 1 exists on V_4. A complement is a
+      subgroup such that every element is a product (or sum) in exactly one way.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'An idempotent that does not commute'
+  claim: >-
+    The only central idempotents of M_2(Z) are 0 and 1: a matrix that commutes with P and with N is a multiple a·1 of
+    the identity, and if it is idempotent, then a² = a, so a is 0 or 1. So M_2(Z) is not isomorphic to a product of two nonzero rings. For every integer c the
+    matrix with the rows (1, 0) and (c, 0) is idempotent. And PN = 0, while NP = N.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim5.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim5.certificate
+    scope: >-
+      Follows the page: XP = PX gives b = c = 0, XN = NX gives a = d, and a² = a gives 0 or 1. Concludes that 0 and 1
+      are the only central idempotents and that M_2(Z) is not isomorphic to a product of any two nonzero rings. Proves
+      the family of idempotents for every integer c, and PN = 0 and NP = N.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'An idempotent that is missing'
+  claim: >-
+    In Z[x]/(x² - 1) the square of 1 + x is 2(1 + x). Every element is a + bx with integers a and b in
+    only one way, and its values at 1 and -1 are a + b and a - b. The ring Z[x]/(x² - 1) is not isomorphic to a product of two
+    nonzero rings.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim6.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim6.certificate
+    scope: >-
+      Proves that in Z[x]/(x² - 1) the square of 1 + x is 2(1 + x), that every element is a + bx with integers a, b in
+      exactly one way, that the class of g goes to (g(1), g(-1)) under a well-defined ring homomorphism, and that a +
+      bx has the values a + b and a - b. Proves that the ring is not isomorphic to a product of any two nonzero rings.
+      That its only idempotents are 0 and 1 comes from the certificate of the atom shown on the page.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'An idempotent that does not commute'
+  claim: >-
+    Let e be an idempotent of a ring R and f = 1 - e. If the map r -> (re, rf) respects products, taken one
+    coordinate at a time, then e is central: the product of e and r gives erf = 0, and the product of f and r gives
+    fre = 0, so er = ere = re.
+  lean:
+    path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Claim7.lean
+    declaration: Arche.Developments.RingSplittingIdempotentOneElement.Claim7.certificate
+    scope: >-
+      For every ring and every idempotent e, if r ↦ (re, rf) respects products, with pairs taken in R × R, then e is
+      central. The proof is the computation in the claim.
+    status: certified
+    axioms: [propext]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

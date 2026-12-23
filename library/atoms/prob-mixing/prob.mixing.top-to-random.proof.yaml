@@ -56,3 +56,12 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Mixing/TopToRandom.lean
+  declaration: Arche.Lessons.Mixing.TopToRandom.top_to_random
+  scope: 'Full statement for a deck of n different cards, given as a list, and the same chain as in the certificate
+    of prob.chains.shuffle: the probability of B_j is at least 1 - j e^{-c}, B_j has the part 1/j! of all orders,
+    and the total variation distance to the uniform distribution is at least 1 - j e^{-c} - 1/j!. Follows the four
+    steps, with the number N_t carried along as the length of the lower part of the deck; the expectation in Step
+    2 is computed by conditioning on the first step instead of the last. The numerical example and the remark on
+    the cutoff are not formalised.'

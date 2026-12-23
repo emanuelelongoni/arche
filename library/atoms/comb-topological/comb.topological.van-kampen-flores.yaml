@@ -1,0 +1,19 @@
+id: comb.topological.van-kampen-flores
+kind: statement
+cluster: comb-topological
+status: draft
+title: Skeletons that do not fit
+gist: The parts of dimension at most d of a simplex with 2d+3 corners cannot be placed in a space of dimension 2d
+  without crossing.
+body: |-
+  (van Kampen, Flores) Let $d\ge1$, let $\Delta$ be a simplex with $2d+3$ corners, and let $K$ be the union of its faces of dimension at most $d$. For each continuous $f:K\to\mathbb R^{2d}$ there are disjoint faces $\sigma,\tau$ in $K$ with $f(\sigma)\cap f(\tau)\ne\varnothing$.
+
+  For $d=1$: if five points of the plane are joined pairwise by curves, two of the curves without a common end meet. So the complete graph with five vertices cannot be drawn in the plane without crossings.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.topological.radon
+  capability: read
+  reason: Know the topological theorem of Radon.

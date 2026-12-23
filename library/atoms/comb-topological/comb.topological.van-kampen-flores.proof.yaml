@@ -1,0 +1,44 @@
+id: comb.topological.van-kampen-flores.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: One more coordinate keeps the points in the skeleton
+gist: Add the distance from the skeleton as a coordinate, and note that one of two disjoint faces is small.
+body: |-
+  *The idea*
+
+  (Blagojević, Frick, Ziegler) Radon's theorem for $\mathbb R^{2d+1}$ speaks about a simplex with $2d+3$ corners. One coordinate is free for a condition of our choice.
+
+  *The argument*
+
+  *Step 1.* There are disjoint faces $\sigma,\tau$ of $\Delta$ and $x\in\sigma$, $y\in\tau$ with $F(x)=F(y)$ and $r(x)=r(y)$, where $F:\Delta\to\mathbb R^{2d}$ is a continuous continuation of $f$ and $r(x)$ is the distance of $x$ from $K$. By [[top.compact.tietze]], used for each coordinate, there is $F$. Use [[comb.topological.radon]] for $(F,r):\Delta\to\mathbb R^{2d+1}$.
+
+  *Step 2.* The points $x$ and $y$ lie in disjoint faces in $K$. Together $\sigma$ and $\tau$ have at most $2d+3$ corners. So one of them, say $\sigma$, has at most $d+1$ corners and is in $K$. So $r(y)=r(x)=0$, and $y\in K$. The smallest face that contains $y$ is a face of $\tau$ and is in $K$. So $f(x)=F(x)=F(y)=f(y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.van-kampen-flores
+requires:
+- atom: comb.topological.radon
+  capability: apply
+  reason: Find two disjoint faces whose images meet.
+- atom: top.compact.tietze
+  capability: apply
+  reason: Continue a map from a closed set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are disjoint faces $\sigma,\tau$ of $\Delta$ and $x\in\sigma$, $y\in\tau$ with $F(x)=F(y)$ and $r(x)=r(y)$,
+    where $F:\Delta\to\mathbb R^{2d}$ is a continuous continuation of $f$ and $r(x)$ is the distance of $x$ from
+    $K$.
+  title: A larger map
+- id: s2
+  output: The points $x$ and $y$ lie in disjoint faces in $K$.
+  title: Both points are in the skeleton
+  after:
+  - s1

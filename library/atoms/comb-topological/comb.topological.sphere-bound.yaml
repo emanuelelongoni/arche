@@ -1,0 +1,17 @@
+id: comb.topological.sphere-bound
+kind: statement
+cluster: comb-topological
+status: draft
+title: Graphs that cover a sphere
+gist: If opposite points of a sphere always see neighbouring vertices, the graph needs many colours.
+body: Let $G$ be a finite graph, $d\ge1$, and for each vertex $v$ let $U_v\subseteq S^d$ be open. Suppose that the
+  $U_v$ cover $S^d$, and that $v$ and $w$ are neighbours whenever $x\in U_v$ and $-x\in U_w$ for some $x$. Then
+  $G$ cannot be coloured with $d+1$ colours such that neighbours have different colours.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.topological.antipodal
+  capability: read
+  reason: Know coverings of a sphere.

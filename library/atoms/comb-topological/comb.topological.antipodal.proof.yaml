@@ -1,0 +1,51 @@
+id: comb.topological.antipodal.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: Distances from all sets but one
+gist: The distances from the first d sets are a map to a space of dimension d, so they agree at two opposite points.
+body: |-
+  *The idea*
+
+  A set and its distance function know the same about points outside the closure.
+
+  *The argument*
+
+  *Step 1.* We may assume that all $A_i$ are open. Suppose that no closed $A_i$ contains two opposite points. Then $A_i$ and $-A_i$ are disjoint compact sets with a distance $\eta>0$. Replace $A_i$ by the open set of the points whose distance from $A_i$ is less than $\frac\eta2$. It contains no two opposite points either.
+
+  *Step 2.* We may assume that all $A_i$ are closed. After the first step all sets are open. If one of them is the whole sphere, nothing is left to show. Otherwise let $b(x)$ be the largest of the distances of $x$ from the complements of the $A_i$. This is a continuous positive function on $S^d$, so it has a minimum $\varepsilon>0$. Replace each $A_i$ by the closed set of the points with a distance of at least $\varepsilon$ from its complement. These subsets still cover the sphere.
+
+  *Step 3.* Two opposite points lie in one of the sets. Let the sets be closed. We may omit empty sets and repeat others. Let $f_i(x)$ be the distance of $x$ from $A_i$ for $1\le i\le d$. By [[geo.discrete.borsuk-ulam]] there is $x$ with $f_i(x)=f_i(-x)$ for all $i\le d$. If one of these numbers is $0$, both $x$ and $-x$ lie in $A_i$. If all are positive, both lie in $A_{d+1}$.
+
+  *Step 4.* There are $d+2$ closed sets with the union $S^d$ without two opposite points in one of them. Take a simplex with $d+2$ corners that contains $0$ in its interior, and project its $d+2$ sides from $0$ to the sphere. A side and its opposite, the image under $x\mapsto-x$, are strictly separated by the hyperplane through $0$ parallel to the side. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.antipodal
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find opposite points with equal distances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that all $A_i$ are open.
+  title: Open sets
+- id: s2
+  output: We may assume that all $A_i$ are closed.
+  title: Closed sets
+  after:
+  - s1
+- id: s3
+  output: Two opposite points lie in one of the sets.
+  title: Equal distances
+  after:
+  - s2
+- id: s4
+  output: There are $d+2$ closed sets with the union $S^d$ without two opposite points in one of them.
+  title: More sets

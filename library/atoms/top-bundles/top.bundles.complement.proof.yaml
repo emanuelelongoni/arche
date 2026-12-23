@@ -1,0 +1,48 @@
+id: top.bundles.complement.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Use finitely many frames at once
+gist: Coordinates in finitely many frames, multiplied by functions that vanish outside of their domains, embed the
+  bundle into a product.
+body: |-
+  *The argument*
+
+  *Step 1.* There are frames $\varphi_i:U_i\times K^{k_i}\to\pi^{-1}(U_i)$ and continuous functions $\mu_i:X\to[0,1]$ for $i=1,\ldots,m$ such that for each $x\in X$ some $\mu_i(x)\ne0$, and such that $\mu_i=0$ outside of a closed set that is contained in $U_i$. A compact Hausdorff space is normal. Let $x\in X$, and let $\varphi$ be a frame over an open set $U$ with $x\in U$. There is an open set $W$ with $x\in W$ whose closure is contained in $U$. By [[top.dyadic.separator]] there is a continuous function $\mu:X\to[0,1]$ with $\mu(x)=1$ and $\mu=0$ outside of $W$. The sets where these functions are not $0$ form an open cover of $X$. Finitely many of them cover $X$.
+
+  *Step 2.* With $N=k_1+\cdots+k_m$ there is a bundle map $\iota:E\to X\times K^N$ that is injective on each fibre, and the theorem follows. For $e\in\pi^{-1}(U_i)$ let $c_i(e)\in K^{k_i}$ be the second component of $\varphi_i^{-1}(e)$. Let $\iota_i(e)=\mu_i(\pi(e))\,c_i(e)$ for $e\in\pi^{-1}(U_i)$ and $\iota_i(e)=0$ for all other $e$. The map $\iota_i$ is continuous on $\pi^{-1}(U_i)$. It is $0$ on the complement of a closed set that is contained in $\pi^{-1}(U_i)$. These two open sets cover $E$, so $\iota_i$ is continuous. Let $\iota(e)=(\pi(e),\iota_1(e),\ldots,\iota_m(e))$. If $\mu_i(x)\ne0$, then $\iota_i$ is injective on $E_x$. So $\iota$ is injective on each fibre. By [[top.bundles.projections]] (c) and (a) $E\cong E_p$ for a continuous family $p$ of orthogonal projections, and $E_p\oplus E_{1-p}\cong N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.complement
+requires:
+- atom: top.bundles.projections
+  capability: apply
+  reason: Replace a bundle in a product by a family of projections.
+- atom: top.dyadic.separator
+  capability: apply
+  reason: Find a continuous function that is one at a point and zero outside of an open set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are frames $\varphi_i:U_i\times K^{k_i}\to\pi^{-1}(U_i)$ and continuous functions $\mu_i:X\to[0,1]$
+    for $i=1,\ldots,m$ such that for each $x\in X$ some $\mu_i(x)\ne0$, and such that $\mu_i=0$ outside of a closed
+    set that is contained in $U_i$.
+  title: Finitely many frames
+- id: s2
+  output: With $N=k_1+\cdots+k_m$ there is a bundle map $\iota:E\to X\times K^N$ that is injective on each fibre,
+    and the theorem follows.
+  title: The embedding
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+- hypothesis: $X$ is a Hausdorff space
+  used_in:
+  - s1
+  note: Together with compactness this gives enough continuous functions.

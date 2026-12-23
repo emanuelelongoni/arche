@@ -1,0 +1,55 @@
+id: top.bundles.clutching.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Two closed hemispheres
+gist: On each hemisphere a bundle is trivial and every family of invertible matrices can be deformed to the identity.
+body: |-
+  *The argument*
+
+  Let $D_+$ and $D_-$ be the closed hemispheres, given by $x_{n+1}\ge0$ and $x_{n+1}\le0$. By the projection to the first $n$ coordinates both are homeomorphic to the closed unit ball in $\mathbb R^n$. So they are compact, and for each there is a homotopy $c_t$ from the identity to a constant map. On the equator $r(x)=x$.
+
+  *Step 1.* Every complex vector bundle $E$ of rank $k$ over $S^n$ is isomorphic to $E_g$ for some $g$. By [[top.bundles.homotopy]] (c) the bundles $E|_{D_+}$ and $E|_{D_-}$ are trivial. Let $\psi_\pm:D_\pm\times\mathbb C^k\to E|_{D_\pm}$ be isomorphisms. As in [[top.bundles.cocycles]] there is a continuous map $g:S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ with $\psi_-(x,v)=\psi_+(x,g(x)v)$ on the equator. The maps
+  $$\varphi_\pm(x,v)\mapsto\psi_\pm(x,v)\qquad(x\in D_\pm)$$
+  from $E_g|_{D_\pm}$ to $E$ agree over the equator. They are continuous on two closed sets that cover $E_g$. So together they give a bundle map $E_g\to E$, and it is bijective on each fibre. By [[top.bundles.cocycles]] (a) it is an isomorphism.
+
+  *Step 2.* For each $A\in\mathrm{GL}_k(\mathbb C)$ there is a path in $\mathrm{GL}_k(\mathbb C)$ from $A$ to $1$. The polynomial $z\mapsto\det((1-z)A+z)$ is not $0$ at $z=0$ and at $z=1$. So it has only finitely many zeros. There is a path from $0$ to $1$ in $\mathbb C$ that avoids them.
+
+  *Step 3.* If $E_g\cong E_h$, then $g$ and $h$ are homotopic. By [[top.bundles.cocycles]] (c) there are continuous maps $a_\pm:U_\pm\to\mathrm{GL}_k(\mathbb C)$ with $h(x)=a_+(x)\,g(x)\,a_-(x)^{-1}$ on the equator. With the homotopies $c_t$ of $D_+$ and $D_-$ the maps $x\mapsto a_\pm(c_t(x))$ give homotopies from the restrictions of $a_\pm$ to the equator to constant maps with values $A_\pm$. So $h$ is homotopic to $x\mapsto A_+g(x)A_-^{-1}$. By the second step $A_+$ and $A_-$ can be joined to $1$ by paths. So this map is homotopic to $g$.
+
+  *Step 4.* If $g$ and $h$ are homotopic, then $E_g\cong E_h$. Let $G:S^{n-1}\times[0,1]\to\mathrm{GL}_k(\mathbb C)$ be a homotopy from $g$ to $h$. The map $(x,t)\mapsto G(r(x),t)$ on $(U_+\cap U_-)\times[0,1]$ gives a cocycle for the cover of $S^n\times[0,1]$ by $U_+\times[0,1]$ and $U_-\times[0,1]$. Let $F$ be its vector bundle. Then $F_0\cong E_g$ and $F_1\cong E_h$. By [[top.bundles.homotopy]] (a) $F_0\cong F_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.clutching
+requires:
+- atom: top.bundles.homotopy
+  capability: apply
+  reason: Show that bundles over a hemisphere are trivial and that homotopic gluing maps give isomorphic bundles.
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Describe bundles and isomorphisms by matrices.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every complex vector bundle $E$ of rank $k$ over $S^n$ is isomorphic to $E_g$ for some $g$.
+  title: Every bundle is glued
+- id: s2
+  output: For each $A\in\mathrm{GL}_k(\mathbb C)$ there is a path in $\mathrm{GL}_k(\mathbb C)$ from $A$ to $1$.
+  title: Invertible complex matrices
+- id: s3
+  output: If $E_g\cong E_h$, then $g$ and $h$ are homotopic.
+  title: Isomorphic bundles
+  after:
+  - s2
+- id: s4
+  output: If $g$ and $h$ are homotopic, then $E_g\cong E_h$.
+  title: Homotopic maps
+hypotheses:
+- hypothesis: The bundles are complex
+  used_in:
+  - s2
+  note: The group of the invertible real matrices is not connected.

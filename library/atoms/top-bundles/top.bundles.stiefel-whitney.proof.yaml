@@ -1,0 +1,49 @@
+id: top.bundles.stiefel-whitney.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Invert one plus a
+gist: The class of a complement is a geometric series, and its last term needs a large rank.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\gamma\oplus F$ is trivial, then $w(F)=1+a+a^2+\cdots+a^n$. By the properties 1, 3 and 4 we have $(1+a)\,w(F)=w(\gamma\oplus F)=1$. In $A$ we have
+  $$(1+a)(1+a+\cdots+a^n)=1+2(a+\cdots+a^n)+a^{n+1}=1.$$
+  So $1+a$ is invertible, and its inverse is unique.
+
+  *Step 2.* The rank $k$ of $F$ is at least $n$. The elements $1,a,\ldots,a^n$ are a basis of $A$ over $\mathbb F_2$. By the first step the coefficient of $a^n$ in $w(F)$ is $1$. By the property 2 this is possible only for $k\ge n$. $\blacksquare$
+
+  *Remarks*
+
+  The bound is reached: the vectors that are perpendicular to a line form a bundle $F$ of rank $n$ with $\gamma\oplus F\cong n+1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.stiefel-whitney
+requires:
+- atom: top.bundles.stiefel-whitney
+  capability: read
+  reason: Know the four quoted properties.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\gamma\oplus F$ is trivial, then $w(F)=1+a+a^2+\cdots+a^n$.
+  title: The class of the complement
+- id: s2
+  output: The rank $k$ of $F$ is at least $n$.
+  title: The rank
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\gamma\oplus F$ is trivial
+  used_in:
+  - s1
+- hypothesis: The classes have the properties 1 to 4
+  used_in:
+  - s1
+  - s2

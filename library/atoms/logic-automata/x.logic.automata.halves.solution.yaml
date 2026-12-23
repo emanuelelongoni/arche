@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The language $H$ is regular. Let $L$ be accepted by a deterministic automaton with the states $Q$. Let $S_n$ be the set of all $q\in Q$ for which there is a word $v$ of length $n$ with $q\cdot v\in F$. Then $S_0=F$, and $S_{n+1}$ is the set of all $q$ with $q\cdot b\in S_n$ for some letter $b$. So $S_{n+1}$ is determined by $S_n$. Take as states the pairs $(q,S)$ with $q\in Q$ and $S\subseteq Q$, the initial state $(i,F)$, and let a letter $a$ lead from $(q,S)$ to $(q\cdot a,S')$, where $S'$ is formed from $S$ as above. After reading $u$ the state is $(i\cdot u,S_{|u|})$. Let $(q,S)$ be accepting if $q\in S$. This means that there is $v$ with $|v|=|u|$ and $i\cdot uv\in F$. $\blacksquare$
+  *Step 1.* The language $H$ is regular. Let $L$ be accepted by a deterministic automaton with the states $Q$. Let $S_n$ be the set of all $q\in Q$ for which there is a word $v$ of length $n$ with $q\cdot v\in F$. Then $S_0=F$, and $S_{n+1}$ is the set of all $q$ with $q\cdot b\in S_n$ for some letter $b$. So $S_{n+1}$ is determined by $S_n$. Take as states the pairs $(q,S)$ with $q\in Q$ and $S\subseteq Q$, the initial state $(i,F)$, and let a letter $a$ lead from $(q,S)$ to $(q\cdot a,S')$, where $S'$ is the set of all $p$ with $p\cdot b\in S$ for some letter $b$. After reading $u$ the state is $(i\cdot u,S_{|u|})$. Let $(q,S)$ be accepting if $q\in S$. This means that there is $v$ with $|v|=|u|$ and $i\cdot uv\in F$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true

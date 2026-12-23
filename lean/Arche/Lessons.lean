@@ -820,3 +820,17 @@ import Arche.Lessons.ComplexAnalysis.Residue
 import Arche.Lessons.ComplexAnalysis.Rouche
 import Arche.Lessons.ComplexAnalysis.Schwarz
 import Arche.Lessons.ComplexAnalysis.Zeros
+import Arche.Lessons.Counting.Ballot
+import Arche.Lessons.Counting.Binomial
+import Arche.Lessons.Counting.Cassini
+import Arche.Lessons.Counting.Catalan
+import Arche.Lessons.Counting.Cubes
+import Arche.Lessons.Counting.Cycle
+import Arche.Lessons.Counting.Derangements
+import Arche.Lessons.Counting.Dividers
+import Arche.Lessons.Counting.Fibonacci
+import Arche.Lessons.Counting.Handshake
+import Arche.Lessons.Counting.Signs
+import Arche.Lessons.Counting.Stirling
+import Arche.Lessons.Counting.Vandermonde
+import Arche.Lessons.Counting.Zeckendorf

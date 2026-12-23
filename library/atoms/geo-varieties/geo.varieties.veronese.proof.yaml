@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $z$ satisfy the equations. If $\alpha_1+\cdots+\alpha_k=\beta_1+\cdots+\beta_k$ in $M$, then $z_{\alpha_1}\cdots z_{\alpha_k}=z_{\beta_1}\cdots z_{\beta_k}$. Exchanging a letter of one box with a letter of another one does not change the product, by the equations. By such exchanges every distribution of the same letters can be reached.
+  *Step 1.* If $z$ satisfies the equations and $\alpha_1+\cdots+\alpha_k=\beta_1+\cdots+\beta_k$ in $M$, then $z_{\alpha_1}\cdots z_{\alpha_k}=z_{\beta_1}\cdots z_{\beta_k}$. Exchanging a letter of one box with a letter of another one does not change the product, by the equations. By such exchanges every distribution of the same letters can be reached.
 
   *Step 2.* The image is given by the equations, and $v$ is injective. Clearly $x^\alpha x^\beta=x^\gamma x^\delta$ for $\alpha+\beta=\gamma+\delta$. Let $z\ne0$ satisfy the equations, and let $\varepsilon_i$ be the exponent of $x_i$. If $z_\alpha\ne0$, then by the first step $z_\alpha^d=\prod_iz_{d\varepsilon_i}^{\alpha_i}$. So some $z_{d\varepsilon_i}\ne0$, say $z_{d\varepsilon_0}=1$. Let $x_j=z_{(d-1)\varepsilon_0+\varepsilon_j}$, so $x_0=1$. By the first step
   $$z_\alpha=z_\alpha z_{d\varepsilon_0}^{d-1}=\prod_jz_{(d-1)\varepsilon_0+\varepsilon_j}^{\alpha_j}=x^\alpha.$$
@@ -30,7 +30,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $z$ satisfy the equations.
+  output: If $z$ satisfies the equations and $\alpha_1+\cdots+\alpha_k=\beta_1+\cdots+\beta_k$ in $M$, then $z_{\alpha_1}\cdots
+    z_{\alpha_k}=z_{\beta_1}\cdots z_{\beta_k}$.
   title: All relations
 - id: s2
   output: The image is given by the equations, and $v$ is injective.
@@ -42,3 +43,12 @@ steps:
   title: Hyperplanes
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Varieties/Veronese.lean
+  declaration: Arche.Lessons.Varieties.Veronese.veronese_embedding
+  scope: 'The whole statement for d ≥ 1: the formula for v, injectivity, the image as the closed set of the quadratic
+    equations, hyperplane sections, and the twisted cubic. Step 1 is proved by exchanging single letters between
+    boxes, with the number of missing letters as induction variable; in step 2 the point is x_j = z at (d−1)ε_0
+    + ε_j without normalising z at dε_0 to 1. The last claim is stated with an explicit chart from the complement
+    of the hyperplane onto K^N, where N + 1 is the number of exponents: it is injective on {f ≠ 0} and the image
+    is closed.'

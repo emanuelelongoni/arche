@@ -12,7 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $A$ be the set of all words that describe a machine $M$ without oracle, a word $x$ and a number $l$ in the form of $l$ marks, such that $M$ accepts $x$ and uses at most $l$ cells on each work tape. The set $A$ can be decided in polynomial space, because one can count the configurations to recognise that $M$ does not stop. Let $L\in\mathbf{NP}^A$. Try all certificates one after the other, and compute the answers of $A$ instead of asking. So $L$ is decided by some machine $M$ in space $q(n)$ with a polynomial $q$. A machine with the oracle $A$ can decide $L$ with one question: does $M$ accept $x$ with $q(|x|)$ cells? So $L\in\mathbf P^A$.
+  *Step 1.* Part (a) holds. Let $U$ be a nondeterministic machine that reads the description of a nondeterministic machine $M$ with one work tape, a word $x$ and a number $l$ in the form of $l$ marks, and that simulates $M$ on $x$ as long as $M$ stays in the space that the marks allow. For this $U$ needs only an amount of space that is linear in the length of its input. Let $A$ be the set of all words that $U$ accepts. By [[logic.complexity.savitch]] some deterministic machine $V$ decides $A$ in polynomial space.
+
+  Let $L\in\mathbf{NP}^A$. A nondeterministic machine with the oracle $A$ accepts $L$ in polynomial time: it guesses the certificate and checks it. Replace each question by a computation of $V$. As the words asked have polynomial length, this gives a nondeterministic machine $M$ without oracle that accepts $L$ in polynomial space. One work tape is enough for it, because a symbol can record what stands in a cell of several tapes. Now a deterministic machine with the oracle $A$ can decide $L$ with one question. It writes the description of $M$, the word $x$ and enough marks, and asks whether $U$ accepts this. The number of marks is a polynomial in $|x|$, so this takes polynomial time. So $L\in\mathbf P^A$. The other inclusion is clear.
 
   *Step 2.* Part (b) holds. For a set $B$ let $L_B$ be the set of all words $1^n$ for which $B$ contains a word of length $n$. Then $L_B\in\mathbf{NP}^B$, with this word as the certificate. Let $M_1,M_2,\ldots$ be a list of all machines with an oracle, combined with all polynomial time bounds $q_i$, so that $M_i$ is stopped after $q_i(n)$ steps. Construct $B$ in stages, beginning with the empty set. At the stage $i$ choose $n_i$ larger than all lengths of words that were asked or put into $B$ so far, and so large that $q_i(n_i)<2^{n_i}$. Let $M_i$ run on $1^{n_i}$ with the present finite set $B$. If it accepts, put no word of length $n_i$ into $B$. If it does not accept, put a word of length $n_i$ into $B$ about which $M_i$ did not ask. There is one, because $M_i$ asked at most $q_i(n_i)<2^{n_i}$ questions. The answers that $M_i$ received stay right for the final $B$, because all later words are longer than those asked. So $M_i$ gives the wrong answer for $1^{n_i}$, and no $M_i$ decides $L_B$. $\blacksquare$
 source:
@@ -20,6 +22,10 @@ source:
   original: true
 references: []
 proves: logic.complexity.oracles
+requires:
+- atom: logic.complexity.savitch
+  capability: apply
+  reason: Decide the oracle without guessing.
 parts:
 - id: idea
   title: The idea
@@ -32,3 +38,15 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: The hidden word
+lean:
+  path: lean/Arche/Lessons/Complexity/Oracles.lean
+  declaration: Arche.Lessons.Complexity.Oracles.oracles
+  scope: 'Both parts, for Turing machines with an additional oracle tape: there is A with P^A = NP^A, and there
+    is B with P^B ≠ NP^B. NP^A is the class of the problems accepted by nondeterministic oracle machines whose computations
+    all have polynomially many steps, so the certificate is the sequence of choices; the word asked stands in the
+    cells 1, 2, … up to the first cell without a letter. (b) follows the prose: stages over a list of all oracle
+    machines (up to renaming of states and symbols) with all polynomial bounds, n_i longer than everything asked
+    before, a word of length n_i that was not asked; the list is only shown to exist, and the guessing machine for
+    L_B is constructed. (a) follows the prose: the universal machine, Savitch''s theorem for the oracle, the computation
+    of the answers instead of asking, and the machine that writes the one question in polynomial time are all constructed
+    (files Machine*.lean). The marks give the space up to a constant factor that depends on the machine.'

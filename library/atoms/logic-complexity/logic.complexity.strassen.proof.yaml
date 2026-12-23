@@ -38,3 +38,12 @@ steps:
   title: Blocks
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/Strassen.lean
+  declaration: Arche.Lessons.Complexity.Strassen.strassen
+  scope: (a) An explicit straight-line program without constants, with 7 multiplications and 18 additions and subtractions,
+    multiplies 2 × 2 matrices over every ring, by the identities m₁, …, m₇ of the prose. (b) With C = 49 there is
+    for each n ≥ 1 one straight-line program of length at most C n^(log₂ 7) that multiplies n × n matrices over
+    every commutative ring; its only constant is 0, used to fill up the matrices. It runs the program of (a) on
+    four blocks again and again, and its length satisfies T(k+1) = 7T(k) + 18·4^k, T(0) = 1. The decimal value 2.807…
+    is not formalised.

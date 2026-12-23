@@ -12,16 +12,20 @@ body: |-
 
   *The argument*
 
-  Let $N\le2^{cs(n)}$ be the number of configurations for the given input, and let $z$ be the accepting one. A number up to $N$ and a configuration need at most $C''s(n)$ cells. That $u\in R_i$ can be proved by guessing a way step by step, in which only the present configuration and a counter are stored.
+  Let $N\le2^{cs(n)}$ be the number of configurations for the given input. The new machine first marks $s(n)$ cells, as in [[logic.complexity.savitch]]. A number up to $N$ and a configuration need at most $C''s(n)$ cells. That $u\in R_i$ can be proved by guessing a way step by step, in which only the present configuration and a counter are stored.
 
   *Step 1.* Let $r_i$ be known and $v$ a configuration. There is a guessing procedure in space $C''s(n)$ that has a successful run exactly if $v\notin R_{i+1}$. Go through all configurations $u$ in a fixed order. For each $u$ guess whether $u\in R_i$. If the guess is yes, prove it by guessing a way, add $1$ to a counter, and check that $u\ne v$ and that there is no step from $u$ to $v$. In the end check that the counter is $r_i$. In a successful run all elements of $R_i$ have been treated, so $v\notin R_{i+1}$. Conversely, if $v\notin R_{i+1}$, the right guesses give a successful run.
 
-  *Step 2.* The theorem holds. We have $r_0=1$. If $r_i$ is known, compute $r_{i+1}$ as follows. Go through all configurations $v$. For each one guess whether $v\in R_{i+1}$. In the case of yes prove it by a way and add $1$ to a second counter. In the case of no use the first step. A run in which a proof fails is stopped without acceptance. So every run that is not stopped ends with the right number $r_{i+1}$. Forget $r_i$ and go on. In the end one knows $r_{N-1}$, and with the first step one can prove $z\notin R_N$, that is, $x\notin L$. At each time only a constant number of configurations and counters is stored. $\blacksquare$
+  *Step 2.* The theorem holds. We have $r_0=1$. If $r_i$ is known, compute $r_{i+1}$ as follows. Go through all configurations $v$. For each one guess whether $v\in R_{i+1}$. In the case of yes prove it by a way and add $1$ to a second counter. In the case of no use the first step. A run in which a proof fails is stopped without acceptance. So every run that is not stopped ends with the right number $r_{i+1}$. Forget $r_i$ and go on. In the end one knows $r_{N-1}$. With the first step one can prove $z\notin R_N$ for each accepting configuration $z$, one after the other. This is possible exactly if $x\notin L$, because $R_N$ contains all configurations that can be reached. At each time only a constant number of configurations and counters is stored. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
 proves: logic.complexity.immerman
+requires:
+- atom: logic.complexity.savitch
+  capability: recall
+  reason: Know how the space is marked and how configurations are counted.
 parts:
 - id: idea
   title: The idea
@@ -36,3 +40,13 @@ steps:
   title: Counting step by step
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/Immerman.lean
+  declaration: Arche.Lessons.Complexity.Immerman.immerman
+  scope: 'Same machines and same hypotheses on s as for savitch: if a nondeterministic machine accepts L in space
+    s, then some nondeterministic machine accepts the complement of L in space C'' s(n). The program follows the
+    two steps of the prose: absence from R_{i+1} is proved from the number of R_i by going through all configurations
+    and guessing ways, the numbers r_1, r_2, … are found one after the other, and at the end each accepting configuration
+    is proved to be absent; a run in which a proof fails stops without acceptance. The configurations are words
+    of one length, among which some are not reachable, so that all numbers can be stored; the last index is N-1
+    as in the prose.'

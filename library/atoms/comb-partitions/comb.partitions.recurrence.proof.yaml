@@ -1,0 +1,45 @@
+id: comb.partitions.recurrence.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Multiply by the denominator
+gist: The recurrence says that almost all coefficients of a product vanish, and partial fractions give the formula.
+body: |-
+  *The idea*
+
+  The coefficient of $X^n$ in $QA$ is $a_n-c_1a_{n-1}-\cdots-c_ra_{n-r}$. The recurrence says that it is $0$ for $n\ge r$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge r$ the coefficient of $X^n$ in $QA$ is $a_n-c_1a_{n-1}-\cdots-c_ra_{n-r}$. So the recurrence means that $P=QA$ is a polynomial of degree less than $r$. The series $Q$ is a unit, because its constant coefficient is $1$.
+
+  *Step 2.* For $m\ge1$ the coefficient of $X^n$ in $\frac1{(1-\lambda X)^m}$ is $\binom{n+m-1}{m-1}\lambda^n$, and the binomial coefficient is a polynomial in $n$ of degree $m-1$. For $m=1$ this is the geometric series. The product of $\binom{n+m-1}{m-1}$-series with another geometric series adds these numbers up, and $\sum_{j=0}^n\binom{j+m-1}{m-1}=\binom{n+m}m$.
+
+  *Step 3.* Part (b) holds. The fractions $\frac1{(1-\lambda_iX)^j}$ with $1\le j\le m_i$ are $m_1+\cdots+m_k$ in number. They are linearly independent: in a relation let $j$ be the largest exponent that occurs for some $\lambda_i$; multiply by $(1-\lambda_iX)^j$ and put $X=\lambda_i^{-1}$ to see that its coefficient is $0$. All of them have the form $\frac PQ$ with $\deg P<\deg Q$. The space of these fractions has the dimension $\deg Q=m_1+\cdots+m_k$. So they form a basis of it. Now use the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.recurrence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The recurrence as a product
+- id: s2
+  output: For $m\ge1$ the coefficient of $X^n$ in $\frac1{(1-\lambda X)^m}$ is $\binom{n+m-1}{m-1}\lambda^n$, and
+    the binomial coefficient is a polynomial in $n$ of degree $m-1$.
+  title: One factor
+- id: s3
+  output: Part (b) holds.
+  title: Several factors
+  after:
+  - s2
+hypotheses:
+- hypothesis: The characteristic is $0$, in part (b).
+  used_in:
+  - s2

@@ -1,0 +1,16 @@
+id: comb.partitions.growth
+kind: statement
+cluster: comb-partitions
+status: draft
+title: How fast do the partition numbers grow?
+gist: The number of partitions of n grows faster than every power, but slower than every exponential function.
+body: For all $n\ge1$ we have $p(n)\le e^{\pi\sqrt{2n/3}}$. On the other side $p(n)\ge\frac1{k!}\binom{n-1}{k-1}$
+  for $1\le k\le n$. So $p(n)$ grows faster than every power of $n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know the generating function of the partition numbers.

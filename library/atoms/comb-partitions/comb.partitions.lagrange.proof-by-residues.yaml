@@ -1,0 +1,55 @@
+id: comb.partitions.lagrange.proof-by-residues
+kind: proof
+cluster: comb-partitions
+status: draft
+title: A derivative has no term of degree minus one
+gist: Expand a power of X in powers of the inverse series, differentiate, and pick out one coefficient.
+body: |-
+  *The idea*
+
+  This is Cauchy's integral formula without integrals. In a Laurent series the coefficient of $X^{-1}$ plays the role of the integral. For a derivative it is $0$.
+
+  *The argument*
+
+  Laurent series are series $\sum_{n\ge n_0}a_nX^n$ with any $n_0\in\mathbb Z$. The coefficient $a_{-1}$ is called the residue. The derivative of a Laurent series has the residue $0$.
+
+  *Step 1.* There is exactly one $f$. Let $g=X\varphi(X)^{-1}$. Its linear coefficient is a unit. The equation $f=X\varphi(f)$ is equivalent to $g(f)=X$. Use [[comb.partitions.substitution]], which also gives $f(g)=X$.
+
+  *Step 2.* Let $c_m=[X^m]f^k$; then $kX^{k-1}=\sum_{m\ge k}mc_mg^{m-1}g'$. We have $f^k=\sum_{m\ge k}c_mX^m$. Substitute $g$ and get $X^k=\sum_{m\ge k}c_mg^m$. Differentiate.
+
+  *Step 3.* The formula holds. Multiply the equation by $g^{-n}$ and take residues. For $m\ne n$ the series $g^{m-n-1}g'$ is the derivative of $\frac{g^{m-n}}{m-n}$, so its residue is $0$. For $m=n$ it is $\frac{g'}g$. With $g=Xh$ and $h=\varphi^{-1}$ this is $\frac1X+\frac{h'}h$, with the residue $1$. So $nc_n$ is the residue of $kX^{k-1}g^{-n}=kX^{k-1-n}\varphi^n$, which is $k[X^{n-k}]\varphi^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.lagrange
+requires:
+- atom: comb.partitions.substitution
+  capability: apply
+  reason: Invert a series under substitution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $f$.
+  title: The solution
+- id: s2
+  output: Let $c_m=[X^m]f^k$; then $kX^{k-1}=\sum_{m\ge k}mc_mg^{m-1}g'$.
+  title: An expansion
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The coefficient
+  after:
+  - s2
+hypotheses:
+- hypothesis: The constant coefficient of $\varphi$ is a unit.
+  used_in:
+  - s1
+- hypothesis: $R$ contains $\mathbb Q$.
+  used_in:
+  - s3

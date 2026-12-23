@@ -1,0 +1,41 @@
+id: comb.partitions.triple-product.proof-by-a-finite-product
+kind: proof
+cluster: comb-partitions
+status: draft
+title: First with finitely many factors
+gist: The finite version is the q-binomial theorem with a shifted variable, and then the number of factors grows.
+body: |-
+  *The idea*
+
+  In the $q$-binomial theorem the product begins with $1+t$. Choose $t$ so small that the factors in the middle become the first ones. Then the product extends to both sides.
+
+  *The argument*
+
+  *Step 1.* For $M\ge1$
+  $$\prod_{m=1}^M(1+zq^{2m-1})(1+z^{-1}q^{2m-1})=\sum_{n=-M}^Mz^nq^{n^2}\genfrac[]{0pt}{}{2M}{M+n}_{q^2},$$
+  where the index means that $q$ is replaced by $q^2$. In part (d) of [[comb.partitions.gaussian]] replace $n$ by $2M$, $q$ by $q^2$ and $t$ by $zq^{1-2M}$. The factors become $1+zq^j$ for the odd numbers $j$ from $1-2M$ to $2M-1$. For negative $j=-(2m-1)$ write $1+zq^{-(2m-1)}=zq^{-(2m-1)}(1+z^{-1}q^{2m-1})$. The product of the numbers taken out is $z^Mq^{-M^2}$. On the right side the term with $t^k$ has the exponent $k(k-1)+k(1-2M)=k^2-2Mk=(k-M)^2-M^2$. Divide by $z^Mq^{-M^2}$ and let $n=k-M$.
+
+  *Step 2.* The triple product holds. For fixed $n$ and $M\to\infty$ the polynomial $\genfrac[]{0pt}{}{2M}{M+n}$ counts partitions in a rectangle whose two sides tend to infinity. So its coefficient at $q^j$ is $p(j)$ for large $M$, and it converges to $\prod_{m\ge1}\frac1{1-q^m}$. Replace $q$ by $q^2$ and multiply by $\prod(1-q^{2m})$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.triple-product
+requires:
+- atom: comb.partitions.gaussian
+  capability: apply
+  reason: Expand a finite product, and find the limit of its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $M\ge1$ $\prod_{m=1}^M(1+zq^{2m-1})(1+z^{-1}q^{2m-1})=\sum_{n=-M}^Mz^nq^{n^2}\genfrac[]{0pt}{}{2M}{M+n}_{q^2}$.
+  title: The finite identity
+- id: s2
+  output: The triple product holds.
+  title: The limit
+  after:
+  - s1

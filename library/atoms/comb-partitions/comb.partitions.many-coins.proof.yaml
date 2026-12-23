@@ -1,0 +1,47 @@
+id: comb.partitions.many-coins.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: The pole at one wins
+gist: Among all roots of unity only one is a zero of every factor of the denominator.
+body: |-
+  *The idea*
+
+  The generating function is $\prod\frac1{1-X^{a_i}}$. Its poles are roots of unity. The pole at $1$ has the order $k$, and all others have a smaller order.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_nN(n)X^n=\frac1Q$ with $Q=\prod_i(1-X^{a_i})=\prod_\zeta(1-\zeta X)^{m_\zeta}$, where $m_\zeta$ is the number of $i$ with $\zeta^{a_i}=1$; here $m_1=k$ and $m_\zeta<k$ for $\zeta\ne1$. We have $1-X^a=\prod(1-\zeta X)$ over all $\zeta$ with $\zeta^a=1$. If $\zeta^{a_i}=1$ for all $i$, then the order of $\zeta$ divides all $a_i$, so $\zeta=1$.
+
+  *Step 2.* The limit is as claimed. By [[comb.partitions.recurrence]] $N(n)=\sum_\zeta g_\zeta(n)\zeta^n$ with polynomials $g_\zeta$ of degree less than $m_\zeta$. After division by $n^{k-1}$ only $\zeta=1$ contributes to the limit. In the partial fractions let $c$ be the coefficient of $\frac1{(1-X)^k}$. Its coefficients $\binom{n+k-1}{k-1}$ grow like $\frac{n^{k-1}}{(k-1)!}$. Multiply by $(1-X)^k$ and put $X=1$ to find
+  $$c=\prod_i\frac{1-X}{1-X^{a_i}}\Big|_{X=1}=\prod_i\frac1{1+X+\cdots+X^{a_i-1}}\Big|_{X=1}=\prod_i\frac1{a_i}.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.many-coins
+requires:
+- atom: comb.partitions.recurrence
+  capability: apply
+  reason: Write the coefficients with powers of roots of unity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_nN(n)X^n=\frac1Q$ with $Q=\prod_i(1-X^{a_i})=\prod_\zeta(1-\zeta X)^{m_\zeta}$, where $m_\zeta$
+    is the number of $i$ with $\zeta^{a_i}=1$; here $m_1=k$ and $m_\zeta<k$ for $\zeta\ne1$.
+  title: The roots of the denominator
+- id: s2
+  output: The limit is as claimed.
+  title: The leading term
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $a_i$ have no common divisor greater than $1$.
+  used_in:
+  - s1

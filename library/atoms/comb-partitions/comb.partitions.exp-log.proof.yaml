@@ -1,0 +1,48 @@
+id: comb.partitions.exp-log.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Compare derivatives
+gist: A series with derivative zero is constant, and this settles both identities.
+body: |-
+  *The idea*
+
+  The derivative of a formal series is defined by the usual rule. If $R$ contains $\mathbb Q$, a series is determined by its derivative and its constant coefficient.
+
+  *The argument*
+
+  Let $A'=\sum na_nX^{n-1}$. The product rule holds, and so does $(A^n)'=nA^{n-1}A'$. If $A'=0$, then $na_n=0$ for all $n\ge1$, so $a_n=0$.
+
+  *Step 1.* We have $\exp(A)'=A'\exp(A)$ and $\log(C)'=\frac{C'}C$. Differentiate the sums term by term. For $C=1+A$ the second derivative is $A'\sum_{n\ge1}(-A)^{n-1}=\frac{A'}{1+A}$.
+
+  *Step 2.* Part (a) holds. The series $\log(\exp(A))$ has the derivative $\frac{A'\exp(A)}{\exp(A)}=A'$ and the constant coefficient $0$, so it is $A$. Conversely let $C$ have the constant coefficient $1$, and let $D=\exp(\log C)$. Then $D'=\frac{C'}CD$, so $(DC^{-1})'=D'C^{-1}-DC^{-2}C'=0$. So $DC^{-1}$ is constant, and the constant is $1$.
+
+  *Step 3.* Part (b) holds. The binomial theorem gives $\frac{(A+B)^n}{n!}=\sum_{i+j=n}\frac{A^i}{i!}\frac{B^j}{j!}$. Add this over $n$. The rule for $\log$ follows by applying $\exp$ to both sides and using (a). For infinite sums take limits; each coefficient depends on finitely many terms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.exp-log
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\exp(A)'=A'\exp(A)$ and $\log(C)'=\frac{C'}C$.
+  title: Derivatives
+- id: s2
+  output: Part (a) holds.
+  title: Inverse to each other
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Sums and products
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ contains $\mathbb Q$.
+  used_in:
+  - s1

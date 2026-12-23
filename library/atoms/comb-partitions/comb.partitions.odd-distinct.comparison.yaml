@@ -1,0 +1,21 @@
+id: comb.partitions.odd-distinct.comparison
+kind: comparison
+cluster: comb-partitions
+status: draft
+title: Cancel factors or merge parts
+gist: One proof calculates with products, and the other matches the partitions one by one.
+body: |-
+  The proof by products [[comb.partitions.odd-distinct.proof-by-products]] is due to Euler. It needs no idea for the individual partition, and it generalises by calculation. For example the same steps show that partitions without parts divisible by $d$ are as many as those in which no part occurs $d$ times or more.
+
+  The proof by doubling [[comb.partitions.odd-distinct.proof-by-doubling]] is due to Glaisher. It tells which partitions belong together: $3+3+1+1+1$ belongs to $6+2+1$. The two proofs are related. The unique expansion in base $2$ is the identity $\frac1{1-X}=\prod_{a\ge0}(1+X^{2^a})$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.partitions.odd-distinct.proof-by-products
+- comb.partitions.odd-distinct.proof-by-doubling
+requires:
+- atom: comb.partitions.odd-distinct
+  capability: read
+  reason: Know the two kinds of partitions.

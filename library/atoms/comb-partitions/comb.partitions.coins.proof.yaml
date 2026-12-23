@@ -1,0 +1,53 @@
+id: comb.partitions.coins.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Choose the smallest number of coins of the first kind
+gist: The number of a-coins can be reduced below b, and then it is determined by the amount.
+body: |-
+  *The idea*
+
+  One can exchange $b$ coins of value $a$ for $a$ coins of value $b$. So use fewer than $b$ coins of value $a$. Their number is then fixed by the remainder of $n$ modulo $b$.
+
+  *The argument*
+
+  *Step 1.* For every integer $n$ there is exactly one $x_n\in\{0,\ldots,b-1\}$ with $ax_n\equiv n\pmod b$; and $n$ has the form $ax+by$ with $x,y\ge0$ if and only if $ax_n\le n$. Since $a$ and $b$ are coprime, multiplication by $a$ permutes the classes modulo $b$. If $n=ax+by$ with $x,y\ge0$, then $x\equiv x_n$, so $x\ge x_n$ and $ax_n\le n$. Conversely if $ax_n\le n$, then $n-ax_n$ is a multiple of $b$ that is not negative.
+
+  *Step 2.* Part (a) holds. In the pairs for $n+ab$ with $x\ge b$ replace $x$ by $x-b$. This gives all pairs for $n$. There is exactly one pair for $n+ab$ with $x<b$, because $ax_n\le a(b-1)<n+ab$. For $0\le n<ab$ all pairs have $x<b$, so there is at most one.
+
+  *Step 3.* Part (b) holds. We have $a(b-1-x_n)=ab-a-ax_n\equiv ab-a-b-n=n'\pmod b$, so $x_{n'}=b-1-x_n$. Hence $n'-ax_{n'}=-b-(n-ax_n)$. The number $n-ax_n$ is a multiple of $b$. So either it is at least $0$, or it is at most $-b$, and then $n'-ax_{n'}\ge0$. Negative numbers do not have the form, so all $n>ab-a-b$ do. The number $0$ has it, so $ab-a-b$ does not. The $ab-a-b+1=(a-1)(b-1)$ integers from $0$ to $ab-a-b$ are paired by $n\leftrightarrow n'$, and one of each pair does not have the form. If $ab-a-b=-1$, there are none. $\blacksquare$
+
+  *Remarks*
+
+  For $a=1$ or $b=1$ the number $ab-a-b$ is $-1$. For three kinds of coins no formula of this kind is known.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.coins
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $n$ there is exactly one $x_n\in\{0,\ldots,b-1\}$ with $ax_n\equiv n\pmod b$; and $n$
+    has the form $ax+by$ with $x,y\ge0$ if and only if $ax_n\le n$.
+  title: A normal form
+- id: s2
+  output: Part (a) holds.
+  title: The number of ways
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The symmetry
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ and $b$ are coprime.
+  used_in:
+  - s1

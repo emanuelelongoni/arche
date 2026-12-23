@@ -1,0 +1,44 @@
+id: comb.partitions.exponential.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Put the blocks in order
+gist: With k ordered blocks one gets the k-th power, and dividing by k! forgets the order.
+body: |-
+  *The idea*
+
+  A product of two series of this kind counts pairs of structures on two complementary subsets. The binomial coefficients that choose the subsets come from the factorials.
+
+  *The argument*
+
+  Let $C=\sum_{n\ge1}c_n\frac{X^n}{n!}$.
+
+  *Step 1.* For $k\ge0$ the coefficient $n!\,[X^n]C^k$ is the sum of $c_{|B_1|}\cdots c_{|B_k|}$ over all sequences $(B_1,\ldots,B_k)$ of disjoint nonempty blocks with the union $\{1,\ldots,n\}$. We have
+  $$n!\,[X^n]C^k=\sum_{n_1+\cdots+n_k=n}\frac{n!}{n_1!\cdots n_k!}c_{n_1}\cdots c_{n_k},$$
+  and the quotient of factorials is the number of such sequences with the sizes $n_1,\ldots,n_k\ge1$.
+
+  *Step 2.* The formula holds. A set of $k$ blocks can be ordered in $k!$ ways. So $a_n$ is the sum of $\frac1{k!}n!\,[X^n]C^k$ over all $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.exponential
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge0$ the coefficient $n!\,[X^n]C^k$ is the sum of $c_{|B_1|}\cdots c_{|B_k|}$ over all sequences
+    $(B_1,\ldots,B_k)$ of disjoint nonempty blocks with the union $\{1,\ldots,n\}$.
+  title: Ordered blocks
+- id: s2
+  output: The formula holds.
+  title: All numbers of blocks
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ contains $\mathbb Q$.
+  used_in:
+  - s2

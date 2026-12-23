@@ -1,0 +1,20 @@
+id: comb.partitions.coins
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Paying with two kinds of coins
+gist: With coins of coprime values every large amount can be paid, and the largest exception is known.
+body: |-
+  Let $a,b\ge1$ be coprime integers. For $n\ge0$ let $N(n)$ be the number of pairs $(x,y)$ of integers $x,y\ge0$ with $ax+by=n$.
+
+  (a) $N(n+ab)=N(n)+1$ for $n\ge0$, and $N(n)\in\{0,1\}$ for $0\le n<ab$.
+
+  (b) If $n$ and $n'$ are integers with $n+n'=ab-a-b$, then exactly one of them has the form $ax+by$ with integers $x,y\ge0$. So the largest integer that does not have this form is $ab-a-b$, and exactly $\frac{(a-1)(b-1)}2$ integers $n\ge0$ do not have it.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.pid-bezout
+  capability: read
+  reason: Know coprime integers.

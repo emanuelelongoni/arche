@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (a) holds. Suppose $f(a)<f(b)$. By the first step $f(a)<f(y)<f(b)$ for $a<y<b$. For $x<y$ in $[a,b]$ we get $f(x)<f(y)$: this is clear if $x=a$ or $y=b$, and otherwise $f(y)$ lies between $f(x)$ and $f(b)$, with $f(x)<f(b)$. If $f(a)>f(b)$, consider $-f$.
 
-  *Step 3.* Part (b) holds. Let $f$ be increasing. All values lie in $[f(a),f(b)]$, and all numbers of this interval are values by [[ana.cont.intermediate]]. Let $t_0=f(x_0)$ and $\varepsilon>0$. If $x_0-\varepsilon\ge a$, then $f(x_0-\varepsilon)<t_0$, and for all $t>f(x_0-\varepsilon)$ we have $f^{-1}(t)>x_0-\varepsilon$. If $x_0-\varepsilon<a$, this holds for all $t$. The same is true on the other side. So $|f^{-1}(t)-x_0|<\varepsilon$ for all $t$ close to $t_0$. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $f$ be increasing. If $f$ is decreasing, apply the result to $-f$; the inverse of $-f$ is $t\mapsto f^{-1}(-t)$. All values lie in $[f(a),f(b)]$, and all numbers of this interval are values by [[ana.cont.intermediate]]. Let $t_0=f(x_0)$ and $\varepsilon>0$. If $x_0-\varepsilon\ge a$, then $f(x_0-\varepsilon)<t_0$, and for all $t>f(x_0-\varepsilon)$ we have $f^{-1}(t)>x_0-\varepsilon$. If $x_0-\varepsilon<a$, this holds for all $t$. The same is true on the other side. So $|f^{-1}(t)-x_0|<\varepsilon$ for all $t$ close to $t_0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true

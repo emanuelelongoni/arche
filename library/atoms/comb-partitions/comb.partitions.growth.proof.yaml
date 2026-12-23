@@ -1,0 +1,52 @@
+id: comb.partitions.growth.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Bound one coefficient by the whole series
+gist: A single term of a positive series is at most its value, and the point of evaluation can be chosen.
+body: |-
+  *The idea*
+
+  For $0<x<1$ we have $p(n)x^n\le\sum_mp(m)x^m$. Estimate the product and choose the best $x$.
+
+  *The argument*
+
+  *Step 1.* For $0<x<1$ the sum $P(x)=\sum_{m\ge0}p(m)x^m$ is finite, and $\log P(x)\le\frac{\pi^2}6\cdot\frac x{1-x}$. For every $M$ the partitions with parts up to $M$ have the sum $\prod_{m\le M}\frac1{1-x^m}$. Its logarithm is
+  $$\sum_{m\le M}\sum_{k\ge1}\frac{x^{mk}}k\le\sum_{k\ge1}\frac1k\cdot\frac{x^k}{1-x^k}.$$
+  Since $1-x^k=(1-x)(1+x+\cdots+x^{k-1})\ge(1-x)kx^{k-1}$, the last sum is at most $\frac x{1-x}\sum_k\frac1{k^2}$. Use [[ana.series.basel]] and let $M\to\infty$.
+
+  *Step 2.* The upper bound holds. Let $x=e^{-t}$ with $t>0$. Then $\frac x{1-x}=\frac1{e^t-1}\le\frac1t$. So $\log p(n)\le nt+\frac{\pi^2}{6t}$. For $t=\frac\pi{\sqrt{6n}}$ both terms are equal to $\frac{\pi\sqrt n}{\sqrt6}$, and the sum is $\pi\sqrt{\frac{2n}3}$.
+
+  *Step 3.* The lower bound holds. There are $\binom{n-1}{k-1}$ sequences of $k$ positive integers with the sum $n$. Each partition with $k$ parts comes from at most $k!$ of them. For fixed $k$ this grows like $n^{k-1}$. $\blacksquare$
+
+  *Remarks*
+
+  The exponent is right. Hardy and Ramanujan proved that $p(n)$ divided by $\frac1{4n\sqrt3}e^{\pi\sqrt{2n/3}}$ tends to $1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.growth
+requires:
+- atom: ana.series.basel
+  capability: apply
+  reason: Sum the reciprocal squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $0<x<1$ the sum $P(x)=\sum_{m\ge0}p(m)x^m$ is finite, and $\log P(x)\le\frac{\pi^2}6\cdot\frac x{1-x}$.
+  title: The logarithm of the series
+- id: s2
+  output: The upper bound holds.
+  title: The upper bound
+  after:
+  - s1
+- id: s3
+  output: The lower bound holds.
+  title: The lower bound

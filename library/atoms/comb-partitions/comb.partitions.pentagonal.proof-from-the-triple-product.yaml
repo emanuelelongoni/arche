@@ -1,0 +1,34 @@
+id: comb.partitions.pentagonal.proof-from-the-triple-product
+kind: proof
+cluster: comb-partitions
+status: draft
+title: A special case of Jacobi's identity
+gist: Choose the two variables of the triple product such that its three kinds of factors fill all exponents.
+body: |-
+  *The idea*
+
+  In the triple product the exponents run through three classes. With $q=X^3$ and a suitable $z$ they become the numbers $6m$, $6m-2$ and $6m-4$, which are all even numbers.
+
+  *The argument*
+
+  *Step 1.* The identity holds. In [[comb.partitions.triple-product]] put $q=X^3$ and $z=-X$. This is allowed, because $z^nq^{n^2}$ becomes $(-1)^nX^{3n^2+n}$, and these exponents tend to infinity. The factors become
+  $$(1-X^{6m})(1-X^{6m-2})(1-X^{6m-4}),$$
+  and over all $m\ge1$ their product is $\prod_{m\ge1}(1-X^{2m})$. So this is $\sum_n(-1)^nX^{3n^2+n}$. Only even exponents occur. Replace $X^2$ by $X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.pentagonal
+requires:
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Expand a product with two variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The identity holds.
+  title: Substitute

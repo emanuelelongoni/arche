@@ -1,0 +1,70 @@
+id: top.simplicial.brouwer.proof-by-counting-modulo-two
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Turn on the map with a parameter
+gist: The equation for a fixed point is joined to a trivial equation by one proper map, and that map has an odd
+  number of solutions.
+body: |-
+  *The idea*
+
+  Consider the equation $x-tg(x)=0$. For $t=0$ it has one solution. For $t=1$ its solutions are the fixed points of $g$. We do not follow the solution from $t=0$ to $t=1$. Instead we take $t$ as one of the coordinates and count once.
+
+  *The argument*
+
+  *Step 1.* If $g:\mathbb R^n\to\mathbb R^n$ is smooth and bounded, there is $x\in\mathbb R^n$ with $g(x)=x$. Consider the smooth map
+  $$G:\mathbb R\times\mathbb R^n\to\mathbb R\times\mathbb R^n,\qquad G(t,x)=(t,x-tg(x)).$$
+  Let $|g|\le b$. If $G(t,x)=(t,y)$, then $|x|\le|y|+|t|b$. So the preimage of a bounded set is bounded, the preimage of a compact set is compact, and $G$ is proper. The only preimage of $(0,0)$ is $(0,0)$. The derivative there is $(\tau,\xi)\mapsto(\tau,\xi-\tau g(0))$, which is invertible. So $(0,0)$ is a regular value with one preimage. By [[geo.manifolds.degree-two]] $\deg_2(G)=1$, and $G$ is surjective. A preimage $(1,x)$ of $(1,0)$ satisfies $x-g(x)=0$.
+
+  *Step 2.* The map $f:C\to C$ has a fixed point. For $x\in\mathbb R^n$ let $\pi(x)$ be the point of $C$ nearest to $x$. By [[geo.convex.nearest-point]] it exists, and
+  $$(x-\pi(x))\cdot(\pi(y)-\pi(x))\le0,\qquad(y-\pi(y))\cdot(\pi(x)-\pi(y))\le0.$$
+  The sum of the two is $|\pi(x)-\pi(y)|^2-(x-y)\cdot(\pi(x)-\pi(y))\le0$. So $|\pi(x)-\pi(y)|\le|x-y|$. The map $h=f\circ\pi:\mathbb R^n\to C$ is bounded, and it is uniformly continuous, since $f$ is so on the compact set $C$. A point with $h(x)=x$ lies in $C$, so $\pi(x)=x$ and $f(x)=x$.
+
+  Suppose that $h$ has no fixed point. The continuous function $|x-h(x)|$ is at least $1$ outside a large ball, and in this ball it has a positive minimum. So there is $\delta>0$ with $|x-h(x)|\ge\delta$ for all $x$. Let $\eta>0$ be such that $|h(x)-h(z)|<\delta$ for $|x-z|\le\eta$. Let $\beta\ge0$ be a smooth function on $\mathbb R^n$ with $\beta(x)=0$ for $|x|\ge\eta$ and $\int\beta=1$. The map
+  $$g(x)=\int h(z)\beta(x-z)\,dz=\int h(x-z)\beta(z)\,dz$$
+  is smooth, by differentiation under the first integral. It is bounded, and $|g(x)-h(x)|<\delta$ for all $x$. So $g(x)\ne x$ for all $x$. This contradicts the first step. $\blacksquare$
+
+  *Remarks*
+
+  The proof with coloured simplices also ends with an odd number, there of simplices with all colours. The proof with the integer degree deforms the map and needs signs. Here one count modulo two for a map in one more dimension replaces the deformation.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.simplicial.brouwer
+requires:
+- atom: geo.manifolds.degree-two
+  capability: apply
+  reason: A proper map with an odd number of solutions over one regular value is surjective.
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: The nearest point of the convex set extends the map to the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $g:\mathbb R^n\to\mathbb R^n$ is smooth and bounded, there is $x\in\mathbb R^n$ with $g(x)=x$.
+  title: The case of a smooth bounded map
+- id: s2
+  output: The map $f:C\to C$ has a fixed point.
+  title: Smooth maps are enough
+  after:
+  - s1
+hypotheses:
+- hypothesis: $C$ is convex
+  used_in:
+  - s2
+- hypothesis: $C$ is compact
+  used_in:
+  - s2
+- hypothesis: $C$ is not empty
+  used_in:
+  - s2
+- hypothesis: $f$ is continuous
+  used_in:
+  - s2

@@ -1,0 +1,97 @@
+id: geo.manifolds.degree-two.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Follow the solutions along a segment
+gist: The solutions over a segment form curves, and a curve has as many ends over one end of the segment as over
+  the other, modulo two.
+body: |-
+  *The idea*
+
+  Let the value $y$ move along a segment. The solutions $x$ of $f(x)=y$ then move along curves. Two solutions can meet and vanish, or a pair can appear. So the number changes by even numbers only.
+
+  *The argument*
+
+  *Step 1.* Let $L$ be a manifold of dimension $1$, let $\alpha<\beta$, and let $\tau:L\to(\alpha,\beta)$ be a smooth and proper function. If $c$ and $d$ are regular values of $\tau$, then $\#\tau^{-1}(c)$ and $\#\tau^{-1}(d)$ are both even or both odd. The numbers are finite by [[geo.manifolds.records]]. The components of $L$ are open. So the compact set $\tau^{-1}(c)\cup\tau^{-1}(d)$ meets only finitely many of them. It is enough to prove the claim for one component $L'$, on which $\tau$ is proper too. At a preimage of the regular value $c$ the derivative of $\tau$ is not $0$, so $\tau-c$ changes its sign there. Between two neighbouring preimages the sign is constant. By [[geo.manifolds.one-manifolds]] $L'$ is a circle or a line. On a circle the sign returns after one turn, so the number of the changes is even, for $c$ and for $d$. On a line, for each compact interval $K\subset(\alpha,\beta)$ the points far out are not in $\tau^{-1}(K)$. So $\tau$ tends to $\alpha$ or to $\beta$ at each of the two ends of the line. The number of the changes of the sign of $\tau-c$ is odd if the two limits are different, and even if they are equal. The same holds for $d$.
+
+  *Step 2.* Let $n\ge1$, and let $V\subseteq N$ be the domain of a chart whose image is an open ball in $\mathbb R^n$. If $y_0,y_1\in V$ are regular values of $f$, then $\#f^{-1}(y_0)$ and $\#f^{-1}(y_1)$ are both even or both odd. Let $y_0\ne y_1$. We replace $M$ by $f^{-1}(V)$ and use the chart, so $N=V$ is an open ball in $\mathbb R^n$. The map remains proper. By [[geo.manifolds.records]] there is $r>0$ such that all points $y$ with $|y-y_1|<r$ lie in $V$ and are regular values with $\#f^{-1}(y)=\#f^{-1}(y_1)$. Let $S$ be the unit sphere in $\mathbb R^n$ and
+  $$u:M\setminus f^{-1}(y_0)\to S,\qquad u(x)=\frac{f(x)-y_0}{|f(x)-y_0|}.$$
+  By [[geo.manifolds.sard]] almost all $e\in S$ are regular values of $u$ and of $-u$. So there is such an $e$ for which $y_2=y_0+|y_1-y_0|e$ has a distance less than $r$ from $y_1$. If $e$ is a regular value of $-u$, then $-e$ is one of $u$. The numbers $t$ with $y_0+te\in V$ form an open interval $(\alpha,\beta)$ that contains $0$ and $t_1=|y_1-y_0|$. Let
+  $$L=\{x\in M:f(x)=y_0+te\text{ for some }t\in(\alpha,\beta)\},\qquad\tau(x)=t.$$
+
+  The set $L$ is empty or a submanifold of dimension $1$. Near a point $x\in L$ with $\tau(x)>0$ it is $u^{-1}(e)$, and near one with $\tau(x)<0$ it is $u^{-1}(-e)$. Both have dimension $n-(n-1)=1$ by [[geo.manifolds.regular-value]]. If $\tau(x)=0$, then $f(x)=y_0$, and $f$ is a diffeomorphism near $x$, so $L$ is near $x$ the preimage of a line. The function $\tau(x)=(f(x)-y_0)\cdot e$ is smooth on $L$. For a compact $K\subset(\alpha,\beta)$ the set $\tau^{-1}(K)=f^{-1}(y_0+Ke)$ is compact, so $\tau$ is proper. The numbers $0$ and $t_1$ are regular values of $\tau$: the points $y_0$ and $y_2$ are regular values of $f$, so $f$ is a diffeomorphism near their preimages, and it maps $L$ there to the line, on which $t$ is a coordinate. By the first step $\#\tau^{-1}(0)=\#f^{-1}(y_0)$ and $\#\tau^{-1}(t_1)=\#f^{-1}(y_2)=\#f^{-1}(y_1)$ are both even or both odd.
+
+  *Step 3.* The numbers $\#f^{-1}(y)$ for all regular values $y\in N$ are all even or all odd. If $n=0$, the connected manifold $N$ is one point. Let $n\ge1$. The domains $V$ as in the second step cover $N$. In each of them there are regular values, since these are dense, and the second step assigns to $V$ a parity. If two such domains $V$ and $V'$ have a common point, their intersection is open and contains a regular value, so they have the same parity. So each point of $N$ has a parity, and it is constant on each $V$. As $N$ is connected, it is constant on $N$. This is (a).
+
+  *Step 4.* If $\deg_2(f)=1$, then $f$ is surjective. A point $y\notin f(M)$ is a regular value with $0$ preimages, and $0$ is even.
+
+  *Step 5.* The claim (c) holds. For a compact $K\subseteq N$ we have $G^{-1}(\{t\}\times K)=\{t\}\times f_t^{-1}(K)$, so $f_t$ is proper. The derivative of $G$ at $(t,p)$ sends $(1,0)$ to a vector with the first component $1$, and $(0,v)$ to $(0,Df_t(p)v)$. So it is bijective if and only if $Df_t(p)$ is. Let $y$ be a regular value of $f_t$. Then $(t,y)$ is a regular value of $G$ with $\#G^{-1}(t,y)=\#f_t^{-1}(y)$. So $\deg_2(f_t)=\deg_2(G)$ for every $t$. $\blacksquare$
+
+  *Remarks*
+
+  The number of solutions itself is not constant. The function $x\mapsto x^2$ on $\mathbb R$ has two solutions over $1$ and none over $-1$. If $f$ is not proper, the parity can change too: the inclusion of $(0,1)$ in $\mathbb R$ has one solution over $\frac12$ and none over $2$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.degree-two
+requires:
+- atom: geo.manifolds.one-manifolds
+  capability: apply
+  reason: The set of solutions over a segment consists of lines and circles.
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: It gives a segment of a suitable direction, and it says that regular values are dense.
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: It shows that the solutions over a segment form a manifold of dimension one.
+- atom: geo.manifolds.records
+  capability: apply
+  reason: The number of solutions does not change near a regular value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $L$ be a manifold of dimension $1$, let $\alpha<\beta$, and let $\tau:L\to(\alpha,\beta)$ be a smooth
+    and proper function.
+  title: Functions on curves
+- id: s2
+  output: Let $n\ge1$, and let $V\subseteq N$ be the domain of a chart whose image is an open ball in $\mathbb R^n$.
+  title: Two values in one ball
+  after:
+  - s1
+- id: s3
+  output: The numbers $\#f^{-1}(y)$ for all regular values $y\in N$ are all even or all odd.
+  title: The parity does not depend on the value
+  after:
+  - s2
+- id: s4
+  output: If $\deg_2(f)=1$, then $f$ is surjective.
+  title: Surjectivity
+  after:
+  - s3
+- id: s5
+  output: The claim (c) holds.
+  title: Families
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is proper
+  used_in:
+  - s2
+  - s5
+- hypothesis: $N$ is connected
+  used_in:
+  - s3
+- hypothesis: The dimensions are equal
+  used_in:
+  - s2
+- hypothesis: $M$ has no boundary
+  used_in:
+  - s2
+  note: A curve of solutions could end at a boundary point.

@@ -1,0 +1,69 @@
+id: geo.manifolds.transversal.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Look at the parameter on the set of solutions
+gist: The solutions for all parameters together form a manifold, and Sard's theorem is applied to its projection
+  to the parameters.
+body: |-
+  *The idea*
+
+  Collect the solutions $(p,s)$ of $F(p,s)\in Z$ for all parameters in one manifold. A parameter $s$ is bad only if it is a critical value of the projection $(p,s)\mapsto s$.
+
+  *The argument*
+
+  *Step 1.* If $f$ is transversal to $Z$, then $f^{-1}(Z)$ is empty or a submanifold with the codimension and the tangent spaces in (a). Let $q=f(p)\in Z$. There is a chart $\psi$ of $N$ on a neighbourhood $V$ of $q$ in which $Z\cap V$ is described by $c$ equations $\psi_j=0$. Let $g:V\to\mathbb R^c$ be the map with these coordinates. Then $Dg(q)$ is surjective with the kernel $T_qZ$. So $Dg(q)Df(p)$ is surjective if and only if $Df(p)(T_pM)$ and $\ker Dg(q)=T_qZ$ together span $T_qN$. This is the assumption. It holds at all points of $f^{-1}(Z\cap V)=(g\circ f)^{-1}(0)$, so $0$ is a regular value of $g\circ f$ on $f^{-1}(V)$. By [[geo.manifolds.regular-value]] $f^{-1}(Z)\cap f^{-1}(V)$ is a submanifold of codimension $c$, and its tangent space at $p$ is the kernel of $Dg(q)Df(p)$, that is, the set of $v$ with $Df(p)v\in T_qZ$.
+
+  *Step 2.* Let $F$ be transversal to $Z$, let $E=F^{-1}(Z)$, and let $s\in S$ be a regular value of the map $\pi:E\to S$, $\pi(p,s)=s$. Then $f_s$ is transversal to $Z$. By the first step $E$ is empty or a submanifold of $M\times S$. If it is empty, there is nothing to show. Let $q=f_s(p)\in Z$ and $u\in T_qN$. As $F$ is transversal to $Z$, there are $v\in T_pM$, $w\in T_sS$ and $z\in T_qZ$ with $u=DF(p,s)(v,w)+z$. As $s$ is a regular value of $\pi$, there is a vector in $T_{(p,s)}E$ with the second component $w$, say $(v',w)$. By the first step $z'=DF(p,s)(v',w)$ lies in $T_qZ$. Subtraction gives
+  $$u=DF(p,s)(v-v',0)+z'+z=Df_s(p)(v-v')+(z'+z).$$
+  So $f_s$ is transversal to $Z$.
+
+  *Step 3.* The parameters $s$ for which $f_s$ is not transversal to $Z$ form a set of measure $0$. By the second step they are critical values of $\pi:E\to S$. By [[geo.manifolds.sard]] these form a set of measure $0$.
+
+  *Step 4.* The claims in (c) hold. Let $S=\mathbb R^n$ and $F(p,a)=f(p)+a$. The derivative of $F$ in the direction of $a$ is the identity. So $F$ is transversal to every submanifold, and the third step applies. If $f(p)+a\in Z$ and the map is transversal, then $n\le\dim M+\dim Z$, since two spaces of these dimensions span $\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.transversal
+requires:
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: Almost every parameter is a regular value of the projection.
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: It describes the preimage and its tangent spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is transversal to $Z$, then $f^{-1}(Z)$ is empty or a submanifold with the codimension and the
+    tangent spaces in (a).
+  title: Transversal means regular
+- id: s2
+  output: Let $F$ be transversal to $Z$, let $E=F^{-1}(Z)$, and let $s\in S$ be a regular value of the map $\pi:E\to
+    S$, $\pi(p,s)=s$.
+  title: Regular parameters
+  after:
+  - s1
+- id: s3
+  output: The parameters $s$ for which $f_s$ is not transversal to $Z$ form a set of measure $0$.
+  title: Sard's theorem
+  after:
+  - s2
+- id: s4
+  output: The claims in (c) hold.
+  title: Translations
+  after:
+  - s3
+hypotheses:
+- hypothesis: $F$ is transversal to $Z$
+  used_in:
+  - s2
+  note: Single maps $f_s$ need not be transversal.
+- hypothesis: $Z$ is a submanifold
+  used_in:
+  - s1

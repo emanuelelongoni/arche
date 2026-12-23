@@ -1,0 +1,23 @@
+id: geo.manifolds.flat-points
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Points where many derivatives vanish have a small image
+gist: If all derivatives up to a high enough order vanish on a set, the image of the set has measure zero.
+body: |-
+  Let $m,n,k\ge1$ be integers with $(k+1)n>m$. Let $U\subseteq\mathbb R^m$ be open and $f:U\to\mathbb R^n$ smooth. Let $C$ be the set of all $x\in U$ at which all partial derivatives of $f$ of the orders $1,\ldots,k$ are $0$. Then $f(C)$ has measure $0$ in $\mathbb R^n$.
+
+  A set in $\mathbb R^n$ has *measure* $0$ if for each $\varepsilon>0$ it is covered by countably many cubes whose volumes have a sum less than $\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know partial derivatives of maps in several variables.
+relations:
+- relation: generalises
+  target: top.morse.sard
+  reason: There one derivative is degenerate and the dimensions are equal; here the vanishing of higher derivatives
+    makes up for a larger source.

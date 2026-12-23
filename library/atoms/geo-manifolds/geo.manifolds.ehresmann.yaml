@@ -1,0 +1,29 @@
+id: geo.manifolds.ehresmann
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Proper submersions are locally products
+gist: If a proper map has no critical points, all its fibres over a connected set are copies of one another.
+body: |-
+  Let $M$ and $N$ be manifolds and $f:M\to N$ a smooth proper submersion.
+
+  (a) The image $f(M)$ is open and closed in $N$. So $f$ is surjective if $N$ is connected and $M$ is not empty.
+
+  (b) Let $y\in f(M)$ and $F=f^{-1}(y)$. There are an open neighbourhood $V$ of $y$ and a diffeomorphism $\Psi:V\times F\to f^{-1}(V)$ with $f(\Psi(v,x))=v$ for all $v\in V$ and $x\in F$, and with $\Psi(y,x)=x$ for $x\in F$.
+
+  (c) If $N$ is connected, any two fibres $f^{-1}(y)$ and $f^{-1}(y')$ are diffeomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know submersions.
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know proper maps.
+relations:
+- relation: generalises
+  target: geo.manifolds.records
+  reason: There the fibres are finite sets.

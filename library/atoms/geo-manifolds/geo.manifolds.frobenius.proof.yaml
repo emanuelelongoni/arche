@@ -1,0 +1,70 @@
+id: geo.manifolds.frobenius.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Fields that commute become coordinates
+gist: The planes are spanned by commuting fields, and the times along their flows are the new coordinates.
+body: |-
+  *The idea*
+
+  If $E$ is spanned by coordinate fields $\partial_1,\ldots,\partial_k$, their brackets are $0$. We go in the other direction. First we find fields in $E$ whose brackets are $0$. Then we use the times along their flows as coordinates.
+
+  *The argument*
+
+  *Step 1.* Property (b) implies (c). In a chart as in (b) the points with $x_i=c_i$ for $i>k$ form a submanifold with the tangent spaces spanned by $\partial_1,\ldots,\partial_k$. Every point of the domain lies in one of them.
+
+  *Step 2.* Property (c) implies (a). Let $X$ and $Y$ be as in (a), $p\in W$, and let $L\ni p$ be a submanifold as in (c). At the points of $L\cap W$ the fields $X$ and $Y$ are tangent to $L$. By rule (c) in [[geo.manifolds.bracket]] $[X,Y](p)\in T_pL=E_p$.
+
+  *Step 3.* If (a) holds, each $p\in M$ has an open neighbourhood with smooth vector fields $X_1,\ldots,X_k$ that span $E$ and satisfy $[X_i,X_j]=0$ for all $i,j$. Choose a chart with $p$ at $0$ in which $E_p$ is spanned by $\partial_1,\ldots,\partial_k$. Let $P:\mathbb R^m\to\mathbb R^k$ be the projection to the first $k$ coordinates. Let $Y_1,\ldots,Y_k$ be smooth fields that span $E$ near $p$. The matrix with the columns $PY_i$ is invertible at $p$, and so near $p$. So for $q$ near $p$ the map $P:E_q\to\mathbb R^k$ is bijective, and there is a unique $X_i(q)\in E_q$ with $PX_i(q)=e_i$, the $i$-th unit vector. The $X_i$ are combinations of the $Y_j$, and the coefficients are the entries of the inverse matrix. So they are smooth. The first $k$ components of all $X_i$ are constant. By the formula in coordinates the first $k$ components of $[X_i,X_j]$ are $0$, that is, $P[X_i,X_j]=0$. By (a) $[X_i,X_j](q)\in E_q$. As $P$ is injective on $E_q$, $[X_i,X_j]=0$.
+
+  *Step 4.* Property (a) implies (b). Take the chart and the fields of the third step, and let $\varphi^i$ be the flow of $X_i$. For $\theta\in\mathbb R^k$ and $z\in\mathbb R^{m-k}$ near $0$ let
+  $$\Phi(\theta,z)=\varphi^1_{\theta_1}\circ\varphi^2_{\theta_2}\circ\cdots\circ\varphi^k_{\theta_k}(0,z).$$
+  This is smooth, and $\Phi(0,z)=(0,z)$. By [[geo.manifolds.commuting]] the order of the flows does not matter if $\theta$ and $z$ are small enough. So for each $i$ we may write $\varphi^i_{\theta_i}$ first, and
+  $$\frac{\partial\Phi}{\partial\theta_i}(\theta,z)=X_i(\Phi(\theta,z)).$$
+  At $0$ the derivative $D\Phi(0)$ has the columns $X_1(p),\ldots,X_k(p),\partial_{k+1},\ldots,\partial_m$. They are linearly independent, since the first $k$ span $E_p$. By [[geo.manifolds.local-form]] (c) $\Phi$ is a diffeomorphism from a cube $(-r,r)^m$ onto a neighbourhood of $p$. Its inverse is a chart, in which the field $X_i$ is $\partial_i$. So $E$ is spanned by $\partial_1,\ldots,\partial_k$ there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.frobenius
+requires:
+- atom: geo.manifolds.commuting
+  capability: apply
+  reason: The flows of fields with bracket zero commute, so the times are independent coordinates.
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: The new chart is composed of flows.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Part (c) shows that the composed map is a chart.
+- atom: geo.manifolds.bracket
+  capability: apply
+  reason: The bracket stays tangent to a submanifold.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Property (b) implies (c).
+  title: Charts give submanifolds
+- id: s2
+  output: Property (c) implies (a).
+  title: Submanifolds give the bracket condition
+- id: s3
+  output: If (a) holds, each $p\in M$ has an open neighbourhood with smooth vector fields $X_1,\ldots,X_k$ that
+    span $E$ and satisfy $[X_i,X_j]=0$ for all $i,j$.
+  title: Commuting fields
+- id: s4
+  output: Property (a) implies (b).
+  title: Times as coordinates
+  after:
+  - s3
+hypotheses:
+- hypothesis: $E$ is smooth
+  used_in:
+  - s3
+- hypothesis: The dimension $k$ of $E_p$ does not depend on $p$
+  used_in:
+  - s3

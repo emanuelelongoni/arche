@@ -1,0 +1,26 @@
+id: x.geo.manifolds.reach-everything
+kind: problem
+cluster: geo-manifolds
+status: draft
+title: Paths that are tangent to a field of planes
+gist: Find out how far one can get if every step must be tangent to a given field of planes.
+body: |-
+  For $p=(x,y,z)\in\mathbb R^3$ let $E_p$ be the plane of all vectors $(a,b,c)$ with $c=ya$. A *permitted path* is a continuous path in $\mathbb R^3$ that consists of finitely many smooth pieces whose derivative at each point $p$ of the path lies in $E_p$.
+
+  (a) Show that any two points of $\mathbb R^3$ are joined by a permitted path.
+
+  (b) Let $h:\mathbb R^3\to\mathbb R$ be a smooth function with $Dh(p)v=0$ for all $p$ and all $v\in E_p$. Show that $h$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.eg-contact
+  capability: read
+  reason: The field of planes is taken from there.
+exercises:
+- atom: geo.manifolds.frobenius
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

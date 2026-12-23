@@ -1,0 +1,28 @@
+id: geo.manifolds.eg-contact
+kind: example
+cluster: geo-manifolds
+status: draft
+title: A field of planes without surfaces
+gist: The planes that satisfy a simple linear equation in space are not the tangent planes of any surface.
+body: |-
+  For $p=(x,y,z)\in\mathbb R^3$ let $E_p$ be the plane of all vectors $(a,b,c)$ with $c=ya$. It is spanned by the values at $p$ of the vector fields
+  $$X=\partial_1+y\,\partial_3,\qquad Y=\partial_2.$$
+  So $E$ is smooth. At points with $y=0$ the plane is horizontal. If $y$ grows, it turns around the direction of the $y$-axis.
+
+  By the formula in coordinates $[X,Y]=DY\cdot X-DX\cdot Y=-\partial_3$. The vector $(0,0,-1)$ does not satisfy $c=ya$. So $E$ is not involutive at any point. By [[geo.manifolds.frobenius]] $E$ is not integrable. Moreover, no surface $L\subset\mathbb R^3$, however small, has $E_q$ as its tangent plane at all $q\in L$, since $[X,Y](q)$ would lie in $T_qL=E_q$.
+
+  One can see the failure by moving. Start at $(0,0,0)$, move by $1$ along $Y$, by $1$ along $X$, by $-1$ along $Y$ and by $-1$ along $X$. The points are
+  $$(0,0,0),\ (0,1,0),\ (1,1,1),\ (1,0,1),\ (0,0,1).$$
+  The path is always tangent to the planes, but it does not close. It ends one unit higher.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.frobenius
+  capability: apply
+  reason: The bracket of two fields in the planes decides the question.
+relations:
+- relation: contrasts-with
+  target: geo.manifolds.frobenius
+  reason: The planes form a smooth field that is not involutive.

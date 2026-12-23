@@ -1,0 +1,50 @@
+id: x.geo.manifolds.reach-everything.solution
+kind: solution
+cluster: geo-manifolds
+status: draft
+title: Choose where to walk
+gist: A walk in the first direction changes the height by an amount that depends on the second coordinate, and this
+  reaches every height.
+body: |-
+  *The answer*
+
+  (a) Five straight pieces are enough. (b) The function $h$ is constant along permitted paths, so it is constant.
+
+  *The argument*
+
+  *Step 1.* For all real $x,y,z,u$ the segment from $(x,y,z)$ to $(x,u,z)$ and the segment from $(x,y,z)$ to $(u,y,z+y(u-x))$ are permitted paths. The first has the derivative $(0,u-y,0)$, which satisfies $c=ya$ with $a=c=0$. The second has the derivative $(u-x,0,y(u-x))$, and $y$ is constant on it.
+
+  *Step 2.* Any two points $(x_0,y_0,z_0)$ and $(x_1,y_1,z_1)$ are joined by a permitted path. Let $\delta=z_1-z_0$. By the first step one can go in five moves through the points
+  $$(x_0,y_0,z_0),\ (x_0,0,z_0),\ (x_1-\delta,0,z_0),\ (x_1-\delta,1,z_0),\ (x_1,1,z_1),\ (x_1,y_1,z_1).$$
+  The first, the third and the fifth move change only the second coordinate. The second move has $y=0$, so it does not change the height. The fourth move has $y=1$ and changes the first coordinate by $\delta$, so it changes the height by $\delta$.
+
+  *Step 3.* A function $h$ as in (b) is constant. Along a piece $c$ of a permitted path $\frac d{dt}h(c(t))=Dh(c(t))c'(t)=0$. So $h$ has the same value at the two ends of the path. By the second step these are any two points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.geo.manifolds.reach-everything
+requires:
+- atom: geo.manifolds.eg-contact
+  capability: apply
+  reason: The two fields that span the planes give the two kinds of moves.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all real $x,y,z,u$ the segment from $(x,y,z)$ to $(x,u,z)$ and the segment from $(x,y,z)$ to $(u,y,z+y(u-x))$
+    are permitted paths.
+  title: Two kinds of moves
+- id: s2
+  output: Any two points $(x_0,y_0,z_0)$ and $(x_1,y_1,z_1)$ are joined by a permitted path.
+  title: Join two points
+  after:
+  - s1
+- id: s3
+  output: A function $h$ as in (b) is constant.
+  title: Functions
+  after:
+  - s2

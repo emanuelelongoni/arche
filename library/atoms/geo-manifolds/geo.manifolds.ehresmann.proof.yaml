@@ -1,0 +1,93 @@
+id: geo.manifolds.ehresmann.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Lift the coordinate directions
+gist: The coordinate fields of the target are lifted to the source, and their flows carry one fibre to the next.
+body: |-
+  *The idea*
+
+  To compare the fibre over $y$ with the fibre over a neighbouring point, move each point of the first one along a curve that lies over a straight path. The curves come from vector fields on $M$ that $f$ maps to coordinate fields.
+
+  *The argument*
+
+  *Step 1.* The set $f(M)$ is open and closed in $N$. It is closed because $f$ is proper, see [[geo.manifolds.manifold]]. It is open, since by [[geo.manifolds.local-form]] (a) $f$ is a projection in suitable charts, and projections map open sets to open sets.
+
+  Now let $y\in f(M)$, and let $\psi$ be a chart of $N$ on a neighbourhood $V$ of $y$ with $\psi(y)=0$ and $\psi(V)=Q=(-1,1)^n$. Let $B=f^{-1}(V)$ and $g=\psi\circ f:B\to Q$. This is a proper submersion. Let $e_1,\ldots,e_n$ be the unit vectors in $\mathbb R^n$. If $n=0$, then $V=\{y\}$ and the claim (b) is trivial.
+
+  *Step 2.* There are smooth vector fields $X_1,\ldots,X_n$ on $B$ with $Dg(x)X_i(x)=e_i$ for all $x\in B$. By [[geo.manifolds.local-form]] (a) each point of $B$ has a neighbourhood with a chart in which $g$ is the projection $(x_1,\ldots,x_m)\mapsto(x_1,\ldots,x_n)$, up to a translation. There the field $\partial_i$ has the property. Let $(\rho_l)$ be a smooth partition of unity on $B$ subordinate to these neighbourhoods, and let $X_i^{(l)}$ be the fields on them. Put $X_i=\sum_l\rho_lX_i^{(l)}$, where each product is continued by $0$. Then $Dg(x)X_i(x)=\sum_l\rho_l(x)e_i=e_i$.
+
+  *Step 3.* Let $\varphi^i$ be the flow of $X_i$ on $B$. For $x\in B$ and $t\in\mathbb R$ the point $\varphi^i_t(x)$ is defined if and only if $g(x)+te_i\in Q$, and then $g(\varphi^i_t(x))=g(x)+te_i$. The derivative of $t\mapsto g(\varphi^i_t(x))$ is $Dg\,X_i=e_i$. So the formula holds where the flow is defined, and there $g(x)+te_i\in Q$. Suppose that the flow through $x$ is defined only up to a time $b>0$, and $g(x)+be_i\in Q$. The segment $K$ from $g(x)$ to $g(x)+be_i$ is a compact subset of $Q$. The points $\varphi^i_t(x)$ with $0\le t<b$ lie in $g^{-1}(K)$, which is compact, as $g$ is proper. This contradicts [[geo.manifolds.flow]] (d). Negative times are treated in the same way.
+
+  *Step 4.* The claim (b) holds. We identify $V$ with $Q$ by $\psi$. For $v\in Q$ and $x\in F=g^{-1}(0)$ let
+  $$\Psi(v,x)=\varphi^1_{v_1}\circ\cdots\circ\varphi^n_{v_n}(x).$$
+  By the third step this is defined, since all points $(0,\ldots,0,v_i,\ldots,v_n)$ lie in $Q$, and $g(\Psi(v,x))=v$. It is smooth, and $\Psi(0,x)=x$. For $u\in B$ let
+  $$\Xi(u)=\varphi^n_{-g_n(u)}\circ\cdots\circ\varphi^1_{-g_1(u)}(u).$$
+  This is defined, smooth, and $g(\Xi(u))=0$, so $\Xi(u)\in F$. As $F$ is a submanifold by [[geo.manifolds.regular-value]], $\Xi$ is smooth as a map to $F$. By $\varphi^i_{-t}\circ\varphi^i_t=\mathrm{id}$ the maps $\Psi$ and $u\mapsto(g(u),\Xi(u))$ are inverse to each other.
+
+  *Step 5.* If $N$ is connected, any two fibres are diffeomorphic. If $M$ is empty, all fibres are empty. Otherwise $f$ is surjective by the first step. By the fourth step the points $y'\in N$ whose fibre is diffeomorphic to $f^{-1}(y)$ form an open set. The points whose fibre is not diffeomorphic to $f^{-1}(y)$ also form an open set. As $N$ is connected, the second set is empty. $\blacksquare$
+
+  *Remarks*
+
+  The condition that $f$ is proper cannot be dropped. Remove one point from $\mathbb R^2$ and project to the first coordinate. This is a surjective submersion, but one fibre has two components and the others have one.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.ehresmann
+requires:
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: The flows of the lifted fields exist as long as the image stays in the cube, because the fibres are compact.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It glues the lifts that exist in small charts.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Part (a) gives charts in which lifting a direction is trivial.
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: The fibre is a manifold.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $f(M)$ is open and closed in $N$.
+  title: The image
+- id: s2
+  output: There are smooth vector fields $X_1,\ldots,X_n$ on $B$ with $Dg(x)X_i(x)=e_i$ for all $x\in B$.
+  title: Lifted fields
+- id: s3
+  output: Let $\varphi^i$ be the flow of $X_i$ on $B$.
+  title: The flows of the lifted fields
+  after:
+  - s2
+- id: s4
+  output: The claim (b) holds.
+  title: The product
+  after:
+  - s3
+- id: s5
+  output: If $N$ is connected, any two fibres are diffeomorphic.
+  title: All fibres
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $f$ is proper
+  used_in:
+  - s1
+  - s3
+  note: Without it a point can run out of the fibre in finite time.
+- hypothesis: $f$ is a submersion
+  used_in:
+  - s1
+  - s2
+- hypothesis: $N$ is connected
+  used_in:
+  - s5

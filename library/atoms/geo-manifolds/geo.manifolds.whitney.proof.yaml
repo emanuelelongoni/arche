@@ -1,0 +1,68 @@
+id: geo.manifolds.whitney.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Project along a direction that no chord has
+gist: First the charts give an embedding in a space of high dimension, then projections along well-chosen directions
+  lower the dimension.
+body: |-
+  *The idea*
+
+  (Whitney) A shadow of a curve in space has a double point if the light comes along a chord, and a corner if it comes along a tangent. The chords form a family with $2m+1$ parameters, two points and a factor. In a space of larger dimension there is a direction that is no chord.
+
+  *The argument*
+
+  If $M$ is empty, there is nothing to show.
+
+  *Step 1.* For some $N$ there is an injective immersion $F:M\to\mathbb R^N$. As $M$ is compact, it is covered by the domains $W_1,\ldots,W_s$ of finitely many charts $\varphi_i:W_i\to\mathbb R^m$. Let $\rho_1,\ldots,\rho_s$ be a smooth partition of unity with the support of $\rho_i$ in $W_i$. The map $\rho_i\varphi_i$, continued by $0$, is smooth on $M$. Let
+  $$F=(\rho_1\varphi_1,\rho_1,\ldots,\rho_s\varphi_s,\rho_s):M\to\mathbb R^{s(m+1)}.$$
+  Let $F(p)=F(q)$. There is $i$ with $\rho_i(p)\ne0$. Then $\rho_i(q)=\rho_i(p)\ne0$, so $\varphi_i(p)=\varphi_i(q)$ and $p=q$. Let $DF(p)v=0$ for a tangent vector $v$ at $p$, and again let $\rho_i(p)\ne0$. Then $D\rho_i(p)v=0$ and $0=D(\rho_i\varphi_i)(p)v=\rho_i(p)D\varphi_i(p)v$. So $v=0$.
+
+  *Step 2.* Let $F:M\to\mathbb R^N$ be an immersion with $N>2m$. Then there is $a\in\mathbb R^N$, $a\ne0$, that lies in none of the spaces $DF(p)(T_pM)$. If moreover $N>2m+1$, one can choose $a$ such that it is also not a multiple of any $F(p)-F(q)$ with $p,q\in M$. In a chart $\varphi_i$ the vectors in the spaces $DF(p)(T_pM)$ are the values of the smooth map $(x,v)\mapsto D(F\circ\varphi_i^{-1})(x)v$ on $\varphi_i(W_i)\times\mathbb R^m$, a manifold of dimension $2m$. The multiples of the $F(p)-F(q)$ are the values of the smooth map $(p,q,t)\mapsto t(F(p)-F(q))$ on $M\times M\times\mathbb R$, a manifold of dimension $2m+1$. By [[geo.manifolds.sard]] the image of a manifold of a dimension less than $N$ has measure $0$ in $\mathbb R^N$. So there is a point $a$ outside these finitely many images. As $0$ is one of the values, $a\ne0$.
+
+  *Step 3.* The embedding and the immersion exist. Let $F$ and $a$ be as in the second step, and let $P:\mathbb R^N\to\mathbb R^{N-1}$ be a surjective linear map with the kernel $\mathbb Ra$. If $D(P\circ F)(p)v=0$, then $DF(p)v$ is a multiple of $a$. As $a$ is not in $DF(p)(T_pM)$, this multiple is $0$, and $v=0$. So $P\circ F$ is an immersion. If $F$ is injective and $N>2m+1$, then $P\circ F$ is injective: from $P(F(p))=P(F(q))$ we get $F(p)-F(q)=ca$. If $c\ne0$, then $a$ would be a multiple of $F(p)-F(q)$. So $c=0$ and $p=q$. Start with the map of the first step. If its $N$ is smaller than $2m+1$, add zero coordinates. Otherwise repeat the projection until $N=2m+1$. This gives an injective immersion in $\mathbb R^{2m+1}$, and it is an embedding by [[top.infinity.bijection]]. One more projection gives an immersion in $\mathbb R^{2m}$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say that $2m+1$ is the best number. Whitney showed with a harder argument that $\mathbb R^{2m}$ is enough for an embedding if $m\ge1$. This is quoted here without proof.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.whitney
+requires:
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: The functions of a partition of unity extend the finitely many charts to the whole manifold.
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: The image of a manifold of smaller dimension has measure zero, so a good direction exists.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: An injective continuous map on a compact space is a homeomorphism onto its image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For some $N$ there is an injective immersion $F:M\to\mathbb R^N$.
+  title: A space of high dimension
+- id: s2
+  output: Let $F:M\to\mathbb R^N$ be an immersion with $N>2m$.
+  title: A direction that is no chord and no tangent
+- id: s3
+  output: The embedding and the immersion exist.
+  title: Lower the dimension
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+  - s3
+  note: It gives finitely many charts, and it makes an injective immersion an embedding.

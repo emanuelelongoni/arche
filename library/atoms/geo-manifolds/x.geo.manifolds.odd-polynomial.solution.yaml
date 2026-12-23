@@ -1,0 +1,48 @@
+id: x.geo.manifolds.odd-polynomial.solution
+kind: solution
+cluster: geo-manifolds
+status: draft
+title: Switch off the lower terms
+gist: A parameter joins the polynomial to a pure power, whose solutions are roots of unity.
+body: |-
+  *The answer*
+
+  (a) The degree modulo two is $d$ modulo $2$.
+
+  (b) For odd $d$ the map $p$ is surjective, so it has a root. For $z^2+1$ the degree is $0$, and the argument says nothing, although the roots $\pm i$ exist.
+
+  *The argument*
+
+  *Step 1.* The map $G(t,z)=(t,z^d+tq(z))$ from $\mathbb R\times\mathbb C$ to itself is smooth and proper. Let $R\ge0$, $|t|\le R$ and $|z^d+tq(z)|\le R$. Then $|z|^d\le R+R|q(z)|$. As $\deg q<d$, the quotient $\frac{|q(z)|}{|z|^d}$ tends to $0$ for $|z|\to\infty$. So $|z|$ is bounded. The preimage of a compact set is closed and bounded, so it is compact.
+
+  *Step 2.* We have $\deg_2(p)=1$ for odd $d$ and $\deg_2(p)=0$ for even $d$. By [[geo.manifolds.degree-two]] (c) and the first step the maps for $t=0$ and $t=1$ are proper and have the same degree modulo two. For $t=1$ the map is $p$, for $t=0$ it is $z\mapsto z^d$. The derivative of $z\mapsto z^d$ at $z$ is the multiplication by $dz^{d-1}$, which is bijective for $z\ne0$. So $1$ is a regular value of $z\mapsto z^d$, and it has $d$ preimages, the $d$-th roots of unity.
+
+  *Step 3.* If $d$ is odd, $p$ has a root. By the second step $\deg_2(p)=1$, so $p$ is surjective, and $0$ has a preimage. For $p(z)=z^2+1$ the value $1$ has the single preimage $0$, but it is not a regular value. The value $2$ has the two preimages $\pm1$, and the value $0$ has two as well. An even number does not exclude that there are none. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.geo.manifolds.odd-polynomial
+requires:
+- atom: geo.manifolds.degree-two
+  capability: apply
+  reason: Part (c) compares the polynomial with its leading term.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $G(t,z)=(t,z^d+tq(z))$ from $\mathbb R\times\mathbb C$ to itself is smooth and proper.
+  title: A proper family
+- id: s2
+  output: We have $\deg_2(p)=1$ for odd $d$ and $\deg_2(p)=0$ for even $d$.
+  title: Count for the pure power
+  after:
+  - s1
+- id: s3
+  output: If $d$ is odd, $p$ has a root.
+  title: Roots
+  after:
+  - s2

@@ -1,0 +1,85 @@
+id: geo.manifolds.sard.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Reduce the dimension until all derivatives vanish
+gist: At a critical point some derivative of some order is not zero, and it serves as a new coordinate that lowers
+  the dimension of the source.
+body: |-
+  *The idea*
+
+  (Sard; this form of the argument is due to Milnor and Pontryagin.) We use induction on the dimension $m$ of the source. If some derivative of $f$ is not zero at a critical point, we make a coordinate out of it. On the sets where this coordinate is constant the dimension is $m-1$. If all derivatives up to a high order are zero, the image is small for a simple reason.
+
+  *The argument*
+
+  *Step 1.* It is enough to prove the following statement $P(m)$ for all $m\ge0$: for every $n\ge0$, every open set $U\subseteq\mathbb R^m$ and every smooth $f:U\to\mathbb R^n$ the critical values of $f$ form a set of measure $0$. Cover $M$ by countably many domains of charts that $f$ maps into domains of charts of $N$. A critical value of $f$ is a critical value for one of these pieces. So the critical values form a union of countably many sets, each of which has measure $0$ in one chart. If a set has measure $0$ in one chart, it has measure $0$ in every other one, where both are defined: a smooth map between open sets of $\mathbb R^n$ stretches distances on a closed cube by a bounded factor, so it sends sets of measure $0$ to sets of measure $0$. The other claims follow. A nonempty open set does not have measure $0$, so it contains regular values. If $\dim M<\dim N$, no derivative is surjective, so all values are critical.
+
+  The statement $P(0)$ is true: for $n=0$ there are no critical points, and for $n\ge1$ the image has at most one point. Now let $m\ge1$, and assume $P(m-1)$. For $n=0$ there are no critical points, so let $n\ge1$. Let $C$ be the set of the critical points of $f:U\to\mathbb R^n$, and for $k\ge1$ let $C_k$ be the set of the points at which all partial derivatives of the orders $1,\ldots,k$ are $0$. Then $C\supseteq C_1\supseteq C_2\supseteq\cdots$.
+
+  *Step 2.* If $P(m-1)$ holds, then $f(C\setminus C_1)$ has measure $0$. Let $p\in C\setminus C_1$. Some partial derivative of a coordinate of $f$ is not $0$ at $p$. After permutations of the coordinates it is $\frac{\partial f_1}{\partial x_1}(p)$. The map $h(x)=(f_1(x),x_2,\ldots,x_m)$ has an invertible derivative at $p$. So it maps an open neighbourhood $W$ of $p$ diffeomorphically onto an open set $W'$. The map $g=f\circ h^{-1}:W'\to\mathbb R^n$ has the form
+  $$g(t,z)=(t,g_t(z)),\qquad g_t:\{z\in\mathbb R^{m-1}:(t,z)\in W'\}\to\mathbb R^{n-1}.$$
+  Its derivative has the first row $(1,0,\ldots,0)$, and the other rows consist of one column followed by the block $Dg_t(z)$. So $(t,z)$ is critical for $g$ if and only if $z$ is critical for $g_t$. Let $B\subseteq W$ be a closed ball around $p$. The set $C$ is closed in $U$, because it is described by the vanishing of determinants. So $f(C\cap B)$ is compact. Its slice at the first coordinate $t$ consists of critical values of $g_t$, so by $P(m-1)$ it has measure $0$ in $\mathbb R^{n-1}$. By [[ana.measure.fubini]] the compact set $f(C\cap B)$ has measure $0$. Countably many of the balls $B$ cover $C\setminus C_1$.
+
+  *Step 3.* If $P(m-1)$ holds, then $f(C_k\setminus C_{k+1})$ has measure $0$ for each $k\ge1$. Let $p\in C_k\setminus C_{k+1}$. There is a partial derivative $w$ of order $k$ of a coordinate of $f$ with a partial derivative that is not $0$ at $p$. After a permutation it is $\frac{\partial w}{\partial x_1}(p)$. The map $h(x)=(w(x),x_2,\ldots,x_m)$ maps an open neighbourhood $W$ of $p$ diffeomorphically onto an open set $W'$. As $w=0$ on $C_k$, the image $h(C_k\cap W)$ lies in the plane $\{0\}\times\mathbb R^{m-1}$. Let $\bar g$ be the restriction of $f\circ h^{-1}$ to the part of $W'$ in this plane, an open set in $\mathbb R^{m-1}$. At the points of $h(C_k\cap W)$ the derivative of $f\circ h^{-1}$ is $0$, since $k\ge1$. As $n\ge1$, these points are critical for $\bar g$. So $f(C_k\cap W)$ consists of critical values of $\bar g$, and by $P(m-1)$ it has measure $0$. Countably many of the sets $W$ cover $C_k\setminus C_{k+1}$.
+
+  *Step 4.* If $P(m-1)$ holds, then $P(m)$ holds. Choose $k\ge1$ with $(k+1)n>m$. Then
+  $$C=(C\setminus C_1)\cup(C_1\setminus C_2)\cup\cdots\cup(C_{k-1}\setminus C_k)\cup C_k.$$
+  By [[geo.manifolds.flat-points]] the set $f(C_k)$ has measure $0$. The images of the other parts have measure $0$ by the second and the third step. So $P(m)$ holds for all $m$ by induction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.sard
+requires:
+- atom: geo.manifolds.flat-points
+  capability: apply
+  reason: It settles the points where all derivatives up to a high order vanish.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Part (c) makes the new coordinate part of a chart.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: A compact set has measure zero if its slices have measure zero.
+- atom: top.base.lists
+  capability: apply
+  reason: Countably many of the small neighbourhoods are enough, and countable unions keep measure zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'It is enough to prove the following statement $P(m)$ for all $m\ge0$: for every $n\ge0$, every open set
+    $U\subseteq\mathbb R^m$ and every smooth $f:U\to\mathbb R^n$ the critical values of $f$ form a set of measure
+    $0$.'
+  title: Work in Euclidean space
+- id: s2
+  output: If $P(m-1)$ holds, then $f(C\setminus C_1)$ has measure $0$.
+  title: The first derivative is not zero
+  after:
+  - s1
+- id: s3
+  output: If $P(m-1)$ holds, then $f(C_k\setminus C_{k+1})$ has measure $0$ for each $k\ge1$.
+  title: A higher derivative is not zero
+  after:
+  - s1
+- id: s4
+  output: If $P(m-1)$ holds, then $P(m)$ holds.
+  title: The end of the induction
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $M$ is second countable
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ is smooth
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: The number of derivatives that is needed grows with the difference of the dimensions.

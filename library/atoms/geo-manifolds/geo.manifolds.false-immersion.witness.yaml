@@ -1,0 +1,36 @@
+id: geo.manifolds.false-immersion.witness
+kind: witness
+cluster: geo-manifolds
+status: draft
+title: A line of irrational slope on the torus
+gist: The line comes back to its start again and again without ever meeting it.
+body: |-
+  Let $T=\mathbb R^2/\mathbb Z^2$ be the torus. The projection $\mathbb R^2\to T$ is a diffeomorphism on small open sets. Let
+  $$f:\mathbb R\to T,\qquad f(t)=\text{the class of }(t,\sqrt2\,t).$$
+
+  The map $f$ is an immersion, since the derivative of $t\mapsto(t,\sqrt2\,t)$ is $(1,\sqrt2)\ne0$. It is injective: if $f(s)=f(t)$, then $t-s$ and $\sqrt2(t-s)$ are integers. As $\sqrt2$ is irrational, $t=s$.
+
+  But $f$ is not a homeomorphism onto its image. By [[nt.approx.kronecker]] there are for each $j\ge1$ integers $n_j\ge1$ and $m_j$ with $0<\sqrt2\,n_j-m_j<\frac1j$. The class of $(n_j,\sqrt2\,n_j)$ is the class of $(0,\sqrt2\,n_j-m_j)$. So $f(n_j)\to f(0)$ for $j\to\infty$. But $n_j\ge1$, so $n_j$ does not tend to $0$. The inverse map $f(\mathbb R)\to\mathbb R$ is not continuous at $f(0)$.
+
+  *What is true*
+
+  An injective immersion $f:M\to N$ is an embedding if it is proper, in particular if $M$ is compact. A proper map sends closed sets to closed sets. So the inverse map $f(M)\to M$ is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: geo.manifolds.false-immersion
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: Multiples of an irrational number come arbitrarily near to integers.
+- atom: geo.manifolds.manifold
+  capability: apply
+  reason: Proper maps are closed, which explains when the claim is true.
+relations:
+- relation: same-idea-as
+  target: grp.lie.eg-winding
+  reason: The same line appears there as a group that is not closed.
+parts:
+- id: what-is-true
+  title: What is true

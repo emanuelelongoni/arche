@@ -1,0 +1,74 @@
+id: geo.manifolds.local-form.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Complete the map to a change of coordinates
+gist: Missing coordinates are added until the inverse function theorem applies.
+body: |-
+  *The idea*
+
+  The inverse function theorem speaks about maps between spaces of the same dimension. If the dimensions differ, we enlarge the target or the source by the missing coordinates.
+
+  *The argument*
+
+  *Step 1.* If $Df(p)$ is bijective, $f$ maps an open neighbourhood of $p$ diffeomorphically onto an open neighbourhood of $f(p)$. In charts $f$ is a smooth map between open sets of $\mathbb R^m$. By [[ana.contract.inverse-function]] it has near $p$ a continuously differentiable inverse $g$ with $Dg(y)=Df(g(y))^{-1}$. The entries of an inverse matrix are quotients of polynomials in the entries of the matrix. So if $g$ has continuous partial derivatives up to order $k$, then so has $Dg$, and $g$ has them up to order $k+1$. By induction $g$ is smooth. This is (c).
+
+  *Step 2.* If $Df(p)$ is surjective, a chart $\varphi$ as in (a) exists for the given $\psi$. Take a chart around $p$ that sends $p$ to $0$ and use it as coordinates. So we may assume that $M$ is an open set in $\mathbb R^m$, $p=0$, and $N$ is an open set in $\mathbb R^n$ with $f(0)=0$ and $\psi$ the inclusion. The matrix $Df(0)$ has $n$ linearly independent columns. After a permutation of the coordinates of $\mathbb R^m$ these are the first $n$. Let
+  $$\varphi(x)=\bigl(f(x),x_{n+1},\ldots,x_m\bigr).$$
+  The matrix $D\varphi(0)$ is invertible. By the first step $\varphi$ is a chart on a neighbourhood of $0$. The first $n$ coordinates of $\varphi(x)$ are $f(x)$, and this is the claim.
+
+  *Step 3.* If $Df(p)$ is injective, charts as in (b) exist. As in the second step let $M\subseteq\mathbb R^m$ and $N\subseteq\mathbb R^n$ be open, $p=0$ and $f(0)=0$. The matrix $Df(0)$ has $m$ linearly independent rows, and after a permutation of the coordinates of $\mathbb R^n$ these are the first $m$. Define $G(x,z)=f(x)+(0,z)$ for $x\in M$ and $z\in\mathbb R^{n-m}$ near $0$. The matrix $DG(0)$ is invertible. By the first step $G$ has a smooth inverse $\psi$ on a neighbourhood of $0$. As $G(x,0)=f(x)$, we have $\psi(f(x))=(x,0)$ for all $x$ near $0$.
+
+  *Step 4.* If $f$ is an embedding, $f(M)$ is a submanifold and $f:M\to f(M)$ is a diffeomorphism. Let $p\in M$, and take the charts of the third step. Let $V$ be the domain of $\varphi$. As $f$ is a homeomorphism onto its image, there is an open set $W'\subseteq N$ with $f(V)=f(M)\cap W'$. Choose open sets $Q\subseteq\varphi(V)$ around $\varphi(p)$ and $Q'\subseteq\mathbb R^{n-m}$ around $0$ such that $Q\times Q'$ lies in the image under $\psi$ of the part of its domain in $W'$. Restrict $\psi$ to $W=\psi^{-1}(Q\times Q')$. A point of $f(M)\cap W$ lies in $f(V)$, so $\psi$ sends it to a point $(x,0)$. Conversely $(x,0)$ with $x\in Q$ is $\psi(f(\varphi^{-1}(x)))$. So $\psi(W\cap f(M))=(Q\times Q')\cap(\mathbb R^m\times\{0\})$. In the charts $\varphi$ of $M$ and $\psi$ of $f(M)$ the map $f$ is the identity $x\mapsto x$. So it is a diffeomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.local-form
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: It gives the local inverse of a map with an invertible derivative.
+- atom: geo.manifolds.manifold
+  capability: apply
+  reason: The image of an embedding is compared with the definition of a submanifold.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Df(p)$ is bijective, $f$ maps an open neighbourhood of $p$ diffeomorphically onto an open neighbourhood
+    of $f(p)$.
+  title: Smooth inverses
+- id: s2
+  output: If $Df(p)$ is surjective, a chart $\varphi$ as in (a) exists for the given $\psi$.
+  title: Surjective derivative
+  after:
+  - s1
+- id: s3
+  output: If $Df(p)$ is injective, charts as in (b) exist.
+  title: Injective derivative
+  after:
+  - s1
+- id: s4
+  output: If $f$ is an embedding, $f(M)$ is a submanifold and $f:M\to f(M)$ is a diffeomorphism.
+  title: Embeddings
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is smooth
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: In (a) the derivative is surjective
+  used_in:
+  - s2
+- hypothesis: In (b) the derivative is injective
+  used_in:
+  - s3
+- hypothesis: In (d) $f$ is a homeomorphism onto its image
+  used_in:
+  - s4

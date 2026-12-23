@@ -1,0 +1,22 @@
+id: geo.manifolds.flow-smooth
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Solutions depend smoothly on time and start
+gist: The flow of a smooth differential equation is a smooth map of all its variables together.
+body: Let $U\subseteq\mathbb R^m$ be open and $f:U\to\mathbb R^m$ smooth. For $x\in U$ let $t\mapsto\varphi_t(x)$
+  be the solution of $y'=f(y)$, $y(0)=x$, on its largest open interval. Let $D\subseteq\mathbb R\times U$ be the
+  set of all $(t,x)$ for which $\varphi_t(x)$ is defined. Then $D$ is open, and $\varphi:D\to U$, $(t,x)\mapsto\varphi_t(x)$,
+  is smooth.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.flow-derivative
+  capability: read
+  reason: It treats the first derivative in the start value for a fixed time.
+relations:
+- relation: generalises
+  target: geo.mechanics.flow-derivative
+  reason: There one derivative in the start value is found; here all derivatives in all variables exist.

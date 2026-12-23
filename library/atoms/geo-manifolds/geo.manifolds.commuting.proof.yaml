@@ -1,0 +1,57 @@
+id: geo.manifolds.commuting.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Carry one field along the other
+gist: The derivative of the first flow carries the second field to itself, because a certain vector does not change
+  with time.
+body: |-
+  *The idea*
+
+  Compare the vector $Y(\varphi_t(q))$ with the image of $Y(q)$ under the derivative of $\varphi_t$. The bracket is the rate at which the two move apart.
+
+  *The argument*
+
+  For the first two steps let $[X,Y]=0$ and $p\in M$. By the theorem on flows there are a neighbourhood $W$ of $p$ and $\varepsilon>0$ such that $\varphi_t(\psi_s(q))$ and $\psi_s(\varphi_t(q))$ are defined for $q\in W$ and $s,t\in(-\varepsilon,\varepsilon)$ and lie, together with $\psi_s(q)$ and $\varphi_t(q)$, in the domain of one chart around $p$. We compute in this chart.
+
+  *Step 1.* If $[X,Y]=0$, then $D\varphi_t(x)Y(x)=Y(\varphi_t(x))$ for $x=\psi_s(q)$ with $q\in W$ and $s,t\in(-\varepsilon,\varepsilon)$. Let $M(t)=D\varphi_t(x)$. By [[geo.mechanics.flow-derivative]] $M'=DX(\varphi_t(x))M$ and $M(0)=1$. The matrix $M(t)$ is invertible, because $\varphi_{-t}$ is the inverse of $\varphi_t$. Let $w(t)=M(t)^{-1}Y(\varphi_t(x))$. From $(M^{-1})'=-M^{-1}M'M^{-1}$ we get
+  $$w'=-M^{-1}\,DX\cdot Y+M^{-1}\,DY\cdot X=M^{-1}[X,Y],$$
+  where the fields are taken at $\varphi_t(x)$. So $w'=0$ and $w(t)=w(0)=Y(x)$.
+
+  *Step 2.* If $[X,Y]=0$, then $\varphi_t(\psi_s(q))=\psi_s(\varphi_t(q))$ for $q\in W$ and $s,t\in(-\varepsilon,\varepsilon)$. Fix $q$ and $t$, and let $c(s)=\varphi_t(\psi_s(q))$. By the chain rule and the first step
+  $$c'(s)=D\varphi_t(\psi_s(q))\,Y(\psi_s(q))=Y(c(s)).$$
+  So $c$ is an integral curve of $Y$ with $c(0)=\varphi_t(q)$. So $c(s)=\psi_s(\varphi_t(q))$.
+
+  *Step 3.* If (b) holds, then $[X,Y]=0$. Let $h$ be a smooth function near $q\in M$, and let $H(s,t)=h(\psi_s(\varphi_t(q)))=h(\varphi_t(\psi_s(q)))$ for small $s$ and $t$. By the first form $\frac{\partial H}{\partial s}(0,t)=(Yh)(\varphi_t(q))$, so $\frac{\partial^2H}{\partial t\,\partial s}(0,0)=X(Yh)(q)$. By the second form $\frac{\partial^2H}{\partial s\,\partial t}(0,0)=Y(Xh)(q)$. The mixed derivatives are equal, so $[X,Y]h(q)=0$ for all $h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.commuting
+requires:
+- atom: geo.mechanics.flow-derivative
+  capability: apply
+  reason: It gives the linear equation for the derivative of the flow.
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: Integral curves with the same start are equal.
+- atom: geo.manifolds.bracket
+  capability: apply
+  reason: The coordinate formula and the action on functions are both used.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $[X,Y]=0$, then $D\varphi_t(x)Y(x)=Y(\varphi_t(x))$ for $x=\psi_s(q)$ with $q\in W$ and $s,t\in(-\varepsilon,\varepsilon)$.
+  title: The field is carried to itself
+- id: s2
+  output: If $[X,Y]=0$, then $\varphi_t(\psi_s(q))=\psi_s(\varphi_t(q))$ for $q\in W$ and $s,t\in(-\varepsilon,\varepsilon)$.
+  title: The flows commute
+  after:
+  - s1
+- id: s3
+  output: If (b) holds, then $[X,Y]=0$.
+  title: The converse

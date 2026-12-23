@@ -1,0 +1,31 @@
+id: geo.manifolds.flow
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: The flow of a vector field
+gist: A vector field moves the points of a manifold, for a short time in general and for all times if the manifold
+  is compact.
+body: |-
+  Let $X$ be a smooth vector field on the manifold $M$. A smooth curve $\gamma:J\to M$ on an open interval is an *integral curve* of $X$ if $\gamma'(t)=X(\gamma(t))$ for all $t\in J$.
+
+  (a) For each $p\in M$ there is an integral curve $\gamma_p:J_p\to M$ with $0\in J_p$ and $\gamma_p(0)=p$ such that every integral curve $\gamma:J\to M$ with $0\in J$ and $\gamma(0)=p$ satisfies $J\subseteq J_p$ and $\gamma=\gamma_p$ on $J$. We write $\varphi_t(p)=\gamma_p(t)$.
+
+  (b) If $t\in J_p$ and $q=\varphi_t(p)$, then $J_q=\{s:s+t\in J_p\}$, and $\varphi_s(\varphi_t(p))=\varphi_{s+t}(p)$ for $s\in J_q$.
+
+  (c) The set $D=\{(t,p):t\in J_p\}$ is open in $\mathbb R\times M$, and $(t,p)\mapsto\varphi_t(p)$ is a smooth map $D\to M$. It is called the *flow* of $X$.
+
+  (d) If $b=\sup J_p<\infty$, there is no compact set $K\subseteq M$ that contains $\varphi_t(p)$ for all $t\in[0,b)$. The same holds for $\inf J_p>-\infty$ and $t\le0$.
+
+  (e) If $X$ is $0$ outside a compact set, in particular if $M$ is compact, then $J_p=\mathbb R$ for all $p$. Each $\varphi_t:M\to M$ is a diffeomorphism with the inverse $\varphi_{-t}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.bracket
+  capability: read
+  reason: Know smooth vector fields.
+relations:
+- relation: contrasts-with
+  target: ana.ode.false-forever
+  reason: Solutions of an equation on the line can end after a finite time.

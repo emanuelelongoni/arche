@@ -1,0 +1,44 @@
+id: geo.manifolds.regular-value.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: The equation becomes linear
+gist: In the charts of a surjective derivative the solutions are a coordinate plane.
+body: |-
+  *The idea*
+
+  Near a solution the map is a projection in suitable charts. The preimage of a point under a projection is a plane.
+
+  *The argument*
+
+  *Step 1.* The set $L$ is a closed submanifold of dimension $m-n$. It is closed because $f$ is continuous. Let $p\in L$. As $Df(p)$ is surjective, $m\ge n$. By [[geo.manifolds.local-form]] (a) there are charts $\varphi$ around $p$ with a domain $W$ and $\psi$ around $y$ with $\psi(y)=0$ such that $f$ is the map $(x_1,\ldots,x_m)\mapsto(x_1,\ldots,x_n)$. As $\psi$ is injective, a point of $W$ lies in $L$ if and only if its first $n$ coordinates are $0$. If the last $m-n$ coordinates are written first, this is the condition in the definition of a submanifold.
+
+  *Step 2.* We have $T_pL=\ker Df(p)$ for $p\in L$. If $\gamma$ is a curve in $L$ with $\gamma(0)=p$, then $f\circ\gamma$ is constant, so $Df(p)\gamma'(0)=0$. This shows $T_pL\subseteq\ker Df(p)$. Both spaces have the dimension $m-n$, the second one because $Df(p)$ is surjective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.regular-value
+requires:
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Part (a) turns the map near a solution into a projection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $L$ is a closed submanifold of dimension $m-n$.
+  title: A plane in a chart
+- id: s2
+  output: We have $T_pL=\ker Df(p)$ for $p\in L$.
+  title: The tangent space
+  after:
+  - s1
+hypotheses:
+- hypothesis: $y$ is a regular value
+  used_in:
+  - s1
+  - s2

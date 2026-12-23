@@ -1,0 +1,72 @@
+id: geo.manifolds.flow-smooth.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: The derivative is a flow again
+gist: The flow together with its derivative solves a larger equation of the same kind, so every order of smoothness
+  follows from the previous one.
+body: |-
+  *The idea*
+
+  The derivative $M=D\varphi_t(x)$ satisfies $M'=Df(\varphi_t(x))M$. So $(\varphi_t(x),M)$ is the solution of an equation whose right side has one derivative less than $f$.
+
+  *The argument*
+
+  In the first two steps $f$ is only assumed to be continuously differentiable. For negative times we use $-f$ in place of $f$. So we consider $t\ge0$.
+
+  *Step 1.* If $f$ is continuously differentiable, $D$ is open and $\varphi$ is continuous on $D$. Let $(t_0,x_0)\in D$ with $t_0\ge0$. The largest interval is open, so the solution $y(t)=\varphi_t(x_0)$ exists on $[0,T]$ for some $T>t_0$. Its image is compact. Let $\chi$ be a smooth function with values in $[0,1]$ and compact support in $U$ that is $1$ on the set of the points with a distance at most $\rho$ from this image, for a small $\rho>0$. The map $\chi f$, continued by $0$, is continuously differentiable on $\mathbb R^m$, and its derivative is bounded, say by $\Lambda$. So $\Lambda$ is a Lipschitz constant. The solutions of $z'=\chi(z)f(z)$ exist for all times, because the right side is bounded. By [[ana.contract.dependence]] the solution $z$ with $z(0)=x$ satisfies $|z(t)-y(t)|\le|x-x_0|e^{\Lambda T}$ on $[0,T]$. If $|x-x_0|e^{\Lambda T}<\rho$, it stays in the region where $\chi=1$. So it solves the original equation, and $\varphi_t(x)=z(t)$ exists for $t\in[0,T]$. Then
+  $$|\varphi_t(x)-\varphi_{t_0}(x_0)|\le|x-x_0|e^{\Lambda T}+|y(t)-y(t_0)|,$$
+  which is small if $(t,x)$ is near $(t_0,x_0)$. For $t_0=0$ join this with the same statement for $-f$.
+
+  *Step 2.* If $f$ is continuously differentiable, so is $\varphi$ on $D$. The partial derivative in $t$ is $f(\varphi_t(x))$. It is continuous by the first step. By [[geo.mechanics.flow-derivative]] the derivative in $x$ exists and is the solution $M(t,x)$ of
+  $$M'=A(t,x)M,\quad M(0,x)=1,\qquad A(t,x)=Df(\varphi_t(x)).$$
+  We show that $M$ is continuous on $D$. Let $(t_0,x_0)\in D$ and $t_0\ge0$, and choose $T>t_0$ and a closed ball $B$ around $x_0$ with $[0,T]\times B\subseteq D$. By the first step $A$ is continuous on this compact set, say with $\|A\|\le\Lambda$. By [[ana.contract.gronwall]] $\|M\|\le e^{\Lambda T}$. The difference $E(t)=M(t,x)-M(t,x_0)$ satisfies $E(0)=0$ and
+  $$E'=A(t,x)E+\bigl(A(t,x)-A(t,x_0)\bigr)M(t,x_0).$$
+  Let $\omega(x)$ be the maximum of $\|A(t,x)-A(t,x_0)\|$ for $t\in[0,T]$. Then $\|E(t)\|\le T\omega(x)e^{\Lambda T}+\Lambda\int_0^t\|E\|$, and Gronwall's inequality gives $\|E(t)\|\le T\omega(x)e^{2\Lambda T}$. As $A$ is uniformly continuous on $[0,T]\times B$, $\omega(x)\to0$ for $x\to x_0$. As $M(t,x_0)$ is continuous in $t$, $M$ is continuous at $(t_0,x_0)$. A map with continuous partial derivatives is continuously differentiable.
+
+  *Step 3.* For every $k\ge1$ the flow of a $k$ times continuously differentiable $f$ is $k$ times continuously differentiable on $D$. For $k=1$ this is the second step. Assume it for $k$, and let $f$ have continuous derivatives up to the order $k+1$. The map
+  $$\hat f(y,v)=\bigl(f(y),Df(y)v\bigr)\qquad\text{on }U\times\mathbb R^m$$
+  has continuous derivatives up to the order $k$. By the equation for $M$ its flow is $(x,v)\mapsto(\varphi_t(x),M(t,x)v)$, defined for the same $t$. By assumption this map is $k$ times continuously differentiable. So the partial derivatives $M$ of $\varphi$ in $x$ and $f\circ\varphi$ in $t$ are $k$ times continuously differentiable, and $\varphi$ is so $k+1$ times. If $f$ is smooth, this holds for all $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.flow-smooth
+requires:
+- atom: geo.mechanics.flow-derivative
+  capability: apply
+  reason: It gives the derivative in the start value and its linear equation.
+- atom: ana.contract.dependence
+  capability: apply
+  reason: It bounds the distance of two solutions of an equation with a Lipschitz constant.
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: It compares the solutions of two linear equations with nearly equal coefficients.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: Part (b) cuts the equation off far away from one solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is continuously differentiable, $D$ is open and $\varphi$ is continuous on $D$.
+  title: The domain is open and the flow is continuous
+- id: s2
+  output: If $f$ is continuously differentiable, so is $\varphi$ on $D$.
+  title: One continuous derivative
+  after:
+  - s1
+- id: s3
+  output: For every $k\ge1$ the flow of a $k$ times continuously differentiable $f$ is $k$ times continuously differentiable
+    on $D$.
+  title: All derivatives
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is smooth
+  used_in:
+  - s2
+  - s3

@@ -1,0 +1,26 @@
+id: geo.manifolds.partition
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Smooth partitions of unity
+gist: Every open cover of a manifold has a smooth partition of unity, which glues local constructions to global
+  ones.
+body: |-
+  Let $M$ be a manifold, with or without boundary.
+
+  (a) Let $(U_i)_{i\in I}$ be open sets with $\bigcup_iU_i=M$. There are smooth functions $\rho_i:M\to[0,1]$, $i\in I$, such that the support of $\rho_i$ lies in $U_i$, each point of $M$ has a neighbourhood that meets only finitely many of the supports, and $\sum_i\rho_i(p)=1$ for all $p\in M$.
+
+  (b) Let $A\subseteq M$ be closed and $U\subseteq M$ open with $A\subseteq U$. There is a smooth function $\chi:M\to[0,1]$ that is $1$ on $A$ and whose support lies in $U$.
+
+  The support of a function is the closure of the set where it is not $0$. The functions $\rho_i$ form a *smooth partition of unity subordinate* to the cover.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know smooth functions on a manifold with or without boundary.
+- atom: top.weights.partition
+  capability: read
+  reason: The words support, locally finite and subordinate are used as there.

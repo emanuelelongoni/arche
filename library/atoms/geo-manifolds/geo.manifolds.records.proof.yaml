@@ -1,0 +1,57 @@
+id: geo.manifolds.records.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Remove the image of the rest
+gist: Outside small neighbourhoods of the preimages the map stays away from the value, because its image is closed.
+body: |-
+  *The idea*
+
+  Near each preimage $f$ is a diffeomorphism. The rest of $M$ has a closed image that does not contain $y$.
+
+  *The argument*
+
+  *Step 1.* The set $f^{-1}(y)$ is finite, and its points $x_1,\ldots,x_k$ have disjoint open neighbourhoods $W_1',\ldots,W_k'$ that $f$ maps diffeomorphically onto open sets. At a point $x$ of $f^{-1}(y)$ the derivative is surjective, and so bijective, as the dimensions are equal. By [[geo.manifolds.local-form]] (c) $f$ is a diffeomorphism near $x$. So $x$ has a neighbourhood that contains no other point of $f^{-1}(y)$. As $f$ is proper, $f^{-1}(y)$ is compact. A compact set whose points are isolated is finite. As $M$ is Hausdorff, the neighbourhoods can be made disjoint.
+
+  *Step 2.* Sets $V$ and $W_i$ as in the statement exist. The set $A=M\setminus(W_1'\cup\cdots\cup W_k')$ is closed, so $f(A)$ is closed, and $y\notin f(A)$. Let
+  $$V=\bigl(f(W_1')\cap\cdots\cap f(W_k')\bigr)\setminus f(A),\qquad W_i=W_i'\cap f^{-1}(V),$$
+  where the intersection is $N$ if $k=0$. The set $V$ is open and contains $y$. A point that $f$ maps to $V$ does not lie in $A$, so it lies in some $W_i$. As $V\subseteq f(W_i')$, the map $f:W_i\to V$ is a diffeomorphism. So a point of $V$ has one preimage in each $W_i$ and no others, and the derivative at each of them is bijective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.records
+requires:
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Part (c) says that the map is a diffeomorphism near each preimage.
+- atom: geo.manifolds.manifold
+  capability: apply
+  reason: A proper map sends closed sets to closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $f^{-1}(y)$ is finite, and its points $x_1,\ldots,x_k$ have disjoint open neighbourhoods $W_1',\ldots,W_k'$
+    that $f$ maps diffeomorphically onto open sets.
+  title: Finitely many preimages
+- id: s2
+  output: Sets $V$ and $W_i$ as in the statement exist.
+  title: The sheets
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is proper
+  used_in:
+  - s1
+  - s2
+- hypothesis: The dimensions are equal
+  used_in:
+  - s1
+  note: A surjective derivative is then bijective.
+- hypothesis: $y$ is a regular value
+  used_in:
+  - s1

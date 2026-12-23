@@ -1,0 +1,18 @@
+id: geo.manifolds.regular-value
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: The preimage of a regular value is a submanifold
+gist: An equation whose derivative is surjective along the solutions has a smooth set of solutions of the expected
+  dimension.
+body: |-
+  Let $M$ and $N$ be manifolds of dimensions $m$ and $n$, and let $y\in N$ be a regular value of the smooth map $f:M\to N$. If $L=f^{-1}(y)$ is not empty, then $m\ge n$, and $L$ is a submanifold of $M$ of dimension $m-n$. It is closed in $M$, and its tangent spaces are
+  $$T_pL=\ker Df(p)\qquad\text{for }p\in L.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know regular values and tangent spaces.

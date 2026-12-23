@@ -1,0 +1,24 @@
+id: geo.manifolds.local-form
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Smooth maps of full rank in good charts
+gist: Where the derivative is surjective or injective, suitable charts turn the map into a projection or an inclusion.
+body: |-
+  Let $M$ and $N$ be manifolds of dimensions $m$ and $n$, let $f:M\to N$ be smooth, and let $p\in M$.
+
+  (a) If $Df(p)$ is surjective, then for every chart $\psi$ around $f(p)$ with $\psi(f(p))=0$ there is a chart $\varphi$ around $p$ with $\varphi(p)=0$ whose domain is mapped by $f$ to the domain of $\psi$, such that $\psi\circ f\circ\varphi^{-1}$ is the map $(x_1,\ldots,x_m)\mapsto(x_1,\ldots,x_n)$.
+
+  (b) If $Df(p)$ is injective, there are charts $\varphi$ around $p$ and $\psi$ around $f(p)$ such that $f$ maps the domain of $\varphi$ to the domain of $\psi$, and $\psi\circ f\circ\varphi^{-1}$ is the map $x\mapsto(x,0)$ from an open set in $\mathbb R^m$ to $\mathbb R^m\times\mathbb R^{n-m}$.
+
+  (c) If $Df(p)$ is bijective, $f$ maps an open neighbourhood of $p$ diffeomorphically onto an open neighbourhood of $f(p)$.
+
+  (d) If $f$ is an embedding, then $f(M)$ is a submanifold of $N$ of dimension $m$, and $f:M\to f(M)$ is a diffeomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: The three cases are cases for the derivative at a point.

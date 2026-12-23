@@ -1,0 +1,98 @@
+id: geo.manifolds.one-manifolds.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Walk along the curve with unit speed
+gist: A longest path of unit speed covers the whole manifold, and either it never returns or it is periodic.
+body: |-
+  *The idea*
+
+  We measure lengths on $M$ and walk along $M$ with speed $1$ as far as possible. The walk is determined by its start and its direction.
+
+  *The argument*
+
+  *Step 1.* One can assign to each tangent vector $v$ of $M$ a length $|v|\ge0$ with $|cv|=|c||v|$ for $c\in\mathbb R$ and $|v|>0$ for $v\ne0$, such that each $q\in M$ has a chart $\sigma$ onto an open interval with $\sigma(q)=0$ and $|v|=|D\sigma(x)v|$ for all tangent vectors $v$ at points $x$ of its domain. Let $\varphi_i$ be charts that cover $M$ and $(\rho_i)$ a smooth partition of unity subordinate to their domains. For $v\in T_xM$ let
+  $$|v|^2=\sum_i\rho_i(x)\bigl(D\varphi_i(x)v\bigr)^2.$$
+  Let $\varphi$ be a chart around $q$ whose image is an open interval. The length of the vector that $D\varphi$ sends to $1$ is a smooth positive function $\lambda$ of the coordinate $\tau$. Let $\sigma=\int_{\varphi(q)}^{\varphi(x)}\lambda(\tau)\,d\tau$. This is a chart, since $\lambda>0$, and it has the required property. We call it a *unit chart*.
+
+  *Step 2.* Call a smooth curve $\gamma:J\to M$ on an open interval $J$ a unit curve if $|\gamma'(t)|=1$ for all $t$. In a unit chart it has the form $\pm t+\text{const}$ on each interval that it maps into the domain of the chart, and two unit curves on $J$ that have the same value and the same derivative at one point are equal. In a unit chart $\sigma$ we have $(\sigma\circ\gamma)'=\pm1$, and the sign is constant, since the derivative is continuous. Let $\gamma$ and $\delta$ be two unit curves on $J$. The set of all $t\in J$ at which they agree with their derivatives is closed, as $M$ is Hausdorff. By the formula in unit charts it is open. If it is not empty, it is $J$.
+
+  *Step 3.* There is a unit curve $\gamma:J\to M$ that cannot be extended to a unit curve on a larger open interval, and every such $\gamma$ is surjective. Choose a point $p\in M$ and a tangent vector $v$ at $p$ of length $1$. Consider all unit curves on open intervals that contain $0$, with the value $p$ and the derivative $v$ at $0$. There is one, by a unit chart. By the second step any two agree on the intersection of their intervals. So together they define a unit curve on the union $J$ of all these intervals, and it cannot be extended.
+
+  Now let $\gamma:J\to M$ be any unit curve that cannot be extended. By the second step $\gamma(J)$ is open. We show that it is closed. Let $q$ be a point of its closure and $\sigma$ a unit chart around $q$ with $\sigma(q)=0$. Its domain contains a point $\gamma(t_0)$. Near $t_0$ we have $\sigma(\gamma(t))=\pm(t-t_0)+c$ with a fixed sign. The formula $\sigma(\delta(t))=\pm(t-t_0)+c$ with the same sign defines a unit curve $\delta$ on an open interval $I\ni t_0$, and $\delta$ takes the value $q$. By the second step $\gamma=\delta$ on $J\cap I$. So $\gamma$ and $\delta$ together form a unit curve on $J\cup I$. As $\gamma$ cannot be extended, $I\subseteq J$, and $q\in\gamma(J)$. As $M$ is connected, $\gamma(J)=M$.
+
+  *Step 4.* If $\gamma$ as in the third step is injective, $M$ is diffeomorphic to $\mathbb R$ and not compact. By the second step $\gamma$ is near each point the inverse of a unit chart, up to $t\mapsto\pm t+\text{const}$. So the bijection $\gamma:J\to M$ is a diffeomorphism. An open interval is diffeomorphic to $\mathbb R$.
+
+  *Step 5.* If $\gamma$ as in the third step is not injective, $M$ is diffeomorphic to $\mathbb R/\mathbb Z$ and compact. Let $a<b$ with $\gamma(a)=\gamma(b)$. The tangent space has dimension $1$, so $\gamma'(b)=\pm\gamma'(a)$. Suppose that the sign is minus. The unit curve $t\mapsto\gamma(a+b-t)$ has at $t=a$ the value $\gamma(b)=\gamma(a)$ and the derivative $-\gamma'(b)=\gamma'(a)$. By the second step $\gamma(a+b-t)=\gamma(t)$ for all $t$ for which both sides are defined. These $t$ form an interval that contains $a$ and $b$. At $t=\frac{a+b}2$ the derivatives give $-\gamma'(t)=\gamma'(t)$, which is impossible. So $\gamma'(b)=\gamma'(a)$.
+
+  Let $\theta=b-a$. The unit curve $t\mapsto\gamma(t+\theta)$ on $J-\theta$ agrees with $\gamma$ at $a$ together with the derivative. By the second step the two agree where both are defined, so they form a unit curve on $J\cup(J-\theta)$. As $\gamma$ cannot be extended, $J-\theta\subseteq J$. In the same way $J+\theta\subseteq J$. So $J=\mathbb R$, and $\gamma(t+\theta)=\gamma(t)$ for all $t$.
+
+  We have shown: if $\gamma(a)=\gamma(b)$, then $b-a$ is a period of $\gamma$. The periods form a subgroup $\Theta$ of $\mathbb R$ that is not $\{0\}$. As $\gamma$ is injective on small intervals, $\Theta$ is not dense. By [[nt.approx.line-subgroups]] $\Theta=\kappa\mathbb Z$ with $\kappa>0$. So $t\mapsto\gamma(\kappa t)$ induces a bijection $\mathbb R/\mathbb Z\to M$. It is a diffeomorphism, since $\gamma$ is locally one, and $M$ is the compact image of $[0,\kappa]$.
+
+  One of the last two steps applies, and $M$ is compact in the second case only. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.one-manifolds
+requires:
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It glues the lengths of tangent vectors in the charts to one length on the manifold.
+- atom: geo.manifolds.tangent
+  capability: apply
+  reason: The speed of a curve is the length of its tangent vector.
+- atom: nt.approx.line-subgroups
+  capability: apply
+  reason: The periods of the path form a subgroup of the line that is not dense.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One can assign to each tangent vector $v$ of $M$ a length $|v|\ge0$ with $|cv|=|c||v|$ for $c\in\mathbb
+    R$ and $|v|>0$ for $v\ne0$, such that each $q\in M$ has a chart $\sigma$ onto an open interval with $\sigma(q)=0$
+    and $|v|=|D\sigma(x)v|$ for all tangent vectors $v$ at points $x$ of its domain.
+  title: Lengths and unit charts
+- id: s2
+  output: Call a smooth curve $\gamma:J\to M$ on an open interval $J$ a unit curve if $|\gamma'(t)|=1$ for all $t$.
+  title: Uniqueness of unit curves
+  after:
+  - s1
+- id: s3
+  output: There is a unit curve $\gamma:J\to M$ that cannot be extended to a unit curve on a larger open interval,
+    and every such $\gamma$ is surjective.
+  title: A longest unit curve is surjective
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $\gamma$ as in the third step is injective, $M$ is diffeomorphic to $\mathbb R$ and not compact.
+  title: The path without return
+  after:
+  - s3
+- id: s5
+  output: If $\gamma$ as in the third step is not injective, $M$ is diffeomorphic to $\mathbb R/\mathbb Z$ and compact.
+  title: The path with return
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $M$ is connected
+  used_in:
+  - s3
+- hypothesis: $M$ is second countable
+  used_in:
+  - s1
+  note: There is a connected Hausdorff space with charts of dimension one, the long line, for which the claim is
+    false.
+- hypothesis: $M$ is Hausdorff
+  used_in:
+  - s2
+  - s3
+- hypothesis: $M$ has no boundary
+  used_in:
+  - s1
+  - s3

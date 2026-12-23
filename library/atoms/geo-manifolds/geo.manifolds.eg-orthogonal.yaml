@@ -1,0 +1,27 @@
+id: geo.manifolds.eg-orthogonal
+kind: example
+cluster: geo-manifolds
+status: draft
+title: Orthogonal matrices as the solutions of a regular equation
+gist: The orthogonal matrices of size three form a compact manifold of dimension three, and the skew-symmetric matrices
+  are its tangent space at the identity.
+body: |-
+  Let $n\ge1$. The real $n\times n$ matrices form a space $\mathbb R^{n^2}$, and the symmetric ones a space $\mathcal S$ of dimension $\frac{n(n+1)}2$. Consider
+  $$f:\mathbb R^{n^2}\to\mathcal S,\qquad f(A)=A^TA.$$
+  The set $f^{-1}(1)$ is the group $\mathrm O(n)$ of orthogonal matrices.
+
+  The matrix $1$ is a regular value. From $f(A+H)=A^TA+A^TH+H^TA+H^TH$ we read off $Df(A)H=A^TH+H^TA$. Let $A^TA=1$ and let $S$ be symmetric. For $H=\frac12AS$ we get $Df(A)H=\frac12S+\frac12S=S$.
+
+  So $\mathrm O(n)$ is a submanifold of dimension $n^2-\frac{n(n+1)}2=\frac{n(n-1)}2$. For $n=2$ this is $1$, and for $n=3$ it is $9-6=3$. The tangent space at $A=1$ is the kernel of $H\mapsto H+H^T$, the space of the skew-symmetric matrices. As the columns of an orthogonal matrix have length $1$, the closed set $\mathrm O(n)$ is bounded. So it is compact.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: The orthogonal matrices are the preimage of one regular value.
+relations:
+- relation: example-of
+  target: geo.manifolds.regular-value
+  reason: The unit matrix is a regular value of the map that multiplies a matrix by its transpose.

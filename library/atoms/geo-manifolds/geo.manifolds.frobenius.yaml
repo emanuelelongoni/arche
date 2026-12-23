@@ -1,0 +1,28 @@
+id: geo.manifolds.frobenius
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: When a field of planes consists of tangent planes
+gist: A smooth field of planes is tangent to a family of surfaces exactly if the bracket of two fields in the planes
+  lies in the planes again.
+body: |-
+  Let $M$ be a manifold of dimension $m$ and $0\le k\le m$. Let a subspace $E_p\subseteq T_pM$ of dimension $k$ be given for each $p\in M$. Suppose that $E$ is smooth: each point has an open neighbourhood with $k$ smooth vector fields that span $E_q$ at each of its points $q$. The following are equivalent.
+
+  (a) If $X$ and $Y$ are smooth vector fields on an open set $W\subseteq M$ with $X(q),Y(q)\in E_q$ for all $q\in W$, then $[X,Y](q)\in E_q$ for all $q\in W$.
+
+  (b) Each point of $M$ lies in the domain of a chart with the image $(-r,r)^m$ for some $r>0$ such that $E_q$ is spanned by $\partial_1(q),\ldots,\partial_k(q)$ at each point $q$ of the domain.
+
+  (c) Each point $p\in M$ lies in a submanifold $L$ of $M$ of dimension $k$ with $T_qL=E_q$ for all $q\in L$.
+
+  In the charts in (b) the sets on which $x_{k+1},\ldots,x_m$ are constant are submanifolds as in (c). A field $E$ with these properties is called *integrable*, and with the property (a) *involutive*.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.bracket
+  capability: read
+  reason: Know the bracket of vector fields.
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know submanifolds.

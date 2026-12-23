@@ -1,0 +1,80 @@
+id: geo.manifolds.flow.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Glue the solutions in the charts
+gist: Uniqueness in the charts makes the local solutions fit together, and compactness gives a common time for which
+  they exist.
+body: |-
+  *The idea*
+
+  In a chart an integral curve is a solution of a differential equation $x'=f(x)$ in $\mathbb R^m$. The theorems about such equations hold for a short time. We carry them along the curve.
+
+  *The argument*
+
+  *Step 1.* Two integral curves on an open interval $J$ that have the same value at one point of $J$ are equal, and for each $p$ a curve $\gamma_p$ as in (a) exists. The set of the $t\in J$ at which the two curves agree is closed, because $M$ is Hausdorff. It is open by the uniqueness in [[ana.contract.picard]], used in a chart for times after and before $t$. So it is $J$. By the same theorem there is an integral curve with the value $p$ at $0$. Any two of them agree on the intersection of their intervals. So all of them together define an integral curve on the union $J_p$ of their intervals.
+
+  *Step 2.* The claim (b) holds. The curve $s\mapsto\gamma_p(s+t)$ on $J_p-t$ is an integral curve with the value $q$ at $s=0$. By the first step $J_p-t\subseteq J_q$, and $\gamma_q(s)=\gamma_p(s+t)$ for $s\in J_p-t$. As $0\in J_p$, we have $-t\in J_q$ and $\gamma_q(-t)=p$. The same argument for $q$ and $-t$ in place of $p$ and $t$ gives $J_q+t\subseteq J_p$.
+
+  *Step 3.* The set $D$ is open and $\varphi$ is smooth on $D$. Let $p\in M$. Let $J'$ be the set of all $t\in J_p$, $t\ge0$, such that $\varphi$ is defined and smooth on an open neighbourhood of $[0,t]\times\{p\}$ in $\mathbb R\times M$. By [[geo.manifolds.flow-smooth]] $0\in J'$. Suppose that $J'$ does not contain all $t\ge0$ in $J_p$, and let $t^*$ be the infimum of those that are missing. Then $t^*\in J_p$, and $[0,t^*)\subseteq J'$. Let $q=\varphi_{t^*}(p)$. By the same theorem in a chart around $q$ there are $\varepsilon>0$ and an open $V\ni q$ such that $\varphi$ is defined and smooth on $(-2\varepsilon,2\varepsilon)\times V$. Note that $t^*>0$, since $\varphi$ is smooth near $(0,p)$. Choose $t_1\in J'$ with $t^*-\varepsilon<t_1<t^*$ and $\varphi_{t_1}(p)\in V$. There is an open $P\ni p$ such that $\varphi_{t_1}$ is defined and smooth on $P$ with $\varphi_{t_1}(P)\subseteq V$. For $x\in P$ and $|t-t_1|<2\varepsilon$ the second step gives
+  $$\varphi_t(x)=\varphi_{t-t_1}(\varphi_{t_1}(x)).$$
+  So $\varphi$ is defined and smooth on $(t_1-2\varepsilon,t_1+2\varepsilon)\times P$. This set contains $[t_1,t^*+\varepsilon]\times\{p\}$. So all $t\in[0,t^*+\varepsilon]$ belong to $J'$, against the choice of $t^*$. For negative $t$ use the field $-X$, whose flow is $\varphi_{-t}$.
+
+  *Step 4.* The claim (d) holds. Suppose that $K$ is compact and contains $\varphi_t(p)$ for all $t\in[0,b)$ with $b=\sup J_p<\infty$. By the third step each $q\in K$ has an open neighbourhood $V_q$ and a number $\varepsilon_q>0$ with $(-\varepsilon_q,\varepsilon_q)\times V_q\subseteq D$. Finitely many of the $V_q$ cover $K$. Let $\varepsilon$ be the smallest of their $\varepsilon_q$. Choose $t\in[0,b)$ with $t>b-\varepsilon$. The interval of $\varphi_t(p)$ contains $(-\varepsilon,\varepsilon)$. By the second step $J_p$ contains numbers larger than $b$, a contradiction. For the other end use $-X$.
+
+  *Step 5.* The claim (e) holds. Let $X=0$ outside the compact set $K$. If $X(p)=0$, the constant curve is an integral curve, and $J_p=\mathbb R$. If $X(p)\ne0$, the curve $\gamma_p$ never meets a zero $q$ of $X$, because the constant curve is the only integral curve through $q$. So $\gamma_p$ stays in $K$, and $J_p=\mathbb R$ by the fourth step. By the second and the third step $\varphi_t$ is smooth on $M$ and $\varphi_{-t}\circ\varphi_t$ is the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.flow
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: In a chart it gives existence and uniqueness for a short time.
+- atom: geo.manifolds.flow-smooth
+  capability: apply
+  reason: In a chart the flow is smooth in time and start.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two integral curves on an open interval $J$ that have the same value at one point of $J$ are equal, and
+    for each $p$ a curve $\gamma_p$ as in (a) exists.
+  title: Uniqueness and the longest curve
+- id: s2
+  output: The claim (b) holds.
+  title: The rule for adding times
+  after:
+  - s1
+- id: s3
+  output: The set $D$ is open and $\varphi$ is smooth on $D$.
+  title: Smoothness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The claim (d) holds.
+  title: Leaving compact sets
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The claim (e) holds.
+  title: Complete fields
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $M$ is Hausdorff
+  used_in:
+  - s1
+  note: Without it two solutions could separate after a common part.
+- hypothesis: $X$ is smooth
+  used_in:
+  - s1
+  - s3

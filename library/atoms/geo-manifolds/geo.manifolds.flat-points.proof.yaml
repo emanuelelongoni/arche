@@ -1,0 +1,53 @@
+id: geo.manifolds.flat-points.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Count small cubes
+gist: Taylor's theorem makes the images of small cubes so small that their total volume tends to zero.
+body: |-
+  *The idea*
+
+  Near a point of $C$ the map changes only by a multiple of the $(k+1)$-st power of the distance. So a cube with a small side $\delta$ that meets $C$ has an image whose volume is of the order $\delta^{(k+1)n}$. There are of the order $\delta^{-m}$ such cubes.
+
+  *The argument*
+
+  The open set $U$ is a union of countably many closed cubes, and a union of countably many sets of measure $0$ has measure $0$. So let $Q\subseteq U$ be a closed cube with side $s$. It is enough to show that $f(C\cap Q)$ has measure $0$.
+
+  *Step 1.* There is a number $A$ with $|f(y)-f(x)|\le A|y-x|^{k+1}$ for all $x\in C\cap Q$ and $y\in Q$. Let $f_i$ be a coordinate of $f$ and $g(t)=f_i(x+t(y-x))$ for $t$ in an open interval around $[0,1]$. The derivatives of $g$ of order $l$ are sums of partial derivatives of $f_i$ of order $l$, multiplied by $l$ coordinates of $y-x$. So those of the orders $1,\ldots,k$ are $0$ at $t=0$. The partial derivatives of order $k+1$ are bounded on the compact set $Q$. So there is $A'$, independent of $x$ and $y$, with $|g^{(k+1)}(t)|\le A'|y-x|^{k+1}$ for $t\in[0,1]$. By [[ana.deriv.taylor]] $|g(1)-g(0)|\le A'|y-x|^{k+1}$. Add this over the $n$ coordinates.
+
+  *Step 2.* The set $f(C\cap Q)$ has measure $0$. Cut $Q$ into $\nu^m$ cubes with side $\frac s\nu$. Two points of such a cube have at most the distance $\frac{s\sqrt m}\nu$. If the cube contains a point $x\in C$, the first step says that its image lies in the cube with the centre $f(x)$ and the side $2A\bigl(\frac{s\sqrt m}\nu\bigr)^{k+1}$. The sum of the volumes of these cubes is at most
+  $$\nu^m(2A)^n\Bigl(\frac{s\sqrt m}\nu\Bigr)^{(k+1)n}=(2A)^n(s\sqrt m)^{(k+1)n}\,\nu^{m-(k+1)n}.$$
+  As $(k+1)n>m$, this tends to $0$ for $\nu\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.flat-points
+requires:
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: It bounds the change of the map near a point where the first derivatives vanish.
+- atom: ana.contract.compact
+  capability: apply
+  reason: A continuous function on a closed cube is bounded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a number $A$ with $|f(y)-f(x)|\le A|y-x|^{k+1}$ for all $x\in C\cap Q$ and $y\in Q$.
+  title: The bound of order $k+1$
+- id: s2
+  output: The set $f(C\cap Q)$ has measure $0$.
+  title: Add the volumes
+  after:
+  - s1
+hypotheses:
+- hypothesis: $(k+1)n>m$
+  used_in:
+  - s2
+- hypothesis: $f$ is smooth
+  used_in:
+  - s1

@@ -1,0 +1,76 @@
+id: geo.manifolds.one-manifolds-boundary.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Remove the ends and put them back
+gist: Without its boundary points the manifold is an open interval, and each boundary point sits at a finite end
+  of it.
+body: |-
+  *The idea*
+
+  The points that are not on the boundary form an open interval. A boundary point can only be at an end of it, because otherwise two points of $M$ could not be separated.
+
+  *The argument*
+
+  Let $M^\circ=M\setminus\partial M$.
+
+  *Step 1.* The set $M^\circ$ is a connected manifold without boundary, not empty and not compact, so it is diffeomorphic to $\mathbb R$. Each $p\in\partial M$ has an open neighbourhood $W_p$ with a chart onto an interval $[0,\delta)$ that sends $p$ to $0$. Then $W_p\setminus\{p\}$ is a connected part of $M^\circ$. So $M^\circ$ is not empty, and $p$ lies in its closure. If $M^\circ$ were compact, it would be closed in $M$ and contain $p$. Suppose that $M^\circ$ is the union of two disjoint nonempty open sets $A$ and $B$. Each $W_p\setminus\{p\}$ lies in one of them. Add to $A$ and to $B$ those $p\in\partial M$ for which it lies in $A$ or in $B$. This gives two disjoint nonempty open sets with the union $M$, but $M$ is connected. So $M^\circ$ is connected. Now use [[geo.manifolds.one-manifolds]].
+
+  *Step 2.* There are a diffeomorphism $\gamma$ from an open interval $(\alpha,\beta)$ to $M^\circ$ and for each $p\in\partial M$ a finite end $e\in\{\alpha,\beta\}$ and a chart $\sigma$ around $p$ onto an interval $[0,\delta)$ with $\sigma(p)=0$ and $\sigma(\gamma(t))=|t-e|$ for $|t-e|<\delta$. Different points $p$ belong to different ends. As in the case without boundary, a smooth partition of unity $(\rho_i)$ subordinate to the domains of charts $\varphi_i$ defines the length $|v|$ of a tangent vector at $x$ by $|v|^2=\sum_i\rho_i(x)(D\varphi_i(x)v)^2$. Integration of the length in a chart around $p$ gives a chart $\sigma$ onto some $[0,\delta)$ with $\sigma(p)=0$ and $|v|=|D\sigma(x)v|$. In the same way a diffeomorphism $\mathbb R\to M^\circ$ becomes, with the length of the path as the new parameter, a diffeomorphism $\gamma:(\alpha,\beta)\to M^\circ$ with $|\gamma'|=1$.
+
+  Let $W$ be the domain of $\sigma$. The set $\gamma^{-1}(W\setminus\{p\})$ is an open interval $(\alpha',\beta')\subseteq(\alpha,\beta)$, and on it $(\sigma\circ\gamma)'$ is constant with the value $1$ or $-1$. So $\sigma\circ\gamma$ maps it onto $(0,\delta)$ either as $t\mapsto t-\alpha'$ or as $t\mapsto\beta'-t$. In the first case $\gamma(t)\to p$ for $t\to\alpha'$. If $\alpha'>\alpha$, then also $\gamma(t)\to\gamma(\alpha')\in M^\circ$. But limits in a Hausdorff space are unique, so $\alpha'=\alpha$. In the second case $\beta'=\beta$ in the same way. This is the claim with $e=\alpha$ or $e=\beta$. The point $p$ is the limit of $\gamma(t)$ for $t\to e$, so $e$ belongs to no other boundary point.
+
+  *Step 3.* If $M$ is compact, it is diffeomorphic to $[0,1]$, and otherwise to $[0,1)$. Let $J$ be the interval $(\alpha,\beta)$ together with those ends that belong to a boundary point. Extend $\gamma$ to $J$ by these points. This is a bijection $J\to M$, and in the charts $\sigma$ it is $t\mapsto|t-e|$. So it is a diffeomorphism. After $t\mapsto-t$, if necessary, $\alpha\in J$. If $\beta\in J$ too, then $J=[\alpha,\beta]$ is diffeomorphic to $[0,1]$ by an affine map, and $M$ is compact. If $\beta\notin J$, then $J=[\alpha,\beta)$ is not compact. It is diffeomorphic to $[0,1)$ by an affine map if $\beta<\infty$, and by $t\mapsto\frac{t-\alpha}{1+t-\alpha}$ if $\beta=\infty$.
+
+  *Step 4.* A compact manifold with boundary of dimension $1$ has an even number of boundary points. Each component is open, because the charts have connected neighbourhoods. As the manifold is compact, there are finitely many components, and each is compact. By the third step a component with nonempty boundary has exactly two boundary points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.manifolds.one-manifolds-boundary
+requires:
+- atom: geo.manifolds.one-manifolds
+  capability: apply
+  reason: The inner part is a connected manifold without boundary and not compact, so it is a line.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It gives lengths of tangent vectors on a manifold with boundary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $M^\circ$ is a connected manifold without boundary, not empty and not compact, so it is diffeomorphic
+    to $\mathbb R$.
+  title: The inner part is a line
+- id: s2
+  output: There are a diffeomorphism $\gamma$ from an open interval $(\alpha,\beta)$ to $M^\circ$ and for each $p\in\partial
+    M$ a finite end $e\in\{\alpha,\beta\}$ and a chart $\sigma$ around $p$ onto an interval $[0,\delta)$ with $\sigma(p)=0$
+    and $\sigma(\gamma(t))=|t-e|$ for $|t-e|<\delta$.
+  title: Each boundary point closes one end
+  after:
+  - s1
+- id: s3
+  output: If $M$ is compact, it is diffeomorphic to $[0,1]$, and otherwise to $[0,1)$.
+  title: Put the ends back
+  after:
+  - s2
+- id: s4
+  output: A compact manifold with boundary of dimension $1$ has an even number of boundary points.
+  title: The parity
+  after:
+  - s3
+hypotheses:
+- hypothesis: $M$ is connected
+  used_in:
+  - s1
+- hypothesis: $M$ is Hausdorff
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\partial M\ne\varnothing$
+  used_in:
+  - s1
+  - s3

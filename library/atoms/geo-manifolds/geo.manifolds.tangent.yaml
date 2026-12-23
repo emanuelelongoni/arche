@@ -1,0 +1,47 @@
+id: geo.manifolds.tangent
+kind: definition
+cluster: geo-manifolds
+status: draft
+title: Tangent vectors, regular points and embeddings
+gist: The derivative of a smooth map between manifolds, and the names for the cases in which it is injective or
+  surjective.
+body: |-
+  *Tangent vectors*
+
+  Let $M$ be a manifold of dimension $m$ and $p\in M$. Consider smooth curves $\gamma:(-\varepsilon,\varepsilon)\to M$ with $\gamma(0)=p$. Two of them are equivalent if $(\varphi\circ\gamma)'(0)$ is the same for both in a chart $\varphi$ around $p$. By the chain rule it is then the same in every chart. A *tangent vector* at $p$ is a class of such curves. The class of $\gamma$ is written $\gamma'(0)$. The map $\gamma'(0)\mapsto(\varphi\circ\gamma)'(0)$ is a bijection from the set $T_pM$ of tangent vectors to $\mathbb R^m$. It makes $T_pM$ a vector space of dimension $m$. Another chart gives the same vector space, since the two bijections differ by an invertible matrix.
+
+  *The derivative*
+
+  A smooth map $f:M\to N$ has at $p$ the *derivative*
+  $$Df(p):T_pM\to T_{f(p)}N,\qquad\gamma'(0)\mapsto(f\circ\gamma)'(0).$$
+  In charts it is the linear map with the matrix of the partial derivatives. So it is linear, and $D(g\circ f)(p)=Dg(f(p))\,Df(p)$. For a submanifold $L\subseteq M$ the space $T_pL$ is a subspace of $T_pM$. For an open set $U\subseteq\mathbb R^m$ we have $T_pU=\mathbb R^m$.
+
+  *Names*
+
+  Let $f:M\to N$ be smooth.
+
+  (a) A point $p\in M$ is *regular* if $Df(p)$ is surjective. Otherwise it is *critical*.
+
+  (b) A point $y\in N$ is a *regular value* if all points of $f^{-1}(y)$ are regular. Otherwise it is a *critical value*. So a point that is not in $f(M)$ is a regular value.
+
+  (c) $f$ is a *submersion* if every $Df(p)$ is surjective, and an *immersion* if every $Df(p)$ is injective.
+
+  (d) $f$ is an *embedding* if it is an immersion and a homeomorphism from $M$ onto $f(M)$ with the topology of a subspace of $N$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know submanifolds and diffeomorphisms.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: In charts the derivative of a smooth map is the total derivative, with its chain rule.
+parts:
+- id: tangent-vectors
+  title: Tangent vectors
+- id: the-derivative
+  title: The derivative
+- id: names
+  title: Names

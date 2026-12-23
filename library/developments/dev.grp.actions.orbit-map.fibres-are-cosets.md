@@ -1,200 +1,204 @@
 ---
 id: dev.grp.actions.orbit-map.fibres-are-cosets
-title: Why are the fibres of an orbit map cosets?
+title: How many elements of a group carry one point to another?
 status: draft
+commission: reading 3 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.orbit-map.fibres-are-cosets/checks/
-proof_structure: dev.grp.actions.orbit-map.fibres-are-cosets/proof-structure.yaml
-purpose: >-
-  For a reader who knows Lagrange's theorem as a statement about the map g ↦ gH and has met the
-  definition of an action: the non-empty fibres of the map g ↦ g·x are the left cosets of the stabiliser, although nothing
-  requires the map to be a homomorphism. That gives a bijection first and a count second. Lagrange's theorem is
-  recovered from the count in two ways, and the reader is told which theorem rests on which.
+mathematics: dev.grp.actions.orbit-map.fibres-are-cosets/mathematics.yaml
 assumes:
   - {atom: grp.actions.action, capability: read}
-  - {atom: grp.cosets.index, capability: read}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.lagrange, capability: state}
+  - {atom: grp.homs.fibres-of-homomorphism, capability: read}
 ---
 
-Lagrange's theorem can be read as a statement about a map. Send each element $g$ of a group $G$ to its coset $gH$. The elements sent to one coset are the members of that coset; each coset is $H$ moved by a translation; and so $G$ is cut into pieces of one size. In that reading nothing had to be discovered about the pieces. The subgroup $H$ was given in advance, and the pieces were its cosets by definition.
-
-Now let $G$ act on a set $X$, and fix a point $x$ of $X$. There is again a map out of $G$: send $g$ to the point $g \cdot x$. This time no subgroup has been named. Nor is there a kernel to turn to: an action asks nothing of $X$ but that it be a set, so in general the target has no multiplication and the question whether the map is a homomorphism cannot even be put. The map has fibres all the same, and we can ask what they are: *which elements of $G$ send $x$ to the same place?*
-
-Before any theory, look at one case.
-
-::atom grp.actions.natural-action-s3
+Take the six permutations of $1, 2, 3$, and ask each of them one thing only: where does it send $1$?
 
 ::check check-01
 
-Three piles of two. The pile over $1$ is a subgroup, the set of permutations that leave $1$ alone. The other two piles are not subgroups, since neither contains $e$. But they have the size of the first, and that is the thing to be explained. If the piles had come out with sizes $3$, $2$ and $1$, nothing in the definition of an action would have been visibly contradicted.
+[Three piles of two][^piles]. The pile over $1$ is a subgroup: it consists of $e$ and $(2\,3)$, the permutations that leave $1$ where it is. The other two are not subgroups, since neither contains $e$. And yet they are as large as the first.
 
-The explanation will be that the piles are the left cosets of the first pile. (A pile may also be empty: if no element sends $x$ to $y$, there is nothing over $y$. Throughout, what is said about the fibres of this map concerns the non-empty ones, those over the points that $x$ can reach.) Once that is known, two things follow in a fixed order. First a bijection, between the points that $x$ can reach and the cosets of a subgroup, which holds in every group and counts nothing. Then, for a finite group, a count. With the count in hand we shall return to Lagrange's theorem, find it inside the new theorem in two different ways, and settle which of the two theorems is entitled to be used in the proof of the other.
+[^piles]: ![piles]
+  The six permutations, each above the point to which it sends $1$.
 
-## 1. The map and its fibres
+:::pause
+Is this an accident? Let any group move the points of a set about, and fix a point $x$. Must every place be reached from $x$ by equally many elements of the group?
++++
+Not every place: some may not be reached at all, and then the number is $0$. We shall see that this is the only exception.
+:::
 
-The three things in play have names.
+## One solution gives them all
 
-::atom grp.actions.orbit
+Let $G$ be a group that [acts][^acts] on a set $X$. Take two points $x$ and $y$, and look for the elements $g$ with $g \cdot x = y$. There may be none. Suppose that we have two of them, $g$ and $h$. Both carry $x$ to $y$. What have they to do with each other?
 
-::atom grp.actions.stabiliser
-
-::atom grp.actions.stabiliser-is-subgroup
-
-In the example the orbit of $1$ is all of $\lbrace 1, 2, 3 \rbrace$, and the stabiliser of $1$ is $G_1 = \lbrace e, (2\,3) \rbrace$, the first pile. The map itself is the object of study, so it should have a name too.
-
-::atom grp.actions.orbit-map
-
-The piles of the example are the fibres of $\omega_1$. The definition records three facts about the orbit map. The first two say that the orbit and the stabiliser are both read off it, as its image and as one of its fibres. The third, equivariance, looks like a formality. It is what the orbit map has in place of being a homomorphism, and section 3 will show that, with the group laws in $G$, it is enough.
-
-## 2. One solution gives all the others
-
-Fix a point $y$ of the orbit. The fibre over $y$ is the set of solutions $g$ of the equation $g \cdot x = y$. Suppose two solutions are in hand.
+[^acts]: Every element $g$ of $G$ moves each point $x$ to a point $g \cdot x$, so that $e \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$: the factor on the right moves first. Nothing more is asked of $X$. It is only a set.
 
 ::check check-02
 
-So two elements with the same effect on $x$ differ by something that has no effect on $x$. Turn this round. If one solution $h$ is known, every other solution $g$ can be written $g = hk$, where $k = h^{-1}g$ lies in the stabiliser; and anything of the form $hk$ with $k \in G_x$ is a solution, because $k$ acts first and leaves $x$ alone, and $h$ then carries it to $y$. That is the whole lemma.
+Go to $y$ by $g$ and come back by $h^{-1}$: the element $h^{-1}g$ leaves $x$ where it is. Elements that do so deserve a name.
 
-::atom grp.actions.transporter-is-coset
+:::atom grp.actions.stabiliser | The elements that leave a point alone
+Let $x$ be a point of $X$. The *stabiliser* of $x$ is
 
-::atom grp.actions.transporter-is-coset.proof-translate-back
+$$G_x = \lbrace k \in G : k \cdot x = x \rbrace .$$
 
-The proof uses both laws of an action, and it uses that $h$ has an inverse: $h^{-1}$ is applied to both sides of an equation, and then $h$ is applied to undo that. Keep the inverse in mind. Section 7 asks what happens without it.
+It is [a subgroup][^sub] of $G$.
+:::
+
+[^sub]: Do nothing, or make two such moves one after the other, or undo one of them: $x$ is still where it was.
+
+So put $k = h^{-1}g$. Then $g = hk$ with $k$ in $G_x$: [first make a move that leaves $x$ alone, then go by $h$][^detour]. This can be done with every $k$ in $G_x$, for $k$ does not move $x$, and $h$ then takes it to $y$. We have found all the solutions.
+
+[^detour]: ![detour]
+  To go from $x$ to $y$: once round at $x$, and then by $h$.
+
+:::atom grp.actions.transporter-is-coset | One solution gives them all
+Let $h \cdot x = y$. Then
+
+$$\lbrace g \in G : g \cdot x = y \rbrace = h\,G_x .$$
+:::
+
+If you have solved [linear equations][^linear], you know this habit: find one solution, and then ask what may be added to it.
+
+[^linear]: If $Av_0 = b$, the solutions of $Av = b$ are [the vectors $v_0 + k$ with $Ak = 0$](/atom/grp.actions.eg-linear-equation-as-a-torsor). This is not only a likeness. Let each $v$ in $K^n$ move the vectors $w$ of $K^m$, by $v \cdot w = Av + w$. This is an action of the additive group $K^n$. The solutions of $Av = b$ are what carries $0$ to $b$, and the $k$ with $Ak = 0$ are what leaves $0$ alone.
+
+How many solutions are there? The map $k \mapsto hk$ from $G_x$ to $hG_x$ is undone by $h^{-1}$, so there are as many as there are elements in $G_x$. This does not depend on $y$ any more. The number of elements that carry $x$ to a given place is either zero, or the number of those that leave $x$ alone.
+
+## Before going, or after arriving
+
+The permutations that send $1$ to $2$ are $(1\,2)$ and $(1\,2\,3)$. Let us describe them once more.
 
 ::check check-03
 
-Two things in that check deserve a word.
+The last answer is worth a thought. Instead of making a move that leaves $x$ alone and then going to $y$, one can go to $y$ first and then make a move that leaves $y$ alone. This gives every solution as well: if $g$ carries $x$ to $y$, then $gh^{-1}$ takes $y$ back to $x$ and on to $y$, and $g = (gh^{-1})\,h$.
 
-The first is that a fibre has as many names as it has members. By the coset criterion, any element of $hG_x$ may replace $h$. In the orbit picture this says that the lemma did not care *which* solution of $g \cdot x = y$ we started from.
+:::atom grp.actions.transporter-is-right-coset | Two descriptions of one set
+Let $h \cdot x = y$. The elements that carry $x$ to $y$ are
 
-The second is the option that failed, and the one beside it that did not. It is natural to expect the side not to matter, and the expectation has been recorded, with this very example as the witness against it.
+$$h\,G_x = G_y\,h .$$
+:::
 
-::atom tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+So what leaves $y$ alone is found from what leaves $x$ alone: [go back to $x$, make a move there, and return][^conjugate]. In a formula, $G_y = h\,G_x\,h^{-1}$. In particular two points have equally large stabilisers whenever one can be carried to the other.
 
-::atom tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+[^conjugate]: One says that these [two stabilisers are conjugate](/atom/grp.actions.stabilisers-conjugate). In $S_3$ take $h = (1\,2)$. From $G_1 = \lbrace e, (2\,3) \rbrace$ it makes $G_2 = \lbrace e, (1\,3) \rbrace$.
 
-So the fibre over $y$ is a left coset of the stabiliser of the point we start from and a right coset of the stabiliser of the point we arrive at. The second half can be seen directly: if $g \cdot x = y$ and $k$ fixes $y$, then $kg$ also carries $x$ to $y$. The two descriptions agree because the two stabilisers are related.
+## No homomorphism in sight
 
-::atom grp.actions.stabilisers-conjugate
+There is a well-known theorem of the same form. If $f$ is a homomorphism, then the elements at which $f$ takes one value form [a coset of its kernel](/atom/grp.homs.fibres-of-homomorphism). Did we only prove this again? (The *kernel* of $f$ consists of the elements that $f$ sends to $e$.)
 
-Indeed $g\,G_x = (g\,G_x\,g^{-1})\,g = G_{g \cdot x}\,g$. A fibre of the orbit map is thus moved about by one subgroup acting on its right and by another acting on its left, each of them carrying any member of the fibre to any other in exactly one way: for $u$ and $v$ in the fibre, $v = u\,(u^{-1}v)$ with $u^{-1}v \in G_x$, and $v = (vu^{-1})\,u$ with $vu^{-1} \in G_y$. Unless it is the fibre over $x$ itself, it has no member that could be called its identity. Sets of this kind recur throughout this group of developments and have a name, which is not needed here.
+The usual proof turns $f(a) = f(b)$ into $f(a^{-1}b) = e$. For this it has to multiply the values of $f$. Our values are points, and points cannot be multiplied. We multiplied in $G$ alone.
 
-## 3. Cosets without a homomorphism
+In fact the theorem on homomorphisms is a case of ours.
 
-You may know another theorem that says "the fibres are cosets". It concerns a homomorphism $f$ and its kernel, the set of elements that $f$ sends to the identity. The kernel is a *normal* subgroup: one whose left cosets are also its right cosets, $aN = Na$ for every $a$.
+:::atom grp.actions.homomorphism-as-orbit-map | A homomorphism seen as an action
+Let $f : G \to H$ be a homomorphism. Let $G$ act on the set $H$ by $g \cdot y = f(g)\,y$. Take as the point $x$ the identity $e$ of $H$. Then $g$ carries it to $f(g)$, and its stabiliser is the kernel of $f$.
+:::
 
-::atom grp.homs.fibres-of-homomorphism
+That this is an action is just what a homomorphism promises: $f(gh)\,y = f(g)\,f(h)\,y$. And the elements $g$ with $f(g) = y$ are those that carry $e$ to $y$. There are none, or they form a coset of the kernel.
 
-The two results look alike, and it is worth being exact about the difference, because the orbit map is the more general of the two and not the other way about.
+:::pause
+Does it go the other way as well? Fix a point $x$ and look at the map $g \mapsto g \cdot x$. Is it always a homomorphism, if the points are multiplied in a suitable way?
++++
+No. A kernel is a normal subgroup, and the stabiliser of a point need not be one. In $S_3$ the stabiliser of $1$ contains $(2\,3)$ but not $(1\,2)(2\,3)(1\,2)^{-1} = (1\,3)$. So no multiplication of the points $1, 2, 3$ makes $g \mapsto g \cdot 1$ a homomorphism.
+:::
 
-For a homomorphism $f$ the non-empty fibres are cosets of the kernel, the kernel is a normal subgroup, and each such fibre is a left coset and a right coset at once. The proof turns $f(a) = f(b)$ into $f(a^{-1}b) = e$, and that step multiplies in the target. An action supplies no multiplication on its target and no identity element to compare with. The stabiliser $G_x$ takes the place of the kernel. It need not be normal, and then the non-empty fibres, which are left cosets of it, need not be right cosets of it, as the check in $S_3$ showed. (The fibre over $x$ itself is $G_x$, a left and a right coset of $G_x$ in every case; and when $G_x$ happens to be normal, every non-empty fibre is both.)
-
-What takes the place of $f(a^{-1}b) = f(a)^{-1}f(b)$ is the third fact in the definition of the orbit map, $\omega_x(hg) = h \cdot \omega_x(g)$, together with the value $\omega_x(e) = x$, which is the first law of an action. If $\omega_x(g) = \omega_x(h)$, then
-
-$$\omega_x(h^{-1}g) = h^{-1} \cdot \omega_x(g) = h^{-1} \cdot \omega_x(h) = \omega_x(h^{-1}h) = \omega_x(e) = x ,$$
-
-and this is the proof of the lemma again, written with $\omega_x$. It multiplies and inverts in $G$ only. Nothing is multiplied in $X$.
-
-A homomorphism is a special case. If $f \colon G \to H$ is a homomorphism, let $G$ act on the set $H$ by $g \cdot y = f(g)\,y$. This is an action, because $f(e) = e$ and $f(gg') = f(g)f(g')$. Its orbit map at the point $e$ of $H$ is $g \mapsto f(g)\,e = f(g)$, which is $f$ itself, and the stabiliser of $e$ is $\lbrace g : f(g) = e \rbrace = \ker f$. So the theorem on the fibres of a homomorphism is the lemma on transporters for this action. Nothing passes in the other direction: an orbit map whose stabiliser is not normal has fibres that are not the fibres of any homomorphism out of $G$.
-
-The target of an orbit map may happen to be a group, then, and the orbit map may or may not respect that structure. When it does not, its non-empty fibres are cosets all the same. Here is the standard example.
+It can even happen that the points are elements of a group and the map pays no attention to its multiplication.
 
 ::check check-04
 
-::atom tech.fibres-are-cosets
+## A place for each coset
 
-The technique names the two cases together. Of the two, the orbit map is the one to remember, since a count by cosets is available whenever a group acts, whether or not anything in sight is a homomorphism.
+So far we have looked at one place $y$. Now take all of them together. Each element of $G$ lies in exactly one pile, the one over the place to which it carries $x$. There is one pile for each place that $x$ can reach. These places form the [*orbit*](/atom/grp.actions.orbit) of $x$, written $G \cdot x$. (If it is all of $X$, the action is called [*transitive*](/atom/grp.actions.transitive-action).) And the piles are the cosets of $G_x$: all of them, because the coset $gG_x$ is the pile over $g \cdot x$.
 
-## 4. A bijection first
-
-The lemma says what one fibre is. Now take all the fibres together. Every element of $G$ lies in exactly one of them, the one over the point it sends $x$ to. There is one non-empty fibre for each point of the orbit, and each is a left coset of $G_x$. Two elements lie in the same fibre exactly when they lie in the same coset. So the non-empty fibres are precisely the left cosets of $G_x$, *all* of them, and each coset has been labelled by a point of the orbit.
-
-::atom grp.actions.orbit-stabiliser-bijection
-
-The proof is the previous paragraph made careful. A map defined on cosets by a formula in a representative has to be shown not to depend on the representative, and the three things to be verified each use a different part of what we know.
+So there should be a map that sends each coset to a place. To define it, we take an element $g$ of the coset and go to $g \cdot x$. But a coset may have many elements, and each of them must lead to the same place.
 
 ::check check-05
 
-::atom grp.actions.orbit-stabiliser.proof-coset-bijection
+We know all three. Two elements $g$ and $h$ carry $x$ to the same place exactly when $g$ lies in $hG_x$, that is, when they lie in one coset. So the coset determines the place, and different cosets have different places. Every place in the orbit is $g \cdot x$ for some $g$, because that is what the orbit is.
 
-Nothing was counted, and nothing was assumed finite. The theorem is a statement about two sets, and it holds for the group of all rotations of a sphere acting on the sphere as well as for $S_3$ acting on three points. The next example is of this kind.
+:::atom grp.actions.orbit-stabiliser-bijection | A place for each coset
+The rule
 
-::atom grp.actions.eg-translations-of-the-line
+$$g\,G_x \longmapsto g \cdot x$$
 
-The bijection concerns the image of the orbit map. There is a companion fact about its domain. All the non-empty fibres are in bijection with the one set $G_x$: by the lemma the fibre over $y$ is $hG_x$ for any $h$ with $h \cdot x = y$, and $k \mapsto hk$ is a bijection from $G_x$ to $hG_x$. The general principle for a map with this property was stated in the development on Lagrange's theorem and applies here word for word.
+is a bijection from the cosets of $G_x$ to the orbit of $x$.
+:::
 
-::atom grp.order.uniform-fibres
+Nothing has been counted, and nothing need be finite. Let every real number $t$ turn a circle, by $t$ full turns. Every point can be carried to every other. The turn by $t$ leaves a point where it is exactly when $t$ is a whole number. So, once a point $x$ is chosen, the points of the circle correspond to the cosets of $\mathbb{Z}$: to the coset $t + \mathbb{Z}$ belongs the point $t \cdot x$.
 
-For the orbit map, part 1 reads as follows. Choose for each point $y$ of the orbit one element $h_y$ with $h_y \cdot x = y$. Then
+If $G$ is finite, we may count. Its $|G|$ elements lie in $|G \cdot x|$ piles, and each pile has $|G_x|$ elements.
 
-$$G \longrightarrow (G \cdot x) \times G_x, \qquad g \longmapsto \bigl(g \cdot x,\ h_{g \cdot x}^{-1}\, g\bigr)$$
+:::atom grp.actions.orbit-stabiliser-finite-count | The count
+Let $G$ be finite. Then
 
-is a bijection: an element of $G$ is known when we know where it sends $x$ and by which element of the stabiliser it differs from the chosen $h_y$. The choice of the $h_y$ is a choice of one representative in each left coset of $G_x$, which is a transversal; and as with a transversal, a different choice gives a different bijection, and nothing in the action prefers one.
-
-## 5. A count second
-
-If $G$ is finite, sets in bijection have the same number of elements, and the two bijections of the last section each give a number.
-
-::atom grp.actions.orbit-stabiliser-index
-
-::atom grp.actions.orbit-stabiliser-finite-count
-
-There are two ways to reach the second formula, and they differ in what they lean on. The first is part 2 of the principle on uniform fibres, applied to $f = \omega_x$ with $m = |G_x|$. Written out for this map, it is the following proof.
-
-::atom grp.actions.orbit-stabiliser.proof-count-fibres
-
-The second way goes through the image. The orbit has as many points as $G_x$ has cosets, and how the number of cosets of a subgroup is related to the order of the group is a thing we already know.
-
-::atom grp.actions.orbit-stabiliser.proof-coset-bijection-count
-
-The second proof cites Lagrange's theorem and the first does not. That difference is the subject of the next section. First, the formula should be used. Its commonest use is to find the order of a group that is given by what it does and not by a list of its elements: let it act, count an orbit, and find one stabiliser.
+$$|G| = |G \cdot x| \cdot |G_x| .$$
+:::
 
 ::check check-06
 
+The formula is just as useful in the other direction. Often a group is given by what it does, and one does not know how many elements it has. But one can see where a point goes, and what leaves it alone.
+
 ::problem x.grp.actions.orbit-stabiliser.03
 
-One caution. The formula is about one point at a time. The non-empty fibres of one orbit map $\omega_x$ are uniform; nothing has been said about different points having stabilisers of the same size, and they need not.
+One warning. In all this the point $x$ was fixed. Take [a square of nine cells and turn it by quarter turns][^grid]. The cell in the middle is left alone by all four turns, and a cell in a corner only by $e$. If one of two points cannot be carried to the other, nothing makes their stabilisers equally large.
 
-::atom grp.actions.eg-grid-under-quarter-turns
+[^grid]: ![grid]
+  Three orbits. The middle is one place, left alone by four turns: $4 = 1 \cdot 4$. The corners are four places, each left alone by one turn: $4 = 4 \cdot 1$. So are the other four cells. This is [the grid under quarter turns](/atom/grp.actions.eg-grid-under-quarter-turns).
 
-## 6. Which theorem rests on which
+## An old count
 
-The count for a finite group, $|G| = |G \cdot x| \cdot |G_x|$, has the same shape as Lagrange's theorem, $|G| = [G : H] \cdot |H|$, and the second proof above used Lagrange's theorem to obtain it. It is natural to ask whether the dependence runs the other way as well. It does, twice over, and the reader should know both ways before deciding what may be assumed where.
-
-Given a subgroup $H$ of $G$, there are two actions in which $H$ shows itself.
+Now start with a subgroup $H$ of $G$, where no action is given. Is there one that $H$ belongs to? Here are two.
 
 ::check check-07
 
-In the first action the count reads $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, obtained as the count for a single orbit map: the map $g \mapsto gH$ with which this development began is the orbit map at the point $H$ of $G/H$, and its fibres are the cosets of $H$ because they are the cosets of a stabiliser. In the second action the count says that each right coset $Hg$ has $|H| \cdot 1$ elements. The orbits partition $G$, so adding up over them gives $|G| = r \cdot |H|$, where $r$ is the number of *right* cosets. Lagrange's theorem counts left cosets, and a development that has insisted on the side should not let this pass: inversion $g \mapsto g^{-1}$ carries the right coset $Hg$ onto the left coset $g^{-1}H$, and so matches the right cosets with the left cosets one to one. Hence $r = [G : H]$, and Lagrange's theorem follows.
+In the first action the elements that carry the point $H$ to the point $gH$ form the coset $gH$. And for a finite group the count says
 
-So each theorem can be deduced from the other, and a careless arrangement goes round in a circle. The matter is settled by looking at what each proof uses.
+$$|G| = [G : H] \cdot |H| .$$
 
-::atom grp.actions.lagrange-and-orbit-stabiliser-which-proves-which
+This is Lagrange's theorem. It counts a single orbit.
 
-To summarise what to carry away. The bijection of section 4 rests on neither theorem and involves no number. The count has one proof that uses Lagrange's theorem and one that does not. Whoever proves Lagrange's theorem by cutting $G$ into cosets may use it freely to count orbits; whoever wants to *derive* Lagrange's theorem from an action must count orbits by fibres. And under both theorems lies one fact, which each of the two fibre-counting proofs uses directly: a translate of a subgroup has as many elements as the subgroup.
+Did we go round in a circle? Our count went by piles: all of them are as large as $G_x$, because $k \mapsto hk$ can be undone. How many cosets there are, we did not ask. So Lagrange's theorem may be proved in this way.
 
-## 7. Where the inverses were spent
+There is another proof of the count. By the bijection there are as many places as cosets, and Lagrange's theorem says how many cosets there are. It is just as short. But whoever counts like this has used Lagrange's theorem, and cannot get it back from the count.
 
-One way to understand a proof is to remove a hypothesis it uses and ask two questions: which steps still work, and whether the conclusion survives, by this argument or another. The hypothesis to remove here is that elements of $G$ have inverses. A *monoid* is a set with an associative multiplication and an identity element, in which elements need not have inverses. The first form of the definition of an action, a map $(g, x) \mapsto g \cdot x$ satisfying the two laws (A1) and (A2), mentions no inverse and makes sense word for word for a monoid; so do the definitions of orbit and stabiliser. (The second form, a homomorphism into $\mathrm{Sym}(X)$, does not carry over as it stands, since an element of a monoid need not act by a bijection; the monoid of all maps from $X$ to itself has to replace $\mathrm{Sym}(X)$.) Does the count survive?
+::proofs two-ways
 
-Here is a small experiment. Let $X = \lbrace p, q, r \rbrace$, and let $M$ consist of three maps from $X$ to itself: the identity map $\mathrm{id}$, the constant map $c_q$ with value $q$, and the constant map $c_r$ with value $r$. Composing two of these gives one of the three again, so $M$ is a monoid under composition, and it acts on $X$ by applying the map.
+## What did we use?
+
+That the piles are equally large rests on inverses, at two places: when we went from two solutions $g$ and $h$ to $h^{-1}g$, and when we undid $k \mapsto hk$. What becomes of the piles if a move cannot be undone?
+
+Take the points $p, q, r$ and three maps: the identity, the map $c_q$ that sends every point to $q$, and the map $c_r$ that sends every point to $r$. Two of these maps, one after the other, always make one of the three again. (A set of maps that contains the identity and has this property is called a *monoid*.)
 
 ::check check-08
 
-::atom grp.actions.false-monoid-orbit-stabiliser
+[Two maps leave $q$ alone, and only one carries it to $r$][^monoid]. The evenness is gone.
 
-::atom grp.actions.false-monoid-orbit-stabiliser.witness
+[^monoid]: ![monoid]
+  Three maps, each above the point to which it sends $q$.
 
-The fibres of the orbit map still exist, and they still partition $M$. They no longer have one size. Two different things have gone wrong, and this example separates them. An arbitrary member $h$ of a fibre no longer gives the whole fibre as $hM_q$; and a translate $hM_q$ no longer has to be as large as $M_q$. To see exactly which parts of the argument were lost, take its assertions one at a time.
+Where did the argument break? Take its assertions one at a time.
 
 ::check check-09
 
-So the inverses were spent in two places: in passing from one solution to all of them, and in knowing that a translate of the stabiliser is as large as the stabiliser. The first is the lemma, the second is the fact that lay under both theorems in section 6. Everything else in the count is bookkeeping, and survives.
+:::atom grp.actions.false-monoid-orbit-stabiliser.witness | Moves that cannot be undone
+Let $M$ consist of the identity of $\lbrace p, q, r \rbrace$ and the constant maps $c_q$ and $c_r$. Both parts of the argument fail at $q$.
 
-A neighbouring theorem shows the same thing. The formula $|HK| = |H| \cdot |K| / |H \cap K|$, for finite subgroups $H$ and $K$ of a group, counts the fibres of the multiplication map $H \times K \to HK$, and its proof needs those fibres to have one size. For subsets that are not subgroups the fibres are still there, but nothing makes them uniform, and the formula can fail: in the integers modulo $5$ under addition, $H = K = \lbrace 0, 1 \rbrace$ gives the sums $0, 1, 1, 2$, with fibres of sizes $1$, $2$ and $1$, and $|H + K| = 3$ where the formula would give $4/2 = 2$. It can also happen to hold: $H = \lbrace 0, 1 \rbrace$ and $K = \lbrace 0, 2 \rbrace$ give four distinct sums. What is lost without the subgroup hypothesis is the reason, not always the conclusion. For subgroups, the reason cannot be that multiplication $H \times K \to G$ is a homomorphism, because it is one only when every element of $H$ commutes with every element of $K$. Whether it is an orbit map in disguise, so that its fibres are uniform for the reason given in this development, is a question taken up in the development on the ways of writing an element of $HK$.
+- From one solution one no longer gets all: the identity carries $q$ to $q$ as $c_q$ does, but it is not $c_q$ after some element of $M$ that leaves $q$ alone.
+- Different $k$ may give the same solution: $c_r$ after the identity and $c_r$ after $c_q$ are both $c_r$.
+:::
 
-## Work
+What is still true needs no way back: if $k$ leaves $x$ alone, then $hk$ carries $x$ to the same place as $h$.
 
-The first problem is a direct computation of an orbit and a stabiliser. The second asks for a count in which the action is not named, and finding it is the point. The third uses the count repeatedly to find the order of a family of groups. In the last, the group is abelian, and you should ask at each line where that is used.
+## What to take with you
+
+- To find all elements that carry $x$ to $y$, find one, and then find those that leave $x$ alone. Ask first whether there is any.
+- Cosets correspond to places in every group, finite or not. Only the count asks that the group be finite.
+- To count by cosets one needs a group that acts. One does not need a homomorphism.
+- To find the order of a group, let it act, and count one orbit and one stabiliser.
+
+## Problems
+
+In the second problem no action is named, and to find one is the point. (If $g$ is a permutation, then $ghg^{-1}$ is found by [replacing each entry in the cycles of $h$](/atom/grp.permutations.conjugation-relabels) by its image under $g$.) In the last the group is abelian: ask at each line where this is used.
 
 ::problem x.grp.actions.orbit-stabiliser.01
 

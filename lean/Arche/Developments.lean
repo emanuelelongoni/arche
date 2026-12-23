@@ -23,6 +23,8 @@ import Arche.Developments.OrbitMapFibres.Check06
 import Arche.Developments.OrbitMapFibres.Check07
 import Arche.Developments.OrbitMapFibres.Check08
 import Arche.Developments.OrbitMapFibres.Check09
+import Arche.Developments.OrbitMapFibres.Claim1
+import Arche.Developments.OrbitMapFibres.Claim2
 import Arche.Developments.ProductFormulaSize.Check01
 import Arche.Developments.ProductFormulaSize.Check02
 import Arche.Developments.ProductFormulaSize.Check03

@@ -5,7 +5,7 @@ about:
 capability: recognise
 form: choice
 question: |-
-  In $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$, write $G_1 = \lbrace e, (2\,3) \rbrace$ and $G_2 = \lbrace e, (1\,3) \rbrace$ for the stabilisers of $1$ and of $2$. The fibre of $\omega_1$ over $2$, found in the first check, is $\lbrace (1\,2),\ (1\,2\,3) \rbrace$. Select every set below that is equal to this fibre. Products are composed from right to left.
+  In $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$, write $G_1 = \lbrace e, (2\,3) \rbrace$ and $G_2 = \lbrace e, (1\,3) \rbrace$ for the stabilisers of $1$ and of $2$. The permutations that send $1$ to $2$ form the set $P = \lbrace (1\,2),\ (1\,2\,3) \rbrace$. Select every set below that is equal to $P$. Products are composed from right to left.
 choice:
   multiple: true
   options:
@@ -15,9 +15,9 @@ choice:
   - "the right coset $G_2\\,(1\\,2)$"
   answer: [0, 1, 3]
 explanation: |-
-  $(1\,2)\,G_1 = \lbrace (1\,2),\ (1\,2)(2\,3) \rbrace = \lbrace (1\,2), (1\,2\,3) \rbrace$, as the lemma says with $h = (1\,2)$. The lemma equally allows $h = (1\,2\,3)$, the other element sending $1$ to $2$, and $(1\,2\,3)\,G_1 = \lbrace (1\,2\,3),\ (1\,2\,3)(2\,3) \rbrace = \lbrace (1\,2\,3), (1\,2) \rbrace$ is the same set.
+  $(1\,2)\,G_1 = \lbrace (1\,2),\ (1\,2)(2\,3) \rbrace = \lbrace (1\,2), (1\,2\,3) \rbrace$, as we found with $h = (1\,2)$. We might as well have begun with $h = (1\,2\,3)$, the other element that sends $1$ to $2$, and $(1\,2\,3)\,G_1 = \lbrace (1\,2\,3),\ (1\,2\,3)(2\,3) \rbrace = \lbrace (1\,2\,3), (1\,2) \rbrace$ is the same set.
 
-  The right coset $G_1\,(1\,2) = \lbrace (1\,2),\ (2\,3)(1\,2) \rbrace = \lbrace (1\,2), (1\,3\,2) \rbrace$ is a different set: $(1\,3\,2)$ sends $1$ to $3$. But $G_2\,(1\,2) = \lbrace (1\,2),\ (1\,3)(1\,2) \rbrace = \lbrace (1\,2), (1\,2\,3) \rbrace$ is the fibre again. The fibre is a left coset of the stabiliser of the point of departure and a right coset of the stabiliser of the point of arrival.
+  The right coset $G_1\,(1\,2) = \lbrace (1\,2),\ (2\,3)(1\,2) \rbrace = \lbrace (1\,2), (1\,3\,2) \rbrace$ is a different set: $(1\,3\,2)$ sends $1$ to $3$. But $G_2\,(1\,2) = \lbrace (1\,2),\ (1\,3)(1\,2) \rbrace = \lbrace (1\,2), (1\,2\,3) \rbrace$ is $P$ again. So $P$ is a left coset of the stabiliser of the point where we start, and a right coset of the stabiliser of the point where we arrive.
 lean:
   path: lean/Arche/Developments/OrbitMapFibres/Check03.lean
   declaration: Arche.Developments.OrbitMapFibres.Check03.certificate

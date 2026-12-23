@@ -1,0 +1,35 @@
+alt: >-
+  Two proofs of one count, on one ground. The ground: what carries x to y is a coset hG_x, and it is as
+  large as G_x. The proof by piles, on the left: each of the |G·x| piles has |G_x| elements. The proof by
+  cosets, on the right: the places correspond to the cosets of G_x, and Lagrange's theorem for G_x gives the
+  number of cosets. Each of the two, by itself, gives |G| = |G·x| · |G_x|.
+caption: 'Two proofs of the count. Either way up is enough. The way on the right goes through Lagrange''s theorem.'
+height: {wide: 520, narrow: 560}
+ground: {wide: 384, narrow: 424}
+rooms:
+  goal:
+    text: '$|G| = |G \cdot x| \cdot |G_x|$'
+    wide: [50, 50, 38, 78]
+    narrow: [50, 46, 66, 70]
+    tone: goal
+  piles:
+    text: 'Each of the<br>$|G \cdot x|$ piles has<br>$|G_x|$ elements'
+    wide: [24, 230, 32, 108]
+    narrow: [24, 236, 42, 108]
+  cosets:
+    text: 'There are $|G \cdot x|$ cosets.<br>*Lagrange''s theorem* counts<br>their elements'
+    wide: [76, 230, 40, 108]
+    narrow: [74, 236, 50, 108]
+  coset:
+    text: 'What carries $x$ to $y$ is a coset $hG_x$,<br>and it is as large as $G_x$'
+    wide: [50, 440, 56, 92]
+    narrow: [50, 484, 84, 92]
+    tone: ground
+struts:
+  - [piles, goal, 14, -20]
+  - [cosets, goal, 14, 20]
+  - [coset, piles, 14, -20]
+  - [coset, cosets, 14, 20]
+routes:
+  - {text: by piles, wide: [22, 130], narrow: [14, 132]}
+  - {text: by cosets, wide: [78, 130], narrow: [86, 132]}

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By irreducibility there is a cycle. Call a cycle *simple* if $i_1,\ldots,i_k$ are different. There are finitely many simple cycles. Let $\lambda$ be the smallest mean of a simple cycle. Every cycle has at least the mean $\lambda$, by induction on its length: if it is not simple, some $i_g=i_h$ with $1\le g<h\le k$. The part from $i_g$ to $i_h$ is a cycle of the length $h-g<k$. If one leaves it out, a cycle of the length $k-(h-g)$ remains, and $1\le k-(h-g)<k$. Both have at least the mean $\lambda$, and the mean of the whole cycle lies between their means.
+  *Step 1.* Part (a) holds. By irreducibility there is a cycle. Call a cycle *simple* if $i_1,\ldots,i_k$ are different. A cycle of the smallest possible length is simple, because a repetition would allow one to leave out a part. And there are finitely many simple cycles. Let $\lambda$ be the smallest mean of a simple cycle. Every cycle has at least the mean $\lambda$, by induction on its length: if it is not simple, some $i_g=i_h$ with $1\le g<h\le k$. The part from $i_g$ to $i_h$ is a cycle of the length $h-g<k$. If one leaves it out, a cycle of the length $k-(h-g)$ remains, and $1\le k-(h-g)<k$. Both have at least the mean $\lambda$, and the mean of the whole cycle lies between their means.
 
   *Step 2.* Let $\lambda=0$, and let $c$ lie on a cycle of weight $0$; then for each $i$ there is a smallest weight $x_i\in\mathbb R$ of a path from $i$ to $c$. There is a path from $i$ to $c$. If a path has a length greater than $n$, then $i_g=i_h$ for some $1\le g<h$. If one leaves out the part from $i_g$ to $i_h$, which is a cycle with a weight of at least $0$, the weight does not increase, and a path of a length of at least $1$ is left. So it is enough to consider the finitely many paths of a length of at most $n$.
 
@@ -54,4 +54,13 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/TropicalGeometry/Eigenvalue.lean
+  declaration: Arche.Lessons.TropicalGeometry.Eigenvalue.eigenvalue
+  scope: 'For an irreducible matrix over ℝ ∪ {∞} with n ≥ 1 rows, all three parts: a smallest mean λ of a cycle,
+    a real eigenvector for λ, and the uniqueness of the eigenvalue together with the finiteness of all entries of
+    an eigenvector. The four steps are followed: simple cycles and cutting out a cycle, shortest paths of a length
+    at most n, the reduction to λ = 0 with a zero cycle at c, and the choice function φ. A path of the length k
+    is a sequence of places of which the terms 0, …, k are used.'

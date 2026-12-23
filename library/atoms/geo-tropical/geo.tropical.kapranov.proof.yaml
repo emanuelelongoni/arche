@@ -74,7 +74,21 @@ hypotheses:
   - s2
   - s3
   - s4
+  - s5
+- hypothesis: $F$ is not the zero polynomial.
+  used_in:
+  - s1
+  - s3
+  - s5
 - hypothesis: The value group is not $\{0\}$.
   used_in:
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/TropicalGeometry/Kapranov.lean
+  declaration: Arche.Lessons.TropicalGeometry.Kapranov.kapranov
+  scope: Both parts, for every nonzero polynomial in at least one variable over an algebraically closed field with
+    a real valuation whose value group is not {0}. The five steps are followed; that the residue field is infinite
+    and that the value group is a dense rational subspace of ℝ are proved from the hypotheses. In Step 5 the elimination
+    is replaced by a ℚ-linear projection of ℝ onto the value group, which gives w_0, and the rational vectors b_j
+    are the coordinates of w - w_0 in a ℚ-basis of the space spanned by them.

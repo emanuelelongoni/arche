@@ -1,0 +1,33 @@
+id: top.dynamics.eg-attractors
+kind: example
+cluster: top-dynamics
+status: draft
+title: Familiar attractors
+gist: The Cantor set, an interval and a triangle full of holes are attractors of a few simple maps.
+body: |-
+  *The Cantor set*
+
+  For $f_1(x)=\frac x3$ and $f_2(x)=\frac{x+2}3$ on $\mathbb R$ the attractor is the Cantor set. The address $a$ belongs to the number $\sum_j\frac{2(a_j-1)}{3^j}$, whose digits in base $3$ are $0$ and $2$.
+
+  *An interval*
+
+  For $f_1(x)=\frac x2$ and $f_2(x)=\frac{x+1}2$ it is $[0,1]$, because $[0,1]=\bigl[0,\frac12\bigr]\cup\bigl[\frac12,1\bigr]$. The addresses are binary expansions. So some points have two addresses.
+
+  *Sierpiński's triangle*
+
+  Let $P_1,P_2,P_3$ be the corners of a triangle in the plane and $f_i(x)=\frac{x+P_i}2$. The attractor is contained in the triangle, and it does not meet the open triangle between the middles of the sides. The same holes appear in each of its three parts, of half the size.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.hutchinson
+  capability: apply
+  reason: Recognise a set by the equation that it satisfies.
+parts:
+- id: the-cantor-set
+  title: The Cantor set
+- id: an-interval
+  title: An interval
+- id: sierpi-ski-s-triangle
+  title: Sierpiński's triangle

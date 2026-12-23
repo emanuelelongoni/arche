@@ -1,0 +1,39 @@
+id: x.top.dynamics.three-cycles.solution
+kind: solution
+cluster: top-dynamics
+status: draft
+title: Compute with the tent
+gist: For the tent map the points are fractions with the denominators seven and nine.
+body: |-
+  *The answer*
+
+  There are six points in two orbits: $\sin^2\frac\pi7,\ \sin^2\frac{2\pi}7,\ \sin^2\frac{3\pi}7$ and $\sin^2\frac\pi9,\ \sin^2\frac{2\pi}9,\ \sin^2\frac{4\pi}9$.
+
+  *The argument*
+
+  *Step 1.* The tent map $\Lambda$ has the orbits $\frac27\mapsto\frac47\mapsto\frac67\mapsto\frac27$ and $\frac29\mapsto\frac49\mapsto\frac89\mapsto\frac29$. By [[top.dynamics.tent]] there are $8$ points with $\Lambda^3(x)=x$. Two of them are the fixed points $0$ and $\frac23$. So the six points above are all others.
+
+  *Step 2.* Apply $h(x)=\sin^2\frac{\pi x}2$ to these points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.top.dynamics.three-cycles
+requires:
+- atom: top.dynamics.tent
+  capability: apply
+  reason: Carry the points over to the parabola.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tent map $\Lambda$ has the orbits $\frac27\mapsto\frac47\mapsto\frac67\mapsto\frac27$ and $\frac29\mapsto\frac49\mapsto\frac89\mapsto\frac29$.
+  title: The tent map
+- id: s2
+  output: Apply $h(x)=\sin^2\frac{\pi x}2$ to these points.
+  title: The parabola
+  after:
+  - s1

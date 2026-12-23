@@ -1,0 +1,20 @@
+id: top.dynamics.rotation-number
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The rotation number
+gist: Every orientation preserving homeomorphism of the circle turns the circle by a certain angle on average.
+body: |-
+  Let $F:\mathbb R\to\mathbb R$ be continuous and strictly increasing with $F(x+1)=F(x)+1$. It gives a homeomorphism $f$ of the circle $\mathbb R/\mathbb Z$.
+
+  (a) The limit $\rho(F)=\lim_{n\to\infty}\frac{F^n(x)-x}n$ exists for every $x$ and does not depend on $x$. For an integer $m$ we have $\rho(F+m)=\rho(F)+m$. So $\rho(F)$ modulo $1$ depends only on $f$. It is called the *rotation number* of $f$.
+
+  (b) The number $\rho(F)$ is rational if and only if $f$ has a periodic point.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Know periodic points.

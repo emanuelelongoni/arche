@@ -1,0 +1,44 @@
+id: top.dynamics.minimal.proof-by-a-countable-base
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Remove one open set after another
+gist: In a metric space one can go through a list of open sets and avoid each of them if this is possible.
+body: |-
+  *The idea*
+
+  This is a proof of (a) for metric spaces. It needs no lemma of Zorn. The parts (b) and (c) are proved as in [[top.dynamics.minimal.proof-by-zorn]].
+
+  *The argument*
+
+  *Step 1.* There are nonempty closed invariant sets $X=F_0\supseteq F_1\supseteq\cdots$ such that for each $n\ge1$ either $F_n\cap U_n=\emptyset$ or every orbit that begins in $F_{n-1}$ meets $U_n$. Here $U_1,U_2,\ldots$ are open sets such that every open set of $X$ is a union of some of them. In a compact metric space they exist: take for each $k$ finitely many balls of radius $\frac1k$ that cover $X$. Let $F'$ be the set of all $x\in F_{n-1}$ whose orbit does not meet $U_n$. It is the intersection of $F_{n-1}$ with the closed sets $X\setminus T^{-j}(U_n)$. So it is closed, and it is invariant. If $F'\ne\emptyset$, let $F_n=F'$. Otherwise let $F_n=F_{n-1}$.
+
+  *Step 2.* The set $M=\bigcap F_n$ is minimal. It is not empty by compactness, and it is closed and invariant. Let $x\in M$, and let $U_n$ be a set of the list that meets $M$. Then $F_n\cap U_n\ne\emptyset$. So the orbit of $x$ meets $U_n$. So every orbit in $M$ is dense in $M$. Use part (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.minimal
+requires:
+- atom: top.dynamics.minimal.proof-by-zorn
+  capability: read
+  reason: Take over the two simple parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are nonempty closed invariant sets $X=F_0\supseteq F_1\supseteq\cdots$ such that for each $n\ge1$
+    either $F_n\cap U_n=\emptyset$ or every orbit that begins in $F_{n-1}$ meets $U_n$.
+  title: The construction
+- id: s2
+  output: The set $M=\bigcap F_n$ is minimal.
+  title: The result is minimal
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is a metric space.
+  used_in:
+  - s1

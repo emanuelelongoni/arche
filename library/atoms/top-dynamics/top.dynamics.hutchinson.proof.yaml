@@ -1,0 +1,50 @@
+id: top.dynamics.hutchinson.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Addresses
+gist: Each sequence of indices is the address of one point, and the points with addresses form the set.
+body: |-
+  *The idea*
+
+  The first member of an address says in which $f_i(K)$ the point lies, the second one says in which part of it, and so on.
+
+  *The argument*
+
+  *Step 1.* The limit $\pi(a)$ exists, does not depend on $x$, and depends continuously on $a$. Let $x_n=f_{a_1}\cdots f_{a_n}(x)$ and $c=\max_id(x,f_i(x))$. Then $d(x_n,x_{n+1})\le q^nc$. So $(x_n)$ is a Cauchy sequence, and $d(x_n,\pi(a))\le\frac{q^nc}{1-q}$. For another point $y$ we have $d(x_n,y_n)\le q^nd(x,y)$. If $a$ and $b$ agree at the first $n$ places, then $d(\pi(a),\pi(b))\le\frac{2q^nc}{1-q}$.
+
+  *Step 2.* The set $K$ of all $\pi(a)$ is compact, and $K=\bigcup f_i(K)$. By [[top.compact.countable-product]] the space of sequences is compact, and so is its image. As $f_i$ is continuous, $f_i(\pi(a))=\pi(i,a_1,a_2,\ldots)$. This gives both inclusions.
+
+  *Step 3.* If $K'$ is nonempty and compact with $K'=\bigcup f_i(K')$, then $K'=K$. Take $x\in K'$. Then all $f_{a_1}\cdots f_{a_n}(x)$ lie in $K'$. As $K'$ is closed, $\pi(a)\in K'$. So $K\subseteq K'$. Conversely let $y_0\in K'$. There are $a_1$ and $y_1\in K'$ with $y_0=f_{a_1}(y_1)$, then $a_2$ and $y_2\in K'$ with $y_1=f_{a_2}(y_2)$, and so on. So $y_0=f_{a_1}\cdots f_{a_n}(y_n)$. As $K'$ is bounded, $d\bigl(y_0,f_{a_1}\cdots f_{a_n}(x)\bigr)\le q^nd(y_n,x)\to0$. So $y_0=\pi(a)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.hutchinson
+requires:
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that the space of sequences is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The limit $\pi(a)$ exists, does not depend on $x$, and depends continuously on $a$.
+  title: The points with addresses
+- id: s2
+  output: The set $K$ of all $\pi(a)$ is compact, and $K=\bigcup f_i(K)$.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: If $K'$ is nonempty and compact with $K'=\bigcup f_i(K')$, then $K'=K$.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is complete.
+  used_in:
+  - s1

@@ -1,0 +1,39 @@
+id: top.dynamics.shift.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Numbers with two expansions
+gist: Two sequences give the same number only if one of them ends with zeros and the other one with ones.
+body: |-
+  *The idea*
+
+  Every real number has a binary expansion. The only failure of uniqueness is $0.0111\ldots=0.1000\ldots$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $a$ and $b$ agree at the first $m$ places, $\pi(a)$ and $\pi(b)$ have a distance of at most $2^{-m}$. We have $2\sum a_j2^{-j}=a_1+\sum a_{j+1}2^{-j}$.
+
+  *Step 2.* Part (b) holds. Let $a\ne b$ have the first difference at the place $n$, with $a_n=0$ and $b_n=1$. Then $\sum b_j2^{-j}-\sum a_j2^{-j}\ge2^{-n}-\sum_{j>n}2^{-j}=0$, with equality only if $a_j=1$ and $b_j=0$ for all $j>n$. The difference is at most $1$, with equality only for $a=(0,0,\ldots)$ and $b=(1,1,\ldots)$. So only the points $\frac k{2^n}$ have more than one preimage, and these have exactly two: one that ends with zeros and one that ends with ones.
+
+  *Step 3.* Part (c) holds, because $\sigma$ has two fixed points, the constant sequences, and $D$ has only the fixed point $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.shift
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A factor
+- id: s2
+  output: Part (b) holds.
+  title: Preimages
+- id: s3
+  output: Part (c) holds, because $\sigma$ has two fixed points, the constant sequences, and $D$ has only the fixed
+    point $0$.
+  title: Not conjugate

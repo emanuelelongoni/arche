@@ -1,0 +1,55 @@
+id: top.dynamics.multiple-recurrence.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Go backwards and choose again
+gist: Points are chosen one after another such that each new one visits the neighbourhoods of all old ones, and
+  two of them must be close.
+body: |-
+  *The idea*
+
+  This is a proof by Furstenberg and Weiss. Use induction on $k$, where $k=0$ is trivial. From points that return $k$ times one builds a point that returns $k+1$ times.
+
+  *The argument*
+
+  By [[top.dynamics.minimal]] $X$ contains a minimal set $M$ with $T(M)=M$. Replace $X$ by $M$. So let every orbit be dense in $X$. Let $k\ge0$, and let the claim hold for $k$ and all $\varepsilon>0$.
+
+  *Step 1.* For every nonempty open $U$ there are $y\in U$ and $n\ge1$ with $T^{in}(y)\in U$ for $1\le i\le k$. As every orbit meets $U$, the sets $T^{-j}(U)$ with $j\ge0$ cover $X$. By [[top.compact.lebesgue-number]] there is $\delta>0$ such that each ball of radius $\delta$ lies in one of them. Take $x$ and $n$ for this $\delta$ by the assumption. Then $x$ and all $T^{in}(x)$ lie in the same $T^{-j}(U)$. Take $y=T^j(x)$.
+
+  *Step 2.* For $\varepsilon>0$ there are points $x_0,x_1,\ldots$ and numbers $n_1,n_2,\ldots\ge1$ such that for all $l<j$ and $1\le i\le k+1$
+  $$d\bigl(T^{iN}(x_j),x_l\bigr)<\tfrac\varepsilon2\quad\text{with }N=n_{l+1}+\cdots+n_j.$$
+  Let $x_0$ be any point. Let $x_0,\ldots,x_j$ be found. By continuity there is an open set $U$ that contains $x_j$ such that for all $z\in U$ the inequalities also hold with $z$ in place of $x_j$, and $d(z,x_j)<\frac\varepsilon2$. Take $y\in U$ and $n$ by the first step, and let $n_{j+1}=n$ and $x_{j+1}=T^{-n}(y)$. For $1\le i\le k+1$ the point $T^{in}(x_{j+1})=T^{(i-1)n}(y)$ lies in $U$. So it is near $x_j$. And for $l<j$ the point $T^{i(N+n)}(x_{j+1})=T^{iN}\bigl(T^{in}(x_{j+1})\bigr)$ is near $x_l$.
+
+  *Step 3.* The claim holds for $k+1$. As $X$ is compact, there are $l<j$ with $d(x_l,x_j)<\frac\varepsilon2$. With $N$ as above $d(T^{iN}(x_j),x_j)<\varepsilon$ for $1\le i\le k+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.multiple-recurrence
+requires:
+- atom: top.dynamics.minimal
+  capability: apply
+  reason: Restrict to a minimal set.
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: Find a uniform radius for a cover.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every nonempty open $U$ there are $y\in U$ and $n\ge1$ with $T^{in}(y)\in U$ for $1\le i\le k$.
+  title: Returns to every open set
+- id: s2
+  output: For $\varepsilon>0$ there are points $x_0,x_1,\ldots$ and numbers $n_1,n_2,\ldots\ge1$ such that for all
+    $l<j$ and $1\le i\le k+1$ $d\bigl(T^{iN}(x_j),x_l\bigr)<\tfrac\varepsilon2\quad\text{with }N=n_{l+1}+\cdots+n_j$.
+  title: A chain of points
+  after:
+  - s1
+- id: s3
+  output: The claim holds for $k+1$.
+  title: Two close points
+  after:
+  - s2

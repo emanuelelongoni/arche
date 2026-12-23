@@ -1,0 +1,21 @@
+id: top.dynamics.minimal.comparison
+kind: comparison
+cluster: top-dynamics
+status: draft
+title: All at once or in a list
+gist: One proof uses the axiom of choice for all spaces, and the other one gives a procedure for metric spaces.
+body: |-
+  The proof [[top.dynamics.minimal.proof-by-zorn]] is short and works for all compact Hausdorff spaces. It does not say how to find the set.
+
+  The proof [[top.dynamics.minimal.proof-by-a-countable-base]] goes through a list of open sets and decides for each of them once. The order of the list decides which minimal set is found. The proof needs a countable list, so in general it does not work without a metric.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- top.dynamics.minimal.proof-by-zorn
+- top.dynamics.minimal.proof-by-a-countable-base
+requires:
+- atom: top.dynamics.minimal
+  capability: read
+  reason: Know that minimal sets exist.

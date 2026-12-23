@@ -1,0 +1,23 @@
+id: top.dynamics.entropy
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Topological entropy
+gist: Entropy measures how fast the number of distinguishable orbits grows.
+body: |-
+  Let $(X,T)$ be a dynamical system with a metric $d$. For $n\ge1$ and $\varepsilon>0$ let $s_n(\varepsilon)$ be the largest number of points in $X$ such that any two of them, $x\ne y$, satisfy $d(T^ix,T^iy)\ge\varepsilon$ for some $i$ with $0\le i<n$. This number is finite. The *entropy* is
+  $$h(T)=\lim_{\varepsilon\to0}\ \limsup_{n\to\infty}\frac{\ln s_n(\varepsilon)}n\in[0,\infty].$$
+
+  (a) Conjugate systems have the same entropy.
+
+  (b) Let $X$ be a nonempty closed set of sequences in $\{1,\ldots,k\}^{\mathbb N}$ with $\sigma(X)\subseteq X$, with the metric as in [[top.dynamics.shift]]. Let $w_n$ be the number of words of length $n$ that occur as the first $n$ members of sequences in $X$. Then
+  $$h(\sigma)=\lim_{n\to\infty}\frac{\ln w_n}n.$$
+  So the shift on all sequences of $k$ symbols has the entropy $\ln k$, and for different $k$ these systems are not conjugate.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Know conjugate systems.

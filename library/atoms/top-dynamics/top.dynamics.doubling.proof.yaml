@@ -1,0 +1,38 @@
+id: top.dynamics.doubling.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Binary digits
+gist: Doubling removes the first binary digit, so an orbit is read off from the digits of a number.
+body: |-
+  *The idea*
+
+  If $x=\sum_{j\ge1}a_j2^{-j}$ with $a_j\in\{0,1\}$, then $D(x)$ has the digits $a_2,a_3,\ldots$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The condition $2^nx=x$ says that $(2^n-1)x$ is an integer. So the solutions are $\frac k{2^n-1}$ with $0\le k<2^n-1$. Neighbouring ones have the distance $\frac1{2^n-1}$, and this tends to $0$.
+
+  *Step 2.* Part (b) holds. If $I$ has the length $\ell$ and $2^n\ell\ge1$, then $D^n(I)$ is the image of an interval of length at least $1$.
+
+  *Step 3.* Part (c) holds. Write all finite words of the digits $0$ and $1$ one after another in a sequence, and let $x$ be the number with these digits. Let $y$ be any point, and take its first $n$ digits. This word appears in the sequence. So there is $m$ such that $D^m(x)$ has the same first $n$ digits as $y$, and the distance is at most $2^{-n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.doubling
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Periodic points
+- id: s2
+  output: Part (b) holds.
+  title: Arcs grow
+- id: s3
+  output: Part (c) holds.
+  title: A dense orbit

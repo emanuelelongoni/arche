@@ -1,0 +1,59 @@
+id: top.dynamics.period-three.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Intervals that cover each other
+gist: The three points bound two intervals, and one can prescribe in which of them the orbit lies at each time.
+body: |-
+  *The idea*
+
+  If $f(K)\supseteq K$ for a closed bounded interval $K$, then $f$ has a fixed point in $K$. Apply this to $f^n$ on a small interval whose points follow a prescribed route.
+
+  *The argument*
+
+  *Step 1.* If $A,B$ are closed bounded intervals with $f(A)\supseteq B$, there is a closed interval $A'\subseteq A$ with $f(A')=B$. Let $B=[u,v]$. There are points of $A$ with the values $u$ and $v$. Take such points $s,t$ with $f(s)=u$ and $f(t)=v$ and no point with the value $u$ or $v$ strictly between them: first take the last $s$ before a given $t$, or the first one after it, and then the first $t$ from $s$ on. On the interval between them all values lie in $[u,v]$, by the intermediate value theorem, and all values are taken.
+
+  *Step 2.* There are closed intervals $A,B$ with exactly one common point $b$ such that $f(A)\supseteq B$, $f(B)\supseteq A\cup B$, $f(f(b))\notin B$ and $f(b)\ne b$. Let $a<b<c$ be the points of the orbit. If $f(a)=b$, then $f(b)=c$ and $f(c)=a$. Take $A=[a,b]$ and $B=[b,c]$. If $f(a)=c$, then $f(c)=b$ and $f(b)=a$. Take $A=[b,c]$ and $B=[a,b]$.
+
+  *Step 3.* For $n\ge2$ there is $x\in B$ with $f^n(x)=x$, $f^i(x)\in B$ for $0\le i\le n-2$ and $f^{n-1}(x)\in A$. By the first step, applied from the end to the beginning, there are closed intervals $B=C_n,C_{n-1},\ldots,C_0$ with $f(C_i)=C_{i+1}$, $C_{n-1}\subseteq A$ and $C_i\subseteq B$ for $i\le n-2$. Then $f^n(C_0)=B\supseteq C_0$. So the function $f^n(x)-x$ has a zero in $C_0$.
+
+  *Step 4.* The point $x$ has the least period $n$. Suppose that its least period is $d<n$. Then $f^{n-1}(x)=f^{n-1-d}(x)\in B$. So $f^{n-1}(x)\in A\cap B$, that is, $f^{n-1}(x)=b$, and $x=f(b)$. For $n=2$ we have $d=1$, so $x=f(x)=b$, but $f(b)\ne b$. For $n\ge3$ we have $f(x)=f(f(b))\notin B$, a contradiction to the third step. For $n=1$ a fixed point exists, because $f(B)\supseteq B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.period-three
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find fixed points and preimages of intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A,B$ are closed bounded intervals with $f(A)\supseteq B$, there is a closed interval $A'\subseteq
+    A$ with $f(A')=B$.
+  title: Preimages of intervals
+- id: s2
+  output: There are closed intervals $A,B$ with exactly one common point $b$ such that $f(A)\supseteq B$, $f(B)\supseteq
+    A\cup B$, $f(f(b))\notin B$ and $f(b)\ne b$.
+  title: Two intervals
+- id: s3
+  output: For $n\ge2$ there is $x\in B$ with $f^n(x)=x$, $f^i(x)\in B$ for $0\le i\le n-2$ and $f^{n-1}(x)\in A$.
+  title: An orbit with a given route
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The point $x$ has the least period $n$.
+  title: The least period
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ maps an interval to itself.
+  used_in:
+  - s1
+  - s2

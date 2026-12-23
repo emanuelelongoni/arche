@@ -1,0 +1,18 @@
+id: comb.matchings.petersen
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Cubic graphs without bridges
+gist: If every vertex has three neighbours and no single edge holds the graph together, there is a perfect matching.
+body: |-
+  A *bridge* of a graph is an edge $xy$ such that $x$ and $y$ lie in different components when this edge is removed.
+
+  (Petersen) Every graph without bridges in which each vertex has the degree $3$ has a perfect matching.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know perfect matchings.

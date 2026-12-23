@@ -1,0 +1,40 @@
+id: comb.matchings.false-roommates.witness
+kind: witness
+cluster: comb-matchings
+status: draft
+title: Three persons who chase each other
+gist: Each of three persons is the first choice of another one, and nobody wants the fourth.
+body: |-
+  *The example*
+
+  Let the persons be $1$, $2$, $3$, $4$, with these orders of preference:
+
+  - $1$ prefers $2$ to $3$ and $3$ to $4$,
+  - $2$ prefers $3$ to $1$ and $1$ to $4$,
+  - $3$ prefers $1$ to $2$ and $2$ to $4$,
+  - $4$ has any order.
+
+  *Why it refutes the claim*
+
+  *Step 1.* In every division into two pairs there are two persons of different pairs who prefer each other to their partners. Let $i$ be the partner of $4$. One of the other two persons has $i$ as the first choice: $3$ if $i=1$, $1$ if $i=2$, and $2$ if $i=3$. Call this person $k$. The partner of $k$ is not $i$, so $k$ prefers $i$. And $i$ prefers $k$ to $4$, because $4$ is the last choice of $i$. $\blacksquare$
+
+  *Remarks*
+
+  With applicants and places a refusal is final, since the two sides are different and one side only gets better offers. Here the three persons go round in a circle. There is a procedure by Irving that decides for given preferences whether a stable division exists.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.matchings.false-roommates
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In every division into two pairs there are two persons of different pairs who prefer each other to their
+    partners.
+  title: The person with the partner 4

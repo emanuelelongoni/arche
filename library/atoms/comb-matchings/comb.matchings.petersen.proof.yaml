@@ -1,0 +1,43 @@
+id: comb.matchings.petersen.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: At least three edges leave an odd piece
+gist: The number of edges that leave an odd piece is odd, and it is not one.
+body: |-
+  *Step 1.* Let $S$ be a set of vertices and $K$ an odd component of $G-S$. There are at least three edges between $K$ and $S$. The sum of the degrees of the vertices of $K$ is $3|K|$, an odd number. An edge inside $K$ is counted twice in it, and an edge between $K$ and $S$ once. There are no other edges at vertices of $K$. So the number of edges between $K$ and $S$ is odd. If it were $1$, this edge would be a bridge, because every walk from $K$ to a vertex outside $K$ has to use an edge between $K$ and $S$.
+
+  *Step 2.* The graph has a perfect matching. Let $S$ be a set of vertices. By the first step there are at least $3\,o(G-S)$ edges between $S$ and the odd components of $G-S$. As each vertex of $S$ has the degree $3$, there are at most $3|S|$ of them. So $o(G-S)\le|S|$, and [[comb.matchings.tutte]] applies. $\blacksquare$
+
+  *Remarks*
+
+  Take the perfect matching away. Then each vertex has the degree $2$, and the rest of the graph consists of cycles. The problem [[x.comb.matchings.bridges]] shows that the hypothesis on bridges is needed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.petersen
+requires:
+- atom: comb.matchings.tutte
+  capability: apply
+  reason: Prove that there is a perfect matching.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $S$ be a set of vertices and $K$ an odd component of $G-S$.
+  title: Edges that leave an odd component
+- id: s2
+  output: The graph has a perfect matching.
+  title: Counting
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each vertex has the degree $3$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There is no bridge.
+  used_in:
+  - s1

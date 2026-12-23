@@ -1,0 +1,48 @@
+id: comb.matchings.deficiency.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Add vertices that are joined to everything
+gist: With as many new vertices as are missed, the theorem of Tutte applies.
+body: |-
+  *The idea*
+
+  If $d$ vertices must be missed, give the graph $d$ new vertices that can be joined to them.
+
+  *The argument*
+
+  The two formulas say the same, since $\operatorname{def}(G)=|V|-2\nu(G)$. Let $d$ be the maximum of $o(G-S)-|S|$. For $S=\emptyset$ the difference is $o(G)\ge0$, so $d\ge0$.
+
+  *Step 1.* Every matching $M$ misses at least $o(G-S)-|S|$ vertices, for every $S\subseteq V$. An odd component of $G-S$ in which $M$ misses no vertex contains a vertex whose partner lies outside the component, so in $S$. Different components have different partners. So there are at most $|S|$ such components, and each of the others contains a missed vertex.
+
+  *Step 2.* Let $G'$ arise from $G$ by adding a set $D$ of $d$ new vertices, each joined to all other vertices, old and new. Then $G'$ has a perfect matching. We check the condition of [[comb.matchings.tutte]] for $T\subseteq V\cup D$. If $D\subseteq T$, let $S=T\cap V$. Then $G'-T=G-S$, and $o(G-S)\le|S|+d=|T|$. If $D\not\subseteq T$, then $G'-T$ is connected, because it contains a vertex that is joined to all others. So $o(G'-T)\le1$, and this is enough if $T\ne\emptyset$. For $T=\emptyset$ we need that $|V|+d$ is even. This holds because $o(G-S)-|S|\equiv|V|$ modulo $2$ for every $S$.
+
+  *Step 3.* The formula holds. Remove the vertices of $D$ and their edges from a perfect matching of $G'$. What remains is a matching of $G$ that misses at most $d$ vertices. So $\operatorname{def}(G)\le d$. The first step gives $\operatorname{def}(G)\ge d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.deficiency
+requires:
+- atom: comb.matchings.tutte
+  capability: apply
+  reason: Find a perfect matching in the larger graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every matching $M$ misses at least $o(G-S)-|S|$ vertices, for every $S\subseteq V$.
+  title: A lower bound for the missed vertices
+- id: s2
+  output: Let $G'$ arise from $G$ by adding a set $D$ of $d$ new vertices, each joined to all other vertices, old
+    and new.
+  title: The larger graph
+- id: s3
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+  - s2

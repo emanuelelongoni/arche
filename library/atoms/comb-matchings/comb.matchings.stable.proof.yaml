@@ -1,0 +1,52 @@
+id: comb.matchings.stable.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Opposite interests
+gist: If an applicant prefers one stable matching, then the place obtained in it prefers the other one.
+body: |-
+  *Step 1.* Let $f$ and $g$ be stable, and let $a$ prefer $b=f(a)$ to $g(a)$. Then $b$ prefers its applicant $g^{-1}(b)$ to $a$. As $g(a)\ne b$, the applicant $g^{-1}(b)$ is not $a$. If $b$ preferred $a$ to $g^{-1}(b)$, then $a$ and $b$ would both prefer each other to what they have in $g$, and $g$ would not be stable.
+
+  *Step 2.* The map $h=f\vee g$ is a stable bijection. Suppose that $h(a)=h(a')=b$ with $a\ne a'$. As $f$ and $g$ are injective, one of the values comes from $f$ and the other from $g$, say $b=f(a)=g(a')$. Then $g(a)\ne b$ and $f(a')\ne b$. So $a$ prefers $f(a)$ to $g(a)$, and $a'$ prefers $g(a')$ to $f(a')$. By the first step $b$ prefers $g^{-1}(b)=a'$ to $a$. By the first step with $f$ and $g$ exchanged $b$ prefers $f^{-1}(b)=a$ to $a'$. This is a contradiction. So $h$ is injective, and a bijection because $A$ and $B$ have the same number of elements. Suppose that $a$ prefers $b$ to $h(a)$ and that $b$ prefers $a$ to $a'=h^{-1}(b)$. Then $a$ prefers $b$ to $f(a)$ and to $g(a)$. And $b$ is $f(a')$ or $g(a')$. So $f$ or $g$ is not stable, a contradiction.
+
+  *Step 3.* The map $f\wedge g$ is a stable bijection. The definition of a stable bijection does not change if applicants and places exchange their roles and $f$ is replaced by $f^{-1}$. So by the second step there is a stable bijection $k:A\to B$ in which each place $b$ has the applicant that $b$ prefers among $f^{-1}(b)$ and $g^{-1}(b)$. We show $k=f\wedge g$. Let $k(a)=b$, and let $a=f^{-1}(b)$. The other case is the same. If $g^{-1}(b)=a$ as well, then $f(a)=g(a)=b$. Otherwise $b$ prefers $a=f^{-1}(b)$ to $g^{-1}(b)$. By the first step with exchanged roles $a$ prefers $g(a)$ to $f(a)=b$. So $b$ is the worse one of the two places.
+
+  *Step 4.* Part (b) holds. The relation $\ge$ is an order: if $f\ge g$ and $g\ge f$, then $f(a)=g(a)$ for each $a$, because the preferences are strict. For each applicant the operations are the maximum and the minimum in a total order. So $f\vee g$ is the least upper bound and $f\wedge g$ the greatest lower bound. The distributive laws hold because they hold for maximum and minimum in a total order.
+
+  *Step 5.* Part (c) holds. Let $f\ge g$, let $b$ be a place and $a=f^{-1}(b)$. If $g(a)=b$, then $b$ has the same applicant in both. Otherwise $a$ prefers $f(a)$ to $g(a)$, and by the first step $b$ prefers $g^{-1}(b)$ to $a$. The converse is the same with exchanged roles. By [[comb.order.stable]] there is a stable bijection that gives every applicant the best place that is possible in a stable bijection. It is $\ge$ all others. So each place has in it the worst applicant that it has in any stable bijection. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.stable
+requires:
+- atom: comb.order.stable
+  capability: apply
+  reason: Know that there is a stable bijection.
+steps:
+- id: s1
+  output: Let $f$ and $g$ be stable, and let $a$ prefer $b=f(a)$ to $g(a)$.
+  title: Opposite interests
+- id: s2
+  output: The map $h=f\vee g$ is a stable bijection.
+  title: The better place for each applicant
+  after:
+  - s1
+- id: s3
+  output: The map $f\wedge g$ is a stable bijection.
+  title: The worse place for each applicant
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The lattice
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The view of the places
+  after:
+  - s1
+  - s4

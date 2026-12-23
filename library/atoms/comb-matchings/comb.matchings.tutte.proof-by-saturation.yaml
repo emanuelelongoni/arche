@@ -1,0 +1,56 @@
+id: comb.matchings.tutte.proof-by-saturation
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Add edges until one more would be enough
+gist: A graph that just fails to have a perfect matching has a very simple form, and this form violates the condition.
+body: |-
+  *The idea*
+
+  Suppose that the condition holds and there is no perfect matching. Add edges as long as this remains so. In the end the graph consists of complete pieces and of vertices that are joined to everything.
+
+  *The argument*
+
+  *Step 1.* If $G$ has a perfect matching $M$, then $o(G-S)\le|S|$ for all $S\subseteq V$. The vertices of an odd component $K$ of $G-S$ cannot all have their partners in $K$. A vertex of $K$ with its partner outside $K$ has the partner in $S$. So each odd component has an edge of $M$ to a vertex of $S$, and different components have different vertices of $S$.
+
+  *Step 2.* Suppose that $G$ satisfies the condition and has no perfect matching. Then there is a graph $G'$ with the vertices $V$ that satisfies the condition, has no perfect matching, and gets a perfect matching when any edge is added between two vertices that are not neighbours. If an edge is added to a graph, the components of $G-S$ stay the same, or two of them become one. If the new one is odd, then one of the two was odd. So $o(G-S)$ does not become larger, and the condition is preserved. Add edges one after the other as long as no perfect matching arises. For $S=\emptyset$ the condition says that there are no odd components, so $|V|$ is even, and the graph with all edges has a perfect matching. So the procedure stops before all edges are there, and it stops with a graph $G'$ of this kind.
+
+  *Step 3.* Let $U$ be the set of the vertices of $G'$ that are joined to all other vertices. Then in every component of $G'-U$ any two vertices are neighbours. Otherwise some component has vertices that are not neighbours. On a shortest path between them the first three vertices $x$, $y$, $z$ are such that $xy$ and $yz$ are edges and $x\ne z$ are not neighbours. As $y\notin U$, there is $w\ne y$ that is not a neighbour of $y$. So $w\ne x$ and $w\ne z$. Let $M_1$ be a perfect matching of $G'$ with the additional edge $xz$, and $M_2$ one of $G'$ with the additional edge $yw$. Then $xz\in M_1$ and $yw\in M_2$, and each of these two edges is in only one of the matchings. All vertices are covered by both, so by [[comb.matchings.exchange]] the components of $(V,M_1\mathbin\triangle M_2)$ are single vertices and cycles in which the edges alternate.
+
+  Let $C$ be the set of the edges of the cycle that contains $yw$. If $xz\notin C$, then $M_2\mathbin\triangle C$ is a perfect matching. It contains neither $yw$ nor $xz$. So it is a perfect matching of $G'$, which is false.
+
+  Let $xz\in C$. Go along the cycle from $y$, beginning with the edge $yw$, until the first of the vertices $x$, $z$ is reached. Call it $a$, and let $P$ be the path from $y$ to $a$ in the cycle. The next edge in the cycle is $xz\in M_1$. So the last edge of $P$ is in $M_2$, like the first one $yw$. Hence $M_2$ joins the vertices of $P$ to each other in pairs, and it also joins the vertices outside $P$ to each other. The edges of $M_1$ in $P$ cover all vertices of $P$ except $y$ and $a$. Take these edges, the edge $ya$ of $G'$, and the edges of $M_2$ outside $P$. This is a perfect matching without $xz$ and $yw$, so one of $G'$. This is false.
+
+  *Step 4.* A graph $G'$ as in the second step does not exist. By the condition $G'-U$ has at most $|U|$ odd components. In each component of $G'-U$ join the vertices in pairs. In each odd component one vertex is left over. Join these vertices to different vertices of $U$. The vertices of $U$ that are left over are joined to each other, and their number is even, because $|V|$ is even. Join them in pairs. This gives a perfect matching of $G'$, a contradiction. So the condition is sufficient. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.tutte
+requires:
+- atom: comb.matchings.exchange
+  capability: apply
+  reason: Exchange two perfect matchings along a cycle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ has a perfect matching $M$, then $o(G-S)\le|S|$ for all $S\subseteq V$.
+  title: The condition is necessary
+- id: s2
+  output: Suppose that $G$ satisfies the condition and has no perfect matching.
+  title: A saturated graph
+- id: s3
+  output: Let $U$ be the set of the vertices of $G'$ that are joined to all other vertices.
+  title: Complete components
+  after:
+  - s2
+- id: s4
+  output: A graph $G'$ as in the second step does not exist.
+  title: The contradiction
+  after:
+  - s2
+  - s3

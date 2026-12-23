@@ -1,0 +1,20 @@
+id: comb.matchings.exchange
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Two matchings laid over each other
+gist: Where two matchings differ, their edges alternate along paths and even cycles, and each piece can be exchanged.
+body: |-
+  Let $M$ and $N$ be matchings in a graph $G$ with the set $V$ of vertices. Let $K$ be a component of the graph $H=(V,M\mathbin\triangle N)$, and let $C$ be the set of the edges of $H$ in $K$.
+
+  (a) $K$ is a path or a cycle. A single vertex counts as a path of length $0$. The edges of $M$ and of $N$ alternate along it, and if it is a cycle, its length is even.
+
+  (b) $M\mathbin\triangle C$ is a matching. In $K$ it covers the same vertices as $N$, and outside $K$ the same vertices as $M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know what a matching covers and misses.

@@ -1,0 +1,49 @@
+id: x.comb.matchings.bridges.solution
+kind: solution
+cluster: comb-matchings
+status: draft
+title: Three odd pieces at one vertex
+gist: Remove one vertex, and three pieces with five vertices each remain.
+body: |-
+  *The idea*
+
+  By Tutte's theorem we need a set $S$ that leaves more than $|S|$ odd pieces. With one vertex of degree $3$ one can hope for three pieces.
+
+  *The argument*
+
+  Let $H$ be the graph with the vertices $a,b,c,d,e$ and the seven edges
+  $$ad,\ ae,\ bc,\ bd,\ be,\ cd,\ ce.$$
+  Let $G$ consist of three copies of $H$ and one more vertex $v$, which is joined to the vertex $a$ of each copy.
+
+  *Step 1.* $G$ is connected, and each of its $16$ vertices has the degree $3$. In $H$ the vertex $a$ has the neighbours $d,e$, the vertex $b$ has $c,d,e$, the vertex $c$ has $b,d,e$, and $d$ and $e$ have $a,b,c$. So $a$ has the degree $2$ in $H$ and $3$ in $G$. The graph $H$ is connected, and $v$ joins the three copies.
+
+  *Step 2.* The largest number of edges of a matching in $G$ is $7$, so there is no perfect matching. For $S=\{v\}$ the graph $G-S$ has three components with five vertices each. So by [[comb.matchings.deficiency]] every matching misses at least $3-1=2$ vertices and has at most $7$ edges. There is one with $7$ edges: take $va$, $bd$, $ce$ with the first copy, and $ad$, $be$ in each of the two others. $\blacksquare$
+
+  *Remarks*
+
+  The three edges at $v$ are the bridges of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.matchings.bridges
+requires:
+- atom: comb.matchings.deficiency
+  capability: apply
+  reason: Bound the number of edges of a matching.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $G$ is connected, and each of its $16$ vertices has the degree $3$.
+  title: The graph
+- id: s2
+  output: The largest number of edges of a matching in $G$ is $7$, so there is no perfect matching.
+  title: The largest matching
+  after:
+  - s1

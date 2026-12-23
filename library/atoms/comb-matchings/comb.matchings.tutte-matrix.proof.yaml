@@ -1,0 +1,71 @@
+id: comb.matchings.tutte-matrix.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Reverse an odd cycle
+gist: In the determinant the permutations with an odd cycle cancel, and the others contain a matching.
+body: |-
+  *The idea*
+
+  A permutation that contributes to the determinant moves each vertex to a neighbour. If all its cycles are even, every second step gives a matching. Odd cycles are run through in both directions, and the two terms have opposite signs.
+
+  *The argument*
+
+  For a set $I$ of vertices let $T[I]$ be the matrix of the $t_{ij}$ with $i,j\in I$.
+
+  *Step 1.* If a matching $M$ covers exactly the vertices in $I$, then $\det T[I]$ is a polynomial different from $0$ of degree at most $|I|$. The degree is clear, because each term is a product of $|I|$ entries. Put $x_{ij}=1$ for the edges in $M$ and $x_{ij}=0$ for the others. If the two ends of each edge in $M$ stand next to each other, the matrix consists of blocks $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ on the diagonal, and its determinant is $1$. A change of the order of the vertices does not change the determinant, since rows and columns are permuted in the same way.
+
+  *Step 2.* Let $B$ be an $n$ by $n$ matrix over a field with $b_{ji}=-b_{ij}$ and rank $r$. Then there is a set $I$ of $r$ indices such that $B[I]$ is invertible. Choose $I$ such that the rows of $B$ with the indices in $I$ form a basis of the space spanned by all rows. The column with the index $i$ is the negative of the row with this index, written as a column. So each column of $B$ is a linear combination of the columns with the indices in $I$. The rows with the indices in $I$ form a matrix of rank $r$. In this matrix, too, each column is a combination of the columns in $I$. So the columns of $B[I]$ span a space of dimension $r$.
+
+  *Step 3.* If $\det T[I]\ne0$, then there is a matching that covers exactly the vertices in $I$. The determinant is the sum of $\operatorname{sgn}(\sigma)\prod_{i\in I}t_{\sigma(i)i}$ over the permutations $\sigma$ of $I$. A term with a fixed point of $\sigma$ is $0$. For a permutation without fixed points that has a cycle of odd length, take among all its cycles of odd length the one that contains the smallest number, and reverse its direction. This gives another permutation, because the cycle has at least three elements. It has the same sign, since the lengths of the cycles are the same. In the product an odd number of factors $t_{ji}$ is replaced by $t_{ij}=-t_{ji}$. So the two terms add up to $0$. If the same is done with the new permutation, the old one comes back. So all these terms cancel in pairs. As the determinant is not $0$, there is a permutation $\sigma$ with only even cycles whose term is not $0$. Then $i$ and $\sigma(i)$ are neighbours for each $i\in I$. In a cycle $i_1,i_2,\ldots,i_{2k}$ take the edges $i_1i_2,i_3i_4,\ldots,i_{2k-1}i_{2k}$. All these edges form the matching.
+
+  *Step 4.* Part (a) holds. By the first step for a maximum matching the rank is at least $2\nu(G)$. By the second and the third step there is a matching that covers exactly as many vertices as the rank says. So the rank is at most $2\nu(G)$. The matrix has the rank $n$ exactly if $2\nu(G)=n$.
+
+  *Step 5.* Part (b) holds. By (a) all minors of $T$ with more than $2\nu(G)$ rows are $0$, and they remain $0$ when values are put in. So the rank is at most $2\nu(G)$. Let $I$ be the set of the vertices covered by a maximum matching. The polynomial $\det T[I]$ is not $0$ and has a degree of at most $2\nu(G)$. By [[comb.algebraic.few-zeros]] the part of the choices for which it becomes $0$ is at most $\frac{2\nu(G)}q$. For all other choices the rank is $2\nu(G)$. If there are no variables, the determinant is a constant different from $0$, and the claim is clear. $\blacksquare$
+
+  *Remarks*
+
+  The error in (b) is on one side only. If random values give a determinant different from $0$, then there is a perfect matching for certain. A result $0$ is only a strong hint that there is none. The number $q$ has to be large compared with $2\nu(G)$. For $K=F=\mathbb F_2$ and a graph that consists of $m$ edges without common ends the rank is too small with the probability $1-2^{-m}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.tutte-matrix
+requires:
+- atom: comb.algebraic.few-zeros
+  capability: apply
+  reason: Bound the probability that a polynomial becomes zero.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Expand the determinant over the permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If a matching $M$ covers exactly the vertices in $I$, then $\det T[I]$ is a polynomial different from
+    $0$ of degree at most $|I|$.
+  title: A matching gives a minor
+- id: s2
+  output: Let $B$ be an $n$ by $n$ matrix over a field with $b_{ji}=-b_{ij}$ and rank $r$.
+  title: A minor on the diagonal
+- id: s3
+  output: If $\det T[I]\ne0$, then there is a matching that covers exactly the vertices in $I$.
+  title: A minor gives a matching
+- id: s4
+  output: Part (a) holds.
+  title: The rank
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Random values
+  after:
+  - s1
+  - s4

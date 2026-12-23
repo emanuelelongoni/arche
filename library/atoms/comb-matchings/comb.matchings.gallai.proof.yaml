@@ -1,0 +1,64 @@
+id: comb.matchings.gallai.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Two missed vertices as close as possible
+gist: A vertex between two missed vertices is missed by another matching, and this can be brought closer to the
+  first one.
+body: |-
+  *The idea*
+
+  Suppose that a maximum matching misses two vertices. Take two such vertices with the smallest distance, and look at a vertex between them.
+
+  *The argument*
+
+  The distance of two vertices is the length of a shortest walk between them. All distances are finite, as $G$ is connected.
+
+  *Step 1.* If some maximum matching misses two vertices, there are vertices $u$, $t$, $v$, all different, such that some maximum matching misses $u$ and $v$, and no maximum matching misses $t$ together with $u$ or together with $v$. Among all pairs of different vertices that are missed by one maximum matching choose a pair $u,v$ with the smallest distance. The vertices $u$ and $v$ are not neighbours, since otherwise the edge $uv$ could be added to the matching. So the distance is at least $2$, and there is a vertex $t$ between $u$ and $v$ on a shortest path. It is closer to $u$ and to $v$ than these are to each other. So by the choice of the pair no maximum matching misses $t$ and $u$, or $t$ and $v$.
+
+  *Step 2.* No maximum matching misses two vertices. Otherwise take $u$, $t$, $v$ as in the first step. There are maximum matchings that miss $t$. Among all pairs of a maximum matching $M$ that misses $u$ and $v$ and a maximum matching $N$ that misses $t$ choose one for which $|M\cap N|$ is as large as possible. Then $M$ covers $t$, and $N$ covers $u$ and $v$. Both matchings cover the same number of vertices. As $N$ covers at least two vertices that $M$ misses, $M$ covers at least two vertices that $N$ misses. One of them is $t$. Let $x\ne t$ be another one, and let $y$ be the partner of $x$ in $M$. The matching $N$ covers $y$, because otherwise $xy$ could be added to $N$. Let $z$ be the partner of $y$ in $N$. As $N$ misses $x$ and $t$, we have $z\ne x$ and $y\ne t$. Now
+  $$N'=\bigl(N\setminus\{yz\}\bigr)\cup\{xy\}$$
+  is a maximum matching that misses $t$. The edge $xy$ belongs to $M$, and $yz$ does not, because $M$ has only one edge at $y$. So $|M\cap N'|=|M\cap N|+1$, a contradiction to the choice.
+
+  *Step 3.* The claims hold. There is a vertex, and some maximum matching misses it. All maximum matchings miss the same number of vertices. So this number is at least $1$, and by the second step it is $1$. For every $v$ a maximum matching that misses $v$ covers all other vertices, so it is a perfect matching of $G-v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.gallai
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Use distances in a connected graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If some maximum matching misses two vertices, there are vertices $u$, $t$, $v$, all different, such that
+    some maximum matching misses $u$ and $v$, and no maximum matching misses $t$ together with $u$ or together with
+    $v$.
+  title: A vertex in between
+- id: s2
+  output: No maximum matching misses two vertices.
+  title: Exchanging one edge
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: The conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: The graph is connected.
+  used_in:
+  - s1
+- hypothesis: Every vertex is missed by some maximum matching.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The graph has a vertex.
+  used_in:
+  - s3

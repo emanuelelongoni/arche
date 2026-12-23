@@ -1,0 +1,52 @@
+id: comb.matchings.tutte.proof-by-gallais-lemma
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Remove vertices that are never left over
+gist: Take away vertices that every maximum matching covers. What remains consists of pieces that miss one vertex
+  each.
+body: |-
+  *The idea*
+
+  A vertex that every maximum matching covers is put into $S$. This makes the rest worse by exactly one. If there is no such vertex, Gallai's lemma says how many vertices are left over.
+
+  *The argument*
+
+  *Step 1.* If $G$ has a perfect matching $M$, then $o(G-S)\le|S|$ for all $S\subseteq V$. An odd component of $G-S$ contains a vertex whose partner is not in this component. The partner lies in $S$. Different components give different partners.
+
+  *Step 2.* For every graph $G$ there is a set $S$ of vertices with $o(G-S)\ge|S|+\operatorname{def}(G)$. We use induction on the number of vertices. For the empty graph take $S=\emptyset$.
+
+  If $G$ is not connected and not empty, its components $G_1,\ldots,G_r$ have fewer vertices. Let $S_i$ be a set for $G_i$, and let $S$ be the union of the $S_i$. The numbers $\operatorname{def}(G_i)$ add up to $\operatorname{def}(G)$, and the numbers $o(G_i-S_i)$ add up to $o(G-S)$.
+
+  Let $G$ be connected, and let $v$ be a vertex that every maximum matching covers. Without its edge at $v$ a maximum matching of $G$ is a matching of $G-v$ with $\nu(G)-1$ edges. There is none with $\nu(G)$ edges, because it would be a maximum matching of $G$ that misses $v$. So $\nu(G-v)=\nu(G)-1$ and $\operatorname{def}(G-v)=\operatorname{def}(G)+1$. Take a set $S'$ for $G-v$, and let $S=S'\cup\{v\}$. Then
+  $$o(G-S)=o\bigl((G-v)-S'\bigr)\ge|S'|+\operatorname{def}(G)+1=|S|+\operatorname{def}(G).$$
+
+  Let $G$ be connected and not empty, and let every vertex be missed by some maximum matching. By [[comb.matchings.gallai]] $\operatorname{def}(G)=1$, and the number of vertices is odd. So $S=\emptyset$ has the property.
+
+  *Step 3.* If $o(G-S)\le|S|$ for all $S\subseteq V$, then $G$ has a perfect matching. For the set $S$ of the second step $|S|\ge o(G-S)\ge|S|+\operatorname{def}(G)$. So $\operatorname{def}(G)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.tutte
+requires:
+- atom: comb.matchings.gallai
+  capability: apply
+  reason: Find the deficiency if every vertex can be missed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ has a perfect matching $M$, then $o(G-S)\le|S|$ for all $S\subseteq V$.
+  title: The condition is necessary
+- id: s2
+  output: For every graph $G$ there is a set $S$ of vertices with $o(G-S)\ge|S|+\operatorname{def}(G)$.
+  title: A set that explains the deficiency
+- id: s3
+  output: If $o(G-S)\le|S|$ for all $S\subseteq V$, then $G$ has a perfect matching.
+  title: The condition is sufficient
+  after:
+  - s2

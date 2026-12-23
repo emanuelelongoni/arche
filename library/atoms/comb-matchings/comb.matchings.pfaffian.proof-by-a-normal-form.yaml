@@ -1,0 +1,57 @@
+id: comb.matchings.pfaffian.proof-by-a-normal-form
+kind: proof
+cluster: comb-matchings
+status: draft
+title: One matrix is enough
+gist: Both sides change in the same way under a change of basis, and all nondegenerate alternating forms look alike.
+body: |-
+  *The idea*
+
+  An identity between polynomials has to be proved only for letters. Over a field of characteristic $0$ that contains the letters, a change of basis turns the matrix into a single one.
+
+  *The argument*
+
+  *Step 1.* It is enough to prove the theorem for the matrix $X$ whose entries above the diagonal are different letters $x_{ij}$ with $i<j$, over the field $K=\mathbb Q(x_{ij})$. Both sides of the equation for $X$ are polynomials in the letters with integers as coefficients. If they are equal in $K$, they are the same polynomial. Put the entries $a_{ij}$ of a given matrix over a commutative ring for the letters.
+
+  *Step 2.* Let $A$ be an alternating matrix and $B$ any matrix over $K$, both with $2n$ rows and columns. Then $BAB^{\mathsf T}$ is alternating, and $\operatorname{Pf}(BAB^{\mathsf T})=\det(B)\operatorname{Pf}(A)$. The first claim is a direct computation. For a permutation $c$ of $1,\ldots,2n$ consider $\operatorname{sgn}(c)\prod_{k=1}^na_{c(2k-1)c(2k)}$. If two elements of a pair $c(2k-1),c(2k)$ are exchanged, the sign and the product both change their sign. If two pairs are exchanged, neither changes. So the value is the term of the pairing with the pairs $\{c(2k-1),c(2k)\}$ in the Pfaffian. Each pairing comes from $2^nn!$ permutations. So
+  $$2^nn!\operatorname{Pf}(A)=\sum_c\operatorname{sgn}(c)\prod_{k=1}^na_{c(2k-1)c(2k)}.$$
+  Use this for $BAB^{\mathsf T}$, whose entries are $\sum_{p,q}b_{ip}a_{pq}b_{jq}$, and multiply out. With $f$ running through all maps from $\{1,\ldots,2n\}$ to itself one gets
+  $$2^nn!\operatorname{Pf}(BAB^{\mathsf T})=\sum_f\prod_{k=1}^na_{f(2k-1)f(2k)}\sum_c\operatorname{sgn}(c)\prod_{t=1}^{2n}b_{c(t)f(t)}.$$
+  The inner sum is the determinant of the matrix whose columns are the columns $f(1),\ldots,f(2n)$ of $B$. It is $0$ if $f$ takes a value twice, and $\operatorname{sgn}(f)\det B$ if $f$ is a permutation. So the right side is $\det(B)\,2^nn!\operatorname{Pf}(A)$. Divide by $2^nn!$, which is not $0$ in $K$.
+
+  *Step 3.* The theorem holds for $X$. Let $J$ be the matrix with $n$ blocks $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ on the diagonal and zeros elsewhere. Its determinant is $1$. Only the pairing $\{1,2\},\{3,4\},\ldots$ contributes to its Pfaffian, and so $\operatorname{Pf}J=1$. If one puts the entries of $J$ for the letters, $\det X$ becomes $1$. So $\det X\ne0$, and the form $(v,w)\mapsto v^{\mathsf T}Xw$ is alternating and nondegenerate. By [[lin.forms.alternating]] there is a basis in which it has the matrix $J$. This means that $BXB^{\mathsf T}=J$, where the rows of $B$ are the vectors of the basis. By the second step $\det(B)\operatorname{Pf}(X)=1$, and by [[lin.exterior.multiplicative]] $\det(B)^2\det X=1$. So
+  $$(\operatorname{Pf}X)^2=\det(B)^{-2}=\det X.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.pfaffian
+requires:
+- atom: lin.forms.alternating
+  capability: apply
+  reason: Choose a basis in which the form has blocks of size two.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Recognise a determinant in a sum over permutations.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Compute the determinant of a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to prove the theorem for the matrix $X$ whose entries above the diagonal are different letters
+    $x_{ij}$ with $i<j$, over the field $K=\mathbb Q(x_{ij})$.
+  title: Letters are enough
+- id: s2
+  output: Let $A$ be an alternating matrix and $B$ any matrix over $K$, both with $2n$ rows and columns.
+  title: Change of basis
+- id: s3
+  output: The theorem holds for $X$.
+  title: The normal form
+  after:
+  - s1
+  - s2

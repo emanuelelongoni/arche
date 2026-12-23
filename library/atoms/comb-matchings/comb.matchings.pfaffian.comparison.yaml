@@ -1,0 +1,21 @@
+id: comb.matchings.pfaffian.comparison
+kind: comparison
+cluster: comb-matchings
+status: draft
+title: Counting and changing the basis
+gist: One proof finds every term of the determinant, the other needs only one matrix.
+body: |-
+  The proof [[comb.matchings.pfaffian.proof-by-pairs-of-matchings]] works in the given ring and says which terms of the determinant come from which pairs of pairings. It explains why the determinant of a matrix of this kind counts pairs of matchings. If $a_{ij}=\pm1$ for the edges $ij$ of a graph and $a_{ij}=0$ for the other pairs, then the Pfaffian counts the perfect matchings of the graph, each with a sign. If the signs of the entries can be chosen such that all terms have the same sign, a determinant gives the number of perfect matchings. This is possible for planar graphs.
+
+  The proof [[comb.matchings.pfaffian.proof-by-a-normal-form]] does not look at single terms. It shows that $\operatorname{Pf}$ behaves like a volume: under a change of basis it is multiplied by the determinant. The square of such a quantity and the determinant of the matrix change in the same way, so they can be compared at one place. For this one has to divide, and the letters make it possible for every ring.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.matchings.pfaffian.proof-by-pairs-of-matchings
+- comb.matchings.pfaffian.proof-by-a-normal-form
+requires:
+- atom: comb.matchings.pfaffian
+  capability: explain
+  reason: Compare its proofs.

@@ -1,0 +1,26 @@
+id: comb.matchings.berge.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: A piece with more edges of the larger matching
+gist: Lay a larger matching over the given one. In some piece it has more edges, and this piece is the path.
+body: |-
+  *Step 1.* If there is an augmenting path for $M$, then $M$ is not a maximum matching. Let $C$ be the set of the edges of the path $v_0,\ldots,v_k$. The last edge is not in $M$, because $M$ misses $v_k$. So $k$ is odd, and $C$ has one edge more outside $M$ than in $M$. The vertices $v_1,\ldots,v_{k-1}$ have their partners in $M$ on the path. So in $M\mathbin\triangle C$ each vertex of the path is an end of exactly one edge, and the other vertices keep their edges. So $M\mathbin\triangle C$ is a matching with $|M|+1$ edges.
+
+  *Step 2.* If $N$ is a matching with $|N|>|M|$, then there is an augmenting path for $M$. The graph $H=(V,M\mathbin\triangle N)$ has more edges in $N$ than in $M$. So some component $K$ of $H$ has more edges in $N$ than in $M$. By [[comb.matchings.exchange]] the edges alternate in $K$, and in a cycle the numbers would be equal. So $K$ is a path $v_0,\ldots,v_k$ that begins and ends with edges of $N$. Suppose that $M$ covers $v_0$. The edge of $M$ at $v_0$ is not in $N$, because $N$ already has the edge $v_0v_1\notin M$ there. So it belongs to $H$, and $v_0$ would have the degree $2$ in the path $K$. This is false. So $M$ misses $v_0$, and in the same way $v_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.berge
+requires:
+- atom: comb.matchings.exchange
+  capability: apply
+  reason: Describe the pieces in which two matchings differ.
+steps:
+- id: s1
+  output: If there is an augmenting path for $M$, then $M$ is not a maximum matching.
+  title: Enlarging
+- id: s2
+  output: If $N$ is a matching with $|N|>|M|$, then there is an augmenting path for $M$.
+  title: Finding a path

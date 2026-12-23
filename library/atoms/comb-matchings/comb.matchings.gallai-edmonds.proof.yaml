@@ -1,0 +1,77 @@
+id: comb.matchings.gallai-edmonds.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Remove the vertices of A one at a time
+gist: Taking away one vertex of A changes neither D nor C. When A is gone, each piece can be treated by Gallai's
+  lemma.
+body: |-
+  *The idea*
+
+  A vertex of $A$ is covered by every maximum matching. The main point is that after its removal the same vertices as before can be missed.
+
+  *The argument*
+
+  For a graph $H$ we write $D(H)$, $A(H)$, $C(H)$ for the three sets.
+
+  *Step 1.* If $a\in A(G)$, then $\nu(G-a)=\nu(G)-1$, $D(G-a)=D(G)$, $A(G-a)=A(G)\setminus\{a\}$ and $C(G-a)=C(G)$. Every maximum matching of $G$ covers $a$. Without its edge at $a$ it is a matching of $G-a$ with $\nu(G)-1$ edges. A matching of $G-a$ with $\nu(G)$ edges would be a maximum matching of $G$ that misses $a$. This proves the first equation. If a maximum matching of $G$ misses $u\in D(G)$, then without its edge at $a$ it still misses $u$, so $u\in D(G-a)$.
+
+  Now let $u\in D(G-a)$, and suppose that $u\notin D(G)$. Let $N$ be a maximum matching of $G-a$ that misses $u$. As a set of edges of $G$ it misses $u$ and $a$. Let $w\in D(G)$ be a neighbour of $a$, and let $M$ be a maximum matching of $G$ that misses $w$. As $u$ and $a$ are not in $D(G)$, $M$ covers both. So $u$ and $a$ have the degree $1$ in $H=(V,M\mathbin\triangle N)$. By [[comb.matchings.exchange]] the component $K$ of $u$ in $H$ is a path of positive length that begins at $u$ with an edge of $M$. Let $E_K$ be the set of its edges.
+
+  - If the last edge of $K$ is in $N$, then $K$ has as many edges in $M$ as in $N$. So $M\mathbin\triangle E_K$ is a maximum matching of $G$, and it misses $u$, like $N$. This contradicts $u\notin D(G)$.
+  - If the last edge is in $M$ and the last vertex is not $a$, then $a\notin K$, because $a$ has the degree $1$ in $H$. So $N\mathbin\triangle E_K$ is a matching of $G-a$ with $|N|+1=\nu(G)$ edges. There is none.
+  - If the last edge is in $M$ and the last vertex is $a$, then $M\mathbin\triangle E_K$ has $\nu(G)-1$ edges and misses $u$ and $a$, like $N$. The vertex $w$ is not in $K$, because all vertices of $K$ are covered by $M$. So $M\mathbin\triangle E_K$ misses $w$ as well. Add the edge $aw$. This gives a maximum matching of $G$ that misses $u$, since $u\ne a$ and $u\ne w$. This contradicts $u\notin D(G)$.
+
+  So $D(G-a)=D(G)$. The other two equations follow from the definition of the sets.
+
+  *Step 2.* Let $G_0=G-A$. Then $D(G_0)=D$, $A(G_0)=\emptyset$, $C(G_0)=C$ and $\nu(G_0)=\nu(G)-|A|$. Remove the vertices of $A$ one after the other and use the first step each time.
+
+  *Step 3.* Parts (a), (b) and (d) hold. As $A(G_0)$ is empty, $G_0$ has no edges between $D$ and $C$. So a maximum matching of $G_0$ consists of a maximum matching of $G[C]$ and one of each component of $G[D]$, and all combinations occur. No maximum matching of $G_0$ misses a vertex of $C$. This is (b). In a component $K$ of $G[D]$ every vertex is missed by some maximum matching of $K$. By [[comb.matchings.gallai]] $K$ is factor-critical, and each maximum matching of $K$ misses exactly one vertex. This is (a). So a maximum matching of $G_0$ misses exactly $c$ vertices, and
+  $$\operatorname{def}(G)=|V|-2\nu(G)=|V\setminus A|-2\nu(G_0)-|A|=c-|A|.$$
+  Each component of $G[D]$ has an odd number of vertices, and each one of $G[C]$ an even number. So $c=o(G-A)$.
+
+  *Step 4.* Part (c) holds. Let $M$ be a maximum matching of $G$. At most $|A|$ of its edges have an end in $A$. The other edges form a matching $M_0$ of $G_0$, and it has at least $\nu(G)-|A|=\nu(G_0)$ edges. So $M_0$ is a maximum matching of $G_0$, and exactly $|A|$ edges of $M$ have an end in $A$. So each vertex of $A$ is covered by $M$, and its partner is not in $A$. By the third step $M_0$ covers $C$ and misses exactly one vertex in each component of $G[D]$. The partners of the vertices of $A$ are missed by $M_0$. So they lie in different components of $G[D]$.
+
+  *Step 5.* Part (e) holds. Let $\emptyset\ne T\subseteq A$. Every maximum matching joins the vertices of $T$ to $|T|$ different components of $G[D]$. Suppose that there are no edges from $T$ to further components. Choose $t\in T$ and a neighbour $v\in D$ of $t$, and let $K$ be the component of $v$ in $G[D]$. Let $M$ be a maximum matching that misses $v$. It joins the vertices of $T$ to $|T|$ components, so to all components that have edges to $T$, and $K$ is one of them. So by the fourth step the only vertex of $K$ that $M_0$ misses is covered by $M$. But $M_0$ misses $v$, and $M$ does not cover $v$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.gallai-edmonds
+requires:
+- atom: comb.matchings.exchange
+  capability: apply
+  reason: Exchange a maximum matching along a path.
+- atom: comb.matchings.gallai
+  capability: apply
+  reason: Treat the components in which every vertex can be missed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a\in A(G)$, then $\nu(G-a)=\nu(G)-1$, $D(G-a)=D(G)$, $A(G-a)=A(G)\setminus\{a\}$ and $C(G-a)=C(G)$.
+  title: One vertex of A is removed
+- id: s2
+  output: Let $G_0=G-A$.
+  title: All vertices of A are removed
+  after:
+  - s1
+- id: s3
+  output: Parts (a), (b) and (d) hold.
+  title: The components
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: All maximum matchings
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (e) holds.
+  title: More components than vertices
+  after:
+  - s4

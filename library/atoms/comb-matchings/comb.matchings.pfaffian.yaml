@@ -1,0 +1,19 @@
+id: comb.matchings.pfaffian
+kind: statement
+cluster: comb-matchings
+status: draft
+title: The Pfaffian
+gist: A sum over perfect matchings with signs whose square is the determinant.
+body: |-
+  Let $R$ be a commutative ring and $n\ge0$. Let $A=(a_{ij})$ be an *alternating* matrix over $R$ with $2n$ rows and columns, that is, $a_{ji}=-a_{ij}$ and $a_{ii}=0$ for all $i,j$. A *pairing* $\pi$ of $1,\ldots,2n$ is a partition of this set into $n$ pairs. Write the pairs as $\{i_1,j_1\},\ldots,\{i_n,j_n\}$ with $i_k<j_k$ for each $k$ and $i_1<\cdots<i_n$. The *sign* $\operatorname{sgn}(\pi)$ is the sign of the permutation that sends $1,2,\ldots,2n$ to $i_1,j_1,i_2,j_2,\ldots,i_n,j_n$. The *Pfaffian* of $A$ is
+  $$\operatorname{Pf}A=\sum_\pi\operatorname{sgn}(\pi)\,a_{i_1j_1}a_{i_2j_2}\cdots a_{i_nj_n},$$
+  the sum over all pairings. For $n=0$ it is $1$. Then
+  $$(\operatorname{Pf}A)^2=\det A.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a commutative ring.

@@ -1,0 +1,62 @@
+id: comb.matchings.pfaffian.proof-by-pairs-of-matchings
+kind: proof
+cluster: comb-matchings
+status: draft
+title: Two pairings make a permutation with even cycles
+gist: Laying two pairings over each other gives exactly the permutations that survive in the determinant.
+body: |-
+  *The idea*
+
+  The square of the Pfaffian is a sum over two pairings. Together they form cycles in which the two kinds of pairs alternate.
+
+  *The argument*
+
+  *Step 1.* Let the pairs of $\pi$ be written in any order and each of them in any order, as $c_1,c_2\,|\,c_3,c_4\,|\cdots|\,c_{2n-1},c_{2n}$. Then the sign of the permutation $t\mapsto c_t$ times $a_{c_1c_2}a_{c_3c_4}\cdots a_{c_{2n-1}c_{2n}}$ is the term of $\pi$ in the Pfaffian. If the two elements of a pair are exchanged, the sign and one factor of the product change their signs. If two pairs are exchanged, the permutation is multiplied by two transpositions, and the product stays the same.
+
+  *Step 2.* In $\det A=\sum_\sigma\operatorname{sgn}(\sigma)\prod_ia_{i\sigma(i)}$ the terms of all permutations with a cycle of odd length add up to $0$. The product over the $a_{i\sigma(i)}$ gives the same sum as the one over the $a_{\sigma(i)i}$, because $\sigma$ and its inverse have the same sign. If $\sigma$ has a fixed point, its term is $0$. If $\sigma$ has no fixed point but a cycle of odd length, reverse the direction of that cycle of odd length that contains the smallest number. This gives a different permutation with the same sign, and an odd number of factors changes the sign. Doing it twice gives $\sigma$ back. So the terms cancel in pairs.
+
+  *Step 3.* The pairs $(\pi,\rho)$ of pairings correspond one to one to the permutations $\sigma$ in which all cycles have even length. Let $\pi$ and $\rho$ be given. Regard a pairing as the map that exchanges the two elements of each pair. Start with the smallest number $m$, and go to $\pi(m)$, then to $\rho(\pi(m))$, then to $\pi(\rho(\pi(m)))$, and so on, until $m$ comes back. It comes back by a step with $\rho$, so after an even number of steps. This is the first cycle of $\sigma$. Go on with the smallest number that has not occurred. Conversely let $\sigma$ have only even cycles. In each cycle let $m$ be the smallest number. The pairs $\{m,\sigma(m)\},\{\sigma^2(m),\sigma^3(m)\},\ldots$ of all cycles form $\pi$, and the pairs $\{\sigma(m),\sigma^2(m)\},\{\sigma^3(m),\sigma^4(m)\},\ldots$ form $\rho$. The two constructions are inverse to each other.
+
+  *Step 4.* If $\sigma$ belongs to $(\pi,\rho)$, then the product of the terms of $\pi$ and $\rho$ in the Pfaffian is $\operatorname{sgn}(\sigma)\prod_ia_{i\sigma(i)}$. Write the cycles of $\sigma$ one after the other, each beginning with its smallest number, as a sequence $c_1,\ldots,c_{2n}$. Then $c_1,c_2\,|\,c_3,c_4\,|\cdots$ are the pairs of $\pi$, and $\sigma(c_1),\sigma(c_2)\,|\,\sigma(c_3),\sigma(c_4)\,|\cdots$ are the pairs of $\rho$. Use the first step for these two orders. The product of the entries of $A$ contains for each $i$ the factor $a_{i\sigma(i)}$ exactly once: for $i=c_1,c_3,\ldots$ it belongs to $\pi$, and for $i=c_2,c_4,\ldots$ to $\rho$, since $\sigma(c_1)=c_2$ and so on. The permutation $t\mapsto\sigma(c_t)$ is the composition of $\sigma$ with $t\mapsto c_t$. So the product of the two signs is $\operatorname{sgn}(\sigma)$.
+
+  *Step 5.* The theorem holds. Multiply out the square of the Pfaffian. By the third and the fourth step it is the sum of $\operatorname{sgn}(\sigma)\prod_ia_{i\sigma(i)}$ over all $\sigma$ with only even cycles. By the second step this is $\det A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.pfaffian
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Expand the determinant over the permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let the pairs of $\pi$ be written in any order and each of them in any order, as $c_1,c_2\,|\,c_3,c_4\,|\cdots|\,c_{2n-1},c_{2n}$.
+  title: The order does not matter
+- id: s2
+  output: In $\det A=\sum_\sigma\operatorname{sgn}(\sigma)\prod_ia_{i\sigma(i)}$ the terms of all permutations with
+    a cycle of odd length add up to $0$.
+  title: Odd cycles cancel
+- id: s3
+  output: The pairs $(\pi,\rho)$ of pairings correspond one to one to the permutations $\sigma$ in which all cycles
+    have even length.
+  title: Pairs of pairings
+- id: s4
+  output: If $\sigma$ belongs to $(\pi,\rho)$, then the product of the terms of $\pi$ and $\rho$ in the Pfaffian
+    is $\operatorname{sgn}(\sigma)\prod_ia_{i\sigma(i)}$.
+  title: The signs
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: The square
+  after:
+  - s2
+  - s3
+  - s4

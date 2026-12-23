@@ -1,0 +1,28 @@
+id: comb.matchings.exchange.proof
+kind: proof
+cluster: comb-matchings
+status: draft
+title: At most two edges at each vertex
+gist: Each matching gives at most one edge at a vertex, so nothing can branch.
+body: |-
+  *Step 1.* Part (a) holds. A vertex is an end of at most one edge of $M$ and of at most one edge of $N$. So its degree in $H$ is at most $2$, and if it is $2$, then one of the two edges is in $M$ and the other in $N$. Let $v_0,\ldots,v_k$ be a longest path in $K$. If $k=0$, then $K$ has only one vertex. Let $k\ge1$. The neighbours of $v_0$ lie on the path, because the path cannot be made longer, and the same holds for $v_k$. For $0<i<k$ the vertex $v_i$ has the two neighbours $v_{i-1}$ and $v_{i+1}$ and no others. So $v_0$ is joined to $v_1$ and to no other vertex except perhaps $v_k$. No edge of $H$ leaves the path, so $K$ has no other vertices. If $k\ge2$ and $v_0$ and $v_k$ are joined, $K$ is a cycle, and otherwise a path. Two edges that follow each other have a common end, so they do not belong to the same matching. In a cycle the edges of $M$ and $N$ can alternate only if the length is even.
+
+  *Step 2.* Part (b) holds. Outside $K$ there are no edges of $C$, so $M\mathbin\triangle C$ and $M$ have the same edges at each vertex there. Let $x$ be a vertex of $K$. The edges of $M\mathbin\triangle N$ at $x$ are in $C$. So the edges of $M\mathbin\triangle C$ at $x$ are those in $M\cap N$ and those in $N\setminus M$. These are the edges of $N$ at $x$. Hence every vertex is an end of at most one edge of $M\mathbin\triangle C$, and it is covered as claimed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.matchings.exchange
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Take a longest path in a component.
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Paths and cycles
+- id: s2
+  output: Part (b) holds.
+  title: The exchange
+  after:
+  - s1

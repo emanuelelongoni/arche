@@ -1,0 +1,38 @@
+id: comb.matchings.matching
+kind: definition
+cluster: comb-matchings
+status: draft
+title: Matchings and odd components
+gist: How many vertices a largest matching leaves over, and the number that will be compared with it.
+body: |-
+  Let $G$ be a graph with the finite set $V$ of vertices, as in [[comb.graphs.graph]].
+
+  *Matchings*
+
+  A *matching* in $G$ is a set $M$ of edges such that no two of them have a common end. It *covers* the ends of its edges and *misses* the other vertices. The vertex that is joined to $x$ by an edge of $M$ is the *partner* of $x$ in $M$. A matching is *perfect* if it covers all vertices. The largest number of edges of a matching is $\nu(G)$, and a matching with $\nu(G)$ edges is a *maximum* matching. Every maximum matching misses the same number of vertices, namely
+  $$\operatorname{def}(G)=|V|-2\nu(G),$$
+  the *deficiency* of $G$. So $G$ has a perfect matching exactly if $\operatorname{def}(G)=0$. The empty graph has the empty set as a perfect matching.
+
+  *Odd components*
+
+  For $S\subseteq V$ let $G-S$ be the graph with the vertices $V\setminus S$ and all edges of $G$ between them. For one vertex $v$ we write $G-v$. Let $o(H)$ be the number of components of the graph $H$ that have an odd number of vertices, the *odd components*. The number of vertices of $H$ and $o(H)$ are both even or both odd. In particular
+  $$|V|\equiv|S|+o(G-S)\pmod2.$$
+
+  *Symmetric difference*
+
+  For two sets $M$, $N$ the set $M\mathbin\triangle N$ contains what belongs to exactly one of them.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs, paths, cycles and components.
+parts:
+- id: matchings
+  title: Matchings
+- id: odd-components
+  title: Odd components
+- id: symmetric-difference
+  title: Symmetric difference

@@ -1,0 +1,21 @@
+id: comb.matchings.tutte.comparison
+kind: comparison
+cluster: comb-matchings
+status: draft
+title: Too few edges or too many
+gist: One proof makes the graph as large as possible, the other one takes it apart.
+body: |-
+  The proof [[comb.matchings.tutte.proof-by-saturation]] argues by contradiction. It replaces the graph by one with more edges, in which the obstacle can be read off: it is the set of the vertices that are joined to all others. The original graph is lost on the way. The method works for many statements that remain true when edges are added.
+
+  The proof [[comb.matchings.tutte.proof-by-gallais-lemma]] stays with the given graph and constructs the obstacle from it. It proves more than the theorem: for every graph there is a set $S$ that explains exactly how many vertices a maximum matching must miss. If one follows the choice of $S$ more carefully, one is led to the structure in [[comb.matchings.gallai-edmonds]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.matchings.tutte.proof-by-saturation
+- comb.matchings.tutte.proof-by-gallais-lemma
+requires:
+- atom: comb.matchings.tutte
+  capability: explain
+  reason: Compare its proofs.

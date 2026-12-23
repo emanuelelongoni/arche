@@ -37,3 +37,13 @@ steps:
   title: The exponential of the logarithm
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Zeta.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Zeta.zeta
+  scope: Both parts for every matrix with entries 0 and 1. Part (a) expands the trace as the sum of the products
+    along all closed words and matches these with the periodic two-sided sequences. Part (b) is an identity of formal
+    power series over the complex numbers with Mathlib's exponential series and det(I - zM) taken in the power series
+    ring; the equation for one eigenvalue is proved to be exp(sum) times (1 - μz) = 1 and these are multiplied.
+    The facts about eigenvalues (trace of a power, factorisation of the determinant) and the logarithm of 1 - μz
+    come from TauCeti. The determinant of the golden mean shift is a separate theorem; the remark on other closed
+    sets of sequences is not formalised.

@@ -1,0 +1,36 @@
+id: comb.count.inclusion-exclusion.proof-by-single-elements
+kind: proof
+cluster: comb-counting
+status: draft
+title: The contribution of one element
+gist: An element is counted with signs once for each subset of the sets that contain it.
+body: |-
+  *The idea*
+
+  Ask how often a single $x$ is counted on the right side, with signs.
+
+  *The argument*
+
+  *Step 1.* An element $x\in X$ contributes $1$ to the sum if it lies in no $A_i$, and $0$ otherwise. Let $J$ be the set of all $i$ with $x\in A_i$. Then $x\in A_I$ if and only if $I\subseteq J$. So $x$ contributes $\sum_{I\subseteq J}(-1)^{|I|}$. For $J=\varnothing$ this is $1$. For $J\ne\varnothing$ it is $0$ by [[comb.count.even-odd]]. Add over all $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.inclusion-exclusion
+requires:
+- atom: comb.count.even-odd
+  capability: apply
+  reason: Add the signs over all subsets of a set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An element $x\in X$ contributes $1$ to the sum if it lies in no $A_i$, and $0$ otherwise.
+  title: One element
+hypotheses:
+- hypothesis: $X$ is finite.
+  used_in:
+  - s1

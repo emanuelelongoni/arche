@@ -1,0 +1,24 @@
+id: comb.count.false-surjections.witness
+kind: witness
+cluster: comb-counting
+status: draft
+title: Three elements onto two
+gist: The blocks need not be pieces of a row.
+body: |-
+  Let $n=3$ and $k=2$. The claim gives $2\cdot\binom21=4$. But there are $2^3=8$ maps from $\{1,2,3\}$ to $\{a,b\}$, and only $2$ of them are not surjective. So there are $6$ surjective maps. The two missing ones have the blocks $\{1,3\}$ and $\{2\}$, which are not pieces of the row $1,2,3$.
+
+  *What is true*
+
+  Dividers count the possible *sizes* of the pieces, as if the elements were indistinguishable [[comb.count.stars-and-bars]]. For different elements one needs the number of divisions into blocks. Here $S(3,2)=3$, and the number is $2!\cdot3=6$ [[comb.count.stirling]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.count.false-surjections
+requires:
+- atom: comb.count.false-surjections
+  capability: read
+  reason: Test the claim in the smallest interesting case.
+parts:
+- id: what-is-true
+  title: What is true

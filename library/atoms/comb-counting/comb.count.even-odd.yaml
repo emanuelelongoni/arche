@@ -1,0 +1,17 @@
+id: comb.count.even-odd
+kind: statement
+cluster: comb-counting
+status: draft
+title: As many even subsets as odd ones
+gist: In a nonempty set, one element can turn even subsets into odd ones.
+body: |-
+  For $n\ge1$ a set with $n$ elements has $2^{n-1}$ subsets with an even number of elements and $2^{n-1}$ with an odd number. In other words
+  $$\sum_{k=0}^n(-1)^k\binom nk=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know that every size has its own number of subsets.

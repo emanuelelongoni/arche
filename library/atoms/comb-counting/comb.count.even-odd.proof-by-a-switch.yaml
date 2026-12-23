@@ -1,0 +1,32 @@
+id: comb.count.even-odd.proof-by-a-switch
+kind: proof
+cluster: comb-counting
+status: draft
+title: One element as a switch
+gist: Add a fixed element if it is missing, and remove it if it is there.
+body: |-
+  *The idea*
+
+  Fix one element $a$. Every subset has a partner that differs from it only in $a$. One of the two is even and the other is odd.
+
+  *The argument*
+
+  *Step 1.* There are as many even as odd subsets. Fix $a$ in the set. For a subset $S$ let $S'$ be $S\cup\{a\}$ if $a\notin S$, and $S$ without $a$ if $a\in S$. Then $(S')'=S$, and $|S'|=|S|\pm1$. So $S\mapsto S'$ is a bijection between the even and the odd subsets. There are $2^n$ subsets in all. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.even-odd
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are as many even as odd subsets.
+  title: The bijection
+hypotheses:
+- hypothesis: The set is not empty.
+  used_in:
+  - s1

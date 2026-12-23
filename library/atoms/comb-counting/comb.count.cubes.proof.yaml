@@ -1,0 +1,38 @@
+id: comb.count.cubes.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: The multiplication table
+gist: Add up the table as a product, and then along its corners.
+body: |-
+  *The idea*
+
+  The table with the entry $ij$ in row $i$ and column $j$ has the sum $(1+\cdots+n)^2$. Now divide it into strips that have the shape of a corner. The $k$-th strip has the sum $k^3$.
+
+  *The argument*
+
+  *Step 1.* The sum of all $ij$ with $1\le i,j\le n$ is $(1+2+\cdots+n)^2$. This is the distributive law. The sum $1+2+\cdots+n$ is $\frac{n(n+1)}2$, because the sum together with itself in reverse order gives $n$ times $n+1$.
+
+  *Step 2.* The sum of the entries with $\max(i,j)=k$ is $k^3$. The row $k$ up to the column $k$ has the sum $k(1+\cdots+k)$, and so has the column. The corner $k^2$ is counted twice. This gives $k\cdot k(k+1)-k^2=k^3$. Every entry of the table belongs to exactly one $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.cubes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum of all $ij$ with $1\le i,j\le n$ is $(1+2+\cdots+n)^2$.
+  title: The whole table
+- id: s2
+  output: The sum of the entries with $\max(i,j)=k$ is $k^3$.
+  title: One corner strip
+hypotheses:
+- hypothesis: $n\ge0$ is a whole number.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,45 @@
+id: comb.count.zeckendorf.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Always take the largest
+gist: The largest Fibonacci number that fits must be used, because all smaller ones together are not enough.
+body: |-
+  *The idea*
+
+  Take the largest Fibonacci number that is at most $n$ and continue with the rest. The rest is too small for the neighbour. For uniqueness show that the smaller numbers cannot replace the largest one.
+
+  *The argument*
+
+  *Step 1.* A sum as in the claim with $r\ge1$ satisfies $F_{k_1}\le n<F_{k_1+1}$. The left inequality is clear. For the right one use induction on $r$. For $r=1$, $F_{k_1}<F_{k_1+1}$, since $k_1\ge2$. For $r\ge2$ the sum without $F_{k_1}$ is less than $F_{k_2+1}\le F_{k_1-1}$. So $n<F_{k_1}+F_{k_1-1}=F_{k_1+1}$.
+
+  *Step 2.* Every $n\ge0$ has such a representation. For $n=0$ take $r=0$. For $n\ge1$ use induction. Let $k\ge2$ be the index with $F_k\le n<F_{k+1}$. Then $n-F_k<F_{k+1}-F_k=F_{k-1}$. By induction $n-F_k$ has a representation. Its largest index is less than $k-1$, because the terms are at most $n-F_k$. So $F_k$ can be added.
+
+  *Step 3.* The representation is unique. For $n=0$ it is empty. For $n\ge1$ the first step determines $k_1$ from $n$, because the numbers $F_2<F_3<\cdots$ increase. By induction the representation of $n-F_{k_1}$ is unique. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.zeckendorf
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A sum as in the claim with $r\ge1$ satisfies $F_{k_1}\le n<F_{k_1+1}$.
+  title: Sums without neighbours are small
+- id: s2
+  output: Every $n\ge0$ has such a representation.
+  title: Existence
+- id: s3
+  output: The representation is unique.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: No two indices are equal or neighbours.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,39 @@
+id: comb.count.derangements.proof-by-inclusion-exclusion
+kind: proof
+cluster: comb-counting
+status: draft
+title: Prescribed fixed points
+gist: Permutations with some prescribed fixed points are permutations of the rest.
+body: |-
+  *The idea*
+
+  Let $A_i$ be the set of permutations that fix $i$. We count the permutations outside all $A_i$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. For $I\subseteq\{1,\ldots,n\}$ with $k$ elements, $A_I$ consists of the permutations that fix every $i\in I$. They permute the other elements arbitrarily, so $|A_I|=(n-k)!$. By [[comb.count.inclusion-exclusion]]
+  $$D_n=\sum_{k=0}^n(-1)^k\binom nk(n-k)!=\sum_{k=0}^n(-1)^k\frac{n!}{k!}.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.derangements
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: Count the permutations outside n sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Count
+hypotheses:
+- hypothesis: The set $\{1,\ldots,n\}$ is finite.
+  used_in:
+  - s1

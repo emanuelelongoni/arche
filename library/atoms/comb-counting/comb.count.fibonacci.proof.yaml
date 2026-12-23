@@ -1,0 +1,47 @@
+id: comb.count.fibonacci.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Cutting the strip
+gist: A cut at a given place is possible, or a long tile lies across it.
+body: |-
+  *The idea*
+
+  Look at the last tile for (a), and at one fixed place in the strip for (b). The formula in (b) allows a Euclidean algorithm for the indices.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $t_n$ be the number of tilings. Then $t_0=t_1=1$. The last tile has the length $1$ or $2$, so $t_n=t_{n-1}+t_{n-2}$ for $n\ge2$. Hence $t_n=F_{n+1}$.
+
+  *Step 2.* Part (b) holds. For $n=0$ it is clear. For $n\ge1$ consider a strip of length $m+n-1$, which has $F_{m+n}$ tilings, and the place after the length $m-1$. If no tile lies across it, the parts of the lengths $m-1$ and $n$ are tiled separately, in $F_mF_{n+1}$ ways. If a long tile lies across it, the parts of the lengths $m-2$ and $n-1$ remain, with $F_{m-1}F_n$ tilings; for $m=1$ this case does not occur, and $F_0=0$.
+
+  *Step 3.* Part (c) holds. Two neighbouring Fibonacci numbers have no common divisor except $1$, because a common divisor of $F_{n+1}$ and $F_n$ divides $F_{n-1}$, and so on down to $F_1=1$. For $m\ge1$ it follows from (b) that $\gcd(F_m,F_{m+n})=\gcd(F_m,F_{m-1}F_n)=\gcd(F_m,F_n)$. So the greatest common divisor does not change when the smaller index is subtracted from the larger one. The Euclidean algorithm leads to the indices $\gcd(m,n)$ and $0$, and $F_0=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.fibonacci
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Tilings
+- id: s2
+  output: Part (b) holds.
+  title: Cut at one place
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Common divisors
+  after:
+  - s2
+hypotheses:
+- hypothesis: The tiles have the lengths $1$ and $2$.
+  used_in:
+  - s1
+  - s2

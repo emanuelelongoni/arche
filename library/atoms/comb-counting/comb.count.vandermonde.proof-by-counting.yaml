@@ -1,0 +1,50 @@
+id: comb.count.vandermonde.proof-by-counting
+kind: proof
+cluster: comb-counting
+status: draft
+title: A committee from two groups
+gist: Sort the committees by the number of members from the first group.
+body: |-
+  *The idea*
+
+  Choose $k$ people from $m$ women and $n$ men. If $i$ of them are women, there are $\binom mi\binom n{k-i}$ possibilities. A polynomial identity that holds for all whole numbers holds everywhere.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $M$ and $N$ be disjoint sets with $m$ and $n$ elements. A subset of $M\cup N$ with $k$ elements consists of a subset of $M$ with some number $i$ of elements and a subset of $N$ with $k-i$ elements.
+
+  *Step 2.* Part (b) holds. Put $m=k=n$ and use $\binom n{n-i}=\binom ni$ [[comb.count.pascal]].
+
+  *Step 3.* Part (c) holds. Both sides are polynomials in $x$ and $y$ with rational coefficients. They agree for all whole numbers $x,y\ge0$. For a fixed whole number $y$ the difference is a polynomial in $x$ with infinitely many zeros, so it is $0$. Hence every coefficient, as a polynomial in $y$, has infinitely many zeros and is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.vandermonde
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: Use the symmetry of binomial coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Whole numbers
+- id: s2
+  output: Part (b) holds.
+  title: Squares
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Arbitrary numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The characteristic of the field is $0$, in part (c).
+  used_in:
+  - s3

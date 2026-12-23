@@ -1,0 +1,39 @@
+id: comb.count.derangements.proof-by-recursion
+kind: proof
+cluster: comb-counting
+status: draft
+title: Where does the last element go?
+gist: Remove the last element from its cycle, and a smaller permutation of the same kind remains.
+body: |-
+  *The idea*
+
+  Let the permutation send $n$ to $i$. If it also sends $i$ to $n$, forget both. Otherwise take $n$ out of its cycle.
+
+  *The argument*
+
+  *Step 1.* For $n\ge2$ we have $D_n=(n-1)(D_{n-1}+D_{n-2})$. A permutation $\sigma$ without fixed points sends $n$ to one of $n-1$ elements $i$. If $\sigma(i)=n$, the other $n-2$ elements are permuted without fixed points, in $D_{n-2}$ ways. If $\sigma(i)\ne n$, let $j=\sigma^{-1}(n)$, so $j\ne i$. Let $\sigma'$ agree with $\sigma$ on $\{1,\ldots,n-1\}$, except that $\sigma'(j)=i$. This is a permutation of $\{1,\ldots,n-1\}$ without fixed points. Conversely $\sigma$ is recovered from $\sigma'$ and $i$. So there are $D_{n-1}$ possibilities.
+
+  *Step 2.* The formula holds. By the first step $D_n-nD_{n-1}=-\bigl(D_{n-1}-(n-1)D_{n-2}\bigr)$ for $n\ge2$. Since $D_1-D_0=-1$, $D_n-nD_{n-1}=(-1)^n$ for all $n\ge1$. Divide by $n!$. This gives $\frac{D_n}{n!}=\frac{D_{n-1}}{(n-1)!}+\frac{(-1)^n}{n!}$. Add these equations, beginning with $\frac{D_0}{0!}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.derangements
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge2$ we have $D_n=(n-1)(D_{n-1}+D_{n-2})$.
+  title: A recursion
+- id: s2
+  output: The formula holds.
+  title: Solve it
+  after:
+  - s1
+hypotheses:
+- hypothesis: The permutations have no fixed point.
+  used_in:
+  - s1

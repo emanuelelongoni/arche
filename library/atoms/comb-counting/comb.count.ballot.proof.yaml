@@ -1,0 +1,36 @@
+id: comb.count.ballot.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Rotate every order
+gist: Every order has the same number of good rotations.
+body: |-
+  *The idea*
+
+  Write $1$ for a vote for $A$ and $-1$ for a vote for $B$. The cycle lemma says that $a-b$ of the $a+b$ rotations of any order are good.
+
+  *The argument*
+
+  *Step 1.* The formula holds. Let $m=a+b$, and let $G$ be the number of good orders. Count the pairs $(x,j)$ of an order $x$ and a number $0\le j<m$ for which the rotation of $x$ by $j$ is good. For each $x$ there are $a-b$ such $j$ by [[comb.count.cycle-lemma]], so there are $(a-b)\binom ma$ pairs. For each $j$ the rotation by $j$ is a bijection on the set of orders, so there are $G$ such $x$, and $mG$ pairs. Compare. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.ballot
+requires:
+- atom: comb.count.cycle-lemma
+  capability: apply
+  reason: Count the good rotations of one order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Count pairs twice
+hypotheses:
+- hypothesis: $a>b$.
+  used_in:
+  - s1

@@ -1,0 +1,43 @@
+id: comb.count.catalan.proof-by-reflection
+kind: proof
+cluster: comb-counting
+status: draft
+title: Reversing the first mistake
+gist: Exchange all brackets up to the first mistake, and unbalanced sequences become arbitrary ones of another kind.
+body: |-
+  *The idea*
+
+  Count the unbalanced sequences. At the first mistake there is one closing bracket too many. Exchange the two kinds of brackets up to this point.
+
+  *The argument*
+
+  *Step 1.* There are $\binom{2n}{n+1}$ unbalanced sequences. In an unbalanced sequence take the shortest initial part with more closing than opening brackets. It has $j+1$ closing and $j$ opening ones for some $j$. Exchange the kinds in this part. The result has $n+1$ opening and $n-1$ closing brackets. Conversely, in every sequence with $n+1$ opening and $n-1$ closing brackets there is a shortest initial part with more opening than closing brackets. Exchanging the kinds in it gives back an unbalanced sequence. So this is a bijection, and the sequences with $n+1$ opening brackets number $\binom{2n}{n+1}$.
+
+  *Step 2.* We have $C_n=\frac1{n+1}\binom{2n}n$. By the first step $C_n=\binom{2n}n-\binom{2n}{n+1}$, and $\binom{2n}{n+1}=\frac n{n+1}\binom{2n}n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.catalan
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Count sequences by the positions of one kind of bracket.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\binom{2n}{n+1}$ unbalanced sequences.
+  title: Unbalanced sequences
+- id: s2
+  output: We have $C_n=\frac1{n+1}\binom{2n}n$.
+  title: Subtract
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are $n$ brackets of each kind.
+  used_in:
+  - s1

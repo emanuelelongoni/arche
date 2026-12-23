@@ -1,0 +1,52 @@
+id: grp.geometric.milnor-schwarz.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Walk through the space and look for the nearest helper
+gist: A chain in the space is followed by group elements, and neighbours differ by one of finitely many elements.
+body: |-
+  *The idea*
+
+  Go from $o$ to $go$ in steps of length $1$. Near every point of the way there is a point of the orbit. The elements that belong to consecutive points differ only a little.
+
+  *The argument*
+
+  Let $S$ be the set of all $s\in G$ with $d(o,so)\le2R+1$. It is finite, and it contains the inverses of its elements, because $d(o,s^{-1}o)=d(so,o)$.
+
+  *Step 1.* The set $S$ generates $G$, and $|g|_S\le d(o,go)+1$. Let $o=x_0,\ldots,x_n=go$ be a chain with $n\le d(o,go)+1$. If $n=0$, then $go=o$, and we use the chain $o,o$ with $n=1$ instead. For $0<i<n$ choose $g_i$ with $d(x_i,g_io)\le R$, and let $g_0=e$ and $g_n=g$. Then $d(o,g_{i-1}^{-1}g_io)=d(g_{i-1}o,g_io)\le2R+1$. So $g=(g_0^{-1}g_1)(g_1^{-1}g_2)\cdots(g_{n-1}^{-1}g_n)$ is a product of $n$ elements of $S$.
+
+  *Step 2.* The map $g\mapsto go$ is a quasi-isometry. If $g$ is a product of $n$ elements of $S$, then $d(o,go)\le(2R+1)n$, by the triangle inequality and because $G$ acts by isometries. So $d_S(g,h)-1\le d(go,ho)\le(2R+1)d_S(g,h)$, where we used $d(go,ho)=d(o,g^{-1}ho)$. Every point has a distance of at most $R$ from the orbit. By [[grp.geometric.generators]] the same holds with other constants for each finite generating set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.milnor-schwarz
+requires:
+- atom: grp.geometric.generators
+  capability: apply
+  reason: Pass to any other generating set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ generates $G$, and $|g|_S\le d(o,go)+1$.
+  title: The generators
+- id: s2
+  output: The map $g\mapsto go$ is a quasi-isometry.
+  title: The distances
+  after:
+  - s1
+hypotheses:
+- hypothesis: The orbit is $R$-dense.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Only finitely many elements move $o$ by at most $r$.
+  used_in:
+  - s1
+- hypothesis: Points are joined by short chains.
+  used_in:
+  - s1

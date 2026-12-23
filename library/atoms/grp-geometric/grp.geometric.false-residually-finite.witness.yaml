@@ -1,0 +1,33 @@
+id: grp.geometric.false-residually-finite.witness
+kind: witness
+cluster: grp-geometric
+status: draft
+title: Two and three once more
+gist: A finitely generated residually finite group cannot be a proper quotient of itself, but one Baumslag–Solitar
+  group is.
+body: |-
+  Let $G$ be the group with the generators $a,t$ and the relation $ta^2t^{-1}=a^3$. By [[grp.trees.baumslag-solitar]] there is a surjective homomorphism $G\to G$ that is not injective. By [[grp.free.hopfian]] this does not happen in a finitely generated residually finite group. So $G$ is not residually finite.
+
+  Another example is Higman's group [[grp.trees.higman]]. It is infinite, and it has no homomorphism to a finite group except the trivial one.
+
+  *What is true*
+
+  Groups of integer matrices are residually finite [[grp.geometric.residually-finite]], and so are free groups. It is even true for all finitely generated groups of matrices over a field, by a theorem of Malcev.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.geometric.false-residually-finite
+requires:
+- atom: grp.geometric.false-residually-finite
+  capability: read
+  reason: Test the claim on a group with one relation.
+- atom: grp.trees.baumslag-solitar
+  capability: apply
+  reason: Know a group that is a proper quotient of itself.
+- atom: grp.free.hopfian
+  capability: apply
+  reason: Exclude this for residually finite groups.
+parts:
+- id: what-is-true
+  title: What is true

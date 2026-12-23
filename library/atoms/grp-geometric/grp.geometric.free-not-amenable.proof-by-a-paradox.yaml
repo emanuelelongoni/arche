@@ -1,0 +1,45 @@
+id: grp.geometric.free-not-amenable.proof-by-a-paradox
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Two halves that are each almost everything
+gist: Words that begin with x or its inverse make up nearly all of a good set, and so do words that begin with y
+  or its inverse.
+body: |-
+  *The idea*
+
+  Multiply all words that begin with $x^{-1}$ by $x$. One gets all words that do not begin with $x$. So two of the four kinds of words can be moved to cover everything, and the other two kinds as well.
+
+  *The argument*
+
+  For $s\in\{x,x^{-1},y,y^{-1}\}$ let $W_s$ be the set of all reduced words that begin with $s$. These four sets are disjoint.
+
+  *Step 1.* If $F$ is a Følner set for $\{x^{-1},y^{-1}\}$ and $\varepsilon$, then $|F\cap W_x|+|F\cap W_{x^{-1}}|\ge(1-\varepsilon)|F|$, and the same holds for $y$. We have $G=W_x\cup xW_{x^{-1}}$: if $g$ does not begin with $x$, then $x^{-1}g$ begins with $x^{-1}$. So
+  $$|F|\le|F\cap W_x|+|F\cap xW_{x^{-1}}|=|F\cap W_x|+|x^{-1}F\cap W_{x^{-1}}|.$$
+  At most $\varepsilon|F|$ elements of $x^{-1}F$ are not in $F$.
+
+  *Step 2.* $G$ is not amenable. Add the two inequalities. The four sets are disjoint, so the left sides add up to at most $|F|$. This gives $1\ge2(1-\varepsilon)$, which is false for $\varepsilon<\frac12$. The second claim follows from part (b) of [[grp.geometric.amenable-closure]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.free-not-amenable
+requires:
+- atom: grp.geometric.amenable-closure
+  capability: apply
+  reason: Pass from a subgroup to the group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $F$ is a Følner set for $\{x^{-1},y^{-1}\}$ and $\varepsilon$, then $|F\cap W_x|+|F\cap W_{x^{-1}}|\ge(1-\varepsilon)|F|$,
+    and the same holds for $y$.
+  title: Move the words
+- id: s2
+  output: $G$ is not amenable.
+  title: A contradiction
+  after:
+  - s1

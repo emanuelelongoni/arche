@@ -1,0 +1,46 @@
+id: grp.geometric.finite-index.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Let the subgroup act on the group
+gist: The whole group is a space on which the subgroup acts with bounded gaps.
+body: |-
+  *The idea*
+
+  A group is itself a metric space, and its subgroups act on it. So nothing has to be computed with generators.
+
+  *The argument*
+
+  *Step 1.* The action of $H$ on $G$ by multiplication from the left satisfies the conditions of [[grp.geometric.milnor-schwarz]] with $o=e$. Let $d$ be a word metric on $G$. It is preserved by multiplication from the left. Two elements at the distance $n$ are joined by a chain with $n$ steps. Let $G=Hr_1\cup\cdots\cup Hr_k$ and $R=\max|r_i|$. An element $hr_i$ has the distance $|r_i|\le R$ from $h$. And there are only finitely many elements of a given length. The map $h\mapsto h\cdot e$ is the inclusion. $\blacksquare$
+
+  *Remarks*
+
+  Schreier's lemma [[grp.free.schreier-lemma]] gives explicit generators and a bound for their number. This proof gives less information about the generators and more about distances.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.finite-index
+requires:
+- atom: grp.geometric.milnor-schwarz
+  capability: apply
+  reason: Conclude from the action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The action of $H$ on $G$ by multiplication from the left satisfies the conditions of [[grp.geometric.milnor-schwarz]]
+    with $o=e$.
+  title: The conditions
+hypotheses:
+- hypothesis: The index is finite.
+  used_in:
+  - s1
+- hypothesis: $G$ is finitely generated.
+  used_in:
+  - s1

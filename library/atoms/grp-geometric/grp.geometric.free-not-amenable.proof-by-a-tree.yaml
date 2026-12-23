@@ -1,0 +1,44 @@
+id: grp.geometric.free-not-amenable.proof-by-a-tree
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Finite pieces of a tree have large borders
+gist: In a tree where every vertex has four neighbours a finite set of vertices has more edges leaving it than inside.
+body: |-
+  *The idea*
+
+  A finite graph without cycles has fewer edges than vertices. But every vertex has four edges. So most of them lead out of the finite set.
+
+  *The argument*
+
+  Join $g$ and $sg$ by an edge for each $g\in G$ and $s\in\{x,y\}$. This graph has no cycle, because a cycle would give a nonempty reduced word that is $e$. Each vertex has four edges, which lead to $xg,x^{-1}g,yg,y^{-1}g$.
+
+  *Step 1.* From a finite nonempty set $F$ of vertices at least $2|F|+2$ edges lead to vertices outside $F$. There are at most $|F|-1$ edges between vertices of $F$, since the graph has no cycle. The four edges at each vertex of $F$ are $4|F|$ in total, where the inner edges are counted twice. So at least $4|F|-2(|F|-1)$ lead outside.
+
+  *Step 2.* $G$ is not amenable. The number of edges that leave $F$ is $\sum_s|sF\setminus F|$, where $s$ runs through $x,x^{-1},y,y^{-1}$. For a Følner set for these four elements and $\varepsilon=\frac14$ it is at most $|F|$, which contradicts the first step. The second claim follows from part (b) of [[grp.geometric.amenable-closure]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.free-not-amenable
+requires:
+- atom: grp.geometric.amenable-closure
+  capability: apply
+  reason: Pass to larger groups.
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: Know the tree of a free group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From a finite nonempty set $F$ of vertices at least $2|F|+2$ edges lead to vertices outside $F$.
+  title: The border
+- id: s2
+  output: $G$ is not amenable.
+  title: A contradiction
+  after:
+  - s1

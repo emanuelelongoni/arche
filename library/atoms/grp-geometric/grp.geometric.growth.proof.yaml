@@ -1,0 +1,45 @@
+id: grp.geometric.growth.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Count what can be reached
+gist: In each case the coordinates that can be reached with n steps are easy to bound from both sides.
+body: |-
+  *The idea*
+
+  In the Heisenberg group the entry $c$ can grow like the square of the number of steps. This explains the exponent $4=1+1+2$.
+
+  *The argument*
+
+  Write $(a,b,c)$ for the matrix in (b). Then $(a,b,c)(a',b',c')=(a+a',\,b+b',\,c+c'+ab')$.
+
+  *Step 1.* Part (a) holds. The length of a vector is the sum of the absolute values of its coordinates. If it is at most $n$, all coordinates are between $-n$ and $n$. If all coordinates have an absolute value of at most $\lfloor\frac nk\rfloor$, the length is at most $n$.
+
+  *Step 2.* In (b) $b(n)\le27n^4$ for $n\ge1$. Let $(a,b,c)$ be a product of at most $n$ generators and inverses. Each factor changes one of $a$ and $b$ by $1$. So $|a|,|b|\le n$. The entry $c$ changes only with a factor $y^{\pm1}$, by at most $|a|\le n$. So $|c|\le n^2$. There are at most $(2n+1)^2(2n^2+1)\le(3n)^2\cdot3n^2$ such triples.
+
+  *Step 3.* In (b) every $(a,b,c)$ with $|a|,|b|\le m$ and $|c|\le m^2$ has a length of at most $8m$, where $m\ge1$. We have $x^iy^jx^{-i}y^{-j}=(0,0,ij)$. Let $0\le c\le m^2$ and $c=qm+r$ with $0\le r<m$, so $q\le m$. Then $(0,0,c)$ is the product of $(0,0,qm)$ and $(0,0,r)$, and its length is at most $2(m+q)+2(r+1)\le6m$. For negative $c$ take the inverse. Finally $(a,b,c)=y^bx^a(0,0,c)$. So $b(8m)\ge(2m+1)^2(2m^2+1)\ge8m^4$. For $n\ge8$ let $m=\lfloor\frac n8\rfloor\ge\frac n{16}$, and for $n<8$ use $b(n)\ge1$.
+
+  *Step 4.* Part (c) holds. The elements of length $j\ge1$ are the reduced words with $j$ letters. There are $2k$ choices for the first letter and $2k-1$ for each further one, since the inverse of the letter before is excluded. So $b(n)=1+\sum_{j=1}^n2k(2k-1)^{j-1}$. Sum the geometric series. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.growth
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Lattices
+- id: s2
+  output: In (b) $b(n)\le27n^4$ for $n\ge1$.
+  title: The Heisenberg group from above
+- id: s3
+  output: In (b) every $(a,b,c)$ with $|a|,|b|\le m$ and $|c|\le m^2$ has a length of at most $8m$, where $m\ge1$.
+  title: The Heisenberg group from below
+- id: s4
+  output: Part (c) holds.
+  title: Free groups

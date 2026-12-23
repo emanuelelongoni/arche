@@ -1,0 +1,39 @@
+id: x.grp.geometric.ray.solution
+kind: solution
+cluster: grp-geometric
+status: draft
+title: Follow the infinitely many
+gist: At each step at least one of finitely many continuations can be extended arbitrarily far.
+body: |-
+  *The answer*
+
+  There are shortest paths of every length. Choose one step after another so that infinitely many of them go on in the same way.
+
+  *The argument*
+
+  *Step 1.* For each $n$ there is a shortest path $e=h_0,h_1,\ldots,h_n$, so one with $d_S(h_i,h_j)=|i-j|$. There are only finitely many elements with a length less than $n$, but $G$ is infinite. Some element has a length of at least $n$. On a shortest path from $e$ to it take the first $n$ steps. If two points on a shortest path had a smaller distance than along the path, the path could be made shorter.
+
+  *Step 2.* There is an infinite path. Call a finite shortest path from $e$ good if it is the beginning of shortest paths of every greater length. The path that consists of $e$ alone is good, by the first step. A good path has a good continuation by one step: there are finitely many continuations, and if each had a greatest length up to which it can be extended, so would the path. Continue in this way. Any two points of the infinite path lie on one of the finite shortest paths. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.geometric.ray
+requires:
+- atom: grp.geometric.word-metric
+  capability: apply
+  reason: Measure the parts of a shortest path.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $n$ there is a shortest path $e=h_0,h_1,\ldots,h_n$, so one with $d_S(h_i,h_j)=|i-j|$.
+  title: Shortest paths of every length
+- id: s2
+  output: There is an infinite path.
+  title: An infinite path
+  after:
+  - s1

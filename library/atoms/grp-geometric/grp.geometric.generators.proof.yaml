@@ -1,0 +1,28 @@
+id: grp.geometric.generators.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Write one set in terms of the other
+gist: Each of the finitely many generators in one set has a bounded length for the other.
+body: |-
+  *The idea*
+
+  A path that is made of steps from $T$ becomes a path of steps from $S$ if each step is replaced by a short detour.
+
+  *The argument*
+
+  *Step 1.* The inequalities hold. Let $C\ge1$ be at least $|t|_S$ for all $t\in T$ and at least $|s|_T$ for all $s\in S$. If $x$ is a product of $n$ elements of $T$ and inverses, then $|x|_S\le Cn$. So $|x|_S\le C|x|_T$, and in the same way $|x|_T\le C|x|_S$. Take $x=g^{-1}h$. An element with $|x|_S\le n$ has $|x|_T\le Cn$, which gives the claim on the growth. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.generators
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequalities hold.
+  title: The constant

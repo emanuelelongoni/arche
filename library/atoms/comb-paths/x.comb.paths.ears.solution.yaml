@@ -33,3 +33,13 @@ steps:
   title: Counting
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LatticePaths/Ears.lean
+  declaration: Arche.Lessons.LatticePaths.Ears.ears_count
+  scope: 'For every m ≥ 4 the number of triangulations of the polygon with m vertices in which every triangle has
+    a side on the polygon is m·2^(m−5) (a rational power, so that m = 4 is included), with the values 2 and 5 for
+    m = 4 and m = 5. Triangulations are the sets of diagonals of Shared.lean, as in Objects.lean. Step 1 is the
+    count of the sides over the m−2 triangles (two_ears). In step 2 the triangulations with a marked ear are counted:
+    an ear is given by its middle vertex (card_ears), the rotation of the polygon by one vertex shows that all vertices
+    are equally frequent (marked_eq), and the strip that remains gives two choices for each triangle except the
+    last one (card_strips).'

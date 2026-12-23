@@ -59,3 +59,15 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LatticePaths/MacMahon.lean
+  declaration: Arche.Lessons.LatticePaths.MacMahon.macMahon
+  scope: 'The product formula for the number of a×b arrays with entries from 0 to c that do not increase along rows
+    and columns, for all a, b, c ≥ 1, and the value 20 for a = b = c = 2. The four steps are separate theorems:
+    step1 (the plane partitions and the families of disjoint paths from A_t to B_t are equally many, by a bijection
+    that sends an array to the outlines of its layers, moved by (-t,t)), step2 (the determinant of binomial coefficients,
+    by the certified comb.tableaux.paths; only the identity occurs because paths that change their order meet),
+    step3 (the determinant for X_i, A_t, B_t in every commutative ring) and step4 (the evaluation). In step 3 the
+    factor ∏(X_i−X_j) is split off by writing the entries as polynomials of degree at most n−1 in X_i with coefficients
+    free of the X_i, which gives a product with a Vandermonde matrix; this replaces the divisibility argument of
+    the prose. The factor K is then found for variables by putting X_i = −A_i, as in the prose.'

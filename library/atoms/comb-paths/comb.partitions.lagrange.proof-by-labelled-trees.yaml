@@ -16,8 +16,7 @@ body: |-
 
   *Step 2.* $\frac{n!}{k!}[X^n]f^k$ is the sum of the weights of all rooted forests with $k$ trees on the vertices $1,\ldots,n$. Here the weight of a forest is the product of $\varphi_{d(v)}$ over all vertices $v$, where $d(v)$ is the number of children of $v$. Let $t=\sum t_n\frac{X^n}{n!}$, where $t_n$ is the sum of the weights of all rooted trees on $n$ labelled vertices. By [[comb.partitions.exponential]] $\frac{t^d}{d!}$ belongs to the sets of $d$ trees, and multiplication by $X$ adds a root. So $t=X\sum\varphi_d\frac{t^d}{d!}=X\varphi(t)$, and $t=f$ by the first step. A forest with $k$ trees is a set of $k$ trees.
 
-  *Step 3.* Let $d_1,\ldots,d_n\ge0$ have the sum $n-k$ with $1\le k\le n$. The number $F$ of the rooted forests on $1,\ldots,n$ in which each vertex $v$ has $d_v$ children satisfies
-  $$F\cdot(n-k)!=\frac{(n-k)!}{d_1!\cdots d_n!}\cdot\frac{(n-1)!}{(k-1)!}.$$
+  *Step 3.* Let $d_1,\ldots,d_n\ge0$ have the sum $n-k$ with $1\le k\le n$; then the number $F$ of the rooted forests on $1,\ldots,n$ in which each vertex $v$ has $d_v$ children satisfies $F\cdot(n-k)!=\frac{(n-k)!}{d_1!\cdots d_n!}\cdot\frac{(n-1)!}{(k-1)!}$.
   Count the ways to build such a forest edge by edge, starting with $n$ single vertices, each one a tree with itself as root. An edge joins a vertex $v$, the parent, to the root of another tree. For the parents choose first a word of length $n-k$ in which each $v$ occurs $d_v$ times. This gives the first factor on the right. When there are $m$ trees, the parent lies in one of them, and there are $m-1$ roots of other trees. So there are $(n-1)(n-2)\cdots k$ choices for the children. On the other hand every forest arises from each of the $(n-k)!$ orders of its edges exactly once.
 
   *Step 4.* The formula holds. By the last two steps
@@ -54,7 +53,9 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $d_1,\ldots,d_n\ge0$ have the sum $n-k$ with $1\le k\le n$.
+  output: Let $d_1,\ldots,d_n\ge0$ have the sum $n-k$ with $1\le k\le n$; then the number $F$ of the rooted forests
+    on $1,\ldots,n$ in which each vertex $v$ has $d_v$ children satisfies $F\cdot(n-k)!=\frac{(n-k)!}{d_1!\cdots
+    d_n!}\cdot\frac{(n-1)!}{(k-1)!}$.
   title: Counting forests
 - id: s4
   output: The formula holds.
@@ -62,3 +63,15 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LatticePaths/LagrangeTrees.lean
+  declaration: Arche.Lessons.LatticePaths.LagrangeTrees.lagrange
+  scope: For a commutative ring R containing Q and φ with a unit as constant coefficient there is exactly one f
+    with constant coefficient 0 and f = Xφ(f), [X^n]f^k = (k/n)[X^{n−k}]φ^n for 1 ≤ k ≤ n, and f is the inverse
+    of X/φ under substitution. The four steps of the prose are followed (step1, step2, step3, forestSum_eq with
+    lagrange). Rooted forests are parent functions without cycles; the numbered sets of trees are counted by the
+    first step of the certificate of comb.partitions.exponential; a tree is a root with a forest below it. Step
+    3 counts the lists of edges, each joining a vertex to the root of another tree, once by words of parents and
+    choices of children and once by the orders of the edges of each forest (by induction on the last edge). The
+    hypothesis that the constant coefficient is a unit is used only for the last claim. The remark on Cayley's number
+    is not formalised.

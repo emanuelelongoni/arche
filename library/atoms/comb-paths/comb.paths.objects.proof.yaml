@@ -46,3 +46,13 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Partitions
+lean:
+  path: lean/Arche/Lessons/LatticePaths/Objects.lean
+  declaration: Arche.Lessons.LatticePaths.Objects.objects
+  scope: Parts (a), (b), (c) and the recursion, for all n ≥ 0. Binary trees are Mathlib's inductive type; a triangulation
+    is a set of diagonals (i,j) of the polygon with vertices 0,…,n+1 that do not cross and to which no further diagonal
+    can be added (Shared.lean proves that it then has m−3 diagonals and m−2 triangles for m = n+2 ≥ 3); a noncrossing
+    partition is a Finpartition of {1,…,n} with the condition on a<b<c<d. The four cuts of the prose are proved
+    as explicit decompositions, and the numbers are identified by the recursion for balanced sequences, whose number
+    is the certified theorem of Counting/Catalan.lean. The composite bijections between the families, which the
+    prose only mentions, are not written out.

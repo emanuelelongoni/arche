@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Add a place $n+1$, and let the street be a circle, so that $1$ follows $n+1$. Let the wishes be arbitrary in $\{1,\ldots,n+1\}$. All $n$ cars find a place, and one place remains free. The list is good for the original street if and only if the free place is $n+1$. If $n+1$ remains free, no car wished it and no car drove past it, so all cars park as in the original street. Conversely, if all cars park in the original street, they do the same on the circle.
+  *Step 1.* Add a place $n+1$, let the street be a circle, so that $1$ follows $n+1$, and let the wishes be arbitrary in $\{1,\ldots,n+1\}$; then exactly one place remains free, and a list with wishes in $\{1,\ldots,n\}$ is good for the original street if and only if this place is $n+1$. All $n$ cars find a place, because there are $n+1$ places. If $n+1$ remains free, no car wished it and no car drove past it, so all cars park as in the original street. Conversely, if all cars park in the original street, they do the same on the circle.
 
   *Step 2.* The number is $(n+1)^{n-1}$. Adding $1$ to all wishes, modulo $n+1$, moves the free place by $1$. So the $(n+1)^n$ lists fall into groups of $n+1$ lists, and in each group the free place is $n+1$ exactly once. $\blacksquare$
 
@@ -33,10 +33,20 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Add a place $n+1$, and let the street be a circle, so that $1$ follows $n+1$.
+  output: Add a place $n+1$, let the street be a circle, so that $1$ follows $n+1$, and let the wishes be arbitrary
+    in $\{1,\ldots,n+1\}$; then exactly one place remains free, and a list with wishes in $\{1,\ldots,n\}$ is good
+    for the original street if and only if this place is $n+1$.
   title: The circular street
 - id: s2
   output: The number is $(n+1)^{n-1}$.
   title: Rotations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LatticePaths/Parking.lean
+  declaration: Arche.Lessons.LatticePaths.Parking.parking
+  scope: For n ≥ 1 there are (n+1)^(n−1) lists of n wishes in {1,…,n} for which every car finds a place, where each
+    car takes the least free place that is not before its wish. The circular street is modelled by the residues
+    modulo n+1, with 0 as the new place. The two steps are the lemmas street_iff (the new place remains free exactly
+    if all cars park in the street) and leaves_eq, leaves_zero (adding a constant to all wishes moves the free place,
+    so each place remains free equally often). The remark on labelled trees is not formalised.

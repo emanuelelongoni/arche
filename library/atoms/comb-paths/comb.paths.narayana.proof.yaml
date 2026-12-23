@@ -41,3 +41,11 @@ steps:
   title: Rotations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LatticePaths/Narayana.lean
+  declaration: Arche.Lessons.LatticePaths.Narayana.narayana
+  scope: For 1 ≤ k ≤ n the number of Dyck words of semilength n with k places where U is followed at once by D is
+    (1/n)·C(n,k)·C(n,k−1). Dyck words are Mathlib's lists of steps with the condition on prefixes. The map from
+    the lists of climbs and descents to the paths, its inverse, the number of peaks and the criterion by the partial
+    sums are proved explicitly. The lists are counted by the certified theorem on stars and bars, and the rotations
+    by part (b) of the certified cycle lemma of this folder.

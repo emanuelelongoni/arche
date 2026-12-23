@@ -22,6 +22,9 @@ source:
 references: []
 proves: prob.brownian.stopping
 requires:
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Bound the maximum of the path.
 - atom: ana.measure.dominated
   capability: apply
   reason: Take the limit of the mean values.

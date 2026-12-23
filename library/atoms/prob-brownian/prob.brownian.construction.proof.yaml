@@ -16,13 +16,13 @@ body: |-
 
   *Step 1.* Let $B_0=0$ and $B_1=Z_1$. For $n\ge1$, $h=2^{-n}$ and a new point $d=jh$ with $j$ odd let
   $$B_d=\tfrac12(B_{d-h}+B_{d+h})+\sqrt{\tfrac h2}\,Z_d.$$
-  Then for each $n$ the $2^n$ increments between neighbouring multiples of $2^{-n}$ are independent with variance $2^{-n}$. Use induction. An increment $D$ of the previous level has variance $2h$. Its two halves are $\frac D2\pm\sqrt{\frac h2}Z_d$. Both have the variance $\frac h2+\frac h2=h$, and their covariance is $\frac h2-\frac h2=0$. Halves of different increments have covariance $0$ too. Now use (b) of [[prob.brownian.gaussian]].
+  Then for each $n$ the $2^n$ increments between neighbouring multiples of $2^{-n}$ are independent with variance $2^{-n}$. Use induction. An increment $D$ of the previous level has variance $2h$. Its two halves are $\frac D2\pm\sqrt{\frac h2}Z_d$. Both have the variance $\frac h2+\frac h2=h$, and their covariance is $\frac h2-\frac h2=0$. Halves of different increments have covariance $0$ too. All increments are linear combinations of the $Z_d$, so together they form a Gaussian vector. By (a) of [[prob.brownian.gaussian]] this vector has the same distribution as one with independent components.
 
   *Step 2.* Let $F_n$ be the function that agrees with $B$ at the multiples of $2^{-n}$ and is linear between them. Almost surely the $F_n$ converge uniformly on $[0,1]$. We have $\max|F_n-F_{n-1}|=2^{-(n+1)/2}\max|Z_d|$ over the new points $d$. For $r\ge1$ we have $P(|Z|\ge r)\le2e^{-r^2/2}$. So the probability that some of the at most $2^n$ new $Z_d$ has $|Z_d|\ge2\sqrt n$ is at most $2^{n+1}e^{-2n}$. The sum over $n$ is finite. By the lemma of Borel and Cantelli almost surely $\max|F_n-F_{n-1}|\le2^{-(n+1)/2}\,2\sqrt n$ from some $n$ on, and the sum of these bounds is finite.
 
-  *Step 3.* The limit $B$ is a Brownian motion on $[0,1]$. It is continuous. For times $t_1,\ldots,t_m$ choose dyadic times $t_i^{(n)}\to t_i$. The values $B_{t_i^{(n)}}$ converge to $B_{t_i}$ almost surely, and they converge in mean square, because the mean square distance of $B_s$ and $B_t$ for dyadic $s,t$ is $|s-t|$. By (c) of [[prob.brownian.gaussian]] the limit vector is Gaussian, with the covariances $\min(t_i,t_j)$.
+  *Step 3.* The limit $B$ is a Brownian motion on $[0,1]$. Put $B=0$ on the set of probability $0$ where the $F_n$ do not converge uniformly. Then $B$ is continuous. For times $t_1,\ldots,t_m$ choose dyadic times $t_i^{(n)}\to t_i$. The values $B_{t_i^{(n)}}$ converge to $B_{t_i}$ almost surely, and they converge in mean square, because the mean square distance of $B_s$ and $B_t$ for dyadic $s,t$ is $|s-t|$. By (c) of [[prob.brownian.gaussian]] the limit vector is Gaussian, with the covariances $\min(t_i,t_j)$.
 
-  *Step 4.* To get all times take independent copies $B^{(0)},B^{(1)},\ldots$ on $[0,1]$ and put $B_t=B_1^{(0)}+\cdots+B_1^{(k-1)}+B_{t-k}^{(k)}$ for $k\le t\le k+1$. This is continuous. The increments within and between the parts are independent with the right variances. $\blacksquare$
+  *Step 4.* To get all times take independent copies $B^{(0)},B^{(1)},\ldots$ on $[0,1]$ and put $B_t=B_1^{(0)}+\cdots+B_1^{(k-1)}+B_{t-k}^{(k)}$ for $k\le t\le k+1$. This is continuous. Finitely many values form a Gaussian vector, since the copies are independent. The covariance of $B_s$ and $B_t$ is $\min(s,t)$: different copies contribute $0$, and the copy $i$ contributes the length of the part of $[0,\min(s,t)]$ in $[i,i+1]$. So the increments are independent with the right variances, as in the first step. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -60,3 +60,11 @@ steps:
   title: All times
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Brownian/Construction.lean
+  declaration: Arche.Lessons.Brownian.Construction.construction
+  scope: 'There are a probability space and a Brownian motion on [0,∞) on it, built by the four steps of the prose:
+    random midpoints, uniform convergence by Borel and Cantelli, the limit at all times of [0,1], and independent
+    copies put together. What differs: in step 4 the independence of the increments is derived from the joint Gaussian
+    distribution and the covariances min(s,t), not from the increments within and between the parts, and the limit
+    is defined as an upper limit so that it exists for every outcome.'

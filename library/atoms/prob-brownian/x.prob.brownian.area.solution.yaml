@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The vector $(A,B_1)$ is Gaussian. Let $A_n=\frac1n\sum_{j=1}^nB_{j/n}$. The vectors $(A_n,B_1)$ are Gaussian. As $E|B_s-B_t|^2=|s-t|$, the mean square distance satisfies $\sqrt{E|A_n-A|^2}\le\frac1{\sqrt n}\to0$. Use (c) of [[prob.brownian.gaussian]].
+  *Step 1.* The vector $(A,B_1)$ is Gaussian. Let $A_n=\frac1n\sum_{j=1}^nB_{j/n}$. The vectors $(A_n,B_1)$ are Gaussian. As $E|B_s-B_t|^2=|s-t|$, the mean square distance satisfies $\sqrt{E|A_n-A|^2}\le\frac1{\sqrt n}\to0$. Here the integral and the mean value may be exchanged by [[ana.measure.fubini]], because $B$ is almost surely the limit of the step functions $B_{\lceil nt\rceil/n}$ and so measurable in $t$ and the outcome together, up to a set of measure $0$. Use (c) of [[prob.brownian.gaussian]].
 
   *Step 2.* The numbers are as claimed. We have $E(A^2)=\int_0^1\int_0^1\min(s,t)\,ds\,dt=2\int_0^1\int_0^ts\,ds\,dt=\int_0^1t^2dt=\frac13$ and $E(AB_1)=\int_0^1t\,dt=\frac12$. So $E((A-cB_1)B_1)=\frac12-c$, and by (b) of [[prob.brownian.gaussian]] independence holds exactly for $c=\frac12$. $\blacksquare$
 source:
@@ -20,6 +20,9 @@ source:
 references: []
 solves: x.prob.brownian.area
 requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integral over time and the mean value.
 - atom: prob.brownian.gaussian
   capability: apply
   reason: Recognise the limit and test independence.
@@ -37,3 +40,11 @@ steps:
   title: Covariances
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Brownian/Area.lean
+  declaration: Arche.Lessons.Brownian.Area.solution
+  scope: A is square integrable and normal with mean 0 and variance 1/3, and A - cB_1 is independent of B_1 exactly
+    for c = 1/2, by the sums A_n (mean square of A_n - A at most 1/n), the limit theorem for Gaussian vectors and
+    the double integral of min(s,t) as in the prose. As the paths are only almost surely continuous, A is shown
+    to be measurable up to a null set; the joint measurability needed for Fubini, which the text does not mention,
+    is proved.

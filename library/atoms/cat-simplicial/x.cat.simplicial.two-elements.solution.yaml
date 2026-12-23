@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The numbers are right. An $n$-simplex is a string of $n$ elements of the group. A string is of the form $s_iy$ exactly if it contains $1$. So only $(g,g,\ldots,g)$ is not degenerate.
 
-  *Step 2.* The subset is the projective plane. Every point of the realisation of the simplices of dimension at most $2$ lies in the image of a simplex that is not degenerate: one point, one edge $g$, which is a loop $e$, and one triangle $(g,g)$. The edges of the triangle are $x_{01}=g$, $x_{12}=g$ and $x_{02}=g^2=1$, which is degenerate. So the side $02$ is shrunk to the point. This gives a disc whose border is glued to $e$ by running through it twice, that is the projective plane. $\blacksquare$
+  *Step 2.* The subset is the projective plane. We quote without proof that every point of a realisation comes from exactly one simplex that is not degenerate and exactly one point of $|\Delta^n|$ with positive coordinates, and that the images of the simplices of dimension at most $2$ carry the quotient topology of the simplices that are not degenerate, glued along their borders. Every point of the realisation of the simplices of dimension at most $2$ lies in the image of a simplex that is not degenerate: one point, one edge $g$, which is a loop $e$, and one triangle $(g,g)$. The edges of the triangle are $x_{01}=g$, $x_{12}=g$ and $x_{02}=g^2=1$, which is degenerate. So the side $02$ is shrunk to the point. This gives a disc whose border is glued to $e$ by running through it twice, that is the projective plane. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -38,3 +38,13 @@ steps:
   title: Dimension two
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SimplicialSets/TwoElements.lean
+  declaration: Arche.Lessons.SimplicialSets.TwoElements.twoElements
+  scope: 'All three answers for any group {1,g} with g ≠ 1: there are 2^n simplices, only the string (g,…,g) is
+    not of the form s_i y, and the subset of the realisation, with the subspace topology, is homeomorphic to the
+    projective plane, taken as the closed unit disc with antipodal points of its border identified. The prose is
+    followed: the triangle (g,g) covers the subset, its side 02 is shrunk to a point and the sides 01 and 12 are
+    one loop. What the prose quotes about realisations is proved here directly: no other points are glued and the
+    subset is a Hausdorff space, by three moments of a step function, and the triangle with the side 02 shrunk is
+    a disc, by an explicit map onto a convex set.'

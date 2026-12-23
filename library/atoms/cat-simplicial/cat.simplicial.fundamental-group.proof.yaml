@@ -19,7 +19,7 @@ body: |-
 
   *Step 4.* Part (a) holds. Given $a,b,c$ choose $d,e,h$ with the first three statements in the first step. The fourth one says $([a][b])[c]=[h]=[a]([b][c])$. The class of $1$ is neutral. Fillers of $\Lambda_0[2]$ and $\Lambda_2[2]$ give for each $f$ loops $g,g'$ with $(f,g,1)$ and $(g',f,1)\in T$.
 
-  *Step 5.* Part (b) holds. A continuous map of a triangle with the sides $f,g,h$ exists exactly if the path $f$ followed by $g$ can be deformed into $h$ with fixed ends. In a nerve $(f,g,h)\in T$ means $h=gf$. $\blacksquare$
+  *Step 5.* Part (b) holds. By [[cat.simplicial.realisation]] $\operatorname{Sing}(S)$ is a Kan complex, and by [[cat.simplicial.nerve]] so is the nerve of a groupoid. In $\operatorname{Sing}(S)$ the loops are the closed paths at $x$. We show that $(f,g,h)\in T$ exactly if the path $f$ followed by $g$ can be deformed into $h$ with fixed ends. Write $f\cdot g$ for $f$ followed by $g$. The map $(t_0,t_1,t_2)\mapsto(f\cdot g)(\frac{t_1}2+t_2)$ of the triangle has the sides $f$, $g$ and $f\cdot g$, so $(f,g,f\cdot g)\in T$. By the third step $(f,g,h)\in T$ is the same as $f\cdot g\sim h$. So it is enough to show that $p\sim q$ exactly if $p$ can be deformed into $q$. A deformation is a map of a square with $p$ and $q$ on two opposite sides and the constant path $1$ on the other two. The diagonal $k$ cuts the square into triangles that show $(p,1,k)\in T$ and $(1,q,k)\in T$. As $(1,q,q)\in T$, the third step gives $k\sim q$, and so $p\sim k\sim q$. Conversely let a triangle have the sides $p$, $1$ and $q$. For $u\in[0,1]$ go along the straight line from the corner $0$ to the point of the side $12$ that divides it in the ratio $u:(1-u)$. These paths are a deformation of $p$ into $q$ with fixed ends. In a nerve $(f,g,h)\in T$ means $h=gf$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -32,6 +32,9 @@ requires:
 - atom: cat.simplicial.nerve
   capability: apply
   reason: Know fillers in the nerve of a groupoid.
+- atom: cat.simplicial.realisation
+  capability: apply
+  reason: Know that the continuous maps of simplices into a space form a Kan complex.
 parts:
 - id: idea
   title: The idea
@@ -63,3 +66,16 @@ steps:
 - id: s5
   output: Part (b) holds.
   title: Examples
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/SimplicialSets/FundamentalGroup.lean
+  declaration: Arche.Lessons.SimplicialSets.FundamentalGroup.fundamentalGroup
+  scope: Part (a) follows steps 1 to 4 with the same tetrahedra (LoopGroup.lean). For part (b), a triangle in Sing(S)
+    with sides p, q, r exists exactly if p followed by q is homotopic to r with fixed ends, and the group is isomorphic
+    to the fundamental group of S, where p is traversed first; in the nerve of a groupoid (f,g,h) in T means h =
+    gf, and the group is the opposite of the automorphism group of the object. As in step 5, the triangle with the
+    sides p, q and p followed by q is written down, and the square of a homotopy is cut along its diagonal. That
+    Sing(S) and the nerve of a groupoid are Kan complexes is imported from the certificates of cat.simplicial.realisation
+    (b) and cat.simplicial.nerve (c).

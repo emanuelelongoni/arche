@@ -1,0 +1,48 @@
+id: ana.line.archimedean.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: A ceiling could be lowered by one
+gist: If the natural numbers had a least upper bound, subtracting one would give another.
+body: |-
+  *The idea*
+
+  A set that is closed under adding $1$ cannot have a lowest ceiling. Just below the ceiling there would be a member, and the next one would be above it.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Otherwise $\mathbb N$ has an upper bound, so it has a least upper bound $s$. The number $s-1$ is not an upper bound. So there is $n\in\mathbb N$ with $n>s-1$. Then $n+1>s$ and $n+1\in\mathbb N$, a contradiction.
+
+  *Step 2.* Part (b) holds. By the first step there is $n$ with $n>\frac1\varepsilon>0$. Then $\frac1n<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.archimedean
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the least upper bound of the natural numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The natural numbers are not bounded
+- id: s2
+  output: Part (b) holds.
+  title: Small fractions
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every nonempty bounded set has a least upper bound.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Bounds.lean
+  declaration: Arche.Lessons.RealLine.Bounds.arch
+  scope: Both conclusions follow by contradicting a supremum with the successor and applying unboundedness to the
+    reciprocal.

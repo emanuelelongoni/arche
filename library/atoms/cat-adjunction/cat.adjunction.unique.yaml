@@ -1,0 +1,17 @@
+id: cat.adjunction.unique
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Adjoints are unique
+gist: Two left adjoints of the same functor are isomorphic by exactly one isomorphism that respects the units.
+body: Let $F$ and $F'$ be left adjoints of the functor $G:\mathcal D\to\mathcal C$, with units $\eta$ and $\eta'$.
+  There is exactly one natural transformation $\alpha:F\Rightarrow F'$ with $G(\alpha_A)\eta_A=\eta'_A$ for all
+  $A$, and it is an isomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know units and counits.

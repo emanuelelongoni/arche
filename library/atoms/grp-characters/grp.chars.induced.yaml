@@ -1,0 +1,22 @@
+id: grp.chars.induced
+kind: definition
+cluster: grp-characters
+status: draft
+title: Induced representations
+gist: A representation of a subgroup becomes one of the whole group, on functions that the subgroup controls.
+body: |-
+  Let $H$ be a subgroup of a finite group $G$, and let $W$ be a finite-dimensional complex representation of $H$. The *induced representation* $\operatorname{Ind}W$ is the vector space of all functions $f:G\to W$ with
+  $$f(hg)=h\cdot f(g)\qquad\text{for all }h\in H,\ g\in G,$$
+  on which $x\in G$ acts by $(x\cdot f)(g)=f(gx)$.
+
+  A function of this kind is determined by its values on one element from each coset $Hg$, and these values can be chosen freely. So $\dim\operatorname{Ind}W=[G:H]\dim W$.
+
+  If $\psi$ is the character of $W$, then $\operatorname{Ind}\psi$ denotes the character of $\operatorname{Ind}W$. For a representation $V$ of $G$ let $\operatorname{Res}V$ be the same space with the action of $H$ alone, and let $\operatorname{Res}\chi$ be its character.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: Know representations and characters.

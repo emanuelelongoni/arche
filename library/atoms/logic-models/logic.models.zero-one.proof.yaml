@@ -1,0 +1,51 @@
+id: logic.models.zero-one.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: The random graph knows what is typical
+gist: Every sentence that is true in the random graph follows from finitely many extension properties, and each
+  of these holds in almost all finite graphs.
+body: |-
+  *The idea*
+
+  A finite graph cannot have the whole extension property. But each single sentence uses only a part of it.
+
+  *The argument*
+
+  For $k\ge0$ let $\varepsilon_k$ be the sentence: for all disjoint sets $U,W$ with together at most $k$ vertices there is a vertex as in the extension property.
+
+  *Step 1.* For each $k$ we have $p_n(\varepsilon_k)\to1$. For given $U,W$ the probability that none of the at least $n-k$ other vertices is good is at most $(1-2^{-k})^{n-k}$. There are at most $(n+1)^k\,2^k$ pairs $(U,W)$. So $1-p_n(\varepsilon_k)\le(n+1)^k2^k(1-2^{-k})^{n-k}$. This tends to $0$, because an exponential function decreases faster than a power grows.
+
+  *Step 2.* The theorem holds. Let $T$ consist of the axioms of graphs and all $\varepsilon_k$. If $\varphi$ is true in $R$, it follows from $T$, since $T$ is complete by [[logic.models.vaught]]. By [[logic.models.compactness]] $\varphi$ follows from the axioms of graphs and finitely many $\varepsilon_k$, so from one $\varepsilon_k$ with a large $k$. So $p_n(\varphi)\ge p_n(\varepsilon_k)\to1$. If $\varphi$ is false in $R$, use this for $\neg\varphi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.zero-one
+requires:
+- atom: logic.models.vaught
+  capability: apply
+  reason: Know that the theory of the extension property is complete.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Use only finitely many sentences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $k$ we have $p_n(\varepsilon_k)\to1$.
+  title: One extension property
+- id: s2
+  output: The theorem holds.
+  title: All sentences
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/ZeroOne.lean
+  declaration: Arche.Lessons.TruthInStructures.ZeroOne.law
+  scope: Counts labelled graphs by bits on unordered pairs, bounds failed extension requests by independent rows
+    and a union bound, and proves exponential decay. Vaught and compactness give the zero-one limit and its truth
+    criterion for any graph with the extension property, including the countable random graph.

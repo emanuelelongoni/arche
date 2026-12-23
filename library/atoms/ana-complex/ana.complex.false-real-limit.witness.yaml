@@ -1,0 +1,29 @@
+id: ana.complex.false-real-limit.witness
+kind: witness
+cluster: ana-complex
+status: draft
+title: Rounding off a corner
+gist: Smooth curves can approach a corner as closely as one likes.
+body: |-
+  Let $f_n(x)=\sqrt{x^2+\frac1{n^2}}$. The number under the root is positive, so $f_n$ has derivatives of all orders. We have $|x|\le f_n(x)\le|x|+\frac1n$. So $f_n$ converges uniformly to $|x|$, which is not differentiable at $0$.
+
+  *What is true*
+
+  Uniform limits of continuous functions are continuous [[ana.integral.uniform-limit]]. Nothing more holds for real functions: by Weierstrass's theorem [[ana.integral.weierstrass]] every continuous function on a closed interval is a uniform limit of polynomials. For holomorphic functions on an open set in the plane, limits are holomorphic [[ana.complex.morera]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.complex.false-real-limit
+requires:
+- atom: ana.complex.false-real-limit
+  capability: read
+  reason: Test the claim on hyperbolas that approach a corner.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Morera.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Morera.corner
+  scope: The square-root functions indexed by n+1 are smooth and satisfy both bounds, converge uniformly on the
+    real line and have a limit nondifferentiable at zero.

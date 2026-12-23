@@ -1,0 +1,24 @@
+id: ana.complex.analytic
+kind: statement
+cluster: ana-complex
+status: draft
+title: Holomorphic functions are power series
+gist: One derivative forces infinitely many, and even a convergent series.
+body: |-
+  Let $f$ be holomorphic on an open set $U$ that contains the open disc with the centre $a$ and the radius $R>0$. There are complex numbers $a_0,a_1,\ldots$ with
+  $$f(z)=\sum_{k\ge0}a_k(z-a)^k\qquad\text{for all }|z-a|<R.$$
+  For $0<r<R$ we have $a_k=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{k+1}}\,dw$. If $|f|\le M$ on the circle $|w-a|=r$, then
+  $$|a_k|\le\frac M{r^k}.$$
+  In particular $f$ has derivatives of all orders, and $f'$ is holomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: read
+  reason: Know how values inside depend on those on a circle.
+relations:
+- relation: contrasts-with
+  target: ana.deriv.false-taylor
+  reason: There a real function with all derivatives is not the sum of its series.

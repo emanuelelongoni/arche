@@ -1,0 +1,56 @@
+id: logic.sets.erdos-rado.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: An outside observer
+gist: A subset of the size of the real numbers can imitate each element outside it, as far as countably many places
+  are concerned.
+body: |-
+  *The idea*
+
+  Take an element $x$ outside. Choose elements inside, one after another, that look like $x$ from all elements chosen before.
+
+  *The argument*
+
+  Let $c(x,y)$ be the colour of the pair $\{x,y\}$.
+
+  *Step 1.* There is $A\subseteq X$ with $|A|\le|\mathbb R|$ and the following property: for every countable $C\subseteq A$ and every $x\in X\setminus C$ there is $a\in A\setminus C$ with $c(a,z)=c(x,z)$ for all $z\in C$. Let $A_0=\emptyset$. Form $A_{\alpha+1}$ from $A_\alpha$ by adding, for each countable $C\subseteq A_\alpha$ and each function on $C$ that is of the form $z\mapsto c(x,z)$ with some $x\in X\setminus C$, one such $x$. For limit ordinals take the union of the earlier sets. Let $A$ be the union of the $A_\alpha$ for $\alpha<\omega_1$. A set of at most the size of $\mathbb R$ has at most $|\mathbb R^{\mathbb N}|=|\mathbb R|$ countable subsets, and each of these has at most $|\mathbb N^{\mathbb N}|=|\mathbb R|$ functions to a countable set. So in each step at most $|\mathbb R|$ elements are added. By [[set.size.square]] $|A_\alpha|\le|\mathbb R|$ for all $\alpha$, and also $|A|\le|\mathbb R|$, since $|\omega_1|\le|\mathbb R|$. By [[logic.sets.omega-one]] (a) each countable $C\subseteq A$ lies in some $A_\alpha$. So $A$ has the property.
+
+  *Step 2.* Let $x\in X\setminus A$. There are different $a_\alpha\in A$ for $\alpha<\omega_1$ with $c(a_\alpha,a_\beta)=c(x,a_\beta)$ for all $\beta<\alpha$. Choose them by recursion. The set $C=\{a_\beta:\beta<\alpha\}$ is countable, and $x\notin C$. Use the first step.
+
+  *Step 3.* The theorem holds. As $\omega_1$ is uncountable, there is a colour $i$ with $c(x,a_\beta)=i$ for uncountably many $\beta$. The set $Y$ of these $a_\beta$ has the property, because for $\beta<\alpha$ the pair of $a_\alpha$ and $a_\beta$ has the colour $c(x,a_\beta)=i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.erdos-rado
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Know that a countable set lies in one stage of the construction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'There is $A\subseteq X$ with $|A|\le|\mathbb R|$ and the following property: for every countable $C\subseteq
+    A$ and every $x\in X\setminus C$ there is $a\in A\setminus C$ with $c(a,z)=c(x,z)$ for all $z\in C$.'
+  title: A set that imitates everything
+- id: s2
+  output: Let $x\in X\setminus A$.
+  title: A sequence
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: One colour
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/ErdosRado.lean
+  declaration: Arche.Lessons.OrdinalSets.ErdosRado.erdosRado
+  scope: For a symmetric countable colouring on a type larger than the continuum, the proof constructs a continuum-bounded
+    closure, imitates an outside point by transfinite recursion and takes an uncountable colour fibre. Sequences
+    encode countable graphs and diagonal colours are unused.

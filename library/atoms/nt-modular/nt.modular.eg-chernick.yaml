@@ -1,0 +1,40 @@
+id: nt.modular.eg-chernick
+kind: example
+cluster: nt-modular
+status: draft
+title: Three primes in step
+gist: If three numbers with matching distances are prime, their product passes Fermat's test for every base.
+body: |-
+  *One number*
+
+  Take $n=1729=7\cdot13\cdot19$. The three primes are distinct, and $n-1=1728$ is divisible by $6$, by $12$ and by $18$, with quotients $288$, $144$ and $96$. By [[nt.modular.korselt]], $a^{1729}\equiv a\pmod{1729}$ for every integer $a$.
+
+  *The pattern*
+
+  The primes are $6k+1$, $12k+1$ and $18k+1$ for $k=1$. Let $k\ge1$ be any integer for which these three numbers are prime, and let $n$ be their product. Multiplying out gives
+  $$n-1=1296k^3+396k^2+36k=36k\,(36k^2+11k+1).$$
+  So $n-1$ is divisible by $36k$, and therefore by $6k$, by $12k$ and by $18k$. The three primes are distinct, so $n$ satisfies both conditions.
+
+  *The next case*
+
+  For $k=2$ the number $12k+1=25$ is not prime. For $k=6$ the numbers $37$, $73$ and $109$ are prime, and $n=37\cdot73\cdot109=294409$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.korselt
+  capability: apply
+  reason: Check the two conditions on the prime factors.
+parts:
+- id: one-number
+  title: One number
+- id: the-pattern
+  title: The pattern
+- id: the-next-case
+  title: The next case
+lean:
+  path: lean/Arche/Lessons/Modular/Korselt.lean
+  declaration: Arche.Lessons.Modular.Korselt.examples
+  scope: Korselt gives the congruence for every integer base at 1729 and for the three prime factors parametrized
+    by positive k via the factored expansion. The failed case k=2 and the product and congruence at 294409 are included.

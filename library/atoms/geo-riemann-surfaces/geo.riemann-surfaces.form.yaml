@@ -1,0 +1,25 @@
+id: geo.riemann-surfaces.form
+kind: definition
+cluster: geo-riemann-surfaces
+status: draft
+title: Meromorphic forms and their residues
+gist: A form is written g dz in each coordinate and changes by the chain rule, so that its orders and residues have
+  a meaning.
+body: |-
+  A *meromorphic one-form* $\omega$ on a Riemann surface $X$ is given in each chart $z$ by an expression $g\,dz$ with a meromorphic function $g$. For two charts $z,w$, where $z=\tau(w)$, the expressions $g\,dz$ and $h\,dw$ satisfy
+  $$h(w)=g(\tau(w))\,\tau'(w).$$
+
+  For a meromorphic function $f$ the form $df$ is $f'(z)\,dz$ in each chart. A form can be multiplied by a meromorphic function. If $\omega\ne0$ and $\eta$ are two forms, then $\eta=f\omega$ with a meromorphic function $f$. If $p:X\to Y$ is a nonconstant holomorphic map and $\omega=g\,dz$ on $Y$, the form $p^*\omega=g(p)\,dp$ on $X$ is defined, where $p$ is written in the chart $z$.
+
+  Let $z$ be a chart at $x$ and $\omega=g\,dz$ with $g=\sum_{n\ge m}c_nz^n$, $c_m\ne0$. The *order* of $\omega$ at $x$ is $m$, and the *residue* is $c_{-1}$. The order does not depend on the chart, because $\tau'$ has no zeros. The residue does not depend on it either: near $x$ we have $\omega=dF+c_{-1}\frac{dz}z$ with a meromorphic function $F$. In another chart $w$ at $x$ the form $dF$ has the residue $0$, being a derivative, and $\frac{dz}z=\frac{\tau'(w)}{\tau(w)}\,dw$ has the residue $1$, since $\tau$ has a simple zero.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.surface
+  capability: read
+  reason: Know charts and changes of coordinates.
+- atom: ana.complex.residue
+  capability: read
+  reason: Know the residue of a function in the plane.

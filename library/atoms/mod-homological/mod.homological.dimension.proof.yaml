@@ -1,0 +1,39 @@
+id: mod.homological.dimension.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Shift down to degree one
+gist: The next Ext of the module is the first Ext of the last kernel, and this tests whether a sequence splits.
+body: |-
+  *The idea*
+
+  If $0\to K'\to P\to K\to0$ is exact with $P$ projective, then $\operatorname{Ext}^{i+1}(K,N)\cong\operatorname{Ext}^i(K',N)$ for $i\ge1$, because $\operatorname{Ext}^i(P,N)=0$ for $i\ge1$.
+
+  *The argument*
+
+  *Step 1.* (a), (b) and (c) are equivalent. If (a) holds, compute with this resolution: $\operatorname{Hom}(P_{n+1},N)=0$, so (b) holds. Let (b) hold, and let $K$ be as in (c). Shifting $n$ times gives $\operatorname{Ext}^1(K,N)\cong\operatorname{Ext}^{n+1}(M,N)=0$ for all $N$. Choose an exact sequence $0\to K'\to P\to K\to0$ with $P$ projective. As $\operatorname{Ext}^1(K,K')=0$, $\operatorname{Hom}(P,K')\to\operatorname{Hom}(K',K')$ is surjective. So the identity of $K'$ extends to $P$, the sequence splits, and $K$ is a direct summand of $P$. So $K$ is projective. If (c) holds, begin a resolution with projective modules $P_0,\ldots,P_{n-1}$ and end it with the kernel $K$. This gives (a).
+
+  *Step 2.* The inequality holds. Let $m=\max(\operatorname{pd}M,\operatorname{pd}M'+1)$ be finite. In $\operatorname{Ext}^m(M',N)\to\operatorname{Ext}^{m+1}(M'',N)\to\operatorname{Ext}^{m+1}(M,N)$ both ends are $0$. So the middle is $0$ for all $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.dimension
+requires:
+- atom: mod.homological.long
+  capability: apply
+  reason: Shift the degree along a resolution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a), (b) and (c) are equivalent.
+  title: The three conditions
+- id: s2
+  output: The inequality holds.
+  title: Short exact sequences
+  after:
+  - s1

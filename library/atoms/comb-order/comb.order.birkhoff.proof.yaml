@@ -1,0 +1,54 @@
+id: comb.order.birkhoff.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Every element is made of irreducible ones
+gist: An element is the join of the irreducible elements below it, and these behave like prime numbers.
+body: |-
+  *The idea*
+
+  The irreducible elements play the role of primes and their powers. Every element is composed of them. By the distributive law, an irreducible element below $x\vee y$ lies below $x$ or below $y$.
+
+  *The argument*
+
+  *Step 1.* Every $x\in L$ is the join of all $p\in D(x)$, where the empty join is $0$. Otherwise let $x$ be a minimal element without this property. Then $x\ne0$, and $x$ is not irreducible. So $x=y\vee z$ with $y,z<x$. Both $y$ and $z$ are joins of irreducible elements, which lie below $x$. So $x$ has the property too.
+
+  *Step 2.* If $p\in J$ and $p\le x\vee y$, then $p\le x$ or $p\le y$. We have $p=p\wedge(x\vee y)=(p\wedge x)\vee(p\wedge y)$. Since $p$ is irreducible, $p=p\wedge x$ or $p=p\wedge y$.
+
+  *Step 3.* The map $D$ has the claimed properties. The set $D(x)$ is a lower set, and $D(x\wedge y)=D(x)\cap D(y)$ is clear. The second step gives $D(x\vee y)=D(x)\cup D(y)$. By the first step $x$ is determined by $D(x)$. Let $D$ be a lower set and $x$ the join of its elements. If $p\in J$ and $p\le x$, then by the second step, used repeatedly, $p\le q$ for some $q\in D$, or $D$ is empty and $p\le0$, which is impossible. So $p\in D$. Hence $D(x)=D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.birkhoff
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $x\in L$ is the join of all $p\in D(x)$, where the empty join is $0$.
+  title: Joins of irreducible elements
+- id: s2
+  output: If $p\in J$ and $p\le x\vee y$, then $p\le x$ or $p\le y$.
+  title: Irreducible elements are prime
+- id: s3
+  output: The map $D$ has the claimed properties.
+  title: The map
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $L$ is finite.
+  used_in:
+  - s1
+- hypothesis: $L$ is distributive.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matchings/BirkhoffLattice.lean
+  declaration: Arche.Lessons.Matchings.BirkhoffLattice.representation
+  scope: Well-founded induction proves generation by irreducibles, and distributivity gives join primality. For
+    a finite distributive lattice with its least element, the map to lower sets is bijective and carries meet and
+    join to intersection and union.

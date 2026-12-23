@@ -1,0 +1,45 @@
+id: x.logic.forcing.measure.solution
+kind: solution
+cluster: logic-forcing
+status: draft
+title: Points are null sets
+gist: A small set is a union of few points, and few lines meet another line in few points.
+body: |-
+  *The answer*
+
+  Both claims follow from the fact that fewer than $2^{\aleph_0}$ points form a set of measure $0$.
+
+  *The argument*
+
+  *Step 1.* Let $A\subseteq\mathbb R$ have $\kappa<2^{\aleph_0}$ elements. Then $A$ has measure $0$. If $\kappa$ is finite or countable, this is known. Otherwise $\mathrm{MA}_\kappa$ holds, and $A$ is a union of $\kappa$ points. Use [[logic.forcing.null]].
+
+  *Step 2.* The plane is not a union of $\aleph_1$ lines. There are $2^{\aleph_0}$ directions, so there is a line $l$ that is not parallel to any of the $\aleph_1$ lines and not equal to one of them. Each of them meets $l$ in at most one point. So at most $\aleph_1<2^{\aleph_0}$ points of $l$ are covered. $\blacksquare$
+
+  *Remarks*
+
+  The second claim needs only $\aleph_1<2^{\aleph_0}$ and not $\mathrm{MA}$. If $2^{\aleph_0}=\aleph_1$, the plane is of course the union of the $\aleph_1$ horizontal lines.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.logic.forcing.measure
+requires:
+- atom: logic.forcing.null
+  capability: apply
+  reason: See that few points have measure zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $A\subseteq\mathbb R$ have $\kappa<2^{\aleph_0}$ elements.
+  title: Few points
+- id: s2
+  output: The plane is not a union of $\aleph_1$ lines.
+  title: Few lines
+  after:
+  - s1

@@ -1,0 +1,53 @@
+id: lin.forms.alternating.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Splitting off one plane
+gist: Any nonzero vector has a partner, and together they span a plane that can be split off.
+body: |-
+  *The idea*
+
+  A vector is orthogonal to itself, so it cannot be split off alone. With a partner it can.
+
+  *The argument*
+
+  Expanding $b(v+w,v+w)=0$ gives $b(w,v)=-b(v,w)$. Use induction on $\dim V$. For $V=\{0\}$ take the empty basis.
+
+  *Step 1.* If $V\ne\{0\}$, there are $e,f\in V$ with $b(e,f)=1$ and $b(f,e)=-1$, and they are independent. Take any $e\ne0$. Some $w$ has $b(e,w)\ne0$, and $f=w/b(e,w)$ will do. If $xe+yf=0$, taking the products with $f$ and $e$ gives $x=0$ and $y=0$.
+
+  *Step 2.* The space $V$ has a basis as claimed. On the plane $U$ spanned by $e$ and $f$ the map $b$ is nondegenerate, by the calculation in the first step. By [[lin.forms.orthogonal-split]] $V=U\oplus U^\perp$, and $b$ is nondegenerate on $U^\perp$. By induction $U^\perp$ has such a basis. Add $e$ and $f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.alternating
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split off a plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V\ne\{0\}$, there are $e,f\in V$ with $b(e,f)=1$ and $b(f,e)=-1$, and they are independent.
+  title: Find a pair
+- id: s2
+  output: The space $V$ has a basis as claimed.
+  title: Split off its plane
+  after:
+  - s1
+hypotheses:
+- hypothesis: $b(v,v)=0$ for all $v$.
+  used_in:
+  - s1
+- hypothesis: No nonzero vector is orthogonal to all of $V$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/Alternating.lean
+  declaration: Arche.Lessons.Forms.Alternating.alternating
+  scope: Normalizes a partner, checks independence and nondegeneracy of the plane by pairing, and inducts on its
+    orthogonal complement. The paired basis and even dimension hold in every characteristic.

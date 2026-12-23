@@ -1,0 +1,22 @@
+id: logic.lambda.undecidable
+kind: statement
+cluster: logic-lambda
+status: draft
+title: No property of the value can be decided
+gist: No program can separate two sets of terms if both are closed under conversion.
+body: |-
+  Number the closed terms in a computable way, such that the numbers of $MN$ and of $c_n$ can be computed from those of $M$ and $N$ and from $n$. (Scott and Curry) Let $\mathcal A$ and $\mathcal B$ be nonempty sets of closed terms without a common element, each of which contains with a term all closed terms convertible to it. Then there is no decidable set $\mathcal D$ of closed terms with $\mathcal A\subseteq\mathcal D$ and $\mathcal D\cap\mathcal B=\varnothing$.
+
+  So one cannot decide whether two closed terms are convertible, nor whether a closed term has a normal form.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.numerals
+  capability: read
+  reason: Know that computable functions are given by terms.
+relations:
+- relation: illuminates
+  target: logic.diagonal.rice
+  reason: It is the same theorem for another language.

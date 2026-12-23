@@ -1,0 +1,88 @@
+id: nt.reciprocity.reciprocity.proof-points-on-a-sphere
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Rotating the points of a sphere
+gist: The equation with q squares modulo p has a symmetry of order q, and its number of solutions is known.
+body: |-
+  *The idea*
+
+  Take $q$ variables, so that the variables can be rotated in a circle. The solutions of $x_1^2+\cdots+x_q^2=1$ fall into circles of $q$ solutions, except the constant ones. A constant solution satisfies $qx^2=1$, so it exists only if $q$ is a square modulo $p$. On the other hand, the number of solutions is a formula in $p$, and modulo $q$ it contains the symbol of $p$ modulo $q$.
+
+  *The argument*
+
+  Let $N$ be the number of $q$-tuples of classes modulo $p$ with $x_1^2+\cdots+x_q^2=1$. Put $h=\frac{p-1}2$ and $l=\frac{q-1}2$.
+
+  *Step 1.* We have $N\equiv1+\bigl(\frac qp\bigr)\pmod q$. Rotating the entries of a solution by one place gives a solution. So a cyclic group of the prime order $q$ acts on the set of solutions, and $N$ is congruent modulo $q$ to the number of solutions that are fixed [[grp.actions.fixed-point-congruence]]. These are the constant tuples $(x,\ldots,x)$ with $qx^2=1$. Since $q\ne0$ modulo $p$, this equation says $x^2=q^{-1}$. The class $q^{-1}=q\cdot(q^{-1})^2$ is a square exactly if $q$ is one. So there are two solutions $x$ if $\bigl(\frac qp\bigr)=1$, and none if it is $-1$ [[nt.reciprocity.half]].
+
+  *Step 2.* We have $N\equiv1+(-1)^{hl}\bigl(\frac pq\bigr)\pmod q$. By [[nt.reciprocity.sphere-count]] with $n=q$ and by [[nt.reciprocity.minus-one]],
+  $$N=p^{q-1}+\bigl((-1)^hp\bigr)^l=(p^l)^2+(-1)^{hl}p^l.$$
+  By [[nt.reciprocity.euler-criterion]] modulo $q$ we have $p^l\equiv\bigl(\frac pq\bigr)$, and the square of this sign is $1$.
+
+  *Step 3.* The product of the two symbols is $(-1)^{hl}$. The first two steps show that $\bigl(\frac qp\bigr)\equiv(-1)^{hl}\bigl(\frac pq\bigr)\pmod q$. Both sides are $1$ or $-1$, and $q>2$, so they are equal. Multiply by $\bigl(\frac pq\bigr)$, whose square is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.reciprocity.sphere-count
+  capability: apply
+  reason: Know the number of solutions of the equation in $q$ variables.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Reduce a power of $p$ modulo $q$.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Evaluate the symbol of $-1$ modulo $p$.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Count the roots of a nonzero class.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Compare the number of solutions with the number of constant ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $N\equiv1+\bigl(\frac qp\bigr)\pmod q$.
+  title: Count modulo q by rotation
+- id: s2
+  output: We have $N\equiv1+(-1)^{hl}\bigl(\frac pq\bigr)\pmod q$.
+  title: Count modulo q by the formula
+- id: s3
+  output: The product of the two symbols is $(-1)^{hl}$.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ and $q$ are odd primes.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p\ne q$.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.cyclic-shift-on-tuples
+  citation: The rotation of a solution is again a solution.
+  span:
+  - s1
+- atom: tech.count-fixed-points-mod-p
+  citation: The group of rotations has the prime order $q$.
+  span:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Reciprocity/SphereProofs.lean
+  declaration: Arche.Lessons.Reciprocity.SphereProofs.reciprocity
+  scope: Cyclic shifts act on the solution subtype, with fixed points equivalent to square roots of the inverse
+    of q. Comparing the fixed-point congruence with the sphere count and Euler’s criterion yields the product law,
+    with both residue cases in squareCases.

@@ -1,0 +1,45 @@
+id: x.top.knots.figure-eight.solution
+kind: solution
+cluster: top-knots
+status: draft
+title: Five colours
+gist: The equations have more than the constant solutions only modulo five.
+body: |-
+  *The answer*
+
+  Only for $p=5$.
+
+  *The argument*
+
+  *Step 1.* There are colourings that are not constant only for $p=5$. We may subtract a constant and assume $a=0$. Then $c=-b$ from the first equation, and $2b=c+d$ gives $d=3b$. The third one is $2c=d+a$, so $-2b=3b$ and $5b=0$. The fourth one is $2d=a+b$, so $6b=b$. For $p\ne5$ it follows that $b=c=d=0$. For $p=5$ the colours $0,1,4,3$ are a solution.
+
+  *Step 2.* The knot is neither trivial nor a trefoil. It has $25$ colourings with five colours, and the trivial knot has $5$. It has $3$ colourings with three colours, and the trefoil has $9$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.top.knots.figure-eight
+requires:
+- atom: top.knots.colouring
+  capability: apply
+  reason: Compare the numbers of colourings.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are colourings that are not constant only for $p=5$.
+  title: The equations
+- id: s2
+  output: The knot is neither trivial nor a trefoil.
+  title: The conclusion
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Knots/FigureEight.lean
+  declaration: Arche.Lessons.Knots.FigureEight.certificate
+  scope: Subtraction of the first colour gives the five-torsion equation and the displayed witness works at five.
+    The given crossing equations yield counts of twenty-five and three, distinguishing the code from the circle
+    and both trefoils.

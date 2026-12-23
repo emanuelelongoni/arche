@@ -1,0 +1,20 @@
+id: top.coverings.deck
+kind: statement
+cluster: top-coverings
+status: draft
+title: The symmetries of a covering
+gist: The maps that move only inside the fibres form a group, which is computed from the subgroup of the covering.
+body: |-
+  Let $p:E\to X$ be a covering with path connected $E$ and path connected, locally path connected $X$. Let $e\in E$, $x=p(e)$ and $H=p_*\pi_1(E,e)$. A *deck transformation* is a homeomorphism $\varphi:E\to E$ with $p\circ\varphi=p$.
+
+  (a) Let $N=\{g\in\pi_1(X,x):g^{-1}Hg=H\}$. For each $g\in N$ there is exactly one deck transformation $\varphi_g$ with $\varphi_g(e)=e\cdot g$. The map $g\mapsto\varphi_g$ gives an isomorphism from $N/H$ to the group of all deck transformations.
+
+  (b) The deck transformations permute the fibre over $x$ transitively if and only if $H$ is a normal subgroup. In this case the covering is called *normal*.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Know how loops act on a fibre.

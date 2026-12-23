@@ -1,0 +1,48 @@
+id: comb.order.sperner.proof-by-symmetric-chains
+kind: proof
+cluster: comb-order
+status: draft
+title: Chains around the middle
+gist: All subsets can be divided into chains that each contain exactly one set of middle size.
+body: |-
+  *The idea*
+
+  Divide the family of all subsets into chains. If each chain contains a set of middle size, there are only $\binom n{\lfloor n/2\rfloor}$ chains. The family $\mathcal F$ has at most one member in each.
+
+  *The argument*
+
+  *Step 1.* The subsets of $\{1,\ldots,n\}$ can be divided into chains $S_k\subset S_{k+1}\subset\cdots\subset S_{n-k}$ with $|S_i|=i$ and $0\le k\le\frac n2$. Use induction on $n$. For $n=0$ there is one set. From a chain $S_k\subset\cdots\subset S_{n-k}$ for $n$ make two chains for $n+1$ with the new element $e=n+1$:
+  $$S_k\subset\cdots\subset S_{n-k}\subset S_{n-k}\cup\{e\},\qquad S_k\cup\{e\}\subset\cdots\subset S_{n-k-1}\cup\{e\}.$$
+  The sizes run from $k$ to $n+1-k$ and from $k+1$ to $n-k$. If $n=2k$, the second chain is empty and is left out. Every subset of $\{1,\ldots,n+1\}$ occurs exactly once.
+
+  *Step 2.* The claim holds. Each chain contains exactly one set with $\lfloor\frac n2\rfloor$ elements, so there are $\binom n{\lfloor n/2\rfloor}$ chains. The family $\mathcal F$ contains at most one set from each. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.sperner
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subsets of $\{1,\ldots,n\}$ can be divided into chains $S_k\subset S_{k+1}\subset\cdots\subset S_{n-k}$
+    with $|S_i|=i$ and $0\le k\le\frac n2$.
+  title: Symmetric chains
+- id: s2
+  output: The claim holds.
+  title: Count the chains
+  after:
+  - s1
+hypotheses:
+- hypothesis: No member of $\mathcal F$ contains another.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matchings/Sperner.lean
+  declaration: Arche.Lessons.Matchings.Sperner.symmetric
+  scope: The inductive partition extends each chain at its top and lifts its remaining members into a second chain,
+    possibly empty. Comparing each chain’s antichain intersection with its middle rank proves the bound and middle-layer
+    equality.

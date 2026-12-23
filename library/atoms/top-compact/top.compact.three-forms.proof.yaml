@@ -1,0 +1,44 @@
+id: top.compact.three-forms.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Go around in a circle
+gist: Compactness gives subsequences, subsequences give small balls, and small balls trap a bad covering.
+body: |-
+  *The idea*
+
+  The last implication is the interesting one. If a covering has no finite part that is enough, then this is already true on some small ball, on a smaller one near it, and so on. These balls shrink to a point, and there the covering is no problem at all.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). Suppose a sequence $(x_n)$ has no convergent subsequence. Then every $x\in X$ has an open ball around it that contains $x_n$ for only finitely many $n$. Finitely many of these balls cover $X$. So there are only finitely many $n$, a contradiction.
+
+  *Step 2.* (b) implies (c). If a Cauchy sequence has a subsequence with the limit $x$, the whole sequence tends to $x$. So $X$ is complete. If $X$ is not totally bounded, there is $\varepsilon>0$ such that finitely many balls of radius $\varepsilon$ never cover $X$. Choose $x_1,x_2,\ldots$ one after another such that $x_{n+1}$ lies outside the balls around $x_1,\ldots,x_n$. Any two of these points have a distance of at least $\varepsilon$, so no subsequence converges.
+
+  *Step 3.* (c) implies (a). Suppose a family of open sets covers $X$, but no finite part of it does. For every $n\ge0$ the space is a union of finitely many balls of radius $2^{-n}$. So one can choose balls $B_n$ of radius $2^{-n}$ one after another such that $B_{n+1}$ meets $B_n$, and no finite part of the family covers $B_n$: the balls of radius $2^{-n-1}$ that meet $B_n$ cover $B_n$, so one of them is not covered by a finite part. The centres $x_n$ satisfy $d(x_n,x_{n+1})<2^{-n}+2^{-n-1}$. So they form a Cauchy sequence with a limit $x$. Some set $U$ of the family contains $x$, and it contains a ball around $x$. For large $n$ this ball contains $B_n$. So the single set $U$ covers $B_n$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.three-forms
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Compact spaces have convergent subsequences
+- id: s2
+  output: (b) implies (c).
+  title: Then they are complete and totally bounded
+- id: s3
+  output: (c) implies (a).
+  title: Then they are compact
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/ThreeForms.lean
+  declaration: Arche.Lessons.CompactSpaces.ThreeForms.cycle
+  scope: Proves the three cyclic implications using a finite cover of eventually avoided balls, recursive separated
+    points, and intersecting dyadic balls admitting no finite subcover. Completeness and total boundedness use the
+    sequence and finite-ball definitions.

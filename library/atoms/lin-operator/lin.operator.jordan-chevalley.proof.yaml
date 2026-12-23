@@ -1,0 +1,77 @@
+id: lin.operator.jordan-chevalley.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: A scalar on each piece
+gist: On each primary piece the diagonalisable part can only be the eigenvalue itself.
+body: |-
+  *The idea*
+
+  On the piece $\ker(T-\lambda)^e$ the operator is $\lambda$ plus something nilpotent. Take these scalars together to form $D$. For uniqueness, compare two pairs: the difference is diagonalisable and nilpotent at the same time.
+
+  *The argument*
+
+  Let $(t-\lambda_1)^{e_1}\cdots(t-\lambda_k)^{e_k}$ be the minimal polynomial, with different $\lambda_i$, and let $V_i=\ker(T-\lambda_i)^{e_i}$. By [[lin.operator.primary]], $V=V_1\oplus\cdots\oplus V_k$, and $T$ maps each $V_i$ into itself.
+
+  *Step 1.* The operator $D$ that multiplies each $V_i$ by $\lambda_i$ and the operator $N=T-D$ have the required properties. $D$ is diagonalisable, since each nonzero vector of $V_i$ is an eigenvector. On $V_i$ we have $N^{e_i}=(T-\lambda_i)^{e_i}=0$, so $N$ is nilpotent. $D$ is a scalar on each $V_i$ and $T$ maps $V_i$ into itself, so $D$ commutes with $T$ and with $N$.
+
+  *Step 2.* If $T=D'+N'$ is another such pair, then $D'$ commutes with $D$ and $N'$ commutes with $N$. $D'$ commutes with $D'+N'=T$. So it maps each $V_i=\ker(T-\lambda_i)^{e_i}$ into itself, where $D$ is a scalar. Hence $D'D=DD'$. Then $N'=T-D'$ commutes with $T$ and with $D$, and so with $N$.
+
+  *Step 3.* We have $D'=D$ and $N'=N$. The operator $D-D'=N'-N$ is a difference of commuting nilpotent operators, so it is nilpotent. By [[lin.operator.simultaneous]] there is a basis of common eigenvectors of $D$ and $D'$, so $D-D'$ is diagonalisable. If $(D-D')v=\delta v$ with $v\ne0$, then $\delta^m=0$ for some $m$, so $\delta=0$. An operator that kills a basis is $0$. $\blacksquare$
+
+  *Remarks*
+
+  Both parts are polynomials in $T$. By the Chinese remainder theorem [[ring.crt.family]] there is a polynomial $d$ that leaves the remainder $\lambda_i$ on division by $(t-\lambda_i)^{e_i}$ for every $i$, and then $D=d(T)$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.jordan-chevalley
+requires:
+- atom: lin.operator.primary
+  capability: apply
+  reason: Cut the space into one piece for each eigenvalue.
+- atom: lin.operator.simultaneous
+  capability: apply
+  reason: Show that a difference of commuting diagonalisable operators is diagonalisable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The operator $D$ that multiplies each $V_i$ by $\lambda_i$ and the operator $N=T-D$ have the required
+    properties.
+  title: Construct the two parts
+- id: s2
+  output: If $T=D'+N'$ is another such pair, then $D'$ commutes with $D$ and $N'$ commutes with $N$.
+  title: Any other pair commutes with this one
+  after:
+  - s1
+- id: s3
+  output: We have $D'=D$ and $N'=N$.
+  title: The pairs agree
+  after:
+  - s2
+hypotheses:
+- hypothesis: The minimal polynomial is a product of linear factors over $K$.
+  used_in:
+  - s1
+- hypothesis: $D$ and $N$ commute.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  citation: The difference of the two nilpotent parts is nilpotent.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Operator/JordanChevalley.lean
+  declaration: Arche.Lessons.Operator.JordanChevalley.decomposition
+  scope: For a split minimal polynomial, scalar action on primary pieces gives the commuting decomposition and polynomial
+    representatives by Chinese remaindering. Cross-commutation makes the difference nilpotent and a simultaneous
+    eigenbasis forces equality of both parts.

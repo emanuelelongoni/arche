@@ -1,0 +1,46 @@
+id: ana.complex.rouche.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: A whole number that changes continuously
+gist: Add the change little by little, and the number of zeros has no chance to jump.
+body: |-
+  *The idea*
+
+  Consider $f+tg$ for $0\le t\le1$. On $\gamma$ it is never $0$. The number of its zeros in $K$ is an integral that depends continuously on $t$. But it is a whole number.
+
+  *The argument*
+
+  *Step 1.* For $0\le t\le1$ let $N(t)$ be the number of zeros of $f+tg$ in $K$; this function of $t$ is continuous. On $\gamma$ we have $|f+tg|\ge|f|-|g|$, and this has a positive least value on the circle. So by [[ana.complex.argument]]
+  $$N(t)=\frac1{2\pi i}\int_\gamma\frac{f'(z)+tg'(z)}{f(z)+tg(z)}\,dz.$$
+  The integrand is continuous in $z\in\gamma$ and $t\in[0,1]$ together, so it is uniformly continuous, and $N$ is continuous. Since $N(t)$ is an integer for every $t$, it is constant by [[ana.cont.intermediate]]. So $N(0)=N(1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.rouche
+requires:
+- atom: ana.complex.argument
+  capability: apply
+  reason: Express the number of zeros by an integral.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Conclude that a continuous integer is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le t\le1$ let $N(t)$ be the number of zeros of $f+tg$ in $K$; this function of $t$ is continuous.
+  title: The number depends continuously on the size of the change
+hypotheses:
+- hypothesis: $|g|<|f|$ on $\gamma$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Rouche.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Rouche.rouche
+  scope: Boundary domination keeps the segment nonzero, uniform continuity gives continuity of its argument integral,
+    and the intermediate value theorem forces the integer count to be constant.

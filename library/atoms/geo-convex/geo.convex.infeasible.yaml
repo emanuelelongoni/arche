@@ -1,0 +1,17 @@
+id: geo.convex.infeasible
+kind: statement
+cluster: geo-convex
+status: draft
+title: When a system of inequalities has no solution
+gist: If inequalities contradict each other, some combination of them says that zero is less than zero.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix and $b$ a column of length $m$. The system $Ax\le b$ has no solution $x\in\mathbb R^n$ if and only if there is a column $y\ge0$ of length $m$ with
+  $$A^{\mathsf T}y=0,\qquad y\cdot b<0.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Compare columns coordinate by coordinate.

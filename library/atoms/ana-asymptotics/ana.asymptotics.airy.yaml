@@ -1,0 +1,24 @@
+id: ana.asymptotics.airy
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: The Airy function
+gist: One integral over a line in the plane solves an equation, and moving the line through the right points shows
+  how the solution decays on one side and oscillates on the other.
+body: |-
+  For $c>0$ and $x\in\mathbb C$ let
+  $$\operatorname{Ai}(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}e^{z^3/3-xz}\,dz.$$
+
+  (a) The integral converges absolutely and does not depend on $c$. The function satisfies $\operatorname{Ai}''(x)=x\operatorname{Ai}(x)$.
+
+  (b) For real $x\to\infty$ we have $\operatorname{Ai}(x)\cdot2\sqrt\pi\,x^{1/4}\,e^{\frac23x^{3/2}}\to1$.
+
+  (c) For real $x\to\infty$ we have $\operatorname{Ai}(-x)=\frac1{\sqrt\pi\,x^{1/4}}\Bigl(\cos\bigl(\tfrac23x^{3/2}-\tfrac\pi4\bigr)+O(x^{-3/4})\Bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.goursat
+  capability: read
+  reason: Know that integrals of holomorphic functions do not depend on the path.

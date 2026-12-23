@@ -1,0 +1,21 @@
+id: comb.count.cassini.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: A sign from a determinant or from a leftover pair
+gist: One proof gets the sign from a matrix, and the other sees the single pair that has no partner.
+body: |-
+  The proof by determinants [[comb.count.cassini.proof-by-determinants]] takes two lines and generalises to every recursion of this kind. The matrix of $a_{n+1}=pa_n+qa_{n-1}$ has the determinant $-q$.
+
+  The proof by tilings [[comb.count.cassini.proof-by-tilings]] explains why the difference is exactly $1$. Almost all pairs of tilings have partners, and one pair is left over. The exchange of ends behind a common point is an idea with many uses. It also proves that certain determinants count families of paths that do not meet.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.cassini.proof-by-determinants
+- comb.count.cassini.proof-by-tilings
+requires:
+- atom: comb.count.cassini
+  capability: read
+  reason: Know the identity.

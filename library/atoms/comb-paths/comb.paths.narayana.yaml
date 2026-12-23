@@ -1,0 +1,17 @@
+id: comb.paths.narayana
+kind: statement
+cluster: comb-paths
+status: draft
+title: Paths with a given number of peaks
+gist: The Catalan numbers split into numbers that count mountain ranges by their number of summits.
+body: |-
+  A *Dyck path* of length $2n$ is a sequence of $n$ steps up and $n$ steps down that never goes below the starting height. A *peak* is a step up followed at once by a step down. For $1\le k\le n$ the number of Dyck paths of length $2n$ with exactly $k$ peaks is
+  $$\frac1n\binom nk\binom n{k-1}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.paths.cycle
+  capability: read
+  reason: Know how many rotations of a sequence stay positive.

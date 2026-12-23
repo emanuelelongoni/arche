@@ -1,0 +1,19 @@
+id: ana.elliptic.function
+kind: definition
+cluster: ana-elliptic
+status: draft
+title: Elliptic functions
+gist: An elliptic function repeats itself in two directions of the plane.
+body: |-
+  Let $\omega_1,\omega_2$ be complex numbers different from $0$ whose quotient is not real. The set $\Lambda=\{m\omega_1+n\omega_2:m,n\in\mathbb Z\}$ is called a *lattice*. An *elliptic function* for $\Lambda$ is a function $f$ that is holomorphic on $\mathbb C$ except for poles, which have no limit point, and satisfies
+  $$f(z+\omega)=f(z)\qquad\text{for all }\omega\in\Lambda.$$
+
+  Two points are *equivalent* if their difference is in $\Lambda$. For $a\in\mathbb C$ let $P_a=\{a+s\omega_1+t\omega_2:0\le s,t<1\}$. This parallelogram contains exactly one point of each class. The function is determined by its values on $P_a$. The *order* of $f$ is the number of its poles in $P_a$, where a pole of order $m$ counts $m$ times. It does not depend on $a$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: read
+  reason: Know poles and residues.

@@ -1,0 +1,62 @@
+id: lin.positive.convergence.proof-by-coupling
+kind: proof
+cluster: lin-positive
+status: draft
+title: Two walkers who stay together once they meet
+gist: One walker starts at random from the stationary distribution, and the chance that the two have not met shrinks
+  geometrically.
+body: |-
+  *The idea*
+
+  Let two walkers move by the same rules, one started from $\mu$ and one from $\pi$. They move independently until they stand in the same state, and from then on they move together. Each follows the original chain. Once they have met, their positions agree. So the two distributions differ at most by the probability that they have not met.
+
+  *The argument*
+
+  Let $Q=P^m$ with the entries $q_{xy}$, and let $\delta>0$ be its least entry. A *joint distribution* of two distributions $\alpha$ and $\beta$ is a table $w(x,x')\ge0$ on $S\times S$ with $\sum_{x'}w(x,x')=\alpha_x$ and $\sum_xw(x,x')=\beta_{x'}$. Let $\operatorname{off}(w)$ be the sum of all $w(x,x')$ with $x\ne x'$.
+
+  *Step 1.* If $w$ is a joint distribution of $\alpha$ and $\beta$, then $\|\alpha-\beta\|_1\le2\operatorname{off}(w)$. In $\alpha_x-\beta_x=\sum_{x'}w(x,x')-\sum_{x'}w(x',x)$ the terms with $x'=x$ cancel. So $|\alpha_x-\beta_x|$ is at most the sum of the $w(x,x')$ and $w(x',x)$ with $x'\ne x$. Add over $x$.
+
+  *Step 2.* If $w$ is a joint distribution of $\alpha$ and $\beta$, there is a joint distribution $w^+$ of $\alpha Q$ and $\beta Q$ with $\operatorname{off}(w^+)\le(1-\delta)\operatorname{off}(w)$. Move the mass at $(x,x)$ to $(y,y)$ with the share $q_{xy}$, and the mass at $(x,x')$ with $x\ne x'$ to $(y,y')$ with the share $q_{xy}q_{x'y'}$. In both cases the first coordinate moves by $Q$, and so does the second. So $w^+$ has the right sums. Mass on the diagonal stays there. Of the mass at $(x,x')$ with $x\ne x'$ the share $\sum_yq_{xy}q_{x'y}\ge\delta\sum_yq_{xy}=\delta$ reaches the diagonal.
+
+  *Step 3.* With $\theta=1-\delta$ we have $\|\mu P^{mk}-\pi\|_1\le2\theta^k$, and $\pi$ is the only stationary distribution. Take a stationary $\pi$ by [[lin.positive.stationary]], and begin with $w(x,x')=\mu_x\pi_{x'}$, for which $\operatorname{off}(w)\le1$. After $k$ rounds the second step gives a joint distribution of $\mu Q^k$ and $\pi Q^k=\pi$ with $\operatorname{off}\le\theta^k$. Use the first step. Since $\delta\le1$, $0\le\theta<1$. If $\mu$ is stationary, letting $k$ grow gives $\mu=\pi$. For the times between multiples of $m$, $\|(\mu-\pi)P^{mk+i}\|_1\le\|(\mu-\pi)P^{mk}\|_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.convergence
+requires:
+- atom: lin.positive.stationary
+  capability: apply
+  reason: Obtain a stationary distribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w$ is a joint distribution of $\alpha$ and $\beta$, then $\|\alpha-\beta\|_1\le2\operatorname{off}(w)$.
+  title: Joint distributions bound the difference
+- id: s2
+  output: If $w$ is a joint distribution of $\alpha$ and $\beta$, there is a joint distribution $w^+$ of $\alpha
+    Q$ and $\beta Q$ with $\operatorname{off}(w^+)\le(1-\delta)\operatorname{off}(w)$.
+  title: One round of m steps
+- id: s3
+  output: With $\theta=1-\delta$ we have $\|\mu P^{mk}-\pi\|_1\le2\theta^k$, and $\pi$ is the only stationary distribution.
+  title: Convergence and uniqueness
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: All entries of $P^m$ are positive.
+  used_in:
+  - s2
+- hypothesis: $S$ is finite and not empty.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Positive/Convergence.lean
+  declaration: Arche.Lessons.Positive.Convergence.coupling
+  scope: The joint transition moves equal states together and unequal states independently, reducing off-diagonal
+    mass by a factor at most 1−δ for the minimum entry δ of P^m. This gives uniqueness, the bound 2(1−δ)^k at time
+    mk, and convergence at all times.

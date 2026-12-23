@@ -1,0 +1,26 @@
+id: logic.real.sturm
+kind: statement
+cluster: logic-real
+status: draft
+title: Counting roots with signs
+gist: A chain of divisions with remainder tells at how many roots of one polynomial another one is positive or negative.
+body: |-
+  Let $R$ be a real closed field, and $f,g\in R[X]$ with $f\ne0$. Let $f_0=f$, $f_1=f'g$, and divide with remainder: $f_{i-1}=q_if_i-f_{i+1}$ with $\deg f_{i+1}<\deg f_i$. Let $f_r$ be the last polynomial in the list that is not $0$. For $x\in R$ let $V(x)$ be the number of changes of sign in the list $f_0(x),\ldots,f_r(x)$, where zeros are left out.
+
+  If $a<b$ and $f(a)f(b)\ne0$, then
+  $$V(a)-V(b)=\#\{c:f(c)=0,\ g(c)>0\}-\#\{c:f(c)=0,\ g(c)<0\},$$
+  where only the $c$ with $a<c<b$ are counted, each root once. For $g=1$ this is the number of the roots of $f$ between $a$ and $b$.
+
+  If one takes the signs of the highest coefficients instead of values, with $(-1)^{\deg f_i}$ as a factor for $V(-\infty)$, the number $Q(f,g)=V(-\infty)-V(\infty)$ is the difference for all roots in $R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.closed
+  capability: read
+  reason: Know polynomials over real closed fields.
+relations:
+- relation: generalises
+  target: ring.roots.sturm
+  reason: That is the case of real numbers, simple roots and no second polynomial.

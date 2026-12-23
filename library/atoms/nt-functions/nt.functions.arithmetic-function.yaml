@@ -1,0 +1,24 @@
+id: nt.functions.arithmetic-function
+kind: definition
+cluster: nt-functions
+status: draft
+title: Arithmetic functions and their convolution
+gist: Functions on the positive integers are multiplied by running through the factorisations of each number.
+body: |-
+  Let $A$ be a commutative ring with identity. An *arithmetic function* with values in $A$ is a function $f$ from the positive integers to $A$. The sum of two such functions is formed value by value.
+
+  The *convolution* of $f$ and $g$ is the function $f*g$ with
+  $$(f*g)(n)=\sum_{d\mid n}f(d)\,g\Bigl(\frac nd\Bigr)=\sum_{ab=n}f(a)\,g(b).$$
+  The first sum runs over the positive divisors $d$ of $n$. The second runs over all pairs $(a,b)$ of positive integers with product $n$. They are the same sum, with $a=d$ and $b=\frac nd$.
+
+  Three functions have names of their own.
+
+  - $\varepsilon(1)=1$, and $\varepsilon(n)=0$ for $n>1$.
+  - $\mathbf 1(n)=1$ for every $n$.
+  - $\mathrm{id}(n)=n$ for every $n$. An integer is read in $A$ as a multiple of the identity.
+
+  For every $f$ the function $f*\mathbf 1$ has the value $\sum_{d\mid n}f(d)$ at $n$. So summing over divisors is convolution with $\mathbf 1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

@@ -1,0 +1,41 @@
+id: x.prob.chains.knight.solution
+kind: solution
+cluster: prob-chains
+status: draft
+title: Count the moves
+gist: The expected return time is the number of all moves divided by the number of moves from the corner.
+body: |-
+  *The answer*
+
+  It takes $168$ steps on average.
+
+  *The argument*
+
+  *Step 1.* The expected time is $\frac{336}2=168$. This is the random walk on the graph of the squares, where two squares are joined if a knight can go from one to the other. By [[lin.positive.graph-walk]] the stationary distribution is $\pi_x=\frac{d(x)}{2e}$. By [[prob.chains.kac]] the expected time is $\frac{2e}{d(x)}$. The number $2e$ is the number of all pairs of squares with a move from the first to the second. There are $8$ kinds of moves. The move by $2$ to the right and $1$ up is possible from $6\cdot7=42$ squares, and for the other kinds the number is the same. So $2e=8\cdot42=336$. From the corner there are $2$ moves. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.chains.knight
+requires:
+- atom: prob.chains.kac
+  capability: apply
+  reason: Express the return time by the stationary distribution.
+- atom: lin.positive.graph-walk
+  capability: apply
+  reason: Know the stationary distribution of the walk on a graph.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The expected time is $\frac{336}2=168$.
+  title: The number of moves
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Knight.lean
+  declaration: Arche.Lessons.MarkovChains.Knight.corner
+  scope: Using the connectivity allowed in the problem, derives the degree law for the uniform knight walk and applies
+    Kac to the first-return tail sum. Counts 42 sources for each of eight moves and two moves at each corner, giving
+    168.

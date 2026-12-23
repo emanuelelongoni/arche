@@ -1,0 +1,46 @@
+id: nt.approx.dirichlet.proof-by-minkowski
+kind: proof
+cluster: geo-lattice
+status: draft
+title: A long thin parallelogram
+gist: The good fractions are integer points in a narrow strip around a line, and the area of the strip is large
+  enough.
+body: |-
+  *The idea*
+
+  A fraction $\frac pq$ close to $\alpha$ is an integer point $(q,p)$ close to the line $y=\alpha x$. Points with $|x|\le c$ and $|\alpha x-y|\le\frac1c$ form a parallelogram with the area $4$.
+
+  *The argument*
+
+  *Step 1.* For every $s$ with $0<s<1$ there are integers $p,q$ with $1\le q\le N$ and $|q\alpha-p|\le\frac1{N+s}$. Consider the two forms $x$ and $\alpha x-y$ with the determinant $-1$ and the bounds $N+s$ and $\frac1{N+s}$. By [[geo.lattice.linear-forms]] there are integers $x=q$ and $y=p$, not both $0$, with $|q|\le N+s$ and $|q\alpha-p|\le\frac1{N+s}$. As $q$ is an integer, $|q|\le N$. If $q=0$, then $|p|\le\frac1{N+s}<1$, so $p=0$, which is excluded. If $q<0$, change both signs.
+
+  *Step 2.* There are $p,q$ with $1\le q\le N$ and $|q\alpha-p|\le\frac1{N+1}$. For each $s$ the first step gives a pair $(q,p)$ with $1\le q\le N$ and $|p|\le N|\alpha|+1$. There are only finitely many such pairs. So one pair serves for a sequence of numbers $s$ that tends to $1$. For it $|q\alpha-p|\le\frac1{N+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: nt.approx.dirichlet
+requires:
+- atom: geo.lattice.linear-forms
+  capability: apply
+  reason: Find an integer point in the parallelogram.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $s$ with $0<s<1$ there are integers $p,q$ with $1\le q\le N$ and $|q\alpha-p|\le\frac1{N+s}$.
+  title: A slightly weaker bound
+- id: s2
+  output: There are $p,q$ with $1\le q\le N$ and $|q\alpha-p|\le\frac1{N+1}$.
+  title: The exact bound
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LatticePoints/DirichletMinkowski.lean
+  declaration: Arche.Lessons.LatticePoints.DirichletMinkowski.cert
+  scope: The determinant −1 forms with reciprocal bounds give a nonzero pair, and integrality and sign normalization
+    give 1 ≤ q ≤ N. Finite recurrence in the left-hand limit at 1 replaces explicit subsequence selection and yields
+    both the sharp error and the fractional inequalities.

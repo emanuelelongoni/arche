@@ -1,0 +1,19 @@
+id: nt.ideals.not-euclidean
+kind: statement
+cluster: nt-ideals
+status: draft
+title: Principal ideals without division
+gist: In the integers of the field of discriminant −19 every ideal is principal, but no kind of division with remainder
+  exists.
+body: Let $\mathcal O=\mathbb Z+\mathbb Z\eta$ with $\eta=\frac{1+\sqrt{-19}}2$. Every ideal of $\mathcal O$ is
+  principal. But there is no function $\delta$ from the nonzero elements of $\mathcal O$ to $\mathbb N$ such that
+  for all $\alpha,\beta\in\mathcal O$ with $\beta\ne0$ there are $\gamma,\rho$ with $\alpha=\gamma\beta+\rho$ and
+  $\rho=0$ or $\delta(\rho)<\delta(\beta)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.rabinowitsch
+  capability: read
+  reason: Know that every ideal is principal here.

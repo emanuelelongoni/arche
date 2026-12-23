@@ -1,0 +1,20 @@
+id: ana.pde.harmonic
+kind: definition
+cluster: ana-pde
+status: draft
+title: Harmonic functions
+gist: A harmonic function describes a temperature that does not change any more.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open. For a function $u:U\to\mathbb R$ with continuous partial derivatives up to the second order let
+  $$\Delta u=\frac{\partial^2u}{\partial x_1^2}+\cdots+\frac{\partial^2u}{\partial x_n^2}.$$
+  The function is *harmonic* if $\Delta u=0$ in $U$.
+
+  If heat flows from warmer to colder places, the temperature $u(x,t)$ satisfies the *heat equation* $\frac{\partial u}{\partial t}=\Delta u$ in suitable units. So harmonic functions are the states of equilibrium. Examples are $x_1^2-x_2^2$, the real parts of holomorphic functions for $n=2$, and $|x|^{2-n}$ on $\mathbb R^n\setminus\{0\}$ for $n\ge3$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know partial derivatives.

@@ -1,0 +1,47 @@
+id: ana.measure.lusin.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Countably many conditions
+gist: Continuity has to be tested only for intervals with rational ends, and each test costs a small set.
+body: |-
+  *The idea*
+
+  A function on $F$ is continuous if the inverse image of each open interval with rational ends is open in $F$. There are only countably many such intervals.
+
+  *The argument*
+
+  Let $I_1,I_2,\ldots$ be all open intervals with rational ends, and $A_n=f^{-1}(I_n)$, a Borel set.
+
+  *Step 1.* There is a closed set $F$ with $|\mathbb R\setminus F|<\varepsilon$, and there are open sets $U_n$ with $A_n\cap F=U_n\cap F$ for all $n$. By [[ana.measure.regular]] there are closed $F_n$ and open $U_n$ with $F_n\subseteq A_n\subseteq U_n$ and $|U_n\setminus F_n|<2^{-n}\varepsilon$. The set $W=\bigcup(U_n\setminus F_n)$ is open with $|W|<\varepsilon$. Let $F=\mathbb R\setminus W$. A point of $U_n\cap F$ is in $F_n$, so in $A_n$.
+
+  *Step 2.* The restriction of $f$ to $F$ is continuous. Let $x\in F$ and let $V$ be an open interval that contains $f(x)$. There is $n$ with $f(x)\in I_n\subseteq V$. So $x\in A_n\cap F=U_n\cap F$, and all points of the neighbourhood $U_n\cap F$ of $x$ in $F$ have values in $I_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.lusin
+requires:
+- atom: ana.measure.regular
+  capability: apply
+  reason: Enclose the inverse images of intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a closed set $F$ with $|\mathbb R\setminus F|<\varepsilon$, and there are open sets $U_n$ with
+    $A_n\cap F=U_n\cap F$ for all $n$.
+  title: The set
+- id: s2
+  output: The restriction of $f$ to $F$ is continuous.
+  title: Continuity
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Lusin.lean
+  declaration: Arche.Lessons.MeasureTheory.Lusin.lusin
+  scope: Open and closed approximations to rational interval preimages give a closed set of small complement and
+    relative continuity by the rational basis. The separate rationalExample proves the nowhere-continuous example.

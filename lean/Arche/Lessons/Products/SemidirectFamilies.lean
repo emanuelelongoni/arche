@@ -2241,9 +2241,9 @@ private theorem semiFamNamedF4TranslationEven (size : Fintype.card F=4) (b : F) 
       rw [one_mul,one_mul,bt]
       rfl
     rw [e,map_one]
-  have allMoved : σ.support=Finset.univ := by
+  have allMoved : σ.supportFinset=Finset.univ := by
     ext x
-    rw [mem_support]
+    rw [mem_supportFinset_iff]
     simp only [Finset.mem_univ,iff_true]
     change (1 : F)*x+b≠x
     rw [one_mul]

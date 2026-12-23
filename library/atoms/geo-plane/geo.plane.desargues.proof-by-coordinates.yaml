@@ -1,0 +1,52 @@
+id: geo.plane.desargues.proof-by-coordinates
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three differences with sum zero
+gist: With the right multiples the three points become differences of three vectors, and the sum of the differences
+  is zero.
+body: |-
+  *The idea*
+
+  Take $O$ as the origin. The points $P,Q,R$ are, up to factors, the differences $u-v$, $v-w$ and $w-u$ of three vectors on the three lines.
+
+  *The argument*
+
+  Let $O=0$, $A'=aA$, $B'=bB$ and $C'=cC$. The numbers $a,b,c$ are different from $0$ and $1$. Let $u=\frac a{1-a}A$, $v=\frac b{1-b}B$ and $w=\frac c{1-c}C$.
+
+  *Step 1.* We have $\left(\frac1{1-a}-\frac1{1-b}\right)P=u-v$, and the factor is not $0$. As $P$ is on $AB$ and on $A'B'$, we have $P=sA+(1-s)B=t\,aA+(1-t)\,bB$ with $s,t\in K$. The vectors $A$ and $B$ are linearly independent. So $s=ta$ and $1-s=(1-t)b$, and $ta+(1-t)b=1$. If $a=b$, this would give $a=1$. So $a\ne b$ and $t=\frac{1-b}{a-b}$. Therefore
+  $$(a-b)P=a(1-b)A-b(1-a)B=(1-a)(1-b)(u-v).$$
+  Divide by $(1-a)(1-b)$, and note that $\frac{a-b}{(1-a)(1-b)}=\frac1{1-a}-\frac1{1-b}$.
+
+  *Step 2.* The points $P,Q,R$ lie on one line. Let $\lambda_1=\frac1{1-a}-\frac1{1-b}$, $\lambda_2=\frac1{1-b}-\frac1{1-c}$ and $\lambda_3=\frac1{1-c}-\frac1{1-a}$. By the first step, also for the other sides, $\lambda_1P+\lambda_2Q+\lambda_3R=(u-v)+(v-w)+(w-u)=0$. Also $\lambda_1+\lambda_2+\lambda_3=0$, and no $\lambda_i$ is $0$. So $P=-\frac{\lambda_2}{\lambda_1}Q-\frac{\lambda_3}{\lambda_1}R$, and the two coefficients have the sum $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.desargues
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\left(\frac1{1-a}-\frac1{1-b}\right)P=u-v$, and the factor is not $0$.
+  title: The point on two sides
+- id: s2
+  output: The points $P,Q,R$ lie on one line.
+  title: The line
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two triangles are in perspective from $O$.
+  used_in:
+  - s1
+- hypothesis: Each pair of corresponding sides lies on two different lines with a common point.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Desargues.lean
+  declaration: Arche.Lessons.PlaneGeometry.Desargues.coordinates
+  scope: With O at the origin, uniqueness of coefficients on each pair of rays gives the weighted side differences.
+    Their telescoping sum writes P as an affine combination of Q and R.

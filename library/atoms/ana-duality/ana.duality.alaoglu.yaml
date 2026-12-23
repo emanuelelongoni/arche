@@ -1,0 +1,20 @@
+id: ana.duality.alaoglu
+kind: statement
+cluster: ana-duality
+status: draft
+title: The theorem of Banach and Alaoglu
+gist: The unit ball of a dual space is compact if convergence is tested only at the single points of the space.
+body: |-
+  Let $X$ be a real normed space and $X^*$ the space of the continuous linear functions $f:X\to\mathbb R$ with the norm $\|f\|=\sup_{\|x\|\le1}|f(x)|$. The *weak topology* of $X$ is given by the seminorms $x\mapsto|f(x)|$ with $f\in X^*$. The *weak-star topology* of $X^*$ is given by the seminorms $f\mapsto|f(x)|$ with $x\in X$. Let $B^*$ be the set of all $f\in X^*$ with $\|f\|\le1$.
+
+  (a) $B^*$ is compact in the weak-star topology.
+
+  (b) If $X$ has a countable dense subset, each sequence in $B^*$ has a subsequence $(f_k)$ and there is $f\in B^*$ with $f_k(x)\to f(x)$ for all $x\in X$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.separation
+  capability: read
+  reason: Know locally convex spaces.

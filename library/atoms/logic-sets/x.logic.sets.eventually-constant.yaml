@@ -1,0 +1,23 @@
+id: x.logic.sets.eventually-constant
+kind: problem
+cluster: logic-sets
+status: draft
+title: Continuous functions on the countable ordinals
+gist: Show that a continuous real function on the first uncountable ordinal does not change after some point.
+body: Let $f:\omega_1\to\mathbb R$ be a function such that for every limit ordinal $\lambda<\omega_1$ and every
+  $\varepsilon>0$ there is $\beta<\lambda$ with $|f(\gamma)-f(\lambda)|<\varepsilon$ for $\beta<\gamma<\lambda$.
+  Show that there is $\alpha<\omega_1$ such that $f$ is constant on all ordinals from $\alpha$ on.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.fodor
+  capability: read
+  reason: Know the pressing down lemma.
+exercises:
+- atom: logic.sets.fodor
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

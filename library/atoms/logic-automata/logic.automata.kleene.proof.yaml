@@ -1,0 +1,53 @@
+id: logic.automata.kleene.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Allow one more state at a time
+gist: Describe the paths between two states while the set of permitted intermediate states grows.
+body: |-
+  *The idea*
+
+  A path through a new state $r$ consists of a path to $r$, several loops at $r$, and a path from $r$ on. Each piece uses only older states between its ends.
+
+  *The argument*
+
+  *Step 1.* Every language in the smallest set is regular. The three kinds of languages at the beginning are accepted by small automata. Use [[logic.automata.closure]].
+
+  *Step 2.* Let the states of a deterministic automaton be $1,\ldots,n$, and let $L^k_{pq}$ be the set of all words that lead from $p$ to $q$ such that all states strictly between lie in $\{1,\ldots,k\}$; then $L^k_{pq}$ is in the smallest set. Use induction on $k$. For $k=0$ the set $L^0_{pq}$ consists of letters, and of $\varepsilon$ if $p=q$. It is a finite union of the languages at the beginning. For $k\ge1$ divide a path at its visits to $k$:
+  $$L^k_{pq}=L^{k-1}_{pq}\cup L^{k-1}_{pk}\,(L^{k-1}_{kk})^*\,L^{k-1}_{kq}.$$
+
+  *Step 3.* Every regular language is in the smallest set. It is the union of the $L^n_{iq}$ for all accepting $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.kleene
+requires:
+- atom: logic.automata.closure
+  capability: apply
+  reason: Know that the operations preserve regular languages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every language in the smallest set is regular.
+  title: Expressions give regular languages
+- id: s2
+  output: Let the states of a deterministic automaton be $1,\ldots,n$, and let $L^k_{pq}$ be the set of all words
+    that lead from $p$ to $q$ such that all states strictly between lie in $\{1,\ldots,k\}$; then $L^k_{pq}$ is
+    in the smallest set.
+  title: Paths with permitted states
+- id: s3
+  output: Every regular language is in the smallest set.
+  title: The whole language
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Automata/Kleene.lean
+  declaration: Arche.Lessons.Automata.Kleene.cert
+  scope: Identifies the inductively generated family with the regular languages using small machines and closure.
+    Induction on finite sets of allowed intermediate states splits paths at the added state and takes a finite union
+    over final states.

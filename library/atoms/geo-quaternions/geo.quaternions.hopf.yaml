@@ -1,0 +1,17 @@
+id: geo.quaternions.hopf
+kind: statement
+cluster: geo-quaternions
+status: draft
+title: The Hopf map
+gist: The sphere in four-dimensional space is filled by circles, one for each point of the usual sphere.
+body: Let $S^3$ be the set of the quaternions of length $1$ and $S^2$ that of the pure ones. The map $h:S^3\to S^2$,
+  $h(q)=qi\bar q$, is surjective. For $q\in S^3$ the set of all points with the same image as $q$ is the circle
+  $\{q(\cos t+\sin t\,i):t\in\mathbb R\}$. It is the intersection of $S^3$ with a plane through $0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.rotation
+  capability: read
+  reason: Know how quaternions turn vectors.

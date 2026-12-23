@@ -1,0 +1,74 @@
+id: top.coverings.universal.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: A point together with a way to it
+gist: Points of the covering are the classes of paths from a base point, and nearby classes differ by a short path
+  at the end.
+body: |-
+  *The idea*
+
+  In a simply connected covering a point $e$ is determined by the class of the image of a path from a base point to $e$. So one can define the covering by these classes.
+
+  *The argument*
+
+  Fix $x_0\in X$. Let $\widetilde X$ be the set of all classes $[\gamma]$ of paths in $X$ that begin at $x_0$, up to homotopy with fixed ends, and $p([\gamma])=\gamma(1)$. Call an open set $U\subseteq X$ *good* if it is path connected and every loop in $U$ can be contracted in $X$. By the assumptions every neighbourhood of a point contains a good neighbourhood of this point.
+
+  *Step 1.* The sets $U_{[\gamma]}=\{[\gamma\cdot\eta]:\eta\text{ a path in }U\text{ that begins at }\gamma(1)\}$, where $U$ is good and $\gamma(1)\in U$, form a basis of a topology on $\widetilde X$. If $[\delta]\in U_{[\gamma]}$, then $U_{[\delta]}=U_{[\gamma]}$, because $\delta\simeq\gamma\cdot\eta$ and $\gamma\simeq\delta\cdot\overline\eta$. If $[\delta]\in U_{[\gamma]}\cap U'_{[\gamma']}$, choose a good $W$ with $\delta(1)\in W\subseteq U\cap U'$. Then $W_{[\delta]}\subseteq U_{[\delta]}\cap U'_{[\delta]}=U_{[\gamma]}\cap U'_{[\gamma']}$.
+
+  *Step 2.* The map $p$ is a covering, and every good $U$ is evenly covered. The map $p:U_{[\gamma]}\to U$ is surjective, because $U$ is path connected. It is injective: if $\eta$ and $\eta'$ have the same end, the loop $\eta\cdot\overline{\eta'}$ in $U$ can be contracted in $X$, so $\gamma\cdot\eta\simeq\gamma\cdot\eta'$. It maps the basic sets $W_{[\delta]}\subseteq U_{[\gamma]}$ onto the good sets $W\subseteq U$. So it is a homeomorphism. The set $p^{-1}(U)$ is the union of the sets $U_{[\gamma]}$, and two of them with a common element are equal.
+
+  *Step 3.* The space $\widetilde X$ is simply connected. Let $e_0$ be the class of the constant path. For a path $\gamma$ from $x_0$ let $\gamma_t(s)=\gamma(ts)$. The map $t\mapsto[\gamma_t]$ is a lift of $\gamma$ from $e_0$ to $[\gamma]$. It is continuous, because for $t$ near $t_0$ the classes $[\gamma_t]$ lie in $U_{[\gamma_{t_0}]}$ for a good neighbourhood $U$ of $\gamma(t_0)$. So $\widetilde X$ is path connected. A loop $\alpha$ in $\widetilde X$ at $e_0$ is the lift of $\gamma=p\circ\alpha$ from $e_0$. By uniqueness it ends at $[\gamma]$. So $[\gamma]=e_0$, which says that $\gamma$ can be contracted. By [[top.coverings.homotopy-lifting]] the homotopy can be lifted, so $\alpha$ can be contracted.
+
+  *Step 4.* The converse holds. Let $p:E\to X$ be a covering with a simply connected $E$, $U$ an evenly covered neighbourhood of $x$ and $V$ a sheet. A loop in $U$ is the image of a loop in $V$. This one can be contracted in $E$. Apply $p$ to the homotopy. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.universal
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift the contraction of a projected loop.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $U_{[\gamma]}=\{[\gamma\cdot\eta]:\eta\text{ a path in }U\text{ that begins at }\gamma(1)\}$,
+    where $U$ is good and $\gamma(1)\in U$, form a basis of a topology on $\widetilde X$.
+  title: The space
+- id: s2
+  output: The map $p$ is a covering, and every good $U$ is evenly covered.
+  title: A covering
+  after:
+  - s1
+- id: s3
+  output: The space $\widetilde X$ is simply connected.
+  title: Simply connected
+  after:
+  - s2
+- id: s4
+  output: The converse holds.
+  title: The converse
+hypotheses:
+- hypothesis: $X$ is path connected and not empty.
+  used_in:
+  - s2
+  - s3
+- hypothesis: Small loops can be contracted in $X$.
+  used_in:
+  - s2
+- hypothesis: $X$ is locally path connected.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Coverings/Universal.lean
+  declaration: Arche.Lessons.Coverings.Universal.universal
+  scope: On a nonempty path connected, locally path connected base, semilocal simple connectedness is equivalent
+    to existence of a surjective simply connected cover. The proof builds the path-class basis and discrete sheets,
+    lifts by initial subpaths, contracts projected loops and lifts their contractions, and proves the converse by
+    projecting contractions from a local sheet.

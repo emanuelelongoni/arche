@@ -1,0 +1,58 @@
+id: nt.q-series.growth.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Where the sum is concentrated
+gist: Near one the generating function is dominated by a few terms, and so these terms must be large.
+body: |-
+  *The idea*
+
+  For $q=e^{-t}$ the terms $p(n)e^{-nt}$ are greatest near a certain $n$. If one knows the sum and an upper bound for all terms, one gets a lower bound for the terms near this $n$.
+
+  *The argument*
+
+  Let $c=\pi\sqrt{\frac23}$, so $\frac{c^2}4=\frac{\pi^2}6$. We use the bound $p(n)\le e^{c\sqrt n}$ of [[comb.partitions.growth]]. Let $P(t)=\sum p(n)e^{-nt}=\prod_{m\ge1}\frac1{1-e^{-mt}}$ for $t>0$.
+
+  *Step 1.* $t\ln P(t)\to\frac{c^2}4$ for $t\to0$. We have $\ln P(t)=\sum_m\sum_k\frac{e^{-mkt}}k=\sum_{k\ge1}\frac1{k(e^{kt}-1)}$. So $t\ln P(t)=\sum_k\frac1{k^2}\cdot\frac{kt}{e^{kt}-1}$. Each factor $\frac{kt}{e^{kt}-1}$ lies between $0$ and $1$ and tends to $1$. So the sum tends to $\sum\frac1{k^2}=\frac{\pi^2}6$.
+
+  *Step 2.* Let $0<\delta<1$, and let $M=\frac{c^2}{4t^2}$. For small $t$ the terms with $|n-M|\le\delta M$ contribute at least $\frac12P(t)$. We have $c\sqrt n-nt=\frac{c^2}{4t}-t(\sqrt n-\sqrt M)^2$. For $|n-M|>\delta M$ $(\sqrt n-\sqrt M)^2\ge\eta\max(n,M)$ with some $\eta>0$ that depends only on $\delta$. So these terms contribute at most
+  $$\sum_ne^{\frac{c^2}{4t}-\frac{t\eta}2(M+n)}\le e^{\frac{c^2}{4t}(1-\eta/2)}\cdot\frac1{1-e^{-t\eta/2}}.$$
+  By the first step this is less than $\frac12P(t)$ for small $t$.
+
+  *Step 3.* The theorem holds. Let $N$ be the greatest integer with $N\le(1+\delta)M$. As $p$ increases, the second step gives $(N+1)\,p(N)\,e^{-(1-\delta)Mt}\ge\frac12P(t)$. With $Mt=\frac{c^2}{4t}=\frac c2\sqrt M$ and the first step
+  $$\ln p(N)\ge(1-\delta)\tfrac c2\sqrt M+(1-o(1))\tfrac c2\sqrt M-\ln(2N+2)=\bigl(1-\tfrac\delta2-o(1)\bigr)c\sqrt M.$$
+  As $t$ runs through all small numbers, $N$ runs through all large integers. So $\liminf\frac{\ln p(N)}{\sqrt N}\ge\frac{c(1-\delta/2)}{\sqrt{1+\delta}}$ for each $\delta$, and so it is at least $c$. The upper bound gives the other inequality. $\blacksquare$
+
+  *Remarks*
+
+  Hardy and Ramanujan found the much finer result that $p(n)$ divided by $\frac1{4n\sqrt3}e^{c\sqrt n}$ tends to $1$. This needs complex analysis.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.growth
+requires:
+- atom: comb.partitions.growth
+  capability: apply
+  reason: Bound the terms far away from the greatest one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $t\ln P(t)\to\frac{c^2}4$ for $t\to0$.
+  title: The generating function near one
+- id: s2
+  output: Let $0<\delta<1$, and let $M=\frac{c^2}{4t^2}$.
+  title: The main terms
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The lower bound
+  after:
+  - s2

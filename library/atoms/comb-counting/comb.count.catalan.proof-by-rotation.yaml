@@ -1,0 +1,41 @@
+id: comb.count.catalan.proof-by-rotation
+kind: proof
+cluster: comb-counting
+status: draft
+title: One extra opening bracket
+gist: With one more opening bracket, exactly one rotation of each sequence is good.
+body: |-
+  *The idea*
+
+  Put an additional opening bracket in front of a balanced sequence. Now the opening brackets are strictly ahead all the time. For $n+1$ against $n$ votes the ballot theorem counts such sequences.
+
+  *The argument*
+
+  *Step 1.* The number of balanced sequences is $\frac1{2n+1}\binom{2n+1}n$. A sequence with $n+1$ opening and $n$ closing brackets in which the opening ones are strictly ahead after every step begins with an opening bracket. If it is removed, a balanced sequence remains, and every balanced sequence arises in this way. By [[comb.count.ballot]] with $a=n+1$ and $b=n$ there are $\frac1{2n+1}\binom{2n+1}{n+1}$. This equals $\frac{(2n)!}{n!\,(n+1)!}=\frac1{n+1}\binom{2n}n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.catalan
+requires:
+- atom: comb.count.ballot
+  capability: apply
+  reason: Count the sequences in which one kind always leads.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of balanced sequences is $\frac1{2n+1}\binom{2n+1}n$.
+  title: Add a bracket
+hypotheses:
+- hypothesis: There are $n$ brackets of each kind.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Catalan.lean
+  declaration: Arche.Lessons.Counting.Catalan.rotation
+  scope: Balanced words occupy positions 1 through 2n with a reserved opening at zero. Strict positivity is equivalent
+    to nonnegative tail prefixes, so the ballot theorem gives the count.

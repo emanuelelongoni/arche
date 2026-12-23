@@ -1,0 +1,24 @@
+id: x.top.morse.one-vertex
+kind: problem
+cluster: top-morse
+status: draft
+title: Adding and removing a fixed vertex
+gist: Study the simplest matching, and use it for a simplex and its border.
+body: Let $v$ be a vertex of a finite simplicial complex $K$. Match $\sigma$ with $\sigma\cup\{v\}$ whenever $v\notin\sigma\ne\emptyset$
+  and $\sigma\cup\{v\}\in K$. Show that this matching is acyclic, and describe the critical simplices. Apply it
+  to the complex of all nonempty subsets of $\{0,\ldots,n\}$ and to the complex of all nonempty proper subsets,
+  for $n\ge1$. What follows for the homology of the second complex?
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.matching
+  capability: read
+  reason: Know acyclic matchings.
+exercises:
+- atom: top.morse.inequalities
+  capability: apply
+cue: named
+difficulty:
+- notation

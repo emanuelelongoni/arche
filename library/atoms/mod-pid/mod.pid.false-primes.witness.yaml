@@ -1,0 +1,30 @@
+id: mod.pid.false-primes.witness
+kind: witness
+cluster: mod-pid
+status: draft
+title: Four times x equals two
+gist: Modulo two the equation says nothing, and only modulo four one sees the obstacle.
+body: |-
+  Consider $4x=2$. Modulo $2$ it is $0\equiv0$, and every $x$ is a solution. Modulo an odd prime $p$ the number $4$ is invertible, so there is a solution. But no integer $x$ satisfies $4x=2$. Modulo $4$ the equation is $0\equiv2$, which is impossible.
+
+  *What is true*
+
+  Prime powers are enough. If there is a solution modulo every power of every prime, then by the Chinese remainder theorem there is one modulo every $N$, and so an integer solution [[mod.pid.solve-integers]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: mod.pid.false-primes
+requires:
+- atom: mod.pid.false-primes
+  capability: read
+  reason: Test the claim on one equation with one unknown.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ModulesPid/FalsePrimes.lean
+  declaration: Arche.Lessons.ModulesPid.FalsePrimes.witness
+  scope: Every integer solves the congruence at two and a Bézout inverse supplies solutions at odd primes, while
+    neither an integer solution nor one modulo four exists. The separate allModuli lemma combines prime powers by
+    CRT, leaving the final application to the integer-solvability certificates.

@@ -1,0 +1,44 @@
+id: set.size.almost-disjoint.proof-by-branches
+kind: proof
+cluster: set-size
+status: draft
+title: Branches of a tree
+gist: Two different endless paths in a tree separate at some point and never meet again.
+body: |-
+  *The idea*
+
+  Take the finite words in $0$ and $1$ as the countable set. An infinite sequence of zeros and ones passes through all its initial parts.
+
+  *The argument*
+
+  *Step 1.* There is such a family of sets of words. For a sequence $s=(s_1,s_2,\ldots)$ of zeros and ones let $A_s$ be the set of the words $s_1s_2\ldots s_n$ with $n\ge0$. It is infinite. If $s\ne t$ and $n$ is the first place where they differ, the sets $A_s$ and $A_t$ have exactly the $n$ words of lengths $0,\ldots,n-1$ in common. The sequences correspond to subsets of $\mathbb N$, so there are as many as real numbers [[set.size.continuum]]. The set of all finite words is countably infinite [[set.size.countable-union]], and a bijection carries the sets to $\mathbb N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.almost-disjoint
+requires:
+- atom: set.size.continuum
+  capability: apply
+  reason: Know the number of sequences of zeros and ones.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Count the finite words.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is such a family of sets of words.
+  title: Sets of initial parts
+hypotheses:
+- hypothesis: The set of finite words is countably infinite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/AlmostDisjoint.lean
+  declaration: Arche.Lessons.InfiniteSets.AlmostDisjoint.branches
+  scope: Binary branches indexed by subsets of the naturals give infinite sets of finite words transported to the
+    naturals. A first difference at zero-based index n gives exactly n + 1 common words including the empty word.

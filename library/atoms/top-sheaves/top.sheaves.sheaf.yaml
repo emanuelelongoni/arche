@@ -1,0 +1,22 @@
+id: top.sheaves.sheaf
+kind: definition
+cluster: top-sheaves
+status: draft
+title: Sheaves
+gist: A sheaf records objects that live on open sets, can be restricted, and can be glued from pieces that agree.
+body: |-
+  Let $X$ be a topological space. A *presheaf* $F$ of abelian groups on $X$ consists of an abelian group $F(U)$ for each open $U\subseteq X$, whose elements are called *sections* over $U$, and homomorphisms $F(U)\to F(V)$, $s\mapsto s|_V$, for $V\subseteq U$, such that $s|_U=s$ and $(s|_V)|_W=s|_W$ for $W\subseteq V\subseteq U$.
+
+  It is a *sheaf* if for every family of open sets $U_i$ with the union $U$ and all $s_i\in F(U_i)$ with $s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}$ for all $i,j$ there is exactly one $s\in F(U)$ with $s|_{U_i}=s_i$ for all $i$. In particular $F(\emptyset)=0$, by the empty family.
+
+  The *stalk* $F_x$ at a point $x$ consists of the classes $s_x$, called *germs*, of sections $s$ over neighbourhoods of $x$; two sections have the same germ if they agree on some smaller neighbourhood of $x$.
+
+  A *morphism* $\varphi:F\to G$ consists of homomorphisms $F(U)\to G(U)$ that commute with all restrictions. It gives homomorphisms $\varphi_x:F_x\to G_x$. Presheaves of sets, rings or modules are defined in the same way.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know homomorphisms, kernels and images.

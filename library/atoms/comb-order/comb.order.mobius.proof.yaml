@@ -1,0 +1,58 @@
+id: comb.order.mobius.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Inverting a triangular matrix
+gist: Summation over smaller elements is one plus a part that dies out, so its inverse is a finite geometric series.
+body: |-
+  *The idea*
+
+  Think of functions of two variables $y\le x$ as triangular matrices. The matrix with all entries $1$ describes the summation. Write it as $1+n$, where $n$ has zeros on the diagonal. Its inverse is $1-n+n^2-\cdots$, and the powers of $n$ count chains.
+
+  *The argument*
+
+  *Step 1.* For functions $\alpha,\beta$ with integer values on the pairs $y\le x$ let $(\alpha\beta)(y,x)=\sum_{y\le z\le x}\alpha(y,z)\beta(z,x)$. This product is associative, and the function $\delta$ with $\delta(x,x)=1$ and $\delta(y,x)=0$ for $y<x$ is its unit. The sums are finite. Both $(\alpha\beta)\gamma$ and $\alpha(\beta\gamma)$ add up $\alpha(y,z)\beta(z,w)\gamma(w,x)$ over all $y\le z\le w\le x$.
+
+  *Step 2.* Let $\zeta(y,x)=1$ for all $y\le x$; there is exactly one $\mu$ with $\mu\zeta=\delta$, it also satisfies $\zeta\mu=\delta$, and it is given by (b). The equation $\mu\zeta=\delta$ is the condition in the statement, and it determines $\mu(y,x)$ step by step from the values $\mu(y,z)$ with $z<x$. Let $n=\zeta-\delta$, so $n(y,x)=1$ for $y<x$ and $n(x,x)=0$. Then $n^k(y,x)=c_k$, and this is $0$ for large $k$. The function $\delta-n+n^2-\cdots$ is therefore defined, and multiplied by $\delta+n$ from either side it gives $\delta$.
+
+  *Step 3.* Part (a) holds. If $f(x)=\sum_{z\le x}g(z)$, then
+  $$\sum_{y\le x}\mu(y,x)f(y)=\sum_{z\le x}g(z)\sum_{z\le y\le x}\mu(y,x)=g(x),$$
+  because $\zeta\mu=\delta$. The converse follows in the same way from $\mu\zeta=\delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.mobius
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For functions $\alpha,\beta$ with integer values on the pairs $y\le x$ let $(\alpha\beta)(y,x)=\sum_{y\le
+    z\le x}\alpha(y,z)\beta(z,x)$.
+  title: Products of functions on pairs
+- id: s2
+  output: Let $\zeta(y,x)=1$ for all $y\le x$; there is exactly one $\mu$ with $\mu\zeta=\delta$, it also satisfies
+    $\zeta\mu=\delta$, and it is given by (b).
+  title: The inverse
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Inversion
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every element has finitely many smaller ones.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Matchings/Mobius.lean
+  declaration: Arche.Lessons.Matchings.Mobius.inversion
+  scope: Incidence convolution gives a unique inverse by the locally terminating geometric series, with strict chains
+    counted recursively by penultimate point and inversion in any abelian group by exchanging sums. The defining
+    interval equations are expressed as multiplication by zeta giving the unit.

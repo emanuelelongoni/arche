@@ -1,0 +1,51 @@
+id: geo.quaternions.general.proof
+kind: proof
+cluster: geo-quaternions
+status: draft
+title: Act on a left ideal
+gist: If the algebra has a divisor of zero, it acts on a left ideal of dimension two, and it is everything that
+  acts there.
+body: |-
+  *The idea*
+
+  To find an isomorphism with matrices one needs a space of dimension $2$ on which $A$ acts.
+
+  *The argument*
+
+  The multiplication is associative, because $A$ can be found among the $2\times2$ matrices over the field $K(\sqrt a)$, or over $K$ if $a$ is a square: take $i=\begin{pmatrix}\sqrt a&0\\0&-\sqrt a\end{pmatrix}$ and $j=\begin{pmatrix}0&b\\1&0\end{pmatrix}$. The matrices $1,i,j,ij$ are linearly independent.
+
+  *Step 1.* The only two-sided ideals of $A$ are $0$ and $A$. Let $q=x+yi+zj+wij\ne0$ be in the ideal $I$. Then $q+iqi^{-1}=2(x+yi)$ and $q-iqi^{-1}=2(zj+wij)$ are in $I$. One of them is not $0$. In the same way, conjugation with $j$ divides it into two parts. So $I$ contains a multiple, different from $0$, of one of $1,i,j,ij$. These elements have inverses.
+
+  *Step 2.* (1) and (2) are equivalent, and (3) implies (1). If $N(q)\ne0$, then $q$ has the inverse $\bar q/N(q)$. If $N(q)=0$ and $q\ne0$, then $q\bar q=0$ with $\bar q\ne0$, and $q$ has no inverse. The algebra of matrices has divisors of zero.
+
+  *Step 3.* (2) implies (3). Let $q\ne0$ and $N(q)=0$, and let $L=Aq$. This is a left ideal, different from $0$, and $L\ne A$, since $q$ has no left inverse: $pq=1$ would imply $\bar q=pq\bar q=0$. The algebra $A$ acts by multiplication on $L$ and on $A/L$. In both cases the elements that act as $0$ form a two-sided ideal. It does not contain $1$, so it is $0$ by the first step. So $A$ is embedded into the endomorphisms of $L$ and of $A/L$. As $\dim A=4$, both spaces have at least the dimension $2$. So both have the dimension $2$, and $A$ is isomorphic to $\operatorname{End}_K(L)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: geo.quaternions.general
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only two-sided ideals of $A$ are $0$ and $A$.
+  title: No ideals
+- id: s2
+  output: (1) and (2) are equivalent, and (3) implies (1).
+  title: Inverses
+- id: s3
+  output: (2) implies (3).
+  title: Matrices
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Quaternions/General.lean
+  declaration: Arche.Lessons.Quaternions.General.general
+  scope: For nonzero parameters in characteristic different from two, the matrix embedding proves associativity
+    over an algebraic closure, and failure of division is equivalent to an isotropic norm and to splitting over
+    the original field. The conjugation argument is applied to representation kernels, then the dimensions of the
+    principal left ideal and its quotient force the matrix isomorphism.

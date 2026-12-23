@@ -1,0 +1,24 @@
+id: prob.graphs.model
+kind: definition
+cluster: prob-graphs
+status: draft
+title: Random graphs
+gist: Decide for each pair of points with a coin whether they are joined, and ask what the result almost certainly
+  looks like.
+body: |-
+  Let $n\ge1$ and $0\le p\le1$. The *random graph* $G(n,p)$ has the vertices $1,\ldots,n$. Each of the $\binom n2$ pairs is an edge with the probability $p$, independently of the others. So a given graph with $m$ edges appears with the probability $p^m(1-p)^{\binom n2-m}$.
+
+  Let $p$ depend on $n$. An event happens *with high probability* if its probability tends to $1$ for $n\to\infty$.
+
+  A property of graphs is *increasing* if it is preserved when edges are added, and *nontrivial* if for each large $n$ some graph has it and some graph does not. A function $p^*(n)$ is a *threshold* for an increasing property $A$ if $P(G(n,p)\in A)\to0$ for $\frac p{p^*}\to0$ and $P(G(n,p)\in A)\to1$ for $\frac p{p^*}\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know finite probability spaces.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs.

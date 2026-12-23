@@ -1,0 +1,26 @@
+id: x.prob.martingales.drift
+kind: problem
+cluster: prob-martingales
+status: draft
+title: A walk with a drift
+gist: Compute how long a biased walk needs to reach a height, and how likely it is ever to fall to a given depth.
+body: |-
+  A walk on the integers starts at $0$. Each step is $+1$ with probability $p>\frac12$ and $-1$ with probability $q=1-p>0$, independently. Let $a,b\ge1$ be integers.
+
+  (a) What is the mean of the time $\tau$ at which it reaches $a$ for the first time?
+
+  (b) What is the probability that it ever reaches $-b$?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.stopping
+  capability: read
+  reason: Know two conditions for unbounded stopping times.
+exercises:
+- atom: prob.martingales.stopping
+  capability: apply
+cue: named
+difficulty:
+- coordination

@@ -1,0 +1,20 @@
+id: top.compact.countable-product
+kind: statement
+cluster: top-compact
+status: draft
+title: Countably many compact metric spaces
+gist: The product of a sequence of compact metric spaces has a metric and is compact.
+body: |-
+  Let $X_1,X_2,\ldots$ be metric spaces with distances $d_n\le1$. (Every distance can be replaced by the smaller one of itself and $1$ without changing the open sets.) On the product $X=\prod X_n$ let $d(x,y)=\sum_{n\ge1}2^{-n}d_n(x_n,y_n)$.
+
+  (a) $d$ is a metric, and it defines the product topology. A sequence in $X$ converges if and only if it converges in every coordinate.
+
+  (b) If all $X_n$ are compact, then $X$ is compact.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.three-forms
+  capability: read
+  reason: Know compactness by subsequences.

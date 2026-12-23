@@ -1,0 +1,53 @@
+id: ana.elliptic.agm.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: The integral does not notice the means
+gist: A substitution shows that the integral stays the same if both numbers are replaced by their means.
+body: |-
+  *The idea*
+
+  If the integral $I(a,b)$ is equal to $I(a_1,b_1)$, it is equal to $I(a_n,b_n)$ for all $n$ and to $I(M,M)$. This last one is easy.
+
+  *The argument*
+
+  *Step 1.* The sequences converge to the same number. For $n\ge1$ we have $b_n\le b_{n+1}\le a_{n+1}\le a_n$ by [[ana.ineq.amgm-two]]. And $a_{n+1}-b_{n+1}\le a_{n+1}-b_n=\frac{a_n-b_n}2$. So both converge, and the limits are equal.
+
+  *Step 2.* Let $I(a,b)$ be the integral. Then $I(a,b)=I\bigl(\frac{a+b}2,\sqrt{ab}\bigr)$. With $x=b\tan t$ we get $I(a,b)=\int_0^\infty\frac{dx}{\sqrt{(x^2+a^2)(x^2+b^2)}}$. Let $u=\frac12\bigl(x-\frac{ab}x\bigr)$. For $0<x<\infty$ this increases from $-\infty$ to $\infty$. We have
+  $$u^2+ab=\frac14\Bigl(x+\frac{ab}x\Bigr)^2,\quad u^2+\Bigl(\frac{a+b}2\Bigr)^2=\frac{(x^2+a^2)(x^2+b^2)}{4x^2},\quad\frac{du}{dx}=\frac1{2x}\Bigl(x+\frac{ab}x\Bigr)=\frac{\sqrt{u^2+ab}}x.$$
+  So
+  $$2I\Bigl(\frac{a+b}2,\sqrt{ab}\Bigr)=\int_{-\infty}^\infty\frac{du}{\sqrt{\bigl(u^2+(\frac{a+b}2)^2\bigr)(u^2+ab)}}=\int_0^\infty\frac{2\,dx}{\sqrt{(x^2+a^2)(x^2+b^2)}}=2I(a,b).$$
+
+  *Step 3.* The formula holds. So $I(a,b)=I(a_n,b_n)$ for all $n$. The integrand for $(a_n,b_n)$ lies between $\frac1{a_n}$ and $\frac1{b_n}$ for $n\ge1$. So $I(a,b)$ lies between $\frac\pi{2a_n}$ and $\frac\pi{2b_n}$, and both tend to $\frac\pi{2M(a,b)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.agm
+requires:
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: Order the two means.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequences converge to the same number.
+  title: Convergence
+- id: s2
+  output: Let $I(a,b)$ be the integral.
+  title: The integral stays the same
+- id: s3
+  output: The formula holds.
+  title: The value
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Elliptic/Agm.lean
+  declaration: Arche.Lessons.Elliptic.Agm.gauss
+  scope: Both iterates converge to a common positive limit for arbitrary positive initial values. The tangent and
+    Landen substitutions preserve the integral, and reciprocal bounds squeeze it to π divided by twice the limit.

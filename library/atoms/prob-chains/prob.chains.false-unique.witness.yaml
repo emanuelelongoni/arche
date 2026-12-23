@@ -1,0 +1,29 @@
+id: prob.chains.false-unique.witness
+kind: witness
+cluster: prob-chains
+status: draft
+title: A chain that never moves
+gist: If the chain stays where it is, every distribution is stationary.
+body: |-
+  Let $S$ have at least two elements and let $P$ be the unit matrix. Then $\mu P=\mu$ for every distribution $\mu$, and there are infinitely many.
+
+  *What is true*
+
+  There is exactly one if the chain is irreducible [[prob.chains.kac]]. In general there is exactly one if there is only one smallest nonempty closed set of states.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: prob.chains.false-unique
+requires:
+- atom: prob.chains.false-unique
+  capability: read
+  reason: Test the claim on the simplest matrix.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/MarkovChains/FalseUnique.lean
+  declaration: Arche.Lessons.MarkovChains.FalseUnique.identityWitness
+  scope: The identity is stochastic and fixes every distribution. Mixtures of two point masses give infinitely many
+    distinct stationary distributions.

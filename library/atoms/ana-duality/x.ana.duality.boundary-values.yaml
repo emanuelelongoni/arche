@@ -1,0 +1,22 @@
+id: x.ana.duality.boundary-values
+kind: problem
+cluster: ana-duality
+status: draft
+title: Fixed at both ends
+gist: Solve a nonlinear equation of second order with given values at both ends of an interval.
+body: Let $f:[0,1]\times\mathbb R\to\mathbb R$ be continuous and bounded. Show that there is a twice differentiable
+  $u:[0,1]\to\mathbb R$ with $u''(t)=f(t,u(t))$ for all $t$ and $u(0)=u(1)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.schauder
+  capability: read
+  reason: Know the fixed point theorem for compact convex sets.
+exercises:
+- atom: ana.duality.schauder
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

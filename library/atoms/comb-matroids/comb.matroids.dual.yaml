@@ -1,0 +1,20 @@
+id: comb.matroids.dual
+kind: statement
+cluster: comb-matroids
+status: draft
+title: The dual matroid
+gist: The complements of the bases of a matroid are again the bases of a matroid.
+body: |-
+  Let $M$ be a matroid on $E$ with the rank function $r$. The sets $E\setminus B$, where $B$ is a basis of $M$, are the bases of a matroid $M^*$ on $E$, the *dual* of $M$. We have $M^{**}=M$, and the rank function of $M^*$ is
+  $$r^*(X)=|X|-r(E)+r(E\setminus X).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.bases
+  capability: read
+  reason: Know the exchange property of bases.
+- atom: comb.matroids.rank
+  capability: read
+  reason: Know rank functions.

@@ -1,0 +1,48 @@
+id: prob.processes.thinning.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: Split a Poisson number
+gist: A Poisson number of coins shows independent Poisson numbers of heads and tails.
+body: |-
+  *The idea*
+
+  If the number of coins is fixed, the numbers of heads and tails determine each other. If it is a Poisson number, they become independent.
+
+  *The argument*
+
+  *Step 1.* Let $K$ have the Poisson distribution with the mean $a$, and let $K$ independent coins be thrown, which show heads with the probability $p$. The numbers $H$ of heads and $K-H$ of tails are independent and have Poisson distributions with the means $pa$ and $(1-p)a$. We have
+  $$P(H=i,K-H=j)=e^{-a}\frac{a^{i+j}}{(i+j)!}\binom{i+j}ip^i(1-p)^j=e^{-pa}\frac{(pa)^i}{i!}\cdot e^{-(1-p)a}\frac{((1-p)a)^j}{j!}.$$
+
+  *Step 2.* The numbers of red and blue events form independent Poisson processes. For $0=t_0<\cdots<t_m$ the increments of $N$ are independent Poisson variables, and different events have independent colours. By the first step the $2m$ increments of $R$ and $B$ are independent and have the right means. So all values of $R$ at finitely many times are independent of those of $B$. Use [[prob.processes.increments]].
+
+  *Step 3.* The converse holds. Begin with a Poisson process with the rate $\alpha+\beta$ and colour its events with $p=\frac\alpha{\alpha+\beta}$. By the second step the red and blue events have the same joint distribution as the given $R$ and $B$. So all statements about $R+B$ and the colours carry over. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.thinning
+requires:
+- atom: prob.processes.increments
+  capability: apply
+  reason: Recognise a Poisson process by its increments.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K$ have the Poisson distribution with the mean $a$, and let $K$ independent coins be thrown, which
+    show heads with the probability $p$.
+  title: One interval
+- id: s2
+  output: The numbers of red and blue events form independent Poisson processes.
+  title: Sorting
+  after:
+  - s1
+- id: s3
+  output: The converse holds.
+  title: The converse
+  after:
+  - s2

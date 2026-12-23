@@ -1,0 +1,37 @@
+id: x.nt.quadratic.conics.solution
+kind: solution
+cluster: nt-quadratic
+status: draft
+title: Remainders modulo the prime factors
+gist: A solution without common factor gives a condition modulo each prime that divides a coefficient.
+body: |-
+  *The answer*
+
+  Only (b) has solutions, for example $(2,1,1)$.
+
+  *The argument*
+
+  *Step 1.* The equations (a) and (c) have no solutions. Take a solution without a common factor. In (a) let $3$ divide $5y^2-7z^2$. Then $y^2\equiv5\cdot7z^2\equiv2z^2\pmod3$, because $5\cdot5\equiv1$. As $2$ is not a square modulo $3$, $3$ divides $y$ and $z$, then $9\mid3x^2$ and $3\mid x$. In (c) $x^2\equiv-y^2\pmod3$. As $-1$ is not a square modulo $3$, $3$ divides $x$ and $y$, then $9\mid21z^2$ and $3\mid z$.
+
+  *Step 2.* The equation (b) has a solution. Modulo $5$ we need that $2\cdot13=26\equiv1$ is a square, and modulo $13$ that $-2\cdot5\equiv3\equiv4^2$ is one. Both hold. The real numbers give no obstacle. So at all places except perhaps $2$ the equation has solutions, and by [[nt.quadratic.ternary]] it has a rational one. One finds $2\cdot4+5=13$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.quadratic.conics
+requires:
+- atom: nt.quadratic.ternary
+  capability: apply
+  reason: Conclude from the conditions at the primes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equations (a) and (c) have no solutions.
+  title: No solution
+- id: s2
+  output: The equation (b) has a solution.
+  title: A solution

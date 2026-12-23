@@ -1,0 +1,24 @@
+id: comb.species.species
+kind: definition
+cluster: comb-species
+status: draft
+title: Species of structures
+gist: A species says which structures exist on each finite set and how they are carried along when the elements
+  are renamed.
+body: |-
+  (Joyal) A *species* $F$ assigns to each finite set $U$ a finite set $F[U]$, whose elements are the *$F$-structures* on $U$, and to each bijection $\sigma:U\to V$ a map $F[\sigma]:F[U]\to F[V]$, the *transport* along $\sigma$, with $F[\tau\sigma]=F[\tau]F[\sigma]$ and $F[\mathrm{id}]=\mathrm{id}$. So $F$ is a functor from finite sets with bijections to finite sets, and each $F[\sigma]$ is a bijection.
+
+  An *isomorphism* $F\cong G$ is a family of bijections $\alpha_U:F[U]\to G[U]$ with $\alpha_VF[\sigma]=G[\sigma]\alpha_U$ for all bijections $\sigma:U\to V$.
+
+  The *exponential series* of $F$ is
+  $$F(x)=\sum_{n\ge0}f_n\frac{x^n}{n!},\qquad f_n=|F[\{1,\ldots,n\}]|.$$
+
+  Examples: $E$ has exactly one structure on each set, so $E(x)=e^x$. $X$ has one structure on sets with one element and none on others, so $X(x)=x$. $S$ has the permutations of $U$ as structures, with $S[\sigma](\pi)=\sigma\pi\sigma^{-1}$. $L$ has the linear orders of $U$. For both $f_n=n!$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.size.functor
+  capability: read
+  reason: Know functors between categories.

@@ -1,0 +1,48 @@
+id: top.compact.completion.proof-by-cauchy-sequences
+kind: proof
+cluster: top-compact
+status: draft
+title: Let the sequences be the points
+gist: A Cauchy sequence stands for the limit it ought to have.
+body: |-
+  *The idea*
+
+  This is how Cantor constructed the real numbers from the rational ones. A missing limit is described by a sequence that ought to tend to it. Two sequences describe the same limit if their distance tends to $0$.
+
+  *The argument*
+
+  *Step 1.* The classes of Cauchy sequences in $X$ form a metric space $Y$, where $(x_n)$ and $(y_n)$ are equivalent if $d(x_n,y_n)\to0$, and the distance of their classes is $\lim d(x_n,y_n)$. The limit exists, because $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$, so the numbers form a Cauchy sequence in $\mathbb R$. The triangle inequality holds for all $n$ and so in the limit. It also shows that equivalent sequences give the same distances. The distance is $0$ only for equivalent sequences.
+
+  *Step 2.* The map $i$ that sends $x$ to the class of $x,x,x,\ldots$ preserves distances and has a dense image. Let $\xi$ be the class of $(x_n)$. The distance of $\xi$ from $i(x_m)$ is $\lim_nd(x_n,x_m)$, which is small for large $m$.
+
+  *Step 3.* The space $Y$ is complete. Let $\xi_1,\xi_2,\ldots$ be a Cauchy sequence in $Y$. By the second step choose $x_k\in X$ with $d(\xi_k,i(x_k))<\frac1k$. Then $d(x_k,x_m)\le\frac1k+d(\xi_k,\xi_m)+\frac1m$, so $(x_k)$ is a Cauchy sequence in $X$. Let $\xi$ be its class. Then $d(\xi_k,\xi)\le\frac1k+d(i(x_k),\xi)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.completion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes of Cauchy sequences in $X$ form a metric space $Y$, where $(x_n)$ and $(y_n)$ are equivalent
+    if $d(x_n,y_n)\to0$, and the distance of their classes is $\lim d(x_n,y_n)$.
+  title: The space
+- id: s2
+  output: The map $i$ that sends $x$ to the class of $x,x,x,\ldots$ preserves distances and has a dense image.
+  title: The old points are dense
+  after:
+  - s1
+- id: s3
+  output: The space $Y$ is complete.
+  title: Completeness
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Completion.lean
+  declaration: Arche.Lessons.CompactSpaces.Completion.bySequences
+  scope: The limit pseudometric on Cauchy sequences gives a separation quotient identifying precisely the pairs
+    at distance tending to zero. Constant rows are dense and approximations within 1/(n+1) give completeness.

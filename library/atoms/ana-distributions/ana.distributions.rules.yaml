@@ -1,0 +1,22 @@
+id: ana.distributions.rules
+kind: statement
+cluster: ana-distributions
+status: draft
+title: The rules for distributions
+gist: The new derivative and product extend the old ones, and continuity can be tested on sequences.
+body: |-
+  (a) A linear map $T:\mathcal D(U)\to\mathbb C$ is a distribution if and only if $T(\varphi_j)\to0$ for each sequence in some $\mathcal D_K$ with $\|\varphi_j\|_N\to0$ for all $N$.
+
+  (b) $\partial_iT$ and $aT$ are distributions. If $f$ has continuous partial derivatives, $\partial_iT_f=T_{\partial_if}$. We have $\partial_i\partial_jT=\partial_j\partial_iT$ and $\partial_i(aT)=(\partial_ia)T+a\,\partial_iT$.
+
+  (c) If $T_j\to T$, then $\partial_iT_j\to\partial_iT$ and $aT_j\to aT$.
+
+  (d) If $T_f=T_g$, then $f=g$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know distributions and their derivatives.

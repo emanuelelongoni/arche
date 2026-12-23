@@ -1,0 +1,17 @@
+id: nt.q-series.congruences
+kind: statement
+cluster: nt-q-series
+status: draft
+title: Ramanujan's congruences for partitions
+gist: Every fifth number of partitions is divisible by five, and every seventh one by seven.
+body: |-
+  Let $p(n)$ be the number of the partitions of $n$. For all $n\ge0$
+  $$p(5n+4)\equiv0\pmod5,\qquad p(7n+5)\equiv0\pmod7.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know the generating function of the partitions.

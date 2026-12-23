@@ -1,0 +1,34 @@
+id: top.knots.linking.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Follow the signs through the moves
+gist: The first move does not concern two components, the second one creates opposite signs, and the third one keeps
+  all signs.
+body: |-
+  *The idea*
+
+  Only crossings between different components count.
+
+  *The argument*
+
+  *Step 1.* The number does not change under the moves. In move I the crossing belongs to one component. In move II the two crossings have opposite signs, because the same strand is above and the other one crosses it once in each direction. In move III each pair of strands crosses before and after with the same directions and the same upper strand. In a diagram in which $K$ and $L$ are separated they have no common crossing. If $K$ is reversed, the sign of each crossing between $K$ and $L$ changes.
+
+  *Step 2.* The number is an integer. The faces of the closed polygon $L$ can be coloured black and white such that the colour changes at each side. If one runs once through $K$, the colour changes at each crossing with $L$, and at the end it is the first one again. So the number of crossings between $K$ and $L$ is even, and so is the sum of their signs. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.linking
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number does not change under the moves.
+  title: The moves
+- id: s2
+  output: The number is an integer.
+  title: An integer

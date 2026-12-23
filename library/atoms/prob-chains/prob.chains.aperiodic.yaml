@@ -1,0 +1,25 @@
+id: prob.chains.aperiodic
+kind: statement
+cluster: prob-chains
+status: draft
+title: When some power is positive
+gist: A chain can be everywhere at the same time exactly if it is irreducible and its return times have no common
+  divisor.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$. The following are equivalent.
+
+  (1) All entries of $P^m$ are positive for some $m\ge1$.
+
+  (2) The chain is irreducible, and for some state $a$ the numbers $t\ge1$ with $(P^t)_{aa}>0$ have no common divisor greater than $1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know irreducible chains.
+relations:
+- relation: illuminates
+  target: lin.positive.convergence
+  reason: It says for which chains the assumption of that theorem holds.

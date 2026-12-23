@@ -1,0 +1,49 @@
+id: nt.diophantine.three.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: Descent with half sums
+gist: Half the sum and half the difference of two odd cubes lead to a sum of three smaller cubes that is zero.
+body: |-
+  *The idea*
+
+  From a solution construct a smaller one. As the numbers cannot become smaller for ever, there is no solution.
+
+  *The argument*
+
+  Write the equation as $x^3+y^3=z^3$ with $xyz\ne0$, and choose a solution with the smallest $|xyz|$.
+
+  *Step 1.* We may assume that $x=p+q$, $y=p-q$ with coprime $p,q$ different from $0$, exactly one of them even, and $z^3=2p(p^2+3q^2)$. The three numbers are coprime in pairs, since a common prime divisor of two divides the third and could be removed. So exactly one of them is even. By moving terms and changing signs we may assume that it is $z$. Then $p=\frac{x+y}2$ and $q=\frac{x-y}2$ are integers with an odd sum. As $z\ne0$, $p\ne0$. If $q=0$, then $x=y=\pm1$ and $z^3=\pm2$, which is impossible.
+
+  *Step 2.* The case $3\nmid p$ is impossible. The number $p^2+3q^2$ is odd and coprime to $2p$. So both are cubes. By [[nt.diophantine.cube-form]] $2p=2a\cdot(a-3b)\cdot(a+3b)$. These three factors are coprime in pairs: $a\pm3b$ is odd, and $3\nmid a$. So they are cubes $\gamma^3,\alpha^3,\beta^3$, and $\alpha^3+\beta^3=2a=\gamma^3$. Further $|\alpha\beta\gamma|^3=|2p|<|z|^3\le|xyz|^3$, because $p^2+3q^2>1$. This is a smaller solution.
+
+  *Step 3.* The case $3\mid p$ is impossible. Let $p=3r$. Then $3\nmid q$, and $z^3=18r(q^2+3r^2)$ with coprime factors. So both are cubes. Use [[nt.diophantine.cube-form]] for $q+r\sqrt{-3}$: here $r=3b(a-b)(a+b)$. So $18r=27\cdot2b\cdot(a-b)\cdot(a+b)$, and $2b(a-b)(a+b)$ is a cube. The factors are coprime in pairs, so they are cubes, and $(a+b)-(a-b)=2b$. The product of the three factors is $\frac{2r}3\ne0$, and its absolute value is less than $|z|^3$. This is again a smaller solution. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.three
+requires:
+- atom: nt.diophantine.cube-form
+  capability: apply
+  reason: Resolve the second factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $x=p+q$, $y=p-q$ with coprime $p,q$ different from $0$, exactly one of them even, and
+    $z^3=2p(p^2+3q^2)$.
+  title: Preparation
+- id: s2
+  output: The case $3\nmid p$ is impossible.
+  title: The first case
+  after:
+  - s1
+- id: s3
+  output: The case $3\mid p$ is impossible.
+  title: The second case
+  after:
+  - s1

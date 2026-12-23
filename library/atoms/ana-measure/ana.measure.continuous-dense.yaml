@@ -1,0 +1,18 @@
+id: ana.measure.continuous-dense
+kind: statement
+cluster: ana-measure
+status: draft
+title: Continuous functions are dense
+gist: In the mean every integrable function can be approximated by bounded continuous functions.
+body: |-
+  Let $\mu$ be a finite measure on the Borel sets of a metric space $X$, let $1\le p<\infty$, $f\in L^p(\mu)$ and $\varepsilon>0$. Then there is a bounded continuous function $g:X\to\mathbb C$ with $\|f-g\|_p<\varepsilon$.
+
+  So on the circle $\mathbb R/\mathbb Z$ every $f\in L^p$ can be approximated in the norm by finite sums $\sum c_ne^{2\pi inx}$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm of order p.

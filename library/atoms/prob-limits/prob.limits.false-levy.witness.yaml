@@ -1,0 +1,30 @@
+id: prob.limits.false-levy.witness
+kind: witness
+cluster: prob-limits
+status: draft
+title: Spread out more and more
+gist: A uniform distribution on longer and longer intervals loses all its mass.
+body: |-
+  Let $X_n$ be uniformly distributed on $[-n,n]$. For $t\ne0$ we have $\varphi_{X_n}(t)=\frac{\sin nt}{nt}\to0$, and $\varphi_{X_n}(0)=1$. So the characteristic functions converge at every point. But for each fixed $t$ we have $F_{X_n}(t)=\frac{t+n}{2n}$ as soon as $n\ge|t|$, and this tends to $\frac12$. If $X_n$ converged in distribution to $X$, then $F_X(t)=\frac12$ at all points of continuity. This is impossible, because $F_X(t)\to0$ for $t\to-\infty$.
+
+  *What is true*
+
+  Here the limit is $1$ at $0$ and $0$ elsewhere. It is not continuous at $0$, as [[prob.limits.levy]] (c) requires.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: prob.limits.false-levy
+requires:
+- atom: prob.limits.false-levy
+  capability: read
+  reason: Test the claim with uniform distributions.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/FalseLevy.lean
+  declaration: Arche.Lessons.LimitTheorems.FalseLevy.witness
+  scope: Uses normalized Lebesgue measure on (−n,n] for positive n and a harmless point mass at index zero. Computes
+    the sinc transform, proves its discontinuous pointwise limit and rules out a limiting law via the eventual CDF
+    formula.

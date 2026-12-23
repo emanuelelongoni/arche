@@ -1,0 +1,26 @@
+id: nt.elliptic.reduction
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Points near infinity
+gist: Rational points whose denominators are divisible by p are close to O in the p-adic sense, and no such point
+  has finite order.
+body: |-
+  Let $E:y^2=x^3+ax+b$ with integers $a,b$ and $4a^3+27b^2\ne0$. Let $p$ be a prime, and let $v$ be the exponent of $p$ in a rational number.
+
+  (a) If $(x,y)\in E(\mathbb Q)$ and $v(x)<0$, then $v(x)=-2s$ and $v(y)=-3s$ for some $s\ge1$.
+
+  (b) For $r\ge1$ the set $E_r$ of the points with $s\ge r$, together with $O$, is a subgroup of $E(\mathbb Q)$.
+
+  (c) The group $E_1$ contains no point of finite order except $O$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.group
+  capability: read
+  reason: Know the group of points.
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: Know the exponent of a prime in a rational number.

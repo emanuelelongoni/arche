@@ -1,0 +1,53 @@
+id: logic.games.hierarchy.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: A list of all sets of one stage and its diagonal
+gist: One set in a product contains all sets of a stage as slices, and the diagonal gives a set that is missing
+  in the list.
+body: |-
+  *The idea*
+
+  Use $\mathcal N$ twice, as the space and as a set of names for its subsets.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. An open set is the union of countably many closed balls, so $\Sigma_1\subseteq\Sigma_2$. For $\beta>1$ each set in $\Pi_\alpha$ with $\alpha<\beta$ is in $\Sigma_\beta$, and $\Sigma_\alpha\subseteq\Sigma_\beta$ by the definition or by the case $\alpha=1$. The rest of the first claim follows with complements. By induction all these sets are Borel sets. The union of all $\Sigma_\alpha$ is closed under complements. It is closed under countable unions: if $A_n\in\Pi_{\alpha_n}$, there is a countable $\alpha$ larger than all $\alpha_n$, and $\bigcup A_n\in\Sigma_\alpha$.
+
+  *Step 2.* For each countable $\alpha\ge1$ there is a set $U_\alpha\in\Sigma_\alpha(\mathcal N\times\mathcal N)$ such that the sets $\{x:(y,x)\in U_\alpha\}$ for $y\in\mathcal N$ are exactly the sets in $\Sigma_\alpha(\mathcal N)$. Let $B_0=\varnothing$ and let $B_1,B_2,\ldots$ be the basic open sets $[s]$. Let $U_1$ be the set of the $(y,x)$ with $x\in B_{y(n)}$ for some $n$. This is open. For $\alpha>1$ choose a sequence $\alpha_0,\alpha_1,\ldots$ in which each $\beta$ with $1\le\beta<\alpha$ occurs infinitely often. For $y\in\mathcal N$ and $n\ge0$ let $y_n(k)=y(2^n(2k+1)-1)$. The map $y\mapsto(y_0,y_1,\ldots)$ is a continuous bijection to the set of all sequences in $\mathcal N$. Let $U_\alpha$ be the set of the $(y,x)$ for which some $n$ satisfies $(y_n,x)\notin U_{\alpha_n}$. Inverse images under continuous maps do not leave the families, by induction. So $U_\alpha\in\Sigma_\alpha$. Let $\bigcup A_i\in\Sigma_\alpha(\mathcal N)$ with $A_i\in\Pi_{\beta_i}$. Choose different $n_i$ with $\alpha_{n_i}=\beta_i$, choose $y_{n_i}$ as a name for the complement of $A_i$, and choose the other $y_n$ as names for the whole space. So $\bigcup A_i$ has a name.
+
+  *Step 3.* Part (b) holds. Let $D=\{y\in\mathcal N:(y,y)\notin U_\alpha\}$. As $y\mapsto(y,y)$ is continuous, $D\in\Pi_\alpha(\mathcal N)$. If $D$ were in $\Sigma_\alpha(\mathcal N)$, there would be a name $z$ for it. Then $z\in D$ if and only if $(z,z)\in U_\alpha$, and by definition if and only if $(z,z)\notin U_\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.hierarchy
+requires:
+- atom: logic.sets.omega-one
+  capability: apply
+  reason: Know that countably many countable ordinals have a countable bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The stages
+- id: s2
+  output: For each countable $\alpha\ge1$ there is a set $U_\alpha\in\Sigma_\alpha(\mathcal N\times\mathcal N)$
+    such that the sets $\{x:(y,x)\in U_\alpha\}$ for $y\in\mathcal N$ are exactly the sets in $\Sigma_\alpha(\mathcal
+    N)$.
+  title: Universal sets
+- id: s3
+  output: Part (b) holds.
+  title: The diagonal
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Games/Hierarchy.lean
+  declaration: Arche.Lessons.Games.Hierarchy.cert
+  scope: The positive countable stages satisfy both inclusions and exhaust the Borel sets by induction and countable
+    ordinal bounds. Universal sets use an arbitrary countable open basis with the empty set, repeated lower ranks
+    and the stated power-of-two coding, then diagonalisation gives strictness at every stage.

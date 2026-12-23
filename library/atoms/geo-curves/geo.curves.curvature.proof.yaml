@@ -1,0 +1,47 @@
+id: geo.curves.curvature.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: Integrate twice
+gist: The first integral of the curvature is the direction, and the integral of the direction is the curve.
+body: |-
+  *The idea*
+
+  The curvature is the speed at which the direction turns.
+
+  *The argument*
+
+  *Step 1.* There is a function $\theta$ as described, and it is determined up to a multiple of $2\pi$. By [[top.loops.path-lifting]] there is a continuous $\theta$ with $\gamma'=(\cos\theta,\sin\theta)$. Near each $s$ it is obtained from $\gamma'$ by a branch of the inverse sine or cosine, so it has a continuous derivative. The formulas for $T'$ and $N'$ follow by the chain rule.
+
+  *Step 2.* The curve exists and is unique. If $\gamma$ is such a curve, one can choose $\theta(0)=\theta_0$. Then
+  $$\theta(s)=\theta_0+\int_0^s\kappa(u)\,du,\qquad\gamma(s)=p+\int_0^s(\cos\theta(u),\sin\theta(u))\,du.$$
+  So there is at most one curve. The curve defined by these formulas has the required properties. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.curves.curvature
+requires:
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Choose the angle of the direction continuously.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a function $\theta$ as described, and it is determined up to a multiple of $2\pi$.
+  title: The angle
+- id: s2
+  output: The curve exists and is unique.
+  title: Existence and uniqueness
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Curves/Curvature.lean
+  declaration: Arche.Lessons.Curves.Curvature.curve
+  scope: On a positive-length interval, frame and uniqueAngle lift the unit velocity, use a rotated local arcsine
+    and differentiate both frame vectors. Two integrations and adjustment of the initial angle give the unique unit-speed
+    C² curve with the prescribed data, with equality on the interval.

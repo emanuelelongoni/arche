@@ -1,0 +1,28 @@
+id: logic.degrees.randomness
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Random sequences
+gist: One sequence of zeros and ones can be called random if it passes all effective tests, and there is one test
+  that contains all others.
+body: |-
+  Let $\{0,1\}^{\mathbb N}$ have the measure for which the set $[\sigma]$ of the sequences that begin with $\sigma$ has the measure $2^{-|\sigma|}$. A *test* is a sequence of sets $V_1,V_2,\ldots$, where $V_n$ is the union of the $[\sigma]$ with $(n,\sigma)\in W$ for one listable set $W$, and where the measure of $V_n$ is at most $2^{-n}$. A sequence is *random* if it does not lie in $\bigcap_nV_n$ for any test.
+
+  (Martin-Löf)
+
+  (a) There is one test $U_1,U_2,\ldots$ with $\bigcap_nV_n\subseteq\bigcap_nU_n$ for all tests.
+
+  (b) The random sequences have the measure $1$. No computable sequence is random.
+
+  (c) There is a random sequence $P$ with $P'\le_T\varnothing'$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.trees
+  capability: read
+  reason: Know paths of decidable trees.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Understand tests given by lists of words.

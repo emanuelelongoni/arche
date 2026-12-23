@@ -1,0 +1,38 @@
+id: x.comb.partitions.repeated-parts.solution
+kind: solution
+cluster: comb-partitions
+status: draft
+title: Base d instead of base two
+gist: The product of two infinite products cancels, or one merges d equal parts at a time.
+body: |-
+  *The answer*
+
+  For $d=3$ the partition $3+3+1$ belongs to $1+1+1+1+1+1+1$.
+
+  *The argument*
+
+  *Step 1.* The two numbers are equal. In partitions in which each part $m$ occurs less than $d$ times, the part $m$ contributes the factor $1+X^m+\cdots+X^{(d-1)m}=\frac{1-X^{dm}}{1-X^m}$. In the product over all $m\ge1$ the numerators cancel the denominators whose exponents are divisible by $d$. What remains is the product of $\frac1{1-X^m}$ over all $m$ that are not divisible by $d$.
+
+  *Step 2.* A bijection is obtained as follows. Let the part $m$, which is not divisible by $d$, occur $j$ times, and write $j=j_0+j_1d+j_2d^2+\cdots$ in base $d$. Replace the $j$ parts by $j_a$ parts $d^am$ for each $a$. Every positive integer has exactly one form $d^am$ with $d\nmid m$, so each part occurs less than $d$ times, and the map can be reversed. For $d=3$ and seven parts $1$ we have $7=1+2\cdot3$, which gives one part $1$ and two parts $3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.partitions.repeated-parts
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two numbers are equal.
+  title: The products
+- id: s2
+  output: A bijection is obtained as follows.
+  title: A bijection
+lean:
+  path: lean/Arche/Lessons/Partitions/RepeatedParts.lean
+  declaration: Arche.Lessons.Partitions.RepeatedParts.repeated
+  scope: Cancellation of factors at multiples of d gives equality of the two partition counts. The inverse digit
+    maps use multiplicity coordinates and send seven ones in base three to one 1 and two 3s.

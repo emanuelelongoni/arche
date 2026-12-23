@@ -1,0 +1,21 @@
+id: comb.count.even-odd.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: A pairing or a cancellation
+gist: The algebraic cancellation comes from an actual pairing of subsets.
+body: |-
+  The proof with a switch [[comb.count.even-odd.proof-by-a-switch]] pairs the terms $+1$ and $-1$ of the sum. Such a pairing is called a sign-reversing involution. Many alternating sums are computed in this way: pair as much as possible and count what is left.
+
+  The proof by the binomial theorem [[comb.count.even-odd.proof-by-the-binomial-theorem]] is faster to find and to change. With $(1+\omega)^n$ for a third root of unity $\omega$ it counts the subsets whose size is divisible by $3$. A pairing for this is hard to see, and the three numbers are not equal in general.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.even-odd.proof-by-a-switch
+- comb.count.even-odd.proof-by-the-binomial-theorem
+requires:
+- atom: comb.count.even-odd
+  capability: read
+  reason: Know the statement about subsets.

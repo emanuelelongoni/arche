@@ -1,0 +1,22 @@
+id: ana.pde.maximum
+kind: statement
+cluster: ana-pde
+status: draft
+title: Maximum principles
+gist: Without sources of heat the highest temperature is found on the border or at the beginning.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, bounded and not empty, with the border $\partial U$.
+
+  (a) Let $u$ be continuous on $\overline U$ and harmonic in $U$. Then $u$ takes its largest value on $\partial U$. If $U$ is connected and $u$ takes its largest value also in $U$, then $u$ is constant.
+
+  (b) Let $T>0$, and let $u$ be continuous on $\overline U\times[0,T]$. Suppose that in $U\times(0,T]$ the derivatives $\partial_tu$ and $\partial_i\partial_ju$ exist, are continuous and satisfy $\partial_tu=\Delta u$, where at $t=T$ the derivative in $t$ is taken from the left. Then $u$ takes its largest value at a point $(x,t)$ with $t=0$ or $x\in\partial U$.
+
+  So a harmonic function is determined by its values on $\partial U$, and a solution of the heat equation by its values for $t=0$ and for $x\in\partial U$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know mean values of harmonic functions.

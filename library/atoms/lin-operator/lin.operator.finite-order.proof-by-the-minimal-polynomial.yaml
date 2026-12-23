@@ -1,0 +1,51 @@
+id: lin.operator.finite-order.proof-by-the-minimal-polynomial
+kind: proof
+cluster: lin-operator
+status: draft
+title: A polynomial with different roots
+gist: The equation itself is a product of different linear factors over the complex numbers.
+body: |-
+  *The idea*
+
+  The operator satisfies $t^m-1=0$. Over the complex numbers this polynomial has $m$ different roots.
+
+  *The argument*
+
+  *Step 1.* The polynomial $t^m-1$ is a product of $m$ different linear factors over $\mathbb C$. Its roots are the numbers $e^{2\pi ik/m}$ with $0\le k<m$, and they are different.
+
+  *Step 2.* The operator $T$ is diagonalisable and its eigenvalues are roots of $t^m-1$. The product of different linear factors in the first step vanishes at $T$, so [[lin.operator.diagonalisable]] applies. If $Tv=\lambda v$ with $v\ne0$, then $v=T^mv=\lambda^mv$, so $\lambda^m=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.finite-order
+requires:
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Conclude from a product of different linear factors that vanishes at $T$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $t^m-1$ is a product of $m$ different linear factors over $\mathbb C$.
+  title: Factor the equation
+- id: s2
+  output: The operator $T$ is diagonalisable and its eigenvalues are roots of $t^m-1$.
+  title: Conclude
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s1
+- hypothesis: $T^m=1$ with $m\ge1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Operator/FiniteOrder.lean
+  declaration: Arche.Lessons.Operator.FiniteOrder.byPolynomial
+  scope: Distinct powers of the primitive complex exponential give the linear factorisation by degree and divisibility.
+    Evaluation gives diagonalisation, and taking powers on eigenvectors gives the root condition.

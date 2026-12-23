@@ -1,0 +1,39 @@
+id: x.top.morse.one-vertex.solution
+kind: solution
+cluster: top-morse
+status: draft
+title: The vertex cannot be lost
+gist: Along a path the vertex v is added and then never removed.
+body: |-
+  *The answer*
+
+  Critical are $\{v\}$ and the $\sigma$ with $v\notin\sigma$ and $\sigma\cup\{v\}\notin K$. The full simplex has one critical simplex and its border has two, of the dimensions $0$ and $n-1$.
+
+  *The argument*
+
+  *Step 1.* The matching is acyclic. An arrow of a pair goes from $\sigma$ to $\sigma\cup\{v\}$. The next arrow removes a vertex. It is not $v$, since this would go back along the pair. So the next simplex contains $v$, and it has no arrow of a pair that goes up. So a path contains at most one arrow that goes up, and it cannot be closed. The description of the critical simplices follows from the definition.
+
+  *Step 2.* The claims on the two complexes hold. In the full simplex $\sigma\cup\{v\}\in K$ always, so only $\{v\}$ is critical. In the border only the set of all vertices is missing, so $\{v\}$ and $\sigma=\{0,\ldots,n\}\setminus\{v\}$ are critical. By [[top.morse.inequalities]] the homology of the border over a field has $b_i=0$ for $i\ne0,n-1$. For $n\ge2$ we have $b_0=1$, since it is connected, and $b_0+(-1)^{n-1}b_{n-1}=1+(-1)^{n-1}$ gives $b_{n-1}=1$. For $n=1$ the border consists of two points and $b_0=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.morse.one-vertex
+requires:
+- atom: top.morse.inequalities
+  capability: apply
+  reason: Bound the homology by the critical simplices.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matching is acyclic.
+  title: No closed path
+- id: s2
+  output: The claims on the two complexes hold.
+  title: Two complexes
+  after:
+  - s1

@@ -1,0 +1,39 @@
+id: logic.diagonal.halting-listable.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Wait until it stops
+gist: The set is the domain of a computable function, and if its complement were listable too, it would be decidable.
+body: |-
+  *The idea*
+
+  If a program stops, one can find out by waiting. If it does not, waiting gives no answer.
+
+  *The argument*
+
+  *Step 1.* Both claims hold. $K$ is the domain of $e\mapsto\varphi_e(e)$, which is computable. So it is listable by [[logic.diagonal.listable]]. If $\mathbb N\setminus K$ were listable as well, $K$ would be decidable, against [[logic.diagonal.halting]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.halting-listable
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Recognise listable and decidable sets.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: Know that the set is not decidable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both claims hold.
+  title: Both claims
+lean:
+  path: lean/Arche/Lessons/Undecidable/Listable.lean
+  declaration: Arche.Lessons.Undecidable.Listable.haltListed
+  scope: Diagonal evaluation supplies the domain via REPred, and listing its complement would decide diagonal halting.

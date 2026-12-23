@@ -1,0 +1,21 @@
+id: grp.trees.torsion.comparison
+kind: comparison
+cluster: grp-trees
+status: draft
+title: Words or trees
+gist: Words show why powers grow, and the tree treats all finite subgroups at once.
+body: |-
+  The proof by words [[grp.trees.torsion.proof-by-words]] gives a method: shorten an element cyclically, and see whether it ends in one factor. It treats one element at a time.
+
+  The proof by the tree [[grp.trees.torsion.proof-by-the-tree]] shows more. Every finite subgroup lies in a conjugate of a factor. With words this would need a second argument, because two elements of a finite subgroup could be conjugate into the factors in different ways. The combinatorial work is hidden in the proof that the graph is a tree.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- grp.trees.torsion.proof-by-words
+- grp.trees.torsion.proof-by-the-tree
+requires:
+- atom: grp.trees.torsion
+  capability: read
+  reason: Know the claim on finite order.

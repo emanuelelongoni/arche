@@ -1,0 +1,42 @@
+id: x.comb.algebraic.mixed-clubs.solution
+kind: solution
+cluster: comb-algebraic
+status: draft
+title: One person joins all clubs
+gist: Add a new person to every club, and both parities change.
+body: |-
+  *The answer*
+
+  A new citizen who joins every club leads back to the known rules.
+
+  *The argument*
+
+  *Step 1.* There are at most $n+1$ clubs. Add one person who becomes a member of all clubs. Now the sizes are odd, and the intersections of different clubs are even. By [[comb.algebraic.oddtown]] for $n+1$ people the claim follows.
+
+  *Step 2.* For $n=3$ the clubs $\{1,2\}$, $\{1,3\}$ and $\{2,3\}$ satisfy the rules. Their sizes are $2$, and any two have one common member. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.algebraic.mixed-clubs
+requires:
+- atom: comb.algebraic.oddtown
+  capability: apply
+  reason: Bound the number of enlarged clubs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are at most $n+1$ clubs.
+  title: The bound
+- id: s2
+  output: For $n=3$ the clubs $\{1,2\}$, $\{1,3\}$ and $\{2,3\}$ satisfy the rules.
+  title: Three people
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/Clubs.lean
+  declaration: Arche.Lessons.CountingAlgebra.Clubs.mixed
+  scope: Adding a universal member reverses both parities and Oddtown bounds the family. The three complements of
+    singletons on three people have size two and pairwise intersection size one.

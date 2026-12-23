@@ -1,0 +1,16 @@
+id: geo.convex.extreme
+kind: statement
+cluster: geo-convex
+status: draft
+title: Compact convex sets are spanned by their extreme points
+gist: A convex body is known from its corners.
+body: A point $e$ of a convex set $C$ is *extreme* if $e=\frac12(x+y)$ with $x,y\in C$ implies $x=y=e$. Every compact
+  convex set in $\mathbb R^n$ is the convex hull of its extreme points.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex hulls.

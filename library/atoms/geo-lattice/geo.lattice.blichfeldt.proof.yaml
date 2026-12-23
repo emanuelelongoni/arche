@@ -1,0 +1,50 @@
+id: geo.lattice.blichfeldt.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Cut and stack
+gist: Cut the set along the unit cubes and put all pieces on top of each other, and somewhere more than m layers
+  lie.
+body: |-
+  *The idea*
+
+  All pieces are moved into one cube of volume $1$. Their total volume is larger than $m$. So they cannot cover each point at most $m$ times.
+
+  *The argument*
+
+  Let $Q=[0,1)^n$. For $x\in Q$ let $h(x)$ be the number of $k\in\mathbb Z^n$ with $x+k\in S$, which may be infinite.
+
+  *Step 1.* There is $x\in Q$ with $h(x)>m$. The cubes $Q+k$ fill the space without overlap. So
+  $$\int_Qh(x)\,dx=\sum_{k\in\mathbb Z^n}\operatorname{vol}\big(S\cap(Q+k)\big)=\operatorname{vol}(S)>m.$$
+  If $h\le m$ held everywhere, the integral would be at most $m$.
+
+  *Step 2.* The claim holds. Let $k_0,\ldots,k_m$ be different integer vectors with $x+k_i\in S$. The points $x+k_i$ have the integer differences $k_i-k_j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.blichfeldt
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $x\in Q$ with $h(x)>m$.
+  title: The mean number of layers
+- id: s2
+  output: The claim holds.
+  title: The points
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\operatorname{vol}(S)>m$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LatticePoints/Blichfeldt.lean
+  declaration: Arche.Lessons.LatticePoints.Blichfeldt.cert
+  scope: For a Lebesgue measurable set of volume greater than m, integration of translated indicators over the unit
+    cube yields m+1 distinct points with integral differences. The translations are indexed with reversed sign,
+    and the layer count allows infinity.

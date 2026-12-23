@@ -1,0 +1,22 @@
+id: nt.units.pell-fraction
+kind: statement
+cluster: nt-units
+status: draft
+title: Pell's equation and the period
+gist: The solutions of Pell's equation are the convergents at the ends of the periods, and the parity of the period
+  decides about the sign.
+body: |-
+  Let $d\ge2$ be an integer that is not a square, and let $\alpha=\sqrt d$ with the partial quotients $a_k$ and the convergents $\frac{p_k}{q_k}$. The sequence $a_1,a_2,\ldots$ is periodic from the beginning. Let $l$ be its least period. The solutions of $x^2-dy^2=\pm1$ in integers $x,y\ge1$ are the pairs $(p_{jl-1},q_{jl-1})$ with $j\ge1$, and
+  $$p_{jl-1}^2-dq_{jl-1}^2=(-1)^{jl}.$$
+  So $x^2-dy^2=-1$ has a solution if and only if $l$ is odd.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.periodic
+  capability: read
+  reason: Know periodic and reduced numbers.
+- atom: nt.approx.pell-all
+  capability: read
+  reason: Know how all solutions arise from the least one.

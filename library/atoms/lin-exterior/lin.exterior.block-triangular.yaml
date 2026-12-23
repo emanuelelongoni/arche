@@ -1,0 +1,18 @@
+id: lin.exterior.block-triangular
+kind: statement
+cluster: lin-exterior
+status: draft
+title: The determinant of a block triangular matrix
+gist: A block of zeros below the diagonal lets the determinant fall into two factors.
+body: |-
+  Let $R$ be a commutative ring, $A$ an $m$ by $m$ matrix, $D$ an $n$ by $n$ matrix and $C$ an $m$ by $n$ matrix over $R$. Then
+  $$\det\begin{pmatrix}A&C\\0&D\end{pmatrix}=\det A\cdot\det D.$$
+  By transposing, the same holds with the zero block in the upper right corner.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Expand a determinant with a block of zeros as a sum over permutations.

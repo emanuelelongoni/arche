@@ -1,0 +1,39 @@
+id: comb.order.eg-mobius
+kind: example
+cluster: comb-order
+status: draft
+title: Subsets and divisors
+gist: The same inversion gives inclusion and exclusion for sets and the classical formula for divisors.
+body: |-
+  *Subsets*
+
+  Let $P$ consist of the finite subsets of a set, ordered by inclusion. For $A\subseteq B$ we have $\mu(A,B)=(-1)^{|B\setminus A|}$. Indeed the sum of $(-1)^{|C\setminus A|}$ over all $C$ with $A\subseteq C\subseteq B$ is $1$ for $A=B$ and $0$ otherwise, since a nonempty set has as many even as odd subsets.
+
+  *Divisors*
+
+  Let $P$ consist of the positive integers, ordered by divisibility. For $d\mid n$ the number $\mu(d,n)$ depends only on $m=\frac nd$. It is $(-1)^r$ if $m$ is a product of $r$ different primes, and $0$ if $m$ is divisible by the square of a prime. In the sum over all divisors of $m>1$ only products of different primes count. These correspond to the subsets of the set of primes that divide $m$, and the sum is $0$.
+
+  *A small case with chains*
+
+  For $d=1$ and $n=6$ there is one chain with one step, $1<6$, and there are two chains with two steps, $1<2<6$ and $1<3<6$. So $\mu(1,6)=-1+2=1$. This agrees with $(-1)^2$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.mobius
+  capability: read
+  reason: Know the function that undoes summation.
+parts:
+- id: subsets
+  title: Subsets
+- id: divisors
+  title: Divisors
+- id: a-small-case-with-chains
+  title: A small case with chains
+lean:
+  path: lean/Arche/Lessons/Matchings/Mobius.lean
+  declaration: Arche.Lessons.Matchings.Mobius.examples
+  scope: The subset and divisor formulas satisfy the defining interval sums by powerset cancellation, with squarefree
+    divisors indexed by prime subsets. The interior divisors of six are exactly two incomparable elements, giving
+    the signed chain count.

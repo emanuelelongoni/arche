@@ -1,0 +1,37 @@
+id: x.prob.entropy.coins.solution
+kind: solution
+cluster: prob-entropy
+status: draft
+title: Three answers per question
+gist: The results of the weighings are words in three letters, and they must determine the coin.
+body: |-
+  *The answer*
+
+  Divide the remaining coins into three equal groups each time.
+
+  *The argument*
+
+  *Step 1.* $k$ weighings are enough. Weigh two of three groups with $3^{k-1}$ coins each against each other. The result shows which group contains the light coin. Continue with this group.
+
+  *Step 2.* Every plan needs at least $k$ weighings on average. Assign to each coin the word of the results that occur if it is the light one. The plan stops by itself, so no word is an initial part of another one, and the words are different. Let $l_c$ be the number of the weighings for the coin $c$. As there are three letters, $\sum_c3^{-l_c}\le1$: a word of the length $l$ has $3^{L-l}$ extensions of the length $L\ge l$, and the extensions of different words are different. The function $l\mapsto3^{-l}$ is convex. So for the mean $\bar l$ of the $l_c$ we get $3^{-\bar l}\le\frac1n\sum_c3^{-l_c}\le3^{-k}$, and $\bar l\ge k$. In the language of entropy: the coin has the entropy $\log_2n=k\log_23$, and each weighing gives at most $\log_23$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.prob.entropy.coins
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Bound the entropy of one result.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $k$ weighings are enough.
+  title: A plan
+- id: s2
+  output: Every plan needs at least $k$ weighings on average.
+  title: The lower bound

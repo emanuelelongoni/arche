@@ -1,0 +1,66 @@
+id: ring.noncomm.central-tensor.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: The shortest element of an ideal
+gist: A commutator makes a shortest expression shorter, so it is zero, and the expression has only one term.
+body: |-
+  *The idea*
+
+  Take an element of the ideal that is a sum of as few terms $a\otimes b$ as possible. If one coefficient is $1$, it disappears in every commutator.
+
+  *The argument*
+
+  Let $I\ne0$ be a two-sided ideal of $A\otimes B$.
+
+  *Step 1.* Let $m$ be the smallest number of terms of a nonzero element of $I$; then $I$ contains a nonzero element $u=1\otimes b_1+a_2\otimes b_2+\cdots+a_m\otimes b_m$ with $b_1,\ldots,b_m$ linearly independent over $K$. Take $\sum c_i\otimes b_i\in I$ with $m$ terms. As $m$ is smallest, the $b_i$ are linearly independent, and $c_1\ne0$. As $A$ is simple, $\sum_jx_jc_1y_j=1$ for some $x_j,y_j\in A$. Then $\sum_j(x_j\otimes1)\big(\sum c_i\otimes b_i\big)(y_j\otimes1)$ has the required form. It is not $0$, because the $b_i$ are independent.
+
+  *Step 2.* We have $u=1\otimes b$ with $0\ne b\in B$. For $a\in A$ the element $(a\otimes1)u-u(a\otimes1)=\sum_{i\ge2}(aa_i-a_ia)\otimes b_i$ is in $I$ and has fewer than $m$ terms. So it is $0$, and $aa_i=a_ia$ for all $i$. This holds for all $a$. So $a_i\in K$, and $u=1\otimes(b_1+a_2b_2+\cdots+a_mb_m)$.
+
+  *Step 3.* $I=A\otimes B$. As $B$ is simple, $\sum_jx_jby_j=1$ with $x_j,y_j\in B$. So $1\otimes1=\sum_j(1\otimes x_j)u(1\otimes y_j)\in I$.
+
+  *Step 4.* The claim on the centre holds. Let $z=\sum a_i\otimes b_i$ be in the centre, with linearly independent $b_i$. It commutes with all $a\otimes1$. So all $a_i$ are in the centre $K$ of $A$, and $z=1\otimes b$. It commutes with all $1\otimes b'$, so $b$ is in the centre of $B$. The other inclusion is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.central-tensor
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m$ be the smallest number of terms of a nonzero element of $I$; then $I$ contains a nonzero element
+    $u=1\otimes b_1+a_2\otimes b_2+\cdots+a_m\otimes b_m$ with $b_1,\ldots,b_m$ linearly independent over $K$.
+  title: A normalised shortest element
+- id: s2
+  output: We have $u=1\otimes b$ with $0\ne b\in B$.
+  title: One term
+  after:
+  - s1
+- id: s3
+  output: $I=A\otimes B$.
+  title: The whole algebra
+  after:
+  - s2
+- id: s4
+  output: The claim on the centre holds.
+  title: The centre
+hypotheses:
+- hypothesis: $A$ is simple.
+  used_in:
+  - s1
+- hypothesis: The centre of $A$ is $K$.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $B$ is simple.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/CentralTensor.lean
+  declaration: Arche.Lessons.NoncommutativeRings.CentralTensor.tensor
+  scope: Proves simplicity, the exact centre and the centrality corollary. A shortest sum has independent right
+    factors, two-sided ideal closure normalizes a coefficient, and shorter commutators vanish.

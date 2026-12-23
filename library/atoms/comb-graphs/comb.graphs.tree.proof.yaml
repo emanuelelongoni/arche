@@ -1,0 +1,64 @@
+id: comb.graphs.tree.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Remove one edge
+gist: Removing an edge creates a new component exactly if the edge lies on no cycle.
+body: |-
+  *The idea*
+
+  Take the edges away one after another, and watch the number of components. At the end there are $n$ components.
+
+  *The argument*
+
+  *Step 1.* If the edge $xy$ is removed from a graph, the number of components stays the same if $xy$ lies on a cycle, and grows by $1$ otherwise. If $x$ and $y$ are still connected, nothing changes. Then a path from $x$ to $y$ in the rest forms a cycle with $xy$. If they are no longer connected, every vertex of their old component is connected either with $x$ or with $y$, so this component falls into two. In this case $xy$ is on no cycle, because the rest of the cycle would connect $x$ and $y$.
+
+  *Step 2.* Part (a) holds. Remove all edges one by one. At the end there are $n$ components, and each removal adds at most $1$. So there were at least $n-|E|$ at the beginning. If $G$ has no cycle, every removal adds $1$. If $G$ has a cycle, begin with an edge of the cycle, which adds nothing.
+
+  *Step 3.* Part (b) holds. The first three statements are equivalent by (a), because $G$ is connected if and only if it has one component. Suppose any two vertices are joined by exactly one path. Then $G$ is connected. The ends of an edge on a cycle would be joined by two paths, so there is no cycle. Conversely let $G$ be connected with two different paths $P$ and $Q$ from $x$ to $y$. Some edge $uv$ of $P$ is not on $Q$, because a path that uses only edges of $Q$ and leads from $x$ to $y$ is $Q$. After $uv$ is removed, the rest of $P$ and all of $Q$ still connect $u$ and $v$. By the first step $uv$ lies on a cycle.
+
+  *Step 4.* Part (c) holds. All degrees are at least $1$, and their sum is $2n-2$. If at most one of them were $1$, the sum would be at least $1+2(n-1)$.
+
+  *Step 5.* Part (d) holds. As long as there is a cycle, remove one of its edges. By the first step the graph remains connected. At the end there is no cycle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.tree
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the edge $xy$ is removed from a graph, the number of components stays the same if $xy$ lies on a cycle,
+    and grows by $1$ otherwise.
+  title: One edge
+- id: s2
+  output: Part (a) holds.
+  title: The number of components
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The equivalent forms
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Leaves
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Spanning trees
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Graphs/Tree.lean
+  declaration: Arche.Lessons.Graphs.Tree.tree
+  scope: Deletion counts components by identifying the endpoint classes, with equality characterized by acyclicity.
+    The certificate includes all four tree characterizations, two leaves by degree sum, and a spanning tree by repeated
+    cycle-edge deletion.

@@ -1,0 +1,49 @@
+id: ana.variations.direct.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: A limit of better and better curves
+gist: The velocities converge weakly and the places uniformly, and weak limits do not increase the kinetic energy.
+body: |-
+  *The idea*
+
+  A bound for $J$ gives a bound for $\int|x'|^2$, because $V$ is bounded below.
+
+  *The argument*
+
+  *Step 1.* Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$. After the choice of a subsequence $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$. The norms $\|x_k'\|_2$ are bounded, so by [[ana.hilbert.weak]] there is a weak limit $v$ of a subsequence. The scalar products with the indicator functions of $[a,t]$ show that $x_k(t)\to x(t)$ for each $t$. As $|x_k(t)-x_k(s)|\le\sqrt{|t-s|}\,\|x_k'\|_2$, the convergence is uniform.
+
+  *Step 2.* $J(x)=m$. We have $\|v\|_2^2=\lim\langle x_k',v\rangle\le\|v\|_2\liminf\|x_k'\|_2$. And $\int V(t,x_k)\to\int V(t,x)$ by uniform convergence, since the values stay in a compact set. So $J(x)\le\lim J(x_k)=m$.
+
+  *Step 3.* A minimum solves the equation. For a test function $\eta$ the derivative of $J(x+s\eta)$ at $s=0$ is $\int(\langle x',\eta'\rangle+\langle V_x,\eta\rangle)dt=0$. With $P(t)=\int_a^tV_x(s,x(s))ds$ we get $\int\langle x'-P,\eta'\rangle=0$ for all $\eta$. The proof of [[ana.variations.lemma]] works for square integrable functions, if $\eta$ is the integral of $x'-P-c$. So $x'=P+c$ almost everywhere. So $x$ is continuously differentiable, and as $P'=V_x$, twice. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.direct
+requires:
+- atom: ana.hilbert.weak
+  capability: apply
+  reason: Choose a weakly convergent subsequence.
+- atom: ana.variations.lemma
+  capability: apply
+  reason: Show that the minimum solves the equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$.
+  title: The limit
+- id: s2
+  output: $J(x)=m$.
+  title: The minimum
+  after:
+  - s1
+- id: s3
+  output: A minimum solves the equation.
+  title: The equation
+  after:
+  - s2

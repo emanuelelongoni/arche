@@ -1,0 +1,36 @@
+id: comb.probabilistic.alteration.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Choose at random, then repair
+gist: The mean size of a random set together with everything that it misses is computed, and the best probability
+  is taken.
+body: |-
+  *The idea*
+
+  The random choice need not be perfect. It may be repaired if the mean cost of the repair is small.
+
+  *The argument*
+
+  *Step 1.* For $0\le p\le1$ there is a dominating set with at most $np+n(1-p)^{\delta+1}$ elements. Choose each vertex independently with the probability $p$. Let $R$ be the set of the chosen vertices, and let $T$ be the set of the vertices outside $R$ without a neighbour in $R$. A vertex is in $T$ if neither it nor any of its neighbours is chosen, so with a probability of at most $(1-p)^{\delta+1}$. The set $R\cup T$ is dominating, and its mean size is at most $np+n(1-p)^{\delta+1}$. Some choice is not worse than the mean.
+
+  *Step 2.* The bound holds. We have $(1-p)^{\delta+1}\le e^{-p(\delta+1)}$. Let $p=\frac{\ln(\delta+1)}{\delta+1}$, which is in $[0,1]$. Then $e^{-p(\delta+1)}=\frac1{\delta+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.alteration
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le p\le1$ there is a dominating set with at most $np+n(1-p)^{\delta+1}$ elements.
+  title: The mean
+- id: s2
+  output: The bound holds.
+  title: The choice of p
+  after:
+  - s1

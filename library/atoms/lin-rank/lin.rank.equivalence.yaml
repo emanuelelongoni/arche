@@ -1,0 +1,21 @@
+id: lin.rank.equivalence
+kind: statement
+cluster: lin-rank
+status: draft
+title: Rank decides equivalence of matrices
+gist: Two matrices of the same shape are the same map in different coordinates exactly when their ranks agree.
+body: |-
+  Let $B$ and $C$ be $m$ by $n$ matrices over a field $K$. There are invertible matrices $P$ and $Q$ with $C=PBQ$ if and only if $B$ and $C$ have the same rank.
+
+  So the $m$ by $n$ matrices fall into exactly $\min(m,n)+1$ classes, one for each rank from $0$ to $\min(m,n)$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the ranks of two matrices.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Say which changes are allowed.

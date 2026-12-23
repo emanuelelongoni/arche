@@ -1,0 +1,29 @@
+id: ana.distributions.false-product.witness
+kind: witness
+cluster: ana-distributions
+status: draft
+title: Three factors
+gist: One over x times x times delta has two different values.
+body: |-
+  (Schwartz) Take $\operatorname{pv}\frac1x$, the smooth function $x$, and $\delta$. By [[ana.distributions.principal-value]] $\operatorname{pv}\frac1x\cdot x=1$, and $1\cdot\delta=\delta$. On the other hand $(x\delta)(\varphi)=0\cdot\varphi(0)=0$, so $x\cdot\delta=0$. For an associative product we would get
+  $$\delta=\Bigl(\operatorname{pv}\tfrac1x\cdot x\Bigr)\cdot\delta=\operatorname{pv}\tfrac1x\cdot(x\cdot\delta)=\operatorname{pv}\tfrac1x\cdot0=0.$$
+  But $\delta(\varphi)=\varphi(0)$ is not always $0$.
+
+  *What is true*
+
+  A product exists if one of the factors is smooth, or more generally if the singular points of the factors are different. In general one has to give up either some of the products or the associative law.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.distributions.false-product
+requires:
+- atom: ana.distributions.false-product
+  capability: read
+  reason: Test the associative law on three distributions.
+- atom: ana.distributions.principal-value
+  capability: apply
+  reason: Know the product of x and one over x.
+parts:
+- id: what-is-true
+  title: What is true

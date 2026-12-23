@@ -1,0 +1,21 @@
+id: top.morse.lemma
+kind: statement
+cluster: top-morse
+status: draft
+title: Morse's lemma
+gist: Near a nondegenerate critical point a function is a sum and difference of squares in suitable coordinates.
+body: |-
+  Let $f$ be a real function with continuous partial derivatives of all orders on an open set around $0$ in $\mathbb R^n$, and let $0$ be a nondegenerate critical point. There are new coordinates $y_1,\ldots,y_n$ near $0$, that is, a bijection $x\mapsto y(x)$ between neighbourhoods of $0$ with $y(0)=0$ that has continuous partial derivatives of all orders in both directions, such that
+  $$f=f(0)-y_1^2-\cdots-y_k^2+y_{k+1}^2+\cdots+y_n^2.$$
+  The number $k$ is the number of negative eigenvalues of the matrix of the second derivatives at $0$. It is called the *index*.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.generic
+  capability: read
+  reason: Know nondegenerate critical points.
+- atom: lin.forms.inertia
+  capability: read
+  reason: Know the signature of a quadratic form.

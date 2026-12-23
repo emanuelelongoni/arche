@@ -1,0 +1,52 @@
+id: logic.models.ordered-groups.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: The multiplication table as a theory
+gist: The conditions on an order speak of finitely many elements at a time.
+body: |-
+  *The idea*
+
+  Take a constant for each element of the group. An order is a relation between constants that satisfies a list of sentences.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take a constant $c_g$ for each $g\in G$ and a relation symbol $<$. Let $T$ consist of the following sentences, for all $g,h,k\in G$: exactly one of $c_g<c_h$, $c_g=c_h$, $c_h<c_g$ is true; $c_g<c_h$ and $c_h<c_k$ imply $c_g<c_k$; $c_g<c_h$ implies $c_{kg}<c_{kh}$ and $c_{gk}<c_{hk}$; and $\neg(c_g=c_h)$ for $g\ne h$. A finite part of $T$ mentions only finitely many elements of $G$. An order of the subgroup that they generate gives a model. By [[logic.models.compactness]] $T$ has a model. Let $g<h$ if $c_g<c_h$ is true in it.
+
+  *Step 2.* Part (b) holds. If $g>1$, then $g^2>g>1$, and so on, so no power $g^n$ with $n\ge1$ is $1$. For $g<1$ the argument is the same. Conversely, let $G$ be commutative without such elements. By (a) we may assume that $G$ is finitely generated. By [[mod.pid.structure]] $G\cong\mathbb Z^n$. Order $\mathbb Z^n$ by the first coordinate in which two elements differ. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.ordered-groups
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find an order on the whole group.
+- atom: mod.pid.structure
+  capability: apply
+  reason: Know finitely generated commutative groups.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: From finite parts to the group
+- id: s2
+  output: Part (b) holds.
+  title: Commutative groups
+  after:
+  - s1
+hypotheses:
+- hypothesis: Finitely generated subgroups are orderable.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/OrderedGroups.lean
+  declaration: Arche.Lessons.TruthInStructures.OrderedGroups.localOrder
+  scope: Compactness applied to named elements gives a translation-invariant strict total order from orders on finitely
+    generated subgroups. In additive notation criterion proves the abelian equivalence by strict inequalities for
+    multiples and lexicographic order on finite free integer modules.

@@ -1,0 +1,22 @@
+id: logic.forcing.cohen
+kind: statement
+cluster: logic-forcing
+status: draft
+title: A new sequence of zeros and ones
+gist: A filter in the order of finite sequences can avoid any countable list of sequences but not all sequences.
+body: |-
+  Let $P=\operatorname{Fn}(\mathbb N,\{0,1\})$.
+
+  (a) For every $f:\mathbb N\to\{0,1\}$ the set $D_f$ of all $p\in P$ with $p(n)\ne f(n)$ for some $n\in\operatorname{dom}p$ is dense.
+
+  (b) For every countable set $M$ of functions $\mathbb N\to\{0,1\}$ and every countable family $\mathcal D$ of dense sets there is a function $g=\bigcup G$ with a $\mathcal D$-generic filter $G$ and $g\notin M$.
+
+  (c) If $\mathcal D$ contains the sets of the $p$ that contain a given finite sequence $w$ of zeros and ones somewhere in a row, then $w$ occurs in $g$ infinitely often.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.dense
+  capability: read
+  reason: Know that countably many dense sets can be met.

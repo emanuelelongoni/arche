@@ -1,0 +1,57 @@
+id: ana.complex.liouville.proof-by-averages
+kind: proof
+cluster: ana-complex
+status: draft
+title: Two large discs almost coincide
+gist: The value at a point is an average over a huge disc, and two huge discs with different centres are almost
+  the same.
+body: |-
+  *The idea*
+
+  The value $f(z)$ is the average of $f$ over any disc around $z$. Take two points and very large discs around them. The discs overlap almost completely. Since $f$ is bounded, the averages are almost equal.
+
+  *The argument*
+
+  *Step 1.* For $z\in\mathbb C$ and $R>0$ the value $f(z)$ is the average of $f$ over the disc $D_R(z)$ with the centre $z$ and the radius $R$. By [[ana.complex.cauchy-formula]] $2\pi f(z)=\int_0^{2\pi}f(z+re^{it})\,dt$ for $0<r\le R$. Multiply by $r$ and integrate over $r$ from $0$ to $R$. The left side becomes $\pi R^2f(z)$ and the right side the integral over the disc in polar coordinates.
+
+  *Step 2.* We have $f(z)=f(0)$ for all $z$. Let $|f|\le M$ and $d=|z|$. The points that lie in only one of the discs $D_R(z)$ and $D_R(0)$ lie in $D_{R+d}(0)$ but not in $D_R(0)$, or in $D_{R+d}(z)$ but not in $D_R(z)$. The area of this set is at most $2\pi\bigl((R+d)^2-R^2\bigr)$. So
+  $$|f(z)-f(0)|\le\frac{2\pi M(2Rd+d^2)}{\pi R^2}\to0\qquad(R\to\infty).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.liouville
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Know that values are averages over circles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $z\in\mathbb C$ and $R>0$ the value $f(z)$ is the average of $f$ over the disc $D_R(z)$ with the centre
+    $z$ and the radius $R$.
+  title: Averages over discs
+- id: s2
+  output: We have $f(z)=f(0)$ for all $z$.
+  title: Compare two points
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is holomorphic on the whole plane.
+  used_in:
+  - s1
+- hypothesis: $f$ is bounded.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Liouville.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Liouville.averages
+  scope: Integrating the circle mean identity for the function minus its central value in polar coordinates gives
+    the disc mean. Comparing each disc with their union bounds both errors by annular areas and forces equality
+    for large radii.

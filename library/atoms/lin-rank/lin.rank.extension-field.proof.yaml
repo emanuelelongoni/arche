@@ -1,0 +1,63 @@
+id: lin.rank.extension-field.proof
+kind: proof
+cluster: lin-rank
+status: draft
+title: The same elimination serves both fields
+gist: Elimination never leaves the field in which it starts.
+body: |-
+  *The idea*
+
+  Elimination uses only sums, products and quotients of the entries. So the reduced matrix has entries in $K$, and it is a reduced matrix whichever field one has in mind.
+
+  *The argument*
+
+  *Step 1.* There is a matrix $P$ over $K$, invertible over $K$, such that $R=PA$ is in reduced row echelon form. This is [[ring.sets.elimination]] over $K$.
+
+  *Step 2.* The rank over $K$ and the rank over $L$ are both the number of nonzero rows of $R$. The inverse of $P$ over $K$ is also an inverse over $L$. The conditions for a reduced matrix speak only of entries $0$ and $1$, so $R$ is reduced over $L$ as well. Now use [[lin.systems.pivots-count-rank]] over each of the fields.
+
+  *Step 3.* If $Av=0$ has a nonzero solution over $L$, then it has one over $K$. The solutions form a space of dimension $n-r$ over each field, with the same $r$. If one of the two spaces is not $\{0\}$, then $n-r>0$ and neither is the other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.extension-field
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Reduce the matrix inside $K$.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Read the rank from the number of pivots over each field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a matrix $P$ over $K$, invertible over $K$, such that $R=PA$ is in reduced row echelon form.
+  title: Eliminate over the small field
+- id: s2
+  output: The rank over $K$ and the rank over $L$ are both the number of nonzero rows of $R$.
+  title: Read the result over both fields
+  after:
+  - s1
+- id: s3
+  output: If $Av=0$ has a nonzero solution over $L$, then it has one over $K$.
+  title: Solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a subfield of $L$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The entries of $A$ lie in $K$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rank/Extension.lean
+  declaration: Arche.Lessons.Rank.Extension.extension
+  scope: For a field embedding, an adapted basis constructs the invertible multiplier giving reduced row echelon
+    form over the smaller field. Transferring the unit and pivot data gives equal ranks, then rank-nullity descends
+    nonzero solutions.

@@ -1,0 +1,20 @@
+id: prob.processes.girsanov
+kind: statement
+cluster: prob-processes
+status: draft
+title: Brownian motion with drift
+gist: On a finite time interval a constant drift only changes the weights of the paths.
+body: |-
+  (Cameron, Martin; Girsanov) Let $(B_t)_{0\le t\le T}$ be a Brownian motion on a probability space with the probability $P$, and let $\theta\in\mathbb R$. For events $A$ let
+  $$Q(A)=E\bigl(1_A\,e^{\theta B_T-\theta^2T/2}\bigr).$$
+  Then $Q$ is a probability, and with respect to $Q$ the process $W_t=B_t-\theta t$, $0\le t\le T$, is a Brownian motion.
+
+  On the infinite interval there is no such density for $\theta\ne0$: almost surely $\frac{B_t}t\to0$, while $\frac{W_t+\theta t}t\to\theta$ for a Brownian motion $W$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know the joint density of the increments.

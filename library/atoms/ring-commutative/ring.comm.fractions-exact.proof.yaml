@@ -1,0 +1,40 @@
+id: ring.comm.fractions-exact.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Absorb the multiplier
+gist: A fraction goes to zero only if a multiple of its numerator does, and this multiple can be lifted.
+body: |-
+  *The idea*
+
+  An equation between fractions is an equation in the module after multiplication by some $u\in S$. Such a factor can be moved to the denominator.
+
+  *The argument*
+
+  *Step 1.* The sequence is exact at $S^{-1}B$. The composition is $0$, because $gf=0$. Let $\frac{g(b)}s=0$. Then $g(ub)=ug(b)=0$ for some $u\in S$. So $ub=f(a)$ with $a\in A$, and $\frac bs=\frac{ub}{us}=\frac{f(a)}{us}$ is the image of $\frac a{us}$.
+
+  *Step 2.* The claims on submodules and quotients hold. Apply the first step to all places of $0\to N\to M\to M/N\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.fractions-exact
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence is exact at $S^{-1}B$.
+  title: Exactness
+- id: s2
+  output: The claims on submodules and quotients hold.
+  title: Submodules and quotients
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FractionsExact.lean
+  declaration: Arche.Lessons.CommutativeRings.FractionsExact.fractions
+  scope: Moves a factor killing the numerator to the denominator to prove exactness, then applies it at all three
+    places of the submodule sequence to obtain injectivity and the quotient isomorphism over the localized ring.

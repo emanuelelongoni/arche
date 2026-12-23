@@ -1,0 +1,23 @@
+id: lin.operator.diagonalisable.comparison
+kind: comparison
+cluster: lin-operator
+status: draft
+title: Splitting the space or writing the projections
+gist: One proof cuts the space in two again and again, and the other gives all components in one formula.
+body: |-
+  The proof by coprime kernels [[lin.operator.diagonalisable.proof-by-coprime-kernels]] is a special case of a general decomposition. It shows what remains true when factors are repeated: the space still falls apart, but the pieces are larger than the eigenspaces.
+
+  The proof by interpolation [[lin.operator.diagonalisable.proof-by-interpolation]] needs no decomposition theorem. It shows that the projection onto each eigenspace is a polynomial in $T$. So every operator that commutes with $T$ also commutes with these projections.
+
+  The two are close relatives. For the coprime polynomials $t-\lambda_i$ and $\prod_{j\ne i}(t-\lambda_j)$ the equation $af+bg=1$ has a solution in which $bg$ is the interpolation polynomial $L_i$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.operator.diagonalisable.proof-by-coprime-kernels
+- lin.operator.diagonalisable.proof-by-interpolation
+requires:
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: Know the criterion that both proofs establish.

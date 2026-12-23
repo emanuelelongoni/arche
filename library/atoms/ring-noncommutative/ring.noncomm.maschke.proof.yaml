@@ -1,0 +1,52 @@
+id: ring.noncomm.maschke.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Average a projection
+gist: Take any linear projection onto the submodule and form the mean of its conjugates.
+body: |-
+  *The idea*
+
+  A complement as a vector space always exists. The group may move it. The mean over the group does not depend on the group any more.
+
+  *The argument*
+
+  Let $N$ be a submodule of the $K[G]$-module $M$.
+
+  *Step 1.* There is a $K[G]$-linear map $q:M\to N$ with $q(n)=n$ for $n\in N$. Let $p:M\to N$ be a $K$-linear map with $p(n)=n$ on $N$. Let
+  $$q(x)=\frac1{|G|}\sum_{g\in G}g\,p(g^{-1}x).$$
+  The values are in $N$. For $n\in N$ every term is $gg^{-1}n=n$, so $q(n)=n$. For $h\in G$ we substitute $g=hg'$ and get $q(hx)=\frac1{|G|}\sum_{g'}hg'p(g'^{-1}x)=hq(x)$.
+
+  *Step 2.* The module $M$ is semisimple. We have $M=N\oplus\ker q$. So every submodule has a complement. Use [[ring.noncomm.semisimple]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.maschke
+requires:
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Conclude from the existence of complements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a $K[G]$-linear map $q:M\to N$ with $q(n)=n$ for $n\in N$.
+  title: The average
+- id: s2
+  output: The module $M$ is semisimple.
+  title: A complement
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|G|$ is not $0$ in $K$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/Maschke.lean
+  declaration: Arche.Lessons.NoncommutativeRings.Maschke.average
+  scope: Averaging a linear retraction by conjugation gives an equivariant projection whose kernel complements the
+    submodule. The characteristic condition is expressed by nonvanishing of the group order in the field.

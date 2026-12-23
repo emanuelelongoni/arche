@@ -1,0 +1,29 @@
+id: logic.models.false-dense-uncountable.witness
+kind: witness
+cluster: logic-models
+status: draft
+title: The real line with a hole
+gist: If one removes zero from the real line, some bounded sets have no least upper bound.
+body: |-
+  Let $A=\mathbb R$ and $B=\mathbb R\setminus\{0\}$. Both are dense, have no ends and have the same cardinality. In $A$ every nonempty set with an upper bound has a least upper bound. In $B$ the set of the negative numbers has upper bounds, but no least one, because each positive number is an upper bound that is not the least. An isomorphism would preserve least upper bounds.
+
+  *What is true*
+
+  For countable sets the claim holds [[logic.models.dense-orders]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: logic.models.false-dense-uncountable
+requires:
+- atom: logic.models.false-dense-uncountable
+  capability: read
+  reason: Test the claim on subsets of the real line.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/FalseDense.lean
+  declaration: Arche.Lessons.TruthInStructures.FalseDense.punctured
+  scope: The reals and punctured reals are dense without endpoints and equinumerous. Transporting a supremum contradicts
+    the absence of a least upper bound for the negative elements.

@@ -1,0 +1,47 @@
+id: nt.padic.roots-of-unity.proof-by-lifting
+kind: proof
+cluster: nt-padic
+status: draft
+title: Lifting Fermat's theorem
+gist: Every nonzero remainder solves the equation modulo p, and each solution is simple.
+body: |-
+  *The idea*
+
+  By Fermat's theorem each of $1,\ldots,p-1$ is a root of $X^{p-1}-1$ modulo $p$. The derivative does not vanish there.
+
+  *The argument*
+
+  *Step 1.* Each class of $a\in\{1,\ldots,p-1\}$ modulo $p$ contains exactly one $b\in\mathbb Z_p$ with $b^{p-1}=1$. Let $f=X^{p-1}-1$. Then $f(a)\equiv0\pmod p$ by Fermat's theorem, and $f'(a)=(p-1)a^{p-2}\not\equiv0\pmod p$. Apply [[nt.padic.simple-root]].
+
+  *Step 2.* These are all solutions in $\mathbb Q_p$, and they form a cyclic group. A polynomial of degree $p-1$ has at most $p-1$ roots in a field. The solutions form a finite subgroup of the multiplicative group of $\mathbb Q_p$, so it is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.roots-of-unity
+requires:
+- atom: nt.padic.simple-root
+  capability: apply
+  reason: Lift a simple root modulo p.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Know that a finite group of numbers in a field is cyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each class of $a\in\{1,\ldots,p-1\}$ modulo $p$ contains exactly one $b\in\mathbb Z_p$ with $b^{p-1}=1$.
+  title: One root in each class
+- id: s2
+  output: These are all solutions in $\mathbb Q_p$, and they form a cyclic group.
+  title: All roots
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Padic/RootsOfUnity.lean
+  declaration: Arche.Lessons.Padic.RootsOfUnity.lifting
+  scope: Fermat and simple lifting supply one root per nonzero residue. The field root bound proves exhaustiveness,
+    integrality and uniqueness, and the finite subgroup is cyclic.

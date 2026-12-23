@@ -1,0 +1,29 @@
+id: top.dynamics.false-circle.witness
+kind: witness
+cluster: top-dynamics
+status: draft
+title: A third of a turn
+gist: If one turns a circle by a third of a full turn, every point has period three.
+body: |-
+  Let $X=\mathbb R/\mathbb Z$ and $T(x)=x+\frac13$. Then $T^3(x)=x$ for all $x$, and $T(x)\ne x$. So every point has the least period $3$, and there is not even a fixed point.
+
+  *What is true*
+
+  The proof for intervals uses that a connected set which contains two points contains all points between them. On a circle there are two ways from one point to another.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: top.dynamics.false-circle
+requires:
+- atom: top.dynamics.false-circle
+  capability: read
+  reason: Test the claim with a rotation.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Dynamics/FalseCircle.lean
+  declaration: Arche.Lessons.Dynamics.FalseCircle.counterexample
+  scope: The continuous one-third translation on the compact connected metric circle has identity cube and no fixed
+    point, hence least period three everywhere.

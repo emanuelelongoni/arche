@@ -1,0 +1,41 @@
+id: ana.fourier.unique.proof-by-averages
+kind: proof
+cluster: ana-fourier
+status: draft
+title: The averages are the same
+gist: The averages of the partial sums depend only on the coefficients and converge to the function.
+body: |-
+  *The idea*
+
+  There is a rule that computes the function from the coefficients.
+
+  *The argument*
+
+  *Step 1.* We have $f=g$. The functions $\sigma_Nf$ and $\sigma_Ng$ are formed from the coefficients only, so they are equal. By [[ana.fourier.fejer]] they converge to $f$ and to $g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.unique
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Recover a function from its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f=g$.
+  title: Two limits of one sequence
+hypotheses:
+- hypothesis: $f$ and $g$ are continuous.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Unique.lean
+  declaration: Arche.Lessons.FourierSeries.Unique.averages
+  scope: On AddCircle 1 equal coefficients give identical weighted Fejér means, so uniqueness of the uniform limit
+    gives equality.

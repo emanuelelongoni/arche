@@ -1,0 +1,45 @@
+id: x.prob.codes.hats.solution
+kind: solution
+cluster: prob-codes
+status: draft
+title: Avoid the words of a code
+gist: The players assume that the colours do not form a code word, and they lose only if this is wrong.
+body: |-
+  *The answer*
+
+  The players use the Hamming code of length $7$.
+
+  *The argument*
+
+  Regard the hats as a word $y\in\mathbb F_2^7$. For $q=2$ and $r=3$ [[prob.codes.hamming]] gives a code $C$ with $2^4=16$ words.
+
+  *Step 1.* The following strategy wins exactly if $y\notin C$. Player $i$ knows $y$ except for place $i$. If one of the two possible words is in $C$, the player names the colour of the other one. Otherwise the player says nothing. If $y\notin C$, exactly one word of $C$ differs from $y$ in one place $i$. So only player $i$ speaks, and is right. If $y\in C$, everybody speaks and everybody is wrong. The probability of $y\notin C$ is $1-\frac{16}{128}=\frac78$.
+
+  *Step 2.* No strategy wins with a larger probability. Fix a strategy. If player $i$ names a colour for the word $y$, the same happens for the word that differs from $y$ only at place $i$. The player is right for exactly one of the two. So among all pairs of a word and a speaking player there are as many right as wrong answers. In a winning word there is at least one right answer, and in a losing one there are at most $7$ wrong ones. So with $w$ winning words $w\le7(128-w)$, and $\frac w{128}\le\frac78$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.prob.codes.hats
+requires:
+- atom: prob.codes.hamming
+  capability: apply
+  reason: Use the code of length seven over the field with two elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The following strategy wins exactly if $y\notin C$.
+  title: A strategy
+- id: s2
+  output: No strategy wins with a larger probability.
+  title: No strategy is better
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/Hats.lean
+  declaration: Arche.Lessons.CodesAndInformation.Hats.certify
+  scope: Indexes players by the seven nonzero binary triples and counts the 16 codewords by equal syndrome fibers.
+    The legal strategy wins 112 of 128 equally likely words, and flipping the speaker’s hat pairs right and wrong
+    answers to prove optimality.

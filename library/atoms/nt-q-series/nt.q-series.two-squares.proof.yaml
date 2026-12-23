@@ -1,0 +1,65 @@
+id: nt.q-series.two-squares.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Differentiate the triple product
+gist: The formula for the cube is divided into two halves, and the derivative at one point gives a series over divisors.
+body: |-
+  *The idea*
+
+  (Hirschhorn) The generating function of $r(n)$ is $\bigl(\sum_{x\in\mathbb Z}q^{x^2}\bigr)^2$. A derivative of a product with respect to a parameter gives sums of terms like $\frac{q^m}{1-q^m}$, and these count divisors.
+
+  *The argument*
+
+  *Step 1.* Let $P(a)=\sum_{n\in\mathbb Z}(-1)^na^{2n+1}q^{n(n+1)/2}$. Then $P(a)=a\,Q(a)-a^{-1}Q(a^{-1})$ with
+  $$Q(a)=\prod_{m\ge1}(1+a^4q^{4m-1})(1+a^{-4}q^{4m-3})(1-q^{4m}).$$
+  The terms with even $n=2k$ give $\sum_ka^{4k+1}q^{2k^2+k}$. This is $a$ times the triple product with $q^2$ for $q$ and $a^4q$ for $z$, and so $aQ(a)$. The terms with $n=2k-1$ give $-\sum_ka^{4k-1}q^{2k^2-k}$, which arises from the first sum by $a\mapsto a^{-1}$, $k\mapsto-k$ and a change of the sign.
+
+  *Step 2.* We have
+  $$\prod_{m\ge1}(1-q^m)^3=Q(1)\Bigl(1-4\sum_{m\ge1}\Bigl(\frac{q^{4m-3}}{1+q^{4m-3}}-\frac{q^{4m-1}}{1+q^{4m-1}}\Bigr)\Bigr).$$
+  Differentiate the first step at $a=1$. The terms of $P$ for $n$ and $-n-1$ have the derivative $(-1)^n(2n+1)q^{n(n+1)/2}$ each. So $P'(1)=2\prod(1-q^m)^3$ by [[nt.q-series.cube]]. The right side has the derivative $2Q(1)+2Q'(1)$, and $\frac{Q'(1)}{Q(1)}=\sum\bigl(\frac{4q^{4m-1}}{1+q^{4m-1}}-\frac{4q^{4m-3}}{1+q^{4m-3}}\bigr)$.
+
+  *Step 3.* $\Bigl(\sum_{x\in\mathbb Z}(-1)^xq^{x^2}\Bigr)^2$ is the bracket in the second step. We have $Q(1)=\prod(1+q^{2m-1})(1-q^{4m})=\prod(1+q^{2m-1})(1+q^{2m})(1-q^{2m})=\prod(1+q^m)(1-q^{2m})=\prod(1+q^m)^2(1-q^m)$. So $\frac{\prod(1-q^m)^3}{Q(1)}=\prod\frac{(1-q^m)^2}{(1+q^m)^2}$. Use the first formula of [[nt.q-series.gauss]].
+
+  *Step 4.* The theorem holds. Replace $q$ by $-q$. As $(-1)^x=(-1)^{x^2}$ and the exponents $4m-3$ and $4m-1$ are odd,
+  $$\Bigl(\sum_{x\in\mathbb Z}q^{x^2}\Bigr)^2=1+4\sum_{m\ge1}\Bigl(\frac{q^{4m-3}}{1-q^{4m-3}}-\frac{q^{4m-1}}{1-q^{4m-1}}\Bigr).$$
+  As $\frac{q^d}{1-q^d}=q^d+q^{2d}+\cdots$, the coefficient of $q^n$ on the right is $4(d_1(n)-d_3(n))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.two-squares
+requires:
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Write series over even and odd indices as products.
+- atom: nt.q-series.cube
+  capability: apply
+  reason: Compute the derivative on one side.
+- atom: nt.q-series.gauss
+  capability: apply
+  reason: Recognise the square of the series over the squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $P(a)=\sum_{n\in\mathbb Z}(-1)^na^{2n+1}q^{n(n+1)/2}$.
+  title: Two halves
+- id: s2
+  output: We have $\prod_{m\ge1}(1-q^m)^3=Q(1)\Bigl(1-4\sum_{m\ge1}\Bigl(\frac{q^{4m-3}}{1+q^{4m-3}}-\frac{q^{4m-1}}{1+q^{4m-1}}\Bigr)\Bigr)$.
+  title: The derivative
+  after:
+  - s1
+- id: s3
+  output: $\Bigl(\sum_{x\in\mathbb Z}(-1)^xq^{x^2}\Bigr)^2$ is the bracket in the second step.
+  title: The square of a series
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Divisors
+  after:
+  - s3

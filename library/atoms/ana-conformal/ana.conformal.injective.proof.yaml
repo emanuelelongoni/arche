@@ -1,0 +1,51 @@
+id: ana.conformal.injective.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: A multiple zero splits
+gist: If the derivative vanishes at a point, nearby values are taken at least twice.
+body: |-
+  *The idea*
+
+  Near a zero of order $m$ a function behaves like $z^m$, and $z^m=w$ has $m$ solutions.
+
+  *The argument*
+
+  *Step 1.* We have $f'(a)\ne0$ for $a\in U$. Suppose $f'(a)=0$. As $f$ is injective, it is not constant near $a$. So $f-f(a)$ has a zero of an order $m\ge2$ at $a$. By [[ana.complex.local-form]] there is a closed disc $K\subseteq U$ around $a$ in which $f-f(a)$ and $f'$ have no other zero. Let $\mu>0$ be the minimum of $|f-f(a)|$ on its boundary, and $0<|w|<\mu$. By [[ana.complex.rouche]] $f-f(a)-w$ has $m$ zeros in $K$, counted with orders. None of them is $a$. So all have the order $1$, and there are at least two different ones, a contradiction.
+
+  *Step 2.* The inverse is holomorphic. By [[ana.complex.open-mapping]], used on small discs, $f$ maps open sets to open sets. So $f(U)$ is open and $f^{-1}$ is continuous. For $w\to w_0=f(z_0)$ the point $z=f^{-1}(w)$ tends to $z_0$, and $\frac{z-z_0}{f(z)-f(z_0)}\to\frac1{f'(z_0)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.injective
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Separate a zero from the other zeros.
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Count the points with a nearby value.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Know that the inverse is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f'(a)\ne0$ for $a\in U$.
+  title: The derivative
+- id: s2
+  output: The inverse is holomorphic.
+  title: The inverse
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Conformal/Injective.lean
+  declaration: Arche.Lessons.Conformal.Injective.injective
+  scope: Rouché preserves a multiple zero count under a small shift, whereas injectivity and isolation of the critical
+    point allow only one simple zero. Local openness gives an open image and continuity of the inverse, whose slopes
+    converge by reciprocation.

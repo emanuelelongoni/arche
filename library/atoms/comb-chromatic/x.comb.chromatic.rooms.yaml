@@ -1,0 +1,23 @@
+id: x.comb.chromatic.rooms
+kind: problem
+cluster: comb-chromatic
+status: draft
+title: As few rooms as possible
+gist: Meetings with fixed times need no more rooms than the largest number of meetings at the same moment.
+body: For finitely many meetings the times $[a_i,b_i]$ with $a_i\le b_i$ are fixed. Two meetings whose times have
+  a common point need different rooms. Let $m$ be the largest number of meetings that take place at the same moment.
+  Show that $m$ rooms are enough.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know proper colourings.
+exercises:
+- atom: comb.graphs.colouring
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

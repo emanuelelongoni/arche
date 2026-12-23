@@ -1,0 +1,54 @@
+id: ring.noncomm.simple-algebra.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Copies of one left ideal
+gist: The right multiples of a smallest left ideal are copies of it, and together they form a two-sided ideal.
+body: |-
+  *The idea*
+
+  From one simple left ideal one gets many by multiplication from the right.
+
+  *The argument*
+
+  *Step 1.* The ring $A$ is semisimple. Let $L$ be a left ideal different from $0$ with the smallest dimension. So $L$ is a simple module. For $a\in A$ the map $x\mapsto xa$ from $L$ to $La$ is linear, so $La$ is $0$ or simple. The sum of all $La$ is a two-sided ideal and not $0$. So it is $A$.
+
+  *Step 2.* The claims hold. By [[ring.noncomm.wedderburn]] $A$ is a product of $k$ matrix rings. Each factor is a two-sided ideal, so $k=1$. The division ring is $\operatorname{End}_A(S)^{\mathrm{op}}$, which has finite dimension over $K$. Every module is a direct sum of copies of the only simple module $S$. Its dimension determines the number of copies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.simple-algebra
+requires:
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Write the algebra as a product of matrix rings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ring $A$ is semisimple.
+  title: The algebra is semisimple
+- id: s2
+  output: The claims hold.
+  title: One factor
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ is simple.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/SimpleAlgebra.lean
+  declaration: Arche.Lessons.NoncommutativeRings.SimpleAlgebra.certificate
+  scope: Right multiples of a minimal left ideal span the algebra, and simplicity forces a single isotypic component
+    before the matrix identification. The certificate gives a finite-dimensional division algebra, uniqueness of
+    the simple module up to isomorphism, and classification by equal finite dimension.

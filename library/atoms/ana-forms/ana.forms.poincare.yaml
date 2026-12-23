@@ -1,0 +1,18 @@
+id: ana.forms.poincare
+kind: statement
+cluster: ana-forms
+status: draft
+title: Poincaré's lemma
+gist: On a set that can be shrunk to a point along straight lines, every closed form of positive degree is a derivative.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, and let $tx\in U$ for all $x\in U$ and $0\le t\le1$. For a form $\omega$ of degree $k\ge1$ on $U$ let
+  $$(K\omega)_x(v_1,\ldots,v_{k-1})=\int_0^1t^{k-1}\,\omega_{tx}(x,v_1,\ldots,v_{k-1})\,dt.$$
+  Then $d(K\omega)+K(d\omega)=\omega$. So every closed form of degree $k\ge1$ is exact. A function $f$ with $df=0$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.derivative
+  capability: read
+  reason: Know closed and exact forms.

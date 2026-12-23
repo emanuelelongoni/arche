@@ -1,0 +1,58 @@
+id: ana.several-complex.dbar.proof
+kind: proof
+cluster: ana-several-complex
+status: draft
+title: Solve in one variable and look from far away
+gist: An integral in the first variable solves all equations, and it vanishes where the second variable is large,
+  so it vanishes far out.
+body: |-
+  *The idea*
+
+  The second variable is free. Where it is large, there is nothing to integrate.
+
+  *The argument*
+
+  *Step 1.* For smooth $h:\mathbb C\to\mathbb C$ with compact support $h(z)=\frac1\pi\int_{\mathbb C}\frac1\zeta\frac{\partial h}{\partial\overline z}(z-\zeta)\,dA(\zeta)$, where $dA$ is the area. Let $H(\zeta)=h(z-\zeta)$. In polar coordinates $\zeta=\varrho e^{i\theta}$ we have $\frac{\partial}{\partial\overline\zeta}=\frac{e^{i\theta}}2\bigl(\frac{\partial}{\partial\varrho}+\frac i\varrho\frac{\partial}{\partial\theta}\bigr)$. So
+  $$\int\frac1\zeta\frac{\partial H}{\partial\overline\zeta}\,dA=\frac12\int_0^{2\pi}\int_0^\infty\Bigl(\frac{\partial H}{\partial\varrho}+\frac i\varrho\frac{\partial H}{\partial\theta}\Bigr)d\varrho\,d\theta=-\pi H(0),$$
+  since the second term gives $0$ after integrating over $\theta$ for $\varrho>\varepsilon$, and is bounded. And $\frac{\partial H}{\partial\overline\zeta}(\zeta)=-\frac{\partial h}{\partial\overline z}(z-\zeta)$.
+
+  *Step 2.* The function $u(z)=\frac1\pi\int_{\mathbb C}\frac1\zeta g_1(z_1-\zeta,z_2,\ldots,z_n)\,dA(\zeta)$ is smooth and satisfies all equations. As $\frac1{|\zeta|}$ is integrable on discs, one can differentiate under the integral. For each $j$
+  $$\frac{\partial u}{\partial\overline z_j}=\frac1\pi\int\frac1\zeta\frac{\partial g_1}{\partial\overline z_j}(z_1-\zeta,\ldots)\,dA=\frac1\pi\int\frac1\zeta\frac{\partial g_j}{\partial\overline z_1}(z_1-\zeta,\ldots)\,dA=g_j(z)$$
+  by the assumption and by the first step for $z_1\mapsto g_j(z)$.
+
+  *Step 3.* The support of $u$ is compact. Let all $g_j$ be $0$ for $|z|\ge R$. Then $u$ is holomorphic on the connected set $\{|z|>R\}$. If $|z_2|>R$, then $u(z)=0$. So $u=0$ for $|z|>R$ by [[ana.several-complex.cauchy]] (c).
+
+  *Step 4.* For $n=1$ a solution with compact support exists only if $\int g_1\,dA=0$. This holds because $\int\frac{\partial u}{\partial\overline z}\,dA=0$ by integrating over $x$ and $y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.several-complex.dbar
+requires:
+- atom: ana.several-complex.cauchy
+  capability: apply
+  reason: Spread zeros along a connected set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For smooth $h:\mathbb C\to\mathbb C$ with compact support $h(z)=\frac1\pi\int_{\mathbb C}\frac1\zeta\frac{\partial
+    h}{\partial\overline z}(z-\zeta)\,dA(\zeta)$, where $dA$ is the area.
+  title: One variable
+- id: s2
+  output: The function $u(z)=\frac1\pi\int_{\mathbb C}\frac1\zeta g_1(z_1-\zeta,z_2,\ldots,z_n)\,dA(\zeta)$ is smooth
+    and satisfies all equations.
+  title: All equations
+  after:
+  - s1
+- id: s3
+  output: The support of $u$ is compact.
+  title: The support
+  after:
+  - s2
+- id: s4
+  output: For $n=1$ a solution with compact support exists only if $\int g_1\,dA=0$.
+  title: The case of one variable

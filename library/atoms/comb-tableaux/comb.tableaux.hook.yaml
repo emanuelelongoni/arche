@@ -1,0 +1,17 @@
+id: comb.tableaux.hook
+kind: statement
+cluster: comb-tableaux
+status: draft
+title: The hook length formula
+gist: The number of standard tableaux of a shape is n! divided by a product with one factor for each box.
+body: |-
+  Let $\lambda$ be a partition of $n$. The *hook* of a box consists of the box itself, the boxes to the right of it in its row and the boxes below it in its column. Let $h(b)$ be the number of boxes in the hook of $b$. Then
+  $$f^\lambda=\frac{n!}{\prod_bh(b)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: Know standard tableaux.

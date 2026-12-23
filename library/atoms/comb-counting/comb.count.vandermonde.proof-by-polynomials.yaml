@@ -1,0 +1,56 @@
+id: comb.count.vandermonde.proof-by-polynomials
+kind: proof
+cluster: comb-counting
+status: draft
+title: Comparing coefficients
+gist: Write a power of 1 + t as a product of two powers and compare one coefficient.
+body: |-
+  *The idea*
+
+  The binomial coefficients are the coefficients of $(1+t)^n$. Multiplying polynomials mixes coefficients exactly as in the claim. For arbitrary exponents replace the power by a power series that behaves in the same way.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In $(1+t)^m(1+t)^n=(1+t)^{m+n}$ compare the coefficients of $t^k$ [[comb.count.binomial-theorem]].
+
+  *Step 2.* Part (b) holds. Put $m=k=n$ and use $\binom n{n-i}=\binom ni$ [[comb.count.pascal]].
+
+  *Step 3.* Part (c) holds. For $x$ in the field let $B_x=\sum_k\binom xkt^k$. This power series satisfies $(1+t)B_x'=xB_x$ and has the constant term $1$, because $(k+1)\binom x{k+1}+k\binom xk=x\binom xk$. A power series with these two properties is unique, since the equation determines each coefficient from the one before. The product $B_xB_y$ satisfies $(1+t)(B_xB_y)'=(x+y)B_xB_y$. So $B_xB_y=B_{x+y}$. Compare coefficients. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.vandermonde
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Read binomial coefficients as coefficients of a power.
+- atom: comb.count.pascal
+  capability: apply
+  reason: Use the symmetry of binomial coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Whole numbers
+- id: s2
+  output: Part (b) holds.
+  title: Squares
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Arbitrary numbers
+hypotheses:
+- hypothesis: The characteristic of the field is $0$, in part (c).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Counting/Vandermonde.lean
+  declaration: Arche.Lessons.Counting.Vandermonde.polynomials
+  scope: Compare coefficients of ordinary powers and specialize to squares. For field elements prove the formal
+    differential equation, uniqueness and the product identity, then compare coefficients.

@@ -1,0 +1,49 @@
+id: geo.convex.separation.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: The direction to the nearest point
+gist: The hyperplane is perpendicular to the shortest connection, and a limit gives the supporting one.
+body: |-
+  *The idea*
+
+  Connect $x$ with the nearest point $p$ of $C$. The set lies entirely behind the plane through $p$ that is perpendicular to this connection.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds with $u=x-p$, where $p$ is the point of $C$ nearest to $x$. Since $x\notin C$, $u\ne0$. By [[geo.convex.nearest-point]] $u\cdot y\le u\cdot p$ for all $y\in C$, and $u\cdot x=u\cdot p+|u|^2>u\cdot p$. Let $c$ be a number between $u\cdot p$ and $u\cdot x$.
+
+  *Step 2.* Part (b) holds. Since $x$ is not an interior point, there are points $x_k\notin C$ that converge to $x$. By the first step there are $u_k$, which we may take of length $1$, with $u_k\cdot y<u_k\cdot x_k$ for all $y\in C$. The unit sphere is compact, so a subsequence of the $u_k$ converges to some $u$ with $|u|=1$. In the limit $u\cdot y\le u\cdot x$ for all $y\in C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.separation
+requires:
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Find the nearest point and the angle at it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds with $u=x-p$, where $p$ is the point of $C$ nearest to $x$.
+  title: A point outside
+- id: s2
+  output: Part (b) holds.
+  title: A point on the boundary
+  after:
+  - s1
+hypotheses:
+- hypothesis: $C$ is closed, convex and not empty.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Convex/Separation.lean
+  declaration: Arche.Lessons.Convex.Separation.separation
+  scope: The nearest point gives a nonzero normal and a strict intermediate level. Unit normals for exterior points
+    approaching a boundary point have a convergent subsequence giving a supporting hyperplane.

@@ -1,0 +1,20 @@
+id: ana.tauberian.karamata
+kind: statement
+cluster: ana-tauberian
+status: draft
+title: Power series with positive coefficients
+gist: If the coefficients are not negative, the growth of the function near 1 determines the average of the coefficients.
+body: |-
+  (Hardy, Littlewood) Let $b_n\ge0$ for $n\ge0$, let $\sum b_nx^n$ converge for $0\le x<1$, and suppose that
+  $$(1-x)\sum_{n\ge0}b_nx^n\to A\qquad(x\to1,\ x<1).$$
+  Then $\frac1N\sum_{n\le N}b_n\to A$ for $N\to\infty$.
+
+  In particular: if a series is Abel summable to $s$ and all its partial sums are real and at least $-K$ for some $K$, then it is $(C,1)$ summable to $s$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.tauberian.methods
+  capability: read
+  reason: Compare averages with power series.

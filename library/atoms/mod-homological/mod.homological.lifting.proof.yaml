@@ -1,0 +1,48 @@
+id: mod.homological.lifting.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: One degree after the other
+gist: At each step the values lie in a kernel, which is the image of the next module, and projective modules allow
+  a choice.
+body: |-
+  *The idea*
+
+  A map from a projective module to the image of $Q_{i+1}\to Q_i$ can be lifted to $Q_{i+1}$.
+
+  *The argument*
+
+  Write $P_{-1}=M$, $Q_{-1}=N$ and $f_{-1}=g_{-1}=f$, and $\partial$ for all maps of the sequences.
+
+  *Step 1.* Part (a) holds. If $f_{i-1}$ and $f_{i-2}$ are found, then $\partial f_{i-1}\partial=f_{i-2}\partial\partial=0$ on $P_i$. So $f_{i-1}\partial$ has its values in the kernel of $\partial$ on $Q_{i-1}$, which is the image of $Q_i$. As $P_i$ is projective, there is $f_i$ with $\partial f_i=f_{i-1}\partial$. For $i=0$ this uses that $Q_0\to N$ is surjective.
+
+  *Step 2.* Part (b) holds. Let $d_i=f_i-g_i$, so $d_{-1}=0$. If $h_{i-1}$ is found with $d_{i-1}=\partial h_{i-1}+h_{i-2}\partial$, then $\partial(d_i-h_{i-1}\partial)=d_{i-1}\partial-\partial h_{i-1}\partial=h_{i-2}\partial\partial=0$. So $d_i-h_{i-1}\partial$ has its values in the image of $Q_{i+1}$, and it can be lifted to $h_i$.
+
+  *Step 3.* The modules do not depend on the resolution. Let $P_\bullet$ and $P'_\bullet$ be resolutions of $M$. Part (a) for the identity of $M$ gives maps $P_\bullet\to P'_\bullet$ and back. By (b) both compositions are homotopic to the identity. This remains true after $-\otimes N$ and $\operatorname{Hom}(-,N)$. Homotopic maps induce the same map on homology. So the induced maps are inverse to each other. In the same way a map $M\to M'$ induces well-defined maps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.lifting
+requires:
+- atom: mod.exact.projective
+  capability: apply
+  reason: Lift a map through a surjective one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The maps
+- id: s2
+  output: Part (b) holds.
+  title: The homotopy
+- id: s3
+  output: The modules do not depend on the resolution.
+  title: Independence
+  after:
+  - s1
+  - s2

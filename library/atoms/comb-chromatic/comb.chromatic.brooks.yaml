@@ -1,0 +1,18 @@
+id: comb.chromatic.brooks
+kind: statement
+cluster: comb-chromatic
+status: draft
+title: Brooks' theorem
+gist: As many colours as the largest degree are enough, except for complete graphs and odd cycles.
+body: |-
+  Let $\Delta\ge3$, and let $G$ be a finite graph in which every vertex has at most $\Delta$ neighbours. If no $\Delta+1$ vertices of $G$ are all joined to each other, $G$ has a proper colouring with $\Delta$ colours.
+
+  For $\Delta=2$ the same holds if $G$ also has no odd cycle.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know the bound with one more colour.

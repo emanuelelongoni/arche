@@ -1,0 +1,54 @@
+id: top.cohomology.cup.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Front and back faces as a chain map
+gist: The product comes from a map that sends a simplex to pairs of its faces, and all reasonable maps of this kind
+  are homotopic.
+body: |-
+  *The idea*
+
+  Let $D=C_*(K)\otimes C_*(K)$ with $\partial(a\otimes b)=\partial a\otimes b+(-1)^{\deg a}a\otimes\partial b$, and let $\Delta[v_0,\ldots,v_n]=\sum_p[v_0,\ldots,v_p]\otimes[v_p,\ldots,v_n]$. Then $f\cup g=(f\otimes g)\circ\Delta$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In $(\delta f\cup g)[v_0,\ldots,v_{n+1}]+(-1)^p(f\cup\delta g)[v_0,\ldots,v_{n+1}]$ with $n=p+q$ the member of the first sum that leaves out $v_{p+1}$ is $(-1)^{p+1}f[v_0,\ldots,v_p]g[v_{p+1},\ldots,v_{n+1}]$. The member of the second sum that leaves out $v_p$ is $(-1)^p$ times the same product. They cancel, and the others give $\delta(f\cup g)$. The associative law is clear. So products of cocycles are cocycles, and the product of a cocycle and a coboundary is a coboundary.
+
+  *Step 2.* The map $\Delta$ is a chain map $C_*(K)\to D$. This is the first formula in (a) for all $f$ and $g$ at once.
+
+  *Step 3.* For $\sigma\in K$ let $D_\sigma=C_*(\langle\sigma\rangle)\otimes C_*(\langle\sigma\rangle)$, where $\langle\sigma\rangle$ is the complex of the faces of $\sigma$, and $\varepsilon([u]\otimes[v])=1$. These pieces are exact as [[top.cohomology.carriers]] requires. Choose a vertex $a\in\sigma$ and let $s(c)=[a]*c$ be the map that puts $a$ in front. Then $\partial s+s\partial=1-\eta$ on $C=C_*(\langle\sigma\rangle)$, where $\eta(c)=\varepsilon(c)[a]$ in degree $0$ and $\eta=0$ in higher degrees. On $D_\sigma$ let $H=s\otimes1+\eta\otimes s$, where $\eta\otimes s$ has no sign, as $\eta$ is $0$ in positive degrees. Then $\partial H+H\partial=1-\eta\otimes\eta$. So each cycle of positive degree is a boundary, and so is each element of degree $0$ with $\varepsilon=0$.
+
+  *Step 4.* Parts (b) and (c) hold. Maps $\Delta$ and $\Delta'$ for two choices of directions send simplices on $\sigma$ to $D_\sigma$. So they are homotopic by [[top.cohomology.carriers]], and the products of classes agree. The map $\tau(a\otimes b)=(-1)^{\deg a\deg b}b\otimes a$ commutes with $\partial$. So $\tau\Delta$ is homotopic to $\Delta$, and this gives the rule for $y\cup x$. Finally $\Delta\varphi_*$ and $(\varphi_*\otimes\varphi_*)\Delta$ send a simplex on $\sigma\in L$ to the piece $D_{\varphi(\sigma)}$. So they are homotopic, and this is (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.cup
+requires:
+- atom: top.cohomology.carriers
+  capability: apply
+  reason: Compare different choices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The formula for the coboundary
+- id: s2
+  output: The map $\Delta$ is a chain map $C_*(K)\to D$.
+  title: A chain map to pairs
+  after:
+  - s1
+- id: s3
+  output: For $\sigma\in K$ let $D_\sigma=C_*(\langle\sigma\rangle)\otimes C_*(\langle\sigma\rangle)$, where $\langle\sigma\rangle$
+    is the complex of the faces of $\sigma$, and $\varepsilon([u]\otimes[v])=1$.
+  title: Pairs of faces are acyclic
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: Comparison
+  after:
+  - s2
+  - s3

@@ -1,0 +1,20 @@
+id: comb.choices.may
+kind: statement
+cluster: comb-choices
+status: draft
+title: May's theorem
+gist: For two alternatives the majority is the only fair rule.
+body: |-
+  There are $n\ge1$ voters. Voter $i$ gives the vote $v_i=1$ for the first alternative, $v_i=-1$ for the second, or $v_i=0$. A rule is a function $f:\{-1,0,1\}^n\to\{-1,0,1\}$, where $0$ means a tie. Suppose:
+
+  (1) $f$ does not change if the votes are permuted;
+
+  (2) $f(-v)=-f(v)$;
+
+  (3) if $f(v)\ge0$ and $v'\ne v$ satisfies $v'_i\ge v_i$ for all $i$, then $f(v')=1$.
+
+  Then $f(v)$ is the sign of $v_1+\cdots+v_n$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

@@ -1,0 +1,18 @@
+id: ana.series.telescoping
+kind: statement
+cluster: ana-series
+status: draft
+title: Sums that collapse
+gist: If each term is a difference of neighbours, almost everything cancels.
+body: |-
+  Let $b_1,b_2,\ldots$ be a sequence of real or complex numbers that converges to $b$. Then
+  $$\sum_{n=1}^\infty(b_n-b_{n+1})=b_1-b.$$
+  For example $\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)}=1$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know that a sum is a limit of partial sums.

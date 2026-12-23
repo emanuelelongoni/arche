@@ -1,0 +1,47 @@
+id: ana.forms.vector-fields.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: Translate Poincaré's lemma
+gist: Compute the derivative in coordinates, and write the operator of Poincaré's lemma with the vector product.
+body: |-
+  *The idea*
+
+  A field in space belongs to a form of degree one and to a form of degree two, and both views are used.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The first claim is the definition. In $d\omega_F^1$ the member with $dy\wedge dz$ comes from $dF_2\wedge dy$ and $dF_3\wedge dz$ and has the coefficient $\frac{\partial F_3}{\partial y}-\frac{\partial F_2}{\partial z}$. The others follow by cyclic exchange. In $d\omega_F^2$ the first member gives $\frac{\partial F_1}{\partial x}dx\wedge dy\wedge dz$, and so on. The rest is $dd=0$.
+
+  *Step 2.* Part (b) holds. If $\operatorname{rot}F=0$, $\omega_F^1$ is closed and $K\omega_F^1=f$. Let $\operatorname{div}F=0$. Then $\omega_F^2$ is closed. We have $\omega_F^2(v,w)=\langle F,v\times w\rangle$. So
+  $$(K\omega_F^2)_x(v)=\int_0^1t\,\langle F(tx),x\times v\rangle\,dt=\int_0^1t\,\langle F(tx)\times x,v\rangle\,dt=\langle A(x),v\rangle.$$
+  So $K\omega_F^2=\omega_A^1$, and $\omega_{\operatorname{rot}A}^2=d\omega_A^1=\omega_F^2$ by [[ana.forms.poincare]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.forms.vector-fields
+requires:
+- atom: ana.forms.poincare
+  capability: apply
+  reason: Find a primitive by an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The derivative
+- id: s2
+  output: Part (b) holds.
+  title: Primitives
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Forms/VectorFields.lean
+  declaration: Arche.Lessons.Forms.VectorFields.vectorFields
+  scope: Proves all three exterior derivative formulas in coordinates and both zero composites by symmetry of second
+    derivatives. Specializes the radial Poincaré argument by differentiating the two integrals and integrating along
+    rays, with the vector integral expressed componentwise by the triple product.

@@ -1,0 +1,19 @@
+id: nt.quadratic.three-squares
+kind: statement
+cluster: nt-quadratic
+status: draft
+title: Sums of three squares
+gist: A positive integer is a sum of three squares except when it is seven modulo eight, up to factors four.
+body: (Gauss) A positive integer $n$ is a sum of three squares of integers if and only if it does not have the form
+  $4^a(8b+7)$ with integers $a,b\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.quadratic.hasse-minkowski
+  capability: read
+  reason: Know when quadratic equations have rational solutions.
+- atom: nt.squares.not-three
+  capability: read
+  reason: Know the integers that are certainly not such sums.

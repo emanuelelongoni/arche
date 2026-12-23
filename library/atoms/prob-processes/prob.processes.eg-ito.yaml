@@ -1,0 +1,21 @@
+id: prob.processes.eg-ito
+kind: example
+cluster: prob-processes
+status: draft
+title: The integral of Brownian motion against itself
+gist: The integral of B with respect to B is not half the square, but half the square minus half the time.
+body: |-
+  Let $t_i=\frac{iT}n$. The process $B$ is in $\mathcal H$, because the simple processes with the values $B_{t_i}$, cut off at $\pm n$, converge to it in $L^2$: we have $E((B_t-B_{t_i})^2)=t-t_i\le\frac Tn$, and $E(B_t^21_{\{|B_t|>n\}})\to0$ uniformly for $t\le T$. So the sums $\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})$ converge to $\int_0^TB\,dB$ in $L^2$. From $ab-a^2=\frac12\bigl(b^2-a^2-(b-a)^2\bigr)$ we get
+  $$\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})=\frac12B_T^2-\frac12\sum_i(B_{t_{i+1}}-B_{t_i})^2.$$
+  The last sum has the mean $T$ and the variance $\frac{2T^2}n$. So
+  $$\int_0^TB\,dB=\frac12B_T^2-\frac12T.$$
+
+  This agrees with the fact that the integral has the mean $0$. With the values at the right ends of the intervals the limit would be $\frac12B_T^2+\frac12T$. So it matters at which point of each interval the integrand is taken.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.ito
+  capability: read
+  reason: Compute an integral from its definition.

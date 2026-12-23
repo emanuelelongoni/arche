@@ -1,0 +1,32 @@
+id: prob.limits.false-moments.witness
+kind: witness
+cluster: prob-limits
+status: draft
+title: A wave on a logarithmic scale
+gist: The exponential of a normal variable has a density that can be changed by a wave without changing any moment.
+body: |-
+  For $x>0$ let $f(x)=\frac1{x\sqrt{2\pi}}e^{-(\ln x)^2/2}$, the density of $e^Z$ for a normal $Z$ with mean $0$ and variance $1$. For $|\varepsilon|\le1$ let $f_\varepsilon(x)=f(x)\bigl(1+\varepsilon\sin(2\pi\ln x)\bigr)\ge0$. With $\ln x=u+k$
+  $$\int_0^\infty x^kf(x)\sin(2\pi\ln x)\,dx=\frac{e^{k^2/2}}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-u^2/2}\sin(2\pi u)\,du=0$$
+  for all integers $k\ge0$, since $e^{k\ln x-(\ln x)^2/2}=e^{k^2/2-u^2/2}$, the sine has the period $2\pi$, and the last function is odd. For $k=0$ this shows that $f_\varepsilon$ is a density. For the other $k$ it shows that all moments are the same for every $\varepsilon$. They are $e^{k^2/2}$. But the densities $f_\varepsilon$ are different.
+
+  *What is true*
+
+  For random variables with values in a bounded interval the moments determine the distribution, because every continuous function on it is a uniform limit of polynomials [[ana.integral.weierstrass]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: prob.limits.false-moments
+requires:
+- atom: prob.limits.false-moments
+  capability: read
+  reason: Test the claim on the exponential of a normal variable.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/FalseMoments.lean
+  declaration: Arche.Lessons.LimitTheorems.FalseMoments.counterexample
+  scope: The shifted logarithmic substitution and odd sine integral give the stated moments and normalization, and
+    distinct densities yield different distribution functions. The theorem bounded proves the compact-interval qualification
+    by polynomial approximation.

@@ -1,0 +1,22 @@
+id: mod.exact.sequence
+kind: definition
+cluster: mod-exact
+status: draft
+title: Exact sequences
+gist: A chain of linear maps is exact where the image of one map is exactly the kernel of the next.
+body: |-
+  Let $R$ be a ring with $1$. All modules are left $R$-modules, if nothing else is said. A sequence $A\xrightarrow{f}B\xrightarrow{g}C$ of linear maps is *exact at $B$* if $f(A)=\ker g$. A longer sequence is exact if it is exact at every module that has both a map to it and a map from it.
+
+  A *short exact sequence* is an exact sequence
+  $$0\to A\xrightarrow{f}B\xrightarrow{g}C\to0.$$
+  This says that $f$ is injective, $g$ is surjective, and $f(A)=\ker g$. So $C\cong B/f(A)$.
+
+  The *cokernel* of a linear map $f:A\to B$ is $\operatorname{coker}f=B/f(A)$. A diagram of maps *commutes* if any two ways along the arrows from one module to another give the same map.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.exact
+  capability: read
+  reason: Compare with the notion in the library.

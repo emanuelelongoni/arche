@@ -1,0 +1,37 @@
+id: x.nt.quadratic.four-variables.solution
+kind: solution
+cluster: nt-quadratic
+status: draft
+title: Even and odd exponents
+gist: One half of the form has values with even exponents only, and the other half with odd ones.
+body: |-
+  *The answer*
+
+  For $p=2$ the sum of four squares has the property.
+
+  *The argument*
+
+  *Step 1.* For odd $p$ there is only the zero solution. Let $(x,y)\ne(0,0)$, and let $p^k$ be the highest power of $p$ that divides both. After division by it one of $x,y$ is a unit, and $x^2-uy^2$ is not divisible by $p$, because $u$ is not a square modulo $p$. So the exponent of $p$ in $x^2-uy^2$ is $2k$. In the same way the exponent in $p(z^2-uw^2)$ is odd for $(z,w)\ne(0,0)$. So the two numbers are equal only if both are $0$, and then all variables are $0$.
+
+  *Step 2.* For $p=2$ the equation $x^2+y^2+z^2+w^2=0$ has only the zero solution. Otherwise there is a solution in $\mathbb Z_2$ in which some variable is odd. Modulo $8$ the squares are $0$, $1$ and $4$, and $1$ for odd numbers. The number of the odd variables must be $4$, since the sum is divisible by $4$. Then the sum is $4$ modulo $8$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.quadratic.four-variables
+requires:
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: Check the example for the prime two.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For odd $p$ there is only the zero solution.
+  title: Odd primes
+- id: s2
+  output: For $p=2$ the equation $x^2+y^2+z^2+w^2=0$ has only the zero solution.
+  title: The prime two

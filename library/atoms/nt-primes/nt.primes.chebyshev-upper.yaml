@@ -1,0 +1,18 @@
+id: nt.primes.chebyshev-upper
+kind: statement
+cluster: nt-primes
+status: draft
+title: The product of the primes up to n is at most a power of four
+gist: The primes cannot be too frequent, because a binomial coefficient has no room for them.
+body: |-
+  For every integer $n\ge0$,
+  $$\prod_{p\le n}p\le4^n,$$
+  where the product is over the primes $p\le n$. An empty product is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.primes.reciprocals
+  reason: That statement says that the primes are not too rare, and this one that they are not too frequent.

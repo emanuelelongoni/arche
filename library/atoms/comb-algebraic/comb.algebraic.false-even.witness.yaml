@@ -1,0 +1,29 @@
+id: comb.algebraic.false-even.witness
+kind: witness
+cluster: comb-algebraic
+status: draft
+title: Couples who do everything together
+gist: If the people come in pairs that always join together, all numbers are even.
+body: |-
+  Let the town consist of $k$ couples, so $n=2k$. For each set of couples form the club of all their members, including the empty club. All sizes and all intersections are even, and there are $2^k$ clubs. For $k=3$ these are $8$ clubs for $6$ people. For large $k$ the number $2^k$ is much larger than $2k$.
+
+  *What is true*
+
+  There are never more than $2^{\lfloor n/2\rfloor}$ such clubs [[comb.algebraic.eventown]]. So the town of couples is the extreme case.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.algebraic.false-even
+requires:
+- atom: comb.algebraic.false-even
+  capability: read
+  reason: Test the claim on a town of couples.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/Clubs.lean
+  declaration: Arche.Lessons.CountingAlgebra.Clubs.couples
+  scope: Unions of couples give 2^k distinct clubs on 2k people with even intersections including self-intersections,
+    attaining the Eventown bound. The proof checks k = 3 and bounds 2^k below by k² for k ≥ 4.

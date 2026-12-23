@@ -56,7 +56,7 @@ lemma YS (i : ℤ) : Y * S i = q i • (S i * Y) := by
   apply LinearMap.ext
   intro v
   ext ⟨k,n⟩
-  simp only [mul_apply_eq_comp,Yval,Sval,LinearMap.smul_apply,Finsupp.smul_apply,smul_eq_mul]
+  simp only [mul_apply_eq_comp,Yval,Sval,LinearMap.smul_apply,smul_apply,smul_eq_mul]
   rw [← mul_assoc, ← qa,add_sub_cancel]
 
 def low (n : ℕ) (v : V) := ∀ i k, n ≤ k → v (i,k) = 0
@@ -106,7 +106,7 @@ lemma bij : Function.Bijective Y := by
           ext ⟨j,k⟩
           by_cases h : i = j
           · subst j
-            simp only [Yval,Finsupp.add_apply,single_apply,Prod.mk.injEq,true_and,Nat.succ.injEq,mul_add]
+            simp only [Yval,add_apply,single_apply,Prod.mk.injEq,true_and,Nat.succ.injEq,mul_add]
             split_ifs <;> simp [mul_div_cancel₀ _ (qne _)]
           · simp [Yval,h]
         exact (Submodule.add_mem_iff_left _ (ih c)).mp ⟨_,e⟩
@@ -230,8 +230,8 @@ lemma simple (H : Submodule ℚ E)
 def levels (n : ℕ) : Submodule ℚ V where
   carrier := {v | low n v}
   zero_mem' := fun _ _ _ => rfl
-  add_mem' := fun {v w} hv hw i k h => by rw [Finsupp.add_apply,hv i k h,hw i k h,add_zero]
-  smul_mem' := fun c v hv i k h => by rw [Finsupp.smul_apply,hv i k h,smul_zero]
+  add_mem' := fun {v w} hv hw i k h => by rw [add_apply,hv i k h,hw i k h,add_zero]
+  smul_mem' := fun c v hv i k h => by rw [smul_apply,hv i k h,smul_zero]
 
 lemma levels_closed (n : ℕ) {u : E} (hu : u ∈ T) {v : V} (hv : v ∈ levels n) :
     u v ∈ levels n := by
@@ -324,7 +324,7 @@ lemma row (B : Submodule ℚ V) (st : ∀ u ∈ T, ∀ v ∈ B, u v ∈ B)
         have eq : S (j-i) (single (i,k) (v (i,k))) = single (j,k) (v (i,k)) := by
           ext ⟨b,t⟩
           simp only [Sval,single_apply,Prod.mk.injEq]
-          simp only [show i = b-(j-i) ↔ j = b by omega]
+          simp only [show b-(j-i) = i ↔ b = j by omega]
         rw [eq] at move
         simpa [← single_smul,smul_eq_mul,hi] using B.smul_mem (u (j,k) / v (i,k)) move
       apply below

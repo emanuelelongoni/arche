@@ -1,0 +1,29 @@
+id: prob.codes.false-rounding.witness
+kind: witness
+cluster: prob-codes
+status: draft
+title: One very likely sign
+gist: A rare sign gets a long word although there is only one other sign.
+body: |-
+  Let $p_1=\frac9{10}$ and $p_2=\frac1{10}$. The lengths in the claim are $1$ and $4$, because $\frac1{16}<\frac1{10}<\frac18$. The average is $\frac9{10}+\frac4{10}=\frac{13}{10}$. The code with the words $0$ and $1$ has the average $1$.
+
+  *What is true*
+
+  The average of the code with rounded lengths is less than $H+1$, where $H$ is the entropy [[prob.finite.source-coding]]. If all $p_i$ are powers of $\frac12$, it is a best code.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: prob.codes.false-rounding
+requires:
+- atom: prob.codes.false-rounding
+  capability: read
+  reason: Test the claim on two signs.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/FalseRounding.lean
+  declaration: Arche.Lessons.CodesAndInformation.FalseRounding.counterexample
+  scope: Checks the two logarithmic ceilings, prefix codes and costs of 13/10 and 1. The correction theorem proves
+    the strict entropy plus one bound and dyadic optimality.

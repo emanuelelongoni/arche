@@ -1,0 +1,20 @@
+id: ana.deriv.darboux
+kind: statement
+cluster: ana-derivative
+status: draft
+title: Darboux's theorem
+gist: A derivative need not be continuous, but it skips no value.
+body: Let $a<b$, let $f:[a,b]\to\mathbb R$ be differentiable at every point of $[a,b]$, and let $c$ lie between
+  $f'(a)$ and $f'(b)$. There is $x\in[a,b]$ with $f'(x)=c$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative at a point and at an end of an interval.
+relations:
+- relation: contrasts-with
+  target: ana.cont.intermediate
+  reason: There the function itself is continuous.

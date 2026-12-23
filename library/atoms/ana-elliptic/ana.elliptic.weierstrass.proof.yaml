@@ -1,0 +1,49 @@
+id: ana.elliptic.weierstrass.proof
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: Periodic up to a constant
+gist: The derivative is clearly periodic, and because the function is even the constants of integration are zero.
+body: |-
+  *The idea*
+
+  The subtracted constants destroy the symmetry of the sum. The derivative does not contain them.
+
+  *The argument*
+
+  *Step 1.* The sum $\sum_{\omega\ne0}\frac1{|\omega|^3}$ is finite, and the series for $\wp$ converges uniformly on each disc $|z|\le R$ if the finitely many members with $|\omega|\le2R$ are left out. For the first claim let $\delta>0$ be the smallest value of $|s\omega_1+t\omega_2|$ for real $s,t$ with $\max(|s|,|t|)=1$. There are $8k$ lattice points with $\max(|m|,|n|)=k$, and each has $|\omega|\ge k\delta$. So the sum is at most $\sum_k\frac{8k}{k^3\delta^3}$. For the second claim let $|z|\le R$ and $|\omega|>2R$. Then
+  $$\Bigl|\frac1{(z-\omega)^2}-\frac1{\omega^2}\Bigr|=\frac{|z||2\omega-z|}{|\omega|^2|z-\omega|^2}\le\frac{R\cdot\frac52|\omega|}{|\omega|^2\cdot\frac14|\omega|^2}=\frac{10R}{|\omega|^3}.$$
+  By [[ana.complex.morera]] $\wp$ is holomorphic outside $\Lambda$, has the poles described, and may be differentiated term by term. The substitution $\omega\to-\omega$ shows $\wp(-z)=\wp(z)$.
+
+  *Step 2.* The function is elliptic. The series for $\wp'$ shows $\wp'(z+\omega)=\wp'(z)$ for $\omega\in\Lambda$. So $\wp(z+\omega_i)-\wp(z)$ is a constant $c_i$, since $\mathbb C\setminus\Lambda$ is connected. For $z=-\frac{\omega_i}2$, which is not in $\Lambda$, we get $c_i=\wp\bigl(\frac{\omega_i}2\bigr)-\wp\bigl(-\frac{\omega_i}2\bigr)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.weierstrass
+requires:
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that the sum is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum $\sum_{\omega\ne0}\frac1{|\omega|^3}$ is finite, and the series for $\wp$ converges uniformly
+    on each disc $|z|\le R$ if the finitely many members with $|\omega|\le2R$ are left out.
+  title: Convergence
+- id: s2
+  output: The function is elliptic.
+  title: Periods
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/Weierstrass.lean
+  declaration: Arche.Lessons.Elliptic.Weierstrass.series
+  scope: Counts 8k points per square shell and uses a positive coordinate norm bound in place of the optimal minimum
+    to prove absolute and locally uniform convergence, then differentiates termwise and isolates each double pole.
+    Negation gives evenness, and reindexing the derivative followed by connectedness and evaluation at the two generator
+    half-periods gives periodicity away from the poles.

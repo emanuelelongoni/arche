@@ -1,0 +1,21 @@
+id: prob.graphs.clique
+kind: statement
+cluster: prob-graphs
+status: draft
+title: The largest complete part
+gist: In a random graph with probability one half the size of the largest complete part is one of two consecutive
+  numbers.
+body: |-
+  Let $\omega$ be the largest number of vertices in $G(n,\frac12)$ that are all joined to each other, and let $f(k)=\binom nk2^{-\binom k2}$ be the expected number of sets of $k$ such vertices. For $n\ge3$ let $k(n)$ be the largest $k\le n$ with $f(k)\ge\ln n$. Then
+  $$P\bigl(\omega=k(n)\text{ or }\omega=k(n)+1\bigr)\to1,\qquad\frac{k(n)}{2\log_2n}\to1.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know the model with independent edges.
+- atom: prob.finite.second-moment
+  capability: read
+  reason: Know the bound by the variance.

@@ -1,0 +1,51 @@
+id: mod.homological.polynomial.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Forget x and put it back
+gist: Every module over the polynomial ring is the cokernel of an injective map between two modules that come from
+  the smaller ring.
+body: |-
+  *The idea*
+
+  The elements of $S\otimes_RM$ are the polynomials $\sum x^i\otimes m_i$ with coefficients in $M$.
+
+  *The argument*
+
+  *Step 1.* The sequence $0\to S\otimes_RM\xrightarrow{\theta}S\otimes_RM\xrightarrow{\mu}M\to0$ with $\theta(s\otimes m)=sx\otimes m-s\otimes xm$ and $\mu(s\otimes m)=sm$ is exact. $\mu$ is surjective, and $\mu\theta=0$. If $u=\sum_{i\le d}x^i\otimes m_i$ with $m_d\ne0$, the coefficient of $x^{d+1}$ in $\theta(u)$ is $m_d$. So $\theta$ is injective. Modulo the image of $\theta$ we have $x^i\otimes m\equiv x^{i-1}\otimes xm\equiv\cdots\equiv1\otimes x^im$. So each $u$ is congruent to $1\otimes\mu(u)$, and if $\mu(u)=0$, $u$ is in the image.
+
+  *Step 2.* $\operatorname{pd}_SM\le\operatorname{pd}_RM+1$. Let $P_\bullet\to M$ be a projective resolution over $R$ of length $d$. As $S$ is a free $R$-module, $S\otimes_RP_\bullet$ is an exact resolution of $S\otimes_RM$, and its modules are projective over $S$. So $\operatorname{pd}_S(S\otimes_RM)\le d$. By [[mod.homological.dimension]] and the first step $\operatorname{pd}_SM\le d+1$.
+
+  *Step 3.* The claims for a field hold. Over $k$ every module is free, so its projective dimension is $0$. Adding the variables one after the other gives at most $n$. For the module $k$ use the Koszul resolution. All its maps have coefficients $\pm x_i$, and these act as $0$ on $k$. So all maps in $\operatorname{Hom}(K_\bullet,k)$ are $0$, and $\operatorname{Ext}^n(k,k)\cong k\ne0$. So there is no resolution of length $n-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.polynomial
+requires:
+- atom: mod.homological.dimension
+  capability: apply
+  reason: Bound the dimension of a quotient.
+- atom: mod.homological.koszul
+  capability: apply
+  reason: Compute Ext for the residue field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence $0\to S\otimes_RM\xrightarrow{\theta}S\otimes_RM\xrightarrow{\mu}M\to0$ with $\theta(s\otimes
+    m)=sx\otimes m-s\otimes xm$ and $\mu(s\otimes m)=sm$ is exact.
+  title: An exact sequence
+- id: s2
+  output: $\operatorname{pd}_SM\le\operatorname{pd}_RM+1$.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: The claims for a field hold.
+  title: Fields
+  after:
+  - s2

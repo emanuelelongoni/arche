@@ -1,0 +1,25 @@
+id: x.comb.order.monotone
+kind: problem
+cluster: comb-order
+status: draft
+title: Rising and falling once more
+gist: A sequence of numbers can be read as an ordered set.
+body: 'Use Dilworth''s theorem to prove: every sequence of $ab+1$ different real numbers, with $a,b\ge0$, has an
+  increasing subsequence of length $a+1$ or a decreasing one of length $b+1$.'
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.order.dilworth
+  capability: read
+  reason: Know the relation between chains and antichains.
+- atom: comb.ramsey.monotone
+  capability: read
+  reason: Know the statement to be proved.
+exercises:
+- atom: comb.order.dilworth
+  capability: recognise
+cue: named
+difficulty:
+- idea

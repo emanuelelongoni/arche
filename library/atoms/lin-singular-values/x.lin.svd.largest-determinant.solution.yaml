@@ -1,0 +1,59 @@
+id: x.lin.svd.largest-determinant.solution
+kind: solution
+cluster: lin-singular-values
+status: draft
+title: Perpendicular columns for four, divisibility for three
+gist: The bound by lengths is reached in size four, and in size three a parity argument improves it.
+body: |-
+  *The answer*
+
+  (a) The bound $16$ is reached by a matrix with perpendicular columns. (b) For $n=3$ the determinant of a matrix with entries $1$ and $-1$ is a multiple of $4$ and smaller than $6$.
+
+  *The argument*
+
+  *Step 1.* For $n=4$ the largest determinant is $16$. Each column has length at most $2$, so $|\det A|\le2^4$ by [[lin.svd.hadamard]]. The columns of
+  $$\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}$$
+  are perpendicular to each other and have length $2$. So the determinant is $16$ or $-16$. If it is $-16$, exchange two rows.
+
+  *Step 2.* For every $n$ the largest determinant is reached by a matrix whose entries are all $1$ or $-1$. A largest value exists, because the set of these matrices is compact. As a function of one entry, with the others fixed, the determinant has the form $c+dx$. So replacing $x$ by $1$ or by $-1$ does not make it smaller. Do this for one entry after the other.
+
+  *Step 3.* For $n=3$ the largest determinant is $4$. Let all entries be $1$ or $-1$. Add the first row to the other two. This does not change the determinant, and all entries of the two new rows are $0$, $2$ or $-2$. So the determinant is a multiple of $4$. By [[lin.svd.hadamard]] it is at most $(\sqrt3)^3<6$. Hence it is at most $4$. The matrix
+  $$\begin{pmatrix}1&1&1\\1&-1&1\\1&1&-1\end{pmatrix}$$
+  has the determinant $1\cdot0-1\cdot(-2)+1\cdot2=4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.svd.largest-determinant
+requires:
+- atom: lin.svd.hadamard
+  capability: apply
+  reason: Bound the determinant for $n=4$ and $n=3$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=4$ the largest determinant is $16$.
+  title: Size four
+- id: s2
+  output: For every $n$ the largest determinant is reached by a matrix whose entries are all $1$ or $-1$.
+  title: Only entries 1 and −1 matter
+- id: s3
+  output: For $n=3$ the largest determinant is $4$.
+  title: Size three
+  after:
+  - s2
+hypotheses:
+- hypothesis: All entries lie between $-1$ and $1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/SingularValues/Hadamard.lean
+  declaration: Arche.Lessons.SingularValues.Hadamard.largest
+  scope: Proves the maxima 16 and 4 by the displayed matrices and Hadamard bounds. Compactness and successive affine
+    endpoint choices give a sign maximizer in every size, and adding the first row to the other two gives divisibility
+    by four in size three.

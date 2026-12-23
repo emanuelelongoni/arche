@@ -1,0 +1,18 @@
+id: nt.approx.dirichlet
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Dirichlet's approximation theorem
+gist: Among the first N multiples of a number, one comes very close to an integer.
+body: |-
+  Let $\alpha$ be a real number and $N\ge1$ an integer. There are integers $p$ and $q$ with $1\le q\le N$ and
+  $$|q\alpha-p|\le\frac1{N+1}.$$
+  So $\Bigl|\alpha-\dfrac pq\Bigr|\le\dfrac1{q(N+1)}<\dfrac1{q^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Work with integers and fractions.

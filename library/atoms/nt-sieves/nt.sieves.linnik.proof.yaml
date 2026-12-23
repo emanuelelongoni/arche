@@ -1,0 +1,53 @@
+id: nt.sieves.linnik.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Smooth numbers are residues
+gist: For an exceptional prime all numbers with small prime factors are residues, so they avoid half of the classes,
+  but there are many such numbers.
+body: |-
+  *The idea*
+
+  If all primes up to $N^\varepsilon$ are residues modulo $p$, so are all products of such primes.
+
+  *The argument*
+
+  Let $x=N^2$. It is enough to consider $\varepsilon=\frac2k$ with an integer $k\ge2$, since a smaller $\varepsilon$ gives a stronger statement. Let $Z$ be the set of the $n\le x$ all of whose prime divisors are at most $x^{1/k}=N^\varepsilon$.
+
+  *Step 1.* If there are $E$ odd primes $p\le N$ with $n(p)>N^\varepsilon$, then $E\le\frac{2(\pi+1)x}{|Z|}$. For such a prime $p$ all primes up to $N^\varepsilon$ are residues modulo $p$, and $p>n(p)>N^\varepsilon$. So all elements of $Z$ are residues, and $Z$ avoids the $\nu(p)=\frac{p-1}2$ classes of the nonresidues. We have $\frac{\nu(p)}{p-\nu(p)}=\frac{p-1}{p+1}\ge\frac12$. In [[nt.sieves.large-arithmetic]] take $Q=N$, and $\nu(p)=0$ for the other primes. Then $L\ge\frac E2$ and $|Z|\le\frac{(\pi+1)x}L$.
+
+  *Step 2.* There is $c>0$ that depends only on $k$ with $|Z|\ge cx$ for all large $x$. Let $\eta=\frac1k$, and consider the products $n=p_1p_2\cdots p_km$ with primes $x^{\eta-\eta^2}<p_i\le x^\eta$ and $1\le m\le\frac x{p_1\cdots p_k}$. Then $m\le x^{1-k(\eta-\eta^2)}=x^\eta$. So $n\in Z$. A number $n\le x$ has at most $\frac1{\eta-\eta^2}\le2k$ prime factors greater than $x^{\eta-\eta^2}$. So it arises at most $(2k)^k$ times. As $p_1\cdots p_k\le x$, the number of possible $m$ is at least $\frac x{2p_1\cdots p_k}$. So
+  $$(2k)^k|Z|\ge\frac x2\Bigl(\sum_{x^{\eta-\eta^2}<p\le x^\eta}\frac1p\Bigr)^k,$$
+  and by [[nt.analytic.mertens]] the sum tends to $\ln\frac\eta{\eta-\eta^2}=\ln\frac1{1-\eta}>0$.
+
+  *Step 3.* The theorem holds. For large $N$ the first two steps give $E\le\frac{2(\pi+1)}c$. For the finitely many other $N$ we have $E\le N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.linnik
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: apply
+  reason: Compare the number of exceptional primes with a set that avoids classes.
+- atom: nt.analytic.mertens
+  capability: apply
+  reason: Show that a positive share of the numbers has only small prime factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are $E$ odd primes $p\le N$ with $n(p)>N^\varepsilon$, then $E\le\frac{2(\pi+1)x}{|Z|}$.
+  title: Exceptional primes
+- id: s2
+  output: There is $c>0$ that depends only on $k$ with $|Z|\ge cx$ for all large $x$.
+  title: Many smooth numbers
+- id: s3
+  output: The theorem holds.
+  title: The end
+  after:
+  - s1
+  - s2

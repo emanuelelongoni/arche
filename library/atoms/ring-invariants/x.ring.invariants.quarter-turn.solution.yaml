@@ -1,0 +1,46 @@
+id: x.ring.invariants.quarter-turn.solution
+kind: solution
+cluster: ring-invariants
+status: draft
+title: Two free generators and one more
+gist: The series shows that two invariants of degrees two and four and one more of degree four are enough.
+body: |-
+  *The answer*
+
+  With $a=x^2+y^2$, $b=x^2y^2$ and $c=xy(x^2-y^2)$ the ring is $\mathbb C[a,b,c]$, and $c^2=b(a^2-4b)$. The series is $\frac{1+t^4}{(1-t^2)(1-t^4)}$.
+
+  *The argument*
+
+  *Step 1.* The series is as claimed. The eigenvalues are $1,1$ for the identity, $-1,-1$ for the half turn and $i,-i$ for the two quarter turns. So the series is
+  $$\frac14\Bigl(\frac1{(1-t)^2}+\frac1{(1+t)^2}+\frac2{1+t^2}\Bigr)=\frac12\Bigl(\frac{1+t^2}{(1-t^2)^2}+\frac1{1+t^2}\Bigr)=\frac{1+t^4}{(1-t^2)^2(1+t^2)}.$$
+
+  *Step 2.* The ring is $\mathbb C[a,b]+c\,\mathbb C[a,b]$. The three polynomials are invariant, and the relation holds since $(x^2-y^2)^2=a^2-4b$. The polynomials $a$ and $b$ are algebraically independent, because they are the elementary symmetric polynomials of $x^2$ and $y^2$. The sum is direct, because $c$ changes its sign when $x$ and $y$ are exchanged, and $a$ and $b$ do not. So the dimensions in this subspace have the series $\frac{1+t^4}{(1-t^2)(1-t^4)}$. By the first step it is the whole ring. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.invariants.quarter-turn
+requires:
+- atom: ring.invariants.molien
+  capability: apply
+  reason: Count the invariants of each degree.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series is as claimed.
+  title: The series
+- id: s2
+  output: The ring is $\mathbb C[a,b]+c\,\mathbb C[a,b]$.
+  title: The generators
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Invariants/QuarterTurn.lean
+  declaration: Arche.Lessons.Invariants.QuarterTurn.solution
+  scope: The two summands, algebraic independence, relation and formal series follow by a graded dimension comparison.
+    The eigenvalue count is proved directly alongside the cleared Molien identity, and distinct degrees after dehomogenization
+    prove independence of the graded basis.

@@ -1,0 +1,47 @@
+id: geo.lattice.gauss-circle.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: A square around each point
+gist: Unit squares around the counted points form a figure between a slightly smaller and a slightly larger disc.
+body: |-
+  *The idea*
+
+  Put a unit square around each counted point. The total area of the squares is $N(r)$.
+
+  *The argument*
+
+  Let $F$ be the union of the squares $[x-\frac12,x+\frac12)\times[y-\frac12,y+\frac12)$ around the counted points. They do not overlap, so the area of $F$ is $N(r)$. The points of a square have at most the distance $\delta=\frac{\sqrt2}2$ from its centre.
+
+  *Step 1.* We have $N(r)\le\pi(r+\delta)^2=\pi r^2+\sqrt2\,\pi r+\frac\pi2$. The figure $F$ is contained in the disc of radius $r+\delta$.
+
+  *Step 2.* We have $N(r)\ge\pi r^2-\sqrt2\,\pi r-\frac\pi2$. If $r\ge\delta$, the disc of radius $r-\delta$ is contained in $F$: each of its points lies in the square around some integer point, whose distance from $0$ is at most $r$. So $N(r)\ge\pi(r-\delta)^2=\pi r^2-\sqrt2\,\pi r+\frac\pi2$. If $r<\delta$, then $\pi r^2<\frac\pi2$, and the right side is negative. $\blacksquare$
+
+  *Remarks*
+
+  The true size of the error is not known. It is at most of the order $r^{0.63}$, and it is believed that every exponent larger than $\frac12$ is enough.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.gauss-circle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $N(r)\le\pi(r+\delta)^2=\pi r^2+\sqrt2\,\pi r+\frac\pi2$.
+  title: The upper bound
+- id: s2
+  output: We have $N(r)\ge\pi r^2-\sqrt2\,\pi r-\frac\pi2$.
+  title: The lower bound
+lean:
+  path: lean/Arche/Lessons/LatticePoints/GaussCircle.lean
+  declaration: Arche.Lessons.LatticePoints.GaussCircle.gauss
+  scope: Counts integer pairs in the closed complex disc by the Lebesgue area of disjoint half-open unit squares.
+    The two disc inclusions and the small-radius case give the stated absolute error for every nonnegative real
+    radius.

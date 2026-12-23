@@ -1,0 +1,29 @@
+id: mod.homological.false-finite.witness
+kind: witness
+cluster: mod-homological
+status: draft
+title: Integers modulo four
+gist: Over the integers modulo four the module with two elements needs a resolution that repeats for ever.
+body: |-
+  Let $R=\mathbb Z/4$ and $M=\mathbb Z/2$, with $R$ acting through the reduction modulo $2$. The kernel of $R\to M$ is $2R=\{0,2\}$, and this is also the kernel and the image of the multiplication by $2$ on $R$. So
+  $$\cdots\xrightarrow{2}R\xrightarrow{2}R\xrightarrow{2}R\to M\to0$$
+  is a free resolution. After $-\otimes M$ all modules are $\mathbb Z/2$, and all maps are $0$. So $\operatorname{Tor}_n(M,M)\cong\mathbb Z/2\ne0$ for all $n\ge0$. A resolution of the length $m$ would give $\operatorname{Tor}_n(M,M)=0$ for $n>m$.
+
+  *What is true*
+
+  Over a principal ideal domain there are always resolutions of length $1$, and over a polynomial ring in $n$ variables over a field there are resolutions of length $n$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: mod.homological.false-finite
+requires:
+- atom: mod.homological.false-finite
+  capability: read
+  reason: Test the claim on a ring with four elements.
+- atom: mod.homological.lifting
+  capability: apply
+  reason: Know that Tor does not depend on the resolution.
+parts:
+- id: what-is-true
+  title: What is true

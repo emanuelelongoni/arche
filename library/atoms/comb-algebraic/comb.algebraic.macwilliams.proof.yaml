@@ -1,0 +1,61 @@
+id: comb.algebraic.macwilliams.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Poisson summation for a code
+gist: The function that counts weights is a product over the coordinates, and so is its transform.
+body: |-
+  *The idea*
+
+  Whether $y$ lies in $C^\perp$ can be tested by adding a character over $C$. Exchange the sums. The inner sum splits into a product over the $n$ coordinates.
+
+  *The argument*
+
+  By [[grp.abelian.character-extension]] the additive group of $F$ has a character $\psi$ that is not $1$ everywhere. For $a\ne0$ in $F$ the character $u\mapsto\psi(au)$ is not $1$ everywhere either.
+
+  *Step 1.* For $y\in F^n$ the sum of $\psi(x\cdot y)$ over $x\in C$ is $|C|$ if $y\in C^\perp$, and $0$ otherwise. The map $x\mapsto\psi(x\cdot y)$ is a character of the additive group of $C$. If $y\notin C^\perp$, the numbers $x\cdot y$ take all values in $F$, because $C$ is a linear subspace. So the character is not $1$ everywhere. Use [[grp.abelian.orthogonality-relations]].
+
+  *Step 2.* For $x\in F^n$
+  $$\sum_{y\in F^n}\psi(x\cdot y)s^{n-\operatorname{wt}(y)}t^{\operatorname{wt}(y)}=(s+(q-1)t)^{n-\operatorname{wt}(x)}(s-t)^{\operatorname{wt}(x)}.$$
+  Let $g(0)=s$ and $g(u)=t$ for $u\ne0$. The left side is the product over $i$ of the sums $\sum_{u\in F}\psi(x_iu)g(u)$. For $x_i=0$ such a sum is $s+(q-1)t$. For $x_i\ne0$ it is $s-t$, because the sum of $\psi(x_iu)$ over all $u\ne0$ is $-1$.
+
+  *Step 3.* The identity holds. Add the equation of the second step over all $x\in C$. The right side becomes $W_C(s+(q-1)t,s-t)$. On the left exchange the sums and use the first step. This gives $|C|\,W_{C^\perp}(s,t)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.macwilliams
+requires:
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Find a nontrivial character of the additive group of the field.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Sum characters over a group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $y\in F^n$ the sum of $\psi(x\cdot y)$ over $x\in C$ is $|C|$ if $y\in C^\perp$, and $0$ otherwise.
+  title: A sum over the code
+- id: s2
+  output: For $x\in F^n$ $\sum_{y\in F^n}\psi(x\cdot y)s^{n-\operatorname{wt}(y)}t^{\operatorname{wt}(y)}=(s+(q-1)t)^{n-\operatorname{wt}(x)}(s-t)^{\operatorname{wt}(x)}$.
+  title: One coordinate at a time
+- id: s3
+  output: The identity holds.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $C$ is a linear subspace.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/MacWilliams.lean
+  declaration: Arche.Lessons.CountingAlgebra.MacWilliams.identity
+  scope: The complex weight-enumerator identity follows by additive character orthogonality on the subspace, a coordinatewise
+    product and exchange of sums. Translation by a word with dot product one proves the vanishing character sum.

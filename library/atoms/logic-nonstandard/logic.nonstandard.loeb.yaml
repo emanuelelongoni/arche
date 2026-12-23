@@ -1,0 +1,24 @@
+id: logic.nonstandard.loeb
+kind: statement
+cluster: logic-nonstandard
+status: draft
+title: Counting gives Lebesgue measure
+gist: The share of points in an infinitely fine finite grid, rounded to a real number, is a measure, and rounding
+  the points turns it into the length on the unit interval.
+body: |-
+  Let $H\in{}^*\mathbb N$ be infinite, and $\Omega=\{1,2,\ldots,H\}\subseteq{}^*\mathbb N$. For an internal $A=[A_n]\subseteq\Omega=[\Omega_n]$ let $|A|=[|A_n|]\in{}^*\mathbb N$ be its number of elements, and $P(A)=\operatorname{st}\bigl(\frac{|A|}H\bigr)$.
+
+  (a) (Loeb) The internal subsets of $\Omega$ form an algebra of sets, and $P$ extends to a measure on the $\sigma$-algebra that they generate.
+
+  (b) Let $\pi:\Omega\to[0,1]$, $\pi(k)=\operatorname{st}\bigl(\frac kH\bigr)$. For each Borel set $B\subseteq[0,1]$ the set $\pi^{-1}(B)$ is in this $\sigma$-algebra, and $P(\pi^{-1}(B))$ is the Lebesgue measure of $B$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.nonstandard.internal
+  capability: read
+  reason: Know internal sets.
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know how to extend a measure.

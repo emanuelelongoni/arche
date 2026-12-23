@@ -1,0 +1,58 @@
+id: comb.order.dilworth.proof-by-matchings
+kind: proof
+cluster: comb-order
+status: draft
+title: Links of chains as edges
+gist: Two copies of the set, joined by the order, turn chains into matchings and antichains into covers.
+body: |-
+  *The idea*
+
+  A covering by chains is known if for each element the next one in its chain is known. Such links are independent edges in a bipartite graph. The more links there are, the fewer chains are needed.
+
+  *The argument*
+
+  Let $n=|P|$. Take two copies $P_0$ and $P_1$ of $P$, and join $x$ in $P_0$ with $y$ in $P_1$ if $x<y$.
+
+  *Step 1.* From $m$ independent edges one gets a covering of $P$ by $n-m$ disjoint chains. An edge from $x$ to $y$ says that $y$ comes directly after $x$. Since the edges are independent, every element has at most one successor and one predecessor. As $x<y$ along each edge, there are no closed circles. So the elements are divided into chains. Each edge reduces the number of chains by one, beginning with $n$ single elements.
+
+  *Step 2.* From a cover with $m$ elements one gets an antichain with at least $n-m$ elements. Take the $x\in P$ of which neither copy lies in the cover. There are at least $n-m$ of them. If $x<y$ held for two of them, the edge from $x$ to $y$ would not be covered.
+
+  *Step 3.* The claim holds. By [[comb.order.konig]] there are $m$ independent edges and a cover with $m$ elements for the same $m$. So there are $n-m$ chains that cover $P$ and an antichain with at least $n-m$ elements. An antichain never has more elements than there are chains in a covering. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.dilworth
+requires:
+- atom: comb.order.konig
+  capability: apply
+  reason: Compare independent edges and covers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From $m$ independent edges one gets a covering of $P$ by $n-m$ disjoint chains.
+  title: From edges to chains
+- id: s2
+  output: From a cover with $m$ elements one gets an antichain with at least $n-m$ elements.
+  title: From a cover to an antichain
+- id: s3
+  output: The claim holds.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $P$ is finite.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matchings/Dilworth.lean
+  declaration: Arche.Lessons.Matchings.Dilworth.byMatching
+  scope: For a finite poset, König’s matching on two copies gives chains rooted at vertices without predecessors,
+    and the uncovered copies give an antichain. The two counts prove equality of the extrema even for overlapping
+    covers.

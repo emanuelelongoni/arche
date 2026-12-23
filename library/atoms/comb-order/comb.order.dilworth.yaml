@@ -1,0 +1,21 @@
+id: comb.order.dilworth
+kind: statement
+cluster: comb-order
+status: draft
+title: Dilworth's theorem
+gist: The least number of chains that cover an ordered set equals the size of its largest antichain.
+body: Let $P$ be a finite partially ordered set. A *chain* is a subset in which any two elements are comparable.
+  An *antichain* is a subset in which no two different elements are comparable. The least number of chains whose
+  union is $P$ equals the largest number of elements of an antichain.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.order.height-and-levels
+  capability: read
+  reason: Know chains, antichains and the covering by antichains.
+relations:
+- relation: contrasts-with
+  target: grp.order.height-and-levels
+  reason: There the roles of chains and antichains are exchanged, and the proof is much easier.

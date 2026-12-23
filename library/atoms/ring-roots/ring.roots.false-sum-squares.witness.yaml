@@ -1,0 +1,35 @@
+id: ring.roots.false-sum-squares.witness
+kind: witness
+cluster: ring-roots
+status: draft
+title: Motzkin's polynomial
+gist: The inequality of the means shows that the polynomial has no negative values, and one coefficient shows that
+  it is no sum of squares.
+body: |-
+  Let $f=x^4y^2+x^2y^4+1-3x^2y^2$. The arithmetic mean of the numbers $x^4y^2$, $x^2y^4$ and $1$ is at least their geometric mean $x^2y^2$. So $f\ge0$.
+
+  Suppose $f=\sum h_i^2$. The parts of the highest degree of the $h_i^2$ cannot cancel. So each $h_i$ has at most the degree $3$. As $f$ contains no $x^6$, no $h_i$ contains $x^3$. The coefficient of $x^4$ in $\sum h_i^2$ is now the sum of the squares of the coefficients of $x^2$. As $f$ contains no $x^4$, no $h_i$ contains $x^2$. For the same reason no $h_i$ contains $x$, since $f$ contains no $x^2$. The same holds for $y^3$, $y^2$ and $y$. So
+  $$h_i=a_i+b_ixy+c_ix^2y+d_ixy^2.$$
+  The coefficient of $x^2y^2$ in $\sum h_i^2$ is $\sum b_i^2\ge0$. But in $f$ it is $-3$.
+
+  *What is true*
+
+  By a theorem of Artin, which is not proved here, every such polynomial is a sum of squares of quotients of polynomials.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ring.roots.false-sum-squares
+requires:
+- atom: ring.roots.false-sum-squares
+  capability: read
+  reason: Test the claim on a polynomial of degree six.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/Motzkin.lean
+  declaration: Arche.Lessons.PolynomialRoots.Motzkin.motzkin
+  scope: Equal-weight AM–GM gives nonnegativity, and coefficient convolution excludes every finite polynomial sum
+    of squares by the highest degree, pure powers and mixed coefficient. The separate remark about Artin’s rational-function
+    theorem is outside the witness.

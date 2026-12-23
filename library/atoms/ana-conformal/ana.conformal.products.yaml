@@ -1,0 +1,19 @@
+id: ana.conformal.products
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Infinite products
+gist: A product of functions near one converges if the deviations from one can be summed.
+body: Let $U\subseteq\mathbb C$ be open, and let $f_1,f_2,\ldots$ be holomorphic on $U$ such that for each closed
+  disc $K\subseteq U$ there are numbers $M_n$ with $|f_n|\le M_n$ on $K$ and $\sum M_n<\infty$. Then the products
+  $\prod_{n\le N}(1+f_n)$ converge uniformly on each closed disc in $U$ to a holomorphic function $F$. We have $F(a)=0$
+  exactly if $1+f_n(a)=0$ for some $n$. If $U$ is connected and no factor is the constant $0$, the order of a zero
+  of $F$ is the sum of its orders for the factors.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.morera
+  capability: read
+  reason: Know uniform limits of holomorphic functions.

@@ -1,0 +1,20 @@
+id: ana.approx.chebyshev
+kind: statement
+cluster: ana-approximation
+status: draft
+title: The polynomial with the smallest size
+gist: Among all polynomials with leading coefficient one a multiple of Chebyshev's polynomial stays closest to zero.
+body: |-
+  For $n\ge0$ there is exactly one polynomial $T_n$ with $T_n(\cos\varphi)=\cos n\varphi$ for all $\varphi$. For $n\ge1$ it has the degree $n$ and the leading coefficient $2^{n-1}$.
+
+  Let $n\ge1$. Every polynomial $p$ of degree $n$ with the leading coefficient $1$ satisfies
+  $$\max_{-1\le x\le1}|p(x)|\ge2^{1-n},$$
+  with equality only for $p=2^{1-n}T_n$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.interpolation
+  capability: read
+  reason: See where the size of such a polynomial matters.

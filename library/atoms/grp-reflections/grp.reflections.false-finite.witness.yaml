@@ -1,0 +1,33 @@
+id: grp.reflections.false-finite.witness
+kind: witness
+cluster: grp-reflections
+status: draft
+title: An angle that never closes
+gist: The product of the reflections is a rotation by twice the angle between the lines, and this angle may be irrational.
+body: |-
+  Let the angle between the two lines be $\theta=\pi(\sqrt2-1)$. By [[grp.linear.rotation-reflection-rules]] the product $st$ is a rotation by $2\theta$ or $-2\theta$. Its $k$-th power is the identity only if $2k\theta$ is a multiple of $2\pi$, so only if $k(\sqrt2-1)$ is an integer. For $k\ge1$ this is impossible. So $st$ has infinite order.
+
+  *What is true*
+
+  The group is finite exactly if the angle is a rational multiple of $\pi$. If $\theta=\frac{\pi a}m$ with coprime integers $a$ and $m\ge1$, the product has the order $m$ and the group has $2m$ elements. For two simple roots of a finite reflection group the angle between the mirrors is $\frac\pi m$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.reflections.false-finite
+requires:
+- atom: grp.reflections.false-finite
+  capability: read
+  reason: Test the claim on two lines with a strange angle.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Multiply two reflections.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Reflections/Infinite.lean
+  declaration: Arche.Lessons.Reflections.Infinite.witness
+  scope: In angular coordinates modulo one turn, two reflections give translation by the directed mirror separation
+    divided by π, with infinite order at √2 and the rational orders and group sizes by two cosets. The auxiliary
+    simpleAngle uses the simple-root sign property in the rank-two section as input.

@@ -1,0 +1,26 @@
+id: x.top.sheaves.twisted
+kind: problem
+cluster: top-sheaves
+status: draft
+title: Two lines over the circle
+gist: Compare the cohomology of the circle for constant numbers and for numbers that change their sign after one
+  turn.
+body: Let $X$ be the circle with a cover $\mathcal U$ by three open arcs $U_1,U_2,U_3$ that meet in pairs in arcs
+  and have no common point. Let $F$ be a sheaf such that $F(U_i)\cong\mathbb Z$ and $F(U_i\cap U_j)\cong\mathbb
+  Z$ for $i\ne j$, where all restrictions are the identity of $\mathbb Z$ except the one from $U_1$ to $U_3\cap
+  U_1$, which is $-1$. Compute $\check H^0$ and $\check H^1$ of $F$, and compare with the constant sheaf $\mathbb
+  Z_X$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: Know how to compute with a cover.
+exercises:
+- atom: top.sheaves.cech
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -1,0 +1,56 @@
+id: set.size.hartogs.proof
+kind: proof
+cluster: set-size
+status: draft
+title: All well-orderings of parts of the set
+gist: Collect the well-orderings of all subsets, and this collection is itself longer than each of them.
+body: |-
+  *The idea*
+
+  Let $W$ be the collection of all lengths of well-orderings on subsets of $X$. It is well-ordered by comparing lengths. If it fitted into $X$, its own length would be among its members. Then it would be as long as a proper initial part of itself.
+
+  *The argument*
+
+  We use three facts about well-ordered sets. Of two of them, one is isomorphic to an initial part of the other. No well-ordered set is isomorphic to a proper initial part of itself. In a well-ordered set $A$ each $a$ determines the proper initial part of all elements before $a$, and every proper initial part has this form.
+
+  *Step 1.* Let $W$ be the set of isomorphism classes of pairs $(A,\le)$ with $A\subseteq X$ and a well-ordering $\le$ of $A$; it is well-ordered by the relation "isomorphic to an initial part", and for the class $w$ of $(A,\le)$ the set of all $v<w$ is isomorphic to $A$. By the third fact the classes $v<w$ correspond to the elements of $A$, and the order agrees. In a nonempty subset of $W$ take a member $w$. If it is not the least one, the smaller members of the subset correspond to a nonempty subset of $A$, which has a least element.
+
+  *Step 2.* There is no injective map $W\to X$. Such a map would carry the order of $W$ to a well-ordering of a subset of $X$. Let $w\in W$ be its class. By the first step $W$ would be isomorphic to the set of all $v<w$, which is a proper initial part of $W$. This is impossible.
+
+  *Step 3.* Part (b) holds. Let $W$ belong to $X$ as in (a). By assumption there is an injective map $X\to W$. It carries the order of $W$ back to a well-ordering of $X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.hartogs
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $W$ be the set of isomorphism classes of pairs $(A,\le)$ with $A\subseteq X$ and a well-ordering $\le$
+    of $A$; it is well-ordered by the relation "isomorphic to an initial part", and for the class $w$ of $(A,\le)$
+    the set of all $v<w$ is isomorphic to $A$.
+  title: The collection is well-ordered
+- id: s2
+  output: There is no injective map $W\to X$.
+  title: It does not fit into the set
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Comparability gives well-orderings
+  after:
+  - s2
+hypotheses:
+- hypothesis: Any two sets are comparable, in part (b).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Hartogs.lean
+  declaration: Arche.Lessons.InfiniteSets.Hartogs.both
+  scope: The order types of well-ordered subsets form a well-order that cannot embed into the original set, since
+    it would be its own proper initial segment. Comparability then gives a well-order by pullback, but freedom from
+    choice is not certified.

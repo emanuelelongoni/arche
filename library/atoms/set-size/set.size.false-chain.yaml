@@ -1,0 +1,17 @@
+id: set.size.false-chain
+kind: refuted-claim
+cluster: set-size
+status: draft
+title: Is every growing family of sets of numbers countable?
+gist: In a chain of subsets of the natural numbers, each step should use up at least one number.
+body: Let $\mathcal C$ be a set of subsets of $\mathbb N$ such that $A\subseteq B$ or $B\subseteq A$ for any two
+  members $A$ and $B$. Then $\mathcal C$ is countable, because each larger set contains a new number, and there
+  are only countably many numbers.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: Know what a countable set is.

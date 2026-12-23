@@ -1,0 +1,23 @@
+id: ana.measure.continuity
+kind: statement
+cluster: ana-measure
+status: draft
+title: Limits of sets
+gist: The measure of an increasing union is the limit of the measures, and for decreasing sets one of them must
+  have finite measure.
+body: |-
+  Let $\mu$ be a measure and $A_1,A_2,\ldots$ measurable.
+
+  (a) If $A_1\subseteq A_2\subseteq\cdots$, then $\mu(\bigcup A_n)=\lim\mu(A_n)$.
+
+  (b) If $A_1\supseteq A_2\supseteq\cdots$ and $\mu(A_1)<\infty$, then $\mu(\bigcap A_n)=\lim\mu(A_n)$.
+
+  (c) Always $\mu(\bigcup A_n)\le\sum\mu(A_n)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know what a measure is.

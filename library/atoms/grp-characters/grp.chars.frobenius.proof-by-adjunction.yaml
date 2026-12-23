@@ -1,0 +1,47 @@
+id: grp.chars.frobenius.proof-by-adjunction
+kind: proof
+cluster: grp-characters
+status: draft
+title: Evaluate at the identity
+gist: A map into the functions on the group is the same as its value at one point.
+body: |-
+  *The idea*
+
+  Let $T$ map each $v\in V$ to a function $T(v)$ on $G$. If $T$ commutes with $G$, then $T(v)(g)=T(gv)(e)$. So the values at $e$ determine everything.
+
+  *The argument*
+
+  *Step 1.* The space $\operatorname{Hom}_G(V,\operatorname{Ind}W)$ is isomorphic to $\operatorname{Hom}_H(\operatorname{Res}V,W)$. Send $T$ to the map $S(v)=T(v)(e)$. It commutes with $h\in H$, because $S(hv)=(h\cdot T(v))(e)=T(v)(h)=h\cdot T(v)(e)$. Conversely send $S$ to the map $T$ with $T(v)(g)=S(gv)$. The function $T(v)$ lies in $\operatorname{Ind}W$, since $S(hgv)=h\cdot S(gv)$. And $T$ commutes with $x\in G$, since $T(xv)(g)=S(gxv)=T(v)(gx)$. The two assignments are inverse to each other, because $T(v)(g)=(g\cdot T(v))(e)=T(gv)(e)$.
+
+  *Step 2.* The formula holds. Decompose two representations $X$ and $Y$ of a finite group into irreducible ones, with multiplicities $m_i$ and $n_i$. By [[grp.extensions.schur-lemma]] the space of homomorphisms from $X$ to $Y$ has the dimension $\sum m_in_i$. By [[grp.extensions.character-determines-representation]] this is $\langle\chi_X,\chi_Y\rangle$. Apply this on both sides of the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.frobenius
+requires:
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Read an inner product as a number of maps.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Count the maps between irreducible parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $\operatorname{Hom}_G(V,\operatorname{Ind}W)$ is isomorphic to $\operatorname{Hom}_H(\operatorname{Res}V,W)$.
+  title: A bijection between maps
+- id: s2
+  output: The formula holds.
+  title: Dimensions
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Characters/Frobenius.lean
+  declaration: Arche.Lessons.Characters.Frobenius.byAdj
+  scope: Evaluation at the identity and S(gv) give inverse linear maps. The dimension calculation splits both representations
+    into simple summands and uses Schur and orthogonality on each pair, counting multiplicities by individual copies.

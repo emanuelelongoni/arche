@@ -1,0 +1,67 @@
+id: prob.finite.polya.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Count the visits
+gist: Returning surely means returning infinitely often, so add up the probabilities of being at home.
+body: |-
+  *The idea*
+
+  The expected number of visits to $0$ is $\sum u_n$. If a return is certain, there are infinitely many. If not, the number of visits is finite on average. So one has to estimate $u_n$. At odd times it is $0$, and $u_{2n}$ is about $n^{-d/2}$ up to a constant factor, and the sum of these numbers is finite only for $d\ge3$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n\ge1$ we have $u_n=f_1u_{n-1}+f_2u_{n-2}+\cdots+f_nu_0$, by the time of the first return. For $0\le s<1$ let $U(s)=\sum u_ns^n$ and $F(s)=\sum f_ns^n$. Then $U(s)=1+F(s)U(s)$, so $U(s)=\frac1{1-F(s)}$. For $s\to1$ the functions tend to $\sum u_n$ and to $F$, because the coefficients are not negative. So $\sum u_n=\infty$ exactly for $F=1$.
+
+  *Step 2.* For $d=1$ we have $F=1$. Here $u_{2n}=a_n$ with $a_n=\binom{2n}n4^{-n}$. We have $\frac{a_{n+1}^2}{a_n^2}=\frac{(2n+1)^2}{(2n+2)^2}\ge\frac n{n+1}$, so $na_n^2$ does not decrease, and $a_1^2=\frac14$. So $a_n\ge\frac1{2\sqrt n}$ for $n\ge1$, and $\sum a_n=\infty$.
+
+  *Step 3.* For $d=2$ we have $F=1$. Consider the sum and the difference of the two coordinates. In each step both change by $1$ or $-1$, and all four combinations are equally likely. So they are two independent walks on $\mathbb Z$, and the point is $0$ exactly if both are $0$. Hence $u_{2n}=a_n^2\ge\frac1{4n}$, and the sum is infinite.
+
+  *Step 4.* For $d=3$ we have $F<1$. To return after $2n$ steps the walk makes equally many steps in opposite directions, $i$, $j$ and $k$ pairs with $i+j+k=n$. So
+  $$u_{2n}=\sum_{i+j+k=n}\frac{(2n)!}{(i!\,j!\,k!)^2}\frac1{6^{2n}}=a_n\sum_{i+j+k=n}\Bigl(\frac{n!}{i!\,j!\,k!\,3^n}\Bigr)^2.$$
+  The numbers in brackets have the sum $1$. So the sum of their squares is at most the largest of them. For $n=3m$ this is $\frac{(3m)!}{(m!)^327^m}$, since a product $i!\,j!\,k!$ becomes smaller when two of the numbers that differ by at least $2$ are moved towards each other. By [[ana.series.stirling]] this is at most a constant times $\frac1m$, and $a_n$ is at most a constant times $\frac1{\sqrt n}$. So $u_{6m}\le Cm^{-3/2}$ for all $m\ge1$. A step to a neighbour and back shows $u_{n+2}\ge\frac1{6}u_n$. So $u_{6m-2}$ and $u_{6m-4}$ are at most $36u_{6m}$. For odd $n$ we have $u_n=0$. So $\sum u_n$ is finite. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.polya
+requires:
+- atom: ana.series.stirling
+  capability: apply
+  reason: Bound a trinomial coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Visits and first returns
+- id: s2
+  output: For $d=1$ we have $F=1$.
+  title: One dimension
+- id: s3
+  output: For $d=2$ we have $F=1$.
+  title: Two dimensions
+  after:
+  - s2
+- id: s4
+  output: For $d=3$ we have $F<1$.
+  title: Three dimensions
+  after:
+  - s2
+hypotheses:
+- hypothesis: The steps are independent and uniform.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Polya.lean
+  declaration: Arche.Lessons.FiniteChance.Polya.polya
+  scope: The first-return generating function gives the recurrence criterion for any uniform finite step rule, and
+    the central binomial ratio and rotated coordinates give recurrence in dimensions one and two. In dimension three
+    the proof counts paired steps, bounds the squared trinomial weights by balancing factorials, applies Stirling
+    bounds and compares nearby even times to obtain summability and return probability strictly below one.

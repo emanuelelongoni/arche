@@ -1,0 +1,21 @@
+id: mod.homological.coefficients
+kind: statement
+cluster: mod-homological
+status: draft
+title: Changing coefficients
+gist: Over a principal ideal domain the homology with coefficients is made of a tensor product and one Tor term.
+body: |-
+  Let $R$ be a principal ideal domain, let $\cdots\to C_1\to C_0\to0$ be a complex of free $R$-modules, and let $N$ be an $R$-module. For each $n\ge0$ there is an exact sequence
+  $$0\to H_n(C)\otimes N\to H_n(C\otimes N)\to\operatorname{Tor}_1(H_{n-1}(C),N)\to0,$$
+  where $H_{-1}(C)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.resolution
+  capability: read
+  reason: Know Tor in degree one.
+- atom: mod.exact.long
+  capability: read
+  reason: Know homology of complexes.

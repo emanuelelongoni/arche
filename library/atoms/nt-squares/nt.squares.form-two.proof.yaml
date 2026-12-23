@@ -1,0 +1,75 @@
+id: nt.squares.form-two.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: A small pair for the square root of minus two
+gist: The pigeonhole principle leaves p and 2p, and a sum equal to 2p can be halved.
+body: |-
+  *The idea*
+
+  A square root of $-2$ modulo $p$ gives a small pair for which $x^2+2y^2$ is $p$ or $2p$. The second value can be turned into the first by taking out a factor $2$.
+
+  *The argument*
+
+  *Step 1.* If $p=x^2+2y^2$, then $p\equiv1$ or $p\equiv3\pmod8$. Since $p$ is odd, $x$ is odd, and $x^2\equiv1\pmod8$. The number $2y^2$ is $0$ modulo $8$ if $y$ is even and $2$ modulo $8$ if $y$ is odd.
+
+  *Step 2.* If $p\equiv1$ or $p\equiv3\pmod8$, then $-2$ is a square modulo $p$. For $p\equiv1\pmod8$ both $-1$ and $2$ are squares modulo $p$, by [[nt.reciprocity.minus-one]] and [[nt.reciprocity.two]]. For $p\equiv3\pmod8$ neither is a square, by the same theorems. In both cases the two symbols are equal, so by [[nt.reciprocity.half]] the symbol of the product $-2$ is $1$.
+
+  *Step 3.* In this case there are integers $x$ and $y$ with $x^2+2y^2=p$ or $x^2+2y^2=2p$. Let $a^2\equiv-2\pmod p$. By [[nt.squares.thue]] there are $x$ and $y$, not both $0$, with $x\equiv ay\pmod p$ and $x^2\le p$, $y^2\le p$. A prime is not a square, so $x^2<p$ and $y^2<p$. Now $x^2+2y^2\equiv(a^2+2)y^2\equiv0\pmod p$, and $0<x^2+2y^2<3p$.
+
+  *Step 4.* In this case $p$ is of the form $x^2+2y^2$. If the third step gives the value $p$, nothing is left to do. If $x^2+2y^2=2p$, then $x$ is even. Write $x=2t$. Then $4t^2+2y^2=2p$, and $p=y^2+2t^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.form-two
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Compute the symbol of $-1$.
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Compute the symbol of $2$.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Multiply the two symbols.
+- atom: nt.squares.thue
+  capability: apply
+  reason: Write a square root of $-2$ as a ratio of small numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p=x^2+2y^2$, then $p\equiv1$ or $p\equiv3\pmod8$.
+  title: The condition is necessary
+- id: s2
+  output: If $p\equiv1$ or $p\equiv3\pmod8$, then $-2$ is a square modulo $p$.
+  title: Minus two is a square
+- id: s3
+  output: In this case there are integers $x$ and $y$ with $x^2+2y^2=p$ or $x^2+2y^2=2p$.
+  title: A small multiple
+  after:
+  - s2
+- id: s4
+  output: In this case $p$ is of the form $x^2+2y^2$.
+  title: Two multiples
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $p\equiv1$ or $p\equiv3\pmod8$, in one direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Forms.lean
+  declaration: Arche.Lessons.SumsOfSquares.Forms.formTwo
+  scope: The odd-prime equivalence follows by parity modulo eight, multiplying the symbols of −1 and 2, bounding
+    the multiplier by two with Thue’s pair and halving the even coordinate.

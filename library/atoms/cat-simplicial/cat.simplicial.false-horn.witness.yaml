@@ -1,0 +1,27 @@
+id: cat.simplicial.false-horn.witness
+kind: witness
+cluster: cat-simplicial
+status: draft
+title: One arrow without an inverse
+gist: In the nerve of an ordered set with two elements an outer horn asks for an arrow back.
+body: |-
+  Let $\mathcal C=[1]$ be the ordered set $0<1$ as a category, and let $f:0\to1$ be its only arrow that is not an identity. By [[cat.simplicial.nerve]] every inner horn in $N\mathcal C=\Delta[1]$ has a filler. Consider the horn $\Lambda_0[2]$ with $x_{01}=f$ and $x_{02}=1_0$. A filler would have an edge $x_{12}:1\to0$. There is no such arrow.
+
+  *What is true*
+
+  Simplicial sets in which every inner horn has a filler are called *quasicategories*. They are a common generalisation of categories, where the fillers are unique, and of Kan complexes, where outer horns have fillers too. In a quasicategory composition is defined up to deformation.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: cat.simplicial.false-horn
+requires:
+- atom: cat.simplicial.false-horn
+  capability: read
+  reason: Look for an arrow without inverse.
+- atom: cat.simplicial.nerve
+  capability: apply
+  reason: Know that inner horns in nerves have fillers.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,22 @@
+id: geo.polytopes.euler
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: The formula of Euler and Poincaré
+gist: Counted with alternating signs, the faces of a polytope of any dimension give one.
+body: |-
+  Let $P$ be a polytope of dimension $d$ with $f_i$ faces of dimension $i$, so $f_d=1$. Then
+  $$f_0-f_1+f_2-\cdots+(-1)^df_d=1.$$
+  For $d=3$ this is $V-E+F=2$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know faces and their dimensions.
+relations:
+- relation: contrasts-with
+  target: top.simplicial.euler
+  reason: There the invariance of the alternating sum comes from homology.

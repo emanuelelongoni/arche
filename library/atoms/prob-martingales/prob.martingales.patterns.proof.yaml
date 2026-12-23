@@ -1,0 +1,46 @@
+id: prob.martingales.patterns.proof
+kind: proof
+cluster: prob-martingales
+status: draft
+title: A queue of gamblers
+gist: Before each draw a new gambler starts to bet on the word, and at the end the total income is equal to the
+  total payment.
+body: |-
+  *The idea*
+
+  (Li) Each gambler plays a fair game. So on average the gamblers together get back what they have paid, and they have paid $T$.
+
+  *The argument*
+
+  *Step 1.* Consider the following game. Before the $n$-th draw a new gambler comes with the amount $1$ and bets it on $w_1$. If a gambler has won $j<l$ times in a row, they bet the whole amount on $w_{j+1}$ in the next draw. If someone bets $x$ on the letter $a$, they get $\frac x{p(a)}$ if $a$ is drawn, and otherwise $0$. Whoever has lost, or has completed the word, stops playing. Each bet is fair. So $M_n=G_n-n$ is a martingale, where $G_n$ is the total amount that all gamblers have after the $n$-th draw. At most $l$ gamblers play at the same time. So the steps of $M$ are bounded until the time $T$.
+
+  *Step 2.* $E(T)<\infty$. In each block of $l$ draws the word appears with the probability $\varrho=p(w_1)\cdots p(w_l)>0$, independently for disjoint blocks. So $P(T>jl)\le(1-\varrho)^j$.
+
+  *Step 3.* The formula holds. By [[prob.martingales.stopping]] (b) $E(G_T)=E(T)$. At the time $T$ the last letters are $w$. The gambler who came before the $(T-k+1)$-th draw, $1\le k\le l$, has won $k$ times exactly if the last $k$ letters of $w$ are $w_1\cdots w_k$, that is, if $k\in B$. Then this gambler has $\frac1{p(w_1)\cdots p(w_k)}$, and otherwise nothing. All earlier gamblers have lost, because $w$ has not appeared before. So $G_T$ is the constant in the theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.martingales.patterns
+requires:
+- atom: prob.martingales.stopping
+  capability: apply
+  reason: Compare income and payment at the random time.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Consider the following game.
+  title: The game
+- id: s2
+  output: $E(T)<\infty$.
+  title: The time is finite
+- id: s3
+  output: The formula holds.
+  title: The balance
+  after:
+  - s1
+  - s2

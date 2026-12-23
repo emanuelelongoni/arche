@@ -1,0 +1,28 @@
+id: comb.tilings.trominoes.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: Place one piece in the middle
+gist: One piece in the centre turns the board into four smaller boards, each with one missing square.
+body: |-
+  *The idea*
+
+  (Golomb) Make the four quarters of the board equal in kind.
+
+  *The argument*
+
+  *Step 1.* If the claim holds for $n$, it holds for $n+1$. Divide the board into four boards of the size $2^n\times2^n$. The missing square lies in one of them. Place one corner piece on the four squares at the centre such that it covers one square in each of the three other quarters. Now in each quarter exactly one square is missing or already covered, and the claim for $n$ applies to each. For $n=0$ nothing has to be covered. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.trominoes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the claim holds for $n$, it holds for $n+1$.
+  title: Induction

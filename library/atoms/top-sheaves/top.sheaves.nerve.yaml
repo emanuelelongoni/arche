@@ -1,0 +1,27 @@
+id: top.sheaves.nerve
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Constant coefficients and the nerve
+gist: For a cover with connected intersections the cohomology with constant coefficients can be read off from the
+  pattern of intersections.
+body: |-
+  Let $\mathcal U=(U_1,\ldots,U_m)$ be a cover of $X$ by nonempty open sets such that every intersection $U_{i_0\ldots i_n}$ is empty or connected. Let $N$ be the *nerve*: the simplicial complex with the vertices $1,\ldots,m$ whose simplices are the sets $\{i_0,\ldots,i_n\}$ with $U_{i_0\ldots i_n}\ne\emptyset$. For every commutative ring $R$
+  $$\check H^n(\mathcal U,R_X)\cong H^n(N;R)\qquad\text{for all }n.$$
+
+  For instance the circle has a cover by three arcs whose nerve is the border of a triangle. So $\check H^1(\mathcal U,\mathbb Z_X)\cong\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.cech
+  capability: read
+  reason: Know the cohomology of a cover.
+- atom: top.cohomology.cochains
+  capability: read
+  reason: Know the cohomology of a simplicial complex.
+relations:
+- relation: illuminates
+  target: top.simplicial.nerve
+  reason: There a cover by subcomplexes is compared with the same nerve.

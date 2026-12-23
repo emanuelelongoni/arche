@@ -1,0 +1,20 @@
+id: grp.reflections.at-most-n
+kind: statement
+cluster: grp-reflections
+status: draft
+title: At most n reflections
+gist: Every orthogonal map of n-dimensional space is a product of at most n reflections.
+body: Let $A$ be an orthogonal map of $\mathbb R^n$, and let $F$ be the space of all $x$ with $Ax=x$. Then $A$ is
+  a product of $n-\dim F$ reflections, and it is not a product of fewer. (Cartan and Dieudonné)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.reflections-generate
+  capability: read
+  reason: Know that reflections generate the orthogonal group.
+relations:
+- relation: illuminates
+  target: lin.forms.reflections-generate
+  reason: Over the real numbers the number of reflections can be bounded easily.

@@ -1,0 +1,73 @@
+id: nt.squares.minkowski.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Moving the pieces into one cell
+gist: Cut the half-sized body along the cells of the lattice and stack the pieces in one cell, where they must overlap.
+body: |-
+  *The idea*
+
+  This is the pigeonhole principle for volumes. A set with more volume than one cell of the lattice, cut along the cells and stacked in a single cell, must overlap itself. So it contains two points whose difference is a lattice vector. Halving $C$ first makes this difference a point of $C$.
+
+  *The argument*
+
+  *Step 1.* The translates $F+v$ of the cell $F=\{Mt:0\le t_i<1\text{ for all }i\}$ by the vectors $v\in L$ cover $\mathbb R^n$ without overlapping, and $\operatorname{vol}(F)=\Delta$. Every point of $\mathbb R^n$ is $Ms$ for exactly one $s\in\mathbb R^n$. Splitting each coordinate of $s$ into its integer part and a rest in $[0,1)$ writes $Ms$ in exactly one way as $Mt+Mk$ with $Mt\in F$ and $Mk\in L$. The set $F$ is the image of the unit cube, whose volume is $1$, under $M$. So its volume is $|\det M|$.
+
+  *Step 2.* If $B\subseteq\mathbb R^n$ is measurable with $\operatorname{vol}(B)>\Delta$, then there are two points $b,b'\in B$ for which $b-b'$ is a vector of $L$ different from $0$. By the first step $B$ is cut into the countably many pieces $B\cap(F+v)$. Moving a piece by $-v$ does not change its volume, so
+  $$\operatorname{vol}(B)=\sum_{v\in L}\operatorname{vol}\bigl(B\cap(F+v)\bigr)=\sum_{v\in L}\operatorname{vol}\bigl((B-v)\cap F\bigr).$$
+  If no two of the sets $(B-v)\cap F$ had a common point, the sum would be at most $\operatorname{vol}(F)=\Delta$. So for some $v\ne w$ in $L$ there is a point $c$ in both $B-v$ and $B-w$. Then $b=c+v$ and $b'=c+w$ lie in $B$, and $b-b'=v-w$.
+
+  *Step 3.* The set $C$ contains a point of $L$ different from $0$. The set $B=\frac12C$ has volume $2^{-n}\operatorname{vol}(C)>\Delta$. Take $b$ and $b'$ from the second step. Then $2b$ and $2b'$ lie in $C$, and so does $-2b'$. Since $C$ is convex, it contains the midpoint
+  $$\tfrac12(2b)+\tfrac12(-2b')=b-b'.$$
+  This is a vector of $L$ different from $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.minkowski
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The translates $F+v$ of the cell $F=\{Mt:0\le t_i<1\text{ for all }i\}$ by the vectors $v\in L$ cover
+    $\mathbb R^n$ without overlapping, and $\operatorname{vol}(F)=\Delta$.
+  title: The cells of the lattice
+- id: s2
+  output: If $B\subseteq\mathbb R^n$ is measurable with $\operatorname{vol}(B)>\Delta$, then there are two points
+    $b,b'\in B$ for which $b-b'$ is a vector of $L$ different from $0$.
+  title: A large set contains two points that differ by a lattice vector
+  after:
+  - s1
+- id: s3
+  output: The set $C$ contains a point of $L$ different from $0$.
+  title: Halve the body
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is invertible.
+  used_in:
+  - s1
+- hypothesis: $C$ is measurable with volume greater than $2^n\Delta$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $C$ is convex.
+  used_in:
+  - s3
+- hypothesis: $C$ contains $-c$ for each of its points $c$.
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-by-fibres
+  citation: The volume of a set is the sum of the volumes of its pieces in the cells.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Minkowski.lean
+  declaration: Arche.Lessons.SumsOfSquares.Minkowski.minkowski
+  scope: For any invertible real matrix, the column cell has volume equal to the absolute determinant. Summing translated
+    pieces of the half-body forces overlap and the midpoint gives a nonzero lattice point, including for infinite
+    volume.

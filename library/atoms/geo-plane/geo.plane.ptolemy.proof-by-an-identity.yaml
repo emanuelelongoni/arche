@@ -1,0 +1,49 @@
+id: geo.plane.ptolemy.proof-by-an-identity
+kind: proof
+cluster: geo-plane
+status: draft
+title: The triangle inequality for a product
+gist: One identity for four numbers turns the claim into the triangle inequality.
+body: |-
+  *The idea*
+
+  Among the three products of opposite differences there is a linear relation.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $(a-c)(b-d)=(a-b)(c-d)+(b-c)(a-d)$: both sides are equal to $ab-ad-bc+cd$. Take absolute values.
+
+  *Step 2.* Part (b) holds. For complex numbers $x,y\ne0$ we have $|x+y|=|x|+|y|$ exactly if $\frac xy$ is a positive real number. Use this for $x=(a-b)(c-d)$ and $y=(b-c)(a-d)$.
+
+  *Step 3.* Part (c) holds. By a translation, a rotation and a change of scale we may assume that the points are $e^{i\alpha},e^{i\beta},e^{i\gamma},e^{i\delta}$ with $\alpha<\beta<\gamma<\delta<\alpha+2\pi$. If the order is clockwise, take the mirror image, which replaces $q$ by its conjugate. Now $e^{i\alpha}-e^{i\beta}=-2i\,e^{i(\alpha+\beta)/2}\sin\frac{\beta-\alpha}2$. In $q$ the numerator and the denominator both have the factor $(-2i)^2e^{i(\alpha+\beta+\gamma+\delta)/2}$. So
+  $$q=\frac{\sin\frac{\beta-\alpha}2\,\sin\frac{\delta-\gamma}2}{\sin\frac{\gamma-\beta}2\,\sin\frac{\delta-\alpha}2}.$$
+  All angles are between $0$ and $\pi$. So $q>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.ptolemy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The identity
+- id: s2
+  output: Part (b) holds.
+  title: Equality
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Points on a circle
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Ptolemy.lean
+  declaration: Arche.Lessons.PlaneGeometry.Ptolemy.identity
+  scope: The product identity gives the inequality and the positive-real quotient criterion. For cyclic order expressed
+    by increasing angles up to conjugation, the chord factors cancel and the four positive sines give equality.

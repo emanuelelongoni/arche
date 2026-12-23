@@ -1,0 +1,41 @@
+id: ana.ode.boundary.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Split the integral
+gist: Differentiate the two parts of the integral, and the values at the moving end cancel.
+body: |-
+  *The idea*
+
+  Below $x$ one uses one formula for $G$, and above $x$ the other one.
+
+  *The argument*
+
+  *Step 1.* The given $u$ is a solution. We have
+  $$u(x)=(1-x)\int_0^xsf(s)\,ds+x\int_x^1(1-s)f(s)\,ds.$$
+  So $u(0)=u(1)=0$. The derivative is $-\int_0^xsf(s)\,ds+\int_x^1(1-s)f(s)\,ds$, because the terms $(1-x)xf(x)$ and $-x(1-x)f(x)$ cancel. The second derivative is $-xf(x)-(1-x)f(x)=-f(x)$. As $G\ge0$, $f\ge0$ implies $u\ge0$.
+
+  *Step 2.* It is the only one. The difference $v$ of two solutions has $v''=0$, so $v(x)=\alpha+\beta x$, and $v(0)=v(1)=0$ gives $v=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.boundary
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The given $u$ is a solution.
+  title: Existence
+- id: s2
+  output: It is the only one.
+  title: Uniqueness
+lean:
+  path: lean/Arche/Lessons/LinearOde/Boundary.lean
+  declaration: Arche.Lessons.LinearOde.Boundary.string
+  scope: Splits the Green integral at the moving endpoint, differentiates twice within the closed interval, proves
+    positivity and shows that a difference of solutions is affine and vanishes. The kernel uses minimum and maximum,
+    and uniqueness means equality on the interval.

@@ -1,0 +1,42 @@
+id: ana.quantum.teleportation.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Expand in the Bell basis
+gist: The coefficient of each Bell vector is computed by a single inner product.
+body: |-
+  *The idea*
+
+  Only the brackets are changed: a vector in a product of three spaces is expanded in a basis of the first two.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $B_j=\frac1{\sqrt2}\sum_iU_je_i\otimes e_i$, so $\langle B_j,B_k\rangle=\frac12\operatorname{tr}(U_j^*U_k)$. This is $1$ for $j=k$ and $0$ otherwise, since $X$, $Z$ and $XZ$ and their products have the trace $0$. The component of $\psi\otimes\Phi=\frac1{\sqrt2}\sum_k\psi\otimes e_k\otimes e_k$ along $B_j$ is
+  $$\frac12\sum_{i,k}\langle U_je_i,\psi\rangle\langle e_i,e_k\rangle\,e_k=\frac12\sum_k\langle e_k,U_j^*\psi\rangle e_k=\frac12U_j^*\psi.$$
+
+  *Step 2.* Parts (b) and (c) hold. The outcome $j$ has as probability the square of the length of $\frac12U_j^*\psi$, which is $\frac14$. After the outcome $j$ the state of Bob's part is this component, divided by its length. For (c) write the joint vector as $\sum_mr_m\otimes\psi_m$ with an orthonormal basis $r_m$ of $R$. The identity in (a) is linear in $\psi$. So after the outcome $j$ and Bob's correction the state is $\sum_mr_m\otimes\psi_m$. $\blacksquare$
+
+  *Remarks*
+
+  Alice's qubit is destroyed, so nothing is copied. Before Bob learns $j$, his part is in the state $\frac14\sum_jU_j^*\psi\psi^*U_j=\frac12$, which does not depend on $\psi$. So nothing is sent faster than the two bits.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.teleportation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The identity
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: The procedure
+  after:
+  - s1

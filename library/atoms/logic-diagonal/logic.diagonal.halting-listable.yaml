@@ -1,0 +1,19 @@
+id: logic.diagonal.halting-listable
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: One can see that a program stops, but not that it does not
+gist: The programs that stop can be listed, and those that do not stop cannot.
+body: Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. $K$ is listable, and $\mathbb N\setminus
+  K$ is not listable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know how listable and decidable sets are related.
+- atom: logic.diagonal.halting
+  capability: read
+  reason: Know the undecidable set K.

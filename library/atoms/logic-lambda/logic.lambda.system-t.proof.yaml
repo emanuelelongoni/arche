@@ -1,0 +1,48 @@
+id: logic.lambda.system-t.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Good closed terms
+gist: Define good closed terms by their results, and see that recursion along a number leads from good terms to
+  good ones.
+body: |-
+  *The idea*
+
+  A closed $M:\mathsf N$ is *good* if $M\twoheadrightarrow\overline n$ for some $n$. A closed $M:A\to B$ is good if $MN$ is good for all good $N:A$. If $M\twoheadrightarrow M'$ and $M'$ is good, then $M$ is good, by induction on the type.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If good closed terms are inserted for the free variables of a term, the result is good. This follows by induction on the term. For $\lambda x.P$ and a good $N$ one step leads from $(\lambda x.P)N$ to $P[x:=N]$, which is good by induction. The constants $0$ and $s$ are good. Let $M:A$, $F$ and $N:\mathsf N$ be good, with $N\twoheadrightarrow\overline n$. Then $R_AMF\overline n$ is good by induction on $n$: it goes to $M$ or to $F\,\overline{n-1}\,(R_AMF\overline{n-1})$. So $R_AMFN$ is good, and $R_A$ is good. So each closed term of type $\mathsf N$ can be reduced to some $\overline n$. The number is unique, because the argument with parallel steps works also with the two additional steps. The reduction can be carried out by a machine.
+
+  *Step 2.* Part (b) holds. Primitive recursion is the case $A=\mathsf N$ of the constant $R_A$. Ackermann's function has $a(0,n)=n+1$, $a(m+1,0)=a(m,1)$ and $a(m+1,n+1)=a(m,a(m+1,n))$. So the function $a(m+1,\cdot)$ sends $n$ to the result of $n+1$ applications of $a(m,\cdot)$ to $1$. Let $I=\lambda gn.\,R_{\mathsf N}(g\,\overline1)(\lambda xy.gy)\,n$. Then $\lambda m.R_{\mathsf N\to\mathsf N}\,s\,(\lambda x.I)\,m$ defines $a$.
+
+  *Step 3.* Part (c) holds. Number the closed terms $F_0,F_1,\ldots$ of type $\mathsf N\to\mathsf N$ in a computable way, and let $f(n)$ be the number with $F_n\overline n\twoheadrightarrow\overline{f(n)}$. The function $f(n)+1$ is total and computable. If it were defined by $F_k$, then $f(k)=f(k)+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.system-t
+requires:
+- atom: logic.lambda.church-rosser
+  capability: read
+  reason: Use the same argument for the uniqueness of the result.
+- atom: logic.diagonal.ackermann
+  capability: read
+  reason: Know Ackermann's function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closed terms reach a number
+- id: s2
+  output: Part (b) holds.
+  title: Primitive recursion and more
+- id: s3
+  output: Part (c) holds.
+  title: A diagonal
+  after:
+  - s1

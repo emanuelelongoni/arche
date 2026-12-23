@@ -1,0 +1,62 @@
+id: logic.forcing.truth.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Induction on the formula
+gist: The definition for a negation is made so that information, once forced, remains, and every question is decided
+  somewhere below.
+body: |-
+  *The idea*
+
+  Forcing means that the formula will be true whatever further information is added.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use induction on the formula. For variables and conjunctions both claims follow directly from the definition. For the negation the first claim is clear. For the second one let $p\not\Vdash\neg\varphi$. Then there is $q\le p$ with $q\Vdash\varphi$. By induction all $r\le q$ force $\varphi$, so no $r\le q$ forces $\neg\varphi$.
+
+  *Step 2.* Part (b) holds. If $p$ does not force $\neg\varphi$, there is $q\le p$ with $q\Vdash\varphi$. If $p\Vdash\neg\varphi$, then $p$ itself does not force $\varphi$. For the sets in (c): if $p$ does not force $\neg A$, some $q\le p$ forces $A$, and some $r\le q$ is in $\|A\|$.
+
+  *Step 3.* Part (c) holds. Use induction. Let $p\in G$ force $A$. Some $q\in G$ is in $\|A\|$ or forces $\neg A$. The second case is impossible, as $p$ and $q$ have a common smaller element in $G$, which would force both. So $A$ is true. Conversely elements of $\|A\|$ force $A$. For a conjunction take a common smaller element. For a negation: $G$ contains a condition that forces $\varphi$ or one that forces $\neg\varphi$, and not both kinds. So some $p\in G$ forces $\neg\varphi$ exactly if no $p\in G$ forces $\varphi$, that is, if $\varphi$ is not true.
+
+  *Step 4.* Part (d) holds. Suppose that $p$ does not force the tautology $\varphi$. By (a) there is $q\le p$ such that no $r\le q$ forces $\varphi$, so $q\Vdash\neg\varphi$. We may consider only the finitely many variables in $\varphi$. Then there are countably many formulas, and by [[logic.forcing.dense]] there is a filter $G\ni q$ as in (c). By (c) $\neg\varphi$ is true for the values given by $G$. This contradicts that $\varphi$ is a tautology. $\blacksquare$
+
+  *Remarks*
+
+  The sets $\{p:p\Vdash\varphi\}$ form a Boolean algebra, and the set for $\varphi$ is its value in this algebra. Part (d) says that tautologies have the largest value. In set theory the same definition is made for formulas with quantifiers and sets, and one obtains models in which the continuum hypothesis is false.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.truth
+requires:
+- atom: logic.forcing.dense
+  capability: apply
+  reason: Find a generic filter for countably many formulas.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Going down
+- id: s2
+  output: Part (b) holds.
+  title: Deciding
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Truth
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Tautologies
+  after:
+  - s1
+  - s3

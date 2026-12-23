@@ -1,0 +1,34 @@
+id: grp.trees.eg-sl2z
+kind: example
+cluster: grp-trees
+status: draft
+title: The integer matrices of determinant one
+gist: This group is an amalgam of two finite cyclic groups, and so its finite subgroups are known.
+body: |-
+  In $SL_2(\mathbb Z)$ let
+  $$S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad U=\begin{pmatrix}0&-1\\1&1\end{pmatrix}.$$
+  Then $S^2=U^3=-I$. So $S$ has order $4$ and $U$ has order $6$.
+
+  *An amalgam*
+
+  Let $P$ be the amalgam of the groups $\langle S\rangle$ and $\langle U\rangle$ along $\{\pm I\}$. There is a homomorphism $f:P\to SL_2(\mathbb Z)$. The common subgroup is normal in $P$, and the quotient is the free product of groups of order $2$ and $3$. By [[grp.free.psl2z-is-free-product]] $f$ induces an isomorphism from this quotient to $SL_2(\mathbb Z)/\{\pm I\}$. So the kernel of $f$ is contained in $\{\pm I\}$, and $f(-I)\ne I$. So $f$ is injective. It is surjective, because its image contains $-I$ and maps onto the quotient.
+
+  *The finite subgroups*
+
+  Every finite subgroup of $SL_2(\mathbb Z)$ is contained in a conjugate of $\langle S\rangle$ or $\langle U\rangle$. So it is cyclic, and its order is $1$, $2$, $3$, $4$ or $6$. All of these occur.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: Know the quotient by the scalar matrices.
+- atom: grp.trees.torsion.proof-by-the-tree
+  capability: apply
+  reason: Find all finite subgroups.
+parts:
+- id: an-amalgam
+  title: An amalgam
+- id: the-finite-subgroups
+  title: The finite subgroups

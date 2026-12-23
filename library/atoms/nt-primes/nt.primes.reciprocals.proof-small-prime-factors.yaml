@@ -1,0 +1,67 @@
+id: nt.primes.reciprocals.proof-small-prime-factors
+kind: proof
+cluster: nt-primes
+status: draft
+title: Erdős's count of numbers with small prime factors
+gist: If the reciprocals had a finite sum, too few integers would remain for the large primes and too few for the
+  small ones.
+body: |-
+  *The idea*
+
+  Suppose the reciprocals have a finite sum. Then finitely many small primes can be split off so that the others contribute less than $\frac12$. The multiples of the large primes then make up less than half of the numbers up to $N$. The numbers built from the finitely many small primes are rare. Together they do not reach $N$.
+
+  *The argument*
+
+  Suppose that the sums $\sum_{p\in S}\frac1p$ over finite sets $S$ of primes are bounded.
+
+  *Step 1.* There is a finite set $S$ of primes such that $\sum_{p\in T}\frac1p<\frac12$ for every finite set $T$ of primes disjoint from $S$. Let $\sigma$ be the least upper bound of all these finite sums, and choose $S$ with $\sum_{p\in S}\frac1p>\sigma-\frac12$. The sum over $S\cup T$ is at most $\sigma$, so the sum over $T$ is less than $\frac12$.
+
+  Let $k$ be the number of elements of $S$, and let $N\ge1$ be an integer. Divide the integers $n$ with $1\le n\le N$ into two classes. Class $A$ consists of those with at least one prime divisor outside $S$. Class $B$ consists of the others.
+
+  *Step 2.* Class $A$ has fewer than $\frac N2$ elements. Let $T$ be the finite set of primes $p\le N$ outside $S$. Each element of $A$ is a multiple of some $p\in T$. At most $\frac Np$ of the numbers up to $N$ are multiples of $p$. So $A$ has at most $\sum_{p\in T}\frac Np<\frac N2$ elements.
+
+  *Step 3.* Class $B$ has at most $2^k\sqrt N$ elements. Write $n\in B$ as $n=m^2s$ with a product $s$ of distinct primes, by the first step of [[nt.primes.infinite.proof-squares-times-squarefree]]. The primes in $s$ divide $n$, so they lie in $S$. There are at most $2^k$ possible $s$, and at most $\sqrt N$ possible $m$ because $m^2\le N$.
+
+  *Step 4.* For $N=4^{k+1}$ the two classes have fewer than $N$ elements together. For this $N$ we have $\sqrt N=2^{k+1}$, so $B$ has at most $2^k\cdot2^{k+1}=\frac N2$ elements by the third step. With the second step the two classes have fewer than $\frac N2+\frac N2=N$ elements. But every one of the $N$ integers lies in one of them. This contradiction shows that the sums are not bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.reciprocals
+requires:
+- atom: nt.primes.infinite.proof-squares-times-squarefree
+  capability: apply
+  reason: Write a number as a square times a product of distinct primes, and count.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a finite set $S$ of primes such that $\sum_{p\in T}\frac1p<\frac12$ for every finite set $T$
+    of primes disjoint from $S$.
+  title: Separate off a finite set of primes
+- id: s2
+  output: Class $A$ has fewer than $\frac N2$ elements.
+  title: Few numbers have a prime divisor outside S
+  after:
+  - s1
+- id: s3
+  output: Class $B$ has at most $2^k\sqrt N$ elements.
+  title: Few numbers have all prime divisors in S
+- id: s4
+  output: For $N=4^{k+1}$ the two classes have fewer than $N$ elements together.
+  title: Choose N
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: It is supposed that the sums of reciprocals are bounded.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Primes/Counting.lean
+  declaration: Arche.Lessons.Primes.Counting.reciprocals
+  scope: Proves unbounded finite prime reciprocal sums by choosing a set near the supremum, counting multiples outside
+    it and applying the largest-square count to the complement at N = 4^(k+1).

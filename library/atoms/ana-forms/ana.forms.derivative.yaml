@@ -1,0 +1,22 @@
+id: ana.forms.derivative
+kind: statement
+cluster: ana-forms
+status: draft
+title: Rules for the derivative
+gist: The derivative of a derivative is zero, and derivatives can be computed in any coordinates.
+body: |-
+  For smooth forms $\omega$ of degree $k$ and $\eta$ on $U$ and a smooth map $\varphi:V\to U$
+
+  (a) $d(\omega\wedge\eta)=d\omega\wedge\eta+(-1)^k\omega\wedge d\eta$,
+
+  (b) $d(d\omega)=0$,
+
+  (c) $d(\varphi^*\omega)=\varphi^*(d\omega)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.form
+  capability: read
+  reason: Know forms and their derivative.

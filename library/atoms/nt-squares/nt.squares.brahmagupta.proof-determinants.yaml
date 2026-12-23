@@ -1,0 +1,65 @@
+id: nt.squares.brahmagupta.proof-determinants
+kind: proof
+cluster: nt-squares
+status: draft
+title: A determinant that is a sum of squares
+gist: Matrices of one special shape are closed under multiplication, and their determinants are the numbers in question.
+body: |-
+  *The idea*
+
+  The number $a^2+nb^2$ is the determinant of a small matrix built from $a$ and $b$. If the product of two such matrices has the same shape, then the rule $\det(AB)=\det A\cdot\det B$ is the identity.
+
+  *The argument*
+
+  For $a,b\in R$ put
+  $$M(a,b)=\begin{pmatrix}a&-nb\\b&a\end{pmatrix},\qquad \det M(a,b)=a^2+nb^2.$$
+
+  *Step 1.* For all $a,b,c,d\in R$ we have $M(a,b)M(c,d)=M(ac-nbd,\,ad+bc)$. The product is
+  $$\begin{pmatrix}a&-nb\\b&a\end{pmatrix}\begin{pmatrix}c&-nd\\d&c\end{pmatrix}=\begin{pmatrix}ac-nbd&-n(ad+bc)\\ad+bc&ac-nbd\end{pmatrix}.$$
+
+  *Step 2.* The two identities hold. The determinant of a product of two matrices is the product of their determinants. For matrices over a field this is part of [[grp.linear.determinant-laws]]. For $2$ by $2$ matrices over a commutative ring it can be checked by multiplying out. Applied to the first step it gives
+  $$(a^2+nb^2)(c^2+nd^2)=(ac-nbd)^2+n(ad+bc)^2.$$
+  The second identity is the first one with $-b$ in place of $b$. $\blacksquare$
+
+  *Remarks*
+
+  Once the identity is known, it can also be checked by expanding both sides. The matrices show where it comes from. For $n=1$ and real entries, $M(a,b)$ is a rotation followed by a stretching, and the identity says that the squares of the stretching factors multiply.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.brahmagupta
+requires:
+- atom: grp.linear.determinant-laws
+  capability: recognise
+  reason: Know that the determinant of a product is the product of the determinants.
+relations:
+- relation: same-idea-as
+  target: ring.residues.gaussian-norm.proof
+  reason: There a pair of integers is a complex number, here it is a matrix, and the products agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $a,b,c,d\in R$ we have $M(a,b)M(c,d)=M(ac-nbd,\,ad+bc)$.
+  title: The shape is kept by products
+- id: s2
+  output: The two identities hold.
+  title: Take determinants
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Identity.lean
+  declaration: Arche.Lessons.SumsOfSquares.Identity.brahmagupta
+  scope: Both signs over any commutative ring follow from the four matrix entries, determinant multiplicativity
+    and substitution of −b. The geometric remark is outside the identity.

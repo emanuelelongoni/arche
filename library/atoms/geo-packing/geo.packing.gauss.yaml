@@ -1,0 +1,19 @@
+id: geo.packing.gauss
+kind: statement
+cluster: geo-packing
+status: draft
+title: The densest lattice packing in space
+gist: Among all lattices in space the one of the usual pile of oranges gives the densest packing.
+body: (Gauss) Every lattice packing of balls in $\mathbb R^3$ has the density at most $\frac\pi{\sqrt{18}}=0.7404\ldots$
+  The lattice of all $(x,y,z)\in\mathbb Z^3$ with an even sum $x+y+z$ has this density.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: Know lattice packings.
+- atom: geo.lattice.reduced-basis
+  capability: read
+  reason: Know the corresponding result in the plane.

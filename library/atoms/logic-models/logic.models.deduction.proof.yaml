@@ -1,0 +1,56 @@
+id: logic.models.deduction.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Put the assumption in front of every line
+gist: The first two axioms allow to write the assumption in front of each line of a derivation.
+body: |-
+  *The idea*
+
+  Replace each line $C$ of a derivation from $\Gamma\cup\{A\}$ by $A\to C$, and fill the gaps.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Show $\Gamma\vdash A\to C$ for each line $C$, one after another. If $C$ is an axiom or in $\Gamma$, use $C$ and the axiom $C\to(A\to C)$. If $C=A$, then $A\to A$ can be derived from axiom (2) in the form $(A\to((A\to A)\to A))\to((A\to(A\to A))\to(A\to A))$ and two axioms of the form (1). If $C$ comes from $D$ and $D\to C$, then $A\to D$ and $A\to(D\to C)$ are already derived. Use axiom (2).
+
+  *Step 2.* Part (b) holds. From $\neg A$ and axiom (1) we get $\neg B\to\neg A$, and by axiom (3) $A\to B$. From $\neg\neg A$ we get by this rule $\neg A\to\neg\neg\neg A$, and by axiom (3) $\neg\neg A\to A$, so $A$. By (a) $\vdash\neg\neg\neg A\to\neg A$, and by axiom (3) $\vdash A\to\neg\neg A$.
+
+  *Step 3.* Part (c) holds. From $A\to B$ and $\neg\neg A$ we get $A$, then $B$, then $\neg\neg B$. So $A\to B\vdash\neg\neg A\to\neg\neg B$ by (a), and axiom (3) gives $\neg B\to\neg A$. From $A$ and $A\to B$ we get $B$. So $A\vdash(A\to B)\to B$ by (a). By the first rule of this part $A\vdash\neg B\to\neg(A\to B)$.
+
+  *Step 4.* Part (d) holds. From $A\to B$ we get $\neg B\to\neg A$. So $A\to B$, $\neg A\to B$ and $\neg B$ give $B$. Let $D$ be any axiom. From $\neg B$ and $B$ one gets $\neg D$ by the first rule in (b). So by (a) the two implications give $\neg B\to\neg D$, by axiom (3) $D\to B$, and so $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.deduction
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The deduction theorem
+- id: s2
+  output: Part (b) holds.
+  title: Double negations
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Reversed implications
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Two cases
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Deduction.lean
+  declaration: Arche.Lessons.TruthInStructures.Deduction.deduction
+  scope: Induction on finite Hilbert derivation trees discharges an assumption. The three axiom schemes and modus
+    ponens then give all sequents in parts (b) through (d), including the auxiliary axiom in the case split.

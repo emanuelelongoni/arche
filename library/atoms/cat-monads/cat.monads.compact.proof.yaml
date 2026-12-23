@@ -1,0 +1,60 @@
+id: cat.monads.compact.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: A quotient by a closed relation
+gist: The section of a split quotient shows that the relation is the image of a closed set, and then the quotient
+  is a Hausdorff space.
+body: |-
+  *The idea*
+
+  In a compact Hausdorff space the closed subsets are exactly the compact ones, and continuous images of closed sets are closed.
+
+  *The argument*
+
+  *Step 1.* $G$ has the left adjoint $X\mapsto\beta X$, with the sets $\widehat A=\{\mathcal U:A\in\mathcal U\}$, $A\subseteq X$, as a basis of open sets. As $X\setminus A$ gives the complement of $\widehat A$, different ultrafilters have disjoint neighbourhoods. The space is compact: if the sets $\widehat{A_i}$ cover $\beta X$ and no finitely many do, then finitely many of the sets $X\setminus A_i$ always have a common point, so some ultrafilter contains all of them and lies in no $\widehat{A_i}$. For a map $f$ from $X$ to a compact Hausdorff space $K$ and $\mathcal U\in\beta X$ the sets $B\subseteq K$ with $f^{-1}(B)\in\mathcal U$ form an ultrafilter on $K$. Let $\bar f(\mathcal U)$ be its limit, which exists and is unique. If $V$ is an open neighbourhood of the limit, choose an open $W$ in it that contains the limit and whose closure lies in $V$. For $\mathcal U'\in\widehat{f^{-1}(W)}$ the limit $\bar f(\mathcal U')$ is in the closure of $W$. So $\bar f$ is continuous. It extends $f$, if $x\in X$ is identified with the ultrafilter of all sets that contain $x$. These ultrafilters are dense, so $\bar f$ is the only continuous extension.
+
+  *Step 2.* Condition (1) holds. A continuous bijection between compact Hausdorff spaces sends closed sets to closed sets, so its inverse is continuous.
+
+  *Step 3.* Condition (2) holds. Let $f,g:A\to B$ be continuous maps in $\mathbf{CH}$, and let $h:B\to Z$ with the maps $s$, $t$ be a split coequaliser in $\mathbf{Set}$. Give $Z$ the quotient topology. It is compact. Let $E=\{(b,b'):h(b)=h(b')\}$. We claim that $E=(f\times f)(D)$ with $D=\{(x,x'):g(x)=g(x')\}$. If $g(x)=g(x')$, then $hf(x)=hg(x)=hg(x')=hf(x')$. Conversely let $h(b)=h(b')$, and let $x=t(b)$, $x'=t(b')$. Then $f(x)=b$, $f(x')=b'$, and $g(x)=sh(b)=sh(b')=g(x')$. As $D$ is closed, $E$ is closed. So $h$ sends closed sets to closed sets: for a closed $C\subseteq B$ the set $h^{-1}(h(C))$ is the projection of the compact set $E\cap(C\times B)$. For different points of $Z$ the inverse images are disjoint closed sets, and they have disjoint open neighbourhoods $V,V'$ in $B$. The complements of $h(B\setminus V)$ and $h(B\setminus V')$ are disjoint open neighbourhoods in $Z$. So $Z$ is in $\mathbf{CH}$, and $h$ is a coequaliser there, because a map from $Z$ is continuous if its composition with $h$ is.
+
+  *Step 4.* The structure sends an ultrafilter to its limit. The counit at $K$ is the continuous extension of the identity map of the set $K$, and by the first step this is the limit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.compact
+requires:
+- atom: cat.monads.beck
+  capability: apply
+  reason: Check the two conditions.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Know that ultrafilters on compact spaces converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ has the left adjoint $X\mapsto\beta X$, with the sets $\widehat A=\{\mathcal U:A\in\mathcal U\}$,
+    $A\subseteq X$, as a basis of open sets.
+  title: The free space
+- id: s2
+  output: Condition (1) holds.
+  title: Isomorphisms
+- id: s3
+  output: Condition (2) holds.
+  title: Split quotients
+- id: s4
+  output: The structure sends an ultrafilter to its limit.
+  title: The structure
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Monads/Compact.lean
+  declaration: Arche.Lessons.Monads.Compact.certificate
+  scope: Constructs the ultrafilter adjunction by the finite intersection argument and continuous extension by limits,
+    and computes the comparison action. Uses closed bijections and the closed kernel relation to establish Beck’s
+    conditions for compact Hausdorff spaces.

@@ -1,0 +1,39 @@
+id: comb.count.cassini.proof-by-determinants
+kind: proof
+cluster: comb-counting
+status: draft
+title: The determinant of a power
+gist: The Fibonacci numbers are the entries of the powers of a matrix with determinant minus one.
+body: |-
+  *The idea*
+
+  The recursion is a multiplication by a fixed matrix. Determinants multiply.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ we have
+  $$\begin{pmatrix}1&1\\1&0\end{pmatrix}^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}.$$
+  This holds for $n=1$. Multiplying the right side by the matrix gives the rows $(F_{n+1}+F_n,\,F_{n+1})$ and $(F_n+F_{n-1},\,F_n)$, which is the matrix for $n+1$. The determinant of the left side is $(-1)^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.cassini
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$.
+  title: Powers of a matrix
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Cassini.lean
+  declaration: Arche.Lessons.Counting.Cassini.determinants
+  scope: Multiply the Fibonacci matrix on the right to establish its entries by induction, then take determinants
+    for every positive index.

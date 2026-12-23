@@ -1,0 +1,33 @@
+id: nt.approx.false-power.witness
+kind: witness
+cluster: nt-approximation
+status: draft
+title: A root and a logarithm that cancel
+gist: The exponent is chosen so that it undoes the root.
+body: |-
+  Let $a=\sqrt2$ and $b=\log_29$. The number $a$ is irrational [[nt.approx.root-two]]. The number $b$ is irrational too: if $b=p/q$ with $p,q\ge1$, then $2^p=9^q$, but the left side is even and the right side is odd. Now
+  $$a^b=2^{b/2}=\sqrt{2^b}=\sqrt9=3.$$
+
+  *What is true*
+
+  Neither $a$ nor $b$ alone decides about $a^b$. A theorem of Gelfond and Schneider, which is not proved here, says that $a^b$ is transcendental if $a$ and $b$ are algebraic, $b$ is irrational and $a$ is neither $0$ nor $1$. So the exponent in a counterexample with $a=\sqrt2$ cannot be algebraic.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.approx.false-power
+requires:
+- atom: nt.approx.false-power
+  capability: read
+  reason: Test the claim on numbers made for each other.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Use an irrational base.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Approximation/Logarithm.lean
+  declaration: Arche.Lessons.Approximation.Logarithm.witness
+  scope: Proves positivity of the square root of two, irrationality of both inputs by parity and the exact power
+    value three for exponent log base two of nine. The Gelfond–Schneider remark is outside the witness.

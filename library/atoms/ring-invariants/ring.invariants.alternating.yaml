@@ -1,0 +1,18 @@
+id: ring.invariants.alternating
+kind: statement
+cluster: ring-invariants
+status: draft
+title: Invariants of the even permutations
+gist: Beside the symmetric polynomials one new invariant is enough, the product of all differences.
+body: Let $K$ be a field of characteristic different from $2$, let $n\ge2$, and let $\Delta=\prod_{i<j}(x_i-x_j)$.
+  Let $S$ be the ring of the symmetric polynomials in $K[x_1,\ldots,x_n]$. Every polynomial that is invariant under
+  all even permutations of the variables can be written in exactly one way as $a+b\Delta$ with $a,b\in S$. The square
+  $\Delta^2$ is in $S$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.symm.elementary
+  capability: read
+  reason: Know symmetric polynomials.

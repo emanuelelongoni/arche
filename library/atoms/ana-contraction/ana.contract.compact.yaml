@@ -1,0 +1,21 @@
+id: ana.contract.compact
+kind: definition
+cluster: ana-contraction
+status: draft
+title: Compact metric spaces
+gist: In a compact space every sequence has a part that converges.
+body: |-
+  A metric space $K$ is *compact* if every sequence in $K$ has a subsequence that converges to a point of $K$. By [[ana.line.bolzano-weierstrass]], used for one coordinate after the other, every closed and bounded subset of $\mathbb R^n$ is compact.
+
+  Continuous functions on compact spaces have the properties known from closed intervals, with the same proofs.
+
+  - A continuous real function on a nonempty compact space has a largest and a least value.
+  - A continuous map $f$ from a compact space to a metric space is *uniformly continuous*: for every $\varepsilon>0$ there is $\delta>0$ such that $d(f(x),f(y))<\varepsilon$ whenever $d(x,y)<\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: read
+  reason: Know the theorem for bounded sequences of real numbers.

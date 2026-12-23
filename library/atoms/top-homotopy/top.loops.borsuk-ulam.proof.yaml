@@ -1,0 +1,45 @@
+id: top.loops.borsuk-ulam.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: The equator bounds a hemisphere
+gist: Without such a pair the equator would have an odd degree and also the degree zero.
+body: |-
+  *The idea*
+
+  If $f(x)\ne f(-x)$ for all $x$, the direction from $f(-x)$ to $f(x)$ is a point on the circle. When $x$ is replaced by $-x$, the direction is reversed.
+
+  *The argument*
+
+  *Step 1.* If $f(x)\ne f(-x)$ for all $x$, then $g(x)=\frac{f(x)-f(-x)}{|f(x)-f(-x)|}$ is a continuous map $S^2\to S^1$ with $g(-x)=-g(x)$. This is clear from the formula.
+
+  *Step 2.* Such a map $g$ does not exist. Let $h$ be its restriction to the equator, which is a circle. By part (c) of [[top.loops.degree-homotopy]] its degree is odd. The upper hemisphere is homeomorphic to the disc by $(a,b,c)\mapsto(a,b)$, and $g$ extends $h$ to it. So by part (b) the degree of $h$ is $0$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.borsuk-ulam
+requires:
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Know the degree of odd maps and of maps that extend.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f(x)\ne f(-x)$ for all $x$, then $g(x)=\frac{f(x)-f(-x)}{|f(x)-f(-x)|}$ is a continuous map $S^2\to
+    S^1$ with $g(-x)=-g(x)$.
+  title: An odd map to the circle
+- id: s2
+  output: Such a map $g$ does not exist.
+  title: Its degree on the equator
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Loops/BorsukUlam.lean
+  declaration: Arche.Lessons.Loops.BorsukUlam.antipodes
+  scope: For the unit sphere in ℂ × ℝ and a continuous map to ℂ, normalising the antipodal difference gives an odd
+    equatorial map whose extension over the upper cap forces degree zero.

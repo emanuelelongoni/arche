@@ -1,0 +1,38 @@
+id: ana.orthogonal.recurrence.proof
+kind: proof
+cluster: ana-orthogonal
+status: draft
+title: Signs at the zeros of the middle polynomial
+gist: At a zero of one polynomial the recurrence says that the next one and the previous one have opposite signs,
+  and counting sign changes gives all zeros.
+body: |-
+  *The idea*
+
+  Multiplication by $x$ may be moved from one side of the product $\langle\cdot,\cdot\rangle$ to the other.
+
+  *The argument*
+
+  As $\mu$ is not concentrated on finitely many points, $\langle f,f\rangle>0$ for every polynomial $f\ne0$. So the $p_n$ exist by orthogonalisation of $1,x,x^2,\ldots$, and $h_n>0$.
+
+  *Step 1.* Part (a) holds. The polynomial $xp_n-p_{n+1}$ has a degree of at most $n$. So it is $\sum_{k\le n}c_kp_k$ with $c_kh_k=\langle xp_n,p_k\rangle=\langle p_n,xp_k\rangle$. For $k<n-1$ this is $0$, as $xp_k$ has a degree less than $n$. For $k=n-1$ we have $xp_{n-1}=p_n+q$ with $q$ of a smaller degree. So $c_{n-1}h_{n-1}=h_n$. Put $a_n=c_n$ and $b_n=c_{n-1}$.
+
+  *Step 2.* Part (b) holds. We show by induction that $p_n$ has $n$ different real zeros $x_1>\cdots>x_n$ and that $p_{n-1}$ has the sign $(-1)^{j-1}$ at $x_j$. For $n=1$ this is clear. Suppose it holds for $n$. By the recurrence $p_{n+1}(x_j)=-b_np_{n-1}(x_j)$ has the sign $(-1)^j$. For $x\to\infty$ the polynomial $p_{n+1}$ is positive, and for $x\to-\infty$ it has the sign $(-1)^{n+1}$. So it changes its sign in each of the $n+1$ intervals $(x_1,\infty),(x_2,x_1),\ldots,(-\infty,x_n)$, and it has exactly one zero in each. So the zeros $y_1>\cdots>y_{n+1}$ of $p_{n+1}$ satisfy $y_1>x_1>y_2>\cdots>x_n>y_{n+1}$. As $p_n$ has the sign $(-1)^{j-1}$ in the interval of $y_j$, the induction continues. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.orthogonal.recurrence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The recurrence
+- id: s2
+  output: Part (b) holds.
+  title: Zeros
+  after:
+  - s1

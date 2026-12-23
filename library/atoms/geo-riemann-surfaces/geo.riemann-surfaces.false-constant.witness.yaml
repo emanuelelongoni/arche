@@ -1,0 +1,27 @@
+id: geo.riemann-surfaces.false-constant.witness
+kind: witness
+cluster: geo-riemann-surfaces
+status: draft
+title: The coordinate of the sphere
+gist: The function z on the sphere has one simple pole and is not constant.
+body: |-
+  On $\widehat{\mathbb C}$ the function $z$ is holomorphic at all points of $\mathbb C$. Near $\infty$ it is $\frac1w$ in the chart $w$. So it has a simple pole there. It is meromorphic on a compact Riemann surface, and it is not constant.
+
+  *What is true*
+
+  Every holomorphic function $X\to\mathbb C$ on a compact Riemann surface is constant. A meromorphic function is a map to $\widehat{\mathbb C}$, which is compact, so there is no contradiction. Poles are allowed, but they are expensive: on a torus a nonconstant function has at least two poles, counted with orders. In general the function $z$ is typical only for the sphere: a compact Riemann surface with a function that has a single simple pole is isomorphic to the sphere, since this function has the degree $1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: geo.riemann-surfaces.false-constant
+requires:
+- atom: geo.riemann-surfaces.false-constant
+  capability: read
+  reason: Test the claim on the sphere.
+- atom: geo.riemann-surfaces.eg-sphere-torus
+  capability: apply
+  reason: Use the chart at infinity.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,61 @@
+id: ana.cont.continuous-at-irrationals.proof
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Few fractions with small denominators, and points of small oscillation
+gist: Near an irrational number the denominators are large, and the points of continuity always form a set that
+  is too large for the fractions.
+body: |-
+  *The idea*
+
+  For (a): a bounded interval contains only finitely many fractions with denominators up to $N$, so an irrational number has a neighbourhood without them. For (b): near a rational number the function varies little. Shrink intervals so that the variation tends to $0$ and each step avoids one rational number. The point that remains is irrational, and the function is continuous there.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $x$ is rational, $f(x)>0$, but every interval around $x$ contains irrational numbers, where $f$ is $0$. So $f$ is not continuous at $x$. Let $x$ be irrational and $\varepsilon>0$. Choose $N$ with $\frac1N<\varepsilon$. Finitely many fractions with denominators at most $N$ lie within distance $1$ of $x$, and none of them is $x$. So there is $\delta>0$ with $\delta\le1$ such that none of them lies within $\delta$ of $x$. For $|y-x|<\delta$ we have $0\le f(y)<\frac1N<\varepsilon$.
+
+  *Step 2.* Let $f$ be continuous at all rational numbers, let $I$ be an open interval, $\varepsilon>0$ and $r\in\mathbb R$; then there is a closed interval $J\subseteq I$ of positive length with $r\notin J$ and $|f(y)-f(z)|\le\varepsilon$ for all $y,z\in J$. By [[ana.line.dense]] $I$ contains a rational number different from $r$. By continuity there, $f$ varies by at most $\varepsilon$ on a small closed interval around it, which can be chosen inside $I$ and without $r$.
+
+  *Step 3.* Such a function is continuous at some irrational number, so part (b) holds. Let $r_1,r_2,\ldots$ be a list of the rational numbers. By the second step there are closed intervals $J_1\supseteq J_2\supseteq\cdots$, each $J_{n+1}$ in the interior of $J_n$, with $r_n\notin J_n$ and variation of $f$ at most $\frac1n$ on $J_n$. By [[ana.line.nested]] they have a common point $x$. It is different from all $r_n$, so it is irrational. For every $n$ it lies in the interior of $J_n$, so $|f(y)-f(x)|\le\frac1n$ for all $y$ close to $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.continuous-at-irrationals
+requires:
+- atom: ana.line.dense
+  capability: apply
+  reason: Find rational and irrational numbers in every interval.
+- atom: ana.line.nested
+  capability: apply
+  reason: Find a point in a sequence of intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The function in part (a)
+- id: s2
+  output: Let $f$ be continuous at all rational numbers, let $I$ be an open interval, $\varepsilon>0$ and $r\in\mathbb
+    R$; then there is a closed interval $J\subseteq I$ of positive length with $r\notin J$ and $|f(y)-f(z)|\le\varepsilon$
+    for all $y,z\in J$.
+  title: Intervals of small oscillation
+- id: s3
+  output: Such a function is continuous at some irrational number, so part (b) holds.
+  title: An irrational point of continuity
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous at all rational numbers, in part (b).
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Discontinuities.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Discontinuities.continuitySets
+  scope: Finite exclusion of small denominators within the unit ball gives exactly the irrational continuity points.
+    Nested closed intervals avoiding successive rationals with decreasing oscillation force an irrational continuity
+    point for any function continuous at all rationals.

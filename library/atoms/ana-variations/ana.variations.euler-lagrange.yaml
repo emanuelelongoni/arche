@@ -1,0 +1,25 @@
+id: ana.variations.euler-lagrange
+kind: statement
+cluster: ana-variations
+status: draft
+title: The equation of Euler and Lagrange
+gist: A curve that makes an integral smallest solves a differential equation, because no small change may improve
+  it.
+body: |-
+  Let $L(t,x,v)$ be a function of $t\in[a,b]$ and $x,v\in\mathbb R^n$ with continuous first partial derivatives. For a continuously differentiable $x:[a,b]\to\mathbb R^n$ let
+  $$J(x)=\int_a^bL(t,x(t),x'(t))\,dt.$$
+  Let $x$ satisfy $J(x)\le J(x+\eta)$ for all continuously differentiable $\eta:[a,b]\to\mathbb R^n$ with $\eta(a)=\eta(b)=0$ and sufficiently small values of $|\eta|$ and $|\eta'|$. Then the function $L_v(t,x(t),x'(t))$ is continuously differentiable, and
+  $$\frac d{dt}L_v(t,x,x')=L_x(t,x,x').$$
+  Here $L_x$ and $L_v$ are the vectors of the partial derivatives. A curve with this property is called *stationary*.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.lemma
+  capability: read
+  reason: Know the lemma of du Bois-Reymond.
+relations:
+- relation: generalises
+  target: geo.surfaces.geodesics
+  reason: Shortest curves on a surface are a special case.

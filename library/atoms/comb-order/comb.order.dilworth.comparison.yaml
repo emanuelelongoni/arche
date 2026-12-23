@@ -1,0 +1,21 @@
+id: comb.order.dilworth.comparison
+kind: comparison
+cluster: comb-order
+status: draft
+title: Within the order or through a graph
+gist: One proof uses only the order, and the other translates everything into matchings.
+body: |-
+  The proof by induction [[comb.order.dilworth.proof-by-induction]] is due to Galvin. It is short, and it shows on the way that the largest antichains have a highest one.
+
+  The proof by matchings [[comb.order.dilworth.proof-by-matchings]] shows that the theorem is a case of König's theorem. It also gives a fast method. The methods for matchings find the chains and the antichain together.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.order.dilworth.proof-by-induction
+- comb.order.dilworth.proof-by-matchings
+requires:
+- atom: comb.order.dilworth
+  capability: read
+  reason: Know the equality of the two numbers.

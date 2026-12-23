@@ -1,0 +1,41 @@
+id: comb.tilings.rectangle.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: Waves on a grid
+gist: The matrix of the grid has products of sine waves as eigenvectors, so its determinant is a product.
+body: |-
+  *The idea*
+
+  Consider the matrix $A$ of the whole grid, with the squares of both colours as rows and as columns.
+
+  *The argument*
+
+  Let $A$ have the entry $1$ for neighbours in a row, $i$ for neighbours in a column, and $0$ otherwise.
+
+  *Step 1.* $\det A=\prod_{j,k}\bigl(2\cos\frac{\pi j}{n+1}+2i\cos\frac{\pi k}{m+1}\bigr)$. For $1\le j\le n$ and $1\le k\le m$ let $f_{jk}(x,y)=\sin\frac{\pi jx}{n+1}\sin\frac{\pi ky}{m+1}$ at the square in the column $x$ and the row $y$. This is $0$ for $x=0$, $x=n+1$, $y=0$ and $y=m+1$. So the formula $\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\cos\beta\sin\alpha$ gives $Af_{jk}=\bigl(2\cos\frac{\pi j}{n+1}+2i\cos\frac{\pi k}{m+1}\bigr)f_{jk}$ at all squares, also at the border. The $n$ vectors $\bigl(\sin\frac{\pi jx}{n+1}\bigr)_x$ are eigenvectors of the matrix of a row for different eigenvalues, so they form a basis, and similarly for the columns. So the $f_{jk}$ form a basis.
+
+  *Step 2.* The formula holds. If $mn$ is odd, there is no tiling, and the factor for $j=\frac{n+1}2$, $k=\frac{m+1}2$ is $0$. Let $mn$ be even. Then there are equally many black and white squares. With the black squares first, $A=\begin{pmatrix}0&K\\K^T&0\end{pmatrix}$. So $|\det A|=|\det K|^2$, and the number of tilings is $|\det A|^{1/2}$. The absolute value of each factor in the first step is $\bigl(4\cos^2\frac{\pi j}{n+1}+4\cos^2\frac{\pi k}{m+1}\bigr)^{1/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.rectangle
+requires:
+- atom: comb.tilings.determinant
+  capability: apply
+  reason: Express the number of tilings by a determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\det A=\prod_{j,k}\bigl(2\cos\frac{\pi j}{n+1}+2i\cos\frac{\pi k}{m+1}\bigr)$.
+  title: The matrix of the grid
+- id: s2
+  output: The formula holds.
+  title: The number
+  after:
+  - s1

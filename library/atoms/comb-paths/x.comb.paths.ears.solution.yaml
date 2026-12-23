@@ -1,0 +1,35 @@
+id: x.comb.paths.ears.solution
+kind: solution
+cluster: comb-paths
+status: draft
+title: Walk from ear to ear
+gist: Such a triangulation is a strip of triangles between two corners, and at each step one chooses left or right.
+body: |-
+  *The answer*
+
+  In $m\,2^{m-5}$ of them. For $m=4$ this is $2$, and for $m=5$ it is $5$.
+
+  *The argument*
+
+  *Step 1.* Such a triangulation has exactly two *ears*, that is, triangles with two sides on the polygon. There are $m-2$ triangles and $m$ sides. Let $e$ triangles have two sides on the polygon and the other $m-2-e$ exactly one. For $m\ge4$ no triangle has three. So $2e+(m-2-e)=m$, and $e=2$.
+
+  *Step 2.* The number of triangulations of this kind with one of the ears marked is $m\,2^{m-4}$. The marked ear is determined by its middle vertex, for which there are $m$ possibilities. Its third side is a diagonal $uv$. The next triangle contains $uv$. If it is not the last one, it has exactly one side on the polygon, so its third vertex is the neighbour of $u$ or the neighbour of $v$ on the remaining polygon. This gives two choices, and then there is a new diagonal. After the ear there are $m-3$ triangles, and for the last one there is no choice. So there are $m-4$ choices between two possibilities, and all are allowed. Each triangulation is counted twice, once for each ear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.comb.paths.ears
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Such a triangulation has exactly two *ears*, that is, triangles with two sides on the polygon.
+  title: Two ears
+- id: s2
+  output: The number of triangulations of this kind with one of the ears marked is $m\,2^{m-4}$.
+  title: Counting
+  after:
+  - s1

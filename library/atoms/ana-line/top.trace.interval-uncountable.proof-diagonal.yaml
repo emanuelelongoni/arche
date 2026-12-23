@@ -1,0 +1,56 @@
+id: top.trace.interval-uncountable.proof-diagonal
+kind: proof
+cluster: ana-line
+status: draft
+title: Changing the diagonal
+gist: A list of sequences of zeros and ones always misses the sequence that differs from the n-th in the n-th place.
+body: |-
+  *The idea*
+
+  Infinite decimal fractions with the digits $0$ and $1$ are different numbers if their digits are different. If one had a list of all of them, one could write down a new one by changing the $n$-th digit of the $n$-th entry.
+
+  *The argument*
+
+  *Step 1.* Different sequences $c=(c_1,c_2,\ldots)$ of zeros and ones have different values $h(c)=\sum_kc_k10^{-k}$, and $0\le h(c)\le\frac19$. The partial sums increase and are at most $\sum_k10^{-k}=\frac19$, so the series converges by [[ana.line.monotone]]. Let $c$ and $d$ differ first at the place $m$, with $c_m=1$ and $d_m=0$. Then $h(c)-h(d)\ge10^{-m}-\sum_{k>m}10^{-k}=10^{-m}-\frac19\cdot10^{-m}>0$.
+
+  *Step 2.* No sequence $c^{(1)},c^{(2)},\ldots$ contains all sequences of zeros and ones. Let $d_n=1-c^{(n)}_n$. The sequence $d$ differs from $c^{(n)}$ in the $n$-th place.
+
+  *Step 3.* The interval $(a,b)$ is not countable. The map $c\mapsto a+(b-a)\frac{1+h(c)}2$ sends the sequences injectively into $(a,b)$, because $\frac12\le\frac{1+h(c)}2\le\frac59$. If $(a,b)$ were countable, the sequences could be put into a list, against the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.trace.interval-uncountable
+requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: Know that an infinite decimal fraction has a value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Different sequences $c=(c_1,c_2,\ldots)$ of zeros and ones have different values $h(c)=\sum_kc_k10^{-k}$,
+    and $0\le h(c)\le\frac19$.
+  title: Sequences become numbers
+- id: s2
+  output: No sequence $c^{(1)},c^{(2)},\ldots$ contains all sequences of zeros and ones.
+  title: No list of sequences is complete
+- id: s3
+  output: The interval $(a,b)$ is not countable.
+  title: The interval
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $a<b$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/RealLine/Uncountable.lean
+  declaration: Arche.Lessons.RealLine.Uncountable.diagonal
+  scope: Bounded increasing finite sums give decimal values, and the geometric tail separates the first unequal
+    digits. Flipping diagonal bits and embedding the values affinely into (a,b) for a < b prove uncountability and
+    omission by every countable set.

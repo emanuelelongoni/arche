@@ -1,0 +1,23 @@
+id: ana.fourier.smooth
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Smooth functions have small coefficients
+gist: Each derivative multiplies the coefficients by the frequency, so smooth functions have quickly convergent
+  series.
+body: |-
+  Let $f$ be continuous and periodic.
+
+  (a) If $\sum_n|\hat f(n)|<\infty$, then $S_Nf\to f$ uniformly.
+
+  (b) If $f$ has $k\ge1$ continuous derivatives, then $\widehat{f^{(k)}}(n)=(2\pi in)^k\hat f(n)$ for all $n$, and $n^k\hat f(n)\to0$ for $|n|\to\infty$.
+
+  (c) If $f$ has a continuous derivative, then $\sum_n|\hat f(n)|<\infty$, so $S_Nf\to f$ uniformly.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients.

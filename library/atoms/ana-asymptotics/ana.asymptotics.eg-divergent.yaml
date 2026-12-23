@@ -1,0 +1,29 @@
+id: ana.asymptotics.eg-divergent
+kind: example
+cluster: ana-asymptotics
+status: draft
+title: A divergent series that computes an integral
+gist: The error after some terms is smaller than the next term, so a series with radius of convergence zero gives
+  the integral with an error below 0.00004.
+body: |-
+  For $\lambda>0$ let $F(\lambda)=\int_0^\infty\frac{e^{-\lambda t}}{1+t}\,dt$. We have
+  $$\frac1{1+t}=\sum_{k<N}(-1)^kt^k+(-1)^N\frac{t^N}{1+t}.$$
+  As $\int_0^\infty t^ke^{-\lambda t}\,dt=\frac{k!}{\lambda^{k+1}}$, this gives
+  $$F(\lambda)=\sum_{k<N}(-1)^k\frac{k!}{\lambda^{k+1}}+R_N,\qquad|R_N|\le\frac{N!}{\lambda^{N+1}}.$$
+  So $F(\lambda)\sim\sum(-1)^k\frac{k!}{\lambda^{k+1}}$. For no $\lambda$ does this series converge, as the absolute values of its terms tend to infinity.
+
+  For $\lambda=10$ the absolute values $\frac{k!}{10^{k+1}}$ decrease up to $k=9$, are equal for $k=9$ and $k=10$, and increase from there on. With $N=10$ the error is at most $\frac{10!}{10^{11}}<0.00004$. More terms do not help, as the bound does not get smaller.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.expansion
+  capability: read
+  reason: Know what an asymptotic expansion is.
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Divergent.lean
+  declaration: Arche.Lessons.Asymptotics.Divergent.expansion
+  scope: The geometric recurrence and gamma moments give the finite expansion and absolute error for every positive
+    parameter and every truncation. Companion theorems divergent and ten prove divergence by magnitude growth and
+    the numerical estimate with the tie at indices nine and ten.

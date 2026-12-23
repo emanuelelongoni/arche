@@ -1,0 +1,48 @@
+id: nt.additive.sidon.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: Slide a window
+gist: Count the pairs of elements in all windows of a fixed length, and remember that each distance occurs only
+  once.
+body: |-
+  *The idea*
+
+  In a Sidon set two different pairs $a<b$ and $c<d$ have different distances $b-a$ and $d-c$.
+
+  *The argument*
+
+  *Step 1.* Let $|A|=k$ and let $u\ge1$ be an integer. Then $k^2\le(N+u)\bigl(1+\frac ku\bigr)$. For each integer $t$ with $-u<t<N$ let $w_t$ be the number of elements of $A$ among $t+1,\ldots,t+u$. There are $N+u-1$ such $t$. Each element is counted $u$ times, so $\sum w_t=uk$. A pair with the distance $\delta<u$ lies in $u-\delta$ windows. As each distance occurs at most once, $\sum\frac{w_t(w_t-1)}2\le\sum_{\delta=1}^{u-1}(u-\delta)=\frac{u(u-1)}2$. By the Cauchy–Schwarz inequality
+  $$\frac{(uk)^2}{N+u}\le\sum w_t^2\le uk+u(u-1)\le uk+u^2.$$
+
+  *Step 2.* Part (a) holds. The $\frac{k(k-1)}2$ distances are different numbers from $1$ to $N-1$. So $k(k-1)<2N$, and $k\le2\sqrt N$. Let $\varepsilon=N^{-1/4}$ and $u=\lceil N^{3/4}\rceil$. Then $u\le2\varepsilon N$ and $\frac ku\le2\varepsilon$. By the first step $k^2\le N(1+2\varepsilon)^2$, so $k\le\sqrt N+2N^{1/4}$.
+
+  *Step 3.* Part (b) holds. Let $2pi+r_i+2pj+r_j$ be given. As $0\le r_i+r_j<2p$, the numbers $i+j$ and $r_i+r_j$ are determined. So $i+j$ and $i^2+j^2$ are determined modulo $p$, and so are $2ij=(i+j)^2-(i^2+j^2)$ and, as $p$ is odd, $ij$. So the set $\{i,j\}$ is determined as the set of the roots of a quadratic polynomial over $\mathbb Z/p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.sidon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $|A|=k$ and let $u\ge1$ be an integer.
+  title: Windows
+- id: s2
+  output: Part (a) holds.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Additive/Sidon.lean
+  declaration: Arche.Lessons.Additive.Sidon.sidon
+  scope: Counts window pairs in both orientations by their offsets, applies Cauchy–Schwarz and optimises with the
+    ceiling of the cubed fourth root, treating zero separately. For odd primes, recovers the index sum and product
+    and factors the quadratic to prove the Sidon property, cardinality and range.

@@ -1,0 +1,51 @@
+id: ana.cont.monotone-jumps.proof
+kind: proof
+cluster: ana-continuity
+status: draft
+title: A fraction in every jump
+gist: Different jumps leave out disjoint intervals of values, and each contains a fraction of its own.
+body: |-
+  *The idea*
+
+  At a discontinuity the function jumps over an interval of values. The intervals of different jumps do not overlap. Choose a rational number in each. There are only countably many rational numbers.
+
+  *The argument*
+
+  For each $x$ let $f(x-)=\sup\{f(y):y<x\}$ and $f(x+)=\inf\{f(y):y>x\}$. Then $f(x-)\le f(x)\le f(x+)$.
+
+  *Step 1.* If $f$ is not continuous at $x$, then $f(x-)<f(x+)$. Suppose the two are equal, so that both are $f(x)$. For $\varepsilon>0$ there are $y<x<z$ with $f(y)>f(x)-\varepsilon$ and $f(z)<f(x)+\varepsilon$. All values between $y$ and $z$ lie between these, so $f$ is continuous at $x$.
+
+  *Step 2.* The set of discontinuities is countable. For each such $x$ choose a rational $r_x$ with $f(x-)<r_x<f(x+)$ [[ana.line.dense]]. For two of them, $x<x'$, take $y$ with $x<y<x'$. Then $r_x<f(x+)\le f(y)\le f(x'-)<r_{x'}$. So $x\mapsto r_x$ is injective, and the rational numbers are countable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.monotone-jumps
+requires:
+- atom: ana.line.dense
+  capability: apply
+  reason: Choose a rational number in each gap.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is not continuous at $x$, then $f(x-)<f(x+)$.
+  title: Discontinuities are jumps
+- id: s2
+  output: The set of discontinuities is countable.
+  title: Different jumps have different fractions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is increasing.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Discontinuities.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Discontinuities.jumps
+  scope: Equality of the one-sided bounds gives continuity by squeezing nearby values. A rational in each strict
+    gap gives an injection of the discontinuities into the rationals.

@@ -1,0 +1,42 @@
+id: x.ana.duality.no-predual.solution
+kind: solution
+cluster: ana-duality
+status: draft
+title: Move a small coordinate
+gist: Every sequence in the ball has a coordinate that can be changed in both directions.
+body: |-
+  *The answer*
+
+  There are no extreme points.
+
+  *The argument*
+
+  *Step 1.* No $x\in c_0$ with $\|x\|\le1$ is an extreme point of the ball. As $x_n\to0$, there is $n$ with $|x_n|\le\frac12$. Let $e_n$ be the sequence with $1$ at the place $n$ and $0$ elsewhere. Then $x\pm\frac12e_n$ lie in the ball, and $x$ is their mean.
+
+  *Step 2.* $c_0$ is not a dual space. The unit ball of $X^*$ is convex and compact in the weak-star topology, which is locally convex. By the theorem of Krein and Milman it has an extreme point. Extreme points are defined by the vector space structure alone, so an isomorphism with the same norm would give one in the ball of $c_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.duality.no-predual
+requires:
+- atom: ana.duality.krein-milman
+  capability: apply
+  reason: Compare with the ball of a dual space.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: Know that the ball of a dual space is compact.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No $x\in c_0$ with $\|x\|\le1$ is an extreme point of the ball.
+  title: No extreme points
+- id: s2
+  output: $c_0$ is not a dual space.
+  title: No predual
+  after:
+  - s1

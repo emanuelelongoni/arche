@@ -1,0 +1,54 @@
+id: nt.units.periodic.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Only finitely many equations
+gist: All complete quotients satisfy quadratic equations with the same discriminant and with bounded coefficients.
+body: |-
+  *The idea*
+
+  If two complete quotients agree, everything after them repeats.
+
+  *The argument*
+
+  *Step 1.* If the fraction becomes periodic, $\alpha$ is quadratic. We have $\alpha_{k+l}=\alpha_k$ for $k\ge k_0$, since a number is determined by its partial quotients. Put $\beta=\alpha_{k_0}$. By (b) of [[nt.approx.convergents]] for $\beta$ we have $\beta=\frac{\beta p+p'}{\beta q+q'}$ with integers and $q>0$. So $\beta$ is a root of $qX^2+(q'-p)X-p'$. The number $\alpha$ is a quotient of two integer linear expressions in $\beta$, so it lies in $\mathbb Q(\beta)$, and it is irrational.
+
+  *Step 2.* If $\alpha$ is quadratic, the fraction becomes periodic. Let $f(x,y)=ax^2+bxy+cy^2$ with $f(\alpha,1)=0$. Insert $\alpha=\frac{\alpha_{k+1}p_k+p_{k-1}}{\alpha_{k+1}q_k+q_{k-1}}$. So $\alpha_{k+1}$ is a root of $AX^2+BX+C$ with $A=f(p_k,q_k)$ and $C=f(p_{k-1},q_{k-1})$, and $B^2-4AC=b^2-4ac$, since the substitution has the determinant $\pm1$. We have
+  $$|f(p_k,q_k)|=q_k^2|a|\Bigl|\frac{p_k}{q_k}-\alpha\Bigr|\Bigl|\frac{p_k}{q_k}-\bar\alpha\Bigr|\le|a|(1+|\alpha-\bar\alpha|)$$
+  for $k\ge0$. So $A$ and $C$ are bounded, and then so is $B$. Here $A\ne0$, as $f$ has no rational zero. There are finitely many such equations, so $\alpha_j=\alpha_k$ for some $j<k$.
+
+  *Step 3.* If $\alpha_k$ is reduced, $\alpha_{k+1}$ is reduced and $a_k=\lfloor-1/\bar\alpha_{k+1}\rfloor$. We have $\bar\alpha_{k+1}=\frac1{\bar\alpha_k-a_k}$ and $\bar\alpha_k-a_k<-1$, as $a_k\ge1$. So $-1<\bar\alpha_{k+1}<0$. And $-\frac1{\bar\alpha_{k+1}}=a_k-\bar\alpha_k$ lies between $a_k$ and $a_k+1$.
+
+  *Step 4.* Part (b) holds. Let $\alpha$ be reduced. By the second step $\alpha_j=\alpha_k$ for some $j<k$. By the third step $\alpha_{j}$ determines $a_{j-1}$ and so $\alpha_{j-1}=a_{j-1}+\frac1{\alpha_j}$. So $\alpha_{j-1}=\alpha_{k-1}$, and finally $\alpha_0=\alpha_{k-j}$. Conversely let $k_0=0$. Then $a_0=a_l\ge1$, so $\alpha>1$. We may take $l\ge3$. Then $\alpha$ is a root of $g=qX^2+(q'-p)X-p'$ with $p=p_{l-1}>p'=p_{l-2}>0$ and $q=q_{l-1}\ge q'=q_{l-2}$. So $g(0)<0$ and $g(-1)=q-q'+p-p'>0$. So there is a root between $-1$ and $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.periodic
+requires:
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Express the number by a complete quotient, and bound the error of a convergent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the fraction becomes periodic, $\alpha$ is quadratic.
+  title: Periodic fractions
+- id: s2
+  output: If $\alpha$ is quadratic, the fraction becomes periodic.
+  title: Quadratic numbers
+  after:
+  - s1
+- id: s3
+  output: If $\alpha_k$ is reduced, $\alpha_{k+1}$ is reduced and $a_k=\lfloor-1/\bar\alpha_{k+1}\rfloor$.
+  title: Reduced numbers stay reduced
+- id: s4
+  output: Part (b) holds.
+  title: Purely periodic fractions
+  after:
+  - s2
+  - s3

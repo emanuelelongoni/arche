@@ -1,0 +1,18 @@
+id: comb.tilings.aztec
+kind: statement
+cluster: comb-tilings
+status: draft
+title: The Aztec diamond
+gist: A region with the shape of a diamond with stairs has a power of two as its number of tilings.
+body: |-
+  Let $n\ge1$. The *Aztec diamond* of order $n$ consists of $2n$ rows of $2,4,\ldots,2n,2n,\ldots,4,2$ unit squares, whose centres lie on one vertical line. (Elkies, Kuperberg, Larsen and Propp) It has exactly
+  $$2^{n(n+1)/2}$$
+  tilings by dominoes.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tilings.schroeder
+  capability: read
+  reason: Know large and small Schröder paths.

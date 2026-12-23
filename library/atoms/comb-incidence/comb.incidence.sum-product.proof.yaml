@@ -1,0 +1,49 @@
+id: comb.incidence.sum-product.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: Lines with many points in a grid
+gist: The sums and products form a grid that contains many points on each of many lines.
+body: |-
+  *The idea*
+
+  This is a proof of Elekes. The line $y=a(x-b)$ passes through $(b+c,ac)$ for every $c$.
+
+  *The argument*
+
+  Let $n=|A|$ and $N=|A+A|\cdot|A\cdot A|$. It is enough to show $N\ge c'n^{5/2}$ with $c'>0$.
+
+  *Step 1.* Let $P=(A+A)\times(A\cdot A)$, and let $\mathcal L$ be the set of the lines $y=a(x-b)$ with $a\in A\setminus\{0\}$ and $b\in A$. There are $L\ge n(n-1)\ge\frac{n^2}2$ of them, and each contains at least $n$ points of $P$. For $a\ne0$ different pairs $(a,b)$ give different lines. The points $(b+c,ac)$ with $c\in A$ are different.
+
+  *Step 2.* The bound holds. By assumption $nL\le C(N^{2/3}L^{2/3}+N+L)$. So one of the three members is at least $\frac{nL}{3C}$. If it is the first, $N^{2/3}\ge\frac{nL^{1/3}}{3C}$, so $N\ge\bigl(\frac n{3C}\bigr)^{3/2}L^{1/2}\ge\frac{n^{5/2}}{\sqrt2(3C)^{3/2}}$. If it is the second, $N\ge\frac{nL}{3C}\ge\frac{n^3}{6C}$. If it is the third, $n\le3C$, and $N\ge1\ge\frac{n^{5/2}}{(3C)^{5/2}}$. $\blacksquare$
+
+  *Remarks*
+
+  The assumption is the theorem of Szemerédi and Trotter. Its proof is not in the library yet, so the result here is an implication.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.sum-product
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $P=(A+A)\times(A\cdot A)$, and let $\mathcal L$ be the set of the lines $y=a(x-b)$ with $a\in A\setminus\{0\}$
+    and $b\in A$.
+  title: The grid
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Incidence/SumProduct.lean
+  declaration: Arche.Lessons.Incidence.SumProduct.sumProduct
+  scope: Assuming the real incidence bound, the Elekes grid and three dominant-term cases give the maximum bound
+    with constant (6C)^(−5/4). Integer powers clear the fractional exponents.

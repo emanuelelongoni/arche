@@ -1,0 +1,28 @@
+id: x.lin.systems.zero-margins
+kind: problem
+cluster: lin-systems
+status: draft
+title: Squares of numbers with zero margins
+gist: Six conditions on nine numbers, where one condition is not needed.
+body: |-
+  Let $K$ be a field. Consider the $3$ by $3$ arrays of elements of $K$ in which every row and every column has sum $0$.
+
+  (a) Six sums are required to be $0$, and there are nine entries. Is the space of these arrays of dimension $9-6=3$?
+
+  (b) How many such arrays are there when $K$ has $q$ elements?
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Read the conditions as a homogeneous system.
+exercises:
+- atom: lin.systems.rank
+  capability: apply
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

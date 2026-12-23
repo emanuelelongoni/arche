@@ -1,0 +1,43 @@
+id: fld.galois.eg-pythagoras
+kind: example
+cluster: fld-galois
+status: draft
+title: Right triangles from complex conjugation
+gist: For the field with the imaginary unit the theorem gives all right triangles with integer sides.
+body: |-
+  Let $L=\mathbb Q(i)$ and $K=\mathbb Q$. The group has two elements, and its generator is the complex conjugation. The norm of $u+vi$ is $u^2+v^2$.
+
+  *Rational points on the circle*
+
+  Let $u,v$ be rational with $u^2+v^2=1$. By [[fld.galois.theorem-90]] there is $b=m+ni\ne0$ with
+  $$u+vi=\frac{m+ni}{m-ni}=\frac{(m+ni)^2}{m^2+n^2}=\frac{m^2-n^2}{m^2+n^2}+\frac{2mn}{m^2+n^2}\,i.$$
+  We may multiply $b$ by a rational number, so we may choose integers $m$ and $n$.
+
+  *Triangles*
+
+  If $x^2+y^2=z^2$ with positive integers, let $u=\frac xz$ and $v=\frac yz$. Then $x:y:z=(m^2-n^2):2mn:(m^2+n^2)$. For $m=2$, $n=1$ this is $3:4:5$.
+
+  *The element b*
+
+  The proof gives $b$ explicitly. With $c_1=1$, $c_\sigma=a=u+vi$ and $x=1$ one gets $b=1+a=(1+u)+vi$, unless $a=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.theorem-90
+  capability: apply
+  reason: Write a number of norm one as a quotient.
+parts:
+- id: rational-points-on-the-circle
+  title: Rational points on the circle
+- id: triangles
+  title: Triangles
+- id: the-element-b
+  title: The element b
+lean:
+  path: lean/Arche/Lessons/Galois/Pythagoras.lean
+  declaration: Arche.Lessons.Galois.Pythagoras.parametrization
+  scope: Identifies the two Gaussian automorphisms, computes the norm and applies Hilbert 90, then clears rational
+    denominators to obtain the circle and triangle ratios and the 3–4–5 example. The explicit sum gives 1 + a away
+    from −1, with i handling the exception.

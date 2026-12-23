@@ -1,0 +1,20 @@
+id: comb.extremal.regularity
+kind: statement
+cluster: comb-extremal
+status: draft
+title: Szemerédi's regularity lemma
+gist: The vertices of every large graph can be divided into a bounded number of parts such that most pairs of parts
+  look like random graphs.
+body: |-
+  Let $G$ be a graph with the vertex set $V$, $|V|=n\ge1$. For nonempty $X,Y\subseteq V$ let $d(X,Y)$ be the number of the pairs $(x,y)\in X\times Y$ that are neighbours, divided by $|X||Y|$. Let $\varepsilon>0$. The pair $(X,Y)$ is called *$\varepsilon$-regular* if
+  $$|d(X',Y')-d(X,Y)|\le\varepsilon\quad\text{for all }X'\subseteq X,\ Y'\subseteq Y\text{ with }|X'|\ge\varepsilon|X|,\ |Y'|\ge\varepsilon|Y|.$$
+
+  For each $\varepsilon>0$ there is $M$, which does not depend on $G$, such that $V$ can be divided into nonempty parts $V_1,\ldots,V_k$ with $k\le M$ for which the sum of $|V_i||V_j|$ over all pairs $(i,j)$ such that $(V_i,V_j)$ is not $\varepsilon$-regular is at most $\varepsilon n^2$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and their edges.

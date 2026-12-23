@@ -1,0 +1,41 @@
+id: prob.limits.random-signs.proof-by-a-maximal-inequality
+kind: proof
+cluster: prob-limits
+status: draft
+title: The largest partial sum
+gist: The largest of the partial sums is seldom much larger than the last one usually is.
+body: |-
+  *The idea*
+
+  This is a proof of Kolmogorov. Stop at the first time when the sum is large. What comes later has the mean $0$ and cannot make the square smaller on average.
+
+  *The argument*
+
+  *Step 1.* For $m<n$ and $t>0$ we have $P\bigl(\max_{m<k\le n}|S_k-S_m|\ge t\bigr)\le\frac1{t^2}\sum_{m<k\le n}a_k^2$, where $S_k=\sum_{j\le k}\varepsilon_ja_j$. Let $T_k=S_k-S_m$, and let $A_k$ be the event that $k$ is the first index with $|T_k|\ge t$. On $A_k$ we have $T_n^2\ge T_k^2+2T_k(T_n-T_k)$. The variable $T_k1_{A_k}$ depends only on $\varepsilon_{m+1},\ldots,\varepsilon_k$, and $T_n-T_k$ only on later signs. So the mean of their product is $0$. So $E(T_n^21_{A_k})\ge E(T_k^21_{A_k})\ge t^2P(A_k)$. Add over $k$: $t^2\sum P(A_k)\le E(T_n^2)=\sum_{m<k\le n}a_k^2$.
+
+  *Step 2.* The series converges almost surely. For $t>0$ let $B_t$ be the event that for every $m$ there is $k>m$ with $|S_k-S_m|\ge t$. By the first step and $n\to\infty$, $P(B_t)\le\frac1{t^2}\sum_{k>m}a_k^2$ for every $m$. So $P(B_t)=0$. Outside the union of the events $B_{1/j}$ with $j=1,2,\ldots$ the sums $S_k$ form a Cauchy sequence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.random-signs
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m<n$ and $t>0$ we have $P\bigl(\max_{m<k\le n}|S_k-S_m|\ge t\bigr)\le\frac1{t^2}\sum_{m<k\le n}a_k^2$,
+    where $S_k=\sum_{j\le k}\varepsilon_ja_j$.
+  title: A maximal inequality
+- id: s2
+  output: The series converges almost surely.
+  title: Convergence
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/SignsMaximal.lean
+  declaration: Arche.Lessons.LimitTheorems.SignsMaximal.convergence
+  scope: For the same sign model, first-hit events and independence of later increments give the maximal inequality.
+    Continuity of probability and vanishing square tails give the Cauchy criterion at countably many thresholds.

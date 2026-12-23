@@ -1,0 +1,42 @@
+id: comb.partitions.odd-distinct.proof-by-doubling
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Merge equal parts
+gist: Add two equal parts again and again until all parts are different, and undo it by halving.
+body: |-
+  *The idea*
+
+  Every number is a power of $2$ times an odd number. If the odd number $m$ occurs $j$ times as a part, write $j$ in base $2$.
+
+  *The argument*
+
+  *Step 1.* Define a map $\alpha$ from the partitions into odd parts to those into different parts, and a map $\beta$ back. For $\alpha$ let the odd number $m$ occur $j$ times, and write $j=2^{a_1}+2^{a_2}+\cdots$ with different $a_i\ge0$. Replace the $j$ parts $m$ by the parts $2^{a_1}m,2^{a_2}m,\ldots$ The sum does not change, and all new parts are different, because every integer has only one form $2^am$ with $m$ odd. For $\beta$ replace each part $2^am$ with $m$ odd by $2^a$ parts $m$.
+
+  *Step 2.* We have $\beta\alpha=\mathrm{id}$ and $\alpha\beta=\mathrm{id}$. After $\alpha$ and $\beta$ the part $m$ occurs $2^{a_1}+2^{a_2}+\cdots=j$ times. Conversely if a partition into different parts contains exactly the parts $2^{a_1}m,2^{a_2}m,\ldots$ for an odd $m$, then $\beta$ makes $j=2^{a_1}+2^{a_2}+\cdots$ parts $m$. Since the expansion in base $2$ is unique, $\alpha$ returns the same parts. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.odd-distinct
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Define a map $\alpha$ from the partitions into odd parts to those into different parts, and a map $\beta$
+    back.
+  title: Merging and splitting
+- id: s2
+  output: We have $\beta\alpha=\mathrm{id}$ and $\alpha\beta=\mathrm{id}$.
+  title: The two maps are inverse to each other
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Partitions/OddDistinct.lean
+  declaration: Arche.Lessons.Partitions.OddDistinct.doubling
+  scope: Binary expansion and recombination give inverse maps on multiplicity coordinates, with each distinct part
+    indexed by its odd core and exponent. The file proves uniqueness of these indices and the weight formula without
+    converting the coordinates to Mathlib multisets.

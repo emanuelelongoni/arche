@@ -1,0 +1,44 @@
+id: prob.brownian.exit.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Two martingales
+gist: The motion itself gives the probability, and its square minus the time gives the expected time.
+body: |-
+  *The idea*
+
+  Stop at $\min(\tau,T)$ and let $T\to\infty$. Up to the time $\tau$ the motion is bounded.
+
+  *The argument*
+
+  By [[prob.brownian.reflection]] $\tau<\infty$ almost surely.
+
+  *Step 1.* The first formula holds. For $\sigma=\min(\tau,T)$ we have $E(B_\sigma)=0$ and $|B_\sigma|\le\max(a,b)$. For $T\to\infty$ we get $E(B_\tau)=0$. With $x=P(B_\tau=b)$ this is $xb-(1-x)a=0$.
+
+  *Step 2.* The second formula holds. We have $E(\sigma)=E(B_\sigma^2)$. For $T\to\infty$ the left side increases to $E(\tau)$ and the right side tends to $E(B_\tau^2)=\frac a{a+b}b^2+\frac b{a+b}a^2=ab$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.exit
+requires:
+- atom: prob.brownian.stopping
+  capability: apply
+  reason: Compute mean values at bounded times.
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Know that the interval is left.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first formula holds.
+  title: The probability
+- id: s2
+  output: The second formula holds.
+  title: The time
+  after:
+  - s1

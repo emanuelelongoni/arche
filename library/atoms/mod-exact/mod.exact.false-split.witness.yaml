@@ -1,0 +1,33 @@
+id: mod.exact.false-split.witness
+kind: witness
+cluster: mod-exact
+status: draft
+title: Room for one more group of order two
+gist: With infinitely many copies of a group of order two one more makes no difference, and so the isomorphism says
+  nothing about the maps.
+body: |-
+  Let $C$ be the direct sum of infinitely many copies $C_1,C_2,\ldots$ of $\mathbb Z/2$, and let $B=\mathbb Z\oplus C$. Let $f:\mathbb Z\to B$ be $f(n)=(2n,0)$. The quotient of $B$ by the image is $\mathbb Z/2\oplus C$. This is isomorphic to $C$: shift the copies by one. So there is a short exact sequence $0\to\mathbb Z\to B\to C\to0$ with $B=\mathbb Z\oplus C$.
+
+  It does not split. A linear map $r:B\to\mathbb Z$ with $rf=\mathrm{id}$ would satisfy $1=r(2,0)=2\,r(1,0)$, which is impossible in $\mathbb Z$.
+
+  *What is true*
+
+  The claim is about the maps and not about the modules. For finite abelian groups, and more generally for finitely generated modules over commutative noetherian rings, the claim is nevertheless correct, by a theorem of Miyata.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: mod.exact.false-split
+requires:
+- atom: mod.exact.false-split
+  capability: read
+  reason: Test the claim on infinite sums.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ExactSequences/FalseSplit.lean
+  declaration: Arche.Lessons.ExactSequences.FalseSplit.obstruction
+  scope: Reduction of the integer coordinate followed by the shift on the countable direct sum gives the short exact
+    sequence with literal product middle term. Parity excludes a retraction, the splitting criterion used here,
+    leaving the Miyata remark outside the certificate.

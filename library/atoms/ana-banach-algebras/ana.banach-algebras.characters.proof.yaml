@@ -1,0 +1,57 @@
+id: ana.banach-algebras.characters.proof
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: Divide by a maximal ideal
+gist: The quotient by a maximal ideal is a Banach algebra in which one can divide, so it consists of numbers.
+body: |-
+  *The idea*
+
+  An element that is not invertible lies in a maximal ideal.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $\chi(a)-a$ lies in the kernel of $\chi$, so it is not invertible, as invertible elements have values different from $0$. So $\chi(a)\in\sigma(a)$, and $|\chi(a)|\le r(a)$.
+
+  *Step 2.* Part (b) holds. The kernel of a character is a maximal ideal, since the quotient is the field $\mathbb C$, and it determines $\chi$, because $a-\chi(a)\in\ker\chi$. Let $I$ be a maximal ideal. No element of $I$ is invertible, so $\|1-x\|\ge1$ for $x\in I$. This also holds for the elements of the closure of $I$, which is an ideal. So the closure is not $A$, and $I$ is closed. The quotient $A/I$ with the norm $\|a+I\|=\inf_{x\in I}\|a+x\|$ is complete, and $\|1+I\|=1$. It is a field. By the theorem of Gelfand and Mazur it is $\mathbb C$. So $I$ is the kernel of the character $A\to A/I=\mathbb C$.
+
+  *Step 3.* Part (c) holds. By the first step $\chi(a)\in\sigma(a)$. Conversely let $\lambda\in\sigma(a)$. The ideal $(\lambda-a)A$ does not contain $1$. By Zorn's lemma it lies in a maximal ideal, that is, in the kernel of a character $\chi$, and $\chi(a)=\lambda$. The last claim is the formula in [[ana.banach-algebras.spectrum]].
+
+  *Step 4.* Part (d) holds. The map $\chi\mapsto(\chi(a))_{a\in A}$ identifies $X_A$ with a subset of the product of the discs $|z|\le\|a\|$, which is compact. The subset is given by the conditions $\chi(a+b)=\chi(a)+\chi(b)$, $\chi(\lambda a)=\lambda\chi(a)$, $\chi(ab)=\chi(a)\chi(b)$ and $\chi(1)=1$. Each one concerns finitely many coordinates and defines a closed set. So $X_A$ is compact and Hausdorff. The transform is a homomorphism, and $\hat a=0$ means $r(a)=0$ by (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.characters
+requires:
+- atom: ana.banach-algebras.gelfand-mazur
+  capability: apply
+  reason: Identify the quotient with the complex numbers.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Show that the set of characters is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bounds
+- id: s2
+  output: Part (b) holds.
+  title: Maximal ideals
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Spectral values
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: A compact space
+  after:
+  - s1
+  - s3

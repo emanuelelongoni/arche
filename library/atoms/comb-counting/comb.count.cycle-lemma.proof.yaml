@@ -1,0 +1,52 @@
+id: comb.count.cycle-lemma.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: The last visit to each height
+gist: Walk along the repeated sequence for ever, and look when each height is left for good.
+body: |-
+  *The idea*
+
+  Repeat the sequence in both directions without end. The walk comes from below and goes up to infinity. It visits every height a last time. The good starting points are exactly these last visits.
+
+  *The argument*
+
+  Let $x_{i+m}=x_i$ for all integers $i$, and let $h(j)$ be the height after $j$ steps: $h(0)=0$ and $h(j)-h(j-1)=x_j$ for all integers $j$. Then $h(j+m)=h(j)+s$.
+
+  *Step 1.* The rotation that starts after $x_j$ has positive partial sums if and only if $h(i)\ne h(j)$ for all $i>j$, that is, if $j$ is the last visit to its height. The partial sums are $h(i)-h(j)$ for $j<i\le j+m$. If they are positive, then $h(i)>h(j)$ for all $i>j$, because $h(i+m)>h(i)$. Conversely suppose that $j$ is the last visit to its height and $h(i)<h(j)$ for some $i>j$. Since $h$ tends to infinity in steps of $1$, it would return to the height $h(j)$ after $i$.
+
+  *Step 2.* Exactly $s$ of $m$ consecutive integers $j$ are last visits. The height tends to $\infty$ for $j\to\infty$ and to $-\infty$ for $j\to-\infty$ in steps of $1$. So every integer $c$ is visited, and there is a last visit $\ell(c)$. We have $\ell(c+s)=\ell(c)+m$. So the last visits repeat with the period $m$, and the $s$ numbers $\ell(1),\ldots,\ell(s)$ represent them, one from each class modulo $m$. They lie in different classes: if $\ell(c)=\ell(c')+tm$, then $c=c'+ts$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.cycle-lemma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rotation that starts after $x_j$ has positive partial sums if and only if $h(i)\ne h(j)$ for all $i>j$,
+    that is, if $j$ is the last visit to its height.
+  title: Good starting points
+- id: s2
+  output: Exactly $s$ of $m$ consecutive integers $j$ are last visits.
+  title: Count them
+  after:
+  - s1
+hypotheses:
+- hypothesis: The steps are $1$ or $-1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $s>0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Counting/Cycle.lean
+  declaration: Arche.Lessons.Counting.Cycle.rotations
+  scope: For a periodic integer extension of a unit-step word with positive total s, good rotations are precisely
+    last visits. Translating visits by periods gives a bijection with height residues 0 through s−1.

@@ -1,0 +1,24 @@
+id: x.ring.roots.cubes-and-squares
+kind: problem
+cluster: ring-roots
+status: draft
+title: How close can a cube come to a square?
+gist: Find a lower bound for the degree of the difference between a cube and a square of polynomials.
+body: |-
+  Let $f$ and $g$ be complex polynomials without a common root, $f$ not constant, and $f^3\ne g^2$. Show that
+  $$\deg(f^3-g^2)\ge\tfrac12\deg f+1.$$
+  Check that $f=X^2+2$ and $g=X^3+3X$ give equality.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.mason-stothers
+  capability: read
+  reason: Know the bound for the degrees.
+exercises:
+- atom: ring.roots.mason-stothers
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

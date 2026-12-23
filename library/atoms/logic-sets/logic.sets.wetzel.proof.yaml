@@ -1,0 +1,57 @@
+id: logic.sets.wetzel.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Count the points where two functions agree
+gist: If there are few functions, some point separates them all, and otherwise one constructs the functions one
+  by one.
+body: |-
+  *The idea*
+
+  This is a proof of Erdős. Two different entire functions agree only at isolated points.
+
+  *The argument*
+
+  *Step 1.* (2) implies (1). Suppose (1) is false. Then a set of the size of $\omega_1$ is smaller than $\mathbb R$ and $\mathbb C$. Let $F$ be uncountable. Choose $F'\subseteq F$ with the size of $\omega_1$. For different $f,g\in F'$ the set of all $z$ with $f(z)=g(z)$ has no limit point by [[ana.complex.identity]], so it is countable. There are $|\omega_1|$ pairs. So the union of these sets has at most the size of $\omega_1$, and there is $z\in\mathbb C$ outside it. The values $f(z)$ for $f\in F'$ are all different, so they are uncountably many.
+
+  *Step 2.* Let $w_1,w_2,\ldots$ be different complex numbers, $g_1,g_2,\ldots$ entire functions, and $D\subseteq\mathbb C$ dense. There is an entire $f$ with $f(w_n)\in D$ and $f(w_n)\ne g_n(w_n)$ for all $n$. Let
+  $$f(z)=\varepsilon_0+\varepsilon_1(z-w_1)+\varepsilon_2(z-w_1)(z-w_2)+\cdots$$
+  The value $f(w_n)$ depends only on $\varepsilon_0,\ldots,\varepsilon_{n-1}$, and $\varepsilon_{n-1}$ has the factor $\prod_{i<n}(w_n-w_i)\ne0$ in it. So one can choose $\varepsilon_{n-1}$ after the earlier ones, as small as one likes, such that $f(w_n)$ has the two properties. Let $|\varepsilon_n|\prod_{i\le n}(n+|w_i|)\le2^{-n}$. Then the series converges uniformly on every disc, and by [[ana.complex.morera]] $f$ is entire.
+
+  *Step 3.* (1) implies (2). By (1) one can write $\mathbb C=\{z_\alpha:\alpha<\omega_1\}$ without repetition. Let $D$ be the set of the numbers $p+qi$ with rational $p,q$. For infinite $\beta<\omega_1$ construct by recursion an entire function $f_\beta$ that is different from all earlier ones, with $f_\beta(z_\alpha)\in D$ for all $\alpha<\beta$. This is possible by the second step, because there are only countably many $\alpha<\beta$. The second step expects a sequence of functions $g_n$ that are to be avoided. If there are only finitely many earlier functions, or none, fill the sequence with the function $0$. For each $\alpha$ the values $f_\beta(z_\alpha)$ lie in $D$ except for the countably many $\beta\le\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.wetzel
+requires:
+- atom: ana.complex.identity
+  capability: apply
+  reason: Show that two functions agree only at countably many points.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that a uniform limit is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (2) implies (1).
+  title: Without the hypothesis there is no family
+- id: s2
+  output: Let $w_1,w_2,\ldots$ be different complex numbers, $g_1,g_2,\ldots$ entire functions, and $D\subseteq\mathbb
+    C$ dense.
+  title: One new function
+- id: s3
+  output: (1) implies (2).
+  title: The family
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/Wetzel.lean
+  declaration: Arche.Lessons.OrdinalSets.Wetzel.wetzel
+  scope: The continuum hypothesis is equivalent to the existence of an uncountable pointwise-countable family of
+    entire functions. The proof bounds coincidence sets, constructs the locally uniformly convergent interpolation
+    series and recurses over the infinite countable ordinals, using zero for unused avoidance slots.

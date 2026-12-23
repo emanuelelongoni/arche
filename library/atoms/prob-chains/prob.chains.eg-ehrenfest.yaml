@@ -1,0 +1,29 @@
+id: prob.chains.eg-ehrenfest
+kind: example
+cluster: prob-chains
+status: draft
+title: The dogs and their fleas
+gist: Fleas that jump at random between two dogs spread evenly on average, although the chain never settles.
+body: |-
+  There are $N\ge1$ fleas on two dogs. In each step one flea, chosen uniformly, jumps to the other dog. Let $X_t$ be the number of fleas on the first dog. From $j$ the chain goes to $j-1$ with the probability $\frac jN$ and to $j+1$ with $\frac{N-j}N$. The binomial weights $\pi_j=2^{-N}\binom Nj$ satisfy detailed balance:
+  $$\binom Nj\frac{N-j}N=\binom N{j+1}\frac{j+1}N.$$
+  So $\pi$ is stationary. The chain is irreducible. By Kac's formula the expected time until the first dog is empty again is $2^N$ if it is empty at the beginning. For $N=100$ this is more than $10^{30}$ steps.
+
+  The expectation satisfies $E(X_{t+1})-\frac N2=\bigl(1-\frac2N\bigr)\bigl(E(X_t)-\frac N2\bigr)$. So for $N\ge2$ it tends to $\frac N2$, whatever the beginning is. But if the chain begins with a fixed number of fleas on the first dog, then $X_t$ is alternately even and odd, and its distribution does not converge. If $X_0$ has the distribution $\pi$, every $X_t$ has it too.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: Find the stationary distribution.
+- atom: prob.chains.kac
+  capability: apply
+  reason: Compute the time until a rare state returns.
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Ehrenfest.lean
+  declaration: Arche.Lessons.MarkovChains.Ehrenfest.ehrenfest
+  scope: Counts uniform flea choices in fleaCount and proves binomial stationarity by detailed balance, irreducibility,
+    the return mean by Kac and the numerical bound. Proves the mean recurrence and convergence for arbitrary initial
+    laws when N is at least two, and parity nonconvergence for fixed initial counts.

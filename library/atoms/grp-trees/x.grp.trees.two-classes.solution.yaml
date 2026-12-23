@@ -1,0 +1,59 @@
+id: x.grp.trees.two-classes.solution
+kind: solution
+cluster: grp-trees
+status: draft
+title: Repeat the extension forever
+gist: Make one pair of elements conjugate after another, and take the union of all groups.
+body: |-
+  *The answer*
+
+  Take a chain of groups in which each one makes all elements $\ne e$ of the group before conjugate. Its union has the required property.
+
+  *The argument*
+
+  Call a group good if it is countable and only $e$ has finite order.
+
+  *Step 1.* If $G$ is good and $g,h\ne e$ are elements of $G$, there is a good group that contains $G$ in which $g$ and $h$ are conjugate. The subgroups $\langle g\rangle$ and $\langle h\rangle$ are both infinite cyclic, so there is an isomorphism with $g\mapsto h$. Take the HNN extension. It contains $G$ by [[grp.trees.britton]], and it is good by [[x.grp.trees.torsion-free.solution]].
+
+  *Step 2.* If $G$ is good, there is a good group $G^+$ that contains $G$ in which all elements of $G$ except $e$ are conjugate. There are countably many pairs of elements. Treat them one after another with the first step. This gives a chain of good groups $G\subseteq G_1\subseteq G_2\subseteq\cdots$ Their union is countable, and each of its elements lies in some $G_i$. So it is good.
+
+  *Step 3.* The union of the chain $G\subseteq G^+\subseteq G^{++}\subseteq\cdots$ has exactly two conjugacy classes. Any two elements different from $e$ lie in one group of the chain and are conjugate in the next one. And $e$ is a class of its own. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.trees.two-classes
+requires:
+- atom: grp.trees.britton
+  capability: apply
+  reason: Know that each group is contained in the next.
+- atom: x.grp.trees.torsion-free.solution
+  capability: apply
+  reason: Keep all elements of infinite order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is good and $g,h\ne e$ are elements of $G$, there is a good group that contains $G$ in which $g$
+    and $h$ are conjugate.
+  title: One pair
+- id: s2
+  output: If $G$ is good, there is a good group $G^+$ that contains $G$ in which all elements of $G$ except $e$
+    are conjugate.
+  title: All pairs of one group
+  after:
+  - s1
+- id: s3
+  output: The union of the chain $G\subseteq G^+\subseteq G^{++}\subseteq\cdots$ has exactly two conjugacy classes.
+  title: The union
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Trees/TwoClasses.lean
+  declaration: Arche.Lessons.Trees.TwoClasses.twoClasses
+  scope: Embeds every nontrivial countable torsion-free group in a countable torsion-free group with exactly two
+    conjugacy classes, expressed by a nonempty complement of the identity and an exact conjugacy criterion. It uses
+    cyclic HNN extensions and two successive countable direct limits of embeddings.

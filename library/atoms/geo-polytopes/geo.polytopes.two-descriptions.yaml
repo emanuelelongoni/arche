@@ -1,0 +1,26 @@
+id: geo.polytopes.two-descriptions
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: Corners or walls
+gist: A solid spanned by finitely many points is the same as a bounded solid cut out by finitely many half spaces.
+body: |-
+  (Weyl and Minkowski) For a subset $P$ of $\mathbb R^n$ the following are equivalent.
+
+  (a) $P$ is the convex hull of finitely many points.
+
+  (b) $P$ is bounded and the intersection of finitely many closed half spaces $\{x:\langle a_i,x\rangle\le b_i\}$.
+
+  Such a set is called a *polytope*. The extreme points of $P$ are called its *vertices*. There are finitely many of them, and $P$ is their convex hull.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex hulls.
+relations:
+- relation: illuminates
+  target: geo.convex.duality
+  reason: Linear programs live on the second description, and their solutions are found with the first one.

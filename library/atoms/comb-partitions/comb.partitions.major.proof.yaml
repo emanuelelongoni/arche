@@ -1,0 +1,50 @@
+id: comb.partitions.major.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Insert the largest number
+gist: The number n can be inserted at n places, and both measures grow by 0, 1, …, n − 1 in some order.
+body: |-
+  *The idea*
+
+  Every permutation of $1,\ldots,n$ arises from one of $1,\ldots,n-1$ by inserting $n$ at one of $n$ places. Look at how the two measures change.
+
+  *The argument*
+
+  Let $w=w_1\ldots w_{n-1}$ be a permutation of $1,\ldots,n-1$. For $0\le i\le n-1$ insert $n$ after $w_i$, that is, before $w_{i+1}$.
+
+  *Step 1.* The number of inversions grows by $n-1-i$. The number $n$ forms an inversion with each number after it.
+
+  *Step 2.* When $i$ runs through $0,\ldots,n-1$, the major index grows by each of the numbers $0,1,\ldots,n-1$ exactly once. Call $j$ a descent if $w_j>w_{j+1}$, and let $d$ be the number of descents. At $i=n-1$ nothing changes. If $i$ is a descent, then $n$ is inserted into it. The descent moves from $i$ to $i+1$, and so does each later one by one place. So the major index grows by the number of descents $j\ge i$. For the $d$ descents these are the numbers $1,\ldots,d$. If $i<n-1$ is not a descent, a new descent appears at $i+1$, and all later ones move by one place. So it grows by $i+1+D_i$, where $D_i$ is the number of descents $j>i$. The least such $i$ is $0$, with the value $1+d$. From one $i$ to the next one that is not a descent, $i$ grows by $1$ plus the number of descents between them, and $D_i$ falls by this number. So the values are $d+1,d+2,\ldots$ in order, up to $n-1$.
+
+  *Step 3.* The formula holds. By the first two steps both sums get the factor $1+q+\cdots+q^{n-1}$ when one passes from $n-1$ to $n$. For $n=0$ both are $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.major
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of inversions grows by $n-1-i$.
+  title: Inversions
+- id: s2
+  output: When $i$ runs through $0,\ldots,n-1$, the major index grows by each of the numbers $0,1,\ldots,n-1$ exactly
+    once.
+  title: Descents
+- id: s3
+  output: The formula holds.
+  title: The product
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Partitions/Major.lean
+  declaration: Arche.Lessons.Partitions.Major.distribution
+  scope: Insertion of successive maxima enumerates the permutations exactly once. The inversion increment and the
+    descent and non-descent blocks give the common product, and coefficient extraction equates the counts at every
+    index.

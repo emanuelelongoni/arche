@@ -1,0 +1,18 @@
+id: lin.svd.polar
+kind: statement
+cluster: lin-singular-values
+status: draft
+title: The polar decomposition
+gist: A square matrix first stretches along perpendicular axes and then moves space rigidly, like a complex number
+  with its length and its angle.
+body: 'Let $A$ be a square matrix over $\mathbb R$ or $\mathbb C$. There are a positive matrix $P$ and a matrix
+  $U$ with $U^*U=I$ such that $A=UP$. The matrix $P$ is determined by $A$: it is the positive square root of $A^*A$.
+  If $A$ is invertible, $U$ is determined too.'
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.positive
+  capability: read
+  reason: Know the factor that plays the part of the absolute value.

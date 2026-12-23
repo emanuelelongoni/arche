@@ -1,0 +1,60 @@
+id: ring.noncomm.maximal-subfield.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Let the subfield act from the right
+gist: Multiplications from both sides give all linear maps over the subfield, and one compares dimensions.
+body: |-
+  *The idea*
+
+  The algebra $D\otimes L$ acts on $D$: the first factor from the left and the second from the right. This action is simple and faithful.
+
+  *The argument*
+
+  Let $a\otimes l$ in $C=D\otimes L$ act on $D$ by $x\mapsto axl$. As $D$ is a division ring, $D$ is a simple $C$-module.
+
+  *Step 1.* The $C$-linear maps $D\to D$ are the maps $x\mapsto xl$ with $l\in L$. A map that commutes with all multiplications from the left is $x\mapsto xd$ with $d\in D$. It commutes with the action of $L$ exactly if $d$ commutes with all elements of $L$. Then $L$ and $d$ generate a commutative subring of finite dimension without zero divisors, which is a field. As $L$ is maximal, $d\in L$.
+
+  *Step 2.* $\dim_KD=(\dim_KL)^2$. Let $N=\dim_KD$, $\ell=\dim_KL$ and $r=\frac N\ell$, the dimension of $D$ over $L$. By [[ring.noncomm.density]] $C$ gives all $L$-linear maps $D\to D$. These form a space of dimension $r^2$ over $L$, so of dimension $r^2\ell$ over $K$. By [[ring.noncomm.central-tensor]] $C$ is simple, so only $0$ acts as $0$. So $N\ell=\dim_KC=r^2\ell$, and $N=r^2$. With $N=r\ell$ this gives $r=\ell$ and $N=\ell^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.maximal-subfield
+requires:
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: Show that the acting algebra is simple.
+- atom: ring.noncomm.density
+  capability: apply
+  reason: Show that it gives all linear maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $C$-linear maps $D\to D$ are the maps $x\mapsto xl$ with $l\in L$.
+  title: The commuting maps
+- id: s2
+  output: $\dim_KD=(\dim_KL)^2$.
+  title: Dimensions
+  after:
+  - s1
+hypotheses:
+- hypothesis: The centre of $D$ is $K$.
+  used_in:
+  - s2
+- hypothesis: $D$ has finite dimension over $K$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $L$ is a maximal commutative subfield.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/MaximalSubfield.lean
+  declaration: Arche.Lessons.NoncommutativeRings.MaximalSubfield.squareDim
+  scope: For a maximal embedded commutative field, adjoining a commuting element identifies the endomorphisms with
+    right scalar multiplications. Jacobson density on a basis and tensor simplicity give the dimension square.

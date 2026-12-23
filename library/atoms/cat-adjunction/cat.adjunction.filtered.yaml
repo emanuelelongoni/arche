@@ -1,0 +1,23 @@
+id: cat.adjunction.filtered
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Filtered colimits and finite limits
+gist: In sets it does not matter whether one first forms a finite limit or a filtered colimit.
+body: |-
+  A small category $\mathcal I$ is *filtered* if it is not empty, any two objects $i,j$ have arrows $i\to k$ and $j\to k$ to a common object, and for any two arrows $u,v:i\to j$ there is an arrow $w:j\to k$ with $wu=wv$.
+
+  Let $\mathcal I$ be filtered, $\mathcal J$ a category with finitely many arrows, and $X:\mathcal I\times\mathcal J\to\mathbf{Set}$ a functor. Then the natural map
+  $$\operatorname{colim}_i\lim_jX(i,j)\to\lim_j\operatorname{colim}_iX(i,j)$$
+  is bijective.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: Know limits of diagrams.
+- atom: cat.limits.colimit
+  capability: read
+  reason: Know colimits of diagrams.

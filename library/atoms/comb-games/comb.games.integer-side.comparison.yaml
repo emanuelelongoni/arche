@@ -1,0 +1,26 @@
+id: comb.games.integer-side.comparison
+kind: comparison
+cluster: comb-games
+status: draft
+title: Three of many proofs
+gist: An integral, a chessboard and a count of corners prove the same fact with different tools.
+body: |-
+  The proof by an integral [[comb.games.integer-side.proof-by-an-integral]], due to de Bruijn, is the shortest. The position of $R$ does not matter, because the wave has no zero.
+
+  The proof by a chessboard [[comb.games.integer-side.proof-by-a-chessboard]] avoids complex numbers. The position matters here: the corner of $R$ must be a corner of the board.
+
+  The proof by counting corners [[comb.games.integer-side.proof-by-counting-corners]] uses no integral at all. It works for other sets of lengths in place of the integers, as long as sums and differences stay in the set. For example, if each small rectangle has a rational side, so has $R$.
+
+  Wagon collected fourteen proofs of this theorem.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.games.integer-side.proof-by-an-integral
+- comb.games.integer-side.proof-by-a-chessboard
+- comb.games.integer-side.proof-by-counting-corners
+requires:
+- atom: comb.games.integer-side
+  capability: read
+  reason: Know the claim on integer sides.

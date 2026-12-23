@@ -1,0 +1,51 @@
+id: ana.gamma.reflection.proof-by-products
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Multiply two limits
+gist: The product of the two limits is the product for the sine.
+body: |-
+  *The idea*
+
+  The function $\frac1\Gamma$ has half of the zeros of the sine, and $\frac1{\Gamma(1-x)}$ has the other half.
+
+  *The argument*
+
+  *Step 1.* We have $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$. By [[ana.gamma.bohr-mollerup]] the left side is the limit of
+  $$\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\cdot\frac{n!\,n^{1-x}}{(1-x)(2-x)\cdots(n+1-x)}=\frac n{n+1-x}\cdot\frac1{x\prod_{k=1}^n\bigl(1-\frac{x^2}{k^2}\bigr)}.$$
+  By [[ana.gamma.sine]] the limit is $\frac\pi{\sin\pi x}$.
+
+  *Step 2.* The integral has the value $\Gamma(x)\Gamma(1-x)$. By [[ana.gamma.beta]] this product is $\int_0^1t^{x-1}(1-t)^{-x}dt$. Put $t=\frac s{1+s}$. Then $1-t=\frac1{1+s}$ and $dt=\frac{ds}{(1+s)^2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.reflection
+requires:
+- atom: ana.gamma.bohr-mollerup
+  capability: apply
+  reason: Write the Gamma function as a limit.
+- atom: ana.gamma.sine
+  capability: apply
+  reason: Recognise the product.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Express the integral by Gamma values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Gamma(x)\Gamma(1-x)=\frac\pi{\sin\pi x}$.
+  title: The product
+- id: s2
+  output: The integral has the value $\Gamma(x)\Gamma(1-x)$.
+  title: The integral
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Reflection.lean
+  declaration: Arche.Lessons.GammaFunction.Reflection.products
+  scope: For 0 < x < 1 the Gamma product and the improper integral both equal π/sin(πx). The proof combines the
+    two Gamma limits via the finite GammaSeq product identity and Euler’s sine product, then changes variables in
+    the beta integral.

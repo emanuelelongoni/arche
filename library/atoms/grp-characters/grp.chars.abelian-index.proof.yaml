@@ -1,0 +1,53 @@
+id: grp.chars.abelian-index.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Move one eigenvector around
+gist: The subgroup has a common eigenvector, and its translates span the whole space.
+body: |-
+  *The idea*
+
+  A vector that $A$ only scales has, up to scalars, at most one translate for each coset of $A$.
+
+  *The argument*
+
+  Let $V$ be an irreducible representation of $G$.
+
+  *Step 1.* There is $v\ne0$ in $V$ such that $av$ is a multiple of $v$ for all $a\in A$. Take an irreducible subspace of $V$ for the group $A$. By [[grp.extensions.irreducibles-of-abelian-groups]] it is a line.
+
+  *Step 2.* $\dim V\le[G:A]$. Let $G=g_1A\cup\cdots\cup g_nA$ with $n=[G:A]$. The span of $g_1v,\ldots,g_nv$ is invariant: for $g\in G$ we have $gg_i=g_ja$ for some $j$ and $a\in A$, so $gg_iv$ is a multiple of $g_jv$. It is not $0$. Since $V$ is irreducible, it is all of $V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.chars.abelian-index
+requires:
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: Find a common eigenvector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $v\ne0$ in $V$ such that $av$ is a multiple of $v$ for all $a\in A$.
+  title: An eigenvector
+- id: s2
+  output: $\dim V\le[G:A]$.
+  title: Its translates
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is abelian.
+  used_in:
+  - s1
+- hypothesis: The representation is irreducible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Characters/AbelianIndex.lean
+  declaration: Arche.Lessons.Characters.AbelianIndex.abelianIndex
+  scope: An irreducible submodule on restriction gives an eigenline, whose coset translates span by irreducibility
+    and bound the degree by the index.

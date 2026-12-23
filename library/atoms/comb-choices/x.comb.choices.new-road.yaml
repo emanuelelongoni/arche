@@ -1,0 +1,23 @@
+id: x.comb.choices.new-road
+kind: problem
+cluster: comb-choices
+status: draft
+title: A new road that makes everybody slower
+gist: Show by an example that an additional road can raise the cost of every player.
+body: Forty drivers go from $P$ to $Q$. One route leads over $U$, the other over $V$. The roads $PU$ and $VQ$ take
+  $n$ minutes if $n$ drivers use them. The roads $UQ$ and $PV$ take $45$ minutes for any number of drivers. Find
+  the travel times in a stable situation. Then a road from $U$ to $V$ is opened that takes no time. What happens?
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.choices.congestion
+  capability: read
+  reason: Know congestion games.
+exercises:
+- atom: comb.choices.congestion
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

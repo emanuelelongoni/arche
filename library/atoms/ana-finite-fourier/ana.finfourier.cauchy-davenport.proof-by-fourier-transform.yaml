@@ -1,0 +1,59 @@
+id: ana.finfourier.cauchy-davenport.proof-by-fourier-transform
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Choose supports that hardly overlap
+gist: The convolution of two functions lives on the sums, and its transform can be made as small as we like.
+body: |-
+  *The idea*
+
+  Let $f$ live on $A$ and $g$ on $B$. Then $f*g$ lives on $A+B$, and its transform is $\hat f\hat g$. Choose $f$ and $g$ such that the supports of $\hat f$ and $\hat g$ overlap in as few places as possible. By the uncertainty principle $f*g$ then has a large support.
+
+  *The argument*
+
+  *Step 1.* There are sets $X,Y\subseteq\mathbb Z/p$ with $|X|=p+1-|A|$, $|Y|=p+1-|B|$ and $|X\cap Y|=\max(1,p+2-|A|-|B|)$. Let $X$ be the set of the classes $0,1,\ldots,|X|-1$, and let $Y$ consist of the class of $0$ and of the classes of $-1,-2,\ldots,-(|Y|-1)$. If $|X|+|Y|\le p+1$, they have only $0$ in common. Otherwise together they contain all $p$ classes, so $|X\cap Y|=|X|+|Y|-p$.
+
+  *Step 2.* The inequality holds. By [[ana.finfourier.prime-uncertainty]] there are $f$ and $g$ with the supports $A$ and $B$ whose transforms have the supports $X$ and $Y$. By [[ana.finfourier.convolution]] the transform of $f*g$ has the support $X\cap Y$, which is not empty. So $f*g\ne0$, and
+  $$|A+B|\ge|\operatorname{supp}(f*g)|\ge p+1-|X\cap Y|=\min(p,|A|+|B|-1).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.cauchy-davenport
+requires:
+- atom: ana.finfourier.prime-uncertainty
+  capability: apply
+  reason: Choose functions with given supports, and bound the support of their convolution.
+- atom: ana.finfourier.convolution
+  capability: apply
+  reason: Multiply the transforms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are sets $X,Y\subseteq\mathbb Z/p$ with $|X|=p+1-|A|$, $|Y|=p+1-|B|$ and $|X\cap Y|=\max(1,p+2-|A|-|B|)$.
+  title: Choose the supports
+- id: s2
+  output: The inequality holds.
+  title: The convolution
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ and $B$ are not empty.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/SumsetFourier.lean
+  declaration: Arche.Lessons.FiniteFourier.SumsetFourier.sumset
+  scope: Opposite initial intervals give the required overlap, exact support realization supplies the functions,
+    and uncertainty applied to their convolution gives the inequality. The lemma intervals proves equality for nonempty
+    initial intervals.

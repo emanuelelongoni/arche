@@ -1,0 +1,26 @@
+id: top.sheaves.cech
+kind: definition
+cluster: top-sheaves
+status: draft
+title: Čech cohomology of a cover
+gist: Sections on the intersections of a cover form a complex, whose first groups measure how gluing can fail.
+body: |-
+  Let $F$ be a sheaf of abelian groups on $X$ and $\mathcal U=(U_1,\ldots,U_m)$ a finite family of open sets with the union $X$. Let $U_{i_0\ldots i_n}=U_{i_0}\cap\cdots\cap U_{i_n}$. A *cochain* of degree $n$ is a family of sections $f_{i_0\ldots i_n}\in F(U_{i_0\ldots i_n})$ for all $i_0,\ldots,i_n$ that changes its sign when two indices are exchanged and is $0$ when two indices are equal. They form a group $C^n(\mathcal U,F)$. Let
+  $$(\delta f)_{i_0\ldots i_{n+1}}=\sum_{k=0}^{n+1}(-1)^kf_{i_0\ldots\widehat{i_k}\ldots i_{n+1}}\Big|_{U_{i_0\ldots i_{n+1}}}.$$
+  As for simplicial cochains $\delta\delta=0$. The groups $\check H^n(\mathcal U,F)=\ker(\delta|C^n)/\delta C^{n-1}$ are the *Čech cohomology* of the cover.
+
+  In degree $0$ a cocycle is a family $f_i\in F(U_i)$ with $f_i=f_j$ on $U_i\cap U_j$. So $\check H^0(\mathcal U,F)=F(X)$: this is the definition of a sheaf. In degree $1$ a cocycle is a family $f_{ij}\in F(U_i\cap U_j)$ with
+  $$f_{ij}+f_{jk}=f_{ik}\quad\text{on }U_i\cap U_j\cap U_k,$$
+  and it is a coboundary if $f_{ij}=g_j-g_i$ with $g_i\in F(U_i)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Know sections and restrictions.
+relations:
+- relation: generalises
+  target: top.cohomology.cochains
+  reason: There the values are numbers instead of sections.

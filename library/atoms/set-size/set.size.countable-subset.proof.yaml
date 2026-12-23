@@ -1,0 +1,49 @@
+id: set.size.countable-subset.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Choose again and again
+gist: From an infinite set one can always take another element, and then shift the chosen ones by one place.
+body: |-
+  *The idea*
+
+  Take elements out of $X$ one after another. This never ends. Along this list there is room for a new element.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the axiom of choice there is a function $c$ that chooses an element $c(X\setminus F)\in X\setminus F$ for every finite $F\subseteq X$. Let $x_0=c(X)$ and $x_{n+1}=c(X\setminus\{x_0,\ldots,x_n\})$. These elements are different.
+
+  *Step 2.* Parts (b) and (c) hold. If $y\notin X$, send $y$ to $x_0$, $x_n$ to $x_{n+1}$ and all other elements to themselves. This is a bijection from $X\cup\{y\}$ to $X$. Its restriction to $X$ is injective and misses $x_0$.
+
+  *Step 3.* Finite sets do not have these properties. An injective map from a finite set to itself is surjective. This excludes (c) and, with an additional element, also (b) and (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.countable-subset
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A list in the set
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: Shift the list
+  after:
+  - s1
+- id: s3
+  output: Finite sets do not have these properties.
+  title: Finite sets
+hypotheses:
+- hypothesis: $X$ is infinite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Countable.lean
+  declaration: Arche.Lessons.InfiniteSets.Countable.insertion
+  scope: Recursive choice outside finite prefixes gives a sequence whose shift absorbs a fresh point and misses
+    its first term on restriction. Insertion of an existing point and all finite converses are included.

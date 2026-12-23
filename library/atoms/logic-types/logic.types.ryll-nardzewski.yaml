@@ -1,0 +1,28 @@
+id: logic.types.ryll-nardzewski
+kind: statement
+cluster: logic-types
+status: draft
+title: Theories with one countable model
+gist: A theory has only one countable model exactly if for every number of variables there are only finitely many
+  types.
+body: |-
+  (Ryll-Nardzewski, Engeler, Svenonius) Let $T$ be a complete theory in a countable language that has infinite models. The following are equivalent.
+
+  (a) All countably infinite models of $T$ are isomorphic.
+
+  (b) For every $n\ge1$ every type in $S_n(T)$ is isolated.
+
+  (c) $S_n(T)$ is finite for every $n\ge1$.
+
+  (d) $T$ has a countably infinite model $M$ such that for every $n\ge1$ the group of the automorphisms of $M$ has only finitely many orbits on $M^n$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.types.saturated
+  capability: read
+  reason: Know when countable models are isomorphic.
+- atom: logic.types.omitting
+  capability: read
+  reason: Know when a type can be avoided.

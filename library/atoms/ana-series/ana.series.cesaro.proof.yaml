@@ -1,0 +1,43 @@
+id: ana.series.cesaro.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: The early terms are outvoted
+gist: Finitely many bad terms lose their weight in a long average.
+body: |-
+  *The idea*
+
+  Only finitely many terms are far from $a$. Their total influence is a fixed amount, and it is divided by $n$.
+
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ the average differs from $a$ by less than $2\varepsilon$ for all large $n$. Choose $N$ with $|a_k-a|<\varepsilon$ for $k>N$, and let $C=\sum_{k=1}^N|a_k-a|$. For $n>N$,
+  $$\Bigl|\frac{a_1+\cdots+a_n}n-a\Bigr|\le\frac1n\sum_{k=1}^n|a_k-a|\le\frac Cn+\varepsilon.$$
+  For large $n$ the first term is less than $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.cesaro
+requires:
+- atom: ana.series.cesaro
+  capability: read
+  reason: Know the averages in question.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ the average differs from $a$ by less than $2\varepsilon$ for all large $n$.
+  title: Split the average
+hypotheses:
+- hypothesis: $a_n\to a$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Series/Averages.lean
+  declaration: Arche.Lessons.Series.Averages.cesaro
+  scope: For real or complex sequences indexed from zero, splitting the sum of deviations at a fixed cutoff bounds
+    the mean error by C/n plus an arbitrarily small tail bound.

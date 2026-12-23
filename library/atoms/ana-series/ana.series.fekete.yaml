@@ -1,0 +1,18 @@
+id: ana.series.fekete
+kind: statement
+cluster: ana-series
+status: draft
+title: Fekete's lemma
+gist: If joining two pieces never costs more than the pieces, the cost per unit has a limit.
+body: |-
+  Let $a_1,a_2,\ldots$ be real numbers with $a_{m+n}\le a_m+a_n$ for all $m,n\ge1$. Then
+  $$\frac{a_n}n\to\inf_{m\ge1}\frac{a_m}m.$$
+  If the numbers $\frac{a_m}m$ have no lower bound, the infimum is $-\infty$, and the claim means that $\frac{a_n}n$ falls below every number for all large $n$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know greatest lower bounds.

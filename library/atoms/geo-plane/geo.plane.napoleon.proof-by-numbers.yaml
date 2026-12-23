@@ -1,0 +1,46 @@
+id: geo.plane.napoleon.proof-by-numbers
+kind: proof
+cluster: geo-plane
+status: draft
+title: Write down the centres
+gist: The centres are linear expressions in the vertices, and in the test expression every coefficient vanishes.
+body: |-
+  *The idea*
+
+  All constructions are linear in $a,b,c$. So the theorem is an identity between linear expressions, and it is enough to compare coefficients.
+
+  *The argument*
+
+  *Step 1.* The condition $u+\omega v+\omega^2w=0$ says $w-u=e^{i\pi/3}(v-u)$. As $1+\omega+\omega^2=0$, the condition is $\omega(v-u)+\omega^2(w-u)=0$, so $w-u=-\omega^{-1}(v-u)$. And $-\omega^{-1}=-e^{-2\pi i/3}=e^{i\pi/3}$.
+
+  *Step 2.* We have $r_c=\frac13\big((1-\omega^2)a+(1-\omega)b\big)$. The third vertex $p$ satisfies $b+\omega a+\omega^2p=0$. So $p=-\omega b-\omega^2a$, and $r_c=\frac13(a+b+p)$. By exchanging letters $r_a=\frac13\big((1-\omega^2)b+(1-\omega)c\big)$ and $r_b=\frac13\big((1-\omega^2)c+(1-\omega)a\big)$.
+
+  *Step 3.* We have $r_a+\omega r_b+\omega^2r_c=0$. In $3(r_a+\omega r_b+\omega^2r_c)$ the coefficient of $a$ is $\omega(1-\omega)+\omega^2(1-\omega^2)=\omega-\omega^4=0$. That of $b$ is $(1-\omega^2)+\omega^2(1-\omega)=1-\omega^3=0$. That of $c$ is $(1-\omega)+\omega(1-\omega^2)=1-\omega^3=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.napoleon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The condition $u+\omega v+\omega^2w=0$ says $w-u=e^{i\pi/3}(v-u)$.
+  title: The test
+- id: s2
+  output: We have $r_c=\frac13\big((1-\omega^2)a+(1-\omega)b\big)$.
+  title: The centres
+- id: s3
+  output: We have $r_a+\omega r_b+\omega^2r_c=0$.
+  title: Insert
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Napoleon.lean
+  declaration: Arche.Lessons.PlaneGeometry.Napoleon.numbers
+  scope: The companion criterion proves the sixty-degree rotation equivalence. Solving for each third vertex and
+    cancelling the three coefficients gives the center identity for arbitrary complex vertices.

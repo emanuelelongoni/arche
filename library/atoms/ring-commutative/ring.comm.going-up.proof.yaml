@@ -1,0 +1,68 @@
+id: ring.comm.going-up.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: The constant term
+gist: In a domain an equation of smallest degree for a nonzero element has a nonzero constant term, which lies in
+  every ideal that contains the element.
+body: |-
+  *The idea*
+
+  Let $b\ne0$ be integral over $A$ in a domain. In a monic equation of smallest degree for $b$ the constant term $a_n$ is not $0$, since otherwise one could divide by $b$. And $a_n$ is a multiple of $b$. So the ideal of $b$ contains a nonzero element of $A$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A$ be a field and $0\ne b\in B$. With an equation of smallest degree, $b(b^{n-1}+a_1b^{n-2}+\cdots+a_{n-1})=-a_n$ is a nonzero element of $A$. So $b$ is a unit. Conversely let $B$ be a field and $0\ne a\in A$. Then $a^{-1}\in B$ satisfies $a^{-n}+a_1a^{-n+1}+\cdots+a_n=0$ with $a_i\in A$. Multiply by $a^{n-1}$. So $a^{-1}=-(a_1+a_2a+\cdots+a_na^{n-1})\in A$.
+
+  *Step 2.* Part (b) holds. The ring $B/Q$ is a domain that is integral over $A/(Q\cap A)$. Use part (a).
+
+  *Step 3.* Part (c) holds. Suppose there is $b\in Q'$ with $b\notin Q$. In the domain $B/Q$ the class of $b$ is not $0$. As remarked above, a nonzero element $\bar a$ of $A/(Q\cap A)$ is a multiple of it. Then $a\in A$ lies in $Q'$ but not in $Q$, a contradiction.
+
+  *Step 4.* Part (d) holds. Replace $A$ and $B$ by $A/(J\cap A)\subseteq B/J$. So we may assume $J=0$. Let $S=A\setminus P$. By [[ring.comm.fractions-exact]] $A_P\subseteq S^{-1}B$, so $S^{-1}B\ne0$. It is integral over $A_P$: divide an equation for $b$ by $s^n$ to get one for $\frac bs$. Let $\mathfrak n$ be a maximal ideal of $S^{-1}B$. By part (b) $\mathfrak n\cap A_P$ is maximal, so it is $PA_P$ by [[ring.comm.fraction-ideals]]. Let $Q$ be the set of all $b\in B$ with $\frac b1\in\mathfrak n$. This is a prime ideal, and $Q\cap A=\{a\in A:\frac a1\in PA_P\}=P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.going-up
+requires:
+- atom: ring.comm.fraction-ideals
+  capability: apply
+  reason: Pass to fractions at a prime ideal.
+- atom: ring.comm.fractions-exact
+  capability: apply
+  reason: Know that a subring stays a subring for fractions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Fields
+- id: s2
+  output: Part (b) holds.
+  title: Maximal ideals
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: No inclusions
+- id: s4
+  output: Part (d) holds.
+  title: Existence
+  after:
+  - s2
+hypotheses:
+- hypothesis: $B$ is integral over $A$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/GoingUp.lean
+  declaration: Arche.Lessons.CommutativeRings.GoingUp.certificate
+  scope: A minimal equation supplies a nonzero base multiple, and the reversed equation expresses the inverse in
+    the base. Quotient domains give maximality and incomparability, then quotienting by the arbitrary ideal and
+    localizing gives a prime with the required contraction.

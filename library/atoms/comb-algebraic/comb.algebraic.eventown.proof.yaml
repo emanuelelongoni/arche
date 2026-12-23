@@ -1,0 +1,49 @@
+id: comb.algebraic.eventown.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: A space that is perpendicular to itself
+gist: The span of the clubs lies in its own orthogonal space, so its dimension is at most half.
+body: |-
+  *The idea*
+
+  Again use vectors over $\mathbb F_2$. Now every product of two of them is $0$. This stays true for all sums. A space whose vectors are all perpendicular to each other cannot be large.
+
+  *The argument*
+
+  *Step 1.* Let $W\subseteq\mathbb F_2^n$ be the span of the vectors of the members of $\mathcal F$; then $v\cdot w=0$ for all $v,w\in W$. By assumption this holds for the generators, including $v=w$. Both sides are linear in $v$ and in $w$.
+
+  *Step 2.* We have $|\mathcal F|\le|W|\le2^{\lfloor n/2\rfloor}$. Let $d=\dim W$, and let $W^\perp$ be the set of all $x\in\mathbb F_2^n$ with $x\cdot w=0$ for all $w\in W$. These are the solutions of $d$ independent linear equations, so $|W^\perp|=2^{n-d}$ by [[lin.systems.count]]. By the first step $W\subseteq W^\perp$. So $d\le n-d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.eventown
+requires:
+- atom: lin.systems.count
+  capability: apply
+  reason: Find the dimension of a space of solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $W\subseteq\mathbb F_2^n$ be the span of the vectors of the members of $\mathcal F$; then $v\cdot
+    w=0$ for all $v,w\in W$.
+  title: The span
+- id: s2
+  output: We have $|\mathcal F|\le|W|\le2^{\lfloor n/2\rfloor}$.
+  title: Its dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: All intersections have even size.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/Clubs.lean
+  declaration: Arche.Lessons.CountingAlgebra.Clubs.eventown
+  scope: Bilinearity puts the span inside its orthogonal complement. The nondegenerate form dimension formula counts
+    independent constraints directly, and the finite space cardinality gives the bound.

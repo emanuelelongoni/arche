@@ -1,0 +1,58 @@
+id: ana.ineq.jensen.proof-by-induction
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Separating one point at a time
+gist: The first points are gathered into their own weighted mean, and convexity joins it to the last point.
+body: |-
+  *The idea*
+
+  A weighted mean of $n+1$ points is a weighted mean of two: the last point, and the mean of the others with their weights scaled to sum $1$.
+
+  *The argument*
+
+  *Step 1.* For $n=1$ the weight is $1$, and both sides are $f(x_1)$.
+
+  *Step 2.* If the claim holds for $n$ points, it holds for $n+1$ points. Let $w$ be the last weight. If $w=1$, all other weights are $0$ and both sides are $f(x_{n+1})$. If $w<1$, put $y=\sum_{i\le n}\frac{w_i}{1-w}x_i$. The weights $\frac{w_i}{1-w}$ are nonnegative with sum $1$. By the claim for $n$, $y\in I$ and $f(y)\le\sum_{i\le n}\frac{w_i}{1-w}f(x_i)$. The whole mean is $(1-w)y+wx_{n+1}$, which lies in the interval $I$, and convexity gives
+  $$f\bigl((1-w)y+wx_{n+1}\bigr)\le(1-w)f(y)+wf(x_{n+1})\le\sum_{i\le n+1}w_if(x_i).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.jensen
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=1$ the weight is $1$, and both sides are $f(x_1)$.
+  title: One point
+- id: s2
+  output: If the claim holds for $n$ points, it holds for $n+1$ points.
+  title: One more point
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is convex.
+  used_in:
+  - s2
+- hypothesis: The points $x_i$ lie in the interval $I$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The weights are nonnegative with sum $1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Inequalities/Convex.lean
+  declaration: Arche.Lessons.Inequalities.Convex.jensen
+  scope: Proves interval membership and the convex bound by induction, separating last weight one and renormalizing
+    the other weights otherwise. A real interval and its convex function are represented by ConvexOn.

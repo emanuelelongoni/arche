@@ -1,0 +1,48 @@
+id: ana.ineq.rearrangement.proof-by-exchanges
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Putting the largest numbers together
+gist: One exchange brings the two largest numbers together and never lowers the sum.
+body: |-
+  *The idea*
+
+  If the largest $a$ is not multiplied by the largest $b$, exchange two partners so that it is. The change in the sum is a product of two differences with the same sign.
+
+  *The argument*
+
+  *Step 1.* If $\sigma(n)\ne n$, there is a permutation $\tau$ with $\tau(n)=n$ whose sum is at least as large. Let $k$ be the index with $\sigma(k)=n$, and put $l=\sigma(n)$. Let $\tau$ agree with $\sigma$ except that $\tau(n)=n$ and $\tau(k)=l$. Then
+  $$\sum a_ib_{\tau(i)}-\sum a_ib_{\sigma(i)}=a_nb_n+a_kb_l-a_kb_n-a_nb_l=(a_n-a_k)(b_n-b_l)\ge0.$$
+
+  *Step 2.* The inequality holds for every $n$, by induction. For $n=0$ both sides are $0$. Let $n\ge1$. By the first step we may assume $\sigma(n)=n$. Then $\sigma$ permutes $\{1,\ldots,n-1\}$, and the claim for the first $n-1$ numbers together with the equal last terms $a_nb_n$ gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.rearrangement
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sigma(n)\ne n$, there is a permutation $\tau$ with $\tau(n)=n$ whose sum is at least as large.
+  title: One exchange
+- id: s2
+  output: The inequality holds for every $n$, by induction.
+  title: Take the last position away
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both lists are increasing.
+  used_in:
+  - s1
+- hypothesis: The lists are finite.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Inequalities/Rearrangement.lean
+  declaration: Arche.Lessons.Inequalities.Rearrangement.rearrange
+  scope: For two nondecreasing real lists swaps the last index with its preimage, computes the gain and inducts
+    on the restricted permutation starting at length zero.

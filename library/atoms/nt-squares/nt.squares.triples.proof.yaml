@@ -1,0 +1,65 @@
+id: nt.squares.triples.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Divisors and remainders of the sides
+gist: Remainders modulo four settle the parities, and the sum and difference of two sides give back the pair.
+body: |-
+  *The idea*
+
+  The equation $x^2+y^2=z^2$ ties the three numbers together, so a prime that divides two of them divides the third. The parities follow from the fact that a square is $0$ or $1$ modulo $4$.
+
+  *The argument*
+
+  *Step 1.* In a primitive triple no prime divides two of the numbers. If a prime divides two of $x,y,z$, it divides two of the squares in $x^2+y^2=z^2$, and so the third square. Then it divides all three numbers, which is excluded.
+
+  *Step 2.* In a primitive triple $z$ is odd and exactly one of $x$ and $y$ is even. By the first step $x$ and $y$ are not both even. If both were odd, then $z^2=x^2+y^2\equiv2\pmod4$, but a square is $0$ or $1$ modulo $4$. So exactly one is even, and $z^2$ is odd. This completes (a).
+
+  *Step 3.* For $m$ and $n$ as in (b) the formula gives a primitive Pythagorean triple with $y$ even. The three numbers are positive because $m>n\ge1$. We have
+  $$(m^2-n^2)^2+(2mn)^2=m^4+2m^2n^2+n^4=(m^2+n^2)^2.$$
+  The numbers $m$ and $n$ are not both even, since $2$ is not a common divisor, and by hypothesis they are not both odd. So $z=m^2+n^2$ is odd. Suppose a prime $q$ divides $x$, $y$ and $z$. Then $q$ is odd, and it divides $z+x=2m^2$ and $z-x=2n^2$. So it divides both $m$ and $n$, which is impossible.
+
+  *Step 4.* The triple determines $m$ and $n$. From $z+x=2m^2$ and $z-x=2n^2$ we get $m^2$ and $n^2$, and $m$ and $n$ are positive. This is part (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.triples
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a primitive triple no prime divides two of the numbers.
+  title: Two sides have no common prime factor
+- id: s2
+  output: In a primitive triple $z$ is odd and exactly one of $x$ and $y$ is even.
+  title: The parities
+  after:
+  - s1
+- id: s3
+  output: For $m$ and $n$ as in (b) the formula gives a primitive Pythagorean triple with $y$ even.
+  title: The formula gives primitive triples
+- id: s4
+  output: The triple determines $m$ and $n$.
+  title: Recover the pair
+hypotheses:
+- hypothesis: $(x,y,z)$ is primitive, in (a).
+  used_in:
+  - s1
+  - s2
+- hypothesis: $m$ and $n$ have no common divisor greater than $1$ and are not both odd, in (b).
+  used_in:
+  - s3
+- hypothesis: $m>n\ge1$.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/Triples.lean
+  declaration: Arche.Lessons.SumsOfSquares.Triples.triples
+  scope: Parts (a)–(c) establish pairwise coprimality and parity by divisibility and residues modulo four, construct
+    the primitive triple with even second leg, and recover the parameters from the sum and difference. The introductory
+    gcd reduction and numerical illustrations in the statement are outside these four proof steps.

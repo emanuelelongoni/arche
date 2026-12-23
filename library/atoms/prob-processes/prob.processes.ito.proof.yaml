@@ -1,0 +1,55 @@
+id: prob.processes.ito.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: An isometry extends to the closure
+gist: For simple processes the mixed terms have mean zero, and the maximal inequality carries continuity to the
+  limit.
+body: |-
+  *The idea*
+
+  An increment after time $t$ is independent of everything up to $t$. So it is orthogonal to all products with earlier quantities.
+
+  *The argument*
+
+  *Step 1.* For simple $H$ the sum $I(H)=\sum\xi_i(B_{t_{i+1}}-B_{t_i})$ has the mean $0$ and $E(I(H)^2)=E\int_0^TH^2dt$. Refining the partition does not change $I(H)$, so $I$ is linear. Let $\Delta_i=B_{t_{i+1}}-B_{t_i}$. It is independent of $\mathcal F_{t_i}$ with the mean $0$ and the variance $t_{i+1}-t_i$. So $E(\xi_i\Delta_i)=0$, $E(\xi_i^2\Delta_i^2)=E(\xi_i^2)(t_{i+1}-t_i)$, and for $i<j$ we have $E(\xi_i\Delta_i\xi_j\Delta_j)=E(\xi_i\Delta_i\xi_j)E(\Delta_j)=0$.
+
+  *Step 2.* Part (a) holds. By the first step $I$ sends Cauchy sequences to Cauchy sequences. As $L^2(\Omega)$ is complete, $I$ extends in exactly one way to a continuous map on the closure. The isometry and the mean $0$ remain true in the limit.
+
+  *Step 3.* Part (b) holds. Let $H^n_t=H_{iT/n}$ for $\frac{iT}n<t\le\frac{(i+1)T}n$. These processes are simple. As the paths are continuous, $H^n_t\to H_t$ for all $t\in(0,T]$. As $H$ is bounded, the convergence also holds in $L^2([0,T]\times\Omega)$.
+
+  *Step 4.* Part (c) holds. For simple $H$ we may assume that $s$ and $t$ are points of the partition. Then $M_t-M_s$ is a sum of terms $\xi_i\Delta_i$ with $t_i\ge s$, and $E(\xi_i\Delta_i\mid\mathcal F_{t_i})=0$. The paths of $M_t=\sum_i\xi_i(B_{\min(t,t_{i+1})}-B_{\min(t,t_i)})$ are continuous. In general choose simple $H^n\to H$ with $\|H^n-H^{n+1}\|\le4^{-n}$. The conditional mean is continuous on $L^2$, so the equation for conditional means carries over. For the martingales $M^n$ of $H^n$, [[prob.martingales.doob]] on finite sets of times, and then the continuity of the paths, give
+  $$E\Bigl(\sup_{t\le T}|M^n_t-M^{n+1}_t|^2\Bigr)\le4\cdot16^{-n}.$$
+  So the sum of the numbers $\sup_t|M^n_t-M^{n+1}_t|$ has a finite mean. Almost surely the paths of $M^n$ converge uniformly, and the limit is continuous. For each $t$ it is almost surely $M_t$. On the exceptional set take the path $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.ito
+requires:
+- atom: prob.martingales.doob
+  capability: apply
+  reason: Bound the largest difference of two paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For simple $H$ the sum $I(H)=\sum\xi_i(B_{t_{i+1}}-B_{t_i})$ has the mean $0$ and $E(I(H)^2)=E\int_0^TH^2dt$.
+  title: Simple processes
+- id: s2
+  output: Part (a) holds.
+  title: Extension
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Continuous integrands
+- id: s4
+  output: Part (c) holds.
+  title: Martingales with continuous paths
+  after:
+  - s1
+  - s2

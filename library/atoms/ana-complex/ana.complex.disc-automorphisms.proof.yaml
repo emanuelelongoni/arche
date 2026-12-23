@@ -1,0 +1,57 @@
+id: ana.complex.disc-automorphisms.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Bring the centre back
+gist: After a suitable shift the map fixes the centre, and then it must be a rotation.
+body: |-
+  *The idea*
+
+  The map $\varphi_a$ moves $a$ to $0$. For a symmetry $f$ with $f(a)=0$ the map $f\circ\varphi_a^{-1}$ fixes $0$. By Schwarz's lemma it moves no point outwards, and neither does its inverse.
+
+  *The argument*
+
+  *Step 1.* For $a\in D$ the map $\varphi_a$ is a holomorphic map $D\to D$ with the inverse $\varphi_{-a}$. For $z\in D$ the denominator is not $0$, and
+  $$|1-\bar az|^2-|z-a|^2=(1-|a|^2)(1-|z|^2)>0.$$
+  So $|\varphi_a(z)|<1$. A calculation gives $\varphi_{-a}(\varphi_a(z))=\frac{(z-a)+a(1-\bar az)}{(1-\bar az)+\bar a(z-a)}=z$.
+
+  *Step 2.* A symmetry $g$ of $D$ with $g(0)=0$ is a rotation $g(z)=cz$ with $|c|=1$. By [[ana.complex.schwarz]] $|g(z)|\le|z|$, and the same for the inverse gives $|z|\le|g(z)|$. So equality holds, and Schwarz's lemma says that $g$ is a rotation.
+
+  *Step 3.* Every symmetry $f$ is of the form $c\varphi_a$, and all these maps are symmetries. Let $a$ be the point with $f(a)=0$. Then $g=f\circ\varphi_{-a}$ is a symmetry with $g(0)=f(a)=0$. By the second step $f=g\circ\varphi_a=c\varphi_a$. The converse follows from the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.disc-automorphisms
+requires:
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Show that a symmetry that fixes the centre is a rotation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a\in D$ the map $\varphi_a$ is a holomorphic map $D\to D$ with the inverse $\varphi_{-a}$.
+  title: The maps are symmetries
+- id: s2
+  output: A symmetry $g$ of $D$ with $g(0)=0$ is a rotation $g(z)=cz$ with $|c|=1$.
+  title: Symmetries that fix the centre
+- id: s3
+  output: Every symmetry $f$ is of the form $c\varphi_a$, and all these maps are symmetries.
+  title: All symmetries
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ has a holomorphic inverse.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Schwarz.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Schwarz.classification
+  scope: The squared norm identity and inverse calculation give the shifts, then Schwarz in both directions forces
+    a rotation after normalization. The converse constructs a holomorphic inverse.

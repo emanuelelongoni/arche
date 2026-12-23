@@ -1,0 +1,29 @@
+id: ana.measure.false-recurrence.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Move everything to the right
+gist: A translation never brings a point back into a short interval.
+body: |-
+  Let $T(x)=x+1$ and $A=[0,1)$. The map preserves the Lebesgue measure. For $x\in A$ and $n\ge1$ we have $T^n(x)=x+n\ge1$. So no point returns.
+
+  *What is true*
+
+  In a space of finite measure the claim holds [[ana.measure.recurrence]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-recurrence
+requires:
+- atom: ana.measure.false-recurrence
+  capability: read
+  reason: Test the claim on a translation.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Recurrence.lean
+  declaration: Arche.Lessons.MeasureTheory.Recurrence.shift
+  scope: Translation by one preserves Lebesgue measure, the half-open unit interval has measure one, and the explicit
+    iterate excludes every positive return.

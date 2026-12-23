@@ -1,0 +1,66 @@
+id: comb.graphs.genus.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Multiply transpositions until the product is one
+gist: Each transposition joins two cycles or splits one, and enough of them must join.
+body: |-
+  *The idea*
+
+  A permutation with $z$ cycles is a product of $n-z$ transpositions. So the three permutations $\sigma$, $\alpha$ and $(\sigma\alpha)^{-1}$ give a list of transpositions whose product is $1$. The list must be long enough to connect all points and to undo this again.
+
+  *The argument*
+
+  *Step 1.* There is a list of $N=3n-z(\sigma)-z(\alpha)-z(\sigma\alpha)$ transpositions $t_1,\ldots,t_N$ with $t_1t_2\cdots t_N=1$ that connects all points. A cycle of length $k$ is a product of $k-1$ transpositions of its own elements, by [[grp.permutations.cycle-as-transpositions]]. So $\sigma$, $\alpha$ and $(\sigma\alpha)^{-1}$ are products of $n-z(\sigma)$, $n-z(\alpha)$ and $n-z(\sigma\alpha)$ transpositions, and $\sigma\cdot\alpha\cdot(\sigma\alpha)^{-1}=1$. Join two points if they are exchanged by some $t_j$. The graph obtained in this way is connected, because $\sigma$ and $\alpha$ move each point within its component.
+
+  *Step 2.* Part (a) holds, because $N$ is even and $N\ge2(n-1)$. Consider the products $p_j=t_1\cdots t_j$. By [[grp.permutations.transposition-merges-or-splits]] the number of cycles changes by $1$ or $-1$ from $p_{j-1}$ to $p_j$. It is $n$ for $p_0$ and for $p_N$. So there are as many steps down as up. The graph with the edges of $t_1,\ldots,t_j$ has $n$ components for $j=0$ and one for $j=N$. So at least $n-1$ times $t_j$ joins two different components. The cycles of $p_{j-1}$ lie inside the components, so $t_j$ then joins two different cycles, and this is a step down. So there are at least $n-1$ steps down and as many steps up.
+
+  *Step 3.* Part (b) holds. In a map $\alpha$ has $E=\frac n2$ cycles. So $V-E+F=z(\sigma)+z(\alpha)+z(\sigma\alpha)-n$. By (a) this is $2$ minus an even number that is not negative. $\blacksquare$
+
+  *Remarks*
+
+  The surface is obtained by gluing a disc along each face. For $g=0$ it is the sphere. So Euler's formula $V-E+F=2$ for connected graphs drawn in the plane corresponds to $g=0$. That a drawing in the plane gives a map of genus $0$ is a theorem of topology and is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.genus
+requires:
+- atom: grp.permutations.transposition-merges-or-splits
+  capability: apply
+  reason: Follow the number of cycles.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Write each permutation with few transpositions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a list of $N=3n-z(\sigma)-z(\alpha)-z(\sigma\alpha)$ transpositions $t_1,\ldots,t_N$ with $t_1t_2\cdots
+    t_N=1$ that connects all points.
+  title: A product equal to one
+- id: s2
+  output: Part (a) holds, because $N$ is even and $N\ge2(n-1)$.
+  title: Count the joins
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Maps
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every element can be reached from every other one.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Genus.lean
+  declaration: Arche.Lessons.Graphs.Genus.genus
+  scope: Factors the three permutations into transpositions and tracks cycle changes and component labels along
+    the product, giving the bound and even deficit with fixed points counted. For a fixed-point-free involution,
+    counting pairs gives the map formula with a nonnegative integral genus.

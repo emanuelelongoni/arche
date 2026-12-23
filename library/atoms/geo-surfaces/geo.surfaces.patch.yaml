@@ -1,0 +1,23 @@
+id: geo.surfaces.patch
+kind: definition
+cluster: geo-surfaces
+status: draft
+title: Surfaces in space
+gist: A piece of a surface is described by two parameters, and two quadratic forms describe its lengths and its
+  bending.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open. A *patch* is a map $X:U\to\mathbb R^3$ with three continuous derivatives for which $X_u=\frac{\partial X}{\partial u}$ and $X_v=\frac{\partial X}{\partial v}$ are linearly independent at every point. The plane spanned by them is the *tangent plane*. The *unit normal* is $N=\frac{X_u\times X_v}{|X_u\times X_v|}$.
+
+  The *first fundamental form* has the coefficients
+  $$E=\langle X_u,X_u\rangle,\quad F=\langle X_u,X_v\rangle,\quad G=\langle X_v,X_v\rangle,$$
+  and the *second* one the coefficients
+  $$L=\langle X_{uu},N\rangle,\quad M=\langle X_{uv},N\rangle,\quad P=\langle X_{vv},N\rangle.$$
+  For a curve $\gamma(t)=X(u(t),v(t))$ we have $|\gamma'|^2=Eu'^2+2Fu'v'+Gv'^2$. The *area* of the part that belongs to a Borel set $D\subseteq U$ is $\int_D\sqrt{EG-F^2}\,du\,dv$. If $N$ is replaced by $-N$, the numbers $L,M,P$ change their signs.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know derivatives of maps.

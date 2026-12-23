@@ -1,0 +1,44 @@
+id: logic.forcing.cohen.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: There is always room for one more value
+gist: A finite condition says nothing about large numbers, so any wish can be written there.
+body: |-
+  *The idea*
+
+  A condition knows only finitely many values.
+
+  *The argument*
+
+  *Step 1.* $D_f$ is dense. Let $p\in P$ and $n\notin\operatorname{dom}p$. Extend $p$ by the value $1-f(n)$ at $n$.
+
+  *Step 2.* Part (b) holds. The families $\mathcal D$, $\{D_f:f\in M\}$ and $\{\{p:n\in\operatorname{dom}p\}:n\in\mathbb N\}$ are countable. By [[logic.forcing.dense]] there is a filter $G$ that meets all of these sets. Then $g=\bigcup G$ is defined on $\mathbb N$, and it differs from every $f\in M$.
+
+  *Step 3.* Part (c) holds. Let $k\ge1$ and let $w^k$ be the word $w$ written $k$ times. The set for $w^k$ is dense, because the word can be written after the largest number in $\operatorname{dom}p$. It belongs to the sets in question, so $w^k$ occurs in $g$ for every $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.cohen
+requires:
+- atom: logic.forcing.dense
+  capability: apply
+  reason: Meet countably many dense sets at once.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $D_f$ is dense.
+  title: Avoiding a function
+- id: s2
+  output: Part (b) holds.
+  title: Avoiding countably many
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Words

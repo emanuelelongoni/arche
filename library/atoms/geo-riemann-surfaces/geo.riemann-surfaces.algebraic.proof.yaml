@@ -1,0 +1,66 @@
+id: geo.riemann-surfaces.algebraic.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Repair the bad fibres
+gist: Over all but finitely many values the curve is a covering, and rational functions in one variable arise by
+  symmetry in the sheets.
+body: |-
+  *The idea*
+
+  For almost all $a$ the equation $F(a,y)=0$ has $d$ different solutions, which depend holomorphically on $a$. An expression that is symmetric in the $d$ solutions is a function of $a$ alone.
+
+  *The argument*
+
+  Let $F=a_0(x)y^d+\cdots+a_d(x)$ with $a_0\ne0$. By Gauss's lemma $F$ is irreducible in $\mathbb C(x)[y]$. So it has no common factor with its derivative $F_y$, and there are polynomials $A,B\in\mathbb C[x,y]$ with $AF+BF_y=r(x)\ne0$. Let $S$ be the finite set of the zeros of $a_0r$ together with $\infty$.
+
+  *Step 1.* The set $E=\{(a,b)\in C:a\notin S\}$ is a covering of $\widehat{\mathbb C}\setminus S$ with $d$ sheets, where the sheets are given by holomorphic functions $y_i(a)$. For $a\notin S$ the polynomial $F(a,y)$ has the degree $d$ and no multiple zeros, as $F$ and $F_y$ have no common zero over $a$. Near each of the $d$ solutions the equation can be solved for $y$ by a differentiable function of $a$, by [[ana.contract.implicit-function]]. Its derivative $-F_x/F_y$ is complex linear, so it is holomorphic.
+
+  *Step 2.* $E$ is connected. Let $E_1$ be a component, a covering with $m$ sheets, $1\le m\le d$. The coefficients of $G=\prod_{(a,b)\in E_1}(Y-b)$ are holomorphic functions of $a\notin S$. The number $c=a_0(a)b$ satisfies $c^d+a_1c^{d-1}+a_0a_2c^{d-2}+\cdots=0$. So $|c|\le1+|a_1|+|a_0a_2|+\cdots$. So near a point of $S$ the solutions $b$ grow at most like a power of the distance, and the coefficients of $G$ have at most poles. By [[geo.riemann-surfaces.sphere]] they are rational functions of $a$. So $G$ divides $F$ in $\mathbb C(x)[Y]$, and so $m=d$.
+
+  *Step 3.* Parts (a) and (b) hold. Complete $E$ by [[geo.riemann-surfaces.punctures]] to a compact surface $X$ with $x:X\to\widehat{\mathbb C}$ of degree $d$. By the bound in the second step $y$ has at most poles at the added points. $F(x,y)=0$ holds on $E$ and so on $X$. The sets $X\setminus E$ and $C\setminus E$ are finite: for $a\in\mathbb C$ the polynomial $F(a,y)$ is not $0$, since $F$ is irreducible and $d\ge1$.
+
+  *Step 4.* Part (c) holds. Let $h$ be meromorphic on $X$. For $a\notin S$, except for finitely many values with a pole of $h$, let $P_1,\ldots,P_d$ be the points over $a$ and $b_i=y(P_i)$. Let
+  $$G(a,Y)=\sum_{i=1}^dh(P_i)\frac{F(a,Y)}{Y-b_i}.$$
+  This is a polynomial in $Y$, whose coefficients do not depend on the numbering of the points. As before they are rational functions of $a$. For $Y=b_j$ only the term with $i=j$ remains, and it is $h(P_j)F_y(a,b_j)$. So $h=\frac{G(x,y)}{F_y(x,y)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.algebraic
+requires:
+- atom: geo.riemann-surfaces.punctures
+  capability: apply
+  reason: Complete a covering to a compact surface.
+- atom: geo.riemann-surfaces.sphere
+  capability: apply
+  reason: Recognise rational functions on the sphere.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Solve the equation near a simple solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $E=\{(a,b)\in C:a\notin S\}$ is a covering of $\widehat{\mathbb C}\setminus S$ with $d$ sheets,
+    where the sheets are given by holomorphic functions $y_i(a)$.
+  title: A covering
+- id: s2
+  output: $E$ is connected.
+  title: Connectedness
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The surface
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: All functions
+  after:
+  - s3

@@ -1,0 +1,17 @@
+id: nt.modular.wolstenholme
+kind: statement
+cluster: nt-modular
+status: draft
+title: A binomial coefficient modulo the cube of a prime
+gist: A congruence that is easy modulo p holds two powers further than one expects.
+body: |-
+  Let $p\ge5$ be a prime. Then
+  $$\binom{2p-1}{p-1}\equiv1\pmod{p^3}.$$
+
+  Since $\binom{2p}p=2\binom{2p-1}{p-1}$ and $2$ is invertible modulo $p^3$, this is the same as $\binom{2p}p\equiv2\pmod{p^3}$.
+
+  The two smaller primes are true exceptions. For $p=2$ the coefficient is $\binom31=3$, and $3-1$ is not divisible by $8$. For $p=3$ it is $\binom52=10$, and $10-1$ is divisible by $9$ but not by $27$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

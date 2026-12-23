@@ -1,0 +1,22 @@
+id: ring.lie.semisimple
+kind: statement
+cluster: ring-lie
+status: draft
+title: Semisimple Lie algebras
+gist: A bilinear form decides whether a Lie algebra is built from simple ones.
+body: |-
+  Let $L$ be a Lie algebra of finite dimension over $\mathbb C$. The *Killing form* is $\kappa(x,y)=\operatorname{tr}(\operatorname{ad}x\operatorname{ad}y)$. The following are equivalent.
+
+  (1) $L$ has no solvable ideal except $0$.
+
+  (2) $\kappa$ is nondegenerate: only $x=0$ satisfies $\kappa(x,y)=0$ for all $y\in L$.
+
+  (3) $L$ is the direct sum of finitely many ideals that are simple Lie algebras.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.cartan
+  capability: read
+  reason: Know Cartan's criterion.

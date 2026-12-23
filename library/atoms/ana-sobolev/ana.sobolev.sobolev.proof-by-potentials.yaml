@@ -1,0 +1,64 @@
+id: ana.sobolev.sobolev.proof-by-potentials
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Compare with the maximal function
+gist: The function is an integral of its gradient against a power of the distance, and this integral is split into
+  a near and a far part.
+body: |-
+  *The idea*
+
+  (Hedberg) This proof treats all directions alike. It works for $p>1$.
+
+  *The argument*
+
+  Let $f\in\mathcal D(\mathbb R^n)$ and $g=|\nabla f|$. The general case follows by [[ana.sobolev.weak]] (b), as limits in $L^{p^*}$ and in $L^p$ agree almost everywhere. We write $c$ for constants that depend only on $n$ and $p$.
+
+  *Step 1.* $|f(x)|\le c\int g(y)\,|x-y|^{1-n}\,dy$. For a unit vector $\theta$ we have $f(x)=-\int_0^\infty\theta\cdot\nabla f(x+r\theta)\,dr$. Take the mean over all $\theta$. In polar coordinates around $x$ this is an integral over $\mathbb R^n$ with the factor $|y-x|^{1-n}$.
+
+  *Step 2.* For each $r>0$ we have $|f(x)|\le c\bigl(r\,Mg(x)+r^{1-n/p}\|g\|_p\bigr)$, where $M$ is the maximal function. The shell $2^{-k-1}r\le|x-y|<2^{-k}r$ contributes to the integral at most
+  $$(2^{-k-1}r)^{1-n}\int_{B(x,2^{-k}r)}g\le c\,2^{-k}r\,Mg(x),$$
+  and the sum over $k\ge0$ is at most $c\,r\,Mg(x)$. The part $|x-y|\ge r$ is by Hölder's inequality at most $\|g\|_p\bigl(\int_{|y|\ge r}|y|^{(1-n)p'}dy\bigr)^{1/p'}$ with $p'=\frac p{p-1}$. As $p<n$, $(1-n)p'<-n$. So the integral is $c\,r^{(1-n)p'+n}$, and its power with the exponent $\frac1{p'}$ is $c\,r^{1-n/p}$.
+
+  *Step 3.* The inequality holds. If $\|g\|_p=0$, then $f=0$. Otherwise $0<Mg(x)<\infty$ for almost all $x$. Take $r=\bigl(\frac{\|g\|_p}{Mg(x)}\bigr)^{p/n}$, for which both terms are equal. This gives $|f(x)|\le c\,Mg(x)^{1-p/n}\|g\|_p^{p/n}$. As $p^*\bigl(1-\frac pn\bigr)=p$,
+  $$\int|f|^{p^*}\le c\,\|g\|_p^{p^*p/n}\int(Mg)^p\le c\,\|g\|_p^{p^*p/n+p}=c\,\|g\|_p^{p^*},$$
+  where the second inequality is (b) of [[ana.sobolev.marcinkiewicz]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.sobolev
+requires:
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Bound the maximal function in the norm.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate powers of the distance.
+- atom: ana.sobolev.weak
+  capability: apply
+  reason: Pass from smooth functions to all functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $|f(x)|\le c\int g(y)\,|x-y|^{1-n}\,dy$.
+  title: A formula for the function
+- id: s2
+  output: For each $r>0$ we have $|f(x)|\le c\bigl(r\,Mg(x)+r^{1-n/p}\|g\|_p\bigr)$, where $M$ is the maximal function.
+  title: Near and far
+  after:
+  - s1
+- id: s3
+  output: The inequality holds.
+  title: The best radius
+  after:
+  - s2
+hypotheses:
+- hypothesis: Here p is greater than 1.
+  used_in:
+  - s2
+  - s3

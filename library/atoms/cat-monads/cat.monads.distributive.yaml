@@ -1,0 +1,20 @@
+id: cat.monads.distributive
+kind: statement
+cluster: cat-monads
+status: draft
+title: Distributive laws
+gist: Two structures on one set combine to a third if there is a rule that moves one kind of operation past the
+  other.
+body: |-
+  Let $S$ and $T$ be monads on $\mathcal C$. A *distributive law* is a natural transformation $\lambda:ST\Rightarrow TS$ with
+  $$\lambda\circ S\eta^T=\eta^TS,\quad\lambda\circ S\mu^T=\mu^TS\circ T\lambda\circ\lambda T,\qquad\lambda\circ\eta^ST=T\eta^S,\quad\lambda\circ\mu^ST=T\mu^S\circ\lambda S\circ S\lambda.$$
+
+  (Beck) Then $TS$ is a monad with the unit $\eta^TS\circ\eta^S$ and the multiplication $TSTS\xrightarrow{T\lambda S}TTSS\xrightarrow{\mu^T\mu^S}TS$. Its algebras are the objects $A$ with a structure $s:SA\to A$ for $S$ and a structure $t:TA\to A$ for $T$ such that $s\,S(t)=t\,T(s)\,\lambda_A$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monads.beck
+  capability: read
+  reason: Know how to recognise categories of algebras.

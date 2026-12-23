@@ -1,0 +1,47 @@
+id: prob.finite.tournament.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Let chance decide every game
+gist: A random tournament fails with a probability less than one.
+body: |-
+  *The idea*
+
+  It is hard to write down such a tournament. But if all results are random, a large tournament almost always has the property.
+
+  *The argument*
+
+  Let every game be decided by a fair coin, independently.
+
+  *Step 1.* For a given $K$ the probability that nobody outside has beaten all of $K$ is $(1-2^{-k})^{n-k}$. A given player outside $K$ has beaten all of $K$ with probability $2^{-k}$. For different players outside $K$ these events depend on different games, so they are independent.
+
+  *Step 2.* There is a tournament as claimed. The probability that some $K$ is bad is at most the sum over all $\binom nk$ sets, which is less than $1$. So not every tournament is bad. For fixed $k$ the binomial coefficient is at most $n^k$, and $n^k(1-2^{-k})^{n-k}\to0$ for $n\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.tournament
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a given $K$ the probability that nobody outside has beaten all of $K$ is $(1-2^{-k})^{n-k}$.
+  title: One group of players
+- id: s2
+  output: There is a tournament as claimed.
+  title: All groups
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\binom nk(1-2^{-k})^{n-k}<1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Tournament.lean
+  declaration: Arche.Lessons.FiniteChance.Tournament.result
+  scope: Counts the distinct fair game coordinates prescribed by each family of outside winners, derives simultaneous
+    failure, then takes a union bound over all k-sets. Polynomial times geometric decay gives the condition for
+    all sufficiently large n.

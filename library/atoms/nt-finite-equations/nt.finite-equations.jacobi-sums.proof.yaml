@@ -1,0 +1,39 @@
+id: nt.finite-equations.jacobi-sums.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: Multiply the Gauss sums
+gist: The product of the Gauss sums is ordered by the sum of the variables.
+body: |-
+  *The idea*
+
+  A product of values of $\psi$ is the value at the sum.
+
+  *The argument*
+
+  *Step 1.* We have $g(\chi_1)\cdots g(\chi_k)=\sum_bJ_b\,\psi(b)$, $J_b=\chi(b)J_1$ for $b\ne0$, and $\sum_bJ_b=0$. The first equation comes from multiplying out. For the second one replace $t_i$ by $bt_i$. The third sum is $\prod_i\sum_t\chi_i(t)=0$.
+
+  *Step 2.* Both parts hold. If $\chi\ne\epsilon$, the third equation gives $J_0=0$, because $\sum_{b\ne0}\chi(b)=0$. So the product is $J_1\,g(\chi)$. If $\chi=\epsilon$, then $J_0=-(q-1)J_1$, and the product is $J_0+J_1\sum_{b\ne0}\psi(b)=J_0-J_1=-qJ_1$. The absolute values follow from [[nt.finite-equations.gauss-sums]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.jacobi-sums
+requires:
+- atom: nt.finite-equations.gauss-sums
+  capability: apply
+  reason: Compute the size of the quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g(\chi_1)\cdots g(\chi_k)=\sum_bJ_b\,\psi(b)$, $J_b=\chi(b)J_1$ for $b\ne0$, and $\sum_bJ_b=0$.
+  title: The product
+- id: s2
+  output: Both parts hold.
+  title: Both cases
+  after:
+  - s1

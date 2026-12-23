@@ -1,0 +1,59 @@
+id: nt.equidistribution.erdos-turan.proof
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: Smooth the counting function
+gist: The counting error can only fall slowly, so if it is large somewhere, its average nearby is large too, and
+  the average has few Fourier coefficients.
+body: |-
+  *The idea*
+
+  $\Delta(x)$ jumps upwards at the points and otherwise falls with the slope $-1$. So from a high value it needs a long way to become small.
+
+  *The argument*
+
+  Continue $\Delta$ with the period $1$. This is possible, as $\Delta(0)=\Delta(1)=0$. Let $c=\int_0^1\Delta$ and $M=\sup|\Delta-c|$. Then $D_N\le2M$, and $M\le1$, since two values of $\Delta$ differ by at most $1$.
+
+  *Step 1.* Let $m=\lfloor\frac H2\rfloor+1$. There is an even trigonometric polynomial $J\ge0$ of degree at most $2m-2\le H$ with $\int_{-1/2}^{1/2}J=1$ and $\int_{-1/2}^{1/2}|t|J(t)\,dt\le\frac7m$. This is the first step in the proof of [[ana.approx.jackson]].
+
+  *Step 2.* Let $E(x)=\int_{-1/2}^{1/2}(\Delta(x+t)-c)J(t)\,dt$. Then $|E(x)|\le\frac1\pi\sum_{h=1}^H\frac{|S_h|}h$. For $h\ne0$ the Fourier coefficient of $\Delta$ is $\int_0^1\Delta(x)e^{-2\pi ihx}\,dx=\frac{\overline{S_h}}{2\pi ih}$: integrate the functions that are $1$ for $x>x_n$ and $0$ otherwise, and the function $x$. The Fourier coefficients of $J$ have absolute values of at most $1$ and are $0$ for $|h|>H$. So $E$ is the sum of the $\frac{\overline{S_h}}{2\pi ih}\hat J(h)e^{2\pi ihx}$ over $0<|h|\le H$.
+
+  *Step 3.* We have $\sup|E|\ge\frac M2-\frac{21}m$. Let $0<M'<M$. Suppose that $\Delta(x_0)-c\ge M'$ for some $x_0$. For $t\ge0$ then $\Delta(x_0+t)-c\ge M'-t$. Let $y=x_0+\frac{M'}2$. For $|t|\le\frac{M'}2$ we get $\Delta(y+t)-c\ge\frac{M'}2-t$, and for the other $t$ the value is at least $-M$. As $J$ is even,
+  $$E(y)\ge\frac{M'}2\int_{|t|\le M'/2}J-M\int_{|t|>M'/2}J\ge\frac{M'}2-\Bigl(\frac{M'}2+M\Bigr)\frac2{M'}\cdot\frac7m.$$
+  If instead $\Delta(x_0)-c\le-M'$, argue in the same way to the left of $x_0$, where $\Delta(x_0-t)-c\le-M'+t$. Let $M'\to M$.
+
+  *Step 4.* The inequality holds. By the second and third step $M\le\frac{42}m+\frac2\pi\sum_{h\le H}\frac{|S_h|}h$. Use $D_N\le2M$ and $m\ge\frac{H+1}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.erdos-turan
+requires:
+- atom: ana.approx.jackson
+  capability: apply
+  reason: Use the kernel from its proof.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m=\lfloor\frac H2\rfloor+1$.
+  title: The kernel
+- id: s2
+  output: Let $E(x)=\int_{-1/2}^{1/2}(\Delta(x+t)-c)J(t)\,dt$.
+  title: The smoothed function is small
+  after:
+  - s1
+- id: s3
+  output: We have $\sup|E|\ge\frac M2-\frac{21}m$.
+  title: The smoothed function is large
+  after:
+  - s1
+- id: s4
+  output: The inequality holds.
+  title: The inequality
+  after:
+  - s2
+  - s3

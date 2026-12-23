@@ -1,0 +1,43 @@
+id: comb.ramsey.graphs.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Ask one person
+gist: One element has many red or many blue partners, and among them a smaller problem is left.
+body: |-
+  *The idea*
+
+  Pick any person. If there are many friends, look among them for $s-1$ mutual friends or $t$ mutual strangers. If there are many strangers, look among those.
+
+  *The argument*
+
+  *Step 1.* The claim holds by induction on $s+t$. If $s=1$ or $t=1$, one element is enough. Let $s,t\ge2$ and write $p=\binom{s+t-3}{s-2}$ and $q=\binom{s+t-3}{s-1}$. By [[comb.count.pascal]] $n\ge p+q$. Choose an element $x$. It has $n-1\ge p+q-1$ partners, so at least $p$ red ones or at least $q$ blue ones.
+
+  If it has $p$ red partners, the induction hypothesis for $s-1$ and $t$ applies to them. They contain $t$ elements with only blue pairs, or $s-1$ elements with only red pairs. In the second case add $x$. If it has $q$ blue partners, use the hypothesis for $s$ and $t-1$ in the same way. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.graphs
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: Add two neighbouring binomial coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds by induction on $s+t$.
+  title: The induction
+hypotheses:
+- hypothesis: Every pair has one of two colours.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Ramsey/Graphs.lean
+  declaration: Arche.Lessons.Ramsey.Graphs.graphs
+  scope: Inducts on the sum of the target sizes using Pascal’s identity and the two neighbourhoods of a vertex.
+    Sizes are written as successors and the Ramsey bound is expressed by the colouring property.

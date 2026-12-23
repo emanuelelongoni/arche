@@ -1,0 +1,38 @@
+id: ana.series.false-rearrangement.witness
+kind: witness
+cluster: ana-series
+status: draft
+title: Two positive terms for each negative one
+gist: Taking the positive terms faster makes the sum one and a half times as large.
+body: |-
+  The series $1-\frac12+\frac13-\frac14+\cdots$ converges by [[ana.series.dirichlet-test]]. Let $S$ be its sum. It differs from $1$ by at most $\frac12$, so $S\ge\frac12$.
+
+  Rearrange it so that two positive terms are followed by one negative term:
+  $$1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots$$
+  The $k$-th group is $g_k=\frac1{4k-3}+\frac1{4k-1}-\frac1{2k}$. Group the original series in two ways:
+  $$S=\sum_k\Bigl(\frac1{4k-3}-\frac1{4k-2}+\frac1{4k-1}-\frac1{4k}\Bigr),\qquad\frac S2=\sum_k\Bigl(\frac1{4k-2}-\frac1{4k}\Bigr).$$
+  The second is half the series, grouped in pairs. Adding gives $\frac{3S}2=\sum_k\bigl(\frac1{4k-3}+\frac1{4k-1}-\frac2{4k}\bigr)=\sum_kg_k$. The terms tend to $0$, so the partial sums inside a group have the same limit. The rearranged series has the sum $\frac32S\ne S$.
+
+  *What is true*
+
+  For absolutely convergent series the order does not matter [[ana.series.rearrangement]]. If a real series converges but not absolutely, then every real number is the sum of some rearrangement. This is a theorem of Riemann.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.series.false-rearrangement
+requires:
+- atom: ana.series.false-rearrangement
+  capability: read
+  reason: Test the claim on a series that does not converge absolutely.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: Know that the alternating series converges.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Series/Rearrangement.lean
+  declaration: Arche.Lessons.Series.Rearrangement.changed
+  scope: The explicit permutation takes two positives then one negative. The alternating estimate gives S ≥ 1/2,
+    and grouping four terms plus half a pair gives limit 3S/2 for all three residue classes.

@@ -1,0 +1,41 @@
+id: prob.brownian.zeros.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: The first zero after each rational time
+gist: Zeros that come first after a rational time are followed by others at once, and all others are limits from
+  the left.
+body: |-
+  *The idea*
+
+  At a zero that is a stopping time a new Brownian motion starts, and it changes its sign at once.
+
+  *The argument*
+
+  *Step 1.* $Z$ is closed, unbounded and has measure $0$. It is closed because the paths are continuous. The expected measure is $\int_0^\infty P(B_t=0)\,dt=0$. By [[prob.brownian.reflection]], applied after an integer time $k$ by [[prob.brownian.markov]], the path reaches $0$ again after $k$.
+
+  *Step 2.* No zero is isolated. For each rational $q\ge0$ let $\tau_q$ be the first zero that is at least $q$. By [[prob.brownian.markov]] $B_{\tau_q+t}$ is a Brownian motion, so by (c) there and continuity it has zeros in each interval $(0,\varepsilon)$. So almost surely no $\tau_q$ is isolated. Let $t\in Z$ be different from all $\tau_q$, so $t>0$. For rational $q<t$ we have $q\le\tau_q<t$. So $t$ is a limit of zeros. A nonempty closed set without isolated points is uncountable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.zeros
+requires:
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Start afresh at a zero.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compute the expected length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $Z$ is closed, unbounded and has measure $0$.
+  title: Length and limits
+- id: s2
+  output: No zero is isolated.
+  title: No isolated points

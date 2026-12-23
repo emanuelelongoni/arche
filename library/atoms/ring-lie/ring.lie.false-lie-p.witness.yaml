@@ -1,0 +1,31 @@
+id: ring.lie.false-lie-p.witness
+kind: witness
+cluster: ring-lie
+status: draft
+title: Differentiate truncated polynomials
+gist: In characteristic p the operators of multiplication by the variable and of differentiation act on a space
+  of dimension p.
+body: |-
+  Let $K$ have the characteristic $p>0$, and let $V=K[X]/(X^p)$, of dimension $p$. The derivative of a multiple of $X^p$ is a multiple of $X^p$, since $(X^pg)'=X^pg'$. So the derivative gives an operator $D$ on $V$. Let $M$ be the multiplication by $X$. We have $DM-MD=1$, the identity. So $L=KD+KM+K1$ is a Lie algebra with $[L,L]=K1$, and it is solvable. If $v\ne0$ were a common eigenvector with $Dv=\alpha v$ and $Mv=\beta v$, then $v=DMv-MDv=\alpha\beta v-\beta\alpha v=0$, a contradiction.
+
+  *What is true*
+
+  The theorem holds in characteristic $0$ [[ring.lie.lie]], and also in characteristic $p$ if $\dim V<p$, by the same proof.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ring.lie.false-lie-p
+requires:
+- atom: ring.lie.false-lie-p
+  capability: read
+  reason: Test the claim in characteristic p.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/FalseLieP.lean
+  declaration: Arche.Lessons.LieAlgebras.FalseLieP.witness
+  scope: On the dimension-p polynomial quotient, differentiation and multiplication have identity commutator, their
+    Lie span with the identity has scalar derived algebra, and every common eigenvector candidate vanishes. The
+    small-dimension remark is included in LieTheorem.lieTheorem.

@@ -1,0 +1,39 @@
+id: x.nt.analytic.first-digits.solution
+kind: solution
+cluster: nt-analytic
+status: draft
+title: Compare two values of the count
+gist: The number of primes grows by a factor close to c, so new primes appear between x and cx.
+body: |-
+  *The answer*
+
+  For (b) one needs a prime with $a\cdot10^k<p<(a+1)10^k$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $1<c'<c$. By [[nt.analytic.prime-number-theorem]] $\frac{\pi(c'x)}{\pi(x)}\to c'\cdot\lim\frac{\ln x}{\ln c'x}=c'>1$. So for large $x$ there is a prime with $x<p\le c'x<cx$.
+
+  *Step 2.* Part (b) holds. Use (a) with $c=\frac{a+1}a$ and $x=a\cdot10^k$ for a large $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.analytic.first-digits
+requires:
+- atom: nt.analytic.prime-number-theorem
+  capability: apply
+  reason: Compare the number of primes up to x and up to cx.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Primes in an interval
+- id: s2
+  output: Part (b) holds.
+  title: First digits
+  after:
+  - s1

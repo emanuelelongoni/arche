@@ -1,0 +1,48 @@
+id: ana.series.telescoping.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Only the ends remain
+gist: The partial sum is the first number minus the last one.
+body: |-
+  *The idea*
+
+  In $(b_1-b_2)+(b_2-b_3)+(b_3-b_4)$ every number except the first and the last occurs once with each sign.
+
+  *The argument*
+
+  *Step 1.* The series converges to $b_1-b$. By induction $\sum_{n=1}^N(b_n-b_{n+1})=b_1-b_{N+1}$, and $b_{N+1}\to b$.
+
+  *Step 2.* The sum of $\frac1{n(n+1)}$ is $1$. We have $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$. Use the first step with $b_n=\frac1n$, where $b_1=1$ and $b=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.telescoping
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: Compute the partial sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series converges to $b_1-b$.
+  title: The partial sums
+- id: s2
+  output: The sum of $\frac1{n(n+1)}$ is $1$.
+  title: The example
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence converges.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Series/Tests.lean
+  declaration: Arche.Lessons.Series.Tests.telescoping
+  scope: Induction cancels the interior terms before passage to the limit. The real reciprocal example follows by
+    partial fractions, with index zero denoting the first term.

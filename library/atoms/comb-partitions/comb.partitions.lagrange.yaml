@@ -1,0 +1,21 @@
+id: comb.partitions.lagrange
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Lagrange inversion
+gist: The coefficients of the solution of f = Xφ(f) can be read off from powers of φ.
+body: |-
+  Let $R$ be a commutative ring that contains $\mathbb Q$, and let $\varphi\in R[\![X]\!]$ have a constant coefficient that is a unit. There is exactly one $f\in R[\![X]\!]$ with constant coefficient $0$ and
+  $$f=X\varphi(f).$$
+  For $1\le k\le n$ we have
+  $$[X^n]f^k=\frac kn[X^{n-k}]\varphi^n.$$
+
+  The equation says that $f$ is the inverse of $\frac X{\varphi(X)}$ under substitution.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.substitution
+  capability: read
+  reason: Know substitution and inverse series.

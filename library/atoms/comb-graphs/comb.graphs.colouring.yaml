@@ -1,0 +1,20 @@
+id: comb.graphs.colouring
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Greedy colouring
+gist: One colour more than the largest degree is always enough.
+body: |-
+  A *colouring* of a graph gives each vertex a colour such that neighbours have different colours. The *chromatic number* $\chi(G)$ is the least number of colours for which this is possible.
+
+  (a) If all degrees are at most $D$, then $\chi(G)\le D+1$.
+
+  (b) If $G$ has $n$ vertices and no set of more than $a$ vertices without edges between them, then $a\,\chi(G)\ge n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and degrees.

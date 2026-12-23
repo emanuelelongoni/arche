@@ -1,0 +1,41 @@
+id: ana.variations.multiplier.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Repair the side condition with a second test function
+gist: Change the curve by two test functions, one of them to keep the side condition.
+body: |-
+  *The idea*
+
+  Let $\delta J(\eta)=\int(\langle L_x,\eta\rangle+\langle L_v,\eta'\rangle)dt$ and similarly $\delta K$. If $\delta J=\lambda\,\delta K$ on all test functions, then the claim follows as in the case without a condition.
+
+  *The argument*
+
+  *Step 1.* There is $\lambda$ with $\delta J=\lambda\,\delta K$. As $x$ is not stationary for $M$, there is $\zeta$ with $\delta K(\zeta)=1$. Let $\eta$ be a test function. The function $k(s,r)=K(x+s\eta+r\zeta)$ has continuous partial derivatives, and $k_r(0,0)=1$. By [[ana.contract.implicit-function]] there is $r(s)$ with $r(0)=0$, $k(s,r(s))=K(x)$ and $r'(0)=-\delta K(\eta)$. The function $J(x+s\eta+r(s)\zeta)$ has a minimum at $s=0$. So $\delta J(\eta)-\delta K(\eta)\,\delta J(\zeta)=0$. Take $\lambda=\delta J(\zeta)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.multiplier
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Keep the second integral constant.
+- atom: ana.variations.euler-lagrange
+  capability: apply
+  reason: Pass from the first variation to the equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $\lambda$ with $\delta J=\lambda\,\delta K$.
+  title: Two test functions
+lean:
+  path: lean/Arche/Lessons/Variations/Multiplier.lean
+  declaration: Arche.Lessons.Variations.Multiplier.multiplier
+  scope: In perturbation coordinates, nonstationarity supplies a normalized variation, and continuous partial derivatives
+    of the two-parameter actions allow the implicit function theorem. Differentiating the constrained minimum gives
+    the multiplier and the Euler–Lagrange argument yields stationarity of the combined density.

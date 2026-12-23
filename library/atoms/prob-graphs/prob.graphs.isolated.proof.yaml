@@ -1,0 +1,46 @@
+id: prob.graphs.isolated.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: Count sets of isolated points
+gist: The expected number of sets of isolated points can be computed exactly, and these numbers determine the limit.
+body: |-
+  *The idea*
+
+  The events for different vertices are not independent. But the expectation of $\binom{X_n}k$ needs only the probability that $k$ given vertices are isolated.
+
+  *The argument*
+
+  *Step 1.* For each $k\ge0$ we have $E\binom{X_n}k\to\frac{\lambda^k}{k!}$. The binomial coefficient counts the sets of $k$ isolated vertices. Such a set needs that $k(n-k)+\binom k2$ pairs are no edges. So
+  $$E\binom{X_n}k=\binom nk(1-p)^{kn-k(k+1)/2}.$$
+  As $n\ln(1-p)=-np+O(np^2)=-\ln n-c+o(1)$, we have $(1-p)^{kn}=n^{-k}e^{-ck}(1+o(1))$, and $(1-p)^{-k(k+1)/2}\to1$.
+
+  *Step 2.* For a random variable $X$ with values $0,1,\ldots,N$ and each $m\ge0$ the number $P(X=j)$ lies between two consecutive sums
+  $$S_m=\sum_{k=j}^{j+m}(-1)^{k-j}\binom kjE\binom Xk.$$
+  For an integer $x\ge j$ we have $\binom kj\binom xk=\binom xj\binom{x-j}{k-j}$ and $\sum_{i=0}^m(-1)^i\binom{x-j}i=(-1)^m\binom{x-j-1}m$ for $x>j$. So the sum for the value $x$ is $1$ for $x=j$, and for $x>j$ it is $\ge0$ for even $m$ and $\le0$ for odd $m$. For $x<j$ it is $0$. Take the expectation.
+
+  *Step 3.* The claim holds. For fixed $m$ the sums for $X_n$ tend to $\sum_{k=j}^{j+m}(-1)^{k-j}\binom kj\frac{\lambda^k}{k!}=\frac{\lambda^j}{j!}\sum_{i=0}^m\frac{(-\lambda)^i}{i!}$. For large $m$ this is as close to $\frac{\lambda^j}{j!}e^{-\lambda}$ as one likes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.isolated
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $k\ge0$ we have $E\binom{X_n}k\to\frac{\lambda^k}{k!}$.
+  title: Sets of isolated points
+- id: s2
+  output: For a random variable $X$ with values $0,1,\ldots,N$ and each $m\ge0$ the number $P(X=j)$ lies between
+    two consecutive sums $S_m=\sum_{k=j}^{j+m}(-1)^{k-j}\binom kjE\binom Xk$.
+  title: From sets to probabilities
+- id: s3
+  output: The claim holds.
+  title: The limit
+  after:
+  - s1
+  - s2

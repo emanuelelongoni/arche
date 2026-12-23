@@ -1,0 +1,21 @@
+id: prob.finite.ruin.comparison
+kind: comparison
+cluster: prob-finite
+status: draft
+title: Equations or a conserved quantity
+gist: One proof solves a recursion for all starting points, and the other follows a single game.
+body: |-
+  The proof by linear equations [[prob.finite.ruin.proof-by-linear-equations]] needs only the first round. One has to solve a recursion, or guess a solution and check it. It works for all processes in which the present state decides about the future.
+
+  The proof by a fair game [[prob.finite.ruin.proof-by-a-fair-game]] explains the answer. The formula $r^a=h(a)r^N+1-h(a)$ says that an average is conserved, just as energy is in mechanics. The difficulty is to find the right quantity. It then also handles steps of different sizes.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- prob.finite.ruin.proof-by-linear-equations
+- prob.finite.ruin.proof-by-a-fair-game
+requires:
+- atom: prob.finite.ruin
+  capability: read
+  reason: Know the probabilities and durations.

@@ -1,0 +1,18 @@
+id: nt.squares.form-two
+kind: statement
+cluster: nt-squares
+status: draft
+title: Primes of the form x squared plus two y squared
+gist: The remainder on division by eight decides whether an odd prime is a square plus twice a square.
+body: |-
+  Let $p$ be an odd prime. There are integers $x$ and $y$ with $p=x^2+2y^2$ if and only if $p\equiv1$ or $p\equiv3\pmod8$.
+
+  For example $3=1^2+2\cdot1^2$, $11=3^2+2\cdot1^2$, $17=3^2+2\cdot2^2$ and $19=1^2+2\cdot3^2$. The prime $2=0^2+2\cdot1^2$ has the form as well and is left out because it is not odd.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: ring.gauss.fermat
+  reason: The factor $2$ changes the condition from a remainder modulo $4$ to one modulo $8$.

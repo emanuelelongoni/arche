@@ -1,0 +1,16 @@
+id: ana.series.compound-interest
+kind: statement
+cluster: ana-series
+status: draft
+title: Two sequences that enclose e
+gist: Compounding interest more often gives more, but never beyond a bound that shrinks towards it.
+body: For $n\ge1$ let $x_n=\bigl(1+\frac1n\bigr)^n$ and $y_n=\bigl(1+\frac1n\bigr)^{n+1}$. Then $x_n\le x_{n+1}$,
+  $y_{n+1}\le y_n$ and $x_n<y_n$ for all $n$. Both sequences converge, and to the same number.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.bernoulli
+  capability: read
+  reason: Know a lower bound for powers.

@@ -1,0 +1,72 @@
+id: ring.noncomm.frobenius.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Commute or anticommute with i
+gist: Conjugation by i splits the algebra into two halves, the first is the complex numbers, and the second is one
+  copy of them.
+body: |-
+  *The idea*
+
+  Choose $i\in D$ with $i^2=-1$. The map $x\mapsto ixi^{-1}$ has the square $1$. So $D$ is the sum of its eigenspaces for $1$ and $-1$.
+
+  *The argument*
+
+  *Step 1.* If $D\ne\mathbb R$, there is $i\in D$ with $i^2=-1$. Let $x\in D$ not be in $\mathbb R$. The ring $\mathbb R[x]$ is commutative, of finite dimension and without zero divisors, so it is a field and a proper finite extension of $\mathbb R$. So it is isomorphic to $\mathbb C$. We write $\mathbb C$ for the subfield $\mathbb R+\mathbb Ri$ of $D$.
+
+  *Step 2.* We have $D=D_+\oplus D_-$ with $D_\pm=\{x\in D:ix=\pm xi\}$. Let $T(x)=ixi^{-1}$. As $i^2=-1$ commutes with everything, $T^2$ is the identity. So $x=\frac12(x+Tx)+\frac12(x-Tx)$, and the first term is in $D_+$ and the second in $D_-$.
+
+  *Step 3.* $D_+=\mathbb C$. An element $x\in D_+$ commutes with $\mathbb C$. So $\mathbb C[x]$ is a field of finite dimension over $\mathbb C$. As $\mathbb C$ is algebraically closed, $x\in\mathbb C$.
+
+  *Step 4.* If $D_-\ne0$, then $D\cong\mathbb H$. Let $0\ne j\in D_-$. The product of two elements of $D_-$ is in $D_+$. So $x\mapsto xj$ is an injective map $D_-\to D_+=\mathbb C$, and it commutes with multiplication by $\mathbb C$ from the left. So $D_-=\mathbb Cj$. The element $j^2$ is in $\mathbb C$ and commutes with $j$. But $(a+bi)j=j(a-bi)$, so $j^2$ is a real number. It is not positive: if $j^2=r^2$ with real $r$, then $(j-r)(j+r)=0$, and $j=\pm r\in D_+$, a contradiction. So we may multiply $j$ by a positive real number such that $j^2=-1$. Then $1,i,j,k=ij$ is a basis of $D$ over $\mathbb R$, and $ji=-ij$. These rules determine all products. $\blacksquare$
+
+  *Remarks*
+
+  If one gives up the associative law, there is one more example, the octonions with dimension $8$. If one gives up division, there are many algebras, for example all $M_n(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.frobenius
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $D\ne\mathbb R$, there is $i\in D$ with $i^2=-1$.
+  title: A copy of the complex numbers
+- id: s2
+  output: We have $D=D_+\oplus D_-$ with $D_\pm=\{x\in D:ix=\pm xi\}$.
+  title: Two halves
+  after:
+  - s1
+- id: s3
+  output: $D_+=\mathbb C$.
+  title: The first half
+  after:
+  - s2
+- id: s4
+  output: If $D_-\ne0$, then $D\cong\mathbb H$.
+  title: The second half
+  after:
+  - s3
+hypotheses:
+- hypothesis: $D$ is a division ring.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: The dimension of $D$ is finite.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/Frobenius.lean
+  declaration: Arche.Lessons.NoncommutativeRings.Frobenius.classify
+  scope: Classifies finite-dimensional associative real division algebras using conjugation projections and algebraic
+    closedness. Right multiplication identifies the negative space with a complex line, and a normalized generator
+    yields the quaternion isomorphism.

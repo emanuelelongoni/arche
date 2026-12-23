@@ -1,0 +1,21 @@
+id: top.morse.matching
+kind: definition
+cluster: top-morse
+status: draft
+title: Discrete Morse functions
+gist: On a simplicial complex one pairs simplices with neighbours that cancel them; the unpaired ones play the role
+  of critical points.
+body: |-
+  Let $K$ be a finite simplicial complex. We write $\sigma\prec\tau$ if $\sigma$ is a face of $\tau$ with one vertex less.
+
+  A *matching* on $K$ is a set of disjoint pairs $\{\sigma,\tau\}$ of simplices with $\sigma\prec\tau$. Simplices without a partner are *critical*. Draw an arrow $\tau\to\sigma$ for all $\sigma\prec\tau$ that are not a pair, and an arrow $\sigma\to\tau$ for the pairs. The matching is *acyclic* if there is no closed path along arrows.
+
+  (Forman) A *discrete Morse function* is a function $f:K\to\mathbb R$ such that for each $\sigma\in K$ there is at most one $\tau\succ\sigma$ with $f(\tau)\le f(\sigma)$ and at most one $\nu\prec\sigma$ with $f(\nu)\ge f(\sigma)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplicial complexes.

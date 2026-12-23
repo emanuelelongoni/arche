@@ -1,0 +1,48 @@
+id: x.ana.transform.both-bounded.solution
+kind: solution
+cluster: ana-transform
+status: draft
+title: The transform is a power series
+gist: The transform of a function on a bounded interval is given by a power series, so it cannot be zero on an interval.
+body: |-
+  *The answer*
+
+  The transform is an analytic function of the frequency.
+
+  *The argument*
+
+  *Step 1.* If $f$ is $0$ outside $[-R,R]$, then $\hat f(\xi)=\sum_{n\ge0}\frac{(-2\pi i\xi)^n}{n!}\int x^nf(x)\,dx$ for all $\xi$. The series of $e^{-2\pi ix\xi}$ converges uniformly for $|x|\le R$.
+
+  *Step 2.* $f=0$ almost everywhere. The power series in the first step converges for all complex $\xi$ and is $0$ on an interval of positive length. By [[ana.complex.identity]] it is $0$ everywhere. So $\hat f=0$. Use [[ana.transform.integrable]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.transform.both-bounded
+requires:
+- atom: ana.transform.integrable
+  capability: apply
+  reason: Conclude from the transform to the function.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know when a power series is zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is $0$ outside $[-R,R]$, then $\hat f(\xi)=\sum_{n\ge0}\frac{(-2\pi i\xi)^n}{n!}\int x^nf(x)\,dx$
+    for all $\xi$.
+  title: A power series
+- id: s2
+  output: $f=0$ almost everywhere.
+  title: The conclusion
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transform/BothBounded.lean
+  declaration: Arche.Lessons.Transform.BothBounded.bothBounded
+  scope: The moment expansion of ∫ exp(zx)f(x) dx uses a summable uniform majorant on bounded support. The complex
+    identity theorem along the imaginary frequency axis and Fourier uniqueness give almost everywhere vanishing.

@@ -1,0 +1,57 @@
+id: lin.charpoly.companion.proof
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Following the first unit vector
+gist: Row operations collect the polynomial in one corner, and the powers of the matrix walk through the basis.
+body: |-
+  *The idea*
+
+  The vectors $e_1,Ce_1,C^2e_1,\ldots$ are the basis itself, until the power $k$ is reached. There the definition of $C$ writes $C^ke_1$ in terms of the others, with the coefficients of $f$.
+
+  *The argument*
+
+  *Step 1.* We have $\det(tI-C)=f(t)$. For $k=1$ the matrix is $(t+a_0)$. For $k\ge2$, the matrix $tI-C$ has $t$ on the diagonal, $-1$ just below it, and the last column $(a_0,a_1,\ldots,a_{k-2},t+a_{k-1})$. Add $t$ times the last row to the row before it, then $t$ times this new row to the row before it, and so on up to the first row. This does not change the determinant. The first row becomes $(0,\ldots,0,f(t))$, because its last entry is $a_0+t(a_1+t(a_2+\cdots+t(t+a_{k-1})))$. In row $i\ge2$ there remain $-1$ in column $i-1$ and an entry in the last column. Expanding along the first row gives $(-1)^{1+k}f(t)(-1)^{k-1}=f(t)$.
+
+  *Step 2.* We have $f(C)=0$. Since $C^ie_1=e_{i+1}$ for $i<k$, the definition of $Ce_k=C^ke_1$ says $f(C)e_1=0$. As $f(C)$ commutes with $C$, also $f(C)e_{i+1}=C^if(C)e_1=0$. So $f(C)$ kills a basis.
+
+  *Step 3.* If $g\ne0$ has degree less than $k$, then $g(C)\ne0$. For $g=b_0+\cdots+b_{k-1}t^{k-1}$ we get $g(C)e_1=b_0e_1+\cdots+b_{k-1}e_k$, which is not $0$. So $f$ is a monic polynomial of least degree that vanishes at $C$, and $\mu_C=f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.companion
+requires:
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: Test a polynomial for the least degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det(tI-C)=f(t)$.
+  title: The characteristic polynomial
+- id: s2
+  output: We have $f(C)=0$.
+  title: The polynomial vanishes at the matrix
+- id: s3
+  output: If $g\ne0$ has degree less than $k$, then $g(C)\ne0$.
+  title: No smaller polynomial does
+hypotheses:
+- hypothesis: $f$ is monic of degree $k\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $K$ is a field.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/CharPoly/Companion.lean
+  declaration: Arche.Lessons.CharPoly.Companion.companion
+  scope: For every positive degree over a field, a unit upper triangular matrix performs the successive row additions
+    together, followed by first-row expansion. The first basis vector generates the basis and detects every nonzero
+    polynomial of lower degree, proving annihilation and minimality.

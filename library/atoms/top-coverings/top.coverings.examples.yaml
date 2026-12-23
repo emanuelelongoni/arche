@@ -1,0 +1,33 @@
+id: top.coverings.examples
+kind: example
+cluster: top-coverings
+status: draft
+title: Torus, projective space and powers
+gist: Three quotients show an infinite covering, a covering with two sheets and a covering with n sheets.
+body: |-
+  (1) The group $\mathbb Z^n$ acts on $\mathbb R^n$ by translations. A ball of radius $\frac13$ is moved away from itself by every $k\ne0$. The space $\mathbb R^n$ is simply connected, because one can contract it to a point along straight lines. The quotient is the torus $(S^1)^n$. So its fundamental group is $\mathbb Z^n$.
+
+  (2) Let $n\ge1$. The group with two elements acts on the sphere $S^n$ by $x\mapsto-x$. A small open piece of the sphere around $x$ is disjoint from the piece around $-x$. The quotient is the real projective space $P^n(\mathbb R)$, and the sphere is a covering with two sheets. For $n\ge2$ the sphere is simply connected, so the fundamental group of $P^n(\mathbb R)$ has two elements. For $n=1$ this conclusion is false: $P^1(\mathbb R)$ is a circle, with the fundamental group $\mathbb Z$, and the covering corresponds to the subgroup $2\mathbb Z$.
+
+  (3) For $n\ge1$ the map $z\mapsto z^n$ from $\mathbb C\setminus\{0\}$ to itself is a covering with $n$ sheets. It is the quotient by the group of the $n$-th roots of $1$, which acts by multiplication. On all of $\mathbb C$ it is not a covering for $n\ge2$, because the fibre over $0$ has only one point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Compute fundamental groups of quotients.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Know that spheres of dimension two and more are simply connected.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Compute the subgroup of a covering.
+lean:
+  path: lean/Arche/Lessons/Coverings/Examples.lean
+  declaration: Arche.Lessons.Coverings.Examples.projective
+  scope: The torus uses radius-one-third balls in the sup norm and period-one circles, while the antipodal quotient
+    has two sheets and fundamental group of order two in dimensions at least two. In dimension one antipodalCircle
+    and doubleCircle use angle doubling and winding numbers to obtain the even subgroup, and powers and branched
+    use root-of-unity orbits on complex units and the singleton zero fibre on the plane.

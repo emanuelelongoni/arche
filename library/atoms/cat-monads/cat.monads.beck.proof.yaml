@@ -1,0 +1,51 @@
+id: cat.monads.beck.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Every algebra is a quotient of free ones
+gist: An algebra is the coequaliser of two arrows between free algebras, and this presentation can be formed in
+  the other category too.
+body: |-
+  *The idea*
+
+  Let $T=GF$, and let $K:\mathcal D\to\mathcal C^T$ be the comparison functor with $KD=(GD,G(\varepsilon_D))$.
+
+  *The argument*
+
+  *Step 1.* The functor $U:\mathcal C^T\to\mathcal C$ satisfies (1) and (2), and so does $G$ if $K$ is an equivalence. For (1) let $k:(A,a)\to(B,b)$ have an inverse $k^{-1}$ in $\mathcal C$. From $ka=bT(k)$ follows $k^{-1}b=aT(k^{-1})$. For (2) let $f,g:(A,a)\to(B,b)$ be arrows of algebras, and let $h:B\to Z$ be a split coequaliser of them in $\mathcal C$. Then $T(h)$ is a coequaliser of $T(f)$ and $T(g)$. As $hbT(f)=hfa=hga=hbT(g)$, there is exactly one $z:TZ\to Z$ with $zT(h)=hb$. The laws for $z$ hold after composition with $h$, and with $TT(h)$, and these are epimorphisms, since $h$ has a section. So $(Z,z)$ is an algebra. If $k:(B,b)\to(C,c)$ satisfies $kf=kg$, then $k=k'h$ for one $k'$, and $k'zT(h)=k'hb=kb=cT(k)=cT(k')T(h)$, so $k'$ is an arrow of algebras.
+
+  *Step 2.* Let (1) and (2) hold. Then $K$ has a left adjoint. Let $(A,a)$ be an algebra. The arrows $\varepsilon_{FA}$ and $F(a)$ from $FTA=FGFA$ to $FA$ are sent by $G$ to $\mu_A$ and $T(a)$. By [[cat.monads.split]] these have the split coequaliser $a$. So there is a coequaliser $q:FA\to L(A,a)$ in $\mathcal D$. An arrow $L(A,a)\to D$ is an arrow $FA\to D$ that has the same composition with both arrows. Under the adjunction it corresponds to $u:A\to GD$ with $G(\varepsilon_D)T(u)=ua$, as one computes: the composition with $F(a)$ corresponds to $ua$, and the one with $\varepsilon_{FA}$ to $G(\varepsilon_D)T(u)$. So it is an arrow of algebras $(A,a)\to KD$.
+
+  *Step 3.* $K$ is an equivalence. We show that the unit and the counit of the adjunction $L\dashv K$ are isomorphisms. By (2) $G(q)$ is a coequaliser of $\mu_A$ and $T(a)$, and so is $a$. So there is an isomorphism $A\to GL(A,a)$, and this is the arrow that corresponds to the identity of $L(A,a)$: it is $G(q)\eta_A$, and $G(q)\eta_Aa=G(q)T(a)\eta_{TA}=G(q)\mu_A\eta_{TA}=G(q)$. It is an isomorphism in $\mathcal C^T$ by (1) for $U$. For an object $D$ let $k:LKD\to D$ be the counit, with $kq=\varepsilon_D$. Then $G(q)$ and $G(\varepsilon_D)$ are both coequalisers of $\mu_{GD}$ and $TG(\varepsilon_D)$. So $G(k)$ is an isomorphism, and by (1) $k$ is one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.beck
+requires:
+- atom: cat.monads.split
+  capability: apply
+  reason: Present an algebra by free ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor $U:\mathcal C^T\to\mathcal C$ satisfies (1) and (2), and so does $G$ if $K$ is an equivalence.
+  title: Algebras satisfy the conditions
+- id: s2
+  output: Let (1) and (2) hold.
+  title: A left adjoint of the comparison
+- id: s3
+  output: $K$ is an equivalence.
+  title: An equivalence
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monads/Beck.lean
+  declaration: Arche.Lessons.Monads.Beck.certificate
+  scope: Proves both implications for categories with a common hom universe, using the general preserved-colimit
+    lift and the coequaliser adjunction construction in Mathlib. Separate calculations check split descent and transposition,
+    and the unit and counit are compared on coequaliser projections.

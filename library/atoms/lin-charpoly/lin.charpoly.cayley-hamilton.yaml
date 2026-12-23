@@ -1,0 +1,19 @@
+id: lin.charpoly.cayley-hamilton
+kind: statement
+cluster: lin-charpoly
+status: draft
+title: The Cayley–Hamilton theorem
+gist: Every square matrix satisfies the equation given by its own characteristic polynomial.
+body: |-
+  Let $A$ be an $n$ by $n$ matrix over a commutative ring $R$, with characteristic polynomial $\chi_A(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_0$. Then
+  $$A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I=0.$$
+
+  For $n=2$ this is the identity $A^2-(\operatorname{tr}A)A+(\det A)I=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Evaluate the characteristic polynomial at the matrix.

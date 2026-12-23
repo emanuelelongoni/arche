@@ -1,0 +1,45 @@
+id: top.loops.group-laws.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Change the speed
+gist: Two timetables for the same route can be deformed into each other.
+body: |-
+  *The idea*
+
+  The paths $(\alpha\cdot\beta)\cdot\gamma$ and $\alpha\cdot(\beta\cdot\gamma)$ follow the same route with different timetables. Average the timetables.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $H$ and $K$ are homotopies from $\alpha$ to $\alpha'$ and from $\beta$ to $\beta'$, run for each $t$ first through $H(\cdot,t)$ and then through $K(\cdot,t)$.
+
+  *Step 2.* If $\varphi:[0,1]\to[0,1]$ is continuous with $\varphi(0)=0$ and $\varphi(1)=1$, then $\alpha\circ\varphi\simeq\alpha$. The map $H(s,t)=\alpha\bigl((1-t)\varphi(s)+ts\bigr)$ is a homotopy with fixed ends.
+
+  *Step 3.* Part (b) holds. The paths $(\alpha\cdot\beta)\cdot\gamma$, $c_a\cdot\alpha$ and $\alpha\cdot c_b$ are obtained from $\alpha\cdot(\beta\cdot\gamma)$, $\alpha$ and $\alpha$ by changing the timetable as in the second step. For the last claim let $H(s,t)$ be $\alpha(2s(1-t))$ for $s\le\frac12$ and $\alpha((2-2s)(1-t))$ for $s\ge\frac12$. For $t=0$ this is $\alpha\cdot\overline\alpha$, and for $t=1$ it is constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.group-laws
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products of homotopies
+- id: s2
+  output: If $\varphi:[0,1]\to[0,1]$ is continuous with $\varphi(0)=0$ and $\varphi(1)=1$, then $\alpha\circ\varphi\simeq\alpha$.
+  title: Timetables
+- id: s3
+  output: Part (b) holds.
+  title: The laws
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Loops/GroupLaws.lean
+  declaration: Arche.Lessons.Loops.GroupLaws.laws
+  scope: Concatenating homotopies, averaging timetables and contracting the out-and-back path give the stated laws.
+    The accompanying loopGroup constructs the group on classes with the first factor traversed first.

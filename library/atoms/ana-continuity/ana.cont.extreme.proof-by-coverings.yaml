@@ -1,0 +1,55 @@
+id: ana.cont.extreme.proof-by-coverings
+kind: proof
+cluster: ana-continuity
+status: draft
+title: If every value were exceeded
+gist: Each point has a neighbourhood that is beaten by a single other point, and finitely many such points settle
+  the matter.
+body: |-
+  *The idea*
+
+  Suppose there is no largest value. Then for each point $x$ another point $y$ has a larger value, and $f(y)$ is also larger than all values near $x$. Finitely many of these neighbourhoods cover the interval. So finitely many values exceed all values, including themselves.
+
+  *The argument*
+
+  Suppose $f$ has no largest value.
+
+  *Step 1.* For every $y\in[a,b]$ the set $U_y=\{x\in[a,b]:f(x)<f(y)\}$ is the intersection of $[a,b]$ with an open set, and these sets cover $[a,b]$. If $f(x)<f(y)$, then by continuity the same holds for all points of $[a,b]$ close to $x$. Since no value is the largest, every $x$ lies in some $U_y$.
+
+  *Step 2.* This leads to a contradiction. By [[ana.line.heine-borel]] finitely many sets $U_{y_1},\ldots,U_{y_k}$ cover $[a,b]$. Let $f(y_j)$ be the largest of $f(y_1),\ldots,f(y_k)$. The point $y_j$ lies in some $U_{y_i}$, so $f(y_j)<f(y_i)$. This is impossible. For the least value apply the result to $-f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.extreme
+requires:
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Select finitely many neighbourhoods.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $y\in[a,b]$ the set $U_y=\{x\in[a,b]:f(x)<f(y)\}$ is the intersection of $[a,b]$ with an open
+    set, and these sets cover $[a,b]$.
+  title: Neighbourhoods that are exceeded
+- id: s2
+  output: This leads to a contradiction.
+  title: Finitely many are enough
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Extreme.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Extreme.coverings
+  scope: A finite subcover by strict sublevel sets would force the largest selected value to be exceeded by another
+    selected value. Negation gives the minimum and both bounds follow.

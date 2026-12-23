@@ -1,0 +1,17 @@
+id: comb.count.cycle-lemma
+kind: statement
+cluster: comb-counting
+status: draft
+title: The cycle lemma
+gist: Of all rotations of a sequence of steps up and down, a known number stay above zero.
+body: Let $x_1,\ldots,x_m$ be a sequence of numbers $1$ and $-1$ with the sum $s>0$. For $0\le j<m$ consider the
+  rotation $x_{j+1},\ldots,x_m,x_1,\ldots,x_j$. For exactly $s$ of these $m$ values of $j$ all partial sums $x_{j+1}$,
+  $x_{j+1}+x_{j+2}$, … of the rotation are positive.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know how to count sequences with given numbers of steps.

@@ -1,0 +1,50 @@
+id: geo.plane.pappus.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Two stretchings in both orders
+gist: The two given pairs of parallels define two factors, and the third pair is parallel exactly if the factors
+  commute.
+body: |-
+  *The idea*
+
+  If $AB'$ is parallel to $BA'$, the stretching from $0$ that sends $A$ to $B$ also sends $B'$ to $A'$. Two stretchings one after the other give a third one, and their order matters.
+
+  *The argument*
+
+  Choose coordinates such that the two lines are the axes: $A=(a,0)$, $B=(b,0)$, $C=(c,0)$, $A'=(0,a')$, $B'=(0,b')$, $C'=(0,c')$ with nonzero numbers.
+
+  *Step 1.* The line $AB'$ is parallel to $BA'$ if and only if there is $\lambda\in K$ with $b=\lambda a$ and $a'=\lambda b'$. The directions are $(a,-b')$ and $(b,-a')$. They span the same line exactly if $(b,-a')=\lambda(a,-b')$ for some $\lambda$. In the same way $BC'$ is parallel to $CB'$ if and only if $c=\mu b$ and $b'=\mu c'$ for some $\mu$.
+
+  *Step 2.* (a) and (b) are equivalent. In the situation of (a) $c=\mu\lambda a$ and $a'=\lambda\mu c'$. The lines $AC'$ and $CA'$ are parallel if and only if there is $\nu$ with $c=\nu a$ and $a'=\nu c'$. So this is the case exactly if $\mu\lambda=\lambda\mu$. If $K$ is commutative, this holds. Conversely, for any nonzero $\lambda,\mu\in K$ the points with $a=c'=1$, $b=\lambda$, $c=\mu\lambda$, $b'=\mu$ and $a'=\lambda\mu$ satisfy the hypotheses. So (a) gives $\mu\lambda=\lambda\mu$. $\blacksquare$
+
+  *Remarks*
+
+  So a fact of algebra, the commutative law, is visible as a figure of lines. In the plane over the quaternions the theorem of Desargues holds, but that of Pappus does not.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.pappus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The line $AB'$ is parallel to $BA'$ if and only if there is $\lambda\in K$ with $b=\lambda a$ and $a'=\lambda
+    b'$.
+  title: Parallel lines and factors
+- id: s2
+  output: (a) and (b) are equivalent.
+  title: The third pair
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Pappus.lean
+  declaration: Arche.Lessons.PlaneGeometry.Pappus.pappus
+  scope: For arbitrary linear frames over a division ring, equality of left direction spans reduces to proportional
+    coordinates. Composing the two multipliers and testing the prescribed unit coordinates proves both implications.

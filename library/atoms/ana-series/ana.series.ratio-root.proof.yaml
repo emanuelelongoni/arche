@@ -1,0 +1,54 @@
+id: ana.series.ratio-root.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Comparison with a geometric series
+gist: Both conditions bound the terms by a constant times a power of q.
+body: |-
+  *The idea*
+
+  The condition on the ratios says that each term is at most $q$ times the one before. So the terms are at most as large as those of a geometric series.
+
+  *The argument*
+
+  *Step 1.* For $0\le q<1$ the series $\sum q^n$ converges. The partial sums $1+q+\cdots+q^n=\frac{1-q^{n+1}}{1-q}$ converge to $\frac1{1-q}$.
+
+  *Step 2.* Parts (a) and (b) hold. In (a) let the inequality hold for all $n\ge N$. Then $|a_n|\le q^{n-N}|a_N|$ for $n\ge N$ by induction. In (b) we have $|a_n|\le q^n$ for all large $n$. In both cases [[ana.series.comparison-test]] applies.
+
+  *Step 3.* Part (c) holds. Infinitely many terms have $|a_n|\ge1$, so $a_n$ does not tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.ratio-root
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Compare with a geometric series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le q<1$ the series $\sum q^n$ converges.
+  title: Geometric series
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The two tests
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Divergence
+hypotheses:
+- hypothesis: $0\le q<1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Tests.lean
+  declaration: Arche.Lessons.Series.Tests.ratioRoot
+  scope: The finite geometric formula and its limit supply the majorant for the inductive ratio bound and the powered
+    root bound, including q = 0. Infinitely many roots at least one contradict the necessary term limit.

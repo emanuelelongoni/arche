@@ -1,0 +1,78 @@
+id: grp.foundations.units-mod-prime-cyclic.proof-one-prime-at-a-time
+kind: proof
+cluster: nt-modular
+status: draft
+title: One element for each prime
+gist: For each prime power in p-1 find a class of exactly that order, then multiply these classes.
+body: |-
+  *The idea*
+
+  A generator has to have an order divisible by every prime power in $p-1$. Treat these prime powers one at a time. For each of them most classes will do, after a suitable power is taken. The product of the elements found has the full order.
+
+  *The argument*
+
+  Let $U$ be the group of units modulo $p$, an abelian group with $n=p-1$ elements [[grp.foundations.units-mod-n-form-a-group]]. If $n=1$, it is trivial and cyclic. Let $n>1$, and write $n=q_1^{e_1}\cdots q_r^{e_r}$ with distinct primes $q_i$ and exponents $e_i\ge1$.
+
+  *Step 1.* For each $i$ there is $x_i\in U$ with $x_i^{n/q_i}\ne1$. By [[grp.foundations.root-bound-mod-p]] the polynomial $X^{n/q_i}-1$ has at most $n/q_i$ roots modulo $p$. Since $n/q_i<n$, some element of $U$ is not a root.
+
+  *Step 2.* The element $y_i=x_i^{n/q_i^{e_i}}$ has order $q_i^{e_i}$. Its power with exponent $q_i^{e_i}$ is $x_i^n=1$, because $U$ has $n$ elements. Its power with exponent $q_i^{e_i-1}$ is $x_i^{n/q_i}\ne1$. The only prime dividing $q_i^{e_i}$ is $q_i$, so these two facts determine the order [[grp.foundations.generator-test]].
+
+  *Step 3.* The product $y_1y_2\cdots y_r$ has order $n$ and generates $U$. The orders $q_i^{e_i}$ are coprime in pairs and $U$ is abelian, so the order of the product is $q_1^{e_1}\cdots q_r^{e_r}=n$ [[grp.foundations.pairwise-coprime-orders-product]]. An element of order $n$ has $n$ different powers, and these are all of $U$. $\blacksquare$
+
+  *Remarks*
+
+  The proof is a recipe. For $p=7$ we have $n=6$. For the prime $2$ take $x=3$, since $3^3\equiv6\ne1$, and get $y=3^3\equiv6$ of order $2$. For the prime $3$ take $x=2$, since $2^2=4\ne1$, and get $y=2^2=4$ of order $3$. The product is $6\cdot4=24\equiv3$, and $3$ is a primitive root modulo $7$. To carry out the recipe one must know the prime factors of $p-1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: grp.foundations.units-mod-prime-cyclic
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Know that the units modulo $p$ are an abelian group of order $p-1$.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: Find a class that is not a root of $X^{n/q}-1$.
+- atom: grp.foundations.generator-test
+  capability: apply
+  reason: Confirm the order of an element from one power.
+- atom: grp.foundations.pairwise-coprime-orders-product
+  capability: apply
+  reason: Multiply elements of coprime orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $i$ there is $x_i\in U$ with $x_i^{n/q_i}\ne1$.
+  title: A class that is not a root
+- id: s2
+  output: The element $y_i=x_i^{n/q_i^{e_i}}$ has order $q_i^{e_i}$.
+  title: An element of prime power order
+  after:
+  - s1
+- id: s3
+  output: The product $y_1y_2\cdots y_r$ has order $n$ and generates $U$.
+  title: Multiply the elements
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: A polynomial of degree smaller than $p-1$ misses some nonzero class.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Modular/PrimitiveRoots.lean
+  declaration: Arche.Lessons.Modular.PrimitiveRoots.onePrime
+  scope: The root bound supplies units whose powers have the exact prime power orders, and their product generates
+    the group of order p−1, with the empty product for p=2. The calculation modulo 7 is in sevenFactors.

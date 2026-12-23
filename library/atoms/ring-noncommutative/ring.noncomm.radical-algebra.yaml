@@ -1,0 +1,23 @@
+id: ring.noncomm.radical-algebra
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: The radical of an algebra of finite dimension
+gist: In finite dimension the radical is the largest nilpotent ideal, and it is zero exactly for semisimple algebras.
+body: |-
+  Let $A\ne0$ be an algebra of finite dimension over a field.
+
+  (a) There is $k$ with $J(A)^k=0$, and $J(A)$ contains every left ideal $L$ for which some power $L^m$ is $0$.
+
+  (b) $A$ is semisimple if and only if $J(A)=0$. In particular $A/J(A)$ is semisimple.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.radical
+  capability: read
+  reason: Know the Jacobson radical.
+- atom: ring.noncomm.wedderburn
+  capability: read
+  reason: Know semisimple rings.

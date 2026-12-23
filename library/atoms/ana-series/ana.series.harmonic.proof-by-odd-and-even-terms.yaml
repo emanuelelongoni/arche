@@ -1,0 +1,51 @@
+id: ana.series.harmonic.proof-by-odd-and-even-terms
+kind: proof
+cluster: ana-series
+status: draft
+title: A sum larger than itself
+gist: If there were a sum, the even terms would be half of it, but the odd terms are larger.
+body: |-
+  *The idea*
+
+  The even terms are $\frac12,\frac14,\frac16,\ldots$, that is, half of all terms. The odd terms $1,\frac13,\frac15,\ldots$ would have to be the other half. But each odd term is larger than the even term that follows it.
+
+  *The argument*
+
+  Suppose the series has the sum $S$.
+
+  *Step 1.* The even terms have the sum $\frac S2$, and so have the odd terms. Both series converge by [[ana.series.comparison-test]]. The even terms are $\frac1{2k}=\frac12\cdot\frac1k$, so their sum is $\frac S2$. The rest is $S-\frac S2$.
+
+  *Step 2.* This is impossible. For every $k\ge1$ we have $\frac1{2k-1}>\frac1{2k}$, and for $k=1$ the difference is $\frac12$. So the sum of the odd terms is at least the sum of the even terms plus $\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.harmonic
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Know that parts of a convergent series with positive terms converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The even terms have the sum $\frac S2$, and so have the odd terms.
+  title: Even and odd terms
+- id: s2
+  output: This is impossible.
+  title: A contradiction
+  after:
+  - s1
+hypotheses:
+- hypothesis: The series is assumed to converge.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Harmonic.lean
+  declaration: Arche.Lessons.Series.Harmonic.parity
+  scope: Comparison and splitting force equal odd and even sums under convergence, contradicting the gap of at least
+    one half from the first pair. Nonnegative partial sums therefore grow to infinity.

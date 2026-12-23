@@ -1,0 +1,47 @@
+id: logic.lambda.undecidable.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: A term that does the opposite
+gist: If there were a decision, a term could ask for the answer about itself and then choose the other side.
+body: |-
+  *The idea*
+
+  Let $\ulcorner M\urcorner$ be the numeral $c_n$ for the number $n$ of $M$.
+
+  *The argument*
+
+  *Step 1.* There is no set $\mathcal D$. Suppose that there is one, and let $a\in\mathcal A$ and $b\in\mathcal B$. By [[logic.lambda.numerals]] there is a closed term $E$ with $E\ulcorner M\urcorner=_\beta c_0$ for $M\in\mathcal D$ and $E\ulcorner M\urcorner=_\beta c_1$ for the other closed terms, and there are the terms $A$ and $C$ needed in [[logic.lambda.fixed-point]]. With the test $Z=\lambda nab.n(\lambda x.b)a$ for zero let $F=\lambda x.Z(Ex)\,b\,a$. Choose $X$ with $X=_\beta F\ulcorner X\urcorner$. If $X\in\mathcal D$, then $X=_\beta b$. So $X\in\mathcal B$, which has no common element with $\mathcal D$. If $X\notin\mathcal D$, then $X=_\beta a$. So $X\in\mathcal A\subseteq\mathcal D$. Both are impossible.
+
+  *Step 2.* The two examples follow. Let $\mathcal A$ be the set of the closed terms convertible to $\lambda x.x$, or the set of those with a normal form, and let $\mathcal B$ be the rest. Both sets are closed under conversion. In the first case $\lambda xy.x\in\mathcal B$ by the theorem of Church and Rosser. In the second case $(\lambda x.xx)(\lambda x.xx)\in\mathcal B$: it has only one redex, and the step gives the same term. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.undecidable
+requires:
+- atom: logic.lambda.numerals
+  capability: apply
+  reason: Turn the decision into a term.
+- atom: logic.lambda.fixed-point
+  capability: apply
+  reason: Let a term refer to its own code.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no set $\mathcal D$.
+  title: The contradiction
+- id: s2
+  output: The two examples follow.
+  title: The two examples
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Lambda/Undecidable.lean
+  declaration: Arche.Lessons.Lambda.Undecidable.undecidable
+  scope: Computability on valid codes yields the decision and coding terms, then diagonalisation excludes separators.
+    The two examples use distinct normal forms and the self-loop, with zero encoding yes.

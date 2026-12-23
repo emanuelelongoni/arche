@@ -1,0 +1,18 @@
+id: logic.proof-theory.beth
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: What is determined can be defined
+gist: If a theory fixes the meaning of a relation, then a formula in the other symbols expresses it.
+body: |-
+  Consider a language without equality and without function symbols, and let $T$ be a set of sentences in this language with an additional relation symbol $P$ with $k$ places. Suppose that any two models of $T$ that have the same elements and agree in all symbols except $P$ also agree in $P$.
+
+  (Beth) There is a formula $\psi(x_1,\ldots,x_k)$ without $P$ such that $\forall x\,\bigl(P(x)\leftrightarrow\psi(x)\bigr)$ is true in all models of $T$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.interpolation
+  capability: read
+  reason: Know the interpolation theorem.

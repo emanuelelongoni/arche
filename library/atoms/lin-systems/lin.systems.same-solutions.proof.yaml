@@ -1,0 +1,62 @@
+id: lin.systems.same-solutions.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: Undoing the change
+gist: The inverse matrix leads from the new equations back to the old ones.
+body: |-
+  *The idea*
+
+  Multiplying by $P$ carries a true equation to a true equation. Going back needs a matrix that undoes $P$, and this is where invertibility enters.
+
+  *The argument*
+
+  *Step 1.* If $Av=b$, then $(PA)v=Pb$. Multiply both sides on the left by $P$ and regroup: $(PA)v=P(Av)=Pb$.
+
+  *Step 2.* If $(PA)v=Pb$, then $Av=b$. Let $Q$ be a matrix with $QP=I$. Multiplying on the left by $Q$ gives
+  $$Av=(QP)Av=Q\bigl((PA)v\bigr)=Q(Pb)=(QP)b=b.$$
+
+  $\blacksquare$
+
+  *Remarks*
+
+  The first step holds for every matrix $P$. For $P=0$ the new system is $0=0$, which every column solves, so the second step really needs the inverse.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.same-solutions
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Regroup a product of three factors.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Cancel $P$ by a matrix $Q$ with $QP=I$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $Av=b$, then $(PA)v=Pb$.
+  title: The old equations imply the new ones
+- id: s2
+  output: If $(PA)v=Pb$, then $Av=b$.
+  title: The new equations imply the old ones
+hypotheses:
+- hypothesis: $P$ is invertible.
+  used_in:
+  - s2
+- hypothesis: $P$ has as many columns as $A$ has rows.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Reduction.lean
+  declaration: Arche.Lessons.LinearSystems.Reduction.same
+  scope: Regrouping gives the forward implication and multiplication by the inverse gives the converse for each
+    column.

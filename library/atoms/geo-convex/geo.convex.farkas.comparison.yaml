@@ -1,0 +1,21 @@
+id: geo.convex.farkas.comparison
+kind: comparison
+cluster: geo-convex
+status: draft
+title: Seeing the hyperplane or calculating it
+gist: One proof uses distances and limits, and the other uses only addition and multiplication of inequalities.
+body: |-
+  The proof by separation [[geo.convex.farkas.proof-by-separation]] shows the geometry: a cone, a vector outside and a plane between them. The delicate point is that the cone is closed. For cones with infinitely many generators this can fail, and with it the lemma.
+
+  The proof by elimination [[geo.convex.farkas.proof-by-elimination]] is an algorithm. It uses no limits, so it also holds over the rational numbers: if $A$ and $b$ are rational, the $x$ or the $y$ can be chosen rational. The price is that the number of inequalities may grow very fast.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- geo.convex.farkas.proof-by-separation
+- geo.convex.farkas.proof-by-elimination
+requires:
+- atom: geo.convex.farkas
+  capability: read
+  reason: Know the two alternatives in Farkas's lemma.

@@ -1,0 +1,32 @@
+id: grp.presentations.false-linear.witness
+kind: witness
+cluster: grp-presentations
+status: draft
+title: An infinite group of torsion elements
+gist: Golod's groups are residually finite and infinite, but all their elements have finite order.
+body: |-
+  Take the infinite group $G$ with two generators in the proof [[grp.free.golod-infinite-p-groups.proof]]. It consists of elements $1+u$ of a graded algebra $A$ over $\mathbb F_p$, where the $A_n$ have finite dimensions. If $1+u\ne1$, let $n$ be a degree in which $u$ has a part that is not $0$. Dividing $A$ by the parts of degree greater than $n$ gives a finite ring, and the image of $1+u$ in its group of units is not $1$. So $G$ is residually finite.
+
+  Each element of $G$ has finite order. If $G$ were a group of matrices over a field of characteristic $0$, it would be finite by [[grp.presentations.maltsev]] (c).
+
+  *What is true*
+
+  Finitely generated groups of matrices are residually finite, but the converse fails. (Schur's theorem holds over all fields, so $G$ is not a group of matrices over any field. This is not shown here.)
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: grp.presentations.false-linear
+requires:
+- atom: grp.presentations.false-linear
+  capability: read
+  reason: Look for a property of matrices that finite quotients do not see.
+- atom: grp.free.golod-infinite-p-groups
+  capability: apply
+  reason: Take an infinite torsion group with two generators.
+- atom: grp.presentations.maltsev
+  capability: apply
+  reason: Know that torsion groups of matrices are finite.
+parts:
+- id: what-is-true
+  title: What is true

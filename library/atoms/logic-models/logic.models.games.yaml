@@ -1,0 +1,23 @@
+id: logic.models.games
+kind: statement
+cluster: logic-models
+status: draft
+title: Ehrenfeucht–Fraïssé games
+gist: If one player can always copy the moves of the other between two structures, short sentences cannot distinguish
+  them.
+body: |-
+  Let $M$ and $N$ be structures for a language without function symbols. In the game with $n$ rounds the first player chooses in each round an element of $M$ or of $N$, and the second player answers with an element of the other structure. So after $n$ rounds there are $a_1,\ldots,a_n\in M$ and $b_1,\ldots,b_n\in N$. The second player wins if $a_i\mapsto b_i$ is an isomorphism between the substructures on these elements. The *depth* of a formula is the largest number of quantifiers that are nested in it.
+
+  (a) If the second player can always win the game with $n$ rounds, the same sentences of depth at most $n$ are true in $M$ and in $N$.
+
+  (b) If $M$ and $N$ are finite totally ordered sets with at least $2^n-1$ elements each, the second player can always win the game with $n$ rounds.
+
+  (c) There is no sentence in the language of ordered sets that is true in a finite totally ordered set exactly if it has an even number of elements.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know formulas and their truth.

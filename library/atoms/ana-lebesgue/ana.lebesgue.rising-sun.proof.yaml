@@ -1,0 +1,41 @@
+id: ana.lebesgue.rising-sun.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: The last highest point
+gist: A highest point inside a shadow interval would be shadowed by something beyond its end, and then the end would
+  be in the shadow too.
+body: |-
+  *The idea*
+
+  The sun rises in the east, at the far right. A point is in the shadow if something higher stands to its right.
+
+  *The argument*
+
+  *Step 1.* The set $E$ is open, because $g$ is continuous. So it is a union of disjoint open intervals, and each contains a rational number. The ends $a_k,b_k$ are not in $E$.
+
+  *Step 2.* We have $g(x)\le g(b_k)$ for $a_k<x<b_k$. For $x\to a_k$ this gives the claim. Let $y$ be the last point of $[x,b_k]$ at which $g$ takes its largest value on this interval. Suppose $y<b_k$. Then $y\in E$, and there is $z>y$ with $g(z)>g(y)$. By the choice of $y$ we have $z>b_k$. So $a<b_k<b$ and $g(z)>g(y)\ge g(b_k)$. So $b_k\in E$, a contradiction. So $y=b_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.rising-sun
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $E$ is open, because $g$ is continuous.
+  title: Intervals
+- id: s2
+  output: We have $g(x)\le g(b_k)$ for $a_k<x<b_k$.
+  title: The heights
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/RisingSun.lean
+  declaration: Arche.Lessons.LebesgueMeasure.RisingSun.risingSun
+  scope: The open shadow splits into disjoint components indexed countably by rational representatives. The last
+    maximizer on each right subinterval forces the right endpoint bound, which extends to the left endpoint by continuity.

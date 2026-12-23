@@ -1,0 +1,22 @@
+id: logic.lambda.fixed-point
+kind: statement
+cluster: logic-lambda
+status: draft
+title: Every term has a fixed point
+gist: One term finds a fixed point for each function, and with codes of terms there is a second kind of fixed point.
+body: |-
+  (a) Let $Y=\lambda f.(\lambda x.f(xx))(\lambda x.f(xx))$. Then $YF=_\beta F(YF)$ for every term $F$.
+
+  (b) Let each closed term $M$ have a closed normal term $\ulcorner M\urcorner$ as its code, and suppose that there are closed terms $A$ and $C$ with $A\ulcorner M\urcorner\ulcorner N\urcorner=_\beta\ulcorner MN\urcorner$ and $C\ulcorner M\urcorner=_\beta\ulcorner\ulcorner M\urcorner\urcorner$ for all closed $M$ and $N$. Then for each closed $F$ there is a closed $X$ with $F\ulcorner X\urcorner=_\beta X$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.terms
+  capability: read
+  reason: Know terms and conversion.
+relations:
+- relation: illuminates
+  target: logic.diagonal.recursion-theorem
+  reason: The second part is the recursion theorem in this language.

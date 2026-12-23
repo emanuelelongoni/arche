@@ -1,0 +1,56 @@
+id: grp.amenable.means.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: A limit of counts, and a marriage
+gist: Counting in Følner sets gives a mean in the limit, and if there are no Følner sets, Hall's theorem finds a
+  paradox.
+body: |-
+  *The idea*
+
+  If every finite set $F$ has at least $2|F|$ neighbours, each element can be given two partners of its own.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). The space $[0,1]^{\mathcal P(G)}$ of all functions from the set of the subsets of $G$ to $[0,1]$ is compact. For a finite $K\subseteq G$ and $\varepsilon>0$ let $M_{K,\varepsilon}$ be the set of all additive functions $\mu$ with $\mu(G)=1$ and $|\mu(kA)-\mu(A)|\le\varepsilon$ for all $k\in K$ and $A\subseteq G$. This set is closed. It is not empty: let $F$ be a Følner set for $K^{-1}$ and $\varepsilon$, and $\mu(A)=\frac{|A\cap F|}{|F|}$. As $|kA\cap F|=|A\cap k^{-1}F|$, the difference is at most $\frac{|k^{-1}F\setminus F|}{|F|}\le\varepsilon$. Finitely many of these sets contain a common one of the same kind. So by compactness there is $\mu$ in all of them. This is a mean.
+
+  *Step 2.* (b) implies (c), and it implies the last claim. Let $G$ act on $X$, and let $p\in X$. For $A\subseteq X$ let $\mu_X(A)=\mu\{g\in G:gp\in A\}$. This is additive with $\mu_X(X)=1$, and $\{g:gp\in hA\}=h\{g:gp\in A\}$. So $\mu_X(hA)=\mu_X(A)$, and equidecomposable sets have the same value. If $X=B\sqcup C$ with $B\sim X\sim C$, then $1=1+1$. For $X=G$ this is (c).
+
+  *Step 3.* If (a) is false, there is a finite set $S\subseteq G$ with $|SF|\ge2|F|$ for all finite $F\subseteq G$. There are a finite $K$ and $\varepsilon>0$ such that for each finite nonempty $F$ some $k\in K$ satisfies $|kF\setminus F|>\varepsilon|F|$. For $K'=K\cup\{1\}$ we get $|K'F|\ge(1+\varepsilon)|F|$. Apply this $m$ times with $(1+\varepsilon)^m\ge2$, and let $S$ be the set of the products of $m$ elements of $K'$.
+
+  *Step 4.* (c) implies (a). Suppose that (a) is false, and take $S$ from the third step. Join each pair $(g,i)$ with $g\in G$ and $i\in\{1,2\}$ to the elements $sg$ with $s\in S$. Each pair has finitely many partners. A finite set $E$ of pairs that involves the elements $g\in F$ has $|E|\le2|F|\le|SF|$, and it has $|SF|$ partners in all. By the infinite form of Hall's theorem there is an injective map $\varphi$ from the pairs to $G$ with $\varphi(g,i)\in Sg$. So $g\mapsto\varphi(g,1)$ and $g\mapsto\varphi(g,2)$ show that $G$ is equidecomposable with two disjoint subsets. By (c) of [[grp.amenable.equidecomposable]] $G$ is paradoxical. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.means
+requires:
+- atom: comb.order.hall-infinite
+  capability: apply
+  reason: Choose different partners in an infinite graph.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: Find a limit point of the counting measures.
+- atom: grp.amenable.equidecomposable
+  capability: apply
+  reason: Build a paradox from two disjoint copies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From Følner sets to a mean
+- id: s2
+  output: (b) implies (c), and it implies the last claim.
+  title: A mean forbids a paradox
+- id: s3
+  output: If (a) is false, there is a finite set $S\subseteq G$ with $|SF|\ge2|F|$ for all finite $F\subseteq G$.
+  title: Expansion
+- id: s4
+  output: (c) implies (a).
+  title: A paradox
+  after:
+  - s3

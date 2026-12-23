@@ -1,0 +1,54 @@
+id: logic.real.elimination.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Counting roots with parameters
+gist: Sturm's chain can be computed with parameters, and its signs decide whether a solution exists.
+body: |-
+  *The idea*
+
+  One has to remove one quantifier $\exists x$. For fixed parameters the question is whether a system of conditions on one number $x$ has a solution.
+
+  *The argument*
+
+  *Step 1.* It is enough to treat formulas $\exists x\,\psi(x,y)$ where $\psi$ is $f=0\wedge g_1>0\wedge\cdots\wedge g_k>0$ or $g_1>0\wedge\cdots\wedge g_k>0$, with polynomials in $x$ and $y$ over $\mathbb Z$. Remove the quantifiers from the inside to the outside, where $\forall$ is $\neg\exists\neg$. The negation of $p=0$ is $p>0\vee-p>0$, and the negation of $p>0$ is $p=0\vee-p>0$. So $\psi$ can be written as an "or" of systems, and $\exists x$ can be applied to each of them. Several equations $f_j=0$ are one equation $\sum f_j^2=0$.
+
+  *Step 2.* Let $R$ be real closed, $f,g_1,\ldots,g_k\in R[X]$ and $f\ne0$. The number of the roots $c\in R$ of $f$ with all $g_j(c)>0$ is
+  $$2^{-k}\sum_{e\in\{1,2\}^k}Q(f,g_1^{e_1}\cdots g_k^{e_k}).$$
+  If $s$ is $1$, $0$ or $-1$, then $\frac{s+s^2}2$ is $1$ for $s=1$ and $0$ otherwise. Take the product of these expressions for the signs of the $g_j(c)$, multiply it out, and sum over all roots $c$. By [[logic.real.sturm]] the sum of the signs of $g$ over the roots of $f$ is $Q(f,g)$.
+
+  *Step 3.* The case with an equation can be decided by the signs of finitely many polynomials in $y$. Compute the chains for all $Q(f,g_1^{e_1}\cdots g_k^{e_k})$ with $y$ as parameters. At each division one has to know which highest coefficient is not $0$. Distinguish the cases. There are finitely many, because the degrees decrease. In each case the coefficients are fractions whose denominators are not $0$, and a fraction $\frac pq$ has the sign of $pq$. So the signs of finitely many polynomials in $y$ determine all numbers $Q$. In the case that all coefficients of $f$ are $0$, the equation can be left out.
+
+  *Step 4.* The case without equation can be reduced to the third step. Let $G=g_1\cdots g_k$, as a polynomial in $x$. If there is a solution, then there is one near $\infty$, or near $-\infty$, or a root of $G'$ is one, provided $G'\ne0$. For suppose that $x$ is a solution. If $G$ has no root to the right or none to the left of $x$, the signs of the $g_j$ do not change there. Otherwise $x$ lies between consecutive roots $a<b$ of $G$. There all points are solutions, and $G'$ has a root: for $G=(X-a)^m(X-b)^nu$ with $u\ne0$ on $[a,b]$ we have $G'=(X-a)^{m-1}(X-b)^{n-1}w$ with $w(a)=m(a-b)u(a)$ and $w(b)=n(b-a)u(b)$, and these have different signs. The condition near $\pm\infty$ is a condition on the signs of the highest coefficients. The other one is $\exists x\,(G'=0\wedge g_1>0\wedge\cdots\wedge g_k>0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.elimination
+requires:
+- atom: logic.real.sturm
+  capability: apply
+  reason: Express numbers of roots by signs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to treat formulas $\exists x\,\psi(x,y)$ where $\psi$ is $f=0\wedge g_1>0\wedge\cdots\wedge
+    g_k>0$ or $g_1>0\wedge\cdots\wedge g_k>0$, with polynomials in $x$ and $y$ over $\mathbb Z$.
+  title: One quantifier
+- id: s2
+  output: Let $R$ be real closed, $f,g_1,\ldots,g_k\in R[X]$ and $f\ne0$.
+  title: The number of good roots
+- id: s3
+  output: The case with an equation can be decided by the signs of finitely many polynomials in $y$.
+  title: An equation
+  after:
+  - s2
+- id: s4
+  output: The case without equation can be reduced to the third step.
+  title: No equation
+  after:
+  - s3

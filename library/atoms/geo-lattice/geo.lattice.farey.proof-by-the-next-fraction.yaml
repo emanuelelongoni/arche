@@ -1,0 +1,50 @@
+id: geo.lattice.farey.proof-by-the-next-fraction
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Construct the neighbour
+gist: A linear equation gives a fraction slightly to the right, and nothing with a small denominator fits in between.
+body: |-
+  *The idea*
+
+  Two different fractions $\frac ab<\frac xy$ have at least the distance $\frac1{by}$. Look for a fraction with exactly this distance and a large denominator.
+
+  *The argument*
+
+  *Step 1.* There are integers $x,y$ with $bx-ay=1$ and $N-b<y\le N$. As $a$ and $b$ are coprime, there is a solution of $bx-ay=1$ by [[ring.gcd.pid-bezout]]. With $(x,y)$ also $(x+ka,y+kb)$ is a solution. So $y$ can be moved into any interval with $b$ consecutive integers.
+
+  *Step 2.* We have $\frac cd=\frac xy$. As $y>N-b\ge0$, $\frac xy-\frac ab=\frac1{by}>0$. If $\frac xy<\frac cd$, then $\frac xy$ would be a fraction with denominator at most $N$ between two neighbours, a contradiction. If $\frac cd<\frac xy$, then
+  $$\frac1{by}=\Big(\frac xy-\frac cd\Big)+\Big(\frac cd-\frac ab\Big)\ge\frac1{dy}+\frac1{bd}=\frac{b+y}{bdy}.$$
+  So $d\ge b+y>N$, a contradiction. So the fractions are equal. Both are in lowest terms, since $bx-ay=1$. So $c=x$ and $d=y$, and $bc-ad=1$ and $b+d>N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.farey
+requires:
+- atom: ring.gcd.pid-bezout
+  capability: apply
+  reason: Solve a linear equation with coprime coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $x,y$ with $bx-ay=1$ and $N-b<y\le N$.
+  title: A candidate
+- id: s2
+  output: We have $\frac cd=\frac xy$.
+  title: It is the neighbour
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\frac ab$ and $\frac cd$ are neighbours in $F_N$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LatticePoints/Farey.lean
+  declaration: Arche.Lessons.LatticePoints.Farey.nextFraction
+  scope: Shifts a Bézout solution into the last block of denominators and clears the denominators in the two gap
+    estimates. Primitivity identifies the candidate with the neighbour and yields both conclusions.

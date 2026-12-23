@@ -1,0 +1,30 @@
+id: geo.varieties.false-image.witness
+kind: witness
+cluster: geo-varieties
+status: draft
+title: A hyperbola and a plane without most of a line
+gist: The projection of a hyperbola misses one point, and another map keeps one point of a line that it otherwise
+  removes.
+body: |-
+  *The first claim.* Let $X=\{(x,y):xy=1\}$ and $\varphi(x,y)=x$. The image is $K\setminus\{0\}$. A polynomial that is $0$ at infinitely many points of $K$ is $0$, so the image is not closed.
+
+  *The second claim.* Let $X=K^2$ and $\varphi(x,y)=(x,xy)$. The image $M$ consists of all $(a,b)$ with $a\ne0$ and the point $(0,0)$. Suppose that $M=O\cap C$ with open $O$ and closed $C$. A polynomial that is $0$ on $M$ is $0$ for all $a\ne0$, so it is $0$. So $C=K^2$ and $M$ is open. Then $M\cap\{x=0\}=\{(0,0)\}$ would be open in the line $x=0$, but its complement in the line is infinite and not the whole line, so it is not closed.
+
+  *What is true*
+
+  By [[geo.varieties.fibres]] the image of an irreducible $X$ contains a nonempty open subset of its closure. By induction on the dimension $\varphi(X)$ is a finite union of intersections of open and closed sets (Chevalley). For projective $X$ the image is closed.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: geo.varieties.false-image
+requires:
+- atom: geo.varieties.false-image
+  capability: read
+  reason: Test both claims in the plane.
+- atom: geo.varieties.fibres
+  capability: read
+  reason: Compare with what holds in general.
+parts:
+- id: what-is-true
+  title: What is true

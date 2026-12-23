@@ -1,0 +1,44 @@
+id: top.cohomology.circle.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Lift simplex by simplex
+gist: On each simplex a map to the circle has a real lift, and the class measures whether the lifts fit together.
+body: |-
+  *The idea*
+
+  A map to the circle with a continuous real lift on all of $|K|$ can be contracted.
+
+  *The argument*
+
+  *Step 1.* The function $a$ is a cocycle, its class depends only on $f$, and sums go to sums. On a triangle $f$ has a continuous real lift $\tilde f$, and the lifts on the edges differ from it by constants. So the differences of $\tilde f$ add up along the triangle, and those of $g$ do too. Another choice of $g$ changes it by a function $V\to\mathbb Z$, and $a$ by its coboundary. For $f_1+f_2$ choose $g_1+g_2$.
+
+  *Step 2.* The map $f$ is homotopic to a constant if and only if the class of $a$ is $0$. By the first step this implies that two maps are homotopic if and only if their classes agree: apply it to the difference. If $f$ is homotopic to a constant, the homotopy lifts to $\mathbb R$, so $f$ has a real lift $\tilde f$ on $|K|$. With $g=\tilde f$ on the vertices we get $a=0$. Conversely let $a=\delta u$ with $u:V\to\mathbb Z$. Replace $g$ by $g+u$, so that $a=0$. On each simplex there is exactly one lift of $f$ with the value $g(v)$ at one of its vertices $v$, and since $a=0$, it has the value $g(w)$ at all its vertices $w$. So the lifts on different simplices agree on common faces and form a continuous lift $\tilde f:|K|\to\mathbb R$. Then $s\tilde f+\mathbb Z$ with $0\le s\le1$ is a homotopy to a constant.
+
+  *Step 3.* Each cocycle $a$ with values in $\mathbb Z$ occurs. For $x\in|K|$ let $v$ be a vertex of a simplex $\sigma$ that contains $x$, and $f(x)=\sum_{w\in\sigma}x(w)\,a[v,w]+\mathbb Z$ with $a[v,v]=0$. For another vertex $v'$ of $\sigma$ we have $a[v',w]=a[v,w]-a[v,v']$, so the sum changes by the integer $-a[v,v']$. So $f$ is well defined and continuous. It is $0$ at all vertices. With $g=0$ its cocycle is $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.circle
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Lift maps from simplices to the real line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $a$ is a cocycle, its class depends only on $f$, and sums go to sums.
+  title: A cocycle and its class
+- id: s2
+  output: The map $f$ is homotopic to a constant if and only if the class of $a$ is $0$.
+  title: Homotopic maps and class zero
+  after:
+  - s1
+- id: s3
+  output: Each cocycle $a$ with values in $\mathbb Z$ occurs.
+  title: Every class occurs

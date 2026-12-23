@@ -1,0 +1,22 @@
+id: comb.designs.difference-sets
+kind: statement
+cluster: comb-designs
+status: draft
+title: Difference sets
+gist: One block and its translates form a design if every difference occurs equally often in the block.
+body: |-
+  Let $G$ be a finite abelian group with $v$ elements, written additively. A *difference set* with the parameters $(v,k,\lambda)$ is a subset $D$ with $k$ elements, $2\le k<v$, such that each $g\ne0$ in $G$ can be written in exactly $\lambda\ge1$ ways as $g=d-d'$ with $d,d'\in D$.
+
+  (a) Then the translates $D+a$, $a\in G$, are the blocks of a symmetric design with these parameters.
+
+  (b) (Paley) Let $F$ be a finite field with $q\ge7$ elements, where $q$ leaves the remainder $3$ after division by $4$. The squares different from $0$ form a difference set in $F$ with the parameters $\bigl(q,\frac{q-1}2,\frac{q-3}4\bigr)$.
+
+  (c) (Singer) For every power $q$ of a prime there are $q+1$ residues modulo $q^2+q+1$ whose differences give each residue except $0$ exactly once.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.designs.symmetric
+  capability: read
+  reason: Know symmetric designs.

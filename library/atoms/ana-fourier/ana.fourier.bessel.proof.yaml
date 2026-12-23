@@ -1,0 +1,54 @@
+id: ana.fourier.bessel.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Complete the square
+gist: Expand the mean square with the orthogonality relations.
+body: |-
+  *The idea*
+
+  This is the theorem of Pythagoras. The waves are perpendicular unit vectors, and the coefficients are the coordinates.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $e_n\overline{e_m}=e_{n-m}$. For $k\ne0$ the function $e_k$ is the derivative of $\frac1{2\pi ik}e_k$, which has the same value at $0$ and $1$. So $\int_0^1e_k=0$. And $\int_0^1e_0=1$.
+
+  *Step 2.* Part (b) holds. Since $\langle f,e_n\rangle=\hat f(n)$, expanding and using (a) gives
+  $$\Bigl\|f-\sum c_ne_n\Bigr\|^2=\|f\|^2-\sum\overline{c_n}\hat f(n)-\sum c_n\overline{\hat f(n)}+\sum|c_n|^2,$$
+  and $|c_n-\hat f(n)|^2=|c_n|^2-c_n\overline{\hat f(n)}-\overline{c_n}\hat f(n)+|\hat f(n)|^2$.
+
+  *Step 3.* Part (c) holds. With $c_n=\hat f(n)$ in (b) the left side is not negative. So $\sum_{|n|\le N}|\hat f(n)|^2\le\|f\|^2$ for every $N$. The terms of a convergent series tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.bessel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The waves are orthonormal
+- id: s2
+  output: Part (b) holds.
+  title: The distance
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The sum of squares
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Bessel.lean
+  declaration: Arche.Lessons.FourierSeries.Bessel.complete
+  scope: On AddCircle 1, integration of a primitive gives orthogonality, then completing squares gives the exact
+    error and minimum for any finite set of modes. Nonnegativity gives Bessel’s inequality, summability and decay
+    along the cofinite filter.

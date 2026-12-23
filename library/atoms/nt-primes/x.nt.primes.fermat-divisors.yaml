@@ -1,0 +1,30 @@
+id: x.nt.primes.fermat-divisors
+kind: problem
+cluster: nt-primes
+status: draft
+title: Prime divisors of Fermat numbers
+gist: A sequence without common factors also says something about the remainders of its prime divisors.
+body: |-
+  Let $F_n=2^{2^n}+1$ for $n\ge0$ [[nt.primes.fermat-coprime]].
+
+  (a) Let $p$ be a prime divisor of $F_n$. Which remainder does $p$ leave on division by $2^{n+1}$?
+
+  (b) Let $k\ge1$. Prove, without cyclotomic polynomials, that there are infinitely many primes $p$ with $p\equiv1\pmod{2^k}$.
+
+  (c) Find the least prime divisor of $F_5=4294967297$ by hand.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.fermat-coprime
+  capability: read
+  reason: Know the Fermat numbers.
+exercises:
+- atom: nt.primes.fermat-coprime
+  capability: apply
+- atom: nt.primes.infinite.proof-order-of-two
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,18 @@
+id: comb.probabilistic.alteration
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Small dominating sets
+gist: A random set of vertices dominates most of a graph, and adding the vertices that are left over costs little.
+body: |-
+  Let $G$ be a graph with $n$ vertices in which every vertex has at least $\delta\ge1$ neighbours. A set $U$ of vertices is *dominating* if each vertex outside $U$ has a neighbour in $U$. Then $G$ has a dominating set with at most
+  $$n\,\frac{1+\ln(\delta+1)}{\delta+1}$$
+  elements.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Use the linearity of the mean.

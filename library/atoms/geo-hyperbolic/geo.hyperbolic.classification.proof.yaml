@@ -1,0 +1,51 @@
+id: geo.hyperbolic.classification.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Fixed points are roots of a quadratic equation
+gist: The sign of the discriminant decides whether there are complex roots, one real root or two real roots.
+body: |-
+  *The idea*
+
+  The equation $g(z)=z$ is $cz^2+(d-a)z-b=0$ with the discriminant $(d-a)^2+4bc=(a+d)^2-4$. For $c=0$ the point $\infty$ counts as a root.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $t<2$ we have $c\ne0$, because $c=0$ gives $ad=1$ and $|a+d|\ge2$. So there are two different complex roots that are conjugate to each other, and one of them lies in $\mathbb H$.
+
+  *Step 2.* Part (b) holds. For $t=2$ there is exactly one root, and it is real or $\infty$. Send it to $\infty$ by one of the maps $h$ of the hyperbolic plane. Then $hgh^{-1}$ has the only fixed point $\infty$. So it is $z\mapsto a'^2z+b'$ with $|a'+\frac1{a'}|=2$, that is $z\mapsto z+b'$ with $b'\ne0$. For $z=iy$ the formula for the distance gives $\cosh d(z,z+b')=1+\frac{b'^2}{2y^2}\to1$ for $y\to\infty$.
+
+  *Step 3.* Part (c) holds. For $t>2$ there are two different roots that are real or $\infty$. Send them to $0$ and $\infty$. Then $hgh^{-1}$ is $z\mapsto kz$ with $k=a'^2\ne1$ and $t=|a'|+\frac1{|a'|}=2\cosh\frac{|\ln k|}2$. This map sends the imaginary axis to itself, and there $d(z,kz)=|\ln k|=\lambda$. For $z=x+iy$ with $x\ne0$
+  $$\cosh d(z,kz)=1+\frac{(k-1)^2|z|^2}{2ky^2}>1+\frac{(k-1)^2}{2k}=\cosh\lambda.$$
+  A line that is mapped to itself has two ends on the real axis or at $\infty$, which are fixed or exchanged. If they are exchanged by $z\mapsto kz$, then $k^2$ fixes them, so they are $0$ and $\infty$, but these are fixed. So the ends are fixed, and the line is the imaginary axis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.classification
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: apply
+  reason: Compute distances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No real roots
+- id: s2
+  output: Part (b) holds.
+  title: One real root
+- id: s3
+  output: Part (c) holds.
+  title: Two real roots
+lean:
+  path: lean/Arche/Lessons/Hyperbolic/Classification.lean
+  declaration: Arche.Lessons.Hyperbolic.Classification.hyperbolic
+  scope: Theorems elliptic, parabolic and small establish the unique interior root, absence of interior roots at
+    absolute trace two and arbitrarily small displacement for that case. Moving a real root to infinity and the
+    other to zero gives the dilation, trace relation, minimum displacement and unique invariant line by tracking
+    the ends under squaring.

@@ -1,0 +1,39 @@
+id: geo.plane.lattice-triangle.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Compute the area twice
+gist: One formula for the area gives a rational number and the other one an irrational number.
+body: |-
+  *The idea*
+
+  The square of the side length is an integer. So the usual formula for the area contains $\sqrt3$ exactly once.
+
+  *The argument*
+
+  *Step 1.* Such a triangle would make $\sqrt3$ rational. Let one vertex be $0$ and the others $u=(a,b)$ and $v=(c,d)$ with integers $a,b,c,d$. The area is $\frac12|ad-bc|$, a rational number. If the triangle is equilateral with the side length $s>0$, then $s^2=a^2+b^2$ is a positive integer, and the area is $\frac{\sqrt3}4s^2$. So $\sqrt3=\frac{2|ad-bc|}{s^2}$ would be rational, which is false. $\blacksquare$
+
+  *Remarks*
+
+  In space there are such triangles: $(1,0,0)$, $(0,1,0)$, $(0,0,1)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.lattice-triangle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Such a triangle would make $\sqrt3$ rational.
+  title: Two formulas for the area
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/LatticeTriangle.lean
+  declaration: Arche.Lessons.PlaneGeometry.LatticeTriangle.impossible
+  scope: Translating integer vertices gives integral squared side and determinant, and the equilateral area forces
+    a rational square root of three. The companion spaceExample checks the three spatial squared distances.

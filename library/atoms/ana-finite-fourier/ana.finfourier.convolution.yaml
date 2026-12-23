@@ -1,0 +1,17 @@
+id: ana.finfourier.convolution
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: Convolution becomes multiplication
+gist: The transform turns a complicated product of functions into the simple one, and the other way round.
+body: |-
+  For functions $f,g:G\to\mathbb C$ on a finite abelian group and $\chi\in\widehat G$ we have
+  $$\widehat{f*g}(\chi)=\hat f(\chi)\hat g(\chi),\qquad\widehat{fg}(\chi)=\frac1{|G|}\sum_{\psi\in\widehat G}\hat f(\psi)\hat g(\psi^{-1}\chi).$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know the transform and the convolution.

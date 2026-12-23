@@ -1,0 +1,21 @@
+id: nt.q-series.binomial
+kind: statement
+cluster: nt-q-series
+status: draft
+title: The binomial theorem for q-series
+gist: A quotient of two infinite products has an expansion with finite products as coefficients, like a binomial
+  series.
+body: |-
+  For numbers $a,q\in\mathbb C$ with $|q|<1$ let $(a)_0=1$, $(a)_n=\prod_{i=0}^{n-1}(1-aq^i)$ and $(a)_\infty=\prod_{i\ge0}(1-aq^i)$. So $(q)_n=(1-q)(1-q^2)\cdots(1-q^n)$. For $|z|<1$
+  $$\sum_{n\ge0}\frac{(a)_n}{(q)_n}z^n=\frac{(az)_\infty}{(z)_\infty}.$$
+
+  (Euler) In particular, for $|z|<1$ in the first and for all $z$ in the second formula,
+  $$\sum_{n\ge0}\frac{z^n}{(q)_n}=\frac1{(z)_\infty},\qquad\sum_{n\ge0}\frac{(-1)^nq^{n(n-1)/2}}{(q)_n}z^n=(z)_\infty.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.gaussian
+  capability: read
+  reason: Know the finite products and their binomial theorem.

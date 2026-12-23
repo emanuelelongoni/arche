@@ -1,0 +1,50 @@
+id: comb.graphs.turan.proof-by-induction
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Remove r vertices at once
+gist: Take r vertices that are all joined. Every other vertex misses at least one of them.
+body: |-
+  *The idea*
+
+  This generalises the proof that removes an edge from a graph without triangles.
+
+  *The argument*
+
+  Use induction on $n$. For $n\le r$ all pairs may be edges, and $t_r(n)$ is the number of pairs. Let $n>r$, and let $G$ be a graph with the largest possible number of edges.
+
+  *Step 1.* $G$ contains a set $A$ of $r$ vertices any two of which are neighbours. Since $n>r$, not all pairs are edges. If we add an edge, then by the choice of $G$ there are $r+1$ vertices that are all joined. Remove one end of the new edge from them.
+
+  *Step 2.* $G$ has at most $t_r(n)$ edges. There are $\frac{r(r-1)}2$ edges inside $A$. Each of the other $n-r$ vertices has at most $r-1$ neighbours in $A$. Outside $A$ there are at most $t_r(n-r)$ edges by induction. The sum
+  $$\frac{r(r-1)}2+(n-r)(r-1)+t_r(n-r)$$
+  is $t_r(n)$: this is the same count for the graph with $r$ groups, if $A$ contains one vertex of each group. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.turan
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ contains a set $A$ of $r$ vertices any two of which are neighbours.
+  title: A complete part with r vertices
+- id: s2
+  output: $G$ has at most $t_r(n)$ edges.
+  title: Count the edges
+  after:
+  - s1
+hypotheses:
+- hypothesis: No $r+1$ vertices are all joined.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Turan.lean
+  declaration: Arche.Lessons.Graphs.Turan.removal
+  scope: Proves the exact bound by adding a missing edge in an extremal graph, removing an r-clique and counting
+    inside, crossing and outside edges. The internal count uses the all-pairs upper bound and the balanced graph
+    count uses its edge recurrence.

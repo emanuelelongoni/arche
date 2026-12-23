@@ -1,0 +1,16 @@
+id: logic.models.structure
+kind: definition
+cluster: logic-models
+status: draft
+title: Structures and sentences
+gist: A structure gives a meaning to the symbols of a language, and then every sentence is true or false in it.
+body: |-
+  A *language* $L$ is a set of relation symbols and function symbols, each with a number of places. Function symbols with no places are *constants*. An *$L$-structure* $M$ is a nonempty set, also called $M$, with a relation or a function on $M$ for each symbol. For example an ordered set is a structure for the language with one relation symbol $<$, and a ring one for the language with $+,\cdot,-,0,1$.
+
+  *Terms* are built from variables by function symbols. *Atomic formulas* are $s=t$ and $R(t_1,\ldots,t_k)$ with terms. *Formulas* are built from these with $\neg$ (not), $\wedge$ (and) and $\exists x$ (there is an $x$). We use $\vee$, $\to$ and $\forall x$ as abbreviations. If the free variables of $\varphi$ are among $x_1,\ldots,x_k$ and $a_1,\ldots,a_k\in M$, we write $M\models\varphi(a_1,\ldots,a_k)$ if the formula is true in $M$ for these values. Here the quantifiers run over the elements of $M$. A *sentence* is a formula without free variables.
+
+  A *theory* is a set $T$ of sentences. A structure $M$ is a *model* of $T$ if all sentences of $T$ are true in $M$. A sentence $\varphi$ *follows* from $T$ if it is true in every model of $T$. A theory that has a model is *complete* if for every sentence $\varphi$ either $\varphi$ or $\neg\varphi$ follows from it. Two structures are *elementarily equivalent* if the same sentences are true in them. A substructure $N\subseteq M$ is *elementary* if every formula has the same truth value in $N$ and in $M$ for all values in $N$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

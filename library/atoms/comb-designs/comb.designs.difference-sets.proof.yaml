@@ -1,0 +1,51 @@
+id: comb.designs.difference-sets.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Use a symmetry of the differences
+gist: Multiplication by squares shows that all differences occur equally often, and planes through the origin give
+  the other example.
+body: |-
+  *The idea*
+
+  In (c) the points of the projective plane over a field with $q$ elements are identified with a cyclic group.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x\ne y$. We have $x,y\in D+a$ if and only if $d=x-a$ and $d'=y-a$ are in $D$. Then $d-d'=x-y$, and $a$ is determined by $d$. So the number of these $a$ is $\lambda$. There are $v$ translates.
+
+  *Step 2.* Part (b) holds. Let $n(g)$ be the number of pairs of squares $d,d'\ne0$ with $d-d'=g$. For a square $s\ne0$ multiplication by $s$ gives $n(sg)=n(g)$. Exchanging $d$ and $d'$ gives $n(-g)=n(g)$. As $q$ leaves the remainder $3$, $-1$ is not a square. So each $g\ne0$ is a square or minus a square, and $n(g)$ is the same number $\lambda$ for all $g\ne0$. Counting all pairs gives $\lambda(q-1)=\frac{q-1}2\cdot\frac{q-3}2$.
+
+  *Step 3.* Part (c) holds. Let $F\subset E$ be fields with $q$ and $q^3$ elements. The group $C=E^\times/F^\times$ is cyclic of the order $q^2+q+1$. Let $U$ be a subspace of $E$ of dimension $2$ over $F$, and let $D\subset C$ be the set of the classes of its elements different from $0$, so $|D|=q+1$. Let $g\in E$ not be in $F$. The pairs $(d,d')$ in $D$ with $\frac d{d'}$ equal to the class of $g$ correspond to the lines in $U\cap gU$. If $gU\ne U$, this is one line, because two different planes in a space of dimension $3$ meet in a line. If $gU=U$, then $U$ would be a vector space over the field $F(g)=E$, which has more elements than $U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.difference-sets
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Use that the group of units is cyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The design
+- id: s2
+  output: Part (b) holds.
+  title: Squares
+- id: s3
+  output: Part (c) holds.
+  title: Planes
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Designs/DifferenceSets.lean
+  declaration: Arche.Lessons.Designs.DifferenceSets.differenceSets
+  scope: Proves the translate design, the Paley count by scaling and reversal, and the Singer construction by intersecting
+    planes in a cubic extension and counting scalar classes. Each ordered difference is indexed by its first entry,
+    which determines the second.

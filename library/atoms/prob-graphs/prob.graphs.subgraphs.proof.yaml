@@ -1,0 +1,39 @@
+id: prob.graphs.subgraphs.proof
+kind: proof
+cluster: prob-graphs
+status: draft
+title: Expectation and variance
+gist: Below the threshold the densest part is not expected at all, and above it the copies are nearly independent.
+body: |-
+  *The idea*
+
+  Let $X_H$ be the number of the injective maps from the vertices of $H$ to $\{1,\ldots,n\}$ that send edges to edges. Its expectation is $n(n-1)\cdots(n-v(H)+1)\,p^{e(H)}$.
+
+  *The argument*
+
+  *Step 1.* If $pn^{1/m(H)}\to0$, then $G(n,p)$ contains no copy of $H$ with high probability. Let $J\subseteq H$ have $\frac{e(J)}{v(J)}=m(H)$. A copy of $H$ contains one of $J$. We have $P(X_J\ge1)\le E(X_J)\le n^{v(J)}p^{e(J)}=(n\,p^{m(H)})^{v(J)}\to0$.
+
+  *Step 2.* If $pn^{1/m(H)}\to\infty$, then $G(n,p)$ contains a copy of $H$ with high probability. We may assume that $p\le1$ satisfies $np^{m(H)}\to\infty$. Write $X_H=\sum_\varphi X_\varphi$, where $X_\varphi$ is $1$ if the map $\varphi$ sends edges to edges, and $0$ otherwise. If the images of $\varphi$ and $\psi$ have no pair in common that both need as an edge, $X_\varphi$ and $X_\psi$ are independent. Otherwise the common edges are the image of a subgraph $J$ of $H$ with $e(J)\ge1$ and no isolated vertices. For each $J$ there are at most $C\,n^{2v(H)-v(J)}$ such pairs, with a constant $C$ that depends only on $H$, and $E(X_\varphi X_\psi)=p^{2e(H)-e(J)}$. As $E(X_H)\ge c\,n^{v(H)}p^{e(H)}$ for large $n$ with a constant $c>0$,
+  $$\frac{\operatorname{Var}(X_H)}{E(X_H)^2}\le\frac C{c^2}\sum_J\frac1{n^{v(J)}p^{e(J)}}.$$
+  Since $e(J)\le m(H)v(J)$, we have $n^{v(J)}p^{e(J)}\ge(np^{m(H)})^{v(J)}\to\infty$. By [[prob.finite.second-moment]] $P(X_H=0)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.graphs.subgraphs
+requires:
+- atom: prob.finite.second-moment
+  capability: apply
+  reason: Show that the number of copies is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $pn^{1/m(H)}\to0$, then $G(n,p)$ contains no copy of $H$ with high probability.
+  title: Below the threshold
+- id: s2
+  output: If $pn^{1/m(H)}\to\infty$, then $G(n,p)$ contains a copy of $H$ with high probability.
+  title: Above the threshold

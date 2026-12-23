@@ -1,0 +1,64 @@
+id: mod.exact.five.proof-by-the-snake
+kind: proof
+cluster: mod-exact
+status: draft
+title: Cut the long rows into short ones
+gist: Between the images on both sides the middle module sits in a short exact sequence, and the snake lemma does
+  the rest.
+body: |-
+  *The idea*
+
+  The middle module $A_3$ consists of the image of $A_2$ and of its own image in $A_4$. Treat these two parts separately.
+
+  *The argument*
+
+  Let $I=d(A_2)\subseteq A_3$ and $J=d(A_3)\subseteq A_4$, and define $I'$ and $J'$ for the second row in the same way.
+
+  *Step 1.* $\varphi_3$ gives an isomorphism $I\to I'$. We have $I\cong A_2/d(A_1)$ and $I'\cong B_2/d(B_1)$. The isomorphism $\varphi_2$ sends $d(A_1)$ to $d\varphi_1(A_1)=d(B_1)$.
+
+  *Step 2.* $\varphi_4$ gives an isomorphism $J\to J'$. We have $J=\ker(A_4\to A_5)$ and $J'=\ker(B_4\to B_5)$. For $v\in A_4$ the element $dv$ is $0$ exactly if $\varphi_5(dv)=d\varphi_4(v)$ is $0$, since $\varphi_5$ is injective. So the isomorphism $\varphi_4$ maps $J$ onto $J'$.
+
+  *Step 3.* $\varphi_3$ is an isomorphism. Apply [[mod.exact.snake]] to the short exact sequences $0\to I\to A_3\to J\to0$ and $0\to I'\to B_3\to J'\to0$. The kernels and cokernels of the outer maps are $0$. So the kernel and the cokernel of $\varphi_3$ lie in exact sequences between zeros, and they are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.five
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: Compare two short exact sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\varphi_3$ gives an isomorphism $I\to I'$.
+  title: The images on the left
+- id: s2
+  output: $\varphi_4$ gives an isomorphism $J\to J'$.
+  title: The images on the right
+- id: s3
+  output: $\varphi_3$ is an isomorphism.
+  title: The middle
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\varphi_1$ is surjective.
+  used_in:
+  - s1
+- hypothesis: $\varphi_2$ and $\varphi_4$ are isomorphisms.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\varphi_5$ is injective.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Five.lean
+  declaration: Arche.Lessons.ExactSequences.Five.bySnake
+  scope: The second arrow induces the quotient isomorphism on the first image and the fourth restricts to an isomorphism
+    on the second image. The snake sequence for these short rows forces the middle kernel and cokernel to vanish.

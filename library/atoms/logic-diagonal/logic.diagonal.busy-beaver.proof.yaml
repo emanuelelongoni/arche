@@ -1,0 +1,44 @@
+id: logic.diagonal.busy-beaver.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: A program that beats its own bound
+gist: If a computable function bounded B, a program could compute the bound for its own number and add one.
+body: |-
+  *The idea*
+
+  Whoever claims a computable bound allows a program to look up what it is not allowed to exceed.
+
+  *The argument*
+
+  *Step 1.* For every total computable $f$ there is $n$ with $B(n)>f(n)$. By [[logic.diagonal.recursion-theorem]] there is $e$ with $\varphi_e(y)=f(e)+1$ for all $y$. So $B(e)\ge\varphi_e(0)=f(e)+1$.
+
+  *Step 2.* There are infinitely many such $n$. Otherwise there is a number $c$ that is at least $B(n)$ for all of them. Then $f'(n)=\max(f(n),c)$ is total and computable with $B(n)\le f'(n)$ for all $n$, against the first step. If $B$ were computable, take $f=B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.busy-beaver
+requires:
+- atom: logic.diagonal.recursion-theorem
+  capability: apply
+  reason: Let a program use its own number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every total computable $f$ there is $n$ with $B(n)>f(n)$.
+  title: One such number
+- id: s2
+  output: There are infinitely many such $n$.
+  title: Infinitely many
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Undecidable/BusyBeaver.lean
+  declaration: Arche.Lessons.Undecidable.BusyBeaver.certificate
+  scope: The finite supremum uses zero for divergence. Self-reference beats each computable function once, and taking
+    its maximum with a constant rules out finitely many exceptions and hence computability of B.

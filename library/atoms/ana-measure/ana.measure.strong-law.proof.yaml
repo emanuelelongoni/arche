@@ -1,0 +1,55 @@
+id: ana.measure.strong-law.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Fourth powers can be summed
+gist: The expected fourth power of the average is of the size one over n squared, so the sum over all n is finite
+  almost surely.
+body: |-
+  *The idea*
+
+  If a series with nonnegative terms has a finite expectation, it converges almost surely, and then its terms tend to $0$.
+
+  *The argument*
+
+  Let $Y_i=X_i-m$ and $S_n=Y_1+\cdots+Y_n$. By convexity $(x-m)^4\le8(x^4+m^4)$, and $m^4\le E(X_i^4)\le M$. So $E(Y_i^4)\le C=16M$.
+
+  *Step 1.* We have $E(S_n^4)\le3Cn^2$. Multiply out $S_n^4$. By independence and $E(Y_i)=0$ every product that contains some $Y_i$ exactly once has the expectation $0$. There remain the terms $Y_i^4$ and, for each pair $i<j$, six times $Y_i^2Y_j^2$. By the Cauchy–Schwarz inequality $E(Y_i^2Y_j^2)\le\sqrt{E(Y_i^4)E(Y_j^4)}\le C$. So $E(S_n^4)\le nC+3n(n-1)C\le3Cn^2$.
+
+  *Step 2.* Almost surely $\frac{S_n}n\to0$. By [[ana.measure.monotone]] $E\Big(\sum_n\frac{S_n^4}{n^4}\Big)=\sum_n\frac{E(S_n^4)}{n^4}\le3C\sum_n\frac1{n^2}<\infty$. A nonnegative function with a finite integral is finite almost everywhere. So almost surely the series $\sum_n\big(\frac{S_n}n\big)^4$ converges, and its terms tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.strong-law
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Exchange the expectation and an infinite sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $E(S_n^4)\le3Cn^2$.
+  title: The fourth moment
+- id: s2
+  output: Almost surely $\frac{S_n}n\to0$.
+  title: The sum over n
+  after:
+  - s1
+hypotheses:
+- hypothesis: The variables are independent.
+  used_in:
+  - s1
+- hypothesis: $E(X_i^4)\le M$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/StrongLaw.lean
+  declaration: Arche.Lessons.MeasureTheory.StrongLaw.averages
+  scope: For independent real variables of common mean with uniformly bounded fourth moments, convex centering and
+    expansion grouped by largest index give the quadratic fourth-moment bound. The second-moment estimate uses squared
+    expectation bounded by expectation of the square, then monotone summation yields almost sure convergence.

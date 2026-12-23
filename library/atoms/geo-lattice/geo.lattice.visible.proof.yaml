@@ -1,0 +1,60 @@
+id: geo.lattice.visible.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Sort the points by their greatest common divisor
+gist: The points with a common divisor d are a copy of the visible points in a disc that is d times smaller.
+body: |-
+  *The idea*
+
+  One can count all points easily. All points are visible points, multiplied by some $d$. So one has to solve for $V$.
+
+  *The argument*
+
+  Let $N^*(s)=N(s)-1$ be the number of integer points different from $0$ in the disc of radius $s$.
+
+  *Step 1.* We have $V(r)=\sum_{d\le r}\mu(d)N^*(\frac rd)$. The points different from $0$ in the disc of radius $r$ whose coordinates are both divisible by $d$ are counted by $N^*(\frac rd)$, and this is $0$ for $d>r$. A point with the greatest common divisor $g$ is counted on the right with the weight $\sum_{d\mid g}\mu(d)$. By [[nt.functions.mobius-sum]] this is $1$ for $g=1$ and $0$ otherwise.
+
+  *Step 2.* We have $\sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac1Z$, and the part with $d>r$ is at most $\frac2r$ in absolute value. Both series converge absolutely, so the product of $\sum\frac{\mu(d)}{d^2}$ and $\sum\frac1{m^2}$ is $\sum_n\frac1{n^2}\sum_{d\mid n}\mu(d)=1$. For the rest let $m$ be the smallest integer larger than $r$. Then $\sum_{d\ge m}\frac1{d^2}\le\frac1{m^2}+\frac1m\le\frac2r$.
+
+  *Step 3.* The estimate holds. By [[geo.lattice.gauss-circle]] for $s\ge1$ we have $|N^*(s)-\pi s^2|\le\sqrt2\,\pi s+\frac\pi2+1\le8s$. Insert $s=\frac rd$ in the first step:
+  $$\Big|V(r)-\pi r^2\sum_{d\le r}\frac{\mu(d)}{d^2}\Big|\le8r\sum_{d\le r}\frac1d\le8r(1+\ln r).$$
+  By the second step the sum differs from $\frac1Z$ by at most $\frac2r$. This adds an error of at most $2\pi r<8r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.visible
+requires:
+- atom: geo.lattice.gauss-circle
+  capability: apply
+  reason: Count all points in the smaller discs.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Invert the sum over divisors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $V(r)=\sum_{d\le r}\mu(d)N^*(\frac rd)$.
+  title: Inversion
+- id: s2
+  output: We have $\sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac1Z$, and the part with $d>r$ is at most $\frac2r$ in absolute
+    value.
+  title: The main term
+  after:
+  - s1
+- id: s3
+  output: The estimate holds.
+  title: The error
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LatticePoints/Visible.lean
+  declaration: Arche.Lessons.LatticePoints.Visible.visible
+  scope: Counts nonzero pairs by scaling and Möbius weights, regroups the absolutely convergent product by divisors
+    and bounds its tail by telescoping. The square count and harmonic bound give the explicit error, then normalization
+    and the Basel sum give the limiting proportion.

@@ -1,0 +1,54 @@
+id: lin.charpoly.nilpotent.proof
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: From the minimal polynomial and back
+gist: A vanishing power leaves the minimal polynomial no factor except t.
+body: |-
+  *The idea*
+
+  If $A^k=0$, the minimal polynomial divides $t^k$, so $t$ is its only irreducible factor. The characteristic polynomial has no others.
+
+  *The argument*
+
+  *Step 1.* If $A^k=0$ with $k\ge1$, then $\chi_A(t)=t^n$. The polynomial $t^k$ vanishes at $A$, so $\mu_A$ divides $t^k$ and its only possible irreducible factor is $t$. By [[lin.charpoly.minimal-divides]] the same holds for $\chi_A$. A monic polynomial of degree $n$ with no irreducible factor other than $t$ is $t^n$.
+
+  *Step 2.* If $\chi_A(t)=t^n$, then $A^n=0$. This is [[lin.charpoly.cayley-hamilton]].
+
+  *Step 3.* If $A^n=0$, then $A$ is nilpotent. For $n\ge1$ take $k=n$. For $n=0$ the only matrix is the empty one, which is equal to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.nilpotent
+requires:
+- atom: lin.charpoly.minimal-divides
+  capability: apply
+  reason: Pass from the minimal polynomial to the characteristic polynomial.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Evaluate $t^n$ at the matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A^k=0$ with $k\ge1$, then $\chi_A(t)=t^n$.
+  title: From (a) to (b)
+- id: s2
+  output: If $\chi_A(t)=t^n$, then $A^n=0$.
+  title: From (b) to (c)
+- id: s3
+  output: If $A^n=0$, then $A$ is nilpotent.
+  title: From (c) to (a)
+hypotheses:
+- hypothesis: The entries lie in a field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CharPoly/Nilpotent.lean
+  declaration: Arche.Lessons.CharPoly.Nilpotent.criterion
+  scope: The minimal polynomial divides a power of X, so the characteristic polynomial divides a power of X as well.
+    Monicity and degree identify it, then Cayley–Hamilton and the empty case complete the cycle of equivalences.

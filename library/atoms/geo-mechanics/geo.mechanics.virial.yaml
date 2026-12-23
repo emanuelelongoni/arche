@@ -1,0 +1,21 @@
+id: geo.mechanics.virial
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: The virial theorem
+gist: For a bounded motion the averages of the kinetic and the potential energy have a fixed ratio that depends
+  only on the kind of force.
+body: |-
+  Let $m_1,\ldots,m_n>0$, let $U\subseteq\mathbb R^n\setminus\{0\}$ be open and closed under multiplication by positive numbers, and let $V:U\to\mathbb R$ be continuously differentiable with $V(sq)=s^kV(q)$ for all $s>0$, where $k\in\mathbb R$. Let $q:[0,\infty)\to U$ satisfy $m_jq_j''=-\frac{\partial V}{\partial q_j}(q)$. Let $K=\frac12\sum m_jq_j'^2$ and $G=\sum m_jq_jq_j'$. If $\frac{G(T)}T\to0$ for $T\to\infty$, then
+  $$\frac1T\int_0^T\bigl(2K-kV\bigr)\,dt\to0.$$
+  If $E=K+V$ and $k\ne-2$, the average of $K$ tends to $\frac{kE}{k+2}$ and the average of $V$ to $\frac{2E}{k+2}$.
+
+  The assumption holds if $q$ and $q'$ stay bounded.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.hamilton
+  capability: read
+  reason: Know the energy of a mechanical system.

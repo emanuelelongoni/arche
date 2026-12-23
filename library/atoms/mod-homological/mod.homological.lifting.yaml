@@ -1,0 +1,22 @@
+id: mod.homological.lifting
+kind: statement
+cluster: mod-homological
+status: draft
+title: Maps between modules lift to resolutions
+gist: A map of modules gives a map of resolutions, and two such maps differ only by a homotopy.
+body: |-
+  Let $\cdots\to P_1\to P_0\to M\to0$ be a complex with projective modules $P_i$, let $\cdots\to Q_1\to Q_0\to N\to0$ be exact, and let $f:M\to N$ be linear.
+
+  (a) There are linear maps $f_i:P_i\to Q_i$ that commute with $f$ and all maps of the two sequences.
+
+  (b) If $(f_i)$ and $(g_i)$ are two such families, there are linear maps $h_i:P_i\to Q_{i+1}$ with $f_i-g_i=\partial h_i+h_{i-1}\partial$, where $h_{-1}=0$.
+
+  So $\operatorname{Tor}_n(M,N)$ and $\operatorname{Ext}^n(M,N)$ do not depend on the resolution of $M$, and a map $M\to M'$ induces maps $\operatorname{Tor}_n(M,N)\to\operatorname{Tor}_n(M',N)$ and $\operatorname{Ext}^n(M',N)\to\operatorname{Ext}^n(M,N)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.resolution
+  capability: read
+  reason: Know projective resolutions.

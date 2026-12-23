@@ -1,0 +1,63 @@
+id: mod.exact.snake.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Follow one element
+gist: Lift, map down, and go back. All choices disappear in the cokernel.
+body: |-
+  *The idea*
+
+  Every step of the proof is forced. One takes an element and does the only thing that is possible.
+
+  *The argument*
+
+  *Step 1.* The map $\delta$ is well defined and linear. Let $c\in\ker\gamma$ and $g(b)=c$. Then $g'\beta(b)=\gamma g(b)=0$, so $\beta(b)=f'(a')$ for exactly one $a'$. If $b_1$ is another choice, then $b_1-b=f(a)$ for some $a$, and $\beta(b_1)-\beta(b)=\beta f(a)=f'\alpha(a)$. So $a'$ changes by $\alpha(a)$, and its class in $\operatorname{coker}\alpha$ does not change. For sums and multiples one can choose the sums and multiples of the lifts.
+
+  *Step 2.* The sequence is exact at $\ker\beta$. The maps restrict to the kernels, because the diagram commutes, and $gf=0$. If $b\in\ker\beta$ and $g(b)=0$, then $b=f(a)$, and $f'\alpha(a)=\beta(b)=0$, so $\alpha(a)=0$.
+
+  *Step 3.* It is exact at $\ker\gamma$. If $c=g(b)$ with $b\in\ker\beta$, then $a'=0$. Conversely let $\delta(c)=0$. Then $a'=\alpha(a)$ for some $a$. The element $b-f(a)$ is also a lift of $c$, and $\beta(b-f(a))=f'(a')-f'\alpha(a)=0$.
+
+  *Step 4.* It is exact at $\operatorname{coker}\alpha$. The class $\delta(c)$ is sent to the class of $f'(a')=\beta(b)$, which is $0$. Conversely let $f'(a')=\beta(b)$ for some $b$. Then $\gamma g(b)=g'f'(a')=0$. So $c=g(b)\in\ker\gamma$, and $\delta(c)$ is the class of $a'$.
+
+  *Step 5.* It is exact at $\operatorname{coker}\beta$. The composition is $0$, because $g'f'=0$. Let $g'(b')=\gamma(c)$, and let $c=g(b)$. Then $g'(b'-\beta(b))=0$, so $b'-\beta(b)=f'(a')$. So the class of $b'$ comes from $a'$.
+
+  *Step 6.* The claims on the ends hold. A restriction of an injective map is injective. If $g'$ is surjective, then so is the induced map to $\operatorname{coker}\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.snake
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\delta$ is well defined and linear.
+  title: The connecting map
+- id: s2
+  output: The sequence is exact at $\ker\beta$.
+  title: Exactness at the kernels
+- id: s3
+  output: It is exact at $\ker\gamma$.
+  title: Exactness at the third kernel
+  after:
+  - s1
+- id: s4
+  output: It is exact at $\operatorname{coker}\alpha$.
+  title: Exactness at the first cokernel
+  after:
+  - s1
+- id: s5
+  output: It is exact at $\operatorname{coker}\beta$.
+  title: Exactness at the second cokernel
+- id: s6
+  output: The claims on the ends hold.
+  title: The ends
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Snake.lean
+  declaration: Arche.Lessons.ExactSequences.Snake.canonical
+  scope: For exact rows ending and beginning in zero respectively, the lift formula defines the connecting map independently
+    of choices. The four interior exactness claims and both conditional endpoints use the induced kernel and quotient
+    maps.

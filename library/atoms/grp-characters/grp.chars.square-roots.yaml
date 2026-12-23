@@ -1,0 +1,24 @@
+id: grp.chars.square-roots
+kind: statement
+cluster: grp-characters
+status: draft
+title: Count square roots with characters
+gist: For each irreducible character a number that is 1, 0 or -1 tells how it contributes to the number of square
+  roots.
+body: |-
+  Let $G$ be a finite group. For an irreducible complex character $\chi$ let
+  $$\nu(\chi)=\frac1{|G|}\sum_{g\in G}\chi(g^2).$$
+
+  (a) $\nu(\chi)$ is $1$, $0$ or $-1$, and it is $0$ exactly if $\chi$ has a value that is not real.
+
+  (b) If $\chi$ belongs to $V$, then $\nu(\chi)=1$ exactly if there is a symmetric bilinear form $B\ne0$ on $V$ with $B(gu,gv)=B(u,v)$ for all $g$, and $\nu(\chi)=-1$ exactly if there is an alternating one.
+
+  (c) For every $g\in G$ the number of $x\in G$ with $x^2=g$ is $\sum_\chi\nu(\chi)\chi(g)$. In particular the number of $x$ with $x^2=e$ is $\sum_\chi\nu(\chi)\chi(e)$. (Frobenius and Schur)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.character-orthogonality
+  capability: read
+  reason: Know inner products of characters.

@@ -1,0 +1,18 @@
+id: ana.variations.noether
+kind: statement
+cluster: ana-variations
+status: draft
+title: Noether's theorem
+gist: Every continuous symmetry of a variational problem gives a quantity that is conserved.
+body: |-
+  Let $L(t,x,v)$ have continuous first partial derivatives. For $s$ in an interval around $0$ let $R_s:\mathbb R^n\to\mathbb R^n$ be maps with $R_0(x)=x$ such that $R_s(x)$ has continuous second partial derivatives in $(s,x)$, and suppose that
+  $$L\bigl(t,R_s(x),DR_s(x)v\bigr)=L(t,x,v)\qquad\text{for all }s,t,x,v.$$
+  Let $Y(x)=\frac\partial{\partial s}R_s(x)|_{s=0}$. Then for each stationary curve $x$ the number $\langle L_v(t,x,x'),Y(x)\rangle$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.euler-lagrange
+  capability: read
+  reason: Know stationary curves.

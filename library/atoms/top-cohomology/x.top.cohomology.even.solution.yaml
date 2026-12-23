@@ -1,0 +1,42 @@
+id: x.top.cohomology.even.solution
+kind: solution
+cluster: top-cohomology
+status: draft
+title: One, an even number and one
+gist: The first and the last Betti number are one, and the middle one is even.
+body: |-
+  *The answer*
+
+  $\chi(K)=2-\dim H_1(K;\mathbb Q)$, and this dimension is even.
+
+  *The argument*
+
+  *Step 1.* Over $\mathbb Q$ we have $b_0=1$, $b_2=1$, and $b_1$ is even. The surface is connected, so $b_0=1$. In a cycle of degree $2$ the coefficients of two oriented triangles with a common edge are equal, if their orientations cancel there. Any two triangles can be joined by a chain of neighbours, since the triangles at each vertex form a cycle and $K$ is connected. So all cycles are multiples of the sum of all triangles, and $b_2=1$. By [[top.cohomology.duality]] $b_1$ is even. So $\chi(K)=2-b_1$ is even and at most $2$.
+
+  *Step 2.* The projective plane has no such orientation. It has $6$ vertices, $15$ edges and $10$ triangles, so $\chi=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.cohomology.even
+requires:
+- atom: top.cohomology.duality
+  capability: apply
+  reason: Know that the middle dimension is even.
+- atom: top.simplicial.euler
+  capability: apply
+  reason: Compute the Euler characteristic from homology.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Over $\mathbb Q$ we have $b_0=1$, $b_2=1$, and $b_1$ is even.
+  title: The Betti numbers
+- id: s2
+  output: The projective plane has no such orientation.
+  title: The projective plane
+  after:
+  - s1

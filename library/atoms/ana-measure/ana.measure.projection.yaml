@@ -1,0 +1,25 @@
+id: ana.measure.projection
+kind: statement
+cluster: ana-measure
+status: draft
+title: The nearest point in a Hilbert space
+gist: A closed convex set contains exactly one point nearest to a given point, and for subspaces the connecting
+  vector is orthogonal.
+body: |-
+  Let $H$ be a Hilbert space.
+
+  (a) Let $C\subseteq H$ be nonempty, closed and convex, and $x\in H$. Then there is exactly one $c\in C$ with $\|x-c\|\le\|x-y\|$ for all $y\in C$.
+
+  (b) Let $M\subseteq H$ be a closed subspace and $M^\perp=\{y:\langle y,m\rangle=0\text{ for all }m\in M\}$. Every $x\in H$ has exactly one decomposition $x=m+n$ with $m\in M$ and $n\in M^\perp$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know Hilbert spaces.
+relations:
+- relation: generalises
+  target: geo.convex.nearest-point
+  reason: There the space has finite dimension, and one can use compactness.

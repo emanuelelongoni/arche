@@ -1,0 +1,53 @@
+id: comb.partitions.substitution.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Solve for one coefficient after another
+gist: Powers of a series without constant term begin later and later, and the inverse is found step by step.
+body: |-
+  *The idea*
+
+  The power $G^n$ has no terms of degree less than $n$. So each coefficient of $A(G)$ is a finite sum. For the inverse the coefficient of $X^n$ gives a linear equation for the $n$-th unknown.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The order of $a_nG^n$ is at least $n$, so the sum converges. The rules hold for polynomials $A$, and each coefficient of $A(G)$ depends on only finitely many coefficients of $A$. For $A=X^n$ the last rule says $(G^n)(H)=G(H)^n$, which holds because substituting $H$ respects products.
+
+  *Step 2.* If $u=[X^1]G$ is a unit, there is exactly one $F=\sum_{n\ge1}f_nX^n$ with $G(F)=X$; if $u$ is not a unit, there is none. The coefficient of $X$ in $G(F)$ is $uf_1$, which has to be $1$. For $n\ge2$ the coefficient of $X^n$ in $G(F)$ is $uf_n$ plus an expression in $f_1,\ldots,f_{n-1}$, because in $F^k$ with $k\ge2$ the coefficient of $X^n$ contains only these. It has to be $0$. If $u$ is a unit, this determines $f_n$.
+
+  *Step 3.* We have $F(G)=X$. The linear coefficient $f_1=u^{-1}$ of $F$ is a unit. So by the second step there is an $H$ with $F(H)=X$. Then $G=G(F(H))=(G(F))(H)=H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.substitution
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Substitution
+- id: s2
+  output: If $u=[X^1]G$ is a unit, there is exactly one $F=\sum_{n\ge1}f_nX^n$ with $G(F)=X$; if $u$ is not a unit,
+    there is none.
+  title: A right inverse
+- id: s3
+  output: We have $F(G)=X$.
+  title: It is a left inverse
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The constant coefficient of $G$ is $0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Partitions/Substitution.lean
+  declaration: Arche.Lessons.Partitions.Substitution.certificate
+  scope: Over a commutative ring with discrete coefficient topology, finite coefficient sums extend polynomial substitution
+    to sums, products, convergent series and composition. Triangular recursion gives the unique right inverse exactly
+    for a unit linear coefficient, and composing with its own right inverse gives the left identity.

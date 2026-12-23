@@ -1,0 +1,17 @@
+id: prob.finite.bayes
+kind: statement
+cluster: prob-finite
+status: draft
+title: Bayes' formula
+gist: To judge a cause by its effect, weigh how likely the effect is by how common the cause is.
+body: |-
+  Let $B_1,\ldots,B_n$ be disjoint events with positive probabilities whose union is $\Omega$, and let $A$ be an event with $P(A)>0$. Then
+  $$P(A)=\sum_jP(A\mid B_j)P(B_j),\qquad P(B_i\mid A)=\frac{P(A\mid B_i)P(B_i)}{\sum_jP(A\mid B_j)P(B_j)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know conditional probabilities.

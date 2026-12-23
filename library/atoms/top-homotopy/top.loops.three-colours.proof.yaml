@@ -1,0 +1,41 @@
+id: top.loops.three-colours.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Walk through doors
+gist: Call a side with the colours 1 and 2 a door, and count the doors of all rooms.
+body: |-
+  *The idea*
+
+  The small triangles are rooms. A door is a side of a small triangle whose ends have the colours $1$ and $2$. A room with three colours has one door. All others have none or two.
+
+  *The argument*
+
+  *Step 1.* The number of doors on the border of the large triangle is odd. Doors on the border lie on the side from $c_1$ to $c_2$, because the colours on the other sides do not include both $1$ and $2$. Along this side the colour changes from $1$ to $2$ in total, so it changes an odd number of times.
+
+  *Step 2.* The number of rooms with three colours is odd. Count the pairs of a room and one of its doors. A door inside belongs to two rooms, and a door on the border to one. So by the first step the number of pairs is odd. A room with the colours $1,2,3$ has one door. A room with the colours $1,1,2$ or $1,2,2$ has two, and all others have none. So the number of rooms with one door is odd. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.three-colours
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of doors on the border of the large triangle is odd.
+  title: Doors on the border
+- id: s2
+  output: The number of rooms with three colours is odd.
+  title: Doors of the rooms
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Loops/ThreeColours.lean
+  declaration: Arche.Lessons.Loops.ThreeColours.parity
+  scope: For the two orientations of cells in the triangular lattice with barycentric numerators j−i, i, n−j, the
+    side exclusions force an odd number of tricoloured cells. Door counts telescope modulo two along the border
+    and paired interior sides cancel strip by strip.

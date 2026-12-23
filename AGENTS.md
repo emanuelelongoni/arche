@@ -13,15 +13,14 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 
-Work only the ticket or task named in your prompt. If you were given none, ask the owner. Tickets are GitHub issues ([docs/agents/issue-tracker.md](docs/agents/issue-tracker.md), labels in [docs/agents/triage-labels.md](docs/agents/triage-labels.md)). The two standing trackers for group theory are issue 54 (authoring the blueprint gaps) and issue 71 (curating the inherited catalogue).
+Work only the ticket or task named in your prompt. If you were given none, ask the owner. Tickets are GitHub issues ([docs/agents/issue-tracker.md](docs/agents/issue-tracker.md), labels in [docs/agents/triage-labels.md](docs/agents/triage-labels.md)). The tracker for new families of atoms is issue 740; what is left of the older group theory plan is issue 120. Reading books into atoms is suspended (R5 of the vision).
 
 ## Who does what
 
 | Role | Model | Runs in | Does |
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
-| Writer, book to atoms | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Writes the atoms of the tickets under issue 408. Opus 5.6 reviews them on the PR. |
-| Verifier | GPT-6.3 Astra | OpenAI Codex, called by a local writer's session through the Codex plugin for Claude Code | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. |
+| Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on one machine. |
 | Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
@@ -29,7 +28,7 @@ This table decides which model holds a role. The skills mostly name the role; wh
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
 
-Verification is delegated to keep each model on the work it does most cheaply: the Opus 5.6 writer does not write Sage replays or Lean certificates when the plugin is available. A plugin run is briefed by the writer and happens before the PR, so it does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
+Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the mathematics, and Opus 5.6 subagents write the Sage replays and the Lean certificates. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
@@ -39,7 +38,7 @@ Four things are different and none implies the next: the validators pass; a Sage
 
 - Run `git fetch origin` and branch from `origin/main`. A local `main`, or the checkout you were started in, may be hundreds of commits behind.
 - Branch names: `claude/issue-<number>-<slug>` for a ticket taken in Claude Code, `codex/<verb>-<topic>` for curation and tooling, `codex/revise-pr-<number>` for a reviewer's revision.
-- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is the verifier called through the plugin, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
+- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is the verifier, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
 - Claim the ticket before you write: comment on the issue with your model's name and version, branch and intended scope.
 - Commit before you stop, even if unfinished, and push if the work should survive the session. Uncommitted files in a worktree are invisible to every other agent and are lost when the worktree is removed.
 - Before asking for review, merge `origin/main` into your branch and rerun the checks. After the PR merges, remove the worktree and delete the branch.
@@ -76,7 +75,7 @@ Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine che
 - **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it on every PR that touches `tools/`, `schema/`, the Python tests or a workflow.
 - CI also runs the full suite on every push to `main` and nightly. If it fails there on a test your PR did not run, the fix is yours.
 
-A fresh worktree has no Mathlib. Link the package cache of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI refuses them too. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
+Certificates may use TauCeti, Hex and Foundation beside Mathlib. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI refuses them too. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
 
 Fix every error, and every warning your change introduced. Computational evidence goes in `library/evidence/replays/` with the command, tool version, result and the exact atom IDs it covers. Prefer local SageMath or GAP to a remote service.
 
@@ -92,7 +91,7 @@ Skills are plain Markdown under `.claude/skills/<name>/SKILL.md`. Claude Code lo
 
 - [write-group-atoms](.claude/skills/write-group-atoms/SKILL.md): author or reconcile a ticketed blueprint claim as draft atoms.
 - [write-technique-atoms](.claude/skills/write-technique-atoms/SKILL.md): write a reusable technique and its occurrences.
-- [delegate-verification](.claude/skills/delegate-verification/SKILL.md): from Claude Code, hand the first read, the Sage replay and the Lean certificate to the verifier (GPT-6.3 Astra) through the Codex plugin, then check and commit what comes back.
+- [delegate-verification](.claude/skills/delegate-verification/SKILL.md): from Claude Code, hand the first read, the Sage replay and the Lean certificate to the verifier (an Opus 5.6 subagent), then check and commit what comes back.
 - [review-group-atoms](.claude/skills/review-group-atoms/SKILL.md): review another agent's atoms, or curate inherited ones, independently.
 
 ## Research assignments

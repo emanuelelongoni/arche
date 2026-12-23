@@ -1,0 +1,23 @@
+id: grp.amenable.equidecomposable
+kind: statement
+cluster: grp-amenable
+status: draft
+title: Cutting a set and moving the pieces
+gist: Two sets are regarded as equal if one can be cut into finitely many pieces that are moved to form the other
+  one.
+body: |-
+  Let a group $G$ act on a set $X$. Two subsets $A$ and $B$ are *equidecomposable*, $A\sim B$, if there are disjoint sets $A_1,\ldots,A_n$ with the union $A$ and $g_1,\ldots,g_n\in G$ such that the sets $g_1A_1,\ldots,g_nA_n$ are disjoint and have the union $B$. A set $A$ is *paradoxical* if it is the disjoint union of two sets $B$ and $C$ with $B\sim A$ and $C\sim A$, and $A\ne\emptyset$.
+
+  (a) $\sim$ is an equivalence relation.
+
+  (b) (Banach) If $A\sim B_1$ with $B_1\subseteq B$ and $B\sim A_1$ with $A_1\subseteq A$, then $A\sim B$.
+
+  (c) If $A\sim B$ and $A$ is paradoxical, then $B$ is paradoxical. If $A$ has two disjoint subsets each of which is equidecomposable with $A$, then $A$ is paradoxical or empty.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Know actions of a group on a set.

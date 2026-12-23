@@ -1,0 +1,49 @@
+id: ring.noncomm.unit-one-minus.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Guess the inverse with a series
+gist: The geometric series suggests a formula, and the formula can be checked in every ring.
+body: |-
+  *The idea*
+
+  Suppose that the geometric series makes sense. Then
+  $$(1-ba)^{-1}=1+ba+baba+\cdots=1+b(1+ab+abab+\cdots)a=1+b(1-ab)^{-1}a.$$
+  In a general ring there are no series. But the last expression has a meaning, and one can multiply out.
+
+  *The argument*
+
+  *Step 1.* We have $(1-ba)(1+bua)=1$ and $(1+bua)(1-ba)=1$. From $(1-ab)u=1$ we get $abu=u-1$. So
+  $$(1-ba)(1+bua)=1-ba+bua-b(abu)a=1-ba+bua-b(u-1)a=1.$$
+  From $u(1-ab)=1$ we get $uab=u-1$. So
+  $$(1+bua)(1-ba)=1-ba+bua-b(uab)a=1-ba+bua-b(u-1)a=1.$$
+  So $1+bua$ is an inverse of $1-ba$ on both sides. $\blacksquare$
+
+  *Remarks*
+
+  For $n\times n$ matrices this says that $AB$ and $BA$ have the same eigenvalues different from $0$: for $\lambda\ne0$ consider $1-\lambda^{-1}AB$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.unit-one-minus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $(1-ba)(1+bua)=1$ and $(1+bua)(1-ba)=1$.
+  title: Check the formula
+hypotheses:
+- hypothesis: $u$ is a two-sided inverse of $1-ab$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/UnitOneMinus.lean
+  declaration: Arche.Lessons.NoncommutativeRings.UnitOneMinus.inverse
+  scope: The two inverse identities simplify the two products separately. The companion theorem eigen applies the
+    formula after rescaling to compare nonzero eigenvalues of finite-dimensional operators.

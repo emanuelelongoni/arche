@@ -1,0 +1,26 @@
+id: nt.sieves.pure
+kind: statement
+cluster: nt-sieves
+status: draft
+title: Brun's pure sieve
+gist: Stopping the alternating sum after products of few primes gives bounds from above and below, with far fewer
+  error terms.
+body: |-
+  With the notation of [[nt.sieves.legendre]] let $\omega(d)$ be the number of prime divisors of $d$, and let $r\ge0$.
+
+  (a) $\sum_{d\mid P,\ \omega(d)\le r}\mu(d)A_d$ is at least $S$ for even $r$ and at most $S$ for odd $r$.
+
+  (b) With $G=\sum_{p\mid P}g(p)$ we have
+  $$\Bigl|S-X\prod_{p\mid P}(1-g(p))\Bigr|\le\frac{2XG^{r+1}}{(r+1)!}+\sum_{d\mid P,\ \omega(d)\le r+1}|r_d|.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sieves.legendre
+  capability: read
+  reason: Know the sieve formula and its error terms.
+relations:
+- relation: generalises
+  target: nt.additive.brun
+  reason: There the method is applied to pairs of primes.

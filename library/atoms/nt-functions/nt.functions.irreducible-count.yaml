@@ -1,0 +1,22 @@
+id: nt.functions.irreducible-count
+kind: statement
+cluster: nt-functions
+status: draft
+title: Counting irreducible polynomials over a finite field
+gist: The number of irreducible polynomials of each degree is given by a sum with the signs of the Möbius function.
+body: |-
+  Let $F$ be a field with $q$ elements, and for $n\ge1$ let $N_n$ be the number of monic irreducible polynomials of degree $n$ in $F[X]$.
+
+  (a) $\displaystyle\sum_{d\mid n}d\,N_d=q^n$ for every $n\ge1$.
+
+  (b) $\displaystyle N_n=\frac1n\sum_{d\mid n}\mu(d)\,q^{n/d}$ for every $n\ge1$.
+
+  The number $N_n$ depends only on $n$ and on the size of the field.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the signs in the formula.

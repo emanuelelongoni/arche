@@ -1,0 +1,58 @@
+id: comb.algebraic.kakeya.proof
+kind: proof
+cluster: comb-algebraic
+status: draft
+title: Dvir's proof
+gist: A small set lies in the zeros of a polynomial of low degree, and this polynomial would vanish even at infinity.
+body: |-
+  *The idea*
+
+  If $E$ is small, there are more polynomials of degree less than $q$ than conditions for vanishing on $E$. Such a polynomial vanishes on a line in each direction. On a line it has $q$ zeros but a degree below $q$. So it vanishes identically there, and its leading part vanishes in the direction of the line.
+
+  *The argument*
+
+  *Step 1.* If $|E|<\binom{q+n-1}n$, there is a polynomial $f\ne0$ of degree at most $q-1$ in $n$ variables that vanishes on $E$. The polynomials of degree at most $q-1$ form a space of dimension $\binom{q+n-1}n$, the number of monomials. Vanishing on $E$ means $|E|$ linear equations for the coefficients.
+
+  *Step 2.* Let $d$ be the degree of $f$, and let $g$ be the sum of its terms of degree $d$; then $g(b)=0$ for all $b\in F^n$. Since $E$ is not empty, $f$ is not a constant, so $d\ge1$ and $g(0)=0$. For $b\ne0$ let $a+tb$ with $t\in F$ be the line in $E$. The polynomial $f(a+Tb)$ in one variable $T$ has degree at most $d\le q-1$ and $q$ zeros. So it is the zero polynomial. The coefficient of $T^d$ in it is $g(b)$.
+
+  *Step 3.* This is impossible, so $|E|\ge\binom{q+n-1}n$. By [[comb.algebraic.few-zeros]] with $S=F$ the polynomial $g\ne0$ has at most $dq^{n-1}<q^n$ zeros. Finally $\binom{q+n-1}n=\frac{q(q+1)\cdots(q+n-1)}{n!}\ge\frac{q^n}{n!}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.algebraic.kakeya
+requires:
+- atom: comb.algebraic.few-zeros
+  capability: apply
+  reason: Show that a polynomial of small degree does not vanish everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|E|<\binom{q+n-1}n$, there is a polynomial $f\ne0$ of degree at most $q-1$ in $n$ variables that vanishes
+    on $E$.
+  title: A polynomial that vanishes on the set
+- id: s2
+  output: Let $d$ be the degree of $f$, and let $g$ be the sum of its terms of degree $d$; then $g(b)=0$ for all
+    $b\in F^n$.
+  title: Its leading part vanishes
+  after:
+  - s1
+- id: s3
+  output: This is impossible, so $|E|\ge\binom{q+n-1}n$.
+  title: Conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: $E$ contains a line in every direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CountingAlgebra/Kakeya.lean
+  declaration: Arche.Lessons.CountingAlgebra.Kakeya.kakeya
+  scope: Counting monomials and comparing dimensions gives a vanishing polynomial, whose line restrictions force
+    its top homogeneous component to vanish everywhere. The grid bound yields the binomial inequality and the rising
+    factorial gives the second inequality after clearing the factorial.

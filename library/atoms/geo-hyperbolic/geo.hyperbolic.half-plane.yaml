@@ -1,0 +1,22 @@
+id: geo.hyperbolic.half-plane
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: The hyperbolic plane
+gist: In the upper half-plane lengths are divided by the height, and fractional linear maps do not change them.
+body: |-
+  Let $\mathbb H=\{z\in\mathbb C:\operatorname{Im}z>0\}$. The *hyperbolic length* of a path $\gamma=x+iy:[a,b]\to\mathbb H$ composed of finitely many pieces with continuous derivatives is
+  $$\ell(\gamma)=\int_a^b\frac{|\gamma'(t)|}{y(t)}\,dt.$$
+  The *hyperbolic distance* $d(z,w)$ is the greatest lower bound of the lengths of the paths in $\mathbb H$ from $z$ to $w$. For real $a,b,c,d$ with $ad-bc=1$ let $g(z)=\frac{az+b}{cz+d}$.
+
+  (a) $g$ is a bijection $\mathbb H\to\mathbb H$ with $\ell(g\circ\gamma)=\ell(\gamma)$ for all paths. So $d(g(z),g(w))=d(z,w)$. The same holds for $z\mapsto-\bar z$.
+
+  (b) For all $z,w\in\mathbb H$ and all directions there: there is exactly one such map $g$ that sends $z$ to $w$ and a given direction at $z$ to a given direction at $w$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know paths and complex derivatives.

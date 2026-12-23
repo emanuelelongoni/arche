@@ -1,0 +1,42 @@
+id: prob.brownian.scaling.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Compare the covariances
+gist: All three families are Gaussian, so only covariances and continuity must be checked, and the only hard point
+  is time zero.
+body: |-
+  *The idea*
+
+  A family of Gaussian vectors is determined by $E(X_sX_t)$.
+
+  *The argument*
+
+  *Step 1.* In all three cases the vectors are Gaussian and $E(X_sX_t)=\min(s,t)$. In (a) and (b) this is clear. In (c) for $0<s\le t$ we have $E(X_sX_t)=st\min(\frac1s,\frac1t)=s$. In (a) and (b) the paths are continuous, and in (c) they are continuous for $t>0$.
+
+  *Step 2.* In (c) almost surely $X_t\to0$ for $t\to0$. As $X$ is continuous for $t>0$, this is the event
+  $$\bigcap_m\bigcup_n\bigcap_{t\in\mathbb Q,\,0<t<1/n}\bigl\{|X_t|\le\tfrac1m\bigr\}.$$
+  Its probability depends only on the distributions of the vectors $(X_{t_1},\ldots,X_{t_k})$ with rational $t_i>0$. By the first step these are the same as for $B$. For $B$ the probability is $1$. The last claim is $X_{1/t}\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.scaling
+requires:
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Recognise the distribution by the covariances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In all three cases the vectors are Gaussian and $E(X_sX_t)=\min(s,t)$.
+  title: Covariances
+- id: s2
+  output: In (c) almost surely $X_t\to0$ for $t\to0$.
+  title: Continuity at zero
+  after:
+  - s1

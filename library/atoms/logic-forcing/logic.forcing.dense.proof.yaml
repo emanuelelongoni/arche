@@ -1,0 +1,35 @@
+id: logic.forcing.dense.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: One wish after the other
+gist: Go down step by step, entering one dense set at each step, and take everything above the sequence.
+body: |-
+  *The idea*
+
+  A decreasing sequence generates a filter.
+
+  *The argument*
+
+  *Step 1.* There is a filter $G\ni p$ that meets all $D_n$. Let $p_0=p$, and choose $p_n\in D_n$ with $p_n\le p_{n-1}$. Let $G=\{q:p_n\le q\text{ for some }n\}$. It contains $p$ and all $p_n$. If $p_m\le q$ and $p_n\le q'$, then the smaller one of $p_m,p_n$ is below both $q$ and $q'$.
+
+  *Step 2.* The example is correct. Let $f$ be a condition and $x\in X$ not in its domain. Then $x$ lies between two neighbouring elements of the domain, or below or above all of them. As $Y$ is dense without ends, there is $y\in Y$ in the same position with respect to the values. So $f\cup\{(x,y)\}$ is a condition. The same holds with $X$ and $Y$ exchanged. There are countably many of these dense sets, and the union of a generic filter is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.dense
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a filter $G\ni p$ that meets all $D_n$.
+  title: The filter
+- id: s2
+  output: The example is correct.
+  title: Cantor's theorem
+  after:
+  - s1

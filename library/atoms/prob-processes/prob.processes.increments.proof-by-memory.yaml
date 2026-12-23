@@ -1,0 +1,52 @@
+id: prob.processes.increments.proof-by-memory
+kind: proof
+cluster: prob-processes
+status: draft
+title: Everything starts afresh
+gist: At a fixed time the remaining waiting time is again exponential, so the process after that time is a new Poisson
+  process.
+body: |-
+  *The idea*
+
+  The process does not remember how long it has been waiting for the next event.
+
+  *The argument*
+
+  *Step 1.* For $s\ge0$ the process $N'_t=N_{s+t}-N_s$ is a Poisson process with the rate $\lambda$, independent of $(N_u)_{u\le s}$. Consider the event $\{N_s=n\}=\{S_n\le s<S_n+T_{n+1}\}$ and fix the values of $T_1,\ldots,T_n$ with $S_n\le s$. The first waiting time of $N'$ is $T_{n+1}-(s-S_n)$ under the condition $T_{n+1}>s-S_n$. As exponential variables have no memory, it is exponential with the rate $\lambda$. The further waiting times $T_{n+2},T_{n+3},\ldots$ are independent of all this. So under each such condition the waiting times of $N'$ are independent and exponential. The path of $N$ up to $s$ is determined by $n$ and $T_1,\ldots,T_n$.
+
+  *Step 2.* $N_t$ has the Poisson distribution with the mean $\lambda t$. Let $p_n(t)=P(N_t=n)$. Then $p_0(t)=P(T_1>t)=e^{-\lambda t}$. For $n\ge1$ condition on $T_1=r$. By the independence of $T_1$ and the later waiting times
+  $$p_n(t)=\int_0^t\lambda e^{-\lambda r}p_{n-1}(t-r)\,dr.$$
+  By induction the right side is $\lambda e^{-\lambda t}\int_0^t\frac{(\lambda(t-r))^{n-1}}{(n-1)!}dr=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$.
+
+  *Step 3.* Part (a) holds. By the first step $N_{t_m}-N_{t_{m-1}}$ is independent of the values up to $t_{m-1}$ and distributed like $N_{t_m-t_{m-1}}$. Use the second step and induction on $m$.
+
+  *Step 4.* Part (b) holds. For all $t_1<\cdots<t_m$ the vectors $(M_{t_1},\ldots,M_{t_m})$ and $(N_{t_1},\ldots,N_{t_m})$ have the same distribution. As the paths are increasing and continuous from the right, the time at which a path reaches or passes $n$ is less than $t$ exactly if the value at some rational time less than $t$ is at least $n$. So these times are determined by the values at rational times, and they have the same joint distribution for $M$ as for $N$. For $N$ they are $S_1<S_2<\cdots$ almost surely. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.increments
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s\ge0$ the process $N'_t=N_{s+t}-N_s$ is a Poisson process with the rate $\lambda$, independent of
+    $(N_u)_{u\le s}$.
+  title: A new start
+- id: s2
+  output: $N_t$ has the Poisson distribution with the mean $\lambda t$.
+  title: The distribution of a count
+- id: s3
+  output: Part (a) holds.
+  title: Independent increments
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The converse
+  after:
+  - s3

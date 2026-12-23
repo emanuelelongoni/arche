@@ -1,0 +1,51 @@
+id: ana.conformal.jensen.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Divide out the zeros
+gist: Factors that have absolute value one on the circle remove the zeros, and then the logarithm is harmonic.
+body: |-
+  *The idea*
+
+  For $|z|=R$ the number $\frac{R^2-\bar az}{R(z-a)}$ has the absolute value $1$.
+
+  *The argument*
+
+  *Step 1.* The formula holds if there are no zeros. On a slightly larger disc $f=e^g$ with a holomorphic $g$, by [[ana.conformal.star]]. By [[ana.complex.cauchy-formula]] $g(0)$ is the mean of $g$ on the circle. Take real parts.
+
+  *Step 2.* Part (a) holds. Let $F(z)=f(z)\prod_k\frac{R^2-\bar a_kz}{R(z-a_k)}$. It has no zeros on a slightly larger disc, since $R^2-\bar a_kz=0$ only for $|z|=\frac{R^2}{|a_k|}>R$. For $|z|=R$ we have $|R^2-\bar a_kz|=|z||\bar z-\bar a_k|=R|z-a_k|$, so $|F|=|f|$. And $|F(0)|=|f(0)|\prod\frac R{|a_k|}$. Use the first step for $F$.
+
+  *Step 3.* Part (b) holds. Let $n(r)$ be the number in question. Choose $R$ with $2r\le R\le3r+1$ such that no zero has the absolute value $R$. Each zero with $|a_k|\le r$ contributes at least $\ln2$ in (a). So
+  $$n(r)\ln2\le\ln C+cR^\rho-\ln|f(0)|\le\ln C+c(3r+1)^\rho-\ln|f(0)|.\qquad$$
+  The right side is at most a constant times $1+r^\rho$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.jensen
+requires:
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find a logarithm of a function without zeros.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Take the mean over the circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds if there are no zeros.
+  title: Without zeros
+- id: s2
+  output: Part (a) holds.
+  title: With zeros
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The number of zeros
+  after:
+  - s2

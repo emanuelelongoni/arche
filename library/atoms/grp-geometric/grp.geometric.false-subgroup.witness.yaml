@@ -1,0 +1,32 @@
+id: grp.geometric.false-subgroup.witness
+kind: witness
+cluster: grp-geometric
+status: draft
+title: A shortcut through the Heisenberg group
+gist: In a group of matrices the powers of a central element can be reached much faster with the help of other elements.
+body: |-
+  Let $G$ be the group of all matrices $\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}$ with integers $a,b,c$. Let $x$ be the one with $a=1$ and $b=c=0$, let $y$ be the one with $b=1$ and $a=c=0$, and let $z$ be the one with $c=1$ and $a=b=0$. One computes for $n\ge1$
+  $$x^ny^nx^{-n}y^{-n}=z^{n^2}.$$
+  For $n=1$ this shows that $x$ and $y$ generate $z$. As every element is $y^bx^az^c$, they generate $G$. In $G$ the element $z^{n^2}$ has a length of at most $4n$. In the subgroup $H=\langle z\rangle$, with the generator $z$, it has the length $n^2$. There is no $C$ with $n^2\le4Cn$ for all $n$.
+
+  *What is true*
+
+  One direction always holds: $|h|_S\le C|h|_T$, because the generators of $H$ are products of generators of $G$. The claim itself holds for subgroups of finite index [[grp.geometric.finite-index]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.geometric.false-subgroup
+requires:
+- atom: grp.geometric.false-subgroup
+  capability: read
+  reason: Test the claim on a central subgroup.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Geometric/Shortcut.lean
+  declaration: Arche.Lessons.Geometric.Shortcut.shortcut
+  scope: Uses the three integer matrix entries to prove generation, the commutator shortcut and exact intrinsic
+    length in the cyclic subgroup, ruling out every real comparison constant. The automatic opposite inequality
+    is a separate lemma, and the cited finite-index case is treated separately.

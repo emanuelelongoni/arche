@@ -1,0 +1,41 @@
+id: comb.count.binomial-theorem.proof-by-choosing
+kind: proof
+cluster: comb-counting
+status: draft
+title: One summand from each factor
+gist: A product of sums is the sum over all choices of summands.
+body: |-
+  *The idea*
+
+  When $(x+y)(x+y)\cdots(x+y)$ is multiplied out, each term arises by picking $x$ or $y$ from every factor. The terms with $k$ factors $x$ correspond to the subsets with $k$ elements of the set of factors.
+
+  *The argument*
+
+  *Step 1.* The formula holds. By the distributive law $(x+y)^n$ is the sum, over all subsets $S$ of $\{1,\ldots,n\}$, of the product in which the factor number $i$ contributes $x$ if $i\in S$ and $y$ otherwise. Since $x$ and $y$ commute, this product is $x^{|S|}y^{n-|S|}$. There are $\binom nk$ sets $S$ with $|S|=k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.binomial-theorem
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Count the choices that give the same product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Multiply out
+hypotheses:
+- hypothesis: $xy=yx$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Binomial.lean
+  declaration: Arche.Lessons.Counting.Binomial.choosing
+  scope: Expand the power of a sum of commuting ring elements over subsets of factors and group equal products by
+    subset size.

@@ -1,0 +1,18 @@
+id: logic.diagonal.simple-set
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: A listable set with a very thin complement
+gist: There is a listable set whose complement is infinite but contains no infinite listable set.
+body: |-
+  There is a listable set $S\subseteq\mathbb N$ such that $\mathbb N\setminus S$ is infinite and every infinite listable set meets $S$.
+
+  Such a set, called *simple*, is not decidable.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know listable sets.

@@ -1,0 +1,56 @@
+id: ring.dimension.going-down.proof
+kind: proof
+cluster: ring-dimension
+status: draft
+title: Minimal polynomials with coefficients in the prime ideal
+gist: Elements of the ideal generated above have minimal polynomials with coefficients below, and this keeps the
+  prime ideal from growing.
+body: |-
+  *The idea*
+
+  One needs a prime ideal of $B$ that contains $PB$ and avoids both $A\setminus P$ and $B\setminus Q'$.
+
+  *The argument*
+
+  Let $K$ be the field of fractions of $A$.
+
+  *Step 1.* If $y\in PB$, the minimal polynomial of $y$ over $K$ is $X^n+u_1X^{n-1}+\cdots+u_n$ with all $u_i\in P$. There is a ring $B'\subseteq B$ that is a finitely generated $A$-module and satisfies $y\in PB'$. Then $yB'\subseteq PB'$. Writing multiplication by $y$ with generators of $B'$, the determinant gives an equation $y^m+c_1y^{m-1}+\cdots+c_m=0$ with $c_i\in P$. In a normal closure all conjugates of $y$ satisfy it too. Let $C$ be the integral closure of $A$ there, and let $Q_0$ be a prime ideal of $C$ with $Q_0\cap A=P$. For each conjugate $y_i$ the power $y_i^m$ lies in $PC\subseteq Q_0$, so $y_i\in Q_0$. The $u_i$ are, up to signs, sums of products of conjugates. So $u_i\in Q_0\cap K$. They are integral over $A$, so they lie in $A\cap Q_0=P$.
+
+  *Step 2.* If $x\in A$ and $xs\in PB$ for some $s\in B\setminus Q'$, then $x\in P$. We may assume $x\ne0$. Let $y=xs$ have the minimal polynomial of the first step. Then $s=\frac yx$ has the minimal polynomial with the coefficients $v_i=\frac{u_i}{x^i}$. As $s$ is integral over $A$ and $A$ is integrally closed, $v_i\in A$. If $x\notin P$, then $x^iv_i=u_i\in P$ gives $v_i\in P$ for all $i$. So $s^n\in PB\subseteq P'B\subseteq Q'$, a contradiction.
+
+  *Step 3.* The prime ideal $Q$ exists. Let $S$ be the multiplicative set of the products $xs$ with $x\in A\setminus P$ and $s\in B\setminus Q'$. By the second step $S\cap PB=\varnothing$. An ideal of $B$ that contains $PB$, does not meet $S$, and is as large as possible, is a prime ideal $Q$. We have $Q\subseteq Q'$ and $Q\cap A=P$.
+
+  *Step 4.* The heights agree. A chain below $Q'\cap A$ can be lifted from the top by the third step. So $\operatorname{ht}Q'\ge\operatorname{ht}(Q'\cap A)$. Different prime ideals in a chain of $B$ have different intersections with $A$ by [[ring.comm.going-up]], so the other inequality holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.dimension.going-down
+requires:
+- atom: ring.comm.going-up
+  capability: apply
+  reason: Find a prime ideal above a given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $y\in PB$, the minimal polynomial of $y$ over $K$ is $X^n+u_1X^{n-1}+\cdots+u_n$ with all $u_i\in P$.
+  title: Coefficients
+- id: s2
+  output: If $x\in A$ and $xs\in PB$ for some $s\in B\setminus Q'$, then $x\in P$.
+  title: The ideal does not grow
+  after:
+  - s1
+- id: s3
+  output: The prime ideal $Q$ exists.
+  title: The prime ideal
+  after:
+  - s2
+- id: s4
+  output: The heights agree.
+  title: Heights
+  after:
+  - s3

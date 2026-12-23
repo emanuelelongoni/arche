@@ -1,0 +1,24 @@
+id: grp.induction.clifford
+kind: statement
+cluster: grp-induction
+status: draft
+title: Restrict to a normal subgroup
+gist: Restricted to a normal subgroup, an irreducible representation contains one whole orbit of irreducible ones,
+  all equally often, and it is induced from the stabiliser of one of them.
+body: |-
+  (Clifford) Let $N$ be a normal subgroup of a finite group $G$ and $V$ an irreducible complex representation of $G$ with the character $\chi$. Let $\theta$ be the character of an irreducible subrepresentation of $\operatorname{Res}_NV$. For $g\in G$ let $\theta^g(y)=\theta(gyg^{-1})$, and let $T=\{g\in G:\theta^g=\theta\}$. Then $T$ is a subgroup with $N\le T$.
+
+  (a) If $\theta_1,\ldots,\theta_t$ are the different characters $\theta^g$, then $t=[G:T]$ and $\operatorname{Res}\chi=e(\theta_1+\cdots+\theta_t)$ with an integer $e\ge1$.
+
+  (b) Let $V_\theta$ be the sum of all subrepresentations of $\operatorname{Res}_NV$ with the character $\theta$. Then $V_\theta$ is an irreducible representation of $T$, and $V\cong\operatorname{Ind}_T^GV_\theta$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced
+  capability: read
+  reason: Know induced representations.
+- atom: grp.extensions.complete-reducibility
+  capability: read
+  reason: Decompose representations.

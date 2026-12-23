@@ -1,0 +1,27 @@
+id: ana.pde.wave
+kind: statement
+cluster: ana-pde
+status: draft
+title: The vibrating string
+gist: Every solution of the wave equation in one dimension is composed of two waves that run with fixed speed in
+  opposite directions.
+body: |-
+  Let $c>0$, let $f:\mathbb R\to\mathbb R$ have a continuous second derivative and $g:\mathbb R\to\mathbb R$ a continuous first derivative.
+
+  (a) There is exactly one function $u(x,t)$ for $x\in\mathbb R$, $t\ge0$ with continuous partial derivatives up to the second order, $u_{tt}=c^2u_{xx}$, $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$. It is
+  $$u(x,t)=\frac{f(x+ct)+f(x-ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.$$
+  So $u(x,t)$ depends only on the values of $f$ and $g$ in $[x-ct,x+ct]$.
+
+  (b) If $\int_{\mathbb R}f'^2$ and $\int_{\mathbb R}g^2$ are finite, the energy $E(t)=\frac12\int_{\mathbb R}(u_t^2+c^2u_x^2)\,dx$ is finite and does not depend on $t$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-one
+  capability: read
+  reason: Know integrals and derivatives.
+relations:
+- relation: contrasts-with
+  target: ana.pde.heat-kernel
+  reason: Heat spreads at once over the whole space.

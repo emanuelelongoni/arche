@@ -1,0 +1,25 @@
+id: fld.galois.closure
+kind: statement
+cluster: fld-galois
+status: draft
+title: Algebraic closures exist and are unique
+gist: Every field lies in an algebraic extension in which every polynomial has a root, and there is only one up
+  to isomorphism.
+body: |-
+  An *algebraic closure* of a field $K$ is an extension $C/K$ in which every element is algebraic over $K$ and such that every nonconstant polynomial over $C$ has a root in $C$.
+
+  (a) Every field has an algebraic closure.
+
+  (b) If $C$ and $C'$ are algebraic closures of $K$, there is an isomorphism $C\to C'$ that fixes every element of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Know when a field is algebraically closed.
+relations:
+- relation: illuminates
+  target: ring.splitting.closures
+  reason: The assertions quoted there are proved here.

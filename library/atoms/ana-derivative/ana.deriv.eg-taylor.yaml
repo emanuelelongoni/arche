@@ -1,0 +1,41 @@
+id: ana.deriv.eg-taylor
+kind: example
+cluster: ana-derivative
+status: draft
+title: A square root and a sine
+gist: Two terms of a Taylor polynomial give several correct digits, and the error is known in advance.
+body: |-
+  *A square root*
+
+  Let $f(x)=\sqrt x$, $a=100$ and $x=102$. We have $f'(x)=\frac1{2\sqrt x}$ and $f''(x)=-\frac1{4x\sqrt x}$. With $n=1$,
+  $$\sqrt{102}=10+\frac2{20}-\frac12\cdot\frac{4}{4\xi\sqrt\xi},\qquad100<\xi<102.$$
+  The last term lies between $-\frac1{2000}$ and $0$. So $10.0995<\sqrt{102}<10.1$. In fact $\sqrt{102}=10.09950\ldots$
+
+  *The sine*
+
+  Let $f=\sin$, $a=0$ and $n=2$. Since $f(0)=0$, $f'(0)=1$, $f''(0)=0$ and $|f'''|\le1$, we get $|\sin x-x|\le\frac{|x|^3}6$ for all $x$. For $x=0.1$ the error of $\sin x\approx x$ is less than $0.0002$.
+
+  *The exponential function*
+
+  For $f(x)=e^x$ and $a=0$ all derivatives at $0$ are $1$, and the error is $\frac{e^\xi x^{n+1}}{(n+1)!}$. For fixed $x$ it tends to $0$ as $n\to\infty$. So $e^x=\sum_{k\ge0}\frac{x^k}{k!}$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.taylor
+  capability: read
+  reason: Know the form of the error.
+parts:
+- id: a-square-root
+  title: A square root
+- id: the-sine
+  title: The sine
+- id: the-exponential-function
+  title: The exponential function
+lean:
+  path: lean/Arche/Lessons/Derivatives/Taylor.lean
+  declaration: Arche.Lessons.Derivatives.Taylor.examples
+  scope: Applies the remainder formula to the square root, sine and exponential, including the displayed numerical
+    bounds and decimal prefix. Bounds the exponential error by a constant times a factorial term tending to zero
+    and proves the series sum.

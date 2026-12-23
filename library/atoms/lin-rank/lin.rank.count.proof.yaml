@@ -1,0 +1,74 @@
+id: lin.rank.count.proof
+kind: proof
+cluster: lin-rank
+status: draft
+title: First the image, then a map onto it
+gist: Both choices are counted by lists of independent vectors.
+body: |-
+  *The idea*
+
+  A matrix of rank $r$ is determined by its image, a subspace $U$ of dimension $r$ in $K^m$, together with a linear map from $K^n$ onto $U$. The number of maps is the same for every $U$.
+
+  *The argument*
+
+  *Step 1.* In a space of dimension $d$ there are $\prod_{i=0}^{r-1}(q^d-q^i)$ lists of $r$ independent vectors. When $i$ independent vectors are chosen, the next one can be any vector outside their span, which has $q^i$ elements.
+
+  *Step 2.* The space $K^m$ has $\prod_{i=0}^{r-1}\frac{q^m-q^i}{q^r-q^i}$ subspaces of dimension $r$. Every list of $r$ independent vectors spans one subspace, and each subspace is spanned by as many lists as it has ordered bases. By the first step these numbers are $\prod(q^m-q^i)$ and $\prod(q^r-q^i)$.
+
+  *Step 3.* For each subspace $U$ of dimension $r$, there are $\prod_{i=0}^{r-1}(q^n-q^i)$ linear maps from $K^n$ onto $U$. In a basis of $U$ such a map is an $r$ by $n$ matrix of rank $r$. By [[lin.rank.row-is-column]] these are the matrices whose $r$ rows in $K^n$ are independent, and the first step counts them.
+
+  *Step 4.* The number of matrices of rank $r$ is the product of the numbers in the second and third steps. Each matrix of rank $r$ gives its image $U$ and a map onto $U$, and each such pair gives a matrix. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.count
+requires:
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Recognise the matrices of rank $r$ with $r$ rows by their independent rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a space of dimension $d$ there are $\prod_{i=0}^{r-1}(q^d-q^i)$ lists of $r$ independent vectors.
+  title: Count independent lists
+- id: s2
+  output: The space $K^m$ has $\prod_{i=0}^{r-1}\frac{q^m-q^i}{q^r-q^i}$ subspaces of dimension $r$.
+  title: Count the possible images
+  after:
+  - s1
+- id: s3
+  output: For each subspace $U$ of dimension $r$, there are $\prod_{i=0}^{r-1}(q^n-q^i)$ linear maps from $K^n$
+    onto $U$.
+  title: Count the maps onto one image
+  after:
+  - s1
+- id: s4
+  output: The number of matrices of rank $r$ is the product of the numbers in the second and third steps.
+  title: Multiply
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $K$ has $q$ elements.
+  used_in:
+  - s1
+- hypothesis: $r\le\min(m,n)$.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: Independent vectors are chosen one after another.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rank/Count.lean
+  declaration: Arche.Lessons.Rank.Count.count
+  scope: Successive choices outside the span count independent lists, and grouping full-column-rank maps by image
+    counts subspaces via their ordered bases. Independent rows count surjections onto each image, yielding the rational
+    product, with the binary two-by-two example in binary.

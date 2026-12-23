@@ -1,0 +1,40 @@
+id: logic.forcing.suslin.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Rectangles beside the diagonal
+gist: Choose intervals that avoid all earlier middle points, and split each of them at its middle point into the
+  sides of a rectangle.
+body: |-
+  *The idea*
+
+  (Kurepa) Chain conditions for a space can fail for its square. A Suslin line would be such a space, but Martin's axiom forbids this.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We choose $a_\alpha<b_\alpha<c_\alpha$ for $\alpha<\omega_1$ such that the open interval $(a_\alpha,c_\alpha)$ contains no $b_\xi$ with $\xi<\alpha$. This is possible: the set of the $b_\xi$ with $\xi<\alpha$ is countable, so there is a nonempty open interval that does not meet it, and as $L$ is dense, one can choose $a_\alpha<b_\alpha<c_\alpha$ in it. Let $R_\alpha=(a_\alpha,b_\alpha)\times(b_\alpha,c_\alpha)$. For $\xi<\alpha$ we have $b_\xi\le a_\alpha$ or $b_\xi\ge c_\alpha$. In the first case $(a_\xi,b_\xi)$ and $(a_\alpha,b_\alpha)$ are disjoint, in the second case $(b_\xi,c_\xi)$ and $(b_\alpha,c_\alpha)$. So $R_\xi\cap R_\alpha=\emptyset$.
+
+  *Step 2.* Part (b) holds. Let $P$ be the set of the nonempty open intervals of $L$, ordered by inclusion. Two of them are compatible if they meet, since the intersection is then again a nonempty open interval. By assumption $P$ satisfies the ccc. By [[logic.forcing.linked]] $P\times P$ satisfies it. So by (a) there is a countable set as claimed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.suslin
+requires:
+- atom: logic.forcing.linked
+  capability: apply
+  reason: Transfer the chain condition to the square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Many rectangles
+- id: s2
+  output: Part (b) holds.
+  title: Conclusion
+  after:
+  - s1

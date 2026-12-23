@@ -1,0 +1,62 @@
+id: ana.measure.generator.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: The smallest system is closed under intersections
+gist: First intersect with members of the generator, then with arbitrary members, and each time the good sets form
+  such a system.
+body: |-
+  *The idea*
+
+  A system $\mathcal D$ as in (a) lacks only one thing: intersections of its members. For the smallest such system this comes for free.
+
+  *The argument*
+
+  Call a system as in (a) *good*. Intersections of good systems are good. So there is a smallest good system $\mathcal D_0$. We show the claim for it.
+
+  *Step 1.* $\mathcal D_0$ is closed under intersections of two sets. For $E\subseteq X$ let $\mathcal D_E$ be the set of all $A\in\mathcal D_0$ with $A\cap E\in\mathcal D_0$. For $E\in\mathcal D_0$ this system is closed under the two operations, because $(B\setminus A)\cap E=(B\cap E)\setminus(A\cap E)$ and $(\bigcup A_n)\cap E=\bigcup(A_n\cap E)$. If $E\in\mathcal E$, it contains $\mathcal E$. So it is good and equal to $\mathcal D_0$. This says that $A\cap E\in\mathcal D_0$ for $A\in\mathcal D_0$ and $E\in\mathcal E$. So for every $E\in\mathcal D_0$ the system $\mathcal D_E$ contains $\mathcal E$. So it is good too and equal to $\mathcal D_0$.
+
+  *Step 2.* Part (a) holds. As $X\in\mathcal D_0$, complements are differences. With complements and intersections $\mathcal D_0$ contains finite unions. A countable union is the union of the increasing finite unions. So $\sigma(\mathcal E)\subseteq\mathcal D_0\subseteq\mathcal D$.
+
+  *Step 3.* Part (b) holds. Let $\mathcal D$ be the set of all $A\in\sigma(\mathcal E)$ on which both measures agree. It contains $\mathcal E$. It is closed under differences, because the measures are finite, and under increasing unions by [[ana.measure.continuity]]. So (a) gives $\mathcal D=\sigma(\mathcal E)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.generator
+requires:
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Pass to the limit for increasing sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathcal D_0$ is closed under intersections of two sets.
+  title: Intersections
+- id: s2
+  output: Part (a) holds.
+  title: The whole system
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two measures
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mathcal E$ is closed under intersections.
+  used_in:
+  - s1
+- hypothesis: The measures are finite.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Generator.lean
+  declaration: Arche.Lessons.MeasureTheory.Generator.both
+  scope: Two applications of the intersection class argument give binary intersections in the least good system.
+    Complements and increasing finite unions give the generated sigma algebra, then the agreement class proves finite
+    measure uniqueness.

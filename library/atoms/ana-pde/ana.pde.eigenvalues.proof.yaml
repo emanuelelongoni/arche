@@ -1,0 +1,44 @@
+id: ana.pde.eigenvalues.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: Integrate against the known functions
+gist: Other solutions would be orthogonal to all products of sines, and only zero is.
+body: |-
+  *The idea*
+
+  One checks $-\Delta e_k=\lambda_ke_k$. If $u$ is another solution, integrate $u\,\Delta e_k$ by parts twice.
+
+  *The argument*
+
+  *Step 1.* If $w$ is continuous on $\overline Q$, zero on $\partial Q$, and $\int_Qwe_k=0$ for all $k$, then $w=0$. Let $n=1$. Extend $w$ to an odd function on $[-L_1,L_1]$ and then with the period $2L_1$. This function is continuous, since $w(0)=w(L_1)=0$. The products with cosines have the integral $0$, because the function is odd, and those with sines by assumption. So all its Fourier coefficients are $0$, and $w=0$ by [[ana.fourier.unique]]. For $n>1$ fix $k_2,\ldots,k_n$. The function $x_1\mapsto\int w(x)\prod_{i\ge2}\sin\frac{k_i\pi x_i}{L_i}\,dx_2\cdots dx_n$ is $0$ by the case $n=1$. Now fix $x_1$ and use induction.
+
+  *Step 2.* Part (a) holds. Each $e_k$ is a solution for $\lambda_k$. Let $u$ be a solution for $\lambda$. Integration by parts in each variable gives $\lambda\int ue_k=-\int(\Delta u)e_k=-\int u\,\Delta e_k=\lambda_k\int ue_k$, since $u$ and $e_k$ are $0$ on the border. So $\int ue_k=0$ if $\lambda_k\ne\lambda$. Only finitely many $k$ have $\lambda_k=\lambda$. The functions $e_k$ are orthogonal to each other. So one can subtract a combination of these finitely many $e_k$ such that the rest $w$ is orthogonal to all $e_k$. By the first step $w=0$.
+
+  *Step 3.* Part (b) holds. Let $G(s)$ be the set of all $y\in\mathbb R^n$ with $y_i\ge0$ and $\pi^2\sum\frac{y_i^2}{L_i^2}\le s^2$. Its volume is $V(s)=2^{-n}v_n\prod\frac{L_is}\pi=\frac{v_nL_1\cdots L_n}{(2\pi)^n}s^n$. To each $k$ with $\lambda_k\le\lambda$ belongs the cube $\prod[k_i-1,k_i]\subseteq G(\sqrt\lambda)$. So $N(\lambda)\le V(\sqrt\lambda)$. Let $D=\pi\sqrt{\sum L_i^{-2}}$ and $\sqrt\lambda\ge D$, which holds for all large $\lambda$. If $y\in G(\sqrt\lambda-D)$ and all $y_i>0$, round all $y_i$ up to integers $k_i$. By the triangle inequality $\sqrt{\lambda_k}\le\sqrt\lambda$. So these cubes cover $G(\sqrt\lambda-D)$ up to a set of volume $0$, and $N(\lambda)\ge V(\sqrt\lambda-D)$. Divide by $\lambda^{n/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.eigenvalues
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Show that a function orthogonal to all sines is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w$ is continuous on $\overline Q$, zero on $\partial Q$, and $\int_Qwe_k=0$ for all $k$, then $w=0$.
+  title: Orthogonal to all sines
+- id: s2
+  output: Part (a) holds.
+  title: The eigenvalues
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Counting

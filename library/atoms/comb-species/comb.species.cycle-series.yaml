@@ -1,0 +1,25 @@
+id: comb.species.cycle-series
+kind: definition
+cluster: comb-species
+status: draft
+title: The cycle index series
+gist: The cycle index series counts the structures that each permutation fixes, and so also the structures without
+  labels.
+body: |-
+  Let $F$ be a species. For a permutation $\sigma$ of $\{1,\ldots,n\}$ let $\sigma_i$ be the number of its cycles of length $i$, and let $\operatorname{fix}F[\sigma]$ be the number of structures $a\in F[\{1,\ldots,n\}]$ with $F[\sigma](a)=a$. The *cycle index series* of $F$ is
+  $$Z_F(p_1,p_2,\ldots)=\sum_{n\ge0}\frac1{n!}\sum_{\sigma\in S_n}\operatorname{fix}F[\sigma]\,p_1^{\sigma_1}p_2^{\sigma_2}\cdots$$
+
+  The number $\operatorname{fix}F[\sigma]$ depends only on the cycle type of $\sigma$.
+
+  An *unlabelled* structure is a class of structures on $\{1,\ldots,n\}$ under the transports $F[\sigma]$, $\sigma\in S_n$. Let $\tilde f_n$ be their number and $\widetilde F(x)=\sum\tilde f_nx^n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: Know species and the transport of structures.
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: Compare with the polynomial of one group action.

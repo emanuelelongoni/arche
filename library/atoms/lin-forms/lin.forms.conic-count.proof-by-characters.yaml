@@ -1,0 +1,61 @@
+id: lin.forms.conic-count.proof-by-characters
+kind: proof
+cluster: lin-forms
+status: draft
+title: Counting square roots with signs
+gist: The number of square roots of an element is one plus a sign, and a sum of signs can be evaluated.
+body: |-
+  *The idea*
+
+  Let $\eta(u)$ be $1$ for a nonzero square, $-1$ for a nonsquare and $0$ for $u=0$. The equation $x^2=u$ has $1+\eta(u)$ solutions. Write the count as a sum over $u=ax^2$.
+
+  *The argument*
+
+  The nonzero squares form a subgroup of index $2$ in the group of nonzero elements. So $\eta(uv)=\eta(u)\eta(v)$ for all $u$ and $v$, and $\sum_{u\in K}\eta(u)=0$. Also $\eta(1/u)=\eta(u)$ for $u\ne0$.
+
+  *Step 1.* The number of solutions is $N=s+\eta(ab)\sum_{u\in K}\eta(u)\eta(c-u)$. For given $u$ there are $1+\eta(u/a)$ values $x$ with $ax^2=u$ and $1+\eta((c-u)/b)$ values $y$ with $by^2=c-u$. Multiply and add over $u$. The two sums with a single factor $\eta$ are $0$.
+
+  *Step 2.* We have $\sum_u\eta(u)\eta(c-u)=-\eta(-1)$. The term for $u=0$ is $0$. For $u\ne0$ we have $u(c-u)=u^2(c/u-1)$, so the term is $\eta(c/u-1)$. As $u$ runs through the nonzero elements, $c/u-1$ runs through all elements except $-1$. The sum over all elements is $0$.
+
+  *Step 3.* We have $N=s-\eta(-ab)$. This follows from the first two steps, since $\eta(ab)\eta(-1)=\eta(-ab)$. It is $s-1$ if $-ab$ is a square and $s+1$ if not. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.conic-count
+requires:
+- atom: lin.forms.conic-count
+  capability: read
+  reason: Know what is to be counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of solutions is $N=s+\eta(ab)\sum_{u\in K}\eta(u)\eta(c-u)$.
+  title: Write the count with signs
+- id: s2
+  output: We have $\sum_u\eta(u)\eta(c-u)=-\eta(-1)$.
+  title: A sum of signs
+- id: s3
+  output: We have $N=s-\eta(-ab)$.
+  title: Conclude
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is finite with an odd number of elements.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a$, $b$ and $c$ are not $0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Forms/Conics.lean
+  declaration: Arche.Lessons.Forms.Conics.characters
+  scope: Counts pairs by the fibres over ax² using quadraticChar and the square-root count, then sums by u ↦ c/u
+    − 1 with zero removed. Both square cases are explicit.

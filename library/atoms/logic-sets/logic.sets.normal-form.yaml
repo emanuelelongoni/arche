@@ -1,0 +1,18 @@
+id: logic.sets.normal-form
+kind: statement
+cluster: logic-sets
+status: draft
+title: Cantor's normal form
+gist: Every ordinal can be written in base ω, with finitely many digits.
+body: |-
+  For every ordinal $\alpha>0$ there are exactly one $k\ge1$, exactly one sequence of ordinals $\beta_1>\beta_2>\cdots>\beta_k$ and exactly one sequence of positive integers $c_1,\ldots,c_k$ with
+  $$\alpha=\omega^{\beta_1}c_1+\omega^{\beta_2}c_2+\cdots+\omega^{\beta_k}c_k.$$
+  Of two different normal forms compare the first place where they differ. There the larger ordinal has a larger exponent, or the same exponent and a larger factor, or it still has a member while the other one has ended.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.arithmetic
+  capability: read
+  reason: Know powers of ordinals.

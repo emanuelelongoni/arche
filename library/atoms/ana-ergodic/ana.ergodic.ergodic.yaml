@@ -1,0 +1,22 @@
+id: ana.ergodic.ergodic
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Forms of ergodicity
+gist: A map mixes the space on average exactly if no quantity except the constants is conserved.
+body: |-
+  Let $T$ preserve $\mu$ with $\mu(X)=1$. The following are equivalent.
+
+  (a) $T$ is ergodic.
+
+  (b) If $f\in L^2(\mu)$ and $f\circ T=f$ almost everywhere, then $f$ is constant almost everywhere.
+
+  (c) For all measurable $A,B$ we have $\displaystyle\frac1n\sum_{i=0}^{n-1}\mu(T^{-i}A\cap B)\to\mu(A)\mu(B)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Know the pointwise ergodic theorem.

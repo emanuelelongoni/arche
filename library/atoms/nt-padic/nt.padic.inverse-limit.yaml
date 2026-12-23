@@ -1,0 +1,25 @@
+id: nt.padic.inverse-limit
+kind: statement
+cluster: nt-padic
+status: draft
+title: A p-adic integer is a system of remainders
+gist: To know a p-adic integer is to know its remainders modulo all powers of p.
+body: |-
+  Let $p$ be a prime.
+
+  (a) For $x\in\mathbb Z_p$ and $n\ge0$ there is exactly one integer $r_n$ with $0\le r_n<p^n$ and $x\equiv r_n\pmod{p^n}$. The numbers $r_n$ satisfy $r_{n+1}\equiv r_n\pmod{p^n}$.
+
+  (b) Conversely, for every sequence of integers with $0\le r_n<p^n$ and $r_{n+1}\equiv r_n\pmod{p^n}$ there is exactly one $x\in\mathbb Z_p$ with $x\equiv r_n\pmod{p^n}$ for all $n$. So $\mathbb Z_p$ is isomorphic to the ring of compatible systems of remainders in [[ring.residues.tower]].
+
+  (c) The space $\mathbb Z_p$ is compact: every sequence in $\mathbb Z_p$ has a subsequence that converges in $\mathbb Z_p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the ring of p-adic integers.
+- atom: ring.residues.tower
+  capability: read
+  reason: Know compatible systems of remainders.

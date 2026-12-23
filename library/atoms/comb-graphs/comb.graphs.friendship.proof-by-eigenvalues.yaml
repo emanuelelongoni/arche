@@ -1,0 +1,58 @@
+id: comb.graphs.friendship.proof-by-eigenvalues
+kind: proof
+cluster: comb-graphs
+status: draft
+title: The trace must be zero
+gist: The adjacency matrix has only three eigenvalues, and their sum cannot vanish.
+body: |-
+  *The idea*
+
+  The entries of $A^2$ count common neighbours, so the condition says exactly what $A^2$ is. This gives the eigenvalues of $A$. Their sum is the trace, which is $0$.
+
+  *The argument*
+
+  Suppose no vertex is a neighbour of all others. By [[comb.graphs.friendship.regular]] all degrees are equal to some $d\ge3$. Let $A$ be the matrix with $A_{xy}=1$ if $xy$ is an edge and $A_{xy}=0$ otherwise.
+
+  *Step 1.* We have $A^2=(d-1)I+J$, where all entries of $J$ are $1$. The entry of $A^2$ at $(x,y)$ is the number of common neighbours of $x$ and $y$, which is $d$ for $x=y$ and $1$ otherwise.
+
+  *Step 2.* $A$ has the eigenvalue $d$ with the vector $(1,\ldots,1)$, and all other eigenvalues are $\sqrt{d-1}$ or $-\sqrt{d-1}$. By [[lin.spectral.real-spectral]] the symmetric matrix $A$ has an orthonormal basis of eigenvectors, and one can choose $(1,\ldots,1)$, divided by its length, as one of them, because $A$ maps its orthogonal complement to itself. On this complement $J$ is $0$, so $A^2=(d-1)I$.
+
+  *Step 3.* This is impossible. Let $\sqrt{d-1}$ occur $a$ times and $-\sqrt{d-1}$ occur $b$ times. The trace of $A$ is $0$, so $d+(a-b)\sqrt{d-1}=0$. Hence $\sqrt{d-1}$ is rational, and so it is an integer $s$. It divides $d=s^2+1$, so $s=1$ and $d=2$. But $d\ge3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.friendship
+requires:
+- atom: comb.graphs.friendship.regular
+  capability: apply
+  reason: Reduce to a graph with equal degrees.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise a symmetric matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $A^2=(d-1)I+J$, where all entries of $J$ are $1$.
+  title: The square of the matrix
+- id: s2
+  output: $A$ has the eigenvalue $d$ with the vector $(1,\ldots,1)$, and all other eigenvalues are $\sqrt{d-1}$
+    or $-\sqrt{d-1}$.
+  title: The eigenvalues
+  after:
+  - s1
+- id: s3
+  output: This is impossible.
+  title: The trace
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Friendship.lean
+  declaration: Arche.Lessons.Graphs.Friendship.byEigenvalues
+  scope: The adjacency square determines the two remaining eigenvalues after the constant direction, whose multiplicity
+    is counted by the trace of the all-ones matrix in the eigenbasis. The zero trace and integral square root force
+    a universal vertex, with the other vertices paired into triangles.

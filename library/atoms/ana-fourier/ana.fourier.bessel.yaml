@@ -1,0 +1,24 @@
+id: ana.fourier.bessel
+kind: statement
+cluster: ana-fourier
+status: draft
+title: The best approximation by waves
+gist: The waves are orthonormal, so the Fourier coefficients give the best approximation in the mean.
+body: |-
+  Let $f$ be continuous and periodic.
+
+  (a) $\langle e_n,e_m\rangle$ is $1$ for $n=m$ and $0$ otherwise.
+
+  (b) For all complex numbers $c_{-N},\ldots,c_N$
+  $$\Bigl\|f-\sum_{n=-N}^Nc_ne_n\Bigr\|^2=\|f\|^2-\sum_{n=-N}^N|\hat f(n)|^2+\sum_{n=-N}^N|c_n-\hat f(n)|^2.$$
+  So among all these sums $S_Nf$ has the least distance from $f$ in the mean square.
+
+  (c) $\displaystyle\sum_{n\in\mathbb Z}|\hat f(n)|^2\le\|f\|^2$. In particular $\hat f(n)\to0$ for $|n|\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients and partial sums.

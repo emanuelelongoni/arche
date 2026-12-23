@@ -1,0 +1,55 @@
+id: fld.galois.artin.proof-by-orbits
+kind: proof
+cluster: fld-galois
+status: draft
+title: The roots of a polynomial are an orbit
+gist: Every element is a root of a separable polynomial of small degree, and one element generates the field.
+body: |-
+  *The idea*
+
+  Let $G$ move an element $\alpha$ around. The polynomial with the orbit of $\alpha$ as its roots does not change under $G$. So its coefficients are in $K$.
+
+  *The argument*
+
+  Let $n=|G|$.
+
+  *Step 1.* Every $\alpha\in L$ is separable over $K$, and its minimal polynomial has a degree of at most $n$. Let $\alpha_1,\ldots,\alpha_r$ be the different elements among all $\sigma(\alpha)$. Then $f=(x-\alpha_1)\cdots(x-\alpha_r)$ is sent to itself by every $\sigma\in G$, because $\sigma$ permutes the $\alpha_i$. So $f$ has coefficients in $K$. It has $\alpha$ as a root and no multiple roots, and $r\le n$.
+
+  *Step 2.* $[L:K]\le n$ and $L=K(\alpha)$ for some $\alpha$. Choose $\alpha\in L$ with the greatest degree over $K$. Let $\beta\in L$. The extension $K(\alpha,\beta)/K$ is finite, and its elements are separable by the first step. By [[fld.galois.primitive.proof-by-exceptions]] $K(\alpha,\beta)=K(\gamma)$ for some $\gamma$. The degree of $\gamma$ is not greater than the one of $\alpha$. So $K(\alpha,\beta)=K(\alpha)$ and $\beta\in K(\alpha)$.
+
+  *Step 3.* $[L:K]=n$ and $\operatorname{Aut}(L/K)=G$. An automorphism that fixes $K$ is determined by the image of $\alpha$, which is one of at most $[L:K]$ roots of the minimal polynomial. So $n\le|\operatorname{Aut}(L/K)|\le[L:K]\le n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.artin
+requires:
+- atom: fld.galois.primitive.proof-by-exceptions
+  capability: apply
+  reason: Generate finite extensions by one element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $\alpha\in L$ is separable over $K$, and its minimal polynomial has a degree of at most $n$.
+  title: Minimal polynomials
+- id: s2
+  output: $[L:K]\le n$ and $L=K(\alpha)$ for some $\alpha$.
+  title: The degree is not larger
+  after:
+  - s1
+- id: s3
+  output: $[L:K]=n$ and $\operatorname{Aut}(L/K)=G$.
+  title: Equality
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Galois/Artin.lean
+  declaration: Arche.Lessons.Galois.Artin.orbits
+  scope: The orbit polynomial bounds separable degrees, and maximality with the cited primitive element theorem
+    gives a generator. Counting its possible images proves the degree formula and bijectivity onto the automorphism
+    group.

@@ -1,0 +1,33 @@
+id: grp.symmetric.false-modular.witness
+kind: witness
+cluster: grp-symmetric
+status: draft
+title: Three points modulo three
+gist: If three is zero, the vector with three equal coordinates has the sum zero.
+body: |-
+  Let $K=\mathbb F_3$ and $\lambda=(2,1)$. By [[grp.symmetric.specht]] $S^\lambda$ is the space of all $(x_1,x_2,x_3)\in K^3$ with $x_1+x_2+x_3=0$, and $S_3$ exchanges the coordinates. Its dimension is $2$. It contains the vector $(1,1,1)$, which is fixed by $S_3$. So the line through this vector is mapped to itself, and $S^\lambda$ is not irreducible.
+
+  *What is true*
+
+  The claim holds if the characteristic is $0$ or larger than $n$. In general $S^\lambda\cap(S^\lambda)^\perp$ is the only maximal submodule of $S^\lambda$, if it is not the whole of $S^\lambda$. This follows from James's theorem. The quotients that are not $0$ are all irreducible representations in this characteristic.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: grp.symmetric.false-modular
+requires:
+- atom: grp.symmetric.false-modular
+  capability: read
+  reason: Test the claim for a small group.
+- atom: grp.symmetric.specht
+  capability: apply
+  reason: Describe the module of the partition (2,1).
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Symmetric/FalseModular.lean
+  declaration: Arche.Lessons.Symmetric.FalseModular.reducible
+  scope: In the sum-zero model of the (2,1) Specht module from grp.symmetric.specht, computes dimension two and
+    exhibits the proper nonzero fixed line over the field of three elements. The model identification and the general
+    modular classification in the closing remarks are outside this certificate.

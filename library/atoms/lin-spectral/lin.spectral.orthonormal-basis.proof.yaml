@@ -1,0 +1,58 @@
+id: lin.spectral.orthonormal-basis.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Subtracting the shadow
+gist: Taking away the components along the vectors one has leaves a vector perpendicular to all of them.
+body: |-
+  *The idea*
+
+  If a vector $v$ is not a combination of $e_1,\ldots,e_k$, take away its components along them. What is left is not zero and is perpendicular to each of them.
+
+  *The argument*
+
+  *Step 1.* If $e_1,\ldots,e_k$ is an orthonormal list that does not span $V$, there is a unit vector perpendicular to every $e_i$. Choose $v$ outside the span and put $w=v-\sum_i\langle v,e_i\rangle e_i$. Then $w\ne0$, and $\langle w,e_j\rangle=\langle v,e_j\rangle-\langle v,e_j\rangle=0$. Divide $w$ by its length.
+
+  *Step 2.* Every orthonormal list extends to an orthonormal basis. An orthonormal list is independent, because taking the inner product of $\sum c_ie_i=0$ with $e_j$ gives $c_j=0$. So a list has at most $\dim V$ members. Add vectors by the first step until the list spans $V$.
+
+  *Step 3.* For every subspace $U$ we have $V=U\oplus U^\perp$ and $(U^\perp)^\perp=U$. Take an orthonormal basis $e_1,\ldots,e_k$ of $U$ and extend it to an orthonormal basis $e_1,\ldots,e_n$ of $V$. The vector $v=\sum c_ie_i$ lies in $U^\perp$ exactly when $c_1=\cdots=c_k=0$. So $U^\perp$ is the span of $e_{k+1},\ldots,e_n$. The same argument applied to $U^\perp$ gives back the span of $e_1,\ldots,e_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.orthonormal-basis
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Know what is to be constructed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $e_1,\ldots,e_k$ is an orthonormal list that does not span $V$, there is a unit vector perpendicular
+    to every $e_i$.
+  title: One more vector
+- id: s2
+  output: Every orthonormal list extends to an orthonormal basis.
+  title: Complete the list
+  after:
+  - s1
+- id: s3
+  output: For every subspace $U$ we have $V=U\oplus U^\perp$ and $(U^\perp)^\perp=U$.
+  title: Split along a subspace
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/Basis.lean
+  declaration: Arche.Lessons.Spectral.Basis.extendList
+  scope: Subtracting the components and normalizing extends any finite orthonormal list until it spans. The companion
+    theorem complements splits the extended basis into complementary index sets to prove the direct sum, dimension
+    formula and double perpendicular.

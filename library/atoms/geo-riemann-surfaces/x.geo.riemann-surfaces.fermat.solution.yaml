@@ -1,0 +1,50 @@
+id: x.geo.riemann-surfaces.fermat.solution
+kind: solution
+cluster: geo-riemann-surfaces
+status: draft
+title: The Fermat curve has too many handles
+gist: Such functions would give a map from the sphere to a surface with forms of degree at least zero, which is
+  impossible.
+body: |-
+  *The answer*
+
+  Only for $n=2$, for instance $u=\frac{1-t^2}{1+t^2}$ and $v=\frac{2t}{1+t^2}$.
+
+  *The argument*
+
+  *Step 1.* Let $X$ be the Riemann surface of $x^n+y^n-1$. Then $k(X)=n(n-3)$. The polynomial $y^n-(1-x^n)$ is irreducible by Eisenstein's criterion, as $1-x$ divides $1-x^n$ exactly once. The function $x$ has the degree $n$. Over $a\in\mathbb C$ with $a^n\ne1$ there are $n$ points. If $a^n=1$, then $1-x^n$ has a simple zero at $a$, so one turn around $a$ multiplies $y$ by $e^{2\pi i/n}$. So there is one point with $e=n$. On a large circle $\frac yx$ is close to one of the $n$ different $n$-th roots of $-1$. So there are $n$ points over $\infty$. By [[geo.riemann-surfaces.canonical]]
+  $$k(X)=n\cdot(-2)+n(n-1)=n(n-3).$$
+
+  *Step 2.* For $n\ge3$ there are no such $u,v$. They would give a map $t\mapsto(u(t),v(t))$ from the sphere without a finite set to the curve. It extends to a holomorphic map $f:\widehat{\mathbb C}\to X$: near a missing point $t_0$ the function $u$ tends to a value $a$, so the images of a small punctured disc lie in one of the discs of $X$ over a neighbourhood of $a$, and the extension exists as in the theorem on removable singularities. The map is not constant, so it has a degree $\delta\ge1$. So $-2=k(\widehat{\mathbb C})=\delta n(n-3)+\sum(e_p-1)\ge0$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  In the same way there is no nonconstant holomorphic map from a compact Riemann surface to one of larger genus, if the genus of the first is at least $1$, or from the sphere to a surface of positive genus.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.riemann-surfaces.fermat
+requires:
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Compare the degrees of forms on the two surfaces.
+- atom: geo.riemann-surfaces.algebraic
+  capability: apply
+  reason: Obtain the surface of the equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $X$ be the Riemann surface of $x^n+y^n-1$.
+  title: The surface
+- id: s2
+  output: For $n\ge3$ there are no such $u,v$.
+  title: A map from the sphere
+  after:
+  - s1

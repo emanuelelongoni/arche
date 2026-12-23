@@ -1,0 +1,45 @@
+id: x.comb.probabilistic.progressions.solution
+kind: solution
+cluster: comb-probabilistic
+status: draft
+title: A progression meets few others
+gist: Each progression meets at most about kN others, while there are about N squared over 2k of them.
+body: |-
+  *The answer*
+
+  Colour at random and use the local lemma. The count of all progressions gives only about $2^{k/2}$.
+
+  *The argument*
+
+  *Step 1.* Each progression with $k$ terms in $\{1,\ldots,N\}$ has a common element with fewer than $2kN$ progressions, itself included. The difference of a progression is at most $\frac{N-1}{k-1}$. A number lies in at most $k\cdot\frac{N-1}{k-1}$ progressions, since the difference and the place in the progression determine it. So $k$ numbers meet at most $\frac{k^2(N-1)}{k-1}<2kN$, as $k\le2(k-1)$. If $N<k$ there are no progressions.
+
+  *Step 2.* The colouring exists. Let each number have one of two colours, independently with the probability $\frac12$. For a progression let $A$ be the event that it has only one colour. Then $P(A)=2^{1-k}$. The event is independent of all events formed from progressions that have no element in common with it. So in [[prob.finite.local-lemma]] we can take $d+1\le2kN$, and $e\cdot2^{1-k}\cdot2kN\le1$ by assumption.
+
+  *Step 3.* The simple count works only for much smaller $N$. The number of progressions is about $\frac{N^2}{2(k-1)}$. The mean number of those with one colour is less than $1$ only if $N$ is at most about $\sqrt{2(k-1)}\cdot2^{(k-1)/2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.comb.probabilistic.progressions
+requires:
+- atom: prob.finite.local-lemma
+  capability: apply
+  reason: Avoid all events of one colour at once.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each progression with $k$ terms in $\{1,\ldots,N\}$ has a common element with fewer than $2kN$ progressions,
+    itself included.
+  title: The dependencies
+- id: s2
+  output: The colouring exists.
+  title: The colouring
+  after:
+  - s1
+- id: s3
+  output: The simple count works only for much smaller $N$.
+  title: The comparison

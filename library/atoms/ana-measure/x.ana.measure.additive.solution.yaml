@@ -1,0 +1,40 @@
+id: x.ana.measure.additive.solution
+kind: solution
+cluster: ana-measure
+status: draft
+title: Bounded on a large set
+gist: The function is bounded on a set of positive measure, so also on the differences of its points.
+body: |-
+  *The answer*
+
+  On some interval around $0$ the function is bounded, and this is enough.
+
+  *The argument*
+
+  *Step 1.* There is an interval of positive length on which $f$ is bounded, so $f(x)=f(1)x$ for all $x$. The sets $A_n=\{x:|f(x)|\le n\}$ are Borel sets with the union $\mathbb R$. So some $A_n$ has positive measure. By [[ana.measure.steinhaus]] there is $\delta>0$ such that every $t$ with $|t|<\delta$ is $x-y$ with $x,y\in A_n$. So $|f(t)|=|f(x)-f(y)|\le2n$. Now [[ana.cont.additive]] gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ana.measure.additive
+requires:
+- atom: ana.measure.steinhaus
+  capability: apply
+  reason: Find an interval of differences.
+- atom: ana.cont.additive
+  capability: apply
+  reason: Conclude from boundedness on an interval.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an interval of positive length on which $f$ is bounded, so $f(x)=f(1)x$ for all $x$.
+  title: An interval on which f is bounded
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Additive.lean
+  declaration: Arche.Lessons.MeasureTheory.Additive.additive
+  scope: A positive-measure absolute sublevel set gives a bounded neighbourhood by Steinhaus. Local boundedness
+    gives continuity and hence real linearity, as in the cited additive-function result.

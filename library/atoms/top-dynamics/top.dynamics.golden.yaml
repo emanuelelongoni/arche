@@ -1,0 +1,23 @@
+id: top.dynamics.golden
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The golden mean shift
+gist: The sequences without two neighbouring ones are counted by Fibonacci numbers, and their entropy is the logarithm
+  of the golden ratio.
+body: |-
+  Let $X\subseteq\{0,1\}^{\mathbb N}$ be the set of all sequences without two neighbouring ones. Let $F_1=F_2=1$, $F_{n+1}=F_n+F_{n-1}$, and $\varphi=\frac{1+\sqrt5}2$.
+
+  (a) There are $F_{n+2}$ words of length $n$, and the entropy is $\ln\varphi$.
+
+  (b) The number of $x\in X$ with $\sigma^n(x)=x$ is $p_n=F_{n+1}+F_{n-1}=\varphi^n+\bigl(-\frac1\varphi\bigr)^n$, where $F_0=0$.
+
+  (c) The number of orbits with the least period $n$ is $\frac1n\sum_{d\mid n}\mu\bigl(\frac nd\bigr)p_d$, where $\mu$ is the Möbius function of number theory.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.entropy
+  capability: read
+  reason: Know the entropy of a set of sequences.

@@ -1,0 +1,18 @@
+id: geo.surfaces.polyhedra
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: The missing angles of a polyhedron
+gist: Add up at all corners what is missing to a full angle, and the sum depends only on the number of holes.
+body: |-
+  Let a closed surface be composed of finitely many plane triangles such that each side belongs to exactly two triangles. Let $V$, $E$, $F$ be the numbers of corners, sides and triangles after the sides have been glued. For a corner $p$ let $\delta(p)=2\pi-(\text{sum of all angles at }p)$. Then
+  $$\sum_p\delta(p)=2\pi\,(V-E+F).$$
+  For example the sum is $4\pi$ for the surface of a convex polyhedron.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.euler
+  capability: read
+  reason: Know the Euler characteristic.

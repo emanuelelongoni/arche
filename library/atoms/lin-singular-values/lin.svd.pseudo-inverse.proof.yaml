@@ -1,0 +1,61 @@
+id: lin.svd.pseudo-inverse.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Invert the factors that are not zero
+gist: In the two frames the partner is written down at once, and the four equations force two partners to agree.
+body: |-
+  *The idea*
+
+  In the frames of the singular value decomposition, $A$ multiplies the $i$-th direction by $\sigma_i$. Go back by dividing by $\sigma_i$ where this is possible, and send the remaining directions to $0$.
+
+  *The argument*
+
+  *Step 1.* There is a matrix $X$ with the four properties. Let $r$ be the number of nonzero singular values. Put $Xu_i=\sigma_i^{-1}v_i$ for $i\le r$ and $Xu_i=0$ for $i>r$. Then $XAv_i=v_i$ for $i\le r$ and $XAv_i=0$ for $i>r$. In the same way $AXu_i$ is $u_i$ for $i\le r$ and $0$ for $i>r$. Both products are diagonal with real entries in an orthonormal basis, so they are self-adjoint. $AXA=A$ and $XAX=X$ are checked on the bases.
+
+  *Step 2.* There is only one such matrix. Let $X$ and $Y$ have the four properties. Then $X=XAY$, because
+  $$X=X(AX)^*=XX^*A^*=XX^*(AYA)^*=X(AX)^*(AY)^*=X\,AX\,AY=XAY.$$
+  In the same way $Y=XAY$, because
+  $$Y=(YA)^*Y=A^*Y^*Y=(AXA)^*Y^*Y=(XA)^*(YA)^*Y=XA\,YA\,Y=XAY.$$
+  If $A$ is invertible, $A^{-1}$ has the four properties, so it is this matrix.
+
+  *Step 3.* For $x=A^+b$ the error $\|Ax-b\|$ is least, and every other $y$ with this property is longer. Write $X=A^+$. We have $A^*AXb=A^*(AX)^*b=(AXA)^*b=A^*b$, so $Xb$ has the least error [[lin.svd.least-squares]]. If $y$ has it too, then $A(y-Xb)=0$. The vector $Xb=XAXb$ is perpendicular to $h=y-Xb$, since $\langle XAXb,h\rangle=\langle Xb,XAh\rangle=0$. So $\|y\|^2=\|Xb\|^2+\|h\|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.pseudo-inverse
+requires:
+- atom: lin.svd.existence
+  capability: apply
+  reason: Write $A$ in two orthonormal frames.
+- atom: lin.svd.least-squares
+  capability: apply
+  reason: Recognise the vectors with the least error.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a matrix $X$ with the four properties.
+  title: Existence
+- id: s2
+  output: There is only one such matrix.
+  title: Uniqueness
+- id: s3
+  output: For $x=A^+b$ the error $\|Ax-b\|$ is least, and every other $y$ with this property is longer.
+  title: The shortest solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/SingularValues/PseudoInverse.lean
+  declaration: Arche.Lessons.SingularValues.PseudoInverse.pseudoInverse
+  scope: Inverts nonzero frame coefficients, checks the four equations and proves uniqueness by taking adjoints
+    of product identities, including agreement with any two-sided inverse. The normal equation gives least error
+    by orthogonal expansion and a perpendicular kernel difference gives strict shortest length.

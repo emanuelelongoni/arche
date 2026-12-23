@@ -1,0 +1,16 @@
+id: geo.plane.isometry
+kind: statement
+cluster: geo-plane
+status: draft
+title: Maps that preserve distances
+gist: A map of a Euclidean space that preserves all distances is an orthogonal matrix followed by a translation.
+body: Let $f:\mathbb R^n\to\mathbb R^n$ satisfy $|f(x)-f(y)|=|x-y|$ for all $x,y$. Then there are exactly one orthogonal
+  matrix $A$ and one vector $b$ with $f(x)=Ax+b$ for all $x$. In particular $f$ is bijective.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: grp.linear.euclidean-group-decomposition
+  reason: There the space is the plane.

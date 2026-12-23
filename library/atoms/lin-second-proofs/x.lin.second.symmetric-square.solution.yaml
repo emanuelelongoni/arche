@@ -1,0 +1,39 @@
+id: x.lin.second.symmetric-square.solution
+kind: solution
+cluster: lin-second-proofs
+status: draft
+title: Definite forms are inner products
+gist: A definite form makes the matrix self-adjoint for an inner product, and then the spectral theorem applies.
+body: |-
+  *The answer*
+
+  For (b) one can take $\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A=S_1S_2$ with positive definite $S_1$. Then $S=S_1^{-1}$ is positive definite, and $SA=S_2$ is symmetric. So $A$ is self-adjoint for the inner product $v^{\mathsf T}Sw$. By [[lin.spectral.real-spectral]] $A$ is similar to a diagonal matrix. Conversely let $A=PBP^{-1}$ with symmetric $B$. Then $A=(PP^{\mathsf T})\cdot\bigl((P^{-1})^{\mathsf T}BP^{-1}\bigr)$, and $PP^{\mathsf T}$ is positive definite.
+
+  *Step 2.* Part (b) holds. The product is computed directly. If the first factor were positive definite, the rotation would be similar to a symmetric matrix by (a), and it would have real eigenvalues. But they are $\pm i$. If the second factor were positive definite, write $A=S_1S_2$, so $A^{\mathsf T}=S_2S_1$. Then $A^{\mathsf T}$, which has the same eigenvalues, would be similar to a symmetric matrix. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.lin.second.symmetric-square
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise an operator that is self-adjoint for an inner product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The criterion
+- id: s2
+  output: Part (b) holds.
+  title: The rotation
+  after:
+  - s1

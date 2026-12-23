@@ -1,0 +1,27 @@
+id: ring.simple-algebras.crossed
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: Crossed products
+gist: Algebras that are split by a Galois extension are built from the field and symbols for its symmetries, with
+  a factor set as multiplication table.
+body: |-
+  Let $L$ be a Galois extension of $K$ of degree $n$ with the group $G$. A *factor set* is a map $c:G\times G\to L^\times$ with $\sigma(c_{\tau,\rho})\,c_{\sigma,\tau\rho}=c_{\sigma,\tau}\,c_{\sigma\tau,\rho}$. Let $A_c$ be the vector space over $L$ with the basis $u_\sigma$, $\sigma\in G$, and the multiplication
+  $$(xu_\sigma)(yu_\tau)=x\,\sigma(y)\,c_{\sigma,\tau}\,u_{\sigma\tau}.$$
+
+  (a) $A_c$ is a central simple $K$-algebra of dimension $n^2$, and $L$ (as $L\cdot1$) is its own centraliser.
+
+  (b) Every central simple $K$-algebra of dimension $n^2$ that contains $L$ is isomorphic to some $A_c$. We have $A_c\cong A_d$ if and only if $d_{\sigma,\tau}=c_{\sigma,\tau}\dfrac{b_\sigma\,\sigma(b_\tau)}{b_{\sigma\tau}}$ with some $b_\sigma\in L^\times$.
+
+  (c) $A_c\otimes A_d$ is similar to $A_{cd}$. So the classes of factor sets form a group, $H^2(G,L^\times)$, that is isomorphic to the group of all classes in $\operatorname{Br}(K)$ that are split by $L$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.simple-algebras.splitting
+  capability: read
+  reason: Know splitting fields.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: Know factor sets.

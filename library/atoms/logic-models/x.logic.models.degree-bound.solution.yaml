@@ -1,0 +1,50 @@
+id: x.logic.models.degree-bound.solution
+kind: solution
+cluster: logic-models
+status: draft
+title: One field that violates every bound
+gist: If no bound worked, compactness would give polynomials without zeros for which no degree is enough.
+body: |-
+  *The answer*
+
+  If there were no bound, one field would contradict Hilbert's theorem on zeros.
+
+  *The argument*
+
+  *Step 1.* Suppose that there is no such $r$; then there are an algebraically closed field $K$ and $f_1,\ldots,f_m$ of degree at most $d$ without a common zero such that for no $r$ there are $g_i$ of degree at most $r$ with $\sum g_if_i=1$. Take constants for the coefficients of $f_1,\ldots,f_m$. "$K$ is an algebraically closed field" is a set of sentences. "There is no common zero" is one sentence. "There are no $g_i$ of degree at most $r$ with $\sum g_if_i=1$" is one sentence $\sigma_r$ for each $r$, because these are finitely many coefficients and equations. By assumption for each $r$ there is a model that satisfies $\sigma_r$, and it also satisfies $\sigma_s$ for $s<r$. By [[logic.models.compactness]] all the sentences together have a model.
+
+  *Step 2.* This is impossible. As the $f_i$ have no common zero, by [[geo.vanish.strong]] the polynomial $1$ is in the radical of the ideal $(f_1,\ldots,f_m)$, so in the ideal itself. So $1=\sum g_if_i$ with some $g_i$. Let $r$ be the largest of their degrees. This contradicts $\sigma_r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.logic.models.degree-bound
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Combine all counterexamples in one field.
+- atom: geo.vanish.strong
+  capability: apply
+  reason: Know that polynomials without common zero generate one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that there is no such $r$; then there are an algebraically closed field $K$ and $f_1,\ldots,f_m$
+    of degree at most $d$ without a common zero such that for no $r$ there are $g_i$ of degree at most $r$ with
+    $\sum g_if_i=1$.
+  title: A theory
+- id: s2
+  output: This is impossible.
+  title: The contradiction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/DegreeBound.lean
+  declaration: Arche.Lessons.TruthInStructures.DegreeBound.uniform
+  scope: Compactness with named coefficients gives a single counterexample to all bounds, contradicted by the radical
+    form of the Nullstellensatz and the maximum multiplier degree. The formula expresses polynomial equality by
+    agreement at all points of the infinite field, and the proof also covers zero parameters.

@@ -1,0 +1,64 @@
+id: grp.cohomology.cyclic.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: A module between A and A
+gist: The module of all functions has no cohomology, and for a cyclic group it can be placed twice between A and
+  A.
+body: |-
+  *The idea*
+
+  If the module in the middle of a short exact sequence has no cohomology, the cohomology of the other two differs only by a shift of the degree.
+
+  *The argument*
+
+  Let $M$ be the module of all functions $\varphi:G\to A$ with $(x\varphi)(g)=\varphi(gx)$.
+
+  *Step 1.* The sequence $0\to A\xrightarrow jM\xrightarrow DM\xrightarrow SA\to0$ with
+  $$j(a)(g)=ga,\qquad(D\varphi)(g)=t\varphi(t^{-1}g)-\varphi(g),\qquad S\varphi=\sum_gg^{-1}\varphi(g)$$
+  consists of homomorphisms of $G$-modules and is exact. We have $(xj(a))(g)=gxa=j(xa)(g)$ and $S(x\varphi)=\sum_gg^{-1}\varphi(gx)=\sum_gxg^{-1}\varphi(g)$. If $D\varphi=0$, then $\varphi(tg)=t\varphi(g)$, so $\varphi=j(\varphi(1))$. Put $\psi(g)=g^{-1}\varphi(g)$. As $G$ is commutative, $D$ becomes $\psi(g)\mapsto\psi(t^{-1}g)-\psi(g)$, and $S$ becomes the sum of all values of $\psi$. A function on the cyclic group $G$ is a difference of this kind exactly if its sum is $0$. And $S$ is surjective.
+
+  *Step 2.* We have $H^n(G,A)\cong H^{n+2}(G,A)$ for $n\ge1$. Let $I=DM$. By [[grp.cohomology.shapiro]] $H^n(G,M)=0$ for $n\ge1$. By [[grp.cohomology.long-sequence]] the sequence $0\to I\to M\to A\to0$ gives $H^n(G,A)\cong H^{n+1}(G,I)$, and $0\to A\to M\to I\to0$ gives $H^{n+1}(G,I)\cong H^{n+2}(G,A)$.
+
+  *Step 3.* The formulas hold for the degrees $1$ and $2$. For degree $1$ this is [[grp.extensions.h1-of-cyclic]]. For degree $2$ the first sequence gives $H^1(G,I)\cong A^G/S(M^G)$, and this is isomorphic to $H^2(G,A)$ by the second one. The fixed points of $M$ are the constant functions, and $S$ sends the function with the value $a$ to $Na$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.cyclic
+requires:
+- atom: grp.cohomology.long-sequence
+  capability: apply
+  reason: Shift the degree by one.
+- atom: grp.cohomology.shapiro
+  capability: apply
+  reason: Know a module without cohomology.
+- atom: grp.extensions.h1-of-cyclic
+  capability: apply
+  reason: Begin with degree one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence $0\to A\xrightarrow jM\xrightarrow DM\xrightarrow SA\to0$ with $j(a)(g)=ga,\qquad(D\varphi)(g)=t\varphi(t^{-1}g)-\varphi(g),\qquad
+    S\varphi=\sum_gg^{-1}\varphi(g)$.
+  title: An exact sequence
+- id: s2
+  output: We have $H^n(G,A)\cong H^{n+2}(G,A)$ for $n\ge1$.
+  title: Periodicity
+  after:
+  - s1
+- id: s3
+  output: The formulas hold for the degrees $1$ and $2$.
+  title: The first two degrees
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Cohomology/Cyclic.lean
+  declaration: Arche.Lessons.Cohomology.Cyclic.cyclic
+  scope: Both quotient formulas hold for every positive degree, using homogeneous cochains evaluated at the identity
+    of the function module. The two connecting maps are constructed directly by lifting and differentiating, including
+    the first degree, with the norm and difference quotients at the bottom.

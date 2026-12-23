@@ -1,0 +1,56 @@
+id: nt.primes.infinite.proof-harmonic-series
+kind: proof
+cluster: nt-primes
+status: draft
+title: Euler's proof by the harmonic series
+gist: Finitely many primes would put a fixed bound on sums that have none.
+body: |-
+  *The idea*
+
+  Every integer is built from primes. If there were only finitely many primes, there would be too few integers for the sum of all reciprocals to grow without bound.
+
+  *The argument*
+
+  Suppose that the set $P$ of all primes is finite.
+
+  *Step 1.* There is a number $C$ with $\sum_{n=1}^N\frac1n\le C$ for every $N\ge1$. The finite set $P$ contains every prime $p\le N$, whatever $N$ is. So part (a) of [[nt.primes.euler-product]] holds for all $N$ with the same right side $C=\prod_{p\in P}\frac1{1-1/p}$.
+
+  *Step 2.* There is an $N$ with $\sum_{n=1}^N\frac1n>C$. Take an integer $k\ge0$ with $k>2C$ and put $N=2^k$. By part (b) of [[nt.primes.euler-product]] the sum is at least $1+\frac k2>C$. This contradicts the first step, so there are infinitely many primes. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses the size of all integers together and not the divisors of one well-chosen integer. This is why it can be sharpened to a statement about how large the primes are [[nt.primes.reciprocals]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: nt.primes.euler-product
+  capability: apply
+  reason: Bound the harmonic sum by a product over the primes, and see it grow.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a number $C$ with $\sum_{n=1}^N\frac1n\le C$ for every $N\ge1$.
+  title: Finitely many primes give a fixed bound
+- id: s2
+  output: There is an $N$ with $\sum_{n=1}^N\frac1n>C$.
+  title: The harmonic sums exceed the bound
+  after:
+  - s1
+hypotheses:
+- hypothesis: It is supposed that there are only finitely many primes.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Primes/EulerProduct.lean
+  declaration: Arche.Lessons.Primes.EulerProduct.infiniteHarmonic
+  scope: A finite set of all primes would give a uniform product bound, contradicted by a dyadic harmonic sum with
+    exponent greater than twice that bound.

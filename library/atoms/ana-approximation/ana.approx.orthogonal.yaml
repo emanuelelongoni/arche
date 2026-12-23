@@ -1,0 +1,23 @@
+id: ana.approx.orthogonal
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Orthogonal polynomials
+gist: For each weight on an interval there is a sequence of polynomials that are perpendicular to each other, and
+  their zeros are real and lie in the interval.
+body: |-
+  Let $w$ be a continuous positive function on an interval $(a,b)$, which may be infinite, such that all integrals $\int_a^b|x|^kw(x)\,dx$ are finite. For polynomials let $\langle f,g\rangle=\int_a^bf(x)g(x)w(x)\,dx$.
+
+  (a) For each $n\ge0$ there is exactly one polynomial $p_n$ of degree $n$ with the leading coefficient $1$ that is orthogonal to all polynomials of smaller degree.
+
+  (b) There are real $a_n$ and positive $b_n$ with $p_{n+1}=(x-a_n)p_n-b_np_{n-1}$ for $n\ge1$.
+
+  (c) For $n\ge1$ the polynomial $p_n$ has $n$ different zeros, and all of them lie in $(a,b)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know inner product spaces.

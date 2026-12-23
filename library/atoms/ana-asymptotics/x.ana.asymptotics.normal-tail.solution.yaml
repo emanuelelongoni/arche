@@ -1,0 +1,52 @@
+id: x.ana.asymptotics.normal-tail.solution
+kind: solution
+cluster: ana-asymptotics
+status: draft
+title: Begin at the corner
+gist: Moving the origin to x turns the integral into a Laplace transform, and the partial sums of the exponential
+  series are too large and too small in turn.
+body: |-
+  *The answer*
+
+  The first number is larger, the second is smaller.
+
+  *The argument*
+
+  *Step 1.* We have $Q(x)=e^{-x^2/2}\int_0^\infty e^{-s^2/2}e^{-xs}\,ds$. Substitute $t=x+s$.
+
+  *Step 2.* The formula with the bound for $R_N$ holds. For $y\ge0$ the number $e^{-y}-\sum_{k<N}\frac{(-y)^k}{k!}$ has the sign $(-1)^N$, and its absolute value is at most $\frac{y^N}{N!}$. This follows by induction, integrating from $0$ to $y$. Put $y=\frac{s^2}2$, and use $\int_0^\infty\frac{s^{2k}}{2^kk!}e^{-xs}\,ds=\frac{(2k)!}{2^kk!}x^{-2k-1}=\frac{1\cdot3\cdots(2k-1)}{x^{2k+1}}$.
+
+  *Step 3.* We have $e^{-x^2/2}\bigl(\frac1x-\frac1{x^3}\bigr)<Q(x)<e^{-x^2/2}\frac1x$. By the second step $R_1$ is negative and $R_2$ is positive. The signs are strict, because the functions under the integrals are not $0$ for $s>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.asymptotics.normal-tail
+requires:
+- atom: ana.gamma.integral
+  capability: apply
+  reason: Integrate powers against an exponential function.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Q(x)=e^{-x^2/2}\int_0^\infty e^{-s^2/2}e^{-xs}\,ds$.
+  title: A Laplace transform
+- id: s2
+  output: The formula with the bound for $R_N$ holds.
+  title: The error
+  after:
+  - s1
+- id: s3
+  output: We have $e^{-x^2/2}\bigl(\frac1x-\frac1{x^3}\bigr)<Q(x)<e^{-x^2/2}\frac1x$.
+  title: Two bounds
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Asymptotics/NormalTail.lean
+  declaration: Arche.Lessons.Asymptotics.NormalTail.expansion
+  scope: Translation, integration of successive signed exponential remainders and gamma moments give the stated
+    double factorial bound for every truncation including zero. The companion strictBounds derives both strict inequalities.

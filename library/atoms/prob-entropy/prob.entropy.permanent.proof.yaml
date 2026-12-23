@@ -1,0 +1,44 @@
+id: prob.entropy.permanent.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: Look at the rows in a random order
+gist: The value in a row has as many possibilities as there are free places left, and in a random order this number
+  is uniform.
+body: |-
+  *The idea*
+
+  (Radhakrishnan) Choose one of the permutations at random. Its entropy is the logarithm of their number. Reveal its values row by row.
+
+  *The argument*
+
+  Let there be $N\ge1$ such permutations, and let $\sigma$ be one of them, chosen uniformly. So $H(\sigma)=\log_2N$.
+
+  *Step 1.* For each order $\tau$ of the rows $\log_2N\le\sum_iE(\log_2N_i(\sigma,\tau))$. Here $N_i(\sigma,\tau)$ is the number of the columns $c$ with $A_{ic}=1$ that are not among the values $\sigma(j)$ for the rows $j$ before $i$. By the chain rule $H(\sigma)$ is the sum of the entropies of $\sigma(i)$ given the values in the rows before $i$. If these are given, $\sigma(i)$ has at most $N_i(\sigma,\tau)$ possible values. So this conditional entropy is at most the mean of $\log_2N_i(\sigma,\tau)$.
+
+  *Step 2.* The bound holds. Let $\tau$ be a random order, independent of $\sigma$ and uniformly distributed. Fix $\sigma$. The $d_i$ columns with $A_{ic}=1$ are the values of $\sigma$ in $d_i$ rows, and $i$ is one of these. $N_i(\sigma,\tau)$ is the number of those among them that do not come before $i$. In a random order the row $i$ has each place among these $d_i$ rows with the same probability. So $N_i(\sigma,\tau)$ takes each of the values $1,\ldots,d_i$ with probability $\frac1{d_i}$, and the mean of its logarithm is $\frac1{d_i}\log_2(d_i!)$. Take the mean over $\tau$ in the first step.
+
+  For the block matrix the number is $(d!)^{n/d}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.permanent
+requires:
+- atom: prob.codes.information
+  capability: apply
+  reason: Write the entropy as a sum over the rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each order $\tau$ of the rows $\log_2N\le\sum_iE(\log_2N_i(\sigma,\tau))$.
+  title: Free places
+- id: s2
+  output: The bound holds.
+  title: A random order
+  after:
+  - s1

@@ -1,0 +1,22 @@
+id: ana.line.heine-borel
+kind: statement
+cluster: ana-line
+status: draft
+title: Closed bounded intervals are compact
+gist: However an interval is covered by open sets, finitely many of them are enough.
+body: |-
+  A subset $U$ of $\mathbb R$ is *open* if for every $x\in U$ there is $\varepsilon>0$ such that all $y$ with $|y-x|<\varepsilon$ lie in $U$.
+
+  Let $a\le b$, and let $\mathcal U$ be a family of open sets such that every point of $[a,b]$ lies in a member of $\mathcal U$. Then finitely many members of $\mathcal U$ already cover $[a,b]$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know the property that keeps a covering from stopping short.
+relations:
+- relation: specialises
+  target: top.trace.box
+  reason: There a rectangle is treated as well.

@@ -1,0 +1,19 @@
+id: comb.spectra.hoffman
+kind: statement
+cluster: comb-spectra
+status: draft
+title: Hoffman's bound
+gist: In a regular graph the least eigenvalue limits the size of a set of vertices without edges.
+body: |-
+  Let $G$ be a graph with $n$ vertices that is regular of degree $d\ge1$, and let $\lambda$ be the least eigenvalue of its adjacency matrix. Then $\lambda<0$, and every set $S$ of vertices of which no two are joined satisfies
+  $$|S|\le\frac{-\lambda}{d-\lambda}\,n.$$
+
+  So every proper colouring of $G$ needs at least $1-\frac d\lambda$ colours.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know regular graphs and their eigenvalues.

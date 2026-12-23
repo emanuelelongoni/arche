@@ -1,0 +1,50 @@
+id: ana.lebesgue.polar.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Compare two measures on cones
+gist: Both sides give the same value to a piece of a cone between two spheres, and these pieces determine a measure.
+body: |-
+  *The idea*
+
+  The map $x\mapsto\bigl(|x|,\frac x{|x|}\bigr)$ is a homeomorphism from $\mathbb R^n\setminus\{0\}$ to $(0,\infty)\times S$. So one has to compare two measures on this product.
+
+  *The argument*
+
+  Let $\rho$ be the measure $\rho(I)=\int_Ir^{n-1}dr$ on $(0,\infty)$.
+
+  *Step 1.* For $0<a$ and a Borel set $T\subseteq S$ let $C_a=\{r\theta:0<r\le a,\ \theta\in T\}$. Then $\lambda(C_a)=\rho((0,a])\,\sigma(T)$. By scaling $\lambda(C_a)=a^n\lambda(C_1)=\frac{a^n}n\sigma(T)$.
+
+  *Step 2.* The formula holds. The sets $(0,a]\times T$ are closed under intersections and generate the Borel sets of $(0,\infty)\times S$. For a fixed $N$ the finite measures $\lambda$ and $\rho\times\sigma$ on $(0,N]\times S$ agree on those with $a\le N$. By [[ana.measure.generator]] they are equal, and so they are equal on $(0,\infty)\times S$. So the formula holds for indicator functions, for their sums, and for limits. Use [[ana.measure.fubini]] for $\rho\times\sigma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.polar
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Form the product measure and exchange integrals.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Extend equality from simple sets to all Borel sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<a$ and a Borel set $T\subseteq S$ let $C_a=\{r\theta:0<r\le a,\ \theta\in T\}$.
+  title: Pieces of cones
+- id: s2
+  output: The formula holds.
+  title: All sets
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Polar.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Polar.polar
+  scope: In positive dimension angular identifies the finite measure using the closed outer radius, polar proves
+    the nonnegative formula, and radial gives the unit-ball factor. Cone scaling and uniqueness on rectangles with
+    finite radial exhaustion precede Fubini.

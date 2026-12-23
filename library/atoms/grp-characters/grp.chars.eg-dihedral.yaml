@@ -1,0 +1,46 @@
+id: grp.chars.eg-dihedral
+kind: example
+cluster: grp-characters
+status: draft
+title: Induce from the rotations
+gist: The irreducible two-dimensional representations of a dihedral group come from one-dimensional ones of its
+  rotations.
+body: |-
+  Let $n\ge3$, and let $G$ be the group of the $2n$ symmetries of a regular $n$-gon. Let $r$ be the rotation by $\frac{2\pi}n$, let $H=\langle r\rangle$, and let $\psi_k(r^j)=\zeta^{jk}$ with $\zeta=e^{2\pi i/n}$.
+
+  *The values*
+
+  For a reflection $s$ no conjugate lies in $H$. So $(\operatorname{Ind}\psi_k)(s)=0$. A rotation $r^j$ is taken to itself by the $n$ rotations and to $r^{-j}$ by the $n$ reflections. So
+  $$(\operatorname{Ind}\psi_k)(r^j)=\frac1n\bigl(n\zeta^{jk}+n\zeta^{-jk}\bigr)=2\cos\frac{2\pi jk}n.$$
+
+  *Which ones are irreducible?*
+
+  By [[grp.chars.mackey]] the induced representation is irreducible exactly if $\psi_k\ne\psi_{-k}$, so if $n$ does not divide $2k$.
+
+  *The smallest case*
+
+  For $n=3$ and $k=1$ the values are $2$ on the identity, $-1$ on the two rotations, and $0$ on the three reflections. This is the character of degree $2$ of $S_3$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: Compute an induced character.
+- atom: grp.chars.mackey
+  capability: apply
+  reason: Decide whether it is irreducible.
+parts:
+- id: the-values
+  title: The values
+- id: which-ones-are-irreducible
+  title: Which ones are irreducible?
+- id: the-smallest-case
+  title: The smallest case
+lean:
+  path: lean/Arche/Lessons/Characters/Dihedral.lean
+  declaration: Arche.Lessons.Characters.Dihedral.irreducible
+  scope: For positive n, the rotation line and its induction give the two character values, cosine identity and
+    divisibility criterion via Mackey. The triangle calculation includes the identification with S₃, without claiming
+    that every two-dimensional representation is induced.

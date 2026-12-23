@@ -1,15 +1,21 @@
 id: ring.crt.preimage.proof
 kind: proof
+title: Combine two coordinate elements
+gist: One element has the remainders one and zero, another one zero and one, and together they give every pair of remainders.
 cluster: ring-crt
 status: draft
 proves: ring.crt.preimage
 body: |-
-  *Idea.* Solve for one coordinate at a time. The element $b$ leaves remainder $1$ modulo $I$ and $0$ modulo $J$, and $a$ does the opposite. Weighting them by $r$ and $s$ gives any pair of remainders.
+  *The idea*
+
+  Solve for one coordinate at a time. The element $b$ leaves remainder $1$ modulo $I$ and $0$ modulo $J$, and $a$ does the opposite. Weighting them by $r$ and $s$ gives any pair of remainders.
+
+  *The argument*
 
   *Step 1: the two coordinate elements.* Since $1 \in R = I + J$, there are $a \in I$ and $b \in J$ with $a + b = 1$. Fix any such pair. Then
   $$b - 1 = -a \in I, \quad b \in J, \qquad\qquad a \in I, \quad a - 1 = -b \in J.$$
 
-  *Step 2: combine them.* This is the decisive step. Put $x = rb + sa$. Then
+  *Step 2: combine them.* Put $x = rb + sa$. Then
   $$x - r = r(b - 1) + sa \in I, \qquad x - s = rb + s(a - 1) \in J.$$
   In the first sum $b - 1$ and $a$ lie in $I$, and in the second $b$ and $a - 1$ lie in $J$. The multipliers $r$ and $s$ stand on the left, so left ideals suffice. This proves part 1.
 
@@ -24,14 +30,16 @@ body: |-
   *Step 5: the induced map.* The intersection $I \cap J$ is a two-sided ideal, being the kernel of $\varphi$. Hence $\varphi$ induces a ring homomorphism $\bar\varphi$ on $R/(I \cap J)$ with the stated formula, by [[ring.forced.descent]].
 
   *Step 6: both composites are identities.* For $r, s \in R$,
-  $$\psi\bigl(\bar\varphi(r + (I \cap J))\bigr) = rb + ra + (I \cap J) = r(b + a) + (I \cap J) = r + (I \cap J),$$
+  $$\begin{aligned}\psi\bigl(\bar\varphi(r + (I \cap J))\bigr) &= rb + ra + (I \cap J)\\ &= r(b + a) + (I \cap J)\\ &= r + (I \cap J),\end{aligned}$$
   and $\bar\varphi(\psi(r + I,\ s + J)) = \varphi(rb + sa) = (r + I,\ s + J)$ by step 3. So $\bar\varphi$ is bijective with inverse $\psi$.
 
   *Step 7: $\psi$ respects the operations.* Let $u, v \in R/I \times R/J$. Since $\bar\varphi$ is a ring homomorphism and $\bar\varphi\psi$ is the identity, $\bar\varphi(\psi(u)\psi(v)) = uv$. Apply $\psi$ to both sides to get $\psi(u)\psi(v) = \psi(uv)$. The same argument gives $\psi(u) + \psi(v) = \psi(u + v)$, and $\psi(1) = \psi(\bar\varphi(1)) = 1$. Hence $\bar\varphi$ is an isomorphism of rings. This proves part 2.
 
   *Step 8: the degenerate cases.* If $I = R$, then $1 \in I$, $0 \in J$ and $1 + 0 = 1$, and $r \cdot 0 + s \cdot 1 = s$. Any two elements of $R$ differ by an element of $I$, so $R/I$ has one element. If instead $J = R$, then $0 + 1 = 1$ with $0 \in I$ and $1 \in J$, and $r \cdot 1 + s \cdot 0 = r$. Then $R/J$ has one element. If both ideals are $R$, both coordinates are forced and every element of $R$ solves part 1. $\blacksquare$
 
-  *Where the hypotheses enter.* The condition $I + J = R$ is used once, in step 1. Step 2 needs only left absorption. Right absorption enters with the quotient rings and in step 4. No two factors are ever exchanged, so commutativity is not used. The formula for $\bar\varphi$ does not mention $a$ and $b$. So its inverse $\psi$ is the same map for every choice of $a$ and $b$.
+  *Remarks*
+
+  The condition $I + J = R$ is used once, in step 1. Step 2 needs only left absorption. Right absorption enters with the quotient rings and in step 4. No two factors are ever exchanged, so commutativity is not used. The formula for $\bar\varphi$ does not mention $a$ and $b$. So its inverse $\psi$ is the same map for every choice of $a$ and $b$.
 source:
   path: library/sources/R.p077-080.remainders.json
   part: preimage.proof
@@ -112,3 +120,10 @@ relations:
 - relation: same-idea-as
   target: grp.homs.two-maximal-normal.proof-solve-for-an-element
   reason: Both prove that a map into two quotients is onto by solving for an element. There one element of a product of normal subgroups is split, and here one splitting of 1 serves all pairs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks

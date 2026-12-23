@@ -1,0 +1,25 @@
+id: ring.roots.resultant
+kind: statement
+cluster: ring-roots
+status: draft
+title: The resultant of two polynomials
+gist: One determinant made from the coefficients decides whether two polynomials have a common factor.
+body: |-
+  Let $K$ be a field, and let $f=a_mX^m+\cdots+a_0$ and $g=b_nX^n+\cdots+b_0$ be polynomials over $K$ with $a_m\ne0$, $b_n\ne0$ and $m,n\ge1$. Let $P_k$ be the space of the polynomials of degree less than $k$, with the basis $X^{k-1},\ldots,X,1$. The *resultant* $\operatorname{Res}(f,g)$ is the determinant of the linear map
+  $$\Phi:P_n\times P_m\to P_{m+n},\qquad(u,v)\mapsto uf+vg$$
+  with respect to these bases.
+
+  (a) $\operatorname{Res}(f,g)=0$ if and only if $f$ and $g$ have a common factor of positive degree.
+
+  (b) Let $\mu_g$ be the multiplication by $g$ on the space $K[X]/(f)$. Then $\operatorname{Res}(f,g)=a_m^n\det\mu_g$.
+
+  (c) If $f=a_m\prod_{i=1}^m(X-\alpha_i)$ and $g=b_n\prod_{j=1}^n(X-\beta_j)$, then
+  $$\operatorname{Res}(f,g)=a_m^n\prod_ig(\alpha_i)=a_m^n\,b_n^m\prod_{i,j}(\alpha_i-\beta_j).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.adjugate
+  capability: read
+  reason: Know determinants and their use for equations.

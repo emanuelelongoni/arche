@@ -1,0 +1,25 @@
+id: ana.distributions.smoothing
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Every distribution is a limit of smooth functions
+gist: Averaging a distribution over small balls gives smooth functions that converge to it.
+body: |-
+  Let $\rho$ be a test function on $\mathbb R^n$ with $\int\rho=1$, $\rho(-x)=\rho(x)$ and $\rho(x)=0$ for $|x|\ge1$. Let $\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$. For a distribution $T$ on $U$ and $\varepsilon>0$ let $U_\varepsilon$ be the set of the points of $U$ whose closed ball with the radius $\varepsilon$ lies in $U$, and for $x\in U_\varepsilon$
+  $$T_\varepsilon(x)=T(\rho_\varepsilon(x-\cdot)).$$
+
+  (a) $T_\varepsilon$ is a smooth function on the open set $U_\varepsilon$ with $\partial^\alpha T_\varepsilon=(\partial^\alpha T)_\varepsilon$.
+
+  (b) $\int T_\varepsilon\varphi=T(\varphi*\rho_\varepsilon)$ for $\varphi\in\mathcal D(U_\varepsilon)$, where $(\varphi*\rho_\varepsilon)(y)=\int\varphi(x)\rho_\varepsilon(y-x)\,dx$.
+
+  (c) $T_\varepsilon\to T$ for $\varepsilon\to0$: for each $\varphi\in\mathcal D(U)$ we have $\int T_\varepsilon\varphi\to T(\varphi)$.
+
+  (d) $(T_\varepsilon)_\eta=(T_\eta)_\varepsilon$ on $U_{\varepsilon+\eta}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.rules
+  capability: read
+  reason: Know derivatives and limits of distributions.

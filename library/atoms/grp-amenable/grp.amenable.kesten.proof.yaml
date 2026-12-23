@@ -1,0 +1,49 @@
+id: grp.amenable.kesten.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: Cut a function at a random height
+gist: An almost invariant function has a level at which the set of larger values is almost invariant.
+body: |-
+  *The idea*
+
+  $M$ is an average of maps that preserve lengths, so $\|M\|\le1$. As $S=S^{-1}$, $\langle Mf,h\rangle=\langle f,Mh\rangle$.
+
+  *The argument*
+
+  Let $\delta_x$ be the function with the value $1$ at $x$ and $0$ elsewhere.
+
+  *Step 1.* Part (a) holds. We have $\langle M^n\delta_x,\delta_y\rangle=p_n(yx^{-1})$, where $p_n(z)$ is the probability that $s_1\cdots s_n=z$; here $S=S^{-1}$ is used. So $p_{2n}=\langle M^{2n}\delta_1,\delta_1\rangle\le\|M\|^{2n}$. By the inequality of Cauchy and Schwarz $p_{2n}(z)=\langle M^n\delta_1,M^n\delta_z\rangle\le\|M^n\delta_1\|\,\|M^n\delta_z\|=p_{2n}$. Let $f\ne0$ be a function with finitely many nonzero values. Then
+  $$\|M^nf\|^2=\sum_{x,y}f(x)f(y)p_{2n}(yx^{-1})\le p_{2n}\Bigl(\sum_x|f(x)|\Bigr)^2.$$
+  On the other hand $\|M^nf\|^2=\langle M^{n-1}f,M^{n+1}f\rangle\le\|M^{n-1}f\|\,\|M^{n+1}f\|$. So the quotients $\frac{\|M^{n+1}f\|}{\|M^nf\|}$ do not decrease, as long as they are defined, and if $Mf\ne0$, all $M^nf\ne0$. So $\Bigl(\frac{\|Mf\|}{\|f\|}\Bigr)^n\le\frac{\|M^nf\|}{\|f\|}\le Cp_{2n}^{1/2}$ with a number $C$ that depends on $f$. Taking roots gives $\frac{\|Mf\|}{\|f\|}\le\liminf p_{2n}^{1/2n}$. Such $f$ approximate all functions in $\ell^2(G)$. So $\|M\|\le\liminf p_{2n}^{1/2n}\le\sup p_{2n}^{1/2n}\le\|M\|$.
+
+  *Step 2.* If $G$ is amenable, $\|M\|=1$. Let $F$ be a Følner set for $S$ and $\varepsilon$, and let $f$ be $1$ on $F$ and $0$ elsewhere. Then $\langle Mf,f\rangle=\frac1d\sum_s|s^{-1}F\cap F|\ge(1-\varepsilon)|F|=(1-\varepsilon)\|f\|^2$. So $\|M\|\ge1-\varepsilon$.
+
+  *Step 3.* If $\|M\|=1$, then for each $\eta>0$ there is $h:G\to[0,\infty)$ with $\sum_gh(g)=1$ and $\sum_{s\in S}\sum_g|h(sg)-h(g)|\le\eta$. As $M$ is symmetric, $\|M\|$ is the least upper bound of $|\langle Mf,f\rangle|$ for $\|f\|=1$. So for each $\varepsilon>0$ there is $f$ with $\|f\|=1$ and $|\langle Mf,f\rangle|\ge1-\varepsilon$. Replacing $f$ by $|f|$ makes $\langle Mf,f\rangle$ not smaller than this. So let $f\ge0$. With $f_s(g)=f(sg)$ we have $\sum_s\|f_s-f\|^2=\sum_s(2-2\langle f_s,f\rangle)=2d(1-\langle Mf,f\rangle)\le2d\varepsilon$. Let $h=f^2$. Then $\sum_g|h(sg)-h(g)|=\sum_g|f_s-f|\,(f_s+f)\le\|f_s-f\|\cdot2$. For small $\varepsilon$ the sum over $s$ is at most $\eta$.
+
+  *Step 4.* If $\|M\|=1$, $G$ is amenable. For $t>0$ let $F_t=\{g:h(g)>t\}$. This set is finite, and it is empty for large $t$. We have $\sum_gh(g)=\int_0^\infty|F_t|\,dt$, and $\sum_g|h(sg)-h(g)|=\int_0^\infty|s^{-1}F_t\,\triangle\,F_t|\,dt$, where $\triangle$ denotes the set of the elements in exactly one of the two sets. So $\int\sum_s|s^{-1}F_t\triangle F_t|\,dt\le\eta\int|F_t|\,dt$. So for some $t$ with $F_t\ne\emptyset$ we have $\sum_s|s^{-1}F_t\triangle F_t|\le\eta|F_t|$. Then $F_t$ is a Følner set for $S$ and $\eta$. For products we have $|kk'F\setminus F|\le|k'F\setminus F|+|kF\setminus F|$. So a Følner set for $S$ and $\frac\varepsilon m$ is one for all products of at most $m$ elements of $S$ and $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.kesten
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The norm and the walk
+- id: s2
+  output: If $G$ is amenable, $\|M\|=1$.
+  title: Amenable groups
+- id: s3
+  output: If $\|M\|=1$, then for each $\eta>0$ there is $h:G\to[0,\infty)$ with $\sum_gh(g)=1$ and $\sum_{s\in S}\sum_g|h(sg)-h(g)|\le\eta$.
+  title: An almost invariant function
+- id: s4
+  output: If $\|M\|=1$, $G$ is amenable.
+  title: An almost invariant set
+  after:
+  - s3

@@ -1,0 +1,18 @@
+id: prob.entropy.independent-sets
+kind: statement
+cluster: prob-entropy
+status: draft
+title: How many independent sets
+gist: Among bipartite graphs in which all degrees are equal, unions of complete ones have the most independent sets.
+body: |-
+  (Kahn) Let $G$ be a bipartite graph with the sides $A$ and $B$ in which every vertex has $d\ge1$ neighbours, and let $n=|A|$. An *independent set* is a set of vertices no two of which are neighbours. The number of the independent sets of $G$ is at most
+  $$(2^{d+1}-1)^{n/d}.$$
+  If $d$ divides $n$, equality holds for $\frac nd$ disjoint copies of the graph with $d$ vertices on each side and all edges between the sides.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.shearer
+  capability: read
+  reason: Know Shearer's inequality for groups of variables.

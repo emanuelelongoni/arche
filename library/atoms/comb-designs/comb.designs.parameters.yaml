@@ -1,0 +1,23 @@
+id: comb.designs.parameters
+kind: statement
+cluster: comb-designs
+status: draft
+title: Parameters must divide each other
+gist: Counting pairs of points and blocks in two ways gives conditions that every design must satisfy.
+body: |-
+  Consider a $t$-design with the parameters $(v,k,\lambda)$.
+
+  (a) Let $0\le i\le t$. The number of blocks that contain a given set of $i$ points is the same for all these sets, and it is
+  $$\lambda_i=\lambda\,\binom{v-i}{t-i}\Big/\binom{k-i}{t-i}.$$
+
+  (b) Let $t=2$, let $b$ be the number of blocks and $r$ the number of blocks through a point. Then $bk=vr$ and $r(k-1)=\lambda(v-1)$.
+
+  (c) If there is a Steiner triple system with $v$ points, $v$ leaves the remainder $1$ or $3$ after division by $6$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.designs.design
+  capability: read
+  reason: Know designs and their parameters.

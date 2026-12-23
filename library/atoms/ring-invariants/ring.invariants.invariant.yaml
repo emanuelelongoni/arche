@@ -1,0 +1,20 @@
+id: ring.invariants.invariant
+kind: definition
+cluster: ring-invariants
+status: draft
+title: Polynomials that a group does not change
+gist: A group that acts on a space acts on the polynomial functions, and the functions that stay fixed form a ring.
+body: |-
+  Let $K$ be a field and let a group $G$ act on $V=K^n$ by invertible linear maps. For a polynomial $f\in K[V]=K[x_1,\ldots,x_n]$ let $(gf)(v)=f(g^{-1}v)$. Here the inverse makes $(gh)f=g(hf)$. In terms of coordinates $gf$ arises from $f$ when each $x_i$ is replaced by a certain linear form $gx_i$. So $g$ acts as a ring automorphism that preserves degrees.
+
+  The polynomials with $gf=f$ for all $g\in G$ are called *invariant*. They form a ring $K[V]^G$. If $f$ is invariant, so is each of its homogeneous parts.
+
+  If $G$ is finite and $|G|\ne0$ in $K$, let $R(f)=\frac1{|G|}\sum_{g\in G}gf$. Then $R(f)$ is invariant, $R(f)=f$ for invariant $f$, and $R(fh)=f\,R(h)$ for invariant $f$ and all $h$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: Know group actions and orbits.

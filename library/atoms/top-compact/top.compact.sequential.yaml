@@ -1,0 +1,20 @@
+id: top.compact.sequential
+kind: definition
+cluster: top-compact
+status: draft
+title: Three ways to be small
+gist: Finite subcovers, convergent subsequences, and finitely many small balls.
+body: |-
+  A topological space $X$ is *compact* if every family of open sets with the union $X$ contains finitely many sets with the union $X$.
+
+  Let $X$ be a metric space. It is *sequentially compact* if every sequence in $X$ has a subsequence that converges in $X$. It is *totally bounded* if for every $\varepsilon>0$ it is a union of finitely many balls of radius $\varepsilon$. It is *complete* if every Cauchy sequence converges in $X$.
+
+  A subset of a space has one of these properties if it has it as a space of its own.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Know metric spaces and balls.

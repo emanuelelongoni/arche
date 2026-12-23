@@ -1,0 +1,21 @@
+id: comb.order.sperner.comparison
+kind: comparison
+cluster: comb-order
+status: draft
+title: All chains or a few good ones
+gist: One proof averages over all chains, and the other selects chains that do not overlap.
+body: |-
+  The proof by random chains [[comb.order.sperner.proof-by-random-chains]] gives a sharper inequality, in which every set has its own weight. One can read it as a statement about chance: a random chain meets $\mathcal F$ with probability at most $1$.
+
+  The proof by symmetric chains [[comb.order.sperner.proof-by-symmetric-chains]] constructs a covering as in Dilworth's theorem [[comb.order.dilworth]]. The construction can be repeated in other ordered sets, for example for the divisors of a number. It also proves the theorem on sums of vectors of length at least one, where the family is replaced by something less symmetric.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.order.sperner.proof-by-random-chains
+- comb.order.sperner.proof-by-symmetric-chains
+requires:
+- atom: comb.order.sperner
+  capability: read
+  reason: Know the bound for such families.

@@ -1,0 +1,53 @@
+id: prob.chains.kac.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: One distribution, computed from every state
+gist: The distribution made from excursions gives its starting state the weight one, and there is only one distribution.
+body: |-
+  *The idea*
+
+  The proof by return times gives a stationary distribution for each starting state $a$. By uniqueness all of them are equal.
+
+  *The argument*
+
+  *Step 1.* There is only one stationary distribution. Let $f$ be a column with $Pf=f$. Choose any state $a$ and use [[prob.chains.harmonic]] with $A=\{a\}$. The largest and the smallest value of $f$ are $f(a)$. So $f$ is constant. So the space of the solutions of $(P-I)f=0$ has dimension $1$. Since a matrix and its transpose have the same rank, the space of the rows $\mu$ with $\mu(P-I)=0$ also has dimension $1$. It contains only one row with the sum $1$.
+
+  *Step 2.* The formula holds. By [[lin.positive.stationary.proof-by-return-times]] the row $\nu$ of the expected numbers of visits before the return to $x$ satisfies $\nu P=\nu$, $\nu_x=1$ and $\sum_y\nu_y=E_x(T)<\infty$. So $\pi=\frac1{E_x(T)}\nu$, and $\pi_x=\frac1{E_x(T)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.kac
+requires:
+- atom: prob.chains.harmonic
+  capability: apply
+  reason: Show that functions harmonic everywhere are constant.
+- atom: lin.positive.stationary
+  capability: apply
+  reason: Take the distribution constructed from excursions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is only one stationary distribution.
+  title: Uniqueness
+- id: s2
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+hypotheses:
+- hypothesis: The chain is irreducible.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Kac.lean
+  declaration: Arche.Lessons.MarkovChains.Kac.kac
+  scope: Singleton boundary extrema force constant fixed columns, and transpose rank and nullity give uniqueness
+    of the normalized fixed row. Normalizing the excursion visits at each state gives the positive reciprocal mean
+    return time.

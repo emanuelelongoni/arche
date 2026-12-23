@@ -1,0 +1,26 @@
+id: nt.modular.egz-prime.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: An equation, a count and a procedure
+gist: The first proof uses a theorem on zeros, the second counts all selections, and the third builds one.
+body: |-
+  The proof with two equations [[nt.modular.egz-prime.proof-two-equations]] translates the task into polynomials. The number $2p-1$ appears because it is one more than the sum of the two degrees. The method carries over to vectors: with an equation for each coordinate one selects terms whose sum is zero in every coordinate. Then the number of selected terms is known only to be a multiple of $p$.
+
+  The proof by a sum over all selections [[nt.modular.egz-prime.proof-sum-over-all-selections]] uses only Fermat's theorem and binomial coefficients. It gives more than existence. The number of selections that succeed leaves the remainder $1$ on division by $p$. For $p=2$ it says that among three integers the number of pairs with even sum is odd, and indeed it is $1$ or $3$.
+
+  The proof by sorting [[nt.modular.egz-prime.proof-sort-and-exchange]] uses no powers and no polynomials. It is the only one that says how to find a selection. The fact behind it is that sums of sets in $\mathbb Z/p$ grow, because $\mathbb Z/p$ has no subgroups except $0$ and itself.
+
+  All three need a prime. The first two use Fermat's theorem in the field $\mathbb Z/p$. The third uses that the multiples of $d\ne0$ fill all of $\mathbb Z/p$. The theorem for composite numbers is reached from the primes by a separate argument [[nt.modular.egz.proof]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.modular.egz-prime.proof-two-equations
+- nt.modular.egz-prime.proof-sum-over-all-selections
+- nt.modular.egz-prime.proof-sort-and-exchange
+requires:
+- atom: nt.modular.egz-prime
+  capability: read
+  reason: Know what can be selected from 2p − 1 integers.

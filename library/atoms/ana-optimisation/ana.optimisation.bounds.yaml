@@ -1,0 +1,22 @@
+id: ana.optimisation.bounds
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Two parabolas
+gist: A smooth and strongly convex function lies between two parabolas that touch it at a given point.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb R$ have continuous partial derivatives.
+
+  (a) If $f$ is $L$-smooth, $f(y)\le f(x)+\langle\nabla f(x),y-x\rangle+\frac L2|y-x|^2$ for all $x,y$. So $f\bigl(x-\frac1L\nabla f(x)\bigr)\le f(x)-\frac1{2L}|\nabla f(x)|^2$.
+
+  (b) $f$ is $m$-strongly convex if and only if $f(y)\ge f(x)+\langle\nabla f(x),y-x\rangle+\frac m2|y-x|^2$ for all $x,y$. In particular for a convex function each point with $\nabla f(x)=0$ is a minimum.
+
+  (c) If $f$ is $m$-strongly convex with $m>0$, it has exactly one minimum $x_*$, and $|\nabla f(x)|^2\ge2m(f(x)-f(x_*))$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.convex
+  capability: read
+  reason: Know smooth and strongly convex functions.

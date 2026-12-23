@@ -1,0 +1,22 @@
+id: ring.valuations.valuation
+kind: definition
+cluster: ring-valuations
+status: draft
+title: Valuations
+gist: A valuation measures how often something divides an element, with values in any ordered group.
+body: |-
+  An *ordered abelian group* is an abelian group $\Gamma$, written with $+$, with a total order such that $\alpha\le\beta$ implies $\alpha+\gamma\le\beta+\gamma$. Let $\infty$ be larger than all elements of $\Gamma$, with $\infty+\alpha=\infty$.
+
+  A *valuation* of a field $K$ with values in $\Gamma$ is a map $v:K\to\Gamma\cup\{\infty\}$ with $v(x)=\infty$ only for $x=0$ and
+  $$v(xy)=v(x)+v(y),\qquad v(x+y)\ge\min(v(x),v(y)).$$
+  The group $v(K\setminus\{0\})$ is its *value group*. If $v(x)\ne v(y)$, then $v(x+y)=\min(v(x),v(y))$: for $v(x)<v(y)$ a larger value of $x+y$ would give $v(x)=v((x+y)-y)>v(x)$.
+
+  The set $R_v=\{x:v(x)\ge0\}$ is a ring, the *ring of the valuation*. Its units are the $x$ with $v(x)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.valuation
+  capability: read
+  reason: Know the example in which every element is a unit times a power.

@@ -1,0 +1,21 @@
+id: comb.matroids.greedy.comparison
+kind: comparison
+cluster: comb-matroids
+status: draft
+title: Places or levels
+gist: One proof compares two sets element by element, and the other one compares them on every level of weight.
+body: |-
+  The proof by places [[comb.matroids.greedy.proof-by-comparing-places]] uses the exchange rule directly. It gives more than the theorem says: the greedy set is best at each place, not only in the sum.
+
+  The proof by levels [[comb.matroids.greedy.proof-by-levels]] uses the rank function. It shows why only the order of the weights matters. The numbers $r(E_j)$ give an upper bound for all independent sets, and the greedy set reaches it. So the proof also gives a certificate with which one can check the result.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- comb.matroids.greedy.proof-by-comparing-places
+- comb.matroids.greedy.proof-by-levels
+requires:
+- atom: comb.matroids.greedy
+  capability: read
+  reason: Know the greedy procedure.

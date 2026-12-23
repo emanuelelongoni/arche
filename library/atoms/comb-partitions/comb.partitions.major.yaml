@@ -1,0 +1,18 @@
+id: comb.partitions.major
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Inversions and descents
+gist: Two different measures of disorder have the same distribution over all permutations.
+body: |-
+  For a permutation $w=w_1w_2\ldots w_n$ of $1,\ldots,n$ let $\operatorname{inv}(w)$ be the number of pairs $i<j$ with $w_i>w_j$, and let $\operatorname{maj}(w)$ be the sum of all $i$ with $w_i>w_{i+1}$. Then
+  $$\sum_wq^{\operatorname{inv}(w)}=\sum_wq^{\operatorname{maj}(w)}=\prod_{i=1}^n(1+q+\cdots+q^{i-1}).$$
+  So for every $k$ there are as many permutations with $\operatorname{inv}(w)=k$ as with $\operatorname{maj}(w)=k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: Know the inversions of a permutation.

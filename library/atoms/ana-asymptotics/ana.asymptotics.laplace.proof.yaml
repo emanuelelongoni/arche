@@ -1,0 +1,52 @@
+id: ana.asymptotics.laplace.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Enlarge the neighbourhood of the maximum
+gist: In the scale of one over the root of the parameter the integrand tends to a bell curve and stays below another
+  one.
+body: |-
+  *The idea*
+
+  Only points $t$ with $|t-c|$ of the size $\lambda^{-1/2}$ matter. Put $t=c+\frac u{\sqrt\lambda}$.
+
+  *The argument*
+
+  Let $\kappa=|\varphi''(c)|$. Choose $\delta>0$ with $[c-\delta,c+\delta]\subseteq[a,b]$ and $\varphi''\le-\frac\kappa2$ there.
+
+  *Step 1.* The part of the integral with $|t-c|\ge\delta$, multiplied by $\sqrt\lambda e^{-\lambda\varphi(c)}$, tends to $0$. By compactness there is $\eta>0$ with $\varphi(t)\le\varphi(c)-\eta$ for these $t$. So the product is at most $\sqrt\lambda\,e^{-\lambda\eta}(b-a)\max|g|$.
+
+  *Step 2.* The part with $|t-c|\le\delta$ gives the limit. After the substitution it is
+  $$\int_{-\delta\sqrt\lambda}^{\delta\sqrt\lambda}g\Bigl(c+\frac u{\sqrt\lambda}\Bigr)e^{\lambda(\varphi(c+u/\sqrt\lambda)-\varphi(c))}\,du.$$
+  As $\varphi'(c)=0$, Taylor's formula gives $\varphi(c+h)-\varphi(c)=\frac12\varphi''(\xi)h^2$ with $\xi$ between $c$ and $c+h$. So for fixed $u$ the integrand tends to $g(c)e^{-\kappa u^2/2}$, and its absolute value is at most $\max|g|\,e^{-\kappa u^2/4}$. By [[ana.measure.dominated]] the integral tends to $g(c)\int_{-\infty}^\infty e^{-\kappa u^2/2}\,du$, which is $g(c)\sqrt{2\pi/\kappa}$ by [[ana.integral.gaussian]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.laplace
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange the limit and the integral.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Compute the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The part of the integral with $|t-c|\ge\delta$, multiplied by $\sqrt\lambda e^{-\lambda\varphi(c)}$, tends
+    to $0$.
+  title: Far from the maximum
+- id: s2
+  output: The part with $|t-c|\le\delta$ gives the limit.
+  title: Near the maximum
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Laplace.lean
+  declaration: Arche.Lessons.Asymptotics.Laplace.laplace
+  scope: The full normalized integral limit follows from the compact gap, translation and rescaling, Lagrange Taylor
+    formula and Gaussian dominated convergence. The neighbourhood is chosen by continuity of the extended Taylor
+    quotient and its endpoints belong to the far set.

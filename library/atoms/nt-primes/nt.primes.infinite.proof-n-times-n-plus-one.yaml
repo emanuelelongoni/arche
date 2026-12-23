@@ -1,0 +1,63 @@
+id: nt.primes.infinite.proof-n-times-n-plus-one
+kind: proof
+cluster: nt-primes
+status: draft
+title: Multiplying a number by its successor
+gist: Each step keeps the old prime divisors and adds at least one new one.
+body: |-
+  *The idea*
+
+  A number and its successor have no common divisor greater than $1$. So $a(a+1)$ has all the prime divisors of $a$ and at least one more. Repeating this makes the number of prime divisors as large as we like.
+
+  *The argument*
+
+  Let $a_1=2$ and $a_{r+1}=a_r(a_r+1)$ for $r\ge1$. The sequence begins $2,\ 6,\ 42,\ 1806$.
+
+  *Step 1.* For every integer $a\ge1$, the number $a(a+1)$ has at least one more prime divisor than $a$. Every prime divisor of $a$ divides $a(a+1)$. Since $a+1\ge2$, there is a prime $q$ that divides $a+1$ [[nt.primes.prime-divisor]]. It divides $a(a+1)$. If it divided $a$, it would divide $(a+1)-a=1$, so it does not divide $a$.
+
+  *Step 2.* For every $r\ge1$, the number $a_r$ has at least $r$ different prime divisors. For $r=1$ the number $2$ has the prime divisor $2$. If $a_r$ has at least $r$ prime divisors, then $a_{r+1}=a_r(a_r+1)$ has at least $r+1$ by the first step.
+
+  *Step 3.* There are infinitely many primes. If there were only $K$ primes, then $a_{K+1}$ could not have $K+1$ different prime divisors. $\blacksquare$
+
+  *Remarks*
+
+  A step can add more than one prime. The number $1806=2\cdot3\cdot7\cdot43$ has four prime divisors, and $1807=13\cdot139$ adds two at once. So $a_5$ has six, and "exactly $r$" would be false.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime divisor of the successor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $a\ge1$, the number $a(a+1)$ has at least one more prime divisor than $a$.
+  title: One step adds a prime divisor
+- id: s2
+  output: For every $r\ge1$, the number $a_r$ has at least $r$ different prime divisors.
+  title: After r-1 steps there are at least r
+  after:
+  - s1
+- id: s3
+  output: There are infinitely many primes.
+  title: Conclude
+  after:
+  - s2
+hypotheses:
+- hypothesis: The start is $a_1=2$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Primes/Elementary.lean
+  declaration: Arche.Lessons.Primes.Elementary.successiveProducts
+  scope: A prime from the successor strictly increases the prime factor count. Induction from two gives at least
+    r factors at index r − 1 in zero-based notation, contradicting any finite total.

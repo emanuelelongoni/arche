@@ -1,0 +1,21 @@
+id: fld.galois.cubic
+kind: statement
+cluster: fld-galois
+status: draft
+title: The group of a cubic equation
+gist: Whether the discriminant is a square decides between the two possible groups.
+body: |-
+  Let $K$ be a field whose characteristic is not $2$, and let $f$ be an irreducible separable polynomial of degree $3$ over $K$ with leading coefficient $1$ and the roots $\alpha_1,\alpha_2,\alpha_3$ in its splitting field $L$. Let $\delta=(\alpha_1-\alpha_2)(\alpha_1-\alpha_3)(\alpha_2-\alpha_3)$ and $D=\delta^2$. Then $D\in K$. If $D$ is a square in $K$, the group of $L/K$ is cyclic of order $3$. Otherwise it is isomorphic to $S_3$.
+
+  For $f=x^3+px+q$ we have $D=-4p^3-27q^2$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.equivalent
+  capability: read
+  reason: Know the order of a Galois group.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Know even permutations.

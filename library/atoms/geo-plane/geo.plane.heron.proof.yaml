@@ -1,0 +1,42 @@
+id: geo.plane.heron.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: A determinant, a scalar product and two factorisations
+gist: The square of the area is a difference of squares, and each factor is again a difference of squares.
+body: |-
+  *The idea*
+
+  For two vectors $u,v$ in the plane $\det(u,v)^2+\langle u,v\rangle^2=|u|^2|v|^2$. The scalar product is known from the sides.
+
+  *The argument*
+
+  *Step 1.* We have $16F^2=4a^2b^2-(a^2+b^2-c^2)^2$. Let $u$ and $v$ be the vectors from one vertex to the two others, with $|u|=a$, $|v|=b$ and $|u-v|=c$. So $2F=|\det(u,v)|$ and $2\langle u,v\rangle=a^2+b^2-c^2$. Insert this into the identity, multiplied by $4$.
+
+  *Step 2.* The formula holds. We have
+  $$16F^2=\big(2ab+a^2+b^2-c^2\big)\big(2ab-a^2-b^2+c^2\big)=\big((a+b)^2-c^2\big)\big(c^2-(a-b)^2\big).$$
+  This is $(a+b+c)(a+b-c)(c+a-b)(c-a+b)=2s\cdot2(s-c)\cdot2(s-b)\cdot2(s-a)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.heron
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $16F^2=4a^2b^2-(a^2+b^2-c^2)^2$.
+  title: Area and scalar product
+- id: s2
+  output: The formula holds.
+  title: Factorise
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Heron.lean
+  declaration: Arche.Lessons.PlaneGeometry.Heron.heron
+  scope: With sides given by edge norms and area by the absolute half-determinant, the Gram identity and polarization
+    give the quartic, then difference-of-squares factorization gives the semiperimeter formula.

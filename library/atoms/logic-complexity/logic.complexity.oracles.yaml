@@ -1,0 +1,22 @@
+id: logic.complexity.oracles
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Why the question P = NP is difficult
+gist: If machines may ask a helper questions, the answer to the question depends on the helper.
+body: |-
+  Let $A$ be a set of words. A machine with the *oracle* $A$ has an additional tape on which it can write a word $w$ and learn in one step whether $w\in A$. Let $\mathbf P^A$ and $\mathbf{NP}^A$ be the classes for such machines.
+
+  (a) There is $A$ with $\mathbf P^A=\mathbf{NP}^A$.
+
+  (b) There is $B$ with $\mathbf P^B\ne\mathbf{NP}^B$.
+
+  So a proof of $\mathbf P\ne\mathbf{NP}$ or $\mathbf P=\mathbf{NP}$ cannot consist only of arguments that remain true for all oracles.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Know P and NP.

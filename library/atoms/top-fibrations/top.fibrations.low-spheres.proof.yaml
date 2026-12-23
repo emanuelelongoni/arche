@@ -1,0 +1,38 @@
+id: top.fibrations.low-spheres.proof
+kind: proof
+cluster: top-fibrations
+status: draft
+title: Make the map piecewise linear
+gist: After a small change the image lies in finitely many subspaces, so it misses a point.
+body: |-
+  *The idea*
+
+  A continuous map may cover the whole sphere even if $k<n$. A piecewise linear one cannot.
+
+  *The argument*
+
+  Let $f:I^k\to S^n\subset\mathbb R^{n+1}$ with $f(\partial I^k)=\{e\}$.
+
+  *Step 1.* $f$ is homotopic, with the border held fixed, to $\frac{g}{|g|}$ with a map $g:I^k\to\mathbb R^{n+1}\setminus\{0\}$ that is affine on each simplex of a triangulation of $I^k$. As $f$ is uniformly continuous, there is a triangulation of $I^k$ such that the values of $f$ on each simplex differ by less than $1$. Let $g$ agree with $f$ at the vertices and be affine on the simplices. Then $|g-f|<1$, and $g=e$ on the border. So $(1-s)f+sg\ne0$ for $0\le s\le1$. Dividing by the length gives the homotopy.
+
+  *Step 2.* $f$ is homotopic to the constant map. On each simplex the values of $g$ lie in a linear subspace of dimension at most $k+1\le n$. So the values of $\frac g{|g|}$ lie in finitely many proper subspaces of $\mathbb R^{n+1}$. These do not cover the sphere. Let $q$ be a point of the sphere that is not in them. Then $q\ne e$. The space $S^n\setminus\{q\}$ is homeomorphic to $\mathbb R^n$ and can be contracted to $e$ with $e$ held fixed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.fibrations.low-spheres
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $f$ is homotopic, with the border held fixed, to $\frac{g}{|g|}$ with a map $g:I^k\to\mathbb R^{n+1}\setminus\{0\}$
+    that is affine on each simplex of a triangulation of $I^k$.
+  title: A piecewise linear map
+- id: s2
+  output: $f$ is homotopic to the constant map.
+  title: A missed point
+  after:
+  - s1

@@ -1,0 +1,38 @@
+id: ring.comm.ufd-closed.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Lowest terms
+gist: Clearing denominators shows that each prime factor of the denominator divides the numerator.
+body: |-
+  *The idea*
+
+  This is the usual argument that $\sqrt2$ is irrational, for all monic equations at once.
+
+  *The argument*
+
+  *Step 1.* Let $x=\frac ab$ be integral over the domain $A$, where $a$ and $b$ have no common prime factor; then $b$ is a unit. Multiply the equation $x^n+a_1x^{n-1}+\cdots+a_n=0$ by $b^n$. This gives $a^n=-b(a_1a^{n-1}+a_2a^{n-2}b+\cdots+a_nb^{n-1})$. A prime element that divides $b$ divides $a^n$, and so $a$. But there is no common one. So $b$ is a unit, and $x\in A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.ufd-closed
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x=\frac ab$ be integral over the domain $A$, where $a$ and $b$ have no common prime factor; then
+    $b$ is a unit.
+  title: The denominator is a unit
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/UfdClosed.lean
+  declaration: Arche.Lessons.CommutativeRings.UfdClosed.certificate
+  scope: Clearing the denominator in a monic equation forces it to divide the numerator power, and reducedness excludes
+    every prime divisor. The companion theorem rational specializes the conclusion to integers in the rationals.

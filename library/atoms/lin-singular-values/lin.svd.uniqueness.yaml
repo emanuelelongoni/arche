@@ -1,0 +1,18 @@
+id: lin.svd.uniqueness
+kind: statement
+cluster: lin-singular-values
+status: draft
+title: The singular values are determined by the matrix
+gist: The two frames can be chosen in different ways, but the stretching factors cannot.
+body: 'Let $A$ be an $m$ by $n$ matrix over $\mathbb R$ or $\mathbb C$, and let $p=\min(m,n)$. In every singular
+  value decomposition of $A$ [[lin.svd.existence]] the list $\sigma_1\ge\cdots\ge\sigma_p$ is the same: $\sigma_i^2$
+  is the $i$-th largest eigenvalue of $A^*A$. The numbers $\sigma_i$ are called the *singular values* of $A$. The
+  matrices $A$ and $A^*$ have the same singular values.'
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: Know the decomposition.

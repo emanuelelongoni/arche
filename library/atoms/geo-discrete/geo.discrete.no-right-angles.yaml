@@ -1,0 +1,17 @@
+id: geo.discrete.no-right-angles
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Many sign vectors contain two orthogonal ones
+gist: A family of sign vectors without two orthogonal ones is very small compared with all sign vectors.
+body: |-
+  (Frankl and Wilson) Let $p$ be an odd prime number and $n=4p$. Let $V$ be the set of all $x\in\{1,-1\}^n$ with $x_1=1$ and an even number of entries $-1$. It has $2^{n-2}$ elements. If $Q\subseteq V$ contains no two orthogonal vectors, then
+  $$|Q|\le\sum_{i=0}^{p-1}\binom{n-1}i.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.two-distances
+  capability: read
+  reason: Know how independent polynomials bound the size of a family.

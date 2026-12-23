@@ -1,0 +1,48 @@
+id: ana.ergodic.digits.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: The digit is a function of the point
+gist: Apply the ergodic theorem to the indicator of a digit, to its logarithm and to the cut-off digit.
+body: |-
+  *The idea*
+
+  Let $a(x)=\lfloor\frac1x\rfloor$. Then $a_{i+1}(x)=a(G^ix)$.
+
+  *The argument*
+
+  Sets of measure $0$ are the same for $\gamma$ and for the length.
+
+  *Step 1.* Part (a) holds. The limit is $\gamma(a=k)$ by [[ana.ergodic.birkhoff]]. We have $a(x)=k$ for $\frac1{k+1}<x<\frac1k$. So the value is $\log_2\frac{1+1/k}{1+1/(k+1)}=\log_2\frac{(k+1)^2}{k(k+2)}$.
+
+  *Step 2.* Part (b) holds. The function $\ln a$ is integrable, because $\sum\ln k\cdot\gamma(a=k)$ converges: the terms are at most a constant times $\frac{\ln k}{k^2}$. The mean of $\ln a_i$ tends to this sum. Take the exponential function.
+
+  *Step 3.* Part (c) holds. For each $M$ the lower limit of the means is at least the integral of $\min(a,M)$, which is $\sum_k\min(k,M)\gamma(a=k)$. This tends to infinity with $M$, because $k\,\gamma(a=k)$ is at least a positive constant divided by $k$. Use the countably many $M\in\mathbb N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.ergodic.digits
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: Replace means along the orbit by integrals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Frequencies
+- id: s2
+  output: Part (b) holds.
+  title: The geometric mean
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The arithmetic mean
+  after:
+  - s1

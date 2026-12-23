@@ -1,0 +1,55 @@
+id: comb.designs.latin.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Each square is a class of parallel lines
+gist: The places of one symbol form a line, and each square gives a new direction.
+body: |-
+  *The idea*
+
+  The points are the $n^2$ places of the table. Rows and columns are two classes of parallel lines, and each square gives a further class: the sets of places with the same symbol.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By renaming the symbols let the first row of each square be $1,2,\ldots,n$. The entries in the second row at the first place are not $1$. In two orthogonal squares they are different, because each pair $(j,j)$ occurs already in the first row. So there are at most $n-1$ squares.
+
+  *Step 2.* If there are $n-1$ squares, they give an affine plane. There are $n+1$ classes of $n$ lines each, and each line has $n$ points. Lines of the same class have no common point, and lines of different classes have exactly one, by the definitions. So two points lie on at most one line. A point lies on $n+1$ lines, which contain $(n+1)(n-1)=n^2-1$ other points, and these are all. For a point $p$ that is not on a line $\ell$, the line through $p$ in the class of $\ell$ is the only one through $p$ without a point on $\ell$. There are three points that do not lie on one line, because $n\ge2$.
+
+  *Step 3.* An affine plane with $n$ points on each line gives $n-1$ squares. For a point $p$ that is not on a line $\ell$, the lines through $p$ are the $n$ lines to the points of $\ell$ and the parallel one. So each point lies on $n+1$ lines, there are $n+1$ classes of parallel lines, and $1+(n+1)(n-1)=n^2$ points. A class contains $n$ lines. Take two classes as rows and columns. Number the lines in each of the other classes, and write at each place the number of the line through it. Lines of different classes have exactly one common point. This says that we get Latin squares and that they are orthogonal.
+
+  *Step 4.* Part (c) holds. Let $F$ be a field with $n$ elements. For $m\ne0$ in $F$ let $L_m$ have the entry $mx+y$ in the row $x$ and the column $y$. These are Latin squares, and for $m\ne m'$ the two numbers $mx+y$ and $m'x+y$ determine $x$ and $y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.latin
+requires:
+- atom: geo.projective.completion
+  capability: apply
+  reason: Use the classes of parallel lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bound
+- id: s2
+  output: If there are $n-1$ squares, they give an affine plane.
+  title: From squares to planes
+  after:
+  - s1
+- id: s3
+  output: An affine plane with $n$ points on each line gives $n-1$ squares.
+  title: From planes to squares
+- id: s4
+  output: Part (c) holds.
+  title: Fields
+lean:
+  path: lean/Arche/Lessons/Designs/Latin.lean
+  declaration: Arche.Lessons.Designs.Latin.latin
+  scope: Normalising the first row gives the bound, parallel classes give both directions of the affine plane equivalence
+    from the incidence axioms, and nonzero field slopes give the prime-power construction. Latin and orthogonality
+    conditions use injectivity between finite sets of equal size.

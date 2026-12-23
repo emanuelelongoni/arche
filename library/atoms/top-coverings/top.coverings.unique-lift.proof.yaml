@@ -1,0 +1,40 @@
+id: top.coverings.unique-lift.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Agreeing and disagreeing are both open
+gist: Near each point both lifts stay in their sheets, which are equal or disjoint.
+body: |-
+  *The idea*
+
+  Compare the sheets that contain $g(y)$ and $h(y)$.
+
+  *The argument*
+
+  *Step 1.* The set $A=\{y:g(y)=h(y)\}$ and its complement are open, so $A=Y$. Let $y\in Y$, let $U$ be an evenly covered set that contains $p(g(y))$, and let $V$ and $V'$ be the sheets that contain $g(y)$ and $h(y)$. The set $N=g^{-1}(V)\cap h^{-1}(V')$ is an open neighbourhood of $y$. If $g(y)=h(y)$, then $V=V'$. As $p$ is injective on $V$, $g=h$ on $N$. If $g(y)\ne h(y)$, then $V\ne V'$, since both points lie over the same point of $U$. So $V$ and $V'$ are disjoint, and $g(z)\ne h(z)$ for all $z\in N$. As $A$ is not empty and $Y$ is connected, $A=Y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.coverings.unique-lift
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $A=\{y:g(y)=h(y)\}$ and its complement are open, so $A=Y$.
+  title: Both sets are open
+hypotheses:
+- hypothesis: $Y$ is connected.
+  used_in:
+  - s1
+- hypothesis: $g$ and $h$ agree at one point.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Coverings/UniqueLift.lean
+  declaration: Arche.Lessons.Coverings.UniqueLift.uniqueLift
+  scope: Two lifts with equal projections locally have fixed sheet labels on the intersection of the inverse images
+    of their sheets. Injectivity in the chart makes the equality locus clopen, and one agreement point forces equality.

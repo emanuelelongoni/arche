@@ -1,0 +1,20 @@
+id: geo.surfaces.minimal
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: Soap films
+gist: A surface cannot be made smaller by small changes only if its mean curvature is zero everywhere.
+body: |-
+  Let $X:U\to\mathbb R^3$ be a patch with four continuous derivatives. For a function $h:U\to\mathbb R$ with three continuous derivatives that is $0$ outside a compact set $C\subseteq U$, let $X^s=X+shN$, and let $\mathcal A(s)$ be the area of the part of $X^s$ over $C$, for small $|s|$. Then
+  $$\mathcal A'(0)=-2\int_CHh\sqrt{EG-F^2}\,du\,dv.$$
+  So $\mathcal A'(0)=0$ for all such $h$ and $C$ if and only if $H=0$ on $U$. Such a patch is called *minimal*.
+
+  The *catenoid* $X(u,v)=(\cosh v\cos u,\cosh v\sin u,v)$ and the *helicoid* $Y(u,v)=(\sinh v\sin u,-\sinh v\cos u,u)$ are minimal, and they have the same first fundamental form.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.curvature
+  capability: read
+  reason: Know the mean curvature.

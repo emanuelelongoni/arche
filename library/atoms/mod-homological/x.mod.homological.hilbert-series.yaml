@@ -1,0 +1,23 @@
+id: x.mod.homological.hilbert-series
+kind: problem
+cluster: mod-homological
+status: draft
+title: Counting with a resolution
+gist: Use a finite resolution to find the form of the dimensions of the parts of a graded module.
+body: Let $S=k[x_1,\ldots,x_n]$ and let $M=\bigoplus_{d\ge0}M_d$ be a graded $S$-module with finitely many generators.
+  Show that $\sum_d\dim(M_d)\,t^d=\dfrac{q(t)}{(1-t)^n}$ with a polynomial $q$ with integer coefficients. Find $q$
+  for $M=S/(f,g)$, where $f$ and $g$ are homogeneous of the positive degrees $a$ and $b$ without a common factor.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.syzygy
+  capability: read
+  reason: Know that graded modules have finite free resolutions.
+exercises:
+- atom: mod.homological.syzygy
+  capability: apply
+cue: named
+difficulty:
+- idea

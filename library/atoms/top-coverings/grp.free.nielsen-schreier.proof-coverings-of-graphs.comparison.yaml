@@ -1,0 +1,21 @@
+id: grp.free.nielsen-schreier.proof-coverings-of-graphs.comparison
+kind: comparison
+cluster: top-coverings
+status: draft
+title: Coverings or words
+gist: The topological proof makes the subgroup visible, and the proof with words gives explicit generators.
+body: |-
+  In the proof by coverings [[grp.free.nielsen-schreier.proof-coverings-of-graphs]] the subgroup is seen at once as the group of loops of a graph. The formula for the rank is a count of edges and vertices.
+
+  The proof with transversals [[grp.free.nielsen-schreier.proof-schreier-rewriting]] does the same without topology. A transversal in which every initial part of a word is again a member is a spanning tree of the graph of cosets. The generators $t\,b\,\overline{tb}^{-1}$ are the loops that go through the tree to $t$, along the edge $b$ and back through the tree.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- grp.free.nielsen-schreier.proof-coverings-of-graphs
+- grp.free.nielsen-schreier.proof-schreier-rewriting
+requires:
+- atom: grp.free.nielsen-schreier
+  capability: read
+  reason: Know that subgroups of free groups are free.

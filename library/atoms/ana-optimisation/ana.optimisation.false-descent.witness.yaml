@@ -1,0 +1,32 @@
+id: ana.optimisation.false-descent.witness
+kind: witness
+cluster: ana-optimisation
+status: draft
+title: Along the ridge to the pass
+gist: On a saddle a ball that starts exactly on the line through the pass stops at the pass.
+body: |-
+  Let $f(x,y)=x^2-y^2$ and $0<s<1$. Gradient descent gives $x_{k+1}=(1-2s)x_k$ and $y_{k+1}=(1+2s)y_k$. For $(x_0,y_0)=(1,0)$ the points tend to $(0,0)$. But $f(0,y)=-y^2<0$ for $y\ne0$, so $(0,0)$ is no local minimum.
+
+  *What is true*
+
+  If the points converge, the gradient is $0$ at the limit. For a convex function this is a minimum. In the example every start with $y_0\ne0$ runs away from the pass. So the bad starting points form a set of measure $0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.optimisation.false-descent
+requires:
+- atom: ana.optimisation.false-descent
+  capability: read
+  reason: Test the claim on a saddle.
+- atom: ana.optimisation.convex
+  capability: read
+  reason: Know gradient descent.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Optimisation/FalseDescent.lean
+  declaration: Arche.Lessons.Optimisation.FalseDescent.saddle
+  scope: Computes the partial derivatives and iterates, proves convergence to a nonminimum from (1,0), escape off
+    the axis and nullity of the exceptional set. Theorem limitGradient gives stationarity and the convex correction.

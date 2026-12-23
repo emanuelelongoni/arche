@@ -1,0 +1,21 @@
+id: prob.chains.metropolis
+kind: statement
+cluster: prob-chains
+status: draft
+title: The Metropolis algorithm
+gist: One can build a chain with a prescribed stationary distribution knowing only quotients of its probabilities.
+body: |-
+  Let $S$ be a finite nonempty set, $\pi$ a distribution with $\pi_x>0$ for all $x$, and $Q=(q_{xy})$ a stochastic matrix with $q_{xy}=q_{yx}$. For $x\ne y$ let
+  $$p_{xy}=q_{xy}\min\Bigl(1,\frac{\pi_y}{\pi_x}\Bigr),\qquad p_{xx}=1-\sum_{y\ne x}p_{xy}.$$
+  Then $P$ is a stochastic matrix with the stationary distribution $\pi$. If $Q$ is irreducible, so is $P$, and $\pi$ is the only stationary distribution.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.detailed-balance
+  capability: read
+  reason: Know detailed balance.
+- atom: prob.chains.chain
+  capability: read
+  reason: Know irreducible chains.

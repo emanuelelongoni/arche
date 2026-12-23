@@ -1,0 +1,60 @@
+id: x.top.degree.integral-equation.solution
+kind: solution
+cluster: top-degree
+status: draft
+title: No solution can be large
+gist: A square root grows more slowly than its argument, so all solutions of the shrunken equations stay in one
+  ball.
+body: |-
+  *The answer*
+
+  Let $X=C[0,1]$ with the maximum norm, and let $T(x)$ be the right side of the equation.
+
+  *The argument*
+
+  Let $|k|\le\kappa$ and $|g|\le\gamma$.
+
+  *Step 1.* On each ball $\{\|x\|\le R\}$ the map $T$ is continuous, and its values lie in a compact set. If $x_n\to x$ uniformly, then $\sqrt{1+|x_n|}\to\sqrt{1+|x|}$ uniformly, so $T(x_n)\to T(x)$. The values are bounded by $\gamma+\kappa\sqrt{1+R}$. And
+  $$|T(x)(t)-T(x)(t')|\le|g(t)-g(t')|+\sqrt{1+R}\int_0^1|k(t,s)-k(t',s)|\,ds$$
+  is small for close $t,t'$, for all these $x$ at once. Use [[ana.contract.arzela-ascoli]].
+
+  *Step 2.* There is $R$ such that $x=\lambda T(x)$ with $0<\lambda<1$ implies $\|x\|<R$. We have $\|x\|\le\gamma+\kappa\sqrt{1+\|x\|}$. The right side is smaller than $\|x\|$ for all large $\|x\|$.
+
+  *Step 3.* There is a solution. Take $\Omega=\{\|x\|<R\}$. By the second step the second case of [[top.degree.compact-maps]] (b) does not occur. So $T$ has a fixed point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.top.degree.integral-equation
+requires:
+- atom: top.degree.compact-maps
+  capability: apply
+  reason: Obtain a fixed point from a bound.
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Show that the values lie in a compact set.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On each ball $\{\|x\|\le R\}$ the map $T$ is continuous, and its values lie in a compact set.
+  title: A compact map
+- id: s2
+  output: There is $R$ such that $x=\lambda T(x)$ with $0<\lambda<1$ implies $\|x\|<R$.
+  title: A bound
+- id: s3
+  output: There is a solution.
+  title: The solution
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Degree/IntegralEquation.lean
+  declaration: Arche.Lessons.Degree.IntegralEquation.solution
+  scope: For continuous k and g on the unit square and interval there is a continuous solution, with the integral
+    taken for Lebesgue measure on the unit interval. The operator is continuous and compact on balls by the theorem
+    of Arzelà and Ascoli, solutions of the shrunken equations are bounded by an explicit radius, and the alternative
+    of Leray and Schauder applies.

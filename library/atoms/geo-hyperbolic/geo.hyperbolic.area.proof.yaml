@@ -1,0 +1,53 @@
+id: geo.hyperbolic.area.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: One corner at infinity
+gist: A triangle with a corner at infinity is easy to integrate, and every triangle is a difference of two such
+  triangles.
+body: |-
+  *The idea*
+
+  Over a piece of a half circle the area up to infinity is an integral that can be computed.
+
+  *The argument*
+
+  *Step 1.* The maps do not change the area. The determinant of the real derivative of a holomorphic $g$ is $|g'|^2$. By [[geo.hyperbolic.half-plane]] $|g'(z)|=\frac{\operatorname{Im}g(z)}{\operatorname{Im}z}$. Use [[ana.lebesgue.change-of-variables]]. The reflection $z\mapsto-\overline z$ has a real derivative with the determinant $-1$ and does not change $\operatorname{Im}z$.
+
+  *Step 2.* A triangle with an ideal corner and the angles $\alpha,\beta$ at the other two has the area $\pi-\alpha-\beta$. Send the ideal corner to $\infty$, and the side opposite to it to the circle $|z|=1$, by a shift and a scaling. The other sides are vertical half lines, which begin at $e^{i(\pi-\alpha)}$ and $e^{i\beta}$: the angle between the vertical line and the circle at $e^{i\beta}$ is $\beta$, because the line is perpendicular to the real axis and the circle to the radius. Here $\alpha=0$ or $\beta=0$ is allowed. The area is
+  $$\int_{-\cos\alpha}^{\cos\beta}\int_{\sqrt{1-x^2}}^\infty\frac{dy}{y^2}\,dx=\int_{-\cos\alpha}^{\cos\beta}\frac{dx}{\sqrt{1-x^2}}=\pi-\alpha-\beta.$$
+
+  *Step 3.* The theorem holds for all triangles $ABC$ with corners in $\mathbb H$. Extend the side $AB$ beyond $B$ to its ideal end $P$. The triangle $ACP$ is composed of $ABC$ and $BCP$. Let $\delta$ be the angle of $BCP$ at $C$. The angle of $BCP$ at $B$ is $\pi-\beta$, and the angle of $ACP$ at $C$ is $\gamma+\delta$. By the second step the area of $ABC$ is
+  $$(\pi-\alpha-\gamma-\delta)-(\pi-(\pi-\beta)-\delta)=\pi-\alpha-\beta-\gamma.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.area
+requires:
+- atom: geo.hyperbolic.half-plane
+  capability: apply
+  reason: Compute heights and derivatives of the maps.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Show that the area does not change.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps do not change the area.
+  title: The area does not change
+- id: s2
+  output: A triangle with an ideal corner and the angles $\alpha,\beta$ at the other two has the area $\pi-\alpha-\beta$.
+  title: One ideal corner
+  after:
+  - s1
+- id: s3
+  output: The theorem holds for all triangles $ABC$ with corners in $\mathbb H$.
+  title: All triangles
+  after:
+  - s2

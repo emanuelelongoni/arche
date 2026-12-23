@@ -1,0 +1,19 @@
+id: ana.optimisation.convex
+kind: definition
+cluster: ana-optimisation
+status: draft
+title: Smooth and strongly convex functions
+gist: Two numbers bound the curvature of a function from above and from below, and they decide how fast its minimum
+  can be found.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb R$ have continuous partial derivatives, with the gradient $\nabla f$. Let $L>0$ and $m\ge0$. The function $f$ is *$L$-smooth* if $|\nabla f(x)-\nabla f(y)|\le L|x-y|$ for all $x,y$. It is *convex* if $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for $0\le t\le1$. It is *$m$-strongly convex* if $f(x)-\frac m2|x|^2$ is convex.
+
+  *Gradient descent* with the step $s>0$ computes $x_{k+1}=x_k-s\nabla f(x_k)$ from a starting point $x_0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the gradient of a function of several variables.

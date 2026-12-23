@@ -1,0 +1,64 @@
+id: lin.forms.definite-minors.proof-by-interlacing
+kind: proof
+cluster: lin-forms
+status: draft
+title: At most one eigenvalue can fail
+gist: Interlacing keeps all eigenvalues but the last above those of the smaller matrix, and the determinant takes
+  care of the last one.
+body: |-
+  *The idea*
+
+  When a row and a column are added, the old eigenvalues lie between the new ones. All new eigenvalues but the smallest are therefore at least as large as some old one. So only the smallest can become negative, and the sign of the determinant would show it.
+
+  *The argument*
+
+  *Step 1.* A real symmetric matrix is positive definite exactly when all its eigenvalues are positive, and its determinant is their product. By [[lin.spectral.real-spectral]] there is an orthonormal basis of eigenvectors. In its coordinates $x^{\mathsf T}Ax=\sum\lambda_iy_i^2$.
+
+  *Step 2.* If $A$ is positive definite, all $d_k$ are positive. Each corner is positive definite, as one sees from vectors whose last coordinates are $0$. By the first step its determinant is a product of positive numbers.
+
+  *Step 3.* If all $d_k$ are positive, $A$ is positive definite. Use induction on $n$. For $n\le1$ the claim is clear. Let $n\ge2$, let $\lambda_1\ge\cdots\ge\lambda_n$ be the eigenvalues of $A$ and $\mu_1\ge\cdots\ge\mu_{n-1}$ those of the corner $B$ of size $n-1$. By induction and the first step all $\mu_i$ are positive. By [[lin.spectral.interlacing]] $\lambda_i\ge\mu_i>0$ for $i\le n-1$. Since $\lambda_1\cdots\lambda_n=d_n>0$, also $\lambda_n>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.definite-minors
+requires:
+- atom: lin.spectral.interlacing
+  capability: apply
+  reason: Compare the eigenvalues of a matrix and its corner.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Read the form and the determinant from the eigenvalues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A real symmetric matrix is positive definite exactly when all its eigenvalues are positive, and its determinant
+    is their product.
+  title: Definite means positive eigenvalues
+- id: s2
+  output: If $A$ is positive definite, all $d_k$ are positive.
+  title: Positive definite matrices have positive determinants
+  after:
+  - s1
+- id: s3
+  output: If all $d_k$ are positive, $A$ is positive definite.
+  title: Go from one size to the next
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$.
+  used_in:
+  - s1
+- hypothesis: $A$ is symmetric.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Forms/Definite.lean
+  declaration: Arche.Lessons.Forms.Definite.byInterlacing
+  scope: Uses the real spectral expansion and determinant product on successive leading corners. Spectral.Variational.interlacing
+    bounds all but the last eigenvalue and the determinant fixes its sign.

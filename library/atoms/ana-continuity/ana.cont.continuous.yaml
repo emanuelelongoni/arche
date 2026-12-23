@@ -1,0 +1,22 @@
+id: ana.cont.continuous
+kind: definition
+cluster: ana-continuity
+status: draft
+title: Continuous functions
+gist: Small changes of the input cause small changes of the output.
+body: |-
+  Let $D\subseteq\mathbb R$ and $f:D\to\mathbb R$. The function $f$ is *continuous at* $x\in D$ if for every $\varepsilon>0$ there is $\delta>0$ with $|f(y)-f(x)|<\varepsilon$ for all $y\in D$ with $|y-x|<\delta$. It is *continuous* if this holds at every $x\in D$.
+
+  An equivalent condition uses sequences: whenever $x_n\in D$ converge to $x$, the values $f(x_n)$ converge to $f(x)$. If the first condition fails for some $\varepsilon$, one can choose for each $\delta=\frac1n$ a point $x_n$ with $|x_n-x|<\frac1n$ and $|f(x_n)-f(x)|\ge\varepsilon$.
+
+  The function $f$ is *uniformly continuous* if for every $\varepsilon>0$ there is one $\delta>0$ with $|f(y)-f(x)|<\varepsilon$ for all $x,y\in D$ with $|y-x|<\delta$.
+
+  Sums, products and compositions of continuous functions are continuous, and so are polynomials.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know the real numbers and limits of sequences.

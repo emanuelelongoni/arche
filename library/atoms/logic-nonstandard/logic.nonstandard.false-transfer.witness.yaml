@@ -1,0 +1,24 @@
+id: logic.nonstandard.false-transfer.witness
+kind: witness
+cluster: logic-nonstandard
+status: draft
+title: The set of all infinitesimals
+gist: Twice an infinitesimal is infinitesimal, and half of a number that is not is not, so there is no least bound.
+body: |-
+  Let $E$ be the set of the infinitesimals. It is bounded above by $1$. Suppose that $s$ is its least upper bound. As $E$ contains the positive number $\frac1\omega$, $s>0$. If $s$ is infinitesimal, then $2s\in E$ and $2s>s$, a contradiction. If $s$ is not infinitesimal, then $\frac s2$ is not infinitesimal either, and it is larger than every infinitesimal. So $\frac s2$ is a smaller upper bound, a contradiction.
+
+  *What is true*
+
+  The transfer principle speaks about formulas in which the quantifiers run over numbers. The statement on bounded sets has a quantifier over all sets of numbers. Its transferred form speaks only about internal sets, and for these it is true by [[logic.nonstandard.internal]] (a). So $E$ is not internal, and neither is $\mathbb N$ or the set of all finite numbers.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: logic.nonstandard.false-transfer
+requires:
+- atom: logic.nonstandard.false-transfer
+  capability: read
+  reason: Look for a set without a least upper bound.
+parts:
+- id: what-is-true
+  title: What is true

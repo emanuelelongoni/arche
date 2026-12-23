@@ -1,0 +1,48 @@
+id: ana.banach-algebras.spectrum.proof-by-roots-of-unity
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: Averages over roots of unity
+gist: Averaging inverses over the roots of unity gives the inverse for a high power, and this compares two radii.
+body: |-
+  *The idea*
+
+  (Rickart) For $\omega=e^{2\pi i/n}$ we have $\dfrac1n\displaystyle\sum_{k=0}^{n-1}\frac1{1-\omega^kx}=\frac1{1-x^n}$. No function theory is needed.
+
+  *The argument*
+
+  Let $r=r(a)>0$ first.
+
+  *Step 1.* If all $1-\omega^kx$ with $0\le k<n$ are invertible, then $1-x^n$ is invertible, and its inverse is $\frac1n\sum_k(1-\omega^kx)^{-1}$. We have $1-x^n=\prod_k(1-\omega^kx)$, so it is invertible. The identity of polynomials $\frac1n\sum_k\prod_{j\ne k}(1-\omega^jX)=1$ holds, since both sides have a degree less than $n$ and agree at the $n$ numbers $X=\omega^{-k}$: there the value of the left side is $\frac1n\prod_{j=1}^{n-1}(1-\omega^j)=1$. Insert $x$ and divide by $1-x^n$.
+
+  *Step 2.* There is $\lambda\in\sigma(a)$ with $|\lambda|=r$. Suppose not. Then $R(\lambda)=(1-\lambda^{-1}a)^{-1}$ is defined and continuous for $|\lambda|\ge r$, and uniformly continuous for $r\le|\lambda|\le2r$. Let $\varepsilon>0$. There is $s$ with $1<s\le2$ such that $\|R(\lambda)-R(s\lambda)\|\le\varepsilon$ for $|\lambda|=r$. Averaging over the numbers $\lambda=\omega^{-k}r$ gives for all $n$
+  $$\bigl\|(1-r^{-n}a^n)^{-1}-(1-(sr)^{-n}a^n)^{-1}\bigr\|\le\varepsilon.$$
+  As $sr>r(a)$, $(sr)^{-n}a^n\to0$, and the second inverse tends to $1$. So $(1-r^{-n}a^n)^{-1}\to1$, because $\varepsilon$ is arbitrary, and $r^{-n}a^n\to0$. But $\|a^n\|\ge r^n$ for all $n$, because $r$ is the infimum of the numbers $\|a^n\|^{1/n}$. This is a contradiction.
+
+  *Step 3.* If $r(a)=0$, then $0\in\sigma(a)$. If $a$ is invertible, then $1\le\|a^n\|\,\|a^{-1}\|^n$ for all $n$, so $r(a)>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.spectrum
+requires:
+- atom: ana.banach-algebras.algebra
+  capability: apply
+  reason: Use that inverses depend continuously on the element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all $1-\omega^kx$ with $0\le k<n$ are invertible, then $1-x^n$ is invertible, and its inverse is $\frac1n\sum_k(1-\omega^kx)^{-1}$.
+  title: An average
+- id: s2
+  output: There is $\lambda\in\sigma(a)$ with $|\lambda|=r$.
+  title: Two circles
+  after:
+  - s1
+- id: s3
+  output: If $r(a)=0$, then $0\in\sigma(a)$.
+  title: Radius zero

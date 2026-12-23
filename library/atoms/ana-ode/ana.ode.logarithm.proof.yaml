@@ -1,0 +1,42 @@
+id: ana.ode.logarithm.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: The logarithm series ends
+gist: For a nilpotent matrix the series for the logarithm has only finitely many terms.
+body: |-
+  *The idea*
+
+  After one period the equation is the same as at the beginning. So $X(t+T)=X(t)X(T)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $M=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. The eigenvalues of $D$ are those of $M$, so $D$ is invertible. Then $M=D(1+R)$ with $R=D^{-1}N$, which is nilpotent and commutes with $D$. Let $q$ be a polynomial such that $q(\lambda)$ is a logarithm of $\lambda$ for each eigenvalue $\lambda$ of $D$. Then $\exp(q(D))=D$. Let $R'=R-\frac{R^2}2+\frac{R^3}3-\cdots$, a finite sum. The identity $\exp(\ln(1+z))=1+z$ between power series gives $\exp(R')=1+R$. The matrices $q(D)$ and $R'$ commute. So $B=q(D)+R'$ has the required property.
+
+  *Step 2.* Part (b) holds. The function $X$ exists for all $t$, because the equation is linear, and it is unique by [[ana.contract.gronwall]]. Its values are invertible: if $X(t_1)v=0$, then $X(t)v$ is a solution that is $0$ at $t_1$, so $v=X(0)v=0$. The functions $X(t+T)$ and $X(t)X(T)$ satisfy the same equation and agree for $t=0$. So they are equal. Choose $B$ with $\exp(TB)=X(T)$ by (a), and let $Q(t)=X(t)\exp(-tB)$. Then $Q(t+T)=X(t)X(T)\exp(-TB)\exp(-tB)=Q(t)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.logarithm
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: Split the matrix into two parts that commute.
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Know that a linear system has only one solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A logarithm
+- id: s2
+  output: Part (b) holds.
+  title: One period
+  after:
+  - s1

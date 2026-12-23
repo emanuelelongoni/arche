@@ -1,0 +1,44 @@
+id: x.grp.reflections.stabiliser.solution
+kind: solution
+cluster: grp-reflections
+status: draft
+title: Take off one reflection at a time
+gist: A simple root that becomes negative must be orthogonal to the fixed vector.
+body: |-
+  *The answer*
+
+  Use induction on the length. If $w\ne e$, some simple root becomes negative under $w$. Its reflection fixes $u$ and shortens $w$.
+
+  *The argument*
+
+  *Step 1.* If $wu=u$ and $w\ne e$, there is $\alpha\in\Delta$ with $s_\alpha u=u$ and $\ell(ws_\alpha)<\ell(w)$. Some positive root becomes negative under $w$, so some simple root $\alpha$ does as well. Then $\ell(ws_\alpha)<\ell(w)$ by [[grp.reflections.length]]. The negative root $w\alpha$ has coefficients at most $0$, so $(u,w\alpha)\le0$. On the other hand $(u,w\alpha)=(wu,w\alpha)=(u,\alpha)\ge0$. So $(u,\alpha)=0$, and $s_\alpha u=u$.
+
+  *Step 2.* The claim holds. The element $ws_\alpha$ also fixes $u$, and it is shorter. By induction it is a product of simple reflections that fix $u$. Multiply by $s_\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.reflections.stabiliser
+requires:
+- atom: grp.reflections.length
+  capability: apply
+  reason: Shorten an element by a simple reflection.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $wu=u$ and $w\ne e$, there is $\alpha\in\Delta$ with $s_\alpha u=u$ and $\ell(ws_\alpha)<\ell(w)$.
+  title: One reflection
+- id: s2
+  output: The claim holds.
+  title: Induction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reflections/Stabiliser.lean
+  declaration: Arche.Lessons.Reflections.Stabiliser.stabiliser
+  scope: A negative image of a simple root forces orthogonality to the fixed vector by invariance and nonnegative
+    coordinates. Length induction constructs a word whose every letter fixes that vector.

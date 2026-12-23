@@ -1,0 +1,37 @@
+id: nt.finite-equations.gauss-sums.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: Sum over all shifts
+gist: The sum of the squared absolute values over all multiples is computed in two ways.
+body: |-
+  *The idea*
+
+  A sum of $\psi(ax)$ over all $a\in F$ is $q$ for $x=0$ and $0$ otherwise.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Replace $t$ by $a^{-1}t$. The map $\psi$ is not constant, since $\operatorname{Tr}$ is a polynomial of degree $p^{r-1}<q$.
+
+  *Step 2.* Part (b) holds. $g(\epsilon)=\sum\psi(t)=0$. Let $\chi\ne\epsilon$ and $S(a)=\sum_t\chi(t)\psi(at)$. By (a) $|S(a)|=|g(\chi)|$ for $a\ne0$, and $S(0)=\sum\chi(t)=0$. So
+  $$(q-1)|g(\chi)|^2=\sum_a|S(a)|^2=\sum_{t,u}\chi(t)\overline{\chi(u)}\sum_a\psi(a(t-u))=q\sum_{t\ne0}1=q(q-1).$$
+  Moreover $\overline{g(\chi)}=\sum\bar\chi(t)\psi(-t)=\chi(-1)g(\bar\chi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.gauss-sums
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiples
+- id: s2
+  output: Part (b) holds.
+  title: The absolute value
+  after:
+  - s1

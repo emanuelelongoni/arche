@@ -1,0 +1,21 @@
+id: ana.semigroups.dissipative
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Operators that lose energy
+gist: In a Hilbert space it is enough that the operator does not increase lengths and that one equation can always
+  be solved.
+body: |-
+  (Lumer and Phillips) Let $A$ be a linear map from a dense subspace $D(A)$ of a Hilbert space $H$ to $H$. The following are equivalent:
+
+  (a) $A$ is the generator of a contraction semigroup.
+
+  (b) $\operatorname{Re}\langle Ax,x\rangle\le0$ for all $x\in D(A)$, and $1-A:D(A)\to H$ is surjective.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.hille-yosida
+  capability: read
+  reason: Know the conditions for a generator.

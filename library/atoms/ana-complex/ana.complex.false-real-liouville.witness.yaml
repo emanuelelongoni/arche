@@ -1,0 +1,29 @@
+id: ana.complex.false-real-liouville.witness
+kind: witness
+cluster: ana-complex
+status: draft
+title: The sine
+gist: On the real line the sine stays bounded, but it grows without bound in other directions.
+body: |-
+  The sine has the power series $x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$, which converges for all $x$. It satisfies $|\sin x|\le1$ and is not constant.
+
+  *What is true*
+
+  The same series defines $\sin z$ for all complex $z$. This function is holomorphic and not constant, so it must be unbounded by [[ana.complex.liouville]]. Indeed $\sin(iy)=\frac{e^{-y}-e^y}{2i}$ has the absolute value $\frac{e^y-e^{-y}}2$ for $y>0$. The real line shows only a small part of the function.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.complex.false-real-liouville
+requires:
+- atom: ana.complex.false-real-liouville
+  capability: read
+  reason: Test the claim on a familiar periodic function.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Liouville.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Liouville.sine
+  scope: Both sine series converge everywhere and both functions are nonconstant. Real sine is bounded by one, while
+    complex sine is entire and unbounded by Liouville, with the stated imaginary-axis formula and modulus.

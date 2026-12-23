@@ -1,0 +1,51 @@
+id: nt.analytic.theta-integral.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: The transform is the logarithmic derivative
+gist: The transform of the error is, up to a harmless part, the logarithmic derivative of zeta without its pole.
+body: |-
+  *The idea*
+
+  Substitute $x=e^t$. The integral becomes $\int f(t)dt$ with a bounded function $f$.
+
+  *The argument*
+
+  The bound for $\vartheta$ is [[nt.primes.chebyshev-upper]].
+
+  *Step 1.* Let $\Phi(s)=\sum_p\frac{\ln p}{p^s}$ for $\operatorname{Re}s>1$. Then $\Phi(s)-\frac1{s-1}$ has a holomorphic continuation to an open set that contains all $s$ with $\operatorname{Re}s\ge1$. By [[nt.analytic.zeta]] (c)
+  $$-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{\ln p}{p^s-1}=\Phi(s)+\sum_p\frac{\ln p}{p^s(p^s-1)}.$$
+  The last series converges uniformly for $\operatorname{Re}s\ge\sigma>\frac12$, so its sum is holomorphic for $\operatorname{Re}s>\frac12$. By [[nt.analytic.zeta-strip]] and [[nt.analytic.line-one]] $\frac{\zeta'}\zeta$ is holomorphic near each point $s\ne1$ with $\operatorname{Re}s\ge1$, and near $1$ it is $-\frac1{s-1}$ plus a holomorphic function.
+
+  *Step 2.* The limit exists. As $\ln p\;p^{-s}=s\int_p^\infty\ln p\;x^{-s-1}dx$, we have $\Phi(s)=s\int_1^\infty\vartheta(x)x^{-s-1}dx=s\int_0^\infty\vartheta(e^t)e^{-st}dt$. Let $f(t)=\vartheta(e^t)e^{-t}-1$. This function is bounded. For $\operatorname{Re}z>0$
+  $$\int_0^\infty f(t)e^{-zt}dt=\frac{\Phi(z+1)}{z+1}-\frac1z=\frac1{z+1}\Bigl(\Phi(z+1)-\frac1z-1\Bigr).$$
+  By the first step it has a continuation as in [[nt.analytic.newman]]. So $\int_0^Tf(t)dt=\int_1^{e^T}\frac{\vartheta(x)-x}{x^2}dx$ converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.theta-integral
+requires:
+- atom: nt.analytic.newman
+  capability: apply
+  reason: Conclude that the integral converges.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: Know the logarithmic derivative of the zeta function.
+- atom: nt.analytic.zeta-strip
+  capability: apply
+  reason: Know the pole at one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Phi(s)=\sum_p\frac{\ln p}{p^s}$ for $\operatorname{Re}s>1$.
+  title: A sum over primes
+- id: s2
+  output: The limit exists.
+  title: The transform
+  after:
+  - s1

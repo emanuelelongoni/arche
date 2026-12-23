@@ -1,0 +1,50 @@
+id: top.dynamics.golden.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The trace of a power
+gist: Periodic sequences are closed walks in a graph with two vertices, and a trace counts them.
+body: |-
+  *The idea*
+
+  Let $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$, where the entry in the row $i$ and the column $j$ says whether $j$ may follow $i$, with $i,j\in\{0,1\}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $w_n$ be the number of words of length $n$ without two neighbouring ones. Each can be continued by zeros. We have $w_1=2$, $w_2=3$ and $w_n=w_{n-1}+w_{n-2}$, since a word ends with $0$ or with $01$. So $w_n=F_{n+2}$. This is $\frac{\varphi^{n+2}-(-1/\varphi)^{n+2}}{\sqrt5}$. So $\frac{\ln w_n}n\to\ln\varphi$. Use [[top.dynamics.entropy]].
+
+  *Step 2.* Part (b) holds. A sequence with $\sigma^n(x)=x$ is given by $x_1,\ldots,x_n$, where each member may follow the one before and $x_1$ may follow $x_n$. So the number is $\sum A_{x_1x_2}A_{x_2x_3}\cdots A_{x_nx_1}=\operatorname{tr}A^n$. The eigenvalues of $A$ are $\varphi$ and $-\frac1\varphi$. By induction $A^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$.
+
+  *Step 3.* Part (c) holds. If $q_d$ is the number of the points with the least period $d$, then $p_n=\sum_{d\mid n}q_d$. By [[comb.order.mobius]] for the divisors of $n$, $q_n=\sum_{d\mid n}\mu\bigl(\frac nd\bigr)p_d$. Each orbit with the least period $n$ has $n$ points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.golden
+requires:
+- atom: comb.order.mobius
+  capability: apply
+  reason: Pass from all periods to least periods.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Words
+- id: s2
+  output: Part (b) holds.
+  title: Closed walks
+- id: s3
+  output: Part (c) holds.
+  title: Least periods
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Dynamics/Golden.lean
+  declaration: Arche.Lessons.Dynamics.Golden.golden
+  scope: Zero-extended words give the suffix recurrence and Binet limit, closed paths give the trace and both point
+    formulas, and divisor inversion with orbit sizes gives the orbit count. Entropy is expressed by the cited word-growth
+    limit without importing the separate entropy certificate.

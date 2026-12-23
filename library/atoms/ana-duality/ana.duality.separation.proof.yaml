@@ -1,0 +1,46 @@
+id: ana.duality.separation.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: The gauge of a convex set
+gist: A convex open set around zero defines a sublinear function, and a function on a line is extended below it.
+body: |-
+  *The idea*
+
+  How far must one enlarge a convex set around $0$ until it contains $x$? This number is a sublinear function of $x$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If the inequality holds, $f$ is continuous. If $f$ is continuous, there are $p_i$ and $r>0$ such that $\max p_i(x)<r$ implies $|f(x)|<1$. Applied to multiples of $x$ this gives $|f(x)|\le\frac2r\max p_i(x)$; if all $p_i(x)=0$, all multiples of $x$ have values less than $1$, so $f(x)=0$.
+
+  *Step 2.* Part (b) holds. Choose $a_0\in A$, $b_0\in B$, let $z=b_0-a_0$ and $C=A-B+z$. This set is convex and open, as a union of translates of $A$. It contains $0$, and $z\notin C$, as $A$ and $B$ are disjoint. Let $p(x)=\inf\{t>0:\frac xt\in C\}$. As $C$ is convex, $p(x+y)\le p(x)+p(y)$. We have $p(x)<1$ for $x\in C$, since $C$ is open, and $p(z)\ge1$. Define $f(tz)=t$ on the line through $z$. Then $f\le p$ there. By [[ana.measure.hahn-banach]] there is a linear extension $f\le p$ on $X$. It is less than $1$ on $C$ and so greater than $-1$ on $-C$. The set $C\cap(-C)$ contains a set $\max p_i(x)<r$, so $f$ is continuous as in the first step. For $a\in A$, $b\in B$ we have $f(a)-f(b)+1=f(a-b+z)<1$, so $f(a)<f(b)$. Let $c=\inf_Bf$. Then $f(a)\le c$ on $A$. Equality is impossible: as $A$ is open, $a+\delta z\in A$ for some $\delta>0$, and $f(a+\delta z)=f(a)+\delta$.
+
+  *Step 3.* Part (c) holds. For each $a\in A$ there is a neighbourhood $a+2V_a$ that does not meet $B$, where $V_a$ is a convex set of the form $\max p_i(x)<r$. Finitely many of the sets $a+V_a$ cover $A$. Let $V$ be the intersection of their $V_a$. Then $A+V$ is open, convex and disjoint from $B$. By (b) there is $f$ with $f(x)<c'\le f(b)$ for $x\in A+V$, $b\in B$. As $A$ is compact, $f$ has a maximum $c$ on $A$, and $c<c'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.separation
+requires:
+- atom: ana.measure.hahn-banach
+  capability: apply
+  reason: Extend a function from a line to the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Continuous functions
+- id: s2
+  output: Part (b) holds.
+  title: An open set
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: A compact set
+  after:
+  - s2

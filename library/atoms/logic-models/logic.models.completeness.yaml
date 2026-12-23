@@ -1,0 +1,18 @@
+id: logic.models.completeness
+kind: statement
+cluster: logic-models
+status: draft
+title: True and derivable are the same
+gist: A formula can be derived from finitely many premises exactly if it is true whenever they are.
+body: |-
+  Let $\Gamma$ be a finite set of propositional formulas and $A$ a formula. Then $\Gamma\vdash A$ if and only if $\Gamma\models A$. In particular the formulas that can be derived without premises are exactly the tautologies.
+
+  The theorem also holds for infinite sets $\Gamma$. The proof with maximal consistent sets shows this directly.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: Know when a formula follows and when it can be derived.

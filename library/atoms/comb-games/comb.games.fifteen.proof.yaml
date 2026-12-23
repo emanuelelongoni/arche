@@ -1,0 +1,59 @@
+id: comb.games.fifteen.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Read the tiles along a snake
+gist: Along a path through all cells most moves change nothing, and the others are cycles of odd length.
+body: |-
+  *The idea*
+
+  Read the tiles along a path that goes through the first row to the right, through the second to the left, and so on. A move along the path does not change the order of the tiles. A vertical move lets one tile jump over an even number of others.
+
+  *The argument*
+
+  *Step 1.* Only even permutations are possible. Colour the cells like a chessboard. With each move the empty cell changes its colour. So the number of moves is even when it returns. Each move is an exchange of a tile with the empty place, so a transposition of the $16$ objects. An even number of transpositions is an even permutation.
+
+  *Step 2.* Number the cells $1,\ldots,16$ along the snake and let $t_1,\ldots,t_{15}$ be the tiles in this order, without the empty cell; then the empty cell can be moved along the snake to any place without a change of $t_1,\ldots,t_{15}$, and a vertical move between the cells $i<j$ is a cycle of length $j-i$ of the tiles at the places $i,\ldots,j-1$ in the order. A tile that moves along the snake passes no other tile. If the empty cell is $i$ and the tile in cell $j$ moves there, it passes the tiles in the cells $i+1,\ldots,j-1$.
+
+  *Step 3.* For each $k$ with $1\le k\le13$ one can obtain the cycle of length $3$ of the places $k,k+1,k+2$. Neighbouring rows contain vertical pairs of cells with $j-i=3,5,7$. In the first two rows these are $(3,6)$, $(2,7)$ and $(1,8)$. They give a cycle of the places $3,4,5$, one of the places $2,\ldots,6$, and one of the places $1,\ldots,7$ that shifts all of them by one. Conjugate the first cycle with powers of the last one. This gives the cycles of $k,k+1,k+2$ for $1\le k\le5$. For the second and third row the pairs are $(7,10)$ and $(5,12)$, with the places $7,8,9$ and $5,\ldots,11$, which gives $5\le k\le9$. For the last two rows $(11,14)$ and $(9,16)$ give $9\le k\le13$.
+
+  *Step 4.* All even permutations can be obtained. It is enough to see that the cycles of length $3$ of consecutive places generate them. With such cycles one can bring any given tile to the first place, by moving it in steps of one or two. Then bring any given tile to the second place with cycles of the places $2$ to $15$, and so on up to the place $13$. The last two places are then determined, because the permutation is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.fifteen
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Compute the parity of a permutation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Only even permutations are possible.
+  title: Only even permutations
+- id: s2
+  output: Number the cells $1,\ldots,16$ along the snake and let $t_1,\ldots,t_{15}$ be the tiles in this order,
+    without the empty cell; then the empty cell can be moved along the snake to any place without a change of $t_1,\ldots,t_{15}$,
+    and a vertical move between the cells $i<j$ is a cycle of length $j-i$ of the tiles at the places $i,\ldots,j-1$
+    in the order.
+  title: Moves along the snake
+- id: s3
+  output: For each $k$ with $1\le k\le13$ one can obtain the cycle of length $3$ of the places $k,k+1,k+2$.
+  title: Consecutive cycles of length three
+  after:
+  - s2
+- id: s4
+  output: All even permutations can be obtained.
+  title: All even permutations
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Games/Fifteen.lean
+  declaration: Arche.Lessons.Games.Fifteen.fifteen
+  scope: A relative permutation fixing the lower right hole is reachable exactly when even. Snake slides and vertical
+    exchanges produce consecutive three-cycles by conjugation, then sorting leaves two places settled by parity.

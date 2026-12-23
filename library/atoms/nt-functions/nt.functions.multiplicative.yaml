@@ -1,0 +1,22 @@
+id: nt.functions.multiplicative
+kind: statement
+cluster: nt-functions
+status: draft
+title: Multiplicative functions
+gist: Functions that respect coprime products are determined by prime powers and are closed under convolution.
+body: |-
+  Let $A$ be a commutative ring with identity. An arithmetic function $f$ with values in $A$ is *multiplicative* if $f(1)=1$ and $f(mn)=f(m)f(n)$ for all $m,n\ge1$ without a common divisor greater than $1$.
+
+  (a) For each prime $p$ and each $k\ge1$ let $a_{p,k}$ be an element of $A$. There is exactly one multiplicative function $f$ with $f(p^k)=a_{p,k}$ for all $p$ and $k$.
+
+  (b) If $f$ and $g$ are multiplicative, then $f*g$ is multiplicative.
+
+  (c) If $f$ is multiplicative, then it has an inverse under convolution, and the inverse is multiplicative.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.arithmetic-function
+  capability: read
+  reason: Know the convolution $f*g$ and the function $\varepsilon$.

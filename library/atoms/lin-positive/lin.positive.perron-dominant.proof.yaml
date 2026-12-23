@@ -1,0 +1,68 @@
+id: lin.positive.perron-dominant.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Rescaling to a stochastic matrix
+gist: After dividing by the positive eigenvector, each coordinate of the image is an average of all coordinates.
+body: |-
+  *The idea*
+
+  Measure each coordinate in units of $v_i$ and divide by $\rho$. The matrix then becomes stochastic with positive entries. An average of complex numbers has the largest possible modulus only if all of them are equal.
+
+  *The argument*
+
+  *Step 1.* The matrix $B$ with the entries $b_{ij}=a_{ij}v_j/(\rho v_i)$ has positive entries and row sums $1$, and it is enough to prove the claims for $B$, $1$ and the column $\mathbf 1$ of ones. The row sums are $(Av)_i/(\rho v_i)=1$. With the diagonal matrix $D$ of the $v_i$ we have $B=\rho^{-1}D^{-1}AD$ and $v=D\mathbf 1$. So eigenvalues, eigenvectors and multiplicities of the two matrices correspond.
+
+  *Step 2.* If $Bz=\lambda z$ with $z\ne0$, then $|\lambda|<1$, or $\lambda=1$ and $z$ is a multiple of $\mathbf 1$. Let $|z_i|$ be the largest of the $|z_j|$. Then $\lambda z_i=\sum_jb_{ij}z_j$ gives $|\lambda||z_i|\le\sum_jb_{ij}|z_j|\le|z_i|$, so $|\lambda|\le1$. Suppose $|\lambda|=1$ and put $c=\lambda z_i$. Then $c$ is an average of the $z_j$ with positive weights, and $|z_j|\le|c|$. The real parts of $z_j/c$ are at most $1$ and have the average $1$. So all of them are $1$, and together with $|z_j/c|\le1$ this gives $z_j=c$ for all $j$. So $z$ is a multiple of $\mathbf 1$ and $\lambda=1$.
+
+  *Step 3.* The number $1$ is a simple root of $\chi_B$. Suppose $(B-I)^2z=0$. By the second step $(B-I)z=c\mathbf 1$ for some $c$. Then $B^kz=z+kc\mathbf 1$ for all $k$. The entries of $B^kz$ are averages of the $z_j$, so they are bounded. Hence $c=0$. So $\ker(B-I)^2=\ker(B-I)$, and then $\ker(B-I)^k=\ker(B-I)$ for all $k\ge1$. By [[lin.operator.primary]] for $\chi_B$ the space is the direct sum of the kernel of a power of $B-I$, which is one-dimensional, and of an invariant subspace on which $1$ is not an eigenvalue. So $\chi_B$ is $t-1$ times a polynomial that does not vanish at $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.perron-dominant
+requires:
+- atom: lin.operator.primary
+  capability: apply
+  reason: Compare the multiplicity of a root with the dimension of a primary piece.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $B$ with the entries $b_{ij}=a_{ij}v_j/(\rho v_i)$ has positive entries and row sums $1$, and
+    it is enough to prove the claims for $B$, $1$ and the column $\mathbf 1$ of ones.
+  title: Rescale
+- id: s2
+  output: If $Bz=\lambda z$ with $z\ne0$, then $|\lambda|<1$, or $\lambda=1$ and $z$ is a multiple of $\mathbf 1$.
+  title: Eigenvalues of modulus one
+  after:
+  - s1
+- id: s3
+  output: The number $1$ is a simple root of $\chi_B$.
+  title: The eigenvalue one is simple
+  after:
+  - s2
+hypotheses:
+- hypothesis: All entries of $A$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The entries of $v$ are positive.
+  used_in:
+  - s1
+- hypothesis: $Av=\rho v$ with $\rho>0$.
+  used_in:
+  - s1
+- hypothesis: $n\ge1$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Positive/Dominant.lean
+  declaration: Arche.Lessons.Positive.Dominant.dominant
+  scope: Proves strict dominance, the complex eigenline and root multiplicity one for the complexified matrix. Uses
+    diagonal rescaling in coordinates, rigidity of positive averages and bounded iterates, then the primary-decomposition
+    dimension formula on the original operator.

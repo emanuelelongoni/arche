@@ -1,0 +1,46 @@
+id: comb.partitions.recursion.proof
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Two series with the product one
+gist: The series of the partition numbers is the inverse of Euler's product.
+body: |-
+  *The idea*
+
+  The series $\sum p(n)X^n$ is $\prod\frac1{1-X^m}$. Multiply it by the product of the $1-X^m$.
+
+  *The argument*
+
+  *Step 1.* The recursion holds. We have
+  $$\Bigl(\sum_{m\ge0}p(m)X^m\Bigr)\Bigl(\sum_{k\in\mathbb Z}(-1)^kX^{k(3k+1)/2}\Bigr)=1$$
+  by [[comb.partitions.pentagonal]]. For $n\ge1$ the coefficient of $X^n$ is $0$. So $\sum_{k\in\mathbb Z}(-1)^kp\bigl(n-\frac{k(3k+1)}2\bigr)=0$. The term with $k=0$ is $p(n)$. Bring the others to the other side, and combine $k$ with $-k$. $\blacksquare$
+
+  *Remarks*
+
+  The first values are $1,1,2,3,5,7,11,15,22,30,42$. For example $p(10)=p(9)+p(8)-p(5)-p(3)=30+22-7-3=42$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.recursion
+requires:
+- atom: comb.partitions.pentagonal
+  capability: apply
+  reason: Expand the denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The recursion holds.
+  title: Compare coefficients
+lean:
+  path: lean/Arche/Lessons/Partitions/Recursion.lean
+  declaration: Arche.Lessons.Partitions.Recursion.recursion
+  scope: The partition series inverts the Euler product, and the paired expansion follows from Pentagonal.byJacobi
+    by stabilizing coefficients. Extracting a positive coefficient gives the signed recurrence with zero terms for
+    negative arguments.

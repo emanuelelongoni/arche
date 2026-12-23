@@ -1,0 +1,46 @@
+id: comb.games.bars.proof-by-colours
+kind: proof
+cluster: comb-games
+status: draft
+title: Colour the diagonals
+gist: Each bar contains every one of k colours once, but in a small remaining rectangle one colour occurs too often.
+body: |-
+  *The idea*
+
+  Give the square in row $i$ and column $j$ the colour $i+j$ modulo $k$. A bar has all $k$ colours. So all colours occur equally often.
+
+  *The argument*
+
+  If $k$ divides $m$ or $n$, a covering with parallel bars is clear. Number rows and columns from $0$.
+
+  *Step 1.* If there is a covering, every colour occurs equally often in the rectangle. Each bar contains each colour exactly once.
+
+  *Step 2.* Then $k$ divides $m$ or $n$. Otherwise let $m=ak+r$ and $n=bk+s$ with $0<r\le s<k$, after exchanging the sides if necessary. Cut off the first $ak$ rows, and then the first $bk$ columns of the rest. These parts can be covered by bars, so they contain all colours equally often. So this also holds for the remaining rectangle with $r$ rows and $s$ columns. Up to a shift of the colours we number its rows and columns from $0$ again. In every row $i$ with $0\le i<r$ the column $r-1-i$ has the colour $r-1$, and it exists because $r\le s$. So the colour $r-1$ occurs at least $r$ times. But each colour occurs $\frac{rs}k<r$ times, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.bars
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a covering, every colour occurs equally often in the rectangle.
+  title: Colours
+- id: s2
+  output: Then $k$ divides $m$ or $n$.
+  title: The remaining rectangle
+  after:
+  - s1
+hypotheses:
+- hypothesis: There is a covering.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Games/Bars.lean
+  declaration: Arche.Lessons.Games.Bars.colours
+  scope: Exact coverings are represented by equality of sums for every cell weight. Parallel bars prove sufficiency,
+    and counting each colour after stripping complete blocks forces divisibility by the short diagonal count.

@@ -1,0 +1,48 @@
+id: top.compact.urysohn-metric.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: The distance from a set
+gist: The distance from a set is continuous, and for a closed set it vanishes only on the set.
+body: |-
+  *The idea*
+
+  Compare how far a point is from the two sets.
+
+  *The argument*
+
+  *Step 1.* The function $x\mapsto d(x,C)$ is continuous, and for closed $C$ it is $0$ exactly on $C$. For $c\in C$ we have $d(x,C)\le d(x,c)\le d(x,y)+d(y,c)$, so $d(x,C)\le d(x,y)+d(y,C)$. Exchange $x$ and $y$ to get $|d(x,C)-d(y,C)|\le d(x,y)$. If $d(x,C)=0$, every ball around $x$ meets $C$, so $x\in C$.
+
+  *Step 2.* The function $f$ has the stated properties. The denominator is never $0$, because no point lies in both $A$ and $B$. We have $f(x)=0$ exactly if $d(x,A)=0$, and $f(x)=1$ exactly if $d(x,B)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.urysohn-metric
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $x\mapsto d(x,C)$ is continuous, and for closed $C$ it is $0$ exactly on $C$.
+  title: The distance from a set
+- id: s2
+  output: The function $f$ has the stated properties.
+  title: The quotient
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ and $B$ are closed.
+  used_in:
+  - s1
+- hypothesis: $A$ and $B$ are disjoint.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/UrysohnMetric.lean
+  declaration: Arche.Lessons.CompactSpaces.UrysohnMetric.ratio
+  scope: The triangle inequality gives the Lipschitz bound for distance to a nonempty set, and the ball criterion
+    identifies its zeros for closed sets. The ratio has positive denominator, is continuous into the unit interval
+    and has both exact endpoint fibres.

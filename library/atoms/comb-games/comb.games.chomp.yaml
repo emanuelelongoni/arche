@@ -1,0 +1,17 @@
+id: comb.games.chomp
+kind: statement
+cluster: comb-games
+status: draft
+title: A win that nobody can show
+gist: In the chocolate game the first player can always win, but the proof does not say how.
+body: '*Chomp* is played on a rectangular bar of $m\times n$ pieces with $mn\ge2$. In turn each player chooses a
+  remaining piece and eats it together with all remaining pieces that lie neither below it nor to the left of it.
+  The piece in the lower left corner is poisoned, and whoever eats it loses. The first player has a winning strategy.'
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.games.zermelo
+  capability: read
+  reason: Know that one player can force a win.

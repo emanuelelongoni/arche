@@ -1,0 +1,22 @@
+id: logic.complexity.graphs
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Two hard problems about graphs
+gist: It is NP-complete to decide whether a graph can be coloured with three colours or whether it contains a large
+  complete graph.
+body: |-
+  (a) CLIQUE is the problem whether a given graph has $k$ vertices of which any two are joined, for a given $k$. It is NP-complete.
+
+  (b) 3-COL is the problem whether the vertices of a given graph can be coloured with three colours such that joined vertices have different colours. It is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.three-sat
+  capability: read
+  reason: Know that 3-SAT is NP-complete.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs.

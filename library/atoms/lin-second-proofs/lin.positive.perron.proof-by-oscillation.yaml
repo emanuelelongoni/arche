@@ -1,0 +1,57 @@
+id: lin.positive.perron.proof-by-oscillation
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Two sequences of ratios close in on each other
+gist: Applying a positive matrix brings the greatest and the least ratio of two vectors closer together by a fixed
+  factor.
+body: |-
+  *The idea*
+
+  (After Birkhoff and Hopf) For positive columns $x,y$ let $m(x,y)=\min_i\frac{x_i}{y_i}$ and $M(x,y)=\max_i\frac{x_i}{y_i}$. The difference $M-m$ measures how far $x$ and $y$ are from being proportional. A positive matrix mixes the coordinates, so this difference shrinks.
+
+  *The argument*
+
+  Let $\alpha$ be the least and $\beta$ the greatest entry of $A$, and $c=1-\frac\alpha\beta<1$. For a column $z\ge0$ with the sum $\sigma(z)$ of its entries, all entries of $Az$ lie between $\alpha\sigma(z)$ and $\beta\sigma(z)$.
+
+  *Step 1.* For positive $x,y$ we have $m(x,y)\le m(Ax,Ay)\le M(Ax,Ay)\le M(x,y)$ and $M(Ax,Ay)-m(Ax,Ay)\le c\,(M(x,y)-m(x,y))$. Let $m=m(x,y)$, $M=M(x,y)$, $u=x-my\ge0$ and $w=My-x\ge0$. Then
+  $$\frac{(Ax)_i}{(Ay)_i}=m+\frac{(Au)_i}{(Ay)_i}\ge m+\frac{\alpha\sigma(u)}{\beta\sigma(y)},\qquad\frac{(Ax)_i}{(Ay)_i}=M-\frac{(Aw)_i}{(Ay)_i}\le M-\frac{\alpha\sigma(w)}{\beta\sigma(y)}.$$
+  As $u+w=(M-m)y$, the difference is at most $(M-m)-\frac\alpha\beta(M-m)$.
+
+  *Step 2.* Let $x_0$ be any positive column and $x_k=A^kx_0$. There is $\rho>0$ such that all numbers $\frac{(x_{k+1})_i}{(x_k)_i}$ differ from $\rho$ by at most $Cc^k$, with $C=M(x_1,x_0)-m(x_1,x_0)$. Let $m_k=m(x_{k+1},x_k)$ and $M_k=M(x_{k+1},x_k)$. By the first step, with $x=x_{k+1}$ and $y=x_k$, $m_k$ does not decrease, $M_k$ does not increase, and $M_k-m_k\le Cc^k$. So both have the same limit $\rho\ge m_0>0$, and $m_k\le\rho\le M_k$.
+
+  *Step 3.* $v=\lim_{k\to\infty}\rho^{-k}x_k$ exists, has positive entries, and $Av=\rho v$. Let $v_k=\rho^{-k}x_k$. By the second step $\frac{(v_{k+1})_i}{(v_k)_i}=1+\delta_{k,i}$ with $|\delta_{k,i}|\le\frac C\rho c^k$. As $\sum_kc^k$ converges, the infinite product of the numbers $1+\delta_{k,i}$, which are positive, converges to a positive number. So $(v_k)_i$ has a positive limit. From $Av_k=\rho v_{k+1}$ we get $Av=\rho v$. $\blacksquare$
+
+  *Remarks*
+
+  The proof is a method for computing $\rho$ and $v$: apply $A$ again and again. After each step the least and the greatest ratio enclose $\rho$, and the error decreases at least by the factor $c$. The logarithm of $\frac{M(x,y)}{m(x,y)}$ is Hilbert's metric on the set of directions of positive vectors. In this language the first step says that $A$ contracts distances, and $v$ is a fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.positive.perron
+requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: Obtain limits of the greatest and the least ratios.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For positive $x,y$ we have $m(x,y)\le m(Ax,Ay)\le M(Ax,Ay)\le M(x,y)$ and $M(Ax,Ay)-m(Ax,Ay)\le c\,(M(x,y)-m(x,y))$.
+  title: One application
+- id: s2
+  output: Let $x_0$ be any positive column and $x_k=A^kx_0$.
+  title: The number
+  after:
+  - s1
+- id: s3
+  output: $v=\lim_{k\to\infty}\rho^{-k}x_k$ exists, has positive entries, and $Av=\rho v$.
+  title: The vector
+  after:
+  - s2

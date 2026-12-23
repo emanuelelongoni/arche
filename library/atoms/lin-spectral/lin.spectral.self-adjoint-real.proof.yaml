@@ -1,0 +1,55 @@
+id: lin.spectral.self-adjoint-real.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: The operator on either side
+gist: One inner product is computed in two ways.
+body: |-
+  *The idea*
+
+  For a self-adjoint operator $\langle Tv,w\rangle=\langle v,Tw\rangle$. If $v$ and $w$ are eigenvectors, both sides can be computed.
+
+  *The argument*
+
+  *Step 1.* If $Tv=\lambda v$ with $v\ne0$, then $\lambda$ is real. We have $\lambda\langle v,v\rangle=\langle Tv,v\rangle=\langle v,Tv\rangle=\overline\lambda\langle v,v\rangle$, and $\langle v,v\rangle\ne0$.
+
+  *Step 2.* If $Tv=\lambda v$ and $Tw=\mu w$ with $\lambda\ne\mu$, then $\langle v,w\rangle=0$. We have $\lambda\langle v,w\rangle=\langle Tv,w\rangle=\langle v,Tw\rangle=\mu\langle v,w\rangle$. This also holds if $w=0$. For $w\ne0$ it uses that $\mu$ is real, by the first step.
+
+  *Step 3.* If $T(U)\subseteq U$, then $T(U^\perp)\subseteq U^\perp$. For $v\in U^\perp$ and $u\in U$ we have $\langle Tv,u\rangle=\langle v,Tu\rangle=0$, since $Tu\in U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.self-adjoint-real
+requires:
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: Know the three claims.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Tv=\lambda v$ with $v\ne0$, then $\lambda$ is real.
+  title: Eigenvalues are real
+- id: s2
+  output: If $Tv=\lambda v$ and $Tw=\mu w$ with $\lambda\ne\mu$, then $\langle v,w\rangle=0$.
+  title: Different eigenvalues
+  after:
+  - s1
+- id: s3
+  output: If $T(U)\subseteq U$, then $T(U^\perp)\subseteq U^\perp$.
+  title: Complements are invariant
+hypotheses:
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/SelfAdjoint.lean
+  declaration: Arche.Lessons.Spectral.SelfAdjoint.symmetricFacts
+  scope: The symmetry identity forces eigenvalues to be real and distinct eigenspaces to be perpendicular, including
+    zero vectors. Testing against an invariant subspace proves invariance of its perpendicular.

@@ -1,0 +1,48 @@
+id: top.simplicial.hall.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Look at the last step of a chain
+gist: Grouping the chains by their last element but one gives the recursion of the Möbius function.
+body: |-
+  *The idea*
+
+  The function $\mu$ is determined by $\mu(x,x)=1$ and $\sum_{x\le z\le y}\mu(x,z)=0$ for $x<y$.
+
+  *The argument*
+
+  *Step 1.* The sum $m(x,y)=\sum_k(-1)^kc_k(x,y)$, with $m(x,x)=1$, satisfies this recursion. A chain from $x$ to $y$ with $k$ steps is a chain from $x$ to some $z<y$ with $k-1$ steps, followed by $y$. So $m(x,y)=-\sum_{x\le z<y}m(x,z)$. By [[comb.order.mobius]] $m=\mu$.
+
+  *Step 2.* The rest of the claim holds. A chain with $k$ steps has $k-1$ elements strictly between $x$ and $y$. So it is a simplex of dimension $k-2$ for $k\ge2$, and $(-1)^k=(-1)^{k-2}$. For $k=1$ there is one chain. If $K$ is acyclic over a field, $\chi(K)=1$ by [[top.simplicial.euler]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.hall
+requires:
+- atom: comb.order.mobius
+  capability: apply
+  reason: Use that the recursion determines the function.
+- atom: top.simplicial.euler
+  capability: apply
+  reason: Express the number by homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum $m(x,y)=\sum_k(-1)^kc_k(x,y)$, with $m(x,x)=1$, satisfies this recursion.
+  title: The recursion
+- id: s2
+  output: The rest of the claim holds.
+  title: The complex
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Simplicial/Hall.lean
+  declaration: Arche.Lessons.Simplicial.Hall.mobius
+  scope: Groups finite chains by their penultimate element and identifies the Möbius sum with the reduced Euler
+    characteristic of the open interval. The vanishing corollary uses exact augmented chains over a field, as in
+    the cited Euler theorem.

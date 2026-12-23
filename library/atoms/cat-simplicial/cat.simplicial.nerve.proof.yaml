@@ -1,0 +1,68 @@
+id: cat.simplicial.nerve.proof
+kind: proof
+cluster: cat-simplicial
+status: draft
+title: Read composition from a triangle
+gist: A triangle is a composition, a tetrahedron proves the associative law, and all larger simplices are determined
+  by their chain of edges.
+body: |-
+  *The idea*
+
+  The horn $\Lambda_1[2]$ is a pair of arrows, one after the other. Its filler shows the composition.
+
+  *The argument*
+
+  Write $x_{ij}$ for the edge of a simplex $x$ between the corners $i<j$, and call $(x_{01},x_{12},\ldots,x_{n-1,n})$ its *chain*.
+
+  *Step 1.* Part (a) holds. A map of nerves gives a map of objects and arrows. It respects identities, because these are degenerate, and compositions, because of the $2$-simplices. An $n$-simplex of a nerve is determined by its chain.
+
+  *Step 2.* In a nerve every inner horn has exactly one filler. For $n=2$ this is the composition. For $n\ge3$ the horn contains all edges, and so a string of arrows, the only possible filler. It is one if all triangles of the horn's edges commute. For $n\ge4$ all triangles are in the horn. For $\Lambda_1[3]$ the triangle $023$ is missing, but $x_{03}=x_{13}x_{01}=x_{23}x_{12}x_{01}=x_{23}x_{02}$. For $\Lambda_2[3]$ argue in the same way.
+
+  *Step 3.* Let every inner horn in $X$ have exactly one filler. Then $X_0$ and $X_1$ are the objects and the arrows of a category $\mathcal C$, where $f:d_1f\to d_0f$. For $f:a\to b$ and $g:b\to c$ let $\sigma(f,g)$ be the $2$-simplex with $x_{01}=f$, $x_{12}=g$, and let $gf=x_{02}$. The simplices $s_0f$ and $s_1f$ show that the edges $s_0a$ are identities. For $f,g,h$ consider the horn $\Lambda_1[3]$ with the faces $\sigma(f,g)$ on $012$, $\sigma(g,h)$ on $123$ and $\sigma(f,hg)$ on $013$. In its filler the face $023$ has the edges $gf$, $h$ and $(hg)f$. So $h(gf)=(hg)f$.
+
+  *Step 4.* For $n\ge2$ each string $f_1,\ldots,f_n$ of arrows of $\mathcal C$ is the chain of exactly one $n$-simplex of $X$, and its edges are the compositions. This holds for $n=2$. Let $n\ge3$ and suppose that it holds for smaller numbers. If $x,y$ have the same chain, they have the same faces: the chains of the faces consist of the $f_i$ and compositions $f_{i+1}f_i$, which are determined by the $2$-dimensional faces. So both are the filler of the same inner horn, and $x=y$. For the existence let $y_i$ be the $(n-1)$-simplex whose chain is the one of the $i$-th face of the string in $N\mathcal C$. For $i<j$ the simplices $d_iy_j$ and $d_{j-1}y_i$ have the same edges, so they are equal. So the $y_i$ with $i\ne1$ form an inner horn. Its filler has the chain $f_1,\ldots,f_n$, since each $f_i$ is an edge of the face $0$ or of the face $n$.
+
+  *Step 5.* Part (b) holds. The map that sends a simplex to its chain is a bijection $X_n\to(N\mathcal C)_n$ for all $n$. It respects faces and degeneracies, because the edges are compositions and degenerate edges are identities. The converse is the second step.
+
+  *Step 6.* Part (c) holds. If $N\mathcal C$ is a Kan complex and $f:a\to b$, a filler of $\Lambda_0[2]$ with $x_{01}=f$, $x_{02}=1_a$ gives $g$ with $gf=1_a$, and $\Lambda_2[2]$ gives $h$ with $fh=1_b$. So $f$ is an isomorphism. Conversely let all arrows be isomorphisms. The horns with $n=1$ are filled by identities, and $\Lambda_0[2]$ by $x_{12}=x_{02}x_{01}^{-1}$. For $\Lambda_0[3]$ the triangle $123$ is missing: $x_{13}x_{01}=x_{03}=x_{23}x_{02}=x_{23}x_{12}x_{01}$, and $x_{01}$ may be cancelled. For $n\ge4$ nothing is missing. The horns $\Lambda_n[n]$ are treated in the same way. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: cat.simplicial.nerve
+requires:
+- atom: cat.simplicial.set
+  capability: apply
+  reason: Work with faces and horns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Maps between nerves
+- id: s2
+  output: In a nerve every inner horn has exactly one filler.
+  title: Horns in a nerve
+- id: s3
+  output: Let every inner horn in $X$ have exactly one filler.
+  title: The category of a simplicial set
+- id: s4
+  output: For $n\ge2$ each string $f_1,\ldots,f_n$ of arrows of $\mathcal C$ is the chain of exactly one $n$-simplex
+    of $X$, and its edges are the compositions.
+  title: Chains of edges
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The nerve again
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: Groupoids
+  after:
+  - s2

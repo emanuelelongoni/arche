@@ -1,0 +1,38 @@
+id: x.ana.gamma.quartic.solution
+kind: solution
+cluster: ana-gamma
+status: draft
+title: Substitute the power
+gist: With the power as a new variable the integral is the one in the reflection formula.
+body: |-
+  *The answer*
+
+  It is $\frac{\pi/m}{\sin(\pi/m)}$, and for $m=4$ it is $\frac{\pi\sqrt2}4$.
+
+  *The argument*
+
+  *Step 1.* Put $s=x^m$. Then $dx=\frac1ms^{1/m-1}ds$, and the integral is $\frac1m\int_0^\infty\frac{s^{1/m-1}}{1+s}ds$. By [[ana.gamma.reflection]] with $x=\frac1m$ it is $\frac1m\cdot\frac\pi{\sin(\pi/m)}$. For $m=4$ the sine is $\frac{\sqrt2}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.gamma.quartic
+requires:
+- atom: ana.gamma.reflection
+  capability: apply
+  reason: Evaluate the integral after a substitution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Put $s=x^m$.
+  title: The substitution
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Quartic.lean
+  declaration: Arche.Lessons.GammaFunction.Quartic.quartic
+  scope: For natural m ≥ 2, representing exactly the requested integers, the power substitution and reflection integral
+    give (π/m)/sin(π/m), including π√2/4 for m = 4. The integral form of reflection is recovered from the beta substitution
+    and Gamma reflection identity.

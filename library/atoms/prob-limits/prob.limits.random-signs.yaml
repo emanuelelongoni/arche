@@ -1,0 +1,18 @@
+id: prob.limits.random-signs
+kind: statement
+cluster: prob-limits
+status: draft
+title: Series with random signs
+gist: If the squares have a finite sum, a series converges for almost every choice of the signs.
+body: |-
+  Let $a_1,a_2,\ldots$ be real numbers with $\sum a_n^2<\infty$, and let $\varepsilon_1,\varepsilon_2,\ldots$ be independent random variables with $P(\varepsilon_n=1)=P(\varepsilon_n=-1)=\frac12$. Then the series $\sum\varepsilon_na_n$ converges almost surely.
+
+  So $\sum\pm\frac1n$ converges for almost all signs, although $\sum\frac1n=\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know events that happen almost surely.

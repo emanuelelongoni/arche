@@ -1,0 +1,47 @@
+id: grp.trees.torsion.proof-by-words
+kind: proof
+cluster: grp-trees
+status: draft
+title: Make the word as short as possible
+gist: A shortest conjugate is either in one factor or can be repeated without any cancellation.
+body: |-
+  *The idea*
+
+  Write the word on a circle. If two neighbours on the circle come from the same group, the word can be made shorter.
+
+  *The argument*
+
+  Let $w$ be an element that is not conjugate to an element of $G$ or $H$.
+
+  *Step 1.* Some conjugate of $w$ is the product of a reduced sequence $x_1,\ldots,x_n$ of even length. Among all conjugates choose one with a shortest normal form. It is the product of a reduced sequence $x_1,\ldots,x_n$ with $n\ge2$. If $n$ were odd, $x_1$ and $x_n$ would be in the same group. Conjugation with $x_n$ would give $(x_nx_1)x_2\cdots x_{n-1}$, which has at most $n-1$ letters, against the choice.
+
+  *Step 2.* The element $w$ has infinite order. For even $n$ the elements $x_n$ and $x_1$ come from different groups. So $(x_1\cdots x_n)^k$ is the product of a reduced sequence of length $kn$ for every $k\ge1$. By [[grp.trees.amalgam-normal-form]] it is not $e$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.torsion
+requires:
+- atom: grp.trees.amalgam-normal-form
+  capability: apply
+  reason: Know that a reduced sequence is not trivial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some conjugate of $w$ is the product of a reduced sequence $x_1,\ldots,x_n$ of even length.
+  title: A shortest conjugate
+- id: s2
+  output: The element $w$ has infinite order.
+  title: Its powers
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Trees/Torsion.lean
+  declaration: Arche.Lessons.Trees.Torsion.byWords
+  scope: Minimizes over all factor spellings of conjugates and proves a minimum is reduced, instead of minimizing
+    directly over normal forms. Moving the last letter to the front forces even length and every positive power
+    remains reduced with length multiplied by the exponent.

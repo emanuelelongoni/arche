@@ -1,0 +1,41 @@
+id: ana.pde.liouville.proof-by-harnack
+kind: proof
+cluster: ana-pde
+status: draft
+title: Let the ball of Harnack's inequality grow
+gist: For a fixed distance and a growing radius both bounds in Harnack's inequality tend to the value at the centre.
+body: |-
+  *The idea*
+
+  Harnack's inequality is sharp enough to give equality in the limit.
+
+  *The argument*
+
+  Add a constant, so that $u\ge0$.
+
+  *Step 1.* We have $u(x)=u(a)$ for all $a,x$. Let $r=|x-a|$ and $R>r$. By [[ana.pde.harnack]]
+  $$\frac{(1-\frac rR)}{(1+\frac rR)^{n-1}}\,u(a)\le u(x)\le\frac{(1+\frac rR)}{(1-\frac rR)^{n-1}}\,u(a).$$
+  For $R\to\infty$ both factors tend to $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.pde.liouville
+requires:
+- atom: ana.pde.harnack
+  capability: apply
+  reason: Compare the values at two points in a large ball.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $u(x)=u(a)$ for all $a,x$.
+  title: The limit
+lean:
+  path: lean/Arche/Lessons/Pde/LiouvilleHarnack.lean
+  declaration: Arche.Lessons.Pde.LiouvilleHarnack.liouville
+  scope: Every entire lower-bounded harmonic function in dimension at least two is constant by shifting and taking
+    both sharp Harnack factors to one at fixed distance.

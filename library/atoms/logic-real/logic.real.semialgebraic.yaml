@@ -1,0 +1,19 @@
+id: logic.real.semialgebraic
+kind: statement
+cluster: logic-real
+status: draft
+title: Definable sets on a line
+gist: A set of numbers that is described by a formula consists of finitely many points and intervals, and their
+  number stays bounded when parameters change.
+body: |-
+  Let $R$ be a real closed field, and let $\varphi(x,y_1,\ldots,y_m)$ be a formula in the language of ordered fields. There is a number $N$ such that for every $c\in R^m$ the set
+  $$\{x\in R:\varphi(x,c)\text{ is true}\}$$
+  is a union of at most $N$ points and open intervals. Here intervals may be unbounded, and their ends lie in $R$. For $R=\mathbb R$ each of these sets has at most $N$ connected components.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.elimination
+  capability: read
+  reason: Know that quantifiers can be removed.

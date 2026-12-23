@@ -1,0 +1,71 @@
+id: lin.charpoly.cayley-hamilton.proof-by-cyclic-subspaces
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: One vector at a time
+gist: To kill a given vector it is enough to look at the subspace that its images span.
+body: |-
+  *The idea*
+
+  A matrix is zero if it sends every vector to zero. For a single vector $v$, the first relation between $v,Av,A^2v,\ldots$ is a polynomial that kills $v$. This polynomial turns out to be a factor of $\chi_A$.
+
+  *The argument*
+
+  Let $R=K$ be a field and let $v\ne0$ be a vector of $K^n$.
+
+  *Step 1.* There are $k\ge1$ and a monic polynomial $f$ of degree $k$ such that $v,Av,\ldots,A^{k-1}v$ are independent and $f(A)v=0$. Let $k$ be the largest number for which $v,\ldots,A^{k-1}v$ are independent. It exists because $K^n$ has finite dimension. Then $A^kv$ is a combination of these vectors, and bringing it to one side gives $f$.
+
+  *Step 2.* The polynomial $f$ divides $\chi_A$. Extend $v,Av,\ldots,A^{k-1}v$ to a basis of $K^n$ and let these vectors be the columns of $P$. Then
+  $$P^{-1}AP=\begin{pmatrix}C&*\\0&D\end{pmatrix},$$
+  where $C$ is the companion matrix of $f$. So $\chi_A=\chi_C\,\chi_D=f\,\chi_D$ by [[lin.charpoly.companion]].
+
+  *Step 3.* We have $\chi_A(A)v=0$. Indeed $\chi_A(A)v=\chi_D(A)f(A)v=0$. This holds for every $v\ne0$, and for $v=0$ in any case. So $\chi_A(A)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.cayley-hamilton
+requires:
+- atom: lin.charpoly.companion
+  capability: apply
+  reason: Compute the characteristic polynomial on a cyclic subspace.
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Complete the images of one vector to a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $k\ge1$ and a monic polynomial $f$ of degree $k$ such that $v,Av,\ldots,A^{k-1}v$ are independent
+    and $f(A)v=0$.
+  title: The images of one vector
+- id: s2
+  output: The polynomial $f$ divides $\chi_A$.
+  title: A factor of the characteristic polynomial
+  after:
+  - s1
+- id: s3
+  output: We have $\chi_A(A)v=0$.
+  title: Kill the vector
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $R=K$ is a field.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: The first basis vectors are the images of the chosen vector.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CharPoly/Companion.lean
+  declaration: Arche.Lessons.CharPoly.Companion.byCyclic
+  scope: Over a field, a maximal independent initial orbit gives the monic relation of a nonzero vector. Extending
+    the orbit to a basis exposes the companion block, so the relation divides the characteristic polynomial and
+    annihilation follows vector by vector, with dimension two expanded in byCyclicTwo.

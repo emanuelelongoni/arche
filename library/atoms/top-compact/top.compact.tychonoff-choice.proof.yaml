@@ -1,0 +1,46 @@
+id: top.compact.tychonoff-choice.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Add one point to every set
+gist: With an additional point in each factor finitely many choices are enough, and compactness does the rest.
+body: |-
+  *The idea*
+
+  One can choose from finitely many sets without the axiom. For all other coordinates use an additional point that is known by name. Compactness passes from finitely many coordinates to all. This proof is due to Kelley.
+
+  *The argument*
+
+  Let $(X_i)_{i\in I}$ be a family of nonempty sets.
+
+  *Step 1.* Let $Y_i=X_i\cup\{X_i\}$, where the set $X_i$ itself serves as an additional point, and let the open sets of $Y_i$ be $\varnothing$, $\{X_i\}$, $X_i$ and $Y_i$; then $Y_i$ is compact, and $X_i$ is closed in $Y_i$. A set is not an element of itself, so the additional point is new. There are only four open sets, so $Y_i$ is compact. The complement of $X_i$ is the open set $\{X_i\}$.
+
+  *Step 2.* The product of the $X_i$ is not empty. The product $Y$ of the $Y_i$ is compact. The sets $C_i=p_i^{-1}(X_i)$ are closed in $Y$. Any finitely many of them, $C_{i_1},\ldots,C_{i_k}$, have a common point: choose elements of $X_{i_1},\ldots,X_{i_k}$, and for all other $i$ take the additional point $X_i$ of $Y_i$. By [[top.tube.fip]] all $C_i$ have a common point. It lies in the product of the $X_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.tychonoff-choice
+requires:
+- atom: top.tube.fip
+  capability: apply
+  reason: Find a common point of closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $Y_i=X_i\cup\{X_i\}$, where the set $X_i$ itself serves as an additional point, and let the open sets
+    of $Y_i$ be $\varnothing$, $\{X_i\}$, $X_i$ and $Y_i$; then $Y_i$ is compact, and $X_i$ is closed in $Y_i$.
+  title: The spaces
+- id: s2
+  output: The product of the $X_i$ is not empty.
+  title: A common point
+  after:
+  - s1
+hypotheses:
+- hypothesis: Products of compact spaces are compact.
+  used_in:
+  - s2

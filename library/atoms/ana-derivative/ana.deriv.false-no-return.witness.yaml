@@ -1,0 +1,31 @@
+id: ana.deriv.false-no-return.witness
+kind: witness
+cluster: ana-derivative
+status: draft
+title: An oscillation between two parabolas
+gist: The function returns to its value infinitely often, arbitrarily close to the point.
+body: |-
+  Let $g(h)=h^2\sin\frac\pi h$ for $h\ne0$ and $g(0)=0$. Since $|g(h)|\le h^2$, $\bigl|\frac{g(h)}h\bigr|\le|h|\to0$, so $g'(0)=0$. For $h=\frac1n$ with $n=1,2,3,\ldots$ we have $\sin(n\pi)=0$, so $g(h)=0=g(0)$. But $g$ is not constant near $0$, because $g\bigl(\frac2{4n+1}\bigr)=\bigl(\frac2{4n+1}\bigr)^2>0$.
+
+  For these $h$ the first quotient has the denominator $0$, and the formula makes no sense.
+
+  *What is true*
+
+  The chain rule itself holds. The proof with an error term [[ana.deriv.chain.proof]] multiplies by $g(x+h)-g(x)$ and never divides by it. If $g'(x)\ne0$, then $g(x+h)\ne g(x)$ for all small $h\ne0$, and the short argument is correct.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.deriv.false-no-return
+requires:
+- atom: ana.deriv.false-no-return
+  capability: read
+  reason: Test the claim on a function that oscillates.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Derivatives/Sign.lean
+  declaration: Arche.Lessons.Derivatives.Sign.returns
+  scope: A sine bound gives derivative zero, and the two explicit sequences give returns and positive excursions
+    in every radius. The noReturn theorem excludes returns when the derivative is nonzero.

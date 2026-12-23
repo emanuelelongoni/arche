@@ -1,0 +1,26 @@
+id: geo.varieties.grassmannian
+kind: statement
+cluster: geo-varieties
+status: draft
+title: The Plücker relations
+gist: The subspaces of a fixed dimension form a closed set in projective space, given by quadratic equations.
+body: |-
+  Let $K$ be a field and $1\le k\le n$. For a $k$-dimensional subspace $U\subseteq K^n$ let $A$ be a $k\times n$ matrix whose rows are a basis of $U$. For $j_1,\ldots,j_k\in\{1,\ldots,n\}$ let $p_{j_1\ldots j_k}$ be the determinant of the columns $j_1,\ldots,j_k$ of $A$.
+
+  (a) Another basis of $U$ multiplies all $p_{j_1\ldots j_k}$ by the same factor. The point $p(U)=[p_{j_1\ldots j_k}]_{j_1<\cdots<j_k}$ of the projective space of dimension $\binom nk-1$ determines $U$.
+
+  (b) Let $p_{j_1\ldots j_k}\in K$ be not all $0$, changing the sign when two indices are exchanged and $0$ when two are equal. They come from a subspace $U$ if and only if for all $i_1,\ldots,i_{k-1}$ and $j_0,\ldots,j_k$
+  $$\sum_{l=0}^k(-1)^l\,p_{i_1\ldots i_{k-1}j_l}\;p_{j_0\ldots\widehat{j_l}\ldots j_k}=0.$$
+
+  For $k=2$, $n=4$ there is one equation, $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$. So the lines in $\mathbb P^3$ are the points of a quadric in $\mathbb P^5$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know closed sets in projective space.
+- atom: lin.exterior.decomposable
+  capability: read
+  reason: Know how products of vectors describe subspaces.

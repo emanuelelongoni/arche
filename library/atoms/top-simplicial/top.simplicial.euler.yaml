@@ -1,0 +1,19 @@
+id: top.simplicial.euler
+kind: statement
+cluster: top-simplicial
+status: draft
+title: The Euler characteristic
+gist: The alternating number of simplices depends only on the homology.
+body: |-
+  Let $K$ have $f_n$ simplices of dimension $n$, and let $R$ be a field. Then
+  $$\sum_{n\ge0}(-1)^nf_n=\sum_{n\ge0}(-1)^n\dim H_n(K).$$
+  This number is the *Euler characteristic* $\chi(K)$. If $\varphi:K\to K$ is a simplicial map,
+  $$\sum_n(-1)^n\operatorname{tr}\bigl(\varphi_*:C_n(K)\to C_n(K)\bigr)=\sum_n(-1)^n\operatorname{tr}\bigl(\varphi_*:H_n(K)\to H_n(K)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know homology with coefficients in a field.

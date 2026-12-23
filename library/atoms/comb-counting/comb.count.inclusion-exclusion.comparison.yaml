@@ -1,0 +1,21 @@
+id: comb.count.inclusion-exclusion.comparison
+kind: comparison
+cluster: comb-counting
+status: draft
+title: One element or one product
+gist: Both proofs fix an element, and they differ in how the signs cancel.
+body: |-
+  The proof by single elements [[comb.count.inclusion-exclusion.proof-by-single-elements]] starts from the formula and checks it. The proof by a product [[comb.count.inclusion-exclusion.proof-by-a-product]] derives it, and nothing has to be guessed.
+
+  The product also covers more. If the elements of $X$ have weights, or if $X$ is a probability space, one adds or integrates the same identity. For independent events the average of the product is the product of the averages.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.count.inclusion-exclusion.proof-by-single-elements
+- comb.count.inclusion-exclusion.proof-by-a-product
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: read
+  reason: Know the formula.

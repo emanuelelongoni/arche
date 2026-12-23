@@ -1,0 +1,57 @@
+id: nt.units.cyclotomic-integers.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Read off the coefficients with the trace
+gist: The trace of a multiple of a special element is divisible by p, and this shows one after the other that the
+  coefficients are integers.
+body: |-
+  *The idea*
+
+  $\zeta$ is a root of $1+X+\cdots+X^{p-1}=\prod_{a=1}^{p-1}(X-\zeta^a)$. For $X=1$ this gives $p=\prod(1-\zeta^a)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\frac{1-\zeta^a}{1-\zeta}=1+\zeta+\cdots+\zeta^{a-1}\in\mathbb Z[\zeta]$. If $ab\equiv1\pmod p$, the inverse is $\frac{1-\zeta^{ab}}{1-\zeta^a}\in\mathbb Z[\zeta]$. So $p=\prod_a(1-\zeta^a)$ is $\pi^{p-1}$ times a product of units.
+
+  *Step 2.* For $\beta\in\mathcal O$ the integer $\operatorname{tr}(\pi\beta)$ is divisible by $p$. The conjugates of $\pi\beta$ are $(1-\zeta^a)\beta_a$ with $\beta_a\in\mathcal O$, and they are multiples of $\pi$ in $\mathcal O$. So the integer $m=\operatorname{tr}(\pi\beta)$ is in $\pi\mathcal O$. Then $N(\pi)=p$ divides $N(m)=m^{p-1}$, so $p$ divides $m$.
+
+  *Step 3.* Part (b) holds. Let $\alpha=a_0+a_1\zeta+\cdots+a_{p-2}\zeta^{p-2}\in\mathcal O$ with rational $a_i$. We have $\operatorname{tr}(1)=p-1$ and $\operatorname{tr}(\zeta^j)=-1$ for $j\not\equiv0$. So $\operatorname{tr}(\zeta^j-\zeta^{j+1})$ is $p$ for $j=0$ and $0$ for $1\le j\le p-2$. So $\operatorname{tr}(\pi\alpha)=pa_0$, and by the second step $a_0\in\mathbb Z$. Then $\zeta^{-1}(\alpha-a_0)=a_1+a_2\zeta+\cdots+a_{p-2}\zeta^{p-3}\in\mathcal O$, and in the same way $a_1\in\mathbb Z$, and so on.
+
+  *Step 4.* Part (c) holds. $|\mathcal O/(\pi)|=N(\pi)=p$, so this ring is $\mathbb Z/p$. As $\zeta\equiv1\pmod\pi$, $\sum a_i\zeta^i\equiv\sum a_i$. The binomial theorem gives $(\alpha+\beta)^p\equiv\alpha^p+\beta^p\pmod{p\mathcal O}$. So $\bigl(\sum a_i\zeta^i\bigr)^p\equiv\sum a_i^p\zeta^{ip}=\sum a_i^p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.cyclotomic-integers
+requires:
+- atom: nt.units.integers
+  capability: apply
+  reason: Compute the number of residue classes from a norm.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: Know the degree and the conjugates of the root of unity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Special units
+- id: s2
+  output: For $\beta\in\mathcal O$ the integer $\operatorname{tr}(\pi\beta)$ is divisible by $p$.
+  title: A trace
+- id: s3
+  output: Part (b) holds.
+  title: The coefficients
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Residues
+  after:
+  - s1
+  - s3

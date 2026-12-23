@@ -1,0 +1,51 @@
+id: nt.padic.harmonic.proof-by-a-large-prime
+kind: proof
+cluster: nt-padic
+status: draft
+title: A prime that occurs only once
+gist: Some prime divides exactly one of the denominators, and nothing can cancel it.
+body: |-
+  *The idea*
+
+  If a prime $p$ divides only one of the numbers $1,\ldots,n$, it remains in the denominator of the sum.
+
+  *The argument*
+
+  *Step 1.* There is a prime $p$ with $p\le n<2p$. Let $m=\lfloor\frac n2\rfloor\ge1$. By [[nt.primes.bertrand]] there is a prime $p$ with $m<p\le2m\le n$. Then $2p\ge2m+2>n$.
+
+  *Step 2.* We have $|1+\frac12+\cdots+\frac1n|_p=p$. Among $1,\ldots,n$ only $p$ itself is a multiple of $p$. So $\frac1p$ has the size $p$, and all other terms have the size $1$. By [[nt.padic.ultrametric]] the sum has the size $p>1$. So it is not an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.harmonic
+requires:
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Find a prime in the upper half of the numbers.
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: Conclude that the largest term decides the size of a sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a prime $p$ with $p\le n<2p$.
+  title: The prime
+- id: s2
+  output: We have $|1+\frac12+\cdots+\frac1n|_p=p$.
+  title: The size of the sum
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Padic/Harmonic.lean
+  declaration: Arche.Lessons.Padic.Harmonic.largePrime
+  scope: Applies Bertrand at the integer half of n, isolates the prime as its only multiple in the range and obtains
+    norm p, excluding integrality for n at least two.

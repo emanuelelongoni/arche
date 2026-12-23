@@ -1,0 +1,23 @@
+id: x.mod.pid.extend-to-basis
+kind: problem
+cluster: mod-pid
+status: draft
+title: Complete a row to an invertible matrix
+gist: Decide which integer vectors belong to a basis of the lattice.
+body: Let $a=(a_1,\ldots,a_n)\in\mathbb Z^n$ with $n\ge1$ and $a\ne0$. Show that $a$ is the first row of an integer
+  matrix with determinant $1$ or $-1$ if and only if the greatest common divisor of $a_1,\ldots,a_n$ is $1$. Find
+  such a matrix for $(6,10,15)$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.smith
+  capability: read
+  reason: Know the normal form.
+exercises:
+- atom: mod.pid.smith
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,47 @@
+id: grp.cohomology.complex.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Leave out two variables
+gist: If two variables are left out one after the other, the two orders give opposite signs.
+body: |-
+  *The idea*
+
+  Only the quotients $g_{i-1}^{-1}g_i$ matter, because $F$ commutes with $G$.
+
+  *The argument*
+
+  *Step 1.* The map $F\mapsto f$ is an isomorphism. The inverse map is $F(g_0,\ldots,g_n)=g_0f(g_0^{-1}g_1,g_1^{-1}g_2,\ldots,g_{n-1}^{-1}g_n)$.
+
+  *Step 2.* The map $\widetilde d$ becomes $d$. Insert $(1,g_1,g_1g_2,\ldots,g_1\cdots g_{n+1})$ in $\widetilde dF$. Without the first variable we get $F(g_1,g_1g_2,\ldots)=g_1f(g_2,\ldots,g_{n+1})$. Without the variable with the number $i$ for $1\le i\le n$ the two steps $g_i$ and $g_{i+1}$ become one step $g_ig_{i+1}$. Without the last one we get $f(g_1,\ldots,g_n)$.
+
+  *Step 3.* We have $dd=0$. In $\widetilde d\widetilde dF$ the value without the variables $i<j$ occurs twice. If $j$ is left out first, the sign is $(-1)^j(-1)^i$. If $i$ is left out first, $j$ has the number $j-1$, and the sign is $(-1)^i(-1)^{j-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.complex
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $F\mapsto f$ is an isomorphism.
+  title: The isomorphism
+- id: s2
+  output: The map $\widetilde d$ becomes $d$.
+  title: The differential
+  after:
+  - s1
+- id: s3
+  output: We have $dd=0$.
+  title: Twice
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Cohomology/Complex.lean
+  declaration: Arche.Lessons.Cohomology.Complex.complex
+  scope: The additive equivalence uses cumulative products and successive quotients. The differential recursively
+    merges adjacent increments and drops the last one, and paired deletions cancel by induction.

@@ -1,0 +1,16 @@
+id: logic.automata.false-same-size
+kind: refuted-claim
+cluster: logic-automata
+status: draft
+title: Guessing without a price
+gist: Perhaps a deterministic automaton needs only a few more states than a nondeterministic one.
+body: There is a constant $c$ such that for every nondeterministic automaton with $n$ states there is a deterministic
+  one with at most $cn$ states and the same language.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.determinise
+  capability: read
+  reason: Know the construction with subsets.

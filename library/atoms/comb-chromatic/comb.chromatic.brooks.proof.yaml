@@ -1,0 +1,76 @@
+id: comb.chromatic.brooks.proof
+kind: proof
+cluster: comb-chromatic
+status: draft
+title: Colour around a cycle and close it with two equal neighbours
+gist: The last vertex on a cycle can be coloured if two of its neighbours have already received the same colour.
+body: |-
+  *The idea*
+
+  Colour the vertices one after another such that each one still has a neighbour without colour. Then at most $\Delta-1$ colours are forbidden. Only the last vertex is a problem. It can be solved if two of its neighbours have the same colour.
+
+  *The argument*
+
+  For $\Delta=2$ use [[comb.graphs.bipartite]]. Let $\Delta\ge3$, and use induction on the number of vertices. We may assume that $G$ is connected.
+
+  *Step 1.* If some vertex $x$ has fewer than $\Delta$ neighbours, the colouring exists. Colour the vertices in the order of decreasing distance to $x$. Each vertex other than $x$ has a neighbour that is nearer to $x$ and not coloured yet. For $x$ itself at most $\Delta-1$ colours are forbidden.
+
+  *Step 2.* Otherwise all vertices have exactly $\Delta$ neighbours. There is a path $v_1,v_2,\ldots,v_k$ of different vertices such that $v_1$ and $v_3$ are not joined and all neighbours of $v_k$ are on the path. Some vertex $v_2$ has two neighbours $v_1,v_3$ that are not joined. Otherwise, by going along paths, any two vertices of the connected graph would be joined, and $G$ would consist of $\Delta+1$ vertices that are all joined. Continue the path $v_1,v_2,v_3$ as long as possible.
+
+  Let $v_j$ be the neighbour of $v_k$ with the smallest index. As $\Delta\ge3$, $C=(v_j,v_{j+1},\ldots,v_k)$ is a cycle, and it contains all neighbours of $v_k$.
+
+  *Step 3.* If $C$ does not contain all vertices, the colouring exists. The graph without the vertices of $C$ has a colouring with $\Delta$ colours by induction. It contains no $\Delta+1$ vertices that are all joined. As $G$ is connected, some vertex of $C$ has a neighbour outside $C$. The vertex $v_k$ has none. So there are neighbours $u$ and $w$ on the cycle such that $u$ has a neighbour $u'$ outside $C$ and $w$ has none. Give $w$ the colour of $u'$. Now colour the other vertices of the cycle one after another, beginning with the other neighbour of $w$ on the cycle and ending with $u$. Each vertex before $u$ has the next one as a neighbour without colour. The last vertex $u$ has the two neighbours $u'$ and $w$ with the same colour. So at most $\Delta-1$ colours are forbidden for it.
+
+  *Step 4.* If $C$ contains all vertices, the colouring exists. Now $j=1$, and the path contains all vertices. The vertex $v_2$ has a neighbour $v_i$ with $i\ge4$, because $\Delta\ge3$. Give $v_1$ and $v_3$ the same colour. Then colour $v_4,v_5,\ldots,v_{i-1}$ in this order. Each of them has the next vertex as a neighbour without colour. Then colour $v_k,v_{k-1},\ldots,v_i$ in this order. Each of them before $v_i$ has the one with the smaller index as such a neighbour, and $v_i$ has $v_2$. At the end $v_2$ has the two neighbours $v_1$ and $v_3$ with the same colour. $\blacksquare$
+
+  *Remarks*
+
+  The idea to choose a path that cannot be continued and to close it to a cycle is due to Zając.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.chromatic.brooks
+requires:
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Treat the case of two colours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If some vertex $x$ has fewer than $\Delta$ neighbours, the colouring exists.
+  title: A vertex with few neighbours
+- id: s2
+  output: Otherwise all vertices have exactly $\Delta$ neighbours.
+  title: A long path
+- id: s3
+  output: If $C$ does not contain all vertices, the colouring exists.
+  title: A cycle that is not everything
+  after:
+  - s2
+- id: s4
+  output: If $C$ contains all vertices, the colouring exists.
+  title: A cycle through all vertices
+  after:
+  - s2
+hypotheses:
+- hypothesis: No $\Delta+1$ vertices are all joined.
+  used_in:
+  - s2
+  - s3
+- hypothesis: We have $\Delta\ge3$.
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Colourings/Brooks.lean
+  declaration: Arche.Lessons.Colourings.Brooks.colouring
+  scope: For finite simple graphs of degree at most Δ with no clique of size Δ+1, proves Δ-colourability for Δ ≥
+    3 and for Δ = 2 with no odd cycle. Vertex induction uses the distance order, maximal path and earliest closing
+    neighbour, and both cycle orders with zero-based indices, with the two-colour criterion proved locally.

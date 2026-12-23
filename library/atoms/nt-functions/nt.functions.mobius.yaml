@@ -1,0 +1,20 @@
+id: nt.functions.mobius
+kind: statement
+cluster: nt-functions
+status: draft
+title: Möbius inversion
+gist: A function can be recovered from its sums over divisors.
+body: |-
+  Let $f$ and $g$ be functions from the positive integers to a commutative ring $A$ with identity. The following are equivalent.
+
+  (a) $\displaystyle g(n)=\sum_{d\mid n}f(d)$ for every $n\ge1$.
+
+  (b) $\displaystyle f(n)=\sum_{d\mid n}\mu\Bigl(\frac nd\Bigr)g(d)$ for every $n\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the signs that appear in the formula.

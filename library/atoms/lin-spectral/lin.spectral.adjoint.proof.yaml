@@ -1,0 +1,67 @@
+id: lin.spectral.adjoint.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: One functional for each vector
+gist: For fixed w the left side is a functional of v, and the vector that represents it is the value of the adjoint.
+body: |-
+  *The idea*
+
+  The equation prescribes the inner product of $T^*w$ with every vector. This determines $T^*w$, and the representation of functionals says that such a vector exists.
+
+  *The argument*
+
+  *Step 1.* For every $w$ there is exactly one vector $T^*w$ with $\langle Tv,w\rangle=\langle v,T^*w\rangle$ for all $v$. The map $v\mapsto\langle Tv,w\rangle$ is linear, so this is [[lin.spectral.riesz]].
+
+  *Step 2.* The map $T^*$ is linear. For all $v$ we have
+  $$\langle v,T^*(aw+bw')\rangle=\overline a\langle Tv,w\rangle+\overline b\langle Tv,w'\rangle=\langle v,aT^*w+bT^*w'\rangle,$$
+  and a vector is determined by its inner products with all $v$.
+
+  *Step 3.* In an orthonormal basis $e_1,\ldots,e_n$ the matrix of $T^*$ is the conjugate transpose of the matrix of $T$. The entry of $T$ in row $i$ and column $j$ is $\langle Te_j,e_i\rangle$. The entry of $T^*$ in row $j$ and column $i$ is $\langle T^*e_i,e_j\rangle$, the conjugate of $\langle e_j,T^*e_i\rangle=\langle Te_j,e_i\rangle$.
+
+  *Step 4.* We have $(T^*)^*=T$ and $(ST)^*=T^*S^*$. Conjugating the defining equation gives $\langle T^*w,v\rangle=\langle w,Tv\rangle$, so $T$ has the property of the adjoint of $T^*$. Also $\langle STv,w\rangle=\langle Tv,S^*w\rangle=\langle v,T^*S^*w\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.adjoint
+requires:
+- atom: lin.spectral.riesz
+  capability: apply
+  reason: Represent the functional $v\mapsto\langle Tv,w\rangle$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $w$ there is exactly one vector $T^*w$ with $\langle Tv,w\rangle=\langle v,T^*w\rangle$ for
+    all $v$.
+  title: Existence and uniqueness
+- id: s2
+  output: The map $T^*$ is linear.
+  title: Linearity
+  after:
+  - s1
+- id: s3
+  output: In an orthonormal basis $e_1,\ldots,e_n$ the matrix of $T^*$ is the conjugate transpose of the matrix
+    of $T$.
+  title: The matrix
+  after:
+  - s1
+- id: s4
+  output: We have $(T^*)^*=T$ and $(ST)^*=T^*S^*$.
+  title: The two rules
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/Adjoint.lean
+  declaration: Arche.Lessons.Spectral.Adjoint.adjointLaws
+  scope: Representing each functional by the basis formula and using uniqueness constructs a linear adjoint unique
+    even among functions. Computing entries and conjugating or composing the pairing proves the matrix, involution
+    and product laws.

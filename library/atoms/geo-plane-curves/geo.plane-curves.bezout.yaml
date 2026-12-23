@@ -1,0 +1,22 @@
+id: geo.plane-curves.bezout
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Bézout's theorem
+gist: Two projective curves of degrees m and n without common part meet in exactly mn points, if each point is counted
+  correctly.
+body: |-
+  Let $k$ be an algebraically closed field, and let $F,G\in k[x,y,z]$ be homogeneous of the degrees $m,n\ge1$ without a common factor of positive degree. For a point $P\in P^2(k)$ choose coordinates such that $P$ does not lie on the line $z=0$, and let $I_P(F,G)$ be the intersection number of $F(x,y,1)$ and $G(x,y,1)$ at $P$. It does not depend on the choice. Then
+  $$\sum_{P\in P^2(k)}I_P(F,G)=mn.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.local
+  capability: read
+  reason: Know intersection numbers.
+relations:
+- relation: generalises
+  target: ring.roots.curves
+  reason: That gives the upper bound for different points in the plane without the line at infinity.

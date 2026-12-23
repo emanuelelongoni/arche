@@ -1,0 +1,55 @@
+id: set.size.delta-system.proof
+kind: proof
+cluster: set-size
+status: draft
+title: A popular element or a disjoint family
+gist: Either some element lies in uncountably many of the sets, or one can go on choosing disjoint sets.
+body: |-
+  *The idea*
+
+  If one element belongs to uncountably many of the sets, put it into the core and remove it. If there is no such element, the sets are so spread out that uncountably many of them are disjoint.
+
+  *The argument*
+
+  *Step 1.* We may assume that all sets in $\mathcal F$ have the same number $n$ of elements. The family $\mathcal F$ is the union of the families of its sets with $n$ elements over all $n$. By [[set.size.countable-union]] one of them is uncountable.
+
+  *Step 2.* The claim holds by induction on $n$. For $n=0$ there is only one set, so an uncountable family has $n\ge1$. If some $x$ lies in uncountably many members, remove $x$ from them. By induction the new sets have an uncountable subfamily with a core $R'$, and $R=R'\cup\{x\}$ is a core for the old ones.
+
+  Suppose that every $x$ lies in only countably many members. By [[grp.order.zorn]] there is a maximal subfamily $\mathcal G$ of disjoint sets. If $\mathcal G$ were countable, the union $U$ of its members would be countable. Every member of $\mathcal F$ meets $U$, because $\mathcal G$ is maximal and $n\ge1$. So $\mathcal F$ would be a union of countably many countable families, one for each $x\in U$. This is impossible. So $\mathcal G$ is uncountable, and $R=\varnothing$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.delta-system
+requires:
+- atom: set.size.countable-union
+  capability: apply
+  reason: Show that a countable union cannot be uncountable.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal disjoint subfamily.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that all sets in $\mathcal F$ have the same number $n$ of elements.
+  title: Sets of equal size
+- id: s2
+  output: The claim holds by induction on $n$.
+  title: Induction on the size
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mathcal F$ is uncountable.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/DeltaSystem.lean
+  declaration: Arche.Lessons.InfiniteSets.DeltaSystem.deltaSystem
+  scope: An uncountable family of finite sets has an uncountable subfamily with constant finite pairwise intersection.
+    After fixing the size, induction deletes and restores a common point or uses Zorn’s lemma to find a maximal
+    disjoint family.

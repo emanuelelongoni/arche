@@ -1,0 +1,25 @@
+id: nt.ideals.factorisation
+kind: statement
+cluster: nt-ideals
+status: draft
+title: Ideals factor uniquely
+gist: In the integers of a quadratic field containing an ideal means the same as dividing it, and so ideals behave
+  like positive integers.
+body: |-
+  Let $I,J$ be ideals $\ne0$ of $\mathcal O$.
+
+  (a) If $J\subseteq I$, there is exactly one ideal $K$ with $J=IK$. If $IK=IK'$, then $K=K'$.
+
+  (b) Every ideal $\ne0$ is a product of prime ideals, and the factors are unique up to their order.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.norm
+  capability: read
+  reason: Know the norm of an ideal.
+relations:
+- relation: specialises
+  target: ring.comm.dedekind
+  reason: For quadratic fields the norm gives a direct proof.

@@ -1,0 +1,52 @@
+id: nt.frobenius.density.proof
+kind: proof
+cluster: nt-frobenius
+status: draft
+title: Residues that restrict to one symmetry
+gist: The Frobenius element is given by a residue, and equally many residues restrict to each element of the smaller
+  group.
+body: |-
+  *The idea*
+
+  Dirichlet's theorem is the statement for the whole cyclotomic field.
+
+  *The argument*
+
+  Let $L\subseteq\mathbb Q(\zeta)$ with $\zeta=e^{2\pi i/n}$.
+
+  *Step 1.* For $p\nmid n$ the Frobenius element of $p$ in $L$ is $\sigma_p|_L$. This is part (c) of [[nt.frobenius.element]] together with [[nt.frobenius.cyclotomic]].
+
+  *Step 2.* The limit is $\frac1{|G|}$. The restriction $(\mathbb Z/n)^\times\to G$, $a\mapsto\sigma_a|_L$, is a surjective homomorphism. So exactly $\frac{\varphi(n)}{|G|}$ residues belong to $\sigma$. By [[nt.analytic.dirichlet]] each contributes $\frac1{\varphi(n)}\ln\frac1{s-1}+O(1)$. The finitely many primes that divide $n$ do not matter.
+
+  *Step 3.* The statement on squares holds. Write $d=d'k^2$ with $d'$ as in [[nt.frobenius.quadratic]]. The number $d$ is a square modulo an odd prime $p\nmid d$ exactly if $\operatorname{Fr}_p=1$ in $\mathbb Q(\sqrt{d'})$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.frobenius.density
+requires:
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Count primes in residue classes.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Express the Frobenius element by a residue.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $p\nmid n$ the Frobenius element of $p$ in $L$ is $\sigma_p|_L$.
+  title: Restriction
+- id: s2
+  output: The limit is $\frac1{|G|}$.
+  title: Densities
+  after:
+  - s1
+- id: s3
+  output: The statement on squares holds.
+  title: Squares
+  after:
+  - s2

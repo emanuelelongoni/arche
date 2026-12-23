@@ -1,0 +1,17 @@
+id: comb.partitions.many-coins
+kind: statement
+cluster: comb-partitions
+status: draft
+title: The number of ways to pay a large amount
+gist: With k kinds of coins the number of ways grows like a power of the amount with exponent k − 1.
+body: |-
+  Let $a_1,\ldots,a_k$ be different positive integers without a common divisor greater than $1$, with $k\ge1$. Let $N(n)$ be the number of $(x_1,\ldots,x_k)$ with integers $x_i\ge0$ and $a_1x_1+\cdots+a_kx_k=n$. For $n\to\infty$
+  $$\frac{N(n)}{n^{k-1}}\to\frac1{(k-1)!\,a_1a_2\cdots a_k}.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.recurrence
+  capability: read
+  reason: Know the coefficients of rational functions.

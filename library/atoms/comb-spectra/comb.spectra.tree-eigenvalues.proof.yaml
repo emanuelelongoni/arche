@@ -1,0 +1,38 @@
+id: comb.spectra.tree-eigenvalues.proof
+kind: proof
+cluster: comb-spectra
+status: draft
+title: The linear coefficient of a characteristic polynomial
+gist: Compute one coefficient of a polynomial once from the eigenvalues and once from the smaller determinants.
+body: |-
+  *The idea*
+
+  The determinant of $L$ itself is $0$. The next coefficient of $\det(tI+L)$ contains the information.
+
+  *The argument*
+
+  *Step 1.* The formula holds. On the one hand $\det(tI+L)=\prod(t+\mu_j)=t(t+\mu_2)\cdots(t+\mu_n)$. So the coefficient of $t$ is $\mu_2\cdots\mu_n$. On the other hand each row of $tI+L$ is a row of $L$ plus $t$ times a unit vector. The determinant is linear in each row. The terms with exactly one factor $t$ have the sum $t\sum_i\det L^{(i)}$, where $L^{(i)}$ is $L$ without row $i$ and column $i$. By [[comb.graphs.matrix-tree]] each of these $n$ determinants is the number of spanning trees. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.spectra.tree-eigenvalues
+requires:
+- atom: comb.graphs.matrix-tree
+  capability: apply
+  reason: Express the smaller determinants by trees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Two computations
+lean:
+  path: lean/Arche/Lessons/GraphSpectra/TreeEigenvalues.lean
+  declaration: Arche.Lessons.GraphSpectra.TreeEigenvalues.treeEigenvalues
+  scope: The real spanning-tree count equals the product of Laplacian eigenvalues after deleting one zero, divided
+    by the vertex count. Differentiating at zero extracts the linear coefficient from the spectral product and from
+    the row expansion, with each minor evaluated by matrix-tree.

@@ -1,0 +1,39 @@
+id: x.ana.pde.heat-unique.solution
+kind: solution
+cluster: ana-pde
+status: draft
+title: Compare with a growing function
+gist: A solution that grows quadratically is larger than the bounded one on the border of a large ball.
+body: |-
+  *The answer*
+
+  Compare $u$ with $\varepsilon(|x|^2+2nt)$, which solves the heat equation too.
+
+  *The argument*
+
+  *Step 1.* We have $u(x,t)\le\varepsilon(|x|^2+2nt)$ for all $(x,t)$ and $\varepsilon>0$. Let $|u|\le M$ and $h=\varepsilon(|x|^2+2nt)$. Then $\partial_th=2n\varepsilon=\Delta h$. Choose $R$ with $\varepsilon R^2\ge M$ and $R>|x|$. On the ball with the radius $R$ the function $u-h$ is at most $0$ for $t=0$, and also for $|x|=R$. By [[ana.pde.maximum]] it is at most $0$ in the ball for all $t$. Let $\varepsilon\to0$ to get $u\le0$. The same holds for $-u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.pde.heat-unique
+requires:
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Compare the two functions on a large ball.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $u(x,t)\le\varepsilon(|x|^2+2nt)$ for all $(x,t)$ and $\varepsilon>0$.
+  title: Comparison
+lean:
+  path: lean/Arche/Lessons/Pde/HeatUnique.lean
+  declaration: Arche.Lessons.Pde.HeatUnique.unique
+  scope: In arbitrary finite dimension the quadratic heat barrier bounds both signs on expanding balls, using a
+    strict time perturbation to prove the parabolic maximum comparison and then letting the coefficients vanish.
+    Only pure spatial second derivatives and the time derivative within the interval are needed, without continuity
+    of derivatives or mixed partials.

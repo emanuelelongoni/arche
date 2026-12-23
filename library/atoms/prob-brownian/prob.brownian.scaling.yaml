@@ -1,0 +1,24 @@
+id: prob.brownian.scaling
+kind: statement
+cluster: prob-brownian
+status: draft
+title: Symmetries of Brownian motion
+gist: Brownian motion looks the same at every scale, and time can even be turned inside out.
+body: |-
+  Let $B$ be a Brownian motion. Then the following are Brownian motions too:
+
+  (a) $B_{s+t}-B_s$ for $t\ge0$, where $s\ge0$ is fixed;
+
+  (b) $\frac1cB_{c^2t}$ for each real $c\ne0$;
+
+  (c) $X_t=tB_{1/t}$ for $t>0$ and $X_0=0$.
+
+  In particular $\frac{B_t}t\to0$ almost surely for $t\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know Brownian motion.

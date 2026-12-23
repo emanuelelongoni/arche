@@ -1,0 +1,19 @@
+id: ana.measure.mean-ergodic
+kind: statement
+cluster: ana-measure
+status: draft
+title: Von Neumann's ergodic theorem
+gist: The averages of the images of a vector under an isometry tend to its projection on the fixed vectors.
+body: |-
+  Let $H$ be a Hilbert space and $U:H\to H$ linear with $\|Ux\|=\|x\|$ for all $x$. Let $F=\{x:Ux=x\}$, a closed subspace, and let $P$ be the orthogonal projection to $F$. Then for every $x\in H$
+  $$\frac1n\big(x+Ux+\cdots+U^{n-1}x\big)\to Px.$$
+
+  If $T$ preserves a finite measure $\mu$, this holds for $H=L^2(\mu)$ and $Uf=f\circ T$: the averages of $f(x),f(Tx),f(T^2x),\ldots$ converge in the mean square.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.projection
+  capability: read
+  reason: Know orthogonal projections.

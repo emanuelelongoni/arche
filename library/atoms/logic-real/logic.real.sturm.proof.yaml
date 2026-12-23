@@ -1,0 +1,58 @@
+id: logic.real.sturm.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Where the number of changes changes
+gist: The number of changes of sign can only change at roots of the first polynomial, and there the sign of the
+  second one decides.
+body: |-
+  *The idea*
+
+  Let $x$ move from $a$ to $b$. By (b) of [[logic.real.closed]] a polynomial keeps its sign between two consecutive roots.
+
+  *The argument*
+
+  *Step 1.* The polynomials $h_i=\frac{f_i}{f_r}$ have at each $x$ with $f(x)\ne0$ the same number of changes of sign, and $h_{i-1}$ and $h_i$ have no common root. As in Euclid's algorithm $f_r$ divides all $f_i$, and $h_{i-1}=q_ih_i-h_{i+1}$, $h_r=1$. If two consecutive ones had a common root, it would be a root of $h_r$. If $f(x)\ne0$, then $f_r(x)\ne0$, and all signs are multiplied by the same sign.
+
+  Let $W(x)$ be the number of changes for the list of the $h_i$.
+
+  *Step 2.* If $h_0(c)\ne0$, then $W$ is constant near $c$. If $h_i(c)=0$ with $0<i<r$, then $h_{i-1}(c)=-h_{i+1}(c)\ne0$. So near $c$ there is exactly one change of sign in these three members, whatever the sign of $h_i$ is.
+
+  *Step 3.* The roots of $h_0$ are the $c$ with $f(c)=0$ and $g(c)\ne0$. When $x$ passes such a $c$, $W$ becomes smaller by $1$ if $g(c)>0$, and larger by $1$ if $g(c)<0$. Let $f=(X-c)^mu$ with $u(c)\ne0$ and $m\ge1$. Then $f_1=(X-c)^{m-1}\bigl(mu+(X-c)u'\bigr)g$. If $g(c)=0$, then $(X-c)^m$ divides $f_1$ and so $f_r$, and $h_0(c)\ne0$. If $g(c)\ne0$, exactly the power $m-1$ divides $f_r$, and $h_0(c)=0$. In this case $f_0f_1=(X-c)^{2m-1}\bigl(mu^2+(X-c)uu'\bigr)g$. Near $c$ the product $h_0h_1$ has the sign of $f_0f_1$, which is the sign of $-g(c)$ on the left of $c$ and the sign of $g(c)$ on the right. The other members are treated in the second step.
+
+  *Step 4.* The theorem holds. Between consecutive roots of the $h_i$ the number $W$ is constant. So $V(a)-V(b)=W(a)-W(b)$ is the number in the statement. For large $|x|$ each polynomial has the sign of its highest term. So the last claim is the case of a large interval. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.sturm
+requires:
+- atom: logic.real.closed
+  capability: apply
+  reason: Know that polynomials change their sign only at roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials $h_i=\frac{f_i}{f_r}$ have at each $x$ with $f(x)\ne0$ the same number of changes of sign,
+    and $h_{i-1}$ and $h_i$ have no common root.
+  title: Remove the common factor
+- id: s2
+  output: If $h_0(c)\ne0$, then $W$ is constant near $c$.
+  title: Places that are no roots of the first polynomial
+  after:
+  - s1
+- id: s3
+  output: The roots of $h_0$ are the $c$ with $f(c)=0$ and $g(c)\ne0$.
+  title: Roots of the first polynomial
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: Conclusion
+  after:
+  - s2
+  - s3

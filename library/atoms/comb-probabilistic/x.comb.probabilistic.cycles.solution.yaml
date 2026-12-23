@@ -1,0 +1,41 @@
+id: x.comb.probabilistic.cycles.solution
+kind: solution
+cluster: comb-probabilistic
+status: draft
+title: One event for each edge
+gist: The events that both ends of an edge are chosen have probability at most 1/121, and each depends on at most
+  42 others.
+body: |-
+  *The answer*
+
+  Choose at random from each set, and let the bad events belong to the edges of the cycle.
+
+  *The argument*
+
+  *Step 1.* For an edge $uv$ let $A_{uv}$ be the event that $u$ and $v$ are both chosen, where from each set one vertex is chosen uniformly and independently. If $u$ and $v$ are in different sets, $P(A_{uv})=\frac1{121}$. If they are in the same set, it is $0$. The event depends only on the choices in the sets of $u$ and $v$. So it is independent of all events formed from edges that have no end in these two sets.
+
+  *Step 2.* The condition of [[prob.finite.local-lemma]] holds. The two sets have at most $22$ vertices, and each lies on two edges. So at most $44$ edges have an end in them, $uv$ included, which counts twice among the $44$. So $d\le42$, and $e\cdot\frac1{121}\cdot43<0.97$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.comb.probabilistic.cycles
+requires:
+- atom: prob.finite.local-lemma
+  capability: apply
+  reason: Use the version with equal bounds.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For an edge $uv$ let $A_{uv}$ be the event that $u$ and $v$ are both chosen, where from each set one vertex
+    is chosen uniformly and independently.
+  title: The events
+- id: s2
+  output: The condition of [[prob.finite.local-lemma]] holds.
+  title: The numbers
+  after:
+  - s1

@@ -1,0 +1,58 @@
+id: prob.finite.local-lemma.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Conditional probabilities stay small
+gist: Even if other bad events are known not to happen, each event has probability at most 1/(d + 1).
+body: |-
+  *The idea*
+
+  If all events were independent, one could multiply the probabilities of avoiding them. Here one conditions on avoiding the previous ones. The information about distant events is irrelevant. The information about the at most $d$ close ones can increase the probability only by a factor of at most $e$.
+
+  *The argument*
+
+  For a set $S$ of indices let $B_S$ be the event that no $A_j$ with $j\in S$ happens. The case $d=0$ is clear, because then the events are independent and $p<1$. Let $d\ge1$.
+
+  *Step 1.* For every $S$ and every $i\notin S$ we have $P(B_S)>0$ and $P(A_i\mid B_S)\le\frac1{d+1}$. Use induction on $|S|$. If $S$ is not empty, choose $j\in S$ and let $S'=S\setminus\{j\}$. Then $P(B_S)=P(B_{S'})(1-P(A_j\mid B_{S'}))>0$. Now divide $S$ into $S_1=S\cap D_i$ and $S_2=S\setminus D_i$. If $S_1$ is empty, $P(A_i\mid B_S)=P(A_i)\le p\le\frac1{d+1}$. Otherwise
+  $$P(A_i\mid B_S)=\frac{P(A_i\cap B_{S_1}\mid B_{S_2})}{P(B_{S_1}\mid B_{S_2})}\le\frac{P(A_i\mid B_{S_2})}{P(B_{S_1}\mid B_{S_2})}.$$
+  The numerator is $P(A_i)\le p$, by independence. For the denominator let $S_1=\{j_1,\ldots,j_r\}$ with $r\le d$. It is the product of the numbers $1-P(A_{j_k}\mid B_{S_2\cup\{j_1,\ldots,j_{k-1}\}})$. By induction each is at least $1-\frac1{d+1}$. So the denominator is at least $\bigl(1-\frac1{d+1}\bigr)^d\ge\frac1e$, because $\bigl(1+\frac1d\bigr)^d\le e$. Together $P(A_i\mid B_S)\le ep\le\frac1{d+1}$.
+
+  *Step 2.* We have $P(B_{\{1,\ldots,n\}})>0$. This was shown in the first step for sets $S$ that omit some index. For the full set write $P(B_{\{1,\ldots,n\}})=P(B_{\{1,\ldots,n-1\}})(1-P(A_n\mid B_{\{1,\ldots,n-1\}}))$, and use $\frac1{d+1}<1$. $\blacksquare$
+
+  *Remarks*
+
+  An example: let each of some sets have $k$ elements and meet at most $d$ of the other sets. If $e\,2^{1-k}(d+1)\le1$, the elements can be coloured with two colours such that no set has only one colour, no matter how many sets there are.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.local-lemma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $S$ and every $i\notin S$ we have $P(B_S)>0$ and $P(A_i\mid B_S)\le\frac1{d+1}$.
+  title: A stronger claim
+- id: s2
+  output: We have $P(B_{\{1,\ldots,n\}})>0$.
+  title: Conclusion
+  after:
+  - s1
+hypotheses:
+- hypothesis: $ep(d+1)\le1$.
+  used_in:
+  - s1
+- hypothesis: $A_i$ is independent of the events outside $D_i$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/LocalLemma.lean
+  declaration: Arche.Lessons.FiniteChance.LocalLemma.localLemma
+  scope: Strong induction proves positivity and the cross-multiplied conditional bound using independence only for
+    avoidance events outside the dependency set. Multiplying the successive avoidance bounds gives the degree estimate,
+    with a separate parameter for degree zero.

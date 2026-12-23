@@ -1,0 +1,73 @@
+id: lin.operator.finite-order.proof-by-averaging
+kind: proof
+cluster: lin-operator
+status: draft
+title: Averaging with weights
+gist: Weighted averages over the powers of the operator split every vector into eigenvectors.
+body: |-
+  *The idea*
+
+  The average of $v,Tv,\ldots,T^{m-1}v$ is fixed by $T$. If the terms are given weights that rotate with the exponent, the average is multiplied by a root of unity instead.
+
+  *The argument*
+
+  Let $\zeta=e^{2\pi i/m}$ and, for $k=0,\ldots,m-1$, let
+  $$P_k=\frac1m\sum_{j=0}^{m-1}\zeta^{-jk}T^j.$$
+
+  *Step 1.* We have $TP_k=\zeta^kP_k$ for each $k$. Multiplying by $T$ gives
+  $$TP_k=\zeta^k\cdot\frac1m\sum_{j=0}^{m-1}\zeta^{-(j+1)k}T^{j+1}.$$
+  The term $\zeta^{-jk}T^j$ depends only on $j$ modulo $m$, since $\zeta^m=1$ and $T^m=1$. So the shifted sum contains the same terms as the sum in $P_k$.
+
+  *Step 2.* We have $P_0+P_1+\cdots+P_{m-1}=1$. The coefficient of $T^j$ in the sum is $\frac1m\sum_{k=0}^{m-1}\zeta^{-jk}$. For $j=0$ it is $1$. For $0<j<m$ it is a geometric sum with ratio $\zeta^{-j}\ne1$, and it is $0$ because $\zeta^{-jm}=1$.
+
+  *Step 3.* The operator $T$ is diagonalisable and its eigenvalues are $m$-th roots of unity. By the second step every $v$ is the sum of the vectors $P_kv$, and by the first step each of them is $0$ or an eigenvector for $\zeta^k$. So eigenvectors span $V$, and a basis can be chosen among them. If $Tv=\lambda v$ with $v\ne0$, then $\lambda^m=1$ because $T^mv=v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.finite-order
+requires:
+- atom: lin.operator.finite-order
+  capability: read
+  reason: Know the statement to be proved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $TP_k=\zeta^kP_k$ for each $k$.
+  title: Each average is an eigenvector
+- id: s2
+  output: We have $P_0+P_1+\cdots+P_{m-1}=1$.
+  title: The averages add up to the vector
+- id: s3
+  output: The operator $T$ is diagonalisable and its eigenvalues are $m$-th roots of unity.
+  title: Conclude
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The field contains a root of unity of order exactly $m$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $m$ is invertible in the field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T^m=1$.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.average-over-the-group
+  citation: The average runs over the powers of the operator, with weights that are powers of a root of unity.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Operator/FiniteOrder.lean
+  declaration: Arche.Lessons.Operator.FiniteOrder.byAveraging
+  scope: Cyclic shifts give the weighted averages their eigenvalue equation and geometric sums show they add to
+    the identity. Their images yield an eigenbasis and taking powers proves the eigenvalue bound.

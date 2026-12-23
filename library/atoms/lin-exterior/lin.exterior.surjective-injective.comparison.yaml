@@ -1,0 +1,21 @@
+id: lin.exterior.surjective-injective.comparison
+kind: comparison
+cluster: lin-exterior
+status: draft
+title: Inverting a determinant or finding a relation
+gist: The first proof uses a basis and gives the inverse, and the second uses only generators and reaches further.
+body: |-
+  The proof by the determinant [[lin.exterior.surjective-injective.proof-by-the-determinant]] is short and explicit. The inverse is $(\det A)^{-1}\operatorname{adj}(A)$. It needs that the map is given by a square matrix, so that $AB=I$ can be read as an equation of determinants.
+
+  The proof by an annihilating polynomial [[lin.exterior.surjective-injective.proof-by-an-annihilating-polynomial]] works for modules without a basis, such as $\mathbb Z\times\mathbb Z/6$, where a map has no determinant of its own. The device of multiplying a system by an adjugate is used in many places in commutative algebra.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.exterior.surjective-injective.proof-by-the-determinant
+- lin.exterior.surjective-injective.proof-by-an-annihilating-polynomial
+requires:
+- atom: lin.exterior.surjective-injective
+  capability: read
+  reason: Know that a surjective map of a free module to itself is injective.

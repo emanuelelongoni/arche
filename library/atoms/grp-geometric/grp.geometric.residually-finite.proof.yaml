@@ -1,0 +1,41 @@
+id: grp.geometric.residually-finite.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Look modulo a large number
+gist: An integer matrix that is not the identity stays different from it modulo a number that is large enough.
+body: |-
+  *The idea*
+
+  One has to separate a single element from $e$. For a product one coordinate is enough, and for a matrix one entry.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. Restrict a homomorphism to a finite group to the subgroup. An element of a product that is not $e$ has a coordinate that is not $e$. Project to this factor, and then use a homomorphism to a finite group.
+
+  *Step 2.* Part (c) holds. Let $M\in GL_n(\mathbb Z)$ with $M\ne I$. Some entry of $M-I$ is an integer $c\ne0$. Let $m>|c|$. Reducing the entries modulo $m$ is a homomorphism to the finite group $GL_n(\mathbb Z/m)$. The image of $M$ is not the identity, because $m$ does not divide $c$. For subgroups use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.geometric.residually-finite
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) hold.
+  title: Subgroups and products
+- id: s2
+  output: Part (c) holds.
+  title: Matrices
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Geometric/ResiduallyFinite.lean
+  declaration: Arche.Lessons.Geometric.ResiduallyFinite.closure
+  scope: Proves subgroup and arbitrary product closure by restriction and projection, then separates an integer
+    matrix from the identity by reducing modulo a number larger than an entry difference in absolute value. Uses
+    separating maps into finite groups, whose images give finite quotients.

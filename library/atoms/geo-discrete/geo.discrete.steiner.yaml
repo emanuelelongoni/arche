@@ -1,0 +1,18 @@
+id: geo.discrete.steiner
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Steiner's formula
+gist: The volume of the set of all points near a convex body is a polynomial in the distance.
+body: |-
+  Let $K\subset\mathbb R^d$ be compact, convex and not empty, and let $B$ be the closed unit ball. For $\varepsilon\ge0$ the set $K+\varepsilon B$ consists of the points with a distance of at most $\varepsilon$ from $K$. There are numbers $V_0,\ldots,V_d\ge0$ such that
+  $$\lambda(K+\varepsilon B)=\sum_{j=0}^dV_j\,\varepsilon^{d-j}\quad\text{for all }\varepsilon\ge0.$$
+  We have $V_d=\lambda(K)$, and $V_0$ is the volume of $B$. For a convex polygon with interior points in the plane $V_1$ is the perimeter.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.separation
+  capability: read
+  reason: Know nearest points in a convex set.

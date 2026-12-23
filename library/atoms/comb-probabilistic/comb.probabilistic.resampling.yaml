@@ -1,0 +1,21 @@
+id: comb.probabilistic.resampling
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Finding what the local lemma promises
+gist: One repeats the random choices that belong to a bad event, and this stops after a short time.
+body: |-
+  (Moser, Tardos) Let $Z_1,\ldots,Z_m$ be independent random variables with finitely many values. Let $\mathcal A$ be a finite set of events, each $A\in\mathcal A$ depending only on the variables with indices in a set $v(A)$. For $A\in\mathcal A$ let $D(A)$ be the set of $B\ne A$ in $\mathcal A$ with $v(A)\cap v(B)\ne\emptyset$. Suppose that there are numbers $x_A\in(0,1)$ with
+  $$P(A)\le x_A\prod_{B\in D(A)}(1-x_B)\qquad\text{for all }A.$$
+
+  Choose values for all variables at random. As long as some event in $\mathcal A$ happens, take the first such event $A$ in a fixed order, and choose new values for the variables in $v(A)$, independently of everything before.
+
+  Then for each $A$ the mean number of times at which $A$ is taken is at most $\frac{x_A}{1-x_A}$. So with probability $1$ the procedure stops, and then no event in $\mathcal A$ happens.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.probabilistic.local-lemma
+  capability: read
+  reason: Know the condition with weights.

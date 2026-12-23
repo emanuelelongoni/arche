@@ -1,0 +1,57 @@
+id: x.ana.fourier.zeta.solution
+kind: solution
+cluster: ana-fourier
+status: draft
+title: The value at zero and the mean square
+gist: The first sum is the series at the point zero, and the second one is Parseval's identity.
+body: |-
+  *The answer*
+
+  $\displaystyle\sum\frac1{n^2}=\frac{\pi^2}6$ and $\displaystyle\sum\frac1{n^4}=\frac{\pi^4}{90}$.
+
+  *The argument*
+
+  *Step 1.* We have $\hat f(0)=\frac16$ and $\hat f(n)=-\frac1{2\pi^2n^2}$ for $n\ne0$. The first is $\frac12-\frac13$. For $n\ne0$ use [[ana.integral.parts]] twice. Since $f(0)=f(1)=0$, the first time gives $\hat f(n)=\frac1{2\pi in}\int_0^1(1-2x)e_{-n}(x)dx$. The second time the boundary terms give $(1-2x)\frac{e_{-n}(x)}{-2\pi in}$ between $0$ and $1$, which is $\frac2{2\pi in}$, and the remaining integral of $e_{-n}$ is $0$. So $\hat f(n)=\frac2{(2\pi in)^2}$.
+
+  *Step 2.* The first sum is $\frac{\pi^2}6$. The sum of the $|\hat f(n)|$ is finite. By part (a) of [[ana.fourier.smooth]] $0=f(0)=\frac16-2\sum_{n\ge1}\frac1{2\pi^2n^2}$.
+
+  *Step 3.* The second sum is $\frac{\pi^4}{90}$. We have $\int_0^1x^2(1-x)^2dx=\frac13-\frac12+\frac15=\frac1{30}$. By [[ana.fourier.parseval]] $\frac1{30}=\frac1{36}+2\sum_{n\ge1}\frac1{4\pi^4n^4}$. So the sum is $2\pi^4\bigl(\frac1{30}-\frac1{36}\bigr)=\frac{\pi^4}{90}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.fourier.zeta
+requires:
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Evaluate the series at a point.
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Compute the mean square.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Compute the coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\hat f(0)=\frac16$ and $\hat f(n)=-\frac1{2\pi^2n^2}$ for $n\ne0$.
+  title: The coefficients
+- id: s2
+  output: The first sum is $\frac{\pi^2}6$.
+  title: The first sum
+  after:
+  - s1
+- id: s3
+  output: The second sum is $\frac{\pi^4}{90}$.
+  title: The second sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Zeta.lean
+  declaration: Arche.Lessons.FourierSeries.Zeta.zeta
+  scope: Constructs the periodic quadratic on AddCircle 1 and computes all coefficients by integration and two integrations
+    by parts. Evaluation at zero and Parseval give the reciprocal square and fourth-power sums indexed by n + 1.

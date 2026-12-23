@@ -1,0 +1,75 @@
+id: mod.pid.smith.proof-by-functionals
+kind: proof
+cluster: mod-pid
+status: draft
+title: Measure the submodule with linear functions
+gist: Among all linear functions take one whose values on the submodule form a maximal ideal, and split off one
+  direction.
+body: |-
+  *The idea*
+
+  A linear function $f:F\to R$ sends $N$ to an ideal $f(N)$. A large ideal means that $f$ sees $N$ clearly. The best function shows the first basis vector.
+
+  *The argument*
+
+  Let $N\ne0$.
+
+  *Step 1.* There is a linear $f:F\to R$ such that $f(N)=(a)$ is not properly contained in any $g(N)$ with linear $g:F\to R$. In $R$ there is no infinite properly increasing chain of ideals: the union of such a chain is an ideal, its generator lies in one of the members, and there the chain stops. We have $a\ne0$, because some coordinate function is not $0$ on $N$.
+
+  *Step 2.* Let $x\in N$ with $f(x)=a$; then $x=ay$ with $y\in F$ and $f(y)=1$. Let $g:F\to R$ be linear, and let $d=ua+vg(x)$ be a generator of the ideal $(a,g(x))$. The function $h=uf+vg$ has $h(x)=d$. So $(a)\subseteq(d)\subseteq h(N)$, and by the choice of $f$ these are equal. So $a$ divides $g(x)$. Use this for all coordinate functions.
+
+  *Step 3.* We have $F=Ry\oplus\ker f$ and $N=Ray\oplus(N\cap\ker f)$. Every $z\in F$ is $f(z)y+(z-f(z)y)$, and the second term is in $\ker f$. If $z\in N$, then $f(z)=ra$, and $f(z)y=rx\in N$. The sums are direct, because $f(ry)=r$.
+
+  *Step 4.* Part (b) holds by induction on the rank of $F$. By [[mod.pid.submodule-free]] $\ker f$ is free. Its rank is one less than the rank of $F$. So there are bases of $\ker f$ and of $N\cap\ker f$ as required, with numbers $a_2,a_3,\ldots$ It remains to see that $a$ divides $a_2$. Let $g:F\to R$ be the function with $g(y)=1$ that gives on $\ker f$ the first coordinate for the new basis. Then $g(N)$ contains $a=g(ay)$ and $a_2$. By the choice of $f$ it is $(a)$.
+
+  *Step 5.* Part (a) holds. Consider $A$ as a linear map $R^n\to R^m$, and let $N$ be its image. Take a basis $y_1,\ldots,y_m$ and numbers $a_1,\ldots,a_r$ for $N\subseteq R^m$. Choose $x_i\in R^n$ with $Ax_i=a_iy_i$. As the $a_iy_i$ are a basis of $N$, the $x_i$ together with a basis of $\ker A$, which is free, are a basis of $R^n$. In these bases the matrix is diagonal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.pid.smith
+requires:
+- atom: mod.pid.submodule-free
+  capability: apply
+  reason: Know that a kernel is free and has a smaller rank.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a linear $f:F\to R$ such that $f(N)=(a)$ is not properly contained in any $g(N)$ with linear
+    $g:F\to R$.
+  title: A largest ideal of values
+- id: s2
+  output: Let $x\in N$ with $f(x)=a$; then $x=ay$ with $y\in F$ and $f(y)=1$.
+  title: Divide by the generator
+  after:
+  - s1
+- id: s3
+  output: We have $F=Ry\oplus\ker f$ and $N=Ray\oplus(N\cap\ker f)$.
+  title: Split off one direction
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds by induction on the rank of $F$.
+  title: The next number
+  after:
+  - s3
+- id: s5
+  output: Part (a) holds.
+  title: Matrices
+  after:
+  - s4
+hypotheses:
+- hypothesis: $R$ is a principal ideal domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ModulesPid/Smith.lean
+  declaration: Arche.Lessons.ModulesPid.Smith.functionalSmith
+  scope: Both parts follow from a maximal image ideal, a Bézout combination, splitting the kernels and extending
+    a coordinate functional to prove divisibility. A linear section lifts the image basis before adjoining a kernel
+    basis and forming both invertible changes.

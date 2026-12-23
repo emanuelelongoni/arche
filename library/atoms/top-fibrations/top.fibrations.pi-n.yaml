@@ -1,0 +1,20 @@
+id: top.fibrations.pi-n
+kind: statement
+cluster: top-fibrations
+status: draft
+title: Maps of a sphere to itself
+gist: Up to homotopy a map from a sphere to a sphere of the same dimension is given by one integer.
+body: For each $n\ge1$ we have $\pi_n(S^n)\cong\mathbb Z$. A generator is the class of a map $\iota:I^n\to S^n$
+  that maps an open ball in $I^n$ homeomorphically to $S^n\setminus\{e\}$ and the rest of $I^n$ to $e$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.fibrations.groups
+  capability: read
+  reason: Know homotopy groups of a space.
+relations:
+- relation: generalises
+  target: top.loops.degree-homotopy
+  reason: In dimension one this is the degree of a map of the circle.

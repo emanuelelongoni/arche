@@ -1,0 +1,51 @@
+id: ana.gamma.beta.proof-by-uniqueness
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Recognise the Gamma function
+gist: As a function of one variable the integral has the three properties that belong only to the Gamma function.
+body: |-
+  *The idea*
+
+  Fix $y$ and write $B(x)$ for the integral. If the formula is right, $\Gamma(x+y)B(x)/\Gamma(y)$ must be $\Gamma(x)$.
+
+  *The argument*
+
+  *Step 1.* We have $B(x+1)=\frac x{x+y}B(x)$. The function $t^x(1-t)^y$ is $0$ at $0$ and $1$. So the integral of its derivative is $0$, and $x\int_0^1t^{x-1}(1-t)^ydt=y\int_0^1t^x(1-t)^{y-1}dt=yB(x+1)$. The first integral is $B(x)-B(x+1)$, because $(1-t)^y=(1-t)^{y-1}(1-t)$. So $xB(x)=(x+y)B(x+1)$.
+
+  *Step 2.* $\ln B$ is convex. The proof for $\Gamma$ in [[ana.gamma.integral]] works for each integral $\int t^{x-1}w(t)\,dt$ with a weight $w>0$ that is finite for all $x>0$. Here $w(t)=(1-t)^{y-1}$ on $(0,1)$, and the integral is finite, because $x>0$ and $y>0$.
+
+  *Step 3.* Let $f(x)=\frac{\Gamma(x+y)B(x)}{\Gamma(y)}$. Its logarithm is a sum of convex functions and a constant. By the first step $f(x+1)=(x+y)\frac x{x+y}f(x)=xf(x)$. As $B(1)=\frac1y$, $f(1)=\frac{y\Gamma(y)}{y\Gamma(y)}=1$. By [[ana.gamma.bohr-mollerup]] $f=\Gamma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.beta
+requires:
+- atom: ana.gamma.bohr-mollerup
+  capability: apply
+  reason: Identify a function by its properties.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $B(x+1)=\frac x{x+y}B(x)$.
+  title: The recursion
+- id: s2
+  output: $\ln B$ is convex.
+  title: Convexity
+- id: s3
+  output: Let $f(x)=\frac{\Gamma(x+y)B(x)}{\Gamma(y)}$.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Beta.lean
+  declaration: Arche.Lessons.GammaFunction.Beta.uniqueness
+  scope: Integrates the derivative of the endpoint-vanishing product, proves log convexity by normalized weighted
+    means and applies Bohr–Mollerup to the normalized beta integral. Endpoint integrability follows from the complex
+    integrability lemma restricted to real parameters.

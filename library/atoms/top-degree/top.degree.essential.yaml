@@ -1,0 +1,21 @@
+id: top.degree.essential
+kind: statement
+cluster: top-degree
+status: draft
+title: Fields that force a zero
+gist: Whether a field on a sphere can be continued into the ball without a zero does not change under deformations,
+  and an odd field cannot.
+body: |-
+  Let $\overline B$ be a closed ball in $\mathbb R^n$ with the border $S$, $n\ge1$. Call a continuous $h:S\to\mathbb R^n\setminus\{0\}$ *essential* if every continuous $F:\overline B\to\mathbb R^n$ with $F=h$ on $S$ has a zero.
+
+  (a) If $H:[0,1]\times S\to\mathbb R^n\setminus\{0\}$ is continuous and $H(0,\cdot)$ is essential, then $H(1,\cdot)$ is essential.
+
+  (b) If the centre is $0$ and $h(-x)=-h(x)$ for all $x\in S$, then $h$ is essential.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: read
+  reason: Know the theorem of Borsuk and Ulam.

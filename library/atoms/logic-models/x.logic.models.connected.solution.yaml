@@ -1,0 +1,37 @@
+id: x.logic.models.connected.solution
+kind: solution
+cluster: logic-models
+status: draft
+title: Two vertices infinitely far apart
+gist: Ask for two vertices without a path of length n, for every n at once.
+body: |-
+  *The answer*
+
+  If there were such a set, it would have a model that is not connected.
+
+  *The argument*
+
+  *Step 1.* There is no such set $T$. Add two constants $c$ and $d$ and for each $n\ge0$ the sentence $\delta_n$: there is no path with $n$ edges from $c$ to $d$. Every finite part of $T\cup\{\delta_0,\delta_1,\ldots\}$ has a model: take a long path and its two ends. By [[logic.models.compactness]] there is a model of all these sentences. It is a model of $T$, but there is no path from $c$ to $d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.logic.models.connected
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find two vertices without a path.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no such set $T$.
+  title: Two new constants
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Connected.lean
+  declaration: Arche.Lessons.TruthInStructures.Connected.impossible
+  scope: Two constants name the ends of arbitrarily long finite paths, and compactness excludes every walk length
+    including zero. Walks give the same connectivity test as paths.

@@ -1,0 +1,21 @@
+id: nt.reciprocity.euler-criterion
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: Euler's criterion
+gist: A single power decides whether a class is a square.
+body: |-
+  Let $p$ be an odd prime and let $a$ be an integer. Then
+  $$\Bigl(\frac ap\Bigr)\equiv a^{(p-1)/2}\pmod p.$$
+
+  The numbers $1$, $0$ and $-1$ are different modulo an odd prime. So the power on the right determines the symbol.
+
+  For $p=7$ and $a=3$ the power is $27\equiv-1$, and $3$ is a nonresidue. For $a=2$ it is $8\equiv1$, and $2\equiv3^2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the three values of the symbol.

@@ -1,0 +1,49 @@
+id: ana.line.nested.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: The supremum of the left ends
+gist: Every right end is an upper bound of all left ends.
+body: |-
+  *The idea*
+
+  No left end is to the right of any right end. So the least upper bound of the left ends lies between all of them.
+
+  *The argument*
+
+  *Step 1.* The number $s=\sup\{a_n:n\ge1\}$ lies in every interval. For all $m$ and $n$ let $k$ be the larger of them. Then $a_m\le a_k\le b_k\le b_n$. So each $b_n$ is an upper bound of the set of left ends. Hence the supremum exists, and $a_n\le s\le b_n$ for every $n$.
+
+  *Step 2.* If $b_n-a_n\to0$, there is only one common point. Two common points $s$ and $t$ satisfy $|s-t|\le b_n-a_n$ for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.nested
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the least upper bound of the left ends.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $s=\sup\{a_n:n\ge1\}$ lies in every interval.
+  title: A common point
+- id: s2
+  output: If $b_n-a_n\to0$, there is only one common point.
+  title: Uniqueness
+hypotheses:
+- hypothesis: The intervals are nested.
+  used_in:
+  - s1
+- hypothesis: The intervals are closed.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Sequences.lean
+  declaration: Arche.Lessons.RealLine.Sequences.nested
+  scope: Comparing endpoints at the larger index puts the left supremum in every interval. Vanishing lengths force
+    any other common point to coincide with it.

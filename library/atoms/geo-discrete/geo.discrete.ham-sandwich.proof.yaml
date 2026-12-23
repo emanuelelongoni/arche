@@ -1,0 +1,45 @@
+id: geo.discrete.ham-sandwich.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: A sphere of half-spaces
+gist: The half-spaces form a sphere on which opposite points are complementary, and the theorem on opposite points
+  applies.
+body: |-
+  *The idea*
+
+  Opposite points should stand for the two sides of the same hyperplane.
+
+  *The argument*
+
+  For $u=(u_0,u_1,\ldots,u_d)\in S^d$ let $h(u)=\{x\in\mathbb R^d:u_1x_1+\cdots+u_dx_d\le u_0\}$. For $u=(1,0,\ldots,0)$ this is $\mathbb R^d$, for $u=(-1,0,\ldots,0)$ it is empty.
+
+  *Step 1.* The functions $f_i(u)=\mu_i(h(u))$ are continuous on $S^d$. Let $u_n\to u$. If $x$ is not on the border $u_1x_1+\cdots+u_dx_d=u_0$, then $x\in h(u_n)$ for all large $n$ if $x\in h(u)$, and for no large $n$ otherwise. The border is a hyperplane or empty, so it has the measure $0$. By dominated convergence $f_i(u_n)\to f_i(u)$.
+
+  *Step 2.* There is a hyperplane as claimed. By [[geo.discrete.borsuk-ulam]] there is $u$ with $f_i(u)=f_i(-u)$ for all $i$. The sets $h(u)$ and $h(-u)$ have the union $\mathbb R^d$, and they have only the border in common. So $f_i(u)=\frac12\mu_i(\mathbb R^d)$. If $(u_1,\ldots,u_d)\ne0$, the border is the hyperplane. Otherwise one of the sets is empty, so all $\mu_i$ are $0$, and every hyperplane will do. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.ham-sandwich
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find a half-space whose complement has the same measures.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Show that the measure of a half-space depends continuously on it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $f_i(u)=\mu_i(h(u))$ are continuous on $S^d$.
+  title: Continuity
+- id: s2
+  output: There is a hyperplane as claimed.
+  title: The hyperplane
+  after:
+  - s1

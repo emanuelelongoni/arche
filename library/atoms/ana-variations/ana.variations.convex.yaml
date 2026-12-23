@@ -1,0 +1,21 @@
+id: ana.variations.convex
+kind: statement
+cluster: ana-variations
+status: draft
+title: When every solution is a minimum
+gist: If the integrand is convex in place and velocity together, a solution of the equation is better than every
+  other curve with the same ends.
+body: Let $L(t,x,v)$ have continuous first partial derivatives, and let $(x,v)\mapsto L(t,x,v)$ be convex on $\mathbb
+  R^{2n}$ for each $t$. Let $x$ be stationary. Then $J(x)\le J(y)$ for every continuously differentiable $y$ with
+  $y(a)=x(a)$ and $y(b)=x(b)$. If the function is strictly convex for each $t$, equality holds only for $y=x$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.euler-lagrange
+  capability: read
+  reason: Know stationary curves.
+- atom: ana.optimisation.bounds
+  capability: read
+  reason: Know convex functions of several variables.

@@ -1,0 +1,21 @@
+id: comb.graphs.matrix-tree.comparison
+kind: comparison
+cluster: comb-graphs
+status: draft
+title: Factor or contract
+gist: One proof uses a formula for determinants, and the other compares two recursions.
+body: |-
+  The proof by Cauchy and Binet [[comb.graphs.matrix-tree.proof-by-cauchy-binet]] shows how a tree is seen by linear algebra: the columns of its edges are a basis. The squares of the determinants remove the signs.
+
+  The proof by contraction [[comb.graphs.matrix-tree.proof-by-contraction]] needs only that a determinant is linear in each row. The recursion with and without an edge is useful for many other quantities, such as the number of colourings [[comb.graphs.chromatic-polynomial]]. The weights take care of double edges that arise by contraction.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.graphs.matrix-tree.proof-by-cauchy-binet
+- comb.graphs.matrix-tree.proof-by-contraction
+requires:
+- atom: comb.graphs.matrix-tree
+  capability: read
+  reason: Know the determinant that counts trees.

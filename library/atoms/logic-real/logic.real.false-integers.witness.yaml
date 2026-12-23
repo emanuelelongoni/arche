@@ -1,0 +1,29 @@
+id: logic.real.false-integers.witness
+kind: witness
+cluster: logic-real
+status: draft
+title: Too many pieces
+gist: The integers have infinitely many components, but definable sets have finitely many.
+body: |-
+  The set $\mathbb Z\subset\mathbb R$ has infinitely many connected components, namely its points. By [[logic.real.semialgebraic]] a set that is given by a formula has only finitely many. So no such formula exists.
+
+  There is also another reason. If the integers were definable, each statement on integers with $+$ and $\cdot$ could be translated into one on real numbers, and could be decided by an algorithm, by [[logic.real.transfer]]. But no algorithm decides the truth of all statements on integers.
+
+  *What is true*
+
+  In the field $\mathbb Q$ the integers can be described by a formula. This is a theorem of Julia Robinson. So the theory of $\mathbb Q$ is far more complicated than the one of $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: logic.real.false-integers
+requires:
+- atom: logic.real.false-integers
+  capability: read
+  reason: Test the claim by counting components.
+- atom: logic.real.semialgebraic
+  capability: apply
+  reason: Bound the number of components.
+parts:
+- id: what-is-true
+  title: What is true

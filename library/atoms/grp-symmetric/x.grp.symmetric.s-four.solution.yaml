@@ -1,0 +1,39 @@
+id: x.grp.symmetric.s-four.solution
+kind: solution
+cluster: grp-symmetric
+status: draft
+title: Contents give the values
+gist: The trace of the sum of all transpositions is known in two ways.
+body: |-
+  *The answer*
+
+  For $(4),(3,1),(2,2),(2,1,1),(1,1,1,1)$ the dimensions are $1,3,2,3,1$ and the values at $(1\,2)$ are $1,1,0,-1,-1$.
+
+  *The argument*
+
+  *Step 1.* We have $\binom n2\chi^\lambda((1\,2))=f^\lambda\cdot\sum(\text{contents of }\lambda)$. Both sides are the trace of the sum of all transpositions on $S^\lambda$, by [[grp.symmetric.jucys-murphy]].
+
+  *Step 2.* The values are as claimed. The sums of the contents are $0+1+2+3=6$, then $0+1+2-1=2$, $0+1-1+0=0$, and $-2$ and $-6$ for the reflected diagrams. The numbers of the standard tableaux are $1,3,2,3,1$. Divide $f^\lambda$ times the sum by $\binom42=6$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.grp.symmetric.s-four
+requires:
+- atom: grp.symmetric.jucys-murphy
+  capability: apply
+  reason: Compute the trace of the sum of all transpositions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\binom n2\chi^\lambda((1\,2))=f^\lambda\cdot\sum(\text{contents of }\lambda)$.
+  title: A formula
+- id: s2
+  output: The values are as claimed.
+  title: The values
+  after:
+  - s1

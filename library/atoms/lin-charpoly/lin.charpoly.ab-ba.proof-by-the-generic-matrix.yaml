@@ -1,0 +1,65 @@
+id: lin.charpoly.ab-ba.proof-by-the-generic-matrix
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Enough to know it for letters
+gist: If the entries are independent letters, one factor becomes invertible and the two products are conjugate.
+body: |-
+  *The idea*
+
+  If $A$ is invertible, then $BA=A^{-1}(AB)A$ and there is little to prove. The claim is an identity between polynomials in the entries. So it is enough to prove it once, for entries that are letters, and a matrix of letters is invertible over a suitable field.
+
+  *The argument*
+
+  *Step 1.* If $A$ is invertible, then $\chi_{AB}=\chi_{BA}$. Indeed $tI-BA=A^{-1}(tI-AB)A$, and the determinants of $A^{-1}$ and $A$ cancel.
+
+  *Step 2.* The claim holds for $X=(x_{ij})$ and $Y=(y_{ij})$ whose $2n^2$ entries are different letters. Work over the field $F$ of fractions of the ring $\mathbb Z[x_{ij},y_{ij}]$. The polynomial $\det X$ is not $0$, because it takes the value $1$ when $X$ is replaced by the identity matrix. So $X$ is invertible over $F$, and the first step gives $\chi_{XY}=\chi_{YX}$ in $F[t]$. The coefficients of both sides lie in $\mathbb Z[x_{ij},y_{ij}]$.
+
+  *Step 3.* The claim holds for all $A$ and $B$ over $R$. There is a ring homomorphism from $\mathbb Z[x_{ij},y_{ij}]$ to $R$ that sends each letter to the corresponding entry of $A$ or $B$. Determinants are sums of products of entries, so it carries the coefficients of $\chi_{XY}$ and $\chi_{YX}$ to those of $\chi_{AB}$ and $\chi_{BA}$. Equal coefficients have equal images. $\blacksquare$
+
+  *Remarks*
+
+  The ring $R$ may have divisors of zero, and no entry of $A$ needs to be invertible. All division took place among letters.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.ab-ba
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Know that the coefficients are integer polynomials in the entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $A$ is invertible, then $\chi_{AB}=\chi_{BA}$.
+  title: The case of an invertible factor
+- id: s2
+  output: The claim holds for $X=(x_{ij})$ and $Y=(y_{ij})$ whose $2n^2$ entries are different letters.
+  title: Matrices of letters
+  after:
+  - s1
+- id: s3
+  output: The claim holds for all $A$ and $B$ over $R$.
+  title: Put in the entries
+  after:
+  - s2
+hypotheses:
+- hypothesis: The scalars commute.
+  used_in:
+  - s3
+- hypothesis: $A$ and $B$ are square of the same size.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CharPoly/Products.lean
+  declaration: Arche.Lessons.CharPoly.Products.byLetters
+  scope: The invertible case cancels the determinant of the intertwining matrix. Two independent matrices of letters
+    over the integers pass to the fraction field, then specialize to any commutative ring, giving equal characteristic
+    polynomials, traces and determinants.

@@ -1,0 +1,39 @@
+id: logic.real.odd-degree.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: The degree goes down
+gist: A forbidden representation of minus one for one odd degree leads to one for a smaller odd degree.
+body: |-
+  *The idea*
+
+  By [[logic.real.orders]] one has to exclude that $-1=\sum p_iz_i^2$ with $p_i\in K$, $p_i\ge0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\sqrt a\notin K$ and $-1=\sum p_i(x_i+y_i\sqrt a)^2$ with $x_i,y_i\in K$. Compare the parts without $\sqrt a$: $-1=\sum p_i(x_i^2+ay_i^2)\ge0$. This is false.
+
+  *Step 2.* Part (b) holds. Use induction on the degree $n$ of $f$. For $n=1$ the field is $K$. Let $n\ge3$ and suppose that $-1=\sum p_iz_i^2$. Represent the $z_i$ by polynomials $g_i$ of degree less than $n$, and leave out terms with $p_i=0$ or $g_i=0$. Then
+  $$-1=\sum p_ig_i^2+fh$$
+  in $K[X]$. The highest coefficients of the $p_ig_i^2$ are positive, so they do not cancel. So $\sum p_ig_i^2$ has an even degree, at most $2n-2$. It is not $0$, because otherwise $f$ would divide $1$. If its degree is $0$, then $h=0$, and $-1=\sum p_ig_i^2\ge0$, which is false. So $fh$ has the same even degree, and $h$ has an odd degree, at most $n-2$. Some irreducible factor $f_1$ of $h$ has an odd degree. In $K[X]/(f_1)$ we have $-1=\sum p_ig_i^2$ again. This contradicts the induction hypothesis. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.odd-degree
+requires:
+- atom: logic.real.orders
+  capability: apply
+  reason: Reduce to representations of minus one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Square roots
+- id: s2
+  output: Part (b) holds.
+  title: Odd degree

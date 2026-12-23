@@ -1,0 +1,45 @@
+id: comb.ramsey.konig.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Go where infinitely many vertices lie
+gist: At each vertex, some child has infinitely many vertices above it.
+body: |-
+  *The idea*
+
+  Never enter a part of the tree that ends. As long as infinitely many vertices lie ahead, there is a next step with the same property.
+
+  *The argument*
+
+  *Step 1.* There is an infinite path from the root. Call a vertex rich if it has infinitely many descendants. The root is rich. If $v$ is rich, its descendants are its finitely many children and their descendants. By [[comb.ramsey.pigeonhole]] one of the children is rich. So starting from $v_0$ we can always choose a rich child. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.konig
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Find a child with infinitely many descendants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an infinite path from the root.
+  title: One more step
+hypotheses:
+- hypothesis: Every vertex has finitely many children.
+  used_in:
+  - s1
+- hypothesis: $T$ is infinite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Ramsey/Konig.lean
+  declaration: Arche.Lessons.Ramsey.Konig.path
+  scope: In an infinite finitely branching rooted tree, a finite union argument gives a rich child and iteration
+    gives a path. Only root reachability is needed for the child relation, and descendant sets include their starting
+    vertex.

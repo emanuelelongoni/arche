@@ -1,0 +1,21 @@
+id: geo.discrete.ham-sandwich
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Halve many bodies with one cut
+gist: In a space of any dimension as many measures as there are dimensions can be halved by one hyperplane.
+body: Let $d\ge1$, and let $\mu_1,\ldots,\mu_d$ be finite measures on $\mathbb R^d$ given by integrable densities
+  $\varrho_i\ge0$, so $\mu_i(A)=\int_A\varrho_i$. There is a hyperplane such that for each $i$ both closed half-spaces
+  have the measure $\frac12\mu_i(\mathbb R^d)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: read
+  reason: Know the theorem on opposite points of a sphere.
+relations:
+- relation: generalises
+  target: top.loops.ham-sandwich
+  reason: That atom halves two areas in the plane.

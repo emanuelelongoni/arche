@@ -1,0 +1,21 @@
+id: grp.chars.central-character
+kind: statement
+cluster: grp-characters
+status: draft
+title: A class acts as a number
+gist: The sum of a conjugacy class acts on an irreducible representation as an algebraic integer.
+body: |-
+  Let $V$ be an irreducible complex representation of a finite group $G$ with the character $\chi$. Let $C$ be a conjugacy class and $c\in C$. Then $\sum_{g\in C}g$ acts on $V$ as multiplication by
+  $$\omega(C)=\frac{|C|\,\chi(c)}{\chi(e)},$$
+  and $\omega(C)$ is an algebraic integer.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.integers
+  capability: read
+  reason: Know algebraic integers.
+- atom: grp.extensions.schur-lemma
+  capability: read
+  reason: Know that commuting maps are scalars.

@@ -1,0 +1,43 @@
+id: logic.games.closed-games.proof
+kind: proof
+cluster: logic-games
+status: draft
+title: Exchange the players
+gist: A first move without any effect turns the second player into the first one.
+body: |-
+  *The idea*
+
+  The second player wins a play exactly if its sequence is not in $W$. So this player has an open winning set. So the known result applies after an exchange of the players.
+
+  *The argument*
+
+  *Step 1.* One of the players has a winning strategy. Consider the game in which $x_0,x_1,x_2,\ldots$ are chosen in turn, the first player chooses $x_0,x_2,\ldots$, and wins if $(x_1,x_2,\ldots)\notin W$. This winning set is open. So by [[comb.games.open-games]] one of the players has a winning strategy in it. A strategy for the first player of the new game, after $x_0$ is chosen by it, is one for the second player of the old game. A strategy for the second player of the new game, for one fixed $x_0$, is one for the first player of the old game. $\blacksquare$
+
+  *Remarks*
+
+  Martin proved that the game is determined for every Borel set $W$. With the axiom of choice there are sets $W$ for which it is not.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.games.closed-games
+requires:
+- atom: comb.games.open-games
+  capability: apply
+  reason: Use the result for the exchanged game.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: One of the players has a winning strategy.
+  title: The exchanged game
+lean:
+  path: lean/Arche/Lessons/Games/ClosedGames.lean
+  declaration: Arche.Lessons.Games.ClosedGames.cert
+  scope: For any nonempty move type and payoff with prefix-open complement, an extra first move gives an open game.
+    Both winning strategies transfer back with the appropriate initial move, using zero-based turns.

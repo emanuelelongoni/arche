@@ -1,0 +1,20 @@
+id: geo.convex.separation
+kind: statement
+cluster: geo-convex
+status: draft
+title: Separating a point from a convex set
+gist: Between a closed convex set and a point outside it there is room for a hyperplane.
+body: |-
+  Let $C\subseteq\mathbb R^n$ be convex and not empty.
+
+  (a) If $C$ is closed and $x\notin C$, there are $u\in\mathbb R^n$ with $u\ne0$ and a number $c$ with $u\cdot y<c<u\cdot x$ for all $y\in C$.
+
+  (b) If $C$ is closed and $x\in C$ is not an interior point of $C$, there is $u\ne0$ with $u\cdot y\le u\cdot x$ for all $y\in C$. The hyperplane of the points $z$ with $u\cdot z=u\cdot x$ is called a *supporting hyperplane* at $x$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets.

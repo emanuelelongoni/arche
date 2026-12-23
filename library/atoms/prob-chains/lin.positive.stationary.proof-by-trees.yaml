@@ -1,0 +1,53 @@
+id: lin.positive.stationary.proof-by-trees
+kind: proof
+cluster: prob-chains
+status: draft
+title: Trees that lead to a state
+gist: Weigh each state by all trees whose edges lead to it, and compare two ways to open a cycle.
+body: |-
+  *The idea*
+
+  Take a graph in which each state has exactly one arrow out, with one cycle through $y$. One may open the cycle after $y$ or before $y$. Both give trees, and the equality of the two sums is the equation for a stationary distribution.
+
+  *The argument*
+
+  *Step 1.* We may assume that every state can be reached from every state. For a state $x$ let $R(x)$ be the set of the states that can be reached from $x$, and choose $x$ such that $R(x)$ is as small as possible. This set is closed, and all its states can be reached from each other. A stationary distribution on it gives one on $S$ with the value $0$ elsewhere.
+
+  *Step 2.* For a state $x$ let $\tau_x$ be the sum of $\prod_{y\ne x}p_{y\,f(y)}$ over all maps $f:S\setminus\{x\}\to S$ for which one arrives at $x$ from every state if one follows $f$; then $\sum_x\tau_xp_{xy}=\tau_y$ for each $y$. Consider all maps $f:S\to S$ such that following $f$ from every state one arrives at $y$ after at least one step. So $f$ has exactly one cycle, possibly of length $1$, and $y$ is on it. Give $f$ the weight $\prod_xp_{x\,f(x)}$. Compute the sum of these weights in two ways.
+
+  If one removes the arrow from $y$ to $f(y)$, one gets a map as in the definition of $\tau_y$. Conversely one may add any arrow from $y$ to a state $z$. So the sum is $\tau_y\sum_zp_{yz}=\tau_y$.
+
+  If $x$ is the state before $y$ on the cycle, remove the arrow from $x$ to $y$. From every state one arrives at $y$ and then at $x$. So this is a map as in the definition of $\tau_x$. Conversely such a map and the arrow from $x$ to $y$ give a map $f$ of the considered kind. So the sum is $\sum_x\tau_xp_{xy}$.
+
+  *Step 3.* The numbers $\tau_x$ divided by their sum form a stationary distribution. They are not negative. They are even positive: for each $y\ne x$ let $f(y)$ be the next state on a shortest path from $y$ to $x$ with positive probabilities. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: lin.positive.stationary
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that every state can be reached from every state.
+  title: Reduce to one class
+- id: s2
+  output: For a state $x$ let $\tau_x$ be the sum of $\prod_{y\ne x}p_{y\,f(y)}$ over all maps $f:S\setminus\{x\}\to
+    S$ for which one arrives at $x$ from every state if one follows $f$; then $\sum_x\tau_xp_{xy}=\tau_y$ for each
+    $y$.
+  title: Trees and maps with one cycle
+- id: s3
+  output: The numbers $\tau_x$ divided by their sum form a stationary distribution.
+  title: The distribution
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Trees.lean
+  declaration: Arche.Lessons.MarkovChains.Trees.stationary
+  scope: On a minimal reachable class the proof counts weighted maps by opening the cycle after and before a given
+    vertex, constructs positive trees along shortest paths and normalizes before extending by zero. A deleted root
+    arrow is stored as a self-loop excluded from the product.

@@ -1,0 +1,24 @@
+id: top.sheaves.stalks
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Stalks decide
+gist: A section is determined by its germs, and a morphism of sheaves is an isomorphism if it is one at each point.
+body: |-
+  Let $\varphi:F\to G$ be a morphism of sheaves of abelian groups on $X$.
+
+  (a) Two sections $s,t\in F(U)$ with $s_x=t_x$ for all $x\in U$ are equal.
+
+  (b) $\varphi_x$ is injective for all $x$ if and only if $F(U)\to G(U)$ is injective for all $U$.
+
+  (c) $\varphi_x$ is surjective for all $x$ if and only if every section $t\in G(U)$ is locally an image: $U$ is a union of open $U_i$ with $s_i\in F(U_i)$ and $\varphi(s_i)=t|_{U_i}$. Then $\varphi$ is called *surjective*.
+
+  (d) $\varphi_x$ is bijective for all $x$ if and only if $\varphi$ is an isomorphism, that is, $F(U)\to G(U)$ is bijective for all $U$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Know sheaves, germs and morphisms.

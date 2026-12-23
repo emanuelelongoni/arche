@@ -1,0 +1,49 @@
+id: nt.sieves.twins.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Sift the products n(n+2)
+gist: The sum in the denominator of the bound is compared with the square of a harmonic sum.
+body: |-
+  *The idea*
+
+  If $p$ and $p+2$ are primes greater than $z$, then $p(p+2)$ has no prime divisor up to $z$.
+
+  *The argument*
+
+  *Step 1.* The number in question is at most $z+S$, where $S$ is the number of $n\le x$ such that $n(n+2)$ has no prime divisor up to $z=x^{1/4}$. The weight $w(m)$ is the number of $n\le x$ with $n(n+2)=m$. For a prime $p$ the condition $p\mid n(n+2)$ describes two classes modulo $p$ if $p$ is odd, and one if $p=2$. So $X=x$, $g(2)=\frac12$, $g(p)=\frac2p$ for odd $p$. For squarefree $d$ there are $dg(d)\le2^{\omega(d)}$ classes modulo $d$, so $|r_d|\le2^{\omega(d)}$.
+
+  *Step 2.* $H\ge\frac1{16}(\ln z)^2$. We have $h(2)=1$ and $h(p)=\frac2{p-2}=\sum_{k\ge1}\bigl(\frac2p\bigr)^k$ for odd $p$. Multiply these series. For an odd $n$ let $\Omega(n)$ be the number of its prime factors with multiplicity. Every odd $n\le z$ has a product $d\le z$ of its different prime divisors, and $\frac{2^{\Omega(n)}}n$ is one of the terms in the expansion of $h(d)$. So
+  $$H\ge\sum_{\substack{n\le z\\n\text{ odd}}}\frac{2^{\Omega(n)}}n\ge\sum_{\substack{n\le z\\n\text{ odd}}}\frac{\tau(n)}n\ge\Bigl(\sum_{\substack{m\le\sqrt z\\m\text{ odd}}}\frac1m\Bigr)^2\ge\Bigl(\frac{\ln\sqrt z}2\Bigr)^2,$$
+  where $\tau(n)$ is the number of divisors. The last sum is at least half of the harmonic sum over all $m\le\sqrt z$.
+
+  *Step 3.* The error is at most $z^2(1+\ln z)^2$, and the theorem follows. We have $2^{\omega([d_1,d_2])}\le2^{\omega(d_1)}2^{\omega(d_2)}\le\tau(d_1)\tau(d_2)$, and $\sum_{d\le z}\tau(d)\le\sum_{m\le z}\frac zm\le z(1+\ln z)$. So the total is at most $x^{1/4}+\frac{256x}{(\ln x)^2}+x^{1/2}\bigl(1+\ln x\bigr)^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.twins
+requires:
+- atom: nt.sieves.selberg
+  capability: apply
+  reason: Bound the number of sifted integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number in question is at most $z+S$, where $S$ is the number of $n\le x$ such that $n(n+2)$ has no
+    prime divisor up to $z=x^{1/4}$.
+  title: Setting up
+- id: s2
+  output: $H\ge\frac1{16}(\ln z)^2$.
+  title: The main term
+  after:
+  - s1
+- id: s3
+  output: The error is at most $z^2(1+\ln z)^2$, and the theorem follows.
+  title: The error
+  after:
+  - s1

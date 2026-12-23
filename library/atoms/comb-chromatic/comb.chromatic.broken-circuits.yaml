@@ -1,0 +1,17 @@
+id: comb.chromatic.broken-circuits
+kind: statement
+cluster: comb-chromatic
+status: draft
+title: What the coefficients count
+gist: After cancellation the coefficients of the polynomial count certain sets of edges, so their signs alternate.
+body: |-
+  Let $G$ be a finite graph with $n$ vertices, and put its edges in some order. A *broken circuit* is a set of edges that arises from a cycle by removing its largest edge. Let $a_i$ be the number of sets of $i$ edges that contain no broken circuit. Then
+  $$P(q)=\sum_{i\ge0}(-1)^ia_i\,q^{n-i}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.chromatic.expansions
+  capability: read
+  reason: Know the formula with sets of edges.

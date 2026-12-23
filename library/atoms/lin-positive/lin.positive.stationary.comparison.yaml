@@ -1,0 +1,21 @@
+id: lin.positive.stationary.comparison
+kind: comparison
+cluster: lin-positive
+status: draft
+title: A limit in time or a fixed row
+gist: One proof watches the chain for a long time, and the other solves an equation and corrects the signs.
+body: |-
+  The proof by averaging [[lin.positive.stationary.proof-by-averaging]] uses compactness and works in the same way for a continuous map of a compact space, where it gives an invariant measure. It also has a meaning: $\mu_k(x)$ is the expected share of time that is spent in $x$ up to time $k$.
+
+  The proof by absolute values [[lin.positive.stationary.proof-by-absolute-values]] is purely algebraic apart from the order of the numbers. It shows that a stationary distribution can be found by solving linear equations, so it has rational entries if $P$ has rational entries and the solution is unique.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.positive.stationary.proof-by-averaging
+- lin.positive.stationary.proof-by-absolute-values
+requires:
+- atom: lin.positive.stationary
+  capability: read
+  reason: Know that every finite chain has a stationary distribution.

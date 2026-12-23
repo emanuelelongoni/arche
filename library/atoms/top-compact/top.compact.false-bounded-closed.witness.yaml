@@ -1,0 +1,32 @@
+id: top.compact.false-bounded-closed.witness
+kind: witness
+cluster: top-compact
+status: draft
+title: Infinitely many perpendicular directions
+gist: The unit vectors of an infinite-dimensional space keep their distance from each other.
+body: |-
+  Let $\ell^2$ be the space of all real sequences $x=(x_1,x_2,\ldots)$ with $\sum x_i^2<\infty$, with the distance $|x-y|=\bigl(\sum(x_i-y_i)^2\bigr)^{1/2}$. It is complete. The unit ball of all $x$ with $|x|\le1$ is closed and bounded.
+
+  Let $e_n$ be the sequence with $1$ at the place $n$ and $0$ elsewhere. For $m\ne n$ we have $|e_m-e_n|=\sqrt2$. So no subsequence of $e_1,e_2,\ldots$ converges, and the unit ball is not compact by [[top.compact.three-forms]].
+
+  *What is true*
+
+  A compact subset of a metric space is always closed and bounded. The converse holds in $\mathbb R^n$, because there bounded sets are totally bounded. In a normed space the closed unit ball is compact only if the dimension is finite [[top.compact.riesz-ball]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: top.compact.false-bounded-closed
+requires:
+- atom: top.compact.false-bounded-closed
+  capability: read
+  reason: Test the claim in a space of sequences.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/UnitBall.lean
+  declaration: Arche.Lessons.CompactSpaces.UnitBall.counterexample
+  scope: In complete real ℓ² the closed bounded unit ball contains the coordinate vectors at mutual distance √2,
+    ruling out convergent subsequences and compactness. The general comparisons in the closing remarks are separate
+    results.

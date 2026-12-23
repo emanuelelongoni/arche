@@ -1,0 +1,53 @@
+id: set.size.calkin-wilf.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Finding the parent
+gist: A fraction other than one has only one possible parent, and the parent is simpler.
+body: |-
+  *The idea*
+
+  A left child is less than $1$, and a right child is greater than $1$. So the fraction itself shows which kind of child it is, and the parent can be computed.
+
+  *The argument*
+
+  *Step 1.* All fractions in the tree are reduced. If $a$ and $b$ are coprime, so are $a$ and $a+b$, and also $a+b$ and $b$.
+
+  *Step 2.* Every reduced positive fraction $\frac ab$ occurs. Use induction on $a+b$. For $a=b$ it is $\frac11$. If $a<b$, then $\frac a{b-a}$ is reduced and has a smaller sum, so it occurs, and $\frac ab$ is its left child. If $a>b$, then $\frac ab$ is the right child of $\frac{a-b}b$.
+
+  *Step 3.* No fraction occurs at two places. Suppose that $\frac ab$ does, with $a+b$ as small as possible. The root occurs only once, because every child has a sum greater than $2$. If $a<b$, both places are left children, because right children are greater than $1$. Their parents are both $\frac a{b-a}$, and these are at different places. The sum is smaller, a contradiction. The case $a>b$ is similar. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.calkin-wilf
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All fractions in the tree are reduced.
+  title: Reduced fractions
+- id: s2
+  output: Every reduced positive fraction $\frac ab$ occurs.
+  title: Every number occurs
+  after:
+  - s1
+- id: s3
+  output: No fraction occurs at two places.
+  title: No number occurs twice
+  after:
+  - s2
+hypotheses:
+- hypothesis: The tree begins with $\frac11$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/CalkinWilf.lean
+  declaration: Arche.Lessons.InfiniteSets.CalkinWilf.rationals
+  scope: Paths labelled by reduced positive pairs give every positive rational exactly once. Subtraction constructs
+    parents, and well-founded descent on the sum rules out duplicate paths.

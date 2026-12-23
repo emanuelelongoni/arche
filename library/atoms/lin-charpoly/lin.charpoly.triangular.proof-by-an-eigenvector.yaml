@@ -1,0 +1,71 @@
+id: lin.charpoly.triangular.proof-by-an-eigenvector
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: One eigenvector first
+gist: An eigenvector takes care of the first column, and a smaller matrix remains.
+body: |-
+  *The idea*
+
+  Begin the new basis with an eigenvector. The first column is then finished. What is left is a matrix of size $n-1$ whose characteristic polynomial still splits.
+
+  *The argument*
+
+  Use induction on $n$. For $n=0$ there is nothing to do. Let $n\ge1$.
+
+  *Step 1.* The matrix $A$ has an eigenvector in $K^n$. Let $\lambda$ be a root of $\chi_A$ in $K$. Then $\det(\lambda I-A)=0$, so $\lambda I-A$ is not invertible [[lin.pivot.unit]]. So there is $v\ne0$ with $Av=\lambda v$.
+
+  *Step 2.* There is an invertible $S$ with $S^{-1}AS=\begin{pmatrix}\lambda&u\\0&A'\end{pmatrix}$, where $A'$ has size $n-1$ and $\chi_A(t)=(t-\lambda)\chi_{A'}(t)$. Extend $v$ to a basis of $K^n$ and take these vectors as the columns of $S$, with $v$ first. The first column of $S^{-1}AS$ holds the coordinates of $Av=\lambda v$. Conjugation does not change the characteristic polynomial, since $\det(tI-S^{-1}AS)=\det(S^{-1}(tI-A)S)$. Now expand along the first column. By unique factorisation in $K[t]$, $\chi_{A'}$ is the product of the remaining linear factors.
+
+  *Step 3.* The matrix $A$ can be brought to triangular form with the roots of $\chi_A$ on the diagonal. By induction $T^{-1}A'T$ is upper triangular for some invertible $T$. With $P=S\begin{pmatrix}1&0\\0&T\end{pmatrix}$ the matrix $P^{-1}AP$ is upper triangular. The characteristic polynomial of an upper triangular matrix is the product of the factors $t-d_i$ for its diagonal entries $d_i$, so these are the roots of $\chi_A$ with their multiplicities. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.triangular
+requires:
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Make an eigenvector the first vector of a basis.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Find an eigenvector where a determinant is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $A$ has an eigenvector in $K^n$.
+  title: Find an eigenvector
+- id: s2
+  output: There is an invertible $S$ with $S^{-1}AS=\begin{pmatrix}\lambda&u\\0&A'\end{pmatrix}$, where $A'$ has
+    size $n-1$ and $\chi_A(t)=(t-\lambda)\chi_{A'}(t)$.
+  title: Split off the first column
+  after:
+  - s1
+- id: s3
+  output: The matrix $A$ can be brought to triangular form with the roots of $\chi_A$ on the diagonal.
+  title: Treat the smaller matrix
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\chi_A$ is a product of linear factors over $K$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.induct-on-the-order
+  citation: The size of the matrix is lowered by one, in place of the order of a group.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/CharPoly/Triangular.lean
+  declaration: Arche.Lessons.CharPoly.Triangular.triangular
+  scope: Over a field, a root gives the first basis vector, first-column expansion preserves splitting in the smaller
+    block, and induction extends the change of basis by a block diagonal matrix. The product over diagonal positions
+    records roots with multiplicity.

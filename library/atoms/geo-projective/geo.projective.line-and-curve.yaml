@@ -1,0 +1,20 @@
+id: geo.projective.line-and-curve
+kind: statement
+cluster: geo-projective
+status: draft
+title: A line and a curve
+gist: A line that is not part of a curve of degree d meets it in at most d points.
+body: |-
+  Let $K$ be a field.
+
+  (a) Let $G\in K[s,t]$ be homogeneous of degree $d$ and not $0$. Then $G$ has at most $d$ zeros $(s:t)$ on the projective line $P^1(K)$.
+
+  (b) Let $F\in K[x,y,z]$ be homogeneous of degree $d$, and let $\ell\ne0$ be homogeneous of degree one. If $\ell$ does not divide $F$, there are at most $d$ points in $P^2(K)$ at which both $\ell$ and $F$ are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: Know points and lines of the projective plane.

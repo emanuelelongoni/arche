@@ -1,0 +1,22 @@
+id: ana.tauberian.methods
+kind: definition
+cluster: ana-tauberian
+status: draft
+title: Two ways to sum a divergent series
+gist: A series may have a sum as a limit of averages of its partial sums, or as a limit of its power series.
+body: |-
+  Let $\sum_{n\ge0}a_n$ be a series of complex numbers with the partial sums $s_n=a_0+\cdots+a_n$.
+
+  The series is *summable by averages* to $s$, or $(C,1)$ summable, if $\frac{s_0+\cdots+s_{N-1}}N\to s$ for $N\to\infty$.
+
+  It is *Abel summable* to $s$ if $f(x)=\sum_{n\ge0}a_nx^n$ converges for $0\le x<1$ and $f(x)\to s$ as $x\to1$ from below.
+
+  For example $1-1+1-1+\cdots$ does not converge. The averages of its partial sums tend to $\frac12$, and so does $f(x)=\frac1{1+x}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know partial sums and convergence.

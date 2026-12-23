@@ -1,0 +1,37 @@
+id: x.geo.curves.bounded-curvature.solution
+kind: solution
+cluster: geo-curves
+status: draft
+title: A circle of radius one
+gist: The total curvature is at least a full turn and at most the length.
+body: |-
+  *The answer*
+
+  The shortest length is $2\pi$. A circle with the radius $1$ has it.
+
+  *The argument*
+
+  *Step 1.* Every such curve has a length $L\ge2\pi$. By [[geo.curves.fenchel]] $2\pi\le\int_0^L|\gamma''|\,ds\le L$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.geo.curves.bounded-curvature
+requires:
+- atom: geo.curves.fenchel
+  capability: apply
+  reason: Bound the total curvature from below.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every such curve has a length $L\ge2\pi$.
+  title: The bound
+lean:
+  path: lean/Arche/Lessons/Curves/BoundedCurvature.lean
+  declaration: Arche.Lessons.Curves.BoundedCurvature.shortest
+  scope: For positive lengths of unit-speed closed C² curves in three dimensions with matching derivatives through
+    order two, Fenchel and integral comparison give the lower bound. The explicit unit circle attains it.

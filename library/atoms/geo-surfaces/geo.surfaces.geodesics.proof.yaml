@@ -1,0 +1,53 @@
+id: geo.surfaces.geodesics.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Push the curve to the side
+gist: The derivative of the length under a small sideways motion is an integral of the acceleration in the direction
+  of the motion.
+body: |-
+  *The idea*
+
+  If the tangent part of $\gamma''$ is not $0$ somewhere, move the curve a little in this direction. It becomes shorter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\frac d{dt}|\gamma'|^2=2\langle\gamma'',\gamma'\rangle=0$, since $\gamma'$ is a tangent vector.
+
+  *Step 2.* Let $h:[a,b]\to\mathbb R^2$ have two continuous derivatives and $h(a)=h(b)=0$, let $\gamma_s=X\circ(c+sh)$, $V=\frac\partial{\partial s}\gamma_s|_{s=0}$, and let $|\gamma'|=\varrho$. Then the length $\ell(s)$ of $\gamma_s$ satisfies $\ell'(0)=-\frac1\varrho\int_a^b\langle\gamma'',V\rangle\,dt$. We have $\ell'(0)=\int_a^b\frac{\langle V',\gamma'\rangle}{|\gamma'|}dt$. Integrate by parts and use $V(a)=V(b)=0$.
+
+  *Step 3.* Part (b) holds. The vector $V=h_1X_u+h_2X_v$ can be chosen as follows. Let $T(t)$ be the tangent part of $\gamma''(t)$. It is continuous. If $T(t_0)\ne0$, there is such an $h$ with $\int\langle T,V\rangle>0$: write $T=a_1X_u+a_2X_v$ and take for $h$ a smooth function near $(a_1,a_2)$, multiplied by a function $\ge0$ that is $0$ outside a small interval around $t_0$ in $(a,b)$. As $\langle\gamma'',V\rangle=\langle T,V\rangle$, $\ell'(0)<0$. So $\gamma_s$ is shorter than $\gamma$ for small $s>0$, a contradiction.
+
+  *Step 4.* Part (c) holds. The condition is $\langle\gamma'',X_u\rangle=\langle\gamma'',X_v\rangle=0$, where for $c=(u,v)$
+  $$\gamma''=u''X_u+v''X_v+u'^2X_{uu}+2u'v'X_{uv}+v'^2X_{vv}.$$
+  The products of the second derivatives of $X$ with $X_u$ and $X_v$ are $\frac12E_u$, $F_u-\frac12E_v$, and so on. As $EG-F^2\ne0$, one can solve for $u''$ and $v''$. The right sides are polynomials in $u',v'$ whose coefficients are continuously differentiable functions of $u,v$. Use [[ana.contract.picard]] for the system for $(u,v,u',v')$. It gives a solution for times after the starting time. For the times before it, use the theorem for the system that one gets by replacing $t$ by $-t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.geodesics
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Solve the equations for given starting values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Constant speed
+- id: s2
+  output: Let $h:[a,b]\to\mathbb R^2$ have two continuous derivatives and $h(a)=h(b)=0$, let $\gamma_s=X\circ(c+sh)$,
+    $V=\frac\partial{\partial s}\gamma_s|_{s=0}$, and let $|\gamma'|=\varrho$.
+  title: The derivative of the length
+- id: s3
+  output: Part (b) holds.
+  title: Shortest curves
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The equations

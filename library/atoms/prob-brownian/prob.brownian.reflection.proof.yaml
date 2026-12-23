@@ -1,0 +1,39 @@
+id: prob.brownian.reflection.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Turn the path over after the first visit
+gist: After the first visit to the level a the path and its mirror image are equally likely.
+body: |-
+  *The idea*
+
+  Let $\tau$ be the first time with $B_\tau=a$. A path that goes from $a$ down to $b$ corresponds to a path from $a$ up to $2a-b$.
+
+  *The argument*
+
+  *Step 1.* The first formula holds. Let $\tau$ be the minimum of $t$ and the first time with $B=a$. This is a stopping time. Let $W_s=B_{\tau+s}-B_\tau$. By [[prob.brownian.markov]] $W$ is independent of $\mathcal F_\tau$, and so are $-W$ and $\tau$. As $W$ and $-W$ have the same distribution, $(\tau,W)$ and $(\tau,-W)$ have the same one. If $M_t\ge a$, then $B_\tau=a$ and $B_t=a+W_{t-\tau}$, and $W_{t-\tau}\le b-a$ occurs with the same probability as $-W_{t-\tau}\le b-a$. The last condition is $B_t\ge2a-b$. As $2a-b\ge a$, it implies $M_t\ge a$.
+
+  *Step 2.* The other claims hold. With $b=a$ the first formula gives $P(M_t\ge a,B_t\le a)=P(B_t\ge a)$. Also $P(M_t\ge a,B_t>a)=P(B_t>a)=P(B_t\ge a)$. Add both. For $t\to\infty$ the probability $P(|B_t|\ge a)=P(|B_1|\ge\frac a{\sqrt t})$ tends to $1$. So each $a>0$ is reached almost surely, and by symmetry each $a<0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.reflection
+requires:
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Reflect the motion after the first visit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first formula holds.
+  title: The mirror image
+- id: s2
+  output: The other claims hold.
+  title: The maximum
+  after:
+  - s1

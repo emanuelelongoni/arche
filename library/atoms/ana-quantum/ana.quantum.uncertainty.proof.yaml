@@ -1,0 +1,36 @@
+id: ana.quantum.uncertainty.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Cauchy–Schwarz for a state
+gist: A state defines an inner product on operators, and the commutator is twice an imaginary part.
+body: |-
+  *The idea*
+
+  The number $\operatorname{tr}(\rho S^*T)$ behaves like an inner product of $S$ and $T$.
+
+  *The argument*
+
+  *Step 1.* For all operators $|\operatorname{tr}(\rho S^*T)|^2\le\operatorname{tr}(\rho S^*S)\operatorname{tr}(\rho T^*T)$. We have $\operatorname{tr}(\rho S^*T)=\operatorname{tr}\bigl((S\sqrt\rho)^*(T\sqrt\rho)\bigr)$. This is the usual inner product $\sum\overline{m_{ij}}n_{ij}$ of the matrices $S\sqrt\rho$ and $T\sqrt\rho$. Use the Cauchy–Schwarz inequality.
+
+  *Step 2.* The inequality holds. Replace $A$ and $B$ by $A-a$ and $B-b$. This does not change $AB-BA$. Let $z=\operatorname{tr}(\rho AB)$. Then $\overline z=\operatorname{tr}(BA\rho)=\operatorname{tr}(\rho BA)$. So $\operatorname{tr}(\rho(AB-BA))=2i\operatorname{Im}z$, and by the first step $|\operatorname{Im}z|\le|z|\le\Delta_\rho A\,\Delta_\rho B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.uncertainty
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all operators $|\operatorname{tr}(\rho S^*T)|^2\le\operatorname{tr}(\rho S^*S)\operatorname{tr}(\rho
+    T^*T)$.
+  title: An inner product
+- id: s2
+  output: The inequality holds.
+  title: The commutator
+  after:
+  - s1

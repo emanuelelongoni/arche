@@ -1,0 +1,18 @@
+id: nt.analytic.newman
+kind: statement
+cluster: nt-analytic
+status: draft
+title: Newman's theorem
+gist: If the transform of a bounded function continues across the border line, the integral of the function converges.
+body: Let $f:[0,\infty)\to\mathbb C$ be bounded and measurable. For $\operatorname{Re}z>0$ let $g(z)=\int_0^\infty
+  f(t)e^{-zt}dt$. Suppose that there is a holomorphic function on an open set that contains all $z$ with $\operatorname{Re}z\ge0$,
+  and that it is equal to $g$ for $\operatorname{Re}z>0$. Denote it by $g$ too. Then $\lim_{T\to\infty}\int_0^Tf(t)\,dt$
+  exists and is $g(0)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know integrals along paths.

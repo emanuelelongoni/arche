@@ -1,0 +1,22 @@
+id: grp.geometric.growth
+kind: statement
+cluster: grp-geometric
+status: draft
+title: Three kinds of growth
+gist: Lattices grow like a power, the Heisenberg group like a fourth power, and free groups exponentially.
+body: |-
+  (a) For $\mathbb Z^k$ with $k\ge1$ and the $k$ unit vectors as generators
+  $$\Bigl(2\Bigl\lfloor\frac nk\Bigr\rfloor+1\Bigr)^k\le b(n)\le(2n+1)^k.$$
+
+  (b) For the Heisenberg group of all matrices $\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}$ over $\mathbb Z$, with the two generators $x$ ($a=1$, $b=c=0$) and $y$ ($b=1$, $a=c=0$), there are constants $c_1,c_2>0$ with $c_1n^4\le b(n)\le c_2n^4$ for all $n\ge1$.
+
+  (c) For a free group with a basis of $k\ge2$ elements as generators
+  $$b(n)=1+\frac{k\bigl((2k-1)^n-1\bigr)}{k-1}.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.generators
+  capability: read
+  reason: Know how growth depends on the generators.

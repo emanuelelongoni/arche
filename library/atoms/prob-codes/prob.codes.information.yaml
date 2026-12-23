@@ -1,0 +1,24 @@
+id: prob.codes.information
+kind: statement
+cluster: prob-codes
+status: draft
+title: Information cannot be created
+gist: Processing an observation never tells more about its cause, and uncertain knowledge leads to errors.
+body: |-
+  Let $X,Y,Z$ be random variables on a finite probability space.
+
+  (a) $H(X\mid Y)=\sum_yP(Y=y)\,H(X\mid Y=y)$, where the sum runs over the $y$ with $P(Y=y)>0$ and $H(X\mid Y=y)$ is the entropy for the conditional probabilities given $Y=y$. For random variables $X_1,\ldots,X_n$
+  $$H(X_1,\ldots,X_n)=\sum_{i=1}^nH(X_i\mid X_1,\ldots,X_{i-1}).$$
+
+  (b) If $Z=f(Y)$ for a function $f$, then $H(X\mid Z)\ge H(X\mid Y)$.
+
+  (c) (Fano) Let all values of $X$ lie in a set $M$ with $m\ge2$ elements, let $Z=f(Y)$ with values in $M$ be a guess for $X$, and let $e=P(Z\ne X)$. With $h(e)=e\log_2\frac1e+(1-e)\log_2\frac1{1-e}$ and $h(0)=h(1)=0$ we have
+  $$H(X\mid Y)\le h(e)+e\log_2(m-1).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know conditional entropy.

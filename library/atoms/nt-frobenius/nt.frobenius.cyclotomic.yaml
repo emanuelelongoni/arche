@@ -1,0 +1,23 @@
+id: nt.frobenius.cyclotomic
+kind: statement
+cluster: nt-frobenius
+status: draft
+title: How primes split in cyclotomic fields
+gist: The way a prime splits depends only on its residue modulo n.
+body: |-
+  Let $n\ge1$, $\zeta=e^{2\pi i/n}$ and $L=\mathbb Q(\zeta)$. For $a$ coprime to $n$ let $\sigma_a$ be the element of $\operatorname{Gal}(L/\mathbb Q)$ with $\sigma_a(\zeta)=\zeta^a$. Let $p$ be a prime and $n=p^km$ with $p\nmid m$.
+
+  (a) If $p\nmid n$, then $p$ is unramified in $L$ and $\operatorname{Fr}_p=\sigma_p$. So $p$ splits completely if and only if $p\equiv1$ modulo $n$.
+
+  (b) In general the numbers $e,f,g$ for $p$ in $L$ are: $e=\varphi(p^k)$, $f$ is the order of $p$ in $(\mathbb Z/m)^\times$ and $g=\frac{\varphi(m)}f$. Here $\varphi$ is Euler's function.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.element
+  capability: read
+  reason: Know Frobenius elements.
+- atom: fld.galois.cyclotomic
+  capability: read
+  reason: Know the Galois group of a cyclotomic field.

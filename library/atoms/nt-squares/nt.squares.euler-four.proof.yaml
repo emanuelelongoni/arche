@@ -1,0 +1,75 @@
+id: nt.squares.euler-four.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Quaternions as two by two matrices
+gist: Four real numbers fill a complex matrix whose determinant is the sum of their squares.
+body: |-
+  *The idea*
+
+  Two squares come from the determinant of a matrix with entries $a,-b,b,a$. Put complex numbers in the places of $a$ and $b$, with conjugates where they are needed. The determinant becomes $|\alpha|^2+|\beta|^2$, which is a sum of four real squares. These matrices are the quaternions.
+
+  *The argument*
+
+  For complex numbers $\alpha$ and $\beta$ put
+  $$H(\alpha,\beta)=\begin{pmatrix}\alpha&\beta\\-\bar\beta&\bar\alpha\end{pmatrix},\qquad\det H(\alpha,\beta)=\alpha\bar\alpha+\beta\bar\beta=|\alpha|^2+|\beta|^2.$$
+
+  *Step 1.* For all complex $\alpha,\beta,\gamma,\delta$ we have $H(\alpha,\beta)H(\gamma,\delta)=H(\alpha\gamma-\beta\bar\delta,\ \alpha\delta+\beta\bar\gamma)$. The first row of the product is $(\alpha\gamma-\beta\bar\delta,\ \alpha\delta+\beta\bar\gamma)$. The second row is $(-\bar\beta\gamma-\bar\alpha\bar\delta,\ -\bar\beta\delta+\bar\alpha\bar\gamma)$. Its first entry is minus the conjugate of $\alpha\delta+\beta\bar\gamma$, and its second entry is the conjugate of $\alpha\gamma-\beta\bar\delta$.
+
+  *Step 2.* For all complex $\alpha,\beta,\gamma,\delta$ we have
+  $$(|\alpha|^2+|\beta|^2)(|\gamma|^2+|\delta|^2)=|\alpha\gamma-\beta\bar\delta|^2+|\alpha\delta+\beta\bar\gamma|^2.$$
+  This is the rule for the determinant of a product [[grp.linear.determinant-laws]], applied to the first step.
+
+  *Step 3.* The identity with $z_1,\ldots,z_4$ holds, and the $z_j$ are integers. Put $\alpha=a_1+a_2i$, $\beta=a_3+a_4i$, $\gamma=b_1+b_2i$ and $\delta=b_3+b_4i$. The two factors on the left of the second step are the two sums of four squares. Multiplying out,
+  $$\begin{aligned}\alpha\gamma-\beta\bar\delta&=(a_1+a_2i)(b_1+b_2i)-(a_3+a_4i)(b_3-b_4i)=z_1+z_2i,\\\alpha\delta+\beta\bar\gamma&=(a_1+a_2i)(b_3+b_4i)+(a_3+a_4i)(b_1-b_2i)=z_3+z_4i.\end{aligned}$$
+  So the right side is $z_1^2+z_2^2+z_3^2+z_4^2$. Each $z_j$ is a sum of products of integers. $\blacksquare$
+
+  *Remarks*
+
+  Two matrices $H(\alpha,\beta)$ and $H(\gamma,\delta)$ need not commute. The identity does not require it, because their determinants are numbers and do commute.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.euler-four
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiply determinants of complex matrices.
+relations:
+- relation: same-idea-as
+  target: nt.squares.brahmagupta.proof-determinants
+  reason: Real entries give two squares, complex entries give four.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all complex $\alpha,\beta,\gamma,\delta$ we have $H(\alpha,\beta)H(\gamma,\delta)=H(\alpha\gamma-\beta\bar\delta,\
+    \alpha\delta+\beta\bar\gamma)$.
+  title: The shape is kept by products
+- id: s2
+  output: For all complex $\alpha,\beta,\gamma,\delta$ we have $(|\alpha|^2+|\beta|^2)(|\gamma|^2+|\delta|^2)=|\alpha\gamma-\beta\bar\delta|^2+|\alpha\delta+\beta\bar\gamma|^2$.
+  title: Take determinants
+  after:
+  - s1
+- id: s3
+  output: The identity with $z_1,\ldots,z_4$ holds, and the $z_j$ are integers.
+  title: Read the four coordinates
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The eight numbers are integers.
+  used_in:
+  - s3
+  note: The identity itself holds for all real numbers.
+lean:
+  path: lean/Arche/Lessons/SumsOfSquares/FourSquares.lean
+  declaration: Arche.Lessons.SumsOfSquares.FourSquares.euler
+  scope: The complex matrix product and multiplicativity of its determinant give the norm identity. Taking real
+    and imaginary parts yields the four stated integer bilinear expressions.

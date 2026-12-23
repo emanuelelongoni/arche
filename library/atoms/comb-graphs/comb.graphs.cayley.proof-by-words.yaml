@@ -1,0 +1,52 @@
+id: comb.graphs.cayley.proof-by-words
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Pull off the leaves
+gist: Remove the smallest leaf again and again and write down where it was attached.
+body: |-
+  *The idea*
+
+  A tree with $n$ vertices is turned into a word with $n-2$ letters from $\{1,\ldots,n\}$. There are $n^{n-2}$ words. This is Prüfer's code.
+
+  *The argument*
+
+  *Step 1.* To each tree $T$ on a set $V$ of $n\ge2$ integers belongs a word $w(T)$ of length $n-2$ with letters in $V$. For $n=2$ it is empty. For $n\ge3$ let $l$ be the smallest leaf and $a$ its neighbour. The first letter is $a$, and then follows the word of the tree that remains when $l$ is removed.
+
+  *Step 2.* Each vertex $v$ occurs exactly $d(v)-1$ times in $w(T)$. This is clear for $n=2$. For $n\ge3$ it holds for the smaller tree by induction. In $T$ the vertex $a$ has one more neighbour and occurs once more. The leaf $l$ does not occur. So the leaves of $T$ are the elements of $V$ that are not in the word.
+
+  *Step 3.* For every word $w$ of length $n-2$ with letters in $V$ there is exactly one tree $T$ with $w(T)=w$. Use induction on $n$. For $n=2$ there is one tree and one word. Let $n\ge3$ and $w=aw'$. By the second step the smallest leaf of $T$ must be the smallest element $l\in V$ that is not in $w$. It must be attached to $a$, and the rest must be the tree $T'$ on $V\setminus\{l\}$ with the word $w'$. By induction there is exactly one such $T'$. Conversely attach $l$ to $a$ in $T'$. In the tree $T$ obtained in this way a vertex $v\ne l$ has degree $1$ exactly if it is not in $w'$ and $v\ne a$. So $l$ is the smallest leaf, and $w(T)=aw'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.cayley
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Find a leaf in each tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: To each tree $T$ on a set $V$ of $n\ge2$ integers belongs a word $w(T)$ of length $n-2$ with letters in
+    $V$.
+  title: The word of a tree
+- id: s2
+  output: Each vertex $v$ occurs exactly $d(v)-1$ times in $w(T)$.
+  title: Which letters occur
+  after:
+  - s1
+- id: s3
+  output: For every word $w$ of length $n-2$ with letters in $V$ there is exactly one tree $T$ with $w(T)=w$.
+  title: Every word belongs to one tree
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Prufer.lean
+  declaration: Arche.Lessons.Graphs.Prufer.cayley
+  scope: For N ≥ 2 the least-leaf recursion gives a bijection with words of length N−2, with each letter occurring
+    its degree minus one times. The inverse attaches the least absent vertex to the first letter.

@@ -1,0 +1,22 @@
+id: comb.matroids.matroid
+kind: definition
+cluster: comb-matroids
+status: draft
+title: Matroids
+gist: A matroid is a finite set in which some subsets count as independent, with the exchange rule known from vectors.
+body: |-
+  A *matroid* $M$ on a finite set $E$ is a family of subsets of $E$, called *independent*, such that
+
+  (1) the empty set is independent;
+
+  (2) every subset of an independent set is independent;
+
+  (3) if $A$ and $B$ are independent and $|A|<|B|$, there is $b\in B\setminus A$ such that $A\cup\{b\}$ is independent.
+
+  We write $A+b$ for $A\cup\{b\}$ and $A-a$ for $A\setminus\{a\}$. A *basis* is an independent set that is not contained in a larger one. The *rank* $r(X)$ of a subset $X\subseteq E$ is the largest number of elements of an independent subset of $X$.
+
+  By (3) every independent subset of $X$ can be enlarged inside $X$ to an independent set with $r(X)$ elements. So all largest independent subsets of $X$, in the sense that none can be added to, have $r(X)$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

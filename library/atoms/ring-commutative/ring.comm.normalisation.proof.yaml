@@ -1,0 +1,48 @@
+id: ring.comm.normalisation.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Shift by high powers
+gist: After a change of variables with very different exponents one relation becomes monic in the last variable.
+body: |-
+  *The idea*
+
+  A relation $f(x_1,\ldots,x_n)=0$ would show that $x_n$ is integral over the others, if the highest power of $x_n$ in it had a constant coefficient. A change of variables can achieve this.
+
+  *The argument*
+
+  *Step 1.* If $x_1,\ldots,x_n$ are not algebraically independent, there are $z_1,\ldots,z_{n-1}\in A$ such that $A$ is integral over $K[z_1,\ldots,z_{n-1}]$. Let $f\ne0$ be a polynomial with $f(x_1,\ldots,x_n)=0$. As $A\ne0$, it is not constant, so $n\ge1$. Let $e\geq 2$ be larger than all exponents in $f$, and let $z_i=x_i-x_n^{e^i}$ for $i<n$. So
+  $$f\big(z_1+x_n^{e},\,z_2+x_n^{e^2},\ldots,z_{n-1}+x_n^{e^{n-1}},\,x_n\big)=0.$$
+  A monomial of $f$ with the exponents $\alpha_1,\ldots,\alpha_n$ gives as the highest power of $x_n$ the exponent $\alpha_n+\alpha_1e+\alpha_2e^2+\cdots+\alpha_{n-1}e^{n-1}$, with the coefficient of the monomial in $K$. These numbers are different for different monomials, because the $\alpha_i$ are their digits in base $e$. So in the largest one nothing cancels. After division by a nonzero constant this is a monic equation for $x_n$ over $K[z_1,\ldots,z_{n-1}]$. Then $x_i=z_i+x_n^{e^i}$ is also integral over this ring.
+
+  *Step 2.* The lemma holds by induction on $n$. If $x_1,\ldots,x_n$ are algebraically independent, let $y_i=x_i$. This includes $n=0$. Otherwise the first step gives a ring $K[z_1,\ldots,z_{n-1}]$ over which $A$ is integral. By induction it is integral over some $K[y_1,\ldots,y_d]$ with $d\le n-1$. By [[ring.comm.integral-closure]] $A$ is integral over $K[y_1,\ldots,y_d]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.normalisation
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Put integral extensions on top of each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_1,\ldots,x_n$ are not algebraically independent, there are $z_1,\ldots,z_{n-1}\in A$ such that $A$
+    is integral over $K[z_1,\ldots,z_{n-1}]$.
+  title: A monic relation
+- id: s2
+  output: The lemma holds by induction on $n$.
+  title: Induction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/Normalisation.lean
+  declaration: Arche.Lessons.CommutativeRings.Normalisation.normalise
+  scope: Proves integral normalisation with d ≤ n and strict inequality for dependent generators. The distinguished
+    variable is indexed by zero, and Mathlib’s base-digit leading-coefficient lemma supplies the unit before monic
+    rescaling and induction.

@@ -1,0 +1,72 @@
+id: ana.contract.inverse-function.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Correcting an error with the derivative at one point
+gist: To solve f(x) = y, correct a guess again and again as if the map were linear.
+body: |-
+  *The idea*
+
+  Let $A=Df(a)$. If $x$ is a guess for the solution of $f(x)=y$, the error is $y-f(x)$, and $x+A^{-1}(y-f(x))$ is a better guess. Near $a$ this correction is a contraction.
+
+  *The argument*
+
+  Let $A=Df(a)$, $b=f(a)$ and $\alpha=\|A^{-1}\|>0$.
+
+  *Step 1.* There is $r>0$ such that the closed ball $B$ with the centre $a$ and the radius $r$ lies in $U$, and for all $x,x'\in B$ the map $\varphi(x)=x-A^{-1}f(x)$ satisfies $|\varphi(x)-\varphi(x')|\le\frac12|x-x'|$; moreover $|x-x'|\le2\alpha|f(x)-f(x')|$, and $Df(x)$ is invertible. We have $D\varphi(x)=A^{-1}(A-Df(x))$. For small $r$ its norm is at most $\frac12$ on $B$, because $Df$ is continuous. Now use the bound in [[ana.contract.total-derivative]]. From $x-x'=\varphi(x)-\varphi(x')+A^{-1}(f(x)-f(x'))$ the second inequality follows. The last claim is [[ana.contract.perturbation]], since $\alpha\|A-Df(x)\|<1$ for small $r$.
+
+  *Step 2.* Let $V$ be the set of $y$ with $|y-b|<\frac r{2\alpha}$; for every $y\in V$ there is exactly one $x\in B$ with $f(x)=y$, and it satisfies $|x-a|<r$. A point $x\in B$ satisfies $f(x)=y$ exactly when it is a fixed point of $\varphi_y(x)=\varphi(x)+A^{-1}y$. For $x\in B$ we have $\varphi_y(a)-a=A^{-1}(y-b)$, so $|\varphi_y(x)-a|\le\frac12|x-a|+\alpha|y-b|<r$. So $\varphi_y$ is a contraction of $B$, and [[ana.contract.banach]] applies. Let $W$ be the set of $x$ with $|x-a|<r$ and $f(x)\in V$. It is open, contains $a$, and $f:W\to V$ is bijective.
+
+  *Step 3.* The inverse $g:V\to W$ is continuously differentiable with $Dg(f(x))=Df(x)^{-1}$. Let $x\in W$, $y=f(x)$ and $C=Df(x)$. For $y'\in V$ let $x'=g(y')$. By the first step $|x'-x|\le2\alpha|y'-y|$. Write $y'-y=C(x'-x)+\rho$ with $\frac{|\rho|}{|x'-x|}\to0$ as $x'\to x$. Then $g(y')-g(y)=C^{-1}(y'-y)-C^{-1}\rho$, and $\frac{|\rho|}{|y'-y|}\to0$ as $y'\to y$. So $Dg(y)=C^{-1}$. This depends continuously on $y$, because $g$, $Df$ and, by [[ana.contract.perturbation]], the inversion are continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.inverse-function
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Solve the equation as a fixed point problem.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Know that nearby derivatives are invertible too.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Bound differences of values by the derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $r>0$ such that the closed ball $B$ with the centre $a$ and the radius $r$ lies in $U$, and for
+    all $x,x'\in B$ the map $\varphi(x)=x-A^{-1}f(x)$ satisfies $|\varphi(x)-\varphi(x')|\le\frac12|x-x'|$; moreover
+    $|x-x'|\le2\alpha|f(x)-f(x')|$, and $Df(x)$ is invertible.
+  title: The map is almost linear near the point
+- id: s2
+  output: Let $V$ be the set of $y$ with $|y-b|<\frac r{2\alpha}$; for every $y\in V$ there is exactly one $x\in
+    B$ with $f(x)=y$, and it satisfies $|x-a|<r$.
+  title: Solve the equation
+  after:
+  - s1
+- id: s3
+  output: The inverse $g:V\to W$ is continuously differentiable with $Dg(f(x))=Df(x)^{-1}$.
+  title: The inverse map is differentiable
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuously differentiable.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $Df(a)$ is invertible.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Contractions/InverseFunction.lean
+  declaration: Arche.Lessons.Contractions.InverseFunction.localInverse
+  scope: For a nontrivial real Banach space, the derivative bound and Banach contraction on a closed ball give the
+    open bijection. The inverse Lipschitz estimate controls the little-o remainder, and continuity of inversion
+    gives the continuously differentiable inverse with the stated derivative.

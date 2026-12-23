@@ -1,0 +1,47 @@
+id: ana.banach-algebras.spectrum.proof-by-power-series
+kind: proof
+cluster: ana-banach-algebras
+status: draft
+title: A holomorphic function that is too large
+gist: If the spectrum were smaller, a power series would converge further than the powers of the element allow.
+body: |-
+  *The idea*
+
+  For a continuous linear $f:A\to\mathbb C$ the function $\varphi(z)=f\bigl((1-za)^{-1}\bigr)$ is an ordinary holomorphic function.
+
+  *The argument*
+
+  *Step 1.* $\varphi$ is holomorphic wherever $1-za$ is invertible, with $\varphi(z)=\sum_nf(a^n)z^n$ for small $|z|$. We have $(1-wa)^{-1}-(1-za)^{-1}=(1-wa)^{-1}(w-z)a(1-za)^{-1}$. Divide by $w-z$ and use that the inverse is continuous.
+
+  *Step 2.* If $r(a)>0$, there is $\lambda\in\sigma(a)$ with $|\lambda|=r(a)$. Otherwise $1-za$ is invertible for all $|z|\le\frac1{r(a)}$, and, since the invertible elements form an open set and the disc is compact, also for $|z|<R$ with some $R>\frac1{r(a)}$. Choose $\rho$ with $\frac1{r(a)}<\rho<R$. For each $f$ the Taylor series of $\varphi$ converges at $\rho$. So the numbers $f(\rho^na^n)$ are bounded for each $f$. By the principle of uniform boundedness, applied to the elements $\rho^na^n$ as functions on the space of all $f$, where they have the same norm by the theorem of Hahn and Banach, there is $C$ with $\rho^n\|a^n\|\le C$. So $r(a)\le\frac1\rho$, a contradiction.
+
+  *Step 3.* If $r(a)=0$, then $0\in\sigma(a)$. If $a$ were invertible, $1=\|a^na^{-n}\|\le\|a^n\|\,\|a^{-1}\|^n$ for all $n$, so $r(a)\ge\frac1{\|a^{-1}\|}>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.spectrum
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Know that a power series converges in the largest disc in which the function is holomorphic.
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Conclude from bounded values that the elements are bounded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\varphi$ is holomorphic wherever $1-za$ is invertible, with $\varphi(z)=\sum_nf(a^n)z^n$ for small $|z|$.
+  title: Holomorphic functions
+- id: s2
+  output: If $r(a)>0$, there is $\lambda\in\sigma(a)$ with $|\lambda|=r(a)$.
+  title: The radius
+  after:
+  - s1
+- id: s3
+  output: If $r(a)=0$, then $0\in\sigma(a)$.
+  title: Radius zero

@@ -1,0 +1,58 @@
+id: geo.convex.duality.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: The bound itself as a system of inequalities
+gist: If the desired optimum could not be reached, a combination of inequalities would produce something better
+  than the best.
+body: |-
+  *The idea*
+
+  Let $M$ be the least upper bound of $c\cdot x$. We want $y\in Y$ with $b\cdot y\le M$. These are finitely many linear inequalities for $y$. If they had no solution, the contradictory combination could be read as a point of $X$ with a value above $M$.
+
+  *The argument*
+
+  *Step 1.* For $x\in X$ and $y\in Y$ we have $c\cdot x\le b\cdot y$. Since $x\ge0$ and $y\ge0$, $c\cdot x\le(A^{\mathsf T}y)\cdot x=y\cdot Ax\le y\cdot b$.
+
+  *Step 2.* With $M=\sup_{x\in X}c\cdot x$ there is $y\in Y$ with $b\cdot y=M$, and this is the least value on $Y$. Suppose the system $-A^{\mathsf T}y\le-c$, $-y\le0$, $b\cdot y\le M$ has no solution. By [[geo.convex.infeasible]] there are $x\ge0$, $s\ge0$ and a number $t\ge0$ with $-Ax-s+tb=0$ and $-c\cdot x+tM<0$. So $Ax\le tb$ and $c\cdot x>tM$. If $t>0$, then $x/t\in X$ has a value above $M$, which is impossible. If $t=0$, then $Ax\le0$ and $c\cdot x>0$. For $x_0\in X$ all $x_0+rx$ with $r\ge0$ lie in $X$, and their values are not bounded. This is impossible too. So a solution $y$ exists. By the first step $b\cdot y'\ge M$ for all $y'\in Y$.
+
+  *Step 3.* There is $x\in X$ with $c\cdot x=M$. Suppose the system $Ax\le b$, $-x\le0$, $-c\cdot x\le-M$ has no solution. By [[geo.convex.infeasible]] there are $y\ge0$, $s\ge0$ and $t\ge0$ with $A^{\mathsf T}y-s-tc=0$ and $y\cdot b-tM<0$. So $A^{\mathsf T}y\ge tc$ and $y\cdot b<tM$. If $t>0$, then $y/t\in Y$ has a value below $M$, against the second step. If $t=0$, then $A^{\mathsf T}y\ge0$ and $y\cdot b<0$. For $x_0\in X$ this gives $0\le(A^{\mathsf T}y)\cdot x_0=y\cdot Ax_0\le y\cdot b<0$. So a solution exists. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.duality
+requires:
+- atom: geo.convex.infeasible
+  capability: apply
+  reason: Derive a contradiction from a system without a solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in X$ and $y\in Y$ we have $c\cdot x\le b\cdot y$.
+  title: The easy inequality
+- id: s2
+  output: With $M=\sup_{x\in X}c\cdot x$ there is $y\in Y$ with $b\cdot y=M$, and this is the least value on $Y$.
+  title: The least value on Y
+  after:
+  - s1
+- id: s3
+  output: There is $x\in X$ with $c\cdot x=M$.
+  title: The largest value on X
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ is not empty and $c\cdot x$ is bounded above on it.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Convex/Duality.lean
+  declaration: Arche.Lessons.Convex.Duality.duality
+  scope: Weak duality holds unconditionally, and a nonempty primal with bounded objective gives equal attained extrema.
+    Both systems at the supremum use elimination, treating positive and zero final multipliers separately.

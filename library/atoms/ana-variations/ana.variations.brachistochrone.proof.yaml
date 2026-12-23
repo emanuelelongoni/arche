@@ -1,0 +1,54 @@
+id: ana.variations.brachistochrone.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: The square root makes the problem convex
+gist: With the square root of the depth as a new variable the integrand becomes convex, so it is enough to check
+  one equation.
+body: |-
+  *The idea*
+
+  Put $y=z^2$. Then $\frac{1+y'^2}y=\frac1{z^2}+4z'^2$.
+
+  *The argument*
+
+  *Step 1.* There are exactly one $r$ and $\theta_b$. The function $q(\theta)=\frac{\theta-\sin\theta}{1-\cos\theta}$ increases on $(0,2\pi)$ from $0$ to $\infty$. The numerator of its derivative is $2-2\cos\theta-\theta\sin\theta=4\sin\frac\theta2\bigl(\sin\frac\theta2-\frac\theta2\cos\frac\theta2\bigr)>0$. So $q(\theta_b)=\frac bB$ has one solution, and $r=\frac B{1-\cos\theta_b}$.
+
+  *Step 2.* The function $L(z,v)=\sqrt{z^{-2}+4v^2}$ is strictly convex for $z>0$ in the following sense: it is convex, and on a segment on which $z$ is not constant it is strictly convex. It is the length of the vector $(\frac1z,2v)$. The length is a convex function and it increases strictly with the first coordinate, if this is positive. And $\frac1z$ is strictly convex.
+
+  *Step 3.* For the cycloid $z_0=\sqrt y$ satisfies $\frac d{dx}L_v=L_z$ for $0<x\le b$, and $L_v=2\cos\frac\theta2$. We have $\sqrt y=\sqrt{2r}\sin\frac\theta2$ and $y'=\cot\frac\theta2$. So $1+y'^2=\frac{2r}y$ and $L=\frac{\sqrt{2r}}y$. With $z_0'=\frac{y'}{2\sqrt y}$ we get $L_v=\frac{4z_0'}L=\frac{2y'\sqrt y}{\sqrt{2r}}=2\cos\frac\theta2$. As $\frac{dx}{d\theta}=y$, its derivative in $x$ is $-\frac{\sin(\theta/2)}y=-\frac1{2r\sin(\theta/2)}$. And $L_z=-\frac1{z_0^3L}=-\frac1{\sqrt y\sqrt{2r}}$ is the same number.
+
+  *Step 4.* The theorem holds. Let $y=z^2$ be another admissible function. As in the proof of [[ana.variations.convex]] $L(z,z')\ge L(z_0,z_0')+\frac d{dx}\bigl(L_v\cdot(z-z_0)\bigr)$ for $0<x\le b$. Integrate from $\varepsilon$ to $b$. The product is $0$ at $b$. At $\varepsilon$ it tends to $0$ for $\varepsilon\to0$, because $|L_v|\le2$ and $z(0)=z_0(0)=0$. So $T(y)\ge T(z_0^2)$. If there is equality, then $z=z_0$ everywhere by the second step. The time of the cycloid is $\frac1{\sqrt{2g}}\int_0^{\theta_b}\sqrt{2r}\,d\theta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.brachistochrone
+requires:
+- atom: ana.variations.convex
+  capability: apply
+  reason: Compare the solution with all other curves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly one $r$ and $\theta_b$.
+  title: The end of the arc
+- id: s2
+  output: 'The function $L(z,v)=\sqrt{z^{-2}+4v^2}$ is strictly convex for $z>0$ in the following sense: it is convex,
+    and on a segment on which $z$ is not constant it is strictly convex.'
+  title: A convex integrand
+- id: s3
+  output: For the cycloid $z_0=\sqrt y$ satisfies $\frac d{dx}L_v=L_z$ for $0<x\le b$, and $L_v=2\cos\frac\theta2$.
+  title: The equation
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Comparison
+  after:
+  - s2
+  - s3

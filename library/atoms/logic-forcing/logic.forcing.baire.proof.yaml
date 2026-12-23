@@ -1,0 +1,36 @@
+id: logic.forcing.baire.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Intervals as conditions
+gist: Conditions are intervals, which know a point approximately, and a filter of intervals closes in on a point.
+body: |-
+  *The idea*
+
+  A closed interval is a piece of information about a real number: the number lies in it.
+
+  *The argument*
+
+  *Step 1.* Let $J$ be an open interval, and let $P$ be the set of all closed intervals $[a,b]\subseteq J$ with $a<b$, ordered by inclusion. It satisfies the ccc, and for $\alpha<\kappa$ the set $D_\alpha=\{p\in P:p\subseteq U_\alpha\}$ is dense. Compatible intervals are those whose intersection contains an interval. The intervals of an antichain have disjoint interiors, and each interior contains a rational number. So antichains are countable. For $p\in P$ the interior of $p$ meets $U_\alpha$ in a nonempty open set, which contains a closed interval.
+
+  *Step 2.* There is a point in $J\cap\bigcap_\alpha U_\alpha$. By $\mathrm{MA}_\kappa$ there is a filter $G$ that meets all $D_\alpha$. Any finitely many elements of $G$ contain a common element of $G$, so their intersection is not empty. As they are compact, there is a point $x$ in all $p\in G$. For each $\alpha$ some $p\in G$ lies in $U_\alpha$. So $x\in U_\alpha$. And $J$ was arbitrary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.baire
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $J$ be an open interval, and let $P$ be the set of all closed intervals $[a,b]\subseteq J$ with $a<b$,
+    ordered by inclusion.
+  title: The order
+- id: s2
+  output: There is a point in $J\cap\bigcap_\alpha U_\alpha$.
+  title: The point
+  after:
+  - s1

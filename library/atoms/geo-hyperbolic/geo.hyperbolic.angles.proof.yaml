@@ -1,0 +1,45 @@
+id: geo.hyperbolic.angles.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Compute the sides first
+gist: The second law of cosines tells how long the side must be, and with this side the triangle can be drawn.
+body: |-
+  *The idea*
+
+  Define $a,b,c$ by the second law of cosines and construct a triangle with two of these sides and the angle between them.
+
+  *The argument*
+
+  *Step 1.* There is $c>0$ with $\cosh c=\frac{\cos\gamma+\cos\alpha\cos\beta}{\sin\alpha\sin\beta}$, and in the same way there are $a,b>0$ for the other angles. The number on the right is larger than $1$ exactly if $\cos\gamma>\sin\alpha\sin\beta-\cos\alpha\cos\beta=-\cos(\alpha+\beta)=\cos(\pi-\alpha-\beta)$. This holds because $0<\gamma<\pi-\alpha-\beta<\pi$.
+
+  *Step 2.* A triangle with the sides $a,b$ and the angle $\gamma$ between them has the angles $\alpha$ and $\beta$ and the side $c$. Let $x=\cos\alpha$, $y=\cos\beta$, $z=\cos\gamma$, and $\Delta=x^2+y^2+z^2+2xyz-1$. From the definition $\sinh^2a=\frac{(x+yz)^2-(1-y^2)(1-z^2)}{(1-y^2)(1-z^2)}=\frac\Delta{\sin^2\beta\sin^2\gamma}$. So $\Delta>0$, and
+  $$\sinh a\sinh b=\frac\Delta{\sin\alpha\sin\beta\sin^2\gamma}.$$
+  So
+  $$\cosh a\cosh b-\sinh a\sinh b\cos\gamma=\frac{(x+yz)(y+xz)-z\Delta}{\sin\alpha\sin\beta\sin^2\gamma}=\frac{(z+xy)(1-z^2)}{\sin\alpha\sin\beta\sin^2\gamma}=\cosh c.$$
+  So the third side is $c$. The sides $a,b,c$ determine the angles by the first law in [[geo.hyperbolic.laws]]. The angle at $A$ has the cosine $\frac{\cosh b\cosh c-\cosh a}{\sinh b\sinh c}$, and the same computation with exchanged letters shows that this is $\cos\alpha$. The same holds for $\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.angles
+requires:
+- atom: geo.hyperbolic.laws
+  capability: apply
+  reason: Compute sides from angles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $c>0$ with $\cosh c=\frac{\cos\gamma+\cos\alpha\cos\beta}{\sin\alpha\sin\beta}$, and in the same
+    way there are $a,b>0$ for the other angles.
+  title: The sides
+- id: s2
+  output: A triangle with the sides $a,b$ and the angle $\gamma$ between them has the angles $\alpha$ and $\beta$
+    and the side $c$.
+  title: The triangle
+  after:
+  - s1

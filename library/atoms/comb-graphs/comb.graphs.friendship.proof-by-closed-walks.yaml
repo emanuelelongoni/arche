@@ -1,0 +1,53 @@
+id: comb.graphs.friendship.proof-by-closed-walks
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Rotate closed walks
+gist: The number of closed walks of prime length p is divisible by p, but a direct count gives the remainder one.
+body: |-
+  *The idea*
+
+  Choose a prime number $p$ that divides $d-1$. Count the closed walks of length $p$ modulo $p$ in two ways. This replaces eigenvalues by a count.
+
+  *The argument*
+
+  Suppose no vertex is a neighbour of all others. By [[comb.graphs.friendship.regular]] all degrees are equal to some $d\ge3$, and there are $n=d(d-1)+1$ vertices. Let $p$ be a prime number that divides $d-1$. Let $c_k$ be the number of closed walks $v_0,v_1,\ldots,v_k=v_0$.
+
+  *Step 1.* The number $c_p$ is divisible by $p$. Rotate a closed walk of length $p$, so that it begins at $v_1$ instead of $v_0$. The $p$ rotations of a walk are all different, unless all $v_i$ are equal, because $p$ is prime. But $v_0\ne v_1$. So the walks fall into groups of $p$.
+
+  *Step 2.* For $k\ge2$ we have $c_k=n\,d^{k-2}+(d-1)c_{k-2}$. Choose first a walk $v_0,\ldots,v_{k-2}$. There are $n\,d^{k-2}$ of these. The vertex $v_{k-1}$ must be a common neighbour of $v_{k-2}$ and $v_0$. If these are different, there is one possibility. If they are equal, there are $d$, that is, $d-1$ more. The second case happens for $c_{k-2}$ walks.
+
+  *Step 3.* This is a contradiction. We have $d\equiv1$ and $n=d(d-1)+1\equiv1\pmod p$. So the second step gives $c_p\equiv1\pmod p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.friendship
+requires:
+- atom: comb.graphs.friendship.regular
+  capability: apply
+  reason: Reduce to a graph with equal degrees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $c_p$ is divisible by $p$.
+  title: Rotations
+- id: s2
+  output: For $k\ge2$ we have $c_k=n\,d^{k-2}+(d-1)c_{k-2}$.
+  title: A recursion
+- id: s3
+  output: This is a contradiction.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Graphs/Friendship.lean
+  declaration: Arche.Lessons.Graphs.Friendship.byWalks
+  scope: Rotation of prime-length closed walks gives divisibility via the fixed-point congruence, while counting
+    the final two steps gives the recurrence and the contradictory residue one. This proves the universal vertex
+    and pairing into triangles, allowing an empty pairing.

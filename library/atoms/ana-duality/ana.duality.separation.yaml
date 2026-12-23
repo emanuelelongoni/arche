@@ -1,0 +1,26 @@
+id: ana.duality.separation
+kind: statement
+cluster: ana-duality
+status: draft
+title: Separate convex sets by a linear function
+gist: In a space whose topology comes from seminorms, disjoint convex sets lie on different sides of a closed hyperplane.
+body: |-
+  A *seminorm* on a real vector space $X$ is a function $p:X\to[0,\infty)$ with $p(x+y)\le p(x)+p(y)$ and $p(tx)=|t|p(x)$. A *locally convex space* is here a real vector space with a set $\mathcal S$ of seminorms such that for each $x\ne0$ some $p\in\mathcal S$ has $p(x)\ne0$. A set $U$ is open if for each $x\in U$ there are $p_1,\ldots,p_k\in\mathcal S$ and $r>0$ such that all $y$ with $p_i(y-x)<r$ for all $i$ belong to $U$.
+
+  (a) A linear function $f:X\to\mathbb R$ is continuous if and only if there are $p_1,\ldots,p_k\in\mathcal S$ and $C$ with $|f(x)|\le C\max p_i(x)$ for all $x$.
+
+  (b) Let $A,B\subseteq X$ be convex, disjoint and not empty, and let $A$ be open. There are a continuous linear $f$ and a number $c$ with $f(a)<c\le f(b)$ for all $a\in A$, $b\in B$.
+
+  (c) Let $A,B\subseteq X$ be convex, disjoint and not empty, $A$ compact and $B$ closed. There are a continuous linear $f$ and numbers $c<c'$ with $f(a)\le c<c'\le f(b)$ for all $a\in A$, $b\in B$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hahn-banach
+  capability: read
+  reason: Know how to extend a linear function below a sublinear one.
+relations:
+- relation: generalises
+  target: geo.convex.separation
+  reason: There the space has finite dimension.

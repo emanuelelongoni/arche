@@ -1,0 +1,47 @@
+id: prob.entropy.types.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: The most likely table is the true one
+gist: Under a distribution with matching frequencies the own table is the most likely one, so it has at least an
+  average share.
+body: |-
+  *The idea*
+
+  All $x$ with the same table have the same probability. So everything depends on the number of these $x$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each of the $s$ numbers $np_x(a)$ is an integer from $0$ to $n$.
+
+  *Step 2.* If the entries of $Y$ are independent with a distribution $p\in\mathcal P_n$, then $P(p_Y=p)\ge P(p_Y=p')$ for all $p'\in\mathcal P_n$. We may assume that $p'(a)=0$ whenever $p(a)=0$. Let $l_a=np(a)$ and $m_a=np'(a)$. The number of the sequences with the table $p$ is $\frac{n!}{\prod l_a!}$. So
+  $$\frac{P(p_Y=p)}{P(p_Y=p')}=\prod_a\frac{m_a!}{l_a!}p(a)^{l_a-m_a}\ge\prod_al_a^{m_a-l_a}\Bigl(\frac{l_a}n\Bigr)^{l_a-m_a}=\prod_an^{m_a-l_a}=1,$$
+  where the products run over the $a$ with $l_a>0$. Here $\frac{m!}{l!}\ge l^{m-l}$ is used, which holds for $m\ge l$ and for $m<l$.
+
+  *Step 3.* Part (b) holds. By the first two steps $(n+1)^{-s}\le P(p_Y=p)\le1$. For $x$ with the table $p$ we have
+  $$\frac{P(X=x)}{P(Y=x)}=\prod_{a:\,p(a)>0}\Bigl(\frac{q(a)}{p(a)}\Bigr)^{np(a)}=e^{-nD(p\|q)}.$$
+  So $P(p_X=p)=e^{-nD(p\|q)}P(p_Y=p)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.types
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Few tables
+- id: s2
+  output: If the entries of $Y$ are independent with a distribution $p\in\mathcal P_n$, then $P(p_Y=p)\ge P(p_Y=p')$
+    for all $p'\in\mathcal P_n$.
+  title: The own table is the most likely one
+- id: s3
+  output: Part (b) holds.
+  title: Change the distribution
+  after:
+  - s1
+  - s2

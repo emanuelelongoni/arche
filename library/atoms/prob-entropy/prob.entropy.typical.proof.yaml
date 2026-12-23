@@ -1,0 +1,39 @@
+id: prob.entropy.typical.proof
+kind: proof
+cluster: prob-entropy
+status: draft
+title: The law of large numbers for logarithms
+gist: The logarithm of the probability of a sequence is a sum of independent variables whose mean is the entropy.
+body: |-
+  *The idea*
+
+  $\log_2\frac1{p(X_1,\ldots,X_n)}=\sum\log_2\frac1{p(X_i)}$, and each summand has the mean $H$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\sigma^2$ be the variance of $\log_2\frac1{p(X_1)}$. The sum of $n$ of these variables has the mean $nH$ and the variance $n\sigma^2$. The sequence is outside $T_n$ only if the sum differs from $nH$ by more than $n\varepsilon$. By Chebyshev's inequality this has a probability of at most $\frac{\sigma^2}{n\varepsilon^2}$. As $1\ge\sum_{x\in T_n}p(x)\ge|T_n|2^{-n(H+\varepsilon)}$, the bound for $|T_n|$ follows.
+
+  *Step 2.* Part (b) holds. The probability of $A_n\cap T_n$ is at most $|A_n|2^{-n(H-\varepsilon)}\le2^{-n\varepsilon}$, and that of $A_n\setminus T_n$ tends to $0$ by (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.entropy.typical
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that the mean of the logarithms is near the entropy.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Typical sequences are likely
+- id: s2
+  output: Part (b) holds.
+  title: Small sets are unlikely
+  after:
+  - s1

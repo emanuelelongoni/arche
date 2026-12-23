@@ -1,0 +1,58 @@
+id: lin.dimension.grassmann.proof-by-the-map-of-pairs
+kind: proof
+cluster: lin-dimension
+status: draft
+title: Adding a pair
+gist: The fibres of the addition map are copies of the intersection.
+body: |-
+  *The idea*
+
+  A vector of $U+W$ can be written as $u+w$ in several ways. Two ways differ by a vector that lies in both subspaces. Rank and nullity of the map $(u,w)\mapsto u+w$ express this in numbers.
+
+  *The argument*
+
+  *Step 1.* The space $U\times W$ of pairs has dimension $\dim U+\dim W$. If the $u_i$ and the $w_j$ are bases, then the pairs $(u_i,0)$ and $(0,w_j)$ together are a basis.
+
+  *Step 2.* The map $f\colon U\times W\to U+W$, $f(u,w)=u+w$, is linear and onto, and its kernel is isomorphic to $U\cap W$. If $u+w=0$, then $u=-w$ lies in both subspaces. So the kernel consists of the pairs $(x,-x)$ with $x\in U\cap W$, and $x\mapsto(x,-x)$ is an isomorphism from $U\cap W$ onto it.
+
+  *Step 3.* Hence $\dim U+\dim W=\dim(U\cap W)+\dim(U+W)$. This is [[grp.linear.rank-nullity]] for $f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.grassmann
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Relate the space of pairs to the kernel and the image of the addition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $U\times W$ of pairs has dimension $\dim U+\dim W$.
+  title: The space of pairs
+- id: s2
+  output: The map $f\colon U\times W\to U+W$, $f(u,w)=u+w$, is linear and onto, and its kernel is isomorphic to
+    $U\cap W$.
+  title: The addition map
+- id: s3
+  output: Hence $\dim U+\dim W=\dim(U\cap W)+\dim(U+W)$.
+  title: Rank and nullity
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $U$ and $W$ are subspaces.
+  used_in:
+  - s2
+- hypothesis: $U$ and $W$ are finite-dimensional.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Dimension/Sums.lean
+  declaration: Arche.Lessons.Dimension.Sums.pairs
+  scope: A product basis counts pairs and the addition map has range the sum and kernel parametrised by (x, −x)
+    from the intersection. Rank and nullity give the identity with both finiteness conclusions.

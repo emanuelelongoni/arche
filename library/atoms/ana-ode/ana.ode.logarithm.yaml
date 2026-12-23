@@ -1,0 +1,18 @@
+id: ana.ode.logarithm
+kind: statement
+cluster: ana-ode
+status: draft
+title: Periodic coefficients
+gist: Every invertible matrix is an exponential, and so a periodic system is an exponential times a periodic motion.
+body: |-
+  (a) For every invertible complex $n\times n$ matrix $M$ there is a complex matrix $B$ with $\exp(B)=M$.
+
+  (b) (Floquet) Let $A(t)$ be a continuous function of $t\in\mathbb R$ with complex $n\times n$ matrices as values and $A(t+T)=A(t)$ for a $T>0$. Let $X(t)$ be the matrix with $X'=A(t)X$ and $X(0)=1$. Then $X(t)=Q(t)\exp(tB)$ with a constant matrix $B$ and a function $Q$ with invertible values and $Q(t+T)=Q(t)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the exponential of a matrix.

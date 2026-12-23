@@ -1,0 +1,72 @@
+id: x.nt.modular.harmonic-numerator.solution
+kind: solution
+cluster: nt-modular
+status: draft
+title: Adding the first and the last fraction
+gist: Fractions at equal distance from the two ends have a sum with numerator p.
+body: |-
+  *The answer*
+
+  The numerator is divisible by $p^2$. One factor $p$ comes from adding the fractions in pairs, and the other from the sum of all squares modulo $p$.
+
+  *The argument*
+
+  Put $S=1+\frac12+\cdots+\frac1{p-1}$ and $M=(p-1)!$. Then $MS$ is an integer.
+
+  *Step 1.* We have $2MS=p\sum_{k=1}^{p-1}M_k$ with the integers $M_k=\frac M{k(p-k)}$. Write the sum $S$ forwards and backwards and add:
+  $$2S=\sum_{k=1}^{p-1}\Bigl(\frac1k+\frac1{p-k}\Bigr)=\sum_{k=1}^{p-1}\frac p{k(p-k)}.$$
+  Since $p$ is odd, $k$ and $p-k$ are different. Both occur among the factors of $M$, so $M_k$ is an integer.
+
+  *Step 2.* The sum $\sum_{k=1}^{p-1}M_k$ is divisible by $p$. From $k(p-k)M_k=M$ we get $-k^2M_k\equiv M\pmod p$. So $M_k\equiv-Mj^2$, where $j$ is the inverse of $k$ modulo $p$. When $k$ runs through the nonzero classes, so does $j$ [[grp.foundations.units-mod-n-form-a-group]]. Hence
+  $$\sum_{k=1}^{p-1}M_k\equiv-M\sum_{j=1}^{p-1}j^2=-M\,\frac{(p-1)p(2p-1)}6\equiv0\pmod p,$$
+  since $p$ does not divide $6$.
+
+  *Step 3.* The numerator $N$ is divisible by $p^2$. By the first two steps $p^2$ divides $2MS$, and $p$ is odd, so $p^2$ divides the integer $MS$. From $S=N/D$ we get $MN=D\cdot MS$. So $p^2$ divides $MN$, and $p$ does not divide $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.modular.harmonic-numerator
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use that inversion permutes the nonzero classes modulo $p$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $2MS=p\sum_{k=1}^{p-1}M_k$ with the integers $M_k=\frac M{k(p-k)}$.
+  title: One factor p from pairs
+- id: s2
+  output: The sum $\sum_{k=1}^{p-1}M_k$ is divisible by $p$.
+  title: A second factor p from the sum of squares
+- id: s3
+  output: The numerator $N$ is divisible by $p^2$.
+  title: Return to lowest terms
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p\ge5$.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The map $k\mapsto p-k$ pairs the fractions.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Modular/WolstenholmeSquares.lean
+  declaration: Arche.Lessons.Modular.WolstenholmeSquares.harmonic
+  scope: For primes p ≥ 5 pairing complementary denominators gives the doubled integer sum after multiplication
+    by (p−1)!. Inversion and the square-sum formula give the second factor of p, and cancellation of 2 and the factorial
+    proves p² divides the reduced numerator Rat.num.

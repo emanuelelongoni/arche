@@ -1,0 +1,53 @@
+id: logic.lambda.church-rosser.proof
+kind: proof
+cluster: logic-lambda
+status: draft
+title: Do everything at once
+gist: Allow several redexes in one step, and compare each such step with the one that carries out all of them.
+body: |-
+  *The idea*
+
+  One step can copy or delete other redexes, so single steps cannot be completed by single steps. Define a larger relation $\Rightarrow$, the *parallel step*, in which any set of redexes that are visible in the term is carried out: $x\Rightarrow x$, and from $M\Rightarrow M'$ and $N\Rightarrow N'$ follow $\lambda x.M\Rightarrow\lambda x.M'$, $MN\Rightarrow M'N'$ and $(\lambda x.M)N\Rightarrow M'[x:=N']$.
+
+  *The argument*
+
+  *Step 1.* If $M\Rightarrow M'$ and $N\Rightarrow N'$, then $M[x:=N]\Rightarrow M'[x:=N']$. Use induction on the derivation of $M\Rightarrow M'$. The only case that is not immediate is $(\lambda y.P)Q\Rightarrow P'[y:=Q']$. By induction $P[x:=N]\Rightarrow P'[x:=N']$ and $Q[x:=N]\Rightarrow Q'[x:=N']$. So $((\lambda y.P)Q)[x:=N]\Rightarrow P'[x:=N'][y:=Q'[x:=N']]$, and this is $P'[y:=Q'][x:=N']$.
+
+  *Step 2.* For each $M$ there is a term $M^*$ such that $M\Rightarrow N$ implies $N\Rightarrow M^*$. Let $M^*$ arise from $M$ by carrying out all redexes: $x^*=x$, $(\lambda x.P)^*=\lambda x.P^*$, $((\lambda x.P)Q)^*=P^*[x:=Q^*]$, and $(PQ)^*=P^*Q^*$ if $P$ is no abstraction. Use induction on $M$. Let $M=(\lambda x.P)Q$. If $N=(\lambda x.P')Q'$ with $P\Rightarrow P'$ and $Q\Rightarrow Q'$, then $P'\Rightarrow P^*$ and $Q'\Rightarrow Q^*$ by induction, so $N\Rightarrow P^*[x:=Q^*]$. If $N=P'[x:=Q']$, use the first step. The other cases are immediate.
+
+  *Step 3.* The theorem holds. A single step is a parallel step, and a parallel step consists of finitely many single steps. So it is enough to treat sequences of parallel steps. If $M\Rightarrow N_1$ and $M\Rightarrow N_2$, both go to $M^*$ in one parallel step. So a sequence of $m$ and one of $n$ parallel steps can be completed to a rectangle, square by square. For convertible terms use induction on the number of changes of direction. Two convertible normal terms have a common reduct, and it is equal to both. $\blacksquare$
+
+  *Remarks*
+
+  The idea of the term $M^*$ is due to Takahashi. So the calculus is consistent: $\lambda xy.x$ and $\lambda xy.y$ are different normal terms, so they are not convertible.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.lambda.church-rosser
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $M\Rightarrow M'$ and $N\Rightarrow N'$, then $M[x:=N]\Rightarrow M'[x:=N']$.
+  title: Parallel steps and substitution
+- id: s2
+  output: For each $M$ there is a term $M^*$ such that $M\Rightarrow N$ implies $N\Rightarrow M^*$.
+  title: The complete development
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Lambda/ChurchRosser.lean
+  declaration: Arche.Lessons.Lambda.ChurchRosser.churchRosser
+  scope: Parallel substitution and complete development give confluence by rectangles, then common reducts and uniqueness
+    by induction on conversion. The distinct normal projections are checked separately in the same file.

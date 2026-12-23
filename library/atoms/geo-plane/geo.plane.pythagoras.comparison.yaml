@@ -1,0 +1,26 @@
+id: geo.plane.pythagoras.comparison
+kind: comparison
+cluster: geo-plane
+status: draft
+title: Three pictures
+gist: The proofs use similarity, cutting and shearing, and each of them shows something more than the formula.
+body: |-
+  The proof by similar triangles [[geo.plane.pythagoras.proof-by-similar-triangles]] shows that squares are not essential. For any figure of fixed shape, for example half discs, the areas on the short sides have together the area on the long side.
+
+  The proof by four triangles [[geo.plane.pythagoras.proof-by-four-triangles]] needs the least: only squares and congruent triangles. It is the easiest one to see.
+
+  The proof by shearing [[geo.plane.pythagoras.proof-by-shearing]] gives the finer statement $b^2=c\,|AH|$: it says which part of the large square belongs to which small one.
+
+  All three use that the angles of a triangle have the sum of two right angles, or that squares exist. In geometries without parallels of the usual kind the theorem is false. On a sphere there is a triangle with three right angles and three equal sides.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.plane.pythagoras.proof-by-similar-triangles
+- geo.plane.pythagoras.proof-by-four-triangles
+- geo.plane.pythagoras.proof-by-shearing
+requires:
+- atom: geo.plane.pythagoras
+  capability: read
+  reason: Know the theorem and the properties of areas.

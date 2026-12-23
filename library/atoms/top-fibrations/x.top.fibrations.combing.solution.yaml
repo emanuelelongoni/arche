@@ -1,0 +1,40 @@
+id: x.top.fibrations.combing.solution
+kind: solution
+cluster: top-fibrations
+status: draft
+title: A field gives a rotation for each point
+gist: Point, direction and their vector product form a rotation, and the group of rotations has no second homotopy.
+body: |-
+  *The answer*
+
+  For $S^2$ a field would factor the identity through $\mathrm{SO}(3)$. For $S^3$ multiply by $i$, $j$ and $k$.
+
+  *The argument*
+
+  *Step 1.* There is no such field on $S^2$. Suppose that $v$ exists, and divide it by its length. Let $s(x)$ be the matrix with the columns $x$, $v(x)$, $x\times v(x)$. This is a rotation, and $s:S^2\to\mathrm{SO}(3)$ is continuous with $s(x)e_1=x$. So the identity of $\pi_2(S^2)$ is the composition of $s_*:\pi_2(S^2)\to\pi_2(\mathrm{SO}(3))$ with the map induced by $A\mapsto Ae_1$. As $\pi_2(\mathrm{SO}(3))=0$, this gives $\pi_2(S^2)=0$, a contradiction.
+
+  *Step 2.* On $S^3$ the maps $q\mapsto qi$, $q\mapsto qj$, $q\mapsto qk$ are three such fields. The elements $1,i,j,k$ are orthonormal, and the multiplication by $q$ with $|q|=1$ from the left preserves lengths and so angles. So $q,qi,qj,qk$ are orthonormal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.fibrations.combing
+requires:
+- atom: top.fibrations.rotation-groups
+  capability: apply
+  reason: Know that the second group of the rotations vanishes.
+- atom: top.fibrations.pi-n
+  capability: apply
+  reason: Know that the identity of the two-sphere is not trivial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no such field on $S^2$.
+  title: The two-sphere
+- id: s2
+  output: On $S^3$ the maps $q\mapsto qi$, $q\mapsto qj$, $q\mapsto qk$ are three such fields.
+  title: The three-sphere

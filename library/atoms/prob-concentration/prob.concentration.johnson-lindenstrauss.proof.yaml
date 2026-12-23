@@ -1,0 +1,43 @@
+id: prob.concentration.johnson-lindenstrauss.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: A random map
+gist: A matrix with random Gaussian entries changes a fixed length only with a tiny probability, and there are not
+  many distances.
+body: |-
+  *The idea*
+
+  One does not have to look for the map. A random one works.
+
+  *The argument*
+
+  Let $G$ be a $k\times d$ matrix with independent standard Gaussian entries, and $A=\frac1{\sqrt k}G$.
+
+  *Step 1.* For each $v\ne0$ in $\mathbb R^d$ the probability that $|Av|^2$ is not between $(1-\varepsilon)|v|^2$ and $(1+\varepsilon)|v|^2$ is less than $2e^{-k\varepsilon^2/12}$. Let $|v|=1$. Each coordinate of $Gv$ is a sum $\sum_jG_{ij}v_j$, which is standard Gaussian, since $\sum v_j^2=1$. Different coordinates are independent. So $|Gv|^2$ is distributed like $Q$ in [[prob.concentration.chi-square]].
+
+  *Step 2.* With positive probability $A$ is as required. There are $\frac{N(N-1)}2$ vectors $x-y$ up to the sign. So the probability that one of them is distorted too much is less than $N(N-1)e^{-k\varepsilon^2/12}\le N^2e^{-2\ln N}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.johnson-lindenstrauss
+requires:
+- atom: prob.concentration.chi-square
+  capability: apply
+  reason: Bound the probability that one distance is distorted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $v\ne0$ in $\mathbb R^d$ the probability that $|Av|^2$ is not between $(1-\varepsilon)|v|^2$
+    and $(1+\varepsilon)|v|^2$ is less than $2e^{-k\varepsilon^2/12}$.
+  title: One vector
+- id: s2
+  output: With positive probability $A$ is as required.
+  title: All pairs
+  after:
+  - s1

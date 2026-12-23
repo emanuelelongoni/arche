@@ -1,0 +1,54 @@
+id: logic.models.los.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Each way to build a formula fits a property of ultrafilters
+gist: Conjunction uses intersections, negation uses complements, and a quantifier uses a choice in each factor.
+body: |-
+  *The idea*
+
+  Call a set in $\mathcal U$ *large*. The rules for large sets are the rules of logic: two conditions hold on a large set exactly if each does, and a condition fails on a large set exactly if it does not hold on one.
+
+  *The argument*
+
+  For a formula $\varphi$ and values $a,b,\ldots$ let $\|\varphi(a,b,\ldots)\|=\{i:M_i\models\varphi(a_i,b_i,\ldots)\}$.
+
+  *Step 1.* The ultraproduct is well defined. If $a\sim a'$ and $b\sim b'$, then $a_i=a_i'$ and $b_i=b_i'$ hold together on an intersection of two large sets, which is large. There all functions and relations have the same values. The same argument shows that $\sim$ is transitive.
+
+  *Step 2.* The claim holds for atomic formulas. By the definition of the functions the value of a term $t$ in $M$ is the class of the values in the $M_i$. So for $s=t$ and for $R(t_1,\ldots,t_k)$ the claim is the definition of $\sim$ and of $R$ in $M$.
+
+  *Step 3.* The claim holds for all formulas. Use induction on the length. For $\varphi\wedge\psi$ we have $\|\varphi\wedge\psi\|=\|\varphi\|\cap\|\psi\|$, and an intersection is large exactly if both sets are large. For $\neg\varphi$ we have $\|\neg\varphi\|=I\setminus\|\varphi\|$, which is large exactly if $\|\varphi\|$ is not. Now consider $\exists x\,\varphi(x,a)$. If $M\models\varphi([c],[a])$, then $\|\varphi(c,a)\|$ is large by induction, and it is contained in $\|\exists x\,\varphi(x,a)\|$. Conversely let this last set be large. For each $i$ in it choose $c_i\in M_i$ with $M_i\models\varphi(c_i,a_i)$, and for the other $i$ choose any $c_i\in M_i$. Then $\|\varphi(c,a)\|$ is large, and by induction $M\models\varphi([c],[a])$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.los
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Use the properties of large sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The ultraproduct is well defined.
+  title: The structure
+- id: s2
+  output: The claim holds for atomic formulas.
+  title: Atomic formulas
+  after:
+  - s1
+- id: s3
+  output: The claim holds for all formulas.
+  title: All formulas
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Los.lean
+  declaration: Arche.Lessons.TruthInStructures.Los.los
+  scope: Equivalence and compatibility follow by finite intersection, then term evaluation and formula induction
+    give transfer for arbitrary assignments. Mathlib uses implication and universal quantification, with the existential
+    witness construction applied to counterexamples.

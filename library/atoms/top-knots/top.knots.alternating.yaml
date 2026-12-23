@@ -1,0 +1,25 @@
+id: top.knots.alternating
+kind: statement
+cluster: top-knots
+status: draft
+title: The number of crossings of alternating knots
+gist: If a diagram passes alternately above and below and has no superfluous crossing, no other diagram of the knot
+  has fewer crossings.
+body: |-
+  For a polynomial in $A$ and $A^{-1}$ that is not $0$ let the *span* be the difference of the largest and the smallest exponent. A diagram is *connected* if it is a connected set in the plane. It is *alternating* if on each component upper and lower passages alternate. It is *reduced* if at each crossing the four regions are different.
+
+  (a) The span of $\langle D\rangle$ is the same for equivalent diagrams of a knot.
+
+  (b) If $D$ is a connected diagram with $c$ crossings, the span of $\langle D\rangle$ is at most $4c$.
+
+  (c) If $D$ is in addition alternating and reduced, the span is $4c$.
+
+  So a reduced alternating knot diagram with $c$ crossings is not equivalent to a diagram with fewer crossings.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.jones
+  capability: read
+  reason: Know the bracket and the Jones polynomial.

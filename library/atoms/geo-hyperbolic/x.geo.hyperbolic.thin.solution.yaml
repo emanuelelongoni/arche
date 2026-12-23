@@ -1,0 +1,35 @@
+id: x.geo.hyperbolic.thin.solution
+kind: solution
+cluster: geo-hyperbolic
+status: draft
+title: Compare the areas
+gist: The area of a triangle is less than π, and discs have a known area.
+body: |-
+  *The answer*
+
+  The area of the disc is at most the area of the triangle.
+
+  *The argument*
+
+  *Step 1.* We have $\cosh r\le\frac32$. By [[geo.hyperbolic.area]] the triangle has an area of at most $\pi$. By [[geo.hyperbolic.circles]] the disc has the area $2\pi(\cosh r-1)$. So $2(\cosh r-1)\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.geo.hyperbolic.thin
+requires:
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: Bound the area of the triangle.
+- atom: geo.hyperbolic.circles
+  capability: apply
+  reason: Compute the area of the disc.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\cosh r\le\frac32$.
+  title: The bound

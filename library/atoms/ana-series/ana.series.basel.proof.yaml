@@ -1,0 +1,67 @@
+id: ana.series.basel.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Halving angles
+gist: One identity for the sine, used again and again, turns the number one into a sum of many reciprocal squares.
+body: |-
+  *The idea*
+
+  For small $x$ the numbers $\frac1{\sin^2x}$ and $\frac1{x^2}$ are almost equal. Write $1=\frac1{\sin^2(\pi/2)}$ as a sum of $2^n$ terms $\frac1{\sin^2}$ at odd multiples of a small angle. Replacing the sine by the angle gives the sum of the reciprocals of the odd squares.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge0$ we have $1=\frac1{4^n}\sum_{k=0}^{2^n-1}\frac1{\sin^2x_k}$ with $x_k=\frac{(2k+1)\pi}{2^{n+1}}$. For $n=0$ the only angle is $\frac\pi2$. From $\sin x=2\sin\frac x2\cos\frac x2$ and $\cos\frac x2=\sin\frac{x+\pi}2$ we get
+  $$\frac1{\sin^2x}=\frac{\sin^2\frac x2+\cos^2\frac x2}{4\sin^2\frac x2\cos^2\frac x2}=\frac14\Bigl(\frac1{\sin^2\frac x2}+\frac1{\sin^2\frac{x+\pi}2}\Bigr).$$
+  For $x=\frac{(2k+1)\pi}{2^{n+1}}$ the two new angles are $\frac{(2k+1)\pi}{2^{n+2}}$ and $\frac{(2(k+2^n)+1)\pi}{2^{n+2}}$. So the terms for $n$ become the terms for $n+1$.
+
+  *Step 2.* For $n\ge1$ we have $1=\frac2{4^n}\sum_{k=0}^{2^{n-1}-1}\frac1{\sin^2x_k}$, and here $0<x_k<\frac\pi2$. The angles $x_k$ and $x_{2^n-1-k}$ have the sum $\pi$, so they have the same sine.
+
+  *Step 3.* We have $\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$. For $0<x<\frac\pi2$ we have $\sin x<x<\tan x$, so $\frac1{\sin^2x}-1=\frac1{\tan^2x}<\frac1{x^2}<\frac1{\sin^2x}$. Apply this to the $2^{n-1}$ angles of the second step and multiply by $\frac2{4^n}$. Since $\frac2{4^n}\cdot\frac1{x_k^2}=\frac8{\pi^2(2k+1)^2}$,
+  $$1-\frac1{2^n}<\frac8{\pi^2}\sum_{k=0}^{2^{n-1}-1}\frac1{(2k+1)^2}<1.$$
+  Let $n\to\infty$.
+
+  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges, and so do its even and odd parts by [[ana.series.comparison-test]]. The even terms are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.basel
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Split a convergent series into even and odd terms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge0$ we have $1=\frac1{4^n}\sum_{k=0}^{2^n-1}\frac1{\sin^2x_k}$ with $x_k=\frac{(2k+1)\pi}{2^{n+1}}$.
+  title: Double the number of terms
+- id: s2
+  output: For $n\ge1$ we have $1=\frac2{4^n}\sum_{k=0}^{2^{n-1}-1}\frac1{\sin^2x_k}$, and here $0<x_k<\frac\pi2$.
+  title: Use the symmetry
+  after:
+  - s1
+- id: s3
+  output: We have $\sum_{k=0}^\infty\frac1{(2k+1)^2}=\frac{\pi^2}8$.
+  title: Replace the sine by the angle
+  after:
+  - s2
+- id: s4
+  output: The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$.
+  title: From odd numbers to all numbers
+  after:
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$ in the number $2^n$ of terms.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Series/Basel.lean
+  declaration: Arche.Lessons.Series.Basel.basel
+  scope: Angle halving and reflection give the finite cosecant identity. Weak forms of the sine and tangent bounds
+    squeeze the odd partial sums, then the even–odd split gives the full sum starting at one.

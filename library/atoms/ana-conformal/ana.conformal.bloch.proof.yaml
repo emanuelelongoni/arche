@@ -1,0 +1,60 @@
+id: ana.conformal.bloch.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Where the derivative is large for its place
+gist: Choose a point at which the derivative times the distance from the border is largest, and look at the function
+  near it.
+body: |-
+  *The idea*
+
+  If the derivative does not change too much on a disc, the function is almost linear there, and the image contains a disc.
+
+  *The argument*
+
+  *Step 1.* Let $g$ be holomorphic on an open set that contains the disc $|z-a|\le r$, and let $|g'(z)|\le2|g'(a)|$ there. Then $g$ takes every value $w$ with $|w-g(a)|<(3-2\sqrt2)\,r|g'(a)|$ on the disc. We may assume $a=0$, $g(0)=0$ and $g'(0)\ne0$. By [[ana.complex.cauchy-formula]] for $g'$ and $|v|<r$
+  $$|g'(v)-g'(0)|=\Bigl|\frac v{2\pi i}\int_{|w|=r}\frac{g'(w)}{w(w-v)}dw\Bigr|\le\frac{2|v|}{r-|v|}|g'(0)|.$$
+  Integrate along the segment from $0$ to $z$ with $|z|=s<r$: $|g(z)-g'(0)z|\le\frac{s^2}{r-s}|g'(0)|$. So $|g(z)|\ge\bigl(s-\frac{s^2}{r-s}\bigr)|g'(0)|$. For $s=\bigl(1-\frac{\sqrt2}2\bigr)r$ the bracket is $(3-2\sqrt2)r$. So on this circle $|w|<|g|$ for the $w$ in question. By [[ana.complex.rouche]] $g-w$ has as many zeros inside as $g$, and $g(0)=0$.
+
+  *Step 2.* Part (a) holds. The function $|f'(z)|(1-|z|)$ has a largest value $m$ on the disc $|z|\le1$, taken at $p$. As its value at $0$ is $1$, $m\ge1$ and $|p|<1$. Let $t=\frac{1-|p|}2$. For $|z-p|\le t$ we have $1-|z|\ge t$, so $|f'(z)|\le\frac mt=2|f'(p)|$. By the first step the image contains a disc of radius $(3-2\sqrt2)t|f'(p)|=\frac{3-2\sqrt2}2m>\frac1{12}$.
+
+  *Step 3.* Part (b) holds. Let $f'(a)\ne0$ and $R>0$. The function $\frac{f(a+Rz)}{Rf'(a)}$ satisfies the condition in (a). So $f(\mathbb C)$ contains a disc of radius $\frac{R|f'(a)|}{12}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.bloch
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Bound the change of the derivative.
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Show that values near the centre are taken.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g$ be holomorphic on an open set that contains the disc $|z-a|\le r$, and let $|g'(z)|\le2|g'(a)|$
+    there.
+  title: A bound for the derivative gives a disc
+- id: s2
+  output: Part (a) holds.
+  title: The right point
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The whole plane
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Conformal/Bloch.lean
+  declaration: Arche.Lessons.Conformal.Bloch.bloch
+  scope: Proves the open unit disc image contains a disc of radius 1/12 and a nonconstant entire image contains
+    discs of every positive radius. Cauchy’s estimate, derivative comparison along the segment, Rouché, the weighted
+    maximum and rescaling are formalised, keeping the centre arbitrary and using derivative comparison for the integral
+    bound.

@@ -1,0 +1,47 @@
+id: x.cat.monads.small.solution
+kind: solution
+cluster: cat-monads
+status: draft
+title: Points, actions and nothing
+gist: Write down what a structure map is and translate the two laws.
+body: |-
+  *The answer*
+
+  (a) Sets with a chosen point. (b) Sets on which $M$ acts. (c) Sets with exactly one element.
+
+  *The argument*
+
+  *Step 1.* In (a) the algebras are the sets with a chosen point. The law for the unit says that $a:X\sqcup\{*\}\to X$ is the identity on $X$. So $a$ is given by the point $a(*)$. The other law holds for each choice: both sides send both additional points to $a(*)$. The arrows are the maps that preserve the point.
+
+  *Step 2.* In (b) the algebras are the actions of $M$. Write $a(m,x)=mx$. The laws are $1x=x$ and $m(nx)=(mn)x$. The arrows are the maps with $f(mx)=mf(x)$.
+
+  *Step 3.* In (c) the algebras are the sets with one element. A map $a:\{*\}\to X$ with $a\eta_X=1_X$ exists only if $X$ has exactly one element. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.cat.monads.small
+requires:
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: Translate the laws of an algebra.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the algebras are the sets with a chosen point.
+  title: An additional point
+- id: s2
+  output: In (b) the algebras are the actions of $M$.
+  title: A monoid
+- id: s3
+  output: In (c) the algebras are the sets with one element.
+  title: A constant monad
+lean:
+  path: lean/Arche/Lessons/Monads/Small.lean
+  declaration: Arche.Lessons.Monads.Small.certificate
+  scope: Expands the two algebra laws and the morphism equation for Option, product with a monoid and the constant
+    singleton. Recovers the chosen point, action laws and unique element respectively.

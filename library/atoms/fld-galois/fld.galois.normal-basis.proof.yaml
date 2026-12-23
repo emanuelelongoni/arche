@@ -1,0 +1,70 @@
+id: fld.galois.normal-basis.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: A determinant that is not identically zero
+gist: Write the condition with the determinant of a matrix of polynomials that becomes a permutation matrix at one
+  point.
+body: |-
+  *The idea*
+
+  The elements $\sigma(b)$ are a basis if the matrix of all $\sigma\tau(b)$ is invertible. Let $b$ depend on a parameter. Then the determinant is a polynomial in this parameter.
+
+  *The argument*
+
+  Let $L=K(\alpha)$, and let $f=\prod_{\sigma\in G}(x-\sigma(\alpha))$ be the minimal polynomial of $\alpha$.
+
+  *Step 1.* For $\sigma\in G$ let $g_\sigma=\prod_{\rho\ne\sigma}\frac{x-\rho(\alpha)}{\sigma(\alpha)-\rho(\alpha)}\in L[x]$; then $g_\sigma(\alpha)$ is $1$ for $\sigma=\mathrm{id}$ and $0$ otherwise, and applying $\tau$ to the coefficients of $g_\sigma$ gives $g_{\tau\sigma}$. The product contains the factor $\alpha-\alpha$ if $\sigma\ne\mathrm{id}$.
+
+  *Step 2.* There is $c\in K$ such that the matrix with the entries $g_{\sigma\tau}(c)$ for $\sigma,\tau\in G$ is invertible. Let $D(x)$ be the determinant of the matrix with the entries $g_{\sigma\tau}(x)$. At $x=\alpha$ the entry is $1$ if $\tau=\sigma^{-1}$ and $0$ otherwise. So $D(\alpha)=\pm1$, and $D$ is not the zero polynomial. It has finitely many roots, and $K$ is infinite.
+
+  *Step 3.* The element $b=g_{\mathrm{id}}(c)$ has the required property. As $c\in K$, we have $\tau(b)=g_\tau(c)$. Let $\sum_\tau k_\tau\tau(b)=0$ with $k_\tau\in K$. Apply $\sigma$: $\sum_\tau k_\tau g_{\sigma\tau}(c)=0$ for all $\sigma$. As the matrix is invertible, all $k_\tau$ are $0$. So the $|G|=[L:K]$ elements $\tau(b)$ are linearly independent. $\blacksquare$
+
+  *Remarks*
+
+  The theorem also holds for finite fields. There it follows from the structure of a linear map with the minimal polynomial $x^n-1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.normal-basis
+requires:
+- atom: fld.galois.primitive
+  capability: apply
+  reason: Choose a generator.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Know that the images of the generator are all different.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $\sigma\in G$ let $g_\sigma=\prod_{\rho\ne\sigma}\frac{x-\rho(\alpha)}{\sigma(\alpha)-\rho(\alpha)}\in
+    L[x]$; then $g_\sigma(\alpha)$ is $1$ for $\sigma=\mathrm{id}$ and $0$ otherwise, and applying $\tau$ to the
+    coefficients of $g_\sigma$ gives $g_{\tau\sigma}$.
+  title: Interpolation polynomials
+- id: s2
+  output: There is $c\in K$ such that the matrix with the entries $g_{\sigma\tau}(c)$ for $\sigma,\tau\in G$ is
+    invertible.
+  title: A determinant
+  after:
+  - s1
+- id: s3
+  output: The element $b=g_{\mathrm{id}}(c)$ has the required property.
+  title: A normal basis
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is infinite.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Galois/NormalBasis.lean
+  declaration: Arche.Lessons.Galois.NormalBasis.orbitBasis
+  scope: Conjugates of the identity Lagrange polynomial give a determinant specializing to one after inverse row
+    indexing. Over the infinite base a nonvanishing specialization forces independence and hence an orbit basis.

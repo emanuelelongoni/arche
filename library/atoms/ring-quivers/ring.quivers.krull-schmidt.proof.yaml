@@ -1,0 +1,40 @@
+id: ring.quivers.krull-schmidt.proof
+kind: proof
+cluster: ring-quivers
+status: draft
+title: Exchange one summand after the other
+gist: The identity of a summand is a sum of maps through the other decomposition, and one of them must be an isomorphism.
+body: |-
+  *The idea*
+
+  High powers of an endomorphism split the space into the part where it is bijective and the part where it is nilpotent.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For large $m$ the kernels and images of the $f_i^m$ no longer change, and $V_i=\ker f_i^m\oplus\operatorname{im}f_i^m$. The kernels and the images form representations, because $f$ commutes with the maps of the arrows. So one of them is $0$. If the kernel is $0$, $f$ is an isomorphism, and otherwise $f^m=0$. Let $f+g=h$ be an isomorphism. Then $h^{-1}f+h^{-1}g=1$. If $f$ is no isomorphism, $n=h^{-1}f$ is none, so $n^m=0$ for some $m$, and $1-n$ has the inverse $1+n+\cdots+n^{m-1}$. So $g$ is an isomorphism.
+
+  *Step 2.* $V$ is a direct sum of indecomposable representations. If $V\ne0$ is not indecomposable, it is a sum of two representations with smaller total dimension. Use induction.
+
+  *Step 3.* The summands are determined. Let $V=\bigoplus V_i=\bigoplus W_j$ with the inclusions and projections $\iota_i,\pi_i$ and $\iota_j',\pi_j'$. The identity of $V_1$ is $\sum_j\pi_1\iota_j'\pi_j'\iota_1$. By (a) some summand is an isomorphism, say for $j=1$. Let $\alpha=\pi_1'\iota_1:V_1\to W_1$ and $\beta=\pi_1\iota_1':W_1\to V_1$, so $\beta\alpha$ is an isomorphism. Then $\alpha\beta$ is not nilpotent, so it is an isomorphism by (a). So $\alpha$ is one. Then $V=V_1\oplus\bigoplus_{j\ge2}W_j$: the projection $\pi_1'$ has the kernel $\bigoplus_{j\ge2}W_j$ and maps $V_1$ isomorphically to $W_1$. So $\bigoplus_{i\ge2}V_i\cong V/V_1\cong\bigoplus_{j\ge2}W_j$. Use induction on $r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.quivers.krull-schmidt
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Endomorphisms
+- id: s2
+  output: $V$ is a direct sum of indecomposable representations.
+  title: Existence
+- id: s3
+  output: The summands are determined.
+  title: Uniqueness
+  after:
+  - s1

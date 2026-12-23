@@ -1,0 +1,66 @@
+id: ring.roots.mason-stothers.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Multiple roots divide one small polynomial
+gist: The expression ab′ − a′b is the same for each pair of the three polynomials, so it contains all their multiple
+  roots.
+body: |-
+  *The idea*
+
+  A root of multiplicity $e$ of $a$ is a root of multiplicity at least $e-1$ of both $a$ and $a'$. So it is hard for an expression made of $a$ and $a'$ to have a small degree.
+
+  *The argument*
+
+  Let $W=ab'-a'b$.
+
+  *Step 1.* We have $W=ac'-a'c=cb'-c'b$. Insert $c=a+b$ and $c'=a'+b'$.
+
+  *Step 2.* We have $W\ne0$. Suppose $ab'=a'b$. As $a$ and $b$ have no common root, $a$ divides $a'$. The degree of $a'$ is smaller, so $a'=0$. In characteristic $0$ this means that $a$ is constant. In the same way $b$ is constant, and so is $c$. This was excluded.
+
+  *Step 3.* The bound holds. Let $\alpha$ be a root of $a$ of multiplicity $e$. Then $(X-\alpha)^{e-1}$ divides $a$ and $a'$, so $W$. By the first step the same holds for the roots of $b$ and $c$. All these roots are different. The sum of the numbers $e-1$ is $\deg a+\deg b+\deg c-N$. So
+  $$\deg a+\deg b+\deg c-N\le\deg W\le\deg a+\deg b-1.$$
+  This gives $\deg c\le N-1$. By the other two expressions for $W$ the same holds for $\deg b$ and $\deg a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.mason-stothers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $W=ac'-a'c=cb'-c'b$.
+  title: One expression for three pairs
+- id: s2
+  output: We have $W\ne0$.
+  title: It is not zero
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: Compare the degrees
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The characteristic is $0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: No two of the polynomials have a common root.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The polynomials are not all constant.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/MasonStothers.lean
+  declaration: Arche.Lessons.PolynomialRoots.MasonStothers.mason
+  scope: Over an algebraically closed field of characteristic zero the maximum degree is strictly below the number
+    of distinct product roots under the stated hypotheses. Three Wronskian expressions, coprimality and the sum
+    of multiplicity losses give the bounds.

@@ -111,7 +111,7 @@ def lint(new, old, shown=None):
 
         if "title" in atom:
             linked = {row.get("atom") or row.get("target") for field in ("requires", "relations", "techniques", "exercises")
-                      for row in atom.get(field) or []} | {atom.get(f) for f in ("proves", "solves", "refutes", "about", "object")} | set(atom.get("components") or [])
+                      for row in atom.get(field) or []} | {atom.get(f) for f in ("proves", "solves", "refutes", "about", "object")} | set(atom.get("components") or []) | set(atom.get("compares") or [])
             loose = refs(body) - linked - {key} - (refs(before.get("body")) if before else set())
             if loose:
                 review.append((key, "unlinked", "mentioned in the body but in no requires or relation: " + ", ".join(sorted(loose))))

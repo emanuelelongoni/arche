@@ -1,0 +1,42 @@
+id: top.sheaves.stalks.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: From points to neighbourhoods
+gist: An equality of germs holds on a neighbourhood, and the neighbourhoods are put together by the sheaf property.
+body: |-
+  *The idea*
+
+  Every statement about a germ is a statement about a small neighbourhood.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each $x\in U$ has a neighbourhood $U_x$ with $s|_{U_x}=t|_{U_x}$. The $U_x$ cover $U$. So $s=t$ by the uniqueness in the definition of a sheaf.
+
+  *Step 2.* Parts (b) and (c) hold. Let all $\varphi_x$ be injective and $\varphi(s)=0$ with $s\in F(U)$. Then $s_x=0$ for all $x\in U$, and $s=0$ by (a). Conversely, if $\varphi_x(s_x)=0$, then $\varphi(s)$ is $0$ on a neighbourhood $V$ of $x$. So $s|_V=0$ if $F(V)\to G(V)$ is injective, and $s_x=0$. Part (c) is the definition of germs: $t_x=\varphi_x(s_x)$ means that $t=\varphi(s)$ on a neighbourhood of $x$.
+
+  *Step 3.* Part (d) holds. Let all $\varphi_x$ be bijective and $t\in G(U)$. By (c) there are $s_i\in F(U_i)$ with $\varphi(s_i)=t|_{U_i}$. On $U_i\cap U_j$ both $s_i$ and $s_j$ have the image $t$, so they agree by (b). So they are glued to $s\in F(U)$, and $\varphi(s)$ and $t$ agree on all $U_i$. So $\varphi(s)=t$. The converse is clear from the definitions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.stalks
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Equal germs
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: Injective and surjective
+  after:
+  - s1
+- id: s3
+  output: Part (d) holds.
+  title: Isomorphisms
+  after:
+  - s2

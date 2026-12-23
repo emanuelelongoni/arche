@@ -1,0 +1,54 @@
+id: comb.order.hall.proof-by-critical-groups
+kind: proof
+cluster: comb-order
+status: draft
+title: Groups without any spare candidate
+gist: Match a group that needs all its candidates first, and if there is none, match anybody.
+body: |-
+  *The idea*
+
+  Use induction on the size of $A$. If every group has a candidate to spare, one can match one element arbitrarily, and the others still satisfy the condition. If some group has none to spare, match this group within itself and then the rest.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b). The elements $f(a)$ with $a\in S$ are $|S|$ different elements of $N(S)$.
+
+  For the converse use induction on $|A|$. The case $A=\varnothing$ is clear.
+
+  *Step 2.* If $|N(S)|\ge|S|+1$ for all $S$ with $\varnothing\ne S\ne A$, there is a matching. Choose $a\in A$ and $f(a)=b\in N(a)$, which is possible as $|N(\{a\})|\ge1$. Remove $b$ from the other sets. Every nonempty group in $A$ without $a$ loses at most one candidate, so the condition still holds. By induction the others can be matched.
+
+  *Step 3.* If $|N(S)|=|S|$ for some $S$ with $\varnothing\ne S\ne A$, there is a matching. By induction $S$ has a matching, and it uses all of $N(S)$. Remove $N(S)$ from the sets of the other elements. For a group $T$ outside $S$ the number of remaining candidates is $|N(S\cup T)|-|N(S)|\ge|S|+|T|-|S|=|T|$. By induction the elements outside $S$ can be matched with candidates outside $N(S)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.hall
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: The easy direction
+- id: s2
+  output: If $|N(S)|\ge|S|+1$ for all $S$ with $\varnothing\ne S\ne A$, there is a matching.
+  title: No critical group
+- id: s3
+  output: If $|N(S)|=|S|$ for some $S$ with $\varnothing\ne S\ne A$, there is a matching.
+  title: A critical group
+hypotheses:
+- hypothesis: Condition (b) holds.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $A$ is finite.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Matchings/Hall.lean
+  declaration: Arche.Lessons.Matchings.Hall.critical
+  scope: Both directions of finite Hall. Induction either reserves one candidate in the spare case or matches a
+    tight group and deletes its entire neighbourhood before matching the complement.

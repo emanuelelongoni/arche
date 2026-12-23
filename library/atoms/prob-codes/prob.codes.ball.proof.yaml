@@ -1,0 +1,40 @@
+id: prob.codes.ball.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Throw a biased coin
+gist: Each single word with few ones is at least as likely as one with exactly t ones, and all probabilities together
+  are at most one.
+body: |-
+  *The idea*
+
+  Choose the coin for which the number $t$ of ones is typical.
+
+  *The argument*
+
+  *Step 1.* The inequality holds. For $t=0$ both sides are $1$. Let $t\ge1$ and $\lambda=\frac tn\le\frac12$. If each place is $1$ with the probability $\lambda$, independently, a word with $i$ ones has the probability $\lambda^i(1-\lambda)^{n-i}$. As $\lambda\le1-\lambda$, this is at least $\lambda^t(1-\lambda)^{n-t}$ for $i\le t$. So
+  $$1\ge\sum_{i\le t}\binom ni\lambda^i(1-\lambda)^{n-i}\ge\lambda^t(1-\lambda)^{n-t}\sum_{i\le t}\binom ni.$$
+  Finally $\lambda^t(1-\lambda)^{n-t}=2^{-n\,h(\lambda)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.ball
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds.
+  title: Compare probabilities
+hypotheses:
+- hypothesis: We have $t\le\frac n2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/Ball.lean
+  declaration: Arche.Lessons.CodesAndInformation.Ball.certify
+  scope: Handles zero separately, bounds the truncated binomial mass by one and compares each word with the threshold
+    mass. Taking logarithms identifies its reciprocal with the binary entropy bound.

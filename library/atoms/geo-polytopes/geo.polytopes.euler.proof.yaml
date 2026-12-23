@@ -1,0 +1,51 @@
+id: geo.polytopes.euler.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Move a plane through the solid
+gist: Cut the polytope by parallel planes through the vertices and between them, and apply the formula in one dimension
+  less.
+body: |-
+  *The idea*
+
+  A plane between two vertices cuts each face of dimension $k$ that it meets in a face of dimension $k-1$ of the section.
+
+  *The argument*
+
+  Use induction on $d$. For $d=0$ and $d=1$ the formula is clear.
+
+  *Step 1.* Choose a linear function with different values at the $n$ vertices $v_1,\ldots,v_n$, numbered by growing values. Let $H_{2i-1}$ be the plane of its constant values through $v_i$, and let $H_{2i}$ be one between $v_i$ and $v_{i+1}$. For $2\le j\le2n-2$ let $P_j=P\cap H_j$. This is a polytope of dimension $d-1$. The inner parts of its faces are the sets $H_j\cap F^\circ$, where $F^\circ$ is the inner part of a face $F$ of $P$ with $\dim F\ge1$ that meets $H_j$, and for $j=2i-1$ also the point $v_i$. This holds, because both $F$ and $H_j$ are described by linear equations and inequalities, and $\dim(H_j\cap F)=\dim F-1$ if $H_j$ meets $F^\circ$.
+
+  *Step 2.* Let $F$ be a face with $\dim F\ge1$, and let $\psi_j(F)=1$ if $H_j$ meets $F^\circ$ and $0$ otherwise. Then $\sum_j(-1)^j\psi_j(F)=1$. Let $v_a$ be the lowest and $v_b$ the highest vertex of $F$. Then $H_j$ meets $F^\circ$ exactly for $2a\le j\le2b-2$. These are $b-a$ even and $b-a-1$ odd numbers.
+
+  *Step 3.* The formula holds. By induction the alternating sum of the faces of $P_j$ is $1$. For even $j$ this says $\sum_F(-1)^{\dim F-1}\psi_j(F)=1$, where $F$ runs through the faces with $\dim F\ge1$. For odd $j$ the point $v_i$ is one more face, so the sum is $0$. With the second step
+  $$\sum_{\dim F\ge1}(-1)^{\dim F}=\sum_j(-1)^j\sum_{\dim F\ge1}(-1)^{\dim F}\psi_j(F)=-(n-1),$$
+  because there are $n-1$ even $j$. Add the $n$ vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.euler
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Know how faces are cut by a plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Choose a linear function with different values at the $n$ vertices $v_1,\ldots,v_n$, numbered by growing
+    values.
+  title: The planes
+- id: s2
+  output: Let $F$ be a face with $\dim F\ge1$, and let $\psi_j(F)=1$ if $H_j$ meets $F^\circ$ and $0$ otherwise.
+  title: One face
+- id: s3
+  output: The formula holds.
+  title: All faces
+  after:
+  - s1
+  - s2

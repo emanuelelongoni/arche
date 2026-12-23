@@ -1,0 +1,21 @@
+id: nt.functions.mobius-function
+kind: definition
+cluster: nt-functions
+status: draft
+title: The Möbius function
+gist: A sign for products of distinct primes, and zero for all other numbers.
+body: |-
+  An integer $n\ge1$ is *squarefree* if no square of a prime divides it. The *Möbius function* $\mu$ is defined on the positive integers as follows.
+
+  - If $n$ is a product of $r\ge0$ distinct primes, then $\mu(n)=(-1)^r$.
+  - If $n$ is not squarefree, then $\mu(n)=0$.
+
+  For $n=1$ the product is empty, so $\mu(1)=1$. The first values are
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\mu(n)$ | $1$ | $-1$ | $-1$ | $0$ | $-1$ | $1$ | $-1$ | $0$ | $0$ | $1$ | $-1$ | $0$ |
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

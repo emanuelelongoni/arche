@@ -1,0 +1,26 @@
+id: x.nt.elliptic.four-points
+kind: problem
+cluster: nt-elliptic
+status: draft
+title: The points of finite order on the congruent number curve
+gist: Find all rational points of finite order on y² = x³ − n²x.
+body: 'Let $n\ge1$ be an integer and $E:y^2=x^3-n^2x$. Find all points of finite order in $E(\mathbb Q)$. Conclude:
+  if there is one right triangle with rational sides and the area $n$, then there are infinitely many. You may use
+  that each residue class $c$ modulo $m$ with $\gcd(c,m)=1$ contains infinitely many primes.'
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.torsion
+  capability: read
+  reason: Know what reduction modulo a prime does.
+- atom: nt.elliptic.congruent
+  capability: read
+  reason: Know where this curve occurs.
+exercises:
+- atom: nt.elliptic.torsion
+  capability: select
+cue: unnamed
+difficulty:
+- coordination

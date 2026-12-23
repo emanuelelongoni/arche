@@ -1,0 +1,23 @@
+id: x.comb.tableaux.queue
+kind: problem
+cluster: comb-tableaux
+status: draft
+title: Two candidates with equal votes
+gist: Count the orders of counting in which the first candidate never falls behind.
+body: |-
+  Three candidates $A$, $B$, $C$ get $n\ge1$ votes each. The $3n$ votes are counted one after another. Show that the number of orders in which at each moment $A$ has at least as many votes as $B$ and $B$ at least as many as $C$ is
+  $$\frac{2\,(3n)!}{n!\,(n+1)!\,(n+2)!}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tableaux.hook
+  capability: read
+  reason: Know the number of standard tableaux.
+exercises:
+- atom: comb.tableaux.hook
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

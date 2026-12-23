@@ -1,0 +1,33 @@
+id: ana.quantum.no-cloning.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Inner products would be squared
+gist: Copying squares the inner product of two states, but the map preserves it.
+body: |-
+  *The idea*
+
+  Compare the inner product before and after.
+
+  *The argument*
+
+  *Step 1.* The map $U$ does not exist. Let $z=\langle v,w\rangle$. As $U$ preserves inner products, $z=\langle Uv,Uw\rangle=z^2\langle k,k'\rangle$. So $|z|\le|z|^2$, which is false for $0<|z|<1$.
+
+  *Step 2.* The statement on bases holds. The vectors $e_i\otimes e_i$ are orthonormal, so $U$ preserves inner products. And $U\frac{e_1+e_2}{\sqrt2}=\frac{e_1\otimes e_1+e_2\otimes e_2}{\sqrt2}$. This is not a product, as shown in [[ana.quantum.eg-qubit]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.quantum.no-cloning
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $U$ does not exist.
+  title: Two states
+- id: s2
+  output: The statement on bases holds.
+  title: Basis vectors

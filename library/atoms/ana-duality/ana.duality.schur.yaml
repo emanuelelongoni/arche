@@ -1,0 +1,20 @@
+id: ana.duality.schur
+kind: statement
+cluster: ana-duality
+status: draft
+title: Weak convergence of summable sequences
+gist: In the space of summable sequences weak convergence of a sequence already implies convergence in the norm.
+body: (Schur) Let $x_1,x_2,\ldots$ and $x$ be elements of $\ell^1$ with $\varphi(x_k)\to\varphi(x)$ for all $\varphi\in(\ell^1)^*$.
+  Then $\|x_k-x\|_1\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.sequence-spaces
+  capability: read
+  reason: Know the dual space of the summable sequences.
+relations:
+- relation: contrasts-with
+  target: ana.hilbert.false-weak
+  reason: In a Hilbert space the orthonormal sequences converge weakly but not in the norm.

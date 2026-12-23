@@ -1,0 +1,20 @@
+id: ana.contract.power
+kind: statement
+cluster: ana-contraction
+status: draft
+title: A power that contracts is enough
+gist: The map itself may stretch at first, as long as it contracts in the end.
+body: Let $X$ be a nonempty complete metric space, $T:X\to X$ any map and $n\ge1$. If $T^n$ is a contraction, then
+  $T$ has exactly one fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the theorem for contractions.
+relations:
+- relation: generalises
+  target: ana.contract.banach
+  reason: There the map itself is a contraction.

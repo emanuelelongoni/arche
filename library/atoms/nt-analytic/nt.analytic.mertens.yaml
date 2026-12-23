@@ -1,0 +1,23 @@
+id: nt.analytic.mertens
+kind: statement
+cluster: nt-analytic
+status: draft
+title: The sum of the reciprocals of the primes
+gist: The reciprocals of the primes up to x add up to the logarithm of the logarithm of x, up to a constant.
+body: |-
+  (a) There are real numbers $M$ and $C$ such that for all $x\ge2$
+  $$\Bigl|\sum_{p\le x}\frac1p-\ln\ln x-M\Bigr|\le\frac C{\ln x}.$$
+
+  (b) $\ln x\cdot\prod_{p\le x}\bigl(1-\frac1p\bigr)$ has a positive limit for $x\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mertens-first
+  capability: read
+  reason: Know a first sum over primes.
+relations:
+- relation: generalises
+  target: nt.primes.reciprocals
+  reason: There only the divergence is shown.

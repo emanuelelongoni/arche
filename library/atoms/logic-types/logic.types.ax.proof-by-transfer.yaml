@@ -1,0 +1,47 @@
+id: logic.types.ax.proof-by-transfer
+kind: proof
+cluster: logic-types
+status: draft
+title: Transfer from finite fields
+gist: For fixed degree the claim is one sentence, which is true for the closure of a finite field and so for all
+  closed fields.
+body: |-
+  *The idea*
+
+  An injective map of a finite set to itself is surjective. The algebraic closure of $\mathbb F_p$ is a union of finite fields.
+
+  *The argument*
+
+  *Step 1.* For given $n$ and $d$ there is a sentence $\varphi_{n,d}$ in the language of rings that says in a field $k$: every injective map $k^n\to k^n$ given by polynomials of degree at most $d$ is surjective. A polynomial of degree at most $d$ is given by its finitely many coefficients. So one can say: for all lists of coefficients, if for all $x,y$ equal values imply $x=y$, then for all $z$ there is $x$ with $f(x)=z$.
+
+  *Step 2.* $\varphi_{n,d}$ is true in the algebraic closure $\bar{\mathbb F}_p$. Let $f$ be injective and $z\in\bar{\mathbb F}_p^n$. The coefficients of $f$ and the coordinates of $z$ lie in a finite field $F\subset\bar{\mathbb F}_p$. So $f$ maps $F^n$ to $F^n$ and is injective there. As $F^n$ is finite, $z\in f(F^n)$.
+
+  *Step 3.* The theorem holds. If $k$ has the characteristic $p>0$, then $\varphi_{n,d}$ is true in $k$ by (b) of [[logic.models.closed-fields]]. If the characteristic is $0$, it is true in $\mathbb C$ by (c), since it is true for all primes, and then in $k$ by (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.ax
+requires:
+- atom: logic.models.closed-fields
+  capability: apply
+  reason: Transfer a sentence between closed fields.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'For given $n$ and $d$ there is a sentence $\varphi_{n,d}$ in the language of rings that says in a field
+    $k$: every injective map $k^n\to k^n$ given by polynomials of degree at most $d$ is surjective.'
+  title: One sentence
+- id: s2
+  output: $\varphi_{n,d}$ is true in the algebraic closure $\bar{\mathbb F}_p$.
+  title: The closure of a finite field
+- id: s3
+  output: The theorem holds.
+  title: All closed fields
+  after:
+  - s1
+  - s2

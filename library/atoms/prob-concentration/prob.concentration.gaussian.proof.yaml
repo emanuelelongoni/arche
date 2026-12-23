@@ -1,0 +1,58 @@
+id: prob.concentration.gaussian.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: Turn one vector into another
+gist: Two independent Gaussian vectors are joined by a quarter turn, along which position and velocity are independent.
+body: |-
+  *The idea*
+
+  (Maurey and Pisier) Compare $f(X)$ with $f(Y)$ for an independent copy $Y$. Use the path $X_\theta=X\sin\theta+Y\cos\theta$ and not a straight line.
+
+  *The argument*
+
+  Let first $f$ be continuously differentiable, so $|\nabla f|\le L$.
+
+  *Step 1.* For each $\theta$ the vectors $X_\theta$ and $X_\theta'=X\cos\theta-Y\sin\theta$ are independent and distributed like $X$. The vector $(X_\theta,X_\theta')$ is Gaussian, the coordinates have variance $\sin^2\theta+\cos^2\theta=1$, and a coordinate of $X_\theta$ and the same one of $X_\theta'$ have the covariance $\sin\theta\cos\theta-\cos\theta\sin\theta=0$. Different coordinates are independent anyway.
+
+  *Step 2.* $E(e^{s(f(X)-f(Y))})\le e^{\pi^2s^2L^2/8}$ for all real $s$. We have $f(X)-f(Y)=\int_0^{\pi/2}\langle\nabla f(X_\theta),X_\theta'\rangle d\theta$. By Jensen's inequality for the mean over $\theta\in[0,\frac\pi2]$
+  $$e^{s(f(X)-f(Y))}\le\frac2\pi\int_0^{\pi/2}e^{\frac{\pi s}2\langle\nabla f(X_\theta),X_\theta'\rangle}d\theta.$$
+  Given $X_\theta$, the inner product is a Gaussian variable with the variance $|\nabla f(X_\theta)|^2\le L^2$. The exponential mean of a Gaussian variable with variance $\sigma^2$ at $u$ is $e^{u^2\sigma^2/2}$. So each mean on the right is at most $e^{\pi^2s^2L^2/8}$.
+
+  *Step 3.* The bound holds. By Jensen's inequality for $Y$, $E(e^{-sf(Y)})\ge e^{-sE(f(Y))}$. So $E(e^{s(f(X)-E(f(X)))})\le e^{\pi^2s^2L^2/8}$, and the probability is at most $e^{-sr+\pi^2s^2L^2/8}$. Take $s=\frac{4r}{\pi^2L^2}$.
+
+  *Step 4.* The bound holds for all $f$ as in the theorem. The mean values $f_\delta(x)=E(f(x+\delta X))$ are continuously differentiable for $\delta>0$ and satisfy the same Lipschitz condition. They tend to $f$ uniformly, since $|f_\delta-f|\le L\delta E|X|$. So $P(f(X)-E(f(X))\ge r)\le e^{-2(r-\eta)^2/(\pi^2L^2)}$ for each $\eta$ with $0<\eta<r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.gaussian
+requires:
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Show that position and velocity are independent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\theta$ the vectors $X_\theta$ and $X_\theta'=X\cos\theta-Y\sin\theta$ are independent and distributed
+    like $X$.
+  title: A quarter turn
+- id: s2
+  output: $E(e^{s(f(X)-f(Y))})\le e^{\pi^2s^2L^2/8}$ for all real $s$.
+  title: The exponential mean
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The bound
+  after:
+  - s2
+- id: s4
+  output: The bound holds for all $f$ as in the theorem.
+  title: Functions without derivatives
+  after:
+  - s3

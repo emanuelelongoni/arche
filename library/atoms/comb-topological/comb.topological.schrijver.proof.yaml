@@ -1,0 +1,36 @@
+id: comb.topological.schrijver.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: The points allow a stable choice
+gist: In Gale's configuration each half contains a stable set, so the bound for the sphere applies to the stable
+  sets alone.
+body: |-
+  *The idea*
+
+  Repeat the argument for the Kneser graph with fewer vertices.
+
+  *The argument*
+
+  *Step 1.* The claim holds. Let $d=n-2k$. For $d=0$ the stable sets of the odd and of the even numbers are disjoint and different, and there is one colour. Let $d\ge1$, and let $G$ be the graph of the stable sets with $k$ elements, where disjoint sets are neighbours. With the points of [[comb.topological.gale]] the open sets $U_A=\{x:\langle x,v_i\rangle>0\text{ for }i\in A\}$ for stable $A$ cover $S^d$. If $x\in U_A$ and $-x\in U_B$, then $A$ and $B$ are disjoint. By [[comb.topological.sphere-bound]] $d+1$ colours are not enough. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.schrijver
+requires:
+- atom: comb.topological.gale
+  capability: apply
+  reason: Find stable sets in each half.
+- atom: comb.topological.sphere-bound
+  capability: apply
+  reason: Bound the number of colours from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds.
+  title: The bound

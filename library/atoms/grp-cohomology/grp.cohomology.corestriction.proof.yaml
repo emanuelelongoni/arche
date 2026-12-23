@@ -1,0 +1,46 @@
+id: grp.cohomology.corestriction.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Sum over the cosets
+gist: Each member of the sum depends only on the coset, and in degree one the sum is the product in the definition
+  of the transfer.
+body: |-
+  *The idea*
+
+  A function that commutes with $H$ becomes one that commutes with $G$ if all its translates are added.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $h\in H$ we have $thF(h^{-1}t^{-1}g_0,\ldots)=tF(t^{-1}g_0,\ldots)$, so the members depend only on $tH$. Replacing all $g_i$ by $xg_i$ and $t$ by $xt$ shows that $\operatorname{cor}F$ commutes with $G$. The map commutes with $\widetilde d$. If $F$ commutes with $G$, every member is $F(g_0,\ldots,g_n)$.
+
+  *Step 2.* Part (b) holds. Let $t_1,\ldots,t_m$ be representatives of the cosets $tH$. Then $G$ is the union of the cosets $Ht_i^{-1}$, and we can take $\varrho(ht_i^{-1})=h$, if $1$ is among the $t_i$. The homomorphism $\varphi$ belongs to $F(g_0,g_1)=\varphi\bigl(\varrho(g_0)^{-1}\varrho(g_1)\bigr)$ in $D^1$. So $(\operatorname{cor}\varphi)(g)=\sum_iF(t_i^{-1},t_i^{-1}g)=\sum_i\varphi(\varrho(t_i^{-1}g))$. Let $t_i^{-1}g=ht_j^{-1}$ with $h\in H$. Then $gt_j=t_ih$, so $h$ is the element $h_j$ in the definition of the transfer. As $i$ runs through all indices, so does $j$, and the sum is $\varphi(h_1\cdots h_m)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.corestriction
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: Compare with the definition of the transfer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The map
+- id: s2
+  output: Part (b) holds.
+  title: Degree one
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Cohomology/Corestriction.lean
+  declaration: Arche.Lessons.Cohomology.Corestriction.certificate
+  scope: The coset sum is independent of representatives, equivariant and additive, commutes with deletion and multiplies
+    restricted representatives by the index. The degree-one evaluation gives the abelianized transfer product by
+    reindexing, using Shapiro’s cochain model.

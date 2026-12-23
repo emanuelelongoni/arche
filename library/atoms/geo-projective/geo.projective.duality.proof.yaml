@@ -1,0 +1,38 @@
+id: geo.projective.duality.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: The conditions are symmetric
+gist: The first two conditions are exchanged, and four points in general position give four lines in general position.
+body: |-
+  *The idea*
+
+  Only the third condition is not obviously symmetric.
+
+  *The argument*
+
+  *Step 1.* The conditions (1) and (2) hold in the dual plane. Condition (1) says there that two different lines have exactly one common point $p$, which is condition (2). Condition (2) says that for $p\ne q$ exactly one line lies in $p^*$ and $q^*$, which is condition (1). In particular $p^*\ne q^*$: by condition (3) there is a point $r$ outside the line $pq$, and the line $pr$ does not contain $q$.
+
+  *Step 2.* There are four lines of which no three pass through one point. Let $a,b,c,d$ be four points of which no three lie on one line. Consider the lines $ab$, $bc$, $cd$, $da$. They are different, since otherwise three of the points would lie on one line. Two neighbouring ones, for example $ab$ and $bc$, meet only in the common letter $b$. Among any three of the four lines there are two pairs of neighbours, for example $ab,bc$ and $bc,cd$, with different common points $b\ne c$. So the three lines have no common point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.duality
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The conditions (1) and (2) hold in the dual plane.
+  title: The first two conditions
+- id: s2
+  output: There are four lines of which no three pass through one point.
+  title: Four lines
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/Duality.lean
+  declaration: Arche.Lessons.ProjectivePlanes.Duality.certificate
+  scope: Pencils indexed by their vertices are distinct, the two uniqueness axioms exchange roles, and the four
+    cyclic sides form a dual frame.

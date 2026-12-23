@@ -1,0 +1,17 @@
+id: nt.finite-equations.hasse-davenport
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Gauss sums in larger fields
+gist: When the field is extended, the negative Gauss sum is raised to a power.
+body: |-
+  (Hasse and Davenport) Let $F_s\supseteq F$ be the field with $q^s$ elements, let $N(x)=x^{1+q+\cdots+q^{s-1}}$ and $T(x)=x+x^q+\cdots+x^{q^{s-1}}$ be norm and trace from $F_s$ to $F$, and let $\chi\ne\epsilon$ be a multiplicative character of $F$. Let $g_s(\chi)=\sum_{x\in F_s}\chi(N(x))\,\psi(T(x))$. Then
+  $$-g_s(\chi)=\bigl(-g(\chi)\bigr)^s.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.gauss-sums
+  capability: read
+  reason: Know Gauss sums.

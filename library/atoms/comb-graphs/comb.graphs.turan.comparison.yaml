@@ -1,0 +1,24 @@
+id: comb.graphs.turan.comparison
+kind: comparison
+cluster: comb-graphs
+status: draft
+title: Remove, copy or shuffle
+gist: The three proofs use an extreme complete part, an extreme graph and an average.
+body: |-
+  The proof by induction [[comb.graphs.turan.proof-by-induction]] is the shortest one.
+
+  The proof by copying [[comb.graphs.turan.proof-by-copying]] explains why the extreme graph consists of groups. It changes a graph step by step and shows what can be improved.
+
+  The proof by a random order [[comb.graphs.turan.proof-by-random-order]] gives more: a bound on the size of a complete part for given degrees. The average alone gives $\bigl(1-\frac1r\bigr)\frac{n^2}2$. The comparison with a line is needed for the exact number if $r$ does not divide $n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.graphs.turan.proof-by-induction
+- comb.graphs.turan.proof-by-copying
+- comb.graphs.turan.proof-by-random-order
+requires:
+- atom: comb.graphs.turan
+  capability: read
+  reason: Know the largest number of edges.

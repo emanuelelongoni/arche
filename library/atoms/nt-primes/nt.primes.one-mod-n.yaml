@@ -1,0 +1,22 @@
+id: nt.primes.one-mod-n
+kind: statement
+cluster: nt-primes
+status: draft
+title: Infinitely many primes leave the remainder one on division by n
+gist: For the remainder one, a polynomial finds the primes that a progression contains.
+body: Let $n\ge1$ be an integer. There are infinitely many primes $p$ with $p\equiv1\pmod n$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.infinite
+  capability: read
+  reason: It is the case $n=1$.
+relations:
+- relation: generalises
+  target: nt.primes.one-mod-four
+  reason: It is the case $n=4$, where the polynomial is $X^2+1$.
+- relation: generalises
+  target: nt.primes.infinite
+  reason: For $n=1$ the condition on the remainder is empty.

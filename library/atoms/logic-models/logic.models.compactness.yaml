@@ -1,0 +1,18 @@
+id: logic.models.compactness
+kind: statement
+cluster: logic-models
+status: draft
+title: The compactness theorem
+gist: A theory has a model as soon as each finite part of it has one.
+body: |-
+  Let $T$ be a set of sentences such that every finite subset of $T$ has a model. Then $T$ has a model.
+
+  So if a sentence $\varphi$ follows from $T$, it already follows from a finite subset of $T$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know theories and models.

@@ -1,0 +1,32 @@
+id: cat.adjunction.false-monadic.witness
+kind: witness
+cluster: cat-adjunction
+status: draft
+title: Topological spaces
+gist: The monad of topological spaces over sets is trivial, so its algebras have forgotten the topology.
+body: |-
+  Let $G$ send a topological space to its set of points. Its left adjoint sends a set $A$ to $A$ with the discrete topology, because every map from a discrete space is continuous. So $T=GF$ is the identity functor, and $\eta$ and $\mu$ are identities. An algebra is a set $A$ with $a:A\to A$ and $a\eta_A=1$, so $a=1_A$. So $\mathcal C^T$ is the category of sets, and $K=G$.
+
+  But $G$ is not full: the identity map from the real numbers with the usual topology to the real numbers with the discrete topology is not continuous. So $K$ is not an equivalence.
+
+  *What is true*
+
+  For groups, rings, modules and all structures that are defined by operations and equations the functor to sets is monadic. It is also monadic for compact Hausdorff spaces, which is a surprise: there the algebra structure assigns a limit to every ultrafilter.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: cat.adjunction.false-monadic
+requires:
+- atom: cat.adjunction.false-monadic
+  capability: read
+  reason: Test the claim on topological spaces.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Adjunctions/FalseMonadic.lean
+  declaration: Arche.Lessons.Adjunctions.FalseMonadic.notEquivalence
+  scope: The discrete adjunction induces the identity monad, whose algebras identify with sets. The identity from
+    usual to discrete reals cannot lift through the comparison, disproving fullness and equivalence, with the closing
+    examples of monadic functors outside the witness.

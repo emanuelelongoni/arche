@@ -1,0 +1,86 @@
+id: nt.reciprocity.euler-criterion.proof-pairs-with-product-a
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Pairs of classes with product a
+gist: Sort all nonzero classes into pairs with product a, and compare the answer with the case of a equal to one.
+body: |-
+  *The idea*
+
+  Give each nonzero class $x$ the partner $a/x$. If $a$ is not a square, no class is its own partner, and the product of all classes is a power of $a$. If $a$ is a square, the two roots of $a$ remain alone, and this changes the sign.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$ and work in the field $\mathbb Z/p$. Let $W$ be the product of all $p-1$ nonzero classes. For $a\ne0$ the map $x\mapsto a/x$ of the nonzero classes is its own inverse, and $x$ is fixed exactly if $x^2=a$.
+
+  *Step 1.* If $a$ is a nonresidue, then $W=a^h$. No class is fixed, so the $p-1$ classes form $h$ pairs, and each pair has product $a$.
+
+  *Step 2.* If $a$ is a residue, then $W=-a^h$. Let $a=b^2$. The fixed classes are $b$ and $-b$, and they are different [[nt.reciprocity.half]]. Their product is $-b^2=-a$. The other $p-3$ classes form $h-1$ pairs with product $a$. So $W=-a\cdot a^{h-1}=-a^h$.
+
+  *Step 3.* We have $W=-1$. The class $1$ is a residue, and the second step with $a=1$ gives $W=-1$, because $1^h=1$.
+
+  *Step 4.* For every integer $a$, the power $a^h$ is congruent to the symbol $\bigl(\frac ap\bigr)$ modulo $p$. By the first three steps $a^h=W=-1$ for a nonresidue, and $a^h=-W=1$ for a residue. If $p$ divides $a$, both the power and the symbol are $0$, since $h\ge1$. $\blacksquare$
+
+  *Remarks*
+
+  The third step is Wilson's theorem [[grp.foundations.wilson-theorem]]. It appears here as the case $a=1$ of the argument.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.euler-criterion
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that a nonzero square has exactly two roots, $b$ and $-b$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $a$ is a nonresidue, then $W=a^h$.
+  title: A nonresidue has only true pairs
+- id: s2
+  output: If $a$ is a residue, then $W=-a^h$.
+  title: A residue leaves two classes over
+- id: s3
+  output: We have $W=-1$.
+  title: The product of all classes
+  after:
+  - s2
+- id: s4
+  output: For every integer $a$, the power $a^h$ is congruent to the symbol $\bigl(\frac ap\bigr)$ modulo $p$.
+  title: Compare
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p$ is odd.
+  used_in:
+  - s2
+  - s4
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The map $x\mapsto a/x$ is its own inverse, and its fixed points are the roots of $a$.
+  span:
+  - s1
+  - s2
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product of all nonzero classes does not depend on $a$.
+  span:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Reciprocity/Squares.lean
+  declaration: Arche.Lessons.Reciprocity.Squares.byProducts
+  scope: Pairs nonzero classes by division into a and separates the two fixed roots when a is a square. Specializing
+    to one evaluates the full product and yields Euler’s congruence, including zero.

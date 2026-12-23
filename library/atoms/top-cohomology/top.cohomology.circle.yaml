@@ -1,0 +1,22 @@
+id: top.cohomology.circle
+kind: statement
+cluster: top-cohomology
+status: draft
+title: Classes of degree one are maps to the circle
+gist: Integral classes of degree one describe the continuous maps to a circle up to deformation.
+body: |-
+  Let $K$ be a finite simplicial complex and $S^1=\mathbb R/\mathbb Z$. For a continuous $f:|K|\to S^1$ choose real numbers $g(v)$ for the vertices with $f(v)=g(v)+\mathbb Z$. For an edge $[u,v]$ let $\tilde f$ be a continuous real function on it with $f=\tilde f+\mathbb Z$, and
+  $$a[u,v]=\bigl(\tilde f(v)-\tilde f(u)\bigr)-\bigl(g(v)-g(u)\bigr)\in\mathbb Z.$$
+  Then $a$ is a cocycle, and $f\mapsto$ class of $a$ is a bijection between the homotopy classes of continuous maps $|K|\to S^1$ and $H^1(K;\mathbb Z)$. Sums of maps correspond to sums of classes.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cochains
+  capability: read
+  reason: Know cocycles of degree one.
+relations:
+- relation: generalises
+  target: top.loops.degree-homotopy
+  reason: For the circle itself one gets the degree.

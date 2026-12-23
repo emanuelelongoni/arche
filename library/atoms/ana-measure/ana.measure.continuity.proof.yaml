@@ -1,0 +1,51 @@
+id: ana.measure.continuity.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Cut into disjoint rings
+gist: The new parts of an increasing sequence are disjoint, so their measures form a convergent series.
+body: |-
+  *The idea*
+
+  Only disjoint unions are covered by the definition. So one makes the sets disjoint.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $B_1=A_1$ and $B_n=A_n\setminus A_{n-1}$. These sets are disjoint, $A_n=B_1\cup\cdots\cup B_n$, and $\bigcup A_n=\bigcup B_n$. So $\mu(\bigcup A_n)=\sum\mu(B_n)=\lim\mu(A_n)$.
+
+  *Step 2.* Part (b) holds. The sets $A_1\setminus A_n$ increase and have the union $A_1\setminus\bigcap A_n$. By (a) $\mu(A_1)-\mu(A_n)\to\mu(A_1)-\mu(\bigcap A_n)$. All numbers are finite.
+
+  *Step 3.* Part (c) holds. Let $C_n=A_1\cup\cdots\cup A_n$. As $C_n$ is the disjoint union of $C_{n-1}$ and a part of $A_n$, we have $\mu(C_n)\le\mu(A_1)+\cdots+\mu(A_n)$. Use (a) for the $C_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.continuity
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Increasing sets
+- id: s2
+  output: Part (b) holds.
+  title: Decreasing sets
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Any sets
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mu(A_1)<\infty$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Continuity.lean
+  declaration: Arche.Lessons.MeasureTheory.Continuity.continuity
+  scope: Disjoint increments give continuity from below, subtraction inside the finite first set gives continuity
+    from above, and finite unions give countable subadditivity. Indices start at zero.

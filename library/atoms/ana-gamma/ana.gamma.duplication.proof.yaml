@@ -1,0 +1,43 @@
+id: ana.gamma.duplication.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Three properties again
+gist: The product of the two halves has the properties that belong only to the Gamma function.
+body: |-
+  *The idea*
+
+  Going from $x$ to $x+1$ exchanges $\frac x2$ and $\frac{x+1}2$, up to a step of $1$.
+
+  *The argument*
+
+  *Step 1.* The function $f(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma\bigl(\frac x2\bigr)\Gamma\bigl(\frac{x+1}2\bigr)$ is $\Gamma(x)$. Its logarithm is convex, as a sum of convex functions. As $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$, $f(1)=1$. Further
+  $$f(x+1)=\frac{2^x}{\sqrt\pi}\Gamma\Bigl(\frac{x+1}2\Bigr)\Gamma\Bigl(\frac x2+1\Bigr)=2\cdot\frac x2f(x)=xf(x).$$
+  Use [[ana.gamma.bohr-mollerup]], and write $2x$ in place of $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.duplication
+requires:
+- atom: ana.gamma.bohr-mollerup
+  capability: apply
+  reason: Identify a function by its properties.
+- atom: ana.integral.gaussian.proof-by-the-reflection-formula
+  capability: apply
+  reason: Know the value at one half.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f(x)=\frac{2^{x-1}}{\sqrt\pi}\Gamma\bigl(\frac x2\bigr)\Gamma\bigl(\frac{x+1}2\bigr)$ is
+    $\Gamma(x)$.
+  title: The three properties
+lean:
+  path: lean/Arche/Lessons/GammaFunction/Duplication.lean
+  declaration: Arche.Lessons.GammaFunction.Duplication.duplication
+  scope: Proves log convexity, normalization and recurrence for the product at the two half arguments, applies Bohr–Mollerup
+    and substitutes twice the argument. Uses the cited Gamma value at one half.

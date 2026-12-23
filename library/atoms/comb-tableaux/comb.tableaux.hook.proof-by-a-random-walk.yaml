@@ -1,0 +1,54 @@
+id: comb.tableaux.hook.proof-by-a-random-walk
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Walk along hooks
+gist: A random walk through the diagram ends in each corner with exactly the probability that the formula demands.
+body: |-
+  *The idea*
+
+  This is the proof of Greene, Nijenhuis and Wilf. One wants to choose the corner for the number $n$ with the right probability. A walk that jumps inside hooks does this.
+
+  *The argument*
+
+  Let $F(\lambda)=n!/\prod_bh(b)$, and let $h_{ab}$ be the size of the hook of the box in row $a$ and column $b$. A *corner* is a box whose hook has size $1$. Choose a box, all with the same probability. As long as the box is not a corner, choose one of the other $h_{ab}-1$ boxes of its hook with equal probabilities and go there.
+
+  *Step 1.* It is enough to show that the walk ends in the corner $(\alpha,\beta)$ with the probability $F(\mu)/F(\lambda)$, where $\mu$ is $\lambda$ without this corner. The walk ends in some corner. So then $\sum_{\mu\lessdot\lambda}F(\mu)=F(\lambda)$ for $n\ge1$. The numbers $f^\lambda$ satisfy the same recursion, and $F(\varnothing)=f^\varnothing=1$. If one removes the corner, only the hooks of the boxes in its row and its column change. They become smaller by $1$. So
+  $$\frac{F(\mu)}{F(\lambda)}=\frac1n\prod_{i<\alpha}\frac{h_{i\beta}}{h_{i\beta}-1}\prod_{j<\beta}\frac{h_{\alpha j}}{h_{\alpha j}-1}.$$
+
+  *Step 2.* Let $I\subseteq\{1,\ldots,\alpha\}$ and $J\subseteq\{1,\ldots,\beta\}$ contain $\alpha$ and $\beta$, and let $a$ and $b$ be their smallest elements. A walk that starts in $(a,b)$ visits exactly the rows in $I$ and the columns in $J$ and ends in $(\alpha,\beta)$ with the probability
+  $$p(I,J)=\prod_{i\in I,\,i\ne\alpha}\frac1{h_{i\beta}-1}\prod_{j\in J,\,j\ne\beta}\frac1{h_{\alpha j}-1}.$$
+  Use induction on $|I|+|J|$. For $I=\{\alpha\}$ and $J=\{\beta\}$ the probability is $1$. If $a=\alpha$ and $b\ne\beta$, the walk must go to the next column in $J$, with the probability $1/(h_{\alpha b}-1)$. The case $b=\beta$ is the same. Let $a\ne\alpha$ and $b\ne\beta$. The first jump goes to the next row in $I$ or to the next column in $J$. So the probability is
+  $$\frac{p(I\setminus\{a\},J)+p(I,J\setminus\{b\})}{h_{ab}-1}=\frac{(h_{a\beta}-1)+(h_{\alpha b}-1)}{h_{ab}-1}\,p(I,J),$$
+  where $p$ on the right means the product in the claim. The fraction is $1$: since $(\alpha,\beta)$ is a corner, row $\alpha$ ends in column $\beta$, and column $\beta$ ends in row $\alpha$. So $h_{a\beta}+h_{\alpha b}=h_{ab}+1$, if one counts the boxes to the right and below.
+
+  *Step 3.* The walk ends in $(\alpha,\beta)$ with the probability in the first step. Each starting box has the probability $\frac1n$. Add $\frac1np(I,J)$ over all $I$ and $J$. The sum is a product with the factor $1+\frac1{h_{i\beta}-1}$ for each $i<\alpha$ and $1+\frac1{h_{\alpha j}-1}$ for each $j<\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.hook
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: Compute with probabilities of paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show that the walk ends in the corner $(\alpha,\beta)$ with the probability $F(\mu)/F(\lambda)$,
+    where $\mu$ is $\lambda$ without this corner.
+  title: What has to be shown
+- id: s2
+  output: Let $I\subseteq\{1,\ldots,\alpha\}$ and $J\subseteq\{1,\ldots,\beta\}$ contain $\alpha$ and $\beta$, and
+    let $a$ and $b$ be their smallest elements.
+  title: The probability of a walk
+- id: s3
+  output: The walk ends in $(\alpha,\beta)$ with the probability in the first step.
+  title: Add the probabilities
+  after:
+  - s1
+  - s2

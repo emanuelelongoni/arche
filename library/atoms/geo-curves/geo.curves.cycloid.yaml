@@ -1,0 +1,18 @@
+id: geo.curves.cycloid
+kind: statement
+cluster: geo-curves
+status: draft
+title: The curve of equal times
+gist: On an inverted cycloid a bead slides to the lowest point in the same time from every starting point.
+body: |-
+  Let $r,g>0$. The curve $x=r(\varphi+\sin\varphi)$, $y=r(1-\cos\varphi)$ for $-\pi\le\varphi\le\pi$ is an arch of a cycloid with the lowest point at $\varphi=0$. A bead moves on it without friction under gravity. Let $s(t)$ be its arc length from the lowest point at the time $t$, with a sign, and let the motion be given by $s''=-g\frac{dy}{ds}$. Then $y=\frac{s^2}{8r}$ and
+  $$s''=-\frac g{4r}\,s.$$
+  If the bead is at rest at the start, at any point different from the lowest one, it reaches the lowest point after the time $\pi\sqrt{\frac rg}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: Know what arc length is.

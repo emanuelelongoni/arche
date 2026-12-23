@@ -1,0 +1,35 @@
+id: fld.galois.false-tower.witness
+kind: witness
+cluster: fld-galois
+status: draft
+title: The fourth root of two
+gist: Two quadratic steps lead to a real field that lacks two of the four roots.
+body: |-
+  Let $K=\mathbb Q$, $M=\mathbb Q(\sqrt2)$ and $L=\mathbb Q(\sqrt[4]2)$. Then $M$ is the splitting field of $x^2-2$ over $K$, and $L$ is the splitting field of $x^2-\sqrt2$ over $M$. So both extensions are Galois of degree $2$.
+
+  The minimal polynomial of $\sqrt[4]2$ over $\mathbb Q$ is $x^4-2$, which is irreducible by [[ring.reduction.eisenstein]]. It also has the root $i\sqrt[4]2$. But $L$ consists of real numbers. So $L/K$ is not Galois. It has only two automorphisms.
+
+  *What is true*
+
+  If $L/K$ is Galois, then $L/M$ is Galois for every field between $K$ and $L$, but $M/K$ need not be. In the correspondence this is the fact that a normal subgroup of a normal subgroup need not be normal.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: fld.galois.false-tower
+requires:
+- atom: fld.galois.false-tower
+  capability: read
+  reason: Test the claim on two quadratic extensions.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Find the minimal polynomial.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Galois/FalseTower.lean
+  declaration: Arche.Lessons.Galois.FalseTower.witness
+  scope: The real fourth root and its square give quadratic Galois splitting fields at both steps. Eisenstein and
+    the missing imaginary root rule out normality over the rationals, and counting the two real conjugates gives
+    exactly two automorphisms.

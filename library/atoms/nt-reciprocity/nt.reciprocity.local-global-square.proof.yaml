@@ -1,0 +1,86 @@
+id: nt.reciprocity.local-global-square.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: A modulus that sees the failure
+gist: Reciprocity lets one prescribe the symbols of all prime factors at once, so that exactly one of them is minus
+  one.
+body: |-
+  *The idea*
+
+  Suppose that $a$ is not a square. It is enough to find an odd number $n$ whose Jacobi symbol $\bigl(\frac an\bigr)$ is $-1$, because then one of its prime factors has the symbol $-1$ too. By reciprocity the symbols of the prime factors of $a$ depend only on remainders of $n$. These remainders can be chosen freely, and they are chosen so that all symbols but one are $1$.
+
+  *The argument*
+
+  Let $a$ be an integer that is not a square. We find a prime modulo which $a$ is not a square. In particular $a\ne0$. Let $r_1,\ldots,r_t$ be the different odd primes that divide $a$, where $t\ge0$.
+
+  *Step 1.* We can write $a=s^2d$ with an integer $s\ge1$ and an integer $d\ne1$ that is not divisible by the square of a prime. Take for $s^2$ the largest square that divides $a$. If $d$ were divisible by $r^2$ for a prime $r$, then $(rs)^2$ would be a larger one. If $d$ were $1$, then $a$ would be a square.
+
+  *Step 2.* If $d$ has an odd prime factor, there is an odd positive integer $n$, coprime to $a$, with $\bigl(\frac dn\bigr)=-1$. Let $r_1$ be such a factor, and let $c$ be a nonresidue modulo $r_1$ [[nt.reciprocity.half]]. By [[grp.products.crt-congruences]] there is a positive integer $n$ with
+  $$n\equiv1\pmod8,\qquad n\equiv c\pmod{r_1},\qquad n\equiv1\pmod{r_i}\ \text{ for }2\le i\le t.$$
+  It is odd and coprime to $a$. Since $n\equiv1\pmod8$, we have $\bigl(\frac{-1}n\bigr)=\bigl(\frac2n\bigr)=1$, and $\bigl(\frac{r_i}n\bigr)=\bigl(\frac n{r_i}\bigr)$ for every $i$ by [[nt.reciprocity.jacobi]]. This is $\bigl(\frac c{r_1}\bigr)=-1$ for $i=1$, and $1$ for the other $i$. The number $d$ is the product of a sign, perhaps the factor $2$, and some of the $r_i$, each taken once. The factor $r_1$ occurs. So $\bigl(\frac dn\bigr)=-1$.
+
+  *Step 3.* If $d$ has no odd prime factor, there is also an odd positive integer $n$, coprime to $a$, with $\bigl(\frac dn\bigr)=-1$. Then $d$ is $-1$, $2$ or $-2$. By [[grp.products.crt-congruences]] there is a positive integer $n$ with $n\equiv1\pmod{r_i}$ for all $i$, and with $n\equiv3\pmod8$ if $d=-1$, and $n\equiv5\pmod8$ if $d=\pm2$. By [[nt.reciprocity.jacobi]], $\bigl(\frac{-1}n\bigr)=-1$ if $n\equiv3\pmod8$. If $n\equiv5\pmod8$, then $\bigl(\frac{-1}n\bigr)=1$ and $\bigl(\frac2n\bigr)=-1$, so $\bigl(\frac{\pm2}n\bigr)=-1$.
+
+  *Step 4.* There is a prime $p$ modulo which $a$ is not a square. Take $n$ from the second or the third step. Since $n$ is coprime to $a$, it is coprime to $s$, and $\bigl(\frac an\bigr)=\bigl(\frac sn\bigr)^2\bigl(\frac dn\bigr)=-1$. The symbol is the product of the Legendre symbols $\bigl(\frac ap\bigr)$ over the prime factors $p$ of $n$ [[nt.reciprocity.jacobi-symbol]]. So one of them is $-1$, and $a$ is not a square modulo this $p$. Hence an integer that is a square modulo every prime is a square. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no theorem about primes in arithmetic progressions, because the modulus $n$ need not be a prime. The primes in any given finite set can be avoided: require in addition that $n$ is $1$ modulo each odd prime of the set that does not divide $a$. The $n$ of the proof is already coprime to $2$ and to the primes that divide $a$. So an integer that is a square modulo all primes with finitely many exceptions is already a square.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.local-global-square
+requires:
+- atom: nt.reciprocity.jacobi
+  capability: apply
+  reason: Compute the symbols of $-1$, $2$ and the odd prime factors from the class of $n$.
+- atom: nt.reciprocity.jacobi-symbol
+  capability: apply
+  reason: Pass from a symbol modulo $n$ to a prime factor of $n$.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Find an integer $n$ with prescribed remainders.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that a nonresidue modulo an odd prime exists.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We can write $a=s^2d$ with an integer $s\ge1$ and an integer $d\ne1$ that is not divisible by the square
+    of a prime.
+  title: Split off a square
+- id: s2
+  output: If $d$ has an odd prime factor, there is an odd positive integer $n$, coprime to $a$, with $\bigl(\frac
+    dn\bigr)=-1$.
+  title: An odd prime factor in the squarefree part
+  after:
+  - s1
+- id: s3
+  output: If $d$ has no odd prime factor, there is also an odd positive integer $n$, coprime to $a$, with $\bigl(\frac
+    dn\bigr)=-1$.
+  title: No odd prime factor in the squarefree part
+  after:
+  - s1
+- id: s4
+  output: There is a prime $p$ modulo which $a$ is not a square.
+  title: A prime that sees the failure
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $a$ is a square modulo every prime.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Reciprocity/LocalGlobal.lean
+  declaration: Arche.Lessons.Reciprocity.LocalGlobal.localGlobal
+  scope: Both directions for integer squares follow from the largest square divisor and the two CRT constructions
+    in obstruction. The finite-exception argument retains the selected nonresidue at the distinguished odd prime.

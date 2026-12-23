@@ -1,0 +1,57 @@
+id: nt.units.integers.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: The trace is a good pairing
+gist: The matrix of all conjugates of a basis has a nonzero determinant, and its square is the discriminant.
+body: |-
+  *The idea*
+
+  Let $\tau_1,\ldots,\tau_n$ be all homomorphisms $K\to\mathbb C$. Then $\operatorname{tr}(\alpha)=\sum\tau_k(\alpha)$. So $\operatorname{tr}(\omega_i\omega_j)$ is the entry of the product of the matrix $(\tau_k(\omega_i))$ with its transpose.
+
+  *The argument*
+
+  *Step 1.* For a basis $\omega_1,\ldots,\omega_n$ of $K$ over $\mathbb Q$ we have $\det(\operatorname{tr}(\omega_i\omega_j))=\det(\tau_k(\omega_i))^2\ne0$. The equation was explained above. Let $K=\mathbb Q(\theta)$. For the basis $1,\theta,\ldots,\theta^{n-1}$ the determinant $\det(\tau_k(\theta^i))$ is that of Vandermonde. It is not $0$, as the $\tau_k(\theta)$ are different. Another basis multiplies it by the determinant of a rational matrix.
+
+  *Step 2.* Part (a) holds. By [[ring.valuations.extension]] $\mathcal O$ is a finitely generated $\mathbb Z$-module. It has no torsion, so it is free. Every element of $K$ has a multiple in $\mathcal O$, so the rank is $n$. The traces of integral elements are integers. Two bases of $\mathcal O$ differ by an integer matrix with the determinant $\pm1$.
+
+  *Step 3.* Part (b) holds. The determinant of the real coordinates of the images of $\omega_1,\ldots,\omega_n$ arises from $\det(\tau_k(\omega_i))$ by replacing each pair of rows $\sigma,\bar\sigma$ by $\operatorname{Re}\sigma,\operatorname{Im}\sigma$. This divides the determinant by $-2i$ each time. So its absolute value is $2^{-r_2}\sqrt{|d|}$.
+
+  *Step 4.* Part (c) holds. If $\alpha\ne0$ is in $I$, then $N(\alpha)\in I$, since $\frac{N(\alpha)}\alpha$ is integral and in $K$. So $I$ contains $m\mathcal O$ for some $m\ge1$, and $\mathcal O/I$ is finite. The covolume of a subgroup is multiplied by its index. Multiplication by $\alpha$ is a linear map of $\mathbb R^{r_1}\times\mathbb C^{r_2}$ whose determinant has the absolute value $\prod|\sigma_i(\alpha)|^{e_i}=|N(\alpha)|$, with $e_i=1$ for $i\le r_1$ and $e_i=2$ otherwise. So $N((\alpha))=|N(\alpha)|$. For the product it is enough to show $|I/IQ|=|\mathcal O/Q|$ for a prime ideal $Q\ne0$. As there is no ideal strictly between $IQ$ and $I$, the vector space $I/IQ$ over the field $\mathcal O/Q$ has dimension $1$. Finally $N(I)=m$ implies $m\mathcal O\subseteq I$, and $\mathcal O/m\mathcal O$ is finite. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.integers
+requires:
+- atom: ring.valuations.extension
+  capability: apply
+  reason: Obtain a finitely generated module and factor ideals.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compare the covolume of a lattice with that of a smaller lattice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a basis $\omega_1,\ldots,\omega_n$ of $K$ over $\mathbb Q$ we have $\det(\operatorname{tr}(\omega_i\omega_j))=\det(\tau_k(\omega_i))^2\ne0$.
+  title: The determinant
+- id: s2
+  output: Part (a) holds.
+  title: A basis
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The covolume
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Ideals
+  after:
+  - s3

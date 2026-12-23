@@ -1,0 +1,23 @@
+id: ana.approx.splines
+kind: statement
+cluster: ana-approximation
+status: draft
+title: The curve that bends least
+gist: Among all smooth functions with given values at some points a function composed of cubic polynomials has the
+  smallest total bending.
+body: |-
+  Let $a=x_0<x_1<\cdots<x_N=b$ and real $y_0,\ldots,y_N$ be given, $N\ge1$. A *natural cubic spline* is a function $s:[a,b]\to\mathbb R$ with a continuous second derivative that is a polynomial of degree at most $3$ on each $[x_{i-1},x_i]$ and has $s''(a)=s''(b)=0$.
+
+  (a) There is exactly one natural cubic spline with $s(x_i)=y_i$ for all $i$.
+
+  (b) Every function $g$ with a continuous second derivative and $g(x_i)=y_i$ for all $i$ satisfies
+  $$\int_a^bg''(x)^2\,dx\ge\int_a^bs''(x)^2\,dx,$$
+  with equality only for $g=s$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know partial integration.

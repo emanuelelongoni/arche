@@ -1,0 +1,28 @@
+id: grp.amenable.means
+kind: statement
+cluster: grp-amenable
+status: draft
+title: Three descriptions of amenable groups
+gist: A group has nearly invariant finite sets exactly if it has an invariant measure for all subsets, and exactly
+  if it has no paradox.
+body: |-
+  Let $G$ be a group, acting on itself by multiplication from the left. A *mean* on $G$ is a function $\mu$ from the set of all subsets of $G$ to $[0,1]$ with $\mu(G)=1$, $\mu(A\cup B)=\mu(A)+\mu(B)$ for disjoint $A$ and $B$, and $\mu(gA)=\mu(A)$ for all $g\in G$. The following are equivalent:
+
+  (a) $G$ is amenable, that is, it satisfies the condition of Følner.
+
+  (b) There is a mean on $G$.
+
+  (c) (Tarski) $G$ is not paradoxical.
+
+  If these conditions hold and $G$ acts on a nonempty set $X$, then $X$ is not paradoxical.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.amenable
+  capability: read
+  reason: Know the condition of Følner.
+- atom: grp.amenable.equidecomposable
+  capability: read
+  reason: Know paradoxical sets for a group action.

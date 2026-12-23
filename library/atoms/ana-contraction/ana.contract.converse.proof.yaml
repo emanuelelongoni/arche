@@ -1,0 +1,67 @@
+id: ana.contract.converse.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Jumping ahead along a sequence without a limit
+gist: On a Cauchy sequence without limit, move each term far ahead, where all distances are tiny.
+body: |-
+  *The idea*
+
+  Let $x_1,x_2,\ldots$ be a Cauchy sequence without a limit. Each $x_n$ has a positive distance to all other terms. But the terms far ahead are very close together. So the map that sends $x_n$ to a term far enough ahead is a contraction, and it leaves no term in its place.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b). A closed subset of a complete space is complete. Use [[ana.contract.banach]].
+
+  *Step 2.* If $X$ is not complete, there is a Cauchy sequence of different points $x_1,x_2,\ldots$ whose set $A$ of terms is closed, and for every $n$ there is $\rho_n>0$ with $d(x_n,x_m)\ge\rho_n$ for all $m\ne n$. Take a Cauchy sequence without a limit. It has no convergent subsequence, because a Cauchy sequence converges to the limit of any convergent subsequence. So no point occurs infinitely often, and we can choose a subsequence of different points. If a point $y\in X$ were a limit of terms different from $y$, there would be a subsequence that converges to $y$. So $A$ is closed, and each $x_n$ has a positive distance to the other terms.
+
+  *Step 3.* If $X$ is not complete, there is a contraction $A\to A$ without a fixed point. Choose numbers $k_1<k_2<\cdots$ with $k_n>n$ and $d(x_i,x_j)\le\frac12\rho_n$ for all $i,j\ge k_n$. Let $T(x_n)=x_{k_n}$. For $n<m$ we have $k_m>k_n$, so
+  $$d(Tx_n,Tx_m)\le\tfrac12\rho_n\le\tfrac12d(x_n,x_m).$$
+  Since $k_n\ne n$, there is no fixed point. $\blacksquare$
+
+  *Remarks*
+
+  In (b) all closed subsets are needed. There are spaces that are not complete although every contraction of the whole space has a fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.converse
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the fixed point in a closed subset.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: Complete spaces
+- id: s2
+  output: If $X$ is not complete, there is a Cauchy sequence of different points $x_1,x_2,\ldots$ whose set $A$
+    of terms is closed, and for every $n$ there is $\rho_n>0$ with $d(x_n,x_m)\ge\rho_n$ for all $m\ne n$.
+  title: A sequence that keeps its distance
+- id: s3
+  output: If $X$ is not complete, there is a contraction $A\to A$ without a fixed point.
+  title: A contraction without a fixed point
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is complete, for the first direction.
+  used_in:
+  - s1
+- hypothesis: $X$ is not complete, for the second direction.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Contractions/Converse.lean
+  declaration: Arche.Lessons.Contractions.Converse.converse
+  scope: Banach applies on nonempty closed subsets, and a nonconvergent Cauchy sequence yields a distinct subsequence
+    with closed range and isolated terms. Strictly increasing tail indices give a fixed-point-free contraction of
+    factor one half on that range, proving the equivalence.

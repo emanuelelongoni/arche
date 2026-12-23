@@ -1,0 +1,55 @@
+id: ana.finfourier.characters-basis.proof
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Commuting shifts have a common basis of eigenvectors
+gist: Linear algebra provides the eigenvectors, and each of them turns out to be a character.
+body: |-
+  *The idea*
+
+  The shifts commute, because the group is abelian. So they have common eigenvectors, enough to span all functions. This produces characters without using any knowledge of the structure of $G$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $T_af=\lambda(a)f$ for all $a$, then $f(xa)=\lambda(a)f(x)$. With $x=1$ we get $f(a)=\lambda(a)f(1)$, so $f=f(1)\lambda$ and $f(1)\ne0$. Further $\lambda(ab)f=T_{ab}f=T_aT_bf=\lambda(a)\lambda(b)f$, so $\lambda$ is a character; its values are not $0$, because $T_a$ is invertible. Conversely $T_a\chi=\chi(a)\chi$ for every character.
+
+  *Step 2.* The characters span $V$. Use the inner product $\sum_xf(x)\overline{g(x)}$ on $V$. The shift $T_a$ only permutes the values of a function, so it preserves the inner product, and its adjoint is $T_a^{-1}$. So the shifts are normal, and they commute with each other. By [[lin.spectral.normal-commuting]] $V$ has a basis of common eigenvectors. By the first step these are multiples of characters.
+
+  *Step 3.* The characters are linearly independent. No two vectors of a basis are multiples of each other. So the basis from the second step consists of multiples of different characters $\chi_1,\ldots,\chi_n$ with $n=|G|$. If there were another character $\chi=\sum c_i\chi_i$, then applying $T_a$ would give $\sum c_i\chi_i(a)\chi_i=\sum c_i\chi(a)\chi_i$ for all $a$. Some $c_i$ is not $0$, and hence $\chi_i(a)=\chi(a)$ for all $a$, a contradiction. So $\chi_1,\ldots,\chi_n$ are all the characters. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.characters-basis
+requires:
+- atom: lin.spectral.normal-commuting
+  capability: apply
+  reason: Find a common basis of eigenvectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Common eigenvectors
+- id: s2
+  output: The characters span $V$.
+  title: Enough of them
+- id: s3
+  output: The characters are linearly independent.
+  title: Independence
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $G$ is finite and abelian.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/Basis.lean
+  declaration: Arche.Lessons.FiniteFourier.Basis.characters
+  scope: For a finite abelian group written additively, common shift eigenvectors are character multiples and the
+    characters form a basis of the stated cardinality. Unitary shifts have invariant orthogonal complements, so
+    simultaneous eigenspaces span, and comparing coordinates excludes further characters.

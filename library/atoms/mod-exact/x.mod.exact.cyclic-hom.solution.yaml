@@ -1,0 +1,46 @@
+id: x.mod.exact.cyclic-hom.solution
+kind: solution
+cluster: mod-exact
+status: draft
+title: Multiplication by m on a cyclic group
+gist: One construction gives the cokernel of a multiplication, and the other its kernel.
+body: |-
+  *The answer*
+
+  Both groups are cyclic of order $d$.
+
+  *The argument*
+
+  *Step 1.* We have $\mathbb Z/m\otimes\mathbb Z/n\cong\mathbb Z/d$. By [[mod.exact.tensor]] it is the cokernel of the multiplication by $m$ on $\mathbb Z\otimes\mathbb Z/n\cong\mathbb Z/n$. This is $\mathbb Z/(m\mathbb Z+n\mathbb Z)=\mathbb Z/d$.
+
+  *Step 2.* We have $\operatorname{Hom}(\mathbb Z/m,\mathbb Z/n)\cong\mathbb Z/d$. By [[mod.exact.hom]] it is the kernel of the multiplication by $m$ on $\operatorname{Hom}(\mathbb Z,\mathbb Z/n)\cong\mathbb Z/n$. The class of $x$ is in the kernel exactly if $n$ divides $mx$, so if $\frac nd$ divides $x$. These classes form a cyclic group with $d$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.mod.exact.cyclic-hom
+requires:
+- atom: mod.exact.tensor
+  capability: apply
+  reason: Compute the tensor product as a cokernel.
+- atom: mod.exact.hom
+  capability: apply
+  reason: Compute the linear maps as a kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mathbb Z/m\otimes\mathbb Z/n\cong\mathbb Z/d$.
+  title: The tensor product
+- id: s2
+  output: We have $\operatorname{Hom}(\mathbb Z/m,\mathbb Z/n)\cong\mathbb Z/d$.
+  title: The linear maps
+lean:
+  path: lean/Arche/Lessons/ExactSequences/CyclicHom.lean
+  declaration: Arche.Lessons.ExactSequences.CyclicHom.compute
+  scope: For positive m and n, the integer presentation gives both groups as cyclic of order gcd(m,n). Tensor right
+    exactness and Bézout compute the quotient, while evaluation and descent identify Hom with the multiples of n
+    divided by the gcd modulo n.

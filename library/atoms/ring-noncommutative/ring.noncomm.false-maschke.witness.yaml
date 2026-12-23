@@ -1,0 +1,32 @@
+id: ring.noncomm.false-maschke.witness
+kind: witness
+cluster: ring-noncommutative
+status: draft
+title: A shear of order two
+gist: In characteristic two a shear generates a group of order two, and its fixed line has no complement.
+body: |-
+  Let $K=\mathbb F_2$, and let the group $G=\{1,g\}$ of order $2$ act on $K^2$ by $g(x,y)=(x+y,y)$. This is an action, because $g^2(x,y)=(x+2y,y)=(x,y)$.
+
+  The line $N=\{(0,0),(1,0)\}$ is a submodule. A complement would be spanned by $(0,1)$ or $(1,1)$. But $g$ exchanges these two vectors. So $N$ has no complement, and $K^2$ is not semisimple.
+
+  *What is true*
+
+  The claim holds exactly if the characteristic of $K$ does not divide $|G|$. If it does, let $s$ be the sum of all group elements. Then $Ks$ is a submodule of $K[G]$ with $s^2=|G|s=0$. If $K[G]=Ks\oplus C$, write $1=\lambda s+c$. Then $s=\lambda s^2+sc=sc\in C$, a contradiction.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.noncomm.false-maschke
+requires:
+- atom: ring.noncomm.false-maschke
+  capability: read
+  reason: Test the claim in characteristic two.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/FalseMaschke.lean
+  declaration: Arche.Lessons.NoncommutativeRings.FalseMaschke.witness
+  scope: The order-two shear over the two-element field exchanges the two vectors outside the fixed line, forcing
+    a nonzero difference in both summands of any proposed splitting. The companion theorem regular proves the bad-characteristic
+    obstruction using the sum of group elements.

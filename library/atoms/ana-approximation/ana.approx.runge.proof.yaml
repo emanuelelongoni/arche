@@ -1,0 +1,60 @@
+id: ana.approx.runge.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: An exact formula for the error
+gist: The error can be written with the values of the node polynomial at x and at i/5, and near the end of the interval
+  the first one is much larger.
+body: |-
+  *The idea*
+
+  The function $\frac1{x^2+\alpha^2}$ with $\alpha=\frac15$ has poles at $\pm i\alpha$. These lie close to the interval, though not on it.
+
+  *The argument*
+
+  The nodes are $\pm x_j$ with $x_j=(2j-1)h$ for $1\le j\le m$. Let $\omega(x)=\prod_j(x^2-x_j^2)$. As $f(x)=\frac{\alpha^2}{x^2+\alpha^2}$, it is enough to study $g(x)=\frac1{x^2+\alpha^2}$.
+
+  *Step 1.* The error for $g$ is $\dfrac{\omega(x)}{\omega(i\alpha)(x^2+\alpha^2)}$. The polynomial $1-\frac{\omega(x)}{\omega(i\alpha)}$ is $0$ at $i\alpha$ and at $-i\alpha$, since $\omega$ is even. So $\frac1{x^2+\alpha^2}\bigl(1-\frac{\omega(x)}{\omega(i\alpha)}\bigr)$ is a polynomial. Its degree is $2m-2$, and at the nodes it is equal to $g$. So it is the interpolating polynomial.
+
+  *Step 2.* For $x=(2m-2)h$ we have $|\omega(x)|\ge\frac1{(2m-1)^2}\Bigl(\frac{4m-4}{e(2m-1)}\Bigr)^{2m-2}$. We have $x+x_j=(2m+2j-3)h$. And $|x-x_j|$ is $h$ for $j=m$ and $(2(m-j)-1)h$ for $j<m$. So $|\omega(x)|=h^{2m}\cdot1\cdot3\cdot5\cdots(4m-3)$. This product of odd numbers is at least $2\cdot4\cdots(4m-4)=2^{2m-2}(2m-2)!$. And $k!\ge\bigl(\frac ke\bigr)^k$.
+
+  *Step 3.* We have $|\omega(i\alpha)|\le\Bigl(\frac{2m+1}{3(2m-1)}+\alpha^2\Bigr)^m$. This number is $\prod_j(x_j^2+\alpha^2)$. By the inequality between the geometric and the arithmetic mean it is at most the $m$-th power of $\alpha^2+\frac1m\sum x_j^2$, and $\sum_{j=1}^m(2j-1)^2=\frac{m(4m^2-1)}3$.
+
+  *Step 4.* The errors tend to infinity. For large $m$ the base in the third step is less than $0.4$, because $\frac13+\frac1{25}<0.38$. In the second step $\frac{4m-4}{e(2m-1)}\to\frac2e$, and $\frac4{e^2}>0.54$. So for large $m$ we have $|\omega(x)|\ge\frac{0.5^{m-1}}{(2m-1)^2}$. So the error of $g$ at $x$ is at least $\frac1{2(2m-1)^2}\bigl(\frac{0.5}{0.4}\bigr)^{m-1}$ for large $m$, since $|\omega(i\alpha)|\,(x^2+\alpha^2)\le0.4^m\cdot1.04$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.runge
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Know that the interpolating polynomial is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The error for $g$ is $\dfrac{\omega(x)}{\omega(i\alpha)(x^2+\alpha^2)}$.
+  title: The error
+- id: s2
+  output: For $x=(2m-2)h$ we have $|\omega(x)|\ge\frac1{(2m-1)^2}\Bigl(\frac{4m-4}{e(2m-1)}\Bigr)^{2m-2}$.
+  title: The value near the end
+- id: s3
+  output: We have $|\omega(i\alpha)|\le\Bigl(\frac{2m+1}{3(2m-1)}+\alpha^2\Bigr)^m$.
+  title: The value at i/5
+- id: s4
+  output: The errors tend to infinity.
+  title: The quotient
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Approximation/Runge.lean
+  declaration: Arche.Lessons.Approximation.Runge.runge
+  scope: The maximum interpolation error on the interval tends to infinity for the signed odd grid, using division
+    in the squared variable at −1/25, the odd product and factorial bound, and the arithmetic mean bound proved
+    via the exponential inequality. The estimates use an explicit eventual cutoff.

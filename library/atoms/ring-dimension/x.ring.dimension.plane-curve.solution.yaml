@@ -1,0 +1,34 @@
+id: x.ring.dimension.plane-curve.solution
+kind: solution
+cluster: ring-dimension
+status: draft
+title: Subtract the multiples of the equation
+gist: The forms of degree k divisible by the equation correspond to the forms of degree k minus e.
+body: |-
+  *The answer*
+
+  $p_A(k)=ek+\dfrac{e(3-e)}2$, and equality holds for $k\ge e-2$, $k\ge0$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. Multiplication by $f$ is injective. So $\dim A_k=\dim S_k-\dim S_{k-e}$. We have $\dim S_k=\binom{k+2}2=\frac{(k+1)(k+2)}2$ for $k\ge0$. This polynomial is $0$ for $k=-1$ and $k=-2$, where $S_k=0$. So for $k\ge e-2$, $k\ge0$
+  $$\dim A_k=\frac{(k+1)(k+2)-(k-e+1)(k-e+2)}2=ek+\frac{e(3-e)}2.$$
+  The degree is $1=\dim A-1$, and the highest coefficient is the degree $e$ of the curve. For $0\le k<e-2$ the polynomial $\binom{k-e+2}2$ is positive, although $S_{k-e}=0$, so equality fails. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.dimension.plane-curve
+requires:
+- atom: ring.dimension.hilbert
+  capability: apply
+  reason: Count forms of a given degree.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: The count

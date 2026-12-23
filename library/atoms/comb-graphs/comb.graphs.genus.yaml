@@ -1,0 +1,22 @@
+id: comb.graphs.genus
+kind: statement
+cluster: comb-graphs
+status: draft
+title: The genus of a map
+gist: The number V − E + F of a map is at most two, and it is always even.
+body: |-
+  (a) Let $\sigma$ and $\alpha$ be permutations of a set with $n\ge1$ elements such that every element can be reached from every other one by applying $\sigma$ and $\alpha$. Let $z(\pi)$ be the number of cycles of a permutation $\pi$, fixed points included. Then
+  $$z(\sigma)+z(\alpha)+z(\sigma\alpha)\le n+2,$$
+  and the difference of the two sides is even.
+
+  (b) For every map there is an integer $g\ge0$ with $V-E+F=2-2g$.
+
+  The number $g$ is the *genus* of the map.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.maps
+  capability: read
+  reason: Know vertices, edges and faces of a map.

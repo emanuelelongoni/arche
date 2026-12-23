@@ -1,0 +1,42 @@
+id: ana.distributions.weyl.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Averages that do not change
+gist: The averages of the distribution are harmonic, so averaging them again changes nothing, and all of them agree.
+body: |-
+  *The idea*
+
+  Choose $\rho$ in [[ana.distributions.smoothing]] such that it depends only on $|x|$.
+
+  *The argument*
+
+  *Step 1.* $T_\varepsilon=T_\eta$ on $U_{\varepsilon+\eta}$. We have $\Delta T_\varepsilon=(\Delta T)_\varepsilon=0$. So $T_\varepsilon$ is harmonic on $U_\varepsilon$. The mean of a harmonic function over a sphere is its value at the centre. As $\rho$ depends only on $|x|$ and has the integral $1$, $(T_\varepsilon)_\eta=T_\varepsilon$ on $U_{\varepsilon+\eta}$. In the same way $(T_\eta)_\varepsilon=T_\eta$. Both double averages are equal.
+
+  *Step 2.* There is a harmonic function $h$ with $T=T_h$. For $x\in U$ let $h(x)=T_\varepsilon(x)$ for all $\varepsilon$ with $x\in U_{2\varepsilon}$. By the first step this does not depend on $\varepsilon$: for $\eta\le\varepsilon$ we have $x\in U_{\varepsilon+\eta}$. Near $x$ the function $h$ agrees with one $T_\varepsilon$, so it is harmonic. For $\varphi\in\mathcal D(U)$ and small $\varepsilon$ we have $\int h\varphi=\int T_\varepsilon\varphi$. For $\varepsilon\to0$ this tends to $T(\varphi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.weyl
+requires:
+- atom: ana.distributions.smoothing
+  capability: apply
+  reason: Average twice in both orders.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Know that averages of a harmonic function over balls do not change it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T_\varepsilon=T_\eta$ on $U_{\varepsilon+\eta}$.
+  title: The averages agree
+- id: s2
+  output: There is a harmonic function $h$ with $T=T_h$.
+  title: The limit
+  after:
+  - s1

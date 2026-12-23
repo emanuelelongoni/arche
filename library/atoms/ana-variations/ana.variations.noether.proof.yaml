@@ -1,0 +1,40 @@
+id: ana.variations.noether.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Differentiate the symmetry
+gist: The derivative of the symmetry condition is exactly the derivative of the conserved quantity.
+body: |-
+  *The idea*
+
+  Move the curve by the symmetry. Its integrand does not change at all.
+
+  *The argument*
+
+  *Step 1.* The quantity is constant. Let $y_s(t)=R_s(x(t))$. Then $y_s'=DR_s(x)x'$, and $L(t,y_s,y_s')$ does not depend on $s$. The derivative of $y_s$ in $s$ at $0$ is $Y(x(t))$, and that of $y_s'$ is $\frac d{dt}Y(x(t))$, because the mixed second derivatives can be exchanged. So $0=\langle L_x,Y\rangle+\langle L_v,\frac d{dt}Y\rangle$. As $L_x=\frac d{dt}L_v$, the right side is $\frac d{dt}\langle L_v,Y\rangle$. $\blacksquare$
+
+  *Remarks*
+
+  Let $L=\sum\frac{m_i}2|v_i|^2-V$ for several mass points in space. If $V$ does not change when all points are translated, the total momentum is conserved. If $V$ does not change under rotations, the total angular momentum is conserved.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.noether
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The quantity is constant.
+  title: One computation
+lean:
+  path: lean/Arche/Lessons/Variations/Noether.lean
+  declaration: Arche.Lessons.Variations.Noether.conservation
+  scope: The derivative of the transformed velocity is computed by symmetry of the second Fréchet derivative, then
+    stationarity and the product rule give constant momentum paired with the generator. The translation and rotation
+    remarks are not separately instantiated.

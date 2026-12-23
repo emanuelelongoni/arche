@@ -1,0 +1,32 @@
+id: ana.measure.false-egorov.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: A bump that moves to infinity
+gist: An interval of length one that wanders off cannot be covered from some time on by a set of smaller length.
+body: |-
+  Let $f_n$ be $1$ on $[n,n+1]$ and $0$ elsewhere. Then $f_n(x)\to0$ for every $x$. If the convergence were uniform on $\mathbb R\setminus B$, then for some $n$ the function $f_n$ would be smaller than $1$ on $\mathbb R\setminus B$. So $[n,n+1]\subseteq B$ and $|B|\ge1$.
+
+  *What is true*
+
+  On a set of finite measure the claim holds [[ana.measure.egorov]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-egorov
+requires:
+- atom: ana.measure.false-egorov
+  capability: read
+  reason: Test the claim on moving intervals.
+- atom: ana.measure.egorov
+  capability: read
+  reason: Compare with the theorem for finite measures.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/RefutedLimits.lean
+  declaration: Arche.Lessons.MeasureTheory.RefutedLimits.escaping
+  scope: The moving unit-interval indicators converge pointwise to zero. Uniform convergence outside any set forces
+    it to contain an entire unit interval and hence have measure at least one.

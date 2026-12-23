@@ -1,0 +1,21 @@
+id: ana.fourier.uniform-boundedness.comparison
+kind: comparison
+cluster: ana-fourier
+status: draft
+title: A thick set or a constructed vector
+gist: One proof finds a good ball, and the other builds a vector on which everything goes wrong.
+body: |-
+  The proof by Baire's theorem [[ana.fourier.uniform-boundedness.proof-by-baire]] is short, and it says more. If the norms are not bounded, the vectors with bounded values form a countable union of closed sets without inner points. So "most" vectors are bad.
+
+  The proof by a gliding hump [[ana.fourier.uniform-boundedness.proof-by-a-gliding-hump]] needs no other theorem. This version is due to Sokal. It produces one bad vector as an explicit series, once the operators are given.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.fourier.uniform-boundedness.proof-by-baire
+- ana.fourier.uniform-boundedness.proof-by-a-gliding-hump
+requires:
+- atom: ana.fourier.uniform-boundedness
+  capability: read
+  reason: Know the claim on families of operators.

@@ -1,0 +1,24 @@
+id: ana.deriv.mean-value
+kind: statement
+cluster: ana-derivative
+status: draft
+title: The mean value theorem
+gist: At some moment the speed equals the average speed.
+body: |-
+  Let $a<b$, let $f:[a,b]\to\mathbb R$ be continuous, and differentiable at all $x$ with $a<x<b$.
+
+  (a) There is $x$ with $a<x<b$ and $f(b)-f(a)=f'(x)(b-a)$.
+
+  (b) If $g$ satisfies the same conditions, there is $x$ with $a<x<b$ and $\bigl(f(b)-f(a)\bigr)g'(x)=\bigl(g(b)-g(a)\bigr)f'(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.rolle
+  capability: read
+  reason: Know the case of equal heights at the ends.
+relations:
+- relation: generalises
+  target: ana.deriv.rolle
+  reason: There the two ends have the same height.

@@ -1,0 +1,23 @@
+id: x.nt.equidistribution.golden
+kind: problem
+cluster: nt-equidistribution
+status: draft
+title: How evenly are the multiples of a badly approximable number spread?
+gist: Bound the discrepancy of multiples of a number that has no good rational approximations.
+body: Let $\alpha$ be a real number and $\kappa>0$ with $|h\alpha-m|\ge\frac\kappa h$ for all integers $h\ge1$ and
+  $m$. The number $\frac{1+\sqrt5}2$ has this property. Show that there is a constant $C$ such that the discrepancy
+  of the fractional parts of $\alpha,2\alpha,\ldots,N\alpha$ is at most $\frac C{\sqrt N}$ for all $N\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.equidistribution.koksma
+  capability: read
+  reason: Know the discrepancy.
+exercises:
+- atom: nt.equidistribution.erdos-turan
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

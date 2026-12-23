@@ -1,0 +1,61 @@
+id: x.nt.reciprocity.seven-mod-eight.solution
+kind: solution
+cluster: nt-reciprocity
+status: draft
+title: Not all divisors can be one modulo eight
+gist: The prime divisors lie in two classes modulo eight, and a number in the second class needs a divisor in it.
+body: |-
+  *The answer*
+
+  (a) If $p$ divides $2x^2-1$, then $2x$ is a square root of $2$ modulo $p$.
+
+  (b) For every $n\ge2$ the number $2(n!)^2-1$ has a prime divisor $p>n$ with $p\equiv7\pmod8$.
+
+  *The argument*
+
+  *Step 1.* A prime divisor $p$ of $2x^2-1$ satisfies $p\equiv\pm1\pmod8$. The number $2x^2-1$ is odd, so $p$ is odd. From $2x^2\equiv1\pmod p$ we get $(2x)^2=2\cdot2x^2\equiv2\pmod p$. So $2$ is a square modulo $p$, and [[nt.reciprocity.two]] gives the claim.
+
+  *Step 2.* For $n\ge2$ every prime divisor of $N=2(n!)^2-1$ is larger than $n$. A prime $p\le n$ divides $n!$. If it divided $N$ too, it would divide $1$.
+
+  *Step 3.* For $n\ge2$ the number $N$ has a prime divisor $p>n$ with $p\equiv7\pmod8$, so there are infinitely many such primes. Since $n!$ is even, $2(n!)^2$ is divisible by $8$, and $N\equiv-1\pmod8$. Also $N\ge7$, so $N$ is a product of primes. By the first step each of them is $1$ or $-1$ modulo $8$. If all were $1$, then $N$ would be $1$ modulo $8$, and this is not the case. So one of them is $-1$, that is $7$, modulo $8$, and it is larger than $n$ by the second step. As $n$ was arbitrary, no finite list contains all these primes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.reciprocity.seven-mod-eight
+requires:
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Find the class modulo $8$ of a prime for which $2$ is a square.
+relations:
+- relation: same-idea-as
+  target: nt.primes.one-mod-four.proof
+  reason: There the prime divisors of a square plus one are restricted, here those of twice a square minus one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A prime divisor $p$ of $2x^2-1$ satisfies $p\equiv\pm1\pmod8$.
+  title: The prime divisors
+- id: s2
+  output: For $n\ge2$ every prime divisor of $N=2(n!)^2-1$ is larger than $n$.
+  title: Large prime divisors
+- id: s3
+  output: For $n\ge2$ the number $N$ has a prime divisor $p>n$ with $p\equiv7\pmod8$, so there are infinitely many
+    such primes.
+  title: One of them has the right remainder
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reciprocity/TwoProblems.lean
+  declaration: Arche.Lessons.Reciprocity.TwoProblems.seven
+  scope: Positive integers are represented by naturals at least one. The explicit root gives both possible prime
+    classes, and the factorial product argument supplies a prime above each bound in class seven and proves infinitude.

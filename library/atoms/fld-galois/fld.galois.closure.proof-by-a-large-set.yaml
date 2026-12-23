@@ -1,0 +1,64 @@
+id: fld.galois.closure.proof-by-a-large-set
+kind: proof
+cluster: fld-galois
+status: draft
+title: Look for the closure in a set with enough room
+gist: Algebraic extensions are not much larger than the field, so a maximal one can be found inside a fixed set.
+body: |-
+  *The idea*
+
+  One would like to take a maximal algebraic extension. But all extensions do not form a set. So consider only those whose elements come from one large set.
+
+  *The argument*
+
+  *Step 1.* There is an infinite set $\kappa$ such that every algebraic extension of $K$ has at most as many elements as $\kappa$. Every element is a root of a nonconstant polynomial over $K$, and each polynomial has finitely many roots. So the extension has at most as many elements as $K[x]\times\mathbb N$. Take $\kappa=K[x]\times\mathbb N$.
+
+  *Step 2.* Let $\Omega\supseteq K$ be a set that has more elements than $\kappa$, for example the union of $K$ with the set of all subsets of $\kappa$; there is a maximal field $C$ whose elements form a subset of $\Omega$ and that is an algebraic extension of $K$. Order these fields by: $M\le M'$ if $M$ is a subfield of $M'$. They form a set, which contains $K$. The union of a chain is again such a field. Use [[grp.order.zorn]].
+
+  *Step 3.* Part (a) holds with this $C$. Suppose some nonconstant polynomial over $C$ has no root in $C$. Then there is a finite extension $C(\alpha)\ne C$. It is algebraic over $K$, so it has at most as many elements as $\kappa$. The set $\Omega\setminus C$ has more elements than $\kappa$, since otherwise $\Omega=C\cup(\Omega\setminus C)$ would not have more: two copies of $K[x]\times\mathbb N$ have together as many elements as one. So there is an injective map $C(\alpha)\to\Omega$ that is the identity on $C$. Carry the operations over to its image. This gives a field in $\Omega$ that is larger than $C$, a contradiction.
+
+  *Step 4.* Part (b) holds. The argument for uniqueness in [[fld.galois.closure.proof-by-artin]] does not depend on how the closures were found. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.closure
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal algebraic extension.
+- atom: fld.galois.closure.proof-by-artin
+  capability: apply
+  reason: Take over the argument for uniqueness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an infinite set $\kappa$ such that every algebraic extension of $K$ has at most as many elements
+    as $\kappa$.
+  title: The size
+- id: s2
+  output: Let $\Omega\supseteq K$ be a set that has more elements than $\kappa$, for example the union of $K$ with
+    the set of all subsets of $\kappa$; there is a maximal field $C$ whose elements form a subset of $\Omega$ and
+    that is an algebraic extension of $K$.
+  title: A maximal extension
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds with this $C$.
+  title: It is algebraically closed
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Uniqueness
+lean:
+  path: lean/Arche/Lessons/Galois/Closure.lean
+  declaration: Arche.Lessons.Galois.Closure.largeSet
+  scope: Polynomial and root indices bound the size of algebraic extensions, and Zorn applies to fields labelled
+    in the powerset using a direct limit for each chain. Fresh labels allow a proper root extension, contradicting
+    maximality, and uniqueness uses the shared partial-embedding proof.

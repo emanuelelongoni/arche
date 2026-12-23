@@ -1,0 +1,44 @@
+id: lin.charpoly.cayley-hamilton.comparison
+kind: comparison
+cluster: lin-charpoly
+status: draft
+title: Three views of the Cayley–Hamilton theorem
+gist: The theorem can be read as an identity of polynomials, as a fact about single vectors, or as a descent through
+  a flag.
+body: |-
+  *By the adjugate*
+
+  The proof [[lin.charpoly.cayley-hamilton.proof-by-the-adjugate]] is the only one of the three that works directly over every commutative ring. It is a calculation with coefficients and needs no vectors. It also shows how the argument of putting $A$ for $t$ can be made honest.
+
+  *By cyclic subspaces*
+
+  The proof [[lin.charpoly.cayley-hamilton.proof-by-cyclic-subspaces]] stays inside the given field and explains where the factors of $\chi_A$ come from. Each vector has its own polynomial, the first relation between its images, and all of these divide $\chi_A$.
+
+  *By triangular form*
+
+  The proof [[lin.charpoly.cayley-hamilton.proof-by-triangular-form]] makes the theorem visible, at the price of a larger field. Each factor $t-\lambda_i$ has one task, to move one level down.
+
+  *From a field to a ring*
+
+  The last two proofs use a field. They still give the theorem over every commutative ring, because each entry of $\chi_A(A)$ is a polynomial with integer coefficients in the entries of $A$. If it vanishes for matrices of letters over the field of fractions of $\mathbb Z[x_{ij}]$, it is the zero polynomial, and then it vanishes for all matrices over all commutative rings.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.charpoly.cayley-hamilton.proof-by-the-adjugate
+- lin.charpoly.cayley-hamilton.proof-by-cyclic-subspaces
+- lin.charpoly.cayley-hamilton.proof-by-triangular-form
+requires:
+- atom: lin.charpoly.cayley-hamilton
+  capability: read
+  reason: Know that a matrix is a root of its characteristic polynomial.
+parts:
+- id: by-the-adjugate
+  title: By the adjugate
+- id: by-cyclic-subspaces
+  title: By cyclic subspaces
+- id: by-triangular-form
+  title: By triangular form
+- id: from-a-field-to-a-ring
+  title: From a field to a ring

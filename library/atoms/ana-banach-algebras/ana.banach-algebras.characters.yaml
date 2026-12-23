@@ -1,0 +1,24 @@
+id: ana.banach-algebras.characters
+kind: statement
+cluster: ana-banach-algebras
+status: draft
+title: Characters and maximal ideals
+gist: In a commutative Banach algebra an element is invertible exactly if no character sends it to zero.
+body: |-
+  Let $A$ be a commutative Banach algebra. A *character* is a linear map $\chi:A\to\mathbb C$ with $\chi(ab)=\chi(a)\chi(b)$ and $\chi(1)=1$. Let $X_A$ be the set of all characters.
+
+  (a) $|\chi(a)|\le r(a)\le\|a\|$ for all $\chi\in X_A$ and $a\in A$. So characters are continuous.
+
+  (b) $\chi\mapsto\ker\chi$ is a bijection from $X_A$ to the set of the maximal ideals of $A$.
+
+  (c) $\sigma(a)=\{\chi(a):\chi\in X_A\}$ for each $a\in A$. So $\sup_\chi|\chi(a)|=r(a)$.
+
+  (d) With the coarsest topology for which all functions $\hat a:X_A\to\mathbb C$, $\hat a(\chi)=\chi(a)$, are continuous, $X_A$ is a compact Hausdorff space. The *Gelfand transform* $a\mapsto\hat a$ is a homomorphism $A\to C(X_A)$, and its kernel consists of the elements with $r(a)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.gelfand-mazur
+  capability: read
+  reason: Know Banach algebras in which one can divide.

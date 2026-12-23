@@ -1,0 +1,21 @@
+id: mod.exact.five.comparison
+kind: comparison
+cluster: mod-exact
+status: draft
+title: Chase once or cut into pieces
+gist: The direct chase is short, and the other proof shows the structure and can be used where there are no elements.
+body: |-
+  The proof by a chase [[mod.exact.five.proof-by-a-chase]] shows exactly which hypothesis is needed for which half. For injectivity $\varphi_4$ need only be injective, and $\varphi_5$ is not used. For surjectivity $\varphi_1$ is not used.
+
+  The proof by the snake lemma [[mod.exact.five.proof-by-the-snake]] reduces a statement on long sequences to one on short sequences. This is a general method: cut an exact sequence at the images. After that nothing has to be chased.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- mod.exact.five.proof-by-a-chase
+- mod.exact.five.proof-by-the-snake
+requires:
+- atom: mod.exact.five
+  capability: read
+  reason: Know the five lemma.

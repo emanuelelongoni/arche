@@ -1,0 +1,27 @@
+id: top.knots.jones
+kind: statement
+cluster: top-knots
+status: draft
+title: The Jones polynomial
+gist: A factor that counts the signs of the crossings makes the bracket independent of all moves.
+body: |-
+  Let $D$ be an oriented diagram and $w(D)$ the sum of the signs of all crossings. Let
+  $$X_D=(-A^3)^{-w(D)}\langle D\rangle.$$
+
+  (a) Equivalent oriented diagrams have the same $X_D$. For a knot $X_D$ does not depend on the direction. With $A=t^{-1/4}$ it is called the *Jones polynomial*.
+
+  (b) For the mirror image, in which the upper and the lower strand are exchanged at each crossing, $A$ is replaced by $A^{-1}$.
+
+  (c) Let $D_+,D_-,D_0$ be oriented diagrams that differ only in one place, where $D_+$ has a positive crossing, $D_-$ a negative one, and $D_0$ the smoothing that respects the directions. Then
+  $$A^4X_{D_+}-A^{-4}X_{D_-}=(A^{-2}-A^2)X_{D_0}.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.bracket
+  capability: read
+  reason: Know how the bracket changes under the moves.
+- atom: top.knots.linking
+  capability: read
+  reason: Know the sign of a crossing.

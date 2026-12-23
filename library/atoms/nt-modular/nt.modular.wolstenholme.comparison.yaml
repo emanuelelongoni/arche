@@ -1,0 +1,21 @@
+id: nt.modular.wolstenholme.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: Where three factors p come from
+gist: One proof compares values of a polynomial, and the other finds two factors in a count and the third in a sum.
+body: |-
+  The proof with the polynomial [[nt.modular.wolstenholme.proof-one-polynomial-at-two-points]] rests on the fact that $f(p)=f(0)$ exactly. This one equation forces the coefficient $c_1$ to be divisible by $p^2$. The result about $c_1$ has a meaning of its own. Up to sign, $c_1$ is $(p-1)!\bigl(1+\frac12+\cdots+\frac1{p-1}\bigr)$, so the numerator of this sum is divisible by $p^2$. A direct proof of that is asked for in [[x.nt.modular.harmonic-numerator]].
+
+  The proof with the sum of squares [[nt.modular.wolstenholme.proof-a-sum-of-squares]] shows the factor $p^2$ at the start, for every prime. The condition $p\ge5$ enters only at the end, where the sum $1^2+2^2+\cdots+(p-1)^2$ has to be divisible by $p$. For $p=2$ and $p=3$ this sum is $1$ and $5$, and there the congruence stops at $p^2$, for $\binom{2p}p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.modular.wolstenholme.proof-one-polynomial-at-two-points
+- nt.modular.wolstenholme.proof-a-sum-of-squares
+requires:
+- atom: nt.modular.wolstenholme
+  capability: read
+  reason: Know the binomial congruence modulo the cube of a prime.

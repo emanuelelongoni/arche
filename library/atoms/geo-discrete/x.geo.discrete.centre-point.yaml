@@ -1,0 +1,22 @@
+id: x.geo.discrete.centre-point
+kind: problem
+cluster: geo-discrete
+status: draft
+title: A median in higher dimensions
+gist: Find a point such that every half-space that contains it contains a good share of a given finite set.
+body: Let $X$ be a set of $n\ge1$ points in $\mathbb R^d$. Show that there is a point $c\in\mathbb R^d$ such that
+  every closed half-space that contains $c$ contains at least $\frac n{d+1}$ points of $X$. What is this for $d=1$?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.tverberg
+  capability: read
+  reason: Know how to divide points into groups.
+exercises:
+- atom: geo.discrete.tverberg
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

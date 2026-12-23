@@ -1,0 +1,20 @@
+id: comb.probabilistic.subset-sums
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Sets with distinct subset sums
+gist: If all subsets have different sums, the sums cannot crowd around their mean, so the largest element is nearly
+  exponential.
+body: |-
+  Let $A\subseteq\{1,\ldots,N\}$ be a set with $k\ge1$ elements whose $2^k$ subsets have different sums. Then
+  $$2^k\le4N\sqrt k.$$
+
+  The set $\{1,2,4,\ldots,2^{k-1}\}$ has distinct subset sums and $N=2^{k-1}$. Erdős asked whether $2^k\le CN$ holds with a constant $C$. This is not known.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: read
+  reason: Know Chebyshev's inequality.

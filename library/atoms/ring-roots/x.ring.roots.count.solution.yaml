@@ -1,0 +1,42 @@
+id: x.ring.roots.count.solution
+kind: solution
+cluster: ring-roots
+status: draft
+title: Use the rule for f(x) and for f(−x)
+gist: The rule leaves two possibilities for the positive roots, and one value of the polynomial decides.
+body: |-
+  *The answer*
+
+  There are three real roots, and two of them are positive.
+
+  *The argument*
+
+  *Step 1.* There are exactly two positive roots. The signs of the coefficients are $+,-,+$ with two changes. By [[ring.roots.descartes]] the number of positive roots, with multiplicities, is $2$ or $0$. As $f(0)=2$ and $f(1)=-1$, there is one. So there are two with multiplicities. They are different, because $f(1)<0$, and $f$ is positive at $0$ and at $2$. So one lies before $1$ and one after it.
+
+  *Step 2.* There is exactly one negative root. The negative roots of $f$ are the positive roots of $f(-X)=-X^5+4X+2$ with the sign changed. There is one change of signs. So there is exactly one such root. Finally $f(0)\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.roots.count
+requires:
+- atom: ring.roots.descartes
+  capability: apply
+  reason: Bound the numbers of positive and negative roots.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly two positive roots.
+  title: Positive roots
+- id: s2
+  output: There is exactly one negative root.
+  title: Negative roots
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/Count.lean
+  declaration: Arche.Lessons.PolynomialRoots.Count.answer
+  scope: Descartes applied to the quintic and its reflection, with two intermediate value arguments, gives exactly
+    one root in each of (0,1) and (1,2), one negative root and no others.

@@ -1,0 +1,55 @@
+id: set.size.schroeder-bernstein.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Tracing ancestors
+gist: Follow each element back through the two maps, and see where its line begins.
+body: |-
+  *The idea*
+
+  Each element of $X$ may be the image of an element of $Y$, and this one the image of an element of $X$, and so on. The line of ancestors begins in $X$, begins in $Y$, or never begins. This tells us which of the two maps to use.
+
+  *The argument*
+
+  Let $f:X\to Y$ and $g:Y\to X$ be injective. We may assume that $X$ and $Y$ are disjoint. For $x\in X$ its parent is the $y\in Y$ with $g(y)=x$, if there is one. For $y\in Y$ its parent is the $x\in X$ with $f(x)=y$, if there is one. Since the maps are injective, there is at most one parent.
+
+  *Step 1.* Every element of $X\cup Y$ belongs to exactly one of three classes: its line of ancestors ends in an element of $X$ without a parent, or it ends in an element of $Y$ without a parent, or it does not end. An element and its parent belong to the same class. So $x$ and $f(x)$ belong to the same class, and so do $y$ and $g(y)$.
+
+  *Step 2.* There is a bijection $h:X\to Y$. In the first class $f$ is a bijection from the elements of $X$ to those of $Y$, because every $y$ in this class has a parent. In the second class $g$ is a bijection from the elements of $Y$ to those of $X$ for the same reason. In the third class both maps are bijections. Let $h(x)=f(x)$ if $x$ is in the first or the third class, and $h(x)=g^{-1}(x)$ if $x$ is in the second. $\blacksquare$
+
+  *Remarks*
+
+  The axiom of choice is not used. Another proof finds the set on which $f$ is used as a fixed point of a monotone map; see [[x.grp.order.lattice.13.solution]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.schroeder-bernstein
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: 'Every element of $X\cup Y$ belongs to exactly one of three classes: its line of ancestors ends in an
+    element of $X$ without a parent, or it ends in an element of $Y$ without a parent, or it does not end.'
+  title: Three kinds of lines
+- id: s2
+  output: There is a bijection $h:X\to Y$.
+  title: The bijection
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both maps are injective.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Bernstein.lean
+  declaration: Arche.Lessons.InfiniteSets.Bernstein.ancestors
+  scope: On the tagged union, finite descent from a parentless point distinguishes the two rooted classes, with
+    the remaining lines unrooted. The bijection uses the inverse of g only on the Y-rooted class and uses Lean choice
+    for unique parents, so the foundational remark about choice is outside scope.

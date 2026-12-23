@@ -1,0 +1,41 @@
+id: x.comb.ramsey.same-number-of-friends.solution
+kind: solution
+cluster: comb-ramsey
+status: draft
+title: Two numbers that exclude each other
+gist: Nobody can know everybody if somebody knows nobody.
+body: |-
+  *The answer*
+
+  There are $n$ people but only $n-1$ possible numbers at the same time.
+
+  *The argument*
+
+  *Step 1.* Two people have the same number of friends. Each number lies between $0$ and $n-1$. If somebody has $0$ friends, nobody has $n-1$. So $0$ and $n-1$ do not both occur, and there are at most $n-1$ different values. By [[comb.ramsey.pigeonhole]] two people have the same one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.ramsey.same-number-of-friends
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Compare the number of people with the number of possible values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two people have the same number of friends.
+  title: Only n - 1 values are possible
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Ramsey/Pigeonhole.lean
+  declaration: Arche.Lessons.Ramsey.Pigeonhole.friends
+  scope: Excludes one extreme degree using symmetry and applies pigeonhole to the remaining degree values. Self-pairs
+    are discarded.

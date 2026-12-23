@@ -1,0 +1,24 @@
+id: x.ana.variations.light
+kind: problem
+cluster: ana-variations
+status: draft
+title: Light in the hot air over a road
+gist: Find the law for the path of light in a medium whose density changes with the height.
+body: The speed of light at the height $y$ is $\frac1{n(y)}$ with a continuously differentiable function $n>0$.
+  A path $y(x)$ of light makes $\int n(y)\sqrt{1+y'^2}\,dx$ smallest. Let $\alpha$ be the angle between the path
+  and the horizontal. Show that $n(y)\cos\alpha$ is constant. Over a hot road $n$ increases with the height, and
+  $n'>0$. In which direction are the paths bent?
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.energy
+  capability: read
+  reason: Know the conserved quantity.
+exercises:
+- atom: ana.variations.energy
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,63 @@
+id: ana.contract.banach.proof-by-the-orbit
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Steps of shrinking length
+gist: The steps shrink like a geometric series, so the path has finite length and arrives somewhere.
+body: |-
+  *The idea*
+
+  Start anywhere and walk from $x$ to $Tx$, to $T^2x$ and so on. Each step is at most $q$ times as long as the one before. The whole remaining way after $n$ steps is at most a geometric series.
+
+  *The argument*
+
+  Let $x\in X$, $x_n=T^nx$ and $c=d(x,Tx)$.
+
+  *Step 1.* The sequence $x_n$ converges to a point $p$, and $d(x_n,p)\le\frac{q^n}{1-q}c$. By induction $d(x_k,x_{k+1})\le q^kc$. For $m>n$ the triangle inequality gives
+  $$d(x_n,x_m)\le(q^n+q^{n+1}+\cdots+q^{m-1})c\le\frac{q^n}{1-q}c.$$
+  So $x_n$ is a Cauchy sequence and has a limit $p$. Let $m\to\infty$.
+
+  *Step 2.* We have $Tp=p$. Since $d(Tx_n,Tp)\le d(x_n,p)\to0$, the sequence $x_{n+1}=Tx_n$ converges to $Tp$. It also converges to $p$.
+
+  *Step 3.* If $Tp=p$ and $Tp'=p'$, then $p=p'$. We have $d(p,p')=d(Tp,Tp')\le q\,d(p,p')$ with $q<1$, so $d(p,p')=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.banach
+requires:
+- atom: ana.contract.contraction
+  capability: apply
+  reason: Use completeness for the sequence of iterates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence $x_n$ converges to a point $p$, and $d(x_n,p)\le\frac{q^n}{1-q}c$.
+  title: The path is a Cauchy sequence
+- id: s2
+  output: We have $Tp=p$.
+  title: The limit is fixed
+  after:
+  - s1
+- id: s3
+  output: If $Tp=p$ and $Tp'=p'$, then $p=p'$.
+  title: There is no other fixed point
+hypotheses:
+- hypothesis: $X$ is complete and not empty.
+  used_in:
+  - s1
+- hypothesis: $T$ is a contraction.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Contractions/Banach.lean
+  declaration: Arche.Lessons.Contractions.Banach.orbit
+  scope: Successive displacements give a telescoping geometric tail, hence a Cauchy orbit and the error bound by
+    passage to the limit. The shifted orbit identifies the fixed point and strict contraction gives uniqueness for
+    every start.

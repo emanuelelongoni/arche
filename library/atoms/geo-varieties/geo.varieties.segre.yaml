@@ -1,0 +1,21 @@
+id: geo.varieties.segre
+kind: statement
+cluster: geo-varieties
+status: draft
+title: Products of projective spaces
+gist: Pairs of points become matrices of rank one, so a product of projective spaces is a closed set in a larger
+  one.
+body: |-
+  (Segre) Let $K$ be algebraically closed and $m,n\ge0$. Consider the points of $\mathbb P^{(m+1)(n+1)-1}$ as nonzero matrices $(z_{ij})$ up to factors, $0\le i\le m$, $0\le j\le n$. The map
+  $$s:\mathbb P^m\times\mathbb P^n\to\mathbb P^{(m+1)(n+1)-1},\qquad([x],[y])\mapsto[x_iy_j]$$
+  is injective, and its image is the closed set given by all equations $z_{ij}z_{kl}=z_{il}z_{kj}$. A set $Z\subseteq\mathbb P^m\times\mathbb P^n$ is closed if and only if $s(Z)$ is closed.
+
+  For $m=n=1$ the image is the surface $z_{00}z_{11}=z_{01}z_{10}$ in $\mathbb P^3$. It contains two families of lines, $s(\{p\}\times\mathbb P^1)$ and $s(\mathbb P^1\times\{q\})$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know projective spaces and closed sets in products.

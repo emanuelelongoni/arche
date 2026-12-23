@@ -1,0 +1,57 @@
+id: nt.sieves.large-arithmetic.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Sums at fractions detect missing classes
+gist: If classes modulo a prime are missing, the trigonometric sum of the set must be large at the fractions with
+  this denominator.
+body: |-
+  *The idea*
+
+  Let $S(\alpha)=\sum_{n\in Z}e(n\alpha)$. If the elements of $Z$ were evenly distributed modulo $p$, then $S\bigl(\frac ap\bigr)$ would be $0$ for $p\nmid a$.
+
+  *The argument*
+
+  *Step 1.* For every prime $p\le Q$ and every real $\beta$ we have $\sum_{a=1}^{p-1}\bigl|S\bigl(\beta+\frac ap\bigr)\bigr|^2\ge\frac{\nu(p)}{p-\nu(p)}|S(\beta)|^2$. Let $S_b$ be the part of the sum $S(\beta)$ over the $n\equiv b\pmod p$. Then $\sum_{a=0}^{p-1}\bigl|S\bigl(\beta+\frac ap\bigr)\bigr|^2=p\sum_b|S_b|^2$, by the orthogonality of the roots of unity. At most $p-\nu(p)$ of the $S_b$ are not $0$. So $|S(\beta)|^2=\bigl|\sum S_b\bigr|^2\le(p-\nu(p))\sum_b|S_b|^2$. Subtract the term for $a=0$.
+
+  *Step 2.* For squarefree $q\le Q$ we have $\sum_a\bigl|S\bigl(\frac aq\bigr)\bigr|^2\ge|Z|^2\prod_{p\mid q}\frac{\nu(p)}{p-\nu(p)}$, where $a$ runs through the classes modulo $q$ that are coprime to $q$. Let $q=q'p$. By the Chinese remainder theorem each fraction $\frac aq$ can be written modulo $1$ in exactly one way as $\frac{a'}{q'}+\frac{a''}p$ with $a'$ coprime to $q'$ and $a''$ coprime to $p$. Apply the first step with $\beta=\frac{a'}{q'}$, and use induction on the number of prime divisors. For $q=1$ we have $S(0)=|Z|$.
+
+  *Step 3.* The theorem holds. The fractions $\frac aq$ with $q\le Q$ and coprime $a,q$ are different modulo $1$, and two of them differ by at least $\frac1{qq'}\ge\frac1{Q^2}$ from each other modulo $1$. By [[nt.sieves.large.proof-by-differentiation]] with $\delta=Q^{-2}$ the sum of all $\bigl|S\bigl(\frac aq\bigr)\bigr|^2$ is at most $(\pi N+Q^2)|Z|$; for $Q<2$ there is only one point, and the bound $N|Z|$ is clear. By the second step it is at least $L|Z|^2$. $\blacksquare$
+
+  *Remarks*
+
+  Applied to the characters of all moduli instead of single sets, the large sieve inequality leads to the theorem of Bombieri and Vinogradov. It says that for most moduli up to about $\sqrt x$ the primes up to $x$ are as evenly distributed among the classes as the Riemann hypothesis for all $L$-functions would imply.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.large-arithmetic
+requires:
+- atom: nt.sieves.large.proof-by-differentiation
+  capability: apply
+  reason: Bound the sum over all fractions.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Compare the size of the set with the number of its classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every prime $p\le Q$ and every real $\beta$ we have $\sum_{a=1}^{p-1}\bigl|S\bigl(\beta+\frac ap\bigr)\bigr|^2\ge\frac{\nu(p)}{p-\nu(p)}|S(\beta)|^2$.
+  title: One prime
+- id: s2
+  output: For squarefree $q\le Q$ we have $\sum_a\bigl|S\bigl(\frac aq\bigr)\bigr|^2\ge|Z|^2\prod_{p\mid q}\frac{\nu(p)}{p-\nu(p)}$,
+    where $a$ runs through the classes modulo $q$ that are coprime to $q$.
+  title: Squarefree numbers
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: All fractions
+  after:
+  - s2

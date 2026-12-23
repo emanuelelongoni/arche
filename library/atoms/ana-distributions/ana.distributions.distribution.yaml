@@ -1,0 +1,30 @@
+id: ana.distributions.distribution
+kind: definition
+cluster: ana-distributions
+status: draft
+title: Distributions
+gist: A generalised function is known by its averages against smooth functions, and then it always has a derivative.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open. A *test function* is a function $\varphi:U\to\mathbb C$ with continuous partial derivatives of all orders that is $0$ outside of a compact subset of $U$. They form the space $\mathcal D(U)$. For a compact set $K\subset U$ let $\mathcal D_K$ consist of those that are $0$ outside of $K$, and for $N\ge0$ let
+  $$\|\varphi\|_N=\max_{|\alpha|\le N}\sup_x|\partial^\alpha\varphi(x)|.$$
+
+  A *distribution* on $U$ is a linear map $T:\mathcal D(U)\to\mathbb C$ such that for each compact $K\subset U$ there are $N$ and $C$ with
+  $$|T(\varphi)|\le C\,\|\varphi\|_N\qquad\text{for }\varphi\in\mathcal D_K.$$
+  The least $N$ that is possible for $K$ is the *order* of $T$ on $K$. It may grow with $K$.
+
+  - A function $f$ that is measurable and integrable over each compact subset of $U$ gives the distribution $T_f(\varphi)=\int_Uf\varphi$.
+  - The *delta distribution* at $a\in U$ is $\delta_a(\varphi)=\varphi(a)$. We write $\delta=\delta_0$.
+  - The *derivative* of $T$ is $(\partial_iT)(\varphi)=-T(\partial_i\varphi)$.
+  - The product of $T$ with a smooth function $a$ is $(aT)(\varphi)=T(a\varphi)$.
+
+  A distribution $T$ is $0$ on an open set $V$ if $T(\varphi)=0$ for all $\varphi\in\mathcal D(V)$. The *support* of $T$ is the complement of the largest such $V$.
+
+  A sequence $T_j$ converges to $T$ if $T_j(\varphi)\to T(\varphi)$ for each $\varphi\in\mathcal D(U)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.variations.lemma
+  capability: read
+  reason: Know that a continuous function is determined by its integrals against test functions.

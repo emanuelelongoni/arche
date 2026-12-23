@@ -1,0 +1,40 @@
+id: nt.sieves.pure.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Partial sums of alternating binomial coefficients
+gist: A partial sum of alternating binomial coefficients is again a binomial coefficient with a sign, so each number
+  is counted too often or not often enough.
+body: |-
+  *The idea*
+
+  For $m\ge1$ we have $\sum_{j=0}^r(-1)^j\binom mj=(-1)^r\binom{m-1}r$, by induction on $r$ and Pascal's rule.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A number $n$ with exactly $m$ prime divisors among those of $P$ is counted in the sum with the weight $w(n)\sum_{j\le r}(-1)^j\binom mj$. For $m=0$ this is $w(n)$, as in $S$. For $m\ge1$, where $n$ does not contribute to $S$, it has the sign $(-1)^r$ or is $0$.
+
+  *Step 2.* Part (b) holds. By (a) $S$ lies between the sums for $r$ and for $r+1$. So it differs from the sum for $r$ by at most $\sum_{\omega(d)=r+1}A_d$. For $w$ replaced by independent events with the probabilities $g(p)$, (a) says in the same way that $\prod(1-g(p))$ differs from $\sum_{\omega(d)\le r}\mu(d)g(d)$ by at most $\sum_{\omega(d)=r+1}g(d)$. As $A_d=Xg(d)+r_d$, the difference in (b) is at most $2X\sum_{\omega(d)=r+1}g(d)+\sum_{\omega(d)\le r+1}|r_d|$. In the expansion of $G^{r+1}$ each product of $r+1$ different $g(p)$ occurs $(r+1)!$ times. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.pure
+requires:
+- atom: nt.sieves.legendre
+  capability: apply
+  reason: Compare with the full alternating sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Partial sums
+- id: s2
+  output: Part (b) holds.
+  title: Two consecutive sums
+  after:
+  - s1

@@ -1,0 +1,44 @@
+id: ana.cont.intermediate.proof-by-connectedness
+kind: proof
+cluster: ana-continuity
+status: draft
+title: An interval cannot be torn apart
+gist: If the value were missing, the interval would fall into two open pieces.
+body: |-
+  *The idea*
+
+  If $f$ never has the value $c$, each point of the interval lies either where $f<c$ or where $f>c$. Continuity makes both parts open. An interval is not the union of two such parts.
+
+  *The argument*
+
+  *Step 1.* There is $x\in[a,b]$ with $f(x)=c$. Otherwise let $U=\{x\in[a,b]:f(x)<c\}$ and $V=\{x\in[a,b]:f(x)>c\}$. They are disjoint, and their union is $[a,b]$. Both are open in $[a,b]$: if $f(x)<c$, then $f(y)<c$ for all $y$ close to $x$, and the same holds for $>$. One of the points $a$ and $b$ lies in $U$ and the other in $V$, since $f(a)$ and $f(b)$ lie on different sides of $c$. This contradicts the connectedness of $[a,b]$ [[top.trace.intervals]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.intermediate
+requires:
+- atom: top.trace.intervals
+  capability: apply
+  reason: Know that an interval is connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $x\in[a,b]$ with $f(x)=c$.
+  title: The value would divide the interval
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+- hypothesis: $f(a)\le c\le f(b)$ or $f(b)\le c\le f(a)$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Intermediate.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Intermediate.connectedness
+  scope: If the value is omitted, the two strict preimages are nonempty disjoint relatively open sets covering the
+    interval, contradicting connectedness.

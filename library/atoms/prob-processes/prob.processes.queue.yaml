@@ -1,0 +1,23 @@
+id: prob.processes.queue
+kind: statement
+cluster: prob-processes
+status: draft
+title: A queue with one server
+gist: If customers arrive more slowly than they can be served, the length of the queue has a geometric equilibrium,
+  and otherwise there is none.
+body: |-
+  Customers arrive with the rate $\lambda>0$, and a single server finishes with the rate $\mu>0$ as long as somebody is present. Let $X_t$ be the number of customers. As a model let $N$ be a Poisson process with the rate $\lambda+\mu$, and independently let $Y$ be the chain on $\{0,1,2,\ldots\}$ that goes from $k$ to $k+1$ with the probability $\frac\lambda{\lambda+\mu}$ and otherwise to $k-1$, or stays at $0$ if $k=0$. Then $X_t=Y_{N_t}$.
+
+  A probability distribution $\pi$ on $\{0,1,2,\ldots\}$ is *stationary* if $X_t$ has the distribution $\pi$ for all $t$, provided that $X_0$ has it.
+
+  (a) If $\lambda<\mu$, there is exactly one stationary distribution. With $\rho=\frac\lambda\mu$ it is $\pi_k=(1-\rho)\rho^k$. The mean length is $\frac\rho{1-\rho}$.
+
+  (b) If $\lambda\ge\mu$, there is no stationary distribution.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.processes.markov
+  capability: read
+  reason: Know chains driven by a Poisson clock.

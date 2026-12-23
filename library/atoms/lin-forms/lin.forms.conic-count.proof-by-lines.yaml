@@ -1,0 +1,70 @@
+id: lin.forms.conic-count.proof-by-lines
+kind: proof
+cluster: lin-forms
+status: draft
+title: Lines through one point
+gist: Seen from one of its points, the conic has one further point in almost every direction.
+body: |-
+  *The idea*
+
+  Fix one solution $P$. Each line through $P$ gives an equation of degree at most two, of which one root is known. So it has one more point, unless the leading coefficient vanishes. Instead of the points count the lines.
+
+  *The argument*
+
+  Let $q(x,y)=ax^2+by^2$, with its bilinear form $b_q$.
+
+  *Step 1.* There is a point $P$ with $q(P)=c$. This is [[lin.forms.finite-values]], since $q$ is nondegenerate and $c\ne0$.
+
+  *Step 2.* For a vector $d\ne0$ with $q(d)\ne0$, the line $P+Kd$ contains exactly one point $P_d=P+\lambda d$ of the conic with $\lambda=-2b_q(P,d)/q(d)$ besides $P$, or only $P=P_d$ if $\lambda=0$; if $q(d)=0$, it contains only $P$. We have $q(P+\lambda d)-c=\lambda\bigl(2b_q(P,d)+\lambda q(d)\bigr)$. This proves the first claim. If $q(d)=0$ and $\lambda\ne0$ were a solution, then $b_q(P,d)=0$. Then $d$ is orthogonal to $d$ and to $P$. Since $q(P)\ne0=q(d)$, the vectors $P$ and $d$ are independent, so $d$ would be orthogonal to all of $K^2$, although $q$ is nondegenerate.
+
+  *Step 3.* There are two directions $d$ with $q(d)=0$ if $-ab$ is a square, and none if not. A direction is a vector $d\ne0$ up to a factor. If $q(d)=0$, neither coordinate is $0$, so take $d=(x,1)$ with $x^2=-b/a=-ab/a^2$. This has two solutions or none.
+
+  *Step 4.* The conic has $s-1$ points if $-ab$ is a square, and $s+1$ if not. There are $s+1$ directions in $K^2$. Send each direction with $q(d)\ne0$ to $P_d$. Every point other than $P$ is reached from exactly one direction, that of the line joining it to $P$. By the second step this direction has $q(d)\ne0$. The point $P$ is reached from the directions orthogonal to $P$. There is exactly one of them, and it has $q(d)\ne0$, as the second step shows. So the number of points is the number of directions with $q(d)\ne0$, and the third step gives it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.conic-count
+requires:
+- atom: lin.forms.finite-values
+  capability: apply
+  reason: Find one point of the conic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a point $P$ with $q(P)=c$.
+  title: One point
+- id: s2
+  output: For a vector $d\ne0$ with $q(d)\ne0$, the line $P+Kd$ contains exactly one point $P_d=P+\lambda d$ of
+    the conic with $\lambda=-2b_q(P,d)/q(d)$ besides $P$, or only $P=P_d$ if $\lambda=0$; if $q(d)=0$, it contains
+    only $P$.
+  title: The second point on a line
+  after:
+  - s1
+- id: s3
+  output: There are two directions $d$ with $q(d)=0$ if $-ab$ is a square, and none if not.
+  title: Directions without a second point
+- id: s4
+  output: The conic has $s-1$ points if $-ab$ is a square, and $s+1$ if not.
+  title: Count the directions
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $K$ is finite with an odd number of elements.
+  used_in:
+  - s1
+- hypothesis: $a$, $b$ and $c$ are not $0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Forms/Conics.lean
+  declaration: Arche.Lessons.Forms.Conics.lines
+  scope: Obtains a point by the binary intersection lemma, factors the line equation and counts excluded slopes
+    via quadraticChar. Coordinates and a Gram determinant identity implement the independence argument, and the
+    bijection includes the unique tangent.

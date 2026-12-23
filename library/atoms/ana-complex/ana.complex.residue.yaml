@@ -1,0 +1,23 @@
+id: ana.complex.residue
+kind: statement
+cluster: ana-complex
+status: draft
+title: The residue theorem for poles
+gist: An integral around a circle sees only one coefficient at each singularity inside.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let a closed disc $K$ with the boundary circle $\gamma$ lie in $U$, and let $a_1,\ldots,a_n$ be different points in the interior of $K$. Let $f$ be holomorphic on $U$ without these points, and let each $a_j$ be at most a *pole*: near $a_j$
+  $$f(z)=\frac{c_{j,m}}{(z-a_j)^m}+\cdots+\frac{c_{j,1}}{z-a_j}+h_j(z)$$
+  with $m=m_j\ge1$, complex numbers $c_{j,k}$ and a function $h_j$ that is holomorphic near $a_j$. The number $\operatorname{Res}_{a_j}f=c_{j,1}$ is called the *residue* of $f$ at $a_j$. Then
+  $$\int_\gamma f(z)\,dz=2\pi i\sum_{j=1}^n\operatorname{Res}_{a_j}f.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: read
+  reason: Know the integral theorem for a disc.
+relations:
+- relation: generalises
+  target: ana.complex.cauchy-formula
+  reason: There the only pole is simple and has the residue f(z).

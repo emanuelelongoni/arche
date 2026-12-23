@@ -1,0 +1,24 @@
+id: cat.monads.extremes
+kind: statement
+cluster: cat-monads
+status: draft
+title: The two extreme adjunctions
+gist: Among all adjunctions that give the same monad the one with the free algebras comes first, and the one with
+  all algebras comes last.
+body: |-
+  Let $T$ be a monad on $\mathcal C$. Consider the adjunctions $F\dashv G$ with $G:\mathcal D\to\mathcal C$ that give the monad $T$. In the Kleisli category $\mathcal C_T$ let $F_T(A)=A$, $F_T(f)=\eta_Bf$ for $f:A\to B$, and $G_T(A)=TA$, $G_T(g)=\mu_BT(g)$ for $g:A\rightsquigarrow B$.
+
+  (a) $F_T\dashv G_T$ is such an adjunction. For each other one there is exactly one functor $L:\mathcal C_T\to\mathcal D$ with $LF_T=F$, $GL=G_T$ and $L(g)=\varepsilon_{FB}F(g)$ for $g:A\to TB$. It is full and faithful.
+
+  (b) For each such adjunction there is exactly one functor $K:\mathcal D\to\mathcal C^T$ with $UK=G$ and $KF=F^T$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.kleisli
+  capability: read
+  reason: Know the Kleisli category.
+- atom: cat.adjunction.to-algebras
+  capability: read
+  reason: Know the comparison with the algebras.

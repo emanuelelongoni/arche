@@ -1,0 +1,44 @@
+id: x.ring.noncomm.shift.solution
+kind: solution
+cluster: ring-noncommutative
+status: draft
+title: Shift a sequence
+gist: Shifting to the right and then to the left changes nothing, but in the other order the first term is lost.
+body: |-
+  *The answer*
+
+  Take the ring of all linear maps of the space of sequences to itself, with the two shifts.
+
+  *The argument*
+
+  *Step 1.* There is an example. On sequences $(x_1,x_2,\ldots)$ over a field let $b(x)=(0,x_1,x_2,\ldots)$ and $a(x)=(x_2,x_3,\ldots)$. Then $ab(x)=x$ and $ba(x)=(0,x_2,x_3,\ldots)$.
+
+  *Step 2.* In an algebra $A$ of finite dimension $ab=1$ implies $ba=1$. The linear map $x\mapsto bx$ from $A$ to $A$ is injective, because $abx=x$. So it is surjective, and $bc=1$ for some $c$. Then $a=abc=c$.
+
+  *Step 3.* Let $e=1-ba$ and $e_n=b^nea^n$; the $e_n$ are different idempotents. We have $ae=a-aba=0$ and $eb=b-bab=0$, so $e^2=e-eba=e$. As $a^nb^n=1$, we get $e_n^2=b^nea^nb^nea^n=e_n$. For $m<n$ we have $e_me_n=b^me\,a^mb^n\,ea^n=b^m(eb)b^{n-m-1}ea^n=0$. If $e_m=e_n$, then $e_m=e_m^2=e_me_n=0$, and so $e=a^me_mb^m=0$, against $ba\ne1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ring.noncomm.shift
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an example.
+  title: An example
+- id: s2
+  output: In an algebra $A$ of finite dimension $ab=1$ implies $ba=1$.
+  title: Finite dimension
+- id: s3
+  output: Let $e=1-ba$ and $e_n=b^nea^n$; the $e_n$ are different idempotents.
+  title: Many idempotents
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/Shift.lean
+  declaration: Arche.Lessons.NoncommutativeRings.Shift.solution
+  scope: The sequence shifts give the one-sided inverse, and injectivity of left multiplication forces the reverse
+    identity in finite dimension. Cancellation and orthogonality prove idempotence and injectivity of the indexed
+    family.

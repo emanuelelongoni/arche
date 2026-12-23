@@ -1,0 +1,43 @@
+id: lin.positive.dominant.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Looking at the largest coordinate
+gist: In the row that belongs to the largest coordinate the diagonal term cannot be balanced by the others.
+body: |-
+  *The idea*
+
+  Suppose $Ax=0$ with $x\ne0$. Choose the coordinate $x_i$ of largest modulus and read the equation in row $i$.
+
+  *The argument*
+
+  *Step 1.* If $x\ne0$, then $Ax\ne0$, so $A$ is invertible. Let $|x_i|$ be the largest of the $|x_j|$. Then $|x_i|>0$. If $(Ax)_i=0$, then
+  $$|a_{ii}||x_i|=\Bigl|\sum_{j\ne i}a_{ij}x_j\Bigr|\le\sum_{j\ne i}|a_{ij}||x_i|<|a_{ii}||x_i|,$$
+  which is impossible. A square matrix over a field that kills only $0$ is invertible [[lin.pivot.unit]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.dominant
+requires:
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Conclude from the absence of nonzero solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x\ne0$, then $Ax\ne0$, so $A$ is invertible.
+  title: No nonzero vector is sent to zero
+hypotheses:
+- hypothesis: Each diagonal entry is larger in modulus than the sum of the others in its row.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Positive/Discs.lean
+  declaration: Arche.Lessons.Positive.Discs.dominant
+  scope: Strict row dominance implies invertibility by estimating the row at a largest coordinate of a hypothetical
+    nonzero kernel vector.

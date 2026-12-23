@@ -1,0 +1,23 @@
+id: ring.simple-algebras.cyclic
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: Cyclic algebras and norms
+gist: For a cyclic extension one element of the ground field describes the algebra, and the algebra is trivial exactly
+  if this element is a norm.
+body: |-
+  Let $L$ be a cyclic Galois extension of $K$ of degree $n$, let $\sigma$ generate its group, and let $a\in K^\times$. Let $(L,\sigma,a)$ be the vector space over $L$ with the basis $1,u,\ldots,u^{n-1}$ and the multiplication given by $ux=\sigma(x)u$ for $x\in L$ and $u^n=a$.
+
+  (a) This is a central simple $K$-algebra of dimension $n^2$, and each such algebra that contains $L$ has this form.
+
+  (b) $(L,\sigma,a)\cong(L,\sigma,b)$ if and only if $\frac ab$ is a norm $N(x)=x\sigma(x)\cdots\sigma^{n-1}(x)$ of some $x\in L^\times$. In particular $(L,\sigma,a)\cong M_n(K)$ if and only if $a$ is a norm.
+
+  (c) $\operatorname{Br}(\mathbb R)$ has two elements, the classes of $\mathbb R$ and of the quaternions. The Brauer group of a finite field has one element.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.simple-algebras.crossed
+  capability: read
+  reason: Know crossed products.

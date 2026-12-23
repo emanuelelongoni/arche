@@ -1,0 +1,20 @@
+id: cat.monads.split
+kind: statement
+cluster: cat-monads
+status: draft
+title: Split coequalisers
+gist: Some quotients are described by equations between arrows, and every functor preserves them.
+body: |-
+  A *split coequaliser* of two arrows $f,g:X\to Y$ is an arrow $h:Y\to Z$ together with arrows $s:Z\to Y$ and $t:Y\to X$ such that
+  $$hf=hg,\qquad hs=1_Z,\qquad ft=1_Y,\qquad gt=sh.$$
+  Then $h$ is a coequaliser of $f$ and $g$, and every functor sends it to a split coequaliser.
+
+  If $(A,a)$ is an algebra for a monad $(T,\eta,\mu)$, then $a:TA\to A$ is a split coequaliser of $\mu_A$ and $T(a)$, with $s=\eta_A$ and $t=\eta_{TA}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: Know coequalisers.

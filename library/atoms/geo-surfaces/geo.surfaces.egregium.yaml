@@ -1,0 +1,20 @@
+id: geo.surfaces.egregium
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: Gauss's remarkable theorem
+gist: The product of the principal curvatures can be measured inside the surface, without looking at the space around
+  it.
+body: |-
+  The Gauss curvature of a patch can be computed from $E,F,G$ and their first and second partial derivatives. So if two patches $X,\widetilde X:U\to\mathbb R^3$ have the same first fundamental form, they have the same Gauss curvature at corresponding points.
+
+  If $F=0$, then
+  $$K=-\frac1{2\sqrt{EG}}\left(\frac\partial{\partial u}\frac{G_u}{\sqrt{EG}}+\frac\partial{\partial v}\frac{E_v}{\sqrt{EG}}\right).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.curvature
+  capability: read
+  reason: Know the Gauss curvature.

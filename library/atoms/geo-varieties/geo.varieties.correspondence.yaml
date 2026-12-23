@@ -1,0 +1,26 @@
+id: geo.varieties.correspondence
+kind: statement
+cluster: geo-varieties
+status: draft
+title: Geometry and algebra translate into each other
+gist: Points, irreducible sets and maps of a closed set are the maximal ideals, prime ideals and homomorphisms of
+  its ring.
+body: |-
+  Let $K$ be algebraically closed and $X\subseteq K^n$, $Y\subseteq K^m$ closed.
+
+  (a) $Z\mapsto\{f\in K[X]:f|_Z=0\}$ is a bijection from the closed subsets of $X$ to the ideals $J$ of $K[X]$ with $\sqrt J=J$. It reverses inclusions. Points correspond to maximal ideals and irreducible closed sets to prime ideals.
+
+  (b) Every homomorphism of $K$-algebras $K[Y]\to K[X]$ is $\varphi^*$ for exactly one polynomial map $\varphi:X\to Y$. So $X$ and $Y$ are isomorphic if and only if $K[X]$ and $K[Y]$ are isomorphic as $K$-algebras.
+
+  (c) $X$ is a finite union $X_1\cup\cdots\cup X_r$ of irreducible closed sets, none of which contains another. They are determined by $X$ and are called its *components*.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.affine
+  capability: read
+  reason: Know closed sets and their coordinate rings.
+- atom: geo.vanish.strong
+  capability: read
+  reason: Know which polynomials vanish on V(J).

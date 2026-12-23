@@ -1,0 +1,54 @@
+id: lin.positive.perron.proof-by-the-spectral-radius
+kind: proof
+cluster: lin-positive
+status: draft
+title: The absolute values of an extreme eigenvector
+gist: Take an eigenvalue of largest modulus, and the absolute values of its eigenvector must already be an eigenvector.
+body: |-
+  *The idea*
+
+  Let $\lambda$ be an eigenvalue of largest modulus $\rho$ with the eigenvector $z$. The absolute values of $z$ grow at least by the factor $\rho$. If they grew by more, the powers of $A$ would grow faster than the eigenvalues allow.
+
+  *The argument*
+
+  Let $\rho$ be the largest modulus of a complex eigenvalue of $A$. Let $Az=\lambda z$ with $z\ne0$ and $|\lambda|=\rho$, and let $x$ be the column of the numbers $|z_i|$. Inequalities between columns are meant for each coordinate.
+
+  *Step 1.* We have $Ax\ge\rho x$. In each row $\rho|z_i|=\bigl|\sum_ja_{ij}z_j\bigr|\le\sum_ja_{ij}|z_j|$.
+
+  *Step 2.* We have $Ax=\rho x$, and $x$ and $\rho$ are positive. Suppose $Ax-\rho x\ne0$. Then all entries of $A(Ax-\rho x)$ are positive. With $w=Ax$, whose entries are positive, $Aw>\rho w$. So there is $\varepsilon>0$ with $Aw\ge(\rho+\varepsilon)w$. Since $A$ has no negative entries, $A^kw\ge(\rho+\varepsilon)^kw$ for all $k$. The matrix $B=(\rho+\varepsilon)^{-1}A$ then satisfies $B^kw\ge w$ for all $k$. But all eigenvalues of $B$ have modulus less than $1$, so $B^k\to0$ by [[lin.positive.powers-vanish]]. This is a contradiction. So $Ax=\rho x$. As $x\ge0$ and $x\ne0$, all entries of $Ax$ are positive. Hence $\rho>0$ and all entries of $x$ are positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.perron
+requires:
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: Know that powers tend to zero when all eigenvalues are small.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Ax\ge\rho x$.
+  title: An inequality for the absolute values
+- id: s2
+  output: We have $Ax=\rho x$, and $x$ and $\rho$ are positive.
+  title: The inequality is an equality
+  after:
+  - s1
+hypotheses:
+- hypothesis: All entries of $A$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Positive/Perron.lean
+  declaration: Arche.Lessons.Positive.Perron.byRadius
+  scope: Takes moduli of a maximal eigenpair and excludes strict improvement by comparing normalized powers with
+    their zero limit from nilpotentParts.

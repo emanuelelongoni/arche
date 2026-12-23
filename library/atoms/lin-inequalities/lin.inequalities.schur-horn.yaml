@@ -1,0 +1,24 @@
+id: lin.inequalities.schur-horn
+kind: statement
+cluster: lin-inequalities
+status: draft
+title: Diagonals and eigenvalues
+gist: A list of numbers is the diagonal of a Hermitian matrix with given eigenvalues exactly if the eigenvalues
+  majorise it.
+body: |-
+  Let $d,\lambda\in\mathbb R^n$.
+
+  (a) (Schur) If $A$ is a Hermitian matrix with the diagonal entries $d_1,\ldots,d_n$ and the eigenvalues $\lambda_1,\ldots,\lambda_n$, then $d\prec\lambda$.
+
+  (b) (Horn) If $d\prec\lambda$, there is a real symmetric matrix with the diagonal entries $d_1,\ldots,d_n$ and the eigenvalues $\lambda_1,\ldots,\lambda_n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.inequalities.majorisation
+  capability: read
+  reason: Know the descriptions of majorisation.
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: Diagonalise Hermitian matrices.

@@ -1,0 +1,20 @@
+id: lin.spectral.courant-fischer
+kind: statement
+cluster: lin-spectral
+status: draft
+title: The Courant–Fischer description of eigenvalues
+gist: Each eigenvalue is the best guaranteed stretching that a subspace of the right size can offer.
+body: |-
+  Let $T$ be a self-adjoint operator on an inner product space $V$ of dimension $n$ over $\mathbb R$ or $\mathbb C$. Let $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$ be its eigenvalues, each listed as often as an orthonormal basis of eigenvectors requires. For $1\le k\le n$,
+  $$\lambda_k=\max_{\dim U=k}\ \min_{u\in U,\ \|u\|=1}\langle Tu,u\rangle,$$
+  where $U$ runs through the subspaces of dimension $k$.
+
+  So the ordered list of eigenvalues does not depend on the chosen basis.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.self-adjoint-real
+  capability: read
+  reason: Know that the eigenvalues are real.

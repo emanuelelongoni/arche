@@ -1,0 +1,17 @@
+id: logic.complexity.cook-levin
+kind: statement
+cluster: logic-complexity
+status: draft
+title: The theorem of Cook and Levin
+gist: The question whether a logical formula can be made true is as hard as every problem in NP.
+body: A *literal* is a variable $v$ or its negation $\overline v$, and a *clause* is a disjunction of literals.
+  SAT is the problem whether for a given finite set of clauses there are truth values of the variables that make
+  all clauses true. SAT is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np-facts
+  capability: read
+  reason: Know NP-complete problems.

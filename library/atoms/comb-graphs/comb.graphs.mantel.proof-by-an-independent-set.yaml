@@ -1,0 +1,47 @@
+id: comb.graphs.mantel.proof-by-an-independent-set
+kind: proof
+cluster: comb-graphs
+status: draft
+title: A largest set without edges
+gist: The neighbours of each vertex form a set without edges, so no degree exceeds the size of the largest such
+  set.
+body: |-
+  *The idea*
+
+  Call a set of vertices independent if no two of them are neighbours. Every edge has an end outside a given independent set.
+
+  *The argument*
+
+  Let $A$ be a largest independent set, with $a$ elements.
+
+  *Step 1.* We have $d(x)\le a$ for all $x$. The neighbours of $x$ form an independent set, because there are no triangles.
+
+  *Step 2.* There are at most $\frac{n^2}4$ edges. Every edge has an end outside $A$. So the number of edges is at most the sum of $d(x)$ over the $n-a$ vertices outside $A$, which is at most $a(n-a)\le\frac{n^2}4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.mantel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $d(x)\le a$ for all $x$.
+  title: Bound the degrees
+- id: s2
+  output: There are at most $\frac{n^2}4$ edges.
+  title: Count the edges from outside
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are no triangles.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Graphs/Mantel.lean
+  declaration: Arche.Lessons.Graphs.Mantel.independentSharp
+  scope: A largest independent set bounds every degree, and counting edge ends outside it gives the bound. The balanced
+    bipartite construction attains the bound at every even order.

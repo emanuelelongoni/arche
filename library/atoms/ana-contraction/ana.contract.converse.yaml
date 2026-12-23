@@ -1,0 +1,24 @@
+id: ana.contract.converse
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Fixed points detect completeness
+gist: A space with a missing limit has a closed subset on which some contraction has no fixed point.
+body: |-
+  Let $X$ be a metric space. The following are equivalent.
+
+  (a) $X$ is complete.
+
+  (b) For every nonempty closed subset $A$ of $X$, every contraction $A\to A$ has a fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the theorem for complete spaces.
+relations:
+- relation: contrasts-with
+  target: ana.contract.banach
+  reason: It is a converse of this theorem.

@@ -1,0 +1,24 @@
+id: geo.mechanics.false-volume.witness
+kind: witness
+cluster: geo-mechanics
+status: draft
+title: Three equal eigenvalues
+gist: The eigenvalues of the map do not come in pairs.
+body: |-
+  Let $A$ be the diagonal matrix with the entries $2,2,2,\frac18$. Its determinant is $1$. Suppose that $A$ preserves the alternating form $\beta$. For the basis vectors $e_1,e_2,e_3$ we have $\beta(e_i,e_j)=\beta(2e_i,2e_j)=4\beta(e_i,e_j)$. So $\beta(e_i,e_j)=0$ for $i,j\le3$. And $\beta(e_i,e_4)=\beta(2e_i,\frac18e_4)=\frac14\beta(e_i,e_4)$, so $\beta(e_i,e_4)=0$ too. So $\beta=0$.
+
+  *What is true*
+
+  In the plane the claim is true: there a matrix is symplectic if and only if its determinant is $1$. In higher dimensions the eigenvalues must come in pairs, by [[geo.mechanics.eigenvalues]], and a ball cannot be made thin in the plane of a position and its momentum, by [[geo.mechanics.squeezing]].
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: geo.mechanics.false-volume
+requires:
+- atom: geo.mechanics.false-volume
+  capability: read
+  reason: Test the claim on a diagonal matrix.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,20 @@
+id: nt.squares.unique
+kind: statement
+cluster: nt-squares
+status: draft
+title: A prime is a sum of two squares in one way only
+gist: Two representations of the same prime differ only in the order and the signs.
+body: |-
+  Let $p$ be a prime, and let $a,b,c,d$ be integers with
+  $$p=a^2+b^2=c^2+d^2.$$
+  Then $(c,d)$ is one of the pairs $(\pm a,\pm b)$ and $(\pm b,\pm a)$, where the signs are chosen independently.
+
+  So a prime that is a sum of two squares can be written in exactly one way as $a^2+b^2$ with $0<a\le b$. For a number that is not prime this can fail: $65=1^2+8^2=4^2+7^2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: nt.squares.which
+  reason: There it is asked whether a representation exists, here how many there are.

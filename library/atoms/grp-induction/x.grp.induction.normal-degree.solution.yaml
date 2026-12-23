@@ -1,0 +1,46 @@
+id: x.grp.induction.normal-degree.solution
+kind: solution
+cluster: grp-induction
+status: draft
+title: Make the subgroup central
+gist: In the stabiliser of one character the abelian subgroup acts by scalars, so its image is central.
+body: |-
+  *The answer*
+
+  Pass to the stabiliser of a character of $A$, and there to the image of the group in the general linear group.
+
+  *The argument*
+
+  *Step 1.* We have $V\cong\operatorname{Ind}_T^GU$, where $U$ is irreducible for a subgroup $T\ge A$ and $A$ acts on $U$ by scalars. Let $\theta$ be a character that occurs in $\operatorname{Res}_AV$. It has the degree $1$. Let $T$ be its stabiliser and $U=V_\theta$ as in [[grp.induction.clifford]]. On $U$ each $a\in A$ acts as $\theta(a)$.
+
+  *Step 2.* The degree divides $[G:A]$. Let $\overline T$ and $\overline A$ be the images of $T$ and $A$ in the group of invertible linear maps of $U$. Then $\overline A$ is contained in the centre of $\overline T$. So $\dim U$ divides $[\overline T:\overline A]$, by the fact that may be used, applied to $\overline T$. If $K$ is the kernel of $T$ on $U$, then $[\overline T:\overline A]=[T:AK]$, which divides $[T:A]$. So $\dim V=[G:T]\dim U$ divides $[G:T][T:A]=[G:A]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.induction.normal-degree
+requires:
+- atom: grp.induction.clifford
+  capability: apply
+  reason: Pass to the stabiliser of a character.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $V\cong\operatorname{Ind}_T^GU$, where $U$ is irreducible for a subgroup $T\ge A$ and $A$ acts
+    on $U$ by scalars.
+  title: The stabiliser
+- id: s2
+  output: The degree divides $[G:A]$.
+  title: The degree
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Induction/NormalDegree.lean
+  declaration: Arche.Lessons.Induction.NormalDegree.normalDegree
+  scope: The degree divides the index of the abelian normal subgroup, by Clifford's theorem and the statement for
+    a central subgroup. The latter, which the solution cites, is proved here through the integrality of a central
+    element.

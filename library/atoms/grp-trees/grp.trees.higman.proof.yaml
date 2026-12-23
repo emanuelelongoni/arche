@@ -1,0 +1,59 @@
+id: grp.trees.higman.proof
+kind: proof
+cluster: grp-trees
+status: draft
+title: Glue four small groups in a circle
+gist: Built from amalgams, the group is infinite. In a finite quotient a smallest prime divisor cannot exist.
+body: |-
+  *The idea*
+
+  With three elements in a circle the group would be trivial. With four elements one can divide the circle into two halves that meet in a free group.
+
+  *The argument*
+
+  *Step 1.* In the group $K$ with the generators $a,b$ and the relation $aba^{-1}=b^2$ both generators have infinite order, and $\langle a\rangle\cap\langle b\rangle=\{e\}$. Send $a$ to the map $x\mapsto2x$ and $b$ to $x\mapsto x+1$ on $\mathbb R$. The relation holds, because $2(\frac x2+1)=x+2$. The image of $a^i$ is the map $x\mapsto2^ix$, and the image of $b^j$ is $x\mapsto x+j$. These are equal only for $i=j=0$.
+
+  *Step 2.* In the group $H_1$ with the generators $a,b,c$ and the first two relations $a$ and $c$ are a basis of a free subgroup. $H_1$ is the amalgam of $\langle a,b\mid aba^{-1}=b^2\rangle$ and $\langle b,c\mid bcb^{-1}=c^2\rangle$ along the infinite cyclic group $\langle b\rangle$, which is a subgroup of both by the first step. No power of $a$ or $c$ with an exponent different from $0$ is in $\langle b\rangle$. So a nonempty product of such powers of $a$ and $c$ in turn is the product of a reduced sequence. By [[grp.trees.amalgam-normal-form]] it is not $e$.
+
+  *Step 3.* Part (a) holds. In the same way $c$ and $a$ are a basis of a free subgroup in the group $H_2$ with the generators $c,d,a$ and the last two relations. So $G$ is the amalgam of $H_1$ and $H_2$ along the free group with the basis $a,c$. By [[grp.trees.amalgam-normal-form]] it contains $H_1$, which is infinite.
+
+  *Step 4.* Part (b) holds. Let $\bar a,\bar b,\bar c,\bar d$ be the images in a finite group, with the orders $n_a,n_b,n_c,n_d$. If one image is $e$, all are: from $\bar a=e$ follows $\bar b=\bar b^2$, so $\bar b=e$, and so on around the circle. Suppose none is $e$. Let $p$ be the smallest prime that divides one of the four orders, say $n_b$. From $\bar a^{\,n}\,\bar b\,\bar a^{-n}=\bar b^{2^n}$ with $n=n_a$ we get $n_b\mid2^{n_a}-1$. So $p$ is odd, and $2^{n_a}\equiv1\pmod p$. The order of $2$ modulo $p$ is greater than $1$ and divides both $n_a$ and $p-1$. So $n_a$ has a prime divisor less than $p$, a contradiction. By symmetry the argument works for each of the four orders. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.higman
+requires:
+- atom: grp.trees.amalgam-normal-form
+  capability: apply
+  reason: Show that the pieces survive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the group $K$ with the generators $a,b$ and the relation $aba^{-1}=b^2$ both generators have infinite
+    order, and $\langle a\rangle\cap\langle b\rangle=\{e\}$.
+  title: The small groups
+- id: s2
+  output: In the group $H_1$ with the generators $a,b,c$ and the first two relations $a$ and $c$ are a basis of
+    a free subgroup.
+  title: Half of the circle
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The whole circle
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Finite quotients
+lean:
+  path: lean/Arche/Lessons/Trees/Higman.lean
+  declaration: Arche.Lessons.Trees.Higman.higman
+  scope: Proves infinitude and triviality of every finite image of the four-relator presentation by affine separation,
+    reduced words in the first amalgam, a second amalgam and least-prime descent. The amalgams detect an infinite-order
+    generator via a homomorphism without needing separate presentation isomorphisms.

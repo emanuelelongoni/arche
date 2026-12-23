@@ -1,0 +1,26 @@
+id: x.geo.mechanics.separatrix
+kind: problem
+cluster: geo-mechanics
+status: draft
+title: The pendulum that almost turns over
+gist: Find the motion of a pendulum whose energy is just enough to reach the top.
+body: |-
+  A pendulum satisfies $\varphi''=-\sin\varphi$, where $\varphi=0$ is the lowest position. It starts with $\varphi(0)=0$ and $\varphi'(0)=w>0$.
+
+  (a) Find the motion for $w=2$. Does it reach the top $\varphi=\pi$?
+
+  (b) Let $w>2$. Express the time $T(w)$ for a full turn by an integral, and show that $T(w)\to\infty$ for $w\to2$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.eg-pendulum
+  capability: read
+  reason: Know the energy of a pendulum.
+exercises:
+- atom: geo.mechanics.hamilton
+  capability: apply
+cue: unnamed
+difficulty:
+- length

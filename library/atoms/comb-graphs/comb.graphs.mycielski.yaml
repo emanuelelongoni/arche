@@ -1,0 +1,22 @@
+id: comb.graphs.mycielski
+kind: statement
+cluster: comb-graphs
+status: draft
+title: Many colours without triangles
+gist: A graph can need any number of colours although no three vertices are all joined.
+body: |-
+  Let $G$ be a graph with the vertices $v_1,\ldots,v_n$, where $n\ge1$. Add new vertices $u_1,\ldots,u_n$ and $w$. Join $u_i$ to all neighbours of $v_i$ in $G$, and join $w$ to all $u_i$. Let $M(G)$ be the new graph.
+
+  (a) If $G$ has no triangle, then $M(G)$ has none.
+
+  (b) $\chi(M(G))=\chi(G)+1$.
+
+  So for every $k\ge1$ there is a graph without triangles that has the chromatic number $k$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know the chromatic number.

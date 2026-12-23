@@ -1,0 +1,22 @@
+id: ring.roots.cyclotomic-prime-power
+kind: statement
+cluster: ring-roots
+status: draft
+title: Cyclotomic polynomials of prime powers
+gist: For a prime power the irreducibility can be seen from the coefficients after a shift.
+body: |-
+  Let $p$ be a prime, $k\ge1$ and $q=p^{k-1}$. The polynomial
+  $$\Phi=\frac{X^{pq}-1}{X^q-1}=X^{(p-1)q}+\cdots+X^{2q}+X^q+1$$
+  cannot be written as a product of two polynomials of positive degree with rational coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.cyclotomic
+  capability: read
+  reason: Know the general theorem.
+relations:
+- relation: specialises
+  target: fld.galois.cyclotomic
+  reason: Here the order of the roots of unity is a prime power.

@@ -1,0 +1,47 @@
+id: comb.matroids.greedy.proof-by-comparing-places
+kind: proof
+cluster: comb-matroids
+status: draft
+title: Compare the first with the first, the second with the second
+gist: At each place the greedy set has an element at least as heavy as any other independent set.
+body: |-
+  *The idea*
+
+  If another set had a heavier element at place $i$, one of its first $i$ elements could have been added earlier.
+
+  *The argument*
+
+  Let $A=\{a_1,\ldots,a_k\}$ in the order in which the elements are added, and $C=\{c_1,\ldots,c_l\}$ with $w(c_1)\ge\cdots\ge w(c_l)$.
+
+  *Step 1.* We have $l\le k$, and $w(c_i)\le w(a_i)$ for $i\le l$. If $e\notin A$, then $e$ did not fit to a subset of $A$, so $A+e$ is not independent. So $A$ is a basis, and $l\le k$. Suppose $w(c_i)>w(a_i)$ for some $i$. By the exchange rule for $\{a_1,\ldots,a_{i-1}\}$ and $\{c_1,\ldots,c_i\}$ there is $j\le i$ such that $c_j\notin\{a_1,\ldots,a_{i-1}\}$ and $\{a_1,\ldots,a_{i-1},c_j\}$ is independent. We have $w(c_j)\ge w(c_i)>w(a_i)$. So $c_j$ was examined before $a_i$. At this moment the set was a subset of $\{a_1,\ldots,a_{i-1}\}$. So $c_j$ did fit, and it was added before $a_i$, a contradiction.
+
+  *Step 2.* We have $w(C)\le w(A)$. Add the inequalities of the first step, and note that the weights $w(a_i)$ with $i>l$ are not negative. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.greedy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $l\le k$, and $w(c_i)\le w(a_i)$ for $i\le l$.
+  title: Compare the elements
+- id: s2
+  output: We have $w(C)\le w(A)$.
+  title: Add up
+  after:
+  - s1
+hypotheses:
+- hypothesis: The weights are not negative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matroids/Greedy.lean
+  declaration: Arche.Lessons.Matroids.Greedy.byPlaces
+  scope: Rejected elements cannot enlarge the result, and exchange between the two initial segments rules out a
+    heavier competitor at each position. Summing these comparisons and using nonnegative remaining weights gives
+    optimality.

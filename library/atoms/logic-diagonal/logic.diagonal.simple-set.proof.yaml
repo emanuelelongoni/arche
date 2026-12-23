@@ -1,0 +1,63 @@
+id: logic.diagonal.simple-set.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Take one large number from each list
+gist: From every listable set put one element that is large enough into S, and little enough is taken.
+body: |-
+  *The idea*
+
+  Post's idea is to satisfy infinitely many demands one by one. The $e$-th listable set demands one of its elements. It is given one that is larger than $2e$, so that the complement does not become too small.
+
+  *The argument*
+
+  Let $W_e$ be the domain of $\varphi_e$. By [[logic.diagonal.listable]] these are all listable sets.
+
+  *Step 1.* For each $e$ search through all pairs $(x,t)$ in a fixed order for the first one such that $x>2e$ and $\varphi_e(x)$ stops within $t$ steps, and let $h(e)=x$; the set $S$ of all values of $h$ is listable. The partial function $h$ is computable, and $y\in S$ exactly if there are $e$ and $t$ such that the search for $e$ succeeds within the first $t$ pairs with the result $y$. Use part (b) of [[logic.diagonal.listable]].
+
+  *Step 2.* If $W_e$ is infinite, it contains a number $x>2e$. So $h(e)$ is defined, and $h(e)\in W_e\cap S$.
+
+  *Step 3.* The complement of $S$ is infinite. If $h(e)\le2n$, then $2e<2n$, so $e<n$. So among the $2n+1$ numbers from $0$ to $2n$ at most $n$ belong to $S$.
+
+  *Step 4.* $S$ is not decidable. Otherwise its complement would be an infinite listable set that does not meet $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.diagonal.simple-set
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Describe listable sets as domains.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $e$ search through all pairs $(x,t)$ in a fixed order for the first one such that $x>2e$ and
+    $\varphi_e(x)$ stops within $t$ steps, and let $h(e)=x$; the set $S$ of all values of $h$ is listable.
+  title: The set
+- id: s2
+  output: If $W_e$ is infinite, it contains a number $x>2e$.
+  title: It meets every infinite listable set
+  after:
+  - s1
+- id: s3
+  output: The complement of $S$ is infinite.
+  title: Its complement is infinite
+  after:
+  - s1
+- id: s4
+  output: $S$ is not decidable.
+  title: It is not decidable
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Undecidable/SimpleSet.lean
+  declaration: Arche.Lessons.Undecidable.SimpleSet.certificate
+  scope: First successful pair search gives a listable range meeting every infinite listable set, with infinite
+    complement by counting and undecidability by complementation. The projection bounds search execution time instead
+    of the number of inspected pairs, and the undecidable lemma applies to any simple set.

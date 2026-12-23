@@ -1,0 +1,18 @@
+id: ring.comm.normalisation
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Noether's normalisation lemma
+gist: Every finitely generated algebra over a field is an integral extension of a ring of polynomials.
+body: |-
+  Let $K$ be a field and $A\ne0$ a commutative ring that contains $K$ and is generated over $K$ by $x_1,\ldots,x_n$. Elements $y_1,\ldots,y_d\in A$ are called *algebraically independent* over $K$ if $f(y_1,\ldots,y_d)\ne0$ for every nonzero polynomial $f$ over $K$.
+
+  There are $d\le n$ and algebraically independent $y_1,\ldots,y_d\in A$ such that $A$ is integral over $K[y_1,\ldots,y_d]$. If $x_1,\ldots,x_n$ are not algebraically independent, one can choose $d<n$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral-closure
+  capability: read
+  reason: Know integral extensions.

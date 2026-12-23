@@ -1,0 +1,44 @@
+id: nt.approx.e.proof-by-an-integral
+kind: proof
+cluster: nt-transcendence
+status: draft
+title: A small positive integral
+gist: Certain integrals of the exponential function are combinations of e and one with integer coefficients, and
+  they are too small.
+body: |-
+  *The idea*
+
+  A number $e=\frac pq$ gives every combination $ae+b$ with integers $a,b$ the form $\frac cq$. So such a combination cannot be positive and less than $\frac1q$.
+
+  *The argument*
+
+  For $n\ge1$ let $f(x)=\frac{x^n(1-x)^n}{n!}$ and $I_n=\int_0^1f(x)e^x\,dx$.
+
+  *Step 1.* There are integers $a_n,b_n$ with $I_n=a_ne+b_n$. All derivatives $f^{(k)}(0)$ are integers: the polynomial $n!f$ has integer coefficients and no members of a degree below $n$, so $f^{(k)}(0)$ is $\frac{k!}{n!}$ times an integer for $k\ge n$, and $0$ for $k<n$. As $f(1-x)=f(x)$, the numbers $f^{(k)}(1)$ are integers too. Let $F=f-f'+f''-\cdots+f^{(2n)}$. Then $F+F'=f$, so $(Fe^x)'=fe^x$ and $I_n=F(1)e-F(0)$.
+
+  *Step 2.* The number $e$ is irrational. Suppose $e=\frac pq$ with integers $p,q\ge1$. Then $qI_n$ is an integer. It is positive, because $f(x)e^x>0$ for $0<x<1$. But $I_n\le\frac e{n!}$, so $qI_n<1$ for large $n$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.approx.e
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $a_n,b_n$ with $I_n=a_ne+b_n$.
+  title: The integrals
+- id: s2
+  output: The number $e$ is irrational.
+  title: The contradiction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transcendence/EIntegral.lean
+  declaration: Arche.Lessons.Transcendence.EIntegral.irrationalE
+  scope: The reflected polynomial gives the alternating derivative sum, with integer endpoint values after factorial
+    division by the equal root multiplicities. Positivity and the factorial bound trap a cleared integral strictly
+    between zero and one.

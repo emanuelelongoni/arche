@@ -1,0 +1,30 @@
+id: ring.noncomm.radical
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: The Jacobson radical
+gist: Four descriptions, with maximal left ideals, simple modules, one-sided inverses and units, give the same ideal.
+body: |-
+  Let $R$ be a ring with $1\ne0$. For $x\in R$ the following are equivalent.
+
+  (a) $x$ lies in every maximal left ideal of $R$.
+
+  (b) $xM=0$ for every simple left module $M$.
+
+  (c) For every $r\in R$ the element $1-rx$ has a left inverse.
+
+  (d) For all $r,s\in R$ the element $1-rxs$ is a unit.
+
+  These $x$ form a two-sided ideal $J(R)$, the *Jacobson radical*. The same ideal arises with maximal right ideals and simple right modules.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know simple modules.
+relations:
+- relation: generalises
+  target: ring.jacobson.units
+  reason: There the ring is commutative.

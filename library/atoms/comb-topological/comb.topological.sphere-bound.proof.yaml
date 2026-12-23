@@ -1,0 +1,32 @@
+id: comb.topological.sphere-bound.proof
+kind: proof
+cluster: comb-topological
+status: draft
+title: Colour the sphere
+gist: A colouring of the graph gives a covering of the sphere by as many open sets as there are colours.
+body: |-
+  *The idea*
+
+  The set of a colour is the union of the sets of its vertices.
+
+  *The argument*
+
+  *Step 1.* In each colouring with $d+1$ colours two neighbours have the same colour. Let $A_i$ be the union of the $U_v$ over all $v$ with the colour $i$. These $d+1$ open sets cover $S^d$. By [[comb.topological.antipodal]] there are $i$ and $x$ with $x,-x\in A_i$. So $x\in U_v$ and $-x\in U_w$ for some $v,w$ with the colour $i$. By assumption $v$ and $w$ are neighbours. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.topological.sphere-bound
+requires:
+- atom: comb.topological.antipodal
+  capability: apply
+  reason: Find two opposite points in one set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In each colouring with $d+1$ colours two neighbours have the same colour.
+  title: Two neighbours with one colour

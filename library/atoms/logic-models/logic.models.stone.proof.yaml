@@ -1,0 +1,53 @@
+id: logic.models.stone.proof
+kind: proof
+cluster: logic-models
+status: draft
+title: Points are consistent decisions
+gist: An ultrafilter decides every element, and compactness says that finitely many conditions must already be contradictory.
+body: |-
+  *The idea*
+
+  If $B$ consists of subsets of a set $X$, every point $x\in X$ gives an ultrafilter, the set of all members of $B$ that contain $x$. So ultrafilters are a substitute for points.
+
+  *The argument*
+
+  *Step 1.* We have $S_{a\wedge b}=S_a\cap S_b$, $S_{a'}=S\setminus S_a$ and $S_{a\vee b}=S_a\cup S_b$, and $a\mapsto S_a$ is injective. The first two rules are the definitions of filters and ultrafilters, and the third follows from them. If $a\ne b$, then $a\not\le b$ or $b\not\le a$. By [[logic.models.boolean-ultrafilter]] some ultrafilter contains one of them and not the other.
+
+  *Step 2.* The space $S$ is a compact Hausdorff space. By the first rule intersections of two open sets are open. If $F\ne G$, there is $a\in F$ with $a\notin G$. So $F\in S_a$ and $G\in S_{a'}$, and these sets are disjoint. Now let $S$ be the union of sets $S_a$ with $a\in A$, for some $A\subseteq B$. Suppose that no finite number of them is enough. Then $a_1\vee\cdots\vee a_k\ne1$ for all $a_1,\ldots,a_k\in A$, so $a_1'\wedge\cdots\wedge a_k'\ne0$. So the elements above such intersections form a filter. An ultrafilter that contains it contains no $a\in A$, so it lies in no $S_a$, a contradiction.
+
+  *Step 3.* The sets that are both open and closed are exactly the $S_a$, so (b) holds. Each $S_a$ is open, and its complement $S_{a'}$ is too. Let $C$ be open and closed. As an open set it is a union of sets $S_a$. As a closed subset of a compact space it is compact, so finitely many of them are enough. By the first step a finite union of such sets is again one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: logic.models.stone
+requires:
+- atom: logic.models.boolean-ultrafilter
+  capability: apply
+  reason: Find enough ultrafilters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $S_{a\wedge b}=S_a\cap S_b$, $S_{a'}=S\setminus S_a$ and $S_{a\vee b}=S_a\cup S_b$, and $a\mapsto
+    S_a$ is injective.
+  title: The rules
+- id: s2
+  output: The space $S$ is a compact Hausdorff space.
+  title: The space
+  after:
+  - s1
+- id: s3
+  output: The sets that are both open and closed are exactly the $S_a$, so (b) holds.
+  title: Open and closed sets
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/Stone.lean
+  declaration: Arche.Lessons.TruthInStructures.Stone.stone
+  scope: The basic sets preserve meet, join and complement and separate elements. Disjoint neighbourhoods, the filter
+    of finite intersections of complements and finite subcovers give a compact Hausdorff space and a bijection onto
+    its clopens.

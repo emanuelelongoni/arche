@@ -1,0 +1,31 @@
+id: nt.reciprocity.jacobi
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: Reciprocity for the Jacobi symbol
+gist: The three laws for primes hold in the same words for odd positive numbers without common factors.
+body: |-
+  Let $m$ and $n$ be odd positive integers.
+
+  (a) $\bigl(\frac{-1}n\bigr)=(-1)^{(n-1)/2}$.
+
+  (b) $\bigl(\frac2n\bigr)=(-1)^{(n^2-1)/8}$. This is $1$ if $n\equiv\pm1\pmod8$ and $-1$ if $n\equiv\pm3\pmod8$.
+
+  (c) If $m$ and $n$ are coprime, then
+  $$\Bigl(\frac mn\Bigr)\Bigl(\frac nm\Bigr)=(-1)^{\frac{m-1}2\cdot\frac{n-1}2}.$$
+
+  For $m=1$ or $n=1$ all symbols with modulus $1$ and all symbols of $1$ are $1$, and the three formulas hold.
+
+  The gain is practical. A symbol can be computed by exchanging and reducing, as in Euclid's algorithm, and apart from factors $2$ nothing has to be split off.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: read
+  reason: Know the symbol for a composite modulus.
+relations:
+- relation: generalises
+  target: nt.reciprocity.reciprocity
+  reason: Two different odd primes are the case in which neither number can be factored.

@@ -1,0 +1,21 @@
+id: lin.svd.existence.comparison
+kind: comparison
+cluster: lin-singular-values
+status: draft
+title: From the spectral theorem or from a longest image
+gist: One proof reduces the matrix to a symmetric one, and the other repeats the idea behind the spectral theorem.
+body: |-
+  The proof by the spectral theorem [[lin.svd.existence.proof-by-the-spectral-theorem]] is short and tells how to find everything: the $v_i$ are eigenvectors of $A^*A$ and the $\sigma_i$ are the square roots of the eigenvalues. In numerical work forming $A^*A$ is avoided, because squaring small numbers loses digits.
+
+  The proof by a longest image [[lin.svd.existence.proof-by-maximising]] does not need the spectral theorem. It gives the meaning of the numbers directly: $\sigma_1$ is the greatest stretching, $\sigma_2$ is the greatest stretching among vectors perpendicular to $v_1$, and so on. Applied to a self-adjoint matrix, it is close to the proof of the spectral theorem by a maximum [[lin.spectral.real-spectral.proof-by-maximising]].
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.svd.existence.proof-by-the-spectral-theorem
+- lin.svd.existence.proof-by-maximising
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: Know what a singular value decomposition is.

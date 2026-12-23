@@ -1,0 +1,24 @@
+id: prob.brownian.false-root.witness
+kind: witness
+cluster: prob-brownian
+status: draft
+title: Many attempts
+gist: Among many independent increments one is unusually large.
+body: |-
+  Fix an integer $C>0$. For $h=2^{-n}$ the $2^n$ numbers $Z_j=\frac{B_{jh}-B_{(j-1)h}}{\sqrt h}$ are independent and standard normal. Let $p=P(|Z_1|>C)>0$. The probability that all $|Z_j|\le C$ is $(1-p)^{2^n}$, and it tends to $0$ for $n\to\infty$. So the probability that this holds for all large $n$ is $0$. Take the union over all integers $C$. Almost surely no $C$ is large enough.
+
+  *What is true*
+
+  For each fixed $t$ and $h$ the bound holds with a high probability if $C$ is large. For all $t$ at the same time one needs a larger bound. The construction by midpoints shows that $C\sqrt{h\ln\frac1h}$ is enough. Lévy found the best constant $C=\sqrt2$ for small $h$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: prob.brownian.false-root
+requires:
+- atom: prob.brownian.false-root
+  capability: read
+  reason: Test the claim on many disjoint intervals.
+parts:
+- id: what-is-true
+  title: What is true

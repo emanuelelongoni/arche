@@ -1,0 +1,22 @@
+id: ana.hilbert.orthonormal
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: Orthonormal bases
+gist: In a Hilbert space every vector is the sum of its components along an orthonormal basis.
+body: |-
+  Let $H$ be a Hilbert space and $(e_i)_{i\in I}$ a family of vectors with $\langle e_i,e_j\rangle=0$ for $i\ne j$ and $\|e_i\|=1$. For $x\in H$ let $x_i=\langle x,e_i\rangle$.
+
+  (a) $\sum_{i\in I}|x_i|^2\le\|x\|^2$. So only countably many $x_i$ are different from $0$. The sum $\sum x_ie_i$ converges in every order to the perpendicular projection of $x$ to the closure of the span of the $e_i$.
+
+  (b) The following are equivalent. In this case the family is called an *orthonormal basis*. (1) The span of the $e_i$ is dense. (2) Only $x=0$ is perpendicular to all $e_i$. (3) $\sum|x_i|^2=\|x\|^2$ for all $x\in H$.
+
+  (c) If $H$ has a countable dense subset and infinite dimension, it has an orthonormal basis $e_1,e_2,\ldots$, and $x\mapsto(x_i)$ is a bijective linear map to the space $\ell^2$ of the sequences with $\sum|x_i|^2<\infty$ that preserves the inner product. So any two such spaces over the same field are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.projection
+  capability: read
+  reason: Know perpendicular projections.

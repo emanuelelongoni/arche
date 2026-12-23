@@ -1,0 +1,37 @@
+id: top.loops.no-retraction.proof-by-degree
+kind: proof
+cluster: top-homotopy
+status: draft
+title: The identity runs around once
+gist: A map that extends to the disc has degree zero, but the identity has degree one.
+body: |-
+  *The idea*
+
+  Such a map $r$ would extend the identity of the circle to the disc.
+
+  *The argument*
+
+  *Step 1.* There is no such map $r$. The restriction of $r$ to $S^1$ is the identity $z\mapsto z^1$, which has the degree $1$. By part (b) of [[top.loops.degree-homotopy]] a map that extends to $D$ has the degree $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.no-retraction
+requires:
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Use that maps with an extension have degree zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no such map $r$.
+  title: Two values of a degree
+lean:
+  path: lean/Arche/Lessons/Loops/NoRetraction.lean
+  declaration: Arche.Lessons.Loops.NoRetraction.byDegree
+  scope: The identity circle map has degree one by its angle lift and would have degree zero if it extended over
+    the closed disc.

@@ -1,0 +1,22 @@
+id: nt.functions.reciprocal-squares
+kind: statement
+cluster: nt-functions
+status: draft
+title: Two sums over reciprocal squares
+gist: The sum of the reciprocal squares and the same sum with the signs of the Möbius function are reciprocal to
+  each other.
+body: |-
+  (a) The series $\sum_{n\ge1}\frac1{n^2}$ converges. Its sum $Z$ satisfies $1<Z\le2$, and for every integer $N\ge1$
+  $$\sum_{n>N}\frac1{n^2}\le\frac1N.$$
+
+  (b) The series $\sum_{d\ge1}\frac{\mu(d)}{d^2}$ converges absolutely, and its sum is $\frac1Z$.
+
+  Euler found that $Z=\frac{\pi^2}6$. This value is not used here.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the signs $\mu(d)$.

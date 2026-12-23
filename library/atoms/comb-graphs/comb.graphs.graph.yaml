@@ -1,0 +1,16 @@
+id: comb.graphs.graph
+kind: definition
+cluster: comb-graphs
+status: draft
+title: Graphs and walks
+gist: A graph consists of points and of lines that join some pairs of them.
+body: |-
+  A *graph* $G$ consists of a finite set $V$ of *vertices* and a set $E$ of pairs $\{x,y\}$ of different vertices, the *edges*. We write $xy$ for the edge $\{x,y\}$ and call $x$ and $y$ *neighbours*. The *degree* $d(x)$ is the number of neighbours of $x$. Each edge has two ends, so $\sum_xd(x)=2|E|$.
+
+  A *walk* of length $k$ is a sequence $v_0,v_1,\ldots,v_k$ of vertices in which consecutive ones are neighbours. It is *closed* if $v_k=v_0$. It is a *path* if all its vertices are different. A *cycle* is a closed walk of length $k\ge3$ in which $v_1,\ldots,v_k$ are different.
+
+  Two vertices are *connected* if a walk leads from one to the other. This is an equivalence relation, and its classes are the *components* of $G$. The graph is connected if it has exactly one component. A *tree* is a connected graph without cycles. A *leaf* is a vertex of degree $1$. A *spanning tree* of $G$ is a tree that has all vertices of $G$ and some of its edges.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

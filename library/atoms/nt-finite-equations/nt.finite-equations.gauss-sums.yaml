@@ -1,0 +1,25 @@
+id: nt.finite-equations.gauss-sums
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Gauss sums
+gist: Sums that mix the two kinds of characters of a finite field have the square root of its size as absolute value.
+body: |-
+  Let $F$ be a field with $q=p^r$ elements. Let $\operatorname{Tr}(x)=x+x^p+\cdots+x^{p^{r-1}}\in\mathbb Z/p$ and $\psi(x)=e^{2\pi i\operatorname{Tr}(x)/p}$. So $\psi(x+y)=\psi(x)\psi(y)$, and $\psi$ is not constant. Let $\chi:F^\times\to\mathbb C^\times$ be a homomorphism, a *multiplicative character*. Put $\chi(0)=0$ if $\chi$ is not constant. The constant character is $\epsilon$, with $\epsilon(0)=1$. The *Gauss sum* is
+  $$g(\chi)=\sum_{t\in F}\chi(t)\psi(t).$$
+
+  (a) $\sum_t\chi(t)\psi(at)=\overline{\chi(a)}\,g(\chi)$ for $a\ne0$.
+
+  (b) $g(\epsilon)=0$. For $\chi\ne\epsilon$ we have $|g(\chi)|=\sqrt q$ and $g(\chi)g(\bar\chi)=\chi(-1)\,q$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.dual-group
+  capability: read
+  reason: Know characters of finite abelian groups.
+relations:
+- relation: generalises
+  target: nt.reciprocity.gauss-sum-square
+  reason: That is the case of squares modulo a prime.

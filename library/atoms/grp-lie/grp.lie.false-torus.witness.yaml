@@ -1,0 +1,25 @@
+id: grp.lie.false-torus.witness
+kind: witness
+cluster: grp-lie
+status: draft
+title: Three half turns
+gist: The half turns about three perpendicular axes commute, but a connected abelian group of rotations contains
+  at most one half turn.
+body: |-
+  The matrices $1$, $\operatorname{diag}(1,-1,-1)$, $\operatorname{diag}(-1,1,-1)$ and $\operatorname{diag}(-1,-1,1)$ form an abelian subgroup $B$ of $\mathrm{SO}(3)$. Suppose that $B\subseteq C$ with a connected abelian subgroup $C$. The elements of $C$ commute with $\operatorname{diag}(1,-1,-1)$, $\operatorname{diag}(-1,1,-1)$ and $\operatorname{diag}(-1,-1,1)$. So they preserve the three coordinate axes, the eigenspaces for the eigenvalue $1$. So they are diagonal with the entries $\pm1$, and $C=B$. This group is not connected.
+
+  *What is true*
+
+  In $U(n)$ the claim holds by [[grp.lie.torus]]. In $\mathrm{SO}(3)$ every single rotation lies in a connected abelian subgroup, the group of all rotations about its axis. The same is true for each element of a compact connected group of matrices, but not for each abelian subgroup. The two groups of quaternions $\pm1,\pm i,\pm j,\pm k$ and $B$ explain the difference: in $\mathrm{SU}(2)$, which covers $\mathrm{SO}(3)$, the elements over $B$ do not commute.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: grp.lie.false-torus
+requires:
+- atom: grp.lie.false-torus
+  capability: read
+  reason: Look for commuting rotations with different axes.
+parts:
+- id: what-is-true
+  title: What is true

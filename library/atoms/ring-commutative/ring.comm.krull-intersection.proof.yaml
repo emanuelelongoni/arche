@@ -1,0 +1,64 @@
+id: ring.comm.krull-intersection.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: The intersection is not made smaller
+gist: The intersection reproduces itself under multiplication with the ideal, and so one number kills it.
+body: |-
+  *The idea*
+
+  One expects $IN=N$. This is not obvious, because an element of $N$ is a combination with coefficients in $I$ of elements of $M$, not of $N$. The lemma of Artin and Rees fills this gap.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $c$ be as in [[ring.comm.artin-rees]] for $N$. As $N$ is contained in all $I^nM$, the equation for $n=c+1$ says $N=IN$. By [[ring.comm.noetherian-modules]] $N$ is finitely generated. Use [[ring.comm.determinant-trick]].
+
+  *Step 2.* Part (b) holds. The element $1-a$ lies in no maximal ideal. So it is a unit, and $N=0$.
+
+  *Step 3.* Part (c) holds. Take $M=R$. As $I\ne R$, we have $1-a\ne0$. In a domain it kills only $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.krull-intersection
+requires:
+- atom: ring.comm.artin-rees
+  capability: apply
+  reason: Compare the intersection with its product with the ideal.
+- atom: ring.comm.determinant-trick
+  capability: apply
+  reason: Find a number that kills the intersection.
+- atom: ring.comm.noetherian-modules
+  capability: apply
+  reason: Know that the intersection is finitely generated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The general case
+- id: s2
+  output: Part (b) holds.
+  title: Ideals in all maximal ideals
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Domains
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s1
+- hypothesis: $M$ is finitely generated.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/KrullIntersection.lean
+  declaration: Arche.Lessons.CommutativeRings.KrullIntersection.certificate
+  scope: Artin–Rees at c+1 and the determinant trick give the annihilator, followed by the Jacobson radical and
+    domain conclusions. Including power zero leaves the intersections unchanged.

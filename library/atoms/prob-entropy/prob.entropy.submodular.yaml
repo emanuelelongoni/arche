@@ -1,0 +1,19 @@
+id: prob.entropy.submodular
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Entropy of groups of variables
+gist: Two overlapping groups of variables together carry at least as much information as their union and their common
+  part.
+body: |-
+  Let $X=(X_1,\ldots,X_n)$ be a random variable on a finite probability space, and for $S\subseteq\{1,\ldots,n\}$ let $X_S$ consist of the $X_i$ with $i\in S$, where $H(X_\emptyset)=0$. For all $S$ and $T$
+  $$H(X_S)+H(X_T)\ge H(X_{S\cup T})+H(X_{S\cap T}).$$
+  If $S\subseteq T$, then $H(X_S)\le H(X_T)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know entropy and conditional entropy.

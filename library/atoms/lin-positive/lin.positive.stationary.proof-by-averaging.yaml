@@ -1,0 +1,50 @@
+id: lin.positive.stationary.proof-by-averaging
+kind: proof
+cluster: lin-positive
+status: draft
+title: Averages over time
+gist: The average over a long time changes very little in one more step.
+body: |-
+  *The idea*
+
+  Start anywhere and take the average of the distributions at the times $0,1,\ldots,k-1$. One more step replaces only the first term by a new last term.
+
+  *The argument*
+
+  Choose a distribution $\mu$, which is possible because the set $S$ of states is not empty. For $k\ge1$ let $\mu_k=\frac1k(\mu+\mu P+\cdots+\mu P^{k-1})$. This is a distribution.
+
+  *Step 1.* We have $\|\mu_kP-\mu_k\|_1\le\frac2k$. The sums cancel up to $\mu_kP-\mu_k=\frac1k(\mu P^k-\mu)$, and each distribution has norm $1$.
+
+  *Step 2.* A limit of a subsequence of $\mu_1,\mu_2,\ldots$ is a stationary distribution. The distributions form a closed bounded subset of $\mathbb R^S$, so a subsequence converges to a distribution $\pi$. The map $z\mapsto zP-z$ is continuous, so $\pi P-\pi=0$ by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.stationary
+requires:
+- atom: lin.positive.markov
+  capability: apply
+  reason: Move distributions by a stochastic matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|\mu_kP-\mu_k\|_1\le\frac2k$.
+  title: One step changes the average little
+- id: s2
+  output: A limit of a subsequence of $\mu_1,\mu_2,\ldots$ is a stationary distribution.
+  title: Pass to a limit
+  after:
+  - s1
+hypotheses:
+- hypothesis: The set of states is finite and not empty.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Positive/Stationary.lean
+  declaration: Arche.Lessons.Positive.Stationary.averaging
+  scope: Starting at an arbitrary point mass, telescoping gives the ℓ¹ defect bound 2/k. A subsequence in the compact
+    simplex converges to a stationary distribution by continuity.

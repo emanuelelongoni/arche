@@ -1,0 +1,52 @@
+id: comb.order.konig.proof-by-alternating-paths
+kind: proof
+cluster: comb-order
+status: draft
+title: The points that can be reached
+gist: Start at the unmatched points, follow alternating paths, and read off a cover.
+body: |-
+  *The idea*
+
+  Let $M$ be a largest independent set of edges. Look at all points that can be reached from unmatched points of $A$ by paths that use edges outside $M$ and in $M$ in turn. The reachable points in $B$ and the unreachable ones in $A$ form a cover.
+
+  *The argument*
+
+  *Step 1.* Every cover has at least $|M|$ elements, since it contains an end of each edge of $M$, and the ends are different.
+
+  *Step 2.* Let $Z$ be the set of points that can be reached from points of $A$ without an edge in $M$ by paths whose edges are alternately outside $M$ and in $M$; then every point in $Z\cap B$ is an end of an edge of $M$. Otherwise there would be such a path from an unmatched point of $A$ to an unmatched point of $B$. It has one edge more outside $M$ than in $M$. Exchanging the two kinds would give a larger independent set.
+
+  *Step 3.* The set $C=(A\setminus Z)\cup(B\cap Z)$ is a cover with $|M|$ elements. Let $(a,b)\in E$ with $a\in Z$. If $(a,b)\notin M$, then $b$ can be reached through $a$. If $(a,b)\in M$, then $a$ was reached through $b$. So $b\in Z$ in both cases, and $C$ is a cover. Every point of $C$ is an end of an edge in $M$: the points of $A\setminus Z$ because unmatched points of $A$ lie in $Z$, and those in $B\cap Z$ by the second step. No edge of $M$ has both ends in $C$: if $b\in Z$ and $(a,b)\in M$, then $a\in Z$. So $|C|\le|M|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.order.konig
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every cover has at least $|M|$ elements, since it contains an end of each edge of $M$, and the ends are
+    different.
+  title: One inequality
+- id: s2
+  output: Let $Z$ be the set of points that can be reached from points of $A$ without an edge in $M$ by paths whose
+    edges are alternately outside $M$ and in $M$; then every point in $Z\cap B$ is an end of an edge of $M$.
+  title: The reachable points
+- id: s3
+  output: The set $C=(A\setminus Z)\cup(B\cap Z)$ is a cover with $|M|$ elements.
+  title: A cover of the right size
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is an independent set of edges of the largest size.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matchings/Konig.lean
+  declaration: Arche.Lessons.Matchings.Konig.byPaths
+  scope: A maximum matching and a minimum cover have equal size on finite bipartite graphs. Alternating paths carry
+    the matching obtained by flipping their edges, ruling out free reachable right endpoints and giving the cover
+    by unreachable left and reachable right vertices.

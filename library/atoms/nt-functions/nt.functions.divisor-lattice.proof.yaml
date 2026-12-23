@@ -1,0 +1,81 @@
+id: nt.functions.divisor-lattice.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: A product of chains
+gist: The divisors of a number form a box, with one side for each prime.
+body: |-
+  *The idea*
+
+  A divisor is given by the exponents of its primes. One divides another if each exponent is at most the other one. So the divisors form a product of chains. On a chain the coefficients are found at a glance, and a product of ordered sets has the products as coefficients.
+
+  *The argument*
+
+  In each case it is enough to check that the proposed values satisfy the equations in part (a) of [[nt.functions.poset-inversion]], because these have only one solution.
+
+  *Step 1.* Statement (a) holds. For $j=i$ the sum of the proposed values over $i\le z\le j$ is $1$. For $j=i+1$ it is $1-1=0$. For $j\ge i+2$ it is $1-1+0+\cdots+0=0$.
+
+  *Step 2.* Statement (b) holds. The elements between $(x,x')$ and $(y,y')$ are the pairs $(z,z')$ with $x\le z\le y$ and $x'\le z'\le y'$. So the sum of the proposed values is
+  $$\Bigl(\sum_{x\le z\le y}\mu_P(x,z)\Bigr)\Bigl(\sum_{x'\le z'\le y'}\mu_Q(x',z')\Bigr).$$
+  It is $1$ if $x=y$ and $x'=y'$. Otherwise one of the factors is $0$.
+
+  *Step 3.* If an order-preserving bijection with order-preserving inverse carries the interval $[x,y]$ of $P$ to the interval $[x',y']$ of $Q$, then $\mu_P(x,y)=\mu_Q(x',y')$. The equations that determine $\mu_P(x,z)$ for $z\in[x,y]$ involve only elements of $[x,y]$ and their order. The bijection carries them to the equations for $\mu_Q$. It takes the least element $x$ to $x'$ and the greatest element $y$ to $y'$.
+
+  *Step 4.* Let $\frac nd=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, where $r=0$ if $n=d$. The interval $[d,n]$ in $D$ corresponds to the product of the chains $0<1<\cdots<k_i$, for $i=1,\ldots,r$, in such a way that $d$ goes to $(0,\ldots,0)$ and $n$ to $(k_1,\ldots,k_r)$. Every $z$ with $d\mid z\mid n$ is $z=dt$ with a unique divisor $t$ of $\frac nd$, and $dt\mid dt'$ holds exactly if $t\mid t'$. Write $t=p_1^{j_1}\cdots p_r^{j_r}$ with $0\le j_i\le k_i$. By [[ring.factors.exponent-order]] $t$ divides $t'$ exactly if $j_i\le j_i'$ for every $i$.
+
+  *Step 5.* Statement (c) holds. By the third and fourth steps $\mu_D(d,n)$ is the value of the Möbius function of a product of $r$ chains at its least and greatest element. By the second step, used repeatedly, this is the product of the values $\mu_{C_i}(0,k_i)$ for the chains $C_i$. By the first step the factor is $-1$ if $k_i=1$ and $0$ if $k_i\ge2$. So the product is $(-1)^r$ if $\frac nd$ is a product of $r$ distinct primes, and $0$ if $\frac nd$ is not squarefree. For $r=0$ it is $1$. This is $\mu\bigl(\frac nd\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.divisor-lattice
+requires:
+- atom: nt.functions.divisor-lattice
+  capability: read
+  reason: Know the three claims and the order on a product.
+- atom: nt.functions.poset-inversion
+  capability: apply
+  reason: Use that the defining equations have only one solution.
+- atom: ring.factors.exponent-order
+  capability: apply
+  reason: Compare divisors by comparing the exponents of their primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Chains
+- id: s2
+  output: Statement (b) holds.
+  title: Products
+- id: s3
+  output: If an order-preserving bijection with order-preserving inverse carries the interval $[x,y]$ of $P$ to
+    the interval $[x',y']$ of $Q$, then $\mu_P(x,y)=\mu_Q(x',y')$.
+  title: Only the interval matters
+- id: s4
+  output: Let $\frac nd=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, where $r=0$ if $n=d$.
+  title: The interval from d to n is a product of chains
+- id: s5
+  output: Statement (c) holds.
+  title: Read off the value
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The sets $P$ and $Q$ are finite.
+  used_in:
+  - s2
+- hypothesis: $d\mid n$.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/DivisorLattice.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.DivisorLattice.divisor
+  scope: Theorems finiteChain and product establish (a) and (b) by row uniqueness. For (c) interval transport sends
+    each intermediate divisor to its quotient exponents, then repeated product splitting evaluates the chain factors
+    including the empty product.

@@ -2080,7 +2080,7 @@ theorem autOfCyclicEx08TotientEight (n : ℕ) :
         · exact h3 he.symm
         · exact h5 he.symm
       have hz : n.factorization p = 0 := Finsupp.notMem_support_iff.mp (Nat.support_factorization n ▸ hp)
-      simp [h2, h3, h5, hz]
+      simp [Ne.symm h2, Ne.symm h3, Ne.symm h5, hz]
     have t2 : Nat.totient (2 ^ a) = 2 ^ (a - 1) := by
       by_cases ha : a = 0
       · simp [ha]

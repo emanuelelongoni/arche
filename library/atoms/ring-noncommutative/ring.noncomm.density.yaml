@@ -1,0 +1,17 @@
+id: ring.noncomm.density
+kind: statement
+cluster: ring-noncommutative
+status: draft
+title: Jacobson's density theorem
+gist: A ring that acts simply can send finitely many independent elements to arbitrary places.
+body: Let $M$ be a simple $R$-module and $D=\operatorname{End}_R(M)$, so that $M$ is a vector space over the division
+  ring $D$. Let $x_1,\ldots,x_n\in M$ be linearly independent over $D$ and $y_1,\ldots,y_n\in M$ arbitrary. Then
+  there is $r\in R$ with $rx_i=y_i$ for $i=1,\ldots,n$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.schur
+  capability: read
+  reason: Know that the endomorphisms of a simple module form a division ring.

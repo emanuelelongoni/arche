@@ -1,0 +1,46 @@
+id: top.cohomology.universal.proof
+kind: proof
+cluster: top-cohomology
+status: draft
+title: Split the complex into small pieces
+gist: Over a field one extends linear functions, and over the integers Smith's normal form cuts the complex into
+  pieces with one or two terms.
+body: |-
+  *The idea*
+
+  Let $Z_n$ be the cycles and $B_n$ the boundaries in $C_n=C_n(K)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $\delta f=0$, then $f$ vanishes on $B_n$. If $f=\delta g$, it vanishes on $Z_n$. So the value $f(z)$ depends only on the classes. Each linear function on $Z_n/B_n$ extends to a linear function on $C_n/B_n$, since $R$ is a field. This is a cocycle with the given values. If a cocycle $f$ vanishes on $Z_n$, it has the form $g\circ\partial$ with a linear function $g$ on $B_{n-1}$, which extends to $C_{n-1}$. So $f=\delta g$.
+
+  *Step 2.* Over $\mathbb Z$ the complex $C_*$ is a direct sum of complexes of the forms $\mathbb Z$ in one degree, and $\mathbb Z\xrightarrow{\ d\ }\mathbb Z$ in two consecutive degrees with an integer $d\ge1$. As $C_n/Z_n\cong B_{n-1}$ is free, $C_n=Z_n\oplus W_n$ with $\partial:W_n\to Z_{n-1}$ injective. By Smith's normal form there are bases of $W_n$ and $Z_{n-1}$ for which $\partial w_i=d_iz_i$ with $d_i\ge1$. The basis of $Z_{n-1}$ consists of the $z_i$ with $i\le\operatorname{rank}W_n$ and further elements. These bases give the pieces.
+
+  *Step 3.* Part (b) holds. Homology and cohomology are direct sums over the pieces. A piece $\mathbb Z$ in degree $n$ contributes $\mathbb Z$ to $H_n$ and to $H^n$. A piece $\mathbb Z\xrightarrow{d}\mathbb Z$ from degree $n$ to degree $n-1$ contributes $\mathbb Z/d$ to $H_{n-1}$. The dual map goes from degree $n-1$ to degree $n$ and is again the multiplication by $d$. So it contributes $\mathbb Z/d$ to $H^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.cohomology.universal
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: Bring the boundary maps to diagonal form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Fields
+- id: s2
+  output: Over $\mathbb Z$ the complex $C_*$ is a direct sum of complexes of the forms $\mathbb Z$ in one degree,
+    and $\mathbb Z\xrightarrow{\ d\ }\mathbb Z$ in two consecutive degrees with an integer $d\ge1$.
+  title: Small pieces
+- id: s3
+  output: Part (b) holds.
+  title: Integers
+  after:
+  - s2

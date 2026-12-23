@@ -1,0 +1,21 @@
+id: logic.games.measurable
+kind: statement
+cluster: logic-games
+status: draft
+title: Analytic sets can be measured
+gist: An analytic set can be approximated from inside by compact sets as well as its outer measure demands.
+body: Let $\mu$ be a measure with $\mu(X)<\infty$ on the Borel sets of a Polish space $X$, and let $A\subseteq X$
+  be analytic. For each $\varepsilon>0$ there is a compact set $K\subseteq A$ with $\mu(C)\le\mu(K)+\varepsilon$
+  for some Borel set $C\supseteq A$. So there are Borel sets $B\subseteq A\subseteq C$ with $\mu(C\setminus B)=0$.
+  In particular each analytic subset of $\mathbb R^n$ is measurable for the Lebesgue measure.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.analytic
+  capability: read
+  reason: Know analytic sets.
+- atom: ana.measure.regular
+  capability: read
+  reason: Know measures on Borel sets and approximation.

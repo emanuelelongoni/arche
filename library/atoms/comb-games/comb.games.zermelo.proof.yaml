@@ -1,0 +1,48 @@
+id: comb.games.zermelo.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: Think from the end
+gist: A player who can move to a position that is won wins, and if there is no such move, the other player wins.
+body: |-
+  *The idea*
+
+  Look at the last positions first. Then a position is good for the player to move if one of the moves leads to a position that is good for this player.
+
+  *The argument*
+
+  *Step 1.* At most one player has a winning strategy. If both followed theirs, both would win the same play.
+
+  *Step 2.* One of the players has a winning strategy. Go through the pairs of a position and a player who has to move, in the order of the greatest number of moves that a play can still have. Mark each pair with one of the players. If there is no move, mark it with the player whom the rule names as the winner. Otherwise let it be the turn of $A$. All pairs that $A$ can reach by one move are already marked. If one of them is marked with $A$, mark the pair with $A$, and choose one such move for it. If all are marked with $B$, mark the pair with $B$. Now the player with whom a pair is marked follows the chosen moves. Then every pair in the play has the same mark: a chosen move preserves it, and so does every move of the other player. At the end the mark names the winner. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.zermelo
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At most one player has a winning strategy.
+  title: Not both
+- id: s2
+  output: One of the players has a winning strategy.
+  title: One of them
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every play ends after at most $N$ moves.
+  used_in:
+  - s2
+- hypothesis: There are no draws.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Games/Zermelo.lean
+  declaration: Arche.Lessons.Games.Zermelo.cert
+  scope: On a well-founded move relation with a terminal winner, following both policies proves uniqueness and backward
+    induction gives a positional winning policy for either starting turn. Winning is expressed by a region closed
+    under that policy and every opposing reply.

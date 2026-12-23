@@ -1,0 +1,22 @@
+id: nt.padic.numbers
+kind: definition
+cluster: nt-padic
+status: draft
+title: The p-adic numbers
+gist: Fill the gaps between the fractions, measured by divisibility instead of size.
+body: |-
+  Let $p$ be a prime. A sequence of rational numbers is a *Cauchy sequence* for $|\cdot|_p$ if for every $\varepsilon>0$ all its terms from some place on have distances less than $\varepsilon$. The field $\mathbb Q_p$ of *$p$-adic numbers* consists of the classes of Cauchy sequences, where two sequences belong to the same class if their difference tends to $0$. Sums and products are formed term by term. The absolute value extends to $\mathbb Q_p$ by $|x|_p=\lim|x_n|_p$.
+
+  This is the construction that leads from $\mathbb Q$ to $\mathbb R$, with another distance. As there, $\mathbb Q_p$ is a field, every Cauchy sequence in $\mathbb Q_p$ converges, and every element is a limit of rational numbers. The absolute value of $\mathbb Q_p$ is nonarchimedean.
+
+  The *$p$-adic integers* are the elements of
+  $$\mathbb Z_p=\{x\in\mathbb Q_p:|x|_p\le1\}.$$
+  They form a ring. Its *units*, the elements with an inverse in $\mathbb Z_p$, are the $x$ with $|x|_p=1$. For $x,y\in\mathbb Z_p$ we write $x\equiv y\pmod{p^n}$ if $|x-y|_p\le p^{-n}$, that is, if $x-y\in p^n\mathbb Z_p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: Know the size of a number at a prime.

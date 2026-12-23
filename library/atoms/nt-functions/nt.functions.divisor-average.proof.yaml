@@ -1,0 +1,58 @@
+id: nt.functions.divisor-average.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Counting multiples in place of divisors
+gist: The divisors of single numbers are irregular, but the multiples of a single number are evenly spread.
+body: |-
+  *The idea*
+
+  Count the pairs $(d,n)$ in which $d$ divides $n$ and $n\le x$. For fixed $n$ there are $\tau(n)$ of them, a number that jumps. For fixed $d$ there are $\lfloor\frac xd\rfloor$, a number that is easy to estimate.
+
+  *The argument*
+
+  *Step 1.* Statement (a) holds. The number of pairs $(d,n)$ of positive integers with $d\mid n$ and $n\le x$ is $\sum_{n\le x}\tau(n)$. In each such pair $d\le n\le x$. For a given $d\le x$ the numbers $n$ are the multiples $d,2d,3d,\ldots$ up to $x$, and there are $\lfloor\frac xd\rfloor$ of them.
+
+  *Step 2.* Statement (b) holds. We have $\frac xd-1\le\lfloor\frac xd\rfloor\le\frac xd$. There are at most $x$ integers $d$ with $1\le d\le x$. With $H(x)=\sum_{d\le x}\frac1d$ the first step gives
+  $$xH(x)-x\le D(x)\le xH(x).$$
+  By [[nt.functions.harmonic-sum]] $\ln x\le H(x)\le1+\ln x$. So $x\ln x-x\le D(x)\le x\ln x+x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.divisor-average
+requires:
+- atom: nt.functions.divisor-average
+  capability: read
+  reason: Know the sum $D(x)$.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Compare the harmonic sum with $\ln x$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Count the pairs by the divisor
+- id: s2
+  output: Statement (b) holds.
+  title: Remove the rounding
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s2
+techniques:
+- atom: tech.count-two-ways
+  citation: Count the pairs of a number and a divisor of it, once by the number and once by the divisor.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/DivisorAverage.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.DivisorAverage.average
+  scope: Counting divisor incidences by multiples gives the exact floor sum. Rounding and the harmonic bounds give
+    error at most x and normalized error at most 1.

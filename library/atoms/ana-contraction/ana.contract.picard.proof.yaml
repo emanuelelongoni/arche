@@ -1,0 +1,84 @@
+id: ana.contract.picard.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Improving a guess again and again
+gist: Put a guess for the motion into the right side, integrate, and repeat.
+body: |-
+  *The idea*
+
+  A solution is a function $x$ with $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$. So it is a fixed point of the map that sends $x$ to the right side. Repeated application of this map improves any first guess.
+
+  *The argument*
+
+  Integrals of vectors are taken in each coordinate. They satisfy $\bigl|\int v\bigr|\le\int|v|$: for the vector $w=\int v$ we have $|w|^2=\int\langle w,v\rangle\le|w|\int|v|$.
+
+  *Step 1.* A function $x:[t_0,t_0+h]\to B$ solves the problem if and only if it is continuous and $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$ for all $t$. Use [[ana.integral.antiderivative]] in each coordinate. The integrand is continuous if $x$ is.
+
+  *Step 2.* Let $X$ be the set of continuous functions $[t_0,t_0+h]\to B$; then $(Tx)(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$ defines a map $T:X\to X$, and $X$ is complete. We have $|(Tx)(t)-x_0|\le Mh\le r$. The set $X$ is closed in the complete space of [[ana.contract.sup-norm]], and it contains the constant function $x_0$.
+
+  *Step 3.* For $k\ge0$, $x,y\in X$ and all $t$ we have
+  $$|(T^kx)(t)-(T^ky)(t)|\le\frac{L^k(t-t_0)^k}{k!}\|x-y\|.$$
+  This is clear for $k=0$. If it holds for $k$, then the difference for $k+1$ is at most $\int_{t_0}^tL\,\frac{L^k(s-t_0)^k}{k!}\|x-y\|\,ds$, which is the bound for $k+1$. Since $\frac{(Lh)^k}{k!}\to0$, some $T^k$ with $k\ge1$ is a contraction.
+
+  *Step 4.* There is exactly one solution. By [[ana.contract.power]] $T$ has exactly one fixed point. By the first step the fixed points are the solutions. $\blacksquare$
+
+  *Remarks*
+
+  For $F(t,x)=x$, $t_0=0$ and $x_0=1$, begin with the constant function $1$. The repeated application of $T$ gives $1+t$, then $1+t+\frac{t^2}2$, and so on. These are the partial sums of the exponential series.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.picard
+requires:
+- atom: ana.contract.power
+  capability: apply
+  reason: Find the fixed point of a map with a contracting power.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Turn the differential equation into an integral equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A function $x:[t_0,t_0+h]\to B$ solves the problem if and only if it is continuous and $x(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$
+    for all $t$.
+  title: An integral equation
+- id: s2
+  output: Let $X$ be the set of continuous functions $[t_0,t_0+h]\to B$; then $(Tx)(t)=x_0+\int_{t_0}^tF(s,x(s))\,ds$
+    defines a map $T:X\to X$, and $X$ is complete.
+  title: The map on the space of functions
+- id: s3
+  output: For $k\ge0$, $x,y\in X$ and all $t$ we have $|(T^kx)(t)-(T^ky)(t)|\le\frac{L^k(t-t_0)^k}{k!}\|x-y\|$.
+  title: A power contracts
+  after:
+  - s2
+- id: s4
+  output: There is exactly one solution.
+  title: The solution
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $F$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $|F|\le M$ and $h\le\frac rM$.
+  used_in:
+  - s2
+- hypothesis: $F$ has the Lipschitz constant $L$ in $x$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Contractions/Picard.lean
+  declaration: Arche.Lessons.Contractions.Picard.picard
+  scope: On the prescribed interval in a real Hilbert space, proves existence and uniqueness on the closed ball
+    via the integral equivalence, the inner-product bound, factorial iteration and a contracting power. The example
+    partialSums proves the exponential series formula for every iterate.

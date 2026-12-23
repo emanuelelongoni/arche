@@ -1,0 +1,44 @@
+id: x.mod.pid.extend-to-basis.solution
+kind: solution
+cluster: mod-pid
+status: draft
+title: A matrix with one row
+gist: The normal form of a single row is the greatest common divisor followed by zeros.
+body: |-
+  *The answer*
+
+  For $(6,10,15)$ one can take the rows $(6,10,15)$, $(1,0,1)$ and $(1,-1,0)$.
+
+  *The argument*
+
+  *Step 1.* If $a$ is the first row of a matrix with determinant $\pm1$, the greatest common divisor $d$ of its entries is $1$. Expand the determinant along the first row. So $d$ divides $\pm1$.
+
+  *Step 2.* If the greatest common divisor is $1$, there is such a matrix. Consider $a$ as a $1\times n$ matrix. By [[mod.pid.smith]] there is an invertible $Q$ with $aQ=(\pm c,0,\ldots,0)$, where the invertible $1\times1$ matrix $\pm1$ has been absorbed. The number $c$ divides all entries of $aQ\,Q^{-1}=a$, so $c=\pm1$. So $a$ is, up to the sign, the first row of $Q^{-1}$. Multiply this row by $-1$ if necessary. In the example the determinant is $6\cdot(0+1)-10\cdot(0-1)+15\cdot(-1-0)=6+10-15=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.mod.pid.extend-to-basis
+requires:
+- atom: mod.pid.smith
+  capability: apply
+  reason: Bring a single row to normal form.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a$ is the first row of a matrix with determinant $\pm1$, the greatest common divisor $d$ of its entries
+    is $1$.
+  title: The condition is necessary
+- id: s2
+  output: If the greatest common divisor is $1$, there is such a matrix.
+  title: The condition is sufficient
+lean:
+  path: lean/Arche/Lessons/ModulesPid/ExtendToBasis.lean
+  declaration: Arche.Lessons.ModulesPid.ExtendToBasis.extendRow
+  scope: For every nonzero row of positive length, determinant expansion gives necessity and Smith reduction of
+    the row lattice gives a basis whose first row is corrected by a unit. The concrete theorem computes determinant
+    one for the displayed completion of (6,10,15).

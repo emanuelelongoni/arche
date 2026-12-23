@@ -1,0 +1,20 @@
+id: comb.designs.design
+kind: definition
+cluster: comb-designs
+status: draft
+title: Block designs
+gist: Choose equally large groups from a set such that every two members meet equally often.
+body: |-
+  Let $1\le t\le k<v$ and $\lambda\ge1$. A *$t$-design* with the parameters $(v,k,\lambda)$ consists of a set $X$ with $v$ elements, called *points*, and a finite family of subsets of $X$ with $k$ elements, called *blocks*, such that every set of $t$ points is contained in exactly $\lambda$ blocks. The same subset may occur several times in the family.
+
+  For $\lambda=1$ the design is called a *Steiner system* $S(t,k,v)$. A system $S(2,3,v)$ is a *Steiner triple system*.
+
+  A projective plane of order $n$ is a Steiner system $S(2,n+1,n^2+n+1)$, with the lines as blocks.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.handshake
+  capability: read
+  reason: Know how to count pairs in two ways.

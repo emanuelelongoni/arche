@@ -1,0 +1,53 @@
+id: x.ana.tauberian.product.solution
+kind: solution
+cluster: ana-tauberian
+status: draft
+title: The sum of the partial sums is a convolution
+gist: The partial sums of the product add up to a convolution of the two sequences of partial sums.
+body: |-
+  *The answer*
+
+  Add the partial sums. For (c) take $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$.
+
+  *The argument*
+
+  Let $A_n,B_n,C_n$ be the partial sums.
+
+  *Step 1.* Part (a) holds. Comparing coefficients in $\frac1{(1-x)^2}\sum c_nx^n=\frac{\sum a_nx^n}{1-x}\cdot\frac{\sum b_nx^n}{1-x}$ gives $C_0+\cdots+C_n=\sum_{k=0}^nA_kB_{n-k}$. Write $A_k=A+\alpha_k$ with $\alpha_k\to0$. Then
+  $$\frac1{n+1}\sum_{k=0}^nA_kB_{n-k}=\frac A{n+1}\sum_{k=0}^nB_k+\frac1{n+1}\sum_{k=0}^n\alpha_kB_{n-k}.$$
+  The first term tends to $AB$. If $|B_k|\le M$, the second is at most $\frac M{n+1}\sum_{k\le n}|\alpha_k|$, which tends to $0$, as averages of a sequence with the limit $0$ do.
+
+  *Step 2.* Part (b) holds. By [[ana.tauberian.cesaro]] a convergent series is $(C,1)$ summable to its sum, and a limit is unique.
+
+  *Step 3.* For $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ the series $\sum c_n$ diverges. The two series converge, as their terms alternate and decrease to $0$. But $|c_n|=\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}\ge\sum_{k=0}^n\frac2{n+2}\ge1$, since $\sqrt{uv}\le\frac{u+v}2$. So $c_n$ does not tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.tauberian.product
+requires:
+- atom: ana.tauberian.cesaro
+  capability: apply
+  reason: Know that convergent series keep their sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Averages
+- id: s2
+  output: Part (b) holds.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: For $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ the series $\sum c_n$ diverges.
+  title: A divergent product
+lean:
+  path: lean/Arche/Lessons/Tauberian/Product.lean
+  declaration: Arche.Lessons.Tauberian.Product.allParts
+  scope: Compares formal coefficients, bounds the averaged remainder and uses uniqueness for a convergent product.
+    The alternating inverse square roots converge but the coefficients of their square have norm at least one.

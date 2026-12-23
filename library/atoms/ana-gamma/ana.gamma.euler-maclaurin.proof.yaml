@@ -1,0 +1,50 @@
+id: ana.gamma.euler-maclaurin.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Integrate by parts on each piece
+gist: On each interval of length one a Bernoulli polynomial is integrated by parts, and the values inside cancel.
+body: |-
+  *The idea*
+
+  The polynomial $B_1(x)=x-\frac12$ has the derivative $1$, and $B_{m+1}$ has the derivative $(m+1)B_m$.
+
+  *The argument*
+
+  Both sides are sums over the intervals $[k-1,k]$, because the end terms of neighbouring intervals cancel. So let $a=0$ and $b=1$.
+
+  *Step 1.* The formula holds for $m=1$. We have $\int_0^1\bigl(x-\frac12\bigr)f'(x)\,dx=\frac{f(1)+f(0)}2-\int_0^1f$. Add $\int_0^1f+\frac12(f(1)-f(0))$ to get $f(1)$.
+
+  *Step 2.* If the formula holds for $m$, it holds for $m+1$. For $m+1\ge2$ we have $B_{m+1}(1)=B_{m+1}(0)=B_{m+1}$. So
+  $$\int_0^1B_mf^{(m)}=\frac{B_{m+1}}{m+1}\bigl(f^{(m)}(1)-f^{(m)}(0)\bigr)-\frac1{m+1}\int_0^1B_{m+1}(x)f^{(m+1)}(x)\,dx.$$
+  Multiply by $\frac{(-1)^{m+1}}{m!}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.euler-maclaurin
+requires:
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: Use the derivative and the values at the ends.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move a derivative to the other factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for $m=1$.
+  title: One correction
+- id: s2
+  output: If the formula holds for $m$, it holds for $m+1$.
+  title: One more correction
+lean:
+  path: lean/Arche/Lessons/GammaFunction/EulerMaclaurin.lean
+  declaration: Arche.Lessons.GammaFunction.EulerMaclaurin.summation
+  scope: Integration by parts and induction on each unit interval give all corrections and the fractional-part remainder,
+    then the boundary terms telescope. The endpoints are a and a+N, and the derivatives are continuous functions
+    through order m with the derivative relations on the interior.

@@ -1,0 +1,20 @@
+id: ring.comm.nakayama
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Nakayama's lemma
+gist: Generators of a finitely generated module can be found modulo the ideals that lie in all maximal ideals.
+body: |-
+  Let $R$ be a commutative ring with $1$, $I$ an ideal that is contained in every maximal ideal of $R$, and $M$ a finitely generated $R$-module.
+
+  (a) If $IM=M$, then $M=0$.
+
+  (b) If $N$ is a submodule with $N+IM=M$, then $N=M$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.jacobson.units
+  capability: read
+  reason: Know the elements that lie in all maximal ideals.

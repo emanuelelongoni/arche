@@ -1,0 +1,18 @@
+id: lin.dimension.complement-count
+kind: statement
+cluster: lin-dimension
+status: draft
+title: The number of complements of a subspace
+gist: Over a finite field the complements of a subspace are as many as the linear maps into it from any one of them.
+body: |-
+  Let $K$ be a field with $q$ elements, let $V$ be a vector space of dimension $n$ over $K$, and let $W$ be a subspace of dimension $k$. Then $W$ has exactly $q^{k(n-k)}$ complements.
+
+  For example, a line in a plane has $q$ complements. These are the $q$ other lines through $0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.dimension.complement
+  capability: read
+  reason: Know what a complement is.

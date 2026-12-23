@@ -1,0 +1,52 @@
+id: ring.comm.nakayama.proof-by-fewest-generators
+kind: proof
+cluster: ring-commutative
+status: draft
+title: One generator too many
+gist: If the ideal does not make the module smaller, a generator can be written with the others.
+body: |-
+  *The idea*
+
+  Take as few generators as possible, and show that one of them is not needed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose $M\ne0$. Let $x_1,\ldots,x_n$ be generators, with $n\ge1$ as small as possible. As $x_n\in IM$, we have $x_n=a_1x_1+\cdots+a_nx_n$ with $a_i\in I$. So $(1-a_n)x_n=a_1x_1+\cdots+a_{n-1}x_{n-1}$. By [[ring.jacobson.units]] $1-a_n$ is a unit. So $x_n$ is a combination of the others, and $n-1$ generators are enough, a contradiction.
+
+  *Step 2.* Part (b) holds. The module $M/N$ is finitely generated, and $I(M/N)=M/N$. By the first part it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.nakayama
+requires:
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Divide by a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first part
+- id: s2
+  output: Part (b) holds.
+  title: The second part
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M$ is finitely generated.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $I$ is contained in every maximal ideal.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/Nakayama.lean
+  declaration: Arche.Lessons.CommutativeRings.Nakayama.fewest
+  scope: Strong induction on finite generating sets implements the minimality contradiction by removing a generator
+    whose coefficient can be moved across as a unit. The same argument on M/N gives the second assertion.

@@ -1,0 +1,17 @@
+id: ana.conformal.mittag-leffler
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Functions with given poles
+gist: One can prescribe the poles of a function and its behaviour at each of them.
+body: Let $a_1,a_2,\ldots$ be different complex numbers with $|a_n|\to\infty$, and let $p_n$ be polynomials without
+  a constant term. There is a holomorphic function $f$ on $\mathbb C\setminus\{a_1,a_2,\ldots\}$ such that for each
+  $n$ the function $f(z)-p_n\bigl(\frac1{z-a_n}\bigr)$ is holomorphic near $a_n$, after a value at $a_n$ is chosen.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: read
+  reason: Know poles.

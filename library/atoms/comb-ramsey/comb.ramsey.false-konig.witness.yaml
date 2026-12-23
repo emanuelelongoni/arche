@@ -1,0 +1,29 @@
+id: comb.ramsey.false-konig.witness
+kind: witness
+cluster: comb-ramsey
+status: draft
+title: A comb with longer and longer teeth
+gist: Let paths of all lengths begin at the root and share nothing else.
+body: |-
+  Let the root have the children $a_1,a_2,a_3,\ldots$, and let $a_n$ be the beginning of a path with $n$ vertices without any other branches. There is a path of every length. But every path from the root enters one of the branches and ends after $n$ further vertices.
+
+  *What is true*
+
+  If every vertex has finitely many children, there is an infinite path [[comb.ramsey.konig]]. Here the root has infinitely many.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: comb.ramsey.false-konig
+requires:
+- atom: comb.ramsey.false-konig
+  capability: read
+  reason: Test the claim on a tree with infinitely many branches at the root.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Ramsey/Konig.lean
+  declaration: Arche.Lessons.Ramsey.Konig.comb
+  scope: The root has one tooth of each positive length, with reachability, unique parents and depth increasing
+    by one along edges. A path stays on its first tooth and cannot exceed its depth bound.

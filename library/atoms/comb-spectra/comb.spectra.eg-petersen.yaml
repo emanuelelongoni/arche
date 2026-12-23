@@ -1,0 +1,29 @@
+id: comb.spectra.eg-petersen
+kind: example
+cluster: comb-spectra
+status: draft
+title: The eigenvalues of the Petersen graph
+gist: One equation for the adjacency matrix gives all eigenvalues with their multiplicities.
+body: |-
+  The vertices of the *Petersen graph* are the ten subsets of $\{1,2,3,4,5\}$ with two elements. Two of them are joined if they are disjoint. It is regular of degree $3$. Two vertices that are joined have no common neighbour. Two different vertices that are not joined have the form $\{a,b\}$, $\{a,c\}$ and have exactly one common neighbour. So
+  $$A^2=3I+(J-I-A),\quad\text{that is}\quad A^2+A-2I=J,$$
+  where all entries of $J$ are $1$. For the constant function the eigenvalue is $3$. A function perpendicular to it is sent to $0$ by $J$. So the other eigenvalues satisfy $\lambda^2+\lambda-2=0$ and are $1$ or $-2$. Let them occur $a$ and $b$ times. Then $a+b=9$, and the trace gives $3+a-2b=0$. So $a=5$ and $b=4$.
+
+  By Hoffman's bound a set without edges has at most $\frac2{3+2}\cdot10=4$ vertices. The four subsets that contain $1$ form such a set.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.moore
+  capability: read
+  reason: Know graphs with as few vertices as possible.
+- atom: comb.spectra.hoffman
+  capability: apply
+  reason: Bound the size of a set without edges.
+lean:
+  path: lean/Arche/Lessons/GraphSpectra/Petersen.lean
+  declaration: Arche.Lessons.GraphSpectra.Petersen.exampleP
+  scope: Disjoint two-subsets give the matrix identity by finite counts, then the quadratic and trace give multiplicities
+    as eigenspace dimensions. The degree-three Hoffman calculation and the four pairs through a point give the sharp
+    independence bound.

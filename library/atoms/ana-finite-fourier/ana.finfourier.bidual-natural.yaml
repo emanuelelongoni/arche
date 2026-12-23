@@ -1,0 +1,21 @@
+id: ana.finfourier.bidual-natural
+kind: statement
+cluster: ana-finite-fourier
+status: draft
+title: The double dual respects homomorphisms
+gist: A group is identified with its double dual in a way that fits every homomorphism.
+body: |-
+  For a homomorphism $\varphi:G\to H$ of finite abelian groups let $\widehat\varphi:\widehat H\to\widehat G$ be the homomorphism $\psi\mapsto\psi\circ\varphi$, and let $\widehat{\widehat\varphi}:\widehat{\widehat G}\to\widehat{\widehat H}$ be formed from it in the same way. Then
+  $$\widehat{\widehat\varphi}\circ\mathrm{ev}_G=\mathrm{ev}_H\circ\varphi.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.double-dual
+  capability: read
+  reason: Know the map from a group to its double dual.
+relations:
+- relation: contrasts-with
+  target: x.grp.abelian.characters.17.solution
+  reason: There it is shown that no such identification exists with the dual itself.

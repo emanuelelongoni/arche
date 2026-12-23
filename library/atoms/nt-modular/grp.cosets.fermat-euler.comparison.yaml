@@ -1,0 +1,33 @@
+id: grp.cosets.fermat-euler.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: Four ideas behind Fermat's theorem
+gist: Two proofs divide by a and extend to every modulus, and two never divide and belong to the prime.
+body: |-
+  Let $p$ be a prime. The theorem has two forms: $a^{p-1}\equiv1$ if $p$ does not divide $a$, and $a^p\equiv a$ for every integer $a$. The first two proofs reach the first form and add the case $p\mid a$ by hand. The other two reach the second form at once.
+
+  *A permutation.* Multiplication by $a$ rearranges the invertible classes, so it does not change their product [[grp.cosets.fermat-euler.proof-multiply-all-units]]. This works for every modulus $n\ge1$ and gives Euler's theorem. It needs that $a$ is invertible and that the factors may be reordered.
+
+  *An order.* The order of an element divides the order of its group [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]. This also gives Euler's theorem, and it does not need a commutative group. It explains the exponent: the least $k\ge1$ with $a^k\equiv1$ is the order of a class, and it divides $p-1$. The theorem [[nt.modular.korselt]] rests on this view.
+
+  *A rotation.* The number $a^p$ counts words of length $p$ in $a$ letters, and $a$ counts the constant ones [[grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words]]. The other words fall into circles of $p$ rotations. The proof explains the difference $a^p-a$ as a number of objects: divided by $p$, it is the number of circles. For a length $n$ that is not prime, some circles are shorter. Counting them by their size gives a longer formula, the necklace count [[grp.actions.necklace-count]].
+
+  *A sum.* The step from $a$ to $a+1$ uses that $(a+1)^p\equiv a^p+1$, because $p$ divides the inner binomial coefficients [[x.grp.cosets.lagrange.13.solution]]. The fact behind it is that taking $p$-th powers respects sums. It holds in every commutative ring of characteristic $p$ [[ring.characteristic.additive-power]], also where $x^p\ne x$. This is the form that is used for polynomials, for instance in [[nt.modular.lucas]].
+
+  The second and the third proof both sort a set into parts of equal size, and the sizes are different. In the second the parts are the classes $b,ab,a^2b,\ldots$, and their size is a divisor of $p-1$. In the third they are the rotations of one word, and their size is $p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- grp.cosets.fermat-euler.proof-multiply-all-units
+- grp.cosets.fermat-euler.proof-order-in-the-unit-group
+- grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: read
+  reason: Know the two forms of the statement.
+- atom: x.grp.cosets.lagrange.13.solution
+  capability: read
+  reason: Follow the proof by the binomial theorem.

@@ -1,0 +1,39 @@
+id: x.geo.varieties.skew-lines.solution
+kind: solution
+cluster: geo-varieties
+status: draft
+title: Four linear equations and one quadratic one
+gist: To meet a given line is a linear condition, and four such conditions leave a line on which a quadric is examined.
+body: |-
+  *The answer*
+
+  The number of lines that meet all four is $1$, $2$ or infinite.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $u,v$ and $u',v'$ be bases of the subspaces of $K^4$ that belong to $L$ and $L'$. The lines meet exactly if the four vectors are dependent, that is, if the determinant with the rows $u,v,u',v'$ is $0$. Its expansion by the minors of the first two rows is the given expression.
+
+  *Step 2.* Part (b) holds. By (a) the lines that meet all four are the points $p\in\mathbb P^5$ that satisfy four independent linear equations and $Q(p)=p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$. The linear equations define a line in $\mathbb P^5$. On it $Q$ is a form of degree $2$ in two variables. If it is $0$, all points of the line are solutions. Otherwise it has one or two zeros, as $K$ is algebraically closed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.varieties.skew-lines
+requires:
+- atom: geo.varieties.grassmannian
+  capability: apply
+  reason: Describe lines by one quadratic equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The condition for meeting
+- id: s2
+  output: Part (b) holds.
+  title: Counting
+  after:
+  - s1

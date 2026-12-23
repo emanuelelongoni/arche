@@ -1,0 +1,18 @@
+id: geo.projective.completion
+kind: statement
+cluster: geo-projective
+status: draft
+title: Points at infinity
+gist: A plane in which parallels exist becomes a projective plane if one adds one point for each direction.
+body: |-
+  An *affine plane* consists of points and lines, where lines are sets of points, such that any two different points lie on exactly one line, for each line $\ell$ and each point $p\notin\ell$ there is exactly one line through $p$ without a common point with $\ell$, and there are three points that do not lie on one line. Two lines are *parallel* if they are equal or have no common point.
+
+  Being parallel is an equivalence relation. Add to the plane one new point for each class of parallel lines. Each line gets the new point of its class as a further point. The new points together form one more line. The result is a projective plane.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane
+  capability: read
+  reason: Know what a projective plane is.

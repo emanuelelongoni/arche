@@ -1,0 +1,25 @@
+id: x.ana.ergodic.levy
+kind: problem
+cluster: ana-ergodic
+status: draft
+title: Lévy's constant
+gist: Find the rate at which the denominators of the convergents grow for a typical number.
+body: Let $\frac{p_n}{q_n}$ be the convergents of $x\in(0,1)$. Show that $\frac1n\ln q_n(x)\to\frac{\pi^2}{12\ln2}$
+  for almost every $x$. You may use $\int_0^1\frac{-\ln x}{1+x}\,dx=\frac{\pi^2}{12}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.gauss-map
+  capability: read
+  reason: Know Gauss's map.
+- atom: nt.approx.convergents
+  capability: read
+  reason: Know the convergents.
+exercises:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+cue: named
+difficulty:
+- coordination

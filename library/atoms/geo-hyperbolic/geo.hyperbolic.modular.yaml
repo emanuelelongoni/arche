@@ -1,0 +1,21 @@
+id: geo.hyperbolic.modular
+kind: statement
+cluster: geo-hyperbolic
+status: draft
+title: The area of the modular region
+gist: The region that contains one point from each orbit of the integer matrices has a finite area, although it
+  reaches to infinity.
+body: The region $\mathcal F=\{z\in\mathbb H:|z|\ge1,\ |\operatorname{Re}z|\le\frac12\}$ is a hyperbolic triangle
+  with one ideal corner and has the area $\frac\pi3$. If $E\subseteq\mathbb H$ is a Borel set such that no two different
+  points of $E$ lie in the same orbit of $SL_2(\mathbb Z)$, then $\mu(E)\le\frac\pi3$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.hyperbolic.area
+  capability: read
+  reason: Know the area of a hyperbolic triangle.
+- atom: geo.lattice.half-plane-unique
+  capability: read
+  reason: Know the region of the integer matrices.

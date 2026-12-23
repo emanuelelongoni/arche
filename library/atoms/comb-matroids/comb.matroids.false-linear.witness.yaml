@@ -1,0 +1,35 @@
+id: comb.matroids.false-linear.witness
+kind: witness
+cluster: comb-matroids
+status: draft
+title: Two parts that want different fields
+gist: Put the Fano matroid next to its rational counterpart, and no field serves both.
+body: |-
+  Let $E_1$ be the set of the seven nonzero vectors in $\mathbb F_2^3$. Let $E_2$ be the set of the seven vectors in $\mathbb Q^3$ with coordinates $0$ and $1$, not all $0$. Call $A\subseteq E_1\cup E_2$ independent if $A\cap E_1$ is linearly independent over $\mathbb F_2$ and $A\cap E_2$ over $\mathbb Q$. This is a matroid: if $|A|<|B|$, then $|A\cap E_i|<|B\cap E_i|$ for some $i$, and one can enlarge $A$ in this part.
+
+  Suppose that it is linear over $K$. By the part $E_1$ and [[comb.matroids.fano]] $K$ has characteristic $2$. In the part $E_2$ the six dependent triples used in the coordinates there are dependent too, for example $(1,1,0)=(1,0,0)+(0,1,0)=(1,1,1)-(0,0,1)$, and $(1,1,1)$ is independent of any two unit vectors. So the three vectors for $(1,1,0),(1,0,1),(0,1,1)$ are again multiples of these vectors over $K$. Over $\mathbb Q$ they are independent, since the determinant is $-2$. So $-2\ne0$ in $K$, a contradiction.
+
+  *What is true*
+
+  Matroids from graphs are linear over every field: give the edge from $a$ to $b$ the vector $e_a-e_b$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.matroids.false-linear
+requires:
+- atom: comb.matroids.false-linear
+  capability: read
+  reason: Test the claim on a matroid with two parts.
+- atom: comb.matroids.fano
+  capability: apply
+  reason: Use coordinates in both parts.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Matroids/FalseLinear.lean
+  declaration: Arche.Lessons.Matroids.FalseLinear.certificate
+  scope: The tagged binary and rational configurations satisfy all three matroid rules by exchange within a part,
+    while their restrictions force incompatible characteristics. The incidence representation of forests over every
+    field is also proved.

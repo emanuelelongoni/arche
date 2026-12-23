@@ -1,0 +1,44 @@
+id: lin.rank.row-is-column.comparison
+kind: comparison
+cluster: lin-rank
+status: draft
+title: Four reasons why rows and columns agree
+gist: Elimination, a factorisation, functionals and right angles each explain the equality in their own language.
+body: |-
+  *By elimination*
+
+  The proof [[lin.rank.row-is-column.proof-by-the-reduced-form]] reduces the claim to a matrix where both ranks are visible. It is the one to use for a computation. It leaves the equality looking like a property of the final shape.
+
+  *By a factorisation*
+
+  The proof [[lin.rank.row-is-column.proof-by-a-factorisation]] needs only one basis and one product. It shows that the rank is the smallest number $r$ through which $A$ can be factored, and this number treats rows and columns alike from the start.
+
+  *By functionals*
+
+  The proof [[lin.rank.row-is-column.proof-by-functionals]] says what the transpose is: the same matrix acting on linear functions. It is the form that holds for every linear map between finite-dimensional spaces, without coordinates.
+
+  *By right angles*
+
+  The proof [[lin.rank.row-is-column.proof-by-right-angles]] uses that a sum of squares of real numbers vanishes only if all of them do. It works over the real numbers and with conjugates over the complex numbers, but not over every field. In return it finds a natural bijection between the row space and the column space, which the other proofs do not.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.rank.row-is-column.proof-by-the-reduced-form
+- lin.rank.row-is-column.proof-by-a-factorisation
+- lin.rank.row-is-column.proof-by-functionals
+- lin.rank.row-is-column.proof-by-right-angles
+requires:
+- atom: lin.rank.row-is-column
+  capability: read
+  reason: Know that rows and columns have the same rank.
+parts:
+- id: by-elimination
+  title: By elimination
+- id: by-a-factorisation
+  title: By a factorisation
+- id: by-functionals
+  title: By functionals
+- id: by-right-angles
+  title: By right angles

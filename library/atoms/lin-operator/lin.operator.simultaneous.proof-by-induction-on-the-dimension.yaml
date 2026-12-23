@@ -1,0 +1,64 @@
+id: lin.operator.simultaneous.proof-by-induction-on-the-dimension
+kind: proof
+cluster: lin-operator
+status: draft
+title: Working inside the eigenspaces of one operator
+gist: An operator that is not a scalar cuts the space into smaller spaces that all the others respect.
+body: |-
+  *The idea*
+
+  If every operator is a multiple of the identity, any basis will do. If not, one operator cuts the space into proper eigenspaces, and the other operators can be studied inside each of them.
+
+  *The argument*
+
+  *Step 1.* If $S$ and $T$ commute, $S$ maps each eigenspace of $T$ into itself. If $Tv=\lambda v$, then $T(Sv)=S(Tv)=\lambda Sv$.
+
+  *Step 2.* There is a basis of common eigenvectors. Use induction on $\dim V$. If every operator in $\mathcal F$ is a multiple of the identity, every basis has the property. This includes the case $V=\{0\}$. Otherwise some $T\in\mathcal F$ is not a multiple of the identity. $V$ is the direct sum of the eigenspaces of $T$, and each of them is smaller than $V$. By the first step every operator in $\mathcal F$ maps each eigenspace into itself. Its restriction is diagonalisable [[lin.operator.diagonalisable]], and the restrictions commute. So each eigenspace has a basis of common eigenvectors. Together these bases form a basis of $V$.
+
+  *Step 3.* Operators with a common basis of eigenvectors commute. On a vector $v$ of the basis with $Sv=\sigma v$ and $Tv=\tau v$, both products give $\sigma\tau v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.simultaneous
+requires:
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Know that restrictions to invariant subspaces stay diagonalisable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ and $T$ commute, $S$ maps each eigenspace of $T$ into itself.
+  title: All operators respect the eigenspaces
+- id: s2
+  output: There is a basis of common eigenvectors.
+  title: Use smaller dimensions
+  after:
+  - s1
+- id: s3
+  output: Operators with a common basis of eigenvectors commute.
+  title: The converse
+hypotheses:
+- hypothesis: The operators commute.
+  used_in:
+  - s1
+- hypothesis: Each operator in $\mathcal F$ is diagonalisable.
+  used_in:
+  - s2
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: The eigenspaces of one operator are invariant under all operators that commute with it.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Operator/Simultaneous.lean
+  declaration: Arche.Lessons.Operator.Simultaneous.byDimension
+  scope: For any indexed family, the scalar case or recursion on proper invariant eigenspaces gives a common basis
+    by joining bases. Evaluation on the common basis gives commutation.

@@ -1,0 +1,18 @@
+id: comb.graphs.friendship
+kind: statement
+cluster: comb-graphs
+status: draft
+title: The friendship theorem
+gist: If any two people have exactly one common friend, then somebody is everybody's friend.
+body: |-
+  Let $G$ be a graph with at least one vertex in which any two different vertices have exactly one common neighbour. Then some vertex is a neighbour of all others.
+
+  So $G$ consists of triangles that share one vertex.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs and degrees.

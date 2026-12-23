@@ -1,0 +1,22 @@
+id: set.size.vitali
+kind: statement
+cluster: set-size
+status: draft
+title: Not every set has a length
+gist: No notion of length works for all sets of real numbers.
+body: |-
+  There is no function $\lambda$ that assigns to every subset of $\mathbb R$ a number in $[0,\infty]$ and has these three properties.
+
+  (a) $\lambda([0,1))=1$.
+
+  (b) $\lambda(A+t)=\lambda(A)$ for all $A\subseteq\mathbb R$ and $t\in\mathbb R$, where $A+t$ is the set of all $a+t$ with $a\in A$.
+
+  (c) $\lambda(A_0\cup A_1\cup\cdots)=\lambda(A_0)+\lambda(A_1)+\cdots$ for all disjoint sets $A_0,A_1,\ldots$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.order.eg-transversals-of-q-in-r
+  capability: read
+  reason: Know a set that contains one number from each class.

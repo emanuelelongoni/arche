@@ -1,0 +1,59 @@
+id: x.lin.charpoly.two-by-two.solution
+kind: solution
+cluster: lin-charpoly
+status: draft
+title: The determinant and then the trace must vanish
+gist: The quadratic relation leaves room for no other possibility over a field.
+body: |-
+  *The answer*
+
+  (a) Both the determinant and the trace of $A$ are $0$, so $A^2=0$. (b) The matrix with rows $(2,1)$ and $(0,0)$ has a square that is not zero and a cube that is zero. The argument needs that a power of a nonzero scalar is not zero.
+
+  *The argument*
+
+  *Step 1.* In part (a) we have $\det A=0$. Indeed $(\det A)^{100}=\det(A^{100})=0$, and a field has no nonzero element with a vanishing power. So $A^2=sA$ with $s=\operatorname{tr}A$, by [[lin.charpoly.cayley-hamilton]].
+
+  *Step 2.* In part (a) we have $A^2=0$. From $A^2=sA$ we get $A^{100}=s^{99}A$. So $s^{99}A=0$, and in a field this means $s=0$ or $A=0$. In both cases $A^2=sA=0$.
+
+  *Step 3.* Over $\mathbb Z/4$ the matrix $A=\begin{pmatrix}2&1\\0&0\end{pmatrix}$ satisfies $A^2\ne0$ and $A^3=0$. Its trace is $2$ and its determinant is $0$, so $A^2=2A=\begin{pmatrix}0&2\\0&0\end{pmatrix}\ne0$ and $A^3=2A^2=4A=0$. Here $s=2$ is not $0$ while $s^2=0$, which cannot happen in a field. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.charpoly.two-by-two
+requires:
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Reduce powers of the matrix to the matrix itself.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In part (a) we have $\det A=0$.
+  title: The determinant is zero
+- id: s2
+  output: In part (a) we have $A^2=0$.
+  title: The trace is zero
+  after:
+  - s1
+- id: s3
+  output: Over $\mathbb Z/4$ the matrix $A=\begin{pmatrix}2&1\\0&0\end{pmatrix}$ satisfies $A^2\ne0$ and $A^3=0$.
+  title: A matrix over a ring with nilpotent elements
+hypotheses:
+- hypothesis: The entries lie in a field, in part (a).
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A^{100}=0$, in part (a).
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/CharPoly/Minimal.lean
+  declaration: Arche.Lessons.CharPoly.Minimal.twoByTwo
+  scope: Determinant vanishing and Cayley–Hamilton reduce positive powers to scalar multiples, forcing zero trace
+    and square over a field. The specified matrix modulo four has nonzero square, zero cube and nonzero square-zero
+    trace.

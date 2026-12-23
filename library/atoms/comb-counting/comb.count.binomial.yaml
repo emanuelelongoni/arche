@@ -1,0 +1,16 @@
+id: comb.count.binomial
+kind: definition
+cluster: comb-counting
+status: draft
+title: Binomial coefficients
+gist: A binomial coefficient counts the ways to choose some members of a finite set.
+body: |-
+  For whole numbers $n,k\ge0$ let $\binom nk$ be the number of subsets with $k$ elements of a set with $n$ elements. It is read "$n$ choose $k$". For $k>n$ it is $0$, and $\binom n0=\binom nn=1$.
+
+  There are $n(n-1)\cdots(n-k+1)$ lists of $k$ different elements, and each subset with $k$ elements belongs to $k!$ of them. So
+  $$\binom nk=\frac{n(n-1)\cdots(n-k+1)}{k!},\qquad\text{and}\qquad\binom nk=\frac{n!}{k!\,(n-k)!}\ \text{ for }k\le n.$$
+  The first formula makes sense for every element $x$ of a field of characteristic $0$ in place of $n$. It defines $\binom xk$, which is a polynomial of degree $k$ in $x$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

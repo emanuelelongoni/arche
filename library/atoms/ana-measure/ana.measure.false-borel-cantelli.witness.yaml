@@ -1,0 +1,29 @@
+id: ana.measure.false-borel-cantelli.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Shrinking intervals
+gist: Intervals that shrink to a point have a divergent sum of lengths, but almost every point is left by them.
+body: |-
+  On $[0,1]$ with the Lebesgue measure let $A_n=[0,\frac1n]$. Then $\sum P(A_n)=\sum\frac1n=\infty$. But a point $x>0$ belongs to $A_n$ only for $n\le\frac1x$. So the event that infinitely many $A_n$ happen is $\{0\}$, with probability $0$.
+
+  *What is true*
+
+  For independent events the claim holds [[ana.measure.borel-cantelli]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-borel-cantelli
+requires:
+- atom: ana.measure.false-borel-cantelli
+  capability: read
+  reason: Test the claim on intervals.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/BorelCantelli.lean
+  declaration: Arche.Lessons.MeasureTheory.BorelCantelli.nestedIntervals
+  scope: Under Lebesgue measure restricted to the closed unit interval, the intervals ending at 1/(n+1) have divergent
+    harmonic probabilities and infinitely-often set exactly the null singleton at zero.

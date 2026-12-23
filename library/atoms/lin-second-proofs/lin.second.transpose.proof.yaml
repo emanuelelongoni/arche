@@ -1,0 +1,48 @@
+id: lin.second.transpose.proof
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: Read off the top coefficient of a product
+gist: On polynomials modulo a given one, the top coefficient of the product is a symmetric form for which multiplication
+  by x is self-adjoint.
+body: |-
+  *The idea*
+
+  $SA=A^{\mathsf T}S$ says that $A$ is self-adjoint for the symmetric bilinear form with the matrix $S$: $b(v,Aw)=b(Av,w)$. So we look for a nondegenerate form for which the given map is self-adjoint.
+
+  *The argument*
+
+  *Step 1.* Let $f$ be a polynomial of degree $d\ge1$ with leading coefficient $1$, let $V=K[x]/(f)$, and let $T$ be the multiplication by $x$. There is a nondegenerate symmetric bilinear form $b$ on $V$ with $b(Tg,h)=b(g,Th)$. Every class has a unique representative of degree less than $d$. Let $\lambda(g)$ be its coefficient of $x^{d-1}$, and let $b(g,h)=\lambda(gh)$. This is symmetric, and $b(xg,h)=\lambda(xgh)=b(g,xh)$. Let $g\ne0$ have a representative of degree $e<d$ with the leading coefficient $c$. Then $x^{d-1-e}g$ has the degree $d-1$, so $b(g,x^{d-1-e})=c\ne0$.
+
+  *Step 2.* Part (a) holds. By [[mod.pid.rational-form]] $K^n$ with the map $v\mapsto Av$ is a direct sum of spaces as in the first step. Let $b$ be the sum of the forms on the parts, where different parts are orthogonal to each other. This form is nondegenerate, and $A$ is self-adjoint for it. Let $S$ be its matrix in the standard basis. Then $A^{\mathsf T}=SAS^{-1}$.
+
+  *Step 3.* Part (b) holds. Let $S_1=S^{-1}$ and $S_2=SA$. Then $S_1S_2=A$. $S_2$ is symmetric, since $(SA)^{\mathsf T}=A^{\mathsf T}S=SA$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.second.transpose
+requires:
+- atom: mod.pid.rational-form
+  capability: apply
+  reason: Reduce to one cyclic block.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be a polynomial of degree $d\ge1$ with leading coefficient $1$, let $V=K[x]/(f)$, and let $T$
+    be the multiplication by $x$.
+  title: One cyclic block
+- id: s2
+  output: Part (a) holds.
+  title: Several blocks
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two symmetric factors
+  after:
+  - s2

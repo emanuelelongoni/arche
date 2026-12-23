@@ -1,0 +1,55 @@
+id: top.compact.riesz-ball.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Halve the error again and again
+gist: Finitely many points come within one half of everything in the ball, so their span comes as close as one likes.
+body: |-
+  *The idea*
+
+  If the unit ball $B$ is compact, finitely many balls of radius $\frac12$ cover it. So each vector of $B$ is a centre plus a vector of $\frac12B$. Treat this remainder in the same way, and continue.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $V=\{0\}$ the ball is a single point. Otherwise let $v_1,\ldots,v_n$ be a basis, and let $\varphi(t)=t_1v_1+\cdots+t_nv_n$ for $t\in\mathbb R^n$. This map is continuous, since $\|\varphi(t)-\varphi(s)\|\le\sum|t_i-s_i|\|v_i\|$. By [[ana.line.bolzano-weierstrass]], used for one coordinate after another, closed bounded sets in $\mathbb R^n$ are sequentially compact. So $\|\varphi(t)\|$ has a least value $m$ on the set of all $t$ with $|t|=1$, and $m>0$, because $\varphi$ is injective. Hence $\|\varphi(t)\|\ge m|t|$ for all $t$. So the $t$ with $\|\varphi(t)\|\le1$ form a closed bounded set. Its image under $\varphi$ is the unit ball, which is therefore sequentially compact.
+
+  *Step 2.* Part (b) holds. Let $w_1,w_2,\ldots$ be a sequence in a subspace $W$ of finite dimension that tends to some $v\in V$. The sequence is bounded. By the first step a subsequence converges in $W$. So $v\in W$.
+
+  *Step 3.* Part (c) holds. Let $B$ be the closed unit ball. There are $x_1,\ldots,x_n$ with $B\subseteq\bigcup_i\bigl(x_i+\frac12B\bigr)$. Let $W$ be the span of the $x_i$. Then $B\subseteq W+\frac12B$. Insert this into itself: $B\subseteq W+\frac12\bigl(W+\frac12B\bigr)=W+\frac14B$, and so $B\subseteq W+2^{-k}B$ for all $k$. So every vector of $B$ is a limit of vectors of $W$. By the second step $B\subseteq W$, and $V=W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.riesz-ball
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Pass between coverings and subsequences.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose convergent subsequences of coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Coordinates
+- id: s2
+  output: Part (b) holds.
+  title: Subspaces are closed
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Finitely many points span everything
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/RieszBall.lean
+  declaration: Arche.Lessons.CompactSpaces.RieszBall.parts
+  scope: Coordinate subsequences and the positive minimum on the coordinate sphere give compact balls, then subsequences
+    prove finite-dimensional subspaces closed. The coordinate norm is the maximum norm, the empty sphere is handled
+    separately, and iterating the half-ball cover gives a finite spanning set.

@@ -1,0 +1,20 @@
+id: ana.measure.borel-cantelli
+kind: statement
+cluster: ana-measure
+status: draft
+title: The lemma of Borel and Cantelli
+gist: Whether infinitely many events happen depends on whether the sum of their probabilities is finite.
+body: |-
+  Let $A_1,A_2,\ldots$ be events in a probability space, and let $L$ be the event that infinitely many of them happen, $L=\bigcap_n\bigcup_{k\ge n}A_k$.
+
+  (a) If $\sum P(A_n)<\infty$, then $P(L)=0$. This holds for every measure in place of $P$.
+
+  (b) If the $A_n$ are independent and $\sum P(A_n)=\infty$, then $P(L)=1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent events.

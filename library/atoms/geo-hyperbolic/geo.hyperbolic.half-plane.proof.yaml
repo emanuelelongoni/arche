@@ -1,0 +1,44 @@
+id: geo.hyperbolic.half-plane.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Height and derivative change by the same factor
+gist: A fractional linear map multiplies the height at a point and the lengths near it by the same number.
+body: |-
+  *The idea*
+
+  Compute $\operatorname{Im}g(z)$ and $|g'(z)|$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have
+  $$\operatorname{Im}g(z)=\frac{\operatorname{Im}\bigl((az+b)(c\bar z+d)\bigr)}{|cz+d|^2}=\frac{\operatorname{Im}z}{|cz+d|^2},\qquad g'(z)=\frac1{(cz+d)^2}.$$
+  So $g$ maps $\mathbb H$ to $\mathbb H$, and the map for the inverse matrix is its inverse. And $\frac{|(g\circ\gamma)'|}{\operatorname{Im}(g\circ\gamma)}=\frac{|\gamma'|}{\operatorname{Im}\gamma}$. The map $z\mapsto-\bar z$ changes neither heights nor absolute values.
+
+  *Step 2.* Part (b) holds. It is enough to take $w=i$ and the upward direction at $i$; combine two such maps. The map $z\mapsto\frac{z-x_0}{y_0}$ sends $z_0=x_0+iy_0$ to $i$ and is one of the maps $g$, with $a=\frac1{\sqrt{y_0}}$, $b=-\frac{x_0}{\sqrt{y_0}}$, $c=0$, $d=\sqrt{y_0}$. The maps $g$ with $g(i)=i$ satisfy $ai+b=di-c$, so $a=d=\cos\alpha$ and $c=-b=\sin\alpha$ for some $\alpha$. Then $g'(i)=(\cos\alpha+i\sin\alpha)^{-2}=e^{-2i\alpha}$. So every direction at $i$ is sent to the upward direction by some $g$. If two such $g$ exist, they differ by one with $g(i)=i$ and $g'(i)=1$. Then $\alpha$ is a multiple of $\pi$, and $g$ is the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.half-plane
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Lengths
+- id: s2
+  output: Part (b) holds.
+  title: Directions
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hyperbolic/HalfPlane.lean
+  declaration: Arche.Lessons.Hyperbolic.HalfPlane.frames
+  scope: Theorems invariance and frames prove bijectivity, preservation of piecewise path lengths and their infimum,
+    and unique transport of unit directions as a map. The velocity lift uses the quotient derivative and height
+    formula, and the stabilizer acts by the unit part of the derivative, with triviality checked directly in matrix
+    entries.

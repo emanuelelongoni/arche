@@ -1,0 +1,49 @@
+id: nt.approx.transcendental-count.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Listing the equations
+gist: There are only countably many equations, and each has only finitely many roots.
+body: |-
+  *The idea*
+
+  Do not look for a single transcendental number. Count the algebraic ones and compare.
+
+  *The argument*
+
+  *Step 1.* The real roots of nonzero integer polynomials form a countable set. For each $h\ge1$ there are finitely many nonzero polynomials of degree at most $h$ whose coefficients have absolute value at most $h$. Each has finitely many roots [[ring.poly.root-bound]]. Every nonzero integer polynomial occurs for some $h$. So one can list the roots for $h=1$, then those for $h=2$, and so on.
+
+  *Step 2.* Every interval $x<t<y$ contains uncountably many transcendental numbers. The interval is uncountable by Cantor's theorem. If only countably many of its points were transcendental, it would be the union of two countable sets, by the first step, and so countable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.transcendental-count
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Know that a polynomial has finitely many roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The real roots of nonzero integer polynomials form a countable set.
+  title: List the algebraic numbers
+- id: s2
+  output: Every interval $x<t<y$ contains uncountably many transcendental numbers.
+  title: What remains is uncountable
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients are integers.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/Transcendental.lean
+  declaration: Arche.Lessons.Approximation.Transcendental.count
+  scope: Finite coefficient boxes exhaust the nonzero integer polynomials, giving countably many real algebraic
+    roots by a union of finite root sets. The uncountability of each nonempty open real interval then forces uncountably
+    many transcendental points.

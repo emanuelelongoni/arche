@@ -1,0 +1,47 @@
+id: ana.transform.poisson.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Make the function periodic
+gist: Add all translates by integers, and compute the Fourier coefficients of the periodic sum.
+body: |-
+  *The idea*
+
+  The integral over one period of the sum of all translates is the integral over the whole line.
+
+  *The argument*
+
+  *Step 1.* The function $F(x)=\sum_nf(x+n)$ is continuous and has the period $1$, and its Fourier coefficients are $\hat f(k)$. The series converges uniformly for $0\le x\le1$, because $|f(x)|\le\frac C{1+x^2}$. So
+  $$\int_0^1F(x)e^{-2\pi ikx}dx=\sum_n\int_n^{n+1}f(x)e^{-2\pi ikx}dx=\hat f(k).$$
+
+  *Step 2.* The formula holds. The series on the right converges uniformly, because $\hat f$ decreases rapidly. So it is a continuous function with the same coefficients. Use [[ana.fourier.unique]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.poisson
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Compare two continuous periodic functions with the same coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $F(x)=\sum_nf(x+n)$ is continuous and has the period $1$, and its Fourier coefficients are
+    $\hat f(k)$.
+  title: The coefficients
+- id: s2
+  output: The formula holds.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transform/Poisson.lean
+  declaration: Arche.Lessons.Transform.Poisson.poisson
+  scope: Quadratic decay gives locally uniform periodization, and the periodization coefficient lemma identifies
+    its coefficients. The uniformly summed Fourier series has the same coefficients, so uniqueness gives equality
+    at every point and at zero.

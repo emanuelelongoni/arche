@@ -1,0 +1,56 @@
+id: comb.count.stirling.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Maps sorted by their image
+gist: A map divides its source into blocks and gives the blocks different names.
+body: |-
+  *The idea*
+
+  For a map $f:A\to B$ the elements with the same value form a block. A surjective map is a division of $A$ into blocks together with a bijection from the blocks to $B$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A surjective map to a set with $k$ elements is given by $k$ blocks and one of $k!$ ways to assign the elements of the target to them. For the sum let $A_i$ be the set of maps that miss the $i$-th element. The maps that miss $j$ given elements are the $(k-j)^n$ maps to the others. Use [[comb.count.inclusion-exclusion]].
+
+  *Step 2.* Part (b) holds. Let $x=m\ge0$ be a whole number. There are $m^n$ maps from a set with $n$ elements to one with $m$ elements. Sort them by the number $k$ of elements in the image. There are $\binom mk$ images and $k!\,S(n,k)$ surjections onto each of them, and $\binom mkk!=m(m-1)\cdots(m-k+1)$. So the two polynomials agree for infinitely many values, and they are equal.
+
+  *Step 3.* Part (c) holds. Consider divisions of $\{1,\ldots,n+1\}$ into $k+1$ blocks. If $n+1$ is alone in its block, the rest is divided into $k$ blocks. Otherwise remove $n+1$: a division of the rest into $k+1$ blocks remains, and $n+1$ was in one of these $k+1$ blocks. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.stirling
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: Count the maps that miss no element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Surjective maps
+- id: s2
+  output: Part (b) holds.
+  title: All maps
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The recursion
+hypotheses:
+- hypothesis: The sets are finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Counting/Stirling.lean
+  declaration: Arche.Lessons.Counting.Stirling.stirling
+  scope: Partitions are equivalence relations counted by quotient size. Labelling blocks and excluding missed values
+    gives (a), sorting by image and comparing integer polynomials gives (b), and deleting a distinguished point
+    gives (c) with labels retained until the common factorial is cancelled.

@@ -1,0 +1,43 @@
+id: logic.types.ultrapower.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: Satisfy more and more conditions along the sequence
+gist: In the component with number i one satisfies as many of the first i conditions as possible, and this is enough
+  in the limit.
+body: |-
+  *The idea*
+
+  The components with large numbers can take care of many conditions. For each fixed condition only the large numbers matter.
+
+  *The argument*
+
+  Let $A\subseteq M$ be countable and $p$ a type over $A$, say in one variable. The proof for more variables is the same. There are countably many formulas in $p$. Let $\varphi_0,\varphi_1,\ldots$ be all of them, and let $\psi_k$ be $\varphi_0\wedge\cdots\wedge\varphi_k$. The formula $\psi_k$ contains finitely many elements of $A$; replace them in the component $i$ by the $i$-th entries of chosen representatives. Call the result $\psi_k^i(x)$.
+
+  *Step 1.* The sets $D_k=\{i\ge k:M_i\models\exists x\,\psi_k^i(x)\}$ belong to $\mathcal U$, and $D_0\supseteq D_1\supseteq\cdots$ with empty intersection. As $p$ is a type over $A$, the sentence $\exists x\,\psi_k$ is true in $M$. By [[logic.models.los]] the set of the $i$ with $M_i\models\exists x\,\psi^i_k(x)$ is in $\mathcal U$. The set of all $i\ge k$ is in $\mathcal U$ too, since its complement is finite. The other claims are clear.
+
+  *Step 2.* $p$ is realised in $M$. For $i\in D_0$ let $k(i)$ be the largest $k$ with $i\in D_k$, which exists as $i\notin D_{i+1}$. Choose $a_i\in M_i$ with $\psi^i_{k(i)}(a_i)$. For $i\notin D_0$ choose $a_i$ arbitrarily. For each $k$ and all $i\in D_k$ we have $k(i)\ge k$, so $\varphi_k^i(a_i)$ is true. As $D_k\in\mathcal U$, $M\models\varphi_k([a])$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.types.ultrapower
+requires:
+- atom: logic.models.los
+  capability: apply
+  reason: Decide the truth of a formula by the components.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $D_k=\{i\ge k:M_i\models\exists x\,\psi_k^i(x)\}$ belong to $\mathcal U$, and $D_0\supseteq D_1\supseteq\cdots$
+    with empty intersection.
+  title: Good indices
+- id: s2
+  output: $p$ is realised in $M$.
+  title: The element
+  after:
+  - s1

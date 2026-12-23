@@ -1,0 +1,24 @@
+id: logic.proof-theory.existence
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Who proves existence can name an example
+gist: In intuitionistic logic a proof of an existence statement yields a term for which the statement is provable.
+body: |-
+  Let $A,B$ and $\exists x\,C(x)$ be closed formulas.
+
+  (a) If $\vdash_iA\lor B$, then $\vdash_iA$ or $\vdash_iB$.
+
+  (b) If $\vdash_i\exists x\,C(x)$, then there is a closed term $t$ with $\vdash_iC(t)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.intuitionistic
+  capability: read
+  reason: Know the rules.
+relations:
+- relation: generalises
+  target: logic.lambda.disjunction
+  reason: The property of alternatives now holds with quantifiers.

@@ -1,0 +1,20 @@
+id: nt.ideals.eg-twenty-one
+kind: example
+cluster: nt-ideals
+status: draft
+title: Why 21 has two factorisations
+gist: Two different factorisations of a number come from the same four ideals, taken together in different ways.
+body: |-
+  In $\mathbb Z[\sqrt{-5}]$ we have
+  $$21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5}).$$
+  No factor can be decomposed further, because there are no elements of norm $3$ or $7$. The ideals explain this. Let $P=(3,1+2\sqrt{-5})$ and $Q=(7,1+2\sqrt{-5})$. They have the norms $3$ and $7$. Then
+  $$(3)=P\bar P,\quad(7)=Q\bar Q,\quad(1+2\sqrt{-5})=PQ,\quad(1-2\sqrt{-5})=\bar P\bar Q.$$
+  For the third equation note that the ideal on the left has the norm $21$ and is contained in $P$ and in $Q$. So $(21)=P\bar PQ\bar Q$ is the only factorisation into prime ideals. The four ideals are not principal, but each product of two of them is.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.split
+  capability: apply
+  reason: Factor the ideals of the factors.

@@ -1,0 +1,20 @@
+id: comb.topological.radon
+kind: statement
+cluster: comb-topological
+status: draft
+title: Radon's theorem without straight lines
+gist: Every continuous image of a simplex in a space of one dimension less has two disjoint faces whose images meet.
+body: (Bajmóczy, Bárány) Let $d\ge1$, let $\Delta$ be a simplex with $d+2$ corners and $f:\Delta\to\mathbb R^d$
+  continuous. There are disjoint faces $\sigma,\tau$ of $\Delta$ with $f(\sigma)\cap f(\tau)\ne\varnothing$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.radon
+  capability: read
+  reason: Know the theorem for convex hulls.
+relations:
+- relation: generalises
+  target: geo.convex.radon
+  reason: For affine maps this is Radon's theorem.

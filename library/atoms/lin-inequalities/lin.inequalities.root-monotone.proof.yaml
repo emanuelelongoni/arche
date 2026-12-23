@@ -1,0 +1,43 @@
+id: lin.inequalities.root-monotone.proof
+kind: proof
+cluster: lin-inequalities
+status: draft
+title: Test an eigenvector of the difference
+gist: On an eigenvector of the difference of the roots the difference of the squares becomes a product of numbers.
+body: |-
+  *The idea*
+
+  For numbers $b^2-a^2=(b-a)(b+a)$. For matrices the two factors do not commute, but on an eigenvector of $b-a$ this does no harm.
+
+  *The argument*
+
+  Let $S=\sqrt A$ and $T=\sqrt B$. Let $v$ be a unit vector with $(T-S)v=\lambda v$. We show that $\lambda\ge0$.
+
+  *Step 1.* We have $\langle v,(B-A)v\rangle=\lambda\,\langle v,(T+S)v\rangle$. In fact $B-A=T^2-S^2=T(T-S)+(T-S)S$. As $T-S$ is Hermitian, $\langle v,(T-S)Sv\rangle=\langle(T-S)v,Sv\rangle=\lambda\langle v,Sv\rangle$, and $\langle v,T(T-S)v\rangle=\lambda\langle v,Tv\rangle$.
+
+  *Step 2.* We have $\lambda\ge0$. The left side in the first step is at least $0$, and so is $\langle v,(T+S)v\rangle$. If the latter is positive, $\lambda\ge0$ follows. If it is $0$, then $\langle v,Tv\rangle=\langle v,Sv\rangle=0$. As $T\ge0$, $|\sqrt Tv|^2=0$ and $Tv=0$. In the same way $Sv=0$. So $\lambda=0$. As all eigenvalues of the Hermitian matrix $T-S$ are at least $0$, $S\le T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: lin.inequalities.root-monotone
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\langle v,(B-A)v\rangle=\lambda\,\langle v,(T+S)v\rangle$.
+  title: The formula
+- id: s2
+  output: We have $\lambda\ge0$.
+  title: The sign
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Inequalities/RootMonotone.lean
+  declaration: Arche.Lessons.Inequalities.RootMonotone.roots
+  scope: For complex Hermitian matrices in the positive semidefinite order, the difference of the squares is tested
+    on each eigenvector of the difference of the roots. In the zero case each quadratic form vanishes and a further
+    square root annihilates the vector.

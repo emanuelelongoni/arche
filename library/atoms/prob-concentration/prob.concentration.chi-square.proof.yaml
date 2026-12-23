@@ -1,0 +1,43 @@
+id: prob.concentration.chi-square.proof
+kind: proof
+cluster: prob-concentration
+status: draft
+title: An exponential mean that can be computed
+gist: The exponential mean of the square of a Gaussian variable is an elementary integral, and the best parameter
+  gives the bounds.
+body: |-
+  *The idea*
+
+  Apply Markov's inequality to $e^{sQ}$ and choose $s$.
+
+  *The argument*
+
+  *Step 1.* $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ for $s<\frac12$, and $E(Z_1^2)=1$. The first mean is $\frac1{\sqrt{2\pi}}\int e^{-(1-2s)x^2/2}dx$. Substitute $x=(1-2s)^{-1/2}y$. The second formula follows from integration by parts.
+
+  *Step 2.* The first bound holds. For $0<s<\frac12$ we have $P(Q\ge(1+\varepsilon)k)\le e^{-s(1+\varepsilon)k}(1-2s)^{-k/2}$. For $2s=\frac\varepsilon{1+\varepsilon}$ this is $e^{-\frac k2(\varepsilon-\ln(1+\varepsilon))}$. As $\ln(1+\varepsilon)\le\varepsilon-\frac{\varepsilon^2}2+\frac{\varepsilon^3}3$, the exponent is at most $-\frac k2\bigl(\frac{\varepsilon^2}2-\frac{\varepsilon^3}3\bigr)\le-\frac{k\varepsilon^2}{12}$.
+
+  *Step 3.* The second bound holds. For $s>0$ we have $P(Q\le(1-\varepsilon)k)\le e^{s(1-\varepsilon)k}(1+2s)^{-k/2}$. For $2s=\frac\varepsilon{1-\varepsilon}$ this is $e^{\frac k2(\varepsilon+\ln(1-\varepsilon))}\le e^{-k\varepsilon^2/4}$, since $\ln(1-\varepsilon)\le-\varepsilon-\frac{\varepsilon^2}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: prob.concentration.chi-square
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ for $s<\frac12$, and $E(Z_1^2)=1$.
+  title: One variable
+- id: s2
+  output: The first bound holds.
+  title: Large values
+  after:
+  - s1
+- id: s3
+  output: The second bound holds.
+  title: Small values
+  after:
+  - s1

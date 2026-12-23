@@ -1,0 +1,35 @@
+id: nt.transc.siegel.proof
+kind: proof
+cluster: nt-transcendence
+status: draft
+title: More vectors than values
+gist: Among all small vectors two have the same image, and their difference is a solution.
+body: |-
+  *The idea*
+
+  Use the pigeonhole principle. One does not solve the equations. One shows that two vectors cannot be told apart by them.
+
+  *The argument*
+
+  *Step 1.* Two different vectors with entries in $\{0,\ldots,B\}$ have the same image, where $B$ is the integer part of $(NA)^{M/(N-M)}$. There are $(B+1)^N$ such vectors. For each $i$ the values of $\sum_ja_{ij}x_j$ are integers between $-n_iB$ and $m_iB$, where $m_i$ is the sum of the positive coefficients and $-n_i$ the sum of the negative ones. So there are at most $(m_i+n_i)B+1\le NAB+1\le NA(B+1)$ values. So the number of images is at most $(NA)^M(B+1)^M$. As $B+1>(NA)^{M/(N-M)}$, we have $(NA)^M<(B+1)^{N-M}$. So there are fewer images than vectors. The difference of the two vectors is a solution with entries of absolute value at most $B$, and it is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.transc.siegel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two different vectors with entries in $\{0,\ldots,B\}$ have the same image, where $B$ is the integer part
+    of $(NA)^{M/(N-M)}$.
+  title: Counting
+lean:
+  path: lean/Arche/Lessons/Transcendence/Siegel.lean
+  declaration: Arche.Lessons.Transcendence.Siegel.siegel
+  scope: For a positive integer bound represented by a natural number, shifting each row by its minimum bounds the
+    number of images. The difference of two colliding vectors is a nonzero integer solution satisfying the stated
+    real power bound.

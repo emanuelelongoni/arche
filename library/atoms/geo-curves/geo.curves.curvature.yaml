@@ -1,0 +1,19 @@
+id: geo.curves.curvature
+kind: statement
+cluster: geo-curves
+status: draft
+title: Curvature determines a plane curve
+gist: If one knows at each distance how strongly to turn, one knows the whole curve up to its position.
+body: |-
+  Let $\gamma:[0,L]\to\mathbb R^2$ be a curve with two continuous derivatives and $|\gamma'(s)|=1$ for all $s$. One says that it is *parametrised by arc length*. There is a function $\theta$ with a continuous derivative and $\gamma'(s)=(\cos\theta(s),\sin\theta(s))$. The number $\kappa(s)=\theta'(s)$ is called the *curvature* at $s$. With $T=\gamma'$ and the normal vector $N=(-\sin\theta,\cos\theta)$
+  $$T'=\kappa N,\qquad N'=-\kappa T.$$
+
+  Let $\kappa:[0,L]\to\mathbb R$ be continuous, $p\in\mathbb R^2$ and $\theta_0\in\mathbb R$. There is exactly one curve parametrised by arc length with the curvature $\kappa$, with $\gamma(0)=p$ and $\gamma'(0)=(\cos\theta_0,\sin\theta_0)$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.antiderivative
+  capability: read
+  reason: Know that continuous functions have primitives.

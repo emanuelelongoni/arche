@@ -1,0 +1,22 @@
+id: comb.probabilistic.janson
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Janson's inequality
+gist: The probability that none of many small configurations appears is nearly what independence would give, if
+  few pairs overlap.
+body: |-
+  Let $R$ be a random subset of a finite set $\Omega$ that contains the elements independently, each with a probability of its own. Let $S_1,\ldots,S_k\subseteq\Omega$ and let $B_i$ be the event $S_i\subseteq R$. Let
+  $$\mu=\sum_iP(B_i),\qquad\Delta=\sum_{(i,j)}P(B_i\cap B_j),$$
+  where the second sum runs over the ordered pairs with $i\ne j$ and $S_i\cap S_j\ne\emptyset$. Then
+  $$\prod_i(1-P(B_i))\le P(\text{no }B_i\text{ happens})\le e^{-\mu+\Delta/2}.$$
+
+  For example, let $c>0$ and let each pair of $n$ vertices be joined independently with the probability $\frac cn$. The probability that there is no triangle tends to $e^{-c^3/6}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.harris
+  capability: read
+  reason: Know that increasing events are positively correlated.

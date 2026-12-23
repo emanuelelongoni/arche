@@ -1,0 +1,22 @@
+id: x.ring.quivers.circle
+kind: problem
+cluster: ring-quivers
+status: draft
+title: The bar code of a triangle
+gist: Compute the bars of a triangle that is built up simplex by simplex.
+body: 'A triangle is built up in the order: the vertices $a,b,c$, the edges $ab,bc,ac$, and then the triangle $abc$.
+  Compute the bars of the homology over the field with two elements. Which bar belongs to the hole?'
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.barcode
+  capability: read
+  reason: Know how to reduce the matrix of the boundary map.
+exercises:
+- atom: ring.quivers.barcode
+  capability: apply
+cue: named
+difficulty:
+- notation

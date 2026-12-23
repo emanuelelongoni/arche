@@ -1,0 +1,46 @@
+id: ana.series.comparison-test.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Blocks of terms
+gist: A block of the smaller series is bounded by the same block of the larger one.
+body: |-
+  *The idea*
+
+  Cauchy's criterion speaks about blocks of terms, and a block of $\sum a_n$ is at most as large as the same block of $\sum|a_n|$, which is at most as large as that of $\sum b_n$.
+
+  *The argument*
+
+  *Step 1.* Both $\sum|a_n|$ and $\sum a_n$ converge. For $n>m$ and large $m$,
+  $$|a_{m+1}+\cdots+a_n|\le|a_{m+1}|+\cdots+|a_n|\le b_{m+1}+\cdots+b_n.$$
+  By Cauchy's criterion the right side is less than a given $\varepsilon>0$ for all large $m$. So both series satisfy the criterion. Taking $b_n=|a_n|$ shows that an absolutely convergent series converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.comparison-test
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: Use Cauchy's criterion for series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both $\sum|a_n|$ and $\sum a_n$ converge.
+  title: Compare blocks
+hypotheses:
+- hypothesis: $\sum b_n$ converges.
+  used_in:
+  - s1
+- hypothesis: $|a_n|\le b_n$ for all large $n$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Series/Tests.lean
+  declaration: Arche.Lessons.Series.Tests.comparison
+  scope: Cauchy bounds on finite intervals give convergence of both the norm series and the ordered partial sums
+    under eventual domination. Taking the norms themselves as majorant gives convergence from absolute convergence.

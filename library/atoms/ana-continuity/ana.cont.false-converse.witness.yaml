@@ -1,0 +1,48 @@
+id: ana.cont.false-converse.witness
+kind: witness
+cluster: ana-continuity
+status: draft
+title: A wave that becomes infinitely fast
+gist: Near zero the function takes all values between minus one and one again and again.
+body: |-
+  Let $f(x)=\sin\frac1x$ for $x\ne0$ and $f(0)=0$.
+
+  *The property holds*
+
+  Let $a<b$, and let $c$ lie between $f(a)$ and $f(b)$. If $0\notin[a,b]$, the function is continuous on $[a,b]$, and [[ana.cont.intermediate]] applies. If $0\in[a,b]$, then $b>0$ or $a<0$. We have $-1\le c\le1$. By [[top.trace.aim]] there are arbitrarily small $x>0$ with $\sin\frac1x=c$. If $b>0$, choose $x<b$. If $b=0$, choose $x>0$ with $\sin\frac1x=-c$ and $x<-a$; then $f(-x)=c$ and $-x\in[a,b]$.
+
+  *It is not continuous at zero*
+
+  By [[top.trace.aim]] there are arbitrarily small $x>0$ with $f(x)=1$. But $f(0)=0$.
+
+  *What is true*
+
+  A function with the property that is injective is continuous, and so is one that takes each value only finitely often. In the example every value of $[-1,1]$ is taken infinitely often near $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.cont.false-converse
+requires:
+- atom: ana.cont.false-converse
+  capability: read
+  reason: Test the claim on an oscillating function.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Treat the intervals that do not contain zero.
+- atom: top.trace.aim
+  capability: apply
+  reason: Find every height arbitrarily close to zero.
+parts:
+- id: the-property-holds
+  title: The property holds
+- id: it-is-not-continuous-at-zero
+  title: It is not continuous at zero
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ContinuousFunctions/Darboux.lean
+  declaration: Arche.Lessons.ContinuousFunctions.Darboux.counterexample
+  scope: The sine wave has the intermediate value property and fails continuity at zero, using periodicity, the
+    intermediate value theorem and reflection. The accompanying finiteFibres and remarks prove the finite-fibre
+    and injective converses and infinite local fibres.

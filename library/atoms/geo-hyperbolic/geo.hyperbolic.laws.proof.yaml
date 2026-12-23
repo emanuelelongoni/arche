@@ -1,0 +1,71 @@
+id: geo.hyperbolic.laws.proof
+kind: proof
+cluster: geo-hyperbolic
+status: draft
+title: Put one corner at a good place
+gist: Place the corner C at i and one side on the imaginary axis, and compute the third side with the formula for
+  the distance.
+body: |-
+  *The idea*
+
+  Only (a) needs a computation in the half-plane. The rest is algebra.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.hyperbolic.half-plane]] we may assume $C=i$ and $A=ie^b$. The rotation around $i$ by the angle $\gamma$, $z\mapsto\frac{z\cos\frac\gamma2+\sin\frac\gamma2}{-z\sin\frac\gamma2+\cos\frac\gamma2}$, has the derivative $e^{i\gamma}$ at $i$. So, after a reflection if necessary, $B$ is the image of $ie^a$. We compute $\operatorname{Im}B=\frac{e^a}{e^{2a}\sin^2\frac\gamma2+\cos^2\frac\gamma2}=\frac1{\cosh a-\sinh a\cos\gamma}$. As $d(i,B)=a$, the formula for the distance gives $|B|^2+1=2\cosh a\operatorname{Im}B$. So
+  $$\cosh c=\frac{|B|^2+e^{2b}}{2e^b\operatorname{Im}B}=\frac{2\cosh a\operatorname{Im}B+e^{2b}-1}{2e^b\operatorname{Im}B}=e^{-b}\cosh a+\sinh b\,(\cosh a-\sinh a\cos\gamma).$$
+  As $e^{-b}+\sinh b=\cosh b$, this is (a). For $a=\varepsilon a_0$, $b=\varepsilon b_0$ and $\varepsilon\to0$ we have $\frac{\cosh a\cosh b-1}{\varepsilon^2}\to\frac{a_0^2+b_0^2}2$ and $\frac{\sinh a\sinh b}{\varepsilon^2}\to a_0b_0$. So $c\to0$, and $\frac{\cosh c-1}{c^2}\to\frac12$ gives the limit of $\frac{c^2}{\varepsilon^2}$.
+
+  *Step 2.* Part (b) holds. Write $x,y,z$ for $\cosh a,\cosh b,\cosh c$. By (a) $\cos\gamma=\frac{xy-z}{\sinh a\sinh b}$. So
+  $$\frac{\sin^2\gamma}{\sinh^2c}=\frac{(x^2-1)(y^2-1)-(xy-z)^2}{(x^2-1)(y^2-1)(z^2-1)}=\frac{1-x^2-y^2-z^2+2xyz}{(x^2-1)(y^2-1)(z^2-1)}.$$
+  This is symmetric in $x,y,z$.
+
+  *Step 3.* Part (c) holds. Let $D=1-x^2-y^2-z^2+2xyz$. By the second step $D>0$ and $\sin\alpha\sin\beta=\frac D{(z^2-1)\sinh a\sinh b}$. And
+  $$\cos\gamma+\cos\alpha\cos\beta=\frac{(xy-z)(z^2-1)+(yz-x)(xz-y)}{(z^2-1)\sinh a\sinh b}=\frac{zD}{(z^2-1)\sinh a\sinh b}.$$
+  The quotient of the two is $z=\cosh c$.
+
+  *Step 4.* Triangles with equal angles are congruent. By (c) the angles determine $\cosh c$, and in the same way the other sides. By the position in the first step a triangle is determined by $a,b,\gamma$ up to a map that preserves distances. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.hyperbolic.laws
+requires:
+- atom: geo.hyperbolic.half-plane
+  capability: apply
+  reason: Move the triangle to a standard position.
+- atom: geo.hyperbolic.geodesics
+  capability: apply
+  reason: Compute the distance of two points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first law
+- id: s2
+  output: Part (b) holds.
+  title: The law of sines
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The second law
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Triangles with equal angles are congruent.
+  title: Equal angles
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Hyperbolic/Laws.lean
+  declaration: Arche.Lessons.Hyperbolic.Laws.congruent
+  scope: Theorems cosine, sines and second use the unit derivative of the rotation at the normalized vertex to measure
+    the angle, compute height, and compare the cyclic determinant expressions. Equal angles give equal sides and
+    congruence up to reflection, and smallTriangles gives the Euclidean law for convergent rescaled sides and included
+    angle as the common length scale tends to zero.

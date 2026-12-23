@@ -1,0 +1,33 @@
+id: nt.equidistribution.koksma.proof
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: Write the error as one integral
+gist: Both the average and the integral are integrals of the derivative against a counting function.
+body: |-
+  *The idea*
+
+  Compare $f(x_n)$ with $f(1)$ by integrating $f'$.
+
+  *The argument*
+
+  *Step 1.* The inequality holds. We have $f(x_n)=f(1)-\int_{x_n}^1f'(x)\,dx$. So $\frac1N\sum f(x_n)=f(1)-\int_0^1f'(x)\,\frac1N\#\{n:x_n<x\}\,dx$, up to finitely many points $x$. By integration by parts $\int_0^1f=f(1)-\int_0^1xf'(x)\,dx$. The difference is $-\int_0^1f'(x)\Delta(x)\,dx$. And $|\Delta(x)|=|\Delta(x)-\Delta(0)|\le D_N$.
+
+  *Step 2.* The sequence is equidistributed if and only if $D_N\to0$. If $D_N\to0$, the share of points in each interval tends to its length. Conversely let the sequence be equidistributed and $m\ge1$. For all large $N$ the numbers $|\Delta(\frac im)|$ with $0\le i\le m$ are at most $\frac1m$. The function $\Delta(x)+x$ increases. So for $\frac{i-1}m\le x\le\frac im$ we have $\Delta(x)\le\Delta(\frac im)+\frac1m\le\frac2m$ and $\Delta(x)\ge\Delta(\frac{i-1}m)-\frac1m\ge-\frac2m$. So $D_N\le\frac4m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.koksma
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds.
+  title: One integral
+- id: s2
+  output: The sequence is equidistributed if and only if $D_N\to0$.
+  title: Discrepancy and equidistribution

@@ -1,0 +1,63 @@
+id: ana.integral.integral-test.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: Steps above and below the curve
+gist: Over each unit interval the area lies between two neighbouring values.
+body: |-
+  *The idea*
+
+  Between $k$ and $k+1$ the function lies between $f(k+1)$ and $f(k)$. So the area over this interval lies between these two numbers.
+
+  *The argument*
+
+  *Step 1.* For $k\ge1$ we have $f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)$. The function $-f$ is increasing, so it is integrable by [[ana.integral.continuous]], and so is $f$. Integrate $f(k+1)\le f(x)\le f(k)$ over an interval of length $1$.
+
+  *Step 2.* The sequence $d_n$ decreases and is at least $0$, so it converges. By the first step $d_{n+1}-d_n=f(n+1)-\int_n^{n+1}f\le0$. Adding the right inequality for $k=1,\ldots,n-1$ gives $\int_1^nf\le f(1)+\cdots+f(n-1)$, so $d_n\ge f(n)\ge0$. Use [[ana.line.monotone]].
+
+  *Step 3.* The partial sums and the integrals are bounded together. Their difference $d_n$ lies between $0$ and $f(1)$. Since $f(n)\ge0$, the series converges if and only if its partial sums are bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.integral-test
+requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: Obtain the limit of the differences.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Compare an integral with a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge1$ we have $f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)$.
+  title: One unit interval
+- id: s2
+  output: The sequence $d_n$ decreases and is at least $0$, so it converges.
+  title: The differences converge
+  after:
+  - s1
+- id: s3
+  output: The partial sums and the integrals are bounded together.
+  title: The series
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is decreasing.
+  used_in:
+  - s1
+- hypothesis: $f(x)\ge0$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Tests.lean
+  declaration: Arche.Lessons.RiemannIntegral.Tests.test
+  scope: Darboux bounds on unit intervals yield decreasing nonnegative differences, convergence and the equivalence
+    with bounded integrals, indexing from n+1. The companion harmonicLimit gives convergence for the reciprocal
+    function without the decimal approximation.

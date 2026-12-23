@@ -1,0 +1,44 @@
+id: mod.exact.split.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: One projection gives the other
+gist: Subtract from each element the part that is already understood.
+body: |-
+  *The idea*
+
+  Given $s$, the element $b-sg(b)$ lies in the kernel of $g$, so it comes from $A$.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). For $b\in B$ we have $g(b-sg(b))=0$. So there is exactly one $r(b)\in A$ with $f(r(b))=b-sg(b)$. The map $r$ is linear, because $f$ is injective and linear. For $b=f(a)$ we get $f(r(b))=f(a)$, so $rf=\mathrm{id}$.
+
+  *Step 2.* (b) implies (c). Let $h(b)=(r(b),g(b))$. Then $hf(a)=(a,0)$. If $h(b)=0$, then $b=f(a)$ with $a=rf(a)=r(b)=0$. So $h$ is injective. For $(a,c)$ choose $b'$ with $g(b')=c$, and let $b=b'+f(a-r(b'))$. Then $h(b)=(a,c)$.
+
+  *Step 3.* (c) implies (a). Let $s(c)=h^{-1}(0,c)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.split
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From a section to a retraction
+- id: s2
+  output: (b) implies (c).
+  title: From a retraction to a decomposition
+- id: s3
+  output: (c) implies (a).
+  title: From a decomposition to a section
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Split.lean
+  declaration: Arche.Lessons.ExactSequences.Split.splitCycle
+  scope: For a short exact sequence of modules, the three implications construct a retraction by subtracting the
+    section, the compatible product isomorphism by correcting a lift, and a section by inverse image of the second
+    factor.

@@ -1,0 +1,56 @@
+id: nt.sieves.brun-titchmarsh.proof
+kind: proof
+cluster: nt-sieves
+status: draft
+title: Remove the class of zero
+gist: Apart from small primes the primes avoid one class modulo each prime, and the sum in the large sieve is compared
+  with a harmonic sum.
+body: |-
+  *The idea*
+
+  Write the numbers in the progression as $a+qm$. Then $m$ runs through an interval, and $a+qm$ prime means that $m$ avoids a class modulo each small prime that does not divide $q$.
+
+  *The argument*
+
+  *Step 1.* Let $m$ run through the integers with $x<a+qm\le x+y$; there are $N\le\frac yq+1$ of them. Let $Q=\sqrt N$, and let $Z$ be the set of those $m$ for which $a+qm$ is a prime greater than $Q$. For each prime $l\le Q$ with $l\nmid q$ the set $Z$ avoids one class modulo $l$, namely the one with $a+qm\equiv0$. So by [[nt.sieves.large-arithmetic]]
+  $$|Z|\le\frac{(\pi+1)N}L,\qquad L=\sum_{\substack{r\le Q,\ \gcd(r,q)=1\\r\text{ squarefree}}}\frac1{\varphi(r)}.$$
+
+  *Step 2.* $L\ge\frac{\varphi(q)}q\ln Q$. For squarefree $r$ we have $\frac1{\varphi(r)}=\prod_{l\mid r}\bigl(\frac1l+\frac1{l^2}+\cdots\bigr)$, which is the sum of $\frac1n$ over all $n$ whose prime divisors are exactly those of $r$. So $\sum_{r\le Q}\frac1{\varphi(r)}\ge\sum_{n\le Q}\frac1n\ge\ln Q$, where $r$ runs through all squarefree numbers. Each such $r$ is $r=st$ with $s\mid q$ and $\gcd(t,q)=1$. So the left side is at most $L\sum_{s\mid q,\,s\text{ squarefree}}\frac1{\varphi(s)}=L\prod_{l\mid q}\frac l{l-1}=L\frac q{\varphi(q)}$.
+
+  *Step 3.* The theorem holds. The number of primes in question is at most $|Z|+Q$, since at most $Q$ of the primes are not greater than $Q$. If $N\ge2$, this is at most
+  $$\frac{2(\pi+1)N}{\ln N}\cdot\frac q{\varphi(q)}+\sqrt N.$$
+  We have $\sqrt N\le\frac{2N}{\ln N}$. Also $\frac yq-1\le N\le\frac yq+1\le\frac{3y}{2q}$. For $\frac yq\ge4$ we have $\ln N\ge\ln\bigl(\frac yq-1\bigr)\ge\frac12\ln\frac yq$, and the claim follows. For $2\le\frac yq<4$ there are at most $5$ numbers, and $\frac y{\varphi(q)\ln(y/q)}\ge\frac{y/q}{\ln(y/q)}\ge1$. $\blacksquare$
+
+  *Remarks*
+
+  Montgomery and Vaughan proved the bound with $C=2$ for all $y>q$. To replace $2$ by a smaller constant for all $q$ up to a power of $y$ would have deep consequences for zeros of $L$-functions.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.sieves.brun-titchmarsh
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: apply
+  reason: Bound the set of the primes in the progression.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $m$ run through the integers with $x<a+qm\le x+y$; there are $N\le\frac yq+1$ of them.
+  title: The set
+- id: s2
+  output: $L\ge\frac{\varphi(q)}q\ln Q$.
+  title: The sum L
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The bound
+  after:
+  - s2

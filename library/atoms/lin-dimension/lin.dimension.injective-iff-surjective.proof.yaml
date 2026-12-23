@@ -1,0 +1,62 @@
+id: lin.dimension.injective-iff-surjective.proof
+kind: proof
+cluster: lin-dimension
+status: draft
+title: One number decides both
+gist: The dimension of the kernel is zero exactly when the dimension of the image is full.
+body: |-
+  *The idea*
+
+  Injective means that the kernel has dimension $0$, and surjective means that the image has dimension $n$. The two numbers always add up to $n$.
+
+  *The argument*
+
+  *Step 1.* The map $T$ is injective if and only if $\dim\ker T=0$. If $T(u)=T(v)$, then $u-v\in\ker T$. So $T$ is injective exactly when $\ker T=\{0\}$, and this is the only space of dimension $0$.
+
+  *Step 2.* The map $T$ is surjective if and only if $\dim\operatorname{im}T=n$. If the image has dimension $n$, extend a basis of it to a basis of $W$. Since $\dim W=n$, no vector is added, and the image is $W$. The other direction is clear.
+
+  *Step 3.* The two conditions are the same. By [[grp.linear.rank-nullity]], $\dim\ker T+\dim\operatorname{im}T=n$. So $\dim\ker T=0$ if and only if $\dim\operatorname{im}T=n$. Then (a) and (b) are equivalent, and together they say (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.injective-iff-surjective
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Relate kernel and image.
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Show that a subspace of full dimension is the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T$ is injective if and only if $\dim\ker T=0$.
+  title: Injectivity as a dimension
+- id: s2
+  output: The map $T$ is surjective if and only if $\dim\operatorname{im}T=n$.
+  title: Surjectivity as a dimension
+- id: s3
+  output: The two conditions are the same.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $T$ is linear.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\dim V=\dim W$ is finite.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Dimension/Quotient.lean
+  declaration: Arche.Lessons.Dimension.Quotient.threeWays
+  scope: For equal finite dimensions, injectivity means zero nullity and surjectivity means full rank by extending
+    an image basis. Rank and nullity yield both equivalences with bijectivity.

@@ -1,0 +1,17 @@
+id: ana.distributions.limits
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Limits of distributions are distributions
+gist: If the values converge for each test function, the limit is automatically continuous.
+body: Let $T_1,T_2,\ldots$ be distributions on $U$ such that $T(\varphi)=\lim_jT_j(\varphi)$ exists for each $\varphi\in\mathcal
+  D(U)$. Then $T$ is a distribution. For each compact $K\subset U$ there are even $N$ and $C$ with $|T_j(\varphi)|\le
+  C\|\varphi\|_N$ for all $j$ and all $\varphi\in\mathcal D_K$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know the estimates in the definition of a distribution.

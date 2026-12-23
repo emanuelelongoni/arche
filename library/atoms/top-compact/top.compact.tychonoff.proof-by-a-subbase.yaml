@@ -1,0 +1,43 @@
+id: top.compact.tychonoff.proof-by-a-subbase
+kind: proof
+cluster: top-compact
+status: draft
+title: Coverings that look at one coordinate
+gist: If a covering by simple sets has no finite part, each factor contains a point that is not covered.
+body: |-
+  *The idea*
+
+  By Alexander's lemma only coverings by sets $p_i^{-1}(U)$ have to be considered. Each such set makes a condition on one coordinate.
+
+  *The argument*
+
+  *Step 1.* Let $\mathcal C$ be a family of sets of the form $p_i^{-1}(U)$ with $U\subseteq X_i$ open that contains no finite covering; then $\mathcal C$ does not cover the product. For each $i$ let $\mathcal C_i$ be the family of all open $U\subseteq X_i$ with $p_i^{-1}(U)\in\mathcal C$. It does not cover $X_i$. Otherwise finitely many of its sets would cover the compact space $X_i$, and their preimages would cover the product. Choose $x_i\in X_i$ outside all sets of $\mathcal C_i$. Then $(x_i)$ lies in no set of $\mathcal C$. By [[top.compact.subbase]] the product is compact. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.tychonoff
+requires:
+- atom: top.compact.subbase
+  capability: apply
+  reason: Test only coverings by simple sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\mathcal C$ be a family of sets of the form $p_i^{-1}(U)$ with $U\subseteq X_i$ open that contains
+    no finite covering; then $\mathcal C$ does not cover the product.
+  title: A point that is not covered
+hypotheses:
+- hypothesis: All $X_i$ are compact.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Tychonoff.lean
+  declaration: Arche.Lessons.CompactSpaces.Tychonoff.bySubbase
+  scope: The cylinders generate the product topology and their finite intersections form a basis. Compactness of
+    each factor supplies a point avoiding its projected family when no finite subcover exists, so Alexander’s lemma
+    applies.

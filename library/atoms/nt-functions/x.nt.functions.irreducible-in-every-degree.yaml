@@ -1,0 +1,24 @@
+id: x.nt.functions.irreducible-in-every-degree
+kind: problem
+cluster: nt-functions
+status: draft
+title: Irreducible polynomials of every degree
+gist: Decide from the count alone whether a degree can be missing, and how rare irreducible polynomials are.
+body: |-
+  Let $F$ be a field with $q$ elements, and let $N_n$ be the number of monic irreducible polynomials of degree $n\ge1$ in $F[X]$. Use the formula $\sum_{d\mid n}dN_d=q^n$.
+
+  (a) Show that $q^n-2q^{\lfloor n/2\rfloor}<n\,N_n\le q^n$ for every $n\ge1$.
+
+  (b) Conclude that $F[X]$ contains an irreducible polynomial of every degree $n\ge1$.
+
+  (c) Choose one of the $q^n$ monic polynomials of degree $n$ at random, each with the same probability. About how likely is it to be irreducible when $n$ is large?
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+exercises:
+- atom: nt.functions.irreducible-count
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,17 @@
+id: top.compact.tychonoff
+kind: statement
+cluster: top-compact
+status: draft
+title: Tychonoff's theorem
+gist: A product of compact spaces is compact, no matter how many factors there are.
+body: Let $(X_i)_{i\in I}$ be a family of compact spaces. The product $\prod_{i\in I}X_i$ is compact. Its open sets
+  are the unions of finite intersections of sets of the form $p_i^{-1}(U)$, where $p_i$ is the projection to $X_i$
+  and $U\subseteq X_i$ is open.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact spaces.

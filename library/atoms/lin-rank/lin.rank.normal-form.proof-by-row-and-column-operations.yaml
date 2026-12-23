@@ -1,0 +1,64 @@
+id: lin.rank.normal-form.proof-by-row-and-column-operations
+kind: proof
+cluster: lin-rank
+status: draft
+title: Clearing the rows and then the columns
+gist: After the rows are reduced, each pivot can clear its own row.
+body: |-
+  *The idea*
+
+  Row operations lead to a reduced matrix, where every pivot stands alone in its column. Column operations with such a column change nothing but the pivot's own row. So they can remove everything else from that row.
+
+  *The argument*
+
+  *Step 1.* There is an invertible $P$ such that $R=PA$ is in reduced row echelon form with exactly $r$ pivots. This is [[ring.sets.elimination]] together with [[lin.systems.pivots-count-rank]]. The pivots stand in the rows $1,\ldots,r$, and the other rows are zero.
+
+  *Step 2.* There is an invertible $Q_1$ such that the only nonzero entries of $RQ_1$ are the $r$ pivots. The pivot column of row $i$ has a $1$ in row $i$ and zeros elsewhere. Subtracting $c$ times this column from another column changes only the entry in row $i$, by $-c$. So every other entry of row $i$ can be made $0$, for $i=1,\ldots,r$, without changing the other rows. Each such operation multiplies on the right by an invertible matrix. The operation that adds the multiple back is its inverse.
+
+  *Step 3.* A permutation of the columns gives $J_r$. Bring the pivot column of row $i$ to place $i$, for $i=1,\ldots,r$. The pivots stand in different columns, so this is possible, and a permutation of the columns is multiplication on the right by an invertible matrix $Q_2$. With $Q=Q_1Q_2$ we get $PAQ=J_r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.normal-form
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Reach a reduced matrix by an invertible left factor.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Know that there are exactly $r$ pivots.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Use that a pivot column is a unit column.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an invertible $P$ such that $R=PA$ is in reduced row echelon form with exactly $r$ pivots.
+  title: Reduce the rows
+- id: s2
+  output: There is an invertible $Q_1$ such that the only nonzero entries of $RQ_1$ are the $r$ pivots.
+  title: Clear the pivot rows
+  after:
+  - s1
+- id: s3
+  output: A permutation of the columns gives $J_r$.
+  title: Bring the pivots to the front
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+- hypothesis: $A$ has rank $r$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rank/NormalForm.lean
+  declaration: Arche.Lessons.Rank.NormalForm.byOperations
+  scope: Reduces A with exactly r pivots, subtracts pivot columns and permutes them into the first r positions.
+    The subtractions are simultaneous, with inverse given by adding the multiples back.

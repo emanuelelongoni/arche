@@ -1,0 +1,22 @@
+id: mod.homological.koszul
+kind: statement
+cluster: mod-homological
+status: draft
+title: The Koszul complex
+gist: For a regular sequence of ring elements there is an explicit resolution built from subsets.
+body: |-
+  Let $M$ be a module over a commutative ring $R$ and $x_1,\ldots,x_n\in R$. For $0\le p\le n$ let $K_p$ be the direct sum of copies $Me_I$ of $M$, one for each set $I=\{i_1<\cdots<i_p\}\subseteq\{1,\ldots,n\}$, and let
+  $$\partial(m\,e_I)=\sum_{j=1}^p(-1)^{j-1}x_{i_j}m\;e_{I\setminus\{i_j\}}.$$
+  This is a complex, the *Koszul complex* $K(x_1,\ldots,x_n;M)$, and $H_0=M/(x_1M+\cdots+x_nM)$.
+
+  The sequence $x_1,\ldots,x_n$ is *regular* on $M$ if for each $i$ the multiplication by $x_i$ is injective on $M/(x_1M+\cdots+x_{i-1}M)$. In this case $H_p(K(x_1,\ldots,x_n;M))=0$ for all $p\ge1$.
+
+  In particular, for a field $k$ and $S=k[x_1,\ldots,x_n]$ the complex $K(x_1,\ldots,x_n;S)$ is a resolution of $k=S/(x_1,\ldots,x_n)$ with free modules of the ranks $\binom np$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: Know complexes and long exact sequences of homology.

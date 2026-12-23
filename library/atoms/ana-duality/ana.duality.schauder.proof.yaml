@@ -1,0 +1,47 @@
+id: ana.duality.schauder.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Press the set into a finite dimension
+gist: A compact set can be moved by an arbitrarily small amount into the convex hull of finitely many of its points.
+body: |-
+  *The idea*
+
+  Replace each point by a weighted mean of the nearest ones among finitely many given points.
+
+  *The argument*
+
+  *Step 1.* For each $\varepsilon>0$ there are $x_1,\ldots,x_m\in K$ and a continuous map $P:K\to K_0=\operatorname{conv}\{x_1,\ldots,x_m\}$ with $\|P(x)-x\|<\varepsilon$ for all $x\in K$. Choose the points such that each $x\in K$ has a distance less than $\varepsilon$ from one of them. Let $w_i(x)=\max(0,\varepsilon-\|x-x_i\|)$ and $P(x)=\frac{\sum w_i(x)x_i}{\sum w_i(x)}$. The denominator is positive. $P(x)-x$ is a weighted mean of the vectors $x_i-x$ with $w_i(x)>0$, and these are shorter than $\varepsilon$.
+
+  *Step 2.* For each $\varepsilon>0$ there is $y\in K$ with $\|T(y)-y\|<\varepsilon$. The map $x\mapsto P(T(x))$ sends $K_0$ continuously into $K_0$, which is a compact convex set in a space of finite dimension. By Brouwer's theorem it has a fixed point $y=P(T(y))$. So $\|y-T(y)\|=\|P(T(y))-T(y)\|<\varepsilon$.
+
+  *Step 3.* $T$ has a fixed point. Let $y_n$ be as in the second step for $\varepsilon=\frac1n$. A subsequence converges to some $x\in K$. As $T$ is continuous, $T(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.duality.schauder
+requires:
+- atom: top.simplicial.brouwer
+  capability: apply
+  reason: Find a fixed point in a convex hull of finitely many points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\varepsilon>0$ there are $x_1,\ldots,x_m\in K$ and a continuous map $P:K\to K_0=\operatorname{conv}\{x_1,\ldots,x_m\}$
+    with $\|P(x)-x\|<\varepsilon$ for all $x\in K$.
+  title: A small displacement
+- id: s2
+  output: For each $\varepsilon>0$ there is $y\in K$ with $\|T(y)-y\|<\varepsilon$.
+  title: Almost fixed points
+  after:
+  - s1
+- id: s3
+  output: $T$ has a fixed point.
+  title: The limit
+  after:
+  - s2

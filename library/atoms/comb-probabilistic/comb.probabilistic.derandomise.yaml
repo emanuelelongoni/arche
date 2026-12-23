@@ -1,0 +1,19 @@
+id: comb.probabilistic.derandomise
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Conditional means instead of chance
+gist: A good outcome can be found without chance by deciding one variable after another such that the mean of what
+  remains does not get worse.
+body: |-
+  Let $f:\{0,1\}^n\to\mathbb R$. For $a_1,\ldots,a_i\in\{0,1\}$ let $M(a_1,\ldots,a_i)$ be the mean of $f(a_1,\ldots,a_i,x_{i+1},\ldots,x_n)$ over all $x_{i+1},\ldots,x_n$. For $i=1,\ldots,n$ choose $a_i$ such that $M(a_1,\ldots,a_i)\ge M(a_1,\ldots,a_{i-1})$. This is possible, and at the end $f(a_1,\ldots,a_n)$ is at least the mean of $f$.
+
+  For example, let $C_1,\ldots,C_m$ be clauses, each of which is satisfied if at least one of $k$ conditions $x_j=0$ or $x_j=1$ for $k$ different variables holds. The method finds an assignment that satisfies at least $(1-2^{-k})m$ of them. In each step one only needs to know for each clause whether it is satisfied and how many of its variables are open.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Use means over uniform choices.

@@ -1,0 +1,25 @@
+id: comb.species.eg-unlabelled-trees
+kind: example
+cluster: comb-species
+status: draft
+title: Rooted trees without labels
+gist: One equation between species counts rooted trees with and without labels.
+body: |-
+  For rooted trees $A\cong X\cdot(E\circ A)$. The labelled series satisfies $A(x)=xe^{A(x)}$. As $\widetilde X(x)=x$, the unlabelled one satisfies
+  $$\widetilde A(x)=x\exp\Bigl(\widetilde A(x)+\tfrac12\widetilde A(x^2)+\tfrac13\widetilde A(x^3)+\cdots\Bigr).$$
+
+  The coefficient of $x^{n+1}$ on the right depends only on the coefficients up to $x^n$ on the left. So the numbers can be computed one after another:
+  $$\widetilde A(x)=x+x^2+2x^3+4x^4+9x^5+20x^6+48x^7+\cdots$$
+
+  For $n=4$ the four trees are the path with the root at an end, the path with the root inside, the star with the root in the centre, and the star with the root at a leaf.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.plethysm
+  capability: read
+  reason: Use the unlabelled series of sets of structures.
+- atom: comb.species.eg-equations
+  capability: read
+  reason: Know the equation of rooted trees.

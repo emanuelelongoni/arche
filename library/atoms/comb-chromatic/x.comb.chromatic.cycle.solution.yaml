@@ -1,0 +1,49 @@
+id: x.comb.chromatic.cycle.solution
+kind: solution
+cluster: comb-chromatic
+status: draft
+title: Remove one edge
+gist: A cycle without an edge is a path, and a contracted cycle is a shorter cycle.
+body: |-
+  *The answer*
+
+  There are $2^n-2$ acyclic orientations.
+
+  *The argument*
+
+  *Step 1.* The formula for $P$ holds. For $n=3$ we have $P(q)=q(q-1)(q-2)=(q-1)^3-(q-1)$. For $n\ge4$ the colourings of the path that remains without one edge are $q(q-1)^{n-1}$ in number by [[comb.graphs.chromatic-polynomial]]. Those in which the ends of this edge have equal colours correspond to the colourings of the cycle with $n-1$ vertices. So by induction
+  $$P(q)=q(q-1)^{n-1}-(q-1)^{n-1}-(-1)^{n-1}(q-1)=(q-1)^n+(-1)^n(q-1).$$
+
+  *Step 2.* There are $2^n-2$ acyclic orientations. By [[comb.chromatic.reciprocity]] the number is $(-1)^nP(-1)=(-1)^n\bigl((-2)^n-2(-1)^n\bigr)=2^n-2$. Directly: of the $2^n$ orientations only the two that go round the cycle contain a directed cycle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.chromatic.cycle
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: apply
+  reason: Count the colourings of a path.
+- atom: comb.chromatic.reciprocity
+  capability: apply
+  reason: Evaluate the polynomial at minus one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $P$ holds.
+  title: The polynomial
+- id: s2
+  output: There are $2^n-2$ acyclic orientations.
+  title: Orientations
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Colourings/CycleColourings.lean
+  declaration: Arche.Lessons.Colourings.CycleColourings.cycle
+  scope: For cycles of at least three vertices, recursively built path colourings give the triangle count and deletion–contraction
+    formula, followed by the signed evaluation at minus one prescribed by reciprocity. The direct count uses the
+    local circuit condition on consecutive edges of a cycle to exclude exactly the two constant direction assignments.

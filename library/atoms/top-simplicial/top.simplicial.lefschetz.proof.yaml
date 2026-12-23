@@ -1,0 +1,45 @@
+id: top.simplicial.lefschetz.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: The trace on chains
+gist: If no simplex goes to itself, every diagonal entry on the chains is zero.
+body: |-
+  *The idea*
+
+  The number $L(\varphi)$ can be computed on the chains. There the trace sees only simplices that go to themselves.
+
+  *The argument*
+
+  *Step 1.* There is $\sigma$ with $\varphi(\sigma)=\sigma$. By [[top.simplicial.euler]] $L(\varphi)$ is the alternating sum of the traces on $C_n(K;\mathbb Q)$. In the basis of the simplices the diagonal entry for $\sigma$ is $\pm1$ if $\varphi(\sigma)=\sigma$ and $0$ otherwise. So one of them is not $0$.
+
+  *Step 2.* The centre of $\sigma$ is a fixed point. Let $x(v)=\frac1{|\sigma|}$ for $v\in\sigma$ and $x(v)=0$ otherwise. As $\varphi$ permutes the vertices of $\sigma$, $|\varphi|(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.lefschetz
+requires:
+- atom: top.simplicial.euler
+  capability: apply
+  reason: Compute the number with chains in place of homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $\sigma$ with $\varphi(\sigma)=\sigma$.
+  title: A simplex that is preserved
+- id: s2
+  output: The centre of $\sigma$ is a fixed point.
+  title: A fixed point
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Simplicial/Lefschetz.lean
+  declaration: Arche.Lessons.Simplicial.Lefschetz.fixedPoint
+  scope: The trace identity and vanishing of every diagonal entry for a nonpreserved face force a nonempty invariant
+    simplex. Its uniform barycentric coordinates give a fixed point by reindexing along the vertex permutation,
+    without needing the sign of a preserved diagonal entry.

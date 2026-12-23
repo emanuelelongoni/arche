@@ -1,0 +1,56 @@
+id: ana.hilbert.fredholm.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Split off an invertible factor
+gist: Up to an invertible factor the operator differs from one only by an operator of finite rank.
+body: |-
+  *The idea*
+
+  Write $T=S+F$ with $\|S\|<1$ and an image of $F$ of finite dimension. Then $1-S$ is invertible.
+
+  *The argument*
+
+  *Step 1.* There are an invertible bounded operator $R$ with a bounded inverse and a bounded operator $G$ with an image of finite dimension such that $1-T=R(1-G)$. By [[ana.hilbert.compact]] choose $F$ with $\|T-F\|<1$, and let $S=T-F$. By [[ana.contract.perturbation]] $R=1-S$ has a bounded inverse. Then $1-T=R-F=R(1-R^{-1}F)$. Let $G=R^{-1}F$.
+
+  *Step 2.* For $G$ with the image $W$ of finite dimension $1-G$ is injective exactly if it is surjective, and its kernel lies in $W$. If $x=Gx$, then $x\in W$. The operator $1-G$ maps $W$ to itself; let $B:W\to W$ be this map. It has the same kernel as $1-G$. If $1-G$ is injective, so is $B$, and $B$ is bijective. For $y\in H$ the vector $x=y+B^{-1}Gy$ satisfies $x-Gx=y-Gy+BB^{-1}Gy=y$. So $1-G$ is surjective, and its inverse $1+B^{-1}G$ is bounded. If $1-G$ is surjective, let $w\in W$ and $x-Gx=w$. Then $x=w+Gx\in W$. So $B$ is surjective, so injective, and so is $1-G$.
+
+  *Step 3.* So the claims hold for $1-T=R(1-G)$, because $R$ is bijective and $R$ and $R^{-1}$ are bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.fredholm
+requires:
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Approximate by an operator with a finite-dimensional image.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert an operator near the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are an invertible bounded operator $R$ with a bounded inverse and a bounded operator $G$ with an
+    image of finite dimension such that $1-T=R(1-G)$.
+  title: Reduction
+- id: s2
+  output: For $G$ with the image $W$ of finite dimension $1-G$ is injective exactly if it is surjective, and its
+    kernel lies in $W$.
+  title: An image of finite dimension
+- id: s3
+  output: So the claims hold for $1-T=R(1-G)$, because $R$ is bijective and $R$ and $R^{-1}$ are bounded.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/Fredholm.lean
+  declaration: Arche.Lessons.HilbertSpaces.Fredholm.fredholm
+  scope: Finite-rank approximation and the invertible small perturbation reduce the problem to the range of the
+    finite-rank factor. The restricted map and explicit inverse formula give the finite kernel dimension, both implications,
+    bounded inverse and solution alternative.

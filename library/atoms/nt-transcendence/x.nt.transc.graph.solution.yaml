@@ -1,0 +1,37 @@
+id: x.nt.transc.graph.solution
+kind: solution
+cluster: nt-transcendence
+status: draft
+title: Only where the exponent is zero
+gist: Each curve contains exactly one point with algebraic coordinates.
+body: |-
+  *The answer*
+
+  There is one point on each curve: $(0,1)$, $(0,0)$ and $(-1,0)$.
+
+  *The argument*
+
+  *Step 1.* There are no other points. By [[nt.transc.values]] (a) $e^x$ and $\sin x$ are transcendental for each algebraic $x\ne0$. If $x$ is algebraic, so is $x+1$. So $\sin(x+1)$ is transcendental for $x\ne-1$. For $x=0$ and $x=-1$ one gets the points above. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.transc.graph
+requires:
+- atom: nt.transc.values
+  capability: apply
+  reason: Exclude all points with a nonzero argument.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are no other points.
+  title: The three curves
+lean:
+  path: lean/Arche/Lessons/Transcendence/Graph.lean
+  declaration: Arche.Lessons.Transcendence.Graph.graphs
+  scope: The exponential and sine results exclude nonzero algebraic arguments, including the translated argument.
+    Three equivalences also establish membership of each listed point.

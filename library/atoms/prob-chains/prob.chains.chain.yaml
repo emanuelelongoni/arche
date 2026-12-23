@@ -1,0 +1,25 @@
+id: prob.chains.chain
+kind: definition
+cluster: prob-chains
+status: draft
+title: Markov chains
+gist: A chain moves from state to state, and the next step depends only on the present state.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$, and let $x\in S$. For $k\ge0$ give each sequence $(x_0,x_1,\ldots,x_k)$ of states with $x_0=x$ the weight
+  $$p_{x_0x_1}p_{x_1x_2}\cdots p_{x_{k-1}x_k}.$$
+  These weights have the sum $1$. If one adds the weights over all possible last states, one gets the weights for $k-1$. So the probability of an event that depends only on the first steps does not depend on the length $k$ that one uses. We write $P_x$ for these probabilities, $E_x$ for expectations, and $X_t$ for the state at time $t$. This is the *Markov chain* with the matrix $P$ that starts at $x$.
+
+  A *time* $T$ here is the first $t$ (with $t\ge0$ or $t\ge1$) at which some event happens that can be seen from $X_0,\ldots,X_t$. Its expectation is $E_x(T)=\sum_{t\ge0}P_x(T>t)$, a number or $\infty$.
+
+  One can *reach* $y$ from $x$ if some $t\ge0$ has $P_x(X_t=y)>0$. The chain is *irreducible* if every state can be reached from every state. A set $C$ of states is *closed* if $p_{xy}=0$ for $x\in C$ and $y\notin C$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stochastic matrices and distributions.
+- atom: prob.finite.space
+  capability: read
+  reason: Know finite probability spaces.

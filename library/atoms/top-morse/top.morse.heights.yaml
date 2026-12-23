@@ -1,0 +1,25 @@
+id: top.morse.heights
+kind: statement
+cluster: top-morse
+status: draft
+title: Peaks, passes and pits
+gist: The Euler characteristic of a landscape can be read off from the points where the shape of the lower part
+  changes.
+body: |-
+  Let $K$ be a finite simplicial complex and $h$ a real function on its vertices with different values. For a vertex $v$ let $K_v$ be the complex of all simplices $\sigma\ne\emptyset$ such that $v\notin\sigma$, $\sigma\cup\{v\}\in K$ and $h(w)<h(v)$ for all $w\in\sigma$. Then
+  $$\chi(K)=\sum_v\bigl(1-\chi(K_v)\bigr),\qquad\chi(\emptyset)=0.$$
+
+  In particular let $K$ be a closed surface, that is, the neighbours of each vertex form a cycle. Call $v$ a *pit* if all neighbours are higher, and a *peak* if all are lower. Otherwise the lower neighbours form $r_v\ge1$ separate paths in the cycle, and we count $v$ as $r_v-1$ *passes*. Then
+  $$\#\text{pits}-\#\text{passes}+\#\text{peaks}=\chi(K).$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.euler
+  capability: read
+  reason: Know the Euler characteristic.
+relations:
+- relation: illuminates
+  target: top.morse.inequalities
+  reason: It is the equation for the Euler characteristic, for a height function.

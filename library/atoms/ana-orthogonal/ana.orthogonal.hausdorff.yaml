@@ -1,0 +1,23 @@
+id: ana.orthogonal.hausdorff
+kind: statement
+cluster: ana-orthogonal
+status: draft
+title: Hausdorff's moment problem
+gist: For measures on the unit interval the condition is that all repeated differences of the moments have alternating
+  signs, and the measure is unique.
+body: |-
+  Let $m_0,m_1,m_2,\ldots$ be real numbers. There is a finite measure $\mu$ on $[0,1]$ with $m_k=\int x^k\,d\mu$ for all $k$ if and only if
+  $$\sum_{j=0}^k(-1)^j\binom kjm_{n+j}\ge0\qquad\text{for all }n,k\ge0.$$
+  In this case there is only one such measure.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.weierstrass
+  capability: read
+  reason: Know approximation by polynomials.
+relations:
+- relation: contrasts-with
+  target: ana.orthogonal.hamburger
+  reason: On a bounded interval the measure is determined by its moments.

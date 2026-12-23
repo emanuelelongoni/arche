@@ -1,0 +1,23 @@
+id: x.prob.limits.radius
+kind: problem
+cluster: prob-limits
+status: draft
+title: The radius of a random power series
+gist: Show that the radius of convergence of a power series with independent coefficients is not random.
+body: Let $X_0,X_1,X_2,\ldots$ be independent random variables, and let $R\in[0,\infty]$ be the radius of convergence
+  of $\sum X_nz^n$. Show that there is $c\in[0,\infty]$ with $R=c$ almost surely. Find $c$ if all $X_n$ have the
+  same distribution, are not almost surely $0$, and are bounded.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.zero-one
+  capability: read
+  reason: Know tail events.
+exercises:
+- atom: prob.limits.zero-one
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

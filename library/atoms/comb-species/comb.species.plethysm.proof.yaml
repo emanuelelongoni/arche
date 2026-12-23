@@ -1,0 +1,59 @@
+id: comb.species.plethysm.proof
+kind: proof
+cluster: comb-species
+status: draft
+title: Structures fixed by a permutation
+gist: A permutation that fixes a structure of structures permutes the blocks, and along a cycle of blocks everything
+  is determined by one block and the return map.
+body: |-
+  *The idea*
+
+  Count pairs of a permutation and a structure that it fixes. It is convenient to let the permutations of a set $U$ with $n$ elements vary and to divide by $n!$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. With $p_2=p_3=\cdots=0$ only the identity remains, and it fixes all structures. With $p_i=x^i$ every monomial is $x^n$, since $\sum i\sigma_i=n$. The coefficient is $\frac1{n!}\sum_\sigma\operatorname{fix}F[\sigma]$, which is the number of orbits by [[grp.actions.orbit-counting]].
+
+  *Step 2.* Part (b) holds. The sum is clear. A structure $(U_1,U_2,a,b)$ is fixed by $\sigma$ exactly if $\sigma(U_1)=U_1$ and the restrictions $\sigma_1$, $\sigma_2$ of $\sigma$ fix $a$ and $b$. For given $U_1$ with $k$ elements the pairs $(\sigma_1,\sigma_2)$ run through all permutations of $U_1$ and $U_2$. There are $\binom nk$ sets $U_1$, and $\frac1{n!}\binom nk=\frac1{k!(n-k)!}$. So the series are multiplied.
+
+  *Step 3.* Let $W$ be a set with $km$ elements. The sum over all $(\sigma,(B_1,\ldots,B_k),(b_i))$, where the $B_i$ are disjoint blocks with $m$ elements and union $W$, $\sigma$ sends $B_i$ to $B_{i+1}$ (with $B_{k+1}=B_1$), $b_i\in G[B_i]$ and $\sigma$ carries $b_i$ to $b_{i+1}$, of the monomials of $\sigma$ is $\frac{(km)!}{m!}\sum_{\tau\in S_m}\operatorname{fix}G[\tau]\,p_k^{\tau_1}p_{2k}^{\tau_2}\cdots$. There are $\frac{(km)!}{m!^k}$ choices of the blocks. The bijections $B_1\to B_2\to\cdots\to B_k$ can be chosen in $m!^{k-1}$ ways. The last bijection $B_k\to B_1$ is then the same as the return map $\tau=\sigma^k|_{B_1}$. The structures $b_i$ are determined by $b_1$, and $b_1$ must be fixed by $\tau$. A cycle of $\tau$ of length $i$ belongs to a cycle of $\sigma$ of length $ki$.
+
+  *Step 4.* Part (c) holds. Let $\sigma$ fix a structure $(\pi,a,(b_B))$ on $U$. Then $\sigma$ permutes the blocks, and this permutation $\rho$ of $\pi$ fixes $a$. Number the blocks from $1$ to $l=|\pi|$ in all $l!$ ways. So $\rho\in S_l$ and $a\in F[\{1,\ldots,l\}]$ with $F[\rho](a)=a$. For given $\rho$ the set $U$ is divided into the unions $W$ of the blocks in the cycles of $\rho$. As in the second step the series for the different cycles are multiplied. By the third step a cycle of length $k$ contributes $\sum_m\frac1{(km)!}\cdot\frac{(km)!}{m!}\sum_\tau\operatorname{fix}G[\tau]p_k^{\tau_1}p_{2k}^{\tau_2}\cdots=Z_G(p_k,p_{2k},\ldots)$. So in total we get $\sum_l\frac1{l!}\sum_{\rho\in S_l}\operatorname{fix}F[\rho]\prod_kZ_G(p_k,p_{2k},\ldots)^{\rho_k}$.
+
+  *Step 5.* Part (d) holds. There are $\frac{n!}{\prod_ii^{m_i}m_i!}$ permutations with $m_i$ cycles of length $i$. So $Z_E=\sum\prod_i\frac{p_i^{m_i}}{i^{m_i}m_i!}=\prod_ie^{p_i/i}$. Insert $p_i=x^i$ in part (c), and use $Z_G(x^k,x^{2k},\ldots)=\widetilde G(x^k)$ from part (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.species.plethysm
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Count classes by fixed points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two substitutions
+- id: s2
+  output: Part (b) holds.
+  title: Sum and product
+- id: s3
+  output: Let $W$ be a set with $km$ elements.
+  title: One cycle of blocks
+- id: s4
+  output: Part (c) holds.
+  title: The substitution
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Sets
+  after:
+  - s1
+  - s4

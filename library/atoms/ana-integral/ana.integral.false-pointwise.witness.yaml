@@ -1,0 +1,31 @@
+id: ana.integral.false-pointwise.witness
+kind: witness
+cluster: ana-integral
+status: draft
+title: A narrow peak that moves to the edge
+gist: Each point is passed by the peak and then left alone, but the area under the peak stays the same.
+body: |-
+  For $n\ge2$ let $f_n$ be the function whose graph consists of straight lines from $(0,0)$ to $(\frac1n,n)$, from there to $(\frac2n,0)$, and from there to $(1,0)$. The area under it is a triangle with base $\frac2n$ and height $n$, so $\int_0^1f_n=1$.
+
+  For every $x$ we have $f_n(x)\to0$. This is clear for $x=0$. For $x>0$ we have $f_n(x)=0$ as soon as $\frac2n\le x$. So the limit is $f=0$ with the integral $0\ne1$.
+
+  *What is true*
+
+  The claim holds for uniform convergence [[ana.integral.uniform-limit]]. It also holds if all $|f_n|$ have one common bound, but this is a deeper theorem. Here the heights $n$ grow without bound.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.integral.false-pointwise
+requires:
+- atom: ana.integral.false-pointwise
+  capability: read
+  reason: Test the claim on peaks of constant area.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Limits.lean
+  declaration: Arche.Lessons.RiemannIntegral.Limits.spikes
+  scope: The continuous triangular spikes have integral one by two equal half-areas and a zero tail, yet vanish
+    eventually at each point. The separate common-bound remark is outside the witness.

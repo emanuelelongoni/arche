@@ -1,0 +1,56 @@
+id: prob.finite.source-coding.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Each word blocks a part of the tree
+gist: A word of length l blocks the share 2 to the power −l of all long words.
+body: |-
+  *The idea*
+
+  Think of all words of a large length $l$. Those that begin with $w_i$ are $2^{l-l_i}$ in number. For different $i$ they are different.
+
+  *The argument*
+
+  *Step 1.* For every prefix code the sum of the $2^{-l_i}$ is at most $1$. Let $l$ be at least as large as all $l_i$. There are $2^{l-l_i}$ words of length $l$ that begin with $w_i$. A word that begins with $w_i$ and with $w_j$ would show that one of these is an initial part of the other. So the sets are disjoint, and $\sum2^{l-l_i}\le2^l$.
+
+  *Step 2.* If the sum is at most $1$, there is a prefix code with these lengths. Let $l_1\le\cdots\le l_n$, and choose the words in this order. If $w_1,\ldots,w_{i-1}$ are chosen, they block $\sum_{j<i}2^{l_i-l_j}$ words of length $l_i$, namely those that begin with one of them. This number is less than $2^{l_i}$, because $\sum_{j<i}2^{-l_j}\le1-2^{-l_i}$. So a word is left.
+
+  *Step 3.* Part (b) holds. By the first step the numbers $q_i=2^{-l_i}$ have a sum of at most $1$. So
+  $$H(X)-L=\sum_ip_i\log_2\frac{q_i}{p_i}\le0,$$
+  by the inequality in the first step of [[prob.finite.entropy.proof]]. For the second claim let $l_i$ be the least integer with $l_i\ge\log_2\frac1{p_i}$. Then $2^{-l_i}\le p_i$, so by (a) there is a prefix code with these lengths, and $L<\sum p_i\bigl(\log_2\frac1{p_i}+1\bigr)=H(X)+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.source-coding
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Compare the lengths with the probabilities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every prefix code the sum of the $2^{-l_i}$ is at most $1$.
+  title: The sum is at most one
+- id: s2
+  output: If the sum is at most $1$, there is a prefix code with these lengths.
+  title: Construct a code
+- id: s3
+  output: Part (b) holds.
+  title: The average length
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: No word is an initial part of another.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/SourceCoding.lean
+  declaration: Arche.Lessons.FiniteChance.SourceCoding.coding
+  scope: Theorem kraft counts disjoint binary extensions and chooses words in increasing order of length. Jensen
+    gives the mean length lower bound and ceiling lengths give the strict upper bound for positive probabilities.

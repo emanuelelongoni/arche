@@ -1,0 +1,18 @@
+id: geo.packing.positive-polynomials
+kind: statement
+cluster: geo-packing
+status: draft
+title: Polynomials of a scalar product
+gist: Certain polynomials of the scalar product have only nonnegative sums over all pairs from any finite set of
+  points on a sphere.
+body: |-
+  Let $n\ge3$, and let $S$ be the unit sphere in $\mathbb R^n$. For $k\ge0$ let $P_k$ be the polynomial of degree $k$ with $P_k(1)=1$ that is orthogonal to all polynomials of smaller degree for the weight $(1-t^2)^{\frac{n-3}2}$ on $[-1,1]$. For all $x_1,\ldots,x_N\in S$ and all $k$
+  $$\sum_{i,j=1}^NP_k(\langle x_i,x_j\rangle)\ge0.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.orthogonal
+  capability: read
+  reason: Know orthogonal polynomials for a weight.

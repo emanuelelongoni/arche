@@ -1,0 +1,20 @@
+id: comb.chromatic.expansions
+kind: statement
+cluster: comb-chromatic
+status: draft
+title: Two formulas for the number of colourings
+gist: One can count colourings by the sets of equal colour, or by excluding edges with equal ends.
+body: |-
+  Let $G$ be a finite graph with the vertex set $V$ and the edge set $E$, and let $P(q)$ be the number of its proper colourings with $q$ given colours.
+
+  (a) Let $s_k$ be the number of ways to divide $V$ into $k$ nonempty sets none of which contains two joined vertices. Then $P(q)=\sum_{k\ge0}s_k\,q(q-1)\cdots(q-k+1)$.
+
+  (b) For $S\subseteq E$ let $c(S)$ be the number of components of the graph with all vertices and the edges in $S$. Then $P(q)=\sum_{S\subseteq E}(-1)^{|S|}q^{c(S)}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.chromatic-polynomial
+  capability: read
+  reason: Know the polynomial that counts colourings.

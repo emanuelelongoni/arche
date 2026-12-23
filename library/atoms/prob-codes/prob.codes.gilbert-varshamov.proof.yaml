@@ -1,0 +1,41 @@
+id: prob.codes.gilbert-varshamov.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Avoid the combinations of few columns
+gist: As long as the combinations of few earlier columns do not fill the space, one more column can be added.
+body: |-
+  *The idea*
+
+  The code consists of the linear relations between $n$ vectors in $K^r$. It has no short relation if any $d-1$ of the vectors are independent.
+
+  *The argument*
+
+  *Step 1.* There are $h_1,\ldots,h_n\in K^r$ of which any $d-1$ are linearly independent, where for fewer than $d-1$ vectors we ask that all are independent. Suppose that $h_1,\ldots,h_{j-1}$ are found, $j\le n$. The number of linear combinations of at most $d-2$ of them is at most $\sum_{i\le d-2}\binom{j-1}i(q-1)^i<q^r$. So there is a vector $h_j$ that is not such a combination.
+
+  *Step 2.* Let $C$ be the set of all $x$ with $\sum x_jh_j=0$; it has the claimed properties. It is the kernel of a linear map to $K^r$. So $\dim C\ge n-r$. An element different from $0$ with at most $d-1$ places different from $0$ would be a relation between at most $d-1$ of the $h_j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.gilbert-varshamov
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $h_1,\ldots,h_n\in K^r$ of which any $d-1$ are linearly independent, where for fewer than $d-1$
+    vectors we ask that all are independent.
+  title: Choose the columns
+- id: s2
+  output: Let $C$ be the set of all $x$ with $\sum x_jh_j=0$; it has the claimed properties.
+  title: The code
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/GilbertVarshamov.lean
+  declaration: Arche.Lessons.CodesAndInformation.GilbertVarshamov.certify
+  scope: Counts possible short combinations by support and nonzero coefficients, then prepends each column outside
+    their image. Rank-nullity and exclusion of short relations give the required dimension and weight bounds.

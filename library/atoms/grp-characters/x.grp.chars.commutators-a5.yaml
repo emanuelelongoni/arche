@@ -1,0 +1,33 @@
+id: x.grp.chars.commutators-a5
+kind: problem
+cluster: grp-characters
+status: draft
+title: Every element of A5 is a commutator
+gist: Read off from the character table how often each element is a commutator.
+body: |-
+  The group $A_5$ has the following character table, with $\varphi=\frac{1+\sqrt5}2$. The first row gives the sizes of the classes.
+
+  | | $e$ | $(12)(34)$ | $(123)$ | $(12345)$ | $(12354)$ |
+  |---|---|---|---|---|---|
+  | size | $1$ | $15$ | $20$ | $12$ | $12$ |
+  | $\chi_1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\chi_2$ | $3$ | $-1$ | $0$ | $\varphi$ | $1-\varphi$ |
+  | $\chi_3$ | $3$ | $-1$ | $0$ | $1-\varphi$ | $\varphi$ |
+  | $\chi_4$ | $4$ | $0$ | $1$ | $-1$ | $-1$ |
+  | $\chi_5$ | $5$ | $1$ | $-1$ | $0$ | $0$ |
+
+  For each class find the number of pairs $(x,y)$ whose commutator $xyx^{-1}y^{-1}$ is a given element of the class. Check the result by adding up all pairs.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.commutators
+  capability: read
+  reason: Know the formula of Frobenius.
+exercises:
+- atom: grp.chars.commutators
+  capability: apply
+cue: named
+difficulty:
+- length

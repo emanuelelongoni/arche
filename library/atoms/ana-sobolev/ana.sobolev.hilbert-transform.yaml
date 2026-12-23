@@ -1,0 +1,26 @@
+id: ana.sobolev.hilbert-transform
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: The Hilbert transform
+gist: Convolution with one over x does not converge absolutely, but the cancellation of the two signs makes it a
+  bounded operator.
+body: |-
+  For $f\in\mathcal D(\mathbb R)$ let $Hf(x)=\frac1\pi\lim_{\varepsilon\to0}\int_{|y|>\varepsilon}\frac{f(x-y)}y\,dy$.
+
+  (a) $Hf\in L^2(\mathbb R)$, and its Fourier transform is $-i\operatorname{sgn}(\xi)\hat f(\xi)$. So $H$ extends to a continuous linear map $H:L^2(\mathbb R)\to L^2(\mathbb R)$ with $\|Hf\|_2=\|f\|_2$ and $H^2=-1$.
+
+  (b) For $f\in L^1\cap L^2$ and $t>0$ we have $\lambda(|Hf|>t)\le\frac{13}t\|f\|_1$.
+
+  (c) For $1<p<\infty$ there is $C$ with $\|Hf\|_p\le C\|f\|_p$ for all $f\in\mathcal D(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the Fourier transform of square integrable functions.
+- atom: ana.distributions.principal-value
+  capability: read
+  reason: Know the principal value of one over x.

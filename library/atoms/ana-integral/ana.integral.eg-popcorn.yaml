@@ -1,0 +1,39 @@
+id: ana.integral.eg-popcorn
+kind: example
+cluster: ana-integral
+status: draft
+title: An integrable function with jumps at all fractions
+gist: Infinitely many jumps do no harm if only finitely many of them are large.
+body: |-
+  On $[0,1]$ let $f(x)=\frac1q$ if $x=\frac pq$ is a reduced fraction with $q\ge1$, and $f(x)=0$ if $x$ is irrational. This function is discontinuous at every rational number.
+
+  *Lower sums*
+
+  Each piece contains irrational numbers. So all lower sums are $0$.
+
+  *Upper sums*
+
+  Let $\varepsilon>0$. Only finitely many $x\in[0,1]$ have $f(x)\ge\frac\varepsilon2$, say $k$ of them. Divide $[0,1]$ into $n$ equal pieces. At most $2k$ pieces contain one of these points, and there $M_i\le1$. On the other pieces $M_i\le\frac\varepsilon2$. So the upper sum is at most $\frac{2k}n+\frac\varepsilon2$, and this is less than $\varepsilon$ for large $n$.
+
+  Hence $f$ is integrable, and $\int_0^1f(x)\,dx=0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know lower and upper sums.
+- atom: ana.cont.continuous-at-irrationals
+  capability: read
+  reason: Know where the function is continuous.
+parts:
+- id: lower-sums
+  title: Lower sums
+- id: upper-sums
+  title: Upper sums
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Classes.lean
+  declaration: Arche.Lessons.RiemannIntegral.Classes.examplePopcorn
+  scope: The reduced-denominator function is discontinuous at each rational and has zero lower sums. On an equal
+    grid each exceptional point contributes at most twice, giving arbitrarily small upper sums and integral zero.

@@ -1,0 +1,50 @@
+id: nt.analytic.landau.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Expand at the point two
+gist: The power series at a point on the right reaches almost to zero, and all of its terms are nonnegative.
+body: |-
+  *The idea*
+
+  Nonnegative double series may be summed in any order.
+
+  *The argument*
+
+  *Step 1.* The series converges to $F(s)$ for $0<s<2$. The disc with the centre $2$ and the radius $2$ lies in the half plane. So by [[ana.complex.analytic]] $F(s)=\sum_k\frac{F^{(k)}(2)}{k!}(s-2)^k$. Near $2$ the series may be differentiated term by term, so $(-1)^kF^{(k)}(2)=\sum_n\frac{a_n(\ln n)^k}{n^2}$. We get
+  $$F(s)=\sum_k\sum_n\frac{a_n}{n^2}\frac{((2-s)\ln n)^k}{k!}=\sum_n\frac{a_n}{n^2}e^{(2-s)\ln n}=\sum_n\frac{a_n}{n^s},$$
+  where the order of summation may be changed because all members are nonnegative.
+
+  *Step 2.* The theorem holds. By the first step the series converges absolutely and uniformly for $\operatorname{Re}s\ge\sigma>0$. So its sum is holomorphic for $\operatorname{Re}s>0$. It agrees with $F$ for $\operatorname{Re}s>1$. Use [[ana.complex.identity]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.landau
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Know the radius of the power series.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Compare two holomorphic functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series converges to $F(s)$ for $0<s<2$.
+  title: Real numbers
+- id: s2
+  output: The theorem holds.
+  title: Complex numbers
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/Landau.lean
+  declaration: Arche.Lessons.AnalyticPrimes.Landau.landau
+  scope: Expands the continuation at two, differentiates the Dirichlet series, and interchanges nonnegative sums
+    to obtain convergence on the positive real axis. The abscissa of absolute convergence and analytic uniqueness
+    give convergence to the continuation throughout the half-plane.

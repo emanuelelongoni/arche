@@ -1,0 +1,45 @@
+id: x.ring.invariants.quadratic.solution
+kind: solution
+cluster: ring-invariants
+status: draft
+title: An average and an eigenvalue
+gist: The average of a sum of squares is positive, and a second invariant form would have an invariant eigenspace.
+body: |-
+  *The answer*
+
+  Average $x_1^2+\cdots+x_n^2$ over the group.
+
+  *The argument*
+
+  *Step 1.* The average $Q$ of $x_1^2+\cdots+x_n^2$ is invariant, and $Q(v)>0$ for $v\ne0$. Each member $\sum_ix_i(g^{-1}v)^2$ is positive.
+
+  *Step 2.* If only trivial subspaces are invariant, each invariant quadratic form $P$ is a multiple of $Q$. Choose coordinates in which $Q$ is the sum of squares. Then $G$ acts by orthogonal matrices, and $P(v)=\langle v,Av\rangle$ with a symmetric $A$ that commutes with $G$. The matrix $A$ has a real eigenvalue $\lambda$. Its eigenspace is mapped to itself by $G$, so it is $\mathbb R^n$. So $P=\lambda Q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.invariants.quadratic
+requires:
+- atom: grp.extensions.maschke-over-real-or-complex
+  capability: read
+  reason: Compare the average of an inner product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The average $Q$ of $x_1^2+\cdots+x_n^2$ is invariant, and $Q(v)>0$ for $v\ne0$.
+  title: Existence
+- id: s2
+  output: If only trivial subspaces are invariant, each invariant quadratic form $P$ is a multiple of $Q$.
+  title: Uniqueness
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Invariants/Quadratic.lean
+  declaration: Arche.Lessons.Invariants.Quadratic.solution
+  scope: The averaged sum of squares is positive definite and invariant, and the commuting self-adjoint operator
+    has an invariant eigenspace giving uniqueness. Quadratic forms are represented by symmetric bilinear forms,
+    with no lower-degree terms.

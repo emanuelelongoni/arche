@@ -1,0 +1,51 @@
+id: ana.gamma.bohr-mollerup.proof
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Between two secants
+gist: Far out the values at the integers leave almost no room for a convex function.
+body: |-
+  *The idea*
+
+  Convexity bounds $f(n+x)$ by the values at $n-1$, $n$ and $n+1$, which are factorials. The recursion carries the bounds back to $x$.
+
+  *The argument*
+
+  Let $G_n(x)=\frac{n!\,n^x}{x(x+1)\cdots(x+n)}$.
+
+  *Step 1.* For $0<x\le1$ and $n\ge1$ we have $G_n(x)\le f(x)\le G_n(x)\frac{x+n}n$. The values at the integers are $f(k)=(k-1)!$. The slopes of the secants of a convex function increase. So for $k\ge2$
+  $$\ln f(k)-\ln f(k-1)\le\frac{\ln f(k+x)-\ln f(k)}x\le\ln f(k+1)-\ln f(k),$$
+  that is, $(k-1)^x(k-1)!\le f(k+x)\le k^x(k-1)!$. Here $f(k+x)=x(x+1)\cdots(x+k-1)f(x)$. The left inequality for $k=n+1$ is the first claim. The right one for $k=n$ is the second claim; it does not need $k\ge2$.
+
+  *Step 2.* For $0<x\le1$ we have $f(x)=\lim G_n(x)$, because $\frac{x+n}n\to1$.
+
+  *Step 3.* The same is true for all $x>0$. We have $G_n(x+1)=G_n(x)\frac{xn}{x+n+1}$. So if $G_n(x)\to f(x)$, then $G_n(x+1)\to xf(x)=f(x+1)$. So $f$ is determined by the conditions. By [[ana.gamma.integral]] $\Gamma$ satisfies them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.bohr-mollerup
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<x\le1$ and $n\ge1$ we have $G_n(x)\le f(x)\le G_n(x)\frac{x+n}n$.
+  title: Two bounds
+- id: s2
+  output: For $0<x\le1$ we have $f(x)=\lim G_n(x)$, because $\frac{x+n}n\to1$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The same is true for all $x>0$.
+  title: All positive numbers
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/GammaFunction/BohrMollerup.lean
+  declaration: Arche.Lessons.GammaFunction.BohrMollerup.uniqueness
+  scope: Proves uniqueness and the factorial product limit for every positive real argument. The two secant bounds
+    squeeze the product on (0,1], then the product shift propagates the limit by induction.

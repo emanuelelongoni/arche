@@ -1,0 +1,37 @@
+id: x.ana.conformal.exponential-sum.solution
+kind: solution
+cluster: ana-conformal
+status: draft
+title: Which values are missing?
+gist: Each exponential leaves out zero, and because of the other one it also leaves out one.
+body: |-
+  *The answer*
+
+  The function $e^f$ leaves out the values $0$ and $1$.
+
+  *The argument*
+
+  *Step 1.* The functions $f$ and $g$ are constant. The function $e^f$ is never $0$. It is never $1$, because $e^g$ is never $0$. By [[ana.conformal.picard]] $e^f$ is constant. So $f'e^f=0$, and $f'=0$. The same holds for $g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.conformal.exponential-sum
+requires:
+- atom: ana.conformal.picard
+  capability: apply
+  reason: Conclude that a function with two missing values is constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $f$ and $g$ are constant.
+  title: Missing values
+lean:
+  path: lean/Arche/Lessons/Conformal/ExponentialSum.lean
+  declaration: Arche.Lessons.Conformal.ExponentialSum.exponentialSum
+  scope: For entire functions whose exponentials sum to one, both functions are constant. Each exponential omits
+    zero and one, so Picard and differentiation force the corresponding derivative to vanish.

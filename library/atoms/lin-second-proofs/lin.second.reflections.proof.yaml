@@ -1,0 +1,63 @@
+id: lin.second.reflections.proof
+kind: proof
+cluster: lin-second-proofs
+status: draft
+title: The one bad case
+gist: If a vector can be fixed after one reflection, induction works, and in the only remaining case the determinant
+  saves the count.
+body: |-
+  *The idea*
+
+  If $T$ fixes a vector $v$ with $q(v)\ne0$, it acts on $v^\perp$, which has a smaller dimension. If $q(Tv-v)\ne0$, one reflection sends $Tv$ to $v$. Trouble arises only if $Tv-v$ is a nonzero vector with $q(Tv-v)=0$.
+
+  *The argument*
+
+  Let $b$ be the bilinear form of $q$. We use induction on $n$. Call $T$ *bad* if for every $v$ with $q(v)\ne0$ we have $Tv\ne v$ and $q(Tv-v)=0$.
+
+  *Step 1.* If $T$ is not bad, it is a product of at most $n$ reflections. Let $q(v)\ne0$. If $Tv=v$, then $T$ maps $v^\perp$ to itself, and $q$ is nondegenerate there. By the induction hypothesis $T$ is on $v^\perp$ a product of at most $n-1$ reflections in vectors of $v^\perp$. The same reflections on $V$ fix $v$. If $u=Tv-v$ has $q(u)\ne0$, then $r_u(Tv)=v$: we have $q(Tv)=q(v)$, so $b(u,Tv+v)=0$, and $Tv=\frac12(Tv+v)+\frac12u$. So $r_uT$ fixes $v$ and is a product of at most $n-1$ reflections.
+
+  *Step 2.* A bad $T$ does not exist for $n=1$, and for $n=2$ it is a product of two reflections. For $n=1$ we have $T=\pm1$, and $q(-v-v)=4q(v)$. Let $n=2$ and let $T$ be bad. There is $u\ne0$ with $q(u)=0$. Then $V$ has a basis $e,f$ with $q(e)=q(f)=0$ and $b(e,f)=1$. Up to factors $e$ and $f$ are the only vectors with this property. So $T$ is $e\mapsto ae$, $f\mapsto a^{-1}f$, or $e\mapsto af$, $f\mapsto a^{-1}e$. The second map is the reflection in $e-af$. The first one is the product of two maps of the second kind.
+
+  *Step 3.* Let $n\ge3$ and let $T$ be bad. Then $n$ is even and $\det T=1$. First, $q(Tv-v)=0$ for all $v\in V$. This is assumed if $q(v)\ne0$. Let $q(v)=0$, $v\ne0$. The space $v^\perp$ has the dimension $n-1\ge2$, and only the multiples of $v$ are orthogonal to all of it. So it contains $w$ with $q(w)\ne0$. Then $q(w\pm v)=q(w)\ne0$. With $D=T-1$ we have $q(Dw)=0$ and $0=q(D(w+v))+q(D(w-v))=2q(Dw)+2q(Dv)$. So $q(Dv)=0$. So $W=DV$ is a subspace on which $q$ is $0$. For $v\in V$ and $u\in W^\perp$ expand $b(Tv,Tu)=b(v,u)$ with $T=1+D$. This gives $b(Dv,Du)+b(Dv,u)+b(v,Du)=0$, and the first two terms are $0$. So $b(v,Du)=0$ for all $v$, and $Du=0$. So $T$ fixes $W^\perp$. As $T$ is bad, $q$ is $0$ on $W^\perp$. So both $W$ and $W^\perp$ are contained in their orthogonal complements, and $\dim W+\dim W^\perp=n$. So $W=W^\perp$ and $n=2\dim W$. $T$ is the identity on $W$, and also on $V/W$, since $Dv\in W$. So $\det T=1$.
+
+  *Step 4.* A bad $T$ is a product of at most $n$ reflections. For $n=2$ see the second step. For $n\ge3$ take any reflection $r$. Then $\det(rT)=-1$. So $rT$ is not bad, and it is a product of $k\le n$ reflections. As the determinant is $-1$, $k$ is odd. As $n$ is even, $k\le n-1$. So $T=r\cdot rT$ is a product of at most $n$ reflections.
+
+  *Step 5.* If $-1$ is a product of $k$ reflections in $u_1,\ldots,u_k$, then $k\ge n$. The product fixes every vector that is orthogonal to all $u_i$. If $k<n$, there is such a vector different from $0$, but $-1$ does not fix it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: lin.second.reflections
+requires:
+- atom: lin.forms.reflections-move
+  capability: apply
+  reason: Move a vector to its image by one reflection.
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Pass to the orthogonal complement of a vector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T$ is not bad, it is a product of at most $n$ reflections.
+  title: Good vectors
+- id: s2
+  output: A bad $T$ does not exist for $n=1$, and for $n=2$ it is a product of two reflections.
+  title: Dimensions one and two
+- id: s3
+  output: Let $n\ge3$ and let $T$ be bad.
+  title: The bad case
+  after:
+  - s2
+- id: s4
+  output: A bad $T$ is a product of at most $n$ reflections.
+  title: The count
+  after:
+  - s1
+  - s3
+- id: s5
+  output: If $-1$ is a product of $k$ reflections in $u_1,\ldots,u_k$, then $k\ge n$.
+  title: The bound is sharp

@@ -1,0 +1,38 @@
+id: grp.amenable.rotations.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: Calculate modulo five
+gist: Without the denominators the four matrices have rank one modulo five, and products of them do not vanish.
+body: |-
+  *The idea*
+
+  If a word of length $n\ge1$ gives the identity, then without the denominators it gives $5^n$ times the identity, which is $0$ modulo $5$.
+
+  *The argument*
+
+  *Step 1.* Modulo $5$ the matrices $5A$, $5A^{-1}$, $5B$, $5B^{-1}$ are $uv^T$, $vu^T$, $u'v'^T$, $v'u'^T$ with
+  $$u=\begin{pmatrix}1\\3\\0\end{pmatrix},\quad v=\begin{pmatrix}3\\1\\0\end{pmatrix},\quad u'=\begin{pmatrix}0\\1\\3\end{pmatrix},\quad v'=\begin{pmatrix}0\\3\\1\end{pmatrix}.$$
+  For example $5A\equiv\begin{pmatrix}3&1&0\\4&3&0\\0&0&0\end{pmatrix}\equiv uv^T$, since $9\equiv4$. The inverses are the transposed matrices.
+
+  *Step 2.* A reduced word $C_1C_2\cdots C_n$ with $n\ge1$ in $A,A^{-1},B,B^{-1}$ is not the identity. Write $5C_i\equiv p_iq_i^T$ as for the single matrices. Then $5^nC_1\cdots C_n\equiv(q_1^Tp_2)(q_2^Tp_3)\cdots(q_{n-1}^Tp_n)\,p_1q_n^T$. The numbers $q_i^Tp_{i+1}$ for neighbours that may occur in a reduced word are $u^Tv=v^Tu=6$, $u'^Tv'=v'^Tu'=6$, $v^Tu'=u'^Tv=1$, $v^Tv'=v'^Tv=3$, $u^Tu'=u'^Tu=3$ and $u^Tv'=v'^Tu=9$. None of them is divisible by $5$. The products $v^Tv=10$, $u^Tu=10$ and so on belong to neighbours like $AA^{-1}$, which do not occur. So $5^nC_1\cdots C_n\not\equiv0$, and the word is not the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.rotations
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Modulo $5$ the matrices $5A$, $5A^{-1}$, $5B$, $5B^{-1}$ are $uv^T$, $vu^T$, $u'v'^T$, $v'u'^T$ with $u=\begin{pmatrix}1\\3\\0\end{pmatrix},\quad
+    v=\begin{pmatrix}3\\1\\0\end{pmatrix},\quad u'=\begin{pmatrix}0\\1\\3\end{pmatrix},\quad v'=\begin{pmatrix}0\\3\\1\end{pmatrix}$.
+  title: Rank one modulo five
+- id: s2
+  output: A reduced word $C_1C_2\cdots C_n$ with $n\ge1$ in $A,A^{-1},B,B^{-1}$ is not the identity.
+  title: Reduced words
+  after:
+  - s1

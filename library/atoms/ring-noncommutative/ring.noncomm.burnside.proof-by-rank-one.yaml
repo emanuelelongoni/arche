@@ -1,0 +1,59 @@
+id: ring.noncomm.burnside.proof-by-rank-one
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: Lower the rank to one
+gist: An eigenvalue makes it possible to lower the rank of an element of the algebra, and from one element of rank
+  one all others arise.
+body: |-
+  *The idea*
+
+  A map of rank one has the form $x\mapsto f(x)y$. Multiplication with elements of $A$ from both sides changes $y$ and $f$ independently.
+
+  *The argument*
+
+  For $x\ne0$ the set $Ax$ is an invariant subspace that contains $x$. So $Ax=V$.
+
+  *Step 1.* The algebra $A$ contains an element of rank $1$. Let $T\in A$ be nonzero with the smallest possible rank. Suppose there are $x_1,x_2$ such that $Tx_1$ and $Tx_2$ are linearly independent. Choose $S\in A$ with $STx_1=x_2$. The map $TS$ sends $T(V)$ to itself. So it has an eigenvalue $\lambda$ there. The map $T'=(TS-\lambda)T$ is in $A$. Its rank is smaller than that of $T$, because $TS-\lambda$ is not injective on $T(V)$. But $T'x_1=Tx_2-\lambda Tx_1\ne0$, a contradiction.
+
+  *Step 2.* The algebra $A$ contains all maps of rank $1$. Let $T(x)=f(x)y$ be the map from the first step with a linear $f:V\to K$, $f\ne0$ and $y\ne0$. For $S,S'\in A$ the map $STS'$ sends $x$ to $f(S'x)\,Sy$. Here $Sy$ can be every vector. The maps $f\circ S'$ form a subspace $W$ of the dual space. If $W$ were not the whole dual space, there would be $x\ne0$ with $f(S'x)=0$ for all $S'\in A$. But the $S'x$ fill $V$, and $f\ne0$. So $f\circ S'$ can be every linear function.
+
+  *Step 3.* The algebra $A$ contains all linear maps. Each linear map is a sum of maps of rank $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.burnside
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The algebra $A$ contains an element of rank $1$.
+  title: An element of rank one
+- id: s2
+  output: The algebra $A$ contains all maps of rank $1$.
+  title: All elements of rank one
+  after:
+  - s1
+- id: s3
+  output: The algebra $A$ contains all linear maps.
+  title: All linear maps
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s1
+- hypothesis: There are no other invariant subspaces.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/Burnside.lean
+  declaration: Arche.Lessons.NoncommutativeRings.Burnside.byRankOne
+  scope: On the image of a minimal nonzero map an eigenvalue produces a strict rank drop unless all outputs are
+    proportional. Left and right multiplication and the dual annihilator give all elementary maps, whose basis sum
+    gives every operator.

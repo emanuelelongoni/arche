@@ -1,0 +1,22 @@
+id: top.dynamics.shift
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The shift and binary digits
+gist: The shift of binary sequences describes doubling, but the two systems are not the same.
+body: |-
+  Let $\Sigma=\{0,1\}^{\mathbb N}$ be the space of the sequences $a=(a_1,a_2,\ldots)$, with the distance $2^{-m}$ of two sequences if $m$ is the number of the places before the first difference. Let $\sigma(a)=(a_2,a_3,\ldots)$. Let $\pi(a)=\sum_{j\ge1}a_j2^{-j}$ modulo $1$.
+
+  (a) $\pi:\Sigma\to\mathbb R/\mathbb Z$ is continuous and surjective, and $\pi\circ\sigma=D\circ\pi$. So $D$ is a factor of $\sigma$.
+
+  (b) A point $x$ has two preimages if $x=\frac k{2^n}$ for integers $k$ and $n\ge0$, and one preimage otherwise.
+
+  (c) $(\Sigma,\sigma)$ and $(\mathbb R/\mathbb Z,D)$ are not conjugate.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.doubling
+  capability: read
+  reason: Know the doubling of an angle.

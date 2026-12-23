@@ -1,0 +1,49 @@
+id: mod.homological.koszul.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Add one element at a time
+gist: The complex for one more element is built from two copies of the old one, joined by the multiplication with
+  this element.
+body: |-
+  *The idea*
+
+  Divide the sets $I$ into those without $n$ and those with $n$.
+
+  *The argument*
+
+  *Step 1.* $\partial\partial=0$. In $\partial\partial(m\,e_I)$ the coefficient of $e_{I\setminus\{i_j,i_l\}}$ with $j<l$ has two parts. If $i_l$ is removed first, the sign is $(-1)^{l-1}(-1)^{j-1}$. If $i_j$ is removed first, it is $(-1)^{j-1}(-1)^{l-2}$. They cancel.
+
+  *Step 2.* Let $K'=K(x_1,\ldots,x_{n-1};M)$ and $K=K(x_1,\ldots,x_n;M)$. There is an exact sequence
+  $$\cdots\to H_p(K')\xrightarrow{\pm x_n}H_p(K')\to H_p(K)\to H_{p-1}(K')\xrightarrow{\pm x_n}H_{p-1}(K')\to\cdots.$$
+  The sums over the sets without $n$ form the subcomplex $K'$. The quotient is spanned by the $e_{I\cup\{n\}}$ with $I\subseteq\{1,\ldots,n-1\}$, and it is $K'$ with all degrees raised by $1$. So there is a long exact sequence. Its connecting map sends the class of a cycle $\sum m_Ie_I$ of $K'$ in the degree $p-1$ to $\partial\bigl(\sum m_Ie_{I\cup\{n\}}\bigr)=(-1)^{p-1}x_n\sum m_Ie_I$, since the other terms add up to $0$.
+
+  *Step 3.* If the sequence is regular, $H_p(K)=0$ for $p\ge1$. For $n=0$ the complex is $M$ in the degree $0$. By induction $H_p(K')=0$ for $p\ge1$. So $H_p(K)=0$ for $p\ge2$, and $H_1(K)$ is the kernel of $x_n$ on $H_0(K')=M/(x_1M+\cdots+x_{n-1}M)$, which is $0$. In the ring $S$ the variables form a regular sequence, because $S/(x_1,\ldots,x_{i-1})$ is a polynomial ring in $x_i,\ldots,x_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.koszul
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: Compare the complexes for n and n − 1 elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\partial\partial=0$.
+  title: The complex
+- id: s2
+  output: Let $K'=K(x_1,\ldots,x_{n-1};M)$ and $K=K(x_1,\ldots,x_n;M)$.
+  title: Two copies
+  after:
+  - s1
+- id: s3
+  output: If the sequence is regular, $H_p(K)=0$ for $p\ge1$.
+  title: Regular sequences
+  after:
+  - s2

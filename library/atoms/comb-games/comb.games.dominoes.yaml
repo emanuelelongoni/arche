@@ -1,0 +1,21 @@
+id: comb.games.dominoes
+kind: statement
+cluster: comb-games
+status: draft
+title: Dominoes on a chessboard
+gist: Two missing corners of the same colour make a covering impossible, and two missing squares of different colours
+  never do.
+body: |-
+  A domino covers two squares of a chessboard with a common side.
+
+  (a) If two opposite corners are removed from an $8\times8$ chessboard, the remaining $62$ squares cannot be covered by $31$ dominoes without overlap.
+
+  (b) (Gomory) If any two squares of different colours are removed, the remaining $62$ squares can be covered by $31$ dominoes.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.bipartite
+  capability: read
+  reason: Know what a colouring with two colours can show.

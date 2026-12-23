@@ -1,0 +1,17 @@
+id: geo.polytopes.balinski
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: How well are the corners connected?
+gist: From the network of the edges of a solid in dimension d one can remove any d minus one corners and still walk
+  from each corner to each other.
+body: (Balinski) Let $P$ be a polytope of dimension $d\ge1$. If at most $d-1$ vertices are removed, any two of the
+  remaining vertices are connected by a path of edges between remaining vertices.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know edges and their directions.

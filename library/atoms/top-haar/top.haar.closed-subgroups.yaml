@@ -1,0 +1,20 @@
+id: top.haar.closed-subgroups
+kind: statement
+cluster: top-haar
+status: draft
+title: Closed groups of matrices are smooth
+gist: Near the identity a closed group of matrices is the image of a vector space under the exponential function.
+body: |-
+  For a real $n$ by $n$ matrix $X$ let $\exp X=\sum_{k\ge0}\frac{X^k}{k!}$. Let $G$ be a closed subgroup of $\mathrm{GL}_n(\mathbb R)$, and let $\mathfrak g$ be the set of all matrices $X$ with $\exp(tX)\in G$ for all $t\in\mathbb R$.
+
+  (a) $\mathfrak g$ is a vector space, and $XY-YX\in\mathfrak g$ for all $X,Y\in\mathfrak g$.
+
+  (b) There are open sets $U$ around $0$ in $\mathfrak g$ and $W$ around $1$ in $\mathrm{GL}_n(\mathbb R)$ such that $\exp$ maps $U$ bijectively to $G\cap W$, and the inverse map is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.inverse-function
+  capability: read
+  reason: Know the inverse function theorem.

@@ -1,0 +1,33 @@
+id: top.loops.false-injective.witness
+kind: witness
+cluster: top-homotopy
+status: draft
+title: The rim of a disc
+gist: A loop around the rim can be contracted through the disc but not on the rim.
+body: |-
+  Let $X$ be the closed disc, $A=S^1$ its boundary and $b=1$. In the disc every loop $\alpha$ at $1$ is homotopic to the constant loop by $(1-t)\alpha(s)+t$. So $\pi_1(X,1)$ has one element. By [[top.gear.winding]] $\pi_1(S^1,1)$ is isomorphic to $\mathbb Z$. So $i_*$ is not injective.
+
+  *What is true*
+
+  If there is a continuous map $r:X\to A$ with $r(a)=a$ for all $a\in A$, then $r_*i_*$ is the identity, and $i_*$ is injective. This gives another view of [[top.loops.no-retraction]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: top.loops.false-injective
+requires:
+- atom: top.loops.false-injective
+  capability: read
+  reason: Test the claim on a circle in a disc.
+- atom: top.gear.winding
+  capability: apply
+  reason: Know the fundamental group of the circle.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Loops/Disc.lean
+  declaration: Arche.Lessons.Loops.Disc.witness
+  scope: At one, straight-line contraction makes the disc fundamental group trivial while winding distinguishes
+    two circle classes, so inclusion is not injective on fundamental groups. The companion lemma split proves the
+    induced left inverse and injectivity for every continuous retraction.

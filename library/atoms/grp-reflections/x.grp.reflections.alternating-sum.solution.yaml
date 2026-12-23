@@ -1,0 +1,40 @@
+id: x.grp.reflections.alternating-sum.solution
+kind: solution
+cluster: grp-reflections
+status: draft
+title: The determinant
+gist: Each reflection has determinant minus one, so the parity of the length is visible in the determinant.
+body: |-
+  *The answer*
+
+  The sum is $0$. The length of $w$ is even exactly if $\det w=1$.
+
+  *The argument*
+
+  *Step 1.* We have $\det w=(-1)^{\ell(w)}$. A reflection has the eigenvalue $-1$ once and the eigenvalue $1$ otherwise. So its determinant is $-1$, and $w$ is a product of $\ell(w)$ reflections.
+
+  *Step 2.* The sum is $0$. Let $s\in W$ be a reflection. The map $w\mapsto sw$ is a bijection of $W$ that changes the sign of $\det w$. So the sum is equal to its opposite. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.reflections.alternating-sum
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det w=(-1)^{\ell(w)}$.
+  title: The sign
+- id: s2
+  output: The sum is $0$.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reflections/AlternatingSum.lean
+  declaration: Arche.Lessons.Reflections.AlternatingSum.alternatingSum
+  scope: The determinant of a hyperplane reflection follows from the dimension of its normal line. A reduced product
+    gives the parity criterion and left multiplication by a reflection cancels the real sum.

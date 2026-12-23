@@ -1,0 +1,42 @@
+id: ana.finfourier.poisson.proof-by-inversion
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Sum the characters over the subgroup
+gist: Write the function as a sum of characters, and most of them cancel on the subgroup.
+body: |-
+  *The idea*
+
+  A character that is not $1$ on $H$ has the sum $0$ over $H$. The others have the sum $|H|$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. By the inversion formula in [[ana.finfourier.transform]]
+  $$\sum_{h\in H}f(h)=\frac1{|G|}\sum_{\chi\in\widehat G}\hat f(\chi)\sum_{h\in H}\chi(h).$$
+  The restriction of $\chi$ to $H$ is a character of $H$. By [[grp.abelian.orthogonality-relations]] the inner sum is $|H|$ for $\chi\in H^\perp$ and $0$ otherwise. Divide by $|H|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.poisson
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Write a function as a sum of characters.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: Sum a character over a group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Sum over the subgroup
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/Poisson.lean
+  declaration: Arche.Lessons.FiniteFourier.Poisson.direct
+  scope: Summing inversion over the subgroup and applying character orthogonality to each restriction yields the
+    normalized annihilator sum.

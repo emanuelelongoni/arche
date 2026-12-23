@@ -1,0 +1,27 @@
+id: mod.exact.projective
+kind: statement
+cluster: mod-exact
+status: draft
+title: Projective modules
+gist: Being able to lift maps, splitting every surjection, and being a summand of a free module are the same.
+body: |-
+  For a module $P$ the following are equivalent.
+
+  (a) $P$ is projective: every linear map from $P$ to $N$ can be lifted along every surjective linear map $M\to N$.
+
+  (b) For every short exact sequence $0\to A\to B\to C\to0$ the sequence $0\to\operatorname{Hom}(P,A)\to\operatorname{Hom}(P,B)\to\operatorname{Hom}(P,C)\to0$ is exact.
+
+  (c) Every short exact sequence $0\to A\to B\to P\to0$ splits.
+
+  (d) There is a module $Q$ such that $P\oplus Q$ is free.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.resolution.projective
+  capability: read
+  reason: Know the definition by lifting.
+- atom: mod.exact.split
+  capability: read
+  reason: Know split sequences.

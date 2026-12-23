@@ -1,0 +1,61 @@
+id: grp.reflections.length.proof
+kind: proof
+cluster: grp-reflections
+status: draft
+title: Find the place where a root changes its sign
+gist: A simple root that becomes negative must pass through another simple root at the moment of the change.
+body: |-
+  *The idea*
+
+  A simple reflection $s_\alpha$ makes only one positive root negative, namely $\alpha$. So if a root becomes negative along a product, one knows at which root this happens.
+
+  *The argument*
+
+  Let $s_i=s_{\alpha_i}$ with $\alpha_i\in\Delta$.
+
+  *Step 1.* We have $n(ws_\alpha)=n(w)+1$ if $w\alpha$ is positive, and $n(ws_\alpha)=n(w)-1$ if $w\alpha$ is negative. By [[grp.reflections.simple-roots]] $s_\alpha$ permutes the positive roots other than $\alpha$. So as many of them become negative under $ws_\alpha$ as under $w$. The root $\alpha$ is sent to $-w\alpha$ by $ws_\alpha$.
+
+  *Step 2.* Part (a) holds. If $s_1\cdots s_{j-1}\alpha_j$ were positive for all $j$, the first step would give $n(w)=k$. So for some $j$ this root is negative. Apply $s_{j-1},\ldots,s_1$ to $\alpha_j$ one after another. There is $i<j$ such that $\beta=s_{i+1}\cdots s_{j-1}\alpha_j$ is positive and $s_i\beta$ is negative. Then $\beta=\alpha_i$. With $u=s_{i+1}\cdots s_{j-1}$ this means $u\alpha_j=\alpha_i$, so $us_ju^{-1}=s_i$ and $s_ius_j=u$. So $s_i$ and $s_j$ can be omitted.
+
+  *Step 3.* Parts (b) and (c) hold. By the first step $n(w)\le\ell(w)$. If $w=s_1\cdots s_k$ is reduced, then $n(w)<k$ is impossible by the second step. So $n(w)=\ell(w)$. If $n(w)=0$, then $\ell(w)=0$ and $w=e$. Part (c) is the first step.
+
+  *Step 4.* Part (d) holds. By (c) $w\alpha=s_1\cdots s_k\alpha$ is negative. As in the second step there is $i$ with $s_{i+1}\cdots s_k\alpha=\alpha_i$. With $u=s_{i+1}\cdots s_k$ we get $s_ius_\alpha=u$. So $ws_\alpha=s_1\cdots s_{i-1}u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.length
+requires:
+- atom: grp.reflections.simple-roots
+  capability: apply
+  reason: Know which positive roots a simple reflection moves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $n(ws_\alpha)=n(w)+1$ if $w\alpha$ is positive, and $n(ws_\alpha)=n(w)-1$ if $w\alpha$ is negative.
+  title: One more factor
+- id: s2
+  output: Part (a) holds.
+  title: Deletion
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Length
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Exchange
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Reflections/Length.lean
+  declaration: Arche.Lessons.Reflections.Length.length
+  scope: The inversion count changes by one by a bijection off the simple root. Tracking the sign crossing proves
+    deletion, attainment and minimality of the count as word length, the zero case and exchange even without reducedness.

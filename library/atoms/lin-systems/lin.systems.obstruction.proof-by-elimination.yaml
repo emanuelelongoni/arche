@@ -1,0 +1,69 @@
+id: lin.systems.obstruction.proof-by-elimination
+kind: proof
+cluster: lin-systems
+status: draft
+title: The rows that elimination turns into zero
+gist: Elimination itself produces the combinations that have to be tested.
+body: |-
+  *The idea*
+
+  After elimination the only obstacles are rows that read $0=c_i$. Each of them is a combination of the first equations, and its coefficients stand in the matrix that carried out the elimination.
+
+  *The argument*
+
+  *Step 1.* If $Av=b$ has a solution $v$ and $yA=0$, then $yb=0$. Indeed $yb=y(Av)=(yA)v=0$.
+
+  *Step 2.* There is an invertible $P$ such that $R=PA$ is reduced, and each row $y$ of $P$ that belongs to a zero row of $R$ satisfies $yA=0$. The matrix $P$ exists by [[ring.sets.elimination]]. Row $i$ of $R$ is $P_iA$, where $P_i$ is row $i$ of $P$. If row $i$ of $R$ is zero, then $P_iA=0$.
+
+  *Step 3.* If (b) holds, then $Av=b$ has a solution. Put $c=Pb$. For every zero row $i$ of $R$ we have $c_i=P_ib=0$, by (b) applied to $y=P_i$. So $Rv=c$ has a solution [[lin.systems.read-off]], and this is also a solution of $Av=b$ [[lin.systems.same-solutions]]. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows more than the statement. It is enough to test the $m-r$ rows of $P$ that belong to the zero rows of $R$, where $r$ is the rank of $A$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.obstruction
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Bring $A$ to a reduced matrix by an invertible $P$.
+- atom: lin.systems.read-off
+  capability: apply
+  reason: Decide whether the reduced system is solvable.
+- atom: lin.systems.same-solutions
+  capability: apply
+  reason: Carry a solution back to the first system.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $Av=b$ has a solution $v$ and $yA=0$, then $yb=0$.
+  title: A solution passes the test
+- id: s2
+  output: There is an invertible $P$ such that $R=PA$ is reduced, and each row $y$ of $P$ that belongs to a zero
+    row of $R$ satisfies $yA=0$.
+  title: Elimination supplies the rows to test
+- id: s3
+  output: If (b) holds, then $Av=b$ has a solution.
+  title: Passing these tests is enough
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+- hypothesis: The system has finitely many equations and unknowns.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Obstruction.lean
+  declaration: Arche.Lessons.LinearSystems.Obstruction.elimination
+  scope: Associativity gives necessity and reduction gives sufficiency by testing the rows of the multiplier corresponding
+    to zero rows. The same m minus rank tests suffice for every right side.

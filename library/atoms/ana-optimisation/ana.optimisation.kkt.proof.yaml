@@ -1,0 +1,53 @@
+id: ana.optimisation.kkt.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: Separate two sets of possible values
+gist: The values that can be reached and the values that would be better are convex sets without a common point.
+body: |-
+  *The idea*
+
+  Consider the function $F=f+\sum\lambda_ig_i$. It is convex, and the conditions say that $x_*$ is a minimum of $F$ on all of $\mathbb R^n$ with $F(x_*)=f(x_*)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.optimisation.bounds]] $x_*$ is a minimum of $F$. For a permitted $x$ we get $f(x)\ge F(x)\ge F(x_*)=f(x_*)$.
+
+  *Step 2.* In (b) there are $\mu,\lambda_1,\ldots,\lambda_r\ge0$, not all $0$, with $\mu(f(x)-f(x_*))+\sum\lambda_ig_i(x)\ge0$ for all $x$. Let $C$ be the set of all $(s,t_1,\ldots,t_r)$ for which there is $x$ with $f(x)-f(x_*)<s$ and $g_i(x)<t_i$ for all $i$. The set $C$ is convex and open, and it does not contain $0$, because $x_*$ is a minimum. We look for $(\mu,\lambda)\ne0$ with $\mu s+\sum\lambda_it_i\ge0$ on $C$. For finitely many points of $C$ there is such a vector of length $1$: their convex hull is closed and does not contain $0$, so [[geo.convex.separation]] applies. The vectors of length $1$ that are suitable for one point form a closed subset of the unit sphere. Any finitely many of these sets have a common point, so by compactness all of them have one. With $(s,t)$ also all points with larger coordinates belong to $C$, so $\mu,\lambda_i\ge0$. Let $s$ and $t_i$ tend to $f(x)-f(x_*)$ and $g_i(x)$.
+
+  *Step 3.* Part (b) holds. If $\mu=0$, then $\sum\lambda_ig_i(x_0)<0$, since some $\lambda_i>0$. This contradicts the second step. So we may take $\mu=1$. For $x=x_*$ we get $\sum\lambda_ig_i(x_*)\ge0$, and all members are $\le0$. So they are $0$. So $F(x)\ge f(x_*)=F(x_*)$ for all $x$, and $\nabla F(x_*)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.kkt
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Find the multipliers as a separating plane.
+- atom: ana.optimisation.bounds
+  capability: apply
+  reason: Recognise a minimum by its gradient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The conditions are sufficient
+- id: s2
+  output: In (b) there are $\mu,\lambda_1,\ldots,\lambda_r\ge0$, not all $0$, with $\mu(f(x)-f(x_*))+\sum\lambda_ig_i(x)\ge0$
+    for all $x$.
+  title: A separating plane
+- id: s3
+  output: Part (b) holds.
+  title: Slater's condition
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Optimisation/Kkt.lean
+  declaration: Arche.Lessons.Optimisation.Kkt.conditions
+  scope: Both implications follow from Lagrangian minimization, separation of the open upper set, the boundary limit,
+    Slater normalization and complementary slackness. The separation step uses the open-set form directly.

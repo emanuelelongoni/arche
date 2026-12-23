@@ -1,0 +1,46 @@
+id: x.geo.projective.pencil.solution
+kind: solution
+cluster: geo-projective
+status: draft
+title: A space of dimension two
+gist: Two of the degenerate conics are independent, and a further point leaves only one conic.
+body: |-
+  *The answer*
+
+  The polynomials form a space of dimension two with the basis $\ell_{ab}\ell_{cd}$, $\ell_{ac}\ell_{bd}$.
+
+  *The argument*
+
+  *Step 1.* The space $V$ of all homogeneous polynomials of degree two that are $0$ at the four points has at most the dimension two. Let $e$ be a further point on the line through $a$ and $b$. It is different from the others, and no four of the five points lie on one line: a line with four of them would contain three of $a,b,c,d$. By [[geo.projective.five-points]] the members of $V$ that are $0$ at $e$ form a space of dimension one. They are the kernel of the linear map $V\to K$ that evaluates at a vector for $e$. So $\dim V\le2$.
+
+  *Step 2.* The claim holds. The two products are in $V$. They are not proportional: at the point $e$ the first one is $0$, and the second one is not, because $e$ is not on the lines $ac$ and $bd$. So they are a basis of $V$. The product $\ell_{ad}\ell_{bc}$ is also in $V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.projective.pencil
+requires:
+- atom: geo.projective.five-points
+  capability: apply
+  reason: Bound the dimension of the space of conics.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $V$ of all homogeneous polynomials of degree two that are $0$ at the four points has at most
+    the dimension two.
+  title: The dimension
+- id: s2
+  output: The claim holds.
+  title: A basis
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ProjectivePlanes/Pencil.lean
+  declaration: Arche.Lessons.ProjectivePlanes.Pencil.four
+  scope: Constructs the four-point frame, computes the fifth-point kernel directly in coefficients and uses rank-nullity
+    and evaluation to obtain the independent spanning products and the third combination. Line products are given
+    in frame coordinates with arbitrary nonzero rescalings.

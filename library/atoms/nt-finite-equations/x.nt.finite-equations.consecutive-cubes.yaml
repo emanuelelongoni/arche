@@ -1,0 +1,23 @@
+id: x.nt.finite-equations.consecutive-cubes
+kind: problem
+cluster: nt-finite-equations
+status: draft
+title: Consecutive cubes
+gist: Count the pairs of neighbours that are both cubes modulo a prime.
+body: Let $p\equiv1\pmod3$ be a prime with $4p=A^2+27B^2$, $A\equiv1\pmod3$. Show that exactly $\frac{p-8+A}9$ of
+  the numbers $c$ with $1\le c\le p-2$ have the property that $c$ and $c+1$ are both cubes modulo $p$. For which
+  $p$ are there none?
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.cubic
+  capability: read
+  reason: Know the number of solutions of the cubic equation.
+exercises:
+- atom: nt.finite-equations.cubic
+  capability: apply
+cue: unnamed
+difficulty:
+- length

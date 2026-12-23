@@ -1,0 +1,61 @@
+id: comb.paths.macmahon.proof
+kind: proof
+cluster: comb-paths
+status: draft
+title: Layers become disjoint paths
+gist: The outlines of the horizontal layers are paths that can be moved apart, and the resulting determinant can
+  be computed.
+body: |-
+  *The idea*
+
+  The set of the places with $\pi_{ij}\ge t$ is a Young diagram for each $t=1,\ldots,c$. These diagrams are nested.
+
+  *The argument*
+
+  *Step 1.* The plane partitions correspond to the families of pairwise disjoint paths $p_1,\ldots,p_c$ with steps $(1,0)$ and $(0,1)$, where $p_t$ goes from $A_t=(-t,t)$ to $B_t=(b-t,a+t)$. The outline of a Young diagram in an $a\times b$ rectangle is a path with $b$ steps to the right and $a$ steps up. Two diagrams are nested exactly if one path is never strictly on the wrong side of the other; the paths may touch. Now move the path number $t$ by $(-t,t)$. Then the paths for $t$ and $t+1$ have no common point exactly if the original ones do not cross.
+
+  *Step 2.* The number of plane partitions is $\det\bigl(\binom{a+b}{a+j-i}\bigr)_{1\le i,j\le c}$. There are $\binom{a+b}{a+j-i}$ paths from $A_i$ to $B_j$, as they have $a+j-i$ steps up and $b+i-j$ steps to the right. In a family of disjoint paths the order of the start points along the line $x+y=0$ is the same as that of the end points, because two paths that change their order have a common point. So only the identity occurs in [[comb.tableaux.paths]].
+
+  *Step 3.* For variables $X_1,\ldots,X_n$, $A_2,\ldots,A_n$ and $B_2,\ldots,B_n$
+  $$\det\Bigl(\prod_{t=j+1}^n(X_i+A_t)\prod_{t=2}^j(X_i+B_t)\Bigr)_{i,j}=\prod_{i<j}(X_i-X_j)\prod_{2\le t\le i\le n}(B_t-A_i).$$
+  The left side is $0$ for $X_i=X_j$, and it has the degree at most $n-1$ in each $X_i$. So it is $\prod_{i<j}(X_i-X_j)$ times a polynomial $K$ in the other variables. To find $K$ add a variable $A_1$, and put $X_i=-A_i$ for all $i$. The entry $(i,j)$ is then $0$ for $i>j$, because $t=i$ occurs in the first product. So the determinant is the product of the diagonal entries $\prod_{t>i}(A_t-A_i)\prod_{t=2}^i(B_t-A_i)$. And $\prod_{i<j}(X_i-X_j)=\prod_{i<j}(A_j-A_i)$.
+
+  *Step 4.* The formula holds. We have
+  $$\binom{a+b}{a+j-i}=\frac{(a+b)!}{(a+c-i)!\,(b+i-1)!}\prod_{t=j+1}^c(a+t-i)\prod_{t=2}^j(b+i+1-t).$$
+  Apply the third step with $n=c$, $X_i=i$, $A_t=-a-t$ and $B_t=b+1-t$. The factors $a+t-i=-(X_i+A_t)$ contribute the sign $(-1)^{c(c-1)/2}$, which is also the sign of $\prod_{i<j}(i-j)$. So the determinant is
+  $$\prod_{i=1}^c\frac{(a+b)!}{(a+c-i)!\,(b+i-1)!}\cdot\prod_{i=1}^c(i-1)!\cdot\prod_{2\le t\le i\le c}(a+b+1+i-t)=\prod_{k=1}^c\frac{(a+b+k-1)!\,(k-1)!}{(a+k-1)!\,(b+k-1)!},$$
+  since $\prod_{t=2}^i(a+b+1+i-t)=\frac{(a+b+i-1)!}{(a+b)!}$. For fixed $k$ the product over $j$ and then over $i$ in the theorem is $\prod_{i=1}^a\frac{i+b+k-1}{i+k-1}$, which is the same number. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.macmahon
+requires:
+- atom: comb.tableaux.paths
+  capability: apply
+  reason: Express the number of disjoint families by a determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The plane partitions correspond to the families of pairwise disjoint paths $p_1,\ldots,p_c$ with steps
+    $(1,0)$ and $(0,1)$, where $p_t$ goes from $A_t=(-t,t)$ to $B_t=(b-t,a+t)$.
+  title: Paths
+- id: s2
+  output: The number of plane partitions is $\det\bigl(\binom{a+b}{a+j-i}\bigr)_{1\le i,j\le c}$.
+  title: The determinant
+  after:
+  - s1
+- id: s3
+  output: For variables $X_1,\ldots,X_n$, $A_2,\ldots,A_n$ and $B_2,\ldots,B_n$ $\det\Bigl(\prod_{t=j+1}^n(X_i+A_t)\prod_{t=2}^j(X_i+B_t)\Bigr)_{i,j}=\prod_{i<j}(X_i-X_j)\prod_{2\le
+    t\le i\le n}(B_t-A_i)$.
+  title: A general determinant
+- id: s4
+  output: The formula holds.
+  title: Evaluation
+  after:
+  - s2
+  - s3

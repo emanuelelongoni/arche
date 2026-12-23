@@ -1,0 +1,21 @@
+id: cat.adjunction.limits.comparison
+kind: comparison
+cluster: cat-adjunction
+status: draft
+title: Bijections or arrows
+gist: Both proofs do the same, once for all arrows together and once for a single cone.
+body: |-
+  In the proof by arrows [[cat.adjunction.limits.proof-by-arrows]] the reason is visible in one line: $\mathcal C(A,G-)$ is $\mathcal D(FA,-)$, and functors of this form preserve limits.
+
+  The proof by cones [[cat.adjunction.limits.proof-by-cones]] unpacks the line. It shows where each half of the adjunction is used: the counit to carry the cone over, the unit to carry the result back.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- cat.adjunction.limits.proof-by-arrows
+- cat.adjunction.limits.proof-by-cones
+requires:
+- atom: cat.adjunction.limits
+  capability: read
+  reason: Know that right adjoints preserve limits.

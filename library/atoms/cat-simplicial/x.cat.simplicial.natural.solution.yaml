@@ -1,0 +1,39 @@
+id: x.cat.simplicial.natural.solution
+kind: solution
+cluster: cat-simplicial
+status: draft
+title: A category times an arrow
+gist: A natural transformation is a functor on the product with one arrow, and nerves respect products.
+body: |-
+  *The answer*
+
+  Use $N\mathcal C\times\Delta[1]=N(\mathcal C\times[1])$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. An $n$-simplex of $N(\mathcal C\times[1])$ is a functor $[n]\to\mathcal C\times[1]$, which is a pair of functors. By [[cat.simplicial.nerve]] (a) the maps in question are the functors $H:\mathcal C\times[1]\to\mathcal D$ with $H(\cdot,0)=F$ and $H(\cdot,1)=G$. Let $\tau_c=H(1_c,0\to1):Fc\to Gc$. For $u:c\to c'$ the arrow $(u,0\to1)$ is $(1_{c'},0\to1)(u,1_0)=(u,1_1)(1_c,0\to1)$. So $\tau_{c'}F(u)=G(u)\tau_c$. Conversely a natural $\tau$ defines $H$ on the arrows $(u,0\to1)$ by this common value, and $H$ is a functor.
+
+  *Step 2.* Part (b) holds. Let $F$ be the constant functor with the value $o$, $G$ the identity and $\tau_c$ the arrow $o\to c$. For $u:c\to c'$ both $u\tau_c$ and $\tau_{c'}$ are arrows $o\to c'$, so they are equal and $\tau$ is natural. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.cat.simplicial.natural
+requires:
+- atom: cat.simplicial.nerve
+  capability: apply
+  reason: Pass from maps of nerves to functors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products
+- id: s2
+  output: Part (b) holds.
+  title: A first object
+  after:
+  - s1

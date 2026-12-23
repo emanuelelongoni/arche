@@ -1,0 +1,47 @@
+id: geo.mechanics.rigid.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Spheres and ellipsoids
+gist: The motion runs on the intersection of a sphere and an ellipsoid, which is small near the outer axes and a
+  pair of circles through the middle ones.
+body: |-
+  *The idea*
+
+  Near an outer axis the two conserved quantities hold the motion fast. On the level of the middle axis there is a curve that leads from one side to the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $M\times N$ is perpendicular to $M$ and to $N=\bigl(\frac{M_i}{I_i}\bigr)$. So $(|M|^2)'=2M\cdot M'=0$ and $E'=N\cdot M'=0$. As the coefficients are not $0$, the right sides vanish if and only if two of the $M_i$ are $0$. As $|M|$ is constant, solutions exist for all times.
+
+  *Step 2.* Part (b) holds. Let $P=(0,0,m)$, $m>0$. The function
+  $$F=E-\frac{|M|^2}{2I_3}=\tfrac12\Bigl(\tfrac1{I_1}-\tfrac1{I_3}\Bigr)M_1^2+\tfrac12\Bigl(\tfrac1{I_2}-\tfrac1{I_3}\Bigr)M_2^2$$
+  is constant along solutions, and it has positive coefficients. If $M(0)$ is near $P$, then $F$ is small, so $M_1^2+M_2^2$ is small for all $t$. The number $M_3^2=|M|^2-M_1^2-M_2^2$ stays near $m^2$. So $M_3$ never vanishes, keeps its sign and stays near $m$. For $m<0$ and for the first axis, with $\frac{|M|^2}{2I_1}-E$, the argument is the same.
+
+  *Step 3.* Part (c) holds. By symmetry let $m>0$: the map $(M_1,M_2,M_3)\mapsto(-M_1,-M_2,M_3)$ sends solutions to solutions. Let $a=\frac1{I_1}-\frac1{I_2}$, $b=\frac1{I_2}-\frac1{I_3}$ and $\kappa=\sqrt{\frac ab}$. Choose $M(0)$ near $P$ with $|M(0)|=m$, $M_3(0)=-\kappa M_1(0)\ne0$. The function $E-\frac{|M|^2}{2I_2}=\frac12(aM_1^2-bM_3^2)$ is $0$ at the start, so it is always $0$, and $M_3=\pm\kappa M_1$. The solution never reaches $M_1=M_3=0$, because there it would be constant. So $M_3=-\kappa M_1\ne0$ for all $t$. From $m^2-M_2^2=(1+\kappa^2)M_1^2$ we get
+  $$M_2'=-(a+b)\kappa M_1^2=-\gamma\,(m^2-M_2^2),\qquad\gamma=\frac{(a+b)\kappa}{1+\kappa^2}>0.$$
+  So $M_2(t)=-m\tanh(\gamma m(t-t_0))\to-m$, and $M_1,M_3\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.rigid
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Conserved quantities
+- id: s2
+  output: Part (b) holds.
+  title: The outer axes
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The middle axis
+  after:
+  - s1

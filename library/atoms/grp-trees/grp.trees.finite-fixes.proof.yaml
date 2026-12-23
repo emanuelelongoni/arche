@@ -1,0 +1,47 @@
+id: grp.trees.finite-fixes.proof
+kind: proof
+cluster: grp-trees
+status: draft
+title: Take away the ends
+gist: The vertices with only one neighbour can be removed again and again, and the group does not notice.
+body: |-
+  *The idea*
+
+  A finite tree has a middle. Every symmetry of the tree keeps the middle in its place.
+
+  *The argument*
+
+  *Step 1.* There is a finite nonempty subtree $S$ with $gS=S$ for all $g\in G$. Take a vertex $v$. Its orbit is finite. Let $S$ consist of all vertices and edges on the paths between points of the orbit. In a tree there is exactly one path without repetition between two vertices, so $G$ permutes these paths. There are finitely many of them, and $S$ is connected.
+
+  *Step 2.* $S$ contains a vertex that is fixed by $G$. Use induction on the number of vertices of $S$. If there is one vertex, it is fixed. If there are two, they are joined by an edge. Since no element reverses it, both are fixed. If there are at least three, let $S'$ be the graph that is left when all vertices with exactly one neighbour are removed. A path between two vertices of $S'$ does not pass through a removed one, so $S'$ is a tree. It is not empty, because a tree in which every vertex has at most one neighbour has at most two vertices. It is smaller, because a finite tree with at least two vertices has a vertex with one neighbour, for example the end of a longest path. And $G$ maps $S'$ to itself. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.finite-fixes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a finite nonempty subtree $S$ with $gS=S$ for all $g\in G$.
+  title: A finite invariant tree
+- id: s2
+  output: $S$ contains a vertex that is fixed by $G$.
+  title: Remove the ends
+  after:
+  - s1
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+- hypothesis: No edge is reversed.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Trees/FiniteFixes.lean
+  declaration: Arche.Lessons.Trees.FiniteFixes.fixed
+  scope: Translates of paths from one vertex to its finite orbit give the invariant subtree. Induction removes all
+    leaves and uses the prohibition on inversions when only an edge remains.

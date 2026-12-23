@@ -1,0 +1,39 @@
+id: top.morse.sard.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Flat images of small cubes
+gist: Near a critical point the image of a small cube lies in a thin plate around a hyperplane.
+body: |-
+  *The idea*
+
+  (Sard) At a critical point the derivative maps everything into a hyperplane. The error is small compared with the size of the cube.
+
+  *The argument*
+
+  As $U$ is a countable union of closed cubes, let $Q\subset U$ be a closed cube with side $s$. Let $A$ be the maximum of $\|Df\|$ on $Q$.
+
+  *Step 1.* For each $\varepsilon\in(0,1]$ there is $\delta>0$ such that for every cube $Q'\subseteq Q$ with diameter $d\le\delta$ that contains a critical point the image $f(Q')$ lies in a set of the volume $2^nA'^{\,n-1}\varepsilon d^n$, where $A'=A+1$. As $Df$ is uniformly continuous on $Q$, for small $d$ we have $|f(y)-f(x)-Df(x)(y-x)|\le\varepsilon|y-x|$ for $x,y\in Q'$. Let $x$ be critical. The vectors $Df(x)(y-x)$ lie in a hyperplane and have a length at most $Ad$. So $f(Q')$ lies in a box around $f(x)$ with the side $2\varepsilon d$ perpendicular to this hyperplane and $n-1$ sides $2(A+\varepsilon)d$ along it.
+
+  *Step 2.* The image of the critical points in $Q$ has measure $0$. Cut $Q$ into $N^n$ cubes with the side $\frac sN$ and the diameter $d=\frac{s\sqrt n}N$. By the first step for large $N$ the images of those that contain critical points have together at most the volume $N^n2^nA'^{\,n-1}\varepsilon d^n=(2s\sqrt n)^nA'^{\,n-1}\varepsilon$. Here $\varepsilon$ is arbitrary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.sard
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\varepsilon\in(0,1]$ there is $\delta>0$ such that for every cube $Q'\subseteq Q$ with diameter
+    $d\le\delta$ that contains a critical point the image $f(Q')$ lies in a set of the volume $2^nA'^{\,n-1}\varepsilon
+    d^n$, where $A'=A+1$.
+  title: One small cube
+- id: s2
+  output: The image of the critical points in $Q$ has measure $0$.
+  title: All cubes
+  after:
+  - s1

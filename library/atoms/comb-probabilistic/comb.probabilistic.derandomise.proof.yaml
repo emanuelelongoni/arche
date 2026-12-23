@@ -1,0 +1,35 @@
+id: comb.probabilistic.derandomise.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: One of two values is not below their mean
+gist: The mean before a decision is the mean of the two means after it.
+body: |-
+  *The idea*
+
+  Follow the better half at every branching.
+
+  *The argument*
+
+  *Step 1.* The choice is always possible, and the final value is at least the mean. We have $M(a_1,\ldots,a_{i-1})=\frac12\bigl(M(a_1,\ldots,a_{i-1},0)+M(a_1,\ldots,a_{i-1},1)\bigr)$. So one of the two is at least $M(a_1,\ldots,a_{i-1})$. For $i=n$ the mean is the value $f(a_1,\ldots,a_n)$ itself, and at the beginning it is the mean of $f$.
+
+  *Step 2.* The statement on clauses holds. Let $f$ be the number of satisfied clauses. A clause is not satisfied by a random assignment with the probability $2^{-k}$. So the mean of $f$ is $(1-2^{-k})m$. After some decisions a clause contributes $1$ if it is satisfied, and otherwise $1-2^{-j}$, where $j$ is the number of its open variables. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.derandomise
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The choice is always possible, and the final value is at least the mean.
+  title: The method
+- id: s2
+  output: The statement on clauses holds.
+  title: Clauses
+  after:
+  - s1

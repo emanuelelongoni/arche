@@ -1,0 +1,25 @@
+id: nt.reciprocity.half
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: Half of the nonzero classes are squares
+gist: Squares and nonsquares are equally many modulo an odd prime, and they multiply like the signs plus and minus.
+body: |-
+  Let $p$ be an odd prime.
+
+  (a) Among the $p-1$ nonzero classes modulo $p$, exactly $\frac{p-1}2$ are squares. Each of them is the square of exactly two classes, $b$ and $-b$.
+
+  (b) The sum of $\bigl(\frac ap\bigr)$ over all classes $a$ modulo $p$ is $0$.
+
+  (c) For all integers $a$ and $b$,
+  $$\Bigl(\frac{ab}p\Bigr)=\Bigl(\frac ap\Bigr)\Bigl(\frac bp\Bigr).$$
+
+  The surprising case of (c) is that the product of two nonresidues is a residue. Modulo $7$, for instance, $3\cdot5=15\equiv1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know what the symbol $\bigl(\frac ap\bigr)$ records.

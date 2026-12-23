@@ -1,0 +1,24 @@
+id: ana.fourier.heat
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Heat on a ring
+gist: From any continuous temperature the heat equation makes a smooth one at once.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be continuous and periodic. For $t>0$ let
+  $$u(x,t)=\sum_{n\in\mathbb Z}\hat f(n)e^{-4\pi^2n^2t}e^{2\pi inx},$$
+  and let $u(x,0)=f(x)$.
+
+  (a) For $t>0$ the function $u$ has continuous partial derivatives of all orders, and $\dfrac{\partial u}{\partial t}=\dfrac{\partial^2u}{\partial x^2}$.
+
+  (b) The function $u$ is continuous on $\mathbb R\times[0,\infty)$, and $\max|u(\cdot,t)|\le\max|f|$ for all $t$.
+
+  (c) Let $v$ be a real continuous function on $\mathbb R\times[0,\infty)$ that is periodic in $x$, satisfies the equation in (a) for $t>0$ and has $v(x,0)=f(x)$. Then $v=u$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.fejer
+  capability: read
+  reason: Know the approximation by trigonometric polynomials.

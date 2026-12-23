@@ -1,0 +1,22 @@
+id: logic.forcing.dense
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Countably many wishes can be granted
+gist: For countably many dense sets there is always a filter that meets all of them.
+body: |-
+  (Rasiowa, Sikorski) Let $P$ be a nonempty partially ordered set, $p\in P$, and let $D_1,D_2,\ldots$ be dense subsets of $P$. There is a filter $G$ with $p\in G$ that meets every $D_n$.
+
+  For example let $X$ and $Y$ be countable dense linear orders without least and greatest element. Take as conditions the bijections between finite subsets of $X$ and $Y$ that preserve the order. For each $x\in X$ and each $y\in Y$ the conditions that are defined at $x$, or take the value $y$, are dense. So $X$ and $Y$ are isomorphic. This is Cantor's theorem.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.order
+  capability: read
+  reason: Know dense sets and filters.
+relations:
+- relation: generalises
+  target: top.baire.nested
+  reason: Baire's theorem builds a point by the same construction.

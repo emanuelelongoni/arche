@@ -1,0 +1,21 @@
+id: ana.deriv.taylor
+kind: statement
+cluster: ana-derivative
+status: draft
+title: Taylor's theorem
+gist: The error of the approximating polynomial looks like the next term, taken at a point in between.
+body: |-
+  Let $n\ge0$, and let $f$ be a real function on an open interval that is $n+1$ times differentiable. Let $a$ and $x$ be different points of the interval. There is a point $\xi$ strictly between $a$ and $x$ with
+  $$f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.mean-value
+  capability: read
+  reason: Know the case of the constant polynomial.
+relations:
+- relation: generalises
+  target: ana.deriv.mean-value
+  reason: There the approximating polynomial is a constant.

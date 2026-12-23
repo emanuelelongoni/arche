@@ -1,0 +1,63 @@
+id: ana.line.square-root.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: Neither too small nor too large
+gist: If the square of the least upper bound were not the number, one could move the bound.
+body: |-
+  *The idea*
+
+  Collect all $x\ge0$ with $x^2\le a$. If the square of the least upper bound were less than $a$, there would be room for a larger element. If it were more than $a$, a smaller number would already be an upper bound.
+
+  *The argument*
+
+  *Step 1.* The set $S=\{x\ge0:x^2\le a\}$ has a least upper bound $s\ge0$. It contains $0$. If $x>a+1$, then $x^2>x>a$, so $a+1$ is an upper bound.
+
+  *Step 2.* We have $s^2\ge a$. Suppose $s^2<a$. For $0<h\le1$ we have $(s+h)^2\le s^2+h(2s+1)$. Choose $h\le\frac{a-s^2}{2s+1}$. Then $(s+h)^2\le a$, so $s+h\in S$, although $s+h>s$.
+
+  *Step 3.* We have $s^2\le a$. Suppose $s^2>a$. Then $s>0$. Put $h=\frac{s^2-a}{2s}$, so that $0<h\le\frac s2$, because $a\ge0$. For $x\ge s-h$ we have $x^2\ge(s-h)^2>s^2-2sh=a$, so $x\notin S$. Thus $s-h$ is an upper bound that is less than $s$, a contradiction.
+
+  *Step 4.* There is only one such number. If $0\le s<t$, then $s^2<t^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.square-root
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the least upper bound of a bounded set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S=\{x\ge0:x^2\le a\}$ has a least upper bound $s\ge0$.
+  title: The set has a least upper bound
+- id: s2
+  output: We have $s^2\ge a$.
+  title: The square is not smaller
+  after:
+  - s1
+- id: s3
+  output: We have $s^2\le a$.
+  title: The square is not larger
+  after:
+  - s1
+- id: s4
+  output: There is only one such number.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $a\ge0$.
+  used_in:
+  - s1
+- hypothesis: Every nonempty bounded set has a least upper bound.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/RealLine/Bounds.lean
+  declaration: Arche.Lessons.RealLine.Bounds.root
+  scope: The supremum of nonnegative candidates is perturbed upward and downward by the stated increments, then
+    strict square comparison proves uniqueness.

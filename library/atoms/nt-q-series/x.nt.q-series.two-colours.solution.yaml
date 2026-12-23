@@ -1,0 +1,40 @@
+id: x.nt.q-series.two-colours.solution
+kind: solution
+cluster: nt-q-series
+status: draft
+title: Triangular numbers modulo five
+gist: The generating function is a cube up to a series in the fifth power, and triangular numbers avoid two classes.
+body: |-
+  *The answer*
+
+  The generating function is $E^{-2}$ with $E=\prod(1-q^m)$, and $E^{-2}=E^3\cdot E^{-5}$.
+
+  *The argument*
+
+  *Step 1.* Modulo $5$ the coefficient $a(n)$ is a combination, with integer coefficients, of coefficients of $E^3$ at exponents congruent to $n$ modulo $5$. A partition in two colours is a pair of partitions, so $\sum a(n)q^n=E^{-2}$. Modulo $5$ we have $E^5\equiv\prod(1-q^{5m})$, so $E^{-5}$ is congruent to a series in $q^5$.
+
+  *Step 2.* The coefficient of $q^e$ in $E^3$ is divisible by $5$ if $e\equiv2,3,4$ modulo $5$. By [[nt.q-series.cube]] the coefficient is $0$ if $e$ is not of the form $\frac{s(s+1)}2$ with $s\ge0$, and otherwise $\pm(2s+1)$. For $s\equiv0,1,2,3,4$ modulo $5$ the number $\frac{s(s+1)}2$ is congruent to $0,1,3,1,0$. So the classes $2$ and $4$ do not occur, and the class $3$ occurs only for $s\equiv2$, where $2s+1\equiv0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.nt.q-series.two-colours
+requires:
+- atom: nt.q-series.cube
+  capability: apply
+  reason: Expand the third power of the product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Modulo $5$ the coefficient $a(n)$ is a combination, with integer coefficients, of coefficients of $E^3$
+    at exponents congruent to $n$ modulo $5$.
+  title: The generating function
+- id: s2
+  output: The coefficient of $q^e$ in $E^3$ is divisible by $5$ if $e\equiv2,3,4$ modulo $5$.
+  title: Triangular numbers
+  after:
+  - s1

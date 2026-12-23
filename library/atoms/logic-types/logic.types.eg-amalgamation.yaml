@@ -1,0 +1,18 @@
+id: logic.types.eg-amalgamation
+kind: example
+cluster: logic-types
+status: draft
+title: Graphs that can and cannot be glued
+gist: Graphs without triangles can be amalgamated, but graphs without cycles cannot.
+body: |-
+  **Graphs without triangles.** Let $\mathcal K$ consist of the finite graphs without triangles. For $A\subseteq B$ and $A\subseteq C$ let $D$ be the union of $B$ and $C$ with exactly $A$ in common and no further edges. A triangle in $D$ would have one vertex in $B\setminus A$ and one in $C\setminus A$, and these are not joined. So amalgamation holds. The limit $H$ is called Henson's graph. In it, for disjoint finite sets $U,W$ of vertices such that no two vertices in $U$ are joined, there is a vertex joined to all of $U$ and to none of $W$. All countable graphs without triangles are induced subgraphs of $H$. The theory of $H$ has only one countable model.
+
+  **Graphs without cycles.** Let $\mathcal K$ consist of the finite graphs without cycles. Let $A$ consist of two vertices $a,b$ that are not joined. Let $B$ be the path $a,c,b$ and $C$ the path $a,d,e,b$. In a graph $D$ that contains both, with the same $a$ and $b$, there are two different paths from $a$ to $b$, because they have different lengths. So $D$ contains a cycle. So amalgamation fails, and by the theorem there is no countable graph whose finite induced subgraphs are exactly these graphs and in which every isomorphism of finite parts extends. The reason is that the distance of $a$ and $b$ is not visible in the substructure $\{a,b\}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.types.fraisse
+  capability: read
+  reason: Know amalgamation and the limit of a class.

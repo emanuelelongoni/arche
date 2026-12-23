@@ -1,0 +1,20 @@
+id: ana.fourier.differences
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Van der Corput's difference theorem
+gist: If all differences of a sequence are spread evenly, so is the sequence.
+body: |-
+  (a) Let $u_1,u_2,\ldots$ be complex numbers with $|u_k|\le1$. If for every integer $h\ge1$ the averages $\frac1N\sum_{k=1}^Nu_{k+h}\overline{u_k}$ tend to $0$, then the averages $\frac1N\sum_{k=1}^Nu_k$ tend to $0$.
+
+  (b) Let $x_1,x_2,\ldots$ be real numbers. If for every $h\ge1$ the sequence of differences $x_{k+h}-x_k$ is equidistributed modulo $1$, then so is $x_1,x_2,\ldots$
+
+  (c) If $\alpha$ is irrational, the sequence $\alpha,4\alpha,9\alpha,16\alpha,\ldots$ is equidistributed modulo $1$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.weyl
+  capability: read
+  reason: Know what it means to be equidistributed.

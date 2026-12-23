@@ -1,0 +1,54 @@
+id: top.simplicial.brouwer.proof-by-degree
+kind: proof
+cluster: top-degree
+status: draft
+title: Deform the identity
+gist: If the map moved every point, the difference from the identity would have the degree one but no zero.
+body: |-
+  *The idea*
+
+  Fixed points of $f$ are zeros of $x-f(x)$. Compare this map with $x$.
+
+  *The argument*
+
+  *Step 1.* We may replace $C$ by a ball. Let $C$ lie in the closed ball $\overline B$ with the centre $0$ and the radius $R$. For $x\in\overline B$ let $\pi(x)$ be the nearest point of $C$. The map $\pi$ is continuous by [[geo.convex.nearest-point]]. A fixed point $x$ of $f\circ\pi:\overline B\to C$ lies in $C$, so $\pi(x)=x$ and $f(x)=x$.
+
+  *Step 2.* The map $h=f\circ\pi$ has a fixed point. If there is one on the border, nothing is left to show. Otherwise let $H(t,x)=x-th(x)$. For $|x|=R$ and $t<1$ we have $|th(x)|<R$, so $H(t,x)\ne0$, and for $t=1$ this holds by assumption. So $\deg(x-h(x),B,0)=\deg(x,B,0)=1$, and $x-h(x)$ has a zero. $\blacksquare$
+
+  *Remarks*
+
+  The proof with coloured simplices finds a fixed point by a finite count. Here the count is hidden in an integral. In both cases an odd number, or the number one, cannot disappear.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.simplicial.brouwer
+requires:
+- atom: top.degree.degree
+  capability: apply
+  reason: Conclude from a degree that a zero exists.
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Extend the map to a ball.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may replace $C$ by a ball.
+  title: A ball
+- id: s2
+  output: The map $h=f\circ\pi$ has a fixed point.
+  title: The degree
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Degree/BrouwerByDegree.lean
+  declaration: Arche.Lessons.Degree.BrouwerByDegree.brouwer
+  scope: A continuous self-map of a nonempty compact convex set in a finite-dimensional inner product space has
+    a fixed point. The nearest-point map reduces to a ball, and x-th(x) deforms x-h(x) into the identity, whose
+    degree is one. The degree is the one of the certified existence theorem. The closing remarks are not formalised.

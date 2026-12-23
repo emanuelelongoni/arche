@@ -1,0 +1,108 @@
+id: nt.functions.mertens-first.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Two estimates of a factorial
+gist: The logarithm of n factorial is known in size, and Legendre's formula writes it as a sum over primes.
+body: |-
+  *The idea*
+
+  A prime $p$ divides about $\frac np$ of the numbers up to $n$. So it contributes about $\frac np\ln p$ to $\ln n!$. The sum of these contributions is $n$ times the sum in the theorem. On the other hand $\ln n!$ is about $n\ln n$. Dividing by $n$ gives the claim, if the errors are at most multiples of $n$.
+
+  *The argument*
+
+  Let $n\ge1$ be an integer, and put $M(n)=\sum_{p\le n}\frac{\ln p}p$. Let $v_p$ be the exponent of $p$ in $n!$, so $\ln n!=\sum_{p\le n}v_p\ln p$.
+
+  *Step 1.* For every $n\ge1$, $\ n\ln n-n\le\ln n!\le n\ln n$. The upper bound holds because each of the $n$ factors is at most $n$. The lower bound is proved by induction. For $n=1$ it says $-1\le0$. By [[ana.ineq.exponential-tangent]] $1+\frac1n\le e^{1/n}$, so $n\ln\frac{n+1}n\le1$. If the bound holds for $n$, then
+  $$\ln(n+1)!\ge n\ln n-n+\ln(n+1)\ge n\ln(n+1)-1-n+\ln(n+1)=(n+1)\ln(n+1)-(n+1).$$
+
+  *Step 2.* For every $n\ge1$, $M(n)\le\ln n+\ln4$. By [[nt.primes.legendre]] $v_p\ge\lfloor\frac np\rfloor\ge\frac np-1$. So
+  $$n\ln n\ge\ln n!\ge nM(n)-\sum_{p\le n}\ln p.$$
+  The last sum is the logarithm of the product of the primes up to $n$, and it is at most $n\ln4$ by [[nt.primes.chebyshev-upper]]. Divide by $n$.
+
+  *Step 3.* For every $n\ge1$, $\ \sum_{m=2}^n\frac{\ln m}{m(m-1)}\le2$. Since $\frac1{m(m-1)}=\frac1{m-1}-\frac1m$ and $\ln1=0$, the sum is
+  $$\sum_{m=1}^{n-1}\frac{\ln(m+1)}m-\sum_{m=1}^n\frac{\ln m}m\le\sum_{m=1}^{n-1}\frac1m\ln\frac{m+1}m\le\sum_{m=1}^{n-1}\frac1{m^2}.$$
+  This uses $\ln\frac{m+1}m\le\frac1m$ from [[ana.ineq.exponential-tangent]]. By [[nt.functions.reciprocal-squares]] the sum of the reciprocal squares is at most $2$.
+
+  *Step 4.* For every $n\ge1$, $M(n)\ge\ln n-3$. By the second formula of [[nt.primes.legendre]] $v_p\le\frac n{p-1}=\frac np+\frac n{p(p-1)}$. So
+  $$n\ln n-n\le\ln n!\le nM(n)+n\sum_{p\le n}\frac{\ln p}{p(p-1)}\le nM(n)+2n,$$
+  where the last sum was extended from the primes to all integers $m$ with $2\le m\le n$. Divide by $n$.
+
+  *Step 5.* For every real $x\ge1$, $\bigl|M(x)-\ln x\bigr|\le4$. Let $n$ be the integer with $n\le x<n+1$. Then $M(x)=M(n)$, and $\ln n\le\ln x\le\ln(2n)=\ln n+\ln2$. So $M(x)\le\ln x+\ln4$ and $M(x)\ge\ln x-\ln2-3$. Since $\ln2<1$ and $\ln4<2$, both errors are at most $4$. $\blacksquare$
+
+  *Remarks*
+
+  The bound $4$ was not chosen with care. What matters is that it does not depend on $x$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.mertens-first
+requires:
+- atom: nt.functions.mertens-first
+  capability: read
+  reason: Know the sum over primes that is estimated.
+- atom: nt.primes.legendre
+  capability: apply
+  reason: Find the exponent of each prime in $n!$ and bound it from both sides.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: Bound the loss from rounding by the product of the primes.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Estimate the logarithm of $n!$.
+- atom: nt.functions.reciprocal-squares
+  capability: apply
+  reason: Bound a convergent sum by $2$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $n\ge1$, $\ n\ln n-n\le\ln n!\le n\ln n$.
+  title: The size of the factorial
+- id: s2
+  output: For every $n\ge1$, $M(n)\le\ln n+\ln4$.
+  title: The upper bound
+  after:
+  - s1
+- id: s3
+  output: For every $n\ge1$, $\ \sum_{m=2}^n\frac{\ln m}{m(m-1)}\le2$.
+  title: A bounded sum
+- id: s4
+  output: For every $n\ge1$, $M(n)\ge\ln n-3$.
+  title: The lower bound
+  after:
+  - s1
+  - s3
+- id: s5
+  output: For every real $x\ge1$, $\bigl|M(x)-\ln x\bigr|\le4$.
+  title: Pass to real numbers
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s5
+- hypothesis: The numbers $p$ are prime.
+  used_in:
+  - s2
+  - s4
+  note: In the third step the sum is extended to all integers $m\ge2$.
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Compute the logarithm of $n!$ from its factors and from its primes.
+  span:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Mertens.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Mertens.mertensFirst
+  scope: For real x ≥ 1 the prime sum of log p / p through floor x differs from log x by at most 4. The proof uses
+    factorial induction, both Legendre bounds, the primorial estimate, finite summation by parts with a telescoping
+    reciprocal-square bound, and the floor comparison.

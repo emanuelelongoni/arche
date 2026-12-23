@@ -1,0 +1,65 @@
+id: lin.spectral.square-root.proof-by-eigenspaces
+kind: proof
+cluster: lin-spectral
+status: draft
+title: The two operators have the same eigenspaces
+gist: Squaring does not merge eigenvalues that are not negative.
+body: |-
+  *The idea*
+
+  If $R$ is a positive root, each eigenvector of $R$ for $\rho$ is an eigenvector of $T$ for $\rho^2$. Different numbers $\rho\ge0$ have different squares. So the eigenspaces of $R$ are those of $T$.
+
+  *The argument*
+
+  *Step 1.* There is a positive operator $R$ with $R^2=T$. In an orthonormal basis with $Te_i=\lambda_ie_i$ let $Re_i=\sqrt{\lambda_i}\,e_i$. Here $\lambda_i\ge0$ by [[lin.spectral.positive]]. $R$ is self-adjoint with eigenvalues at least $0$.
+
+  *Step 2.* If $R$ is any positive operator with $R^2=T$, then $\ker(T-\lambda)=\ker(R-\sqrt\lambda)$ for every $\lambda\ge0$. If $Rv=\sqrt\lambda\,v$, then $Tv=R^2v=\lambda v$. Conversely let $Tv=\lambda v$. Write $v=\sum_\rho v_\rho$ with $Rv_\rho=\rho v_\rho$, where $\rho$ runs through the different eigenvalues of $R$, which are at least $0$. Then $\sum_\rho(\rho^2-\lambda)v_\rho=0$. Vectors in different eigenspaces of $R$ are independent, so $v_\rho=0$ whenever $\rho^2\ne\lambda$. Only $\rho=\sqrt\lambda$ remains.
+
+  *Step 3.* There is only one positive root. By the second step every positive root multiplies the vectors of $\ker(T-\lambda)$ by $\sqrt\lambda$. These subspaces span the space, because $T$ has a basis of eigenvectors. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.square-root
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Know that the eigenvalues are not negative.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Split a real space into orthogonal eigenspaces.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Split a complex space into orthogonal eigenspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a positive operator $R$ with $R^2=T$.
+  title: Existence
+- id: s2
+  output: If $R$ is any positive operator with $R^2=T$, then $\ker(T-\lambda)=\ker(R-\sqrt\lambda)$ for every $\lambda\ge0$.
+  title: Eigenspaces of a root
+- id: s3
+  output: There is only one positive root.
+  title: Uniqueness
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is positive.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $R$ is positive.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/SquareRoot.lean
+  declaration: Arche.Lessons.Spectral.SquareRoot.bySpaces
+  scope: The diagonal construction gives a positive root, and comparing coordinates in any root’s eigenbasis proves
+    equality of the eigenspaces at every nonnegative level. Agreement on an eigenbasis of the original operator
+    proves uniqueness.

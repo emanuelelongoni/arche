@@ -1,0 +1,74 @@
+id: nt.q-series.rogers-ramanujan.proof
+kind: proof
+cluster: nt-q-series
+status: draft
+title: Lower a square step by step
+gist: A lemma about symmetric sums lowers the coefficient of a square in the exponent until the sum can be computed.
+body: |-
+  *The idea*
+
+  (Bressoud) Consider $S_N(a,x)=\sum_{m\in\mathbb Z}\frac{x^mq^{am^2}}{(q)_{N-m}(q)_{N+m}}$, where terms with $|m|>N$ are $0$. We want $a=\frac52$ and can compute $a=\frac12$.
+
+  *The argument*
+
+  *Step 1.* For $N\ge|m|$ we have $\displaystyle\sum_{s=|m|}^N\frac{q^{s^2-m^2}}{(q)_{N-s}(q)_{s-m}(q)_{s+m}}=\frac1{(q)_{N-m}(q)_{N+m}}$. Let $m\ge0$, $n=N-m$, $c=2m$ and $s=m+k$. After multiplication by $(q)_n$ the claim is
+  $$\sum_{k=0}^nq^{k(k+c)}\genfrac[]{0pt}{}nk\frac1{(q)_{k+c}}=\frac1{(q)_{n+c}}.$$
+  The right side counts partitions with parts of size at most $n+c$. In the diagram of such a partition take the largest $k$ for which it contains a rectangle with $k$ rows of length $k+c$. To the right of it there is a partition with at most $k$ parts of size at most $n-k$, and below it one with parts of size at most $k+c$. These are arbitrary. Here $k\le n$.
+
+  *Step 2.* $S_N(a,x)=\sum_{s=0}^N\frac{q^{s^2}}{(q)_{N-s}}S_s(a-1,x)$. Insert the first step in the form $\frac{q^{m^2}}{(q)_{N-m}(q)_{N+m}}=\sum_s\frac{q^{s^2}}{(q)_{N-s}(q)_{s-m}(q)_{s+m}}$, and exchange the sums.
+
+  *Step 3.* $S_s(\frac12,-q^{1/2})$ is $1$ for $s=0$ and $0$ for $s\ge1$. $S_s(\frac12,-q^{3/2})$ is $1$ for $s=0$, $-q^{-1}$ for $s=1$ and $0$ for $s\ge2$. For $s=0$ this is clear. With $k=s+m$ and $j=1$ or $j=3$ the exponent $\frac{m^2+jm}2$ is $\frac{k(k-1)}2+k\bigl(\frac{j+1}2-s\bigr)$ plus a number that does not depend on $k$. By (d) of [[comb.partitions.gaussian]] $(q)_{2s}S_s$ is up to a sign and a power of $q$ the product $\prod_{i=0}^{2s-1}\bigl(1-q^{i+(j+1)/2-s}\bigr)$. For $j=1$ and $s\ge1$ the factor for $i=s-1$ is $0$. For $j=3$ and $s\ge2$ the factor for $i=s-2$ is $0$. For $j=3$ and $s=1$ the three terms are
+  $$S_1=\frac{-q^{-1}}{(q)_2}+\frac1{(q)_1^2}-\frac{q^2}{(q)_2}=\frac{-q^{-1}+1+q-q^2}{(1-q)(1-q^2)}=-q^{-1}.$$
+
+  *Step 4.* For all $N\ge0$
+  $$S_N(\tfrac52,-q^{1/2})=\sum_{s=0}^N\frac{q^{s^2}}{(q)_{N-s}(q)_s},\qquad S_N(\tfrac52,-q^{3/2})=\sum_{s=0}^N\frac{q^{s^2+s}}{(q)_{N-s}(q)_s}.$$
+  By the second and the third step $S_s(\frac32,-q^{1/2})=\frac1{(q)_s}$, and $S_s(\frac32,-q^{3/2})=\frac1{(q)_s}-\frac1{(q)_{s-1}}=\frac{q^s}{(q)_s}$ for $s\ge1$. This is also right for $s=0$. Apply the second step once more.
+
+  *Step 5.* The two identities hold. Let $N\to\infty$, so that each coefficient becomes constant, and multiply by $(q)_\infty$. This gives
+  $$\sum_s\frac{q^{s^2}}{(q)_s}=\frac1{(q)_\infty}\sum_{m\in\mathbb Z}(-1)^mq^{(5m^2+m)/2},\qquad\sum_s\frac{q^{s^2+s}}{(q)_s}=\frac1{(q)_\infty}\sum_{m\in\mathbb Z}(-1)^mq^{(5m^2+3m)/2}.$$
+  By the triple product with $q^{5/2}$ for $q$ and with $z=-q^{1/2}$ or $z=-q^{3/2}$ the sums are $\prod_{m\ge1}(1-q^{5m})(1-q^{5m-2})(1-q^{5m-3})$ and $\prod_{m\ge1}(1-q^{5m})(1-q^{5m-1})(1-q^{5m-4})$. Divide by $(q)_\infty$.
+
+  *Step 6.* The statement on partitions follows. Let a partition have $n$ parts, any two of which differ by at least $2$. Subtract $1,3,5,\ldots,2n-1$ from the parts, beginning with the smallest. What is left is an arbitrary partition with at most $n$ parts, and $1+3+\cdots+(2n-1)=n^2$. These are counted by $\frac{q^{n^2}}{(q)_n}$. If the part $1$ does not occur, subtract $2,4,\ldots,2n$ with the sum $n^2+n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.q-series.rogers-ramanujan
+requires:
+- atom: comb.partitions.gaussian
+  capability: apply
+  reason: Compute an alternating sum of finite products.
+- atom: comb.partitions.triple-product
+  capability: apply
+  reason: Turn the sum into a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $N\ge|m|$ we have $\displaystyle\sum_{s=|m|}^N\frac{q^{s^2-m^2}}{(q)_{N-s}(q)_{s-m}(q)_{s+m}}=\frac1{(q)_{N-m}(q)_{N+m}}$.
+  title: Rectangles in a diagram
+- id: s2
+  output: $S_N(a,x)=\sum_{s=0}^N\frac{q^{s^2}}{(q)_{N-s}}S_s(a-1,x)$.
+  title: Lowering the exponent
+  after:
+  - s1
+- id: s3
+  output: $S_s(\frac12,-q^{1/2})$ is $1$ for $s=0$ and $0$ for $s\ge1$.
+  title: The last sum
+- id: s4
+  output: For all $N\ge0$ $S_N(\tfrac52,-q^{1/2})=\sum_{s=0}^N\frac{q^{s^2}}{(q)_{N-s}(q)_s},\qquad S_N(\tfrac52,-q^{3/2})=\sum_{s=0}^N\frac{q^{s^2+s}}{(q)_{N-s}(q)_s}$.
+  title: A finite identity
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The two identities hold.
+  title: The limit
+  after:
+  - s4
+- id: s6
+  output: The statement on partitions follows.
+  title: Partitions

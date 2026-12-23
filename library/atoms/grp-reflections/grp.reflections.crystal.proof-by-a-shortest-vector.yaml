@@ -1,0 +1,48 @@
+id: grp.reflections.crystal.proof-by-a-shortest-vector
+kind: proof
+cluster: grp-reflections
+status: draft
+title: No room for a shorter vector
+gist: If the order were five or more than six, a shortest vector and its images would produce a shorter one.
+body: |-
+  *The idea*
+
+  The ends of the images of a vector under all rotations form a regular polygon. If it has many corners, two neighbouring corners are closer to each other than to the centre.
+
+  *The argument*
+
+  *Step 1.* $L$ contains a vector $v\ne0$ of the least length, and $\rho$ has finite order. Only finitely many points of $L$ lie in a given disc. So there is a shortest vector, and its images under the powers of $\rho$ are finitely many. If $\rho^kv=v$ with $k\ge1$, then $\rho^k=\mathrm{id}$. Let $m$ be the order of $\rho$. The group $\langle\rho\rangle$ has $m$ elements, so it contains the rotation $\sigma$ by $\frac{2\pi}m$.
+
+  *Step 2.* We have $m\le6$. The vector $\sigma v-v$ is in $L$ and has the length $2|v|\sin\frac\pi m$. For $m\ge7$ this is less than $2|v|\sin\frac\pi6=|v|$, and it is not $0$, a contradiction.
+
+  *Step 3.* We have $m\ne5$. For $m=5$ the vector $v+\sigma^2v$ is in $L$ and has the length $2|v|\cos72^\circ$. As $60^\circ<72^\circ<90^\circ$, this is between $0$ and $|v|$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.crystal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $L$ contains a vector $v\ne0$ of the least length, and $\rho$ has finite order.
+  title: A shortest vector
+- id: s2
+  output: We have $m\le6$.
+  title: Orders above six
+  after:
+  - s1
+- id: s3
+  output: We have $m\ne5$.
+  title: The order five
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reflections/Crystal.lean
+  declaration: Arche.Lessons.Reflections.Crystal.byShortest
+  scope: For a unit complex multiplier preserving a lattice given by a real basis, finite discs yield a shortest
+    vector and finite order. The primitive turn and the two squared chord lengths exclude orders above six and order
+    five.

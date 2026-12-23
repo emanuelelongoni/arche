@@ -1,0 +1,37 @@
+id: nt.units.real-quadratic.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Units modulo two
+gist: Whether a unit lies in the smaller ring can be seen modulo two, where there are only one or three units.
+body: |-
+  *The idea*
+
+  For $d\equiv1\pmod4$ we have $\mathbb Z[\sqrt d]=\mathbb Z+2\mathcal O$. So membership depends only on the class modulo $2\mathcal O$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Here $r_1=2$, $r_2=0$ and $\mu=\{1,-1\}$, since $K$ is a subfield of $\mathbb R$. So $\mathcal O^\times=\{\pm\varepsilon^k\}$ by [[nt.units.dirichlet]]. Among $\varepsilon,-\varepsilon,\varepsilon^{-1},-\varepsilon^{-1}$ exactly one is greater than $1$. Take this one. The units greater than $1$ are then $\varepsilon,\varepsilon^2,\ldots$
+
+  *Step 2.* Part (b) holds. If $d\not\equiv1\pmod4$, then $\mathcal O=\mathbb Z[\sqrt d]$. Let $d\equiv1\pmod4$ and $\omega=\frac{1+\sqrt d}2$. Then $\mathbb Z[\sqrt d]=\mathbb Z+2\omega\mathbb Z=\mathbb Z+2\mathcal O$. The ring $\mathcal O/2\mathcal O$ consists of the classes of $0,1,\omega,\omega+1$, and $\omega^2=\omega+\frac{d-1}4$. For $d\equiv1\pmod8$ the products $\omega\cdot\omega=\omega$ and $\omega(\omega+1)=0$ show that $1$ is the only invertible class. So all units are $\equiv1$ and lie in $\mathbb Z[\sqrt d]$. For $d\equiv5\pmod8$ we have $\omega^2=\omega+1$ and $\omega^3=1$, so there are three invertible classes, and they form a group of order $3$. A unit lies in $\mathbb Z[\sqrt d]$ exactly if its class is $1$. So this holds for all units, or $\varepsilon$ has a class of order $3$ and it holds exactly for $\pm\varepsilon^{3k}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: nt.units.real-quadratic
+requires:
+- atom: nt.units.dirichlet
+  capability: apply
+  reason: Obtain one generator up to sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One generator
+- id: s2
+  output: Part (b) holds.
+  title: The smaller ring

@@ -1,0 +1,17 @@
+id: geo.surfaces.compact
+kind: statement
+cluster: geo-surfaces
+status: draft
+title: A closed surface bends somewhere like a sphere
+gist: At the point that is farthest from the origin a closed surface lies inside a sphere, so it is curved at least
+  as much.
+body: Let $M\subseteq\mathbb R^3$ be compact and not empty, and suppose that each point of $M$ has a neighbourhood
+  in $M$ that is the image of a patch. Then $M$ has a point at which the Gauss curvature is positive.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.curvature
+  capability: read
+  reason: Know the principal curvatures.

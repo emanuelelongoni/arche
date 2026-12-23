@@ -1,0 +1,27 @@
+id: nt.padic-analysis.von-staudt
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Denominators and congruences of Bernoulli numbers
+gist: Sums of powers modulo powers of p determine which primes divide the denominators of the Bernoulli numbers
+  and why these numbers repeat modulo p.
+body: |-
+  Let $p$ be a prime and $n\ge2$ even.
+
+  (a) $B_n=\lim_{k\to\infty}p^{-k}\sum_{0\le j<p^k}j^n$ in $\mathbb Q_p$.
+
+  (b) (von Staudt and Clausen) $B_n+\sum\frac1q$ is an integer, where the sum is over the primes $q$ for which $q-1$ divides $n$.
+
+  (c) (Kummer) Let $p$ be odd, $a\ge1$, and let $n'\ge2$ be even with $n'\equiv n\pmod{p^{a-1}(p-1)}$, where $p-1$ does not divide $n$. Then
+  $$(1-p^{n-1})\frac{B_n}n\equiv(1-p^{n'-1})\frac{B_{n'}}{n'}\pmod{p^a\mathbb Z_p}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.bernoulli
+  capability: read
+  reason: Know Bernoulli numbers and sums of powers.
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know how p-adic numbers are defined.

@@ -1,0 +1,50 @@
+id: comb.matroids.tree-packing.proof
+kind: proof
+cluster: comb-matroids
+status: draft
+title: The same matroid k times
+gist: Apply the formula for unions to k copies of the matroid of the graph.
+body: |-
+  *The idea*
+
+  Spanning trees without common edges are a largest possible independent set in the union of $k$ equal matroids.
+
+  *The argument*
+
+  Let $n$ be the number of vertices, $E$ the set of edges and $r_1(Y)=n-c(Y)$ the rank function of the graph. Let $r$ be the rank function of the union of $k$ copies.
+
+  *Step 1.* Part (a) holds. A set without cycles has at most $n-1$ edges, and it has $n-1$ edges only if it is a spanning tree. So there are $k$ such trees exactly if $r(E)=k(n-1)$. By [[comb.matroids.union]] this means for all $Y\subseteq E$
+  $$|E\setminus Y|+k(n-c(Y))\ge k(n-1),\quad\text{that is}\quad|E\setminus Y|\ge k(c(Y)-1).$$
+  Suppose the condition of (a). For given $Y$ take the vertex sets of the components of $Y$ as parts. All edges between different parts are in $E\setminus Y$. So the inequality holds. Conversely let the $k$ trees exist and let the vertices be divided into $p$ parts. As a tree is connected, it has at least $p-1$ edges between different parts.
+
+  *Step 2.* Part (b) holds. The division exists exactly if $r(E)=|E|$, that is, if $|Y|\le k(n-c(Y))$ for all $Y\subseteq E$. Suppose the condition of (b). Let $U_1,\ldots,U_c$ be the vertex sets of the components of $Y$. Then $|Y|\le\sum k(|U_i|-1)=k(n-c)$. Conversely, if the edges are divided into $k$ sets without cycles, each of them has at most $|U|-1$ edges with both ends in $U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.matroids.tree-packing
+requires:
+- atom: comb.matroids.union
+  capability: apply
+  reason: Compute the rank for k equal matroids.
+- atom: comb.matroids.graphic
+  capability: apply
+  reason: Express the rank by the number of components.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Disjoint trees
+- id: s2
+  output: Part (b) holds.
+  title: Covers by forests
+lean:
+  path: lean/Arche/Lessons/Matroids/TreePacking.lean
+  declaration: Arche.Lessons.Matroids.TreePacking.certificate
+  scope: For finite endpoint graphs with a nonempty vertex set, both the spanning tree packing and forest partition
+    criteria follow from union rank and component counts. Partitions are fibres of vertex labels and forests are
+    characterised by edge count plus component count.

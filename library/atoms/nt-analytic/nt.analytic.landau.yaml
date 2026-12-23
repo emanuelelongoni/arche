@@ -1,0 +1,18 @@
+id: nt.analytic.landau
+kind: statement
+cluster: nt-analytic
+status: draft
+title: Landau's lemma
+gist: A series with nonnegative coefficients converges as far to the left as its sum stays holomorphic on the real
+  line.
+body: Let $a_n\ge0$, and let $F(s)=\sum_{n\ge1}\frac{a_n}{n^s}$ converge for all $s$ with $\operatorname{Re}s>1$.
+  Suppose that $F$ has a holomorphic continuation to the half plane $\operatorname{Re}s>0$. Then the series converges
+  for all $s$ with $\operatorname{Re}s>0$, and its sum is this continuation.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know that holomorphic functions are sums of power series.

@@ -1,0 +1,23 @@
+id: nt.ideals.integers
+kind: statement
+cluster: nt-ideals
+status: draft
+title: The integers of a quadratic field
+gist: The integral elements of a quadratic field form a lattice with a simple basis.
+body: |-
+  Let $d\ne0,1$ be an integer that no square greater than $1$ divides, and $K=\mathbb Q(\sqrt d)$. For $\alpha=x+y\sqrt d$ with $x,y\in\mathbb Q$ let $\bar\alpha=x-y\sqrt d$ and $N(\alpha)=\alpha\bar\alpha=x^2-dy^2$. Let $D=d$ if $d\equiv1\pmod4$ and $D=4d$ otherwise, and let $\omega=\frac{D+\sqrt D}2$. The elements of $K$ that are integral over $\mathbb Z$ are those for which $\alpha+\bar\alpha$ and $\alpha\bar\alpha$ are integers, and they form the ring
+  $$\mathcal O=\{a+b\omega:a,b\in\mathbb Z\}.$$
+
+  The number $D$ is the *discriminant* of $K$. For $d\equiv1\pmod4$ one can also take $1$ and $\frac{1+\sqrt d}2$ as a basis, and otherwise $1$ and $\sqrt d$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral
+  capability: read
+  reason: Know what it means to be integral over the integers.
+relations:
+- relation: illuminates
+  target: ring.quadratic.halves
+  reason: It says that no other elements have to be added.

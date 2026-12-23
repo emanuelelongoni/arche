@@ -1,0 +1,45 @@
+id: nt.padic.product-formula.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Reading a factorisation twice
+gist: Each prime power in a number is cancelled by the size at this prime.
+body: |-
+  *The idea*
+
+  The number is, up to its sign, the product of its prime powers. The size at $p$ is the inverse of the power of $p$.
+
+  *The argument*
+
+  *Step 1.* The formula holds for every rational $x\ne0$. Write $x=\pm p_1^{v_1}\cdots p_r^{v_r}$ with different primes $p_i$ and integers $v_i$. Then $|x|_{p_i}=p_i^{-v_i}$, and $|x|_p=1$ for all other primes. So the product of all $|x|_p$ is $p_1^{-v_1}\cdots p_r^{-v_r}=|x|_\infty^{-1}$. $\blacksquare$
+
+  *Remarks*
+
+  The formula depends on the choice $|p|_p=\frac1p$. If one replaces the absolute values by equivalent ones, it fails in general.
+
+  A consequence: an integer $x\ne0$ has $|x|_p\le1$ for all primes, so $|x|_\infty\ge1$. The principle that there is no integer between $0$ and $1$ is contained in the formula.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.product-formula
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The formula holds for every rational $x\ne0$.
+  title: The formula for a factorised number
+hypotheses:
+- hypothesis: $x\ne0$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Padic/ProductFormula.lean
+  declaration: Arche.Lessons.Padic.ProductFormula.formula
+  scope: Factors the absolute numerator and denominator separately, proves every prime outside their combined support
+    contributes one, and evaluates the normalized product over that finite support.

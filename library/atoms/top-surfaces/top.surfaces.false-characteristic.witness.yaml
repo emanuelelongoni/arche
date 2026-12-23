@@ -1,0 +1,29 @@
+id: top.surfaces.false-characteristic.witness
+kind: witness
+cluster: top-surfaces
+status: draft
+title: The Klein bottle
+gist: Changing the direction of one side turns a torus into a different surface with the same numbers.
+body: |-
+  Take the words $aba^{-1}b^{-1}$ and $abab^{-1}$. In both cases all corners are glued to one point. So $V-E+F=1-2+1=0$.
+
+  The first surface is the torus with the group $\mathbb Z^2$. In the second word $a$ occurs twice with the same exponent. So by [[top.surfaces.classification]] the commutator quotient of its group is $\mathbb Z\oplus\mathbb Z/2$. So the surfaces are not homeomorphic. The second one is the *Klein bottle*. By (b) of [[top.surfaces.moves]] $abab^{-1}\sim ccb^{-1}b^{-1}$, so it is $N_2$.
+
+  *What is true*
+
+  Two closed surfaces are homeomorphic if they have the same characteristic and both are orientable or both are not. If the characteristic is odd, the surface is not orientable, and the characteristic is enough.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: top.surfaces.false-characteristic
+requires:
+- atom: top.surfaces.false-characteristic
+  capability: read
+  reason: Test the claim on two words with two letters.
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Compute the commutator quotients.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,39 @@
+id: ana.lebesgue.brunn-minkowski.proof-by-functions
+kind: proof
+cluster: geo-discrete
+status: draft
+title: From an inequality for functions
+gist: After both sets are scaled to volume one, the inequality for functions gives the result at once.
+body: |-
+  *The idea*
+
+  The inequality of Prékopa and Leindler does not depend on the dimension. The exponent $\frac1n$ enters only by the choice of the scale.
+
+  *The argument*
+
+  *Step 1.* If $A',B'$ are compact with $\lambda(A')=\lambda(B')=1$ and $0<t<1$, then $\lambda((1-t)A'+tB')\ge1$. Apply [[geo.discrete.prekopa]] to the functions that are $1$ on $A'$, on $B'$ and on $(1-t)A'+tB'$, and $0$ elsewhere.
+
+  *Step 2.* The inequality of Brunn and Minkowski holds. Let $a=\lambda(A)^{1/n}$ and $b=\lambda(B)^{1/n}$. If $a=0$, $A+B$ contains a translate of $B$, and similarly for $b=0$. Let $a,b>0$, $A'=\frac1aA$, $B'=\frac1bB$ and $t=\frac b{a+b}$. Then $(1-t)A'+tB'=\frac1{a+b}(A+B)$. By the first step $\frac{\lambda(A+B)}{(a+b)^n}\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.brunn-minkowski
+requires:
+- atom: geo.discrete.prekopa
+  capability: apply
+  reason: Compare the volumes of two sets of volume one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A',B'$ are compact with $\lambda(A')=\lambda(B')=1$ and $0<t<1$, then $\lambda((1-t)A'+tB')\ge1$.
+  title: Sets of volume one
+- id: s2
+  output: The inequality of Brunn and Minkowski holds.
+  title: The general case
+  after:
+  - s1

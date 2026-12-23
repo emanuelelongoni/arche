@@ -1,0 +1,18 @@
+id: lin.exterior.permanent
+kind: statement
+cluster: lin-exterior
+status: draft
+title: Counting perfect matchings with the permanent
+gist: Leaving out the signs turns the determinant into a counting device.
+body: |-
+  The *permanent* of an $n$ by $n$ matrix $A$ over a commutative ring is
+  $$\operatorname{per}A=\sum_\sigma a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n},$$
+  the sum over all permutations $\sigma$ of $\{1,\ldots,n\}$. Let $G$ be a finite bipartite graph whose two parts are $\{r_1,\ldots,r_n\}$ and $\{c_1,\ldots,c_n\}$, and let $a_{ij}$ be the number of edges between $r_i$ and $c_j$. A *perfect matching* is a set of edges such that each vertex belongs to exactly one of them. The number of perfect matchings of $G$ is $\operatorname{per}A$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the sum over permutations.

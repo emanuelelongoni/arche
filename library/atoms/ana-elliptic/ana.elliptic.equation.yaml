@@ -1,0 +1,18 @@
+id: ana.elliptic.equation
+kind: statement
+cluster: ana-elliptic
+status: draft
+title: The differential equation
+gist: Weierstrass's function and its derivative satisfy the equation of a cubic curve without singular points.
+body: |-
+  Let $G_k=\sum_{\omega\in\Lambda,\,\omega\ne0}\omega^{-k}$ for $k\ge3$, $g_2=60G_4$ and $g_3=140G_6$. Then
+  $$\wp'(z)^2=4\wp(z)^3-g_2\wp(z)-g_3.$$
+  Let $e_1,e_2,e_3$ be the values of $\wp$ at $\frac{\omega_1}2,\frac{\omega_2}2,\frac{\omega_1+\omega_2}2$. These are three different numbers, and $4x^3-g_2x-g_3=4(x-e_1)(x-e_2)(x-e_3)$. So $g_2^3-27g_3^2\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.weierstrass
+  capability: read
+  reason: Know Weierstrass's function.

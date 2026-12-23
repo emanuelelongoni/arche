@@ -1,0 +1,56 @@
+id: ana.complex.analytic.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Expanding the kernel
+gist: Write the kernel in Cauchy's formula as a geometric series and integrate.
+body: |-
+  *The idea*
+
+  In Cauchy's formula the variable $z$ occurs only in $\frac1{w-z}$. This is a simple function with a geometric series. So $f$ inherits a series.
+
+  *The argument*
+
+  *Step 1.* For $0<r<R$ and $|z-a|<r$ the series with the coefficients $a_k=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{k+1}}\,dw$ converges to $f(z)$. On the circle $\frac{f(w)}{w-z}=\sum_k\frac{f(w)}{(w-a)^{k+1}}(z-a)^k$ converges uniformly. Integrate term by term [[ana.integral.uniform-limit]] and use [[ana.complex.cauchy-formula]].
+
+  *Step 2.* The coefficients do not depend on $r$, and $|a_k|\le\frac M{r^k}$. By [[ana.complex.power-series]] $a_k=\frac{f^{(k)}(a)}{k!}$. So the same series represents $f$ in the whole disc of radius $R$. The circle has the length $2\pi r$, and the integrand is bounded by $\frac M{r^{k+1}}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.analytic
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Express values inside by values on a circle.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Integrate a uniformly convergent series term by term.
+- atom: ana.complex.power-series
+  capability: apply
+  reason: Differentiate a power series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<r<R$ and $|z-a|<r$ the series with the coefficients $a_k=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{k+1}}\,dw$
+    converges to $f(z)$.
+  title: The series
+- id: s2
+  output: The coefficients do not depend on $r$, and $|a_k|\le\frac M{r^k}$.
+  title: Coefficients
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is holomorphic on the disc.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/Analytic.lean
+  declaration: Arche.Lessons.ComplexAnalysis.Analytic.analytic
+  scope: Uniform integration in the formula gives a series on each smaller disc. Repeated differentiation identifies
+    a single coefficient sequence, the circle length gives its bound, and local expansions give all derivatives
+    throughout the open set.

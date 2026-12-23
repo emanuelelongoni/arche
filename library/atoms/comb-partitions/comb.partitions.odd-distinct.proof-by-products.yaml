@@ -1,0 +1,45 @@
+id: comb.partitions.odd-distinct.proof-by-products
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Euler's product
+gist: Both generating functions are infinite products, and one turns into the other by cancelling.
+body: |-
+  *The idea*
+
+  A partition into different parts contains each number once or not at all. This gives the product of $1+X^m$. Write the factor as $\frac{1-X^{2m}}{1-X^m}$.
+
+  *The argument*
+
+  *Step 1.* The numbers of partitions of $n$ into different parts and into odd parts are the coefficients of $X^n$ in
+  $$D=\prod_{m\ge1}(1+X^m)\qquad\text{and}\qquad O=\prod_{m\text{ odd}}\frac1{1-X^m}.$$
+  In $D$ choose from each factor $1$ or $X^m$. In $O$ write the factor as $1+X^m+X^{2m}+\cdots$ and choose the term $X^{jm}$ if the part $m$ occurs $j$ times.
+
+  *Step 2.* We have $D=O$. Let $E=\prod_{m\ge1}(1-X^m)$, which is a unit. Then
+  $$D\cdot E=\prod_{m\ge1}(1+X^m)(1-X^m)=\prod_{m\ge1}(1-X^{2m}).$$
+  So $D$ is the product of all $1-X^{2m}$, divided by the product of all $1-X^m$. The factors with even exponents cancel, and $O$ remains. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.odd-distinct
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers of partitions of $n$ into different parts and into odd parts are the coefficients of $X^n$
+    in $D=\prod_{m\ge1}(1+X^m)\qquad\text{and}\qquad O=\prod_{m\text{ odd}}\frac1{1-X^m}$.
+  title: The two products
+- id: s2
+  output: We have $D=O$.
+  title: They are equal
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Partitions/OddDistinct.lean
+  declaration: Arche.Lessons.Partitions.OddDistinct.products
+  scope: Mathlib’s partition generating functions identify the coefficients of the distinct and odd products. Multiplication
+    by the Euler product and reindexing its even factors establish equality in integer power series.

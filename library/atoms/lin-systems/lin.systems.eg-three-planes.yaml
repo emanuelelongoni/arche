@@ -1,0 +1,55 @@
+id: lin.systems.eg-three-planes
+kind: example
+cluster: lin-systems
+status: draft
+title: Three equations, one of them hidden in the others
+gist: The third equation is the sum of the first two, so the right sides must have the same relation.
+body: |-
+  *The system*
+
+  Let $K$ be any field and let $a,b,c\in K$. Consider
+  $$x+y+z=a,\qquad y-z=b,\qquad x+2y=c.$$
+
+  *When there is a solution*
+
+  The left side of the third equation is the sum of the left sides of the first two. So a solution exists only if $c=a+b$. In the language of [[lin.systems.obstruction]], the row $(1,1,-1)$ gives zero with the matrix, and it gives $a+b-c$ with the right side.
+
+  *All solutions*
+
+  Let $c=a+b$. From the third equation subtract the sum of the first two. Then subtract the second equation from the first. This leaves
+  $$x+2z=a-b,\qquad y-z=b,\qquad 0=0.$$
+  The matrix is now reduced, with pivots at $x$ and $y$, and $z$ is free [[lin.systems.read-off]]. With $z=t$ the solutions are
+  $$(a-b-2t,\ b+t,\ t)\qquad(t\in K).$$
+
+  *What the numbers say*
+
+  There are two pivots, so the rank is $2$, and the solutions of the homogeneous system are the multiples of $(-2,1,1)$, a space of dimension $3-2=1$. In a field with $q$ elements, $q^2$ of the $q^3$ right sides are reached, each by $q$ columns. In characteristic $2$ the coefficient $-2$ is $0$ and the same formulas hold.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.read-off
+  capability: apply
+  reason: Read the solutions from the reduced matrix.
+- atom: lin.systems.obstruction
+  capability: recognise
+  reason: See the condition on the right side as the test by a row.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Find the rank from the number of pivots.
+parts:
+- id: the-system
+  title: The system
+- id: when-there-is-a-solution
+  title: When there is a solution
+- id: all-solutions
+  title: All solutions
+- id: what-the-numbers-say
+  title: What the numbers say
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Planes.lean
+  declaration: Arche.Lessons.LinearSystems.Planes.exampleAll
+  scope: The annihilating row gives compatibility and the two subtractions using the original rows give the complete
+    parametrization. The reduced pivots give rank and nullity, with the homogeneous line, finite counts and characteristic-two
+    specialization.

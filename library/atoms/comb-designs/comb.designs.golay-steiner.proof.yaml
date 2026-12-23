@@ -1,0 +1,47 @@
+id: comb.designs.golay-steiner.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: The nearest code word
+gist: Remove one of five places and look for the code word that is nearest to the other four.
+body: |-
+  *The idea*
+
+  A word of weight $4$ is not a code word, but it has a code word within the distance $3$.
+
+  *The argument*
+
+  *Step 1.* Each set $F$ of five places lies in a word of weight $8$. Remove one place $p\in F$. The other four places of $F$ form a word $w$ of weight $4$ in $\mathbb F_2^{23}$. By [[comb.designs.golay]] a shortened code word $c$ differs from $w$ in at most $3$ places. So $1\le\operatorname{wt}(c)\le7$. The full code word has the weight at least $8$, so $\operatorname{wt}(c)=7$ and the place $p$ belongs to it. As $c$ has the distance $7-4$ from $w$ at least, with equality only if $c$ contains $w$, the full word contains $F$.
+
+  *Step 2.* There is only one such word, and there are $759$ blocks. Two different words of weight $8$ with five common places would differ in at most $6$ places. By [[comb.designs.parameters]] the number of blocks is $\binom{24}5/\binom85=\frac{42504}{56}=759$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.golay-steiner
+requires:
+- atom: comb.designs.golay
+  capability: apply
+  reason: Find the unique near code word.
+- atom: comb.designs.parameters
+  capability: apply
+  reason: Compute the number of blocks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each set $F$ of five places lies in a word of weight $8$.
+  title: Existence
+- id: s2
+  output: There is only one such word, and there are $759$ blocks.
+  title: Uniqueness and number
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Designs/GolaySteiner.lean
+  declaration: Arche.Lessons.Designs.GolaySteiner.steiner
+  scope: Removing one of five positions and applying the punctured covering theorem forces an octad containing all
+    five. Minimum distance gives uniqueness and the design parameter count gives 759 blocks.

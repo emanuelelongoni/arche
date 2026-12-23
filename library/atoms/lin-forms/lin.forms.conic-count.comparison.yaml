@@ -1,0 +1,21 @@
+id: lin.forms.conic-count.comparison
+kind: comparison
+cluster: lin-forms
+status: draft
+title: A sum of signs or a pencil of lines
+gist: One proof counts solutions of x² = u for all u at once, and the other looks at the conic from one of its points.
+body: |-
+  The proof by characters [[lin.forms.conic-count.proof-by-characters]] turns the question into the evaluation of one sum. It carries over to equations with more variables and higher powers, where the sums become harder to evaluate and are estimated instead.
+
+  The proof by lines [[lin.forms.conic-count.proof-by-lines]] explains the numbers. A conic has the same number of points as the set of lines through a point, $s+1$, if one counts its points at infinity. The equation $ax^2+by^2=0$ decides whether two of them lie at infinity. The same construction gives all rational points of a circle from one of them.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.forms.conic-count.proof-by-characters
+- lin.forms.conic-count.proof-by-lines
+requires:
+- atom: lin.forms.conic-count
+  capability: read
+  reason: Know how many points a conic has over a finite field.

@@ -1,0 +1,54 @@
+id: nt.padic-analysis.skolem.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Powers of a matrix as analytic functions
+gist: After passing to a suitable multiple the exponent of the matrix can be a p-adic number, and then the zeros
+  are zeros of a power series.
+body: |-
+  *The idea*
+
+  Between the integers $m$ there is no place for real interpolation without logarithms of negative numbers. In $\mathbb Z_p$ the integers are dense, and $(1+pb)^m$ is a power series in $m$.
+
+  *The argument*
+
+  *Step 1.* There are an odd prime $p$, an integer $N\ge1$ and a matrix $B$ over $\mathbb Z_p$ such that $u_{r+Nm}=\ell\,M^r(1+pB)^mw$, where $M$ is a square matrix, $\ell$ a row and $w$ a column over $\mathbb Z_p$. Let $w=(u_0,\ldots,u_{d-1})^{\mathsf T}$, and let $M$ be the matrix that sends $(u_n,\ldots,u_{n+d-1})$ to $(u_{n+1},\ldots,u_{n+d})$. Then $u_n$ is the first coordinate of $M^nw$, and $\det M=\pm c_d\ne0$. Choose an odd prime $p$ that divides no numerator or denominator of $\det M$ and no denominator of the $c_i$ and the $u_0,\ldots,u_{d-1}$. Modulo $p$ the matrix $M$ is invertible over a finite field. So $M^N$ is the identity modulo $p$ for some $N\ge1$.
+
+  *Step 2.* For each $r$ there is a series $f_r(x)=\sum a_kx^k$ with $a_k\in\mathbb Q_p$, $a_k\to0$, such that $u_{r+Nm}=f_r(m)$ for all $m\ge0$. We have
+  $$u_{r+Nm}=\sum_{k\ge0}\binom mkp^kb_k,\qquad b_k=\ell M^rB^kw\in\mathbb Z_p.$$
+  Here $\binom xkp^k=\frac{p^k}{k!}x(x-1)\cdots(x-k+1)$ is a polynomial whose coefficients have a size at most $\bigl|\frac{p^k}{k!}\bigr|\le p^{-k(p-2)/(p-1)}$, and this tends to $0$, since $p\ge3$. By [[nt.padic-analysis.sums]] the series can be ordered by powers of $x$ for $x\in\mathbb Z_p$.
+
+  *Step 3.* The theorem holds. If $f_r$ has infinitely many zeros $m\ge0$, all its coefficients are $0$ by [[nt.padic-analysis.strassmann]], and $u_{r+Nm}=0$ for all $m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.skolem
+requires:
+- atom: nt.padic-analysis.strassmann
+  capability: apply
+  reason: Bound the number of zeros.
+- atom: nt.padic-analysis.sums
+  capability: apply
+  reason: Rearrange binomial series to power series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are an odd prime $p$, an integer $N\ge1$ and a matrix $B$ over $\mathbb Z_p$ such that $u_{r+Nm}=\ell\,M^r(1+pB)^mw$,
+    where $M$ is a square matrix, $\ell$ a row and $w$ a column over $\mathbb Z_p$.
+  title: Matrices
+- id: s2
+  output: For each $r$ there is a series $f_r(x)=\sum a_kx^k$ with $a_k\in\mathbb Q_p$, $a_k\to0$, such that $u_{r+Nm}=f_r(m)$
+    for all $m\ge0$.
+  title: A power series
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s2

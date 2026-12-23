@@ -1,0 +1,55 @@
+id: grp.solvable.burnside-paqb.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Find a class of prime power size
+gist: An element in the centre of a Sylow subgroup has few conjugates, and Burnside's lemma excludes this in a simple
+  group.
+body: |-
+  *The idea*
+
+  The only obstacle to solvability is a simple group that is not abelian. Such a group would have a class whose size is a power of $p$.
+
+  *The argument*
+
+  *Step 1.* It is enough to show that no simple group that is not abelian has an order $p^cq^d$. Every divisor of such a number is of the same form. So one can apply [[grp.solvable.solvable-orders-reduce-to-simple]] to the set of all these numbers.
+
+  *Step 2.* There is no such group. Suppose $G$ is one. Its centre is a normal subgroup and not all of $G$, so it is $\{e\}$. If $|G|$ were a power of a single prime, the centre would be larger, by [[grp.pgroups.centre-nontrivial]]. So $p\ne q$ and $c,d\ge1$. Let $Q$ be a Sylow $q$-subgroup and $z\ne e$ an element of its centre. The centraliser of $z$ contains $Q$. So the number of conjugates of $z$, which is the index of the centraliser, divides $[G:Q]=p^c$. It is not $1$, since $z$ is not in the centre of $G$. So $G$ has a class of size $p^k$ with $k\ge1$. By [[grp.extensions.prime-power-class]] $G$ is not simple, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.solvable.burnside-paqb
+requires:
+- atom: grp.extensions.prime-power-class
+  capability: apply
+  reason: Exclude simple groups with such a class.
+- atom: grp.solvable.solvable-orders-reduce-to-simple
+  capability: apply
+  reason: Reduce the theorem to simple groups.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a central element in a Sylow subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show that no simple group that is not abelian has an order $p^cq^d$.
+  title: Reduction to simple groups
+- id: s2
+  output: There is no such group.
+  title: No such simple group
+hypotheses:
+- hypothesis: The order has only the prime divisors $p$ and $q$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Characters/Paqb.lean
+  declaration: Arche.Lessons.Characters.Paqb.paqb
+  scope: Inducts on group order among divisors of the two-prime product and rules out the nonabelian simple case
+    using the centre of a Sylow subgroup and the prime-power class lemma proved here. Equal primes and zero exponents
+    are included.

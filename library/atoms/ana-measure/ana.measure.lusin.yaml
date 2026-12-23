@@ -1,0 +1,18 @@
+id: ana.measure.lusin
+kind: statement
+cluster: ana-measure
+status: draft
+title: Lusin's theorem
+gist: Every measurable function becomes continuous if one leaves out a small set.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be a function such that $\{f>t\}$ is a Borel set for every $t$, and let $\varepsilon>0$. Then there is a closed set $F\subseteq\mathbb R$ with $|\mathbb R\setminus F|<\varepsilon$ such that the restriction of $f$ to $F$ is continuous.
+
+  The function $f$ itself need not be continuous at any point of $F$. The function that is $1$ at rational and $0$ at irrational numbers is an example.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.regular
+  capability: read
+  reason: Know the approximation by closed sets.

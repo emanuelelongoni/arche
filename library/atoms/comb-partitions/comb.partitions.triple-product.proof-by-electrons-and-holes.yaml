@@ -1,0 +1,54 @@
+id: comb.partitions.triple-product.proof-by-electrons-and-holes
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Electrons and holes
+gist: A state of infinitely many electrons is described by its charge and by a partition.
+body: |-
+  *The idea*
+
+  Think of energy levels at all odd numbers. In the state of rest all negative levels are occupied and all positive ones are empty. In the general state there are some electrons at positive levels and some holes at negative ones. Such a state can also be described by its total charge and by how far each electron has been lifted.
+
+  *The argument*
+
+  Divide the identity by $\prod(1-q^{2m})$. We have to show
+  $$\prod_{m\ge1}(1+zq^{2m-1})(1+z^{-1}q^{2m-1})=\sum_{n\in\mathbb Z}z^nq^{n^2}\cdot\sum_\lambda q^{2|\lambda|},$$
+  where $\lambda$ runs through all partitions.
+
+  *Step 1.* The left side is the sum of $z^{|E|-|H|}q^{e(E)+e(H)}$ over all pairs of finite sets $E,H$ of positive odd numbers, where $e$ denotes the sum of the elements. Choose from each factor the first or the second term.
+
+  *Step 2.* The pairs $(E,H)$ correspond to the sets $S$ of odd integers that contain only finitely many positive and all but finitely many negative ones. Let $S$ consist of $E$ and of all negative odd numbers $-h$ with $h\notin H$. Call $n=|E|-|H|$ the charge and $e(E)+e(H)$ the energy of $S$.
+
+  *Step 3.* The sets $S$ with the charge $n$ correspond to the partitions $\lambda$, and the energy is $n^2+2|\lambda|$. Write the elements of $S$ in decreasing order $s_1>s_2>\cdots$. For large $i$ all smaller odd numbers belong to $S$, and then $s_i=2n+1-2i$, since the charge is $n$. So $s_i=2n+1-2i+2\lambda_i$ with integers $\lambda_1\ge\lambda_2\ge\cdots$ that are $0$ for large $i$. This is a partition, and every partition occurs. Lifting an electron by one level, from $s$ to $s+2$, raises the energy by $2$: this is clear for $s>0$ and for $s<-1$, and from $s=-1$ to $1$ a hole and an electron of energy $1$ arise. So the energy is $2|\lambda|$ plus the energy for $\lambda=0$. For $\lambda=0$ and $n\ge0$ we have $E=\{1,3,\ldots,2n-1\}$ and $H=\varnothing$, with the energy $n^2$. For $n<0$ we have $E=\varnothing$ and $H=\{1,3,\ldots,2|n|-1\}$, also with the energy $n^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.triple-product
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The left side is the sum of $z^{|E|-|H|}q^{e(E)+e(H)}$ over all pairs of finite sets $E,H$ of positive
+    odd numbers, where $e$ denotes the sum of the elements.
+  title: What the product counts
+- id: s2
+  output: The pairs $(E,H)$ correspond to the sets $S$ of odd integers that contain only finitely many positive
+    and all but finitely many negative ones.
+  title: States as sets
+  after:
+  - s1
+- id: s3
+  output: The sets $S$ with the charge $n$ correspond to the partitions $\lambda$, and the energy is $n^2+2|\lambda|$.
+  title: Charge and partition
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Partitions/TripleProduct.lean
+  declaration: Arche.Lessons.Partitions.TripleProduct.electrons
+  scope: Expands the choices of electrons and holes on finite symmetric windows of odd levels, encoding occupied
+    levels by a Boolean list and displacements by padded rows. The energy is charge squared plus twice the area,
+    and coefficient stabilization replaces an explicit infinite enumeration of occupied levels.

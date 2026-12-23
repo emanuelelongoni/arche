@@ -1,0 +1,54 @@
+id: prob.finite.optional-stopping.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Add up the bets that were made
+gist: The gain at the end is the sum of the gains of all rounds that were played, and each has expectation zero.
+body: |-
+  *The idea*
+
+  Whether round $t+1$ is played is decided before it begins. So each round contributes nothing on average.
+
+  *The argument*
+
+  *Step 1.* Let $B_t$ be the event $\tau>t$; then the sum of $(M_{t+1}-M_t)P$ over $B_t$ is $0$. The event $\tau\le t$ is determined by $X_1,\ldots,X_t$. So $B_t$ is a disjoint union of events of the form $X_1=x_1,\ldots,X_t=x_t$, and for each of them the sum is $0$ by the definition of a martingale.
+
+  *Step 2.* We have $E(M_\tau)=E(M_0)$. For each outcome $M_\tau-M_0$ is the sum of $M_{t+1}-M_t$ over all $t<\tau$. So $E(M_\tau)-E(M_0)$ is the sum over $t$ of the sums from the first step. $\blacksquare$
+
+  *Remarks*
+
+  The bound $\tau\le n$ is needed. A player who doubles the stake after each loss and stops after the first win ends with a gain of $1$ with probability $1$, but the time until then has no bound.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.optional-stopping
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $B_t$ be the event $\tau>t$; then the sum of $(M_{t+1}-M_t)P$ over $B_t$ is $0$.
+  title: One round
+- id: s2
+  output: We have $E(M_\tau)=E(M_0)$.
+  title: The sum of all rounds
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\tau$ is a stopping time.
+  used_in:
+  - s1
+- hypothesis: $M$ is a martingale.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Martingale.lean
+  declaration: Arche.Lessons.FiniteChance.Martingale.stopping
+  scope: The stopped expectation equals the initial expectation for every bounded stopping time. Histories label
+    the observation cells, and the proof sums zero gains on played cells then telescopes without needing adaptedness
+    separately.

@@ -1,0 +1,17 @@
+id: comb.count.inclusion-exclusion
+kind: statement
+cluster: comb-counting
+status: draft
+title: Inclusion and exclusion
+gist: To count what avoids several sets, subtract, add back, and subtract again.
+body: |-
+  Let $X$ be a finite set with subsets $A_1,\ldots,A_n$, where $n\ge0$. For $I\subseteq\{1,\ldots,n\}$ let $A_I$ be the set of all $x\in X$ that lie in $A_i$ for every $i\in I$; in particular $A_\varnothing=X$. The number of elements of $X$ that lie in none of the sets $A_1,\ldots,A_n$ is
+  $$\sum_{I\subseteq\{1,\ldots,n\}}(-1)^{|I|}\,|A_I|.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.even-odd
+  capability: read
+  reason: Know that signs cancel over all subsets.

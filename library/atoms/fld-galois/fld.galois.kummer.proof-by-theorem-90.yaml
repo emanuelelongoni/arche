@@ -1,0 +1,44 @@
+id: fld.galois.kummer.proof-by-theorem-90
+kind: proof
+cluster: fld-galois
+status: draft
+title: A root of unity has norm one
+gist: Hilbert's theorem writes the root of unity as a quotient, and this gives the generator.
+body: |-
+  *The idea*
+
+  We look for $a$ with $\frac{\sigma(a)}a=\zeta$. Theorem 90 says when a given number is such a quotient.
+
+  *The argument*
+
+  *Step 1.* There is $a$ with the required properties. All automorphisms fix $\zeta$, so the norm of $\zeta^{-1}$ is $\zeta^{-n}=1$. By [[fld.galois.theorem-90]] there is $a\ne0$ with $\zeta^{-1}=\frac a{\sigma(a)}$, so $\sigma(a)=\zeta a$. Then $\sigma(a^n)=a^n$, so $a^n\in K$. The images $\zeta^ia$ of $a$ are different for $0\le i<n$. So only the identity fixes $K(a)$, and $L=K(a)$ by [[fld.galois.correspondence]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.kummer
+requires:
+- atom: fld.galois.theorem-90
+  capability: apply
+  reason: Write a number of norm one as a quotient.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Recognise the whole field by its group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $a$ with the required properties.
+  title: The generator
+hypotheses:
+- hypothesis: $\zeta\in K$ has the order $n$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Galois/Kummer.lean
+  declaration: Arche.Lessons.Galois.Kummer.normOne
+  scope: The inverse primitive root has norm one, so Hilbert 90 supplies the required eigenvector. The fixed power
+    and trivial stabilizer give the two conclusions by Galois correspondence.

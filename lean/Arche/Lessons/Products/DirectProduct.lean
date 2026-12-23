@@ -3533,7 +3533,7 @@ private theorem dpEx18PrimeValuation (p q : Nat.Primes) :
   · subst q
     simp
   · have neval : q.val ≠ p.val := fun he => same (Subtype.ext he.symm)
-    simp [same,neval]
+    simp [same,neval.symm]
 
 private theorem dpEx18ProductValuation (p : Nat.Primes) {ι : Type*} (S : Finset ι)
     (f : ι → dpEx18Positive) :

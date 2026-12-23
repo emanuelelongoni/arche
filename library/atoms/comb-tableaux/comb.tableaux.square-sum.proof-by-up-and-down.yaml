@@ -1,0 +1,50 @@
+id: comb.tableaux.square-sum.proof-by-up-and-down
+kind: proof
+cluster: comb-tableaux
+status: draft
+title: Add a box and remove a box
+gist: Two operators on diagrams satisfy the same rule as multiplication by a variable and differentiation.
+body: |-
+  *The idea*
+
+  Let $U$ add a box in all possible ways and $D$ remove one. Then $DU-UD=1$, as for $U=x$ and $D=\frac d{dx}$. There one has $D^nx^n=n!$.
+
+  *The argument*
+
+  Let $V$ be the vector space with all partitions as a basis. Let $U\lambda$ be the sum of all $\mu$ with $\lambda\lessdot\mu$ and $D\lambda$ the sum of all $\mu$ with $\mu\lessdot\lambda$.
+
+  *Step 1.* We have $DU-UD=1$. Let $\mu\ne\lambda$. If one gets from $\lambda$ to $\mu$ by adding one box and removing another one, one also gets there in the other order, and each order is possible in at most one way. So the coefficients of $\mu$ in $DU\lambda$ and $UD\lambda$ are equal. The coefficient of $\lambda$ in $DU\lambda$ is the number of rows in which one can add a box, and in $UD\lambda$ it is the number of rows from which one can remove one. Let $\lambda$ have $r$ different positive parts. One can remove a box from the last row of each part, and add one to the first row of each part or a new row. So the difference is $(r+1)-r=1$.
+
+  *Step 2.* We have $D^nU^n\varnothing=n!\,\varnothing$. By the first step and induction $DU^n=U^nD+nU^{n-1}$. As $D\varnothing=0$, $DU^n\varnothing=n\,U^{n-1}\varnothing$. Repeat this.
+
+  *Step 3.* The coefficient of $\varnothing$ in $D^nU^n\varnothing$ is $\sum(f^\lambda)^2$. The coefficient of $\lambda$ in $U^n\varnothing$ is the number of chains from $\varnothing$ to $\lambda$, so $f^\lambda$. In the same way $D^n\lambda=f^\lambda\,\varnothing$ for each partition $\lambda$ of $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.tableaux.square-sum
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $DU-UD=1$.
+  title: The commutation rule
+- id: s2
+  output: We have $D^nU^n\varnothing=n!\,\varnothing$.
+  title: Down after up
+  after:
+  - s1
+- id: s3
+  output: The coefficient of $\varnothing$ in $D^nU^n\varnothing$ is $\sum(f^\lambda)^2$.
+  title: Count chains
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TableauxAndPaths/UpDown.lean
+  declaration: Arche.Lessons.TableauxAndPaths.UpDown.squareSum
+  scope: Proves the commutation identity on graded incidence coefficients by matching common neighbours and counting
+    distinct positive parts. Iterates on the empty shape using adjointness for the coefficient of the empty shape
+    and identifies the powers with tableau counts by deleting the final box.

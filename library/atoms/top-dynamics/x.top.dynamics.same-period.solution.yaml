@@ -1,0 +1,44 @@
+id: x.top.dynamics.same-period.solution
+kind: solution
+cluster: top-dynamics
+status: draft
+title: Read the period from the rotation number
+gist: The least period is the denominator of the rotation number in lowest terms.
+body: |-
+  *The answer*
+
+  The least period is the denominator of $\rho(F)$ in lowest terms.
+
+  *The argument*
+
+  *Step 1.* Let $x$ have the least period $q$ and $F^q(x)=x+p$; then $p$ and $q$ are coprime. Let $q=eq'$ and $p=ep'$ with $e\ge1$, and let $G=F^{q'}-p'$. Then $G$ is strictly increasing and $G^e(x)=F^q(x)-p=x$. If $G(x)>x$, then $x<G(x)<G^2(x)<\cdots$, and $G^e(x)\ne x$. In the same way $G(x)<x$ is impossible. So $G(x)=x$. So $x$ has a period $q'$, and $e=1$.
+
+  *Step 2.* By [[top.dynamics.rotation-number]] $\rho(F)=\frac pq$. This number does not depend on $x$, and its form in lowest terms is unique. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.top.dynamics.same-period
+requires:
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: Compute the rotation number from a periodic point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x$ have the least period $q$ and $F^q(x)=x+p$; then $p$ and $q$ are coprime.
+  title: Lowest terms
+- id: s2
+  output: By [[top.dynamics.rotation-number]] $\rho(F)=\frac pq$.
+  title: Conclusion
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Dynamics/SamePeriod.lean
+  declaration: Arche.Lessons.Dynamics.SamePeriod.same
+  scope: In lift coordinates a common divisor produces a shorter return by strict monotonicity. The denominator
+    lemma uses the cited rotation-number identity, and uniqueness of the reduced denominator gives equal least periods.

@@ -1,0 +1,46 @@
+id: ana.elliptic.addition.proof-by-poles
+kind: proof
+cluster: ana-elliptic
+status: draft
+title: A function without poles
+gist: For fixed v the difference of the two sides has no poles and vanishes at zero.
+body: |-
+  *The idea*
+
+  Compare the two sides as functions of $u$. It is enough to look at the few points where something may become infinite.
+
+  *The argument*
+
+  Let $v$ be fixed with $2v\notin\Lambda$. The case $2v\in\Lambda$ follows by continuity in $v$. Let $q(u)=\frac{\wp'(u)-\wp'(v)}{\wp(u)-\wp(v)}$ and
+  $$F(u)=\wp(u+v)+\wp(u)+\wp(v)-\frac14q(u)^2.$$
+
+  *Step 1.* $F$ is constant. Poles are possible only at points equivalent to $v$, $-v$ and $0$. At $v$ the denominator of $q$ has a simple zero, since $\wp'(v)\ne0$, and the numerator is $0$. So $F$ has no pole there. Near $-v$ let $h=u+v$. The numerator tends to $-2\wp'(v)$, and the denominator is $-\wp'(v)h+\cdots$. So $q=\frac2h+\cdots$ and $\frac{q^2}4=\frac1{h^2}+\frac ch+\cdots$ with some $c$. So $F$ has at most a simple pole at $-v$. Near $0$
+  $$q(u)=\frac{-\frac2{u^3}-\wp'(v)+O(u)}{\frac1{u^2}-\wp(v)+O(u^2)}=-\frac2u-2\wp(v)u+O(u^2),\qquad\frac{q^2}4=\frac1{u^2}+2\wp(v)+O(u).$$
+  So $F$ has no pole at $0$. An elliptic function with at most one simple pole in a parallelogram has none and is constant, by [[ana.elliptic.liouville]].
+
+  *Step 2.* We have $F=0$. By the expansion above, for $u\to0$
+  $$F(u)=\wp(v)+\frac1{u^2}+\wp(v)-\frac1{u^2}-2\wp(v)+O(u)\to0.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.elliptic.addition
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Conclude that a function with at most one simple pole is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $F$ is constant.
+  title: Possible poles
+- id: s2
+  output: We have $F=0$.
+  title: The value at zero
+  after:
+  - s1

@@ -1,0 +1,59 @@
+id: nt.equidistribution.polynomials.proof-by-a-skew-map
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: The values are an orbit on a torus
+gist: The values of a polynomial are one coordinate of an orbit of a simple map of a torus, and this map has only
+  one invariant mean.
+body: |-
+  *The idea*
+
+  (Furstenberg) Let $X_k=(\mathbb R/\mathbb Z)^k$ and $T(x_1,\ldots,x_k)=(x_1+\alpha,x_2+x_1,\ldots,x_k+x_{k-1})$. By Pascal's rule the last coordinate of $T^nx$ is a polynomial in $n$.
+
+  *The argument*
+
+  Let $\alpha$ be irrational and $\lambda_k$ the product of the lengths on $X_k$. It is preserved by $T$.
+
+  *Step 1.* $T$ is ergodic for $\lambda_k$. Let $f\in L^2(\lambda_k)$ with $f\circ T=f$, and let $\gamma_m$ for $m\in\mathbb Z^k$ be its Fourier coefficients. The function $e^{2\pi im\cdot x}\circ T$ is $e^{2\pi im_1\alpha}e^{2\pi iBm\cdot x}$ with $Bm=(m_1+m_2,m_2+m_3,\ldots,m_{k-1}+m_k,m_k)$. So $|\gamma_{Bm}|=|\gamma_m|$. If some $m_i$ with $i\ge2$ is not $0$, let $i$ be the largest such index. Then the entry of $B^lm$ at the place $i-1$ is $m_{i-1}+lm_i$. So the $B^lm$ are all different, and $\gamma_m=0$, because the sum of all $|\gamma|^2$ is finite. If $m=(m_1,0,\ldots,0)$, then $Bm=m$ and $\gamma_m=e^{2\pi im_1\alpha}\gamma_m$. So $\gamma_m=0$ for $m_1\ne0$. So $f$ is constant.
+
+  *Step 2.* Let $G$ be the set of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every continuous $f$. Then $\lambda_k(G)=1$, and $G$ contains with $x$ all points that differ from $x$ only in the last coordinate. It is enough to consider the functions $e^{2\pi im\cdot x}$, as their linear combinations are dense. There are countably many. So $\lambda_k(G)=1$ by [[ana.ergodic.birkhoff]]. Let $R_t$ add $t$ to the last coordinate. Then $R_tT=TR_t$. So the averages of $f$ along the orbit of $R_tx$ are those of $f\circ R_t$ along the orbit of $x$, and $\int f\circ R_t\,d\lambda_k=\int f\,d\lambda_k$.
+
+  *Step 3.* $\lambda_k$ is the only measure on $X_k$ with total mass $1$ that $T$ preserves. Use induction on $k$. For $k=1$ this is part (c) of [[ana.ergodic.invariant-mean]]. Let $k>1$, and let $\nu$ be such a measure. Its image in $X_{k-1}$ under the projection along the last coordinate is preserved by the map there, so it is $\lambda_{k-1}$. By the second step $G=G'\times\mathbb R/\mathbb Z$ with $\lambda_{k-1}(G')=1$. So $\nu(G)=1$. For continuous $f$ we get by dominated convergence $\int f\,d\nu=\int\frac1N\sum_{n<N}f\circ T^n\,d\nu\to\int f\,d\lambda_k$.
+
+  *Step 4.* The theorem holds for polynomials with an irrational leading coefficient. By the third step and [[ana.ergodic.invariant-mean]] (b) the averages of continuous functions converge along every orbit to the integral. Write $p(n)=\sum_{j=0}^kd_j\binom nj$. Then $d_k=k!\,c_k$ is irrational. Let $\alpha=d_k$ and $x=(d_{k-1},\ldots,d_1,d_0)$. By induction on $n$ and Pascal's rule the last coordinate of $T^nx$ is $p(n)$ modulo $1$. For functions of the last coordinate the averages converge to the integral over $[0,1]$. This is (b) of Weyl's criterion. The general case follows from this one by residue classes: if $c_j$ is the last irrational coefficient and $q$ a common denominator of the later ones, each sequence $p(qm+r)$ is modulo $1$ a polynomial with an irrational leading coefficient. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.polynomials
+requires:
+- atom: ana.ergodic.birkhoff
+  capability: apply
+  reason: Find many points with the right averages.
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: Conclude from the uniqueness of the invariant mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T$ is ergodic for $\lambda_k$.
+  title: The map is ergodic
+- id: s2
+  output: Let $G$ be the set of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every
+    continuous $f$.
+  title: The generic points
+- id: s3
+  output: $\lambda_k$ is the only measure on $X_k$ with total mass $1$ that $T$ preserves.
+  title: Only one invariant measure
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds for polynomials with an irrational leading coefficient.
+  title: Polynomials
+  after:
+  - s3

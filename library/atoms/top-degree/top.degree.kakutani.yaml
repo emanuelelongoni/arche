@@ -1,0 +1,20 @@
+id: top.degree.kakutani
+kind: statement
+cluster: top-degree
+status: draft
+title: Kakutani's fixed point theorem
+gist: If each point is assigned a convex set in a closed way, some point belongs to its own set.
+body: Let $K\subseteq\mathbb R^n$ be nonempty, compact and convex. For each $x\in K$ let $F(x)\subseteq K$ be nonempty
+  and convex, and suppose that $\{(x,y):x\in K,y\in F(x)\}$ is closed. Then there is $x\in K$ with $x\in F(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.brouwer
+  capability: read
+  reason: Know the theorem for ordinary maps.
+relations:
+- relation: generalises
+  target: top.simplicial.brouwer
+  reason: An ordinary map is the case of sets with one element.

@@ -1,0 +1,33 @@
+id: top.coverings.false-local-homeomorphism.witness
+kind: witness
+cluster: top-coverings
+status: draft
+title: Wind an open interval twice around the circle
+gist: An open interval that covers one point of the circle once and all others twice is not a covering.
+body: |-
+  Let $p:(0,2)\to S^1$, $p(t)=e^{2\pi it}$. It is continuous and surjective, and it maps every short open interval homeomorphically onto an open arc. The fibre over $1$ is $\{1\}$, with one element. The fibre over $-1$ is $\{\frac12,\frac32\}$. As the circle is connected, $p$ is not a covering by [[top.coverings.sheets]].
+
+  *What is true*
+
+  If moreover $E$ is compact and $E$ and $X$ are Hausdorff spaces, such a map is a covering. In the example a path on the circle that begins at $-1$ and goes around clockwise cannot be lifted with the start $\frac12$: the lift would have to leave the interval at $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: top.coverings.false-local-homeomorphism
+requires:
+- atom: top.coverings.false-local-homeomorphism
+  capability: read
+  reason: Test the claim on maps to the circle.
+- atom: top.coverings.sheets
+  capability: apply
+  reason: Compare the sizes of two fibres.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Coverings/FalseLocal.lean
+  declaration: Arche.Lessons.Coverings.FalseLocal.witness
+  scope: The restricted exponential is a surjective local homeomorphism with fibres {1} and {1/2, 3/2} over 1 and
+    −1, ruling out a covering by connectedness. The short-arc and clockwise obstruction lemmas are included, but
+    the false compactness remark is excluded.

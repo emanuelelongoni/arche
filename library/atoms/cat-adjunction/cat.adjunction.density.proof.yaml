@@ -1,0 +1,45 @@
+id: cat.adjunction.density.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: A cocone is a natural transformation
+gist: A family of arrows out of the representable functors assigns to each element of P an element of Q, and compatibility
+  is naturality.
+body: |-
+  *The idea*
+
+  To give an arrow $y(c)\to Q$ is to give an element of $Q(c)$. So a cocone to $Q$ is a rule that sends each $x\in P(c)$ to an element of $Q(c)$.
+
+  *The argument*
+
+  *Step 1.* The arrows $\hat x$ form a cocone. Let $f:(c,x)\to(c',x')$ be an arrow between elements. The composition of $y(f):y(c)\to y(c')$ and $\hat x'$ sends $1_c$ to $x'f=x$. So it is $\hat x$.
+
+  *Step 2.* Every cocone factors through $P$ in exactly one way. Let $q_{(c,x)}:y(c)\to Q$ be a cocone, and let $\alpha_c(x)\in Q(c)$ be the element $q_{(c,x)}(1_c)$ that belongs to $q_{(c,x)}$. For $f:c\to c'$ and $x'\in P(c')$ the cocone condition for the arrow $f:(c,x'f)\to(c',x')$ says $\alpha_c(x'f)=\alpha_{c'}(x')f$. So $\alpha:P\to Q$ is a natural transformation. And $\alpha\hat x=q_{(c,x)}$, because both send $1_c$ to $\alpha_c(x)$. This equation also determines $\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.density
+requires:
+- atom: cat.yoneda.core
+  capability: apply
+  reason: Replace arrows by elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The arrows $\hat x$ form a cocone.
+  title: The given arrows form a cocone
+- id: s2
+  output: Every cocone factors through $P$ in exactly one way.
+  title: Every cocone factors
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Adjunctions/DensityTheorem.lean
+  declaration: Arche.Lessons.Adjunctions.DensityTheorem.density
+  scope: The Yoneda arrows form a colimit cocone over the opposite of the presheaf's Mathlib category of elements.
+    Evaluation at identities gives the natural factorisation and proves uniqueness.

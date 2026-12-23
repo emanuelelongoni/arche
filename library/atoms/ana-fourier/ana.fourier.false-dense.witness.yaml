@@ -1,0 +1,32 @@
+id: ana.fourier.false-dense.witness
+kind: witness
+cluster: ana-fourier
+status: draft
+title: Logarithms move too slowly
+gist: The logarithms of the integers come everywhere, but they stay in each interval for longer and longer.
+body: |-
+  Let $x_k=\log_{10}k$. The sequence tends to infinity, and its steps $\log_{10}\frac{k+1}k$ tend to $0$. So it enters every interval modulo $1$, and the $\{x_k\}$ are dense.
+
+  Now consider $a=0$ and $b=\log_{10}2$. We have $0\le\{x_k\}<b$ exactly if the first decimal digit of $k$ is $1$. Among the numbers up to $2\cdot10^m-1$ at least $10^m$ begin with $1$, which is more than half. Among the numbers up to $10^m-1$ only one ninth do. So the share has no limit.
+
+  *What is true*
+
+  An equidistributed sequence is dense, because each interval of positive length has a positive share. For the converse one has to control how often each interval is visited, and Weyl's criterion [[ana.fourier.weyl]] does this.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.fourier.false-dense
+requires:
+- atom: ana.fourier.false-dense
+  capability: read
+  reason: Test the claim on the logarithms of whole numbers.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/FourierSeries/FirstDigit.lean
+  declaration: Arche.Lessons.FourierSeries.FirstDigit.witness
+  scope: Proves density of fractional decimal logarithms by unbounded growth and vanishing steps, and divergence
+    of the leading-one share by counting complete and partial decades. Also proves that equidistribution implies
+    density, expressed by meeting every open subinterval.

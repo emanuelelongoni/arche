@@ -1,0 +1,59 @@
+id: fld.galois.cyclotomic.proof
+kind: proof
+cluster: fld-galois
+status: draft
+title: Look modulo a prime
+gist: If a root and its p-th power belonged to different factors, the polynomial would have a double root modulo
+  p.
+body: |-
+  *The idea*
+
+  This is Dedekind's proof. The polynomial $x^n-1$ has no multiple roots modulo a prime $p$ that does not divide $n$. And modulo $p$ we have $g(x^p)=g(x)^p$.
+
+  *The argument*
+
+  Let $f$ be the minimal polynomial of $\zeta$. It divides $x^n-1$. By [[ring.content.gauss]] $x^n-1=fh$, where $f$ and $h$ have integer coefficients and the leading coefficient $1$.
+
+  *Step 1.* If $\omega$ is a root of $f$ and $p$ is a prime that does not divide $n$, then $\omega^p$ is a root of $f$. Otherwise $\omega^p$ is a root of $h$, so $\omega$ is a root of $h(x^p)$. As $f$ is the minimal polynomial of $\omega$, it divides $h(x^p)$, and the quotient has integer coefficients. Reduce modulo $p$. Then $\bar f$ divides $\bar h(x^p)=\bar h(x)^p$. So $\bar f$ and $\bar h$ have a common factor, and $x^n-1=\bar f\,\bar h$ has a multiple root in some extension of the field with $p$ elements. But every root of the derivative $nx^{n-1}$ is $0$, and $0$ is not a root of $x^n-1$, a contradiction.
+
+  *Step 2.* $f=\Phi_n$. Let $k$ be coprime to $n$, and write $k$ as a product of primes, none of which divides $n$. Apply the first step several times. So $\zeta^k$ is a root of $f$. Conversely every root of $f$ has the same order as $\zeta$: if $\omega^d=1$, then $f$ divides $x^d-1$, and $\zeta^d=1$. So the roots of $f$ are exactly the $\zeta^k$ with $k$ coprime to $n$. They are simple roots.
+
+  *Step 3.* The claims on the extension hold. All roots are powers of $\zeta$, so $\mathbb Q(\zeta)$ is the splitting field of $\Phi_n$. By [[fld.galois.equivalent]] it is Galois with $\varphi(n)$ automorphisms. An automorphism is determined by the image $\zeta^k$ of $\zeta$, so all of these occur. If $\sigma(\zeta)=\zeta^k$ and $\tau(\zeta)=\zeta^l$, then $\sigma\tau(\zeta)=\zeta^{kl}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.cyclotomic
+requires:
+- atom: ring.content.gauss
+  capability: apply
+  reason: Factor integer polynomials into integer polynomials.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a Galois extension and its order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\omega$ is a root of $f$ and $p$ is a prime that does not divide $n$, then $\omega^p$ is a root of
+    $f$.
+  title: Powers with a prime exponent
+- id: s2
+  output: $f=\Phi_n$.
+  title: All primitive roots
+  after:
+  - s1
+- id: s3
+  output: The claims on the extension hold.
+  title: The group
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Galois/Cyclotomic.lean
+  declaration: Arche.Lessons.Galois.Cyclotomic.cyclotomicField
+  scope: Dedekind reduction excludes a repeated factor modulo each good prime, then prime induction and primitive-root
+    counting identify the minimal polynomial. The splitting field and degree give bijectivity of the multiplicative
+    exponent map.

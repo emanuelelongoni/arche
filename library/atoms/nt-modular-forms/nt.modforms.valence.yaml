@@ -1,0 +1,19 @@
+id: nt.modforms.valence
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: The number of zeros
+gist: The weight of a modular form tells how many zeros it has, if the zeros at two special points are counted as
+  fractions.
+body: |-
+  Let $f\ne0$ be a modular form of weight $k$. Let $v_z(f)$ be the order of its zero at $z\in\mathbb H$ and $v_\infty(f)$ the smallest $n$ for which the coefficient of $q^n$ is not $0$. Let $e_z$ be $2$ for the orbit of $i$, $3$ for the orbit of $e^{2\pi i/3}$ and $1$ otherwise. Then
+  $$v_\infty(f)+\sum_z\frac{v_z(f)}{e_z}=\frac k{12},$$
+  where $z$ runs through one point from each orbit of $SL_2(\mathbb Z)$ in $\mathbb H$. Only finitely many members are not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.j
+  capability: read
+  reason: Know the orders of the zeros of j.

@@ -1,0 +1,41 @@
+id: x.comb.ramsey.triangle-darts.solution
+kind: solution
+cluster: comb-ramsey
+status: draft
+title: Four small triangles
+gist: Cut the triangle into four parts in which no distance is larger than one.
+body: |-
+  *The answer*
+
+  Divide the triangle into four equilateral triangles with sides of length $1$.
+
+  *The argument*
+
+  *Step 1.* Two of the points have a distance of at most $1$. The midpoints of the sides are the corners of the four small triangles. By [[comb.ramsey.pigeonhole]] two of the five points lie in the same small triangle, where a boundary point is assigned to one of its triangles. Two points of a triangle are never farther apart than its longest side, which is $1$ here. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.ramsey.triangle-darts
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Find two points in the same part.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two of the points have a distance of at most $1$.
+  title: Two points in one part
+hypotheses:
+- hypothesis: There are five points.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Ramsey/Pigeonhole.lean
+  declaration: Arche.Lessons.Ramsey.Pigeonhole.darts
+  scope: Assigns boundary ties in the four midpoint regions and proves the unit diameter bound in coordinates along
+    two unit axes at 60 degrees. The coordinate model is used directly without a change-of-frame theorem.

@@ -141,7 +141,7 @@ theorem directExercise (ip : Irreducible p) (iq : Irreducible q) (s : (p*q).reve
     · rw [revAt_le h]
       interval_cases i <;> simp [f, coeff_one]
     rw [revAt_eq_self_of_lt (by omega)]
-    simp [f, coeff_X, coeff_one, show 1 ≠ i by omega, show i ≠ 0 by omega]
+    simp [f, coeff_X, coeff_one, show i ≠ 1 by omega, show i ≠ 0 by omega]
   change Irreducible f ∧ f.reverse = 1 - X ∧ f = C (-1) * f.reverse ∧
     f*f = X^2 - 2*X + 1 ∧ (f*f).reverse = f*f
   refine ⟨irreducible_of_degree_eq_one (by unfold f; compute_degree!),rev,?_,?_,?_⟩

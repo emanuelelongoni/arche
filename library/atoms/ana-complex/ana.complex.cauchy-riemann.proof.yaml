@@ -1,0 +1,49 @@
+id: ana.complex.cauchy-riemann.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Which matrices are multiplications
+gist: Multiplication by a complex number is a special kind of real 2 by 2 matrix.
+body: |-
+  *The idea*
+
+  Both notions of a derivative describe the same linear approximation. The complex one demands in addition that the linear map is the multiplication by a complex number.
+
+  *The argument*
+
+  *Step 1.* The matrix $\begin{pmatrix}p&q\\r&s\end{pmatrix}$ describes the multiplication by a complex number if and only if $p=s$ and $q=-r$, and then the number is $p+ir$. The multiplication by $p+ir$ sends $1$ to $p+ir$ and $i$ to $-r+ip$. These are the columns of the matrix.
+
+  *Step 2.* The claim holds. The number $c$ is the complex derivative at $z$ if and only if $f(z+h)=f(z)+ch+\rho(h)$ with $\frac{|\rho(h)|}{|h|}\to0$. So $f'(z)$ exists exactly when $f$ is differentiable as a map of the plane and its derivative is the multiplication by some $c$. Its matrix has the columns $\bigl(\frac{\partial u}{\partial x},\frac{\partial v}{\partial x}\bigr)$ and $\bigl(\frac{\partial u}{\partial y},\frac{\partial v}{\partial y}\bigr)$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.cauchy-riemann
+requires:
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Write the linear approximation as a matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $\begin{pmatrix}p&q\\r&s\end{pmatrix}$ describes the multiplication by a complex number if
+    and only if $p=s$ and $q=-r$, and then the number is $p+ir$.
+  title: Real linear maps and complex numbers
+- id: s2
+  output: The claim holds.
+  title: The derivative
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is differentiable at $z$ as a map of the plane, for one direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ComplexAnalysis/CauchyRiemann.lean
+  declaration: Arche.Lessons.ComplexAnalysis.CauchyRiemann.cauchyRiemann
+  scope: The two columns of the real differential characterize complex multiplication and give the derivative. Partial
+    derivatives are expressed as entries on 1 and i, with the open domain implicit in the pointwise statement.

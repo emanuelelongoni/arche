@@ -1,0 +1,20 @@
+id: logic.complexity.np
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Problems whose solutions can be checked
+gist: A problem belongs to NP if each positive answer has a short proof that can be checked quickly.
+body: |-
+  $\mathbf{NP}$ is the set of all problems $L$ for which there are a problem $R\in\mathbf P$ of pairs of words and constants $C,k$ such that for all $x$
+  $$x\in L\iff\text{there is a word }w\text{ with }|w|\le C(|x|+1)^k\text{ and }(x,w)\in R.$$
+  Such a $w$ is called a *certificate* for $x$. Equivalently, $L$ is accepted by a nondeterministic machine in polynomial time: the machine guesses $w$ and checks it, and conversely the list of the choices of an accepting computation is a certificate.
+
+  A *reduction* of $L$ to $L'$ is a function $g$ on words that can be computed in polynomial time with $x\in L\iff g(x)\in L'$. One writes $L\le L'$. A problem $L'\in\mathbf{NP}$ is *NP-complete* if $L\le L'$ for all $L\in\mathbf{NP}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know the class P.

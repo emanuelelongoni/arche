@@ -1,0 +1,28 @@
+id: grp.reflections.length
+kind: statement
+cluster: grp-reflections
+status: draft
+title: Length, deletion and exchange
+gist: The number of simple reflections that an element needs is the number of positive roots that it makes negative.
+body: |-
+  Let $W$ be a finite reflection group with simple roots $\Delta$. For $w\in W$ let $\ell(w)$ be the least number $k$ such that $w$ is a product of $k$ simple reflections. Such a product with $k=\ell(w)$ factors is called *reduced*. Let $n(w)$ be the number of positive roots $\beta$ for which $w\beta$ is negative.
+
+  (a) (Deletion) If $w=s_1\cdots s_k$ with simple reflections and $n(w)<k$, then there are $i<j$ such that $w$ is also the product without the factors $s_i$ and $s_j$.
+
+  (b) $\ell(w)=n(w)$. In particular only $e$ sends all positive roots to positive roots.
+
+  (c) For $\alpha\in\Delta$ we have $\ell(ws_\alpha)=\ell(w)+1$ if $w\alpha$ is positive, and $\ell(ws_\alpha)=\ell(w)-1$ if $w\alpha$ is negative.
+
+  (d) (Exchange) Let $s_1\cdots s_k$ be a reduced product for $w$ and $\alpha\in\Delta$ with $\ell(ws_\alpha)<\ell(w)$. Then $ws_\alpha$ is the product of $s_1,\ldots,s_k$ without one factor $s_i$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.simple-roots
+  capability: read
+  reason: Know simple reflections.
+relations:
+- relation: generalises
+  target: grp.permutations.adjacent-length-is-inversions
+  reason: The case of permutations.

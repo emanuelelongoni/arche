@@ -1,0 +1,57 @@
+id: ana.deriv.chain.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Inserting one approximation into the other
+gist: The errors of the two approximations remain small after they are combined.
+body: |-
+  *The idea*
+
+  Write $g(x+h)=g(x)+k$ with $k=g'(x)h+$ a small error, and then $f(g(x)+k)=f(g(x))+f'(g(x))k+$ a small error. No division by $k$ is needed, so it does not matter if $k=0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $y=g(x)$ and $f(y+k)=f(y)+f'(y)k+k\,\rho(k)$, where $\rho(0)=0$ and $\rho(k)\to0$ as $k\to0$. For $h\ne0$ put $k=g(x+h)-g(x)$. Then
+  $$\frac{f(g(x+h))-f(g(x))}h=\bigl(f'(y)+\rho(k)\bigr)\frac kh.$$
+  As $h\to0$, $\frac kh\to g'(x)$ and $k\to0$, so $\rho(k)\to0$. The right side tends to $f'(y)g'(x)$.
+
+  *Step 2.* Part (b) holds. We have
+  $$\frac{f(x+h)g(x+h)-f(x)g(x)}h=\frac{f(x+h)-f(x)}hg(x+h)+f(x)\frac{g(x+h)-g(x)}h,$$
+  and $g(x+h)\to g(x)$, because $g$ is continuous at $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.chain
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Write both functions with a small error.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The chain rule
+- id: s2
+  output: Part (b) holds.
+  title: The product rule
+hypotheses:
+- hypothesis: $g$ is differentiable at $x$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is differentiable at $g(x)$, in part (a).
+  used_in:
+  - s1
+- hypothesis: $f$ is differentiable at $x$, in part (b).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/Rules.lean
+  declaration: Arche.Lessons.Derivatives.Rules.chain
+  scope: The extended outer slope equals the derivative at a zero increment and the ordinary quotient elsewhere.
+    The companion product theorem splits the product increment, with both rules allowing one-sided derivatives.

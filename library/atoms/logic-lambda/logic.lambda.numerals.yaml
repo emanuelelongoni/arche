@@ -1,0 +1,19 @@
+id: logic.lambda.numerals
+kind: statement
+cluster: logic-lambda
+status: draft
+title: All computable functions are terms
+gist: A number is the instruction to do something that often, and with fixed points every computation can be written
+  as a term.
+body: |-
+  For $n\ge0$ let $c_n=\lambda fx.f(f(\cdots(fx)\cdots))$ with $n$ letters $f$ in front of $x$. For every computable partial function $\varphi:\mathbb N^k\rightharpoonup\mathbb N$ there is a closed term $F$ such that
+  $$F\,c_{n_1}\cdots c_{n_k}=_\beta c_{\varphi(n_1,\ldots,n_k)}$$
+  for all $(n_1,\ldots,n_k)$ in the domain of $\varphi$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.fixed-point
+  capability: read
+  reason: Know how to solve an equation for a term.

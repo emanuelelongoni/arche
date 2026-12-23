@@ -1,0 +1,21 @@
+id: comb.algebraic.lines.comparison
+kind: comparison
+cluster: comb-algebraic
+status: draft
+title: Rank or fractions
+gist: One proof sees a matrix of full rank, and the other needs only addition.
+body: |-
+  The proof by Fisher's inequality [[comb.algebraic.lines.proof-by-fishers-inequality]] works for any system in which two points have the same number $\lambda\ge1$ of blocks in common. This is the case that interests statisticians, who plan experiments in blocks.
+
+  The proof by counting [[comb.algebraic.lines.proof-by-counting]] uses that $\lambda=1$. In return, it shows more about equality: if $b=n$, then $r_x=k_\ell$ whenever $x\notin\ell$. From this one can deduce that the points and lines form a projective plane, or that all points but one lie on one line.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- comb.algebraic.lines.proof-by-fishers-inequality
+- comb.algebraic.lines.proof-by-counting
+requires:
+- atom: comb.algebraic.lines
+  capability: read
+  reason: Know the claim on points and lines.

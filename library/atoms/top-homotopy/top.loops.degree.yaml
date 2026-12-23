@@ -1,0 +1,22 @@
+id: top.loops.degree
+kind: definition
+cluster: top-homotopy
+status: draft
+title: The degree of a map of the circle
+gist: The degree counts how often the image runs around the circle.
+body: |-
+  Let $e(t)=e^{2\pi it}$. For a loop $\alpha:[0,1]\to S^1$ let $\widetilde\alpha$ be a lift. The number
+  $$\deg\alpha=\widetilde\alpha(1)-\widetilde\alpha(0)$$
+  is an integer, because $e(\widetilde\alpha(1))=e(\widetilde\alpha(0))$. It does not depend on the lift, because two lifts differ by a constant.
+
+  For a continuous map $f:S^1\to S^1$ let $\deg f$ be the degree of the loop $s\mapsto f(e(s))$. For $f(z)=z^n$ with $n\in\mathbb Z$ the lift is $s\mapsto ns$, so $\deg f=n$.
+
+  If $f$ and $g$ are two maps $S^1\to S^1$, lifts can be added. So $\deg(fg)=\deg f+\deg g$ for the product $(fg)(z)=f(z)g(z)$, and $\deg\overline f=-\deg f$ for the complex conjugate.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.path-lifting
+  capability: read
+  reason: Know the lift of a path.

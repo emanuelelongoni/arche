@@ -1,0 +1,24 @@
+id: ana.optimisation.weights
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Learning from experts
+gist: Who gives each expert a weight and lowers it after each loss, does almost as well as the best expert.
+body: |-
+  There are $n\ge2$ experts. In round $t=1,\ldots,T$ one chooses a probability $p_t$ on the experts and then learns the losses $\ell_t(1),\ldots,\ell_t(n)\in[0,1]$. The own loss is $\langle p_t,\ell_t\rangle=\sum_ip_t(i)\ell_t(i)$. Let $0<\eta$ and let $p_t(i)$ be proportional to $\exp\bigl(-\eta\sum_{s<t}\ell_s(i)\bigr)$. Then for every expert $i$
+  $$\sum_{t=1}^T\langle p_t,\ell_t\rangle\le\sum_{t=1}^T\ell_t(i)+\frac{\ln n}\eta+\frac{\eta T}2.$$
+  For $\eta=\sqrt{\frac{2\ln n}T}$ the additional loss is at most $\sqrt{2T\ln n}$.
+
+  So for a real matrix $M$ with entries in $[0,1]$ we have $\min_p\max_jp^{\mathsf T}Me_j=\max_q\min_ie_i^{\mathsf T}Mq$, where $p$ and $q$ run through the probabilities on the rows and the columns.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: read
+  reason: Know the inequality between a number and its exponential.
+relations:
+- relation: illuminates
+  target: geo.convex.minimax
+  reason: The bound gives a proof of the minimax theorem that also computes the value.

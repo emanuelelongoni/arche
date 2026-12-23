@@ -1,0 +1,18 @@
+id: comb.order.sperner
+kind: statement
+cluster: comb-order
+status: draft
+title: Sperner's theorem
+gist: If no set contains another, there are at most as many sets as there are of middle size.
+body: |-
+  Let $n\ge0$, and let $\mathcal F$ be a family of subsets of $\{1,\ldots,n\}$ such that no member of $\mathcal F$ contains another one. Then
+  $$|\mathcal F|\le\binom n{\lfloor n/2\rfloor}.$$
+  Equality holds for the family of all subsets with $\lfloor n/2\rfloor$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know the numbers of subsets.

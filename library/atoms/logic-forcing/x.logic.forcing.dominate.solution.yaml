@@ -1,0 +1,42 @@
+id: x.logic.forcing.dominate.solution
+kind: solution
+cluster: logic-forcing
+status: draft
+title: Finite beginnings with finitely many promises
+gist: A condition consists of a finite beginning of the function and finitely many functions that must be exceeded
+  from now on.
+body: |-
+  *The answer*
+
+  One uses conditions $(s,E)$, where $s$ is a finite beginning of $g$ and $E$ is a finite set of functions that $g$ must reach from now on.
+
+  *The argument*
+
+  *Step 1.* For $F=\{f_1,f_2,\ldots\}$ let $g(n)=\max(f_1(n),\ldots,f_n(n))$ for $n\ge1$ and $g(0)=0$. Then $g(n)\ge f_k(n)$ for $n\ge k$.
+
+  *Step 2.* Let $P$ be the set of the pairs $(s,E)$ with a finite sequence $s=(s_0,\ldots,s_{m-1})$ in $\mathbb N$ and a finite $E\subseteq F$. Let $(s',E')\le(s,E)$ if $s'$ continues $s$, $E\subseteq E'$, and $s'_n\ge f(n)$ for all $f\in E$ and all places $n$ of $s'$ that are not places of $s$. This is a partial order with the ccc. Conditions with the same $s$ are compatible, and there are countably many $s$.
+
+  *Step 3.* The function exists. For $m\in\mathbb N$ the set of the $(s,E)$ in which $s$ has at least $m$ places is dense, since one can continue $s$ by numbers that are large enough for the finitely many $f\in E$. For $f\in F$ the set of the $(s,E)$ with $f\in E$ is dense. Let $G$ be a filter that meets all these sets, and $g$ the union of the $s$ with $(s,E)\in G$. For $f\in F$ let $(s,E)\in G$ with $f\in E$. If $n$ is not a place of $s$, there is $(s',E')\in G$ below $(s,E)$ with the place $n$, so $g(n)\ge f(n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.logic.forcing.dominate
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $F=\{f_1,f_2,\ldots\}$ let $g(n)=\max(f_1(n),\ldots,f_n(n))$ for $n\ge1$ and $g(0)=0$.
+  title: Countably many functions
+- id: s2
+  output: Let $P$ be the set of the pairs $(s,E)$ with a finite sequence $s=(s_0,\ldots,s_{m-1})$ in $\mathbb N$
+    and a finite $E\subseteq F$.
+  title: The order
+- id: s3
+  output: The function exists.
+  title: The function
+  after:
+  - s2

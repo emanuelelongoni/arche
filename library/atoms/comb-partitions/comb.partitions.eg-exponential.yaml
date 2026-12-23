@@ -1,0 +1,39 @@
+id: comb.partitions.eg-exponential
+kind: example
+cluster: comb-partitions
+status: draft
+title: Set partitions, involutions and connected graphs
+gist: Three countings follow from the exponential formula by choosing the numbers for the blocks.
+body: |-
+  *Set partitions*
+
+  Let $c_n=1$ for all $n\ge1$. Then $a_n$ is the number of ways to divide $n$ objects into blocks. So $\sum a_n\frac{X^n}{n!}=\exp(e^X-1)$. The first values are $1,1,2,5,15$.
+
+  *Involutions*
+
+  Let $c_1=c_2=1$ and $c_n=0$ for $n\ge3$. A permutation that is its own inverse divides the set into fixed points and pairs. So the number $a_n$ of these permutations satisfies $\sum a_n\frac{X^n}{n!}=\exp\bigl(X+\frac{X^2}2\bigr)$. The derivative of the right side is $(1+X)$ times it. So $a_{n+1}=a_n+na_{n-1}$, which gives $1,1,2,4,10,26$.
+
+  *Connected graphs*
+
+  There are $2^{n(n-1)/2}$ graphs with the vertices $1,\ldots,n$, and each consists of its connected components. So the numbers $c_n$ of connected graphs satisfy $\sum c_n\frac{X^n}{n!}=\log\sum_{n\ge0}2^{n(n-1)/2}\frac{X^n}{n!}$. For $n=3$ this means $8=c_3+3c_2c_1+c_1^3=c_3+4$, so $c_3=4$: the triangle and three paths.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.exponential
+  capability: read
+  reason: Know the formula for structures made of blocks.
+parts:
+- id: set-partitions
+  title: Set partitions
+- id: involutions
+  title: Involutions
+- id: connected-graphs
+  title: Connected graphs
+lean:
+  path: lean/Arche/Lessons/Partitions/Exponential.lean
+  declaration: Arche.Lessons.Partitions.Exponential.exampleCertificate
+  scope: The three generating functions use equivalence relations, involutive permutations and connected simple
+    graphs on finite labeled sets. The certificate includes the Bell and involution values, the differentiated recurrence
+    for positive indices and the three-vertex count with a bijection to the triangle and the three paths.

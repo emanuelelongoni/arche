@@ -1,0 +1,18 @@
+id: nt.padic-analysis.skolem
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Zeros of recurrent sequences
+gist: The places where a linear recurrent sequence is zero form finitely many arithmetic progressions, up to finitely
+  many exceptions.
+body: (Skolem, Mahler, Lech) Let $u_0,u_1,\ldots$ be rational numbers with $u_{n+d}=c_1u_{n+d-1}+\cdots+c_du_n$
+  for all $n\ge0$, with fixed $c_i\in\mathbb Q$ and $c_d\ne0$. There is $N\ge1$ such that for each $r$ with $0\le
+  r<N$ either $u_{r+Nm}=0$ for all $m\ge0$, or $u_{r+Nm}=0$ for only finitely many $m$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic-analysis.strassmann
+  capability: read
+  reason: Know the bound for the number of zeros.

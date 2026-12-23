@@ -1,0 +1,71 @@
+id: nt.reciprocity.least-nonresidue.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: The first multiple beyond p
+gist: 'Go up in steps of the least nonresidue until the prime is passed: the remainder is too small to be a nonresidue.'
+body: |-
+  *The idea*
+
+  Every positive number below $n$ is a residue. Take the first multiple $mn$ of $n$ that is larger than $p$. It exceeds $p$ by less than $n$, so modulo $p$ it is a residue. But $n$ is a nonresidue, so $m$ must be one too. Then $m$ cannot be smaller than $n$, and the product of the two is about $p$.
+
+  *The argument*
+
+  Since $1$ is a residue and nonresidues exist among $1,\ldots,p-1$ [[nt.reciprocity.half]], we have $1<n<p$.
+
+  *Step 1.* There is a positive integer $m$ with $(m-1)n<p<mn$. Let $m$ be the least integer with $mn\ge p$. Then $(m-1)n<p$. The number $p$ is prime and $1<n<p$, so $n$ does not divide $p$, and $mn\ne p$.
+
+  *Step 2.* The number $m$ is a nonresidue, and therefore $m\ge n$. By the first step $0<mn-p<n$. So $mn-p$ is a positive integer smaller than $n$, and it is a residue by the choice of $n$. It is congruent to $mn$. So $\bigl(\frac mp\bigr)\bigl(\frac np\bigr)=1$, and since $\bigl(\frac np\bigr)=-1$, also $\bigl(\frac mp\bigr)=-1$. The least positive nonresidue is $n$, so $m\ge n$.
+
+  *Step 3.* We have $n<1+\sqrt p$. By the first two steps $(n-1)^2<(n-1)n\le(m-1)n<p$. Taking square roots gives $n-1<\sqrt p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.least-nonresidue
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Use that the symbol is multiplicative and that nonresidues exist.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a positive integer $m$ with $(m-1)n<p<mn$.
+  title: The multiple just beyond p
+- id: s2
+  output: The number $m$ is a nonresidue, and therefore $m\ge n$.
+  title: Its factor is a nonresidue
+  after:
+  - s1
+- id: s3
+  output: We have $n<1+\sqrt p$.
+  title: Compare the sizes
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n$ is the least positive nonresidue.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Every positive number below the least nonresidue is a residue.
+  span:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Reciprocity/LeastNonresidue.lean
+  declaration: Arche.Lessons.Reciprocity.LeastNonresidue.least
+  scope: For the least positive nonresidue at an odd prime, the first multiple reaching the prime overshoots it
+    by a residue. Multiplicativity bounds the multiplier below by the nonresidue and gives the strict real square-root
+    bound.

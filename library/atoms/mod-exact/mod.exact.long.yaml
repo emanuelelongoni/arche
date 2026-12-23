@@ -1,0 +1,23 @@
+id: mod.exact.long
+kind: statement
+cluster: mod-exact
+status: draft
+title: The long exact sequence
+gist: A short exact sequence of chain complexes gives one long exact sequence of homology modules.
+body: |-
+  A *chain complex* $C$ is a sequence of modules $C_n$ with $n\in\mathbb Z$ and linear maps $d:C_n\to C_{n-1}$ with $dd=0$. Let $Z_n(C)=\ker(C_n\to C_{n-1})$, $B_n(C)=d(C_{n+1})$ and $H_n(C)=Z_n(C)/B_n(C)$. Linear maps $C_n\to D_n$ that commute with $d$ induce maps $H_n(C)\to H_n(D)$.
+
+  Let $0\to A\xrightarrow fB\xrightarrow gC\to0$ be maps of chain complexes that are short exact sequences for each $n$. Then there is a long exact sequence
+  $$\cdots\to H_n(A)\to H_n(B)\to H_n(C)\xrightarrow{\ \partial\ }H_{n-1}(A)\to H_{n-1}(B)\to\cdots$$
+  The class of $c\in Z_n(C)$ is sent by $\partial$ to the class of $a$ with $f(a)=d(b)$, where $g(b)=c$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.snake
+  capability: read
+  reason: Know the snake lemma.
+- atom: mod.cone.connecting
+  capability: read
+  reason: Compare with the connecting map in the library.

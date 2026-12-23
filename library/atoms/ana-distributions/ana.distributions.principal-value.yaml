@@ -1,0 +1,19 @@
+id: ana.distributions.principal-value
+kind: statement
+cluster: ana-distributions
+status: draft
+title: One over x
+gist: The function one over x is not integrable at zero, but three natural distributions replace it.
+body: |-
+  (a) The limit $\operatorname{pv}\frac1x(\varphi)=\lim_{\varepsilon\to0}\int_{|x|>\varepsilon}\frac{\varphi(x)}x\,dx$ exists and defines a distribution on $\mathbb R$. It is the derivative of the function $\log|x|$, and $x\cdot\operatorname{pv}\frac1x=1$.
+
+  (b) (Sokhotski, Plemelj) For $\varepsilon\to0$, $\varepsilon>0$, the functions $\frac1{x+i\varepsilon}$ and $\frac1{x-i\varepsilon}$ converge as distributions, and
+  $$\frac1{x\pm i0}=\operatorname{pv}\frac1x\mp i\pi\,\delta.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know distributions on the line.

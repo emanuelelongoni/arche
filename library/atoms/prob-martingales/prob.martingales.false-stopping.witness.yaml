@@ -1,0 +1,28 @@
+id: prob.martingales.false-stopping.witness
+kind: witness
+cluster: prob-martingales
+status: draft
+title: Double the stake
+gist: If one doubles the stake until one wins, one wins for certain, but the debts before are unlimited.
+body: |-
+  Let $\varepsilon_1,\varepsilon_2,\ldots$ be independent and equal to $1$ or $-1$ with probability $\frac12$ each. Bet $2^{n-1}$ in the $n$-th round. So $M_0=0$ and $M_n=\sum_{k=1}^n2^{k-1}\varepsilon_k$. This is a martingale. Let $\tau$ be the first $n$ with $\varepsilon_n=1$. Then $P(\tau>n)=2^{-n}$, so $\tau<\infty$ almost surely, and even $E(\tau)=2$. But
+  $$M_\tau=2^{\tau-1}-(1+2+\cdots+2^{\tau-2})=1.$$
+  So $E(M_\tau)=1$ and $E(M_0)=0$.
+
+  The stopped game takes the value $1$ with probability $1-2^{-n}$ and the value $-(2^n-1)$ with probability $2^{-n}$ at the time $n$. Its mean is $0$ for each $n$. But the part of the mean of $|M_{\min(n,\tau)}|$ that comes from values above $r$ tends to $1$ for each $r\ge1$. So these variables are not uniformly integrable.
+
+  *What is true*
+
+  With a limit for the debts, or with bounded stakes and a finite mean duration, [[prob.martingales.stopping]] shows that the claim is right.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: prob.martingales.false-stopping
+requires:
+- atom: prob.martingales.false-stopping
+  capability: read
+  reason: Test the claim on a famous strategy.
+parts:
+- id: what-is-true
+  title: What is true

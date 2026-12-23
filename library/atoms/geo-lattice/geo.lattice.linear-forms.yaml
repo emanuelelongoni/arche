@@ -1,0 +1,17 @@
+id: geo.lattice.linear-forms
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Minkowski's theorem on linear forms
+gist: One can make n linear expressions in n integers small at the same time, as far as the determinant allows it.
+body: |-
+  Let $A$ be a real $n\times n$ matrix with $\det A\ne0$ and $n\ge1$, and let $c_1,\ldots,c_n>0$ with $c_1c_2\cdots c_n\ge|\det A|$. Then there are integers $x_1,\ldots,x_n$, not all $0$, with
+  $$|a_{i1}x_1+\cdots+a_{in}x_n|\le c_i\qquad\text{for }i=1,\ldots,n.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: read
+  reason: Know Minkowski's theorem.

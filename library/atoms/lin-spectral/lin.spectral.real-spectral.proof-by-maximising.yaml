@@ -1,0 +1,65 @@
+id: lin.spectral.real-spectral.proof-by-maximising
+kind: proof
+cluster: lin-spectral
+status: draft
+title: The direction of greatest stretching
+gist: Where the quadratic form is largest on the unit sphere, the operator can only stretch.
+body: |-
+  *The idea*
+
+  Look at the number $\langle Tv,v\rangle$ for unit vectors $v$. At a place where it is largest, moving a little in any direction does not increase it. This forces $Tv$ to point along $v$.
+
+  *The argument*
+
+  Use induction on $\dim V$. For $V=\{0\}$ the empty basis will do. Let $V\ne\{0\}$.
+
+  *Step 1.* There is a unit vector $u$ with $\langle Tv,v\rangle\le\lambda\langle v,v\rangle$ for all $v\in V$, where $\lambda=\langle Tu,u\rangle$. The unit sphere in a space of finite dimension is compact, and it is not empty. So the continuous function $v\mapsto\langle Tv,v\rangle$ has a largest value $\lambda$ on it, at some $u$. For any $v\ne0$ apply this to $v$ divided by its length.
+
+  *Step 2.* We have $Tu=\lambda u$. Let $w\in V$ and $s\in\mathbb R$. The first step for $v=u+sw$ says
+  $$0\le\lambda\langle u+sw,u+sw\rangle-\langle T(u+sw),u+sw\rangle=2s\bigl(\lambda\langle u,w\rangle-\langle Tu,w\rangle\bigr)+s^2c$$
+  with a number $c$ that does not depend on $s$. Here the constant term is $0$, and $\langle Tw,u\rangle=\langle w,Tu\rangle$ was used. If the coefficient of $s$ were not $0$, the right side would be negative for some small $s$ of a suitable sign. So $\langle\lambda u-Tu,w\rangle=0$ for every $w$.
+
+  *Step 3.* The space $V$ has an orthonormal basis of eigenvectors. The line spanned by $u$ is invariant, so its orthogonal complement is invariant too [[lin.spectral.self-adjoint-real]]. The restriction of $T$ to it is self-adjoint. By induction the complement has an orthonormal basis of eigenvectors. Add $u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.real-spectral
+requires:
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: Pass to the perpendicular subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a unit vector $u$ with $\langle Tv,v\rangle\le\lambda\langle v,v\rangle$ for all $v\in V$, where
+    $\lambda=\langle Tu,u\rangle$.
+  title: Take the maximum
+- id: s2
+  output: We have $Tu=\lambda u$.
+  title: The maximum is an eigenvector
+  after:
+  - s1
+- id: s3
+  output: The space $V$ has an orthonormal basis of eigenvectors.
+  title: Go on in the complement
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The field is $\mathbb R$ and $V$ has finite dimension.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Spectral/SelfAdjoint.lean
+  declaration: Arche.Lessons.Spectral.SelfAdjoint.byMaximum
+  scope: Compactness gives a maximizing unit vector, and a signed perturbation forces the linear coefficient to
+    vanish. Induction on its invariant perpendicular gives an eigenbasis, with orthogonal matrix diagonalization
+    in matrixMaximum.

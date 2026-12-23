@@ -1,0 +1,56 @@
+id: comb.graphs.turan.proof-by-random-order
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Put the vertices in a random order
+gist: A random order finds a complete part of a certain average size, and whole numbers do the rest.
+body: |-
+  *The idea*
+
+  Vertices of large degree are likely to be together in a complete part. This bounds the sum of $\frac1{n-d(x)}$. The numbers $n-d(x)$ are integers, and this gives the exact result.
+
+  *The argument*
+
+  If $n\le r$, then $t_r(n)$ is the number of all pairs. Let $n\ge r$, and $n=qr+s$ with $q\ge1$ and $0\le s<r$.
+
+  *Step 1.* We have $\sum_x\frac1{e_x}\le r$ for $e_x=n-d(x)$. In the complement, in which exactly the pairs that are not edges of $G$ are joined, $x$ has the degree $n-1-d(x)$. By [[prob.finite.independent-set]] there are at least $\sum_x\frac1{n-d(x)}$ vertices no two of which are joined in the complement. In $G$ they are all joined.
+
+  *Step 2.* For every integer $e\ge1$ we have $\dfrac1e\ge\dfrac{2q+1-e}{q(q+1)}$, with equality for $e=q$ and $e=q+1$. The difference of the two sides is $\frac{(e-q)(e-q-1)}{e\,q(q+1)}$. The numerator is not negative, because $e-q$ is an integer.
+
+  *Step 3.* $G$ has at most $t_r(n)$ edges. Add the second step over all vertices and use the first one: $\sum_xe_x\ge n(2q+1)-rq(q+1)$. For the graph with $r$ almost equal groups, the numbers $e_x$ are the sizes of the groups, $q$ or $q+1$, and $\sum_x\frac1{e_x}=r$. So there we have equality. Hence $\sum_xe_x$ is at least as large for $G$ as for this graph. Since $\sum_xe_x=n^2-2|E|$, the number of edges of $G$ is at most $t_r(n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.turan
+requires:
+- atom: prob.finite.independent-set
+  capability: apply
+  reason: Find a large set of vertices that are pairwise not joined in the complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_x\frac1{e_x}\le r$ for $e_x=n-d(x)$.
+  title: A complete part
+- id: s2
+  output: For every integer $e\ge1$ we have $\dfrac1e\ge\dfrac{2q+1-e}{q(q+1)}$, with equality for $e=q$ and $e=q+1$.
+  title: A line below the reciprocals
+- id: s3
+  output: $G$ has at most $t_r(n)$ edges.
+  title: The number of edges
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: No $r+1$ vertices are all joined.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Graphs/Turan.lean
+  declaration: Arche.Lessons.Graphs.Turan.randomOrder
+  scope: Applies the random-order independent-set certificate to the complement, sums the integer secant inequality
+    and uses the degree sum. The balanced graph's equality value is computed from its edge recurrence.

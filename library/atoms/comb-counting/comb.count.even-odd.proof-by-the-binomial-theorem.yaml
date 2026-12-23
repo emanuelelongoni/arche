@@ -1,0 +1,41 @@
+id: comb.count.even-odd.proof-by-the-binomial-theorem
+kind: proof
+cluster: comb-counting
+status: draft
+title: A power of zero
+gist: Put 1 and -1 into the binomial theorem.
+body: |-
+  *The idea*
+
+  The alternating sum is $(1-1)^n$.
+
+  *The argument*
+
+  *Step 1.* The two numbers agree. By [[comb.count.binomial-theorem]] $\sum_k(-1)^k\binom nk=(-1+1)^n=0$, since $n\ge1$. This sum is the number $E$ of even subsets minus the number $O$ of odd ones. Also $E+O=(1+1)^n=2^n$. So $E=O=2^{n-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.even-odd
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Insert special values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two numbers agree.
+  title: Insert values
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Signs.lean
+  declaration: Arche.Lessons.Counting.Signs.specialValues
+  scope: Evaluate the binomial expansion at minus one and one for the difference and at two ones for the total,
+    yielding both counts and the alternating sum.

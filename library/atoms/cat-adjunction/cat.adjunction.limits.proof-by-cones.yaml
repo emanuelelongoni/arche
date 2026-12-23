@@ -1,0 +1,52 @@
+id: cat.adjunction.limits.proof-by-cones
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Carry a cone over and back
+gist: A cone over the image is moved to the other category, factored there, and moved back.
+body: |-
+  *The idea*
+
+  One can only use the universal property of $L$ in $\mathcal D$. So a cone in $\mathcal C$ has to be brought there with $F$ and the counit.
+
+  *The argument*
+
+  Let $c_j:A\to GD_j$ be a cone over $GD$.
+
+  *Step 1.* There is $u:A\to GL$ with $G(\lambda_j)u=c_j$ for all $j$. The arrows $d_j=\varepsilon_{D_j}F(c_j):FA\to D_j$ are a cone over $D$: for an edge $e:k\to l$ we have $D_e\varepsilon_{D_k}F(c_k)=\varepsilon_{D_l}F(G(D_e)c_k)=\varepsilon_{D_l}F(c_l)$. So there is $h:FA\to L$ with $\lambda_jh=d_j$. Let $u=G(h)\eta_A$. Then $G(\lambda_j)u=G(d_j)\eta_A=G(\varepsilon_{D_j})\eta_{GD_j}c_j=c_j$.
+
+  *Step 2.* The arrow $u$ is unique. Let $G(\lambda_j)u=G(\lambda_j)u'$ for all $j$. Let $h=\varepsilon_LF(u)$ and $h'=\varepsilon_LF(u')$. Then $\lambda_jh=\varepsilon_{D_j}F(G(\lambda_j)u)=\lambda_jh'$ for all $j$. So $h=h'$, and $u=G(h)\eta_A=G(h')\eta_A=u'$.
+
+  *Step 3.* Part (b) holds. Reverse all arrows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.limits
+requires:
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Use the unit and the counit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $u:A\to GL$ with $G(\lambda_j)u=c_j$ for all $j$.
+  title: Existence
+- id: s2
+  output: The arrow $u$ is unique.
+  title: Uniqueness
+- id: s3
+  output: Part (b) holds.
+  title: Colimits
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Limits.lean
+  declaration: Arche.Lessons.Adjunctions.Limits.by_cones
+  scope: Applying the left adjoint and counit to each leg gives a cone whose lift transposes to the required arrow.
+    Transposing competitors proves uniqueness, and opposites give the colimit assertion.

@@ -1,0 +1,71 @@
+id: nt.modular.power-sum.proof
+kind: proof
+cluster: nt-modular
+status: draft
+title: Multiplying the sum by a power
+gist: Replacing x by cx permutes the terms, so a sum that also picks up a factor other than one must vanish.
+body: |-
+  *The idea*
+
+  Multiplication by a nonzero $c$ rearranges the elements of $F$. So the sum of all $x^k$ equals the sum of all $(cx)^k$, which is $c^k$ times the sum. If $c^k\ne1$ for some $c$, the sum must be $0$.
+
+  *The argument*
+
+  *Step 1.* For $k=0$ the sum is $0$. Every term is $1$, so the sum is $q\cdot1$. The additive group of $F$ has $q$ elements, so $q$ times any element is $0$ [[grp.foundations.order-divides-group-order]].
+
+  *Step 2.* If $k\ge1$ and $q-1$ divides $k$, the sum is $-1$. The nonzero elements form a group of order $q-1$, so $x^k=1$ for $x\ne0$ [[grp.foundations.order-divides-group-order]]. For $x=0$ the term is $0$. The sum is $(q-1)\cdot1=q\cdot1-1=-1$, by the first step.
+
+  *Step 3.* If $q-1$ does not divide $k$, there is $c\ne0$ in $F$ with $c^k\ne1$. Write $k=(q-1)u+r$ with $0<r<q-1$. For $c\ne0$ we have $c^k=c^r$. If this were $1$ for all $c\ne0$, the nonzero polynomial $X^r-1$ of degree $r$ would have $q-1>r$ roots in the field $F$. That is impossible [[ring.poly.too-many]].
+
+  *Step 4.* If $q-1$ does not divide $k$, the sum is $0$. Let $S$ be the sum and $c$ as in the third step. The map $x\mapsto cx$ is a bijection from $F$ to $F$, so
+  $$S=\sum_{x\in F}(cx)^k=c^kS.$$
+  Hence $(c^k-1)S=0$ with $c^k-1\ne0$, and $S=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.power-sum
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Know that $x^{q-1}=1$ for $x\ne0$ and that $q$ times any element is $0$.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Find an element that is not a root of $X^r-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k=0$ the sum is $0$.
+  title: The exponent zero
+- id: s2
+  output: If $k\ge1$ and $q-1$ divides $k$, the sum is $-1$.
+  title: Multiples of q-1
+- id: s3
+  output: If $q-1$ does not divide $k$, there is $c\ne0$ in $F$ with $c^k\ne1$.
+  title: A power that is not one
+- id: s4
+  output: If $q-1$ does not divide $k$, the sum is $0$.
+  title: Multiply the sum
+  after:
+  - s3
+hypotheses:
+- hypothesis: $F$ is a field with $q$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.translate-the-sum
+  citation: The sum is unchanged and also multiplied by $c^k\ne1$.
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Modular/PowerSums.lean
+  declaration: Arche.Lessons.Modular.PowerSums.powerSum
+  scope: Computes all finite-field power sums, including exponent zero. For a nonmultiple of the group order the
+    univariate root bound supplies a multiplier that forces the sum to vanish.

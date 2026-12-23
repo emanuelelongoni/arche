@@ -1,0 +1,44 @@
+id: geo.varieties.grassmannian.proof
+kind: proof
+cluster: geo-varieties
+status: draft
+title: Normalise one coordinate
+gist: If one coordinate is one, the matrix can be read off from the others, and the relations compute all remaining
+  coordinates.
+body: |-
+  *The idea*
+
+  Let $p_{1\ldots k}\ne0$. Then $U$ has a basis whose matrix begins with the identity matrix, and its other entries are, up to sign, coordinates $p$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Another basis gives the matrix $BA$ with invertible $B$, and all determinants are multiplied by $\det B$. Some $p_{j_1\ldots j_k}$ is not $0$; after renumbering let it be $p_{1\ldots k}$. Then exactly one basis of $U$ has a matrix $M$ whose first $k$ columns are the identity matrix. The entry of $M$ in the row $r$ and the column $j$ is $\frac{1}{p_{1\ldots k}}\,p_{1\ldots j\ldots k}$, where $j$ stands in the place $r$. So $p(U)$ determines $U$.
+
+  *Step 2.* The coordinates of a subspace satisfy the relations. Let $v_1,\ldots,v_n\in K^k$ be the columns of $A$. Then $\sum_{l=0}^k(-1)^l\det(v_{j_0},\ldots,\widehat{v_{j_l}},\ldots,v_{j_k})\,v_{j_l}=0$: the $r$-th coordinate of this vector is the determinant of the matrix with $k+1$ columns $v_{j_0},\ldots,v_{j_k}$ whose $r$-th row has been written once more on the top. Apply the linear map $v\mapsto\det(v_{i_1},\ldots,v_{i_{k-1}},v)$.
+
+  *Step 3.* If $p$ satisfies the relations, it comes from a subspace. After renumbering and multiplying by a factor let $p_{1\ldots k}=1$. Let $M$ be the matrix with the entries $p_{1\ldots j\ldots k}$, where $j$ stands in the place $r$, and let $q$ be the coordinates of its row space. The first $k$ columns of $M$ are the identity matrix. So $p_J=q_J$ for every $J=(j_1,\ldots,j_k)$ of which at most one index is greater than $k$. We show $p_J=q_J$ for all $J$ by induction on the number of indices greater than $k$. Let there be at least two, and let $j$ be one of them. Let $J'$ be $J$ without $j$. We may assume that $j$ is the last index. The relation for $J'$ and $(j,1,\ldots,k)$ says
+  $$p_{J'j}\,p_{1\ldots k}=\sum_{r=1}^k(-1)^{r+1}p_{J'r}\;p_{j\,1\ldots\widehat r\ldots k}.$$
+  On the right all indices sets contain fewer indices greater than $k$ than $J$. The same relation holds for $q$. So $p_J=q_J$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.varieties.grassmannian
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Independence of the basis
+- id: s2
+  output: The coordinates of a subspace satisfy the relations.
+  title: The relations hold
+- id: s3
+  output: If $p$ satisfies the relations, it comes from a subspace.
+  title: The relations suffice
+  after:
+  - s1
+  - s2

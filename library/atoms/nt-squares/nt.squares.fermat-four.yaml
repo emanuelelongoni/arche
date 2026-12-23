@@ -1,0 +1,19 @@
+id: nt.squares.fermat-four
+kind: statement
+cluster: nt-squares
+status: draft
+title: Two fourth powers do not add up to a square
+gist: Fermat's descent settles the fourth powers, and with them the exponent four in his famous claim.
+body: |-
+  There are no positive integers $x,y,z$ with
+  $$x^4+y^4=z^2.$$
+
+  In particular there are no positive integers with $x^4+y^4=z^4$, since $z^4$ is the square of $z^2$. In geometric terms, the two shorter sides of a right triangle with integer sides are never both squares.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.triples
+  capability: read
+  reason: See $(x^2,y^2,z)$ as a Pythagorean triple.

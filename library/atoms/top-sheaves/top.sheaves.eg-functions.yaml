@@ -1,0 +1,20 @@
+id: top.sheaves.eg-functions
+kind: example
+cluster: top-sheaves
+status: draft
+title: Functions with local properties
+gist: Functions form a sheaf when their defining property can be tested near each point.
+body: |-
+  The continuous functions $U\to\mathbb R$ form a sheaf $\mathcal C$: functions that agree on the intersections define one function on the union, and it is continuous, because continuity is tested near each point. In the same way the smooth functions on $\mathbb R^n$ and the holomorphic functions on $\mathbb C$ form sheaves. The germ of a holomorphic function at $a$ is the same as its power series at $a$.
+
+  The *bounded* continuous functions on $\mathbb R$ form a presheaf that is not a sheaf. The functions $x$ on the intervals $(-n,n)$ are bounded and agree, but they are glued to an unbounded function. Being bounded is not a local property.
+
+  Let $A$ be an abelian group. The constant functions $U\to A$ form a presheaf that is not a sheaf, if $A\ne0$ and $X$ has two disjoint nonempty open sets: there one can take two different constants. The *locally constant* functions form a sheaf, the *constant sheaf* $A_X$. On a connected open set its sections are the constants. All stalks are $A$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Test the definition on functions.

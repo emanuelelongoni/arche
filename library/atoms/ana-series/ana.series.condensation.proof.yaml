@@ -1,0 +1,58 @@
+id: ana.series.condensation.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Blocks of doubling length
+gist: In a block from one power of two to the next all terms lie between the first and the last.
+body: |-
+  *The idea*
+
+  The block from $a_{2^k}$ to $a_{2^{k+1}-1}$ has $2^k$ terms. All are at most the first and at least the first term of the next block.
+
+  *The argument*
+
+  Let $T_K=\sum_{k=0}^K2^ka_{2^k}$.
+
+  *Step 1.* We have $\sum_{n=1}^{2^{K+1}-1}a_n\le T_K$. The block with $2^k\le n<2^{k+1}$ has $2^k$ terms, each at most $a_{2^k}$. Add the blocks with $0\le k\le K$.
+
+  *Step 2.* We have $T_K\le2\sum_{n=1}^{2^K}a_n$. For $k\ge1$ the $2^{k-1}$ terms with $2^{k-1}<n\le2^k$ are at least $a_{2^k}$, so $2^ka_{2^k}\le2\sum_{2^{k-1}<n\le2^k}a_n$. For $k=0$ the term is $a_1\le2a_1$. Add over $k$.
+
+  *Step 3.* One series has bounded partial sums if and only if the other has. This follows from the first two steps. Both series have nonnegative terms, so bounded partial sums mean convergence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.condensation
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: Decide convergence by bounded partial sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{n=1}^{2^{K+1}-1}a_n\le T_K$.
+  title: Estimate from above
+- id: s2
+  output: We have $T_K\le2\sum_{n=1}^{2^K}a_n$.
+  title: Estimate from below
+- id: s3
+  output: One series has bounded partial sums if and only if the other has.
+  title: Conclude
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The terms decrease and are not negative.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Series/Condensation.lean
+  declaration: Arche.Lessons.Series.Condensation.condensation
+  scope: The two dyadic block estimates bound each family of partial sums in terms of the other. Nonnegativity then
+    gives the equivalence of convergence.

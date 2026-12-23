@@ -1,0 +1,47 @@
+id: top.sheaves.line-bundles.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: Compare two frames
+gist: Two frames over the same set differ by a function without zeros, and these functions are the cocycle.
+body: |-
+  *The idea*
+
+  Linear maps $K\to K$ that are bijective are multiplications by numbers different from $0$.
+
+  *The argument*
+
+  *Step 1.* A line bundle with frames $e_i$ over $U_i$ gives a cocycle, whose class depends only on the bundle. Write $e_i(x)$ for the image of $(x,1)$. There are continuous $c_{ij}:U_i\cap U_j\to K\setminus0$ with $e_j=c_{ij}e_i$. Then $c_{ij}c_{jk}=c_{ik}$. Other frames are $b_ie_i$ with $b_i\in\mathcal C^*(U_i)$, and $c_{ij}$ is replaced by $c_{ij}\frac{b_j}{b_i}$. An isomorphism carries frames to frames with the same cocycle. If two bundles have the same cocycle, the maps $e_i(x)\mapsto e_i'(x)$ fit together to an isomorphism.
+
+  *Step 2.* Every cocycle comes from a line bundle, so (a) holds. Take the disjoint union of the sets $U_i\times K$ and identify $(x,t)\in U_j\times K$ with $(x,c_{ij}(x)t)\in U_i\times K$ for $x\in U_i\cap U_j$. By the cocycle condition this is an equivalence relation that is compatible with the linear structure. The quotient has the frames $U_i\times K$, since the sets $U_i\times K$ are mapped homeomorphically to open sets.
+
+  *Step 3.* Part (b) holds. On a closed interval every line bundle has a frame: it has frames on finitely many short intervals that overlap in one point, and one multiplies them one after the other by constants to make them agree. The circle is $[0,1]$ with $0$ and $1$ glued. So a real line bundle on it is $[0,1]\times\mathbb R$ with $(1,t)$ glued to $(0,ct)$, $c\ne0$. Multiply the frame by a positive function on $[0,1]$ that is $1$ at $0$ and $\frac1{|c|}$ at $1$. This makes $c=\pm1$. For $c=-1$ a section is a continuous function $s$ on $[0,1]$ with $s(0)=-s(1)$. It has a zero by the intermediate value theorem. So this bundle, the Möbius strip, is not trivial.
+
+  *Step 4.* Part (c) holds. A section $s$ without zeros gives the isomorphism $X\times K\to L$, $(x,t)\mapsto ts(x)$. It is a homeomorphism, since in each frame it is the multiplication by a continuous function without zeros. The converse is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.line-bundles
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A line bundle with frames $e_i$ over $U_i$ gives a cocycle, whose class depends only on the bundle.
+  title: From bundles to cocycles
+- id: s2
+  output: Every cocycle comes from a line bundle, so (a) holds.
+  title: From cocycles to bundles
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The circle
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Sections

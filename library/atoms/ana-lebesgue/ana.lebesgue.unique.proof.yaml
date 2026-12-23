@@ -1,0 +1,46 @@
+id: ana.lebesgue.unique.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Divide the cube
+gist: Halving the sides of the cube determines the measure of all small cubes.
+body: |-
+  *The idea*
+
+  A cube of side $\frac12$ has the $2^n$-th part of the measure of the unit cube, because $2^n$ translates fill it.
+
+  *The argument*
+
+  A *dyadic cube* of side $2^{-k}$ is a set $2^{-k}\bigl(m+[0,1)^n\bigr)$ with $m\in\mathbb Z^n$ and $k\ge0$.
+
+  *Step 1.* We have $\mu(Q)=c\,2^{-kn}=c\lambda(Q)$ for a dyadic cube of side $2^{-k}$. The unit cube is the disjoint union of $2^{kn}$ translates of $Q$.
+
+  *Step 2.* We have $\mu(E)=c\lambda(E)$ for every Borel set $E$. It is enough to show this for $E\subseteq[0,1)^n$, by translations and countable unions. Two dyadic cubes are disjoint, or one contains the other. So the dyadic cubes in $[0,1)^n$ together with $\varnothing$ are closed under intersections. Every open set is a countable union of dyadic cubes. So by [[ana.measure.generator]] the two finite measures agree on all Borel sets in the unit cube. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.unique
+requires:
+- atom: ana.measure.generator
+  capability: apply
+  reason: Compare two measures that agree on simple sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mu(Q)=c\,2^{-kn}=c\lambda(Q)$ for a dyadic cube of side $2^{-k}$.
+  title: Small cubes
+- id: s2
+  output: We have $\mu(E)=c\lambda(E)$ for every Borel set $E$.
+  title: All Borel sets
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LebesgueMeasure/Unique.lean
+  declaration: Arche.Lessons.LebesgueMeasure.Unique.unique
+  scope: A translation-invariant Borel measure finite on the unit cube is its cube mass times volume. Equal dyadic
+    tiles give the scale, and generator uniqueness is applied over the countable cover by unit translates.

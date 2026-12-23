@@ -1,0 +1,61 @@
+id: nt.modforms.theta-lattices.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Poisson's summation in n variables
+gist: The Fourier series of a sum over a lattice is a sum over the dual lattice, which is the lattice itself.
+body: |-
+  *The idea*
+
+  One shows $\Theta_L(-\frac1z)=\bigl(\frac zi\bigr)^{n/2}\Theta_L(z)$. The factor $i^{-n/2}$ is compatible with the relations between $S$ and $T$ only if $8\mid n$.
+
+  *The argument*
+
+  *Step 1.* Let $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$. Then $L^*=L$. We have $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$ and $L\subseteq L^*$. So $A=(A^{\mathsf T})^{-1}B$ with an integer matrix $B=A^{\mathsf T}A$, and $\det B=1$. So $B\mathbb Z^n=\mathbb Z^n$.
+
+  *Step 2.* For $t>0$ we have $\sum_{x\in L}e^{-\pi t|x|^2}=t^{-n/2}\sum_{y\in L^*}e^{-\pi|y|^2/t}$. Let $h(s)=\sum_{m\in\mathbb Z^n}e^{-\pi t|A(s+m)|^2}$ for $s\in\mathbb R^n$. This function is continuous and has the period $1$ in each variable. Its Fourier coefficient for $k\in\mathbb Z^n$ is, with $x=As$ and $y=(A^{\mathsf T})^{-1}k$,
+  $$\int_{\mathbb R^n}e^{-\pi t|As|^2-2\pi i\langle k,s\rangle}ds=\int_{\mathbb R^n}e^{-\pi t|x|^2-2\pi i\langle y,x\rangle}dx=t^{-n/2}e^{-\pi|y|^2/t}.$$
+  The last integral is a product of integrals in one variable, each of which is known from the Gaussian integral by completing the square. The sum of these coefficients converges absolutely. So $h$ is equal to its Fourier series, by [[ana.fourier.unique]] in one variable after the other. Let $s=0$.
+
+  *Step 3.* We have $\Theta_L(z+1)=\Theta_L(z)$ and $\Theta_L(-\frac1z)=\bigl(\frac zi\bigr)^{n/2}\Theta_L(z)$, with the power that is positive for $z=it$. The first equation holds because $|x|^2$ is even. The second one is the second step for $z=it$ with $L^*=L$. Both sides are holomorphic on $\mathbb H$, so they are equal everywhere.
+
+  *Step 4.* We have $8\mid n$. Suppose not. Replace $L$ by $L\oplus L$ or $L\oplus L\oplus L\oplus L$, which have the same properties, such that $n\equiv4$ modulo $8$. Then $k=\frac n2$ is even and $i^{-k}=-1$. So $f=\Theta_L$ satisfies $f|_kT=f$ and $f|_kS=-f$. So $f|_k(ST)^3=-f$. But $(ST)^3=-I$, so $f|_k(ST)^3=f$. So $f=0$, a contradiction to $\Theta_L=1+\cdots$. For $8\mid n$ the third step says $f|_kS=f$. The coefficients $r_L(m)$ are finite, and there are no negative powers of $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.theta-lattices
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Compare a function with its Fourier series.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Compute the Fourier coefficients.
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Test the two generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$.
+  title: The dual lattice
+- id: s2
+  output: For $t>0$ we have $\sum_{x\in L}e^{-\pi t|x|^2}=t^{-n/2}\sum_{y\in L^*}e^{-\pi|y|^2/t}$.
+  title: Poisson's formula
+- id: s3
+  output: We have $\Theta_L(z+1)=\Theta_L(z)$ and $\Theta_L(-\frac1z)=\bigl(\frac zi\bigr)^{n/2}\Theta_L(z)$, with
+    the power that is positive for $z=it$.
+  title: The transformation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $8\mid n$.
+  title: The dimension
+  after:
+  - s3

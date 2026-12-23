@@ -1,0 +1,29 @@
+id: ring.simple-algebras.false-division.witness
+kind: witness
+cluster: ring-simple-algebras
+status: draft
+title: Quaternions times quaternions
+gist: The tensor product of the quaternions with themselves is the algebra of real matrices with four rows.
+body: |-
+  Let $K=\mathbb R$ and $D=E=\mathbb H$. The map $q\mapsto\bar q$ is an isomorphism $\mathbb H\to\mathbb H^{op}$. By [[ring.simple-algebras.brauer]] $\mathbb H\otimes\mathbb H\cong\mathbb H\otimes\mathbb H^{op}\cong M_4(\mathbb R)$. This algebra has zero divisors.
+
+  One can see them directly: $(i\otimes i)^2=i^2\otimes i^2=1$, so $(i\otimes i-1)(i\otimes i+1)=0$, although both factors are not $0$.
+
+  *What is true*
+
+  The tensor product is always central simple. If the dimensions of $D$ and $E$ have no common factor, it is a division algebra.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ring.simple-algebras.false-division
+requires:
+- atom: ring.simple-algebras.false-division
+  capability: read
+  reason: Test the claim on the quaternions.
+- atom: ring.simple-algebras.brauer
+  capability: apply
+  reason: Compute the tensor product with the opposite algebra.
+parts:
+- id: what-is-true
+  title: What is true

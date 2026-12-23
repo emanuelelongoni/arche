@@ -1,0 +1,18 @@
+id: grp.reflections.matsumoto
+kind: statement
+cluster: grp-reflections
+status: draft
+title: Two shortest words differ by braid moves
+gist: Any two reduced products for the same element can be transformed into each other without ever using a square.
+body: |-
+  Let $W$ be a finite reflection group with the simple reflections $S$. For different $s,t\in S$ let $m(s,t)$ be the order of $st$. A *braid move* replaces in a word a part $sts\cdots$ with $m(s,t)$ letters by the word $tst\cdots$ with $m(s,t)$ letters.
+
+  Any two reduced words for the same element of $W$ can be transformed into each other by braid moves. (Matsumoto, Tits)
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.length
+  capability: read
+  reason: Know reduced products.

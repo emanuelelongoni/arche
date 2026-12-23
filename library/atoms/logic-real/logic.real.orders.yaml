@@ -1,0 +1,22 @@
+id: logic.real.orders
+kind: statement
+cluster: logic-real
+status: draft
+title: Which fields can be ordered
+gist: A field can be ordered exactly if minus one is not a sum of squares.
+body: |-
+  An *order* of a field $K$ is a total order with $a<b\Rightarrow a+c<b+c$, and $0<a,b\Rightarrow0<ab$. A *cone* in $K$ is a subset $P$ that is closed under addition and multiplication, contains all squares and does not contain $-1$. The set of the elements $\ge0$ of an order is a cone.
+
+  (a) If $P$ is a cone and $a\in K$, $a\notin P$, there is an order of $K$ in which all elements of $P$ are $\ge0$ and $a<0$.
+
+  (b) $K$ has an order if and only if $-1$ is not a sum of squares in $K$. If the characteristic is not $2$ and $K$ has an order, then an element is a sum of squares if and only if it is $\ge0$ in every order.
+
+  (c) Let $K$ be ordered and $L\supseteq K$ a field. The order extends to $L$ if and only if $-1$ is not a sum $\sum p_iz_i^2$ with $p_i\in K$, $p_i\ge0$ and $z_i\in L$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.order.zorn
+  capability: read
+  reason: Know Zorn's lemma.

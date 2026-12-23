@@ -1,0 +1,61 @@
+id: logic.sets.goodstein.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Replace the base by ω
+gist: With ω in place of the base the change of base does nothing, and only the subtraction of one is left.
+body: |-
+  *The idea*
+
+  The number $n$ in base $b$ gets an ordinal, for example $19=2^{2^2}+2+1\mapsto\omega^{\omega^\omega}+\omega+1$. This ordinal is an upper limit for all that can still happen.
+
+  *The argument*
+
+  Let $o_b(0)=0$, and for $n=b^{e_1}c_1+\cdots+b^{e_k}c_k$ let $o_b(n)=\omega^{o_b(e_1)}c_1+\cdots+\omega^{o_b(e_k)}c_k$. This is a definition by recursion, because $e_i<b^{e_i}\le n$.
+
+  *Step 1.* If $m<n$, then $o_b(m)<o_b(n)$. We use induction on $n$. Let the claim hold for all numbers less than $n$. Then the exponents in $o_b(m)$ and $o_b(n)$ are decreasing, so these are Cantor normal forms. The expressions of $m$ and $n$ in base $b$ are compared by the same rule as normal forms: at the first difference $n$ has the larger exponent, or the same exponent and a larger digit, or $m$ has ended. By induction this difference is the same for the ordinals. Use [[logic.sets.normal-form]].
+
+  *Step 2.* We have $o_{b+1}(n[b])=o_b(n)$. The expression with $b+1$ in place of $b$ is the hereditary expression of $n[b]$ in base $b+1$. For the digits are less than $b$, and by induction the exponents are still decreasing: they have the ordinals $o_b(e_i)$, and $o_{b+1}$ preserves the order.
+
+  *Step 3.* The sequence ends. For $n_k>0$ we have $o_{k+3}(n_{k+1})=o_{k+3}(n_k[k+2]-1)<o_{k+3}(n_k[k+2])=o_{k+2}(n_k)$. So the ordinals $o_{k+2}(n_k)$ decrease. There is no infinite decreasing sequence of ordinals. $\blacksquare$
+
+  *Remarks*
+
+  Kirby and Paris proved that this theorem about natural numbers cannot be proved from Peano's axioms alone.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: logic.sets.goodstein
+requires:
+- atom: logic.sets.normal-form
+  capability: apply
+  reason: Compare two ordinals by their normal forms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $m<n$, then $o_b(m)<o_b(n)$.
+  title: The order is kept
+- id: s2
+  output: We have $o_{b+1}(n[b])=o_b(n)$.
+  title: The change of base
+  after:
+  - s1
+- id: s3
+  output: The sequence ends.
+  title: The end
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/Goodstein.lean
+  declaration: Arche.Lessons.OrdinalSets.Goodstein.goodstein
+  scope: Constructs hereditary expansions, compares their ordinal values recursively, proves invariance under base
+    change and derives termination for every start and every sequence following the numerical rule. The separate
+    theorem nineteen checks the example, and the historical independence remark is outside the proof.

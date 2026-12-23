@@ -1,0 +1,18 @@
+id: prob.percolation.harris
+kind: statement
+cluster: prob-percolation
+status: draft
+title: Favourable events support each other
+gist: Two events that can only profit from more open edges are positively correlated.
+body: |-
+  (Harris) An event is *increasing* if it stays true when closed edges are opened. Let $A$ and $B$ be increasing events for independent edges of a countable graph. Then
+  $$P(A\cap B)\ge P(A)P(B).$$
+  If $A_1,\ldots,A_k$ are increasing with the same probability $a$ and the union has the probability $u$, then $a\ge1-(1-u)^{1/k}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.critical
+  capability: read
+  reason: Know independent open edges.

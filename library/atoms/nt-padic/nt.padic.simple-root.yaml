@@ -1,0 +1,17 @@
+id: nt.padic.simple-root
+kind: statement
+cluster: nt-padic
+status: draft
+title: Lifting a simple root
+gist: A simple root modulo p extends in exactly one way to a p-adic root.
+body: Let $f\in\mathbb Z_p[X]$, and let $a$ be an integer with $f(a)\equiv0\pmod p$ and $f'(a)\not\equiv0\pmod p$.
+  For every $n\ge1$ there is exactly one class $a_n$ modulo $p^n$ with $f(a_n)\equiv0\pmod{p^n}$ and $a_n\equiv
+  a\pmod p$. There is exactly one $b\in\mathbb Z_p$ with $f(b)=0$ and $b\equiv a\pmod p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.inverse-limit
+  capability: read
+  reason: Know the remainders of a p-adic integer.

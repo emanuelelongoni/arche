@@ -1,0 +1,61 @@
+id: geo.surfaces.gauss-bonnet.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Compare with a moving frame
+gist: Measure the angle of the curve against a frame on the surface, and compute how much the frame itself turns.
+body: |-
+  *The idea*
+
+  Let $e_1=\frac{X_u}{|X_u|}$ and $e_2=N\times e_1$. These are perpendicular unit tangent vectors. Let $\omega=\langle de_1,e_2\rangle$, a form of degree $1$ on $U$ that measures how fast the frame turns inside the surface.
+
+  *The argument*
+
+  *Step 1.* Let $T=e_1\cos\theta+e_2\sin\theta$ along $\gamma$ with a differentiable $\theta$. Then $\kappa_g\,ds=d\theta+\gamma^*\omega$. We have $N\times T=-e_1\sin\theta+e_2\cos\theta$ and $T'=\theta'(N\times T)+e_1'\cos\theta+e_2'\sin\theta$. As $\langle e_1',e_1\rangle=\langle e_2',e_2\rangle=0$ and $\langle e_2',e_1\rangle=-\langle e_1',e_2\rangle$, the product with $N\times T$ is $\theta'+\langle e_1',e_2\rangle$.
+
+  *Step 2.* We have $d\omega=-K\sqrt{EG-F^2}\,du\wedge dv$. The coefficients of $\omega$ are $\langle\partial_ue_1,e_2\rangle$ and $\langle\partial_ve_1,e_2\rangle$. So the coefficient of $d\omega$ is
+  $$\partial_u\langle\partial_ve_1,e_2\rangle-\partial_v\langle\partial_ue_1,e_2\rangle=\langle\partial_ve_1,\partial_ue_2\rangle-\langle\partial_ue_1,\partial_ve_2\rangle.$$
+  The vectors $\partial_ve_1$ and $\partial_ve_2$ have the components $0$ and a multiple of the other frame vector in the tangent plane. So only the normal parts contribute, and these are $\langle\partial_ve_1,N\rangle=-\langle e_1,N_v\rangle$ and so on. The result is
+  $$\langle e_1,N_v\rangle\langle e_2,N_u\rangle-\langle e_1,N_u\rangle\langle e_2,N_v\rangle=-\langle N_u\times N_v,e_1\times e_2\rangle=-\langle N_u\times N_v,N\rangle.$$
+  As $N_u=-AX_u$ and $N_v=-AX_v$, $N_u\times N_v=\det A\cdot X_u\times X_v=K\sqrt{EG-F^2}\,N$, by [[geo.surfaces.curvature]].
+
+  *Step 3.* We have $\theta(2\pi)-\theta(0)=2\pi$. The number depends only on the first fundamental form and the curve in $U$: $\theta$ is the angle from $(1,0)$ to $c'=(-\sin t,\cos t)$, measured with the scalar product $g$ on $\mathbb R^2$ given by $E,F,G$, at the point $c(t)$. Let $g_s=(1-s)g_0+sg$ for $0\le s\le1$, where $g_0$ is the usual scalar product. For each $s$ this is a scalar product that depends continuously on the point. The total change of the angle is a multiple of $2\pi$, because $c'(2\pi)=c'(0)$, and it depends continuously on $s$. So it is constant. For $s=0$ it is $2\pi$.
+
+  *Step 4.* The formula holds. By the first and the third step $\int_\gamma\kappa_g\,ds=2\pi+\int_{\partial D}\omega$. By [[ana.forms.green]], whose proof needs only two continuous derivatives of the coefficients, and the second step this is $2\pi-\int_DK\sqrt{EG-F^2}\,du\,dv$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.gauss-bonnet
+requires:
+- atom: ana.forms.green
+  capability: apply
+  reason: Turn the integral along the curve into an integral over the disc.
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Express the curvature by derivatives of the normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $T=e_1\cos\theta+e_2\sin\theta$ along $\gamma$ with a differentiable $\theta$.
+  title: The turning of the frame
+- id: s2
+  output: We have $d\omega=-K\sqrt{EG-F^2}\,du\wedge dv$.
+  title: The derivative of the form
+  after:
+  - s1
+- id: s3
+  output: We have $\theta(2\pi)-\theta(0)=2\pi$.
+  title: The total turning
+  after:
+  - s1
+- id: s4
+  output: The formula holds.
+  title: The sum
+  after:
+  - s2
+  - s3

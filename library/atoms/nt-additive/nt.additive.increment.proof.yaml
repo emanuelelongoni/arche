@@ -1,0 +1,62 @@
+id: nt.additive.increment.proof
+kind: proof
+cluster: nt-additive
+status: draft
+title: A wave that sees the set
+gist: Too few progressions mean that the set correlates with a wave, and the wave is almost constant on suitable
+  progressions.
+body: |-
+  *The idea*
+
+  Compare $A$ with the constant density $\delta$. If the difference had only small Fourier coefficients, $A$ would contain about as many progressions as a random set.
+
+  *The argument*
+
+  Let $|A|=\delta'N$ with $\delta'\ge\delta$. It is enough to prove the claim with $\delta'$ in place of $\delta$; the $N_0$ below decreases if $\delta$ grows. So let $|A|=\delta N$. Let $n=2N+1$, and regard $I=\{1,\ldots,N\}$ as a subset of $\mathbb Z/n$. For $x,y,z\in I$ the congruence $x+z\equiv2y$ modulo $n$ implies $x+z=2y$, since $|x+z-2y|\le2N-2$. For functions $f_1,f_2,f_3$ on $\mathbb Z/n$ that are $0$ outside $I$ let $\Lambda(f_1,f_2,f_3)=\sum_{x+z=2y}f_1(x)f_2(y)f_3(z)$.
+
+  *Step 1.* If $|f_i|\le1$ for all $i$, then $|\Lambda(f_1,f_2,f_3)|\le N\max_k|\hat f_j(k)|$ for each $j\in\{1,2,3\}$. As in [[ana.finfourier.three-terms]] $\Lambda=\frac1n\sum_k\hat f_1(k)\hat f_2(-2k)\hat f_3(k)$. Take out the factor with the index $j$ and use the Cauchy–Schwarz inequality for the other two. By [[ana.finfourier.transform]] $\sum_k|\hat f_i(k)|^2=n\sum|f_i|^2\le nN$. As $n$ is odd, $k\mapsto-2k$ is a bijection.
+
+  *Step 2.* Let $f=1_A-\delta1_I$ and $\eta=\frac{\delta^3}{28}$. If $N\ge\frac4{\delta^3}$, there is $k$ with $|\hat f(k)|\ge\eta N$. As $A$ contains only the trivial progressions, $\Lambda(1_A,1_A,1_A)=|A|\le N$. Insert $1_A=\delta1_I+f$ and expand. One of the eight members is $\delta^3\Lambda(1_I,1_I,1_I)\ge\frac{\delta^3N^2}2$, since every pair $(x,z)$ of the same parity gives a solution. The other seven contain $f$, and by the first step each is at most $N\max|\hat f|$. So $7\max|\hat f|\ge\frac{\delta^3N}2-1\ge\frac{\delta^3N}4$.
+
+  *Step 3.* Let $Q$ be the integer part of $\sqrt N$, and $L$ that of $\frac{\eta Q}{8\pi}$, and let $N$ be so large that $L\ge1$. Then $\{1,\ldots,N\}$ is a disjoint union of progressions $P$ with lengths between $L$ and $2L$, such that $e^{-2\pi ikx/n}$ varies by at most $\frac\eta2$ on each. By [[nt.approx.dirichlet]] there are integers $q,m$ with $1\le q\le Q$ and $\bigl|\frac{qk}n-m\bigr|\le\frac1Q$. Divide the residue classes modulo $q$. Each has at least $\bigl\lfloor\frac Nq\bigr\rfloor\ge Q\ge L$ elements, so it can be divided into progressions with the step $q$ and lengths from $L$ to $2L$. On one of them the wave changes by at most $\frac{2\pi}Q$ at each step, so altogether by at most $\frac{2\pi\cdot2L}Q\le\frac\eta2$.
+
+  *Step 4.* One of these $P$ has the required property. Let $F(P)=\sum_{x\in P}f(x)$. By the second and the third step
+  $$\eta N\le\sum_P\Bigl|\sum_{x\in P}f(x)e^{-2\pi ikx/n}\Bigr|\le\sum_P\Bigl(|F(P)|+\frac\eta2|P|\Bigr).$$
+  So $\sum_P|F(P)|\ge\frac\eta2N$. And $\sum_PF(P)=0$. So $\sum_P(|F(P)|+F(P))\ge\frac\eta2\sum_P|P|$, and some $P$ has $|F(P)|+F(P)\ge\frac\eta2|P|$. So $F(P)\ge\frac\eta4|P|$, which means $|A\cap P|\ge(\delta+\frac\eta4)|P|$. The length is at least $L$, and for large $N$ this is at least $\frac{\delta^3}{800}\sqrt N$, because $28\cdot8\pi<704$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.additive.increment
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Use the inversion formula and the sum of the squares.
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: Find a step for which the wave changes slowly.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|f_i|\le1$ for all $i$, then $|\Lambda(f_1,f_2,f_3)|\le N\max_k|\hat f_j(k)|$ for each $j\in\{1,2,3\}$.
+  title: Counting with waves
+- id: s2
+  output: Let $f=1_A-\delta1_I$ and $\eta=\frac{\delta^3}{28}$.
+  title: A large coefficient
+  after:
+  - s1
+- id: s3
+  output: Let $Q$ be the integer part of $\sqrt N$, and $L$ that of $\frac{\eta Q}{8\pi}$, and let $N$ be so large
+    that $L\ge1$.
+  title: Slow waves
+  after:
+  - s2
+- id: s4
+  output: One of these $P$ has the required property.
+  title: A denser piece
+  after:
+  - s3

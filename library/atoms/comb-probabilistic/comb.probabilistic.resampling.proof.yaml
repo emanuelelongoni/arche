@@ -1,0 +1,58 @@
+id: comb.probabilistic.resampling.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Each repetition has a history
+gist: Every repetition is explained by a tree of earlier ones, and the trees are rarer than the family trees of
+  a branching process.
+body: |-
+  *The idea*
+
+  If the procedure runs for a long time, there must be large trees of events, each of which caused the next one. Each given tree is improbable, and there are not too many.
+
+  *The argument*
+
+  Let $C(1),C(2),\ldots$ be the events that are taken. Let $D^+(A)=D(A)\cup\{A\}$.
+
+  *Step 1.* To each $t$ with $C(t)$ defined there belongs a tree $\tau(t)$ with a root, whose vertices are labelled by events. Begin with a root labelled $C(t)$. For $i=t-1,\ldots,1$: if there are vertices whose label $B$ satisfies $C(i)\in D^+(B)$, choose a deepest one and give it a new child labelled $C(i)$. Otherwise leave out $C(i)$. Two properties hold. If two vertices of $\tau(t)$ have labels that share a variable, the one added later is deeper, since it could be attached to the other one. So the labels at one depth are different and share no variables, and the label of a child of $B$ is in $D^+(B)$. And if $C(s)=C(t)=A$ with $s<t$, then $\tau(t)$ contains more vertices with the label $A$ than $\tau(s)$. So the trees for different times are different.
+
+  *Step 2.* A given tree $\tau$ with labels $A_1,\ldots,A_k$ occurs as some $\tau(t)$ with a probability of at most $P(A_1)\cdots P(A_k)$. Imagine that for each variable $Z_z$ an infinite list of independent values is prepared, and each new choice takes the next one. Let $\tau=\tau(t)$, let $w$ be a vertex with the label $B$, and $z\in v(B)$. The events before the time of $w$ that contain the variable $z$ and are in $\tau$ are exactly the vertices deeper than $w$ whose labels contain $z$. Every earlier event with this variable is in $\tau$, since it could be attached to $w$. So, when $B$ is taken at this time, the current value of $Z_z$ is the one with the number $1+r$ in its list, where $r$ is the number of vertices deeper than $w$ whose labels contain $z$. This depends only on $\tau$. The event $B$ happens for these values. For different vertices $w$ the places in the lists are different. So the $k$ conditions are independent, and each has the probability $P(A_i)$.
+
+  *Step 3.* The sum of $\prod P(\text{labels})$ over all trees with a root labelled $A$ in which the children of $B$ have different labels from $D^+(B)$ is at most $\frac{x_A}{1-x_A}$. Consider a random tree. It begins with the root $A$. Each vertex with the label $B$ gets for each $C\in D^+(B)$ a child labelled $C$ with the probability $x_C$, all independently. A given finite tree $\tau$ arises with the probability
+  $$\frac1{x_A}\prod_w\Bigl(x_{B(w)}\prod_{C\in D^+(B(w))}(1-x_C)\Bigr)\prod_{w\ne\text{root}}\frac1{1-x_{B(w)}}=\frac{1-x_A}{x_A}\prod_w\Bigl(x_{B(w)}\prod_{C\in D(B(w))}(1-x_C)\Bigr),$$
+  where $B(w)$ is the label of $w$. For each vertex the factors $1-x_C$ of all possible children are written, and those of the children that exist are divided out. By the assumption the last product is at least $\prod_wP(B(w))$. The probabilities of all finite trees have a sum of at most $1$.
+
+  *Step 4.* The bound holds. By the first step the number of times $A$ is taken is the number of different trees with the root $A$ that occur. Its mean is the sum of the probabilities in the second step, which is at most $\frac{x_A}{1-x_A}$ by the third step. So the total number of repetitions has a finite mean, and it is finite with probability $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.resampling
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: To each $t$ with $C(t)$ defined there belongs a tree $\tau(t)$ with a root, whose vertices are labelled
+    by events.
+  title: Trees
+- id: s2
+  output: A given tree $\tau$ with labels $A_1,\ldots,A_k$ occurs as some $\tau(t)$ with a probability of at most
+    $P(A_1)\cdots P(A_k)$.
+  title: The probability of a tree
+  after:
+  - s1
+- id: s3
+  output: The sum of $\prod P(\text{labels})$ over all trees with a root labelled $A$ in which the children of $B$
+    have different labels from $D^+(B)$ is at most $\frac{x_A}{1-x_A}$.
+  title: The sum over all trees
+  after:
+  - s1
+- id: s4
+  output: The bound holds.
+  title: The conclusion
+  after:
+  - s2
+  - s3

@@ -1,0 +1,18 @@
+id: ring.groebner.reduced
+kind: statement
+cluster: ring-groebner
+status: draft
+title: The reduced Gröbner basis
+gist: For a given order each ideal has exactly one Gröbner basis without anything superfluous.
+body: A Gröbner basis is *reduced* if each element has the leading coefficient $1$ and no monomial of an element
+  is divisible by the leading monomial of another element. For a fixed monomial order every ideal has exactly one
+  reduced Gröbner basis, up to the order of its elements. So two ideals are equal exactly if their reduced Gröbner
+  bases are equal.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.basis
+  capability: read
+  reason: Know Gröbner bases.

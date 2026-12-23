@@ -1,0 +1,18 @@
+id: ana.gamma.zeta-functional
+kind: statement
+cluster: ana-gamma
+status: draft
+title: The symmetry of the zeta function
+gist: Completed by a Gamma factor, the zeta function has the same value at s and at 1 − s.
+body: |-
+  For $s>1$ let $\zeta(s)=\sum_{n\ge1}n^{-s}$, and for $t>0$ let $\omega(t)=\sum_{n\ge1}e^{-\pi n^2t}$. For $s>1$
+  $$\pi^{-s/2}\,\Gamma\Bigl(\frac s2\Bigr)\zeta(s)=\frac1{s(s-1)}+\int_1^\infty\bigl(t^{s/2-1}+t^{(1-s)/2-1}\bigr)\omega(t)\,dt.$$
+  The right side is defined for all real $s\ne0,1$, and it does not change if one replaces $s$ by $1-s$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.theta
+  capability: read
+  reason: Know the symmetry of the theta function.

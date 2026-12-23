@@ -1,0 +1,22 @@
+id: x.prob.concentration.empty-bins
+kind: problem
+cluster: prob-concentration
+status: draft
+title: Balls and empty boxes
+gist: Show that the number of empty boxes is almost always close to its mean.
+body: Throw $m$ balls independently and evenly into $n$ boxes. Let $Z$ be the number of the empty boxes. Compute
+  $E(Z)$, and show that $P(|Z-E(Z)|\ge r)\le2e^{-2r^2/m}$ for $r\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.concentration.differences
+  capability: read
+  reason: Know the bound for functions of independent variables.
+exercises:
+- atom: prob.concentration.differences
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

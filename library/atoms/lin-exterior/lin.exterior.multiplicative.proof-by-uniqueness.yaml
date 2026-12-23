@@ -1,0 +1,48 @@
+id: lin.exterior.multiplicative.proof-by-uniqueness
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Another alternating function
+gist: Applying A to every column first gives an alternating function, and there are not many of those.
+body: |-
+  *The idea*
+
+  Consider $\det(AB)$ as a function of $B$ alone.
+
+  *The argument*
+
+  *Step 1.* The function $f(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$ is alternating and multilinear. The map $b\mapsto Ab$ is linear, and equal columns have equal images.
+
+  *Step 2.* We have $\det(AB)=\det A\det B$. The columns of $AB$ are $Ab_1,\ldots,Ab_n$. By [[lin.exterior.characterised]] $f(b_1,\ldots,b_n)=\det B\cdot f(e_1,\ldots,e_n)$, and $f(e_1,\ldots,e_n)=\det A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.multiplicative
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Compare with the determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$ is alternating and multilinear.
+  title: An alternating function
+- id: s2
+  output: We have $\det(AB)=\det A\det B$.
+  title: Compare
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Exterior/Product.lean
+  declaration: Arche.Lessons.Exterior.Product.uniqueness
+  scope: Composes the alternating determinant with left multiplication on each column and evaluates the basis characterization
+    at the identity.

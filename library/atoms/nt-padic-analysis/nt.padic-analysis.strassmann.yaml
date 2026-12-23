@@ -1,0 +1,19 @@
+id: nt.padic-analysis.strassmann
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Strassmann's theorem
+gist: A p-adic power series has at most as many zeros in the integers as the place of its last largest coefficient
+  says.
+body: |-
+  Let $K$ be complete for a nonarchimedean absolute value, and let $f(x)=\sum_{n\ge0}a_nx^n$ with $a_n\in K$, $a_n\to0$, and not all $a_n=0$. Let $N$ be the largest index with $|a_N|=\max_n|a_n|$. Then $f$ converges for $|x|\le1$ and has there at most $N$ zeros in $K$.
+
+  In particular two such series that agree at infinitely many $x$ with $|x|\le1$ have the same coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic-analysis.sums
+  capability: read
+  reason: Know how to rearrange double series.

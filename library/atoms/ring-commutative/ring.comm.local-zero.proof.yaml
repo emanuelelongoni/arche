@@ -1,0 +1,51 @@
+id: ring.comm.local-zero.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: The numbers that kill an element
+gist: If an element vanishes at every maximal ideal, the ideal of numbers that kill it lies in no maximal ideal.
+body: |-
+  *The idea*
+
+  The numbers $r$ with $rx=0$ form an ideal. If it is not the whole ring, it lies in a maximal ideal $P$, and $x$ does not disappear there.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\frac x1=0$ in all $M_P$, and let $I=\{r\in R:rx=0\}$. For every maximal ideal $P$ there is $u\notin P$ with $ux=0$, so $I\not\subseteq P$. So $I=R$, and $x=1x=0$. If $M_P=0$ for all $P$, this holds for all $x\in M$.
+
+  *Step 2.* Part (b) holds. By [[ring.comm.fractions-exact]] the kernel and the cokernel of $f_P$ are the modules of fractions of the kernel and the cokernel of $f$. Apply part (a) to these.
+
+  *Step 3.* Part (c) holds. If $N_P=N_P'$ for all $P$, then $((N+N')/N)_P=0$ for all $P$, so $N'\subseteq N$. The other inclusion is proved in the same way. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.local-zero
+requires:
+- atom: ring.comm.fractions-exact
+  capability: apply
+  reason: Compute kernels and cokernels locally.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Elements
+- id: s2
+  output: Part (b) holds.
+  title: Maps
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Submodules
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/LocalZero.lean
+  declaration: Arche.Lessons.CommutativeRings.LocalZero.detection
+  scope: Tests annihilators at maximal ideals and applies exactness to kernels and cokernels. For equality it realizes
+    (U+V)/U inside M/U and proves local vanishing in both directions.

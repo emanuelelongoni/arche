@@ -1,0 +1,41 @@
+id: top.morse.generic.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: The gradient as a map
+gist: A tilted function has a degenerate critical point exactly if the tilt is a critical value of the gradient.
+body: |-
+  *The idea*
+
+  Consider $g=\nabla f:U\to\mathbb R^n$. Its derivative at $x$ is the matrix of the second derivatives of $f$.
+
+  *The argument*
+
+  *Step 1.* If $a$ is not the image under $g$ of a critical point of $g$, then $f_a$ has only nondegenerate critical points. We have $\nabla f_a(x)=g(x)-a$, and $f_a$ has the same second derivatives as $f$. So if $x$ is a critical point of $f_a$, then $g(x)=a$, and by assumption $\det Dg(x)\ne0$. By [[top.morse.sard]] almost all $a$ have this property.
+
+  *Step 2.* Nondegenerate critical points are isolated. By the inverse function theorem $\nabla f_a$ is injective near such a point. So it has no other zero there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.morse.generic
+requires:
+- atom: top.morse.sard
+  capability: apply
+  reason: Avoid the critical values of the gradient.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Show that nondegenerate critical points are isolated.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a$ is not the image under $g$ of a critical point of $g$, then $f_a$ has only nondegenerate critical
+    points.
+  title: Good tilts
+- id: s2
+  output: Nondegenerate critical points are isolated.
+  title: Isolated points

@@ -1,0 +1,52 @@
+id: mod.homological.balance.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Shift the degree
+gist: In degree one the snake lemma gives the symmetry, and higher degrees are reduced to degree one.
+body: |-
+  *The idea*
+
+  Choose exact sequences $0\to K\to P\to M\to0$ and $0\to L\to Q\to N\to0$ with projective modules $P$ and $Q$.
+
+  *The argument*
+
+  For $n=0$ this is the symmetry of the tensor product.
+
+  *Step 1.* $\operatorname{Tor}_1(M,N)\cong\operatorname{Tor}_1(N,M)$. As $\operatorname{Tor}_1(P,N)=0$, the long sequence gives $\operatorname{Tor}_1(M,N)\cong\ker(K\otimes N\to P\otimes N)$. In the same way $\operatorname{Tor}_1(N,M)\cong\ker(M\otimes L\to M\otimes Q)$, up to the order of the factors. Apply the snake lemma to
+  $$\begin{array}{ccccccccc}&&K\otimes L&\to&K\otimes Q&\to&K\otimes N&\to&0\\&&\downarrow&&\downarrow&&\downarrow&&\\0&\to&P\otimes L&\to&P\otimes Q&\to&P\otimes N&&\end{array}$$
+  The kernel of the middle map is $0$, since $Q$ is projective. The cokernels of the first two maps are $M\otimes L$ and $M\otimes Q$. So $0\to\ker(K\otimes N\to P\otimes N)\to M\otimes L\to M\otimes Q$ is exact.
+
+  *Step 2.* For $n\ge1$ we have $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(K,N)$ and $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)$. In the long sequences the neighbouring modules are $\operatorname{Tor}_i(P,N)$ and $\operatorname{Tor}_i(M,Q)$ with $i\ge1$. The first ones are $0$, because $P$ is its own resolution, and the second ones, because $-\otimes Q$ preserves exact sequences.
+
+  *Step 3.* The theorem holds for all $n\ge1$. If it holds for $n$, then $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)\cong\operatorname{Tor}_n(L,M)\cong\operatorname{Tor}_{n+1}(N,M)$. The final isomorphism is the second one with $N$ in the first place. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.balance
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: Compare two kernels.
+- atom: mod.homological.long
+  capability: apply
+  reason: Reduce the degree by one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{Tor}_1(M,N)\cong\operatorname{Tor}_1(N,M)$.
+  title: Degree one
+- id: s2
+  output: For $n\ge1$ we have $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(K,N)$ and $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)$.
+  title: Shifting
+- id: s3
+  output: The theorem holds for all $n\ge1$.
+  title: All degrees
+  after:
+  - s1
+  - s2

@@ -1,0 +1,21 @@
+id: geo.plane.napoleon.comparison
+kind: comparison
+cluster: geo-plane
+status: draft
+title: Linear expressions or movements
+gist: One proof can be found without any idea, and the other one explains why an equilateral triangle appears.
+body: |-
+  The proof by numbers [[geo.plane.napoleon.proof-by-numbers]] is a computation with three coefficients. With the other orientation, triangles that are erected inwards, the same computation works after exchanging $\omega$ and $\omega^2$.
+
+  The proof by rotations [[geo.plane.napoleon.proof-by-rotations]] shows the general reason: the centres of three rotations through $120^\circ$ whose composition is the identity always form an equilateral triangle. For other angles that add up to $360^\circ$ one gets triangles with half of these angles. The theorem of Morley comes from the same idea.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.plane.napoleon.proof-by-numbers
+- geo.plane.napoleon.proof-by-rotations
+requires:
+- atom: geo.plane.napoleon
+  capability: read
+  reason: Know Napoleon's theorem.

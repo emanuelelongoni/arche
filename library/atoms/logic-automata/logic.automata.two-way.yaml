@@ -1,0 +1,18 @@
+id: logic.automata.two-way
+kind: statement
+cluster: logic-automata
+status: draft
+title: Automata that may go back
+gist: Walking to and fro on a word does not help an automaton with finitely many states.
+body: |-
+  A *two-way automaton* begins at the first letter of a nonempty word in an initial state. At each step it reads the letter at its place, and this letter and the state determine a new state and a move by one place to the left or to the right. The word is accepted if the automaton leaves it at the right end in an accepting state. It is not accepted if the automaton leaves it at the left end, leaves it at the right end in another state, or never leaves it.
+
+  The set of the nonempty words that are accepted by a two-way automaton is regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: read
+  reason: Know the criterion with futures.

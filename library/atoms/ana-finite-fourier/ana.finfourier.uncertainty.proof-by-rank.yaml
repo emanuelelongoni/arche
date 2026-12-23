@@ -1,0 +1,52 @@
+id: ana.finfourier.uncertainty.proof-by-rank
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: The rank of a matrix with few entries
+gist: The matrix of a convolution has as many nonzero entries per row as the support, and its rank is the support
+  of the transform.
+body: |-
+  *The idea*
+
+  Convolution with $f$ is a linear map. In the basis of characters it is diagonal, so its rank can be read off. In the usual basis its matrix has few nonzero entries in each row, but no column is zero. So the rank cannot be small.
+
+  *The argument*
+
+  Let $C$ be the matrix with rows and columns indexed by $G$ and the entries $C(x,y)=f(xy^{-1})$. It belongs to the linear map $g\mapsto f*g$.
+
+  *Step 1.* The rank of $C$ is $|\operatorname{supp}\hat f|$. For a character $\chi$ we have $(f*\chi)(x)=\sum_yf(y)\chi(y^{-1}x)=\hat f(\chi)\chi(x)$. The characters form a basis by [[ana.finfourier.characters-basis]]. So the map is diagonal in this basis with the entries $\hat f(\chi)$.
+
+  *Step 2.* The rank of $C$ is at least $|G|/|\operatorname{supp}f|$. Let $r$ be the rank, and choose $r$ rows that span all rows. Each row has exactly $|\operatorname{supp}f|$ entries different from $0$. So in at most $r\,|\operatorname{supp}f|$ columns one of the chosen rows is not $0$. If this number were less than $|G|$, some column would vanish on the chosen rows, and hence on all rows. But every column contains $|\operatorname{supp}f|\ge1$ entries different from $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.uncertainty
+requires:
+- atom: ana.finfourier.convolution
+  capability: apply
+  reason: Find the eigenvalues of a convolution.
+- atom: ana.finfourier.characters-basis
+  capability: apply
+  reason: Use the characters as a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rank of $C$ is $|\operatorname{supp}\hat f|$.
+  title: The rank
+- id: s2
+  output: The rank of $C$ is at least $|G|/|\operatorname{supp}f|$.
+  title: A lower bound for the rank
+hypotheses:
+- hypothesis: $f\ne0$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/Uncertainty.lean
+  declaration: Arche.Lessons.FiniteFourier.Uncertainty.byRank
+  scope: Diagonalization in the character basis computes the convolution rank. A basis of rows covers all columns
+    and each chosen row has the original support size.

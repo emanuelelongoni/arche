@@ -1,0 +1,25 @@
+id: comb.species.operations
+kind: statement
+cluster: comb-species
+status: draft
+title: Operations on species and on series
+gist: Disjoint union, splitting the set, structures of structures and adding a point correspond to sum, product,
+  substitution and derivative.
+body: |-
+  Let $F$ and $G$ be species. Define
+
+  - $(F+G)[U]$ as the disjoint union of $F[U]$ and $G[U]$,
+  - $(FG)[U]$ as the set of $(U_1,U_2,a,b)$ with $U=U_1\sqcup U_2$, $a\in F[U_1]$, $b\in G[U_2]$,
+  - $F'[U]=F[U\sqcup\{*\}]$,
+  - if $G[\emptyset]=\emptyset$: $(F\circ G)[U]$ as the set of $(\pi,a,(b_B)_{B\in\pi})$, where $\pi$ is a partition of $U$ into nonempty blocks, $a\in F[\pi]$ and $b_B\in G[B]$,
+
+  each with the obvious transport. These are species, and their exponential series are
+  $$F(x)+G(x),\qquad F(x)G(x),\qquad F'(x),\qquad F(G(x)).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: Know species and their exponential series.

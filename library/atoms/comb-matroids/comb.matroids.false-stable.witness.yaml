@@ -1,0 +1,29 @@
+id: comb.matroids.false-stable.witness
+kind: witness
+cluster: comb-matroids
+status: draft
+title: A path with three vertices
+gist: The middle vertex alone cannot be extended, but the two ends together form a larger set.
+body: |-
+  Let the graph have the vertices $a,b,c$ and the edges $ab$ and $bc$. The sets $\{b\}$ and $\{a,c\}$ contain no two joined vertices. The second is larger. But $\{b,a\}$ and $\{b,c\}$ each contain an edge. So the third rule fails.
+
+  *What is true*
+
+  The first two rules always hold. A heaviest set without edges is hard to find in general, and a heaviest independent set in a matroid is easy to find.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.matroids.false-stable
+requires:
+- atom: comb.matroids.false-stable
+  capability: read
+  reason: Test the claim on a small graph.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Matroids/FalseStable.lean
+  declaration: Arche.Lessons.Matroids.FalseStable.obstruction
+  scope: The middle vertex and the two ends of the three-vertex path violate augmentation, while emptiness and heredity
+    hold for every adjacency relation. The complexity remarks are outside the witness.

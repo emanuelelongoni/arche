@@ -1,0 +1,52 @@
+id: top.gear.winding.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: The degree is an isomorphism
+gist: Loops at one point correspond to integers, and running through two loops adds the integers.
+body: |-
+  *The idea*
+
+  Identify $\mathbb R/\mathbb Z$ with the circle $S^1$ by $[t]\mapsto e^{2\pi it}$. Lift a loop at $[0]$ to a path in $\mathbb R$ that begins at $0$. It ends at an integer, the winding number.
+
+  *The argument*
+
+  For a loop $\alpha$ at $[0]$ let $\widetilde\alpha$ be the lift with $\widetilde\alpha(0)=0$, and let $w(\alpha)=\widetilde\alpha(1)$.
+
+  *Step 1.* If $\alpha\simeq\beta$, then $w(\alpha)=w(\beta)$. Let $\widetilde H$ be a lift of a homotopy $H$ on the square by [[top.loops.lifting]], with $\widetilde H(0,0)=0$. Since $H(0,t)$ and $H(1,t)$ do not depend on $t$, the functions $\widetilde H(0,t)$ and $\widetilde H(1,t)$ have values in $\mathbb Z$, so they are constant. So $\widetilde H(\cdot,0)$ and $\widetilde H(\cdot,1)$ are the lifts of $\alpha$ and $\beta$ that begin at $0$, and they have the same end.
+
+  *Step 2.* We have $w(\alpha\cdot\beta)=w(\alpha)+w(\beta)$. The lift of $\alpha\cdot\beta$ runs first through $\widetilde\alpha$ and then through $w(\alpha)+\widetilde\beta$, which is the lift of $\beta$ that begins at $w(\alpha)$.
+
+  *Step 3.* The map $w$ is bijective on classes. The loop $t\mapsto[nt]$ has the lift $t\mapsto nt$ and so the winding number $n$. If $w(\alpha)=w(\beta)$, then $\widetilde\alpha$ and $\widetilde\beta$ have the same ends. The map $(s,t)\mapsto\bigl[(1-t)\widetilde\alpha(s)+t\widetilde\beta(s)\bigr]$ is a homotopy with fixed ends from $\alpha$ to $\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.gear.winding
+requires:
+- atom: top.loops.lifting
+  capability: apply
+  reason: Lift a homotopy on a square.
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Lift loops to paths of real numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha\simeq\beta$, then $w(\alpha)=w(\beta)$.
+  title: Well defined
+- id: s2
+  output: We have $w(\alpha\cdot\beta)=w(\alpha)+w(\beta)$.
+  title: A homomorphism
+- id: s3
+  output: The map $w$ is bijective on classes.
+  title: Bijective
+lean:
+  path: lean/Arche/Lessons/Loops/Winding.lean
+  declaration: Arche.Lessons.Loops.Winding.periodOne
+  scope: Square lifting, shifted concatenation and interpolation of lifts give the winding isomorphism. The exponential
+    homeomorphism transports it to ℝ/ℤ and the film t ↦ [nt] has winding n.

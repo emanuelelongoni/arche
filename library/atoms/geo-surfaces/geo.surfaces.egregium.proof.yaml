@@ -1,0 +1,59 @@
+id: geo.surfaces.egregium.proof
+kind: proof
+cluster: geo-surfaces
+status: draft
+title: Split second derivatives into two parts
+gist: The normal parts give the curvature, the tangent parts are known from lengths, and one combination of complete
+  second derivatives is known too.
+body: |-
+  *The idea*
+
+  $LP-M^2$ is what remains of $\langle X_{uu},X_{vv}\rangle-\langle X_{uv},X_{uv}\rangle$ after the products of the tangent parts are subtracted.
+
+  *The argument*
+
+  *Step 1.* The products of $X_{uu},X_{uv},X_{vv}$ with $X_u$ and $X_v$ are determined by the first derivatives of $E,F,G$. We have
+  $$\langle X_{uu},X_u\rangle=\tfrac12E_u,\ \langle X_{uv},X_u\rangle=\tfrac12E_v,\ \langle X_{uv},X_v\rangle=\tfrac12G_u,\ \langle X_{vv},X_v\rangle=\tfrac12G_v,$$
+  $$\langle X_{uu},X_v\rangle=F_u-\tfrac12E_v,\qquad\langle X_{vv},X_u\rangle=F_v-\tfrac12G_u.$$
+  So the tangent parts of the three vectors, written in the basis $X_u,X_v$, have coefficients that are computed from $E,F,G$ and first derivatives. The same holds for the scalar products of these tangent parts.
+
+  *Step 2.* We have $\langle X_{uu},X_{vv}\rangle-\langle X_{uv},X_{uv}\rangle=-\frac12E_{vv}+F_{uv}-\frac12G_{uu}$. Differentiate $\langle X_{uu},X_v\rangle=F_u-\frac12E_v$ in $v$ and $\langle X_{uv},X_v\rangle=\frac12G_u$ in $u$, and subtract. The members with $\langle X_{uuv},X_v\rangle$ cancel.
+
+  *Step 3.* The general claim holds. The normal parts of $X_{uu},X_{uv},X_{vv}$ are $LN,MN,PN$. So $LP-M^2$ is the number in the second step minus the difference of the products of the tangent parts. Divide by $EG-F^2$.
+
+  *Step 4.* The formula for $F=0$ holds. Now the basis $X_u,X_v$ is orthogonal. By the first step the products of the tangent parts are
+  $$\langle X_{uu}^{\rm t},X_{vv}^{\rm t}\rangle=-\frac{E_uG_u}{4E}-\frac{E_vG_v}{4G},\qquad\langle X_{uv}^{\rm t},X_{uv}^{\rm t}\rangle=\frac{E_v^2}{4E}+\frac{G_u^2}{4G}.$$
+  So $EG\,K=-\frac12E_{vv}-\frac12G_{uu}+\frac{E_uG_u}{4E}+\frac{E_vG_v}{4G}+\frac{E_v^2}{4E}+\frac{G_u^2}{4G}$. Differentiation of the right side of the formula in the theorem gives the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: geo.surfaces.egregium
+requires:
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Write the curvature with the second fundamental form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The products of $X_{uu},X_{uv},X_{vv}$ with $X_u$ and $X_v$ are determined by the first derivatives of
+    $E,F,G$.
+  title: Tangent parts
+- id: s2
+  output: We have $\langle X_{uu},X_{vv}\rangle-\langle X_{uv},X_{uv}\rangle=-\frac12E_{vv}+F_{uv}-\frac12G_{uu}$.
+  title: A combination of second derivatives
+- id: s3
+  output: The general claim holds.
+  title: The general claim
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The formula for $F=0$ holds.
+  title: Perpendicular coordinates
+  after:
+  - s3

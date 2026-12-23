@@ -1,0 +1,62 @@
+id: ana.transform.hermite.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Climbing up and down
+gist: One operator leads from each function to the next, its adjoint leads back, and the transform exchanges neither
+  of them with the other.
+body: |-
+  *The idea*
+
+  The operators satisfy $a^-a^+-a^+a^-=4\pi$, and $a^-h_0=0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $a^+(ph_0)=(4\pi xp-p')h_0$, so the degree grows by $1$. By [[ana.transform.rules]] the transform of $2\pi xf$ is $i\hat f'$ and that of $f'$ is $2\pi i\xi\hat f$. So the transform of $a^+f$ is $i\hat f'-2\pi i\xi\hat f=-i\,a^+\hat f$. And $\hat h_0=h_0$.
+
+  *Step 2.* Part (b) holds. One computes $a^-a^+f-a^+a^-f=4\pi f$ from $(xf)'-xf'=f$. So $a^-h_{n+1}=a^+a^-h_n+4\pi h_n$. For $n=0$ this is $4\pi h_0$, because $a^-h_0=0$, and the first claim follows by induction. Integration by parts gives $\int(a^+f)g=\int f(a^-g)$. So $\int h_nh_m=\int h_{n-1}a^-h_m$ for $n\ge1$. This is $0$ for $m=0$, and $4\pi m\int h_{n-1}h_{m-1}$ for $m\ge1$. After $m$ steps the integral is $0$ for $n>m$, and for $n=m$ it is $(4\pi)^nn!\int h_0^2$, where $\int e^{-2\pi x^2}dx=\frac1{\sqrt2}$.
+
+  *Step 3.* Part (c) holds. Let $f\in L^2$ be perpendicular to all $h_n$. By (a) $\int f(x)x^nh_0(x)\,dx=0$ for all $n\ge0$. Let $u=fh_0$. This is integrable, and
+  $$\hat u(\xi)=\int u(x)\sum_{n\ge0}\frac{(-2\pi ix\xi)^n}{n!}dx=\sum_{n\ge0}\frac{(-2\pi i\xi)^n}{n!}\int x^nu(x)\,dx=0.$$
+  Sum and integral may be exchanged, because $|f(x)|e^{-\pi x^2+2\pi|x\xi|}$ is integrable. By [[ana.transform.integrable]] $u=0$ and $f=0$. $\blacksquare$
+
+  *Remarks*
+
+  This gives another proof of Plancherel's theorem: the transform multiplies each vector of an orthogonal basis by a number of absolute value $1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.hermite
+requires:
+- atom: ana.transform.rules
+  capability: apply
+  reason: Compute the transform after one step up.
+- atom: ana.transform.integrable
+  capability: apply
+  reason: Show that nothing is perpendicular to all functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Steps up
+- id: s2
+  output: Part (b) holds.
+  title: Steps down
+- id: s3
+  output: Part (c) holds.
+  title: Completeness
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Transform/Hermite.lean
+  declaration: Arche.Lessons.Transform.Hermite.basis
+  scope: The companion theorem ladder proves the degree, eigenvalues, raising and lowering laws and all product
+    integrals by the commutator and integration by parts. The normalized functions form a Hilbert basis by polynomial
+    spanning, Gaussian-dominated moment expansion and Fourier uniqueness.

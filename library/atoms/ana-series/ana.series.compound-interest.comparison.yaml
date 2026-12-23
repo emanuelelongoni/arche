@@ -1,0 +1,21 @@
+id: ana.series.compound-interest.comparison
+kind: comparison
+cluster: ana-series
+status: draft
+title: Dividing neighbours or finding the right factors
+gist: One proof computes a quotient, and the other sees the next term as a mean.
+body: |-
+  The proof by Bernoulli's inequality [[ana.series.compound-interest.proof-by-bernoulli]] is a calculation that one finds by trying: divide and estimate. It needs only induction in the background.
+
+  The proof by means [[ana.series.compound-interest.proof-by-means]] explains the result. Interest that is spread evenly over more dates gives more, for the same reason that a product with a given sum is largest when its factors are equal. The same idea shows that $\bigl(1+\frac xn\bigr)^n$ increases for every $x\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.series.compound-interest.proof-by-bernoulli
+- ana.series.compound-interest.proof-by-means
+requires:
+- atom: ana.series.compound-interest
+  capability: read
+  reason: Know the two sequences that enclose the number $e$.

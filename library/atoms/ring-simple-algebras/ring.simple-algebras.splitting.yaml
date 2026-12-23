@@ -1,0 +1,26 @@
+id: ring.simple-algebras.splitting
+kind: statement
+cluster: ring-simple-algebras
+status: draft
+title: Fields that split an algebra
+gist: After an extension of the field every central simple algebra becomes a matrix algebra, so its dimension is
+  a square.
+body: |-
+  Let $A$ be a central simple algebra of finite dimension over a field $K$. An extension $L$ of $K$ *splits* $A$ if $A\otimes L\cong M_n(L)$ for some $n$, as algebras over $L$.
+
+  (a) If $D$ is a division algebra with centre $K$ of finite dimension, each maximal commutative subfield $L$ of $D$ splits $D$.
+
+  (b) $D$ has a maximal commutative subfield that is separable over $K$.
+
+  (c) $A$ is split by some finite Galois extension of $K$, and $\dim_KA=n^2$ for an integer $n$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.simple-algebras.brauer
+  capability: read
+  reason: Know similar algebras.
+- atom: ring.noncomm.maximal-subfield
+  capability: read
+  reason: Know maximal subfields of division algebras.

@@ -1,0 +1,65 @@
+id: nt.primes.legendre.proof-remove-the-last-digit
+kind: proof
+cluster: nt-primes
+status: draft
+title: Removing the last digit
+gist: The multiples of p in a factorial form a smaller factorial, whose size is n without its last digit.
+body: |-
+  *The idea*
+
+  Among the factors $1,2,\ldots,n$ only the multiples of $p$ matter. Take one factor $p$ out of each of them. What is left is a smaller factorial, so the question has been reduced to a smaller number.
+
+  *The argument*
+
+  For $n\ge0$ put $m=\lfloor n/p\rfloor$. In base $p$, $m$ is $n$ without its last digit.
+
+  *Step 1.* For every $n\ge0$ and $m=\lfloor n/p\rfloor$, $\;v_p(n!)=m+v_p(m!)$. The multiples of $p$ among $1,\ldots,n$ are $p,2p,\ldots,mp$. Their product is $p^m\,m!$. The other factors are not divisible by the prime $p$, so neither is their product. Since $v_p$ of a product is the sum of the values of $v_p$, the claim follows.
+
+  *Step 2.* Formula (a) holds for every $n\ge0$. We use induction on $n$. For $n=0$ both sides are $0$. For $n\ge1$ we have $m<n$, so (a) holds for $m$. For $i\ge1$, $\lfloor m/p^i\rfloor=\lfloor n/p^{i+1}\rfloor$, because removing one digit and then $i$ digits is the same as removing $i+1$ digits. With the first step
+  $$v_p(n!)=\Bigl\lfloor\frac np\Bigr\rfloor+\sum_{i\ge1}\Bigl\lfloor\frac n{p^{i+1}}\Bigr\rfloor=\sum_{i\ge1}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor.$$
+
+  *Step 3.* Formula (b) holds for every $n\ge0$. We use induction again, and for $n=0$ both sides are $0$. For $n\ge1$ let $a$ be the last digit of $n$, so $n=pm+a$ and $s_p(n)=s_p(m)+a$. By the first step and the formula for $m$,
+  $$(p-1)\,v_p(n!)=(p-1)m+\bigl(m-s_p(m)\bigr)=pm-s_p(m)=(n-a)-\bigl(s_p(n)-a\bigr)=n-s_p(n).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.legendre
+requires:
+- atom: nt.primes.legendre
+  capability: read
+  reason: Use the notation $v_p$ and $s_p$.
+relations:
+- relation: contrasts-with
+  target: grp.sylow.sylow-of-sn.proof-legendre-and-wreath
+  reason: That proof counts all pairs at once, and this one removes one digit at a time.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge0$ and $m=\lfloor n/p\rfloor$, $\;v_p(n!)=m+v_p(m!)$.
+  title: Pass from n to its quotient by p
+- id: s2
+  output: Formula (a) holds for every $n\ge0$.
+  title: Add up the quotients
+  after:
+  - s1
+- id: s3
+  output: Formula (b) holds for every $n\ge0$.
+  title: Add up the digits
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Primes/Legendre.lean
+  declaration: Arche.Lessons.Primes.Legendre.legendre
+  scope: Both factorial formulas hold including zero, with any cutoff whose next power exceeds n. Induction accumulates
+    each multiple pj as one plus the exponent in j, then separate inductions sum quotients and digits.

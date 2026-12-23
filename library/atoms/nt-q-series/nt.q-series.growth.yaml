@@ -1,0 +1,21 @@
+id: nt.q-series.growth
+kind: statement
+cluster: nt-q-series
+status: draft
+title: How fast the number of partitions grows
+gist: The logarithm of the number of partitions is asymptotically a constant times the square root.
+body: |-
+  Let $p(n)$ be the number of the partitions of $n$. Then
+  $$\lim_{n\to\infty}\frac{\ln p(n)}{\sqrt n}=\pi\sqrt{\frac23}.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.growth
+  capability: read
+  reason: Know the upper bound for the number of partitions.
+relations:
+- relation: generalises
+  target: comb.partitions.growth
+  reason: The upper bound found there is the right one.

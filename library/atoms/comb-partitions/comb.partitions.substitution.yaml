@@ -1,0 +1,21 @@
+id: comb.partitions.substitution
+kind: statement
+cluster: comb-partitions
+status: draft
+title: Substituting one series into another
+gist: A series without constant term can be put into every other series, and it can be reversed when its linear
+  coefficient is a unit.
+body: |-
+  Let $R$ be a commutative ring, and let $G\in R[\![X]\!]$ have the constant coefficient $0$.
+
+  (a) For every $A=\sum a_nX^n$ the sum $A(G)=\sum a_nG^n$ converges. The map $A\mapsto A(G)$ respects sums, products and convergent infinite sums. If $H$ has the constant coefficient $0$ as well, then $(A(G))(H)=A(G(H))$.
+
+  (b) There is a series $F$ with constant coefficient $0$ and $G(F)=X$ if and only if $[X^1]G$ is a unit of $R$. In this case $F$ is unique, and $F(G)=X$ too.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know formal power series and their convergence.

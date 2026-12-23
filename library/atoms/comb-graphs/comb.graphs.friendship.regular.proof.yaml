@@ -1,0 +1,58 @@
+id: comb.graphs.friendship.regular.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: Match the friends of two strangers
+gist: Two people who are not friends have equally many friends, and this spreads to everybody.
+body: |-
+  *The idea*
+
+  If $x$ and $y$ are not friends, each friend $u$ of $x$ shares exactly one friend with $y$. This matches the friends of $x$ with those of $y$.
+
+  *The argument*
+
+  *Step 1.* If $x\ne y$ are not neighbours, then $d(x)=d(y)$. For a neighbour $u$ of $x$ let $f(u)$ be the common neighbour of $u$ and $y$. It is a neighbour of $y$, and it is not $x$. If $f(u)=f(u')=z$ for $u\ne u'$, then $x$ and $z$ would be two common neighbours of $u$ and $u'$. So $f$ is injective, and $d(x)\le d(y)$. Exchange $x$ and $y$.
+
+  *Step 2.* All degrees are equal. Otherwise let $A$ be the set of the vertices with a certain degree and $B$ the set of the others, both not empty. By the first step each vertex of $A$ is a neighbour of each vertex of $B$. If $A$ and $B$ both had two elements, two vertices of $A$ would have two common neighbours in $B$. So one of the sets has only one element, and this vertex is a neighbour of all others, against the assumption.
+
+  *Step 3.* We have $n=d(d-1)+1$ and $d\ge3$. Fix $x$. Every other vertex is reached from $x$ by exactly one walk $x,u,y$ with $y\ne x$. There are $d(d-1)$ such walks. For $d\le1$ we get $n=1$, and for $d=2$ we get $n=3$. In these cases some vertex is a neighbour of all others: for $n=3$ two of the vertices are neighbours of each. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.friendship.regular
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x\ne y$ are not neighbours, then $d(x)=d(y)$.
+  title: Two vertices that are not neighbours
+- id: s2
+  output: All degrees are equal.
+  title: All vertices
+  after:
+  - s1
+- id: s3
+  output: We have $n=d(d-1)+1$ and $d\ge3$.
+  title: Their number
+  after:
+  - s2
+hypotheses:
+- hypothesis: Two different vertices have exactly one common neighbour.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: No vertex is a neighbour of all others.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Graphs/Friendship.lean
+  declaration: Arche.Lessons.Graphs.Friendship.regular
+  scope: Under unique common neighbours and absence of a universal vertex, neighbour injections force equal degrees
+    and counting two-step walks gives n = d(d−1)+1 and d ≥ 3. The degree-class argument chooses a non-neighbour
+    in each of two putative classes.

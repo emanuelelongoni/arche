@@ -1,0 +1,70 @@
+id: comb.graphs.moore.proof
+kind: proof
+cluster: comb-graphs
+status: draft
+title: The multiplicities must be integers
+gist: The condition gives a quadratic equation for the matrix, and the trace leads to a divisor of fifteen.
+body: |-
+  *The idea*
+
+  From a vertex one reaches $d$ neighbours and then $d(d-1)$ further vertices. If this is everything, any two vertices that are not neighbours have exactly one common neighbour.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x$ be a vertex. Its $d$ neighbours are not joined to each other, because there are no triangles. Each has $d-1$ other neighbours, and all these are different, because there are no cycles of length $4$. So there are at least $1+d+d(d-1)=d^2+1$ vertices.
+
+  *Step 2.* In (b) the matrix $A$ with $A_{xy}=1$ for edges and $0$ otherwise satisfies $A^2+A-(d-1)I=J$, where all entries of $J$ are $1$. By the first step every vertex that is different from $x$ and not a neighbour of $x$ has exactly one common neighbour with $x$. Neighbours have no common neighbour. So $A^2$ has the entry $d$ on the diagonal, $0$ for neighbours and $1$ otherwise.
+
+  *Step 3.* Part (b) holds. By [[lin.spectral.real-spectral]] $A$ has an orthonormal basis of eigenvectors that contains a multiple of $(1,\ldots,1)$, with the eigenvalue $d$. The other $d^2$ eigenvalues $\lambda$ satisfy $\lambda^2+\lambda-(d-1)=0$. So they are $\frac{-1+s}2$ and $\frac{-1-s}2$ with $s=\sqrt{4d-3}$. Let them occur $a$ and $b$ times. Then $a+b=d^2$, and the trace of $A$ is $0$, so
+  $$2d-d^2+(a-b)s=0.$$
+  If $s$ is not rational, then $a=b$ and $d=2$. Otherwise $s$ is an integer, and $d=\frac{s^2+3}4$. Multiply by $16$ and substitute: $16(a-b)s=(s^2+3)(s^2-5)=s^4-2s^2-15$. So $s$ divides $15$. The values $s=1,3,5,15$ give $d=1,3,7,57$, and $d\ge2$. $\blacksquare$
+
+  *Remarks*
+
+  For $d=2$ the cycle with $5$ vertices is such a graph, for $d=3$ the Petersen graph, and for $d=7$ a graph with $50$ vertices found by Hoffman and Singleton. Whether there is one for $d=57$, with $3250$ vertices, is not known.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.graphs.moore
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise a symmetric matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Neighbours of neighbours
+- id: s2
+  output: In (b) the matrix $A$ with $A_{xy}=1$ for edges and $0$ otherwise satisfies $A^2+A-(d-1)I=J$, where all
+    entries of $J$ are $1$.
+  title: An equation for the matrix
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The trace
+  after:
+  - s2
+hypotheses:
+- hypothesis: There are no cycles of length $3$ and $4$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $G$ has $d^2+1$ vertices, in part (b).
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Graphs/Moore.lean
+  declaration: Arche.Lessons.Graphs.Moore.moore
+  scope: Counts the first two layers using the forbidden triangles and quadrilaterals expressed by their edges,
+    proving the bound for a nonempty graph. At equality the adjacency identity, spectral multiplicities, trace and
+    divisor calculation give exactly the necessary alternatives 2, 3, 7 and 57.

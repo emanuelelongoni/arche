@@ -1,0 +1,22 @@
+id: ana.transform.sampling
+kind: statement
+cluster: ana-transform
+status: draft
+title: The sampling theorem
+gist: A signal without high frequencies is determined by its values at equally spaced times.
+body: |-
+  Let $g\in L^2(\mathbb R)$ be $0$ outside $[-\frac12,\frac12]$, and let $f(x)=\int_{-1/2}^{1/2}g(\xi)e^{2\pi ix\xi}d\xi$. Put $s(x)=\frac{\sin\pi x}{\pi x}$ and $s(0)=1$. Then
+  $$f(x)=\sum_{n\in\mathbb Z}f(n)\,s(x-n),\qquad\int_{\mathbb R}|f(x)|^2dx=\sum_{n\in\mathbb Z}|f(n)|^2.$$
+  The series converges uniformly.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the transform of square integrable functions.
+relations:
+- relation: illuminates
+  target: ana.fourier.parseval
+  reason: The values of the signal are the Fourier coefficients of its transform.

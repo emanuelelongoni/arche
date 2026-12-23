@@ -1,0 +1,21 @@
+id: grp.symmetric.classification
+kind: statement
+cluster: grp-symmetric
+status: draft
+title: All irreducible representations of the symmetric groups
+gist: In characteristic zero the Specht modules are irreducible, no two are isomorphic, and there are no others.
+body: |-
+  Let $K$ be a field of characteristic $0$ and $n\ge1$. For each partition $\lambda$ of $n$ the Specht module $S^\lambda$ over $K$ is irreducible. For $\lambda\ne\mu$ the modules $S^\lambda$ and $S^\mu$ are not isomorphic. Each irreducible representation of $S_n$ over $K$ of finite dimension is isomorphic to some $S^\lambda$.
+
+  The dimension of $S^\lambda$ is the number $f^\lambda$ of the standard tableaux of the shape $\lambda$, and the vectors $e_t$ for the standard tableaux $t$ are a basis of $S^\lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.symmetric.submodule
+  capability: read
+  reason: Know the submodule theorem.
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: Know the number of standard tableaux.

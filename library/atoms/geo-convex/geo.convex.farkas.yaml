@@ -1,0 +1,20 @@
+id: geo.convex.farkas
+kind: statement
+cluster: geo-convex
+status: draft
+title: Farkas's lemma
+gist: Either a vector lies in a cone, or a hyperplane shows that it does not.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix and $b$ a column of length $m$. Exactly one of the following holds.
+
+  (a) There is $x\ge0$ with $Ax=b$.
+
+  (b) There is $y$ with $A^{\mathsf T}y\ge0$ and $y\cdot b<0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know cones.

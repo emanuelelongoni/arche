@@ -1,0 +1,60 @@
+id: comb.partitions.lagrange.proof-by-rotations
+kind: proof
+cluster: comb-partitions
+status: draft
+title: Climbing to the height k
+gist: The coefficients count sequences that reach a height for the first time at the end, and rotations count these.
+body: |-
+  *The idea*
+
+  Let $\varphi=\sum\varphi_jX^j$. A choice of the term with $X^j$ is a step of height $1-j$: one can go up by $1$, stay, or fall. The power $f^k$ counts the walks that reach the height $k$ for the first time at their end. The factor $\frac kn$ is the share of such walks among all rotations.
+
+  *The argument*
+
+  Consider sequences $j_1,\ldots,j_n$ of integers $j_i\ge0$ with the weight $\varphi_{j_1}\cdots\varphi_{j_n}$. After $m$ steps the sequence has the height $\sum_{i\le m}(1-j_i)$. For $k\ge0$ call the sequence $k$-climbing if it has the height $k$ after $n$ steps and never before. Let $F_k$ be the sum of $X^n$ times the weight over all $k$-climbing sequences of all lengths $n$.
+
+  *Step 1.* We have $F_k=F_1^k$ and $F_1=X\varphi(F_1)$. No step rises by more than $1$. So a $k$-climbing sequence reaches the heights $1,2,\ldots,k$ for the first time one after another, and this divides it into $k$ pieces that are $1$-climbing. A $1$-climbing sequence begins with some $j$, with the factor $X\varphi_j$. Then it has the height $1-j$ and has to climb by $j$ more. So $F_1=\sum_jX\varphi_jF_j=X\sum_j\varphi_jF_1^j$.
+
+  *Step 2.* The solution $f$ is unique, so $f^k=F_k$. In $f=X\varphi(f)$ the coefficient of $X^n$ on the right depends only on the coefficients of $f$ of smaller degree. So the equation determines $f$ step by step.
+
+  *Step 3.* Of the $n$ rotations of a sequence of length $n$ with the height $k\ge1$ at the end exactly $k$ are $k$-climbing. Continue the sequence periodically in both directions, and let $S_i$ be the heights, so $S_{i+n}=S_i+k$. The rotation that ends at the place $i$ is $k$-climbing exactly if $S_i>S_l$ for all $l$ with $i-n<l<i$. As $S_{l-n}=S_l-k$, this means that $S_i$ is larger than all previous heights. Each new record is larger by exactly $1$ than the previous one. Over one period the largest height grows by $k$. So each period contains exactly $k$ records.
+
+  *Step 4.* The formula holds. The sum of the weights of all sequences of length $n$ with the height $k$ at the end, that is, with $j_1+\cdots+j_n=n-k$, is $[X^{n-k}]\varphi^n$. Rotations have the same weight. By the third step $n$ times the weight of the $k$-climbing sequences of length $n$ is $k$ times this sum. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.partitions.lagrange
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $F_k=F_1^k$ and $F_1=X\varphi(F_1)$.
+  title: Sequences that climb
+- id: s2
+  output: The solution $f$ is unique, so $f^k=F_k$.
+  title: They solve the equation
+  after:
+  - s1
+- id: s3
+  output: Of the $n$ rotations of a sequence of length $n$ with the height $k\ge1$ at the end exactly $k$ are $k$-climbing.
+  title: Rotations
+- id: s4
+  output: The formula holds.
+  title: The coefficient
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $R$ contains $\mathbb Q$.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Partitions/Lagrange.lean
+  declaration: Arche.Lessons.Partitions.Lagrange.Rotation.byRotations
+  scope: First-passage concatenation and the first step give the equation, and coefficient recursion proves uniqueness
+    without the unit hypothesis. Tracking record heights over a moving period counts marked rotations and proves
+    the undivided identity over every commutative ring before division in a rational algebra.

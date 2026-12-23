@@ -1,0 +1,55 @@
+id: comb.ramsey.van-der-waerden.proof-by-dynamics
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Colourings as points of a space
+gist: The colourings of the integers form a compact space, and a point that returns at equal steps gives a progression.
+body: |-
+  *The idea*
+
+  This is a proof by Furstenberg and Weiss. Shifting a colouring is a homeomorphism. If a colouring and its shifts by $n,2n,\ldots$ agree at the place $0$, the numbers $0,n,2n,\ldots$ have the same colour.
+
+  *The argument*
+
+  *Step 1.* For every colouring $\gamma$ of $\mathbb Z$ with $c$ colours and every $k$ there are $a$ and $d\ge1$ such that $a,a+d,\ldots,a+(k-1)d$ have the same colour. Let $\Omega$ be the space of all colourings of $\mathbb Z$. By [[top.compact.countable-product]] it is a compact metric space, and there is $\varepsilon>0$ such that two colourings with a distance less than $\varepsilon$ agree at $0$. Let $(S\omega)(m)=\omega(m+1)$, a homeomorphism of $\Omega$. Let $X$ be the closure of the set of all $S^m\gamma$ with $m\in\mathbb Z$. We have $S(X)=X$. By [[top.dynamics.multiple-recurrence]] there are $\omega\in X$ and $d\ge1$ such that $\omega(0)=\omega(d)=\cdots=\omega((k-1)d)$. As $\omega$ is a limit of shifts of $\gamma$, there is $a$ such that $S^a\gamma$ agrees with $\omega$ at these finitely many places.
+
+  *Step 2.* There is $N$ as claimed. Otherwise there is for each $n$ a colouring of $\{-n,\ldots,n\}$ with $c$ colours without such a progression, because this set is a translate of $\{1,\ldots,2n+1\}$. Continue it to $\mathbb Z$ in any way. A subsequence of these colourings converges to a colouring $\gamma$ of $\mathbb Z$. By the first step $\gamma$ has a progression with one colour. Infinitely many of the colourings agree with $\gamma$ on this progression, and it lies in $\{-n,\ldots,n\}$ for large $n$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The proof gives no bound for $N$. The proof with the theorem of Hales and Jewett is purely combinatorial. Here the same induction is hidden in the choice of points that come close to each other.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.ramsey.van-der-waerden
+requires:
+- atom: top.dynamics.multiple-recurrence
+  capability: apply
+  reason: Find a colouring that is close to several of its shifts.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that the space of colourings is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every colouring $\gamma$ of $\mathbb Z$ with $c$ colours and every $k$ there are $a$ and $d\ge1$ such
+    that $a,a+d,\ldots,a+(k-1)d$ have the same colour.
+  title: Colourings of all integers
+- id: s2
+  output: There is $N$ as claimed.
+  title: Back to finite sets
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Dynamics/VanDerWaerden.lean
+  declaration: Arche.Lessons.Dynamics.VanDerWaerden.finiteProgression
+  scope: Multiple recurrence on the two-sided shift orbit closure gives an integer progression, then a convergent
+    subsequence of translated colorings gives the finite interval result. Colorings are total functions on the naturals
+    whose values outside the interval are immaterial.

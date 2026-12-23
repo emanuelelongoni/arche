@@ -1,0 +1,32 @@
+id: x.comb.extremal.unit-distances.solution
+kind: solution
+cluster: comb-extremal
+status: draft
+title: Two circles meet in at most two points
+gist: Points at distance one from two given points lie on two circles, so there are at most two of them.
+body: |-
+  *The answer*
+
+  The graph of the unit distances contains no two vertices with three common neighbours.
+
+  *The argument*
+
+  *Step 1.* The bound holds. Join two points of $X$ if their distance is $1$. The common neighbours of two different points $a$ and $b$ lie on the circles with radius $1$ around $a$ and $b$. These are different circles, so they have at most two common points. The theorem with $t=2$ and $s=3$ gives $m\le\frac12\bigl(\sqrt2\,n^{3/2}+n\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.comb.extremal.unit-distances
+requires:
+- atom: comb.extremal.kovari
+  capability: apply
+  reason: Bound the number of the edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: The graph

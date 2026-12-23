@@ -1,0 +1,66 @@
+id: nt.ideals.forms.proof
+kind: proof
+cluster: nt-ideals
+status: draft
+title: The quotient of the basis
+gist: Both an ideal class and a form are described by a point in the upper half-plane.
+body: |-
+  *The idea*
+
+  A form is $a\,|x+\tau y|^2$ with a point $\tau$ of the upper half-plane. For $q_I$ one has $\tau=\frac\beta\alpha$.
+
+  *The argument*
+
+  *Step 1.* The function $q_I$ is a form with the discriminant $D$. The coefficients of $N(\alpha x+\beta y)$ are $\alpha\bar\alpha$, $\alpha\bar\beta+\bar\alpha\beta$ and $\beta\bar\beta$. They are integers in $I\bar I=(N(I))$, so $N(I)$ divides them. The discriminant of $N(\alpha x+\beta y)$ is $(\alpha\bar\beta-\bar\alpha\beta)^2$. For the basis $1,\omega$ of $\mathcal O$ this is $D$. The basis of $I$ arises from it by an integer matrix whose determinant is $\pm N(I)$, as one sees for the basis in the proof of [[nt.ideals.norm]]. So the discriminant is $N(I)^2D$.
+
+  *Step 2.* The class of $q_I$ depends only on the class of $I$. Two bases of the required kind differ by an integer matrix with determinant $1$: the determinant is $\pm1$, and its sign is that of the quotient of the imaginary parts. This is an equivalence of forms. If $I$ is replaced by $\gamma I$ with the basis $\gamma\alpha,\gamma\beta$, numerator and denominator are multiplied by $N(\gamma)$.
+
+  *Step 3.* Every form $ax^2+bxy+cy^2$ occurs. Let $\beta=\frac{b+\sqrt D}2$. As $b\equiv D\pmod2$, $\beta\in\mathcal O$, and $\beta$ differs from $\omega$ by an integer. Let $I=\mathbb Za+\mathbb Z\beta$. It is an ideal: $\beta^2=b\beta-ac$, and $\mathcal O=\mathbb Z+\mathbb Z\beta$. It has the norm $a$. We have $N(ax+\beta y)=a^2x^2+abxy+\frac{b^2-D}4y^2=a(ax^2+bxy+cy^2)$.
+
+  *Step 4.* If $q_I$ and $q_J$ are equivalent, $I$ and $J$ are in the same class. By a change of the basis of $J$ we may assume $q_I=q_J$. For the bases $\alpha,\beta$ and $\alpha',\beta'$ the numbers $\tau=\frac\beta\alpha$ and $\tau'=\frac{\beta'}{\alpha'}$ are both the only zero of $q_I(-X,1)$ in the upper half-plane. So $\tau=\tau'$, and $\alpha'I=\alpha\alpha'(\mathbb Z+\mathbb Z\tau)=\alpha J$. $\blacksquare$
+
+  *Remarks*
+
+  So one can count ideal classes by counting reduced forms. For $D=-20$ these are $x^2+5y^2$ and $2x^2+2xy+3y^2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: nt.ideals.forms
+requires:
+- atom: nt.ideals.norm
+  capability: apply
+  reason: See that the coefficients are integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $q_I$ is a form with the discriminant $D$.
+  title: A form
+- id: s2
+  output: The class of $q_I$ depends only on the class of $I$.
+  title: Classes go to classes
+  after:
+  - s1
+- id: s3
+  output: Every form $ax^2+bxy+cy^2$ occurs.
+  title: Every form occurs
+  after:
+  - s1
+- id: s4
+  output: If $q_I$ and $q_J$ are equivalent, $I$ and $J$ are in the same class.
+  title: Different classes
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/QuadraticIdeals/Forms.lean
+  declaration: Arche.Lessons.QuadraticIdeals.Forms.bijection
+  scope: Proves the quotient bijection for oriented integral lattice bases stable under multiplication by the order
+    generator, using determinant index, scaling, the explicit inverse basis and the upper root in coordinates, with
+    the reduced example at −20 checked separately. The ideal classes are presented by these bases and homotheties,
+    without a separate identification with Mathlib’s ClassGroup.

@@ -1,0 +1,22 @@
+id: nt.padic.ultrametric
+kind: statement
+cluster: nt-padic
+status: draft
+title: Geometry with the strong triangle inequality
+gist: Every triangle has two equal longest sides, every point of a ball is its centre, and series are easy.
+body: |-
+  Let $K$ be a field with a nonarchimedean absolute value.
+
+  (a) If $|x|\ne|y|$, then $|x+y|=\max(|x|,|y|)$. So among the three sides of a triangle the two longest are equal.
+
+  (b) Let $B$ be the ball of all $x$ with $|x-a|\le r$, and let $b\in B$. Then $B$ is also the ball of all $x$ with $|x-b|\le r$. Of two balls with a common point, one contains the other.
+
+  (c) Let $K$ be complete, so that every Cauchy sequence converges. A series $x_0+x_1+x_2+\cdots$ in $K$ converges if and only if $x_n\to0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: Know nonarchimedean absolute values.

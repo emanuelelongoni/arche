@@ -1,0 +1,44 @@
+id: x.ana.ode.zeros.solution
+kind: solution
+cluster: ana-ode
+status: draft
+title: Compare with a sine
+gist: For each interval there is a sine function with zeros exactly at its ends.
+body: |-
+  *The answer*
+
+  Compare $z$ with $y(t)=\sin(t-a)$.
+
+  *The argument*
+
+  *Step 1.* There is a zero of $z$ between $a$ and $a+\pi$. The function $y$ satisfies $y''+y=0$ and has the neighbouring zeros $a$ and $a+\pi$. As $1+e^{-t}>1$, the second case in [[ana.ode.sturm]] (b) is impossible.
+
+  *Step 2.* There are infinitely many zeros, one in each of the intervals $(k\pi,(k+1)\pi)$ with an integer $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.ode.zeros
+requires:
+- atom: ana.ode.sturm
+  capability: apply
+  reason: Compare the two equations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a zero of $z$ between $a$ and $a+\pi$.
+  title: One interval
+- id: s2
+  output: There are infinitely many zeros, one in each of the intervals $(k\pi,(k+1)\pi)$ with an integer $k$.
+  title: Infinitely many
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LinearOde/Zeros.lean
+  declaration: Arche.Lessons.LinearOde.Zeros.oscillation
+  scope: Specializes Sturm comparison to the translated sine, deriving strict decrease of the oriented Wronskian
+    from the positive exponential term. Integer translates give an unbounded zero set, even allowing the zero solution.

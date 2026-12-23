@@ -1,0 +1,59 @@
+id: nt.approx.equidistribution.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Averages of waves
+gist: The average of a wave along the sequence tends to zero, and functions can be built from waves.
+body: |-
+  *The idea*
+
+  Counting visits means averaging a function that is $1$ on the interval and $0$ elsewhere. For the functions $e^{2\pi ikt}$ the average is a geometric sum and can be computed. Continuous functions are uniform limits of combinations of these, and the function of an interval lies between two continuous functions.
+
+  *The argument*
+
+  For a function $g$ of period $1$ let $A_N(g)=\frac1N\sum_{n=1}^Ng(n\alpha)$.
+
+  *Step 1.* For $g(t)=e^{2\pi ikt}$ with an integer $k$ we have $A_N(g)\to\int_0^1g(t)\,dt$. For $k=0$ both are $1$. For $k\ne0$ the integral is $0$. The number $z=e^{2\pi ik\alpha}$ is not $1$, because $k\alpha$ is not an integer. So
+  $$|A_N(g)|=\frac1N\Bigl|\frac{z(z^N-1)}{z-1}\Bigr|\le\frac2{N|z-1|}\to0.$$
+
+  *Step 2.* For every continuous $g$ of period $1$ we have $A_N(g)\to\int_0^1g(t)\,dt$. Let $\varepsilon>0$. By Weierstrass's approximation theorem there is a finite linear combination $h$ of the functions of the first step with $|g-h|\le\varepsilon$ everywhere. Then $|A_N(g)-A_N(h)|\le\varepsilon$ and $\bigl|\int g-\int h\bigr|\le\varepsilon$. By the first step $A_N(h)\to\int h$. So $\bigl|A_N(g)-\int g\bigr|\le3\varepsilon$ for all large $N$.
+
+  *Step 3.* The claim holds for the interval from $a$ to $b$. Let $\chi$ be the function of period $1$ that is $1$ on $[a,b)$ and $0$ on the rest of $[0,1)$. For every $\varepsilon>0$ there are continuous functions $g_1\le\chi\le g_2$ of period $1$ with $\int g_1\ge b-a-\varepsilon$ and $\int g_2\le b-a+\varepsilon$. For them one replaces each jump by a short straight line. Then $A_N(g_1)\le A_N(\chi)\le A_N(g_2)$. By the second step $b-a-2\varepsilon\le A_N(\chi)\le b-a+2\varepsilon$ for all large $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.equidistribution
+requires:
+- atom: nt.approx.equidistribution
+  capability: read
+  reason: Know which averages are studied.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $g(t)=e^{2\pi ikt}$ with an integer $k$ we have $A_N(g)\to\int_0^1g(t)\,dt$.
+  title: Waves
+- id: s2
+  output: For every continuous $g$ of period $1$ we have $A_N(g)\to\int_0^1g(t)\,dt$.
+  title: Continuous functions
+  after:
+  - s1
+- id: s3
+  output: The claim holds for the interval from $a$ to $b$.
+  title: Intervals
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/Equidistribution.lean
+  declaration: Arche.Lessons.Approximation.Equidistribution.equidistribution
+  scope: For irrational rotation the frequency in every half-open subinterval of the unit interval tends to its
+    length, indexing visits by i+1. Geometric sums and uniform Fourier approximation give convergence for continuous
+    functions, then linear ramps bound visits below and the complementary ramps give the upper bound by subtraction.

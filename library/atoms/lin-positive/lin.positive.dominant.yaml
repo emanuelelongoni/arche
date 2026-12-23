@@ -1,0 +1,16 @@
+id: lin.positive.dominant
+kind: statement
+cluster: lin-positive
+status: draft
+title: Strictly diagonally dominant matrices are invertible
+gist: If each diagonal entry outweighs the rest of its row, no nonzero vector can be sent to zero.
+body: Let $A=(a_{ij})$ be a complex $n$ by $n$ matrix with $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ for every $i$. Then
+  $A$ is invertible.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Know what an invertible matrix is.

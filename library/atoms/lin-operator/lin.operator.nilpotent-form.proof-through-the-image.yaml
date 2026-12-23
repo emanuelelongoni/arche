@@ -1,0 +1,77 @@
+id: lin.operator.nilpotent-form.proof-through-the-image
+kind: proof
+cluster: lin-operator
+status: draft
+title: Lengthening the chains of the image
+gist: Chains in the image can each be extended backwards by one vector, and new chains of length one fill the kernel.
+body: |-
+  *The idea*
+
+  $N$ maps its image into itself, and the image is a smaller space. So the image already has a basis of chains. Each chain starts with some $Nv$, and $v$ can be put in front of it.
+
+  *The argument*
+
+  Use induction on $\dim V$. For $V=\{0\}$ take no chains. Let $V\ne\{0\}$ and $W=N(V)$.
+
+  *Step 1.* We have $\dim W<\dim V$. If $W=V$, then $N^m(V)=V\ne\{0\}$ for all $m$, and $N$ is not nilpotent. So by induction $W$ has a basis of chains $w_i,Nw_i,\ldots,N^{l_i-1}w_i$ with $N^{l_i}w_i=0$, for $i=1,\ldots,r$.
+
+  *Step 2.* There are $v_1,\ldots,v_r$ with $Nv_i=w_i$, and vectors $u_1,\ldots,u_q$ for which the $N^{l_i}v_i$ and the $u_k$ together are a basis of $\ker N$. The $v_i$ exist because $w_i\in N(V)$. The vectors $N^{l_i}v_i=N^{l_i-1}w_i$ are members of the basis of $W$, so they are independent. They lie in $\ker N$, because $N^{l_i}w_i=0$. Extend them to a basis of $\ker N$.
+
+  *Step 3.* The vectors $N^jv_i$ with $0\le j\le l_i$ and the vectors $u_k$ are independent. Let a combination of them be $0$, with the coefficient $c_{ij}$ at $N^jv_i$. Apply $N$. The vectors in $\ker N$ disappear, and what remains is $\sum_i\sum_{j<l_i}c_{ij}N^jw_i=0$. So $c_{ij}=0$ for $j<l_i$. The rest is a relation between the $N^{l_i}v_i$ and the $u_k$, which are independent. So all coefficients are $0$.
+
+  *Step 4.* These vectors form a basis of $V$. Their number is $\sum_i(l_i+1)+q=\dim W+(r+q)=\dim W+\dim\ker N$. This is $\dim V$ by [[grp.linear.rank-nullity]]. They are arranged in the chains of the $v_i$, of length $l_i+1$, and the chains $u_k$ of length $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.nilpotent-form
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Count the vectors of the new basis.
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Complete a list to a basis of the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\dim W<\dim V$.
+  title: The image is smaller
+- id: s2
+  output: There are $v_1,\ldots,v_r$ with $Nv_i=w_i$, and vectors $u_1,\ldots,u_q$ for which the $N^{l_i}v_i$ and
+    the $u_k$ together are a basis of $\ker N$.
+  title: Extend the chains
+  after:
+  - s1
+- id: s3
+  output: The vectors $N^jv_i$ with $0\le j\le l_i$ and the vectors $u_k$ are independent.
+  title: The vectors are independent
+  after:
+  - s2
+- id: s4
+  output: These vectors form a basis of $V$.
+  title: The vectors are a basis
+  after:
+  - s3
+hypotheses:
+- hypothesis: $N$ is nilpotent.
+  used_in:
+  - s1
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s4
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: The ends of the chains are extended to a basis of the kernel.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Operator/Chains.lean
+  declaration: Arche.Lessons.Operator.Chains.throughImage
+  scope: Inducts on dimension, lifts the image chains and extends their ends to a kernel basis. Applying the operator
+    to a relation and counting by rank-nullity gives the basis indexed by chains and positions.

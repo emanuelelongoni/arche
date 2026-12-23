@@ -1,0 +1,54 @@
+id: nt.padic-analysis.extension.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Only one prime ideal
+gist: Completeness forbids that the prime p splits into two different prime ideals, because an idempotent modulo
+  p could be lifted.
+body: |-
+  *The idea*
+
+  Let $S$ be the integral closure of $\mathbb Z_p$ in $L$. It is a Dedekind domain and a finitely generated $\mathbb Z_p$-module.
+
+  *The argument*
+
+  *Step 1.* $S$ has exactly one nonzero prime ideal $Q$. Each nonzero prime ideal of $S$ contains $p$, since it lies above the only nonzero prime ideal of $\mathbb Z_p$. Suppose that there are at least two. By the Chinese remainder theorem $S/pS$ contains an idempotent different from $0$ and $1$. Let $e_1\in S$ be in its class, so $e_1^2-e_1\in pS$. Let $e_{k+1}=3e_k^2-2e_k^3$. Then $e_{k+1}-e_k=(e_k^2-e_k)(1-2e_k)$ and $e_{k+1}^2-e_{k+1}=(e_k^2-e_k)^2(4e_k^2-4e_k-3)$. So $e_k^2-e_k\in p^kS$ and $e_{k+1}-e_k\in p^kS$. As $S$ is a free $\mathbb Z_p$-module with a finite basis, the $e_k$ converge to some $e\in S$ with $e^2=e$ and $e\equiv e_1$ modulo $pS$. So $e\ne0,1$. This is impossible in a domain.
+
+  *Step 2.* The absolute value can be extended. For $x\ne0$ in $L$ let $w(x)$ be the exponent of $Q$ in the factorisation of the fractional ideal $xS$, and let $c=w(p)$. Then $|x|=p^{-w(x)/c}$ is an absolute value, and it extends $|\cdot|_p$. Its ring consists of the $x$ with $xS\subseteq S$, so it is $S$.
+
+  *Step 3.* There is only one extension. Let $\|\cdot\|$ be any extension. It is nonarchimedean, since the integers have size at most $1$. If $x\in S$, then $\|x\|\le1$, because from $x^m=-(a_{m-1}x^{m-1}+\cdots+a_0)$ with $a_i\in\mathbb Z_p$ and $\|x\|>1$ one gets $\|x\|^m\le\|x\|^{m-1}$. The set of the $x\in S$ with $\|x\|<1$ is a prime ideal that contains $p$, so it is $Q$. So $\|x\|=1$ for $x\in S\setminus Q$. Let $q\in Q$, $q\notin Q^2$. Each $x\ne0$ in $L$ is $q^{w(x)}$ times a quotient of two elements of $S\setminus Q$. So $\|x\|=\|q\|^{w(x)}$, and $x=p$ gives $\|q\|=p^{-1/c}$.
+
+  *Step 4.* The formula holds. Let $L'$ be a normal extension of $\mathbb Q_p$ that contains $L$. For an automorphism $\sigma$ of $L'$ over $\mathbb Q_p$ the map $x\mapsto|\sigma(x)|$ is an extension of $|\cdot|_p$, so $|\sigma(x)|=|x|$. $N(x)$ is a product of $n$ conjugates of $x$. So $|N(x)|=|x|^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.extension
+requires:
+- atom: ring.valuations.extension
+  capability: apply
+  reason: Describe the integral closure.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $S$ has exactly one nonzero prime ideal $Q$.
+  title: One prime ideal
+- id: s2
+  output: The absolute value can be extended.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: There is only one extension.
+  title: Uniqueness
+  after:
+  - s1
+- id: s4
+  output: The formula holds.
+  title: The formula
+  after:
+  - s3

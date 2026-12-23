@@ -1,0 +1,17 @@
+id: lin.forms.definite-minors
+kind: statement
+cluster: lin-forms
+status: draft
+title: Sylvester's criterion for positive definite matrices
+gist: A few determinants decide whether a real symmetric matrix is positive definite.
+body: Let $A$ be a real symmetric $n$ by $n$ matrix, and let $d_k$ be the determinant of the $k$ by $k$ matrix in
+  its upper left corner, for $1\le k\le n$. Then $x^{\mathsf T}Ax>0$ for all $x\ne0$ in $\mathbb R^n$ if and only
+  if $d_1,\ldots,d_n$ are all positive. Such a matrix is called *positive definite*.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know the form given by a symmetric matrix.

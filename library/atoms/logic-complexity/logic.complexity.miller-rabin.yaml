@@ -1,0 +1,22 @@
+id: logic.complexity.miller-rabin
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Testing primes with random numbers
+gist: For a composite number at least three quarters of all test numbers reveal that it is not a prime.
+body: |-
+  Let $n\ge3$ be odd and $n-1=2^sm$ with odd $m$. For $1\le a<n$ call $a$ a *witness* against $n$ if $a^m\not\equiv1$ and $a^{2^im}\not\equiv-1$ modulo $n$ for all $0\le i<s$.
+
+  (a) If $n$ is a prime, there is no witness.
+
+  (b) If $n$ is composite, at least $\frac34(n-1)$ of the numbers $1,\ldots,n-1$ are witnesses.
+
+  So if one tests $k$ random numbers that are chosen independently and uniformly from $1,\ldots,n-1$, a composite $n$ is not discovered with a probability of at most $4^{-k}$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.korselt
+  capability: read
+  reason: Know that Fermat's congruence can hold for composite numbers.

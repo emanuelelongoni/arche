@@ -1,0 +1,45 @@
+id: top.loops.topological-group.proof-by-two-products
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Two products that respect each other
+gist: Loops can be joined and can be multiplied point by point, and these operations must agree.
+body: |-
+  *The idea*
+
+  There are two ways to combine loops in $G$. The Eckmann–Hilton argument says that two operations that respect each other and have the same neutral element are equal and commutative.
+
+  *The argument*
+
+  *Step 1.* On $\pi_1(G,1)$ the formula $[\alpha]*[\beta]=[\alpha\beta]$ with $(\alpha\beta)(s)=\alpha(s)\beta(s)$ defines an operation whose neutral element is the class of the constant loop. If $H$ and $K$ are homotopies from $\alpha$ to $\alpha'$ and from $\beta$ to $\beta'$, the product $H(s,t)K(s,t)$ is one from $\alpha\beta$ to $\alpha'\beta'$.
+
+  *Step 2.* The two operations are equal and commutative. We have $(\alpha\cdot\beta)(\gamma\cdot\delta)=(\alpha\gamma)\cdot(\beta\delta)$, since both sides are $\alpha(2s)\gamma(2s)$ in the first half and $\beta(2s-1)\delta(2s-1)$ in the second. This is the interchange law. Use [[top.interchange.laws]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.topological-group
+requires:
+- atom: top.interchange.laws
+  capability: apply
+  reason: Conclude that two operations agree and commute.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On $\pi_1(G,1)$ the formula $[\alpha]*[\beta]=[\alpha\beta]$ with $(\alpha\beta)(s)=\alpha(s)\beta(s)$
+    defines an operation whose neutral element is the class of the constant loop.
+  title: Two operations
+- id: s2
+  output: The two operations are equal and commutative.
+  title: They agree
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Loops/TopologicalGroup.lean
+  declaration: Arche.Lessons.Loops.TopologicalGroup.products
+  scope: Pointwise multiplication descends to loop classes by multiplying homotopies. Interchange with concatenation
+    and the two unit laws give the product homotopy and commutativity of the fundamental group.

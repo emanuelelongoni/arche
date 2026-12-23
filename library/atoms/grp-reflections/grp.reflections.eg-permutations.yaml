@@ -1,0 +1,44 @@
+id: grp.reflections.eg-permutations
+kind: example
+cluster: grp-reflections
+status: draft
+title: Sorting as a reflection group
+gist: Exchanging two coordinates is a reflection, and the simple reflections exchange neighbours.
+body: |-
+  Let $S_n$ act on $\mathbb R^n$ by permuting the unit vectors, so $we_i=e_{w(i)}$. The transposition of $i$ and $j$ is the reflection for the root $\frac1{\sqrt2}(e_i-e_j)$.
+
+  *Positive roots*
+
+  Choose $v=(n,n-1,\ldots,1)$. Then the roots with $i<j$ are positive. The simple roots belong to $e_i-e_{i+1}$ for $1\le i<n$, because $e_i-e_j=(e_i-e_{i+1})+\cdots+(e_{j-1}-e_j)$. The simple reflections are the exchanges of neighbours.
+
+  *Inversions*
+
+  A permutation $w$ sends the root of $e_i-e_j$ with $i<j$ to a negative one exactly if $w(i)>w(j)$. So the number of positive roots that become negative is the number of inversions.
+
+  *With signs*
+
+  Allow in addition the changes of sign of the coordinates. This group has $2^nn!$ elements. Its roots are the $\pm e_i$ and the $\frac1{\sqrt2}(\pm e_i\pm e_j)$. With the same $v$ there are $n+n(n-1)=n^2$ positive ones. The simple roots belong to $e_1-e_2,\ldots,e_{n-1}-e_n$ and $e_n$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.simple-roots
+  capability: read
+  reason: Compare the general notions with permutations.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: read
+  reason: Know lengths and inversions of permutations.
+parts:
+- id: positive-roots
+  title: Positive roots
+- id: inversions
+  title: Inversions
+- id: with-signs
+  title: With signs
+lean:
+  path: lean/Arche/Lessons/Reflections/Permutations.lean
+  declaration: Arche.Lessons.Reflections.Permutations.systems
+  scope: Together with swap, catalogue, inversions and counts, proves the mirror formula, unique positive root indices,
+    inversion equality, both cardinalities and minimal cone generation by telescoping and separating functionals.
+    Coordinate signs and permutations act on real functions on Fin n.

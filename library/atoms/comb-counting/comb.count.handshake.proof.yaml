@@ -1,0 +1,45 @@
+id: comb.count.handshake.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Counting ends of edges
+gist: Count the pairs of an edge and one of its ends in two ways.
+body: |-
+  *The idea*
+
+  Count ends of edges, once vertex by vertex and once edge by edge.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_vd(v)=2e$, where $e$ is the number of edges. Consider the pairs of an edge and one of its ends. A vertex $v$ belongs to $d(v)$ pairs, and an edge belongs to $2$.
+
+  *Step 2.* The number of vertices of odd degree is even. The sum of all degrees is even by the first step. If the even degrees are left out, a sum of odd numbers remains that is even. So the number of its terms is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.handshake
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_vd(v)=2e$, where $e$ is the number of edges.
+  title: Count the pairs
+- id: s2
+  output: The number of vertices of odd degree is even.
+  title: Odd degrees
+  after:
+  - s1
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Counting/Handshake.lean
+  declaration: Arche.Lessons.Counting.Handshake.handshake
+  scope: Distinct endpoints on each labelled edge allow parallel edges. Summing incidences in both orders gives
+    the degree sum, then reduction modulo two proves evenness of the odd-degree count.

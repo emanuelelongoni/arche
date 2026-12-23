@@ -1,0 +1,43 @@
+id: x.ana.variations.broken.solution
+kind: solution
+cluster: ana-variations
+status: draft
+title: Round off the corner of a roof
+gist: A roof has the value zero, and rounding its corner costs as little as one likes.
+body: |-
+  *The answer*
+
+  The infimum is $0$. It is attained only if corners are permitted.
+
+  *The argument*
+
+  *Step 1.* The infimum is $0$. The roof $x(t)=\min(t,1-t)$ has $J=0$. Replace it near the corner, for $|t-\frac12|\le\varepsilon$, by the parabola with the slopes $1$ and $-1$ at the ends of this interval. It has slopes between $-1$ and $1$, so $J\le2\varepsilon$.
+
+  *Step 2.* No continuously differentiable $x$ has $J(x)=0$. Otherwise $x'=\pm1$ everywhere. As $x'$ is continuous, it is constant, and $x(1)\ne x(0)$. If corners are permitted, every zigzag line with the slopes $\pm1$ and the right ends is a minimum. The integrand is not convex in $x'$, and this is the reason. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.variations.broken
+requires:
+- atom: ana.variations.direct
+  capability: read
+  reason: Compare the integrand with the one in the direct method.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The infimum is $0$.
+  title: The infimum
+- id: s2
+  output: No continuously differentiable $x$ has $J(x)=0$.
+  title: Not attained
+lean:
+  path: lean/Arche/Lessons/Variations/Broken.lean
+  declaration: Arche.Lessons.Variations.Broken.broken
+  scope: Integrating the linearly interpolated slopes gives rounded roofs of cost at most twice the patch radius.
+    The intermediate value theorem and endpoint integral exclude smooth attainment, while corner proves attainment
+    by the roof and zigzag gives zero cost for slopes ±1.

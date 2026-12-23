@@ -1,0 +1,45 @@
+id: ring.invariants.alternating.proof
+kind: proof
+cluster: ring-invariants
+status: draft
+title: Split into two parts
+gist: One transposition splits an invariant into a symmetric and an alternating part, and an alternating polynomial
+  is divisible by all differences.
+body: |-
+  *The idea*
+
+  Let $\tau$ be a transposition. If $f$ is invariant under all even permutations, then $\tau f$ does not depend on $\tau$, because $\tau^{-1}\tau'$ is even.
+
+  *The argument*
+
+  *Step 1.* We have $f=\frac12(f+\tau f)+\frac12(f-\tau f)$, where the first part is symmetric and the second one changes its sign under each transposition. The permutation $\tau$ exchanges $f$ and $\tau f$, and so does every other transposition.
+
+  *Step 2.* A polynomial $h$ that changes its sign under each transposition is $b\Delta$ with exactly one symmetric $b$. If one puts $x_i=x_j$, then $h=-h$, so $h=0$. So $h$ is divisible by each $x_i-x_j$. These are prime elements, and none is a multiple of another. So $h=b\Delta$. As $\Delta$ changes its sign too, $b$ is symmetric. The decomposition is unique: if $a+b\Delta=0$, apply $\tau$ and get $a-b\Delta=0$. The square $\Delta^2$ does not change under transpositions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.invariants.alternating
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f=\frac12(f+\tau f)+\frac12(f-\tau f)$, where the first part is symmetric and the second one
+    changes its sign under each transposition.
+  title: Two parts
+- id: s2
+  output: A polynomial $h$ that changes its sign under each transposition is $b\Delta$ with exactly one symmetric
+    $b$.
+  title: Alternating polynomials
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Invariants/Alternating.lean
+  declaration: Arche.Lessons.Invariants.Alternating.alternating
+  scope: For at least two variables in characteristic different from two, splitting by a transposition gives unique
+    symmetric coefficients along 1 and the Vandermonde product, whose square is symmetric. Specialisation to each
+    diagonal proves divisibility and cancels distinct factors in the resulting domain, implementing the prime factor
+    argument directly.

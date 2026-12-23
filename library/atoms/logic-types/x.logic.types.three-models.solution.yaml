@@ -1,0 +1,60 @@
+id: x.logic.types.three-models.solution
+kind: solution
+cluster: logic-types
+status: draft
+title: What lies above all constants
+gist: The set of the elements above all named points can be empty, have a least element, or be nonempty without
+  one.
+body: |-
+  *The answer*
+
+  Let $E$ be the set of the elements that are greater than all $c_n$. Either $E$ is empty, or it has a least element, or it is nonempty without a least element. The third model is $\omega$-saturated.
+
+  *The argument*
+
+  *Step 1.* All three cases occur. Take $\mathbb Q$ with $c_n=n$; then $E=\emptyset$. Take $\mathbb Q$ with $c_n=-\frac1{n+1}$; then $0$ is the least element of $E$. Take $\mathbb Q$ and for $c_n$ an increasing sequence of rational numbers with the limit $\sqrt2$; then $E$ has no least element.
+
+  *Step 2.* Two countable models of the same case are isomorphic. The elements smaller than $c_0$ and those between $c_n$ and $c_{n+1}$ form nonempty countable dense orders without ends. The same is true for $E$ in the third case, and in the second case for $E$ without its least element. By [[logic.models.dense-orders]] the pieces of the two models are isomorphic. Put the isomorphisms together.
+
+  *Step 3.* $T$ is complete. Let $\sigma$ be a sentence. It contains only finitely many constants $c_0,\ldots,c_m$. The restrictions of all three models to the language with $<,c_0,\ldots,c_m$ are isomorphic, by the same argument with finitely many pieces. So $\sigma$ is true in all three or in none. Every model of $T$ has a countable elementary substructure.
+
+  *Step 4.* The third model is $\omega$-saturated, and the others are not. In the first model the type $\{x>c_n:n\in\mathbb N\}$ is not realised. In the second model with the least element $e$ of $E$ the type $\{c_n<x:n\in\mathbb N\}\cup\{x<e\}$ over $\{e\}$ is not realised. Let $M$ be the third model, $a_1<\cdots<a_k$ in it, and $q$ a complete $1$-type over these elements. Realise $q$ by $b$ in a countable elementary extension $N$ of $M$. In $N$ there may be a least element above all $c_n$; it would not be in $M$. Replace $N$, if necessary, by a countable elementary extension that contains an element above all $c_n$ and below this one, and so on, and take the union of the sequence. So we may assume that $N$ is of the third case. The position of $b$ relative to all $c_n$ and all $a_i$ is that of some $b'\in M$: $b$ is one of these elements, or it lies in an interval between two neighbouring ones, or above or below all of them, or above all $c_n$ and below the least $a_i$ in $E$, or in $E$ if there is no $a_i$ in it. In each case the corresponding part of $M$ is not empty. Cutting both orders at the $c_n$, the $a_i$ and at $b$ or $b'$, one gets an isomorphism $N\to M$ with $c_n\mapsto c_n$, $a_i\mapsto a_i$ and $b\mapsto b'$. So $b'$ realises $q$. $\blacksquare$
+
+  *Remarks*
+
+  For each number $n\ge3$ a similar theory has exactly $n$ countable models. Vaught proved that a complete theory in a countable language never has exactly two.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.logic.types.three-models
+requires:
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: Construct isomorphisms piece by piece.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: All three cases occur.
+  title: Three cases
+- id: s2
+  output: Two countable models of the same case are isomorphic.
+  title: Isomorphisms
+  after:
+  - s1
+- id: s3
+  output: $T$ is complete.
+  title: Completeness
+  after:
+  - s2
+- id: s4
+  output: The third model is $\omega$-saturated, and the others are not.
+  title: Saturation
+  after:
+  - s2

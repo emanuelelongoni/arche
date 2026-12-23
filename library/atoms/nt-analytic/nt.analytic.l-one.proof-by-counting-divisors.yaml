@@ -1,0 +1,54 @@
+id: nt.analytic.l-one.proof-by-counting-divisors
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Sum over divisors in two ways
+gist: For a real character a sum over divisors is never negative and positive at squares, and complex characters
+  come in pairs.
+body: |-
+  *The idea*
+
+  For a real character let $r(n)=\sum_{d\mid n}\chi(d)$. This number is often positive, and its sum contains $L(1,\chi)$ as a factor.
+
+  *The argument*
+
+  *Step 1.* The claim holds if $\chi$ has a value that is not real. For real $s>1$ the product $\prod_\psi L(s,\psi)$ over all Dirichlet characters modulo $q$ is at least $1$, because its logarithm is $\sum_{p\nmid q}\sum_k\frac1{kp^{ks}}\sum_\psi\psi(p^k)\ge0$. For the inner sum is the number of characters or $0$. If $L(1,\chi)=0$, then also $L(1,\bar\chi)=0$, and $\bar\chi\ne\chi$. So for $s\to1$ at least two factors would be at most a constant times $s-1$, and only the factor of $\chi_0$ grows, like $\frac1{s-1}$. The product would tend to $0$, a contradiction.
+
+  *Step 2.* Now let $\chi$ have only the values $0,1,-1$. Then $r(n)\ge0$ for all $n$, and $r(n)\ge1$ if $n$ is a square. So $\sum_{n\le x}\frac{r(n)}{\sqrt n}\ge\sum_{k\le\sqrt x}\frac1k\to\infty$ for $x\to\infty$. The function $r$ is multiplicative, and $r(p^k)=1+\chi(p)+\cdots+\chi(p)^k$. This is $k+1$, $1$, or $0$ or $1$, and for even $k$ it is at least $1$.
+
+  *Step 3.* We have $\sum_{n\le x}\frac{r(n)}{\sqrt n}=2\sqrt x\,L(1,\chi)+O(1)$, where $O(1)$ is a function of $x\ge1$ that is bounded for fixed $\chi$. Let $y=\sqrt x$. The sum is $\sum\frac{\chi(d)}{\sqrt{de}}$ over all $d,e\ge1$ with $de\le x$. For $d\le y$ use $\sum_{e\le u}\frac1{\sqrt e}=2\sqrt u+c+O(u^{-1/2})$ with a constant $c$:
+  $$\sum_{d\le y}\frac{\chi(d)}{\sqrt d}\Bigl(2\sqrt{\tfrac xd}+c+O\bigl(\sqrt{\tfrac dx}\bigr)\Bigr)=2\sqrt x\sum_{d\le y}\frac{\chi(d)}d+O(1).$$
+  Here $\sum_{d\le y}\frac{\chi(d)}{\sqrt d}$ is bounded, as the partial sums of a convergent series, and the last errors add up to at most a constant times $\frac y{\sqrt x}=1$. As the sums of $\chi$ over intervals are bounded, $\sum_{d>y}\frac{\chi(d)}d=O(\frac1y)$. So the result is $2\sqrt xL(1,\chi)+O(1)$. For $d>y$ we have $e<y$, and for each $e$ the sum of $\frac{\chi(d)}{\sqrt d}$ over $y<d\le\frac xe$ is $O(y^{-1/2})$. So this part is at most a constant times $y^{-1/2}\sum_{e<y}\frac1{\sqrt e}=O(1)$.
+
+  *Step 4.* So $L(1,\chi)\ne0$. If it were $0$, the sum in the third step would be bounded, against the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.l-one
+requires:
+- atom: nt.analytic.characters
+  capability: apply
+  reason: Know the behaviour of the series near one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds if $\chi$ has a value that is not real.
+  title: Characters with complex values
+- id: s2
+  output: Now let $\chi$ have only the values $0,1,-1$.
+  title: A lower bound
+- id: s3
+  output: We have $\sum_{n\le x}\frac{r(n)}{\sqrt n}=2\sqrt x\,L(1,\chi)+O(1)$, where $O(1)$ is a function of $x\ge1$
+    that is bounded for fixed $\chi$.
+  title: An upper bound
+- id: s4
+  output: So $L(1,\chi)\ne0$.
+  title: Real characters
+  after:
+  - s2
+  - s3

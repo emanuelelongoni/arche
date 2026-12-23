@@ -1,0 +1,18 @@
+id: ring.groebner.elimination
+kind: statement
+cluster: ring-groebner
+status: draft
+title: Elimination
+gist: With the lexicographic order one finds all consequences of a system of equations that do not contain the first
+  variables.
+body: Let $G$ be a Gröbner basis of an ideal $I$ of $K[x_1,\ldots,x_n]$ for the lexicographic order, in which $x_1$
+  is the largest variable. For $0\le k\le n$ the elements of $G$ that contain only $x_{k+1},\ldots,x_n$ form a Gröbner
+  basis of the ideal $I\cap K[x_{k+1},\ldots,x_n]$ of $K[x_{k+1},\ldots,x_n]$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.groebner.basis
+  capability: read
+  reason: Know Gröbner bases.

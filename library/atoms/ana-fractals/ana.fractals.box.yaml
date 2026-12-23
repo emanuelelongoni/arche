@@ -1,0 +1,22 @@
+id: ana.fractals.box
+kind: statement
+cluster: ana-fractals
+status: draft
+title: Counting boxes
+gist: Coverings by sets of equal size give a simpler dimension that is never smaller but may be much larger.
+body: |-
+  For a bounded set $E\subseteq\mathbb R^d$, $E\ne\varnothing$, and $\delta>0$ let $N_\delta(E)$ be the smallest number of sets with a diameter of at most $\delta$ that cover $E$. The *lower* and *upper box dimension* of $E$ are the lower and the upper limit of $\frac{\ln N_\delta(E)}{-\ln\delta}$ for $\delta\to0$.
+
+  (a) $\dim E$ is at most the lower box dimension.
+
+  (b) A set and its closure have the same box dimensions. So $\mathbb Q\cap[0,1]$ has the Hausdorff dimension $0$ and the box dimensions $1$.
+
+  (c) Let $f:[0,1]\to\mathbb R$ with $|f(x)-f(y)|\le C|x-y|^\alpha$ and $0<\alpha\le1$. The upper box dimension of the graph of $f$, and so its Hausdorff dimension, is at most $2-\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: Compare with coverings by sets of different sizes.

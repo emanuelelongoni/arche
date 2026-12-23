@@ -1,0 +1,42 @@
+id: ring.simple-algebras.brauer.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: Multiplications from both sides
+gist: Left and right multiplications together give all linear maps of the algebra.
+body: |-
+  *The idea*
+
+  $A$ acts on itself from the left, and $A^{op}$ from the right.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ring.noncomm.simple-algebra]] $A\cong M_n(D)$ with a division algebra $D$, and its centre is that of $A$. The simple module $S=D^n$ is unique up to isomorphism, and its endomorphisms form $D^{op}$. So $A$ determines $D$. As $M_r(M_n(D))=M_{rn}(D)$, similar algebras have the same $D$.
+
+  *Step 2.* The product is well defined, associative and commutative with the identity $[K]$. We have $M_r(A)\cong M_r(K)\otimes A$, and so $M_r(A)\otimes M_s(B)\cong M_{rs}(A\otimes B)$. The tensor product is central simple by [[ring.noncomm.central-tensor]].
+
+  *Step 3.* $A\otimes A^{op}\cong M_m(K)$ with $m=\dim_KA$. Let $a\otimes a'$ act on $A$ by $x\mapsto axa'$. This is a homomorphism from a simple algebra to the algebra of the linear maps $A\to A$. It is injective, and both sides have the dimension $m^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.brauer
+requires:
+- atom: ring.noncomm.simple-algebra
+  capability: apply
+  reason: Compare division algebras.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Division algebras
+- id: s2
+  output: The product is well defined, associative and commutative with the identity $[K]$.
+  title: The product
+- id: s3
+  output: $A\otimes A^{op}\cong M_m(K)$ with $m=\dim_KA$.
+  title: Inverses

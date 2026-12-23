@@ -1,0 +1,19 @@
+id: prob.limits.poisson
+kind: statement
+cluster: prob-limits
+status: draft
+title: The law of small numbers
+gist: The number of successes in many independent trials with small chances is almost Poisson distributed.
+body: |-
+  A random variable $Y$ has the *Poisson distribution* with the parameter $\lambda\ge0$ if $P(Y=k)=e^{-\lambda}\frac{\lambda^k}{k!}$ for $k=0,1,2,\ldots$
+
+  For each $n$ let $X_{n,1},\ldots,X_{n,m_n}$ be independent random variables with the values $0$ and $1$, and let $p_{n,i}=P(X_{n,i}=1)$. If $\max_ip_{n,i}\to0$ and $\sum_ip_{n,i}\to\lambda$ for $n\to\infty$, then for every $k\ge0$
+  $$P\Bigl(\sum_iX_{n,i}=k\Bigr)\to e^{-\lambda}\frac{\lambda^k}{k!}.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent random variables.

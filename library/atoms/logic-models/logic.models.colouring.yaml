@@ -1,0 +1,17 @@
+id: logic.models.colouring
+kind: statement
+cluster: logic-models
+status: draft
+title: Colouring infinite graphs
+gist: An infinite graph can be coloured with k colours as soon as every finite part of it can.
+body: Let $G$ be a graph with any set $V$ of vertices, and let $k\ge1$ be an integer. If the vertices of every finite
+  subgraph can be coloured with $k$ colours such that the ends of each edge have different colours, then the same
+  is possible for $G$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know proper colourings of graphs.

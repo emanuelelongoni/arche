@@ -1,0 +1,40 @@
+id: logic.real.semialgebraic.proof
+kind: proof
+cluster: logic-real
+status: draft
+title: Between the roots nothing changes
+gist: After the elimination of quantifiers only the roots of finitely many polynomials matter.
+body: |-
+  *The idea*
+
+  A polynomial in $x$ keeps its sign between consecutive roots.
+
+  *The argument*
+
+  *Step 1.* There are polynomials $p_1,\ldots,p_l$ in $x,y$ over $\mathbb Z$ such that the truth of $\varphi(x,c)$ depends only on the signs of the $p_j(x,c)$. This is [[logic.real.elimination]].
+
+  *Step 2.* The claim holds with $N=2D+1$, where $D$ is the sum of the degrees of the $p_j$ in $x$. Fix $c$. Those $p_j(x,c)$ that are not $0$ as polynomials in $x$ have together at most $D$ roots. The roots cut $R$ into at most $D+1$ open intervals. On each interval all signs are constant by (b) of [[logic.real.closed]]. So the set is a union of some of these at most $D$ points and $D+1$ intervals. In $\mathbb R$ points and intervals are connected. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: logic.real.semialgebraic
+requires:
+- atom: logic.real.elimination
+  capability: apply
+  reason: Assume that the formula has no quantifiers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are polynomials $p_1,\ldots,p_l$ in $x,y$ over $\mathbb Z$ such that the truth of $\varphi(x,c)$
+    depends only on the signs of the $p_j(x,c)$.
+  title: Finitely many polynomials
+- id: s2
+  output: The claim holds with $N=2D+1$, where $D$ is the sum of the degrees of the $p_j$ in $x$.
+  title: The number of pieces
+  after:
+  - s1

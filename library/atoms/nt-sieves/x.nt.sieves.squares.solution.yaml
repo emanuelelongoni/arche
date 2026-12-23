@@ -1,0 +1,38 @@
+id: x.nt.sieves.squares.solution
+kind: solution
+cluster: nt-sieves
+status: draft
+title: Half of the classes are missing
+gist: Each odd prime contributes at least a constant to the sum in the denominator of the bound.
+body: |-
+  *The answer*
+
+  The set avoids $\frac{p-1}2$ classes modulo $p$. The squares themselves are an example with about $\sqrt N$ elements.
+
+  *The argument*
+
+  *Step 1.* The bound holds. For odd $p\le Q=\sqrt N$ we have $\nu(p)=\frac{p-1}2$ and $\frac{\nu(p)}{p-\nu(p)}=\frac{p-1}{p+1}\ge\frac12$. In $L$ keep only the terms for $q=1$ and for odd primes $q$. So $L\ge1+\frac12(\pi(Q)-1)\ge\frac12\pi(Q)$. By [[nt.functions.chebyshev-order]] $\pi(Q)\ge\frac{\sqrt N}{6\ln\sqrt N}=\frac{\sqrt N}{3\ln N}$. By [[nt.sieves.large-arithmetic]]
+  $$|Z|\le\frac{(\pi+1)N}L\le6(\pi+1)\sqrt N\ln N.$$
+
+  *Step 2.* The size $\sqrt N$ is possible. The squares in $\{1,\ldots,N\}$ satisfy the condition, and there are $\lfloor\sqrt N\rfloor\ge\frac12\sqrt N$ of them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.nt.sieves.squares
+requires:
+- atom: nt.sieves.large-arithmetic
+  capability: apply
+  reason: Bound the size of the set.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: The upper bound
+- id: s2
+  output: The size $\sqrt N$ is possible.
+  title: An example

@@ -1,0 +1,47 @@
+id: nt.padic.equations-modulo-powers.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: A limit of approximate solutions
+gist: Solutions modulo higher and higher powers need not fit together, but some of them converge.
+body: |-
+  *The idea*
+
+  The solution modulo $p^2$ need not come from the chosen solution modulo $p$. Compactness finds a sequence that does fit together.
+
+  *The argument*
+
+  *Step 1.* A solution $x\in\mathbb Z_p^k$ gives a solution modulo each $p^n$. By [[nt.padic.inverse-limit]] choose $y\in\mathbb Z^k$ with $y_i\equiv x_i\pmod{p^n}$ for all $i$. Then $f(y)\equiv f(x)=0\pmod{p^n}$.
+
+  *Step 2.* Solutions modulo all $p^n$ give a solution in $\mathbb Z_p^k$. Let $y^{(n)}\in\mathbb Z^k$ satisfy $|f(y^{(n)})|_p\le p^{-n}$. By [[nt.padic.inverse-limit]], applied to one coordinate after another, a subsequence converges to some $x\in\mathbb Z_p^k$. Polynomials are continuous, because sums and products are. So $f(x)$ is the limit of the numbers $f(y^{(n)})$ along the subsequence, and this limit is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.equations-modulo-powers
+requires:
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Replace numbers by remainders, and find a convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A solution $x\in\mathbb Z_p^k$ gives a solution modulo each $p^n$.
+  title: From a solution to remainders
+- id: s2
+  output: Solutions modulo all $p^n$ give a solution in $\mathbb Z_p^k$.
+  title: From remainders to a solution
+hypotheses:
+- hypothesis: $f$ has integer coefficients.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Padic/InverseLimit.lean
+  declaration: Arche.Lessons.Padic.InverseLimit.equations
+  scope: For integer polynomials in any finite number of variables, reduces a root coordinatewise and conversely
+    takes a limit of modular solutions. Finite-product compactness combines the coordinate extractions.

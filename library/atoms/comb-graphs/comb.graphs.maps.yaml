@@ -1,0 +1,20 @@
+id: comb.graphs.maps
+kind: definition
+cluster: comb-graphs
+status: draft
+title: Maps as pairs of permutations
+gist: A graph drawn on a surface is recorded by the order in which the edges leave each vertex.
+body: |-
+  Let $D$ be a nonempty finite set, whose elements are called *darts*. A *map* on $D$ consists of two permutations $\sigma$ and $\alpha$ of $D$ such that $\alpha^2=1$, $\alpha$ has no fixed point, and every dart can be reached from every other one by applying $\sigma$ and $\alpha$.
+
+  Think of a dart as an edge together with one of its two directions. The permutation $\alpha$ reverses the direction. The permutation $\sigma$ sends a dart that leaves a vertex to the next dart that leaves this vertex, in the positive sense. So the *vertices* of the map are the cycles of $\sigma$, the *edges* are the cycles of $\alpha$, and the *faces* are the cycles of $\varphi=\sigma\alpha$, where $\alpha$ is applied first. A cycle may consist of one dart. To follow a face means to walk along a dart and then to turn into the next dart at its end.
+
+  Let $V$, $E$ and $F$ be the numbers of vertices, edges and faces. The map belongs to a graph if no edge has both its darts at the same vertex and no two edges join the same vertices.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Know the cycles of a permutation.

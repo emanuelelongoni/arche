@@ -1,0 +1,40 @@
+id: ana.conformal.weierstrass.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Factors that are almost one
+gist: Multiply each factor 1 − z/a by an exponential that brings it close to one on large discs.
+body: |-
+  *The idea*
+
+  The product of the $1-\frac z{a_n}$ need not converge. As $\ln(1-z)=-z-\frac{z^2}2-\cdots$, the factor $e^{z+z^2/2+\cdots+z^n/n}$ repairs this and has no zeros.
+
+  *The argument*
+
+  *Step 1.* For $n\ge0$ let $E_n(z)=(1-z)e^{z+z^2/2+\cdots+z^n/n}$. For $|z|\le1$ we have $|1-E_n(z)|\le|z|^{n+1}$. The derivative of $1-E_n$ is $z^ne^{z+\cdots+z^n/n}$. All coefficients of its power series are real and not negative, and the first $n$ of them are $0$. So $1-E_n(z)=z^{n+1}\sum_kc_kz^k$ with $c_k\ge0$ and $\sum c_k=1-E_n(1)=1$.
+
+  *Step 2.* The function $F(z)=z^m\prod_nE_n\bigl(\frac z{a_n}\bigr)$ has the required property, where $m$ is the number of the $a_n$ that are $0$, and the product is over the others. Let $|z|\le R$. For all large $n$ we have $|a_n|\ge2R$, so $\bigl|1-E_n\bigl(\frac z{a_n}\bigr)\bigr|\le2^{-n-1}$. Use [[ana.conformal.products]]. The factor for $a_n$ has only the zero $a_n$, and it has the order $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.conformal.weierstrass
+requires:
+- atom: ana.conformal.products
+  capability: apply
+  reason: Show that the product converges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge0$ let $E_n(z)=(1-z)e^{z+z^2/2+\cdots+z^n/n}$.
+  title: Elementary factors
+- id: s2
+  output: The function $F(z)=z^m\prod_nE_n\bigl(\frac z{a_n}\bigr)$ has the required property, where $m$ is the
+    number of the $a_n$ that are $0$, and the product is over the others.
+  title: The product
+  after:
+  - s1

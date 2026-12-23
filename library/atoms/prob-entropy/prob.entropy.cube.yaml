@@ -1,0 +1,18 @@
+id: prob.entropy.cube
+kind: statement
+cluster: prob-entropy
+status: draft
+title: Edges inside a subset of the cube
+gist: A set of vertices of a cube spans at most half as many edges as its size times the logarithm of its size.
+body: |-
+  Let $n\ge1$, and let $A\subseteq\{0,1\}^n$ be a nonempty set. Let $e(A)$ be the number of the pairs of elements of $A$ that differ at exactly one place. Then
+  $$e(A)\le\frac12|A|\log_2|A|.$$
+  For the set of all $x$ with given values at $n-k$ places equality holds.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know what a graph is.

@@ -1,0 +1,26 @@
+id: x.ana.elliptic.pendulum
+kind: problem
+cluster: ana-elliptic
+status: draft
+title: The exact period of a pendulum
+gist: Express the period of a pendulum with large swings by the arithmetic-geometric mean.
+body: A pendulum moves by $\varphi''=-\omega^2\sin\varphi$ with $\omega>0$. It is released from rest at the angle
+  $\varphi_0$ with $0<\varphi_0<\pi$. Find its period, and compute it for $\varphi_0=\frac\pi2$ in units of $\frac{2\pi}\omega$
+  to three decimals.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.agm
+  capability: read
+  reason: Know the integral of the arithmetic-geometric mean.
+- atom: ana.ode.eg-pendulum
+  capability: read
+  reason: Know the energy of a pendulum.
+exercises:
+- atom: ana.elliptic.agm
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

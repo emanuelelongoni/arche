@@ -1,0 +1,27 @@
+id: geo.plane-curves.false-cramer.witness
+kind: witness
+cluster: geo-plane-curves
+status: draft
+title: The points of a square lattice
+gist: Three vertical and three horizontal lines meet in nine points, and a whole family of cubics passes through
+  these.
+body: |-
+  Take the points $(i:j:1)$ with $i,j\in\{-1,0,1\}$ over a field of characteristic $0$. The forms
+  $$F=x(x-z)(x+z)=x^3-xz^2,\qquad G=y(y-z)(y+z)=y^3-yz^2$$
+  are $0$ at all nine points. They are not multiples of each other. So are all forms $aF+bG$.
+
+  *What is true*
+
+  There is always at least one cubic through nine points, because nine linear equations for ten coefficients have a solution that is not $0$. There is exactly one if the nine equations are independent. Euler and Cramer noticed the contradiction around 1750: two cubics can meet in nine points, although nine points should determine a cubic. The explanation is that the nine common points of two cubics are in a special position. By the theorem on nine points the last of the nine equations follows from the other eight.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: geo.plane-curves.false-cramer
+requires:
+- atom: geo.plane-curves.false-cramer
+  capability: read
+  reason: Test the claim on nine points of a lattice.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,38 @@
+id: x.geo.discrete.closed-cover.solution
+kind: solution
+cluster: geo-discrete
+status: draft
+title: Distances as coordinates
+gist: The distances to all but one of the sets give a map to which the theorem applies, and a simplex gives the
+  example.
+body: |-
+  *The answer*
+
+  The least number of closed sets without opposite points that cover $S^d$ is $d+2$.
+
+  *The argument*
+
+  *Step 1.* If $S^d=F_1\cup\cdots\cup F_{d+1}$ with closed $F_i$, some $F_i$ contains two opposite points. We may assume that no $F_i$ is empty, since an empty set can be replaced by a point. Let $f_i(x)$ be the distance from $x$ to $F_i$ for $1\le i\le d$. There is $x$ with $f_i(x)=f_i(-x)$ for all these $i$. If one of these numbers is $0$, $x$ and $-x$ lie in $F_i$, because $F_i$ is closed. Otherwise both lie in none of $F_1,\ldots,F_d$, so in $F_{d+1}$.
+
+  *Step 2.* $S^d$ is the union of $d+2$ closed sets without opposite points. Take a simplex in $\mathbb R^{d+1}$ with $0$ in its interior. It has $d+2$ sides. Let $F_i$ be the set of the points $x\in S^d$ for which the half-line from $0$ through $x$ meets the $i$-th side. These sets are closed and cover $S^d$. The $i$-th side lies in a half-space $\langle y,u_i\rangle>0$ for a suitable $u_i$. So $F_i$ does not contain opposite points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.discrete.closed-cover
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find opposite points with equal distances to the sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S^d=F_1\cup\cdots\cup F_{d+1}$ with closed $F_i$, some $F_i$ contains two opposite points.
+  title: Few sets
+- id: s2
+  output: $S^d$ is the union of $d+2$ closed sets without opposite points.
+  title: One set more

@@ -1,0 +1,65 @@
+id: lin.operator.coprime-kernels.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: Writing one as a combination
+gist: The equation af + bg = 1 splits every vector into the two parts that are wanted.
+body: |-
+  *The idea*
+
+  Coprime polynomials over a field satisfy $af+bg=1$ for some polynomials $a$ and $b$. Put $T$ into this equation. It becomes a recipe for writing every vector as a sum.
+
+  *The argument*
+
+  Choose $a,b\in K[t]$ with $af+bg=1$. For every $v\in V$ we have
+  $$v=a(T)f(T)v+b(T)g(T)v.$$
+
+  *Step 1.* We have $\ker(fg)(T)=\ker f(T)+\ker g(T)$. Let $(fg)(T)v=0$. The first summand above is killed by $g(T)$, because $g(T)a(T)f(T)v=a(T)(fg)(T)v=0$. In the same way the second is killed by $f(T)$. Conversely $f(T)$ and $g(T)$ commute, so $(fg)(T)$ kills both kernels and their sum.
+
+  *Step 2.* The kernels of $f(T)$ and $g(T)$ meet only in $0$. If $f(T)v=0$ and $g(T)v=0$, both summands above are $0$, so $v=0$.
+
+  *Step 3.* $T$ maps the kernel of $h(T)$ into itself for every polynomial $h$. If $h(T)v=0$, then $h(T)Tv=Th(T)v=0$. Take $h=f$, $g$ and $fg$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.coprime-kernels
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: read
+  reason: Know which decomposition is claimed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\ker(fg)(T)=\ker f(T)+\ker g(T)$.
+  title: The kernels fill the space
+- id: s2
+  output: The kernels of $f(T)$ and $g(T)$ meet only in $0$.
+  title: The kernels meet only in zero
+- id: s3
+  output: $T$ maps the kernel of $h(T)$ into itself for every polynomial $h$.
+  title: The subspaces are invariant
+hypotheses:
+- hypothesis: $f$ and $g$ are coprime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: The equation that writes one as a combination is used for polynomials in place of exponents.
+  span:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Operator/Coprime.lean
+  declaration: Arche.Lessons.Operator.Coprime.splitTwo
+  scope: Bézout evaluation decomposes the product kernel and proves trivial intersection in arbitrary dimension.
+    Commutation gives invariance for every polynomial kernel.

@@ -1,0 +1,18 @@
+id: top.coverings.criterion
+kind: statement
+cluster: top-coverings
+status: draft
+title: When can a map be lifted?
+gist: A map from a good space can be lifted exactly if its loops already come from the covering.
+body: |-
+  Let $p:E\to X$ be a covering, $p(e)=x$, let $Y$ be path connected and locally path connected, and let $f:Y\to X$ be continuous with $f(y)=x$. There is a lift $\widetilde f:Y\to E$ with $\widetilde f(y)=e$ if and only if
+  $$f_*\pi_1(Y,y)\subseteq p_*\pi_1(E,e).$$
+  There is at most one such lift. If $Y$ is simply connected, there is always one.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Know the subgroup that belongs to a covering.

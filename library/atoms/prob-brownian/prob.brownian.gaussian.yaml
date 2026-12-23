@@ -1,0 +1,22 @@
+id: prob.brownian.gaussian
+kind: statement
+cluster: prob-brownian
+status: draft
+title: Gaussian vectors
+gist: A Gaussian vector is determined by its covariances, and without covariance its parts are independent.
+body: |-
+  A random vector $X=(X_1,\ldots,X_m)$ is *Gaussian* (with mean $0$) if it has the same distribution as $AZ$, where $A$ is a real $m$ by $k$ matrix and $Z_1,\ldots,Z_k$ are independent with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Its covariances are $E(X_iX_j)=(AA^T)_{ij}$.
+
+  (a) Two Gaussian vectors with the same covariances have the same distribution.
+
+  (b) If $(X,Y)$ is Gaussian and $E(X_iY_j)=0$ for all $i,j$, then $X$ and $Y$ are independent.
+
+  (c) If $X^{(n)}$ are Gaussian and $E|X^{(n)}-X|^2\to0$, then $X$ is Gaussian.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know random variables and independence.

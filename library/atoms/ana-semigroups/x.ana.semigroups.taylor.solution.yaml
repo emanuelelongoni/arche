@@ -1,0 +1,47 @@
+id: x.ana.semigroups.taylor.solution
+kind: solution
+cluster: ana-semigroups
+status: draft
+title: A Poisson number of small steps
+gist: The series is the mean of the function at a random point that is concentrated near the right one.
+body: |-
+  *The answer*
+
+  The series is $E(f(x+hN))$, where $N$ has the Poisson distribution with the mean $\frac th$.
+
+  *The argument*
+
+  *Step 1.* $\sum_k\frac{t^k}{k!}\frac{\Delta_h^kf}{h^k}=e^{-t/h}\sum_k\frac{(t/h)^k}{k!}f(\cdot+kh)$. Let $S_h$ be the shift $(S_hf)(x)=f(x+h)$, a bounded operator on the space of the bounded functions with norm $1$. Then $\Delta_h=S_h-1$, and the left side is $e^{\frac th(S_h-1)}f=e^{-t/h}e^{\frac thS_h}f$.
+
+  *Step 2.* The right side tends to $f(x+t)$ uniformly. The variable $hN$ has the mean $t$ and the variance $h^2\cdot\frac th=ht$. Let $|f(y)-f(z)|\le\varepsilon$ for $|y-z|\le\delta$. Then
+  $$|E(f(x+hN))-f(x+t)|\le\varepsilon+2\sup|f|\,P(|hN-t|>\delta)\le\varepsilon+2\sup|f|\frac{ht}{\delta^2}.$$
+  This is at most $2\varepsilon$ for small $h$, for all $x$. $\blacksquare$
+
+  *Remarks*
+
+  If $f$ has derivatives of all orders, $\frac{\Delta_h^kf}{h^k}\to f^{(k)}$. But the series with the derivatives need not converge to $f(x+t)$. The differences know the function on a whole half-line and not only near $x$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.semigroups.taylor
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that the random point is near the right one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\sum_k\frac{t^k}{k!}\frac{\Delta_h^kf}{h^k}=e^{-t/h}\sum_k\frac{(t/h)^k}{k!}f(\cdot+kh)$.
+  title: The series is a mean
+- id: s2
+  output: The right side tends to $f(x+t)$ uniformly.
+  title: The random point
+  after:
+  - s1

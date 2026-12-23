@@ -1,0 +1,61 @@
+id: ring.noncomm.wedderburn.proof
+kind: proof
+cluster: ring-noncommutative
+status: draft
+title: A ring is the endomorphisms of itself
+gist: Linear maps of the ring to itself are multiplications from the right, and between simple summands there are
+  few maps.
+body: |-
+  *The idea*
+
+  If $R$ is considered as a left module, its endomorphisms are the maps $x\mapsto xr$. So $R$ can be recovered from its decomposition into simple modules.
+
+  *The argument*
+
+  *Step 1.* A product as in (a) is a semisimple ring. In $M_n(D)$ the matrices with entries only in column $j$ form a left ideal. It is isomorphic to the column space $D^n$, which is simple: a matrix can send a nonzero column to every other one. The ring $M_n(D)$ is the direct sum of these $n$ left ideals. For a product take the ideals of all factors.
+
+  *Step 2.* A semisimple ring $R$ has the form in (a). Let $R$ be the direct sum of simple left ideals. The element $1$ lies in the sum of finitely many of them, and this sum is a left ideal, so it is $R$. Put isomorphic ones together: $R\cong S_1^{n_1}\oplus\cdots\oplus S_k^{n_k}$, where the $S_i$ are simple and not isomorphic to each other. By [[ring.noncomm.schur]] there are no maps besides $0$ from $S_i$ to $S_j$ for $i\ne j$, and $E_i=\operatorname{End}_R(S_i)$ is a division ring. So $\operatorname{End}_R(R)\cong\prod M_{n_i}(E_i)$. Every linear map $R\to R$ is $x\mapsto xr$ with $r$ the image of $1$. The composition of $x\mapsto xr$ and then $x\mapsto xs$ is $x\mapsto xrs$. So $\operatorname{End}_R(R)\cong R^{\mathrm{op}}$. Pass to the opposite rings and transpose the matrices. This gives $R\cong\prod M_{n_i}(E_i^{\mathrm{op}})$.
+
+  *Step 3.* Part (b) holds. The modules $S_i$ are simple. For $i\ne j$ they are not isomorphic, because the element of $R$ with $1$ in the factor $i$ and $0$ in the others acts as the identity on $S_i$ and as $0$ on $S_j$. Let $M$ be a simple module and $0\ne x\in M$. The map $r\mapsto rx$ is not $0$ on some column ideal, and by [[ring.noncomm.schur]] this ideal is isomorphic to $M$. For any module $M$ the submodule $Rx$ is a quotient of $R$ and so a sum of simple modules. So $M$ is a sum of simple modules.
+
+  *Step 4.* Part (c) holds. By the third step $k$ is the number of simple modules. An $R$-linear map of the column space $D^n$ to itself commutes with all matrices. The value at the first unit vector is fixed by the matrix with a single $1$ in the first place, so it is a column $(d,0,\ldots,0)$. Then the map is $x\mapsto xd$ for all $x$. So $\operatorname{End}_R(S_i)\cong D_i^{\mathrm{op}}$, and $n_i$ is the dimension of $S_i$ over $D_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.noncomm.wedderburn
+requires:
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: Know the maps between simple modules.
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Decompose the ring into simple left ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A product as in (a) is a semisimple ring.
+  title: Matrix rings are semisimple
+- id: s2
+  output: A semisimple ring $R$ has the form in (a).
+  title: Semisimple rings are products of matrix rings
+- id: s3
+  output: Part (b) holds.
+  title: Simple modules
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Uniqueness
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/Wedderburn.lean
+  declaration: Arche.Lessons.NoncommutativeRings.Wedderburn.certificate
+  scope: Column ideals give semisimplicity, and isotypic components of the regular module give the matrix factors
+    via right multiplication and transpose. Schur’s lemma classifies simple modules, and column endomorphisms recover
+    the division rings and sizes up to permutation, including the empty product.

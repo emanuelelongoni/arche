@@ -1,0 +1,21 @@
+id: ana.measure.generator
+kind: statement
+cluster: ana-measure
+status: draft
+title: Two measures that agree on a generator
+gist: Two finite measures that agree on a system of sets closed under intersections agree on everything that these
+  sets generate.
+body: |-
+  Let $X$ be a set and $\mathcal E$ a set of subsets of $X$ with $X\in\mathcal E$ and $E\cap F\in\mathcal E$ for all $E,F\in\mathcal E$. Let $\sigma(\mathcal E)$ be the smallest set of subsets of $X$ that contains $\mathcal E$ and is closed under complements and countable unions.
+
+  (a) Let $\mathcal D$ be a set of subsets of $X$ that contains $\mathcal E$, and that is closed under differences $B\setminus A$ with $A\subseteq B$ and under unions of increasing sequences. Then $\sigma(\mathcal E)\subseteq\mathcal D$.
+
+  (b) Two finite measures on $\sigma(\mathcal E)$ that agree on $\mathcal E$ are equal.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know what a measure is.

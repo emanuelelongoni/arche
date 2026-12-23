@@ -1,0 +1,27 @@
+id: geo.mechanics.oscillators
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Coupled oscillators
+gist: Small vibrations are independent circular motions with different speeds, and together they fill a torus if
+  no relation connects the speeds.
+body: |-
+  Let $K$ be a symmetric positive definite $n$ by $n$ matrix, with orthonormal eigenvectors $e_1,\ldots,e_n$ and eigenvalues $\omega_j^2$, $\omega_j>0$. Let $H(q,p)=\frac12|p|^2+\frac12q^TKq$.
+
+  (a) The motions are $q(t)=\sum_jA_j\cos(\omega_jt+\alpha_j)\,e_j$, $p(t)=q'(t)$, with $A_j\ge0$. The energy is $\sum\omega_jI_j$ with $I_j=\frac12\omega_jA_j^2$, and $2\pi I_j$ is the area that the $j$-th component surrounds in its plane.
+
+  (b) Let $J$ be the set of the $j$ with $A_j>0$. The orbit is dense in the torus
+  $$\Bigl\{\Bigl(\sum_{j\in J}A_j\cos\theta_j\,e_j,\ -\sum_{j\in J}\omega_jA_j\sin\theta_j\,e_j\Bigr):\theta_j\in\mathbb R\Bigr\}$$
+  if and only if there are no integers $k_j$, not all $0$, with $\sum_{j\in J}k_j\omega_j=0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know that symmetric matrices have orthonormal eigenvectors.
+relations:
+- relation: generalises
+  target: nt.approx.kronecker
+  reason: That is a statement on two speeds.

@@ -1,0 +1,16 @@
+id: top.dynamics.system
+kind: definition
+cluster: top-dynamics
+status: draft
+title: Dynamical systems
+gist: A space with a map to itself describes a motion in discrete time.
+body: |-
+  A *dynamical system* is a nonempty compact Hausdorff space $X$ with a continuous map $T:X\to X$. We write $T^n$ for $T$ applied $n$ times, and $T^0$ is the identity. The *orbit* of $x$ is the set of all $T^n(x)$ with $n\ge0$. The point $x$ is *periodic* if $T^n(x)=x$ for some $n\ge1$. The smallest such $n$ is its *least period*. The other ones are the multiples of it.
+
+  A closed set $A\subseteq X$ is *invariant* if $T(A)\subseteq A$. A nonempty closed invariant set $M$ is *minimal* if it contains no other nonempty closed invariant set.
+
+  Two systems $(X,T)$ and $(Y,S)$ are *conjugate* if there is a homeomorphism $h:X\to Y$ with $h\circ T=S\circ h$. If $h$ is only continuous and surjective, $(Y,S)$ is a *factor* of $(X,T)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

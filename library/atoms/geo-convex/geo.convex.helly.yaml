@@ -1,0 +1,18 @@
+id: geo.convex.helly
+kind: statement
+cluster: geo-convex
+status: draft
+title: Helly's theorem
+gist: To know that many convex sets have a common point, it is enough to look at n + 1 of them at a time.
+body: |-
+  (a) Let $C_1,\ldots,C_k$ be convex sets in $\mathbb R^n$ with $k\ge n+1$. If any $n+1$ of them have a common point, then all of them have a common point.
+
+  (b) Let $\mathcal F$ be a family of at least $n+1$ compact convex sets in $\mathbb R^n$, possibly infinite. If any $n+1$ of its members have a common point, then all members have a common point.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets.

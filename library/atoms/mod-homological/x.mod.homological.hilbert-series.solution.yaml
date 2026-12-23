@@ -1,0 +1,44 @@
+id: x.mod.homological.hilbert-series.solution
+kind: solution
+cluster: mod-homological
+status: draft
+title: Alternating sums
+gist: Dimensions add up along exact sequences, so the module contributes the alternating sum over its resolution.
+body: |-
+  *The answer*
+
+  For $S/(f,g)$ it is $q(t)=(1-t^a)(1-t^b)$.
+
+  *The argument*
+
+  Write $H_M(t)=\sum_d\dim(M_d)t^d$.
+
+  *Step 1.* $H_M=\frac{q(t)}{(1-t)^n}$ with $q\in\mathbb Z[t]$. The number of monomials of degree $d$ in $n$ variables is the coefficient of $t^d$ in $(1+t+t^2+\cdots)^n$. So $H_S=(1-t)^{-n}$. A free module with one homogeneous basis element of the degree $e$ has the series $t^eH_S$. In an exact sequence of finite-dimensional vector spaces the alternating sum of the dimensions is $0$. Applied to each degree of the resolution in [[mod.homological.syzygy]] this gives $H_M=\sum_i(-1)^iH_{F_i}$, and each $H_{F_i}$ is a sum of finitely many $t^eH_S$.
+
+  *Step 2.* For $M=S/(f,g)$ we get $q=1-t^a-t^b+t^{a+b}$. The sequence $f,g$ is regular on $S$: $f\ne0$, and if $gh$ is a multiple of $f$, then $h$ is, as $S$ has unique factorisation and $f$ and $g$ have no common factor. So the Koszul complex $0\to S\to S^2\to S\to M\to0$ is exact. Its maps preserve degrees if the basis elements have the degrees $a+b$, then $a$ and $b$, then $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.mod.homological.hilbert-series
+requires:
+- atom: mod.homological.syzygy
+  capability: apply
+  reason: Take a finite graded resolution.
+- atom: mod.homological.koszul
+  capability: apply
+  reason: Resolve the quotient by two elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $H_M=\frac{q(t)}{(1-t)^n}$ with $q\in\mathbb Z[t]$.
+  title: The general form
+- id: s2
+  output: For $M=S/(f,g)$ we get $q=1-t^a-t^b+t^{a+b}$.
+  title: Two polynomials
+  after:
+  - s1

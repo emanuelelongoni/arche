@@ -1,0 +1,17 @@
+id: logic.games.closed-games
+kind: statement
+cluster: logic-games
+status: draft
+title: Closed games are determined
+gist: In a game that one player wins only by never making a certain mistake, one of the players has a winning strategy.
+body: Let $M$ be a nonempty set. Two players choose in turn $x_1,x_2,\ldots\in M$, and the first player wins if
+  the sequence belongs to $W$. If $W$ is *closed*, that is, the complement of $W$ is open, then one of the players
+  has a winning strategy.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.games.open-games
+  capability: read
+  reason: Know the result for open games.

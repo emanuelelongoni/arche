@@ -1,0 +1,69 @@
+id: nt.functions.cubes.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: The identity for prime powers is enough
+gist: Both sides are multiplicative, and at a prime power they are the two sides of the formula for the first cubes.
+body: |-
+  *The idea*
+
+  Two multiplicative functions are equal if they agree at prime powers. For a prime power the numbers $\tau(d)$ are $1,2,3,\ldots$, whatever the prime is.
+
+  *The argument*
+
+  *Step 1.* Both sides are multiplicative functions of $n$. The function $\tau$ is multiplicative [[nt.functions.divisor-functions]]. A product, taken value by value, of multiplicative functions is multiplicative, so $\tau^3$ is too. By [[nt.functions.multiplicative]] the divisor sums $\tau*\mathbf 1$ and $\tau^3*\mathbf 1$ are multiplicative. The square of the first is multiplicative again.
+
+  *Step 2.* For every $m\ge0$, $\ 1^3+2^3+\cdots+m^3=(1+2+\cdots+m)^2$. Put $t_m=1+2+\cdots+m=\frac{m(m+1)}2$. For $m\ge1$,
+  $$t_m^2-t_{m-1}^2=(t_m-t_{m-1})(t_m+t_{m-1})=m\cdot m^2=m^3.$$
+  Adding these equations gives the claim, since $t_0=0$.
+
+  *Step 3.* The two sides agree at $n=p^k$ for every prime $p$ and $k\ge1$. The divisors are $p^j$ with $0\le j\le k$, and $\tau(p^j)=j+1$. So the identity at $p^k$ is that of the second step with $m=k+1$.
+
+  *Step 4.* The two sides agree for every $n\ge1$. They are multiplicative functions with the same values at prime powers, so they are equal by part (a) of [[nt.functions.multiplicative]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.cubes
+requires:
+- atom: nt.functions.cubes
+  capability: read
+  reason: Know the two sides of the identity.
+- atom: nt.functions.multiplicative
+  capability: apply
+  reason: Show that both sides are multiplicative and compare them at prime powers.
+- atom: nt.functions.divisor-functions
+  capability: apply
+  reason: Know that $\tau$ is multiplicative and $\tau(p^j)=j+1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both sides are multiplicative functions of $n$.
+  title: Both sides are multiplicative
+- id: s2
+  output: For every $m\ge0$, $\ 1^3+2^3+\cdots+m^3=(1+2+\cdots+m)^2$.
+  title: The sum of the first cubes
+- id: s3
+  output: The two sides agree at $n=p^k$ for every prime $p$ and $k\ge1$.
+  title: The sides agree at prime powers
+  after:
+  - s2
+- id: s4
+  output: The two sides agree for every $n\ge1$.
+  title: Conclude
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Cubes.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Cubes.cubes
+  scope: Proves multiplicativity of both sides, telescopes successive triangular squares, then compares prime powers
+    and applies uniqueness.

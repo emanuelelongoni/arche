@@ -1,0 +1,21 @@
+id: top.coverings.free-quotient
+kind: statement
+cluster: top-coverings
+status: draft
+title: Quotients by free actions
+gist: If a group moves every small neighbourhood away from itself, the quotient map is a covering and the group
+  can be read off from loops.
+body: |-
+  Let a group $G$ act on a space $E$ by homeomorphisms. Suppose that every point has an open neighbourhood $V$ with $gV\cap V=\varnothing$ for all $g\ne1$. Let $E/G$ be the set of orbits, in which a set is open if its inverse image in $E$ is open.
+
+  (a) The map $q:E\to E/G$ is a covering.
+
+  (b) If $E$ is simply connected and $e\in E$, then $\pi_1(E/G,q(e))$ is isomorphic to $G$. The class of a loop $\gamma$ corresponds to the $g\in G$ such that the lift of $\gamma$ from $e$ ends at $ge$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.fibre-action
+  capability: read
+  reason: Know how loops act on a fibre.

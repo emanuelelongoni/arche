@@ -1,0 +1,33 @@
+id: set.size.false-chain.witness
+kind: witness
+cluster: set-size
+status: draft
+title: Cuts of the rational numbers
+gist: Every real number cuts the fractions into two parts, and the lower parts form a chain.
+body: |-
+  Use $\mathbb Q$ in place of $\mathbb N$; a bijection carries the example to $\mathbb N$. For $x\in\mathbb R$ let $C_x$ be the set of all rational $q<x$. For $x<y$ we have $C_x\subseteq C_y$. By [[ana.line.dense]] there is a rational $q$ with $x<q<y$, so $C_x\ne C_y$. So the $C_x$ form a chain with the size of $\mathbb R$.
+
+  *What is true*
+
+  A chain in which every set except the last has a *next* larger set is countable: assign to each set a number that is new in the next one. In the example no set has a next one. Between any two there are uncountably many others.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: set.size.false-chain
+requires:
+- atom: set.size.false-chain
+  capability: read
+  reason: Test the claim on a chain indexed by real numbers.
+- atom: ana.line.dense
+  capability: apply
+  reason: Separate two real numbers by a fraction.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/AlmostDisjoint.lean
+  declaration: Arche.Lessons.InfiniteSets.AlmostDisjoint.chain
+  scope: Rational lower cuts yield a strictly increasing real-indexed chain of subsets of the naturals with uncountably
+    many intermediate cuts. For chains with immediate successors a new number labels each nonmaximum and a separate
+    symbol labels the maximum if present.

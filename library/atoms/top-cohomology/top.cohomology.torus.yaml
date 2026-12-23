@@ -1,0 +1,29 @@
+id: top.cohomology.torus
+kind: statement
+cluster: top-cohomology
+status: draft
+title: The product tells a torus from a bouquet
+gist: A torus has the same homology as a sphere with two circles attached at a point, but another product.
+body: |-
+  Let $T$ be the torus with the vertices $\mathbb Z/7$ and the triangles $\{i,i+1,i+3\}$, $\{i,i+2,i+3\}$. Let $W$ consist of the border of a tetrahedron and the borders of two triangles, where these three complexes have exactly one common vertex and are otherwise disjoint. Then $H_n(T;\mathbb Z)\cong H_n(W;\mathbb Z)$ for all $n$.
+
+  (a) There are $x,y\in H^1(T;\mathbb Q)$ with $x\cup y\ne0$.
+
+  (b) $x\cup y=0$ for all $x,y\in H^1(W;\mathbb Q)$.
+
+  So there is no isomorphism between the cohomology of $T$ and of $W$ that preserves the product.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.cohomology.cup
+  capability: read
+  reason: Know the cup product.
+- atom: top.simplicial.torus
+  capability: read
+  reason: Know the homology of a torus.
+relations:
+- relation: illuminates
+  target: top.simplicial.false-homology
+  reason: Two connected spaces with the same homology are told apart.

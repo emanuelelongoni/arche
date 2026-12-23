@@ -1,0 +1,22 @@
+id: logic.models.boolean-ultrafilter
+kind: statement
+cluster: logic-models
+status: draft
+title: Ultrafilters in Boolean algebras
+gist: For every element of a Boolean algebra that is not zero some ultrafilter contains it.
+body: |-
+  Let $B$ be a Boolean algebra with $0\ne1$, and write $a'$ for the complement of $a$. A *filter* in $B$ is a subset $F$ with $1\in F$, $0\notin F$, such that $a,b\in F$ implies $a\wedge b\in F$, and $a\in F$, $a\le b$ implies $b\in F$. It is an *ultrafilter* if for each $a\in B$ either $a\in F$ or $a'\in F$.
+
+  Every filter is contained in an ultrafilter. In particular, if $a\not\le b$, there is an ultrafilter that contains $a$ and not $b$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: Know Boolean algebras.
+relations:
+- relation: generalises
+  target: top.compact.ultrafilter
+  reason: There the Boolean algebra consists of all subsets of a set.

@@ -1,0 +1,39 @@
+id: x.ana.banach-algebras.points.solution
+kind: solution
+cluster: ana-banach-algebras
+status: draft
+title: A sum of squares without a zero
+gist: If the kernel of a character had no common zero, it would contain a function that is positive everywhere.
+body: |-
+  *The answer*
+
+  The space $X_{C(K)}$ of the characters is homeomorphic to $K$.
+
+  *The argument*
+
+  *Step 1.* Each character $\chi$ of $C(K)$ is the evaluation at exactly one point. Suppose that for each $p\in K$ there is $f_p$ with $\chi(f_p)=0$ and $f_p(p)\ne0$. By compactness finitely many of these functions, $f_1,\ldots,f_n$, have no common zero. Then $g=\sum\overline{f_i}f_i$ is positive everywhere, so it is invertible in $C(K)$. But $\chi(g)=\sum\chi(\overline{f_i})\chi(f_i)=0$, a contradiction. So there is $p$ such that $\chi(f)=0$ implies $f(p)=0$. Apply this to $f-\chi(f)$. So $\chi(f)=f(p)$. Different points give different characters, since continuous functions separate the points of a compact Hausdorff space.
+
+  *Step 2.* $K\cong L$ if $C(K)\cong C(L)$. The bijection $K\to X_{C(K)}$ is continuous, as $p\mapsto f(p)$ is continuous for each $f$. As $K$ is compact and the other space is Hausdorff, it is a homeomorphism. An isomorphism $C(K)\to C(L)$ gives a bijection $X_{C(L)}\to X_{C(K)}$ by composition, and this is continuous in both directions by the definition of the topology. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.banach-algebras.points
+requires:
+- atom: ana.banach-algebras.characters
+  capability: apply
+  reason: Use the topology on the set of the characters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each character $\chi$ of $C(K)$ is the evaluation at exactly one point.
+  title: Characters are points
+- id: s2
+  output: $K\cong L$ if $C(K)\cong C(L)$.
+  title: Isomorphic algebras
+  after:
+  - s1

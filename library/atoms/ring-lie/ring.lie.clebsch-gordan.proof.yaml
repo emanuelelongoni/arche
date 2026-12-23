@@ -1,0 +1,37 @@
+id: ring.lie.clebsch-gordan.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: Count eigenvalues
+gist: The eigenvalues of h add, and counting them determines the summands.
+body: |-
+  *The idea*
+
+  A representation of $\mathfrak{sl}_2(\mathbb C)$ of finite dimension is determined by the eigenvalues of $h$.
+
+  *The argument*
+
+  *Step 1.* The formula defines a representation. In $x(y(v\otimes w))-y(x(v\otimes w))$ the terms $xv\otimes yw$ and $yv\otimes xw$ cancel, and $[x,y]v\otimes w+v\otimes[x,y]w$ is left.
+
+  *Step 2.* The summands are as claimed. The vectors $v_i\otimes w_j$ form a basis of eigenvectors of $h$ with the eigenvalues $m+n-2(i+j)$, where $0\le i\le m$ and $0\le j\le n$. For $0\le s\le n$ there are $s+1$ pairs with $i+j=s$. For $n\le s\le m$ there are $n+1$. So the eigenvalue $m+n-2s$ has the multiplicity $s+1$ for $s\le n$, and this grows by $1$ in each step. For $n<s$ and $m+n-2s\ge0$ we have $s\le\frac{m+n}2\le m$, and the multiplicity stays $n+1$. Use [[ring.lie.sl2-reducible]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.clebsch-gordan
+requires:
+- atom: ring.lie.sl2-reducible
+  capability: apply
+  reason: Read off the summands from the dimensions of eigenspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula defines a representation.
+  title: The representation
+- id: s2
+  output: The summands are as claimed.
+  title: The eigenvalues

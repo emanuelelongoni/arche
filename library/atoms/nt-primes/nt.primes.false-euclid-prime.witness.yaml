@@ -1,0 +1,41 @@
+id: nt.primes.false-euclid-prime.witness
+kind: witness
+cluster: nt-primes
+status: draft
+title: The sixth number of this kind
+gist: Five cases support the claim, and the sixth has the divisor 59.
+body: |-
+  *The first five cases*
+
+  The numbers $2+1=3$, $\;2\cdot3+1=7$, $\;2\cdot3\cdot5+1=31$, $\;2\cdot3\cdot5\cdot7+1=211$ and $2\cdot3\cdot5\cdot7\cdot11+1=2311$ are all prime.
+
+  *The counterexample*
+
+  The first six primes are $2,3,5,7,11,13$. Their product plus one is
+  $$2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509.$$
+  Indeed $59\cdot509=59\cdot500+59\cdot9=29500+531=30031$. Both factors are greater than $1$, so $30031$ is not prime.
+
+  *What is true*
+
+  Every prime divisor of $p_1\cdots p_k+1$ is different from $p_1,\ldots,p_k$ [[nt.primes.infinite.proof-product-plus-one]]. Since these are the first $k$ primes, it is greater than $p_k$. Here the prime divisors are $59$ and $509$, and both are greater than $13$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.primes.false-euclid-prime
+requires:
+- atom: nt.primes.infinite.proof-product-plus-one
+  capability: apply
+  reason: Say what remains true of the prime divisors.
+parts:
+- id: the-first-five-cases
+  title: The first five cases
+- id: the-counterexample
+  title: The counterexample
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Primes/Elementary.lean
+  declaration: Arche.Lessons.Primes.Elementary.euclidWitness
+  scope: Checks the first six primes and five prime outputs, expands 59 × 509, proves compositeness and identifies
+    exactly both prime divisors. The difference of one excludes all listed primes and gives the general lower bound.

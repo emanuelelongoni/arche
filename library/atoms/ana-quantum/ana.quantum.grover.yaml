@@ -1,0 +1,20 @@
+id: ana.quantum.grover
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Search by rotation
+gist: Two reflections rotate a uniform superposition towards the marked elements, so about the square root of the
+  number of elements many steps are enough.
+body: |-
+  (Grover) Let $H$ have the orthonormal basis $e_1,\ldots,e_N$. Let $M\subseteq\{1,\ldots,N\}$ with $0<|M|<N$, and let $O$ be the operator with $Oe_x=-e_x$ for $x\in M$ and $Oe_x=e_x$ otherwise. Let $s=\frac1{\sqrt N}\sum_xe_x$ and $D=2ss^*-1$. If $(DO)^rs$ is measured in the basis $(e_x)$, the outcome is in $M$ with the probability
+  $$\sin^2\bigl((2r+1)\theta\bigr),\qquad\sin\theta=\sqrt{\tfrac{|M|}N},\quad0<\theta<\tfrac\pi2.$$
+
+  For $r=\bigl\lfloor\frac\pi{4\theta}\bigr\rfloor$ this is at least $1-\frac{|M|}N$. As $\theta\ge\sqrt{\frac{|M|}N}$, at most $\frac\pi4\sqrt{\frac N{|M|}}$ uses of $O$ are needed.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: Know measurements in an orthonormal basis.

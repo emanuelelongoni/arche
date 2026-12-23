@@ -1,0 +1,21 @@
+id: geo.plane.ptolemy.comparison
+kind: comparison
+cluster: geo-plane
+status: draft
+title: An identity or a change of the picture
+gist: One proof hides the triangle in an algebraic identity, and the other makes it visible.
+body: |-
+  The proof by an identity [[geo.plane.ptolemy.proof-by-an-identity]] is the shortest one, and it treats all four points alike. It uses the multiplication of complex numbers, so it belongs to the plane.
+
+  The proof by inversion [[geo.plane.ptolemy.proof-by-inversion]] singles out one point and sends it to infinity. The formula for distances after an inversion holds in every $\mathbb R^n$ with $z'=\frac z{|z|^2}$. So the inequality holds for four points in any Euclidean space.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.plane.ptolemy.proof-by-an-identity
+- geo.plane.ptolemy.proof-by-inversion
+requires:
+- atom: geo.plane.ptolemy
+  capability: read
+  reason: Know Ptolemy's inequality.

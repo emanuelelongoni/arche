@@ -1,0 +1,39 @@
+id: x.nt.padic-analysis.powers.solution
+kind: solution
+cluster: nt-padic-analysis
+status: draft
+title: The binomial series and the logarithm
+gist: The binomial series defines the power, and the logarithm turns it into a product.
+body: |-
+  *The answer*
+
+  $a^x=\sum\binom xn(a-1)^n$. For $p=2$ and $a=-1$ the function is $1$ on the even and $-1$ on the odd numbers.
+
+  *The argument*
+
+  *Step 1.* The function exists, is unique, and satisfies $a^{x+y}=a^xa^y$. As $(a-1)^n\to0$, the series converges uniformly, so it is continuous. For integers $x\ge0$ it is the binomial formula. As these integers are dense in $\mathbb Z_p$, there is no other continuous function, and the equation $a^{x+y}=a^xa^y$ holds for all $x$ and $y$.
+
+  *Step 2.* For odd $p$ and $a\ne1$ we have $a^x=1$ only for $x=0$. For integers $x\ge0$ we have $\log(a^x)=x\log a$, and by continuity for all $x$. By (b) of [[nt.padic-analysis.logarithm]] $\log a\ne0$, because $|a-1|\le\frac1p<p^{-1/(p-1)}$ for $p\ge3$. So $a^x=1$ gives $x=0$. For $p=2$ and $a=-1$ we have $\log a=0$, and $a^x=1$ for all even $x$ by continuity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.nt.padic-analysis.powers
+requires:
+- atom: nt.padic-analysis.logarithm
+  capability: apply
+  reason: Know the zeros and the products of the logarithm.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function exists, is unique, and satisfies $a^{x+y}=a^xa^y$.
+  title: The function
+- id: s2
+  output: For odd $p$ and $a\ne1$ we have $a^x=1$ only for $x=0$.
+  title: Values equal to one
+  after:
+  - s1

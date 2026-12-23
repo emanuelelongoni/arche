@@ -1,0 +1,23 @@
+id: x.top.degree.coercive
+kind: problem
+cluster: top-degree
+status: draft
+title: Fields that point outwards
+gist: Show that a map that points strongly enough outwards takes every value.
+body: Let $f:\mathbb R^n\to\mathbb R^n$ be continuous with $\frac{f(x)\cdot x}{|x|}\to\infty$ for $|x|\to\infty$.
+  Show that $f$ is surjective. Conclude that $x+g(x)=p$ has a solution for every $p$ and every bounded continuous
+  $g:\mathbb R^n\to\mathbb R^n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.degree.degree
+  capability: read
+  reason: Know how a degree shows that a solution exists.
+exercises:
+- atom: top.degree.degree
+  capability: apply
+cue: named
+difficulty:
+- idea

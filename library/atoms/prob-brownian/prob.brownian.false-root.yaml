@@ -1,0 +1,16 @@
+id: prob.brownian.false-root
+kind: refuted-claim
+cluster: prob-brownian
+status: draft
+title: Increments are at most a multiple of the square root
+gist: An increment over the time h has the usual size of the square root of h, so perhaps this bounds all increments.
+body: Almost surely there are $C$ and $\delta>0$, which may depend on the path, with $|B_{t+h}-B_t|\le C\sqrt h$
+  for all $t\in[0,1]$ and $0<h<\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know the variance of the increments.

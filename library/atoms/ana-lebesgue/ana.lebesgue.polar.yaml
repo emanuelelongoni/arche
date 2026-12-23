@@ -1,0 +1,22 @@
+id: ana.lebesgue.polar
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Polar coordinates in space
+gist: An integral over space is an integral over spheres of all radii.
+body: |-
+  Let $n\ge1$ and $S=\{\theta\in\mathbb R^n:|\theta|=1\}$. For a Borel set $T\subseteq S$ let $\sigma(T)=n\,\lambda(\{r\theta:0<r\le1,\ \theta\in T\})$. Then $\sigma$ is a finite measure on $S$, and for every Borel function $f:\mathbb R^n\to[0,\infty]$
+  $$\int_{\mathbb R^n}f(x)\,dx=\int_0^\infty\Bigl(\int_Sf(r\theta)\,d\sigma(\theta)\Bigr)r^{n-1}dr.$$
+  So for functions of the radius $\int f(|x|)\,dx=nv_n\int_0^\infty f(r)r^{n-1}dr$, where $v_n$ is the volume of the unit ball.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know how volumes change under scaling.
+relations:
+- relation: illuminates
+  target: ana.integral.gaussian.proof-by-polar-coordinates
+  reason: There the plane is divided into circles.

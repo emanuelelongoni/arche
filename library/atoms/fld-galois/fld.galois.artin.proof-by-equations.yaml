@@ -1,0 +1,59 @@
+id: fld.galois.artin.proof-by-equations
+kind: proof
+cluster: fld-galois
+status: draft
+title: Count equations and unknowns
+gist: Too many elements give a system with a solution, and a shortest solution lies in the small field.
+body: |-
+  *The idea*
+
+  A homogeneous system with more unknowns than equations has a solution that is not zero. This is used twice, with the roles of elements and automorphisms exchanged.
+
+  *The argument*
+
+  Let $n=|G|$.
+
+  *Step 1.* If $H$ is a finite set of automorphisms of $L$ that fix $K$, then $[L:K]\ge|H|$. Suppose $b_1,\ldots,b_r$ is a basis of $L$ over $K$ with $r<|H|$. The $r$ equations $\sum_{\sigma\in H}\sigma(b_i)y_\sigma=0$ have a solution in $L$ that is not zero. Every $x\in L$ is a combination of the $b_i$ with coefficients in $K$, which the $\sigma$ fix. So $\sum_\sigma y_\sigma\sigma(x)=0$ for all $x\in L$. This contradicts [[fld.galois.independence]].
+
+  *Step 2.* $[L:K]\le n$. Suppose $u_1,\ldots,u_{n+1}\in L$ are linearly independent over $K$. The $n$ equations
+  $$\sum_{j=1}^{n+1}\sigma(u_j)x_j=0\qquad(\sigma\in G)$$
+  have a solution that is not zero. Choose one with as few entries different from $0$ as possible, and multiply it such that some entry $x_k$ is $1$. Let $\tau\in G$. Apply $\tau$ to all equations. As $\tau\sigma$ runs through $G$, the elements $\tau(x_j)$ are a solution too. The difference of the two solutions is $0$ at $k$ and wherever $x_j=0$. So it has fewer entries different from $0$, and it is zero. Therefore $\tau(x_j)=x_j$ for all $\tau$ and $j$, so all $x_j$ are in $K$. The equation for $\sigma=\mathrm{id}$ is a relation between the $u_j$ over $K$, a contradiction.
+
+  *Step 3.* $[L:K]=n$ and $\operatorname{Aut}(L/K)=G$. The first claim follows from the first two steps with $H=G$. If there were one more automorphism that fixes $K$, the first step would give $[L:K]\ge n+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: fld.galois.artin
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: Exclude a relation between automorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $H$ is a finite set of automorphisms of $L$ that fix $K$, then $[L:K]\ge|H|$.
+  title: The degree is not smaller
+- id: s2
+  output: $[L:K]\le n$.
+  title: The degree is not larger
+- id: s3
+  output: $[L:K]=n$ and $\operatorname{Aut}(L/K)=G$.
+  title: The group
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is the fixed field of $G$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Galois/Artin.lean
+  declaration: Arche.Lessons.Galois.Artin.equations
+  scope: Basis evaluations and independence bound the number of maps, then a normalized solution of minimal support
+    descends to the fixed field. The degree and bijectivity of the action on the full automorphism group follow
+    by counting.

@@ -1,0 +1,53 @@
+id: prob.chains.commute.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Add two currents
+gist: The expected times are voltages for currents that enter everywhere, and in their difference all currents cancel
+  except two.
+body: |-
+  *The idea*
+
+  Let $h(x)=E_x(T_b)$. The equation $h(x)=1+$ (mean of $h$ over the neighbours) says that a current of the strength $d(x)$, the degree of $x$, enters at $x$. All of it leaves at $b$.
+
+  *The argument*
+
+  *Step 1.* Let $h(x)=E_x(T_b)$ and $k(x)=E_x(T_a)$, and let $L$ be the Laplace matrix; then $(Lh)(x)=d(x)$ for $x\ne b$ and $(Lh)(b)=d(b)-2e$, and the same holds for $k$ with $a$ in the place of $b$. The values of $h$ are finite, since $b$ can be reached from everywhere. By [[prob.chains.hitting]] $h(x)=1+\frac1{d(x)}\sum_{y\sim x}h(y)$ for $x\ne b$. Multiply by $d(x)$. The sum of all values of $Lh$ is $0$, because each edge contributes twice with opposite signs. The sum of all degrees is $2e$. This gives the value at $b$.
+
+  *Step 2.* The formula holds. The function $L(h-k)$ is $2e$ at $a$, $-2e$ at $b$ and $0$ elsewhere. So by [[comb.spectra.resistance]] (a) $h-k=2e\varphi$ up to a constant, where $\varphi(a)-\varphi(b)=R_{ab}$. As $k(a)=0$ and $h(b)=0$, the difference of the values of $h-k$ at $a$ and $b$ is $h(a)+k(b)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.commute
+requires:
+- atom: prob.chains.hitting
+  capability: apply
+  reason: Use the equations for expected times.
+- atom: comb.spectra.resistance
+  capability: apply
+  reason: Recognise a voltage by its equations.
+- atom: comb.spectra.laplace
+  capability: apply
+  reason: Know that functions with the same image differ by a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $h(x)=E_x(T_b)$ and $k(x)=E_x(T_a)$, and let $L$ be the Laplace matrix; then $(Lh)(x)=d(x)$ for $x\ne
+    b$ and $(Lh)(b)=d(b)-2e$, and the same holds for $k$ with $a$ in the place of $b$.
+  title: The equations
+- id: s2
+  output: The formula holds.
+  title: The difference
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MarkovChains/Commute.lean
+  declaration: Arche.Lessons.MarkovChains.Commute.commute
+  scope: For a connected finite simple graph, proves finiteness and the hitting equations for the tail sums, subtracts
+    the two currents and constructs a unit-current potential. The commute time is twice the edge count times the
+    voltage drop of any such potential, using the Laplacian kernel for uniqueness up to constants.

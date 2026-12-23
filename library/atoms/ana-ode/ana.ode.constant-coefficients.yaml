@@ -1,0 +1,22 @@
+id: ana.ode.constant-coefficients
+kind: statement
+cluster: ana-ode
+status: draft
+title: Differential equations and recurrences
+gist: The same algebra solves both kinds of linear equations with constant coefficients.
+body: |-
+  Let $p(X)=(X-\lambda_1)^{m_1}\cdots(X-\lambda_r)^{m_r}$ with different complex numbers $\lambda_i$ and $m_i\ge1$, and let $n=m_1+\cdots+m_r$.
+
+  (a) Let $D$ be the derivative on the space of the functions $\mathbb R\to\mathbb C$ that can be differentiated as often as one likes. The solutions of $p(D)y=0$ have the basis $t^ke^{\lambda_it}$ with $1\le i\le r$ and $0\le k<m_i$.
+
+  (b) Let $S$ be the shift $(Sa)_j=a_{j+1}$ on the space of the complex sequences $(a_j)_{j\ge0}$. If all $\lambda_i\ne0$, the solutions of $p(S)a=0$ have the basis $\binom jk\lambda_i^j$ with the same $i$ and $k$.
+
+  (c) If $\lambda_i=0$ for one $i$, the sequences for this $i$ are replaced by the $m_i$ sequences that are $1$ at one place $j<m_i$ and $0$ elsewhere.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: read
+  reason: Know how the kernel of a product of operators splits.

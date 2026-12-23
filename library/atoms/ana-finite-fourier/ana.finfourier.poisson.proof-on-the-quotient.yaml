@@ -1,0 +1,46 @@
+id: ana.finfourier.poisson.proof-on-the-quotient
+kind: proof
+cluster: ana-finite-fourier
+status: draft
+title: Average first and pass to the quotient
+gist: The sums over the cosets form a function on the quotient group, whose transform is part of the old one.
+body: |-
+  *The idea*
+
+  Let $F(xH)$ be the sum of $f$ over the coset $xH$. The left side of the formula is about $F$ at one point. The characters of $G/H$ are the elements of $H^\perp$.
+
+  *The argument*
+
+  *Step 1.* Let $F(xH)=\sum_{h\in H}f(xh)$, a function on $G/H$; for $\chi\in H^\perp$, regarded as a character of $G/H$, we have $\hat F(\chi)=\hat f(\chi)$. In the sum $\hat f(\chi)=\sum_xf(x)\overline{\chi(x)}$ collect the terms of each coset. On a coset $\chi$ is constant. Every character of $G/H$ arises from exactly one $\chi\in H^\perp$, by composition with $G\to G/H$.
+
+  *Step 2.* The formula holds. The inversion formula in [[ana.finfourier.transform]] for $F$ at the unit element says $F(H)=\frac1{|G/H|}\sum_{\chi\in H^\perp}\hat F(\chi)$. Here $F(H)=\sum_{h\in H}f(h)$ and $|G/H|=|G|/|H|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.finfourier.poisson
+requires:
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Recover a function on the quotient at the unit element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F(xH)=\sum_{h\in H}f(xh)$, a function on $G/H$; for $\chi\in H^\perp$, regarded as a character of
+    $G/H$, we have $\hat F(\chi)=\hat f(\chi)$.
+  title: Sums over cosets
+- id: s2
+  output: The formula holds.
+  title: Inversion on the quotient
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteFourier/Poisson.lean
+  declaration: Arche.Lessons.FiniteFourier.Poisson.quotient
+  scope: Summing over fibers of the quotient projection preserves coefficients under the explicit equivalence between
+    quotient characters and the annihilator. Inversion at zero and the quotient cardinality give the normalized
+    formula.

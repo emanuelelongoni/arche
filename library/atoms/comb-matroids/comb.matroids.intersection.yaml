@@ -1,0 +1,21 @@
+id: comb.matroids.intersection
+kind: statement
+cluster: comb-matroids
+status: draft
+title: Sets that are independent twice
+gist: The largest common independent set of two matroids is as large as the best simple upper bound.
+body: |-
+  Let $M_1$ and $M_2$ be matroids on the same finite set $E$ with rank functions $r_1$ and $r_2$. The largest number of elements of a set that is independent in both matroids is
+  $$\min_{Y\subseteq E}\bigl(r_1(Y)+r_2(E\setminus Y)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matroids.rank
+  capability: read
+  reason: Know the ranks that occur in the formula.
+relations:
+- relation: generalises
+  target: comb.order.konig
+  reason: There the two matroids allow at most one edge at each vertex of one side.

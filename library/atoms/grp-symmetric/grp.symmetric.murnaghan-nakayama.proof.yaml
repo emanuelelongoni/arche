@@ -1,0 +1,42 @@
+id: grp.symmetric.murnaghan-nakayama.proof
+kind: proof
+cluster: grp-symmetric
+status: draft
+title: Move one exponent
+gist: In Frobenius's formula a cycle lowers one exponent by its length, and sorting the exponents removes a rim
+  hook.
+body: |-
+  *The idea*
+
+  A partition is described by the decreasing numbers $l_i=\lambda_i+m-i$.
+
+  *The argument*
+
+  Let $g=\Delta\cdot\prod p_{\varrho_i}$ with the product over the cycles of $\pi'$, and let $[l_1,\ldots,l_m]$ be the coefficient of $x_1^{l_1}\cdots x_m^{l_m}$ in $g$. It is $0$ if some $l_i<0$. If two numbers are exchanged, it changes its sign, because $g$ does so. So it is $0$ if two numbers are equal.
+
+  *Step 1.* We have $\chi^\lambda(\pi)=\sum_i[l_1,\ldots,l_i-r,\ldots,l_m]$. By [[grp.symmetric.frobenius]] it is the coefficient of $x_1^{l_1}\cdots x_m^{l_m}$ in $g\cdot(x_1^r+\cdots+x_m^r)$.
+
+  *Step 2.* The rule holds. Suppose that $l_i-r\ge0$ is different from all other $l_j$, and that it is smaller than exactly $h$ of the numbers $l_{i+1},\ldots,l_m$. Sorting needs $h$ exchanges and gives the sign $(-1)^h$. The new sequence belongs to the partition $\mu$ with $\mu_j=\lambda_{j+1}-1$ for $i\le j<i+h$, $\mu_{i+h}=\lambda_i-r+h$ and $\mu_j=\lambda_j$ otherwise. The boxes between $\mu$ and $\lambda$ lie in the rows $i,\ldots,i+h$. Row $j<i+h$ contains the boxes with the columns $\lambda_{j+1},\ldots,\lambda_j$, so neighbouring rows have exactly one column in common. This is a rim hook with $r$ boxes and the height $h$. Conversely a rim hook that begins in row $i$ and ends in row $i+h$ consists of exactly these boxes, and it comes from this change of $l_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.symmetric.murnaghan-nakayama
+requires:
+- atom: grp.symmetric.frobenius
+  capability: apply
+  reason: Read off coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\chi^\lambda(\pi)=\sum_i[l_1,\ldots,l_i-r,\ldots,l_m]$.
+  title: One factor
+- id: s2
+  output: The rule holds.
+  title: Rim hooks
+  after:
+  - s1

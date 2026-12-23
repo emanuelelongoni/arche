@@ -1,0 +1,20 @@
+id: lin.forms.quadratic
+kind: definition
+cluster: lin-forms
+status: draft
+title: Quadratic forms
+gist: A quadratic form is what a symmetric product of vectors gives when a vector is multiplied by itself.
+body: |-
+  Let $K$ be a field with $1+1\ne0$ and let $V$ be a vector space over $K$. A map $q\colon V\to K$ is a *quadratic form* if $q(v)=b(v,v)$ for a symmetric bilinear map $b\colon V\times V\to K$. Vectors $v,w$ are *orthogonal* if $b(v,w)=0$. For a subspace $U$ let $U^\perp$ be the set of vectors orthogonal to all of $U$. The form is *nondegenerate* if $V^\perp=\{0\}$.
+
+  If $e_1,\ldots,e_n$ is a basis of $V$, the symmetric matrix $A$ with the entries $b(e_i,e_j)$ describes $q$: for $v=\sum x_ie_i$ we have $q(v)=x^{\mathsf T}Ax$. In another basis, with the change of basis $P$, the matrix is $P^{\mathsf T}AP$. The form is nondegenerate exactly when $A$ is invertible.
+
+  An *isometry* from $(V,q)$ to $(V',q')$ is a bijective linear map $T$ with $q'(Tv)=q(v)$ for all $v$. The form $a_1x_1^2+\cdots+a_nx_n^2$ on $K^n$ is written $\langle a_1,\ldots,a_n\rangle$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Write a form with a matrix.

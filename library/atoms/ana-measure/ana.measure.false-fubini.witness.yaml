@@ -1,0 +1,30 @@
+id: ana.measure.false-fubini.witness
+kind: witness
+cluster: ana-measure
+status: draft
+title: Plus one and minus one along the diagonal
+gist: Every row sums to zero except the first, and every column sums to zero.
+body: |-
+  For $m,n\ge1$ let $a_{nn}=1$, $a_{n+1,n}=-1$, and all other $a_{mn}=0$. In the row $m=1$ there is only the number $1$. Every other row contains one $1$ and one $-1$. So $\sum_m\sum_na_{mn}=1$. Every column contains one $1$ and one $-1$. So $\sum_n\sum_ma_{mn}=0$.
+
+  *What is true*
+
+  A sum is an integral with respect to the measure that counts the elements of a set. By [[ana.measure.fubini]] the order can be exchanged if all $a_{mn}\ge0$ or if $\sum_m\sum_n|a_{mn}|<\infty$. Here this sum is infinite.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ana.measure.false-fubini
+requires:
+- atom: ana.measure.false-fubini
+  capability: read
+  reason: Test the claim on a matrix with few entries.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Fubini.lean
+  declaration: Arche.Lessons.MeasureTheory.Fubini.falseFubini
+  scope: With indices starting at zero, the diagonal and subdiagonal give convergent rows and columns, iterated
+    sums one and zero, and divergence of the absolute row totals. Separate counting-measure arguments prove exchange
+    for nonnegative and absolutely summable entries.

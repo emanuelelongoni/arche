@@ -1,0 +1,23 @@
+id: x.ana.approx.table
+kind: problem
+cluster: ana-approximation
+status: draft
+title: A table of sines
+gist: Find out how exact a table of sines is if one interpolates linearly between its entries.
+body: A table contains the exact values of $\sin x$ for $x=0^\circ,1^\circ,2^\circ,\ldots,90^\circ$. Between two
+  entries one interpolates linearly. How large can the error be? How small must the steps be if the error shall
+  be at most $10^{-6}$?
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.interpolation
+  capability: read
+  reason: Know the error formula.
+exercises:
+- atom: ana.approx.interpolation
+  capability: apply
+cue: named
+difficulty:
+- coordination

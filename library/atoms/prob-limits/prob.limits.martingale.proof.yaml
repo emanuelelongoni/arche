@@ -1,0 +1,74 @@
+id: prob.limits.martingale.proof
+kind: proof
+cluster: prob-limits
+status: draft
+title: Buy low, sell high
+gist: If the sequence crossed an interval infinitely often, a simple strategy would win without bound in a fair
+  game.
+body: |-
+  *The idea*
+
+  A sequence of real numbers has no limit in $[-\infty,\infty]$ exactly if it goes from below $a$ to above $b$ infinitely often for some rational $a<b$.
+
+  *The argument*
+
+  *Step 1.* For $k\ge1$ let $D_k\in\mathcal F_{k-1}$; then $Y_n=\sum_{k=1}^n1_{D_k}(X_k-X_{k-1})$ has the mean $0$. This is the definition of a martingale for each member.
+
+  *Step 2.* Let $a<b$, and let $U_n$ be the number of times that $X_0,\ldots,X_n$ goes from a value $\le a$ to a later value $\ge b$. Then $(b-a)E(U_n)\le E(|X_n|)+|a|$. Hold one share during the step from $k-1$ to $k$ if the sequence has been at most $a$ and not yet at least $b$ since then. This is decided at the time $k-1$, so it is an event $D_k\in\mathcal F_{k-1}$. Each full crossing brings a gain of at least $b-a$. At the end there may be one unfinished period. It began at a value $\le a$, so its loss is at most $\max(0,a-X_n)\le|a|+|X_n|$. So $Y_n\ge(b-a)U_n-|a|-|X_n|$. Take the mean and use the first step.
+
+  *Step 3.* Part (a) holds. By [[ana.measure.monotone]] the number $U$ of all crossings has the mean $E(U)\le\frac{c+|a|}{b-a}$. So $U$ is finite almost surely, for all rational $a<b$ at once. So $X_n$ has almost surely a limit $X$ in $[-\infty,\infty]$. By [[ana.measure.fatou]] $E(|X|)\le c$. So $X$ is finite almost surely.
+
+  *Step 4.* Part (b) holds. The condition implies that the means $E(|X_n|)$ are bounded, so (a) applies. For $r>0$ let $\psi(x)=\max(-r,\min(r,x))$. Then $|x-\psi(x)|\le|x|1_{\{|x|>r\}}$. Let $\varepsilon>0$ and choose $r$ such that $E(|X_n-\psi(X_n)|)\le\varepsilon$ for all $n$. By [[ana.measure.fatou]] also $E(|X-\psi(X)|)\le\varepsilon$. By [[ana.measure.dominated]] $E(|\psi(X_n)-\psi(X)|)\to0$. So $E(|X_n-X|)\le3\varepsilon$ for large $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.limits.martingale
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Count all crossings.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Show that the limit is integrable.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit for bounded variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge1$ let $D_k\in\mathcal F_{k-1}$; then $Y_n=\sum_{k=1}^n1_{D_k}(X_k-X_{k-1})$ has the mean $0$.
+  title: The gain of a strategy
+- id: s2
+  output: Let $a<b$, and let $U_n$ be the number of times that $X_0,\ldots,X_n$ goes from a value $\le a$ to a later
+    value $\ge b$.
+  title: Few crossings
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Convergence
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Convergence of the means
+  after:
+  - s3
+hypotheses:
+- hypothesis: The means $E(|X_n|)$ are bounded.
+  used_in:
+  - s3
+- hypothesis: For part (b), the variables are uniformly integrable.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/LimitTheorems/Martingale.lean
+  declaration: Arche.Lessons.LimitTheorems.Martingale.convergence
+  scope: Predictable gains and the unfinished trade bound control upcrossings, followed by monotone convergence
+    and Fatou for the integrable limit. The crossing count uses a strict terminal cutoff, and uniform smallness
+    of tail expectations gives convergence in mean by clipping, Fatou and dominated convergence.

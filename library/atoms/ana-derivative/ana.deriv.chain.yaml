@@ -1,0 +1,19 @@
+id: ana.deriv.chain
+kind: statement
+cluster: ana-derivative
+status: draft
+title: The chain rule and the product rule
+gist: The best linear approximation of a composite is the composite of the linear approximations.
+body: |-
+  (a) Let $g$ be differentiable at $x$, and let $f$ be defined on an interval that contains the values of $g$ and be differentiable at $g(x)$. Then $f\circ g$ is differentiable at $x$ and
+  $$(f\circ g)'(x)=f'(g(x))\,g'(x).$$
+
+  (b) Let $f$ and $g$ be differentiable at $x$. Then $fg$ is differentiable at $x$ and $(fg)'(x)=f'(x)g(x)+f(x)g'(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative as a linear approximation.

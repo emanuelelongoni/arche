@@ -1,0 +1,41 @@
+id: grp.amenable.free-action.proof
+kind: proof
+cluster: grp-amenable
+status: draft
+title: Four kinds of words
+gist: The words that begin with x, together with a shift of those that begin with its inverse, make up everything.
+body: |-
+  *The idea*
+
+  A reduced word begins with $x$, or it does not. In the second case it is $x$ times a reduced word that begins with $x^{-1}$.
+
+  *The argument*
+
+  For $s\in\{x,x^{-1},y,y^{-1}\}$ let $W_s\subseteq G$ be the set of the elements whose reduced word begins with $s$. These sets are disjoint.
+
+  *Step 1.* $G=W_x\sqcup xW_{x^{-1}}$ and $G=W_y\sqcup yW_{y^{-1}}$. If the reduced word of $g$ does not begin with $x$, the word $x^{-1}g$ is reduced and begins with $x^{-1}$. So $g\in xW_{x^{-1}}$. Conversely in a reduced word $x^{-1}w$ the word $w$ does not begin with $x$.
+
+  *Step 2.* $X$ is paradoxical. Choose a set $M$ that contains exactly one point of each orbit. Each point of $X$ has the form $gm$ with exactly one $g\in G$ and one $m\in M$. Let $X_s=\{gm:g\in W_s,m\in M\}$. These four sets are disjoint. By the first step $X=X_x\sqcup xX_{x^{-1}}$, so $X_x\sqcup X_{x^{-1}}\sim X$. In the same way $X_y\sqcup X_{y^{-1}}\sim X$. By (c) of [[grp.amenable.equidecomposable]] $X$ is paradoxical. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: grp.amenable.free-action
+requires:
+- atom: grp.amenable.equidecomposable
+  capability: apply
+  reason: Pass from two disjoint copies to a paradox.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G=W_x\sqcup xW_{x^{-1}}$ and $G=W_y\sqcup yW_{y^{-1}}$.
+  title: The group
+- id: s2
+  output: $X$ is paradoxical.
+  title: The set
+  after:
+  - s1

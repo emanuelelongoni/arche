@@ -1,0 +1,23 @@
+id: prob.percolation.critical
+kind: statement
+cluster: prob-percolation
+status: draft
+title: Percolation
+gist: Keep each edge of an infinite graph with the same probability; there is a critical value above which an infinite
+  connected part appears.
+body: |-
+  Let $G$ be an infinite connected graph with countably many vertices, each with finitely many neighbours. Let $0\le p\le1$. Each edge is *open* with the probability $p$ and otherwise *closed*, independently of all others. The connected components of the graph of the open edges are the *clusters*. Let $\theta_v(p)$ be the probability that the cluster of the vertex $v$ is infinite.
+
+  (a) $\theta_v(p)$ does not decrease if $p$ grows. For $p>0$ either $\theta_v(p)>0$ for all $v$, or for no $v$.
+
+  (b) The probability that there is an infinite cluster is $1$ if $\theta_v(p)>0$ for some $v$, and $0$ otherwise.
+
+  So there is a number $p_c(G)\in[0,1]$ such that almost surely there is no infinite cluster for $p<p_c$ and there is one for $p>p_c$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.zero-one
+  capability: read
+  reason: Know events that do not depend on finitely many variables.

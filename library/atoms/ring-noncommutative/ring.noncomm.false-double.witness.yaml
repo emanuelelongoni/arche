@@ -1,0 +1,29 @@
+id: ring.noncomm.false-double.witness
+kind: witness
+cluster: ring-noncommutative
+status: draft
+title: Upper triangular matrices
+gist: Only multiples of the identity commute with all upper triangular matrices, and everything commutes with those.
+body: |-
+  Let $A$ be the algebra of all matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ over a field. Let $B$ commute with all of them. As $B$ commutes with $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, it is diagonal. As it commutes with $\begin{pmatrix}0&1\\0&0\end{pmatrix}$, its two diagonal entries are equal. So $A'$ consists of the multiples of the identity. So $A''$ consists of all matrices, and $A''\ne A$.
+
+  *What is true*
+
+  The claim holds if $V$ is a semisimple $A$-module [[ring.noncomm.double-centraliser]]. It also holds if $A$ consists of the polynomials in a single linear map, whether this map can be diagonalised or not.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.noncomm.false-double
+requires:
+- atom: ring.noncomm.false-double
+  capability: read
+  reason: Test the claim on triangular matrices.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/FalseDouble.lean
+  declaration: Arche.Lessons.NoncommutativeRings.FalseDouble.witness
+  scope: Commutation with the first diagonal matrix unit and the upper off-diagonal matrix unit forces a scalar
+    matrix. The second commutant is all matrices and contains the missing lower matrix unit.

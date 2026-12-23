@@ -1,0 +1,46 @@
+id: top.loops.base-point.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Go there and come back
+gist: A path followed by its reverse can be inserted or removed anywhere.
+body: |-
+  *The idea*
+
+  To turn a loop at $a$ into a loop at $b$, go from $b$ to $a$, run through the loop, and return.
+
+  *The argument*
+
+  All equations hold for classes by [[top.loops.group-laws]], so brackets in the products can be omitted.
+
+  *Step 1.* $T_\gamma$ is an isomorphism. We have $[\overline\gamma\cdot\alpha\cdot\gamma\cdot\overline\gamma\cdot\beta\cdot\gamma]=[\overline\gamma\cdot\alpha\cdot\beta\cdot\gamma]$, so $T_\gamma$ respects products. The map $[\beta]\mapsto[\gamma\cdot\beta\cdot\overline\gamma]$ is inverse to it.
+
+  *Step 2.* The formula for $T_\delta$ holds. We have $g^{-1}=[\overline\delta\cdot\gamma]$. So $g^{-1}T_\gamma[\alpha]g=[\overline\delta\cdot\gamma\cdot\overline\gamma\cdot\alpha\cdot\gamma\cdot\overline\gamma\cdot\delta]=[\overline\delta\cdot\alpha\cdot\delta]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.base-point
+requires:
+- atom: top.loops.group-laws
+  capability: apply
+  reason: Cancel a path with its reverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $T_\gamma$ is an isomorphism.
+  title: An isomorphism
+- id: s2
+  output: The formula for $T_\delta$ holds.
+  title: Two paths
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Loops/BasePoint.lean
+  declaration: Arche.Lessons.Loops.BasePoint.basePoint
+  scope: Cancellation gives the transport isomorphism, its inverse and the change by conjugation. Mathlib writes
+    the last path on the left, so the atom’s conjugation is written g T(x) g⁻¹.

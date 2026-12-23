@@ -1,0 +1,25 @@
+id: top.degree.compact-maps
+kind: statement
+cluster: top-degree
+status: draft
+title: Fixed points in spaces of infinite dimension
+gist: Maps whose values lie in a compact set have fixed points, either always or unless the solutions of a family
+  of equations reach the border.
+body: |-
+  Let $X$ be a normed space over $\mathbb R$.
+
+  (a) (Schauder) Let $C\subseteq X$ be nonempty, closed and convex, and let $T:C\to C$ be continuous such that $T(C)$ is contained in a compact subset of $C$. Then $T$ has a fixed point.
+
+  (b) (Leray, Schauder) Let $\Omega\subseteq X$ be bounded and open with $0\in\Omega$, and let $T:\overline\Omega\to X$ be continuous such that $T(\overline\Omega)$ is contained in a compact set. Then $T$ has a fixed point, or there are $x\in\partial\Omega$ and $0<\lambda<1$ with $x=\lambda T(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.schauder
+  capability: read
+  reason: Know the theorem for compact convex sets.
+relations:
+- relation: generalises
+  target: ana.duality.schauder
+  reason: Only the values and not the domain have to be compact.

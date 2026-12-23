@@ -1,0 +1,47 @@
+id: nt.modular.chevalley-warning.proof-count-the-zeros
+kind: proof
+cluster: nt-modular
+status: draft
+title: One zero cannot be alone
+gist: The number of zeros is a multiple of p, and it is not zero.
+body: |-
+  *The idea*
+
+  One common zero is known, the point $0$. If the number of common zeros is a multiple of a prime, it cannot be $1$.
+
+  *The argument*
+
+  *Step 1.* There are at least two common zeros. Let $p$ be the characteristic of $F$, and let $N$ be the number of common zeros. By [[nt.modular.warning-count]], $p$ divides $N$. The constant terms are $0$, so $0\in F^n$ is a common zero and $N\ge1$. Hence $N\ge p\ge2$, and some common zero is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.chevalley-warning
+requires:
+- atom: nt.modular.warning-count
+  capability: apply
+  reason: Know that the number of common zeros is divisible by the characteristic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are at least two common zeros.
+  title: Count the common zeros
+hypotheses:
+- hypothesis: The constant terms are $0$.
+  used_in:
+  - s1
+- hypothesis: $\deg f_1+\cdots+\deg f_r<n$.
+  used_in:
+  - s1
+- hypothesis: $F$ is a finite field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Modular/PowerSums.lean
+  declaration: Arche.Lessons.Modular.PowerSums.chevalley
+  scope: Applies the count to equations vanishing at the origin and rules out a singleton zero set because the characteristic
+    cannot divide one.

@@ -1,0 +1,21 @@
+id: geo.plane.desargues.comparison
+kind: comparison
+cluster: geo-plane
+status: draft
+title: Algebra in the plane or a look from outside
+gist: The computation uses the numbers, and the lifting uses only points, lines and planes in space.
+body: |-
+  The proof by coordinates [[geo.plane.desargues.proof-by-coordinates]] is short, because the origin is chosen at the centre of the perspective. It gives explicit weights for $P,Q,R$.
+
+  The proof through space [[geo.plane.desargues.proof-through-space]] shows why the theorem is true. It uses coordinates only to find a point $S'$. From this one learns more: every plane that lies in a space of dimension three satisfies the theorem. There are planes, defined by axioms for points and lines alone, in which it is false. These planes are not part of any space.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.plane.desargues.proof-by-coordinates
+- geo.plane.desargues.proof-through-space
+requires:
+- atom: geo.plane.desargues
+  capability: read
+  reason: Know the theorem of Desargues.

@@ -1,0 +1,63 @@
+id: lin.rank.row-is-column.proof-by-right-angles
+kind: proof
+cluster: lin-rank
+status: draft
+title: Over the real numbers, by right angles
+gist: A real matrix loses nothing on the span of its own rows.
+body: |-
+  *The idea*
+
+  The solutions of $Ax=0$ are the vectors at right angles to all rows. A combination of the rows that is at right angles to all rows is at right angles to itself, so it is $0$.
+
+  *The argument*
+
+  Let $K=\mathbb R$, and let $U\subseteq\mathbb R^n$ be the span of the rows of $A$, with its elements written as columns.
+
+  *Step 1.* The map $x\mapsto Ax$ is injective on $U$. Let $x\in U$ with $Ax=0$. The entries of $Ax$ are the dot products of $x$ with the rows of $A$. So $x$ has dot product $0$ with every row, and also with every combination of rows. In particular $x\cdot x=0$. This is a sum of squares of real numbers, so $x=0$. An additive map that sends only $0$ to $0$ is injective.
+
+  *Step 2.* The row rank is at most the column rank. The map carries a basis of $U$ to independent vectors in the image of $A$.
+
+  *Step 3.* The two ranks are equal. The second step applied to the transpose gives the opposite inequality. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows more over $\mathbb R$: multiplication by $A$ is a bijection from the row space onto the column space. Over other fields this can fail. For the matrix $A$ with the single row $(1,1)$ over the field with two elements, the row space is spanned by $x=(1,1)$, and $Ax=1+1=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.row-is-column
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the dimension of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $x\mapsto Ax$ is injective on $U$.
+  title: The map is injective on the row space
+- id: s2
+  output: The row rank is at most the column rank.
+  title: Compare the two dimensions
+  after:
+  - s1
+- id: s3
+  output: The two ranks are equal.
+  title: Exchange rows and columns
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K=\mathbb R$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rank/RowColumn.lean
+  declaration: Arche.Lessons.Rank.RowColumn.byAngles
+  scope: Over the reals the self-dot product proves injectivity on the row space, and transposition gives equality
+    and the restricted bijection. The separate theorem binary checks the counterexample over the two-element field.

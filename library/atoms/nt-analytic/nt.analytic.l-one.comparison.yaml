@@ -1,0 +1,22 @@
+id: nt.analytic.l-one.comparison
+kind: comparison
+cluster: nt-analytic
+status: draft
+title: A zero against a pole, or counting
+gist: One proof uses continuation and treats all characters at once, and the other one finds the reason for a real
+  character in the squares.
+body: |-
+  The proof [[nt.analytic.l-one.proof-by-all-characters]] treats all characters in the same way. The product $Z$ is the zeta function of a number field, up to finitely many factors. This explains why its coefficients are not negative.
+
+  The proof [[nt.analytic.l-one.proof-by-counting-divisors]] treats complex characters by a short argument with two zeros against one pole. Real characters are the hard case, because there only one zero is available. For them the proof needs no functions of a complex variable, only sums and their errors.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+compares:
+- nt.analytic.l-one.proof-by-all-characters
+- nt.analytic.l-one.proof-by-counting-divisors
+requires:
+- atom: nt.analytic.l-one
+  capability: read
+  reason: Know that the value at one is not zero.

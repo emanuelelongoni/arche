@@ -1,0 +1,45 @@
+id: comb.probabilistic.random-choice.proof
+kind: proof
+cluster: comb-probabilistic
+status: draft
+title: Choose the neighbours, not the set
+gist: Vertices with many neighbours, and groups with many common neighbours, are favoured if one takes the common
+  neighbours of random vertices.
+body: |-
+  *The idea*
+
+  A random set of vertices would not work. But a group of vertices with few common neighbours is unlikely to lie in the common neighbourhood of $t$ random vertices.
+
+  *The argument*
+
+  Choose $v_1,\ldots,v_t$ independently and uniformly among all vertices, repetitions allowed. Let $W$ be the set of the common neighbours of $v_1,\ldots,v_t$.
+
+  *Step 1.* The mean of $|W|$ is at least $\frac{d^t}{n^{t-1}}$. A vertex $w$ with $d(w)$ neighbours is in $W$ with the probability $\bigl(\frac{d(w)}n\bigr)^t$. As $x\mapsto x^t$ is convex, $\sum_wd(w)^t\ge n\,d^t$.
+
+  *Step 2.* Part (a) holds. Call a set of $r$ vertices bad if it has fewer than $m$ common neighbours. A bad set lies in $W$ only if all $v_i$ are among its common neighbours, so with a probability of at most $\bigl(\frac mn\bigr)^t$. The mean of $|W|$ minus the number of bad sets in $W$ is at least $a$. Fix a choice for which this difference is at least $a$. Remove one vertex from each bad set in $W$.
+
+  *Step 3.* Part (b) holds. Let $m=|A|+|B|$, $t=r$ and $c=(|A|+m^r)^{1/r}$. Then $\frac{d^r}{n^{r-1}}\ge c^r$ and $\binom nr\bigl(\frac mn\bigr)^r\le m^r$. So part (a) gives a set $U$ with at least $|A|$ elements in which every $r$ elements have at least $m$ common neighbours. Send $A$ injectively to $U$. Then treat the vertices of $B$ one after another. The at most $r$ neighbours of $b$ in $A$ are sent to elements of $U$, and these lie in a set of $r$ elements of $U$. So they have at least $m$ common neighbours, and one of them is not yet used. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: comb.probabilistic.random-choice
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The mean of $|W|$ is at least $\frac{d^t}{n^{t-1}}$.
+  title: The mean size
+- id: s2
+  output: Part (a) holds.
+  title: Bad groups
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Embedding
+  after:
+  - s2

@@ -1,0 +1,47 @@
+id: ring.comm.fraction-ideals.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Look at the numerators
+gist: An ideal of fractions is known from its numerators, because denominators are units.
+body: |-
+  *The idea*
+
+  If $\frac as\in J$, then $\frac a1=\frac s1\cdot\frac as\in J$. So only the numerators matter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the remark $J\subseteq S^{-1}I$, and the other inclusion is clear. If $J_1\subseteq J_2\subseteq\cdots$ are ideals of $S^{-1}R$, the corresponding ideals of $R$ also increase. If these become constant, so do the $J_k$.
+
+  *Step 2.* Part (b) holds. If $J$ is prime, then $I$ is prime, because it is the preimage of $J$ under $a\mapsto\frac a1$. It does not meet $S$, because $J$ contains no unit. Conversely let $Q$ be prime with $Q\cap S=\varnothing$. If $\frac as\in S^{-1}Q$, then $ua\in Q$ for some $u\in S$, so $a\in Q$. So the numerators of the elements of $S^{-1}Q$ are exactly the elements of $Q$. In particular $1$ is not in $S^{-1}Q$, and if $\frac as\cdot\frac bt\in S^{-1}Q$, then $ab\in Q$, so one factor is in $S^{-1}Q$. The two maps are inverse to each other, and both preserve inclusions.
+
+  *Step 3.* Part (c) holds. The prime ideals of $R_P$ correspond to the prime ideals of $R$ that are contained in $P$. Among these $P$ is the largest. Every maximal ideal is prime. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.fraction-ideals
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All ideals
+- id: s2
+  output: Part (b) holds.
+  title: Prime ideals
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One maximal ideal
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FractionIdeals.lean
+  declaration: Arche.Lessons.CommutativeRings.FractionIdeals.ideals
+  scope: Recovers ideals by contraction and extension, transfers chain stabilization, and characterizes prime membership
+    by numerators. The monotone inverse maps identify the unique maximal ideal at a prime.

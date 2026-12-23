@@ -1,0 +1,20 @@
+id: logic.models.ordered-groups
+kind: statement
+cluster: logic-models
+status: draft
+title: Groups that can be ordered
+gist: Whether a group has an order that fits its multiplication can be seen from its finitely generated subgroups.
+body: |-
+  A group $G$ is *orderable* if there is a total order on $G$ such that $x<y$ implies $gx<gy$ and $xg<yg$ for all $g\in G$.
+
+  (a) If every finitely generated subgroup of $G$ is orderable, then $G$ is orderable.
+
+  (b) A commutative group is orderable if and only if it has no element of finite order except the neutral one.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: logic.models.compactness
+  capability: read
+  reason: Know how to pass from finite parts to the whole.

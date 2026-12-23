@@ -1,0 +1,56 @@
+id: ana.line.heine-borel.proof-by-sequences
+kind: proof
+cluster: ana-line
+status: draft
+title: Short intervals fit into a single set
+gist: If the interval is cut into pieces that are short enough, each piece lies in one of the sets.
+body: |-
+  *The idea*
+
+  Show first that there is one $\delta>0$ that serves for all places: every interval in $[a,b]$ of length less than $\delta$ lies in a single member of the family. Then cut $[a,b]$ into finitely many pieces of this length.
+
+  *The argument*
+
+  *Step 1.* There is $\delta>0$ such that every closed interval $J\subseteq[a,b]$ of length less than $\delta$ lies in a member of $\mathcal U$. Otherwise there is for every $n\ge1$ an interval $J_n\subseteq[a,b]$ of length less than $\frac1n$ that lies in no member. Let $x_n$ be its left end. By [[ana.line.bolzano-weierstrass]] a subsequence of the $x_n$ converges to some $s\in[a,b]$. Some $U\in\mathcal U$ contains all $y$ with $|y-s|<\varepsilon$, for some $\varepsilon>0$. Choose $n$ in the subsequence with $|x_n-s|<\frac\varepsilon2$ and $\frac1n<\frac\varepsilon2$. Then $J_n\subseteq U$, a contradiction.
+
+  *Step 2.* Finitely many members cover $[a,b]$. By [[ana.line.archimedean]] there is $k$ with $\frac{b-a}k<\delta$. Cut $[a,b]$ into $k$ closed intervals of equal length. Each lies in a member of $\mathcal U$ by the first step, and these $k$ members cover $[a,b]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.heine-borel
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Find a point near infinitely many bad pieces.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Cut the interval into short pieces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $\delta>0$ such that every closed interval $J\subseteq[a,b]$ of length less than $\delta$ lies
+    in a member of $\mathcal U$.
+  title: A length that is short enough
+- id: s2
+  output: Finitely many members cover $[a,b]$.
+  title: Cut the interval
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets are open.
+  used_in:
+  - s1
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/RealLine/Compact.lean
+  declaration: Arche.Lessons.RealLine.Compact.sequences
+  scope: For a ≤ b, a convergent subsequence of left endpoints rules out arbitrarily short bad pieces. An equal
+    subdivision then yields a finite subcover.

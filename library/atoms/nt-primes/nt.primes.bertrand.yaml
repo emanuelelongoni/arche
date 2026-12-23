@@ -1,0 +1,15 @@
+id: nt.primes.bertrand
+kind: statement
+cluster: nt-primes
+status: draft
+title: Bertrand's postulate
+gist: From any number to its double there is always a prime on the way.
+body: For every integer $n\ge1$ there is a prime $p$ with $n<p\le2n$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Know the primes that are sought between a number and its double.

@@ -1,0 +1,21 @@
+id: logic.forcing.continuum
+kind: statement
+cluster: logic-forcing
+status: draft
+title: The limits of Martin's axiom
+gist: The axiom fails for as many dense sets as there are real numbers, and it fails without the chain condition.
+body: |-
+  (a) If $\mathrm{MA}_\kappa$ holds, then $\kappa<2^{\aleph_0}$.
+
+  (b) Let $\omega_1$ be the first uncountable ordinal number, and $P=\operatorname{Fn}(\mathbb N,\omega_1)$. There are $\aleph_1$ dense subsets of $P$ such that no filter meets all of them. So the countable chain condition cannot be omitted in $\mathrm{MA}_{\aleph_1}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know the statement of the axiom.
+- atom: logic.forcing.cohen
+  capability: read
+  reason: Know the dense sets that avoid a function.

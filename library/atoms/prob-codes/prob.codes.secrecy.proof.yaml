@@ -1,0 +1,38 @@
+id: prob.codes.secrecy.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: One cipher, all messages
+gist: Every message must be able to lead to the same cipher, and different messages need different keys for this.
+body: |-
+  *The idea*
+
+  If someone sees the cipher $c$ and some message could not lead to $c$, this message is excluded, and something has been learned.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose a cipher $c$ that occurs with positive probability for some message. By perfect secrecy it occurs with positive probability for each $m\in M$. So there is a key $k_m$ with $\pi_{k_m}>0$ and $E(k_m,m)=c$. If $k_m=k_{m'}$, then $m=m'$, because this key gives an injective map. So the $k_m$ are $|M|$ different keys.
+
+  *Step 2.* Part (b) holds. For given $m$ and $c$ there is exactly one $k$ with $km=c$. So the probability is always $\frac1{|G|}$. For fixed $k$ the map $m\mapsto km$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.secrecy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Many keys
+- id: s2
+  output: Part (b) holds.
+  title: Enough keys
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/Secrecy.lean
+  declaration: Arche.Lessons.CodesAndInformation.Secrecy.keyBound
+  scope: Injects messages into positive keys using a common cipher. The uniformGroup theorem identifies the unique
+    translating key and proves uniform cipher probabilities and injective encryption.

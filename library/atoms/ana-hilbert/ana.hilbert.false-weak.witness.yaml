@@ -1,0 +1,31 @@
+id: ana.hilbert.false-weak.witness
+kind: witness
+cluster: ana-hilbert
+status: draft
+title: Always a new direction
+gist: The members of an orthonormal sequence have distance √2 from each other, but each fixed vector sees them disappear.
+body: |-
+  Let $e_1,e_2,\ldots$ be an orthonormal sequence. By [[ana.hilbert.orthonormal]] $\sum|\langle y,e_n\rangle|^2\le\|y\|^2$. So $\langle e_n,y\rangle\to0$ for every $y$, and the weak limit is $0$. But $\|e_n\|=1$.
+
+  *What is true*
+
+  If in addition $\|x_n\|\to\|x\|$, then $x_n\to x$, because $\|x_n-x\|^2=\|x_n\|^2+\|x\|^2-2\operatorname{Re}\langle x_n,x\rangle$. A compact operator turns weak limits into limits.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ana.hilbert.false-weak
+requires:
+- atom: ana.hilbert.false-weak
+  capability: read
+  reason: Test the claim with an orthonormal sequence.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/FalseWeak.lean
+  declaration: Arche.Lessons.HilbertSpaces.FalseWeak.counterexample
+  scope: Bessel summability gives weak convergence to zero for every orthonormal sequence while its norms stay one,
+    instantiated on complex ℓ². The declarations separation, criterion and compact_limit give the pairwise distance,
+    the norm criterion by expansion, and norm convergence under compact operators by uniform boundedness and subsequence
+    extraction.

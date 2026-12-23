@@ -1,0 +1,65 @@
+id: lin.exterior.vandermonde.proof-by-divisibility
+kind: proof
+cluster: lin-exterior
+status: draft
+title: A polynomial that vanishes when two letters agree
+gist: The determinant must contain every difference as a factor, and there is no room for anything else.
+body: |-
+  *The idea*
+
+  Let the $x_i$ be letters. If $x_i$ is replaced by $x_j$, two rows agree and the determinant vanishes. So $x_j-x_i$ is a factor. The degrees leave only a constant.
+
+  *The argument*
+
+  Let $x_1,\ldots,x_n$ be letters, and let $D\in\mathbb Z[x_1,\ldots,x_n]$ be the determinant and $\Delta=\prod_{i<j}(x_j-x_i)$.
+
+  *Step 1.* The polynomial $\Delta$ divides $D$. If $x_j$ is replaced by $x_i$, two rows of the matrix are equal and $D$ becomes $0$. So $x_j-x_i$ divides $D$, by division with remainder in the variable $x_j$. The ring $\mathbb Z[x_1,\ldots,x_n]$ has unique factorisation. The factors $x_j-x_i$ are irreducible, and no two of them differ by a unit. So their product divides $D$.
+
+  *Step 2.* We have $D=c\Delta$ with $c\in\mathbb Z$. Each term of $D$ is a product of powers with the exponents $0,1,\ldots,n-1$ in some order. So all terms of $D$ have degree $0+1+\cdots+(n-1)=\frac{n(n-1)}2$. This is also the degree of $\Delta$, and $D\ne0$ because its terms are different monomials.
+
+  *Step 3.* The constant $c$ is $1$. The monomial $x_2x_3^2\cdots x_n^{n-1}$ occurs in $D$ with the coefficient $1$, from the diagonal. In $\Delta$ it arises only by taking $x_j$ from every factor $x_j-x_i$, so it has the coefficient $1$ there too. Indeed $x_n^{n-1}$ needs all $n-1$ factors that contain $x_n$, then $x_{n-1}^{n-2}$ needs all remaining factors that contain $x_{n-1}$, and so on.
+
+  *Step 4.* The formula holds for elements of every commutative ring. Replace the letters in $D=\Delta$ by the elements. This is a ring homomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.vandermonde
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Know that a determinant with equal rows is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $\Delta$ divides $D$.
+  title: Every difference divides
+- id: s2
+  output: We have $D=c\Delta$ with $c\in\mathbb Z$.
+  title: Compare degrees
+  after:
+  - s1
+- id: s3
+  output: The constant $c$ is $1$.
+  title: Find the constant
+  after:
+  - s2
+- id: s4
+  output: The formula holds for elements of every commutative ring.
+  title: Put in the elements
+  after:
+  - s3
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Exterior/Vandermonde.lean
+  declaration: Arche.Lessons.Exterior.Vandermonde.divisibility
+  scope: Identifying variables gives each prime difference as a divisor, and total degree forces a constant quotient
+    over the integers. Successive highest-power coefficients force one before specialization to any commutative
+    ring, with the field criterion in invertible.

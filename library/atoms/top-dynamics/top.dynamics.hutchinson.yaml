@@ -1,0 +1,22 @@
+id: top.dynamics.hutchinson
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Attractors of several contractions
+gist: Finitely many contractions have exactly one compact set that is the union of its images.
+body: |-
+  Let $X$ be a nonempty complete metric space, $k\ge1$, and let $f_1,\ldots,f_k:X\to X$ satisfy $d(f_ix,f_iy)\le q\,d(x,y)$ with a number $q<1$. There is exactly one nonempty compact set $K\subseteq X$ with
+  $$K=f_1(K)\cup\cdots\cup f_k(K).$$
+  For every sequence $a=(a_1,a_2,\ldots)$ in $\{1,\ldots,k\}$ and every $x\in X$ the points $f_{a_1}f_{a_2}\cdots f_{a_n}(x)$ converge to a point $\pi(a)\in K$ that does not depend on $x$, and every point of $K$ has this form.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the case of one contraction.
+relations:
+- relation: generalises
+  target: ana.contract.banach
+  reason: For one contraction the set is the fixed point.

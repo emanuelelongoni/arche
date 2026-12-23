@@ -1,0 +1,23 @@
+id: x.lin.positive.knight
+kind: problem
+cluster: lin-positive
+status: draft
+title: A knight on an empty board
+gist: How often a random knight is found in a corner.
+body: A knight moves on an empty $8$ by $8$ chessboard. In each step it chooses one of its possible moves, each
+  with the same probability. Find the stationary distribution of this chain, and in particular the probability of
+  a given corner square. You may use that a knight can reach every square from every other one.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.graph-walk
+  capability: read
+  reason: Know the stationary distribution of a walk on a graph.
+exercises:
+- atom: lin.positive.graph-walk
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

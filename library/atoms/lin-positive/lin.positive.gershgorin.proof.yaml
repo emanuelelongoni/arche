@@ -1,0 +1,48 @@
+id: lin.positive.gershgorin.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Outside the discs the matrix is dominant
+gist: A number outside all discs makes the shifted matrix diagonally dominant.
+body: |-
+  *The idea*
+
+  If $z$ lies in no disc, the diagonal of $zI-A$ outweighs the rest of each row.
+
+  *The argument*
+
+  *Step 1.* If $|z-a_{ii}|>r_i$ for all $i$, then $z$ is not an eigenvalue. The matrix $zI-A$ has the diagonal entries $z-a_{ii}$ and off the diagonal the entries $-a_{ij}$. By [[lin.positive.dominant]] it is invertible.
+
+  *Step 2.* The claim holds for columns. $A$ and $A^{\mathsf T}$ have the same characteristic polynomial, so they have the same eigenvalues. Apply the first step to $A^{\mathsf T}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.gershgorin
+requires:
+- atom: lin.positive.dominant
+  capability: apply
+  reason: Know that a dominant matrix is invertible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|z-a_{ii}|>r_i$ for all $i$, then $z$ is not an eigenvalue.
+  title: Rows
+- id: s2
+  output: The claim holds for columns.
+  title: Columns
+  after:
+  - s1
+hypotheses:
+- hypothesis: The entries are complex numbers.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Positive/Discs.lean
+  declaration: Arche.Lessons.Positive.Discs.discs
+  scope: Every spectral value lies in a row disc by dominance of the shifted matrix and in a column disc by invariance
+    of the characteristic polynomial under transpose.

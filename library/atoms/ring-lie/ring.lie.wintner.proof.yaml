@@ -1,0 +1,42 @@
+id: ring.lie.wintner.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: Powers grow too fast
+gist: The commutator with a power brings out a factor that grows without bound.
+body: |-
+  *The idea*
+
+  This is a proof of Wielandt. The commutator with $Q$ acts on powers of $P$ like a derivative.
+
+  *The argument*
+
+  Suppose that $PQ-QP=1$.
+
+  *Step 1.* We have $P^nQ-QP^n=nP^{n-1}$ for $n\ge1$. For $n=1$ this is the assumption. For the next step write $P^{n+1}Q-QP^{n+1}=P(P^nQ-QP^n)+(PQ-QP)P^n=nP^n+P^n$.
+
+  *Step 2.* This is impossible. For the norms the first step gives $n\|P^{n-1}\|\le2\|P\|\,\|Q\|\,\|P^{n-1}\|$, because $P^n=P\cdot P^{n-1}=P^{n-1}\cdot P$. For $n>2\|P\|\|Q\|$ this implies $P^{n-1}=0$. But if $P^n=0$ with $n\ge1$, then the first step gives $P^{n-1}=0$. So at last $P^0=1=0$, a contradiction to $X\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.wintner
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P^nQ-QP^n=nP^{n-1}$ for $n\ge1$.
+  title: Powers
+- id: s2
+  output: This is impossible.
+  title: Norms
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/Wintner.lean
+  declaration: Arche.Lessons.LieAlgebras.Wintner.wintner
+  scope: For bounded endomorphisms over a real or complex scalar field the power commutator identity forces a power
+    to vanish by norm comparison. Descent gives the contradiction at exponent zero without assuming completeness.

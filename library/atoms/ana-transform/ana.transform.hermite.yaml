@@ -1,0 +1,22 @@
+id: ana.transform.hermite
+kind: statement
+cluster: ana-transform
+status: draft
+title: Hermite functions
+gist: The Fourier transform has a basis of eigenvectors, polynomials multiplied by the Gaussian function.
+body: |-
+  For $f\in\mathcal S$ let $a^+f=2\pi xf-f'$ and $a^-f=2\pi xf+f'$. Let $h_0=e^{-\pi x^2}$ and $h_{n+1}=a^+h_n$.
+
+  (a) $h_n=p_nh_0$ with a real polynomial $p_n$ of degree $n$, and $\hat h_n=(-i)^nh_n$.
+
+  (b) $a^-h_n=4\pi n\,h_{n-1}$ for $n\ge1$, and $\int h_nh_m=0$ for $n\ne m$, $\int h_n^2=\frac{(4\pi)^nn!}{\sqrt2}$.
+
+  (c) The functions $\frac{h_n}{\|h_n\|_2}$ are an orthonormal basis of $L^2(\mathbb R)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the transform on square integrable functions.

@@ -1,0 +1,22 @@
+id: geo.polytopes.dehn
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: Equal volume is not enough
+gist: A cube cannot be cut into finitely many polytopes that can be put together to a regular tetrahedron.
+body: |-
+  Call two polytopes in $\mathbb R^3$ *equidecomposable* if they are unions of polytopes $P_1,\ldots,P_k$ and $Q_1,\ldots,Q_k$ without common inner points, such that $P_i$ and $Q_i$ are congruent for all $i$.
+
+  (Dehn) A cube and a regular tetrahedron are never equidecomposable, even if they have the same volume.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: read
+  reason: Know polytopes.
+relations:
+- relation: contrasts-with
+  target: geo.surfaces.polyhedra
+  reason: Angles at corners have a simple sum, but angles at edges need a new idea.

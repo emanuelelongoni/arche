@@ -1,0 +1,50 @@
+id: x.ring.lie.cross-product.solution
+kind: solution
+cluster: ring-lie
+status: draft
+title: Commutators of quaternions
+gist: The vector product is half a commutator of pure quaternions, and no element acts with a nonzero real eigenvalue.
+body: |-
+  *The answer*
+
+  It is simple and not isomorphic to $\mathfrak{sl}_2(\mathbb R)$.
+
+  *The argument*
+
+  *Step 1.* It is a Lie algebra. By [[geo.quaternions.algebra]] (b) we have $u\times v=\frac12(uv-vu)$ for pure quaternions. With $u'=\frac u2$ this becomes $(u\times v)'=u'v'-v'u'$. So $u\mapsto u'$ is an isomorphism to a Lie algebra of commutators.
+
+  *Step 2.* It is simple. Let $I\ne0$ be an ideal and $0\ne u\in I$. The vectors $u\times v$ fill the plane perpendicular to $u$. So this plane is in $I$, and so $I=\mathbb R^3$. The Lie algebra is not abelian.
+
+  *Step 3.* It is not isomorphic to $\mathfrak{sl}_2(\mathbb R)$. There $\operatorname{ad}h$ has the eigenvalue $2$. But $u\times v=\mu v$ with $v\ne0$ implies $\mu=0$, because $u\times v$ is perpendicular to $v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.lie.cross-product
+requires:
+- atom: geo.quaternions.algebra
+  capability: apply
+  reason: Write the vector product as a commutator.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is a Lie algebra.
+  title: A Lie algebra
+- id: s2
+  output: It is simple.
+  title: Simple
+- id: s3
+  output: It is not isomorphic to $\mathfrak{sl}_2(\mathbb R)$.
+  title: Not isomorphic
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/CrossProduct.lean
+  declaration: Arche.Lessons.LieAlgebras.CrossProduct.noIso
+  scope: The companion theorems lie and simple use the half-quaternion embedding and the perpendicular plane to
+    establish the Lie identities, noncommutativity and simplicity. The eigenvalue two in the trace-zero matrices
+    precludes even an injective bracket-preserving linear map into the cross-product algebra.

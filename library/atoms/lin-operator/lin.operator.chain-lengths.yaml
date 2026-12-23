@@ -1,0 +1,21 @@
+id: lin.operator.chain-lengths
+kind: statement
+cluster: lin-operator
+status: draft
+title: Ranks of powers determine the chains
+gist: Each power of the operator shortens every chain by one, and the ranks record how many are left.
+body: |-
+  Let $N$ be a nilpotent operator on a vector space of finite dimension, with a basis of chains of lengths $m_1,\ldots,m_s$ [[lin.operator.nilpotent-form]]. Let $r_k$ be the rank of $N^k$, so that $r_0=\dim V$. For $k\ge1$ the number of chains of length at least $k$ is $r_{k-1}-r_k$, and the number of chains of length exactly $k$ is $r_{k-1}-2r_k+r_{k+1}$.
+
+  So the lengths do not depend on the choice of the basis.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.nilpotent-form
+  capability: read
+  reason: Know what the chains are.
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the ranks of the powers.

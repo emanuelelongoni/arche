@@ -1,0 +1,18 @@
+id: ana.lebesgue.differentiation
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Lebesgue's differentiation theorem
+gist: At almost every point a function is the limit of its averages over small balls.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb C$ be measurable and integrable over every ball. For almost every $x$
+  $$\lim_{r\to0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,dy=0.$$
+  So the averages of $f$ over $B(x,r)$ tend to $f(x)$. If $E$ is a Borel set, then for almost every $x\in E$ the part $\frac{\lambda(E\cap B(x,r))}{\lambda(B(x,r))}$ tends to $1$ for $r\to0$, and for almost every $x\notin E$ it tends to $0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.maximal
+  capability: read
+  reason: Know averages over balls.

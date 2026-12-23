@@ -1,0 +1,18 @@
+id: ana.approx.gauss-quadrature
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Integration with few points
+gist: With n well chosen points one can integrate all polynomials up to the degree 2n − 1 exactly.
+body: |-
+  Let $w$ and $p_n$ be as in [[ana.approx.orthogonal]], let $n\ge1$, and let $x_1,\ldots,x_n$ be the zeros of $p_n$. There are positive numbers $w_1,\ldots,w_n$ with
+  $$\int_a^bf(x)w(x)\,dx=\sum_{i=1}^nw_if(x_i)$$
+  for all polynomials $f$ of degree at most $2n-1$. There is no other choice of $n$ points and $n$ numbers with this property, and no choice for which the formula holds for all $f$ of degree $2n$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.orthogonal
+  capability: read
+  reason: Know orthogonal polynomials and their zeros.

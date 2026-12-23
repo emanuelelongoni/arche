@@ -1,0 +1,28 @@
+id: cat.monads.idempotent
+kind: statement
+cluster: cat-monads
+status: draft
+title: When being an algebra is a property
+gist: For some monads an object has at most one structure, and these monads are the same as reflections onto full
+  subcategories.
+body: |-
+  For a monad $(T,\eta,\mu)$ on $\mathcal C$ the following are equivalent.
+
+  (a) $\mu:TT\Rightarrow T$ is an isomorphism.
+
+  (b) For every algebra $(A,a)$ the arrow $a$ is an isomorphism. Then $a=\eta_A^{-1}$.
+
+  (c) The forgetful functor $U:\mathcal C^T\to\mathcal C$ is full.
+
+  In this case an object has a structure of an algebra exactly if $\eta_A$ is an isomorphism, and these objects form a reflective subcategory with the reflection $T$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know what an algebra for a monad is.
+- atom: cat.adjunction.reflective
+  capability: read
+  reason: Know reflective subcategories.

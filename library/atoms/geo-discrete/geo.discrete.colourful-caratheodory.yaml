@@ -1,0 +1,21 @@
+id: geo.discrete.colourful-caratheodory
+kind: statement
+cluster: geo-discrete
+status: draft
+title: Carathéodory with colours
+gist: If the origin lies in the convex hull of each of several coloured sets, it lies in the hull of a choice of
+  one point from each.
+body: (Bárány) Let $S_1,\ldots,S_{d+1}$ be finite subsets of $\mathbb R^d$ with $0\in\operatorname{conv}S_i$ for
+  each $i$. Then there are $x_i\in S_i$ with $0\in\operatorname{conv}\{x_1,\ldots,x_{d+1}\}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.caratheodory
+  capability: read
+  reason: Know how few points are needed in a convex combination.
+relations:
+- relation: generalises
+  target: geo.convex.caratheodory
+  reason: If all sets are equal, this is the old theorem for the origin.

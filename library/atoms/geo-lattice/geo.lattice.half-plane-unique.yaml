@@ -1,0 +1,17 @@
+id: geo.lattice.half-plane-unique
+kind: statement
+cluster: geo-lattice
+status: draft
+title: The inside of the region contains no orbit twice
+gist: Two points inside the region are never moved to each other, so repetitions occur only on the border.
+body: Let $z$ and $\gamma z$ with $\gamma\in SL_2(\mathbb Z)$ both lie in the interior of $\mathcal F$, that is,
+  $|z|>1$ and $|\operatorname{Re}z|<\frac12$, and the same for $\gamma z$. Then $\gamma=\begin{pmatrix}1&0\\0&1\end{pmatrix}$
+  or $\gamma=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$, and $\gamma z=z$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.half-plane
+  capability: read
+  reason: Know the action on the upper half-plane and the region.

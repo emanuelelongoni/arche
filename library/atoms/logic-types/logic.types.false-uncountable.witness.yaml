@@ -1,0 +1,28 @@
+id: logic.types.false-uncountable.witness
+kind: witness
+cluster: logic-types
+status: draft
+title: Too many names
+gist: If a theory names uncountably many different elements, they cannot all have one of countably many given names.
+body: |-
+  Let the language consist of constants $c_\alpha$ for all $\alpha<\omega_1$ and $d_n$ for all $n\in\mathbb N$. Let $T$ say that the $c_\alpha$ are pairwise different and that the $d_n$ are pairwise different. Let $p(x)$ consist of the formulas $x\ne d_n$ for all $n$.
+
+  A model of $T$ that omits $p$ consists only of the values of the $d_n$. It is countable. But it contains the $\aleph_1$ different values of the $c_\alpha$. So no model omits $p$.
+
+  The type $p$ is not isolated. Let $\varphi(x)$ be true for an element $a$ of a model $M$ of $T$. The formula $\varphi$ contains only finitely many constants. If $a$ is the value of some $d_n$, then $\varphi$ does not imply $x\ne d_n$. Otherwise choose $n$ such that $d_n$ does not occur in $\varphi$, and give $d_n$ the new value $a$. This is again a model of $T$, and $\varphi(a)$ is still true. So $\varphi$ does not imply $x\ne d_n$.
+
+  *What is true*
+
+  The proof for countable languages treats countably many requirements one after the other, and before each step only finitely many sentences are fixed. For an uncountable language one can omit types that are not implied by any set of fewer formulas than the language has. This is a stronger condition than not being isolated.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: logic.types.false-uncountable
+requires:
+- atom: logic.types.false-uncountable
+  capability: read
+  reason: Test the claim on a theory about constants only.
+parts:
+- id: what-is-true
+  title: What is true

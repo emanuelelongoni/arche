@@ -1,0 +1,21 @@
+id: ring.comm.fractions-exact
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Fractions preserve exact sequences
+gist: Kernels, images and quotients can be formed before or after passing to fractions.
+body: |-
+  Let $A\xrightarrow fB\xrightarrow gC$ be an exact sequence of $R$-modules, and let $S$ be a multiplicative set in the commutative ring $R$. Then $S^{-1}A\to S^{-1}B\to S^{-1}C$ is exact.
+
+  In particular $S^{-1}N$ can be considered as a submodule of $S^{-1}M$ if $N$ is a submodule of $M$, and $S^{-1}(M/N)\cong S^{-1}M/S^{-1}N$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: Know modules of fractions.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know what exactness at a module means.

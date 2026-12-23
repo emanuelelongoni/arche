@@ -1,0 +1,72 @@
+id: nt.finite-equations.stepanov.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: A polynomial that vanishes to high order
+gist: Construct a polynomial of small degree that vanishes to a high order at all places where f has a square as
+  value.
+body: |-
+  *The idea*
+
+  Let $c=\frac{p-1}2$ and $h=f^c$. For $x\in\mathbb Z/p$ the value $h(x)$ is $1$, $-1$ or $0$ if $f(x)$ is a nonzero square, no square or $0$. A nonzero polynomial that vanishes to the order $\ell$ at $M$ places has at least the degree $\ell M$.
+
+  *The argument*
+
+  *Step 1.* For $\eta=1$ and $\eta=-1$ let $M_\eta$ be the number of the $x$ with $h(x)=\eta$ or $f(x)=0$. If $M_\eta\le\frac p2+\frac52d\sqrt p$ for both, then $|N-p|\le5d\sqrt p$. Let $z$ be the number of the zeros of $f$. Then $M_1+M_{-1}=p+z$ and $N=2M_1-z=2p+z-2M_{-1}$. Use both expressions.
+
+  We may assume $p\ge100d^2$, since otherwise $|N-p|\le p\le10d\sqrt p$. Then $f$ has a place with $f(x)\ne0$, and after a translation $f(0)\ne0$. Let $\ell$ be the least integer $\ge\sqrt p$ and $k=c-d$.
+
+  *Step 2.* Let $r_j,s_j$ with $0\le j<J$ be polynomials of degree at most $k$, not all $0$. Then $\sum_j(r_j+s_jh)X^{jp}\ne0$. Otherwise divide by a power of $X^p$ and assume that $r_0$ or $s_0$ is not $0$. Let $R=\sum r_jX^{jp}$ and $T=\sum s_jX^{jp}$. From $R=-Th$ and $h^2f=f^p$ we get $R^2f=T^2f^p$. As $f(X)^p=f(X^p)$, this gives $r_0^2f\equiv s_0^2f(0)\pmod{X^p}$. Both sides have a degree at most $2k+d<p$, so they are equal. But $r_0^2f$ has odd degree or is $0$, and $s_0^2f(0)$ has even degree or is $0$. So both are $0$, a contradiction.
+
+  *Step 3.* Let $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$. For $0\le i<\ell$ the $i$-th derivative is
+  $$G^{(i)}=f^{\ell-i}\sum_j(r_{j,i}+s_{j,i}h)X^{jp}$$
+  with polynomials $r_{j,i}$ and $s_{j,i}$ of degree at most $k+i(d-1)$ that depend linearly on the $r_j,s_j$. The derivative of $X^{jp}$ is $0$, and $h'=cf'f^{c-1}$. So $(f^mrX^{jp})'=f^{m-1}(mf'r+fr')X^{jp}$ and $(f^mshX^{jp})'=f^{m-1}\bigl((m+c)f's+fs'\bigr)hX^{jp}$.
+
+  *Step 4.* If $J(2k-\ell)>\ell k+\frac{d\ell^2}2$, one can choose the $r_j,s_j$ not all $0$ such that $G$ vanishes to the order $\ell$ at all $x$ with $h(x)=\eta$ or $f(x)=0$. At zeros of $f$ this holds anyway. For $h(x)=\eta$ we have $x^p=x$, so $G^{(i)}(x)=f(x)^{\ell-i}\sum_j(r_{j,i}(x)+\eta s_{j,i}(x))x^j$. We require that the polynomials $\sum_j(r_{j,i}+\eta s_{j,i})X^j$ are $0$ for $0\le i<\ell$. These are at most $\sum_{i<\ell}(k+i(d-1)+J)\le\ell(k+J)+\frac{d\ell^2}2$ linear equations for the $2J(k+1)$ coefficients. By assumption there are more unknowns. As $\ell<p$, vanishing derivatives up to the order $\ell-1$ give a zero of order $\ell$.
+
+  *Step 5.* The bound holds. Let $J$ be the least integer with the inequality in the fourth step. Then $J-1\le\frac{\ell k+d\ell^2/2}{2k-\ell}$. The degree of $G\ne0$ is at most $d\ell+k+dc+(J-1)p$. So
+  $$M_\eta\le\frac{\deg G}\ell\le d+\frac{(d+1)p}{2\ell}+p\Bigl(\frac12+\frac{(d+1)\ell}{2(2k-\ell)}\Bigr).$$
+  Here $2k-\ell=p-1-2d-\ell\ge\frac p2$, $\ell\ge\sqrt p$ and $\ell\le\sqrt p+1$. So $M_\eta\le\frac p2+\frac32(d+1)\sqrt p+2d+1\le\frac p2+\frac52d\sqrt p$, because $\frac32(d+1)\le2d$ and $2d+1\le\frac12d\sqrt p$. $\blacksquare$
+
+  *Remarks*
+
+  Hasse and Weil proved the better bound $|N-p|\le(d-1)\sqrt p$ for polynomials without multiple roots.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.stepanov
+requires:
+- atom: grp.linear.rank-nullity
+  capability: read
+  reason: Know that a linear system with more unknowns than equations has a nonzero solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $\eta=1$ and $\eta=-1$ let $M_\eta$ be the number of the $x$ with $h(x)=\eta$ or $f(x)=0$.
+  title: The aim
+- id: s2
+  output: Let $r_j,s_j$ with $0\le j<J$ be polynomials of degree at most $k$, not all $0$.
+  title: A family of polynomials that are not zero
+- id: s3
+  output: Let $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$.
+  title: Derivatives
+- id: s4
+  output: If $J(2k-\ell)>\ell k+\frac{d\ell^2}2$, one can choose the $r_j,s_j$ not all $0$ such that $G$ vanishes
+    to the order $\ell$ at all $x$ with $h(x)=\eta$ or $f(x)=0$.
+  title: Counting equations
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+  - s4

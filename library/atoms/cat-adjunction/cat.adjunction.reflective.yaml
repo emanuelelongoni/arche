@@ -1,0 +1,17 @@
+id: cat.adjunction.reflective
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Reflections
+gist: A right adjoint is the inclusion of a full subcategory, up to equivalence, exactly if the counit is an isomorphism.
+body: Let $F\dashv G$ with $G:\mathcal D\to\mathcal C$ and the counit $\varepsilon:FG\Rightarrow1$. The functor
+  $G$ is full and faithful if and only if $\varepsilon_B$ is an isomorphism for every $B$. In the same way $F$ is
+  full and faithful if and only if the unit $\eta_A$ is an isomorphism for every $A$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.equivalence
+  capability: read
+  reason: Know full and faithful functors.

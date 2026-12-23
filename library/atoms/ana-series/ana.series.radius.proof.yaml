@@ -1,0 +1,59 @@
+id: ana.series.radius.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Bounded terms a little farther out
+gist: If the terms are bounded at some distance, they shrink geometrically at every smaller distance.
+body: |-
+  *The idea*
+
+  If $|c_n|r^n\le M$ for all $n$ and $|z|<r$, then $|c_nz^n|\le M\bigl(\frac{|z|}r\bigr)^n$. So the terms at $z$ are bounded by a geometric series.
+
+  *The argument*
+
+  *Step 1.* The series converges absolutely for $|z|<R$. There is $r>|z|$ for which $|c_n|r^n\le M$ for some $M$ and all $n$. Then $|c_nz^n|\le M\bigl(\frac{|z|}r\bigr)^n$. Use [[ana.series.comparison-test]].
+
+  *Step 2.* The series diverges for $|z|>R$. By the definition of $R$ the numbers $|c_n||z|^n$ are not bounded, so the terms do not tend to $0$.
+
+  *Step 3.* If $\sqrt[n]{|c_n|}\to L$, then $R=\frac1L$. We have $\sqrt[n]{|c_nz^n|}\to L|z|$. By [[ana.series.ratio-root]] the series converges absolutely if $L|z|<1$ and diverges if $L|z|>1$. Together with the first two steps this determines $R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.radius
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Compare with a geometric series.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Use the root test.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series converges absolutely for $|z|<R$.
+  title: Inside
+- id: s2
+  output: The series diverges for $|z|>R$.
+  title: Outside
+- id: s3
+  output: If $\sqrt[n]{|c_n|}\to L$, then $R=\frac1L$.
+  title: The formula with roots
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $R$ is a least upper bound.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Radius.lean
+  declaration: Arche.Lessons.Series.Radius.powerSeries
+  scope: For complex coefficients the extended supremum gives absolute convergence inside by geometric comparison
+    and divergence of ordered sums outside by unbounded terms. The root test determines the reciprocal radius formula
+    for finite real root limits, including zero.

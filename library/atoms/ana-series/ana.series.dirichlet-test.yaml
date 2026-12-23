@@ -1,0 +1,20 @@
+id: ana.series.dirichlet-test
+kind: statement
+cluster: ana-series
+status: draft
+title: Dirichlet's test and alternating series
+gist: Factors that fall to zero tame a series whose partial sums stay bounded.
+body: |-
+  Let $b_1\ge b_2\ge\cdots$ be real numbers with $b_n\to0$.
+
+  (a) Let $a_1,a_2,\ldots$ be real or complex numbers and $M$ a number with $|a_1+\cdots+a_n|\le M$ for all $n$. Then $\sum a_nb_n$ converges.
+
+  (b) The series $\sum_{n=1}^\infty(-1)^{n+1}b_n=b_1-b_2+b_3-\cdots$ converges, and its sum $S$ differs from the partial sum $S_n$ by at most $b_{n+1}$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know partial sums and convergence.

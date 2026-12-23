@@ -1,0 +1,49 @@
+id: ring.roots.newton.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Reduce to a quadratic polynomial
+gist: Derivatives and reversed polynomials again have only real roots, and three neighbouring coefficients remain.
+body: |-
+  *The idea*
+
+  For a quadratic polynomial $p_0+2p_1X+p_2X^2$ the claim says that the discriminant is not negative.
+
+  *The argument*
+
+  Say that a real polynomial is *good* if it is $0$ or all its complex roots are real.
+
+  *Step 1.* If $f$ is good, so is $f'$, and so is the reversed polynomial $X^nf(\frac1X)$ for $n\ge\deg f$. Let $\deg f=m\ge1$. Between two neighbouring different real roots of $f$ there is a root of $f'$, by Rolle's theorem. A root of multiplicity $s$ of $f$ with $s\ge2$ is one of multiplicity $s-1$ of $f'$. Together this gives $m-1$ real roots of $f'$, and there are not more. The roots of the reversed polynomial are the numbers $\frac1\alpha$ for the roots $\alpha\ne0$ of $f$ and, if $n>\deg f$, also $0$.
+
+  *Step 2.* The inequality holds. The derivative of $f$ is $n\sum_{k=0}^{n-1}\binom{n-1}kp_{k+1}X^k$, because $k\binom nk=n\binom{n-1}{k-1}$. So after $k-1$ derivatives one has up to a factor
+  $$\sum_{j=0}^{n-k+1}\binom{n-k+1}jp_{k-1+j}X^j.$$
+  Reverse this polynomial as one of degree $n-k+1$. Now $p_{k-1+j}$ belongs to $X^{n-k+1-j}$. After $n-k-1$ further derivatives one has up to a factor $p_{k-1}X^2+2p_kX+p_{k+1}$. By the first step this polynomial is good. If $p_{k-1}\ne0$, it is quadratic with real roots, so $4p_k^2-4p_{k-1}p_{k+1}\ge0$. If $p_{k-1}=0$, the inequality is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.newton
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is good, so is $f'$, and so is the reversed polynomial $X^nf(\frac1X)$ for $n\ge\deg f$.
+  title: Two operations
+- id: s2
+  output: The inequality holds.
+  title: A quadratic polynomial
+  after:
+  - s1
+hypotheses:
+- hypothesis: All roots of the polynomial are real.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PolynomialRoots/Newton.lean
+  declaration: Arche.Lessons.PolynomialRoots.Newton.inequality
+  scope: For real-rooted polynomials in binomial coefficient form, Rolle interlacing and exact multiplicity loss
+    preserve splitting, and reversal sends nonzero roots to reciprocals with zero possible. Two normalized derivative
+    passes around reversal reduce the stated inequalities to a quadratic discriminant or a square.

@@ -1,0 +1,53 @@
+id: ana.line.heine-borel.proof-by-a-supremum
+kind: proof
+cluster: ana-line
+status: draft
+title: How far finitely many sets can reach
+gist: Go from the left end as far as finitely many sets allow, and see that nothing can stop you.
+body: |-
+  *The idea*
+
+  Consider the points $x$ for which finitely many sets cover $[a,x]$. If the least upper bound of these points were less than $b$, the set that covers it would carry one a little farther.
+
+  *The argument*
+
+  *Step 1.* The set $S$ of all $x\in[a,b]$ for which $[a,x]$ is covered by finitely many members of $\mathcal U$ has a least upper bound $s$ in $[a,b]$. It contains $a$, since one member covers $[a,a]$, and $b$ is an upper bound.
+
+  *Step 2.* We have $s=b$ and $b\in S$. Some $U\in\mathcal U$ contains $s$, and there is $\varepsilon>0$ such that all $y$ with $|y-s|<\varepsilon$ lie in $U$. There is $x\in S$ with $x>s-\varepsilon$. The finitely many sets for $[a,x]$ together with $U$ cover $[a,y]$ for every $y$ with $y<s+\varepsilon$. In particular $s\in S$. If $s<b$, there would be such a $y\in[a,b]$ with $y>s$, and $y$ would lie in $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.heine-borel
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the farthest point that can be reached.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ of all $x\in[a,b]$ for which $[a,x]$ is covered by finitely many members of $\mathcal U$ has
+    a least upper bound $s$ in $[a,b]$.
+  title: The farthest point
+- id: s2
+  output: We have $s=b$ and $b\in S$.
+  title: It is reached and it is the end
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets are open.
+  used_in:
+  - s2
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/RealLine/Compact.lean
+  declaration: Arche.Lessons.RealLine.Compact.supremum
+  scope: For a ≤ b and any indexed open cover, the supremum of finitely covered endpoints is reached and equals
+    b by extending within one open member.

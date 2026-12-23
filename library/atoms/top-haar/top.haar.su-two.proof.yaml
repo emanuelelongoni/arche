@@ -1,0 +1,54 @@
+id: top.haar.su-two.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: The group is a sphere
+gist: The mean on the group is the mean on the unit sphere in four dimensions, and for class functions only one
+  coordinate matters.
+body: |-
+  *The idea*
+
+  The pair $(a,b)$ is a point of the unit sphere $S$ in $\mathbb C^2=\mathbb R^4$, and multiplication from the left is a rotation of this sphere.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The matrix belongs to its first column $(a,b)^{\mathsf T}$, and $g$ acts from the left as a linear map that preserves lengths. So $f\mapsto\frac1{\sigma(S)}\int_Sf\,d\sigma$ with the measure of [[ana.lebesgue.polar]] is invariant, and by [[top.haar.mean]] it is $I$. A matrix in $G$ is conjugate in $G$ to a diagonal matrix, because it has an orthonormal basis of eigenvectors. Its eigenvalues are $e^{\pm i\theta}$, where $\cos\theta=\operatorname{Re}a$ is half the trace. So a class function depends only on $x_1=\operatorname{Re}a=\cos\theta$. Compute $\int_{|x|\le1}f(\theta)\,dx$, where $\cos\theta=\frac{x_1}{|x|}$, in two ways. By polar coordinates in $\mathbb R^4$ it is $\frac14\int_Sf\,d\sigma$. Let $s$ be the length of $(x_2,x_3,x_4)$, and $(x_1,s)=(r\cos\theta,r\sin\theta)$. By polar coordinates in $\mathbb R^3$ and in the plane it is $\int_0^1\int_0^\pi f(\theta)\,4\pi(r\sin\theta)^2\,r\,d\theta\,dr=\pi\int_0^\pi f(\theta)\sin^2\theta\,d\theta$. For $f=1$ this is $\frac{\pi^2}2$. Divide by this number.
+
+  *Step 2.* Part (b) holds. The diagonal matrix with $e^{\pm i\theta}$ sends $u^{n-k}v^k$ to $e^{i(n-2k)\theta}u^{n-k}v^k$. This gives the character. By (a) $\langle\chi_n,\chi_n\rangle=\frac2\pi\int_0^\pi\sin^2(n+1)\theta\,d\theta=1$. So $V_n$ is irreducible by [[top.haar.orthogonality]].
+
+  *Step 3.* Part (c) holds. The dimensions are different, so the $V_n$ are not isomorphic to each other. Suppose that $\chi$ is the character of another irreducible representation. Then $\int_0^\pi\chi(\theta)\sin\theta\sin(n+1)\theta\,d\theta=0$ for all $n\ge0$. The function $h(\theta)=\chi(\theta)\sin\theta$ is odd and has the period $2\pi$, because $\chi(-\theta)=\chi(\theta)$. So all its Fourier coefficients are $0$, and $h=0$ by [[ana.fourier.unique]]. So $\chi(\theta)=0$ for $0<\theta<\pi$. But $\chi$ is continuous and $\chi(0)$ is the dimension. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.su-two
+requires:
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over the unit sphere.
+- atom: top.haar.orthogonality
+  capability: apply
+  reason: Recognise irreducible representations by their characters.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Show that there are no further characters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The mean
+- id: s2
+  output: Part (b) holds.
+  title: The characters
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Nothing is left
+  after:
+  - s1
+  - s2

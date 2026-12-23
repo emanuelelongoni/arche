@@ -1,0 +1,53 @@
+id: ana.measure.cantor-set.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Cover the set by many small intervals
+gist: The first n digits leave only two to the n intervals of length three to the minus n.
+body: |-
+  *The idea*
+
+  Each digit doubles the number of intervals and divides their length by three.
+
+  *The argument*
+
+  *Step 1.* Different sequences give different numbers. Let $a$ and $b$ first differ at the place $m$, with $a_m=2$ and $b_m=0$. The difference of the numbers is at least $2\cdot3^{-m}-\sum_{k>m}2\cdot3^{-k}=2\cdot3^{-m}-3^{-m}=3^{-m}>0$.
+
+  *Step 2.* We have $|C|=0$. The numbers with given first $n$ digits lie in an interval of length $\sum_{k>n}2\cdot3^{-k}=3^{-n}$. There are $2^n$ choices of these digits. So $C$ is covered by intervals with the total length $(\frac23)^n$, for every $n$.
+
+  *Step 3.* $C$ is compact. Let $C_n$ be the union of the $2^n$ closed intervals of the second step. It is closed and bounded. We have $C=\bigcap C_n$: for $n$ digits these intervals are disjoint by the first step, and each contains exactly two of the next stage. So a point in all $C_n$ determines a sequence of digits, and its distance from the number of this sequence is at most $3^{-n}$ for all $n$.
+
+  *Step 4.* $C$ is not countable. Let $x_1,x_2,\ldots$ be elements of $C$. Choose $a_k\in\{0,2\}$ different from the $k$-th digit of $x_k$. By the first step the number with the digits $a_k$ is different from all $x_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.cantor-set
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Different sequences give different numbers.
+  title: Different sequences
+- id: s2
+  output: We have $|C|=0$.
+  title: Length zero
+- id: s3
+  output: $C$ is compact.
+  title: Compact
+  after:
+  - s1
+- id: s4
+  output: $C$ is not countable.
+  title: Not countable
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/CantorSet.lean
+  declaration: Arche.Lessons.MeasureTheory.CantorSet.cantor
+  scope: Boolean digits encode zero and two starting at exponent one. The geometric tail and first differing digit
+    give separation, the finite covers give measure zero, consistent prefixes give compactness and diagonalisation
+    proves uncountability.

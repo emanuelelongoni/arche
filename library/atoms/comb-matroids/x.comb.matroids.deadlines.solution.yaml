@@ -1,0 +1,55 @@
+id: x.comb.matroids.deadlines.solution
+kind: solution
+cluster: comb-matroids
+status: draft
+title: Punctual sets form a matroid
+gist: A set of tasks can be done in time if for each day not too many deadlines have passed, and these sets satisfy
+  the exchange rule.
+body: |-
+  *The answer*
+
+  The sets of tasks that can all be finished in time are the independent sets of a matroid.
+
+  *The argument*
+
+  For a set $S$ of tasks let $N_t(S)$ be the number of tasks in $S$ with a deadline at most $t$.
+
+  *Step 1.* All tasks in $S$ can be finished in time if and only if $N_t(S)\le t$ for all $t\ge0$. In $t$ days only $t$ tasks can be done, so the condition is necessary. If it holds, do the tasks in the order of their deadlines. The task at place $j$ with deadline $d$ has $j\le N_d(S)\le d$. So it is finished in time.
+
+  *Step 2.* These sets satisfy the exchange rule. Let $A$ and $B$ be two of them with $|A|<|B|$. For $t=0$ both numbers are $0$, and for large $t$ we have $N_t(A)=|A|<|B|=N_t(B)$. Let $t_0$ be the largest $t$ with $N_t(A)\ge N_t(B)$. Then $B$ has more tasks with the deadline $t_0+1$ than $A$. Let $b\in B\setminus A$ be one of them. For $t\le t_0$ we have $N_t(A+b)=N_t(A)\le t$. For $t>t_0$ we have $N_t(A+b)=N_t(A)+1\le N_t(B)\le t$. By the first step $A+b$ can be finished in time. The first two rules of a matroid are clear.
+
+  *Step 3.* The rule in the problem gives the smallest fee. The fee is the sum of all $w_i$ minus the sum over the punctual tasks. By [[comb.matroids.greedy]] the rule makes this last sum as large as possible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.comb.matroids.deadlines
+requires:
+- atom: comb.matroids.greedy
+  capability: apply
+  reason: Find a heaviest set by the greedy procedure.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All tasks in $S$ can be finished in time if and only if $N_t(S)\le t$ for all $t\ge0$.
+  title: Punctual sets
+- id: s2
+  output: These sets satisfy the exchange rule.
+  title: The exchange rule
+  after:
+  - s1
+- id: s3
+  output: The rule in the problem gives the smallest fee.
+  title: The rule is best
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Matroids/Deadlines.lean
+  declaration: Arche.Lessons.Matroids.Deadlines.certificate
+  scope: Injective assignments of positive days are characterised by deadline counts, and the last crossing gives
+    exchange. For every descending fee order the greedy accepted set minimises the sum of fees outside it among
+    all feasible sets.

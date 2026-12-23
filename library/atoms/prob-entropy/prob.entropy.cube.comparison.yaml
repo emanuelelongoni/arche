@@ -1,0 +1,17 @@
+id: prob.entropy.cube.comparison
+kind: comparison
+cluster: prob-entropy
+status: draft
+title: All directions at once or one after another
+gist: The entropy proof treats all directions alike, and the induction isolates one inequality for numbers.
+body: |-
+  The proof with entropy is one line once the language is there. It explains the logarithm: $\log_2|A|$ is the number of bits that describe an element, and each direction with an edge costs one bit. The same argument with groups of coordinates gives bounds for the numbers of larger subcubes.
+
+  The proof by induction is elementary. The whole problem is reduced to $h(t)\ge2t$ for $t\le\frac12$. So entropy appears here too, as a function of one number. One also sees when equality holds: both halves must be equal or one of them empty.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- prob.entropy.cube.proof-by-entropy
+- prob.entropy.cube.proof-by-halves

@@ -1,0 +1,89 @@
+id: nt.primes.cyclotomic-divisor.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: A smaller order would give a double root
+gist: If the order were a proper divisor of n, two different factors of the same polynomial would vanish at one
+  point.
+body: |-
+  *The idea*
+
+  The roots of $\Phi_n$ in the complex numbers have order exactly $n$. The same is true modulo $p$, as long as the different factors of $X^n-1$ do not share a root there. They share none if $p$ does not divide $n$, because then $X^n-1$ has no double root.
+
+  *The argument*
+
+  *Step 1.* We have $a^n\equiv1\pmod p$, and $p$ does not divide $a$. By [[ring.witt.product]], $X^n-1$ is the product of the polynomials $\Phi_d$ with $d$ dividing $n$, and $\Phi_n$ is one of them. All of them have integer coefficients, so $\Phi_n(a)$ divides $a^n-1$. If $p$ divided $a$, it would divide $a^n$ and hence $1$. This proves (a).
+
+  Let $m$ be the order of the class of $a$ modulo $p$. By [[grp.foundations.exponent-divisibility-criterion]], $m$ divides $n$.
+
+  *Step 2.* If $m<n$, then $(X-\bar a)^2$ divides $X^n-1$ over the field $\mathbb F_p$ of residues modulo $p$, where $\bar a$ is the class of $a$. Since $a^m\equiv1$, the prime $p$ divides $a^m-1=\prod_{e\mid m}\Phi_e(a)$. So it divides $\Phi_e(a)$ for some divisor $e$ of $m$. Then $e\le m<n$, and $e$ divides $n$. So $\Phi_e$ and $\Phi_n$ are two different factors in the product for $X^n-1$. Modulo $p$ both have the root $\bar a$, and each is divisible by $X-\bar a$.
+
+  *Step 3.* If $p$ does not divide $n$, then $m=n$. Otherwise $\bar a$ would be a multiple root of $X^n-1$ by the second step. By [[ring.multiple.test]] the derivative $nX^{n-1}$ would vanish at $\bar a$. But $n\bar a^{n-1}\ne0$ in the field $\mathbb F_p$, since $p$ divides neither $n$ nor $a$.
+
+  *Step 4.* If $p$ does not divide $n$, then $p\equiv1\pmod n$. The group of units modulo $p$ has $p-1$ elements [[grp.foundations.units-mod-n-form-a-group]], and the order $n$ of the class of $a$ divides $p-1$ [[grp.foundations.order-divides-group-order]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.cyclotomic-divisor
+requires:
+- atom: ring.witt.product
+  capability: apply
+  reason: Factor $X^n-1$ and $X^m-1$ into cyclotomic polynomials.
+- atom: ring.multiple.test
+  capability: apply
+  reason: Recognise that $X^n-1$ has no double root modulo $p$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Conclude that the order divides $n$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Know that there are $p-1$ units modulo $p$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Conclude that the order divides $p-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $a^n\equiv1\pmod p$, and $p$ does not divide $a$.
+  title: The nth power of a is one
+- id: s2
+  output: If $m<n$, then $(X-\bar a)^2$ divides $X^n-1$ over the field $\mathbb F_p$ of residues modulo $p$, where
+    $\bar a$ is the class of $a$.
+  title: A smaller order gives a double root
+  after:
+  - s1
+- id: s3
+  output: If $p$ does not divide $n$, then $m=n$.
+  title: There is no double root
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $p$ does not divide $n$, then $p\equiv1\pmod n$.
+  title: The remainder of p
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $p$ divides $\Phi_n(a)$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p$ does not divide $n$, in part (b).
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Primes/Cyclotomic.lean
+  declaration: Arche.Lessons.Primes.Cyclotomic.divisor
+  scope: For every integer argument proves nondivisibility, and when the prime misses the index proves exact unit
+    order and the congruence. A smaller order supplies a second vanishing factor modulo the prime, contradicting
+    the derivative test.

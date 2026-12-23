@@ -1,0 +1,94 @@
+id: nt.reciprocity.zolotarev.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Counting the cycles of a multiplication
+gist: All cycles on the nonzero classes have the order of a as their length, so the sign depends on how many there
+  are.
+body: |-
+  *The idea*
+
+  The cycle of a nonzero class $x$ is $x,ax,a^2x,\ldots$, and it closes after as many steps as for the class $1$. So all these cycles are equally long. Their number is even or odd, and this is exactly what Euler's criterion measures.
+
+  *The argument*
+
+  Let $d$ be the order of the class of $a$ in the group of units modulo $p$. It divides $p-1$ [[grp.foundations.order-divides-group-order]].
+
+  *Step 1.* Multiplication by $a$ permutes the $p-1$ nonzero classes in $\frac{p-1}d$ cycles of length $d$, and it fixes $0$. The map is injective, because $a$ is invertible. For $x\ne0$ we have $a^ix=a^jx$ exactly if $a^{i-j}=1$, which means that $d$ divides $i-j$. So the cycle of $x$ has exactly $d$ elements.
+
+  *Step 2.* The sign of the permutation is $(-1)^{(p-1)/d}$. The number of cycles, with the fixed point $0$, is $1+\frac{p-1}d$. A permutation of $p$ points with $c$ cycles has the sign $(-1)^{p-c}$ [[grp.permutations.sign-on-a-finite-set]]. Here $p-c=(p-1)-\frac{p-1}d$, and $p-1$ is even.
+
+  *Step 3.* The number $\frac{p-1}d$ is even exactly if $a$ is a square modulo $p$. It is even exactly if $d$ divides $\frac{p-1}2$. By [[grp.foundations.exponent-divisibility-criterion]] this means $a^{(p-1)/2}\equiv1\pmod p$. By [[nt.reciprocity.euler-criterion]] this holds exactly if the symbol is $1$.
+
+  *Step 4.* The sign of the permutation is $\bigl(\frac ap\bigr)$. Both are $1$ or $-1$, and by the second and the third step they are $1$ for the same $a$. $\blacksquare$
+
+  *Remarks*
+
+  With a primitive root $g$ the proof is shorter: multiplication by $g$ is one cycle of even length $p-1$, so it is odd, and every other multiplication is a power of it. This is part (d) of [[x.grp.permutations.class-splitting.18.solution]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.zolotarev
+requires:
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Compute the sign from the number of cycles.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Translate a condition on the order of $a$ into the symbol.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Know that the order of $a$ divides $p-1$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Decide which powers of $a$ are $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Multiplication by $a$ permutes the $p-1$ nonzero classes in $\frac{p-1}d$ cycles of length $d$, and it
+    fixes $0$.
+  title: The cycles
+- id: s2
+  output: The sign of the permutation is $(-1)^{(p-1)/d}$.
+  title: The sign
+  after:
+  - s1
+- id: s3
+  output: The number $\frac{p-1}d$ is even exactly if $a$ is a square modulo $p$.
+  title: The parity of the number of cycles
+- id: s4
+  output: The sign of the permutation is $\bigl(\frac ap\bigr)$.
+  title: Conclude
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p$ is odd.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $p$ does not divide $a$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: The cycles divide the nonzero classes into parts of equal size.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Reciprocity/Zolotarev.lean
+  declaration: Arche.Lessons.Reciprocity.Zolotarev.zolotarev
+  scope: Determines return times by the order of the multiplier and computes the sign from equal cycle lengths,
+    handling the identity separately. Euler’s criterion identifies the parity of the cycle count on nonzero classes
+    with the Legendre sign.

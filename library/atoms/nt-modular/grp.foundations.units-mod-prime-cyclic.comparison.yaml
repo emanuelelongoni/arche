@@ -1,0 +1,35 @@
+id: grp.foundations.units-mod-prime-cyclic.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: One bound on roots, five ways to a generator
+gist: Every proof uses that a polynomial has few roots, and they differ in the polynomial and in what is done with
+  the count.
+body: |-
+  Modulo a composite number the group of units need not be cyclic, so each proof must use the prime somewhere. All five use it in the same place: a polynomial over a field has at most as many roots as its degree. What they do with this fact is different.
+
+  *Counting.* The proof [[grp.foundations.primitive-root-mod-p.proof-root-bound-then-count]] uses the polynomials $X^d-1$ for every $d$. It counts the elements of each order and finds that all orders must occur. It gives the whole table: there are $\varphi(d)$ classes of order $d$ for each divisor $d$ of $p-1$.
+
+  *A largest order.* The proof [[grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order]] uses a single polynomial $X^m-1$, where $m$ is the largest order of an element. It is short, and it needs a fact about abelian groups: every order divides the largest one.
+
+  *One prime at a time.* The proof [[grp.foundations.units-mod-prime-cyclic.proof-one-prime-at-a-time]] uses the polynomials $X^{n/q}-1$ with $n=p-1$, one for each prime $q$ dividing $n$. It builds a generator from pieces. It is the one to follow when a primitive root has to be found by hand.
+
+  *The last factor.* The proof [[grp.foundations.units-mod-prime-cyclic.proof-a-root-of-the-last-factor]] puts all smaller orders into one polynomial and bounds its roots once. It names the primitive roots as the roots of a cyclotomic polynomial. It needs that cyclotomic polynomials have integer coefficients, since they are defined with complex numbers and used modulo $p$.
+
+  *The structure of the group.* The proof [[grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors]] starts from the list of all finite abelian groups. A group that is not cyclic contains too many solutions of some $x^d=1$. This is the heaviest tool, and it shows best what would go wrong: a second cyclic factor would bring $d^2$ solutions or more.
+
+  None of the proofs gives a formula for a primitive root. All of them apply to any finite group of nonzero elements in a field, after the root bound modulo $p$ is replaced by the root bound in that field.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- grp.foundations.primitive-root-mod-p.proof-root-bound-then-count
+- grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order
+- grp.foundations.units-mod-prime-cyclic.proof-one-prime-at-a-time
+- grp.foundations.units-mod-prime-cyclic.proof-a-root-of-the-last-factor
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: read
+  reason: Know that the units modulo a prime form a cyclic group.

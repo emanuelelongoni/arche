@@ -1,0 +1,18 @@
+id: lin.operator.coprime-kernels
+kind: statement
+cluster: lin-operator
+status: draft
+title: Coprime polynomials split a kernel
+gist: If two polynomials have no common factor, what their product kills falls apart into what each of them kills.
+body: |-
+  Let $T$ be a linear map from a vector space $V$ over a field $K$ to itself, and let $f,g\in K[t]$ be coprime. Then
+  $$\ker (fg)(T)=\ker f(T)\oplus\ker g(T).$$
+  $T$ maps each of the three subspaces into itself. The space $V$ may have infinite dimension.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Evaluate a polynomial at an operator.

@@ -1,0 +1,32 @@
+id: nt.reciprocity.jacobi-symbol
+kind: definition
+cluster: nt-reciprocity
+status: draft
+title: The Jacobi symbol
+gist: Multiplying Legendre symbols over the prime factors gives a symbol for every odd positive modulus.
+body: |-
+  Let $n$ be an odd positive integer, and write $n=p_1p_2\cdots p_r$ with primes $p_i$ that need not be different. For an integer $a$ the *Jacobi symbol* is
+  $$\Bigl(\frac an\Bigr)=\Bigl(\frac a{p_1}\Bigr)\Bigl(\frac a{p_2}\Bigr)\cdots\Bigl(\frac a{p_r}\Bigr),$$
+  a product of Legendre symbols. For $n=1$ the product is empty, and the symbol is $1$.
+
+  The following rules are read off from the definition and from the same rules for primes.
+
+  (a) The symbol is $0$ if $a$ and $n$ have a common prime factor, and $1$ or $-1$ if they are coprime.
+
+  (b) It depends only on the class of $a$ modulo $n$.
+
+  (c) $\bigl(\frac{ab}n\bigr)=\bigl(\frac an\bigr)\bigl(\frac bn\bigr)$ and $\bigl(\frac a{mn}\bigr)=\bigl(\frac am\bigr)\bigl(\frac an\bigr)$ for all integers $a,b$ and all odd positive $m,n$.
+
+  If $a$ is a square modulo $n$ and coprime to $n$, then the symbol is $1$, since $a$ is a square modulo every $p_i$. So the value $-1$ proves that $a$ is not a square modulo $n$. The value $1$ proves nothing if $n$ is not a prime [[nt.reciprocity.false-jacobi-square]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the factors of the product.
+relations:
+- relation: generalises
+  target: nt.reciprocity.symbol
+  reason: For a prime modulus the two symbols are the same.

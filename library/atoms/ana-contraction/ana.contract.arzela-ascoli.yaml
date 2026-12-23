@@ -1,0 +1,26 @@
+id: ana.contract.arzela-ascoli
+kind: statement
+cluster: ana-contraction
+status: draft
+title: The theorem of Arzelà and Ascoli
+gist: Functions that are bounded together and cannot change quickly have a convergent part.
+body: |-
+  Let $K$ be a nonempty compact metric space, and let $f_1,f_2,\ldots:K\to\mathbb R^n$ be functions with two properties.
+
+  (a) There is $M$ with $|f_k(x)|\le M$ for all $k$ and $x$.
+
+  (b) For every $\varepsilon>0$ there is $\delta>0$ with $|f_k(x)-f_k(y)|\le\varepsilon$ for all $k$ and all $x,y$ with $d(x,y)<\delta$.
+
+  Then a subsequence of $f_1,f_2,\ldots$ converges uniformly to a continuous function.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.sup-norm
+  capability: read
+  reason: Know uniform convergence as a distance.
+relations:
+- relation: generalises
+  target: ana.line.bolzano-weierstrass
+  reason: There the functions are defined on a single point.

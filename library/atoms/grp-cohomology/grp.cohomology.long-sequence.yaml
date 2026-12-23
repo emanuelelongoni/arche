@@ -1,0 +1,19 @@
+id: grp.cohomology.long-sequence
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: The long exact sequence
+gist: From a module, a submodule and the quotient one gets a sequence through all degrees that measures how far
+  fixed points can be lifted.
+body: |-
+  Let $0\to A\to B\xrightarrow{\pi}C\to0$ be an exact sequence of $G$-modules, with $A\subseteq B$. For a cocycle $c$ of degree $n$ with values in $C$ choose $b\in C^n(G,B)$ with $\pi b=c$. Then $db$ has values in $A$, and $c\mapsto db$ defines a homomorphism $\delta:H^n(G,C)\to H^{n+1}(G,A)$. The sequence
+  $$0\to A^G\to B^G\to C^G\xrightarrow{\delta}H^1(G,A)\to H^1(G,B)\to H^1(G,C)\xrightarrow{\delta}H^2(G,A)\to\cdots$$
+  is exact.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: Know cohomology groups.

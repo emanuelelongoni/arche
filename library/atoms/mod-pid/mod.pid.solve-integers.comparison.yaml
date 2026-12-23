@@ -1,0 +1,21 @@
+id: mod.pid.solve-integers.comparison
+kind: comparison
+cluster: mod-pid
+status: draft
+title: Solutions and witnesses
+gist: One proof solves the system, and the other shows how to convince somebody that it has no solution.
+body: |-
+  The proof by Smith's form [[mod.pid.solve-integers.proof-by-smith]] also gives all solutions, and it shows that a single modulus is enough: a common multiple of all nonzero diagonal entries that is larger than all $|c_i|$.
+
+  The proof by characters [[mod.pid.solve-integers.proof-by-characters]] gives a short witness if there is no solution: a row $u$ and a number $N$ with $uA\equiv0$ and $ub\not\equiv0$ modulo $N$. Over a field the corresponding witness is a row $u$ with $uA=0$ and $ub\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- mod.pid.solve-integers.proof-by-smith
+- mod.pid.solve-integers.proof-by-characters
+requires:
+- atom: mod.pid.solve-integers
+  capability: read
+  reason: Know the criterion with all moduli.

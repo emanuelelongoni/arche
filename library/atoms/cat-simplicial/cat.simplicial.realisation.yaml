@@ -1,0 +1,24 @@
+id: cat.simplicial.realisation
+kind: statement
+cluster: cat-simplicial
+status: draft
+title: Spaces from simplicial sets and back
+gist: Glueing simplices is left adjoint to collecting all continuous simplices of a space, and the simplicial set
+  of a space is a Kan complex.
+body: |-
+  Let $|\Delta^n|=\{t\in\mathbb R^{n+1}:t_i\ge0,\sum t_i=1\}$. A map $\alpha:[m]\to[n]$ gives the affine map $\alpha_*:|\Delta^m|\to|\Delta^n|$ that sends the $i$-th corner to the $\alpha(i)$-th. For a topological space $T$ let $\operatorname{Sing}(T)_n$ be the set of the continuous maps $|\Delta^n|\to T$, with $\alpha^*x=x\circ\alpha_*$. For a simplicial set $X$ let its *realisation* $|X|$ be the quotient of the disjoint union of the spaces $\{x\}\times|\Delta^n|$ for all $n$ and $x\in X_n$ by the relations $(\alpha^*x,t)\sim(x,\alpha_*t)$.
+
+  (a) There is a natural bijection between the continuous maps $|X|\to T$ and the maps $X\to\operatorname{Sing}(T)$ of simplicial sets.
+
+  (b) $\operatorname{Sing}(T)$ is a Kan complex for every space $T$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.set
+  capability: read
+  reason: Know simplicial sets.
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know adjoint functors.

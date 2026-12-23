@@ -1,0 +1,50 @@
+id: nt.finite-equations.hasse-davenport.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: A product over irreducible polynomials
+gist: Give each polynomial a weight by its second and its last coefficient, and compute the sum of all weights as
+  a series and as a product.
+body: |-
+  *The idea*
+
+  Norm and trace of an element are coefficients of its polynomial. So the sums over all larger fields can be collected in one series over polynomials.
+
+  *The argument*
+
+  *Step 1.* For $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$ let $\lambda(f)=\chi(c_n)\psi(c_1)$, and $\lambda(1)=1$. Then $\lambda(fh)=\lambda(f)\lambda(h)$, and the sum of $\lambda(f)$ over all $f$ of degree $n$ is $g(\chi)$ for $n=1$ and $0$ for $n\ge2$. In a product the $c_n$ are multiplied, and the $c_1$ are added. For $n=1$ the sum is $\sum_c\chi(c)\psi(c)$. For $n\ge2$ the coefficients $c_1$ and $c_n$ are independent, and $\sum\chi(c_n)=0$.
+
+  *Step 2.* As formal power series $1+g(\chi)Y=\prod_P(1-\lambda(P)Y^{\deg P})^{-1}$, where $P$ runs through the irreducible polynomials with highest coefficient $1$. Multiply out the product. By unique factorisation and the first step it is $\sum_f\lambda(f)Y^{\deg f}$.
+
+  *Step 3.* The theorem holds. Take logarithms and compare the coefficients of $Y^s$, multiplied by $s$:
+  $$(-1)^{s-1}g(\chi)^s=\sum_{\deg P\mid s}\deg P\;\lambda(P)^{s/\deg P}.$$
+  Each $x\in F_s$ is a root of exactly one $P$, with a degree $d$ that divides $s$, and each such $P$ has $d$ different roots in $F_s$. The conjugates of $x$ are the roots of $P$, each taken $\frac sd$ times. So $\chi(N(x))\psi(T(x))=\lambda(P)^{s/d}$. So the right side is $g_s(\chi)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.hasse-davenport
+requires:
+- atom: ring.poly.division
+  capability: read
+  reason: Know factorisation of polynomials in one variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$ let $\lambda(f)=\chi(c_n)\psi(c_1)$, and $\lambda(1)=1$.
+  title: The weights
+- id: s2
+  output: As formal power series $1+g(\chi)Y=\prod_P(1-\lambda(P)Y^{\deg P})^{-1}$, where $P$ runs through the irreducible
+    polynomials with highest coefficient $1$.
+  title: The series
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Comparison
+  after:
+  - s2

@@ -1,0 +1,18 @@
+id: cat.adjunction.to-algebras
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: The comparison with algebras
+gist: Each right adjoint factors through the algebras of its monad in exactly one way that respects the free objects.
+body: |-
+  Let $F\dashv G$ with $G:\mathcal D\to\mathcal C$, let $T=GF$ be the monad, and let $U:\mathcal C^T\to\mathcal C$ and $F^T:\mathcal C\to\mathcal C^T$ with $F^TA=(TA,\mu_A)$ be the functors that belong to the algebras. There is exactly one functor $K:\mathcal D\to\mathcal C^T$ with $UK=G$ and $KF=F^T$, namely $KB=(GB,G(\varepsilon_B))$ and $K(h)=G(h)$.
+
+  If $K$ is an equivalence, $G$ is called *monadic*.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know monads and algebras.

@@ -1,0 +1,17 @@
+id: prob.finite.space
+kind: definition
+cluster: prob-finite
+status: draft
+title: Chance on a finite set
+gist: Outcomes have weights, and a random variable is a function of the outcome.
+body: |-
+  A *finite probability space* is a finite set $\Omega$ with numbers $P(\omega)\ge0$ for $\omega\in\Omega$ whose sum is $1$. An *event* is a subset $A\subseteq\Omega$, and $P(A)$ is the sum of $P(\omega)$ over $\omega\in A$. If all $\omega$ have the same weight $\frac1{|\Omega|}$, we say that $\omega$ is chosen *uniformly* at random.
+
+  A *random variable* is a function $X$ on $\Omega$. If its values are numbers, its *expectation* and its *variance* are
+  $$E(X)=\sum_{\omega\in\Omega}X(\omega)P(\omega)=\sum_xx\,P(X=x),\qquad\operatorname{Var}(X)=E\bigl((X-E(X))^2\bigr)=E(X^2)-E(X)^2.$$
+
+  Random variables $X_1,\ldots,X_n$ are *independent* if $P(X_1=x_1,\ldots,X_n=x_n)=P(X_1=x_1)\cdots P(X_n=x_n)$ for all values $x_1,\ldots,x_n$. Events are independent if the variables that are $1$ on the event and $0$ outside are. If $P(B)>0$, then $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ is the *conditional probability* of $A$ given $B$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []

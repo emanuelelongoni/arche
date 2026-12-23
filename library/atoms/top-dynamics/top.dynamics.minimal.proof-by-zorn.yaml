@@ -1,0 +1,43 @@
+id: top.dynamics.minimal.proof-by-zorn
+kind: proof
+cluster: top-dynamics
+status: draft
+title: A minimal closed set
+gist: The intersection of a chain of nonempty closed invariant sets is not empty, so there is a minimal one.
+body: |-
+  *The idea*
+
+  Compactness says that nonempty closed sets that decrease have a common point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Order the nonempty closed invariant sets by inclusion. The intersection of a chain of such sets is closed and invariant, and by compactness it is not empty. So by Zorn's lemma there is a minimal element below $X$, and this is a minimal set.
+
+  *Step 2.* Part (b) holds. The closure of the orbit of $x$ is closed and invariant, because $T$ is continuous. So in a minimal set it is all of $M$. Conversely let all orbits be dense in $M$, and let $\emptyset\ne A\subseteq M$ be closed and invariant. For $x\in A$ the closure of the orbit lies in $A$. So $A=M$.
+
+  *Step 3.* Part (c) holds. The set $T(M)$ is compact, so closed, and it is invariant, nonempty and contained in $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.dynamics.minimal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence
+- id: s2
+  output: Part (b) holds.
+  title: Dense orbits
+- id: s3
+  output: Part (c) holds.
+  title: The image
+lean:
+  path: lean/Arche/Lessons/Dynamics/Minimal.lean
+  declaration: Arche.Lessons.Dynamics.Minimal.minimalSets
+  scope: Compact chain intersections and Zorn yield an inclusion-minimal nonempty closed invariant set. Orbit closure
+    gives the dense-orbit equivalence, and compactness of the image gives surjectivity on each minimal set.

@@ -1,0 +1,54 @@
+id: comb.games.sprague-grundy.proof
+kind: proof
+cluster: comb-games
+status: draft
+title: The least number that cannot be reached
+gist: From the number g one can reach every smaller number, exactly as from a heap of g stones.
+body: |-
+  *The idea*
+
+  From a position with the number $g$ one can move to all numbers $0,1,\ldots,g-1$. One may also be able to move to larger numbers, but the other player can undo this.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $g(G)=0$, then no move leads to a position with the number $0$. If $g(G)\ne0$, some move does. A position without moves has the number $0$. So a player who is given a number different from $0$ can always hand over the number $0$, and wins. A heap of $a$ stones has moves to the heaps with $0,1,\ldots,a-1$ stones. By induction its number is $a$.
+
+  For (b) use induction on the greatest length of a play. Let $a=g(G)$ and $b=g(H)$.
+
+  *Step 2.* No move from $G+H$ leads to a position with the number $a\oplus b$. By induction a move to $G'+H$ leads to the number $g(G')\oplus b$. This is different from $a\oplus b$, because $g(G')\ne a$. The same holds for moves in $H$.
+
+  *Step 3.* For every $c$ with $0\le c<a\oplus b$ some move from $G+H$ leads to the number $c$. Let $d=c\oplus a\oplus b$. At the highest place where $c$ and $a\oplus b$ differ, $c$ has the digit $0$ and $a\oplus b$ has the digit $1$. This is the highest place of $d$. So one of $a$ and $b$ has the digit $1$ there, say $a$. Then $a\oplus d<a$. By the definition of $a$ as a mex there is a move from $G$ to some $G'$ with $g(G')=a\oplus d$. By induction $g(G'+H)=a\oplus d\oplus b=c$.
+
+  *Step 4.* Part (b) holds. By the last two steps $a\oplus b$ is the least number that is not reached. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.games.sprague-grundy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Who wins
+- id: s2
+  output: No move from $G+H$ leads to a position with the number $a\oplus b$.
+  title: The number of a sum is not reached
+- id: s3
+  output: For every $c$ with $0\le c<a\oplus b$ some move from $G+H$ leads to the number $c$.
+  title: All smaller numbers are reached
+- id: s4
+  output: Part (b) holds.
+  title: Sums
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Games/SpragueGrundy.lean
+  declaration: Arche.Lessons.Games.SpragueGrundy.cert
+  scope: For finitely branching well-founded games, recursive mex gives the normal-play criterion and the single-heap
+    value. Induction on sum moves excludes the proposed xor and reaches each smaller value by changing a component
+    at the highest differing bit.

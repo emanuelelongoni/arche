@@ -1,0 +1,18 @@
+id: geo.lattice.farey
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Neighbours in a Farey sequence
+gist: Consecutive fractions with bounded denominators differ by one over the product of their denominators.
+body: |-
+  Let $N\ge1$. The *Farey sequence* $F_N$ consists of all fractions in lowest terms between $0$ and $1$ with denominators at most $N$, in increasing order. For example $F_4$ is $\frac01,\frac14,\frac13,\frac12,\frac23,\frac34,\frac11$.
+
+  If $\frac ab<\frac cd$ are neighbours in $F_N$, then $bc-ad=1$ and $b+d>N$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Work with fractions in lowest terms.

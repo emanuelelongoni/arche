@@ -1,0 +1,21 @@
+id: ring.comm.nakayama.comparison
+kind: comparison
+cluster: ring-commutative
+status: draft
+title: All generators at once or one after the other
+gist: The determinant gives more for general ideals, and the other proof needs nothing but division.
+body: |-
+  The proof by a determinant [[ring.comm.nakayama.proof-by-a-determinant]] rests on a statement for every ideal $I$: if $IM=M$, some $1-a$ with $a\in I$ kills $M$. This is needed where $I$ is not contained in all maximal ideals, for example in Krull's intersection theorem.
+
+  The proof by fewest generators [[ring.comm.nakayama.proof-by-fewest-generators]] is shorter, and it also works for left modules over rings that are not commutative, where there are no determinants.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- ring.comm.nakayama.proof-by-a-determinant
+- ring.comm.nakayama.proof-by-fewest-generators
+requires:
+- atom: ring.comm.nakayama
+  capability: read
+  reason: Know Nakayama's lemma.

@@ -1,0 +1,25 @@
+id: mod.homological.flat
+kind: statement
+cluster: mod-homological
+status: draft
+title: Flat modules and Tor
+gist: A module is flat exactly if Tor in degree one vanishes, and it is enough to test finitely generated ideals.
+body: |-
+  For a module $N$ over a commutative ring $R$ the following are equivalent:
+
+  (a) $N$ is flat: if $A\to B$ is injective, so is $A\otimes N\to B\otimes N$.
+
+  (b) $\operatorname{Tor}_1(M,N)=0$ for all modules $M$.
+
+  (c) For each finitely generated ideal $I$ the map $I\otimes N\to N$, $a\otimes y\mapsto ay$, is injective.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.long
+  capability: read
+  reason: Know the long sequences of Tor.
+- atom: mod.exact.flat
+  capability: read
+  reason: Know flat modules.

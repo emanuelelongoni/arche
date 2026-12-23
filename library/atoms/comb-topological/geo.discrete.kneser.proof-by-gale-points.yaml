@@ -1,0 +1,49 @@
+id: geo.discrete.kneser.proof-by-gale-points
+kind: proof
+cluster: comb-topological
+status: draft
+title: Every half of the sphere contains a set
+gist: Place the elements on a sphere such that each open half contains a set with k elements, and use that disjoint
+  halves contain disjoint sets.
+body: |-
+  *The idea*
+
+  (Bárány) With well-chosen points there is no exceptional case to treat.
+
+  *The argument*
+
+  *Step 1.* $n-2k+2$ colours are enough. Give a set $A$ the colour $\min(\min A,n-2k+2)$. Sets with a colour $i<n-2k+2$ share the element $i$. The others are subsets of the $2k-1$ largest numbers, so any two of them meet.
+
+  *Step 2.* $n-2k+1$ colours are not enough. Let $d=n-2k$. If $d=0$, the sets $\{1,\ldots,k\}$ and $\{k+1,\ldots,2k\}$ need two colours. Let $d\ge1$ and let $v_1,\ldots,v_n\in S^d$ be as in [[comb.topological.gale]]. For a set $A$ with $k$ elements let $U_A$ be the set of the $x\in S^d$ with $\langle x,v_i\rangle>0$ for all $i\in A$. These sets are open and cover $S^d$. If $x\in U_A$ and $-x\in U_B$, then $A\cap B=\varnothing$. By [[comb.topological.sphere-bound]] $d+1$ colours are not enough. $\blacksquare$
+
+  *Remarks*
+
+  Greene's proof on the sphere takes points in general position and one dimension more. It must treat the points on the equator. Here the position of the points makes the equator harmless, and this gives the stronger statement in [[comb.topological.schrijver]].
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: geo.discrete.kneser
+requires:
+- atom: comb.topological.gale
+  capability: apply
+  reason: Place the elements on a sphere.
+- atom: comb.topological.sphere-bound
+  capability: apply
+  reason: Bound the number of colours from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $n-2k+2$ colours are enough.
+  title: Enough colours
+- id: s2
+  output: $n-2k+1$ colours are not enough.
+  title: Fewer colours
+  after:
+  - s1

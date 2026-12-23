@@ -1,0 +1,18 @@
+id: nt.modforms.generators
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Two matrices are enough
+gist: A function has to be tested only for the shift by one and for the map z ↦ −1/z.
+body: |-
+  Let $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. These matrices generate $SL_2(\mathbb Z)$. So $f|_k\gamma=f$ for all $\gamma$ if and only if
+  $$f(z+1)=f(z)\qquad\text{and}\qquad f\Bigl(-\frac1z\Bigr)=z^kf(z).$$
+  For odd $k$ only $f=0$ satisfies this.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.form
+  capability: read
+  reason: Know the condition for all matrices.

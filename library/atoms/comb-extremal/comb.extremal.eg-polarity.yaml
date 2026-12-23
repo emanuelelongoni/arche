@@ -1,0 +1,23 @@
+id: comb.extremal.eg-polarity
+kind: example
+cluster: comb-extremal
+status: draft
+title: A graph without four-cycles
+gist: The points of a finite projective plane, joined if they are orthogonal, give the best order of magnitude.
+body: |-
+  Let $p$ be a prime number. The vertices are the $n=p^2+p+1$ lines through $0$ in $\mathbb F_p^3$. Join two different lines, spanned by $a$ and $b$, if $a_1b_1+a_2b_2+a_3b_3=0$.
+
+  For given $a\ne0$ the solutions $x$ of $a_1x_1+a_2x_2+a_3x_3=0$ form a plane, which contains $p+1$ lines. One of these may be the line of $a$ itself. So each vertex has the degree $p$ or $p+1$. For two different lines, spanned by $a$ and $b$, the two equations have a solution space of dimension one. So two vertices have at most one common neighbour, and there is no cycle of length $4$.
+
+  The number of the edges is at least $\frac{pn}2$. As $n\le(p+1)^2$, this is at least $\frac12(n^{3/2}-n)$. The theorem of Kővári, Sós and Turán with $s=t=2$ gives the upper bound $\frac12(n^{3/2}+n)$. So for these $n$ the upper bound has the right order, and even the right constant.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.extremal.kovari
+  capability: apply
+  reason: Compare with the upper bound for four-cycles.
+- atom: comb.designs.symmetric
+  capability: read
+  reason: Know the points and lines of a finite projective plane.

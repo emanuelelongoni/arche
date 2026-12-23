@@ -1,0 +1,20 @@
+id: grp.geometric.word-problem
+kind: statement
+cluster: grp-geometric
+status: draft
+title: Residual finiteness decides the word problem
+gist: If finite groups see every element, a program can decide which words are trivial.
+body: Let $G$ be a residually finite group that is given by finitely many generators $x_1,\ldots,x_k$ and finitely
+  many relations. There is a program that decides for every word in the letters $x_i^{\pm1}$ whether it is $e$ in
+  $G$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.residually-finite
+  capability: read
+  reason: Know residually finite groups.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know what a program can list and decide.

@@ -1,0 +1,18 @@
+id: top.sheaves.sheafify
+kind: statement
+cluster: top-sheaves
+status: draft
+title: The sheaf of a presheaf
+gist: Every presheaf can be turned into a sheaf with the same germs, in the most economical way.
+body: |-
+  Let $F$ be a presheaf of abelian groups on $X$. There are a sheaf $F^+$ and a morphism $\theta:F\to F^+$ such that every morphism from $F$ to a sheaf $G$ is $\psi\theta$ for exactly one morphism $\psi:F^+\to G$. The map $\theta$ induces isomorphisms $F_x\to F^+_x$ of all stalks.
+
+  So $F^+$ is determined up to a unique isomorphism. The presheaf of constant functions leads to the constant sheaf.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Know presheaves, sheaves and germs.

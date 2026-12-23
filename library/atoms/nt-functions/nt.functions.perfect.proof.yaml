@@ -1,0 +1,73 @@
+id: nt.functions.perfect.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Separating the power of two
+gist: The equation for a perfect number leaves room for only two divisors of its odd part.
+body: |-
+  *The idea*
+
+  Write $n$ as a power of two times an odd number $m$. The equation $\sigma(n)=2n$ then shows that $\sigma(m)$ is $m$ plus one other divisor of $m$. A number whose divisors are only two in number is a prime.
+
+  *The argument*
+
+  *Step 1.* If $q=2^k-1$ is prime with $k\ge2$, then $n=2^{k-1}q$ is perfect. The prime $q$ is odd, so $\sigma(n)=\sigma(2^{k-1})\sigma(q)$ [[nt.functions.divisor-functions]]. Here $\sigma(2^{k-1})=2^k-1=q$ and $\sigma(q)=q+1=2^k$. Hence $\sigma(n)=q\cdot2^k=2n$.
+
+  For the converse let $n$ be even and perfect. Write $n=2^{k-1}m$ with $m$ odd. Since $n$ is even, $k\ge2$.
+
+  *Step 2.* There is an integer $c\ge1$ with $m=(2^k-1)c$ and $\sigma(m)=m+c$. As in the first step $\sigma(n)=(2^k-1)\sigma(m)$, and $2n=2^km$. So
+  $$(2^k-1)\,\sigma(m)=2^km.$$
+  The odd number $2^k-1$ has no common factor with $2^k$, so it divides $m$. Write $m=(2^k-1)c$. Dividing the equation by $2^k-1$ gives $\sigma(m)=2^kc=(2^k-1)c+c=m+c$.
+
+  *Step 3.* We have $c=1$, and $m=2^k-1$ is prime. Since $k\ge2$, the factor $2^k-1$ is at least $3$. So $c$ is a divisor of $m$ with $c<m$. The sum of all divisors of $m$ is $m+c$, so $m$ and $c$ are the only divisors. The number $1$ is a divisor and $1\le c<m$, so $c=1$. Thus $m>1$ has only the divisors $1$ and $m$. This proves (a).
+
+  *Step 4.* If $2^k-1$ is prime and $k\ge2$, then $k$ is prime. Suppose $k=ab$ with $a,b>1$. With $x=2^a$ we have $2^k-1=x^b-1=(x-1)(x^{b-1}+\cdots+x+1)$. Both factors are greater than $1$, since $x\ge4$ and $b\ge2$. So $2^k-1$ is not prime. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.perfect
+requires:
+- atom: nt.functions.perfect
+  capability: read
+  reason: Know what perfect means and which numbers are claimed.
+- atom: nt.functions.divisor-functions
+  capability: apply
+  reason: Compute $\sigma$ of a power of two times an odd number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $q=2^k-1$ is prime with $k\ge2$, then $n=2^{k-1}q$ is perfect.
+  title: Euclid's numbers are perfect
+- id: s2
+  output: There is an integer $c\ge1$ with $m=(2^k-1)c$ and $\sigma(m)=m+c$.
+  title: The equation for the odd part
+- id: s3
+  output: We have $c=1$, and $m=2^k-1$ is prime.
+  title: The odd part is prime
+  after:
+  - s2
+- id: s4
+  output: If $2^k-1$ is prime and $k\ge2$, then $k$ is prime.
+  title: The exponent is prime
+hypotheses:
+- hypothesis: $n$ is even.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $2^k-1$ is prime, for the first direction and for part (b).
+  used_in:
+  - s1
+  - s4
+- hypothesis: $n$ is perfect, for the second direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/Perfect.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.Perfect.characterization
+  scope: Proves both directions for even perfect numbers by separating the odd part and exhausting its divisors.
+    Factors the geometric sum for a composite exponent to prove primality of the exponent.

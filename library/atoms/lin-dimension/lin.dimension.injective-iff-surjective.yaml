@@ -1,0 +1,26 @@
+id: lin.dimension.injective-iff-surjective
+kind: statement
+cluster: lin-dimension
+status: draft
+title: Between spaces of equal finite dimension, injective means surjective
+gist: A linear map that loses nothing must also reach everything, if the dimensions agree and are finite.
+body: |-
+  Let $V$ and $W$ be vector spaces over a field with $\dim V=\dim W=n$ finite, and let $T\colon V\to W$ be linear. The following are equivalent.
+
+  (a) $T$ is injective.
+
+  (b) $T$ is surjective.
+
+  (c) $T$ is bijective.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Use the dimension of a space with a finite basis.
+relations:
+- relation: contrasts-with
+  target: ring.units.false-product.witness
+  reason: On sequences a shift is injective and not surjective, so finite dimension cannot be left out.

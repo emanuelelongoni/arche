@@ -1,0 +1,52 @@
+id: x.lin.positive.root-bound.solution
+kind: solution
+cluster: lin-positive
+status: draft
+title: Discs for the companion matrix
+gist: The roots are the eigenvalues of a matrix with one interesting column.
+body: |-
+  *The answer*
+
+  Use the discs that belong to the columns of the companion matrix of $f$.
+
+  *The argument*
+
+  *Step 1.* Every root of $f$ is an eigenvalue of the matrix $C$ with $Ce_i=e_{i+1}$ for $i<n$ and $Ce_n=-a_0e_1-\cdots-a_{n-1}e_n$. Its characteristic polynomial is $f$ [[lin.charpoly.companion]].
+
+  *Step 2.* Every eigenvalue $z$ of $C$ satisfies $|z|\le1$ or $|z|\le|a_0|+\cdots+|a_{n-1}|$. By [[lin.positive.gershgorin]] $z$ lies in the disc of some column. For column $i<n$ the diagonal entry is $0$ and the sum of the others is $1$. For column $n$ the diagonal entry is $-a_{n-1}$ and the sum of the others is $|a_0|+\cdots+|a_{n-2}|$. So $|z|\le|a_{n-1}|+|a_0|+\cdots+|a_{n-2}|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.positive.root-bound
+requires:
+- atom: lin.positive.gershgorin
+  capability: apply
+  reason: Locate the eigenvalues by the columns.
+- atom: lin.charpoly.companion
+  capability: apply
+  reason: Find a matrix with the given characteristic polynomial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every root of $f$ is an eigenvalue of the matrix $C$ with $Ce_i=e_{i+1}$ for $i<n$ and $Ce_n=-a_0e_1-\cdots-a_{n-1}e_n$.
+  title: Choose the matrix
+- id: s2
+  output: Every eigenvalue $z$ of $C$ satisfies $|z|\le1$ or $|z|\le|a_0|+\cdots+|a_{n-1}|$.
+  title: Read the discs
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is monic with $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Positive/Discs.lean
+  declaration: Arche.Lessons.Positive.Discs.rootBound
+  scope: For a monic polynomial of degree n + 1 the companion characteristic polynomial puts each root in the spectrum.
+    The column disc estimate and triangle inequality give the maximum of one and the sum of the lower coefficient
+    moduli.

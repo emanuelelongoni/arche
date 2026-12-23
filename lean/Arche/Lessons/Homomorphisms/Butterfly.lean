@@ -95,7 +95,7 @@ theorem bodyMeetsWingByChasing (A₀ C V : Subgroup G) (h : C ≤ normalizer A�
     have same : a = x*y⁻¹ := by rw [← e,mul_inv_cancel_right]
     have aC : a ∈ C := same ▸ C.mul_mem hx (C.inv_mem (hv hy))
     rw [← e]
-    exact (bodyBottom A₀ C V).mul_mem (mem_sup_left ⟨ha,aC⟩) (mem_sup_right hy)
+    exact (bodyBottom A₀ C V).mul_mem (Subgroup.mem_sup_left ⟨ha,aC⟩) (Subgroup.mem_sup_right hy)
   · exact le_inf (sup_le inf_le_right hv) (bodyAndWingInclusions A₀ C V hv).2.2.1
 
 theorem wingProductByMoving (A₀ C V : Subgroup G) (h : C ≤ normalizer A₀) (hv : V ≤ C) :
@@ -106,7 +106,7 @@ theorem wingProductByMoving (A₀ C V : Subgroup G) (h : C ≤ normalizer A₀) 
   · rw [(wingTopAndBottomAreProducts A₀ C V h hv).1]
     rintro _ ⟨a,ha,x,hx,rfl⟩
     have na := (Subgroup.mem_set_normalizer_iff.mp (h (C.inv_mem hx)) a).mp ha
-    refine ⟨x,hx,x⁻¹*a*x,mem_sup_left ?_,?_⟩
+    refine ⟨x,hx,x⁻¹*a*x,Subgroup.mem_sup_left ?_,?_⟩
     · change x⁻¹*a*x ∈ (A₀ : Set G)
       simpa only [inv_inv] using na
     · change x*(x⁻¹*a*x) = a*x
@@ -251,7 +251,7 @@ private theorem leftAndRightLiftJoinTop (C L D : Subgroup G) (inc : C ≤ L) (in
   obtain ⟨a,ha,d,hd,eq⟩ := hx
   have same : x = (⟨a,inc ha⟩ : L) * (⟨d,incD hd⟩ : L) := Subtype.ext eq.symm
   rw [same]
-  exact (C.subgroupOf L ⊔ D.subgroupOf L).mul_mem (mem_sup_left ha) (mem_sup_right hd)
+  exact (C.subgroupOf L ⊔ D.subgroupOf L).mul_mem (Subgroup.mem_sup_left ha) (Subgroup.mem_sup_right hd)
 
 private theorem liftedWingOverlapMap (C L D K : Subgroup G) (inc : C ≤ L)
     (meet : C ⊓ D = K) :
@@ -605,15 +605,15 @@ theorem butterflyLeftWingDropsNormalFactor (N C V : Subgroup G) (h : C ≤ norma
     [(wingBottom N V |>.subgroupOf (wingTop N C)).Normal] (a : N) (x : C) :
     let L := wingTop N C
     let L₀ := wingBottom N V
-    let l : L := ⟨(a : G)*(x : G), L.mul_mem (mem_sup_left a.property) (mem_sup_right x.property)⟩
+    let l : L := ⟨(a : G)*(x : G), L.mul_mem (Subgroup.mem_sup_left a.property) (Subgroup.mem_sup_right x.property)⟩
     (l : WingQuotient L L₀) = inclusionThenWingProjection C L L₀ le_sup_right x := by
   intro L L₀ l
-  let y : L := ⟨x,mem_sup_right x.property⟩
+  let y : L := ⟨x,Subgroup.mem_sup_right x.property⟩
   change (l : L ⧸ L₀.subgroupOf L) = (y : L ⧸ L₀.subgroupOf L)
   symm
   apply QuotientGroup.eq.mpr
   change (x : G)⁻¹*((a : G)*(x : G)) ∈ wingBottom N V
-  apply mem_sup_left
+  apply Subgroup.mem_sup_left
   change (x : G)⁻¹*((a : G)*(x : G)) ∈ (N : Set G)
   have conjugated := (Subgroup.mem_set_normalizer_iff.mp (h (C.inv_mem x.property)) a).mp a.property
   simpa only [inv_inv,mul_assoc] using conjugated

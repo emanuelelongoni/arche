@@ -1,0 +1,21 @@
+id: top.dynamics.multiple-recurrence
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Multiple recurrence
+gist: Some point comes back at equal steps several times in a row.
+body: |-
+  Let $X$ be a nonempty compact metric space and $T:X\to X$ a homeomorphism. For every $k\ge1$ and $\varepsilon>0$ there are $x\in X$ and $n\ge1$ with
+  $$d\bigl(T^{in}(x),x\bigr)<\varepsilon\qquad\text{for }i=1,\ldots,k.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.recurrent
+  capability: read
+  reason: Know the case of a single return.
+relations:
+- relation: generalises
+  target: top.dynamics.recurrent
+  reason: One return is the first case.

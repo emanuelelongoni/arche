@@ -1,0 +1,21 @@
+id: nt.primes.reciprocals.comparison
+kind: comparison
+cluster: nt-primes
+status: draft
+title: Counting integers or taking logarithms
+gist: One proof needs nothing but counting, the other says how fast the sum grows.
+body: |-
+  The count of Erdős [[nt.primes.reciprocals.proof-small-prime-factors]] uses whole numbers and one square root. Its facts about primes are that every integer is a square times a product of distinct primes, and that few numbers up to $N$ are multiples of a large $p$. It argues by contradiction. It splits off an unknown finite set of small primes, and so it does not say how many primes are needed to pass a given $C$.
+
+  The proof by the product [[nt.primes.reciprocals.proof-euler-product]] is direct. It needs the exponential function and its logarithm, and it gives a lower bound for the sum over the primes up to every power of $2$. Its method also reaches further. When the primes in a given progression are studied, the harmonic sum is replaced by other sums that have a product over primes, and logarithms are taken in the same way.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.primes.reciprocals.proof-small-prime-factors
+- nt.primes.reciprocals.proof-euler-product
+requires:
+- atom: nt.primes.reciprocals
+  capability: read
+  reason: Know that the reciprocals of the primes have an infinite sum.

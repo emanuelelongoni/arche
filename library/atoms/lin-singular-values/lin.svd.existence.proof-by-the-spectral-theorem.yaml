@@ -1,0 +1,67 @@
+id: lin.svd.existence.proof-by-the-spectral-theorem
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Eigenvectors of A*A
+gist: The matrix A*A measures how lengths change, and its perpendicular eigenvectors stay perpendicular under A.
+body: |-
+  *The idea*
+
+  For the conjugate transpose $A^*$ we have $\langle Ax,Ay\rangle=\langle A^*Ax,y\rangle$. So $A^*A$ contains all information about lengths and angles after applying $A$. Choose the first basis so that this matrix is diagonal.
+
+  *The argument*
+
+  *Step 1.* There is an orthonormal basis $v_1,\ldots,v_n$ of $K^n$ and numbers $\lambda_1\ge\cdots\ge\lambda_n\ge0$ with $\langle Av_i,Av_j\rangle=0$ for $i\ne j$ and $\|Av_i\|^2=\lambda_i$. The matrix $A^*A$ is self-adjoint, and $\langle A^*Ax,x\rangle=\|Ax\|^2\ge0$. So by [[lin.spectral.positive]] and the spectral theorem ([[lin.spectral.real-spectral]] or [[lin.channels.spectral]]) it has an orthonormal basis of eigenvectors $v_i$ with eigenvalues $\lambda_i\ge0$. Order them by size. Then $\langle Av_i,Av_j\rangle=\langle A^*Av_i,v_j\rangle=\lambda_i\langle v_i,v_j\rangle$.
+
+  *Step 2.* With $\sigma_i=\sqrt{\lambda_i}$ there is an orthonormal basis $u_1,\ldots,u_m$ of $K^m$ with the required property. Let $\lambda_1,\ldots,\lambda_r$ be the eigenvalues that are not $0$. For $i\le r$ put $u_i=\sigma_i^{-1}Av_i$. By the first step these are orthonormal vectors in $K^m$, so $r\le m$, and hence $r\le p$. Extend them to an orthonormal basis [[lin.spectral.orthonormal-basis]]. For $i>r$ we have $\|Av_i\|^2=0$, so $Av_i=0$. This agrees with $\sigma_iu_i$ for $r<i\le p$.
+
+  *Step 3.* The rank of $A$ is the number $r$ of nonzero $\sigma_i$. The image of $A$ is spanned by the vectors $Av_i$, that is, by $\sigma_1u_1,\ldots,\sigma_ru_r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.existence
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Know that the eigenvalues of $A^*A$ are not negative.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise $A^*A$ over $\mathbb R$.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Diagonalise $A^*A$ over $\mathbb C$.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Complete the images to an orthonormal basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an orthonormal basis $v_1,\ldots,v_n$ of $K^n$ and numbers $\lambda_1\ge\cdots\ge\lambda_n\ge0$
+    with $\langle Av_i,Av_j\rangle=0$ for $i\ne j$ and $\|Av_i\|^2=\lambda_i$.
+  title: Images of eigenvectors are perpendicular
+- id: s2
+  output: With $\sigma_i=\sqrt{\lambda_i}$ there is an orthonormal basis $u_1,\ldots,u_m$ of $K^m$ with the required
+    property.
+  title: Construct the second basis
+  after:
+  - s1
+- id: s3
+  output: The rank of $A$ is the number $r$ of nonzero $\sigma_i$.
+  title: The rank
+  after:
+  - s2
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/SingularValues/Existence.lean
+  declaration: Arche.Lessons.SingularValues.Existence.spectral
+  scope: Diagonalises the Gram operator, normalises its nonzero image directions, extends the resulting orthonormal
+    family and counts rank by its span. The singular list is zero-padded to the domain dimension and matrixForm
+    gives the matrix identity.

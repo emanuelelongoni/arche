@@ -1,0 +1,53 @@
+id: top.compact.completion-unique.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Extend in both directions
+gist: The identification of the dense parts extends, and the two extensions undo each other.
+body: |-
+  *The idea*
+
+  On the dense part the map is prescribed. Everything else follows by continuity.
+
+  *The argument*
+
+  *Step 1.* There is exactly one continuous $\varphi:Y\to Y'$ with $\varphi i=i'$ and exactly one continuous $\psi:Y'\to Y$ with $\psi i'=i$, and both preserve distances. On $i(X)$ the map $i(x)\mapsto i'(x)$ is well defined and preserves distances. Use [[top.compact.extension]].
+
+  *Step 2.* The map $\varphi$ is bijective. The map $\psi\varphi:Y\to Y$ is continuous and is the identity on the dense set $i(X)$. By the uniqueness in [[top.compact.extension]] it is the identity. The same holds for $\varphi\psi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.completion-unique
+requires:
+- atom: top.compact.extension
+  capability: apply
+  reason: Extend a map from a dense set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one continuous $\varphi:Y\to Y'$ with $\varphi i=i'$ and exactly one continuous $\psi:Y'\to
+    Y$ with $\psi i'=i$, and both preserve distances.
+  title: The two maps
+- id: s2
+  output: The map $\varphi$ is bijective.
+  title: They are inverse to each other
+  after:
+  - s1
+hypotheses:
+- hypothesis: $Y$ and $Y'$ are complete.
+  used_in:
+  - s1
+- hypothesis: The images of $X$ are dense.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/Extension.lean
+  declaration: Arche.Lessons.CompactSpaces.Extension.uniqueCompletion
+  scope: The two dense embeddings extend to continuous isometries in opposite directions. Uniqueness forces both
+    composites to be identities and gives the unique continuous bijective isometry over the original space.

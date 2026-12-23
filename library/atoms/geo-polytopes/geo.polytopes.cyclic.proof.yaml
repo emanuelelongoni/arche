@@ -1,0 +1,40 @@
+id: geo.polytopes.cyclic.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Hyperplanes are polynomials
+gist: A linear function on the curve is a polynomial of degree at most d, and its zeros and signs decide everything.
+body: |-
+  *The idea*
+
+  For an affine function $\ell(x)=c_0+c_1x_1+\cdots+c_dx_d$ we have $\ell(p_i)=q(t_i)$ with the polynomial $q(t)=c_0+c_1t+\cdots+c_dt^d$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A polynomial $q\ne0$ of degree at most $d$ has at most $d$ zeros. So a hyperplane contains at most $d$ of the points. A face except $C$ lies in a hyperplane, and its vertices are at most $d$ points, no $j+2$ of them in an affine subspace of dimension $j$: otherwise one could add other points $p_i$ to get $d+1$ points in a hyperplane.
+
+  *Step 2.* Part (b) holds. For a set $S$ of at most $\frac d2$ indices let $q(t)=-\prod_{i\in S}(t-t_i)^2$. The degree is at most $d$, $q(t_i)=0$ for $i\in S$ and $q(t_i)<0$ otherwise. So the affine function is largest on $C$ exactly on the hull of the $p_i$ with $i\in S$.
+
+  *Step 3.* Part (c) holds. Up to a factor there is only one $q\ne0$ that is $0$ at the $d$ places of $S$, namely $q(t)=\prod_{i\in S}(t-t_i)$. The points of $S$ span a facet exactly if $q$ has the same sign at all other $t_j$. The sign changes at each $t_i$ with $i\in S$. So between $t_j$ and $t_k$ outside there must be an even number of them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.cyclic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No common hyperplane
+- id: s2
+  output: Part (b) holds.
+  title: Small faces
+- id: s3
+  output: Part (c) holds.
+  title: Facets
+  after:
+  - s1

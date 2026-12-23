@@ -1,0 +1,41 @@
+id: x.comb.count.weighted-sum.solution
+kind: solution
+cluster: comb-counting
+status: draft
+title: A committee with a leader
+gist: Count subsets with a marked element by choosing the marked element first.
+body: |-
+  *The answer*
+
+  The sum is $n2^{n-1}$. So a subset has $\frac n2$ elements on average.
+
+  *The argument*
+
+  *Step 1.* There are $n2^{n-1}$ pairs $(S,a)$ of a subset $S\subseteq\{1,\ldots,n\}$ and an element $a\in S$. Choose $a$ first, in $n$ ways. The rest of $S$ is an arbitrary subset of the other $n-1$ elements. If one chooses $S$ first, there are $\binom nk$ sets with $k$ elements and $k$ ways to choose $a$. So the number of pairs is also the sum. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.comb.count.weighted-sum
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Interpret the sum as a number of pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $n2^{n-1}$ pairs $(S,a)$ of a subset $S\subseteq\{1,\ldots,n\}$ and an element $a\in S$.
+  title: Count the pairs
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Counting/Dividers.lean
+  declaration: Arche.Lessons.Counting.Dividers.weighted
+  scope: Count marked subsets by the marked point and by subset size, then divide by the number of subsets for the
+    rational mean.

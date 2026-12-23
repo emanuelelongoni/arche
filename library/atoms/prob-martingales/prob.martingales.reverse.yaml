@@ -1,0 +1,21 @@
+id: prob.martingales.reverse
+kind: statement
+cluster: prob-martingales
+status: draft
+title: Losing information
+gist: If the available information decreases step by step, the estimates of a variable always converge.
+body: Let $\mathcal F_1\supseteq\mathcal F_2\supseteq\cdots$ be $\sigma$-algebras of events with the intersection
+  $\mathcal F_\infty$, and let $X$ be integrable. Then $E(X\mid\mathcal F_n)\to E(X\mid\mathcal F_\infty)$ almost
+  surely and in the mean.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.martingales.conditional
+  capability: read
+  reason: Know conditional expectations and their rules.
+relations:
+- relation: contrasts-with
+  target: prob.martingales.closed
+  reason: There the information increases.

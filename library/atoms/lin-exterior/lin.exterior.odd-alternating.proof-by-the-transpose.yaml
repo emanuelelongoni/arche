@@ -1,0 +1,55 @@
+id: lin.exterior.odd-alternating.proof-by-the-transpose
+kind: proof
+cluster: lin-exterior
+status: draft
+title: The determinant is its own negative
+gist: Transposing changes all signs, and for letters a polynomial that equals its negative is zero.
+body: |-
+  *The idea*
+
+  From $A^{\mathsf T}=-A$ we get $\det A=(-1)^n\det A=-\det A$. This gives only $2\det A=0$. To divide by $2$, compute with letters first.
+
+  *The argument*
+
+  *Step 1.* Let $X$ be the matrix over $\mathbb Z[x_{ij}:i<j]$ with the letter $x_{ij}$ above the diagonal, $-x_{ij}$ in the mirrored place and $0$ on the diagonal; then $\det X=0$. Since $X^{\mathsf T}=-X$ and $n$ is odd, $\det X=\det X^{\mathsf T}=(-1)^n\det X=-\det X$. So $2\det X=0$, and in a ring of polynomials over $\mathbb Z$ this implies $\det X=0$.
+
+  *Step 2.* We have $\det A=0$. The ring homomorphism from $\mathbb Z[x_{ij}]$ to $R$ that sends $x_{ij}$ to $a_{ij}$ sends the entries of $X$ to those of $A$, and $\det X$ to $\det A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.odd-alternating
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Compare a matrix and its transpose.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X$ be the matrix over $\mathbb Z[x_{ij}:i<j]$ with the letter $x_{ij}$ above the diagonal, $-x_{ij}$
+    in the mirrored place and $0$ on the diagonal; then $\det X=0$.
+  title: Matrices of letters
+- id: s2
+  output: We have $\det A=0$.
+  title: Put in the entries
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n$ is odd.
+  used_in:
+  - s1
+- hypothesis: $a_{ji}=-a_{ij}$ for all $i$ and $j$.
+  used_in:
+  - s2
+- hypothesis: The diagonal entries are $0$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Exterior/Alternating.lean
+  declaration: Arche.Lessons.Exterior.Alternating.transposeProof
+  scope: The generic alternating determinant equals its negative and vanishes over integer polynomials, then specializes
+    to the given matrix. Only upper-triangular variables are used in a ring indexed by all pairs.

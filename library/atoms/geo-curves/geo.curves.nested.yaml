@@ -1,0 +1,18 @@
+id: geo.curves.nested
+kind: statement
+cluster: geo-curves
+status: draft
+title: Circles of curvature do not meet
+gist: If the curvature of an arc is increasing, the circles that fit the curve best lie inside each other.
+body: Let $\gamma:[a,b]\to\mathbb R^2$ be parametrised by arc length with three continuous derivatives, with $\kappa(s)>0$
+  and $\kappa'(s)>0$ for all $s$. The *circle of curvature* at $s$ has the radius $\rho(s)=\frac1{\kappa(s)}$ and
+  the centre $c(s)=\gamma(s)+\rho(s)N(s)$. For $s<t$ the circle at $t$ lies in the open disc that is bounded by
+  the circle at $s$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.curvature
+  capability: read
+  reason: Know the curvature of a plane curve.

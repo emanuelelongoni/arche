@@ -1,0 +1,17 @@
+id: comb.partitions.recursion
+kind: statement
+cluster: comb-partitions
+status: draft
+title: A fast recursion for the number of partitions
+gist: The number of partitions of n follows from about the square root of n earlier values.
+body: |-
+  With $p(m)=0$ for $m<0$ we have for $n\ge1$
+  $$p(n)=\sum_{k\ge1}(-1)^{k+1}\Bigl(p\bigl(n-\tfrac{k(3k-1)}2\bigr)+p\bigl(n-\tfrac{k(3k+1)}2\bigr)\Bigr)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\cdots$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.pentagonal
+  capability: read
+  reason: Know the expansion of the product.

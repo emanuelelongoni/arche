@@ -1,0 +1,27 @@
+id: geo.riemann-surfaces.canonical
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: The degree of a form
+gist: The number of zeros minus poles is the same for all forms on a compact surface, and a map changes it by its
+  ramification.
+body: |-
+  For a meromorphic one-form $\omega\ne0$ on a compact Riemann surface $X$ let $\deg\omega$ be the sum of its orders at all points of $X$.
+
+  (a) All nonzero forms on $X$ have the same degree. We call it $k(X)$, if there is a nonzero form.
+
+  (b) $k(\widehat{\mathbb C})=-2$, and $k(\mathbb C/\Lambda)=0$.
+
+  (c) Let $f:X\to Y$ be a holomorphic map of degree $d\ge1$ and let $Y$ have a nonzero form. Then
+  $$k(X)=d\,k(Y)+\sum_{p\in X}(e_p-1).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.form
+  capability: read
+  reason: Know the order of a form at a point.
+- atom: geo.riemann-surfaces.degree
+  capability: read
+  reason: Know ramification indices.

@@ -1,0 +1,57 @@
+id: mod.exact.baer.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Add one element at a time
+gist: A maximal extension is defined everywhere, because one more element needs only a condition on an ideal.
+body: |-
+  *The idea*
+
+  To extend a map from $A'$ to $A'+Rx$ one has to choose the image of $x$. The choice must fit to all multiples of $x$ that lie in $A'$. The numbers $r$ with $rx\in A'$ form an ideal.
+
+  *The argument*
+
+  Let $A\subseteq B$ and let $f:A\to E$ be linear.
+
+  *Step 1.* Among the pairs $(A',f')$ of a submodule $A'$ with $A\subseteq A'\subseteq B$ and an extension $f'$ of $f$ to $A'$ there is a maximal one. Order them by extension. For a chain the union is an upper bound. Use [[grp.order.zorn]].
+
+  *Step 2.* For a maximal pair $A'=B$. Suppose $x\in B$ is not in $A'$. Let $I=\{r\in R:rx\in A'\}$, a left ideal, and let $h(r)=f'(rx)$ for $r\in I$. By assumption $h$ can be extended to a linear map $\hat h:R\to E$. Let $e=\hat h(1)$, so $f'(rx)=re$ for $r\in I$. Define $f''(a+rx)=f'(a)+re$ on $A'+Rx$. If $a+rx=0$, then $r\in I$ and $f'(a)=-f'(rx)=-re$. So $f''$ is well defined. It extends $f'$, against the maximality. $\blacksquare$
+
+  *Remarks*
+
+  For $R=\mathbb Z$ the ideals are $n\mathbb Z$, and the condition says that $E$ is divisible. This is the theorem [[grp.abelian.homomorphisms-into-divisible-extend]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.baer
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Among the pairs $(A',f')$ of a submodule $A'$ with $A\subseteq A'\subseteq B$ and an extension $f'$ of
+    $f$ to $A'$ there is a maximal one.
+  title: A maximal extension
+- id: s2
+  output: For a maximal pair $A'=B$.
+  title: One more element
+  after:
+  - s1
+hypotheses:
+- hypothesis: Maps from ideals can be extended.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ExactSequences/Baer.lean
+  declaration: Arche.Lessons.ExactSequences.Baer.certificate
+  scope: Uses the union of a chain and Zorn, then the coefficient ideal and the value at one to extend over a single
+    new element. Mathlib supplies the partial-map and well-defined adjunction constructions.

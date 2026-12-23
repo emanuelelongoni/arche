@@ -1,0 +1,66 @@
+id: set.size.countable-union.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Prime factors as addresses
+gist: Encode two numbers in one, and read a table of lists with one index.
+body: |-
+  *The idea*
+
+  A pair of numbers can be encoded in a single number. So a table with countably many rows can be written as one list.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $(m,n)\mapsto2^m3^n$ is injective, because the factorisation into primes is unique. So $\mathbb N\times\mathbb N$ has the size of a subset of $\mathbb N$. For $\mathbb N^k$ use induction.
+
+  *Step 2.* Part (b) holds. We may leave out empty sets, and assume that there are any others. Let $X_0,X_1,\ldots$ be the sets, where a set may be repeated. For each $m$ choose a surjective map $f_m:\mathbb N\to X_m$. Then $(m,n)\mapsto f_m(n)$ is a surjective map from $\mathbb N\times\mathbb N$ to the union.
+
+  *Step 3.* Part (c) holds. The sequences of length $k$ form a countable set by (a), and the set of all finite sequences is the union of these sets over $k\ge0$. Every finite subset is the set of terms of a finite sequence.
+
+  *Step 4.* Part (d) holds. The set $\mathbb Z$ is the union of $\{0,1,2,\ldots\}$ and $\{-1,-2,\ldots\}$. The set $\mathbb Q$ is the union over $q\ge1$ of the countable sets of fractions $\frac pq$ with $p\in\mathbb Z$. $\blacksquare$
+
+  *Remarks*
+
+  In the second step infinitely many maps $f_m$ are chosen at the same time. This uses the axiom of choice for countably many sets. Without it, one cannot even prove that $\mathbb R$ is not a countable union of countable sets. For $\mathbb Q$ the maps can be written down, and no choice is needed.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.countable-union
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pairs of numbers
+- id: s2
+  output: Part (b) holds.
+  title: Unions
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Finite sequences
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Whole numbers and fractions
+  after:
+  - s2
+hypotheses:
+- hypothesis: There are countably many sets, and each is countable.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/InfiniteSets/Countable.lean
+  declaration: Arche.Lessons.InfiniteSets.Countable.catalogue
+  scope: Prime exponents encode pairs, induction handles powers, and enumerations of nonempty rows cover the union.
+    Lists, finite subsets, signed integers and fractions follow by the stated images and unions, without the remarks
+    on independence from choice.

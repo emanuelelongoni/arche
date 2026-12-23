@@ -1,0 +1,65 @@
+id: cat.adjunction.freyd.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Universal arrows are initial objects
+gist: The arrows from A to objects GB form a category with all limits, and its initial object is the universal arrow.
+body: |-
+  *The idea*
+
+  Fix $A$. Let $\mathcal E$ be the category whose objects are the pairs $(B,f)$ with $f:A\to GB$. An arrow $(B,f)\to(B',f')$ is an arrow $h:B\to B'$ with $G(h)f=f'$. An initial object of $\mathcal E$ is a universal arrow.
+
+  *The argument*
+
+  *Step 1.* If $G$ has a left adjoint, both conditions hold. The first is [[cat.adjunction.limits]]. For the second the single arrow $\eta_A:A\to GFA$ is enough.
+
+  *Step 2.* The category $\mathcal E$ has all small limits. Let $(B_j,f_j)$ be a small diagram in $\mathcal E$, and let $(L,\lambda_j)$ be the limit of the $B_j$ in $\mathcal D$. The $f_j$ are a cone over the diagram $GB_j$. As $GL$ is its limit, there is exactly one $f:A\to GL$ with $G(\lambda_j)f=f_j$. So $(L,f)$ is a cone in $\mathcal E$. If $(B,g)$ is another cone, there is exactly one $h:B\to L$ in $\mathcal D$ that respects the legs. The arrows $G(h)g$ and $f$ have the same compositions with all $G(\lambda_j)$, so they are equal, and $h$ is an arrow in $\mathcal E$.
+
+  *Step 3.* The functor $G$ has a left adjoint. By (b) the set of the objects $(B_i,f_i)$ reaches every object of $\mathcal E$. By [[cat.adjunction.initial]] $\mathcal E$ has an initial object. This holds for all $A$. Use [[cat.adjunction.four-forms]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.freyd
+requires:
+- atom: cat.adjunction.initial
+  capability: apply
+  reason: Find an initial object.
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Build the adjoint from universal arrows.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: Obtain the first condition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ has a left adjoint, both conditions hold.
+  title: The conditions are necessary
+- id: s2
+  output: The category $\mathcal E$ has all small limits.
+  title: Limits in the category of arrows
+- id: s3
+  output: The functor $G$ has a left adjoint.
+  title: The adjoint
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mathcal D$ has all small limits.
+  used_in:
+  - s2
+- hypothesis: $G$ preserves small limits.
+  used_in:
+  - s2
+- hypothesis: The set of arrows $f_i$ exists.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Freyd.lean
+  declaration: Arche.Lessons.Adjunctions.Freyd.criterion
+  scope: The unit supplies a singleton solution set in the forward direction. Conversely the preserved limit lifts
+    to the structured-arrow category, where the solution set gives initiality and hence a left adjoint.

@@ -1,0 +1,17 @@
+id: comb.count.catalan
+kind: statement
+cluster: comb-counting
+status: draft
+title: The Catalan numbers
+gist: Among all sequences of brackets, one in n + 1 is balanced.
+body: |-
+  Let $n\ge0$. A sequence of $n$ opening and $n$ closing brackets is *balanced* if every initial part contains at least as many opening as closing brackets. The number of balanced sequences is
+  $$C_n=\frac1{n+1}\binom{2n}n.$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know the number of sequences with n brackets of each kind.

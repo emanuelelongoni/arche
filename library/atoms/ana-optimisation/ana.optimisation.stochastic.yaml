@@ -1,0 +1,20 @@
+id: ana.optimisation.stochastic
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Descent with random errors
+gist: If only a random estimate of the gradient is known, the mean of all points visited still approaches the minimum.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb R$ be convex with continuous partial derivatives and a minimum $x_*$. Let $x_1$ be fixed with $|x_1-x_*|\le D$, and let $x_{k+1}=x_k-sg_k$ with random vectors $g_k$ on a finite probability space such that for all $k$ the conditional expectation of $g_k$ for given $x_1,\ldots,x_k$ is $\nabla f(x_k)$ and $E(|g_k|^2)\le M^2$, $M>0$. Let $\overline x=\frac1K(x_1+\cdots+x_K)$ and $s=\frac D{M\sqrt K}$, $D>0$. Then
+  $$E(f(\overline x))-f(x_*)\le\frac{DM}{\sqrt K}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.bounds
+  capability: read
+  reason: Know the lower bound for convex functions.
+- atom: prob.finite.expectation
+  capability: read
+  reason: Know expectations.

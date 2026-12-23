@@ -1,0 +1,21 @@
+id: logic.complexity.np-facts
+kind: statement
+cluster: logic-complexity
+status: draft
+title: First facts about NP
+gist: Reductions can be composed, and a fast algorithm for one complete problem gives fast algorithms for all of
+  NP.
+body: |-
+  (a) $\mathbf P\subseteq\mathbf{NP}\subseteq\mathbf{EXP}$.
+
+  (b) If $L\le L'$ and $L'\le L''$, then $L\le L''$. If $L\le L'$ and $L'\in\mathbf P$, then $L\in\mathbf P$.
+
+  (c) If one NP-complete problem is in $\mathbf P$, then $\mathbf P=\mathbf{NP}$. If $L$ is NP-complete, $L'\in\mathbf{NP}$ and $L\le L'$, then $L'$ is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Know NP and reductions.

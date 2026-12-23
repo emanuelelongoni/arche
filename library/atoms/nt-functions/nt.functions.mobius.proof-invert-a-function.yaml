@@ -1,0 +1,64 @@
+id: nt.functions.mobius.proof-invert-a-function
+kind: proof
+cluster: nt-functions
+status: draft
+title: Dividing by the constant function one
+gist: In the ring of arithmetic functions the theorem is the solution of a linear equation.
+body: |-
+  *The idea*
+
+  Summing over divisors is multiplication by the function $\mathbf 1$. The function $\mu$ is its inverse. So $f$ is found from $g$ as an unknown is found in the equation $g=f\cdot u$ with a unit $u$.
+
+  *The argument*
+
+  *Step 1.* Condition (a) says $g=f*\mathbf 1$, and condition (b) says $f=g*\mu$. Both are the definition of convolution [[nt.functions.arithmetic-function]]. In (b) the divisor $d$ belongs to $g$ and $\frac nd$ to $\mu$.
+
+  *Step 2.* If $g=f*\mathbf 1$, then $f=g*\mu$. By [[nt.functions.convolution]] convolution is associative and commutative with identity $\varepsilon$, and $\mathbf 1*\mu=\varepsilon$ by [[nt.functions.mobius-sum]]. So
+  $$g*\mu=(f*\mathbf 1)*\mu=f*(\mathbf 1*\mu)=f*\varepsilon=f.$$
+
+  *Step 3.* If $f=g*\mu$, then $g=f*\mathbf 1$. In the same way $f*\mathbf 1=g*(\mu*\mathbf 1)=g*\varepsilon=g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.mobius
+requires:
+- atom: nt.functions.arithmetic-function
+  capability: apply
+  reason: Rewrite a sum over divisors as a convolution.
+- atom: nt.functions.convolution
+  capability: apply
+  reason: Calculate with associativity and the identity $\varepsilon$.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Know that $\mu$ is the inverse of $\mathbf 1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Condition (a) says $g=f*\mathbf 1$, and condition (b) says $f=g*\mu$.
+  title: Translate both conditions
+- id: s2
+  output: If $g=f*\mathbf 1$, then $f=g*\mu$.
+  title: The first condition gives the second
+  after:
+  - s1
+- id: s3
+  output: If $f=g*\mu$, then $g=f*\mathbf 1$.
+  title: The second condition gives the first
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/MoebiusSum.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.MoebiusSum.viaRing
+  scope: Both positive-index identities are rewritten as convolutions and inverted using associativity and the paired
+    divisor sum. Arithmetic functions are extended by zero at zero.

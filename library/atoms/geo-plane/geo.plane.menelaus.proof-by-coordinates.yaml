@@ -1,0 +1,50 @@
+id: geo.plane.menelaus.proof-by-coordinates
+kind: proof
+cluster: geo-plane
+status: draft
+title: One determinant
+gist: In coordinates that belong to the triangle, being on one line is the vanishing of a determinant with six entries.
+body: |-
+  *The idea*
+
+  Every point of the plane is $\alpha A+\beta B+\gamma C$ with unique numbers of sum $1$. In these coordinates all three points on the sides have a zero.
+
+  *The argument*
+
+  *Step 1.* Three points $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ lie on one line if and only if the determinant of the rows $(\alpha_i,\beta_i,\gamma_i)$ is $0$. The points lie on one line exactly if there are $\lambda_1,\lambda_2,\lambda_3$, not all $0$, with $\sum\lambda_i=0$ and $\sum\lambda_iP_i=0$. Because $A,B,C$ are not on one line, this means $\sum\lambda_i(\alpha_i,\beta_i,\gamma_i)=0$. Such a relation between the rows implies $\sum\lambda_i=0$, if one adds the three columns.
+
+  *Step 2.* The claim holds. The determinant is
+  $$\det\begin{pmatrix}0&1-x&x\\y&0&1-y\\1-z&z&0\end{pmatrix}=(1-x)(1-y)(1-z)+xyz.$$
+  It is $0$ exactly if the product of the ratios is $-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.menelaus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Three points $P_i=\alpha_iA+\beta_iB+\gamma_iC$ with $\alpha_i+\beta_i+\gamma_i=1$ lie on one line if
+    and only if the determinant of the rows $(\alpha_i,\beta_i,\gamma_i)$ is $0$.
+  title: Collinear points
+- id: s2
+  output: The claim holds.
+  title: The determinant
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A,B,C$ do not lie on one line.
+  used_in:
+  - s1
+- hypothesis: $x,y,z$ are different from $0$ and $1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneGeometry/Menelaus.lean
+  declaration: Arche.Lessons.PlaneGeometry.Menelaus.coordinates
+  scope: In the affine frame ABC, collinearity is a nontrivial affine dependence. Adding the columns identifies
+    it with a row relation, and expanding the determinant gives the ratio criterion over any field.

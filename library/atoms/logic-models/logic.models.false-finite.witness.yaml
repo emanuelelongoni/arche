@@ -1,0 +1,33 @@
+id: logic.models.false-finite.witness
+kind: witness
+cluster: logic-models
+status: draft
+title: Arbitrarily large finite models give an infinite one
+gist: Add sentences that ask for more and more elements, and compactness produces an infinite model.
+body: |-
+  Suppose that $T$ exists. For $n\ge1$ let $\lambda_n$ be the sentence "there are at least $n$ different elements": $\exists x_1\cdots\exists x_n\bigwedge_{i<j}\neg(x_i=x_j)$. Every finite subset of $T\cup\{\lambda_1,\lambda_2,\ldots\}$ has a model, a cyclic group of large finite order. By [[logic.models.compactness]] the whole set has a model. It is a model of $T$ and infinite, a contradiction.
+
+  *What is true*
+
+  For each number $n$ there is a sentence that is true exactly in the structures with $n$ elements. The infinite groups are the models of the group axioms together with all $\lambda_n$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+refutes: logic.models.false-finite
+requires:
+- atom: logic.models.false-finite
+  capability: read
+  reason: Test the claim with additional sentences.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find a model with infinitely many elements.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/FalseFinite.lean
+  declaration: Arche.Lessons.TruthInStructures.FalseFinite.obstruction
+  scope: Cyclic groups satisfy finite fragments of the size requirements, so any theory true in all finite groups
+    has an infinite model. The companion results give exact finite sizes and select the infinite models of any group
+    axioms.

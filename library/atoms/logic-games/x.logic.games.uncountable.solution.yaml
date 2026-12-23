@@ -1,0 +1,39 @@
+id: x.logic.games.uncountable.solution
+kind: solution
+cluster: logic-games
+status: draft
+title: Exclude one number in each move
+gist: The second player can exclude the n-th element of the set in the n-th move.
+body: |-
+  *The answer*
+
+  In the $n$-th move the second player excludes the $n$-th number of $A$.
+
+  *The argument*
+
+  *Step 1.* If $A=\{s_1,s_2,\ldots\}$, the second player has a winning strategy. After $a_n$ is chosen, let $b_n=s_n$ if $a_n<s_n<b_{n-1}$, and otherwise any number in between. The limit $x$ of the $a_n$ satisfies $a_n<x<b_n$ for all $n$, since the $b_n$ decrease strictly. In the first case $x<s_n$, and otherwise $s_n\le a_n$ or $s_n\ge b_{n-1}$. So $x\ne s_n$ for all $n$.
+
+  *Step 2.* The interval is not countable. For $A=[0,1]$ the first player always wins, so the second player has no winning strategy. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.games.uncountable
+requires:
+- atom: logic.games.banach-mazur
+  capability: read
+  reason: Compare the strategy for meagre sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A=\{s_1,s_2,\ldots\}$, the second player has a winning strategy.
+  title: The strategy
+- id: s2
+  output: The interval is not countable.
+  title: The conclusion
+  after:
+  - s1

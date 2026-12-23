@@ -1,0 +1,61 @@
+id: nt.primes.infinite.proof-product-plus-one
+kind: proof
+cluster: nt-primes
+status: draft
+title: A product plus one
+gist: One more than a multiple of every listed prime is a multiple of none of them.
+body: |-
+  *The idea*
+
+  Two neighbouring integers have no common divisor greater than $1$. So the number that follows a common multiple of all listed primes can only have prime divisors that are not listed.
+
+  *The argument*
+
+  Let $p_1,\ldots,p_k$ be a finite list of primes, with $k\ge0$. Put $N=p_1p_2\cdots p_k+1$. For $k=0$ the product is $1$ and $N=2$.
+
+  *Step 1.* The number $N$ has a prime divisor $q$. The product of the listed primes is at least $1$, so $N\ge2$, and [[nt.primes.prime-divisor]] applies.
+
+  *Step 2.* The prime $q$ is not in the list. If $q$ were equal to some $p_i$, it would divide both $N$ and the product $p_1\cdots p_k$. It would then divide their difference $1$, which is impossible for a number greater than $1$. $\blacksquare$
+
+  *Remarks*
+
+  The list need not consist of the first primes, and $N$ need not be prime. The proof never supposes that the list contains all primes. It takes a list and returns a new prime.
+
+  Every common multiple of the listed primes can take the place of the product. The factorial $n!$ is a multiple of all primes up to $n$, so each prime divisor of $n!+1$ is greater than $n$. This is the same proof with another number.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime that divides the new number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $N$ has a prime divisor $q$.
+  title: The new number has a prime divisor
+- id: s2
+  output: The prime $q$ is not in the list.
+  title: This prime is not in the list
+  after:
+  - s1
+hypotheses:
+- hypothesis: The list is finite.
+  used_in:
+  - s1
+- hypothesis: The members of the list are prime.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Primes/Elementary.lean
+  declaration: Arche.Lessons.Primes.Elementary.productPlusOne
+  scope: For any prime list, including the empty list, a prime divisor of its product plus one cannot divide the
+    product. This proves infinitude without the optional factorial variant.

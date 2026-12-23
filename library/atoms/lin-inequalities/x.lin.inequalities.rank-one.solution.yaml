@@ -1,0 +1,42 @@
+id: x.lin.inequalities.rank-one.solution
+kind: solution
+cluster: lin-inequalities
+status: draft
+title: The second eigenvalue of vv* is zero
+gist: A matrix of rank one has only one eigenvalue different from zero, so both bounds are immediate.
+body: |-
+  *The answer*
+
+  Use Weyl's inequalities with the eigenvalues $|v|^2,0,\ldots,0$ of $vv^*$.
+
+  *The argument*
+
+  *Step 1.* $\lambda_k(B)\ge\lambda_k(A)$ for all $k$. As $vv^*\ge0$, this is (c) of [[lin.inequalities.weyl]].
+
+  *Step 2.* $\lambda_{k+1}(B)\le\lambda_k(A)$ for $k<n$. If $n\ge2$, then $\lambda_2(vv^*)=0$. Use (a) of [[lin.inequalities.weyl]] with $i=k$ and $j=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.lin.inequalities.rank-one
+requires:
+- atom: lin.inequalities.weyl
+  capability: apply
+  reason: Choose the indices.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\lambda_k(B)\ge\lambda_k(A)$ for all $k$.
+  title: From below
+- id: s2
+  output: $\lambda_{k+1}(B)\le\lambda_k(A)$ for $k<n$.
+  title: From above
+lean:
+  path: lean/Arche/Lessons/Inequalities/RankOne.lean
+  declaration: Arche.Lessons.Inequalities.RankOne.interlace
+  scope: Weyl monotonicity and the upper bound at the second eigenvalue give every adjacent inequality. Rank, positivity
+    and trace give the update spectrum including the zero vector.

@@ -1,0 +1,27 @@
+id: ana.optimisation.conjugate
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Conjugate gradients
+gist: For a quadratic function one can choose directions that do not disturb each other, and then the minimum is
+  reached after finitely many steps.
+body: |-
+  Let $A$ be a symmetric real $n$ by $n$ matrix whose eigenvalues lie in $[m,L]$ with $0<m<L$. Let $b\in\mathbb R^n$ and $Ax_*=b$. Put $\langle x,y\rangle_A=\langle x,Ay\rangle$ and $|x|_A=\sqrt{\langle x,x\rangle_A}$. Then $x_*$ is the minimum of $f(x)=\frac12\langle x,Ax\rangle-\langle b,x\rangle$, and $f(x)-f(x_*)=\frac12|x-x_*|_A^2$.
+
+  Let $x_0=0$, $r_0=p_0=b$, and as long as $r_k\ne0$
+  $$x_{k+1}=x_k+\alpha_kp_k,\quad r_{k+1}=r_k-\alpha_kAp_k,\quad p_{k+1}=r_{k+1}+\beta_kp_k,\qquad\alpha_k=\frac{|r_k|^2}{\langle p_k,Ap_k\rangle},\ \beta_k=\frac{|r_{k+1}|^2}{|r_k|^2}.$$
+
+  (a) $x_k$ is the point of $\mathcal K_k=\operatorname{span}(b,Ab,\ldots,A^{k-1}b)$ with the least value of $f$. For some $k\le n$ we have $x_k=x_*$.
+
+  (b) $|x_k-x_*|_A\le2\Bigl(\dfrac{\sqrt L-\sqrt m}{\sqrt L+\sqrt m}\Bigr)^k|x_*|_A$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.gradient
+  capability: read
+  reason: Compare gradient descent.
+- atom: ana.approx.chebyshev
+  capability: read
+  reason: Know Chebyshev's polynomials.

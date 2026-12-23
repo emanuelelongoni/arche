@@ -1,0 +1,24 @@
+id: cat.simplicial.dold-kan
+kind: statement
+cluster: cat-simplicial
+status: draft
+title: Simplicial abelian groups are chain complexes
+gist: A simplicial abelian group contains the same information as a much smaller sequence of groups with one boundary
+  map.
+body: |-
+  For a simplicial abelian group $A$ let $N_n(A)=\{x\in A_n:d_0x=\cdots=d_{n-1}x=0\}$ and $\partial=d_n:N_n(A)\to N_{n-1}(A)$.
+
+  (a) $\partial\partial=0$, and each $x\in A_n$ can be written in exactly one way as $\sum_\eta\eta^*x_\eta$, where $\eta$ runs over the surjective maps $[n]\to[m]$ in $\Delta$ for all $m\le n$, and $x_\eta\in N_m(A)$.
+
+  (b) (Dold, Kan) The functor $N$ is an equivalence between the category of the simplicial abelian groups and the category of the sequences $\cdots\to C_2\to C_1\to C_0$ of abelian groups with $\partial\partial=0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.groups
+  capability: read
+  reason: Know simplicial groups.
+- atom: cat.adjunction.equivalence
+  capability: read
+  reason: Know equivalences of categories.

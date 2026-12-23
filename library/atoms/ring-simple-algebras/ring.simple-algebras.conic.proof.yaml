@@ -1,0 +1,43 @@
+id: ring.simple-algebras.conic.proof
+kind: proof
+cluster: ring-simple-algebras
+status: draft
+title: A nilpotent element
+gist: A point of the conic gives an element of norm zero, and a matrix with square zero gives a point of the conic.
+body: |-
+  *The idea*
+
+  For $q=z+xi+yj$ the norm is $N(q)=z^2-ax^2-by^2$.
+
+  *The argument*
+
+  *Step 1.* If the equation has a solution, the algebra is $M_2(K)$. The element $q=z+xi+yj\ne0$ has the norm $0$. Use [[geo.quaternions.general]].
+
+  *Step 2.* If the algebra is $M_2(K)$, the equation has a solution. There is $q\ne0$ with $q^2=0$. Let $q=t+yi+zj+wij$ and $q_0=q-t$. Then $q_0^2=ay^2+bz^2-abw^2=:s\in K$, and $0=q^2=t^2+s+2tq_0$. If $t\ne0$, then $q_0\in K$, so $q_0=0$ and $q^2=t^2\ne0$, a contradiction. So $t=0$, $(y,z,w)\ne0$ and $abw^2=ay^2+bz^2$. Multiply by $ab$ and get $a(bz)^2+b(ay)^2=(abw)^2$. $\blacksquare$
+
+  *Remarks*
+
+  For $K=\mathbb Q_v$ this says that the Hilbert symbol $(a,b)_v$ is $1$ exactly if the quaternion algebra over $\mathbb Q_v$ is a matrix algebra.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ring.simple-algebras.conic
+requires:
+- atom: geo.quaternions.general
+  capability: apply
+  reason: Translate matrix algebras into zeros of the norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the equation has a solution, the algebra is $M_2(K)$.
+  title: From points to matrices
+- id: s2
+  output: If the algebra is $M_2(K)$, the equation has a solution.
+  title: From matrices to points

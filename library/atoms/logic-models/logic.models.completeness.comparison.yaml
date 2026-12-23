@@ -1,0 +1,21 @@
+id: logic.models.completeness.comparison
+kind: comparison
+cluster: logic-models
+status: draft
+title: A counterexample or a derivation
+gist: One proof constructs a valuation from an underivable formula, and the other one a derivation from a true formula.
+body: |-
+  The proof by maximal sets [[logic.models.completeness.proof-by-maximal-sets]] shows that something exists without showing how to find it. In return it holds for infinite sets of premises, and it is the pattern for the completeness of the logic with quantifiers.
+
+  The proof by truth tables [[logic.models.completeness.proof-by-truth-tables]] is a procedure. For a given tautology it writes down a derivation. The length of this derivation grows like $2^n$ with the number of variables. It is not known whether there is always a much shorter one in some calculus.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- logic.models.completeness.proof-by-maximal-sets
+- logic.models.completeness.proof-by-truth-tables
+requires:
+- atom: logic.models.completeness
+  capability: read
+  reason: Know that truth and derivability agree.

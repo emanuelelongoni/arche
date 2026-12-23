@@ -1,0 +1,33 @@
+id: top.loops.product.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Coordinate by coordinate
+gist: A map into a product is continuous exactly if its coordinates are, and this holds for loops and for homotopies.
+body: |-
+  *The idea*
+
+  Everything can be done in each coordinate separately.
+
+  *The argument*
+
+  *Step 1.* The map is a bijective homomorphism. It is a homomorphism, because $p_*$ and $q_*$ are. Loops $\alpha$ in $X$ and $\beta$ in $Y$ form a loop $s\mapsto(\alpha(s),\beta(s))$, so the map is surjective. If two loops in $X\times Y$ have homotopic coordinates, the two homotopies together form a homotopy in $X\times Y$. So the map is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.product
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map is a bijective homomorphism.
+  title: A bijective homomorphism
+lean:
+  path: lean/Arche/Lessons/Loops/Product.lean
+  declaration: Arche.Lessons.Loops.Product.product
+  scope: The pair of projection homomorphisms is bijective by pairing representative loops and pairing the coordinate
+    homotopies.

@@ -1,0 +1,60 @@
+id: ana.deriv.sign.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: One point between any two
+gist: The difference of two values has the sign of a derivative in between.
+body: |-
+  *The idea*
+
+  A single derivative says nothing about values at a distance. The mean value theorem connects two distant points with one point in between.
+
+  *The argument*
+
+  *Step 1.* The three implications from $f'$ to $f$ hold. For $x<y$ in $I$ there is $z$ with $x<z<y$ and $f(y)-f(x)=f'(z)(y-x)$ by [[ana.deriv.mean-value]]. The point $z$ is an inner point of $I$. So the difference is $0$, at least $0$ or positive in the three cases.
+
+  *Step 2.* If $f(x)\le f(y)$ for all $x<y$, then $f'(x)\ge0$ at all inner points. All difference quotients are at least $0$, and so is their limit. $\blacksquare$
+
+  *Remarks*
+
+  The domain has to be an interval. The function that is $0$ on $(0,1)$ and $1$ on $(2,3)$ has the derivative $0$ everywhere but is not constant. In (c) the converse fails: $x^3$ increases strictly and has the derivative $0$ at $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.sign
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Write the difference of two values with a derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The three implications from $f'$ to $f$ hold.
+  title: From the derivative to the function
+- id: s2
+  output: If $f(x)\le f(y)$ for all $x<y$, then $f'(x)\ge0$ at all inner points.
+  title: From the function to the derivative
+hypotheses:
+- hypothesis: $I$ is an interval.
+  used_in:
+  - s1
+- hypothesis: $f$ is continuous on $I$.
+  used_in:
+  - s1
+- hypothesis: $f$ is differentiable at the inner points of $I$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/Sign.lean
+  declaration: Arche.Lessons.Derivatives.Sign.sign
+  scope: The cited real mean value theorem gives all three forward implications on an arbitrary interval, and slopeSign
+    passes nonnegative quotients to the limit for the converse. The gap and cube theorems cover the examples in
+    the remarks.

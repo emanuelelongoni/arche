@@ -1,0 +1,20 @@
+id: comb.ramsey.hindman
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: Hindman's theorem
+gist: However the numbers are coloured, there is an infinite sequence all of whose finite sums have one colour.
+body: Let the positive integers be coloured with finitely many colours. There are positive integers $x_1<x_2<x_3<\cdots$
+  such that all sums $\sum_{i\in F}x_i$ over nonempty finite sets $F$ of indices have the same colour.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.schur
+  capability: read
+  reason: Know the theorem for two numbers and their sum.
+relations:
+- relation: generalises
+  target: comb.ramsey.schur
+  reason: It finds infinitely many numbers with all their sums.

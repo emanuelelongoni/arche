@@ -1,0 +1,31 @@
+id: ring.comm.false-closed.witness
+kind: witness
+cluster: ring-commutative
+status: draft
+title: Polynomials without a linear term
+gist: The variable is a quotient of its cube and its square and a root of a monic equation, but it is missing in
+  the ring.
+body: |-
+  Let $K$ be a field and $A\subseteq K[t]$ the set of all polynomials in which the coefficient of $t$ is $0$. This is a ring: in a product the coefficient of $t$ is the sum of two products that both contain a coefficient of $t$. It contains $t^2$ and $t^3$. So $t=\frac{t^3}{t^2}$ is in its field of fractions. It satisfies $X^2-t^2=0$, a monic equation with coefficients in $A$. But $t\notin A$.
+
+  *What is true*
+
+  Domains with unique factorisation are integrally closed [[ring.comm.ufd-closed]]. So $A$ does not have unique factorisation: $t^6=(t^2)^3=(t^3)^2$ are two different factorisations into irreducible elements. Geometrically $A\cong K[x,y]/(y^2-x^3)$ belongs to the curve $y^2=x^3$, which has a cusp.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.comm.false-closed
+requires:
+- atom: ring.comm.false-closed
+  capability: read
+  reason: Test the claim on a small ring of polynomials.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FalseClosed.lean
+  declaration: Arche.Lessons.CommutativeRings.FalseClosed.certificate
+  scope: The quotient of the cubic by the square in the fraction field satisfies the quadratic but cannot come from
+    the subring with zero linear coefficient. The companion theorem factorizations proves both irreducible decompositions,
+    omitting the geometric interpretation.

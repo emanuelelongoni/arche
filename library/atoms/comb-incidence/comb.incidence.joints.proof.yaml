@@ -1,0 +1,48 @@
+id: comb.incidence.joints.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: A polynomial of smallest degree
+gist: If each line had many joints, a polynomial of smallest degree that vanishes on the joints would have vanishing
+  derivatives.
+body: |-
+  *The idea*
+
+  A polynomial that vanishes at all joints and has a small degree must vanish on each line that contains many joints. At a joint it then vanishes in three independent directions.
+
+  *The argument*
+
+  We may enlarge $F$. So let $F$ be algebraically closed.
+
+  *Step 1.* If there are $J\ge1$ joints, some line of $\mathcal L$ contains at most $2J^{1/3}$ of them. Let $d$ be the integer with $d\le(6J)^{1/3}<d+1$. The polynomials in three variables of degree at most $d$ form a space of dimension $\binom{d+3}3>\frac{(d+1)^3}6>J$. So there is a polynomial $f\ne0$ of degree at most $d$ that vanishes at all joints. Take one of the smallest possible degree. Suppose that each line contains more than $d$ joints. Then $f$ vanishes on each line, because its restriction to a line has degree at most $d$ and more than $d$ zeros. Let $a$ be a joint. The derivative of $f$ at $a$ is $0$ in three independent directions. So the three partial derivatives of $f$ vanish at all joints. Their degrees are smaller than that of $f$, so they are $0$. In characteristic $0$ this means that $f$ is a constant different from $0$, which does not vanish at a joint. In characteristic $p$ only exponents divisible by $p$ occur in $f$. As $F$ is algebraically closed, each coefficient is a $p$-th power, and so $f=g^p$ for a polynomial $g$. Then $g$ vanishes at all joints and has a smaller degree, a contradiction. So some line contains at most $d\le(6J)^{1/3}<2J^{1/3}$ joints.
+
+  *Step 2.* The bound holds. Remove such a line. At most $2J^{1/3}$ joints are lost. Let $J'\le J$ be the number of the joints of the other lines. If $J'=0$, we stop. Otherwise by the first step one of them contains at most $2J'^{1/3}\le2J^{1/3}$ of these. After at most $L$ removals no joints are left. So $J\le2LJ^{1/3}$, and for $J\ge1$ this gives $J^{2/3}\le2L$. For $J=0$ there is nothing to show. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.joints
+requires:
+- atom: comb.algebraic.kakeya.proof
+  capability: read
+  reason: Know how a polynomial is found by counting conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are $J\ge1$ joints, some line of $\mathcal L$ contains at most $2J^{1/3}$ of them.
+  title: A line with few joints
+- id: s2
+  output: The bound holds.
+  title: Remove lines
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Incidence/Joints.lean
+  declaration: Arche.Lessons.Incidence.Joints.jointsBound
+  scope: For affine parametrisations over any field, interpolation over the algebraic closure, line restriction,
+    vanishing partials and characteristic-dependent descent give a sparse line. Removal bounds every finite subset
+    of joints and hence proves finiteness and the stated bound.

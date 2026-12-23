@@ -1,0 +1,94 @@
+id: nt.functions.irreducible-count.proof-factor-one-polynomial
+kind: proof
+cluster: nt-functions
+status: draft
+title: One polynomial that contains them all
+gist: The irreducible polynomials whose degree divides n are exactly the factors of a single polynomial, each occurring
+  once.
+body: |-
+  *The idea*
+
+  The polynomial $G=X^{q^n}-X$ is satisfied by the elements of every field with $q^d$ elements if $d$ divides $n$. A root of an irreducible polynomial of degree $d$ generates such a field. So this one polynomial collects all irreducible polynomials whose degree divides $n$, and its degree counts them.
+
+  *The argument*
+
+  Let $P\in F[X]$ be monic and irreducible of degree $d$. The quotient $E=F[X]/(P)$ is a field in which the class $x$ of $X$ is a root of $P$ [[ring.splitting.quotient]]. Its elements are the classes of the polynomials of degree less than $d$, so it has $q^d$ elements. A polynomial $g\in F[X]$ satisfies $g(x)=0$ exactly if $P$ divides $g$. Put $G=X^{q^n}-X$.
+
+  *Step 1.* If $d$ divides $n$, then $P$ divides $G$. By [[fld.finite.quoted-power-identity]], applied to the field $E$, we have $x^{q^d}=x$. Applying this $\frac nd$ times gives $x^{q^n}=x$. So $G(x)=0$.
+
+  *Step 2.* If $P$ divides $G$, then $d$ divides $n$. Now $x^{q^n}=x$. Raising to the $q$-th power respects products. It respects sums in $E$, because $q$ is a power of the characteristic $p$ and $(a+b)^p=a^p+b^p$: the other binomial coefficients are divisible by $p$. It fixes the elements of $F$ by [[fld.finite.quoted-power-identity]]. Every $y\in E$ is $g(x)$ for some $g\in F[X]$, so $y^{q^n}=g(x^{q^n})=g(x)=y$. Write $n=dk+r$ with $0\le r<d$. Since $y^{q^d}=y$, we get $y=y^{q^n}=y^{q^r}$ for all $y\in E$. If $r\ge1$, then the nonzero polynomial $X^{q^r}-X$ of degree $q^r$ would have $q^d>q^r$ roots in $E$, against [[ring.poly.root-bound]]. So $r=0$.
+
+  *Step 3.* The square of $P$ does not divide $G$. If $G=P^2A$, then the derivative $G'=2PP'A+P^2A'$ would be divisible by $P$. The number $q$ is $0$ in $F$, because adding an element $q$ times to itself gives $0$ in a group with $q$ elements. So $G'=q^nX^{q^n-1}-1=-1$, which $P$ does not divide.
+
+  *Step 4.* Formula (a) holds. The monic polynomial $G$ is a product of monic irreducible polynomials in one way [[ring.content.inheritance]]. By the first three steps the factors are all monic irreducible polynomials whose degree divides $n$, each once. The degree of $G$ is $q^n$, and the degrees of the factors add up to $\sum_{d\mid n}d\,N_d$.
+
+  *Step 5.* Formula (b) holds. By (a) the function $n\mapsto q^n$ is the divisor sum of the function $n\mapsto nN_n$. Möbius inversion [[nt.functions.mobius]] gives $nN_n=\sum_{d\mid n}\mu(d)q^{n/d}$. Divide by $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.irreducible-count
+requires:
+- atom: nt.functions.irreducible-count
+  capability: read
+  reason: Know the numbers $N_d$ and the two formulas.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Solve the divisor sum in (a) for $N_n$.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Adjoin a root of an irreducible polynomial.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Know that each element of a field with $r$ elements is its own $r$-th power.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Bound the number of roots by the degree.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Factorise polynomials over $F$ in one way.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $d$ divides $n$, then $P$ divides $G$.
+  title: Factors whose degree divides n
+- id: s2
+  output: If $P$ divides $G$, then $d$ divides $n$.
+  title: No other irreducible factors
+- id: s3
+  output: The square of $P$ does not divide $G$.
+  title: No factor occurs twice
+- id: s4
+  output: Formula (a) holds.
+  title: Compare degrees
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Formula (b) holds.
+  title: Invert the sum
+  after:
+  - s4
+hypotheses:
+- hypothesis: $F$ is finite with $q$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ArithmeticFunctions/IrreducibleFactor.lean
+  declaration: Arche.Lessons.ArithmeticFunctions.IrreducibleFactor.formula
+  scope: The quotient field, Frobenius and the root bound give the divisibility criterion, and differentiation excludes
+    repeated factors. Summing degrees and applying Möbius inversion gives the divisor identity and both integer
+    and rational formulas.

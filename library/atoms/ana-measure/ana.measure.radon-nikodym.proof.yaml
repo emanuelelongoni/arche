@@ -1,0 +1,74 @@
+id: ana.measure.radon-nikodym.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Von Neumann's use of a Hilbert space
+gist: The integral with respect to one measure is a functional on the functions that are square-integrable for the
+  sum of both.
+body: |-
+  *The idea*
+
+  Suppose that $\nu$ has the density $h$ with respect to $\mu$. Then it has the density $u=\frac h{1+h}$ with respect to $\mu+\nu$. This one is easier to find, because it lies between $0$ and $1$.
+
+  *The argument*
+
+  Let $\lambda=\mu+\nu$.
+
+  *Step 1.* There is $u\in L^2(\lambda)$ with $\int g\,d\nu=\int gu\,d\lambda$ for all $g\in L^2(\lambda)$. By the Cauchy–Schwarz inequality $\left|\int g\,d\nu\right|\le\int|g|\,d\lambda\le\sqrt{\lambda(X)}\,\|g\|_2$. So $g\mapsto\int g\,d\nu$ is a continuous linear function on the real Hilbert space $L^2(\lambda)$. Use [[ana.measure.riesz]].
+
+  *Step 2.* We may choose $u$ with $0\le u<1$. For $A=\{u<0\}$ we get $0\le\nu(A)=\int_Au\,d\lambda$, so $\lambda(A)=0$. For $A=\{u\ge1\}$ we get $\nu(A)=\int_Au\,d\lambda\ge\lambda(A)=\mu(A)+\nu(A)$, so $\mu(A)=0$. By assumption $\nu(A)=0$, so $\lambda(A)=0$. Change $u$ to $0$ on these sets.
+
+  *Step 3.* The function $h=\frac u{1-u}$ has the desired property. The equation of the first step says $\int g(1-u)\,d\nu=\int gu\,d\mu$. Insert $g=(1+u+\cdots+u^n)1_A$:
+  $$\int_A(1-u^{n+1})\,d\nu=\int_A(u+u^2+\cdots+u^{n+1})\,d\mu.$$
+  Both integrands increase, to $1$ and to $\frac u{1-u}$. By [[ana.measure.monotone]] $\nu(A)=\int_Ah\,d\mu$.
+
+  *Step 4.* The density is unique almost everywhere. If $h$ and $k$ are densities, let $A=\{h>k\}$. Both have the finite integral $\nu(A)$ over $A$, so $\int_A(h-k)\,d\mu=0$, and $\mu(A)=0$. Exchange $h$ and $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ana.measure.radon-nikodym
+requires:
+- atom: ana.measure.riesz
+  capability: apply
+  reason: Represent a functional by a function.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Sum a geometric series under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $u\in L^2(\lambda)$ with $\int g\,d\nu=\int gu\,d\lambda$ for all $g\in L^2(\lambda)$.
+  title: The functional
+- id: s2
+  output: We may choose $u$ with $0\le u<1$.
+  title: The values of u
+  after:
+  - s1
+- id: s3
+  output: The function $h=\frac u{1-u}$ has the desired property.
+  title: The density
+  after:
+  - s2
+- id: s4
+  output: The density is unique almost everywhere.
+  title: Uniqueness
+hypotheses:
+- hypothesis: Sets with $\mu(A)=0$ have $\nu(A)=0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The measures are finite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/RadonNikodym.lean
+  declaration: Arche.Lessons.MeasureTheory.RadonNikodym.density
+  scope: For finite measures, Cauchy–Schwarz and Riesz on the sum measure give a representative which indicator
+    tests and absolute continuity put in [0,1) after null-set modification. Geometric tests and monotone convergence
+    give the nonnegative real density u/(1−u), and integrating the difference on both strict comparison sets proves
+    almost-everywhere uniqueness.

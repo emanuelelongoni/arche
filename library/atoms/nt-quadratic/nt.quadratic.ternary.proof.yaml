@@ -1,0 +1,46 @@
+id: nt.quadratic.ternary.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Make the coefficients smaller
+gist: A square root modulo one coefficient replaces this coefficient by one that is much smaller.
+body: |-
+  *The idea*
+
+  If $a$ is a square modulo $b$, then $t^2-a=bb'$ with a small $b'$, and $bb'$ is a norm. So $b$ may be replaced by $b'$.
+
+  *The argument*
+
+  *Step 1.* If $(a,b)_v=1$ for all places except one, then it is $1$ there too. This is the product formula. A rational solution is a solution in each $\mathbb Q_v$. So it remains to find a rational solution if all symbols are $1$. We may assume that $a$ and $b$ are integers without square factors and that $|a|\le|b|$. Use induction on $|a|+|b|$.
+
+  *Step 2.* For $|b|=1$ there is a solution. Then $a,b\in\{1,-1\}$, and by $(a,b)_\infty=1$ one of them is $1$.
+
+  *Step 3.* Let $|b|\ge2$. There is a solution. Let $p$ be a prime factor of $b$. Then $a$ is a square modulo $p$: this is clear for $p\mid a$ and for $p=2$. Otherwise let $z^2=ax^2+by^2$ with $x,y,z\in\mathbb Z_p$ not all divisible by $p$. If $p\mid x$, then $p\mid z$ and $p^2\mid by^2$, so $p\mid y$, a contradiction. So $x$ is a unit and $a\equiv(z/x)^2$ modulo $p$. As $b$ has no square factors, $a$ is a square modulo $b$ by the Chinese remainder theorem. So $t^2=a+bb'$ with integers $t$, $b'$ and $|t|\le\frac{|b|}2$. If $a$ is a square, there is a solution. Otherwise $b'\ne0$, and
+  $$|b'|=\Bigl|\frac{t^2-a}b\Bigr|\le\frac{|b|}4+1<|b|.$$
+  The number $bb'=t^2-a$ is a norm. As these numbers form a group, over each field between $\mathbb Q$ and $\mathbb Q_v$ in which $a$ is not a square $b$ is a norm exactly if $b'$ is one, and where $a$ is a square both equations have solutions. So $(a,b')_v=(a,b)_v=1$ for all $v$. By induction, after removing square factors from $b'$, there is a rational solution for $a$ and $b'$, and so one for $a$ and $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.ternary
+requires:
+- atom: nt.quadratic.product
+  capability: apply
+  reason: Recover the symbol at the last place.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(a,b)_v=1$ for all places except one, then it is $1$ there too.
+  title: The last place
+- id: s2
+  output: For $|b|=1$ there is a solution.
+  title: Small coefficients
+- id: s3
+  output: Let $|b|\ge2$.
+  title: The descent
+  after:
+  - s2

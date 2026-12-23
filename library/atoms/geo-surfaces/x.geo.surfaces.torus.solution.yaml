@@ -1,0 +1,44 @@
+id: x.geo.surfaces.torus.solution
+kind: solution
+cluster: geo-surfaces
+status: draft
+title: Outside positive, inside negative
+gist: The curvature is positive on the outer half and negative on the inner half, and the two parts cancel.
+body: |-
+  *The answer*
+
+  $K=\dfrac{\cos v}{r(R+r\cos v)}$. It is positive on the outer half, and the integral is $0$.
+
+  *The argument*
+
+  *Step 1.* The formula for $K$ holds. We have $E=(R+r\cos v)^2$, $F=0$, $G=r^2$ and $N=(\cos v\cos u,\cos v\sin u,\sin v)$. So $L=-(R+r\cos v)\cos v$, $M=0$, $P=-r$. Divide $LP$ by $EG$.
+
+  *Step 2.* The integral is $0$. The element of area is $r(R+r\cos v)\,du\,dv$. So the integral is $\int_0^{2\pi}\int_0^{2\pi}\cos v\,du\,dv=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.geo.surfaces.torus
+requires:
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Compute the curvature.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $K$ holds.
+  title: The curvature
+- id: s2
+  output: The integral is $0$.
+  title: The integral
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Surfaces/Torus.lean
+  declaration: Arche.Lessons.Surfaces.Torus.total
+  scope: The curvature and orientation lemmas compute the torus derivatives, outward unit normal, curvature and
+    positive region for 0 < r < R. Cancelling the area factor leaves the cosine integral over a full parameter rectangle.

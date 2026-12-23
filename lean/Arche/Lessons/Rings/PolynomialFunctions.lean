@@ -84,7 +84,7 @@ theorem componentCoeff (l : E →ₗ[K] K) (p : MvPolynomial (Fin n) E) (d : Fin
   classical
   rw [component,coeff_sum]
   simp_rw [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split
   · rfl
   · rename_i h

@@ -1,0 +1,20 @@
+id: comb.partitions.diagrams
+kind: statement
+cluster: comb-partitions
+status: draft
+title: What a diagram shows
+gist: Reflecting a diagram or cutting out its largest square proves identities between numbers of partitions.
+body: |-
+  (a) For $k\ge1$ the partitions of $n$ with exactly $k$ parts are as many as those whose largest part is $k$.
+
+  (b) A partition is called *self-conjugate* if its diagram does not change under reflection in the diagonal. The number of self-conjugate partitions of $n$ is the number of partitions of $n$ into different odd parts.
+
+  (c) $\displaystyle\prod_{m\ge1}\frac1{1-X^m}=\sum_{k\ge0}\frac{X^{k^2}}{(1-X)^2(1-X^2)^2\cdots(1-X^k)^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.partitions.series
+  capability: read
+  reason: Know partitions and their diagrams.

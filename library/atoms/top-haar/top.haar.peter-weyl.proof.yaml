@@ -1,0 +1,71 @@
+id: top.haar.peter-weyl.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: Smoothing operators have finite eigenspaces
+gist: Averaging a function over a small neighbourhood is a compact operator that commutes with translations, so
+  its eigenspaces are representations of finite dimension.
+body: |-
+  *The idea*
+
+  The operator $T$ with $(Tf)(x)=I_y\bigl(f(y)\varphi(y^{-1}x)\bigr)$ replaces $f(x)$ by a mean over points near $x$, if $\varphi$ is concentrated near $1$. Here $I_y$ is the mean with respect to $y$.
+
+  *The argument*
+
+  Let $\varphi\ge0$ be continuous with $\varphi(x^{-1})=\varphi(x)$ and $I(\varphi)=1$.
+
+  *Step 1.* The operator $T$ extends to a compact self-adjoint operator on $L^2(G)$ with values in $C(G)$, and it commutes with all $L_g$. By the inequality of Cauchy and Schwarz $\|Tf\|\le\|\varphi\|\,\|f\|_2$ and $|Tf(x)-Tf(x')|\le\max_y|\varphi(y^{-1}x)-\varphi(y^{-1}x')|\,\|f\|_2$. So $T$ extends to $L^2(G)$, and by [[ana.contract.arzela-ascoli]] the images of a bounded sequence have a uniformly convergent subsequence. It is self-adjoint, because $\varphi(y^{-1}x)=\varphi(x^{-1}y)$ is real and the order of two means can be exchanged: both orders give a mean on $G\times G$, and there is only one. The mean is invariant, so $(Tf)(gx)=I_y(f(gy)\varphi(y^{-1}x))$, that is, $L_gT=TL_g$.
+
+  *Step 2.* Each eigenspace $E$ of $T$ for an eigenvalue $\lambda\ne0$ consists of matrix coefficients of representations. By [[ana.hilbert.spectral]] its dimension is finite. Its elements are continuous, because $f=\lambda^{-1}Tf$. It is mapped to itself by all $L_g$. So $\varrho(g)=L_{g^{-1}}$ is a representation on $E$. It is continuous, because the elements of $E$ are uniformly continuous. For $f\in E$ and the linear function $\ell(h)=h(1)$ we have $f(x)=\ell(L_xf)=\ell(\varrho(x^{-1})f)$. So $\check f$ is a matrix coefficient of $\varrho$. If $\varrho$ is unitary, $\varrho_{ij}(x^{-1})=\overline{\varrho_{ji}(x)}$, and the complex conjugate matrices form a representation too. So $f$ is a matrix coefficient. By [[top.haar.unitary]] it is a sum of matrix coefficients of irreducible representations.
+
+  *Step 3.* Part (a) holds. Let $f\in C(G)$ and $\varepsilon>0$. There is $\delta>0$ with $|f(xy)-f(x)|\le\varepsilon$ for all $x$ and all $y$ with $d(y,1)<\delta$. Choose $\varphi$ to be $0$ outside of $\{y:d(y,1)<\delta,\ d(y^{-1},1)<\delta\}$. We have $(Tf)(x)=I_y(f(xy)\varphi(y^{-1}))$, so $\|Tf-f\|\le\varepsilon$, and $\|Th\|\le\|h\|$ for all $h$. So $\|T^2f-f\|\le2\varepsilon$. Let $f=f_0+\sum_n\langle f,e_n\rangle e_n$ with the eigenvectors $e_n$ of [[ana.hilbert.spectral]] and $Tf_0=0$. The series for $Tf$ converges in $L^2(G)$. As $T$ is continuous from $L^2(G)$ to $C(G)$, the series $T^2f=\sum_n\lambda_n\langle f,e_n\rangle Te_n$ converges uniformly. So $T^2f$ and $f$ can be approximated uniformly by combinations of the $e_n$. Use the second step.
+
+  *Step 4.* Parts (b) and (c) hold. The functions in (b) are orthonormal by [[top.haar.orthogonality]], and their span is dense by (a). If $\varrho(x)=1$ for all irreducible $\varrho$, all matrix coefficients have the same value at $x$ and $1$, and so do all continuous functions. So $x=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.peter-weyl
+requires:
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: Decompose a function into eigenvectors.
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Show that the operator is compact.
+- atom: top.haar.orthogonality
+  capability: apply
+  reason: See that the matrix entries are perpendicular.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operator $T$ extends to a compact self-adjoint operator on $L^2(G)$ with values in $C(G)$, and it
+    commutes with all $L_g$.
+  title: The operator
+- id: s2
+  output: Each eigenspace $E$ of $T$ for an eigenvalue $\lambda\ne0$ consists of matrix coefficients of representations.
+  title: Eigenspaces
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Approximation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The other claims
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Haar/PeterWeyl.lean
+  declaration: Arche.Lessons.Haar.PeterWeyl.peterWeyl
+  scope: Compact symmetric convolution, its finite-dimensional eigenspaces and twice-smoothed approximation give
+    uniform and Hilbert density, the normalized Hilbert basis and irreducible point separation. The proof uses the
+    contragredient for the conjugate representation in unitary coordinates and the dense spectral span for convergence
+    of finite approximations.

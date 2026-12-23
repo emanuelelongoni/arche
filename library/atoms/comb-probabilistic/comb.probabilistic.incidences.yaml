@@ -1,0 +1,19 @@
+id: comb.probabilistic.incidences
+kind: statement
+cluster: comb-probabilistic
+status: draft
+title: Points and lines
+gist: Finitely many points and lines cannot meet too often, since otherwise the lines would cross too often.
+body: |-
+  (Szemerédi, Trotter) Let $P$ be a set of $n\ge1$ points and $L$ a set of $m\ge1$ lines in the plane. The number $I$ of pairs $(p,\ell)$ with $p\in P$, $\ell\in L$ and $p\in\ell$ satisfies
+  $$I\le4(mn)^{2/3}+m+4n.$$
+
+  The order of magnitude is right. For $k\ge1$ the points $(x,y)$ with $1\le x\le k$, $1\le y\le2k^2$ and the lines $y=sx+t$ with $1\le s\le k$, $1\le t\le k^2$ satisfy $m=k^3$, $n=2k^3$ and $I=k^4$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.probabilistic.crossing
+  capability: read
+  reason: Know the lower bound for crossings.

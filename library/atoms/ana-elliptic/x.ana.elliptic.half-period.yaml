@@ -1,0 +1,23 @@
+id: x.ana.elliptic.half-period
+kind: problem
+cluster: ana-elliptic
+status: draft
+title: Shift by half a period
+gist: Show that shifting Weierstrass's function by half a period amounts to a fractional linear map.
+body: |-
+  Let $e_1,e_2,e_3$ be the values of $\wp$ at $\frac{\omega_1}2,\frac{\omega_2}2,\frac{\omega_1+\omega_2}2$. Show that
+  $$\bigl(\wp(z)-e_1\bigr)\Bigl(\wp\bigl(z+\tfrac{\omega_1}2\bigr)-e_1\Bigr)=(e_1-e_2)(e_1-e_3).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.elliptic.equation
+  capability: read
+  reason: Know the values at the half periods.
+exercises:
+- atom: ana.elliptic.liouville
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

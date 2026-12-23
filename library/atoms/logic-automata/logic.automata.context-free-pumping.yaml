@@ -1,0 +1,16 @@
+id: logic.automata.context-free-pumping
+kind: statement
+cluster: logic-automata
+status: draft
+title: Pumping in two places
+gist: In a long word of a context-free language two pieces can be repeated equally often.
+body: For every context-free language $L$ there is a number $n$ such that each $w\in L$ with $|w|\ge n$ can be written
+  as $w=uvxyz$ with $|vxy|\le n$, $vy\ne\varepsilon$ and $uv^kxy^kz\in L$ for all $k\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.grammar
+  capability: read
+  reason: Know grammars and derivation trees.

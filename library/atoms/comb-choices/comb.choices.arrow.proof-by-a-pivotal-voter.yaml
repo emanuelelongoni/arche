@@ -1,0 +1,73 @@
+id: comb.choices.arrow.proof-by-a-pivotal-voter
+kind: proof
+cluster: comb-choices
+status: draft
+title: The voter who turns the scale
+gist: Lift one alternative from the bottom to the top for one voter after another, and watch when the common order
+  changes.
+body: |-
+  *The idea*
+
+  This is a proof of Geanakoplos. One alternative $b$ jumps at a certain voter from the last to the first place. This voter turns out to be the dictator.
+
+  *The argument*
+
+  *Step 1.* If every voter puts $b$ at the first or at the last place, then $b$ is at the first or at the last place of the common order. Suppose that $a\succ b\succ c$. Let every voter move $c$ directly above $a$. As $b$ is at an end of each preference, the order of $a$ and $b$ and that of $b$ and $c$ do not change for any voter. By independence still $a\succ b\succ c$. But by unanimity $c\succ a$, a contradiction.
+
+  *Step 2.* There are a voter $d$ and two profiles I and II that differ only in the preference of $d$, such that in both every voter has $b$ at an end, in I $b$ is last for $d$ and last in the common order, and in II $b$ is first for $d$ and first in the common order. Begin with a profile in which $b$ is last for everybody. By unanimity it is last in the common order. Let the voters move $b$ to the first place one after another. At the end $b$ is first in the common order. By the first step it jumps at some voter $d$.
+
+  *Step 3.* If $a,c\ne b$ and $a>_dc$, then $a\succ c$. Change the preferences of a given profile without changing the order of $a$ and $c$ for anyone: voter $d$ puts $b$ between $a$ and $c$, and each other voter puts $b$ at the end at which it is in I and II. For $a$ and $b$ all voters have the same order as in I, so $a\succ b$. For $b$ and $c$ all have the same order as in II, so $b\succ c$. So $a\succ c$, and by independence this holds for the given profile.
+
+  *Step 4.* The voter $d$ is a dictator. Let $a\ne b$, and choose a third alternative $c$. By the second and third step with $c$ in the place of $b$ there is a voter $d'$ whose order of $a$ and $b$ decides about the common order. In I and II the common order of $a$ and $b$ is different, and only $d$ has changed the preference. So $d'=d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.choices.arrow
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If every voter puts $b$ at the first or at the last place, then $b$ is at the first or at the last place
+    of the common order.
+  title: Extreme alternatives stay extreme
+- id: s2
+  output: There are a voter $d$ and two profiles I and II that differ only in the preference of $d$, such that in
+    both every voter has $b$ at an end, in I $b$ is last for $d$ and last in the common order, and in II $b$ is
+    first for $d$ and first in the common order.
+  title: The pivotal voter
+  after:
+  - s1
+- id: s3
+  output: If $a,c\ne b$ and $a>_dc$, then $a\succ c$.
+  title: Power over the other alternatives
+  after:
+  - s2
+- id: s4
+  output: The voter $d$ is a dictator.
+  title: Power over all pairs
+  after:
+  - s3
+hypotheses:
+- hypothesis: There are at least three alternatives.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: There are finitely many voters.
+  used_in:
+  - s2
+- hypothesis: The rule satisfies unanimity and independence.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Voting/ArrowPivotal.lean
+  declaration: Arche.Lessons.Voting.ArrowPivotal.arrow
+  scope: Moves the third alternative directly above the first to prove extremality, finds a jump by finite induction
+    and inserts the pivot alternative between a pair. Repeating the construction with a different alternative identifies
+    the same voter for the remaining pairs.

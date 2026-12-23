@@ -1,0 +1,78 @@
+id: lin.dimension.union.proof-by-a-polynomial
+kind: proof
+cluster: lin-dimension
+status: draft
+title: A curve that leaves every subspace
+gist: Along a well chosen curve, lying in one of the subspaces is a polynomial equation with few solutions.
+body: |-
+  *The idea*
+
+  Each proper subspace lies in the zeros of a linear function that is not zero. So it is enough to find one vector at which finitely many nonzero functions are all different from $0$. Such a vector can be found on a polynomial curve.
+
+  *The argument*
+
+  *Step 1.* For each $i$ there are a linear function $f_i\colon V\to K$ with $f_i(V_i)=0$ and a vector $v_i$ with $f_i(v_i)\ne0$. Choose $v_i\notin V_i$. The line $Kv_i$ meets $V_i$ only in $0$. Take a complement of $V_i+Kv_i$ in $V$ [[lin.dimension.complement]], so that $V$ is the sum of $V_i$, $Kv_i$ and this complement, with unique parts. Let $f_i(v)$ be the coefficient of $v_i$ in the part of $v$ in $Kv_i$.
+
+  *Step 2.* For $t\in K$ put $v(t)=v_1+tv_2+t^2v_3+\cdots+t^{k-1}v_k$. For each $i$, $f_i(v(t))$ is a polynomial in $t$ of degree at most $k-1$, and it is not the zero polynomial. Its coefficient at $t^{j-1}$ is $f_i(v_j)$, and for $j=i$ this is not $0$.
+
+  *Step 3.* There is a $t\in K$ for which $v(t)$ lies in none of the $V_i$. Each polynomial has at most $k-1$ roots in $K$, so at most $k(k-1)$ values of $t$ are a root of some $f_i(v(t))$. Since $K$ is infinite, another value $t$ exists. For it all $f_i(v(t))$ are different from $0$, so $v(t)\notin V_i$ for every $i$. For $k=0$ the empty union does not contain $0$. $\blacksquare$
+
+  *Remarks*
+
+  The proof gives a number as well. It works over every field with more than $k(k-1)$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.union
+requires:
+- atom: tech.polynomial-root-bound
+  capability: apply
+  reason: Bound the number of bad parameters.
+- atom: lin.dimension.complement
+  capability: apply
+  reason: Find a functional that vanishes on a proper subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $i$ there are a linear function $f_i\colon V\to K$ with $f_i(V_i)=0$ and a vector $v_i$ with
+    $f_i(v_i)\ne0$.
+  title: Describe each subspace by a functional
+- id: s2
+  output: For $t\in K$ put $v(t)=v_1+tv_2+t^2v_3+\cdots+t^{k-1}v_k$.
+  title: Choose the curve
+  after:
+  - s1
+- id: s3
+  output: There is a $t\in K$ for which $v(t)$ lies in none of the $V_i$.
+  title: Avoid the roots
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is infinite.
+  used_in:
+  - s3
+- hypothesis: The subspaces are finitely many.
+  used_in:
+  - s2
+  - s3
+- hypothesis: Each $V_i$ is a proper subspace.
+  used_in:
+  - s1
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: A nonzero polynomial has at most as many roots as its degree.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Dimension/Unions.lean
+  declaration: Arche.Lessons.Dimension.Unions.polynomial
+  scope: Coefficient projections along complementary summands give nonzero polynomials on the power curve. The auxiliary
+    theorem exceptional bounds the excluded scalars by k(k−1) over any field, and infinitude supplies a point outside
+    every subspace.

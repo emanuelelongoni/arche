@@ -1,0 +1,21 @@
+id: nt.padic.product-formula
+kind: statement
+cluster: nt-padic
+status: draft
+title: The product formula
+gist: The sizes of a fraction at all primes and its usual size cancel each other.
+body: |-
+  Let $x\ne0$ be a rational number, and let $|x|_\infty$ be its usual absolute value. Then $|x|_p=1$ for all but finitely many primes $p$, and
+  $$|x|_\infty\cdot\prod_p|x|_p=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: Know the size of a number at a prime.
+relations:
+- relation: illuminates
+  target: nt.padic.ostrowski
+  reason: It links all the absolute values that the theorem lists.

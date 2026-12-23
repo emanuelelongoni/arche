@@ -1,0 +1,21 @@
+id: ana.ode.linearise
+kind: statement
+cluster: ana-ode
+status: draft
+title: Stability near an equilibrium
+gist: If the linear approximation at a resting point is stable, so is the motion nearby.
+body: Let $U\subseteq\mathbb R^n$ be open with $0\in U$, let $f:U\to\mathbb R^n$ be continuously differentiable
+  with $f(0)=0$, and let all eigenvalues of $A=Df(0)$ have negative real parts. There are $\delta,C,\beta>0$ such
+  that each solution of $x'=f(x)$ with $|x(0)|\le\delta$ exists for all $t\ge0$ and satisfies $|x(t)|\le Ce^{-\beta
+  t}|x(0)|$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.stability
+  capability: read
+  reason: Know when a linear system is stable.
+- atom: ana.contract.picard
+  capability: read
+  reason: Know that solutions exist.

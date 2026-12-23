@@ -1,0 +1,33 @@
+id: ring.noncomm.false-tensor.witness
+kind: witness
+cluster: ring-noncommutative
+status: draft
+title: Two copies of the complex numbers
+gist: Over the real numbers the product of the complex numbers with themselves contains two different square roots
+  of minus one.
+body: |-
+  Let $K=\mathbb R$ and $A=B=\mathbb C$. These are fields, so they are simple. In the commutative ring $\mathbb C\otimes\mathbb C$ we have
+  $$(i\otimes1-1\otimes i)(i\otimes1+1\otimes i)=i^2\otimes1-1\otimes i^2=-1\otimes1+1\otimes1=0.$$
+  Neither factor is $0$, because $1\otimes1$, $i\otimes1$, $1\otimes i$ and $i\otimes i$ are a basis. So the ring has zero divisors. A commutative simple ring is a field. So $\mathbb C\otimes\mathbb C$ is not simple. It is isomorphic to $\mathbb C\times\mathbb C$.
+
+  *What is true*
+
+  It is enough that one of the two algebras is central [[ring.noncomm.central-tensor]]. Here the centre of $\mathbb C$ is $\mathbb C$ and not $\mathbb R$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.noncomm.false-tensor
+requires:
+- atom: ring.noncomm.false-tensor
+  capability: read
+  reason: Test the claim on complex numbers over the real numbers.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/FalseTensor.lean
+  declaration: Arche.Lessons.NoncommutativeRings.FalseTensor.witness
+  scope: The tensor basis separates the two nonzero factors with zero product, disproving simplicity over the reals.
+    Multiplication and conjugate multiplication give the product isomorphism, and the centre of the complex field
+    strictly exceeds the real scalars.

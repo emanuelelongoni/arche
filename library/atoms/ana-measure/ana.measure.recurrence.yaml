@@ -1,0 +1,17 @@
+id: ana.measure.recurrence
+kind: statement
+cluster: ana-measure
+status: draft
+title: Poincaré's recurrence theorem
+gist: In a space of finite measure almost every point of a set returns to it infinitely often.
+body: Let $\mu(X)<\infty$, and let $T:X\to X$ be a map such that $T^{-1}(A)$ is measurable with $\mu(T^{-1}(A))=\mu(A)$
+  for every measurable $A$. We say that $T$ *preserves* $\mu$. Let $A$ be measurable. Then for almost every $x\in
+  A$ there are infinitely many $n\ge1$ with $T^n(x)\in A$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know finite measures.

@@ -1,0 +1,24 @@
+id: nt.sieves.legendre
+kind: statement
+cluster: nt-sieves
+status: draft
+title: The sieve of Eratosthenes as a formula
+gist: The numbers left after removing the multiples of some primes are counted by an alternating sum with one term
+  for each product of these primes.
+body: |-
+  Let $w(n)\ge0$ for $n\ge1$, with $w(n)\ne0$ for only finitely many $n$. For $d\ge1$ let $A_d=\sum_{d\mid n}w(n)$. Let $P$ be a product of different primes, and let $S=\sum_{\gcd(n,P)=1}w(n)$.
+
+  (a) $S=\sum_{d\mid P}\mu(d)A_d$.
+
+  (b) Let $X\ge0$, let $g(p)$ be a number with $0\le g(p)\le1$ for each prime $p\mid P$, and let $g(d)=\prod_{p\mid d}g(p)$ and $A_d=Xg(d)+r_d$ for $d\mid P$. Then
+  $$S=X\prod_{p\mid P}(1-g(p))+\sum_{d\mid P}\mu(d)r_d.$$
+
+  (c) For $x\ge3$ the number of primes up to $x$ satisfies $\pi(x)\le\frac x{\ln\ln x}+2x^{\ln2}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-sum
+  capability: read
+  reason: Know the Möbius function and its sum over divisors.

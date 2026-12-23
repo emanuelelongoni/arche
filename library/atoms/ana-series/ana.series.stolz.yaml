@@ -1,0 +1,22 @@
+id: ana.series.stolz
+kind: statement
+cluster: ana-series
+status: draft
+title: The theorem of Stolz and Cesàro
+gist: To find the limit of a quotient, look at the quotient of the increases.
+body: |-
+  Let $a_n$ and $b_n$ be real numbers, where $b_1<b_2<b_3<\cdots$ is not bounded, and let
+  $$\frac{a_{n+1}-a_n}{b_{n+1}-b_n}\to L.$$
+  Then $\dfrac{a_n}{b_n}\to L$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.cesaro
+  capability: read
+  reason: Know the case in which the denominators are 1, 2, 3 and so on.
+relations:
+- relation: generalises
+  target: ana.series.cesaro
+  reason: Take the partial sums as numerators and the indices as denominators.

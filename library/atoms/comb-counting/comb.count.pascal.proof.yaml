@@ -1,0 +1,53 @@
+id: comb.count.pascal.proof
+kind: proof
+cluster: comb-counting
+status: draft
+title: Three ways to sort subsets
+gist: Take complements, look at the last element, or look at the largest chosen element.
+body: |-
+  *The idea*
+
+  Each identity describes the same subsets, sorted in a certain way.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Sending a subset to its complement is a bijection from the subsets with $k$ elements to those with $n-k$ elements.
+
+  *Step 2.* Part (b) holds. Consider the subsets of $\{1,\ldots,n+1\}$ with $k+1$ elements. Those that contain $n+1$ correspond to subsets of $\{1,\ldots,n\}$ with $k$ elements. The others are the subsets of $\{1,\ldots,n\}$ with $k+1$ elements.
+
+  *Step 3.* Part (c) holds. Sort the subsets of $\{1,\ldots,n+1\}$ with $k+1$ elements by their largest element $m+1$. The other $k$ elements form an arbitrary subset of $\{1,\ldots,m\}$. So there are $\binom mk$ of them, and this is $0$ for $m<k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.count.pascal
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Interpret both sides as numbers of subsets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Complements
+- id: s2
+  output: Part (b) holds.
+  title: The last element
+- id: s3
+  output: Part (c) holds.
+  title: The largest chosen element
+hypotheses:
+- hypothesis: The sets are finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Counting/Binomial.lean
+  declaration: Arche.Lessons.Counting.Binomial.pascal
+  scope: Complements give symmetry and splitting off the last point gives Pascal’s recurrence. Accumulating maximum
+    layers gives the sum from zero through n, with terms below k zero.

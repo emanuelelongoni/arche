@@ -1,0 +1,45 @@
+id: x.ana.elliptic.half-period.solution
+kind: solution
+cluster: ana-elliptic
+status: draft
+title: Zeros against poles
+gist: The zeros of each factor cancel the poles of the other one, so the product is constant.
+body: |-
+  *The answer*
+
+  The left side has no poles. Its value can be read off at $z=\frac{\omega_2}2$.
+
+  *The argument*
+
+  *Step 1.* The product is constant. The function $\wp-e_1$ has a double pole at $0$ and a double zero at $\frac{\omega_1}2$, up to equivalence, and nothing else. The second factor has a double pole at $-\frac{\omega_1}2$, which is equivalent to $\frac{\omega_1}2$, and a double zero at $0$. So the product has no poles. Use [[ana.elliptic.liouville]] (a).
+
+  *Step 2.* The value is $(e_2-e_1)(e_3-e_1)$, as one sees for $z=\frac{\omega_2}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.elliptic.half-period
+requires:
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Show that the product is constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product is constant.
+  title: A constant
+- id: s2
+  output: The value is $(e_2-e_1)(e_3-e_1)$, as one sees for $z=\frac{\omega_2}2$.
+  title: Its value
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/HalfPeriod.lean
+  declaration: Arche.Lessons.Elliptic.HalfPeriod.identity
+  scope: Two divided differences cancel the double pole, and translation removes the other singularity. Liouville
+    and evaluation at the second half-period give the identity wherever both factors are regular, without needing
+    a global count of zeros.

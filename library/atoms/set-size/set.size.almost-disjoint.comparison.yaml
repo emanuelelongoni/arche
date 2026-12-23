@@ -1,0 +1,21 @@
+id: set.size.almost-disjoint.comparison
+kind: comparison
+cluster: set-size
+status: draft
+title: Limits or branches
+gist: One proof uses that limits are unique, and the other that paths in a tree cannot rejoin.
+body: |-
+  The proof by approximation [[set.size.almost-disjoint.proof-by-approximation]] needs a choice of a sequence for every real number. It works for every space that is larger than some countable dense part.
+
+  The proof by branches [[set.size.almost-disjoint.proof-by-branches]] is explicit and needs no choice. It even says how many elements two sets have in common. If one replaces a sequence by the initial parts of its binary expansion, one passes from one proof to the other, except that a number such as $\frac12$ has two expansions.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- set.size.almost-disjoint.proof-by-approximation
+- set.size.almost-disjoint.proof-by-branches
+requires:
+- atom: set.size.almost-disjoint
+  capability: read
+  reason: Know the statement about sets of numbers.

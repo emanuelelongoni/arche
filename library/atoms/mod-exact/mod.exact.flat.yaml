@@ -1,0 +1,23 @@
+id: mod.exact.flat
+kind: statement
+cluster: mod-exact
+status: draft
+title: Flat modules
+gist: Projective modules are flat, and over a principal ideal domain flat means without torsion.
+body: |-
+  Let $R$ be a commutative ring. A module $M$ is *flat* if for every injective linear map $f:A\to B$ the map $f\otimes1:A\otimes M\to B\otimes M$ is injective.
+
+  (a) Free modules are flat, and projective modules are flat.
+
+  (b) If $R$ is a principal ideal domain, then $M$ is flat if and only if it is torsion-free.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: read
+  reason: Know projective modules.
+- atom: mod.exact.tensor
+  capability: read
+  reason: Know what tensor products preserve.

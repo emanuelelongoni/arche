@@ -1,0 +1,55 @@
+id: top.loops.brouwer.proof-by-coloured-triangles
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Colour the points by the direction in which they move
+gist: Small triangles with three colours contain points that hardly move, and they accumulate at a fixed point.
+body: |-
+  *The idea*
+
+  Describe the points of a triangle by three numbers with the sum $1$. If a point moves, one of its three numbers becomes smaller. Colour the point accordingly. A small triangle with all three colours lies near a point at which none of the numbers can grow.
+
+  *The argument*
+
+  *Step 1.* It is enough to show the claim for the triangle $T$ of all $x=(x_1,x_2,x_3)$ with $x_i\ge0$ and $x_1+x_2+x_3=1$. There is a homeomorphism $h:D\to T$: stretch each ray from the centre linearly. If $hfh^{-1}$ has the fixed point $x$, then $f$ has the fixed point $h^{-1}(x)$.
+
+  *Step 2.* Let $f:T\to T$ be continuous without fixed points; then every $x\in T$ can be given a colour $i\in\{1,2,3\}$ with $f(x)_i<x_i$. The numbers $f(x)_i$ and $x_i$ have the same sum and are not all equal. So $f(x)_i<x_i$ for some $i$. A corner with $x_i=1$ gets the colour $i$. A point with $x_i=0$ does not get the colour $i$.
+
+  *Step 3.* This leads to a contradiction. Divide $T$ into $n^2$ equal small triangles. By [[top.loops.three-colours]] one of them has corners $p,q,r$ of the colours $1,2,3$. For $n\to\infty$ choose by [[ana.line.bolzano-weierstrass]] a subsequence for which $p$ converges to some $x$. Then $q$ and $r$ converge to $x$ too. From $f(p)_1<p_1$, $f(q)_2<q_2$ and $f(r)_3<r_3$ we get $f(x)_i\le x_i$ for all $i$ in the limit. Both have the sum $1$, so $f(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.brouwer
+requires:
+- atom: top.loops.three-colours
+  capability: apply
+  reason: Find a small triangle with three different colours.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Let small triangles accumulate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show the claim for the triangle $T$ of all $x=(x_1,x_2,x_3)$ with $x_i\ge0$ and $x_1+x_2+x_3=1$.
+  title: From the disc to the triangle
+- id: s2
+  output: Let $f:T\to T$ be continuous without fixed points; then every $x\in T$ can be given a colour $i\in\{1,2,3\}$
+    with $f(x)_i<x_i$.
+  title: The colours
+- id: s3
+  output: This leads to a contradiction.
+  title: A fixed point
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Loops/Brouwer.lean
+  declaration: Arche.Lessons.Loops.Brouwer.coloured
+  scope: Every continuous closed disc self-map has a fixed point. Radial gauge rescaling identifies the disc with
+    the simplex, where decreasing coordinates colour the grid and the three selected vertices converge along one
+    subsequence to a fixed point.

@@ -1,0 +1,48 @@
+id: x.fld.galois.square-roots.solution
+kind: solution
+cluster: fld-galois
+status: draft
+title: Count the quadratic subfields
+gist: If the degree were smaller, there would be too few subgroups of index two for all the square roots.
+body: |-
+  *The answer*
+
+  The group is $(\mathbb Z/2)^r$. It changes the signs of the square roots independently, and no nontrivial change of signs keeps the sum.
+
+  *The argument*
+
+  *Step 1.* $[L:\mathbb Q]=2^r$. The field $L$ is the splitting field of $(x^2-p_1)\cdots(x^2-p_r)$, so it is Galois. An automorphism is determined by the signs in $\sqrt{p_i}\mapsto\pm\sqrt{p_i}$. So the group $G$ is isomorphic to a subgroup of $(\mathbb Z/2)^r$, and $|G|=2^k$ with $k\le r$. It is a vector space of dimension $k$ over the field with two elements, and has $2^k-1$ subgroups of index $2$. So $L$ has $2^k-1$ subfields of degree $2$. For each nonempty subset $I$ of $\{1,\ldots,r\}$ the number $d_I=\prod_{i\in I}p_i$ is not a square, so $\mathbb Q(\sqrt{d_I})$ is such a subfield. Two of them are equal only if $d_Id_J$ is a square, so only for $I=J$. So $2^r-1\le2^k-1$ and $k=r$.
+
+  *Step 2.* The sum $s=\sqrt{p_1}+\cdots+\sqrt{p_r}$ generates $L$. If an automorphism fixes $s$, then the sum of the terms whose sign it changes is $0$. These terms are positive, so there are none, and the automorphism is the identity. So the group that belongs to $\mathbb Q(s)$ is trivial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.fld.galois.square-roots
+requires:
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Compare quadratic subfields with subgroups of index two.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a Galois extension.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $[L:\mathbb Q]=2^r$.
+  title: The degree
+- id: s2
+  output: The sum $s=\sqrt{p_1}+\cdots+\sqrt{p_r}$ generates $L$.
+  title: The generator
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Galois/SquareRoots.lean
+  declaration: Arche.Lessons.Galois.SquareRoots.solution
+  scope: For a finite set of primes, the splitting field has degree 2ʳ for r primes, its automorphisms realize all
+    independent signs, and the sum generates. The count uses binary linear functionals for quadratic stabilizers,
+    including the zero functional for the empty subset, followed by positivity.

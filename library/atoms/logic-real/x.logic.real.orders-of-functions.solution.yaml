@@ -1,0 +1,39 @@
+id: x.logic.real.orders-of-functions.solution
+kind: solution
+cluster: logic-real
+status: draft
+title: The place of the variable
+gist: An order is determined by the set of real numbers below the variable.
+body: |-
+  *The answer*
+
+  There are the orders $\infty$, $-\infty$, and for each $a\in\mathbb R$ two orders $a^+$ and $a^-$. In the first question it is the order $\infty$, and in the second one the order $3^+$.
+
+  *The argument*
+
+  *Step 1.* Each of the following rules defines an order. A rational function $f\ne0$ is positive if $f(x)>0$ for all large $x$; for all $x$ near $-\infty$; for all $x>a$ near $a$; for all $x<a$ near $a$. A rational function has finitely many zeros and poles, so in each case exactly one of $f$ and $-f$ is positive. Sums and products of positive functions are positive.
+
+  *Step 2.* There are no other orders. In an order of $\mathbb R(X)$ the positive real numbers are positive, since they are squares. The sign of a function is determined by the signs of the irreducible factors of its numerator and denominator. By [[logic.real.closed]] these are, up to constants, $X-c$ and $(X-c)^2+b^2$, and the last one is positive. Let $A=\{c\in\mathbb R:c<X\}$. This set contains with $c$ all smaller numbers. So it is $\mathbb R$, empty, $(-\infty,a]$ or $(-\infty,a)$. These are the sets for the orders $\infty$, $-\infty$, $a^+$ and $a^-$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.logic.real.orders-of-functions
+requires:
+- atom: logic.real.closed
+  capability: apply
+  reason: Know the irreducible polynomials over the real numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each of the following rules defines an order.
+  title: The orders
+- id: s2
+  output: There are no other orders.
+  title: The order is determined
+  after:
+  - s1

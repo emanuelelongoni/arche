@@ -1,0 +1,68 @@
+id: prob.codes.noisy-channel.proof
+kind: proof
+cluster: prob-codes
+status: draft
+title: Balls that fit, and information that does not
+gist: Random codes work as long as the typical errors leave enough room, and Fano's inequality shows that more is
+  impossible.
+body: |-
+  *The idea*
+
+  About $2^{nh(p)}$ patterns of errors are typical. So around each code word one needs a ball of this size. In $\mathbb F_2^n$ there is room for about $2^{n(1-h(p))}$ of them.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $h$ is continuous, there is $p'$ with $p<p'<\frac12$ and $R<1-h(p')$. Let $t$ be the largest integer with $t\le p'n$. The number of changed letters has the mean $pn$ and the variance $np(1-p)$. By [[prob.finite.markov-chebyshev]] the probability of more than $t$ changes is at most $\frac{np(1-p)}{(p'-p)^2n^2}$, since then there are more than $p'n$. This tends to $0$. As $h$ grows on $[0,\frac12]$, [[prob.codes.ball]] gives $2^{k-n}\sum_{i\le t}\binom ni\le2^{n(R-1+h(p'))}$. This tends to $0$ too. Use [[prob.codes.random-code]].
+
+  *Step 2.* Let $U$ be the uniformly chosen word, $X$ the word that is sent and $Y$ the word that arrives; then $H(U\mid Y)\ge k-cn$. The errors $z=Y-X$ are independent of $U$ and have the entropy $n\,h(p)$, as the sum of the entropies of $n$ independent letters. Given $U$, the words $Y$ and $z$ determine each other. So $H(Y\mid U)=H(z\mid U)=n\,h(p)$. As $Y$ has at most $2^n$ values, $H(Y)\le n$. So
+  $$H(U\mid Y)=H(U)+H(Y\mid U)-H(Y)\ge k+n\,h(p)-n.$$
+
+  *Step 3.* Part (b) holds. By [[prob.codes.information]] (c) with $m=2^k$ we have $H(U\mid Y)\le1+e\,k$. So $k-cn\le1+ek$. $\blacksquare$
+
+  *Remarks*
+
+  If $k\ge R'n$ with $R'>c$, then for large $n$ the error in (b) is at least about $1-\frac c{R'}>0$. So $c$ is exactly the limit. The proof of (a) does not say how to find a good code whose words can also be decoded quickly.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.codes.noisy-channel
+requires:
+- atom: prob.codes.random-code
+  capability: apply
+  reason: Bound the error of a good linear code.
+- atom: prob.codes.ball
+  capability: apply
+  reason: Bound the number of typical errors.
+- atom: prob.codes.information
+  capability: apply
+  reason: Conclude errors from uncertainty.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Know that the number of changes is near its mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Below the rate
+- id: s2
+  output: Let $U$ be the uniformly chosen word, $X$ the word that is sent and $Y$ the word that arrives; then $H(U\mid
+    Y)\ge k-cn$.
+  title: The information that arrives
+- id: s3
+  output: Part (b) holds.
+  title: Above the rate
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CodesAndInformation/NoisyChannel.lean
+  declaration: Arche.Lessons.CodesAndInformation.NoisyChannel.certify
+  scope: Below capacity, proves eventual uniform reliability using the centered second moment, the ball estimate
+    and random coding, choosing an arbitrary candidate on ties. For any encoder and decoder, bounds conditional
+    entropy from the joint and output entropies and derives the needed one-bit-plus-error form of Fano directly.

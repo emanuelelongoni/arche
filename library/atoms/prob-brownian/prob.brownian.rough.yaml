@@ -1,0 +1,20 @@
+id: prob.brownian.rough
+kind: statement
+cluster: prob-brownian
+status: draft
+title: No derivative anywhere
+gist: Almost every path of a Brownian motion is a continuous function without derivative at any point.
+body: (Paley, Wiener, Zygmund) Almost surely there is no $t\ge0$ at which the function $t\mapsto B_t$ has a finite
+  derivative from the right.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know Brownian motion.
+relations:
+- relation: illuminates
+  target: ana.deriv.nowhere
+  reason: 'Such functions are not exceptions: a random path is one.'

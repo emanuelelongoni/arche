@@ -1,0 +1,32 @@
+id: ana.asymptotics.false-derivative.witness
+kind: witness
+cluster: ana-asymptotics
+status: draft
+title: A small function that trembles
+gist: A function that is smaller than every power may have a derivative that does not tend to zero.
+body: |-
+  Let $F(\lambda)=e^{-\lambda}\sin(e^\lambda)$. As $|F(\lambda)|\le e^{-\lambda}$, we have $F(\lambda)\sim\sum c_k\lambda^{-k}$ with all $c_k=0$. By the claim also $F'(\lambda)\sim0$, so $F'(\lambda)\to0$. But
+  $$F'(\lambda)=\cos(e^\lambda)-e^{-\lambda}\sin(e^\lambda)$$
+  is $1$ for $\lambda=\ln(2\pi m)$ and all integers $m\ge1$.
+
+  *What is true*
+
+  One may integrate asymptotic expansions: if $F(\lambda)\sim\sum_{k\ge2}c_k\lambda^{-k}$ and $F$ is continuous, then $\int_\lambda^\infty F\sim\sum_{k\ge2}\frac{c_k}{k-1}\lambda^{1-k}$, since the bounds for the remainders can be integrated. So one may differentiate if one knows that $F'$ has an expansion in powers of $\frac1\lambda$ at all.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: ana.asymptotics.false-derivative
+requires:
+- atom: ana.asymptotics.false-derivative
+  capability: read
+  reason: Construct a quickly oscillating function.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Asymptotics/FalseDerivative.lean
+  declaration: Arche.Lessons.Asymptotics.FalseDerivative.witness
+  scope: The smooth witness decays faster than each inverse power by the sine bound, yet its computed derivative
+    equals one along the logarithmic sequence. The supplementary integration and differentiation remarks are outside
+    this certificate.

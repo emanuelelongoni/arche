@@ -1,0 +1,43 @@
+id: comb.extremal.cliques.proof
+kind: proof
+cluster: comb-extremal
+status: draft
+title: Cliques that differ in one vertex
+gist: Pairs of cliques of the same size that differ in one vertex are counted in two ways.
+body: |-
+  *The idea*
+
+  If two cliques $A$ and $B$ with $s$ vertices have $s-1$ of them in common, count such pairs by $A\cap B$, and count them by $A$ and the new vertex.
+
+  *The argument*
+
+  Let $P$ be the number of ordered pairs $(A,B)$ of cliques with $s$ vertices and $|A\cap B|=s-1$.
+
+  *Step 1.* $P\ge\frac{s^2N_s^2}{N_{s-1}}-sN_s$. For a clique $C$ with $s-1$ vertices let $d(C)$ be the number of the cliques with $s$ vertices that contain $C$. Then $P=\sum_Cd(C)(d(C)-1)$ and $\sum_Cd(C)=sN_s$. By the inequality of Cauchy and Schwarz $\sum d(C)^2\ge\frac{(sN_s)^2}{N_{s-1}}$.
+
+  *Step 2.* $P\le(n-s)N_s+(s^2-1)N_{s+1}$. For fixed $A$ and a vertex $v\notin A$ count the sets $C\subset A$ with $s-1$ elements such that $C\cup\{v\}$ is a clique. If $v$ is a neighbour of all vertices of $A$, there are $s$ of them, otherwise at most one. So there are at most $n-s$ pairs with this $A$, and $s-1$ more for each $v$ of the first kind. The number of the pairs $(A,v)$ of the first kind is $(s+1)N_{s+1}$.
+
+  *Step 3.* The claims hold. Combine both steps and divide by $N_s$. For $s=2$ we have $N_1=n$, $N_2=m$, so $3N_3\ge m\bigl(\frac{4m}n-n\bigr)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.extremal.cliques
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $P\ge\frac{s^2N_s^2}{N_{s-1}}-sN_s$.
+  title: Count by the common part
+- id: s2
+  output: $P\le(n-s)N_s+(s^2-1)N_{s+1}$.
+  title: Count by the first clique
+- id: s3
+  output: The claims hold.
+  title: The conclusion
+  after:
+  - s1
+  - s2

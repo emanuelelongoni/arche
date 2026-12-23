@@ -1,0 +1,24 @@
+id: ana.cont.intermediate.comparison
+kind: comparison
+cluster: ana-continuity
+status: draft
+title: The last point, the halved interval or the torn interval
+gist: One theorem is seen as a fact about order, about computation and about shape.
+body: |-
+  The proof by a supremum [[ana.cont.intermediate.proof-by-a-supremum]] finds a particular solution, namely the largest $x$ with $f(x)\le c$, if $f(a)\le c\le f(b)$. It uses completeness directly.
+
+  The proof by bisection [[ana.cont.intermediate.proof-by-bisection]] is a method of calculation. After ten steps the solution is known to about one thousandth of the length of the interval. It needs only the signs of $f(m)-c$.
+
+  The proof by connectedness [[ana.cont.intermediate.proof-by-connectedness]] does not mention numbers in the domain. It holds for every connected space in place of $[a,b]$. The use of completeness is hidden in the theorem that intervals are connected.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.cont.intermediate.proof-by-a-supremum
+- ana.cont.intermediate.proof-by-bisection
+- ana.cont.intermediate.proof-by-connectedness
+requires:
+- atom: ana.cont.intermediate
+  capability: read
+  reason: Know that a continuous function takes every value in between.

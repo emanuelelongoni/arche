@@ -1,0 +1,53 @@
+id: x.ring.groebner.twisted-cubic.solution
+kind: solution
+cluster: ring-groebner
+status: draft
+title: Monomials without three products
+gist: The standard monomials are easy to list, and their number grows like three times the degree.
+body: |-
+  *The answer*
+
+  The dimension is $3t+1$.
+
+  *The argument*
+
+  Let $g_1=xz-y^2$, $g_2=xw-yz$ and $g_3=yw-z^2$. The leading monomials are $xz$, $xw$ and $yw$.
+
+  *Step 1.* The $g_i$ form a Gröbner basis. We have
+  $$S(g_1,g_2)=wg_1-zg_2=yz^2-y^2w=-y\,g_3,$$
+  $$S(g_2,g_3)=yg_2-xg_3=xz^2-y^2z=z\,g_1,$$
+  $$S(g_1,g_3)=yw\,g_1-xz\,g_3=xz^3-y^3w=z^2g_1-y^2g_3.$$
+  In the first two cases the remainder is $0$. In the third case the leading monomial of $xz^3-y^3w$ is $xz^3$. One subtracts $z^2g_1$, then $-y^2g_3$, and $0$ is left. Use [[ring.groebner.buchberger]].
+
+  *Step 2.* There are $3t+1$ standard monomials of degree $t$. A monomial is standard if it is not divisible by $xz$, $xw$ or $yw$. If it contains $x$, it is $x^ay^b$ with $a\ge1$ and $a+b=t$; there are $t$ of these. If it contains no $x$ but $y$, it is $y^az^b$ with $a\ge1$; again there are $t$. The others are $z^aw^b$ with $a+b=t$, and there are $t+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.groebner.twisted-cubic
+requires:
+- atom: ring.groebner.buchberger
+  capability: apply
+  reason: Check the three pairs.
+- atom: ring.groebner.hilbert-function
+  capability: apply
+  reason: Count standard monomials.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $g_i$ form a Gröbner basis.
+  title: The three pairs
+- id: s2
+  output: There are $3t+1$ standard monomials of degree $t$.
+  title: Count
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GroebnerBases/TwistedCubic.lean
+  declaration: Arche.Lessons.GroebnerBases.TwistedCubic.twistedCubic
+  scope: Over any field the three bounded S-polynomial reductions prove the graded lex basis property. The homogeneous
+    quotient basis is counted by three intervals of lengths t, t and t+1, including degree zero.

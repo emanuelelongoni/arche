@@ -1,0 +1,59 @@
+id: ana.gamma.zeta-even.proof-by-the-cotangent
+kind: proof
+cluster: ana-gamma
+status: draft
+title: Two power series of the cotangent
+gist: The partial fractions give one power series of the cotangent, and Bernoulli numbers give another.
+body: |-
+  *The idea*
+
+  A function has only one power series. So all values are found at once by comparing coefficients.
+
+  *The argument*
+
+  Let $\zeta(s)=\sum n^{-s}$.
+
+  *Step 1.* For $0<|x|<1$ we have $\pi x\cot\pi x=1-2\sum_{k\ge1}\zeta(2k)x^{2k}$. By [[ana.gamma.cotangent]] the left side is $1-2\sum_n\frac{x^2}{n^2-x^2}$, and $\frac{x^2}{n^2-x^2}=\sum_{k\ge1}\frac{x^{2k}}{n^{2k}}$. All members are positive, so the order of the sums does not matter.
+
+  *Step 2.* For small $|x|$ we have $\pi x\cot\pi x=\sum_{k\ge0}B_{2k}\frac{(2\pi ix)^{2k}}{(2k)!}$. The recursion says that the product of $\sum B_k\frac{z^k}{k!}$ and $\sum_{j\ge0}\frac{z^j}{(j+1)!}$ is $1$. By induction it gives $|B_k|\le k!\,$, so the first series converges for $|z|<1$, and it is $\frac z{e^z-1}$. As $B_1=-\frac12$ and the other odd ones are $0$, $\sum B_{2k}\frac{z^{2k}}{(2k)!}=\frac z{e^z-1}+\frac z2=\frac z2\cdot\frac{e^{z/2}+e^{-z/2}}{e^{z/2}-e^{-z/2}}$. For $z=2\pi ix$ this is $\pi x\cot\pi x$.
+
+  *Step 3.* So $-2\zeta(2k)=B_{2k}\frac{(2\pi i)^{2k}}{(2k)!}$ for $k\ge1$, and $i^{2k}=(-1)^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.gamma.zeta-even
+requires:
+- atom: ana.gamma.cotangent
+  capability: apply
+  reason: Expand each partial fraction.
+- atom: ana.gamma.bernoulli
+  capability: apply
+  reason: Use the recursion for the numbers.
+- atom: ana.series.cauchy-product
+  capability: apply
+  reason: Multiply two power series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<|x|<1$ we have $\pi x\cot\pi x=1-2\sum_{k\ge1}\zeta(2k)x^{2k}$.
+  title: From partial fractions
+- id: s2
+  output: For small $|x|$ we have $\pi x\cot\pi x=\sum_{k\ge0}B_{2k}\frac{(2\pi ix)^{2k}}{(2k)!}$.
+  title: From Bernoulli numbers
+- id: s3
+  output: So $-2\zeta(2k)=B_{2k}\frac{(2\pi i)^{2k}}{(2k)!}$ for $k\ge1$, and $i^{2k}=(-1)^k$.
+  title: Comparison
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/GammaFunction/ZetaEven.lean
+  declaration: Arche.Lessons.GammaFunction.ZetaEven.byCotangent
+  scope: The partial fractions yield one series by nonnegative summation, and the Bernoulli recursion yields the
+    other by a factorial bound and the Cauchy product. Uniqueness applied to the real parts gives every even value,
+    with the three examples in cotValues.

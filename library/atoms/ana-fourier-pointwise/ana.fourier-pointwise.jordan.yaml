@@ -1,0 +1,24 @@
+id: ana.fourier-pointwise.jordan
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Jordan's test
+gist: Near a point of bounded variation the Fourier series converges to the middle of the jump.
+body: |-
+  A function $v:[a,b]\to\mathbb C$ has *bounded variation* if there is a number $V$ with $\sum_{i=1}^m|v(x_i)-v(x_{i-1})|\le V$ for all $a\le x_0\le x_1\le\cdots\le x_m\le b$.
+
+  (Jordan) Let $f$ be periodic and integrable, and let $f$ have bounded variation on $[x-r,x+r]$ for some $r>0$. Then the limits $f(x+)$ and $f(x-)$ from the right and from the left exist, and
+  $$S_Nf(x)\to\frac{f(x+)+f(x-)}2.$$
+  If $f$ is continuous at $x$, the limit is $f(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know the partial sums of an integrable function.
+relations:
+- relation: contrasts-with
+  target: ana.fourier-pointwise.dini
+  reason: There the function must approach its limits at a certain speed. Here the speed does not matter.

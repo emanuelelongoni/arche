@@ -1,0 +1,70 @@
+id: ana.fourier-pointwise.uniqueness.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Integrate the series twice
+gist: Two formal integrations give a continuous function whose second differences are small, so it is a straight
+  line, and its coefficients can be read off.
+body: |-
+  *The idea*
+
+  (Riemann) We cannot integrate the series against $e^{-2\pi inx}$, since we only know convergence at each point. But the series that arises by integrating twice converges uniformly.
+
+  *The argument*
+
+  Let $A_0=c_0$ and $A_n(x)=c_ne^{2\pi inx}+c_{-n}e^{-2\pi inx}$ for $n\ge1$. By assumption $\sum_{n\ge0}A_n(x)=0$ for every $x$.
+
+  *Step 1.* We have $c_n\to0$ for $|n|\to\infty$. Otherwise there are $\delta>0$ and infinitely many $n\ge1$ with $\rho_n=|c_n|+|c_{-n}|\ge\delta$. For these $n$ let $g_n(x)=\frac{|A_n(x)|^2}{\rho_n^2}$. Then $0\le g_n\le1$, and $g_n(x)\to0$ for every $x$, since the terms of a convergent series tend to $0$. By [[ana.measure.dominated]] $\int_0^1g_n\to0$. But $\int_0^1g_n=\frac{|c_n|^2+|c_{-n}|^2}{\rho_n^2}\ge\frac12$.
+
+  *Step 2.* The formula
+  $$F(x)=\frac{c_0x^2}2-\sum_{n\ge1}\frac{A_n(x)}{4\pi^2n^2}$$
+  defines a continuous function on $\mathbb R$. The numbers $c_n$ are bounded, so the series converges uniformly.
+
+  *Step 3.* For every $x$ we have $\frac{F(x+h)+F(x-h)-2F(x)}{h^2}\to0$ for $h\to0$. The second difference of $e^{2\pi inx}$ is $e^{2\pi inx}(2\cos2\pi nh-2)=-4\sin^2(\pi nh)e^{2\pi inx}$, and that of $\frac{x^2}2$ is $h^2$. So for $h>0$ the quotient is
+  $$A_0+\sum_{n\ge1}A_n(x)\Bigl(\frac{\sin\pi nh}{\pi nh}\Bigr)^2.$$
+  By [[ana.fourier-pointwise.second-differences]] (a) it tends to $\sum_{n\ge0}A_n(x)=0$. The quotient is the same for $h$ and $-h$.
+
+  *Step 4.* All $c_n$ are $0$. By [[ana.fourier-pointwise.second-differences]] (b) there are $a,b$ with $F(x)=ax+b$. So
+  $$\frac{c_0x^2}2-ax-b=\sum_{n\ge1}\frac{A_n(x)}{4\pi^2n^2}\qquad\text{for all }x.$$
+  The right side is periodic and continuous, so it is bounded. Hence $c_0=0$ and $a=0$, and the right side is the constant $-b$. The series converges uniformly, so we may multiply by $e^{-2\pi inx}$ and integrate over $[0,1]$ term by term. For $n\ne0$ this gives $\frac{c_n}{4\pi^2n^2}=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.uniqueness
+requires:
+- atom: ana.fourier-pointwise.second-differences
+  capability: apply
+  reason: Use both lemmas for the function that is integrated twice.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Exchange a limit and an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $c_n\to0$ for $|n|\to\infty$.
+  title: The coefficients tend to zero
+- id: s2
+  output: The formula $F(x)=\frac{c_0x^2}2-\sum_{n\ge1}\frac{A_n(x)}{4\pi^2n^2}$.
+  title: The function F
+  after:
+  - s1
+- id: s3
+  output: For every $x$ we have $\frac{F(x+h)+F(x-h)-2F(x)}{h^2}\to0$ for $h\to0$.
+  title: The second differences of F
+  after:
+  - s2
+- id: s4
+  output: All $c_n$ are $0$.
+  title: The coefficients are zero
+  after:
+  - s3
+hypotheses:
+- hypothesis: the series converges to zero at every point
+  used_in:
+  - s1
+  - s3

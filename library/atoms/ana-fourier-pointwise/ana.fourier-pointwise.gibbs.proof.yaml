@@ -1,0 +1,56 @@
+id: ana.fourier-pointwise.gibbs.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: The first arch of the kernel
+gist: The partial sum is the integral of the kernel minus a small line, and the largest integral belongs to the
+  first arch.
+body: |-
+  *The idea*
+
+  The derivative of $S_Nw$ is $D_N-1$. So $S_Nw$ grows along the first arch of $D_N$, and its later changes cancel each other in part.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By integration by parts $\hat w(n)=\frac1{2\pi in}$ for $n\ne0$, and $\hat w(0)=0$. The terms for $n$ and $-n$ together give $\frac{\sin2\pi nx}{\pi n}$. If $x$ is not an integer, $w$ has a derivative at $x$, and [[ana.fourier-pointwise.dini]] applies with $s=w(x)$. If $x$ is an integer, all terms are $0$.
+
+  *Step 2.* Part (b) holds. Let $J_N=\int_0^{1/(2N+1)}D_N(t)\,dt$. For $0\le x\le\frac12$ we have $S_Nw(x)=\int_0^xD_N(t)\,dt-x$. By [[ana.fourier-pointwise.kernel]] (c) this lies between $-\frac12$ and $J_N$. For $\frac12\le x\le1$ we have $S_Nw(x)=-S_Nw(1-x)\le\frac12$. So for $N\ge1$
+  $$J_N-\frac1{2N+1}=S_Nw\Bigl(\frac1{2N+1}\Bigr)\le\max_xS_Nw(x)\le\max\bigl(\tfrac12,J_N\bigr).$$
+  Substitute $u=(2N+1)\pi t$ to get
+  $$J_N=\frac1\pi\int_0^\pi\frac{\sin u}{(2N+1)\sin\frac u{2N+1}}\,du.$$
+  For $N\to\infty$ the function under the integral tends to $\frac{\sin u}u$ uniformly on $(0,\pi]$, because $\frac{\sin v}v\to1$ for $v\to0$. So $J_N\to G$. By (c) we have $G>\frac12$, and both bounds for the maximum tend to $G$.
+
+  *Step 3.* Part (c) holds. For $u\ge0$ we have $\sin u\ge u-\frac{u^3}6+\frac{u^5}{120}-\frac{u^7}{5040}$. Divide by $u$ and integrate:
+  $$G\ge1-\frac{\pi^2}{18}+\frac{\pi^4}{600}-\frac{\pi^6}{35280}>0.58.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.gibbs
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: apply
+  reason: Know that the first arch of the kernel gives the largest integral.
+- atom: ana.fourier-pointwise.dini
+  capability: apply
+  reason: Get the convergence at each point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The series
+- id: s2
+  output: Part (b) holds.
+  title: The largest value
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The number G
+  after:
+  - s2

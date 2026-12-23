@@ -1,0 +1,66 @@
+id: ana.banach-algebras.wiener.proof-by-approximation
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Divide by a polynomial that is close
+gist: A nearby trigonometric polynomial has a smooth inverse, and the difference is so small that a geometric series
+  corrects the error.
+body: |-
+  *The idea*
+
+  (Newman) For smooth functions the claim is easy. The geometric series for $\frac1{P-(P-f)}$ replaces the general $f$ by a polynomial $P$.
+
+  *The argument*
+
+  For a function $g(t)=\sum_nc_ne^{int}$ with $\sum|c_n|<\infty$ let $\|g\|=\sum|c_n|$. The coefficients $c_n$ are determined by $g$. We have $|g(t)|\le\|g\|$ and $\|gh\|\le\|g\|\,\|h\|$, and the space $A$ of these functions is complete. Write $\max|g|$ for the largest value of $|g|$.
+
+  *Step 1.* If $g$ has the period $2\pi$ and a continuous derivative, then $g\in A$ and $\|g\|\le\max|g|+2\max|g'|$. By [[ana.fourier.smooth]] $g$ is the sum of its series, and $g'$ has the coefficients $inc_n$. We have $|c_0|\le\max|g|$. By the Cauchy–Schwarz inequality and [[ana.fourier.parseval]]
+  $$\sum_{n\ne0}|c_n|\le\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_{n\ne0}n^2|c_n|^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\max|g'|\le2\max|g'|.$$
+
+  *Step 2.* We may assume $|f(t)|\ge1$ for all $t$. Then there is a finite sum $P(t)=\sum_{|n|\le m}a_ne^{int}$ with $\|P-f\|\le\frac13$, and $|P(t)|\ge\frac23$ for all $t$. The function $|f|$ is continuous and periodic without zeros, so it has a positive minimum, and we can multiply $f$ by a constant. Take $m$ with $\sum_{|n|>m}|a_n|\le\frac13$. Then $|P-f|\le\frac13$ everywhere.
+
+  *Step 3.* The function $\frac1f$ lies in $A$. Let $M=\max|P'|$. The function $P^{-k}$ is at most $(\frac32)^k$ in absolute value, and its derivative $-kP'P^{-k-1}$ is at most $kM(\frac32)^{k+1}$. By the first step
+  $$\Bigl\|\frac{(P-f)^{k-1}}{P^k}\Bigr\|\le\frac1{3^{k-1}}\Bigl(\frac32\Bigr)^k(1+3kM)=\frac{3(1+3kM)}{2^k}\qquad(k\ge1).$$
+  The sum of these numbers is finite, so $\sum_{k\ge1}\frac{(P-f)^{k-1}}{P^k}$ converges in $A$ to a function $g$. At each $t$ it is a geometric series with the ratio $\frac{P-f}P$, whose absolute value is at most $\frac12$. Its sum is $\frac1{P-(P-f)}=\frac1f$. So $\frac1f=g\in A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.banach-algebras.wiener
+requires:
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Know that a function with a continuous derivative is the sum of its series, and the coefficients of the
+    derivative.
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Bound the coefficients by the derivative.
+- atom: ana.banach-algebras.algebra
+  capability: read
+  reason: Know complete algebras with a norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g$ has the period $2\pi$ and a continuous derivative, then $g\in A$ and $\|g\|\le\max|g|+2\max|g'|$.
+  title: The norm of a smooth function
+- id: s2
+  output: We may assume $|f(t)|\ge1$ for all $t$.
+  title: A polynomial near f
+  after:
+  - s1
+- id: s3
+  output: The function $\frac1f$ lies in $A$.
+  title: The series for the inverse
+  after:
+  - s2
+hypotheses:
+- hypothesis: f has no zero
+  used_in:
+  - s2
+- hypothesis: the sum of the absolute values of the coefficients is finite
+  used_in:
+  - s2

@@ -1,0 +1,61 @@
+id: ana.fourier-pointwise.lacunary.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Test with a Riesz product
+gist: The integral of the function against a suitable Riesz product is half of the sum of the absolute values of
+  the coefficients.
+body: |-
+  *The idea*
+
+  A nonnegative function $R$ with integral $1$ satisfies $|\int f\overline R|\le\max|f|$. If the coefficients of $R$ at the $\lambda_k$ have the same arguments as those of $f$, the integral adds up absolute values.
+
+  *The argument*
+
+  *Step 1.* Choose an integer $r\ge1$ such that $M=q^r$ satisfies $M\ge3$ and $\frac1{M-1}<1-\frac1q$. Let $K$ be a finite set of indices $k$ that are congruent modulo $r$. Then the numbers $\lambda_k$ with $k\in K$ satisfy the condition of [[ana.fourier-pointwise.riesz-products]], and each product $R$ for them has $\hat R(\lambda_j)=0$ for all $j\notin K$. The quotient of two neighbours is at least $q^r=M$. If $j\ne k$, then $\lambda_j\ge q\lambda_k$ or $\lambda_j\le\frac{\lambda_k}q$, so $|\lambda_j-\lambda_k|\ge(1-\frac1q)\lambda_k>\frac{\lambda_k}{M-1}$. By part (c) there $\hat R(\lambda_j)=0$.
+
+  *Step 2.* If $p=\sum_{k\le m}c_ke^{2\pi i\lambda_kx}$, then $\sum_{k\le m}|c_k|\le2r\max|p|$. Let $K$ be the set of all $k\le m$ in one class modulo $r$. Choose $u_k$ with $|u_k|=1$ and $c_k\overline{u_k}=|c_k|$ for $k\in K$, and let $R$ be the product for these numbers. Then
+  $$\int_0^1p(x)\overline{R(x)}\,dx=\sum_{k\le m}c_k\overline{\hat R(\lambda_k)}=\frac12\sum_{k\in K}|c_k|.$$
+  As $R\ge0$ has the integral $1$, the left side is at most $\max|p|$. Add this over the $r$ classes.
+
+  *Step 3.* The theorem holds with $C=2r$. The average $\sigma_Nf$ is a polynomial as in the second step, with the coefficients $\bigl(1-\frac{\lambda_k}N\bigr)\hat f(\lambda_k)$ for $\lambda_k<N$. By the first two steps of [[ana.fourier.fejer.proof]] we have $\max|\sigma_Nf|\le\max|f|$. So for every $m$ and every $N>\lambda_m$
+  $$\sum_{k\le m}\Bigl(1-\frac{\lambda_k}N\Bigr)|\hat f(\lambda_k)|\le2r\max|f|.$$
+  Let $N\to\infty$, and then $m\to\infty$. The uniform convergence follows from [[ana.fourier.smooth]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.lacunary
+requires:
+- atom: ana.fourier-pointwise.riesz-products
+  capability: apply
+  reason: Choose a nonnegative function with given coefficients.
+- atom: ana.fourier.fejer.proof
+  capability: apply
+  reason: Know that averages do not increase the maximum.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Get uniform convergence from absolute convergence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Choose an integer $r\ge1$ such that $M=q^r$ satisfies $M\ge3$ and $\frac1{M-1}<1-\frac1q$.
+  title: Divide the frequencies into classes
+- id: s2
+  output: If $p=\sum_{k\le m}c_ke^{2\pi i\lambda_kx}$, then $\sum_{k\le m}|c_k|\le2r\max|p|$.
+  title: Trigonometric polynomials
+  after:
+  - s1
+- id: s3
+  output: The theorem holds with $C=2r$.
+  title: Continuous functions
+  after:
+  - s2
+hypotheses:
+- hypothesis: the frequencies grow at least by the factor q
+  used_in:
+  - s1

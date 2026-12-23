@@ -1,0 +1,55 @@
+id: ana.fourier-pointwise.second-differences.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Partial summation, and a maximum
+gist: The weights have a finite total change, which gives the first lemma, and a small parabola moves the maximum
+  to an inner point, which gives the second.
+body: |-
+  *The idea*
+
+  For the first lemma write the terms as differences of partial sums. For the second one assume that the graph is above its chord somewhere. Then add a parabola that is bent upwards so little that there is still a largest value inside. There the second difference cannot be positive.
+
+  *The argument*
+
+  *Step 1.* The function $u$ has a continuous derivative on $[0,\infty)$, and $V=\int_0^\infty|u'(t)|\,dt$ is finite. The quotient $\frac{\sin\pi t}{\pi t}$ is the sum of a power series. For $t\ge1$ we have
+  $$|u'(t)|=\Bigl|\frac{2\sin\pi t\cos\pi t}{\pi t^2}-\frac{2\sin^2\pi t}{\pi^2t^3}\Bigr|\le\frac1{t^2}.$$
+
+  *Step 2.* Part (a) holds. We may subtract $s$ from $a_0$, because $u(0)=1$. So let $s=0$, and let $s_n=a_0+\cdots+a_n$. Then
+  $$\sum_{n=0}^Na_nu(nh)=s_Nu(Nh)+\sum_{n=0}^{N-1}s_n\bigl(u(nh)-u((n+1)h)\bigr).$$
+  For $N\to\infty$ the first term tends to $0$. The sum on the right converges absolutely, since the $s_n$ are bounded and $\sum_n|u(nh)-u((n+1)h)|\le V$. Let $\varepsilon>0$, $|s_n|\le T$ for all $n$, and $|s_n|\le\varepsilon$ for $n\ge m$. Then the limit is at most $T\int_0^{mh}|u'(t)|\,dt+\varepsilon V$ in absolute value. For $h\to0$ the integral tends to $0$.
+
+  *Step 3.* Part (b) holds. We may take the real and the imaginary part, so let $F$ be real. It is enough to show that $F$ is equal to its chord on every interval $[a,b]$. Let $H$ be the difference of $F$ and the chord. Then $H(a)=H(b)=0$, and $H$ satisfies the same condition as $F$. Suppose that $H(c)>0$ for some $c$ in $(a,b)$. For small $\varepsilon>0$ the function $H_1(x)=H(x)+\varepsilon(x-a)(x-b)$ is still positive at $c$, and it is $0$ at $a$ and $b$. By [[ana.cont.extreme]] it has a largest value on $[a,b]$, at a point $x$ inside. So $H_1(x+h)+H_1(x-h)-2H_1(x)\le0$ for all small $h$. But this number divided by $h^2$ tends to $0+2\varepsilon>0$. This is a contradiction. If $H(c)<0$, use $-H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.second-differences
+requires:
+- atom: ana.cont.extreme
+  capability: apply
+  reason: Find a point where a continuous function is largest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $u$ has a continuous derivative on $[0,\infty)$, and $V=\int_0^\infty|u'(t)|\,dt$ is finite.
+  title: The weights have bounded total change
+- id: s2
+  output: Part (a) holds.
+  title: Riemann's sum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Schwarz's lemma
+hypotheses:
+- hypothesis: the series converges
+  used_in:
+  - s2
+- hypothesis: F is continuous
+  used_in:
+  - s3

@@ -1,0 +1,63 @@
+id: ana.fourier-pointwise.kernel.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Positive and negative pieces of decreasing size
+gist: Between two neighbouring zeros the kernel has one sign, and the areas of these pieces decrease, so their alternating
+  sum is controlled by the first one.
+body: |-
+  *The idea*
+
+  The kernel changes its sign at regular distances, while the factor $\frac1{\sin\pi t}$ decreases. So the integral of the kernel behaves like an alternating sum with decreasing terms.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The formula for $D_N$ is a geometric sum, and only the term $n=0$ contributes to $\int_{-1/2}^{1/2}D_N=1$. As $D_N$ is even, half of this belongs to $[0,\frac12]$. Insert the definition of $\hat f(n)$ and use the periodicity to get $S_Nf(x)=\int_{-1/2}^{1/2}f(x-t)D_N(t)\,dt$. Then put $t$ and $-t$ together.
+
+  *Step 2.* Part (b) holds. Let $\varepsilon>0$. By [[ana.measure.continuous-dense]] there is a continuous $g$ on $[a,b]$ with $\int_a^b|h-g|\le\varepsilon$. By [[ana.fourier.riemann-lebesgue]] the integral for $g$ tends to $0$. The integral for $h$ differs from it by at most $\varepsilon$ for every $s$.
+
+  *Step 3.* Part (c) holds. For $N=0$ the four numbers are $0$, $x$, $1$ and $1$. Let $N\ge1$ and $d=\frac1{2N+1}$. On $[0,\frac12]$ the function $D_N$ has the zeros $d,2d,\ldots,Nd$. It is positive on $[0,d)$, and it changes its sign at each of them. If $t$ and $t+d$ lie in $(0,\frac12]$, then $|D_N(t+d)|\le|D_N(t)|$, since the numerator keeps its absolute value and $\sin\pi t$ increases. So the integrals of $|D_N|$ over $[0,d],[d,2d],\ldots,[(N-1)d,Nd]$ and $[Nd,x]$ decrease, where the list stops at $x$ and the last piece may be incomplete. Hence $\int_0^xD_N$ is an alternating sum of decreasing terms that starts with a positive one, or a part of the first term. It lies between $0$ and the first complete term $\int_0^dD_N$. This is at most $1$, because $|D_N|\le2N+1$.
+
+  *Step 4.* Part (d) holds. Let $0\le x\le\frac12$. Then
+  $$\frac1\pi\sum_{k=1}^n\frac{\sin2\pi kx}k=\int_0^x2\sum_{k=1}^n\cos2\pi kt\,dt=\int_0^xD_n(t)\,dt-x.$$
+  By the third step this lies in $[-\frac12,1]$. The sum is an odd and periodic function of $x$, so the bound $\pi$ for its absolute value holds for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.kernel
+requires:
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate an integrable function by a continuous one.
+- atom: ana.fourier.riemann-lebesgue
+  capability: apply
+  reason: Know the oscillating integral for continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The integral formula
+- id: s2
+  output: Part (b) holds.
+  title: Oscillation
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Integrals of the kernel
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: The sine sums
+  after:
+  - s3
+hypotheses:
+- hypothesis: h is integrable
+  used_in:
+  - s2

@@ -1,0 +1,42 @@
+id: ana.fourier-pointwise.false-half.witness
+kind: witness
+cluster: ana-fourier-pointwise
+status: draft
+title: Polynomials with signs that keep them small
+gist: The signs of Shapiro's polynomials keep the maximum near the square root of the length, and a sum of such
+  blocks has coefficients whose sum diverges.
+body: |-
+  Write $e_n(x)=e^{2\pi inx}$.
+
+  *Small polynomials.* Let $P_0=Q_0=1$ and
+  $$P_{k+1}=P_k+e_{2^k}Q_k,\qquad Q_{k+1}=P_k-e_{2^k}Q_k.$$
+  By induction $P_k$ has the frequencies $0,1,\ldots,2^k-1$, each with a coefficient $1$ or $-1$. Since $|a+b|^2+|a-b|^2=2|a|^2+2|b|^2$, we have $|P_k|^2+|Q_k|^2=2^{k+1}$. So $|P_k|\le2^{(k+1)/2}$ everywhere.
+
+  *Derivatives.* If $p$ is a sum of terms $c_ke_k$ with $0\le k\le n$ and $n\ge1$, then $|p'|\le2\pi n\max|p|$. Let $F_n$ be the kernel in [[ana.fourier.fejer.proof]]. The coefficient of $e_nF_n$ at $k$ is $1-\frac{|k-n|}n=\frac kn$ for $0\le k\le n$. So
+  $$p'(x)=2\pi in\int_0^1p(x-t)e_n(t)F_n(t)\,dt,$$
+  and $F_n\ge0$ has the integral $1$.
+
+  *The function.* Let $f=\sum_{k\ge0}f_k$ with $f_k=2^{-k}e_{2^k}P_k$. As $|f_k|\le\sqrt2\cdot2^{-k/2}$, the series converges uniformly, and $f$ is continuous. The frequencies of $f_k$ are the numbers $n$ with $2^k\le n<2^{k+1}$, and there $|\hat f(n)|=2^{-k}$. Each block contributes $2^k\cdot2^{-k}=1$ to $\sum|\hat f(n)|$. So this sum is infinite.
+
+  *The exponent.* Let $d=|x-y|>0$. By the bounds for $f_k$ and its derivative
+  $$|f_k(x)-f_k(y)|\le2\sqrt2\cdot2^{-k/2}\qquad\text{and}\qquad|f_k(x)-f_k(y)|\le4\sqrt2\,\pi\,2^{k/2}d.$$
+  Use the second bound if $2^k\le\frac1d$ and the first one otherwise. Both are parts of geometric series with the ratio $\sqrt2$ or $\frac1{\sqrt2}$, so $\sum2^{k/2}\le4d^{-1/2}$ over the first set and $\sum2^{-k/2}\le4d^{1/2}$ over the second one. Hence $|f(x)-f(y)|\le(16\sqrt2\,\pi+8\sqrt2)\,d^{1/2}\le90\,|x-y|^{1/2}$.
+
+  *What is true*
+
+  By [[ana.fourier-pointwise.absolutely]] every exponent greater than $\frac12$ is enough.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.fourier-pointwise.false-half
+requires:
+- atom: ana.fourier-pointwise.absolutely
+  capability: read
+  reason: Know why larger exponents behave differently.
+- atom: ana.fourier.fejer.proof
+  capability: apply
+  reason: Use the kernel with positive values and integral one.
+parts:
+- id: what-is-true
+  title: What is true

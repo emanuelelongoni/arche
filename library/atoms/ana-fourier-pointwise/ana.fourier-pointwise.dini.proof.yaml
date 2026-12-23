@@ -1,0 +1,51 @@
+id: ana.fourier-pointwise.dini.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Divide by the sine
+gist: The condition says that the difference divided by the sine is still integrable, and then the oscillation makes
+  the integral small.
+body: |-
+  *The idea*
+
+  Apart from the factor $\frac1{\sin\pi t}$ the kernel is a pure oscillation. Dini's condition allows us to put this factor into the function.
+
+  *The argument*
+
+  *Step 1.* We have $S_Nf(x)-s=\int_0^{1/2}\varphi(t)D_N(t)\,dt$ with $\varphi(t)=f(x+t)+f(x-t)-2s$. This is [[ana.fourier-pointwise.kernel]] (a), because $2s\int_0^{1/2}D_N=s$.
+
+  *Step 2.* We have $S_Nf(x)\to s$. For $0<t\le\frac12$ we know $\sin\pi t\ge2t$. So $h(t)=\frac{\varphi(t)}{\sin\pi t}$ is integrable on $(0,\frac12)$. The integral in the first step is $\int_0^{1/2}h(t)\sin((2N+1)\pi t)\,dt$. It tends to $0$ by part (b) of the same theorem.
+
+  *Step 3.* The two special cases satisfy the condition. Take $s=f(x)$ or $s=\frac{f(x+)+f(x-)}2$. Then $|\varphi(t)|\le2Ct^\alpha$ for $0<t\le\delta$, and $\int_0^\delta t^{\alpha-1}dt<\infty$. For $\delta\le t\le\frac12$ the factor $\frac1t$ is bounded, and $\varphi$ is integrable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.dini
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: apply
+  reason: Write the partial sum as an integral, and let the oscillation grow.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $S_Nf(x)-s=\int_0^{1/2}\varphi(t)D_N(t)\,dt$ with $\varphi(t)=f(x+t)+f(x-t)-2s$.
+  title: The difference as an integral
+- id: s2
+  output: We have $S_Nf(x)\to s$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The two special cases satisfy the condition.
+  title: The two special cases
+  after:
+  - s2
+hypotheses:
+- hypothesis: the integral with the factor one over t is finite
+  used_in:
+  - s2

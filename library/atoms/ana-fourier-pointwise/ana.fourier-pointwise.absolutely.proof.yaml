@@ -1,0 +1,50 @@
+id: ana.fourier-pointwise.absolutely.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Compare a function with its translate
+gist: The mean square of a difference of translates bounds the coefficients in each block of frequencies between
+  two powers of two.
+body: |-
+  *The idea*
+
+  A translation by $h$ multiplies the coefficient at $n$ by $e^{2\pi inh}$. If $h$ is about $\frac1{|n|}$, this changes the coefficient by an amount of its own size.
+
+  *The argument*
+
+  *Step 1.* For $m\ge1$ let $B_m$ be the set of the integers $n$ with $2^{m-1}\le|n|<2^m$. Then $\sum_{n\in B_m}|\hat f(n)|^2\le\frac{L^2}2\,2^{-2\alpha(m+1)}$. Let $h=2^{-m-2}$ and $g(x)=f(x+h)-f(x-h)$. Then $\hat g(n)=2i\sin(2\pi nh)\hat f(n)$. For $n\in B_m$ we have $\frac\pi4\le2\pi|n|h<\frac\pi2$, so $4\sin^2(2\pi nh)\ge2$. As $|g|\le L(2h)^\alpha$, [[ana.fourier.parseval]] gives
+  $$2\sum_{n\in B_m}|\hat f(n)|^2\le\int_0^1|g(x)|^2dx\le L^2(2h)^{2\alpha}=L^2\,2^{-2\alpha(m+1)}.$$
+
+  *Step 2.* The sum of all $|\hat f(n)|$ is finite. The set $B_m$ has $2^m$ elements. By the Cauchy–Schwarz inequality
+  $$\sum_{n\in B_m}|\hat f(n)|\le2^{m/2}\cdot\frac L{\sqrt2}\,2^{-\alpha(m+1)}\le L\,2^{m(\frac12-\alpha)}.$$
+  Since $\alpha>\frac12$, the sum over $m\ge1$ is finite. The function $f$ is continuous, so $S_Nf\to f$ uniformly by [[ana.fourier.smooth]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.absolutely
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Express the mean square by the coefficients.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Get uniform convergence from absolute convergence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $m\ge1$ let $B_m$ be the set of the integers $n$ with $2^{m-1}\le|n|<2^m$.
+  title: One block of frequencies
+- id: s2
+  output: The sum of all $|\hat f(n)|$ is finite.
+  title: All blocks
+  after:
+  - s1
+hypotheses:
+- hypothesis: the exponent is greater than one half
+  used_in:
+  - s2

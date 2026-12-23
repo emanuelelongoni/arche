@@ -1,0 +1,23 @@
+id: ana.fourier.divergence.comparison
+kind: comparison
+cluster: ana-fourier-pointwise
+status: draft
+title: Existence or a formula
+gist: One proof shows that a divergent series must exist, and the other one writes down such a function.
+body: |-
+  The proof [[ana.fourier.divergence.proof]] computes the norm of the map $f\mapsto S_Nf(0)$ and uses the principle of uniform boundedness. It needs little calculation, and it applies to every method of summation whose norms are not bounded. But it does not show a function.
+
+  The proof [[ana.fourier.divergence.proof-by-fejer-polynomials]] gives a formula for $f$ and also the numbers $N$ for which $S_Nf(0)$ is large. It needs one more fact, the bound for the sums $\sum\frac{\sin2\pi kx}k$.
+
+  Both use the same weak point. The kernel $D_N$ has bounded integrals over all intervals, but its absolute value has not.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- ana.fourier.divergence.proof
+- ana.fourier.divergence.proof-by-fejer-polynomials
+requires:
+- atom: ana.fourier.divergence
+  capability: read
+  reason: Know what both proofs show.

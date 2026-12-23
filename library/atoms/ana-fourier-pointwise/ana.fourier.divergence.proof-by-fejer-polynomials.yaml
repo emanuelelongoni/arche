@@ -1,0 +1,52 @@
+id: ana.fourier.divergence.proof-by-fejer-polynomials
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Add up Fejér's polynomials
+gist: Some bounded polynomials have a large partial sum in the middle, and a sum of such polynomials with separate
+  frequencies has unbounded partial sums.
+body: |-
+  *The idea*
+
+  The sum $\sum\frac{\sin2\pi kx}k$ is bounded. But if we keep only the half of its terms $e^{2\pi ikx}$ with $k<0$, we get the harmonic sum at $x=0$. Multiplying by $e^{2\pi imx}$ moves the cut between the two halves to the frequency $m$, where a partial sum can end.
+
+  *The argument*
+
+  *Step 1.* For $n\ge1$ let $Q_n(x)=e^{4\pi inx}\sum_{k=1}^n\frac{e^{-2\pi ikx}-e^{2\pi ikx}}k$. Then $|Q_n(x)|\le2\pi$ for all $x$, $Q_n(0)=0$, and $S_{2n}Q_n(0)=\sum_{k=1}^n\frac1k\ge\log n$. The sum is $-2i\sum\frac{\sin2\pi kx}k$, so [[ana.fourier-pointwise.kernel]] (d) gives the bound. The frequencies in $Q_n$ are $2n-k$ and $2n+k$ with $1\le k\le n$. They lie in $[n,3n]$, and $S_{2n}$ keeps exactly the terms with $2n-k$.
+
+  *Step 2.* Let $n_j=2^{j^3}$ for $j\ge1$. The sum $f=\sum_{j\ge1}\frac1{j^2}Q_{n_j}$ is a continuous periodic function, and $S_Nf=\sum_j\frac1{j^2}S_NQ_{n_j}$ for every $N$. The series converges uniformly, because $\sum\frac{2\pi}{j^2}<\infty$. So $f$ is continuous by [[ana.contract.sup-norm]], and each coefficient $\hat f(n)$ is the sum of the coefficients of the terms.
+
+  *Step 3.* The numbers $S_{2n_j}f(0)$ are not bounded. We have $n_{j+1}\ge2^7n_j$. So all frequencies of $Q_{n_i}$ are less than $2n_j$ if $i<j$, and greater than $2n_j$ if $i>j$. The terms with $i<j$ contribute $\frac1{i^2}Q_{n_i}(0)=0$, and those with $i>j$ contribute nothing. Hence
+  $$S_{2n_j}f(0)=\frac1{j^2}S_{2n_j}Q_{n_j}(0)\ge\frac{\log n_j}{j^2}=j\log2.$$
+  This tends to infinity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier.divergence
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: apply
+  reason: Know that the sine sums are bounded.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Know that a uniform limit is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ let $Q_n(x)=e^{4\pi inx}\sum_{k=1}^n\frac{e^{-2\pi ikx}-e^{2\pi ikx}}k$.
+  title: Bounded polynomials with large partial sums
+- id: s2
+  output: Let $n_j=2^{j^3}$ for $j\ge1$.
+  title: The function
+  after:
+  - s1
+- id: s3
+  output: The numbers $S_{2n_j}f(0)$ are not bounded.
+  title: The partial sums at zero
+  after:
+  - s2

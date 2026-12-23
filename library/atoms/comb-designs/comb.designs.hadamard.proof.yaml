@@ -1,0 +1,51 @@
+id: comb.designs.hadamard.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Remove a row and a column of ones
+gist: The places of the positive signs in the remaining rows are the blocks, and the squares in a field give a symmetric
+  matrix of signs.
+body: |-
+  *The idea*
+
+  Changing the sign of a row or a column keeps the property. So the first row and the first column may be taken to consist of $1$ only.
+
+  *The argument*
+
+  *Step 1.* A Hadamard matrix of order $4n$ gives the design. Let the first row and column consist of $1$. Every other row has $2n$ entries $1$. For two different ones let $c$ be the number of places where both are $1$. They agree in $2n$ places, and the number of places where both are $-1$ is $4n-(2n+2n-c)=c$. So $c=n$. Without the first column each of the $4n-1$ rows gives a set of $2n-1$ places, and two of them have $n-1$ common places. By the same argument for the transposed matrix, any two places lie in exactly $n-1$ of the sets.
+
+  *Step 2.* The design gives a Hadamard matrix. Take the incidence matrix, write $-1$ for $0$, and add a row and a column of $1$. Two blocks have $n-1$ common points, and $4n-1-2(2n-1)+(n-1)=n$ points lie in none of them. So with the additional column the rows agree in $2n$ places. A block and the additional row agree in $2n-1+1$ places.
+
+  *Step 3.* Let $\chi(a)$ be $1$, $-1$ or $0$ if $a$ is a square different from $0$, no square, or $0$ in a field $F$ with $q$ elements. The matrix $C$ of order $q+1$ with $0$ at the first place, $1$ in the rest of the first row and column, and $\chi(a-b)$ for $a,b\in F$ is symmetric with $C^2=q\,1$. It is symmetric, because $\chi(-1)=1$. We have $\sum_a\chi(a)=0$. For $d\ne0$ we have $\sum_a\chi(a)\chi(a+d)=\sum_{a\ne0}\chi(1+\frac da)=-\chi(1)=-1$, since $1+\frac da$ runs through all elements except $1$. So two different rows of $C$ are perpendicular, and each row contains $q$ signs.
+
+  *Step 4.* Part (b) holds. Let $H$ be the matrix of order $2(q+1)$ in which each entry $c=\pm1$ of $C$ is replaced by $c\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and each $0$ on the diagonal by $\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}$. Call these blocks $cP$ and $Q$. Then $PP^{\mathsf T}=QQ^{\mathsf T}=2$ and $PQ^{\mathsf T}+QP^{\mathsf T}=0$. The product of a row of blocks with itself is $2q+2$. For two different rows it is $\sum cc'PP^{\mathsf T}$, which is $0$ by the third step, plus $c\,(PQ^{\mathsf T}+QP^{\mathsf T})=0$, because $C$ is symmetric. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.hadamard
+requires:
+- atom: comb.algebraic.hadamard
+  capability: apply
+  reason: Use the number of equal signs in two rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A Hadamard matrix of order $4n$ gives the design.
+  title: From the matrix to the design
+- id: s2
+  output: The design gives a Hadamard matrix.
+  title: From the design to the matrix
+- id: s3
+  output: Let $\chi(a)$ be $1$, $-1$ or $0$ if $a$ is a square different from $0$, no square, or $0$ in a field
+    $F$ with $q$ elements.
+  title: A matrix with zeros on the diagonal
+- id: s4
+  output: Part (b) holds.
+  title: Paley's second construction
+  after:
+  - s3

@@ -1,0 +1,40 @@
+id: comb.designs.fisher.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: The rank of the incidence matrix
+gist: A product of the incidence matrix with its transpose is invertible, so the matrix has at least as many columns
+  as rows.
+body: |-
+  *The idea*
+
+  Let $N$ be the matrix with a row for each point $x$ and a column for each block $B$, with the entry $1$ if $x\in B$ and $0$ otherwise.
+
+  *The argument*
+
+  *Step 1.* We have $NN^{\mathsf T}=(r-\lambda)1+\lambda J$, where $J$ has only entries $1$, and $r>\lambda$. The entry at $(x,y)$ is the number of blocks that contain $x$ and $y$. By [[comb.designs.parameters]] $r=\lambda\frac{v-1}{k-1}>\lambda$.
+
+  *Step 2.* The inequality holds. For a column $z\ne0$ of $v$ real numbers $z^{\mathsf T}NN^{\mathsf T}z=(r-\lambda)|z|^2+\lambda\bigl(\sum z_x\bigr)^2>0$. So $NN^{\mathsf T}$ has rank $v$. Its rank is at most the number $b$ of the columns of $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.fisher
+requires:
+- atom: comb.designs.parameters
+  capability: apply
+  reason: Use the number of blocks through a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $NN^{\mathsf T}=(r-\lambda)1+\lambda J$, where $J$ has only entries $1$, and $r>\lambda$.
+  title: The product
+- id: s2
+  output: The inequality holds.
+  title: The rank
+  after:
+  - s1

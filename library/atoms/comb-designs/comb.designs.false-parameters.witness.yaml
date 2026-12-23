@@ -1,0 +1,30 @@
+id: comb.designs.false-parameters.witness
+kind: witness
+cluster: comb-designs
+status: draft
+title: Thirty-six points in blocks of six
+gist: The numbers fit, but the system would be a plane of order six, and there is none.
+body: |-
+  Let $v=36$ and $k=6$. Then $\frac{35}5=7$ and $\frac{36\cdot35}{30}=42$ are integers. Suppose that there is a system $S(2,6,36)$. Each point lies in $7$ blocks. Let $\ell$ be a block and $p$ a point outside. The blocks through $p$ and the points of $\ell$ are $6$ different ones, so exactly one block through $p$ has no common point with $\ell$. So the system is an affine plane. By [[geo.projective.completion]] it can be completed to a projective plane, whose lines have $7$ points, so its order is $6$. By [[geo.projective.bruck-ryser]] there is no such plane.
+
+  *What is true*
+
+  For fixed $k$ the conditions are sufficient for all large $v$, by a theorem of Wilson. For $k=3$ they are sufficient for all $v$. For systems with $t\ge3$ the same was shown by Keevash.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: comb.designs.false-parameters
+requires:
+- atom: comb.designs.false-parameters
+  capability: read
+  reason: Test the claim on a square number of points.
+- atom: geo.projective.bruck-ryser
+  capability: apply
+  reason: Exclude a projective plane of order six.
+- atom: geo.projective.completion
+  capability: apply
+  reason: Complete an affine plane.
+parts:
+- id: what-is-true
+  title: What is true

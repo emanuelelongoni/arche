@@ -1,0 +1,40 @@
+id: comb.designs.steiner.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Three copies of a multiplication table
+gist: Take three copies of a commutative multiplication, and let the product of two points of one copy lie in the
+  next one.
+body: |-
+  *The idea*
+
+  Take $X=Q\times\mathbb Z/3$ with a finite set $Q$ that has a commutative operation $\circ$ for which each equation $x\circ z=y$ has exactly one solution $z$. Form the triples $\{(x,i),(y,i),(x\circ y,i+1)\}$ for $x\ne y$.
+
+  *The argument*
+
+  By [[comb.designs.parameters]] the condition is necessary. (Bose and Skolem) We construct the systems.
+
+  *Step 1.* For $v=6n+3$ there is a system. Let $Q=\mathbb Z/(2n+1)$ and $x\circ y=(n+1)(x+y)$. As $2(n+1)=1$ in $Q$, we have $x\circ x=x$, and $n+1$ is invertible. Add the triples $\{(x,0),(x,1),(x,2)\}$ for all $x\in Q$. The points $(x,i)$ and $(x,j)$ with $i\ne j$ lie in one of these. The points $(x,i)$ and $(y,i)$ with $x\ne y$ lie in the triple with $x\circ y$. For $(x,i)$ and $(y,i+1)$ with $x\ne y$ let $x\circ z=y$. Then $z\ne x$, and the triple of $x$ and $z$ contains both. So each pair lies in a triple. The number of triples is $(2n+1)+3n(2n+1)=\frac{v(v-1)}6$, so the triples contain exactly as many pairs as there are. So no pair occurs twice.
+
+  *Step 2.* For $v=6n+1$ with $n\ge1$ there is a system. Let $Q=\{0,\ldots,2n-1\}$. For the remainder $s$ of $x+y$ after division by $2n$ let $x\circ y=\frac s2$ for even $s$ and $x\circ y=n+\frac{s-1}2$ for odd $s$. This is commutative, and equations have exactly one solution, because $s\mapsto x\circ y$ is a bijection of $Q$. For $0\le x<n$ we have $x\circ x=x$ and $(x+n)\circ(x+n)=x$. Add one point $\infty$, the triples $\{(x,0),(x,1),(x,2)\}$ for $0\le x<n$, and the triples $\{\infty,(x+n,i),(x,i+1)\}$ for $0\le x<n$ and $i\in\mathbb Z/3$. The pairs with $\infty$ and the pairs in one copy are covered. For $(x,i)$ and $(y,i+1)$ let $x\circ z=y$. If $z\ne x$, the triple of $x$ and $z$ contains both. If $z=x$, then $y=x\circ x$. For $x<n$ this means $y=x$, and for $x=x'+n$ it means $y=x'$. Both pairs lie in an added triple. The number of triples is $n+3n+3n(2n-1)=n(6n+1)=\frac{v(v-1)}6$. So again no pair occurs twice. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.steiner
+requires:
+- atom: comb.designs.parameters
+  capability: apply
+  reason: Exclude the other numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $v=6n+3$ there is a system.
+  title: The remainder three
+- id: s2
+  output: For $v=6n+1$ with $n\ge1$ there is a system.
+  title: The remainder one

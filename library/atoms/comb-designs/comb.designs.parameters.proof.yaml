@@ -1,0 +1,39 @@
+id: comb.designs.parameters.proof
+kind: proof
+cluster: comb-designs
+status: draft
+title: Count the larger sets around a given one
+gist: Count pairs of a block and a set of t points between a given set and the block.
+body: |-
+  *The idea*
+
+  Fix a set $I$ of $i$ points, and count the pairs $(T,B)$ with $I\subseteq T\subseteq B$ and $|T|=t$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There are $\binom{v-i}{t-i}$ sets $T$, and each one lies in $\lambda$ blocks. On the other hand each block $B\supseteq I$ contains $\binom{k-i}{t-i}$ sets $T$ with $I\subseteq T$.
+
+  *Step 2.* Parts (b) and (c) hold. For $t=2$ part (a) gives $r=\lambda_1=\lambda\frac{v-1}{k-1}$ and $b=\lambda_0=\lambda\frac{v(v-1)}{k(k-1)}$. For $k=3$, $\lambda=1$ the numbers $\frac{v-1}2$ and $\frac{v(v-1)}6$ are integers. So $v$ is odd, and $v$ or $v-1$ is divisible by $3$. The remainder is $1$ or $3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: comb.designs.parameters
+requires:
+- atom: comb.count.handshake
+  capability: apply
+  reason: Count pairs in two ways.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The number of blocks
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: Two special cases
+  after:
+  - s1

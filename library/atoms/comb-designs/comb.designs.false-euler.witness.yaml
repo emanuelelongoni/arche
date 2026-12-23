@@ -1,0 +1,36 @@
+id: comb.designs.false-euler.witness
+kind: witness
+cluster: comb-designs
+status: draft
+title: Parker's square of order ten
+gist: One table with a hundred different numbers of two digits disproves the conjecture.
+body: |-
+  In the following table the first digits form a Latin square, the second digits form a Latin square, and the hundred numbers from $00$ to $99$ all occur.
+  $$\begin{array}{cccccccccc}
+  00&47&18&76&29&93&85&34&61&52\\
+  86&11&57&28&70&39&94&45&02&63\\
+  95&80&22&67&38&71&49&56&13&04\\
+  59&96&81&33&07&48&72&60&24&15\\
+  73&69&90&82&44&17&58&01&35&26\\
+  68&74&09&91&83&55&27&12&46&30\\
+  37&08&75&19&92&84&66&23&50&41\\
+  14&25&36&40&51&62&03&77&88&99\\
+  21&32&43&54&65&06&10&89&97&78\\
+  42&53&64&05&16&20&31&98&79&87
+  \end{array}$$
+
+  *What is true*
+
+  For $n=2$ the claim holds, as one sees at once. For $n=6$ it holds by a long examination of cases, which Tarry carried out in 1901. For all other $n$ with the remainder $2$ it is false, as Bose, Shrikhande and Parker showed in 1960.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: comb.designs.false-euler
+requires:
+- atom: comb.designs.false-euler
+  capability: read
+  reason: Test the claim for ten rows.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,44 @@
+id: x.comb.designs.symbols.solution
+kind: solution
+cluster: comb-designs
+status: draft
+title: Each symbol occurs on at most eight cards
+gist: Look at a card without a given symbol and count how it meets the cards with this symbol.
+body: |-
+  *The answer*
+
+  The game has at most $57$ cards, and a game with $57$ cards exists.
+
+  *The argument*
+
+  *Step 1.* Each symbol occurs on at most $8$ cards. Let $s$ be a symbol and $K$ a card without $s$. The cards with $s$ have pairwise no other common symbol. So they meet $K$ in different symbols, and $K$ has only $8$ symbols.
+
+  *Step 2.* There are at most $57$ cards. Fix a card. Every other card shares one of its $8$ symbols with it, and each of these symbols occurs on at most $7$ other cards. So there are at most $1+8\cdot7$ cards.
+
+  *Step 3.* There is a game with $57$ cards. By [[comb.designs.difference-sets]] with $q=7$ there are $8$ residues modulo $57$ whose differences give each residue except $0$ once. Let the symbols and the cards be the residues, where the card $a$ shows the translate of this set by $a$. For $a\ne a'$ there is exactly one pair with $d+a=d'+a'$. No symbol is on all cards. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.comb.designs.symbols
+requires:
+- atom: comb.designs.difference-sets
+  capability: apply
+  reason: Find a game with this many cards.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each symbol occurs on at most $8$ cards.
+  title: One symbol
+- id: s2
+  output: There are at most $57$ cards.
+  title: All cards
+  after:
+  - s1
+- id: s3
+  output: There is a game with $57$ cards.
+  title: An example

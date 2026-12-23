@@ -1,0 +1,21 @@
+id: comb.designs.hadamard
+kind: statement
+cluster: comb-designs
+status: draft
+title: Hadamard matrices and designs
+gist: After a normalisation a matrix with perpendicular rows of signs is the same thing as a certain symmetric design.
+body: |-
+  (a) Let $n\ge2$. There is a Hadamard matrix of order $4n$ if and only if there is a symmetric design with the parameters $(4n-1,2n-1,n-1)$.
+
+  (b) (Paley) Let $q$ be a power of a prime that leaves the remainder $1$ after division by $4$. Then there is a Hadamard matrix of order $2(q+1)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.hadamard
+  capability: read
+  reason: Know Hadamard matrices.
+- atom: comb.designs.symmetric
+  capability: read
+  reason: Know designs with as many blocks as points.

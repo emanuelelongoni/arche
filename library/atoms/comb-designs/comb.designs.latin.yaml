@@ -1,0 +1,22 @@
+id: comb.designs.latin
+kind: statement
+cluster: comb-designs
+status: draft
+title: Latin squares and affine planes
+gist: A complete set of squares that are perpendicular to each other is the same thing as an affine plane.
+body: |-
+  Let $n\ge2$. A *Latin square* of order $n$ is an $n$ by $n$ table with entries from a set of $n$ symbols in which each symbol occurs once in each row and once in each column. Two such squares are *orthogonal* if the pairs of the entries at the same place are all $n^2$ pairs.
+
+  (a) There are at most $n-1$ Latin squares of order $n$ of which any two are orthogonal.
+
+  (b) There are $n-1$ of them if and only if there is an affine plane with $n$ points on each line.
+
+  (c) If $n$ is a power of a prime, there are $n-1$ of them.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.completion
+  capability: read
+  reason: Know affine planes and parallel lines.

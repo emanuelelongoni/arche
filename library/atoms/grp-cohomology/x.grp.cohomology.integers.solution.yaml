@@ -1,0 +1,42 @@
+id: x.grp.cohomology.integers.solution
+kind: solution
+cluster: grp-cohomology
+status: draft
+title: Shift the degree with the rational numbers
+gist: The rational numbers have no cohomology in positive degrees, so the integers and the quotient differ by a
+  shift.
+body: |-
+  *The answer*
+
+  Use the sequence $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$.
+
+  *The argument*
+
+  *Step 1.* We have $H^1(G,\mathbb Z)=\operatorname{Hom}(G,\mathbb Z)=0$, because a finite group has only the trivial homomorphism to $\mathbb Z$.
+
+  *Step 2.* We have $H^2(G,\mathbb Z)\cong\operatorname{Hom}(G,\mathbb Q/\mathbb Z)$. Multiplication by $|G|$ is a bijection of $\mathbb Q$, so $H^1(G,\mathbb Q)=H^2(G,\mathbb Q)=0$ by [[grp.cohomology.order]]. By [[grp.cohomology.long-sequence]] $\delta:H^1(G,\mathbb Q/\mathbb Z)\to H^2(G,\mathbb Z)$ is an isomorphism, and $H^1(G,\mathbb Q/\mathbb Z)=\operatorname{Hom}(G,\mathbb Q/\mathbb Z)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.grp.cohomology.integers
+requires:
+- atom: grp.cohomology.long-sequence
+  capability: apply
+  reason: Compare the integers with the rational numbers modulo one.
+- atom: grp.cohomology.order
+  capability: apply
+  reason: Show that the rational numbers have no cohomology.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $H^1(G,\mathbb Z)=\operatorname{Hom}(G,\mathbb Z)=0$, because a finite group has only the trivial
+    homomorphism to $\mathbb Z$.
+  title: Degree one
+- id: s2
+  output: We have $H^2(G,\mathbb Z)\cong\operatorname{Hom}(G,\mathbb Q/\mathbb Z)$.
+  title: Degree two

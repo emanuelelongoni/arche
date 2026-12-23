@@ -1,0 +1,21 @@
+id: grp.cohomology.order
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: The order of the group kills the cohomology
+gist: For a finite group every cohomology class of positive degree becomes zero if it is multiplied by the order
+  of the group.
+body: Let $G$ be finite, $A$ a $G$-module and $n\ge1$. Then $|G|\cdot H^n(G,A)=0$. If $a\mapsto|G|a$ is a bijection
+  of $A$, then $H^n(G,A)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: Know cohomology in all degrees.
+relations:
+- relation: generalises
+  target: grp.extensions.order-kills-cohomology
+  reason: This is the case of the degrees one and two.

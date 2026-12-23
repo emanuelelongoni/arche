@@ -1,0 +1,36 @@
+id: grp.cohomology.long-sequence.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Lift, differentiate, compare
+gist: Cochains can always be lifted value by value, and the lifts of cocycles fail to be cocycles by a cocycle of
+  the submodule.
+body: |-
+  *The idea*
+
+  The sequences $0\to C^n(G,A)\to C^n(G,B)\to C^n(G,C)\to0$ are exact, because functions can be lifted at each place.
+
+  *The argument*
+
+  *Step 1.* The map $\delta$ is a well-defined homomorphism. As $\pi(db)=dc=0$, $db$ has values in $A$, and $d(db)=0$. Another choice of $b$ differs by a cochain $a$ of $A$, and $db$ changes by $da$. If $c=dc'$, lift $c'$ to $b'$ and choose $b=db'$. Then $db=0$.
+
+  *Step 2.* The sequence is exact. At $H^n(B)$: if $b$ is a cocycle and $\pi b=dc'$, lift $c'$ to $b'$. Then $b-db'$ is a cocycle with values in $A$. At $H^n(C)$: if $c$ has a lift $b$ with $db=da$ for a cochain $a$ of $A$, then $b-a$ is a cocycle over $c$. If $c$ is the image of a cocycle $b$, then $db=0$. At $H^{n+1}(A)$: if a cocycle $a$ of $A$ is $db$ with $b\in C^n(G,B)$, then $\pi b$ is a cocycle and $\delta$ sends its class to that of $a$. Conversely $db$ is a coboundary in $B$. The composition of the maps at $H^n(B)$ is $0$, because $\pi$ is $0$ on $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.long-sequence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\delta$ is a well-defined homomorphism.
+  title: The connecting map
+- id: s2
+  output: The sequence is exact.
+  title: Exactness
+  after:
+  - s1

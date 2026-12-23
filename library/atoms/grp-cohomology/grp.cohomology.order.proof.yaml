@@ -1,0 +1,35 @@
+id: grp.cohomology.order.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Sum over the last variable
+gist: Add the equation of a cocycle over all values of its last variable.
+body: |-
+  *The idea*
+
+  In the sum over the last variable a translation of this variable plays no role.
+
+  *The argument*
+
+  *Step 1.* Let $f$ be a cocycle of degree $n$ and $s(g_1,\ldots,g_{n-1})=\sum_{h\in G}f(g_1,\ldots,g_{n-1},h)$. Then $|G|f=(-1)^nds$. Add $(df)(g_1,\ldots,g_n,h)=0$ over all $h$. In the member with $f(g_1,\ldots,g_{n-1},g_nh)$ the product $g_nh$ runs through $G$, so it gives $(-1)^ns(g_1,\ldots,g_{n-1})$. Together with the members before, this is $ds(g_1,\ldots,g_n)$. The last member gives $(-1)^{n+1}|G|f(g_1,\ldots,g_n)$.
+
+  *Step 2.* The second claim holds. If multiplication by $|G|$ is a bijection of $A$, it is one of $H^n(G,A)$, since the inverse map commutes with $G$. But it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.order
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be a cocycle of degree $n$ and $s(g_1,\ldots,g_{n-1})=\sum_{h\in G}f(g_1,\ldots,g_{n-1},h)$.
+  title: The sum
+- id: s2
+  output: The second claim holds.
+  title: Divisible modules
+  after:
+  - s1

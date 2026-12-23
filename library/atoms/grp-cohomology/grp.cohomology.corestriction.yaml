@@ -1,0 +1,25 @@
+id: grp.cohomology.corestriction
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: From a subgroup back to the group
+gist: Averaging over the cosets leads from the cohomology of a subgroup of finite index to that of the group.
+body: |-
+  Let $H$ be a subgroup of finite index $m$ in $G$ and $A$ a $G$-module. For $F\in D^n$ as in [[grp.cohomology.shapiro]] let
+  $$(\operatorname{cor}F)(g_0,\ldots,g_n)=\sum_{tH\in G/H}tF(t^{-1}g_0,\ldots,t^{-1}g_n).$$
+
+  (a) This defines a homomorphism $\operatorname{cor}:H^n(H,A)\to H^n(G,A)$, and $\operatorname{cor}(\operatorname{res}c)=mc$ for all $c\in H^n(G,A)$.
+
+  (b) Let $G$ act trivially on $A$, so that $H^1(G,A)=\operatorname{Hom}(G,A)$. For $\varphi\in\operatorname{Hom}(H,A)$ we have $\operatorname{cor}\varphi=\varphi\circ V$, where $V:G\to H/H'$ is the transfer and $\varphi$ is regarded as a map on $H/H'$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.shapiro
+  capability: read
+  reason: Know the cochains of a subgroup in the variables of the group.
+relations:
+- relation: generalises
+  target: grp.extensions.transfer
+  reason: In degree one with a trivial action this is the transfer.

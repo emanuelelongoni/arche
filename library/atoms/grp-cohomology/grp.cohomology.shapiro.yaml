@@ -1,0 +1,22 @@
+id: grp.cohomology.shapiro
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: Shapiro's lemma
+gist: The cohomology of a subgroup is the cohomology of the whole group with a larger module.
+body: |-
+  Let $H$ be a subgroup of $G$ and $A$ an $H$-module. The *coinduced module* $\operatorname{Coind}A$ consists of all functions $\varphi:G\to A$ with $\varphi(hg)=h\varphi(g)$ for $h\in H$, with the action $(x\varphi)(g)=\varphi(gx)$ of $G$.
+
+  (a) $H^n(H,A)$ is the cohomology in degree $n$ of the groups $D^n$ of all functions $F:G^{n+1}\to A$ with $F(hg_0,\ldots,hg_n)=hF(g_0,\ldots,g_n)$ for $h\in H$, with the differential $\widetilde d$ of [[grp.cohomology.complex]]. The isomorphism is the restriction of functions to $H^{n+1}$.
+
+  (b) $H^n(G,\operatorname{Coind}A)\cong H^n(H,A)$ for all $n\ge0$.
+
+  (c) Let $A$ be an abelian group and $M$ the module of all functions $G\to A$ with $(x\varphi)(g)=\varphi(gx)$. Then $H^n(G,M)=0$ for $n\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.complex
+  capability: read
+  reason: Know the symmetric form of the cochains.

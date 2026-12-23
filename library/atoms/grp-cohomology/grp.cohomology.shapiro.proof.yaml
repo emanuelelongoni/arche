@@ -1,0 +1,45 @@
+id: grp.cohomology.shapiro.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Evaluate at the identity
+gist: A function with values in functions is a function with one more variable, and this variable can be moved into
+  the others.
+body: |-
+  *The idea*
+
+  A cochain of $G$ with values in $\operatorname{Coind}A$ is determined by its values at $1\in G$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose a map $\varrho:G\to H$ with $\varrho(hg)=h\varrho(g)$ and $\varrho(h)=h$ for $h\in H$, by choosing one element in each coset $Hg$, and $1$ in $H$. Let $\varrho^*$ send a function on $H^{n+1}$ to its composition with $\varrho$ in each variable. Then restriction after $\varrho^*$ is the identity. Conversely let $F\in D^n$ and $F_\varrho(g_0,\ldots,g_n)=F(\varrho(g_0),\ldots,\varrho(g_n))$. Let
+  $$(KF)(g_0,\ldots,g_{n-1})=\sum_{i=0}^{n-1}(-1)^iF(g_0,\ldots,g_i,\varrho(g_i),\ldots,\varrho(g_{n-1})).$$
+  Then $\widetilde dKF+K\widetilde dF=F_\varrho-F$. In $K\widetilde dF$ the members in which $g_i$ or $\varrho(g_i)$ is left out of $(\ldots,g_i,\varrho(g_i),\ldots)$ cancel for neighbouring $i$, up to the first one, $F_\varrho$, and the last one, $-F$. The other members are those of $-\widetilde dKF$. So a cocycle $F$ and $F_\varrho$ belong to the same class, and both maps are inverse to each other on the cohomology.
+
+  *Step 2.* Part (b) holds. For a function $F:G^{n+1}\to\operatorname{Coind}A$ that commutes with $G$ let $F'(g_0,\ldots,g_n)=F(g_0,\ldots,g_n)(1)$. For $h\in H$ we get $F'(hg_0,\ldots)=(hF(g_0,\ldots))(1)=F(g_0,\ldots)(h)=hF'(g_0,\ldots)$. So $F'\in D^n$. And $F$ is determined by $F'$, since $F(g_0,\ldots)(x)=(xF(g_0,\ldots))(1)=F'(xg_0,\ldots)$. Conversely this formula defines $F$ for each $F'\in D^n$. The map commutes with $\widetilde d$. Use (a).
+
+  *Step 3.* Part (c) holds. Take $H=1$ in (b). For the trivial group and $n\ge1$ the space $C^n(1,A)$ is $A$, and $d:C^{n}\to C^{n+1}$ is $0$ for even $n$ and the identity for odd $n$. So the cohomology is $0$ in all degrees $n\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: grp.cohomology.shapiro
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: More variables than necessary
+- id: s2
+  output: Part (b) holds.
+  title: Coinduced modules
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The trivial subgroup
+  after:
+  - s2

@@ -1,0 +1,50 @@
+id: geo.riemann-surfaces.degree.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Take a root, then count nearby
+gist: A root of the leading factor gives the coordinate in which the map is a power, and a power takes all values
+  near zero equally often.
+body: |-
+  *The idea*
+
+  The map $z\mapsto z^e$ takes each value near $0$ except $0$ itself at $e$ different points. So the sum of the ramification indices does not jump.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set of the points near which $f$ is constant is open. It is also closed: at a limit point $p$, in charts, $f$ is constant on an open set close to $p$, and by [[ana.complex.identity]] near $p$. As $X$ is connected and $f$ is not constant, the set is empty. Choose charts at $p$ and $f(p)$. By [[ana.complex.local-form]] $f$ becomes $z^eg(z)$ with $g(0)\ne0$ and $e\ge1$. Near $0$ there is a holomorphic $h$ with $h^e=g$. Then $u=zh(z)$ is a chart at $p$, since its derivative at $0$ is $h(0)\ne0$, and $f$ is $u^e$. The number $e$ is determined, as nearby values are taken near $p$ exactly $e$ times. Near $p$ all other points have the index $1$.
+
+  *Step 2.* Part (b) holds. By (a) $f$ is open. So $f(X)$ is open, and it is compact and so closed. As $Y$ is connected, $f(X)=Y$. By (a) the points of a fibre are isolated, so $f^{-1}(q)=\{p_1,\ldots,p_r\}$ is finite. Choose disjoint open $U_i\ni p_i$ on which $f$ is $z\mapsto z^{e_i}$ from a disc onto a disc. The set $f(X\setminus\bigcup U_i)$ is compact and does not contain $q$. So there is an open $V\ni q$ with $f^{-1}(V)\subseteq\bigcup U_i$ and $V\subseteq f(U_i)$ for all $i$. Each $q'\ne q$ in $V$ has $e_i$ preimages in $U_i$, all of index $1$. So the sum in (b) is the same for all points of $V$. As $Y$ is connected, it is constant.
+
+  *Step 3.* Part (c) holds. A holomorphic function $X\to\mathbb C$ that is not constant would be surjective onto $\mathbb C$ with $\mathbb C$ compact, by (b). For a meromorphic function apply (b) to the map to $\widehat{\mathbb C}$ and the points $0$ and $\infty$. The ramification indices there are the orders of the zeros and poles. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.degree
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Write a function as a power times a function without zeros.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Exclude that the map is constant on a small set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Powers
+- id: s2
+  output: Part (b) holds.
+  title: The degree
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Functions
+  after:
+  - s2

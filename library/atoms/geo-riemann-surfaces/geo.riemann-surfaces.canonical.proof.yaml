@@ -1,0 +1,47 @@
+id: geo.riemann-surfaces.canonical.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Differentiate a power
+gist: The derivative of a power has one zero less than the power, and this is the whole contribution of a ramification
+  point.
+body: |-
+  *The idea*
+
+  If $z=u^e$, then $dz=e\,u^{e-1}\,du$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Two nonzero forms differ by a factor $f\ne0$, a meromorphic function, whose orders have the sum $0$ by [[geo.riemann-surfaces.residues]].
+
+  *Step 2.* Part (b) holds. On the sphere take $dz$. In $\mathbb C$ it has no zeros or poles. For $z=\frac1w$ it is $-\frac{dw}{w^2}$, with a pole of order $2$ at $\infty$. On a torus $dz$ is a form without zeros and poles, because the changes of coordinates are translations.
+
+  *Step 3.* Part (c) holds. Let $\omega\ne0$ be a form on $Y$ with the order $m$ at $q=f(p)$. In charts with $z=u^e$, $e=e_p$, let $\omega=z^mg(z)\,dz$ with $g(0)\ne0$. Then $f^*\omega=e\,u^{em+e-1}g(u^e)\,du$ has the order $e_pm+(e_p-1)$. Take the sum over all $p$ over $q$, where $\sum e_p=d$, and then over all $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.canonical
+requires:
+- atom: geo.riemann-surfaces.residues
+  capability: apply
+  reason: Know that a function has as many zeros as poles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two forms
+- id: s2
+  output: Part (b) holds.
+  title: Two examples
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Pulling back
+  after:
+  - s1

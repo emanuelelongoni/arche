@@ -1,0 +1,25 @@
+id: geo.riemann-surfaces.punctures
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: Filling in missing points
+gist: A finite covering of a surface with some points removed extends in exactly one way to a ramified map.
+body: |-
+  Let $Y$ be a compact Riemann surface, $S\subseteq Y$ a finite set, and $p:E\to Y\setminus S$ a connected covering with $d$ sheets, $d$ finite.
+
+  (a) There are a compact Riemann surface $X$ that contains $E$ as the complement of a finite set, and a holomorphic map $f:X\to Y$ that agrees with $p$ on $E$. The map has the degree $d$.
+
+  (b) If $f':X'\to Y$ is another one, there is exactly one isomorphism $X\to X'$ that is the identity on $E$.
+
+  (c) The points of $X$ over $s\in S$ correspond to the cycles of the permutation of a nearby fibre that a small loop around $s$ causes. The ramification index is the length of the cycle.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.degree
+  capability: read
+  reason: Know the local form of holomorphic maps.
+- atom: top.coverings.covering
+  capability: read
+  reason: Know coverings and their sheets.

@@ -1,0 +1,28 @@
+id: geo.riemann-surfaces.degree
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: Local form and degree
+gist: Every holomorphic map is a power in suitable coordinates, and between compact surfaces it takes each value
+  equally often.
+body: |-
+  Let $f:X\to Y$ be a holomorphic map of Riemann surfaces that is not constant.
+
+  (a) For each $p\in X$ there is exactly one $e\ge1$ such that $f$ is the map $z\mapsto z^e$ in a suitable chart at $p$ and a suitable chart at $f(p)$. We write $e_p=e$ and call it the *ramification index*. The points with $e_p>1$ have no limit point.
+
+  (b) If $X$ is compact, then $Y$ is compact, $f$ is surjective, and there is a number $d\ge1$, the *degree* of $f$, with
+  $$\sum_{f(p)=q}e_p=d\qquad\text{for every }q\in Y.$$
+
+  (c) On a compact Riemann surface every holomorphic function to $\mathbb C$ is constant. A meromorphic function that is not constant has as many zeros as poles, counted with their orders.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.surface
+  capability: read
+  reason: Know holomorphic maps between Riemann surfaces.
+relations:
+- relation: generalises
+  target: ana.elliptic.liouville
+  reason: There the first surface is a torus and the second one the sphere.

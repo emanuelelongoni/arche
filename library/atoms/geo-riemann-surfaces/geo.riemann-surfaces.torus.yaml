@@ -1,0 +1,23 @@
+id: geo.riemann-surfaces.torus
+kind: statement
+cluster: geo-riemann-surfaces
+status: draft
+title: Maps between tori
+gist: Every holomorphic map between two tori comes from a linear function on the plane, so the shape of the lattice
+  decides everything.
+body: |-
+  Let $\Lambda,\Lambda'$ be lattices in $\mathbb C$.
+
+  (a) The holomorphic maps $\mathbb C/\Lambda\to\mathbb C/\Lambda'$ are the maps $[z]\mapsto[az+b]$ with $b\in\mathbb C$ and $a\Lambda\subseteq\Lambda'$. For $a\ne0$ the degree is the index of $a\Lambda$ in $\Lambda'$, and there is no ramification.
+
+  (b) $\mathbb C/\Lambda$ and $\mathbb C/\Lambda'$ are isomorphic if and only if $\Lambda'=a\Lambda$ for some $a\ne0$.
+
+  (c) The automorphisms of $\mathbb C/\Lambda$ that fix $[0]$ form a cyclic group with $2$, $4$ or $6$ elements. The number is $4$ exactly if $\Lambda=c\,\mathbb Z[i]$ for some $c$, and $6$ exactly if $\Lambda=c\,\mathbb Z[e^{2\pi i/3}]$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.eg-sphere-torus
+  capability: read
+  reason: Know tori as Riemann surfaces.

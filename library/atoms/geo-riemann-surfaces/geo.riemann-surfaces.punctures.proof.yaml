@@ -1,0 +1,50 @@
+id: geo.riemann-surfaces.punctures.proof
+kind: proof
+cluster: geo-riemann-surfaces
+status: draft
+title: Coverings of a punctured disc are powers
+gist: Over a small punctured disc every connected finite covering is a power map, and there one point is missing.
+body: |-
+  *The idea*
+
+  The fundamental group of the punctured disc $D^*=\{0<|z|<1\}$ is $\mathbb Z$, so its coverings are easy to list.
+
+  *The argument*
+
+  *Step 1.* Every connected covering of $D^*$ with $e$ sheets is isomorphic to $D^*\to D^*$, $u\mapsto u^e$. This map is a covering with $e$ sheets. The group $\pi_1(D^*)\cong\mathbb Z$ has exactly one subgroup of index $e$. Use [[top.coverings.classification]].
+
+  *Step 2.* Parts (a) and (c) hold. The charts of $Y$ composed with $p$ are charts on $E$, for which $p$ is holomorphic. For $s\in S$ choose a chart at $s$ whose image is the unit disc $D$, such that these discs are disjoint. The part of $E$ over $D^*$ has finitely many components, one for each orbit of $\pi_1(D^*)$ on a fibre, that is, for each cycle of the loop. A component with $e$ sheets is isomorphic to $D^*$ with the map $u\mapsto u^e$ by the first step; this isomorphism is holomorphic, as both maps to $D^*$ are locally invertible. Add to the component the missing point $u=0$, so that $u$ becomes a chart. The result $X$ is a Hausdorff space: two added points have disjoint discs, and a point of $E$ is separated from an added one, since they lie over different points of $Y$. $X$ is compact, because it is covered by finitely many closed discs around added points and the preimage of a compact part of $Y\setminus S$, on which $p$ has finitely many sheets.
+
+  *Step 3.* Part (b) holds. Let $x\in X$ lie over $s$, and let $U$ be a small disc around it. The set $U\setminus x$ is connected and lies in $E$, so in $X'$ it lies in one of the pieces over the disc around $s$. In the chart of this piece the inclusion is a bounded holomorphic function. By [[ana.complex.removable]] it extends to $x$. So the identity of $E$ extends to holomorphic maps $X\to X'$ and $X'\to X$. Both compositions are the identity on a dense set, so everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.riemann-surfaces.punctures
+requires:
+- atom: top.coverings.classification
+  capability: apply
+  reason: Find all connected coverings of a punctured disc.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Describe the sheets by a permutation.
+- atom: ana.complex.removable
+  capability: apply
+  reason: Extend a bounded function to a missing point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every connected covering of $D^*$ with $e$ sheets is isomorphic to $D^*\to D^*$, $u\mapsto u^e$.
+  title: The punctured disc
+- id: s2
+  output: Parts (a) and (c) hold.
+  title: Gluing discs
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Uniqueness

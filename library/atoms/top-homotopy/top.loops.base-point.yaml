@@ -1,0 +1,18 @@
+id: top.loops.base-point
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Changing the base point
+gist: A path between two points identifies their fundamental groups, and different paths do so up to conjugation.
+body: |-
+  Let $\gamma$ be a path in $X$ from $a$ to $b$. The map
+  $$T_\gamma:\pi_1(X,a)\to\pi_1(X,b),\qquad T_\gamma[\alpha]=[\overline\gamma\cdot\alpha\cdot\gamma]$$
+  is an isomorphism of groups. If $\delta$ is another path from $a$ to $b$ and $g=[\overline\gamma\cdot\delta]\in\pi_1(X,b)$, then $T_\delta(x)=g^{-1}\,T_\gamma(x)\,g$ for all $x\in\pi_1(X,a)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group-laws
+  capability: read
+  reason: Know the rules for products of paths.

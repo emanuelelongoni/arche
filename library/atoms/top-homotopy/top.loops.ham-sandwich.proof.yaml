@@ -1,0 +1,53 @@
+id: top.loops.ham-sandwich.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Every point of the sphere is a cut
+gist: Half-planes are described by points of a sphere, and opposite points give the two sides of the same line.
+body: |-
+  *The idea*
+
+  A line and one of its sides are given by three numbers $v_1,v_2,v_3$. Only their ratio with positive factors matters, so they form a sphere. The other side of the line belongs to the opposite point.
+
+  *The argument*
+
+  *Step 1.* For $v\in S^2$ let $H(v)$ be the set of all $(x,y)$ with $v_1x+v_2y>v_3$, and let $f(v)$ consist of the areas of $A\cap H(v)$ and $B\cap H(v)$. If $(v_1,v_2)\ne(0,0)$, then $H(v)$ and $H(-v)$ are the two sides of the line $v_1x+v_2y=v_3$. If $(v_1,v_2)=(0,0)$, one of $H(v)$ and $H(-v)$ is empty and the other is the whole plane.
+
+  *Step 2.* The map $f:S^2\to\mathbb R^2$ is continuous. Let $A$ and $B$ lie in a disc of radius $R$, and let $v^{(k)}\to v$. For points of the disc the difference of $v^{(k)}_1x+v^{(k)}_2y-v^{(k)}_3$ and $v_1x+v_2y-v_3$ is at most some $\varepsilon_k$ with $\varepsilon_k\to0$. So $H(v^{(k)})$ and $H(v)$ differ in the disc only at points with $|v_1x+v_2y-v_3|\le\varepsilon_k$. If $(v_1,v_2)\ne(0,0)$, these points lie in a strip whose width tends to $0$. Otherwise $v_3=\pm1$, and there are no such points for large $k$.
+
+  *Step 3.* There is a line as claimed. By [[top.loops.borsuk-ulam]] there is $v$ with $f(v)=f(-v)$. If $(v_1,v_2)=(0,0)$, the area of $A$ would be $0$, but $A$ is open and not empty. So $H(v)$ and $H(-v)$ are the two sides of a line. They contain equal areas of $A$ and equal areas of $B$. The line itself has the area $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.ham-sandwich
+requires:
+- atom: top.loops.borsuk-ulam
+  capability: apply
+  reason: Find opposite points with the same areas.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $v\in S^2$ let $H(v)$ be the set of all $(x,y)$ with $v_1x+v_2y>v_3$, and let $f(v)$ consist of the
+    areas of $A\cap H(v)$ and $B\cap H(v)$.
+  title: Half-planes and the sphere
+- id: s2
+  output: The map $f:S^2\to\mathbb R^2$ is continuous.
+  title: The areas depend continuously on the point
+- id: s3
+  output: There is a line as claimed.
+  title: The line
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $A$ and $B$ are bounded.
+  used_in:
+  - s2
+- hypothesis: $A$ is not empty.
+  used_in:
+  - s3

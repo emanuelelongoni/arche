@@ -1,0 +1,43 @@
+id: ana.complex.fundamental-algebra.proof-by-winding
+kind: proof
+cluster: top-homotopy
+status: draft
+title: The dog on the leash
+gist: On a large circle a polynomial runs around the origin n times, but without a zero it could not run around
+  at all.
+body: |-
+  *The idea*
+
+  On a large circle the term $z^n$ dominates the others. Think of a person who walks $n$ times around a tree with a dog on a leash that is shorter than the distance to the tree. Then the dog also runs $n$ times around the tree.
+
+  *The argument*
+
+  Let $f(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0$ with $n\ge1$. It is enough to consider this case, since one can divide by the leading coefficient.
+
+  *Step 1.* Let $R\ge1$ with $R>|a_0|+\cdots+|a_{n-1}|$; then the map $z\mapsto\frac{f(Rz)}{|f(Rz)|}$ from $S^1$ to $S^1$ has the degree $n$. For $|z|=1$ and $0\le t\le1$ let $h_t(z)=(Rz)^n+t\bigl(f(Rz)-(Rz)^n\bigr)$. We have $|f(Rz)-(Rz)^n|\le(|a_0|+\cdots+|a_{n-1}|)R^{n-1}<R^n$. So $h_t(z)\ne0$. Dividing by the absolute value we get a homotopy from $z\mapsto z^n$ to the given map. Use [[top.loops.degree-homotopy]].
+
+  *Step 2.* The polynomial $f$ has a zero. Otherwise $z\mapsto\frac{f(Rz)}{|f(Rz)|}$ is defined and continuous on the whole disc $|z|\le1$. So its restriction to $S^1$ has the degree $0$ by [[top.loops.degree-homotopy]], against $n\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.fundamental-algebra
+requires:
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Compare the degrees of homotopic maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $R\ge1$ with $R>|a_0|+\cdots+|a_{n-1}|$; then the map $z\mapsto\frac{f(Rz)}{|f(Rz)|}$ from $S^1$ to
+    $S^1$ has the degree $n$.
+  title: On a large circle
+- id: s2
+  output: The polynomial $f$ has a zero.
+  title: Without a zero
+  after:
+  - s1

@@ -1,0 +1,61 @@
+id: top.loops.sphere.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: First make the loop thin
+gist: A loop may pass through every point, but it can be replaced by finitely many arcs, which miss some point.
+body: |-
+  *The idea*
+
+  If a loop misses a point $q$, it lies in $S^n\setminus\{q\}$, which is like $\mathbb R^n$, and there it can be contracted. But a continuous loop can fill the whole sphere. So first deform it into a loop made of finitely many arcs of circles.
+
+  *The argument*
+
+  *Step 1.* In $S^n\setminus\{q\}$ any two paths with the same ends are homotopic. This space is homeomorphic to $\mathbb R^n$ by the projection from $q$ to the plane through $0$ that is orthogonal to $q$. In $\mathbb R^n$ the formula $(1-t)\alpha(s)+t\beta(s)$ gives a homotopy.
+
+  *Step 2.* Every loop $\alpha$ in $S^n$ is homotopic to one that consists of finitely many arcs of circles with the centre $0$. By [[ana.cont.uniform]] $[0,1]$ can be divided into finitely many pieces such that on each piece $|\alpha(s)-\alpha(s')|<1$. Let $p$ be the point at the beginning of a piece. The piece does not meet $-p$. The shorter arc from $p$ to the end of the piece does not meet $-p$ either. So the two are homotopic by the first step. Use [[top.loops.group-laws]] for the product of all pieces.
+
+  *Step 3.* Finitely many such arcs do not cover $S^n$. Each arc lies in a plane through $0$, and since $n+1\ge3$, this plane lies in the zeros of some linear form $c_0x_0+\cdots+c_nx_n$ that is not $0$. The vectors $(1,t,t^2,\ldots,t^n)$ with $t\in\mathbb R$ satisfy such an equation for at most $n$ values of $t$. So for some $t$ this vector lies in none of the finitely many planes. Divide it by its length.
+
+  *Step 4.* $S^n$ is simply connected. By the last two steps every loop is homotopic to one in some $S^n\setminus\{q\}$. By the first step this one is homotopic to a constant loop. Any two points are joined by an arc. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.sphere
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Divide a loop into short pieces.
+- atom: top.loops.group-laws
+  capability: apply
+  reason: Replace the pieces of a path one by one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $S^n\setminus\{q\}$ any two paths with the same ends are homotopic.
+  title: Without one point
+- id: s2
+  output: Every loop $\alpha$ in $S^n$ is homotopic to one that consists of finitely many arcs of circles with the
+    centre $0$.
+  title: Replace short pieces by arcs
+  after:
+  - s1
+- id: s3
+  output: Finitely many such arcs do not cover $S^n$.
+  title: The arcs miss a point
+- id: s4
+  output: $S^n$ is simply connected.
+  title: Contract the loop
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s3

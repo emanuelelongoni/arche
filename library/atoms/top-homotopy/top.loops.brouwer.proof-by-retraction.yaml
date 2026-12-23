@@ -1,0 +1,38 @@
+id: top.loops.brouwer.proof-by-retraction
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Draw a ray from the image through the point
+gist: If no point were fixed, rays would push the whole disc to its boundary.
+body: |-
+  *The idea*
+
+  Suppose $f(x)\ne x$ for all $x$. The ray from $f(x)$ through $x$ leaves the disc at a point $r(x)$. This would be a retraction.
+
+  *The argument*
+
+  *Step 1.* If $f$ had no fixed point, there would be a continuous $r:D\to S^1$ with $r(x)=x$ on $S^1$. Let $u=\frac{x-f(x)}{|x-f(x)|}$, which depends continuously on $x$, and let
+  $$r(x)=x+\lambda u,\qquad\lambda=-x\cdot u+\sqrt{1-|x|^2+(x\cdot u)^2}.$$
+  Then $|x+\lambda u|^2=|x|^2+2\lambda\,x\cdot u+\lambda^2=1$, and $r$ is continuous. For $|x|=1$ we have $x\cdot(x-f(x))=1-x\cdot f(x)\ge0$, so $x\cdot u\ge0$, $\lambda=0$ and $r(x)=x$. By [[top.loops.no-retraction.proof-by-degree]] such a map does not exist. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.brouwer
+requires:
+- atom: top.loops.no-retraction.proof-by-degree
+  capability: apply
+  reason: Know that no retraction exists.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ had no fixed point, there would be a continuous $r:D\to S^1$ with $r(x)=x$ on $S^1$.
+  title: A retraction
+hypotheses:
+- hypothesis: $f$ maps $D$ to $D$.
+  used_in:
+  - s1

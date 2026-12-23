@@ -1,0 +1,46 @@
+id: top.loops.perron.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Divide by the sum of the entries
+gist: The matrix acts on the triangle of vectors whose entries have the sum one.
+body: |-
+  *The idea*
+
+  An eigenvector is a direction that does not change. The directions with entries that are not negative form a triangle.
+
+  *The argument*
+
+  Let $T$ be the triangle of all $x=(x_1,x_2,x_3)$ with $x_i\ge0$ and $x_1+x_2+x_3=1$. For a vector $y$ let $s(y)$ be the sum of its entries.
+
+  *Step 1.* The map $f(x)=\frac{Ax}{s(Ax)}$ is a continuous map from $T$ to $T$. For $x\in T$ some entry of $x$ is positive and none is negative. So all entries of $Ax$ are positive, and $s(Ax)>0$.
+
+  *Step 2.* There are $\lambda$ and $x$ as claimed. The triangle $T$ is homeomorphic to the disc: stretch each ray from its centre linearly. So by [[top.loops.brouwer]] there is $x\in T$ with $f(x)=x$. Then $Ax=\lambda x$ with $\lambda=s(Ax)>0$. The entries of $Ax$ are positive, so those of $x$ are too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.perron
+requires:
+- atom: top.loops.brouwer
+  capability: apply
+  reason: Find a fixed point in a triangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $f(x)=\frac{Ax}{s(Ax)}$ is a continuous map from $T$ to $T$.
+  title: A map of the triangle
+- id: s2
+  output: There are $\lambda$ and $x$ as claimed.
+  title: The fixed point
+  after:
+  - s1
+hypotheses:
+- hypothesis: The entries of $A$ are positive.
+  used_in:
+  - s1
+  - s2

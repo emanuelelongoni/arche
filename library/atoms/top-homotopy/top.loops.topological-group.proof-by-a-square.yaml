@@ -1,0 +1,37 @@
+id: top.loops.topological-group.proof-by-a-square
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Two ways around a square
+gist: All products of a point of one loop with a point of the other form a square, and its two border routes are
+  the two orders.
+body: |-
+  *The idea*
+
+  Consider $\alpha(s)\beta(t)$ for all $(s,t)$ in a square. Along the lower and the right side one runs through $\alpha$ and then $\beta$. Along the left and the upper side it is the other way around.
+
+  *The argument*
+
+  *Step 1.* The map $F(s,t)=\alpha(s)\beta(t)$ is continuous on the square $[0,1]^2$, and $F(s,0)=F(s,1)=\alpha(s)$ and $F(0,t)=F(1,t)=\beta(t)$. The ends of both loops are $1$.
+
+  *Step 2.* The loops $\alpha\cdot\beta$, $\beta\cdot\alpha$ and $s\mapsto\alpha(s)\beta(s)$ are homotopic. In the square consider three paths from $(0,0)$ to $(1,1)$: through $(1,0)$ along the border, through $(0,1)$ along the border, and along the diagonal. Any two of them are homotopic, because the square is convex: take $(1-t)\rho(s)+t\rho'(s)$. Apply $F$ to these paths and homotopies. The images of the three paths are the three loops. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.topological-group
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $F(s,t)=\alpha(s)\beta(t)$ is continuous on the square $[0,1]^2$, and $F(s,0)=F(s,1)=\alpha(s)$
+    and $F(0,t)=F(1,t)=\beta(t)$.
+  title: The square
+- id: s2
+  output: The loops $\alpha\cdot\beta$, $\beta\cdot\alpha$ and $s\mapsto\alpha(s)\beta(s)$ are homotopic.
+  title: Three routes
+  after:
+  - s1

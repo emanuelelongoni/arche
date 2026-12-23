@@ -1,0 +1,47 @@
+id: top.loops.lifting.proof
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Walk to each point in N steps
+gist: Add the small angles along the straight way from p to q; the sum depends continuously on q.
+body: |-
+  *The idea*
+
+  Go from $p$ to $q$ on a straight line with a fixed number of steps. Each step has a small angle. The sum of a fixed number of continuous functions is continuous.
+
+  *The argument*
+
+  *Step 1.* There is at most one such map. The difference of two of them is continuous, has integer values and is $0$ at $p$. On the segment from $p$ to any $q$ it is constant.
+
+  *Step 2.* There is such a map. For $z=u+iv\ne-1$ on the circle let $\ell(z)=\frac1\pi\arctan\frac v{1+u}$. This is continuous with $e(\ell(z))=z$. By [[top.compact.heine-cantor]] there is $N$ such that $|f(q)-f(q')|<2$ whenever the distance of $q$ and $q'$ is at most $\frac1N$ times the diameter of $K$. Let $q_k=p+\frac kN(q-p)$ for $0\le k\le N$. These points lie in $K$, and neighbouring ones have such a small distance. So $f(q_k)\ne-f(q_{k-1})$, and
+  $$\widetilde f(q)=x+\sum_{k=1}^N\ell\Bigl(\frac{f(q_k)}{f(q_{k-1})}\Bigr)$$
+  is defined. It is continuous in $q$, because each term is. The product of the quotients is $\frac{f(q)}{f(p)}$, so $e(\widetilde f(q))=e(x)\frac{f(q)}{f(p)}=f(q)$. For $q=p$ all terms are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.lifting
+requires:
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Find a number of steps that is enough for all points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is at most one such map.
+  title: Uniqueness
+- id: s2
+  output: There is such a map.
+  title: A formula
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s2
+- hypothesis: $K$ is convex.
+  used_in:
+  - s1
+  - s2

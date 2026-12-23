@@ -1,0 +1,32 @@
+id: top.loops.no-retraction.proof-by-a-fixed-point
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Turn the result around
+gist: A retraction followed by a half turn would have no fixed point.
+body: |-
+  *The idea*
+
+  Follow $r$ by the map $z\mapsto-z$.
+
+  *The argument*
+
+  *Step 1.* There is no such map $r$. The map $z\mapsto-r(z)$ from $D$ to $D$ is continuous. By Brouwer's theorem, which is shown without retractions in [[top.loops.brouwer.proof-by-coloured-triangles]], there is $z\in D$ with $z=-r(z)$. Then $|z|=1$, so $r(z)=z$ and $z=-z$. This is impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.no-retraction
+requires:
+- atom: top.loops.brouwer.proof-by-coloured-triangles
+  capability: apply
+  reason: Know that every map of the disc to itself has a fixed point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no such map $r$.
+  title: A map without a fixed point

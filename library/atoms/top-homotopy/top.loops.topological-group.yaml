@@ -1,0 +1,19 @@
+id: top.loops.topological-group
+kind: statement
+cluster: top-homotopy
+status: draft
+title: Loops in a group commute
+gist: If points can be multiplied continuously, the order of two loops does not matter.
+body: Let $G$ be a topological group with the neutral element $1$. The group $\pi_1(G,1)$ is abelian. If $\alpha$
+  and $\beta$ are loops at $1$, then $\alpha\cdot\beta$ is homotopic to the loop $s\mapsto\alpha(s)\beta(s)$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: Know topological groups.
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group.

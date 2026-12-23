@@ -1,0 +1,32 @@
+id: x.top.loops.three-sets.solution
+kind: solution
+cluster: top-homotopy
+status: draft
+title: Measure two distances
+gist: The distances from two of the sets form a map to the plane.
+body: |-
+  *The answer*
+
+  Apply the theorem of Borsuk and Ulam to the distances from $A_1$ and $A_2$.
+
+  *The argument*
+
+  *Step 1.* One of the sets contains two opposite points. If $A_1$ or $A_2$ is empty, replace its distance by the constant $1$ in what follows. Let $f(x)=(d(x,A_1),d(x,A_2))$. This is continuous, so by [[top.loops.borsuk-ulam]] there is $x$ with $f(x)=f(-x)$. If $d(x,A_1)=0$, then $x$ and $-x$ lie in $A_1$, because $A_1$ is closed. If $d(x,A_2)=0$, both lie in $A_2$. Otherwise neither $x$ nor $-x$ lies in $A_1$ or $A_2$. So both lie in $A_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.loops.three-sets
+requires:
+- atom: top.loops.borsuk-ulam
+  capability: apply
+  reason: Find opposite points with equal distances.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One of the sets contains two opposite points.
+  title: Two distances

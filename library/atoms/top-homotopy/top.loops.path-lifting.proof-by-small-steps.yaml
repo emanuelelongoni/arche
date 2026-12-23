@@ -1,0 +1,47 @@
+id: top.loops.path-lifting.proof-by-small-steps
+kind: proof
+cluster: top-homotopy
+status: draft
+title: Small steps have small angles
+gist: Divide the path into short pieces, on which the angle changes by less than a half turn.
+body: |-
+  *The idea*
+
+  If two points of the circle are not opposite to each other, there is a shortest angle from one to the other, and it depends continuously on them. Add these small angles.
+
+  *The argument*
+
+  *Step 1.* There is at most one lift. If $\beta$ and $\beta'$ are two lifts, $\beta-\beta'$ is continuous and has only integer values, because $e(\beta-\beta')=1$. It is $0$ at the beginning, so it is $0$ everywhere.
+
+  *Step 2.* There is a continuous function $\ell$ on $S^1\setminus\{-1\}$ with values in $(-\frac12,\frac12)$ and $e(\ell(z))=z$. For $z=u+iv\ne-1$ take $\ell(z)=\frac1\pi\arctan\frac v{1+u}$. This is half of the angle at the centre, by the formula for the tangent of the half angle, divided by $\pi$.
+
+  *Step 3.* There is a lift. By [[ana.cont.uniform]] there is $N$ such that $|\alpha(s)-\alpha(s')|<2$ for $|s-s'|\le\frac1N$. So $\alpha(s)$ and $\alpha(s')$ are not opposite, and $\frac{\alpha(s)}{\alpha(s')}\ne-1$. For $\frac{k-1}N\le s\le\frac kN$ define one piece after another by
+  $$\widetilde\alpha(s)=\widetilde\alpha\bigl(\tfrac{k-1}N\bigr)+\ell\Bigl(\frac{\alpha(s)}{\alpha(\frac{k-1}N)}\Bigr),\qquad\widetilde\alpha(0)=x.$$
+  This is continuous on each piece, the pieces agree where they meet, and $e(\widetilde\alpha(s))=\alpha(s)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.loops.path-lifting
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Divide the interval into pieces on which the path moves little.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is at most one lift.
+  title: Uniqueness
+- id: s2
+  output: There is a continuous function $\ell$ on $S^1\setminus\{-1\}$ with values in $(-\frac12,\frac12)$ and
+    $e(\ell(z))=z$.
+  title: Small angles
+- id: s3
+  output: There is a lift.
+  title: Many small steps
+  after:
+  - s2

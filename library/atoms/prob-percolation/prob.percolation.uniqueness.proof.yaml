@@ -1,0 +1,63 @@
+id: prob.percolation.uniqueness.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: Too many junctions for the border
+gist: Many infinite clusters would create a junction in a positive fraction of all boxes, and each junction needs
+  its own place on the border of a large box.
+body: |-
+  *The idea*
+
+  (Burton and Keane) The volume of a box grows faster than its border.
+
+  *The argument*
+
+  Let $0<p<1$, because the other cases are clear. Let $N\in\{0,1,2,\ldots,\infty\}$ be the number of infinite clusters.
+
+  *Step 1.* Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$. So $N$ is almost surely constant. For $\varepsilon>0$ there is an event $B$ that depends on finitely many edges with $P(A\triangle B)\le\varepsilon$. For a large translation $t$ the events $B$ and $tB$ depend on different edges, so $P(B\cap tB)=P(B)^2$. As $tA=A$, $|P(A)-P(B\cap tB)|\le2\varepsilon$. So $|P(A)-P(A)^2|\le4\varepsilon$ for each $\varepsilon$.
+
+  *Step 2.* $N$ cannot be a finite number $k\ge2$. If $N=k$ almost surely, there is a box $S$ that meets all infinite clusters with positive probability. If all edges in $S$ are opened then, there is exactly one infinite cluster. The states of the finitely many edges in $S$ are independent of the others. So $N=1$ would have a positive probability.
+
+  *Step 3.* Suppose $N=\infty$ almost surely. Call a box $S$ a *junction* if all its edges are open and at least three infinite connected parts of the open graph on the vertices outside of $S$ are joined to $S$ by open edges. For some box size the probability $c$ of this event is positive. For a large box $S$ at least three infinite clusters meet $S$ with positive probability. Each of them, without the vertices of $S$, falls into finitely many parts, since $S$ has finitely many neighbours. One of these parts is infinite, and it is joined to $S$. This property does not depend on the edges in $S$. So with positive probability it holds and all edges of $S$ are open.
+
+  *Step 4.* Let $\Lambda$ be a large box that contains $m$ disjoint junctions in its interior, and let $\partial\Lambda$ be the set of its border points. Then $m\le|\partial\Lambda|$. Let $K$ be the graph of the open edges in $\Lambda$ with each junction contracted to a point. If a junction is removed, at least three of the arising parts contain points of $\partial\Lambda$, since infinite connected parts must leave $\Lambda$. Consider one connected part of $K$ that contains junctions, take a tree that contains all its vertices, and remove again and again vertices of degree $1$ that are not in $\partial\Lambda$. In the remaining tree each junction has a degree at least $3$, since the tree connects the three parts only through it. A tree with vertices of degree $\ge3$ at $m'$ places has at least $m'+2$ vertices of degree $1$. These lie in $\partial\Lambda$. Sum over the connected parts.
+
+  *Step 5.* This is a contradiction. Fill a box $\Lambda$ of side $n$ with disjoint boxes of the size in the third step. Their number is at least $c'n^d$ with $c'>0$ for large $n$. The expected number of junctions among them is at least $cc'n^d$. But by the fourth step it is at most $|\partial\Lambda|\le2dn^{d-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.uniqueness
+requires:
+- atom: prob.percolation.critical
+  capability: read
+  reason: Know the effect of changing finitely many edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$.
+  title: The number is constant
+- id: s2
+  output: $N$ cannot be a finite number $k\ge2$.
+  title: One, none or infinitely many
+  after:
+  - s1
+- id: s3
+  output: Suppose $N=\infty$ almost surely.
+  title: Junctions are frequent
+  after:
+  - s2
+- id: s4
+  output: Let $\Lambda$ be a large box that contains $m$ disjoint junctions in its interior, and let $\partial\Lambda$
+    be the set of its border points.
+  title: Junctions need space
+- id: s5
+  output: This is a contradiction.
+  title: Contradiction
+  after:
+  - s3
+  - s4

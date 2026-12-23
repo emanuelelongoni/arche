@@ -1,0 +1,43 @@
+id: prob.percolation.crossing.proof
+kind: proof
+cluster: prob-percolation
+status: draft
+title: Parity of crossings
+gist: The border of the part that can be reached from the left leads from the bottom to the top.
+body: |-
+  *The idea*
+
+  Let $C$ be the set of the vertices of $R$ that can be reached from the left side by open edges.
+
+  *The argument*
+
+  Ignore dual edges between two vertices of the lowest row of $R^*$ or of the highest one, since they cross no edge of $R$. Then a vertex in these rows has only one dual edge, and the other vertices of $R^*$ are centres of squares of $R$.
+
+  *Step 1.* If there is no open path from left to right, there is a closed dual path from the bottom to the top. Let $F$ be the set of the dual edges that cross edges of $R$ between $C$ and its complement. They are closed. They lie in $R^*$, because the vertical edges on the left and the right side of $R$ have both ends in $C$ or both outside. Each inner vertex of $R^*$ lies on an even number of edges of $F$, since one changes between $C$ and its complement an even number of times around a square. In the lowest row of $R$ the left end is in $C$ and the right end is not. So an odd number of edges of $F$ end in the lowest row of $R^*$. In each connected part of $F$ the number of vertices with an odd degree is even. So some connected part contains a vertex of the lowest row and one of the highest row.
+
+  *Step 2.* There are not both paths. Let $Q$ be a dual path in $R^*$ from the bottom to the top that visits each vertex at most once and only its ends lie in the lowest and the highest row. For a vertex $v$ of $R$ let $h(v)$ be the parity of the number of edges of $Q$ that cross the row of $v$ to the left of $v$. For two neighbours $v,w$ in a column the sum of the degrees in $Q$ of the vertices of $R^*$ between the two rows and to the left of $vw$ is even. It counts edges inside this strip twice, and the others are the crossings of both rows on the left and a crossing of $vw$. So $h$ changes along an edge of $R$ if and only if $Q$ crosses it. On the left side $h=0$. On the right side $h$ is the same number in all rows, and in the lowest row it is $1$, since $Q$ has one end there. So each path in $R$ from left to right crosses $Q$, and it cannot be open if $Q$ is closed.
+
+  *Step 3.* Part (b) holds. Turning by a right angle maps $R^*$ to a translate of $R$, and the bottom and the top become the left and the right side. For $p=\frac12$ dual edges are closed with the probability $\frac12$, independently. So both events in (a) have the same probability, and their sum is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.percolation.crossing
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is no open path from left to right, there is a closed dual path from the bottom to the top.
+  title: At least one
+- id: s2
+  output: There are not both paths.
+  title: Not both
+- id: s3
+  output: Part (b) holds.
+  title: One half
+  after:
+  - s1
+  - s2

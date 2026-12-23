@@ -1,0 +1,41 @@
+id: x.prob.percolation.bridge.solution
+kind: solution
+cluster: prob-percolation
+status: draft
+title: Distinguish the states of the bridge
+gist: If the middle edge is open, two parallel pairs follow each other; otherwise there are two separate ways.
+body: |-
+  *The answer*
+
+  $f(p)=2p^2+2p^3-5p^4+2p^5$, and on average $\frac{13}8$ edges are pivotal for $p=\frac12$.
+
+  *The argument*
+
+  *Step 1.* The formula holds. The vertical edges on the left and on the right side do not matter. There remain four horizontal edges and the vertical edge in the middle. If the middle edge is open, one needs an open edge on the left and one on the right. This has the probability $(2p-p^2)^2$. If it is closed, one of the two horizontal lines must be open, and this has the probability $2p^2-p^4$. So
+  $$f(p)=p(2p-p^2)^2+(1-p)(2p^2-p^4)=2p^2+2p^3-5p^4+2p^5.$$
+  For $p=\frac12$ this is $\frac12+\frac14-\frac5{16}+\frac1{16}=\frac12$.
+
+  *Step 2.* The average number is $\frac{13}8$. By [[prob.percolation.russo]] it is $f'(\frac12)$, and $f'(p)=4p+6p^2-20p^3+10p^4$. So $f'(\frac12)=2+\frac32-\frac52+\frac58=\frac{13}8$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.percolation.bridge
+requires:
+- atom: prob.percolation.russo
+  capability: apply
+  reason: Find the average number of pivotal edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: The probability
+- id: s2
+  output: The average number is $\frac{13}8$.
+  title: Pivotal edges
+  after:
+  - s1

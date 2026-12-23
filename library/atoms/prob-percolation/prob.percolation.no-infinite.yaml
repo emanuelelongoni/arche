@@ -1,0 +1,18 @@
+id: prob.percolation.no-infinite
+kind: statement
+cluster: prob-percolation
+status: draft
+title: At one half there is no infinite cluster
+gist: On the square grid with probability one half there is almost surely no infinite cluster.
+body: (Harris) For the square grid and $p=\frac12$ almost surely all clusters are finite. So $p_c(\mathbb Z^2)\ge\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.percolation.uniqueness
+  capability: read
+  reason: Know that there is at most one infinite cluster.
+- atom: prob.percolation.contours
+  capability: read
+  reason: Know the dual grid.

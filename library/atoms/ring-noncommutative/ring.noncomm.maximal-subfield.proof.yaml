@@ -46,6 +46,15 @@ hypotheses:
 - hypothesis: The centre of $D$ is $K$.
   used_in:
   - s2
+- hypothesis: $D$ has finite dimension over $K$.
+  used_in:
+  - s1
+  - s2
 - hypothesis: $L$ is a maximal commutative subfield.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/NoncommutativeRings/MaximalSubfield.lean
+  declaration: Arche.Lessons.NoncommutativeRings.MaximalSubfield.squareDim
+  scope: For a maximal embedded commutative field, adjoining a commuting element identifies the endomorphisms with
+    right scalar multiplications. Jacobson density on a basis and tensor simplicity give the dimension square.

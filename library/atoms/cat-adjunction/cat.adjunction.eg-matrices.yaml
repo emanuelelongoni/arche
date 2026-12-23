@@ -15,7 +15,7 @@ body: |-
 
   *What the inverse needs*
 
-  A functor in the other direction needs a basis for every vector space. There is no preferred choice. Different choices give different, but isomorphic functors.
+  A functor in the other direction needs a basis for every vector space. There is no preferred choice. Different choices can give different functors, but these are always isomorphic.
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -31,3 +31,9 @@ parts:
   title: The functor
 - id: what-the-inverse-needs
   title: What the inverse needs
+lean:
+  path: lean/Arche/Lessons/Adjunctions/Matrices.lean
+  declaration: Arche.Lessons.Adjunctions.Matrices.matrixEquivalence
+  scope: Matrix multiplication acts on coordinate spaces over a field, with unique matrix representation and finite
+    bases giving the equivalence. Auxiliary results recover bases and compare quasi-inverses up to isomorphism,
+    without claiming distinct choices always yield unequal functors.

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We may assume that $F$ and $G$ have no common zero on the line $z=0$. The definition of $I_P$ does not depend on coordinates, since $\mathcal O_P$ is the ring of the fractions $\frac UV$ with forms $U,V$ of equal degree and $V(P)\ne0$, and $F(x,y,1)$ is $F$ divided by a power of a linear form that is not $0$ at $P$. There are only finitely many common zeros, by [[geo.plane-curves.local]] (e) for $z=1$, and for the line $z=0$ because $z$ does not divide both forms; if $z$ divides one of them, change coordinates first. As $k$ is infinite, some line contains none of them.
+  *Step 1.* We may assume that $F$ and $G$ have no common zero on the line $z=0$. The definition of $I_P$ does not depend on coordinates, since $\mathcal O_P$ is the ring of the fractions $\frac UV$ with forms $U,V$ of equal degree and $V(P)\ne0$, and $F(x,y,1)$ is $F$ divided by a power of a linear form that is not $0$ at $P$. The polynomials $F(x,y,1)$ and $G(x,y,1)$ have no common factor of positive degree. Otherwise let $q$ be an irreducible one, of degree $e$. The form $z^eq(\frac xz,\frac yz)$ is irreducible and not a multiple of $z$, and it divides $F$ and $G$ multiplied by powers of $z$. So it would divide $F$ and $G$. So there are only finitely many common zeros, by [[geo.plane-curves.local]] (e) for $z=1$, and for the line $z=0$ because $z$ does not divide both forms; if $z$ divides one of them, change coordinates first. As $k$ is infinite, some line contains none of them.
 
   *Step 2.* For $d\ge m+n$ the space $R_d=S_d/(FS_{d-m}+GS_{d-n})$ has the dimension $mn$. The map $S_{d-m}\oplus S_{d-n}\to S_d$, $(A,B)\mapsto AF+BG$, has the kernel $\{(CG,-CF):C\in S_{d-m-n}\}$, since $F$ and $G$ have no common factor. So
   $$\dim R_d=\tbinom{d+2}2-\tbinom{d-m+2}2-\tbinom{d-n+2}2+\tbinom{d-m-n+2}2=mn.$$
@@ -52,3 +52,13 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/Bezout.lean
+  declaration: Arche.Lessons.PlaneCurves.Bezout.bezout
+  scope: 'The full statement: the number at a point of P^2(k) is the same in all linear coordinates in which the
+    point is not on z = 0, only finitely many points have a number different from 0, and the sum of all numbers
+    is mn. As in the prose: a line without common zeros, the dimension mn of the forms of degree m+n+e modulo F
+    and G from the kernel (CG, -CF) (Forms.finrank_Rd), the cancellation of z by restriction to z = 0 (Forms.cancel_z),
+    and the comparison with k[x,y]/(f,g) (Bezout.finrank_glob), each a separate theorem. That F(x,y,1) and G(x,y,1)
+    again have no common factor is proved by homogenising factors, as in the prose; the finitely many common zeros
+    are counted in the three charts instead of z = 1 and the line z = 0.'

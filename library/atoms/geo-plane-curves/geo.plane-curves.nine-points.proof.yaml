@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[geo.plane-curves.bezout]] all nine intersection numbers are $1$. Let $\ell$ be a linear form that is $0$ at $P_9$ and at no other $P_i$. Then $H\ell$ is $0$ at all nine points. By [[geo.plane-curves.noether]] $H\ell=AF+BG$ with linear forms $A,B$. Restrict to the line $\ell=0$. There $F$ and $G$ are forms of degree three in two variables. They are not $0$, because otherwise the line would contain three of the common points, counted with multiplicity, by [[geo.plane-curves.bezout]]. Both have the zero $P_9$, and no other common zero. The gradients of $F$ and $G$ at $P_9$ are independent, so not both have a double zero there. So $F=\ell_9F'$, $G=\ell_9G'$ on the line, where $\ell_9$ is a linear form with the zero $P_9$, and $F'$, $G'$ of degree two have no common factor. From $AF'=-BG'$ it follows that $F'$ divides $B$ on the line. As the degree of $B$ is one, $B=0$ and $A=0$ on the line. So $A=a\ell$ and $B=b\ell$ with constants, and $H=aF+bG$.
+  *Step 1.* Part (a) holds. A common factor of positive degree would have infinitely many zeros, so $F$ and $G$ have none. By [[geo.plane-curves.bezout]] all nine intersection numbers are $1$. Let $\ell$ be a linear form that is $0$ at $P_9$ and at no other $P_i$. Then $H\ell$ is $0$ at all nine points. By [[geo.plane-curves.noether]] $H\ell=AF+BG$ with linear forms $A,B$. Restrict to the line $\ell=0$. There $F$ and $G$ are forms of degree three in two variables. They are not $0$, because otherwise the line would contain three of the common points, counted with multiplicity, by [[geo.plane-curves.bezout]]. Both have the zero $P_9$, and no other common zero. The gradients of $F$ and $G$ at $P_9$ are independent, so not both have a double zero there. So $F=\ell_9F'$, $G=\ell_9G'$ on the line, where $\ell_9$ is a linear form with the zero $P_9$, and $F'$, $G'$ of degree two have no common factor. From $AF'=-BG'$ it follows that $F'$ divides $B$ on the line. As the degree of $B$ is one, $B=0$ and $A=0$ on the line. So $A=a\ell$ and $B=b\ell$ with constants, and $H=aF+bG$.
 
   *Step 2.* Part (b) holds. The form $C$ is irreducible, since two factors would have a common zero, at which all partial derivatives of $C$ are $0$. Let $\ell$ be a line through $P_9$. By [[geo.plane-curves.bezout]] it meets $C$ in $P_9,R,S$, counted with multiplicity. So the list for $C$ and $G\ell$ is $P_1,\ldots,P_9,Q,R,S$. By [[geo.plane-curves.noether]], the part on smooth points, $G\ell=AC+BF$ with a linear form $B$. $B\ne0$, since $C$ does not divide $G\ell$. As $I_P(C,G\ell)=I_P(C,BF)=I_P(C,B)+I_P(C,F)$, the list for $C$ and $B$ is $Q,R,S$. So the lines $B$ and $\ell$ both meet $C$ in $R$ and $S$. If $R\ne S$, this determines the line. If $R=S$, it is the tangent of $C$ at $R$. So the lines are equal, and $Q=P_9$. $\blacksquare$
 source:
@@ -39,3 +39,13 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Points on a smooth cubic
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/NinePoints.lean
+  declaration: Arche.Lessons.PlaneCurves.NinePoints.ninePoints
+  scope: 'Both parts. Lists with multiplicities are multisets in which each point occurs as often as its intersection
+    number says. (a) follows the prose: all nine numbers are 1 by Bézout, a line through the ninth point, Noether''s
+    theorem for H times the line, and the restriction to the line in coordinates in which it is z = 0; that the
+    cofactors have no common factor there comes from the independent gradients. (b) follows the prose: C is irreducible,
+    a line through the ninth point, Noether''s theorem at the smooth points of C, and the comparison of two lines
+    through R and S, or of two tangents if R = S. That finitely many common zeros exclude a common factor is proved
+    first.'

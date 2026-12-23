@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* Parts (a), (b) and (e) hold. By [[ring.comm.weak-nullstellensatz]] the maximal ideals of $A$ belong to the common zeros $P$. These are finitely many, and some power of the product of these ideals is $0$, because $A$ has finite dimension. By the Chinese remainder theorem $A$ is the product of the rings $A/\mathfrak m_P^N$ with a large $N$. In such a factor everything outside of $\mathfrak m_P$ is invertible, so it is $\mathcal O_P/(f,g)$. This proves (e). The ideal $(f,g)$ of $\mathcal O_P$ is the whole ring exactly if $f$ or $g$ is invertible in $\mathcal O_P$. For the second claim in (a) omit all factors that are not $0$ at $P$, and use (e). In (b) the ideals are equal.
 
-  *Step 3.* Part (c) holds. If $f$ has a common factor with $gh$ that is $0$ at $P$, both sides are infinite: for such a factor $q$ the ring $\mathcal O_P/(q)$ has infinite dimension. Otherwise consider
+  *Step 3.* Part (c) holds. If $f$ has a common factor with $gh$ that is $0$ at $P$, both sides are infinite, because for such a factor $q$ the ring $\mathcal O_P/(q)$ has infinite dimension. To see this, we may take $q$ irreducible. If the dimension were finite, the powers of $x$ would be linearly dependent, so $q$ would divide some polynomial $r(x)\ne0$ in $\mathcal O_P$. As $q(P)=0$, $q$ divides no denominator, so it would divide $r(x)$ in $k[x,y]$. In the same way it would divide some $s(y)\ne0$. But a factor of $r(x)$ contains only $x$, and a factor of $s(y)$ only $y$, so $q$ would be constant.
+
+  If there is no such factor, consider
   $$0\to\mathcal O_P/(f,h)\xrightarrow{\ \cdot g\ }\mathcal O_P/(f,gh)\to\mathcal O_P/(f,g)\to0.$$
   It is clear that the second map is surjective and that its kernel is the image of the first. Let $gu=af+bgh$. Then $g(u-bh)=af$. In the ring $\mathcal O_P$, which has unique factorisation, $f$ and $g$ have no common prime factor, so $f$ divides $u-bh$. So $u\in(f,h)$, and the first map is injective. Add dimensions.
 
@@ -56,3 +58,13 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: Multiplicity one
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/Local.lean
+  declaration: Arche.Lessons.PlaneCurves.Local.rules
+  scope: 'All parts (a) to (e), with the intersection number defined as the dimension over k (a natural number or
+    infinity) of the localisation of k[x,y] at the point modulo (f,g). As in the prose: Gauss''s lemma and cleared
+    denominators give polynomials in x and in y in (f,g); the Chinese remainder theorem for powers of the maximal
+    ideals of the common zeros gives (e) (Decompose.lean); (c) is the exact sequence; (d) compares gradients modulo
+    the square of the maximal ideal and uses Nakayama''s lemma. That the ring modulo one factor through the point
+    has infinite dimension is proved, as in the prose, by showing that the factor would divide a polynomial in x
+    alone and one in y alone.'

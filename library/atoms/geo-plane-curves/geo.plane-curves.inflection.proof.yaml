@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$. Then $H(x,y,1)+4E$ is a multiple of $f$. Euler's formula gives $xF_{x}+yF_y+zF_z=3F$, and $xF_{xx}+yF_{xy}+zF_{xz}=2F_x$ and similar formulas for $y$ and $z$. In the matrix of second derivatives multiply the third row by $z$ and add $x$ times the first and $y$ times the second row. The third row becomes $(2F_x,2F_y,2F_z)$. Do the same with the columns; the last entry becomes $2(xF_x+yF_y+zF_z)=6F$. So
+  *Step 1.* With $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$, the polynomial $H(x,y,1)+4E$ is a multiple of $f$. Euler's formula gives $xF_{x}+yF_y+zF_z=3F$, and $xF_{xx}+yF_{xy}+zF_{xz}=2F_x$ and similar formulas for $y$ and $z$. In the matrix of second derivatives multiply the third row by $z$ and add $x$ times the first and $y$ times the second row. The third row becomes $(2F_x,2F_y,2F_z)$. Do the same with the columns; the last entry becomes $2(xF_x+yF_y+zF_z)=6F$. So
   $$z^2H=\det\begin{pmatrix}F_{xx}&F_{xy}&2F_x\\F_{xy}&F_{yy}&2F_y\\2F_x&2F_y&6F\end{pmatrix}=6F(F_{xx}F_{yy}-F_{xy}^2)-4\bigl(F_{xx}F_y^2-2F_{xy}F_xF_y+F_{yy}F_x^2\bigr).$$
 
   *Step 2.* A zero $P$ of $F$ is an inflection point if and only if $H(P)=0$, and then $I_P(F,H)=1$. A linear change of coordinates multiplies $H$ by a constant different from $0$. So let $P=(0,0)$ with the tangent $y=0$. Then $f=y\,u(x,y)+ax^2+cx^3$ with $u(0,0)\ne0$. As $F$ is irreducible, $f(x,0)=ax^2+cx^3\ne0$. So $I_P(f,y)$ is $2$ if $a\ne0$ and $3$ if $a=0$. We have $E(P)=2a\,u(0,0)^2$, which proves the first claim. Let $a=0$, so $c\ne0$. In the ring $\mathcal O_P/(f)$ we have $y=-cx^3u^{-1}$. So modulo $x^2$ in this ring $f_x=yu_x+3cx^2\equiv0$, $f_y=u+yu_y\equiv u$ and $f_{xx}=yu_{xx}+6cx\equiv6cx$, and $E\equiv6cu^2x$. So $E$ is $x$ times an invertible element, and $I_P(f,E)=I_P(f,x)=1$.
@@ -39,7 +39,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$.
+  output: With $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$, the polynomial $H(x,y,1)+4E$ is
+    a multiple of $f$.
   title: The Hessian on the curve
 - id: s2
   output: A zero $P$ of $F$ is an inflection point if and only if $H(P)=0$, and then $I_P(F,H)=1$.
@@ -56,3 +57,12 @@ steps:
   title: The group
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/Inflection.lean
+  declaration: Arche.Lessons.PlaneCurves.Inflection.inflection
+  scope: 'Parts (a), (b) and (c) in characteristic 0. The identity for z²H (Hessian.lean), the normal form with
+    tangent y = 0 and the computation of I(F,H) = 1 (HessianLocal.lean), the count by Bézout''s theorem and the
+    3-torsion subgroup follow the prose; in step 2 the congruences modulo x² in the local ring are replaced by one
+    identity u²E = xW + bf with W(P) ≠ 0. The affine plane is stated by its properties: 12 lines, 3 points on each,
+    one line through two points, one parallel through a point off a line; these are checked for the plane over the
+    field with three elements by a finite computation in the kernel and carried over by the coordinates of the subgroup.'

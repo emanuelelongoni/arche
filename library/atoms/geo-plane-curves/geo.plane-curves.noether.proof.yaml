@@ -44,3 +44,12 @@ steps:
 - id: s3
   output: If $\nabla F(P)\ne0$ and $I_P(F,H)\ge I_P(F,G)$, condition (b) holds at $P$.
   title: Smooth points
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/Noether.lean
+  declaration: Arche.Lessons.PlaneCurves.Noether.noether
+  scope: 'The equivalence of (a) and (b) and both sufficient conditions at a common zero. Forms of negative degree
+    are 0 (FormSub), and (b) is stated for all coordinates in which the point is not on z = 0; one system is enough
+    (localCond_of_chart). As in the prose: the product decomposition of k[x,y]/(f,g), cancellation of powers of
+    z and the parts of the right degrees; the maximal ideal for a simple intersection; and at a smooth point Krull''s
+    intersection theorem (Mathlib) for the ring modulo f, in which every nonzero element is a power of a line that
+    is not the tangent times an invertible element, with exponent equal to the intersection number.'

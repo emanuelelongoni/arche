@@ -1,0 +1,50 @@
+id: top.haar.mean.proof-by-random-walk
+kind: proof
+cluster: top-haar
+status: draft
+title: A random walk spreads evenly
+gist: Walk at random with steps from a dense sequence, and the mean over a long time forgets where the walk began.
+body: |-
+  *The idea*
+
+  Let $g_1,g_2,\ldots$ be a dense sequence in $G$. A step of the walk multiplies the position from the left by $g_i$ with the probability $2^{-i}$. If the expected value of $f$ after a step is the same function as before, a maximum spreads over the whole group.
+
+  *The argument*
+
+  Let $f$ be real and $(Tf)(x)=\sum_{i\ge1}2^{-i}f(g_ix)$. This is a uniform limit of combinations of left translates, $\|Tf\|\le\|f\|$, and $T1=1$.
+
+  *Step 1.* A subsequence of $h_k=\frac1k(f+Tf+\cdots+T^{k-1}f)$ converges uniformly to a function $h$ with $Th=h$. All translates of $f$ satisfy the condition of [[ana.contract.arzela-ascoli]] with the same $\delta$, and so do the $T^jf$ and the $h_k$. We have $\|Th_k-h_k\|\le\frac2k\|f\|$, and $T$ is continuous.
+
+  *Step 2.* A continuous real $h$ with $Th=h$ is constant. Let $h(x)=m$ be the maximum. From $m=\sum2^{-i}h(g_ix)$ and $h(g_ix)\le m$ we get $h(g_ix)=m$ for all $i$. The elements $g_ix$ are dense in $G$, so $h=m$ everywhere.
+
+  *Step 3.* There is exactly one Haar mean, and it is this constant. By the first two steps there are combinations of left translates of $f$ with coefficients $\ge0$ and the sum $1$ that come arbitrarily close to a constant $c(f)$. The same walk with multiplication from the right gives such combinations of right translates and a constant $c'(f)$. A combination of left translates commutes with one of right translates. Apply both to $f$: the result is near $c(f)$ and near $c'(f)$. So $c(f)=c'(f)$, and the constant does not depend on the choices. So $c(f)$ is invariant under translations from both sides. It is additive: if $A$ is a combination with $Af_1$ near $c(f_1)$, and $B$ one with $BAf_2$ near $c(Af_2)=c(f_2)$, then $BA(f_1+f_2)$ is near $c(f_1)+c(f_2)$. Each invariant positive $J$ with $J(1)=1$ has the same value at $f$ and at the combinations, so $J(f)=c(f)$. The other claims follow from uniqueness, applied to $f\mapsto c(\check f)$, and from the covering of $G$ by finitely many translates of an open set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.mean
+compares:
+- top.haar.mean.proof
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Choose a convergent subsequence of time averages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A subsequence of $h_k=\frac1k(f+Tf+\cdots+T^{k-1}f)$ converges uniformly to a function $h$ with $Th=h$.
+  title: The walk
+- id: s2
+  output: A continuous real $h$ with $Th=h$ is constant.
+  title: The limit is constant
+  after:
+  - s1
+- id: s3
+  output: There is exactly one Haar mean, and it is this constant.
+  title: The mean
+  after:
+  - s2

@@ -1,0 +1,26 @@
+id: top.haar.mean
+kind: statement
+cluster: top-haar
+status: draft
+title: The invariant mean on a compact group
+gist: On a compact group there is exactly one way to take the mean of a continuous function that does not notice
+  translations.
+body: |-
+  A *compact group* here is a group $G$ with a metric for which $G$ is a compact space and $(x,y)\mapsto xy$ and $x\mapsto x^{-1}$ are continuous. Let $C(G)$ be the space of the continuous functions $f:G\to\mathbb C$ with $\|f\|=\max|f|$. For $g\in G$ let $(L_gf)(x)=f(gx)$ and $(R_gf)(x)=f(xg)$.
+
+  There is exactly one linear map $I:C(G)\to\mathbb C$ with $I(1)=1$, $I(f)\ge0$ for $f\ge0$ and $I(L_gf)=I(f)$ for all $g\in G$, the *Haar mean*. It also satisfies
+  $$I(R_gf)=I(f)\qquad\text{and}\qquad I(f)=I(\check f)\quad\text{with }\check f(x)=f(x^{-1}).$$
+  If $f\ge0$ and $f\ne0$, then $I(f)>0$.
+
+  For a finite group $I(f)=\frac1{|G|}\sum_xf(x)$. One also writes $\int_Gf(x)\,dx$ for $I(f)$. By Riesz's theorem on positive linear functions on $C(G)$ there is a measure that belongs to $I$, but we shall use only $I$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: read
+  reason: Know compact sets of functions.
+- atom: top.compact.three-forms
+  capability: read
+  reason: Know compact metric spaces.

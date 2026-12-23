@@ -1,0 +1,50 @@
+id: top.haar.closed-subgroups.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: Directions in which the group arrives at the identity
+gist: If elements of the group tend to the identity from some direction, the whole curve in this direction lies
+  in the group.
+body: |-
+  *The idea*
+
+  The powers of elements near $1$ fill the curve $\exp(tX)$ more and more densely, and $G$ is closed.
+
+  *The argument*
+
+  The series and its derivatives converge uniformly for bounded $X$, so $\exp$ is smooth, with $\exp X=1+X+O(|X|^2)$. By [[ana.contract.inverse-function]] it has a smooth inverse map $\log$ near $1$. If $X$ and $Y$ commute, $\exp(X+Y)=\exp X\exp Y$.
+
+  *Step 1.* Let $X_k\ne0$ be matrices with $\exp X_k\in G$, $X_k\to0$ and $\frac{X_k}{|X_k|}\to X$. Then $X\in\mathfrak g$. Let $t\in\mathbb R$ and let $m_k$ be the integer part of $\frac t{|X_k|}$. Then $m_kX_k\to tX$, and $\exp(m_kX_k)=(\exp X_k)^{m_k}\in G$. As $G$ is closed, $\exp(tX)\in G$.
+
+  *Step 2.* Part (a) holds. Clearly $rX\in\mathfrak g$ for $X\in\mathfrak g$ and real $r$. Let $X,Y\in\mathfrak g$ with $X+Y\ne0$, and $Z(t)=\log(\exp tX\exp tY)$ for small $t$. Then $Z(t)=t(X+Y)+O(t^2)$ and $\exp Z(t)\in G$. By the first step for $X_k=Z(\frac1k)$ a positive multiple of $X+Y$ is in $\mathfrak g$. For $g\in G$ and $Y\in\mathfrak g$ we have $gYg^{-1}\in\mathfrak g$, since $\exp(tgYg^{-1})=g\exp(tY)g^{-1}$. So $\exp(tX)Y\exp(-tX)\in\mathfrak g$ for all $t$. The derivative at $t=0$ is $XY-YX$. It lies in $\mathfrak g$, because a subspace is closed.
+
+  *Step 3.* Part (b) holds. Let $\mathfrak h$ be a subspace with $\mathbb R^{n\times n}=\mathfrak g\oplus\mathfrak h$, and $\Phi(X+Y)=\exp X\exp Y$ for $X\in\mathfrak g$, $Y\in\mathfrak h$. The derivative at $0$ is the identity, so $\Phi$ is bijective from a neighbourhood of $0$ to one of $1$, with a continuous inverse map. We claim that $Y=0$ for all $X+Y$ close to $0$ with $\Phi(X+Y)\in G$. Otherwise there are such $X_k+Y_k\to0$ with $Y_k\ne0$. Then $\exp Y_k\in G$. After the choice of a subsequence $\frac{Y_k}{|Y_k|}$ converges to some $Y\in\mathfrak h$ with $|Y|=1$, and by the first step $Y\in\mathfrak g$. This is a contradiction. So near $1$ the elements of $G$ are the $\exp X$ with small $X\in\mathfrak g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.closed-subgroups
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the exponential function near zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X_k\ne0$ be matrices with $\exp X_k\in G$, $X_k\to0$ and $\frac{X_k}{|X_k|}\to X$.
+  title: Limits of directions
+- id: s2
+  output: Part (a) holds.
+  title: A vector space
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The image of the exponential function
+  after:
+  - s1
+  - s2

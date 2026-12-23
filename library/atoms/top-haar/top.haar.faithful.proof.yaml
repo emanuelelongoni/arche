@@ -1,0 +1,38 @@
+id: top.haar.faithful.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: Finitely many representations are enough
+gist: The kernels of all representations meet only in the identity, so by compactness finitely many of them meet
+  inside a small set.
+body: |-
+  *The idea*
+
+  A kernel is a subgroup. If it lies in $U$, it is trivial.
+
+  *The argument*
+
+  *Step 1.* (b) implies (a). For each $x\in G\setminus U$ there is a representation $\varrho_x$ with $\varrho_x(x)\ne1$, by [[top.haar.peter-weyl]]. Then $\varrho_x(y)\ne1$ for all $y$ near $x$. As $G\setminus U$ is compact, there are $\varrho_1,\ldots,\varrho_k$ such that for each $y\in G\setminus U$ some $\varrho_i(y)\ne1$. The kernel of $\varrho_1\oplus\cdots\oplus\varrho_k$ is a subgroup in $U$, so it is $\{1\}$. If $U=G$, then $G=\{1\}$.
+
+  *Step 2.* (a) implies (b). It is enough to find a neighbourhood of $1$ in $\mathrm{GL}_n(\mathbb C)$ without subgroups except $\{1\}$. Let $\|\cdot\|$ be the norm of linear maps and $\|a-1\|\le\frac12$ for all $a$ in a subgroup $H$. Let $a\in H$ and $q=\|a-1\|$. Let $b=a-1$. From $a^2-1=2b+b^2$ we get $\|a^2-1\|\ge2q-q^2\ge\frac32q$. So $\|a^{2^k}-1\|\ge(\frac32)^kq$ for all $k$. As this is at most $\frac12$, $q=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.faithful
+requires:
+- atom: top.haar.peter-weyl
+  capability: apply
+  reason: Find a representation that is not trivial at a given element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (b) implies (a).
+  title: From small sets to matrices
+- id: s2
+  output: (a) implies (b).
+  title: From matrices to small sets

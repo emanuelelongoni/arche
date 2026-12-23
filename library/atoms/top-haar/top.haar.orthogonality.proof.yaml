@@ -1,0 +1,43 @@
+id: top.haar.orthogonality.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: The mean of a matrix
+gist: The mean of a linear map over the group commutes with the group, so by Schur's lemma it is zero or a multiple
+  of the identity.
+body: |-
+  *The idea*
+
+  For a linear map $a:W\to V$ let $\widetilde a=I\bigl(x\mapsto\varrho(x)\,a\,\sigma(x)^{-1}\bigr)$. Then $\varrho(g)\widetilde a=\widetilde a\sigma(g)$.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. Let $a$ have the entry $1$ at the place $(j,l)$ and $0$ elsewhere. As $\sigma(x)$ is unitary, the entry $(i,k)$ of $\widetilde a$ is $I(\varrho_{ij}\overline{\sigma_{kl}})$. If the representations are not isomorphic, $\widetilde a=0$ by [[ring.noncomm.schur]]. For $\sigma=\varrho$ we have $\widetilde a=c\cdot1$, and $c\dim V=\operatorname{tr}\widetilde a=\operatorname{tr}a$. This is $1$ for $j=l$ and $0$ otherwise.
+
+  *Step 2.* Part (c) holds. The first claim follows by adding the entries with $i=j$ and $k=l$. By [[top.haar.unitary]] each representation is a sum of irreducible ones, with the multiplicities $n_1,n_2,\ldots$. These are the scalar products of $\chi$ with the irreducible characters, so $\chi$ determines them. And $\langle\chi,\chi\rangle=\sum n_i^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.orthogonality
+requires:
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: Know the maps that commute with an irreducible representation.
+- atom: top.haar.unitary
+  capability: apply
+  reason: Decompose a representation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) hold.
+  title: Means of maps
+- id: s2
+  output: Part (c) holds.
+  title: Characters
+  after:
+  - s1

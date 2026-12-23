@@ -1,0 +1,39 @@
+id: x.top.haar.padic.solution
+kind: solution
+cluster: top-haar
+status: draft
+title: Small subgroups
+gist: Every neighbourhood of zero contains a subgroup, and each representation must send some of these to the identity.
+body: |-
+  *The answer*
+
+  The subgroups $p^k\mathbb Z_p$ are arbitrarily small.
+
+  *The argument*
+
+  *Step 1.* There is no injective representation. Each open set around $0$ contains some $p^k\mathbb Z_p\ne\{0\}$. So the condition of [[top.haar.faithful]] fails.
+
+  *Step 2.* Every representation $\varrho$ has a finite image. By the second step of the proof there, $\mathrm{GL}_n(\mathbb C)$ has a neighbourhood $U$ of $1$ without subgroups except $\{1\}$. As $\varrho$ is continuous, $\varrho(p^k\mathbb Z_p)\subseteq U$ for some $k$, so $\varrho$ is trivial on $p^k\mathbb Z_p$. The quotient $\mathbb Z_p/p^k\mathbb Z_p$ has $p^k$ elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.top.haar.padic
+requires:
+- atom: top.haar.faithful
+  capability: apply
+  reason: Use a neighbourhood of the identity without subgroups.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is no injective representation.
+  title: Small subgroups
+- id: s2
+  output: Every representation $\varrho$ has a finite image.
+  title: Finite images
+  after:
+  - s1

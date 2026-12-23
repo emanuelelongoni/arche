@@ -1,0 +1,56 @@
+id: top.haar.mean.proof
+kind: proof
+cluster: top-haar
+status: draft
+title: Average until the function is constant
+gist: Among all averages of translates one has the smallest maximum, and it must be constant.
+body: |-
+  *The idea*
+
+  If a function is not constant, some average of its translates has a smaller maximum, because finitely many translates of the set where it is small cover the group.
+
+  *The argument*
+
+  Let $f$ be real. A *left average* of $f$ is $\sum_ic_iL_{g_i}f$ with finitely many $c_i\ge0$, $\sum c_i=1$. *Right averages* are defined in the same way with $R_{g_i}$. Each left average commutes with each right average.
+
+  *Step 1.* For each $\varepsilon>0$ there are a left average $h$ of $f$ and a real $c$ with $\|h-c\|\le\varepsilon$. The function $(g,x,y)\mapsto|f(gx)-f(gy)|$ is continuous on a compact space and $0$ for $x=y$. So the translates $L_gf$ satisfy the condition of [[ana.contract.arzela-ascoli]] with the same $\delta$, and so do all left averages. So the closure $Q$ of the set of all left averages in $C(G)$ is compact. The function $h\mapsto\max h$ is continuous on $Q$. Let $h\in Q$ have the smallest value $m$. Suppose that $h$ is not constant. Then $h<m$ on an open set $U\ne\varnothing$. The sets $g^{-1}U$ cover $G$, so finitely many $g_1^{-1}U,\ldots,g_k^{-1}U$ do. The function $\frac1k\sum L_{g_i}h$ belongs to $Q$. For each $x$ one member $h(g_ix)$ is less than $m$, so the maximum is less than $m$. This is a contradiction. So the constant $m$ belongs to $Q$.
+
+  *Step 2.* There is exactly one constant $c$ that can be approximated by left averages of $f$, and the same $c$ is approximated by right averages. The first step for the group with the multiplication $(x,y)\mapsto yx$ gives a constant $c'$ for right averages. Let $A$ be a left average with $\|Af-c\|\le\varepsilon$ and $B$ a right average with $\|Bf-c'\|\le\varepsilon$. As averages do not increase norms and keep constants, $\|BAf-c\|\le\varepsilon$ and $\|ABf-c'\|\le\varepsilon$. As $AB=BA$, $|c-c'|\le2\varepsilon$. So each such $c$ is equal to each such $c'$.
+
+  *Step 3.* The map $I(f)=c$ for real $f$, extended by $I(f_1+if_2)=I(f_1)+iI(f_2)$, has the required properties. Clearly $I(1)=1$, $I(rf)=rI(f)$ for real $r$, and $I(f)\ge0$ for $f\ge0$. A left average of $L_gf$ is one of $f$, so $I(L_gf)=I(f)$. In the same way $I(R_gf)=I(f)$, by the second step. For the sum let $\|Af_1-I(f_1)\|\le\varepsilon$ for a left average $A$. As a left average of $Af_2$ is one of $f_2$, $I(Af_2)=I(f_2)$. So there is a left average $B$ with $\|BAf_2-I(f_2)\|\le\varepsilon$, and $\|BAf_1-I(f_1)\|\le\varepsilon$. So $\|BA(f_1+f_2)-I(f_1)-I(f_2)\|\le2\varepsilon$.
+
+  *Step 4.* The remaining claims hold. Let $J$ be another map with the three properties. Then $J(Af)=J(f)$ for left averages $A$, and $|J(h)|\le\|h\|$ for real $h$. So $|J(f)-c|=|J(Af-c)|\le\varepsilon$. So $J=I$. The map $f\mapsto I(\check f)$ has the three properties, because $(L_gf)^\vee=R_{g^{-1}}\check f$. So it is $I$. If $f\ge0$ and $f\ge\eta>0$ on an open set $U\ne\varnothing$, finitely many translates of $U$ cover $G$, so a sum of $k$ translates of $f$ is at least $\eta$, and $I(f)\ge\frac\eta k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.haar.mean
+requires:
+- atom: ana.contract.arzela-ascoli
+  capability: apply
+  reason: Find an average with the smallest maximum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $\varepsilon>0$ there are a left average $h$ of $f$ and a real $c$ with $\|h-c\|\le\varepsilon$.
+  title: Averages come close to constants
+- id: s2
+  output: There is exactly one constant $c$ that can be approximated by left averages of $f$, and the same $c$ is
+    approximated by right averages.
+  title: Only one constant
+  after:
+  - s1
+- id: s3
+  output: The map $I(f)=c$ for real $f$, extended by $I(f_1+if_2)=I(f_1)+iI(f_2)$, has the required properties.
+  title: The mean
+  after:
+  - s2
+- id: s4
+  output: The remaining claims hold.
+  title: Uniqueness and symmetry
+  after:
+  - s3

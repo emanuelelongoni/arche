@@ -1,0 +1,24 @@
+id: top.haar.su-two
+kind: statement
+cluster: top-haar
+status: draft
+title: The irreducible representations of SU(2)
+gist: For each dimension the group of unitary two by two matrices with determinant one has exactly one irreducible
+  representation, on the homogeneous polynomials in two variables.
+body: |-
+  Let $G=\mathrm{SU}(2)$ be the group of all matrices $\begin{pmatrix}a&-\overline b\\b&\overline a\end{pmatrix}$ with $|a|^2+|b|^2=1$. A *class function* is a continuous function $f$ on $G$ with $f(gxg^{-1})=f(x)$. It is determined by $f(\theta)=f\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}$ for $0\le\theta\le\pi$.
+
+  (a) (Weyl's formula) For class functions $I(f)=\dfrac2\pi\displaystyle\int_0^\pi f(\theta)\sin^2\theta\,d\theta$.
+
+  (b) For $n\ge0$ let $V_n$ be the space of the homogeneous polynomials $P$ of degree $n$ in $u,v$, with $(\varrho(g)P)(w)=P(wg)$ for row vectors $w=(u,v)$. These representations are irreducible, $\dim V_n=n+1$, and the character is
+  $$\chi_n(\theta)=\sum_{k=0}^ne^{i(n-2k)\theta}=\frac{\sin(n+1)\theta}{\sin\theta}.$$
+
+  (c) Every irreducible representation of $\mathrm{SU}(2)$ is isomorphic to exactly one $V_n$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.orthogonality
+  capability: read
+  reason: Know characters of compact groups.

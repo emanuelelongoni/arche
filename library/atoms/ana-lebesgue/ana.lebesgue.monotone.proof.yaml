@@ -13,9 +13,9 @@ body: |-
 
   Let $D^+,D_+$ be the upper and lower limit of $\frac{f(x+h)-f(x)}h$ for $h\to0$, $h>0$, and $D^-,D_-$ those for $h<0$.
 
-  *Step 1.* Let $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$. (i) The points of $(\alpha,\beta)$ with $D^+>C$ lie in a union of disjoint intervals in $(\alpha,\beta)$ of total length at most $\frac{f(\beta)-f(\alpha)}C$. (ii) The points of $(\alpha,\beta)$ with $D_-<c$ lie in a union of disjoint intervals $(a_k,b_k)\subseteq(\alpha,\beta)$ with $f(b_k)-f(a_k)\le c(b_k-a_k)$. For (i) use [[ana.lebesgue.rising-sun]] for $g(x)=f(x)-Cx$ on $[\alpha,\beta]$. If $D^+(x)>C$, then $x\in E$. We get $C(b_k-a_k)\le f(b_k)-f(a_k)$, and the sum of the right sides is at most $f(\beta)-f(\alpha)$. For (ii) use the lemma with left and right exchanged for $f(x)-cx$: if $D_-(x)<c$, there is $y\in(\alpha,x)$ with $f(y)-cy>f(x)-cx$.
+  *Step 1.* For $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$ the steep and the flat points of $(\alpha,\beta)$ have the following two coverings. (i) The points of $(\alpha,\beta)$ with $D^+>C$ lie in a union of disjoint intervals in $(\alpha,\beta)$ of total length at most $\frac{f(\beta)-f(\alpha)}C$. (ii) The points of $(\alpha,\beta)$ with $D_-<c$ lie in a union of disjoint intervals $(a_k,b_k)\subseteq(\alpha,\beta)$ with $f(b_k)-f(a_k)\le c(b_k-a_k)$. For (i) use [[ana.lebesgue.rising-sun]] for $g(x)=f(x)-Cx$ on $[\alpha,\beta]$. If $D^+(x)>C$, there is $y\in(x,\beta)$ with $f(y)-f(x)>C(y-x)$, that is, $g(y)>g(x)$. So $x\in E$. We get $C(b_k-a_k)\le f(b_k)-f(a_k)$, and the sum of the right sides is at most $f(\beta)-f(\alpha)$. For (ii) use the lemma with left and right exchanged for $f(x)-cx$: if $D_-(x)<c$, there is $y\in(\alpha,x)$ with $f(y)-cy>f(x)-cx$. In the intervals that we get, $f(a_k)-ca_k\ge f(b_k)-cb_k$.
 
-  *Step 2.* The derivative exists and is finite almost everywhere. By (i) the set where $D^+>C$ is contained in a set of measure at most $\frac{f(b)-f(a)}C$. So $D^+<\infty$ almost everywhere. Let $0<c<C$, and let $Z$ be the set of all $x$ with $D_-(x)<c$ and $D^+(x)>C$. By (ii) and then (i) in each interval $(a_k,b_k)$ the part of $Z$ in any interval $(\alpha,\beta)$ is covered by disjoint intervals of a total length of at most $\frac cC(\beta-\alpha)$. Repeat this in the new intervals. After $m$ rounds the length is at most $\bigl(\frac cC\bigr)^m(b-a)$. So $Z$ has the measure $0$. With all rational $c<C$ we get $D^+\le D_-$ almost everywhere. For the function $-f(-x)$ this says $D^-\le D_+$ almost everywhere. So $D^+\le D_-\le D^-\le D_+\le D^+$.
+  *Step 2.* The derivative exists and is finite almost everywhere. By (i) the set where $D^+>C$ is contained in a set of measure at most $\frac{f(b)-f(a)}C$. So $D^+<\infty$ almost everywhere. Also $D_-\ge0$, since $f$ is increasing. Let $0<c<C$, and let $Z$ be the set of all $x$ with $D_-(x)<c$ and $D^+(x)>C$. By (ii) and then (i) in each interval $(a_k,b_k)$ the part of $Z$ in any interval $(\alpha,\beta)$ is covered by disjoint intervals of a total length of at most $\sum_k\frac{f(b_k)-f(a_k)}C\le\frac cC\sum_k(b_k-a_k)\le\frac cC(\beta-\alpha)$. Repeat this in the new intervals. After $m$ rounds the length is at most $\bigl(\frac cC\bigr)^m(b-a)$. So $Z$ has the measure $0$. With all rational $c<C$ we get $D^+\le D_-$ almost everywhere. For the function $-f(-x)$ this says $D^-\le D_+$ almost everywhere. So $D^+\le D_-\le D^-\le D_+\le D^+$.
 
   *Step 3.* The inequality holds. Let $f(x)=f(b)$ for $x>b$, and $f_m(x)=m\bigl(f(x+\frac1m)-f(x)\bigr)\ge0$. Then $f_m\to f'$ almost everywhere, and
   $$\int_a^bf_m=m\int_b^{b+1/m}f-m\int_a^{a+1/m}f\le f(b)-f(a).$$
@@ -39,7 +39,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$.
+  output: For $(\alpha,\beta)\subseteq(a,b)$ and $c,C>0$ the steep and the flat points of $(\alpha,\beta)$ have the following two coverings.
   title: Two coverings
 - id: s2
   output: The derivative exists and is finite almost everywhere.

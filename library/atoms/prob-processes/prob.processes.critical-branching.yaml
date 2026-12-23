@@ -1,0 +1,22 @@
+id: prob.processes.critical-branching
+kind: statement
+cluster: prob-processes
+status: draft
+title: Families that barely survive
+gist: If every person has one child on average, the probability of surviving n generations is about 2 over n times
+  the variance.
+body: |-
+  (Kolmogorov) Let a family begin with one person, and let every member have $k$ children with the probability $p_k$, $k\ge0$, independently of all others. Let the mean number be $\sum kp_k=1$ and the variance $\sigma^2=\sum(k-1)^2p_k$ positive and finite. Let $Z_n$ be the number of persons in generation $n$. For $n\to\infty$
+  $$n\,P(Z_n>0)\to\frac2{\sigma^2},\qquad\frac{E(Z_n\mid Z_n>0)}n\to\frac{\sigma^2}2.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.galton-watson
+  capability: read
+  reason: Know the recursion for the probability of extinction.
+relations:
+- relation: generalises
+  target: prob.finite.galton-watson
+  reason: The numbers of children need not be bounded, and the speed is found.

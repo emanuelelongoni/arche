@@ -1,0 +1,50 @@
+id: prob.processes.queue.proof
+kind: proof
+cluster: prob-processes
+status: draft
+title: What goes up must come down
+gist: In equilibrium the flow from k to k+1 equals the flow back.
+body: |-
+  *The idea*
+
+  In equilibrium the number of customers crosses each level equally often in both directions.
+
+  *The argument*
+
+  Let $P$ be the infinite stochastic matrix of $Y$, and write distributions as rows.
+
+  *Step 1.* $\pi$ is stationary for $X$ exactly if $\pi P=\pi$. If $X_0$ has the distribution $\pi$, then $X_t$ has the distribution $\sum_ne^{-at}\frac{(at)^n}{n!}\pi P^n$ with $a=\lambda+\mu$. If $\pi P=\pi$, this is $\pi$. Conversely, let it be $\pi$ for all $t$. Subtract $\pi$ and divide by $t$. The terms with $n\ge2$ have a total mass of at most $\frac{(at)^2}2$. So for $t\to0$ we get $a(\pi P-\pi)=0$.
+
+  *Step 2.* $\pi P=\pi$ holds exactly if $\lambda\pi_k=\mu\pi_{k+1}$ for all $k\ge0$. The equations $\pi P=\pi$ say that $a\pi_0=\mu\pi_0+\mu\pi_1$ and $a\pi_k=\lambda\pi_{k-1}+\mu\pi_{k+1}$ for $k\ge1$. The first one is $\lambda\pi_0=\mu\pi_1$. The others say that $\lambda\pi_k-\mu\pi_{k+1}=\lambda\pi_{k-1}-\mu\pi_k$. Use induction.
+
+  *Step 3.* Parts (a) and (b) hold. By the second step $\pi_k=\rho^k\pi_0$. If $\rho<1$, the sum is $1$ exactly for $\pi_0=1-\rho$. If $\rho\ge1$, the sum is $0$ or infinite. The mean is $(1-\rho)\sum k\rho^k=\frac\rho{1-\rho}$. $\blacksquare$
+
+  *Remarks*
+
+  At $90$ percent load the mean length is $9$, and at $99$ percent it is $99$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: prob.processes.queue
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\pi$ is stationary for $X$ exactly if $\pi P=\pi$.
+  title: From continuous to discrete time
+- id: s2
+  output: $\pi P=\pi$ holds exactly if $\lambda\pi_k=\mu\pi_{k+1}$ for all $k\ge0$.
+  title: Balance
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The distribution
+  after:
+  - s2

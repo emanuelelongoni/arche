@@ -10,7 +10,7 @@ body: |-
 
   *What is true*
 
-  Domains with unique factorisation are integrally closed [[ring.comm.ufd-closed]]. So $A$ does not have unique factorisation: $t^6=(t^2)^3=(t^3)^2$ are two different factorisations into irreducible elements. Geometrically $A$ is the ring of polynomial functions on the curve $y^2=x^3$, which has a cusp.
+  Domains with unique factorisation are integrally closed [[ring.comm.ufd-closed]]. So $A$ does not have unique factorisation: $t^6=(t^2)^3=(t^3)^2$ are two different factorisations into irreducible elements. Geometrically $A\cong K[x,y]/(y^2-x^3)$ belongs to the curve $y^2=x^3$, which has a cusp.
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -23,3 +23,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/FalseClosed.lean
+  declaration: Arche.Lessons.CommutativeRings.FalseClosed.certificate
+  scope: The quotient of the cubic by the square in the fraction field satisfies the quadratic but cannot come from
+    the subring with zero linear coefficient. The companion theorem factorizations proves both irreducible decompositions,
+    omitting the geometric interpretation.

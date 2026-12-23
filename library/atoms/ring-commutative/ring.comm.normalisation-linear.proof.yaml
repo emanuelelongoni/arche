@@ -7,7 +7,7 @@ gist: Tilt the coordinates so that the terms of highest degree contain a pure po
 body: |-
   *The idea*
 
-  The equation $xy=1$ describes a hyperbola. The projection to the $x$-axis misses the point $0$. For almost every other direction of projection all points are reached. We look for a good direction.
+  Over an algebraically closed field the equation $xy=1$ describes a hyperbola. The projection to the $x$-axis misses the point $0$. For all but two directions of projection all points are reached. We look for a good direction.
 
   *The argument*
 
@@ -42,3 +42,8 @@ hypotheses:
 - hypothesis: $K$ is infinite.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/NormalisationLinear.lean
+  declaration: Arche.Lessons.CommutativeRings.NormalisationLinear.normalise
+  scope: Proves linear normalisation over an infinite field by separating the top monomials after setting one variable
+    to one, choosing a direction and computing the leading coefficient. Induction preserves linear span and integrality.

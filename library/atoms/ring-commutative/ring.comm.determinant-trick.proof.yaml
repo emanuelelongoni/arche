@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $x_1,\ldots,x_n$ generate $M$. Every element of $IM$ is a combination of them with coefficients in $I$. So $\varphi(x_i)=\sum_ja_{ij}x_j$ with $a_{ij}\in I$. Let the polynomial $p\in R[t]$ act on $M$ as $p(\varphi)$. For the matrix $B=tE-(a_{ij})$, where $E$ is the unit matrix, we have $\sum_jB_{ij}x_j=0$ for all $i$. Multiply by the adjugate of $B$. By [[lin.exterior.adjugate]] $\det(B)x_j=0$ for all $j$, so $\det B$ acts as $0$ on $M$. If one expands the determinant, the coefficient of $t^{n-k}$ is a sum of products of $k$ of the numbers $a_{ij}$ with signs, so it lies in $I^k$. The coefficient of $t^n$ is $1$.
+  *Step 1.* Part (a) holds. If $n=0$, then $M=0$, and there is nothing to prove. Let $n\ge1$, and let $x_1,\ldots,x_n$ generate $M$. Every element of $IM$ is a combination of them with coefficients in $I$. So $\varphi(x_i)=\sum_ja_{ij}x_j$ with $a_{ij}\in I$. Let the polynomial $p\in R[t]$ act on $M$ as $p(\varphi)$. For the matrix $B=tE-(a_{ij})$, where $E$ is the unit matrix, we have $\sum_jB_{ij}x_j=0$ for all $i$. Multiply by the adjugate of $B$. By [[lin.exterior.adjugate]] $\det(B)x_j=0$ for all $j$, so $\det B$ acts as $0$ on $M$. If one expands the determinant, the coefficient of $t^{n-k}$ is a sum of products of $k$ of the numbers $a_{ij}$ with signs, so it lies in $I^k$. The coefficient of $t^n$ is $1$.
 
   *Step 2.* Part (b) holds. For $\varphi=\mathrm{id}$ the first part gives $(1+a_1+\cdots+a_n)x=0$ for all $x\in M$. Take $a=-(a_1+\cdots+a_n)$. $\blacksquare$
 source:
@@ -44,3 +44,9 @@ hypotheses:
 - hypothesis: $\varphi(M)\subseteq IM$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/DeterminantTrick.lean
+  declaration: Arche.Lessons.CommutativeRings.DeterminantTrick.trick
+  scope: For n generators, polynomial row equations and adjugate multiplication give a monic annihilating relation,
+    with the coefficient of degree j in I^(n−j) by the determinant expansion. Specializing to the identity gives
+    the required scalar, including when n is zero.

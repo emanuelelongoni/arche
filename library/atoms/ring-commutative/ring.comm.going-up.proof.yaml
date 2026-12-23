@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-commutative
 status: draft
 title: The constant term
-gist: The last coefficient of an equation of smallest degree is not zero, and it lies in every ideal that contains
-  the element.
+gist: In a domain an equation of smallest degree for a nonzero element has a nonzero constant term, which lies in
+  every ideal that contains the element.
 body: |-
   *The idea*
 
@@ -60,3 +60,9 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/GoingUp.lean
+  declaration: Arche.Lessons.CommutativeRings.GoingUp.certificate
+  scope: A minimal equation supplies a nonzero base multiple, and the reversed equation expresses the inverse in
+    the base. Quotient domains give maximality and incomparability, then quotienting by the arbitrary ideal and
+    localizing gives a prime with the required contraction.

@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Let $M^*$ be the set of all polynomials $\sum x_nt^n$ with $x_n\in I^nM$, and $N^*$ the set of those with $x_n\in I^nM\cap N$; then $N^*$ is a finitely generated $R^*$-module. The module $M^*$ is generated over $R^*$ by the generators of $M$, taken as constants. And $N^*$ is a submodule. Use [[ring.comm.noetherian-modules]].
 
-  *Step 3.* The claim holds. We may split generators of $N^*$ into their terms. So there are finitely many generators of the form $y_it^{d_i}$ with $y_i\in I^{d_i}M\cap N$. Let $c$ be the largest $d_i$. Let $n\ge c$ and $x\in I^nM\cap N$. Then $xt^n$ is a combination of the $y_it^{d_i}$, and by comparison of the terms with $t^n$ we get $x=\sum b_iy_i$ with $b_i\in I^{n-d_i}$. As $I^{c-d_i}y_i\subseteq I^cM\cap N$, we have $x\in I^{n-c}(I^cM\cap N)$. The other inclusion is clear. $\blacksquare$
+  *Step 3.* The claim holds. We may split generators of $N^*$ into their terms. So there are finitely many generators of the form $y_it^{d_i}$ with $y_i\in I^{d_i}M\cap N$. Let $c\ge0$ be an integer with $d_i\le c$ for all $i$. Let $n\ge c$ and $x\in I^nM\cap N$. Then $xt^n$ is a combination of the $y_it^{d_i}$, and by comparison of the terms with $t^n$ we get $x=\sum b_iy_i$ with $b_i\in I^{n-d_i}$. As $I^{c-d_i}y_i\subseteq I^cM\cap N$, we have $x\in I^{n-c}(I^cM\cap N)$. The other inclusion is clear. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -56,3 +56,9 @@ hypotheses:
 - hypothesis: $M$ is finitely generated.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/CommutativeRings/ArtinRees.lean
+  declaration: Arche.Lessons.CommutativeRings.ArtinRees.certificate
+  scope: The Rees algebra is of finite type and the constant generators give a finite Rees module. A bound on homogeneous
+    degrees, valid also for the zero submodule, lets coefficient comparison give both inclusions for every larger
+    degree.

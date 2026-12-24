@@ -1,0 +1,21 @@
+id: nt.local-fields.norm
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Norms in unramified extensions
+gist: In an unramified extension every unit is a norm, and an element is a norm exactly if its value is divisible
+  by the degree.
+body: |-
+  Let $L/K$ be an unramified extension of local fields of degree $n$, and let $N:L\to K$ be the norm, the product over all conjugates.
+
+  (a) Every unit of $\mathcal O_K$ is the norm of a unit of $\mathcal O_L$.
+
+  (b) An element $x\ne0$ of $K$ is a norm from $L$ if and only if $n$ divides $v_K(x)$. So the group of nonzero elements of $K$ modulo the norms from $L$ is cyclic of order $n$, and the class of a uniformiser generates it.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.unramified
+  capability: read
+  reason: Know the group of an unramified extension.

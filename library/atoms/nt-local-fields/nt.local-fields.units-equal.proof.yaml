@@ -1,0 +1,79 @@
+id: nt.local-fields.units-equal.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Each level has its own generators
+gist: A level is written as a power of p times a number prime to p, and p-th powers move the generators to this
+  level.
+body: |-
+  *The idea*
+
+  In characteristic $p$ we have $(1+x)^{p^s}=1+x^{p^s}$. So the $p^s$-th powers of $1+\omega_j\pi^m$ sit exactly at the level $mp^s$. Each number $N\ge1$ is $mp^s$ with $p\nmid m$ in exactly one way. So each level is served by one $m$.
+
+  *The argument*
+
+  The factors with a given $m$ are in $U_m$. So only finitely many factors matter modulo $\mathfrak p^M$ for each $M$, and the products converge.
+
+  *Step 1.* Let $c=p^sc'$ with $s\ge0$ and a unit $c'$ of $\mathbb Z_p$, and let $b\in\mathbb F_p$ be the class of $c'$. For $\omega\in T$ and $m\ge1$
+  $$(1+\omega\pi^m)^c-(1+b\,\omega^{p^s}\pi^{mp^s})\in\mathfrak p^{mp^s+1}.$$
+  By [[ring.characteristic.additive-power]] $(1+\omega\pi^m)^{p^s}=1+x$ with $x=\omega^{p^s}\pi^{mp^s}$. For an integer $r\equiv c'\pmod p$ the binomial formula gives $(1+x)^r\equiv1+bx$ modulo $\mathfrak p^{mp^s+1}$. The power with the exponent $c'$ differs from it by a factor $(1+x)^{c'-r}$ with $p\mid c'-r$, and this factor is in $U_{mp^s+1}$ by [[nt.local-fields.units]].
+
+  *Step 2.* Every $u\in U_1$ is a product of this kind. We construct $u_N\in U_N$ for $N\ge1$ with $u_1=u$. Let $N=mp^s$ with $p\nmid m$. The map $x\mapsto x^{p^s}$ is an automorphism of the finite field $T$. So $\omega_1^{p^s},\ldots,\omega_g^{p^s}$ is a basis of $T$ over $\mathbb F_p$. By [[nt.local-fields.hensel]] $u_N-(1+\omega\pi^N)\in\mathfrak p^{N+1}$ for some $\omega\in T$. Write $\omega=\sum_jb_j\omega_j^{p^s}$ with integers $0\le b_j<p$. By the first step and [[nt.local-fields.units]]
+  $$u_{N+1}=u_N\prod_{j=1}^g(1+\omega_j\pi^m)^{-p^sb_j}\in U_{N+1}.$$
+  For fixed $(m,j)$ the exponents that occur are $p^sb_j$ with $s=0,1,2,\ldots$. Their sum converges to some $c_{m,j}\in\mathbb Z_p$. The quotient of $u$ and the product with these exponents is in all $U_N$, so it is $1$.
+
+  *Step 3.* Different families have different products. The product is a homomorphism from the group of families to $U_1$. So let a family with some $c_{m,j}\ne0$ be given. We show that its product is not $1$. Let $N$ be the smallest number of the form $m\,p^{v_p(c_{m,j})}$ with $c_{m,j}\ne0$. Write $N=mp^s$ with $p\nmid m$. This $m$ and this $s$ are determined by $N$. By the first step every factor with $m'\ne m$ is in $U_{N+1}$. For the factors with this $m$ let $b_j\in\mathbb F_p$ be the class of $p^{-s}c_{m,j}$. Not all $b_j$ are $0$. By the first step the product is congruent to $1+\bigl(\sum_jb_j\omega_j^{p^s}\bigr)\pi^N$ modulo $\mathfrak p^{N+1}$. The sum is not $0$, since the $\omega_j^{p^s}$ are independent over $\mathbb F_p$. So the product is not in $U_{N+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.units-equal
+requires:
+- atom: nt.local-fields.units-equal
+  capability: read
+  reason: Know the product.
+- atom: nt.local-fields.units
+  capability: apply
+  reason: Compare units by their first digits.
+- atom: nt.local-fields.hensel
+  capability: apply
+  reason: Know that $T$ is a finite field that represents the residue classes.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Compute $p$-power powers of $1+x$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $c=p^sc'$ with $s\ge0$ and a unit $c'$ of $\mathbb Z_p$, and let $b\in\mathbb F_p$ be the class of
+    $c'$.
+  title: The leading term of a power
+- id: s2
+  output: Every $u\in U_1$ is a product of this kind.
+  title: Every principal unit is a product
+  after:
+  - s1
+- id: s3
+  output: Different families have different products.
+  title: The family is unique
+  after:
+  - s1
+hypotheses:
+- hypothesis: K has characteristic p
+  used_in:
+  - s1
+- hypothesis: ω_1, …, ω_g is a basis of T over F_p
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/UnitsEqual.lean
+  declaration: Arche.Lessons.LocalFields.UnitsEqual.unitsEqual
+  scope: For a local field of characteristic p and a basis of T over 𝔽_p every family (c_{m,j}) in ℤ_p has a convergent
+    product (all finite products over large sets agree modulo U_n), and each element of U_1 is the product of exactly
+    one family. Also an isomorphism of ℤ_p-modules between U_1 and the group of all families, no torsion, and U_1
+    is not finitely generated. The three steps are leading, surjective and injective, as in the text; the leading
+    term of a power is computed with the homomorphism U_N → k instead of the binomial formula.

@@ -335,7 +335,7 @@ $H$ moves the set $G$: $h$ sends $g$ to $hg$. The orbit of $g$ is the set of all
 
 The third is different. The subgroup is on the moving side, and $G$ is only a set that is moved. So it goes on to sets that are not groups. The first goes on to infinite groups, and the second to every action. Each goes further, in its own direction.`, why: R`*Compare them for a reason.* Two things are at stake: a circle that is easy to walk into, and which proof to take along to the next problem.` },
       { drills: "grp.cosets.lagrange#carry" },
-      { write: "grp.cosets.lagrange/from-memory", size: "proof", title: "From memory", q: R`Prove the theorem without looking back. Then mark the line that would fail if $H$ were only a subset.`, hints: WHOLE_PROOF.hints, model: WHOLE_PROOF.model, points: WHOLE_PROOF.points, mistakes: WHOLE_PROOF.mistakes },
+      { write: "grp.cosets.lagrange/from-memory", size: "proof", title: "From memory", q: R`Prove the theorem without looking back. Then mark the two places where it matters that $H$ is a subgroup and not just any subset.`, hints: WHOLE_PROOF.hints, model: WHOLE_PROOF.model, points: WHOLE_PROOF.points, mistakes: WHOLE_PROOF.mistakes },
       { h: "Techniques" },
       { tech: [
         ["tech.count-by-fibres", "Count by fibres", R`Used in the first two proofs, with the map $g \mapsto gH$. A divisibility to be proved is a good sign: look for a map with equal fibres.`],

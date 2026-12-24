@@ -33,12 +33,13 @@ Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the m
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
-Reviews start on GitHub, without the owner carrying a prompt:
+**Astra reviews in batches only (the owner, 24 December 2026).** Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
 
-- **`/astra`** as a comment on a finished pull request has GPT-6.3 Astra read each reading, page, drill and atom it changes. This is the independent review. If it answers **Not read**, there has been none, so say so in the PR. What Astra has not read waits in a queue, from which the owner starts batches in Codex. How both work, what they cost and what a batch reviewer does: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
-- **`@codex review`** is a first pass, and the way to have code reviewed. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran: record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. Ask for the next three when a review has arrived. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7 ([PR 1237](https://github.com/emanuelelongoni/arche/pull/1237)). So no findings does not mean that the text is right.
+- Readings, pages and drills enter the queue for Astra by themselves when they are merged, and again when their text changes. Atoms do not: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
+- Do not hold a merge for the review. Write in the PR that no independent review has happened yet.
+- The owner starts the batches in Codex. The reviews arrive on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
 
-Ask once per finished state, not per commit, since each review uses an allowance, and check each finding before you act on it.
+How batches work, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
@@ -95,7 +96,7 @@ Keep the owner's personal details out of everything public: files, commit messag
 
 ## Code Review Rules
 
-These rules are for every reviewer. A review started with `@codex review` posts only P0 and P1 findings; the others report all. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
+These rules are for every reviewer. Astra reports every finding, not only P0 and P1. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
 
 ### Mathematics (`library/`, `docs/proposals/`)
 

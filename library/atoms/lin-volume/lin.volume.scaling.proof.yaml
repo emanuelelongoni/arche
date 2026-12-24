@@ -1,0 +1,78 @@
+id: lin.volume.scaling.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: One volume decides for all
+gist: Every volume is a multiple of one, so it is enough to watch what happens to that one.
+body: |-
+  *The idea*
+
+  Applying $T$ to all arguments turns a volume into a volume. All volumes are multiples of a single one, so nothing can happen but a multiplication by a number.
+
+  *The argument*
+
+  Let $b_1,\ldots,b_n$ be a basis of $V$.
+
+  *Step 1.* There is a volume $\omega$ with $\omega(b_1,\ldots,b_n)=1$, and every volume $f$ is $f(b_1,\ldots,b_n)\,\omega$. Coordinates in the basis identify $V$ with $R^n$ and $b_1,\ldots,b_n$ with the unit columns. So this is [[lin.exterior.characterised]], and $\omega(v_1,\ldots,v_n)$ is the determinant of the matrix whose columns are the coordinates of the $v_j$.
+
+  *Step 2.* With $\delta=\omega(Tb_1,\ldots,Tb_n)$ we have $f(Tv_1,\ldots,Tv_n)=\delta f(v_1,\ldots,v_n)$ for every volume $f$. The map $\omega_T(v_1,\ldots,v_n)=\omega(Tv_1,\ldots,Tv_n)$ is multilinear, because $T$ is linear, and alternating, because equal vectors have equal images. By step 1 $\omega_T=\delta\omega$. For $f=c\,\omega$ both sides of the equation are multiplied by $c$.
+
+  *Step 3.* No other number has this property. If $\delta'$ has it, take $f=\omega$ and $v_j=b_j$. Then $\delta'=\delta'\omega(b_1,\ldots,b_n)=\omega(Tb_1,\ldots,Tb_n)=\delta$.
+
+  *Step 4.* For every basis with $n$ elements the determinant of the matrix of $T$ is $\delta$. The columns of the matrix of $T$ in the basis $b$ are the coordinates of $Tb_1,\ldots,Tb_n$. So its determinant is $\omega(Tb_1,\ldots,Tb_n)=\delta$. The property in (a), which determines $\delta$, does not mention a basis. So the same argument with another basis gives the same number.
+
+  *Step 5.* We have $\det(ST)=\det S\det T$ and $\det(\mathrm{id})=1$. For every volume $f$
+  $$f(STv_1,\ldots,STv_n)=\det S\,f(Tv_1,\ldots,Tv_n)=\det S\det T\,f(v_1,\ldots,v_n),$$
+  and the identity map changes no value. By step 3 the factors are determined by this. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.scaling
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Know that a volume is fixed by its value at one basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a volume $\omega$ with $\omega(b_1,\ldots,b_n)=1$, and every volume $f$ is $f(b_1,\ldots,b_n)\,\omega$.
+  title: Every volume is a multiple of one
+- id: s2
+  output: With $\delta=\omega(Tb_1,\ldots,Tb_n)$ we have $f(Tv_1,\ldots,Tv_n)=\delta f(v_1,\ldots,v_n)$ for every
+    volume $f$.
+  title: The factor exists
+  after:
+  - s1
+- id: s3
+  output: No other number has this property.
+  title: The factor is unique
+  after:
+  - s1
+- id: s4
+  output: For every basis with $n$ elements the determinant of the matrix of $T$ is $\delta$.
+  title: The factor is the determinant of each matrix
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $\det(ST)=\det S\det T$ and $\det(\mathrm{id})=1$.
+  title: Two maps in a row
+  after:
+  - s3
+hypotheses:
+- hypothesis: $V$ has a basis of $n$ elements.
+  used_in:
+  - s1
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ is linear and maps $V$ to itself.
+  used_in:
+  - s2
+  - s4

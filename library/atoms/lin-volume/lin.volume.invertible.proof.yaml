@@ -1,0 +1,61 @@
+id: lin.volume.invertible.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: Replacing one column by the right side
+gist: Only one of the terms of the right side survives next to the other columns.
+body: |-
+  *The argument*
+
+  *Step 1.* If $Ax=b$, then $\det(a_1,\ldots,b,\ldots,a_n)=x_i\det A$, where $b$ stands at the place $i$. We have $b=x_1a_1+\cdots+x_na_n$. Expand the determinant in the column $i$. The term with $a_j$, $j\ne i$, has the column $a_j$ twice and is $0$. The term with $a_i$ is $x_i\det A$. This is (a).
+
+  *Step 2.* If $A$ has an inverse, $\det A$ is invertible. From $AB=I$ it follows that $\det A\det B=1$.
+
+  *Step 3.* If $\det A$ is invertible, $(\det A)^{-1}\operatorname{adj}(A)$ is an inverse of $A$. This follows from $A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)I$. An inverse is unique, so it is $A^{-1}$. This proves (b).
+
+  *Step 4.* If $\det A$ is invertible, $Ax=b$ has exactly one solution, given by Cramer's rule. The column $x=A^{-1}b$ is a solution, and $Ax=b$ implies $x=A^{-1}b$. By step 1 its entries satisfy $\det A\cdot x_i=\det(a_1,\ldots,b,\ldots,a_n)$, and one can divide by $\det A$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.invertible
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Use that the determinant is linear in each column and zero for equal columns.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Take determinants in the equation that says two matrices are inverse to each other.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Write down the inverse once the determinant can be inverted.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Ax=b$, then $\det(a_1,\ldots,b,\ldots,a_n)=x_i\det A$, where $b$ stands at the place $i$.
+  title: Replace a column
+- id: s2
+  output: If $A$ has an inverse, $\det A$ is invertible.
+  title: An inverse makes the determinant invertible
+- id: s3
+  output: If $\det A$ is invertible, $(\det A)^{-1}\operatorname{adj}(A)$ is an inverse of $A$.
+  title: An invertible determinant gives the inverse
+- id: s4
+  output: If $\det A$ is invertible, $Ax=b$ has exactly one solution, given by Cramer's rule.
+  title: Solve the system
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $A$ is a square matrix.
+  used_in:
+  - s1
+  - s2
+  - s3

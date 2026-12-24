@@ -1,0 +1,45 @@
+id: lin.volume.eg-norm
+kind: example
+cluster: lin-volume
+status: draft
+title: Multiplication seen as a linear map
+gist: Multiplying by a number is linear, its determinant does not depend on a basis, and an identity for squares
+  comes for free.
+body: |-
+  *A number as a map*
+
+  The numbers $a+b\sqrt2$ with $a,b\in\mathbb Q$ form a vector space $V$ over $\mathbb Q$ with the basis $1,\sqrt2$. Fix $x=a+b\sqrt2$. The map $m_x\colon V\to V$ with $m_x(v)=xv$ is linear over $\mathbb Q$.
+
+  *Two bases, one determinant*
+
+  In the basis $1,\sqrt2$ we have $x\cdot1=a+b\sqrt2$ and $x\cdot\sqrt2=2b+a\sqrt2$. So
+  $$\det m_x=\det\begin{pmatrix}a&2b\\b&a\end{pmatrix}=a^2-2b^2.$$
+  Now take the basis $1,1+\sqrt2$. Here $x\cdot1=(a-b)\cdot1+b\,(1+\sqrt2)$ and $x\,(1+\sqrt2)=b\cdot1+(a+b)(1+\sqrt2)$. The matrix has other entries, and
+  $$\det\begin{pmatrix}a-b&b\\b&a+b\end{pmatrix}=a^2-b^2-b^2=a^2-2b^2.$$
+
+  *An identity without calculation*
+
+  Since $m_{xy}=m_xm_y$, the determinants are multiplied. With $y=c+d\sqrt2$ we have $xy=(ac+2bd)+(ad+bc)\sqrt2$, so
+  $$(a^2-2b^2)(c^2-2d^2)=(ac+2bd)^2-2(ad+bc)^2.$$
+  For $x=3+\sqrt2$ and $y=1+\sqrt2$ the determinants are $7$ and $-1$, and $xy=5+4\sqrt2$ gives $25-32=-7$.
+
+  *Two maps on polynomials*
+
+  On the polynomials of degree at most $n$ over $\mathbb Q$ consider $p(t)\mapsto p(2t)$. In the basis $1,t,\ldots,t^n$ the matrix is diagonal with the entries $1,2,\ldots,2^n$, so the determinant is $2^{n(n+1)/2}$. The map $p(t)\mapsto p(t+1)$ sends $t^k$ to $t^k$ and terms of lower degree. Its matrix is triangular with ones on the diagonal, so its determinant is $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.scaling
+  capability: apply
+  reason: Compute one determinant in two bases and use the rule for products.
+parts:
+- id: a-number-as-a-map
+  title: A number as a map
+- id: two-bases-one-determinant
+  title: Two bases, one determinant
+- id: an-identity-without-calculation
+  title: An identity without calculation
+- id: two-maps-on-polynomials
+  title: Two maps on polynomials

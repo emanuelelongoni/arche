@@ -1,0 +1,58 @@
+id: lin.volume.size.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: A volume that would have to be zero and one
+gist: Pull the determinant back along the map, and it has too many arguments to be different from zero.
+body: |-
+  *The idea*
+
+  A list of more than $n$ unit columns of length $n$ repeats one. So nothing alternating can live there. But a surjective map would carry the determinant of a larger size to such a place.
+
+  *The argument*
+
+  *Step 1.* If $m>n$, every alternating multilinear map $f\colon(R^n)^m\to N$ is $0$. Write each of the $m$ arguments as a combination of the unit columns $e_1,\ldots,e_n$ and expand. Each term is a multiple of a value $f(e_{i_1},\ldots,e_{i_m})$. Since $m>n$, two of the indices are equal, so this value is $0$.
+
+  *Step 2.* If $S\colon R^n\to R^m$ is linear and surjective, then $m\le n$. Suppose $m>n$. The map
+  $$f(u_1,\ldots,u_m)=\det(Su_1,\ldots,Su_m)$$
+  on $(R^n)^m$ is multilinear, because $S$ is linear, and it is alternating, because equal vectors have equal images. By step 1 it is $0$. Since $S$ is surjective, there are $u_1,\ldots,u_m$ with $Su_i=e_i$, the unit columns of length $m$. For them $f(u_1,\ldots,u_m)=\det(e_1,\ldots,e_m)=1$. So $1=0$ in $R$, which is excluded.
+
+  *Step 3.* Two finite bases of a module have the same number of elements. If $M$ has bases of $m$ and of $n$ elements, coordinates give bijective linear maps $M\to R^m$ and $M\to R^n$. So there are surjective linear maps $R^n\to R^m$ and $R^m\to R^n$, and step 2 gives $m\le n$ and $n\le m$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.size
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Use that the determinant is an alternating function with the value 1 at the unit columns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m>n$, every alternating multilinear map $f\colon(R^n)^m\to N$ is $0$.
+  title: Too many arguments give zero
+- id: s2
+  output: If $S\colon R^n\to R^m$ is linear and surjective, then $m\le n$.
+  title: Pull back the determinant
+  after:
+  - s1
+- id: s3
+  output: Two finite bases of a module have the same number of elements.
+  title: Two bases
+  after:
+  - s2
+hypotheses:
+- hypothesis: $1\ne0$ in $R$.
+  used_in:
+  - s2
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s2
+- hypothesis: The map is surjective.
+  used_in:
+  - s2

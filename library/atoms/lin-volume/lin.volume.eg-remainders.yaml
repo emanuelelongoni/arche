@@ -1,0 +1,41 @@
+id: lin.volume.eg-remainders
+kind: example
+cluster: lin-volume
+status: draft
+title: One matrix over the integers and over two sets of remainders
+gist: The determinant five is not zero, not invertible, zero or invertible, depending on the ring.
+body: |-
+  Let $A=\begin{pmatrix}3&1\\1&2\end{pmatrix}$. Then $\det A=5$ and $\operatorname{adj}(A)=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}$.
+
+  *Over the integers*
+
+  Only $1$ and $-1$ are invertible, so $A$ has no inverse with integer entries. No nonzero integer column is sent to $0$. If $Ax=b$, then
+  $$5x=\operatorname{adj}(A)\,b=\begin{pmatrix}2b_1-b_2\\-b_1+3b_2\end{pmatrix}.$$
+  So $b$ is reached exactly when $5$ divides $2b_1-b_2$ and $-b_1+3b_2$. The first condition implies the second, because $3(2b_1-b_2)+(-b_1+3b_2)=5b_1$. One column out of five passes the test $5\mid2b_1-b_2$. That the share is one in $|\det A|$ for every integer matrix with $\det A\ne0$ is shown in [[grp.abelian.index-is-determinant]].
+
+  *Modulo 5*
+
+  Here $\det A=0$. The column $(1,2)$ is sent to $(5,5)=(0,0)$.
+
+  *Modulo 7*
+
+  Here $5\cdot3=1$, so $\det A$ is invertible and
+  $$A^{-1}=3\begin{pmatrix}2&-1\\-1&3\end{pmatrix}=\begin{pmatrix}6&4\\4&2\end{pmatrix}.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.invertible
+  capability: apply
+  reason: Decide in each ring whether the matrix has an inverse.
+- atom: lin.volume.kernel
+  capability: apply
+  reason: Decide in each ring whether a column is sent to zero.
+parts:
+- id: over-the-integers
+  title: Over the integers
+- id: modulo-5
+  title: Modulo 5
+- id: modulo-7
+  title: Modulo 7

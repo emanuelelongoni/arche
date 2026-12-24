@@ -1,0 +1,24 @@
+id: lin.volume.false-unsigned.witness
+kind: witness
+cluster: lin-volume
+status: draft
+title: A side and its opposite
+gist: Upwards and downwards both enclose area one, and together they enclose nothing.
+body: |-
+  Take $v=(1,0)$, $w=(0,1)$ and $w'=(0,-1)$. The parallelograms with the sides $v,w$ and $v,w'$ are unit squares, so $A(v,w)=A(v,w')=1$. But $w+w'=0$, so $A(v,w+w')=0\ne2$.
+
+  *What is true*
+
+  The areas add up if $w$ and $w'$ lie on the same side of the line through $0$ and $v$, or on the line. On opposite sides they are subtracted. The number $v_1w_2-v_2w_1$ takes care of both cases, because it is positive on one side of the line and negative on the other. It is linear in $w$ and in $v$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.volume.false-unsigned
+requires:
+- atom: lin.volume.false-unsigned
+  capability: read
+  reason: Know the claim that is refuted.
+parts:
+- id: what-is-true
+  title: What is true

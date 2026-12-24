@@ -1,0 +1,35 @@
+id: lin.volume.eg-parallelogram
+kind: example
+cluster: lin-volume
+status: draft
+title: Sliding a parallelogram into a rectangle
+gist: Two slides turn a crooked parallelogram into a rectangle whose area can be read off.
+body: |-
+  Take the sides $v=(3,1)$ and $w=(1,2)$ in $\mathbb R^2$.
+
+  *The first slide*
+
+  Replace $w$ by $w'=w-\frac13v=(0,\frac53)$. The far side of the parallelogram has slid along its own line, parallel to $v$. Base and height are the same, so the area is the same.
+
+  *The second slide*
+
+  Replace $v$ by $v'=v-\frac35w'=(3,0)$. Again a side has slid along its own line.
+
+  *The area*
+
+  The sides $(3,0)$ and $(0,\frac53)$ span a rectangle of the area $3\cdot\frac53=5$. The formula gives the same without slides: $3\cdot2-1\cdot1=5$. In the other order the sides $(1,2)$ and $(3,1)$ give $1\cdot1-2\cdot3=-5$. The parallelogram is the same, and the sign says that the way from the first side to the second now goes clockwise.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.shears
+  capability: recognise
+  reason: See the rule of sliding at work with numbers.
+parts:
+- id: the-first-slide
+  title: The first slide
+- id: the-second-slide
+  title: The second slide
+- id: the-area
+  title: The area

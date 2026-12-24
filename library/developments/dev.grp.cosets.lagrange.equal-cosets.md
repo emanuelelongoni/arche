@@ -204,13 +204,11 @@ This is a strong restriction from very little. A group of order $12$ has no subg
 
 [It is tempting to read it backwards](/atom/grp.cosets.false-converse-of-lagrange): $6$ divides $12$, so surely a group of order $12$ has a subgroup of order $6$. Not so.
 
-The group $A_4$, of the even permutations of four things, has order $12$. Suppose it had a subgroup $H$ of order $6$. Then $H$ would have only two cosets. Let $c$ be any $3$-cycle, and look at $H$, $cH$ and $c^2H$: three names for two cosets, so two of them agree. Compare them by $a^{-1}b \in H$:
+The group $A_4$, of the even permutations of four things, has order $12$. Suppose it had a subgroup $H$ of order $6$. Then $H$ would have only two cosets: $H$ itself and one other.
 
-- if $H = cH$, then $c \in H$;
-- if $cH = c^2H$, then $c^{-1}c^2 = c \in H$;
-- if $H = c^2H$, then $c^2 \in H$, and so is $(c^2)^2 = c^4 = c$.
+Take an element $g$ outside $H$. The other coset is $gH$. Where is $g^2H$? It is not $gH$, for that would put $g^{-1}g^2 = g$ into $H$. So it is $H$, and $g^2$ lies in $H$. If $g$ lies in $H$ to begin with, so does $g^2$. We see that $H$ contains the square of every element.
 
-So $H$ contains every $3$-cycle. But there are eight of them, and $H$ has room for six elements.
+Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But there are eight of them, and $H$ has room for six elements.
 
 :::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
 The group $A_4$ has order $12$ and no subgroup of order $6$.

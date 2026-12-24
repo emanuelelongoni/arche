@@ -1,0 +1,30 @@
+id: lin.invariant.flag
+kind: statement
+cluster: lin-invariant
+status: draft
+title: What a triangular matrix keeps
+gist: A matrix is triangular exactly when the first vector, the first two, and so on span invariant subspaces.
+body: |-
+  Let $T$ be an operator on a vector space $V$ over a field $K$, let $v_1,\ldots,v_n$ be a basis of $V$, and let $W_k$ be the span of $v_1,\ldots,v_k$ for $0\le k\le n$.
+
+  (a) The matrix of $T$ in this basis is upper triangular if and only if every $W_k$ is invariant under $T$.
+
+  (b) In that case let $d_1,\ldots,d_n$ be the diagonal entries. Then $(T-d_k)$ maps $W_k$ into $W_{k-1}$ for every $k\ge1$, and
+  $$(T-d_1)(T-d_2)\cdots(T-d_n)=0.$$
+
+  (c) In that case $\chi_T(t)=(t-d_1)\cdots(t-d_n)$, and the eigenvalues of $T$ are the numbers $d_1,\ldots,d_n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Know invariant subspaces and the induced operator on a quotient.
+- atom: lin.invariant.roots
+  capability: read
+  reason: Know the characteristic polynomial of an operator.
+relations:
+- relation: illuminates
+  target: lin.charpoly.triangular
+  reason: There a triangular form is found, and here it is said what it means.

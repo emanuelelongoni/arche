@@ -1,0 +1,27 @@
+id: lin.volume.exchange
+kind: statement
+cluster: lin-volume
+status: draft
+title: Equal arguments and exchanged arguments
+gist: A multilinear function that vanishes for equal neighbours changes its sign with every exchange, and the converse
+  needs a condition on the values.
+body: |-
+  Let $R$ be a commutative ring, let $V$ and $N$ be $R$-modules, let $k\ge1$, and let $f\colon V^k\to N$ be linear in each argument.
+
+  (a) If $f(v_1,\ldots,v_k)=0$ whenever two neighbouring arguments are equal, $v_i=v_{i+1}$, then $f$ is alternating: it is $0$ whenever any two arguments are equal.
+
+  (b) If $f$ is alternating, then for every permutation $\sigma$ of $\{1,\ldots,k\}$ and all $v_1,\ldots,v_k\in V$
+  $$f(v_{\sigma(1)},\ldots,v_{\sigma(k)})=\operatorname{sgn}(\sigma)\,f(v_1,\ldots,v_k).$$
+
+  (c) Suppose that $f$ changes its sign whenever two arguments are exchanged, and that $x=0$ is the only element of $N$ with $x+x=0$. Then $f$ is alternating.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know when a multilinear function is called alternating.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Know the sign of a permutation, which appears in (b).

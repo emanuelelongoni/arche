@@ -1,0 +1,64 @@
+id: lin.annihilate.vector.proof
+kind: proof
+cluster: lin-annihilate
+status: draft
+title: One vector for each prime power
+gist: Each prime power in the minimal polynomial is needed by some vector, and the sum of these vectors needs all
+  of them.
+body: |-
+  *The argument*
+
+  *Step 1.* The polynomials that annihilate $v$ are the multiples of $\mu_v$, and the span of $v,Tv,\ldots$ has dimension $\deg\mu_v$. There is a nonzero polynomial with $h(T)v=0$, since $\mu_T$ is one. Division with remainder shows, as for the operator, that $\mu_v$ divides every such $h$. With $k=\deg\mu_v$, the vectors $v,Tv,\ldots,T^{k-1}v$ are independent, because a relation would be an equation of smaller degree. They span all $T^iv$, because every polynomial $h$ has a remainder $r$ of degree less than $k$ with $h(T)v=r(T)v$.
+
+  *Step 2.* If $\mu_v$ and $\mu_w$ are coprime, then $\mu_{v+w}=\mu_v\mu_w$. The product annihilates $v$ and $w$, and so $v+w$. Let $h(T)(v+w)=0$. Apply $\mu_w(T)$: since $\mu_w(T)w=0$, we get $(\mu_wh)(T)v=0$. So $\mu_v$ divides $\mu_wh$, and hence $h$, because it is coprime to $\mu_w$. In the same way $\mu_w$ divides $h$. So the product divides $h$.
+
+  *Step 3.* There is a vector $v$ with $\mu_v=\mu_T$. If $\mu_T=1$, then $V=\{0\}$ and $v=0$ will do. Otherwise write $\mu_T=p_1^{e_1}\cdots p_k^{e_k}$ with different monic irreducible $p_i$ and $e_i\ge1$. The polynomial $\mu_T/p_i$ is not a multiple of $\mu_T$. So there is $u_i$ with $(\mu_T/p_i)(T)u_i\ne0$. Put $v_i=(\mu_T/p_i^{e_i})(T)u_i$. Then $p_i^{e_i}$ annihilates $v_i$, but $p_i^{e_i-1}$ does not. So $\mu_{v_i}=p_i^{e_i}$. By step 2, used $k-1$ times, $v=v_1+\cdots+v_k$ has $\mu_v=\mu_T$.
+
+  *Step 4.* A vector $v$ for which $v,Tv,\ldots,T^{n-1}v$ is a basis exists exactly when $\mu_T=\chi_T$. By step 1 these vectors are a basis exactly when $\deg\mu_v=n$. Since $\mu_v$ divides $\mu_T$ and $\mu_T$ divides $\chi_T$, which is monic of degree $n$, the equality $\deg\mu_v=n$ forces $\mu_T=\chi_T$. Conversely, if $\mu_T=\chi_T$, take $v$ from step 3. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.annihilate.vector
+requires:
+- atom: lin.cyclic.quotient
+  capability: apply
+  reason: Read the dimension of a cyclic subspace from the degree of the polynomial.
+- atom: lin.charpoly.minimal-divides
+  capability: apply
+  reason: Compare the degrees of the minimal and the characteristic polynomial.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Divide with remainder, and factor a polynomial over a field into irreducible ones.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials that annihilate $v$ are the multiples of $\mu_v$, and the span of $v,Tv,\ldots$ has dimension
+    $\deg\mu_v$.
+  title: The equations of one vector
+- id: s2
+  output: If $\mu_v$ and $\mu_w$ are coprime, then $\mu_{v+w}=\mu_v\mu_w$.
+  title: Coprime equations are multiplied
+  after:
+  - s1
+- id: s3
+  output: There is a vector $v$ with $\mu_v=\mu_T$.
+  title: A vector for the whole equation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A vector $v$ for which $v,Tv,\ldots,T^{n-1}v$ is a basis exists exactly when $\mu_T=\chi_T$.
+  title: When it spans everything
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Vector.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Vector.vector
+  scope: Parts (a), (b), (c) and (d) for a space of finite dimension n ≥ 0, together with the existence and uniqueness
+    of μ_T and of each μ_v, and μ_0 = 1. The proof follows the four steps, with one vector for each prime power
+    of μ_T and their sum by repeated use of (b). Unique factorisation of polynomials, the Cayley–Hamilton theorem
+    and the degree of χ_T are taken from Mathlib, as the prose cites them.

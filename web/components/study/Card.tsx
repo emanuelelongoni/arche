@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as Press } from
 import { boundsOf, INK, outline } from "../../lib/study/ink";
 import { load, useAll, type Paper, type Thing } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
-import { HandView, MathField } from "./MathField";
+import { MathField } from "./MathField";
 import { OBJECTS } from "./objects";
+import { HandView } from "./Pad";
 
 /** A whiteboard seen from far away. */
 export function Thumb({ paper }: { paper: Paper }) {

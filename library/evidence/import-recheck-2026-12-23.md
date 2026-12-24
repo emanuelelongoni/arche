@@ -27,3 +27,13 @@ or proof there changed.
   not against the whole library. Exit code 0, and the axioms are among the three standard ones.
 
 Run by Opus 5.6.
+
+## Records renewed for lane l2 of "First words", 24 December 2026
+
+Old definitions and statements on operators were put into full sentences with titles. This made the
+records of their proofs stale. No Lean source changed. Each new text was compared with its declaration.
+
+- `tests/quarter_turn.lean`: compiled at `c91eb9982` with the modules that its records name in place of
+  `import Arche` and without the imports from TauCeti, which it does not use. Exit code 0. Four records renewed.
+
+Run by Opus 5.6.

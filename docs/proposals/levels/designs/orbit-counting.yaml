@@ -39,6 +39,7 @@ readings:
   - id: colourings
     question: How many necklaces, bracelets and coloured cubes are there?
     role: spine
+    exists: dev.grp.actions.orbit-counting.colourings
     answer: >-
       A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its
       cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
@@ -63,6 +64,7 @@ readings:
   - id: conjugates
     question: How many conjugates has a subgroup or an element?
     role: spine
+    exists: dev.grp.actions.orbit-counting.conjugates
     answer: >-
       As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup.
       Hence the conjugates of a proper subgroup are too few to fill a finite group.
@@ -93,6 +95,7 @@ readings:
   - id: commuting
     question: How likely is it that two elements commute?
     role: tangent
+    exists: dev.grp.actions.orbit-counting.commuting
     answer: >-
       The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most
       five eighths, and a given number of classes is possible for finitely many finite groups only.
@@ -118,6 +121,7 @@ readings:
   - id: classes-in-a-normal-subgroup
     question: What becomes of a conjugacy class that lies in a normal subgroup?
     role: tangent
+    exists: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup
     answer: >-
       Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one
       size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are

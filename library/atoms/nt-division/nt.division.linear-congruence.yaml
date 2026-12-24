@@ -1,0 +1,33 @@
+id: nt.division.linear-congruence
+kind: statement
+cluster: nt-division
+status: draft
+title: The solutions of a linear congruence
+gist: The congruence cx ≡ b has either no solution, or as many classes of solutions as the greatest common divisor
+  of c and the modulus says.
+body: |-
+  Let $m\ge1$ be an integer, let $b,c$ be integers, and let $d=\gcd(c,m)$. Consider the congruence $cx\equiv b\pmod m$ for an integer $x$.
+
+  (a) There is a solution if and only if $d\mid b$.
+
+  (b) If $x_0$ is a solution, the solutions are exactly the integers $x\equiv x_0\pmod{\frac md}$. They form exactly $d$ classes modulo $m$.
+
+  (c) There is an integer $x$ with $cx\equiv1\pmod m$ if and only if $c$ and $m$ are coprime. Then $x$ is determined modulo $m$.
+
+  For example, $6x\equiv b\pmod{15}$ can be solved exactly if $3\mid b$, and then there are three classes. For $b=9$ they are the classes of $4$, $9$ and $14$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: Solutions are counted as classes for the modulus.
+- atom: nt.division.divides
+  capability: read
+  reason: The greatest common divisor appears as a condition and as a number of solutions.
+relations:
+- relation: specialises
+  target: grp.homs.fibres-of-homomorphism
+  reason: Multiplication by c is a homomorphism from the additive group of classes to itself, and its nonempty fibres
+    all have the size of its kernel.

@@ -26,3 +26,23 @@ export const tools = {
   },
 };
 export const useTools = () => useSyncExternalStore(tools.watch, tools.get, () => first);
+
+const PENCIL = "arche-pencil";
+/** Whether a pencil was ever used in this browser: then a field for an answer opens as paper. */
+export function hasPencil(): boolean {
+  try {
+    return !!localStorage.getItem(PENCIL);
+  } catch {
+    return false;
+  }
+}
+/** A pencil has touched the page. */
+export function pencilUsed() {
+  if (now.pencil) return;
+  tools.set({ pencil: true });
+  try {
+    localStorage.setItem(PENCIL, "1");
+  } catch {
+    // A private window: the field opens for typing.
+  }
+}

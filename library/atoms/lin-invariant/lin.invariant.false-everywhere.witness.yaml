@@ -1,0 +1,39 @@
+id: lin.invariant.false-everywhere.witness
+kind: witness
+cluster: lin-invariant
+status: draft
+title: Multiplication by the variable, over the complex numbers
+gist: Multiplying a polynomial by t raises its degree, so it is never multiplied by a number.
+body: |-
+  Let $V=\mathbb C[t]$ and $T(f)=tf$. If $f\ne0$, the degree of $tf$ is greater than the degree of $f$, while $\lambda f$ is $0$ or has the same degree as $f$. So $tf\ne\lambda f$ for every $\lambda\in\mathbb C$.
+
+  *Where the argument breaks*
+
+  In finite dimension the vectors $v,Tv,T^2v,\ldots$ cannot all be independent, and a relation between them is a polynomial equation for $T$ at $v$. Its complex roots lead to an eigenvector. Here $1,t,t^2,\ldots$ are independent, and there is no relation to begin with.
+
+  *What is true*
+
+  The claim holds if $V$ has finite dimension [[grp.linear.eigenvalue-over-algebraically-closed-field]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.invariant.false-everywhere
+requires:
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field
+  capability: read
+  reason: Compare with the theorem in finite dimension.
+- atom: lin.invariant.false-everywhere
+  capability: read
+  reason: 'Know the claim that this example refutes: has every operator on a complex space an eigenvector?'
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Existence.lean
+  declaration: Arche.Lessons.First.L2Invariant.Existence.false_everywhere
+  scope: 'Multiplication by t on ℂ[t] sends no nonzero f to a multiple of f, by comparing degrees, and this refutes
+    the claim. Also formalised: 1, t, t², … are independent, while v, Tv, T²v, … are dependent in finite dimension,
+    and the claim is true for a nonzero space of finite dimension, by the certificate of the first-relation proof.'

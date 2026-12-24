@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* There is an upper triangular $T$ with diagonal $\lambda_1,\ldots,\lambda_n$ in some order and $\operatorname{tr}(A^k)=\operatorname{tr}(T^k)$ for all $k\ge1$, and $\det A=\det T$. By [[lin.charpoly.triangular]], $A=PTP^{-1}$, so $A^k=PT^kP^{-1}$. By [[lin.charpoly.ab-ba]], $\operatorname{tr}(PT^k\cdot P^{-1})=\operatorname{tr}(P^{-1}\cdot PT^k)=\operatorname{tr}(T^k)$, and likewise for the determinant.
 
-  *Step 2.* The matrix $T^k$ is upper triangular with diagonal $\lambda_1^k,\ldots,\lambda_n^k$. In a product of two upper triangular matrices, the diagonal entry at $i$ is the product of the two diagonal entries at $i$, since every other term contains an entry below a diagonal. So $\operatorname{tr}(A^k)=\lambda_1^k+\cdots+\lambda_n^k$, and $k=1$ is the first formula.
+  *Step 2.* The matrix $T^k$ is upper triangular with diagonal $\lambda_1^k,\ldots,\lambda_n^k$. A product of two upper triangular matrices is upper triangular, and its diagonal entry at $i$ is the product of the two diagonal entries at $i$, since every other term contains an entry below a diagonal. So $\operatorname{tr}(A^k)=\lambda_1^k+\cdots+\lambda_n^k$, and $k=1$ is the first formula.
 
   *Step 3.* The determinant of $T$ is $\lambda_1\cdots\lambda_n$. This is the determinant of a triangular matrix. $\blacksquare$
 source:

@@ -19,7 +19,7 @@ assumes:
 
 In $S_3$ take two subgroups with two elements each, $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (2\,3) \rbrace$. Multiply every element of the first by every element of the second. The factor on the right moves first.
 
-::check check-01
+::drills all-products
 
 [Four products, and four different elements][^four]. But a subgroup of $S_3$ cannot have four elements, because $4$ does not divide $6$. So the products of the elements of two subgroups do not make up a subgroup here. We know this without having tested a single product of products. The size gave it away.
 
@@ -46,7 +46,7 @@ So it is worth knowing how large $HK$ is, for any two finite subgroups $H$ and $
 
 Let us try some more. In the group $D_4$ of the eight symmetries of a square write $r$ for a quarter turn and $s$ for a reflection. The elements are $e, r, r^2, r^3$ and $s, sr, sr^2, sr^3$, and one computes with $r^4 = e$, $s^2 = e$ and $rs = sr^{-1}$.
 
-::check check-02
+::drills four-rows
 
 :::pause
 Write $|H| \cdot |K|$ beside each row. How does the size of $HK$ come out of the other numbers in its row?
@@ -62,7 +62,7 @@ What is $HK$ made of? Fix $h$ and let $k$ run through $K$. The products $hk$ fil
 
 Every $h$ in $H$ names a slab. Do different elements name different slabs? Take the additive group $\mathbb{Z}/12$, where the products are sums and a slab is $h + K$.
 
-::check check-03
+::drills slabs
 
 Six elements of $H$ name [only three slabs][^clock]. Each slab has two names, and the two names always differ by $6$. The numbers $0$ and $6$ are what $H$ and $K$ have in common.
 
@@ -89,11 +89,11 @@ If $H$ and $K$ are finite, there are $|H| / |H \cap K|$ slabs with $|K|$ element
 $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} .$$
 :::
 
-::check check-04
+::drills what-was-used
 
 Look at what was not used. The proof never asked whether $HK$ is a subgroup. The slabs are cosets of $K$ in the whole group, and there they have one size and do not overlap. That is why the formula was right for the four elements in $S_3$. The whole group need not be finite either.
 
-::check check-06
+::drills fill-in
 
 ## When is it a subgroup?
 
@@ -101,7 +101,7 @@ The set in $S_3$ was no subgroup. What was missing? It contains $(1\,2)(2\,3)$. 
 
 This is what happens always. The inverse of $hk$ is $k^{-1}h^{-1}$. So the inverses of the elements of $HK$ make up the set $KH$. But the inverses of the elements of a subgroup make up that same subgroup. So if $HK$ is a subgroup, then $HK = KH$.
 
-:::pause
+:::pause yes
 Now suppose that $HK = KH$. Is $HK$ closed under products? In $(hk)(h'k')$ the two factors in the middle stand the wrong way round.
 +++
 The product $kh'$ lies in $KH$, and this is $HK$. So it can be written as $h''k''$, with $h''$ in $H$ and $k''$ in $K$. Then
@@ -127,15 +127,13 @@ The equation speaks of two sets. It does [not say that $hk = kh$][^sets]. It say
 
 [^sets]: In $S_3$ let $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $K = \lbrace e, (1\,2) \rbrace$. Then $HK$ and $KH$ are both all of $S_3$. But $(1\,2\,3)(1\,2) = (1\,3)$, and $(1\,2)(1\,2\,3) = (2\,3)$.
 
+::drills two-orders
+
 In an abelian group $HK = KH$ for all subgroups. In other groups it would have to be checked, and to compare two lists of products is tedious. Often a count is quicker.
 
 ## What a count can tell
 
-First make sure that you have the formula.
-
-::check check-05
-
-With it one can survey all products in $S_3$.
+With the formula one can survey all products in $S_3$.
 
 :::atom grp.cosets.eg-products-in-s3 | All products in $S_3$
 Two different subgroups of order two meet only in $e$. Their product has $4$ elements and is not a subgroup.
@@ -147,9 +145,9 @@ In every other pair one subgroup contains the other, and the product is the larg
 
 In a finite group $G$ the set $HK$ has at most $|G|$ elements. So if $|H| \cdot |K|$ is greater than $|G|$, then $H \cap K$ contains more than $e$.
 
-::check check-07
+::drills no-room
 
-In that last example the products even fill the group. The count alone shows it, since a part of a finite set with as many elements as the whole is the whole.
+If a group of order $30$ has subgroups of orders $6$ and $10$, then they have two elements in common, and the products even fill the group. The count alone shows it, since a part of a finite set with as many elements as the whole is the whole.
 
 :::atom grp.cosets.factorisation-iff-count | Every element is a product
 Let $H$ and $K$ be subgroups of a finite group $G$. Then $G = HK$ exactly when
@@ -167,7 +165,7 @@ So every permutation of four things can be done in two steps: first one that lea
 
 If the count does not give the whole group, it may still show that $HK$ is not a subgroup. But does it always decide?
 
-::check check-08
+::drills what-numbers-say
 
 The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
 
@@ -178,6 +176,18 @@ The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is 
 - The size can show that a set is not a subgroup, or that it is everything. In between, compare $HK$ with $KH$.
 
 The formula suggests more than we have proved. There are $|H| \cdot |K|$ pairs and $|H| \cdot |K| / |H \cap K|$ products, so on average each element of $HK$ is written in $|H \cap K|$ ways. Is it the same number for each? We counted names of slabs, and never compared two products.
+
+:::write whole-proof proof | The size of HK, with nothing in front of you
+Let $H$ and $K$ be finite subgroups of a group. Prove that $HK$ has $|H| \cdot |K| / |H \cap K|$ elements. Do not assume that $HK$ is a subgroup, and say where you use that $H$ and $K$ are.
++++ hint
+$HK$ is the union of the cosets $hK$ with $h \in H$. When are two of them equal?
++++
+$HK$ is the union of the cosets $hK$ with $h$ in $H$. As $K$ is a subgroup, two of these are equal or do not meet, and each has $|K|$ elements. So it remains to count them.
+
+We have $hK = h'K$ exactly when $h^{-1}h'$ lies in $K$. It lies in $H$ in any case, because $H$ is a subgroup. So $hK = h'K$ exactly when $h^{-1}h' \in H \cap K$, that is, when $h$ and $h'$ lie in one coset of $H \cap K$ in $H$.
+
+Hence there are as many cosets $hK$ as cosets of $H \cap K$ in $H$. By Lagrange's theorem in the finite group $H$ this number is $|H| / |H \cap K|$. Multiply by $|K|$.
+:::
 
 ## Problems
 

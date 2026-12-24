@@ -1,0 +1,27 @@
+id: lin.volume.size
+kind: statement
+cluster: lin-volume
+status: draft
+title: A surjective map cannot raise the number of basis vectors
+gist: Over a commutative ring all finite bases of a module have the same size, because there is no volume with too
+  many arguments.
+body: |-
+  Let $R$ be a commutative ring with $1\ne0$, and let $m,n\ge0$.
+
+  (a) If $m>n$, every alternating multilinear map $f\colon(R^n)^m\to N$ to an $R$-module $N$ is $0$.
+
+  (b) If there is a surjective linear map $R^n\to R^m$, then $m\le n$.
+
+  (c) If an $R$-module has a basis of $m$ elements and a basis of $n$ elements, then $m=n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.coordinates
+  capability: read
+  reason: Know bases of a module over a ring.
+relations:
+- relation: illuminates
+  target: grp.series.finite-bases-have-the-same-cardinality
+  reason: For vector spaces this is another way to see that bases have the same size, and it does not divide.

@@ -58,6 +58,8 @@ steps:
   output: For $f\in C(\mathbb T)$ there is exactly one bounded operator $T_f$ with $\langle T_fe_k,e_l\rangle=\hat
     f(l-k)$, and $\|T_f\|\le\max|f|$.
   title: Toeplitz operators
+  after:
+  - s2
 - id: s4
   output: The kernel of $s$ is $\mathcal K$.
   title: The kernel
@@ -78,3 +80,14 @@ hypotheses:
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Toeplitz.lean
+  declaration: Arche.Lessons.CStarAlgebras.Toeplitz.toeplitzAlgebra
+  scope: 'Parts (a), (b) and (c) and the closing sentences: T = T_f + compact with exactly one f, and T_f T_g -
+    T_{fg} is compact. The Fourier coefficients are the integrals of the statement and compact is Mathlib''s IsCompactOperator.
+    The five steps are followed: the operators S^m(1 - SS*)S*^n, Coburn''s theorem for the multiplication by z on
+    L^2, T_f as a compression (ToeplitzOperators.lean), the kernel, and density of the trigonometric polynomials.
+    The compression is written with the isometry of l^2 into L^2 and its adjoint instead of the projection P, and
+    the limit argument of step 5 uses that the graph of s is closed. The approximation of compact operators is the
+    Arche certificate of ana.hilbert.compact.proof. The isomorphism of T/K with C(T) is not stated separately; it
+    follows from (b). Nothing on Toeplitz operators is taken from TauCeti.'

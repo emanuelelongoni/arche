@@ -51,14 +51,14 @@ steps:
 - id: s3
   output: The space $H_u$ is mapped to itself by $V$ and $V^*$, and $V$ is unitary on it.
   title: The unitary part
-  after:
-  - s2
 - id: s4
   output: The space $H_s$ is mapped to itself by $V$ and $V^*$, and $V$ acts on it as the shift of the sequences
     in $L$.
   title: The shift part
   after:
   - s1
+  - s2
+  - s3
 hypotheses:
 - hypothesis: V preserves lengths
   used_in:
@@ -66,3 +66,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Wold.lean
+  declaration: Arche.Lessons.CStarAlgebras.Wold.wold
+  scope: 'All assertions of the statement for a bounded linear V with |Vx| = |x|: L as the orthogonal complement
+    of V(H), the finite decompositions, H_u and H_s as orthogonal complements of each other, invariance under V
+    and V*, V unitary on H_u, the unique square summable sequence of components in H_s, the shift, V unitary if
+    and only if L = 0, and the orthonormal family of a unit vector of L. The four steps are those of the prose;
+    the sum of an orthogonal family of closed subspaces is Mathlib''s.'

@@ -21,6 +21,13 @@ requires:
 - atom: mod.first.rank
   capability: read
   reason: Know the statement that both prove.
+relations:
+- relation: illuminates
+  target: lin.exterior.surjective-injective
+  reason: The second proof rests on this theorem.
+- relation: contrasts-with
+  target: mod.first.eg-no-rank
+  reason: A ring for which both proofs must fail.
 lean:
   path: lean/Arche/Lessons/First/W6Modules/NoRank.lean
   declaration: Arche.Lessons.First.W6Modules.NoRank.rank_fails

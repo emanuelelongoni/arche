@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  The claim holds over principal ideal domains for submodules of $R^n$, by [[mod.pid.submodule-free]]. It is not enough that $R$ has no zero divisors. In the polynomials in two variables over a field, the ideal of the polynomials without constant term is not free, by the witness of [[mod.pid.false-domain]].
+  Call $R$ a *domain* if $1\ne0$ and a product of two elements is $0$ only if one of them is $0$. The claim holds for submodules of $R^n$ if $R$ is a domain in which each ideal has the form $Ra$, by [[mod.pid.submodule-free]]. It is not enough that $R$ is a domain. In the polynomials in two variables over a field, the ideal of the polynomials without constant term is not free, by the witness of [[mod.pid.false-domain]].
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -26,6 +26,13 @@ requires:
 - atom: ring.residues.classes
   capability: apply
   reason: Compute modulo 4.
+relations:
+- relation: contrasts-with
+  target: mod.pid.submodule-free
+  reason: Over a principal ideal domain submodules of finite free modules are free.
+- relation: same-idea-as
+  target: mod.pid.false-domain
+  reason: There the ring is a domain, and an ideal is still not free.
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks

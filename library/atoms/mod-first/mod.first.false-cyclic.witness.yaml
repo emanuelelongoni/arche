@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  By [[mod.first.cyclic]] the left ideals $I$ with $R/I\cong M$ are the annihilators of the single generators of $M$. A different generator may have a different annihilator. In $K^2$ the annihilators of $\binom10$ and $\binom01$ are $I$ and $J$. This is what happens with stabilisers in a transitive action: those of different points are conjugate, and need not be equal.
+  By [[mod.first.cyclic]] the left ideals $I$ with $R/I\cong M$ are the annihilators of the single generators of $M$. A different generator may have a different annihilator. In $K^2$ the annihilators of $\binom10$ and $\binom01$ are $I$ and $J$. For readers who know group actions: in the same way the stabilisers of two points of a transitive action need not be equal.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,6 +28,10 @@ requires:
 - atom: ring.divisors.matrices
   capability: apply
   reason: Multiplication from the left acts on each column separately.
+relations:
+- relation: contrasts-with
+  target: mod.first.cyclic
+  reason: For commutative rings the ideal can be recovered from the module.
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks

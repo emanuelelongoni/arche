@@ -1,0 +1,45 @@
+id: x.nt.division.square-cube.solution
+kind: solution
+cluster: nt-division
+status: draft
+title: Compare exponents prime by prime
+gist: Three times one exponent is twice another, so the first is even and the second is a multiple of three.
+body: |-
+  *The answer*
+
+  The number is $c=\frac ba$.
+
+  *The argument*
+
+  *Step 1.* For every prime $p$ there is an integer $e_p\ge0$ with $v_p(a)=2e_p$ and $v_p(b)=3e_p$. From $a^3=b^2$ follows $3v_p(a)=2v_p(b)$ by [[nt.division.exponents]]. So $3v_p(a)$ is even, and $v_p(a)$ is even. Put $v_p(a)=2e_p$. Then $v_p(b)=3e_p$.
+
+  *Step 2.* The positive integer $c=\prod_pp^{e_p}$, with $p$ running through the primes that divide $a$, satisfies $a=c^2$ and $b=c^3$. For the other primes $e_p=0$. The numbers $a$ and $c^2$ have the same exponents for all primes, and so have $b$ and $c^3$. A positive integer is the product of its prime powers, so the numbers are equal.
+
+  *Step 3.* There is only one such $c$. From $a=c^2$ and $b=c^3$ follows $c=\frac{c^3}{c^2}=\frac ba$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.division.square-cube
+requires:
+- atom: nt.division.exponents
+  capability: apply
+  reason: Exponents add up in products, and an integer is determined by its exponents.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every prime $p$ there is an integer $e_p\ge0$ with $v_p(a)=2e_p$ and $v_p(b)=3e_p$.
+  title: The exponents
+- id: s2
+  output: The positive integer $c=\prod_pp^{e_p}$, with $p$ running through the primes that divide $a$, satisfies
+    $a=c^2$ and $b=c^3$.
+  title: The number c
+  after:
+  - s1
+- id: s3
+  output: There is only one such $c$.
+  title: There is no other

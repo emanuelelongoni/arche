@@ -1,0 +1,49 @@
+id: nt.division.cancel.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: Divide by the common part first
+gist: After division by the greatest common divisor the factor and the modulus are coprime, and Euclid's lemma removes
+  the factor.
+body: |-
+  *The idea*
+
+  The condition says that $m$ divides $c(a-b)$. The part of $m$ that is contained in $c$ gives no information about $a-b$. The rest of $m$ does.
+
+  *The argument*
+
+  *Step 1.* The integers $c'=\frac cd$ and $m'=\frac md$ are coprime. By [[nt.division.euclid]] there are integers $x,y$ with $cx+my=d$. Division by $d$ gives $c'x+m'y=1$. So a common divisor of $c'$ and $m'$ divides $1$.
+
+  *Step 2.* We have $m\mid c(a-b)$ if and only if $m'\mid a-b$. Division by $d$ shows that $m\mid c(a-b)$ is equivalent to $m'\mid c'(a-b)$. If $m'\mid c'(a-b)$, then $m'\mid a-b$ by [[nt.division.coprime-divisor]] and the first step. The converse is clear. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.cancel
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Write d as a combination of c and m to see that the quotients are coprime.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The reduced modulus divides the difference because it is coprime to the reduced factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integers $c'=\frac cd$ and $m'=\frac md$ are coprime.
+  title: The quotients are coprime
+- id: s2
+  output: We have $m\mid c(a-b)$ if and only if $m'\mid a-b$.
+  title: The equivalence
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m\ge1$
+  used_in:
+  - s1
+  - s2
+  note: It makes $d\ge1$, so that one can divide by $d$.

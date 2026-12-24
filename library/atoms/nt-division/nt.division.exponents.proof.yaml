@@ -1,0 +1,75 @@
+id: nt.division.exponents.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: Take out the powers of p
+gist: Writing each number as a power of p times a number that p does not divide makes all four rules visible.
+body: |-
+  *The idea*
+
+  Let $m=p^sm'$ and $n=p^tn'$, where $p$ divides neither $m'$ nor $n'$. So $s=v_p(m)$ and $t=v_p(n)$. All rules follow by calculating with these forms.
+
+  *The argument*
+
+  *Step 1.* We have $v_p(mn)=v_p(m)+v_p(n)$. Indeed $mn=p^{s+t}m'n'$. By [[nt.division.coprime-divisor]] the prime $p$ does not divide $m'n'$. This is (a).
+
+  *Step 2.* If $m+n\ne0$, then $v_p(m+n)\ge\min(s,t)$, and for $s\ne t$ we have $m+n\ne0$ and equality. We may assume $s\le t$. Then $m+n=p^s(m'+p^{t-s}n')$, so $p^s$ divides $m+n$. If $s<t$, then $p$ divides $p^{t-s}n'$ and not $m'$, so it does not divide the bracket. In particular the bracket is not $0$, and $v_p(m+n)=s$. This is (b).
+
+  *Step 3.* We have $|n|=\prod_qq^{v_q(n)}$, and $m\mid n$ holds if and only if $v_q(m)\le v_q(n)$ for all primes $q$. By [[grp.series.arithmetic-from-jordan-holder]] the number $|n|$ is a product of primes, $|n|=\prod_qq^{e_q}$. By (a), and because a prime $q$ divides no other prime, $v_q(n)=e_q$. If $n=mk$, then $v_q(n)=v_q(m)+v_q(k)\ge v_q(m)$ by (a). Conversely, if $v_q(m)\le v_q(n)$ for all $q$, then $k=\prod_qq^{v_q(n)-v_q(m)}$ is an integer, and $|n|=|m|k$. So $m\mid n$. This is (c).
+
+  *Step 4.* For every prime $p$ we have $v_p(\gcd(m,n))=\min(v_p(m),v_p(n))$ and $v_p(\operatorname{lcm}(m,n))=\max(v_p(m),v_p(n))$, and $\gcd(m,n)\operatorname{lcm}(m,n)=|mn|$. By (c) the common divisors of $m$ and $n$ are the integers $d\ne0$ with $v_q(d)\le\min(v_q(m),v_q(n))$ for all $q$. The positive integer with equality for all $q$ is a common divisor, and all others divide it. So it is the greatest. In the same way the common multiples different from $0$ are the integers $c$ with $v_q(c)\ge\max(v_q(m),v_q(n))$ for all $q$, and the positive one with equality is the least. The last equation follows from $\min(s,t)+\max(s,t)=s+t$ for each prime, with (a) and (c). This is (d). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.exponents
+requires:
+- atom: nt.division.exponent
+  capability: apply
+  reason: Write an integer as a power of p times an integer that p does not divide.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: A prime that divides neither of two integers does not divide their product.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: An integer from 1 on is a product of primes.
+- atom: nt.division.euclid
+  capability: apply
+  reason: A common divisor divides the greatest common divisor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $v_p(mn)=v_p(m)+v_p(n)$.
+  title: Products
+- id: s2
+  output: If $m+n\ne0$, then $v_p(m+n)\ge\min(s,t)$, and for $s\ne t$ we have $m+n\ne0$ and equality.
+  title: Sums
+- id: s3
+  output: We have $|n|=\prod_qq^{v_q(n)}$, and $m\mid n$ holds if and only if $v_q(m)\le v_q(n)$ for all primes
+    $q$.
+  title: Divisibility and the product of all prime powers
+  after:
+  - s1
+- id: s4
+  output: For every prime $p$ we have $v_p(\gcd(m,n))=\min(v_p(m),v_p(n))$ and $v_p(\operatorname{lcm}(m,n))=\max(v_p(m),v_p(n))$,
+    and $\gcd(m,n)\operatorname{lcm}(m,n)=|mn|$.
+  title: The greatest common divisor and the least common multiple
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: The rule for sums holds for every integer $p>1$.
+- hypothesis: $m$ and $n$ are not $0$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

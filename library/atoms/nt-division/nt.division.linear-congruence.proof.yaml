@@ -1,0 +1,56 @@
+id: nt.division.linear-congruence.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: A congruence is an equation with one more unknown
+gist: The congruence asks for integer solutions of cx + my = b, and the rule for cancelling compares two of them.
+body: |-
+  *The idea*
+
+  To say that $cx$ and $b$ differ by a multiple of $m$ is to say that $cx+my=b$ for some integer $y$. So the results on linear equations apply.
+
+  *The argument*
+
+  *Step 1.* The congruence $cx\equiv b\pmod m$ has a solution if and only if $d\mid b$. It has one exactly if there are integers $x,y$ with $cx+my=b$. By [[nt.division.linear-equation]] this is the case exactly if $d=\gcd(c,m)$ divides $b$. This is (a).
+
+  *Step 2.* If $x_0$ is a solution, the solutions are the integers $x\equiv x_0\pmod{\frac md}$, and they form $d$ classes modulo $m$. An integer $x$ is a solution exactly if $cx\equiv cx_0\pmod m$, and by [[nt.division.cancel]] this means $x\equiv x_0\pmod{\frac md}$. These integers are $x_0+k\frac md$ with $k\in\mathbb Z$. Two of them, for $k$ and $k'$, are congruent modulo $m$ exactly if $m\mid(k-k')\frac md$, that is, $d\mid k-k'$. So there are $d$ classes, given by $k=0,1,\ldots,d-1$. This is (b).
+
+  *Step 3.* The congruence $cx\equiv1\pmod m$ can be solved if and only if $d=1$, and then its solutions form one class modulo $m$. By (a) the condition is $d\mid1$, and by (b) there are then $d=1$ classes. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.linear-congruence
+requires:
+- atom: nt.division.linear-equation
+  capability: apply
+  reason: The equation cx + my = b can be solved exactly if the greatest common divisor divides b.
+- atom: nt.division.cancel
+  capability: apply
+  reason: Compare two solutions after the common factor c has been cancelled.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The congruence $cx\equiv b\pmod m$ has a solution if and only if $d\mid b$.
+  title: When there is a solution
+- id: s2
+  output: If $x_0$ is a solution, the solutions are the integers $x\equiv x_0\pmod{\frac md}$, and they form $d$
+    classes modulo $m$.
+  title: How many solutions there are
+- id: s3
+  output: The congruence $cx\equiv1\pmod m$ can be solved if and only if $d=1$, and then its solutions form one
+    class modulo $m$.
+  title: Inverses
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $m\ge1$
+  used_in:
+  - s1
+  - s2
+  note: It makes sure that $c$ and $m$ are not both $0$.

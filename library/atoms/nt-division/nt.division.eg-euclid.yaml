@@ -1,0 +1,42 @@
+id: nt.division.eg-euclid
+kind: example
+cluster: nt-division
+status: draft
+title: Euclid's algorithm for 1071 and 462
+gist: Three divisions find the greatest common divisor 21, and the same divisions cut a rectangle into squares.
+body: |-
+  *The divisions*
+
+  $$1071=2\cdot462+147,\qquad462=3\cdot147+21,\qquad147=7\cdot21+0.$$
+  So $\gcd(1071,462)=21$.
+
+  *Going back*
+
+  The second line gives $21=462-3\cdot147$, and the first gives $147=1071-2\cdot462$. Together
+  $$21=462-3\,(1071-2\cdot462)=7\cdot462-3\cdot1071.$$
+  Indeed $3234-3213=21$.
+
+  *In a picture*
+
+  Take a rectangle with the sides $1071$ and $462$. Cut off two squares of side $462$. A rectangle with the sides $462$ and $147$ is left. Cut off three squares of side $147$, and then the rest, $147$ by $21$, falls into seven squares of side $21$. The quotients $2,3,7$ count the squares. A square tile whose side is an integer and which paves the whole rectangle in rows and columns must have a side that divides $1071$ and $462$. The largest has the side $21$.
+
+  *What can be reached*
+
+  The numbers $1071x+462y$ are the multiples of $21$. So $1071x+462y=100$ has no solution in integers, and $1071x+462y=42$ has the solution $x=-6$, $y=14$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Run the algorithm and go back through it to find the combination.
+parts:
+- id: the-divisions
+  title: The divisions
+- id: going-back
+  title: Going back
+- id: in-a-picture
+  title: In a picture
+- id: what-can-be-reached
+  title: What can be reached

@@ -1,0 +1,75 @@
+id: nt.division.euclid.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: Divide, and keep the common divisors
+gist: A division with remainder changes the pair but not its common divisors, and each remainder is a combination
+  of the two numbers one began with.
+body: |-
+  *The idea*
+
+  In $a=qb+r$ any two of the numbers $a,b$ and $b,r$ determine the third by a combination with integers. So nothing about common divisors is lost if the pair $(a,b)$ is replaced by the smaller pair $(b,r)$. This can be repeated until one of the numbers is $0$, and then the answer can be read off.
+
+  *The argument*
+
+  *Step 1.* If $a=qb+r$, then $a$ and $b$ have the same common divisors as $b$ and $r$. A common divisor of $b$ and $r$ divides $qb+r=a$. A common divisor of $a$ and $b$ divides $a-qb=r$. If $b$ and $r$ are not both $0$, then $a$ and $b$ are not both $0$, and the greatest member of the common set is $\gcd(a,b)=\gcd(b,r)$. If $b=r=0$, then $a=0$ too, and both sides are $0$. This is (a).
+
+  *Step 2.* For $a\ge0$ and $b\ge1$ the algorithm ends, and the last remainder that is not $0$ is $\gcd(a,b)$. The remainders $r_1>r_2>\cdots$ are integers that are not negative and become smaller each time, so after at most $b$ divisions one of them is $0$. Let $r_{N+1}=0$ be the first. By the first step
+  $$\gcd(a,b)=\gcd(r_0,r_1)=\gcd(r_1,r_2)=\cdots=\gcd(r_N,r_{N+1})=\gcd(r_N,0)=r_N,$$
+  because the divisors of $r_N>0$ all divide $0$, and the greatest of them is $r_N$. This is (b).
+
+  *Step 3.* For $a\ge0$ and $b\ge1$ there are integers $x_i,y_i$ with $r_i=ax_i+by_i$ for $0\le i\le N$. For $i=0$ and $i=1$ take $(1,0)$ and $(0,1)$. If the claim holds for $r_{i-1}$ and $r_i$, then $r_{i+1}=r_{i-1}-q_ir_i=a(x_{i-1}-q_ix_i)+b(y_{i-1}-q_iy_i)$. For $i=N$ this gives $\gcd(a,b)=ax_N+by_N$.
+
+  *Step 4.* For all integers $a$ and $b$ there are integers $x,y$ with $ax+by=\gcd(a,b)$. If $b\ne0$, apply the third step to $|a|$ and $|b|$. They have the same divisors as $a$ and $b$, so the greatest common divisor is the same. A minus sign can be moved from $a$ to $x$ and from $b$ to $y$. If $b=0$, then $\gcd(a,b)=|a|$, which is $a\cdot1$ or $a\cdot(-1)$. This is (c).
+
+  *Step 5.* The integers $ax+by$ are exactly the multiples of $d=\gcd(a,b)$, and every common divisor of $a$ and $b$ divides $d$. Since $d$ divides $a$ and $b$, it divides every $ax+by$. Conversely let $dk$ be a multiple of $d$. By the fourth step $d=ax+by$ for some $x,y$, so $dk=a(xk)+b(yk)$. The same equation $d=ax+by$ shows that a common divisor of $a$ and $b$ divides $d$. This is (d). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.euclid
+requires:
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Divide by a positive integer so that the remainder is smaller than the divisor.
+- atom: nt.division.divides
+  capability: apply
+  reason: A divisor of two integers divides every combination of them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a=qb+r$, then $a$ and $b$ have the same common divisors as $b$ and $r$.
+  title: The common divisors do not change
+- id: s2
+  output: For $a\ge0$ and $b\ge1$ the algorithm ends, and the last remainder that is not $0$ is $\gcd(a,b)$.
+  title: The algorithm stops at the greatest common divisor
+  after:
+  - s1
+- id: s3
+  output: For $a\ge0$ and $b\ge1$ there are integers $x_i,y_i$ with $r_i=ax_i+by_i$ for $0\le i\le N$.
+  title: Every remainder is a combination
+  after:
+  - s2
+- id: s4
+  output: For all integers $a$ and $b$ there are integers $x,y$ with $ax+by=\gcd(a,b)$.
+  title: Any signs, and zero
+  after:
+  - s3
+- id: s5
+  output: The integers $ax+by$ are exactly the multiples of $d=\gcd(a,b)$, and every common divisor of $a$ and $b$
+    divides $d$.
+  title: The combinations are the multiples
+  after:
+  - s4
+hypotheses:
+- hypothesis: $a,b,q,r$ are integers with $a=qb+r$, in (a)
+  used_in:
+  - s1
+- hypothesis: $a\ge0$ and $b\ge1$, in (b)
+  used_in:
+  - s2
+  - s3

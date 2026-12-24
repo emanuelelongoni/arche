@@ -1,0 +1,49 @@
+id: x.nt.division.endings.solution
+kind: solution
+cluster: nt-division
+status: draft
+title: Two neighbours share no prime
+gist: The powers of two and of five must each divide one of two consecutive integers completely.
+body: |-
+  *The answer*
+
+  (a) $0$, $1$, $25$ and $76$. (b) There are $4$ classes for every $n\ge1$.
+
+  *The argument*
+
+  *Step 1.* For a prime $p$ and $n\ge1$ we have $p^n\mid a(a-1)$ if and only if $a\equiv0$ or $a\equiv1\pmod{p^n}$. The prime $p$ does not divide both $a$ and $a-1$, because it would divide their difference $1$. So all factors $p$ of the product stand in the same one of the two numbers, by the rule for products in [[nt.division.exponents]]. If one of the two numbers is $0$, the claim is clear. The converse is clear too.
+
+  *Step 2.* Exactly four classes modulo $10^n$ satisfy $a^2\equiv a$. The condition is $10^n\mid a(a-1)$. As $2^n$ and $5^n$ are coprime, it means that $a\equiv0$ or $1\pmod{2^n}$ and $a\equiv0$ or $1\pmod{5^n}$. These are four pairs of remainders. They are different, since $0\not\equiv1$ for both moduli. By [[grp.products.crt-congruences]] each pair belongs to exactly one class modulo $10^n$. This proves (b).
+
+  *Step 3.* For $n=2$ the four classes are those of $0,1,25,76$. The remainders $(0,0)$ and $(1,1)$ modulo $4$ and $25$ give $0$ and $1$. The number $25$ has the remainders $1$ and $0$, and $76$ has the remainders $0$ and $1$. This proves (a). As a check, $76^2=5776$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.division.endings
+requires:
+- atom: nt.division.exponents
+  capability: apply
+  reason: A prime power that divides a product divides one factor if the prime does not divide the other.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Each choice of remainders modulo the powers of two and of five gives one class.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a prime $p$ and $n\ge1$ we have $p^n\mid a(a-1)$ if and only if $a\equiv0$ or $a\equiv1\pmod{p^n}$.
+  title: The condition for one prime
+- id: s2
+  output: Exactly four classes modulo $10^n$ satisfy $a^2\equiv a$.
+  title: Four classes
+  after:
+  - s1
+- id: s3
+  output: For $n=2$ the four classes are those of $0,1,25,76$.
+  title: The four classes modulo 100
+  after:
+  - s2

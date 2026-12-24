@@ -1,0 +1,52 @@
+id: nt.division.false-factorisation.witness
+kind: witness
+cluster: nt-division
+status: draft
+title: The numbers that are one more than a multiple of four
+gist: In this system 441 is a product of two indecomposable numbers in two ways.
+body: |-
+  *The system*
+
+  Let $M=\{1,5,9,13,17,21,\ldots\}$ be the set of the positive integers with remainder $1$ on division by $4$. It contains $1$, and it is closed under multiplication, because $(4s+1)(4t+1)=4(4st+s+t)+1$.
+
+  *Two factorisations*
+
+  The numbers $9$, $21$ and $49$ are indecomposable in $M$. Their positive divisors are $1,3,9$ and $1,3,7,21$ and $1,7,49$, and $3$ and $7$ do not belong to $M$. But
+  $$441=9\cdot49=21\cdot21.$$
+  So the factors of $441$ are not determined.
+
+  *Where the reasons break*
+
+  Euclid's lemma fails in $M$: the number $9$ is indecomposable and divides $21\cdot21$ in $M$, but it does not divide $21$. The proof with a least counterexample subtracts two products, and the difference of two members of $M$ is a multiple of $4$ and not a member.
+
+  *What is missing*
+
+  With all positive integers at hand, $9\cdot49$ and $21\cdot21$ are two ways to put together the primes $3,3,7,7$. The members of $M$ are too few to show the primes. In the same way one can restrict oneself to $1$ and the even numbers, where $36=6\cdot6=2\cdot18$, and $2$, $6$ and $18$ are indecomposable.
+
+  *What is true*
+
+  Every member of $M$ is a product of indecomposable members, because a decomposition makes the factors smaller. Only the uniqueness fails. It holds if $M$ contains all positive divisors of each of its members, since then the indecomposable members are the primes in $M$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.division.false-factorisation
+requires:
+- atom: nt.division.false-factorisation
+  capability: apply
+  reason: Test which members of the set are indecomposable.
+relations:
+- relation: same-idea-as
+  target: nt.ideals.eg-twenty-one
+  reason: There a ring that also allows subtraction has two factorisations of one number, and ideals repair them.
+parts:
+- id: the-system
+  title: The system
+- id: two-factorisations
+  title: Two factorisations
+- id: where-the-reasons-break
+  title: Where the reasons break
+- id: what-is-missing
+  title: What is missing
+- id: what-is-true
+  title: What is true

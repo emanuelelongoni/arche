@@ -1,0 +1,46 @@
+id: grp.series.arithmetic-from-jordan-holder.proof-by-euclids-lemma
+kind: proof
+cluster: nt-division
+status: draft
+title: A prime divides one of the factors
+gist: A prime from one list divides the product of the other list, so it occurs there, and both sides can be shortened.
+body: |-
+  *The idea*
+
+  Existence needs only that a number which is not prime can be split. Uniqueness is the real content. It rests on one property of a prime: it cannot divide a product without dividing a factor.
+
+  *The argument*
+
+  *Step 1.* Every integer $n\ge1$ is a product of primes. For $n=1$ the product has no factors. Let $n\ge2$, and suppose that the claim holds for all smaller numbers. By [[nt.primes.prime-divisor]] there is a prime $p\mid n$. Then $\frac np<n$ is a product of primes, and so is $n=p\cdot\frac np$.
+
+  *Step 2.* If $p_1\cdots p_k=q_1\cdots q_l$ with primes $p_i$ and $q_j$, then $k=l$ and the $q_j$ are the $p_i$ in some order. We use induction on $k$. If $k=0$, the product is $1$. No prime divides $1$, so $l=0$. Let $k\ge1$. The prime $p_k$ divides $q_1\cdots q_l$, so $l\ge1$, and by [[nt.division.coprime-divisor]] it divides some $q_j$. The only positive divisors of $q_j$ are $1$ and $q_j$, and $p_k\ne1$. So $p_k=q_j$. Divide both products by this number. The remaining lists have $k-1$ and $l-1$ members and the same product, so by induction they agree up to order. Hence the original lists do too. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: grp.series.arithmetic-from-jordan-holder
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Split off the first prime factor.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: A prime that divides a product divides one of its factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every integer $n\ge1$ is a product of primes.
+  title: Prime factors exist
+- id: s2
+  output: If $p_1\cdots p_k=q_1\cdots q_l$ with primes $p_i$ and $q_j$, then $k=l$ and the $q_j$ are the $p_i$ in
+    some order.
+  title: Two lists agree
+hypotheses:
+- hypothesis: $n\ge1$ is an integer
+  used_in:
+  - s1
+  - s2

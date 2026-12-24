@@ -1,0 +1,54 @@
+id: x.nt.division.hundred.solution
+kind: solution
+cluster: nt-division
+status: draft
+title: Ways that differ by an exchange
+gist: Three coins of one kind are worth five of the other, so the ways are equally spaced, and fifteen more gives
+  room for one more.
+body: |-
+  *The answer*
+
+  (a) There are $7$ ways. (b) There is exactly one way more for $n+15$ than for $n$.
+
+  *The argument*
+
+  *Step 1.* The equation $3x+5y=100$ has exactly $7$ solutions with integers $x,y\ge0$. One solution is $x=0$, $y=20$. By [[nt.division.linear-equation]] the integer solutions are $x=5k$, $y=20-3k$ with $k\in\mathbb Z$. Both numbers are at least $0$ exactly for $0\le k\le6$. This proves (a).
+
+  *Step 2.* The ways to pay $n+15$ with at least three coins of value $5$ are as many as the ways to pay $n$. Taking away three coins of value $5$ turns one into the other, and adding them reverses this.
+
+  *Step 3.* There is exactly one way to pay $n+15$ with at most two coins of value $5$. The number $y$ of these coins must satisfy $5y\equiv n+15\pmod3$, because the rest is paid with coins of value $3$. Since $5$ and $3$ are coprime, the solutions $y$ form one class modulo $3$ by [[nt.division.linear-congruence]]. So exactly one of $y=0,1,2$ is a solution. For it $n+15-5y\ge5>0$, so the rest can be paid with $x=\frac{n+15-5y}3$ coins of value $3$.
+
+  *Step 4.* There is exactly one way more to pay $n+15$ than to pay $n$. Every way to pay $n+15$ uses at least three or at most two coins of value $5$. The second step counts the first kind, and the third step the second kind. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.division.hundred
+requires:
+- atom: nt.division.linear-equation
+  capability: apply
+  reason: Find all integer solutions from one of them.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Exactly one of three consecutive values of y gives the required remainder modulo 3.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation $3x+5y=100$ has exactly $7$ solutions with integers $x,y\ge0$.
+  title: The amount 100
+- id: s2
+  output: The ways to pay $n+15$ with at least three coins of value $5$ are as many as the ways to pay $n$.
+  title: Ways with at least three coins of value five
+- id: s3
+  output: There is exactly one way to pay $n+15$ with at most two coins of value $5$.
+  title: Ways with fewer coins of value five
+- id: s4
+  output: There is exactly one way more to pay $n+15$ than to pay $n$.
+  title: The comparison
+  after:
+  - s2
+  - s3

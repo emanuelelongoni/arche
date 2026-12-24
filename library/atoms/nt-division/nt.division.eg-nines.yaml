@@ -1,0 +1,37 @@
+id: nt.division.eg-nines
+kind: example
+cluster: nt-division
+status: draft
+title: Checking a multiplication by its digits
+gist: Sums of digits are remainders in disguise, because ten is one more than nine and one less than eleven.
+body: |-
+  *Nine*
+
+  A number with the decimal digits $c_k,\ldots,c_1,c_0$ is $c_k10^k+\cdots+c_1\cdot10+c_0$. Since $10\equiv1\pmod9$, it is congruent modulo $9$ to the sum $c_k+\cdots+c_1+c_0$ of its digits.
+
+  Is $4271\cdot386=1648606$? The sums of digits are $14\equiv5$ and $17\equiv8$, and $5\cdot8=40\equiv4$. The digits on the right have the sum $31\equiv4$. So the test finds no mistake.
+
+  *What the test cannot see*
+
+  The number $1648660$ has the same digits in another order, so it passes the same test. A congruence modulo $9$ is necessary for a correct result and not sufficient.
+
+  *Eleven*
+
+  Since $10\equiv-1\pmod{11}$, a number is congruent modulo $11$ to the alternating sum $c_0-c_1+c_2-\cdots$ of its digits, taken from the right. For $4271$ it is $1-7+2-4=-8\equiv3$, and for $386$ it is $6-8+3=1$. The product must be congruent to $3$. For $1648606$ we get $6-0+6-8+4-6+1=3$. For $1648660$ we get $0-6+6-8+4-6+1=-9\equiv2$. So this test finds the mistake.
+
+  If two neighbouring digits $u$ and $v$ are exchanged, the alternating sum changes by $2(u-v)$ or $-2(u-v)$. This is divisible by $11$ only if $u=v$, because $|u-v|\le9$. So the test modulo $11$ finds every such mistake.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Replace ten by a congruent number in the decimal form of an integer.
+parts:
+- id: nine
+  title: Nine
+- id: what-the-test-cannot-see
+  title: What the test cannot see
+- id: eleven
+  title: Eleven

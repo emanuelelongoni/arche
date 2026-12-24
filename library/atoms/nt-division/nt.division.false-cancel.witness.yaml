@@ -1,0 +1,30 @@
+id: nt.division.false-cancel.witness
+kind: witness
+cluster: nt-division
+status: draft
+title: Twice one and twice four modulo six
+gist: Two is not zero modulo six, but it sends two different classes to the same class.
+body: |-
+  Take $m=6$ and $c=2$, $a=1$, $b=4$. Then $2\not\equiv0\pmod6$, and $2\cdot1=2\equiv8=2\cdot4\pmod6$. But $1\not\equiv4\pmod6$.
+
+  *Where the argument breaks*
+
+  For integers one argues that $c(a-b)=0$ and $c\ne0$ imply $a-b=0$. Modulo $6$ we have $2\cdot3\equiv0$, although neither factor is $0$.
+
+  *What is true*
+
+  From $2a\equiv2b\pmod6$ follows $a\equiv b\pmod3$, and indeed $1\equiv4\pmod3$. The claim is true for every $c\not\equiv0$ if $m$ is a prime number, because then $c$ and $m$ are coprime. For $m=1$ it holds because no $c$ satisfies the hypothesis.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.division.false-cancel
+requires:
+- atom: nt.division.cancel
+  capability: apply
+  reason: Find the modulus for which the cancelled congruence is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

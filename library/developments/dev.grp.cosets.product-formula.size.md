@@ -1,177 +1,188 @@
 ---
 id: dev.grp.cosets.product-formula.size
-title: How large is the set of products HK?
+title: How large is a product of two subgroups?
 status: draft
+commission: product-size in docs/proposals/levels/designs/fibres.yaml
 checks: dev.grp.cosets.product-formula.size/checks/
 proof_structure: dev.grp.cosets.product-formula.size/proof-structure.yaml
 purpose: >-
-  A first meeting with the product of two subgroups: the set HK, the fact that it need not be a
-  subgroup, the formula for its size found by experiment and proved once by cutting HK into
-  cosets of K, and the formula put to work at once.
+  A first meeting with the product of two subgroups: a set that need not be a subgroup, its size found by
+  trying and proved by cutting it into cosets of one factor, the exact condition for it to be a subgroup, and what
+  a count can and cannot tell about this.
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.foundations.intersection-of-subgroups, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.cosets-same-size, capability: apply}
   - {atom: grp.cosets.lagrange, capability: apply}
-  - {atom: grp.cosets.index, capability: read}
-  - {atom: grp.order.uniform-fibres, capability: state}
 ---
 
-Two subgroups $H$ and $K$ of a group $G$ always have a largest subgroup inside both of them, their intersection $H \cap K$. In the other direction matters are less tidy. The union $H \cup K$ is seldom a subgroup, and any subgroup that contains both $H$ and $K$ must contain every product $hk$ with $h \in H$ and $k \in K$. So the first thing to look at, on the way up from $H$ and $K$, is the set of these products.
-
-This development asks the plainest question about that set: how many elements has it? The answer is a formula, which we shall find by experiment, prove once, and put to work at once. A second question will keep presenting itself beside the first, namely whether the set of products is a subgroup. It has no answer as clean as a formula, but it turns out that counting is one of the best ways to settle it.
-
-Throughout, $G$ is a group with identity $e$, written multiplicatively unless we say otherwise.
-
-## 1. The set of products
-
-::atom grp.cosets.set-product
-
-Only the display is needed now. The cosets you know are the case in which one of the two sets is a single element, and the case we are after is the opposite one, in which both sets are subgroups: $S = H$ and $T = K$. There are then $|H| \cdot |K|$ products $hk$ to form, one for each pair $(h, k)$, and nothing in the definition says that they are different elements of $G$.
-
-Start with the smallest group in which a product of two subgroups can fail to be a subgroup. In $S_3$ permutations are multiplied as maps, the right-hand factor acting first, so that $(1\,2)(2\,3)$ sends $3$ to $2$ and then to $1$.
+In $S_3$ take two subgroups with two elements each, $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (2\,3) \rbrace$. Multiply every element of the first by every element of the second. The factor on the right moves first.
 
 ::check check-01
 
-Four pairs gave four different elements. That settles the size of this $HK$, and it settles something else as well. A subgroup of $S_3$ has order dividing $6$, by Lagrange's theorem, and $4$ does not divide $6$. So this set of products is not a subgroup, and we know it without testing closure. If you would like to see closure fail: $(1\,2\,3)$ lies in $HK$ and its square $(1\,3\,2)$ does not.
+[Four products, and four different elements][^four]. But a subgroup of $S_3$ cannot have four elements, because $4$ does not divide $6$. So the products of the elements of two subgroups do not make up a subgroup here. We know this without having tested a single product of products. The size gave it away.
 
-Any two different subgroups of order $2$ in $S_3$ would have served: they share only $e$, so they give four different products, and four is not a divisor of six. The library's record of the failure uses $(1\,3)$ where the check used $(2\,3)$.
+[^four]: ![four]
+  The elements of $H$ on the left, those of $K$ on top.
 
-::atom grp.cosets.false-product-is-subgroup
+:::atom grp.cosets.set-product | The set of products
+For subsets $S$ and $T$ of a group,
 
-::atom grp.cosets.false-product-is-subgroup.witness
+$$ST = \lbrace st : s \in S,\ t \in T \rbrace .$$
 
-The witness names the obstruction, and the obstruction is the order of the factors. A product of two elements of $HK$ is $(hk)(h'k')$, with $kh'$ standing in the middle the wrong way round. In an abelian group that is no trouble. In general everything depends on how the set $KH$ sits relative to $HK$, and the two can differ: for the subgroups of the check, $KH = \lbrace e, (1\,2), (2\,3), (1\,3\,2) \rbrace$, which has $(1\,3\,2)$ where $HK$ has $(1\,2\,3)$.
+A coset $gK$ is the case in which the first set has one element.
+:::
 
-There is a quick way to see that $KH$ must enter. The inverse of $hk$ is $k^{-1}h^{-1}$, an element of $KH$, and every element $kh$ of $KH$ is the inverse of the element $h^{-1}k^{-1}$ of $HK$. So the inverses of the elements of $HK$ are exactly the elements of $KH$. A subgroup contains the inverse of each of its elements, and each of its elements is the inverse of one of them; so if $HK$ is a subgroup, then $HK = KH$. The converse holds too.
+:::atom grp.cosets.false-product-is-subgroup | A tempting mistake
+*"If $H$ and $K$ are subgroups, so is $HK$."*
 
-::atom grp.cosets.product-is-subgroup
+One would like to believe it, because $HK$ contains $e$, all of $H$ and all of $K$. But [our example refutes it][^closed].
+:::
 
-We have just proved that (a) implies (e). The step back from (e) to (a) is a short calculation with whole sets. It uses two of the rules for products of subsets ([[grp.cosets.set-product-laws]]): such products are associative, $(ST)U = S(TU)$, and a subgroup satisfies $HH = H$. Here is the calculation, with one reason left for you to supply.
+[^closed]: One can also see what goes wrong. The set in the example contains $(1\,2\,3)$ but not its square $(1\,3\,2)$.
 
-::problem x.grp.cosets.product-of-subgroups.03
+So it is worth knowing how large $HK$ is, for any two finite subgroups $H$ and $K$ of any group. There are $|H| \cdot |K|$ products to form, and $HK$ cannot have more elements than that. It can have fewer. If $K = H$, all the products lie in $H$.
 
-Condition (e) is an equality of sets. It says that each $kh$ can be rewritten as some $h'k'$, and it does not say that $hk = kh$. In an abelian group it always holds, so there $HK$ is always a subgroup. In general it has to be checked, and checking it by listing both sets is laborious. We shall return to the question with a quicker instrument in hand.
-
-## 2. The evidence
-
-How large is $HK$? It is the set of values of $|H| \cdot |K|$ products, so it has at most that many elements, and in the check it had exactly that many. At the other extreme take $K = H$: then $HK = HH = H$, and $|H|^2$ products give only $|H|$ elements. What happens between the extremes is best found by trying.
-
-Two of the examples below are in $D_4$, the group of the eight symmetries of a square. Write $r$ for a quarter turn and $s$ for one of the reflections. The elements are $e, r, r^2, r^3$ and the four reflections $s, sr, sr^2, sr^3$, and they are multiplied by the rules $r^4 = e$, $s^2 = e$ and $rs = sr^{-1}$.
+Let us try some more. In the group $D_4$ of the eight symmetries of a square write $r$ for a quarter turn and $s$ for a reflection. The elements are $e, r, r^2, r^3$ and $s, sr, sr^2, sr^3$, and one computes with $r^4 = e$, $s^2 = e$ and $rs = sr^{-1}$.
 
 ::check check-02
 
-Put the numbers side by side with the orders of the subgroups:
+:::pause
+Write $|H| \cdot |K|$ beside each row. Can you guess the last number from the others?
++++
+The numbers of products formed are $4, 6, 8, 16$. The intersections have $1, 1, 2, 2$ elements, and the sets $HK$ have $4, 6, 4, 8$. In each row, dividing the first by the second gives the third.
+:::
 
-$$\begin{array}{ccc} |H| \cdot |K| & |H \cap K| & |HK| \\ \hline 4 & 1 & 4 \\ 6 & 1 & 6 \\ 8 & 2 & 4 \\ 16 & 2 & 8 \end{array}$$
+Four rows are not a proof. They do not even say why the intersection should come in.
 
-In every row the last number is the first divided by the second. That is a conjecture,
+## Cut it into cosets
 
-$$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} ,$$
+What is $HK$ made of? Fix $h$ and let $k$ run through $K$. The products $hk$ fill the coset $hK$. So $HK$ is a union of cosets of $K$. Call them its *slabs*. All slabs are as large as $K$, and two of them are equal or do not meet. It only remains to count the slabs.
 
-and four rows are not a proof. Notice that the third and fourth rows are of different kinds: in the third $H$ is contained in $K$ and $HK$ is just $K$, while in the fourth neither subgroup contains the other and $HK$ is the whole group.
-
-## 3. Slabs
-
-To see why the conjecture should be true, look at how $HK$ is put together. One more example, this time in the additive group $\mathbb{Z}/12$, where the set of products is written $H + K$ and a coset $h + K$. Let
-
-$$H = \lbrace 0, 2, 4, 6, 8, 10 \rbrace, \qquad K = \lbrace 0, 3, 6, 9 \rbrace .$$
-
-For each $h \in H$ the whole coset $h + K$ lies in $H + K$, and every element $h + k$ of $H + K$ lies in one of these cosets. So $H + K$ is a union of cosets of $K$, one for each element of $H$. Call them slabs. The slab of $0$ is $K$ itself, $\lbrace 0, 3, 6, 9 \rbrace$.
+There is one for each $h$ in $H$. But are they different? Take the additive group $\mathbb{Z}/12$, where the products are sums and a slab is $h + K$.
 
 ::check check-03
 
-Six elements of $H$ name only three slabs, each slab twice, and $H + K$ has $3 \times 4 = 12$ elements. The pairs of names for one slab are $0$ and $6$, $2$ and $8$, $4$ and $10$: two elements of $H$ name the same slab exactly when they differ by $0$ or $6$, and $\lbrace 0, 6 \rbrace$ is $H \cap K$.
+Six elements of $H$ name [only three slabs][^clock]. Each slab has two names, and the two names always differ by $6$. The numbers $0$ and $6$ are what $H$ and $K$ have in common.
 
-All of this is general. For subgroups $H$ and $K$ of any group, $HK$ is the union of the cosets $hK$ with $h \in H$. Two cosets of $K$ are equal or disjoint, and each has as many elements as $K$. So the size of $HK$ is $|K|$ times the number of different slabs, and the one thing to find out is when two elements $h$ and $h'$ of $H$ name the same slab. You have a criterion for that, $hK = h'K$ exactly when $h^{-1}h' \in K$, and here $h^{-1}h'$ is in $H$ as well.
+[^clock]: ![clock]
+  The numbers modulo twelve, in three slabs of four. The rings mark $H$. There are two in every slab, opposite each other.
 
-::atom grp.cosets.product-formula
+:::pause
+Is this so in every group? Let $h$ and $h'$ be elements of $H$. When do they name the same slab of $HK$?
++++
+Two cosets $hK$ and $h'K$ are equal exactly when $h^{-1}h'$ lies in $K$. It lies in $H$ in any case. So they are equal exactly when $h^{-1}h'$ lies in $H \cap K$. And this says that $h$ and $h'$ lie in the same coset of $H \cap K$.
+:::
 
-In part 1, $[H : H \cap K]$ is the index of $H \cap K$ in $H$: the number of left cosets of the subgroup $H \cap K$ of the group $H$. In the example it was $6 / 2 = 3$.
+So the names of one slab form a coset of $H \cap K$ in $H$. We have a slab for each such coset, and no other slabs.
 
-::atom grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+:::atom grp.cosets.product-formula | The size of a product
+Let $H$ and $K$ be subgroups of a group. The rule
+
+$$h\,(H \cap K) \longmapsto hK$$
+
+is a bijection from the cosets of $H \cap K$ in $H$ to the slabs of $HK$.
+
+If $H$ and $K$ are finite, there are $|H| / |H \cap K|$ slabs with $|K|$ elements each, so
+
+$$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} .$$
+:::
 
 ::check check-04
 
-The proof never asked whether $HK$ is a subgroup, and it could not have used the answer. The cosets of $K$ were taken in $G$, where they are known to be disjoint and of one size; the group in which Lagrange's theorem was applied is $H$. This is why the theorem can say "whether or not $HK$ is a subgroup", and why the formula gave the right count in $S_3$ for a set that is not a subgroup.
-
-The counting in step 5 has a shape you have seen before. Send each $h \in H$ to its slab $hK$. Step 3 says that two elements have the same image exactly when they lie in the same coset of $H \cap K$, so the elements sent to any one slab form a coset of $H \cap K$ in $H$, and there are $|H \cap K|$ of them whichever slab it is. A map all of whose non-empty fibres have $m$ elements has a domain $m$ times as large as its image, by [[grp.order.uniform-fibres]]. Here that reads $|H| = |H \cap K| \cdot (\text{number of slabs})$, which is Lagrange's theorem for $H \cap K$ in $H$ met from the other side. The same principle, applied to the map sending each element of $HK$ to the slab it lies in, gives $|HK| = |K| \cdot (\text{number of slabs})$. The proof is one step taken twice.
-
-Finally, part 1 of the theorem needs no finiteness. It is a one-to-one correspondence between two sets of cosets, and it holds for infinite subgroups as well as finite ones. We shall not use that here.
-
-## 4. The formula at work
-
-First make sure of the statement.
-
-::check check-05
+Look at what was not used. Nobody asked whether $HK$ is a subgroup. The slabs are cosets of $K$ in the whole group, and there they have one size and do not overlap. That is why the formula was right for the four elements in $S_3$. The whole group need not be finite either.
 
 ::check check-06
 
-With the formula, the products of subgroups of a small group can be surveyed without multiplying anything. Here is all of $S_3$.
+## When is it a subgroup?
 
-::atom grp.cosets.eg-products-in-s3
+The set in $S_3$ was no subgroup. What was missing? It contains $(1\,2)(2\,3)$. The inverse is $(2\,3)(1\,2)$, with the factors in the wrong order.
 
-### Two large subgroups must meet
+This is what happens always. The inverse of $hk$ is $k^{-1}h^{-1}$. So the inverses of the elements of $HK$ make up the set $KH$. A subgroup contains the inverses of its elements, and nothing else is an inverse of one of them. So if $HK$ is a subgroup, then $HK = KH$.
 
-The set $HK$ lies inside $G$. So when $G$ is finite, $|HK| \le |G|$, which by the formula says $|H| \cdot |K| / |H \cap K| \le |G|$. Read as a statement about the intersection, this is a lower bound: subgroups that are large compared with $G$ cannot avoid each other.
+:::pause
+Now suppose that $HK = KH$. Is $HK$ closed under products? In $(hk)(h'k')$ the two factors in the middle stand the wrong way round.
++++
+The product $kh'$ lies in $KH$, and this is $HK$. So it can be written as $h''k''$, with $h''$ in $H$ and $k''$ in $K$. Then
 
-::atom grp.cosets.intersection-lower-bound
+$$(hk)(h'k') = h\,(kh')\,k' = (hh'')(k''k') ,$$
 
-Here $H$ and $K$ are subgroups of the finite group $G$. The bound is at its best when used together with Lagrange's theorem, which limits $|H \cap K|$ from the other side: it divides both $|H|$ and $|K|$.
+and this lies in $HK$.
+:::
+
+Then the inverses give no trouble. They lie in $KH$, which is $HK$.
+
+:::atom grp.cosets.product-is-subgroup | When a product is a subgroup
+Let $H$ and $K$ be subgroups of a group. Then $HK$ is a subgroup exactly when
+
+$$HK = KH .$$
+
+In that case it is the smallest subgroup that contains both $H$ and $K$.
+:::
+
+The equation speaks of two sets. It does [not say that $hk = kh$][^sets]. It says that every $kh$ is some product in the other order, perhaps with other factors.
+
+[^sets]: In $S_3$ let $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $K = \lbrace e, (1\,2) \rbrace$. Then $HK$ and $KH$ are both all of $S_3$. But $(1\,2\,3)(1\,2) = (1\,3)$, and $(1\,2)(1\,2\,3) = (2\,3)$.
+
+In an abelian group this is always true. In other groups it would have to be checked, and to compare two lists of products is tedious. Often a count is quicker.
+
+## What a count can tell
+
+First make sure that you have the formula.
+
+::check check-05
+
+In $S_3$ it decides everything.
+
+:::atom grp.cosets.eg-products-in-s3 | All products in $S_3$
+Two different subgroups of order two meet only in $e$. Their product has $4$ elements and is not a subgroup.
+
+A subgroup of order two and the subgroup of order three meet only in $e$ too. Their product has $6$ elements, so it is $S_3$, in either order.
+
+In every other pair one subgroup contains the other, and the product is the larger one.
+:::
+
+In a finite group $G$ the set $HK$ has at most $|G|$ elements. So if $H$ and $K$ are large, they must have something in common.
 
 ::check check-07
 
-### Recognising a factorisation
+In that last example the products even fill the group. The count alone shows it, since a part of a finite set with as many elements as the whole is the whole.
 
-In the last check the count came out as $|HK| = |G|$. A subset of a finite set with as many elements as the whole set is the whole set, so there $G = HK$: every element of $G$ is a product $hk$. One says that $G$ *factorises* as $HK$. For a finite group the formula turns this into a condition on four numbers.
+:::atom grp.cosets.factorisation-iff-count | Every element is a product
+Let $H$ and $K$ be subgroups of a finite group $G$. Then $G = HK$ exactly when
 
-::atom grp.cosets.factorisation
+$$|H| \cdot |K| = |G| \cdot |H \cap K| .$$
+:::
 
-::atom grp.cosets.factorisation-reverses
+:::atom grp.cosets.eg-factorisations-of-s4 | Two factors for $S_4$
+Put the numbers $1, 2, 3, 4$ in order at the corners of a square. The symmetries of the square give a subgroup $D$ of $S_4$ with $8$ elements. Let $S$ be the subgroup of the $6$ permutations that leave $4$ where it is.
 
-::atom grp.cosets.factorisation-iff-count
+Only two symmetries of the square leave the corner $4$ alone: $e$ and the reflection $(1\,3)$. And $8 \cdot 6 = 24 \cdot 2$. So $S_4 = DS$.
+:::
 
-As before, $H$ and $K$ are subgroups of $G$. The reversal is the inversion argument of section 1 once more: the inverses of the elements of $HK$ are the elements of $KH$, and the inverses of the elements of $G$ are the elements of $G$. The numerical test is the count: $HK = G$ exactly when $|HK| = |G|$, that is, when $|H| \cdot |K| / |H \cap K| = |G|$.
+So every permutation of four things can be done in two steps: first one that leaves $4$ in place, then a symmetry of the square. We have not multiplied any two permutations to find this out.
 
-A factorisation $G = HK$ is called *exact* when moreover $H \cap K = \lbrace e \rbrace$. For a finite group the criterion then reads $|G| = |H| \cdot |K|$: the $|H| \cdot |K|$ pairs $(h, k)$ give $|G|$ different products, as many as there are pairs, so every element of $G$ is $hk$ for exactly one pair.
-
-::atom grp.cosets.eg-a5-as-a-product
-
-::atom grp.cosets.eg-factorisations-of-s4
-
-In none of these was a single product $hk$ computed. To show that sixty, or twenty-four, elements are all products, it was enough to find the intersection.
-
-### A test for a subgroup, in one direction
-
-We left open in section 1 how to decide whether $HK$ is a subgroup without listing $HK$ and $KH$. In a finite group the count decides many cases. If $HK$ is a subgroup, its order divides $|G|$. So if $|H| \cdot |K| / |H \cap K|$ does not divide $|G|$, then $HK$ is not a subgroup; this is how the four-element set in $S_3$ was dismissed. And if the count equals $|G|$, then $HK = G$, which is certainly a subgroup. When the count is a proper divisor of $|G|$, divisibility alone does not settle the question. Sometimes the other numbers do: if $|H \cap K| = |H|$, then $H$ lies in $K$ and $HK = K$. But in general they do not.
-
-::atom grp.cosets.false-product-size-divides-means-subgroup
-
-::atom grp.cosets.false-product-size-divides-means-subgroup.witness
+If the count does not give the whole group, it may still show that $HK$ is not a subgroup. But does it always decide?
 
 ::check check-08
 
-## 5. What the proof did not ask
+It does not. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
 
-We set out to count $HK$ and we have counted it. It is worth being exact about what the division by $|H \cap K|$ has been shown to count, because the formula suggests more than the proof said.
+## What to take with you
 
-In the proof the divisor counted names. Each slab $hK$ is named by exactly $|H \cap K|$ elements of $H$, the members of one coset of $H \cap K$ in $H$, and that is why there are $|H| / |H \cap K|$ slabs. So far the division is understood.
+- $HK$ is made of whole cosets of $K$. To find its size, count them, and ask which elements of $H$ name the same one.
+- What two subgroups have in common is what makes names coincide. The less they share, the more they produce.
+- The size can show that a set is not a subgroup, or that it is everything. In between, compare $HK$ with $KH$.
 
-The formula can also be read another way. There are $|H| \cdot |K|$ pairs $(h, k)$ and $|H| \cdot |K| / |H \cap K|$ elements of $HK$. So, for finite $H$ and $K$, an element of $HK$ is a product $hk$ in $|H \cap K|$ ways *on average*. An average settles little: six things can be sent onto three with $1$, $2$ and $3$ of them going to the three targets just as well as with $2$, $2$ and $2$. Is every element of $HK$ a product in exactly $|H \cap K|$ ways, the same number for each? The proof did not ask. It counted the names of slabs and never set two products $hk$ and $h'k'$ side by side. It also treated the two subgroups differently, cutting $HK$ into cosets of $K$ and counting them inside $H$, although the formula does not change when $H$ and $K$ are exchanged.
+The formula suggests more than we have proved. There are $|H| \cdot |K|$ pairs and $|H| \cdot |K| / |H \cap K|$ products, so on average each element of $HK$ is written in $|H \cap K|$ ways. Is it the same number for each? We counted names of slabs, and never compared two products.
 
-The answer is not far from what we already have, and it does not depend on anything being finite. That question, in how many ways an element of $HK$ can be written and why, is the subject of the development that follows this one.
-
-## Work
-
-The first problem is a computation in $D_4$ of the kind done in section 1. The second asks you to find the false step in an argument that would make every $HK$ a subgroup. The third uses the formula in $S_4$, where listing is no longer attractive. The fourth takes the proof of part 1 of the theorem apart and asks you to reassemble it. The last is a factorisation of $S_n$ to be proved.
+## Problems
 
 ::problem x.grp.cosets.product-of-subgroups.01
 
 ::problem x.grp.cosets.product-of-subgroups.08
 
 ::problem x.grp.cosets.product-of-subgroups.05
-
-::problem x.grp.cosets.product-of-subgroups.09
 
 ::problem x.grp.cosets.product-of-subgroups.14

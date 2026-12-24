@@ -22,7 +22,7 @@ body: |-
   $$F(\lambda p_\alpha+\mu v)=\lambda^2\mu\bigl(z-3\alpha^2y+g(p_\alpha)t\bigr)+\lambda\mu^2\bigl(-3\alpha y^2+t\,g_1(p_\alpha,v)\bigr)+\mu^3\bigl(-y^3+t\,g(v)\bigr).$$
   The first bracket is $0$ for $z=3\alpha^2y-g(p_\alpha)t$. Put this $z$ into the other two brackets. They become a form $B_\alpha(y,t)$ of degree $2$ and a form $C_\alpha(y,t)$ of degree $3$, whose coefficients are polynomials in $\alpha$. If both are $0$ at $(y,t)\ne(0,0)$, then $F$ is $0$ on the line through $[p_\alpha]$ and $[v]$. These points are different, because the first coordinate of $v$ is $0$ and $v\ne0$.
 
-  *Step 4.* Let $R(\alpha)$ be the resultant of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$. If the polynomial $R$ is not constant, $S$ contains a line. The resultant is the determinant of the matrix of size five whose rows are the coefficients of $y^2B_\alpha,ytB_\alpha,t^2B_\alpha,yC_\alpha,tC_\alpha$. It is $0$ exactly if $UB_\alpha+VC_\alpha=0$ for forms $U$ of degree $2$ and $V$ of degree $1$ that are not both $0$. As in [[ring.roots.resultant]] (a), this happens exactly if the two forms have a common linear factor or one of them is $0$, that is, if they have a common zero $(y,t)\ne(0,0)$. A polynomial that is not constant has a zero $\alpha\in K$. Use the third step.
+  *Step 4.* Let $R(\alpha)$ be the resultant of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$. If the polynomial $R$ is not constant, $S$ contains a line. The resultant is the determinant of the matrix of size five whose rows are the coefficients of $y^2B_\alpha,ytB_\alpha,t^2B_\alpha,yC_\alpha,tC_\alpha$. It is $0$ exactly if $UB_\alpha+VC_\alpha=0$ for forms $U$ of degree $2$ and $V$ of degree $1$ that are not both $0$. This happens exactly if the two forms have a common zero $(y,t)\ne(0,0)$. For suppose first that they have none. Then neither form is $0$, and they have no common linear factor. If $UB_\alpha+VC_\alpha=0$, then $B_\alpha$ divides $VC_\alpha$, so it divides $V$. As $V$ has the degree $1$, this gives $V=0$, and then $U=0$. Now let there be a common zero. If $B_\alpha=0$, take $V=0$ and any $U\ne0$. If $C_\alpha=0$, take $U=0$ and any $V\ne0$. Otherwise $B_\alpha=lB'$ and $C_\alpha=lC'$ with a linear form $l$, and $U=C'$, $V=-B'$ is a solution. This is [[ring.roots.resultant]] (a) for forms, where the first coefficients may be $0$. A polynomial that is not constant has a zero $\alpha\in K$. Use the third step.
 
   *Step 5.* The polynomial $R$ has the degree $27$ and the leading coefficient $1$. Let $\alpha\ne0$ and $\varepsilon=\frac1\alpha$. Put
   $$F_\varepsilon(x,y,z,t)=\varepsilon^{12}F(\alpha^3x,\alpha^4y,\alpha^6z,t)=x^2z-y^3+t\,g_\varepsilon(x,y,z,t).$$
@@ -44,8 +44,8 @@ requires:
   capability: apply
   reason: Use the tangent plane.
 - atom: ring.roots.resultant
-  capability: apply
-  reason: Eliminate an unknown with a determinant.
+  capability: read
+  reason: Know the same determinant for polynomials in one variable.
 parts:
 - id: idea
   title: The idea

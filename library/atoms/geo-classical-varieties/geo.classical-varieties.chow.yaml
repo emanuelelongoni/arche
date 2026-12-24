@@ -3,7 +3,8 @@ kind: statement
 cluster: geo-classical-varieties
 status: draft
 title: Conics through four points that touch a line
-gist: Exactly two conics pass through four points and touch a given line.
+gist: Exactly two conics pass through four points, no three on a line, and touch a given line that avoids the
+  points.
 body: |-
   Let $K$ be algebraically closed of characteristic $0$. A *conic* is a quadratic form $q\ne0$ in three variables up to a factor. It is *smooth* if its partial derivatives have no common zero except $0$. A conic $q$ *touches* a line $\ell\subset\mathbb P^2$ if $q$ is not $0$ on all of $\ell$ and has exactly one zero on $\ell$.
 
@@ -29,3 +30,7 @@ relations:
 - relation: uses
   target: geo.projective.quadrilateral
   reason: The three points in (b) are the diagonal points of the four points.
+- relation: same-idea-as
+  target: geo.plane-curves.nine-points
+  reason: The conics through the four common points of two conics, and the cubics through the nine different common
+    points of two cubics, are exactly the combinations of the two.

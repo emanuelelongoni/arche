@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the questions of the placement, library/placement/*.yaml. The form is in the README there.
+"""Check the questions of the placement, library/placement/*.yaml, and the steps from one reading further,
+library/placement/steps/*.yaml. The form is in the README there.
 
     python3 tools/placement.py            # errors, and the readings with fewer than two questions
 """
@@ -14,7 +15,7 @@ LOAD = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 ASKABLE = {"choice", "table", "number"}
 # Words of a question that speak of its own page.
 LEANS = re.compile(r"\b(above|earlier|in this section|this proof|the (first|second) proof|as stated|opening example)\b", re.I)
-SPEAKS_OF = {"permutations": re.compile(r"\\,\s*\d.*?\)|\b[SA]_\{?\d"), "determinants": re.compile(r"GL_")}
+SPEAKS_OF = {"permutations": re.compile(r"\\,\s*\d.*?\)|\b[SA]_\{?[1-9]"), "determinants": re.compile(r"GL_")}
 
 
 def load(path):
@@ -27,7 +28,7 @@ def plan(root):
     for f in sorted((root / "docs/proposals/levels/designs").glob("*.yaml")):
         for r in load(f)["readings"]:
             needs = [n if "/" in n else f"{f.stem}/{n}" for n in r.get("needs") or {}]
-            out[f"{f.stem}/{r['id']}"] = {"needs": needs, "exists": r.get("exists")}
+            out[f"{f.stem}/{r['id']}"] = {"needs": needs, "exists": r.get("exists"), "atoms": r.get("atoms") or []}
     return out
 
 
@@ -97,15 +98,75 @@ def check(root=ROOT):
     return errors, thin
 
 
+def linked(root, reading, atom):
+    """Whether a typed link or a reference joins the atom and a statement of the reading, in either direction."""
+    def ends(a):
+        path = next((root / "library/atoms").glob(f"*/{a}.yaml"), None)
+        y = load(path) if path else {}
+        return {r["target"] for r in y.get("relations") or []} | set(y.get("references") or [])
+    return bool(ends(atom) & set(reading["atoms"])) or any(atom in ends(a) for a in reading["atoms"])
+
+
+def shown(root, reading, atom):
+    """Whether the page of the reading, if it is written, names the atom."""
+    page = root / "library/developments" / f"{reading['exists']}.md"
+    return bool(reading["exists"]) and re.search(rf"(?<![\w.-]){re.escape(atom)}(?![\w-])", page.read_text()) is not None
+
+
+def check_steps(root=ROOT):
+    """The errors, and the steps that a page written since has made superfluous. The site leaves those out."""
+    errors, stale = [], []
+    readings, background = plan(root), set(load(root / "library/drills/background.yaml"))
+    for f in sorted((root / "library/placement/steps").glob("*.yaml")):
+        asked = load(root / "library/placement" / f.name)["readings"]
+        seen = set()
+        kinds = load(f)
+        for k in set(kinds) - {"deepen", "expand"}:
+            errors.append(f"steps/{f.name}: {k} is no kind of step")
+        for kind in ("deepen", "expand"):
+            for r, steps in kinds.get(kind, {}).items():
+                for n in [r, *(a for s in steps for a in s.get("after", []))]:
+                    if n not in asked:
+                        errors.append(f"{r}: {n} has no questions, so nobody can be known to have it")
+                for s in steps:
+                    to = s.get("to", "")
+                    if set(s) - {"to", "ask", "why", "in", "after", "needs"} or not s.get("why"):
+                        errors.append(f"{r}: the step to {to} has a to and a why, and at most ask, in, after and needs")
+                    if to in seen:
+                        errors.append(f"{r}: there are two steps to {to}")
+                    seen.add(to)
+                    if "/" in to:
+                        if not readings.get(to, {}).get("exists"):
+                            errors.append(f"{r}: {to} is not a written reading of the plan")
+                    elif not s.get("ask") or (kind == "expand") != ("in" in s):
+                        errors.append(f"{r}: the step to {to} needs its question, and a subject exactly when it leads to another")
+                    elif r in readings and shown(root, readings[r], to):
+                        stale.append(f"{r} to {to}")
+                    elif r in readings and not linked(root, readings[r], to):
+                        errors.append(f"{r}: no link of the library joins it and {to}")
+                    words = s.get("ask", "") + " " + s.get("why", "")
+                    if s.get("ask", "").count("$") % 2 or s.get("why", "").count("$") % 2:
+                        errors.append(f"{r}: odd number of dollar signs in the step to {to}")
+                    for b in set(s.get("needs", [])) - background:
+                        errors.append(f"{r}: {b} is not in background.yaml")
+                    if SPEAKS_OF["permutations"].search(words) and "permutations" not in s.get("needs", []):
+                        errors.append(f"{r}: the step to {to} speaks of permutations, which are not among its needs")
+    return errors, stale
+
+
 def main():
     errors, thin = check()
+    wrong, stale = check_steps()
+    errors += wrong
     for e in errors:
         print("error:", e)
     if thin:
         print("one question only:", ", ".join(thin))
+    if stale:
+        print("steps that the reading itself shows by now, left out by the site:", ", ".join(stale))
     if errors:
         raise SystemExit(f"{len(errors)} errors")
-    print("The questions of the placement are in order.")
+    print("The questions and the steps of the placement are in order.")
 
 
 if __name__ == "__main__":

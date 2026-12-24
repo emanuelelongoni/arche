@@ -1,0 +1,23 @@
+id: top.metrisation.polish
+kind: statement
+cluster: top-metrisation
+status: draft
+title: Which subspaces are complete in some metric
+gist: A subset of a complete separable space can be given a complete metric exactly when it is an intersection of
+  countably many open sets.
+body: |-
+  Let $X$ be a Polish space, which means a topological space with a countable dense subset whose topology comes from a complete metric. Let $Y\subseteq X$ with the subspace topology. The following are equivalent.
+
+  (a) $Y$ is a Polish space.
+
+  (b) There are open sets $G_1,G_2,\ldots$ in $X$ with $Y=\bigcap_nG_n$.
+
+  A set as in (b) is called a *$G_\delta$ set*. The empty set is allowed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.games.space
+  capability: read
+  reason: Know Polish spaces.

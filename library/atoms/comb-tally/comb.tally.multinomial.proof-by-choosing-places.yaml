@@ -14,7 +14,8 @@ body: |-
   *Step 1.* For $r\ge2$ we have $\binom n{k_1,\ldots,k_r}=\binom n{k_r}\binom{n-k_r}{k_1,\ldots,k_{r-1}}$. Send a word to the set of the $k_r$ places of the letter $r$. Every subset with $k_r$ elements occurs, because the other numbers add up to $n-k_r$. The fibre over a subset consists of the ways to fill the other $n-k_r$ places with the letters $1,\ldots,r-1$ in the prescribed numbers. Reading these places from left to right gives a word of length $n-k_r$. So all fibres have $\binom{n-k_r}{k_1,\ldots,k_{r-1}}$ elements.
 
   *Step 2.* The formula holds. Use induction on $r$. For $r=1$ there is one word, and $\frac{n!}{n!}=1$. For $r\ge2$ the first step and the induction give
-  $$\binom n{k_1,\ldots,k_r}=\frac{n!}{k_r!\,(n-k_r)!}\cdot\frac{(n-k_r)!}{k_1!\cdots k_{r-1}!}=\frac{n!}{k_1!\cdots k_r!}.\ \blacksquare$$
+  $$\binom n{k_1,\ldots,k_r}=\frac{n!}{k_r!\,(n-k_r)!}\cdot\frac{(n-k_r)!}{k_1!\cdots k_{r-1}!}=\frac{n!}{k_1!\cdots k_r!}.$$
+  So all factorials $(n-k_r)!$ that arise on the way have cancelled. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true

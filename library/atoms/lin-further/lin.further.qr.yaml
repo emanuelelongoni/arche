@@ -3,8 +3,8 @@ kind: statement
 cluster: lin-further
 status: draft
 title: The QR iteration
-gist: Split a matrix into an orthogonal and a triangular factor, multiply them in the other order, repeat, and the
-  eigenvalues appear on the diagonal.
+gist: Split a matrix into a unitary and a triangular factor, multiply them in the other order and repeat. If the
+  eigenvalues have different nonzero absolute values, the diagonal converges to them.
 body: |-
   Let $A$ be a complex $n\times n$ matrix with eigenvalues $|\lambda_1|>|\lambda_2|>\cdots>|\lambda_n|>0$. Every invertible complex matrix is in exactly one way a product $QR$ of a unitary matrix $Q$ and an upper triangular matrix $R$ with positive diagonal entries. Put $A_1=A$ and for $k\ge1$
   $$A_k=Q_kR_k,\qquad A_{k+1}=R_kQ_k$$

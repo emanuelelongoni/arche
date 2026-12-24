@@ -9,7 +9,7 @@ The 38 items of the list "atoms to write" (draft pull request 1169) under linear
 - **false-double-dual**: `lin.further.false-double-dual`. In fact evaluation fails to be an isomorphism for every infinite-dimensional space.
 - Schur's bound for commuting matrices: `lin.further.commuting-bound`.
 - The Jordan–Chevalley parts of an operator and of its exponential: `lin.further.exponential-parts`.
-- The QR iteration: `lin.further.qr`, with `lin.further.triangular-permutation` and the example `lin.further.eg-qr-two-by-two`. Corrected: the eigenvalues on the diagonal appear in the order of their absolute values only if leading blocks of an eigenvector matrix are invertible, and the entries above the diagonal need not converge.
+- The QR iteration: `lin.further.qr`, with `lin.further.triangular-permutation` and the example `lin.further.eg-qr-two-by-two`. Corrected: the eigenvalues on the diagonal appear in the order of their absolute values only if leading blocks of an eigenvector matrix are invertible, and the entries above the diagonal need not converge. Also no eigenvalue may be $0$, since the factors with positive diagonal exist only for invertible matrices.
 - A basis of a tensor product: `lin.multilinear.tensor-basis`. Corrected: $V^*\otimes W$ is the space of the maps of finite rank, and it is all of $\operatorname{Hom}(V,W)$ if one of the spaces has finite dimension.
 - Rank of tensors and Strassen: `lin.multilinear.eg-rank`.
 - Schur functors: `lin.multilinear.schur-functor`, `lin.multilinear.schur-dimension`, `lin.multilinear.eg-three-factors`.

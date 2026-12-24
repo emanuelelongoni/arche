@@ -12,11 +12,11 @@ body: |-
 
   The functionals $s$ and $b_i^*$, $i\in I$, are linearly independent. For let $cs+\sum_ic_ib_i^*=0$ with only finitely many $c_i\ne0$. Since $I$ is infinite, there is $k\in I$ with $c_k=0$. The value at $b_k$ is $c$, so $c=0$. The values at the other $b_i$ show that all $c_i=0$.
 
-  Extend these functionals to a basis of $V^*$. There is a linear map $\varphi:V^*\to K$ with $\varphi(s)=1$ and $\varphi(b_i^*)=0$ for all $i$. Suppose that $\varphi$ is the evaluation at some $v\in V$. Then $b_i^*(v)=0$ for all $i$. So $v=0$ and $\varphi=0$. But $\varphi(s)=1$. So $\varphi\in V^{**}$ is not an evaluation.
+  Extend these functionals to a basis of $V^*$. This is possible for every independent set: the union of a chain of independent sets that contain it is independent, since a relation involves only finitely many vectors. By Zorn's lemma [[grp.order.zorn]] there is a maximal one, and it is a basis by [[lin.coords.maximal]]. There is a linear map $\varphi:V^*\to K$ with $\varphi(s)=1$ and $\varphi(b_i^*)=0$ for all $i$. Suppose that $\varphi$ is the evaluation at some $v\in V$. Then $b_i^*(v)=0$ for all $i$. So $v=0$ and $\varphi=0$. But $\varphi(s)=1$. So $\varphi\in V^{**}$ is not an evaluation.
 
   *Sometimes there is no isomorphism at all*
 
-  Let $K=\mathbb Q$ and $I=\mathbb N$. Each vector of $V$ is given by finitely many rational coefficients. So $V$ is countable, because by [[set.size.square]] the finite lists of elements of a countable set form a countable set. On the other hand $V^*$ contains the infinitely many independent functionals $b_i^*$. Extend them to a basis of $V^*$. For each set $S\subseteq\mathbb N$ there is a linear map $\varphi_S:V^*\to\mathbb Q$ with $\varphi_S(b_i^*)=1$ for $i\in S$ and $\varphi_S(b_i^*)=0$ for $i\notin S$. Different sets give different maps, and there are uncountably many sets. So $V^{**}$ is uncountable, and there is not even a bijection between $V$ and $V^{**}$.
+  Let $K=\mathbb Q$ and $I=\mathbb N$. Each vector of $V$ is given by the finite set of all pairs $(i,c)$ of an index $i$ and its coefficient $c\ne0$. By [[set.size.square]] the set $\mathbb N\times\mathbb Q$ is countable, and so is the set of its finite subsets. So $V$ is countable. On the other hand $V^*$ contains the infinitely many independent functionals $b_i^*$. Extend them to a basis of $V^*$ in the same way. For each set $S\subseteq\mathbb N$ there is a linear map $\varphi_S:V^*\to\mathbb Q$ with $\varphi_S(b_i^*)=1$ for $i\in S$ and $\varphi_S(b_i^*)=0$ for $i\notin S$. Different sets give different maps, and there are uncountably many sets. So $V^{**}$ is uncountable, and there is not even a bijection between $V$ and $V^{**}$.
 
   *What is true*
 
@@ -33,6 +33,9 @@ requires:
 - atom: lin.coords.maximal
   capability: apply
   reason: Extend an independent set of functionals to a basis of the dual space.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal independent set that contains a given one.
 - atom: lin.maps.extension
   capability: apply
   reason: Prescribe the values of a functional on a basis of the dual space.

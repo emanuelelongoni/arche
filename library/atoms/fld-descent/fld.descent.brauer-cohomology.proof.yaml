@@ -16,7 +16,7 @@ body: |-
   $$U_\sigma(x\otimes a)=\sigma(x)\otimes u_{\bar\sigma}a.$$
   This is well defined: for $l\in L$ the elements $xl\otimes a$ and $x\otimes la$ are sent to $\sigma(x)\bar\sigma(l)\otimes u_{\bar\sigma}a$ and $\sigma(x)\otimes u_{\bar\sigma}la=\sigma(x)\otimes\bar\sigma(l)u_{\bar\sigma}a$, which are equal. It commutes with the action of $A$. We have $U_\sigma y=\sigma(y)U_\sigma$ for $y\in L'$, and $U_\sigma U_\tau=c_{\bar\sigma,\bar\tau}U_{\sigma\tau}=c'(\sigma,\tau)U_{\sigma\tau}$. So there is a homomorphism $A_{c'}\to B$ of algebras over $K$. As $A_{c'}$ is simple, it is injective. Both sides have the dimension $(nm)^2=m^2n^2$. So $A_{c'}\cong M_m(A_c)$.
 
-  *Step 2.* Every continuous cocycle of degree $2$ comes from a factor set of some finite Galois extension $L/K$ in $K_s$. Let the cocycle $f$ depend only on the restrictions to $L_1$. Then it has finitely many values. They lie in a finite separable extension of $K$. By [[fld.galois.equivalent]] there is a finite Galois extension $L\subseteq K_s$ of $K$ that contains $L_1$ and all values. Each automorphism of $L$ over $K$ is the restriction of an element of $\Gamma$. So $f$ defines a factor set of $L$. In the same way each continuous map $b:\Gamma\to K_s^\times$ comes from a map $\operatorname{Gal}(L/K)\to L^\times$ for some $L$.
+  *Step 2.* Every continuous cocycle of degree $2$ comes from a factor set of some finite Galois extension $L/K$ in $K_s$. Let the cocycle $f$ depend only on the restrictions to $L_1$. Then it has finitely many values. By part (a) of [[fld.infinite-galois.layers]] there is a finite Galois extension $L\subseteq K_s$ of $K$ that contains $L_1$ and all values. Each automorphism of $L$ over $K$ is the restriction of an element of $\Gamma$, by part (c) of the same theorem. So $f$ defines a factor set of $L$. In the same way each continuous map $b:\Gamma\to K_s^\times$ comes from a map $\operatorname{Gal}(L/K)\to L^\times$ for some $L$.
 
   *Step 3.* Part (b) holds. Send $f$ to the class of $A_c$, where $c$ is the factor set of some $L$ from the second step. For another choice $L_2$ take a finite Galois extension $L'$ that contains both. By the first step the classes for $L$, $L'$ and $L_2$ agree. If $f$ and $g$ differ by the coboundary of a continuous $b$, choose $L$ such that $f$, $g$ and $b$ come from $L$. By [[ring.simple-algebras.crossed]] the algebras are isomorphic. So there is a map $H^2(\Gamma,K_s^\times)\to\operatorname{Br}(K)$. It is a homomorphism by part (c) of the same theorem, applied to an $L$ that serves for both factors. If the image of $f$ is $1$, then $A_c\cong M_n(K)=A_1$ for dimensional reasons, so $c$ is a coboundary. Finally each central simple algebra is split by a finite Galois extension [[ring.simple-algebras.splitting]], and so its class is that of a crossed product. $\blacksquare$
 
@@ -35,9 +35,9 @@ requires:
 - atom: ring.simple-algebras.splitting
   capability: apply
   reason: Find a finite Galois extension that splits a given algebra.
-- atom: fld.galois.equivalent
+- atom: fld.infinite-galois.layers
   capability: apply
-  reason: Embed a finite separable extension into a finite Galois extension.
+  reason: Find finite Galois extensions inside the separable closure and extend their automorphisms.
 parts:
 - id: idea
   title: The idea

@@ -14,9 +14,9 @@ body: |-
 
   Let $f=x^3-tx^2-(t+3)x-1$. A computation gives the discriminant
   $$(t^2+3t+9)^2.$$
-  Over $\mathbb Q(t)$ the group is cyclic of order $3$. For a root in $\mathbb Q(t)$ would be an element of $\mathbb Q[t]$ that divides $1$, so a constant $c$. But the coefficient of $t$ in $f(c)$ is $-c^2-c$ and the other one is $c^3-3c-1$, and they are not both $0$. So $f$ is irreducible, and its discriminant is a square.
+  Over $\mathbb Q(t)$ the group is cyclic of order $3$. For a root in $\mathbb Q(t)$ would be an element of $\mathbb Q[t]$ that divides $1$, so a constant $c$. But the coefficient of $t$ in $f(c)$ is $-c^2-c$ and the other one is $c^3-3c-1$, and they are not both $0$. So $f$ is irreducible, and its discriminant is a square different from $0$. Use [[fld.galois.cubic]].
 
-  For an integer $a$ a rational root of $f(a,x)$ would be an integer that divides $1$. But $f(a,1)=-2a-3\ne0$, since $2a$ is even, and $f(a,-1)=1$. So $f(a,x)$ is irreducible over $\mathbb Q$ for every integer $a$. Its group permutes the three roots transitively, and all its elements are even, because the discriminant is a square, and it is not $0$. So the group is cyclic of order $3$, for every integer $a$. There are no exceptions among the integers. For $a=0$ the polynomial is $x^3-3x-1$ with the discriminant $81$.
+  For an integer $a$ a rational root of $f(a,x)$ would be an integer that divides $1$. But $f(a,1)=-2a-3\ne0$, since $2a$ is even, and $f(a,-1)=1$. So $f(a,x)$ is irreducible over $\mathbb Q$ for every integer $a$. The discriminant is a square different from $0$. So by [[fld.galois.cubic]] the group is cyclic of order $3$, for every integer $a$. There are no exceptions among the integers. For $a=0$ the polynomial is $x^3-3x-1$ with the discriminant $81$.
 
   *Rational values*
 
@@ -35,7 +35,7 @@ requires:
 - atom: fld.parameter.hilbert
   capability: apply
   reason: Compare the exceptions with the bound of the theorem.
-- atom: ring.roots.discriminant
+- atom: fld.galois.cubic
   capability: apply
   reason: Decide with the discriminant whether the group of a cubic is cyclic.
 parts:

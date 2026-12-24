@@ -4,17 +4,17 @@ cluster: fld-parameters
 status: draft
 title: From radicals in a field to radicals of functions
 gist: A solution by radicals would hold as an identity of polynomials, and so for all values of the coefficients
-  and all choices of the roots.
+  at which no denominator vanishes and for all choices of the roots.
 body: |-
   *The idea*
 
-  A root in a radical extension is an expression in root signs. If the expression is written with care, one may put numbers for the variables and choose the roots in any way. This is a formula of the kind that loops of coefficients exclude.
+  A root in a radical extension is an expression in root signs. If the expression is written with care, one may put numbers for the variables, as long as no denominator vanishes, and choose the roots in any way. This is a formula of the kind that loops of coefficients exclude.
 
   *The argument*
 
   Suppose that a root of $f$ lies in a field $K_m\supseteq\cdots\supseteq K_0=K$ with $K_i=K_{i-1}(b_i)$ and $b_i^{q_i}\in K_{i-1}$.
 
-  *Step 1.* We may assume that $q_i$ is prime and $[K_i:K_{i-1}]=q_i$ for all $i$. A root of order $q=q'q''$ can be adjoined in two steps, first $b^{q''}$ and then $b$. So let $q=q_i$ be prime, $b=b_i$ and $c=b^q$. If $X^q-c$ is irreducible over $K_{i-1}$, the degree is $q$. Otherwise let $u$ be a factor over $K_{i-1}$ of a degree $k$ with $0<k<q$. The roots of $X^q-c$ are $\omega b$ with $\omega^q=1$, and $\omega\in\mathbb C$. So the constant coefficient of $u$ is $\pm\omega b^k$ for such an $\omega$, and $b^k\in K_{i-1}$. As $k$ and $q$ are coprime, $b$ is a product of powers of $b^k$ and $b^q$, or it is $0$. So $b\in K_{i-1}$, and the step can be left out.
+  *Step 1.* We may assume that $q_i$ is prime and $[K_i:K_{i-1}]=q_i$ for all $i$. A root of order $q=q'q''$ can be adjoined in two steps, first $b^{q''}$ and then $b$. So let $q=q_i$ be prime, $b=b_i$ and $c=b^q$. If $X^q-c$ is irreducible over $K_{i-1}$, the degree is $q$. Otherwise let $u$ be a factor with leading coefficient $1$ over $K_{i-1}$ of a degree $k$ with $0<k<q$. The roots of $X^q-c$ are $\omega b$ with $\omega^q=1$, and $\omega\in\mathbb C$. So the constant coefficient of $u$ is $\pm\omega b^k$ for such an $\omega$, and $b^k\in K_{i-1}$. As $k$ and $q$ are coprime, $b$ is a product of powers of $b^k$ and $b^q$, or it is $0$. So $b\in K_{i-1}$, and the step can be left out.
 
   *Step 2.* There are polynomials $C_i\in K[R_1,\ldots,R_{i-1}]$ for $1\le i\le m$ and $H,S_1,\ldots,S_m\in K[R_1,\ldots,R_m]$ with
   $$f(H)=\sum_{i=1}^mS_i\cdot(R_i^{q_i}-C_i).$$

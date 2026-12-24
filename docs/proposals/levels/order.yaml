@@ -788,8 +788,12 @@ canonical/which-operators-have-square-roots:
 several/what-commuting-operators-share:
   spectral/what-adjoint-operator: lin.spectral.commuting uses lin.spectral.self-adjoint-real, and 1 more
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
+several/how-large-can-commuting-family:
+  adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  rank/how-rank-seen-without-choosing: lin.further.commuting-bound uses lin.rank.extension-field
+  several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
-  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels
+  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels, and 1 more
 exponential/what-powers-matrix-long-run:
   canonical/how-factors-polynomial-split-space: ana.ode.stability uses lin.operator.jordan-chevalley
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
@@ -836,7 +840,7 @@ quadratic/what-signs-real-form-mean:
 quadratic/what-forms-over-finite-field:
   quadratic/how-form-made-diagonal: lin.forms.finite-classification uses lin.forms.orthogonal-split, and 1 more
 witt/when-may-part-cancelled:
-  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 3 more
+  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 5 more
 symplectic/why-there-only-even-dimensions:
   quadratic/how-form-made-diagonal: lin.forms.alternating uses lin.forms.orthogonal-split
 symplectic/what-symplectic-matrices-preserve:
@@ -854,8 +858,13 @@ grassmann/what-product-vectors-remember:
 grassmann/how-many-lines-meet-four:
   grassmann/what-product-vectors-remember: geo.classical-varieties.four-lines uses geo.varieties.grassmannian
 tensor-symmetry/what-permutations-factors-see:
-  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke
+  characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
+  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
+  invariant/when-there-basis-eigenvectors: lin.multilinear.schur-dimension uses lin.charpoly.triangular
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
+  symmetric-reps/how-their-characters-computed: lin.multilinear.schur-dimension uses grp.symmetric.frobenius
+  symmetric-reps/where-irreducible-ones-live: lin.multilinear.schur-dimension uses grp.symmetric.classification
+  tableaux/how-many-tableaux-there: lin.multilinear.schur-dimension uses comb.tableaux.jacobi-trudi
 inequalities/what-certifies-there-none:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 inequalities/what-best-value-linear-function:
@@ -872,6 +881,8 @@ numerics/how-errors-enlarged:
   svd/which-axes-map-prefer: ana.approx.condition uses lin.svd.existence
 numerics/how-can-eigenvalues-found-at:
   exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
+  invariant/when-there-basis-eigenvectors: lin.further.qr uses lin.operator.diagonalisable
+  nearest/how-shadow-vector-computed: lin.further.qr uses lin.spectral.orthonormal-basis
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev

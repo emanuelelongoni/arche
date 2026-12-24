@@ -1,0 +1,81 @@
+id: ring.lie-structure.roots.proof
+kind: proof
+cluster: ring-lie-structure
+status: draft
+title: Many copies of sl₂
+gist: Each root gives a copy of sl₂, and its representations on the whole algebra force every condition of a root
+  system.
+body: |-
+  *The argument*
+
+  *Step 1.* A toral subalgebra $H$ is commutative, and $H\ne0$ if it is a largest one. Let $y\in H$. The map $\operatorname{ad}y$ is diagonalisable on $H$. Suppose $[y,x]=ax$ with $x\in H$, $x\ne0$ and $a\ne0$. Write $y$ as a sum of eigenvectors of $\operatorname{ad}x$ on $H$. Then $[x,y]$ is a sum of eigenvectors for eigenvalues different from $0$. But $[x,y]=-ax$ is an eigenvector of $\operatorname{ad}x$ for $0$, and it is not $0$. This is a contradiction, so $\operatorname{ad}y=0$ on $H$. If $L$ had no semisimple element except $0$, then by [[ring.lie-structure.jordan]] all $\operatorname{ad}x$ would be nilpotent, and $L$ would be nilpotent by Engel's theorem. This is impossible for a semisimple $L\ne0$. A semisimple element spans a toral subalgebra. So a largest one is not $0$.
+
+  *Step 2.* $L$ is the direct sum of all $L_\alpha$, and $L_0=H$. The commuting diagonalisable maps $\operatorname{ad}h$, $h\in H$, have a common basis of eigenvectors. This is the first assertion. By the Jacobi identity $[L_\alpha,L_\beta]\subseteq L_{\alpha+\beta}$. So for $\alpha+\beta\ne0$, $x\in L_\alpha$, $y\in L_\beta$ the map $\operatorname{ad}x\operatorname{ad}y$ moves each $L_\gamma$ to $L_{\gamma+\alpha+\beta}$. It is nilpotent, and $\kappa(x,y)=0$. Hence $\kappa$ pairs $L_\alpha$ with $L_{-\alpha}$ without degeneration, and it is nondegenerate on $C=L_0$, the centraliser of $H$. We show $C=H$ in six parts.
+
+  1. If $x\in C$, its parts $s$ and $n$ lie in $C$. This is the last assertion of [[ring.lie-structure.jordan]] for $y\in H$.
+  2. A semisimple $s\in C$ lies in $H$, since $H+\mathbb Cs$ is toral: its elements are sums of commuting semisimple elements.
+  3. $\kappa$ is nondegenerate on $H$. Let $h\in H$ with $\kappa(h,H)=0$. For a nilpotent $n\in C$ the map $\operatorname{ad}h\operatorname{ad}n$ is nilpotent, since the factors commute. So $\kappa(h,n)=0$. By 1 and 2 we get $\kappa(h,C)=0$, so $h=0$.
+  4. $C$ is nilpotent. For $x=s+n\in C$ the part $s\in H$ acts as $0$ on $C$. So $\operatorname{ad}x=\operatorname{ad}n$ is nilpotent on $C$, and Engel's theorem applies.
+  5. $C$ is commutative. First $\kappa(H,[C,C])=\kappa([H,C],C)=0$, so $H\cap[C,C]=0$ by 3. Suppose $[C,C]\ne0$. The algebra $C$ acts on $[C,C]$ by nilpotent maps. By Engel's theorem there is $z\ne0$ in $[C,C]$ with $[C,z]=0$. If $z$ were semisimple, it would lie in $H\cap[C,C]$. So its nilpotent part $n\in C$ is not $0$. By [[ring.lie-structure.jordan]] also $[C,n]=0$. So $\operatorname{ad}n$ commutes with $\operatorname{ad}c$ for $c\in C$, the product is nilpotent, and $\kappa(n,C)=0$. This contradicts the nondegeneracy on $C$.
+  6. $C=H$. Let $n\in C$ be nilpotent. As $C$ is commutative, $\kappa(n,C)=0$ as in 5, so $n=0$. So every element of $C$ is semisimple and lies in $H$ by 2.
+
+  This proves (a).
+
+  *Step 3.* For $\alpha\in\Phi$ we have $-\alpha\in\Phi$ and $\alpha(t_\alpha)\ne0$, and each $e\ne0$ in $L_\alpha$ lies in a copy of $\mathfrak{sl}_2$ as in (b). The first assertion holds since $\kappa$ pairs $L_\alpha$ with $L_{-\alpha}$. For $x\in L_\alpha$, $y\in L_{-\alpha}$ and $h\in H$ we have $\kappa(h,[x,y])=\kappa([h,x],y)=\alpha(h)\kappa(x,y)$. So $[x,y]=\kappa(x,y)t_\alpha$. Let $e\ne0$ in $L_\alpha$ and choose $y$ with $\kappa(e,y)=1$, so $[e,y]=t_\alpha$. If $\alpha(t_\alpha)=0$, then $e,y,t_\alpha$ span a solvable algebra, and $t_\alpha$ is a commutator in it. By Lie's theorem it acts on $L$ by upper triangular matrices in a suitable basis, and a commutator has zeros on the diagonal. So $\operatorname{ad}t_\alpha$ is nilpotent and diagonalisable, hence $0$, and $t_\alpha=0$. This contradicts $\alpha\ne0$. Now let $f=2y/\alpha(t_\alpha)$. Then $[e,f]=h_\alpha$, $[h_\alpha,e]=\alpha(h_\alpha)e=2e$ and $[h_\alpha,f]=-2f$.
+
+  *Step 4.* $\dim L_\alpha=1$, and the only multiples of $\alpha$ in $\Phi$ are $\pm\alpha$. Let $S$ be the span of $e,h_\alpha,f$ as in Step 3, and let $M=H\oplus\bigoplus_{c\ne0}L_{c\alpha}$. This is a representation of $S$. The eigenvalue of $h_\alpha$ on $L_{c\alpha}$ is $2c$, so $2c$ is an integer. The eigenspace for $0$ is $H$. In a sum of ladders the ladders with even eigenvalues are counted by the dimension of the eigenspace for $0$. So there are $\dim H$ of them. The kernel of $\alpha$ in $H$ gives $\dim H-1$ ladders of dimension one, and $S$ is another one. So these are all. Hence the even eigenvalues in $M$ are only $0,\pm2$, and the eigenspaces for $\pm2$ have the dimension $1$. In particular $\dim L_\alpha=1$, and $2\alpha\notin\Phi$. This holds for every root. So $\frac12\alpha\notin\Phi$, since otherwise twice this root would be a root. So $1$ is not an eigenvalue in $M$. A ladder with odd eigenvalues contains the eigenvalue $1$. So there are none, and $M=H\oplus L_\alpha\oplus L_{-\alpha}$.
+
+  *Step 5.* The assertions of (c) hold. For $\beta=\pm\alpha$ the first two are clear. Let $\beta\neq\pm\alpha$. The sum $\bigoplus_{k\in\mathbb Z}L_{\beta+k\alpha}$ is a representation of $S$ in which $h_\alpha$ has the eigenvalues $\beta(h_\alpha)+2k$, each with multiplicity at most $1$. Here $\beta+k\alpha\ne0$ by Step 4. So $w=\beta(h_\alpha)$ is an integer, and all eigenvalues have the same parity. A sum of two or more ladders of the same parity would have an eigenvalue $0$ or $1$ with multiplicity at least $2$. So it is a single ladder. With $w$ also $-w$ is an eigenvalue, that is, $\beta-w\alpha\in\Phi$. If $\alpha+\beta\in\Phi$, then $e$ maps the eigenspace $L_\beta$ of the ladder onto the next one, $L_{\alpha+\beta}$. The last assertion for $\beta=\pm\alpha$ does not occur, since $2\alpha$ and $0$ are not in $\Phi$.
+
+  *Step 6.* The real span $E$ of $\Phi$ has the properties in (d). The roots span $H^*$ over $\mathbb C$: otherwise there is $h\ne0$ in $H$ with $\alpha(h)=0$ for all roots, so $h$ commutes with $L$, and $\kappa(h,L)=0$. By computing traces on $L=\bigoplus L_\gamma$ we get
+  $$(\lambda,\mu)=\kappa(t_\lambda,t_\mu)=\sum_{\gamma\in\Phi}\gamma(t_\lambda)\gamma(t_\mu)=\sum_{\gamma\in\Phi}(\gamma,\lambda)(\gamma,\mu).$$
+  For $\alpha,\beta\in\Phi$ we have $\beta(h_\alpha)=2(\beta,\alpha)/(\alpha,\alpha)$, an integer. Put $\lambda=\mu=\alpha$ and divide by $(\alpha,\alpha)^2$. Then $1/(\alpha,\alpha)=\sum_\gamma\bigl(\tfrac12\gamma(h_\alpha)\bigr)^2$ is a positive rational number. So all $(\beta,\alpha)$ are rational, and the form is real on $E$. For $\lambda\in E$ we have $(\lambda,\lambda)=\sum_\gamma(\gamma,\lambda)^2\ge0$, and it is $0$ only if all $(\gamma,\lambda)=0$, so $\lambda=0$. Choose roots $\alpha_1,\ldots,\alpha_r$ that form a basis of $H^*$ over $\mathbb C$. For a root $\beta=\sum c_i\alpha_i$ the numbers $c_i$ solve the equations $(\beta,\alpha_j)=\sum_ic_i(\alpha_i,\alpha_j)$. These have rational coefficients and a determinant different from $0$. So the $c_i$ are rational, and the $\alpha_i$ are a basis of $E$ over $\mathbb R$. By (c) the set $\Phi$ satisfies the three conditions of a root system. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: ring.lie-structure.roots
+requires:
+- atom: ring.lie-structure.jordan
+  capability: apply
+  reason: The parts of an element of the centraliser of H lie in this centraliser.
+- atom: ring.lie.engel
+  capability: apply
+  reason: It turns nilpotency of single elements into nilpotency of an algebra and gives a common vector that is
+    killed.
+- atom: ring.lie.lie
+  capability: apply
+  reason: Commutators in a solvable algebra act nilpotently, which excludes a root with length zero.
+- atom: ring.lie.semisimple
+  capability: apply
+  reason: Nondegeneracy of the Killing form and the absence of a centre are used throughout.
+- atom: ring.lie.sl2-reducible
+  capability: apply
+  reason: The algebra is a sum of ladders for each of the copies, and the ladders are counted by their middle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A toral subalgebra $H$ is commutative, and $H\ne0$ if it is a largest one.
+- id: s2
+  output: $L$ is the direct sum of all $L_\alpha$, and $L_0=H$.
+- id: s3
+  output: For $\alpha\in\Phi$ we have $-\alpha\in\Phi$ and $\alpha(t_\alpha)\ne0$, and each $e\ne0$ in $L_\alpha$
+    lies in a copy of $\mathfrak{sl}_2$ as in (b).
+- id: s4
+  output: $\dim L_\alpha=1$, and the only multiples of $\alpha$ in $\Phi$ are $\pm\alpha$.
+- id: s5
+  output: The assertions of (c) hold.
+- id: s6
+  output: The real span $E$ of $\Phi$ has the properties in (d).
+hypotheses:
+- hypothesis: $L$ is semisimple and different from zero
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $H$ is a largest toral subalgebra
+  used_in:
+  - s2

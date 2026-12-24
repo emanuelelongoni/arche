@@ -13,7 +13,7 @@ body: |-
 
   The first vote changes the result if and only if the other two votes are different. This has the probability $\frac12$. The formula gives the same: two of the sets with nonzero coefficient contain $1$, so $\operatorname{Inf}_1(f)=\frac14+\frac14=\frac12$. The total influence is $\frac32$.
 
-  Suppose now that each vote is counted wrongly with probability $\delta$, independently of the others. With $\rho=1-2\delta$ we get by [[comb.boolean.noise]]
+  Suppose now that the three votes are independent and each of them is $1$ or $-1$ with probability $\frac12$. Each vote is counted wrongly with probability $\delta$, independently of the votes and of the other errors. With $\rho=1-2\delta$ we get by [[comb.boolean.noise]]
   $$P(\text{the result changes})=\tfrac12\bigl(1-\tfrac34\rho-\tfrac14\rho^3\bigr).$$
   For $\delta=0.1$ we have $\rho=0.8$, and the probability is $\frac12(1-0.6-0.128)=0.136$. If a single voter decided, the result would change with probability $0.1$.
 source:

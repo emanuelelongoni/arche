@@ -1,0 +1,57 @@
+id: top.dynamics.kneading.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The order is turned over on the falling side
+gist: Both points are on the same side until their itineraries differ, and the map reverses their order each time
+  they are on the right.
+body: |-
+  *The idea*
+
+  As long as two points lie on the same side of $\frac12$, the map keeps their order on the left and reverses it on the right. When they are first on different sides, the order of the symbols says which one is larger.
+
+  *The argument*
+
+  *Step 1.* Let $x<y$ and let $\iota(x)$ and $\iota(y)$ agree at the places $0,\ldots,k-1$; then $q^k(x)\ne q^k(y)$, and $q^k(x)<q^k(y)$ if the number of $R$ among these places is even, and $q^k(x)>q^k(y)$ if it is odd. Use induction on $k$. For $k=0$ this is $x<y$. Let it hold for $k$, and let $s_k$ be the common symbol. It is not $C$: otherwise $q^k(x)=q^k(y)=\frac12$. So $q^k(x)$ and $q^k(y)$ lie in the same half, where $q$ is strictly monotone. On the left half $q$ keeps the order, and the number of $R$ does not change. On the right half it reverses the order, and the number of $R$ grows by one.
+
+  *Step 2.* Part (a) holds. If $\iota(x)=\iota(y)$ there is nothing to prove. Otherwise let $k$ be the first place where they differ. By the first step, if the number of $R$ before $k$ is even, then $q^k(x)<q^k(y)$, and the symbol of $q^k(x)$ is at most that of $q^k(y)$, since the symbols are $L,C,R$ from left to right. As they differ, it is smaller, and $\iota(x)<\iota(y)$. If the number is odd, everything is reversed.
+
+  *Step 3.* Part (b) holds. Let $s_{n-1}\ne C$. We have $\sigma^n\iota(x)=\iota(q^n(x))$, and $q^n(x)=q(z)$ with $z=q^{n-1}(x)$. The largest value of $q$ is $q(\frac12)$, so $q(z)\le q(\frac12)$. By (a) $\iota(q(z))\le\iota(q(\frac12))=\kappa(q)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: top.dynamics.kneading
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x<y$ and let $\iota(x)$ and $\iota(y)$ agree at the places $0,\ldots,k-1$; then $q^k(x)\ne q^k(y)$,
+    and $q^k(x)<q^k(y)$ if the number of $R$ among these places is even, and $q^k(x)>q^k(y)$ if it is odd.
+  title: The first difference ;
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s2
+hypotheses:
+- hypothesis: q rises on the left half and falls on the right half
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/Kneading.lean
+  declaration: Arche.Lessons.DynamicsTwo.Kneading.certificate
+  scope: 'q : ℝ → ℝ maps [0,1] into itself, strictly increasing on [0,1/2], strictly decreasing on [1/2,1] (continuity
+    is a hypothesis and is not used); itineraries are sequences of L, C, R and the signed order is defined at the
+    first difference by the parity of the number of R. Step 1 by induction on k, step 2 at the first difference,
+    step 3 through σⁿι(x) = ι(qⁿx) and q(z) ≤ q(1/2). Part (b) is stated with the hypothesis s_{n-1} ≠ C, which
+    the proof does not use.'

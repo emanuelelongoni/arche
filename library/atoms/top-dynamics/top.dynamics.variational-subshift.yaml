@@ -1,0 +1,24 @@
+id: top.dynamics.variational-subshift
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Measures on a subshift see no more entropy than the words
+gist: For a subshift the entropy of every invariant measure is at most the growth rate of the number of words, with
+  equality for the full shift and the uniform measure.
+body: |-
+  Let $X\subseteq\{1,\ldots,k\}^{\mathbb N}$ be a nonempty closed set with $\sigma(X)\subseteq X$, where $\sigma$ removes the first member, and let $w_n$ be the number of words of length $n$ that occur as the first $n$ members of sequences in $X$. Let $\mu$ be a probability measure on the Borel sets of $X$ with $\mu(\sigma^{-1}B)=\mu(B)$. Here the entropy $h_\mu(\sigma)$ of [[ana.ergodic.entropy]] is computed with the natural logarithm, so that it can be compared with the topological entropy.
+
+  (a) $h_\mu(\sigma)\le\lim_{n\to\infty}\frac1n\ln w_n=h(\sigma)$.
+
+  (b) For $X=\{1,\ldots,k\}^{\mathbb N}$ and the product measure with the probability $\frac1k$ for each symbol both sides are $\ln k$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.entropy
+  capability: apply
+  reason: Compute the topological entropy of a subshift from the number of words.
+- atom: ana.ergodic.entropy
+  capability: apply
+  reason: Compute the entropy of a measure from one observation that generates.

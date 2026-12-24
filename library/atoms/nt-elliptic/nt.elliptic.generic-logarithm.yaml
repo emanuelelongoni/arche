@@ -1,0 +1,32 @@
+id: nt.elliptic.generic-logarithm
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Undoing a power without looking at the names
+gist: Whoever may only add elements and compare the results needs about the square root of the order to find an
+  unknown multiple.
+body: |-
+  Let $p$ be a prime, and let $N$ be a set with $p$ elements, the *names*. A *generic method* tries to find a number $x\in\mathbb Z/p$ under the following rules. A bijection $\sigma:\mathbb Z/p\to N$ is hidden from it. At the beginning it is given $\sigma(1)$ and $\sigma(x)$. In each step it names two of the names $\sigma(u)$ and $\sigma(v)$ that it has already got, and receives $\sigma(u+v)$ or $\sigma(u-v)$, as it wishes. What it asks may depend on all names seen so far and on random bits of its own. After $m$ steps it gives a number $y\in\mathbb Z/p$ as its answer.
+
+  (Shoup; an earlier form is due to Nechaev) Let $x$ and $\sigma$ be independent and uniformly distributed. Then for every generic method
+  $$P(y=x)\le\frac{(m+1)(m+2)}{2p}+\frac1p.$$
+
+  So a method that succeeds with a probability of at least $\frac12$ needs at least $\sqrt{p-2}-2$ steps.
+
+  *What this means for a cyclic group*
+
+  Let $C$ be a cyclic group of order $p$ with a generator $G$, written additively. To find $x$ from $xG$ by a method that uses only the addition and the equality of elements is the problem above, with $\sigma(u)=uG$ and a random choice of the names. The method of "small and large steps" of Shanks finds $x$ with about $2\sqrt p$ additions and a table: write $x=i\,s-j$ with $s=\lceil\sqrt p\rceil$, $0\le j<s$ and $1\le i\le s+1$, and look for a common element of the lists $xG+jG$ and $i(sG)$. So up to a constant factor this is the best generic method. The theorem says nothing about methods that use how the elements are written. For the groups of most elliptic curves no such method is known that is better.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.root-bound
+  capability: read
+  reason: Know that an equation of degree one has at most one solution modulo a prime.
+- atom: prob.finite.space
+  capability: read
+  reason: Know probabilities on a finite set.
+parts:
+- id: what-this-means-for-a-cyclic-group
+  title: What this means for a cyclic group

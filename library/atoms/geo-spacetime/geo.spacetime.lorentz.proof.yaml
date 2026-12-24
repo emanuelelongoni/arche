@@ -1,0 +1,111 @@
+id: geo.spacetime.lorentz.proof
+kind: proof
+cluster: geo-spacetime
+status: draft
+title: Four numbers as a Hermitian matrix
+gist: The form is the determinant of a Hermitian matrix, and every element of the main piece is a turn, a boost
+  and another turn.
+body: |-
+  *The idea*
+
+  The matrices $H(v)$ are exactly the Hermitian matrices of size two, and $\det H(v)=t^2-z^2-x^2-y^2=\langle v,v\rangle$. The rule $H\mapsto SHS^*$ keeps Hermitian matrices and their determinants. So it gives elements of the Lorentz group. To see that nothing in $\mathcal L_0$ is missed, one writes each element as a product of simple ones.
+
+  *The argument*
+
+  Let $\eta$ be the diagonal matrix with the entries $1,-1,-1,-1$. Then $A\in\mathcal L$ means $A^T\eta A=\eta$. A *turn* is an element of $\mathcal L$ that fixes $e_0$ and acts on the space of the vectors $(0,x,y,z)$ as a rotation. The *boost* $B_u$ with $u\in\mathbb R$ fixes $x$ and $y$ and maps $t+z$ to $e^u(t+z)$ and $t-z$ to $e^{-u}(t-z)$. It is in $\mathcal L$ because $t^2-z^2=(t+z)(t-z)$, and $B_ue_0=(\cosh u,0,0,\sinh u)$.
+
+  *Step 1.* For $A\in\mathcal L$ we have $\det A=\pm1$, $a_{00}^2=1+a_{10}^2+a_{20}^2+a_{30}^2$ and $a_{00}^2=1+a_{01}^2+a_{02}^2+a_{03}^2$. The determinant of $A^T\eta A=\eta$ gives $(\det A)^2=1$. The first equation for $a_{00}$ says $\langle Ae_0,Ae_0\rangle=\langle e_0,e_0\rangle=1$. From $A^T\eta A=\eta$ follows $A^{-1}=\eta A^T\eta$. Since $A^{-1}$ and $\eta$ are in $\mathcal L$, so is $A^T$. The first equation for $A^T$ is the second one for $A$.
+
+  *Step 2.* The sign of $a_{00}$ is a homomorphism $\mathcal L\to\{1,-1\}$. Let $A,B\in\mathcal L$ with $a_{00}>0$ and $b_{00}>0$. By the first step and the inequality of Cauchy and Schwarz
+  $$(AB)_{00}=a_{00}b_{00}+\sum_{i=1}^3a_{0i}b_{i0}\ge a_{00}b_{00}-\sqrt{a_{00}^2-1}\,\sqrt{b_{00}^2-1}>0.$$
+  The other cases follow if one replaces $A$ by $-A$ or $B$ by $-B$.
+
+  *Step 3.* For $S\in\mathrm{SL}_2(\mathbb C)$ the matrix $\Lambda_S$ exists, is unique and lies in $\mathcal L_0$, and $\Lambda_{SS'}=\Lambda_S\Lambda_{S'}$. The matrix $SH(v)S^*$ is Hermitian and depends linearly on $v$ over $\mathbb R$. As $H$ is a linear bijection from $\mathbb R^4$ to the Hermitian matrices, there is exactly one $\Lambda_S$. The equation for products follows from $(SS')H(SS')^*=S(S'HS'^*)S^*$. We have $\langle\Lambda_Sv,\Lambda_Sv\rangle=\det(SH(v)S^*)=\det H(v)=\langle v,v\rangle$, and a symmetric bilinear form is determined by its values $\langle v,v\rangle$. So $\Lambda_S\in\mathcal L$. The $t$-coordinate of $\Lambda_Se_0$ is $\frac12\operatorname{tr}(SS^*)>0$. By [[grp.linear.transvections-generate]] $S$ is a product of matrices of the forms $\begin{pmatrix}1&c\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\c&1\end{pmatrix}$. Each of them is the square of the matrix with $\frac c2$ in place of $c$. So $\det\Lambda_S$ is a product of squares of numbers $\pm1$, that is, $1$.
+
+  *Step 4.* All turns and all boosts are of the form $\Lambda_S$. For $S=\operatorname{diag}(e^{u/2},e^{-u/2})$ we get $\Lambda_S=B_u$. For $S=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})$ the numbers $t$ and $z$ stay, and $x+iy$ is multiplied by $e^{i\theta}$. This is the rotation about the $z$-axis by $\theta$. For $S=\begin{pmatrix}\cos\frac\theta2&-\sin\frac\theta2\\\sin\frac\theta2&\cos\frac\theta2\end{pmatrix}$ one computes that $t$ and $y$ stay and $z+ix$ is multiplied by $e^{i\theta}$. This is a rotation about the $y$-axis. Every rotation $R$ of the space is a product of a rotation about the $z$-axis, one about the $y$-axis and one about the $z$-axis: the first two can be chosen so that they take the unit vector on the $z$-axis to its image under $R$, and what remains fixes the $z$-axis.
+
+  *Step 5.* Every $A\in\mathcal L_0$ is a product $R_1B_uR_2$ of a turn, a boost and a turn. Let $Ae_0=(a,w)$ with $w\in\mathbb R^3$. By the first step $a\ge1$ and $|w|=\sqrt{a^2-1}$. Let $u\ge0$ with $\cosh u=a$. Then $|w|=\sinh u$, and there is a turn $R_1$ that maps $(0,0,0,\sinh u)$ to $(0,w)$. So $R_1B_ue_0=Ae_0$, and $R_2=(R_1B_u)^{-1}A$ fixes $e_0$. It keeps the form, so it maps the vectors $v$ with $\langle v,e_0\rangle=0$, which are the vectors $(0,x,y,z)$, to themselves, and there it keeps $x^2+y^2+z^2$. Its determinant is $1$, since $\det A=\det R_1=\det B_u=1$. So $R_2$ is a turn.
+
+  *Step 6.* If $\Lambda_S=1$, then $S=\pm1$. For the Hermitian matrix $1$ we get $SS^*=1$. So $SH=HS$ for every Hermitian $H$. Every complex matrix is a sum $H_1+iH_2$ with Hermitian $H_1,H_2$. So $S$ commutes with all matrices and is a multiple $s\cdot1$ of the identity, and $s^2=\det S=1$.
+
+  *Step 7.* The parts (a), (b) and (c) hold. By the first two steps $A\mapsto(\det A,\operatorname{sign}a_{00})$ is a homomorphism from $\mathcal L$ to a group with four elements, with the kernel $\mathcal L_0$. It is surjective, because $1$, $-1$, $\eta$ and $-\eta$ have the values $(1,1)$, $(1,-1)$, $(-1,1)$ and $(-1,-1)$. This is (a). Part (c) consists of the steps 3 to 6. For (b) take $A=R_1B_uR_2$, write each turn as a product of three rotations about axes, and let all angles and $u$ go to $0$ linearly. This is a path in $\mathcal L_0$ from $A$ to $1$. The determinant and $a_{00}$ are continuous on $\mathcal L$ and never take values between $-1$ and $1$. So no connected subset of $\mathcal L$ meets two of the cosets. $\blacksquare$
+
+  *Remarks*
+
+  The matrices $S$ with $SS^*=1$ keep $t$. For them part (c) gives the double cover of the group of rotations by the quaternions of length $1$, which is [[geo.quaternions.rotation]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: geo.spacetime.lorentz
+requires:
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Write a complex matrix of determinant 1 as a product of matrices that are squares.
+relations:
+- relation: illuminates
+  target: geo.quaternions.rotation
+  reason: The same double cover for rotations is given by unit quaternions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $A\in\mathcal L$ we have $\det A=\pm1$, $a_{00}^2=1+a_{10}^2+a_{20}^2+a_{30}^2$ and $a_{00}^2=1+a_{01}^2+a_{02}^2+a_{03}^2$.
+  title: Two signs ;
+- id: s2
+  output: The sign of $a_{00}$ is a homomorphism $\mathcal L\to\{1,-1\}$.
+  title: The signs multiply
+  after:
+  - s1
+- id: s3
+  output: For $S\in\mathrm{SL}_2(\mathbb C)$ the matrix $\Lambda_S$ exists, is unique and lies in $\mathcal L_0$,
+    and $\Lambda_{SS'}=\Lambda_S\Lambda_{S'}$.
+  title: The matrices act ;
+- id: s4
+  output: All turns and all boosts are of the form $\Lambda_S$.
+  title: Turns and boosts are reached
+  after:
+  - s3
+- id: s5
+  output: Every $A\in\mathcal L_0$ is a product $R_1B_uR_2$ of a turn, a boost and a turn.
+  title: Every element is a product of turns and a boost
+  after:
+  - s2
+- id: s6
+  output: If $\Lambda_S=1$, then $S=\pm1$.
+  title: The kernel
+  after:
+  - s3
+- id: s7
+  output: The parts (a), (b) and (c) hold.
+  title: The three parts
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: A keeps the form
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: S has determinant 1
+  used_in:
+  - s3
+  - s6
+lean:
+  path: lean/Arche/Lessons/Spacetime/Lorentz.lean
+  declaration: Arche.Lessons.Spacetime.Lorentz.certificate
+  scope: 'All of (a), (b) and (c), by the seven steps of the prose: the two signs, the matrices of the double cover
+    with determinant 1 through transvections as squares, the product of a turn, a boost and a turn, the kernel,
+    and the path on which all angles go to 0. The Lorentz group is a subgroup of the invertible real matrices, and
+    the components are those of the set of matrices with the usual topology. That transvections generate the special
+    linear group is taken from Mathlib, where the prose cites an atom.'

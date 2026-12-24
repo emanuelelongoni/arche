@@ -1,0 +1,26 @@
+id: geo.lattice.mahler
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Mahler's compactness criterion
+gist: A family of lattices of the same covolume is bounded in the space of lattices exactly when no lattice of the
+  family has a very short nonzero vector.
+body: |-
+  Let $n\ge1$. For a lattice $L$ in $\mathbb R^n$ let $\lambda(L)$ be the length of a shortest vector of $L$ different from $0$. Say that lattices $L_k$ *converge* to a lattice $L$ if there are bases of $L_k$ that converge to a basis of $L$, entry by entry. Let $\Delta(L)$ be the covolume.
+
+  (a) Let $\varepsilon>0$, and let $L_1,L_2,\ldots$ be lattices with $\Delta(L_k)=1$ and $\lambda(L_k)\ge\varepsilon$. Then a subsequence converges to a lattice $L$ with $\Delta(L)=1$ and $\lambda(L)\ge\varepsilon$.
+
+  (b) Conversely, if $L_k$ converge to a lattice $L$, there is $\varepsilon>0$ with $\lambda(L_k)\ge\varepsilon$ for all $k$.
+
+  So a set of lattices of covolume $1$ has a closure in which every sequence has a convergent subsequence exactly when their shortest vectors are bounded away from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Know lattices, their bases and their covolume.
+- atom: geo.lattice.minkowski-compact
+  capability: read
+  reason: Know that a large symmetric convex set contains a point of a lattice.

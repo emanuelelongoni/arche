@@ -1,0 +1,48 @@
+id: logic.lambda.lean-kernel
+kind: explanation
+cluster: logic-lambda
+status: draft
+title: What the Lean kernel checks, and what a certificate establishes
+gist: A certificate says that a small trusted program has type-checked a term against a stated type, using three
+  named axioms; whether that type says what the atom says is a separate question that a person has to check.
+body: |-
+  *What the kernel is*
+
+  Lean is a large system: a parser, an elaborator that fills in implicit arguments, runs tactics and searches for instances, and libraries such as Mathlib. None of this is trusted. Everything it produces is a *declaration*: a name, a type and, for a theorem, a term. The *kernel* is a small program that checks each declaration before it is added to the environment. It checks that the type is a well-formed type and that the term has this type, in the dependent type theory of [[logic.lambda.dependent-types]] with universes, inductive types and quotient types. To do so it decides definitional equality by computation: unfolding definitions, applying functions to arguments, running recursors on constructors, the rule that a function equals $\lambda x.f\,x$, and the rule that any two proofs of the same proposition are equal.
+
+  *What it assumes*
+
+  Besides the rules of the theory, a declaration may depend on axioms. `#print axioms` lists the axioms that a theorem uses, through all the declarations it depends on. The three that ordinary mathematics in Lean uses are `propext` (equivalent propositions are equal), `Quot.sound` (related elements have equal classes in a quotient) and `Classical.choice` (a nonempty type has an element chosen by a function). The last one gives excluded middle. A certificate of this library may use these three and no others, unless the atom names another. The tactic `native_decide` is excluded: it adds an axiom saying that the compiled code of a computation returned the right value, which moves trust from the kernel to the compiler. `sorry` is an axiom too and is excluded.
+
+  *What a certificate establishes*
+
+  A certificate of an atom is a theorem in a file of the library, with a doc comment that names the atom. When the kernel has accepted it and its axioms are among the allowed ones, the following is established: the stated type has a term, under the definitions it uses. Here is what is not established by the kernel.
+
+  - That the type says what the atom says. The type is written in Lean's language with Mathlib's definitions, and a mistake there, such as a hypothesis that is too strong or a definition that means something else, gives a correct certificate of the wrong statement. In this library a person reads the main theorem next to the atom, and the *scope* of the certificate says in words what is formalised and what differs.
+  - That the proof follows the route of the atom. The rules ask for this, and the reader of the certificate checks it. The kernel only checks that the term is well typed.
+  - That the kernel, the compiler of Lean and the hardware work correctly. The kernel is small, and independent checkers for Lean's export format exist, which reduces this risk without removing it.
+
+  *Why it is still worth having*
+
+  The checks that a person cannot do reliably, every case, every index and every inequality, are done by the machine, and what remains for a person is to compare two statements. That is what [[logic.diagonal.second-incompleteness]] leaves possible: no system proves its own soundness, but a small checker can be trusted on grounds outside it.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: Know the judgement that a term has a type.
+relations:
+- relation: illuminates
+  target: logic.diagonal.second-incompleteness
+  reason: The second incompleteness theorem explains why the kernel's soundness is argued outside the system.
+parts:
+- id: what-the-kernel-is
+  title: What the kernel is
+- id: what-it-assumes
+  title: What it assumes
+- id: what-a-certificate-establishes
+  title: What a certificate establishes
+- id: why-it-is-still-worth-having
+  title: Why it is still worth having

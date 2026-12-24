@@ -1,0 +1,67 @@
+id: logic.complexity.goemans-williamson.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: The probability is an angle
+gist: Two vectors are separated with a probability proportional to their angle, and the angle is compared with the
+  cosine by a tangent.
+body: |-
+  *The idea*
+
+  The problem with vectors contains the problem with signs. A random plane turns vectors into signs. What is lost for each pair depends only on the angle of the two vectors.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $e$ be a unit vector and $v_i=\varepsilon_ie$ for a cut of the weight $M$. Then $\frac{1-v_i\cdot v_j}2$ is $1$ if $\varepsilon_i\ne\varepsilon_j$ and $0$ otherwise. So $W^*\ge W(v_1,\ldots,v_n)=M$.
+
+  *Step 2.* If $\theta\in[0,\pi]$ is the angle between $v_i$ and $v_j$, then $\varepsilon_i\ne\varepsilon_j$ with the probability $\frac\theta\pi$. For $v_i=v_j$ this is clear. For $v_j=-v_i$ the signs differ unless $r\cdot v_i=0$, which has the probability $0$. Otherwise the two vectors span a plane $E$. With probability $1$ the orthogonal projection of $r$ to $E$ is not $0$, and then its direction is uniformly distributed on the unit circle of $E$, because the distribution of $r$ does not change under rotations of $E$. The directions $s$ with $s\cdot v_i\ge0$ form a half circle, and those with $s\cdot v_j\ge0$ form this half circle turned by $\theta$. The directions in exactly one of them form two arcs of the length $\theta$. So the probability is $\frac{2\theta}{2\pi}$.
+
+  *Step 3.* For $0\le\theta\le\pi$ we have $\dfrac\theta\pi\ge0.878\;\dfrac{1-\cos\theta}2$. For $0\le\theta\le\frac\pi2$ the function $1-\cos\theta$ is convex, so it is at most the chord $\frac{2\theta}\pi$, and even $\frac\theta\pi\ge\frac{1-\cos\theta}2$. For $\frac\pi2\le\theta\le\pi$ it is concave, so it lies below its tangent at $\theta_0=2.331$:
+  $$1-\cos\theta\le(1-\cos\theta_0-\theta_0\sin\theta_0)+\theta\sin\theta_0.$$
+  We have $0.72469<\sin\theta_0<0.72470$ and $\cos\theta_0>-0.68908$. So the bracket is less than $1.68908-2.331\cdot0.72469<0$, and $1-\cos\theta\le0.7247\,\theta$. Finally $0.878\cdot\frac{0.7247}2<0.31815<\frac1\pi$.
+
+  *Step 4.* Part (b) holds. By the last two steps the pair $i,j$ is separated with a probability of at least $0.878\,\frac{1-v_i\cdot v_j}2$, since $v_i\cdot v_j=\cos\theta$. Multiply by $w_{ij}\ge0$ and add over all pairs. Means can be added.
+
+  *Step 5.* Part (c) holds. Take vectors with $W(v_1,\ldots,v_n)=W^*$ in (b). The mean weight is at most the largest weight $M$. So $M\ge0.878\,W^*$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.goemans-williamson
+requires:
+- atom: ana.ineq.jensen
+  capability: read
+  reason: Know that a concave function lies below its tangents and a convex one below its chords.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Signs are vectors ;
+- id: s2
+  output: If $\theta\in[0,\pi]$ is the angle between $v_i$ and $v_j$, then $\varepsilon_i\ne\varepsilon_j$ with
+    the probability $\frac\theta\pi$.
+  title: The probability of a separation ;
+- id: s3
+  output: For $0\le\theta\le\pi$ we have $\dfrac\theta\pi\ge0.878\;\dfrac{1-\cos\theta}2$.
+  title: An angle against a cosine ;
+- id: s4
+  output: Part (b) holds.
+  title: The mean weight
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Both bounds
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: the weights are not negative
+  used_in:
+  - s4
+  - s5

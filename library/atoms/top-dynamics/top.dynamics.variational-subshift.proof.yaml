@@ -1,0 +1,67 @@
+id: top.dynamics.variational-subshift.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The first symbol generates
+gist: The observation of the first symbol generates all Borel sets, and n of its values take at most as many values
+  as there are words.
+body: |-
+  *The idea*
+
+  To know the first $n$ symbols is to know a word of length $n$, and there are $w_n$ of them.
+
+  *The argument*
+
+  Let $\xi(x)=x_0$, the first member. Then $(\xi,\xi\circ\sigma,\ldots,\xi\circ\sigma^{n-1})(x)$ is the word of the first $n$ members of $x$.
+
+  *Step 1.* $h_\mu(\sigma)=h(\sigma,\xi)$. The sets that are described by finitely many of the values $\xi\circ\sigma^i$ are the sets of sequences that begin with given words. They are the open balls of $X$, and every open set of $X$ is a countable union of them. So they generate the Borel sets, and [[ana.ergodic.entropy]] (b) applies.
+
+  *Step 2.* Part (a) holds. The random variable $(\xi,\ldots,\xi\circ\sigma^{n-1})$ takes at most $w_n$ values. By [[prob.finite.entropy]] (a), whose proof uses only the finitely many values and their probabilities, its entropy is at most $\ln w_n$ (the bound $\log_2w_n$ there becomes $\ln w_n$ with the natural logarithm). Divide by $n$ and let $n\to\infty$. The limit on the right exists and is $h(\sigma)$ by [[top.dynamics.entropy]] (b).
+
+  *Step 3.* Part (b) holds. Here $w_n=k^n$, so the right side is $\ln k$. The left side is $\ln k$ by [[ana.ergodic.entropy]] (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: top.dynamics.variational-subshift
+requires:
+- atom: ana.ergodic.entropy
+  capability: apply
+  reason: Use that a generating observation gives the entropy, and the entropy of a product measure.
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Bound an entropy by the logarithm of the number of values.
+- atom: top.dynamics.entropy
+  capability: apply
+  reason: Express the topological entropy of a subshift by words.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $h_\mu(\sigma)=h(\sigma,\xi)$.
+  title: The first symbol generates ;
+- id: s2
+  output: Part (a) holds.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The full shift ;
+hypotheses:
+- hypothesis: mu is invariant under the shift
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/VariationalSubshift.lean
+  declaration: Arche.Lessons.DynamicsTwo.VariationalSubshift.certificate
+  scope: X ⊆ (Fin k)^ℕ closed, nonempty, σ(X) ⊆ X, with the metric and words of Dynamics/Entropy.lean, μ any shift-invariant
+    probability on the Borel sets of X; h_μ is ln 2 times the (log₂) entropy of Ergodic/Entropy.lean. Step 1 by
+    attains (ana.ergodic.entropy (b)), showing the coordinates, hence the sets described by finitely many values
+    of ξ∘σ^i, generate the σ-algebra (instead of the countable union of balls); step 2 by Gibbs' inequality with
+    uniform weights on the w_n words (the argument of prob.finite.entropy (a)) and the limit from top.dynamics.entropy
+    (b); step 3 with w_n = kⁿ and ana.ergodic.entropy (c), carried to the subtype by (d).

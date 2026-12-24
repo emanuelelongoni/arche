@@ -1,0 +1,77 @@
+id: geo.spacetime.velocities.proof
+kind: proof
+cluster: geo-spacetime
+status: draft
+title: The inequality of Cauchy and Schwarz, turned round
+gist: Everything follows from the usual inequality in space and from a computation with two by two matrices.
+body: |-
+  *The idea*
+
+  In space $x\cdot x'\le|x||x'|$. The minus sign in the form turns this into a lower bound.
+
+  *The argument*
+
+  *Step 1.* If $v=(t,x)$ and $v'=(t',x')$ are timelike and directed to the future, then $\langle v,v'\rangle\ge\tau(v)\tau(v')$, with equality exactly if $v'=cv$ for some $c>0$. We have $\langle v,v'\rangle\ge tt'-|x||x'|>0$. Moreover
+  $$(tt'-|x||x'|)^2-(t^2-|x|^2)(t'^2-|x'|^2)=(t|x'|-t'|x|)^2\ge0.$$
+  This gives the inequality. Equality holds exactly if $x\cdot x'=|x||x'|$ and $t|x'|=t'|x|$. Put $c=\frac{t'}t>0$. Then $|x'|=c|x|$, and since $x$ and $x'$ have the same direction or are both $0$, $x'=cx$. Conversely, for $v'=cv$ both sides are $c\,\tau(v)^2$.
+
+  *Step 2.* The vector $v+v'$ is timelike and directed to the future, and $\tau(v+v')\ge\tau(v)+\tau(v')$, with equality exactly if $v'=cv$ for some $c>0$. We have $t+t'>|x|+|x'|\ge|x+x'|$. By the first step
+  $$\tau(v+v')^2=\tau(v)^2+2\langle v,v'\rangle+\tau(v')^2\ge(\tau(v)+\tau(v'))^2,$$
+  with equality in the same cases.
+
+  *Step 3.* Part (b) holds. The two events differ by the vector $(t,tw)$, and $\tau(t,tw)=\sqrt{t^2-t^2|w|^2}$.
+
+  *Step 4.* Part (c) holds. Since $(t+az)^2-(z+at)^2=(1-a^2)(t^2-z^2)$, the map $B(a)$ keeps $t^2-z^2$. It maps $(t,0)$ to a multiple of $(t,at)$. As $1+ab>0$ and
+  $$1-\Bigl(\frac{a+b}{1+ab}\Bigr)^2=\frac{(1-a^2)(1-b^2)}{(1+ab)^2}>0,$$
+  the number $d=\frac{a+b}{1+ab}$ satisfies $|d|<1$. Applying $B(b)$ and then $B(a)$ to $(t,z)$ gives
+  $$\frac{\bigl((1+ab)t+(a+b)z,\ (1+ab)z+(a+b)t\bigr)}{\sqrt{(1-a^2)(1-b^2)}}=\frac{(t+dz,\ z+dt)}{\sqrt{1-d^2}}.$$
+  Finally $B(a)(t,\pm t)=\frac{1\pm a}{\sqrt{1-a^2}}(t,\pm t)$, so the lines $z=\pm t$ are mapped to themselves. $\blacksquare$
+
+  *Remarks*
+
+  With $a=\tanh u$ the map $B(a)$ multiplies $t+z$ by $e^u$ and $t-z$ by $e^{-u}$. So the numbers $u$ add, although the velocities do not.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: geo.spacetime.velocities
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $v=(t,x)$ and $v'=(t',x')$ are timelike and directed to the future, then $\langle v,v'\rangle\ge\tau(v)\tau(v')$,
+    with equality exactly if $v'=cv$ for some $c>0$.
+  title: The product of two future vectors ;
+- id: s2
+  output: The vector $v+v'$ is timelike and directed to the future, and $\tau(v+v')\ge\tau(v)+\tau(v')$, with equality
+    exactly if $v'=cv$ for some $c>0$.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The moving clock ;
+- id: s4
+  output: Part (c) holds.
+  title: Two boosts ;
+hypotheses:
+- hypothesis: v and v' are timelike and directed to the future
+  used_in:
+  - s1
+  - s2
+- hypothesis: the velocities are less than 1
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Spacetime/Velocities.lean
+  declaration: Arche.Lessons.Spacetime.Velocities.certificate
+  scope: Parts (a), (b) and (c) with every case of equality, for events in the product of the reals and Euclidean
+    three-space, by the four steps of the prose. The moving clock is stated for two events on a path with constant
+    velocity, and the boosts are linear maps of the plane, with the images of the lines z = 0 and z = t, z = -t
+    computed as sets.

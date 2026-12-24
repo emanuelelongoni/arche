@@ -1,0 +1,92 @@
+id: ana.forms.curvature.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: Differentiate twice, then follow the rays
+gist: Three parts are computations with the product rule; for the last one the bases are carried along the rays
+  from a point.
+body: |-
+  *The idea*
+
+  Without curvature the vectors can be carried from $0$ to every point along a ray. The curvature is the only obstacle to the result being parallel in all directions.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the product rule and $d(d\sigma)=0$
+  $$d_A(d_A\sigma)=d(A\wedge\sigma)+A\wedge d\sigma+A\wedge A\wedge\sigma=dA\wedge\sigma-A\wedge d\sigma+A\wedge d\sigma+A\wedge A\wedge\sigma=F\wedge\sigma.$$
+  For the second formula let $A_v=A(v)$, a matrix of functions, and let $\partial_v$ be the derivative in the direction $v$. Then $\nabla_v\nabla_ws=\partial_v\partial_ws+(\partial_vA_w)s+A_w\partial_vs+A_v\partial_ws+A_vA_ws$. The difference to the formula with $v$ and $w$ exchanged is $(\partial_vA_w-\partial_wA_v+A_vA_w-A_wA_v)s$, and this is $\bigl(dA(v,w)+(A\wedge A)(v,w)\bigr)s$.
+
+  *Step 2.* Part (b) holds. The equation for $A'$ says $dg=gA'-Ag$. Apply $d$. This gives
+  $$0=dg\wedge A'+g\,dA'-dA\,g+A\wedge dg=(gA'-Ag)\wedge A'+g\,dA'-dA\,g+A\wedge(gA'-Ag).$$
+  The terms $Ag\wedge A'$ cancel. What remains is $g(dA'+A'\wedge A')=(dA+A\wedge A)g$.
+
+  *Step 3.* Part (c) holds. We have $dF=d(A\wedge A)=dA\wedge A-A\wedge dA$. In $A\wedge F-F\wedge A$ the two terms $A\wedge A\wedge A$ cancel, and $A\wedge dA-dA\wedge A$ remains.
+
+  *Step 4.* If $dg+Ag=0$ with a smooth $g:U\to\mathrm{GL}_r(\mathbb R)$, then $F=0$ and $A'=0$. Each column $s$ of $g$ satisfies $d_As=0$, so $Fs=0$ by the first step. The columns of $g$ are a basis at each point, so $F=0$. Moreover $A'=g^{-1}(Ag+dg)=0$.
+
+  *Step 5.* There is a smooth $g:U\to\mathrm{GL}_r(\mathbb R)$ with $g(0)=1$ for which $\beta=dg+Ag$ satisfies $\beta_x(x)=0$ for all $x\in U$. For $x\in U$ let $Y(\tau,x)$, $0\le\tau\le1$, be the solution of the linear equation $\frac{\partial Y}{\partial\tau}=-A_{\tau x}(x)\,Y$ with $Y(0,x)=1$. We quote the theorem that a linear equation with smooth coefficients has a solution on the whole interval, which depends smoothly on parameters. So $Y$ is smooth. It is unique by [[ana.contract.dependence]]. Let $g(x)=Y(1,x)$. The matrix $Y(\tau,x)$ is invertible: if a combination $Y(\tau_0,x)c$ of the columns is $0$ for one $\tau_0$, then the solution $Y(\tau,x)c$ is $0$ for all $\tau$, and $c=Y(0,x)c=0$. By uniqueness $Y(\lambda\tau,x)=Y(\tau,\lambda x)$ for $0\le\lambda\le1$, and so $g(\tau x)=Y(\tau,x)$. The derivative for $\tau$ at $\tau=1$ is $dg_x(x)=-A_x(x)g(x)$.
+
+  *Step 6.* If $F=0$, then the form $\beta$ of the fifth step is $0$. By the first step, applied to the columns of $g$, we have $d\beta+A\wedge\beta=Fg=0$. Write $\beta=\sum_jb_j\,dx_j$ with matrices $b_j$ of functions. Insert the vector $x$ at the point $x$ and then the vector $e_j$ into $d\beta=-A\wedge\beta$. Since $\beta_x(x)=\sum_ix_ib_i(x)=0$, the right side becomes $-A_x(x)b_j(x)$. The left side is $\sum_ix_i\frac{\partial b_j}{\partial x_i}-\sum_ix_i\frac{\partial b_i}{\partial x_j}$. Differentiating $\sum_ix_ib_i=0$ for $x_j$ gives $\sum_ix_i\frac{\partial b_i}{\partial x_j}=-b_j$. So
+  $$\sum_ix_i\frac{\partial b_j}{\partial x_i}(x)+b_j(x)=-A_x(x)\,b_j(x).$$
+  For fixed $x$ let $c(\tau)=\tau\,b_j(\tau x)$. Using the last equation at the point $\tau x$ we get $c'(\tau)=-A_{\tau x}(x)\,c(\tau)$ for $0\le\tau\le1$, first for $\tau>0$ and then by continuity. As $c(0)=0$, we have $c=0$ and $b_j(x)=c(1)=0$. So $dg+Ag=0$. Together with the fourth step this is part (d). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.forms.curvature
+requires:
+- atom: ana.forms.connection
+  capability: apply
+  reason: Use the definition of the curvature and the change of bases.
+- atom: ana.forms.derivative
+  capability: apply
+  reason: Use the product rule and that the second derivative of a form is zero.
+- atom: ana.contract.dependence
+  capability: apply
+  reason: Know that a solution along a ray with the value 0 at the start is 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The square of the derivative ;
+- id: s2
+  output: Part (b) holds.
+  title: The change of bases ;
+- id: s3
+  output: Part (c) holds.
+  title: The identity of Bianchi ;
+- id: s4
+  output: If $dg+Ag=0$ with a smooth $g:U\to\mathrm{GL}_r(\mathbb R)$, then $F=0$ and $A'=0$.
+  title: Parallel bases force curvature zero
+  after:
+  - s1
+- id: s5
+  output: There is a smooth $g:U\to\mathrm{GL}_r(\mathbb R)$ with $g(0)=1$ for which $\beta=dg+Ag$ satisfies $\beta_x(x)=0$
+    for all $x\in U$.
+  title: Bases along the rays ;
+- id: s6
+  output: If $F=0$, then the form $\beta$ of the fifth step is $0$.
+  title: Curvature zero makes these bases parallel
+  after:
+  - s1
+  - s5
+hypotheses:
+- hypothesis: U contains the segments from 0 to its points
+  used_in:
+  - s5
+  - s6
+- hypothesis: F is zero
+  used_in:
+  - s6
+lean:
+  path: lean/Arche/Lessons/Spacetime/Curvature.lean
+  declaration: Arche.Lessons.Spacetime.Curvature.certificate
+  scope: Parts (a) to (d), by the six steps of the prose, also for columns of forms of mixed degrees. Forms are
+    functions with values in the exterior algebra, whose product is the wedge, with the derivative written by partial
+    derivatives, and their values at vectors are determinants. The theorem on linear equations with smooth coefficients
+    that the prose quotes is proved in LinearFlow.lean for the rays, with one lemma of TauCeti on composition in
+    spaces of continuous functions. The rank r = 0 is allowed.

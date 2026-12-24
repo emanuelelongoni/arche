@@ -1,0 +1,25 @@
+id: ana.conformal.mandelbrot-connected
+kind: statement
+cluster: ana-conformal
+status: draft
+title: The Mandelbrot set is connected
+gist: The map that measures how fast the critical point escapes is a conformal bijection from the outside of the
+  Mandelbrot set to the outside of the disc.
+body: |-
+  For $c\in\mathbb C$ let $f_c(z)=z^2+c$, and let the *Mandelbrot set* $\mathcal M$ be the set of all $c$ for which the orbit $0,f_c(0),f_c^2(0),\ldots$ is bounded. Let $\overline D$ be the closed unit disc.
+
+  (Douady, Hubbard; quoted) For $c\notin\mathcal M$ let $\varphi_c$ be the Böttcher coordinate of $f_c$ near $\infty$, the holomorphic function with $\varphi_c(f_c(z))=\varphi_c(z)^2$ and $\varphi_c(z)/z\to1$ as $z\to\infty$. It is defined on the set of the $z$ whose escape rate $G_c(z)=\lim_n2^{-n}\ln|f_c^n(z)|$ is larger than $G_c(0)$, and $c$ lies in this set. The map
+  $$\Phi(c)=\varphi_c(c)$$
+  is a holomorphic bijection from $\mathbb C\setminus\mathcal M$ onto $\mathbb C\setminus\overline D$ with $\Phi(c)/c\to1$ as $c\to\infty$. Consequently $\mathcal M$ is connected, and $\mathbb C\setminus\mathcal M$ is connected and simply connected.
+
+  The consequence follows from the bijection like this. $\mathbb C\setminus\overline D$ together with $\infty$ is a disc on the Riemann sphere, so $\widehat{\mathbb C}\setminus\mathcal M$ is homeomorphic to a disc. Its complement $\mathcal M$ is then compact and connected: if $\mathcal M=K_1\cup K_2$ with disjoint nonempty compact sets, a loop in $\mathbb C\setminus\mathcal M$ around $K_1$ alone could not be contracted in $\mathbb C\setminus\mathcal M$, because its winding number about a point of $K_1$ is $1$.
+
+  The theorem is not proved in this library. Whether $\mathcal M$ is locally connected is a famous open question.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.riemann
+  capability: read
+  reason: Compare with the Riemann map of a simply connected domain.

@@ -1,0 +1,77 @@
+id: geo.lattice.mahler.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Short bases by projecting away a shortest vector
+gist: A shortest vector and a lattice of one dimension less in its orthogonal complement give, by induction, bases
+  whose lengths are bounded.
+body: |-
+  *The idea*
+
+  A lattice with no short vectors and fixed covolume cannot have very long basis vectors either, because they must fill the volume. Bounded bases have convergent subsequences.
+
+  *The argument*
+
+  *Step 1.* Every lattice $L$ in $\mathbb R^n$ satisfies $\lambda(L)\le\sqrt n\,\Delta(L)^{1/n}$. The cube of all $x$ with $|x_i|\le\Delta(L)^{1/n}$ for all $i$ is compact, convex and symmetric, with the volume $2^n\Delta(L)$. By [[geo.lattice.minkowski-compact]] it contains a vector of $L$ different from $0$, and such a vector has a length of at most $\sqrt n\,\Delta(L)^{1/n}$.
+
+  *Step 2.* For $0<\delta$ and $0<\alpha\le\beta$ there is a number $C=C(n,\delta,\alpha,\beta)$ such that every lattice $L$ in $\mathbb R^n$ with $\lambda(L)\ge\delta$ and $\alpha\le\Delta(L)\le\beta$ has a basis of vectors of length at most $C$. Use induction on $n$. For $n=1$ the lattice is $\mathbb Z v$ with $|v|=\Delta(L)\le\beta$. Let $n\ge2$, let $v_1$ be a shortest vector of $L$ different from $0$, and let $\pi$ be the orthogonal projection to the space $v_1^\perp$. Then $\pi(L)$ is a subgroup of $v_1^\perp\cong\mathbb R^{n-1}$. Every $w\in L$ can be changed by an integer multiple of $v_1$ into $w-tv_1$ with $|w-tv_1-\pi(w)|\le\frac12|v_1|$. If $\pi(w)\ne0$, then $w-tv_1$ is a vector of $L$ different from $0$, so its length is at least $|v_1|$, and
+  $$|\pi(w)|^2=|w-tv_1|^2-|w-tv_1-\pi(w)|^2\ge|v_1|^2-\tfrac14|v_1|^2.$$
+  So the nonzero vectors of $\pi(L)$ have a length of at least $\frac{\sqrt3}2|v_1|\ge\frac{\sqrt3}2\delta$. By [[geo.lattice.discrete]] $\pi(L)$ is a lattice in $v_1^\perp$. Its rank is $n-1$, since $\pi(L)$ spans $v_1^\perp$. If $w_2,\ldots,w_n\in L$ are vectors whose projections are a basis of $\pi(L)$, then $v_1,w_2,\ldots,w_n$ is a basis of $L$: each $w\in L$ differs from an integer combination of $w_2,\ldots,w_n$ by a vector of $L$ in $\mathbb Rv_1$, and $L\cap\mathbb Rv_1=\mathbb Zv_1$ since $v_1$ is a shortest vector. The volume of the box is $|v_1|$ times that of the box of the projections, so $\Delta(\pi(L))=\Delta(L)/|v_1|$. By the first step $\delta\le|v_1|\le\sqrt n\beta^{1/n}$. So $\Delta(\pi(L))$ lies between $\alpha/(\sqrt n\beta^{1/n})$ and $\beta/\delta$. By induction $\pi(L)$ has a basis of length at most $C'$, with $C'$ depending only on $n$, $\delta$, $\alpha$ and $\beta$. Choose $w_i$ above it with $|w_i-\pi(w_i)|\le\frac12|v_1|$. Then $|w_i|\le C'+\frac12\sqrt n\beta^{1/n}$.
+
+  *Step 3.* Part (a) holds. By the second step with $\delta=\varepsilon$ and $\alpha=\beta=1$ each $L_k$ has a basis whose matrix $B_k$ has entries of absolute value at most $C$. A subsequence converges to a matrix $B$, entry by entry. As $|\det B_k|=1$ and the determinant is continuous, $|\det B|=1$. So the columns of $B$ are a basis of $\mathbb R^n$, and they are a basis of a lattice $L$ with $\Delta(L)=1$. Let $m\in\mathbb Z^n$ with $m\ne0$. Then $|B_km|\ge\varepsilon$ for all $k$ and $B_km\to Bm$. So $|Bm|\ge\varepsilon$, and $\lambda(L)\ge\varepsilon$.
+
+  *Step 4.* Part (b) holds. Let $B_k\to B$ be the matrices of the bases. Let $\sigma>0$ be the smallest value of $|Bm|$ for $|m|=1$, where $m$ runs over all real vectors; it is positive, as $B$ is invertible and the sphere is compact. Let $\|B_k-B\|$ be the largest value of $|(B_k-B)m|$ for $|m|=1$. It tends to $0$, so $\|B_k-B\|\le\frac\sigma2$ for $k\ge k_0$. For these $k$ and $m\in\mathbb Z^n$ with $m\ne0$ we have $|B_km|\ge|Bm|-|(B_k-B)m|\ge\frac\sigma2|m|\ge\frac\sigma2$. The finitely many $L_k$ with $k<k_0$ have shortest vectors of positive length. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: geo.lattice.mahler
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Bound the shortest vector by the covolume.
+- atom: geo.lattice.basis-change
+  capability: apply
+  reason: Compute covolumes by determinants and change bases.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Recognise the projection of a lattice as a lattice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every lattice $L$ in $\mathbb R^n$ satisfies $\lambda(L)\le\sqrt n\,\Delta(L)^{1/n}$.
+  title: The shortest vector is not too long ;
+- id: s2
+  output: For $0<\delta$ and $0<\alpha\le\beta$ there is a number $C=C(n,\delta,\alpha,\beta)$ such that every lattice
+    $L$ in $\mathbb R^n$ with $\lambda(L)\ge\delta$ and $\alpha\le\Delta(L)\le\beta$ has a basis of vectors of length
+    at most $C$.
+  title: Bounded bases
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: A limit
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Convergent lattices have no short vectors ;
+hypotheses:
+- hypothesis: the shortest vectors have length at least epsilon
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/Mahler.lean
+  declaration: Arche.Lessons.DynamicsTwo.Mahler.certificate
+  scope: 'Lattices in ℝⁿ (n ≥ 1, EuclideanSpace) are integer spans of bases; Δ is the square root of the Gram determinant
+    (= |det B|, independent of the basis), λ the infimum of the nonzero lengths, convergence means bases converging
+    vector by vector. Step 1 by Minkowski''s theorem (MinkowskiCompact.cert) in the cube |x_i| ≤ Δ^{1/n}; step 2
+    by induction from n = 1, projecting away a shortest vector into v^⊥ ≅ ℝ^{n-1}, with Δ(L) = |v|Δ(π(L)) and the
+    lifts within |v|/2; steps 3 and 4 as in the prose. Differences: that π(L) is a lattice is obtained from geo.lattice.discrete
+    by showing π(L) meets bounded sets finitely (each point lifts to a lattice point near it), and in step 4 the
+    operator norm ‖B_k − B‖ is replaced by the bound Σ_i |b_{k,i} − b_i|.'

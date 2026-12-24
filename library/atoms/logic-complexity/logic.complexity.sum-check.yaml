@@ -1,0 +1,42 @@
+id: logic.complexity.sum-check
+kind: statement
+cluster: logic-complexity
+status: draft
+title: The sum-check protocol
+gist: A sum with exponentially many terms can be checked by asking for one variable at a time, if the terms are
+  values of a polynomial.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $n\ge1$ and $d\ge1$, and let $g\in F[X_1,\ldots,X_n]$ have a degree of at most $d$ in each variable. A prover claims that for a given $a\in F$
+  $$\sum_{x_1\in\{0,1\}}\cdots\sum_{x_n\in\{0,1\}}g(x_1,\ldots,x_n)=a.\qquad(\ast)$$
+
+  *The protocol* (Lund, Fortnow, Karloff, Nisan). Put $a_0=a$. For $i=1,\ldots,n$ in turn:
+
+  the prover sends a polynomial $h_i\in F[T]$ of a degree of at most $d$, as a list of $d+1$ coefficients;
+
+  the verifier rejects if $h_i(0)+h_i(1)\ne a_{i-1}$; otherwise it chooses $r_i\in F$ uniformly, sends it, and puts $a_i=h_i(r_i)$.
+
+  At the end the verifier computes the one value $g(r_1,\ldots,r_n)$ and accepts exactly if it is equal to $a_n$.
+
+  (a) If $(\ast)$ is true, there is a prover with whom the verifier always accepts.
+
+  (b) If $(\ast)$ is false, then for every prover the verifier accepts with a probability of at most $\dfrac{nd}q$.
+
+  (c) Apart from the computation of one value of $g$ the verifier needs at most $4nd+4n$ operations in $F$.
+
+  *An application*
+
+  Let $\varphi$ be a set of $m$ clauses with at most three literals in the variables $x_1,\ldots,x_n$. Replace the literal $x_i$ by $1-X_i$ and $\overline{x_i}$ by $X_i$, take for each clause $1$ minus the product of its literals, and let $g$ be the product over all clauses. For zeros and ones $g(x)$ is $1$ if all clauses are true and $0$ otherwise, and the degree in each variable is at most $3m$. If $q$ is a prime greater than $2^n$ and at least $9nm$, the protocol proves how many truth values make $\varphi$ true. The verifier works in polynomial time. The prover can name the prime $q$, and the verifier tests it as in [[logic.complexity.miller-rabin]], with one more small probability of an error.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.interactive-proof
+  capability: read
+  reason: Know the roles of a prover and a verifier.
+- atom: logic.complexity.miller-rabin
+  capability: read
+  reason: Know how a prime is recognised quickly in the application.
+parts:
+- id: an-application
+  title: An application

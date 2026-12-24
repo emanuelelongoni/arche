@@ -1,0 +1,32 @@
+id: logic.types.strongly-minimal
+kind: statement
+cluster: logic-types
+status: draft
+title: Strongly minimal theories are categorical in every uncountable size
+gist: When every definable set of elements is finite or cofinite, the algebraic closure behaves like a span in linear
+  algebra, and an uncountable model is determined by its dimension.
+body: |-
+  Let $L$ be a countable language and $T$ a complete $L$-theory with infinite models. $T$ is *strongly minimal* if for every model $M$ of $T$, every formula $\varphi(x,y_1,\ldots,y_k)$ and all $b_1,\ldots,b_k\in M$ the set $\varphi(M,\bar b)=\{a\in M:M\models\varphi(a,\bar b)\}$ is finite or its complement in $M$ is finite.
+
+  For $A\subseteq M$ let $\operatorname{acl}(A)$, the *algebraic closure*, be the set of the $a\in M$ for which there is a formula $\varphi(x,\bar c)$ with parameters $\bar c$ from $A$ such that $\varphi(M,\bar c)$ is finite and contains $a$. A set $A\subseteq M$ is *independent* if no $a\in A$ lies in $\operatorname{acl}(A\setminus\{a\})$.
+
+  Let $T$ be strongly minimal and $M$ a model.
+
+  (a) (Exchange) For $A\subseteq M$ and $a,b\in M$: if $a\in\operatorname{acl}(A\cup\{b\})$ and $a\notin\operatorname{acl}(A)$, then $b\in\operatorname{acl}(A\cup\{a\})$.
+
+  (b) $M$ has an independent subset $B$ with $\operatorname{acl}(B)=M$. If $M$ is uncountable, every such $B$ has $|B|=|M|$.
+
+  (c) $T$ is $\kappa$-categorical for every uncountable cardinal $\kappa$.
+
+  Examples are the theory of algebraically closed fields of a fixed characteristic, where $\operatorname{acl}$ is the relative algebraic closure and $|B|$ the transcendence degree, the theory of infinite vector spaces over a fixed countable field, and the theory of an infinite set without structure.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Know formulas with parameters, models and elementary substructures.
+- atom: logic.models.compactness
+  capability: read
+  reason: Know that a finitely satisfiable set of sentences has a model.

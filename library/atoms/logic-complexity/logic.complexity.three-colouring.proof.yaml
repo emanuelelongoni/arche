@@ -1,0 +1,59 @@
+id: logic.complexity.three-colouring.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: One edge at a time
+gist: A false colouring fails on some edge, and a true one shows only a random pair of names.
+body: |-
+  *The idea*
+
+  The boxes fix a colouring before the question is asked. The new names of the colours in each round make the answers worthless for anything else.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $ij$ is an edge, then $c(i)\ne c(j)$, and so $\pi(c(i))\ne\pi(c(j))$.
+
+  *Step 2.* Part (b) holds. Consider one round, with any contents of the boxes. Since $G$ has no colouring, there is an edge $ij$ such that the boxes $i$ and $j$ do not contain two different numbers in $\{1,2,3\}$. The verifier chooses this edge with the probability $\frac1m$, independently of the contents. So the round is accepted with a probability of at most $1-\frac1m$. This holds for every course of the earlier rounds. So all $r$ rounds are accepted with a probability of at most $(1-\frac1m)^r\le e^{-r/m}$. For $r\ge2m$ this is at most $e^{-2}<\frac17$.
+
+  *Step 3.* Part (c) holds. The verifier names $ij$ after it has got the locked boxes, which show nothing, and after the earlier rounds. So its choice is independent of $\pi$. Let $a=c(i)$ and $b=c(j)$, two different numbers. For each pair $(a',b')$ of different numbers there is exactly one permutation $\pi$ with $\pi(a)=a'$ and $\pi(b)=b'$. So each of the six pairs is seen with the probability $\frac16$, for every course of the earlier rounds. The simulator plays both parts: it lets the verifier name an edge and writes down a uniformly random pair of different numbers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.three-colouring
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound the probability of success in many rounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The honest prover ;
+- id: s2
+  output: Part (b) holds.
+  title: The false claim ;
+- id: s3
+  output: Part (c) holds.
+  title: What is seen ;
+hypotheses:
+- hypothesis: the contents of a locked box cannot be changed
+  used_in:
+  - s2
+- hypothesis: a locked box shows nothing
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Shor/ThreeColouring.lean
+  declaration: Arche.Lessons.Shor.ThreeColouring.certificate
+  scope: Colours are Fin 3. (a) every edge is accepted for every π; (b) a cheating prover fixes the contents (in
+    ℕ) of the boxes of each round as any function of the earlier edges, and at most (m-1)^r of the m^r sequences
+    of edges are accepted, so the probability is at most (1 - 1/m)^r ≤ e^(-r/m) < 1/7 for r ≥ 2m; (c) a verifier
+    names each edge as any function of its earlier views, and each sequence of r pairs of different colours comes
+    from exactly one of the 6^r sequences of permutations, so the views are uniform on these sequences, as those
+    of the simulator. Locked boxes are modelled by contents fixed before the choice; the section without boxes is
+    not formalised.

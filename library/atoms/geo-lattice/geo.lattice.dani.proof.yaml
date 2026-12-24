@@ -1,0 +1,56 @@
+id: geo.lattice.dani.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: The product of the two coordinates does not change
+gist: The flow keeps the product of the coordinates of a lattice vector, and this product is what bad approximability
+  bounds from below.
+body: |-
+  *The idea*
+
+  For the vector $v=(e^t(q\alpha-p),e^{-t}q)$ the product of the two coordinates is $q(q\alpha-p)$, whatever $t$ is. A vector is short only if both coordinates are small, so only if this product is small.
+
+  *The argument*
+
+  For a vector $v=(v_1,v_2)$ let $\|v\|=\max(|v_1|,|v_2|)$. Then $|v|\ge\|v\|$.
+
+  *Step 1.* $\Lambda_t$ is a lattice of covolume $1$. It is the image of $\mathbb Z^2$ under the matrix $\begin{pmatrix}-e^t&e^t\alpha\\0&e^{-t}\end{pmatrix}$, whose determinant is $-1$.
+
+  A constant $c$ in the definition may be replaced by a smaller one, so we may suppose $c\le1$.
+
+  *Step 2.* If $|q\alpha-p|\ge\frac cq$ for all $p$ and $q\ge1$ with $0<c\le1$, then $\lambda(\Lambda_t)\ge\sqrt c$ for all $t\ge0$. Let $v$ belong to $(p,q)\ne(0,0)$. If $q\ne0$, then $\|v\|^2\ge|v_1||v_2|=|q||q\alpha-p|\ge c$, also for $q<0$, since $(p,q)$ and $(-p,-q)$ give $\pm v$. If $q=0$, then $p\ne0$ and $\|v\|=e^t|p|\ge1\ge\sqrt c$.
+
+  *Step 3.* If $\lambda(\Lambda_t)\ge\varepsilon$ for all $t\ge0$, then $\alpha$ is badly approximable. We may suppose $\varepsilon\le1$. If $\alpha=\frac pq$ with $q\ge1$, the vector for $(p,q)$ is $(0,e^{-t}q)$, whose length tends to $0$. So $\alpha$ is irrational. Let $p$ and $q\ge1$ be integers, and let $\eta<\frac\varepsilon{\sqrt2}$ be positive. Choose $t\ge0$ with $e^{-t}q=\eta$; this is possible since $q\ge1>\eta$. The vector $v$ for $(p,q)$ has $|v_2|=\eta$. If $|v_1|<\eta$, then $|v|<\sqrt2\eta<\varepsilon$, which is impossible. So $\eta\le|v_1|=e^t|q\alpha-p|=\frac q\eta|q\alpha-p|$, and $|q\alpha-p|\ge\frac{\eta^2}q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: geo.lattice.dani
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\Lambda_t$ is a lattice of covolume $1$.
+  title: The covolume ;
+- id: s2
+  output: If $|q\alpha-p|\ge\frac cq$ for all $p$ and $q\ge1$ with $0<c\le1$, then $\lambda(\Lambda_t)\ge\sqrt c$
+    for all $t\ge0$.
+  title: Bad approximation gives no short vectors ;
+- id: s3
+  output: If $\lambda(\Lambda_t)\ge\varepsilon$ for all $t\ge0$, then $\alpha$ is badly approximable.
+  title: No short vectors gives bad approximation ;
+hypotheses:
+- hypothesis: t is not negative
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/Dani.lean
+  declaration: Arche.Lessons.DynamicsTwo.Dani.certificate
+  scope: Both directions of Dani's correspondence for every real α, with Λ_t the set of vectors (e^t(qα-p), e^{-t}q)
+    and λ(Λ_t) the infimum of the Euclidean lengths of its nonzero vectors. Step 1 is formalised as the matrix identity
+    and det = -1 (with the consequence that only (p,q) = 0 gives 0), not as a volume; steps 2 and 3 follow the prose
+    (the max-coordinate bound, c shrunk to min(c,1), and in step 3 η = ε/2 < ε/√2 and t = log(q/η)).

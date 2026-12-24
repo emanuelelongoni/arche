@@ -1,0 +1,72 @@
+id: logic.complexity.sipser-lautemann.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: A few shifts of a large set cover everything
+gist: Shifting a set of random choices a few times covers all choices if the set is large, and cannot do so if it
+  is small.
+body: |-
+  *The idea*
+
+  This proof is by Lautemann. Let $W$ be the set of the random choices with the answer "yes". It is nearly everything or nearly nothing. In the first case a few copies of $W$, moved in the space of all choices, cover the space. In the second case they are too small to do so.
+
+  *The argument*
+
+  *Step 1.* There are $R\in\mathbf P$ and a polynomial $p$ for $L$ as in the definition of $\mathbf{BPP}$ such that with $m=p(|x|)\ge2$ the probability of an error is less than $\frac1{2m}$ for each $x$. This is [[logic.complexity.bpp-amplify]]. Let $V=\{0,1\}^m$ with the addition $\oplus$ modulo $2$ in each place, and let $W_x$ be the set of all $w\in V$ with $(x,w)\in R$. So $|W_x|>(1-\frac1{2m})2^m$ if $x\in L$, and $|W_x|<\frac1{2m}2^m$ if $x\notin L$.
+
+  *Step 2.* If $x\in L$, there are $u_1,\ldots,u_m\in V$ such that for every $v\in V$ at least one $v\oplus u_i$ is in $W_x$. Choose the $u_i$ independently and uniformly. For a fixed $v$ the words $v\oplus u_i$ are independent and uniform too. So with a probability of less than $(\frac1{2m})^m$ none of them is in $W_x$. There are $2^m$ words $v$. So the probability that some $v$ fails is less than $2^m(\frac1{2m})^m=m^{-m}<1$.
+
+  *Step 3.* If $x\notin L$, then for all $u_1,\ldots,u_m\in V$ there is $v\in V$ such that no $v\oplus u_i$ is in $W_x$. For each $i$ there are $|W_x|$ words $v$ with $v\oplus u_i\in W_x$. Together these are fewer than $m\cdot\frac1{2m}2^m<2^m$ words.
+
+  *Step 4.* $L\in\Sigma_2\cap\Pi_2$. By the last two steps $x\in L$ if and only if there is $u=(u_1,\ldots,u_m)$ such that for all $v\in V$ at least one of $(x,v\oplus u_1),\ldots,(x,v\oplus u_m)$ is in $R$. This condition on $(x,u,v)$ can be checked in polynomial time. Fill up $v$ with bits that are ignored, so that $u$ and $v$ have the same length $m^2$. So $\mathbf{BPP}\subseteq\Sigma_2$. The complement of $L$ is in $\mathbf{BPP}$ too, so it is in $\Sigma_2$, and $L\in\Pi_2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.sipser-lautemann
+requires:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+  reason: Make the error smaller than one over twice the number of random bits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $R\in\mathbf P$ and a polynomial $p$ for $L$ as in the definition of $\mathbf{BPP}$ such that
+    with $m=p(|x|)\ge2$ the probability of an error is less than $\frac1{2m}$ for each $x$.
+  title: A small error ;
+- id: s2
+  output: If $x\in L$, there are $u_1,\ldots,u_m\in V$ such that for every $v\in V$ at least one $v\oplus u_i$ is
+    in $W_x$.
+  title: Large sets have shifts that cover everything
+  after:
+  - s1
+- id: s3
+  output: If $x\notin L$, then for all $u_1,\ldots,u_m\in V$ there is $v\in V$ such that no $v\oplus u_i$ is in
+    $W_x$.
+  title: Small sets do not
+  after:
+  - s1
+- id: s4
+  output: $L\in\Sigma_2\cap\Pi_2$.
+  title: The two quantifiers
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: L is in BPP
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Complexity/SipserLautemann.lean
+  declaration: Arche.Lessons.Complexity.SipserLautemann.certificate
+  scope: 'The random words are V = Fin m → Bool with ⊕ the exclusive or, probabilities are counts over V (uniform
+    distribution = counting), and step 1 is taken from the certified amplification (Amplify.lean). Steps 2 and 3
+    are the counting arguments of the prose (the probabilistic choice of u_1,…,u_m in step 2 is the count of bad
+    tuples, less than all (2^m)^m tuples), and step 4 gives x ∈ L ⟺ ∃u ∀v ∃i (x, v⊕u_i) ∈ R'' and the same form
+    for the complement with the opposite answers. Not formalised: that the test on (x,u,v) runs in polynomial time,
+    and padding v from m to m² ignored bits; BPP is modelled by its probability conditions only.'

@@ -1,0 +1,60 @@
+id: logic.complexity.adleman.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: More good words than bad ones
+gist: If the error is smaller than one over the number of inputs, the bad random bits of all inputs together do
+  not fill the space.
+body: |-
+  *The idea*
+
+  For each input only few choices of the random bits are bad. There are only $2^n$ inputs of length $n$. So some choice is good for all of them.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[logic.complexity.bpp-amplify]] there are $R\in\mathbf P$ and a polynomial $p$ such that for each $x$ of length $n$ the probability of an error is less than $2^{-n}$. There are $2^n$ words of length $n$. So the probability that a random $w$ of length $p(n)$ leads to an error for at least one of them is less than $1$. Hence there is a word $w_n$ that leads to no error for any $x$ of length $n$.
+
+  *Step 2.* Let $M$ be a machine that decides a problem $R'$ in time $t(m)$ for words of length $m$, where $t$ is a polynomial. Then for each $m$ there is a circuit with $m$ inputs whose size is bounded by a polynomial in $m$ and whose output says whether $M$ accepts. We may suppose that $M$ does nothing more after it has stopped. In $t(m)$ steps each head stays within distance $t(m)$ of its start. We describe the situation after $i$ steps by bits: for each tape, each of these at most $2t(m)+1$ cells and each symbol one bit "the cell contains this symbol", for each tape and each cell one bit "the head is here", and for each state one bit "this is the state". For $i=0$ these bits are constants, inputs or negations of inputs. The bits after $i+1$ steps are computed from the bits after $i$ steps. First one computes for each tape and each symbol the bit "the head of this tape reads this symbol": it is an "or" over all cells of an "and" of two bits. From these finitely many bits and the state one finds with a number of gates that depends only on $M$ the new state, the symbols to be written and the moves of the heads. Then each cell gets its new symbol, which is the old one unless the head is there, and a head is at a cell if it was there or at a neighbouring cell and has moved accordingly. So each step costs at most $c\,t(m)+c$ gates with a constant $c$ that depends on $M$, and there are $t(m)$ steps. The output is the bit "the state is the accepting one" at the end.
+
+  *Step 3.* Part (b) holds. The pairs $(x,w_n)$ with $|x|=n$ are written as words of the same length $m$, which is bounded by a polynomial in $n$, and in which the bits of $x$ stand at fixed places. Take the circuit of the second step for $R$ and this $m$. Replace the inputs that belong to $w_n$ and to the fixed parts of the word by constants. For $L\in\mathbf P$ the argument also applies, because $\mathbf P\subseteq\mathbf{BPP}$, or directly by the second step. $\blacksquare$
+
+  *Remarks*
+
+  The word $w_n$ exists, but the proof gives no fast way to find it. So the theorem does not show $\mathbf{BPP}=\mathbf P$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.adleman
+requires:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+  reason: Make the error smaller than one over the number of words of length n.
+- atom: logic.complexity.machine
+  capability: apply
+  reason: Follow the cells of a machine step by step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One word for all inputs ;
+- id: s2
+  output: Let $M$ be a machine that decides a problem $R'$ in time $t(m)$ for words of length $m$, where $t$ is
+    a polynomial.
+  title: Fast computations have small circuits ;
+- id: s3
+  output: Part (b) holds.
+  title: Fix the random bits
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: L is in BPP
+  used_in:
+  - s1

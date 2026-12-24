@@ -1,0 +1,78 @@
+id: nt.elliptic.generic-logarithm.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Every element is a linear form
+gist: The method only ever sees linear expressions in the unknown number, and it learns something only when two
+  of them agree by accident.
+body: |-
+  *The idea*
+
+  All elements that occur are of the form $a+bx$ with numbers $a,b$ that the method knows. As long as different forms have different values, the names are just new random names and say nothing about $x$.
+
+  *The argument*
+
+  The random bits of the method are independent of $x$ and $\sigma$. If the bound holds for every fixed choice of them, it holds on the average. So we may suppose that the method uses no random bits.
+
+  *Step 1.* To each name that the method has got belongs a polynomial $f=a+bX$ with known $a,b\in\mathbb Z/p$ such that the name is $\sigma(f(x))$. At the beginning these are $1$ and $X$. If $f$ and $g$ belong to the two names of a step, then $f+g$ or $f-g$ belongs to the answer. If a name belongs to several polynomials, take the first one. Together there are at most $m+2$ polynomials $f_1=1$, $f_2=X$, $f_3,\ldots$ in the order of their appearance.
+
+  *Step 2.* Consider a second game with the same method, in which $x$ plays no role: whenever a polynomial occurs that has not occurred before, the method gets a name that is chosen uniformly among the names not used so far, and for a polynomial that has occurred before it gets the same name as before. In this game the answer $y$ is independent of $x$. For the names are chosen without any use of $x$. If there are no unused names left, then $m+2>p$, and the bound to be proved is more than $1$. So let $m+2\le p$.
+
+  *Step 3.* Play the second game, and let $f_1,\ldots,f_k$ be the different polynomials in it; if their values $f_1(x),\ldots,f_k(x)$ are different, the first game has the same course. More precisely, the names in the second game are a random injective assignment to the polynomials. In the first game one can choose $\sigma$ step by step: each time a new value $f_i(x)$ appears, its name is chosen uniformly among the names not used so far. As long as no two different polynomials have the same value at $x$, this is the same rule as in the second game. So the two games can be played with the same $x$ and the same random choices such that they agree until, for the first time, two different polynomials of the second game have the same value at $x$.
+
+  *Step 4.* The bound holds. In the first game $y=x$ can happen only if in the second game two different polynomials have the same value at $x$, or if $y=x$ in the second game. In the second game the polynomials and $y$ are independent of $x$. Two different polynomials $f_i,f_j$ of a degree of at most $1$ agree for at most one value of $x$ by [[ring.poly.root-bound]]. There are at most $\frac{(m+2)(m+1)}2$ pairs. So the first case has a probability of at most $\frac{(m+1)(m+2)}{2p}$, and the second one has the probability $\frac1p$.
+
+  *Step 5.* If the probability is at least $\frac12$, then $(m+1)(m+2)\ge p-2$. So $(m+2)^2\ge p-2$ and $m\ge\sqrt{p-2}-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: nt.elliptic.generic-logarithm
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Conclude that two different linear forms agree for at most one value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: To each name that the method has got belongs a polynomial $f=a+bX$ with known $a,b\in\mathbb Z/p$ such
+    that the name is $\sigma(f(x))$.
+  title: Linear forms ;
+- id: s2
+  output: 'Consider a second game with the same method, in which $x$ plays no role: whenever a polynomial occurs
+    that has not occurred before, the method gets a name that is chosen uniformly among the names not used so far,
+    and for a polynomial that has occurred before it gets the same name as before.'
+  title: A game that does not depend on x
+  after:
+  - s1
+- id: s3
+  output: Play the second game, and let $f_1,\ldots,f_k$ be the different polynomials in it; if their values $f_1(x),\ldots,f_k(x)$
+    are different, the first game has the same course.
+  title: The two games agree unless forms collide
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The bound holds.
+  title: The probability
+  after:
+  - s2
+  - s3
+- id: s5
+  output: If the probability is at least $\frac12$, then $(m+1)(m+2)\ge p-2$.
+  title: The number of steps
+  after:
+  - s4
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s4
+- hypothesis: x and the bijection are independent and uniform
+  used_in:
+  - s2
+  - s3
+  - s4

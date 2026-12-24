@@ -1,0 +1,32 @@
+id: top.dynamics.kneading
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Itineraries are ordered like the points
+gist: For a map of an interval that rises and then falls, the sequence of sides visited by an orbit is monotone
+  in the starting point, in an order that is reversed after each visit to the falling side.
+body: |-
+  Let $I=[0,1]$ and let $q:I\to I$ be continuous, strictly increasing on $[0,\frac12]$ and strictly decreasing on $[\frac12,1]$. For $x\in I$ let its *itinerary* $\iota(x)=s_0s_1s_2\ldots$ be the sequence with $s_n=L$ if $q^n(x)<\frac12$, $s_n=C$ if $q^n(x)=\frac12$, and $s_n=R$ if $q^n(x)>\frac12$. Order the symbols by $L<C<R$. Compare two different sequences of symbols at the first place $k$ where they differ: if the common part $s_0\cdots s_{k-1}$ contains an even number of $R$, the sequence with the larger symbol at $k$ is larger; if the number is odd, it is smaller. This is the *signed order*.
+
+  (a) If $0\le x<y\le1$, then $\iota(x)\le\iota(y)$ in the signed order.
+
+  (b) The *kneading sequence* of $q$ is $\kappa(q)=\iota(q(\frac12))$. Every itinerary $\iota(x)$ satisfies $\sigma^n\iota(x)\le\kappa(q)$ for all $n\ge1$ with $s_{n-1}\ne C$, where $\sigma$ removes the first symbol.
+
+  *The quadratic family* (quoted)
+
+  For $q_\lambda(x)=\lambda x(1-x)$ with $0<\lambda\le4$, Milnor and Thurston proved, with a step due to Douady, Hubbard and Sullivan, that $\lambda\mapsto\kappa(q_\lambda)$ is nondecreasing in the signed order. So the orbits that can occur for $q_\lambda$, which are governed by (b), can only increase with $\lambda$: the kneading sequence decides the order in which periodic orbits appear. This is quoted here and not proved.
+
+  *First cases*
+
+  For $\lambda=2$ the point $\frac12$ is fixed and $\kappa=CCC\ldots$. For $\lambda=1+\sqrt5$ we have $q_\lambda(\frac12)=\frac\lambda4$ and $q_\lambda(\frac\lambda4)=\frac{\lambda^2(4-\lambda)}{16}=\frac12$, because $(6+2\sqrt5)(3-\sqrt5)=8$; so $\kappa=RCRC\ldots$, and $\frac12$ has period $2$. For $\lambda=4$ we have $q(\frac12)=1$ and $q(1)=0=q(0)$, so $\kappa=RLLL\ldots$, the largest possible value, and by (b) it allows every itinerary.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Know orbits and periodic points.
+parts:
+- id: first-cases
+  title: First cases

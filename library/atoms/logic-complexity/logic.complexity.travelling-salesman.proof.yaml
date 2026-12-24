@@ -1,0 +1,76 @@
+id: logic.complexity.travelling-salesman.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Make every missing edge very expensive
+gist: Give the edges of a graph the distance one and all other pairs a huge distance; a good enough trip then shows
+  whether the graph has a Hamilton cycle.
+body: |-
+  *The idea*
+
+  One creates a gap: the best trip is either very short or very long. A method with a guaranteed factor cannot confuse the two cases.
+
+  *The argument*
+
+  We may replace $c$ by a larger integer. Let $G$ be a graph with the vertices $1,\ldots,n$. If $n\le2$, it has no Hamilton cycle, and this answer is given at once. So let $n\ge3$.
+
+  *Step 1.* Let $d(i,j)=1$ if $i$ and $j$ are joined in $G$, and $d(i,j)=cn+1$ otherwise; if $G$ has a Hamilton cycle, then $m(d)=n$, and otherwise every round trip is longer than $cn$. A Hamilton cycle is a round trip of the length $n$, and no trip is shorter, since every distance is at least $1$. If there is none, every round trip uses at least one pair that is not joined, and so its length is at least $cn+1$.
+
+  *Step 2.* If the method exists, one can decide in polynomial time whether $G$ has a Hamilton cycle. Compute $d$, whose values have about $\log_2(cn+1)$ digits, and apply the method. If $G$ has a Hamilton cycle, the trip found has a length of at most $c\,m(d)=cn$. If not, its length is more than $cn$. So the length of the trip gives the answer.
+
+  *Step 3.* Then $\mathbf P=\mathbf{NP}$. By [[logic.complexity.hamilton-cycle]] the problem in the second step is NP-complete. Use [[logic.complexity.np-facts]]. $\blacksquare$
+
+  *Remarks*
+
+  The proof also works if $c$ is replaced by a function $c(n)$ with integer values that can be computed in polynomial time, for example $2^n$. The distances in the proof violate the triangle inequality as soon as a missing edge can be replaced by two edges. With the triangle inequality a trip of at most twice the smallest length is found quickly: walk around a shortest spanning tree and leave out the towns already visited.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.travelling-salesman
+requires:
+- atom: logic.complexity.hamilton-cycle
+  capability: apply
+  reason: Use that finding a Hamilton cycle is NP-complete.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: Conclude that P and NP agree if an NP-complete problem is in P.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $d(i,j)=1$ if $i$ and $j$ are joined in $G$, and $d(i,j)=cn+1$ otherwise; if $G$ has a Hamilton cycle,
+    then $m(d)=n$, and otherwise every round trip is longer than $cn$.
+  title: The distances ;
+- id: s2
+  output: If the method exists, one can decide in polynomial time whether $G$ has a Hamilton cycle.
+  title: The method decides
+  after:
+  - s1
+- id: s3
+  output: Then $\mathbf P=\mathbf{NP}$.
+  title: The conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: the distances need not satisfy the triangle inequality
+  used_in:
+  - s1
+- hypothesis: the method guarantees the factor c
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Complexity/TravellingSalesman.lean
+  declaration: Arche.Lessons.Complexity.TravellingSalesman.certificate
+  scope: 'Steps 1 and 2 are formalised for every graph on n ≥ 3 vertices (round trips are permutations, c ≥ 1 real
+    is replaced by ⌈c⌉): the gap m(d) = n against length > ⌈c⌉n, and that a trip within the factor c decides whether
+    there is a Hamilton cycle. Step 3 uses P and NP of NpFacts.lean and its certified consequence (P = NP if an
+    NP-complete problem is in P); two inputs are hypotheses: the NP-completeness of the Hamilton cycle problem (the
+    cited atom logic.complexity.hamilton-cycle, not certified in Lean), and that the procedure "compute d, apply
+    the method, compare with ⌈c⌉n" (graphs with fewer than three vertices decided directly) is a timed program of
+    polynomial cost; its polynomial running time is not formalised, its correctness is.'

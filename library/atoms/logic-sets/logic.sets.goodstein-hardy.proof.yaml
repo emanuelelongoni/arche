@@ -1,0 +1,77 @@
+id: logic.sets.goodstein-hardy.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: One step down the ordinal
+gist: Subtracting one in the new base is the same as taking the predecessor of the ordinal along fundamental sequences
+  at the new base.
+body: |-
+  *The idea*
+
+  When $m$ ends with $x^e$ and $e>0$, the number $m-1$ ends with digits $x-1$ in all places below $e$. The ordinal of $m$ ends with $\omega^{o(e)}$, and going down along fundamental sequences at $x$ produces exactly these digits.
+
+  *The argument*
+
+  *Step 1.* For $x\ge1$ let $P_x(\alpha)$ for $0<\alpha<\varepsilon_0$ be defined by $P_x(\alpha+1)=\alpha$ and $P_x(\alpha)=P_x(\alpha[x])$ for limits; then $P_x(\gamma+\delta)=\gamma+P_x(\delta)$ whenever $\gamma+\delta$ is a normal form written as $\gamma$ followed by the terms of $\delta>0$. The recursion ends, since $\alpha[x]<\alpha$. The fundamental sequence and the predecessor change only the last term of the normal form, so both sides follow the same recursion.
+
+  *Step 2.* For $x\ge1$ and $\varepsilon>0$ we have $P_x(\omega^\varepsilon)=\omega^{P_x(\varepsilon)}\cdot(x-1)+P_x(\omega^{P_x(\varepsilon)})$. Use induction on $\varepsilon$. If $\varepsilon=\delta+1$, then $\omega^\varepsilon[x]=\omega^\delta\cdot x=\omega^\delta\cdot(x-1)+\omega^\delta$, so by the first step $P_x(\omega^\varepsilon)=\omega^\delta(x-1)+P_x(\omega^\delta)$, and $\delta=P_x(\varepsilon)$. Here $P_x(\omega^0)=P_x(1)=0$. If $\varepsilon$ is a limit, then $P_x(\omega^\varepsilon)=P_x(\omega^{\varepsilon[x]})$ and $P_x(\varepsilon)=P_x(\varepsilon[x])$, and the claim for $\varepsilon[x]<\varepsilon$ gives it for $\varepsilon$.
+
+  *Step 3.* For $x\ge2$ and $M\ge1$ we have $o_x(M-1)=P_x(o_x(M))$. Use induction on $M$. Let $x^e$ be the lowest power of $x$ with a nonzero digit in $M$, and $M=R+x^e$. All terms of $R$ in base $x$ have exponents at least $e$, so $o_x(M)=o_x(R)+\omega^{o_x(e)}$ is a normal form. Moreover $M-1=R+(x^e-1)$, and $x^e-1$ has only exponents below $e$, so $o_x(M-1)=o_x(R)+o_x(x^e-1)$. By the first step it suffices to show $o_x(x^e-1)=P_x(\omega^{o_x(e)})$. For $e=0$ both sides are $0$. For $e\ge1$ we have $x^e-1=(x-1)x^{e-1}+(x^{e-1}-1)$, so $o_x(x^e-1)=\omega^{o_x(e-1)}(x-1)+o_x(x^{e-1}-1)$. By induction, as $e<M$ and $x^{e-1}<x^e\le M$, we have $o_x(e-1)=P_x(o_x(e))$ and $o_x(x^{e-1}-1)=P_x(\omega^{o_x(e-1)})$. The second step with $\varepsilon=o_x(e)$ gives the claim.
+
+  *Step 4.* For $0<\alpha<\varepsilon_0$ and every $x$ we have $H_\alpha(x)=H_{P_x(\alpha)}(x+1)$. Follow the recursion of $P_x$. For $\alpha=\beta+1$ this is the definition. For a limit, $H_\alpha(x)=H_{\alpha[x]}(x)$ and $P_x(\alpha)=P_x(\alpha[x])$.
+
+  *Step 5.* The sequence ends after $H_{o_2(n)}(3)-3$ steps. Let $B(m,b)$ be the base at which the process that starts with $(m,b)$ reaches $0$. We show $B(m,b)=H_{o_b(m)}(b+1)-1$ by induction on the ordinal $o_b(m)$, which decreases along the process by [[logic.sets.goodstein.proof]]. For $m=0$ both sides are $b$. For $m>0$, the next pair is $(m[b]-1,b+1)$. By the proof of Goodstein's theorem $o_{b+1}(m[b])=o_b(m)$, so by the third step $o_{b+1}(m[b]-1)=P_{b+1}(o_b(m))$. By induction and the fourth step
+  $$B(m,b)=H_{P_{b+1}(o_b(m))}(b+2)-1=H_{o_b(m)}(b+1)-1.$$
+  The process for $n$ starts at the base $2$, and each step raises the base by one, so the number of steps is $B(n,2)-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.goodstein-hardy
+requires:
+- atom: logic.sets.goodstein.proof
+  capability: apply
+  reason: Use that changing the base does not change the ordinal, and that the ordinals decrease.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\ge1$ let $P_x(\alpha)$ for $0<\alpha<\varepsilon_0$ be defined by $P_x(\alpha+1)=\alpha$ and $P_x(\alpha)=P_x(\alpha[x])$
+    for limits; then $P_x(\gamma+\delta)=\gamma+P_x(\delta)$ whenever $\gamma+\delta$ is a normal form written as
+    $\gamma$ followed by the terms of $\delta>0$.
+  title: The predecessor ;
+- id: s2
+  output: For $x\ge1$ and $\varepsilon>0$ we have $P_x(\omega^\varepsilon)=\omega^{P_x(\varepsilon)}\cdot(x-1)+P_x(\omega^{P_x(\varepsilon)})$.
+  title: Predecessors of powers
+  after:
+  - s1
+- id: s3
+  output: For $x\ge2$ and $M\ge1$ we have $o_x(M-1)=P_x(o_x(M))$.
+  title: Subtracting one
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $0<\alpha<\varepsilon_0$ and every $x$ we have $H_\alpha(x)=H_{P_x(\alpha)}(x+1)$.
+  title: Hardy functions take predecessors
+  after:
+  - s1
+- id: s5
+  output: The sequence ends after $H_{o_2(n)}(3)-3$ steps.
+  title: The number of steps
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/LogicTwo/GoodsteinHardy.lean
+  declaration: Arche.Lessons.LogicTwo.GoodsteinHardy.goodsteinHardy
+  scope: Fundamental sequences, the Hardy functions and P_x are formalised as their graphs (inductive relations
+    on ordinals), with the normal form γ + ω^β expressed by ω^β ∣ γ; the theorem proves α[x] unique and below α,
+    H a function, and that the Goodstein sequence of n (seq of logic.sets.goodstein.proof, ordinals o_b by its Rep)
+    first reaches 0 at step H_{o_2(n)}(3) − 3. Steps 1 to 5 follow the prose (step 1 by induction on the recursion
+    of P_x, step 3 by strong induction on M with M = R + x^e and the base-x additivity of o_x, step 5 by induction
+    on the ordinal); ε₀ is not named, since the relations need no bound, and the worked examples (H_n, H_ω, H_{ω²},
+    n = 3) are not formalised.

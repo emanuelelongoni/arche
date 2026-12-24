@@ -1,0 +1,35 @@
+id: logic.complexity.bpp
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Problems that chance can solve quickly
+gist: A problem is in this class if a fast computation with random bits gives the right answer with probability
+  two thirds for every input.
+body: |-
+  $\mathbf{BPP}$ is the set of all problems $L$ for which there are a problem $R\in\mathbf P$ of pairs of words and a polynomial $p$ with $p(n)\in\mathbb N$ for all $n\in\mathbb N$, such that for every word $x$
+  $$P\bigl((x,w)\in R\bigr)\ge\tfrac23\ \text{ if }x\in L,\qquad P\bigl((x,w)\in R\bigr)\le\tfrac13\ \text{ if }x\notin L.$$
+  Here $w$ is chosen uniformly among the words of length $p(|x|)$. We call $w$ the *random bits*, and say that $R$ *errs* for $x$ and $w$ if $(x,w)\in R$ and $x\notin L$, or $(x,w)\notin R$ and $x\in L$. The probability of an error is at most $\frac13$ for every $x$. The name stands for "bounded error, probabilistic, polynomial".
+
+  *What is random*
+
+  The input $x$ is not random. A method that is right for most inputs and always wrong for a few is not allowed.
+
+  *Easy facts*
+
+  $\mathbf P\subseteq\mathbf{BPP}$, since one may ignore the random bits. If $L\in\mathbf{BPP}$, then its complement is in $\mathbf{BPP}$ too: exchange the two answers. It is not known whether $\mathbf{BPP}=\mathbf P$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: apply
+  reason: Say what polynomial time means for a problem of pairs of words.
+- atom: prob.finite.space
+  capability: read
+  reason: Know probabilities on a finite set.
+parts:
+- id: what-is-random
+  title: What is random
+- id: easy-facts
+  title: Easy facts

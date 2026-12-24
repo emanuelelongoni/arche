@@ -1,0 +1,38 @@
+id: logic.sets.constructible
+kind: statement
+cluster: logic-sets
+status: draft
+title: The constructible universe
+gist: The sets that are forced to exist by definability alone form a model of set theory in which choice and the
+  continuum hypothesis hold.
+body: |-
+  For a set $X$ let $\operatorname{Def}(X)$ be the set of the subsets of $X$ that are defined in the structure $(X,\in)$ by a formula with parameters from $X$. Define by recursion on the ordinals
+  $$L_0=\varnothing,\qquad L_{\alpha+1}=\operatorname{Def}(L_\alpha),\qquad L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha\ \text{ for limits }\lambda,$$
+  and let $L$ be the class of all sets that lie in some $L_\alpha$, the *constructible universe*.
+
+  (Gödel, 1938; quoted) Working in ZF:
+
+  (a) $L$ with the relation $\in$ is a model of ZF, and it contains all ordinals.
+
+  (b) In $L$ every set is constructible: $L$ satisfies the axiom $V=L$.
+
+  (c) $L$ satisfies the axiom of choice. There is a well-order of $L$ defined by a formula: order sets by the first $\alpha$ with $x\in L_{\alpha+1}$, then by the least formula and parameters that define them.
+
+  (d) $L$ satisfies the generalised continuum hypothesis $2^{\aleph_\alpha}=\aleph_{\alpha+1}$ for all $\alpha$. The key step is the condensation lemma: every subset of $\omega_\alpha$ in $L$ lies in $L_{\omega_{\alpha+1}}$.
+
+  So if ZF is consistent, so is ZF with the axiom of choice and the generalised continuum hypothesis. Together with Cohen's theorem in [[logic.forcing.ctm]], the continuum hypothesis is independent of ZFC, if ZFC is consistent. Nothing here is proved in this library.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Know ordinals and transfinite recursion.
+- atom: logic.models.structure
+  capability: read
+  reason: Know formulas and their truth in a structure.
+relations:
+- relation: illuminates
+  target: logic.forcing.ctm
+  reason: Forcing gives the other half of the independence of the continuum hypothesis.

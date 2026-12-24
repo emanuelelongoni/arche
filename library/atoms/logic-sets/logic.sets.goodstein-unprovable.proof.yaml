@@ -1,0 +1,64 @@
+id: logic.sets.goodstein-unprovable.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: A program that Peano arithmetic would have to bound
+gist: If arithmetic proved that every Goodstein sequence ends, it would prove that counting the steps from towers
+  of twos is a total function, and this function is too fast.
+body: |-
+  *The idea*
+
+  A proof in arithmetic that a search ends bounds the time of the search. The time of a Goodstein sequence is a Hardy function at an ordinal that can be made as large as wanted below $\varepsilon_0$.
+
+  *The argument*
+
+  *Step 1.* Let $t_0=1$ and $t_{k+1}=2^{t_k}$; then $o_2(t_k)=\omega_k$, and the sequence that starts with $t_k$ has $H_{\omega_k}(3)-3$ steps. The hereditary expression of $t_{k+1}=2^{t_k}$ in base $2$ is $2$ to the hereditary expression of $t_k$, and $o_2(1)=1=\omega_0$. So by induction $o_2(t_k)=\omega_k$. The number of steps is given by [[logic.sets.goodstein-hardy]].
+
+  *Step 2.* If Peano arithmetic proves Goodstein's theorem, it proves that the program which computes $t_k$ and then runs the Goodstein sequence from $t_k$, counting the steps, gives a total function, which by the first step is $f(k)=H_{\omega_k}(3)-3$. The program for $t_k$ is a loop, and arithmetic proves that it ends. Running the sequence and counting is a search that ends when $0$ is reached, and the theorem says that it is reached.
+
+  *Step 3.* This is impossible. Adding $3$ at the end of the program gives a program that Peano arithmetic proves total too, and it computes $k\mapsto H_{\omega_k}(3)$. By (W) this function is dominated by some $H_\alpha$ with $\alpha<\varepsilon_0$. This contradicts (G). $\blacksquare$
+
+  *Remarks*
+
+  The proof shows more: the theory that proves Goodstein's theorem must prove that the ordinals below $\varepsilon_0$ admit no infinite descending sequences, which is where Gentzen's analysis of arithmetic, in [[logic.proof-theory.gentzen]], begins.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.goodstein-unprovable
+requires:
+- atom: logic.sets.goodstein-hardy
+  capability: apply
+  reason: Compute the number of steps for a tower of twos.
+relations:
+- relation: illuminates
+  target: logic.proof-theory.gentzen
+  reason: Gentzen's ordinal analysis is the source of the bound on what arithmetic proves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $t_0=1$ and $t_{k+1}=2^{t_k}$; then $o_2(t_k)=\omega_k$, and the sequence that starts with $t_k$ has
+    $H_{\omega_k}(3)-3$ steps.
+  title: Towers of twos ;
+- id: s2
+  output: If Peano arithmetic proves Goodstein's theorem, it proves that the program which computes $t_k$ and then
+    runs the Goodstein sequence from $t_k$, counting the steps, gives a total function, which by the first step
+    is $f(k)=H_{\omega_k}(3)-3$.
+  title: A total program
+  after:
+  - s1
+- id: s3
+  output: This is impossible.
+  title: The contradiction
+  after:
+  - s2
+hypotheses:
+- hypothesis: the theorems W and G
+  used_in:
+  - s3

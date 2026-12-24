@@ -1,0 +1,37 @@
+id: ana.quantum.factor-from-order
+kind: statement
+cluster: ana-quantum
+status: draft
+title: From the order of a number to a factor
+gist: If one can find the order of random numbers modulo n, one can split n.
+body: |-
+  Let $n$ be an odd number that is divisible by exactly $k\ge2$ different primes. For an integer $a$ without a common prime divisor with $n$ let $r$ be its *order* modulo $n$, the least $r\ge1$ with $a^r\equiv1$ modulo $n$.
+
+  (a) If $r$ is even and $a^{r/2}\not\equiv-1$ modulo $n$, then the greatest common divisor of $a^{r/2}-1$ and $n$ is a divisor of $n$ different from $1$ and $n$.
+
+  (b) Let $a$ be uniformly distributed among the numbers in $\{1,\ldots,n\}$ without a common prime divisor with $n$. The condition in (a) holds with a probability of at least $1-\dfrac1{2^{k-1}}\ge\dfrac12$.
+
+  *The algorithm of Shor*
+
+  The function $f(x)=a^x$ modulo $n$ has the exact period $r<n$. Together with [[ana.quantum.period-finding]] one gets a method with random outcomes that splits $n$. If $n$ is even or a power of a prime, one finds this directly, by comparing $n$ with the whole numbers closest to its roots. The powers $a^x$ for $0\le x<N$ are computed with the squares $a,a^2,a^4,\ldots$, and we quote that such a computation can be made into a unitary operator $e_x\otimes g_0\mapsto e_x\otimes g_{f(x)}$ which is a product of a number of small steps that is bounded by a polynomial in $\log n$. The Fourier transform needs about $2(\log_2n)^2$ steps by [[ana.quantum.fourier-gates]]. No ordinary method is known that splits numbers in a time bounded by a polynomial in $\log n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: read
+  reason: Know the group of the units modulo a prime.
+- atom: ring.crt.family-product
+  capability: read
+  reason: Compute modulo several prime powers at the same time.
+relations:
+- relation: illuminates
+  target: ana.quantum.period-finding
+  reason: The order this reduction needs is what period finding computes.
+- relation: illuminates
+  target: ana.quantum.fourier-gates
+  reason: The quantum Fourier transform built there is the step that finds the order.
+parts:
+- id: the-algorithm-of-shor
+  title: The algorithm of Shor

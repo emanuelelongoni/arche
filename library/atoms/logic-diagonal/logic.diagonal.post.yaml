@@ -1,0 +1,21 @@
+id: logic.diagonal.post
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Post's correspondence problem is undecidable
+gist: No program decides whether some sequence of dominoes spells the same word on top and at the bottom.
+body: |-
+  Let $\Sigma$ be a finite alphabet. An *instance* of the correspondence problem is a finite list of pairs $(t_1,b_1),\ldots,(t_k,b_k)$ of words over $\Sigma$. A *solution* is a sequence $i_1,\ldots,i_n$ with $n\ge1$ and
+  $$t_{i_1}t_{i_2}\cdots t_{i_n}=b_{i_1}b_{i_2}\cdots b_{i_n}.$$
+
+  *Turing machines.* A machine has a finite set $Q$ of states with a start state $q_0$, a finite tape alphabet $\Gamma$ with a blank $\sqcup$, and a partial function $\delta:Q\times\Gamma\to Q\times\Gamma\times\{L,R\}$. Its tape has cells $1,2,3,\ldots$, all blank at the start, and the head starts at cell $1$ in the state $q_0$. In the state $q$ reading $a$ with $\delta(q,a)=(p,c,D)$ it writes $c$, moves one cell left ($L$) or right ($R$) and goes to the state $p$. It *halts* when $\delta(q,a)$ is not defined. We consider only machines that never move left from cell $1$; this is no restriction, since a machine can mark cell $1$ at its first step. We quote that no program decides for every such machine whether it halts. This follows from [[logic.diagonal.halting]] and Turing's theorem, also quoted, that the computable partial functions are those that Turing machines compute.
+
+  (Post, 1946) There is no program that decides for every instance whether it has a solution. This holds already for $|\Sigma|=2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.halting
+  capability: read
+  reason: Know that halting cannot be decided.

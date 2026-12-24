@@ -1,0 +1,20 @@
+id: logic.complexity.sipser-lautemann
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Chance lies in the second level
+gist: That most random choices are good can be said with one "there are" and one "for all" over short words.
+body: |-
+  Let $\Sigma_2$ be the set of all problems $L$ for which there are a problem $S\in\mathbf P$ of triples of words and a polynomial $q$ such that for all $x$
+  $$x\in L\iff\text{there is }u\text{ with }|u|=q(|x|)\text{ such that for all }v\text{ with }|v|=q(|x|)\text{ we have }(x,u,v)\in S.$$
+  Let $\Pi_2$ be the set of the complements of the problems in $\Sigma_2$. These two classes form the second level of the *polynomial hierarchy*.
+
+  (Sipser, Gács, Lautemann) $\mathbf{BPP}\subseteq\Sigma_2\cap\Pi_2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: apply
+  reason: Know which problems chance solves in polynomial time.

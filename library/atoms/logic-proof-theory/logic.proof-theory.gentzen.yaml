@@ -1,0 +1,36 @@
+id: logic.proof-theory.gentzen
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Gentzen's consistency proof for arithmetic
+gist: The consistency of Peano arithmetic follows from finite combinatorics together with the statement that there
+  is no infinite descending sequence below the ordinal epsilon zero, and arithmetic proves that statement for every
+  smaller ordinal but not for epsilon zero itself.
+body: |-
+  Ordinals below $\varepsilon_0$ are coded by natural numbers through their Cantor normal forms, so that the order becomes a decidable relation $\prec$ on $\mathbb N$. For $\alpha\le\varepsilon_0$ let $\mathrm{TI}(\alpha)$ be the schema of *transfinite induction* along $\prec$ below $\alpha$: for each formula $\varphi(x)$, if $\varphi$ holds at $x$ whenever it holds at all $y\prec x$, then $\varphi$ holds at all $x\prec\alpha$. Let PRA be primitive recursive arithmetic, which has the defining equations of primitive recursive functions and induction for formulas without quantifiers.
+
+  Quoted:
+
+  (a) (Gentzen, 1936) PRA together with $\mathrm{TI}(\varepsilon_0)$ for formulas without quantifiers proves the consistency of Peano arithmetic, $\operatorname{Con}_{\mathrm{PA}}$. To each proof in arithmetic one assigns an ordinal below $\varepsilon_0$, and a proof of $0=1$ is turned into one with a smaller ordinal by steps that remove cuts and inductions.
+
+  (b) (Gentzen, 1943) For every $\alpha<\varepsilon_0$, Peano arithmetic proves $\mathrm{TI}(\alpha)$.
+
+  Consequence:
+
+  (c) Peano arithmetic does not prove $\mathrm{TI}(\varepsilon_0)$ for formulas without quantifiers, if it is consistent.
+
+  So $\varepsilon_0$ measures arithmetic: it is the least ordinal whose well-foundedness, in this coded form, arithmetic cannot prove.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.calculus
+  capability: read
+  reason: Know cut elimination for first-order logic.
+- atom: logic.diagonal.second-incompleteness
+  capability: read
+  reason: Know that a consistent theory does not prove its own consistency.
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Code the ordinals below epsilon zero by normal forms.

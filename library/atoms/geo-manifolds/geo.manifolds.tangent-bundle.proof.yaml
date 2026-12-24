@@ -40,3 +40,12 @@ steps:
   output: The parts (b) and (c) hold.
 - id: s4
   output: Part (d) holds.
+lean:
+  path: lean/Arche/Lessons/ManifoldForms/TangentBundle.lean
+  declaration: Arche.Lessons.ManifoldForms.TangentBundle.certificate
+  scope: Parts (a) to (d) in full, by Steps 1 to 4, for a manifold of dimension m without boundary; Step 2 is done
+    once in Total.lean for a family of vector spaces with linear coordinates over each chart, and used for TM and
+    for T*M. The topology is the one of the prose (O is open if all Tφ(O ∩ π⁻¹(W)) are), not that of Mathlib's tangent
+    bundle; uniqueness is stated for the topology and the maximal atlas, and the frames are those of the certified
+    definition of a vector bundle. Part (d) is the value of λ on every tangent vector ξ, with dq_i(ξ) the i-th component
+    of D(T*φ)ξ.

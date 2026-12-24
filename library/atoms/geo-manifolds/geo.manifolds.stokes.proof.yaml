@@ -54,3 +54,13 @@ hypotheses:
   used_in:
   - s1
   note: The change of variables contains the absolute value of the determinant.
+lean:
+  path: lean/Arche/Lessons/ManifoldForms/Stokes.lean
+  declaration: Arche.Lessons.ManifoldForms.Stokes.certificate
+  scope: Parts (a) to (d) in full, by Steps 1 to 4, spread over Integral, Orient, HalfSpace, Boundary, Induced,
+    Pieces, Edge and Stokes in the same folder, with orientations as maximal oriented atlases, the change of variables,
+    the partition of unity, the outward-vector-first orientation and the signs for m = 1. The model is Mathlib's
+    {0 ≤ x_1} instead of the prose's {x_1 ≤ 0}, so for m ≥ 2 two minus signs cancel; the integration in x_i on the
+    half space uses Mathlib's divergence theorem on a box in place of Fubini and the fundamental theorem of calculus
+    by hand. That the boundary is a manifold of dimension m - 1, which the prose only says, is proved in Edge.lean,
+    and (b) and (d) hold for every manifold with a smooth embedding onto the boundary.

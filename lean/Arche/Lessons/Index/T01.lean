@@ -1,6 +1,8 @@
 import Arche.Lessons.Cells.Extension
 import Arche.Lessons.Cells.Trefoil
 import Arche.Lessons.Cells.Whitehead
+import Arche.Lessons.CharacteristicClasses.Cohomology
+import Arche.Lessons.CharacteristicClasses.LineClasses
 import Arche.Lessons.Coverings.Equivalence
 import Arche.Lessons.LieStructure.HighestWeight
 import Arche.Lessons.LieStructure.JacobsonMorozov
@@ -10,6 +12,10 @@ import Arche.Lessons.LieStructure.Serre
 import Arche.Lessons.LieStructure.WeylCharacter
 import Arche.Lessons.LowDegree.BaerSum
 import Arche.Lessons.LowDegree.FiveTerm
+import Arche.Lessons.ManifoldForms.Forms
+import Arche.Lessons.ManifoldForms.Handle
+import Arche.Lessons.ManifoldForms.Stokes
+import Arche.Lessons.ManifoldForms.TangentBundle
 import Arche.Lessons.Morita.Centre
 import Arche.Lessons.Morita.Decomposition
 import Arche.Lessons.Morita.Kronecker

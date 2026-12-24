@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (c) holds. For a line bundle $L$ we have $P(L)=X$, $L_L=L$ and $a_L=-c_1(L)$ with the class of [[top.bundles.line-classes]]; in $\mathbb F_2$ the sign does not matter. The relation is $a_L+c_1=0$. So $c_1$ is this class. For $\gamma$ over $\mathbb{RP}^n=P(\mathbb R^{n+1})$ it is $a$ by definition, and $a$ generates $H^1$ by [[top.bundles.projective-bundle]] (b). A trivial bundle is a pullback from a point, where $H^i=0$ for $i\ge1$.
 
-  *Step 4.* Part (d) holds. We use induction on the rank $k$. For $k=1$ it is assumed. Let $k\ge2$. The space $P(E)$ is compact and Hausdorff. The bundle $\pi^*E$ can be embedded in a trivial bundle by [[top.bundles.complement]]. With the scalar product of the trivial bundle let $Q$ consist of the vectors in $\pi^*E$ that are perpendicular to $L_E$. This is a vector bundle of rank $k-1$, and $\pi^*E\cong L_E\oplus Q$. By the induction
+  *Step 4.* Part (d) holds. If the rank is not constant, $X$ is the disjoint union of finitely many open and closed sets on which it is, and a class on $X$ is determined by its restrictions to them. So by (a) for the inclusions we may assume that the rank $k$ is constant. We use induction on $k$. For $k=1$ it is assumed. Let $k\ge2$. The space $P(E)$ is compact and Hausdorff. The bundle $\pi^*E$ can be embedded in a trivial bundle by [[top.bundles.complement]]. With the scalar product of the trivial bundle let $Q$ consist of the vectors in $\pi^*E$ that are perpendicular to $L_E$. The orthogonal projection of $\pi^*E$ to $Q$ is continuous. So near a point the projections of $k-1$ suitable sections of $\pi^*E$ form a frame, $Q$ is a vector bundle of rank $k-1$, and $\pi^*E\cong L_E\oplus Q$. By the induction
   $$\pi^*c'(E)=c'(\pi^*E)=c'(L_E)\cup c'(Q)=c(L_E)\cup c(Q)=c(\pi^*E)=\pi^*c(E).$$
   As $\pi^*$ is injective, $c'(E)=c(E)$. $\blacksquare$
 source:
@@ -33,6 +33,9 @@ requires:
 - atom: top.singular.cohomology
   capability: apply
   reason: It gives the product of relative classes.
+- atom: top.bundles.line-classes
+  capability: apply
+  reason: It gives the class on the bundle of lines and its behaviour under pullbacks.
 - atom: top.bundles.complement
   capability: apply
   reason: It embeds a bundle in a trivial one, which gives orthogonal complements.

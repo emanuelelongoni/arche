@@ -7,7 +7,7 @@ gist: On open sets the derivative commutes with every smooth map, in particular 
 body: |-
   *The argument*
 
-  If $M$ has a boundary, a form on an open subset of $H^m$ is smooth if its coefficients are. At points of the boundary the partial derivatives are the continuous extensions from the inside. So all rules for forms on open sets hold there too.
+  If $M$ has a boundary, a form on an open subset of $H^m$ is smooth if its coefficients are. At points of the boundary we take derivatives within the half space, that is, those of any smooth extension; they are determined by the values on the half space. The chain rule and the symmetry of the second derivatives hold for them, and the rules for forms on open sets follow from these two. So these rules hold there too.
 
   *Step 1.* Part (a) holds. In the domain $W$ of a chart $\varphi$ we must have $d\omega=\varphi^*d\bigl((\varphi^{-1})^*\omega\bigr)$. So there is at most one such family. For another chart $\psi$ let $g=\psi\circ\varphi^{-1}$ and $\beta=(\psi^{-1})^*\omega$. Then $(\varphi^{-1})^*\omega=g^*\beta$, and by [[ana.forms.derivative]] (c)
   $$\varphi^*d(g^*\beta)=\varphi^*g^*d\beta=(g\varphi)^*d\beta=\psi^*d\beta.$$
@@ -47,3 +47,14 @@ steps:
   output: Part (c) holds.
 - id: s4
   output: Part (d) holds.
+lean:
+  path: lean/Arche/Lessons/ManifoldForms/Forms.lean
+  declaration: Arche.Lessons.ManifoldForms.Forms.certificate
+  scope: Parts (a) to (d) in full, by Steps 1 to 4, spread over Wedge, Charts, Space, Fields and Forms in the same
+    folder, for a manifold modelled on a finite-dimensional space with Mathlib's corners (so with or without boundary;
+    a half space is one case, where derivatives are those within the half space). Forms, pullback, product (the
+    sum over shuffles) and d are defined here on Mathlib's tangent spaces; a form is smooth if it is so in every
+    chart of the maximal atlas. The product rule on open sets is proved again for alternating functions, because
+    the certified file on ana.forms.derivative works with coordinate expressions. In Step 3 the function h stands
+    as the last factor of the product instead of the first, and Step 4 is computed with the fields in a chart without
+    splitting into the components h_i.

@@ -8,6 +8,41 @@ A wheel whose hub is the geometries governed by a group. The spokes are the plan
 
 What can be proved with little, and what it already contains.
 
+<a id="affine"></a>
+
+### What is geometry before anyone has chosen an origin?
+
+The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. Nothing else can be formed from points alone, and this is enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
+
+*What belongs here.* A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be positive, have an inquiry of their own.
+
+1. **What can one do with points when none of them is zero?** **Exists:** `dev.grp.actions.torsor.points-without-origin`. 2 atoms.
+   - *Answer:* Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. Every other combination depends on the origin. An average is the point where the pulls cancel. Averages may be taken step by step, three points can serve as coordinates, and the maps that respect averages are the linear maps followed by a shift. All this is what the solutions of a linear equation have in common.
+   - *Opening:* Ten and twenty degrees Celsius are 50 and 68 in Fahrenheit. The two scales disagree about the sum and about "twice as warm", and agree about the mean.
+   - *Afterwards the reader can* tell from the weights whether a combination of points is a point, a shift or neither
+   - *Afterwards the reader can* find balance points step by step, and prove that lines meet by doing it in several ways
+   - *Afterwards the reader can* find the three weights of a point of the plane, and read its position from their signs
+   - *Afterwards the reader can* recover the linear part of a map that respects averages
+   - *Leads to* [When do three lines meet, and what if they are parallel?](#affine): Masses in the corners, used with other weights.
+   - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
+   - *Missing, statement:* A combination of points is the same point for every origin exactly when the weights have the sum 1. The first theorem of the subject. It is proved on the page and certified there, and should be an atom.
+   - *Missing, statement:* A map between affine spaces respects all averages exactly when it is linear up to a shift. It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom.
+2. **When do three lines meet, and what if they are parallel?** 4 atoms.
+   - *Answer:* Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and the lines are parallel.
+   - *Opening:* Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
+   - *Afterwards the reader can* find masses for given ratios, or show that there are none
+   - *Afterwards the reader can* prove the theorems of Ceva and Menelaus in this way
+   - *Afterwards the reader can* say what happens when a sum of masses is 0
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
+3. **Where do the numbers of a plane come from?** 5 atoms.
+   - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
+   - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
+   - *Afterwards the reader can* construct shifts by parallelograms
+   - *Afterwards the reader can* find the numbers of a small plane
+   - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
+
 <a id="plane-motions"></a>
 
 ### What can be done to the plane without changing any distance?

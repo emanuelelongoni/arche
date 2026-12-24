@@ -1,0 +1,44 @@
+family: members
+title: Which elements are in the coset?
+marks:
+  purpose: compute-a-coset
+  capability: apply
+  about:
+  - grp.cosets.coset
+  needs_by_world:
+    S3:
+    - permutations
+    D4:
+    - permutations
+  load: 1
+  belief: The left factor of a product acts first.
+form: choice
+many: true
+cases: G is S3 or D4. H runs over the subgroups with 2 or 3 elements, g over the elements outside H, side over left
+  and right. variant is left or right.
+slots:
+  G: S_3 or D_4
+  H: the elements of H, separated by commas
+  g: g
+  products: 'one line for each h in H, such as (1\,3)\cdot (1\,2) = (1\,2\,3), joined by ",\; " (all inside one
+    pair of dollars)'
+options: all elements of G
+answer: the places (from 0) of the elements of the coset among the options
+question:
+  left: 'In ${G}$ let $H = \lbrace {H} \rbrace$. Mark every element of ${g}H$.'
+  right: 'In ${G}$ let $H = \lbrace {H} \rbrace$. Mark every element of $H{g}$.'
+explanation: '${products}$. The right-hand factor acts first.'
+correct: 'For every group G, subgroup H and g: the listed products are exactly the elements of gH (of Hg). For each
+  row the answer lists exactly the options that lie in it.'
+draw: variant
+world_notes:
+  D4: 'Here $D_4$ is the group of symmetries of a square with corners $1, 2, 3, 4$ in order.'
+question_end: Products are composed from right to left.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Members.lean
+  declaration: Arche.Drills.Members.certificate
+  scope: Proves for every group G, subgroup H and g in G that the products gh (or hg), with h running through a
+    list of the elements of H, are exactly the elements of gH (or Hg). For every printed row H is a subgroup with
+    2 or 3 elements, g lies outside it, the whole coset is among the options, and the key lists exactly the places
+    of the options in the coset. The layout of the strings (cycle notation, LaTeX, JSON) is not part of the theorem.

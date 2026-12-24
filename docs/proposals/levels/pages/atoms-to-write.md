@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-180 atoms that the proposed readings need and the library does not hold: 131 statement, 14 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+182 atoms that the proposed readings need and the library does not hold: 133 statement, 14 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -93,7 +93,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-152 atoms.
+154 atoms.
 
 ### Groups
 
@@ -234,6 +234,8 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
+| statement | A combination of points is the same point for every origin exactly when the weights have the sum 1 | What can one do with points when none of them is zero? | The first theorem of the subject. It is proved on the page and certified there, and should be an atom. |
+| statement | A map between affine spaces respects all averages exactly when it is linear up to a shift | What can one do with points when none of them is zero? | It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom. |
 | construction | Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring | When does a plane made only of points and lines have coordinates? | geo.plane.pappus starts from coordinates; the question asks where they come from. |
 | statement | Weyl's law for the number of eigenvalues of the Laplacian of a plane domain | What can be heard of a shape? | The tangent has a rectangle only. |
 | refuted-claim | Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation) | What can be heard of a shape? | comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held. |

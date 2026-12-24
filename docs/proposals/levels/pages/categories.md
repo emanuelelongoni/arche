@@ -47,12 +47,47 @@ One pattern, met as product, kernel, gluing and limit.
 
 ### Why does a universal property leave nothing to choose?
 
-1. **What is an end of a category?** 9 atoms.
-   - *Needs, traced:* [What are arrows allowed to be?](#arrows-first)
-2. **Why are products unique, and in what sense?** 10 atoms.
-3. **What does a product look like in twelve places?** 9 atoms.
-4. **What can a pair encode?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [Why are products unique, and in what sense?](#uniqueness)
+Because it says that every competitor has exactly one arrow to the object, or from it. Two objects with the property then have an arrow each way, and there and back must be the identity, since there is only one arrow. A product is the first case. The greatest common divisor, the intersection and the pairs of elements are products, each in its own category. The object is fixed up to one isomorphism, and it always comes with its arrows.
+
+*What belongs here.* A reading belongs if it describes an object by the arrows into it or out of it and draws conclusions from this alone. How all limits are built from a few belongs with matching, and functors that have a best approximation belong with adjoints.
+
+1. **What does a product know of its factors?** **Exists:** `dev.cat.products.comparison.known-by-arrows`. 1 atoms.
+   - *Answer:* Taken with its two projections, a product knows exactly how things map into it: by one arrow to each factor. This decides it up to one isomorphism that respects the projections. It decides that pairs of group elements are multiplied entry by entry and which sets of pairs are open. The factors can be recovered from the projections, unless one of them is empty.
+   - *Opening:* A number from 0 to 5 is known by its remainders by 2 and by 3. A number from 0 to 11 is not known by its remainders by 2 and by 6, though there are twelve pairs for twelve numbers.
+   - *Afterwards the reader can* decide whether an object with two arrows is a product, and say whether existence or uniqueness fails
+   - *Afterwards the reader can* find products among numbers, subsets, groups and spaces from the definition
+   - *Afterwards the reader can* prove that two products are isomorphic in exactly one way that respects the projections, and say where each half of "exactly one" is used
+   - *Afterwards the reader can* state the definition with all arrows reversed and find what it describes
+   - *Leads to* [What is an end of a category?](#uniqueness): The second proof, made into a subject of its own.
+   - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Open sets are maps to a space with two points. There too a thing is known by its maps.
+2. **What is an end of a category?** 9 atoms.
+   - *Answer:* An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no end, or many copies of one.
+   - *Opening:* From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without mentioning a number.
+   - *Afterwards the reader can* find the initial and terminal objects of a given category, or prove that there are none
+   - *Afterwards the reader can* prove uniqueness once for all constructions of this kind
+   - *Afterwards the reader can* recognise when both ends coincide, and what this gives
+   - *Helped by* [What does a product know of its factors?](#uniqueness): The first object found in this way.
+3. **How does one calculate with products that nobody has built?** 9 atoms.
+   - *Answer:* By comparing composites with the projections. An arrow into a product is the pair of its components, pairs are composed component by component, and two arrows are equal as soon as their components are. So the product of several factors does not depend on their order or on brackets, up to one isomorphism each time, and the product of no factors is a terminal object.
+   - *Opening:* $(X \times Y) \times Z$ and $X \times (Y \times Z)$ have not one element in common, if pairs are taken literally. Everyone writes $X \times Y \times Z$. By which right?
+   - *Afterwards the reader can* prove an identity between arrows into a product by checking components
+   - *Afterwards the reader can* keep $\langle f, g \rangle$ and $f \times g$ apart
+   - *Afterwards the reader can* pass from two factors to finitely many, and to none
+   - *Needs* [What does a product know of its factors?](#uniqueness): The definition, and the comparison of two products.
+   - *Helped by* [What is an end of a category?](#uniqueness): The product of no factors.
+4. **What does a product look like in twelve places?** *(tangent)* 9 atoms.
+   - *Answer:* In sets with structure it is the set of pairs, with the structure that the projections force. In an order it is the greatest lower bound, among sentences it is "and", and over a fixed object it is the set of matching pairs. Reversed, it is the disjoint union, the least upper bound, "or" and the sum of numbers. In some categories it is missing.
+   - *Opening:* "It rains and it is cold" follows from the same sentences as "it rains" and "it is cold" together. This is the definition of a product, word for word.
+   - *Afterwards the reader can* compute products and sums in a new category from the definition
+   - *Afterwards the reader can* show that a category lacks a product
+   - *Needs* [What does a product know of its factors?](#uniqueness): The definition, which is only translated here.
+5. **What can a pair encode?** *(tangent)* 8 atoms.
+   - *Answer:* Two things in one, so that a function of two arguments becomes a function of one. Any code will do if both entries can be read off it. Single numbers can encode all pairs of numbers, and sets can encode pairs of sets. The code itself has properties that nobody asked for, and no theorem should use them.
+   - *Opening:* List all pairs of natural numbers along the diagonals, $(0,0), (0,1), (1,0), (0,2), \dots$ Each pair gets a number, and no number is left over.
+   - *Afterwards the reader can* compute the number of a pair and find the pair from its number
+   - *Afterwards the reader can* tell which properties belong to the code and which to the pair
+   - *Afterwards the reader can* replace a function of two arguments by one of one argument, and back
+   - *Needs* [What does a product know of its factors?](#uniqueness): What is asked of a product, so that one sees what a code adds.
 
 <a id="matching"></a>
 
@@ -141,9 +176,9 @@ What sets supply, and which categories supply it.
 ### When can functions themselves be an object?
 
 1. **What does it take to name a function?** 9 atoms.
-   - *Needs, traced:* [What does a product look like in twelve places?](#uniqueness) · [Why are products unique, and in what sense?](#uniqueness)
+   - *Needs, traced:* [What does a product look like in twelve places?](#uniqueness) · [How does one calculate with products that nobody has built?](#uniqueness)
 2. **Which laws of exponents survive?** 8 atoms.
-   - *Needs, traced:* [What does it take to name a function?](#functions-objects) · [What is an end of a category?](#uniqueness) · [What does a product look like in twelve places?](#uniqueness) · [Why are products unique, and in what sense?](#uniqueness)
+   - *Needs, traced:* [What does it take to name a function?](#functions-objects) · [What is an end of a category?](#uniqueness) · [What does a product look like in twelve places?](#uniqueness) · [How does one calculate with products that nobody has built?](#uniqueness)
 3. **Which spaces have function spaces?** *(bridge)* 11 atoms.
    - *Needs, traced:* [What topology does a construction deserve?](topology.md#gluing-spaces)
    - Joins: [When do the maps between two spaces form a space?](topology.md#function-spaces)
@@ -160,7 +195,7 @@ What sets supply, and which categories supply it.
 2. **What classifies the parts?** 8 atoms.
    - *Needs, traced:* [What is a pullback?](#matching) · [What is an end of a category?](#uniqueness)
 3. **What is a power object?** 9 atoms.
-   - *Needs, traced:* [What is a pullback?](#matching) · [Why are products unique, and in what sense?](#uniqueness)
+   - *Needs, traced:* [What is a pullback?](#matching) · [How does one calculate with products that nobody has built?](#uniqueness)
 4. **What logic lives inside a category?** *(bridge)* 10 atoms.
    - Joins: [In what sense is a proof a program?](logic.md#proofs-programs) · [What does a proof contain besides its theorem?](logic.md#cut)
 

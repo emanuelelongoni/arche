@@ -14,7 +14,7 @@ body: |-
 
   *What is true*
 
-  In dimension $1$, $2$ and $3$ the claim is true. It is also true in each dimension for bodies with a smooth border. The construction here even shows that the number of pieces that is needed grows faster than every power of the dimension. Take any odd prime number $p$ and $n=4p$. The set $X$ is then in dimension $\frac{n(n-1)}2$ and needs at least $2^{n-2}/\sum_{i=0}^{p-1}\binom{n-1}i$ pieces. By the known bound $\sum_{i\le n/4}\binom ni\le2^{hn}$ with $h=2-\frac34\log_23=0.811\ldots$ this is at least $2^{(1-h)n-2}$. For a large dimension $d$ choose $p$ with $\frac12\sqrt{d/8}<p\le\sqrt{d/8}$, which is possible by Bertrand's postulate. Then $\frac{n(n-1)}2<8p^2\le d$, so $\mathbb R^d$ contains a copy of $X$. Since $n>\sqrt{d/2}$, there is a constant $c>0$ such that at least $2^{c\sqrt d}$ pieces are needed for all large $d$.
+  In dimension $1$, $2$ and $3$ the claim is true. It is also true in each dimension for bodies with a smooth border. The construction here even shows that the number of pieces that is needed grows faster than every power of the dimension. Take any odd prime number $p$ and $n=4p$. The set $X$ is then in dimension $\frac{n(n-1)}2$ and needs at least $2^{n-2}/\sum_{i=0}^{p-1}\binom{n-1}i$ pieces. By the known bound $\sum_{i\le n/4}\binom ni\le2^{hn}$ with $h=2-\frac34\log_23=0.811\ldots$ this is at least $2^{(1-h)n-2}$. For a large dimension $d$ choose $p$ with $\frac12\sqrt{d/8}<p\le\sqrt{d/8}$, which is possible by Bertrand's postulate in [[nt.primes.bertrand]]. Then $\frac{n(n-1)}2<8p^2\le d$, so $\mathbb R^d$ contains a copy of $X$. Since $n>\sqrt{d/2}$, there is a constant $c>0$ such that at least $2^{c\sqrt d}$ pieces are needed for all large $d$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -27,6 +27,9 @@ requires:
 - atom: geo.discrete.no-right-angles
   capability: apply
   reason: Bound the size of a piece without two orthogonal vectors.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Choose the prime number for a large dimension in the closing remark.
 parts:
 - id: what-is-true
   title: What is true

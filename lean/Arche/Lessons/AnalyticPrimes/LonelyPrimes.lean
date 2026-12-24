@@ -60,7 +60,7 @@ theorem lonely (k : ℕ) (hk : 1 ≤ k) :
     {p : ℕ | p.Prime ∧ ∀ j ∈ Finset.Icc 1 k, ¬ (p+j).Prime ∧ ¬ (p-j).Prime}.Infinite := by
   obtain ⟨Q, a, B, hQ, ha, H⟩ := progression k hk
   have : NeZero Q := ⟨hQ.ne'⟩
-  have inf := (Dirichlet.dirichlet Q a (Nat.isCoprime_iff_coprime.mpr ha)).2
+  have inf := (Dirichlet.dirichlet Q a (Nat.isCoprime_iff_coprime.mpr ha)).2.2
   refine (inf.sdiff (Set.finite_Iic B)).mono ?_
   rintro p ⟨⟨hp, hpa⟩, hB⟩
   exact ⟨hp, H p (not_le.mp hB) (Int.natCast_modEq_iff.mp hpa)⟩

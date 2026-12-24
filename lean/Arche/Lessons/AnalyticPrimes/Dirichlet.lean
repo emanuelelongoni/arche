@@ -233,17 +233,25 @@ theorem principalBound (q : ℕ) [NeZero q] :
   exact hC s (Set.Ioc_subset_Icc_self hs)
 
 /-- nt.analytic.dirichlet.proof, step 2, and the statement nt.analytic.dirichlet. The sum of
-p^(-s) over the primes in a possible residue is the logarithm of 1/(s-1) divided by the
+p^(-s) over the primes in a possible residue converges for s > 1. It is the logarithm of 1/(s-1) divided by the
 number of residues, up to an error bounded for 1 < s ≤ 2. So these primes are infinitely many. -/
 theorem dirichlet (q : ℕ) [NeZero q] (a : ℤ) (ha : IsCoprime a q) :
+    (∀ s : ℝ, 1 < s →
+      Summable (fun p : Nat.Primes => if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0)) ∧
     (∃ C : ℝ, ∀ s : ℝ, 1 < s → s ≤ 2 →
-      Summable (fun p : Nat.Primes => if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) ∧
       |(∑' p : Nat.Primes, if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) -
         1 / (q.totient : ℝ) * Real.log (1 / (s-1))| ≤ C) ∧
     {p : ℕ | p.Prime ∧ (p : ℤ) ≡ a [ZMOD q]}.Infinite := by
   classical
+  have conv (s : ℝ) (h1 : 1 < s) :
+      Summable (fun p : Nat.Primes => if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) := by
+    refine (Nat.Primes.summable_rpow.mpr (neg_lt_neg h1)).of_nonneg_of_le
+      (fun p => ?_) (fun p => ?_)
+    · split <;> positivity
+    · split
+      · exact le_rfl
+      · positivity
   have asym : ∃ C : ℝ, ∀ s : ℝ, 1 < s → s ≤ 2 →
-      Summable (fun p : Nat.Primes => if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) ∧
       |(∑' p : Nat.Primes, if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) -
         1 / (q.totient : ℝ) * Real.log (1 / (s-1))| ≤ C := by
     have u : IsUnit (a : ZMod q) := (ZMod.isUnit_intCast_iff_isCoprime a q).mpr ha.symm
@@ -265,13 +273,7 @@ theorem dirichlet (q : ℕ) [NeZero q] (a : ℤ) (ha : IsCoprime a q) :
           exact errorBound _ hs.1
         · rw [sub_zero]; exact hC s hs
     choose C hC using each
-    refine ⟨∑ ψ, (1 + C ψ), fun s h1 h2 => ⟨?_, ?_⟩⟩
-    · refine (Nat.Primes.summable_rpow.mpr (neg_lt_neg h1)).of_nonneg_of_le
-        (fun p => ?_) (fun p => ?_)
-      · split <;> positivity
-      · split
-        · exact le_rfl
-        · positivity
+    refine ⟨∑ ψ, (1 + C ψ), fun s h1 h2 => ?_⟩
     have cast : (((∑' p : Nat.Primes, if (p : ℤ) ≡ a [ZMOD q] then (p : ℝ)^(-s) else 0) : ℝ) : ℂ) =
         ∑' p : Nat.Primes, if (a : ZMod q) = (p : ZMod q) then (p : ℂ)^(-(s : ℂ)) else 0 := by
       rw [ofReal_tsum]
@@ -299,7 +301,7 @@ theorem dirichlet (q : ℕ) [NeZero q] (a : ℤ) (ha : IsCoprime a q) :
     refine norm_sum_le_of_le _ fun ψ _ => ?_
     rw [← mul_sub, norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (ψ.norm_le_one _)).trans (hC ψ s ⟨h1, h2⟩)
-  refine ⟨asym, fun fin => ?_⟩
+  refine ⟨conv, asym, fun fin => ?_⟩
   obtain ⟨C, hC⟩ := asym
   have fin' : {p : Nat.Primes | (p : ℤ) ≡ a [ZMOD q]}.Finite :=
     Set.Finite.of_finite_image (f := fun p : Nat.Primes => (p : ℕ))
@@ -313,12 +315,12 @@ theorem dirichlet (q : ℕ) [NeZero q] (a : ℤ) (ha : IsCoprime a q) :
     · exact Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast p.prop.one_le) (by linarith)
     · exact zero_le_one
   have t0 : (0 : ℝ) < q.totient := by exact_mod_cast Nat.totient_pos.mpr (NeZero.pos q)
-  have C0 : 0 ≤ C := (abs_nonneg _).trans (hC 2 (by norm_num) le_rfl).2
+  have C0 : 0 ≤ C := (abs_nonneg _).trans (hC 2 (by norm_num) le_rfl)
   set B : ℝ := q.totient * (C + fin'.toFinset.card + 1) with hB
   have B0 : 0 ≤ B := by positivity
   have h1 : 1 < 1 + Real.exp (-B) := by linarith [Real.exp_pos (-B)]
   have h := (abs_le.mp (hC (1 + Real.exp (-B)) h1
-    (by linarith [Real.exp_le_one_iff.mpr (neg_nonpos.mpr B0)])).2).1
+    (by linarith [Real.exp_le_one_iff.mpr (neg_nonpos.mpr B0)]))).1
   rw [add_sub_cancel_left, one_div (Real.exp _), ← Real.exp_neg, neg_neg, Real.log_exp, hB,
     one_div, inv_mul_cancel_left₀ t0.ne'] at h
   linarith [bound _ h1]

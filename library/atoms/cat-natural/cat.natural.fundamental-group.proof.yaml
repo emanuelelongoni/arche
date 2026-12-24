@@ -42,3 +42,12 @@ hypotheses:
 - hypothesis: $r(x)=x$ for all $x\in A$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/FundamentalGroup.lean
+  declaration: Arche.Lessons.First.W3Natural.FundamentalGroup.fundamental_group
+  scope: Parts (a), (b) and (c) by the three steps of the prose, on a category of pointed spaces defined in the
+    file; A is a subset with the subspace topology. Mathlib's fundamental group multiplies in the other order, so
+    the group used here is its opposite, in which [α][β] = [α·β] runs first through α, as in the prose (lemma cls_mul).
+    That f_* is well defined and a homomorphism is taken from Mathlib, as the prose takes it from the definition;
+    f_*[α] = [f∘α] is part of the theorem. Of cat.natural.preserves only the case of this functor is proved, inside
+    the file.

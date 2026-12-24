@@ -2,9 +2,10 @@ id: cat.bidual.detour.witness
 kind: witness
 cluster: cat-bidual
 status: draft
-body: Take the zero endomorphism of the real line. It is linear and would have a linear left
-  inverse by the detour equation. At 1 their composite returns 0 instead of 1, for every choice
-  of the component.
+title: The map that sends everything to zero
+gist: One linear map, zero on the line, already breaks the equation.
+body: |-
+  Let $V=W=\mathbb R$ and let $f$ be the linear map that sends everything to $0$. Whatever $\varphi_{\mathbb R}$ is chosen, the left side $f^*\circ\varphi_{\mathbb R}\circ f$ sends $1$ to $0$, because $f(1)=0$ and the other maps are linear. The equation therefore gives $\varphi_{\mathbb R}(1)=0$. But $\varphi_{\mathbb R}$ is an isomorphism, so $\varphi_{\mathbb R}(1)\ne0$.
 source:
   path: library/sources/S.p305-308.bidual.json
   part: detour.witness

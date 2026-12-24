@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* No functor has the sets $E(G)$ as values. Let $C$ be a group with two elements and $1$ a group with one element. Then $E(C)$ has one element and $E(1)$ is empty. There is a homomorphism $C\to1$. A functor would send it to a map $E(C)\to E(1)$, and there is no map from a set with one element to the empty set.
 
-  *Step 3.* The rules $K\mapsto f(K)$ and $L\mapsto f^{-1}(L)$ both keep identities and composites. For a homomorphism $f:G\to H$ the image of a subgroup of $G$ is a subgroup of $H$, and the inverse image of a subgroup of $H$ is a subgroup of $G$. For $g:H\to M$ we have $(g\circ f)(K)=g(f(K))$ and $(g\circ f)^{-1}(L)=f^{-1}(g^{-1}(L))$. The first rule is a functor on groups. The second one reverses the arrows and is a functor on the opposite category. $\blacksquare$
+  *Step 3.* The rules $K\mapsto f(K)$ and $L\mapsto f^{-1}(L)$ both keep identities and composites. For a homomorphism $f:G\to H$ the image of a subgroup of $G$ is a subgroup of $H$, and the inverse image of a subgroup of $H$ is a subgroup of $G$. For the identity homomorphism both rules change nothing. For $g:H\to M$ we have $(g\circ f)(K)=g(f(K))$ and $(g\circ f)^{-1}(L)=f^{-1}(g^{-1}(L))$. The first rule is a functor on groups. The second one reverses the arrows and is a functor on the opposite category. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -43,3 +43,10 @@ steps:
 - id: s3
   output: The rules $K\mapsto f(K)$ and $L\mapsto f^{-1}(L)$ both keep identities and composites.
   title: Subgroups
+lean:
+  path: lean/Arche/Lessons/First/W3Natural/WhichFunctors.lean
+  declaration: Arche.Lessons.First.W3Natural.WhichFunctors.whichAreFunctors
+  scope: 'All three answers by the steps of the prose, for groups in any universe: the functor T by restriction,
+    no functor with the values E(G), and the functors of subgroups by images and, on the opposite category, by inverse
+    images. In (b) it is excluded even that the values of the functor are only in bijection with the sets E(G).
+    In (a) and (c) the values are equal to the sets of the problem, and the maps are stated.'

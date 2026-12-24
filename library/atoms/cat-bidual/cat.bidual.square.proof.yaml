@@ -2,9 +2,12 @@ id: cat.bidual.square.proof
 kind: proof
 cluster: cat-bidual
 status: draft
-body: Choose v in V and k in W*. Across then down gives E_W(f(v))(k) = k(f(v)). Down then across
-  gives f**(E_V(v))(k) = E_V(v)(f*(k)) = k(f(v)). Equal readings at all k give equal functionals.
-  Vary v to conclude.
+title: Evaluate both sides
+gist: Both routes send a vector and a functional to the same number.
+body: |-
+  Let $v\in V$ and $k\in W^*$. On the left $E_W(f(v))(k)=k(f(v))$. On the right
+  $$f^{**}(E_V(v))(k)=E_V(v)(f^*(k))=E_V(v)(k\circ f)=k(f(v)).$$
+  The two sides agree at every $k$, so they are the same element of $W^{**}$. This holds for every $v$. $\blacksquare$
 source:
   path: library/sources/S.p305-308.bidual.json
   part: square.proof

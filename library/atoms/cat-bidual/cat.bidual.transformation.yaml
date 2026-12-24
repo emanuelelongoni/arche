@@ -2,9 +2,22 @@ id: cat.bidual.transformation
 kind: definition
 cluster: cat-bidual
 status: draft
-body: Given functors F,G ∶ C → D, a natural transformation assigns one arrow α_X ∶ F(X) → G(X)
-  to every X, with G(f) ∘ α_X = α_Y ∘ F(f) for every f ∶ X → Y. Fix the family before varying
-  f.
+title: Natural transformations
+gist: A natural transformation compares two functors by one arrow for each object, and these arrows agree with all arrows between objects.
+body: |-
+  *The definition*
+
+  Let $F,G:\mathcal C\to\mathcal D$ be functors. A *natural transformation* $\alpha:F\Rightarrow G$ gives for every object $X$ of $\mathcal C$ an arrow $\alpha_X:F(X)\to G(X)$ of $\mathcal D$, its *component* at $X$, such that
+  $$G(f)\circ\alpha_X=\alpha_Y\circ F(f)$$
+  for every arrow $f:X\to Y$ of $\mathcal C$.
+
+  *What it is for*
+
+  The equation says that it makes no difference whether one first follows $f$ and then compares, or first compares and then follows $f$. It makes precise the idea that $\alpha_X$ is defined for all $X$ in the same way, without a choice that depends on $X$. The components are given first, and then the equation is tested for every arrow.
+
+  *An example and a test*
+
+  For a group $G$ the map $x\mapsto x^2$ from $G$ to $G$ is defined in the same way for all groups. It is natural, because $f(x^2)=f(x)^2$ for every homomorphism $f$. It is a map of sets and need not be a homomorphism.
 source:
   path: library/sources/S.p317-320.natural.json
   part: transformation

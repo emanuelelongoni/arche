@@ -77,6 +77,10 @@ A reader may ask for a review of a typed answer. A model looks for faults in it.
 
 The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
 
+## The connector
+
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
+
 ## Accounts
 
 Reading needs no account. Someone who signs in, with a code sent to their email, has what they write on all their devices.

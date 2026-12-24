@@ -16,7 +16,7 @@ The earlier analysis and category theory graph is described in [its schema](spec
 
 ## Working here
 
-The library is written and reviewed by several agents in parallel, each on its own branch and worktree: Claude Code writes new atoms and hands their SageMath and Lean verification to OpenAI Codex, Codex also curates and independently reviews, and the owner merges. [AGENTS.md](AGENTS.md) is the contract they share, and [CLAUDE.md](CLAUDE.md) imports it. Every atom is a draft until the owner says otherwise.
+The library is written and reviewed by several agents in parallel, each on its own branch and worktree: Claude Code writes new atoms, and its subagents produce their SageMath and Lean evidence. OpenAI Codex curates and reviews the mathematics independently, and the owner decides what is merged. [AGENTS.md](AGENTS.md) is the contract they share, and [CLAUDE.md](CLAUDE.md) imports it. Every atom is a draft until the owner says otherwise.
 
 ## Licence
 

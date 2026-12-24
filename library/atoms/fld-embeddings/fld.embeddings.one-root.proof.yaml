@@ -46,9 +46,18 @@ steps:
 hypotheses:
 - hypothesis: $a$ is algebraic over $K$ with the minimal polynomial $m$.
   used_in:
+  - s1
   - s2
   - s3
 - hypothesis: $\sigma:K\to\Omega$ is an embedding of fields.
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/OneRoot.lean
+  declaration: Arche.Lessons.First.W7Embeddings.OneRoot.one_root
+  scope: 'For an embedding σ: K → Ω and a algebraic over K, the map τ ↦ τ(a) is a bijection from the extensions
+    of σ to K(a) onto the roots of the carried minimal polynomial; their number is finite, at most [K(a):K], and
+    0 if there is no root. The rule f(a) ↦ f^σ(b) is written out and shown to be well defined, as in step 3. The
+    example is included: ℚ(∛2) has 3, 1 and 0 embeddings into ℂ, ℝ and ℚ(√2); that a homomorphism of fields is injective
+    is taken from Mathlib.'

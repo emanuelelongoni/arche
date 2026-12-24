@@ -16,7 +16,7 @@ body: |-
 
   *Where the argument breaks*
 
-  The minimal polynomial of $\sqrt[4]2$ over $M$ is $X^2-\sqrt2$. To extend $\tau$ to $L$ one has to choose a root of the carried polynomial $X^2+\sqrt2$ in the target, and $L$ contains none. The larger field $\mathbb Q(\sqrt[4]2,i)$ contains one, and there the automorphism does extend.
+  The minimal polynomial of $\sqrt[4]2$ over $M$ is $X^2-\sqrt2$, since $\sqrt[4]2\notin M$: otherwise $L=M$, and $\tau$ would be an automorphism of $L$, which we have just excluded. To extend $\tau$ to $L$ one has to choose a root of the carried polynomial $X^2+\sqrt2$ in the target, and $L$ contains none. The larger field $\mathbb Q(\sqrt[4]2,i)$ contains one, and there the automorphism does extend.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -33,3 +33,11 @@ parts:
   title: No extension
 - id: where-the-argument-breaks
   title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/FalseExtend.lean
+  declaration: Arche.Lessons.First.W7Embeddings.FalseExtend.witness
+  scope: 'The negation of the claim, quantified over all fields K and finite extensions (in the lowest universe),
+    from ℚ ⊆ ℚ(√2) ⊆ ℚ(⁴√2) inside ℝ. The change of sign is built from the basis 1, √2 and shown to be an automorphism,
+    and an extension would give a real number with the square -√2. The part on where the argument breaks is included:
+    the minimal polynomial X² - √2 over M, no root of X² + √2 in L, a root in ℚ(⁴√2, i), and an automorphism of
+    that field that extends the change of sign, by the certified extension theorem.'

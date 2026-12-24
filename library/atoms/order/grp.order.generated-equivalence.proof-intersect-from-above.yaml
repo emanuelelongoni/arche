@@ -5,7 +5,7 @@ status: draft
 title: Intersect all equivalence relations that contain the given pairs
 gist: A condition that every member of a family satisfies pair by pair is satisfied by the intersection.
 body: |-
-  This proves statements 1 to 3.
+  This proves statements 1 to 3 of [[grp.order.generated-equivalence]], where $\langle R\rangle$ denotes the smallest equivalence relation that contains $R$.
 
   *Step 1. An intersection of equivalence relations is one.* Let $\mathcal F$ be a non-empty family of equivalence relations on $X$, and let $E$ be their intersection, so that $x\mathrel Ey$ when $x\mathrel Ty$ for every $T\in\mathcal F$. For every $x$ and every $T$ we have $x\mathrel Tx$, so $x\mathrel Ex$. If $x\mathrel Ey$, then $x\mathrel Ty$ and hence $y\mathrel Tx$ for every $T$, so $y\mathrel Ex$. If $x\mathrel Ey$ and $y\mathrel Ez$, then $x\mathrel Ty$ and $y\mathrel Tz$ and hence $x\mathrel Tz$ for every $T$, so $x\mathrel Ez$.
 
@@ -29,7 +29,7 @@ steps:
 hypotheses:
 - hypothesis: the family in statement 1 is not empty
   used_in:
-  - s1
+  - s2
 cited_uses:
 - atom: grp.order.equivalence-relation
   citation: '[[grp.order.equivalence-relation]].'
@@ -39,3 +39,11 @@ annotations:
   - '[[grp.order.equivalence-relation]].'
   packaging:
   - Direct.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedClasses.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedClasses.generated_by_intersection
+  scope: 'Statements 1 to 3 of grp.order.generated-equivalence, which are also the target that the proof names,
+    grp.order.generated-equivalence-by-intersection: the intersection of a non-empty family is an equivalence relation,
+    there is exactly one smallest equivalence relation containing R, and it is the intersection of all that contain
+    R. The route is that of the prose; Step 1 does not in fact use that the family is non-empty. Statement 4 (zigzags)
+    belongs to the other proof and is not here.'

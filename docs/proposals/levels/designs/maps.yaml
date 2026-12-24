@@ -1,10 +1,11 @@
 title: Sets and maps
 question: What can be said with sets and maps alone?
 answer: >-
-  A map can be undone afterwards if it never gives a value twice, and beforehand if it misses nothing. What it forgets
+  A map between sets with elements can be undone afterwards if it never gives a value twice, and beforehand if it
+  misses nothing. What it forgets
   is an equivalence relation, and every equivalence relation is what some map forgets. A map into a product is one map
   to each factor, and a map out of a disjoint union is one map from each part. To choose one element from every set of
-  a family is to undo a surjective map, and for infinitely many sets this needs an axiom.
+  a family is to undo a surjective map, and for infinitely many sets this needs an axiom, unless a rule makes the choice.
 belongs: >-
   A reading belongs if it speaks of sets and maps and of nothing else: no order, no operation, no distance. Counting
   is used only for finite sets. How large infinite sets are belongs to the inquiry on sizes, and what else follows from
@@ -28,7 +29,7 @@ readings:
       - conclude from a composite what is known about its first factor and about its last
     atoms: [set.maps.composite, grp.order.one-sided-inverses, grp.order.finite-injective-iff-surjective]
     shows:
-      terms: [cat.quotients.sets, cat.quotients.symbols, set.maps.pairs, cat.quotients.maps, cat.quotients.bijection]
+      terms: [cat.quotients.sets, cat.quotients.symbols, cat.quotients.maps, cat.quotients.bijection, set.maps.pairs]
       proofs: [set.maps.composite.proof, grp.order.one-sided-inverses.proof-send-each-value-back,
         grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres]
       examples: [set.maps.eg-doubling]
@@ -41,7 +42,8 @@ readings:
         inverse agree by the same three-term computation.
       sizes/what-fits-into-list: Two sets have the same size if a bijection joins them, also when they are infinite.
     note: >-
-      Begin with the words element, subset, union and intersection, as plain agreements. The picture is two columns of
+      Begin with the words element, subset, union and intersection, as plain agreements, and with the signs $\sum$ and
+      $\prod$ for a sum and a product of finitely many numbers. The picture is two columns of
       points with arrows: injective means that no two arrows meet, surjective that every point on the right is met.
       The definitions are for counting solutions of $f(x) = y$: at most one, at least one, exactly one. Say that
       $g \circ f$ means first $f$. The rule for the empty set needs a sentence: a map must give one value to each
@@ -227,7 +229,8 @@ readings:
         to the axiom.
       fibres/transversals: One representative from each coset turns a group into pairs.
     note: >-
-      This reading returns to the first one and to the gap left there. Problem to use:
+      This reading returns to the first one and to the gap left there. Leave out the parts on groups in the definition of
+      a transversal and in the example of choices by a rule. Problem to use:
       `x.set.maps.pairs-of-socks`. Say that the other axioms for sets only state which sets there are, such as unions,
       sets of subsets and images, and that a proof "without choice" uses those. That the axiom cannot be proved from the
       others is quoted, not proved. The induction in the false claim is sound for every finite number of factors. It

@@ -44,9 +44,17 @@ steps:
 hypotheses:
 - hypothesis: the pieces are not empty and their union is $X$
   used_in:
+  - s1
   - s2
   - s3
 - hypothesis: $f$ is constant on each piece
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/ProblemsMore.lean
+  declaration: Arche.Lessons.First.W1Maps.ProblemsMore.constant_on_pieces_solution
+  scope: Parts (a) with the example, (b) and (c), for an arbitrary index set and non-empty pieces that cover X.
+    A chain is a finite sequence of m+1 indices with m ≥ 0, "constant" means that any two values are equal, and
+    {0,1} is Lean's two-element type. The map in (c) is glued from constant maps by the certified set.maps.gluing.
+    Nothing is left out.

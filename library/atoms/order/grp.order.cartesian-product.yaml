@@ -5,12 +5,15 @@ status: draft
 title: The product of a family of sets
 gist: An element of the product is a choice of one element from each set of the family.
 body: |-
+  Let $(X_i)_{i\in I}$ be a family of sets. Its *Cartesian product* is the set of all families $(x_i)_{i\in I}$ with $x_i\in X_i$ for every $i$. It is written
+  $$\prod_{i\in I}X_i.$$
+
   So an element of the product picks one element from each $X_i$. It is also called a *choice function* for the family. For each $j\in I$ the *projection* $\pi_j:\prod_iX_i\to X_j$ sends $(x_i)_{i\in I}$ to $x_j$.
 
   *Special cases*
 
   - For $I=\{1,\ldots,n\}$ one writes $X_1\times\cdots\times X_n$. Its elements are the lists $(x_1,\ldots,x_n)$ with $x_i\in X_i$.
-  - If every $X_i$ is the same set $X$, the product is the set of all families of elements of $X$ indexed by $I$. It is written $X^I$, and it is the set of all maps $I\to X$. For $I=\{1,\ldots,n\}$ one writes $X^n$.
+  - If every $X_i$ is the same set $X$, the product is the set of all families of elements of $X$ indexed by $I$. It is written $X^I$. A family of elements of $X$ is the same as a map $I\to X$, so $X^I$ is also the set of all maps $I\to X$. For $I=\{1,\ldots,n\}$ one writes $X^n$.
   - For $I=\varnothing$ there is exactly one family, the empty one, and the product has exactly one element.
 
   *Pairs.* For two sets there are now two meanings of $X_1\times X_2$: the set of pairs $(x_1,x_2)$, and the set of families indexed by $\{1,2\}$. The pair $(x_1,x_2)$ corresponds to the family with the values $x_1$ at $1$ and $x_2$ at $2$. This is a bijection, and the two are identified. Where maps, relations and families are defined from pairs, the first meaning is the one intended.

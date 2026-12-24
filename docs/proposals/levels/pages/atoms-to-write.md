@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-155 atoms that the proposed readings need and the library does not hold: 115 statement, 16 definition, 7 example, 8 proof, 3 construction, 3 refuted-claim, 2 comparison, 1 explanation.
+131 atoms that the proposed readings need and the library does not hold: 97 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -44,7 +44,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-12 atoms.
+9 atoms.
 
 ### Groups in iteration 4
 
@@ -52,14 +52,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
-
-### Linear algebra in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports | What does equal dimension buy? | coordinates and s/47 cover the finite case. |
-| statement | Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension | What does a subspace become among the measurements? | The reading's main theorem. The library has the kernel of the dual map only. |
-| refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
 
 ### Homological algebra, Lie algebras and their relatives in iteration 4
 
@@ -80,7 +72,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-135 atoms.
+114 atoms.
 
 ### Groups
 
@@ -192,20 +184,9 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | A combination of points is the same point for every origin exactly when the weights have the sum 1 | What can one do with points when none of them is zero? | The first theorem of the subject. It is proved on the page and certified there, and should be an atom. |
-| statement | A map between affine spaces respects all averages exactly when it is linear up to a shift | What can one do with points when none of them is zero? | It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom. |
-| construction | Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring | When does a plane made only of points and lines have coordinates? | geo.plane.pappus starts from coordinates; the question asks where they come from. |
-| statement | Weyl's law for the number of eigenvalues of the Laplacian of a plane domain | What can be heard of a shape? | The tangent has a rectangle only. |
-| refuted-claim | Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation) | What can be heard of a shape? | comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held. |
-| statement | Poincaré's polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane | Which triangles tile which surface? | The tangent's theorem; the library has the groups and not the tilings. |
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
-| statement | Cauchy's rigidity theorem for convex polyhedra | Can a closed surface move? | The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron, but not the theorem between them. |
-| statement | Resolution of a plane curve singularity by finitely many blow-ups | What does a curve look like at a bad point? | The question's natural end. |
-| statement | The theorem of Riemann and Roch for compact Riemann surfaces | What corrects the first count of functions with given poles? | The question itself. The library has degrees, residues and sheaves and not the theorem. |
-| statement | Serre duality on a compact Riemann surface | What corrects the first count of functions with given poles? | Its other half. |
-| statement | Abel's theorem and the Jacobian | Which points can be the zeros and poles of one function? | What the cubic becomes in higher genus. |
 
 ### Analysis
 
@@ -224,22 +205,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Gauss's composition and genus theory: which classes a congruence can separate | How do forms and ideals correspond? | The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$. |
-| statement | Apéry's theorem: $\zeta(3)$ is irrational | Why is $\zeta(3)$ irrational? | The library has the recurrence and the growth of the numbers and not the conclusion. |
-| statement | The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2 x)$ | What does the best known remainder say? | The zeros are named in the reading and nothing links them to the count. |
 | proof | Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones | How often does each symmetry occur as a Frobenius element? | nt.frobenius.density states it without proof; the cyclotomic case is proved. |
-| statement | Tate's functional equation for the zeta function of a number field | What are the characters of the adeles? | The family's natural summit; self-duality is held. |
-| statement | Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions) | What does a formal group generate? | The question itself. |
-| example | The rank of three curves computed by descent: $0$, $1$ and $2$ | Why do finitely many points generate all? | The second and third reading prove finiteness and never compute a group. |
-| statement | Hasse's bound $\|\#E(\mathbb{F}_p) - p - 1\|\le 2\sqrt p$ for every elliptic curve | How many points are there modulo a prime? | The library counts points for special curves; the general bound is what cryptography and modularity use. |
-| statement | On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes | Which forms have multiplicative coefficients? | nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent. |
-
-### Combinatorics
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal | How much is a graph like a tree? | logic-termination/3 proves the case of trees; the two trees of the library do not know each other. |
-| example | An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap | What does electricity know about spanning trees? | Expanders are used and none is shown. |
 
 ### Probability
 

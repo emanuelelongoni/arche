@@ -238,7 +238,7 @@ An ideal as a place and a ring as the functions there.
 1. **What does one equation do?** 5 atoms.
    - *Needs, traced:* [Which primes lie over a given one?](#integral) · [Which properties can be checked at each point?](#local) · [Why are maximal ideals points?](#nullstellensatz)
 2. **What does the growth of a graded ring measure?** 2 atoms.
-   - *Needs, traced:* [What does inclusion and exclusion undo?](combinatorics.md#count-first) · [What does one equation do?](#dimension-ring) · [What is division by several polynomials?](#groebner) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian) · [Why does one more variable do no harm?](#noetherian)
+   - *Needs, traced:* [How does one count what overlaps?](combinatorics.md#counting-means) · [What does one equation do?](#dimension-ring) · [What is division by several polynomials?](#groebner) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian) · [Why does one more variable do no harm?](#noetherian)
 3. **How can algebra tell that a point is smooth?** 4 atoms.
    - *Needs, traced:* [What does Kähler's differential measure?](#dimension-ring) · [What does one equation do?](#dimension-ring) · [When do generators at one point generate?](#local) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian) · [Why are maximal ideals points?](#nullstellensatz) · [When is one element enough to generate an extension?](fields.md#separable)
 4. **What does Kähler's differential measure?** 7 atoms.

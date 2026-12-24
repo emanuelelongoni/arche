@@ -1,0 +1,83 @@
+id: fld.descent.vector-spaces.proof
+kind: proof
+cluster: fld-descent
+status: draft
+title: Independent automorphisms find enough fixed vectors
+gist: Sums over the group are fixed vectors, and the independence of the automorphisms shows that they span the
+  space.
+body: |-
+  *The idea*
+
+  For $v\in V$ and $a\in L$ the sum $\sum_{\sigma}\sigma(av)=\sum_\sigma\sigma(a)\sigma(v)$ is fixed by $G$. If enough values $a$ are used, one can solve these equations for $v$.
+
+  *The argument*
+
+  *Step 1.* Elements of $V^G$ that are linearly independent over $K$ are linearly independent over $L$. Suppose not. Take a relation $a_1v_1+\cdots+a_mv_m=0$ with $v_i\in V^G$ independent over $K$, not all $a_i\in L$ equal to $0$, and $m$ as small as possible. Divide by $a_1$, so that $a_1=1$. For $\sigma\in G$ also $\sum\sigma(a_i)v_i=0$. The difference $\sum_{i\ge2}(\sigma(a_i)-a_i)v_i=0$ is shorter, so all its coefficients are $0$. So all $a_i$ are fixed by $G$ and lie in $K$. This contradicts the independence over $K$.
+
+  *Step 2.* The vectors in $V^G$ span $V$ over $L$. Let $a_1,\ldots,a_n$ be a basis of $L$ over $K$, and let $G=\{\sigma_1,\ldots,\sigma_n\}$. There are $n$ elements by [[fld.galois.artin]]. The matrix $(\sigma_j(a_i))_{i,j}$ is invertible. Otherwise there are $c_j\in L$, not all $0$, with $\sum_jc_j\sigma_j(a_i)=0$ for all $i$. Then $\sum_jc_j\sigma_j=0$ on $L$, against [[fld.galois.independence]]. Let $v\in V$. The vectors $w_i=\sum_j\sigma_j(a_iv)=\sum_j\sigma_j(a_i)\,\sigma_j(v)$ are fixed by $G$. With the inverse matrix all $\sigma_j(v)$, and in particular $v$, are combinations of $w_1,\ldots,w_n$ over $L$.
+
+  *Step 3.* Parts (a) and (b) hold. A basis of $V^G$ over $K$ is a basis of $V$ over $L$ by the first two steps. This is (a). For (b) let $(w_i)$ be a basis of $W$. By [[lin.multilinear.tensor-basis]] each element of $L\otimes W$ is $\sum a_i\otimes w_i$ in exactly one way. It is fixed by $G$ exactly if all $a_i\in L^G=K$, and then it is $1\otimes\sum a_iw_i$.
+
+  *Step 4.* Part (c) holds. A linear map that commutes with $G$ sends $V^G$ to $V'^G$. It is determined by its restriction, because $V^G$ spans $V$. Conversely let $g:V^G\to V'^G$ be linear over $K$. By (a) it extends to a linear map over $L$, $\sum a_iv_i\mapsto\sum a_ig(v_i)$. This map commutes with $G$, since $\sigma(\sum a_iv_i)=\sum\sigma(a_i)v_i$. $\blacksquare$
+
+  *Remarks*
+
+  For $V=L$ with the action $\sigma*x=c_\sigma\sigma(x)$, where $c_{\sigma\tau}=c_\sigma\sigma(c_\tau)$, the claim says that there is $x\ne0$ with $c_\sigma\sigma(x)=x$. This is Hilbert's theorem 90.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.descent.vector-spaces
+requires:
+- atom: fld.galois.independence
+  capability: apply
+  reason: Invert the matrix of the conjugates of a basis.
+- atom: fld.galois.artin
+  capability: apply
+  reason: Compare the degree of the extension with the order of the group.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Write elements of the extended space in a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Elements of $V^G$ that are linearly independent over $K$ are linearly independent over $L$.
+  title: Independent fixed vectors remain independent
+- id: s2
+  output: The vectors in $V^G$ span $V$ over $L$.
+  title: Fixed vectors span
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: The first two claims
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Maps
+  after:
+  - s3
+hypotheses:
+- hypothesis: $L/K$ is a finite Galois extension.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The action is semilinear.
+  used_in:
+  - s1
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Descent/VectorSpaces.lean
+  declaration: Arche.Lessons.MissingAlgebra.Descent.VectorSpaces.vectorSpaces
+  scope: 'Parts (a), (b), (c) for a finite Galois extension and spaces of any dimension, with the action as a homomorphism
+    to the additive maps of V. Follows the four steps: a shortest relation between fixed vectors, the invertible
+    matrix of the conjugates of a basis by the independence of the automorphisms, bases, and the extension of a
+    map of fixed spaces. The remark on Hilbert''s theorem 90 is not formalised.'

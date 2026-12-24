@@ -1,0 +1,57 @@
+id: lin.further.triangular-permutation.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: Clear one column after the other
+gist: In each column the highest nonzero entry among the rows that are still free removes what is below it, without
+  any exchange of rows.
+body: |-
+  *The idea*
+
+  Adding multiples of a row to lower rows is multiplication from the left by a lower triangular matrix with ones on the diagonal. Adding multiples of a column to later columns is multiplication from the right by an upper triangular one. These two kinds of moves are enough to reach a matrix with one nonzero entry in each row and column.
+
+  *The argument*
+
+  *Step 1.* By moves of the two kinds one can reach a matrix whose first column and some row $r$ are $0$ except for the entry at their crossing. The first column of $M$ is not $0$, as $M$ is invertible. Let $r$ be the smallest index with $M_{r1}\ne0$. Subtract multiples of row $r$ from the lower rows. Then the first column is $0$ outside row $r$. Subtract multiples of the first column from the later columns. This changes only row $r$ and makes its other entries $0$.
+
+  *Step 2.* We have $M=LPU$ as claimed. Delete the first column and row $r$ of the matrix that has been reached. The rest is an invertible matrix of size $n-1$. Continue with it. Moves of the two kinds between its rows and columns are moves of the same kinds of the large matrix, because the order of the remaining rows and columns is kept, and they do not change the first column and row $r$. After $n$ rounds there is exactly one nonzero entry in each row and each column. This is a matrix $PE$ with a permutation matrix $P$ and an invertible diagonal matrix $E$. So $L'MU'=PE$ with triangular matrices $L'$ and $U'$ that have ones on the diagonal. Take $L=L'^{-1}$ and $U=EU'^{-1}$.
+
+  *Step 3.* If all upper left square blocks of $M$ are invertible, then $P=1$ in this construction. The moves change an upper left block only by such moves inside the block, because lower rows are never added to higher ones and later columns never to earlier ones. So the upper left blocks of $PE$ are invertible too. The one of size $1$ shows that the entry in the first column is in the first row. The one of size $2$ then shows that the entry in the second column is in the second row, and so on. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.triangular-permutation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By moves of the two kinds one can reach a matrix whose first column and some row $r$ are $0$ except for
+    the entry at their crossing.
+  title: The first column
+- id: s2
+  output: We have $M=LPU$ as claimed.
+  title: The reduction
+  after:
+  - s1
+- id: s3
+  output: If all upper left square blocks of $M$ are invertible, then $P=1$ in this construction.
+  title: Leading blocks
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is invertible.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Linear/TriangularPermutation.lean
+  declaration: Arche.Lessons.MissingAlgebra.Linear.TriangularPermutation.triangularPermutation
+  scope: 'Both statements for square matrices of every size over any field. Follows the three steps: the smallest
+    nonzero entry of the first column clears its column and row by moves of the two kinds, the rounds are an induction
+    on the size, and the moves act inside each leading block, which forces the permutation of the construction to
+    be the identity.'

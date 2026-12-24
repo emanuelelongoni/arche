@@ -1,0 +1,62 @@
+id: comb.order.sperner.proof-by-raising-operators
+kind: proof
+cluster: comb-order
+status: draft
+title: An injective matrix contains a matching
+gist: A determinant that is not zero has a term that is not zero, and this term pairs each set with a larger one.
+body: |-
+  *The idea*
+
+  Sperner's theorem follows if all subsets can be divided into chains that all pass through the middle level. For this one needs, between neighbouring levels, an injective map $S\mapsto\varphi(S)\supset S$. Linear algebra supplies it: the injective map $e$ is given by a matrix with entries $0$ and $1$ that records exactly the inclusions.
+
+  *The argument*
+
+  *Step 1.* For $2k<n$ there is an injective map $\varphi$ from the subsets with $k$ elements to those with $k+1$ elements with $S\subset\varphi(S)$. By [[comb.order.lefschetz]] the map $e:V_k\to V_{k+1}$ is injective. In the bases of subsets its matrix has the entry $1$ at $(T,S)$ if $S\subset T$ and $0$ otherwise. Its columns are linearly independent, so some square submatrix with all columns has a determinant different from $0$. In the expansion of this determinant some product is not $0$. It chooses for each column $S$ a row $\varphi(S)$, different ones for different $S$, with the entry $1$. So $S\subset\varphi(S)$.
+
+  *Step 2.* For $2k\ge n-1$ and $k<n$ there is an injective map $\psi$ from the subsets with $k+1$ elements to those with $k$ elements with $\psi(T)\subset T$. Here $e:V_k\to V_{k+1}$ is surjective, so the rows of its matrix are linearly independent. The argument of Step 1 for the rows gives $\psi$.
+
+  *Step 3.* The subsets of $\{1,\ldots,n\}$ are the disjoint union of $\binom n{\lfloor n/2\rfloor}$ chains. Let $m=\lfloor n/2\rfloor$. Join each $S$ with fewer than $m$ elements to $\varphi(S)$, and each $T$ with more than $m$ elements to $\psi(T)$. This is allowed: $|S|=k<m$ gives $2k<n$, and $|T|=k+1>m$ gives $2k\ge2m\ge n-1$. Each set with $k\neq m$ elements is joined to one set nearer to the level $m$, and each set is joined to at most one set of each neighbouring level that lies farther from $m$. So each set lies on exactly one path through one set of the level $m$, and the sets on a path form a chain.
+
+  *Step 4.* A family $\mathcal F$ in which no member contains another one has at most $\binom n{\lfloor n/2\rfloor}$ members. It has at most one member in each chain of Step 3. The level $m$ itself is such a family with this number of members. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say which larger set is chosen for $S$. The proof [[comb.order.sperner.proof-by-symmetric-chains]] constructs the chains. In exchange, the argument works for every ordered set with finitely many levels, all finite, for which some weighted raising operator is injective below the middle and surjective from the middle on, also when no explicit matching is known.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: comb.order.sperner
+requires:
+- atom: comb.order.lefschetz
+  capability: apply
+  reason: It says that adding one point is injective below the middle and surjective above it.
+relations:
+- relation: contrasts-with
+  target: comb.order.sperner.proof-by-symmetric-chains
+  reason: There chains are built by hand instead of by linear algebra.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $2k<n$ there is an injective map $\varphi$ from the subsets with $k$ elements to those with $k+1$
+    elements with $S\subset\varphi(S)$.
+- id: s2
+  output: For $2k\ge n-1$ and $k<n$ there is an injective map $\psi$ from the subsets with $k+1$ elements to those
+    with $k$ elements with $\psi(T)\subset T$.
+- id: s3
+  output: The subsets of $\{1,\ldots,n\}$ are the disjoint union of $\binom n{\lfloor n/2\rfloor}$ chains.
+- id: s4
+  output: A family $\mathcal F$ in which no member contains another one has at most $\binom n{\lfloor n/2\rfloor}$
+    members.
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/SpernerRaising.lean
+  declaration: Arche.Lessons.UniversalAlgebra.SpernerRaising.sperner
+  scope: 'The bound and the case of equality, by Steps 1 to 4: independent columns or rows of the inclusion matrix,
+    a square submatrix with a nonzero term in its determinant, the injective maps φ and ψ, and the division into
+    chains, one through each set of the middle level (the theorem chains). The remarks are not formalised.'

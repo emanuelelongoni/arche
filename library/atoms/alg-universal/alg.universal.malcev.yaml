@@ -1,0 +1,27 @@
+id: alg.universal.malcev
+kind: statement
+cluster: alg-universal
+status: draft
+title: Mal'cev's condition
+gist: All congruences of all algebras in a variety permute exactly if one term with three places undoes a repetition
+  on either side.
+body: |-
+  For a variety $\mathcal V$ the following are equivalent.
+
+  (a) For every algebra $A$ in $\mathcal V$ and all congruences $\alpha,\beta$ on $A$ we have $\alpha\circ\beta=\beta\circ\alpha$.
+
+  (b) There is a term $p(x,y,z)$ such that the identities
+  $$p(x,y,y)\approx x,\qquad p(x,x,y)\approx y$$
+  hold in $\mathcal V$.
+
+  In this case $\alpha\circ\beta$ is the smallest congruence that contains $\alpha$ and $\beta$.
+
+  *Examples.* For groups $p(x,y,z)=xy^{-1}z$ is such a term. So for normal subgroups $M,N$ we have $MN=NM$, and this is the smallest normal subgroup that contains both. The same term works for rings and modules, where it is $x-y+z$. In lattices there is no such term: on the chain $0<1<2$ let $\alpha$ identify $0$ with $1$ and $\beta$ identify $1$ with $2$. These are congruences, and $(0,2)\in\alpha\circ\beta$. But $(0,2)\notin\beta\circ\alpha$, because the $\beta$-class of $0$ is $\{0\}$ and $0$ and $2$ are not identified by $\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Congruences, their composition and terms are used.

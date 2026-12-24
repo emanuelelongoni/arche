@@ -1,0 +1,46 @@
+id: mod.spectral.sequence
+kind: definition
+cluster: mod-spectral
+status: draft
+title: The spectral sequence of a filtered complex
+gist: Elements whose boundary lies deeper and deeper in the filtration are collected page by page.
+body: |-
+  *A filtered complex*
+
+  Let $R$ be a ring and $C$ a complex of $R$-modules with $d:C^n\to C^{n+1}$, $dd=0$, and $n\in\mathbb Z$. A *filtration* consists of submodules
+  $$\cdots\supseteq F^pC^n\supseteq F^{p+1}C^n\supseteq\cdots\qquad(p\in\mathbb Z)$$
+  with $d(F^pC^n)\subseteq F^pC^{n+1}$. It is *bounded* if for each $n$ there are $s\le t$ with $F^sC^n=C^n$ and $F^tC^n=0$. A chain complex with a falling differential is treated in the same way after $C^n=C_{-n}$.
+
+  *The pages*
+
+  For $r\ge0$ let
+  $$Z_r^{p,q}=\{x\in F^pC^{p+q}:dx\in F^{p+r}C^{p+q+1}\}.$$
+  So $x$ lies in $F^p$, and its boundary lies $r$ steps deeper. For $r\ge1$ the *page* $E_r$ consists of the modules
+  $$E_r^{p,q}=\frac{Z_r^{p,q}}{Z_{r-1}^{p+1,q-1}+d\,Z_{r-1}^{p-r+1,\,q+r-2}},$$
+  and $E_0^{p,q}=F^pC^{p+q}/F^{p+1}C^{p+q}$. The number $p+q$ is the *total degree*. The differential of $C$ induces maps
+  $$d_r:E_r^{p,q}\to E_r^{p+r,\,q-r+1},\qquad[x]\mapsto[dx].$$
+
+  *What it is for*
+
+  The first quotient neglects elements that lie deeper than $p$, and the second one neglects boundaries of elements that begin at most $r-1$ steps higher. When $r$ grows, more is demanded of $x$ and more is divided out. The *spectral sequence* is the sequence of all pages with their differentials.
+
+  *Convergence*
+
+  Let $F^pH^n$ be the image of $H^n(F^pC)\to H^n(C)$. The spectral sequence *converges* to $H^*(C)$ if for all $p$ and $q$ the modules $E_r^{p,q}$ are the same for all large $r$, up to the isomorphisms $E_{r+1}\cong H(E_r)$, and if this common value $E_\infty^{p,q}$ is isomorphic to $F^pH^{p+q}/F^{p+1}H^{p+q}$. One writes $E_r^{p,q}\Rightarrow H^{p+q}(C)$. The limit gives the quotients of a filtration of $H^n(C)$, and not yet $H^n(C)$ itself.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: Complexes and their homology are used as there, with a differential that raises the degree.
+parts:
+- id: a-filtered-complex
+  title: A filtered complex
+- id: the-pages
+  title: The pages
+- id: what-it-is-for
+  title: What it is for
+- id: convergence
+  title: Convergence

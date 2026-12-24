@@ -1,0 +1,31 @@
+id: top.bundles.projective-bundle
+kind: statement
+cluster: top-bundles
+status: draft
+title: Cohomology of the bundle of lines
+gist: The lines in the fibres of a vector bundle form a space whose cohomology is free over that of the base.
+body: |-
+  Let $K=\mathbb R$, $R=\mathbb F_2$, $d=1$, or let $K=\mathbb C$, $R=\mathbb Z$, $d=2$. All cohomology has coefficients in $R$. Let $E$ be a $K$-vector bundle of rank $k\ge1$ over a space $X$. Let $P(E)$ be the space of all pairs $(x,l)$ where $l$ is a line through $0$ in $E_x$, with the topology of the quotient of $E$ without its zero vectors. Let $\pi:P(E)\to X$ be the projection and $L_E\subseteq\pi^*E$ the line bundle over $P(E)$ whose fibre at $(x,l)$ is $l$. Let
+  $$a_E=-c_1(L_E)\in H^2(P(E);\mathbb Z)\quad\text{or}\quad a_E=w_1(L_E)\in H^1(P(E);\mathbb F_2).$$
+  For $E=K^{m+1}$ over a point $P(E)=K\mathbb P^m$, and we write $a$ for $a_E$.
+
+  (a) Let $Y$ be a space and $m\ge0$. Every element of $H^n(Y\times K\mathbb P^m)$ is in exactly one way a sum $\sum_{i=0}^mb_i\cup a^i$ with $b_i\in H^{n-di}(Y)$, where $b_i$ and $a$ stand for their pullbacks to the product.
+
+  (b) $H^*(K\mathbb P^m)\cong R[a]/(a^{m+1})$.
+
+  (c) Suppose that $X$ is covered by finitely many open sets over which $E$ is trivial. Every element of $H^n(P(E))$ is in exactly one way a sum $\sum_{i=0}^{k-1}\pi^*b_i\cup a_E^i$ with $b_i\in H^{n-di}(X)$. In particular $\pi^*:H^n(X)\to H^n(P(E))$ is injective.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.line-classes
+  capability: state
+  reason: It defines the class of the line bundle whose powers form the basis.
+- atom: top.singular.cohomology
+  capability: state
+  reason: It defines the cohomology and its product.
+relations:
+- relation: illuminates
+  target: top.bundles.stiefel-whitney
+  reason: It computes the cohomology ring of real projective space that is used there.

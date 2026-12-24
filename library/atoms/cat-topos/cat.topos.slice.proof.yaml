@@ -1,0 +1,71 @@
+id: cat.topos.slice.proof
+kind: proof
+cluster: cat-topos
+status: draft
+title: Subsets of a fibre
+gist: The power object over a base consists of the subsets that lie in one fibre, and it is cut out of an ordinary
+  product by an equation.
+body: |-
+  *The idea*
+
+  In sets the power object of the family $(Y_x)$ is the family of the sets of all subsets of $Y_x$. Its total space consists of the pairs $(U,x)$ with $U\subseteq Y_x$. This is the set of the pairs in $PY\times X$ with $U\cap Y_x=U$.
+
+  *The argument*
+
+  *Step 1.* $\mathcal T/X$ has all finite limits. The identity $1_X$ is terminal. A pullback of two arrows in $\mathcal T/X$ is their pullback in $\mathcal T$ with its arrow to $X$. A terminal object and pullbacks give all finite limits.
+
+  *Step 2.* Every object $y:Y\to X$ of $\mathcal T/X$ has a power object. For an object $a:A\to X$ the product in $\mathcal T/X$ is $A\times_XY$, a subobject of $A\times Y$. So the subobjects of $A\times_XY$ are the subobjects $R$ of $A\times Y$ with $R\subseteq A\times_XY$, that is, with $R\cap(A\times_XY)=R$. The object $A\times_XY$ is the pullback of the graph $\Gamma=\{(y(v),v)\}\subseteq X\times Y$ along $a\times1$.
+
+  Consider two relations between $PY\times X$ and $Y$. The first one is the pullback of $\ni_Y$ along the projection, written $\{(U,x,v):v\in U\}$. The second one is its intersection with the pullback of $\Gamma$, written $\{(U,x,v):v\in U,\ y(v)=x\}$. They correspond to two arrows $m,m':PY\times X\to PY$. Let $i:Q\to PY\times X$ be the equaliser of $m$ and $m'$, and let $Q\to X$ be the projection.
+
+  An arrow $A\to Q$ over $X$ is the same as an arrow $u:A\to PY$ for which $(u,a):A\to PY\times X$ satisfies $m(u,a)=m'(u,a)$. The arrow $u$ corresponds to a relation $R\subseteq A\times Y$. Pullbacks preserve intersections. So $m(u,a)$ corresponds to $R$ and $m'(u,a)$ to $R\cap(A\times_XY)$. Hence arrows $A\to Q$ over $X$ correspond to the subobjects of $A\times_XY$, by pulling back one universal subobject of $Q\times_XY$. So $Q\to X$ is a power object of $y$.
+
+  *Step 3.* $\mathcal T/X$ is a topos with the classifier in (a). By Steps 1 and 2 and [[cat.power-objects.give-exponentials]] it is a topos. A subobject of $y:Y\to X$ in $\mathcal T/X$ is a subobject of $Y$ in $\mathcal T$. The arrows $Y\to X\times\Omega$ over $X$ are the arrows $Y\to\Omega$. The pullback of $(1_X,\top_X):X\to X\times\Omega$ along $(y,\chi)$ is the pullback of $\top$ along $\chi$. So $X\times\Omega\to X$ is the classifier.
+
+  *Step 4.* $\Sigma_f$ is left adjoint to $f^*$. Let $y:Y\to X$ and $z:Z\to X'$. An arrow $Y\to Z$ over $X'$ from $fy$ to $z$ is by the property of the pullback the same as an arrow $Y\to X\times_{X'}Z$ over $X$. This is natural in both objects.
+
+  *Step 5.* $f^*$ has a right adjoint. Since $f$ is an object of $\mathcal T'=\mathcal T/X'$, and since $\mathcal T'/f\cong\mathcal T/X$, we may replace $\mathcal T$ by the topos $\mathcal T'$ and assume that $X'=1$ is terminal. So we need a right adjoint of $Z\mapsto(X\times Z\to X)$. For $y:Y\to X$ let $\Pi(y)$ be the pullback of $y^X:Y^X\to X^X$ along the arrow $1\to X^X$ that names the identity. An arrow $Z\to\Pi(y)$ is an arrow $Z\to Y^X$ whose composition with $y^X$ names the projection $Z\times X\to X$. This is an arrow $Z\times X\to Y$ whose composition with $y$ is the projection, that is, an arrow over $X$ from $X\times Z$ to $Y$. The exponentials exist in the topos. This correspondence is natural, so $\Pi$ is right adjoint. So $f^*$ is a right adjoint by the fourth step and a left adjoint, and by [[cat.adjunction.limits]] it preserves all limits and colimits that exist. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.topos.slice
+requires:
+- atom: cat.power-objects.give-exponentials
+  capability: apply
+  reason: Finite limits and power objects are enough for a topos.
+- atom: cat.power-objects.power-object
+  capability: apply
+  reason: Relations correspond to arrows into the power object.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Pasting of pullback squares is used for the change of the base.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: A functor with adjoints on both sides preserves limits and colimits.
+- atom: cat.closed.category
+  capability: apply
+  reason: Exponentials in the slice give the right adjoint.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathcal T/X$ has all finite limits.
+- id: s2
+  output: Every object $y:Y\to X$ of $\mathcal T/X$ has a power object.
+- id: s3
+  output: $\mathcal T/X$ is a topos with the classifier in (a).
+- id: s4
+  output: $\Sigma_f$ is left adjoint to $f^*$.
+- id: s5
+  output: $f^*$ has a right adjoint.
+lean:
+  path: lean/Arche/Lessons/Toposes/Slice.lean
+  declaration: Arche.Lessons.Toposes.Slice.slice
+  scope: 'Parts (a) and (b) for a topos given by finite limits, exponentials and a classifier: C/X is a topos with
+    terminal object 1_X, pullbacks over X as products and X × Ω as classifier, and pullback along f has a left and
+    a right adjoint and preserves limits and colimits. Power objects come from an equaliser and the right adjoint
+    from a pullback of an exponential, as in the prose; the closing paragraph on families of sets is not formalised.'

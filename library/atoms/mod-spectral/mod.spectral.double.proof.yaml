@@ -1,0 +1,54 @@
+id: mod.spectral.double.proof
+kind: proof
+cluster: mod-spectral
+status: draft
+title: Filter by columns, then by rows
+gist: The columns to the right of a vertical line form a subcomplex of the total complex.
+body: |-
+  *The idea*
+
+  Let $F^p\operatorname{Tot}^n=\bigoplus_{i\ge p}C^{i,n-i}$. The map $d'$ moves to the right and $d''$ stays in its column, so this is a filtration by subcomplexes.
+
+  *The argument*
+
+  *Step 1.* The filtration by columns has the pages stated in (a). By the finiteness on diagonals it is bounded, so its spectral sequence converges by [[mod.spectral.convergence]]. The quotient $F^p/F^{p+1}$ is the column $C^{p,\bullet}$, and $d$ induces $d''$ on it. So $E_1^{p,q}=H^{p+q}(F^p/F^{p+1})=H^q(C^{p,\bullet},d'')$. The differential $d_1$ is $[x]\mapsto[dx]$, where $x\in C^{p,q}$ satisfies $d''x=0$. Then $dx=d'x$. So $d_1$ is induced by $d'$, and $E_2$ is as stated.
+
+  *Step 2.* The filtration by rows gives (b). Exchange the roles of the two indices. The conditions on $d'$ and $d''$ are symmetric, and the total complex is the same.
+
+  *Step 3.* A column cohomology in the single degree $q=0$ gives the isomorphisms of (c) and (d). In (c) regard $A$ as a double complex in the row $q=0$. The inclusion $A\to\operatorname{Tot}$ is a map of complexes, since $d''=0$ on $A$, and it respects the filtrations by columns. On the first page it is the identity $A^p\to H^0(C^{p,\bullet},d'')=A^p$ for $q=0$, and $0\to0$ for $q\neq0$. By part (d) of [[mod.spectral.convergence]] it induces isomorphisms on cohomology. In (d) the projection takes $C^{p,0}$ to $A^p$ and the other modules to $0$. It commutes with the differentials, since $d''C^{p,-1}$ goes to $0$. On the first page it is the identity of $H^0(C^{p,\bullet},d'')=A^p$, and the same conclusion holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: mod.spectral.double
+requires:
+- atom: mod.spectral.convergence
+  capability: apply
+  reason: It computes the first pages of both filtrations and gives the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The filtration by columns has the pages stated in (a).
+- id: s2
+  output: The filtration by rows gives (b).
+- id: s3
+  output: A column cohomology in the single degree $q=0$ gives the isomorphisms of (c) and (d).
+hypotheses:
+- hypothesis: Each diagonal has only finitely many modules different from zero
+  used_in:
+  - s1
+  - s2
+- hypothesis: The columns have cohomology only in degree zero, in (c) and (d)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/DoubleComplex.lean
+  declaration: Arche.Lessons.Spectral.DoubleComplex.DC.double
+  scope: Parts (a) to (d) for a double complex of modules with finite diagonals, read off from the convergence theorem
+    for the filtrations by columns and by rows, with the comparison of first pages for (c) and (d). Tot^n is the
+    module of families supported on the diagonal, which is the direct sum under the finiteness hypothesis; the descriptions
+    of the second pages are stated as existence of isomorphisms.

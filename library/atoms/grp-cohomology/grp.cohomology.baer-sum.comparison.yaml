@@ -1,0 +1,50 @@
+id: grp.cohomology.baer-sum.comparison
+kind: comparison
+cluster: grp-cohomology
+status: draft
+title: One construction for modules and for groups
+gist: The pairs and the quotient are the same for modules and for groups; the difference lies in what has to be
+  checked, and commutativity of the kernel is the reason why it works.
+body: |-
+  *What is the same*
+
+  Both constructions take two extensions with the kernel $A$ and the same quotient, and do three things.
+
+  1. *Diagonal.* Pairs $(e,e')$ over the same element of the quotient are formed. The quotient occurs once and the kernel twice, as $A\times A$.
+  2. *Codiagonal.* The subgroup of all $(a,-a)$ is divided out. This is the kernel of the addition $A\times A\to A$. So the two copies of $A$ become one, and $(a,b)$ becomes $a+b$.
+  3. *Reading off the class.* The datum that measures the extension stands in each component of the pair, and the codiagonal adds the two. For modules this datum is a linear map from the kernel $K$ of a projective module $P\to C$ to $A$. For groups it is a factor set $Q\times Q\to A$.
+
+  *Where commutativity is used*
+
+  The addition $A\times A\to A$ is a homomorphism exactly if $A$ is commutative: $(a,b)(a',b')=(aa',bb')$ goes to $aa'bb'$, and it should be $aba'b'$. So the codiagonal exists only for a commutative kernel. The set of all $(a,a^{-1})$ is a subgroup under the same condition. For modules the condition holds without being mentioned. For groups it is the hypothesis under which $H^2(Q,A)$ is defined.
+
+  *What is different*
+
+  For groups the quotient acts on $A$, and the subgroup of the pairs $(a,-a)$ is normal only if both extensions induce the same action. So extensions can be added only when the action is the same, and there is a separate group $H^2(Q,A)$ for each action. The proof for modules has nothing of this kind to check. The two proofs [[mod.homological.baer-sum.proof]] and [[grp.cohomology.baer-sum.proof]] also measure an extension differently. A lift $P\to E$ is linear and exists because $P$ is projective. A section $Q\to E$ is only a map of sets, always exists, and its failure to be a homomorphism is the factor set.
+
+  *Read as one*
+
+  A group extension of $Q$ by $A$ is measured by $H^2(Q,A)=\operatorname{Ext}^2_{\mathbb Z[Q]}(\mathbb Z,A)$, and a module extension by $\operatorname{Ext}^1(C,A)$. The degree differs by one, because a section contributes one step that a linear lift does not need.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+compares:
+- mod.homological.baer-sum.proof
+- grp.cohomology.baer-sum.proof
+requires:
+- atom: mod.homological.baer-sum
+  capability: read
+  reason: It is the module side of the comparison.
+- atom: grp.cohomology.baer-sum
+  capability: read
+  reason: It is the group side of the comparison.
+parts:
+- id: what-is-the-same
+  title: What is the same
+- id: where-commutativity-is-used
+  title: Where commutativity is used
+- id: what-is-different
+  title: What is different
+- id: read-as-one
+  title: Read as one

@@ -1,0 +1,27 @@
+id: cat.derived.triangles
+kind: statement
+cluster: cat-derived
+status: draft
+title: Triangles take the place of short exact sequences
+gist: A cone gives a long exact sequence, detects quasi-isomorphisms, and replaces the third term of a short exact
+  sequence of complexes.
+body: |-
+  Let $f:X\to Y$ be a map of complexes in an abelian category, with the cone $C(f)$.
+
+  (a) The sequence
+  $$\cdots\to H^n(X)\xrightarrow{H^n(f)}H^n(Y)\to H^n(C(f))\to H^{n+1}(X)\xrightarrow{H^{n+1}(f)}H^{n+1}(Y)\to\cdots$$
+  is exact.
+
+  (b) $f$ is a quasi-isomorphism if and only if all $H^n(C(f))$ are $0$.
+
+  (c) Let $0\to X\xrightarrow{f}Y\xrightarrow{g}Z\to0$ be exact in each degree. Then $(0,g):C(f)\to Z$ is a quasi-isomorphism. So there is a distinguished triangle $X\to Y\to Z\to X[1]$ in the derived category.
+
+  (d) The composition of two maps that follow each other in the triangle $X\to Y\to C(f)\to X[1]$ is homotopic to $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.derived.category
+  capability: read
+  reason: Cones, triangles and quasi-isomorphisms are those defined there.

@@ -1,0 +1,81 @@
+id: grp.permutation-groups.schreier-sims.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Schreier's lemma checks a level, and each failure enlarges a group
+gist: If all products made from the generators sift to the identity, the next group is the whole stabiliser, and
+  otherwise some orbit or the base grows.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g$ be sifted through the levels $i,\ldots,m$, where $g$ fixes $b_1,\ldots,b_{i-1}$, and let the result be $h$ at level $j$; then $g=u_ih'$ with $h'=u_{i+1}\cdots u_{j-1}h$ for some of the chosen elements $u_l$ of the levels $l$, and $h$ fixes $b_1,\ldots,b_{j-1}$. At each level $l$ the element $g$ is replaced by $u_{l,\delta}^{-1}g$ with $\delta=gb_l$. The new element fixes $b_l$. It also fixes the earlier points, because $u_{l,\delta}\in H_l$ fixes them. Multiplying back gives the formula. If $i=j$, nothing was replaced, and $h=g$.
+
+  *Step 2.* The invariants (I1) and (I2) hold all the time. They hold at the beginning by the choice of the list. Let $h$ be added. It comes from $u_{i,s\delta}^{-1}su_{i,\delta}$, which is in $H_i$, and it was multiplied by elements of $H_l$ with $l>i$. By (I1) $H_l\le H_i$. So $h\in H_i$. Therefore $H_1,\ldots,H_i$ do not change, and $h$ is added to $S_{i+1},\ldots,S_j$. So $S_{l+1}\subseteq H_l$ still holds for all $l$. By the first step $h$ fixes $b_1,\ldots,b_{j-1}$, so it can be in $S_l$ for $l\le j$. If $j\le m$, then $hb_j\notin\Delta_j$, so $h$ moves $b_j$. If $j=m+1$, a new point is added that $h$ moves. So (I2) holds.
+
+  *Step 3.* The algorithm stops. We show that whenever $h$ is added, either the list of points becomes longer or $H_j$ becomes larger, where $j$ is the level at which $h$ stopped. If $j\le m$, then $hb_j\notin H_jb_j$, so $h\notin H_j$, and $H_j$ becomes larger. No group $H_l$ ever becomes smaller. The points in the list are different, so the list has at most $|X|$ points and grows at most $|X|$ times. While its length is $m$, each of the finitely many groups $H_1,\ldots,H_m$ of permutations of a finite set can grow only finitely often. So elements are added only finitely often. After the last addition the number $i$ only decreases, and each level needs finitely many sifts.
+
+  *Step 4.* If level $i$ is complete, then $H_{i+1}$ is the stabiliser of $b_i$ in $H_i$. The elements $u_{i,\delta}$ with $\delta\in\Delta_i$ represent the left cosets of the stabiliser of $b_i$ in $H_i$, and $u_{i,b_i}=1$. By Schreier's lemma the elements $u_{i,s\delta}^{-1}su_{i,\delta}$ with $s\in S_i$ and $\delta\in\Delta_i$ generate this stabiliser. If they all sift to $1$, then by the first step each of them is a product of elements $u_l\in H_l$ with $l>i$, so it is in $H_{i+1}$. Conversely $H_{i+1}\le H_i$ by (I1), and $H_{i+1}$ fixes $b_i$ by (I2).
+
+  A level that was complete stays complete as long as the sets of this level and of the later levels do not change. When $h$ is added, the changed levels are $i+1,\ldots,j$, and the algorithm goes back to level $j$. The levels after $j$ are not changed. So at the end all levels are complete.
+
+  *Step 5.* Part (b) holds. By the fourth step $H_{i+1}$ is the stabiliser of $b_i$ in $H_i$ for all $i$ at the end. As $S_{m+1}=\varnothing$, we have $H_{m+1}=1$. The stabiliser of $b_1,\ldots,b_m$ in $G=H_1$ is $H_{m+1}=1$, so the points form a base. Every $g\in H_i$ is $u_{i,\delta}g'$ with exactly one $\delta=gb_i\in\Delta_i$ and $g'\in H_{i+1}$. Repeating this from $i=1$ to $m$ gives the normal form, its uniqueness and the order.
+
+  *Step 6.* Part (c) holds. If the result is $1$ at level $m+1$, then $g$ is a product of elements $u_l\in G$. Conversely, let $g\in G=H_1$. At level $1$ the point $gb_1$ is in $\Delta_1$, and the new element is in the stabiliser $H_2$. So the sifting never stops before level $m+1$, and the result there is in $H_{m+1}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.permutation-groups.schreier-sims
+requires:
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: The elements that are sifted generate the stabiliser.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: The order is the product of the lengths of the orbits.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g$ be sifted through the levels $i,\ldots,m$, where $g$ fixes $b_1,\ldots,b_{i-1}$, and let the result
+    be $h$ at level $j$; then $g=u_ih'$ with $h'=u_{i+1}\cdots u_{j-1}h$ for some of the chosen elements $u_l$ of
+    the levels $l$, and $h$ fixes $b_1,\ldots,b_{j-1}$.
+  title: Sifting stays in the group
+- id: s2
+  output: The invariants (I1) and (I2) hold all the time.
+  title: The invariants are kept
+  after:
+  - s1
+- id: s3
+  output: The algorithm stops.
+  title: The algorithm stops
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If level $i$ is complete, then $H_{i+1}$ is the stabiliser of $b_i$ in $H_i$.
+  title: Complete levels are stabilisers
+  after:
+  - s1
+- id: s5
+  output: Part (b) holds.
+  title: The order and the normal form
+  after:
+  - s2
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: The membership test
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: X is finite
+  used_in:
+  - s3
+- hypothesis: the given elements generate G
+  used_in:
+  - s2
+  - s5

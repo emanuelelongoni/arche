@@ -1,0 +1,35 @@
+id: grp.covers.perfect
+kind: statement
+cluster: grp-covers
+status: draft
+title: Which groups have a universal central extension
+gist: Exactly the groups without abelian quotients have a universal central extension, and its kernel is the second
+  homology.
+body: |-
+  Let $G$ be a group.
+
+  (a) $G$ has a universal central extension if and only if $G$ is perfect, that is, $G=[G,G]$.
+
+  (b) Let $G$ be perfect, let $\pi:F\to G$ be a surjective homomorphism from a free group, and let $R$ be its kernel. Then the homomorphism
+  $$[F,F]/[F,R]\to G$$
+  induced by $\pi$ is a universal central extension. The group $[F,F]/[F,R]$ is perfect.
+
+  (c) The kernel of every universal central extension of $G$ is isomorphic to $H_2(G)$.
+
+  (Schur for finite groups)
+
+  The trivial group is perfect, and it is its own universal central extension. A group that is not perfect may have many interesting central extensions, but none of them is universal.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.covers.universal
+  capability: read
+  reason: Know what universal means here.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: Know perfect groups.
+- atom: grp.covers.homology
+  capability: read
+  reason: Know the group that appears as the kernel.

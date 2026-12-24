@@ -1,0 +1,36 @@
+id: grp.covers.homology
+kind: definition
+cluster: grp-covers
+status: draft
+title: The second homology of a group
+gist: Two boundary maps between free abelian groups on lists of group elements measure which relations between products
+  do not follow from associativity.
+body: |-
+  Let $G$ be a group. For $n=1,2,3$ let $C_n$ be the free abelian group whose basis is the set of all lists $[g_1|\cdots|g_n]$ of $n$ elements of $G$. The *boundary maps* are the homomorphisms $\partial_2:C_2\to C_1$ and $\partial_3:C_3\to C_2$ with
+  $$\partial_2[g|h]=[h]-[gh]+[g],\qquad \partial_3[g|h|k]=[h|k]-[gh|k]+[g|hk]-[g|h].$$
+
+  A direct calculation gives $\partial_2\partial_3=0$: the terms $[k]$, $[h]$, $[g]$, $[hk]$, $[gh]$ and $[ghk]$ all occur twice, with opposite signs. So $\partial_3C_3$ is contained in the kernel of $\partial_2$.
+
+  *The groups*
+
+  The *first homology* of $G$ with integer coefficients is $H_1(G)=C_1/\partial_2C_2$, and the *second homology* is
+  $$H_2(G)=\ker\partial_2/\partial_3C_3.$$
+
+  In $H_1(G)$ the class of $[gh]$ is the sum of the classes of $[g]$ and $[h]$. So $H_1(G)$ is the largest abelian quotient of $G$, written additively. The group $H_2(G)$ is called the *Schur multiplier* of $G$.
+
+  *Two uses of one name*
+
+  For a finite group $G$ the name Schur multiplier is also used for the cohomology group $H^2(G,\mathbb C^\times)$ of [[grp.cohomology.multiplier]]. The two groups are finite and isomorphic for finite $G$. We quote this fact and do not use it.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The chains are elements of free abelian groups with a given basis.
+parts:
+- id: the-groups
+  title: The groups
+- id: two-uses-of-one-name
+  title: Two uses of one name

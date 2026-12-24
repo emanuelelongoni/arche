@@ -1,0 +1,25 @@
+id: grp.abelian.eg-infinite-height
+kind: example
+cluster: abelian
+status: draft
+title: An element that can be divided by every power of p
+gist: A countable reduced group with an element of infinite height shows why finite levels are not enough.
+body: |-
+  Let $p$ be a prime number, and let $A$ be the abelian group with generators $c,a_1,a_2,a_3,\ldots$ and relations
+  $$pc=0,\qquad p^na_n=c\quad(n\ge1).$$
+
+  *The group.* Modulo $c$ the generators $a_n$ have the orders $p^n$ without further relations. So $A/\langle c\rangle$ is the direct sum of cyclic groups of order $p^n$ for $n\ge1$. The element $c$ is not $0$: there is a homomorphism from $A$ to $\mathbb Q/\mathbb Z$ with $c\mapsto\frac1p$ and $a_n\mapsto\frac1{p^{n+1}}$. Every element can be written in exactly one way as $kc+\sum k_na_n$ with $0\le k<p$, $0\le k_n<p^n$ and only finitely many $k_n\ne0$.
+
+  *Heights.* We have $c=p^na_n\in p^nA$ for all $n$. So $c\in A_\omega$, where $\omega$ is the first infinite ordinal. Conversely, let $x\in A_\omega$. In the direct sum of cyclic groups $A/\langle c\rangle$ only $0$ is divisible by all powers of $p$, so $x\in\langle c\rangle$. Hence $A_\omega=\langle c\rangle$ has the order $p$, and $A_{\omega+1}=0$. So $A$ is reduced, and $c$ has the height $\omega$.
+
+  *The invariants.* We have $f_\omega(A)=1$, and $f_k(A)=1$ for every finite $k\ge0$. To see the second claim, let $x\in A[p]$. The image of $x$ in $A/\langle c\rangle$ is killed by $p$, so $x=j_0c+\sum_{n\ge1}j_np^{n-1}a_n$ with $0\le j_n<p$. Then $0=px=\bigl(\sum_{n\ge1}j_n\bigr)c$, so the condition is $\sum_{n\ge1}j_n\equiv0\pmod p$. If some $j_n$ with $n\ge1$ is not $0$, let $m$ be the least such $n$. The image of $x$ in $A/\langle c\rangle$ has the height $m-1$. As $c$ has infinite height, $x$ also has the height $m-1$. So $A_k[p]$ consists of the $x$ with $j_1=\cdots=j_k=0$. The condition on the sum can be satisfied for every value of $j_{k+1}$, by the choice of $j_{k+2}$. So $x\mapsto j_{k+1}$ induces an isomorphism from $A_k[p]/A_{k+1}[p]$ to $\mathbb F_p$.
+
+  The direct sum of cyclic groups of order $p^n$, one for each $n\ge1$, has the same invariants at all finite levels, and $f_\omega=0$. So the finite levels do not distinguish the two groups, and the level $\omega$ does.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.ulm-invariants
+  capability: apply
+  reason: The invariants are calculated for one group.

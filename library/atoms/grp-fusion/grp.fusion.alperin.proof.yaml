@@ -1,0 +1,73 @@
+id: grp.fusion.alperin.proof
+kind: proof
+cluster: grp-fusion
+status: draft
+title: Pass through a subgroup with a large normaliser
+gist: A subgroup of P and its image are both moved to a third conjugate whose normaliser in P is as large as possible,
+  and these moves carry larger subgroups.
+body: |-
+  *The idea*
+
+  We use induction on the index $|P:A|$. The element $g$ may carry only $A$ into $P$, and nothing larger. But there is a third subgroup $C$ conjugate to $A$ such that $A$ and $gAg^{-1}$ can be moved to $C$ by elements that carry the larger groups $N_P(A)$ and $N_P(gAg^{-1})$ into $P$.
+
+  *The argument*
+
+  We call a pair $(A,g)$ as in the theorem *good* if the conclusion holds for it. If $(A,g)$ is good, then $(gAg^{-1},g^{-1})$ is good: use the same subgroups and the inverse elements in the reverse order. If $(A,g)$ and $(gAg^{-1},h)$ are good, then $(A,hg)$ is good. If $(A',g)$ is good and $A\le A'$, then $(A,g)$ is good.
+
+  *Step 1.* For every $A\le P$ there is a subgroup $C\le P$ that is conjugate to $A$ in $G$ and for which $N_P(C)$ is a Sylow $p$-subgroup of $N_G(C)$. Let $S$ be a Sylow $p$-subgroup of $N_G(A)$. As $A$ is a normal $p$-subgroup of $N_G(A)$, we have $A\le S$. There is $x\in G$ with $xSx^{-1}\le P$. Let $C=xAx^{-1}\le P$. Then $xSx^{-1}$ is a Sylow $p$-subgroup of $xN_G(A)x^{-1}=N_G(C)$, and it is contained in $N_P(C)$. The group $N_P(C)$ is a $p$-subgroup of $N_G(C)$, so the two are equal.
+
+  *Step 2.* Let $C$ be as in the first step, and let $B\le P$ be conjugate to $C$ in $G$; then there is $h\in G$ with $hBh^{-1}=C$ and $hN_P(B)h^{-1}\le P$. Choose $y\in G$ with $yBy^{-1}=C$. Then $yN_P(B)y^{-1}$ is a $p$-subgroup of $N_G(C)$. As $N_P(C)$ is a Sylow subgroup of $N_G(C)$, there is $z\in N_G(C)$ with $zyN_P(B)y^{-1}z^{-1}\le N_P(C)$. Let $h=zy$.
+
+  *Step 3.* Every pair $(A,g)$ is good. We use induction on $|P:A|$. If $A=P$, then $g\in N_G(P)$, and $n=1$, $Q_1=P$ satisfies the conclusion. Condition (c) holds because $P$ is a Sylow subgroup of $G$.
+
+  Let $A\ne P$, and let $B=gAg^{-1}\le P$. Choose $C$ for $A$ by the first step. By the second step there are $h,k\in G$ with
+  $$hAh^{-1}=C,\quad hN_P(A)h^{-1}\le P,\qquad kBk^{-1}=C,\quad kN_P(B)k^{-1}\le P.$$
+  Since $A\ne P$, the group $N_P(A)$ is larger than $A$. By induction the pair $(N_P(A),h)$ is good, and so is $(A,h)$. In the same way $(B,k)$ is good, because $|B|=|A|$, and so $(C,k^{-1})$ is good. The element $m=kgh^{-1}$ satisfies $mCm^{-1}=kgAg^{-1}k^{-1}=C$. So $m\in N_G(C)$, and $(C,m)$ is good with $n=1$ and $Q_1=C$. As $g=k^{-1}mh$, the pair $(A,g)$ is good. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.fusion.alperin
+requires:
+- atom: grp.sylow.containment
+  capability: apply
+  reason: A p-subgroup of a normaliser can be moved into a given Sylow subgroup of it.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: A Sylow subgroup of a normaliser can be moved into P.
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: A proper subgroup of a p-group is smaller than its normaliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $A\le P$ there is a subgroup $C\le P$ that is conjugate to $A$ in $G$ and for which $N_P(C)$
+    is a Sylow $p$-subgroup of $N_G(C)$.
+  title: A conjugate with a large normaliser
+- id: s2
+  output: Let $C$ be as in the first step, and let $B\le P$ be conjugate to $C$ in $G$; then there is $h\in G$ with
+    $hBh^{-1}=C$ and $hN_P(B)h^{-1}\le P$.
+  title: Larger subgroups are carried along
+  after:
+  - s1
+- id: s3
+  output: Every pair $(A,g)$ is good.
+  title: The induction
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: P is a Sylow subgroup of the finite group G
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.induct-on-the-order
+  citation: Induction on the index of A in P.
+  span:
+  - s3

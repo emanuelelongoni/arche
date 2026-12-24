@@ -1,0 +1,49 @@
+id: grp.fusion.saturated.proof
+kind: proof
+cluster: grp-fusion
+status: draft
+title: Sylow's theorem in a normaliser and in a product
+gist: Both conditions are statements about p-subgroups of the normaliser of Q.
+body: |-
+  *The argument*
+
+  *Step 1.* Each $A\le P$ is conjugate in $G$ to some $Q\le P$ for which $N_P(Q)$ is a Sylow $p$-subgroup of $N_G(Q)$. Let $S$ be a Sylow $p$-subgroup of $N_G(A)$, and let $x\in G$ with $xSx^{-1}\le P$. Then $A\le S$, because $A$ is a normal $p$-subgroup of $N_G(A)$. For $Q=xAx^{-1}$ the group $xSx^{-1}$ is a Sylow subgroup of $N_G(Q)$ that is contained in $N_P(Q)$, so it is $N_P(Q)$.
+
+  *Step 2.* Such a $Q$ satisfies (S1). The group $\operatorname{Aut}_{\mathcal F}(Q)$ is the image of $N_G(Q)$ under the map that sends an element to its conjugation, and $\operatorname{Aut}_P(Q)$ is the image of $N_P(Q)$. The image of a Sylow subgroup under a surjective homomorphism is a Sylow subgroup.
+
+  *Step 3.* Such a $Q$ satisfies (S2). Let $\varphi:R\to Q$ be the conjugation by $g\in G$, so $gRg^{-1}=Q$. Let $x\in N_\varphi$. Then $\varphi c_x\varphi^{-1}$ is the conjugation of $Q$ by $gxg^{-1}$, and it is equal to the conjugation by an element of $N_P(Q)$. So $gxg^{-1}\in N_P(Q)C_G(Q)$. Hence $gN_\varphi g^{-1}$ is a $p$-subgroup of the group $M=N_P(Q)C_G(Q)$. Since $N_P(Q)$ is a Sylow $p$-subgroup of $N_G(Q)$, it is also one of $M$. So there is $m\in M$ with $mgN_\varphi g^{-1}m^{-1}\le N_P(Q)$. Write $m=uc$ with $u\in N_P(Q)$ and $c\in C_G(Q)$. Then also $cgN_\varphi(cg)^{-1}\le N_P(Q)\le P$. So the conjugation by $cg$ is a map $N_\varphi\to P$ in $\mathcal F_P(G)$. On $R$ it is equal to $\varphi$, because $c$ commutes with all elements of $Q=gRg^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.fusion.saturated
+requires:
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Move a p-subgroup into a given Sylow subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: A Sylow subgroup of a normaliser is conjugate to a subgroup of P.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $A\le P$ is conjugate in $G$ to some $Q\le P$ for which $N_P(Q)$ is a Sylow $p$-subgroup of $N_G(Q)$.
+  title: The choice of Q
+- id: s2
+  output: Such a $Q$ satisfies (S1).
+  title: The first condition
+  after:
+  - s1
+- id: s3
+  output: Such a $Q$ satisfies (S2).
+  title: The second condition
+  after:
+  - s1
+hypotheses:
+- hypothesis: P is a Sylow subgroup of the finite group G
+  used_in:
+  - s1
+  - s2
+  - s3

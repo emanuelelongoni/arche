@@ -1,0 +1,79 @@
+id: grp.covers.hopf.proof
+kind: proof
+cluster: grp-covers
+status: draft
+title: The group of all chains is a kernel of a central extension
+gist: For the presentation that has every element of the group as a generator, chains modulo boundaries are the
+  relations modulo their commutators with all words.
+body: |-
+  *The idea*
+
+  First we show that the right-hand side does not depend on the presentation. Then we use the largest presentation, with one generator for each element of $G$. For it the chains modulo boundaries turn out to be $R/[F,R]$.
+
+  *The argument*
+
+  *Step 1.* The group $\dfrac{R\cap[F,F]}{[F,R]}$ is, up to isomorphism, the same for all surjections from free groups to $G$. Let $\pi_i:F_i\to G$ with kernel $R_i$ be two such maps, $i=1,2$. Put $\bar F_i=F_i/[F_i,R_i]$. The image $\bar R_i$ of $R_i$ is central in $\bar F_i$. As $F_1$ is free and $\pi_2$ is surjective, there is a homomorphism $f:F_1\to\bar F_2$ that is compatible with the maps to $G$. It sends $R_1$ into $\bar R_2$, which is central, so it sends $[F_1,R_1]$ to $1$. Hence $f$ induces a homomorphism
+  $$f_*:\frac{R_1\cap[F_1,F_1]}{[F_1,R_1]}\to\frac{R_2\cap[F_2,F_2]}{[F_2,R_2]}.$$
+  Let $f'$ be a second choice. Then $f'(x)=f(x)z(x)$ with $z(x)\in\bar R_2$. As $z(x)$ is central, $z$ is a homomorphism from $F_1$ to an abelian group, and it is trivial on $[F_1,F_1]$. So $f'_*=f_*$. In the same way there is a map $g_*$ in the other direction. The maps $g_*f_*$ and the identity both come from homomorphisms $F_1\to\bar F_1$ that are compatible with the maps to $G$, so they are equal. The same holds for $f_*g_*$. So $f_*$ is an isomorphism.
+
+  *Step 2.* Let $A=C_2/\partial_3C_3$, and let $c(g,h)\in A$ be the class of $[g|h]$. Then the set $E=A\times G$ with the product
+  $$(a,g)(b,h)=(a+b+c(g,h),\,gh)$$
+  is a group, $a\mapsto(a-c(1,1),1)$ is an injective homomorphism from $A$ to the centre of $E$, and $(a,g)\mapsto g$ is a surjective homomorphism with the image of $A$ as kernel. The two products of $(a,g)$, $(b,h)$, $(d,k)$ have the first entries $a+b+d+c(g,h)+c(gh,k)$ and $a+b+d+c(h,k)+c(g,hk)$. They are equal because $\partial_3[g|h|k]$ is $0$ in $A$. This relation for $(1,1,h)$ gives $c(1,h)=c(1,1)$, and for $(g,1,1)$ it gives $c(g,1)=c(1,1)$. So $(-c(1,1),1)$ is the identity. The element $(a,g)$ has the left inverse $(-a-c(g^{-1},g)-c(1,1),g^{-1})$. So $E$ is a group. The remaining claims follow from $c(1,h)=c(h,1)=c(1,1)$.
+
+  *Step 3.* Let $F$ be the free group with one generator $x_g$ for each $g\in G$, let $\pi(x_g)=g$, and let $R=\ker\pi$. Then there is an isomorphism $\theta:A\to R/[F,R]$ that sends $c(g,h)$ to the class of $r(g,h)=x_gx_hx_{gh}^{-1}$. In $F$ we have
+  $$r(g,h)\,r(gh,k)=x_gx_hx_kx_{ghk}^{-1}=\bigl(x_g\,r(h,k)\,x_g^{-1}\bigr)\,r(g,hk).$$
+  Modulo $[F,R]$ the conjugation by $x_g$ has no effect on $r(h,k)$, and $R/[F,R]$ is abelian. So the homomorphism $C_2\to R/[F,R]$ with $[g|h]\mapsto r(g,h)$ is trivial on $\partial_3C_3$, and it induces $\theta$.
+
+  For the inverse, let $\varphi:F\to E$ be the homomorphism with $\varphi(x_g)=(0,g)$. It is compatible with the maps to $G$. So it sends $R$ to the image of $A$, which is central, and $[F,R]$ to $1$. We get $\bar\varphi:R/[F,R]\to A$, where we identify $A$ with its image. From $(0,g)(0,h)=(c(g,h),gh)$ and $(a-c(1,1),1)(0,gh)=(a,gh)$ we see that $\bar\varphi$ sends the class of $r(g,h)$ to $c(g,h)$. So $\bar\varphi\theta$ is the identity on $A$. It remains to show that $\theta$ is surjective. Modulo the image of $\theta$, which is a central subgroup $T$ of $F/[F,R]$, we have $x_gx_h=x_{gh}$. In particular $x_1=1$ and $x_g^{-1}=x_{g^{-1}}$. So every element of $F/[F,R]$ is $x_g$ modulo $T$ for some $g$. If it belongs to $R/[F,R]$, then $g=1$, and it is in $T$.
+
+  *Step 4.* The formula holds. By the first step it is enough to consider the presentation of the third step. The map from $F$ to $C_1$ with $x_g\mapsto[g]$ is surjective with the kernel $[F,F]$, because the largest abelian quotient of a free group is free abelian on the generators. It sends $r(g,h)$ to $[g]+[h]-[gh]=\partial_2[g|h]$. So under $\theta$ the map $A\to C_1$ induced by $\partial_2$ corresponds to the map $R/[F,R]\to F/[F,F]$. The kernel of the first map is $H_2(G)$, and the kernel of the second is $(R\cap[F,F])/[F,R]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.covers.hopf
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Homomorphisms from a free group are given by free choices for the generators.
+- atom: grp.extensions.factor-set
+  capability: recognise
+  reason: The boundary of a list of three elements is the condition on factor sets.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: Homomorphisms from chains are defined on lists.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $\dfrac{R\cap[F,F]}{[F,R]}$ is, up to isomorphism, the same for all surjections from free groups
+    to $G$.
+  title: Two presentations
+- id: s2
+  output: Let $A=C_2/\partial_3C_3$, and let $c(g,h)\in A$ be the class of $[g|h]$.
+  title: An extension built from chains
+- id: s3
+  output: Let $F$ be the free group with one generator $x_g$ for each $g\in G$, let $\pi(x_g)=g$, and let $R=\ker\pi$.
+  title: The two extensions agree
+  after:
+  - s2
+- id: s4
+  output: The formula holds.
+  title: The second homology
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: F is free
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: R is the kernel of a surjection from F to G
+  used_in:
+  - s1
+  - s3
+  - s4

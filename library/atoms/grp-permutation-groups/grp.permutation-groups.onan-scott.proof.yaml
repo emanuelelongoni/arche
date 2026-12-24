@@ -1,0 +1,120 @@
+id: grp.permutation-groups.onan-scott.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Between the stabiliser and the socle there is nothing
+gist: A subgroup of the socle that contains the stabiliser and is invariant under the point stabiliser is one of
+  the two ends, and this is applied to the product of the projections.
+body: |-
+  *The idea*
+
+  The stabiliser $G_x$ is a maximal subgroup. So the subgroups $K$ of $N$ with $N_x\le K$ that are invariant under $G_x$ are only $N_x$ and $N$. The product of the projections of $N_x$ is such a group. It is either everything, and then $N_x$ consists of diagonals, or it is $N_x$ itself, and then $X$ is a product.
+
+  *The argument*
+
+  *Step 1.* Every normal subgroup $M\ne1$ of $G$ is transitive on $X$. The orbits of $M$ form a partition that is invariant under $G$. As $M\ne1$ moves a point, it is not the partition into single points. So there is only one orbit.
+
+  We use one more remark. If $M$ is transitive on $X$, a permutation that commutes with all elements of $M$ and fixes a point is $1$, since it fixes all images of the point. So the centraliser of a transitive group acts without fixed points except for $1$.
+
+  *Step 2.* If $G$ has an abelian normal subgroup $M\ne1$, case 1 holds and $M=N$ is the only minimal normal subgroup. We may take $M$ to be minimal among these groups; then it is an elementary abelian $p$-group, because $\{m:m^p=1\}$ for a prime $p$ dividing $|M|$ is a nontrivial normal subgroup of $G$. By the first step $M$ is transitive, and $M\le C_G(M)$. By the remark $C_G(M)$ acts without fixed points, so its order is at most $|X|\le|M|$. Hence $C_G(M)=M$, and $M$ is regular. Another minimal normal subgroup would commute with $M$, so it would lie in $C_G(M)=M$. So $M$ is the only one, and $M=N$. From transitivity $G=NG_x$ with $N\cap G_x=1$. If $n\in N$ is identified with the point $nx$, then $g\in G_x$ acts by $g(nx)=gng^{-1}x$, which is a linear map of $N$ over $\mathbb F_p$. A subspace $K$ of $N$ that is invariant under $G_x$ is a normal subgroup of $G$, since $N$ is abelian. So $K=0$ or $K=N$.
+
+  From now on let every minimal normal subgroup be nonabelian.
+
+  *Step 3.* The group $G$ has one or two minimal normal subgroups, $N$ is a product of isomorphic nonabelian simple groups $T_1,\ldots,T_k$, and $C_G(N)=1$; if there are two, they are regular. Each minimal normal subgroup is a direct product of isomorphic nonabelian simple groups. Suppose that $M_1\ne M_2$ are minimal normal. They commute, so $M_2\le C_G(M_1)$. Both are transitive, and by the remark both act without fixed points. So both are regular. The group $C_G(M_1)$ also acts without fixed points and contains the transitive group $M_2$, so $C_G(M_1)=M_2$. A third minimal normal subgroup would commute with $M_1$, so it would be contained in $M_2$. So there are at most two. In this case let $\mu:M_1\to M_2$ be defined by $\mu(a)x=a^{-1}x$. Both groups are regular, so this is a bijection. We have $\mu(a)\mu(b)x=\mu(a)b^{-1}x=b^{-1}\mu(a)x=b^{-1}a^{-1}x=\mu(ab)x$, so $\mu$ is an isomorphism. Therefore all simple factors of $N=M_1\times M_2$ are isomorphic. If $C_G(N)\ne1$, it would contain a minimal normal subgroup of $G$. This lies in $N$ and commutes with $N$, but $N$ has a trivial centre. So $C_G(N)=1$.
+
+  *Step 4.* Let $N_x\le K\le N$ with $gKg^{-1}=K$ for all $g\in G_x$; then $K=N_x$ or $K=N$. The set $KG_x$ is a subgroup that contains $G_x$. As $G_x$ is maximal, it is $G_x$ or $G$. In the first case $K\le N\cap G_x=N_x$. In the second case every $n\in N$ is $kg$ with $k\in K$ and $g\in G_x$. Then $g=k^{-1}n\in N_x\le K$, so $n\in K$.
+
+  *Step 5.* For $k\ge2$ exactly one of the cases 3, 4 and 5 holds, with $N_x=R_1\times\cdots\times R_k$ in case 5; if there are two minimal normal subgroups, it is case 4. By [[grp.series.normal-subgroups-of-products-of-simple-groups]] $G$ permutes the groups $T_i$ by conjugation. For $g\in G_x$ with $gT_ig^{-1}=T_j$ we have $gR_ig^{-1}=R_j$, because $g$ normalises $N_x$. So $K=R_1\times\cdots\times R_k$ is invariant under $G_x$. It contains $N_x$. By the fourth step $K=N$ or $K=N_x$. In the first case $R_i=T_i$ for all $i$, which is case 4.
+
+  Let $K=N_x\ne N$. If there were two minimal normal subgroups $M_1$ and $M_2$, each would be a product of some of the $T_i$, so $N_x=(N_x\cap M_1)\times(N_x\cap M_2)=1$, because $M_1$ and $M_2$ are regular. But $|N|>|M_1|=|X|$, so $N$ is not regular. So $N$ is the only minimal normal subgroup. Then $G$ permutes the $T_i$ transitively, since the product of an orbit is a normal subgroup of $G$. As $G=NG_x$ and $N$ normalises each $T_i$, also $G_x$ permutes them transitively. So the groups $R_i$ are all trivial, or all equal to $T_i$, or all strictly between. The second is excluded by $N_x\ne N$. If all are trivial, $N_x=1$, and this is case 3. Otherwise it is case 5.
+
+  *Step 6.* The description in case 4 holds. We first prove for a finite set $I$: if $S\le\prod_{i\in I}T_i$ projects onto each $T_i$, then $I$ is a disjoint union of nonempty sets $J$ such that $S$ is the product of diagonal groups $D_J$ as in the statement. We use induction on $|I|$. For $J\subseteq I$ let $T_J=\prod_{j\in J}T_j$, regarded as a subgroup. Let $J$ be a smallest nonempty set with $S\cap T_J\ne1$. For $j\in J$ the projection of $S\cap T_J$ to $T_j$ is injective, because an element of the kernel lies in $S\cap T_{J\setminus\{j\}}=1$. Its image is a normal subgroup of the projection of $S$, which is $T_j$. So the image is $T_j$. Hence $S\cap T_J$ is a diagonal group $D_J$. The projection of $S$ to $T_J$ normalises $D_J$. We show that $D_J$ is its own normaliser in $T_J$. With the isomorphisms $\alpha_j$ we may assume that all $T_j$ are one group $T$ and that $D_J$ consists of the constant families. Let $(t_j)$ normalise $D_J$. Then $t_jtt_j^{-1}$ is independent of $j$ for all $t\in T$. So $t_i^{-1}t_j$ is in the centre of $T$, which is trivial. So $(t_j)$ is constant. Hence the projection of $S$ to $T_J$ is $D_J\le S$, and $S=D_J\times(S\cap T_{I\setminus J})$. The second factor projects onto each $T_i$ with $i\in I\setminus J$, and the induction applies to it.
+
+  Apply this to $S=N_x$. The parts $J$ are determined by $N_x$, because the groups $D_J$ are the minimal normal subgroups of $N_x$. So $G_x$ permutes the parts. If $N$ is the only minimal normal subgroup, $G_x$ permutes the $T_i$ transitively, as in the fifth step, and so all parts have the same size $l$. We have $l\ge2$, because $N_x\ne N$. If there are two minimal normal subgroups $M_1,M_2$, then $N_x\cap M_1=N_x\cap M_2=1$. So every part contains an index from $M_1$ and one from $M_2$. The projection from $D_J$ to the factors in $M_1$ is injective. By orders, $|N_x|=|N|/|X|=|M_1|$, so the number of parts is the number of factors of $M_1$, and also that of $M_2$. So each part has exactly one index from each, and $l=2$. In both cases $|X|=|N|/|N_x|=|T|^{ml-m}$.
+
+  *Step 7.* The description in case 5 holds. For each $i$ choose $h_i\in G_x$ with $h_iT_1h_i^{-1}=T_i$, $h_1=1$. Then $h_iR_1h_i^{-1}=R_i$, and conjugation gives a bijection $c_i:Y=T_1/R_1\to T_i/R_i$. Since $N$ is transitive, $X$ can be identified with $N/N_x=\prod_iT_i/R_i$, and by the maps $c_i$ with $Y^k$. An element $(t_1,\ldots,t_k)$ of $N$ acts by a permutation of $Y$ in each coordinate. An element $g\in G_x$ sends the point $nx$ to $gng^{-1}x$. If $gT_ig^{-1}=T_j$, the $j$-th coordinate of the image depends only on the $i$-th coordinate of the point, and in a bijective way. So $g$ is a permutation of the coordinates followed by a permutation of $Y$ in each coordinate. These maps form the group $\operatorname{Sym}(Y)^k\rtimes S_k$ in its product action. As $G=NG_x$, the claim follows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.permutation-groups.onan-scott
+requires:
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: The point stabiliser is a maximal subgroup.
+- atom: grp.series.finite-minimal-normal-simple-power
+  capability: apply
+  reason: A minimal normal subgroup is a power of a simple group.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: apply
+  reason: Normal subgroups of a product of nonabelian simple groups are partial products.
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Two different minimal normal subgroups commute.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: recognise
+  reason: A group with a regular elementary abelian normal subgroup consists of affine maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every normal subgroup $M\ne1$ of $G$ is transitive on $X$.
+  title: Normal subgroups are transitive
+- id: s2
+  output: If $G$ has an abelian normal subgroup $M\ne1$, case 1 holds and $M=N$ is the only minimal normal subgroup.
+  title: Abelian minimal normal subgroups
+  after:
+  - s1
+- id: s3
+  output: The group $G$ has one or two minimal normal subgroups, $N$ is a product of isomorphic nonabelian simple
+    groups $T_1,\ldots,T_k$, and $C_G(N)=1$; if there are two, they are regular.
+  title: One or two minimal normal subgroups
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $N_x\le K\le N$ with $gKg^{-1}=K$ for all $g\in G_x$; then $K=N_x$ or $K=N$.
+  title: Nothing lies between
+  after:
+  - s1
+- id: s5
+  output: For $k\ge2$ exactly one of the cases 3, 4 and 5 holds, with $N_x=R_1\times\cdots\times R_k$ in case 5;
+    if there are two minimal normal subgroups, it is case 4.
+  title: The product of the projections
+  after:
+  - s3
+  - s4
+- id: s6
+  output: The description in case 4 holds.
+  title: The diagonal type
+  after:
+  - s3
+  - s5
+- id: s7
+  output: The description in case 5 holds.
+  title: The product type
+  after:
+  - s3
+  - s5
+hypotheses:
+- hypothesis: G is primitive
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: X is finite with at least two points
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  - s6
+techniques:
+- atom: tech.work-coordinatewise
+  citation: The stabiliser is compared with its projections.
+  span:
+  - s5
+  - s7

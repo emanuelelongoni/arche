@@ -1,0 +1,63 @@
+id: grp.order.eg-same-subgroup-lattice
+kind: example
+cluster: order
+status: draft
+title: Two groups with the same subgroup lattice
+gist: An abelian and a nonabelian group of order 27 have isomorphic lattices of subgroups, and even the orders of
+  corresponding subgroups agree.
+body: |-
+  *A small example first*
+
+  The group $C_3\times C_3$ has the subgroups $1$, itself, and $4$ subgroups of order $3$. The group $S_3$ has the subgroups $1$, itself, one of order $3$ and $3$ of order $2$. In both lattices there are four elements between the smallest and the largest, and no two of the four are comparable. So every bijection between the two sets of four, extended by $1\mapsto1$ and $C_3\times C_3\mapsto S_3$, is an isomorphism of lattices. The lattice does not even remember the order of the group.
+
+  *Two groups of the same order*
+
+  Let
+  $$G=\langle x,y\mid x^9=y^3=1,\ yxy^{-1}=x\rangle\cong C_9\times C_3,\qquad M=\langle x,y\mid x^9=y^3=1,\ yxy^{-1}=x^4\rangle.$$
+  Both have the order $27$, and each element is $x^iy^j$ with $0\le i<9$ and $0\le j<3$ in exactly one way. The group $G$ is abelian and $M$ is not. In both groups $x^3$ is central and $(x^iy^j)^3=x^{3i}$. For $G$ this is clear. For $M$ we have $yx^3y^{-1}=x^{12}=x^3$, and with $z=x^i$ and $u=y^j$
+  $$(zu)^3=z\cdot uzu^{-1}\cdot u^2zu^{-2}\cdot u^3=x^{i(1+4^j+4^{2j})}=x^{3i},$$
+  because $1+4^j+4^{2j}\equiv3\pmod 9$ for $j=0,1,2$.
+
+  *The subgroups of both groups*
+
+  The following statements hold for $G$ and for $M$, with the same proof.
+
+  The elements with $g^3=1$ are those $x^iy^j$ with $3\mid i$. They form the group $V=\{x^{3a}y^b\}\cong C_3\times C_3$. So the subgroups of order $3$ are the four subgroups of $V$ of this order:
+  $$\langle x^3\rangle,\quad\langle y\rangle,\quad\langle x^3y\rangle,\quad\langle x^6y\rangle.$$
+
+  A subgroup of order $9$ either has no element of order $9$, and then it is $V$, or it is cyclic. The $27-9=18$ elements of order $9$ form three cyclic subgroups with $6$ generators each. They are $\langle x\rangle$, $\langle xy\rangle$ and $\langle xy^2\rangle$. These are different: if two of them were equal, this subgroup would contain an element $x^iy^j$ and an element $x^iy^{j'}$ with $j\ne j'$, and so $y$ or $y^2$, and with it all of the group. The cube of each generator is $x^3$ or $x^6$. So each of the three contains $\langle x^3\rangle$ and no other subgroup of order $3$.
+
+  *The isomorphism*
+
+  Send each subgroup of $G$ in this list to the subgroup of $M$ with the same name, for example $\langle x^6y\rangle$ to $\langle x^6y\rangle$. This is a bijection between the ten subgroups of $G$ and the ten subgroups of $M$. All inclusions have been determined, and they are the same in both groups. So the lattices are isomorphic. The orders of corresponding subgroups are equal, and corresponding proper subgroups are isomorphic.
+
+  *What is forgotten*
+
+  In $G$ all subgroups are normal. In $M$ the subgroup $\langle y\rangle$ is not normal, because $xyx^{-1}=x\,x^{-4}\,y=x^{-3}y$. So the lattice does not remember which subgroups are normal, and it does not remember whether the group is abelian.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: recognise
+  reason: Know what an isomorphism between lattices of subgroups is.
+- atom: grp.pgroups.eg-modular-groups-of-order-27-and-81
+  capability: read
+  reason: Know the nonabelian group and its elements of order three.
+relations:
+- relation: contrasts-with
+  target: grp.order.correspondence-lattice-isomorphism
+  reason: Isomorphic groups have isomorphic lattices, and here isomorphic lattices belong to groups that are not
+    isomorphic.
+parts:
+- id: a-small-example-first
+  title: A small example first
+- id: two-groups-of-the-same-order
+  title: Two groups of the same order
+- id: the-subgroups-of-both-groups
+  title: The subgroups of both groups
+- id: the-isomorphism
+  title: The isomorphism
+- id: what-is-forgotten
+  title: What is forgotten

@@ -1,0 +1,66 @@
+id: grp.pgroups.maximal-class.proof
+kind: proof
+cluster: pgroups
+status: draft
+title: No factor has room to spare
+gist: The orders of the factors of the lower central series are forced, and every normal subgroup of index p to
+  the k contains the k-th term.
+body: |-
+  *The argument*
+
+  *Step 1.* Every group $G$ of order $p^m$ with $m\ge2$ has a class of at most $m-1$, and part (a) holds. Let $c$ be the class of $G$. For $c\le1$ the first claim holds. Let $c\ge2$. Then $G$ is not abelian, so $G/\gamma_2$ is not cyclic, and its order is at least $p^2$. Each of the factors $\gamma_i/\gamma_{i+1}$ with $2\le i\le c$ is not trivial and has at least the order $p$. So $p^m\ge p^2p^{c-1}$ and $c\le m-1$. If $m=n$ and $c=n-1$, there is equality everywhere. So $|G/\gamma_2|=p^2$ and $|\gamma_i/\gamma_{i+1}|=p$ for $2\le i\le n-1$, and $\gamma_n=1$. This gives $|G:\gamma_i|=p^i$ for $2\le i\le n$.
+
+  *Step 2.* Part (b) holds. The group $G/\gamma_2$ has the order $p^2$ and is not cyclic, so it is elementary abelian. The Frattini subgroup $\Phi(G)$ is the smallest normal subgroup with an elementary abelian quotient, and such a subgroup contains $\gamma_2$. So $\Phi(G)=\gamma_2$. Elements generate $G$ exactly if their images generate $G/\Phi(G)\cong C_p\times C_p$. So two elements are enough, and one is not.
+
+  *Step 3.* Part (c) holds. Let $N$ be a normal subgroup of index $p^k$ with $2\le k\le n$. By the first step $G/N$ has a class of at most $k-1$. The image of $\gamma_k$ in $G/N$ is the $k$-th term of the lower central series of $G/N$, so it is trivial. Hence $\gamma_k\le N$. Both groups have the index $p^k$, so $N=\gamma_k$. A subgroup of index $p$ in a $p$-group is normal and contains $\Phi(G)$. So these subgroups correspond to the $p+1$ subgroups of order $p$ in $C_p\times C_p$.
+
+  *Step 4.* Part (d) holds. Let $Z_j$ be the $j$-th term of the upper central series. Because the class is $n-1$, we have $1=Z_0<Z_1<\cdots<Z_{n-1}=G$ with strict inclusions. The quotient $G/Z_{n-2}$ is the last factor, and it is not cyclic, since $G/Z_{n-3}$ is not abelian and a group is abelian if its quotient by the centre is cyclic. So $|G/Z_{n-2}|\ge p^2$, and the other $n-2$ factors have at least the order $p$. As $|G|=p^n$, the factor $Z_j/Z_{j-1}$ has the order $p$ for $1\le j\le n-2$. So $Z_j$ is a normal subgroup of order $p^j$ and index $p^{n-j}\ge p^2$. By the third step $Z_j=\gamma_{n-j}$. For $j=1$ this is the centre. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.pgroups.maximal-class
+requires:
+- atom: grp.nilpotent.cyclic-abelianisation
+  capability: apply
+  reason: The largest abelian quotient of a nilpotent group that is not abelian is not cyclic.
+- atom: grp.nilpotent.lower-central-series-properties
+  capability: apply
+  reason: Terms of the series go to terms of the series in quotients.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: Count the subgroups of index p.
+- atom: grp.nilpotent.lower-centralises-upper
+  capability: recognise
+  reason: Compare the lower and the upper central series.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every group $G$ of order $p^m$ with $m\ge2$ has a class of at most $m-1$, and part (a) holds.
+  title: The orders
+- id: s2
+  output: Part (b) holds.
+  title: Two generators
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Normal subgroups
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The upper central series
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: G has the order p^n and the class n-1 with n at least 3
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

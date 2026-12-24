@@ -1,0 +1,78 @@
+id: grp.permutation-groups.eg-pocket-cube
+kind: example
+cluster: grp-permutation-groups
+status: draft
+title: A chain of stabilisers for the small cube
+gist: Six orbits and a few short words show that the cube of size two has 3674160 positions.
+body: |-
+  *The group*
+
+  The cube of size $2\times2\times2$ has eight corners with three stickers each. We hold the corner at the left, back and down in place, so that only the other seven move. The turns of the right face $R$, the upper face $U$ and the front face $F$ by a quarter turn clockwise generate the group $G$. It acts on the set $X$ of the $21$ stickers of the seven corners. Let $R'$ be the inverse of $R$ and $R2$ its square. A word such as $U'\,R\,U$ is carried out from left to right.
+
+  A corner is named by its faces: $RFU$ is the corner at the right, front and up, and $f{:}RFU$ is its sticker on the front face. The three turns are
+  $$\begin{aligned}
+  R&:\ RBU\to RBD\to RFD\to RFU\to RBU,\\
+  U&:\ RBU\to RFU\to LFU\to LBU\to RBU,\\
+  F&:\ RFU\to RFD\to LFD\to LFU\to RFU.
+  \end{aligned}$$
+  In a turn of a face the stickers on this face stay on it. The other stickers move with the faces: for $R$ they move $u\to b\to d\to f\to u$, for $U$ they move $b\to r\to f\to l\to b$, and for $F$ they move $u\to r\to d\to l\to u$.
+
+  A sticker determines its corner, and an element that fixes one sticker of a corner fixes the other two, since a corner is a rigid body. So there is a base with at most seven points, one on each corner.
+
+  *The chain*
+
+  We choose the points in the order of the table. At each level we need elements that fix all earlier points. The words were found with a computer, and each line can be checked by following the stickers.
+
+  | level | base point | further elements that fix the earlier points | orbit |
+  |---|---|---|---|
+  | 1 | $l{:}LFD$ | $R,\ U,\ F$ | 21 |
+  | 2 | $l{:}LBU$ | $R,\ U$ | 18 |
+  | 3 | $l{:}LFU$ | $R,\ U'\,R\,U$ | 15 |
+  | 4 | $r{:}RBD$ | $R,\ v,\ w$ | 12 |
+  | 5 | $r{:}RBU$ | $v,\ w$ | 9 |
+  | 6 | $r{:}RFD$ | $c,\ t$ | 6 |
+
+  Here
+  $$v=U\,R\,F\,R'\,F'\,U'\,R',\qquad w=F'\,U\,F\,R\,U\,R'\,U',$$
+  $$c=R\,U2\,F2\,U\,R\,U'\,F2\,U\,R'\,U,\qquad t=R\,U\,R'\,U\,F'\,R\,U'\,R'\,F2\,U2.$$
+
+  *How the last levels work*
+
+  The words $v,w,c,t$ move only corners of the right face:
+  $$\begin{aligned}
+  v&:\ (r{:}RBU\ \ r{:}RFD\ \ u{:}RBU\ \ d{:}RFD\ \ b{:}RBU\ \ f{:}RFD)\,(r{:}RFU\ \ u{:}RFU\ \ f{:}RFU),\\
+  w&:\ (r{:}RBU\ \ u{:}RFU\ \ b{:}RBU\ \ f{:}RFU\ \ u{:}RBU\ \ r{:}RFU)\,(r{:}RFD\ \ d{:}RFD\ \ f{:}RFD),\\
+  c&:\ (r{:}RFU\ \ r{:}RFD)\,(f{:}RFU\ \ d{:}RFD)\,(u{:}RFU\ \ f{:}RFD),\\
+  t&:\ (r{:}RFU\ \ f{:}RFU\ \ u{:}RFU)\,(r{:}RFD\ \ f{:}RFD\ \ d{:}RFD).
+  \end{aligned}$$
+  So $v$ exchanges two corners and turns the corner $RFU$ in its place. At level 6 the element $c$ joins the two corners, and $t$ joins the three stickers of each, so the orbit has $6$ points. At level 5 the long cycle of $v$ contains all stickers of $RBU$ and $RFD$, and the long cycle of $w$ contains those of $RBU$ and $RFU$. So the orbit has $9$ points. At level 4 the element $R$ carries $r{:}RBD$ to $r{:}RFU$, $v$ then reaches the other stickers of this corner, and $R$ carries these to all four corners. So there are $12$ points.
+
+  *The end of the chain*
+
+  It follows that $|G|\ge21\cdot18\cdot15\cdot12\cdot9\cdot6$. Equality holds if no element except $1$ fixes the six base points. Such an element fixes six corners, so it can only turn the corner $RFU$ in its place. This is excluded by a count of twists. On each corner mark the sticker on its upper or lower face. In any position of the cube let the twist of a corner be $0$, $1$ or $2$, according to the number of clockwise thirds of a turn by which its marked sticker is away from the upper or lower face. A turn $U$ changes no twist. A turn $R$ or $F$ changes the twists of the four moved corners by $1,2,1,2$ in some order. So the sum of all twists stays divisible by $3$. An element that turns only one corner would have the sum $1$ or $2$.
+
+  So level 7 is trivial, six base points are enough, and
+  $$|G|=21\cdot18\cdot15\cdot12\cdot9\cdot6=3\,674\,160=7!\cdot3^6.$$
+
+  *What the algorithm would do*
+
+  The algorithm would not know the count of twists. It would check that all elements $u_{s\delta}^{-1}su_\delta$ of each level sift to $1$. Here the invariant replaces this check.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.schreier-sims
+  capability: apply
+  reason: The chain of stabilisers is built level by level.
+parts:
+- id: the-group
+  title: The group
+- id: the-chain
+  title: The chain
+- id: how-the-last-levels-work
+  title: How the last levels work
+- id: the-end-of-the-chain
+  title: The end of the chain
+- id: what-the-algorithm-would-do
+  title: What the algorithm would do

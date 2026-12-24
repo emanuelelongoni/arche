@@ -1,0 +1,81 @@
+id: grp.permutation-groups.sharply-two-transitive.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Count a class and its centraliser
+gist: The class of an element without fixed points is as large as the set of all such elements, and this makes the
+  set a group.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $|G|=n(n-1)$, and exactly $n-1$ elements of $G$ fix no point. The order is the number of pairs of different points. Each stabiliser $G_x$ has the order $n-1$, and only $1$ lies in two of them. So the number of elements that fix a point is $n(n-2)+1$, and $n(n-1)-n(n-2)-1=n-1$.
+
+  *Step 2.* Part (a) holds. Let $p$ be a prime number that divides $n$. It divides $|G|$, so there is $g\in G$ of order $p$. The order $n-1$ of the stabilisers is not divisible by $p$, so $g$ fixes no point. Let $h\ne1$ commute with $g$. If $h$ fixed a point $x$, it would also fix $gx\ne x$, and $h=1$. So all elements of $C_G(g)$ except $1$ are in the set $N\setminus\{1\}$ of the $n-1$ elements without fixed points. Hence $|C_G(g)|\le n$, and the conjugacy class of $g$ has at least $\frac{n(n-1)}n=n-1$ elements. This class is contained in $N\setminus\{1\}$. So both inequalities are equalities: the class of $g$ is $N\setminus\{1\}$, and $C_G(g)=N$. So $N$ is a subgroup. It is normal, because it is a union of conjugacy classes. Every element $\ne1$ of $N$ is conjugate to $g$. So it has the order $p$, and its centraliser is conjugate to $N$, that is, equal to $N$. So $N$ is abelian. No element $\ne1$ of $N$ fixes a point, and $|N|=n$. So $N$ is regular.
+
+  *Step 3.* Choose two different points $0$ and $1$ in $X$; for $b\in X$ let $\tau_b\in N$ be the element with $\tau_b(0)=b$, and for $a\in X\setminus\{0\}$ let $\mu_a\in G_0$ be the element with $\mu_a(1)=a$; then the operations
+  $$b+c=\tau_b(c),\qquad ab=\mu_a(b)\ (a\ne0),\qquad0b=0$$
+  make $X$ a near-field. The elements $\tau_b$ and $\mu_a$ exist and are unique, because $N$ is regular on $X$, and $G_0$ is regular on $X\setminus\{0\}$. We have $\tau_b\tau_c=\tau_{b+c}$, because both sides are in $N$ and send $0$ to $\tau_b(c)$. So $b\mapsto\tau_b$ is an isomorphism from $(X,+)$ to $N$. In the same way $\mu_a\mu_b=\mu_{ab}$ for $a,b\ne0$, so $X\setminus\{0\}$ is a group isomorphic to $G_0$, with the identity $1$. We have $a0=\mu_a(0)=0$. The element $\mu_a\tau_b\mu_a^{-1}$ is in $N$ and sends $0$ to $ab$. So it is $\tau_{ab}$, and
+  $$a(b+c)=\mu_a\tau_b(c)=\tau_{ab}\mu_a(c)=ab+ac.$$
+
+  *Step 4.* Part (b) holds. Let $F$ be the near-field of the third step. As $G=NG_0$, every element of $G$ is $\tau_b\mu_a$ with exactly one $b\in F$ and $a\in F\setminus\{0\}$. It sends $x$ to $b+ax=ax+b$. $\blacksquare$
+
+  *Remarks*
+
+  The theorem of Frobenius on groups in which only the identity fixes two points also gives part (a), but its known proofs use characters. The assumption that $G$ is $2$-transitive makes the counting strong enough without them.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.permutation-groups.sharply-two-transitive
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: There is an element of prime order p for a prime p that divides n.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The size of the class is the index of the centraliser.
+- atom: grp.permutation-groups.near-field
+  capability: apply
+  reason: The two operations are defined with the group and compared with the axioms.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $|G|=n(n-1)$, and exactly $n-1$ elements of $G$ fix no point.
+  title: The number of elements without fixed points
+- id: s2
+  output: Part (a) holds.
+  title: These elements form a normal subgroup
+  after:
+  - s1
+- id: s3
+  output: Choose two different points $0$ and $1$ in $X$; for $b\in X$ let $\tau_b\in N$ be the element with $\tau_b(0)=b$,
+    and for $a\in X\setminus\{0\}$ let $\mu_a\in G_0$ be the element with $\mu_a(1)=a$; then the operations $b+c=\tau_b(c),\qquad
+    ab=\mu_a(b)\ (a\ne0),\qquad0b=0$.
+  title: The operations
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The group consists of the maps ax+b
+  after:
+  - s3
+hypotheses:
+- hypothesis: the action is sharply 2-transitive
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: X is finite
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.count-two-ways
+  citation: A conjugacy class is squeezed between two bounds.
+  span:
+  - s2

@@ -1,0 +1,28 @@
+id: grp.hall.polynomials
+kind: statement
+cluster: grp-hall
+status: draft
+title: Hall numbers are polynomials in p
+gist: The types of elementary abelian groups generate Hall's algebra freely, and for this reason each Hall number
+  is given by one polynomial for all primes.
+body: |-
+  For $r\ge1$ let $e_r=u_{(1^r)}$ be the basis element of $H(p)$ that belongs to the elementary abelian group of order $p^r$.
+
+  (a) The ring $H(p)$ is the polynomial ring over $\mathbb Z$ in the infinitely many variables $e_1,e_2,e_3,\ldots$
+
+  (b) For all partitions $\lambda,\mu,\nu$ there is a polynomial $g^\lambda_{\mu\nu}(t)$ with integer coefficients such that $G^\lambda_{\mu\nu}(p)=g^\lambda_{\mu\nu}(p)$ for all prime numbers $p$. (Hall)
+
+  *The bridge to symmetric functions*
+
+  By (a) the ring $H(p)$ is isomorphic to the ring of symmetric functions in infinitely many variables, because that ring is also a polynomial ring, in the elementary symmetric functions. So counting subgroups of abelian $p$-groups and multiplying symmetric functions are calculations in the same ring, with different bases.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.hall.algebra
+  capability: read
+  reason: Know the ring in which the statement is made.
+parts:
+- id: the-bridge-to-symmetric-functions
+  title: The bridge to symmetric functions

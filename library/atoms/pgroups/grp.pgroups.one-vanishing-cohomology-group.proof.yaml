@@ -1,0 +1,87 @@
+id: grp.pgroups.one-vanishing-cohomology-group.proof
+kind: proof
+cluster: pgroups
+status: draft
+title: Split off a central subgroup of order p
+gist: A p-group acting on a nontrivial finite p-group has fixed points, so a cohomology group without fixed points
+  is trivial, and cyclic groups are settled by counting.
+body: |-
+  *What is quoted*
+
+  Let $X$ be a normal subgroup of $Q$. We use the inflation and restriction sequence, which is quoted here:
+  $$0\to H^1(Q/X,A^X)\to H^1(Q,A)\to H^1(X,A)^{Q/X}\to H^2(Q/X,A^X)\to H^2(Q,A)$$
+  is exact, and if $H^1(X,A)=0$, then also $0\to H^2(Q/X,A^X)\to H^2(Q,A)\to H^2(X,A)$ is exact.
+
+  *The argument*
+
+  *Step 1.* Let $X=\langle x\rangle$ have the order $p$ and $H^1(X,A)=0$; then (a) and (b) hold for $X$ in place of $Q$. By [[grp.cohomology.cyclic]] $H^1(X,A)=\ker N_X/(x-1)A$ and $H^2(X,A)=A^X/N_XA$. Note that $I_XA=(x-1)A$, because $x^i-1$ is a multiple of $x-1$. The kernel of $x-1$ on $A$ is $A^X$. As $A$ is finite,
+  $$|\ker N_X|\,|N_XA|=|A|=|A^X|\,|(x-1)A|.$$
+  So $|H^1(X,A)|=|H^2(X,A)|$, and both groups are trivial.
+
+  *Step 2.* We use induction on $|Q|$; for $Q=1$ all claims are clear, since then $A^Q=A$ and $N_Q$ is the identity. Let $Q\ne1$, and let $X$ be a subgroup of order $p$ in the centre of $Q$. Then $H^1(Q/X,A^X)=0$ and $H^1(X,A)=0$. The first group is a subgroup of $H^1(Q,A)=0$. By induction (a) holds for $Q/X$ and $A^X$, so $H^2(Q/X,A^X)=0$. The exact sequence gives $H^1(X,A)^{Q/X}=0$. The group $H^1(X,A)$ is a finite abelian $p$-group, because it is a quotient of a subgroup of $A$. The $p$-group $Q/X$ acts on it and fixes only $0$. The number of fixed elements is congruent modulo $p$ to the number of all elements, so $H^1(X,A)=0$. This proves (c).
+
+  *Step 3.* Part (a) holds. By the second step the second exact sequence can be used. Its outer terms $H^2(Q/X,A^X)$ and $H^2(X,A)$ are trivial, by induction and by the first step. So $H^2(Q,A)=0$.
+
+  *Step 4.* Part (b) holds. We have $N_Q(a)=N_{Q/X}(N_X(a))$, where $N_{Q/X}$ is the norm for the action of $Q/X$ on $A^X$. By the first step $N_XA=A^X$, and by induction $N_{Q/X}(A^X)=(A^X)^{Q/X}=A^Q$. So $N_QA=A^Q$.
+
+  Let $N_Q(a)=0$. Then $N_X(a)$ is in the kernel of $N_{Q/X}$ on $A^X$, and by induction $N_X(a)=\sum_i(q_i-1)b_i$ with $q_i\in Q$ and $b_i\in A^X$. Write $b_i=N_X(a_i)$. As $X$ is central, $N_X$ commutes with $q_i$. So $a'=a-\sum_i(q_i-1)a_i$ satisfies $N_X(a')=0$. By the first step $a'\in(x-1)A$ for a generator $x$ of $X$. So $a\in I_QA$. Conversely $N_Q(qa-a)=0$ for all $q$ and $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.pgroups.one-vanishing-cohomology-group
+requires:
+- atom: grp.cohomology.cyclic
+  capability: apply
+  reason: The cohomology of a cyclic group is given by fixed elements and norms.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: A p-group fixes a nontrivial element of a nontrivial finite abelian p-group.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The induction needs a central subgroup of order p.
+parts:
+- id: what-is-quoted
+  title: What is quoted
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X=\langle x\rangle$ have the order $p$ and $H^1(X,A)=0$; then (a) and (b) hold for $X$ in place of
+    $Q$.
+  title: Groups of order p
+- id: s2
+  output: We use induction on $|Q|$; for $Q=1$ all claims are clear, since then $A^Q=A$ and $N_Q$ is the identity.
+  title: The first cohomology of a central subgroup
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The second cohomology
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The norm
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Q is a finite p-group and A is a finite abelian p-group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: the first cohomology group is trivial
+  used_in:
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.induct-on-the-order
+  citation: Induction on the order of Q.
+  span:
+  - s2
+  - s4

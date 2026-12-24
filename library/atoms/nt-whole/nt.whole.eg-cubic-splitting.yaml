@@ -18,7 +18,7 @@ body: |-
 
   *The prime 23 is ramified*
 
-  Modulo $23$ we have $f\equiv(X-3)(X-10)^2$. So $23\mathcal O_K=Q_1Q_2^2$, and both residue degrees are $1$. The prime $23$ splits and is ramified at the same time. It is the only prime number for which $f$ has a multiple root, because the discriminant of $f$ is $-23$.
+  Modulo $23$ we have $f\equiv(X-3)(X-10)^2$. So $23\mathcal O_K=Q_1Q_2^2$, and both residue degrees are $1$. The prime $23$ splits and is ramified at the same time. It is the only prime number $p$ for which $f$ has a multiple root modulo $p$, even in a larger field, because the discriminant of $f$ is $-23$ [[ring.roots.discriminant]].
 
   *The prime 59 splits completely*
 
@@ -41,6 +41,9 @@ requires:
 - atom: nt.whole.splitting
   capability: apply
   reason: Name what becomes of a prime number.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: A polynomial has a multiple root exactly if its discriminant is zero.
 parts:
 - id: the-prime-2-is-inert
   title: The prime 2 is inert
@@ -52,3 +55,12 @@ parts:
   title: The prime 59 splits completely
 - id: the-equation-of-the-degree
   title: The equation of the degree
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/CubicSplitting.lean
+  declaration: Arche.Lessons.First.W8Whole.CubicSplitting.cubic_splitting
+  scope: 'For every number field K = Q(θ) with θ³-θ-1 = 0 (such a field exists: `exists_field`), all statements
+    are about the ring of integers. For p = 2, 5, 23, 59 the explicit prime ideals (p, f_i(θ)) are different, are
+    all the prime ideals that contain p, have the stated exponents and residue degrees, and the sum of the e_i f_i
+    is the degree 3. As in the prose this comes from the factors of f modulo p by the certificate of nt.frobenius.factorisation.
+    The cited fact that 1, θ, θ² is an integral basis is proved here by the discriminant -23. The multiple root
+    is taken in an arbitrary field of characteristic p.'

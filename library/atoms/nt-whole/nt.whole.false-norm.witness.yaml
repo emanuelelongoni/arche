@@ -13,7 +13,7 @@ body: |-
 
   *Norm and trace together*
 
-  In a quadratic field it is enough that the norm and the trace are integers. In degree $3$ this is no longer true. The polynomial $X^3+\frac12X+1$ has no rational root: a root would be a root of $2X^3+X+2$, so it would be $\pm1$, $\pm2$ or $\pm\frac12$, and none of these is one. So it is irreducible. A root $\alpha$ has in $\mathbb Q(\alpha)$ the trace $0$ and the norm $-1$, and it is not an algebraic integer because of the coefficient $\frac12$.
+  In a quadratic field it is enough that the norm and the trace are integers. In degree $3$ this is no longer true. The polynomial $X^3+\frac12X+1$ has no rational root: a root would be a root of $2X^3+X+2$, so it would be $\pm1$, $\pm2$ or $\pm\frac12$, and none of these is one. As its degree is $3$, it is irreducible. For a root $\beta$ it is the minimal and the characteristic polynomial of $\beta$ in $\mathbb Q(\beta)$. So $\beta$ has the trace $0$ and the norm $-1$ there, and it is not an algebraic integer because of the coefficient $\frac12$.
 
   *What is true*
 
@@ -34,3 +34,10 @@ parts:
   title: Norm and trace together
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/NormExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.NormExamples.false_norm
+  scope: 'The claim is refuted by (3 + 4i)/5 in the basis 1, i, with the quotient of the two numbers of norm 5.
+    Also proved: norm and trace together suffice in degree 2, the irreducible polynomial X³ + X/2 + 1 shows that
+    they do not in degree 3 (for each complex root and every basis), and integer coefficients of the whole characteristic
+    polynomial suffice.'

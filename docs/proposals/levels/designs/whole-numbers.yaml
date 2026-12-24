@@ -1,0 +1,160 @@
+title: Whole numbers in larger fields
+question: Which numbers are whole in a larger field?
+answer: >-
+  Those that satisfy an equation with integer coefficients and leading coefficient 1. They can be added and multiplied, the rational ones among them are the ordinary integers, and one denominator is enough
+  for all their powers. Two ordinary integers, the norm and the trace, answer many questions about them. A third, the discriminant, tells how many of them one may have overlooked. An ordinary prime
+  need not stay prime in such a field. It can split into several factors, or be divisible by a square.
+belongs: >-
+  A reading belongs if it is about the whole numbers of one field of finite degree over the rational numbers, and if it can be read before the class group. How ideals replace numbers in general, how many units there are, and which primes split
+  in a given field have inquiries of their own.
+readings:
+  - id: which-numbers-are-whole
+    question: Which numbers deserve to be called whole?
+    role: spine
+    answer: >-
+      The roots of polynomials with integer coefficients and leading coefficient 1. For a given number a single polynomial decides, the minimal one. The meaning of the condition shows in the powers: for a
+      whole number no power needs a new denominator, and for every other number the denominators have no common bound. Every algebraic number becomes whole after multiplication by a positive integer.
+    opening: >-
+      Compare $\frac{1+\sqrt5}2$ and $\frac{1+\sqrt3}2$. Both seem to be halves. Square them again and again. The first never produces a new fraction: its powers are $\varphi+1$, $2\varphi+1$, $3\varphi+2$, ... The second needs the denominators 2, 2, 4, 4, 8, ... Which of the two is a whole number?
+    able:
+      - decide from the minimal polynomial whether an algebraic number is an algebraic integer
+      - explain the condition on the leading coefficient by the denominators of the powers
+      - multiply an algebraic number by a positive integer that makes it whole
+      - find whole numbers of a field that are not integer polynomials in its generator
+      - prove that a cosine is not rational, or an angle not a fraction of a full turn
+    needs:
+      division/why-one-factorisation: A rational root of a polynomial with leading coefficient 1 is an integer, for the reason that makes roots irrational.
+      seen-from-below/one-equation-or-none: The minimal polynomial of an algebraic number, and the powers that form a basis.
+    helps:
+      seen-from-below/why-sums-stay-algebraic: The same matrices show that sums of algebraic numbers are algebraic and that sums of whole numbers are whole.
+    atoms: [grp.chars.integers, nt.whole.minimal, nt.whole.powers, nt.ideals.integers]
+    shows:
+      terms: [nt.whole.number-field]
+      proofs: [grp.chars.integers.proof, nt.whole.minimal.proof, nt.whole.powers.proof, nt.ideals.integers.proof]
+      examples: [nt.whole.eg-halves, nt.whole.false-generated.witness]
+      refutes: [nt.whole.false-generated]
+    leaves:
+      ring.comm.integral: The same notion for any two commutative rings, with modules in place of coordinates. It belongs with the rings.
+      ring.comm.integral-closure: The general theorem on sums and products. Here eigenvalues do the work.
+      nt.approx.rational-root: The case of a rational number, as an example.
+    leads:
+      whole-numbers/what-norm-and-trace-tell: The coefficients of the equation are ordinary integers that know a good deal about the number.
+      whole-numbers/have-we-found-all: A generator can miss whole numbers. How many?
+      integral/what-integral-element: The same condition for any commutative ring in place of the integers. Finitely generated modules replace the common denominator.
+      irrational/why-root-integer-or-irrational: The statement that a whole number which is rational is an integer contains all these irrationality proofs at once.
+    note: >-
+      The page begins with powers and gives the definition afterwards. The picture has two rows of points: in the plane with coordinates $x,y$ for $x+y\alpha$ the powers of $\varphi$ lie on the grid of integer points, and those of $\frac{1+\sqrt3}2$ leave every refinement of it. The quadratic fields are the
+      first complete list, but the statement nt.ideals.integers names a number $\omega$ with the discriminant in it. On this page give the simple basis: $1,\sqrt d$ or, for $d\equiv1$ modulo 4, $1,\frac{1+\sqrt d}2$. The proof of the powers uses that a subgroup of a grid $\mathbb Z^n$ has finitely many generators; state this as a fact with its link. That in some fields no generator reaches all whole numbers (nt.frobenius.false-monogenic) is worth a sentence with its link. Problem: x.nt.whole.angles.
+
+  - id: what-norm-and-trace-tell
+    question: What do ordinary integers know about a larger number?
+    role: spine
+    answer: >-
+      Multiplication by a number is a matrix, and its determinant and its trace do not depend on the basis. They are the product and the sum of all images of the number in $\mathbb C$. For a whole number both are ordinary integers.
+      The norm turns products into products, and every whole number divides its norm. So a whole number has a whole inverse exactly if its norm is 1 or $-1$. But a number can have an integer norm without being whole.
+    opening: >-
+      Is $\frac1{1+\sqrt[3]2}$ a whole number? And $\frac1{1+\sqrt[3]2+\sqrt[3]4}$? One determinant with three rows gives $a^3+2b^3+4c^3-6abc$. For the first number this is 3, for the second 1. That is the answer: no and yes.
+    able:
+      - calculate norm, trace and characteristic polynomial of an element from a matrix
+      - calculate them again from the images in the complex numbers, and say why both ways agree
+      - decide whether a whole number is a unit, and find its inverse
+      - show by norms that a given number has no factor of a given kind
+      - say why the norm alone does not decide whether a number is whole, and what does
+    needs:
+      whole-numbers/which-numbers-are-whole: The definition, and that the minimal polynomial of a whole number has integer coefficients.
+      seen-from-below/a-space-with-a-product: Multiplication by an element is a linear map, and degrees multiply.
+    helps:
+      determinant/why-there-only-one-alternating: The determinant and why it turns products into products.
+    atoms: [fld.extensions.multiplication, nt.whole.embeddings, nt.whole.conjugates, nt.whole.norm-integral]
+    shows:
+      terms: [nt.whole.norm]
+      proofs: [fld.extensions.multiplication.proof, nt.whole.embeddings.proof, nt.whole.conjugates.proof, nt.whole.norm-integral.proof]
+      examples: [nt.whole.eg-cubic-norm, nt.whole.false-norm.witness]
+      refutes: [nt.whole.false-norm]
+    leaves:
+      ring.residues.gaussian-norm: The first example of a norm, needed on the page about primes.
+      ring.residues.gaussian-units: An example for the theorem on units.
+      fld.galois.theorem-90: Which numbers have the norm 1. For $\mathbb Q(i)$ this gives the right triangles with integer sides, a question of its own.
+    leads:
+      whole-numbers/have-we-found-all: The traces of all products form a matrix, and its determinant measures a basis.
+      ideals/how-many-units: Which numbers have the norm 1 or $-1$? For real quadratic fields this is Pell's equation.
+      invariant/what-eigenvalue-depend-on: The images of a number are the eigenvalues of its matrix. There trace and determinant are read from eigenvalues for any operator.
+      diophantine/which-triples-pythagorean: The numbers of norm 1 in the field of $i$ are the points with rational coordinates on the circle.
+    note: >-
+      The picture is the multiplication by $1+\sqrt2$ on the grid of the points $x+y\sqrt2$: the unit square becomes a parallelogram of the same area, turned over. For $2+\sqrt2$ the area is 2. The opening is $\mathbb Q(\sqrt[3]2)$; write the matrix out once. The words determinant and trace are recalled in the margin: the
+      determinant of a product is the product, a change of basis changes neither, and the characteristic polynomial is $\det(X-M)$. The statement on images speaks of homomorphisms of rings from a field to $\mathbb C$. Say that these are the ways to see the field inside the complex numbers, and show the three for $\sqrt[3]2$ first.
+
+  - id: have-we-found-all
+    question: How does one know that no whole number is missing?
+    role: spine
+    answer: >-
+      By the discriminant, the determinant of the traces of all products of a basis. For a basis of whole numbers it is an ordinary integer and not 0. If the basis misses whole numbers, its discriminant is that of the field times the square of an index. So a
+      discriminant without square factors proves that nothing is missing. The same number shows that a finite basis for all whole numbers exists: take one with the least discriminant.
+    opening: >-
+      Let $\theta^3=\theta+1$. Clearly $a+b\theta+c\theta^2$ is whole for integers $a,b,c$. Are there others in this field, as there were for $\sqrt5$? There are infinitely many fractions to try. The number $-23$ settles the question, because it is not divisible by a square.
+    able:
+      - calculate the discriminant of a basis, from traces and from a polynomial
+      - explain why it changes by the square of a determinant
+      - prove that a given list is an integral basis, or list the primes that can stand in a missing denominator
+      - carry out the search for missing numbers when only a few denominators are possible
+    needs:
+      whole-numbers/what-norm-and-trace-tell: The trace, the images in the complex numbers, and that the trace and the norm of a whole number are integers.
+    helps:
+      pid-modules/which-matrices-equivalent-over-integers: The index of a subgroup of a grid is the absolute value of a determinant.
+    atoms: [ring.roots.discriminant, nt.whole.trace-form, nt.whole.integral-basis, nt.whole.index]
+    shows:
+      terms: [nt.whole.discriminant]
+      proofs: [nt.whole.trace-form.proof, nt.whole.integral-basis.proof, nt.whole.index.proof]
+      examples: [nt.whole.eg-cubic-fields]
+    leaves:
+      grp.abelian.index-is-determinant: Used for the index and proved with abelian groups. The page draws it for a parallelogram in the plane.
+      nt.units.integers: The lattice of the whole numbers and its volume, for the theorems on units and classes.
+    leads:
+      whole-numbers/what-becomes-of-a-prime: The primes that divide the discriminant are the exceptional ones.
+      ideals/what-integers-field: The whole numbers as a lattice in a real space, whose volume is given by the discriminant.
+      frobenius/what-frobenius-element-prime: The index must be known before one may read the splitting of a prime off a polynomial.
+      quadratic/how-form-made-diagonal: The trace of a product is a symmetric bilinear form, and the discriminant is its determinant. There such forms are studied over a field, where only its class modulo squares matters.
+    note: >-
+      The picture is the field of $\sqrt5$ drawn in the plane by its two images: the points $a+b\sqrt5$ form a grid, and the points $a+b\frac{1+\sqrt5}2$ a grid with half the area. The discriminants 20 and 5 are the squares of the two areas. For the proof of the
+      basis draw how one coordinate with the fractional part $r$ makes a cell smaller by the factor $r$. Recall in the margin: the determinant of the powers of $n$ numbers (Vandermonde), Lagrange's theorem for a finite group, and the formula $-4p^3-27q^2$. Problem: x.nt.whole.cube-root-two.
+
+  - id: what-becomes-of-a-prime
+    question: What becomes of a prime when more numbers are admitted?
+    role: spine
+    answer: >-
+      It stays prime, or it splits into several factors, or it is divisible by a square. Among the Gaussian integers the remainder modulo 4 decides, and 2 is the only prime that is divisible by a square. In other fields a polynomial decides, read modulo the prime. In a field of degree 3 both can happen at once.
+      In general the factors are ideals and not numbers.
+    opening: >-
+      With $i$ one has $5=(2+i)(2-i)$ and $2=-i(1+i)^2$. But 3 cannot be split, and 7 cannot. What about 1105? It is a sum of two squares in exactly four ways, and one can find all of them without trying squares.
+    able:
+      - factor a Gaussian integer by means of its norm
+      - find all ways to write a number as a sum of two squares from its Gaussian factors
+      - decide from a polynomial modulo $p$ how $p$ splits in a quadratic field, and in a cubic field with a known integral basis
+      - use the words inert, split and ramified, and check the numbers $e$ and $f$ by the degree
+      - give a prime that splits although it is not the norm of a whole number, and say what splits instead
+    needs:
+      whole-numbers/what-norm-and-trace-tell: The norm, and that the units have the norm 1 or $-1$.
+      whole-numbers/have-we-found-all: An integral basis of the cubic field in the example.
+      division/why-one-factorisation: Unique factorisation, and why it does not hold in every system of numbers.
+    helps:
+      kill/adjoin-root: The residue ring of the whole numbers modulo $p$ is a quotient of a ring of polynomials.
+      split-ring/which-remainders-occur: Different factors modulo $p$ give a product of rings.
+    atoms: [ring.quadratic.gaussian-unique, ring.gauss.fermat, nt.whole.gaussian-table, nt.ideals.split, nt.frobenius.factorisation]
+    shows:
+      terms: [ring.gauss.language, nt.whole.splitting]
+      proofs: [nt.whole.gaussian-table.proof, nt.ideals.split.proof]
+      examples: [nt.whole.eg-gaussian-factor, nt.whole.eg-cubic-splitting, nt.whole.false-norm-of-prime.witness]
+      refutes: [nt.whole.false-norm-of-prime]
+    leaves:
+      ring.gauss.integer: The part of the table on primes that stay prime. Its proof belongs with the Gaussian integers as a ring.
+      ring.gauss.alternative: A step in the proof of the table.
+      nt.frobenius.discriminant: The ramified primes are the divisors of the discriminant. The page says so for the examples and leaves the theorem to the inquiry on ideals.
+    leads:
+      ideals/what-becomes-prime-number: The ideals over a prime, for all quadratic fields and all primes.
+      reciprocity/which-numbers-squares: For a quadratic field the question is whether a given number is a square modulo $p$. Must one ask for each $p$ again?
+      frobenius/how-often-each-symmetry: The four kinds of factorisation in the cubic field occur with fixed frequencies.
+      gaussian/which-primes-stay-prime: The proof with residue rings, and the other quadratic rings that allow division.
+      sums-squares/how-many-ways: The count of 1105 for every number.
+    note: >-
+      Begin with numbers and only then speak of ideals. Unique factorisation of the Gaussian integers comes from division with remainder, as for the integers: the nearest Gaussian integer to a quotient is at a distance less than 1. Say this in a paragraph, and draw it. For ideals say: the prime 3 has no factor of norm 3 in $\mathbb Z[\sqrt{-5}]$, but the numbers
+      $a+b\sqrt{-5}$ with $a\equiv b$ modulo 3 form a set that behaves like the multiples of such a factor. The theorem on reading prime ideals off a polynomial is used without its proof, for which the page links to the statement; the proof for quadratic fields shows the idea. The picture is the plane of the Gaussian primes, with the primes over 5, 13 and 17 on circles. Problem: x.nt.whole.two-squares.

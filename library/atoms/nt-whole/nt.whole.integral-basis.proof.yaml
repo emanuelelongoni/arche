@@ -19,7 +19,7 @@ body: |-
   $$\omega_1'=\alpha-q\omega_1=r\omega_1+x_2\omega_2+\cdots+x_n\omega_n\in\mathcal O_K.$$
   The matrix that writes $\omega_1',\omega_2,\ldots,\omega_n$ in terms of the old basis has the determinant $r$. As $r\ne0$, the new list is a basis, and by [[nt.whole.trace-form]] (b) its discriminant is $r^2$ times the old one. This contradicts the choice in the second step. The coefficients are unique, because the $\omega_i$ are independent over $\mathbb Q$.
 
-  *Step 4.* Two integral bases have the same discriminant. Each is written in terms of the other by a matrix with integer entries. The product of the two matrices is the identity, so their determinants are integers with the product $1$, and hence $\pm1$. By [[nt.whole.trace-form]] (b) the discriminant is multiplied by $(\pm1)^2=1$. $\blacksquare$
+  *Step 4.* Two integral bases have the same discriminant. Each is written in terms of the other by a matrix with integer entries. The product of the two matrices is the identity, so their determinants are integers with the product $1$, and hence $\pm1$. By [[nt.whole.trace-form]] (b) the discriminant is multiplied by $(\pm1)^2=1$. For the basis of the second step it is an integer and not $0$, so this holds for all integral bases. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -56,6 +56,8 @@ steps:
 - id: s4
   output: Two integral bases have the same discriminant.
   title: The discriminant does not depend on the choice
+  after:
+  - s2
 hypotheses:
 - hypothesis: $K$ is a number field of degree $n$
   used_in:
@@ -69,3 +71,12 @@ techniques:
   span:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/IntegralBasis.lean
+  declaration: Arche.Lessons.First.W8Whole.IntegralBasis.integral_basis
+  scope: 'Existence of an integral basis, and one integer other than zero that is the discriminant of all integral
+    bases, by the four steps of the prose: a basis of whole numbers with the least absolute discriminant, the exchange
+    that multiplies the discriminant by r², and two integer matrices with the product 1. Mathlib''s integral basis
+    is not used; that a positive multiple of each element is an algebraic integer is taken from Mathlib. In Step
+    3 the coordinate that is not an integer stays in its place instead of being moved to the first one. The case
+    K = ℚ in the statement, with the integral bases 1 and -1 and the discriminant 1, is the separate theorem `rational_field`.'

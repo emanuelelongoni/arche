@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* For $\alpha\in\mathcal O_K$ there is $\beta\in\mathcal O_K$ with $N(\alpha)=\alpha\beta$. Write $\chi_\alpha=X^n+c_{n-1}X^{n-1}+\cdots+c_1X+c_0$. The $c_i$ are integers by the first step, and $c_0=(-1)^nN(\alpha)$. From $\chi_\alpha(\alpha)=0$ we get
   $$c_0=-\alpha\,(\alpha^{n-1}+c_{n-1}\alpha^{n-2}+\cdots+c_1).$$
-  The bracket is a sum of products of elements of $\mathcal O_K$, so it lies in $\mathcal O_K$. This is (b), with $\beta$ equal to the bracket or to its negative.
+  The bracket is a sum of products of elements of $\mathcal O_K$, so it lies in the ring $\mathcal O_K$ [[nt.whole.number-field]]. This is (b), with $\beta$ equal to the bracket or to its negative.
 
   *Step 3.* An element $\alpha\in\mathcal O_K$ has an inverse in $\mathcal O_K$ if and only if $N(\alpha)=\pm1$. If $\alpha\beta=1$ with $\beta\in\mathcal O_K$, then $N(\alpha)N(\beta)=N(1)=1$ with integers $N(\alpha)$ and $N(\beta)$, so both are $1$ or both are $-1$. If $N(\alpha)=\pm1$, the second step gives $\alpha\beta=\pm1$ with $\beta\in\mathcal O_K$, and $\beta$ or $-\beta$ is the inverse. This is (c). $\blacksquare$
 source:
@@ -33,6 +33,9 @@ requires:
 - atom: nt.whole.norm
   capability: apply
   reason: The norm is multiplicative and is the last coefficient up to a sign.
+- atom: nt.whole.number-field
+  capability: apply
+  reason: Sums and products of whole numbers of the field are whole.
 parts:
 - id: idea
   title: The idea
@@ -63,3 +66,9 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/NormIntegral.lean
+  declaration: Arche.Lessons.First.W8Whole.NormIntegral.norm_integral
+  scope: All three parts, by the three steps of the prose, for the matrix of multiplication in an arbitrary basis;
+    the case of degree 2 in (a) is included. That the minimal polynomial of an algebraic integer has integer coefficients,
+    and that sums and products of algebraic integers are algebraic integers, are taken from Mathlib.

@@ -7,7 +7,7 @@ gist: The trace of a number times its inverse is the degree, and this is not zer
 body: |-
   *The idea*
 
-  The matrix of the traces belongs to a product: it pairs two numbers $x$ and $y$ to the rational number $\operatorname{Tr}(xy)$. Its determinant vanishes only if some number is paired to $0$ with all others. No number except $0$ is.
+  The matrix of the traces belongs to a product: it pairs two numbers $x$ and $y$ to the rational number $\operatorname{Tr}(xy)$. Its determinant vanishes only if some number other than $0$ is paired to $0$ with every number. There is no such number.
 
   *The argument*
 
@@ -62,3 +62,13 @@ steps:
   title: Powers of one number
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/TraceForm.lean
+  declaration: Arche.Lessons.First.W8Whole.TraceForm.trace_form
+  scope: 'All four parts, by the five steps of the prose: the new matrix is CᵀGC; a basis has a discriminant other
+    than zero because the trace of β⁻¹β is the degree; dependent elements give a vector in the kernel of G; G =
+    SᵀS with the matrix S of the images; Vandermonde''s determinant for the powers. The field is any field of finite
+    degree over ℚ, not a subfield of ℂ, and σ is a list of all its homomorphisms to ℂ without repetition. In (d)
+    the discriminant of the minimal polynomial is the product over its complex roots, which are shown to be the
+    images of θ, each once. That the trace is the sum of the images and that the trace of an algebraic integer is
+    an integer is taken from Mathlib.'

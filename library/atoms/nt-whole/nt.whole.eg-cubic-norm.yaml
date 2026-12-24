@@ -5,7 +5,7 @@ status: draft
 title: Norms in the field of the cube root of two
 gist: A three by three determinant gives the norm, finds a unit and shows that another number is not one.
 body: |-
-  Let $\theta=\sqrt[3]2$ and $K=\mathbb Q(\theta)$, with the basis $1,\theta,\theta^2$. Let $\alpha=a+b\theta+c\theta^2$ with rational $a,b,c$.
+  Let $\theta=\sqrt[3]2$ and $K=\mathbb Q(\theta)$. The polynomial $X^3-2$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. Let $\alpha=a+b\theta+c\theta^2$ with rational $a,b,c$.
 
   *The matrix*
 
@@ -16,15 +16,15 @@ body: |-
 
   *A unit*
 
-  For $\alpha=1+\theta+\theta^2$ the norm is $1+2+4-6=1$. So $\alpha$ has an inverse among the algebraic integers of $K$. Indeed $(\theta-1)(1+\theta+\theta^2)=\theta^3-1=1$.
+  The norm of $1+\theta+\theta^2$ is $1+2+4-6=1$. So this number has an inverse among the algebraic integers of $K$. Indeed $(\theta-1)(1+\theta+\theta^2)=\theta^3-1=1$.
 
   *Not a unit*
 
-  For $\alpha=1+\theta$ the norm is $1+2=3$. So $\frac1{1+\theta}$ is not an algebraic integer. The number $1+\theta$ divides its norm: $(1+\theta)(1-\theta+\theta^2)=1+\theta^3=3$.
+  The norm of $1+\theta$ is $1+2=3$. So $\frac1{1+\theta}$ is not an algebraic integer. The number $1+\theta$ divides its norm: $(1+\theta)(1-\theta+\theta^2)=1+\theta^3=3$.
 
   *The three images*
 
-  The homomorphisms to $\mathbb C$ send $\theta$ to $\theta$, $\omega\theta$ and $\omega^2\theta$ with $\omega=\frac{-1+\sqrt{-3}}2$. For $1+\theta$ the product of the images is $(1+\theta)(1+\omega\theta)(1+\omega^2\theta)=1+\theta^3=3$, the same number.
+  The three homomorphisms to $\mathbb C$ send $\theta$ to the three roots $\theta$, $\omega\theta$ and $\omega^2\theta$ of $X^3-2$, with $\omega=\frac{-1+\sqrt{-3}}2$. By [[nt.whole.conjugates]] the norm of $1+\theta$ is the product of its images, and indeed $(1+\theta)(1+\omega\theta)(1+\omega^2\theta)=1+\theta^3=3$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -36,6 +36,9 @@ requires:
 - atom: nt.whole.norm-integral
   capability: apply
   reason: Decide by the norm whether a whole number has a whole inverse.
+- atom: nt.whole.conjugates
+  capability: apply
+  reason: Compute the same norm as a product of three images.
 parts:
 - id: the-matrix
   title: The matrix
@@ -45,3 +48,10 @@ parts:
   title: Not a unit
 - id: the-three-images
   title: The three images
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/NormExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.NormExamples.cubic_norm
+  scope: 'All four parts, in the field generated over the rational numbers by the real cube root of 2: the matrix
+    with its trace and determinant, the unit, the number of norm 3 whose inverse is not an algebraic integer, and
+    the three homomorphisms with the product of the images. That 1, θ, θ² is a basis is taken from the file on the
+    units of this field.'

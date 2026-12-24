@@ -42,8 +42,6 @@ steps:
 - id: s2
   output: If $\alpha$ is an algebraic integer, then all complex roots of $m$ are algebraic integers.
   title: The other roots
-  after:
-  - s1
 - id: s3
   output: If $\alpha$ is an algebraic integer, then all coefficients of $m$ are integers.
   title: The coefficients
@@ -55,3 +53,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/Minimal.lean
+  declaration: Arche.Lessons.First.W8Whole.Minimal.minimal
+  scope: The equivalence and the sentence on the other complex roots, by the three steps of the prose. The minimal
+    polynomial is the monic polynomial of fld.extensions.one-element, whose multiples are the rational polynomials
+    that vanish at the number; its existence and uniqueness are included. Multiplying out the linear factors over
+    the complex numbers is an induction on the number of factors. The example in the statement is certified with
+    nt.whole.eg-halves.

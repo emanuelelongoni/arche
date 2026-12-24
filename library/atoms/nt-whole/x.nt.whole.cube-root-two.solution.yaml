@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $M$ be the group of the $a+b\theta+c\theta^2$ with integers $a,b,c$, and let $f$ be its index in $\mathcal O_K$, where $K=\mathbb Q(\theta)$. Only the primes $2$ and $3$ can divide $f$. The polynomial $X^3-2$ has no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. Its discriminant is $-27\cdot4=-2^2\cdot3^3$, and [[nt.whole.index]] applies.
+  *Step 1.* Only the primes $2$ and $3$ can divide the index $f$ in $\mathcal O_K$ of the group $M$ of all $a+b\theta+c\theta^2$ with integers $a,b,c$, where $K=\mathbb Q(\theta)$. The polynomial $X^3-2$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$. By [[nt.whole.trace-form]] (d) its discriminant is that of the polynomial, $-27\cdot(-2)^2=-2^2\cdot3^3$ [[ring.roots.discriminant]]. Now [[nt.whole.index]] applies.
 
-  *Step 2.* If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$ and integers $a,b,c$ that satisfy $|a|,|b|,|c|\le1$. The finite group $\mathcal O_K/M$ has an element of order $p$ by Cauchy's theorem. So there is $\alpha\in\mathcal O_K$ with $\alpha\notin M$ and $p\alpha\in M$. An element of $M$ may be added to $\alpha$, and this changes $a,b,c$ by any multiples of $p$. For $p=2$ and $p=3$ each of them can be brought to $-1$, $0$ or $1$, and for $p=2$ even to $0$ or $1$.
+  *Step 2.* If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$ and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$. The finite group $\mathcal O_K/M$ has an element of order $p$ by Cauchy's theorem. So there is $\alpha\in\mathcal O_K$ with $\alpha\notin M$ and $p\alpha\in M$. An element of $M$ may be added to $\alpha$, and this changes $a,b,c$ by any multiples of $p$. So each of them can be replaced by its remainder modulo $2$, or by one of $-1,0,1$ modulo $3$.
 
   *Step 3.* There is no such $\alpha$. By [[nt.whole.eg-cubic-norm]]
   $$N(\alpha)=\frac{a^3+2b^3+4c^3-6abc}{p^3}.$$
@@ -27,6 +27,12 @@ requires:
 - atom: nt.whole.index
   capability: apply
   reason: Only primes whose square divides the discriminant can be missing.
+- atom: nt.whole.trace-form
+  capability: apply
+  reason: The discriminant of the powers of a generator is that of its polynomial.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: Compute the discriminant of a cubic polynomial.
 - atom: nt.whole.norm-integral
   capability: apply
   reason: The norm of an algebraic integer is an integer.
@@ -40,12 +46,12 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $M$ be the group of the $a+b\theta+c\theta^2$ with integers $a,b,c$, and let $f$ be its index in $\mathcal
-    O_K$, where $K=\mathbb Q(\theta)$.
+  output: Only the primes $2$ and $3$ can divide the index $f$ in $\mathcal O_K$ of the group $M$ of all $a+b\theta+c\theta^2$
+    with integers $a,b,c$, where $K=\mathbb Q(\theta)$.
   title: Two primes are left
 - id: s2
   output: If a prime $p$ divides $f$, there is $\alpha\in\mathcal O_K$, not in $M$, with $p\alpha=a+b\theta+c\theta^2$
-    and integers $a,b,c$ that satisfy $|a|,|b|,|c|\le1$.
+    and integers $a,b,c$ in $\{-1,0,1\}$, and for $p=2$ even in $\{0,1\}$.
   title: A representative with small coefficients
   after:
   - s1
@@ -54,3 +60,11 @@ steps:
   title: The norm is too small
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/CubeRootTwo.lean
+  declaration: Arche.Lessons.First.W8Whole.CubeRootTwo.cube_root_two
+  scope: 'For the real cube root θ of 2 and rational a, b, c, the number a + bθ + cθ² is an algebraic integer exactly
+    if a, b, c are integers. By the three steps of the prose: only 2 and 3 can divide the index, Cauchy''s theorem
+    gives a whole number outside M with small coefficients, and its norm has too small a numerator. The norm formula
+    is proved from the matrix of the multiplication. X³ - 2 is shown to have no rational root by residues modulo
+    7.'

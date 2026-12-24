@@ -41,8 +41,6 @@ steps:
 - id: s2
   output: The polynomial $m^\tau$ has as many different complex roots as its degree $d$.
   title: The roots are different
-  after:
-  - s1
 - id: s3
   output: There are exactly $[K:F]$ continuations of $\tau$ to $K$.
   title: Induction on the degree
@@ -52,5 +50,19 @@ steps:
 hypotheses:
 - hypothesis: $F\subseteq K$ are number fields
   used_in:
+  - s1
   - s2
   - s3
+- hypothesis: $\tau$ is a homomorphism of rings that sends $1$ to $1$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/Embeddings.lean
+  declaration: Arche.Lessons.First.W8Whole.Embeddings.embeddings
+  scope: 'The theorem for any two number fields F and K with K an extension of F, not required to be subfields of
+    the complex numbers, by the three steps of the prose: continuations to F(b) correspond to the roots of the moved
+    minimal polynomial, these roots are simple by the identity um + vm'' = 1, and the number follows by induction
+    on the degree. The second paragraph of the statement is proved in the separate theorems `absolute` in the same
+    file and `one_real` in NormExamples.lean.'

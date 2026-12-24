@@ -5,7 +5,7 @@ status: draft
 title: Factoring a Gaussian integer by its norm
 gist: The norm tells over which prime numbers the factors lie, and a division decides between two conjugates.
 body: |-
-  Let $\alpha=11+7i$. Its norm is $121+49=170=2\cdot5\cdot17$. If $\rho$ is a Gaussian prime that divides $\alpha$, its norm divides $170$. So $\alpha$ is a product of three Gaussian primes with the norms $2$, $5$ and $17$, times a unit.
+  Let $\alpha=11+7i$. Its norm is $121+49=170=2\cdot5\cdot17$. If $\rho$ is a Gaussian prime that divides $\alpha$, its norm divides $170$. By [[nt.whole.gaussian-table]] the norm of a Gaussian prime is a prime number or the square of one, and no square of a prime divides $170$. So $\alpha$ is a product of three Gaussian primes with the norms $2$, $5$ and $17$, times a unit.
 
   *Over 2*
 
@@ -43,3 +43,10 @@ parts:
   title: The result
 - id: an-integer
   title: An integer
+lean:
+  path: lean/Arche/Lessons/First/W8Whole/GaussianExamples.lean
+  declaration: Arche.Lessons.First.W8Whole.GaussianExamples.gaussian_factor
+  scope: The norm 170, and that every factorisation of 11+7i into Gaussian primes has exactly three factors, with
+    the norms 2, 5 and 17; the candidates over 2 and over 5, the divisions as equations between complex numbers,
+    that 2+i does not divide 9-2i, the final product with its prime factors, and the factorisation of 90. That a
+    member of the two pairs has to be chosen is read off the imported table.

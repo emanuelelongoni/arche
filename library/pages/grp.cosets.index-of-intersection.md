@@ -92,9 +92,9 @@ For example, $4\mathbb{Z}$ contains only even numbers. So of the six cosets of $
 
 For $h, h' \in H$:
 
-$$h(H \cap K) = h'(H \cap K) \iff h^{-1}h' \in H \cap K \iff h^{-1}h' \in K \iff hK = h'K .$$
+$$\begin{aligned} h(H \cap K) = h'(H \cap K) &\iff h^{-1}h' \in H \cap K \\ &\iff h^{-1}h' \in K \\ &\iff hK = h'K . \end{aligned}$$
 
-From left to right: the rule is well defined. From right to left: it is injective. The cosets $hK$ that occur are the left cosets of $K$ inside $HK$. If $HK = G$ these are all of them. If $HK \ne G$, some $gK$ is missing, and for a *finite* number of cosets the index is then smaller.
+From top to bottom: the rule is well defined. From bottom to top: it is injective. The cosets $hK$ that occur are the left cosets of $K$ inside $HK$. If $HK = G$ these are all of them. If $HK \ne G$, some $gK$ is missing, and for a *finite* number of cosets the index is then smaller.
 
 ### Let $H$ move the cosets
 

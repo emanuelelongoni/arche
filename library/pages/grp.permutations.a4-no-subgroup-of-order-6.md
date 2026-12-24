@@ -3,7 +3,7 @@ id: grp.permutations.a4-no-subgroup-of-order-6
 status: draft
 reading: dev.grp.cosets.lagrange.equal-cosets
 needs: '$A_4$ is the group of the even permutations of $1, 2, 3, 4$. It has $12$ elements: $e$, the three products of two
-  disjoint transpositions such as $(1\,2)(3\,4)$, and the eight $3$-cycles. *Lagrange’s theorem*: the number of elements
+  disjoint transpositions such as $(1\,2)(3\,4)$, and the eight 3-cycles. *Lagrange’s theorem*: the number of elements
   of a subgroup divides that of the group.'
 techniques:
   - atom: tech.index-two-contains-squares
@@ -26,7 +26,7 @@ neighbours:
     items:
       - atom: grp.permutations.an-has-no-subgroup-of-index-two
         name: No $A_n$ has a subgroup of index $2$
-        says: 'The first proof below carries over: $3$-cycles are squares, and they generate $A_n$.'
+        says: 'The first proof above carries over: $3$-cycles are squares, and they generate $A_n$.'
   elsewhere:
     items:
       - atom: fld.galois.correspondence

@@ -70,8 +70,8 @@ neighbours:
 ## A cut inside a cut
 
 :::note
-![tower]
-*Two questions in place of one.* Which large piece? Then: which small piece in it? Here three left cosets of $H$ hold two left cosets of $K$ each.
+![remainders]
+*Two questions in place of one.* Which large piece? Then: which small piece in it? Two cosets of $2\mathbb{Z}$ hold three cosets of $6\mathbb{Z}$ each.
 :::
 
 What is the remainder of a whole number when it is divided by $6$? One can find it in two steps. First ask whether the number is even or odd: two answers. Then, among the even numbers, ask which of $0, 2, 4$ is the remainder, or among the odd ones which of $1, 3, 5$: three answers each time. In all there are $2 \cdot 3 = 6$.

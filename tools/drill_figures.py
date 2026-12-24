@@ -448,6 +448,15 @@ with Fig("chapters", 150) as f:
         f.arrow(94, 33.5 + 31 * j, 162, 33.5 + 31 * j, 0, cut=(5, 5))
     f.text(128, 28, "_a_", size=12)
 
+# The six remainders modulo 6, sorted first by parity.
+with Fig("remainders", 144) as f:
+    for i, label in enumerate(("even", "odd")):
+        X = 76 + 104 * i
+        f.box(X - 32, 10, 64, 110, r=20); f.text(X, 138, label, size=12.5)
+        for j, rest in enumerate(x for x in range(6) if x % 2 == i):
+            f.box(X - 24, 18 + 32 * j, 48, 28, "ab"[i], 10)
+            f.raw(f'<text x="{X}" y="{36.5 + 32 * j}" text-anchor="middle" style="fill:var(--air);font-size:12.5px">{rest}</text>')
+
 # Left cosets of the stabiliser above the points of the orbit.
 with Fig("orbitmap", 158) as f:
     for i, (up, down) in enumerate((("_G_ₓ", "_x_"), ("_aG_ₓ", "_a_·_x_"), ("_bG_ₓ", "_b_·_x_"))):
@@ -498,7 +507,7 @@ with Fig("closing", 156) as f:
     for n, g in enumerate((u, r)):
         x, y = 212, 38 + 50 * n
         f.dot(x, y, "c"); f.text(x, y + 20, NAME[g], size=12)
-    f.arrow(126, 88, 212, 88, -14); f.text(172, 72, "inverse", size=11.5)
+    f.arrow(126, 88, 212, 88, -14); f.text(189, 75, "inverse", size=11.5)
 
 # Five points of a line, named from two origins; the arrow between two points is 2 in both.
 with Fig("origin", 142) as f:
@@ -520,19 +529,19 @@ with Fig("triangle", 138) as f:
     f.text(66, 52, "δ(_y_, _x_)", "end", 12.5); f.text(190, 52, "δ(_z_, _y_)", "start", 12.5); f.text(128, 130, "δ(_z_, _x_)", size=12.5)
 
 # 7 + 5 is not one of the digits 0 to 9: it is 2 and a carried 10.
-with Fig("carry", 96) as f:
-    f.box(10, 34, 166, 30, r=15)
+with Fig("carry", 128) as f:
+    f.box(10, 69, 166, 30, r=15)
     for i in range(14):
         x = 20 + 16.4 * i
-        f.dot(x, 49, "a" if i in (7, 2) else "b" if i == 12 else "c", 4.6 if i in (2, 7, 12) else 3)
+        f.dot(x, 84, "a" if i in (7, 2) else "b" if i == 12 else "c", 4.6 if i in (2, 7, 12) else 3)
         if i in (0, 2, 7, 12):
-            f.text(x, 84, str(i))
-    f.arrow(20 + 16.4 * 7, 49, 20 + 16.4 * 12, 49, -24); f.text(20 + 16.4 * 9.5, 20, "+5", size=12)
-    f.arrow(20 + 16.4 * 12, 49, 20 + 16.4 * 2, 49, 46); f.text(20 + 16.4 * 8.6, 90, "−10", size=12)
+            f.text(x, 119, str(i))
+    f.arrow(20 + 16.4 * 7, 84, 20 + 16.4 * 12, 84, -40); f.text(20 + 16.4 * 9.5, 59, "+5", size=12)
+    f.arrow(20 + 16.4 * 12, 84, 20 + 16.4 * 2, 84, 110); f.text(20 + 16.4 * 7, 21, "−10", size=12)
 
 # Three lines through the origin.
-with Fig("threelines", 164) as f:
-    X, Y = 128, 80
+with Fig("threelines", 176) as f:
+    X, Y = 128, 92
     for a, name in ((8, "_H_"), (68, "_K_"), (128, "_L_")):
         c, d = math.cos(math.radians(a)), -math.sin(math.radians(a))
         f.line(X - 74 * c, Y - 74 * d, X + 74 * c, Y + 74 * d); f.text(X + 88 * c, Y + 84 * d + 4.5, name)

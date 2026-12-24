@@ -20,7 +20,7 @@ techniques:
       leaves it where it is. Multiply.
   - atom: tech.check-well-definedness
     name: Read one chain of equivalences twice
-    says: From left to right it says that the rule is well defined, and from right to left that it is injective.
+    says: In one direction it says that the rule is well defined, and in the other that it is injective.
 neighbours:
   stronger:
     items:
@@ -107,9 +107,9 @@ Each left coset of $G_x$ stands above the point to which all its elements carry 
 
 For $g, h \in G$:
 
-$$gG_x = hG_x \iff h^{-1}g \in G_x \iff (h^{-1}g) \cdot x = x \iff g \cdot x = h \cdot x .$$
+$$\begin{aligned} gG_x = hG_x &\iff h^{-1}g \in G_x \\ &\iff (h^{-1}g) \cdot x = x \\ &\iff g \cdot x = h \cdot x . \end{aligned}$$
 
-Read from left to right, this says that the point $g \cdot x$ depends only on the coset $gG_x$: the rule is well defined. Read from right to left, it says that different cosets go to different points. And every point of the orbit is some $g \cdot x$.
+Read from top to bottom, this says that the point $g \cdot x$ depends only on the coset $gG_x$: the rule is well defined. Read from bottom to top, it says that different cosets go to different points. And every point of the orbit is some $g \cdot x$.
 
 | Leave out … | and this happens |
 | --- | --- |

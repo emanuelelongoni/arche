@@ -104,7 +104,7 @@ The vertical strips are left cosets of $K$, and the band is $H$. It reaches some
 
 $HK$ is the union of the left cosets $hK$ with $h \in H$. When are two of them equal? For $h, h' \in H$,
 
-$$hK = h'K \iff h^{-1}h' \in K \iff h^{-1}h' \in H \cap K \iff h(H \cap K) = h'(H \cap K) .$$
+$$\begin{aligned} hK = h'K &\iff h^{-1}h' \in K \\ &\iff h^{-1}h' \in H \cap K \\ &\iff h(H \cap K) = h'(H \cap K) . \end{aligned}$$
 
 So there are as many different $hK$ as there are left cosets of $H \cap K$ in $H$, and each has $|K|$ elements. For finite $H$ their number is $|H| / |H \cap K|$, by Lagrange’s theorem.
 

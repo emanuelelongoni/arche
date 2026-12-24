@@ -7,11 +7,11 @@ gist: The logarithm of the characteristic function turns the rule for sums into 
 body: |-
   *The idea*
 
-  Let $\varphi(t)=E(e^{itX})$. The rule for sums says $\varphi(at)\varphi(bt)=\varphi(ct)$. For $\psi=-\ln\varphi$ this is $\psi(at)+\psi(bt)=\psi(ct)$. So a multiple of $\psi$ is a dilation of $\psi$, and this forces $\psi$ to be a power.
+  Let $\varphi(t)=E(e^{itX})$. If $aX+bX'$ has the distribution of $cX$, then $\varphi(at)\varphi(bt)=\varphi(ct)$. For $\psi=-\ln\varphi$ this is $\psi(at)+\psi(bt)=\psi(ct)$. So a multiple of $\psi$ is a dilation of $\psi$, and this forces $\psi$ to be a power.
 
   *The argument*
 
-  As $X$ is symmetric, $\varphi(t)=E(\cos tX)$ is real and even. By [[prob.limits.levy]] it is continuous, $\varphi(0)=1$, $|\varphi|\le1$, and $\varphi(at)\varphi(bt)=\varphi(ct)$ for all $t$.
+  As $X$ is symmetric, $\varphi(t)=E(\cos tX)$ is real and even. By [[prob.limits.levy]] it is continuous, $\varphi(0)=1$, and $|\varphi|\le1$. If $X$ is stable and $c$ belongs to $a$ and $b$, then $\varphi(at)\varphi(bt)=\varphi(ct)$ for all $t$.
 
   *Step 1.* If $X$ is stable, then $\varphi(t)>0$ for all $t$, and $\psi=-\ln\varphi$ satisfies $\psi(t)>0$ for $t\ne0$. Let $c$ belong to $a=b=1$, so $\varphi(t)^2=\varphi(ct)$. Suppose that $c\le1$. If $c<1$, then $|\varphi(t)|^{2^n}=|\varphi(c^nt)|\to1$ for $n\to\infty$, so $|\varphi(t)|=1$ for all $t$. If $c=1$, then $\varphi(t)\in\{0,1\}$ for all $t$. In both cases $\varphi=1$ by continuity, so $X=0$ almost surely by [[prob.limits.levy]] (b), which is excluded. So $c>1$. Then $\varphi(t)=\varphi(c^{-n}t)^{2^n}$, and this is positive for large $n$, since $\varphi(c^{-n}t)\to1$. Suppose that $\psi(t_0)=0$ for some $t_0>0$. Then $\psi(c^{-n}t_0)=2^{-n}\psi(t_0)=0$, so $E\bigl(1-\cos(c^{-n}t_0X)\bigr)=0$ for all $n$. So almost surely $X$ is an integer multiple of $\frac{2\pi c^n}{t_0}$ for every $n$. These numbers tend to $\infty$, so $X=0$ almost surely, a contradiction.
 

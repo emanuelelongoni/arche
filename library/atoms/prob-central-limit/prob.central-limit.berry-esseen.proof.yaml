@@ -29,7 +29,7 @@ body: |-
   $$\delta_n\le\frac\varepsilon2+\frac{2\beta}{\sqrt n}\Bigl(5+\frac{2\delta_{n-1}}\varepsilon\Bigr).$$
   With $\varepsilon=\frac{8\beta}{\sqrt n}$ this is $\frac{4\beta}{\sqrt n}+\frac{10\beta}{\sqrt n}+\frac12\delta_{n-1}$.
 
-  *Step 5.* We have $\delta_n\le\frac{48\beta}{\sqrt n}$ for all $n\ge1$. For $n=1$ this is clear, because $\delta_1\le1\le\beta$. Let $n\ge2$ and let the bound hold for $n-1$. As $\sqrt{\frac n{n-1}}\le\sqrt2$, the fourth step gives $\delta_n\le\frac\beta{\sqrt n}\bigl(14+\frac{48}{\sqrt2}\bigr)$, and $14+\frac{48}{\sqrt2}<14+34=48$.
+  *Step 5.* We have $\delta_n\le\frac{48\beta}{\sqrt n}$ for all $n\ge1$. For $n=1$ this is clear, because $\delta_1\le1\le\beta$. Let $n\ge2$ and let the bound hold for $n-1$. As $\sqrt{\frac n{n-1}}\le\sqrt2$, the fourth step gives $\delta_n\le\frac\beta{\sqrt n}\bigl(14+\frac{48}{\sqrt2}\bigr)$, and $14+\frac{48}{\sqrt2}<14+34=48$. The number $48$ is not the best one, since $47$ works too: for $n\le2$ we have $\delta_n\le1<\frac{47}{\sqrt2}$, and for $n\ge3$ we have $\sqrt{\frac n{n-1}}\le\sqrt{\frac32}$ and $14+\frac{47}2\sqrt{\frac32}<43$.
 
   *Step 6.* For fair signs and even $n$ the error is at least $\frac1{4\sqrt n}$ for some $x$. A jump of the height $\eta$ of the distribution function at $0$ gives an error of at least $\frac\eta2$ at $0$ or directly to the left of $0$, because $\Phi$ is continuous. Here $\eta=P(S_n=0)=\binom n{n/2}2^{-n}$. Let $n=2k$ and $w_k=\binom{2k}k4^{-k}$. Then $w_1=\frac12$ and $\frac{w_{k+1}}{w_k}=\frac{2k+1}{2k+2}$. As $\bigl(\frac{2k+1}{2k+2}\bigr)^2\ge\frac k{k+1}$, the numbers $kw_k^2$ do not decrease. So $w_k\ge\frac1{2\sqrt k}\ge\frac1{2\sqrt n}$. $\blacksquare$
 source:
@@ -93,4 +93,5 @@ lean:
     x where the error is at least 1/(4√n). All six steps of the prose: from steps to slopes, one summand left out
     in Stein''s equation, the short interval, the recursion 14β/√n + d/2, induction, and the jump. The summand left
     out is the last one instead of X_1, the recursion is run with any bound d for the error of n-1 summands instead
-    of the supremum, and β ≥ 1 comes from 3x² ≤ 1 + 2|x|³ instead of the inequality between moments.'
+    of the supremum, and β ≥ 1 comes from 3x² ≤ 1 + 2|x|³ instead of the inequality between moments.
+    The remark in step 5 that 47 works too is not formalised.'

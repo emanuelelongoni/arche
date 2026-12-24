@@ -13,9 +13,9 @@ body: |-
 
   [[prob.limits.clt.proof-by-replacement]] uses that a sum of independent normal variables is normal. The limit exists because it does not depend on the law of the summands. The proof also works for functions of many variables that are not sums.
 
-  [[prob.limits.clt.proof-by-stein]] uses a differential equation. It speaks only about the sum itself and never about a second variable. It gives an error at once, and it can be adapted to summands that depend on each other a little.
+  [[prob.limits.clt.proof-by-stein]] uses a differential equation. It needs no additional normal variable that is independent of the sum. It gives an error at once, and it can be adapted to summands that depend on each other a little.
 
-  [[prob.limits.clt.proof-by-interpolation]] uses a path from the normal variable to the sum. Its error is the same as in Stein's proof, because both take one summand out. But it solves no equation, and it needs an additional normal variable.
+  [[prob.limits.clt.proof-by-interpolation]] uses a path from the normal variable to the sum. Like Stein's proof it takes one summand out, and both errors depend on the summands through a mean of the form $E\bigl((1+X_1^2)\min(1,\frac{|X_1|}{\sqrt n})\bigr)$, up to constants. The constants differ, and so do the test functions: here $g$ has three bounded derivatives, in Stein's proof one is enough. The proof by a path solves no equation, but it needs an additional normal variable.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

@@ -399,7 +399,7 @@ multiply/what-group-which-only-identity:
   fixed-points/cauchy: grp.permutation-groups.burnside-degree uses grp.actions.cauchy
   induction/what-characters-prove-about-groups: grp.permutation-groups.frobenius-groups uses grp.induction.frobenius-kernel
   orbit-counting/average: grp.permutation-groups.derangements uses grp.actions.orbit-counting
-  polynomials/which-values-determine-polynomial: grp.permutation-groups.burnside-degree uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: grp.permutation-groups.burnside-degree uses ring.poly.root-bound
   primitive/what-normal-subgroup-primitive-group: grp.permutation-groups.frobenius-groups uses grp.permutation-groups.multiply
   small-groups/order-pq: grp.sylow.affine-group-of-order-pq uses grp.sylow.roots-of-one-mod-q
 outer-six/when-automorphism-conjugation-by-permutation:
@@ -624,8 +624,8 @@ amenable/can-group-amenable-without-being:
 braids/how-braid-act-on-loops:
   braids/what-relations-between-crossings: grp.braids.action uses grp.braids.combing, and 1 more
 braids/which-braids-close-same-knot:
-  count-first/what-words-never-go-below: grp.braids.temperley-lieb uses comb.paths.objects
   knots/what-polynomial-attached-knot-detect: grp.braids.jones uses top.knots.bracket
+  series-memory/what-last-step-tells: grp.braids.temperley-lieb uses comb.paths.objects
 complete-reducibility/what-can-commute-with-irreducible:
   complete-reducibility/what-averaging-buy: grp.extensions.irreducibles-of-abelian-groups uses grp.extensions.complete-reducibility, and 2 more
 complete-reducibility/what-group-algebra:
@@ -761,21 +761,9 @@ rank/how-rank-behave-under-sums:
   dimension/how-one-basis-exchanged-for: lin.rank.sum uses lin.dimension.grassmann
   dimension/what-equal-dimension-buy: lin.rank.frobenius uses grp.linear.rank-nullity
 rank/how-rank-seen-without-choosing:
-  determinant/why-there-only-one-alternating: lin.rank.minors uses lin.pivot.unit
+  determinant/what-without-division: lin.rank.minors uses lin.pivot.unit
   elimination/how-many-solutions: lin.rank.extension-field uses lin.systems.pivots-count-rank
   rank/why-row-rank-column-rank: lin.rank.count uses lin.rank.row-is-column, and 1 more
-determinant/how-determinant-computed-cleverly:
-  determinant/why-there-only-one-alternating: lin.exterior.adjugate uses lin.exterior.characterised, and 5 more
-determinant/what-if-all-signs-plus:
-  noisy/what-shannon-promise: prob.entropy.permanent uses prob.codes.information
-  tilings/how-two-tilings-joined: comb.tilings.determinant uses comb.tilings.flips
-invariant/when-there-basis-eigenvectors:
-  determinant/why-there-only-one-alternating: lin.charpoly.triangular uses lin.pivot.unit
-invariant/which-triangles-can-reached:
-  determinant/why-there-only-one-alternating: lin.charpoly.triangular uses lin.pivot.unit
-annihilate/what-powers-nilpotent-matrix-show:
-  annihilate/why-operator-satisfy-own-polynomial: lin.charpoly.nilpotent uses lin.charpoly.cayley-hamilton, and 1 more
-  dimension/what-equal-dimension-buy: lin.charpoly.nilpotent-traces uses grp.linear.rank-nullity, and 1 more
 canonical/how-factors-polynomial-split-space:
   invariant/when-there-basis-eigenvectors: lin.operator.jordan-chevalley uses lin.operator.simultaneous
   split-ring/many-ideals: lin.operator.jordan-chevalley uses ring.crt.family, and 1 more
@@ -798,18 +786,9 @@ exponential/what-powers-matrix-long-run:
   canonical/how-factors-polynomial-split-space: ana.ode.stability uses lin.operator.jordan-chevalley
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
   exponential/how-linear-law-change-solved: ana.ode.stability uses ana.ode.exponential
-  invariant/when-there-basis-eigenvectors: lin.positive.powers-vanish uses lin.charpoly.triangular
-nearest/how-shadow-vector-computed:
-  spectral/what-adjoint-operator: lin.rail.coefficient uses lin.rail.slots, and 2 more
-nearest/what-gram-schmidt-s-procedure:
-  determinant/why-there-only-one-alternating: lin.svd.gram uses lin.pivot.unit
-  nearest/how-shadow-vector-computed: lin.svd.hadamard uses lin.spectral.orthonormal-basis
-  spectral/what-adjoint-operator: lin.rail.next uses lin.rail.slots, and 1 more
-  spectral/what-square-root-positive-operator: lin.svd.gram uses lin.spectral.positive
-  spectral/why-has-symmetric-matrix-orthonormal: lin.svd.gram uses lin.channels.spectral
-nearest/which-solution-best-when-none:
-  nearest/how-shadow-vector-computed: lin.svd.least-squares uses lin.spectral.orthonormal-basis
-  svd/which-axes-map-prefer: lin.svd.pseudo-inverse uses lin.svd.existence
+  invariant/which-triangles-can-reached: lin.positive.powers-vanish uses lin.charpoly.triangular
+spectral/what-adjoint-operator:
+  nearest/what-gram-schmidt-s-procedure: lin.spectral.kernel-image uses lin.spectral.orthonormal-basis, and 1 more
 spectral/why-has-symmetric-matrix-orthonormal:
   spectral/what-adjoint-operator: lin.channels.adjoint uses lin.rail.slots, and 3 more
 spectral/what-orthogonal-map-look-like:
@@ -817,20 +796,20 @@ spectral/what-orthogonal-map-look-like:
   characters/why-characters-orthogonal: grp.linear.fixed-space-trace uses grp.extensions.elementary-trace-identities
   dimension/what-equal-dimension-buy: grp.linear.euler-rotation-theorem uses grp.linear.rank-nullity, and 1 more
   gl/how-many-invertible-matrices-there: grp.linear.euler-rotation-theorem uses grp.linear.determinant-laws, and 1 more
-  nearest/how-shadow-vector-computed: lin.spectral.orthogonal-form uses lin.spectral.orthonormal-basis
+  nearest/what-gram-schmidt-s-procedure: lin.spectral.orthogonal-form uses lin.spectral.orthonormal-basis
   rotations/which-finite-groups-turn-sphere: grp.linear.euler-rotation-theorem uses grp.linear.rotation-about-a-fixed-unit-vector
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.orthogonal-form uses lin.spectral.real-spectral
 spectral/what-square-root-positive-operator:
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.positive uses lin.channels.spectral, and 1 more
 svd/which-axes-map-prefer:
-  nearest/how-shadow-vector-computed: lin.svd.existence uses lin.spectral.orthonormal-basis
+  nearest/what-gram-schmidt-s-procedure: lin.svd.existence uses lin.spectral.orthonormal-basis
   perturb/how-extremal-principle-find-eigenvalue: lin.svd.uniqueness uses lin.spectral.courant-fischer
   spectral/what-square-root-positive-operator: lin.svd.polar uses lin.spectral.square-root
 perturb/how-extremal-principle-find-eigenvalue:
   dimension/how-one-basis-exchanged-for: lin.spectral.courant-fischer uses lin.dimension.grassmann
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
 perturb/where-must-eigenvalues-lie:
-  determinant/why-there-only-one-alternating: lin.positive.dominant uses lin.pivot.unit
+  determinant/what-without-division: lin.positive.dominant uses lin.pivot.unit
   positive-matrices/when-chain-settle: lin.inequalities.hoffman-wielandt uses geo.convex.birkhoff
 quadratic/how-form-made-diagonal:
   dimension/what-equal-dimension-buy: lin.forms.orthogonal-split uses grp.linear.rank-nullity
@@ -860,7 +839,7 @@ grassmann/how-many-lines-meet-four:
 tensor-symmetry/what-permutations-factors-see:
   characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
   complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
-  invariant/when-there-basis-eigenvectors: lin.multilinear.schur-dimension uses lin.charpoly.triangular
+  invariant/which-triangles-can-reached: lin.multilinear.schur-dimension uses lin.charpoly.triangular
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
   symmetric-reps/how-their-characters-computed: lin.multilinear.schur-dimension uses grp.symmetric.frobenius
   symmetric-reps/where-irreducible-ones-live: lin.multilinear.schur-dimension uses grp.symmetric.classification
@@ -882,7 +861,7 @@ numerics/how-errors-enlarged:
 numerics/how-can-eigenvalues-found-at:
   exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
   invariant/when-there-basis-eigenvectors: lin.further.qr uses lin.operator.diagonalisable
-  nearest/how-shadow-vector-computed: lin.further.qr uses lin.spectral.orthonormal-basis
+  nearest/what-gram-schmidt-s-procedure: lin.further.qr uses lin.spectral.orthonormal-basis
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
@@ -906,20 +885,20 @@ polynomials/when-two-polynomials-share-root:
   kill/polynomial-ring: ring.poly.field-independent uses ring.poly.induced, and 2 more
 polynomials/which-values-determine-polynomial:
   first-rings/what-can-said-from-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
-  kill/polynomial-ring: ring.interpolation.value uses ring.poly.evaluation, and 2 more
+  polynomial-choices/when-do-values-decide: ring.interpolation.value uses ring.poly.evaluation, and 2 more
   polynomials/what-can-divided-when-coefficients: ring.interpolation.lagrange uses ring.poly.product-degree, and 2 more
 polynomials/what-can-divided-when-coefficients:
   unique-factorisation/how-division-with-remainder-make: ring.poly.field-failure uses ring.euclid.generator, and 1 more
 polynomials/how-integer-polynomial-factored-by:
-  kill/polynomial-ring: ring.content.cubic-test uses ring.poly.evaluation, and 3 more
+  polynomial-choices/when-do-values-decide: ring.content.cubic-test uses ring.poly.evaluation, and 3 more
   polynomials/what-can-divided-when-coefficients: ring.reduction.divisor-values uses ring.poly.remainder, and 1 more
   polynomials/why-unique-factorisation-pass-polynomials: ring.content.cubic-test uses ring.content.criterion, and 1 more
   unique-factorisation/how-division-with-remainder-make: ring.content.cubic-test uses ring.chains.integers, and 1 more
   unique-factorisation/why-principal-ideal-domains-factorial: ring.content.cubic-test uses ring.factors.pid-unique, and 1 more
 polynomials/how-repeated-factors-removed:
   first-rings/what-characteristic: ring.multiple.order uses ring.characteristic.prime-power, and 1 more
+  places-for-a-field/when-do-roots-coincide: ring.multiple.descent uses ring.multiple.support, and 1 more
   polynomials/when-two-polynomials-share-root: ring.multiple.remove uses ring.poly.field-independent, and 1 more
-  separable/what-derivative-detect: ring.multiple.descent uses ring.multiple.support, and 2 more
 gaussian/which-primes-stay-prime:
   unique-factorisation/what-prime-what-only-irreducible: ring.gauss.alternative uses ring.divisibility.positive-factors, and 5 more
 gaussian/which-quadratic-rings-allow-division:
@@ -932,8 +911,10 @@ spectrum/what-open-sets-mean:
 spectrum/how-prime-ideals-treat-products:
   spectrum/what-seen-at-prime: ring.nilradical.divisors uses ring.spec.separation, and 1 more
 local/what-fraction:
-  local/what-fraction-when-there-zero: ring.fractions.gaussian uses ring.fractions.smallest, and 6 more
+  ideal-points/what-does-a-fraction-need: ring.fractions.gaussian uses ring.fractions.smallest, and 4 more
+  ideal-points/what-is-a-value: ring.fractions.inclusion uses ring.fractions.field, and 2 more
 local/which-properties-can-checked-at:
+  ideal-points/when-are-ideals-points: ring.comm.local-zero uses ring.maximal.above
   pid-modules/what-modules-over-principal-ideal: mod.exact.flat uses mod.pid.torsion-free
 local/when-generators-at-one-point:
   spectrum/which-functions-vanish-everywhere: ring.comm.nakayama uses ring.jacobson.units, and 3 more
@@ -984,7 +965,7 @@ dimension-ring/how-can-algebra-tell-point:
   nullstellensatz/why-maximal-ideals-points: ring.differentials.jacobian uses ring.comm.zariski, and 1 more
   separable/when-one-element-enough-generate: ring.differentials.jacobian uses fld.galois.primitive
 dimension-ring/what-kahler-s-differential-measure:
-  separable/what-derivative-detect: ring.differentials.etale uses ring.multiple.irreducible, and 2 more
+  places-for-a-field/when-do-roots-coincide: ring.differentials.etale uses ring.multiple.irreducible, and 2 more
   separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive, and 1 more
 completion/what-completion:
   local/when-generators-at-one-point: ring.comm.krull-intersection uses ring.comm.determinant-trick, and 1 more
@@ -1025,6 +1006,7 @@ depth/when-ring-have-duality-with:
   noetherian/what-replaces-prime-factorisation-for: ring.depth.gorenstein uses ring.depth.associated
 dedekind/which-rings-have-this-property:
   completion/what-completion: ring.comm.valuation uses ring.comm.krull-intersection
+  ideal-points/what-is-seen-near-a-point: ring.comm.dedekind uses ring.comm.local-zero
   integral/what-integral-element: ring.comm.valuation uses ring.comm.ufd-closed
   local/when-generators-at-one-point: ring.comm.valuation uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.dedekind uses ring.comm.fraction-ideals
@@ -1091,8 +1073,8 @@ semisimple/when-group-algebra-fall-apart:
   hopf-algebras/what-integrals-average: ring.hopf.maschke uses ring.hopf.integral
   semisimple/what-schur-s-lemma-say: ring.noncomm.maschke uses ring.noncomm.semisimple
 radical/what-jacobson-radical:
+  ideal-points/when-are-ideals-points: ring.jacobson.units uses ring.maximal.above
   semisimple/what-schur-s-lemma-say: ring.noncomm.radical-algebra uses ring.noncomm.semisimple
-  spectrum/which-functions-vanish-everywhere: ring.jacobson.units uses ring.maximal.above
 ore/when-every-element-fraction:
   choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
   complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
@@ -1100,15 +1082,16 @@ ore/when-every-element-fraction:
 adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
-  polynomials/what-can-divided-when-coefficients: ring.splitting.root uses ring.poly.product-degree
+  polynomial-choices/when-do-values-decide: ring.splitting.root uses ring.poly.product-degree
   ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
 adjoin/when-two-ways-adding-roots:
   adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
+  polynomial-choices/when-do-values-decide: ring.splitting.determined uses ring.poly.evaluation, and 2 more
 adjoin/there-field-where-nothing-missing:
   adjoin/what-one-algebraic-number-generate: ring.splitting.all-polynomials uses ring.splitting.root
   adjoin/when-two-ways-adding-roots: ring.splitting.all-polynomials uses ring.splitting.least
   choice/how-many-forms-choice-appear: fld.galois.closure uses grp.order.zorn
-  polynomials/what-can-divided-when-coefficients: ring.splitting.all-polynomials uses ring.poly.product-degree
+  polynomial-choices/when-do-values-decide: ring.splitting.all-polynomials uses ring.poly.product-degree
   polynomials/when-two-polynomials-share-root: ring.splitting.all-polynomials uses ring.splitting.irreducible
   unique-factorisation/what-prime-what-only-irreducible: ring.splitting.all-polynomials uses ring.factors.pid-prime
   unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-unique
@@ -1125,6 +1108,7 @@ constructible/what-can-one-tool-alone:
   constructible/what-each-stroke-pencil-solve: geo.constructions.poncelet-steiner uses fld.draw.circles, and 1 more
 separable/what-derivative-detect:
   first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
+  polynomials/how-repeated-factors-removed: ring.multiple.finite uses ring.multiple.descent, and 1 more
 separable/what-replaces-symmetry-when-there:
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
   galois/what-group-automorphisms-fix: ring.differentials.separable uses fld.galois.equivalent
@@ -1232,6 +1216,7 @@ transcendence/every-field-between-k-kt:
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
 transcendence/what-derivations-see:
   adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
+  places-for-a-field/how-many-places: fld.transcendental.derivations uses fld.choices.split
   seen-from-below/a-space-with-a-product: fld.transcendental.derivations uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
 transcendence/which-integrals-have-no-formula:
@@ -1345,7 +1330,7 @@ hopf-algebras/what-integrals-average:
 hopf-algebras/every-hopf-algebra-group-disguise:
   hopf-algebras/what-antipode: ring.hopf.function-algebras uses ring.hopf.bialgebra, and 1 more
 yang-baxter/what-braiding:
-  count-first/what-words-never-go-below: grp.braids.temperley-lieb uses comb.paths.objects
+  series-memory/what-last-step-tells: grp.braids.temperley-lieb uses comb.paths.objects
 yang-baxter/how-knot-get-polynomial:
   monoidal/what-mean-for-object-have: cat.monoidal.traces uses cat.monoidal.duals
   yang-baxter/what-braiding: cat.monoidal.traces uses cat.monoidal.braided, and 1 more
@@ -1530,7 +1515,7 @@ choice/what-choice-make-nobody-can:
 choice/which-theorems-other-fields-choice:
   basis/why-there-always-basis: lin.coords.maximal uses lin.coords.adjoin
   compact/how-local-facts-become-finite: top.compact.tychonoff-choice uses top.tube.fip
-  spectrum/which-functions-vanish-everywhere: ring.maximal.existence uses ring.maximal.above
+  ideal-points/when-are-ideals-points: ring.maximal.existence uses ring.maximal.above
 ordinals/what-uncountable-order-allow:
   ordinals/what-ordinal: logic.sets.erdos-rado uses logic.sets.omega-one, and 2 more
 ordinals/what-axioms-make-continuum-plane:
@@ -1753,15 +1738,6 @@ knots/why-have-two-presentations-trefoil:
   presentations/what-largest-group-obeys-given: grp.free.trefoil-presentation-isomorphism uses grp.free.consequence-of-relations, and 1 more
   presentations/when-two-presentations-same-group: grp.free.trefoil-presentation-isomorphism uses grp.free.finite-generator-elimination-by-tietze-moves, and 1 more
   subgroups/generate: grp.free.trefoil-quotients-and-abelianisation uses grp.permutations.standard-transpositions-generate-sn
-plane-motions/which-maps-keep-distances:
-  complements/twist: grp.linear.translations-normal-in-euclidean-group uses grp.products.internal-semidirect-product
-  homs/dividing-out-the-kernel: grp.linear.translations-normal-in-euclidean-group uses grp.homs.first-isomorphism
-  rotations/what-motions-space: grp.linear.translations-normal-in-euclidean-group uses grp.linear.euclidean-group-decomposition
-  rotations/which-finite-groups-lie-on: geo.plane.finite-group uses grp.linear.finite-subgroups-of-o2, and 1 more
-plane-motions/which-regular-solids-there-why:
-  cycles/what-sign: comb.graphs.genus uses grp.permutations.cycle-as-transpositions
-  inside-surface/what-not-change-when-surface: geo.surfaces.polyhedra uses geo.surfaces.girard
-  rotations/which-finite-groups-lie-on: grp.reflections.rotations uses grp.linear.rotation-and-reflection-composition-identities
 triangle/how-circles-placed:
   triangle/which-points-belong-triangle: geo.triangles.euler-distance uses geo.triangles.square-roots, and 1 more
 circles/what-inversion-keep:
@@ -1782,15 +1758,6 @@ incidence/how-often-can-points-lines:
 incidence/how-much-area-lattice-polygon:
   fg-abelian/how-matrix-describe-abelian-group: geo.plane.pick uses grp.abelian.index-is-determinant
   lattice-points/how-many-lattice-points-there: geo.lattice-polytopes.pick uses geo.lattice-polytopes.ehrhart
-projective/what-pappus-desargues-know-about:
-  gl/how-group-act-on-lines: geo.projective.quadrilateral uses grp.linear.projective-frames
-  projective/what-point-at-infinity: geo.projective.moulton uses geo.projective.completion
-projective/when-plane-made-only-points:
-  affine/numbers-from-parallels: geo.coordinates.theorem uses geo.coordinates.rigid
-  projective/what-pappus-desargues-know-about: geo.projective.moulton uses geo.plane.desargues
-  projective/what-point-at-infinity: comb.designs.latin uses geo.projective.completion, and 2 more
-  sums-squares/when-prime-sum-two-squares: geo.projective.bruck-ryser uses nt.squares.which
-  sums-squares/why-four-squares-suffice: geo.projective.bruck-ryser uses nt.squares.euler-four
 conics/where-rays-light-go:
   conics/why-distances-cones-equations-give: geo.conics.confocal uses geo.conics.focal, and 1 more
   implicit/what-invertible-derivative-give: geo.conics.graves uses ana.contract.implicit-plane
@@ -1988,7 +1955,6 @@ series/how-far-can-divergent-series:
 continuity/what-closed-interval-give:
   line-gaps/how-many-ways-can-one: ana.cont.extreme uses ana.line.bolzano-weierstrass, and 1 more
 continuity/how-bad-can-function:
-  line-gaps/how-many-ways-can-one: ana.second-proofs.nowhere uses ana.line.bolzano-weierstrass, and 1 more
   line-gaps/what-missing-between-fractions: ana.cont.additive uses ana.line.dense, and 2 more
 function-limits/why-uniform-convergence-right-notion:
   riemann-integral/why-area-slope-inverse-each: ana.integral.uniform-limit uses ana.integral.rules
@@ -2034,7 +2000,7 @@ limit-integral/what-three-theorems:
   measure/what-length-for-complicated-set: ana.measure.monotone uses ana.measure.continuity
 limit-integral/how-close-almost-everywhere-everywhere:
   continuity/how-bad-can-function: ana.second-proofs.lebesgue-criterion uses ana.second-proofs.oscillation
-  line-gaps/how-many-ways-can-one: ana.second-proofs.lebesgue-criterion uses ana.line.heine-borel
+  ideal-points/when-are-ideals-points: ana.second-proofs.lebesgue-criterion uses ana.line.heine-borel
   measure/what-length-for-complicated-set: ana.measure.borel-cantelli uses ana.measure.continuity, and 2 more
 limit-integral/may-one-integrate-either-order:
   fourier-series/why-coefficients-determine-function: ana.measure.continuous-dense uses ana.fourier.fejer
@@ -2229,7 +2195,7 @@ banach/what-convex-compact-sets-look:
 compact-operators/which-operators-almost-finite:
   banach/there-enough-continuous-linear-measurements: ana.hilbert.orthonormal uses ana.measure.projection
   limit-integral/may-one-integrate-either-order: ana.hilbert.integral-operators uses ana.measure.continuous-dense
-  nearest/how-shadow-vector-computed: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
+  nearest/what-gram-schmidt-s-procedure: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
 compact-operators/what-can-known-about-operator:
   banach/there-enough-continuous-linear-measurements: ana.fredholm.alternative uses ana.measure.projection, and 2 more
   compact-operators/which-operators-almost-finite: ana.fredholm.atkinson uses ana.hilbert.compact, and 1 more
@@ -2341,7 +2307,7 @@ orthogonal-polys/what-moments-determine:
   orthogonal-polys/how-orthogonality-make-recursion: ana.orthogonal.hamburger uses ana.orthogonal.favard
   riemann-integral/why-area-slope-inverse-each: ana.integral.moments uses ana.integral.rules
 orthogonal-polys/where-should-one-sample-function:
-  polynomials/which-values-determine-polynomial: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
+  polynomial-choices/when-do-values-decide: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
 whole-numbers/which-numbers-are-whole:
   integral/what-integral-element: nt.ideals.integers uses ring.comm.integral-closure
 whole-numbers/what-norm-and-trace-tell:
@@ -2457,7 +2423,7 @@ primes-first/which-classes-contain-infinitely-many:
   primes-first/why-they-never-end: nt.primes.one-mod-four uses nt.primes.prime-divisor, and 1 more
   separable/what-derivative-detect: nt.primes.cyclotomic-divisor uses ring.multiple.test
 primes-first/how-large-can-gap:
-  polynomials/which-values-determine-polynomial: nt.primes.no-polynomial uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: nt.primes.no-polynomial uses ring.poly.root-bound
   primes-first/why-they-never-end: nt.primes.bounds uses nt.primes.prime-divisor
 arithmetic-functions/how-large-typical-value:
   arithmetic-functions/what-mobius-undo: nt.functions.perfect uses nt.functions.divisor-functions, and 2 more
@@ -2781,9 +2747,9 @@ gaussian-vectors/how-two-them-compared:
   limit-integral/what-three-theorems: prob.gaussian.slepian uses ana.measure.dominated
 gaussian-vectors/what-moments-count:
   concentration/what-large-random-matrix-look: prob.gaussian.isserlis-graph uses prob.concentration.wigner-moments
-  count-first/what-words-never-go-below: prob.gaussian.isserlis-graph uses comb.count.catalan
   euler/why-count-not-depend-on: prob.gaussian.isserlis-graph uses comb.graphs.genus
   gaussian-vectors/what-characterises: prob.gaussian.wick uses prob.gaussian.vector
+  series-memory/what-last-step-tells: prob.gaussian.isserlis-graph uses comb.count.catalan
 concentration/how-single-changes-bounded:
   fair-games/what-martingale: prob.concentration.variance uses prob.martingales.conditional
   independence/why-may-expectations-always-added: prob.finite.azuma uses prob.finite.markov-chebyshev, and 1 more
@@ -2792,10 +2758,10 @@ concentration/what-special-about-gaussian-case:
   limit-integral/what-three-theorems: prob.gaussian.concentration uses ana.measure.dominated, and 2 more
 concentration/what-large-random-matrix-look:
   concentration/how-single-changes-bounded: prob.concentration.random-matrix uses prob.concentration.differences
-  count-first/what-words-never-go-below: prob.concentration.wigner-moments uses comb.count.catalan
   function-spaces/when-must-sequence-functions-have: prob.concentration.semicircle uses top.compact.stone-weierstrass
   independence/why-may-expectations-always-added: prob.concentration.wigner-moments uses prob.finite.markov-chebyshev
   limit-integral/how-close-almost-everywhere-everywhere: prob.concentration.wigner-moments uses ana.measure.borel-cantelli
+  series-memory/what-last-step-tells: prob.concentration.wigner-moments uses comb.count.catalan
 thresholds/how-critical-point-found:
   fair-games/when-must-converge: prob.percolation.harris uses prob.limits.martingale
   measure/what-length-for-complicated-set: prob.percolation.harris uses ana.measure.generator
@@ -2804,7 +2770,7 @@ thresholds/how-regular-random-graph:
   concentration/how-single-changes-bounded: prob.graphs.chromatic uses prob.finite.azuma
 spins/what-spin-model-describe:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
-  invariant/what-eigenvalue-depend-on: prob.ising.one-dimension uses lin.charpoly.trace-sum
+  invariant/which-triangles-can-reached: prob.ising.one-dimension uses lin.charpoly.trace-sum
   measure/what-length-for-complicated-set: prob.ising.consistent uses ana.lebesgue.existence
   spins/which-inequalities-order-spins: prob.ising.gibbs-existence uses prob.ising.griffiths
   spins/why-there-transition-plane: prob.ising.gibbs-existence uses prob.ising.phase-transition, and 1 more
@@ -2926,7 +2892,7 @@ lattices-flow/what-space-lattices:
 finite-memory/why-guessing-not-necessary:
   finite-memory/when-automaton-smallest: logic.automata.two-way uses logic.automata.myhill-nerode
 finite-memory/what-out-reach:
-  determinant/how-determinant-computed-cleverly: logic.automata.counting uses lin.exterior.adjugate
+  determinant/what-without-division: logic.automata.counting uses lin.exterior.adjugate
   finite-memory/why-guessing-not-necessary: logic.automata.subwords uses logic.automata.closure
   strength/which-orders-have-no-infinite: logic.automata.subwords uses logic.automata.higman
 no-procedure/what-universal-machine:
@@ -2952,7 +2918,7 @@ coins-help/how-can-one-test-with:
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
   order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
-  polynomials/which-values-determine-polynomial: nt.computation.aks-counting uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: nt.computation.aks-counting uses ring.poly.root-bound
 coins-help/what-function-with-yes-no:
   entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
   independence/why-may-expectations-always-added: comb.boolean.noise uses prob.finite.expectation
@@ -2968,13 +2934,13 @@ share-secret/why-decryption-give-message-back:
   division/what-powers-do: nt.computation.rsa uses grp.cosets.fermat-euler
   elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
   group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
-  polynomials/which-values-determine-polynomial: nt.computation.secret uses ring.interpolation.lagrange
+  polynomial-choices/when-do-values-decide: nt.computation.secret uses ring.interpolation.lagrange
 share-secret/how-large-prime-found-certified:
   cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
 convince/what-interactive-proof-add:
-  polynomials/which-values-determine-polynomial: logic.lower-bounds.equality uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand
 action/what-equation-euler-lagrange-say:
   best-function/there-best-one-at-all: ana.variations.brachistochrone uses ana.variations.convex

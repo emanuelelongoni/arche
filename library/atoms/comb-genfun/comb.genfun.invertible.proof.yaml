@@ -1,0 +1,60 @@
+id: comb.genfun.invertible.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Solve for one coefficient after another
+gist: Each coefficient of the inverse satisfies an equation in which it is multiplied by the first coefficient of
+  the given series.
+body: |-
+  *The idea*
+
+  The equation $AB=1$ is a list of equations, one for each power of $X$. The $n$-th one contains only $b_0,\ldots,b_n$. So one can solve them in order.
+
+  *The argument*
+
+  *Step 1.* If $AB=1$, then $a_0$ has an inverse. The coefficient of $X^0$ in $AB$ is $a_0b_0$, so $a_0b_0=1$.
+
+  *Step 2.* If $a_0$ has an inverse, then $A$ has one. Let $b_0=a_0^{-1}$, and for $n\ge1$ let
+  $$b_n=-a_0^{-1}(a_1b_{n-1}+a_2b_{n-2}+\cdots+a_nb_0).$$
+  Then the coefficient of $X^n$ in $AB$ is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, which is $1$ for $n=0$ and $0$ for $n\ge1$.
+
+  *Step 3.* Part (b) holds. The series $B^k$ has no terms of degree less than $k$, because each factor contributes at least one $X$. So the coefficient of $X^n$ in $1+B+\cdots+B^m$ is the same for all $m\ge n$, and $S=1+B+B^2+\cdots$ makes sense. We have $(1-B)(1+B+\cdots+B^m)=1-B^{m+1}$. Let $m\ge n$. The coefficient of $X^n$ in a product uses only coefficients up to the place $n$. There $S$ and $1+B+\cdots+B^m$ agree, and $B^{m+1}$ has only zeros. So $(1-B)S$ and $1$ have the same coefficient of $X^n$, for every $n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.invertible
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: The equation of two products is compared coefficient by coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $AB=1$, then $a_0$ has an inverse.
+  title: An inverse needs an invertible first coefficient
+- id: s2
+  output: If $a_0$ has an inverse, then $A$ has one.
+  title: The inverse is built
+- id: s3
+  output: Part (b) holds.
+  title: The geometric series
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: In (b) the constant coefficient is zero.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Invertible.lean
+  declaration: Arche.Lessons.First.W9Series.Invertible.invertible
+  scope: Parts (a) and (b) and the two examples, over every commutative ring. As in the text, the inverse is built
+    from the recursion for its coefficients, and (b) compares (1−B)S with (1−B)(1+⋯+Bⁿ) = 1−Bⁿ⁺¹ at each coefficient.
+    It is also shown that the inverse of 1−B is unique.

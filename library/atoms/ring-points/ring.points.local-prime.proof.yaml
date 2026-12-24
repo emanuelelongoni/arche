@@ -1,0 +1,63 @@
+id: ring.points.local-prime.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: Numerators outside P can be denominators
+gist: A fraction whose numerator lies outside P can be turned over.
+body: |-
+  *The argument*
+
+  As $P$ is prime, $1\notin P$, and $st\notin P$ for $s,t\notin P$. So $S$ is multiplicative.
+
+  *Step 1.* $\mathfrak m$ is an ideal, it consists of the elements that are not invertible, and it is the only maximal ideal. By [[ring.points.primes]] $\mathfrak m=S^{-1}P$ is a prime ideal, so it is proper and contains no invertible element. If $\frac as\notin\mathfrak m$, then $a\notin P$, so $a\in S$ and $\frac sa$ is an inverse of $\frac as$. A proper ideal contains no invertible element, so it is contained in $\mathfrak m$. Hence $\mathfrak m$ is maximal, and there is no other maximal ideal.
+
+  *Step 2.* Sending the class of $\frac as$ to $\frac{a+P}{s+P}$ gives an isomorphism from $R_P/\mathfrak m$ to the field of fractions $k$ of $R/P$. By [[ring.spec.quotient-domain]] $R/P$ is a domain, so $k$ exists and contains $R/P$. The composite $f:R\to R/P\to k$ sends each $s\in S$ to an element different from $0$, which is invertible in $k$. By [[ring.points.fractions-universal]] $F(\frac as)=\frac{a+P}{s+P}$ defines a homomorphism $F:R_P\to k$. It is surjective, as $k$ consists of the fractions of elements of $R/P$. We have $F(\frac as)=0$ exactly if $a\in P$. So the kernel is $\mathfrak m$, and $F$ gives the isomorphism.
+
+  *Step 3.* The prime ideals of $R_P$ correspond to the prime ideals $P'$ of $R$ with $P'\subseteq P$. By [[ring.points.primes]] they correspond to those with $P'\cap S=\varnothing$. As $S$ is the complement of $P$, this means $P'\subseteq P$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.local-prime
+requires:
+- atom: ring.points.primes
+  capability: apply
+  reason: The prime ideals without denominators correspond to those of the ring of fractions.
+- atom: ring.points.fractions-universal
+  capability: apply
+  reason: Map the fractions to the residue field.
+- atom: ring.spec.quotient-domain
+  capability: apply
+  reason: R/P is a domain.
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: A domain lies in its field of fractions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathfrak m$ is an ideal, it consists of the elements that are not invertible, and it is the only maximal
+    ideal.
+  title: Invertible elements
+- id: s2
+  output: Sending the class of $\frac as$ to $\frac{a+P}{s+P}$ gives an isomorphism from $R_P/\mathfrak m$ to the
+    field of fractions $k$ of $R/P$.
+  title: The residue field
+  after:
+  - s1
+- id: s3
+  output: The prime ideals of $R_P$ correspond to the prime ideals $P'$ of $R$ with $P'\subseteq P$.
+  title: The other prime ideals
+hypotheses:
+- hypothesis: $P$ is a prime ideal
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W6Points/LocalPrime.lean
+  declaration: Arche.Lessons.First.W6Points.LocalPrime.certificate
+  scope: The multiplicative set R \ P and parts (a), (b), (c) for every prime ideal P of a commutative ring, by
+    the three steps of the prose; the correspondence of (c) also respects inclusions. The field of fractions of
+    R/P is any field k with Mathlib's property IsFractionRing, and the universal property of S⁻¹R is taken from
+    Mathlib as known. Mathlib's local ring structure on R_P and its residue field are not used.

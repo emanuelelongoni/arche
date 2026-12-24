@@ -1,0 +1,59 @@
+id: x.geo.infinity.sleepers.solution
+kind: solution
+cluster: geo-infinity
+status: draft
+title: Three pictures determine all others
+gist: The number of a sleeper is its cross ratio with the point at infinity and the first two sleepers, and the
+  photograph keeps this number.
+body: |-
+  *The answer*
+
+  (a) At $18$ millimetres. (b) At $30$ millimetres.
+
+  *The argument*
+
+  *Step 1.* Let $h$ be the place on the photograph of the point at infinity of the rail. The rail with its point at infinity is mapped to the line in the picture by a projective map. Number the sleepers $0,1,2,\ldots$. By part (b) of [[geo.infinity.cross-ratio-kept]] the point at infinity and the sleepers $0,1,k$ have the cross ratio $k$. If $h$ is not at infinity and $x_k$ is the place of the sleeper $k$, part (c) says
+  $$k=\frac{x_k-0}{10-0}\cdot\frac{10-h}{x_k-h}.$$
+  For $k=2$ we have $x_2=15$, so $20(15-h)=15(10-h)$ and $h=30$. If $h$ were at infinity, the photograph would keep ratios, and $x_2$ would be $20$. So $h=30$.
+
+  *Step 2.* With $h=30$ the equation becomes $k(x_k-30)=-2x_k$, so $x_k=\frac{30k}{k+2}$. This point has the right cross ratio, and the cross ratio determines the point. So it is the picture of the sleeper $k$. This gives $x_1=10$, $x_2=15$ and $x_3=18$. The numbers $x_k$ grow with $k$ and approach $30$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.infinity.sleepers
+requires:
+- atom: geo.infinity.cross-ratio-kept
+  capability: apply
+  reason: The photograph keeps cross ratios, and with the point at infinity a cross ratio is a ratio.
+- atom: geo.infinity.projection
+  capability: apply
+  reason: A photograph is a central projection.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $h$ be the place on the photograph of the point at infinity of the rail.
+  title: The horizon
+- id: s2
+  output: With $h=30$ the equation becomes $k(x_k-30)=-2x_k$, so $x_k=\frac{30k}{k+2}$.
+  title: The other sleepers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sleepers have equal distances.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Sleepers.lean
+  declaration: Arche.Lessons.First.G1Infinity.Sleepers.sleepers
+  scope: The rail and the line in the picture are real affine lines completed by a point at infinity, the sleepers
+    stand at s + kd with d not 0, and the photograph is any projective map between the completed lines that shows
+    the first three at 0, 10 and 15. The fourth is then seen at 18, the point at infinity at 30, and the sleeper
+    k at 30k/(k+2), which grows and tends to 30. The equation for h is that of the prose. For the other sleepers
+    the place is checked by its cross ratio, so that no picture is assumed to be at a finite place. That a central
+    projection in space gives such a map on the rail is taken as the model.

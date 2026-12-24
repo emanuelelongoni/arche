@@ -1,0 +1,37 @@
+id: fld.embeddings.count
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: The number of embeddings of a finite extension
+gist: A finite extension has at most as many embeddings over a given one as its degree, and a separable extension
+  reaches this number in a large enough field.
+body: |-
+  Let $L/K$ be a finite extension of fields, let $\sigma:K\to\Omega$ be an embedding of fields, and let $N$ be the number of embeddings $L\to\Omega$ that extend $\sigma$.
+
+  (a) $N\le[L:K]$.
+
+  (b) If $N=[L:K]$, then $L/K$ is separable.
+
+  (c) Let $L=K(a_1,\ldots,a_r)$, and let $m_i$ be the minimal polynomial of $a_i$ over $K$. If every $m_i^\sigma$ is a product of factors of degree $1$ over $\Omega$, and every $a_i$ is separable over $K$, then $N=[L:K]$.
+
+  (d) If $L$ is generated over $K$ by separable elements, then every element of $L$ is separable.
+
+  (e) A finite extension of $\mathbb Q$ of degree $n$ has exactly $n$ embeddings into $\mathbb C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.separable
+  capability: read
+  reason: Equality in the count is compared with separability.
+- atom: fld.choices.embedding
+  capability: read
+  reason: The statement counts embeddings that extend $\sigma$.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The bound is the degree.
+relations:
+- relation: illuminates
+  target: fld.choices.split
+  reason: That statement is the case of one generator.

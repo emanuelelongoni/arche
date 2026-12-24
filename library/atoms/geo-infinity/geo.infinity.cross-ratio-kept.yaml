@@ -1,0 +1,43 @@
+id: geo.infinity.cross-ratio-kept
+kind: statement
+cluster: geo-infinity
+status: draft
+title: What every picture keeps
+gist: Projective maps keep the cross ratio, and the ratio of an affine line is the cross ratio with its point at
+  infinity.
+body: |-
+  Let $K$ be a field.
+
+  (a) Let $f$ be a projective map and $A,B,C,D$ points on a line of its domain, where $A,B,C$ are different. Then $\operatorname{cr}(f(A),f(B),f(C),f(D))=\operatorname{cr}(A,B,C,D)$. In particular central projections keep cross ratios.
+
+  (b) Let $\ell$ be a line of an affine space over $K$ with the point at infinity $\infty_\ell$. For points $B,C,D$ of $\ell$ with $B\ne C$
+  $$\operatorname{cr}(\infty_\ell,B,C,D)=\frac{D-B}{C-B}.$$
+
+  (c) If $A,B,C,D$ are points of $\ell$, where $A,B,C$ are different and $D\ne A$, then
+  $$\operatorname{cr}(A,B,C,D)=\frac{D-B}{C-B}\cdot\frac{C-A}{D-A}.$$
+
+  (d) Let $\ell$ and $m$ be projective lines over $K$, that is, projective spaces of dimension $1$. A bijection $f:\ell\to m$ is a projective map if and only if it keeps the cross ratios of any four points of which the first three are different.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.cross-ratio
+  capability: read
+  reason: It is the number that is kept.
+- atom: geo.infinity.map
+  capability: read
+  reason: The maps in question.
+- atom: geo.infinity.height
+  capability: read
+  reason: An affine line has one point at infinity.
+- atom: geo.affine.ratio
+  capability: read
+  reason: It is compared with the cross ratio.
+relations:
+- relation: generalises
+  target: grp.linear.cross-ratio
+  reason: There the maps of one projective line to itself are considered.
+- relation: illuminates
+  target: geo.affine.ratio
+  reason: 'It explains why affine maps keep ratios: they keep the point at infinity.'

@@ -1,0 +1,28 @@
+id: lin.volume.plane
+kind: statement
+cluster: lin-volume
+status: draft
+title: Two rules determine the area in a plane
+gist: Whoever accepts that areas stretch with a side and survive a slide has accepted the formula ad − bc.
+body: |-
+  Let $K$ be a field, let $V$ be a vector space over $K$ with a basis $e_1,e_2$, and let $D\colon V\times V\to K$ be any map with the following two properties.
+
+  (a) *Stretching*: $D(cv,w)=c\,D(v,w)=D(v,cw)$ for all $v,w\in V$ and $c\in K$.
+
+  (b) *Sliding*: $D(v,w+cv)=D(v,w)=D(v+cw,w)$ for all $v,w\in V$ and $c\in K$.
+
+  Then for all $a,b,c,d\in K$
+  $$D(ae_1+be_2,\;ce_1+de_2)=(ad-bc)\,D(e_1,e_2).$$
+  So $D$ is linear in each argument, although this was not assumed, and $D(v,v)=0$ and $D(w,v)=-D(v,w)$ for all $v,w\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.coordinates
+  capability: read
+  reason: Know the coordinates of a vector in a basis.
+relations:
+- relation: specialises
+  target: lin.volume.shears
+  reason: This is the case of two vectors, with a proof that needs no determinants.

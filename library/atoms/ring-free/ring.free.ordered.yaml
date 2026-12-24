@@ -1,0 +1,27 @@
+id: ring.free.ordered
+kind: statement
+cluster: ring-free
+status: draft
+title: Highest terms cannot cancel
+gist: If the coefficients have no zero divisors and the exponents can be ordered so that multiplication respects
+  the order, the ring of the monoid has no zero divisors.
+body: |-
+  Let $R$ be a ring with $1\ne0$ and without zero divisors, that is, $ab=0$ only if $a=0$ or $b=0$. Let $M$ be a monoid.
+
+  (a) Suppose that $M$ has a total order such that $m<m'$ implies $mn<m'n$ and $nm<nm'$ for all $m,m',n\in M$. If $u,v\in R[M]$ are not $0$, then $uv\ne0$.
+
+  (b) The condition in (a) holds for $\mathbb N^n$ and for $\mathbb Z^n$ under addition, for each $n\ge1$. In $R[M]$ their elements $d$ are written as $X_1^{d_1}\cdots X_n^{d_n}$, so that the sum of exponents is a product of monomials. So $R[\mathbb N^n]$, the polynomials in $n$ variables, and $R[\mathbb Z^n]$, the Laurent polynomials in $n$ variables, have no zero divisors.
+
+  (c) If $G$ is a group with an element $g\ne1$ of finite order, then $R[G]$ contains $u,v\ne0$ with $uv=0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.free.monoid
+  capability: read
+  reason: Compute with finite sums over a monoid.
+relations:
+- relation: generalises
+  target: ring.poly.product-degree
+  reason: There the order of the exponents is that of the natural numbers.

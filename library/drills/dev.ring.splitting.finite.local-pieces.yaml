@@ -1,0 +1,319 @@
+owner: dev.ring.splitting.finite.local-pieces
+piles:
+- name: powers-that-stop
+  title: Follow the powers
+  show: 2
+  place: after units and nilpotents
+  note: '*Where does the circle begin, and how long is it?* The powers of an element may walk a while before they repeat.
+    An idempotent is found only where they repeat, and its exponent has to fit the length of the circle.'
+  items:
+  - id: dev.ring.splitting.finite.local-pieces/first-idempotent
+    marks: {purpose: idempotent-among-powers, capability: apply, about: [ring.split.finite-local], needs: [], world: integers
+        mod n, load: 2, belief: Only units and nilpotent elements have an idempotent among their powers.}
+    form: numbers
+    question: In each row, list the powers $a, a^2, a^3, \dots$. Among them there is one element that is its own square.
+      Which number from $0$ to $n - 1$ is it?
+    rows:
+    - $a = 2$ modulo $n = 28$
+    - $a = 3$ modulo $n = 24$
+    - $a = 5$ modulo $n = 24$
+    - $a = 6$ modulo $n = 24$
+    answer:
+    - 8
+    - 9
+    - 1
+    - 0
+    explanation: The powers of $2$ modulo $28$ are $2, 4, 8, 16, 4, \dots$, and $64 = 8$. Those of $3$ modulo $24$ are $3,
+      9, 3, \dots$, and $81 = 9$. The square of $5$ is $1$ modulo $24$, so $5$ is a unit. And $6, 12, 0, \dots$ ends in
+      $0$, so $6$ is nilpotent.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.first_idempotent
+      scope: In each of the four rows exactly one power is its own square, and it is 8, 9, 1, 0. The lists of powers in
+        the explanation are proved, and that 5 is a unit and 6 is nilpotent modulo 24.
+  - id: dev.ring.splitting.finite.local-pieces/which-exponent
+    marks: {purpose: idempotent-among-powers, capability: apply, about: [grp.foundations.idempotent-in-finite-semigroup],
+      needs: [], world: any, load: 2, belief: The first power that is repeated is idempotent.}
+    form: choice
+    question: Let $a$ be an element of a ring with $a^4 = a^7$. Which of these powers is sure to be idempotent?
+    options:
+    - $a^6$
+    - $a^3$
+    - $a^4$
+    - $a^7$
+    notes:
+    - ''
+    - 'The powers may begin to repeat only at the exponent $4$. Modulo $16$ take $a = 2$: then $a^4 = a^7 = 0$, but $a^3
+      = 8$ is not idempotent.'
+    - Is $a^8$ equal to $a^4$? The step from $4$ to $8$ is not a multiple of $3$.
+    - This is $a^4$. Is $a^8$ equal to it?
+    answer: 0
+    explanation: From the exponent $4$ on, one may add $3$ as often as one likes. To get from $a^6$ to $a^{12}$ one adds
+      $6$, so $a^{12} = a^6$. To be sure, one needs an exponent that is a multiple of $3$ and at least $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.which_exponent
+      scope: In every ring, commutative or not, a^4 = a^7 makes a^6 idempotent. For 2 modulo 112 we have a^4 = a^7, and
+        none of a^3, a^4, a^7 is idempotent; there the exponents n ≥ 1 that give an idempotent are exactly the multiples
+        of 3 that are at least 4.
+- name: local-or-not
+  title: Local or not
+  show: 3
+  place: after the three conditions
+  note: '*Look for two elements with the sum one.* If neither of them is a unit, the ring is not local. In a finite ring
+    one may count idempotents instead. In an infinite one this is not enough.'
+  items:
+  - id: dev.ring.splitting.finite.local-pieces/which-are-local
+    marks: {purpose: recognise-local, capability: recognise, about: [ring.local, ring.split.finite-local], needs: [], world: several,
+      load: 2, belief: 'The ring with one element is local, and so is every ring whose only idempotents are zero and one.'}
+    form: choice
+    many: true
+    question: A commutative ring is local if it has exactly one maximal ideal. Which of these rings are local?
+    options:
+    - $\mathbb{Z}/9$
+    - $\mathbb{Q}$
+    - $(\mathbb{Z}/2)[x]/(x^2)$
+    - $\mathbb{Z}/10$
+    - $\mathbb{Z}$
+    - the ring with only one element
+    notes:
+    - ''
+    - ''
+    - ''
+    - Look at $5$ and $6$. Their sum is $1$.
+    - $3$ and $-2$ have the sum $1$, and neither is a unit.
+    - It has no ideal other than itself.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Modulo $9$ the elements that are not units are the multiples of $3$, and they form the only maximal ideal.
+      In $\mathbb{Q}$ it is $\lbrace 0 \rbrace$. In the third ring the elements that are not units are $0$ and $x$. Modulo
+      $10$ and in $\mathbb{Z}$ the multiples of $2$ and those of $5$ form two maximal ideals. The ring with one element
+      has none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.which_are_local
+      scope: The first three rings have exactly one maximal ideal and the other three do not. The maximal ideals and the
+        elements that are not units are as the explanation says, and so are the pairs with the sum 1 in the notes.
+  - id: dev.ring.splitting.finite.local-pieces/units-and-nilpotents
+    marks: {purpose: recognise-local, capability: apply, about: [ring.split.finite-local, ring.local.criteria], needs: [],
+      world: any, load: 2, belief: This can be said of finite rings only.}
+    form: yesno
+    question: Let $R$ be a commutative ring with $1 \ne 0$ in which every element is a unit or nilpotent. $R$ may be infinite.
+      Does it have exactly one maximal ideal?
+    answer: true
+    explanation: Let $x$ and $y$ not be units, and suppose that $x + y$ is a unit $u$. Then $u^{-1}x$ is nilpotent, so $u^{-1}y
+      = 1 - u^{-1}x$ is a unit, and $y$ is one, which is false. A multiple of an element that is not a unit is not a unit
+      either. So the elements that are not units form an ideal. Every ideal other than $R$ lies in it, because an ideal
+      with a unit in it is $R$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.units_and_nilpotents
+      scope: Every commutative ring with 1 ≠ 0, finite or infinite, in which every element is a unit or nilpotent has exactly
+        one maximal ideal. The elements that are not units form an ideal that contains every ideal other than the whole
+        ring.
+  - id: dev.ring.splitting.finite.local-pieces/where-finiteness-enters
+    marks: {purpose: recognise-local, capability: recognise, about: [ring.split.false-no-idempotents-local], needs: [],
+      world: Z, load: 2, belief: A ring that does not split has only units and nilpotent elements.}
+    form: fault
+    question: 'Someone wants to show: in a commutative ring $R$ whose only idempotents are $0$ and $1$, every element $a$
+      is a unit or nilpotent. Which is the first line that does not follow?'
+    lines:
+    - 'The powers $a, a^2, a^3, \dots$ repeat: $a^m = a^{m+p}$ for some $m \ge 1$ and $p \ge 1$.'
+    - Let $n$ be a multiple of $p$ with $n \ge m$. Then $a^{2n} = a^n$.
+    - So $a^n$ is $0$ or $1$.
+    - In the first case $a$ is nilpotent. In the second $a^{n-1}$ is an inverse of $a$.
+    answer: 0
+    explanation: In an infinite ring the powers of $a$ may all be different, as for $3$ in $\mathbb{Z}$. There the claim
+      is false, for $3$ is neither a unit nor nilpotent, and $0$ and $1$ are the only idempotents. The other lines are right
+      as soon as the first one holds.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.where_finiteness_enters
+      scope: In the integers the only idempotents are 0 and 1, the powers of 3 never repeat, and 3 is neither a unit nor
+        nilpotent, so the first line and the claim both fail. In every commutative ring with only these idempotents, finite
+        or not, the other lines hold for each element for which the first one does. In a finite ring the first line holds.
+- name: count-idempotents
+  title: How many idempotents?
+  show: 3
+  place: after the count of idempotents
+  note: '*A list of zeros and ones.* In a product, decide in each place separately. For the integers modulo $n$ ask first
+    into how many pieces the ring falls. Modulo a power of a prime there is only one.'
+  items:
+  - id: dev.ring.splitting.finite.local-pieces/modulo-n
+    marks: {purpose: count-idempotents, capability: apply, about: [ring.split.local-idempotents], needs: [], world: integers
+        mod n, load: 1, belief: A larger ring has more idempotents.}
+    form: numbers
+    question: How many elements of $\mathbb{Z}/n$ are equal to their own square?
+    rows:
+    - $n = 32$
+    - $n = 36$
+    - $n = 60$
+    - $n = 105$
+    answer:
+    - 2
+    - 4
+    - 8
+    - 8
+    explanation: For $n \ge 1$ the ring $\mathbb{Z}/n$ is a product of local rings, one for each prime that divides $n$.
+      The powers do not matter. We have $32 = 2^5$, $36 = 2^2 \cdot 3^2$, $60 = 2^2 \cdot 3 \cdot 5$ and $105 = 3 \cdot
+      5 \cdot 7$. So the numbers are $2$, $2^2$, $2^3$ and $2^3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.modulo_n
+      scope: The four numbers are 2, 4, 8, 8. For every n ≥ 1 the ring of integers modulo n is a product of local rings,
+        one for each prime that divides n, and the number of idempotents is 2 to the number of these primes.
+  - id: dev.ring.splitting.finite.local-pieces/possible-numbers
+    marks: {purpose: count-idempotents, capability: apply, about: [ring.split.finite-product, ring.split.local-idempotents],
+      needs: [], world: any, load: 2, belief: Any number from two on is possible.}
+    form: choice
+    many: true
+    question: A finite commutative ring may have only one element. How many idempotents can a finite commutative ring have?
+    options:
+    - $1$
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    notes:
+    - ''
+    - ''
+    - If $e$ is a third one, look at $1 - e$.
+    - ''
+    - Is $6$ a power of $2$?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A finite commutative ring is a product of $n$ local rings, and then it has $2^n$ idempotents. For $n =
+      0$ this is the ring with one element, and it has one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.possible_numbers
+      scope: The numbers of idempotents of finite commutative rings are exactly the powers of 2, with 1 among them; so 1,
+        2, 4 are possible and 3 and 6 are not. A finite commutative ring is a direct sum of n ideals that are local rings
+        and has 2^n idempotents, with n = 0 exactly for the ring with one element.
+  - id: dev.ring.splitting.finite.local-pieces/from-the-list
+    marks: {purpose: count-idempotents, capability: apply, about: [ring.split.orthogonal-family], needs: [], world: integers
+        mod n, load: 2, belief: Idempotents have to be found by trying all elements.}
+    form: numbers
+    question: In $\mathbb{Z}/30$ find the idempotent with the given remainders, as a number from $0$ to $29$.
+    rows:
+    - $1$ modulo $2$ and modulo $5$, $0$ modulo $3$
+    - $1$ modulo $3$ and modulo $5$, $0$ modulo $2$
+    - $1$ modulo $2$ and modulo $3$, $0$ modulo $5$
+    answer:
+    - 21
+    - 16
+    - 25
+    explanation: The idempotents $15$, $10$ and $6$ are $1$ modulo $2$, modulo $3$ and modulo $5$, and $0$ modulo the two
+      other primes. So the answers are $15 + 6 = 21$, $10 + 6 = 16$ and $15 + 10 = 25$. For example $21^2 = 441 = 14 \cdot
+      30 + 21$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.from_the_list
+      scope: Exactly one number from 0 to 29 has the given remainders, namely 21, 16, 25, and each is idempotent modulo
+        30. The remainders of 15, 10 and 6 and the sums in the explanation are proved.
+- name: the-same-pieces
+  title: In how many ways?
+  show: 2
+  place: after the proof that the pieces are unique
+  note: '*What is unique, and what is not?* One can stop too early, and then there may be several ways. The last pieces
+    are always the same. Ask which sums of last pieces one can form.'
+  items:
+  - id: dev.ring.splitting.finite.local-pieces/ways-to-split
+    marks: {purpose: pieces-are-unique, capability: apply, about: [ring.split.finite-unique, ring.split.local-idempotents],
+      needs: [], world: any, load: 2, belief: 'If the last pieces are unique, so is every splitting.'}
+    form: numbers
+    question: A commutative ring $R$ is the direct sum of three ideals, and each of them is a local ring. In how many ways
+      can $R$ be written as a direct sum of the kind that each row names? The order of the terms does not matter.
+    rows:
+    - into ideals that are local rings
+    - into two ideals, both different from $\lbrace 0 \rbrace$
+    answer:
+    - 1
+    - 3
+    explanation: 'The local pieces $A$, $B$, $C$ are determined by $R$. To split $R$ into two ideals is to choose an idempotent
+      $e$ and its partner $1 - e$. There are $2^3 = 8$ idempotents. Without $0$ and $1$ this leaves $6$, which are $3$ pairs:
+      one piece on one side, and the two others on the other.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.ways_to_split
+      scope: For every commutative ring, finite or not, that is the direct sum of three ideals which are local rings, there
+        is 1 way into ideals that are local rings, whatever their number, and there are 3 ways into two ideals different
+        from {0}, listed in the theorem. The order is not counted. The ring has 8 idempotents, and splitting into two such
+        ideals is the choice of an idempotent besides 0 and 1 with its partner. Such a ring exists.
+  - id: dev.ring.splitting.finite.local-pieces/addition-only
+    marks: {purpose: pieces-are-unique, capability: apply, about: [ring.split.finite-unique, ring.split.complement-unique],
+      needs: [], world: two by two, load: 2, belief: Uniqueness holds for the addition alone as well.}
+    form: choice
+    question: Let $R = \mathbb{Z}/2 \times \mathbb{Z}/2$. In how many ways is $R$ a direct sum of two subgroups of its addition
+      with two elements each, and in how many ways of two ideals with two elements each? The order does not matter.
+    options:
+    - $3$ ways and $1$ way
+    - $1$ way and $1$ way
+    - $3$ ways and $3$ ways
+    - $1$ way and $3$ ways
+    notes:
+    - ''
+    - The subgroup of $(1, 1)$ also has partners.
+    - Does $\lbrace (0,0), (1,1) \rbrace$ absorb products?
+    - Every ideal is a subgroup of the addition. So there cannot be more ways with ideals.
+    answer: 0
+    explanation: The subgroups with two elements are $\lbrace 0, x \rbrace$ for the three elements $x \ne 0$, and any two
+      of them split the group. Of these $\lbrace (0,0), (1,1) \rbrace$ is not an ideal, since $(1,1) \cdot (1,0) = (1,0)$.
+      The two others are ideals, and this leaves one way.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.addition_only
+      scope: There are 3 ways with subgroups and 1 way with ideals, the order not counted. The subgroups with two elements
+        are the sets {0, x} with x ≠ 0, any two different ones split the addition, and {(0,0), (1,1)} is not an ideal while
+        the two others are.
+- name: without-an-end
+  title: A ring without an end
+  show: 1
+  place: after the ideals that become smaller
+  note: '*Compare with the finite case.* Go through what was proved for finite rings, and ask of each statement where it
+    breaks here. An entry of a sequence can only be zero or one.'
+  items:
+  - id: dev.ring.splitting.finite.local-pieces/sequences-of-bits
+    marks: {purpose: splitting-without-end, capability: apply, about: [ring.split.eg-sequences-never-finish], needs: [],
+      world: sequences, load: 2, belief: 'If one splits long enough, one comes to an end.'}
+    form: choice
+    many: true
+    question: Let $S$ be the ring of all infinite sequences with entries in $\mathbb{Z}/2$, added and multiplied entry by
+      entry. Which statements are true?
+    options:
+    - Every element is idempotent.
+    - $S$ is isomorphic to $\mathbb{Z}/2 \times S$.
+    - $S$ is a product of finitely many local rings.
+    - Every element is a unit or nilpotent.
+    notes:
+    - ''
+    - ''
+    - How many idempotents would it have?
+    - Try $(1, 0, 0, \dots)$.
+    answer:
+    - 0
+    - 1
+    explanation: Each entry is its own square, so each sequence is. Splitting off the first entry leaves the sequences that
+      start with $0$, and moving them by one place gives $S$ again. A product of $n$ local rings has only $2^n$ idempotents,
+      and $S$ has infinitely many. The sequence $(1, 0, 0, \dots)$ is neither a unit nor nilpotent.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LocalPieces.lean
+      declaration: Arche.Drills.Items.LocalPieces.sequences_of_bits
+      scope: Every element is idempotent and S is isomorphic to Z/2 × S. S is not isomorphic to a product of n local rings,
+        for any n and any local rings, and (1, 0, 0, ...) is neither a unit nor nilpotent. The sequences that start with
+        0 form an ideal isomorphic to S.

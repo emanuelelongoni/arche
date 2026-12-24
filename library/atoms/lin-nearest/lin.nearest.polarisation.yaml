@@ -1,0 +1,26 @@
+id: lin.nearest.polarisation
+kind: statement
+cluster: lin-nearest
+status: draft
+title: Lengths know the inner product
+gist: Whoever can measure all lengths can compute every inner product, and all lengths obey the rule of the parallelogram.
+body: |-
+  Let $V$ be an inner product space over $\mathbb R$ or $\mathbb C$, and let $v,w\in V$.
+
+  (a) $\|v+w\|^2+\|v-w\|^2=2\|v\|^2+2\|w\|^2$.
+
+  (b) Over $\mathbb R$ we have $4\langle v,w\rangle=\|v+w\|^2-\|v-w\|^2$. Over $\mathbb C$ we have
+  $$4\langle v,w\rangle=\|v+w\|^2-\|v-w\|^2+i\,\|v+iw\|^2-i\,\|v-iw\|^2.$$
+
+  (c) If $W$ is another inner product space over the same field and $T\colon V\to W$ is linear with $\|Tv\|=\|v\|$ for all $v\in V$, then $\langle Tv,Tw\rangle=\langle v,w\rangle$ for all $v,w\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Know inner products, linear in the first argument.
+- atom: lin.rail.length
+  capability: read
+  reason: Know the length of a vector.

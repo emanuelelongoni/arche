@@ -1,0 +1,20 @@
+id: ring.points.false-local-domain
+kind: refuted-claim
+cluster: ring-points
+status: draft
+title: Is a ring a domain if it is one near every point?
+gist: Many properties can be checked at each prime ideal separately, and having no zero divisors might be expected
+  to be one of them.
+body: Let $R$ be a commutative ring with $1\ne0$. If $R_P$ is a domain for every prime ideal $P$ of $R$, then $R$
+  is a domain.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.points.local-prime
+  capability: read
+  reason: Know the ring of fractions at a prime ideal.
+- atom: ring.forced.domain
+  capability: state
+  reason: Know what a domain is.

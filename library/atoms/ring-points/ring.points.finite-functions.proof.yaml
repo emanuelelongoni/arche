@@ -1,0 +1,60 @@
+id: ring.points.finite-functions.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: The function that is 1 at one point only
+gist: If some function of the ideal is not zero at x, the ideal contains the function that is 1 at x and 0 elsewhere.
+body: |-
+  *The argument*
+
+  For $x\in X$ let $e_x$ be the function with $e_x(x)=1$ that is $0$ at all other points.
+
+  *Step 1.* Each ideal $J$ of $K^X$ is $I(Y)$ for the set $Y$ of all points at which every function in $J$ is $0$. By definition $J\subseteq I(Y)$. If $x\notin Y$, there is $f\in J$ with $f(x)\ne0$, and $e_x=f(x)^{-1}e_xf\in J$. Now let $g\in I(Y)$. As $X$ is finite, $g=\sum_{x\notin Y}g(x)e_x$, and this lies in $J$.
+
+  *Step 2.* The set $Y$ consists of the points at which all functions in $I(Y)$ are $0$, and $Y\subseteq Z$ holds exactly if $I(Z)\subseteq I(Y)$. If $x\notin Y$, then $e_x\in I(Y)$ is not $0$ at $x$. This is the first claim, and so $I(Y)$ determines $Y$. If $Y\subseteq Z$, then $I(Z)\subseteq I(Y)$. If $I(Z)\subseteq I(Y)$, then every point at which all functions of $I(Y)$ are $0$ has the same property for $I(Z)$, so $Y\subseteq Z$.
+
+  *Step 3.* An ideal of $K^X$ is prime exactly if it is maximal and exactly if it is $I(\{x\})$ for a point $x$. The ideal $I(\{x\})$ is the kernel of the surjective homomorphism $K^X\to K$, $f\mapsto f(x)$. So it is maximal by [[ring.points.kernels]]. Maximal ideals are prime by [[ring.spec.maximal]]. Let $J=I(Y)$ be prime. Then $Y\ne\varnothing$, since $I(\varnothing)$ is the whole ring. If $Y$ had two different points $x$ and $y$, then $e_xe_y=0\in J$ but $e_x,e_y\notin J$. So $Y$ has exactly one point. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.finite-functions
+requires:
+- atom: ring.points.kernels
+  capability: apply
+  reason: The kernel of a surjective map to a field is maximal.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Maximal ideals are prime.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each ideal $J$ of $K^X$ is $I(Y)$ for the set $Y$ of all points at which every function in $J$ is $0$.
+  title: Every ideal is some I(Y)
+- id: s2
+  output: The set $Y$ consists of the points at which all functions in $I(Y)$ are $0$, and $Y\subseteq Z$ holds
+    exactly if $I(Z)\subseteq I(Y)$.
+  title: Different sets give different ideals
+- id: s3
+  output: An ideal of $K^X$ is prime exactly if it is maximal and exactly if it is $I(\{x\})$ for a point $x$.
+  title: Prime ideals
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is finite
+  used_in:
+  - s1
+- hypothesis: $K$ is a field
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Functions.lean
+  declaration: Arche.Lessons.First.W6Points.Functions.finite_functions
+  scope: 'Parts (a) and (b) for every field and every finite set, the empty set included, with the order statement
+    as an equivalence. The three steps are those of the prose: the functions e_x lie in the ideal and every g in
+    I(Y) is a finite sum of multiples of them, Y is recovered as the set of common zeros of I(Y), and a prime I(Y)
+    has exactly one point since e_x e_y = 0. That the kernel of a surjective map to a field is maximal and that
+    maximal ideals are prime is taken from Mathlib, as the prose cites both.'

@@ -1,0 +1,33 @@
+id: lin.volume.invertible
+kind: statement
+cluster: lin-volume
+status: draft
+title: When a square matrix can be inverted without dividing by zero
+gist: Over a commutative ring the determinant must be invertible, and then quotients of determinants solve every
+  system.
+body: |-
+  Let $R$ be a commutative ring, $n\ge1$, and let $A$ be an $n$ by $n$ matrix over $R$ with the columns $a_1,\ldots,a_n$.
+
+  (a) If $x$ and $b$ are columns of length $n$ with $Ax=b$, then for each $i$
+  $$\det A\cdot x_i=\det(a_1,\ldots,a_{i-1},b,a_{i+1},\ldots,a_n).$$
+
+  (b) $A$ has an inverse with entries in $R$ if and only if $\det A$ is invertible in $R$. In that case $A^{-1}=(\det A)^{-1}\operatorname{adj}(A)$.
+
+  (c) If $\det A$ is invertible, $Ax=b$ has exactly one solution for every $b$, and
+  $$x_i=\frac{\det(a_1,\ldots,a_{i-1},b,a_{i+1},\ldots,a_n)}{\det A}.$$
+  This is *Cramer's rule*.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a commutative ring.
+- atom: lin.exterior.adjugate
+  capability: read
+  reason: Know the adjugate matrix, which gives the inverse.
+relations:
+- relation: generalises
+  target: lin.pivot.unit
+  reason: Over a field every number except 0 is invertible, and this becomes the usual test.

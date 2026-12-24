@@ -1,0 +1,40 @@
+id: lin.nearest.false-complement.witness
+kind: witness
+cluster: lin-nearest
+status: draft
+title: A line that is its own perpendicular line
+gist: For the form of the hyperbola each axis is perpendicular to itself.
+body: |-
+  Let $K$ be any field, $V=K^2$ and $b(x,y)=x_1y_2+x_2y_1$. The Gram matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ is invertible, so $b$ is nondegenerate. Let $U$ be the line of $(1,0)$. A vector $(x_1,x_2)$ is perpendicular to $(1,0)$ exactly when $x_2=0$. So $U^\perp=U$, and $U+U^\perp=U$ is not all of $V$.
+
+  *Where the argument breaks*
+
+  The dimensions of $U$ and $U^\perp$ add up to $2$, as they should. But the two lines are the same line.
+
+  *What is true*
+
+  $V=U\oplus U^\perp$ holds exactly when $b$ is nondegenerate on $U$. For a real symmetric form with $b(v,v)>0$ for all $v\ne0$ this is so for every $U$, because a vector in $U\cap U^\perp$ is perpendicular to itself.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.nearest.false-complement
+requires:
+- atom: lin.nearest.false-complement
+  capability: read
+  reason: 'Know the claim that this example refutes: is a space the sum of a subspace and its perpendicular space?'
+- atom: lin.nearest.perp
+  capability: read
+  reason: Compare with the condition that is sufficient and necessary.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/SelfPerp.lean
+  declaration: Arche.Lessons.First.L2Nearest.SelfPerp.own_perpendicular
+  scope: 'Over every field, the form x₁y₂ + x₂y₁ on K²: it is symmetric, its Gram matrix is invertible, it is nondegenerate,
+    the line U of (1,0) is its own perpendicular space, U + U^⊥ = U is not K², and the two dimensions add up to
+    2. Also what is true: V = U ⊕ U^⊥ exactly when U ∩ U^⊥ = 0, for symmetric forms in finite dimension, taken from
+    lin.nearest.perp, and always for a real symmetric form with b(v,v) > 0 for v ≠ 0.'

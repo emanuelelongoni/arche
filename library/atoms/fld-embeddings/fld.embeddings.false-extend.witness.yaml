@@ -1,0 +1,42 @@
+id: fld.embeddings.false-extend.witness
+kind: witness
+cluster: fld-embeddings
+status: draft
+title: A square root that is asked to be negative
+gist: The automorphism that changes the sign of the square root of 2 would need a real number with a negative square.
+body: |-
+  *The fields*
+
+  Let $K=\mathbb Q$, $M=\mathbb Q(\sqrt2)$ and $L=\mathbb Q(\sqrt[4]2)$, all inside $\mathbb R$. Since $(\sqrt[4]2)^2=\sqrt2$, we have $M\subseteq L$. The map $\tau(p+q\sqrt2)=p-q\sqrt2$ with $p,q\in\mathbb Q$ is an automorphism of $M$.
+
+  *No extension*
+
+  Suppose that an automorphism $\sigma$ of $L$ extends $\tau$. Let $b=\sigma(\sqrt[4]2)\in L$. Then $b^2=\sigma(\sqrt2)=-\sqrt2<0$. But $b$ is a real number, so $b^2\ge0$. This is a contradiction. $\blacksquare$
+
+  *Where the argument breaks*
+
+  The minimal polynomial of $\sqrt[4]2$ over $M$ is $X^2-\sqrt2$, since $\sqrt[4]2\notin M$: otherwise $L=M$, and $\tau$ would be an automorphism of $L$, which we have just excluded. To extend $\tau$ to $L$ one has to choose a root of the carried polynomial $X^2+\sqrt2$ in the target, and $L$ contains none. The larger field $\mathbb Q(\sqrt[4]2,i)$ contains one, and there the automorphism does extend.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.embeddings.false-extend
+requires:
+- atom: fld.extensions.quadratic
+  capability: apply
+  reason: $\mathbb Q(\sqrt2)$ has the basis $1,\sqrt2$, so the change of sign is well defined.
+parts:
+- id: the-fields
+  title: The fields
+- id: no-extension
+  title: No extension
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/FalseExtend.lean
+  declaration: Arche.Lessons.First.W7Embeddings.FalseExtend.witness
+  scope: 'The negation of the claim, quantified over all fields K and finite extensions (in the lowest universe),
+    from ℚ ⊆ ℚ(√2) ⊆ ℚ(⁴√2) inside ℝ. The change of sign is built from the basis 1, √2 and shown to be an automorphism,
+    and an extension would give a real number with the square -√2. The part on where the argument breaks is included:
+    the minimal polynomial X² - √2 over M, no root of X² + √2 in L, a root in ℚ(⁴√2, i), and an automorphism of
+    that field that extends the change of sign, by the certified extension theorem.'

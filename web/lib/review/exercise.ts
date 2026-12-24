@@ -47,7 +47,8 @@ function written(page: string, name: string): Omit<Exercise, "id"> | null {
 }
 
 export function exercise(id: string): Exercise | null {
-  const [page, name] = id.split("/");
+  const [page, name, more] = id.split("/");
+  if (more !== undefined) return null;
   const problem = name === undefined ? loadAtom(id) : null;
   const found =
     name !== undefined

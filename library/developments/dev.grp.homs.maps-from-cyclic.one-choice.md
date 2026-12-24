@@ -12,9 +12,9 @@ assumes:
   - {atom: grp.foundations.order-of-element, capability: apply}
 ---
 
-One dial has $12$ marks, another has $18$. We want to couple them, so that whenever the first moves on by one mark, the second moves on by a fixed number $s$ of marks. Which $s$ can we take?
+One dial has $12$ marks, another has $18$. Both stand at $0$. We want to couple them, so that whenever the first moves on by one mark, the second moves on by a fixed number $s$ of marks. Which $s$ can we take?
 
-After $12$ steps the first dial is back where it was. The two dials should always show [matching positions][^dials], so the second must be back too. It has moved by $12s$ marks. So $12s$ has to be a multiple of $18$, and this means that $s$ is a multiple of $3$. There are six possibilities, $s = 0, 3, 6, 9, 12, 15$.
+After $12$ steps the first dial is back where it was. The two dials should always show [matching positions][^dials], so the second must be back too. It has moved by $12s$ marks. So $12s$ has to be a multiple of $18$, and this means that $s$ is a multiple of $3$. A full turn more or less in each step makes no difference, so $s$ counts modulo $18$. There are six possibilities, $s = 0, 3, 6, 9, 12, 15$.
 
 [^dials]: ![dials]
   The coupling with $s = 3$. The numbers inside the second dial are the marks of the first one that lead there. Each dark mark is reached from two of them.
@@ -51,7 +51,7 @@ This says that there is at most one homomorphism with given values on the genera
 
 For which $h$ is there a homomorphism that sends $a$ to $h$? Begin with the integers under addition, where the generator is $1$.
 
-There is nothing to fear. The rule $k \mapsto h^k$ is a homomorphism for every $h$, since $h^{k+l} = h^kh^l$. The integers never come back to $0$, and so no condition arises.
+The rule $k \mapsto h^k$ is a homomorphism for every $h$, since $h^{k+l} = h^kh^l$. The integers never come back to $0$, and so no condition arises.
 
 If the cyclic group is finite, with $n$ elements, then $a^n = e$. So we need $h^n = f(a^n) = e$. That is one condition, and we can see that it is necessary. Is it enough?
 
@@ -75,9 +75,9 @@ The rule respects products, because $a^ka^l = a^{k+l}$ goes to $h^{k+l} = h^kh^l
 There is a second way to see it, without names. The group $\mathbb{Z}/n$ is $\mathbb{Z}$ [wound up][^wind], with $n\mathbb{Z}$ laid on one point. We already have the homomorphism $k \mapsto h^k$ on all of $\mathbb{Z}$. It passes to the quotient exactly when it sends $n\mathbb{Z}$ to $e$. And for this it is enough that it sends $n$ to $e$, so that $h^n = e$.
 
 [^wind]: ![wind]
-  Above, the integers, for $n = 4$. Below, the four elements of $\mathbb{Z}/4$. The dark points fall together. A map on the line gives one on the circle if it does not tell them apart.
+  Above, the integers, for $n = 4$. Below, the four elements of $\mathbb{Z}/4$. The dark points fall together. A homomorphism on the line gives one on the circle if it does not tell them apart.
 
-The first proof checks that the rule is a map. The second starts from a map that nobody doubts, and asks what it must forget. The second way works also where a group is given by several generators and equations between them.
+The first proof checks that the rule is a map. The second starts from a map that nobody doubts, and asks which elements it must send to $e$. The second way works also where a group is given by several generators and equations between them.
 
 ## Counting
 
@@ -97,23 +97,23 @@ Prove this. For which $s$ is $ms$ a multiple of $n$?
 Write $m = dm'$ and $n = dn'$. Then $n$ divides $ms$ exactly when $n'$ divides $m's$. As $m'$ and $n'$ have no common factor, this is so exactly when $n'$ divides $s$. Among $0, 1, \dots, n - 1$ there are $d$ multiples of $n' = \frac{n}{d}$.
 :::
 
-The gcd does not care which number comes first. This is why we found six in both directions. The [images][^images] are the subgroups of $\mathbb{Z}/18$ whose size divides $12$.
+The gcd does not care which number comes first. This is why we found six in both directions. Apart from $\lbrace 0 \rbrace$ for $s = 0$, the [images][^images] have six, three or two elements.
 
 [^images]: ![images]
-  The images in $\mathbb{Z}/18$ of the couplings with $s = 3$, $s = 6$ and $s = 9$. They have six, three and two elements.
+  The images in $\mathbb{Z}/18$ of the couplings with $s = 3$, $s = 6$ and $s = 9$. For $s = 12$ and $s = 15$ one gets the same images as for $s = 6$ and $s = 3$.
 
 The target need not be abelian. The quaternion group $Q_8$ has the eight elements $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$.
 
+:::atom grp.homs.eg-c4-into-q8 | Eight maps into $Q_8$
+There are eight homomorphisms from a cyclic group of order $4$ to $Q_8$. Six are injective, and their images are the three cyclic subgroups of order $4$ of $Q_8$.
+:::
+
 :::pause
-How many homomorphisms are there from $\mathbb{Z}/4$ to $Q_8$? How many are injective, and how many different images do these have?
+Where do the numbers eight, six and three come from?
 +++
 We need the elements with $x^4 = 1$. These are all eight. The elements of order $4$ are $\pm i$, $\pm j$ and $\pm k$, so six homomorphisms are injective.
 
 The elements $i$ and $-i = i^3$ generate the same subgroup. So there are three images.
-:::
-
-:::atom grp.homs.eg-c4-into-q8 | Eight maps into $Q_8$
-There are eight homomorphisms from a cyclic group of order $4$ to $Q_8$. Six are injective, and their images are the three cyclic subgroups of order $4$ of $Q_8$.
 :::
 
 ## When there is only one
@@ -124,12 +124,12 @@ One homomorphism always exists, the one that sends everything to $e$. Sometimes 
 Let $f$ be a homomorphism, and let $a$ have finite order $n$. Then the order of $f(a)$ divides $n$. If $f$ is injective, it is $n$.
 :::
 
-This holds in any group, for only the powers of $a$ matter.
+For $f(a)^n = f(a^n) = e$. The group need not be cyclic.
 
 :::pause
-Let $G$ be a group with $25$ elements and $H$ a group with $24$. How many homomorphisms are there from $G$ to $H$? The group $G$ need not be cyclic.
+Let $G$ be a group with $25$ elements and $H$ a group with $24$. How many homomorphisms are there from $G$ to $H$? Use Lagrange's theorem: the order of an element divides the size of the group.
 +++
-Only one. Let $x$ be in $G$. By Lagrange's theorem the order of $x$ divides $25$, and so does the order of $f(x)$. The order of $f(x)$ also divides $24$. So it is $1$, and $f(x) = e$.
+Only one. Let $x$ be in $G$. The order of $x$ divides $25$, and so does the order of $f(x)$. The order of $f(x)$ also divides $24$. So it is $1$, and $f(x) = e$.
 :::
 
 We did not have to know anything about the two groups except their sizes.
@@ -141,10 +141,10 @@ Let $V = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$. It is 
 *If $x^2 = e$ and $y^2 = e$ in $H$, there is a homomorphism from $V$ to $H$ that sends $a$ to $x$ and $b$ to $y$.* This is false.
 
 :::atom grp.homs.false-two-generators-free-choice.witness | Each fits, but not both
-In $S_3$ take $x = (1\,2)$ and $y = (1\,3)$. Then $x^2 = y^2 = e$. But $ab$ has order $2$, while $xy = (1\,3\,2)$ has order $3$. So there is no homomorphism that sends $a$ to $x$ and $b$ to $y$.
+In $S_3$ take $x = (1\,2)$ and $y = (1\,3)$. Then $x^2 = y^2 = e$. But $ab$ has order $2$, while $xy = (1\,3\,2)$, read from right to left, has order $3$. So there is no homomorphism that sends $a$ to $x$ and $b$ to $y$.
 :::
 
-In $V$ [two ways lead to the same element][^square], first $a$ and then $b$, or the other way round. A homomorphism has to respect this too.
+In $V$ [two ways lead to the same element][^square], $ab$ and $ba$. A homomorphism has to respect this too.
 
 [^square]: ![square]
   On the left, the two ways from $e$ to $ab$ in $V$. On the right, the same steps in $S_3$ with $x$ and $y$. They end at different elements.
@@ -152,9 +152,9 @@ In $V$ [two ways lead to the same element][^square], first $a$ and then $b$, or 
 :::pause
 Show that $x^2 = y^2 = e$ and $xy = yx$ together are enough.
 +++
-Each element of $V$ is $a^ib^j$, where $i$ and $j$ only matter modulo $2$. Send it to $x^iy^j$. This makes sense, because $x^2 = y^2 = e$. And
+Each element of $V$ is $a^mb^n$, where $m$ and $n$ only matter modulo $2$. Send it to $x^my^n$. This makes sense, because $x^2 = y^2 = e$. And
 
-$$x^iy^j \cdot x^ky^l = x^{i+k}y^{j+l},$$
+$$x^my^n \cdot x^py^q = x^{m+p}y^{n+q},$$
 
 because $x$ and $y$ commute. The same rule holds in $V$. So products go to products.
 :::
@@ -165,14 +165,14 @@ There are exactly four homomorphisms from $V$ to $Q_8$. Each sends $a$ and $b$ t
 
 For $1$ and $-1$ are the only elements of $Q_8$ with $x^2 = 1$, and they commute. So each of the $2 \cdot 2$ choices is allowed.
 
-For a cyclic group there is one generator, and one equation $a^n = e$ from which all others follow. Here three equations are needed, $a^2 = e$, $b^2 = e$ and $ab = ba$. In general, more equations between the generators mean more conditions on their images.
+For a finite cyclic group there is one generator, and one equation $a^n = e$ from which all others follow. Here three equations are needed, $a^2 = e$, $b^2 = e$ and $ab = ba$. In general each equation between the generators is a condition on their images.
 
 ## What to take with you
 
 - A homomorphism is known by its values on generators. Whether it exists is another question. Do not mix the two up.
 - To define a map on names, check that two names of the same thing give the same value. Or start from a group where names are unique, and see what is sent to $e$.
 - To count homomorphisms out of $\mathbb{Z}/n$, count the solutions of $x^n = e$ in the target.
-- To show that there is only the trivial homomorphism, compare orders. They must divide on both sides.
+- To show that there is only the trivial homomorphism, compare orders. The order of $f(x)$ divides the order of $x$ and the size of the target.
 
 ## Problems
 

@@ -41,11 +41,13 @@ Let $f \colon G \to H$ be a homomorphism. Then $f(e) = e$, $f(a^{-1}) = f(a)^{-1
 :::
 
 :::pause
-Show the first two.
+Show the first two. How do the powers follow?
 +++
 From $ee = e$ we get $f(e)f(e) = f(e)$. In the group $H$ one can cancel $f(e)$, and $f(e) = e$ is left.
 
 Then $f(a)f(a^{-1}) = f(aa^{-1}) = f(e) = e$. So $f(a^{-1})$ is the inverse of $f(a)$.
+
+For positive $k$ apply $f(ab) = f(a)f(b)$ again and again to $a \cdots a$. For negative $k$ do the same with $a^{-1}$.
 :::
 
 And if the names can be replaced in one direction, can they be replaced back?
@@ -71,7 +73,7 @@ A symmetry of the triangle moves the three corners. If we [number the corners][^
 [^triangle]: ![triangle]
   The dashed line is the axis of a reflection. It leaves the corner $1$ where it is and exchanges $2$ and $3$.
 
-Do different symmetries give different permutations? If two symmetries move the corners in the same way, then they move every point of the triangle in the same way. So they do. Six different permutations are all there are.
+Do different symmetries give different permutations? If two symmetries move the corners in the same way, then they move every point of the triangle in the same way. So different symmetries give different permutations. Six different permutations are all there are.
 
 :::atom grp.homs.d3-is-s3 | The triangle
 Sending each symmetry of an equilateral triangle to the permutation of its corners is an isomorphism from the group $D_3$ of these symmetries to $S_3$.
@@ -83,6 +85,8 @@ For $n \ge 4$, the $2n$ symmetries of a regular $n$-gon still give different per
 Now the matrices. Three things are needed that they permute. Which three?
 +++
 A matrix moves vectors. There are four vectors with entries $0$ and $1$. The zero vector always stays, and an invertible matrix sends no other vector to it. So it [permutes the three others][^vectors].
+
+The product $AB$ moves a vector first by $B$ and then by $A$. So products of matrices go to products of permutations.
 :::
 
 [^vectors]: ![vectors]
@@ -109,9 +113,9 @@ Let $f \colon G \to H$ be an isomorphism.
 
 - $G$ and $H$ have the same number of elements.
 - $a$ and $f(a)$ have the same order. So for each $n$ there are as many elements of order $n$ in $G$ as in $H$.
-- If one of the groups is abelian, so is the other. If one is cyclic, so is the other.
+- If one of the groups is abelian, so is the other. If one is *cyclic*, so that all its elements are powers of one of them, so is the other.
 - $f$ sends the centre of $G$, the elements that commute with all others, onto the centre of $H$.
-- $f$ sends subgroups to subgroups of the same size, and normal ones to normal ones.
+- $f$ sends subgroups to subgroups of the same size, and *normal* ones, those with $gNg^{-1} = N$ for all $g$, to normal ones.
 - $f$ sends the squares of $G$ onto the squares of $H$.
 :::
 
@@ -140,16 +144,18 @@ In $V$ we have $a^2 = b^2 = e$ and $ab = ba$.
 [^orders]: ![orders]
   Each column is a group, and each dot an element, sorted by its order. An isomorphism would have to match the dots row by row.
 
-The groups $\mathbb{Z}$ and $\mathbb{Q}$ have equally many elements, both are abelian, and in both only $0$ has finite order. But $1$ generates $\mathbb{Z}$, while no $q$ generates $\mathbb{Q}$, since $\frac{q}{2}$ is not a multiple of a $q \neq 0$.
+The groups $\mathbb{Z}$ and $\mathbb{Q}$, with addition, are both infinite and abelian, and in both only $0$ has finite order. But $\mathbb{Z}$ consists of the multiples of $1$, while $\mathbb{Q}$ does not consist of the multiples of any $q$. If $q \neq 0$, then $\frac{q}{2}$ is not among them, and $q = 0$ has no multiple but $0$.
 
-:::pause
-We have used that $f$ is a bijection. Let $f$ be only a homomorphism from $G$ to $H$. Must $f(z)$ commute with all elements of $H$ if $z$ commutes with all elements of $G$? Try a small subgroup $G$ of $S_3$.
-+++
-No. It commutes with all $f(g)$, and there may be other elements in $H$.
-:::
+We have used that $f$ is a bijection. *A homomorphism sends the centre of $G$ into the centre of $H$.* This is false.
 
 :::atom grp.homs.false-hom-carries-centre.witness | Too few partners
 Let $G = \lbrace e, (1\,2) \rbrace$, and let $f$ send each element of $G$ to itself in $S_3$. In $G$ the element $(1\,2)$ commutes with everything. In $S_3$ it does not commute with $(1\,3)$.
+:::
+
+:::pause
+Let $z$ commute with all elements of $G$. With which elements of $H$ does $f(z)$ commute for certain? What must one ask of $f$ to get all of them?
++++
+From $zg = gz$ we get $f(z)f(g) = f(g)f(z)$. So $f(z)$ commutes with every $f(g)$. If $f$ reaches every element of $H$, these are all.
 :::
 
 ## A list is not a map
@@ -162,7 +168,7 @@ One difference shows that two groups are not isomorphic. Does agreement show tha
 In $\mathbb{Z}/5$ the four elements other than $0$ all have order $5$. Let $f$ exchange $1$ and $2$ and leave the others. Then $f$ keeps all orders. But $f(1 + 1) = f(2) = 1$, and $f(1) + f(1) = 2 + 2 = 4$.
 :::
 
-The order is a property of one element. A homomorphism must fit for every two of them. In this example the two groups are of course isomorphic, only not by $f$. There are also groups that agree in the number of elements of each order, and are not isomorphic at all. You will find some in the last problem. So to show $G \cong H$, one has to give a map.
+The order is a property of one element. A homomorphism must fit for every two of them. In this example the two groups are of course isomorphic, only not by $f$. There are also groups that agree in the number of elements of each order, and are not isomorphic at all. You will find some in the last problem. So agreement in a list is not enough. A map settles it.
 
 ## Carrying a group along
 
@@ -213,12 +219,12 @@ No. We have $(-1)^2 = 1$, so $-1$ has order $2$. In the additive group $x + x = 
 
 - To show that two groups are the same, give a map. Look for something with the right number of parts that the group moves.
 - To show that they are not, find one difference that can be said with the multiplication alone.
-- A property is kept because its equation is kept, and because nothing in $H$ is missed. Ask of a mere homomorphism which of the two is lacking.
+- A homomorphism keeps equations. To keep the order of elements it must also be injective, and to send the centre into the centre it must miss nothing in $H$. Ask each time which of these you use.
 - If an operation looks strange, look for a renaming that makes it familiar. Then all laws come for free.
 
 ## Problems
 
-$C_n$ stands for a cyclic group with $n$ elements, as $\mathbb{Z}/n$ under addition, and $V_4$ for the group $V$ from above.
+$C_n$ stands for a cyclic group with $n$ elements, as $\mathbb{Z}/n$ under addition, and $V_4$ for the group $V$ from above. In $D_3$ let $r$ be a rotation by a third of a full turn and $s$ a reflection. The group $Q_8$ has the elements $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$.
 
 ::problem x.grp.homs.isomorphisms.04
 

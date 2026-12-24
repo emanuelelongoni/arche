@@ -1,0 +1,27 @@
+id: ring.points.primes
+kind: statement
+cluster: ring-points
+status: draft
+title: The prime ideals of a ring of fractions
+gist: The prime ideals that survive are those that contain no denominator.
+body: |-
+  Let $R$ be a commutative ring with $1$, $S\subseteq R$ a multiplicative set and $j:R\to S^{-1}R$, $j(a)=\frac a1$. For an ideal $I$ of $R$ let $S^{-1}I=\{\frac as:a\in I,\ s\in S\}$.
+
+  (a) Each $S^{-1}I$ is an ideal of $S^{-1}R$, and each ideal $J$ of $S^{-1}R$ is $S^{-1}I$ for $I=j^{-1}(J)$.
+
+  (b) $Q\mapsto j^{-1}(Q)$ is a bijection from the prime ideals of $S^{-1}R$ to the prime ideals $P$ of $R$ with $P\cap S=\varnothing$. The inverse map is $P\mapsto S^{-1}P$. Both maps respect inclusions.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: state
+  reason: Know prime ideals.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Compute in a ring of fractions.
+relations:
+- relation: same-idea-as
+  target: ring.points.finite-functions
+  reason: Making a function invertible removes the points at which it is zero.

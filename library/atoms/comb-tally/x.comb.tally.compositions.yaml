@@ -1,0 +1,28 @@
+id: x.comb.tally.compositions
+kind: problem
+cluster: comb-tally
+status: draft
+title: Writing a number as a sum, in every order
+gist: Ordered sums of positive whole numbers with a given total are to be counted, and also their terms.
+body: |-
+  Let $n\ge1$. The number $3$ can be written as a sum of positive whole numbers in four ways if the order of the terms counts: $3$, $2+1$, $1+2$, $1+1+1$. A sum may consist of a single term.
+
+  (a) In how many ways can $n$ be written like this?
+
+  (b) How many terms do all these sums have together? For $n=3$ there are $1+2+2+3=8$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: Matching two collections, or a collection with itself, replaces a list.
+exercises:
+- atom: comb.tally.number
+  capability: apply
+- atom: comb.tally.maps
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

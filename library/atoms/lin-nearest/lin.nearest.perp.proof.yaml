@@ -1,0 +1,54 @@
+id: lin.nearest.perp.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: One table read by rows and by columns
+gist: Testing all vectors against the subspace and testing the subspace against all vectors use the same table.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\dim U+\dim U^\perp=\dim V+\dim(U\cap V^\perp)$. Choose a basis $u_1,\ldots,u_k$ of $U$ and a basis $e_1,\ldots,e_n$ of $V$, and let $M$ be the $k$ by $n$ matrix with the entries $b(u_i,e_j)$. A vector $v=\sum y_je_j$ lies in $U^\perp$ exactly when $b(u_i,v)=0$ for all $i$, that is, when $My=0$. So $\dim U^\perp=n-\operatorname{rank}M$. A vector $u=\sum x_iu_i$ of $U$ lies in $V^\perp$ exactly when $b(u,e_j)=0$ for all $j$, that is, when $M^{\mathsf T}x=0$. So $\dim(U\cap V^\perp)=k-\operatorname{rank}M^{\mathsf T}$. The two ranks are equal. Subtract the second equation from the first.
+
+  *Step 2.* If $b$ is nondegenerate, then $\dim U+\dim U^\perp=\dim V$ and $(U^\perp)^\perp=U$. The first equation is step 1 with $V^\perp=\{0\}$. Every $u\in U$ is perpendicular to all of $U^\perp$, so $U\subseteq(U^\perp)^\perp$. The first equation, used for $U$ and for $U^\perp$, shows that both spaces have the same dimension.
+
+  *Step 3.* We have $V=U\oplus U^\perp$ exactly when $U\cap U^\perp=\{0\}$. In a direct sum the two parts have only $0$ in common. Conversely let $U\cap U^\perp=\{0\}$. Since $U\cap V^\perp$ lies in $U\cap U^\perp$, it is $\{0\}$ as well. So $\dim U+\dim U^\perp=\dim V$ by step 1, and a sum of two subspaces with this property that have only $0$ in common is all of $V$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.nearest.perp
+requires:
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Compare the ranks of a matrix and its transpose.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Count the dimension of a kernel.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Compare the dimension of a sum with the dimensions of its parts.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\dim U+\dim U^\perp=\dim V+\dim(U\cap V^\perp)$.
+  title: The formula for the dimensions
+- id: s2
+  output: If $b$ is nondegenerate, then $\dim U+\dim U^\perp=\dim V$ and $(U^\perp)^\perp=U$.
+  title: The nondegenerate case
+  after:
+  - s1
+- id: s3
+  output: We have $V=U\oplus U^\perp$ exactly when $U\cap U^\perp=\{0\}$.
+  title: When the two spaces fill everything
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Forms.lean
+  declaration: Arche.Lessons.First.L2Nearest.Forms.perpendicular
+  scope: 'Parts (a), (b) and (c) for a symmetric or alternating form on a space of finite dimension over any field.
+    The proof follows the three steps, with the table M of the values b(u_i, e_j): the space perpendicular to U
+    is the kernel of M in coordinates, and the part of U perpendicular to everything is the kernel of the transpose.
+    Rank and nullity, the equality of row rank and column rank, and the formula for the dimension of a sum are taken
+    from Mathlib.'

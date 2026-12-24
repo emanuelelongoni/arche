@@ -555,3 +555,84 @@ with Fig("sift", 142) as f:
     f.text(169, 78, "_x_ = _hk_"); f.text(169, 104, "_k_ = _h_⁻¹_x_")
     f.text(42, 47, "_H_ ≤ _L_"); f.arrow(66, 43, 110, 43, 0, cut=(4, 4))
 print(len(list(HERE.glob("*.svg"))), "figures")
+
+# A film: a picture and a sound at each moment. Its two tracks are read off above and below.
+with Fig("film", 178) as f:
+    f.box(24, 66, 196, 60, "wash", 10)
+    moments = [46, 84, 122, 160, 198]
+    pictures, sounds = [0, 1, 2, 1, 0], [6, 13, 9, 15, 4]
+    for x, pic, snd in zip(moments, pictures, sounds):
+        for y in (14, 74):
+            f.box(x - 15, y, 30, 24, "l", r=3)
+            f.dot(x - 8 + 8 * pic, y + 12, KIND[pic], 3.6)
+        for y in (112, 148):
+            f.line(x, y - snd / 2, x, y + snd / 2)
+    f.arrow(122, 66, 122, 40, 0, cut=(2, 2))
+    f.arrow(122, 126, 122, 140, 0, cut=(2, 1), head=3.4)
+    f.text(236, 30, "_a_"); f.text(236, 100, "_u_"); f.text(236, 152, "_b_")
+    f.text(134, 57, "_p_", "start", 12); f.text(134, 137, "_q_", "start", 12)
+    f.text(122, 174, "time _S_")
+
+# A clock that shows 3, and the hours from 0 to 47 that it cannot tell apart.
+with Fig("clockface", 150) as f:
+    cx, cy, R = 62, 66, 46
+    f.raw(f'<circle class="wash" cx="{cx}" cy="{cy}" r="{R}"/>')
+    for k in range(12):
+        a = math.radians(30 * k)
+        f.dot(cx + (R - 7) * math.sin(a), cy - (R - 7) * math.cos(a), "a" if k == 3 else "h", 4.2 if k == 3 else 2)
+    f.arrow(cx, cy, cx + R - 13, cy, 0, cut=(0, 0))
+    for row in range(4):
+        for k in range(12):
+            f.dot(136 + 9.4 * k, 24 + 28 * row, "a" if k == 3 else "h", 4.2 if k == 3 else 1.8)
+        f.text(136 + 9.4 * 3, 15 + 28 * row, str(12 * row + 3), size=11)
+    f.text(62, 138, "what it shows"); f.text(188, 138, "what it may mean")
+
+# Seven weeks. The first row is one choice of a day from each column, the ringed days are another.
+with Fig("weekdays", 176) as f:
+    for k in range(7):
+        f.box(23 + 31 * k, 8, 24, 142, r=12)
+    assert sorted(8 * j % 7 for j in range(7)) == list(range(7))
+    for d in range(49):
+        x, y = 35 + 31 * (d % 7), 22 + 19 * (d // 7)
+        if d % 8 == 0:
+            f.raw(f'<circle class="l" cx="{x}" cy="{y}" r="8.6"/>')
+        f.text(x, y + 4, str(d), size=11 if d > 6 else 12.5)
+        if d < 7:
+            f.dot(x, y + 7, "a", 1.8)
+    f.text(128, 170, "one column for each day of the week")
+
+# The three proofs of the tower law, for 6Z < 2Z < Z: names, then a map, then a number.
+with Fig("forget", 190) as f:
+    for j, a in enumerate((0, 1)):
+        f.box(18 + 42 * j, 10, 36, 82, r=14)
+        f.box(118 + 34 * j, 10, 26, 82, r=13)
+        for i, h in enumerate((0, 2, 4)):
+            f.text(36 + 42 * j, 30 + 24 * i, f"{a}+{h}", size=12.5)
+            f.dot(131 + 34 * j, 26 + 24 * i, KIND[j])
+        f.line(131 + 34 * j, 96, 131 + 34 * j, 118)
+        f.dot(131 + 34 * j, 124, KIND[j])
+    f.text(224, 58, "6 = 2 · 3")
+    f.arrow(60, 134, 128, 134, -14, cut=(2, 6)); f.arrow(170, 134, 224, 74, -22, cut=(2, 8))
+    f.text(57, 112, "a list"); f.text(148, 156, "a map"); f.text(224, 40, "a number")
+    f.text(76, 162, "forget"); f.text(76, 177, "the names")
+    f.text(216, 128, "forget"); f.text(216, 143, "who goes where", size=11)
+
+# Two products of a set with two and a set with three elements, and the arrow between them; and the sum.
+with Fig("turned", 172) as f:
+    f.box(14, 22, 100, 66, r=16)
+    for i in range(3):
+        for j in range(2):
+            f.dot(38 + 26 * i, 42 + 26 * j, KIND[i])
+    f.arrow(64, 92, 64, 124, 0, cut=(2, 4))
+    f.text(76, 112, "_p_", "start", 12)
+    for i in range(3):
+        f.dot(38 + 26 * i, 132, KIND[i])
+    f.box(142, 22, 100, 66, r=16)
+    for i in range(3):
+        f.dot(166 + 26 * i, 42, KIND[i]); f.dot(166 + 26 * i, 132, KIND[i])
+    for i in range(2):
+        f.dot(179 + 26 * i, 68, "l")
+    f.arrow(192, 128, 192, 94, 0, cut=(2, 4))
+    f.text(204, 114, "_i_", "start", 12)
+    f.text(64, 14, "3 · 2 points"); f.text(192, 14, "3 + 2 points")
+    f.text(64, 158, "the product"); f.text(192, 158, "the sum")

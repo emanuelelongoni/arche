@@ -1,0 +1,42 @@
+id: nt.division.exponent
+kind: definition
+cluster: nt-division
+status: draft
+title: The exponent of a prime in a number
+gist: The exponent counts how often a prime can be divided out, and it can be negative for a fraction.
+body: |-
+  Let $p$ be a prime number and $n\ne0$ an integer. The *exponent of $p$ in $n$*, written $v_p(n)$, is the greatest integer $e\ge0$ with $p^e\mid n$. There is a greatest one, because $p^e\mid n$ implies $p^e\le|n|$. In other words, $n=p^en'$ with an integer $n'$ that is not divisible by $p$. The function $v_p$ is also called the *$p$-adic valuation*.
+
+  *Fractions*
+
+  For a rational number $r=\frac ab\ne0$ with integers $a,b$ put $v_p(r)=v_p(a)-v_p(b)$. If $\frac ab=\frac{a'}{b'}$, then $ab'=a'b$, and by the rule for products in [[nt.division.exponents]] both fractions give the same number.
+
+  *Zero*
+
+  Every power of $p$ divides $0$. We therefore put $v_p(0)=\infty$, with the conventions that $\infty$ is greater than every integer and that $\infty+e=\infty$.
+
+  *Examples*
+
+  We have $v_2(24)=3$, $v_3(24)=1$ and $v_5(24)=0$. For a fraction, $v_2(\frac{3}{8})=-3$. The number $v_p(n)$ says how many times $p$ occurs among the prime factors of $n$. It is also the number of zeros at the end of $n$ when $n$ is written with the digits $0,\ldots,p-1$ and places worth $1,p,p^2,\ldots$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: The exponent is found by testing which powers of the prime are divisors.
+relations:
+- relation: illuminates
+  target: nt.division.exponents
+  reason: The rule for products there makes the exponent of a fraction independent of how the fraction is written.
+- relation: illuminates
+  target: nt.padic.absolute-value
+  reason: There the exponent is turned into a size, which is small when the exponent is large.
+parts:
+- id: fractions
+  title: Fractions
+- id: zero
+  title: Zero
+- id: examples
+  title: Examples

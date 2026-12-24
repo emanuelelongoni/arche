@@ -1276,8 +1276,11 @@ export class PlantEngine {
         }
         if (near < 1 && !scene.tall) {
           const l = this.label(`name${i}`, "word--inquiry word--brief", () => `<b>${c.title}</b>`);
-          // A line is taller than its letters, so that names one above the other may come this near.
-          put(`name${i}`, l, ...middle(l), a2 * (1 - near), false, 8);
+          // A line is taller than its letters, so that names one above the other may come near. In a garden of many
+          // trees the crowns are small and close: then fewer names stand, each clear of the next and whole.
+          const [x, y] = middle(l);
+          const many = scene.trees.length > 8;
+          put(`name${i}`, l, x, y, many && (x < 4 || x + l.w > this.W - 4) ? 0 : a2 * (1 - near), false, many ? 2 : 8);
         }
       });
       scene.trees.forEach((t, i) => {

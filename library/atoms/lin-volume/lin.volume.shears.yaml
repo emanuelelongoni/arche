@@ -1,0 +1,33 @@
+id: lin.volume.shears
+kind: statement
+cluster: lin-volume
+status: draft
+title: Sliding and stretching already determine volume
+gist: Two rules that anyone accepts for a volume force it to be additive, and to be a multiple of the determinant.
+body: |-
+  Let $K$ be a field, let $V$ be a vector space over $K$ with a basis $b_1,\ldots,b_n$, $n\ge1$, and let $D\colon V^n\to K$ be any map with the following two properties.
+
+  (a) *Stretching*: $D(v_1,\ldots,cv_i,\ldots,v_n)=c\,D(v_1,\ldots,v_i,\ldots,v_n)$ for every place $i$ and every $c\in K$.
+
+  (b) *Sliding*: $D(v_1,\ldots,v_n)$ does not change when a multiple $cv_j$ of one argument is added to another argument $v_i$, $i\ne j$.
+
+  Then $D$ is a volume. For $v_1,\ldots,v_n\in V$ let $X$ be the matrix whose column $j$ consists of the coordinates of $v_j$ in the basis $b$. Then
+  $$D(v_1,\ldots,v_n)=\det X\cdot D(b_1,\ldots,b_n).$$
+
+  It is not assumed that $D$ is additive in any argument. This follows.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.volume
+  capability: read
+  reason: Know volumes, since the conclusion is that the function is one.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant of the matrix of coordinates.
+relations:
+- relation: generalises
+  target: lin.pivot.adjust
+  reason: There the determinant is seen to be unchanged by a slide, and here this property nearly characterises
+    it.

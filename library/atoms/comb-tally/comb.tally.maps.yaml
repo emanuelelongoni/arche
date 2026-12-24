@@ -1,0 +1,22 @@
+id: comb.tally.maps
+kind: statement
+cluster: comb-tally
+status: draft
+title: How many words, arrangements and subsets there are
+gist: The number of possibilities at each step may be known even if the possibilities themselves change.
+body: |-
+  Let $X$ be a set with $n$ elements, and let $k\ge0$.
+
+  (a) There are $n^k$ words of length $k$ with letters in $X$, where $0^0=1$.
+
+  (b) There are $n^{\underline k}$ arrangements of $k$ elements of $X$. In particular there are $n!$ permutations of $X$.
+
+  (c) $X$ has $2^n$ subsets.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.words
+  capability: read
+  reason: It says what words, arrangements and falling products are.

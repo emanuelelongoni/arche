@@ -1,0 +1,37 @@
+id: comb.walks.false-bijective.witness
+kind: witness
+cluster: comb-walks
+status: draft
+title: Two points without a line
+gist: A homomorphism may add edges.
+body: |-
+  Let $G$ have two vertices and no edge, and let $H$ have two vertices and the edge between them. Every map from $G$ to $H$ is a homomorphism, because $G$ has no neighbours that must be respected. A bijective one is not an isomorphism, since its inverse sends neighbours to vertices that are not neighbours.
+
+  *What is true*
+
+  A bijective homomorphism $f$ sends different edges to different edges. So $H$ has at least as many edges as $G$. If the numbers are equal, every edge of $H$ is the image of an edge of $G$, and $f$ is an isomorphism. In particular, since graphs are finite here, every bijective homomorphism from a graph to itself is an isomorphism.
+
+  *Compare, if you know groups*
+
+  For groups the inverse of a bijective homomorphism is a homomorphism, because a product is the value of an operation. An edge is not a value but a condition, and the condition can hold in $H$ and fail in $G$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.walks.false-bijective
+requires:
+- atom: comb.walks.maps
+  capability: apply
+  reason: A homomorphism has to preserve edges and may create new ones.
+parts:
+- id: what-is-true
+  title: What is true
+- id: compare-if-you-know-groups
+  title: Compare, if you know groups
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Bijective.lean
+  declaration: Arche.Lessons.First.W9Graphs.Bijective.false_bijective
+  scope: 'The claim is refuted by the two graphs with two vertices, and all of "What is true" is proved for finite
+    graphs by following the edges: at least as many edges in H, an isomorphism if the numbers are equal, and in
+    particular for a graph and itself. The remark on groups is the separate theorem group_inverse; vector spaces,
+    mentioned only in the claim, are not treated.'

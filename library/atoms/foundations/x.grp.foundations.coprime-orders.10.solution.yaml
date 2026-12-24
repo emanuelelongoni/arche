@@ -3,13 +3,13 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  **Answer.** (a) $a = 5$, $b = 3$ in $\mathbb{Z}/30$. (b) $a = (1, 0)$, $b = (0, 1)$ in the group of pairs $\mathbb{Z}/6 \times \mathbb{Z}/10$ of Exercise 9(e). (c) None. (d) None.
+  **Answer.** (a) $a = 5$, $b = 3$ in $\mathbb{Z}/30$. (b) $a = (1, 0)$, $b = (0, 1)$ in the group of pairs $\mathbb{Z}/6 \times \mathbb{Z}/10$ , added entry by entry. (c) None. (d) None.
 
   (a) $|5| = 30/5 = 6$, $|3| = 30/3 = 10$, and $5 + 3 = 8$ has order $30 / \gcd(30, 8) = 15$.
 
-  (b) $(1, 0)$ has order $6$, $(0, 1)$ has order $10$, and their sum $(1, 1)$ has order $\operatorname{lcm}(6, 10) = 30$ by Exercise 9(e). Here the multiples of $a$ are the pairs $(x, 0)$ and the multiples of $b$ the pairs $(0, y)$; they share only $(0, 0)$, so $c = 1$ while $d = \gcd(6, 10) = 2$.
+  (b) $(1, 0)$ has order $6$, $(0, 1)$ has order $10$, and their sum $(1, 1)$ has order $30$: the pair $(k, k)$ is $(0, 0)$ exactly when $6$ and $10$ divide $k$. Here only $(0, 0)$ is both a multiple of $a$ and a multiple of $b$.
 
-  (c) By parts 1 and 2 of [[grp.foundations.order-of-commuting-product]], $|ab|$ divides $\operatorname{lcm}(6, 10) = 30$ and is a multiple of $30 / 2 = 15$. So $|ab|$ is $15$ or $30$, never $6$.
+  (c) By [[grp.foundations.order-of-commuting-product]], $|ab|$ divides $\operatorname{lcm}(6, 10) = 30$ and is a multiple of $30 / 2 = 15$. So $|ab|$ is $15$ or $30$, never $6$.
 
   (d) Let $a, b$ lie in a cyclic group $Z$. Then $a^3$ and $b^5$ are elements of order $2$ of $Z$. A finite cyclic group has at most $\varphi(2) = 1$ element of order $2$ ([[grp.foundations.elements-of-order-d-in-cyclic]]), and an infinite cyclic group has no element of finite order other than $e$, so it cannot contain $a$; hence $Z$ is finite and $a^3 = b^5 = z$ with $z^2 = e$. Then $(ab)^{15} = a^{15} b^{15} = (a^3)^5 (b^5)^3 = z^5 z^3 = z^8 = e$, so $|ab|$ divides $15$; with (c), $|ab| = 15$.
 source:

@@ -1,0 +1,78 @@
+id: x.geo.affine.trapezium.solution
+kind: solution
+cluster: geo-affine
+status: draft
+title: Two homotheties with the same effect on a midpoint
+gist: Both crossing points are centres of maps that send one side to the other, and such maps send midpoints to
+  midpoints.
+body: |-
+  *The answer*
+
+  (a) $T$ is the centre of the homothety with the ratio $k$ that sends $A$ to $D$ and $B$ to $C$. $S$ is the centre of the homothety with the ratio $-k$ that sends $A$ to $C$ and $B$ to $D$. (b) Both homotheties send $M$ to $N$, so both centres are on the line $MN$.
+
+  *The argument*
+
+  *Step 1.* The maps $f(P)=D+k(P-A)$ and $g(P)=C-k(P-A)$ satisfy $f(A)=D$, $f(B)=C$, $g(A)=C$, $g(B)=D$, and each of them has exactly one fixed point. The four values follow from $C-D=k(B-A)$. The maps are affine with the linear parts $v\mapsto kv$ and $v\mapsto-kv$. Since $k\ne1$ and $-k\ne1$, only the vector $0$ is fixed by these linear parts. By [[geo.affine.fixed]] each map has exactly one fixed point. Call them $T$ for $f$ and $S$ for $g$.
+
+  *Step 2.* The lines $AD$ and $BC$ have only the point $T$ in common, and the lines $AC$ and $BD$ only the point $S$. From $f(T)=T$ and $f(A)=D$ we get $D-T=k(A-T)$. So $T$ is on the line $AD$: if $T=A$, this is clear, and otherwise $D$ is on the line $TA$. In the same way $C-T=k(B-T)$ shows that $T$ is on $BC$. The lines $AD$ and $BC$ are different, since $A,B,D$ are not on one line. So they have no second common point. For $g$ we have $C-S=-k(A-S)$ and $D-S=-k(B-S)$, and the argument is the same: $AC$ and $BD$ are different, because $A$ is not on $BD$.
+
+  *Step 3.* The four points lie on one line. Affine maps respect averages, so $f(M)$ and $g(M)$ are both the midpoint of $C$ and $D$, which is $N$. So $N-T=k(M-T)$ and $N-S=-k(M-S)$. If $M=N$, then $M$ would be a fixed point of $f$, so $M=T$ would be on $AD$. But $M$ is on $AB$, and $AB$ and $AD$ have only $A$ in common. So $M=A$, and then $A=B$, which is false. So $M\ne N$. The first equation can be written as $T=\frac1{1-k}N-\frac k{1-k}M$, which shows that $T$ is an average of $M$ and $N$, and so it is on the line $MN$. In the same way $S=\frac1{1+k}N+\frac k{1+k}M$ is on it. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.affine.trapezium
+requires:
+- atom: geo.affine.fixed
+  capability: apply
+  reason: Each of the two maps has exactly one fixed point.
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: The maps send the midpoint of A and B to the midpoint of the images.
+- atom: geo.affine.map
+  capability: recognise
+  reason: The two maps multiply every shift by one number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The maps $f(P)=D+k(P-A)$ and $g(P)=C-k(P-A)$ satisfy $f(A)=D$, $f(B)=C$, $g(A)=C$, $g(B)=D$, and each
+    of them has exactly one fixed point.
+  title: Two maps and their centres
+- id: s2
+  output: The lines $AD$ and $BC$ have only the point $T$ in common, and the lines $AC$ and $BD$ only the point
+    $S$.
+  title: The centres are the crossing points
+  after:
+  - s1
+- id: s3
+  output: The four points lie on one line.
+  title: One line
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s3
+- hypothesis: $k$ is not $1$ or $-1$.
+  used_in:
+  - s1
+- hypothesis: $k\ne0$.
+  used_in: []
+  note: It makes CD a real side, so that the figure has four corners, and the ratios of the two homotheties different
+    from 0. The equations do not need it.
+- hypothesis: $A,B,D$ are not on one line.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Trapezium.lean
+  declaration: Arche.Lessons.First.G1Affine.Trapezium.trapezium
+  scope: Parts (a) and (b) in an affine space of dimension 2, with the two maps of the prose, their fixed points
+    T and S, and the proof that they are homotheties with the ratios k and -k that send M to N. It is also proved
+    that M and N differ and that the sides and diagonals are lines. That a centre lies on a line is shown by one
+    formula for T-P, and not by the case distinction T = A of the prose.

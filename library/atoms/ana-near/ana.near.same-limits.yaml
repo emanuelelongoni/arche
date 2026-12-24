@@ -1,0 +1,28 @@
+id: ana.near.same-limits
+kind: statement
+cluster: ana-near
+status: draft
+title: When two distances have the same limits
+gist: Two distances on one set agree about all limits exactly when each small ball of one contains a small ball
+  of the other.
+body: |-
+  Let $d$ and $d'$ be two distances on a set $X$. Write $B(x,r)$ and $B'(x,r)$ for the sets of the points at distance less than $r$ from $x$, measured with $d$ and with $d'$. The following are equivalent.
+
+  (a) For every sequence $(x_n)$ in $X$ and every $x\in X$ we have $d(x_n,x)\to0$ if and only if $d'(x_n,x)\to0$.
+
+  (b) For all $x\in X$ and $r>0$ there is $s>0$ with $B'(x,s)\subseteq B(x,r)$ and $B(x,s)\subseteq B'(x,r)$.
+
+  (c) The same subsets of $X$ are open for $d$ and for $d'$. Here a subset $U$ is *open* for $d$ if for each $x\in U$ there is $r>0$ with $B(x,r)\subseteq U$.
+
+  For every distance $d$ the function $d'=\min(d,1)$ is a distance with these properties. It has the same Cauchy sequences as $d$, and all its values are at most $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.baire.sequences
+  capability: read
+  reason: Convergence is what the two distances are asked to agree on.
+- atom: top.base.metric
+  capability: read
+  reason: Balls and open sets of a metric space.

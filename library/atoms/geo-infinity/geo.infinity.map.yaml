@@ -1,0 +1,44 @@
+id: geo.infinity.map
+kind: definition
+cluster: geo-infinity
+status: draft
+title: Projective maps
+gist: A projective map is a linear bijection of the vector spaces, seen on the lines through 0.
+body: |-
+  Let $W$ and $W'$ be vector spaces over a field $K$, and let $A:W\to W'$ be a linear bijection. Then
+  $$\mathbb P(A):\mathbb P(W)\to\mathbb P(W'),\qquad Kw\mapsto K\,A(w)$$
+  is a bijection. Such a map is called a *projective map*. It sends the flat $\mathbb P(U)$ to the flat $\mathbb P(A(U))$ of the same dimension. The composite of two projective maps and the inverse of a projective map are projective maps, since $\mathbb P(B)\circ\mathbb P(A)=\mathbb P(BA)$.
+
+  *In coordinates*
+
+  We write the height first, as the coordinate $x_0$. A projective map $\mathbb P^n(K)\to\mathbb P^n(K)$ is given by an invertible matrix $(a_{ij})$ with $0\le i,j\le n$. If one writes $[1:x_1:\cdots:x_n]$ for the points at a finite place, it becomes
+  $$x_i'=\frac{a_{i0}+a_{i1}x_1+\cdots+a_{in}x_n}{a_{00}+a_{01}x_1+\cdots+a_{0n}x_n}\qquad(1\le i\le n)$$
+  where the denominator is not $0$. The points where it is $0$ go to infinity.
+
+  *When two matrices give the same map*
+
+  If $\mathbb P(A)=\mathbb P(B)$ and $W\ne\{0\}$, then $B=\lambda A$ with $\lambda\in K$, $\lambda\ne0$. Let $C=A^{-1}B$. For every $w\ne0$ there is $\lambda_w$ with $C(w)=\lambda_ww$. If $v,w$ are linearly independent, then $\lambda_{v+w}(v+w)=\lambda_vv+\lambda_ww$, so $\lambda_v=\lambda_{v+w}=\lambda_w$. If $v$ and $w\ne0$ are dependent, $\lambda_v=\lambda_w$ is clear. So all $\lambda_w$ are equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: The points are lines through 0.
+- atom: lin.maps.linear
+  capability: read
+  reason: The map comes from a linear map.
+relations:
+- relation: generalises
+  target: grp.linear.projective-line-action
+  reason: There the maps of a projective line to itself are written as quotients.
+- relation: contrasts-with
+  target: geo.affine.map
+  reason: An affine map treats all points in the same way. A projective map may send points at infinity to other
+    points.
+parts:
+- id: in-coordinates
+  title: In coordinates
+- id: when-two-matrices-give-the-same-map
+  title: When two matrices give the same map

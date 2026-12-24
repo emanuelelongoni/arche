@@ -1,0 +1,65 @@
+id: lin.invariant.roots.proof
+kind: proof
+cluster: lin-invariant
+status: draft
+title: Subtract the number and look at the kernel
+gist: An eigenvector is a vector that the shifted operator sends to zero, and in finite dimension the determinant
+  notices this.
+body: |-
+  *The argument*
+
+  *Step 1.* The matrices $A$ and $A'$ of $T$ in two bases have the same characteristic polynomial. If $P$ is the matrix whose columns are the coordinates of the second basis in the first, then $A'=P^{-1}AP$, because $P$ turns the second coordinates of a vector into the first. In the ring of matrices over $K[t]$ we have $tI-A'=P^{-1}(tI-A)P$. So $\det(tI-A')=\det(P^{-1})\det(tI-A)\det(P)=\det(tI-A)$.
+
+  *Step 2.* For $\lambda\in K$ the four conditions in (b) are equivalent. That $\lambda$ is an eigenvalue means that some $v\ne0$ satisfies $Tv=\lambda v$, that is, $(T-\lambda)v=0$. This says that $T-\lambda$ is not injective. Since $V$ has finite dimension, $T-\lambda$ is injective exactly when it is surjective. So both fail together, and they fail exactly when the matrix $A-\lambda I$ of $T-\lambda$ is not invertible. Over a field this means $\det(A-\lambda I)=0$. Finally $\chi_T(\lambda)=\det(\lambda I-A)=(-1)^n\det(A-\lambda I)$.
+
+  *Step 3.* $T$ has at most $n$ different eigenvalues. They are roots of $\chi_T$, a polynomial of degree $n$ that is not $0$, and over a field such a polynomial has at most $n$ roots. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.invariant.roots
+requires:
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Compare the determinants of a matrix and of the matrix in another basis.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Pass between injective and surjective for an operator in finite dimension.
+- atom: lin.volume.invertible
+  capability: apply
+  reason: Recognise an invertible matrix by its determinant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrices $A$ and $A'$ of $T$ in two bases have the same characteristic polynomial.
+  title: The polynomial does not depend on the basis
+- id: s2
+  output: For $\lambda\in K$ the four conditions in (b) are equivalent.
+  title: The four conditions agree
+  after:
+  - s1
+- id: s3
+  output: $T$ has at most $n$ different eigenvalues.
+  title: Count the roots
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.roots
+  scope: Parts (a), (b) and (c) for an operator on a space of finite dimension n ≥ 0, with T.charpoly of Mathlib
+    as the name of the common polynomial of all matrices of T. The conjugation of tI - A over K[t], the passage
+    through the matrix of T - λ and the count of roots follow the prose; injective = surjective in finite dimension,
+    the determinant test for an invertible matrix and the bound for the number of roots are taken from Mathlib,
+    as known.

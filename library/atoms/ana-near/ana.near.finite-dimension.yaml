@@ -1,0 +1,32 @@
+id: ana.near.finite-dimension
+kind: statement
+cluster: ana-near
+status: draft
+title: In finite dimension there is one nearness
+gist: On a finite-dimensional space every norm gives the same convergent sequences, those whose coordinates converge,
+  and nothing is missing.
+body: |-
+  Let $V$ be a vector space over $K=\mathbb R$ or $\mathbb C$ with a finite basis $b_1,\ldots,b_n$, where $n\ge0$, and let $\|\cdot\|$ be a norm on $V$.
+
+  (a) There is a number $c>0$ with
+  $$c\,(|t_1|+\cdots+|t_n|)\le\|t_1b_1+\cdots+t_nb_n\|\qquad\text{for all }t_1,\ldots,t_n\in K.$$
+
+  (b) Any two norms on $V$ are equivalent.
+
+  (c) A sequence in $V$ converges if and only if each of its $n$ coordinates converges in $K$, and the coordinates of the limit are the limits of the coordinates.
+
+  (d) $V$ is complete.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: Know when two norms are equivalent.
+- atom: lin.coords.basis
+  capability: read
+  reason: Coordinates with respect to a basis.
+- atom: top.baire.complete
+  capability: read
+  reason: Know what a complete space is.

@@ -1,7 +1,9 @@
 ---
 id: grp.cosets.coset
 status: draft
-reading: dev.grp.cosets.lagrange.equal-cosets
+reading:
+  - id: dev.grp.cosets.lagrange.equal-cosets
+    says: From the first cosets to Lagrange’s theorem, with the reason why they are all alike.
 needs: 'You need to know what a *subgroup* is: a subset that contains $e$, contains the product of any two of
   its elements, and contains the inverse of each.'
 techniques:
@@ -75,18 +77,31 @@ neighbours:
           $(1\,2)$ in $S_3$ has three elements, and $3$ is not the size of any coset of this $H$.
 ---
 
+## What a clock leaves out
+
+:::note
+![clockface]
+*One hand, many hours.* The clock cannot tell the marked hours apart.
+:::
+
+A clock on the wall shows three. How many hours have passed since midnight on New Year’s Eve? The clock does not know. It may be $3$, or $15$, or $27$, or any number of hours that differs from these by a multiple of twelve. If we count the hours before midnight as negative, it may also be $-9$. What the clock shows is not a number. It is a whole set of numbers, and it shows that set exactly:
+
+$$3 + 12\mathbb{Z} = \lbrace \dots, -9, 3, 15, 27, \dots \rbrace .$$
+
+Such a set is a *coset*: one element, and everything one gets from it by a subgroup, here the multiples of twelve. The element is only a name. $15 + 12\mathbb{Z}$ is the same set. Yet one can calculate with the set as it is. Five hours later the clock shows eight, whichever of the hours it was.
+
 ## You may have met one already
 
 :::note
 ![line]
-*Begin with what you know.* Whatever brought you here, you have probably met one of these. In the plane: a line $H$ through the origin, and the parallel through $v$.
+In the plane: a line $H$ through the origin, and the parallel through $v$.
 :::
 
 Many familiar sets are cosets under another name.
 
 | What you may call it | The group $G$ | The subgroup $H$ | The coset |
 | --- | --- | --- | --- |
-| the numbers that leave remainder $2$ when divided by $5$ | $\mathbb{Z}$, $+$ | $5\mathbb{Z}$ | $2 + 5\mathbb{Z}$ |
+| the whole numbers that leave remainder $2$ when divided by $5$ | $\mathbb{Z}$, $+$ | $5\mathbb{Z}$ | $2 + 5\mathbb{Z}$ |
 | a line in the plane that misses the origin | $\mathbb{R}^2$, $+$ | the parallel line through the origin | $v + H$, for any point $v$ on it |
 | all solutions of $Ax = b$, if there is one | $\mathbb{R}^n$, $+$ | the solutions of $Ax = 0$ | $x_0 + H$, for any one solution $x_0$ |
 | $F(x) + C$ | differentiable functions on $\mathbb{R}$, $+$ | the constants | $F + H$ |

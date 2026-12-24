@@ -1,0 +1,20 @@
+id: ana.near.false-extends
+kind: refuted-claim
+cluster: ana-near
+status: draft
+title: Does every bounded continuous function extend to the completion?
+gist: The completion only adds limits, so one may hope that a continuous function that stays bounded has values
+  there too.
+body: Let $i:X\to Y$ be a completion of a metric space $X$, and let $f:X\to\mathbb R$ be a bounded continuous function.
+  Then there is a continuous function $F:Y\to\mathbb R$ with $F(i(x))=f(x)$ for all $x\in X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.completion
+  capability: read
+  reason: Know what a completion is.
+- atom: ana.near.maps
+  capability: read
+  reason: Compare continuous with uniformly continuous maps.

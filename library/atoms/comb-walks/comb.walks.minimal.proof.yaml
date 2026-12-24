@@ -1,0 +1,56 @@
+id: comb.walks.minimal.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: An edge of a cycle is superfluous
+gist: Two neighbours stay connected without their edge exactly if the edge lies on a cycle.
+body: |-
+  *The idea*
+
+  A path between the ends of an edge, together with the edge, is a cycle. A cycle without one of its edges is a path between the ends of this edge.
+
+  *The argument*
+
+  *Step 1.* Let $xy$ be an edge of a graph $H$. It lies on a cycle of $H$ if and only if a walk leads from $x$ to $y$ in $H$ without the edge $xy$. The rest of a cycle through $xy$ is such a walk. Conversely, by [[comb.walks.shorten]] such a walk can be shortened to a path. It has at least the length $2$, because $x\ne y$ and the edge $xy$ is not used. Together with $xy$ it is a cycle.
+
+  *Step 2.* Statements (a) and (b) are equivalent. Let $G$ be connected. If $G$ has no cycle and an edge $xy$ is removed, then by the first step no walk leads from $x$ to $y$ any more. If $G$ has a cycle, remove an edge $xy$ of it. By the first step a walk still leads from $x$ to $y$. In every walk of $G$ the step from $x$ to $y$ can be replaced by it, and the step from $y$ to $x$ by its reverse. So the graph is still connected, and (b) does not hold.
+
+  *Step 3.* Statements (a) and (c) are equivalent. Let $G$ have no cycle. If $x\ne y$ are not neighbours and the edge $xy$ is added, every cycle of the new graph contains $xy$. By the first step there is one if and only if a walk leads from $x$ to $y$ in $G$. So (c) says that any two different vertices that are not neighbours are connected by a walk. Neighbours are connected anyway, so (c) says that $G$ is connected. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.minimal
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: A tree is connected and has no cycle.
+- atom: comb.walks.shorten
+  capability: apply
+  reason: A walk can be shortened to a path.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $xy$ be an edge of a graph $H$.
+  title: Edges on cycles
+- id: s2
+  output: Statements (a) and (b) are equivalent.
+  title: Trees and removing an edge
+  after:
+  - s1
+- id: s3
+  output: Statements (a) and (c) are equivalent.
+  title: Trees and adding an edge
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Minimal.lean
+  declaration: Arche.Lessons.First.W9Graphs.Minimal.minimal
+  scope: 'The equivalences of (a) with (b) and of (a) with (c), for every graph with at least one vertex, finite
+    or not. The proof is that of the text: an edge lies on a cycle exactly if a walk joins its ends without it,
+    then walks are rerouted around a removed edge of a cycle, and every cycle after adding an edge contains the
+    new edge; only the shortening of a walk to a path is taken from Mathlib.'

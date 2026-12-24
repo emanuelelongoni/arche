@@ -1,0 +1,139 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { DrillView } from "../lib/drill";
+import type { Result } from "../lib/study/drilled";
+import { Html } from "./Html";
+import { MAKERS, type Tried } from "./study/Make";
+
+const VERDICT: Record<Result, string> = { right: "Right.", wrong: "Not yet.", helped: "The answer." };
+const YESNO = ["Yes", "No", "Not sure"];
+
+/** Yes, no, or not sure. One press answers; then the right one is ringed. */
+export function Bubble({ answer, onAnswer }: { answer: number; onAnswer: (given: number) => void }) {
+  const [given, set] = useState<number | null>(null);
+  const over = given !== null;
+  return (
+    <div className="bubble" role="group" aria-label="Your answer">
+      {YESNO.map((t, i) => (
+        <button
+          key={t}
+          type="button"
+          aria-pressed={given === i}
+          disabled={over}
+          data-mark={!over ? undefined : i === answer ? "right" : i === given && i < 2 ? "wrong" : undefined}
+          aria-label={over && i === answer ? `${t}, the right answer` : undefined}
+          onClick={() => {
+            set(i);
+            onAnswer(i);
+          }}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** What the reader typed as a whole number, with any sign for minus. */
+const whole = (s: string) => (/^[-−–]?\d+$/.test(s.trim()) ? Number(s.trim().replace(/[−–]/, "-")) : NaN);
+
+/** One drill. `onDone` is told once how it went, and what was answered. */
+export function Drill({ drill: d, onDone }: { drill: DrillView; onDone: (r: Result, given: unknown) => void }) {
+  const [picked, pick] = useState<number[]>([]);
+  const [typed, type] = useState<string[]>(() => d.rows?.map(() => "") ?? []);
+  const [tried, setTried] = useState<{ t: Tried | null; given: unknown }>({ t: null, given: null });
+  const [result, setResult] = useState<Result | null>(null);
+  const [remark, setRemark] = useState("");
+  const after = useRef<HTMLDivElement>(null);
+  const over = result !== null;
+
+  const finish = (r: Result, given: unknown, more = "") => {
+    if (over) return;
+    setResult(r);
+    setRemark(more);
+    onDone(r, given);
+  };
+  const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(whole(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
+  const check = async () => {
+    if (!ready || over) return;
+    if (d.form === "numbers") return finish(typed.every((t, i) => whole(t) === d.answer[i]) ? "right" : "wrong", typed.map(whole));
+    if (d.form === "make") {
+      const { t, given } = tried;
+      return finish(t!.ok ? "right" : "wrong", given, (await import("../lib/say")).line(t!.say));
+    }
+    if (d.form === "fault") {
+      const [at] = picked;
+      const [key] = d.answer;
+      return finish(at === key ? "right" : "wrong", at, at < key ? "That line is sound." : at > key ? "That line follows from the ones before it. The fault is earlier." : "");
+    }
+    const right = picked.length === d.answer.length && picked.every((i) => d.answer.includes(i));
+    finish(right ? "right" : "wrong", picked, d.many ? "" : (d.notes?.[picked[0]] ?? ""));
+  };
+  const press = (i: number) => pick((p) => (!d.many ? [i] : p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
+  const mark = (i: number) => (!over ? undefined : d.answer.includes(i) ? "right" : picked.includes(i) ? "wrong" : undefined);
+
+  // On a small screen the answer may open below the edge.
+  useEffect(() => {
+    if (result) after.current?.scrollIntoView({ block: "nearest" });
+  }, [result]);
+
+  const Options = d.form === "fault" ? "ol" : "div";
+  const Option = d.form === "fault" ? "li" : "div";
+  return (
+    <div className="drill">
+      <Html className="drill__ask" html={d.question} />
+      {d.many && !/Select all|Mark every/.test(d.question) && <p className="drill__tip">Mark all that apply.</p>}
+      {d.form === "yesno" && <Bubble answer={d.answer[0]} onAnswer={(i) => finish(i === 2 ? "helped" : i === d.answer[0] ? "right" : "wrong", i, i === 2 ? `${YESNO[d.answer[0]]}.` : "")} />}
+      {d.options && (
+        <Options className="drill__opts" data-brief={d.brief || undefined} data-many={(d.brief && d.many && d.options.length > 5) || undefined}>
+          {d.options.map((o, i) => (
+            <Option key={i}>
+              <button type="button" aria-pressed={picked.includes(i)} disabled={over} data-mark={mark(i)} onClick={() => press(i)} dangerouslySetInnerHTML={{ __html: o }} />
+            </Option>
+          ))}
+        </Options>
+      )}
+      {d.rows?.map((r, i) => (
+        <label key={i} className="drill__row">
+          <span>
+            {r.head && <b dangerouslySetInnerHTML={{ __html: r.head }} />}
+            <span dangerouslySetInnerHTML={{ __html: r.label }} />
+          </span>
+          <input
+            // A telephone's number pad has no minus.
+            inputMode={d.answer[i] < 0 || d.case ? "text" : "numeric"}
+            autoComplete="off"
+            value={typed[i]}
+            disabled={over}
+            data-mark={!over ? undefined : whole(typed[i]) === d.answer[i] ? "right" : "wrong"}
+            onChange={(e) => type((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
+            onKeyDown={(e) => e.key === "Enter" && void check()}
+          />
+          {over && whole(typed[i]) !== d.answer[i] && <output>{String(d.answer[i]).replace("-", "−")}</output>}
+        </label>
+      ))}
+      {d.form === "make" && (MAKERS[d.make ?? ""]?.({ set: (t, given) => setTried({ t, given }), over }) ?? <p>Nothing here can test an answer to this.</p>)}
+      {!over && d.form !== "yesno" && (
+        <p className="drill__acts">
+          <button type="button" className="btn btn--primary" disabled={!ready} onClick={() => void check()}>
+            Check
+          </button>
+          <button type="button" className="drill__link" onClick={() => finish("helped", null)}>
+            Show me
+          </button>
+        </p>
+      )}
+      <div aria-live="polite" ref={after}>
+        {result && (
+          <div className="drill__after">
+            <p>
+              <span className={result === "right" ? "chip-ok" : result === "wrong" ? "chip-miss" : "drill__shown"}>{VERDICT[result]}</span> <span dangerouslySetInnerHTML={{ __html: remark }} />
+            </p>
+            <Html html={d.explanation} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

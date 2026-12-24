@@ -51,7 +51,7 @@ function early(html) {
 
 const wrong = {
   "KaTeX error": /katex-error/,
-  "directive not resolved": /(?:>|\n):::?(?:atom|problem|check)\b/,
+  "directive not resolved": /(?:>|\n):::?(?:atom|problem|check|drills|note|write|recall|pause)\b/,
   "something missing": /is not in the library at present|Missing (?:note|figure):|has a form the reader does not know/,
   "raw [[": /\[\[[a-z]+\.[a-z]/,
   "placeholder left": /@@[MN]\d+@@|\]\[\^|\{\{\d+\}\}/,

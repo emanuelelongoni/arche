@@ -4,6 +4,7 @@
 // Everything is a record with an id that says what it is: "page:/read/…" for what is written on a
 // page, "board:…" for a whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for
 // a place kept.
+import { forget as forgetDrills } from "./drilled";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isWorth, join, merge, reuse, sameWork, upgrade, VERSION } from "./backup";
 import type { Reply, Sent } from "../account/papers";
@@ -421,6 +422,7 @@ export async function become(r: Reader | null, forget = false) {
   else localStorage.removeItem(WHO);
   channel?.postMessage("reader");
   if (!forget || !reader) return;
+  forgetDrills();
   // What is safe in the account is not left behind for the next person at this computer.
   opened?.close();
   await new Promise<void>((yes) => {
@@ -432,6 +434,7 @@ export async function become(r: Reader | null, forget = false) {
 }
 /** Empties this browser of what the account had, when the account has been emptied. */
 export async function empty() {
+  forgetDrills();
   await work(async (t) => STORES.forEach((s) => t.objectStore(s).clear()));
 }
 

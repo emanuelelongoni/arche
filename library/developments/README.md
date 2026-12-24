@@ -37,8 +37,13 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | In the source | On the page |
 |---|---|
 | `:::atom <id> \| <title>` … `:::` | The atom **in the reading's own words**. Its name is a link to the page with everything about it. |
-| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
+| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`, or that figure of `library/drills/figures/`. |
 | `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
+| `:::pause yes` or `:::pause no` | The same for a question of yes or no. The reader presses Yes, No or Not sure, and then the answer opens. The word names the right answer. |
+| `::drills <pile>` | The pile of that name from `library/drills/<id>.yaml`, with its note in the margin |
+| `:::note` text `:::` | A note in the margin that hangs on no phrase. It stands beside what comes next. Words in italics at its beginning are its heading. |
+| `:::write <name> <size> \| <title>` question `+++ hint` … `+++` one good answer `:::` | A question to answer in writing. The size is `line`, `short` or `proof`; hints and answer may be left out. The name never changes, for the reader's answer is kept under it. |
+| `:::recall <name>` words `:::` | What the reader wrote under that name, shown again |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
 | `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |
 
@@ -88,14 +93,14 @@ The owner ruled on 24 December 2026, after the prototype on cosets: every readin
 - once, let the reader make an example, if a program can test any answer;
 - end with one proof from memory, and with problems that test what the reading promises.
 
-**Where they are written.** In `library/drills/<reading id>.yaml`, in piles. Each pile says its `place` in the reading, so the Markdown need not change. Every drill has its marks.
+**Where they are written.** In `library/drills/<reading id>.yaml`, in piles, and a line `::drills <pile>` where each stands in the text. Every drill has its marks.
 
 **The old checks.** One that still teaches something becomes an entry `check: <id>` in a pile and keeps its file, its id and its certificate. One that only asks the reader to recall what stands a few lines above is left out of the piles.
 
-**Teaching notes.** A note on why a pile stands where it does is the pile's `note`. A note that hangs on a phrase is a margin note `[a phrase][^name]`, as before. Both are always shown. On a narrow screen a note follows its paragraph.
+**Teaching notes.** A note on why a pile stands where it does is the pile's `note`. A note that hangs on a phrase is a margin note `[a phrase][^name]`, as before; any other is a `:::note`. All are always shown. On a narrow screen a note follows its paragraph.
 
 **Pictures.** Each idea that can be seen is drawn: the opening example, each construction, each count, each counterexample. Look at every note and long explanation and ask whether a picture would carry it.
 
-**Yes, no, not sure.** Where a `:::pause` asks a question that is naturally answered by yes or no, the reader presses one of three, and only then sees the answer. In the source this will be `:::pause yes` or `:::pause no`, naming the right answer. Other pauses stay as they are.
+**Yes, no, not sure.** Write `:::pause yes` or `:::pause no` where the question is naturally answered so. Other pauses stay as they are.
 
-**The site does not show these yet.** Until it does, write the drill files, and leave `:::pause` lines as they are; list on the pull request which pauses are to become yes or no.
+**A guess, and the last proof.** Ask for the early guess with `:::write guess line`, and show it again after the proofs with `:::recall guess`. End with one proof in writing, `:::write … proof`.

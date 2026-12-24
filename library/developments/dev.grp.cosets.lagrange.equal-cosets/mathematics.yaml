@@ -102,3 +102,17 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: 'Counting, after Lagrange’s theorem'
+  claim: >-
+    If the number of elements of a group G is a prime and g is not e, then every element of G is a power of g.
+  lean:
+    path: lean/Arche/Drills/Claims/Lagrange.lean
+    declaration: Arche.Drills.Claims.Lagrange.prime_order
+    scope: >-
+      In every group whose number of elements is a prime, every element is a power, with an exponent that is a natural
+      number, of any given g other than e. The proof uses Mathlib's form of Lagrange's theorem, as the reading does with
+      its own.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

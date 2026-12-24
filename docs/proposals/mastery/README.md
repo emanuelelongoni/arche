@@ -85,6 +85,10 @@ Coset, same size, when equal, partition, uniform fibres, Lagrange. They need eac
 - **On the page.** Every fixed drill and 1846 of the 1848 cases were answered through the page, at 1280 and at 390 pixels, and every key was accepted.
 - **Not done.** Nobody but the writer and its subagents has read the mathematics: the independent review is open. No learner has tried it. That 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
 
+## On the site
+
+The reading `dev.grp.cosets.lagrange.equal-cosets` has these additions in its own source now, and the site shows them (`web/DESIGN.md`, "Drills"). The three proposed problems and the six pages are not there yet: the problems need atoms, and the pages need their places on the pages of the statements.
+
 ## Files
 
 `claims.yaml` the claims of the prose; in `prototype/`: `reading.js` what is added to the reading; `assignments.js` the end of the inquiry; `pages.js` the six pages; `engine.js` the exercise, the pile, the bubble, the input; `app.js` the rooms and the margin; `text.js` and `drills.js` written by `build.py`; `check.py` the second computation for the prose. The figures are drawn by `tools/drill_figures.py`.

@@ -15,7 +15,8 @@ import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-REF = sys.argv[1] if len(sys.argv) > 1 else None
+# The reading as it stood before the additions, which reading.js puts in; its source has them now.
+REF = sys.argv[1] if len(sys.argv) > 1 else "43dc5a359"
 READING = "library/developments/dev.grp.cosets.lagrange.equal-cosets"
 PROBLEMS = ["x.grp.cosets.cosets.03", "x.grp.cosets.cosets.07", "x.grp.cosets.index.02",
             "x.grp.cosets.index.14", "x.grp.cosets.cosets.19"]

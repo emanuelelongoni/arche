@@ -10,10 +10,10 @@ readings:
     question: What does a formula need besides its symbols?
     role: spine
     answer: >-
-      Nothing, if every symbol is written before its arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly
+      Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly
       what these elements generate.
     opening: >-
-      Someone types $+\;2\;\cdot\;3\;4$ into a calculator, without brackets, and gets $14$. Someone else types $\cdot\;+\;2\;3\;4$ and gets $20$. How does the machine know?
+      Someone types "plus, 2, times, 3, 4" into a calculator, without brackets, and gets $14$. Someone else types "times, plus, 2, 3, 4" and gets $20$. How does the machine know?
     able:
       - write a term in prefix form and cut a given word into its arguments by counting
       - evaluate a term in an algebra by working up its tree
@@ -29,7 +29,7 @@ readings:
       proofs: [alg.laws.unique-reading.proof, alg.laws.values.proof]
       examples: [alg.laws.eg-terms]
     note: >-
-      Show the part "Terms and identities" of the definition, up to the evaluation. Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights.
+      Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights.
       The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
 
   - id: what-a-law-survives
@@ -39,12 +39,12 @@ readings:
       Every identity does. In a subalgebra it speaks of fewer elements, in an image the values can be lifted, and in a product everything happens in each component. A rule with a hypothesis, such as cancellation, can be lost in an image, because the
       hypothesis need not lift.
     opening: >-
-      From $x+z=y+z$ one may conclude $x=y$ in the natural numbers. Now count as some languages do, with "none" and "many" only. Many and one more is many. Is anything else about addition lost?
+      From $x+z=y+z$ one may conclude $x=y$ in the natural numbers. Now distinguish only "none" and "some", so that some and some is some. The equations $x+y=y+x$ and $x+0=x$ still hold. Does the rule hold too?
     able:
       - decide whether an identity holds in an algebra, and give an insertion where it fails
       - prove that identities survive the three constructions
       - show that a class is not described by identities by leading out of it with a product or an image
-      - explain why fields and finite groups cannot be described by equations
+      - explain why fields and finite lattices cannot be described by equations
     needs:
       laws/words-with-values: Terms and their values.
       structures/two-quotients: Products and their projections.
@@ -59,7 +59,7 @@ readings:
       truth/why-consistent-theory-have-model: Sentences with "there is" and "not" survive less. There other constructions take the place of images.
     note: >-
       Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid.
-      Picture: the natural numbers folded onto two points, "none" and "many". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
+      Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
 
   - id: nothing-equal-without-reason
     question: What is the freest algebra with given laws?
@@ -67,7 +67,7 @@ readings:
     answer: >-
       The one in which two terms are equal only if the laws make them equal in every algebra. Its generators can be sent anywhere, and everything else follows. This determines it, however it is built: as words, as polynomials, as finite sets, or as terms modulo laws.
     opening: >-
-      Write down all words in the letters $a$ and $b$. Then agree that the order does not matter. Then agree that repetitions do not matter. What is left at each stage?
+      Write down all nonempty words in the letters $a$ and $b$. Then agree that the order does not matter. Then agree that repetitions do not matter. What is left at each stage?
     able:
       - check whether a given algebra is free on given elements in a given class
       - write down the free monoid, commutative monoid, abelian group and semilattice on a set
@@ -106,7 +106,7 @@ readings:
       examples: [alg.laws.false-rank.witness]
       refutes: [alg.laws.false-rank]
     note: >-
-      Only finite sets are needed for the opening. The case of infinite sets may be left to the end of the page; it uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here.
+      Answer the opening first: there are $4$ and $8$ homomorphisms to $\mathbb Z/2$. Only finite sets are needed for it. The case of infinite sets may be left to the end of the page; it uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here.
       Picture for the refuted claim: a bijection from pairs of natural numbers to natural numbers, drawn as a path through the grid.
 
   - id: what-follows
@@ -132,7 +132,7 @@ readings:
     leads:
       truth/why-consistent-theory-have-model: The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
     note: >-
-      Problem: x.alg.laws.follows, whose first part is the opening. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
+      Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
 
   - id: compose-from-few
     question: Which operations can be composed from given ones?
@@ -151,5 +151,6 @@ readings:
     shows:
       terms: [alg.laws.clone]
       proofs: [alg.laws.term-operations.proof, alg.laws.boolean-operations.proof]
+      examples: [alg.laws.eg-circuits]
     note: >-
-      Begin with gates and leave the general theorem to the second half. Picture: a circuit for "exclusive or" from the one operation $x\mid y$, and the cube $\{0,1\}^3$ with a map that respects the order, its ones coloured.
+      Begin with gates and leave the general theorem to the second half. The homomorphism theorem (alg.structures.first) is used in the proof. Picture: a circuit for "exclusive or" from the one operation $x\mid y$, and the cube $\{0,1\}^3$ with a map that respects the order, its ones coloured.

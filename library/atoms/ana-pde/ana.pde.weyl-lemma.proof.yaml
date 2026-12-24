@@ -19,9 +19,11 @@ body: |-
   $$(u_\varepsilon)_\delta(x)=\int u(y)\Bigl(\int\rho_\varepsilon(y-z)\rho_\delta(z-x)\,dz\Bigr)dy.$$
   The substitution $z\to x+y-z$ exchanges $\varepsilon$ and $\delta$ in the inner integral, because $\rho(-y)=\rho(y)$. So $(u_\varepsilon)_\delta(x)=(u_\delta)_\varepsilon(x)$, and this is $u_\delta(x)$ for the same reason.
 
-  *Step 3.* The theorem holds. For $x\in U$ let $h(x)$ be the value $u_\varepsilon(x)$ for all $\varepsilon$ with $x\in U_{2\varepsilon}$. By the second step it does not depend on $\varepsilon$, because $x\in U_{\varepsilon+\delta}$ if $x\in U_{2\varepsilon}$ and $x\in U_{2\delta}$. In the open set $U_{2\varepsilon}$ we have $h=u_\varepsilon$, so $h$ is harmonic in $U$. By [[ana.lebesgue.differentiation]] for almost every $x$
+  *Step 3.* The theorem holds. For $x\in U$ let $h(x)$ be the value $u_\varepsilon(x)$ for all $\varepsilon$ with $x\in U_{2\varepsilon}$. By the second step it does not depend on $\varepsilon$, because $x\in U_{\varepsilon+\delta}$ if $x\in U_{2\varepsilon}$ and $x\in U_{2\delta}$. In the open set $U_{2\varepsilon}$ we have $h=u_\varepsilon$, so $h$ is harmonic in $U$.
+
+  It remains to compare $h$ and $u$. Let $B$ be a closed ball contained in $U$, and let $g=u$ on $B$ and $g=0$ outside $B$. Then $g$ is integrable on $\mathbb R^n$. By [[ana.lebesgue.differentiation]] for $g$, for almost every $x$ in the interior of $B$, and for all $\varepsilon$ so small that $B(x,\varepsilon)\subseteq B$,
   $$|u_\varepsilon(x)-u(x)|\le\frac{\max\rho}{\varepsilon^n}\int_{B(x,\varepsilon)}|u(z)-u(x)|\,dz\to0.$$
-  As $u_\varepsilon(x)=h(x)$ for all small $\varepsilon$, we have $u(x)=h(x)$ for these $x$. $\blacksquare$
+  As $u_\varepsilon(x)=h(x)$ for all small $\varepsilon$, we have $u(x)=h(x)$ for these $x$. Countably many interiors of such balls cover $U$, for instance those with rational centres and radii. So $u=h$ almost everywhere in $U$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -60,5 +62,6 @@ lean:
     are smooth functions on ℝ^n whose support is compact and contained in U, and the conclusion is a function h,
     twice continuously differentiable with Laplacian 0 at each point of U, with u = h almost everywhere on U. The
     proof follows the three steps of the prose with the kernel e^{-1/(1-|y|²)} of the prose divided by its integral:
-    differentiation under the integral, the mean value property and Fubini''s theorem for the exchange of the two
-    radii, and Lebesgue''s differentiation theorem (from Mathlib) for the limit.'
+    differentiation under the integral, the mean value property, the exchange of the two radii by the associativity
+    and commutativity of convolution (from Mathlib, in place of Fubini''s theorem and the substitution) for u cut
+    off outside a closed ball, and Lebesgue''s differentiation theorem (from Mathlib) for u cut off in the same way.'

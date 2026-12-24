@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-pde
 status: draft
 title: Integrate against the known functions
-gist: Other solutions would be orthogonal to all products of sines, and only zero is.
+gist: Subtract from a solution its projection to the known ones. The rest is orthogonal to all products of sines, and
+  only zero is.
 body: |-
   *The idea*
 
@@ -45,7 +46,7 @@ steps:
 lean:
   path: lean/Arche/Lessons/Pde/Spectrum.lean
   declaration: Arche.Lessons.Pde.Spectrum.eigenvalues
-  scope: 'Both parts, for real λ and real u. A solution has first and second partial derivatives in the open box
+  scope: 'Both parts, for sides L_i > 0, real λ and real u. A solution has first and second partial derivatives in the open box
     given by functions continuous on the closed box, -Δu = λu in the open box and u = 0 on the border; only the
     values on the closed box count. (a) λ is an eigenvalue iff λ = λ_k with all k_i ≥ 1, and the solutions for λ
     are exactly the finite linear combinations of the e_k with λ_k = λ; (b) N(λ) is finite and N(λ)/λ^(n/2) tends

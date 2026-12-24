@@ -26,3 +26,6 @@ import Arche.Drills.Squeeze
 import Arche.Drills.Tower
 import Arche.Drills.Uniform
 import Arche.Drills.Items.RepeatingAStep
+import Arche.Drills.Items.OpenSetsOnly
+import Arche.Drills.Items.ProductByArrows
+import Arche.Drills.Items.PointsWithoutOrigin

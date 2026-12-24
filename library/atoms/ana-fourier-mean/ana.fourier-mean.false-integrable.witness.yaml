@@ -36,3 +36,11 @@ parts:
   title: The means of the partial sums are not bounded together
 - id: one-function
   title: One function
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Integrable.lean
+  declaration: Arche.Lessons.FourierMeans.Integrable.not_in_mean
+  scope: There is an integrable f on the circle AddCircle 1 for which the integrals of |S_N f| are not bounded,
+    and S_N f converges in the mean to no integrable function. The proof uses the same averages of the Dirichlet
+    kernels, their positivity by the telescoping sum, the convergence of the coefficients and the principle of uniform
+    boundedness, which is cited from Mathlib. The lower bound for the integral of |D_N| is imported from the certificate
+    of ana.fourier.divergence.proof, as the prose cites it.

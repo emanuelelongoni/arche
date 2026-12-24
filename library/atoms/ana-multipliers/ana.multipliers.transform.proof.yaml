@@ -72,3 +72,12 @@ hypotheses:
 - hypothesis: $K\in L^1(\mathbb R^n)$
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Transform.lean
+  declaration: Arche.Lessons.FourierMeans.Transform.transform
+  scope: 'All parts (a) to (e) in every dimension n, by the four steps of the prose: the transforms F_j in single
+    variables (auxiliary files OneVariable.lean and Variables.lean, with F_jF_k = F_kF_j as `Variables.K_comm`),
+    inversion and Plancherel''s theorem used on the line only, and the weighted Cauchy–Schwarz inequality for the
+    convolution. The Schwartz space is Mathlib''s, with bounds on the iterated derivatives in place of the bounds
+    on x^α ∂^β f; its density in L² is taken from Mathlib, as the prose cites it. In step 4 the density argument
+    runs over Schwartz functions instead of all of L¹ ∩ L².'

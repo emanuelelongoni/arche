@@ -6,7 +6,7 @@ title: The square root around zero
 gist: The square root can be continued along every path that avoids zero, and once around zero it has changed its
   sign.
 body: |-
-  Let $U=\mathbb C\setminus\{0\}$, $a=1$, and let $f$ be the holomorphic function on $|z-1|<1$ with $f(z)^2=z$ and $f(1)=1$. It exists by [[ana.conformal.star]] (b).
+  Let $U=\mathbb C\setminus\{0\}$. This set is open, and it is connected, since any two of its points are joined by a path that avoids $0$. Let $a=1$, and let $f$ be the holomorphic function on $|z-1|<1$ with $f(z)^2=z$ and $f(1)=1$. It exists by [[ana.conformal.star]] (b).
 
   *It can be continued along every path*
 
@@ -20,7 +20,7 @@ body: |-
 
   *What fails*
 
-  The unit circle is not homotopic to a constant path in $U$. The continuation once around it turns $f$ into $-f$.
+  The continuation once around the unit circle turns $f$ into $-f$, and along the constant path it leaves $f$ as it is. So by [[ana.complex.monodromy]] (b) the unit circle is not homotopic to a constant path in $U$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true
@@ -36,6 +36,10 @@ requires:
 - atom: ana.complex.identity
   capability: apply
   reason: Carry the equation for a root from a disc to the whole region.
+relations:
+- relation: illuminates
+  target: ana.complex.monodromy
+  reason: By that theorem the circle around zero cannot be contracted.
 parts:
 - id: it-can-be-continued-along-every-path
   title: It can be continued along every path
@@ -43,3 +47,11 @@ parts:
   title: There is no function on $U$
 - id: what-fails
   title: What fails
+lean:
+  path: lean/Arche/Lessons/EntirePaths/SquareRoot.lean
+  declaration: Arche.Lessons.EntirePaths.SquareRoot.squareRoot
+  scope: 'The region without zero is open and connected, the root f continues along every path from 1 in it, and
+    no holomorphic function on the region agrees with f near 1. The angle comes from top.loops.path-lifting and
+    the roots on discs from ana.conformal.star, as in the prose. Also the last section: once around the unit circle
+    f becomes -f, and the circle is not homotopic to a constant path; the latter, which the prose only states, is
+    derived from ana.complex.monodromy.'

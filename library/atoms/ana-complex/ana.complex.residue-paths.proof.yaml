@@ -47,8 +47,6 @@ steps:
 - id: s3
   output: The formula in (b) holds.
   title: The formula
-  after:
-  - s1
 hypotheses:
 - hypothesis: $\gamma$ is closed
   used_in:
@@ -67,3 +65,10 @@ hypotheses:
 - hypothesis: $f$ has at most poles at the $a_j$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/EntirePaths/ResiduePaths.lean
+  declaration: Arche.Lessons.EntirePaths.ResiduePaths.residuePaths
+  scope: 'Parts (a) and (b) for closed paths that are continuously differentiable on finitely many closed intervals.
+    The steps are those of the prose: (gamma - a)e^{-phi} is constant, the winding number is continuous with integer
+    values, and f without its principal parts has an antiderivative by ana.conformal.star. A pole is given by its
+    principal part and an analytic remainder, and the residue is the coefficient of index 0 of that part.'

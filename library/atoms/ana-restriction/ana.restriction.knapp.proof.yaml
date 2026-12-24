@@ -14,7 +14,7 @@ body: |-
 
   Let $\varphi(x)=e^{2\pi}e^{-\pi|x|^2}$ and $f_\delta(x_1,x_2)=\delta^3e^{2\pi ix_2}\varphi(\delta x_1,\delta^2x_2)$ for $0<\delta<1$.
 
-  *Step 1.* For each $\delta\in(0,1)$ we have $\int_S|\hat f_\delta|^2\,d\sigma\ge2\delta$. Then $\hat\varphi(\eta)=e^{2\pi}e^{-\pi|\eta|^2}$, and this is at least $1$ for $|\eta_1|\le1$, $|\eta_2|\le1$. By [[ana.multipliers.transform]] (e), used in each variable, $\hat f_\delta(\xi)=\hat\varphi\bigl(\frac{\xi_1}\delta,\frac{\xi_2-1}{\delta^2}\bigr)$. On the arc of the points $\xi=(s,\sqrt{1-s^2})$ with $|s|\le\delta$ we have $0\le1-\xi_2\le s^2\le\delta^2$. So $\hat f_\delta\ge1$ there, and the arc is at least $2\delta$ long.
+  *Step 1.* For each $\delta\in(0,1)$ we have $\int_S|\hat f_\delta|^2\,d\sigma\ge2\delta$. The function $\varphi$ is a product of a function of $x_1$ and one of $x_2$, and its transform is $\hat\varphi(\eta)=e^{2\pi}e^{-\pi|\eta|^2}$. This is at least $1$ for $|\eta_1|\le1$, $|\eta_2|\le1$. The transform of a product of functions of single variables is the product of their transforms, by Fubini's theorem. So by [[ana.multipliers.transform]] (e), used for $n=1$ in each variable, $\hat f_\delta(\xi)=\hat\varphi\bigl(\frac{\xi_1}\delta,\frac{\xi_2-1}{\delta^2}\bigr)$. On the arc of the points $\xi=(s,\sqrt{1-s^2})$ with $|s|\le\delta$ we have $0\le1-\xi_2\le s^2\le\delta^2$. So $\hat f_\delta\ge1$ there, and the arc is at least $2\delta$ long.
 
   *Step 2.* The bound implies $p\le\frac65$. By substitution $\|f_\delta\|_p=\delta^{3-3/p}\|\varphi\|_p$. So the bound and the first step give
   $$(2\delta)^{1/2}\le C\|\varphi\|_p\,\delta^{3-3/p}\qquad\text{for all }0<\delta<1.$$
@@ -49,3 +49,10 @@ hypotheses:
 - hypothesis: $S$ is the unit circle
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Knapp.lean
+  declaration: Arche.Lessons.FourierMeans.Knapp.knapp
+  scope: 'If the restriction bound for the unit circle holds with a real p ≥ 1 for all Schwartz functions, then
+    p ≤ 6/5. Both steps follow the prose: the same functions f_δ, their transform, the arc on which it is at least
+    1, and the scaling of the norm. The integral over the circle is written as the integral over the angle, measured
+    from the highest point, in place of the parameter s.'

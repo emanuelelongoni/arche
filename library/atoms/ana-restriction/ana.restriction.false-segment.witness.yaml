@@ -11,7 +11,7 @@ body: |-
 
   *The transform on the segment*
 
-  We have $\hat f_\varepsilon(\xi_1,\xi_2)=\hat g(\xi_1)\,\hat g\bigl(\frac{\xi_2}\varepsilon\bigr)$. So $\hat f_\varepsilon(s,0)=\hat g(s)\hat g(0)=e^{-\pi s^2}$ for every $\varepsilon$, and
+  The function $f_\varepsilon$ is a product of functions of single variables, so its transform is the product of their transforms. By [[ana.multipliers.transform]] (e) for $n=1$ we have $\hat f_\varepsilon(\xi_1,\xi_2)=\hat g(\xi_1)\,\hat g\bigl(\frac{\xi_2}\varepsilon\bigr)$. So $\hat f_\varepsilon(s,0)=\hat g(s)\hat g(0)=e^{-\pi s^2}$ for every $\varepsilon$, and
   $$\int_0^1|\hat f_\varepsilon(s,0)|^2\,ds\ge e^{-2\pi}>0.$$
 
   *The norm*
@@ -39,3 +39,10 @@ parts:
   title: The norm
 - id: why-the-circle-is-different
   title: Why the circle is different
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Segment.lean
+  declaration: Arche.Lessons.FourierMeans.Segment.no_restriction
+  scope: For no p > 1, the exponent ∞ included, and no real C does the bound over the segment hold for all Schwartz
+    functions on the plane. The proof uses the same stretched bell curves, their transform on the segment and the
+    formula ε^(1-1/p) for the norm. For p = ∞, where the prose is read with 1/p = 0, the bound by ε replaces the
+    formula. The remark on why the circle is different is not formalised.

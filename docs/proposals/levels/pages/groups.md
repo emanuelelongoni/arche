@@ -1436,7 +1436,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [When does a subgroup of small index force a normal one?](#index): There is no subgroup of index two, three or four.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Groups of order four are abelian, and sums of class sizes show that $A_5$ is simple.
    - *Leads to* [Which orders make every group soluble?](#solvable): No non-abelian simple group has fewer than sixty elements, so all smaller groups are solvable.
-3. **Why do two kinds of matrices give the same group of $168$ elements?** 6 atoms.
+3. **Why do two kinds of matrices give the same group of $168$ elements?** **Exists:** `dev.grp.zoo.psl2-f7-fano-model.two-models`. 6 atoms.
    - *Answer:* Because three matrices on one side obey the relations that define the group on the other. This gives a homomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$, and it is not trivial. The first group is simple, so the map is injective, and since both have $168$ elements it is onto.
    - *Opening:* Take the two by two matrices over seven elements with determinant one, and do not distinguish $A$ from $-A$. Or take all invertible three by three matrices over two elements. Both groups have $168$ elements. The first moves the eight points of a line, the second the seven points of a plane. Can they still be the same group, and how would one find out?
    - *Afterwards the reader can* find the classes of $PSL_2(\mathbb{F}_7)$ from trace counts, centralisers and representatives, and conclude that it is simple
@@ -1446,7 +1446,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [What is the largest group that obeys given relations?](#presentations): A homomorphism is a choice of elements that obey the relations.
    - *Helped by* [What do the Sylow subgroups of matrices and of permutations belong to?](#sylow): The $21$ pairs of a point and a line through it correspond to their stabilisers, the Sylow $2$-subgroups.
    - *For the writer:* Define both actions, on the line and on the plane. The three matrices obey the relations, but this alone does not make them a presentation. Show that they generate, by transvections, and that the group with these relations has at most $21 + 7 \cdot 21 = 168$ elements. Only then map out. The map is not trivial because the image of the first generator moves a vector. The trace is known only up to sign, and trace $2$ holds for the identity and for two classes more, because $-1$ is not a square modulo seven.
-4. **How is a simple group of order $168$ pinned down?** 2 atoms.
+4. **How is a simple group of order $168$ pinned down?** **Exists:** `dev.grp.small-simple.one-six-eight.eight-points`. 2 atoms.
    - *Answer:* By its eight Sylow $7$-subgroups. The group acts on them faithfully, and one of them with its normaliser gives coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, which exchanges two points, generates the group with that normaliser, and so the group is $PSL_2(\mathbb{F}_7)$.
    - *Opening:* A simple group of order $168$ has eight subgroups of order seven, and nothing else is given. One of them fixes itself and turns the other seven round in a circle. Can the eight be numbered so that every element of the group becomes a fraction $\frac{az+b}{cz+d}$?
    - *Afterwards the reader can* say which Sylow numbers the arithmetic leaves open, and which argument settles each
@@ -1457,7 +1457,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [When does a normal complement at a prime exist?](#fusion): By Burnside's theorem no involution commutes with a whole Sylow $3$-subgroup.
    - *Needs* [What do the Sylow subgroups of matrices and of permutations belong to?](#sylow): The $21$ flags finish the count of the Sylow $2$-subgroups.
    - *Helped by* [Why is there only one simple group of order sixty?](#no-simple-order): The same plan in an easier case.
-5. **Which orders up to two hundred resist the simple tests?** 3 atoms.
+5. **Which orders up to two hundred resist the simple tests?** **Exists:** `dev.grp.classification.simple-up-to-200.which-resist`. 3 atoms.
    - *Answer:* Eight of them pass the four tests. Room for elements removes $56$, $105$ and $132$. The orders $120$, $144$ and $180$ take real work: one looks at how two Sylow subgroups meet, or inside the alternating group into which the group would have to fit. What remains is $60$ and $168$, and both occur.
    - *Opening:* A simple group of order $120$ would lie in $A_6$, which has $360$ elements, as a subgroup of index three. Then $A_6$ would act on three cosets.
    - *Afterwards the reader can* count elements to remove an order that passes the tests
@@ -1469,7 +1469,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [What happens to Sylow subgroups in subgroups and quotients?](#sylow): How two Sylow subgroups can meet.
    - *Needs* [How does one three-cycle bring all the others?](#alternating): The group $A_6$ is simple, so it has no subgroup of index three.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Groups of order nine are abelian.
-6. **What do representations prove about orders?** 3 atoms.
+6. **What do representations prove about orders?** **Exists:** `dev.grp.extensions.prime-power-class.two-primes`. 3 atoms.
    - *Answer:* That two primes are not enough: a group of order $p^aq^b$ is solvable. Let $c$ lie in a class whose size is a power of $p$ greater than one. Some irreducible character $\chi$, not the trivial one, has a degree prime to $p$ and does not vanish at $c$. Then $\chi(c)/\chi(1)$ is an algebraic integer and also an average of roots of unity. So $c$ acts as a scalar, and this forces a normal subgroup.
    - *Opening:* Both orders of non-abelian simple groups that have appeared so far have three different prime factors, $60 = 2^2 \cdot 3 \cdot 5$ and $168 = 2^3 \cdot 3 \cdot 7$. Can two suffice?
    - *Afterwards the reader can* deduce the theorem on two primes from the statement on classes of prime power size
@@ -1484,7 +1484,7 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [Which orders make every group soluble?](#solvable): It is enough that no non-abelian simple group has such an order.
    - *Helped by* [What does a number forbid?](#no-simple-order): What can be done without characters.
    - *Leads to* [When does a normal complement at a prime exist?](#fusion): What a normal complement forbids for the smallest prime in the order of a simple group.
-7. **What does one involution know about a simple group?** *(bridge)* 0 atoms.
+7. **What does one involution know about a simple group?** *(bridge)* **Exists:** `dev.grp.small-simple.brauer-fowler.one-involution`. 1 atoms.
    - *Answer:* Enough to bound it. The order of a finite simple group with an involution $t$ is bounded in terms of the order of the centraliser of $t$ alone. So for a given group $C$ only finitely many finite simple groups have an involution whose centraliser is isomorphic to $C$, and one can begin to look for all of them.
    - *Opening:* In $A_5$ the centraliser of an involution has four elements. How large can a simple group be if its involutions commute with so little?
    - *Afterwards the reader can* show that the order of the centraliser of one involution bounds the order of a finite simple group
@@ -1492,7 +1492,6 @@ By leaving too little room. The possible numbers of Sylow subgroups, the element
    - *Needs* [When does a subgroup of small index force a normal one?](#index): A proper subgroup of bounded index bounds the order of a simple group.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Classes are counted through centralisers.
    - Joins: [What does a prime see of conjugacy in the whole group?](#fusion) · [How does one show that no normal subgroup is hidden?](#simplicity)
-   - *Missing, statement:* Brauer and Fowler: the order of a non-abelian finite simple group is bounded by a function of the order of the centraliser of any of its involutions. Hence only finitely many such groups have an involution with a given centraliser. An explicit function is not asked for. The first step from counting to the classification. The atlas asks for it.
 
 ## Words and relations
 

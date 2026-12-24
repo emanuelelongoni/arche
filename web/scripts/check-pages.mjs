@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { parseMap } from "../lib/maps.ts";
+import { readPlan } from "../lib/plan.ts";
 
 const web = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = process.env.ARCHE_ROOT ?? path.join(web, "..");
@@ -18,22 +18,21 @@ const clusters = readdirSync(path.join(root, "library/atoms"), { withFileTypes: 
 );
 const each = Math.ceil(want / clusters.length);
 const atoms = clusters.flatMap((c) => Array.from({ length: Math.min(each, c.length) }, (_, i) => c[Math.floor(((i + 0.5) * c.length) / Math.min(each, c.length))]));
-const data = JSON.parse(readFileSync(path.join(web, "data/inquiries.json"), "utf8"));
-const inquiries = data.inquiries.map((q) => `/inquiry/${q.name}`);
-const shelved = data.trees.filter((t) => t.chapters);
+const garden = JSON.parse(readFileSync(path.join(web, "data/garden.json"), "utf8"));
+const plan = readPlan(root);
+const all = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries));
+const inquiries = all.map((q) => `/inquiry/${q.id}`);
+const trees = plan.trees.map((t) => `/plan/${t.id}`);
+const shelved = garden.shelves;
 // Entry by entry, what each chapter must show.
 const chapters = new Map(
   shelved.flatMap((t) => {
-    const dir = path.join(root, "library/index", t.chapters.index);
+    const dir = path.join(root, "library/index", t.index);
     const files = readdirSync(dir).filter((f) => /^chapter-.*\.json$/.test(f));
     return files.map((f) => [`/library/${t.name}/${/^chapter-(.*)\.json$/.exec(f)[1]}`, JSON.parse(readFileSync(path.join(dir, f), "utf8")).entries]);
   }),
 );
-const gathered = data.inquiries
-  .filter((q) => shelved.some((t) => t.name === q.tree))
-  .flatMap((q) => parseMap(readFileSync(path.join(root, q.map), "utf8")).members)
-  .filter((m) => m.proposed && m.names.length && !devs.includes(`/read/${m.proposed}`))
-  .map((m) => `/read/${m.proposed}`);
+const gathered = all.filter((q) => q.designed).flatMap((q) => q.readings.filter((r) => !r.exists && r.atoms.length).map((r) => `/read/${q.id}.${r.id}`));
 
 const file = new Map(clusters.flat().map((u) => u.slice(6)).map((id) => [id, null]));
 for (const d of readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }))
@@ -59,7 +58,7 @@ const wrong = {
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
+const queue = ["/", "/library", "/plan", ...trees, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();

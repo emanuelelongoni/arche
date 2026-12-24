@@ -1,5 +1,7 @@
 # A map of the inquiry "quotients"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 21 December 2026. A proposal, written by Fable as stage 1 of issue 582 under the common brief of tracker issue 580. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of the first inquiry](../level-2-map.md), which is the model, and uses the capability words of [the gluing trial](../gluing-trial.md#the-capabilities-defined). "The first map" below means that document, and its handles (**lagrange**, **orbit**, **hk-size**, **ambiguity**, **double**, **iso-fails**, **index**, **torsor**, **burnside**) are used as it defines them.
 
 No atom, development or ticket was written for this map. Each development has a short handle in bold, for this document only. An atom numbered Q01 to Q07 does not exist yet and is specified in section 5. Linear algebra is out of scope.

@@ -21,7 +21,7 @@ An inquiry stands here in one of two states.
 - **An outline** is a question with readings under it, and a reading is a question with a list of statements. It lives in `units/`. It says that a place is wanted. It is not enough to write from.
 - **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6, and wait for the review.
 
-A designed inquiry has an `answer` and says what `belongs` to it. Each of its readings has:
+A designed inquiry has a `title` of a few words, an `answer`, and says what `belongs` to it. Each of its readings has:
 
 | Field | What it says |
 |---|---|
@@ -112,4 +112,5 @@ The seven readings of iteration 1 belong to inquiries that iteration 2 completes
 
 - `units/*.yaml`, one per tree, `designs/*.yaml`, one per designed inquiry, and `arcs.yaml` are the source.
 - `order.yaml` is made from the proofs. Run `python3 tools/levels.py --order --write` after a reading has gained, lost or changed its atoms or its name.
+- The web app reads the same files and no other plan. A designed inquiry stands in its garden, the rest under "The whole plan".
 - `pages/` is made from them. Change the source, then run `python3 tools/levels.py --write`. The tool finds names used twice, links that lead nowhere, a circular order, a design that lacks part of the form or names an atom the library does not hold, and pages out of date.

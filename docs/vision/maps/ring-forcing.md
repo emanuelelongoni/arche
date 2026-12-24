@@ -1,5 +1,7 @@
 # A map of the inquiry "forcing"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again; not accepted by the owner.** It is one of the four maps gathered in [ring-theory.md](ring-theory.md), which gives the order of work and the decisions asked of the owner. The form is that of [the map of the first inquiry](../level-2-map.md), and the capability words are those of [the gluing trial](../gluing-trial.md#the-capabilities-defined).
 
 No atom, development or ticket was written for this map. Handles in bold are for these maps only. An atom numbered F01 to F21 does not exist yet and is specified in section 5. A unit such as `R.t6.15` is an entry of [the index of the source](../../../library/index/R/README.md), followed by the ticket that will supply it.

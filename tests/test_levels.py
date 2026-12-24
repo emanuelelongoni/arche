@@ -24,7 +24,7 @@ def test_a_broken_link_a_second_name_and_a_circle_are_found():
 
 def designed():
     reading = {"id": "a", "question": "Why?", "role": "spine", "answer": "Because.", "opening": "Look.", "able": ["say why"], "atoms": ["x.y"]}
-    return {"id": "q", "question": "Why?", "answer": "Because.", "belongs": "Whys.", "readings": [reading, {**reading, "id": "b"}]}
+    return {"id": "q", "title": "Whys", "question": "Why?", "answer": "Because.", "belongs": "Whys.", "readings": [reading, {**reading, "id": "b"}]}
 
 
 def test_the_form_of_a_designed_inquiry():

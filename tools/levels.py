@@ -176,7 +176,7 @@ def check(trees, plan):
 
 def form(q):
     """What is missing or wrong in the form of a designed inquiry. README.md says what each field is for."""
-    faults = [f"{q['id']}: designed, but without {k}" for k in ("question", "answer", "belongs", "readings") if not q.get(k)]
+    faults = [f"{q['id']}: designed, but without {k}" for k in ("title", "question", "answer", "belongs", "readings") if not q.get(k)]
     place = {r["id"]: n for n, r in enumerate(q.get("readings", []))}
     for n, r in enumerate(q.get("readings", [])):
         me = name(q, r)
@@ -219,6 +219,8 @@ def held(trees, library, root=ROOT):
                         faults.append(f"{me}: {a} is a {library[a][0]}, listed under {key}")
             if r.get("exists") and not (root / "library/developments" / (r["exists"] + ".md")).exists():
                 faults.append(f"{me}: no such finished reading: {r['exists']}")
+    placed = {r.get("exists") for *_, q in walk(trees) if q.get("designed") for r in q["readings"]}
+    faults += [f"{f.stem}: written, and in no designed inquiry" for f in sorted((root / "library/developments").glob("dev.*.md")) if f.stem not in placed]
     return faults
 
 

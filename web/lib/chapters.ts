@@ -1,6 +1,6 @@
 // The index of a source as chapters: our description of each entry and our atoms for it. The index
 // also records how the source prints a thing; nothing of that is read here.
-import transcription from "../data/inquiries.json";
+import garden from "../data/garden.json";
 import { hasAtom, listDir, readText } from "./repo";
 
 export interface Entry {
@@ -19,6 +19,9 @@ export interface Chapter {
 }
 /** The chapters of one subject. */
 export interface Shelf {
+  /** Its address: /library/<name>. */
+  name: string;
+  /** Its tree in the plan. */
   tree: string;
   title: string;
   chapters: Chapter[];
@@ -28,13 +31,11 @@ const g = globalThis as typeof globalThis & { __archeShelves?: Map<string, Shelf
 
 export const entryName = (kind: string) => ({ result: "Result", example: "Example", remark: "Remark", exercise: "Exercise" })[kind] ?? kind;
 
-
 export function shelves(): Map<string, Shelf> {
   if (g.__archeShelves) return g.__archeShelves;
   const out = new Map<string, Shelf>();
-  for (const t of transcription.trees) {
-    if (!("chapters" in t) || !t.chapters) continue;
-    const dir = `library/index/${t.chapters.index}`;
+  for (const t of garden.shelves) {
+    const dir = `library/index/${t.index}`;
     const edition = JSON.parse(readText(dir, "edition.json")) as { chapters: Record<string, { title: string; heading?: string }> };
     const chapters = listDir(dir).flatMap((f) => {
       const key = /^chapter-(\w+)\.json$/.exec(f)?.[1];
@@ -42,17 +43,9 @@ export function shelves(): Map<string, Shelf> {
       const raw = JSON.parse(readText(dir, f)) as { entries: Entry[] };
       return [{ key, title: edition.chapters[key]?.title ?? key, entries: raw.entries.map((e) => ({ id: e.id, kind: e.kind, about: e.about, atoms: e.atoms.filter(hasAtom) })) }];
     });
-    out.set(t.name, { tree: t.name, title: t.title, chapters });
+    out.set(t.name, { name: t.name, tree: t.tree, title: t.title, chapters });
   }
   return (g.__archeShelves = out);
-}
-
-const units = new Map<string, string[]>();
-/** The atoms a name in a map stands for: an atom, or a unit of an index. */
-export function resolve(name: string): string[] {
-  if (hasAtom(name)) return [name];
-  if (!units.size) for (const s of shelves().values()) for (const c of s.chapters) for (const e of c.entries) units.set(e.id, e.atoms);
-  return units.get(name) ?? [];
 }
 
 /** Entries that name an atom, with their chapters. */

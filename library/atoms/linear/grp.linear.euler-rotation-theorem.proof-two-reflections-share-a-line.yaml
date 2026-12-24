@@ -104,3 +104,14 @@ source:
   first: 660
   last: 660
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/EulerByReflections.lean
+  declaration: Arche.Lessons.Linear.EulerByReflections.eulerByReflections
+  scope: 'Proves parts 1 to 4, with the statement of EulerRotation.eulerRotation, for a real 3 by 3 matrix A in
+    SO(3), by the steps of the atom in order. The auxiliary lemma bridge, which is not part of the atom''s argument,
+    turns A into a linear isometry equivalence of EuclideanSpace ℝ (Fin 3) of determinant 1. Step 1 quotes ReflectionsGenerate.twoReflections,
+    the certificate of part 4 of grp.linear.reflections-generate-orthogonal-groups. Step 2, the core step, is the
+    block common: the linear map tests into Fin 2 → ℝ given by the two normals, range of dimension at most 2, LinearMap.finrank_range_add_finrank_ker
+    for the quoted rank-nullity, a non-zero kernel vector, fixed by both reflections by mirrorFacts (the quoted
+    part 1 of grp.linear.reflection-in-a-hyperplane), then normalised. Step 3 quotes EulerRotation.rotation, the
+    certificate of grp.linear.rotation-about-a-fixed-unit-vector, for every fixed unit vector. No step is left out.'

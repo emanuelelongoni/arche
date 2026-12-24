@@ -1,189 +1,129 @@
 ---
 id: dev.grp.actions.cauchy.rotating-tuples
-title: Why does a prime that divides the order give an element of that order?
+title: Where does an element of order p come from?
 status: draft
-commission: the entry "cauchy" in docs/vision/maps/orbit-sums.md (inquiry "orbit sums", issue 581, the spine)
+commission: the entry "cauchy" in docs/vision/maps/orbit-sums.md (inquiry "orbit sums", the spine)
 checks: dev.grp.actions.cauchy.rotating-tuples/checks/
 purpose: >-
-  For a reader who can use the fixed-point congruence when the group and the set are handed over:
-  how to prove Cauchy's theorem, where neither is. A set is built for the purpose, the tuples of
-  elements of $G$ with product $e$; a group of order $p$ brought in from outside rotates them; the
-  fixed tuples are the solutions of $x^p = e$. The count gives an element of order $p$, and then
-  the number of such elements and of the subgroups of order $p$, modulo $p$. For $p = 2$ it is the
-  pairing of each element with its inverse, and for a composite divisor it fails at two places.
+  In a group of even order one finds an element of order 2 by pairing each element with its inverse. The
+  same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
+  product is e, and count those that do not change. This proves Cauchy's theorem, and it also counts the
+  elements of order p.
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
-  - {atom: grp.actions.fixed-point-congruence, capability: state}
-  - {atom: grp.actions.action, capability: read}
-  - {atom: grp.actions.fixed-points, capability: read}
-  - {atom: grp.actions.orbits-partition, capability: read}
-  - {atom: grp.foundations.order-of-element, capability: read}
-  - {atom: grp.foundations.cyclic-group, capability: read}
-  - {atom: grp.cosets.lagrange, capability: state}
-  - {atom: grp.cosets.order-of-element-divides, capability: state}
-  - {atom: grp.cosets.prime-order-cyclic, capability: state}
+  - {atom: grp.foundations.order-of-element, capability: apply}
+  - {atom: grp.cosets.lagrange, capability: apply}
 ---
 
-Lagrange's theorem forbids. In a finite group the order of every element divides the order of the group, so a group of order $12$ has no element of order $5$, and none of order $8$. It says nothing in the other direction: that $3$ divides $12$ does not, by Lagrange's theorem, put an element of order $3$ into a group of order $12$. This development is about the other direction. Given a divisor $d$ of $|G|$, must $G$ have an element of order $d$?
+Take a group with an even number of elements, and pair each element with its inverse. [Some elements are their own partner][^inverses], and the identity is one of them. If it were the only one, the others would go off in pairs, and the number of elements would be odd. So there is another element $a$ with $a = a^{-1}$, that is, with $a^2 = e$. It has order $2$.
 
-Two groups are enough to see what the answer can be. Before reading the last part of the example that follows, answer its prompt yourself.
+We were told only that the order is even, and we have an element of order $2$. Does a group whose order is divisible by $3$ have an element of order $3$ in the same way?
 
-::atom grp.actions.pair-element-orders-in-s3-and-a4
+Pairing with the inverse is of no use now, because an element that is its own inverse, unless it is $e$, has order $2$. We have to find out what the pairing was really about.
 
-So the answer is "no" for divisors in general, and the two tables suggest that it is "yes" for primes. They also suggest how a proof might go. An element $x$ satisfies $x^p = e$ exactly when its order divides $p$, and for a prime $p$ that means order $1$ or order $p$. Only $e$ has order $1$. An element of order $p$ is therefore a solution of $x^p = e$ other than $e$, and to find one it is enough to show that the solutions are more than one in number. The four counts in the example were not merely more than one: each was a multiple of $p$.
+[^inverses]: ![inverses]
+  The six elements of $S_3$. The two turns are partners, and the other four are left alone.
+
+## Saying it again
+
+When $b$ is the inverse of $a$, the product $ab$ is $e$. So let us look at the pairs $(a, b)$ with $ab = e$. There is one for each $a$. And to pass from $a$ to its inverse is to exchange the two entries, $(a, b) \mapsto (b, a)$, since $ba = e$ as well. The pairs that do not change are the $(a, a)$, with $a^2 = e$.
+
+In this form it is clear what to try for $3$. Take the triples $(a, b, c)$ with
+
+$$abc = e ,$$
+
+and [turn them][^ring]: send $(a, b, c)$ to $(b, c, a)$. A triple that does not change has $a = b = c$, and then $a^3 = e$. That is just what we want to find.
+
+But are we allowed to turn? The group need not be commutative, and we may not reorder a product as we please.
+
+[^ring]: ![ring]
+  Written in a ring, the product is $e$ from whichever entry one begins.
+
+:::pause
+Suppose $abc = e$. Why is $bca = e$?
++++
+From $abc = e$ we see that $bc = a^{-1}$, and so $bca = a^{-1}a = e$. Or conjugate: $bca = a^{-1}(abc)a$. The order of the letters round the ring has stayed the same. An exchange of two neighbours would not be allowed.
+:::
 
 ::check check-01
 
-Here is the theorem. The rest of this development proves it, finds what else the proof gives, and then removes the word "prime" to watch it fail.
+In $S_3$ there are $36$ such triples, because $a$ and $b$ can be anything and then $c$ has to be $(ab)^{-1}$. Turning puts them into families of three, except for the triples that do not change. So the number of the latter is a multiple of $3$. It is not zero, because of $(e, e, e)$. So there are at least two more, and each gives an element of order $3$.
 
-::atom grp.actions.cauchy
+## Cauchy's theorem
 
-## 1. What would be enough
+For a prime $p$ we take $p$ entries. The set is
 
-We want to show that the number of solutions of $x^p = e$ in $G$ is a multiple of $p$. You know a theorem whose conclusion has this shape. Recall it, and read part 2 with care.
+$$X = \lbrace (a_1, a_2, \dots, a_p) : a_1 a_2 \cdots a_p = e \rbrace .$$
 
-::atom grp.actions.fixed-point-exists
+The first $p - 1$ entries are free and the last is determined, so $X$ has $|G|^{p-1}$ elements, a multiple of $p$ if $p$ divides $|G|$. A group of order $p$ turns the ring. Its fixed points are the $(a, a, \dots, a)$ with $a^p = e$, and one of these is $(e, e, \dots, e)$. So there are at least $p$.
 
-Part 2 would prove Cauchy's theorem at once if we had four things: a group whose order is a power of $p$; a finite set on which it acts, with a number of points that $p$ divides; a way of matching the points that the group fixes with the solutions of $x^p = e$; and one fixed point known in advance. The last is no trouble, since $e$ is a solution.
+:::atom grp.actions.cauchy | Cauchy's theorem
+Let $G$ be a finite group, and let $p$ be a prime that divides $|G|$. Then $G$ has an element of order $p$.
+:::
 
-Nothing in the hypotheses supplies the first three. The only group in sight is $G$, and all we know of its order is that $p$ divides it; it need not be a power of $p$, as $6$ and $12$ are not powers of $2$ or of $3$. Nor can we ask $G$ for a subgroup of order $p$: that there is one is part of what we want to prove. So we shall bring in the group that acts from outside, and the set will have to be made.
+Look at who acts here. It is not $G$. The group of order $p$ that turns the ring has nothing to do with $G$, and we brought it with us. Nor was the set $X$ there beforehand. We made both, in such a way that a fixed point would be the thing we wanted, and that one fixed point would be known from the start.
 
-## 2. A set made for the purpose
+## Where the prime was needed
 
-What should the set be? Its fixed points are to be the solutions of $a^p = e$. Write such a solution out as a product, $a \cdot a \cdots a = e$ with $p$ factors, and look at it as a list: the list $(a, a, \dots, a)$ of length $p$ has product $e$. Among all lists of length $p$, the ones with every entry the same are those that do not change when the list is turned round by one place. That is a description of them as fixed points. It asks for the set of all lists of length $p$ with product $e$, and for rotation as the action.
+A group of order $4$ can turn rings of four entries. So let us repeat the argument with $4$ in place of $p$ and see how far it goes. It must fail somewhere: the group $V_4$, in which every element other than $e$ has order $2$, has order $4$ and no element of order $4$.
 
-The construction does not need the length to be prime, and it is clearer without that assumption. Here it is for every length $n \ge 1$. From here on the letter $\rho$ is the rotation, and no longer the remainder that it named in the proposition of section 1.
-
-::atom grp.actions.rotation-of-tuples-with-product-e
-
-Step 2 is the point at which the construction could have failed. In a group that is not abelian a product can change when its factors are rearranged, and a set of lists defined by their product has no reason to be preserved by a rearrangement. Rotation is special: moving the first factor to the end conjugates the product, and $e$ has no conjugate but itself.
+There are $4^3 = 64$ rings with product $e$.
 
 ::check check-02
 
+Two things have gone wrong. A ring such as $(a, b, a, b)$ comes back after a half turn, so there are families of two, and from the sizes of the families we learn only that the number of fixed rings is even. [It is in fact a multiple of $4$][^frobenius], but turning rings does not show it. And knowing it would not help, because a fixed ring only gives $a^4 = e$, and that is true of an element of order $2$ as well. For a prime $p$, $a^p = e$ leaves no choice: the order of $a$ is $1$ or $p$.
+
+[^frobenius]: This is so in every group whose order is divisible by $4$, by a theorem of Frobenius. See [[grp.actions.false-element-of-every-divisor-order.witness]].
+
+## The argument counts
+
+We asked for one element, and the method has told us more. It says that the number of solutions of $a^p = e$ is a multiple of $p$. Take away $e$, and the elements of order $p$ are left. Each subgroup of order $p$ holds $p - 1$ of them, and two such subgroups share only $e$.
+
+:::atom grp.actions.solutions-of-x-to-the-p | How many there are
+Let $p$ be a prime that divides the order of a finite group $G$.
+
+- The number of $a$ in $G$ with $a^p = e$ is a multiple of $p$.
+- The number of elements of order $p$ is one less than a multiple of $p$.
+- The number of subgroups of order $p$ is one more than a multiple of $p$.
+:::
+
+:::pause
+How does the third line follow from the second?
++++
+Let there be $k$ subgroups of order $p$. Then there are $k(p-1)$ elements of order $p$, and modulo $p$ this is $-k$. The second line says that it is also $-1$. So $k \equiv 1$.
+:::
+
 ::check check-03
-
-For $n = 2$ the set is a familiar one. A pair $(x, y)$ has $xy = e$ exactly when $y = x^{-1}$, so $X_2$ consists of the pairs $(x, x^{-1})$, one for each element $x$ of $G$, and rotation exchanges $(x, x^{-1})$ with $(x^{-1}, x)$. We shall come back to this in section 5.
-
-## 3. The prime
-
-Take $n = p$. Of the four things wanted in section 1, the construction gives the group, of order $p$; the set, with $|G|^{p-1}$ points; and the matching of fixed points with solutions of $a^p = e$. The proof of the theorem can now be read. Its Steps 1 to 4 are the construction you have just read, with $n = p$; what is new is in its first step, where $p$ divides the number of tuples, and in Steps 5 and 6.
-
-::atom grp.actions.cauchy.proof-rotate-tuples-with-product-e
-
-Step 5 is part 2 of the proposition of section 1: the number of points is a multiple of $p$, one fixed point is known, so there are at least $p$. The proof takes it from the congruence directly.
-
-Notice where the element of order $p$ comes from. The proof does not name it. It counts a set in which such an element would show itself as a fixed tuple other than $(e, \dots, e)$, and the count leaves no room for there to be none.
 
 ::check check-04
 
-An example shows the orbits that the proof never needs to look at.
+## The other way round
 
-::atom grp.actions.eg-rotation-proof-in-s3
+Lagrange's theorem says that the order of an element divides the order of the group. So in a group of order $p^n$ every element has order a power of $p$. Cauchy's theorem lets us go back. If another prime $q$ divided $|G|$, there would be an element of order $q$.
+
+:::atom grp.actions.prime-power-order-by-elements | Told by its elements
+The order of a finite group is a power of the prime $p$ exactly when the order of every one of its elements is a power of $p$.
+:::
 
 ::check check-05
 
-## 4. What the count says besides
+One question is left open. If $p^2$ divides $|G|$, or $p^3$, Cauchy's theorem still gives only an element of order $p$, and we have seen in $V_4$ that we cannot ask for an *element* of order $p^2$. Could we ask for a *subgroup* of that order?
 
-The proof used less than it found. It needed the number of solutions of $x^p = e$ to be more than one, and it showed that number to be a multiple of $p$. That is a theorem in its own right, and two more follow from it.
+## What to take with you
 
-::atom grp.actions.solutions-of-x-to-the-p
+- If a trick works for $2$, say it again in words that do not mention $2$. "Equal to its inverse" became "unchanged by turning".
+- The group that acts need not be the group you study, and the set can be made for the purpose.
+- Keep a fixed point in hand. Here it was the ring in which every entry is $e$.
+- A count modulo $p$ gives existence, and it gives a number as well. It is worth reading twice.
 
-Statement 3 speaks of subgroups, and the count was of elements. To pass from one to the other we need to know how the elements of order $p$ are distributed among the subgroups of order $p$. The answer needs no action, and the group need not be finite.
+## Problems
 
-::atom grp.actions.count-of-elements-of-order-p
+In the last one, remember that you may not assume more about the number of subgroups than the count gives.
 
-::atom grp.actions.count-of-elements-of-order-p.proof-partition-by-generated-subgroup
-
-Now the theorem can be proved. Its first step is the count of section 3, taken this time from the construction and not from the proof of Cauchy's theorem.
-
-::atom grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples
-
-The theorem gives both numbers modulo $p$ and neither of them exactly. A table of small cases shows how much that leaves open.
-
-::atom grp.actions.eg-elements-of-order-p-in-small-groups
-
-::check check-06
-
-Two mistakes lie close to the theorem. The first reads "congruent to $1$" as "equal to $1$".
-
-::atom grp.actions.false-unique-subgroup-of-order-p
-
-::atom grp.actions.false-unique-subgroup-of-order-p.witness
-
-The second takes a set whose size is a multiple of $p$ for a subgroup.
-
-::atom grp.actions.false-solutions-of-x-to-the-p-form-a-subgroup
-
-::atom grp.actions.false-solutions-of-x-to-the-p-form-a-subgroup.witness
-
-## 5. The prime two
-
-For $p = 2$ the theorem says that a finite group of even order has an element of order $2$, and it can be proved in two lines by a device that looks nothing like a set of tuples.
-
-::atom grp.actions.eg-p-equals-two-by-inverses
-
-The second part of the example is the remark that closed section 2: the set $X_2$ is a copy of $G$, and rotation is inversion. So the pairing of each element with its inverse is not a different proof for the prime $2$. It is the rotation proof, in the one case where the set that had to be built turns out to be the group itself.
-
-The result for $p = 2$ is usually stated on its own, with a converse.
-
-::atom grp.foundations.even-order-has-involution
-
-An involution is an element of order $2$. The example above proves part 1, in the form "$|G|$ minus the number of solutions of $x^2 = e$ is even", and from it part 3 and one half of part 2: if $|G|$ is even, there is an involution. The other half of part 2 is the direction we set aside at the start: an involution has order $2$, and the order of an element divides the order of the group.
-
-## 6. Why a prime
-
-The opening example showed composite divisors that are the order of no element. Here is the claim as a claim, with the smallest group that refutes it.
-
-::atom grp.actions.false-element-of-every-divisor-order
-
-::atom grp.actions.false-element-of-every-divisor-order.witness
-
-The witness names two places at which the rotation argument breaks for $d = 4$. They are different in kind, and the next two checks take them one at a time. The first is about the orbits.
-
-::check check-07
-
-So the argument of Step 5 fails for $d = 4$: there are orbits of two tuples, and the sizes of the orbits no longer show that the fixed tuples are a multiple of $4$ in number. In $V_4$ their number is a multiple of $4$ all the same. The second check asks what is then left of the proof.
-
-::check check-08
-
-The method of the proof, apart from the particular set, has been recorded on its own.
-
-::atom tech.cyclic-shift-on-tuples
-
-Statement 2 of the theorem of section 4 fails for a composite number as well. Step 2 of its proof used that a solution of $x^p = e$ other than $e$ has order $p$. For a composite $d$, a solution of $x^d = e$ other than $e$ need not have order $d$: in $V_4$ every element is a solution of $x^4 = e$, and none has order $4$.
-
-::atom grp.actions.false-elements-of-order-d-congruence
-
-::atom grp.actions.false-elements-of-order-d-congruence.witness
-
-With both hypotheses in view, state the theorem once more.
-
-::check check-09
-
-Cauchy's theorem is a partial converse to Lagrange's, and the two together settle a question about groups of prime power order that neither settles alone.
-
-::atom grp.actions.prime-power-order-by-elements
-
-::atom grp.actions.prime-power-order-by-elements.proof-lagrange-one-way-cauchy-the-other
-
-::check check-10
-
-## 7. The proof among its neighbours
-
-The fixed-point congruence has now been used once more, and it is worth setting this use beside the others. The comparison that follows has seven rows. The third is the proof of section 3. The first two concern the centre of a group of prime power order, and the last four concern subgroups of order a power of $p$ in a group whose order need not be such a power; if you have not met those arguments, read the three readings, the third row, and the second paragraph of "What the table shows".
-
-::atom grp.actions.fixed-point-counts-compared
-
-In the third row the group that acts was not looked for inside $G$. It was chosen for its order alone, and any cyclic group of order $p$ would serve, since the action was defined through the powers of a generator. The set was not given either. What the hypotheses of the theorem supplied was one number, $|G|$, and the fact that $p$ divides it; the set was made so that this fact would become a statement about its size.
-
-## Work
-
-The first problem is practice with the construction, on two groups. The second tests the theorem of section 4 and what it does not say. The third asks for a smallest example and a proof that it is smallest. The fourth is a use of Cauchy's theorem in one line.
-
-::problem x.grp.actions.cauchy.01
+::problem x.grp.actions.cauchy.12
 
 ::problem x.grp.actions.cauchy.04
 
-::problem x.grp.actions.cauchy.16
+::problem x.grp.actions.cauchy.05
 
-::problem x.grp.actions.cauchy.12
+::problem x.grp.actions.cauchy.16

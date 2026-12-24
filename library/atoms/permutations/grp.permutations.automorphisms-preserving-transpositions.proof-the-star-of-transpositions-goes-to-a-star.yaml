@@ -147,3 +147,16 @@ source:
   first: 788
   last: 788
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.starOfTranspositions
+  scope: 'Proves the theorem for Perm (Fin n) and every n (degree 0 included), with the description of the permutation
+    and its uniqueness for n at least 3, by the steps of the atom in order; the point 1 of the prose is 0 in Fin
+    n. Step 1 is smallDegreeIdentity. Step 2 is sharedOrder ((a b)(a c) is a 3-cycle, of order 3), disjointOrder
+    (order 2 without a common point), swapOverlap and commonEndpoint. Step 3 is the block images inside preservingTranspositionsIsInner,
+    which transports the order 3 with MulEquiv.orderOf_eq. Step 4, the core step, is the block star there: a third
+    image avoiding a would close the triangle, whose product swap a b * swap a c * swap c b = swap a c has order
+    2, against fourOrder, the order 4 of the product of three transpositions of the star. Step 5 builds the permutation
+    from the common point and the tips and proves the conjugation on the star. Step 6 is agreeOnStar with agreeOnSwaps.
+    Step 7 is preservingTranspositionsIsUniquelyInner with eqOneOfCommutesWithSwaps (trivial centre). No step is
+    left out.'

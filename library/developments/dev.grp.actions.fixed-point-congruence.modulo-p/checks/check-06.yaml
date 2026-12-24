@@ -1,40 +1,30 @@
 id: dev.grp.actions.fixed-point-congruence.modulo-p.check-06
 development: dev.grp.actions.fixed-point-congruence.modulo-p
 about:
-  atom: tech.count-fixed-points-mod-p
-capability: select
-form: match
+  atom: grp.actions.orbit-of-size-prime-to-p
+capability: apply
+form: choice
 question: |-
-  The three readings of the congruence have these premises, for a group of order a power of the prime $p$ acting on a finite set.
-
-  - (a) The size of the set is known and is not a multiple of $p$.
-  - (b) The size of the set is a multiple of $p$, and one fixed point is known.
-  - (c) The fixed points are known.
-
-  In each situation below, say which reading has its premises met by what is given, or that none has.
-match:
-  left:
-  - "A group of order $125$ acts on a set of $625$ points. One point is known to be fixed by every element; whether any other is fixed is not known."
-  - "A group of order $7$ acts on a finite set whose size has not been found. Exactly three points are fixed by every element, and they have been found."
-  - "A group of order $81$ acts on a set of $100$ points. Nothing is known about its fixed points."
-  - "A group of order $9$ acts on a set of $12$ points. Nothing is known about its fixed points."
-  - "A group of order $12$ acts on a set of $7$ points. Nothing is known about its fixed points."
-  right: ["reading (a)", "reading (b)", "reading (c)", "none of the three"]
-  answer: [1, 2, 0, 3, 3]
+  A group $G$ of order $24 = 2^3 \cdot 3$ acts on a set $X$ with $10$ points. Nothing else is known. Select every statement that must be true.
+choice:
+  multiple: true
+  options:
+  - "Some orbit has a number of points that $3$ does not divide."
+  - "Some point has a stabiliser whose order is divisible by $3$."
+  - "Some point has a stabiliser whose order is divisible by $8$."
+  - "Every point has a stabiliser whose order is divisible by $3$."
+  - "Some point is fixed by every element of $G$."
+  answer: [0, 1]
 explanation: |-
-  *First.* $125 = 5^3$, the size $625$ is a multiple of $5$, and one fixed point is known: reading (b). There are at least $5$ fixed points.
+  Take $p = 3$, so that $|G| = 3^1 \cdot 8$. Since $3$ does not divide $10$, assertion (a) gives a point whose orbit has a size that $3$ does not divide, and assertion (b) says that the stabiliser of that point has order divisible by $3$. So the first two statements must hold.
 
-  *Second.* The fixed points are known and the size is not: reading (c). The size of the set is congruent to $3$ modulo $7$.
+  For $p = 2$ assertions (a) and (b) say nothing, because $2$ divides $10$. The graded form does apply, with $k = 1$, because $4$ does not divide $10$; but it promises only a stabiliser of order divisible by $2^{3-1} = 4$, and the third statement can fail. Let the integers modulo $24$, under addition, act on the disjoint union of one copy of the integers modulo $2$ and two copies of the integers modulo $4$, by $a \cdot x = x + a$ in each copy. That is $2 + 4 + 4 = 10$ points. A point of the first copy is fixed by the even residues, of which there are $12$; a point of the other copies is fixed by the multiples of $4$, of which there are $6$. Neither $12$ nor $6$ is divisible by $8$. In the same action the element $1$ moves every point, so the fifth statement fails too.
 
-  *Third.* $81 = 3^4$ and $100$ is not a multiple of $3$: reading (a). A fixed point exists.
-
-  *Fourth.* $9 = 3^2$, but $12$ is a multiple of $3$ and no fixed point is known. The congruence says that the number of fixed points is a multiple of $3$, and that number can be $0$: let $\mathbb{Z}/9\mathbb{Z}$ act on the twelve points through the powers of $h = (1\,2\,3)(4\,5\,6)(7\,8\,9)(10\,11\,12)$, which is possible because $h^9 = e$. No point is fixed.
-
-  *Fifth.* $12$ is not a power of a prime, so the congruence is not available for either of the primes that divide it, and here its conclusion fails for both. Let $\mathbb{Z}/12\mathbb{Z}$ act on the seven points through the powers of $h = (1\,2\,3)(4\,5\,6\,7)$, for which $h^{12} = e$. No point is fixed, and $7$ is congruent to $0$ neither modulo $2$ nor modulo $3$.
+  For the fourth, let the integers modulo $24$ act in the same way on the disjoint union of the integers modulo $6$ and the integers modulo $4$, again $10$ points. A point of the first part is fixed by the multiples of $6$, of which there are $4$, and $3$ does not divide $4$. The statement promises one point with a large stabiliser, not all.
 lean:
   path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check06.lean
   declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check06.certificate
-  scope: "Proves the first three numerical conclusions, exhibits the two fixed-point-free actions on blocks of the stated lengths, and excludes prime-power order 12 and both proposed divisibilities of 7. Also checks the powers and divisibilities that decide the premises of (a) and (b) in the first, third and fourth situations. Does not formalize what the reader knows or the assignment of reading labels."
+  scope: "For every action of a group of order 24 on ten points, proves the first two options together. Refutes the other three by one action of C₄ × C₆ on the disjoint sum C₄ ⊕ C₆, checking the action laws, cardinalities and stabilizers. The explanation uses different actions."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: "GPT-6.3 Astra"

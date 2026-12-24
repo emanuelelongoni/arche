@@ -122,3 +122,15 @@ source:
   first: 501
   last: 501
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/InvolutionsAndQuaternionsInSL2.lean
+  declaration: Arche.Lessons.Linear.InvolutionsAndQuaternionsInSL2.involutions
+  scope: 'For SL₂(F) over a field, by the steps of the atom in order. Step 1 is squareFormula, from NonsplitTorus.traceDet
+    (the quoted grp.linear.two-by-two-trace-determinant-identity) with determinant 1. Step 2, the core step, is
+    linearCondition: A·A = 1 exactly when (tr A)·A = 2·1. Step 3 is squareOneOdd (the trace is non-zero, A = (2/τ)·1
+    is scalar, a² = 1), orderTwoOdd and subgroupUnique (at most one element of order 2 in each subgroup). Step 4
+    is squareOneEven and orderTwoEven. Step 5 is count: a bijection from the pairs (a, b) with b ≠ 0 together with
+    the elements c onto the matrices of determinant 1 and trace 0, with c = (1 − a²)/b when b ≠ 0 and a = 1 when
+    b = 0, then the identity is removed. Step 6 is centre, with SylowOfSL2.memCentreIff for part 2 of the quoted
+    grp.linear.centre-of-gl. The final declaration involutions assembles them. No step is left out; the examples
+    in GL₂ and SL₃ are not formalised.'

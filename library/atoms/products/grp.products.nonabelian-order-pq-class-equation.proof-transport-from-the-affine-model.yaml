@@ -120,3 +120,24 @@ source:
   first: 619
   last: 619
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQClasses.lean
+  declaration: Arche.Lessons.Products.OrderPQClasses.transportFromTheAffineModel
+  scope: 'For primes p < q and a finite non-commutative group G of order pq, proves the whole statement by the steps
+    of the atom, with no isomorphism assumed. Step 1: the quoted results have no certificate and are proved in the
+    file by other means than their own atoms: structurePQ gives what is used of grp.sylow.order-pq-structure (one
+    subgroup Q of order q, normal, containing the elements of order q; the elements outside Q have order p; a complement
+    of order p), through Mathlib''s Sylow existence, Subgroup.normal_of_index_eq_minFac_card and Subgroup.isComplement''_of_coprime,
+    without counting the subgroups of order p; `model` gives p ∣ q − 1 and the isomorphism of grp.sylow.nonabelian-order-pq-is-affine
+    onto the group of affine maps with multiplier a p-th root of one, carrying Q onto the translations, through
+    Mathlib''s SemidirectProduct.mulEquivSubgroup and the conjugation action of the complement, not through the
+    action on cosets; rootsCard is the quoted grp.sylow.roots-of-one-mod-q and translationPowers the description
+    of the translations as the powers of the translation by 1. Step 2, the core step: `transport` proves for any
+    isomorphism F that the image of the class of x is the class of F(x) (inclusion by multiplicativity, equality
+    by surjectivity, equal size by injectivity) and that the classes correspond bijectively. Step 3: Q is generated
+    by the preimage of the translation by 1, F(Q) is the group of translations, and pullFamily carries the three
+    families of conjugateByMultipliersAndByTranslations with d = p back to G: the identity, (q − 1)/p classes of
+    p elements filling Q without the identity (the elements of order q) and p − 1 classes of q elements filling
+    the complement of Q (the elements of order p), with the number of classes and the class equation. Step 4: centralSingleton
+    (an element is central exactly when its class is a singleton) and the class sizes p and q give a trivial centre.
+    The cases p = 2 and (3, 7) are not formalised.'

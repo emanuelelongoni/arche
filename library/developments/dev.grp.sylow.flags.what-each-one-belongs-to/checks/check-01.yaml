@@ -1,0 +1,29 @@
+id: dev.grp.sylow.flags.what-each-one-belongs-to.check-01
+development: dev.grp.sylow.flags.what-each-one-belongs-to
+about:
+  atom: grp.sylow.pair-squares-and-lines
+capability: apply
+form: choice
+question: |-
+  Coordinates are integers modulo $3$. The matrix
+  $$g = \begin{pmatrix} 2 & 1 \\ 2 & 0 \end{pmatrix}$$
+  has order $3$. Along which of the four lines through $0$ does it slide?
+choice:
+  multiple: false
+  options:
+  - 'the line of $(1, 0)$'
+  - 'the line of $(0, 1)$'
+  - 'the line of $(1, 1)$'
+  - 'the line of $(1, 2)$'
+  answer: [3]
+explanation: |-
+  A slide fixes the points of its line, so look for a vector with $g(x, y) = (x, y)$. Now $g(x, y) = (2x + y,\ 2x)$, and $2x = y$ is the second condition. The first, $2x + y = x$, says $y = -x$, which is the same thing modulo $3$. So the fixed vectors are the multiples of $(1, 2)$.
+
+  And $g$ moves the other points in that direction: $g(1, 0) - (1, 0) = (1, 2)$ and $g(0, 1) - (0, 1) = (1, -1) = (1, 2)$.
+lean:
+  path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Check01.lean
+  declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Check01.certificate
+  scope: "The matrix (2 1; 2 0) over F_3 is invertible of order 3, fixes every point of the line of (1, 2) and moves every point in its direction; it is not a slide along the line of (1, 0), of (0, 1) or of (1, 1)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

@@ -99,3 +99,14 @@ annotations:
   uses_note:
   - Over a commutative ring, $\det(AB) = \det A \det B$ and $A \operatorname{adj}(A) = \operatorname{adj}(A)
     A = (\det A) I$.
+lean:
+  path: lean/Arche/Lessons/Linear/GeneralLinearOverRing.lean
+  declaration: Arche.Lessons.Linear.GeneralLinearOverRing.invertWithAdjugate
+  scope: For square matrices over a commutative ring indexed by any finite type, by the steps of the atom in order.
+    Step 1 is identities, which quotes Mathlib's Matrix.det_mul, Matrix.mul_adjugate and Matrix.adjugate_mul. Step
+    2 is detUnit, which takes determinants in AB = 1. Step 3, the core step, is adjugateInverse, which forms B =
+    u⁻¹ adj(A), checks AB = 1 and BA = 1 from the two adjugate identities, and proves that every left inverse equals
+    B by C = C(AB) = (CA)B. Step 4 is the final declaration invertWithAdjugate, which assembles the equivalence
+    and builds the determinant homomorphism on the units of the matrix monoid; Mathlib's units stand for the quoted
+    grp.foundations.units-of-a-monoid. Mathlib's determinant criterion for units and its matrix inverse are not
+    used. No step is left out. The remarks on fields and on the integers are outside the declaration.

@@ -148,3 +148,19 @@ source:
   first: 734
   last: 734
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/PrimitiveByRelation.lean
+  declaration: Arche.Lessons.Permutations.PrimitiveByRelation.primitiveCycles
+  scope: 'Proves both parts for a subgroup of the permutations of a finite type with decidable equality and at least
+    two elements whose action is primitive (MulAction.IsPreprimitive), by the steps of the atom in order, each a
+    block of the proof named in a comment; Mathlib''s Jordan theorems are not used. Step 1 is classes: an element
+    of G carries the class of i onto the class of g i, so each class is a block, and MulAction.IsPreprimitive.isTrivialBlock_of_isBlock,
+    which stands for the quoted grp.linear.primitive-actions-and-blocks, makes a class with two points everything.
+    Step 2 is relabel and swaps: transitivity by conjugating (i j) by (j k), invariance by conjugation, through
+    Equiv.Perm.mul_swap_eq_swap_mul. Step 3 is partOne, with Equiv.Perm.closure_isSwap for the quoted generation
+    by transpositions. Step 4, the core step, is direction, move and triples: when s fixes k, r is s or its inverse
+    with r j = i and r k = k, and r t r⁻¹ is a 3-cycle of G moving i and k, by the repository''s conjugacyRelabelPointMoves
+    and conjugacyRelabelPreservesType. Step 5 is common. Step 6 is contains: the closure of the 3-cycles of G is
+    transitive, by a cycle or its inverse, and is the alternating group by TransitiveThreeCycles.closure_eq_alternatingGroup,
+    the certificate of the quoted theorem. Step 7 is the last block: an odd element τ of G, and an odd σ written
+    as (σ τ⁻¹) τ. No step is left out.'

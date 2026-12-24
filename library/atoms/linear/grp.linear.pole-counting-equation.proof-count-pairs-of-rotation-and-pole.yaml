@@ -118,3 +118,16 @@ source:
   first: 710
   last: 710
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/PoleCountingEquation.lean
+  declaration: Arche.Lessons.Linear.PoleCountingEquation.poleCountingEquation
+  scope: 'All four steps, in order. Step 1 uses the imported polesOfRotationGroup for the action on the finite set
+    of poles, its non-emptiness and the criterion for a pole, Mathlib''s stabilizerEquivStabilizer for conjugate
+    stabilisers and orbitProdStabilizerEquivGroup for the product of orbit size and stabiliser order. Step 2 is
+    fixedStep: it proves that the identity fixes every pole and every other element exactly its two opposite poles.
+    Step 3 applies the orbit counting lemma, Mathlib''s MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group,
+    to the action on the poles, separates the term of the identity, sums the orbit sizes through selfEquivSigmaOrbits
+    and derives both forms of the equation. Step 4 sorts the stabiliser orders and applies the arithmetic theorem
+    solve, which excludes k = 1 and k >= 4, treats k = 2 by the bound 1/n >= 1/N, and k = 3 by forcing n_1 = 2,
+    then n_2 = 2 or 3, then n_3 = 3, 4 or 5. No step is omitted. The second count of the prose, without the lemma,
+    is a remark and is not formalised.'

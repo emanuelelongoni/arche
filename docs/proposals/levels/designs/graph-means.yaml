@@ -1,0 +1,153 @@
+title: Points and lines
+question: What is a graph?
+answer: >-
+  A finite set with a relation that is symmetric and never holds between a point and itself. One draws points and lines, but only the relation counts. Everything else
+  is asked about this relation: when two graphs are the same, where one can go, how few lines hold everything together, when one can walk along every line once, and
+  how many colours keep neighbours apart. A graph is also a space, and then "connected" keeps its meaning.
+belongs: >-
+  A reading belongs if it explains a first property of finite graphs from walks and from maps between graphs. Counting the graphs of a kind, graphs in the plane, eigenvalues, and
+  graphs with many edges belong to the inquiries that follow.
+readings:
+  - id: when-same-graph
+    question: What is a graph, and when are two graphs the same?
+    role: spine
+    answer: >-
+      A graph says of any two points whether they are neighbours. Two graphs are the same, for all purposes, if a matching of their points respects neighbours and
+      non-neighbours. To show that two graphs differ, one needs a property that every such matching preserves. The number of lines at each point is one, and it is not enough.
+    opening: >-
+      Draw a pentagon, and in another colour its five diagonals. The diagonals form a star. Follow the star with a pencil: it is a closed line through all five points, so it is a pentagon again. For which numbers of points can a figure and
+      its missing lines have the same shape?
+    able:
+      - describe a graph as a relation, and pass to its complement
+      - prove that two graphs are isomorphic by a map, and that they are not by a property
+      - count edges by the ends at the points
+      - say why a bijective map that respects neighbours need not be an isomorphism
+    needs:
+      counting-means/when-same-number: Bijective maps and the rule of fibres.
+      counting-means/what-counting-twice-gives: The sum of the degrees counts the ends of all edges.
+    atoms: [comb.count.handshake, comb.walks.self-complementary]
+    shows:
+      terms: [comb.graphs.graph, comb.walks.maps, comb.walks.names]
+      proofs: [comb.count.handshake.proof, comb.walks.self-complementary.proof]
+      refutes: [comb.graphs.false-degrees, comb.walks.false-bijective]
+      examples: [comb.walks.eg-pentagon, comb.graphs.false-degrees.witness, comb.walks.false-bijective.witness]
+    leads:
+      graph-means/when-can-one-go: The hexagon and the two triangles differ because in one of them one cannot go everywhere.
+      ramsey/why-must-six-people-contain: A graph and its complement colour all pairs with two colours. Six points are enough to force a triangle in one of them.
+    note: >-
+      Used from elsewhere: relations and bijective maps. Of the definition of graphs show the first paragraph here, and walks, paths and cycles as far as the hexagon needs them; components and trees come in the
+      two readings that follow. The same holds for the names: complete graph, path, cycle, clique and independent set now, forest and bipartite later. The lemma on the sum of degrees allows several edges between two points; say that our graphs are the case with at most one.
+      Problem: x.comb.graphs.same-degree. The picture shows the pentagon and its star, and
+      beside them the four groups $A$, $B$, $C$, $D$ in a row, with the groups that they are sent to.
+
+  - id: when-can-one-go
+    question: When can one get from one point to another?
+    role: spine
+    answer: >-
+      When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is
+      constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.
+    opening: >-
+      Two white knights stand in the upper corners of a board with $3\times3$ cells, two black ones in the lower corners. Can they change places? Trying moves on the board is confusing. Draw instead a line between any two cells that are
+      one move apart, and pull the lines straight.
+    able:
+      - turn a puzzle with moves into a graph, and find something that no move changes
+      - prove that a graph is connected in three ways, and that it is not by a division
+      - shorten a walk to a path, and measure distance
+      - say what the space of a graph is, and why an interval cannot be divided
+    needs:
+      graph-means/when-same-graph: Graphs, their complements and maps between them.
+    atoms: [comb.walks.shorten, comb.walks.connected, comb.walks.space]
+    shows:
+      terms: [top.coverings.graph]
+      proofs: [comb.walks.shorten.proof, comb.walks.connected.proof, comb.walks.space.proof]
+      examples: [comb.walks.eg-knights]
+    leads:
+      graph-means/what-holds-together: Among the connected graphs with given points, the smallest ones are the trees.
+      spectra/what-powers-matrix-count: How many walks of a given length there are is read off the powers of a matrix.
+    note: >-
+      Used from elsewhere: open sets of the real line, continuous functions and the intermediate value theorem. Of the space of a graph show only its first paragraph up to the open sets; the graphs there may have several edges between two points and loops, ours have not. A reader who does not know spaces
+      may skip the last theorem; say so. Equivalence relation in half a line. Problem: x.comb.walks.complement, whose last part needs the least number of edges of a connected graph; come back to it after the next reading, which proves it. The picture shows the board with the numbers and the ring
+      beside it, with the four knights in their colours.
+
+  - id: what-holds-together
+    question: How few lines hold everything together?
+    role: spine
+    answer: >-
+      With $n$ points $n-1$ lines, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and
+      at the same time the most that has no cycle. Between any two of its points there is exactly one path.
+    opening: >-
+      Butane, a gas in lighters, has 4 carbon atoms. A carbon atom has four bonds, a hydrogen atom one. The atoms can be arranged as a chain or with a branch. In both cases there are 10 hydrogen atoms. Why does the shape not matter?
+    able:
+      - recognise a tree by any two of three properties
+      - decide whether an edge can be removed without cutting the graph
+      - find a spanning tree, and count how many edges are superfluous
+      - use the sum of the degrees together with the number of edges
+    needs:
+      graph-means/when-can-one-go: Connected graphs, and shortening a walk to a path.
+    atoms: [comb.graphs.tree, comb.walks.minimal]
+    shows:
+      proofs: [comb.graphs.tree.proof, comb.walks.minimal.proof]
+      refutes: [comb.walks.false-count]
+      examples: [comb.walks.false-count.witness]
+    leads:
+      graphs-first/what-makes-graph-tree: How many trees are there with $n$ named points, and how many spanning trees has a graph?
+      matroids/what-independence-without-vectors: Sets of edges without a cycle behave like linearly independent vectors, and spanning trees like bases.
+    note: >-
+      The words component, tree, leaf, spanning tree and forest are shown again from the definitions of the first reading. In the first theorem $|E|$ is the number of edges. Its third step, on two different paths, is the hardest; draw it. The problem x.comb.walks.alkanes solves the question of the opening
+      and continues with rings. The picture shows a connected graph with seven points and two superfluous lines, and beside it one of its spanning trees, with the
+      path between two points marked.
+
+  - id: when-every-line-once
+    question: When can one walk along every line exactly once?
+    role: spine
+    answer: >-
+      A walk that passes through a point uses two of its lines. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k$ odd points
+      one needs exactly $k$ walks. To visit every point once is a different question, and no such simple test is known.
+    opening: >-
+      Draw the house of Santa Claus, a square with both diagonals and a roof, without lifting the pencil and without drawing a line twice. Many children find a way. But nobody has ever begun at the tip of the roof. Why?
+    able:
+      - decide from the degrees how many strokes a drawing needs, and where they begin and end
+      - construct a closed walk along every edge from a longest walk
+      - turn a question on bridges, tiles or strokes into a graph
+      - keep walks along every edge apart from cycles through every vertex
+    needs:
+      graph-means/when-can-one-go: Walks and connected graphs.
+      graph-means/when-same-graph: The number of points with an odd degree is even.
+    atoms: [comb.graphs.eulerian, comb.walks.open-euler]
+    shows:
+      proofs: [comb.graphs.eulerian.proof, comb.walks.open-euler.proof]
+      refutes: [comb.walks.false-vertices]
+      examples: [comb.walks.eg-bridges, comb.walks.false-vertices.witness]
+    leads:
+      graphs-first/can-one-walk-along-every: A condition on the degrees that forces a cycle through all points.
+    note: >-
+      The remark after the first proof is the case of two odd points and is contained in the second theorem; leave it out. In the house the crossing of the diagonals is not a point. Its degrees are 2 at the tip, 4 at the two upper corners and 3 at the two lower ones, so every way begins at one lower corner and ends at the other.
+      Problem: x.comb.walks.dominoes. The picture shows the house with the degrees, and the town of Königsberg with a small point on each bridge.
+
+  - id: how-few-colours
+    question: How few colours keep neighbours apart?
+    role: spine
+    answer: >-
+      A colouring is a map to a complete graph that respects neighbours. So colourings can be pulled back along maps, and mutual neighbours need different colours. Two colours suffice exactly if there is no odd cycle. Coloured one after
+      another, with at most $D$ neighbours each, the points need at most $D+1$ colours. No clique need be the reason for many colours.
+    opening: >-
+      Five committees share members as in a pentagon: each one with the next, and the last with the first. Committees that share a member cannot meet at the same hour. No three committees exclude each other pairwise. Are two hours enough?
+    able:
+      - translate a timetable into a colouring
+      - decide whether two colours suffice, and give a colouring or an odd cycle as proof
+      - bound the number of colours from below by a clique and from above by the degrees
+      - see a colouring as a map, and compose it with other maps
+    needs:
+      graph-means/when-same-graph: Maps of graphs, complete graphs and cliques.
+      graph-means/when-can-one-go: Components and walks, on which the colours alternate.
+    atoms: [comb.graphs.bipartite, comb.graphs.colouring, comb.walks.colour-map]
+    shows:
+      proofs: [comb.graphs.bipartite.proof, comb.graphs.colouring.proof, comb.walks.colour-map.proof]
+      refutes: [comb.walks.false-clique]
+      examples: [comb.walks.false-clique.witness]
+    leads:
+      colouring/can-graph-need-many-colours: Graphs without triangles that need as many colours as one likes.
+      colouring/what-chromatic-polynomial-count: The number of colourings, as a function of the number of colours, is a polynomial.
+    note: >-
+      Say that a graph is bipartite if two colours suffice, where one colour may stay unused. The theorem of Brooks and the graphs of Mycielski are only named. In the second part of the greedy theorem the set without edges between them is an independent set. Problem: x.comb.walks.bad-order. The picture shows the pentagon with the colours 1, 2, 1, 2, 3, mapped to the triangle, with
+      the fibre over each corner.

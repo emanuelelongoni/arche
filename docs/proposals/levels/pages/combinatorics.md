@@ -47,6 +47,7 @@ To match a set with an initial piece of the whole numbers. The last number used 
    - *Afterwards the reader can* show that something exists because it is reached on average
    - *Needs* [When have two collections the same number of elements?](#counting-means): The total is counted by the fibres of two maps.
    - *Needs* [In how many ways can one choose?](#counting-means): Binomial coefficients, for the identity in which subsets are sorted by what they take from one part.
+   - *Leads to* [What is a graph, and when are two graphs the same?](#graph-means): In the table of points and lines each column has two marks.
    - *Leads to* [Why must six people contain three?](#ramsey): The pigeonhole principle, used again and again, forces order.
    - *Leads to* [What does an average guarantee?](#chance-exists): An average over a finite probability space proves that a thing exists. It is the same theorem with weights.
    - *For the writer:* Problems: x.comb.tally.divisors, and x.comb.ramsey.same-number-of-friends, where the boxes must first be made one fewer. Of Vandermonde's identity show only parts (a) and (b), and leave out the remark on polynomials. Its second part uses that choosing $i$ people is choosing the $n-i$ who stay out. For the pigeonhole principle the rows are the objects, with one mark each, and the columns are the boxes. Its part (b) is about infinite collections, where the rule of sum replaces the average: finitely many finite sets have a finite union. The picture is a table with three leaders and three followers, with the sums 2, 1, 3 at the rows, 3, 2, 1 at the columns, and 6 at the corner.
@@ -203,7 +204,7 @@ What is comparable, and what is not.
 
 1. **Why is the largest flow the smallest cut?** 5 atoms.
 2. **How many smallest cuts are there?** 3 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 3. **When is a flow cheapest?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does equal dimension buy?](linear.md#dimension) · [Why does the count not depend on the cutting?](topology.md#euler) · [What certifies that there is none?](linear.md#inequalities)
 
@@ -219,6 +220,72 @@ What is comparable, and what is not.
 ## Graphs
 
 Points and lines, coloured, cut and drawn.
+
+<a id="graph-means"></a>
+
+### What is a graph?
+
+A finite set with a relation that is symmetric and never holds between a point and itself. One draws points and lines, but only the relation counts. Everything else is asked about this relation: when two graphs are the same, where one can go, how few lines hold everything together, when one can walk along every line once, and how many colours keep neighbours apart. A graph is also a space, and then "connected" keeps its meaning.
+
+*What belongs here.* A reading belongs if it explains a first property of finite graphs from walks and from maps between graphs. Counting the graphs of a kind, graphs in the plane, eigenvalues, and graphs with many edges belong to the inquiries that follow.
+
+1. **What is a graph, and when are two graphs the same?** 2 atoms.
+   - *Answer:* A graph says of any two points whether they are neighbours. Two graphs are the same, for all purposes, if a matching of their points respects neighbours and non-neighbours. To show that two graphs differ, one needs a property that every such matching preserves. The number of lines at each point is one, and it is not enough.
+   - *Opening:* Draw a pentagon, and in another colour its five diagonals. The diagonals form a star. Follow the star with a pencil: it is a closed line through all five points, so it is a pentagon again. For which numbers of points can a figure and its missing lines have the same shape?
+   - *Afterwards the reader can* describe a graph as a relation, and pass to its complement
+   - *Afterwards the reader can* prove that two graphs are isomorphic by a map, and that they are not by a property
+   - *Afterwards the reader can* count edges by the ends at the points
+   - *Afterwards the reader can* say why a bijective map that respects neighbours need not be an isomorphism
+   - *Needs* [When have two collections the same number of elements?](#counting-means): Bijective maps and the rule of fibres.
+   - *Needs* [What does one learn by counting the same thing twice?](#counting-means): The sum of the degrees counts the ends of all edges.
+   - *Leads to* [When can one get from one point to another?](#graph-means): The hexagon and the two triangles differ because in one of them one cannot go everywhere.
+   - *Leads to* [Why must six people contain three?](#ramsey): A graph and its complement colour all pairs with two colours. Six points are enough to force a triangle in one of them.
+   - *For the writer:* Used from elsewhere: relations and bijective maps. Of the definition of graphs show the first paragraph here, and walks, paths and cycles as far as the hexagon needs them; components and trees come in the two readings that follow. The same holds for the names: complete graph, path, cycle, clique and independent set now, forest and bipartite later. The lemma on the sum of degrees allows several edges between two points; say that our graphs are the case with at most one. Problem: x.comb.graphs.same-degree. The picture shows the pentagon and its star, and beside them the four groups $A$, $B$, $C$, $D$ in a row, with the groups that they are sent to.
+2. **When can one get from one point to another?** 3 atoms.
+   - *Answer:* When nothing separates them. A graph is connected if walks lead everywhere. Equivalently, every division of its points is crossed by a line, or, every function that does not change along lines is constant. The last form carries over to spaces: the space made of the lines is connected exactly if the graph is.
+   - *Opening:* Two white knights stand in the upper corners of a board with $3\times3$ cells, two black ones in the lower corners. Can they change places? Trying moves on the board is confusing. Draw instead a line between any two cells that are one move apart, and pull the lines straight.
+   - *Afterwards the reader can* turn a puzzle with moves into a graph, and find something that no move changes
+   - *Afterwards the reader can* prove that a graph is connected in three ways, and that it is not by a division
+   - *Afterwards the reader can* shorten a walk to a path, and measure distance
+   - *Afterwards the reader can* say what the space of a graph is, and why an interval cannot be divided
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): Graphs, their complements and maps between them.
+   - *Leads to* [How few lines hold everything together?](#graph-means): Among the connected graphs with given points, the smallest ones are the trees.
+   - *Leads to* [What do powers of the matrix count?](#spectra): How many walks of a given length there are is read off the powers of a matrix.
+   - *For the writer:* Used from elsewhere: open sets of the real line, continuous functions and the intermediate value theorem. Of the space of a graph show only its first paragraph up to the open sets; the graphs there may have several edges between two points and loops, ours have not. A reader who does not know spaces may skip the last theorem; say so. Equivalence relation in half a line. Problem: x.comb.walks.complement, whose last part needs the least number of edges of a connected graph; come back to it after the next reading, which proves it. The picture shows the board with the numbers and the ring beside it, with the four knights in their colours.
+3. **How few lines hold everything together?** 2 atoms.
+   - *Answer:* With $n$ points $n-1$ lines, and the graphs that achieve it are the trees. A line on a cycle is superfluous, and every other line is needed. So a tree is the least that connects, and at the same time the most that has no cycle. Between any two of its points there is exactly one path.
+   - *Opening:* Butane, a gas in lighters, has 4 carbon atoms. A carbon atom has four bonds, a hydrogen atom one. The atoms can be arranged as a chain or with a branch. In both cases there are 10 hydrogen atoms. Why does the shape not matter?
+   - *Afterwards the reader can* recognise a tree by any two of three properties
+   - *Afterwards the reader can* decide whether an edge can be removed without cutting the graph
+   - *Afterwards the reader can* find a spanning tree, and count how many edges are superfluous
+   - *Afterwards the reader can* use the sum of the degrees together with the number of edges
+   - *Needs* [When can one get from one point to another?](#graph-means): Connected graphs, and shortening a walk to a path.
+   - *Leads to* [What makes a graph a tree?](#graphs-first): How many trees are there with $n$ named points, and how many spanning trees has a graph?
+   - *Leads to* [What is independence without vectors?](#matroids): Sets of edges without a cycle behave like linearly independent vectors, and spanning trees like bases.
+   - *For the writer:* The words component, tree, leaf, spanning tree and forest are shown again from the definitions of the first reading. In the first theorem $|E|$ is the number of edges. Its third step, on two different paths, is the hardest; draw it. The problem x.comb.walks.alkanes solves the question of the opening and continues with rings. The picture shows a connected graph with seven points and two superfluous lines, and beside it one of its spanning trees, with the path between two points marked.
+4. **When can one walk along every line exactly once?** 2 atoms.
+   - *Answer:* A walk that passes through a point uses two of its lines. So only the ends can have an odd number of them. This condition is also enough in a connected graph: with no odd point there is a closed walk, and with $2k$ odd points one needs exactly $k$ walks. To visit every point once is a different question, and no such simple test is known.
+   - *Opening:* Draw the house of Santa Claus, a square with both diagonals and a roof, without lifting the pencil and without drawing a line twice. Many children find a way. But nobody has ever begun at the tip of the roof. Why?
+   - *Afterwards the reader can* decide from the degrees how many strokes a drawing needs, and where they begin and end
+   - *Afterwards the reader can* construct a closed walk along every edge from a longest walk
+   - *Afterwards the reader can* turn a question on bridges, tiles or strokes into a graph
+   - *Afterwards the reader can* keep walks along every edge apart from cycles through every vertex
+   - *Needs* [When can one get from one point to another?](#graph-means): Walks and connected graphs.
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): The number of points with an odd degree is even.
+   - *Leads to* [Can one walk along every edge, or through every point?](#graphs-first): A condition on the degrees that forces a cycle through all points.
+   - *For the writer:* The remark after the first proof is the case of two odd points and is contained in the second theorem; leave it out. In the house the crossing of the diagonals is not a point. Its degrees are 2 at the tip, 4 at the two upper corners and 3 at the two lower ones, so every way begins at one lower corner and ends at the other. Problem: x.comb.walks.dominoes. The picture shows the house with the degrees, and the town of Königsberg with a small point on each bridge.
+5. **How few colours keep neighbours apart?** 3 atoms.
+   - *Answer:* A colouring is a map to a complete graph that respects neighbours. So colourings can be pulled back along maps, and mutual neighbours need different colours. Two colours suffice exactly if there is no odd cycle. Coloured one after another, with at most $D$ neighbours each, the points need at most $D+1$ colours. No clique need be the reason for many colours.
+   - *Opening:* Five committees share members as in a pentagon: each one with the next, and the last with the first. Committees that share a member cannot meet at the same hour. No three committees exclude each other pairwise. Are two hours enough?
+   - *Afterwards the reader can* translate a timetable into a colouring
+   - *Afterwards the reader can* decide whether two colours suffice, and give a colouring or an odd cycle as proof
+   - *Afterwards the reader can* bound the number of colours from below by a clique and from above by the degrees
+   - *Afterwards the reader can* see a colouring as a map, and compose it with other maps
+   - *Needs* [What is a graph, and when are two graphs the same?](#graph-means): Maps of graphs, complete graphs and cliques.
+   - *Needs* [When can one get from one point to another?](#graph-means): Components and walks, on which the colours alternate.
+   - *Leads to* [Can a graph need many colours without a reason one can see?](#colouring): Graphs without triangles that need as many colours as one likes.
+   - *Leads to* [What does the chromatic polynomial count?](#colouring): The number of colourings, as a function of the number of colours, is a polynomial.
+   - *For the writer:* Say that a graph is bipartite if two colours suffice, where one colour may stay unused. The theorem of Brooks and the graphs of Mycielski are only named. In the second part of the greedy theorem the set without edges between them is an independent set. Problem: x.comb.walks.bad-order. The picture shows the pentagon with the colours 1, 2, 1, 2, 3, mapped to the triangle, with the fibre over each corner.
 
 <a id="graphs-first"></a>
 
@@ -238,14 +305,14 @@ Points and lines, coloured, cut and drawn.
 2. **Can a graph need many colours without a reason one can see?** 4 atoms.
    - *Needs, traced:* [What do greedy colours cost?](#colouring) · [What do combinatorial coverings of a sphere prove?](topology.md#degree) · [Why may expectations always be added?](probability.md#independence)
 3. **What does the chromatic polynomial count?** 4 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 
 <a id="minors"></a>
 
 ### What does it mean that one graph is inside another?
 
 1. **What is a minor?** 3 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [Which are the only obstacles?](#planar)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [Which are the only obstacles?](#planar)
 2. **How much is a graph like a tree?** 8 atoms.
    - *Needs, traced:* [What is a minor?](#minors) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
@@ -266,7 +333,7 @@ Points and lines, coloured, cut and drawn.
    - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb)
 2. **How well is a graph connected?** 7 atoms.
 3. **What does electricity know about spanning trees?** 4 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [How well is a graph connected?](#spectra)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [How well is a graph connected?](#spectra)
 
 ## How much disorder is possible?
 

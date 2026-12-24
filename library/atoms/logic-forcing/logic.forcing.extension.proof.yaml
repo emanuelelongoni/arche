@@ -1,0 +1,107 @@
+id: logic.forcing.extension.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Find a name for each set that is required
+gist: For each axiom write down in the small model a name whose value is the wanted set, with the help of the forcing
+  relation.
+body: |-
+  *The idea*
+
+  A set in $M[G]$ is chosen by a formula from values of names. In $M$ we do not know which elements will satisfy the formula, but we know which conditions force it. So the pairs of an element and a condition that forces it form a name.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $M[G]$ is countable since $M$ is. An element of $a_G$ is $b_G$ with $b\in M$ by the transitivity of $M$, so $M[G]$ is transitive. It contains $M$ and $G$ by [[logic.forcing.names]]. By induction the rank of $a_G$ is at most the rank of $a$. So if $\alpha\in M[G]$ is an ordinal, there is an ordinal $\ge\alpha$ in $M$, and $\alpha\in M$ since $M$ is transitive.
+
+  *Step 2.* Extensionality, foundation, infinity, pairing and union are true in $M[G]$. The first two hold because $M[G]$ is transitive, and infinity since $\omega\in M$. For names $a,b\in M$ the name $\{(a,p),(b,p):p\in P\}$ has the value $\{a_G,b_G\}$. For a name $a$ let
+  $$c=\{(d,p):\text{there are }(b,q)\in a\text{ and }(d,r)\in b\text{ with }p\le q,\ p\le r\}.$$
+  Then $c_G$ is the union of the elements of $a_G$. If $p\in G$, then $q,r\in G$, so $d_G\in b_G\in a_G$. If $d_G\in b_G\in a_G$ with $q,r\in G$, there is $p\in G$ below both.
+
+  *Step 3.* Separation is true in $M[G]$. Let $a,u\in M$ be names, and let $\varphi(x,u)$ be a formula. Let
+  $$c=\{(b,p):b\in\operatorname{dom}a,\ p\in P,\ p\Vdash b\in a\wedge\varphi(b,u)\},$$
+  where $\operatorname{dom}a$ is the set of the first members of the pairs in $a$. By [[logic.forcing.theorem]](a) and separation in $M$ we have $c\in M$. By part (c) there, $c_G$ consists of the values $b_G\in a_G$ with $b\in\operatorname{dom}a$ for which $\varphi$ is true in $M[G]$, and these are all $x\in a_G$ with this property.
+
+  *Step 4.* Replacement is true in $M[G]$. Suppose that for every $x\in a_G$ there is $y\in M[G]$ for which $\varphi(x,y,u_G)$ is true. In $M$ we take for each $b\in\operatorname{dom}a$ and $p\in P$ the least rank of a name $c$ with $p\Vdash\varphi(b,c,u)$, if there is one. By replacement in $M$ these ranks have an upper bound in $M$. So there is a set $S\in M$ of names that contains such a $c$ for each pair $(b,p)$ for which there is one. Let $e=\{(c,p):c\in S,\ p\in P\}$. Let $x=b_G\in a_G$ with $b\in\operatorname{dom}a$. There is a name $c'$ such that $\varphi(b_G,c'_G,u_G)$ is true, so some $p\in G$ forces $\varphi(b,c',u)$. Then $p$ forces $\varphi(b,c,u)$ for some $c\in S$, and $c_G\in e_G$. So $e_G$ contains for every $x\in a_G$ a $y$ with $\varphi$.
+
+  *Step 5.* The power set axiom is true in $M[G]$. Let $a\in M$ be a name, let $S\in M$ be the set of all $d\in M$ with $d\subseteq\operatorname{dom}a\times P$, and $e=\{(d,p):d\in S,\ p\in P\}$. Let $c_G\subseteq a_G$. The name $d=\{(b,p):b\in\operatorname{dom}a,\ p\Vdash b\in c\}$ lies in $S$ by [[logic.forcing.theorem]](a). If $p\in G$ and $p\Vdash b\in c$, then $b_G\in c_G$. Conversely an element of $c_G$ is an element of $a_G$, so it is $b_G$ with $b\in\operatorname{dom}a$, and some $p\in G$ forces $b\in c$. So $d_G=c_G$, and $c_G\in e_G$.
+
+  *Step 6.* The axiom of choice is true in $M[G]$. Let $a\in M$ be a name. In $M$ there are an ordinal $\alpha$ and a surjective map $f:\alpha\to\operatorname{dom}a$ (for $a=\emptyset$ nothing is to be shown). By the second step there is for each $\beta<\alpha$ a name for the pair of $\beta$ and $f(\beta)_G$, given by a formula in $M$. These names, each with all $p\in P$, form a name in $M$ for the function $\beta\mapsto f(\beta)_G$ on $\alpha$. Its image contains $a_G$. Order $x,y\in a_G$ by the least $\beta$ that is mapped to them. This well-orders $a_G$, and the order lies in $M[G]$ by the steps before.
+
+  *Step 7.* Part (c) holds. The value $a_G$ is defined by a recursion from $a$ and $G$, which can be carried out in $N$ with the same result. So $a_G\in N$ for all names $a\in M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.forcing.extension
+requires:
+- atom: logic.forcing.names
+  capability: apply
+  reason: Name the elements of the small model and the filter.
+- atom: logic.forcing.theorem
+  capability: apply
+  reason: Use that truth in the extension is forced, and that forcing can be defined in the small model.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Extensionality, foundation, infinity, pairing and union are true in $M[G]$.
+  title: Pairs, unions and infinity
+  after:
+  - s1
+- id: s3
+  output: Separation is true in $M[G]$.
+  title: Separation
+  after:
+  - s1
+- id: s4
+  output: Replacement is true in $M[G]$.
+  title: Replacement
+  after:
+  - s3
+- id: s5
+  output: The power set axiom is true in $M[G]$.
+  title: Power sets
+  after:
+  - s3
+- id: s6
+  output: The axiom of choice is true in $M[G]$.
+  title: Choice
+  after:
+  - s2
+  - s3
+  - s5
+- id: s7
+  output: Part (c) holds.
+  title: Part (c)
+hypotheses:
+- hypothesis: G is generic over M
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: M satisfies the axioms
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/Extension.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.Extension.extension
+  scope: Parts (a), (b) and (c), for a countable transitive ZFSet M in which TauCeti's theory ZF (separation and
+    replacement for all formulas with parameters) and the sentence "every set can be well-ordered" are true. The
+    seven steps are followed, and the names built in them are those of the prose. In step 5 the name of the power
+    set has all names d ⊆ dom a × P as members. In step 6 the map from ordinals onto dom a is given on a set of
+    ordinals in M, by a recursion in M along a well-order; in step 7 the values of the names are computed in N by
+    tables on the stages of N, and N needs only the axioms of ZF.

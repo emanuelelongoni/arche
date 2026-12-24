@@ -1,0 +1,24 @@
+id: ring.lie-structure.jacobson-morozov
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: Every nilpotent element lies in a copy of sl₂
+gist: The theorem of Jacobson and Morozov explains why the smallest simple Lie algebra appears wherever there is
+  a nilpotent element.
+body: |-
+  (Jacobson, Morozov) Let $L$ be a semisimple Lie algebra of finite dimension over $\mathbb C$, and let $e\in L$, $e\ne0$, be such that $\operatorname{ad}e$ is nilpotent. There are $h,f\in L$ with
+  $$[h,e]=2e,\qquad[h,f]=-2f,\qquad[e,f]=h.$$
+  So $e$, $h$ and $f$ span a subalgebra isomorphic to $\mathfrak{sl}_2(\mathbb C)$, in which $e$ is the matrix with a single $1$ above the diagonal.
+
+  *Example.* Let $L=\mathfrak{sl}_n(\mathbb C)$ and let $e$ be a nilpotent matrix in Jordan form. For a single block of size $n$ one may take $h=\operatorname{diag}(n-1,n-3,\ldots,1-n)$ and for $f$ the matrix with the entries $i(n-i)$ at the places $(i+1,i)$. For several blocks one puts these matrices together. The space $\mathbb C^n$ is then a sum of ladders whose dimensions are the sizes of the blocks.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.semisimple
+  capability: read
+  reason: The algebra is assumed semisimple in the sense given there.
+- atom: ring.lie.sl2
+  capability: read
+  reason: It fixes the relations of the basis h, e, f.

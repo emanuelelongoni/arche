@@ -1,0 +1,34 @@
+id: logic.forcing.theorem
+kind: statement
+cluster: logic-forcing
+status: draft
+title: The forcing theorem
+gist: Whether a sentence is true in the extension is decided by a condition in the generic filter, and which conditions
+  decide what is known in the small model.
+body: |-
+  (Cohen) Let $M$, $P$ be as in [[logic.forcing.names]]. For $p\in P$ and names $a,b\in M$ one defines by recursion
+
+  - $p\Vdash a=b$ if for all $c$ that occur in a pair $(c,s)$ of $a$ or $b$, and all $q\le p$: $\ q\Vdash c\in a$ exactly if $q\Vdash c\in b$,
+  - $p\Vdash a\in b$ if the set of all $q$ for which there is $(c,s)\in b$ with $q\le s$ and $q\Vdash a=c$ is dense below $p$,
+  - $p\Vdash\neg\varphi$ if there is no $q\le p$ with $q\Vdash\varphi$,
+  - $p\Vdash\varphi\wedge\psi$ if $p\Vdash\varphi$ and $p\Vdash\psi$,
+  - $p\Vdash\forall x\,\varphi(x)$ if $p\Vdash\varphi(a)$ for all names $a\in M$.
+
+  Here $\varphi,\psi$ are formulas of the language of set theory in which names from $M$ are inserted for the free variables. Other signs are abbreviations.
+
+  (a) (Definability) For each formula $\varphi(x_1,\ldots,x_n)$ there is a formula that is true in $M$ for $p,a_1,\ldots,a_n,P,\le$ exactly if $p\Vdash\varphi(a_1,\ldots,a_n)$.
+
+  (b) If $p\Vdash\varphi$ and $q\le p$, then $q\Vdash\varphi$. If the set of all $q$ with $q\Vdash\varphi$ is dense below $p$, then $p\Vdash\varphi$.
+
+  (c) (Truth) For every filter $G$ that is generic over $M$ and all names $a_1,\ldots,a_n\in M$, the formula $\varphi$ is true in $M[G]$ for the values $(a_1)_G,\ldots,(a_n)_G$ exactly if some $p\in G$ forces $\varphi(a_1,\ldots,a_n)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.names
+  capability: read
+  reason: Use names and their values.
+- atom: logic.forcing.truth
+  capability: read
+  reason: Know the same statement for formulas of propositional logic.

@@ -1,0 +1,21 @@
+id: ring.lie-structure.jordan
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: Semisimple and nilpotent parts inside the algebra
+gist: In a semisimple Lie algebra every element splits into a diagonalisable and a nilpotent part, and both parts
+  belong to the algebra.
+body: |-
+  Let $L$ be a semisimple Lie algebra of finite dimension over $\mathbb C$. Call $s\in L$ *semisimple* if $\operatorname{ad}s$ is diagonalisable, and $n\in L$ *nilpotent* if $\operatorname{ad}n$ is nilpotent.
+
+  (a) Every linear map $D:L\to L$ with $D[x,y]=[Dx,y]+[x,Dy]$ for all $x,y$ is $\operatorname{ad}z$ for exactly one $z\in L$.
+
+  (b) For each $x\in L$ there are exactly one semisimple $s$ and one nilpotent $n$ in $L$ with $x=s+n$ and $[s,n]=0$. There are polynomials $P$ and $Q$ without constant term with $\operatorname{ad}s=P(\operatorname{ad}x)$ and $\operatorname{ad}n=Q(\operatorname{ad}x)$. In particular every $y\in L$ with $[x,y]=0$ satisfies $[s,y]=[n,y]=0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.semisimple
+  capability: read
+  reason: It gives the Killing form and its nondegeneracy, which characterise these algebras.

@@ -1,0 +1,33 @@
+id: ring.lie-structure.serre
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: A semisimple Lie algebra from its Cartan matrix
+gist: 'A small matrix of integers contains all the information about a semisimple Lie algebra: generators and relations
+  can be read off from it.'
+body: |-
+  Let $\Phi$ be a root system with the simple roots $\alpha_1,\ldots,\alpha_r$ and the Cartan matrix $a_{ij}=n(\alpha_i,\alpha_j)$.
+
+  (a) Let $L$ be a semisimple Lie algebra over $\mathbb C$ of finite dimension with a largest toral subalgebra $H$ and the root system $\Phi$. Choose $e_i\ne0$ in $L_{\alpha_i}$ and $f_i\in L_{-\alpha_i}$ with $[e_i,f_i]=h_i$, where $h_i=h_{\alpha_i}$. These elements generate $L$, and for all $i,j$ they satisfy *Serre's relations*
+
+  1. $[h_i,h_j]=0$,
+  2. $[e_i,f_i]=h_i$, and $[e_i,f_j]=0$ for $i\ne j$,
+  3. $[h_j,e_i]=a_{ij}e_i$ and $[h_j,f_i]=-a_{ij}f_i$,
+  4. $(\operatorname{ad}e_j)^{1-a_{ij}}e_i=0$ and $(\operatorname{ad}f_j)^{1-a_{ij}}f_i=0$ for $i\neq j$.
+
+  (b) (Serre) Let $L(\Phi)$ be the Lie algebra over $\mathbb C$ with $3r$ generators $e_i,f_i,h_i$ and the relations 1 to 4. It is semisimple of the dimension $r+|\Phi|$, the $h_i$ are a basis of a largest toral subalgebra, and its root system is isomorphic to $\Phi$.
+
+  (c) So two semisimple Lie algebras over $\mathbb C$ are isomorphic if they have isomorphic root systems, and every root system occurs.
+
+  *Example.* For $r=1$ the relations are those of $\mathfrak{sl}_2$. For the matrix with the entries $2$ on the diagonal and $-1$ elsewhere, $r=2$, relation 4 says $[e_1,[e_1,e_2]]=0=[e_2,[e_2,e_1]]$, and the algebra is $\mathfrak{sl}_3$ with $e_1=E_{12}$, $e_2=E_{23}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-structure.roots
+  capability: read
+  reason: It attaches a root system to the algebra, from which the matrix is taken.
+- atom: grp.root-systems.cartan-matrix
+  capability: read
+  reason: The entries of the matrix and its independence of choices are used.

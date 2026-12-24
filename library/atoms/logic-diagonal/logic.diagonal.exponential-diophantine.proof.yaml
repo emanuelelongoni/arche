@@ -1,0 +1,117 @@
+id: logic.diagonal.exponential-diophantine.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Find the index of a solution of Pell's equation
+gist: The number of a solution in the list of all solutions leaves traces modulo two suitable numbers, and these
+  can be compared by equations.
+body: |-
+  *The idea*
+
+  The solutions of $x^2-(a^2-1)y^2=1$ form a sequence that grows like a power. If one could say by equations that a solution is the one with the number $n$, one would have expressed growth. The number $n$ can be read off modulo $a-1$, since $y_n(a)\equiv n$. This alone does not determine $n$. The trick is to use a second equation with another number $b$ in place of $a$, chosen such that both remainders are known modulo a number larger than $2n$.
+
+  *The argument*
+
+  Let $a\ge2$ and $d=a^2-1$. We write $x_n,y_n$ for $x_n(a),y_n(a)$. The number $d$ is not a square, and $(a,1)$ is the solution of $x^2-dy^2=1$ in positive numbers with the smallest $y$. By [[nt.approx.pell-all]] the solutions in $\mathbb N$ are exactly the pairs $(x_n,y_n)$, $n\ge0$.
+
+  *Step 1.* The solutions satisfy addition formulas and a recursion, $x_n\ge a^n$, $y_n\equiv n$ modulo $a-1$, and $x_n-(a-k)y_n\equiv k^n$ modulo $2ak-k^2-1$ for $k\in\mathbb N$. In detail the following rules hold for all $m,n\ge0$.
+
+  - $x_{m+n}=x_mx_n+dy_my_n$ and $y_{m+n}=x_my_n+x_ny_m$, and for $m\ge n$ also $x_{m-n}=x_mx_n-dy_my_n$ and $y_{m-n}=x_ny_m-x_my_n$.
+  - $x_{n+2}=2ax_{n+1}-x_n$ and $y_{n+2}=2ay_{n+1}-y_n$.
+  - $y_n<y_{n+1}$, $y_n\ge n$, and $x_{n+1}\geq ax_n$, so $x_n\ge a^n$.
+  - $x_n$ and $y_n$ have no common prime divisor, and $y_n$ is even if $n$ is.
+  - $y_n(a)\equiv n$ modulo $a-1$, and if $b\ge2$ and $a\equiv b$ modulo $c$, then $x_n(a)\equiv x_n(b)$ modulo $c$.
+  - $x_n-(a-k)y_n\equiv k^n$ modulo $2ak-k^2-1$ for every $k\in\mathbb N$.
+
+  The first rule follows by multiplying the powers, where $x_n-y_n\sqrt d$ is the inverse of $x_n+y_n\sqrt d$. For $n=1$ we have $x_{m+1}=ax_m+dy_m$, $y_{m+1}=ay_m+x_m$ and $x_{m-1}=ax_m-dy_m$, $y_{m-1}=ay_m-x_m$. Adding gives the second rule, and the third is clear from these formulas. The fourth follows from $x_n^2-dy_n^2=1$ and $y_{2n}=2x_ny_n$. The last two lines hold for $n=0$ and $n=1$, where $x_0=1$, $y_0=0$, $x_1=a$, $y_1=1$. They follow in general by induction with the second rule: modulo $a-1$ we have $2a(n+1)-n\equiv2(n+1)-n=n+2$, and modulo $2ak-k^2-1$ we have $2ak^{n+1}-k^n=k^n(2ak-1)\equiv k^{n+2}$.
+
+  *Step 2.* For $n\ge1$ the following holds: if $y_n$ divides $y_m$, then $n$ divides $m$; if $y_n^2$ divides $y_m$, then $y_n$ divides $m$; and $y_n^2$ divides $y_{ny_n}$. For $k\ge0$ the binomial formula for $(x_n+y_n\sqrt d)^k$ gives
+  $$y_{nk}\equiv k\,x_n^{k-1}y_n\quad\text{modulo }y_n^3\qquad(k\ge1).$$
+  So $y_n$ divides $y_{nk}$, and for $k=y_n$ the third claim follows. Let $y_n$ divide $y_m$, and let $m=nq+r$ with $0\le r<n$. As $y_m=x_ry_{nq}+x_{nq}y_r$, the number $y_n$ divides $x_{nq}y_r$. It has no common prime divisor with $x_{nq}$, because it divides $y_{nq}$. So it divides $y_r$, and $y_r<y_n$ gives $r=0$. If $y_n^2$ divides $y_m$, then $m=nk$, where we may assume $k\geq1$, and $y_n$ divides $kx_n^{k-1}$, so it divides $k$.
+
+  *Step 3.* If $1\le i\le n$, $j\ge0$ and $x_i\equiv x_j$ modulo $x_n$, then $j\equiv i$ or $j\equiv-i$ modulo $4n$. All congruences in this step are modulo $x_n$. By the first rule $x_{m+2n}=x_{m+n}x_n+dy_{m+n}y_n\equiv dy_{m+n}y_n\equiv d\,x_my_n^2=x_m(x_n^2-1)\equiv-x_m$. So $x_{m+4n}\equiv x_m$. In the same way $x_{2n-m}\equiv-x_m$ for $0\le m\le2n$, and so $x_{4n-m}\equiv x_m$. So there is $j'$ with $0\le j'\le2n$, $j\equiv\pm j'$ modulo $4n$ and $x_{j'}\equiv x_i$. We show $j'=i$. By the first step $0<x_0<x_1<\cdots<x_{n-1}\le\frac{x_n}a\le\frac{x_n}2$. For $n\ge2$ we have $x_n=ax_{n-1}+dy_{n-1}>2x_{n-1}$. If $i=n$, then $x_{j'}\equiv0$. The numbers $x_m$ with $m<n$ are not congruent to $0$, and neither are the numbers $x_{2n-m}\equiv-x_m$. So $j'=n$. If $i<n$, then $n\ge2$, and all the numbers $x_0,\ldots,x_{n-1}$ and $-x_0,\ldots,-x_{n-1}$ lie strictly between $-\frac{x_n}2$ and $\frac{x_n}2$ and are different. So they are not congruent to each other, nor to $0$. As $x_{j'}\equiv x_i$, we get $j'=i$.
+
+  *Step 4.* For $a\ge2$, $n\ge1$ and $x,y\in\mathbb N$ we have $x=x_n(a)$ and $y=y_n(a)$ if there are $u,v,s,t,b\in\mathbb N$ with $b\ge2$, $v\ge1$, $x^2-(a^2-1)y^2=u^2-(a^2-1)v^2=s^2-(b^2-1)t^2=1$, $y^2\mid v$, $b\equiv1$ modulo $4y$, $b\equiv a$ modulo $u$, $s\equiv x$ modulo $u$, $t\equiv n$ modulo $4y$ and $n\le y$. We number these conditions.
+
+  1. $x^2-(a^2-1)y^2=1$, $\ u^2-(a^2-1)v^2=1$, $\ s^2-(b^2-1)t^2=1$,
+  2. $y^2$ divides $v$,
+  3. $b\equiv1$ modulo $4y$ and $b\equiv a$ modulo $u$,
+  4. $s\equiv x$ modulo $u$,
+  5. $t\equiv n$ modulo $4y$, and $n\le y$.
+
+  There are $i,m,j$ with $x=x_i$, $y=y_i$, $u=x_m$, $v=y_m$, $s=x_j(b)$ and $t=y_j(b)$. As $y\ge n\ge1$, we have $i\ge1$. From $y_i^2\mid y_m$ and $y_m\geq1$ follows $y_i\le y_m$, so $i\le m$, and by the second step $y_i$ divides $m$. By the first step $x_j(b)\equiv x_j(a)$ modulo $u=x_m$, so $x_i\equiv s\equiv x_j$ modulo $x_m$. By the third step $j\equiv\pm i$ modulo $4m$, and so modulo $4y_i$. On the other hand $t=y_j(b)\equiv j$ modulo $b-1$, and $4y$ divides $b-1$, so $j\equiv t\equiv n$ modulo $4y$. So $n\equiv i$ or $n\equiv-i$ modulo $4y_i$. As $1\le n\le y_i$ and $1\le i\le y_i$, we have $|n-i|<4y_i$ and $0<n+i<4y_i$. So $n=i$.
+
+  *Step 5.* Conversely, for $a\ge2$, $n\ge1$, $x=x_n(a)$ and $y=y_n(a)$ there are $u,v,s,t,b$ as in the fourth step. Let $m=2ny_n$, $u=x_m$ and $v=y_m$. By the second step $y_n^2$ divides $y_{ny_n}$, and this number divides $y_m$. As $m$ is even, $v$ is even, and $u^2=1+dv^2$ is odd. Since $y$ divides $v$, the numbers $u$ and $y$ have no common prime divisor. So $u$ and $4y$ have none. By the Chinese remainder theorem there is $b\ge2$ with the third condition. Let $s=x_n(b)$ and $t=y_n(b)$. By the first step $s\equiv x_n(a)=x$ modulo $u$, and $t\equiv n$ modulo $b-1$, so modulo $4y$. Finally $n\le y_n$. So for $n\ge1$ the relation "$x=x_n(a)$ and $y=y_n(a)$" is Diophantine. For $n=0$ it says $x=1$ and $y=0$.
+
+  *Step 6.* The relation $z=x^y$ is Diophantine. For $y=0$ it says $z=1$, and for $x=0$, $y\ge1$ it says $z=0$. Let $x,y\ge1$. We claim that $z=x^y$ holds exactly if there are $a,p,q$ with
+  $$a=x_{y+1}(x+2),\quad p=x_y(a),\quad q=y_y(a),\quad z\equiv p-q(a-x)\ \text{modulo }M,\quad z<M,\quad M=2ax-x^2-1.$$
+  By the first step $a\ge(x+2)^{y+1}$. So $a>x^y$ and $a\ge x+1$, and $M=ax+(ax-x^2-1)\ge ax\ge a>x^y$. The first step also gives $p-q(a-x)\equiv x^y$ modulo $M$. So among the numbers smaller than $M$ exactly $z=x^y$ satisfies the condition. All conditions are Diophantine by the steps before. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.exponential-diophantine
+requires:
+- atom: nt.approx.pell-all
+  capability: apply
+  reason: Know that the powers of the smallest solution are all solutions.
+- atom: logic.diagonal.diophantine
+  capability: apply
+  reason: Combine divisibility, congruences and inequalities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The solutions satisfy addition formulas and a recursion, $x_n\ge a^n$, $y_n\equiv n$ modulo $a-1$, and
+    $x_n-(a-k)y_n\equiv k^n$ modulo $2ak-k^2-1$ for $k\in\mathbb N$.
+  title: Rules for the solutions
+- id: s2
+  output: 'For $n\ge1$ the following holds: if $y_n$ divides $y_m$, then $n$ divides $m$; if $y_n^2$ divides $y_m$,
+    then $y_n$ divides $m$; and $y_n^2$ divides $y_{ny_n}$.'
+  title: Divisibility
+  after:
+  - s1
+- id: s3
+  output: If $1\le i\le n$, $j\ge0$ and $x_i\equiv x_j$ modulo $x_n$, then $j\equiv i$ or $j\equiv-i$ modulo $4n$.
+  title: Equal remainders
+  after:
+  - s1
+- id: s4
+  output: For $a\ge2$, $n\ge1$ and $x,y\in\mathbb N$ we have $x=x_n(a)$ and $y=y_n(a)$ if there are $u,v,s,t,b\in\mathbb
+    N$ with $b\ge2$, $v\ge1$, $x^2-(a^2-1)y^2=u^2-(a^2-1)v^2=s^2-(b^2-1)t^2=1$, $y^2\mid v$, $b\equiv1$ modulo $4y$,
+    $b\equiv a$ modulo $u$, $s\equiv x$ modulo $u$, $t\equiv n$ modulo $4y$ and $n\le y$.
+  title: Conditions that determine the index
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Conversely, for $a\ge2$, $n\ge1$, $x=x_n(a)$ and $y=y_n(a)$ there are $u,v,s,t,b$ as in the fourth step.
+  title: The conditions can be satisfied
+  after:
+  - s1
+  - s2
+- id: s6
+  output: The relation $z=x^y$ is Diophantine.
+  title: Powers
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: a ≥ 2
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/Pell.lean
+  declaration: Arche.Lessons.MachinesAndEquations.Pell.cert
+  scope: The relation z = x^y on ℕ^3 is Diophantine (with 0^0 = 1), and so are x = x_n(a) and y = y_n(a) for a ≥
+    2, with the equation for the powers of a + √(a²-1) proved over the reals. All six steps are followed with the
+    same conditions and the same choice of u, v, s, t, b and of a, p, q. Mathlib supplies only the definition of
+    Diophantine sets and the rules for combining them, not its version of the theorem and none of its lemmas on
+    Pell's equation; the cited list of all solutions is proved in the file by descent. In step 2 the congruences
+    modulo y_n² and y_n³ are proved by induction on k in place of the binomial formula.

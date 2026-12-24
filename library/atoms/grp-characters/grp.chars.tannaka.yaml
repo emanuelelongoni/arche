@@ -1,0 +1,25 @@
+id: grp.chars.tannaka
+kind: statement
+cluster: grp-characters
+status: draft
+title: A finite group is recovered from its representations
+gist: The symmetries of the whole system of representations, compatible with tensor products, are the elements of
+  the group.
+body: |-
+  Let $G$ be a finite group and $K$ a field. Representations here are representations of $G$ on vector spaces over $K$ of finite dimension, and a *homomorphism* $f:V\to W$ is a linear map with $f(gv)=gf(v)$. Suppose that for each representation $V$ a linear map $\eta_V:V\to V$ is given such that
+
+  1. $f\eta_V=\eta_Wf$ for each homomorphism $f:V\to W$,
+  2. $\eta_{V\otimes W}=\eta_V\otimes\eta_W$ for all $V$ and $W$, where $g(v\otimes w)=gv\otimes gw$,
+  3. $\eta_K=1$ for the trivial representation $K$.
+
+  Then there is exactly one $g\in G$ with $\eta_V(v)=gv$ for all $V$ and all $v\in V$. (Tannaka)
+
+  So $G$ is isomorphic to the group of all families $(\eta_V)$ with these properties.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: ring.hopf.function-algebras
+  reason: The function algebra of the group with its two structures carries the same information.

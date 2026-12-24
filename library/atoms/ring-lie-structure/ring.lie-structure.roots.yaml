@@ -1,0 +1,30 @@
+id: ring.lie-structure.roots
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: The roots of a semisimple Lie algebra
+gist: A largest subalgebra of diagonalisable elements splits the algebra into lines, and the labels of these lines
+  form a root system.
+body: |-
+  Let $L\ne0$ be a semisimple Lie algebra of finite dimension over $\mathbb C$ with the Killing form $\kappa$. A *toral* subalgebra is one all of whose elements are semisimple. Let $H$ be a toral subalgebra that is not contained in a larger one. For $\alpha\in H^*$ let
+  $$L_\alpha=\{x\in L:[h,x]=\alpha(h)x\text{ for all }h\in H\},$$
+  and let $\Phi$ be the set of all $\alpha\ne0$ with $L_\alpha\ne0$, the *roots*.
+
+  (a) $H$ is commutative and different from $0$, it is its own centraliser, and $L=H\oplus\bigoplus_{\alpha\in\Phi}L_\alpha$. The form $\kappa$ is nondegenerate on $H$. So for $\alpha\in H^*$ there is one $t_\alpha\in H$ with $\kappa(t_\alpha,h)=\alpha(h)$ for all $h\in H$.
+
+  (b) Each $L_\alpha$ with $\alpha\in\Phi$ has the dimension $1$, and $-\alpha\in\Phi$. We have $\alpha(t_\alpha)\ne0$. Let $h_\alpha=2t_\alpha/\alpha(t_\alpha)$. For each $e\ne0$ in $L_\alpha$ there is $f\in L_{-\alpha}$ with $[e,f]=h_\alpha$, and $e,h_\alpha,f$ satisfy the relations of $\mathfrak{sl}_2(\mathbb C)$.
+
+  (c) For $\alpha,\beta\in\Phi$ the number $\beta(h_\alpha)$ is an integer, and $\beta-\beta(h_\alpha)\alpha\in\Phi$. If $c\alpha\in\Phi$ with $c\in\mathbb C$, then $c=\pm1$. If $\alpha+\beta\in\Phi$, then $[L_\alpha,L_\beta]=L_{\alpha+\beta}$.
+
+  (d) Let $E$ be the real span of $\Phi$ in $H^*$. Then $\dim_{\mathbb R}E=\dim_{\mathbb C}H$, the form $(\lambda,\mu)=\kappa(t_\lambda,t_\mu)$ is an inner product on $E$, and $\Phi$ is a root system in $E$ with $n(\beta,\alpha)=\beta(h_\alpha)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-structure.jordan
+  capability: read
+  reason: It says which elements are called semisimple.
+- atom: grp.root-systems.system
+  capability: read
+  reason: The labels are shown to satisfy its three conditions.

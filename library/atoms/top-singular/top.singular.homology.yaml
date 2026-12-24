@@ -1,0 +1,57 @@
+id: top.singular.homology
+kind: definition
+cluster: top-singular
+status: draft
+title: Singular homology
+gist: The holes of any space are measured by the continuous images of simplices in it.
+body: |-
+  *Simplices*
+
+  Let $\Delta^n$ be the set of all $t=(t_0,\ldots,t_n)\in\mathbb R^{n+1}$ with $t_i\ge0$ and $\sum_it_i=1$, and let $e_0,\ldots,e_n$ be its corners. For points $w_0,\ldots,w_n$ of a convex set in some $\mathbb R^N$ let $[w_0,\ldots,w_n]$ be the *affine simplex* $\Delta^n\to\mathbb R^N$, $t\mapsto\sum_it_iw_i$. The points need not be different. The $i$-th *face map* is $\delta_i=[e_0,\ldots,\widehat{e_i},\ldots,e_n]:\Delta^{n-1}\to\Delta^n$, where $e_i$ is left out.
+
+  *Chains*
+
+  Let $X$ be a topological space and $R$ a commutative ring. A *singular simplex* of dimension $n$ in $X$ is a continuous map $\sigma:\Delta^n\to X$. Let $C_n(X)=C_n(X;R)$ be the free $R$-module with the basis of all these $\sigma$, for $n\ge0$. The boundary is the linear map
+  $$\partial:C_n(X)\to C_{n-1}(X),\qquad\partial\sigma=\sum_{i=0}^n(-1)^i\sigma\circ\delta_i,$$
+  and $\partial=0$ on $C_0(X)$. For $i<j$ we have $\delta_j\delta_i=\delta_i\delta_{j-1}$, since both leave out the corners $e_i$ and $e_j$. So in $\partial\partial\sigma$ the terms cancel in pairs, and $\partial\partial=0$. The homology $H_n(X)=H_n(X;R)$ of this complex is the *singular homology* of $X$.
+
+  A continuous map $f:X\to Y$ gives $f_\#:C_n(X)\to C_n(Y)$, $\sigma\mapsto f\circ\sigma$. It commutes with $\partial$ and induces $f_*:H_n(X)\to H_n(Y)$. We have $(gf)_*=g_*f_*$ and $\mathrm{id}_*=\mathrm{id}$. So homeomorphic spaces have isomorphic homology.
+
+  *Pairs*
+
+  A *pair* $(X,A)$ is a space $X$ with a subset $A$, with the topology of a subspace. Then $C(A)$ is a subcomplex of $C(X)$. The homology of $C(X)/C(A)$ is written $H_n(X,A)$. So a class is represented by a chain in $X$ whose boundary lies in $A$. A map of pairs $f:(X,A)\to(Y,B)$ is a continuous map $X\to Y$ with $f(A)\subseteq B$. It induces $f_*:H_n(X,A)\to H_n(Y,B)$.
+
+  *Reduced homology*
+
+  For $X\ne\emptyset$ let $\varepsilon:C_0(X)\to R$ be the map that sends each $\sigma$ to $1$. Then $\varepsilon\partial=0$. Put $C_{-1}(X)=R$ with $\varepsilon$ as the boundary. The homology of the longer complex is the *reduced homology* $\widetilde H_n(X)$. It is $H_n(X)$ for $n\ge1$, and $H_0(X)\cong\widetilde H_0(X)\oplus R$. For $X=\emptyset$ the longer complex gives $\widetilde H_{-1}(\emptyset)=R$.
+
+  *First examples*
+
+  - If $X$ is a point, there is one simplex $c_n$ in each dimension, and $\partial c_n$ is $c_{n-1}$ for even $n\ge2$ and $0$ for odd $n$. So $H_0(X)=R$ and $H_n(X)=0$ for $n\ge1$.
+  - $\Delta^n$ is path connected. So $C(X)$ is the direct sum of the complexes of the path components of $X$, and so is its homology. If $X$ is path connected and not empty, $H_0(X)\cong R$ by $\varepsilon$: the difference of two points is the boundary of a path.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.long
+  capability: read
+  reason: It defines chain complexes and their homology.
+- atom: top.simplicial.complex
+  capability: recognise
+  reason: The boundary has the same formula as for simplicial complexes.
+relations:
+- relation: generalises
+  target: top.simplicial.complex
+  reason: The simplices are now arbitrary continuous maps into a space.
+parts:
+- id: simplices
+  title: Simplices
+- id: chains
+  title: Chains
+- id: pairs
+  title: Pairs
+- id: reduced-homology
+  title: Reduced homology
+- id: first-examples
+  title: First examples

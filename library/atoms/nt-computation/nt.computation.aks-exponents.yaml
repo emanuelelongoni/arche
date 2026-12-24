@@ -1,0 +1,31 @@
+id: nt.computation.aks-exponents
+kind: statement
+cluster: nt-computation
+status: draft
+title: Exponents that can be moved inside a polynomial
+gist: The exponents that behave like the characteristic for a given polynomial are closed under products and under
+  division by the characteristic.
+body: |-
+  Let $p$ be a prime, let $K$ be a field of characteristic $p$, and let $r\ge1$. Let $\mu$ be the set of all $\eta\in K$ with $\eta^r=1$. Let $f$ and $g$ be polynomials with coefficients in $\mathbb F_p\subseteq K$. We call an integer $m\ge1$ *good* for $f$ if
+  $$f(\eta)^m=f(\eta^m)\qquad\text{for all }\eta\in\mu.$$
+
+  (a) If $m$ and $m'$ are good for $f$, then $mm'$ is good for $f$.
+
+  (b) If $m$ is good for $f$ and for $g$, then $m$ is good for $fg$.
+
+  (c) The prime $p$ is good for every $f$.
+
+  (d) If $pm$ is good for $f$, then $m$ is good for $f$.
+
+  (e) Let $n\ge2$ be a multiple of $p$ and let $a$ be an integer. If $(X+a)^n$ and $X^n+a$ leave the same remainder in $(\mathbb Z/n)[X]$ after division by $X^r-1$, then $n$ is good for the polynomial $X+a$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: read
+  reason: Insert an element of the larger field into a polynomial.
+- atom: nt.computation.aks-identity
+  capability: recognise
+  reason: See the hypothesis of (e) as this identity after a reduction.

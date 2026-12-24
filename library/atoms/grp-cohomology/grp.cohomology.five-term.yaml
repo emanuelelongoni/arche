@@ -1,0 +1,29 @@
+id: grp.cohomology.five-term
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: Cohomology of a group, a normal subgroup and the quotient
+gist: In low degrees the cohomology of a group is assembled from the quotient and the invariant part of the normal
+  subgroup by one sequence with five terms.
+body: |-
+  Let $N$ be a normal subgroup of the group $G$, let $Q=G/N$ and let $A$ be a $G$-module. The fixed points $A^N$ form a $Q$-module. The group $G$ acts on the cocycles $f:N\to A$ of degree $1$ by $(g*f)(n)=g\,f(g^{-1}ng)$. For $m\in N$ we have $(m*f)(n)-f(n)=nf(m)-f(m)$, a coboundary. So this gives an action of $Q$ on $H^1(N,A)$.
+
+  *Inflation* $H^k(Q,A^N)\to H^k(G,A)$ is induced by $G\to Q$ and $A^N\to A$. The sequence
+  $$0\to H^1(Q,A^N)\xrightarrow{\text{inf}}H^1(G,A)\xrightarrow{\text{res}}H^1(N,A)^Q\xrightarrow{\text{tg}}H^2(Q,A^N)\xrightarrow{\text{inf}}H^2(G,A)$$
+  is exact. The *transgression* tg is described as follows. A cocycle $f:N\to A$ whose class is fixed by $Q$ can be extended to a function $F:G\to A$ with
+  $$F(ng)=F(n)+nF(g),\qquad F(gn)=F(g)+gF(n)\qquad(n\in N,\ g\in G).$$
+  Then $dF$ depends only on the cosets of its arguments and has values in $A^N$, and $\text{tg}[f]=[dF]$.
+
+  *Quoted.* In all degrees there is a spectral sequence $E_2^{p,q}=H^p\bigl(Q,H^q(N,A)\bigr)\Rightarrow H^{p+q}(G,A)$, found by Lyndon and by Hochschild and Serre. The sequence with five terms is what it says about the total degrees $1$ and $2$. The proof here does not use it.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: It defines the cohomology groups, restriction and the maps induced by homomorphisms.
+relations:
+- relation: illuminates
+  target: mod.spectral.sequence
+  reason: The five terms are the beginning of the spectral sequence of Lyndon, Hochschild and Serre.

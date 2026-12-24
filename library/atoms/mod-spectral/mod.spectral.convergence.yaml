@@ -1,0 +1,26 @@
+id: mod.spectral.convergence
+kind: statement
+cluster: mod-spectral
+status: draft
+title: Each page is the homology of the one before
+gist: The pages can be computed one after the other, and for a bounded filtration they arrive at the homology of
+  the whole complex.
+body: |-
+  Let $C$ be a complex of modules with a filtration $F^p$, and let $E_r^{p,q}$ and $d_r$ be as in [[mod.spectral.sequence]].
+
+  (a) The maps $d_r$ are well defined, $d_rd_r=0$, and the homology of $E_r$ at the place $(p,q)$ is isomorphic to $E_{r+1}^{p,q}$, for all $r\ge0$.
+
+  (b) $E_1^{p,q}\cong H^{p+q}(F^pC/F^{p+1}C)$.
+
+  (c) If the filtration is bounded, then for each pair $(p,q)$ there is an $r_0$ with $E_r^{p,q}=E_{r_0}^{p,q}$ for $r\ge r_0$, and
+  $$E_{r_0}^{p,q}\cong F^pH^{p+q}(C)/F^{p+1}H^{p+q}(C).$$
+
+  (d) Let $f:C\to C'$ be a map of complexes with bounded filtrations and $f(F^pC)\subseteq F^pC'$. If for some $r$ the induced maps $E_r^{p,q}(C)\to E_r^{p,q}(C')$ are all isomorphisms, then $H^n(C)\to H^n(C')$ is an isomorphism for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: mod.spectral.sequence
+  capability: state
+  reason: The assertions are about the pages and differentials defined there.

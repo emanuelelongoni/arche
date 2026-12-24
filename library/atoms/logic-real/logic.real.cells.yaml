@@ -1,0 +1,22 @@
+id: logic.real.cells
+kind: statement
+cluster: logic-real
+status: draft
+title: Cell decomposition
+gist: Finitely many sets given by polynomial inequalities can be cut simultaneously into finitely many simple pieces.
+body: |-
+  Let $R$ be a real closed field and $n\ge0$.
+
+  (a) (Collins, Łojasiewicz) Let $A_1,\ldots,A_k\subseteq R^n$ be semialgebraic. There is a cell decomposition of $R^n$ such that each $A_i$ is a union of some of its cells.
+
+  (b) Let $R=\mathbb R$. Every cell is connected. So a semialgebraic set has only finitely many connected components, and each of them is semialgebraic.
+
+  (c) Let $R=\mathbb R$, and let $A\subseteq\mathbb R^{m+n}$ be semialgebraic. There is a number $N$ such that for every $c\in\mathbb R^m$ the set $\{x\in\mathbb R^n:(c,x)\in A\}$ has at most $N$ connected components.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.real.cell
+  capability: read
+  reason: Use semialgebraic sets, cells and cell decompositions.

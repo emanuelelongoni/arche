@@ -1,0 +1,143 @@
+id: ana.conformal.siegel.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Correct the error again and again
+gist: Each approximate solution loses a little of its domain and squares the error, and the squaring wins against
+  the small divisors.
+body: |-
+  *The idea*
+
+  Write $f(z)=\lambda z+\hat f(z)$. If $h(z)=z+\psi(z)$ and all products of small quantities are neglected, the equation $f\circ h=h\circ\lambda$ becomes the linear equation $\psi(\lambda z)-\lambda\psi(z)=\hat f(z)$. Its solution has the coefficients $\frac{\hat f_k}{\lambda^k-\lambda}$. The divisors can be small, but the assumption bounds them from below. With this $h$ the map $h^{-1}fh$ is not yet a rotation, but its error has about the size of the square of the old one. We repeat this.
+
+  *The argument*
+
+  Let $\Delta_r=\{z:|z|<r\}$, and let $\|g\|_r=\sup_{\Delta_r}|g|$.
+
+  *Step 1.* For $k\ge2$ we have $|\lambda^k-\lambda|\ge\frac{4\kappa}{k^\tau}$. Let $q=k-1$ and let $\delta$ be the distance of $q\alpha$ from the nearest integer. Then $|\lambda^k-\lambda|=|\lambda^q-1|=2\sin\pi\delta\ge4\delta\ge\frac{4\kappa}{q^\tau}$, because $\sin\pi\delta\ge2\delta$ for $0\le\delta\le\frac12$.
+
+  *Step 2.* The linear equation $\psi(\lambda z)-\lambda\psi(z)=\hat f(z)$ has a holomorphic solution with $\|\psi\|_{r-\eta}\le C\,\|\hat f\|_r\,\eta^{-\tau-1}$, where $C$ depends only on $\kappa$ and $\tau$. More precisely there is such a constant $C\ge1$ for which the following holds for $\frac12\le r\le1$ and $0<\eta<r$. If $\hat f$ is holomorphic on $\Delta_r$ with $\hat f(0)=\hat f'(0)=0$ and $\|\hat f\|_r\le\varepsilon$, there is a holomorphic $\psi$ on $\Delta_r$ with $\psi(0)=\psi'(0)=0$,
+  $$\psi(\lambda z)-\lambda\psi(z)=\hat f(z)\qquad\text{and}\qquad\|\psi\|_{r-\eta}\le C\varepsilon\eta^{-\tau-1}.$$
+  Let $\hat f(z)=\sum_{k\ge2}a_kz^k$. By [[ana.complex.analytic]] $|a_k|\le\varepsilon s^{-k}$ for $0<s<r$. For $s\to r$ we get $|a_k|\le\varepsilon r^{-k}$. Let $\psi(z)=\sum_{k\ge2}\frac{a_k}{\lambda^k-\lambda}z^k$. By the first step the coefficients are at most $\frac{k^\tau}{4\kappa}\varepsilon r^{-k}$. So the series converges on $\Delta_r$, and the equation holds. For $|z|<r-\eta$ we have $\left(\frac{|z|}r\right)^k\le(1-\eta)^k\le e^{-\eta k}$, since $r\le1$. The function $t^\tau e^{-\eta t/2}$ has its greatest value $\bigl(\frac{2\tau}{e\eta}\bigr)^\tau$ at $t=\frac{2\tau}\eta$, and $\sum_{k\ge1}e^{-\eta k/2}\le\frac2\eta$. So
+  $$|\psi(z)|\le\frac\varepsilon{4\kappa}\sum_{k\ge2}k^\tau e^{-\eta k}\le\frac\varepsilon{4\kappa}\Bigl(\frac{2\tau}{e\eta}\Bigr)^\tau\frac2\eta.$$
+
+  *Step 3.* If the error $\varepsilon$ is small compared with the loss $\eta$ of the radius, then $f$ is carried by a change of coordinates $h$ to a map $g$ on $\Delta_{r-5\eta}$ whose error is at most $2C\varepsilon^2\eta^{-\tau-2}$. Let $f(z)=\lambda z+\hat f(z)$ on $\Delta_r$ with $\hat f$ and $\varepsilon$ as in the second step, let $0<\eta\le\frac1{20}$ with $r-5\eta\ge\frac12$, and suppose that $\theta=C\varepsilon\eta^{-\tau-2}\le\frac14$. Let $h(z)=z+\psi(z)$, which is defined on $\Delta_r$. We show that $h$ maps $\Delta_{r-5\eta}$ into $\Delta_r$, and that there is a holomorphic $g:\Delta_{r-5\eta}\to\Delta_{r-2\eta}$ with
+  $$f\circ h=h\circ g,\qquad g(z)=\lambda z+\hat g(z),\qquad\hat g(0)=\hat g'(0)=0,\qquad\|\hat g\|_{r-5\eta}\le2C\varepsilon^2\eta^{-\tau-2}.$$
+  On $\Delta_{r-\eta}$ we have $|\psi|\le\theta\eta\le\frac\eta4$. By Cauchy's formula for the derivative $|\psi'|\le\theta\le\frac14$ on $\Delta_{r-2\eta}$. So
+  $$|\psi(z)-\psi(z')|\le\tfrac14|z-z'|\qquad\text{for }z,z'\in\Delta_{r-2\eta},$$
+  and $h$ is injective on $\Delta_{r-2\eta}$. For $|w|<r-3\eta$ the map $z\mapsto w-\psi(z)$ is a contraction of the closed disc of radius $r-\frac52\eta$ into itself. By [[ana.contract.banach]] there is $z$ in this disc with $h(z)=w$. So $h$ has an inverse $h^{-1}:\Delta_{r-3\eta}\to\Delta_{r-2\eta}$, which is holomorphic by [[ana.conformal.injective]].
+
+  Let $|z|<r-5\eta$. Then $|h(z)|<r-5\eta+\frac\eta4$. Since $C\ge1$ and $\eta<1$, we have $\varepsilon\le\theta\eta\le\frac\eta4$, so $|f(h(z))|<r-5\eta+\frac\eta2<r-3\eta$. So $g=h^{-1}\circ f\circ h$ is defined on $\Delta_{r-5\eta}$, with values in $\Delta_{r-2\eta}$. We have $g(0)=0$ and $g'(0)=\lambda$. The equation $h(g(z))=f(h(z))$ reads
+  $$\lambda z+\hat g(z)+\psi(g(z))=\lambda z+\lambda\psi(z)+\hat f(z+\psi(z)).$$
+  We put $\lambda\psi(z)=\psi(\lambda z)-\hat f(z)$ and obtain
+  $$\hat g(z)=\bigl(\psi(\lambda z)-\psi(g(z))\bigr)+\bigl(\hat f(z+\psi(z))-\hat f(z)\bigr).$$
+  The first bracket is at most $\frac14|\lambda z-g(z)|=\frac14|\hat g(z)|$ in absolute value. In the second one both points lie in $\Delta_{r-\eta}$, where $|\hat f'|\le\frac\varepsilon\eta$. So it is at most $\theta\eta\cdot\frac\varepsilon\eta=\theta\varepsilon$. Together $\frac34|\hat g(z)|\le\theta\varepsilon$.
+
+  *Step 4.* If the first error is small enough, the third step can be repeated without end on discs whose radii stay at least $\frac12$, and the errors tend to $0$. Let $\sigma=\tau+2$, $K=2C\cdot40^\sigma$, and let $f_0(z)=\lambda z+\hat f_0(z)$ on $\Delta_1$ with $\hat f_0(0)=\hat f_0'(0)=0$ and $\|\hat f_0\|_1\le\frac1{8K}$. Let $\eta_j=\frac{2^{-j}}{20}$, $r_0=1$, $r_{j+1}=r_j-5\eta_j$. Then there are for all $j\ge0$ holomorphic $f_j$ and $h_j$ on $\Delta_{r_j}$ such that $h_j$ and $f_{j+1}$ map $\Delta_{r_{j+1}}$ into $\Delta_{r_j}$, with $h_j(0)=0$, $h_j'(0)=1$, $f_j\circ h_j=h_j\circ f_{j+1}$ on $\Delta_{r_{j+1}}$, and $\|f_j(z)-\lambda z\|_{r_j}\to0$. As $\sum_j5\eta_j=\frac12$, we have $r_j\ge\frac12$. We show that the third step can be applied for each $j$ with $r=r_j$, $\eta=\eta_j$ and
+  $$\varepsilon_j=b_j2^{-\sigma j},\qquad b_0=\frac1{8K},\qquad b_{j+1}=Kb_j^2.$$
+  By induction $Kb_j\le8^{-2^j}$. So $C\varepsilon_j\eta_j^{-\sigma}=C\,20^\sigma b_j\le Kb_j\le\frac14$, and the condition of the third step holds. The new error is at most
+  $$2C\varepsilon_j^2\eta_j^{-\sigma}=2C\,20^\sigma\,b_j^2\,2^{-\sigma j}=Kb_j^2\,2^{-\sigma(j+1)}=\varepsilon_{j+1}.$$
+
+  *Step 5.* There is $h$ as in (a). We may replace $f$ by $f_0(z)=\frac1sf(sz)$ with a small $s>0$: if $h_*$ belongs to $f_0$, then $h(z)=s\,h_*(\frac zs)$ belongs to $f$. As $\hat f(z)=f(z)-\lambda z$ has a zero of order at least $2$, there is $B$ with $\left|\frac1s\hat f(sz)\right|\le Bs$ for $|z|<1$ and small $s$. So we may assume that $f=f_0$ satisfies the condition of the fourth step. Let $H_j=h_0\circ h_1\circ\cdots\circ h_j$. This is a holomorphic map from $\Delta_{1/2}$ to $\Delta_1$ with $H_j(0)=0$ and $H_j'(0)=1$. Near $0$ we have $f\circ H_j=H_j\circ f_{j+1}$. By [[ana.conformal.montel]] a subsequence of $H_j$ converges uniformly on closed discs in $\Delta_{1/2}$ to a holomorphic $h$ with $h(0)=0$. By [[ana.complex.morera]](b) the derivatives converge too, so $h'(0)=1$. By [[ana.complex.schwarz]], applied to $z\mapsto H_j(\frac z2)$, we have $|H_j(z)|\le2|z|$. Let $|z|<\frac14$. For large $j$ the point $f_{j+1}(z)$ lies in $\Delta_{3/8}$, and $f(H_j(z))=H_j(f_{j+1}(z))$ holds by [[ana.complex.identity]], since both sides are holomorphic on $\Delta_{1/4}$ and agree near $0$. In the limit $f(h(z))=h(\lambda z)$, because $|H_j(z)|<\frac12$, because $f_{j+1}(z)\to\lambda z$, and because $H_j$ converges uniformly on the closure of $\Delta_{3/8}$.
+
+  *Step 6.* The function $h$ is unique, and (b) holds. Let $h(z)=z+\sum_{k\ge2}h_kz^k$. The coefficient of $z^k$ in $f(h(z))=h(\lambda z)$ gives $\lambda h_k+(\text{an expression in }h_2,\ldots,h_{k-1}\text{ and the coefficients of }f)=\lambda^kh_k$. As $\lambda^k\ne\lambda$ by the first step, $h_k$ is determined by the coefficients before it. For (b) choose $\varrho'>0$ so small that $h$ is injective on $\Delta_{\varrho'}$, that the equation holds there, and that $h(\Delta_{\varrho'})$ lies in the given neighbourhood. This image is open, and $f$ acts on it as $h\circ\lambda\circ h^{-1}$, which is a bijection.
+
+  *Step 7.* Part (c) holds. It is enough to consider $\alpha\in[0,1]$, since $\alpha$ and $\alpha+1$ satisfy the same condition. For $q\ge1$ let $A_q$ be the set of the $\alpha\in[0,1]$ with $|q\alpha-p|<\frac1{q^2}$ for an integer $p$. For each $p$ from $0$ to $q$ this is an interval of length at most $\frac2{q^3}$, and other $p$ occur only for $q=1$. So $|A_q|\le\frac{2(q+1)}{q^3}\le\frac4{q^2}$ for $q\ge2$. By [[ana.measure.borel-cantelli]] almost every $\alpha\in[0,1]$ belongs to only finitely many $A_q$. If such an $\alpha$ is irrational, there is $\kappa\in(0,1]$ with $|q\alpha-p|\ge\frac\kappa{q^2}$ for the finitely many exceptional $q$ and all $p$, and so for all $q$. The rational numbers have measure $0$. $\blacksquare$
+
+  *Remarks*
+
+  The bound for the new error contains the factor $\eta^{-\tau-2}$, which grows like a power of $2^j$. The error itself falls like $8^{-2^j}$. This is why the loss from the small divisors does no harm. The same scheme is used in the theorem of Kolmogorov, Arnold and Moser.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.conformal.siegel
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Bound the coefficients by the values on slightly smaller discs.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Bound derivatives by the values on a slightly larger disc.
+- atom: ana.complex.morera
+  capability: apply
+  reason: See that the derivatives of the coordinate changes converge too.
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Select a convergent sequence of coordinate changes.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Invert a map that is close to the identity.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Obtain a holomorphic inverse of the coordinate change.
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Bound all composed coordinate changes by twice the distance from 0.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry an equation that holds near 0 to a fixed disc.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Show that almost every number is Diophantine.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $k\ge2$ we have $|\lambda^k-\lambda|\ge\frac{4\kappa}{k^\tau}$.
+  title: Small divisors
+- id: s2
+  output: The linear equation $\psi(\lambda z)-\lambda\psi(z)=\hat f(z)$ has a holomorphic solution with $\|\psi\|_{r-\eta}\le
+    C\,\|\hat f\|_r\,\eta^{-\tau-1}$, where $C$ depends only on $\kappa$ and $\tau$.
+  title: The linear equation
+  after:
+  - s1
+- id: s3
+  output: If the error $\varepsilon$ is small compared with the loss $\eta$ of the radius, then $f$ is carried by
+    a change of coordinates $h$ to a map $g$ on $\Delta_{r-5\eta}$ whose error is at most $2C\varepsilon^2\eta^{-\tau-2}$.
+  title: One correction
+  after:
+  - s2
+- id: s4
+  output: If the first error is small enough, the third step can be repeated without end on discs whose radii stay
+    at least $\frac12$, and the errors tend to $0$.
+  title: Repeating the correction
+  after:
+  - s3
+- id: s5
+  output: There is $h$ as in (a).
+  title: The limit
+  after:
+  - s4
+- id: s6
+  output: The function $h$ is unique, and (b) holds.
+  title: Uniqueness and part (b)
+  after:
+  - s5
+- id: s7
+  output: Part (c) holds.
+  title: Part (c)
+hypotheses:
+- hypothesis: α is Diophantine
+  used_in:
+  - s1
+  - s6
+- hypothesis: f is holomorphic near 0 with f(0) = 0 and derivative λ there
+  used_in:
+  - s3
+  - s4
+  - s5
+  - s6
+lean:
+  path: lean/Arche/Lessons/SmallDivisors/Siegel.lean
+  declaration: Arche.Lessons.SmallDivisors.Siegel.siegel
+  scope: 'Parts (a), (b) and (c); uniqueness in (a) means that two functions h agree near 0. Steps 1 to 3 (small
+    divisors, linear equation, one correction with its bound) are in Newton.lean, steps 4 to 7 here, with the same
+    constants. Two small differences: the change of scale in step 5 uses f(z) - λz = o(z) instead of the bound Bs,
+    and uniqueness in step 6 compares the first coefficient in which two solutions differ, which gives λ^m = λ,
+    instead of writing the recursion for all coefficients.'

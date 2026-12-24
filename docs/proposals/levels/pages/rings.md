@@ -38,7 +38,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* compute in a quotient ring
    - *Afterwards the reader can* compare ideals by sums and intersections
    - *Helped by* [How do the cosets form a group?](groups.md#quotient-group): The additive half of the construction.
-2. **Which maps leave a quotient, and which ideals does it have?** 7 atoms.
+2. **Which maps leave a quotient, and which ideals does it have?** **Exists:** `dev.ring.quotient.kill.maps-out`. 7 atoms.
    - *Answer:* A ring map out of $R/I$ is a ring map out of $R$ that sends $I$ to zero, and there is one for each such map. Its image is $R$ modulo the whole kernel. The ideals of $R/I$ are those of $R$ that contain $I$, each divided by $I$: one goes back by inverse images, and nothing is lost because the projection is onto.
    - *Opening:* Is there a ring map from $\mathbb{Z}/4$ to $\mathbb{Z}/6$? It would have to send $1$ to $1$, and so $4$ to $4$, while $4$ is already zero on the left.
    - *Afterwards the reader can* define maps out of a quotient by testing generators of the ideal

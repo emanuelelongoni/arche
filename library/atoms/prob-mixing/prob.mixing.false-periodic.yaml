@@ -1,0 +1,34 @@
+id: prob.mixing.false-periodic
+kind: refuted-claim
+cluster: prob-mixing
+status: draft
+title: Every irreducible chain converges
+gist: It seems that a chain which can go from every state to every state must forget where it began.
+body: |-
+  *The false claim*
+
+  Let $P$ be an irreducible stochastic matrix on a finite nonempty set $S$, and let $\pi$ be its stationary distribution. Then $d(t)=\max_x\|P^t_x-\pi\|$ tends to $0$ as $t\to\infty$.
+
+  *Why it is tempting*
+
+  An irreducible chain has exactly one stationary distribution, and it visits each state with the right frequency in the long run. If the chain has two closed parts, it cannot forget in which one it began, and this is excluded.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know irreducible chains.
+- atom: prob.mixing.time
+  capability: read
+  reason: Know the distance to the stationary distribution.
+relations:
+- relation: specialises
+  target: lin.positive.false-convergence
+  reason: Here the chain is irreducible, and so the stationary distribution is unique.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

@@ -6,6 +6,13 @@ body: |-
   Let $[G:H] = n$ be finite and let $g \in G$. Then $g^k \in H$ for some $k$ with $1 \le k \le n$. Consequently $g^{n!} \in H$. More precisely, the set of integers $k$ with $g^k \in H$ is $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2 H, \dots$, and $1 \le d \le n$.
 
   Here $H$ is not assumed normal, and $g^n$ itself need not lie in $H$ ([[grp.cosets.false-index-power-lands]]).
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PowerLandsInFiniteIndex.lean
+  declaration: Arche.Lessons.Cosets.Statements.PowerLandsInFiniteIndex.powerLandsInFiniteIndex
+  scope: The left coset quotient is assumed finite, so `Subgroup.index` counts its cosets. The declaration states
+    the bounded positive return exponent and the factorial return, and characterizes the integer return exponents
+    as the multiples of d. It identifies d with the cardinality of the range of cosets of nonnegative powers and
+    includes both bounds on d.
 source:
   path: lessons/groups/cosets/03-index.md
   first: 140

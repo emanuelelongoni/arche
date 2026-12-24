@@ -70,8 +70,7 @@ requires:
   reason: Tests normality by conjugating the identity block.
 - atom: grp.cosets.normal-subgroup-equivalences
   capability: apply
-  reason: Normality is found as condition 2, and the equality of left and right cosets at the end is condition
-    3.
+  reason: Normality is found as condition 2, and the equality of left and right cosets at the end is condition 3.
 - atom: grp.cosets.coset-multiplication-well-defined
   capability: apply
   reason: 'Gives part 1: the product of two cosets of a normal subgroup does not depend on the representatives.'
@@ -81,6 +80,9 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The rule on blocks in part 1 is recognised as the operation of the quotient group.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Identity, products and inverses are checked for the block of the identity.
 title: Looking at the block of the identity
 gist: Multiplying a relation by an inverse carries it to the identity, so the block of $e$ decides the
   whole partition and is closed under conjugation.

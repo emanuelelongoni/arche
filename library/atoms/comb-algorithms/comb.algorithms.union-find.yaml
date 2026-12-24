@@ -1,0 +1,24 @@
+id: comb.algorithms.union-find
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Union–find is almost free
+gist: Making every path short after using it keeps the average cost of a find below a number that hardly grows.
+body: |-
+  Let $t_0=1$ and $t_{j+1}=2^{t_j}$ for $j\ge0$, so $t_1=2$, $t_2=4$, $t_3=16$, $t_4=65536$. For $n\ge1$ let $\log^*n$ be the smallest $j\ge0$ with $n\le t_j$.
+
+  Begin with $n\ge2$ classes of one element each, and carry out finds and links in any order, among them exactly $m$ finds.
+
+  (a) Every single find costs at most $\log_2n$.
+
+  (b) All $m$ finds together cost at most $(m+n)\log^*n$.
+
+  For all $n\le2^{65536}$ we have $\log^*n\le5$. So if $m\ge n$, a find costs at most $10$ steps on average for every $n$ that can occur in practice.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.forest
+  capability: read
+  reason: Know finds, links, ranks and the cost of a find.

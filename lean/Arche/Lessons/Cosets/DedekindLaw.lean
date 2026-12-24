@@ -205,7 +205,7 @@ theorem dedekindCancelByCounting (H K L : Subgroup G) [Finite L] [Finite K] (inc
   have cardEqual := Nat.eq_of_mul_eq_mul_right (Nat.card_pos (α := K)) lc
   exact (Subgroup.eq_of_le_of_card_ge inc cardEqual.ge).symm
 
-private theorem permutingProductIsJoin (H K : Subgroup G)
+theorem permutingProductIsJoin (H K : Subgroup G)
     (permute : (H : Set G) * (K : Set G) = (K : Set G) * (H : Set G)) :
     (↑(H ⊔ K) : Set G) = (H : Set G) * (K : Set G) := by
   let S := (H : Set G) * (K : Set G)

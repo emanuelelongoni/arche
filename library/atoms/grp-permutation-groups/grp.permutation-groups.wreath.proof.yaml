@@ -1,0 +1,66 @@
+id: grp.permutation-groups.wreath.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Choose one element for each part
+gist: One chosen group element for each part identifies this part with the first one, and each element of the group
+  is then described by what it does between the parts.
+body: |-
+  *The idea*
+
+  Identify each part with $Y$ by a fixed element of $G$. Then $g$ is known if we know how it permutes the parts and which permutation of $Y$ it gives between a part and its image.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The rule $(f,h)\cdot(i,y)=(hi,f(hi)y)$ shows that $\{i\}\times Y$ is carried onto $\{hi\}\times Y$. If the action is transitive, then $H$ is transitive on $I$. Moreover, for $y,y'\in Y$ and $i\in I$ some $(f,h)$ carries $(i,y)$ to $(i,y')$, and then $f(i)y=y'$. So $K$ is transitive on $Y$. Conversely let both groups be transitive. Given $(i,y)$ and $(j,y')$ choose $h$ with $hi=j$ and $k\in K$ with $ky=y'$. If $f(l)=k$ for all $l\in I$, then $(f,h)$ carries $(i,y)$ to $(j,y')$.
+
+  *Step 2.* There are elements $t_i\in G$ for $i\in I$ with $t_iY=i$, and $\beta:I\times Y\to X$, $\beta(i,y)=t_iy$, is a bijection that carries $\{i\}\times Y$ onto $i$. Take a point of $Y$ and a point of $i$. Some element of $G$ carries the first to the second, because $G$ is transitive. It carries $Y$ to a part that meets $i$, so to $i$. The parts are disjoint and cover $X$, and each $y\mapsto t_iy$ is a bijection from $Y$ onto $i$. So $\beta$ is a bijection.
+
+  *Step 3.* Part (b) holds. For $g\in G$ let $h_g\in H$ be the permutation $i\mapsto gi$ of the parts. For $j\in I$ let $i=h_g^{-1}j$. The element $t_j^{-1}gt_i$ carries $Y$ to $Y$. Let $f_g(j)\in K$ be the permutation of $Y$ that it induces. Put $\alpha(g)=(f_g,h_g)$. For $i\in I$, $j=gi$ and $y\in Y$ we get
+  $$\beta(\alpha(g)\cdot(i,y))=\beta(j,f_g(j)y)=t_jt_j^{-1}gt_iy=g\,\beta(i,y).$$
+  The groups $K$ and $H$ consist of permutations, and $Y$ is not empty. So an element $(f,h)$ of the wreath product that acts trivially on $I\times Y$ is $1$: we get $hi=i$ for all $i$ and then $f(i)y=y$ for all $y$. So $\alpha(g)$ is determined by the permutation of $X$ that $g$ induces. As $g\mapsto(\text{permutation of }X)$ is a homomorphism, $\alpha$ is one, and its kernel is as claimed. The last claim follows from $|K|\le q!$ and $|H|\le r!$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.wreath
+requires:
+- atom: grp.permutation-groups.wreath-actions
+  capability: apply
+  reason: Compute with the elements of the wreath product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The wreath product acts transitively
+- id: s2
+  output: There are elements $t_i\in G$ for $i\in I$ with $t_iY=i$, and $\beta:I\times Y\to X$, $\beta(i,y)=t_iy$,
+    is a bijection that carries $\{i\}\times Y$ onto $i$.
+  title: Coordinates on the set
+- id: s3
+  output: Part (b) holds.
+  title: The homomorphism
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is transitive
+  used_in:
+  - s2
+techniques:
+- atom: tech.choose-a-transversal
+  citation: For each part an element is chosen that carries the first part to it.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Wreath.lean
+  declaration: Arche.Lessons.PermutationGroups.Wreath.wreath
+  scope: Part (a) with the partition, its invariance and both directions of the criterion; part (b) with the bijection
+    β, the homomorphism α into the wreath product of the groups induced on Y and on the parts, the images of the
+    copies and the kernel; and the bound (q!)^r r! for transitive groups of permutations of a finite set with r
+    parts of q points. The elements t_i, the formula for f_g(j) and the argument that α is a homomorphism because
+    the wreath product acts faithfully are those of the prose. Parts (a) and (b) are proved without the assumption
+    that the index set is finite.

@@ -1,0 +1,39 @@
+id: ana.interpolation.weak-spaces
+kind: definition
+cluster: ana-interpolation
+status: draft
+title: Measuring a function by its level sets
+gist: The sizes of the sets where a function is large decide whether it belongs to a weak space or to the smaller
+  space with second exponent one.
+body: |-
+  Let $\mu$ be a measure on $X$, and let $f$ be a measurable function on $X$ with real or complex values. Functions that are equal almost everywhere are identified. The *distribution function* of $f$ is
+  $$d_f(t)=\mu(\{x:|f(x)|>t\})\in[0,\infty]\qquad(t>0).$$
+  It is decreasing in $t$. Let $1\le p<\infty$. We define
+  $$\|f\|_{p,1}=\int_0^\infty d_f(t)^{1/p}\,dt,\qquad[f]_{p,\infty}=\sup_{t>0}t\,d_f(t)^{1/p},$$
+  where $\infty^{1/p}=\infty$. The space $L^{p,1}(\mu)$ consists of the functions with $\|f\|_{p,1}<\infty$. The *weak space* $L^{p,\infty}(\mu)$ consists of those with $[f]_{p,\infty}<\infty$. They are examples of *Lorentz spaces*. For $p=1$ we have $\|f\|_{1,1}=\int|f|\,d\mu$.
+
+  *They are vector spaces*
+
+  If $|f+g|>t$, then $|f|>\frac t2$ or $|g|>\frac t2$, so $d_{f+g}(t)\le d_f(\frac t2)+d_g(\frac t2)$. For $a,b\ge0$ we have $(a+b)^{1/p}\le a^{1/p}+b^{1/p}$. It follows that
+  $$\|f+g\|_{p,1}\le2\|f\|_{p,1}+2\|g\|_{p,1},\qquad[f+g]_{p,\infty}\le2[f]_{p,\infty}+2[g]_{p,\infty}.$$
+  Also $\|cf\|_{p,1}=|c|\,\|f\|_{p,1}$ and $[cf]_{p,\infty}=|c|\,[f]_{p,\infty}$ for numbers $c$. We do not need the exact triangle inequality.
+
+  *Two examples*
+
+  For a set $E$ of finite measure $\|1_E\|_{p,1}=[1_E]_{p,\infty}=\mu(E)^{1/p}$, which is also $\|1_E\|_p$. On $\mathbb R^n$ let $f(x)=|x|^{-n/p}$ for $x\ne0$. If $v_n$ is the volume of the unit ball, then $d_f(t)=v_nt^{-p}$. So $[f]_{p,\infty}=v_n^{1/p}$, although $\int|f|^p=\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the spaces of functions with an integrable power.
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and null sets.
+parts:
+- id: they-are-vector-spaces
+  title: They are vector spaces
+- id: two-examples
+  title: Two examples

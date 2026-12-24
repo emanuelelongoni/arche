@@ -1,0 +1,22 @@
+id: logic.termination.higman
+kind: statement
+cluster: logic-termination
+status: draft
+title: Higman's lemma for ordered alphabets
+gist: If the letters have a well-quasi-order, then so have the finite words, where letters may be left out and may
+  be replaced by larger ones.
+body: (Higman) Let $X$ be a set with a well-quasi-order. For finite words $u=u_1\cdots u_k$ and $v=v_1\cdots v_l$
+  with letters in $X$ write $u\le v$ if there are places $1\le p_1<p_2<\cdots<p_k\le l$ with $u_i\le v_{p_i}$ for
+  all $i$. This is a well-quasi-order on the set $X^*$ of all finite words. The empty word is below every word.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.termination.well-quasi-order
+  capability: read
+  reason: Know well-quasi-orders.
+relations:
+- relation: generalises
+  target: logic.automata.higman
+  reason: There the alphabet is finite and a letter is only below itself.

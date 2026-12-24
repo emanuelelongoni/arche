@@ -1,0 +1,62 @@
+id: fld.inverse-galois.discriminant.proof
+kind: proof
+cluster: fld-inverse-galois
+status: draft
+title: Multiply the factors of an orbit
+gist: Products over an orbit have coefficients in the base field, and the product of the differences changes its
+  sign under odd permutations.
+body: |-
+  *The argument*
+
+  By [[fld.galois.equivalent]] $L/K$ is Galois. So an element of $L$ that is fixed by all of $G$ belongs to $K$.
+
+  *Step 1.* The polynomial $f$ is irreducible over $K$ if and only if $G$ is transitive. Let $B$ be an orbit of $G$ on the set of the roots, and let $g=\prod_{\beta\in B}(x-\beta)$. The elements of $G$ permute the factors of $g$. So the coefficients of $g$ are in $K$, and $g$ divides $f$. If $f$ is irreducible, $g=f$, and the only orbit is the set of all roots. Conversely, let $f=gh$ with polynomials $g,h$ over $K$ that are not constant. Each element of $G$ maps roots of $g$ to roots of $g$. As $f$ has no multiple root, a root of $h$ is not a root of $g$. So $G$ is not transitive.
+
+  *Step 2.* We have $\sigma(\delta)=\operatorname{sgn}(\sigma)\,\delta$ for all $\sigma\in G$, and $D\in K$ with $D\ne0$. A permutation of the roots permutes the differences $\alpha_i-\alpha_j$ with $i<j$ up to signs. By [[grp.permutations.sign.proof-act-on-the-difference-product]] the product of all signs is $\operatorname{sgn}(\sigma)$. So $\sigma(D)=D$ for all $\sigma$, and $D\in K$. The roots are different, so $D\ne0$.
+
+  *Step 3.* If the characteristic is not $2$, then $D$ is a square in $K$ if and only if $G\le A_n$. The square roots of $D$ in $L$ are $\delta$ and $-\delta$. So $D$ is a square in $K$ if and only if $\delta\in K$, which means $\sigma(\delta)=\delta$ for all $\sigma\in G$. As $\delta\ne-\delta$, by the second step this says that all $\sigma\in G$ are even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.inverse-galois.discriminant
+requires:
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Use that the elements fixed by the group are those of the base field.
+- atom: grp.permutations.sign.proof-act-on-the-difference-product
+  capability: apply
+  reason: Know how a permutation changes the product of the differences.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $f$ is irreducible over $K$ if and only if $G$ is transitive.
+  title: Irreducible and transitive
+- id: s2
+  output: We have $\sigma(\delta)=\operatorname{sgn}(\sigma)\,\delta$ for all $\sigma\in G$, and $D\in K$ with $D\ne0$.
+  title: The product of the differences
+- id: s3
+  output: If the characteristic is not $2$, then $D$ is a square in $K$ if and only if $G\le A_n$.
+  title: Squares
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is separable
+  used_in:
+  - s1
+  - s2
+- hypothesis: The characteristic is not $2$ in part (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Discriminant.lean
+  declaration: Arche.Lessons.InverseGalois.Discriminant.discriminant
+  scope: 'All of (a) and (b), for a monic separable polynomial of degree n ≥ 1 over any field and every numbering
+    of its roots in a splitting field, with the Galois group as the subgroup of the permutations of the numbers
+    that come from automorphisms; it is also proved that a numbering exists and that an automorphism is determined
+    by its permutation. The three steps are followed: the product over an orbit has coefficients in K and divides
+    f, and conversely a root of one factor cannot move to a root of the other; the product of the differences changes
+    by the sign; the square roots of D are δ and −δ. That a permutation multiplies the product of the differences
+    by its sign is taken from Mathlib, so the count of the pairs in the wrong order is not repeated.'

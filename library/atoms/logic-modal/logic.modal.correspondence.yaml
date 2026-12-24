@@ -1,0 +1,27 @@
+id: logic.modal.correspondence
+kind: statement
+cluster: logic-modal
+status: draft
+title: Formulas that describe the relation
+gist: A formula is valid in a frame exactly if the relation is reflexive, transitive or symmetric, and Löb's formula
+  excludes endless walks.
+body: |-
+  Let $(W,R)$ be a frame and $p$ a variable.
+
+  (a) $\Box p\to p$ is valid in $(W,R)$ if and only if $R$ is reflexive.
+
+  (b) $\Box p\to\Box\Box p$ is valid in $(W,R)$ if and only if $R$ is transitive.
+
+  (c) $p\to\Box\Diamond p$ is valid in $(W,R)$ if and only if $R$ is symmetric.
+
+  (d) $\Box(\Box p\to p)\to\Box p$ is valid in $(W,R)$ if and only if $R$ is transitive and there is no infinite sequence $w_0Rw_1Rw_2R\ldots$ in $W$.
+
+  In each case all formulas of the same form, with any formula $A$ in place of $p$, are then valid too.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: Know when a formula is valid in a frame.

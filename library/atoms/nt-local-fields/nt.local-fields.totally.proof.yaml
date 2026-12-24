@@ -1,0 +1,65 @@
+id: nt.local-fields.totally.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: The terms of a sum have different values
+gist: In a totally ramified extension the powers of a uniformiser have values that differ modulo the degree.
+body: |-
+  *The idea*
+
+  If the terms of a sum have different values, then the sum has the smallest of these values. In both directions the values of $a_i\pi_L^i$ are compared.
+
+  *The argument*
+
+  *Step 1.* If $L/K$ is totally ramified of degree $n$ and $\pi_L$ is a uniformiser of $L$, then $1,\pi_L,\ldots,\pi_L^{n-1}$ is a basis of $\mathcal O_L$ over $\mathcal O_K$. For $c_0,\ldots,c_{n-1}\in K$, not all $0$, the nonzero terms $c_i\pi_L^i$ have the values $n\,v_K(c_i)+i$. These are different, since they are different modulo $n$. So
+  $$v_L\Bigl(\sum_{i<n}c_i\pi_L^i\Bigr)=\min_i\bigl(n\,v_K(c_i)+i\bigr)<\infty.$$
+  Hence the powers are independent over $K$, and they are a basis of $L$. The sum is in $\mathcal O_L$ if and only if $n\,v_K(c_i)+i\ge0$ for all $i$. As $i<n$, this means $v_K(c_i)\ge0$ for all $i$.
+
+  *Step 2.* The minimal polynomial of $\pi_L$ over $K$ is an Eisenstein polynomial of degree $n$. By the first step its degree is $n$. Let it be $X^n+\sum_{i<n}a_iX^i$. Then $n=v_L(-\pi_L^n)=\min_i(n\,v_K(a_i)+i)$. So $n\,v_K(a_i)\ge n-i>0$ and $v_K(a_i)\ge1$ for all $i$. The minimum $n$ is attained, and for $i\ge1$ the number $n\,v_K(a_i)+i$ is greater than $n$. So $v_K(a_0)=1$.
+
+  *Step 3.* If $\alpha$ is a root of an Eisenstein polynomial $g=X^n+\sum_{i<n}a_iX^i$ over $K$, then $g$ is irreducible, $L=K(\alpha)$ is totally ramified of degree $n$ over $K$, and $v_L(\alpha)=1$. Let $e=e(L/K)$. If $v_L(\alpha)\le0$, then $v_L(\alpha^n)=n\,v_L(\alpha)$ is smaller than all $v_L(a_i\alpha^i)\ge e+i\,v_L(\alpha)$, against $g(\alpha)=0$. So $v_L(\alpha)\ge1$. Then $v_L(a_0)=e$ and $v_L(a_i\alpha^i)>e$ for $1\le i<n$. Hence $n\,v_L(\alpha)=v_L(\alpha^n)=e$. So $n\le e\le[L:K]\le n$. This gives $e=[L:K]=n$ and $v_L(\alpha)=1$. As $\alpha$ has the degree $n$ over $K$, $g$ is its minimal polynomial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.totally
+requires:
+- atom: nt.local-fields.totally
+  capability: read
+  reason: Know the two directions.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: Use $n=ef$ and $v_L=e\,v_K$ on the base field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L/K$ is totally ramified of degree $n$ and $\pi_L$ is a uniformiser of $L$, then $1,\pi_L,\ldots,\pi_L^{n-1}$
+    is a basis of $\mathcal O_L$ over $\mathcal O_K$.
+  title: A basis of powers
+- id: s2
+  output: The minimal polynomial of $\pi_L$ over $K$ is an Eisenstein polynomial of degree $n$.
+  title: The minimal polynomial
+  after:
+  - s1
+- id: s3
+  output: If $\alpha$ is a root of an Eisenstein polynomial $g=X^n+\sum_{i<n}a_iX^i$ over $K$, then $g$ is irreducible,
+    $L=K(\alpha)$ is totally ramified of degree $n$ over $K$, and $v_L(\alpha)=1$.
+  title: The converse
+hypotheses:
+- hypothesis: f = 1, so e = n
+  used_in:
+  - s1
+  - s2
+- hypothesis: v(a_i) ≥ 1 and v(a_0) = 1
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/Totally.lean
+  declaration: Arche.Lessons.LocalFields.Totally.totally
+  scope: 'Parts (a) and (b), with the root alpha in an arbitrary extension field of K. The three steps are followed
+    by comparing the values n v(c_i) + i of the terms: basis of powers over K and over the integers, the minimal
+    polynomial, and the converse. Mathlib''s theory of Eisenstein polynomials is not used.'

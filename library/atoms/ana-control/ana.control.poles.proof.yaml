@@ -1,0 +1,74 @@
+id: ana.control.poles.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: First one input, then all
+gist: For one input a row vector that sees the control only after n steps gives the feedback in one line, and several
+  inputs can be reduced to one.
+body: |-
+  *The idea*
+
+  (Ackermann, Heymann) For one input $b$ let $q$ be the row vector with $qA^kb=0$ for $k<n-1$ and $qA^{n-1}b=1$. The rows $q,qA,\ldots,qA^{n-1}$ do not notice the feedback, and only $qA^n$ does.
+
+  *The argument*
+
+  *Step 1.* Let $b\in\mathbb R^n$ with $(A,b)$ controllable, and let $p$ be a monic real polynomial of degree $n$; then there is a row vector $f$ such that $A+bf$ has the characteristic polynomial $p$. By [[ana.control.kalman]] $b,Ab,\ldots,A^{n-1}b$ are a basis of $\mathbb R^n$. Let $q$ be the row vector with $qA^kb=0$ for $0\le k<n-1$ and $qA^{n-1}b=1$. The rows $q,qA,\ldots,qA^{n-1}$ are linearly independent: in the matrix of the products $qA^i\cdot A^jb$, $0\le i,j<n$, the entries with $i+j<n-1$ are $0$ and those with $i+j=n-1$ are $1$, so it is invertible. Let $f=-q\,p(A)$ and $A'=A+bf$. For $0\le k<n$ we have $qA'^k=qA^k$. This is clear for $k=0$, and $qA'^{k+1}=qA^k(A+bf)=qA^{k+1}$ for $k+1<n$, since $qA^kb=0$. In the same way $qA'^n=qA^{n-1}(A+bf)=qA^n+f=qA^n-q\,p(A)$. Write $p=X^n+r$ with $\deg r<n$. Then
+  $$q\,p(A')=qA^n-q\,p(A)+q\,r(A)=0.$$
+  Let $\chi$ be the characteristic polynomial of $A'$. By [[lin.charpoly.cayley-hamilton]] $q\,\chi(A')=0$. So $q\,(\chi-p)(A')=0$. The polynomial $\chi-p$ has a degree less than $n$, and the rows $qA'^k=qA^k$ with $k<n$ are linearly independent. So $\chi=p$.
+
+  *Step 2.* If $(A,B)$ is controllable, there are $w\in\mathbb R^m$ and a real $m\times n$ matrix $F_1$ such that $(A+BF_1,Bw)$ is controllable, and so (2) holds. As $(A,B)$ is controllable, $B\ne0$. Choose $w$ with $x_1=Bw\ne0$. We construct linearly independent vectors $x_1,\ldots,x_n$ and $u_1,\ldots,u_{n-1}\in\mathbb R^m$ with $x_{k+1}=Ax_k+Bu_k$. Let $x_1,\ldots,x_k$ be found with $k<n$, and let $L$ be their span. Suppose that $Ax_k+Bu\in L$ for all $u\in\mathbb R^m$. For $u=0$ this gives $Ax_k\in L$, and so $Bu\in L$ for all $u$. For $i<k$ also $Ax_i=x_{i+1}-Bu_i\in L$. So $L$ contains the columns of $B$ and is mapped to itself by $A$. It contains the column space of $[A\,|\,B]$, which is $\mathbb R^n$. This contradicts $k<n$. So $u_k$ exists. Let $F_1$ be the matrix with $F_1x_k=u_k$ for $k<n$ and $F_1x_n=0$. Then $(A+BF_1)x_k=x_{k+1}$ for $k<n$, so $x_1,(A+BF_1)x_1,\ldots$ up to the power $n-1$ are $x_1,\ldots,x_n$, a basis. So $(A+BF_1,x_1)$ is controllable. By the first step there is $f$ such that $A+BF_1+x_1f=A+B(F_1+wf)$ has the characteristic polynomial $p$.
+
+  *Step 3.* If $(A,B)$ is not controllable, then (2) does not hold, and if it is controllable, there is $F$ such that $A+BF$ is stable. By [[ana.control.hautus]] there are $\lambda\in\mathbb C$ and $y\ne0$ with $y^TA=\lambda y^T$ and $y^TB=0$. So $y^T(A+BF)=\lambda y^T$ for all $F$, and $\lambda$ is always a zero of the characteristic polynomial. But there is a monic real polynomial of degree $n$ with $p(\lambda)\ne0$, for example $X^n$ or $(X-1)^n$. If $(A,B)$ is controllable, (2) for $p=(X+1)^n$ gives a stable matrix $A+BF$. By [[ana.ode.stability]] all solutions of $x'=(A+BF)x$ tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.poles
+requires:
+- atom: ana.control.kalman
+  capability: apply
+  reason: For one input the vectors b, Ab and so on are a basis.
+- atom: ana.control.hautus
+  capability: apply
+  reason: A pair that is not controllable keeps an eigenvalue.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The characteristic polynomial kills the matrix.
+- atom: ana.ode.stability
+  capability: apply
+  reason: For a stable matrix all solutions tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $b\in\mathbb R^n$ with $(A,b)$ controllable, and let $p$ be a monic real polynomial of degree $n$;
+    then there is a row vector $f$ such that $A+bf$ has the characteristic polynomial $p$.
+  title: One input
+- id: s2
+  output: If $(A,B)$ is controllable, there are $w\in\mathbb R^m$ and a real $m\times n$ matrix $F_1$ such that
+    $(A+BF_1,Bw)$ is controllable, and so (2) holds.
+  title: Several inputs
+  after:
+  - s1
+- id: s3
+  output: If $(A,B)$ is not controllable, then (2) does not hold, and if it is controllable, there is $F$ such that
+    $A+BF$ is stable.
+  title: The converse, and stability
+  after:
+  - s2
+hypotheses:
+- hypothesis: $(A,B)$ is controllable
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Control/Poles.lean
+  declaration: Arche.Lessons.Control.Poles.poles
+  scope: 'The equivalence of (1) and (2), and for a controllable pair a feedback F with A+BF stable for which every
+    solution on [0,∞) of x'' = (A+BF)x tends to 0. The three steps are those of the text: the row vector q and Ackermann''s
+    feedback f = -q p(A) for one input, Heymann''s chain x_{k+1} = Ax_k + Bu_k of independent vectors for several
+    inputs, and the eigenvalue that no feedback moves if the pair is not controllable. The decay for stable matrices,
+    which the text cites, is proved in Decay.lean.'

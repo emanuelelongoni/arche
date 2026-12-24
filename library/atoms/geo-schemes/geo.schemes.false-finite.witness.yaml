@@ -1,0 +1,38 @@
+id: geo.schemes.false-finite.witness
+kind: witness
+cluster: geo-schemes
+status: draft
+title: A line without its origin
+gist: The inclusion of the line without a point has at most one point over each point, but its image is not closed.
+body: |-
+  Let $K$ be a field, and let $F:\operatorname{Spec}K[x,x^{-1}]\to\operatorname{Spec}K[x]$ be the inclusion of $D(x)$. It is injective, so each fibre has at most one point. The image $D(x)$ of the closed set $Z=\operatorname{Spec}K[x,x^{-1}]$ is not empty and does not contain the point $(x)$. If it were closed, $D(x)$ and its complement would be two nonempty open sets without a common point. But $K[x]$ is a domain, so $\operatorname{Spec}K[x]$ is irreducible by [[geo.schemes.reduced]].
+
+  *What is true*
+
+  By [[geo.schemes.finite]] $F$ is not finite. This can be seen directly: the powers $x^{-1},x^{-2},\ldots$ have no common denominator $x^n$, so $K[x,x^{-1}]$ is not a finitely generated module over $K[x]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.schemes.false-finite
+requires:
+- atom: geo.schemes.false-finite
+  capability: read
+  reason: Test the claim on an open subset.
+- atom: geo.schemes.finite
+  capability: read
+  reason: Compare with finite morphisms.
+- atom: geo.schemes.reduced
+  capability: apply
+  reason: See that the line is irreducible.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Schemes/FalseFinite.lean
+  declaration: Arche.Lessons.Schemes.FalseFinite.witness
+  scope: 'For every field K the morphism Spec K[x,1/x] -> Spec K[x] is an open immersion, injective with finite
+    fibres, its image is D(x), and D(x) is not closed because the line is irreducible (certificate of geo.schemes.reduced);
+    hence the negation of the claim in every universe. The morphism is not finite, both by the certificate of geo.schemes.finite
+    and directly by the missing common denominator of the powers of 1/x. From Mathlib: K[x,1/x] is the ring of fractions
+    of K[x] for the powers of x, and the spectrum of such a ring is D(x).'

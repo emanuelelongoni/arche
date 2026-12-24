@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The condition gH = Hg compares left and right cosets.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compare gH with Hg for each subgroup of S_3, starting with those of order 2.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second half is set in D_4.

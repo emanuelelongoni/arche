@@ -14,11 +14,11 @@ details:
   cue: A proof in which a strong hypothesis (abelian, finite, of prime order) is used only once, or only
     through one of its consequences.
   instances:
-  - grp.actions.orbit-stabiliser
   - grp.actions.fixed-point-congruence
   - grp.sylow.frattini-argument
   - grp.nilpotent.normaliser-condition
   - grp.linear.iwasawa
+  - grp.actions.orbit-stabiliser.proof-count-fibres.comparison
   near:
   - tech.drop-a-hypothesis
   - tech.strengthen-the-statement-to-induct
@@ -47,3 +47,8 @@ relations:
 - relation: confusable-with
   target: tech.strengthen-the-statement-to-induct
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser.proof-count-fibres.comparison
+  reason: 'The comparison rereads the two proofs for what each uses: the coset bijection needs no finiteness
+    and needs Lagrange only for the formula with orders, and the fibre count needs a finite group and
+    nothing else.'

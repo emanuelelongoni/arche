@@ -17,3 +17,22 @@ source:
   last: 383
 references:
 - grp.cosets.class-of-central-element
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example lists conjugacy classes.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3, like D_4 and A_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Read the classes of S_3 and A_4 as lists of cycles.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Conjugating i by j gives -i, which pairs up the six elements of order 4.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Take its three double transpositions and eight 3-cycles and split the latter into two classes.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The one-element classes are those of the central elements.

@@ -1,0 +1,22 @@
+id: nt.sumsets.freiman-small
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Integers with very few sums
+gist: A set of integers with fewer than about three times as many sums as elements lies in a short progression.
+body: |-
+  Let $A$ be a finite nonempty set of integers.
+
+  (Freiman) If $|A+A|\le3|A|-4$, then $A$ is contained in a progression $\{a,a+q,\ldots,a+(L-1)q\}$ with $q\ge1$ and $L=|A+A|-|A|+1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sumsets.kneser
+  capability: recognise
+  reason: Compare with the corresponding theorem in groups with finite subgroups.
+relations:
+- relation: same-idea-as
+  target: comb.incidence.torsion
+  reason: Both theorems put a set with few sums into a structured set that is not much larger.

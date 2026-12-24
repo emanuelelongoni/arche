@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Subgroups of index 2 are the subject.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Express the elements of A_5 by 3-cycles, which are squares.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups are A_5 and A_n.

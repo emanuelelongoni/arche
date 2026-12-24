@@ -1,0 +1,16 @@
+id: prob.gaussian.false-uncorrelated
+kind: refuted-claim
+cluster: prob-gaussian
+status: draft
+title: Two normal variables without covariance
+gist: Perhaps normal variables are independent as soon as their covariance is zero.
+body: If $X$ and $Y$ are normal random variables on one probability space with mean $0$ and variance $1$, and $E(XY)=0$,
+  then $X$ and $Y$ are independent.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know that this is true for the parts of one Gaussian vector.

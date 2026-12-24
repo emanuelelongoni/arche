@@ -1,0 +1,29 @@
+id: ana.unbounded.adjoint
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: The adjoint of the adjoint
+gist: Taking the adjoint twice gives the closure, but only for closable operators.
+body: |-
+  Let $A$ be a densely defined operator in the Hilbert space $H$.
+
+  (a) $A^*$ is closed.
+
+  (b) $D(A^*)$ is dense if and only if $A$ is closable. In this case
+  $$A^{**}=\overline A\qquad\text{and}\qquad(\overline A)^*=A^*.$$
+
+  (c) The kernel of $A^*$ consists of the vectors that are perpendicular to the image of $A$.
+
+  So a closed densely defined operator satisfies $A^{**}=A$. The operator $E$ of [[ana.unbounded.eg-evaluation]] has an adjoint that is not densely defined, and $E^{**}$ does not exist.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.closed
+  capability: read
+  reason: Know the closure of an operator.
+relations:
+- relation: illuminates
+  target: ana.unbounded.eg-evaluation
+  reason: The example shows what happens without closability.

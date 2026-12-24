@@ -1,0 +1,30 @@
+id: ana.interpolation.young
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Young's inequality for convolutions
+gist: The convolution of two functions is controlled by a product of norms if the exponents satisfy one equation.
+body: |-
+  (W. H. Young) Let $1\le p,q,r\le\infty$ with
+  $$\frac1p+\frac1q=1+\frac1r,$$
+  where $\frac1\infty=0$. Let $f\in L^p(\mathbb R^n)$ and $g\in L^q(\mathbb R^n)$. Then the integral
+  $$(f*g)(x)=\int f(y)\,g(x-y)\,dy$$
+  converges absolutely for almost all $x$, and
+  $$\|f*g\|_r\le\|f\|_p\,\|g\|_q.$$
+  If $r=\infty$, the integral converges for all $x$, and $|(f*g)(x)|\le\|f\|_p\|g\|_q$ for all $x$.
+
+  Two cases are used most often. For $q=1$ and $r=p$ the inequality says that convolution with an integrable function is bounded on every $L^p$. For $r=\infty$ the exponents $p$ and $q$ are dual to each other.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norms with exponents from one to infinity.
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know integrals over products.
+- atom: ana.ineq.young
+  capability: recognise
+  reason: Do not confuse this with the inequality for products of numbers.

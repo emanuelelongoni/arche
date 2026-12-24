@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. The families $\mathcal D$, $\{D_f:f\in M\}$ and $\{\{p:n\in\operatorname{dom}p\}:n\in\mathbb N\}$ are countable. By [[logic.forcing.dense]] there is a filter $G$ that meets all of these sets. Then $g=\bigcup G$ is defined on $\mathbb N$, and it differs from every $f\in M$.
 
-  *Step 3.* Part (c) holds. Let $k\ge1$ and let $w^k$ be the word $w$ written $k$ times. The set for $w^k$ is dense, because the word can be written after the largest number in $\operatorname{dom}p$. It belongs to the sets in question, so $w^k$ occurs in $g$ for every $k$. $\blacksquare$
+  *Step 3.* Part (c) holds. Let $w$ be a nonempty finite sequence, let $k\ge1$, and let $w^k$ be the sequence $w$ written $k$ times. The set $E_{w^k}$ is dense, because for $p\in P$ there is a number $m$ that is larger than every element of $\operatorname{dom}p$, with $m=0$ if $\operatorname{dom}p$ is empty, and $w^k$ can be written at the places $m,m+1,\ldots$. It belongs to $\mathcal D$, so $w^k$ occurs in $g$. So $w$ occurs in $g$ at $k$ different places at least, for every $k$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -42,3 +42,10 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Words
+lean:
+  path: lean/Arche/Lessons/Forcing/Cohen.lean
+  declaration: Arche.Lessons.Forcing.Cohen.cohen
+  scope: Parts (a), (b) and (c) for finite partial functions from the natural numbers to Bool, with "g is the union
+    of G" as an equality of sets of pairs. The steps are those of the prose, with the word written k times for (c);
+    it is also proved that every E_w is dense, and (c) is proved for every generic filter with a total union, also
+    when the family is uncountable.

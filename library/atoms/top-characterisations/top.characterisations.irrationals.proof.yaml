@@ -1,0 +1,75 @@
+id: top.characterisations.irrationals.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Infinitely many pieces in every step
+gist: No piece is compact, so each one falls into infinitely many smaller pieces, and completeness gives a point
+  for every address.
+body: |-
+  *The idea*
+
+  As for the Cantor space, every point gets an address. This time each piece is cut into infinitely many pieces.
+
+  *The argument*
+
+  Fix a metric on $X$ for which $X$ is complete.
+
+  *Step 1.* There are nonempty clopen sets $C_s$, one for each finite sequence $s$ of natural numbers, such that $C_\varnothing=X$, each $C_s$ is the disjoint union of the sets $C_{sn}$ with $n\in\mathbb N$, and the diameter of $C_s$ is at most $\frac1k$ if $s$ has the length $k\ge1$. A nonempty clopen set in $X$ is not compact, because it is open and $X$ is nowhere locally compact. So [[top.characterisations.partition]] can be applied to each $C_s$.
+
+  *Step 2.* Part (a) holds. For $a\in\mathbb N^{\mathbb N}$ the sets $C_{(a_1,\ldots,a_k)}$ are closed and not empty, they decrease, and their diameters tend to $0$. Points chosen from them form a Cauchy sequence. As $X$ is complete, the intersection contains exactly one point $f(a)$. Each $x\in X$ lies in exactly one $C_s$ with $s$ of length $k$, for every $k$. So $f$ is bijective. It maps $[s]$ to $C_s$. The sets $[s]$ form a base of $\mathbb N^{\mathbb N}$, and the sets $C_s$ form a base of $X$, because the diameters tend to $0$. So $f$ is a homeomorphism.
+
+  *Step 3.* Part (b) holds. Let $Y=\mathbb R\setminus\mathbb Q$, and let $q_1,q_2,\ldots$ be a list of the rational numbers. The sets $Y\cap(q,r)$ with rational $q<r$ are clopen in $Y$, and there are countably many of them. They form a base. So $Y$ is zero-dimensional and separable. Consider the map
+  $$g:Y\to\mathbb R^{\mathbb N},\qquad g(y)=\Bigl(y,\frac1{y-q_1},\frac1{y-q_2},\ldots\Bigr).$$
+  It is continuous and injective, and the inverse map from $g(Y)$ to $Y$ is the first coordinate, so it is continuous. The image is closed: if $g(y_n)$ converges to $(z,z_1,z_2,\ldots)$, then $(z-q_i)z_i=\lim(y_n-q_i)\frac1{y_n-q_i}=1$. So $z\ne q_i$ for all $i$, and the limit is $g(z)$. The space $\mathbb R^{\mathbb N}$ is complete for the metric $\sum_n2^{-n}\min(1,|x_n-y_n|)$, which gives its topology. A closed subset is complete too. Hence $Y$ is Polish. If a compact subset $K$ of $Y$ contained a nonempty open set, it would contain $Y\cap(q,r)$ for some rational $q<r$. A sequence of irrational numbers in $(q,r)$ that converges in $\mathbb R$ to a rational number in $(q,r)$ has no subsequence that converges in $Y$. So $K$ would not be compact. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.irrationals
+requires:
+- atom: top.characterisations.irrationals
+  capability: read
+  reason: Know the hypotheses.
+- atom: top.characterisations.partition
+  capability: apply
+  reason: Cut clopen sets that are not compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are nonempty clopen sets $C_s$, one for each finite sequence $s$ of natural numbers, such that $C_\varnothing=X$,
+    each $C_s$ is the disjoint union of the sets $C_{sn}$ with $n\in\mathbb N$, and the diameter of $C_s$ is at
+    most $\frac1k$ if $s$ has the length $k\ge1$.
+  title: A tree of clopen sets
+- id: s2
+  output: Part (a) holds.
+  title: The homeomorphism
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The irrational numbers
+hypotheses:
+- hypothesis: $X$ is zero-dimensional and separable.
+  used_in:
+  - s1
+- hypothesis: $X$ is nowhere locally compact.
+  used_in:
+  - s1
+- hypothesis: $X$ is complete for some metric.
+  used_in:
+  - s2
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Recognition/Irrationals.lean
+  declaration: Arche.Lessons.Recognition.Irrationals.irrationals
+  scope: 'Parts (a) and (b), and that the Cantor space has all properties but the last and is not homeomorphic to
+    the Baire space. As in the prose: a tree with infinitely many clopen pieces in every step, Cauchy sequences
+    along the branches, and for the irrational numbers the clopen rational intervals, the closed embedding y ->
+    (y, 1/(y-q_1), ...) in the countable power of the reals, and a sequence of irrationals with a rational limit.
+    That this power is Polish is taken from Mathlib.'

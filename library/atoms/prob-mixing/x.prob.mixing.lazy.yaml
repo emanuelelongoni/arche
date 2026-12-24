@@ -1,0 +1,32 @@
+id: x.prob.mixing.lazy
+kind: problem
+cluster: prob-mixing
+status: draft
+title: Chains that often stay
+gist: Show that a reversible chain that stays with probability one half has no negative eigenvalues, and bound its
+  mixing time.
+body: |-
+  Let $P$ be a stochastic matrix on a set with $n\ge2$ elements, and let $\pi$ be a distribution with $\pi_x>0$ and $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$. Suppose that $p_{xx}\ge\frac12$ for all $x$. Such a chain is called *lazy*.
+
+  (a) Show that all eigenvalues of $P$ are at least $0$.
+
+  (b) Let $\Phi>0$ be the conductance and $\pi_{\min}$ the smallest $\pi_x$. Show that $d(t)\le\varepsilon$ for $0<\varepsilon<\frac12$ and $t\ge\frac2{\Phi^2}\log\frac1{\varepsilon\pi_{\min}}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.spectral
+  capability: read
+  reason: Know the relaxation time.
+- atom: prob.mixing.conductance
+  capability: read
+  reason: Know the conductance.
+exercises:
+- atom: prob.mixing.spectral
+  capability: apply
+- atom: prob.mixing.conductance
+  capability: apply
+cue: hinted
+difficulty:
+- idea

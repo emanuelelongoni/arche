@@ -1,0 +1,34 @@
+id: grp.linear.false-same-characteristic-polynomial-means-conjugate
+kind: refuted-claim
+cluster: linear
+status: draft
+title: 'False: matrices with the same characteristic polynomial are conjugate'
+gist: For 2 by 2 matrices it is true away from the scalar matrices and false for them.
+body: |-
+  *The false claim*
+
+  Two matrices in $GL_2(F)$ with the same characteristic polynomial are conjugate in $GL_2(F)$.
+
+  This is part 1 of [[grp.linear.conjugacy-classes-of-gl2]] without its hypothesis that the matrices are not scalar.
+
+  *Why it is tempting*
+
+  For non-scalar $2 \times 2$ matrices the characteristic polynomial does decide conjugacy, and it is the only invariant the proof computes.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The claim is about conjugacy in the group of invertible 2 by 2 matrices over a field.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim asserts that two elements are conjugate.
+references:
+- grp.linear.conjugacy-classes-of-gl2
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 488
+  last: 488

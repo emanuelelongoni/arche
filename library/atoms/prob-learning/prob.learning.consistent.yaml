@@ -1,0 +1,24 @@
+id: prob.learning.consistent
+kind: statement
+cluster: prob-learning
+status: draft
+title: In a class of finite dimension agreement with the examples is enough
+gist: If the hypotheses come from a class of finite dimension, each one that fits a long enough sample is nearly
+  right.
+body: |-
+  Let $(X,\mu)$ be a probability space, and let $\mathcal H$ be a nonempty countable class of measurable functions $X\to\{0,1\}$ of dimension $d$ with $1\le d<\infty$. Let $f:X\to\{0,1\}$ be measurable, and let $0<\varepsilon,\delta<1$. Let $x_1,\ldots,x_m$ be independent random points with the distribution $\mu$, where
+  $$m\ge\frac4\varepsilon\log_2\frac2\delta\qquad\text{and}\qquad m\ge\frac{8d}\varepsilon\log_2\frac{13}\varepsilon.$$
+  Then with a probability of at least $1-\delta$ the following holds: every $h\in\mathcal H$ with $h(x_i)=f(x_i)$ for all $i$ satisfies $\mu(\{h\ne f\})<\varepsilon$.
+
+  The function $f$ need not belong to $\mathcal H$. The number of examples depends on $\varepsilon$, $\delta$ and $d$, and not on $\mu$ or $f$. The conclusion holds for all fitting $h$ at once, so it does not matter how one of them is chosen.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know the dimension of a class of functions with two values.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent points on a probability space.

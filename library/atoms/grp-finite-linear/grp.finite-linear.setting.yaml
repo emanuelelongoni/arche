@@ -1,0 +1,37 @@
+id: grp.finite-linear.setting
+kind: definition
+cluster: grp-finite-linear
+status: draft
+title: Principal series
+gist: A pair of characters of the multiplicative group of a finite field gives a representation of the group of
+  all invertible two by two matrices.
+body: |-
+  Let $F$ be a finite field with $q$ elements and $G=GL_2(F)$. All representations are complex and of finite dimension. For a finite group $H$ and functions $a,b:H\to\mathbb C$ let $\langle a,b\rangle_H=\frac1{|H|}\sum_{h\in H}a(h)\overline{b(h)}$. A *character of an abelian group* $A$ is here a homomorphism $A\to\mathbb C\setminus\{0\}$. We write $1$ for the trivial one.
+
+  *Subgroups*
+
+  Let $B$ be the group of upper triangular matrices in $G$, $Z$ the group of scalar matrices $a\cdot1$, and $U$ the group of the matrices
+  $$u(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix}\qquad(x\in F).$$
+  We have $|B|=q(q-1)^2$, $[G:B]=q+1$ and $u(x)u(y)=u(x+y)$. The cosets $Bg$ correspond to the points of the projective line, that is, to the lines through $0$ in $F^2$: to $Bg$ belongs the line $g^{-1}\langle e_1\rangle$.
+
+  *The representations*
+
+  Let $\alpha,\beta$ be characters of $F\setminus\{0\}$. Then
+  $$\begin{pmatrix}a&x\\0&b\end{pmatrix}\mapsto\alpha(a)\beta(b)$$
+  is a character of $B$ of the degree $1$ that is trivial on $U$. All homomorphisms $B\to\mathbb C\setminus\{0\}$ that are trivial on $U$ are of this form. The representation of $G$ induced by it, and also its character, is denoted by $I(\alpha,\beta)$. It has the degree $q+1$. The representations $I(\alpha,\beta)$ form the *principal series*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.induced
+  capability: read
+  reason: Know induced representations.
+- atom: grp.linear.bruhat-gl2
+  capability: read
+  reason: Know the triangular subgroup and its cosets.
+parts:
+- id: subgroups
+  title: Subgroups
+- id: the-representations
+  title: The representations

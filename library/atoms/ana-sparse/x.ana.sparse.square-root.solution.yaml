@@ -1,0 +1,61 @@
+id: x.ana.sparse.square-root.solution
+kind: solution
+cluster: ana-sparse
+status: draft
+title: The square root barrier
+gist: The lower bound for the coherence turns the condition into a bound of the order of a square root.
+body: |-
+  *The answer*
+
+  $s<\frac12\bigl(1+\sqrt{2m}\bigr)$.
+
+  *The argument*
+
+  *Step 1.* If $n\ge2m$, then $\mu(A)\ge\frac1{\sqrt{2m}}$. By [[ana.sparse.welch]]
+  $$\mu(A)^2\ge\frac{n-m}{m(n-1)}\ge\frac{n-m}{mn}\ge\frac1{2m},$$
+  because $n-m\ge\frac n2$.
+
+  *Step 2.* If moreover $(2s-1)\mu(A)<1$, then $s<\frac12\bigl(1+\sqrt{2m}\bigr)$. By Step 1 $2s-1<\frac1{\mu(A)}\le\sqrt{2m}$. $\blacksquare$
+
+  *Remarks*
+
+  So the coherence can guarantee recovery only for about $\sqrt{m/2}$ nonzero entries. By [[ana.sparse.random]] there are matrices with $m$ rows that recover all vectors with many more nonzero entries, up to about $m$ divided by a logarithm. The condition on pairs of columns is easy to check, and this is its price.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.sparse.square-root
+requires:
+- atom: ana.sparse.welch
+  capability: apply
+  reason: Bound the coherence from below in terms of the number of rows.
+relations:
+- relation: contrasts-with
+  target: ana.sparse.random
+  reason: Random matrices recover vectors whose number of nonzero entries is almost proportional to the number of
+    rows.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $n\ge2m$, then $\mu(A)\ge\frac1{\sqrt{2m}}$.
+  title: The coherence
+- id: s2
+  output: If moreover $(2s-1)\mu(A)<1$, then $s<\frac12\bigl(1+\sqrt{2m}\bigr)$.
+  title: The bound
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge2m$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Sparse/SquareRoot.lean
+  declaration: Arche.Lessons.Sparse.SquareRoot.squareRoot
+  scope: For n >= 2m the coherence is at least 1/sqrt(2m), and (2s-1) mu(A) < 1 with s >= 1 implies s < (1 + sqrt(2m))/2,
+    by the certified bound of Welch as in the text. The remark that compares this with random matrices is not formalised.

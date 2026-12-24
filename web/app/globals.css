@@ -1030,3 +1030,49 @@ summary::marker {
     display: none;
   }
 }
+
+/* ── All subjects ────────────────────────────────────────────────────────────────────────── */
+.page--subjects {
+  max-width: 1040px;
+}
+.page--subjects .page__head {
+  margin-bottom: 28px;
+}
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-style: italic;
+}
+.subjects a,
+.subject a {
+  text-decoration: none;
+}
+.subjects a:hover,
+.subject a:hover {
+  text-decoration: underline;
+}
+.subject {
+  margin-top: 44px;
+  scroll-margin-top: 80px;
+}
+.subject ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: var(--hairline) solid var(--rule-strong);
+  columns: 3 230px;
+  column-gap: 36px;
+}
+.subject li {
+  margin: 0;
+  padding: 4px 0;
+  line-height: 1.35;
+  break-inside: avoid;
+}
+/* On a phone the list and the search lead there. */
+@media (max-width: 720px) {
+  .top__all {
+    display: none;
+  }
+}

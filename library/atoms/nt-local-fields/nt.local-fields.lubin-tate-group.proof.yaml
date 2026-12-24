@@ -1,0 +1,72 @@
+id: nt.local-fields.lubin-tate-group.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Both sides solve the same problem
+gist: Each identity holds because its two sides have the same linear part and commute with the same series.
+body: |-
+  *The idea*
+
+  Nothing has to be computed. A series that commutes with $f$ is determined by its linear part. So an identity between such series only has to be checked for the linear parts.
+
+  *The argument*
+
+  We say that a power series $\phi$ in several variables without constant term *commutes with $f$* if $f(\phi(X_1,\ldots,X_r))=\phi(f(X_1),\ldots,f(X_r))$. If $\phi$ commutes with $f$ and series $\psi_1,\ldots,\psi_r$ without constant term commute with $f$, then so does $\phi(\psi_1,\ldots,\psi_r)$. By [[nt.local-fields.lubin-tate-series]] with $g=f$ two series that commute with $f$ are equal if they have the same linear part.
+
+  *Step 1.* The four identities in (a) hold. All series in them are built from $F$, $[-1]$, the variables and $0$ by insertion, so they commute with $f$. The linear parts are $X$ and $X$ in the first identity, $X+Y$ and $Y+X$ in the second, $X+Y+Z$ on both sides of the third, and $X-X=0$ and $0$ in the fourth.
+
+  *Step 2.* The identities in (b) hold. The series in them commute with $f$ for the same reason. The linear parts are $aX+aY$ in the first identity, $(a+b)X$ in the second, and $abX$ in the third, each time on both sides. The series $X$ and $f(X)$ commute with $f$ and have the linear parts $X$ and $\pi X$, so they are $[1]$ and $[\pi]$.
+
+  *Step 3.* For a finite extension $L$ of $K$ the set $\mathfrak p_L$ is an $\mathcal O$-module with the sum $F(x,y)$ and the products $[a](x)$. For $x,y\in\mathfrak p_L$ the terms of degree $m$ in $F(x,y)$ have a value of at least $m$. So the series converges in the local field $L$, and the sum is in $\mathfrak p_L$, because there is no constant term. The same holds for $[a](x)$. In series that converge in this way one may insert such series into each other and rearrange. So the identities of formal power series in (a) and (b) give the laws of a module. The element $[-1](x)$ is the negative of $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.lubin-tate-group
+requires:
+- atom: nt.local-fields.lubin-tate-group
+  capability: read
+  reason: Know the identities.
+- atom: nt.local-fields.lubin-tate-series
+  capability: apply
+  reason: Conclude that two series with the same linear part that commute with $f$ are equal.
+- atom: nt.local-fields.expansion
+  capability: apply
+  reason: Know that series with small terms converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The four identities in (a) hold.
+  title: The laws of addition
+- id: s2
+  output: The identities in (b) hold.
+  title: The action of the integers of K
+  after:
+  - s1
+- id: s3
+  output: For a finite extension $L$ of $K$ the set $\mathfrak p_L$ is an $\mathcal O$-module with the sum $F(x,y)$
+    and the products $[a](x)$.
+  title: The maximal ideal as a module
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: f is in F_π
+  used_in:
+  - s1
+  - s2
+- hypothesis: L is a finite extension of K
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/LubinTateGroup.lean
+  declaration: Arche.Lessons.LocalFields.LubinTateGroup.lubinTateGroup
+  scope: The series F and [a], all identities of (a) and (b) as identities of formal power series over 𝒪, and for
+    each finite extension L of K the convergence of F(x, y) and [a](x) in 𝔭_L and the structure of an 𝒪-module on
+    𝔭_L with these operations (the type Points with its instances). As in the text each identity follows from the
+    uniqueness of a series that commutes with f and has a given linear part, and the module laws follow by insertion
+    of convergent series, which is proved in ev_subst. The example of ℚ_p with f = (1+X)^p - 1 is lubinTateGroup_padic.

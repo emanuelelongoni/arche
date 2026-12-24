@@ -1,0 +1,75 @@
+id: ana.cstar.bicommutant.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: One vector is enough, in a larger space
+gist: The projection on the closure of Mx commutes with M, and several vectors are one vector in a sum of copies
+  of the space.
+body: |-
+  *The idea*
+
+  The closure $E$ of $\{Sx:S\in M\}$ is mapped to itself by $M$. Then the projection on $E$ is in $M'$. So $T$ commutes with it and maps $x\in E$ to an element of $E$.
+
+  *The argument*
+
+  *Step 1.* If $T\in M''$ and $x\in H$, then $Tx$ is in the closure $E$ of $\{Sx:S\in M\}$. Since $M$ is closed under products, every $S\in M$ maps $E$ into $E$. If $y$ is perpendicular to $E$, then $\langle Sy,z\rangle=\langle y,S^*z\rangle=0$ for $z\in E$. So $S$ maps the orthogonal complement of $E$ into itself. Let $P$ be the perpendicular projection on $E$ [[ana.measure.projection]]. Then $SP=PS$ for all $S\in M$, so $P\in M'$ and $TP=PT$. As $1\in M$, we have $x\in E$. So $Tx=TPx=PTx\in E$.
+
+  *Step 2.* Condition (a) implies (b). Let $T\in M''$ and $x_1,\ldots,x_n\in H$. On the Hilbert space $H^n$ let $\hat S(y_1,\ldots,y_n)=(Sy_1,\ldots,Sy_n)$ for every bounded operator $S$ on $H$. The set $\hat M$ of all $\hat S$ with $S\in M$ satisfies the hypotheses of the theorem. A bounded operator $R$ on $H^n$ is a matrix $(R_{ij})$ of bounded operators on $H$. It commutes with $\hat S$ if and only if all $R_{ij}$ commute with $S$. So $R\in\hat M'$ if and only if all $R_{ij}\in M'$. Then $T$ commutes with all $R_{ij}$, and $\hat T$ commutes with $R$. Hence $\hat T\in\hat M''$. By the first step for the vector $(x_1,\ldots,x_n)$ there is $S\in M$ with $\sum_i\|Tx_i-Sx_i\|^2<\varepsilon^2$.
+
+  *Step 3.* Condition (b) implies (c), and (c) implies (a). The first implication follows from $|\langle z,y\rangle|\le\|z\|\,\|y\|$. Let (c) hold, let $R\in M'$ and $x,y\in H$. For $\varepsilon>0$ there is $S\in M$ with
+  $$|\langle(T-S)Rx,y\rangle|<\varepsilon\qquad\text{and}\qquad|\langle(T-S)x,R^*y\rangle|<\varepsilon.$$
+  Since $SR=RS$, we have $\langle(TR-RT)x,y\rangle=\langle(T-S)Rx,y\rangle-\langle(T-S)x,R^*y\rangle$. So its absolute value is less than $2\varepsilon$ for every $\varepsilon$. Hence $TR=RT$.
+
+  *Step 4.* If $H$ has finite dimension, then $M''=M$. Let $T\in M''$, and let $x_1,\ldots,x_n$ be a basis of $H$. The map $S\mapsto(Sx_1,\ldots,Sx_n)$ is linear and injective. The image of $M$ is a subspace of the space $H^n$ of finite dimension, so it is closed. By the second step it contains the image of $T$. So $T\in M$. Always $M\subseteq M''$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.bicommutant
+requires:
+- atom: ana.cstar.bicommutant
+  capability: read
+  reason: Know the three conditions.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Project perpendicularly on a closed subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T\in M''$ and $x\in H$, then $Tx$ is in the closure $E$ of $\{Sx:S\in M\}$.
+  title: One vector
+- id: s2
+  output: Condition (a) implies (b).
+  title: Several vectors
+  after:
+  - s1
+- id: s3
+  output: Condition (b) implies (c), and (c) implies (a).
+  title: The other implications
+- id: s4
+  output: If $H$ has finite dimension, then $M''=M$.
+  title: Finite dimension
+  after:
+  - s2
+hypotheses:
+- hypothesis: 1 is in M
+  used_in:
+  - s1
+- hypothesis: M contains the adjoints of its elements
+  used_in:
+  - s1
+- hypothesis: H has finite dimension, in the last assertion
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Bicommutant.lean
+  declaration: Arche.Lessons.CStarAlgebras.Bicommutant.bicommutant
+  scope: 'For a set M of bounded operators with 1 that is closed under sums, products, adjoints and multiples: the
+    equivalence of (a), (b) and (c), and M'''' = M in finite dimension. The four steps of the prose are followed:
+    the projection on the closure of Mx, the operators on H^n with their matrix entries, the two implications of
+    step 3, and the closed image of M under evaluation at a basis. The remark on M = {0} is the lemma zeroSet. No
+    double commutant theorem of a library is used.'

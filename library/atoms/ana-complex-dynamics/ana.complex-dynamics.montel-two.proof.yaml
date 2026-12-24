@@ -1,0 +1,76 @@
+id: ana.complex-dynamics.montel-two.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Enlarge the picture until an entire function appears
+gist: If the sequence is not normal, suitable enlargements converge to an entire function that avoids two values
+  but is not constant.
+body: |-
+  *The idea*
+
+  This is a proof by Zalcman. One measures the speed of $f$ by $\frac{|f'|}{1+|f|^2}$, which does not change if $f$ is replaced by $\frac1f$. If this speed is bounded, one finds convergent subsequences. If not, one enlarges the surroundings of a point of the largest speed until the speed is $1$. In the limit one gets a function on the whole plane. It avoids two values, so it is constant by the theorem of Picard. But its speed at $0$ is $1$.
+
+  *The argument*
+
+  Replacing $F_n$ by $\frac{F_n-\alpha}{\beta-\alpha}$ we may assume $\alpha=0$ and $\beta=1$. For a holomorphic $f$ let $f^\#=\frac{|f'|}{1+|f|^2}$. If $f$ has no zeros, then $(\frac1f)^\#=f^\#$.
+
+  *Step 1.* Let $f_1,f_2,\ldots$ be holomorphic functions without zeros on an open disc $B$ with the centre $a$ and the radius $r$, let $f_n^\#\le M$ on $B$ with $M>0$, and let $rM\le\frac\pi8$. Then every subsequence has a further subsequence that converges uniformly on all closed discs in $B$ to a holomorphic function, or uniformly on all closed discs in $B$ to $\infty$. Let $u_n=\arctan|f_n|$. On a segment the function $|f_n|$ has a derivative of absolute value at most $|f_n'|$, so $u_n$ has one of absolute value at most $f_n^\#\le M$. So $|u_n(z)-u_n(a)|\le\frac\pi8$ for $z\in B$. If $u_n(a)\le\frac\pi4$, then $|f_n|\le\tan\frac{3\pi}8$ on $B$. If $u_n(a)>\frac\pi4$, then $\bigl|\frac1{f_n}\bigr|\le\cot\frac\pi8$ on $B$. In a given subsequence one of the two cases occurs infinitely often. In the first case [[ana.conformal.montel]] gives a further subsequence with a holomorphic limit. In the second case it gives one for which $\frac1{f_n}$ converges to a holomorphic $g$. The functions $\frac1{f_n}$ have no zeros. By [[ana.conformal.hurwitz]] $g$ has no zeros or $g=0$. If $g=0$, then $f_n\to\infty$ uniformly on closed discs in $B$. If $g$ has no zeros, then $|g|$ has a positive minimum on each closed disc, and $f_n\to\frac1g$ uniformly there.
+
+  *Step 2.* Suppose that the sequence $F_n$ is not normal at a point of $U$. After a shift we may assume that this point is $0$. Then there are $r>0$ such that the closed disc $|z|\le r$ is contained in $U$, functions $g_1,g_2,\ldots$ among the $F_n$, and points $z_k\to0$ with $g_k^\#(z_k)\to\infty$. For otherwise all $F_n^\#$ would be bounded by one number $M$ on some disc around $0$. By the first step, on a smaller open disc, the sequence would be normal at $0$.
+
+  *Step 3.* In the situation of the second step there are points $w_k$ with $|w_k|<r$ and numbers $\varrho_k>0$, $M_k\to\infty$ such that $h_k(\zeta)=g_k(w_k+\varrho_k\zeta)$ is defined for $|\zeta|<M_k$, and
+  $$h_k^\#(0)=1,\qquad h_k^\#(\zeta)\le\frac1{1-|\zeta|/M_k}\quad\text{for }|\zeta|<M_k.$$
+  Let $M_k$ be the maximum of the continuous function $(r-|z|)\,g_k^\#(z)$ on $|z|\le r$, reached at $w_k$. As $M_k\ge(r-|z_k|)g_k^\#(z_k)$, we have $M_k\to\infty$, and we may assume $M_k>0$. Let $\varrho_k=\frac1{g_k^\#(w_k)}$. Then $\varrho_kM_k=r-|w_k|$, so $|w_k+\varrho_k\zeta|<r$ for $|\zeta|<M_k$. We have $h_k^\#(\zeta)=\varrho_k\,g_k^\#(w_k+\varrho_k\zeta)$. This is $1$ for $\zeta=0$, and in general it is at most
+  $$\frac{\varrho_kM_k}{r-|w_k+\varrho_k\zeta|}\le\frac{\varrho_kM_k}{r-|w_k|-\varrho_k|\zeta|}=\frac1{1-|\zeta|/M_k}.$$
+
+  *Step 4.* The situation of the second step is impossible. For $|\zeta|\le\frac{M_k}2$ we have $h_k^\#(\zeta)\le2$. Cover $\mathbb C$ by countably many open discs $B_1,B_2,\ldots$ with the radius $\frac\pi{32}$, such that the discs $B_j'$ with the same centres and the radius $\frac\pi{16}$ are considered too. For each $j$ the function $h_k$ is defined on $B_j'$ with $h_k^\#\le2$ for all large $k$. By the first step with $M=2$ and a diagonal sequence, there is a subsequence that converges on each $B_j$ uniformly to a holomorphic function or uniformly to $\infty$. If two discs $B_i$ and $B_j$ meet, the limits are of the same kind. As $\mathbb C$ is connected, they are all of the same kind. If all limits were $\infty$, then $\frac1{h_k}\to0$ uniformly near $0$, so the derivatives of $\frac1{h_k}$ at $0$ tend to $0$. This contradicts $(\frac1{h_k})^\#(0)=h_k^\#(0)=1$. So the $h_k$ converge to an entire function $h$, uniformly on closed discs. The derivatives converge too, and $h^\#(0)=1$. So $h$ is not constant. The functions $h_k$ do not take the values $0$ and $1$. By [[ana.conformal.hurwitz]], for $h_k$ and $h_k-1$ on large discs, $h$ does not take these values either. By [[ana.conformal.picard]] $h$ is constant, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.montel-two
+requires:
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Select a convergent subsequence of bounded functions.
+- atom: ana.conformal.hurwitz
+  capability: apply
+  reason: Show that a limit of functions without zeros has no zeros or is 0.
+- atom: ana.conformal.picard
+  capability: apply
+  reason: Exclude the entire limit function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f_1,f_2,\ldots$ be holomorphic functions without zeros on an open disc $B$ with the centre $a$ and
+    the radius $r$, let $f_n^\#\le M$ on $B$ with $M>0$, and let $rM\le\frac\pi8$.
+  title: A bound for the spherical derivative is enough
+- id: s2
+  output: Suppose that the sequence $F_n$ is not normal at a point of $U$.
+  title: Points where the derivative is large
+  after:
+  - s1
+- id: s3
+  output: In the situation of the second step there are points $w_k$ with $|w_k|<r$ and numbers $\varrho_k>0$, $M_k\to\infty$
+    such that $h_k(\zeta)=g_k(w_k+\varrho_k\zeta)$ is defined for $|\zeta|<M_k$, and $h_k^\#(0)=1,\qquad h_k^\#(\zeta)\le\frac1{1-|\zeta|/M_k}\quad\text{for
+    }|\zeta|<M_k$.
+  title: Enlargement
+  after:
+  - s2
+- id: s4
+  output: The situation of the second step is impossible.
+  title: The limit
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/MontelTwo.lean
+  declaration: Arche.Lessons.ComplexDynamics.MontelTwo.montel_two
+  scope: The full statement on an arbitrary open set; the finite limit functions are holomorphic on a neighbourhood
+    of the closed disc. The proof is Zalcman's argument in the four steps of the text, with the certified theorems
+    of Montel, Hurwitz and Picard. The point is not shifted to 0, and the countable cover uses discs around a dense
+    sequence.

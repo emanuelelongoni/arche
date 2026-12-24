@@ -1,0 +1,25 @@
+id: ana.fourier-pointwise.dini
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Dini's condition
+gist: The Fourier series converges at a point to a chosen value if the symmetric mean of the function comes near
+  this value fast enough.
+body: |-
+  Let $f$ be periodic and integrable, $x\in\mathbb R$ and $s\in\mathbb C$. If
+  $$\int_0^{1/2}\frac{|f(x+t)+f(x-t)-2s|}t\,dt<\infty,$$
+  then $S_Nf(x)\to s$.
+
+  So $S_Nf(x)\to f(x)$ if there are $C$, $\alpha>0$ and $\delta>0$ with $|f(x+t)-f(x)|\le C|t|^\alpha$ for $|t|\le\delta$. And if $f$ has the limits $f(x+)$ and $f(x-)$ from the right and from the left with $|f(x\pm t)-f(x\pm)|\le Ct^\alpha$ for $0<t\le\delta$, then $S_Nf(x)\to\frac{f(x+)+f(x-)}2$. The value $f(x)$ has no influence on this limit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know the partial sums of an integrable function.
+relations:
+- relation: generalises
+  target: ana.fourier.pointwise
+  reason: There the function is continuous and has a derivative at the point.

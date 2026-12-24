@@ -1,0 +1,28 @@
+id: grp.modular-representations.projective
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Projective covers and the Cartan matrix
+gist: Each simple module is the top of exactly one indecomposable projective module, and maps from this module count
+  composition factors.
+body: |-
+  Let $K$ be an algebraically closed field, and let $A\ne0$ be a $K$-algebra of finite dimension with the radical $J$. All modules have finite dimension over $K$. A module is *projective* if it is isomorphic to a direct summand of some $A^n$. It is *indecomposable* if it is not $0$ and not a direct sum of two nonzero submodules. Let $S_1,\ldots,S_k$ be the simple $A$-modules, one from each isomorphism class.
+
+  (a) For each $i$ there is a projective module $P_i$ with $P_i/JP_i\cong S_i$. It is unique up to isomorphism, and it is indecomposable. It is called the *projective cover* of $S_i$.
+
+  (b) Every projective module is isomorphic to $P_1^{m_1}\oplus\cdots\oplus P_k^{m_k}$ with numbers $m_i\ge0$ that are determined by the module. For $A$ itself $m_i=\dim S_i$.
+
+  (c) Let $M$ be a module, and let $0=M_0\subset M_1\subset\cdots\subset M_l=M$ be submodules such that all $M_j/M_{j-1}$ are simple. Then exactly $\dim_K\operatorname{Hom}_A(P_i,M)$ of these quotients are isomorphic to $S_i$. This number is denoted by $[M:S_i]$.
+
+  The *Cartan matrix* of $A$ is the $k$ by $k$ matrix $C$ with the entries $c_{ij}=[P_j:S_i]=\dim_K\operatorname{Hom}_A(P_i,P_j)$. If $A$ is semisimple, $C$ is the identity matrix.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know simple modules and algebras over a field.
+- atom: ring.noncomm.radical
+  capability: read
+  reason: Know the Jacobson radical.

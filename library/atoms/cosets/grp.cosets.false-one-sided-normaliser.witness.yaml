@@ -12,4 +12,10 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   reason: Conjugating a pointwise stabiliser transports its fixed set by the permutation.
   capability: read
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group of all permutations of the integers is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transposition of 0 and 1 lies in H and not in its conjugate.
 refutes: grp.cosets.false-one-sided-normaliser

@@ -1,0 +1,30 @@
+id: grp.finite-linear.eg-small
+kind: example
+cluster: grp-finite-linear
+status: draft
+title: The fields with two and three elements
+gist: For two elements the table is that of the permutations of three objects, and for three elements there are
+  eight characters.
+body: |-
+  *Two elements*
+
+  For $q=2$ the group $GL_2(F)$ permutes the three nonzero vectors of $F^2$ in all $6$ ways. So it is isomorphic to $S_3$. The group $F\setminus\{0\}$ is trivial. So there are no $d_{a,b}$ with $a\ne b$ and no $I(\alpha,\beta)$ with $\alpha\ne\beta$. The class of $u_1$ consists of the three transpositions, and the $m_z$ with $z\notin F$ are the two cycles of length three.
+
+  The characters are $1$, $\operatorname{St}$ and one $\pi_\theta$, where $\theta$ is one of the two nontrivial characters of the group $E\setminus\{0\}$ with three elements. The degree of $\pi_\theta$ is $q-1=1$. The values are $\pi_\theta(u_1)=-1$ and $\pi_\theta(m_z)=-\theta(z)-\theta(z)^2=1$. So $\pi_\theta$ is the sign of the permutation, and $\operatorname{St}$ is the character of degree two with the values $2,0,-1$.
+
+  *Three elements*
+
+  For $q=3$ the group has $48$ elements and $8$ classes. There are two characters of the degree $1$, two of the degree $3$, one of the degree $4$ and three of the degree $2$. The sum of the squares is $2+18+16+12=48$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.table
+  capability: apply
+  reason: Insert small numbers into the general table.
+parts:
+- id: two-elements
+  title: Two elements
+- id: three-elements
+  title: Three elements

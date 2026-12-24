@@ -1,0 +1,58 @@
+id: ana.plane-flows.lyapunov.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: A solution cannot climb
+gist: On a small sphere the function is at least a positive number, and a solution that starts lower cannot reach
+  this sphere.
+body: |-
+  *The idea*
+
+  The values of $V$ on a sphere around $p$ form a wall. The solution starts below its top and never gains height.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $n=0$ there is only the constant solution, and nothing is to be shown. Let $n\ge1$, and let $\varepsilon>0$ be so small that the closed ball $B$ with the centre $p$ and the radius $\varepsilon$ is contained in $U$. Let $m>0$ be the minimum of $V$ on the sphere $|x-p|=\varepsilon$. By continuity there is $\delta$ with $0<\delta<\varepsilon$ and $V(x)<m$ for $|x-p|<\delta$. Let $x$ be a solution with $|x(0)-p|<\delta$. The function $V(x(t))$ does not increase for $t\ge0$, so it stays less than $m$. By continuity the solution does not leave the open ball with the radius $\varepsilon$, since it would have to meet the sphere first. So it stays in the compact set $B$ and exists for all $t\ge0$.
+
+  *Step 2.* Part (b) holds. By (a) $p$ is stable. Take $B$ and $\delta$ from Step 1 for some $\varepsilon$, and let $x$ be a solution with $|x(0)-p|<\delta$. Then $V(x(t))$ decreases to a limit $l\ge0$. Suppose that $l>0$. By continuity of $V$ there is $\eta>0$ with $V<l$ on the ball with the radius $\eta$ around $p$. So $\eta\le|x(t)-p|\le\varepsilon$ for all $t\ge0$. On this compact set $\dot V$ has a negative maximum $-c$. So $V(x(t))\le V(x(0))-ct$ for all $t\ge0$, which is impossible because $V\ge0$. So $l=0$. Let $\varepsilon_1>0$ be smaller than $\varepsilon$. On the compact set $\varepsilon_1\le|x-p|\le\varepsilon$ the function $V$ has a positive minimum. As $V(x(t))\to0$, the solution is outside this set for large $t$. So $|x(t)-p|<\varepsilon_1$ for large $t$, and $x(t)\to p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.lyapunov
+requires:
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Use that a solution in a compact set exists for all later times.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Stability
+- id: s2
+  output: Part (b) holds.
+  title: Convergence
+  after:
+  - s1
+hypotheses:
+- hypothesis: V has a strict minimum at p
+  used_in:
+  - s1
+  - s2
+- hypothesis: V does not increase along solutions
+  used_in:
+  - s1
+- hypothesis: the derivative of V along solutions is negative away from p, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Lyapunov.lean
+  declaration: Arche.Lessons.PlaneFlows.Lyapunov.lyapunov
+  scope: 'Parts (a) and (b) in ℝⁿ for every n, for an open U and with V̇(x) = ⟨∇V(x), f(x)⟩; stability contains
+    the existence of the solution for all t ≥ 0, which is proved. The two steps are those of the prose: the minimum
+    of V on the sphere as a wall, and the limit of V(x(t)), which is 0 because V̇ has a negative maximum between
+    two spheres.'

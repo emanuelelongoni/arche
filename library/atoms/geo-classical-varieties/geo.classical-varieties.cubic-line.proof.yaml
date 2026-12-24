@@ -1,0 +1,103 @@
+id: geo.classical-varieties.cubic-line.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: A polynomial of degree twenty-seven
+gist: Move a point along a cuspidal plane section, and the condition that a line of the surface goes through it
+  is a polynomial equation of degree twenty-seven.
+body: |-
+  *The idea*
+
+  This argument is from Reid's book *Undergraduate Algebraic Geometry*. At a well chosen point of the surface the tangent plane cuts out a curve with a cusp. This curve has the points $(1,\alpha,\alpha^3)$. Through such a point there is a line on the surface if three equations have a common solution. Eliminate the unknowns. One polynomial in $\alpha$ is left, and only its degree matters.
+
+  *The argument*
+
+  *Step 1.* There is a point $P=[p]$ with $F(p)=0$ at which the determinant $h$ of the matrix of the second partial derivatives of $F$ is $0$. If $h$ is $0$ as a polynomial, take any zero of $F$. Otherwise $h$ is a form of degree $4$. Put $x_3=0$ in $F$ and $h$. If one of the two forms in three variables is $0$, or if they have a common factor of positive degree, a common zero is clear. Otherwise [[geo.plane-curves.bezout]] gives a common zero.
+
+  *Step 2.* Either $S$ contains a line, or there are coordinates $x,y,z,t$ with
+  $$F=x^2z-y^3+t\,g(x,y,z,t),$$
+  where $g$ is a form of degree $2$ in which $z^2$ has the coefficient $1$. Choose coordinates such that $P=[0:0:1:0]$ and such that $T_P$ is the plane $t=0$. Then the coefficient of $z^3$ in $F$ is $0$, those of $z^2x$ and $z^2y$ are $0$, and that of $z^2t$ is some $\gamma\ne0$. So $F(x,y,z,0)=z\,q(x,y)+c(x,y)$ with forms $q$ of degree $2$ and $c$ of degree $3$. In the matrix of the second derivatives at $(0,0,1,0)$ the row of $z$ has only one entry that is not $0$, namely $2\gamma$ in the column of $t$. So $h(p)=-4\gamma^2d$, where $d$ is the determinant of the second derivatives of $q$. So $d=0$, and $q$ is $0$ or the square of a linear form. If $q=0$, then $c$ has a linear factor, and it gives a line on $S$ in the plane $t=0$. So let $q=x^2$, after a change of the coordinates $x,y$. If $c$ has no term $y^3$, then $x$ divides $F(x,y,z,0)$, and there is a line. Otherwise scale $y$ such that $c=-y^3+c_1xy^2+c_2x^2y+c_3x^3$. Replace $y$ by $y+\frac{c_1}3x$ to remove the term $xy^2$. The remaining terms in $x^2y$ and $x^3$ disappear when a combination of $x$ and $y$ is added to $z$. These changes keep the point $[0:0:1:0]$ and the plane $t=0$. Finally scale $t$ such that $z^2$ has the coefficient $1$ in $g$.
+
+  *Step 3.* Let $F$ be as in the second step, let $\alpha\in K$ and $p_\alpha=(1,\alpha,\alpha^3,0)$. If $(y,t)\ne(0,0)$ is a common zero of the two forms $B_\alpha$ and $C_\alpha$ below, then $S$ contains a line through $[p_\alpha]$. We have $F(p_\alpha)=0$. Let $v=(0,y,z,t)$, and define $g_1$ by $g(\lambda p_\alpha+\mu v)=\lambda^2g(p_\alpha)+\lambda\mu\,g_1(p_\alpha,v)+\mu^2g(v)$. Then
+  $$F(\lambda p_\alpha+\mu v)=\lambda^2\mu\bigl(z-3\alpha^2y+g(p_\alpha)t\bigr)+\lambda\mu^2\bigl(-3\alpha y^2+t\,g_1(p_\alpha,v)\bigr)+\mu^3\bigl(-y^3+t\,g(v)\bigr).$$
+  The first bracket is $0$ for $z=3\alpha^2y-g(p_\alpha)t$. Put this $z$ into the other two brackets. They become a form $B_\alpha(y,t)$ of degree $2$ and a form $C_\alpha(y,t)$ of degree $3$, whose coefficients are polynomials in $\alpha$. If both are $0$ at $(y,t)\ne(0,0)$, then $F$ is $0$ on the line through $[p_\alpha]$ and $[v]$. These points are different, because the first coordinate of $v$ is $0$ and $v\ne0$.
+
+  *Step 4.* Let $R(\alpha)$ be the resultant of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$. If the polynomial $R$ is not constant, $S$ contains a line. The resultant is the determinant of the matrix of size five whose rows are the coefficients of $y^2B_\alpha,ytB_\alpha,t^2B_\alpha,yC_\alpha,tC_\alpha$. It is $0$ exactly if $UB_\alpha+VC_\alpha=0$ for forms $U$ of degree $2$ and $V$ of degree $1$ that are not both $0$. This happens exactly if the two forms have a common zero $(y,t)\ne(0,0)$. For suppose first that they have none. Then neither form is $0$, and they have no common linear factor. If $UB_\alpha+VC_\alpha=0$, then $B_\alpha$ divides $VC_\alpha$, so it divides $V$. As $V$ has the degree $1$, this gives $V=0$, and then $U=0$. Now let there be a common zero. If $B_\alpha=0$, take $V=0$ and any $U\ne0$. If $C_\alpha=0$, take $U=0$ and any $V\ne0$. Otherwise $B_\alpha=lB'$ and $C_\alpha=lC'$ with a linear form $l$, and $U=C'$, $V=-B'$ is a solution. This is [[ring.roots.resultant]] (a) for forms, where the first coefficients may be $0$. A polynomial that is not constant has a zero $\alpha\in K$. Use the third step.
+
+  *Step 5.* The polynomial $R$ has the degree $27$ and the leading coefficient $1$. Let $\alpha\ne0$ and $\varepsilon=\frac1\alpha$. Put
+  $$F_\varepsilon(x,y,z,t)=\varepsilon^{12}F(\alpha^3x,\alpha^4y,\alpha^6z,t)=x^2z-y^3+t\,g_\varepsilon(x,y,z,t).$$
+  In $g(\alpha^3x,\alpha^4y,\alpha^6z,t)$ the term $z^2$ gets the factor $\alpha^{12}$, and all other terms get a lower power of $\alpha$. So the coefficients of $g_\varepsilon$ are polynomials in $\varepsilon$, and $g_0=z^2$. The point $p_\alpha$ becomes a multiple of $(1,1,1,0)$. So replace $y$ by $\alpha^4y$ and $z$ by $\alpha^6z$ in the third step. This gives $B_\alpha(\alpha^4y,t)=\alpha^9\tilde B_\varepsilon(y,t)$ and $C_\alpha(\alpha^4y,t)=\alpha^{12}\tilde C_\varepsilon(y,t)$, where $\tilde B_\varepsilon$ and $\tilde C_\varepsilon$ are formed for $F_\varepsilon$ and the point $(1,1,1,0)$. Their coefficients are polynomials in $\varepsilon$. For $\varepsilon=0$ we have $z=3y-t$ and
+  $$\tilde B_0=-3y^2+2tz=-3y^2+6yt-2t^2,\qquad\tilde C_0=-y^3+tz^2=-y^3+9y^2t-6yt^2+t^3.$$
+  The resultant of these two forms is $1$. When $y$ is replaced by $\alpha^4y$, the resultant gets the factor $\alpha^{4\cdot6}$. When the two forms are multiplied by $\alpha^9$ and $\alpha^{12}$, it gets the factor $\alpha^{9\cdot3+12\cdot2}$. So
+  $$R(\alpha)=\alpha^{51-24}\tilde R(\varepsilon)=\alpha^{27}\,\tilde R\bigl(\tfrac1\alpha\bigr),$$
+  where $\tilde R$ is a polynomial with $\tilde R(0)=1$. As $R$ is a polynomial too, it has the degree $27$ and the leading coefficient $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.cubic-line
+requires:
+- atom: geo.plane-curves.bezout
+  capability: apply
+  reason: Find a common zero of two forms.
+- atom: geo.classical-varieties.plane-sections
+  capability: apply
+  reason: Use the tangent plane.
+- atom: ring.roots.resultant
+  capability: read
+  reason: Know the same determinant for polynomials in one variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a point $P=[p]$ with $F(p)=0$ at which the determinant $h$ of the matrix of the second partial
+    derivatives of $F$ is $0$.
+  title: A special point
+- id: s2
+  output: Either $S$ contains a line, or there are coordinates $x,y,z,t$ with $F=x^2z-y^3+t\,g(x,y,z,t)$.
+  title: The form of the equation
+  after:
+  - s1
+- id: s3
+  output: 'Let $F$ be as in the second step, let $\alpha\in K$ and $p_\alpha=(1,\alpha,\alpha^3,0)$; if
+    $(y,t)\ne(0,0)$ is a common zero of the two forms $B_\alpha$ and $C_\alpha$, then $S$ contains a line through
+    $[p_\alpha]$.'
+  title: Lines through a moving point
+  after:
+  - s2
+- id: s4
+  output: 'If the resultant $R(\alpha)$ of $B_\alpha$ and $C_\alpha$ as forms of the degrees $2$ and $3$ is not
+    constant as a polynomial in $\alpha$, $S$ contains a line.'
+  title: A common zero
+  after:
+  - s3
+- id: s5
+  output: The polynomial $R$ has the degree $27$ and the leading coefficient $1$.
+  title: The degree is twenty-seven
+  after:
+  - s4
+hypotheses:
+- hypothesis: F is smooth
+  used_in:
+  - s2
+- hypothesis: K is algebraically closed
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: K has characteristic zero
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/CubicLine.lean
+  declaration: Arche.Lessons.ClassicalVarieties.CubicLine.cubic_line
+  scope: 'Every smooth cubic form in four variables over any algebraically closed field of characteristic 0 is 0
+    on a line. The five steps of the prose, in the files HessianPoint, CubicNormalForm, CubicResultant and CubicLine:
+    a point with singular second derivatives, the form x²z - y³ + t g by explicit changes of the basis, the forms
+    B and C, the determinant of size five with the equation UB + VC = 0, and R(α) = α²⁷ R̃(1/α), so that R has the
+    degree 27 and the leading coefficient 1. Different from the prose: the common zero of F and h in Step 1 comes
+    from Krull''s height theorem and the Nullstellensatz in four variables, not from Bézout''s theorem in the plane
+    x₃ = 0; and the singular matrix is used through a kernel vector, which is taken as the basis vector of y.'

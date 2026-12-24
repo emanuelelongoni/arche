@@ -1,0 +1,21 @@
+id: top.circle-maps.distortion
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Denjoy's inequality
+gist: At a time of closest return the derivatives of the iterate and of its inverse have a product between two fixed
+  bounds.
+body: |-
+  Let $F$ be a lift with a continuous derivative $F'>0$ and an irrational rotation number $\alpha$. Let $V$ be a number with
+  $$\sum_{i=1}^m\bigl|\log F'(t_i)-\log F'(t_{i-1})\bigr|\le V\qquad\text{for all }0\le t_0\le t_1\le\cdots\le t_m\le1.$$
+  Let $q\ge1$ and $p$ be integers with $|q\alpha-p|<|j\alpha-m|$ for all integers $j,m$ with $1\le j<q$. Suppose also that $|q\alpha-p|<\frac12$. Then for all $x\in\mathbb R$
+  $$e^{-V}\le(F^q)'(x)\cdot(F^{-q})'(x)\le e^V.$$
+  There are infinitely many $q$ for which such a $p$ exists.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: Know the order of an orbit for an irrational rotation number.

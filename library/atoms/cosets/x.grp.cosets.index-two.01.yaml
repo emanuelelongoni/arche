@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Decide the parity of each generator from its cycles.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_4 is the subgroup of even permutations.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Several subgroups are given by generators.

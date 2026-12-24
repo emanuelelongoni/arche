@@ -1,0 +1,32 @@
+id: grp.permutation-groups.rank-three
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Groups of rank three give strongly regular graphs
+gist: If a stabiliser has only two orbits besides its point and pairs can be exchanged, the points form a graph
+  in which the number of common neighbours depends only on whether two points are joined.
+body: |-
+  Let $G$ be a group of permutations of a finite set $X$ with $v$ points. Suppose that $G$ is transitive of rank $3$, and let $O$ and $O'$ be the two nontrivial orbitals.
+
+  (a) If $O$ is self-paired, then so is $O'$. Both are self-paired if and only if $|G|$ is even.
+
+  Suppose now that $O$ is self-paired, and let $\Gamma$ be its graph.
+
+  (b) There are numbers $k,\lambda,\mu$ with $0<k<v-1$ such that each point has $k$ neighbours, any two joined points have $\lambda$ common neighbours, and any two different points that are not joined have $\mu$ common neighbours.
+
+  (c) If $\mu=0$, then being equal or joined is an equivalence relation. If $\mu=k$, then being equal or not joined is an equivalence relation.
+
+  (d) The action is primitive if and only if $0<\mu<k$.
+
+  So for a primitive group the graph $\Gamma$ satisfies all assumptions of [[comb.designs.strongly-regular]], and the parameters obey the equations given there.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.orbitals
+  capability: read
+  reason: Know the rank and self-paired orbitals.
+- atom: comb.designs.strongly-regular
+  capability: recognise
+  reason: Know the equations for the parameters of a strongly regular graph.

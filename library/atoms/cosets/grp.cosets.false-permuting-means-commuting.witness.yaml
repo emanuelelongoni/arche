@@ -13,3 +13,10 @@ source:
 refutes: grp.cosets.false-permuting-means-commuting
 references:
 - grp.cosets.pair-two-products-in-s3
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compare (1 2)(1 2 3) with (1 2 3)(1 2).
+- atom: grp.cosets.pair-two-products-in-s3
+  capability: apply
+  reason: Case 2 of the pair shows HK = KH = S_3.

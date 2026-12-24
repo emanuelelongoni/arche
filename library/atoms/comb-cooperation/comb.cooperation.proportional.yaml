@@ -1,0 +1,19 @@
+id: comb.cooperation.proportional
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: A fair share for everybody
+gist: However differently n persons judge a cake, it can be cut into n intervals so that all think they got at least
+  one nth.
+body: |-
+  Let $n\ge1$, and let $\mu_1,\ldots,\mu_n$ be measures on the Borel sets of $[0,1]$ with $\mu_i([0,1])=1$ and $\mu_i(\{t\})=0$ for each point $t$. Here $\mu_i(S)$ is what the part $S$ of the cake $[0,1]$ is worth to person $i$.
+
+  One can divide $[0,1]$ into $n$ intervals and give one to each person such that person $i$ receives an interval $I_i$ with $\mu_i(I_i)\ge\frac1n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Describe the judgement of a person by a measure.

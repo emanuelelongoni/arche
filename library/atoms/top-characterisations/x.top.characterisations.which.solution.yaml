@@ -1,0 +1,66 @@
+id: x.top.characterisations.which.solution
+kind: solution
+cluster: top-characterisations
+status: draft
+title: Three are known and one is new
+gist: Check the conditions of three theorems, and use completeness to see that the last space is new.
+body: |-
+  *The answer*
+
+  (a) $\mathbb Q$. (b) $C$. (c) $N$. (d) None of the three.
+
+  *The argument*
+
+  *Step 1.* $\mathbb Q\times\mathbb Q$ is homeomorphic to $\mathbb Q$. It is countable, metrizable and not empty. Every neighbourhood of $(p,q)$ contains points $(p+\frac1n,q)$, so there are no isolated points. Use [[top.characterisations.rationals]].
+
+  *Step 2.* The space $D=\{0,\ldots,9\}^{\mathbb N}$ is homeomorphic to $C$. It is compact and metrizable by [[top.compact.countable-product]]. If two points differ in the coordinate $n$, the set of all points with a given value of this coordinate is clopen and separates them. So $D$ is totally disconnected. Every neighbourhood of a point contains points that differ from it only in one late coordinate, so there are no isolated points. Use [[top.characterisations.cantor]].
+
+  *Step 3.* $C\times N$ is homeomorphic to $N$. The spaces $C$ and $N$ are complete and separable, with $d(a,b)=\frac1n$ if $n$ is the first place where $a$ and $b$ differ. So the product is Polish. The products $[s]\times[t]$ are clopen and form a base, so it is zero-dimensional. Suppose that a compact set $K$ contains a nonempty open set. Then $K$ contains some $[s]\times[t]$, where $t$ has a length $k$. The projection of $K$ to the coordinate $k+1$ of $N$ is compact, so it is a finite set of natural numbers. But it contains all natural numbers. So the product is nowhere locally compact. Use [[top.characterisations.irrationals]].
+
+  *Step 4.* $C\times\mathbb Q$ is homeomorphic to none of the three spaces. It is not countable, so it is not homeomorphic to $\mathbb Q$. The closed subset $\{0\}\times\mathbb Q$, where $0$ is the sequence of zeros, is not compact, so the space is not homeomorphic to $C$. For $q\in\mathbb Q$ let $G_q$ be the complement of $C\times\{q\}$. This set is open and dense in $C\times\mathbb Q$. The intersection of these countably many sets is empty. If $C\times\mathbb Q$ were homeomorphic to $N$, its topology would come from a metric for which it is complete, and by [[x.top.baire.book]] the intersection would be dense. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.characterisations.which
+requires:
+- atom: top.characterisations.cantor
+  capability: select
+  reason: Recognise the space of digit sequences.
+- atom: top.characterisations.rationals
+  capability: select
+  reason: Recognise the plane of rational points.
+- atom: top.characterisations.irrationals
+  capability: select
+  reason: Recognise a product with the Baire space.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that products of compact spaces are compact.
+- atom: x.top.baire.book
+  capability: apply
+  reason: Show that a space is not complete for any metric.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathbb Q\times\mathbb Q$ is homeomorphic to $\mathbb Q$.
+  title: Rational points in the plane
+- id: s2
+  output: The space $D=\{0,\ldots,9\}^{\mathbb N}$ is homeomorphic to $C$.
+  title: Sequences of digits
+- id: s3
+  output: $C\times N$ is homeomorphic to $N$.
+  title: A product with the Baire space
+- id: s4
+  output: $C\times\mathbb Q$ is homeomorphic to none of the three spaces.
+  title: A product with the rational numbers
+lean:
+  path: lean/Arche/Lessons/Recognition/Which.lean
+  declaration: Arche.Lessons.Recognition.Which.which
+  scope: 'All four parts; (d) says that C × Q is homeomorphic to none of the three spaces. As in the prose: the
+    conditions of the three certified theorems are checked for (a) to (c), and (d) uses that the space is uncountable,
+    the closed subset {0} × Q, and Baire''s theorem (Mathlib) for the complements of C × {q}. That products of compact
+    or of Polish spaces are again so is taken from Mathlib.'

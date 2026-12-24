@@ -1,0 +1,62 @@
+id: comb.flows.max-flow.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: A largest flow leaves no path open
+gist: The flows form a closed and bounded set, so a largest one exists, and the points that it can still reach form
+  the cut.
+body: |-
+  *The idea*
+
+  For integer capacities one can improve a flow step by step, and the value grows by at least $1$ each time. For real capacities the gains may become smaller and smaller. So we take a largest flow from the beginning and look at what it cannot do.
+
+  *The argument*
+
+  *Step 1.* A flow $f$ has the largest value if and only if it has no augmenting path, and if and only if its value is the capacity of some cut. If there is an augmenting path, one can send the smallest room $\delta>0$ of its steps, and the value grows by $\delta$. So a largest flow has no augmenting path. Now let $f$ have no augmenting path. Let $S$ be the set of the points that can be reached from $s$ by open steps, with $s\in S$. If a point is reached by open steps, it is also reached with different points, since one can leave out the part between two visits of a point. So $t\notin S$, and $S$ is a cut. For $x\in S$ and $y\notin S$ the step from $x$ to $y$ is not open. So $r_f(x,y)=0$, which means $f(x,y)=c(x,y)$ and $f(y,x)=0$. By [[comb.flows.network]] the value of $f$ is $f(S,V\setminus S)-f(V\setminus S,S)=c(S,V\setminus S)$. Finally let $S$ be a cut whose capacity is the value of $f$. No flow has a value larger than this capacity. So $f$ has the largest value.
+
+  *Step 2.* A flow with the largest value exists, and its value is the smallest capacity of a cut. The flows are the points of $\mathbb R^{V\times V}$ with $0\le f(x,y)\le c(x,y)$ and $\partial f(x)=0$ for $x\ne s,t$. These conditions define a closed and bounded set, and $f=0$ belongs to it. The value is a continuous function of $f$. A closed and bounded set in $\mathbb R^{V\times V}$ is compact. By [[top.trace.extrema]] there is a flow with the largest value. By the first step there is a cut $S$ with this capacity. As every cut has at least the capacity of the value of $f$, the capacity of $S$ is the smallest. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.max-flow
+requires:
+- atom: comb.flows.network
+  capability: apply
+  reason: Compare values with cuts, and send along a path that is still open.
+- atom: top.trace.extrema
+  capability: apply
+  reason: The value is a continuous function on the closed and bounded set of all flows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A flow $f$ has the largest value if and only if it has no augmenting path, and if and only if its value
+    is the capacity of some cut.
+  title: The three conditions
+- id: s2
+  output: A flow with the largest value exists, and its value is the smallest capacity of a cut.
+  title: A largest flow
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ is finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: The capacities are real numbers
+  used_in:
+  - s2
+  note: For integers one can count instead, and this gives a flow with integer values.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/MaxFlow.lean
+  declaration: Arche.Lessons.NetworkFlows.MaxFlow.certificate
+  scope: 'Both parts, for real capacities on any finite set: for each flow, having the largest value, having no
+    augmenting path, and having the value of some cut are equivalent; and a largest flow exists, whose value is
+    the smallest capacity of a cut. As in the prose, the smallest room is sent along an augmenting path, the points
+    reached by open steps form the cut (walks are first freed of repeated points), and a largest flow comes from
+    the maximum of a continuous function on a closed and bounded, hence compact, set. Room, open steps and sending
+    along a path are formalised in Network.lean as in the definition; the max-flow theorem for integers is not used.'

@@ -1057,6 +1057,77 @@ ul.finder {
   background: var(--miss);
 }
 
+.counts {
+  font-size: 15px;
+}
+.counts__set {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.counts__set button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--air-3);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.counts__set input {
+  width: 3.4em;
+  margin-right: 7px;
+  padding: 3px 4px;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: var(--air);
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+.page .counts__table,
+.counts__table {
+  width: auto;
+  margin: 14px 0 0;
+  border-collapse: collapse;
+}
+.page .counts__table :is(th, td),
+.counts__table :is(th, td) {
+  padding: 5px 20px 5px 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+.counts__table thead th {
+  font-size: 13.5px;
+  color: var(--ink-4);
+}
+.counts__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.counts__row > span {
+  min-width: 27px;
+  padding: 2px 6px;
+  border-radius: 14px;
+  color: var(--ink-4);
+  text-align: center;
+}
+.counts__row :is(strong, s) {
+  font-weight: inherit;
+  text-decoration: none;
+}
+.counts__row > span[data-on] {
+  background: var(--canopy);
+  color: var(--canopy-fg);
+}
+
 /* ── A whiteboard ────────────────────────────────────────────────────────────────────────── */
 .board {
   position: fixed;
@@ -1217,6 +1288,31 @@ ul.finder {
 @media print {
   .case,
   .own {
+    display: none;
+  }
+}
+
+/* ── Finding ─────────────────────────────────────────────────────────────────────────────── */
+.search {
+  margin-top: 28px;
+}
+.search .input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+.search .quiet {
+  min-height: 1.6em;
+  margin: 10px 0;
+}
+/* Beside the contents of a page a phone has no room for it. */
+@media (max-width: 720px) {
+  body:has(.way) .own [href="/find"] {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  body:has(.way) .top__home span {
     display: none;
   }
 }

@@ -1,0 +1,91 @@
+id: ana.cstar.identity.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: The spectrum knows the norm
+gist: Homomorphisms can only make the spectrum smaller, and a function that vanishes on the smaller spectrum shows
+  that an injective one does not.
+body: |-
+  *The idea*
+
+  The spectrum is defined by algebra alone. For $a^*a$ its largest value is the norm of $a^*a$, and this is $\|a\|^2$.
+
+  *The argument*
+
+  *Step 1.* For every $a$ in a $C^*$-algebra, $\|a\|^2$ is the largest absolute value of an element of $\sigma(a^*a)$. The element $h=a^*a$ satisfies $h^*=h$. So $\|a\|^2=\|h\|=r(h)$ by [[ana.banach-algebras.c-star]], and $r(h)$ is the largest absolute value of a spectral value [[ana.banach-algebras.spectrum]]. The set $\sigma(h)$ is defined without the norm. So two norms that make $A$ a $C^*$-algebra are equal.
+
+  *Step 2.* For every homomorphism $\pi:A\to B$ we have $\sigma(\pi(a))\subseteq\sigma(a)$ and $\|\pi(a)\|\le\|a\|$. If $\lambda-a$ has the inverse $c$, then $\lambda-\pi(a)$ has the inverse $\pi(c)$. Apply this to $a^*a$ and use the first step in $A$ and in $B$.
+
+  *Step 3.* If $h=h^*\in A$ and $f$ is a continuous real function on $\sigma(h)$, then $\pi(f(h))=f(\pi(h))$. By the second step $f$ is defined on $\sigma(\pi(h))$. The equation holds for polynomials. The set $\sigma(h)$ is a compact set of real numbers. Let $[a,b]$ be an interval that contains it. We extend $f$ to a continuous function on $[a,b]$: linearly on every bounded gap of $\sigma(h)$, and by a constant before its first and after its last point. So $f$ is a uniform limit of polynomials $p_n$ on $\sigma(h)$ [[ana.integral.weierstrass]]. By [[ana.banach-algebras.calculus]] $p_n(h)\to f(h)$ and $p_n(\pi(h))\to f(\pi(h))$, and $\pi$ is continuous by the second step.
+
+  *Step 4.* If $\pi$ is injective, then $\|\pi(a)\|=\|a\|$ for all $a$, and $\pi(A)$ is closed. Let $h=a^*a$. By the first step it is enough to show $\sigma(\pi(h))=\sigma(h)$. Suppose that $\lambda\in\sigma(h)$ is not in the closed set $\sigma(\pi(h))$. Then there is a continuous real function $f$ on $\sigma(h)$ with $f(\lambda)=1$ and $f=0$ on $\sigma(\pi(h))$. By the third step $\pi(f(h))=f(\pi(h))=0$. But $\|f(h)\|\ge|f(\lambda)|=1$ by [[ana.banach-algebras.calculus]]. This contradicts the injectivity. So $\pi$ preserves distances, and $\pi(A)$ is complete and hence closed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.identity
+requires:
+- atom: ana.cstar.identity
+  capability: read
+  reason: Know the three assertions.
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Know that the norm of a self-adjoint element is its spectral radius.
+- atom: ana.banach-algebras.spectrum
+  capability: apply
+  reason: Find a spectral value of the largest absolute value.
+- atom: ana.banach-algebras.calculus
+  capability: apply
+  reason: Insert a self-adjoint element in a continuous function.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate a continuous real function by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $a$ in a $C^*$-algebra, $\|a\|^2$ is the largest absolute value of an element of $\sigma(a^*a)$.
+  title: The formula for the norm
+- id: s2
+  output: For every homomorphism $\pi:A\to B$ we have $\sigma(\pi(a))\subseteq\sigma(a)$ and $\|\pi(a)\|\le\|a\|$.
+  title: Homomorphisms do not increase the norm
+  after:
+  - s1
+- id: s3
+  output: If $h=h^*\in A$ and $f$ is a continuous real function on $\sigma(h)$, then $\pi(f(h))=f(\pi(h))$.
+  title: Homomorphisms respect functions
+  after:
+  - s2
+- id: s4
+  output: If $\pi$ is injective, then $\|\pi(a)\|=\|a\|$ for all $a$, and $\pi(A)$ is closed.
+  title: Injective homomorphisms keep the norm
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: ‖a*a‖ = ‖a‖²
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: π(1) = 1
+  used_in:
+  - s2
+- hypothesis: π is injective, in (c)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Identity.lean
+  declaration: Arche.Lessons.CStarAlgebras.Identity.identity
+  scope: 'Parts (a), (b) and (c). The uniqueness in (a) is stated for two functions N, M on one complex *-algebra
+    that both satisfy the rules of a complete C*-norm. The four steps are followed: spectral radius of a*a, inverses
+    are mapped to inverses, functions of a self-adjoint element by uniform approximation with polynomials, and a
+    function that vanishes on the smaller spectrum (here the distance to it, divided by a constant). Functions are
+    real-valued in step 3, as in the text. Stone-Weierstrass on a compact set of real numbers (where the text extends
+    the function to an interval), the spectral radius and the functional calculus are cited from Mathlib; its theorems
+    that star homomorphisms are contractive or isometric are not used. The closing remark that the algebra without
+    the map * does not determine the norm is not formalised; the proof does not treat it.'

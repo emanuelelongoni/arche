@@ -1,0 +1,24 @@
+id: ana.unbounded.unitary-model
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Unitary maps are multiplications
+gist: Every unitary map becomes multiplication by the variable on spaces of functions on the circle.
+body: |-
+  Let $S=\{z\in\mathbb C:|z|=1\}$, and let $U$ be a unitary map of the complex Hilbert space $H$. There are a family $(\mu_i)_{i\in I}$ of finite measures on the Borel sets of $S$ and a unitary map
+  $$\Phi:H\to\bigoplus_{i\in I}L^2(\mu_i)$$
+  such that for all $x\in H$ and $i\in I$
+  $$(\Phi Ux)_i(z)=z\,(\Phi x)_i(z)\qquad\text{for almost all }z\in S.$$
+  Here the direct sum is the Hilbert space of all families $(f_i)$ with $f_i\in L^2(\mu_i)$ and $\sum_i\|f_i\|^2<\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know the Hilbert space $L^2(\mu)$.
+relations:
+- relation: contrasts-with
+  target: ana.hilbert.spectral
+  reason: Compact operators have eigenvectors, and a unitary map may have none.

@@ -1,0 +1,25 @@
+id: grp.hyperbolic.chains
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Tools for four points
+gist: The inequality for four points controls long chains of points at the price of a logarithm.
+body: |-
+  Let $X$ be a $\delta$-hyperbolic space.
+
+  (a) Let $\gamma$ be a geodesic from $x$ to $y$, and $w\in X$. Every point $p$ of $\gamma$ satisfies $(x|y)_p=0$ and $(x|y)_w\le d(w,p)$. If $(x|y)_w\le e$, there is a point $p$ of $\gamma$ with $d(w,p)\le2e+2\delta+1$.
+
+  (b) Let $k\ge0$, $1\le N\le2^k$ and $x_0,\ldots,x_N,w\in X$. Then
+  $$(x_0|x_N)_w\ge\min_{1\le i\le N}(x_{i-1}|x_i)_w-k\delta.$$
+
+  (c) Let $(x|y)_w\le e$, and let $x',y'\in X$ with $d(w,x)-d(x,x')>e+2\delta$ and $d(w,y)-d(y,y')>e+2\delta$. Then $(x'|y')_w\le e+2\delta$.
+
+  (d) Let $T$ be as in the definition of a geodesic, and $T=T_1\cup T_2$ with $0\in T_1$ and $L\in T_2$. Then there are $t_1\in T_1$ and $t_2\in T_2$ with $|t_1-t_2|\le2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know Gromov products, hyperbolic spaces and geodesics.

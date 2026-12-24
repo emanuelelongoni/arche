@@ -5,14 +5,31 @@ status: draft
 title: The pendulum
 gist: The energy tells how a pendulum moves, although the equation has no simple solution.
 body: |-
-  The angle $\theta$ of a pendulum satisfies $\theta''=-\sin\theta$ in suitable units. The energy $E=\frac12\theta'^2-\cos\theta$ is constant, since $E'=\theta'(\theta''+\sin\theta)=0$. Let the pendulum be let go at the angle $\theta_0$ with $0<\theta_0<\pi$. Then $E=-\cos\theta_0$, and $\cos\theta\ge\cos\theta_0$ always. So $|\theta|\le\theta_0$. If $\theta_0$ is small, it swings almost like $\theta''=-\theta$, with the period $2\pi$.
+  The angle $\theta$ of a pendulum satisfies $\theta''=-\sin\theta$ in suitable units. The energy $E=\frac12\theta'^2-\cos\theta$ is constant, since $E'=\theta'(\theta''+\sin\theta)=0$. Let the pendulum be let go at the angle $\theta_0$ with $0<\theta_0<\pi$. Then $E=-\cos\theta_0$, and $\cos\theta\ge\cos\theta_0$ always. So $|\theta|\le\theta_0$. If $\theta_0$ is small, it swings almost like $\theta''=-\theta$, whose solutions have the period $2\pi$.
 
-  For larger $\theta_0$ the period is longer. Write the equation as $\theta''+Q(t)\theta=0$ with $Q=\frac{\sin\theta}\theta$ and $Q=1$ for $\theta=0$. We have $Q\le1$. Compare it with $y''+y=0$ by [[ana.ode.sturm]] (b): between two neighbouring zeros of $\theta$ each solution $\sin(t-c)$ has a zero, except if $Q=1$ everywhere. So the time between two zeros of $\theta$ is greater than $\pi$.
+  The motion is periodic. As long as $\theta>0$ we have $\theta''=-\sin\theta<0$. So $\theta'$ decreases from $\theta'(0)=0$ to negative values and stays below one of them, and $\theta$ must reach $0$. Let $\theta(a)=0$ with $a>0$. A solution of $\theta''=-\sin\theta$ is determined by its value and its derivative at one time, because $\sin$ satisfies a Lipschitz condition [[ana.contract.picard]]. The functions $\theta(-t)$ and $\theta(t)$ are solutions that agree in this way at $t=0$, and $-\theta(2a-t)$ and $\theta(t)$ at $t=a$. So $\theta(-t)=\theta(t)$ and $\theta(t+2a)=-\theta(-t)=-\theta(t)$. Hence $4a$ is a period.
+
+  But every period $P>0$ is longer than $2\pi$. Write the equation as $\theta''+Q(t)\theta=0$ with $Q=\frac{\sin\theta}\theta$ and $Q=1$ for $\theta=0$. We have $Q\le1$. Compare it with $y''+y=0$ by [[ana.ode.sturm]] (b): between two neighbouring zeros of $\theta$ each solution $\sin(t-c)$ has a zero, except if $Q=1$ everywhere. The exception does not occur, because $Q=1$ only where $\theta=0$. So the time between two different zeros of $\theta$ is greater than $\pi$.
+
+  There is a time in $(0,P)$ with $\theta<0$. Otherwise $\theta''=-\sin\theta\le0$ on $[0,P]$, so $\theta'$ does not increase there. As $\theta'(0)=\theta'(P)=0$, it is $0$ on $[0,P]$, and then $\sin\theta=0$, against $\theta(0)=\theta_0$. Since $\theta(0)=\theta(P)=\theta_0>0$, there are zeros $b<c$ in $(0,P)$, one before and one after this time. Also $b+P$ is a zero, and $c<b+P$. So $c-b>\pi$ and $b+P-c>\pi$, and $P>2\pi$.
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
 requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Know that a solution is determined by its values at one time.
 - atom: ana.ode.sturm
   capability: read
   reason: Know how zeros of solutions are compared.
+lean:
+  path: lean/Arche/Lessons/Examples/Pendulum.lean
+  declaration: Arche.Lessons.Examples.Pendulum.pendulum
+  scope: 'For every twice differentiable θ on ℝ with θ'''' = −sin θ, θ(0) = θ₀ in (0,π) and θ''(0) = 0: the energy
+    is constant with the value −cos θ₀, cos θ ≥ cos θ₀, |θ| ≤ θ₀, θ'''' + Qθ = 0 with Q ≤ 1, each sin(t−c) has a
+    zero between neighbouring zeros of θ by the certified comparison theorem of Sturm, and two zeros of θ are more
+    than π apart. "The period is longer" is read as longer than 2π: θ is periodic, and each period is greater than
+    2π, which is proved from the distance of the zeros. That the period grows with θ₀ is not certified, and the
+    existence of the solution is not proved. "Swings almost like θ'''' = −θ" and the remark that there is no simple
+    solution are only descriptive.'

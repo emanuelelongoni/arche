@@ -1,0 +1,78 @@
+id: ana.interpolation.schur-test.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Share the kernel between two factors
+gist: The kernel is split into two powers, a weight is inserted, and Hölder's inequality is used in one variable.
+body: |-
+  *The idea*
+
+  Write $K=K^{1/p'}K^{1/p}$ and give one factor to a weight and the other factor to $f$.
+
+  *The argument*
+
+  We use Hölder's inequality for integrals. Let $1<s,s'<\infty$ with $\frac1s+\frac1{s'}=1$, and let $F,G\ge0$ be measurable. Then $\int FG\le\|F\|_s\|G\|_{s'}$. If one of the norms is $0$, then $FG=0$ almost everywhere. If both are positive and one is infinite, there is nothing to show. Otherwise we may divide $F$ and $G$ by their norms, and integrate $FG\le\frac1sF^s+\frac1{s'}G^{s'}$ from [[ana.ineq.young]].
+
+  *Step 1.* For almost all $x$
+  $$\Bigl(\int K(x,y)|f(y)|\,d\nu(y)\Bigr)^p\le A^{p/p'}u(x)^p\int K(x,y)\,\frac{|f(y)|^p}{w(y)^p}\,d\nu(y).$$
+  Write $K|f|=\bigl(K^{1/p'}w\bigr)\cdot\bigl(K^{1/p}\frac{|f|}w\bigr)$. By Hölder's inequality the left side is at most
+  $$\Bigl(\int Kw^{p'}\,d\nu\Bigr)^{p/p'}\int K\,\frac{|f|^p}{w^p}\,d\nu,$$
+  and the first condition bounds the first factor by $A^{p/p'}u(x)^p$.
+
+  *Step 2.* The theorem holds. Integrate Step 1 over $x$. By [[ana.measure.fubini]] and the second condition
+  $$\int\Bigl(\int K|f|\,d\nu\Bigr)^pd\mu\le A^{p/p'}\int\frac{|f(y)|^p}{w(y)^p}\Bigl(\int K(x,y)u(x)^p\,d\mu(x)\Bigr)d\nu(y)\le A^{p/p'}B\,\|f\|_p^p.$$
+  So the inner integral on the left is finite for almost all $x$, and the $p$-th root gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.schur-test
+requires:
+- atom: ana.ineq.holder
+  capability: recognise
+  reason: Know Hölder's inequality for finite sums.
+- atom: ana.ineq.young
+  capability: apply
+  reason: Derive Hölder's inequality for integrals.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the order of integration.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For almost all $x$ $\Bigl(\int K(x,y)|f(y)|\,d\nu(y)\Bigr)^p\le A^{p/p'}u(x)^p\int K(x,y)\,\frac{|f(y)|^p}{w(y)^p}\,d\nu(y)$.
+  title: One value of the operator
+- id: s2
+  output: The theorem holds.
+  title: The norm
+  after:
+  - s1
+hypotheses:
+- hypothesis: p lies strictly between 1 and infinity
+  used_in:
+  - s1
+- hypothesis: the weights are positive and finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: the measures are sigma-finite
+  used_in:
+  - s2
+- hypothesis: the first condition on the weights
+  used_in:
+  - s1
+- hypothesis: the second condition on the weights
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/SchurTest.lean
+  declaration: Arche.Lessons.Interpolation.SchurTest.certificate
+  scope: 'Schur''s test for sigma-finite measures, a measurable kernel with values in [0,infinity], positive measurable
+    weights and complex f in L^p: absolute convergence for almost all x and the bound with the constant A^(1/p'')B^(1/p).
+    The kernel is split as in Step 1 and Hölder is used in y, then Tonelli and the second condition as in Step 2.
+    Mathlib supplies Hölder and Tonelli. In the complex integral a kernel value infinity is read as 0; the finite
+    integral of K|f| shows that this concerns only a null set where f is not 0.'

@@ -1,0 +1,55 @@
+id: top.characterisations.tent-limit.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: An intersection of connected sets
+gist: Finitely many conditions leave a connected compact set, and this passes to all conditions together.
+body: |-
+  *The idea*
+
+  The first $n$ conditions only say how the first $n$ members follow from the later ones. So they leave a space that looks like the whole product. The space $X$ is the intersection of these spaces.
+
+  *The argument*
+
+  *Step 1.* $X$ is compact, connected, metrizable and not empty. Let $X_n$ be the set of all $x\in[0,1]^{\mathbb N}$ with $T(x_{k+1})=x_k$ for all $k<n$. This is a closed subset of the compact metrizable space $[0,1]^{\mathbb N}$. A point of $X_n$ is known from $x_n,x_{n+1},\ldots$, and these numbers can be chosen freely. So $X_n$ is a continuous image of $[0,1]^{\mathbb N}$, which is connected, and $X_n$ is connected. We have $X_0\supseteq X_1\supseteq\cdots$, and $X$ is the intersection. It is compact, and not empty. Suppose that $X$ is the union of two disjoint nonempty closed sets. There are disjoint open sets $O$ and $P$ in $[0,1]^{\mathbb N}$ that contain them. By compactness $X_n\subseteq O\cup P$ for some $n$. Both $O$ and $P$ meet $X_n$, because they meet $X$. This contradicts that $X_n$ is connected.
+
+  *Step 2.* Part (b) holds. The map $T$ is surjective. So we can put $x_n=t$ and choose $x_{n+1},x_{n+2},\ldots$ one after the other with $T(x_{k+1})=x_k$. The numbers $x_{n-1},\ldots,x_0$ are obtained from $x_n$ with $T$.
+
+  *Step 3.* Part (a) holds. By the first step $X$ is a continuum. By the second step there are points $x,y\in X$ with $x_0=0$ and $y_0=1$, so $X$ has more than one point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.tent-limit
+requires:
+- atom: top.characterisations.tent-limit
+  capability: read
+  reason: Know the space $X$ and the two claims.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that $[0,1]^{\mathbb N}$ is compact and metrizable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $X$ is compact, connected, metrizable and not empty.
+  title: X is a continuum
+- id: s2
+  output: Part (b) holds.
+  title: All coordinates occur
+- id: s3
+  output: Part (a) holds.
+  title: More than one point
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Recognition/Indecomposable.lean
+  declaration: Arche.Lessons.Recognition.Indecomposable.tent_limit
+  scope: 'Both parts, for the set of all sequences in [0,1] with T(x(n+1)) = x(n) as a subspace of the product:
+    it is compact, connected (so not empty), metrizable and has more than one point, and every number is the n-th
+    coordinate of one of its points, for every n. As in the prose: the space is the intersection of the stages X_n,
+    each a continuous image of the whole product, and later coordinates are chosen by the surjectivity of T (always
+    in the first half).'

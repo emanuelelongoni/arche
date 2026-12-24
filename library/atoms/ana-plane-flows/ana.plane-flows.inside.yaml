@@ -1,0 +1,27 @@
+id: ana.plane-flows.inside
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: The inside of a closed orbit
+gist: A closed orbit divides the plane into an inside and an outside, and the flux of a field through it is the
+  integral of the divergence over the inside.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, let $f:U\to\mathbb R^2$ be continuously differentiable, and let $\gamma$ be a closed orbit of $x'=f(x)$ with the period $P$, run through by the solution $x=(x_1,x_2)$ on $[0,P]$. For $w\in\mathbb R^2\setminus\gamma$ let $n(w)$ be the winding number of this curve around $w$.
+
+  (a) There is $\varepsilon\in\{1,-1\}$ such that $n$ takes exactly the two values $0$ and $\varepsilon$. The set $D=\{w\notin\gamma:n(w)=\varepsilon\}$ is open, bounded and not empty, and $D\cup\gamma$ is compact. We call $D$ the *inside* of $\gamma$.
+
+  (b) Let $F=(F_1,F_2)$ be a continuously differentiable vector field on an open set that contains $D\cup\gamma$. Then
+  $$\int_0^P\bigl(F_1(x(t))\,x_2'(t)-F_2(x(t))\,x_1'(t)\bigr)\,dt=\varepsilon\int_D\Bigl(\frac{\partial F_1}{\partial x_1}+\frac{\partial F_2}{\partial x_2}\Bigr)dx_1\,dx_2.$$
+
+  (c) If every connected component of $\mathbb R^2\setminus U$ is unbounded, for example if $U$ is the plane, an open disc or an open quadrant, then $D\subseteq U$ for every closed orbit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know closed orbits and their periods.
+- atom: ana.forms.winding
+  capability: read
+  reason: Know the winding number of a closed curve.

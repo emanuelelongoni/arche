@@ -1,0 +1,26 @@
+id: nt.adeles.minkowski
+kind: statement
+cluster: nt-adeles
+status: draft
+title: Principal adeles in a large box
+gist: If an idele is large enough, there is a number of the field, different from zero, that is at most as large
+  at each place.
+body: |-
+  Let $K$ be a number field. There is a number $c>0$ with the following property. If $a$ is an idele with $|a|\ge c$, there is $x\in K$ with $x\ne0$ and
+  $$|x|_v\le|a_v|_v\quad\text{for all places }v.$$
+  With $r_2$ and the discriminant $d$ as in [[nt.units.integers]] one can take $c=\bigl(\frac2\pi\bigr)^{r_2}\sqrt{|d|}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the absolute value of an idele.
+- atom: nt.units.integers
+  capability: read
+  reason: Know the discriminant.
+relations:
+- relation: same-idea-as
+  target: geo.lattice.minkowski-compact
+  reason: The field takes the place of the lattice, and the absolute value that of the volume.

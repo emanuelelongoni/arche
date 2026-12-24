@@ -1,0 +1,31 @@
+id: x.ana.complex-dynamics.cardioid
+kind: problem
+cluster: ana-complex-dynamics
+status: draft
+title: Attracting cycles with one or two elements
+gist: Two simple regions of the Mandelbrot set can be computed exactly.
+body: |-
+  Let $f_c(z)=z^2+c$ with $c\in\mathbb C$.
+
+  (a) For which $c$ is there a $z$ with $f_c(z)=z$ and $|f_c'(z)|<1$?
+
+  (b) For which $c$ are there $z_1\ne z_2$ with $f_c(z_1)=z_2$, $f_c(z_2)=z_1$ and $|(f_c^2)'(z_1)|<1$?
+
+  (c) Show that all these $c$ belong to the Mandelbrot set.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.critical
+  capability: state
+  reason: Know that an attracting cycle attracts a zero of the derivative.
+- atom: ana.complex-dynamics.mandelbrot
+  capability: read
+  reason: Know the Mandelbrot set.
+exercises:
+- atom: ana.complex-dynamics.critical
+  capability: apply
+cue: named
+difficulty:
+- length

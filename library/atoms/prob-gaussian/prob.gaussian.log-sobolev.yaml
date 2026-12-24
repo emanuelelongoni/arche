@@ -1,0 +1,25 @@
+id: prob.gaussian.log-sobolev
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: The logarithmic Sobolev inequality
+gist: The entropy of the square of a function is at most twice the mean of its squared gradient, again in any number
+  of variables.
+body: |-
+  Let $Z$ be a standard Gaussian vector in $\mathbb R^n$, and let $f:\mathbb R^n\to\mathbb R$ have continuous first partial derivatives and $E(f(Z)^2)<\infty$. Put $0\ln0=0$. Then
+  $$E\bigl(f(Z)^2\ln f(Z)^2\bigr)-E\bigl(f(Z)^2\bigr)\ln E\bigl(f(Z)^2\bigr)\le2\,E\bigl(|\nabla f(Z)|^2\bigr).$$
+  The first mean exists as a number or as $\infty$, because $y\ln y\ge-\frac1e$ for $y\ge0$. The right side may be $\infty$. If it is finite, so is the left side.
+
+  For $f(x)=e^{\langle a,x\rangle/2}$ both sides are $\frac{|a|^2}2e^{|a|^2/2}$. So the constant $2$ is the best one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.poincare
+  capability: read
+  reason: Compare with the inequality for the variance.
+relations:
+- relation: illuminates
+  target: prob.gaussian.poincare
+  reason: It bounds a finer measure of the size of the changes of a function.

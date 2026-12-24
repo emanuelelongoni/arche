@@ -1,0 +1,42 @@
+{
+  "path": "library/evidence/replays/grp.permutations.false-sn-has-subgroups-of-every-order.sage.py",
+  "sha256": "1b593cec2c7f3c91971d80192780599b0e18caaf07fbed57f119cbd59ea3706d",
+  "exit": 0,
+  "output_lines": 24,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 /usr/local/bin/sage -python library/evidence/replays/grp.permutations.false-sn-has-subgroups-of-every-order.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.false-sn-has-subgroups-of-every-order",
+    "grp.permutations.false-sn-has-subgroups-of-every-order.witness",
+    "grp.permutations.eg-subgroup-orders-of-s5"
+  ],
+  "scope": "All subgroup orders for S_1 through S_4 against divisors of n!, and for S_5 against the divisors except 15, 30 and 40, with all counts by order, 156 subgroups and 19 classes. Checks all thirteen S_5 table constructions, the twenty affine maps under composition and inversion, the three cycles, index six, absence of a common fixed point, an odd element and absence of order 20 in A_5. The failure for every n at least 5 is tested only for n = 5, 6, 7, by subgroup conjugacy classes for all divisors m of n! with 2 < m < n and order n!/m.",
+  "output": [
+    "Sage 10.10",
+    "S_1: all divisors occur, [1]",
+    "S_2: all divisors occur, [1, 2]",
+    "S_3: all divisors occur, [1, 2, 3, 6]",
+    "S_4: all divisors occur, [1, 2, 3, 4, 6, 8, 12, 24]",
+    "S_5: 156 subgroups in 19 classes, counts by order {1: 1, 2: 25, 3: 10, 4: 35, 5: 6, 6: 30, 8: 15, 10: 6, 12: 15, 20: 6, 24: 5, 60: 1, 120: 1}",
+    "Affine maps: 400 compositions, 20 inverses and three cycle descriptions agree",
+    "S_5 table: subgroup of order 1, index 120",
+    "S_5 table: subgroup of order 2, index 60",
+    "S_5 table: subgroup of order 3, index 40",
+    "S_5 table: subgroup of order 4, index 30",
+    "S_5 table: subgroup of order 5, index 24",
+    "S_5 table: subgroup of order 6, index 20",
+    "S_5 table: subgroup of order 8, index 15",
+    "S_5 table: subgroup of order 10, index 12",
+    "S_5 table: subgroup of order 12, index 10",
+    "S_5 table: subgroup of order 20, index 6",
+    "S_5 table: subgroup of order 24, index 5",
+    "S_5 table: subgroup of order 60, index 2",
+    "S_5 table: subgroup of order 120, index 1",
+    "F has index 6, no common fixed point and an odd element. A_5 has no subgroup of order 20",
+    "S_5: 19 classes exclude index/order pairs {3: 40, 4: 30}",
+    "S_6: 56 classes exclude index/order pairs {3: 240, 4: 180, 5: 144}",
+    "S_7: 96 classes exclude index/order pairs {3: 1680, 4: 1260, 5: 1008, 6: 840}"
+  ]
+}

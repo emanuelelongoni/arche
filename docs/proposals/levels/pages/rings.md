@@ -277,7 +277,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 7. **How is an integer polynomial factored by hand?** *(tangent)* 8 atoms.
    - *Needs, traced:* [Do its values determine a polynomial?](#polynomial-choices) · [What can be divided when the coefficients form only a ring?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does division with remainder make every ideal principal?](#unique-factorisation) · [Why are principal ideal domains factorial?](#unique-factorisation)
 8. **How are repeated factors removed?** *(tangent)* 7 atoms.
-   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When do two polynomials share a root?](#polynomials) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [What is the characteristic?](#first-rings) · [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When do two polynomials share a root?](#polynomials)
 
 <a id="gaussian"></a>
 
@@ -362,7 +362,7 @@ An ideal as a place and a ring as the functions there.
 3. **How can algebra tell that a point is smooth?** 4 atoms.
    - *Needs, traced:* [What does Kähler's differential measure?](#dimension-ring) · [What does one equation do?](#dimension-ring) · [When do generators at one point generate?](#local) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian) · [Why are maximal ideals points?](#nullstellensatz) · [When is one element enough to generate an extension?](fields.md#separable)
 4. **What does Kähler's differential measure?** 7 atoms.
-   - *Needs, traced:* [What does the derivative detect?](fields.md#separable) · [When is one element enough to generate an extension?](fields.md#separable)
+   - *Needs, traced:* [When can two roots of an irreducible polynomial coincide?](fields.md#places-for-a-field) · [When is one element enough to generate an extension?](fields.md#separable)
 
 <a id="completion"></a>
 

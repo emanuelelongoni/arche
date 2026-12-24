@@ -1,0 +1,55 @@
+id: fld.embeddings.false-count.witness
+kind: witness
+cluster: fld-embeddings
+status: draft
+title: The p-th root of a variable
+gist: In characteristic p a p-th root is the only one, so an extension of degree p has a single embedding.
+body: |-
+  *The fields*
+
+  Let $p$ be a prime number, let $\mathbb F_p$ be the field with $p$ elements, let $K=\mathbb F_p(t)$ be the field of rational functions in $t$, and let $b$ be a root of $X^p-t$ in an extension of $K$. In characteristic $p$ we have $(x+y)^p=x^p+y^p$, because the other binomial coefficients are divisible by $p$. So
+  $$X^p-t=X^p-b^p=(X-b)^p.$$
+
+  *The degree*
+
+  The element $b$ is not in $K$. Otherwise $b=\frac fg$ with nonzero polynomials $f,g$, and $f^p=t\,g^p$. The degree on the left is a multiple of $p$, and the degree on the right is $1$ more than a multiple of $p$. The minimal polynomial $m$ of $b$ over $K$ divides $(X-b)^p$, so $m=(X-b)^k$ with $1\le k\le p$. Its coefficient at $X^{k-1}$ is $-kb$. If $k<p$, then $k\ne0$ in $K$ and $b$ would lie in $K$. So $k=p$, and $[K(b):K]=p$.
+
+  *The embeddings*
+
+  Let $\Omega=K(b)$. The only root of $m=(X-b)^p$ in $\Omega$ is $b$. So there is exactly one embedding $K(b)\to\Omega$ that fixes $K$, and not $p$. $\blacksquare$
+
+  *Where the argument breaks*
+
+  The number of embeddings is the number of different roots. That a polynomial of degree $n$ has $n$ roots is true only when they are counted with their multiplicity.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.embeddings.false-count
+requires:
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: The embeddings correspond to the different roots of the minimal polynomial.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: The minimal polynomial divides every polynomial that vanishes at $b$.
+- atom: ring.multiple.zero-example
+  capability: read
+  reason: The identity $(x+y)^p=x^p+y^p$ in characteristic $p$ is the reason.
+parts:
+- id: the-fields
+  title: The fields
+- id: the-degree
+  title: The degree
+- id: the-embeddings
+  title: The embeddings
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/FalseCount.lean
+  declaration: Arche.Lessons.First.W7Embeddings.FalseCount.refutation
+  scope: 'For every prime p and every b with b^p = t in an extension of 𝔽_p(t): the factorisation (X - b)^p, b not
+    in K by degrees, the minimal polynomial from its coefficient at X^(k-1), the degree p, and exactly one embedding
+    of K(b) into K(b) over K, although the minimal polynomial splits there; then the negation of the claim over
+    all fields in the lowest universe, from p = 2. The degree argument uses the degree of a rational function instead
+    of f^p = t g^p, and the closing remark on multiplicities is not formalised.'

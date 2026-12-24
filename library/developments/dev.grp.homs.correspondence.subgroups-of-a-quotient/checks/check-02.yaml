@@ -5,7 +5,7 @@ about:
 capability: apply
 form: table
 question: |-
-  Let $f : \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $x \mapsto 3x$ of the group of integers modulo $12$ under addition. Its kernel is $K = \lbrace 0, 4, 8 \rbrace$ and its image is $\lbrace 0, 3, 6, 9 \rbrace$. Use parts 1 and 2 of the statement, which in additive notation read $f^{-1}(f(X)) = X + K$ and $f(f^{-1}(Y)) = Y \cap \operatorname{im} f$, to count the elements of each set.
+  Let $f : \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $x \mapsto 3x$ of the group of integers modulo $12$ under addition. Its kernel is $K = \lbrace 0, 4, 8 \rbrace$ and its image is $\lbrace 0, 3, 6, 9 \rbrace$. In additive notation the two formulas read $f^{-1}(f(X)) = X + K$ and $f(f^{-1}(Y)) = Y \cap \operatorname{im} f$, to count the elements of each set.
 table:
   columns: ["Number of elements"]
   rows:
@@ -16,11 +16,11 @@ table:
   - label: "$f(f^{-1}(Y))$ for the subgroup $Y = \\lbrace 0, 2, 4, 6, 8, 10 \\rbrace$"
     answers: [2]
 explanation: |-
-  By part 1, $f^{-1}(f(\lbrace 1 \rbrace)) = 1 + K = \lbrace 1, 5, 9 \rbrace$, three elements: this is the fibre through $1$. Directly, $f(1) = 3$, and $3x = 3$ in $\mathbb{Z}/12$ exactly for $x = 1, 5, 9$.
+  First, $f^{-1}(f(\lbrace 1 \rbrace)) = 1 + K = \lbrace 1, 5, 9 \rbrace$, three elements: this is the fibre through $1$. Directly, $f(1) = 3$, and $3x = 3$ in $\mathbb{Z}/12$ exactly for $x = 1, 5, 9$.
 
-  By part 1 again, $f^{-1}(f(A)) = A + K$, the set of sums $a + k$: from $a = 0$ come $0, 4, 8$, and from $a = 6$ come $6, 10, 14 = 2$. So $A + K = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$, six elements. The round trip has not returned $A$; it has added the kernel, and by part 4 the result is the smallest subgroup containing $A$ and $K$.
+  In the same way, $f^{-1}(f(A)) = A + K$, the set of sums $a + k$: from $a = 0$ come $0, 4, 8$, and from $a = 6$ come $6, 10, 14 = 2$. So $A + K = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$, six elements. The round trip has not returned $A$; it has added the kernel, and the result is the smallest subgroup containing $A$ and $K$.
 
-  By part 2, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f = \lbrace 0, 2, 4, 6, 8, 10 \rbrace \cap \lbrace 0, 3, 6, 9 \rbrace = \lbrace 0, 6 \rbrace$, two elements. Directly, $3x$ is even modulo $12$ exactly when $x$ is even, so $f^{-1}(Y) = Y$, and $f(Y) = \lbrace 0, 6 \rbrace$. The round trip has cut $Y$ down to the image.
+  Last, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f = \lbrace 0, 2, 4, 6, 8, 10 \rbrace \cap \lbrace 0, 3, 6, 9 \rbrace = \lbrace 0, 6 \rbrace$, two elements. Directly, $3x$ is even modulo $12$ exactly when $x$ is even, so $f^{-1}(Y) = Y$, and $f(Y) = \lbrace 0, 6 \rbrace$. The round trip has cut $Y$ down to the image.
 lean:
   path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check02.lean
   declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check02.certificate

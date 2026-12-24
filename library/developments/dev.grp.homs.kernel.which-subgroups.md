@@ -36,38 +36,42 @@ Let $f \colon G \to H$ be a homomorphism. Its *kernel* $\ker f$ is the set of th
 Its *image* $\operatorname{im} f$ is the set of all values. It is a subgroup of $H$.
 :::
 
+Both hold because $f$ respects products and inverses. If $f(a) = e$ and $f(b) = e$, for example, then $f(ab) = e$ and $f(a^{-1}) = e$.
+
 ::check check-02
 
 What we did with $S_3$ can be done in every group. If $f(k) = e$, then
 
 $$f(gkg^{-1}) = f(g)\,e\,f(g)^{-1} = e .$$
 
-So with $k$ the kernel contains all its conjugates. This is what it means to be normal.
+So if $k$ lies in the kernel, so does every conjugate $gkg^{-1}$. In other words, the kernel is normal.
 
 ## All fibres from one
 
 Suppose that we know the kernel of $f$, and the value of $f$ at one element $a$. Where else does $f$ take this value?
 
-If $f(b) = f(a)$, then $f(a^{-1}b) = f(a)^{-1}f(b) = e$, and so $a^{-1}b$ lies in the kernel. This can be read backwards.
+The elements at which $f$ has one and the same value form a *fibre* of $f$. If $f(b) = f(a)$, then $f(a^{-1}b) = f(a)^{-1}f(b) = e$, and so $a^{-1}b$ lies in the kernel. This can be read backwards. And one may do the same on the other side, with $ba^{-1}$.
 
 :::atom grp.homs.fibres-of-homomorphism | The fibres of a homomorphism
 Let $f$ be a homomorphism with kernel $N$. Then
 
 $$f(a) = f(b) \quad\text{exactly when}\quad a^{-1}b \in N .$$
 
-So the elements that have the same value as $a$ [form the coset][^fibres] $aN$. It is also the coset $Na$.
+So the elements that have the same value as $a$ form the coset $aN$. It is also the coset $Na$.
 :::
+
+The sign has two fibres on $S_3$. One is the kernel $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and the other consists of the three swaps. It is the coset of $(1\,2)$, and also the coset of $(1\,3)$.
+
+::check check-03
+
+The kernel is only one of the fibres. But it knows all the others, for they are [its translates][^fibres]. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal.
 
 [^fibres]: ![fibres]
   The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the dark column.
 
-::check check-03
-
-The kernel is only one of the fibres. But it knows all the others, for they are its translates. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal.
-
 ::check check-04
 
-To see whether an arbitrary map is injective, one has to compare all values with each other. For a homomorphism one looks over a single point.
+To see whether an arbitrary map is injective, one has to compare all values with each other. For a homomorphism it is enough to look at the elements that go to $e$. If there is only one, every other fibre has only one element too.
 
 :::atom grp.homs.injective-iff-trivial-kernel | Injective homomorphisms
 A homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$.
@@ -85,10 +89,10 @@ Take the numbers $0, 1, 2$, and let the product of two of them be the larger one
 
 ## Every normal subgroup
 
-A kernel is normal. Now let $N$ be any normal subgroup of a group $G$. Is it the kernel of something? Somebody has to give us a group, and a homomorphism into it.
+A kernel is normal. Now let $N$ be any normal subgroup of a group $G$. Is it the kernel of something? We need a group, and a homomorphism into it, and all that we are given is $G$ and $N$.
 
 :::pause
-There is a group that has been made from $G$ and $N$ and nothing else. Which one is it, and which map goes from $G$ to it?
+Which group can be made from $G$ and $N$? And which map goes from $G$ to it?
 +++
 The quotient group $G/N$, and the map that sends $a$ to its coset $aN$. It is a homomorphism, since $abN = (aN)(bN)$: this is how cosets are multiplied. And $aN$ is the identity of $G/N$ exactly when $a$ lies in $N$.
 :::
@@ -109,7 +113,7 @@ So we have the answer.
 A subgroup of $G$ is normal exactly when it is the kernel of a homomorphism from $G$ to some group.
 :::
 
-Normal subgroups were found when we wanted to multiply cosets. Now they have turned up again, from a different question. This is a good sign for a definition.
+Normal subgroups are usually met when one tries to multiply cosets. Here they have turned up from a different question. When several questions lead to the same condition, it is a good sign that the condition deserves a name.
 
 :::atom grp.homs.false-every-subgroup-is-a-kernel | Not every subgroup
 *"Every subgroup of $G$ is the kernel of a homomorphism, namely of $a \mapsto aH$."*
@@ -121,23 +125,25 @@ With images it is quite different. [Every subgroup of $G$ is an image](/atom/grp
 
 ::check check-06
 
-The theorem can be used in both directions. If you want to show that a subgroup is normal, look for a homomorphism of which it is the kernel.
+If you want to show that a subgroup is normal, look for a homomorphism of which it is the kernel.
 
 :::atom grp.homs.eg-sign-on-s3 | Normal without a computation
 The subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of $S_3$ is the kernel of the sign. So it is normal, and we have not conjugated anything.
 :::
 
-The matrices with determinant $1$ are another example. They are the kernel of the determinant.
+In the group of invertible $n \times n$ matrices, those with determinant $1$ are another example. They are the kernel of the determinant.
 
 Finally, let us look at all the fibres of a map at once. Of a homomorphism we know that they are the cosets of a normal subgroup. If only the fibres are given, and not the group in which the values lie, can you tell whether a homomorphism could have made them?
 
 ::check check-09
 
+You can tell. It is so exactly when the fibres are the cosets of a normal subgroup, and then the group of cosets can serve as the group of values.
+
 ## What to take with you
 
-- Whatever happens to a homomorphism at some point can be carried to the identity and seen there.
-- To find all solutions of $f(x) = c$, find one, and multiply it by the kernel.
-- To show that a subgroup is normal, look for a homomorphism that sends exactly its elements to the identity.
+- If a homomorphism has the same value at two places, compare the two by $a^{-1}b$. The collision is then seen in the kernel.
+- To solve $f(x) = c$, find one solution, if there is any, and multiply it by the elements of the kernel. These are all.
+- To show that a subgroup is normal, try to see it as a kernel.
 
 ## Problems
 

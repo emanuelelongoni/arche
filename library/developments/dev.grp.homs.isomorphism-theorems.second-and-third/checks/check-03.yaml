@@ -5,7 +5,7 @@ about:
 capability: recognise
 form: choice
 question: |-
-  In each case $N$ is a normal subgroup of $G$ and $H$ is a subgroup. In $D_4$, $r$ is a rotation of order $4$ and $s$ a reflection, as in the opening example. Select every case in which $HN/N$ is isomorphic to $H$.
+  In each case $N$ is a normal subgroup of $G$ and $H$ is a subgroup. In $D_4$, $r$ is a rotation of order $4$ and $s$ a reflection. Select every case in which $HN/N$ is isomorphic to $H$.
 choice:
   multiple: true
   options:
@@ -16,9 +16,9 @@ choice:
   - '$G = \mathbb{Z}$, $H = 2\mathbb{Z}$, $N = 3\mathbb{Z}$'
   answer: [0, 2]
 explanation: |-
-  In the first and third cases $H \cap N = \lbrace e \rbrace$: the transposition $(1\,2)$ is not in $A_3$, and $s \ne r^2$. So $HN/N \cong H$ by part 2 of the statement on a subgroup that meets a normal subgroup trivially.
+  In the first and third cases $H \cap N = \lbrace e \rbrace$: the transposition $(1\,2)$ is not in $A_3$, and $s \ne r^2$. So nothing is lost, and $HN/N \cong H$.
 
-  In the other three cases the second isomorphism theorem gives $HN/N \cong H/(H \cap N)$, and the orders decide. In $C_4$, $H \cap N = \langle a^2 \rangle$ and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$; this is the witness. In $D_4$ with $H = \langle r \rangle$, $H \cap N = N$ and $HN/N$ has $2$ elements, while $H$ has $4$. In $\mathbb{Z}$, $H + N = \mathbb{Z}$ because $1 = 3 - 2$, so $(H + N)/N = \mathbb{Z}/3\mathbb{Z}$ has $3$ elements, while $H = 2\mathbb{Z}$ is infinite.
+  In the other three cases the second isomorphism theorem gives $HN/N \cong H/(H \cap N)$, and the orders decide. In $C_4$, $H \cap N = \langle a^2 \rangle$ and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$. In $D_4$ with $H = \langle r \rangle$, $H \cap N = N$ and $HN/N$ has $2$ elements, while $H$ has $4$. In $\mathbb{Z}$, $H + N = \mathbb{Z}$ because $1 = 3 - 2$, so $(H + N)/N = \mathbb{Z}/3\mathbb{Z}$ has $3$ elements, while $H = 2\mathbb{Z}$ is infinite.
 lean:
   path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check03.lean
   declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check03.certificate

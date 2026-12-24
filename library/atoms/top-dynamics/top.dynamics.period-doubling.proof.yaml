@@ -44,9 +44,6 @@ requires:
 - atom: ana.contract.implicit-function
   capability: apply
   reason: Solve for the fixed point, and then for the parameter as a function of the point of period two.
-- atom: ana.deriv.taylor
-  capability: apply
-  reason: Compare a function that has a second derivative at 0 with its quadratic part.
 parts:
 - id: idea
   title: The idea
@@ -101,3 +98,13 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/PeriodDoubling.lean
+  declaration: Arche.Lessons.IntervalAndLattices.PeriodDoubling.cert
+  scope: 'Parts (a), (b) and (c) for a function that is three times continuously differentiable near (0,0), with
+    one pair η, δ for (b) and (c), and the limits of both points for a → 0. The five steps are followed: the implicit
+    function theorem (from the certificate of ana.contract.implicit-function) with the higher derivatives one after
+    the other, the translation of the fixed point, the quotient k as an integral with differentiation under the
+    integral, the curve a = α(x), the count by monotony, and the derivative 1 + x k_x along the orbit. Two technical
+    differences: the translated function is first replaced by one that is smooth on the whole plane and agrees with
+    it near the origin, and α is multiplied by a constant so that its second derivative at 0 is 1.'

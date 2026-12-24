@@ -13,7 +13,7 @@ body: |-
 
   Let $\lambda_t$ be the smallest length of a vector of $\Lambda_t(x)$ different from $0$.
 
-  *Step 1.* The lattices $\Lambda_t(x)$, $t\ge0$, stay in a compact set if and only if there is $\delta>0$ with $\lambda_t\ge\delta$ for all $t\ge0$. If $t_k\ge0$, then no subsequence of $\Lambda_{t_k}(x)$ converges if and only if $\lambda_{t_k}\to0$. Both claims follow from [[geo.lattice.mahler]]. For the second one apply it to the sets of the members of subsequences: if $\lambda_{t_k}$ does not tend to $0$, there is a subsequence with a positive lower bound, and this one has a convergent subsequence. If a subsequence converges, the set of its members satisfies (a) of that theorem, so its $\lambda$ have a positive lower bound.
+  *Step 1.* The lattices $\Lambda_t(x)$, $t\ge0$, stay in a compact set if and only if there is $\delta>0$ with $\lambda_t\ge\delta$ for all $t\ge0$. If $t_k\ge0$, then no subsequence of $\Lambda_{t_k}(x)$ converges if and only if $\lambda_{t_k}\to0$. Both claims follow from [[geo.lattice.mahler]]. For the second one apply it to the sets of the members of subsequences: if $\lambda_{t_k}$ does not tend to $0$, there is a subsequence with a positive lower bound, and this one has a convergent subsequence. If a subsequence converges to a lattice, each sequence of its members has a subsequence that is constant or converges to the same lattice. So the set of its members satisfies (a) of that theorem, and its $\lambda$ have a positive lower bound.
 
   *Step 2.* If $|qx-p|\ge\frac\kappa q$ for all $q\ge1$ and $p$, then $\lambda_t\ge\min(1,\sqrt{2\kappa})$ for all $t\ge0$. A vector with $q=0$ has the length $e^t|p|\ge1$ for $p\ne0$. Let $q\ne0$. We may assume $q\ge1$, since a vector and its negative have the same length. The square of the length is
   $$e^{2t}(qx-p)^2+e^{-2t}q^2\ge2|q(qx-p)|\ge2\kappa.$$
@@ -82,3 +82,13 @@ hypotheses:
   - s2
   - s3
   note: For negative times the vector with q = 0 and p = 1 becomes short for every x.
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/Dani.lean
+  declaration: Arche.Lessons.IntervalAndLattices.Dani.cert
+  scope: 'Parts (a) and (b) for every real x, the covolume 1, and the description of Λ_t(x) as an image of Λ_0(x).
+    The five steps are followed: Mahler''s criterion for sequences of times, the inequality between the two means,
+    the balanced time with e^(2t) = q/u, rational numbers, and the connectedness of [t₀,∞) with primitive vectors.
+    In the first step, a convergent subsequence excludes λ → 0 by the lemma of step 4 of Mahler''s proof, not by
+    the set of its members. The examples of the statement are the theorems golden, liouville and returns of the
+    same file; irrationality of the golden ratio and Liouville''s estimate are Mathlib''s. The phrase "farther and
+    farther away" is formalised as: along some sequence of times tending to infinity no subsequence converges.'

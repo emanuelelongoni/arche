@@ -113,3 +113,16 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/EntropyPrinciple/VariationalPrinciple.lean
+  declaration: Arche.Lessons.EntropyPrinciple.VariationalPrinciple.cert
+  scope: 'The existence of an invariant measure, the equality of h(T) with the supremum, and parts (a) and (b),
+    for every continuous map of a nonempty compact metric space (on a type in the lowest universe). The topological
+    entropy is that of the certificate of top.dynamics.entropy; the entropy of a measure uses the observations and
+    names of the certificate of ana.ergodic.entropy with natural logarithms, and hmu_eq in Entropy.lean shows that
+    it is ln 2 times the entropy defined there. All six steps follow the prose: steps 1 to 3 are in UpperBound.lean,
+    step 4 (Alaoglu''s theorem from Mathlib, Riesz''s theorem, the functions max(0, 1 - r d(x,F))) in LimitMeasure.lean,
+    steps 5 and 6 in VariationalPrinciple.lean. Differences: the bound on H(ξ | η) is stated as H(ξ,η) ≤ H(η) +
+    μ(B_0) ln k; in step 5 the times left over are bounded by the first m and the last m times; in step 6 the null
+    boundaries are obtained from the set of points near which the observation is not constant. The remarks, that
+    the supremum need not be attained and that it is ln k for the full shift, are not formalised.'

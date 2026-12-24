@@ -22,7 +22,7 @@ body: |-
 
   *Step 4.* In part (b) the first statement implies the second. Let $\mu(A)>0$. For $x\in X$ let $S_x=\{i\in\mathbb N:T^ix\in A\}$, and let $f_N(x)=\frac1N|S_x\cap\{0,\ldots,N-1\}|=\frac1N\sum_{i<N}1_A(T^ix)$. As $T$ preserves $\mu$, we have $\int f_N\,d\mu=\mu(A)$. The functions $1-f_N$ are not negative. By [[ana.measure.fatou]]
   $$\int\liminf_N(1-f_N)\,d\mu\le1-\mu(A),\qquad\text{so}\qquad\int\limsup_Nf_N\,d\mu\ge\mu(A)>0.$$
-  So the set $E$ of the points $x$ with $\overline d(S_x)>0$ has positive measure. By the first statement, for each $x\in E$ there are $a\ge0$ and $n\ge1$ with $a,a+n,\ldots,a+kn\in S_x$, which means $T^ax\in A_n=A\cap T^{-n}A\cap\cdots\cap T^{-kn}A$. So $E$ is contained in the union of the countably many sets $T^{-a}A_n$. One of them has positive measure, and $\mu(A_n)=\mu(T^{-a}A_n)>0$. $\blacksquare$
+  So the set $E$ of the points $x$ with $\overline d(S_x)>0$, which is measurable because $\limsup_Nf_N$ is, has positive measure. By the first statement, for each $x\in E$ there are $a\ge0$ and $n\ge1$ with $a,a+n,\ldots,a+kn\in S_x$, which means $T^ax\in A_n=A\cap T^{-n}A\cap\cdots\cap T^{-kn}A$. So $E$ is contained in the union of the countably many sets $T^{-a}A_n$. One of them has positive measure, and $\mu(A_n)=\mu(T^{-a}A_n)>0$. $\blacksquare$
 
   *Remarks*
 
@@ -75,3 +75,12 @@ hypotheses:
 - hypothesis: T preserves the measure
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/Correspondence.lean
+  declaration: Arche.Lessons.IntervalAndLattices.Correspondence.cert
+  scope: Part (a) for every set of natural numbers and part (b) for every k ≥ 1, with the systems of (b) on types
+    in the lowest universe. The proof uses the shift on sequences of zeros and ones, the invariant mean along a
+    subsequence (from the certificate of ana.ergodic.invariant-mean), Riesz's theorem and Fatou's lemma from Mathlib,
+    and the countable cover of the set of points with positive upper density. In step 4 it shows directly that this
+    set does not have outer measure 0, so its measurability is not needed. The remarks that (a) has in general no
+    equality and that k = 1 is easy are not formalised.

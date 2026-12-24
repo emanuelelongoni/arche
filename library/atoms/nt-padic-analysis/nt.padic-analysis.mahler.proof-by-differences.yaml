@@ -28,6 +28,10 @@ source:
   original: true
 references: []
 proves: nt.padic-analysis.mahler
+requires:
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Find one shift by a power of $p$ that changes the function only a little at all places.
 compares:
 - nt.padic-analysis.mahler.proof
 parts:
@@ -37,7 +41,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $s\ge1$ and let $p^t$ be such that $|f(x+p^t)-f(x)|\le p^{-s}$ for all $x$.
+  output: Let $s\ge1$ and let $p^t$ be such that $|f(x+p^t)-f(x)|\le p^{-s}$ for all $x$. Then $|a_{n+p^t}|\le\max\bigl(\frac1p\max_{0<j<p^t}|a_{n+j}|,p^{-s}\bigr)$
+    for all $n\ge0$.
   title: A recursion
 - id: s2
   output: We have $a_n\to0$.

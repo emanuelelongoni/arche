@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-quantum
 status: draft
 title: Cauchy–Schwarz for a state
-gist: A state defines an inner product on operators, and the commutator is twice an imaginary part.
+gist: A state defines a form on operators that behaves like an inner product, and the mean of the commutator is 2i
+  times an imaginary part.
 body: |-
   *The idea*
 
@@ -19,6 +20,13 @@ source:
   original: true
 references: []
 proves: ana.quantum.uncertainty
+requires:
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Split the state into two equal factors, so that the form becomes the usual inner product of two matrices.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the inner product of the two matrices, applied to the absolute values of their entries.
 parts:
 - id: idea
   title: The idea

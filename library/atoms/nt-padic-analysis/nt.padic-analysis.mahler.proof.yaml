@@ -22,6 +22,13 @@ source:
   original: true
 references: []
 proves: nt.padic-analysis.mahler
+requires:
+- atom: nt.padic-analysis.sums
+  capability: apply
+  reason: Collect the coefficients of each binomial function from all the corrections.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: See that a continuous function to a finite field depends only on finitely many digits.
 parts:
 - id: idea
   title: The idea
@@ -39,6 +46,7 @@ steps:
   output: The representation exists.
   title: Approximation in steps
   after:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/PadicAnalysis/Mahler.lean

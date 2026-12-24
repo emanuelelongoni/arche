@@ -24,6 +24,9 @@ source:
 references: []
 proves: nt.padic-analysis.logarithm
 requires:
+- atom: x.nt.padic.exponential
+  capability: apply
+  reason: Count how often $p$ divides $n!$ to bound the terms of both series.
 - atom: nt.padic-analysis.sums
   capability: apply
   reason: Insert one series into another one.
@@ -44,6 +47,8 @@ steps:
 - id: s3
   output: Part (a) holds.
   title: Products
+  after:
+  - s1
 - id: s4
   output: Part (c) holds.
   title: Zeros

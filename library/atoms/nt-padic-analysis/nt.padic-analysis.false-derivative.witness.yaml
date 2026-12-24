@@ -11,13 +11,16 @@ body: |-
 
   *What is true*
 
-  If $f$ is given by a power series and has the derivative $0$, it is constant, because $na_n=0$ implies $a_n=0$. The mean value theorem has no analogue for differentiable functions here, because there is no point between two others.
+  If $f$ is given on $\mathbb Z_p$ by a power series $\sum a_nx^n$ and has the derivative $0$, it is constant. Its derivative is $\sum na_nx^{n-1}$, because $(x+h)^n-x^n-nhx^{n-1}$ is divisible by $h^2$ for $x,h\in\mathbb Z_p$. By [[nt.padic-analysis.strassmann]] all $na_n$ are $0$, so $a_n=0$ for $n\ge1$. The mean value theorem has no analogue for differentiable functions here, because there is no point between two others.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 refutes: nt.padic-analysis.false-derivative
 requires:
+- atom: nt.padic-analysis.strassmann
+  capability: apply
+  reason: Conclude that a power series whose derivative is zero everywhere has no coefficients after the first one.
 - atom: nt.padic-analysis.false-derivative
   capability: read
   reason: Test the claim on a function given by digits.

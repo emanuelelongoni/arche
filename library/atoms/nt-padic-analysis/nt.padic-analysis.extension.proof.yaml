@@ -25,6 +25,12 @@ source:
 references: []
 proves: nt.padic-analysis.extension
 requires:
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Find an idempotent different from $0$ and $1$ in $S/pS$ if there are two prime ideals.
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: Give $S$ a finite basis over $\mathbb Z_p$, so that the lifted idempotents converge.
 - atom: ring.valuations.extension
   capability: apply
   reason: Describe the integral closure.
@@ -47,10 +53,12 @@ steps:
   title: Uniqueness
   after:
   - s1
+  - s2
 - id: s4
   output: The formula holds.
   title: The formula
   after:
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/PadicAnalysis/Extension.lean

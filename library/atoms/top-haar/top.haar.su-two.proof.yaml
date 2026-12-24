@@ -23,6 +23,15 @@ source:
 references: []
 proves: top.haar.su-two
 requires:
+- atom: top.haar.mean
+  capability: apply
+  reason: Recognise the mean over the sphere as the invariant mean of the group.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: See that a linear map that preserves lengths preserves the measure on the sphere.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Conjugate a matrix of the group to a diagonal one.
 - atom: ana.lebesgue.polar
   capability: apply
   reason: Integrate over the unit sphere.

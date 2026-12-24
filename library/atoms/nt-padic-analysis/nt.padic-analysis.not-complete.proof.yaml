@@ -4,7 +4,7 @@ cluster: nt-padic-analysis
 status: draft
 title: Elements of bounded degree
 gist: By Baire's theorem in a complete algebraic closure some ball would contain only elements of bounded degree,
-  but every ball contains elements of all degrees.
+  but every ball contains elements of arbitrarily large degree.
 body: |-
   *The idea*
 
@@ -25,6 +25,9 @@ source:
 references: []
 proves: nt.padic-analysis.not-complete
 requires:
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Choose a convergent subsequence of the polynomials of bounded degree.
 - atom: ana.fourier.baire
   capability: apply
   reason: Conclude that some closed set in a countable union contains a ball.
@@ -45,6 +48,8 @@ steps:
 - id: s2
   output: No $A_n$ contains a ball.
   title: No ball inside
+  after:
+  - s1
 lean:
   path: lean/Arche/Lessons/PadicAnalysis/NotComplete.lean
   declaration: Arche.Lessons.PadicAnalysis.NotComplete.notComplete

@@ -29,6 +29,9 @@ source:
 references: []
 proves: nt.padic-analysis.von-staudt
 requires:
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: Compute the sum of the powers modulo $p$, and choose a number $c$ whose powers give all nonzero remainders.
 - atom: ana.gamma.bernoulli
   capability: apply
   reason: Use the formula for sums of powers.
@@ -57,6 +60,7 @@ steps:
   output: Part (c) holds.
   title: Kummer's congruences
   after:
+  - s1
   - s3
 lean:
   path: lean/Arche/Lessons/PadicAnalysis/VonStaudt.lean

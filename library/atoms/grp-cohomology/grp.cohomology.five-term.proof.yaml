@@ -1,0 +1,70 @@
+id: grp.cohomology.five-term.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Extend a cocycle as far as it goes
+gist: A cocycle on the normal subgroup is extended to a function on the group; the failure to be a cocycle lives
+  on the quotient.
+body: |-
+  *The idea*
+
+  Write $dF(g,h)=F(g)+gF(h)-F(gh)$. Call a function $F:G\to A$ *adapted* if $F(ng)=F(n)+nF(g)$ and $F(gn)=F(g)+gF(n)$ for all $n\in N$ and $g\in G$. This says that $dF(g,h)=0$ if $g$ or $h$ lies in $N$. Then $F|_N$ is a cocycle, and $F(1)=0$. All cocycles on $G$ are adapted.
+
+  *The argument*
+
+  *Step 1.* If $F$ is adapted, then $dF$ depends only on the cosets of its arguments and has values in $A^N$, so it is a cocycle on $Q$ with values in $A^N$. We have
+  $$dF(g,hn)=F(g)+gF(h)+ghF(n)-F(gh)-ghF(n)=dF(g,h).$$
+  For $n\in N$ put $n_1=h^{-1}nh\in N$, so $nh=hn_1$. From $F(nh)=F(hn_1)$ we get $F(n)+nF(h)=F(h)+hF(n_1)$. So
+  $$dF(gn,h)=F(g)+g\bigl(F(n)+nF(h)\bigr)-F(ghn_1)=F(g)+gF(h)+ghF(n_1)-F(gh)-ghF(n_1)=dF(g,h).$$
+  Moreover $dF(ng,h)=F(n)+nF(g)+ngF(h)-F(n)-nF(gh)=n\,dF(g,h)$. Since $ng=g(g^{-1}ng)$, the left side is also $dF(g,h)$. So $dF(g,h)\in A^N$. Finally $d(dF)=0$.
+
+  *Step 2.* Let $f:N\to A$ be a cocycle. Its class is fixed by $Q$ if and only if $f$ has an adapted extension $F$. Suppose $F$ is adapted with $F|_N=f$. For $g\in G$ and $n\in N$ put $n_1=g^{-1}ng$. Then $F(ng)=F(gn_1)$ gives $gf(n_1)=f(n)+nF(g)-F(g)$. So $g*f$ and $f$ differ by the coboundary of $F(g)$.
+
+  Conversely let the class be fixed. Choose a set $S$ of representatives of the cosets with $1\in S$. For $s\in S$ choose $a_s\in A$ with $s f(s^{-1}ns)=f(n)+na_s-a_s$ for all $n\in N$, and $a_1=0$. Put $F(ns)=f(n)+na_s$. Then $F|_N=f$, and $F(n'\cdot ns)=f(n')+n'f(n)+n'na_s=F(n')+n'F(ns)$. For $g=ms$ with $m\in N$ and $n\in N$ let $n'=sns^{-1}$. Then $gn=mn's$ and
+  $$F(gn)=f(m)+m\bigl(f(n')+n'a_s\bigr)=f(m)+m\bigl(sf(n)+a_s\bigr)=F(g)+gF(n),$$
+  where the choice of $a_s$ was used for the element $n'$ in the place of $n$.
+
+  *Step 3.* The transgression is a well defined homomorphism $H^1(N,A)^Q\to H^2(Q,A^N)$. Let $F$ and $F'$ be adapted extensions of $f$. Then $D=F-F'$ is adapted and $D|_N=0$. So $D(ng)=nD(g)$ and $D(gn)=D(g)$. Hence $D(g)=D(g\cdot g^{-1}ng)=D(ng)=nD(g)$, so $D$ is a function on $Q$ with values in $A^N$, and $dF-dF'=dD$ is a coboundary on $Q$. If $f$ is replaced by $f+da$ with $a\in A$, then $F+da$ is an adapted extension with the same coboundary. Sums of adapted extensions are adapted extensions of sums.
+
+  *Step 4.* The sequence is exact at $H^1(Q,A^N)$ and at $H^1(G,A)$. By Step 2 the restriction of a cocycle on $G$ has a class that is fixed by $Q$. Let $D:Q\to A^N$ be a cocycle that becomes a coboundary on $G$: $D(g)=ga-a$ for some $a\in A$. For $g\in N$ this is $D(1)=0$, so $a\in A^N$, and $D$ is a coboundary on $Q$. If $F$ is a cocycle on $G$ with $F|_N=da$, then $F-da$ is a cocycle on $G$ that is $0$ on $N$. As in Step 3 it is a function on $Q$ with values in $A^N$. So the class of $F$ is inflated. Conversely an inflated cocycle has the value $D(1)=0$ on $N$.
+
+  *Step 5.* The sequence is exact at $H^1(N,A)^Q$. If $f$ is the restriction of a cocycle $F$ on $G$, then $F$ is an adapted extension with $dF=0$. Conversely let $F$ be an adapted extension of $f$ with $dF=dD$ for some $D:Q\to A^N$. Then $D(1)=dD(1,1)=dF(1,1)=0$. So $F-D$ is a cocycle on $G$ whose restriction to $N$ is $f$.
+
+  *Step 6.* The sequence is exact at $H^2(Q,A^N)$. The inflation of $\text{tg}[f]=[dF]$ is a coboundary on $G$ by construction. Conversely let $c$ be a cocycle on $Q$ of degree $2$ with values in $A^N$ whose inflation is $dF$ for some $F:G\to A$. From $dc=0$ we get $c(1,h)=c(1,1)$ and $c(g,1)=g\,c(1,1)$. After subtracting from $c$ the coboundary of the constant function $c(1,1)$ on $Q$, and changing $F$ by the same constant, we may assume $c(1,h)=0=c(g,1)$. So $dF(g,h)=0$ if $g$ or $h$ lies in $N$. This says that $F$ is adapted. So $f=F|_N$ is a cocycle, its class is fixed by $Q$ by Step 2, and $\text{tg}[f]=[c]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: grp.cohomology.five-term
+requires:
+- atom: grp.cohomology.cochains
+  capability: apply
+  reason: All steps compute with cochains of degree at most two and with the rule dd = 0.
+- atom: grp.cohomology.complex
+  capability: apply
+  reason: It says that the coboundary of a coboundary is zero, so dF is a cocycle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $F$ is adapted, then $dF$ depends only on the cosets of its arguments and has values in $A^N$, so it
+    is a cocycle on $Q$ with values in $A^N$.
+- id: s2
+  output: Let $f:N\to A$ be a cocycle.
+- id: s3
+  output: The transgression is a well defined homomorphism $H^1(N,A)^Q\to H^2(Q,A^N)$.
+- id: s4
+  output: The sequence is exact at $H^1(Q,A^N)$ and at $H^1(G,A)$.
+- id: s5
+  output: The sequence is exact at $H^1(N,A)^Q$.
+- id: s6
+  output: The sequence is exact at $H^2(Q,A^N)$.
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,53 @@
+id: mod.homological.balance.proof-by-two-filtrations
+kind: proof
+cluster: mod-homological
+status: draft
+title: One double complex, read twice
+gist: The tensor product of two resolutions knows both answers; the two filtrations bring them out.
+body: |-
+  *The idea*
+
+  Resolve both modules and form all products $P_i\otimes Q_j$. Read along one direction the resolution of $N$ collapses to $N$, read along the other the resolution of $M$ collapses to $M$. The total complex is the same.
+
+  *The argument*
+
+  *Step 1.* Let $P_\bullet\to M$ and $Q_\bullet\to N$ be projective resolutions, and let $C^{-i,-j}=P_i\otimes Q_j$ with the maps $d'=\partial\otimes1$ and $d''=(-1)^i\,1\otimes\partial$; this is a double complex with finite diagonals. We have $d'd''+d''d'=0$, because the sign of $d''$ changes when $i$ goes to $i-1$. For $n\ge0$ only the $n+1$ pairs with $i+j=n$ occur in the total degree $-n$.
+
+  *Step 2.* $H^{-n}(\operatorname{Tot})\cong\operatorname{Tor}_n(M,N)$ and $H^{-n}(\operatorname{Tot})\cong\operatorname{Tor}_n(N,M)$. The module $P_i$ is projective, so it is flat. Hence $\cdots\to P_i\otimes Q_1\to P_i\otimes Q_0\to P_i\otimes N\to0$ is exact. The columns have cohomology only in the degree $0$, and there it is $P_i\otimes N$. By part (d) of [[mod.spectral.double]] the cohomology of the total complex is that of $P_\bullet\otimes N$, which is $\operatorname{Tor}_n(M,N)$. The conditions on a double complex are symmetric in the two directions, so the same argument for the rows gives the homology of $M\otimes Q_\bullet$. As $R$ is commutative, $M\otimes Q_\bullet\cong Q_\bullet\otimes M$, and its homology is $\operatorname{Tor}_n(N,M)$. $\blacksquare$
+
+  *Remarks*
+
+  The spectral sequences here have only one row that is not zero, so nothing remains to be computed after the first page. This is the usual way in which a double complex proves that two constructions agree.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: mod.homological.balance
+requires:
+- atom: mod.spectral.double
+  capability: apply
+  reason: Part (d) replaces the total complex by the cokernels of its columns or of its rows.
+- atom: mod.exact.flat
+  capability: apply
+  reason: Projective modules are flat, so tensoring with them keeps a resolution exact.
+- atom: mod.homological.resolution
+  capability: read
+  reason: It defines Tor by a resolution of the first module.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $P_\bullet\to M$ and $Q_\bullet\to N$ be projective resolutions, and let $C^{-i,-j}=P_i\otimes Q_j$
+    with the maps $d'=\partial\otimes1$ and $d''=(-1)^i\,1\otimes\partial$; this is a double complex with finite
+    diagonals.
+- id: s2
+  output: $H^{-n}(\operatorname{Tot})\cong\operatorname{Tor}_n(M,N)$ and $H^{-n}(\operatorname{Tot})\cong\operatorname{Tor}_n(N,M)$.
+hypotheses:
+- hypothesis: $R$ is commutative
+  used_in:
+  - s2

@@ -1,0 +1,64 @@
+id: mod.spectral.convergence.proof
+kind: proof
+cluster: mod-spectral
+status: draft
+title: Compute with representatives
+gist: Every assertion is a computation of a kernel and an image among the submodules of elements whose boundary
+  lies deep.
+body: |-
+  *The idea*
+
+  Leave out the second index, which is fixed by the total degree. Write $Z_r^p=\{x\in F^p:dx\in F^{p+r}\}$, also for $r=-1$, where $Z_{-1}^p=F^p$. Then $Z_r^p\cap F^{p+1}=Z_{r-1}^{p+1}$ for $r\ge0$. The page is $E_r^p=Z_r^p/B_r^p$ with $B_r^p=Z_{r-1}^{p+1}+dZ_{r-1}^{p-r+1}$. For $r=0$ this formula reads $F^p/(F^{p+1}+dF^{p+1})=F^p/F^{p+1}$, as it should.
+
+  *The argument*
+
+  *Step 1.* $d_r:E_r^p\to E_r^{p+r}$ is well defined and $d_rd_r=0$. If $x\in Z_r^p$, then $dx\in F^{p+r}$ and $d(dx)=0$, so $dx\in Z_r^{p+r}$. If $x\in B_r^p$, then $x=y+dz$ with $y\in Z_{r-1}^{p+1}$, and $dx=dy\in dZ_{r-1}^{p+1}$. This is the second summand of $B_r^{p+r}$. So classes go to classes, and $d_rd_r$ is induced by $dd=0$.
+
+  *Step 2.* The kernel of $d_r$ at $E_r^p$ is $(Z_{r+1}^p+Z_{r-1}^{p+1}+dZ_{r-1}^{p-r+1})/B_r^p=(Z_{r+1}^p+B_r^p)/B_r^p$. Let $x\in Z_r^p$ with $dx\in B_r^{p+r}$, so $dx=y+dz$ with $y\in Z_{r-1}^{p+r+1}$ and $z\in Z_{r-1}^{p+1}$. Then $d(x-z)=y\in F^{p+r+1}$ and $x-z\in F^p$. So $x-z\in Z_{r+1}^p$, and $x\in Z_{r+1}^p+Z_{r-1}^{p+1}$. Conversely, for $x\in Z_{r+1}^p$ we have $dx\in F^{p+r+1}$ and $ddx=0$, so $dx\in Z_{r-1}^{p+r+1}\subseteq B_r^{p+r}$.
+
+  *Step 3.* The homology of $E_r$ at $p$ is $E_{r+1}^p$. The image of $d_r$ at $E_r^p$ is $(dZ_r^{p-r}+B_r^p)/B_r^p$. Since $Z_{r-1}^{p-r+1}\subseteq Z_r^{p-r}$, we have $dZ_r^{p-r}+B_r^p=Z_{r-1}^{p+1}+dZ_r^{p-r}$. So the homology is
+  $$\frac{Z_{r+1}^p+Z_{r-1}^{p+1}+dZ_r^{p-r}}{Z_{r-1}^{p+1}+dZ_r^{p-r}}\cong\frac{Z_{r+1}^p}{Z_{r+1}^p\cap(Z_{r-1}^{p+1}+dZ_r^{p-r})}.$$
+  As $dZ_r^{p-r}\subseteq Z_{r+1}^p$, the intersection is $(Z_{r+1}^p\cap Z_{r-1}^{p+1})+dZ_r^{p-r}$. Finally $Z_{r+1}^p\cap Z_{r-1}^{p+1}=\{x\in F^{p+1}:dx\in F^{p+r+1}\}=Z_r^{p+1}$. So the denominator is $B_{r+1}^p$. With Step 1 this proves (a).
+
+  *Step 4.* $E_1^p\cong H(F^p/F^{p+1})$. The page $E_0^p=F^p/F^{p+1}$ carries the differential that $d$ induces on the quotient complex. By Step 3 its homology is $E_1^p$. This is (b).
+
+  *Step 5.* For a bounded filtration the pages at a fixed place become constant with the value $F^pH/F^{p+1}H$. Fix the total degree $n$. For large $r$ we have $F^{p+r}C^{n+1}=0$, so $Z_r^p$ is the module $Z^p$ of the cycles in $F^pC^n$. In the same way $Z_{r-1}^{p+1}=Z^{p+1}$. Also $F^{p-r+1}C^{n-1}=C^{n-1}$ for large $r$, so $dZ_{r-1}^{p-r+1}=dC^{n-1}\cap F^p$. Hence
+  $$E_r^p=\frac{Z^p}{Z^{p+1}+(dC^{n-1}\cap F^p)}.$$
+  The map $Z^p\to F^pH^n/F^{p+1}H^n$ that takes a cycle to its class is surjective. A cycle $x$ is in its kernel if $x=y+dc$ with $y\in Z^{p+1}$. Then $dc=x-y\in F^p$. So the kernel is the denominator, and (c) follows.
+
+  *Step 6.* An isomorphism of one page gives an isomorphism of the homology. If $f$ is an isomorphism on $E_r$, it is one on the homology of $E_r$, which is $E_{r+1}$, and so on all later pages. The isomorphisms of Steps 3 and 5 are induced by the identity on representatives, so $f$ respects them. So $f$ induces isomorphisms $F^pH^n(C)/F^{p+1}H^n(C)\to F^pH^n(C')/F^{p+1}H^n(C')$ for all $p$. For large $p$ both $F^pH^n$ are $0$. By [[mod.exact.five]], applied to $0\to F^{p+1}H^n\to F^pH^n\to F^pH^n/F^{p+1}H^n\to0$, the map is an isomorphism on $F^pH^n$ if it is one on $F^{p+1}H^n$. After finitely many steps $F^pH^n$ is all of $H^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: mod.spectral.convergence
+requires:
+- atom: mod.spectral.sequence
+  capability: apply
+  reason: The proof works with the submodules that define the pages.
+- atom: mod.exact.five
+  capability: apply
+  reason: It climbs from the quotients of a filtration to the whole module.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $d_r:E_r^p\to E_r^{p+r}$ is well defined and $d_rd_r=0$.
+- id: s2
+  output: The kernel of $d_r$ at $E_r^p$ is $(Z_{r+1}^p+Z_{r-1}^{p+1}+dZ_{r-1}^{p-r+1})/B_r^p=(Z_{r+1}^p+B_r^p)/B_r^p$.
+- id: s3
+  output: The homology of $E_r$ at $p$ is $E_{r+1}^p$.
+- id: s4
+  output: $E_1^p\cong H(F^p/F^{p+1})$.
+- id: s5
+  output: For a bounded filtration the pages at a fixed place become constant with the value $F^pH/F^{p+1}H$.
+- id: s6
+  output: An isomorphism of one page gives an isomorphism of the homology.
+hypotheses:
+- hypothesis: The filtration is bounded
+  used_in:
+  - s5
+  - s6

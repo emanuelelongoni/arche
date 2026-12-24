@@ -1,0 +1,74 @@
+id: mod.homological.acyclic.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Shift the degree
+gist: Cut the resolution into short exact sequences; each of them lowers the degree by one.
+body: |-
+  *The idea*
+
+  An exact resolution is glued from short exact sequences $0\to Z^n\to J^n\to Z^{n+1}\to0$. The long sequence of the derived functors turns each of them into an isomorphism between the degree $k$ at $Z^{n+1}$ and the degree $k+1$ at $Z^n$. After finitely many steps the degree is $1$, and there everything can be seen directly.
+
+  *The argument*
+
+  *Step 1.* A short exact sequence $0\to A\to B\to C\to0$ gives a long exact sequence $0\to FA\to FB\to FC\to R^1F(A)\to R^1F(B)\to R^1F(C)\to R^2F(A)\to\cdots$. Choose monomorphisms $A\to I$ and $C\to K$ into injective objects. The first one extends to $B\to I$, and together with $B\to C\to K$ this gives a morphism $B\to I\oplus K$. It is a monomorphism, and with $A\to I$ and $C\to K$ it forms a morphism from the given sequence to $0\to I\to I\oplus K\to K\to0$. By [[cat.abelian.snake]] the cokernels again form a short exact sequence. Repeating this, we get injective resolutions $I^\bullet$ of $A$, $K^\bullet$ of $C$ and one of $B$ with the terms $I^n\oplus K^n$, in an exact sequence of complexes that splits in each degree. An additive functor respects split sequences. So $0\to FI^\bullet\to F(I^\bullet\oplus K^\bullet)\to FK^\bullet\to0$ is exact in each degree, and its long exact sequence is the assertion.
+
+  *Step 2.* Let $Z^0=A$ and let $Z^n$ be the image of $J^{n-1}\to J^n$ for $n\ge1$. For $k\ge1$ and $n\ge0$ we have $R^kF(Z^{n+1})\cong R^{k+1}F(Z^n)$, and $R^1F(Z^n)$ is the cokernel of $FJ^n\to FZ^{n+1}$. Since the resolution is exact, $Z^n$ is the kernel of $J^n\to J^{n+1}$, and $0\to Z^n\to J^n\to Z^{n+1}\to0$ is exact. In the long sequence of Step 1 the terms $R^kF(J^n)$ with $k\ge1$ are $0$. This gives both assertions.
+
+  *Step 3.* $H^n(FJ^\bullet)\cong R^1F(Z^{n-1})$ for $n\ge1$, and $H^0(FJ^\bullet)\cong FA$. As $F$ is left exact and $0\to Z^n\to J^n\to J^{n+1}$ is exact, $FZ^n$ is the kernel of $FJ^n\to FJ^{n+1}$. For $n=0$ this is the second assertion. For $n\ge1$ the map $FJ^{n-1}\to FJ^n$ is $FJ^{n-1}\to FZ^n$ followed by the monomorphism $FZ^n\to FJ^n$. So $H^n(FJ^\bullet)$ is the cokernel of $FJ^{n-1}\to FZ^n$, which is $R^1F(Z^{n-1})$ by Step 2.
+
+  *Step 4.* $R^nF(A)\cong H^n(FJ^\bullet)$ for all $n\ge0$. For $n=0$ both are $FA$. For $n\ge1$ Step 2 gives $R^nF(Z^0)\cong R^{n-1}F(Z^1)\cong\cdots\cong R^1F(Z^{n-1})$, and Step 3 finishes the proof.
+
+  *Step 5.* A flat resolution of $M$ computes $\operatorname{Tor}_n(M,N)$. The functor $M\mapsto M\otimes N$ is right exact, and the argument with all arrows reversed applies to it. By the long exact sequence and [[mod.homological.flat]] a flat module $J$ has $\operatorname{Tor}_1(J,N)=0$ for all $N$. Choose $0\to N'\to P\to N\to0$ with a free $P$. Then $\operatorname{Tor}_{n+1}(J,N)\cong\operatorname{Tor}_n(J,N')$ for $n\ge1$, so all higher ones vanish too. Hence flat modules are acyclic for this functor. $\blacksquare$
+
+  *Remarks*
+
+  That $R^nF(A)$ does not depend on the injective resolution is the case in which all $J^n$ are injective: Step 1 can be carried out with chosen resolutions, and Steps 2 to 4 compare any other one with them. The isomorphism is built from connecting maps, and other authors change its sign by $(-1)^{n(n+1)/2}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: mod.homological.acyclic
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: A short exact sequence of complexes gives the long sequence of the derived functors.
+- atom: cat.abelian.injectives
+  capability: apply
+  reason: Sequences that begin with an injective object split, and maps into injective objects extend.
+- atom: cat.abelian.snake
+  capability: apply
+  reason: It carries the long exact sequence over to an abelian category and gives exactness of the row of cokernels.
+- atom: mod.homological.flat
+  capability: apply
+  reason: It says that flat modules have no higher Tor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A short exact sequence $0\to A\to B\to C\to0$ gives a long exact sequence $0\to FA\to FB\to FC\to R^1F(A)\to
+    R^1F(B)\to R^1F(C)\to R^2F(A)\to\cdots$.
+- id: s2
+  output: Let $Z^0=A$ and let $Z^n$ be the image of $J^{n-1}\to J^n$ for $n\ge1$.
+- id: s3
+  output: $H^n(FJ^\bullet)\cong R^1F(Z^{n-1})$ for $n\ge1$, and $H^0(FJ^\bullet)\cong FA$.
+- id: s4
+  output: $R^nF(A)\cong H^n(FJ^\bullet)$ for all $n\ge0$.
+- id: s5
+  output: A flat resolution of $M$ computes $\operatorname{Tor}_n(M,N)$.
+hypotheses:
+- hypothesis: $\mathcal A$ has enough injectives
+  used_in:
+  - s1
+- hypothesis: $F$ is left exact
+  used_in:
+  - s2
+  - s3
+- hypothesis: The $J^n$ are $F$-acyclic
+  used_in:
+  - s2

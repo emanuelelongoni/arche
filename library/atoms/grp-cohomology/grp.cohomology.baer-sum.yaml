@@ -1,0 +1,31 @@
+id: grp.cohomology.baer-sum
+kind: statement
+cluster: grp-cohomology
+status: draft
+title: Adding two extensions of a group by the same module
+gist: Two extensions with the same module are added by going to the pairs over the quotient and gluing the two copies
+  of the kernel along the sum.
+body: |-
+  Let $Q$ be a group and $A$ a $Q$-module, written additively. Consider extensions $1\to A\xrightarrow{i}E\xrightarrow{p}Q\to1$ that induce the given action: $e\,i(a)\,e^{-1}=i(p(e)\cdot a)$. Two of them are equivalent if there is an isomorphism of the middle groups that respects $i$ and $p$. For two extensions $E$ and $E'$ let
+  $$E\times_QE'=\{(e,e')\in E\times E':p(e)=p'(e')\},\qquad D=\{(i(a),i'(-a)):a\in A\},\qquad E+E'=(E\times_QE')/D.$$
+
+  (a) $D$ is a normal subgroup of $E\times_QE'$. With $a\mapsto[(i(a),1)]=[(1,i'(a))]$ and $[(e,e')]\mapsto p(e)$ the group $E+E'$ is an extension of the same kind.
+
+  (b) If $f$ and $f'$ are the factor sets of $E$ and $E'$ for normalised sections $s$ and $s'$, then $x\mapsto[(s(x),s'(x))]$ is a normalised section of $E+E'$ with the factor set $f+f'$.
+
+  (c) So the bijection between the classes of extensions and $H^2(Q,A)$ takes $E+E'$ to the sum of the two classes.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: It fixes normalised cocycles and the group they form modulo coboundaries.
+- atom: grp.extensions.group-from-cocycle
+  capability: read
+  reason: Each class of cocycles belongs to an extension, and this is the bijection in the statement.
+relations:
+- relation: same-idea-as
+  target: mod.homological.baer-sum
+  reason: The same subgroup of pairs and the same quotient add extensions of modules.

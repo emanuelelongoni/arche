@@ -1,0 +1,47 @@
+id: grp.cohomology.baer-sum.proof
+kind: proof
+cluster: grp-cohomology
+status: draft
+title: Multiply two sections side by side
+gist: In the group of pairs the two factor sets stand side by side, and the quotient adds them.
+body: |-
+  *The argument*
+
+  *Step 1.* $D$ is a normal subgroup of $E\times_QE'$. Since $A$ is commutative, $a\mapsto(i(a),i'(-a))$ is a homomorphism, so $D$ is a subgroup. Let $(e,e')$ be a pair over $x\in Q$. Conjugation by it sends $(i(a),i'(-a))$ to $(i(x\cdot a),i'(x\cdot(-a)))=(i(b),i'(-b))$ with $b=x\cdot a$. Here both actions of $x$ must be the same.
+
+  *Step 2.* $E+E'$ is an extension of $Q$ by $A$ with the given action. The projection $(e,e')\mapsto p(e)$ is surjective, its kernel is $i(A)\times i'(A)$, and it is trivial on $D$. The map $i(A)\times i'(A)\to A$, $(i(a),i'(b))\mapsto a+b$ is a homomorphism because $A$ is commutative. It is surjective with the kernel $D$. So the kernel of $E+E'\to Q$ is identified with $A$, where $a$ corresponds to $[(i(a),1)]=[(1,i'(a))]$. Conjugation by $[(e,e')]$ acts on it by $p(e)$.
+
+  *Step 3.* The factor set of the section $t(x)=[(s(x),s'(x))]$ is $f+f'$. By definition $s(x)s(y)=i(f(x,y))s(xy)$ and $s'(x)s'(y)=i'(f'(x,y))s'(xy)$. So
+  $$t(x)t(y)=[(i(f(x,y)),i'(f'(x,y)))]\,t(xy),$$
+  and the first factor is the element $f(x,y)+f'(x,y)$ of $A$ by Step 2. Also $t(1)=1$.
+
+  *Step 4.* The class of $E+E'$ is the sum of the classes. The class of an extension is the class of the factor set of any normalised section, and equivalent extensions have the same class. By Step 3 the class of $E+E'$ is $[f+f']=[f]+[f']$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: grp.cohomology.baer-sum
+requires:
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: It gives the correspondence between classes of cocycles and extensions that part (c) uses.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $D$ is a normal subgroup of $E\times_QE'$.
+- id: s2
+  output: $E+E'$ is an extension of $Q$ by $A$ with the given action.
+- id: s3
+  output: The factor set of the section $t(x)=[(s(x),s'(x))]$ is $f+f'$.
+- id: s4
+  output: The class of $E+E'$ is the sum of the classes.
+hypotheses:
+- hypothesis: $A$ is commutative
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both extensions induce the same action of $Q$ on $A$
+  used_in:
+  - s1

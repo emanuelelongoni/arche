@@ -1,0 +1,40 @@
+id: cat.abelian.chasing.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: Close the diagram under kernels and cokernels
+gist: Countably many rounds of adding kernels, cokernels and sums give a small abelian category around the diagram.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $S$ lies in a full subcategory $\mathcal A_0$ whose objects form a set and which is abelian with an exact inclusion. Let $S_0=S\cup\{0\}$. If the set $S_k$ is given, let $S_{k+1}$ consist of $S_k$, one kernel and one cokernel for each morphism between objects of $S_k$, and one direct sum for each two objects of $S_k$. As the morphisms between two objects form a set, $S_{k+1}$ is a set. Let $\mathcal A_0$ be the full subcategory on the union of all $S_k$. A morphism between two of its objects lies between objects of one $S_k$. So its kernel and cokernel in $\mathcal A$ belong to $\mathcal A_0$, and they have the same property there, because the subcategory is full. The same holds for sums. A morphism that is a monomorphism in $\mathcal A_0$ has the kernel $0$, so it is one in $\mathcal A$ and is a kernel of its cokernel. The dual holds too. So $\mathcal A_0$ is abelian, and kernels, cokernels and exact sequences are the same in $\mathcal A_0$ and $\mathcal A$.
+
+  *Step 2.* A statement as in (b) holds in $\mathcal A$ if it holds for modules. Let $S$ be the finite set of the objects of the diagram, take $\mathcal A_0$ from Step 1 and a full, faithful and exact $F:\mathcal A_0\to R\text{-}\mathrm{Mod}$ from [[cat.abelian.freyd-mitchell]]. The hypotheses hold for the image of the diagram, since $F$ is an exact functor. So the conclusion holds there. If parts of the image commute, they commute in $\mathcal A_0$, because $F$ is faithful. If $FA\to FB\to FC$ is exact, let $K$ be the kernel of $B\to C$ and $I$ the image of $A\to B$. The composition $A\to C$ is $0$ because $F$ is faithful, so $I\subseteq K$, and $F(K/I)=FK/FI=0$. As $F$ is faithful, the identity of $K/I$ is $0$, so $K=I$. If the conclusion gives a linear map $FX\to FY$ between objects of the diagram, it is $F(u)$ for a morphism $u:X\to Y$, because $F$ is full, and $u$ has the required properties by what was just shown. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.abelian.chasing
+requires:
+- atom: cat.abelian.freyd-mitchell
+  capability: apply
+  reason: It embeds the small category that the first step constructs.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: It says that exactness is a matter of kernels and cokernels.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $S$ lies in a full subcategory $\mathcal A_0$ whose objects form a set and which is abelian with
+    an exact inclusion.
+- id: s2
+  output: A statement as in (b) holds in $\mathcal A$ if it holds for modules.
+hypotheses:
+- hypothesis: The objects of $S$ form a set
+  used_in:
+  - s1
+- hypothesis: The statement concerns a finite diagram
+  used_in:
+  - s2

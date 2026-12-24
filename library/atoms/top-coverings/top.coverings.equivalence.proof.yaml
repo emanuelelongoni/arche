@@ -1,0 +1,90 @@
+id: top.coverings.equivalence.proof
+kind: proof
+cluster: top-coverings
+status: draft
+title: Carrying points along paths
+gist: A map of coverings is known everywhere once it is known on one fibre, because every point can be carried to
+  that fibre along a path.
+body: |-
+  *The idea*
+
+  Every point of $E$ can be joined to the fibre over $x$ by a lifted path. A morphism respects lifted paths. So it is determined by what it does on the fibre, and an equivariant map of the fibres can be spread over $E$ along the same paths.
+
+  *The argument*
+
+  *Step 1.* The space $X$ has a cover by path connected open sets $U$ over which every covering of $X$ is trivial at once. By the hypotheses each point has a path connected open neighbourhood $U$ such that every loop in $U$ is homotopic in $X$ to a constant loop. Let $p:E\to X$ be any covering, $u\in U$ and $e\in p^{-1}(u)$. The inclusion $U\to X$ induces the trivial map on fundamental groups, and $U$ is path connected and locally path connected. By [[top.coverings.criterion]] there is exactly one continuous $s_e:U\to E$ with $p s_e=\mathrm{id}_U$ and $s_e(u)=e$. The set $s_e(U)$ is open, since $p$ is a local homeomorphism and $s_e$ is a continuous section of it. For $e\neq e'$ the sets $s_e(U)$ and $s_{e'}(U)$ are disjoint, because sections that agree at one point agree everywhere. Every point of $p^{-1}(U)$ lies in some $s_e(U)$: lift a path in $U$ from its image to $u$. So the sets $s_e(U)$ are sheets over $U$.
+
+  *Step 2.* $\Phi$ is a functor and it is faithful. If $f$ is a morphism and $\widetilde\gamma$ is a lift of a path $\gamma$ to $E$, then $f\widetilde\gamma$ is a lift of $\gamma$ to $E'$. So $f(e\cdot[\gamma])=f(e)\cdot[\gamma]$ for loops at $x$. Let $f$ and $f'$ be two morphisms $E\to E'$ that agree on $p^{-1}(x)$, and let $e\in E$. Choose a path from $p(e)$ to $x$ and lift it to a path $\beta$ in $E$ that begins at $e$. It ends in $p^{-1}(x)$. So $f\beta$ and $f'\beta$ are lifts of one path with the same end. They are equal, and $f(e)=f'(e)$.
+
+  *Step 3.* $\Phi$ is full: each equivariant map $\varphi:p^{-1}(x)\to p'^{-1}(x)$ is the restriction of a morphism $f$. For a point $e_0$ over $x$ and a path $\alpha$ in $X$ that begins at $x$ write $e_0\cdot\alpha$ for the end of the lift of $\alpha$ from $e_0$. Let $e\in E$. As in Step 2 there are $e_0\in p^{-1}(x)$ and a path $\alpha$ from $x$ to $p(e)$ with $e_0\cdot\alpha=e$. Put $f(e)=\varphi(e_0)\cdot\alpha$.
+
+  This does not depend on the choice. If also $e_1\cdot\alpha'=e$, let $g$ be the class of the loop that runs along $\alpha$ and then back along $\alpha'$. Then $e_1=e_0\cdot g$, so $\varphi(e_1)=\varphi(e_0)\cdot g$, and $\varphi(e_1)\cdot\alpha'=\varphi(e_0)\cdot\alpha$, since going back and forth along $\alpha'$ changes nothing. With constant $\alpha$ we see that $f=\varphi$ on the fibre, and $p'f=p$.
+
+  The map $f$ is continuous. Let $U$ be as in Step 1 with $p(e)\in U$, let $V$ be the sheet over $U$ that contains $e$ and $V'$ the one that contains $f(e)$. For $e'\in V$ choose a path in $U$ from $p(e)$ to $p(e')$. Its lift from $e$ stays in $V$ and ends at $e'$, and its lift from $f(e)$ stays in $V'$. So $f(e')$ is the point of $V'$ over $p(e')$. On $V$ the map $f$ is $p$ followed by the inverse of $p':V'\to U$, which is continuous.
+
+  *Step 4.* Every set $S$ with an action of $G$ is isomorphic to $\Phi(p)$ for some covering $p$. Choose one point $s_i$ in each orbit of $S$, and let $H_i$ be its stabiliser. By [[top.coverings.classification]] there are coverings $p_i:E_i\to X$ with path connected $E_i$ and points $e_i$ over $x$ with $(p_i)_*\pi_1(E_i,e_i)=H_i$. By [[top.coverings.fibre-action]] the group $G$ acts transitively on $p_i^{-1}(x)$, and $H_i$ is the stabiliser of $e_i$. So $e_ig\mapsto s_ig$ is an isomorphism from this fibre to the orbit of $s_i$. Let $E$ be the disjoint union of the $E_i$, with the map $p$ given by the $p_i$. By Step 1 the same sets $U$ are evenly covered for all $i$. So $p$ is a covering, also if there are infinitely many orbits, and its fibre is isomorphic to $S$. For $S=\varnothing$ it is the empty covering.
+
+  *Step 5.* The functor $\Phi$ is an equivalence, and (b) and (c) hold. It is full, faithful and essentially surjective, which gives (a) by [[cat.adjunction.equivalence]]. If $E$ is path connected and not empty, the action on the fibre is transitive. Conversely, let the action be transitive and the fibre not empty. Every point of $E$ is joined to the fibre by a path, and two points $e_0$ and $e_0g$ of the fibre are joined by the lift of a loop in $g$. So $E$ is path connected. The number of sheets is the number of elements of the fibre. For the universal covering all stabilisers are trivial, and a transitive action with trivial stabilisers is isomorphic to $G$ with multiplication from the right. A full and faithful functor gives a bijection between the automorphisms of $p$ and those of $\Phi(p)$, and it respects composition. This is (c). $\blacksquare$
+
+  *Remarks*
+
+  The hypothesis that small loops contract in $X$ is used twice: for one cover that serves all coverings, and for the existence of a covering to each subgroup. Without it the functor is still faithful.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.coverings.equivalence
+requires:
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Two lifts of a path that agree at one time are equal, which makes a morphism determined by its values
+    on the fibre.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Paths can be lifted from any point of a covering.
+- atom: top.coverings.criterion
+  capability: apply
+  reason: It gives sections of a covering over small open sets.
+- atom: top.coverings.classification
+  capability: apply
+  reason: It supplies a covering for each stabiliser.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: The stabilisers of the points of a fibre are the images of the fundamental groups.
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: A full, faithful and essentially surjective functor is an equivalence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The space $X$ has a cover by path connected open sets $U$ over which every covering of $X$ is trivial
+    at once.
+- id: s2
+  output: $\Phi$ is a functor and it is faithful.
+- id: s3
+  output: '$\Phi$ is full: each equivariant map $\varphi:p^{-1}(x)\to p''^{-1}(x)$ is the restriction of a morphism
+    $f$.'
+- id: s4
+  output: Every set $S$ with an action of $G$ is isomorphic to $\Phi(p)$ for some covering $p$.
+- id: s5
+  output: The functor $\Phi$ is an equivalence, and (b) and (c) hold.
+hypotheses:
+- hypothesis: $X$ is path connected
+  used_in:
+  - s2
+  - s3
+- hypothesis: $X$ is locally path connected
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $X$ is semilocally simply connected
+  used_in:
+  - s1
+  - s4

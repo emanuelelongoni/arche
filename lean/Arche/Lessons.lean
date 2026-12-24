@@ -2153,3 +2153,4 @@ import Arche.Lessons.Induction.NormalDegree
 import Arche.Lessons.Induction.Real
 import Arche.Lessons.Induction.Recognise
 import Arche.Lessons.Induction.Splitting
+import Arche.Lessons.Index.K1

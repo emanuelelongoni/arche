@@ -1,0 +1,47 @@
+id: x.comb.genfun.change.solution
+kind: solution
+cluster: comb-genfun
+status: draft
+title: A pair of sequences or one sequence
+gist: Heaps give a product of two geometric series, and rows give one geometric series with two terms inside.
+body: |-
+  *The answer*
+
+  (a) There are $\lfloor\frac n2\rfloor+1$ ways, where $\lfloor x\rfloor$ is the largest whole number that is at most $x$, and the series is $\frac1{(1-X)(1-X^2)}$. (b) There are $F_{n+1}$ ways, where $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$ for $n\ge1$, and the series is $\frac1{1-X-X^2}$.
+
+  *The argument*
+
+  *Step 1.* The numbers in (a) are $\lfloor\frac n2\rfloor+1$ with the series $\frac1{(1-X)(1-X^2)}$. The number $j$ of coins of $2$ cents can be $0,1,\ldots,\lfloor\frac n2\rfloor$, and it determines the number of the other coins. The payments with coins of $1$ cent alone are the sequences of an object of size $1$ and have the series $\frac1{1-X}$. Those with coins of $2$ cents alone have the series $\frac1{1-X^2}$. A heap is a pair of both.
+
+  *Step 2.* The numbers in (b) are $F_{n+1}$ with the series $\frac1{1-X-X^2}$. A row is a finite sequence of objects from a class with one object of size $1$ and one of size $2$. The series of this class is $X+X^2$, so [[comb.genfun.operations]] gives $\frac1{1-X-X^2}$. A row of coins with the total $n$ is a tiling of a strip of length $n$ with tiles of length $1$ and $2$. By [[comb.count.fibonacci]] there are $F_{n+1}$ of these. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.genfun.change
+requires:
+- atom: comb.genfun.operations
+  capability: apply
+  reason: It translates pairs and sequences into products and inverses.
+- atom: comb.count.fibonacci
+  capability: apply
+  reason: Rows of coins are tilings of a strip.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers in (a) are $\lfloor\frac n2\rfloor+1$ with the series $\frac1{(1-X)(1-X^2)}$.
+  title: Heaps
+- id: s2
+  output: The numbers in (b) are $F_{n+1}$ with the series $\frac1{1-X-X^2}$.
+  title: Rows
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Change.lean
+  declaration: Arche.Lessons.First.W9Series.Change.change
+  scope: For every n ≥ 0 both counts, ⌊n/2⌋+1 for heaps (pairs of numbers of coins) and F_{n+1} for rows (lists
+    of the numbers 1 and 2 with sum n), and both series identities in ℤ[[X]], written as product with the denominator
+    equal to 1. The series come from the theorem on pairs and sequences; rows are matched with the tilings counted
+    in comb.count.fibonacci by an explicit bijection, laid from the right end of the strip.

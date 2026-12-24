@@ -1,0 +1,25 @@
+id: ana.near.absolute-series
+kind: statement
+cluster: ana-near
+status: draft
+title: Completeness as a statement about sums
+gist: A normed space is complete exactly when every series whose lengths have a finite sum converges.
+body: |-
+  Let $V$ be a normed space. A series $\sum v_n$ of vectors $v_1,v_2,\ldots\in V$ *converges* to $s\in V$ if its partial sums $v_1+\cdots+v_n$ converge to $s$. It *converges absolutely* if $\sum\|v_n\|$ converges. The following are equivalent.
+
+  (a) $V$ is complete.
+
+  (b) Every absolutely convergent series in $V$ converges.
+
+  If $\sum v_n$ converges absolutely and converges to $s$, then $\|s\|\le\sum\|v_n\|$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: The terms are vectors with a length.
+- atom: ana.series.sum
+  capability: read
+  reason: Partial sums and absolute convergence for numbers.

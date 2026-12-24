@@ -1,0 +1,38 @@
+id: ring.points.kernels
+kind: statement
+cluster: ring-points
+status: draft
+title: Prime ideals are what maps to fields send to zero
+gist: An ideal of a commutative ring is prime when it is the kernel of a map to a field, and maximal when such a
+  map can be chosen surjective.
+body: |-
+  Let $R$ be a commutative ring with $1$.
+
+  (a) An ideal of $R$ is prime if and only if it is the kernel of a ring homomorphism from $R$ to a field.
+
+  (b) An ideal of $R$ is maximal if and only if it is the kernel of a surjective ring homomorphism from $R$ to a field.
+
+  (c) $R$ is a domain if and only if it is isomorphic to a subring of a field. A subring here contains the $1$ of the field.
+
+  (d) Let $f:R\to K$ and $g:R\to L$ be surjective homomorphisms to fields. They have the same kernel if and only if there is an isomorphism $\theta:K\to L$ with $g=\theta\circ f$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: state
+  reason: Know prime ideals.
+- atom: ring.maximal.definition
+  capability: state
+  reason: Know maximal ideals.
+- atom: ring.forced.kernel
+  capability: state
+  reason: The kernel of a ring homomorphism is an ideal.
+relations:
+- relation: generalises
+  target: ring.spec.field-kernel
+  reason: There one direction of part (a) is shown.
+- relation: illuminates
+  target: ring.fractions.field
+  reason: Fractions are what makes a domain a part of a field.

@@ -1,163 +1,141 @@
-title: Nearness without distance
-question: What is a space when there is no distance?
+title: Near and complete
+question: What does it mean to be near?
 answer: >-
-  A set together with a rule, subject to a few conditions, that says which sets lie all around a point. The rule can be given by open sets, by neighbourhoods, or by the points that a set touches, and each of the
-  three determines the other two. A few sets, a base, often suffice to describe all open sets. Two spaces are the same if their points can be matched so that the open sets match. On a finite set
-  a topology is nothing but a way to compare points.
+  It means that a distance is small, and a distance is any function of two points that obeys three laws. From these laws alone one gets limits, continuous maps, and sequences that settle among their own members. A
+  distance on vectors that does not change under shifts and grows in proportion comes from a length. Whether a settling sequence has a limit depends on the space. If limits are missing, they can be added, in essentially one way.
 belongs: >-
-  A reading belongs if it says in another way what a topology is, or when two spaces are the same. Why one keeps the open sets of a distance at all is the subject of *Open sets*, which comes first.
-  New spaces made from old ones, and convergence beyond sequences, have inquiries of their own.
+  A reading belongs if it speaks about distances and norms and uses neither derivatives nor integrals in its theorems. What remains when only the open sets are kept is asked in *Open sets*, and what complete spaces do for
+  equations in *Repeating a step*.
 readings:
-  - id: what-surrounds-a-point
-    question: Which sets lie all around a point?
+  - id: what-distances-say
+    question: What can be said with distances alone?
     role: spine
     answer: >-
-      The neighbourhoods of the point, that is, the sets that contain an open set around it. Four rules describe them, and any families with these rules come from exactly one topology. The fourth
-      rule says that a neighbourhood of a point is also a neighbourhood of all points close enough to it. For a distance it follows from the triangle inequality. With neighbourhoods one can ask for continuity at a single point.
+      Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different
+      promises, and each is what one kind of argument needs.
     opening: >-
-      On an endless strip of pixels call a set a neighbourhood of a pixel if it contains this pixel and the two next to it. A near point of a near point need not be near, and by many small steps one gets everywhere. No topology has these neighbourhoods. Which rule is broken?
+      Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The
+      three laws of a distance hold here too.
     able:
-      - decide whether a set is a neighbourhood of a given point
-      - recover the open sets from the neighbourhoods, and find the rule that fails for a given notion of nearness
-      - prove that two distances give the same open sets by fitting balls into balls
-      - decide at which points a function is continuous
-    needs:
-      opens/what-open-sets-keep: What a topology and a continuous map are, and how a distance gives open sets.
-    atoms: [top.nearness.axioms, top.nearness.metric-topology, top.nearness.at-a-point]
+      - check that a given function of two points is a distance
+      - prove that limits are unique and that convergent sequences are Cauchy sequences, in any metric space
+      - tell a continuous, a uniformly continuous and a Lipschitz map apart, and test the first two with sequences
+      - decide whether two distances on a set have the same limits
+    atoms: [ana.near.limits, ana.near.sequences, ana.near.same-limits]
     shows:
-      terms: [top.limits.continuity, top.base.metric, top.nearness.neighbourhood]
-      proofs: [top.nearness.axioms.proof, top.nearness.metric-topology.proof, top.nearness.at-a-point.proof]
-      examples: [top.nearness.eg-one-point]
-      refutes: [top.nearness.false-three-axioms]
+      terms: [top.base.metric, top.baire.sequences, top.baire.complete, ana.near.maps]
+      proofs: [ana.near.limits.proof, ana.near.sequences.proof, ana.near.same-limits.proof]
+      examples: [ana.near.eg-powers-of-two]
+      refutes: [ana.near.false-cauchy-kept, ana.near.false-lipschitz]
     leads:
-      sheaves/what-sheaf: What a function does near a point, on some neighbourhood or other, is called its germ there.
-      infinite-galois/why-topology-needed: On a group of field automorphisms the neighbourhoods of the identity are given by finite extensions. By shifting them one obtains all others.
-      opens/what-replaces-sequences-when-sequences: The neighbourhoods of a point form a filter, by the first three rules.
+      nearness/what-lengths-say: Some distances come from a length of vectors.
+      opens/what-open-sets-keep: Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
+      hasse/what-p-adic-number: The distance of the opening, for any prime in the place of 2, leads to new numbers.
     note: >-
-      Say in the margin what a union and an intersection of a family are. The proof of the axioms has one idea, the set of points of which $N$ is a neighbourhood. Draw it as a blob with a smaller open blob inside. The picture for the opening is a
-      strip of integers in which each one sees its two neighbours. In the example eg-one-point the irrational numbers are used, and that they lie in every interval is quoted from ana.line.dense.
+      What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
+      largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
+      from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
 
-  - id: what-a-set-touches
-    question: Which points does a set touch?
+  - id: what-lengths-say
+    question: When does a distance come from a length?
     role: spine
     answer: >-
-      The points of which every neighbourhood meets the set. Together they form its closure, the smallest closed set around it. Four rules for this operation describe the topology again, and a map is continuous exactly if it
-      preserves touching. Closure respects the union of two sets, but not intersections and not infinite unions.
+      When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension
+      all lengths give the same limits, and in the space of continuous functions they do not.
     opening: >-
-      Add to a set all points that it touches, then take the complement, then add again all points that it touches, and so on. How many different sets can one get? One expects that a complicated set gives infinitely many. The answer is that there are never more than fourteen.
+      Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent.
+      Why can a star not occur as "everything within distance one"?
     able:
-      - find closure, interior and boundary of a set on the line and in a finite space
-      - pass from open sets to closures and back
-      - prove or refute a rule about closures and unions, intersections, balls
-      - show continuity by following the points that a set touches
+      - recognise the distances that come from a norm
+      - draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
+      - compare two norms by constants, and prove that constants exist in finite dimension
+      - find two norms on a space of functions that disagree about limits
     needs:
-      nearness/what-surrounds-a-point: The test for a point of the closure uses neighbourhoods.
+      nearness/what-distances-say: Distances, limits, and two distances with the same limits.
+      adding-scaling/laws-and-examples: Vector spaces, with functions as vectors.
+      basis/when-family-give-every-vector: Coordinates with respect to a basis.
     helps:
-      order-laws/what-every-closed-family-sets: Closure operators on the subsets of a set in general. A topology is one that also respects finite unions.
-    atoms: [top.nearness.touching, top.nearness.kuratowski, top.limits.closed-test, top.nearness.continuous-closure, top.nearness.fourteen]
+      affine/averages-need-no-origin: Points and shifts. A distance belongs to the points, and a length to the shifts.
+    atoms: [ana.near.norm-metric, ana.near.unit-ball, ana.near.finite-dimension]
     shows:
-      terms: [top.sep.closed-set, top.nearness.closure-interior, top.base.dense]
-      proofs: [top.nearness.touching.proof, top.nearness.kuratowski.proof, top.nearness.continuous-closure.proof, top.nearness.fourteen.proof]
-      examples: [top.nearness.eg-fourteen]
-      refutes: [top.nearness.false-intersection, top.nearness.false-infinite-union, top.nearness.false-closed-ball]
+      terms: [ana.near.norm, geo.affine.space]
+      proofs: [ana.near.norm-metric.proof, ana.near.unit-ball.proof, ana.near.finite-dimension.proof-by-compactness]
+      examples: [ana.near.eg-three-lengths]
+      refutes: [ana.near.false-one-nearness]
     leads:
-      modal/what-box-say-space: The interior behaves like the word "necessarily" in a logic. This is a theorem, [[logic.modal.topology]].
-      order-laws/what-every-closed-family-sets: The subgroup generated by a set is a closure too, but it does not respect unions. Both contain the set they start from, give nothing new when repeated and respect inclusion. The generated subgroup of the empty set is not empty, and unions are in general not respected.
-      spectrum/what-open-sets-mean: A topology on the prime ideals of a ring, in which a single point may touch many others.
+      nearness/what-is-complete: The limits of a space of functions depend on the norm, and with some norms they are missing.
+      nearest/how-shadow-vector-computed: If the length comes from an inner product, the nearest point can be calculated.
+      helly/what-few-points-decide: Convex sets in their own right.
     note: >-
-      Closure is one of the recurring ideas of the plan and is met here for the first time in this tree. The page needs one picture for all three words, a region with part of its rim. For the fourteen sets draw the seven sets of the example as seven bars under one line,
-      and let the reader find them before they are shown. The proof for the fourteen sets is a calculation with two letters. Say first that a point touches a set if every neighbourhood of the point meets the set, so that each point of a set touches it. Give one finite space, such as three points with the open sets $\varnothing,\{2\},\{1,2\},\{2,3\}$ and the whole, for a first drill. The problem x.top.nearness.boundary closes the page.
+      Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence,
+      [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be
+      quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem:
+      x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
 
-  - id: how-few-sets-suffice
-    question: How few open sets does one have to name?
+  - id: what-is-complete
+    question: What if points come closer and closer, and there is nothing where they should meet?
     role: spine
     answer: >-
-      A base is enough, that is, a family of open sets of which all open sets are unions. A family is a base of some topology if it covers the set and if inside the intersection of two members there is room for a member around each point. Any family at all generates a
-      topology once its finite intersections are added. Continuity needs to be tested on the generating sets only.
+      Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges.
+      Inside a complete space the complete subsets are the closed ones.
     opening: >-
-      Among the integers let the arithmetic progressions, infinite in both directions, play the part of the intervals. Then the numbers $1,2,6,24,120,\dots$ converge to $0$. No finite set except the empty one is open, and each progression is closed as well. From these two facts one can read that there are infinitely many primes.
+      Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is
+      nothing where they should meet.
     able:
-      - decide whether a family is a base of a topology, and compare the topologies of two bases
-      - find the coarsest topology in which given sets are open
-      - test continuity on a subbase
-      - find the limits of a sequence from a base
+      - decide for familiar spaces whether they are complete
+      - pass from Cauchy sequences to shrinking sets and to series, and back
+      - choose a subsequence with short steps, and turn it into a series
+      - prove in a second way that all norms on a space of finite dimension are equivalent, from the completeness of the scalars alone
+      - explain why completeness is not decided by the limits alone
     needs:
-      nearness/what-surrounds-a-point: Open sets of a distance, given by balls.
-      nearness/what-a-set-touches: Open and closed sets, which the proof on primes uses together.
-    atoms: [top.nearness.base-criterion, top.nearness.generated, nt.primes.infinite]
+      nearness/what-distances-say: Cauchy sequences.
+      nearness/what-lengths-say: Norms, and the space of continuous functions.
+      line-gaps/how-many-ways-can-one: The line is complete, said in several ways.
+    atoms: [ana.near.nested, ana.near.closed, ana.near.absolute-series, ana.near.finite-dimension]
     shows:
-      terms: [top.base.lists, top.infinity.tail]
-      proofs: [top.nearness.base-criterion.proof, top.nearness.generated.proof, nt.primes.infinite.proof-topology-on-the-integers]
-      examples: [top.nearness.eg-progressions]
-      refutes: [top.nearness.false-union-base]
+      terms: [top.baire.complete, ana.near.norm]
+      proofs: [ana.near.nested.proof, ana.near.closed.proof, ana.near.absolute-series.proof, ana.near.finite-dimension.proof-by-hyperplanes]
+      compares: [ana.near.finite-dimension.comparison]
+      examples: [ana.near.eg-missing-function]
+      refutes: [ana.near.false-nested, ana.near.false-same-limits]
     leads:
-      hasse/what-p-adic-number: If only the progressions whose step is a power of one prime $p$ are allowed, one gets the topology of the $p$-adic distance on the integers. The completion for this distance is the $p$-adic integers. The two topologies are built alike.
-      opens/what-countable-lists-buy: Bases that can be listed.
-      function-spaces/what-mean-for-family-maps: A topology on a set of maps is given by a subbase.
+      nearness/how-gaps-are-filled: If something is missing, one can try to add it.
+      contraction/why-has-contraction-fixed-point: Completeness gives an equation its solution.
+      baire/why-can-small-sets-not: A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
     note: >-
-      The second countability in top.base.lists is not needed here, only the word base. In Fürstenberg's proof the only topological step is that a finite union of closed sets is closed. The rest is that progressions are closed, that open sets are infinite or empty, and that every integer except $1$ and $-1$ has a prime divisor. That proof writes a progression as $a+d\mathbb Z$ and calls a set open if it contains a progression around each of its points. This is the topology with the base $P(a,n)$, and the page uses one notation and quotes [[top.limits.continuity]] for the axioms. Limits can be tested on the members of a base, since each open set around a point contains one. Say this in a line. The picture shows two
-      progressions as combs on the line and their common teeth. The problem x.top.nearness.bases-of-the-line closes the page.
+      Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the
+      comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
 
-  - id: when-spaces-are-the-same
-    question: When are two spaces the same?
+  - id: how-gaps-are-filled
+    question: Can what is missing be added?
     role: spine
     answer: >-
-      When there is a bijection that is continuous in both directions. For a continuous bijection it is enough that it carries open sets to open sets, or closed sets to closed sets. Continuity in one direction does not suffice. The homeomorphisms of a space to itself form a group, and its orbits
-      say which points look alike. Length and completeness belong to the distance and are lost.
+      Yes. Every metric space lies densely in a complete one, and any two such spaces correspond in exactly one way that fixes the given points. The completion is known by its maps. A uniformly continuous map into a complete space passes through it in one way.
+      Sums and multiples extend too, so a normed space becomes a Banach space.
     opening: >-
-      The whole real line fits into an interval, by the formula $\frac x{1+|x|}$, and nothing is torn. But the interval with its two ends is different from the line. In the line all points look alike, and in the interval with ends two of them are special.
+      Put the numbers $1,2,3,\ldots$ at the places $1,\frac12,\frac13,\ldots$ and measure distances there. The large numbers crowd together at a place where no number stands. Add one point there, and the space is complete. In what sense is this point forced?
     able:
-      - show that two given spaces are homeomorphic by giving both maps
-      - test a continuous bijection with open or closed sets
-      - name properties that a homeomorphism need not keep, and say why every property that is said with open sets alone is kept
-      - find the orbits of the group of homeomorphisms of a simple space
+      - build the completion from Cauchy sequences, and from functions
+      - extend a uniformly continuous map, and find a continuous one that does not extend
+      - prove that two completions are the same from what they do for maps
+      - carry the operations of a normed space over to its completion
     needs:
-      nearness/what-surrounds-a-point: Continuity, and distances with the same open sets.
+      nearness/what-is-complete: Complete spaces and their closed subsets.
+      nearness/what-distances-say: Uniformly continuous maps keep Cauchy sequences.
     helps:
-      homs/isomorphism: The same question for groups, where a bijective homomorphism always has an inverse homomorphism.
-      nearness/what-a-set-touches: Closed sets and continuity.
-    atoms: [top.nearness.homeomorphism-tests, top.nearness.squeeze]
+      uniqueness/product-by-its-arrows: Another thing known by the maps it receives or gives.
+      line-gaps/what-missing-between-fractions: The rational numbers are the oldest example.
+    atoms: [top.compact.completion, top.compact.extension, ana.near.completion-arrows, top.compact.completion-unique, ana.near.completion-normed]
     shows:
-      terms: [top.infinity.embedding, top.tube.closed-map, top.compact.sequential]
-      proofs: [top.nearness.homeomorphism-tests.proof, top.nearness.squeeze.proof]
-      examples: [top.compact.eg-circle]
-      refutes: [top.nearness.false-bijection]
+      terms: [top.base.dense]
+      proofs: [top.compact.completion.proof-by-cauchy-sequences, top.compact.completion.proof-by-distance-functions, top.compact.extension.proof, ana.near.completion-arrows.proof, ana.near.completion-normed.proof]
+      compares: [top.compact.completion.comparison]
+      refutes: [ana.near.false-extends]
     leads:
-      compact/what-can-added-space-make: From a compact space to a Hausdorff space a continuous bijection is always a homeomorphism.
-      connected/what-map-two-colours-detect: A property that open sets can see is a way to prove that two spaces are different.
-      coset-actions/every-transitive-action: A nonempty space in which all points look alike corresponds, as a set, to the group of its homeomorphisms modulo the stabiliser of a point.
+      hasse/what-p-adic-number: Complete the rational numbers for the distance at a prime.
+      free-forget/what-mean-free-on-something: By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
+      limit-integral/how-close-almost-everywhere-everywhere: The continuous functions with the integral as norm are completed there by functions one can describe.
     note: >-
-      Orbits of a group action are recalled in the margin. The word complete is the only one needed from top.compact.sequential. That the interval with its ends differs from the line is shown by the problem on moving points, one orbit against two. Leave out the paragraph on products in top.tube.closed-map and the one on homeomorphisms over $X$. The words compact and Hausdorff belong to the lead and not to the page. The interval $[0,1)$ and the circle carry the usual distances. The page should end with the plan for proving that two spaces are different, find a property that open sets can see. The example
-      top.compact.eg-circle mentions compactness, so show only its first paragraph. The picture for the opening is the line above the interval with the points $0,1,2,3$ joined to their images. The problem x.top.nearness.moving-points closes the page.
-
-  - id: what-is-a-finite-space
-    question: What is a topology on a finite set?
-    role: tangent
-    answer: >-
-      A preorder, that is, a relation $x\le y$ that is reflexive and transitive. The open sets are the sets that contain with a point all points above it, and the continuous maps are the monotone maps. On three points there are $29$ topologies. For infinite
-      spaces the preorder is still there, but it may be mere equality, and then it does not determine the topology.
-    opening: >-
-      How many topologies are there on three points? One can try to list all families of subsets that satisfy the rules. It is much easier to draw arrows between the points.
-    able:
-      - pass from a finite space to its preorder and back
-      - draw a finite space, and read closures and continuous maps from the drawing
-      - count the topologies on a small set
-      - say why the argument fails for the real line
-    needs:
-      nearness/what-surrounds-a-point: Open sets and neighbourhoods.
-      nearness/what-a-set-touches: That one point can touch another.
-    helps:
-      order-laws/what-every-closed-family-sets: Orders and preorders.
-    atoms: [top.nearness.preorders]
-    shows:
-      terms: [cat.examples.monotone-maps, top.sep.pairs]
-      proofs: [top.nearness.preorders.proof]
-      examples: [top.nearness.eg-three-points]
-      refutes: [top.nearness.false-specialisation]
-    leads:
-      opens/what-maps-two-points-say: The space with two points of which one is open is the preorder with $0\le1$.
-      modal/what-true-all-frames: A preorder is also what one needs to interpret one of the logics of necessity.
-      spectrum/what-seen-at-prime: For prime ideals this preorder is inclusion, read backwards.
-    note: >-
-      Two languages for one thing, with a theorem that translates in both directions. In the examples of monotone maps only the definition is needed. Recall classes of an equivalence relation, and say when an order is partial and when it is total. Write the preorder with one sign. The convention is that open sets go up. Some authors choose the opposite one. The picture shows the nine
-      shapes of a space with three points.
+      Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions
+      embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an
+      empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.

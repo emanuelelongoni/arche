@@ -2,9 +2,12 @@ id: lin.turn.families.proof
 kind: proof
 cluster: quarter-turn
 status: draft
-body: Read y = λx, then −x = λy. If x vanishes so does y. Substitute and cancel x to get λ² + 1
-  = 0. Conversely these equations work for (x, λx) whenever x ≠ 0 and λ is a root. Factor as (λ
-  − i)(λ + i) over ℂ.
+title: Two equations for the two coordinates
+gist: Putting one equation into the other leaves a quadratic equation for the eigenvalue.
+body: |-
+  *Step 1.* If $(x,y)\ne(0,0)$ and $J(x,y)=\lambda(x,y)$, then $y=\lambda x$, $x\ne0$ and $\lambda=i$ or $\lambda=-i$. The equation says $y=\lambda x$ and $-x=\lambda y$. If $x=0$, then $y=0$ too, which was excluded. Putting the first equation into the second gives $-x=\lambda^2x$. Cancel $x$ to get $\lambda^2+1=0$, that is, $(\lambda-i)(\lambda+i)=0$.
+
+  *Step 2.* If $\lambda^2+1=0$ and $x\ne0$, then $(x,\lambda x)$ is an eigenvector with the eigenvalue $\lambda$. It is not $0$, and $J(x,\lambda x)=(\lambda x,-x)=(\lambda x,\lambda^2x)=\lambda(x,\lambda x)$. $\blacksquare$
 source:
   path: library/sources/L.p175-178.turn.json
   part: families.proof
@@ -22,18 +25,13 @@ requires:
   capability: apply
   reason: Cancel the nonzero x in ℂ, then use i² = −1 and the zero product rule to find both roots.
 steps:
-- id: slots
-  output: Eliminate y and cancel the nonzero x. Substitute to prove the converse.
-- id: factor
-  output: Factor the same quadratic over ℂ.
-  after:
-  - slots
-- id: allComplex
-  output: Read off the complete criterion.
-  after:
-  - factor
+- id: s1
+  title: The two equations leave only two numbers
+  output: If $(x,y)\ne(0,0)$ and $J(x,y)=\lambda(x,y)$, then $y=\lambda x$, $x\ne0$ and $\lambda=i$ or $\lambda=-i$.
+- id: s2
+  title: Both numbers occur
+  output: If $\lambda^2+1=0$ and $x\ne0$, then $(x,\lambda x)$ is an eigenvector with the eigenvalue $\lambda$.
 lean:
   path: lean/Arche/Lessons/Linear/QuarterTurn.lean
   declaration: Arche.QuarterTurn.allComplex
-  scope: Both directions, arbitrary complex multiplier and column. The elimination lemma slots
-    works over any field.
+  scope: Both directions, arbitrary complex multiplier and column. The elimination lemma slots works over any field.

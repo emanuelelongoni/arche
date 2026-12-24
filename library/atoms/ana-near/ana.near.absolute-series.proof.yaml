@@ -1,0 +1,59 @@
+id: ana.near.absolute-series.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Take larger and larger steps
+gist: A Cauchy sequence has a subsequence whose steps are shorter than the powers of one half, and its members are
+  the partial sums of an absolutely convergent series.
+body: |-
+  *The idea*
+
+  A sequence is the sequence of the partial sums of its steps. If the steps are short enough, their lengths have a finite sum. A Cauchy sequence need not have short steps, but one can skip members until it has.
+
+  *The argument*
+
+  *Step 1.* If $V$ is complete, every absolutely convergent series $\sum v_n$ converges. Let $s_n=v_1+\cdots+v_n$. For $m>n$ we have $\|s_m-s_n\|=\|v_{n+1}+\cdots+v_m\|\le\|v_{n+1}\|+\cdots+\|v_m\|$. By Cauchy's criterion for the series of the lengths this is small for large $n$. So $(s_n)$ is a Cauchy sequence, and it converges.
+
+  *Step 2.* If in addition $s_n\to s$, then $\|s\|\le\sum\|v_n\|$. For all $n$ we have $\|s_n\|\le\|v_1\|+\cdots+\|v_n\|\le\sum\|v_k\|$. The length $\|s_n\|=d(s_n,0)$ passes to the limit by [[ana.near.limits]].
+
+  *Step 3.* If every absolutely convergent series converges, then $V$ is complete. Let $(x_n)$ be a Cauchy sequence. Choose $n_1<n_2<\cdots$ such that $\|x_m-x_n\|\le2^{-k}$ for all $m,n\ge n_k$. Put $v_1=x_{n_1}$ and $v_{k+1}=x_{n_{k+1}}-x_{n_k}$ for $k\ge1$. Then $\|v_{k+1}\|\le2^{-k}$, so $\sum\|v_k\|$ converges, and by assumption $\sum v_k$ converges. Its partial sums are $v_1+\cdots+v_k=x_{n_k}$. So a subsequence of $(x_n)$ converges, and by [[ana.near.limits]] the whole sequence does. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.absolute-series
+requires:
+- atom: ana.near.limits
+  capability: apply
+  reason: One convergent subsequence is enough for a Cauchy sequence.
+- atom: ana.series.sum
+  capability: apply
+  reason: Use Cauchy's criterion for the series of the lengths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V$ is complete, every absolutely convergent series $\sum v_n$ converges.
+  title: Absolute convergence makes the partial sums Cauchy
+- id: s2
+  output: If in addition $s_n\to s$, then $\|s\|\le\sum\|v_n\|$.
+  title: The length of the sum
+- id: s3
+  output: If every absolutely convergent series converges, then $V$ is complete.
+  title: A fast subsequence as a series
+hypotheses:
+- hypothesis: $V$ is complete, in the first direction
+  used_in:
+  - s1
+- hypothesis: Every absolutely convergent series converges, in the second direction
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Series.lean
+  declaration: Arche.Lessons.First.W5Near.Series.absolute_series
+  scope: 'The equivalence and the bound for the length of the sum, by the three steps of the prose: tails of the
+    series of lengths, passage to the limit, and a fast subsequence written as a series. It is proved for every
+    normed abelian group, so the scalars may be real or complex. The numbering starts from 0.'

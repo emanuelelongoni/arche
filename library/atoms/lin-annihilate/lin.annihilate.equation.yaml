@@ -1,0 +1,30 @@
+id: lin.annihilate.equation
+kind: statement
+cluster: lin-annihilate
+status: draft
+title: What one polynomial equation says about an operator
+gist: An equation limits the eigenvalues, gives the inverse, and leads to one smallest equation that knows both
+  exactly.
+body: |-
+  Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension. Suppose that $f(T)=0$ for some polynomial $f\in K[t]$ with $f\ne0$.
+
+  (a) Every eigenvalue of $T$ in $K$ is a root of $f$.
+
+  (b) If $f(0)\ne0$, then $T$ is bijective, and $T^{-1}=g(T)$ for some polynomial $g$ that is $0$ or has a smaller degree than $f$.
+
+  (c) There is exactly one monic polynomial $\mu_T$ such that, for every $h\in K[t]$, the equation $h(T)=0$ holds if and only if $\mu_T$ divides $h$. It is called the *minimal polynomial* of $T$. The eigenvalues of $T$ in $K$ are exactly the roots of $\mu_T$ in $K$.
+
+  (d) The following are equivalent: $T$ is injective; $T$ is surjective; $\mu_T(0)\ne0$.
+
+  If $V$ has a finite dimension $n$, there is always such an $f$, because the operators on $V$ form a space of dimension $n^2$ and so $1,T,T^2,\ldots$ are dependent.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.cyclic.evaluation
+  capability: read
+  reason: Know what a polynomial of an operator is.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know what an eigenvalue is.

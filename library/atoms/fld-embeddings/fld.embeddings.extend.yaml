@@ -1,0 +1,24 @@
+id: fld.embeddings.extend
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: Embeddings extend where the polynomials split
+gist: An embedding of the base extends to a finite extension as soon as the target contains the roots of the generators'
+  polynomials.
+body: |-
+  Let $\sigma:K\to\Omega$ be an embedding of fields. Let $L=K(a_1,\ldots,a_r)$ be an extension in which each $a_i$ is a root of a nonconstant polynomial $f_i\in K[X]$. If every $f_i^\sigma$ is a product of polynomials of degree $1$ over $\Omega$, then there is an embedding $L\to\Omega$ that extends $\sigma$.
+
+  In particular, if $K\subseteq M\subseteq L$ are fields, then every embedding of $M$ into $\Omega$ that extends $\sigma$ extends further to $L$.
+
+  For example, every finite extension of $\mathbb Q$ has an embedding into $\mathbb C$, because every nonconstant polynomial over $\mathbb C$ is a product of polynomials of degree $1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: read
+  reason: The statement extends an embedding from $K$ to $L$.
+- atom: fld.embeddings.one-root
+  capability: read
+  reason: $f^\sigma$ is the polynomial with the coefficients carried by $\sigma$.

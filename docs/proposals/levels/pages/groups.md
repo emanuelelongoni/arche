@@ -899,7 +899,7 @@ Series, their factors, and what the factors do and do not decide.
 2. **How are two series refined until they agree?** 6 atoms.
    - *Needs, traced:* [How large is a product of two subgroups?](#fibres)
 3. **What do the pieces count?** 8 atoms.
-   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [Do two complete dismantlings give the same pieces?](#jordan-holder) · [How do the cosets form a group?](#quotient-group)
+   - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [How do the cosets form a group?](#quotient-group)
 4. **What can stop the dismantling from ending?** 9 atoms.
    - *Needs, traced:* [How do subnormal subgroups behave?](#minimal-normal) · [What does a set of elements generate?](#subgroups)
 5. **What are the composition factors of the groups we know?** 8 atoms.
@@ -1223,7 +1223,7 @@ Cycles, signs, blocks, and the groups that move points as they like.
 2. **Which groups are sharply transitive on triples?** 6 atoms.
    - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What are the motions of a space?](#rotations)
 3. **What is a group in which only the identity fixes two points?** 4 atoms.
-   - *Needs, traced:* [Is every transitive action an action on cosets?](#coset-actions) · [How does turning a word round prove Cauchy's theorem?](#fixed-points) · [What do characters prove about groups that counting does not?](#induction) · [How do you count orbits when the stabilisers differ?](#orbit-counting) · [Which values determine a polynomial?](rings.md#polynomials) · [What does a normal subgroup do in a primitive group?](#primitive) · [How many groups have order $pq$?](#small-groups)
+   - *Needs, traced:* [Is every transitive action an action on cosets?](#coset-actions) · [How does turning a word round prove Cauchy's theorem?](#fixed-points) · [What do characters prove about groups that counting does not?](#induction) · [How do you count orbits when the stabilisers differ?](#orbit-counting) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a normal subgroup do in a primitive group?](#primitive) · [How many groups have order $pq$?](#small-groups)
    - *Missing, statement:* Zassenhaus's theorem on sharply 2-transitive finite groups: they come from near-fields (statement and the reduction to an elementary abelian normal subgroup). The library has the examples and Frobenius groups, not the reason the examples are all.
 
 <a id="outer-six"></a>
@@ -1630,7 +1630,7 @@ A group as a space: trees, growth, negative curvature, averages.
 2. **How does a braid act on loops?** 4 atoms.
    - *Needs, traced:* [What are the relations between crossings?](#braids)
 3. **Which braids close to the same knot?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What do words that never go below zero count?](combinatorics.md#count-first) · [What does a polynomial attached to a knot detect?](topology.md#knots)
+   - *Needs, traced:* [What does a polynomial attached to a knot detect?](topology.md#knots) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
    - Joins: [How does a solution of the Yang–Baxter equation tie a knot?](algebra.md#yang-baxter)
    - *Missing, proof:* Markov's theorem: braids with isotopic closures are joined by conjugations and stabilisations. `grp.braids.markov` quotes the hard direction, and two readings rest on it.
 

@@ -369,6 +369,28 @@
 .page--taught > .more {
   margin-top: 10px;
 }
+.around {
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.around p {
+  margin: 0;
+}
+.around ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.around li {
+  margin: 0 0 6px;
+}
+.around a {
+  font-style: italic;
+  color: var(--ink);
+  text-decoration-color: var(--moss);
+}
 .taught__from {
   margin-top: 64px;
   font-style: italic;
@@ -954,9 +976,19 @@ ul.finder {
   background: var(--air-2);
   border: var(--hairline) solid var(--rule-strong);
   border-radius: var(--r-md);
-  touch-action: none;
+  /* Pad.tsx refuses the touches that write. */
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   cursor: crosshair;
   fill: var(--ink);
+}
+.pad svg[data-tool="eraser"] {
+  cursor: cell;
+}
+.pad svg[data-tool="room"] {
+  cursor: row-resize;
 }
 .pad__rule {
   fill: none;
@@ -966,8 +998,74 @@ ul.finder {
 .page .pad__acts,
 .pad__acts {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
   margin: 6px 0 0;
+}
+.pad__acts button {
+  min-height: 32px;
+}
+.pad__acts button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--moss);
+}
+.pad__acts button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pad__acts > i {
+  flex: 1;
+}
+.pad__acts span {
+  flex-basis: 100%;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.inkread {
+  margin-top: 16px;
+}
+.page .inkread > p,
+.page .inkread__lines p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+.page .inkread__lines {
+  margin: 12px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.inkread__lines li {
+  margin: 0;
+  padding: 10px 0 10px 14px;
+  border-left: 2px solid var(--rule);
+}
+.inkread__lines li[data-unsure] {
+  border-left-color: var(--miss);
+}
+.inkread__text,
+.inkread__other {
+  max-width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow-x: auto;
+  cursor: text;
+}
+.inkread__other {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  cursor: pointer;
+}
+.page .inkread__lines :is(.inkread__text, .inkread__other) p {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
 }
 .handview {
   display: block;
@@ -1666,4 +1764,12 @@ ul.finder {
   .grown a g path {
     scale: 1.6;
   }
+}
+
+/* The work at the end of an inquiry. */
+.alone .write > h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 500;
+  font-style: italic;
 }

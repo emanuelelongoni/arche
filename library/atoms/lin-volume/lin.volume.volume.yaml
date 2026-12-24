@@ -1,0 +1,36 @@
+id: lin.volume.volume
+kind: definition
+cluster: lin-volume
+status: draft
+title: Volumes on a module with a finite basis
+gist: A number for every list of n vectors, linear in each vector and zero when two of them agree.
+body: |-
+  Let $R$ be a commutative ring, and let $V$ be an $R$-module that has a basis $b_1,\ldots,b_n$ with $n\ge0$. So every $v\in V$ is $x_1b_1+\cdots+x_nb_n$ for exactly one choice of $x_1,\ldots,x_n\in R$. If $R$ is a field, $V$ is a vector space of dimension $n$.
+
+  A *volume* on $V$ is a map $\omega\colon V^n\to R$ with two properties.
+
+  (a) It is *multilinear*: $\omega(v_1,\ldots,v_n)$ is linear in each argument when the others are kept fixed.
+
+  (b) It is *alternating*: $\omega(v_1,\ldots,v_n)=0$ whenever $v_i=v_j$ for some $i\ne j$.
+
+  For $n=0$ a volume is an element of $R$, the value at the empty list. The sum of two volumes is a volume, and so is the product of a volume with an element of $R$. The zero map is a volume.
+
+  On $R^n$ the map that sends $v_1,\ldots,v_n$ to the determinant of the matrix with these columns is a volume, and its value at the unit columns is $1$.
+
+  *Why these two properties*
+
+  Take $R=\mathbb R$ and $n=2$. The area of a parallelogram is doubled when one side is doubled, and two equal sides enclose no area. If the areas over two sides $w$ and $w'$ are to add up to the area over $w+w'$, the area must be allowed to be negative. The sign tells on which side of the first vector the second one lies.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.coordinates
+  capability: read
+  reason: Know that in a basis every vector has exactly one list of coordinates.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant of a matrix, which is the first example.
+parts:
+- id: why-these-two-properties
+  title: Why these two properties

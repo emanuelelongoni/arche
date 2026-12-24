@@ -1,0 +1,62 @@
+id: x.lin.nearest.traces.solution
+kind: solution
+cluster: lin-nearest
+status: draft
+title: The matrix and its transpose
+gist: A matrix is half the sum and half the difference with its transpose, and the two halves are perpendicular.
+body: |-
+  *The answer*
+
+  (b) The space consists of the antisymmetric matrices, those with $B^{\mathsf T}=-B$. The nearest symmetric matrix is $\frac12(A+A^{\mathsf T})$. (c) Equality holds exactly for the multiples of the identity.
+
+  *The argument*
+
+  *Step 1.* The formula gives $\langle A,B\rangle=\sum_{i,j}a_{ij}b_{ij}$, which is an inner product. The diagonal entry of $B^{\mathsf T}A$ at $j$ is $\sum_ib_{ij}a_{ij}$. So $\langle A,B\rangle$ is the usual inner product of the lists of the $n^2$ entries.
+
+  *Step 2.* A matrix $B$ is perpendicular to all symmetric matrices exactly when $B^{\mathsf T}=-B$, and $\frac12(A+A^{\mathsf T})$ is the nearest symmetric matrix to $A$. Let $B$ be perpendicular to all symmetric matrices. Take for $A$ the matrix with ones at $(i,j)$ and $(j,i)$ and zeros elsewhere. For $i\ne j$ this gives $b_{ij}+b_{ji}=0$, and for $i=j$ it gives $b_{ii}=0$. Conversely, if $B^{\mathsf T}=-B$ and $A$ is symmetric, then $\sum a_{ij}b_{ij}=\sum a_{ji}b_{ji}=-\sum a_{ij}b_{ij}$, so the sum is $0$. Now $A=\frac12(A+A^{\mathsf T})+\frac12(A-A^{\mathsf T})$. The first part is symmetric, and the second is antisymmetric. The symmetric matrices form a space of finite dimension, which has an orthonormal basis [[lin.spectral.orthonormal-basis]]. So the first part is the nearest point.
+
+  *Step 3.* We have $|\operatorname{tr}A|\le\sqrt n\,\|A\|$, with equality exactly for the multiples of the identity $I$. Since $\operatorname{tr}A=\langle A,I\rangle$ and $\|I\|=\sqrt n$, this is the inequality of Cauchy and Schwarz. Equality holds exactly when $A$ and $I$ are dependent, and since $I\ne0$ this means that $A$ is a multiple of $I$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.nearest.traces
+requires:
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Recognise the nearest point by the perpendicular difference.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Know that a space of finite dimension has an orthonormal basis.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: Use the inequality for a matrix and the identity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula gives $\langle A,B\rangle=\sum_{i,j}a_{ij}b_{ij}$, which is an inner product.
+  title: The inner product
+- id: s2
+  output: A matrix $B$ is perpendicular to all symmetric matrices exactly when $B^{\mathsf T}=-B$, and $\frac12(A+A^{\mathsf
+    T})$ is the nearest symmetric matrix to $A$.
+  title: Perpendicular to the symmetric matrices
+  after:
+  - s1
+- id: s3
+  output: We have $|\operatorname{tr}A|\le\sqrt n\,\|A\|$, with equality exactly for the multiples of the identity
+    $I$.
+  title: The trace
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Traces.lean
+  declaration: Arche.Lessons.First.L2Nearest.Traces.traces
+  scope: Parts (a), (b) and (c) for real n by n matrices with n at least 1, including that the nearest symmetric
+    matrix is the only one. The proof tests with the matrices with ones at (i,j) and (j,i), and uses the certified
+    inequality of Cauchy and Schwarz for A and the identity. The nearest point is obtained directly from the rule
+    of Pythagoras instead of from the theorem on projections. Mathlib's inner product has its arguments in the opposite
+    order.

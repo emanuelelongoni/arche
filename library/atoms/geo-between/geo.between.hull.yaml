@@ -1,0 +1,34 @@
+id: geo.between.hull
+kind: statement
+cluster: geo-between
+status: draft
+title: The convex hull
+gist: The points that must be added to a set to make it convex are exactly the averages of its points with weights
+  that are not negative.
+body: |-
+  Let $X$ be an affine space over an ordered field $K$.
+
+  (a) A convex set $C$ in $X$ contains every average $\lambda_1P_1+\cdots+\lambda_nP_n$ of points $P_i\in C$ with weights $\lambda_i\ge0$ of sum $1$.
+
+  (b) Let $S$ be a set of points of $X$. The set of all averages of points of $S$ with weights at least $0$ is convex, it contains $S$, and it is contained in every convex set that contains $S$.
+
+  The set in (b) is called the *convex hull* of $S$ and written $\operatorname{conv}S$. The hull of the empty set is empty.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: It says what a convex set is.
+- atom: geo.affine.average
+  capability: read
+  reason: The points of the hull are averages.
+relations:
+- relation: generalises
+  target: geo.convex.hull
+  reason: There the set of averages is defined to be the hull in $\mathbb R^n$. Here its description as the smallest
+    convex set is proved, over every ordered field.
+- relation: same-idea-as
+  target: geo.affine.flat-averages
+  reason: Without a condition on the signs of the weights one gets the smallest flat instead.

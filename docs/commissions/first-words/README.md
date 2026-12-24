@@ -134,7 +134,7 @@ Replace `w1` in the first line by the lane.
 
 > Lane: w1. Repository emanuelelongoni/arche, base branch claude/inquiry-uniform-fibres.
 >
-> Read docs/commissions/first-words/README.md on the branch main and do the work of my lane. It names the other files to read. Open one issue for the lane with your model and version, branch and scope, unless there is one: then continue it.
+> Read docs/commissions/first-words/README.md on the branch main (until pull request 1235 is merged, on the branch claude/project-thread-jnfpfn) and do the work of my lane. It names the other files to read. Open one issue for the lane with your model and version, branch and scope, unless there is one: then continue it.
 >
 > You are Opus 5.6. You write the mathematics and the designs yourself. Opus 5.6 subagents write the Lean certificates, as many at a time as the machine carries. Do not use a smaller Claude model. If a request on some topic is refused, leave that item, note it on the issue, and go on.
 >

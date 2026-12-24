@@ -14,12 +14,12 @@ details:
   cue: 'A statement about a group with no set in sight: an existence claim, a divisibility, a normal subgroup
     to be found.'
   instances:
-  - grp.actions.orbit-stabiliser
   - grp.permutations.cayley
   - grp.actions.cauchy
   - grp.sylow.conjugacy
   - grp.actions.n-factorial
   - grp.permutations.cycle-decomposition
+  - x.grp.actions.orbit-stabiliser.16.solution
   near:
   - tech.act-on-itself-by-translation
   - tech.act-on-cosets
@@ -69,6 +69,10 @@ relations:
 - relation: confusable-with
   target: tech.build-a-set-to-act-on
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: x.grp.actions.orbit-stabiliser.16.solution
+  reason: Step act turns a question about the number of conjugacy classes, with no set given, into one
+    about the orbits of G on itself under conjugation.
 title: Let the group act
 gist: A question about a group alone becomes a question about orbits, stabilisers, fixed points or a kernel
   once the group acts on something.

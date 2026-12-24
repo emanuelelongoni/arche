@@ -14,3 +14,10 @@ refutes: grp.cosets.false-centraliser-is-normal
 references:
 - grp.cosets.centraliser-of-conjugate
 - grp.zoo.smallest-nonabelian-group
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Conjugate (1 2) by (1 3) to leave the centraliser.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: Smaller groups are abelian, so there each centraliser is the whole group.

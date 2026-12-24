@@ -1,0 +1,24 @@
+{
+  "path": "library/evidence/replays/grp.linear.odd-orthogonal-groups-split.sage.py",
+  "sha256": "a32455ac3df8c1f22feb05c7c55e39239c07e62f2134de301e675f94e7154985",
+  "exit": 0,
+  "output_lines": 5,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 600 sage -python library/evidence/replays/grp.linear.odd-orthogonal-groups-split.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.linear.false-even-orthogonal-groups-split.witness",
+    "grp.linear.false-even-orthogonal-groups-split",
+    "grp.linear.odd-orthogonal-groups-split.proof-commute-with-sign-changes-and-quarter-turns",
+    "grp.linear.odd-orthogonal-groups-split"
+  ],
+  "scope": "For n = 1, 2, 3, 4, 5 only, enumerates the finite subgroups of signed permutation matrices and their determinant-one subgroups, checks their centres and internal splitting, and rules out the external isomorphism by abelianness at 2 and centre size at 4. Over QQ checks commutants of single sign changes (diagonal), double changes (diagonal for n >= 3, full otherwise), and each family with quarter turns (scalar except for double changes at 2, where the span of I and the quarter turn has dimension two). The statement about O(n) and SO(n) is not tested.",
+  "output": [
+    "n=1 orders=2,1 centres=2,1 internal=True dim comm(double signs,turns)=1",
+    "n=2 orders=8,4 centres=2,4 internal=False dim comm(double signs,turns)=2",
+    "n=3 orders=48,24 centres=2,1 internal=True dim comm(double signs,turns)=1",
+    "n=4 orders=384,192 centres=2,2 internal=False dim comm(double signs,turns)=1",
+    "n=5 orders=3840,1920 centres=2,1 internal=True dim comm(double signs,turns)=1"
+  ]
+}

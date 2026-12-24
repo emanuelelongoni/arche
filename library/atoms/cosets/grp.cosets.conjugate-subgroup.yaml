@@ -47,3 +47,19 @@ parts:
   title: 3. The same index
 - id: equivalence
   title: 4. Conjugacy of subgroups is an equivalence relation
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The subgroup gHg^{-1} is a conjugate of a subset.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part 3 matches the left cosets of H with those of its conjugate.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 concludes that the two indices are equal.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 concludes that H and its conjugate are isomorphic.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part 4 says that conjugacy of subgroups is an equivalence relation.

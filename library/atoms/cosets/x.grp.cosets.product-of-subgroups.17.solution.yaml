@@ -41,3 +41,10 @@ lean:
   scope: 'For every finite group and subgroups of coprime index: [G : H ∩ K] = mn and HK = G. The two
     bounds of the solution are separate theorems (tower law; product formula with |HK| ≤ |G|); the conclusion
     HK = G is taken from exerciseProductCoprimeFiniteIndices, whose proof follows the same steps.'
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law through H and through K.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| = |H||K|/|H ∩ K| bounds the index of the intersection.'

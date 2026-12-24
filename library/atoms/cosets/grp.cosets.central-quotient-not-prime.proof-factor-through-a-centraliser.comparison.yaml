@@ -17,3 +17,10 @@ source_proof_group:
 - grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser
 references:
 - grp.cosets.commuting-probability
+requires:
+- atom: grp.cosets.central-quotient-not-prime.proof-prime-order-is-cyclic
+  capability: read
+  reason: Know the argument by prime order is cyclic that is weighed here.
+- atom: grp.cosets.central-quotient-not-prime.proof-factor-through-a-centraliser
+  capability: read
+  reason: Know the argument by factor through a centraliser that is weighed here.

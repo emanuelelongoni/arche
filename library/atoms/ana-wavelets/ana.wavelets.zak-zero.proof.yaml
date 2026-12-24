@@ -1,0 +1,47 @@
+id: ana.wavelets.zak-zero.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Walk around the square
+gist: Without a zero the angle would be a continuous function on the square, and its values at the corners contradict
+  each other.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that $F$ has no zero in $Q=[0,1]^2$. The map $p:\mathbb R\to S^1$, $p(t)=e^{2\pi it}$, is a covering. By [[top.coverings.homotopy-lifting]], first along the side $\xi=0$ and then in the direction of $\xi$, there is a continuous $\varphi:Q\to\mathbb R$ with $F=|F|e^{2\pi i\varphi}$. For $0\le x\le1$ the number $\varphi(x,1)-\varphi(x,0)$ is an integer, since $F(x,1)=F(x,0)$. It depends continuously on $x$, so it is a constant $a$. In the same way $\varphi(1,\xi)-\varphi(0,\xi)-\xi$ is a constant integer $b$. So
+  $$\varphi(1,1)=\varphi(1,0)+a=\varphi(0,0)+b+a\qquad\text{and}\qquad\varphi(1,1)=\varphi(0,1)+1+b=\varphi(0,0)+a+1+b.$$
+  This is a contradiction.
+
+  *Step 2.* Part (b) holds. By [[ana.wavelets.zak]] the function $G=Zg$ is continuous on $\mathbb R^2$ and satisfies the assumptions of (a); the two rules hold everywhere by continuity. So it has a zero in $Q$. Let $A>0$. Then $|G|^2<A$ holds in a neighbourhood of this zero, and this neighbourhood meets $Q$ in a set of positive measure. By part (b) of [[ana.wavelets.zak-frames]] the functions are not a frame with the lower bound $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.zak-zero
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: A continuous function without zeros on a square has a continuous angle.
+- atom: ana.wavelets.zak
+  capability: apply
+  reason: The transform of such a window is continuous and has the two rules for shifts.
+- atom: ana.wavelets.zak-frames
+  capability: apply
+  reason: For a frame the transform stays away from zero almost everywhere.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The angle
+- id: s2
+  output: Part (b) holds.
+  title: No frame
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F$ is continuous
+  used_in:
+  - s1
+  note: The window that is $1$ on $[0,1)$ and $0$ elsewhere has a transform with the absolute value $1$ everywhere.

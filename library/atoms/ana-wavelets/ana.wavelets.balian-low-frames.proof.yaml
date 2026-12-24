@@ -1,0 +1,87 @@
+id: ana.wavelets.balian-low-frames.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: The dual window is as good as the window
+gist: If the window is well concentrated, so is the dual one, and for the two together position and derivative would
+  commute.
+body: |-
+  *The idea*
+
+  In [[ana.wavelets.balian-low]] the basis is its own dual. Here one uses the frame and the dual frame side by side. For this the dual window $\tilde g$ must satisfy the same two conditions as $g$. The Zak transform shows this, since it turns $g$ into $\tilde g$ by the map $z\mapsto1/\overline z$.
+
+  *The argument*
+
+  Let $A$ be a lower bound of the frame, $G=Zg$, and let $\tilde g$ be the window of the dual frame of [[ana.wavelets.zak-frames]], so that $Z\tilde g=1/\overline G$.
+
+  *Step 1.* If $\int x^2|g|^2<\infty$, then $\int x^2|\tilde g|^2<\infty$. For almost all $x\in[0,1]$ we have $\sum_kk^2|g(x+k)|^2<\infty$, since $k^2\le2(x+k)^2+2$. For such $x$ also $\sum_k|g(x+k)|<\infty$, by the inequality of Cauchy and Schwarz. So $G_x(\xi)=\sum_kg(x+k)e^{-2\pi ik\xi}$ is a continuous function with the period $1$, and it is the integral of the function
+  $$D_x(\xi)=-2\pi i\sum_kk\,g(x+k)e^{-2\pi ik\xi}$$
+  in $L^2([0,1])$; to see this, integrate the series term by term over an interval. For almost all $x$ we have $|G_x(\xi)|\ge\sqrt A$ for almost all $\xi$, and so for all $\xi$ by continuity. So $1/\overline{G_x}$ is absolutely continuous with the derivative $-\overline{D_x}/\overline{G_x}^2$, whose absolute value is at most $\frac1A|D_x|$. For almost all $x$ the numbers $\tilde g(x+k)$ are the coefficients $\int_0^1\frac{e^{2\pi ik\xi}}{\overline{G_x(\xi)}}d\xi$ of $Z\tilde g$. Integration by parts shows that the derivative has the coefficients $-2\pi ik\,\tilde g(x+k)$. So
+  $$4\pi^2\sum_kk^2|\tilde g(x+k)|^2\le\frac1{A^2}\int_0^1|D_x|^2d\xi=\frac{4\pi^2}{A^2}\sum_kk^2|g(x+k)|^2.$$
+  Integrate over $x\in[0,1]$. As $k^2\le2(x+k)^2+2$ and $(x+k)^2\le2k^2+2$, the claim follows.
+
+  *Step 2.* If $\int\xi^2|\hat g|^2<\infty$, then $\int\xi^2|\hat{\tilde g}|^2<\infty$. Let $\mathcal F$ be the Fourier transform on $L^2(\mathbb R)$. By [[ana.transform.rules]], extended from $L^1\cap L^2$ by continuity, the transform of $g_{m,n}$ is $e^{-2\pi in(\xi-m)}\hat g(\xi-m)=e^{-2\pi in\xi}\hat g(\xi-m)$. So $\mathcal F(g_{m,n})=(\hat g)_{-n,m}$. As $\mathcal F$ is bijective and preserves inner products, the $(\hat g)_{m,n}$ are a frame with the same bounds. If $S$ is the frame operator of the $g_{m,n}$, the one of the $(\hat g)_{m,n}$ is $\mathcal FS\mathcal F^{-1}$. Its inverse sends $\hat g$ to $\mathcal F(S^{-1}g)=\hat{\tilde g}$. So $\hat{\tilde g}$ is the window of the dual frame of the $(\hat g)_{m,n}$, and the first step applies to $\hat g$.
+
+  *Step 3.* The two integrals of the theorem are not both finite. Suppose that they are. By the first two steps the same holds for $\tilde g$. By [[ana.wavelets.derivative]] we may assume that $g$ and $\tilde g$ are continuous, tend to $0$ at infinity and are integrals of functions $k$ and $\tilde k$ in $L^2(\mathbb R)$. Let $p(x)=xg(x)$ and $\tilde p(x)=x\tilde g(x)$. For all integers $m,n$
+  $$\langle p,\tilde g_{m,n}\rangle=\langle g_{-m,-n},\tilde p\rangle,\qquad\langle g_{m,n},\tilde k\rangle=-\langle k,\tilde g_{-m,-n}\rangle.\tag{1}$$
+  For the first equation substitute $x=t+n$. The left side becomes $\int(t+n)g(t+n)e^{-2\pi imt}\,\overline{\tilde g(t)}\,dt=\langle g_{-m,-n},\tilde p\rangle+n\langle g_{-m,-n},\tilde g\rangle$. The last term is $0$: either $n=0$, or $g_{-m,-n}$ is perpendicular to $\tilde g=\tilde g_{0,0}$ by [[ana.wavelets.zak-frames]]. For the second one integrate by parts: $g_{m,n}$ is an integral of $2\pi im\,g_{m,n}+k_{m,n}$ with $k_{m,n}(x)=e^{2\pi imx}k(x-n)$. So
+  $$\langle g_{m,n},\tilde k\rangle=-2\pi im\langle g_{m,n},\tilde g\rangle-\langle k_{m,n},\tilde g\rangle.$$
+  Here the first term is $0$, since $m=0$ or $g_{m,n}$ is perpendicular to $\tilde g$, and $\langle k_{m,n},\tilde g\rangle=\langle k,\tilde g_{-m,-n}\rangle$ by the substitution $x=t+n$.
+
+  By [[ana.wavelets.frames]] $p=\sum\langle p,\tilde g_{m,n}\rangle g_{m,n}$ and $k=\sum\langle k,\tilde g_{m,n}\rangle g_{m,n}$. With (1) we get
+  $$\langle p,\tilde k\rangle=\sum_{m,n}\langle p,\tilde g_{m,n}\rangle\langle g_{m,n},\tilde k\rangle=-\sum_{m,n}\langle k,\tilde g_{-m,-n}\rangle\langle g_{-m,-n},\tilde p\rangle=-\langle k,\tilde p\rangle.$$
+  On the other side integrate $x\,g(x)\overline{\tilde g(x)}$ by parts over $[-r,r]$:
+  $$r\bigl(g(r)\overline{\tilde g(r)}+g(-r)\overline{\tilde g(-r)}\bigr)=\int_{-r}^rg\,\overline{\tilde g}\,dx+\int_{-r}^rx\bigl(k\,\overline{\tilde g}+g\,\overline{\tilde k}\bigr)dx.$$
+  As $g\overline{\tilde g}$ is integrable, there are $r_j\to\infty$ for which the left side tends to $0$. So $0=\langle g,\tilde g\rangle+\langle k,\tilde p\rangle+\langle p,\tilde k\rangle=\langle g,\tilde g\rangle$. But $\langle g,\tilde g\rangle=1$ by [[ana.wavelets.zak-frames]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.balian-low-frames
+requires:
+- atom: ana.wavelets.zak-frames
+  capability: apply
+  reason: The dual frame is given by one window, and it is biorthogonal to the frame.
+- atom: ana.wavelets.zak
+  capability: apply
+  reason: The values of a function at the places x + k are Fourier coefficients of its Zak transform.
+- atom: ana.wavelets.frames
+  capability: apply
+  reason: Expand a function in the frame and in the dual frame.
+- atom: ana.wavelets.derivative
+  capability: apply
+  reason: It gives the derivatives of the two windows.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: The Fourier transform preserves inner products and is bijective.
+- atom: ana.transform.rules
+  capability: apply
+  reason: The transform exchanges shifts and multiplications by waves.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: apply
+  reason: Integrals of integrable functions can be integrated by parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\int x^2|g|^2<\infty$, then $\int x^2|\tilde g|^2<\infty$.
+  title: The dual window in time
+- id: s2
+  output: If $\int\xi^2|\hat g|^2<\infty$, then $\int\xi^2|\hat{\tilde g}|^2<\infty$.
+  title: The dual window in frequency
+  after:
+  - s1
+- id: s3
+  output: The two integrals of the theorem are not both finite.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The lower bound $A>0$ of the frame
+  used_in:
+  - s1
+  note: For the Gauss function the shifts are complete, but there is no lower bound, and both integrals are finite.

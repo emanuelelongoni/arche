@@ -20,13 +20,13 @@ First take off the shoes, then the socks. The step that was done last is undone 
 This is so for all steps, whatever they are. If $b$ is done first and then $a$, [one undoes $a$ first and then $b$][^back].
 
 [^back]: ![back]
-  Two steps, and the way back. It passes the same places in the opposite order.
+  Two steps, $b$ and then $a$. The step that undoes $a$ is written $a^{-1}$, and in the same way $b^{-1}$. The way back passes the same places in the opposite order.
 
 What do hours, turns and shuffles have in common, and what can one say about all of them at once?
 
 ## Steps are maps
 
-A step says for each state what the next state is. So it is a map from a set $X$ to itself. For the clock $X$ has twelve elements, for the square its four corners, for a deck the $52$ places.
+A step says for each place what the next place is. So it is a map from a set $X$ to itself. For the clock $X$ consists of the twelve hours. For the square it consists of the four corners. For a deck it consists of the $52$ places, and a shuffle says for the card in each place to which place it goes.
 
 If $f$ and $g$ are maps from $X$ to $X$, the map $f \circ g$ sends $x$ to $f(g(x))$. So $g$ acts first and $f$ second: read from right to left. We write $fg$ for short.
 
@@ -166,7 +166,7 @@ The product $(a + kn)(b + ln) = ab + (al + kb + kln)n$ differs from $ab$ by a mu
 With multiplication, the residues form a monoid with the identity $1$. Which of them have an inverse? Modulo $12$ we have $5 \cdot 5 = 25 = 1$, so $5$ is its own inverse. But the multiples of $4$ are only $0$, $4$, $8$, so $4$ has no inverse. The residues with an inverse are [$1$, $5$, $7$ and $11$][^units].
 
 [^units]: ![units]
-  The residues modulo $12$. The dark ones have an inverse. The other ones have a divisor in common with $12$.
+  The residues modulo $12$. The dark ones have an inverse. The other ones have a common divisor with $12$ that is greater than $1$.
 
 To find the rule we need a fact about integers.
 
@@ -177,7 +177,7 @@ The residue of $a$ modulo $n$ has an inverse for multiplication exactly when $a$
 :::
 
 :::atom grp.foundations.units-mod-n-form-a-group.proof-bezout | An inverse is an equation between integers
-If $a$ and $n$ have no common divisor, there are $x$ and $y$ with $ax + ny = 1$. So $ax$ has the residue $1$, and $x$ gives the inverse.
+If $a$ and $n$ have no common divisor except $1$ and $-1$, there are $x$ and $y$ with $ax + ny = 1$. So $ax$ has the residue $1$, and $x$ gives the inverse.
 
 Conversely, let $ab$ have the residue $1$. Then $ab - 1 = qn$ for some integer $q$. A common divisor of $a$ and $n$ divides $ab - qn = 1$.
 
@@ -199,7 +199,7 @@ We look for $7x + 30y = 1$. As $30 = 4 \cdot 7 + 2$ and $7 = 3 \cdot 2 + 1$, we 
 
 ## Problems
 
-In the first problem $[a]$ is the residue of $a$ modulo $n$, and $\mathbb{Z}/n$ is the set of all residues.
+In the first problem $[a]$ is the residue of $a$ modulo $n$, also called its class, and $\mathbb{Z}/n$ is the set of all residues. An operation on a set is *commutative* if $xy = yx$ for all $x$ and $y$. A *neutral element* is the same as an identity.
 
 ::problem x.grp.foundations.group-axioms.09
 

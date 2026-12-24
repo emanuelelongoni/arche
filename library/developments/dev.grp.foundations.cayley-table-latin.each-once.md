@@ -115,10 +115,12 @@ In the row of $a$ there is already an $a$, so $aa$ is $e$ or $b$. If $aa = e$, t
 :::
 
 :::atom grp.foundations.eg-tables-of-order-at-most-four | Four symbols
-With four symbols, one of which is the identity, there are four tables in which each symbol stands once in every row and column. In three of them exactly one symbol besides $e$ has the square $e$. In the fourth all three have it. All four are tables of groups.
+With four symbols, one of which is the identity, there are exactly four tables in which each symbol stands once in every row and column. In three of them exactly one symbol besides $e$ has the square $e$. In the fourth all three have it. All four are tables of groups.
 :::
 
-The three tables of the first kind differ only in the names. If one renames the residues $0$, $1$, $2$, $3$ of the addition modulo $4$ in a suitable way, one gets each of them. In the table above, $e$, $a$, $b$, $c$ stand for $0$, $1$, $2$, $3$. The fourth table belongs to the symmetries of a rectangle: to do nothing, to reflect in one axis, to reflect in the other, and to turn by a half-turn.
+To find them, begin with $aa$. If $aa = b$ or $aa = c$, everything else is decided, as we have seen. If $aa = e$, the row of $a$ and the row of $b$ are decided up to one choice: $bb$ can be $e$ or $a$. So one entry is not always enough.
+
+The three tables of the first kind differ only in the names. If one renames the residues $0$, $1$, $2$, $3$ of the addition modulo $4$ in a suitable way, one gets each of them. In the table above, $e$, $a$, $b$, $c$ stand for $0$, $1$, $2$, $3$. The fourth table belongs to the symmetries of a rectangle that is not a square: to do nothing, to reflect in one axis, to reflect in the other, and to turn by a half-turn.
 
 What does it mean that two groups are the same up to names?
 
@@ -143,7 +145,7 @@ Conversely, let $f$ be an isomorphism from $G$ to $H$. Take the elements of $G$ 
 :::atom grp.foundations.false-same-order-isomorphic | Is the number of elements enough?
 *"Two groups with the same number of elements are isomorphic."*
 
-The residues modulo $4$ with addition and the symmetries of a rectangle both have four elements. In the rectangle every element has the square $e$. Modulo $4$ the element $1$ does not have it, since $1 + 1 = 2$. An isomorphism carries $e$ to $e$ and squares to squares, so there is none.
+The residues modulo $4$ with addition and the symmetries of a rectangle both have four elements. In the rectangle every element has the square $e$. Modulo $4$ the element $1$ does not have it, since $1 + 1 = 2$. An isomorphism $f$ carries $e$ to $e$, for $f(e)f(e) = f(ee) = f(e)$. And it carries squares to squares. So there is none.
 :::
 
 ## Five symbols
@@ -186,10 +188,10 @@ With four symbols there were so few tables that this could not be noticed.
 
 ## Problems
 
-In the first problem $S_3$ is the group of the permutations of $\lbrace 1, 2, 3 \rbrace$. Here $(1\,2)$ exchanges $1$ and $2$, and $(1\,2\,3)$ sends $1$ to $2$, $2$ to $3$ and $3$ to $1$. Products are read from right to left.
+In the first problem $S_3$ is the group of the permutations of $\lbrace 1, 2, 3 \rbrace$. Here $(1\,2)$ exchanges $1$ and $2$, and $(1\,2\,3)$ sends $1$ to $2$, $2$ to $3$ and $3$ to $1$. Products are read from right to left. In the last problem the *invertible* residues are those that have an inverse for multiplication.
 
 ::problem x.grp.foundations.mixed-sheet.04
 
 ::problem x.grp.foundations.first-consequences.10
 
-::problem x.grp.foundations.group-axioms.16
+::problem x.grp.foundations.first-consequences.04

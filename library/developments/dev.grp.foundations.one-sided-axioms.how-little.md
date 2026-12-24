@@ -56,10 +56,10 @@ In a mirror one sees that the right side is also enough: a semigroup is a group 
 :::atom grp.foundations.false-left-identity-with-right-inverses | One half from each side
 *"If $ex = x$ for all $x$, and for each $a$ there is a $b$ with $ab = e$, then the semigroup is a group."*
 
-This is the example from the beginning, with $e = p$. The proof does not work here. It began with $ab = e(ab)$ and used $ba = e$. If one wants to show $ba = e$ from $ab = e$ in the same way, one needs $ba = (ba)e$, and this is not known.
+This is the example from the beginning, with $e = p$: there $px = x$ for all $x$, and $ap = p$ for each $a$.
 :::
 
-So the two halves must be taken from the same side.
+So the two halves must be taken from the same side. One can also write down a proof for the mixture that looks quite like the one above. The first problem asks where it breaks.
 
 ## No identity mentioned
 
@@ -116,25 +116,19 @@ A finite semigroup that is not empty and in which one can cancel on both sides i
 For each $a$ the maps $x \mapsto ax$ and $x \mapsto xa$ take no value twice, since one can cancel. As the set is finite, they reach every element. So $ax = b$ and $ya = b$ have solutions for all $a$ and $b$, and the semigroup is a group.
 :::
 
-:::pause
-Would it be enough to cancel on one side? Test it with the example from the beginning.
-+++
-There $ax = ay$ says $x = y$. So one can cancel on the left. The set is finite, but it is not a group. So one side is not enough.
-:::
-
 :::atom grp.foundations.false-one-sided-cancellation-suffices | Cancelling on one side
 *"A finite semigroup that is not empty and in which one can cancel on the left is a group."*
 
-The same example refutes this. In it the maps $x \mapsto ax$ [change nothing, and the maps $x \mapsto xa$ send everything to one element][^two].
+The example from the beginning refutes this too. There $ax = ay$ says $x = y$. The maps $x \mapsto ax$ change nothing, but each map $x \mapsto xa$ sends [everything to one element][^two].
 :::
 
 [^two]: ![two]
   The example $xy = y$. At the left multiplication by $p$ from the left, at the right multiplication by $p$ from the right.
 
-But if there is an identity, one side suffices again.
+But if there is an identity, one side suffices again. A semigroup with an identity is called a *monoid*.
 
 :::atom grp.foundations.finite-cancellative-monoid | With an identity
-A finite semigroup with an identity in which one can cancel on the left is a group.
+A finite monoid in which one can cancel on the left is a group.
 :::
 
 :::pause
@@ -143,7 +137,7 @@ Prove it.
 The map $x \mapsto ax$ takes no value twice, so it reaches every element, also $e$. So for each $a$ there is a $b$ with $ab = e$. And $xe = x$ for all $x$. So everything is there from the right.
 :::
 
-This explains something about history. The first groups to be studied were finite collections of permutations. For them it was enough to ask that the product of any two be again in the collection. Permutations can be cancelled, so the rest came free. For infinite collections it does not, and so the definition mentions the identity and the inverses.
+This explains something about history. The first groups to be studied were finite collections of permutations. For a collection that is not empty it was enough to ask that the product of any two be again in the collection. Permutations can be cancelled, so the rest came free. For infinite collections it does not, and so the definition mentions the identity and the inverses.
 
 ## What to take with you
 
@@ -153,6 +147,8 @@ This explains something about history. The first groups to be studied were finit
 - If a proof is to be read in a mirror, exchange left and right everywhere, not only in one place.
 
 ## Problems
+
+In the problems a *left identity* is an element $e$ with $ex = x$ for all $x$, a right inverse of $a$ is a $b$ with $ab = e$, and the operation is sometimes written $x \ast y$ instead of $xy$.
 
 ::problem x.grp.foundations.first-consequences.07
 

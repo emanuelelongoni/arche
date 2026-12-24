@@ -18,19 +18,17 @@ body: |-
 
   (b) No: any such table would have $d = f$.
 
-  (a) *What the given entries say.* $b = aa = a^2$ and $a^3 = ab = e$, so $b = a^{-1}$. $c^2 = e$, so $c = c^{-1}$. And $d = ca$, $f = ac$, with $d \ne f$, so $ca \ne ac$.
+  (a) *What the brackets give.* Since $cc = e$, we have $c(cx) = x$ for every $x$. With $x = a$ this says $cd = a$. In the same way $ba = (aa)a = a(aa) = ab = e$, then $bb = b(aa) = (ba)a = a$, and $bc = (aa)c = a(ac) = af$, $da = (ca)a = c(aa) = cb$.
 
-  *The element $cac$.* Put $x = cac$. Test each of the six elements, using only cancellation ([[grp.foundations.cancellation-left]], [[grp.foundations.cancellation-right]]) and the fact that the six names are distinct. If $x = e$ then $ca = c^{-1} = c$, so $a = e$. If $x = a$ then $cac = a$, so $ca = ac$ (multiply on the right by $c$), that is $d = f$. If $x = c$, cancelling $c$ on the left gives $ac = e$, so $a = c^{-1} = c$. If $x = d = ca$, cancelling $ca$ on the left gives $c = e$. If $x = f = ac$, cancelling $c$ on the right gives $ca = a$, so $c = e$. Each is a contradiction, so $cac = b = a^{-1}$.
+  *The row of $c$.* So far it reads $c, d, ?, e, a, ?$, and $b$ and $f$ are missing. In the column of $f$ there is already an $f$, from the row of $e$. So $cf = b$ and $cb = f$.
 
-  *Every element has the form $a^ic^j$.* From $cac = a^{-1}$ and $c = c^{-1}$, we get $ca^ic = (cac)^i = a^{-i}$, since between two factors $cac$ the product $cc = e$ disappears, so $ca^i = a^{-i}c$ for every integer $i$. In particular $d = ca = a^{-1}c = bc$. The six elements are therefore $e = a^0$, $a$, $b = a^2$, $c$, $f = ac$, $d = a^2c$, and any product can be moved into the form $a^ic^j$ by the rule $ca^i = a^{-i}c$ and the laws of exponents:
+  *The rows of $a$ and $b$.* The row of $a$ reads $a, b, e, f, ?, ?$, and $c$ and $d$ are missing. In the column of $d$ there is already a $d$. So $ad = c$ and $af = d$. Hence $bc = af = d$. The row of $b$ now reads $b, e, a, d, ?, ?$, and $c$ and $f$ are missing. In the column of $f$ there is already an $f$. So $bf = c$ and $bd = f$.
 
-  $$(a^ic^j)(a^kc^l) = a^{i + (-1)^j k} c^{j + l},$$
+  *The last two rows.* Since $d = ca$, we have $dx = c(ax)$, so the row of $d$ comes from the row of $a$ by multiplying each entry by $c$: it is $d, f, c, b, e, a$. Since $f = ac$, we have $fx = a(cx)$, so the row of $f$ comes from the row of $c$ by multiplying each entry by $a$: it is $f, c, d, a, b, e$.
 
-  with exponents of $a$ read modulo $3$ and of $c$ modulo $2$. Each entry of the table follows. For instance $cd = c\,a^2c = a^{-2}cc = a$, $df = a^2c\,ac = a^2a^{-1} = a$, and $fc = ac\,c = a$.
+  *It is a group table.* So far the table is only what a group with the given entries would be forced to have. That shows that there is at most one completion, not that there is a group. For this take the permutations of $\lbrace 1, 2, 3 \rbrace$, multiplied from right to left, with $a = (1\,2\,3)$ and $c = (1\,2)$. Let $b = aa = (1\,3\,2)$, $d = ca = (2\,3)$ and $f = ac = (1\,3)$. Then $ab = e$ and $cc = e$. The six elements $e, a, b, c, d, f$ are different, so they are all six permutations. They form a group in which the given entries hold. By what we have shown its table is the one above.
 
-  *It is a group table.* So far the table is only what a group with the given entries would be forced to have; that shows the completion is unique, not that it exists. For existence, take the permutations of $\lbrace 1, 2, 3 \rbrace$ ([[grp.zoo.s3]]) with $a = (1\,2\,3)$ and $c = (1\,2)$. Then $a^2 = (1\,3\,2)$, $a^3 = e$, $c^2 = e$, $ca = (2\,3)$, $ac = (1\,3)$ and $cac = (1\,3\,2) = a^{-1}$; the six permutations $e, a, a^2, c, ca, ac$ are distinct, so they are all the permutations of three points. Name them $e, a, b, c, d, f$. The given entries hold, and since these permutations satisfy $a^3 = c^2 = e$ and $cac = a^{-1}$, the computation above applies to them word for word, so their table is the table above. It is therefore the table of a group.
-
-  (b) Since $a = cc$, associativity gives $ac = (cc)c = c(cc) = ca$, so $f = d$, contradicting that the six elements are distinct. The row-and-column rule does not catch this by itself: there are Latin squares with identity $e$ that contain these three entries, and none of them is associative.
+  (b) No. Since $a = cc$, the law of brackets gives $ac = (cc)c = c(cc) = ca$, so $f = d$. But the six elements are different. The rule on rows and columns does not notice this: there are tables with the identity $e$ and these three entries in which each symbol stands once in every row and column. None of them satisfies the law of brackets.
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 798
@@ -38,16 +36,10 @@ source:
 solves: x.grp.foundations.first-consequences.10
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape
-    $a^ic^j$. [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
-    from the permutations of three points.'
-- atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape
-    $a^ic^j$. [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
+  citation: '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed
     from the permutations of three points.'
 references:
-- grp.foundations.cancellation-left
-- grp.foundations.cancellation-right
+- grp.foundations.cayley-table-latin
 - grp.free.metacyclic-by-generators
 - grp.free.presentation
 - grp.zoo.dn
@@ -56,11 +48,11 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]]: every element and every product is pushed into the shape $a^ic^j$.
-    [[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the
-    permutations of three points.'
+  - '[[tech.realise-inside-a-concrete-group]]: associativity of the completed table is borrowed from the
+    permutations of three points. The completion uses [[grp.foundations.cayley-table-latin]].'
   related_uses:
-  - The rule $ca = a^{-1}c$ with $a^3 = c^2 = e$ is a presentation of the dihedral group of order $6$
+  - The table contains the rule $ca = a^{-1}c$. This rule with $a^3 = c^2 = e$ is a presentation of the dihedral group of order $6$
     ([[grp.zoo.dn]], [[grp.free.presentation]]). Pushing words into the shape $a^ic^j$ is the main tool
     for groups with one normal cyclic subgroup, as in [[grp.free.metacyclic-by-generators]]. That a group
-    of order $6$ with a non-commuting pair has this table is part of the classification of small groups.
+    of order $6$ with a non-commuting pair has this table is part of the classification of small groups. Another way to complete the
+    table is [[tech.rewrite-to-a-normal-form]].

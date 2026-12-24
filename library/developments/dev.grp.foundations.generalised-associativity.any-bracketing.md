@@ -21,7 +21,7 @@ There are five: $((ab)c)d$, $(a(bc))d$, $(ab)(cd)$, $a((bc)d)$ and $a(b(cd))$.
 
 With five factors there are fourteen ways, and with ten there are $4862$. The law of a group speaks of three factors only: $(xy)z = x(yz)$. Why should all the ways give the same element?
 
-For four factors, use the law with $x$, $y$ or $z$ standing for a product. For instance $((ab)c)d = (ab)(cd)$, with $x = ab$. The five ways [form a ring][^ring], and each step from one to the next is the law for three factors.
+For four factors, use the law with $x$, $y$ or $z$ standing for a product. For instance $((ab)c)d = (ab)(cd)$, with $x = ab$. Or use it inside one of the factors, as in $((ab)c)d = (a(bc))d$. The five ways [form a ring][^ring], and each step from one to the next is the law for three factors.
 
 [^ring]: ![ring]
   The five ways to compute $abcd$. Each line is one use of the law for three factors.
@@ -112,7 +112,7 @@ If one distinguishes positive and negative exponents, the first law has many cas
 
 *The others.* We have $a^{-n}a^n = a^0 = e$, so $a^{-n}$ is the inverse of $a^n$. For $(a^m)^n = a^{mn}$ fix $m$. It holds for $n = 0$. If one multiplies by $a^m$ or by its inverse $a^{-m}$, one goes from $n$ to $n + 1$ or to $n - 1$.
 
-Let $ab = ba$. Multiply from the left and from the right by $a^{-1}$, and get $ba^{-1} = a^{-1}b$. So $b$ commutes with $a$ and with $a^{-1}$, and in the same way so does $b^{-1}$. So in a product of factors $a$, $b$, $a^{-1}$, $b^{-1}$ any two may be exchanged. The products $(ab)^n$ and $a^nb^n$ contain the same factors.
+Let $ab = ba$. Multiply from the left and from the right by $a^{-1}$, and get $ba^{-1} = a^{-1}b$. So $b$ commutes with $a$ and with $a^{-1}$, and in the same way so does $b^{-1}$. So in a product of factors $a$, $b$, $a^{-1}$, $b^{-1}$ any two may be exchanged. The products $(ab)^n$ and $a^nb^n$ contain the same factors, also for negative $n$, since $(ab)^{-1} = b^{-1}a^{-1}$.
 :::
 
 In a group that is written with addition, $a^n$ becomes $na$. Then the laws read $ma + na = (m + n)a$ and $n(ma) = (nm)a$.
@@ -144,9 +144,9 @@ Brackets may be forgotten, the order may not. This is why the inverse of a produ
 
 ## Problems
 
-In the last problem the matrices have real entries, and $\begin{pmatrix} p & q \\ r & s \end{pmatrix}$ has the inverse $\frac{1}{ps - qr}\begin{pmatrix} s & -q \\ -r & p \end{pmatrix}$ if $ps - qr \neq 0$.
+In the first problem $S_3$ is the group of the permutations of $\lbrace 1, 2, 3 \rbrace$, and $(1\,2)$ is the one that exchanges $1$ and $2$. In the second, $\gcd(m, n) = 1$ says that $m$ and $n$ have no common divisor except $1$ and $-1$. In the last problem the matrices have real entries, and $\begin{pmatrix} p & q \\ r & s \end{pmatrix}$ has the inverse $\frac{1}{ps - qr}\begin{pmatrix} s & -q \\ -r & p \end{pmatrix}$ if $ps - qr \neq 0$.
 
-::problem x.grp.foundations.binary-operations.09
+::problem x.grp.foundations.exponents.08
 
 ::problem x.grp.foundations.exponents.04
 

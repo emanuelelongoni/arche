@@ -24,7 +24,7 @@ Do the same with the set of all integers, but so that $5$ is the identity.
 Give the number $x$ the label $x - 5$, and add the labels. So $x * y = (x - 5) + (y - 5) + 5 = x + y - 5$. Then $5 * y = y$. The inverse of $x$ is $10 - x$.
 :::
 
-What have we done? We had a set, a group, and a bijection between them.
+What have we done? We had a set, a group, and a bijection between them. Recall that two groups are *isomorphic* if there is a bijection between them that carries products to products.
 
 :::atom grp.foundations.transport-of-structure | Carrying a group to a set
 Let $G$ be a group and $f : G \to X$ a bijection. For $x = f(a)$ and $y = f(b)$ put
@@ -36,7 +36,7 @@ With this operation $X$ is a group, and it is isomorphic to $G$. The identity is
 
 There is nothing to check, except that every element of $X$ has exactly one name $f(a)$. Every law of $G$ holds in $X$ because it holds for the names.
 
-So every finite set that is not empty can be made into a group: number its elements and add modulo $n$. The empty set cannot, since a group has an identity. What about an infinite set whose elements nobody can put in a list, such as the set of all real functions?
+So every finite set that is not empty can be made into a group: number its elements and add modulo $n$. The empty set cannot, since a group has an identity. What about an infinite set whose elements nobody can put in a list, such as the set of all sets of real numbers that are not empty?
 
 :::pause
 What is needed to make a given infinite set $X$ into a group in this way?
@@ -56,7 +56,7 @@ Let $X$ be a set and $e$ one of its elements. Let $e * y = y$, and let $x * y = 
 In words: the product of some elements is the first of them that is not $e$, and it is $e$ if there is none. For two factors this is the definition. For three factors $x$, $y$, $z$, both $(x * y) * z$ and $x * (y * z)$ give the first of the three that is not $e$. So the brackets do not matter. And if one puts $e$ before or after $x$, the first factor that counts is still $x$.
 :::
 
-This rule makes no difference between small and large sets. But it is far from a group: nothing except $e$ has an inverse. For groups we shall see that no such simple rule can exist.
+This rule makes no difference between small and large sets. But it is far from a group: nothing except $e$ has an inverse. For groups we shall see that there is a price.
 
 ## A group made of finite subsets
 
@@ -65,14 +65,14 @@ Is there a construction that makes from any set $X$ a group? There is one, but i
 Let $X$ be a set, and let $\operatorname{Fin}(X)$ be the set of its finite subsets. For two of them let [$A \triangle B$][^delta] consist of the elements that lie in exactly one of $A$ and $B$.
 
 [^delta]: ![delta]
-  Two finite sets $A$ and $B$ of points. The dark points form $A \triangle B$.
+  Two finite sets $A$ and $B$ of points, each inside its circle. The dark points form $A \triangle B$.
 
 :::pause
 Show that $\operatorname{Fin}(X)$ is a group with this operation. What is the identity, and what is the inverse of $A$? For the brackets, ask which elements lie in $(A \triangle B) \triangle C$.
 +++
 The set $A \triangle B$ is finite. The identity is the empty set. And $A \triangle A$ is empty, so every $A$ is its own inverse.
 
-An element lies in $(A \triangle B) \triangle C$ exactly when it lies in one of the three sets or in all three, that is, in an odd number of them. The same is true for $A \triangle (B \triangle C)$.
+An element lies in $(A \triangle B) \triangle C$ if it lies in exactly one of $A$ and $B$ and not in $C$, or if it lies in $C$ and in both or neither of $A$ and $B$. So it lies in exactly one of the three sets, or in all three. The same is true for $A \triangle (B \triangle C)$.
 :::
 
 For a finite set $X$ with $n$ elements, $\operatorname{Fin}(X)$ has $2^n$ elements. This is too many. But infinite sets behave differently. With the *axiom of choice* it is known that an infinite set $X$ has as many finite subsets as elements: there is a bijection from $\operatorname{Fin}(X)$ to $X$. We use this fact here without proof.
@@ -88,7 +88,7 @@ The axiom of choice says: if a family of sets is given, none of them empty, one 
 If $X$ is finite, number its elements. If $X$ is infinite, take a bijection from $\operatorname{Fin}(X)$ to $X$. As $\operatorname{Fin}(X)$ is a group, this makes $X$ a group.
 :::
 
-In this group every element is its own inverse. The proof does not tell us the product of two given elements, since we do not know the bijection. We know only that there is one.
+If $X$ is infinite, every element is its own inverse in this group. The proof does not tell us the product of two given elements, since we do not know the bijection. We know only that there is one.
 
 ## Why choice cannot be avoided
 
@@ -115,7 +115,7 @@ In a group $xw = xw'$ gives $w = w'$. So $w \mapsto xw$ is injective. If all val
 So for each $x$ in $X$ there are elements $w$ of $W$ for which [$xw$ is also in $W$][^land]. As $W$ is well-ordered, there is a least such $w$. No choice is needed. Call it $w_x$, and call the product $v_x = xw_x$.
 
 [^land]: ![land]
-  Multiplication by $x$ sends the elements of $W$ to different places. Not all of them can land in $X$. The first that lands in $W$ is $w_x$.
+  Above, some elements of $W$, the least at the left. Multiplication by $x$ sends them to different places below. Not all of them can land in $X$. The first that lands in $W$ is $w_x$, the green point.
 
 :::pause
 Show that $x$ is determined by the two elements $w_x$ and $v_x$ of $W$.
@@ -144,10 +144,10 @@ The statement is about all sets at once. For a single set the axiom may not be n
 
 ## Problems
 
-The set of the numbers $0, 1, 2, \ldots$ is written $\mathbb{N}$. In the second problem $\mathcal{P}(X)$ is the set of all subsets of $X$, and $\mathbb{Z}/2$ is the group of the residues $0$ and $1$.
+The set of the numbers $0, 1, 2, \ldots$ is written $\mathbb{N}$. In the last problem a *choice function* for a family of sets sends each set of the family to one of its elements. For two of the eight families it is known that no proof without the axiom of choice exists. Find the two for which you have no rule.
 
 ::problem x.grp.order.zorn-equivalents.02
 
-::problem x.grp.order.sets-families-multisets.17
+::problem x.grp.order.zorn-equivalents.05
 
-::problem x.grp.order.zorn-equivalents.01
+::problem x.grp.order.zorn-equivalents.04

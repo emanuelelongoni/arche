@@ -1,0 +1,64 @@
+id: x.ana.conformal.fractional-order.solution
+kind: solution
+cluster: ana-conformal
+status: draft
+title: Finitely many zeros force an integer order
+gist: With finitely many zeros the function is a polynomial times the exponential of a polynomial, and the degree
+  of the second one is the order.
+body: |-
+  *The answer*
+
+  (a) holds because $f-w$ has the same order as $f$ for each $w\in\mathbb C$, and an entire function of finite order with finitely many zeros has an integer as its order. (b) The function is $\cos\sqrt z$, and its zeros are $\bigl(n-\frac12\bigr)^2\pi^2$ with $n=1,2,\ldots$
+
+  *The argument*
+
+  *Step 1.* If $g\ne0$ is entire of finite order $\lambda$ and has only finitely many zeros, then $\lambda$ is an integer. Let $\rho>\lambda$. By [[ana.conformal.hadamard]] $g(z)=z^me^{Q(z)}\prod_nE_p\bigl(\frac z{a_n}\bigr)$ with a finite product and a polynomial $Q$ of degree at most $\rho$. So $g=qe^S$ with polynomials $q$ and $S$. The polynomial $S$ is determined by $g$ up to a constant: if $qe^S=\tilde qe^{\tilde S}$, then $q$ and $\tilde q$ have the same zeros, so $\tilde q$ is a constant multiple of $q$, and $e^{S-\tilde S}$ is constant.
+
+  Let $d$ be the degree of $S$, with $d=0$ for a constant. We first see that $d\le\lambda$. There are $\rho_1>\lambda$ as near to $\lambda$ as we like for which $g$ satisfies the bound. For such a $\rho_1$ the exponent in the factorisation is the sum of $Q$, of degree at most $\rho_1$, and of the polynomials in the factors $E_p$, whose degree is at most $p\le\rho_1$. By the uniqueness this sum is $S$ up to a constant, so $d\le\rho_1$. So $d\le\lambda$. On the other hand $|S(z)|\le c(1+|z|^d)$ for some $c$, and $|q(z)|\le Ce^{|z|^\varepsilon}$ for each $\varepsilon>0$ with some $C$. So $g$ satisfies the bound for every $\rho>d$, and $\lambda\le d$. So $\lambda=d$.
+
+  *Step 2.* The equation $f(z)=w$ has infinitely many solutions for each $w\in\mathbb C$. As $|f(z)-w|\le|f(z)|+|w|$ and $|f(z)|\le|f(z)-w|+|w|$, the functions $f$ and $f-w$ satisfy bounds of the given form for the same $\rho$. So $f-w$ has the order $\lambda$, which is not an integer. The function $f-w$ is not $0$, since constants have the order $0$. By the first step it has infinitely many zeros.
+
+  *Step 3.* The function in (b) has the order $\frac12$, and its zeros are the numbers $\bigl(n-\frac12\bigr)^2\pi^2$. For $z=u^2$ the series is that of $\cos u$. As $|\cos u|\le e^{|u|}$, we have $|f(z)|\le e^{|z|^{1/2}}$. For $z=-x^2$ with $x>0$ we have $f(z)=\frac{e^x+e^{-x}}2\ge\frac12e^{|z|^{1/2}}$, so no $\rho<\frac12$ is possible. The zeros of $\cos u$ are the numbers $u=\pm\bigl(n-\frac12\bigr)\pi$ with $n\ge1$. In agreement with (a) there are infinitely many. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+solves: x.ana.conformal.fractional-order
+requires:
+- atom: ana.conformal.hadamard
+  capability: apply
+  reason: Write a function with finitely many zeros as a polynomial times an exponential.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g\ne0$ is entire of finite order $\lambda$ and has only finitely many zeros, then $\lambda$ is an
+    integer.
+  title: Finitely many zeros
+- id: s2
+  output: The equation $f(z)=w$ has infinitely many solutions for each $w\in\mathbb C$.
+  title: Every value is taken infinitely often
+  after:
+  - s1
+- id: s3
+  output: The function in (b) has the order $\frac12$, and its zeros are the numbers $\bigl(n-\frac12\bigr)^2\pi^2$.
+  title: The order of the series
+hypotheses:
+- hypothesis: The order $\lambda$ of $f$ is finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: The order $\lambda$ is not an integer
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/EntirePaths/FractionalOrder.lean
+  declaration: Arche.Lessons.EntirePaths.FractionalOrder.fractionalOrder
+  scope: Both parts. The order is the infimum of the admissible rho > 0, and it is finite if there is one. As in
+    the prose, ana.conformal.hadamard writes a function with finitely many zeros as qe^S and the degree of S is
+    the order; the polynomial q is the same for every rho by construction, so only the constant in S has to be compared.
+    For (b) the convergence and holomorphy of the series, its order 1/2 and its exact set of zeros are proved through
+    cos u with z = u^2.

@@ -1,0 +1,21 @@
+id: grp.wreath.embedding
+kind: statement
+cluster: grp-wreath
+status: draft
+title: Every extension lies in a wreath product
+gist: A group with a normal subgroup N and quotient Q is a subgroup of the wreath product of N by Q, and N is what
+  it has in common with the base.
+body: |-
+  Let $E$ be a group with a normal subgroup $N$, let $Q=E/N$, and let $\pi:E\to Q$ be the quotient map. Let $W=N^Q\rtimes Q$ be the unrestricted regular wreath product. Here $N^Q$ is the group of all functions $Q\to N$, and $(q\cdot f)(x)=f(q^{-1}x)$.
+
+  There is an injective homomorphism $\Phi:E\to W$ such that the composition with the projection $W\to Q$ is $\pi$. So $\Phi(N)=\Phi(E)\cap N^Q$. (Krasner and Kaloujnine)
+
+  So one group, which depends only on $N$ and $Q$, contains every group that is built from $N$ and $Q$, whether the extension splits or not. If $N$ and $Q$ are finite, the order of $W$ is $|N|^{|Q|}|Q|$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.products.wreath-product
+  capability: read
+  reason: Know the wreath product with all functions from Q to N as its base.

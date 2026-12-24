@@ -1,0 +1,19 @@
+id: grp.undecidable.adian-rabin
+kind: statement
+cluster: grp-undecidable
+status: draft
+title: No program recognises Markov properties
+gist: Given generators and relations, one cannot decide in general whether the group is trivial, finite, abelian
+  or free.
+body: |-
+  (Adian and Rabin) Let $E$ be a Markov property. There is no program that decides for each finite list of generators and relations whether the group that it defines has the property $E$.
+
+  In particular no program decides whether a finite list of generators and relations defines the trivial group. So no program decides whether two such lists define isomorphic groups.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.undecidable.markov-property
+  capability: read
+  reason: Know Markov properties and examples of them.

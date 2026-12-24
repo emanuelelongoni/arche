@@ -1,0 +1,34 @@
+id: grp.amenable.property-t
+kind: definition
+cluster: grp-amenable
+status: draft
+title: Kazhdan's property (T)
+gist: In a group with this property, a unitary representation that moves some vector only a little must fix some
+  vector exactly.
+body: |-
+  Let $G$ be a group without topology. A *unitary representation* of $G$ is a homomorphism $\pi$ from $G$ to the group of all surjective linear maps of a complex Hilbert space $H$ to itself that preserve the scalar product. We write $gv$ for $\pi(g)v$. A vector $v$ is *invariant* if $gv=v$ for all $g\in G$.
+
+  Let $K\subseteq G$ be finite and $\varepsilon>0$. A vector $v\in H$ with $|v|=1$ is *$(K,\varepsilon)$-invariant* if $|gv-v|<\varepsilon$ for all $g\in K$.
+
+  The group $G$ has *property (T)* if there are a finite set $K\subseteq G$ and a number $\varepsilon>0$ such that the following holds: every unitary representation of $G$ that has a $(K,\varepsilon)$-invariant vector also has an invariant vector $v\ne0$. Such a pair $(K,\varepsilon)$ is called a *Kazhdan pair*.
+
+  *Finite groups*
+
+  Every finite group has property (T) with $K=G$ and $\varepsilon=1$. If $|gv-v|<1$ for all $g$ and $|v|=1$, then the average $w=\frac1{|G|}\sum_ggv$ is invariant, and $|w-v|<1$, so $w\ne0$.
+
+  *The integers*
+
+  The group $\mathbb Z$ does not have property (T). For a real number $\theta$ let $k\in\mathbb Z$ act on $\mathbb C$ by multiplication with $e^{ik\theta}$. For a finite set $K$ and $\varepsilon>0$ the vector $1$ is $(K,\varepsilon)$-invariant if $\theta$ is small enough. If $0<\theta<2\pi$, there is no invariant vector except $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The group acts on Hilbert spaces.
+parts:
+- id: finite-groups
+  title: Finite groups
+- id: the-integers
+  title: The integers

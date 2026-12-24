@@ -1,0 +1,61 @@
+id: nt.approx.zeta-three.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: No integer lies between zero and one
+gist: If ζ(3) were a fraction, a sequence of positive integers would tend to zero.
+body: |-
+  *The idea*
+
+  (Beukers) The numbers $I_n=a_n\zeta(3)-b_n$ are positive and at most $2\zeta(3)\,27^{-n}$. They become integer combinations of $1$ and $\zeta(3)$ after multiplication with $d_n^3$, where $d_n$ is the least common multiple of $1,\ldots,n$. This factor is about $e^{3n}$, and $e^3<27$.
+
+  *The argument*
+
+  *Step 1.* For all large $n$ we have $d_n\le e^{1.05\,n}$. For a prime $p\le n$ the highest power of $p$ that divides $d_n$ is the largest power of $p$ that is at most $n$. So $d_n\le n^{\pi(n)}=e^{\pi(n)\ln n}$, where $\pi(n)$ is the number of primes up to $n$. By [[nt.analytic.prime-number-theorem]] $\frac{\pi(n)\ln n}n\to1$.
+
+  *Step 2.* The number $\zeta(3)$ is not a quotient $\frac ab$ of integers with $b\ge1$. Suppose that it is. By [[nt.approx.zeta-three-integrals]] the number $N_n=b\,d_n^3I_n=a_nd_n^3a-b\,d_n^3b_n$ is an integer, and it is positive. So $N_n\ge1$ for all $n$. But for large $n$, by Step 1,
+  $$N_n\le2b\,\zeta(3)\Bigl(\frac{e^{3.15}}{27}\Bigr)^n,$$
+  and $e^{3.15}<24$. So $N_n\to0$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The bound $d_n\le4^n$, which has an elementary proof, is not sufficient, since $4^3>27$. The exact rate is $\lim I_n^{1/n}=(\sqrt2-1)^4$, about $\frac1{34}$. This number is the largest value in the cube of the quotient whose $n$-th power occurs in Step 5 of [[nt.approx.zeta-three-integrals.proof]]. It is attained only at $x=y=\sqrt2-1$, $w=\frac1{\sqrt2}$. The numbers $I_n$ themselves are smaller than every constant multiple of $(\sqrt2-1)^{4n}$ for large $n$. That $\zeta(2)=\frac{\pi^2}6$ is irrational follows from the irrationality of $\pi^2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.approx.zeta-three
+requires:
+- atom: nt.approx.zeta-three-integrals
+  capability: apply
+  reason: It supplies positive numbers that are small and nearly integer combinations of one and ζ(3).
+- atom: nt.analytic.prime-number-theorem
+  capability: apply
+  reason: It shows that the common denominators grow more slowly than the integrals shrink.
+relations:
+- relation: uses
+  target: nt.approx.zeta-three-integrals.proof
+  reason: The remark on the exact rate refers to the integral in its fifth step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all large $n$ we have $d_n\le e^{1.05\,n}$.
+  title: The common denominators
+- id: s2
+  output: The number $\zeta(3)$ is not a quotient $\frac ab$ of integers with $b\ge1$.
+  title: The contradiction
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Approximation/ZetaThree.lean
+  declaration: Arche.Lessons.Approximation.ZetaThree.irrational
+  scope: 'The sum of the series 1/m³ is irrational. As in the prose: d_n ≤ n^π(n) and the prime number theorem (cited,
+    from Mathlib) give d_n ≤ e^(1.05n) for large n; for ζ(3) = A/B the numbers B·d_n³·I_n are positive integers,
+    and they tend to 0 because e^3.15 < 24 < 27. The closing remarks (4^n, the limit of I_n^(1/n), ζ(2)) are not
+    formalised.'

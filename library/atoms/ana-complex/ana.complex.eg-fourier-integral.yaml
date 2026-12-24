@@ -1,0 +1,51 @@
+id: ana.complex.eg-fourier-integral
+kind: example
+cluster: ana-complex
+status: draft
+title: Fourier integrals by residues
+gist: Replace the cosine by an exponential that decreases in the upper half plane, and then close the path there.
+body: |-
+  Let $t>0$. We compute
+  $$\int_{-\infty}^\infty\frac{\cos tx}{1+x^2}\,dx\qquad\text{and}\qquad\lim_{R\to\infty}\int_{-R}^R\frac{x\sin tx}{1+x^2}\,dx.$$
+
+  *The choice of the function*
+
+  In the upper half plane $\cos tz$ grows like $\frac12e^{t\operatorname{Im}z}$, so $\frac{\cos tz}{1+z^2}$ is useless on a large half circle. But $|e^{itz}|=e^{-t\operatorname{Im}z}\le1$ for $\operatorname{Im}z\ge0$, and $\cos tx$ is the real part of $e^{itx}$ for real $x$.
+
+  *The first integral*
+
+  Let $R>1$, and let $\gamma$ run from $-R$ to $R$ and back on the half circle $Re^{i\theta}$, $0\le\theta\le\pi$. It runs once around $i$ and not around $-i$. The residue of $\frac{e^{itz}}{1+z^2}=\frac{e^{itz}}{(z-i)(z+i)}$ at $i$ is $\frac{e^{-t}}{2i}$. The half circle contributes at most $\frac{\pi R}{R^2-1}$, which tends to $0$. By [[ana.complex.residue-paths]]
+  $$\int_{-\infty}^\infty\frac{e^{itx}}{1+x^2}\,dx=2\pi i\cdot\frac{e^{-t}}{2i}=\pi e^{-t}.$$
+  The real part is the first integral. So it is $\pi e^{-t}$. The imaginary part is $0$, as it must be for an odd function.
+
+  *The second integral*
+
+  Take $\frac{ze^{itz}}{1+z^2}$. Its residue at $i$ is $\frac{ie^{-t}}{2i}=\frac{e^{-t}}2$. On the half circle $\bigl|\frac z{1+z^2}\bigr|\le\frac R{R^2-1}$, and times the length $\pi R$ this does not tend to $0$. Now the decrease of the exponential is needed. For $0\le\theta\le\frac\pi2$ we have $\sin\theta\ge\frac{2\theta}\pi$, so
+  $$\int_0^\pi e^{-tR\sin\theta}\,d\theta\le2\int_0^{\pi/2}e^{-2tR\theta/\pi}\,d\theta\le\frac\pi{tR}.$$
+  So the half circle contributes at most $\frac{R^2}{R^2-1}\cdot\frac\pi{tR}$, which tends to $0$. The limit of $\int_{-R}^R\frac{xe^{itx}}{1+x^2}dx$ is $\pi ie^{-t}$, and its imaginary part gives
+  $$\lim_{R\to\infty}\int_{-R}^R\frac{x\sin tx}{1+x^2}\,dx=\pi e^{-t}.$$
+
+  *A check*
+
+  For $t\to0$ the first value tends to $\pi$, which is the integral of $\frac1{1+x^2}$. The second one also tends to $\pi$, although for $t=0$ the integral is $0$. This is possible because $\frac{x}{1+x^2}$ is not integrable.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue-paths
+  capability: apply
+  reason: Compute the integral over a half disc from the residue at one point.
+relations:
+- relation: same-idea-as
+  target: ana.complex.eg-line-integral
+  reason: The path is the same, and the new point is the choice of the function.
+parts:
+- id: the-choice-of-the-function
+  title: The choice of the function
+- id: the-first-integral
+  title: The first integral
+- id: the-second-integral
+  title: The second integral
+- id: a-check
+  title: A check

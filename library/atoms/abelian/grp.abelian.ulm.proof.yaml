@@ -1,0 +1,91 @@
+id: grp.abelian.ulm.proof
+kind: proof
+cluster: abelian
+status: draft
+title: Extend an isomorphism one element at a time
+gist: A height-preserving isomorphism between finite subgroups can be extended to any further element, because the
+  Ulm invariants provide a partner of the right height.
+body: |-
+  *The idea*
+
+  We build the isomorphism in countably many steps. At each step there is an isomorphism $V:S\to T$ between finite subgroups $S\le A$ and $T\le B$ that preserves heights, where the heights are taken in $A$ and in $B$. We show that such a $V$ can always be extended. The proof is due to Kaplansky and Mackey.
+
+  *Proper elements*
+
+  Let $S\le A$ be finite. An element $x\in A$ is called *proper* with respect to $S$ if $h(x)\ge h(x+s)$ for all $s\in S$. Every coset $x+S$ is finite, so it contains an element of greatest height, and this is proper. If $x$ is proper, then $h(x+s)=\min(h(x),h(s))$ for all $s\in S$. For $h(x)\ne h(s)$ this holds in general. For $h(x)=h(s)$ we have $h(x+s)\ge h(x)$, and properness gives equality.
+
+  *The argument*
+
+  *Step 1.* Let $S\le A$ be finite and $\sigma$ an ordinal; put $S_\sigma=S\cap A_\sigma$ and $S_\sigma^*=\{s\in S_\sigma:ps\in A_{\sigma+2}\}$; then there is an injective linear map
+  $$U:S_\sigma^*/S_{\sigma+1}\to A_\sigma[p]/A_{\sigma+1}[p],$$
+  and $U$ is not surjective if and only if $A_\sigma[p]$ contains an element of height $\sigma$ that is proper with respect to $S$. For $s\in S_\sigma^*$ there is $y\in A_{\sigma+1}$ with $ps=py$. Then $s-y\in A_\sigma[p]$. Another choice of $y$ changes $s-y$ by an element of $A_{\sigma+1}[p]$. So $s\mapsto s-y$ defines a homomorphism from $S^*_\sigma$ to $A_\sigma[p]/A_{\sigma+1}[p]$. Its kernel consists of the $s$ with $s\in A_{\sigma+1}$, so it is $S_{\sigma+1}$. All elements of $S_{\sigma+1}$ are in $S^*_\sigma$. This gives $U$. Both sides are killed by $p$, so $U$ is linear over $\mathbb F_p$.
+
+  Let $w\in A_\sigma[p]$ have the height $\sigma$. We show that $w$ is not proper exactly if its class is in the image of $U$. If $w$ is not proper, there is $s\in S$ with $h(w+s)\ge\sigma+1$. Then $h(s)=\sigma$, and $ps=p(w+s)\in A_{\sigma+2}$. So $-s\in S^*_\sigma$, and with $y=-(w+s)$ we get $p(-s)=py$ and $U(-s)=-s-y=w$. Conversely, let the class of $w$ be $U(s)$. Then $w=s-y+u$ with $y,u\in A_{\sigma+1}$, so $h(w-s)\ge\sigma+1$, and $w$ is not proper. Elements of $A_\sigma[p]$ whose class is not $0$ have the height $\sigma$. So the claim follows.
+
+  *Step 2.* Let $V:S\to T$ be a height-preserving isomorphism between finite subgroups of $A$ and $B$, and let $x\in A$ with $x\notin S$ and $px\in S$. Then the coset $x+S$ contains an element $x_0$, proper with respect to $S$ and of height $\sigma$, for which there is an element $w\in B$, proper with respect to $T$ and of height $\sigma$, with $pw=V(px_0)$. The greatest height that occurs in $x+S$ is an ordinal $\sigma$, because $0\notin x+S$ and $A$ is reduced. Among the finitely many elements of height $\sigma$ in $x+S$ choose $x_0$ such that $h(px_0)$ is as large as possible. We have $h(px_0)\ge\sigma+1$. Let $z=V(px_0)$, so $h(z)=h(px_0)$.
+
+  First let $h(z)=\sigma+1$. Then $z=pw$ with $w\in B_\sigma$, and $h(w)=\sigma$ because $h(pw)=\sigma+1$. Suppose that $w$ is not proper. Then there is $t\in T$ with $h(w+t)\ge\sigma+1$. So $h(t)=\sigma$ and $h(p(w+t))\ge\sigma+2$. Let $s\in S$ with $V(s)=t$. Then $h(s)=\sigma$, so $h(x_0+s)\ge\sigma$, and $h(x_0+s)=\sigma$ by the choice of $\sigma$. But $V(p(x_0+s))=z+pt=p(w+t)$, so $h(p(x_0+s))\ge\sigma+2$. This contradicts the choice of $x_0$.
+
+  Now let $h(z)\ge\sigma+2$. Then $px_0=pv$ with $v\in A_{\sigma+1}$. The element $x_0-v$ is in $A_\sigma[p]$. For $s\in S$ we have $h(x_0+s)\le\sigma<h(v)$, so $h(x_0-v+s)=h(x_0+s)\le\sigma=h(x_0-v)$. So $x_0-v$ has the height $\sigma$ and is proper with respect to $S$. By the first step the finite space $S^*_\sigma/S_{\sigma+1}$ has a smaller dimension than $A_\sigma[p]/A_{\sigma+1}[p]$, that is, a smaller dimension than $f_\sigma(A)=f_\sigma(B)$. The isomorphism $V$ preserves heights, so it maps $S^*_\sigma$ onto $T^*_\sigma$ and $S_{\sigma+1}$ onto $T_{\sigma+1}$. So $T^*_\sigma/T_{\sigma+1}$ has a finite dimension smaller than $f_\sigma(B)$, and the map $U$ for $T$ is not surjective. By the first step there is $w_1\in B_\sigma[p]$ of height $\sigma$ that is proper with respect to $T$. As $z\in B_{\sigma+2}$, there is $w_2\in B_{\sigma+1}$ with $pw_2=z$. Let $w=w_1+w_2$. Then $pw=z$. As before, adding $w_2$ of height at least $\sigma+1$ changes no height $h(w_1+t)\le\sigma$. So $w$ has the height $\sigma$ and is proper with respect to $T$.
+
+  *Step 3.* In the situation of the second step $V$ extends to a height-preserving isomorphism from $S+\mathbb Zx$ to $T+\mathbb Zw$. We have $S+\mathbb Zx=S+\mathbb Zx_0$. The element $w$ is not in $T$: otherwise $w-w=0$ would have a greater height than $w$, and $w$ would not be proper. Every element of $S+\mathbb Zx_0$ is $s+kx_0$ with $s\in S$ and exactly one $k\in\{0,\ldots,p-1\}$, and the same holds for $T+\mathbb Zw$. As $pw=V(px_0)$, the rule $s+kx_0\mapsto V(s)+kw$ is an isomorphism. For $k=0$ it preserves heights. Let $1\le k\le p-1$. Multiplication by an integer that is not divisible by $p$ is an automorphism of every abelian $p$-group whose elements have finite order, and it preserves heights. So it is enough to compare $s'+x_0$ and $V(s')+w$, where $s'\in S$ with $ks'=s$. Such an $s'$ exists, because multiplication by $k$ is also a bijection of $S$. Both elements are proper of the height $\sigma$ plus an element of the subgroup. So the heights are $\min(\sigma,h(s'))$ and $\min(\sigma,h(V(s')))$, and these are equal.
+
+  *Step 4.* The theorem holds. If $A\cong B$, the invariants agree, because the subgroups $A_\sigma$ are defined without choices. Now let the invariants agree, and let $a_1,a_2,\ldots$ and $b_1,b_2,\ldots$ be lists of all elements of $A$ and $B$. We begin with $V_0:0\to0$. Suppose that a height-preserving isomorphism $V_n:S_n\to T_n$ between finite subgroups is given. Some multiple $p^ka_{n+1}$ is $0$. If we adjoin $p^{k-1}a_{n+1},\ldots,pa_{n+1},a_{n+1}$ one after the other, omitting those that are already in the subgroup, each step has the form of the third step. After that we exchange the roles of $A$ and $B$ and adjoin $b_{n+1}$ in the same way. We get $V_{n+1}$, which extends $V_n$. The union of all $V_n$ is an isomorphism from $A$ to $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.abelian.ulm
+requires:
+- atom: grp.abelian.ulm-invariants
+  capability: apply
+  reason: All choices are controlled by heights.
+parts:
+- id: idea
+  title: The idea
+- id: proper-elements
+  title: Proper elements
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S\le A$ be finite and $\sigma$ an ordinal; put $S_\sigma=S\cap A_\sigma$ and $S_\sigma^*=\{s\in S_\sigma:ps\in
+    A_{\sigma+2}\}$; then there is an injective linear map $U:S_\sigma^*/S_{\sigma+1}\to A_\sigma[p]/A_{\sigma+1}[p]$.
+  title: The space left free by a finite subgroup
+- id: s2
+  output: If $V:S\to T$ is a height-preserving isomorphism between finite subgroups of $A$ and $B$, and $x\in A$
+    with $x\notin S$ and $px\in S$, then $x+S$ contains an element $x_0$, proper with respect to $S$ and of some
+    height $\sigma$, for which there is an element $w\in B$, proper with respect to $T$ and of height $\sigma$,
+    with $pw=V(px_0)$.
+  title: One more element
+  after:
+  - s1
+- id: s3
+  output: In the situation of the second step $V$ extends to a height-preserving isomorphism from $S+\mathbb Zx$
+    to $T+\mathbb Zw$.
+  title: The proper partner extends the isomorphism
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Back and forth
+  after:
+  - s3
+hypotheses:
+- hypothesis: A and B are countable
+  used_in:
+  - s4
+- hypothesis: A and B are reduced
+  used_in:
+  - s2
+  - s3
+- hypothesis: the Ulm invariants agree
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Ulm/Theorem.lean
+  declaration: Arche.Lessons.Ulm.Theorem.ulm_theorem
+  scope: Two countable reduced abelian p-groups with the same Ulm invariants, for all ordinals, are isomorphic.
+    The proof extends height-preserving isomorphisms between finite subgroups by one element at a time, back and
+    forth, as in the prose. Heights are expressed by membership in the subgroups A_sigma, and a finite isomorphism
+    is represented by its graph; the two consequences named in the statement atom are not formalised.

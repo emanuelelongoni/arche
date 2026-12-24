@@ -1,0 +1,100 @@
+id: grp.undecidable.adian-rabin.proof
+kind: proof
+cluster: grp-undecidable
+status: draft
+title: A group that collapses if a word is trivial
+gist: From a word one builds a group that is trivial if the word is, and otherwise contains a forbidden subgroup.
+body: |-
+  *The construction*
+
+  Let $C$ be a group with the generators $x_1,\ldots,x_n$ and finitely many relations, and let $w$ be a word in these generators and their inverses. Let $D_w$ be the group that has the generators $x_1,\ldots,x_n,a,b,c$, the relations of $C$, and the relations
+  $$\begin{aligned}a^{-1}\,b\,a&=c^{-1}b^{-1}\,c\,bc,\\a^{-2}b^{-1}\,a\,ba^2&=c^{-2}b^{-1}\,c\,bc^2,\\a^{-3}\,wbw^{-1}b^{-1}\,a^3&=c^{-3}\,b\,c^3,\\a^{-(3+i)}\,x_ib\,a^{3+i}&=c^{-(3+i)}\,b\,c^{3+i}\qquad(1\le i\le n).\end{aligned}$$
+
+  *A test for free subgroups*
+
+  Let elements $u_j=g_j^{-1}z_jg_j$ be given in a free product of groups. Suppose that $z_j^k\ne1$ for all $j$ and all $k\ne0$, and that for $j\ne l$ and all $k,k'\ne0$ the reduced sequences of the three factors of
+  $$z_j^k\cdot(g_jg_l^{-1})\cdot z_l^{k'}$$
+  are not empty and give a reduced sequence when they are put one after another. Then the $u_j$ are a basis of a free subgroup.
+
+  Proof: suppose that a nontrivial reduced word in the $u_j$ is $1$. A conjugate of this word is cyclically reduced, so it is $u_j^k$ with $k\ne0$, or $u_{j_1}^{k_1}\cdots u_{j_r}^{k_r}$ with $r\ge2$ and all $k_i\ne0$, where neighbours have different indices and also $j_r\ne j_1$. In the first case it is conjugate to $z_j^k\ne1$. In the second case conjugation with $g_{j_1}$ gives
+  $$z_{j_1}^{k_1}(g_{j_1}g_{j_2}^{-1})z_{j_2}^{k_2}\cdots z_{j_r}^{k_r}(g_{j_r}g_{j_1}^{-1}).$$
+  By assumption the sequences of these factors together form a reduced sequence that is not empty. So the element is not $1$.
+
+  *The argument*
+
+  *Step 1.* If $w\ne1$ in $C$, the $n+4$ elements that consist of $b$ and the left sides of the relations are a basis of a free subgroup of the free product $P=C*\langle a\rangle*\langle b\rangle$, where $a$ and $b$ have infinite order. We apply the test. The pairs $(z,g)$ are
+  $$(b,1),\quad(b,a),\quad(a,ba^2),\quad(wbw^{-1}b^{-1},a^3),\quad(x_ib,a^{3+i}).$$
+  The powers of $z$ for the pairs with $g=a^p$ have reduced sequences that contain only elements of $C$ and powers of $b$. This is clear for $b$. For $wbw^{-1}b^{-1}$ it holds because $w\ne1$, and for $x_ib$ it holds also if $x_i=1$ in $C$. For two pairs with $g=a^p$ and $g=a^{p'}$ the middle factor is $a^{p-p'}\ne1$. For the pair $(a,ba^2)$ and a pair with $g=a^p$ the middle factor is $ba^{2-p}$, and $p\ne2$. So the sequence is a power of $a$, then $b$, then a power of $a$, then the sequence of a power of $z$, which does not begin with a power of $a$. In the other order the middle factor is $a^{p-2}b^{-1}$, and the same holds.
+
+  *Step 2.* The $n+4$ elements that consist of $b$ and the right sides of the relations are a basis of a free subgroup of the free group $Q$ with the basis $b,c$. The group $Q$ is the free product of $\langle b\rangle$ and $\langle c\rangle$. The pairs $(z,g)$ are
+  $$(b,1),\quad(c,bc),\quad(c,bc^2),\quad(b,c^3),\quad(b,c^{3+i}).$$
+  For two pairs with $z=b$ the middle factor is a power of $c$ that is not $1$. For the second and the third pair it is $bc^{-1}b^{-1}$ or its inverse, and it stands between powers of $c$. For $(c,bc^q)$ with $q\in\{1,2\}$ and $(b,c^p)$ with $p\in\{0,3,4,\ldots\}$ it is $bc^{q-p}$ with $q\ne p$. It stands between a power of $c$ and a power of $b$. In the other order it is the inverse, and the same holds.
+
+  *Step 3.* If $w\ne1$ in $C$, then $C$ is isomorphic to a subgroup of $D_w$. By the first two steps there is an isomorphism between the free subgroups of $P$ and $Q$ that sends $b$ to $b$ and the left sides to the right sides. The amalgam of $P$ and $Q$ along these subgroups has the generators and the relations of $D_w$. By [[grp.trees.amalgam-normal-form]] $P$ is a subgroup of the amalgam, and $C$ is a subgroup of $P$.
+
+  *Step 4.* If $w=1$ in $C$, then $D_w$ is trivial. In $D_w$ we have $wbw^{-1}b^{-1}=1$, so the third relation gives $c^{-3}bc^3=1$, and $b=1$. The relations of the last kind now give $a^{-(3+i)}x_ia^{3+i}=1$, so $x_i=1$ for all $i$. The first relation becomes $1=c^{-1}cc=c$. The second becomes $a^{-2}aa^2=c^{-2}cc^2$, that is, $a=c=1$.
+
+  *Step 5.* The theorem holds. Let $G_+$ and $G_-$ be the groups that belong to the Markov property $E$, and let $U$ be a finitely presented group with an undecidable word problem. Let $C=U*G_-$. For a word $w$ in the generators of $U$ let $G_w=G_+*D_w$. A program can write down generators and relations of $G_w$ if $w$ is given.
+
+  If $w=1$ in $U$, then $G_w\cong G_+$ has the property $E$. If $w\ne1$ in $U$, then $w\ne1$ in $C$, because $U$ is a subgroup of the free product. So $G_-\subseteq C\subseteq D_w\subseteq G_w$ up to isomorphism, and $G_w$ does not have the property $E$. If a program could decide the property $E$, we could decide whether $w=1$ in $U$, a contradiction.
+
+  The property of being trivial is a Markov property with $G_+=1$ and $G_-=\mathbb Z/2$. If a program could decide whether two lists define isomorphic groups, it could compare a list with the empty list and decide whether the group is trivial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.undecidable.adian-rabin
+requires:
+- atom: grp.undecidable.novikov-boone
+  capability: apply
+  reason: Start from a group with an undecidable word problem.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Show that certain elements generate free subgroups.
+- atom: grp.trees.amalgam-normal-form
+  capability: apply
+  reason: The factors of an amalgam are subgroups of it.
+parts:
+- id: the-construction
+  title: The construction
+- id: a-test-for-free-subgroups
+  title: A test for free subgroups
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w\ne1$ in $C$, the $n+4$ elements that consist of $b$ and the left sides of the relations are a basis
+    of a free subgroup of the free product $P=C*\langle a\rangle*\langle b\rangle$, where $a$ and $b$ have infinite
+    order.
+  title: A free subgroup in the first group
+- id: s2
+  output: The $n+4$ elements that consist of $b$ and the right sides of the relations are a basis of a free subgroup
+    of the free group $Q$ with the basis $b,c$.
+  title: A free subgroup in the second group
+- id: s3
+  output: If $w\ne1$ in $C$, then $C$ is isomorphic to a subgroup of $D_w$.
+  title: The group for a word that is not trivial
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $w=1$ in $C$, then $D_w$ is trivial.
+  title: The group for a trivial word
+- id: s5
+  output: The theorem holds.
+  title: The decision
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: E is a Markov property
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Undecidable/AdianRabin.lean
+  declaration: Arche.Lessons.Undecidable.AdianRabin.adianRabin
+  scope: For a Markov property no computable function decides for each finite list of generators and relations whether
+    the group has the property; the cases of the trivial group and of the isomorphism of two groups are included.
+    The proof builds the groups of the text by explicit presentations, shows that they collapse or contain the given
+    group, and uses the certified theorem of Novikov and Boone; homomorphisms to iterated amalgams replace the identification
+    of the presented group with the amalgam, and the test for free subgroups is proved for at least two elements.

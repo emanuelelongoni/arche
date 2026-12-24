@@ -1,0 +1,119 @@
+id: ana.restriction.stein-tomas.proof
+kind: proof
+cluster: ana-restriction
+status: draft
+title: Treat one coordinate as time
+gist: The square of the restricted transform is a bilinear expression whose kernel decreases in one coordinate,
+  and a bound for fractional integrals sums up the slices.
+body: |-
+  *The idea*
+
+  (Tomas, Stein) Write $\int|\hat f|^2d\sigma$ as a double integral with $f$ twice. The kernel is the transform of the arc length, which decreases because the circle is curved. We use the decrease in one coordinate $t$ only, and in the other coordinate Plancherel's theorem.
+
+  *The argument*
+
+  We write $C$ for numbers that do not depend on $f$, and they may differ from place to place.
+
+  Let $\psi(s)=\sqrt{1-s^2}$, and let $\chi:\mathbb R\to[0,1]$ be continuously differentiable, $1$ for $|s|\le\frac1{\sqrt2}$, $0$ for $|s|\ge\frac45$, and monotone on each of the two half lines.
+
+  *Step 1.* It is enough to bound an integral over one arc, because
+  $$\int_S|\hat f|^2\,d\sigma\le\sqrt2\sum_{j=1}^4I(f_j)\qquad\text{with}\qquad I(f)=\int_{-4/5}^{4/5}\chi(s)\,|\hat f(s,\psi(s))|^2\,ds,$$
+  where $f_1,\ldots,f_4$ are the functions $f\circ\varrho$ for the four rotations $\varrho$ by multiples of the right angle. The circle is covered by four arcs, and each of them is the image of $\Gamma=\{(s,\psi(s)):|s|\le\frac1{\sqrt2}\}$ under one of these rotations. On $\Gamma$ we have $d\sigma=\frac{ds}{\sqrt{1-s^2}}\le\sqrt2\,ds$. The transform of $f\circ\varrho$ is $\hat f\circ\varrho$. The norm of $f\circ\varrho$ is that of $f$. So it is enough to bound $I(f)$.
+
+  *Step 2.* We have $I(f)=\int_{\mathbb R}\int_{\mathbb R}\int_{\mathbb R}(A_{t-t'}f_t)(v)\,\overline{f_{t'}(v)}\,dv\,dt\,dt'$, where $f_t(u)=f(u,t)$ and
+  $$(A_\tau h)(v)=\int_{\mathbb R}k(u-v,\tau)h(u)\,du,\qquad k(u,\tau)=\int_{-4/5}^{4/5}\chi(s)e^{-2\pi i(us+\tau\psi(s))}\,ds.$$
+  Write $|\hat f(s,\psi(s))|^2$ as the product of $\hat f(s,\psi(s))=\int\int f(u,t)e^{-2\pi i(us+t\psi(s))}du\,dt$ and its complex conjugate, with the variables $v,t'$ in the second factor. As $f$ is integrable, Fubini's theorem allows to integrate over $s$ first.
+
+  *Step 3.* For $\tau\ne0$ and $h\in L^1(\mathbb R)\cap L^2(\mathbb R)$ we have $\|A_\tau h\|_6\le C|\tau|^{-1/3}\|h\|_{6/5}$. The phase $-2\pi(us+\tau\psi(s))$ has the second derivative $-2\pi\tau\psi''(s)=2\pi\tau(1-s^2)^{-3/2}$, whose absolute value is at least $2\pi|\tau|$, for every $u$. As $\chi(\frac45)=0$ and $\int|\chi'|=2$, [[ana.asymptotics.van-der-corput]] (c) gives $|k(u,\tau)|\le\frac{16}{\sqrt{2\pi|\tau|}}$. So
+  $$\|A_\tau h\|_\infty\le\frac{16}{\sqrt{2\pi|\tau|}}\,\|h\|_1.$$
+  On the other hand, by Fubini's theorem $A_\tau h(v)=\int\chi(s)e^{-2\pi i\tau\psi(s)}\hat h(s)\,e^{2\pi ivs}\,ds$. So $A_\tau h$ has the Fourier transform $\chi e^{-2\pi i\tau\psi}\hat h$, whose absolute value is at most $|\hat h|$. By [[ana.transform.plancherel]] $\|A_\tau h\|_2\le\|h\|_2$. Now use [[ana.sobolev.riesz-thorin]] with $(p_0,q_0)=(1,\infty)$, $(p_1,q_1)=(2,2)$ and $\theta=\frac13$. Then $\frac1p=\frac23+\frac16=\frac56$ and $\frac1q=\frac16$, and the bound is $C\bigl(|\tau|^{-1/2}\bigr)^{2/3}=C|\tau|^{-1/3}$ for functions $h$ with finitely many values that are $0$ outside of a set of finite measure. For the given $h$ choose such functions $h_i$ with $|h_i|\le|h|$ and $h_i\to h$ almost everywhere. Then $A_\tau h_i\to A_\tau h$ at each point, and Fatou's lemma gives the bound for $h$.
+
+  *Step 4.* For $a\ge0$ in $L^{6/5}(\mathbb R)$ the function $J(t)=\int_{\mathbb R}|t-t'|^{-1/3}a(t')\,dt'$ satisfies $\|J\|_6\le C\|a\|_{6/5}$. Let $r>0$, and let $Ma$ be the maximal function of $a$. The part of the integral with $2^{-i-1}r\le|t-t'|<2^{-i}r$ is at most $(2^{-i-1}r)^{-1/3}\cdot2\cdot2^{-i}r\,Ma(t)$, and the sum over $i\ge0$ is $C\,r^{2/3}Ma(t)$. By Hölder's inequality with the exponents $\frac65$ and $6$ the part with $|t-t'|\ge r$ is at most $\|a\|_{6/5}\bigl(2\int_r^\infty\tau^{-2}d\tau\bigr)^{1/6}=\|a\|_{6/5}\bigl(\frac2r\bigr)^{1/6}$. If $a$ is not $0$ almost everywhere, then $Ma(t)>0$, and $Ma(t)<\infty$ for almost all $t$. Choose $r=\bigl(\frac{\|a\|_{6/5}}{Ma(t)}\bigr)^{6/5}$. This gives $J(t)\le C\|a\|_{6/5}^{4/5}Ma(t)^{1/5}$. So
+  $$\int J^6\,dt\le C\|a\|_{6/5}^{24/5}\int(Ma)^{6/5}\,dt\le C\|a\|_{6/5}^{24/5+6/5}=C\|a\|_{6/5}^6$$
+  by [[ana.sobolev.marcinkiewicz]] (b).
+
+  *Step 5.* Part (a) holds. Let $a(t)=\|f_t\|_{6/5}$. Then $\|a\|_{6/5}=\|f\|_{6/5}$. By the second and third steps, Hölder's inequality in $v$, the fourth step and Hölder's inequality in $t$
+  $$I(f)\le C\int\int|t-t'|^{-1/3}a(t)a(t')\,dt\,dt'\le C\|J\|_6\|a\|_{6/5}\le C\|f\|_{6/5}^2.$$
+  With the first step this proves (a) for $p=\frac65$. For $p=1$ we have $|\hat f|\le\|f\|_1$, and $\sigma(S)=2\pi$. The bound for $p=\frac65$ extends to all $f\in L^1\cap L^{6/5}$, because such an $f$ is the limit of functions in $\mathcal S(\mathbb R^2)$ in both norms, and then the transforms converge uniformly. So for $1<p<\frac65$ [[ana.sobolev.riesz-thorin]] with $q_0=q_1=2$ gives the bound for functions with finitely many values that are $0$ outside of a set of finite measure. For $f\in\mathcal S(\mathbb R^2)$ choose such functions $h_i$ with $|h_i|\le|f|$ and $h_i\to f$ almost everywhere. They converge in $L^1$ and in $L^p$, so the bound holds for $f$.
+
+  *Step 6.* Part (b) holds. For $f\in\mathcal S(\mathbb R^2)$ and $g\in L^2(\sigma)$ Fubini's theorem gives
+  $$\int_{\mathbb R^2}f(x)\,\overline{Eg(x)}\,dx=\int_S\hat f(\omega)\,\overline{g(\omega)}\,d\sigma(\omega).$$
+  By (a) with $p=\frac65$ the absolute value is at most $C\|f\|_{6/5}\|g\|_2$. The functions in $\mathcal S(\mathbb R^2)$ are dense in $L^{6/5}(\mathbb R^2)$, and $Eg$ is bounded and continuous. So the bound holds for every bounded measurable $f$ that is $0$ outside of a ball: such an $f$ is the limit in $L^{6/5}$ and in $L^1$ of functions in $\mathcal S(\mathbb R^2)$. Take $f=|Eg|^4Eg$ on a ball and $0$ elsewhere, and let $J$ be the integral of $|Eg|^6$ over the ball. Then $J\le CJ^{5/6}\|g\|_2$, so $J^{1/6}\le C\|g\|_2$. Let the ball grow. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.restriction.stein-tomas
+requires:
+- atom: ana.asymptotics.van-der-corput
+  capability: apply
+  reason: Bound the oscillating integral over a curved arc.
+- atom: ana.sobolev.riesz-thorin
+  capability: apply
+  reason: Interpolate between the bound by decay and the bound by Plancherel's theorem.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Bound the operator on a slice for square integrable functions.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Bound the maximal function on the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to bound an integral over one arc, because $\int_S|\hat f|^2\,d\sigma\le\sqrt2\sum_{j=1}^4I(f_j)\qquad\text{with}\qquad
+    I(f)=\int_{-4/5}^{4/5}\chi(s)\,|\hat f(s,\psi(s))|^2\,ds$.
+  title: One arc is enough
+- id: s2
+  output: We have $I(f)=\int_{\mathbb R}\int_{\mathbb R}\int_{\mathbb R}(A_{t-t'}f_t)(v)\,\overline{f_{t'}(v)}\,dv\,dt\,dt'$,
+    where $f_t(u)=f(u,t)$ and $(A_\tau h)(v)=\int_{\mathbb R}k(u-v,\tau)h(u)\,du,\qquad k(u,\tau)=\int_{-4/5}^{4/5}\chi(s)e^{-2\pi
+    i(us+\tau\psi(s))}\,ds$.
+  title: A bilinear expression
+- id: s3
+  output: For $\tau\ne0$ and $h\in L^1(\mathbb R)\cap L^2(\mathbb R)$ we have $\|A_\tau h\|_6\le C|\tau|^{-1/3}\|h\|_{6/5}$.
+  title: The operators on slices
+  after:
+  - s2
+- id: s4
+  output: For $a\ge0$ in $L^{6/5}(\mathbb R)$ the function $J(t)=\int_{\mathbb R}|t-t'|^{-1/3}a(t')\,dt'$ satisfies
+    $\|J\|_6\le C\|a\|_{6/5}$.
+  title: Fractional integration
+- id: s5
+  output: Part (a) holds.
+  title: The restriction theorem
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: The extension of functions from the circle
+  after:
+  - s5
+hypotheses:
+- hypothesis: $f\in\mathcal S(\mathbb R^2)$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p\le\frac65$
+  used_in:
+  - s5
+- hypothesis: $S$ is the unit circle
+  used_in:
+  - s1
+  - s3
+  note: 'Only the curvature is used: the second derivative of the function whose graph is the arc is never $0$.'
+lean:
+  path: lean/Arche/Lessons/Multipliers/SteinTomas.lean
+  declaration: Arche.Lessons.Multipliers.SteinTomas.stein_tomas
+  scope: 'Parts (a) and (b), with the circle parametrised by the angle t in (-pi, pi] at the point (sin t, cos t),
+    so that arc length is the measure dt (as in the certificate of ana.restriction.knapp). Steps 1 to 6 follow the
+    prose: four rotations, the bilinear expression (Arc.lean), van der Corput, Plancherel and Riesz-Thorin on the
+    slices (Slices.lean), fractional integration by the maximal function (Fractional.lean), Hölder, duality. Differences:
+    the bound of (a) is proved at once for all functions in L1, so the two approximations by Schwartz functions
+    in steps 5 and 6 are not needed; approximating functions with finitely many values satisfy |h_i| <= 2|h| instead
+    of |h_i| <= |h| (Interpolation.lean). The theorems of Marcinkiewicz and Riesz-Thorin are cited from TauCeti.
+    The remark on other dimensions, which the atom quotes without proof, is not formalised.'

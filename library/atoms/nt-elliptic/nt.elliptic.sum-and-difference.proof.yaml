@@ -1,0 +1,69 @@
+id: nt.elliptic.sum-and-difference.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Compute with the sum and the product
+gist: Only the squares of the second coordinates survive, and the equation of the curve replaces them.
+body: |-
+  *The idea*
+
+  Changing the sign of $y_2$ exchanges $x_+$ and $x_-$. So the sum and the product contain $y_1$ and $y_2$ only through $y_1^2$ and $y_2^2$.
+
+  *The argument*
+
+  Let $\sigma=x_1+x_2$, $\pi=x_1x_2$ and $\Delta=(x_1-x_2)^2=\sigma^2-4\pi$. The equation of the curve gives
+  $$y_1^2+y_2^2=x_1^3+x_2^3+a\sigma+2b=\sigma^3-3\sigma\pi+a\sigma+2b.$$
+
+  *Step 1.* We have $x_\pm=\frac{(y_1\mp y_2)^2}\Delta-\sigma$. The line through $P_1$ and $P_2$ has the slope $\frac{y_1-y_2}{x_1-x_2}$, and the first coordinate of $P_1+P_2$ is the square of the slope minus $\sigma$, by [[nt.elliptic.curve]]. For $P_1-P_2$ replace $y_2$ by $-y_2$.
+
+  *Step 2.* The formula for the sum holds. By Step 1 $\Delta(x_++x_-)=2(y_1^2+y_2^2)-2\sigma(\sigma^2-4\pi)=2\sigma\pi+2a\sigma+4b$.
+
+  *Step 3.* The formula for the product holds. The equation of the curve gives $y_1^2-y_2^2=(x_1-x_2)(x_1^2+x_1x_2+x_2^2+a)$. So $(y_1^2-y_2^2)^2=\Delta(\sigma^2-\pi+a)^2$. By Step 1
+  $$\Delta x_+x_-=\frac{(y_1^2-y_2^2)^2}\Delta-2\sigma(y_1^2+y_2^2)+\sigma^2\Delta=(\sigma^2-\pi+a)^2-2\sigma(\sigma^3-3\sigma\pi+a\sigma+2b)+\sigma^4-4\sigma^2\pi.$$
+  Expand the right side. The terms with $\sigma^4$, $\sigma^2\pi$ and $a\sigma^2$ cancel, and $\pi^2-2a\pi+a^2-4b\sigma$ remains. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.elliptic.sum-and-difference
+requires:
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: It gives the first coordinate of a sum by the slope of the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x_\pm=\frac{(y_1\mp y_2)^2}\Delta-\sigma$.
+  title: The two coordinates
+- id: s2
+  output: The formula for the sum holds.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: The formula for the product holds.
+  title: The product
+  after:
+  - s1
+hypotheses:
+- hypothesis: $P_1$ and $P_2$ lie on $E$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $x_1\ne x_2$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/SumDifference.lean
+  declaration: Arche.Lessons.EllipticCurves.SumDifference.sumDifference
+  scope: 'Both formulas for two points with different first coordinates, in the point group of y² = x³ + ax + b.
+    The proof follows Steps 1 to 3: slope of the line and change of sign of y₂, then the sum, then the product,
+    in terms of σ, π and Δ. The conditions 2 ≠ 0 and 4a³ + 27b² ≠ 0 are not used, so they are not assumed; the points
+    are assumed nonsingular instead.'

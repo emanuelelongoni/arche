@@ -1,0 +1,28 @@
+id: nt.genus.composition
+kind: statement
+cluster: nt-genus
+status: draft
+title: Composition of forms
+gist: Two quadratic forms of the same discriminant multiply to a third one, and this is the multiplication of ideals.
+body: |-
+  Let $D<0$ be the discriminant of a quadratic field $K$ with the ring of integers $\mathcal O$. A *form* is $q=(a,b,c)=ax^2+bxy+cy^2$ with integers $a>0$, $b$, $c$ and $b^2-4ac=D$. For an ideal $I\ne0$ let $q_I$ be its form $\frac{N(\alpha x+\beta y)}{N(I)}$ for a basis $\alpha,\beta$ of $I$ with $\operatorname{Im}\frac\beta\alpha>0$.
+
+  (a) For ideals $I,J\ne0$ there are bilinear expressions $X,Y$ in $(x,y)$ and $(u,v)$ with integer coefficients such that
+  $$q_I(x,y)\,q_J(u,v)=q_{IJ}(X,Y).$$
+
+  (b) (Dirichlet) If $a$ and $a'$ are coprime, the forms $(a,b,a'c)$ and $(a',b,ac)$ belong to ideals $I$ and $J$ such that $(aa',b,c)$ belongs to $IJ$, and
+  $$(ax^2+bxy+a'cy^2)(a'u^2+buv+acv^2)=aa'X^2+bXY+cY^2$$
+  with $X=xu-cyv$ and $Y=axv+a'yu+byv$.
+
+  (c) Every form represents positive integers that are coprime to any given integer $M\ge1$. Any two classes of forms contain forms $(a,b,a'c)$ and $(a',b,ac)$ as in (b).
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.ideals.forms
+  capability: state
+  reason: It attaches a form to each ideal and identifies the classes.
+- atom: nt.ideals.classes
+  capability: state
+  reason: The composition of classes of forms is the multiplication in this group.

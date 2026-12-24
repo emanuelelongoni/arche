@@ -1,0 +1,27 @@
+id: grp.fusion.alperin
+kind: statement
+cluster: grp-fusion
+status: draft
+title: Alperin's fusion theorem
+gist: If a group element carries one part of a Sylow subgroup into it again, it does so in steps that each normalise
+  a subgroup of the Sylow subgroup.
+body: |-
+  Let $G$ be a finite group, $p$ a prime number, and $P$ a Sylow $p$-subgroup of $G$. Let $A\le P$ and $g\in G$ with $gAg^{-1}\le P$. Then there are $n\ge1$, subgroups $Q_1,\ldots,Q_n$ of $P$ and elements $g_i\in N_G(Q_i)$ such that
+
+  (a) $g=g_ng_{n-1}\cdots g_1$,
+
+  (b) $A\le Q_1$, and $(g_i\cdots g_1)A(g_i\cdots g_1)^{-1}\le Q_{i+1}$ for $1\le i<n$,
+
+  (c) $N_P(Q_i)$ is a Sylow $p$-subgroup of $N_G(Q_i)$ for all $i$. (Alperin)
+
+  The same holds for a subset $A$ of $P$: apply the theorem to the subgroup that it generates.
+
+  So the question which elements of $P$ are conjugate in $G$ is answered by the normalisers of subgroups of $P$, one after the other. This is called *local* information, because only normalisers of nontrivial $p$-subgroups occur if $A$ generates a nontrivial subgroup.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Know Sylow subgroups and that they are conjugate.

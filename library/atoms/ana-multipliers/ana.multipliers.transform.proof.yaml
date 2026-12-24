@@ -1,0 +1,83 @@
+id: ana.multipliers.transform.proof
+kind: proof
+cluster: ana-multipliers
+status: draft
+title: One variable at a time
+gist: The transform is a product of commuting transforms in the single variables, and each of these is covered by
+  the theory on the line.
+body: |-
+  *The idea*
+
+  As $e^{-2\pi ix\cdot\xi}$ is the product of the $e^{-2\pi ix_j\xi_j}$, the transform is made of $n$ transforms in one variable.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (e) hold. The bound is clear, and $\hat f$ is continuous by dominated convergence. The formulas in (e) follow by substitution. Let $f\in\mathcal S(\mathbb R^n)$. Integration by parts in $x_j$ gives the transform of $\partial_jf$, and differentiation under the integral the one of $-2\pi ix_jf$. So $\hat f$ has continuous partial derivatives of all orders, and $\xi^\alpha\partial^\beta\hat f(\xi)$ is, up to a constant factor, the transform of $\partial^\alpha(x^\beta f(x))$. This function belongs to $\mathcal S(\mathbb R^n)$ and is integrable, since $(1+x_1^2)\cdots(1+x_n^2)$ times it is bounded. So its transform is bounded.
+
+  *Step 2.* For $f\in\mathcal S(\mathbb R^n)$ let $F_jf$ be the transform of $f$ in the variable $x_j$, with the other variables fixed; then $F_jf\in\mathcal S(\mathbb R^n)$, $F_jF_kf=F_kF_jf$, and $\hat f=F_1F_2\cdots F_nf$. The rules for one variable show that $x^\alpha\partial^\beta(F_jf)$ is a constant times $F_jg$ with some $g\in\mathcal S(\mathbb R^n)$. Now $|F_jg|$ is at most the integral of $|g|$ over $x_j$, which is bounded, because $(1+x_j^2)|g(x)|$ is bounded. So $F_jf\in\mathcal S(\mathbb R^n)$. The other two claims are [[ana.measure.fubini]].
+
+  *Step 3.* Parts (b) and (c) hold. By [[ana.transform.inversion]], used on each line parallel to the $j$-th axis, $F_j$ is a bijection of $\mathcal S(\mathbb R^n)$, and its inverse $G_j$ is the same integral with $e^{2\pi ix_j\xi_j}$. So $f=G_n\cdots G_1\hat f$, and by [[ana.measure.fubini]] this is the formula in (b). In the same way [[ana.transform.plancherel]] and Fubini's theorem give $\int F_jf\,\overline{F_jg}=\int f\,\overline g$, and so $\int\hat f\,\overline{\hat g}=\int f\,\overline g$ for $f,g\in\mathcal S(\mathbb R^n)$. The space $\mathcal S(\mathbb R^n)$ is dense in $L^2(\mathbb R^n)$, by the third step of [[ana.sobolev.weak.proof]]. So the map extends in exactly one way to a continuous linear map $F$ of $L^2(\mathbb R^n)$ that preserves $\int f\,\overline g$. Its image is closed and contains $\mathcal S(\mathbb R^n)$, so it is everything. Let $f\in L^1\cap L^2$. Cutting off and smoothing as in [[ana.sobolev.weak.proof]] gives $f_j\in\mathcal S(\mathbb R^n)$ with $f_j\to f$ in $L^1$ and in $L^2$. Then $\hat f_j\to\hat f$ uniformly and $\hat f_j\to Ff$ in $L^2$. So $Ff=\hat f$ almost everywhere.
+
+  *Step 4.* Part (d) holds. By the Cauchy–Schwarz inequality with the weight $|K(x-y)|$
+  $$\Bigl(\int|K(x-y)||f(y)|\,dy\Bigr)^2\le\|K\|_1\int|K(x-y)||f(y)|^2\,dy.$$
+  Integrate over $x$. This gives the existence and the bound. If $f\in L^1\cap L^2$, then by [[ana.measure.fubini]] the transform of $K*f$ is $\int\int K(x-y)f(y)e^{-2\pi i(x-y)\cdot\xi}e^{-2\pi iy\cdot\xi}\,dy\,dx=\hat K(\xi)\hat f(\xi)$. Such $f$ are dense in $L^2(\mathbb R^n)$, and both sides depend continuously on $f\in L^2(\mathbb R^n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.multipliers.transform
+requires:
+- atom: ana.transform.inversion
+  capability: apply
+  reason: Invert the transform in each single variable.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Compare the mean squares before and after the transform in one variable.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Do the integrations in any order.
+- atom: ana.sobolev.weak.proof
+  capability: apply
+  reason: Approximate in the norm by smooth functions with compact support.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (e) hold.
+  title: The rules
+- id: s2
+  output: For $f\in\mathcal S(\mathbb R^n)$ let $F_jf$ be the transform of $f$ in the variable $x_j$, with the other
+    variables fixed; then $F_jf\in\mathcal S(\mathbb R^n)$, $F_jF_kf=F_kF_jf$, and $\hat f=F_1F_2\cdots F_nf$.
+  title: The transform in one variable
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Inversion and Plancherel
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Convolutions
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f\in L^1(\mathbb R^n)$, or $f\in\mathcal S(\mathbb R^n)$, as the part says
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $K\in L^1(\mathbb R^n)$
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Transform.lean
+  declaration: Arche.Lessons.FourierMeans.Transform.transform
+  scope: 'All parts (a) to (e) in every dimension n, by the four steps of the prose: the transforms F_j in single
+    variables (auxiliary files OneVariable.lean and Variables.lean, with F_jF_k = F_kF_j as `Variables.K_comm`),
+    inversion and Plancherel''s theorem used on the line only, and the weighted Cauchy–Schwarz inequality for the
+    convolution. The Schwartz space is Mathlib''s, with bounds on the iterated derivatives in place of the bounds
+    on x^α ∂^β f; its density in L² is taken from Mathlib, as the prose cites it. In step 4 the density argument
+    runs over Schwartz functions instead of all of L¹ ∩ L².'

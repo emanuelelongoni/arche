@@ -1,0 +1,33 @@
+id: grp.fusion.frobenius-criterion
+kind: statement
+cluster: grp-fusion
+status: draft
+title: Frobenius' criterion for a normal p-complement
+gist: A finite group has a normal p-complement exactly if the normaliser of each p-subgroup acts on it like a p-group.
+body: |-
+  Let $G$ be a finite group and $p$ a prime number. The following are equivalent.
+
+  (a) $G$ has a normal $p$-complement.
+
+  (b) For every $p$-subgroup $H\ne1$ of $G$ the group $N_G(H)$ has a normal $p$-complement.
+
+  (c) For every $p$-subgroup $H$ of $G$ the group $N_G(H)/C_G(H)$ is a $p$-group. (Frobenius)
+
+  *Comparison with Burnside's criterion*
+
+  In [[grp.extensions.burnside-normal-complement]] the Sylow subgroup $P$ is contained in the centre of its normaliser. Then $P$ is abelian, and one normaliser is enough. Here $P$ can be any $p$-group, but all its subgroups have to be examined. The condition cannot be restricted to $H=P$ in general: in $G=S_4$ with $p=2$ the group $P$ of order $8$ is its own normaliser, so $N_G(P)/C_G(P)$ is a $2$-group. But the normal four-group $V$ has $N_G(V)/C_G(V)=S_4/V\cong S_3$, and $S_4$ has no normal subgroup of order $3$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: Know what a normal p-complement is.
+relations:
+- relation: generalises
+  target: grp.extensions.burnside-normal-complement
+  reason: The condition of Burnside is a special case of this criterion.
+parts:
+- id: comparison-with-burnside-s-criterion
+  title: Comparison with Burnside's criterion

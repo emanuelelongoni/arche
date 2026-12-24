@@ -1,0 +1,43 @@
+id: ana.complex.eg-line-integral
+kind: example
+cluster: ana-complex
+status: draft
+title: A rational function on the whole line, by residues
+gist: Close a long segment of the real axis with a half circle on which the integral becomes small.
+body: |-
+  We compute $\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^4}$.
+
+  *The path*
+
+  Let $R>1$. The path $\gamma$ runs on the real axis from $-R$ to $R$ and then on the half circle $Re^{it}$, $0\le t\le\pi$, back to $-R$. On the half circle $|1+z^4|\ge R^4-1$. So its part of the integral of $\frac1{1+z^4}$ is at most $\frac{\pi R}{R^4-1}$, and this tends to $0$ for $R\to\infty$.
+
+  *The winding numbers*
+
+  The zeros of $1+z^4$ are $e^{i\pi/4},e^{3i\pi/4}$ and their conjugates. The path lies in a half plane $\operatorname{Im}z>-\delta$ with a small $\delta>0$, and the two zeros with negative imaginary part are outside of it. By [[ana.complex.residue-paths]] (a) $\gamma$ does not run around them. Let $a$ be one of the other two. The whole circle $|z|=R$ runs once around $a$. Its integral of $\frac1{z-a}$ is the sum of the integral over $\gamma$ and the integral over the lower half circle from $-R$ to $R$ followed by the segment from $R$ to $-R$. This second path lies in a half plane without $a$ and contributes $0$. So $n(\gamma,a)=1$.
+
+  *The residues*
+
+  If $q$ has a simple zero at $a$, then $q(z)=(z-a)\bigl(q'(a)+\cdots\bigr)$, so $\operatorname{Res}_a\frac1q=\frac1{q'(a)}$. Here this is $\frac1{4a^3}=\frac a{4a^4}=-\frac a4$. As $e^{i\pi/4}+e^{3i\pi/4}=i\sqrt2$, the sum of the two residues is $-\frac{i\sqrt2}4$.
+
+  *The result*
+
+  $$\int_{-\infty}^\infty\frac{dx}{1+x^4}=2\pi i\cdot\Bigl(-\frac{i\sqrt2}4\Bigr)=\frac\pi{\sqrt2}\approx2.22.$$
+
+  The same computation works for each quotient $\frac{p(x)}{q(x)}$ of polynomials for which $q$ has no real zeros and its degree exceeds that of $p$ by at least $2$: the integral is $2\pi i$ times the sum of the residues at the zeros of $q$ with positive imaginary part.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue-paths
+  capability: apply
+  reason: Compute the integral over the closed path from two residues.
+parts:
+- id: the-path
+  title: The path
+- id: the-winding-numbers
+  title: The winding numbers
+- id: the-residues
+  title: The residues
+- id: the-result
+  title: The result

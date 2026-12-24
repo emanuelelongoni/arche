@@ -1,0 +1,49 @@
+id: ana.conservation.weak
+kind: definition
+cluster: ana-conservation
+status: draft
+title: Weak solutions of a conservation law
+gist: A function with jumps can satisfy a conservation law if the derivatives are moved to a test function.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be continuously differentiable. It is called the *flux*. Let $u_0:\mathbb R\to\mathbb R$ be measurable and bounded. We consider
+  $$u_t+f(u)_x=0\quad(x\in\mathbb R,\ t>0),\qquad u(x,0)=u_0(x).$$
+  A bounded measurable function $u:\mathbb R\times(0,\infty)\to\mathbb R$ is a *weak solution* if
+  $$\int_0^\infty\int_{\mathbb R}\bigl(u\,\varphi_t+f(u)\,\varphi_x\bigr)\,dx\,dt+\int_{\mathbb R}u_0(x)\varphi(x,0)\,dx=0\qquad\text{for all }\varphi\in\mathcal D(\mathbb R^2).$$
+
+  *Where the condition comes from*
+
+  If $u$ is continuously differentiable for $t\ge0$ and satisfies the equation, multiply by $\varphi$ and integrate by parts. This gives the condition. Conversely, let a weak solution be continuously differentiable for $t>0$ and continuous for $t\ge0$. Test functions that are $0$ near $t=0$ show that the equation holds, and then all others show that $u(x,0)=u_0(x)$ wherever $u_0$ is continuous.
+
+  *What is conserved*
+
+  If $u$ is a density of something that moves on the line, $f(u)$ is the amount that passes a point in the unit of time. For a smooth solution
+  $$\frac d{dt}\int_a^bu(x,t)\,dx=f(u(a,t))-f(u(b,t)).$$
+  This balance makes sense for functions with jumps. The weak form expresses it without any derivative of $u$.
+
+  *Initial values*
+
+  We use the following remark. Let $u$ be bounded and measurable, let the condition hold for all $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$, and let $\int_{-R}^R|u(x,t)-u_0(x)|\,dx\to0$ for $t\to0$ and each $R$. Then $u$ is a weak solution. To see it, let $\eta$ be a smooth function with values in $[0,1]$ that is $0$ for $t\le1$ and $1$ for $t\ge2$, and use the test function $\varphi(x,t)\eta(t/\varepsilon)$. The additional term is $\int\int u\varphi\,\frac1\varepsilon\eta'(t/\varepsilon)\,dx\,dt$. As $\int\frac1\varepsilon\eta'(t/\varepsilon)dt=1$, it tends to $\int u_0(x)\varphi(x,0)\,dx$ for $\varepsilon\to0$.
+
+  *An example of a flux*
+
+  For $f(u)=\frac{u^2}2$ the equation is $u_t+u\,u_x=0$. By [[ana.pde.burgers]] its smooth solutions break after a finite time if $u_0$ decreases somewhere. Weak solutions can go on.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.burgers
+  capability: read
+  reason: See that a smooth solution may stop to exist after a finite time.
+- atom: ana.distributions.distribution
+  capability: recognise
+  reason: Recognise the derivative in the sense of distributions.
+parts:
+- id: where-the-condition-comes-from
+  title: Where the condition comes from
+- id: what-is-conserved
+  title: What is conserved
+- id: initial-values
+  title: Initial values
+- id: an-example-of-a-flux
+  title: An example of a flux

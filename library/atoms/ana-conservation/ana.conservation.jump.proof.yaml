@@ -1,0 +1,78 @@
+id: ana.conservation.jump.proof
+kind: proof
+cluster: ana-conservation
+status: draft
+title: Move with the jump and integrate by parts on both sides
+gist: In coordinates that move with the jump, each side leaves a boundary term, and the two terms must cancel.
+body: |-
+  *The idea*
+
+  Away from the curve the weak form says that the equation holds. At the curve, integration by parts leaves $f(u)-s'u$, the flux as seen by an observer who moves with the jump. It must be the same on both sides.
+
+  *The argument*
+
+  *Step 1.* The integral is $0$ for all $\varphi\in\mathcal D(V_-)$ and all $\varphi\in\mathcal D(V_+)$ if and only if (a) holds. For such $\varphi$ integration by parts gives $-\int\int(u_t+f(u)_x)\varphi\,dx\,dt$, without boundary terms. The function $u_t+f(u)_x$ is continuous. If it is not $0$ at a point, take $\varphi\ge0$ with $\varphi>0$ at this point, and $0$ outside of a small disc on which the function has a constant sign.
+
+  *Step 2.* If (a) holds, then for all $\varphi\in\mathcal D(V)$
+  $$\int\int_{V_-}\bigl(u\varphi_t+f(u)\varphi_x\bigr)dx\,dt=\int_\alpha^\beta\bigl(f(u_-)-s'u_-\bigr)\varphi(s(t),t)\,dt.$$
+  Let $y=x-s(t)$, $w(y,t)=u(y+s(t),t)$ and $\Phi(y,t)=\varphi(y+s(t),t)$. Then $\Phi_y=\varphi_x$ and $\Phi_t=\varphi_t+s'\varphi_x$, and in the same way for $w$. So (a) becomes $w_t+(f(w)-s'w)_y=0$, and
+  $$u\varphi_t+f(u)\varphi_x=w\Phi_t+(f(w)-s'w)\Phi_y=(w\Phi)_t+\bigl((f(w)-s'w)\Phi\bigr)_y.$$
+  Integrate over $y<-\varepsilon$, where $w\Phi$ is continuously differentiable, and $(f(w)-s'w)\Phi$ is continuous with a continuous derivative in $y$. The integral of the first term over $t$ is $0$. The second term gives $\int(f(w)-s'w)\Phi\,dt$ at $y=-\varepsilon$. For $\varepsilon\to0$ the functions converge uniformly on the support of $\Phi$, and the claim follows. In the same way the integral over $V_+$ is $-\int_\alpha^\beta(f(u_+)-s'u_+)\varphi(s(t),t)\,dt$.
+
+  *Step 3.* The integral is $0$ for all $\varphi\in\mathcal D(V)$ if and only if (a) and (b) hold. By the first step (a) is necessary. If (a) holds, the second step says that the integral is $\int_\alpha^\beta b(t)\varphi(s(t),t)\,dt$ with
+  $$b=\bigl(f(u_-)-s'u_-\bigr)-\bigl(f(u_+)-s'u_+\bigr).$$
+  If $b=0$, it is $0$ for all $\varphi$. If $b(t_0)\ne0$, then $b$ has a constant sign near $t_0$, since it is continuous. Take $\varphi\ge0$ with $\varphi>0$ at $(s(t_0),t_0)$ that is $0$ outside of a small disc. Then the integral is not $0$. The condition $b=0$ is (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.conservation.jump
+requires:
+- atom: ana.conservation.weak
+  capability: read
+  reason: Know what has to be shown for test functions.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate in the order that suits each term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral is $0$ for all $\varphi\in\mathcal D(V_-)$ and all $\varphi\in\mathcal D(V_+)$ if and only
+    if (a) holds.
+  title: Away from the curve
+- id: s2
+  output: If (a) holds, then for all $\varphi\in\mathcal D(V)$ $\int\int_{V_-}\bigl(u\varphi_t+f(u)\varphi_x\bigr)dx\,dt=\int_\alpha^\beta\bigl(f(u_-)-s'u_-\bigr)\varphi(s(t),t)\,dt$.
+  title: The boundary terms
+- id: s3
+  output: The integral is $0$ for all $\varphi\in\mathcal D(V)$ if and only if (a) and (b) hold.
+  title: Both conditions
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuously differentiable
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $u$ is continuously differentiable on both sides and has limits at the curve
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $s$ is continuously differentiable
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ConservationLaws/Jump.lean
+  declaration: Arche.Lessons.ConservationLaws.Jump.jump
+  scope: 'The full equivalence, for a continuously differentiable flux and curve, an open V and a function u that
+    is continuously differentiable on both sides with limits at the curve. The three steps follow the prose: integration
+    by parts and a test function near a point, the coordinates that move with the jump with the limit from y < -ε
+    (theorems `left` and `right` in Boundary.lean), and the sign of the boundary term b(t). The set of times may
+    be any open set, not only an interval. The remark on the flux u²/2 is the theorem `burgers_speed`.'

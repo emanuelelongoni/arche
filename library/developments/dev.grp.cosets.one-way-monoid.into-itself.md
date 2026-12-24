@@ -12,7 +12,7 @@ assumes:
   - {atom: grp.foundations.order-of-element, capability: apply}
 ---
 
-Take the maps $t \mapsto 2^kt + b$ of the real line, where $k$ is an integer and $b$ is a fraction whose denominator is a power of two. One may do one of them after another, and one may undo each of them, and the result is again such a map. So they form a group $G$.
+Take the maps $t \mapsto 2^kt + b$ of the real line, where $k$ is an integer and $b$ is an integer or a fraction whose denominator is a power of two. One may do one of them after another, and one may undo each of them, and the result is again such a map. So they form a group $G$.
 
 In $G$ there are the shifts by integers, $h_m(t) = t + m$. They form a subgroup $H$. And there is the doubling $d(t) = 2t$. What becomes of $H$ if one conjugates it by $d$?
 
@@ -23,15 +23,15 @@ $$d\,h_m\,d^{-1} = h_{2m} .$$
 Every shift by an integer becomes a shift by an even integer. So $dHd^{-1}$ [lies in $H$, but it does not fill $H$][^ruler].
 
 [^ruler]: ![ruler]
-  The shifts by integers as marks on a ruler, and the same shifts conjugated by $d$.
+  The shifts by integers as marks on a ruler, and the same shifts conjugated by $d$. The ruler goes on at both ends.
 
 :::pause
 And what becomes of $H$ if one conjugates it by halving instead, that is, by $d^{-1}$?
 +++
-$d^{-1}h_md$ is the shift by $\frac m2$. So $H$ becomes the group of the shifts by all multiples of $\frac12$. It contains $H$, and it is larger.
+$d^{-1}h_md$ is the shift by $\frac m2$. So $H$ becomes the group of the shifts by all integer multiples of $\frac12$. It contains $H$, and it is larger.
 :::
 
-This looks strange. Conjugation by $d$ is an isomorphism from $H$ to $dHd^{-1}$. So the part is a perfect copy of the whole.
+This looks strange. Conjugation by $d$ matches the elements of $H$ one to one with those of $dHd^{-1}$, and it respects products. So the part is a perfect copy of the whole.
 
 ## A test that is not fair to inverses
 
@@ -44,7 +44,7 @@ So $d$ passes, and $d^{-1}$ does not.
 :::pause
 Which of the maps $x(t) = 2^kt + b$ pass for the shifts by integers?
 +++
-$x h_m x^{-1}$ is the shift by $2^km$. The number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ passes exactly when $k \ge 0$.
+We have $x^{-1}(t) = 2^{-k}(t - b)$. So $x h_m x^{-1}$ sends $t$ to $2^k\left(2^{-k}(t - b) + m\right) + b = t + 2^km$. It is the shift by $2^km$, and the number $b$ does not matter. If $k \ge 0$, all these shifts lie in $H$. If $k < 0$, the shift by $2^k$ does not. So $x$ passes exactly when $k \ge 0$.
 :::
 
 If $x$ and $y$ pass, then $xy$ passes. In our example this is clear, since the exponents $k$ are added. It is so in every group. A set with an associative multiplication and an identity is called a *monoid*. Inverses are not required.
@@ -76,7 +76,9 @@ Let $H \le G$. The *normaliser* of $H$ in $G$ is the set
 $$N_G(H) = \lbrace x \in G : xHx^{-1} = H \rbrace .$$
 :::
 
-It is a subgroup of $G$. It consists of the elements of the monoid $M(H)$ whose inverse also lies in $M(H)$. In any monoid such elements are called *units*.
+It consists of the $x$ that pass together with their inverse. If $x$ and $y$ do so, $xy$ and $x^{-1}$ do so too. So the normaliser is a subgroup of $G$.
+
+In any monoid, the elements that have an inverse in the monoid are called *units*.
 
 :::atom grp.cosets.one-way-units | The units
 The units of the monoid $M(H)$ form the group $N_G(H)$.
@@ -90,7 +92,7 @@ $x(t) = 2^kt + b$ and its inverse both pass exactly when $k \ge 0$ and $-k \ge 0
 
 ## The same thing in cosets
 
-Normality can be said with cosets: $xH = Hx$. How does one say that $x$ passes?
+Normality can be said with cosets: $xH = Hx$ for all $x$. How does one say that $x$ passes?
 
 :::atom grp.cosets.one-way-sides | One coset in the other
 Let $H \le G$ and $x \in G$. Then $xH \subseteq Hx$ exactly when $xHx^{-1} \subseteq H$. And $xH = Hx$ exactly when $xHx^{-1} = H$.
@@ -99,19 +101,19 @@ Let $H \le G$ and $x \in G$. Then $xH \subseteq Hx$ exactly when $xHx^{-1} \subs
 For one only has to multiply by $x^{-1}$ or by $x$ on the right.
 
 :::pause
-Write down the maps in $dH$ and in $Hd$. Which coset [is the smaller one][^sides]?
+Write down the maps in $dH$ and in $Hd$. Which coset is the smaller one?
 +++
 $dH$ consists of the maps $t \mapsto 2(t + m) = 2t + 2m$, and $Hd$ of the maps $t \mapsto 2t + m$. So $dH$ is the smaller one. For example $h_1d$, that is $t \mapsto 2t + 1$, lies in $Hd$ and not in $dH$.
 :::
 
-[^sides]: ![sides]
-  The maps $t \mapsto 2t + c$, one dot for each integer $c$. The two cosets $dH$ and $Hd$ consist of such maps.
+So a left coset [can lie properly inside][^sides] a right coset of the same subgroup. If $H$ is finite, that is impossible, since both have $|H|$ elements.
 
-So a left coset can lie properly inside a right coset of the same subgroup. If $H$ is finite, that is impossible, since both have $|H|$ elements.
+[^sides]: ![sides]
+  The maps $t \mapsto 2t + c$ in the two cosets, one dot for each $c$.
 
 ## When it cannot happen
 
-Take all this together: which assumption makes $xHx^{-1} \subseteq H$ an equality?
+When does $xHx^{-1} \subseteq H$ force the two to be equal?
 
 :::atom grp.order.conjugates-form-antichain | Three ways to be safe
 Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if $H$ has finite index in $G$, or if $x$ has finite order, then $xHx^{-1} = H$.
@@ -119,9 +121,9 @@ Let $H \le G$ and $x \in G$ with $xHx^{-1} \subseteq H$. If $H$ is finite, or if
 
 *If $H$ is finite*, then $xHx^{-1}$ has as many elements as $H$. A part of a finite set with equally many elements is the whole set.
 
-*If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, its index is $[G : H]$ times its index in $H$. So the index in $H$ is $1$.
+*If $H$ has finite index*, then $xHx^{-1}$ has the same index, for conjugation by $x$ carries the left cosets of $H$ to those of $xHx^{-1}$. As $xHx^{-1}$ lies in $H$, its index is $[G : H]$ times its index in $H$. As $[G : H]$ is finite, one may divide by it. So the index in $H$ is $1$.
 
-*If $x$ has finite order $n$*, use that products pass. $x$ passes, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
+*If $x$ has finite order $n$*, use that products pass. $x$ and $e$ pass, so $x^{n-1}$ passes. And $x^{n-1} = x^{-1}$. So both $x$ and its inverse pass.
 
 :::atom grp.order.false-conjugate-inside-is-equal | Without an assumption
 *"If $xHx^{-1} \subseteq H$, then $xHx^{-1} = H$."*
@@ -137,7 +139,7 @@ In this example $H$ must be infinite, its index must be infinite, and $d$ must h
 :::pause
 Which shifts lie in all of the groups $d^nHd^{-n}$ with $n \ge 0$? Which shifts lie in at least one of the groups $d^{-n}Hd^n$?
 +++
-A shift by $b$ that lies in all of the first groups has a $b$ that is divisible by every power of $2$. So $b = 0$. The second groups consist of the shifts by multiples of $\frac{1}{2^n}$. Together they contain exactly the shifts by fractions whose denominator is a power of two.
+A shift by $b$ that lies in all of the first groups has an integer $b$ that is divisible by every power of $2$. So $b = 0$, since an integer other than $0$ is divisible by only finitely many powers of $2$. The second groups consist of the shifts by multiples of $\frac{1}{2^n}$. Together they contain exactly the shifts by fractions whose denominator is a power of two.
 :::
 
 ## A test that is safe
@@ -154,13 +156,13 @@ If someone has tested only the generators and not their inverses, look for one o
 
 ## What to take with you
 
-- An inclusion between two things of the same kind is an equality only if something is finite. Look for what is finite.
-- If a condition is not symmetric in $x$ and $x^{-1}$, the elements that satisfy it may form only a monoid. Its units form a group.
+- From $xHx^{-1} \subseteq H$ one may not conclude that the two are equal. One may if $H$ is finite, or has finite index, or if $x$ has finite order.
+- The elements that pass a test may be closed under products and still not contain their inverses. Then they form only a monoid. Its units form a group.
 - To repair a test on generators, add the inverses of the generators.
 
 ## Problems
 
-In the first problem $gHg^{-1} \subsetneq H$ means that $gHg^{-1}$ lies in $H$ and is not equal to it. In the second one $\langle S \rangle$ is the subgroup generated by $S$. In the third one a *preorder* is a relation with $H \preccurlyeq H$, and with $H \preccurlyeq L$ whenever $H \preccurlyeq K$ and $K \preccurlyeq L$. The theorem on preorders says that it gives an order on the classes of elements with $H \preccurlyeq K$ and $K \preccurlyeq H$. A *Hasse diagram* is a picture of an order in which each thing is joined to the next larger ones above it.
+In the first problem $gHg^{-1} \subsetneq H$ means that $gHg^{-1}$ lies in $H$ and is not equal to it. In the second one $\langle S \rangle$ is the subgroup generated by $S$, and $N \trianglelefteq G$ means that $N$ is normal in $G$. In the third one a *preorder* is a relation with $H \preccurlyeq H$, and with $H \preccurlyeq L$ whenever $H \preccurlyeq K$ and $K \preccurlyeq L$. Put $H$ and $K$ into one class if $H \preccurlyeq K$ and $K \preccurlyeq H$. The theorem on preorders says that then $\preccurlyeq$ is a partial order on the classes, a *poset*: two classes that are each $\preccurlyeq$ the other are equal. A *Hasse diagram* is a picture of a poset in which each member is joined to the next larger ones above it.
 
 ::problem x.grp.cosets.normal-subgroups.14
 

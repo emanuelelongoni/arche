@@ -17,16 +17,18 @@ Let $s$ be the reflection of a square in one of its diagonals. The subgroup $H =
 
 Suppose that we want $H$ to be normal, and that we are ready to give up a part of $D_4$ for this. So we look for a subgroup $K$ with $H \le K \le D_4$ in which $H$ is normal. We could take $K = H$. But we would like to give up as little as possible.
 
+For a symmetry $k$, the element $ksk^{-1}$ is the reflection in the axis to which $k$ carries the axis of $s$. So $H$ is normal in $K$ if each $k$ in $K$ carries this axis to itself.
+
 :::pause
 Which symmetries of the square carry the axis of $s$ to itself?
 +++
-The identity, the half turn $r^2$, the reflection $s$ itself, and the reflection $r^2s$ in the other diagonal. For such a symmetry $k$ the element $ksk^{-1}$ is the reflection in the same axis. So it is $s$.
+The identity, the half turn $r^2$, the reflection $s$ itself, and the reflection $r^2s$ in the other diagonal.
 :::
 
-These four symmetries [form a subgroup][^axis], and $H$ is normal in it. No other symmetry can be allowed. So for this $H$ there is a best answer.
+These four symmetries [form a subgroup][^axis], and $H$ is normal in it. No other symmetry can be allowed, since for the other four $ksk^{-1}$ is $r^2s$, which is not in $H$. So for this $H$ there is a best answer.
 
 [^axis]: ![axis]
-  The axis of $s$, red. The other diagonal and the half turn leave it where it is. A quarter turn does not.
+  The square with the axis of $s$, red, and the axis of $r^2s$, dotted.
 
 Is there always one? It could happen that $H$ is normal in two subgroups $K$ and $L$, and that one has to choose between them.
 
@@ -37,6 +39,7 @@ $H$ is normal in $K$ exactly when $H \le K$ and $kHk^{-1} = H$ for each $k$ in $
 :::atom grp.cosets.normaliser | The normaliser
 Let $H$ be a subgroup of $G$. The *normaliser* of $H$ in $G$ is
 $$N_G(H) = \lbrace g \in G : gHg^{-1} = H \rbrace .$$
+Here $gHg^{-1}$ is the set of all $ghg^{-1}$ with $h$ in $H$. One says that $K$ *normalises* $H$ if $K \le N_G(H)$.
 :::
 
 :::pause
@@ -53,24 +56,26 @@ Let $H \le G$. The normaliser $N_G(H)$ is a subgroup of $G$ that contains $H$. I
 So $N_G(H)$ is the largest subgroup of $G$ in which $H$ is normal. And $H$ is normal in $G$ exactly when $N_G(H) = G$.
 :::
 
+For $h$ in $H$ we have $hHh^{-1} = H$. So $H$ lies in its normaliser. The rest is the definition.
+
 ## What $H$ does not notice
 
 The elements of the normaliser carry $H$ to itself. But they may move the elements of $H$. Some elements do not even do that.
 
 The *centraliser* of $H$ in $G$ is the set $C_G(H)$ of all $g$ in $G$ with $gh = hg$ for each $h$ in $H$. It is also a subgroup, and it lies in $N_G(H)$. For a single element $x$ one writes $C_G(x)$ for the set of all $g$ with $gx = xg$. And $C_G(G)$ is the *centre* $Z(G)$.
 
-An example in $S_4$: let $c = (1\,2\,3)$ and $H = \lbrace e, c, c^2 \rbrace$. To conjugate $c$ by $g$, replace the numbers in the cycle by their images, $gcg^{-1} = (g(1)\,g(2)\,g(3))$.
+An example in $S_4$: let $c = (1\,2\,3)$ and $H = \lbrace e, c, c^2 \rbrace$. The permutation $gcg^{-1}$ sends $g(1)$ to $g(2)$, $g(2)$ to $g(3)$ and $g(3)$ to $g(1)$. So $gcg^{-1} = (g(1)\,g(2)\,g(3))$.
 
 :::pause
 Find $N_{S_4}(H)$ and $C_{S_4}(H)$.
 +++
-$gcg^{-1}$ is in $H$ exactly when $g$ carries $\lbrace 1, 2, 3 \rbrace$ to itself. So $g$ leaves $4$ in its place, and the normaliser consists of the six permutations of $1, 2, 3$. It is equal to $c$ exactly when $g$ turns the three numbers round. So the centraliser is $H$ itself. The transposition $(1\,2)$ is in the normaliser, and it exchanges $c$ and $c^2$.
+As $c$ generates $H$, it is enough to look at $gcg^{-1}$. It is in $H$ exactly when $g$ carries $\lbrace 1, 2, 3 \rbrace$ to itself. So $g$ leaves $4$ in its place, and the normaliser consists of the six permutations of $1, 2, 3$. And $gcg^{-1} = c$ exactly when $g$ turns the three numbers round. So the centraliser is $H$ itself. The transposition $(1\,2)$ is in the normaliser, and it exchanges $c$ and $c^2$.
 :::
 
 [^nested]: ![nested]
-  The $24$ elements of $S_4$. The normaliser of $H$ has six elements (black and green), and the centraliser three (green).
+  The $24$ elements of $S_4$. The first row is the normaliser $N$ of $H$. The green dots are $H$, which is also its centraliser.
 
-So here $C_{S_4}(H) \le N_{S_4}(H) \le S_4$, and [each step is a proper one][^nested].
+So here [the centraliser][^nested] is smaller than the normaliser, and the normaliser is smaller than $S_4$.
 
 Each $g$ in the normaliser gives a map $H \to H$, $h \mapsto ghg^{-1}$. It respects products, and it can be undone. Such a map is called an *automorphism* of $H$. All automorphisms of $H$ form a group $\operatorname{Aut}(H)$. The centraliser consists of the $g$ for which this map does nothing.
 
@@ -86,7 +91,7 @@ Send $g$ in $N_G(H)$ to the automorphism $h \mapsto ghg^{-1}$ of $H$. This is a 
 Let $H \le G$. The quotient $N_G(H)/C_G(H)$ is isomorphic to a subgroup of $\operatorname{Aut}(H)$.
 :::
 
-For a homomorphism makes the quotient by its kernel isomorphic to its image. So the quotient acts on $H$, and only its identity element does nothing.
+Send the coset $gC_G(H)$ to the automorphism $h \mapsto ghg^{-1}$. Two elements give the same automorphism exactly when they lie in the same coset of the kernel. So this is well defined and injective, and it respects products. In this way each element of the quotient permutes the elements of $H$, and only the identity moves nothing.
 
 In the example $N/C$ has two elements. One does nothing, and the other exchanges $c$ and $c^2$. The group $H$ has no other automorphisms, since $c$ must go to an element of order $3$.
 
@@ -98,7 +103,7 @@ They are equal. An automorphism of $H$ leaves $e$ in its place, and so it leaves
 
 ## Products of subgroups
 
-The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. For that one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
+The product $HK$ of two subgroups is the set of all $hk$. In general it is not a subgroup. In $S_3$ the product of $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (1\,3) \rbrace$ has four elements, and $4$ does not divide $6$. To have a subgroup, one must be able to bring $hk \cdot h'k'$ into the form $h''k''$.
 
 :::atom grp.cosets.normalising-product | One normalises the other
 Let $H$ and $K$ be subgroups of $G$, and let $K \le N_G(H)$. Then $HK = KH$ is a subgroup of $G$, and $H$ is normal in it.
@@ -108,7 +113,7 @@ For $kh' = (kh'k^{-1})k$. So
 $$hk \cdot h'k' = h\,(kh'k^{-1}) \cdot kk' ,$$
 and $kh'k^{-1}$ lies in $H$. The same rule shows $KH \subseteq HK$, and with inverses one gets the other inclusion. And $(hk)^{-1} = k^{-1}h^{-1}$ lies in $KH = HK$. All elements of $H$ and of $K$ normalise $H$, and so do their products.
 
-What if each of the two normalises the other? Then one can say more about $n$ and $m$ from the two subgroups.
+Now let both subgroups be normal in $G$. Then one can say more.
 
 :::pause
 Let $N$ and $M$ be normal in $G$, let $n$ be in $N$ and $m$ in $M$. In which subgroups does the element $nmn^{-1}m^{-1}$ lie? Set the brackets in two ways.
@@ -128,18 +133,18 @@ The element $nmn^{-1}m^{-1}$ lies in $M$ and in $N$, as we have just seen. So it
 If the orders have no common divisor except $1$, then $N \cap M$ has one element. For its order divides both.
 :::
 
-Both must be normal. In $S_3$ the subgroups $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$, and the first one is normal. But $(1\,2)$ and $(1\,2\,3)$ do not commute.
+It is not enough that one of them is normal. In $S_3$ the subgroups $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$, and the first one is normal. But $(1\,2)$ and $(1\,2\,3)$ do not commute.
 
 ## Calculating with generators
 
-The elements that commute with $g$ form a subgroup $C_G(g)$. So if $g$ commutes with generators of $G$, it commutes with all of $G$.
+The elements that commute with $g$ form a subgroup $C_G(g)$. So if $g$ commutes with generators of a subgroup $H$, it commutes with all of $H$. This shortens the search for a centraliser. For $H = G$ it gives the centre.
 
 :::atom grp.cosets.centre-from-generators | The centre from generators
 Let $G$ be generated by a set $S$. Then $Z(G)$ consists of the elements that commute with each element of $S$.
 :::
 
 :::atom grp.cosets.eg-centre-of-dn | The centre of $D_n$
-Let $n \ge 3$, and let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners. It is generated by the turn $r$ by $\frac1n$ of a circle and a reflection $s$, and $sr^k = r^{-k}s$.
+Let $n \ge 3$, and let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners. Let $r$ be the turn by $\frac1n$ of a circle and $s$ a reflection. The elements are the rotations $r^k$ and the reflections $r^ks$, so $r$ and $s$ generate $D_n$. As $srs^{-1}$ is the turn the other way, $sr^k = r^{-k}s$.
 
 A reflection $r^ks$ does not commute with $r$, since $r \cdot r^ks = r^{k+1}s$ and $r^ks \cdot r = r^{k-1}s$, and $r^2 \neq e$.
 
@@ -149,13 +154,13 @@ So the centre is $\lbrace e \rbrace$ if $n$ is odd, and it consists of $e$ and [
 :::
 
 [^half]: ![half]
-  A hexagon has a half turn, and it carries each corner to the opposite one. In a pentagon no corner has an opposite corner.
+  From each corner a dotted line goes through the middle. In the hexagon it ends at the opposite corner, in the pentagon in the middle of a side. So only the hexagon has a half turn.
 
-## As large as possible and still abelian
+## Equal to its own centraliser
 
 A subgroup $A$ is abelian exactly when it lies in its own centraliser, $A \subseteq C_G(A)$. What does it mean that the two are equal?
 
-:::atom grp.cosets.maximal-abelian-self-centralising | Equal to its centraliser
+:::atom grp.cosets.maximal-abelian-self-centralising | Maximal abelian subgroups
 Let $A \le G$. Then $C_G(A) = A$ holds exactly when $A$ is abelian and no larger subgroup of $G$ that contains $A$ is abelian. Such an $A$ is called a *maximal abelian* subgroup. It contains the centre $Z(G)$.
 :::
 
@@ -167,24 +172,26 @@ $$\lbrace e, r, r^2, r^3 \rbrace, \quad \lbrace e, r^2, s, r^2s \rbrace, \quad \
 :::
 
 [^three]: ![three]
-  The rotations, the reflections in the diagonals with the half turn, and the other two reflections with the half turn.
+  The rotations; the reflections in the diagonals; the other two reflections. The half turn and $e$ belong to all three subgroups.
 
 :::pause
 Why is there no fourth one?
 +++
-A maximal abelian subgroup $A$ contains the centre $\lbrace e, r^2 \rbrace$, and it is larger, since the centre lies in the rotations. So it contains some $x$ other than $e$ and $r^2$. Then $A$ lies in $C(x)$. Each such $x$ lies in one of the three subgroups, and $C(x)$ is this subgroup: it contains these four elements, its order divides $8$, and it is not all of $D_4$, since $x$ is not in the centre. As $A$ is maximal, it is equal to it.
+A maximal abelian subgroup $A$ contains the centre $\lbrace e, r^2 \rbrace$. The centre itself is not maximal, since it lies in the abelian subgroup of the rotations. So $A$ contains some $x$ other than $e$ and $r^2$. Then $A$ lies in $C_{D_4}(x)$. Each such $x$ lies in one of the three subgroups, and $C_{D_4}(x)$ is this subgroup: it contains these four elements, its order divides $8$, and it is not all of $D_4$, since $x$ is not in the centre. As $A$ is maximal, it is equal to it.
 :::
+
+So *maximal* does not mean that there is only one. For the normaliser there was a single best answer. Here there are three, and none contains another.
 
 ## What to take with you
 
 - If you look for the largest thing with some property, collect all elements that are allowed, and see whether they are allowed together.
-- To show that a subgroup is normal, find a homomorphism whose kernel it is.
+- One way to show that a subgroup is normal is to find a homomorphism whose kernel it is.
 - The element $nmn^{-1}m^{-1}$ measures how far $n$ and $m$ are from commuting. Bracket it in two ways.
 - To find a centraliser, test the generators.
 
 ## Problems
 
-In the first problem $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. In the third one use that the number of conjugates of an element $x$ is the index of $C_G(x)$. In the last one a *field* is a set of numbers in which one can add, subtract, multiply and divide as usual, for example the rational numbers, and $GL_2(F)$ is the group of the invertible $2 \times 2$ matrices with entries in $F$.
+In the first problem $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. In the last one a *field* is a set with an addition and a multiplication that satisfy the usual rules, in which one can divide by everything except $0$. Examples are the rational numbers and the residues modulo $5$. And $GL_2(F)$ is the group of the invertible $2 \times 2$ matrices with entries in $F$.
 
 ::problem x.grp.cosets.centre-and-centralisers.20
 

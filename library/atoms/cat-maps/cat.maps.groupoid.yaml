@@ -1,0 +1,58 @@
+id: cat.maps.groupoid
+kind: definition
+cluster: cat-maps
+status: draft
+title: Groupoids
+gist: One object with its symmetries is a group, and several objects with all the ways to match them form a groupoid.
+body: |-
+  *The definition*
+
+  A *groupoid* is a category in which every arrow is an isomorphism.
+
+  Let $A$ be an object of any category in which the arrows $A\to A$ form a set. The isomorphisms from $A$ to $A$ form a group with composition as multiplication: $ab$ means $a\circ b$, first $b$ and then $a$. This group is the *automorphism group* of $A$, written $\operatorname{Aut}(A)$. In a groupoid it contains all arrows from $A$ to $A$.
+
+  A groupoid is *connected* if it has at least one object and there is an arrow from each object to each other object.
+
+  *What it is for*
+
+  A group records the ways in which one thing can be matched with itself. Two things of the same kind can often be matched in several ways as well, and none of these matchings is an identity. To calculate with them one needs arrows between different objects. The price is that $g\circ f$ is defined only if $f$ ends where $g$ begins.
+
+  *Examples*
+
+  - A groupoid with one object, whose arrows form a set, is a group [[cat.group.invertible]].
+  - Take all sets as objects and only the bijections as arrows. In the same way every category contains a groupoid: keep all objects, and keep only the isomorphisms. Identities, composites and inverses of isomorphisms are isomorphisms [[cat.iso.closure]].
+  - Let $\sim$ be an equivalence relation on a set. Take its elements as objects, with one arrow $x\to y$ if $x\sim y$ and none otherwise. This is a category because the relation is reflexive and transitive [[cat.order.thin]]. Because it is symmetric there is also an arrow $y\to x$. It is the inverse, since there is only one arrow $x\to x$ and only one arrow $y\to y$. All automorphism groups here are trivial.
+  - Let $X$ be a topological space. Take its points as objects and the classes $[\alpha]$ of homotopic paths from $a$ to $b$ as arrows $a\to b$, with $[\beta]\circ[\alpha]=[\alpha\cdot\beta]$ in the notation of [[top.loops.group]]. This is the *fundamental groupoid* of $X$. The inverse of $[\alpha]$ is the class of the same path run backwards. The arrows $a\to a$ are the elements of $\pi_1(X,a)$, multiplied in the opposite order.
+
+  *What is not one*
+
+  The category of all sets and all maps is no groupoid. The map from a set with two elements to a set with one element has no inverse.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: A groupoid is a category with one further condition.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The further condition says that every arrow has an inverse.
+- atom: cat.iso.closure
+  capability: apply
+  reason: Composites and inverses of isomorphisms stay among the isomorphisms, so the examples are categories.
+- atom: cat.order.thin
+  capability: read
+  reason: Read an equivalence relation as a category with at most one arrow each way.
+- atom: top.loops.group
+  capability: read
+  reason: Know paths, their homotopy classes and the group of loops for the last example.
+parts:
+- id: the-definition
+  title: The definition
+- id: what-it-is-for
+  title: What it is for
+- id: examples
+  title: Examples
+- id: what-is-not-one
+  title: What is not one

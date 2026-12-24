@@ -1,0 +1,50 @@
+id: x.cat.maps.is-it-a-category.solution
+kind: solution
+cluster: cat-maps
+status: draft
+title: Look for identities, then for composites
+gist: Two of the lists are categories, one lacks identities and one lacks composites.
+body: |-
+  *Answer*
+
+  (a) and (d) are categories. (b) is not one, because identities are missing. (c) is not one, because a composite is missing.
+
+  *The argument*
+
+  *Step 1.* The sets with the injective functions form a category. The identity function of a set is injective. If $f$ and $g$ are injective and $g(f(x))=g(f(y))$, then $f(x)=f(y)$ and so $x=y$. Hence $g\circ f$ is injective. By [[cat.examples.concrete-laws]] nothing else has to be checked.
+
+  *Step 2.* The sets with the functions that are not bijective do not form a category. The identity function of a set is bijective, so no identity function is among the arrows. Another arrow cannot take its place. Let $S=\{0,1\}$ and suppose that $i:S\to S$ is an allowed function with $i\circ f=f$ for every allowed $f:S\to S$. With the constant functions for $f$ we get $i(0)=0$ and $i(1)=1$. So $i$ is the identity function, which is not allowed.
+
+  *Step 3.* The real numbers with the arrows of (c) do not form a category. There are arrows $0\to1$ and $1\to2$. Their composite would be an arrow $0\to2$, and there is none since $|0-2|=2>1$. Identities would exist, because $|x-x|=0$.
+
+  *Step 4.* The groups with the functions that send the neutral element to the neutral element form a category. The identity function has this property. If $f(e)=e$ and $g(e)=e$, then $g(f(e))=e$. That the functions need not be homomorphisms does no harm. This category has the same objects as the usual category of groups and more arrows. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.maps.is-it-a-category
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Test identities and composites.
+- atom: cat.examples.concrete-laws
+  capability: apply
+  reason: For arrows that are functions two checks are enough.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets with the injective functions form a category.
+  title: Case (a)
+- id: s2
+  output: The sets with the functions that are not bijective do not form a category.
+  title: Case (b)
+- id: s3
+  output: The real numbers with the arrows of (c) do not form a category.
+  title: Case (c)
+- id: s4
+  output: The groups with the functions that send the neutral element to the neutral element form a category.
+  title: Case (d)

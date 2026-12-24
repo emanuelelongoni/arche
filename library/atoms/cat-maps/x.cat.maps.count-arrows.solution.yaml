@@ -1,0 +1,55 @@
+id: x.cat.maps.count-arrows.solution
+kind: solution
+cluster: cat-maps
+status: draft
+title: Every pair of objects contributes the same number
+gist: In a connected groupoid the arrows between any two objects are as many as the automorphisms of one.
+body: |-
+  *Answer*
+
+  (a) There are $n^2m$ arrows. (b) Either both groups have order $3$, or the orders are $p$ and $q$ with $p,q\ge1$ and $p+q=12$.
+
+  *The argument*
+
+  *Step 1.* A connected groupoid with $n$ objects, in which one automorphism group has $m$ elements, has $n^2m$ arrows. Any two objects are isomorphic, since every arrow is an isomorphism. By part (c) of [[cat.maps.isomorphisms-torsor]] all automorphism groups have $m$ elements, and there are $m$ arrows from each object to each other one. There are $n^2$ ordered pairs of objects.
+
+  *Step 2.* If a groupoid with two objects and $12$ arrows is connected, both automorphism groups have order $3$. By the first step $4m=12$. It occurs: let $G$ be a group of order $3$, take two objects, take a copy of $G$ as the set of arrows from each object to each object, and compose as in $G$.
+
+  *Step 3.* If there is no arrow from one object to the other, the orders $p$ and $q$ of the automorphism groups satisfy $p+q=12$, and every pair of positive integers with this sum occurs. There is no arrow in the other direction either, since its inverse would go the first way. So all arrows are automorphisms. Conversely take cyclic groups of orders $p$ and $q$ as the arrows from each object to itself, and no arrows between the two objects. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.maps.count-arrows
+requires:
+- atom: cat.maps.isomorphisms-torsor
+  capability: apply
+  reason: Between isomorphic objects there are as many arrows as automorphisms.
+- atom: cat.maps.groupoid
+  capability: read
+  reason: All arrows of a groupoid are isomorphisms.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A connected groupoid with $n$ objects, in which one automorphism group has $m$ elements, has $n^2m$ arrows.
+  title: A connected groupoid
+- id: s2
+  output: If a groupoid with two objects and $12$ arrows is connected, both automorphism groups have order $3$.
+  title: The connected case with twelve arrows
+  after:
+  - s1
+- id: s3
+  output: If there is no arrow from one object to the other, the orders $p$ and $q$ of the automorphism groups satisfy
+    $p+q=12$, and every pair of positive integers with this sum occurs.
+  title: The case without a connection
+hypotheses:
+- hypothesis: The groupoid in (a) is connected.
+  used_in:
+  - s1
+- hypothesis: $n$ and $m$ are positive integers.
+  used_in:
+  - s1

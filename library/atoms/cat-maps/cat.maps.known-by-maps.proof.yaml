@@ -1,0 +1,65 @@
+id: cat.maps.known-by-maps.proof
+kind: proof
+cluster: cat-maps
+status: draft
+title: Ask for the image of the identity
+gist: Every arrow into A is the identity of A followed backwards, so the matching is known once the identity has
+  been matched.
+body: |-
+  *The idea*
+
+  Among all arrows into $A$ one is special, the identity $1_A$. Each other arrow $g$ into $A$ is $1_A\circ g$. So a rule that respects composition is known as soon as its value at $1_A$ is known.
+
+  *The argument*
+
+  *Step 1.* The arrow $j=\tau_A(1_A)$ satisfies $\tau_X(g)=j\circ g$ for every $g:X\to A$. We have $g=1_A\circ g$. Now use that the $\tau$ respect composition, with $1_A$ in the place of $g$ and $g$ in the place of $h$. This gives $\tau_X(g)=\tau_A(1_A)\circ g=j\circ g$.
+
+  *Step 2.* No other arrow has this property. If $\tau_X(g)=j'\circ g$ for all $g$, take $X=A$ and $g=1_A$. Then $\tau_A(1_A)=j'\circ1_A=j'$. This proves (a).
+
+  *Step 3.* The arrow $j$ is an isomorphism. Since $\tau_B$ is surjective, there is an arrow $i:B\to A$ with $\tau_B(i)=1_B$. By the first step $j\circ i=1_B$. It remains to show $i\circ j=1_A$. Both are arrows $A\to A$, and
+  $$\tau_A(i\circ j)=j\circ(i\circ j)=(j\circ i)\circ j=j=\tau_A(1_A).$$
+  Since $\tau_A$ is injective, $i\circ j=1_A$. $\blacksquare$
+
+  *Remarks*
+
+  The proof looks at two objects $X$ only, $A$ and $B$. This does not weaken the theorem, because every object of the category may take the place of $A$ and of $B$. With all arrows reversed the same argument shows that an object is known by the arrows out of it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.maps.known-by-maps
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Write an arrow as the identity after itself.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: An isomorphism has an inverse on both sides.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The arrow $j=\tau_A(1_A)$ satisfies $\tau_X(g)=j\circ g$ for every $g:X\to A$.
+  title: The identity decides
+- id: s2
+  output: No other arrow has this property.
+  title: No other arrow
+- id: s3
+  output: The arrow $j$ is an isomorphism.
+  title: The arrow is an isomorphism
+  after:
+  - s1
+hypotheses:
+- hypothesis: The bijections respect composition.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Every $\tau_X$ is a bijection.
+  used_in:
+  - s3
+  note: Part (a) uses only that $\tau_X$ is a map.

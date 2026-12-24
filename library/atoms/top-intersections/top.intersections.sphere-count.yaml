@@ -1,0 +1,25 @@
+id: top.intersections.sphere-count
+kind: statement
+cluster: top-intersections
+status: draft
+title: Degree of a map to the sphere
+gist: A map from a closed surface to the sphere covers almost every point equally often if one counts with signs.
+body: |-
+  Let $f_i$, $i\in I$, be compatible, twice continuously differentiable maps from squares to $S^2$, and let
+  $$A(f)=\frac1{4\pi}\sum_{i\in I}\int_0^1\!\!\int_0^1\det(f_i,\partial_sf_i,\partial_tf_i)\,ds\,dt.$$
+
+  (a) If $e\in S^2$ is regular, there are only finitely many $(i,s,t)$ with $f_i(s,t)=e$, and $A(f)$ is the sum of the signs of $\det(f_i,\partial_sf_i,\partial_tf_i)$ at these points.
+
+  (b) Each nonempty open subset of $S^2$ contains regular points. So $A(f)$ is an integer, and the sum of the signs is the same for all regular points.
+
+  (c) Let $f_i^u$ be such a family for each $u\in[0,1]$, and let $f_i^u$, $\partial_sf_i^u$ and $\partial_tf_i^u$ be continuous functions of $(u,s,t)$. Then $A(f^u)$ does not depend on $u$.
+
+  The integer $A(f)$ is called the *degree* of the family.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.squares
+  capability: read
+  reason: Know compatible maps from glued squares and regular points.

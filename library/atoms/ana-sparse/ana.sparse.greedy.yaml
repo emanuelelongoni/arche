@@ -1,0 +1,30 @@
+id: ana.sparse.greedy
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Choose the best column, one at a time
+gist: If the columns are almost perpendicular, a method that never looks back finds the support without a single
+  error.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix whose columns $a_1,\ldots,a_n$ have length $1$, and $y\in\mathbb R^m$. *Orthogonal matching pursuit* begins with $S_0=\emptyset$ and $r_0=y$. As long as $r_k\ne0$, it makes two steps.
+
+  (a) Choose an index $j$ for which $|\langle a_j,r_k\rangle|$ is largest, and put $S_{k+1}=S_k\cup\{j\}$.
+
+  (b) Let $r_{k+1}=y-p$, where $p$ is the point nearest to $y$ in the span of the columns $a_i$ with $i\in S_{k+1}$.
+
+  Let $n\ge2$ and $y=Ax$, where the support $S$ of $x$ has $s\ge1$ elements, and let $(2s-1)\mu(A)<1$. Then, whichever index is taken when several are largest, the method stops after exactly $s$ rounds with $S_s=S$. The columns $a_i$ with $i\in S$ are independent, so the $x_i$ are the only coefficients with $y=\sum_{i\in S}x_ia_i$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.coherence
+  capability: read
+  reason: The hypothesis is a bound for the coherence.
+- atom: lin.svd.least-squares
+  capability: read
+  reason: Each round of the method solves a problem of least squares.
+relations:
+- relation: contrasts-with
+  target: ana.sparse.coherence-recovery
+  reason: The hypothesis is the same, but there the vector is found by minimising a sum and here by choosing columns.

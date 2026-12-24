@@ -1,0 +1,34 @@
+id: x.ana.sparse.one-parameter
+kind: problem
+cluster: ana-sparse
+status: draft
+title: A matrix with one parameter
+gist: Compare two ways to ask for a sparse solution on a matrix with two rows and three columns.
+body: |-
+  Let $b>0$ be a real number and
+  $$A=\begin{pmatrix}1&0&1\\0&1&b\end{pmatrix}.$$
+
+  (a) For which $b$ is every vector with at most one nonzero entry the only vector of this kind with its measurements?
+
+  (b) For which $b$ is every vector $x$ with at most one nonzero entry recovered by the smallest sum of absolute values, which means $\|z\|_1>\|x\|_1$ for all $z\ne x$ with $Az=Ax$?
+
+  (c) Take $b=3$ and $x=(0,1,0)$. Find the vector $z$ with $Az=Ax$ for which $\|z\|_1$ is least.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.null-space
+  capability: read
+  reason: Know the condition on the kernel.
+- atom: ana.sparse.spark
+  capability: read
+  reason: Know when a sparse solution is the only one.
+exercises:
+- atom: ana.sparse.null-space
+  capability: apply
+- atom: ana.sparse.spark
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

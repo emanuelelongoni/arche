@@ -1,0 +1,31 @@
+id: geo.inversion.circles
+kind: statement
+cluster: geo-inversion
+status: draft
+title: What inversion preserves
+gist: Circles and lines go to circles and lines, angles keep their size, and cross ratios are conjugated.
+body: |-
+  Let $I$ be the inversion in the circle with centre $c$ and radius $r>0$.
+
+  (a) $I\circ I$ is the identity, and the points with $I(z)=z$ are the points of the circle. For $z,w\in\mathbb C\setminus\{c\}$ we have
+  $$|I(z)-I(w)|=\frac{r^2\,|z-w|}{|z-c|\,|w-c|}.$$
+
+  (b) $I$ sends generalised circles to generalised circles. A line through $c$ goes to itself. A line that misses $c$ goes to a circle through $c$, and a circle through $c$ goes to a line that misses $c$. A circle with centre $a$ and radius $s\ne|a-c|$ goes to the circle with centre and radius
+  $$c+\frac{r^2(a-c)}{|a-c|^2-s^2},\qquad\frac{r^2s}{\bigl||a-c|^2-s^2\bigr|}.$$
+
+  (c) If $z_1,z_2,z_3,z_4\in\hat{\mathbb C}$ are different, then $\operatorname{cr}(I(z_1),I(z_2),I(z_3),I(z_4))$ is the complex conjugate of $\operatorname{cr}(z_1,z_2,z_3,z_4)$. So the absolute value of the cross ratio is preserved.
+
+  (d) Four different points of $\hat{\mathbb C}$ lie on a generalised circle if and only if their cross ratio is real.
+
+  (e) At $z\in\mathbb C\setminus\{c\}$ the derivative of $I$ is the real linear map $h\mapsto-r^2\,\bar h/\,\overline{(z-c)}^{\,2}$. It preserves the unsigned angle between two directions and reverses the orientation.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Know the formula for inversion.
+- atom: grp.linear.cross-ratio
+  capability: read
+  reason: Know the cross ratio of four points and its order of the points.

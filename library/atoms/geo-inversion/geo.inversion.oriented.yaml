@@ -1,0 +1,41 @@
+id: geo.inversion.oriented
+kind: definition
+cluster: geo-inversion
+status: draft
+title: Oriented circles as vectors
+gist: A circle with a chosen side is a vector of length one in a space with an indefinite inner product.
+body: |-
+  Let $E=\mathbb R\times\mathbb C\times\mathbb R$, a real vector space of dimension $4$, with the symmetric bilinear form
+  $$\langle(k,w,m),(k',w',m')\rangle=\operatorname{Re}(w\overline{w'})-\tfrac12(km'+k'm).$$
+
+  *Points*
+
+  For $z\in\mathbb C$ put $p(z)=(1,z,|z|^2)$, and put $p(\infty)=(0,0,1)$. These vectors satisfy $\langle p(z),p(z)\rangle=0$.
+
+  *Circles*
+
+  An *oriented circle* is a vector $v=(k,w,m)\in E$ with $\langle v,v\rangle=|w|^2-km=1$. It has the *curvature* $k$. Its circle and its *interior* are
+  $$K_v=\{z\in\hat{\mathbb C}:\langle v,p(z)\rangle=0\},\qquad D_v=\{z\in\hat{\mathbb C}:\langle v,p(z)\rangle>0\}.$$
+
+  For $z\in\mathbb C$ we have $-2\langle v,p(z)\rangle=k|z|^2-2\operatorname{Re}(\bar wz)+m$, and $\langle v,p(\infty)\rangle=-\frac k2$.
+
+  *The three cases*
+
+  If $k\ne0$, then $-2\langle v,p(z)\rangle=k\bigl(|z-\frac wk|^2-\frac1{k^2}\bigr)$. So $K_v$ is the circle with centre $w/k$ and radius $1/|k|$. For $k>0$ the interior is the open disc, and for $k<0$ it is the outside of the circle together with $\infty$. If $k=0$, then $|w|=1$, the set $K_v$ is the line $\operatorname{Re}(\bar wz)=\frac m2$ with $\infty$, and the interior is the open half-plane $\operatorname{Re}(\bar wz)>\frac m2$.
+
+  So every generalised circle is $K_v$ for exactly two oriented circles, $v$ and $-v$. Their interiors are its two sides.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: Know generalised circles and the point at infinity.
+parts:
+- id: points
+  title: Points
+- id: circles
+  title: Circles
+- id: the-three-cases
+  title: The three cases

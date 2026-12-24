@@ -1,0 +1,30 @@
+id: top.metrisation.nagata-smirnov
+kind: statement
+cluster: top-metrisation
+status: draft
+title: Which spaces are metric spaces
+gist: A topology comes from a metric exactly when points are closed, the space is regular, and it has a basis made
+  of countably many locally finite families.
+body: |-
+  (Nagata and Smirnov) Let $X$ be a topological space. The topology of $X$ comes from a metric if and only if the following three conditions hold.
+
+  (a) Points of $X$ are closed.
+
+  (b) $X$ is *regular*: for every open $V$ and $x\in V$ there is an open $U$ with $x\in U$ and $\overline U\subseteq V$.
+
+  (c) There are locally finite families $\mathcal B_1,\mathcal B_2,\ldots$ of open sets whose union is a basis of the topology.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.weights.finite
+  capability: read
+  reason: Know locally finite families.
+- atom: top.base.lists
+  capability: read
+  reason: Know what a basis of a topology is.
+relations:
+- relation: generalises
+  target: top.compact.metrisation
+  reason: A countable basis is a union of countably many families with one member each.

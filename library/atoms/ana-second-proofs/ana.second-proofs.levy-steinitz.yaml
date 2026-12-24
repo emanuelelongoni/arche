@@ -1,0 +1,23 @@
+id: ana.second-proofs.levy-steinitz
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: All sums of a series of vectors
+gist: The sums of the rearrangements of a convergent series of vectors fill a point, a line, a plane or a higher
+  affine subspace.
+body: |-
+  (Lévy and Steinitz) Let $d\ge1$, and let $x_1,x_2,\ldots$ be vectors in $\mathbb R^d$ such that $\sum x_n$ converges with the sum $S$. Let
+  $$\Gamma=\Bigl\{y\in\mathbb R^d:\sum_n|x_n\cdot y|<\infty\Bigr\},\qquad\Gamma^\perp=\{w\in\mathbb R^d:w\cdot y=0\text{ for all }y\in\Gamma\}.$$
+  Then $\Gamma$ is a linear subspace, and the set of all sums of convergent rearrangements $\sum x_{\sigma(n)}$ is $S+\Gamma^\perp$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know convergence and absolute convergence, here for the coordinates.
+relations:
+- relation: generalises
+  target: ana.second-proofs.rearrangement
+  reason: For $d=1$ the subspace is the whole line if the series does not converge absolutely.

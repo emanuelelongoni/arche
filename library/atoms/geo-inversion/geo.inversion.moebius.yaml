@@ -1,0 +1,32 @@
+id: geo.inversion.moebius
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Fractional linear maps up to conjugation
+gist: The number trace squared over determinant decides the type, except that the identity and the value zero need
+  care.
+body: |-
+  Let $F$ be a field. For an invertible matrix $M$ of size $2$ over $F$ let $f_M$ be its fractional linear map on $F\cup\{\infty\}$, considered as an element of $PGL_2(F)$. It is the identity if and only if $M$ is a multiple of the unit matrix. The number
+  $$\tau(f_M)=\frac{(\operatorname{tr}M)^2}{\det M}$$
+  depends only on $f_M$, because $M$ is determined up to a factor.
+
+  (a) Let $f_M$ and $f_N$ be different from the identity. If $\tau(f_M)\neq0$, then they are conjugate in $PGL_2(F)$ if and only if $\tau(f_M)=\tau(f_N)$. If $\tau(f_M)=0$, then they are conjugate if and only if $\tau(f_N)=0$ and $\det N/\det M$ is a square in $F$.
+
+  (b) Let $F=\mathbb C$ and let $f$ be different from the identity. If $\tau(f)=4$, then $f$ has exactly one fixed point and is conjugate to $z\mapsto z+1$. If $\tau(f)\ne4$, then $f$ has exactly two fixed points and is conjugate to $z\mapsto\kappa z$ for a number $\kappa\in\mathbb C\setminus\{0,1\}$ with
+  $$\kappa+\frac1\kappa=\tau(f)-2.$$
+  The pair $\{\kappa,\kappa^{-1}\}$ is determined by $f$.
+
+  (c) In the second case of (b) we have $|\kappa|=1$ if and only if $\tau(f)$ is real with $0\le\tau(f)<4$, and $\kappa$ is real and positive if and only if $\tau(f)$ is real with $\tau(f)>4$.
+
+  The identity has $\tau=4$ too. So $\tau$ does not distinguish it from $z\mapsto z+1$. The map is called *parabolic* if $\tau=4$ and it is not the identity, *elliptic* if $|\kappa|=1$, and *loxodromic* otherwise. A loxodromic map with $\kappa>0$ is *hyperbolic*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.mobius-circles
+  capability: read
+  reason: Know fractional linear maps.
+- atom: grp.linear.mobius-fixed-points-from-eigenlines
+  capability: read
+  reason: Fixed points are the eigenlines of a matrix.

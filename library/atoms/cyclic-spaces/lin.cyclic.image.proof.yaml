@@ -2,6 +2,8 @@ id: lin.cyclic.image.proof
 kind: proof
 cluster: cyclic-spaces
 status: draft
+title: Adding one to every exponent is applying the operator once
+gist: A polynomial gives a combination of the images of the vector, with the same coefficients.
 body: |-
   *Idea.* The vector $e_v(p)$ is the combination of $v, Tv, T^2v, \dots$ whose coefficients are those of $p$. Adding one to every exponent is the same as applying $T$ once more. All the claims come from these two remarks.
 
@@ -31,12 +33,12 @@ proves: lin.cyclic.image
 lean:
   path: lean/Arche/Lessons/Linear/CyclicSpace.lean
   declaration: Arche.Lessons.Linear.CyclicSpace.image
-  scope: All three parts and the case v = 0, for every linear operator on a vector space over a field, with
-    no condition on the dimension. Here evaluate is the finite sum of the definition, and q(T)w is written
-    evaluate T w q. The haves linear, shift, multiply, span, invariant and smallest are steps 1 to 6. The
-    first three call the lemmas evaluate_linear, evaluate_X_mul and evaluate_mul, which compare coefficients,
-    check the powers of x, and iterate, as in the prose. The closure conditions in step 4 are the fields of
-    cyclic. The lemma evaluate_eq_aeval, that evaluate agrees with Mathlib's aeval, is not used in the proof.
+  scope: All three parts and the case v = 0, for every linear operator on a vector space over a field, with no condition
+    on the dimension. Here evaluate is the finite sum of the definition, and q(T)w is written evaluate T w q. The
+    haves linear, shift, multiply, span, invariant and smallest are steps 1 to 6. The first three call the lemmas
+    evaluate_linear, evaluate_X_mul and evaluate_mul, which compare coefficients, check the powers of x, and iterate,
+    as in the prose. The closure conditions in step 4 are the fields of cyclic. The lemma evaluate_eq_aeval, that
+    evaluate agrees with Mathlib's aeval, is not used in the proof.
 requires:
 - atom: lin.cyclic.evaluation
   capability: apply
@@ -49,7 +51,8 @@ requires:
   reason: Check both identities for e_v in step 1, and use that T respects sums and multiples in step 2.
 - atom: lin.maps.vector-laws
   capability: apply
-  reason: Collect coefficients in step 1, check the conditions for a subspace in step 4, and use them for W in step 6.
+  reason: Collect coefficients in step 1, check the conditions for a subspace in step 4, and use them for W in step
+    6.
 - atom: lin.coords.basis
   capability: apply
   reason: The span in step 4 consists of the finite combinations of the family of vectors Tⁿv.
@@ -58,9 +61,9 @@ requires:
   reason: Add and multiply formal polynomials in steps 1 to 3.
 annotations:
   entry:
-  - Polynomials in K[x] are added and multiplied by scalars coefficient by coefficient. Every polynomial is a
-    finite combination of the powers of x. Multiplication is associative and distributive, a scalar can be taken
-    out of a product, and xᵐ · xⁿ = xᵐ⁺ⁿ.
+  - Polynomials in K[x] are added and multiplied by scalars coefficient by coefficient. Every polynomial is a finite
+    combination of the powers of x. Multiplication is associative and distributive, a scalar can be taken out of
+    a product, and xᵐ · xⁿ = xᵐ⁺ⁿ.
 steps:
 - id: linear
   output: The map e_v is K-linear, with e_v(xⁿ) = Tⁿv and e_v(1) = v.

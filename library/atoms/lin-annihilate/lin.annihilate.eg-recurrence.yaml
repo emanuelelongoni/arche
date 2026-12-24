@@ -1,0 +1,52 @@
+id: lin.annihilate.eg-recurrence
+kind: example
+cluster: lin-annihilate
+status: draft
+title: A recurrence is an equation for the shift
+gist: The sequences that obey a recurrence form a space on which moving one place to the left satisfies the polynomial
+  of the recurrence.
+body: |-
+  Let $K$ be a field, let $V$ be the space of all sequences $x=(x_0,x_1,x_2,\ldots)$ in $K$, and let $S$ be the *shift*, $(Sx)_m=x_{m+1}$. Let $k\ge1$ and $f=t^k+a_{k-1}t^{k-1}+\cdots+a_0$ in $K[t]$.
+
+  *The equation*
+
+  A sequence satisfies $f(S)x=0$ exactly when
+  $$x_{m+k}=-a_{k-1}x_{m+k-1}-\cdots-a_0x_m\qquad\text{for all }m\ge0.$$
+  So the solutions of the recurrence form the kernel $W$ of $f(S)$. The first $k$ terms can be chosen freely and decide all others, so $\dim W=k$. The shift maps $W$ into itself, because $S$ commutes with $f(S)$.
+
+  *The smallest equation*
+
+  Let $e\in W$ be the solution that begins with $k-1$ zeros and then a $1$. Among the first $k$ terms of $S^ie$, for $0\le i<k$, the $1$ stands $i$ places earlier, with only zeros before it. So $e,Se,\ldots,S^{k-1}e$ are independent, and they are a basis of $W$. An equation for $S$ on $W$ of degree less than $k$ would be a relation between them. So the minimal polynomial of $S$ on $W$ is $f$. It divides the characteristic polynomial, which is monic of the same degree $k$, so the two are equal.
+
+  *Numbers*
+
+  Take $K=\mathbb Q$ and $x_{m+2}=5x_{m+1}-6x_m$. Here $f=t^2-5t+6=(t-2)(t-3)$. The sequences $(2^m)$ and $(3^m)$ are eigenvectors of $S$ with the eigenvalues $2$ and $3$, so they are independent, and they are a basis of $W$. The solution with $x_0=0$ and $x_1=1$ is $x_m=3^m-2^m$. It begins with $0,1,5,19,65$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: Find a vector whose shortest equation is that of the operator.
+- atom: lin.turn.independent
+  capability: apply
+  reason: Combine solutions that belong to different numbers.
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Restrict the shift to the solutions.
+parts:
+- id: the-equation
+  title: The equation
+- id: the-smallest-equation
+  title: The smallest equation
+- id: numbers
+  title: Numbers
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Examples.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Examples.recurrence
+  scope: 'Every claim, for every field and k ≥ 1: the kernel of f(S) is the space of solutions, the first k terms
+    are free and decide the rest, dim W = k, W is invariant; the solution e, the place of the 1 in S^i e, the basis
+    e, …, S^(k-1)e, the minimal and the characteristic polynomial; the example over the rationals with its eigenvectors,
+    basis, solution 3^m - 2^m and first five terms. The route is that of the prose; the theorem of Cayley and Hamilton
+    and the independence of eigenvectors for different eigenvalues are taken from Mathlib, as known.'

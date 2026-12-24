@@ -62,11 +62,17 @@ hypotheses:
   used_in:
   - s1
 - hypothesis: $k\ne0$.
-  used_in:
-  - s1
-  - s2
-  - s3
+  used_in: []
+  note: It makes CD a real side, so that the figure has four corners, and the ratios of the two homotheties different
+    from 0. The equations do not need it.
 - hypothesis: $A,B,D$ are not on one line.
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Trapezium.lean
+  declaration: Arche.Lessons.First.G1Affine.Trapezium.trapezium
+  scope: Parts (a) and (b) in an affine space of dimension 2, with the two maps of the prose, their fixed points
+    T and S, and the proof that they are homotheties with the ratios k and -k that send M to N. It is also proved
+    that M and N differ and that the sides and diagonals are lines. That a centre lies on a line is shown by one
+    formula for T-P, and not by the case distinction T = A of the prose.

@@ -89,18 +89,32 @@ hypotheses:
 - hypothesis: $K$ has more than two elements.
   used_in:
   - s2
+  - s3
+  - s4
+  - s6
 - hypothesis: $\dim V\ge2$.
   used_in:
   - s3
   - s4
+  - s6
 - hypothesis: $f$ is a bijection.
   used_in:
   - s1
   - s2
   - s4
+  - s5
 - hypothesis: The image of every line is a line.
   used_in:
   - s1
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/LinesConverse.lean
+  declaration: Arche.Lessons.First.G1Affine.LinesConverse.certificate
+  scope: 'All parts (a), (b), (c) for two fields K and K'' and any dimension of V at least 2, infinite included
+    (the hypotheses are 2 ≤ Module.rank K V and 2 < the cardinal of K). Steps 1 to 4 are separate lemmas in Lines.lean
+    and follow the prose: independent points, parallels through the plane E'' with the same two auxiliary points,
+    sums, one isomorphism of fields; the case of geo.affine.meet (d) that is needed, two lines of a plane, is proved
+    there. In (c) the fields with a prime number of elements, the rational numbers and the real numbers are treated
+    by the arguments of the prose.'

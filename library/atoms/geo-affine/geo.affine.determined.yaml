@@ -22,6 +22,9 @@ requires:
 - atom: geo.affine.independent
   capability: read
   reason: The images are prescribed on a frame.
+- atom: geo.affine.coordinates
+  capability: read
+  reason: The formula for the map uses the coordinates that belong to the frame.
 relations:
 - relation: same-idea-as
   target: lin.maps.linear

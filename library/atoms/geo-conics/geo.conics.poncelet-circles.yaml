@@ -1,0 +1,24 @@
+id: geo.conics.poncelet-circles
+kind: statement
+cluster: geo-conics
+status: draft
+title: Closed polygons between two circles
+gist: If one polygon with n sides fits between two circles, one inside the other, then every point of the outer
+  circle is a corner of such a polygon.
+body: |-
+  Let $S$ be a circle, and let $D$ be a circle in the interior of $S$. For $P\in S$ let $T(P)$ be the second point of $S$ on the tangent to $D$ through $P$ that has $D$ on its left when one goes from $P$ into the interior of $S$.
+
+  Let $n\ge1$. If $T^n(P_0)=P_0$ for one point $P_0\in S$, then $T^n(P)=P$ for all $P\in S$.
+
+  The polygon with the corners $P_0,T(P_0),T^2(P_0),\ldots$ may run around $D$ several times before it closes. This is a special case of [[geo.conics.poncelet]]. For circles there is a proof without integrals.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.euler-triangle
+  capability: recognise
+  reason: See the case of triangles, with a condition for the two radii.
+- atom: geo.conics.poncelet
+  capability: recognise
+  reason: See the same statement for two ellipses.

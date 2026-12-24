@@ -88,8 +88,8 @@ lemma locate {v : ℤ} (hv : 1 ≤ v) : ∃ n, q x (n+1) ≤ v ∧ v < q x (n+2)
   · simpa [q] using hv
   · exact not_lt.mp (Nat.find_min ex (by omega))
 
-/-- nt.units.half-square.proof, step 1. If `0 < v < q_{k+1}`, then `|v α - u| ≥ |q_k α - p_k|`. -/
-lemma compare (n : ℕ) (u v : ℤ) (hv : 0 < v) (hn : v < q x (n+2)) :
+/-- nt.continued-fractions.closest.proof (also step 1 of nt.units.half-square.proof). If `0 < v < q_{k+1}`, then `|v α - u| ≥ |q_k α - p_k|`. -/
+theorem compare (n : ℕ) (u v : ℤ) (hv : 0 < v) (hn : v < q x (n+2)) :
     |q x (n+1) * x - p x (n+1)| ≤ |v * x - u| := by
   have S : ((-1:ℤ)^n) * (-1)^n = 1 := by rw [← mul_pow]; norm_num
   have d := det x (n+1)

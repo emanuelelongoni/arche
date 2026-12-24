@@ -14,7 +14,7 @@ body: |-
   *Step 1.* If $\alpha$ is badly approximable with the number $c$, then $a_k<\frac1c$ for all $k\ge1$. By (c) of [[nt.continued-fractions.error]]
   $$\frac c{q_{k-1}^2}\le\Bigl|\alpha-\frac{p_{k-1}}{q_{k-1}}\Bigr|<\frac1{a_kq_{k-1}^2}.$$
 
-  *Step 2.* If $a_k\le M$ for all $k\ge1$, then $\alpha$ is badly approximable with $c=\frac1{M+2}$. Let $p$ and $q\ge1$ be integers, and choose $k\ge0$ with $q_k\le q<q_{k+1}$. By the first step of [[nt.units.half-square.proof]] and by (c) of [[nt.continued-fractions.error]]
+  *Step 2.* If $a_k\le M$ for all $k\ge1$, then $\alpha$ is badly approximable with $c=\frac1{M+2}$. Let $p$ and $q\ge1$ be integers, and choose $k\ge0$ with $q_k\le q<q_{k+1}$. By [[nt.continued-fractions.closest]] and by (c) of [[nt.continued-fractions.error]]
   $$|q\alpha-p|\ge|q_k\alpha-p_k|>\frac1{(a_{k+1}+2)q_k}\ge\frac1{(M+2)q}.$$
   Divide by $q$. This proves (a).
 
@@ -33,7 +33,7 @@ requires:
 - atom: nt.continued-fractions.error
   capability: apply
   reason: Compare the error with the next digit.
-- atom: nt.units.half-square.proof
+- atom: nt.continued-fractions.closest
   capability: apply
   reason: Reduce all fractions to the convergents.
 - atom: ana.ergodic.digits
@@ -73,8 +73,8 @@ lean:
   path: lean/Arche/Lessons/ContinuedFractions/Bounded.lean
   declaration: Arche.Lessons.ContinuedFractions.Bounded.bounded
   scope: 'All parts: (a) for every irrational number, (b) Lebesgue measure 0 of the set of all badly approximable
-    real numbers, (c) this set is not countable. The steps are those of the prose, with step 1 of the half-square
-    proof from Comparison.lean. For (b), the needed part of ana.ergodic.digits (almost every number in (0,1) has
-    every digit j ≥ 1) is derived in the file from the certificates that Gauss''s map is ergodic and of Birkhoff''s
-    theorem; then the set is covered by integer translates. For (c) the digits 1 and 2 are prescribed and a diagonal
-    argument shows that there are uncountably many such sequences.'
+    real numbers, (c) this set is not countable. The steps are those of the prose, with nt.continued-fractions.closest
+    from Comparison.lean. For (b), the needed part of ana.ergodic.digits (almost every number in (0,1) has every
+    digit j ≥ 1) is derived in the file from the certificates that Gauss''s map is ergodic and of Birkhoff''s theorem;
+    then the set is covered by integer translates. For (c) the digits 1 and 2 are prescribed and a diagonal argument
+    shows that there are uncountably many such sequences.'

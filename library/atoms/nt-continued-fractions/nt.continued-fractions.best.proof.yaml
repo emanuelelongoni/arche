@@ -16,13 +16,15 @@ body: |-
   *Step 1.* Part (a) holds. If $|q'\alpha-p'|>|q\alpha-p|$ and $q'\le q$, then
   $$\Bigl|\alpha-\frac{p'}{q'}\Bigr|=\frac{|q'\alpha-p'|}{q'}>\frac{|q\alpha-p|}q=\Bigl|\alpha-\frac pq\Bigr|.$$
 
-  *Step 2.* A best approximation of the second kind is a convergent. Choose $k\ge0$ with $q_k\le q<q_{k+1}$. By the first step of [[nt.units.half-square.proof]] we have $|q\alpha-p|\ge|\delta_k|$ for every integer $p$. If $\frac pq$ were different from $\frac{p_k}{q_k}$, it would not be a best approximation of the second kind, because $q_k\le q$.
+  *Step 2.* A best approximation of the second kind is a convergent. Choose $k\ge0$ with $q_k\le q<q_{k+1}$. By [[nt.continued-fractions.closest]] we have $|q\alpha-p|\ge|\delta_k|$ for every integer $p$. If $\frac pq$ were different from $\frac{p_k}{q_k}$, it would not be a best approximation of the second kind, because $q_k\le q$.
 
   *Step 3.* For $k\ge1$ the convergent $\frac{p_k}{q_k}$ is a best approximation of the second kind. By [[nt.approx.convergents]] the numbers $\delta_{j-1}$ and $\delta_j$ have opposite signs. From $\delta_{j+1}=a_{j+1}\delta_j+\delta_{j-1}$ it follows that $|\delta_{j-1}|=a_{j+1}|\delta_j|+|\delta_{j+1}|>|\delta_j|$ for $j\ge1$. So the numbers $|\delta_j|$ decrease strictly. Let $\frac{p'}{q'}\ne\frac{p_k}{q_k}$ with $q'\le q_k$. If $q'<q_k$, then $q_j\le q'<q_{j+1}$ for some $j\le k-1$, and $|q'\alpha-p'|\ge|\delta_j|>|\delta_k|$. If $q'=q_k$, then $p'\ne p_k$. Since $|\delta_k|<\frac1{q_{k+1}}\le\frac12$, we get $|q'\alpha-p'|\ge1-|\delta_k|>|\delta_k|$. This proves (b).
 
-  *Step 4.* A best approximation of the first kind is $\frac{p_0}{q_0}$ or one of the fractions in (c). For fixed $k$ let $t$ run from $1$ to $a_{k+1}$. For even $k$ all these fractions are larger than $\alpha$. We write those for $k=0$, then those for $k=2$, and so on, and obtain a list that begins with $\frac{p_{-1}+p_0}{q_{-1}+q_0}=a_0+1$. For odd $k$ the fractions are smaller than $\alpha$. We write $\frac{p_0}{q_0}=a_0$ first and then those for $k=1,3,\ldots$ In both lists the next fraction after $\frac PQ$ is $\frac{P+p_k}{Q+q_k}$ for the present $k$, and
-  $$P(Q+q_k)-(P+p_k)Q=Pq_k-p_kQ=\pm(p_{k-1}q_k-p_kq_{k-1})=\pm1.$$
-  So the fractions of each list move steadily towards $\alpha$. They converge to $\alpha$, because the lists contain the convergents.
+  *Step 4.* A best approximation of the first kind is $\frac{p_0}{q_0}$ or one of the fractions in (c). For fixed $k$ let $t$ run from $1$ to $a_{k+1}$. With $\delta_{-1}=-1$ we have
+  $$(q_{k-1}+tq_k)\alpha-(p_{k-1}+tp_k)=\delta_{k-1}+t\delta_k=\delta_{k+1}-(a_{k+1}-t)\delta_k.$$
+  Since $\delta_k$ and $\delta_{k+1}$ have opposite signs, this number has the sign of $\delta_{k+1}$. The signs alternate and $\delta_0>0$. So for even $k$ all these fractions are larger than $\alpha$. We write those for $k=0$, then those for $k=2$, and so on, and obtain a list that begins with $\frac{p_{-1}+p_0}{q_{-1}+q_0}=a_0+1$. For odd $k$ the fractions are smaller than $\alpha$. We write $\frac{p_0}{q_0}=a_0$ first and then those for $k=1,3,\ldots$ The last fraction for $k-2$ is $\frac{p_{k-1}}{q_{k-1}}$, and this is the fraction for $k$ with $t=0$. The list of the smaller fractions begins with $\frac{p_0}{q_0}$, which is $t=0$ for $k=1$. So two consecutive fractions of a list always belong to one $k$ and to two numbers $t$ and $t+1$ with $0\le t<a_{k+1}$. If $\frac PQ$ is the first of them, the next one is $\frac{P+p_k}{Q+q_k}$, and
+  $$P(Q+q_k)-(P+p_k)Q=Pq_k-p_kQ=p_{k-1}q_k-p_kq_{k-1}=(-1)^k.$$
+  So the fractions of each list move steadily towards $\alpha$. They converge to $\alpha$, because the lists contain the convergents, and neighbours in a list differ by $\frac1{QQ'}$, where $Q$ and $Q'$ are their denominators.
 
   Let $\frac pq$ be a fraction that is in neither list. If $\frac pq>a_0+1$, then $a_0+1$ is closer to $\alpha$ and has the denominator $1$. If $\frac pq<a_0$, then $a_0$ is closer. Otherwise $\frac pq$ is strictly between two consecutive fractions $\frac PQ$ and $\frac{P'}{Q'}$ of one list, where $\frac{P'}{Q'}$ is the one closer to $\alpha$. Then
   $$\frac1{QQ'}=\Bigl|\frac PQ-\frac{P'}{Q'}\Bigr|>\Bigl|\frac PQ-\frac pq\Bigr|\ge\frac1{Qq},$$
@@ -38,7 +40,7 @@ requires:
 - atom: nt.continued-fractions.best
   capability: read
   reason: Know the two kinds of best approximation.
-- atom: nt.units.half-square.proof
+- atom: nt.continued-fractions.closest
   capability: apply
   reason: Compare $|q\alpha-p|$ with the value for a convergent.
 - atom: nt.approx.convergents
@@ -82,7 +84,6 @@ lean:
     the first kind is p_0/q_0 or in the list, the member with t = a_{k+1} is the next convergent, and an intermediate
     fraction that is not best of the first kind exists (the number √2/7 with a_1 = 4, k = 0, t = 2). The two definitions
     are those of the atom, with coprime p and q, q ≥ 1, and strict inequality for every fraction with a different
-    value. The proof follows the five steps: comparison of the two kinds, the first step of nt.units.half-square.proof
-    (proved in the helper Comparison.lean, with the signs and the strict decrease of the numbers |q_k α - p_k|),
+    value. The proof follows the five steps: comparison of the two kinds, nt.continued-fractions.closest (proved in Comparison.lean, with the signs and the strict decrease of the numbers |q_k α - p_k|),
     and the two lists with neighbours of determinant one. The place of a fraction in a list is found as the first
     member that is closer to α, instead of first showing that each list is monotone.'

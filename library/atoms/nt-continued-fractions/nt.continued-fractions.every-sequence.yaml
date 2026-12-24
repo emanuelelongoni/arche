@@ -14,6 +14,10 @@ body: |-
   (c) No other irrational number has these partial quotients.
 
   We write $\alpha=[a_0;a_1,a_2,\ldots]$.
+
+  *Special sequences*
+
+  What the periodic sequences give is shown elsewhere. By (a) of [[nt.units.periodic]] (Lagrange) the digits are periodic from some place on exactly for the irrational roots of quadratic polynomials with integer coefficients. By (b) there (Galois) they are periodic from the beginning exactly for the reduced ones. For $\sqrt d$ the ends of the periods give the solutions of $x^2-dy^2=\pm1$ [[nt.units.pell-fraction]]. That $x^2-dy^2=1$ always has a solution is [[nt.approx.pell]], and how all solutions come from the least one is [[nt.approx.pell-all]].
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -22,3 +26,19 @@ requires:
 - atom: nt.approx.continued-fraction
   capability: read
   reason: Know the recursion for $p_k$ and $q_k$.
+relations:
+- relation: illuminates
+  target: nt.units.periodic
+  reason: Periodic sequences of digits belong to the roots of quadratic equations.
+- relation: illuminates
+  target: nt.units.pell-fraction
+  reason: The digits of $\sqrt d$ give the solutions of Pell's equation.
+- relation: illuminates
+  target: nt.approx.pell
+  reason: There a solution is found without the digits.
+- relation: illuminates
+  target: nt.approx.pell-all
+  reason: There all solutions are powers of the least one.
+parts:
+- id: special-sequences
+  title: Special sequences

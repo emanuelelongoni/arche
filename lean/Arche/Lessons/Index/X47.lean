@@ -1,5 +1,6 @@
 import Arche.Lessons.ContinuedFractions.Best
 import Arche.Lessons.ContinuedFractions.Bounded
+import Arche.Lessons.ContinuedFractions.Comparison
 import Arche.Lessons.ContinuedFractions.ConstantDigits
 import Arche.Lessons.ContinuedFractions.Error
 import Arche.Lessons.ContinuedFractions.Euler

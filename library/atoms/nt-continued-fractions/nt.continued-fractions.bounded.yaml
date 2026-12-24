@@ -13,6 +13,10 @@ body: |-
   (b) The set of all badly approximable numbers has Lebesgue measure $0$.
 
   (c) This set is uncountable.
+
+  *Typical numbers*
+
+  Almost every number behaves differently. Gauss's map shifts the digits and is ergodic [[ana.ergodic.gauss-map]]. It follows that every digit has a fixed frequency and that the geometric mean of the digits tends to Khinchin's constant [[ana.ergodic.digits]]. The growth of the denominators is given by Lévy's constant [[x.ana.ergodic.levy]].
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -26,3 +30,15 @@ relations:
   target: nt.continued-fractions.hurwitz
   reason: The constant $\sqrt5$ works for all numbers, and a badly approximable number does not allow arbitrarily
     large constants.
+- relation: contrasts-with
+  target: ana.ergodic.digits
+  reason: There the digits of almost every number are described, and they are not bounded.
+- relation: illuminates
+  target: ana.ergodic.gauss-map
+  reason: The map that shifts the digits is behind every statement on almost all numbers.
+- relation: illuminates
+  target: x.ana.ergodic.levy
+  reason: For almost every number the denominators grow at one rate.
+parts:
+- id: typical-numbers
+  title: Typical numbers

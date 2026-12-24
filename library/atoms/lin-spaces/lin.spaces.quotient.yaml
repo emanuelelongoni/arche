@@ -7,7 +7,7 @@ gist: Vectors that differ by a vector of the subspace count as one.
 body: |-
   Let $W$ be a subspace of a vector space $V$ over a field $K$. The *coset* of $v\in V$ is the set
   $$v+W=\{v+w:w\in W\}.$$
-  Two cosets $v+W$ and $v'+W$ are equal if $v-v'\in W$, and otherwise they have no vector in common. The *quotient space* $V/W$ is the set of all cosets, with the operations
+  Two cosets $v+W$ and $v'+W$ are equal if $v-v'\in W$, because then $v+w=v'+((v-v')+w)$ lies in $v'+W$ for each $w\in W$, and the other way round. Otherwise they have no vector in common: from $v+w=v'+w'$ follows $v-v'=w'-w\in W$. The *quotient space* $V/W$ is the set of all cosets, with the operations
   $$(v+W)+(v'+W)=(v+v')+W,\qquad r(v+W)=rv+W\qquad(v,v'\in V,\ r\in K).$$
   Its zero is the coset $W=0+W$. The map $\pi\colon V\to V/W$, $\pi(v)=v+W$, is called the *projection*.
 
@@ -22,3 +22,7 @@ requires:
 - atom: lin.maps.vector-laws
   capability: read
   reason: Know the subspaces by which one divides.
+relations:
+- relation: illuminates
+  target: lin.spaces.quotient-operations
+  reason: It names the operations that are shown there to be well defined.

@@ -3,7 +3,8 @@ kind: statement
 cluster: prob-martingales
 status: draft
 title: Fair games with an unbounded duration
-gist: A fair game stays fair if one stops at a random time, provided the stakes do not grow too much before.
+gist: A fair game stays fair if one stops at a random time, provided the capital until then is uniformly integrable,
+  for example bounded.
 body: |-
   Let $(M_n)$ be a martingale for $(\mathcal F_n)$, and let $\tau$ be a stopping time, that is, a random variable with values in $\{0,1,2,\ldots\}\cup\{\infty\}$ such that $\{\tau\le n\}\in\mathcal F_n$ for all $n$. Suppose that $\tau<\infty$ almost surely and that the variables $M_{\min(n,\tau)}$ are uniformly integrable. Then $M_\tau$ is integrable and
   $$E(M_\tau)=E(M_0).$$

@@ -74,3 +74,18 @@ hypotheses:
   - s2
   note: So a control that has values between the bounds on a set of positive measure can be changed in $n+1$ independent
     ways.
+- hypothesis: $x_0\ne0$, and some admissible control steers $x_0$ to $0$
+  used_in:
+  - s3
+  note: Then there is a least time.
+lean:
+  path: lean/Arche/Lessons/Control/TwoValues.lean
+  declaration: Arche.Lessons.Control.TwoValues.twoValues
+  scope: 'Both parts, for every T ≥ 0 and all matrices A, B; in (b) the theorem also gives T > 0 and that T is the
+    least time. The proof follows the three steps: the classes of the admissible controls with the integral y form
+    a nonempty, convex, weakly compact set (the inequalities for the integrals over measurable sets, the n equations,
+    Riesz, Banach–Alaoglu), an extreme point exists by Krein–Milman, and a step function on n+1 parts of equal measure
+    with linearly dependent integrals shows that its values are 1 and -1 almost everywhere. L² of vector functions
+    is the Hilbert sum of m copies of L²([0,T]), and its weak topology is written as the weak-star topology of its
+    dual; Riesz, Banach–Alaoglu and Krein–Milman are taken from Mathlib, and no convexity theorem for vector measures
+    is used.'

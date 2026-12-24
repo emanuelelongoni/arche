@@ -104,9 +104,19 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
   - s5
   note: In s5 the exponent $\frac{q-1}2$ is an integer.
 - hypothesis: $f$ has no multiple root
   used_in:
   - s3
+  - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/FrobeniusDegrees.lean
+  declaration: Arche.Lessons.EllipticCurves.FrobeniusDegrees.frobeniusDegrees
+  scope: Parts (a), (b) and (c) for every finite field F of odd order and every field L = F(t)(s) with s² = f(t),
+    with the points P₀ + nQ in the point group over L. The proof follows Steps 1 to 6; Step 1 is in FrobeniusConjugation.lean,
+    the degree arguments in FrobeniusRational.lean, the coprimality, the comparison of coefficients by Gauss's lemma
+    and the cancellation in FrobeniusPolynomials.lean. The prose proves that f(c)^((q−1)/2) is 1 or −1 according
+    to whether f(c) is a square by counting roots; here this is taken from Mathlib (Euler's criterion).

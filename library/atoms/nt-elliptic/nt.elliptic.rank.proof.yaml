@@ -64,3 +64,13 @@ hypotheses:
 - hypothesis: $H$ meets every class modulo $2E(\mathbb Q)$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/Rank.lean
+  declaration: Arche.Lessons.EllipticCurves.Rank.rank
+  scope: 'All of (a), (b), (c) for y² = x³ + ax + b over ℚ with integers a, b and three different rational roots
+    (for a cubic with three rational roots this is the condition that the curve is elliptic), with Mathlib''s group
+    of points. Step 1 splits the group by the structure theorem, identifies the finite factor with T and determines
+    r by the 2^r classes of E(ℚ)/T modulo doubles; step 2 counts E/2E factor by factor, with |T/2T| equal to the
+    number of solutions of 2t = 0, which are O and the three points (e,0); step 3 shows that Q = E(ℚ)/H satisfies
+    2Q = Q and excludes infinite cyclic factors and those of even order. Mordell''s theorem is not assumed: it is
+    proved in Shared.lean from the descent homomorphism and Mathlib''s height.'

@@ -83,3 +83,14 @@ parts:
   title: Rank 2 for $n=34$
 - id: what-the-method-needs
   title: What the method needs
+lean:
+  path: lean/Arche/Lessons/EllipticCurves/ThreeRanks.lean
+  declaration: Arche.Lessons.EllipticCurves.ThreeRanks.threeRanks
+  scope: 'For y² = x³ - n²x with n = 1, 5, 34: the points of finite order are O, (0,0), (n,0), (-n,0), with the
+    pairs stated; every pair has b₁ | n, b₃ > 0 and only primes of 2n in b₃; the ranks are 0, 1, 2 with |B| = |E/2E|
+    = 4, 8, 16; for n = 1 there are exactly four rational points; for n = 5 and 34 the pair (1,2) does not occur,
+    and the points named together with those of finite order generate a subgroup of finite odd index. The proof
+    follows the prose: torsion divides the count modulo 3, m/d² in lowest terms with odd exponents and signs from
+    above, the points named from below, the congruences modulo 5 and modulo 8 for (1,2). That torsion injects under
+    reduction modulo 3 (the cited nt.elliptic.torsion) is taken from TauCeti; the count of 4 is our certificate
+    of nt.elliptic.count. The closing remark on the method is not formalised.'

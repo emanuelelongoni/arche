@@ -17,7 +17,7 @@ body: |-
 
   *With a bijection*
 
-  Send each game to its loser. No two games have the same loser, because the loser of a game leaves and never plays again. Every player except the winner loses a game, for otherwise this player would still be there. So the games are matched with the players other than the winner, and there are $1000-1=999$ of them.
+  Send each game to its loser. No two games have the same loser, because the loser of a game leaves and never plays again. Every player except the winner loses a game, for otherwise this player would still be there. The winner has lost no game, since a loser leaves. So the games are matched with the players other than the winner, and there are $1000-1=999$ of them.
 
   The second way works for every number $n\ge1$ of players and gives $n-1$. It also shows more: the number does not depend on who plays against whom, nor on the order of the games.
 source:
@@ -38,3 +38,11 @@ parts:
   title: Round by round
 - id: with-a-bijection
   title: With a bijection
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Knockout.lean
+  declaration: Arche.Lessons.First.W9Counting.Knockout.knockout
+  scope: A tournament is a sequence of games between two different players in which the loser of a game plays no
+    later game and exactly one player has lost none; games of one round are numbered in any order. With n players
+    there are n − 1 games, by the bijection from games to losers. The ten rounds for 1000 players, their sum 999,
+    and the waiting player in the fourth and fifth round only are computed from the rule that ⌊k/2⌋ of k players
+    leave.

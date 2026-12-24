@@ -1,0 +1,143 @@
+title: Counting by matching
+question: What does it mean to count?
+answer: >-
+  To match a set with an initial piece of the whole numbers. The last number used does not depend on the matching, and that needs a proof.
+  From then on one hardly ever counts one by one. One matches the set with another one, cuts it into pieces, maps it to something simpler
+  and adds the fibres, or counts one table by rows and by columns. If pieces overlap, one adds and subtracts in turn until each
+  element has been counted once.
+belongs: >-
+  A reading belongs if it explains a way of finding a number of elements from maps between finite sets. Identities that are proved for
+  their own sake, and sequences studied as a whole, belong to the inquiries that follow.
+readings:
+  - id: when-same-number
+    question: When have two collections the same number of elements?
+    role: spine
+    answer: >-
+      When they can be matched, element by element. A count matches a set with the numbers $1,\dots,n$, and two counts of the same finite set
+      always end at the same $n$, because $n$ things do not fit into fewer places. Four rules follow: disjoint sets are added, a part of a
+      finite set has fewer elements unless it is everything, a set is counted by the fibres of a map, and pairs are multiplied. For infinite
+      sets the second rule is false.
+    opening: >-
+      A thousand players enter a knockout tournament, and a game never ends in a draw. How many games are there? One can add up the rounds.
+      Or one looks at the people who go home: every game sends home exactly one, and all but one go home.
+    able:
+      - replace a count by a bijection, and say why the map is injective and why it is surjective
+      - prove that the number of elements does not depend on the order of counting
+      - count a set by the fibres of a map out of it
+      - show a rule for finite sets that fails for infinite ones, and name the step that fails
+    atoms: [comb.tally.well-defined, comb.tally.rules]
+    shows:
+      terms: [comb.tally.number]
+      proofs: [comb.tally.well-defined.proof, comb.tally.rules.proof]
+      examples: [comb.tally.eg-knockout]
+      refutes: [grp.order.false-injective-self-map-is-onto]
+      compares: [tech.count-by-fibres]
+    leads:
+      counting-means/how-many-choices: Fibres of equal size turn a sum into a product.
+      fibres/equal-cosets: The same rule of fibres, and now a group makes them equal. The theorem carries over word for word.
+      averages-settle/what-variance-promise: A probability on finitely many equally likely cases is a quotient of two counts.
+    note: >-
+      Used from elsewhere: maps, bijections and induction, which the reader may know from the first words of sets. Problem:
+      x.comb.tally.compositions, whose second part is solved by matching a set with itself. The picture shows two rows of points with
+      threads between them, and the exchange that brings the last point of one row over the last point of the other. The counts of a set
+      are a torsor under the permutations of the numbers; say it in one sentence and lead to the reading on torsors. The tempting
+      argument for infinite sets breaks at the first step of the second rule: there is no last element to remove.
+
+  - id: how-many-choices
+    question: In how many ways can one choose?
+    role: spine
+    answer: >-
+      That depends on two questions: does the order matter, and may something be chosen twice? Words and arrangements are built letter by letter, and the
+      numbers of possibilities are multiplied. If the order does not matter, one forgets it and divides by the size of the fibres. This is allowed
+      only when all fibres have one size, so selections with repetition need another idea.
+    opening: >-
+      Four words of two letters can be written with $a$ and $b$. If the order is forgotten, each word has $2$ orders, so there
+      should be $\frac42=2$ selections. But there are three: two $a$, two $b$, or one of each.
+    able:
+      - name the kind of choice in a question in words, and count it
+      - say when one may divide by the number of orders, and show what goes wrong otherwise
+      - count the words with prescribed letters in two ways
+      - expand a power of a sum of commuting elements
+    needs:
+      counting-means/when-same-number: The rule of fibres, which gives both the product and the division.
+    atoms: [comb.tally.maps, comb.tally.multinomial, comb.tally.multinomial-theorem, comb.count.stars-and-bars]
+    shows:
+      terms: [comb.tally.words, comb.count.binomial, comb.tally.multinomial-coefficient]
+      proofs: [comb.tally.maps.proof, comb.tally.multinomial.proof-by-names, comb.tally.multinomial.proof-by-choosing-places, comb.tally.multinomial-theorem.proof, comb.count.stars-and-bars.proof]
+      refutes: [comb.tally.false-divide]
+      examples: [comb.tally.false-divide.witness]
+      compares: [comb.tally.multinomial.comparison, tech.count-by-successive-choices]
+    leads:
+      count-first/how-two-counts-one-thing: Identities between these numbers, each proved by counting one set twice.
+      orbit-counting/average: When a group confuses things and the fibres differ in size, one takes the mean number of fixed points. The theorem repairs the failed division.
+      sequence-memory/how-series-multiply: Words and selections of every length are counted at once.
+    note: >-
+      Used from elsewhere: commuting elements of a ring, for which numbers are enough. Problem: x.comb.tally.letters. The picture is a table
+      with two rows and two columns, order or not and repetition or not, with the case of two letters drawn in each field, and with
+      threads from the words to the selections that show the sizes 1, 2, 1.
+
+  - id: what-counting-twice-gives
+    question: What does one learn by counting the same thing twice?
+    role: spine
+    answer: >-
+      That a statement about rows is a statement about columns. The marks in a table have one total, however one goes through them. So
+      two averages belong together, a bound on one side gives a bound on the other, and some column has at least the average. If there
+      are more objects than boxes, this last remark is the pigeonhole principle.
+    opening: >-
+      After a ball the 100 people who lead say that they danced with 7 different partners on average. The 100 who follow say 4. Nobody
+      needs to be asked again: some of these answers are wrong.
+    able:
+      - find the table behind a question, and say what a mark in it means
+      - turn a bound for the rows into a bound for the columns
+      - show that something exists because it is reached on average
+    needs:
+      counting-means/when-same-number: The total is counted by the fibres of two maps.
+    helps:
+      counting-means/how-many-choices: Binomial coefficients, for the second table.
+    atoms: [comb.tally.double-count, comb.ramsey.pigeonhole, comb.count.vandermonde]
+    shows:
+      proofs: [comb.tally.double-count.proof, comb.ramsey.pigeonhole.proof, comb.count.vandermonde.proof-by-counting]
+      examples: [comb.tally.eg-ball]
+      compares: [tech.count-two-ways]
+    leads:
+      ramsey/why-must-six-people-contain: The pigeonhole principle, used again and again, forces order.
+      chance-exists/what-average-guarantee: An average over a finite probability space proves that a thing exists. It is the same theorem with weights.
+      graph-is/when-two-graphs-same: In the table of points and lines each column has two marks.
+    note: >-
+      Problems: x.comb.tally.divisors, and x.comb.ramsey.same-number-of-friends, where the boxes must first be made one fewer. Of Vandermonde's identity show only parts (a) and (b).
+      Of the pigeonhole principle only part (a) follows from the table; part (b) is about infinite collections, so say
+      which rule replaces the average there. The picture is the table of the ball with small numbers and the sums at its edges.
+
+  - id: how-count-overlaps
+    question: How does one count what overlaps?
+    role: spine
+    answer: >-
+      Add the sizes, subtract the common parts of pairs, add those of triples, and so on. An element that lies in $d$ of the sets is counted once
+      in the end, because a set with $d\ge1$ elements has as many even subsets as odd ones. If one stops early, one knows on which side one errs. The same numbers
+      also say how many elements lie in exactly $m$ of the sets.
+    opening: >-
+      Three sets have two elements each, and any two of them share one. How large is the union? Three, says one person, and draws a triangle. Four, says another,
+      and draws a star. Both are right, so the pairs do not tell everything.
+    able:
+      - count the elements outside several sets, and check the formula on a single element
+      - bound a number by stopping early
+      - count the primes up to a bound from a few small ones
+      - recognise in a question the sets that overlap
+    needs:
+      counting-means/what-counting-twice-gives: Elements and sets of indices are the rows and columns of a table.
+      counting-means/how-many-choices: The number of the sets of $j$ indices.
+    atoms: [comb.count.even-odd, comb.count.inclusion-exclusion, comb.tally.exactly, comb.count.derangements]
+    shows:
+      proofs: [comb.count.even-odd.proof-by-a-switch, comb.count.inclusion-exclusion.proof-by-single-elements, comb.tally.exactly.proof, comb.count.derangements.proof-by-inclusion-exclusion]
+      refutes: [comb.tally.false-pairs]
+      examples: [comb.tally.false-pairs.witness]
+    leaves:
+      comb.count.pascal: Two lines of the proof use it; they can be read there.
+    leads:
+      count-first/what-inclusion-exclusion-undo: The alternating sum undoes a sum over subsets, and the same is true over any order in which each element has finitely many below it.
+      sieves/what-simplest-sieve-give: The primes strike out their multiples. The bounds from stopping early carry over as they stand.
+    note: >-
+      Problem: x.comb.tally.primes. The other proof of inclusion and exclusion, by multiplying out, may follow as a tangent. Derangements are the hats: if
+      $n$ people take a hat at random, the chance that nobody has the own one is 0.375 for four people and 0.3679 to four digits for ten and for ten
+      thousand. The sum explains why it settles. That the limit is $1/e$ is a fact of analysis and only named. The picture shows
+      the triangle and the star, and beside them an element of three sets with its weights 3, 3, 1.

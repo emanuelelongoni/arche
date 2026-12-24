@@ -38,3 +38,11 @@ steps:
 - id: s2
   output: There are $\frac{7!}{1!\,4!\,2!}\cdot\binom84=105\cdot70=7350$ words without neighbouring letters S.
   title: Words with separated letters S
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Letters.lean
+  declaration: Arche.Lessons.First.W9Counting.Letters.solution
+  scope: 'Both numbers, 34650 and 7350, for words of length 11 in the four letters M, I, P, S with counts 1, 4,
+    2, 4. The first comes from the multinomial formula. For the second the letters S are deleted: each admissible
+    set of places leaves 105 words of the other seven letters, and the sets of four separated places are matched
+    with the sets of four of the eight gaps, where the gap of a place is the number of other letters before it.
+    No enumeration of words is used.'

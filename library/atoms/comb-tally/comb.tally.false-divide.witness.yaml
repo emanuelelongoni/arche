@@ -26,8 +26,19 @@ requires:
 - atom: comb.count.stars-and-bars
   capability: apply
   reason: It gives the true number.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: It says how many words belong to one selection.
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Dividing.lean
+  declaration: Arche.Lessons.First.W9Counting.Dividing.witness
+  scope: 'The negated claim; for n = k = 2 the value 2 against 3 selections, the words of each selection, the effect
+    of exchanging the two places on ab and on aa, and the fibre sizes 1, 2, 1; for n = 2, k = 3 the value 8/6, which
+    is no integer. Also the true numbers: k!/(m_1!⋯m_n!) words for each selection, binom(n+k-1,n-1) selections for
+    n ≥ 1 (from Mathlib''s stars and bars, as the prose cites it), and the falling product over k! for selections
+    without repetition.'

@@ -20,3 +20,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Every part is about indices in a tower K, H, G.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (b) places the even permutations of four points in S_5.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) uses A_4 as the even permutations of four points.

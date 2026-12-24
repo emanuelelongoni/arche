@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both abelian factors are required to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: N and M are abelian and G is not.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: G = NM.

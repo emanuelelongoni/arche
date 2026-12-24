@@ -16,3 +16,19 @@ references:
 - grp.cosets.false-union-of-classes-is-normal-subgroup
 - grp.cosets.normal-union-of-classes
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Read off the sizes of the five classes from the cycle types of four points.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Decide which unions of classes make up the even permutations.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_4 are its cycle types.
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: A normal subgroup is a union of classes containing the identity.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a normal subgroup divides 24.

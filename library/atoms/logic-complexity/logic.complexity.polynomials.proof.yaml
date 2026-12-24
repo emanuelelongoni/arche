@@ -33,3 +33,13 @@ steps:
 - id: s1
   output: The bound holds.
   title: Three transforms
+lean:
+  path: lean/Arche/Lessons/Complexity/Polynomials.lean
+  declaration: Arche.Lessons.Complexity.Polynomials.polynomials
+  scope: With C = 44 there is for each m ≥ 1 one straight-line program over the complex numbers, of length at most
+    C m (1 + log₂ m), whose outputs are the coefficients 0, …, 2m-2 of fg for all f, g of degrees less than m, and
+    the other coefficients are 0. The cost is the number of additions, subtractions and multiplications; complex
+    constants (roots of unity, 1/n, 0) are read free of charge. As in the prose the program makes three fast Fourier
+    transforms of length 2^r, multiplies values and divides by n; the transform is itself a program built from the
+    even and odd places, with its number of operations proved. The inversion formula is taken from Mathlib, as the
+    prose cites it.

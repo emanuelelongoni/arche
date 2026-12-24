@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Both $Z(s)=e^{sX}Ye^{-sX}$ and $Z(s)=e^{s\operatorname{ad}X}(Y)$ satisfy $Z'=[X,Z]$ and $Z(0)=Y$. By [[ana.ode.exponential]] (b) they are equal.
 
-  *Step 2.* Part (b) holds. Let $F(s)=e^{-sX}\frac\partial{\partial t}e^{sX}$. As $\frac\partial{\partial s}e^{sX}=Xe^{sX}$, we get
+  *Step 2.* Part (b) holds. Let $F(s)=e^{-sX}\frac\partial{\partial t}e^{sX}$. The series of $e^{sX(t)}$ may be differentiated term by term in $s$ and in $t$, because the series of the derivatives converge uniformly as long as $s$, $X(t)$ and $X'(t)$ are bounded. So the two derivatives may be exchanged. As $\frac\partial{\partial s}e^{sX}=Xe^{sX}$, we get
   $$F'(s)=-e^{-sX}X\frac\partial{\partial t}e^{sX}+e^{-sX}\frac\partial{\partial t}\bigl(Xe^{sX}\bigr)=e^{-sX}X'e^{sX}=e^{-s\operatorname{ad}X}(X').$$
   Here the last equation is the first step. As $F(0)=0$, $F(1)=\int_0^1e^{-s\operatorname{ad}X}(X')\,ds$. Integrate the series term by term.
 
@@ -24,6 +24,9 @@ source:
 references: []
 proves: grp.lie.derivative
 requires:
+- atom: lin.spectral.schur
+  capability: apply
+  reason: Choose a basis in which X is triangular, to find the eigenvalues of ad X.
 - atom: ana.ode.exponential
   capability: apply
   reason: Use that a linear equation has only one solution.

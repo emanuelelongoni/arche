@@ -13,7 +13,7 @@ body: |-
 
   Let $P$ be the infinite stochastic matrix of $Y$, and write distributions as rows.
 
-  *Step 1.* $\pi$ is stationary for $X$ exactly if $\pi P=\pi$. For every distribution $\pi$ there is such a process with $X_0$ distributed by $\pi$: choose $Y_0$, independent tosses of a coin for the steps of $Y$, and an independent Poisson process. If $X_0$ has the distribution $\pi$, then $X_t$ has the distribution $\sum_ne^{-at}\frac{(at)^n}{n!}\pi P^n$ with $a=\lambda+\mu$. If $\pi P=\pi$, this is $\pi$. Conversely, let it be $\pi$ for all $t$. Subtract $\pi$ and divide by $t$. The terms with $n\ge2$ have a total mass of at most $\frac{(at)^2}2$. So for $t\to0$ we get $a(\pi P-\pi)=0$.
+  *Step 1.* $\pi$ is stationary for $X$ exactly if $\pi P=\pi$. For every distribution $\pi$ there is such a process with $X_0$ distributed by $\pi$: choose $Y_0$, independent tosses of a coin for the steps of $Y$, and an independent Poisson process. By [[prob.processes.increments]] $N_t$ has the Poisson distribution with the mean $at$, where $a=\lambda+\mu$. So if $X_0$ has the distribution $\pi$, then $X_t$ has the distribution $\sum_ne^{-at}\frac{(at)^n}{n!}\pi P^n$. If $\pi P=\pi$, this is $\pi$. Conversely, let it be $\pi$ for all $t$. Subtract $\pi$ and divide by $t$. The terms with $n\ge2$ have a total mass of at most $\frac{(at)^2}2$. So for $t\to0$ we get $a(\pi P-\pi)=0$.
 
   *Step 2.* $\pi P=\pi$ holds exactly if $\lambda\pi_k=\mu\pi_{k+1}$ for all $k\ge0$. The equations $\pi P=\pi$ say that $a\pi_0=\mu\pi_0+\mu\pi_1$ and $a\pi_k=\lambda\pi_{k-1}+\mu\pi_{k+1}$ for $k\ge1$. The first one is $\lambda\pi_0=\mu\pi_1$. The others say that $\lambda\pi_k-\mu\pi_{k+1}=\lambda\pi_{k-1}-\mu\pi_k$. Use induction.
 
@@ -27,6 +27,10 @@ source:
   original: true
 references: []
 proves: prob.processes.queue
+requires:
+- atom: prob.processes.increments
+  capability: apply
+  reason: Know the distribution of the number of steps up to a fixed time.
 parts:
 - id: idea
   title: The idea
@@ -47,6 +51,7 @@ steps:
   output: Parts (a) and (b) hold.
   title: The distribution
   after:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Processes/Queue.lean

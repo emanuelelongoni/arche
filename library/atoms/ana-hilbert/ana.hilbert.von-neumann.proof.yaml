@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  First let $\|T\|<1$. Let $T^*$ be the operator with $\langle Tx,y\rangle=\langle x,T^*y\rangle$.
+  First let $\|T\|<1$. Let $T^*$ be the operator with $\langle Tx,y\rangle=\langle x,T^*y\rangle$. It exists by [[ana.measure.riesz]], applied to $x\mapsto\langle Tx,y\rangle$ for each $y$.
 
   *Step 1.* For $|w|=1$ let $K(w)=\sum_{k\ge0}\bar w^kT^k+\sum_{k\ge1}w^kT^{*k}$; then $\langle K(w)x,x\rangle\ge0$ for all $x$. By the geometric series the sums are $(1-\bar wT)^{-1}$ and $(1-wT^*)^{-1}-1$. With $A=1-\bar wT$ and $A^*=1-wT^*$ we have
   $$K(w)=A^{*-1}\bigl(A^*+A-A^*A\bigr)A^{-1}=A^{*-1}(1-T^*T)A^{-1}.$$
@@ -23,7 +23,7 @@ body: |-
   $$|\langle p(T)x,y\rangle|\le m\Bigl(\frac1{2\pi}\int\langle K(w)x,x\rangle\,dt\Bigr)^{1/2}\Bigl(\frac1{2\pi}\int\langle K(w)y,y\rangle\,dt\Bigr)^{1/2}=m\|x\|\|y\|.$$
   The last equation is the second step for the polynomial $1$.
 
-  *Step 4.* If $\|T\|=1$, use the result for $rT$ with $0<r<1$, and let $r\to1$. $\blacksquare$
+  *Step 4.* The inequality holds for $\|T\|=1$ too. Use the result for $rT$ with $0<r<1$, and let $r\to1$. Then $p(rT)\to p(T)$ in the norm. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -33,6 +33,9 @@ requires:
 - atom: ana.contract.perturbation
   capability: apply
   reason: Invert operators near the identity.
+- atom: ana.measure.riesz
+  capability: apply
+  reason: Know that a bounded operator has an adjoint.
 parts:
 - id: idea
   title: The idea
@@ -55,7 +58,7 @@ steps:
   - s1
   - s2
 - id: s4
-  output: If $\|T\|=1$, use the result for $rT$ with $0<r<1$, and let $r\to1$.
+  output: The inequality holds for $\|T\|=1$ too.
   title: Norm one
   after:
   - s3

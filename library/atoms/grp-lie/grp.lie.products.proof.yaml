@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-lie
 status: draft
 title: Errors in many factors only add up
-gist: If two matrices are close to one another and to the identity, their high powers differ by at most the number
-  of factors times the difference.
+gist: If two matrices are close to one another and to the identity, their high powers differ by at most a constant times
+  the number of factors times the difference.
 body: |-
   *The idea*
 
@@ -14,7 +14,7 @@ body: |-
 
   Use a norm with $\|XY\|\le\|X\|\|Y\|$ and $\|1\|=1$.
 
-  *Step 1.* Let $c\ge0$. If $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$. We have $X^m-Y^m=\sum_{j=0}^{m-1}X^j(X-Y)Y^{m-1-j}$, and each term has a norm of at most $e^{c(m-1)/m}\|X-Y\|$.
+  *Step 1.* If $c\ge0$ and $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$. We have $X^m-Y^m=\sum_{j=0}^{m-1}X^j(X-Y)Y^{m-1-j}$, and each term has a norm of at most $e^{c(m-1)/m}\|X-Y\|$.
 
   *Step 2.* Part (a) holds. Let $X=e^{A/k}e^{B/k}$ and $Y=e^{(A+B)/k}$. Both have a norm of at most $e^{(\|A\|+\|B\|)/k}$. The power series give $X=1+\frac{A+B}k+O(k^{-2})$ and the same for $Y$. So $\|X-Y\|=O(k^{-2})$, and by the first step with $m=k$ we have $\|X^k-e^{A+B}\|=O(k^{-1})$.
 
@@ -31,7 +31,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $c\ge0$.
+  output: If $c\ge0$ and $\|X\|,\|Y\|\le e^{c/m}$, then $\|X^m-Y^m\|\le m\,e^c\|X-Y\|$.
   title: Powers of close matrices
 - id: s2
   output: Part (a) holds.

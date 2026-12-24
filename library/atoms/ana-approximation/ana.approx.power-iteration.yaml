@@ -3,7 +3,8 @@ kind: statement
 cluster: ana-approximation
 status: draft
 title: Computing an eigenvector by repetition
-gist: If a matrix is applied again and again to a vector, the direction approaches that of the largest eigenvalue.
+gist: If one simple, nonzero eigenvalue is larger in absolute value than all others, applying the matrix again and
+  again turns almost every vector towards its eigenvector.
 body: |-
   Let $A$ be a complex $n$ by $n$ matrix, and let $\lambda$ be a simple zero of its characteristic polynomial with $|\lambda|>|\mu|$ for all other eigenvalues $\mu$. If $n=1$, let also $\lambda\ne0$. Let $v$ be an eigenvector for $\lambda$. Then $\mathbb C^n=\mathbb Cv\oplus W$, where $W$ is the image of $A-\lambda I$.
 

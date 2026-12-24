@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $g_\delta$ be the density of the normal distribution with the mean $0$ and the variance $\delta$. Then $e^{\theta x-\theta^2\delta/2}g_\delta(x)=g_\delta(x-\theta\delta)$, because $\theta x-\frac{\theta^2\delta}2-\frac{x^2}{2\delta}=-\frac{(x-\theta\delta)^2}{2\delta}$.
+  *Step 1.* If $g_\delta$ is the density of the normal distribution with the mean $0$ and the variance $\delta$, then $e^{\theta x-\theta^2\delta/2}g_\delta(x)=g_\delta(x-\theta\delta)$. This holds because $\theta x-\frac{\theta^2\delta}2-\frac{x^2}{2\delta}=-\frac{(x-\theta\delta)^2}{2\delta}$.
 
   *Step 2.* $Q$ is a probability and $W$ is a Brownian motion for $Q$. A partition that ends before $T$ can be extended by the point $T$. So let $0=t_0<\cdots<t_m=T$, $\delta_j=t_j-t_{j-1}$ and $\Delta_j=B_{t_j}-B_{t_{j-1}}$. Then $e^{\theta B_T-\theta^2T/2}=\prod_je^{\theta\Delta_j-\theta^2\delta_j/2}$. For $P$ the vector $(\Delta_j)$ has the density $\prod g_{\delta_j}(x_j)$. So for $Q$ it has the density $\prod g_{\delta_j}(x_j-\theta\delta_j)$ by the first step. Its integral is $1$. So the increments $\Delta_j-\theta\delta_j$ of $W$ are independent for $Q$ and normally distributed with the mean $0$ and the variance $\delta_j$. The paths of $W$ are continuous where those of $B$ are, and $Q(A)=0$ if $P(A)=0$.
 
@@ -32,7 +32,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $g_\delta$ be the density of the normal distribution with the mean $0$ and the variance $\delta$.
+  output: If $g_\delta$ is the density of the normal distribution with the mean $0$ and the variance $\delta$, then $e^{\theta x-\theta^2\delta/2}g_\delta(x)=g_\delta(x-\theta\delta)$.
   title: One normal variable
 - id: s2
   output: $Q$ is a probability and $W$ is a Brownian motion for $Q$.

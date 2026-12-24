@@ -18,9 +18,9 @@ body: |-
   $$E(S^c_{N_t^c+1})=\sum_{k\ge1}E(T_k^c1_{\{N_t^c+1\ge k\}})=\mu_c\sum_{k\ge1}P(N_t^c+1\ge k)=\mu_cE(N^c_t+1).$$
   The left side is at most $t+c$. So $\limsup\frac{E(N_t)}t\le\frac1{\mu_c}$. For $c\to\infty$ we have $\mu_c\to\mu$.
 
-  *Step 3.* Let $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$. Then $u_n=\sum_{k\ge1}p_ku_{n-k}$ for $n\ge1$, and $\sum_{k=0}^nr_ku_{n-k}=1$ for $n\ge0$. For the first equation consider the value of $T_1$. For the second consider the last of the numbers $0,S_1,\ldots$ that is at most $n$. It is $n-k$ with the probability $u_{n-k}r_k$. Note that $\sum_{k\ge0}r_k=\mu$.
+  *Step 3.* With $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$ we have $u_n=\sum_{k\ge1}p_ku_{n-k}$ for $n\ge1$, and $\sum_{k=0}^nr_ku_{n-k}=1$ for $n\ge0$. For the first equation consider the value of $T_1$. For the second consider the last of the numbers $0,S_1,\ldots$ that is at most $n$. It is $n-k$ with the probability $u_{n-k}r_k$. Note that $\sum_{k\ge0}r_k=\mu$.
 
-  *Step 4.* Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$. Then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$. If not, there is a subsequence along which all limits $w_k=\lim u_{n_j-k}$, $k\in\mathbb Z$, exist and some $w_k$ with $k\ge0$ is not $\alpha$. We have $0\le w_k\le\alpha$, $w_0=\alpha$, and by the third step $w_k=\sum_ip_iw_{k+i}$, since $\sum p_i=1$ allows the limit under the sum. If $w_k=\alpha$, then $w_{k+i}=\alpha$ for all $i$ with $p_i>0$. So $w_k=\alpha$ for all sums $k$ of such numbers $i$. As they have no common divisor, these sums contain all integers from some $k_0$ on, by Step 2 of [[prob.chains.aperiodic.proof]]. If $w_l=\alpha$ for all $l>k$, then $w_k=\sum p_iw_{k+i}=\alpha$. So $w_k=\alpha$ for all $k$, a contradiction.
+  *Step 4.* If $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$, then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$. If not, there is a subsequence along which all limits $w_k=\lim u_{n_j-k}$, $k\in\mathbb Z$, exist and some $w_k$ with $k\ge0$ is not $\alpha$. We have $0\le w_k\le\alpha$, $w_0=\alpha$, and by the third step $w_k=\sum_ip_iw_{k+i}$, since $\sum p_i=1$ allows the limit under the sum. If $w_k=\alpha$, then $w_{k+i}=\alpha$ for all $i$ with $p_i>0$. So $w_k=\alpha$ for all sums $k$ of such numbers $i$. As they have no common divisor, these sums contain all integers from some $k_0$ on, by Step 2 of [[prob.chains.aperiodic.proof]]. If $w_l=\alpha$ for all $l>k$, then $w_k=\sum p_iw_{k+i}=\alpha$. So $w_k=\alpha$ for all $k$, a contradiction.
 
   *Step 5.* Part (c) holds. In $\sum_{k\ge0}r_ku_{n_j-k}=1$ let $j\to\infty$. As $\sum r_k=\mu<\infty$, the limit under the sum is allowed, and $\alpha\mu=1$. With the lower limit in the place of the upper limit the same argument works, with all inequalities reversed. So the lower limit is $\frac1\mu$ too. $\blacksquare$
 source:
@@ -54,10 +54,10 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$.
+  output: With $p_k=P(T_1=k)$, $r_k=P(T_1>k)$ and $u_n=0$ for $n<0$ we have $u_n=\sum_{k\ge1}p_ku_{n-k}$ for $n\ge1$, and $\sum_{k=0}^nr_ku_{n-k}=1$ for $n\ge0$.
   title: Two equations
 - id: s4
-  output: Let $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$.
+  output: If $\alpha=\limsup u_n$ and $u_{n_j}\to\alpha$ with $n_j\to\infty$, then $u_{n_j-k}\to\alpha$ for every integer $k\ge0$.
   title: The largest limit
   after:
   - s3

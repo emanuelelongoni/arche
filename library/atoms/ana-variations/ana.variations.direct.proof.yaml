@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-variations
 status: draft
 title: A limit of better and better curves
-gist: The velocities converge weakly and the places uniformly, and weak limits do not increase the kinetic energy.
+gist: For a subsequence the velocities converge weakly and the places uniformly, and weak limits do not increase the
+  kinetic energy.
 body: |-
   *The idea*
 
@@ -11,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$. After the choice of a subsequence $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$. The norms $\|x_k'\|_2$ are bounded, so by [[ana.hilbert.weak]] there is a weak limit $v$ of a subsequence. The scalar products with the indicator functions of $[a,t]$ show that $x_k(t)\to x(t)$ for each $t$. As $|x_k(t)-x_k(s)|\le\sqrt{|t-s|}\,\|x_k'\|_2$ with bounded norms, convergence at the points of a fine finite partition of $[a,b]$ makes $|x_k-x|$ small everywhere. So the convergence is uniform.
+  *Step 1.* There are $x_k\in H$ for which $J(x_k)$ tends to the infimum $m$ of $J$ on $H$, $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$. Choose $x_k\in H$ such that $J(x_k)$ tends to $m$. The norms $\|x_k'\|_2$ are bounded, so by [[ana.hilbert.weak]] there is a weak limit $v$ of a subsequence. We keep only this subsequence. The scalar products with the indicator functions of $[a,t]$ show that $x_k(t)\to x(t)$ for each $t$. As $|x_k(t)-x_k(s)|\le\sqrt{|t-s|}\,\|x_k'\|_2$ with bounded norms, convergence at the points of a fine finite partition of $[a,b]$ makes $|x_k-x|$ small everywhere. So the convergence is uniform.
 
   *Step 2.* $J(x)=m$. We have $\|v\|_2^2=\lim\langle x_k',v\rangle\le\|v\|_2\liminf\|x_k'\|_2$. On a compact set $V$ is uniformly continuous, so $V(t,x_k(t))\to V(t,x(t))$ uniformly, and $\int V(t,x_k)\to\int V(t,x)$ by [[ana.integral.uniform-limit]]. So $J(x)\le\lim J(x_k)=m$.
 
@@ -41,7 +42,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$.
+  output: There are $x_k\in H$ for which $J(x_k)$ tends to the infimum $m$ of $J$ on $H$, $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$.
   title: The limit
 - id: s2
   output: $J(x)=m$.
@@ -62,6 +63,5 @@ lean:
     partial derivatives of V are taken in the form of a gradient V_x(t,x) that is continuous on [a,b] × E; that
     continuous partial derivatives give such a gradient is the classical theorem and is not formalised. The proof
     follows the three steps; the weakly convergent subsequence comes from the certificate of ana.hilbert.weak, and
-    the uniform convergence from the bound √|t-s| ‖x''‖. In step 3 the variations are from the start the integrals
-    η of square integrable functions with η(b) = 0, where the prose first says test function, and the integration
-    by parts is proved for them. The space H and the limits are in DirectSpace.lean.'
+    the uniform convergence from the bound √|t-s| ‖x''‖. In step 3 the variations are the integrals η of
+    square integrable functions with η(b) = 0, as in the prose, and the integration by parts is proved for them. The space H and the limits are in DirectSpace.lean.'

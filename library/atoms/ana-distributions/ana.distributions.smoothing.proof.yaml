@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The set $U_\varepsilon$ is open, because closed balls are compact. For $x\in U_\varepsilon$ the function $y\mapsto\rho_\varepsilon(x-y)$ is a test function on $U$. The quotients $\frac1h\bigl(\rho_\varepsilon(x+he_i-y)-\rho_\varepsilon(x-y)\bigr)$ converge for $h\to0$ to $(\partial_i\rho_\varepsilon)(x-y)$, uniformly in $y$ together with all derivatives, and they are $0$ outside of one compact set. So $\partial_iT_\varepsilon(x)=T((\partial_i\rho_\varepsilon)(x-\cdot))$. As $\partial_{y_i}\rho_\varepsilon(x-y)=-(\partial_i\rho_\varepsilon)(x-y)$, this is $(\partial_iT)_\varepsilon(x)$. It is continuous in $x$ for the same reason. Repeat this.
 
-  *Step 2.* Let $\Phi(x,y)$ be a smooth function that is $0$ outside of a compact subset of $V\times U$. Then $\int_VT(\Phi(x,\cdot))\,dx=T\bigl(\int_V\Phi(x,\cdot)\,dx\bigr)$. The Riemann sums $h^n\sum_{k\in\mathbb Z^n}\Phi(hk,y)$ converge for $h\to0$ to $\int\Phi(x,y)\,dx$, uniformly in $y$ together with all derivatives in $y$. $T$ is linear and continuous, so the sums $h^n\sum_kT(\Phi(hk,\cdot))$ converge to the right side. They converge to the left side too, because $x\mapsto T(\Phi(x,\cdot))$ is continuous and $0$ outside of a compact set. With $\Phi(x,y)=\varphi(x)\rho_\varepsilon(x-y)$ and $\rho_\varepsilon(x-y)=\rho_\varepsilon(y-x)$ this gives (b).
+  *Step 2.* Part (b) holds, and $T$ can be exchanged with integrals: if $V\subseteq\mathbb R^n$ is open and the smooth function $\Phi(x,y)$ is $0$ outside of a compact subset of $V\times U$, then $\int_VT(\Phi(x,\cdot))\,dx=T\bigl(\int_V\Phi(x,\cdot)\,dx\bigr)$. The Riemann sums $h^n\sum_{k\in\mathbb Z^n}\Phi(hk,y)$ converge for $h\to0$ to $\int\Phi(x,y)\,dx$, uniformly in $y$ together with all derivatives in $y$. $T$ is linear and continuous, so the sums $h^n\sum_kT(\Phi(hk,\cdot))$ converge to the right side. They converge to the left side too, because $x\mapsto T(\Phi(x,\cdot))$ is continuous and $0$ outside of a compact set. With $\Phi(x,y)=\varphi(x)\rho_\varepsilon(x-y)$ and $\rho_\varepsilon(x-y)=\rho_\varepsilon(y-x)$ this gives (b).
 
   *Step 3.* Part (c) holds. For small $\varepsilon$ we have $\varphi\in\mathcal D(U_\varepsilon)$, and all $\varphi*\rho_\varepsilon$ are $0$ outside of one compact subset of $U$. As $\partial^\alpha(\varphi*\rho_\varepsilon)=(\partial^\alpha\varphi)*\rho_\varepsilon$, and these averages converge uniformly to $\partial^\alpha\varphi$, we get $T(\varphi*\rho_\varepsilon)\to T(\varphi)$.
 
@@ -37,7 +37,7 @@ steps:
   output: Part (a) holds.
   title: Derivatives
 - id: s2
-  output: Let $\Phi(x,y)$ be a smooth function that is $0$ outside of a compact subset of $V\times U$.
+  output: 'Part (b) holds, and $T$ can be exchanged with integrals: if $V\subseteq\mathbb R^n$ is open and the smooth function $\Phi(x,y)$ is $0$ outside of a compact subset of $V\times U$, then $\int_VT(\Phi(x,\cdot))\,dx=T\bigl(\int_V\Phi(x,\cdot)\,dx\bigr)$.'
   title: Under the integral
 - id: s3
   output: Part (c) holds.

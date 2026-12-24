@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $\Delta(Z)=Z\otimes1+1\otimes Z$, and the same for each $Z_n$. As $X\otimes1$ and $1\otimes X$ commute, $\Delta(e^X)=e^{X\otimes1+1\otimes X}=e^X\otimes e^X$. So $g=e^Xe^Y$ satisfies $\Delta(g)=g\otimes g=(g\otimes1)(1\otimes g)$. The two factors commute, so the logarithm of the product is the sum of the logarithms. As $\Delta$ keeps the degree, the parts of degree $n$ agree.
 
-  *Step 2.* Let $D:A\to A$ be the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$ for letters $x_i$. If $\Delta(a)=\sum a'\otimes a''$ for a word $a$ of length $n$, then $\sum D(a')a''=na$. Use induction on $n$. For $n=0$ both sides are $0$. Let $a=xw$ with a letter $x$. Then $\Delta(a)=\sum xw'\otimes w''+\sum w'\otimes xw''$. For $w'\ne1$ we have $D(xw')=xD(w')-D(w')x$, and for the term with $w'=1$, $w''=w$ we have $D(x)w=xw$. So
+  *Step 2.* If $\Delta(a)=\sum a'\otimes a''$ for a word $a$ of length $n$, then $\sum D(a')a''=na$, where $D:A\to A$ is the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$ for letters $x_i$. Use induction on $n$. For $n=0$ both sides are $0$. Let $a=xw$ with a letter $x$. Then $\Delta(a)=\sum xw'\otimes w''+\sum w'\otimes xw''$. For $w'\ne1$ we have $D(xw')=xD(w')-D(w')x$, and for the term with $w'=1$, $w''=w$ we have $D(x)w=xw$. So
   $$\sum D(a')a''=xw+\sum\bigl(xD(w')w''-D(w')xw''\bigr)+\sum D(w')xw''=xw+x\sum D(w')w''=xw+(n-1)xw.$$
 
   *Step 3.* Part (a) holds. By the first step and the second step, extended linearly, $D(Z_n)\cdot1+D(1)Z_n=nZ_n$. So $Z_n=\frac1nD(Z_n)$, and the values of $D$ are Lie polynomials. For the first terms compute $Z$ up to degree $3$. In degree $2$ the part is $\frac{X^2}2+XY+\frac{Y^2}2-\frac12(X+Y)^2=\frac12(XY-YX)$. In degree $3$ the words $X^2Y$, $XYX$, $YX^2$ have the coefficients $\frac1{12},-\frac16,\frac1{12}$, and the same holds with $X$ and $Y$ exchanged. As $[X,[X,Y]]=X^2Y-2XYX+YX^2$, this is the formula.
@@ -37,8 +37,7 @@ steps:
   output: We have $\Delta(Z)=Z\otimes1+1\otimes Z$, and the same for each $Z_n$.
   title: Doubling the letters
 - id: s2
-  output: Let $D:A\to A$ be the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$
-    for letters $x_i$.
+  output: If $\Delta(a)=\sum a'\otimes a''$ for a word $a$ of length $n$, then $\sum D(a')a''=na$, where $D:A\to A$ is the linear map with $D(1)=0$, $D(x)=x$ and $D(x_1x_2\cdots x_n)=[x_1,[x_2,\ldots,[x_{n-1},x_n]\ldots]]$ for letters $x_i$.
   title: An operator that makes commutators
 - id: s3
   output: Part (a) holds.

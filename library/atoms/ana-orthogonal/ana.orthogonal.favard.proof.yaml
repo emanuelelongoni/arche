@@ -4,7 +4,7 @@ cluster: ana-orthogonal
 status: draft
 title: Finite matrices and a limit
 gist: The recurrence is multiplication by a symmetric matrix with three diagonals, and the eigenvectors of its finite
-  pieces give measures that converge.
+  pieces give measures of which a subsequence converges.
 body: |-
   *The idea*
 
@@ -27,6 +27,12 @@ source:
 references: []
 proves: ana.orthogonal.favard
 requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Bound the integrals of the even powers for the limit measure.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass from convergence in distribution to the means of the truncated powers.
 - atom: lin.spectral.real-spectral
   capability: apply
   reason: Diagonalise symmetric matrices.
@@ -52,6 +58,7 @@ steps:
   output: Part (a) holds.
   title: The limit
   after:
+  - s1
   - s2
 - id: s4
   output: Part (b) holds.

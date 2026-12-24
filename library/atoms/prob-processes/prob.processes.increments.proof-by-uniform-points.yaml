@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $D_n=\{0<s_1<\cdots<s_n\le t\}$ and let $A\subseteq D_n$ be measurable. Then $P\bigl(N_t=n,(S_1,\ldots,S_n)\in A\bigr)=e^{-\lambda t}\lambda^n\operatorname{vol}(A)$. The density of $(T_1,\ldots,T_n)$ is $\lambda^ne^{-\lambda(r_1+\cdots+r_n)}$. The map from the $r_i$ to $s_i=r_1+\cdots+r_i$ is linear with the determinant $1$. So the density of $(S_1,\ldots,S_n)$ is $\lambda^ne^{-\lambda s_n}$ on $0<s_1<\cdots<s_n$. And $N_t=n$ means that also $T_{n+1}>t-S_n$, which has the probability $e^{-\lambda(t-s_n)}$ if $S_n=s_n\le t$. The product is constant.
+  *Step 1.* For $n\ge1$ and each measurable subset $A$ of $D_n=\{0<s_1<\cdots<s_n\le t\}$ we have $P\bigl(N_t=n,(S_1,\ldots,S_n)\in A\bigr)=e^{-\lambda t}\lambda^n\operatorname{vol}(A)$. The density of $(T_1,\ldots,T_n)$ is $\lambda^ne^{-\lambda(r_1+\cdots+r_n)}$. The map from the $r_i$ to $s_i=r_1+\cdots+r_i$ is linear with the determinant $1$. So the density of $(S_1,\ldots,S_n)$ is $\lambda^ne^{-\lambda s_n}$ on $0<s_1<\cdots<s_n$. And $N_t=n$ means that also $T_{n+1}>t-S_n$, which has the probability $e^{-\lambda(t-s_n)}$ if $S_n=s_n\le t$. The product is constant.
 
-  *Step 2.* We have $P(N_t=n)=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$, and under this condition $\{S_1,\ldots,S_n\}$ is distributed like the set of $n$ independent uniform points in $[0,t]$. The set $D_n$ has the volume $\frac{t^n}{n!}$, since the $n!$ orders of the coordinates divide $[0,t]^n$ into parts of the same volume, up to a set of measure $0$. So under the condition the vector $(S_1,\ldots,S_n)$ is uniformly distributed on $D_n$. This is also the distribution of $n$ independent uniform points after they have been put in order.
+  *Step 2.* We have $P(N_t=n)=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$, and under this condition $\{S_1,\ldots,S_n\}$ is distributed like the set of $n$ independent uniform points in $[0,t]$. For $n=0$ the formula says that $P(T_1>t)=e^{-\lambda t}$. For $n\ge1$ the set $D_n$ has the volume $\frac{t^n}{n!}$, since the $n!$ orders of the coordinates divide $[0,t]^n$ into parts of the same volume, up to a set of measure $0$. So under the condition the vector $(S_1,\ldots,S_n)$ is uniformly distributed on $D_n$. This is also the distribution of $n$ independent uniform points after they have been put in order.
 
   *Step 3.* Part (a) holds. Let $t=t_m$, $l_j=t_j-t_{j-1}$, and $n=n_1+\cdots+n_m$. Under the condition $N_t=n$ the probability that the intervals contain $n_1,\ldots,n_m$ of the $n$ uniform points is $\frac{n!}{n_1!\cdots n_m!}\prod_j\bigl(\frac{l_j}t\bigr)^{n_j}$. Multiply by $e^{-\lambda t}\frac{(\lambda t)^n}{n!}$. The result is $\prod_je^{-\lambda l_j}\frac{(\lambda l_j)^{n_j}}{n_j!}$.
 
@@ -35,7 +35,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $D_n=\{0<s_1<\cdots<s_n\le t\}$ and let $A\subseteq D_n$ be measurable.
+  output: For $n\ge1$ and each measurable subset $A$ of $D_n=\{0<s_1<\cdots<s_n\le t\}$ we have $P\bigl(N_t=n,(S_1,\ldots,S_n)\in A\bigr)=e^{-\lambda t}\lambda^n\operatorname{vol}(A)$.
   title: A volume
 - id: s2
   output: We have $P(N_t=n)=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$, and under this condition $\{S_1,\ldots,S_n\}$

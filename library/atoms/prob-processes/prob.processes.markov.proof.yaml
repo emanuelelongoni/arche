@@ -15,7 +15,7 @@ body: |-
   $$e^{tQ}=e^{-\lambda t}e^{\lambda tP}=\sum_{n\ge0}e^{-\lambda t}\frac{(\lambda t)^n}{n!}P^n.$$
   This is a mean of stochastic matrices. The other two properties hold for every matrix exponential.
 
-  *Step 2.* Part (b) holds. The function $t\mapsto P_t$ is continuous, since $P_{t+h}-P_t=P_t(P_h-1)$ and $P_t-P_{t-h}=P_{t-h}(P_h-1)$. For small $h>0$ the matrix $A=\int_0^hP_sds$ is invertible, as $\frac1hA$ is close to $1$. We have $(P_t-1)A=\int_t^{t+h}P_sds-\int_0^hP_sds$. The right side has a derivative at $t=0$. So $Q=\lim_{t\to0}\frac{P_t-1}t$ exists. Then $P_t'=P_tQ$, first from the right and then on both sides, as $P_t$ is continuous. So the derivative of $P_te^{-tQ}$ is $0$, and $P_t=e^{tQ}$. The entries $q_{ij}$ with $i\ne j$ are limits of $\frac{(P_t)_{ij}}t\ge0$, and the row sums of $P_t-1$ are $0$. The derivative at $0$ determines $Q$.
+  *Step 2.* Part (b) holds. In $P_t=P_0P_t$ let $t\to0$. This gives $P_0=1$. The function $t\mapsto P_t$ is continuous, since $P_{t+h}-P_t=P_t(P_h-1)$ and $P_t-P_{t-h}=P_{t-h}(P_h-1)$. For small $h>0$ the matrix $A=\int_0^hP_sds$ is invertible, as $\frac1hA$ is close to $1$. We have $(P_t-1)A=\int_t^{t+h}P_sds-\int_0^hP_sds$. The right side has a derivative at $t=0$. So $Q=\lim_{t\to0}\frac{P_t-1}t$ exists. Then $P_t'=P_tQ$, first from the right and then on both sides, as $P_t$ is continuous. So the derivative of $P_te^{-tQ}$ is $0$, and $P_t=e^{tQ}$. The entries $q_{ij}$ with $i\ne j$ are limits of $\frac{(P_t)_{ij}}t\ge0$, and the row sums of $P_t-1$ are $0$. The derivative at $0$ determines $Q$.
 
   *Step 3.* Part (c) holds. By [[prob.processes.increments]] the increments $N_{t_k}-N_{t_{k-1}}$ are independent Poisson variables with the means $\lambda(t_k-t_{k-1})$. They are independent of $Y$ and of $N_{t_0}$. If they have the values $n_1,\ldots,n_m$ and $N_{t_0}=n_0$, the conditional probability is $\prod_k(P^{n_k})_{i_{k-1}i_k}$ by the Markov property of $Y$. Take the mean over the $n_k$ and use the formula in the first step. $\blacksquare$
 source:
@@ -24,6 +24,9 @@ source:
 references: []
 proves: prob.processes.markov
 requires:
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Split the exponential of commuting matrices and differentiate it.
 - atom: prob.processes.increments
   capability: apply
   reason: Use independent increments of the clock.

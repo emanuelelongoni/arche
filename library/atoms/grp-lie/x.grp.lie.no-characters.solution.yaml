@@ -22,6 +22,9 @@ source:
 references: []
 solves: x.grp.lie.no-characters
 requires:
+- atom: lin.spectral.normal-commuting
+  capability: apply
+  reason: Write an element of SU(n) as the exponential of a skew Hermitian matrix.
 - atom: grp.lie.homomorphisms
   capability: apply
   reason: Pass to the linear map between the Lie algebras.

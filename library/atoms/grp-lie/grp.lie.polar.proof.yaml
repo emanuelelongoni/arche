@@ -17,18 +17,21 @@ body: |-
 
   *Step 3.* The unitary group is a deformation retract. Let $r_s(Ue^H)=Ue^{(1-s)H}$ for $0\le s\le1$. This is continuous, $r_0$ is the identity, $r_1$ has values in $U(n)$, and all $r_s$ are the identity on $U(n)$.
 
-  *Step 4.* The statements on path components hold. A unitary matrix is $S\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_n})S^{-1}$, and one can let all $\theta_j$ go to $0$. An orthogonal matrix with the determinant $1$ is, in a suitable orthonormal basis, composed of rotations of planes and an identity, and the angles can go to $0$. The determinant separates the two halves of $O(n)$. $\blacksquare$
+  *Step 4.* The statements on path components hold. A unitary matrix is $S\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_n})S^{-1}$, and one can let all $\theta_j$ go to $0$. By [[lin.spectral.orthogonal-form]] an orthogonal matrix is, in a suitable orthonormal basis, composed of rotations of planes and diagonal entries $\pm1$. If the determinant is $1$, the number of the entries $-1$ is even, and two of them form a rotation by $\pi$. So all angles can go to $0$, and the orthogonal matrices with the determinant $1$ are path-connected. Multiplication by $\operatorname{diag}(-1,1,\ldots,1)$ maps them homeomorphically to those with the determinant $-1$. The determinant separates these two halves of $O(n)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
 proves: grp.lie.polar
 requires:
+- atom: lin.spectral.orthogonal-form
+  capability: apply
+  reason: Turn an orthogonal matrix with the determinant 1 into the identity by letting angles go to 0.
 - atom: lin.svd.polar
   capability: apply
   reason: Decompose one matrix.
 - atom: lin.spectral.normal-commuting
-  capability: read
+  capability: apply
   reason: Diagonalise with orthonormal bases.
 parts:
 - id: idea

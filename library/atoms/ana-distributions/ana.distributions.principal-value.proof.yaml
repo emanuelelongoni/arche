@@ -17,12 +17,16 @@ body: |-
   $$-\int_{|x|>\varepsilon}\log|x|\,\varphi'(x)\,dx=\bigl(\varphi(\varepsilon)-\varphi(-\varepsilon)\bigr)\log\varepsilon+\int_{|x|>\varepsilon}\frac{\varphi(x)}xdx.$$
   The first term on the right is at most $2\varepsilon|\log\varepsilon|\,\|\varphi\|_1$ and tends to $0$. For $x\varphi$ in place of $\varphi$ the limit is $\int\varphi$.
 
-  *Step 2.* Part (b) holds. The real part gives $\int\frac{x}{x^2+\varepsilon^2}\varphi(x)\,dx=\int_0^R\frac{x^2}{x^2+\varepsilon^2}\cdot\frac{\varphi(x)-\varphi(-x)}x\,dx$. The first factor is at most $1$ and tends to $1$ for $x>0$. So the integral tends to $\operatorname{pv}\frac1x(\varphi)$. In the other part substitute $x=\varepsilon t$: $\int\frac{\varepsilon}{x^2+\varepsilon^2}\varphi(x)\,dx=\int\frac{\varphi(\varepsilon t)}{1+t^2}\,dt\to\pi\varphi(0)$. $\blacksquare$
+  *Step 2.* Part (b) holds. The real part gives $\int\frac{x}{x^2+\varepsilon^2}\varphi(x)\,dx=\int_0^R\frac{x^2}{x^2+\varepsilon^2}\cdot\frac{\varphi(x)-\varphi(-x)}x\,dx$. The first factor is at most $1$ and tends to $1$ for $x>0$. The second factor is bounded. So by [[ana.measure.dominated]] the integral tends to $\operatorname{pv}\frac1x(\varphi)$. In the other part substitute $x=\varepsilon t$: $\int\frac{\varepsilon}{x^2+\varepsilon^2}\varphi(x)\,dx=\int\frac{\varphi(\varepsilon t)}{1+t^2}\,dt\to\pi\varphi(0)$, by the same theorem with the bound $\frac{\|\varphi\|_0}{1+t^2}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: ana.distributions.principal-value
+requires:
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Let ε tend to zero under the two integrals of Step 2.
 parts:
 - id: idea
   title: The idea

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $\tau$ be the time at which the collection is complete. Then $E(\tau)$ is the integral. By [[prob.processes.thinning]], applied $n-1$ times, the packets with the picture $i$ form a Poisson process with the rate $p_i$, and these processes are independent. For this split off one picture after the other: if it is known when the packets arrive and which of them contain the picture $1$, the pictures of the others are still independent, with the probabilities $\frac{p_i}{1-p_1}$, and so on. So the first times $\tau_i$ are independent and exponential with the rates $p_i$, and $\tau=\max\tau_i$ is almost surely finite. So $K$ is almost surely finite too. So $P(\tau>t)=1-\prod(1-e^{-p_it})$, and $E(\tau)=\int_0^\infty P(\tau>t)dt$.
+  *Step 1.* The time $\tau$ at which the collection is complete has the integral as its mean. By [[prob.processes.thinning]], applied $n-1$ times, the packets with the picture $i$ form a Poisson process with the rate $p_i$, and these processes are independent. For this split off one picture after the other: if it is known when the packets arrive and which of them contain the picture $1$, the pictures of the others are still independent, with the probabilities $\frac{p_i}{1-p_1}$, and so on. So the first times $\tau_i$ are independent and exponential with the rates $p_i$, and $\tau=\max\tau_i$ is almost surely finite. So $K$ is almost surely finite too. So $P(\tau>t)=1-\prod(1-e^{-p_it})$, and $E(\tau)=\int_0^\infty P(\tau>t)dt$.
 
   *Step 2.* We have $E(\tau)=E(K)$. The number $K$ depends only on the pictures in the packets, and these are independent of the arrival times. The time $\tau$ is the sum of the first $K$ waiting times, each of which has the mean $1$. So $E(\tau)=\sum_kP(K=k)\,k=E(K)$.
 
@@ -32,7 +32,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\tau$ be the time at which the collection is complete.
+  output: The time $\tau$ at which the collection is complete has the integral as its mean.
   title: The time
 - id: s2
   output: We have $E(\tau)=E(K)$.
@@ -43,6 +43,7 @@ steps:
   output: For $p_i=\frac1n$ the mean is $n\sum_{k=1}^n\frac1k$.
   title: Equal probabilities
   after:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Processes/Collector.lean

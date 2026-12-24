@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $T$ is defined and $\|T\|\le\|k\|_2$. By [[ana.measure.fubini]] $\int|k(s,t)|^2dt<\infty$ for almost all $s$. For these $s$ $|(Tf)(s)|^2\le\int|k(s,t)|^2dt\cdot\|f\|^2$. Integrate over $s$.
+  *Step 1.* $T$ is defined and $\|T\|\le\|k\|_2$. By the inequality of Cauchy and Schwarz $k(s,t)f(t)$ is integrable on the square. So by [[ana.measure.fubini]] $(Tf)(s)$ is defined for almost all $s$ and is a measurable function of $s$. By the same theorem $\int|k(s,t)|^2dt<\infty$ for almost all $s$. For these $s$ $|(Tf)(s)|^2\le\int|k(s,t)|^2dt\cdot\|f\|^2$. Integrate over $s$.
 
   *Step 2.* $T$ is compact. By [[ana.measure.continuous-dense]] there is a continuous $k_1$ with $\|k-k_1\|_2\le\varepsilon$. As $k_1$ is uniformly continuous, one can divide the square into small equal squares such that $|k_1-k_2|\le\varepsilon$, where $k_2$ is constant on each small square. The operator of $k_2$ has an image in the space of the functions that are constant on finitely many intervals. By the first step it differs from $T$ by at most $2\varepsilon$ in the norm. Use [[ana.hilbert.compact]].
 

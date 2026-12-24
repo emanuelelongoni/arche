@@ -57,7 +57,7 @@ Reversal: small group, large field.
    - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois)
 3. **What do all eighth roots of unity look like at once?** 6 atoms.
 4. **What is common to all such reversals?** *(bridge)* 10 atoms.
-   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [When is there a smallest closed set around every set?](algebra.md#two-orders)
    - Joins: [What does an adjunction look like when there is at most one arrow each way?](categories.md#adjoint-order) · [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
    - *Missing, proof:* The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on which the group acts (Grothendieck's form). The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof.
 

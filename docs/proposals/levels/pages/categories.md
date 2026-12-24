@@ -98,9 +98,9 @@ The one pattern behind free groups, closures and function spaces.
 ### What does an adjunction look like when there is at most one arrow each way?
 
 1. **What does any relation between two sets give?** 16 atoms.
-   - *Needs, traced:* [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [When is there a smallest closed set around every set?](algebra.md#two-orders)
 2. **Where has this been met before?** 7 atoms.
-   - *Needs, traced:* [What does every closed family of sets share?](logic.md#order-laws)
+   - *Needs, traced:* [When is there a smallest closed set around every set?](algebra.md#two-orders)
 
 <a id="free-forget"></a>
 

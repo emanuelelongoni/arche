@@ -22,9 +22,9 @@ readings:
       structures/named-operations: Orders and lattices are defined there.
     helps:
       subgroups/lattice: The subgroups of a group, as an order in which all bounds exist.
-    atoms: [grp.order.supremum, grp.order.complete-lattice]
+    atoms: [grp.order.complete-lattice]
     shows:
-      terms: [grp.order.poset]
+      terms: [grp.order.poset, grp.order.supremum]
       proofs: [grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds]
       examples: [grp.order.eg-divisibility-complete, grp.order.false-bounded-lattice-is-complete.witness]
       refutes: [grp.order.false-bounded-lattice-is-complete]
@@ -96,8 +96,9 @@ readings:
       - find the relation behind a given pair of maps
     needs:
       two-orders/smallest-closed-set: Closure operators.
-    atoms: [grp.order.galois-connection, grp.order.galois-closure, alg.closure.from-relation]
+    atoms: [grp.order.galois-closure, alg.closure.from-relation]
     shows:
+      terms: [grp.order.galois-connection]
       proofs: [grp.order.galois-closure.proof-apply-the-maps-three-times, alg.closure.from-relation.proof]
       examples: [alg.closure.eg-answers]
     leads:

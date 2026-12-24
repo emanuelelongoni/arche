@@ -1,0 +1,154 @@
+---
+id: dev.trial.grp.actions.coset-spaces.conjugate-subgroups
+title: When do two subgroups give the same action?
+status: draft
+commission: conjugate-subgroups in docs/proposals/levels/designs/coset-actions.yaml
+checks: dev.trial.grp.actions.coset-spaces.conjugate-subgroups/checks/
+purpose: >-
+  For a reader who knows that a transitive action is the action on the cosets of a point stabiliser: which subgroups
+  give isomorphic actions, why these are the conjugate ones and not all isomorphic ones, and how this lists the
+  transitive actions of a group.
+assumes:
+  - {atom: grp.actions.transitive-is-coset-action, capability: apply}
+  - {atom: grp.actions.left-coset-action-transitive, capability: apply}
+  - {atom: grp.actions.equivariant-map, capability: apply}
+  - {atom: grp.cosets.coset-equality, capability: apply}
+  - {atom: grp.permutations.conjugacy-is-cycle-type, capability: apply}
+  - {atom: grp.permutations.a4-no-subgroup-of-order-6, capability: state}
+---
+
+The group $S_3$ has three subgroups of order two. One contains $(1\,2)$, one $(1\,3)$ and one $(2\,3)$. Each has three cosets, and $S_3$ moves them. Are these three actions, or is it one action, seen three times?
+
+Let $S_3$ permute the numbers $1, 2, 3$. The elements that leave $3$ in its place are $e$ and $(1\,2)$. Those that leave $2$ in its place are $e$ and $(1\,3)$, and those that leave $1$ are $e$ and $(2\,3)$. So the three subgroups are the stabilisers of three points of a single action. A transitive action is isomorphic to the action on the cosets of the stabiliser of any of its points. So here it is one action, seen from three points.
+
+::check check-01
+
+Why did the stabiliser change, and how? Let $G$ act on a set $X$, and go from a point $x$ to another point of its orbit.
+
+:::pause
+Let $y = g \cdot x$. Suppose that $a$ leaves $x$ in its place. Build from $a$ and $g$ an element that leaves $y$ in its place.
++++
+Go back to $x$, apply $a$, and return. So take $gag^{-1}$: here $g^{-1}$ carries $y$ to $x$, then $a$ leaves $x$ in its place, and $g$ carries $x$ to $y$. Every element $b$ with $b \cdot y = y$ arises in this way, from $a = g^{-1}bg$.
+:::
+
+:::atom grp.actions.stabilisers-conjugate | Going to another point
+Let $G$ act on a set, let $x$ be a point and $g$ an element of $G$. Then
+
+$$G_{g \cdot x} = g\,G_x\,g^{-1} .$$
+:::
+
+A subgroup $gHg^{-1}$ is called a *conjugate* of $H$. So points in the same orbit have conjugate stabilisers.
+
+Now start with a subgroup $H$ and an element $a$. Among the cosets of $H$, the coset $H$ has the stabiliser $H$, and the coset $aH$ has the stabiliser $aHa^{-1}$. It is one action, so $G/H$ and $G/aHa^{-1}$ are isomorphic. Conjugate subgroups give the same action.
+
+Do other subgroups do so too?
+
+## A guess that fails
+
+If the actions are the same, the two subgroups must have the same index, since it is the number of points. Conjugate subgroups are even isomorphic as groups, by $h \mapsto ghg^{-1}$. Would it be enough that $H$ and $K$ are isomorphic?
+
+Let $V_4 = \lbrace e, a, b, c \rbrace$ be the group in which each of $a, b, c$ has order two and the product of any two of them is the third. The subgroups $\langle a \rangle$ and $\langle b \rangle$ both have two elements.
+
+::check check-02
+
+:::atom grp.actions.false-isomorphic-stabilisers-isomorphic-actions.witness | Isomorphic subgroups, different actions
+On the cosets of $\langle a \rangle$ the element $a$ [leaves both points in their places][^klein], and $b$ exchanges them. On the cosets of $\langle b \rangle$ it is the other way round. An isomorphism of actions would match the points that $a$ leaves in their places. So the two actions are not isomorphic.
+:::
+
+[^klein]: ![klein]
+  The two points are the two cosets. Beside each line stand the elements that move the points in this way. The identity is left out, since it moves nothing.
+
+If $f$ is an isomorphism of actions, then $x$ and $f(x)$ have the same stabiliser, element for element. To say that $\langle a \rangle$ and $\langle b \rangle$ are isomorphic is to forget which elements they consist of.
+
+## Conjugate, and nothing else
+
+Suppose now that $f \colon G/H \to G/K$ is an isomorphism of actions. What does it tell us about $H$ and $K$?
+
+:::pause
+The map $f$ sends the coset $H$ to some coset $aK$. Compare the stabilisers of these two points.
++++
+An isomorphism keeps the stabiliser of every point. The coset $H$ has the stabiliser $H$, and $aK$ has the stabiliser $aKa^{-1}$. So $H = aKa^{-1}$.
+:::
+
+So the subgroups are conjugate, by an element that we read off from $f$. The argument also tells us what $f$ is, if $H = aKa^{-1}$ is given. It has to send $H$ to $aK$. And since it respects the action, it has to send $gH$ to $gaK$. Does this rule depend on the name $g$?
+
+Let $g$ and $g'$ be names of one coset of $H$, so that $g^{-1}g'$ lies in $H$. Then $(ga)^{-1}(g'a) = a^{-1}(g^{-1}g')a$ lies in $a^{-1}Ha = K$. So $gaK = g'aK$, and the rule is good. In the same way $gK \mapsto ga^{-1}H$ is a map, and it undoes the first.
+
+:::atom grp.actions.coset-actions-isomorphic-iff-conjugate | When two subgroups give the same action
+Let $H$ and $K$ be subgroups of $G$. The actions on $G/H$ and on $G/K$ are isomorphic exactly when $H$ and $K$ are conjugate. If $K = a^{-1}Ha$, then
+
+$$gH \longmapsto gaK$$
+
+is an isomorphism.
+:::
+
+Note where the $a$ stands. The group acts on the left, and the map multiplies on the right. If one puts $a$ elsewhere, the rule may depend on the name of the coset.
+
+::check check-04
+
+The element $a$ is not the only one with $K = a^{-1}Ha$.
+
+::check check-03
+
+Here $H$ is the stabiliser of $3$ and $K$ is that of $1$. A coset of $H$ consists of all permutations that send $3$ to a given point $p$. The isomorphism sends it to the set of all permutations that send $1$ to the same $p$. Both elements $a$ give this same map.
+
+## All transitive actions of a group
+
+Every transitive action is an action on cosets, and we know when two of these are the same. So to list the transitive actions of a group, list its subgroups, and keep one from each class of conjugate subgroups.
+
+:::atom grp.actions.eg-transitive-actions-of-s3 | The four transitive actions of $S_3$
+Up to isomorphism there are four.
+
+- The subgroup $S_3$ gives one point, which nothing moves.
+- The subgroup $A_3$ of the even permutations gives two points. The odd permutations exchange them.
+- The three subgroups of order two give one action, on three points: $S_3$ permutes $1, 2, 3$.
+- The subgroup $\lbrace e \rbrace$ gives six points: $S_3$ moves its own elements by multiplication on the left.
+:::
+
+In an abelian group a subgroup has no conjugate but itself. So there every subgroup gives an action of its own.
+
+::check check-07
+
+The number of points is the index of a subgroup, so in a finite group it divides the order. But not every divisor need occur.
+
+::check check-08
+
+## How many conjugates?
+
+The action on the cosets of $H$ could have been found from any conjugate of $H$. How many are there? This is again a question about an action, but another one. Now the points are the subgroups of $G$, and $a$ carries $H$ to $aHa^{-1}$.
+
+:::atom grp.actions.conjugation-on-subgroups | A group moves its subgroups
+Let $a$ in $G$ carry the subgroup $H$ to $aHa^{-1}$. This is an action of $G$ on the set of its subgroups. The orbit of $H$ consists of its conjugates. The stabiliser of $H$ consists of all $a$ with $aHa^{-1} = H$. It is called the *normaliser* of $H$ and written $N_G(H)$, and it contains $H$.
+:::
+
+The points of an orbit are counted by the index of a stabiliser.
+
+:::atom grp.actions.number-of-conjugates | How many conjugates
+A subgroup $H$ has $[G : N_G(H)]$ conjugates. If $H$ has finite index, their number divides $[G : H]$.
+:::
+
+The second statement holds because $H$ lies in its normaliser, and indices multiply along the way from $G$ down to $H$.
+
+In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has three conjugates, as many as its index. So its normaliser is no larger than itself. In $V_4$ every subgroup has one conjugate, and the normaliser is the whole group.
+
+To decide whether two given subgroups are conjugate, one can look for an $a$ that does it. To show that there is none, look for something that conjugation does not change. In $S_n$, conjugate permutations have cycles of the same lengths.
+
+::check check-10
+
+Or compare the two actions themselves, and count for some element how many cosets it leaves in their places.
+
+::check check-09
+
+## What to take with you
+
+- When something was found by making a choice, ask what another choice would have given. Here the choice was a point, and the other choices give the conjugates.
+- To see whether two actions are the same, compare a stabiliser in one with a stabiliser in the other. They have to be conjugate. That they are isomorphic is not enough.
+- A map that respects a transitive action is known from what it does to one point. If you know this one value, the rest is forced.
+
+## Problems
+
+::problem x.grp.actions.actions-on-cosets.08
+
+::problem x.grp.actions.actions-on-cosets.04
+
+::problem x.grp.actions.actions-on-cosets.09

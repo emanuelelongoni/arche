@@ -1,0 +1,21 @@
+id: dev.trial.grp.actions.n-factorial.small-index.check-01
+development: dev.trial.grp.actions.n-factorial.small-index
+about:
+  atom: grp.homs.first-isomorphism
+capability: apply
+form: number
+question: |-
+  A group $G$ with twelve elements acts on the three left cosets of a subgroup with four elements, and $N$ is the subgroup of the elements that move no coset. Two elements $g$ and $h$ produce the same permutation of the cosets exactly when $gN = hN$, so the number of different permutations produced is $12 / |N|$. There are only $3! = 6$ permutations of three things. What is the least value of $|N|$ that this allows?
+number:
+  answer: 2
+explanation: |-
+  The number of permutations produced is $12 / |N|$, and it is at most $6$. So $|N| \ge 2$, and $|N| = 2$ gives exactly six permutations, which is allowed. The value $|N| = 1$ is not: it would need twelve different permutations of three things.
+
+  This count shows only that $2$ is the least value not excluded. It does occur. Let $D_6$ be the group of the twelve symmetries of a hexagon, with $r$ a rotation of order $6$ and $s$ a reflection, and let the subgroup be $\lbrace e, r^3, s, r^3s \rbrace$. Then $N = \lbrace e, r^3 \rbrace$.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check01.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check01.certificate
+  scope: "For every group of order 12 and subgroup of order 4 the coset image has size 12 divided by the kernel order and at most 6. The kernel order is at least 2 and 2 meets the inequality. Actual attainment is outside this numerical question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

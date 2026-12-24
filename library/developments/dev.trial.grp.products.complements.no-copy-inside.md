@@ -1,0 +1,104 @@
+---
+id: dev.trial.grp.products.complements.no-copy-inside
+title: How does one show that a normal subgroup has no complement?
+status: draft
+commission: no-copy in docs/proposals/levels/designs/complements.yaml
+checks: dev.trial.grp.products.complements.no-copy-inside/checks/
+purpose: >-
+  For a reader who knows what a complement is: three ways to show that there is none, by a subgroup that cannot be
+  avoided, by the orders of elements and by going through the subgroups of the right order.
+assumes:
+  - {atom: grp.products.complement, capability: apply}
+  - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
+  - {atom: grp.products.complement-lifts-element-orders, capability: apply}
+  - {atom: grp.cosets.product-formula, capability: apply}
+  - {atom: grp.zoo.q8, capability: apply}
+  - {atom: grp.zoo.dn, capability: read}
+---
+
+In the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ let $N = \lbrace \pm 1, \pm i \rbrace$. The quotient $Q_8/N$ has two elements. The group also has a subgroup with two elements, $\lbrace 1, -1 \rbrace$. Is it a complement of $N$?
+
+It is not, since it lies inside $N$. And there is no other subgroup of order two. If you look for one, you always run into $-1$: the squares of $i$, $j$ and $k$ are all $-1$. So [every subgroup][^neck] except $\lbrace 1 \rbrace$ contains $-1$.
+
+[^neck]: ![neck]
+  The subgroups of $Q_8$. Whoever goes up from $\lbrace 1 \rbrace$ must pass through $\lbrace 1, -1 \rbrace$.
+
+## A subgroup that cannot be avoided
+
+:::pause
+Let $N$ be any normal subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ and $Q_8$. Why does it have no complement?
++++
+A complement $H$ is not $\lbrace 1 \rbrace$, because $NH = Q_8$ and $N$ is not all of $Q_8$. So both $N$ and $H$ contain $-1$. But $N \cap H$ should be trivial.
+:::
+
+We did not need a subgroup that lies in all others. It is enough that any two subgroups other than $\lbrace 1 \rbrace$ meet outside the identity.
+
+:::atom grp.products.no-complement-when-subgroups-all-meet | If any two subgroups meet
+Let $G$ be a group in which any two subgroups other than $\lbrace e \rbrace$ have an element other than $e$ in common. Then no normal subgroup of $G$ has a complement, except $\lbrace e \rbrace$ and $G$.
+:::
+
+::check check-06
+
+Among the subgroups of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$ there is no smallest one. But the subgroups $a\mathbb{Z}$ and $b\mathbb{Z}$ share the number $ab$. So the statement applies all the same.
+
+:::atom grp.products.false-nonsimple-groups-split | Can every group be taken apart?
+*"If a group has a normal subgroup other than $\lbrace e \rbrace$ and itself, then it is a semidirect product of two smaller groups."*
+
+The cyclic group of order four refutes this. Each of its subgroups is contained in the next larger one. The same is true of a cyclic group of order $p^k$, for any prime $p$ and $k \ge 2$.
+:::
+
+For $Q_8$ we can say even more.
+
+:::atom grp.products.q8-is-no-product | What $Q_8$ is not
+Let $H$ and $K$ be subgroups of $Q_8$, both different from $Q_8$. If $H \cap K = \lbrace 1 \rbrace$, or if every element of $H$ commutes with every element of $K$, then $HK$ is not $Q_8$.
+:::
+
+:::pause
+Prove the second part. How many elements do $H$ and $K$ have, and what do we know of groups with so few elements?
++++
+They have at most four elements each, and groups with at most four elements are abelian. Suppose that $HK = Q_8$, and that $H$ and $K$ commute with one another. Then all products of an element of $H$ and an element of $K$ commute with one another, and $Q_8$ would be abelian. But $ij = -ji$.
+:::
+
+## The orders of elements
+
+In many groups there are subgroups that meet only in $e$, and the statement above says nothing. Take the group $D_4$ of the symmetries of a square, with a quarter turn $r$ and a reflection $s$. The subgroups $\langle r \rangle$ and $\langle s \rangle$ meet only in $e$. Does $M = \lbrace e, r^2 \rbrace$ have a complement?
+
+A complement carries the orders of the quotient back into the group: each coset of $M$ would contain an element whose order is that of the coset. The order of an element is never smaller than that of its coset. So if in one coset even the least order is larger, there is no complement.
+
+::check check-02
+
+In the last two rows the group and the normal subgroup are the same. One coset finds nothing wrong, and the other shows that there is no complement. So one must not stop at the first coset that passes.
+
+## Going through the candidates
+
+If all cosets pass, [there may still be no complement](/atom/tech.split-with-a-section.false-generators-lift-to-their-orders.witness). In a finite group there is always a third way. A complement of $N$ has $|G/N|$ elements. List the subgroups of this order, and see whether one of them meets $N$ only in $e$. Such an $H$ is a complement, because $NH$ then has $|N| \cdot |G/N| = |G|$ elements.
+
+:::pause
+Do this once more for $M = \lbrace e, r^2 \rbrace$ in $D_4$. Which subgroups have order four?
++++
+One is $\langle r \rangle$. Any other contains a reflection $t$, and besides it a product of two reflections or another rotation. So it contains a rotation other than $e$, but not $r$ or $r^3$, which would give all of $D_4$. So it is $\lbrace e, r^2, t, r^2t \rbrace$. There are two of them, $\lbrace e, r^2, s, r^2s \rbrace$ and $\lbrace e, r^2, rs, r^3s \rbrace$.
+
+All three contain $r^2$. So $M$ has no complement.
+:::
+
+It is not enough to find a copy of the quotient somewhere in the group. The quotient $D_4/M$ has four elements, each of which has square $e$. The second and the third subgroup in the list are isomorphic to it. But neither is a complement.
+
+## No simple rule
+
+Is there a property of $N$ or of the quotient that promises a complement?
+
+::check check-08
+
+So a normal subgroup may fail to have a complement although the quotient is cyclic, or $N$ is the centre, or $G$ is abelian. One hypothesis that helps is this: if $G$ is finite and the numbers $|N|$ and $|G/N|$ have no common factor, then there is always a complement. This is the theorem of Schur and Zassenhaus, and its proof needs other tools.
+
+## What to take with you
+
+- To show that something does not exist, look for an obstacle that every candidate must meet. In $Q_8$ this is the element $-1$.
+- Begin with the cheapest test. First compare the orders of cosets and elements. If this shows nothing, go through the subgroups of the right order.
+- If the orders show no obstacle, this does not prove that there is a complement. For that you have to find one.
+
+## Problems
+
+::problem x.grp.products.complements-and-splitting.10
+
+::problem x.grp.products.complements-and-splitting.08

@@ -1,0 +1,33 @@
+id: ring.depth.depth
+kind: statement
+cluster: ring-depth
+status: draft
+title: Depth
+gist: All maximal regular sequences have the same length, and it is the first degree in which Ext of the residue
+  field is not zero.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, let $k=R/\mathfrak m$, and let $M\ne0$ be a finitely generated $R$-module. We consider regular sequences on $M$ whose members are in $\mathfrak m$. The empty sequence is one of them. Such a sequence is *maximal* if it cannot be extended by a further element of $\mathfrak m$.
+
+  (a) Every regular sequence on $M$ in $\mathfrak m$ can be extended to a maximal one.
+
+  (b) All maximal regular sequences on $M$ in $\mathfrak m$ have the same length. It is called the *depth* of $M$ and is written $\operatorname{depth}M$.
+
+  (c) We have $\operatorname{Ext}^i(k,M)=0$ for $0\le i<\operatorname{depth}M$ and $\operatorname{Ext}^i(k,M)\ne0$ for $i=\operatorname{depth}M$.
+
+  (d) If $x\in\mathfrak m$ is regular on $M$, then $\operatorname{depth}M/xM=\operatorname{depth}M-1$.
+
+  In particular $\operatorname{depth}M=0$ if and only if there is $z\ne0$ in $M$ with $\mathfrak mz=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.depth.associated
+  capability: read
+  reason: Know regular elements and zero divisors on a module.
+- atom: mod.homological.koszul
+  capability: read
+  reason: Know what a regular sequence on a module is.
+- atom: mod.homological.resolution
+  capability: read
+  reason: Know the modules Ext.

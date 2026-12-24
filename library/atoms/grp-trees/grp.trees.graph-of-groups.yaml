@@ -12,16 +12,16 @@ body: |-
 
   Let $F$ be the group that arises from the free product of all $G_v$ and the free group with the basis $E$ by the relations
   $$\bar e=e^{-1},\qquad e\,\alpha_e(a)\,e^{-1}=\alpha_{\bar e}(a)\qquad(e\in E,\ a\in G_e).$$
-  Let $T$ be a *maximal subtree* of $Y$, that is, a subgraph that is a tree and contains all vertices. The *fundamental group* of the graph of groups with respect to $T$ is the quotient
+  Let $T$ be a *maximal subtree* of $Y$, that is, a subgraph that is a tree and contains all vertices. It exists by Zorn's lemma, because $Y$ is connected. The *fundamental group* of the graph of groups with respect to $T$ is the quotient
   $$\pi=F/\langle\!\langle e:e\text{ is an edge of }T\rangle\!\rangle .$$
 
   *Special cases*
 
-  If all groups $G_v$ are trivial, $\pi$ is a free group. A basis consists of one direction of each edge outside $T$.
+  Let all groups $G_e$ be trivial. Then the relations say only $\bar e=e^{-1}$. So $F$ is the free product of all $G_v$ and of the free group with one direction of each edge as a basis. In $\pi$ the edges of $T$ become $1$. So $\pi$ is the free product of all $G_v$ and of a free group, which has a basis of one direction of each edge outside $T$. If the groups $G_v$ are trivial too, $\pi$ is this free group.
 
-  If $Y$ has two vertices $u,v$ and one edge between them, $\pi$ is the amalgam $G_u*_{G_e}G_v$. If $Y$ has one vertex and one loop, $\pi$ is an HNN extension of the vertex group.
+  Let $Y$ have two vertices $u,v$ and one edge $e$ between them. Then $e$ is in $T$, and the relations become $\alpha_e(a)=\alpha_{\bar e}(a)$ for $a\in G_e$. So $\pi$ is the amalgam $G_u*_{G_e}G_v$.
 
-  If all groups $G_e$ are trivial, $\pi$ is the free product of all $G_v$ and of a free group, which has a basis of one direction of each edge outside $T$.
+  Let $Y$ have one vertex and one loop $e$. Then $T$ has no edge, and the relation $e\,\alpha_e(a)\,e^{-1}=\alpha_{\bar e}(a)$ is that of an HNN extension of the vertex group with the letter $e$.
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
   original: true

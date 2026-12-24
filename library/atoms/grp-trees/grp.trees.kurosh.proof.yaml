@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The theorem holds. The group $P$ acts on $X$ by multiplication from the left, and so does $H$. The two kinds of vertices are preserved, so no edge is reversed. The stabiliser of the vertex $x\in P$ in $H$ is trivial, and so are the stabilisers of all edges. The stabiliser of $xA_i$ in $H$ is $H\cap xA_ix^{-1}$.
 
-  By [[grp.trees.structure]] $H$ is the fundamental group of a graph of groups on $H\backslash X$ with trivial edge groups. So it is the free product of a free group and of the stabilisers of one vertex $j(v)$ over each vertex $v$ of $H\backslash X$. The vertices over which the stabilisers are not trivial are orbits of cosets $xA_i$. These orbits correspond to the double cosets $HxA_i$, and $j(v)=xA_i$ is the choice of a representative. $\blacksquare$
+  By [[grp.trees.structure]], for a maximal subtree of $H\backslash X$, $H$ is the fundamental group of a graph of groups on $H\backslash X$ with trivial edge groups. By the special case in [[grp.trees.graph-of-groups]] it is the free product of a free group and of the stabilisers of one vertex $j(v)$ over each vertex $v$ of $H\backslash X$. The vertices over which the stabilisers are not trivial are orbits of cosets $xA_i$. These orbits correspond to the double cosets $HxA_i$, and $j(v)=xA_i$ is the choice of a representative. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: grp.trees.structure
   capability: apply
   reason: Apply it to the action of the subgroup.
+- atom: grp.trees.graph-of-groups
+  capability: apply
+  reason: With trivial edge groups the fundamental group is a free product.
 - atom: grp.free.free-product-normal-form
   capability: apply
   reason: Reduced sequences are not trivial, so the graph has no cycles.
@@ -47,3 +50,11 @@ hypotheses:
 - hypothesis: P is a free product
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/TreeActions/Kurosh.lean
+  declaration: Arche.Lessons.TreeActions.Kurosh.kurosh
+  scope: Each subgroup H of a free product is the internal free product of a free group and of groups H ∩ xA_ix⁻¹
+    with one x for each double coset HxA_i; also a subgroup that contains no nontrivial conjugate of an element
+    of a factor is free, and so is the kernel of A*B → A×B. The proof shows with reduced words that the graph of
+    the elements and cosets is a tree and applies the certified structure theorem; the case of trivial edge groups,
+    which the text only quotes, is proved in SpecialCases.lean, and in the example A and B lie in one universe.

@@ -46,7 +46,7 @@ body: |-
 
   For the third axiom let $g=n_sbn_w$ with $b\in B$ and $n_s,n_w\in N$ in the cosets $s$ and $w$. Then $\delta(C,n_sC)=s$ and $\delta(n_sC,gC)=\delta(C,bn_wC)=\delta(C,n_wC)=w$. By (B2) $\delta(C,gC)$ is $sw$ or $w$. So $g\in BswB\cup BwB$.
 
-  For the fourth axiom suppose that $n_s^{-1}Bn_s=B$ for $n_s$ in the coset $s$. The chambers $D$ with $\delta(C,D)=s$ are the $gC$ with $g\in BsB=n_sB$. So there is only one, and the building is not thick, against the assumption. $\blacksquare$
+  For the fourth axiom suppose that $n_s^{-1}Bn_s=B$ for $n_s$ in the coset $s$. By strong transitivity $G$ is transitive on the chambers. So the chambers $D$ with $\delta(C,D)=s$ are the $gC$ with $g\in BsB=n_sB$. So there is only one, and the building is not thick, against the assumption. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
   original: true
@@ -109,3 +109,10 @@ hypotheses:
 - hypothesis: the action is strongly transitive, in (c)
   used_in:
   - s6
+lean:
+  path: lean/Arche/Lessons/Buildings/BNPairs.lean
+  declaration: Arche.Lessons.Buildings.BNPairs.bnPairs
+  scope: Parts (a), (b) and (c) by the six steps of the text, with the length and the double cosets BwB defined
+    from the BN-pair. The Weyl group is given as a group W with a surjective homomorphism N → W with the kernel
+    B ∩ N, and S as a finite injective family in W; the theorem quoted from Matsumoto, that the exchange condition
+    gives a Coxeter system, is taken from the library TauCeti.

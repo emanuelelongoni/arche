@@ -38,7 +38,9 @@ body: |-
 
   Let $U'$ be the set of all $f\in V^*$ for which $f(\gamma)<0$ holds for only finitely many positive roots $\gamma$. We show $U=U'$. If $f\in D$ and $w\in W$, then $(wf)(\gamma)=f(w^{-1}\gamma)<0$ is possible only if $w^{-1}\gamma$ is negative. So $U\subseteq U'$. Let $f\in U'$, and let $n(f)$ be the number of positive roots with $f(\gamma)<0$. If $f\notin D$, there is $s$ with $f(\alpha_s)<0$. We have $(sf)(\gamma)=f(s\gamma)$ and $(sf)(\alpha_s)=-f(\alpha_s)>0$. As $s$ permutes the other positive roots, $n(sf)=n(f)-1$. After finitely many steps we reach an element of $D$. So $f\in U$.
 
-  If $f,g\in U'$ and $a,b\ge0$, then $(af+bg)(\gamma)<0$ implies $f(\gamma)<0$ or $g(\gamma)<0$. So $af+bg\in U'$. $\blacksquare$
+  If $f,g\in U'$ and $a,b\ge0$, then $(af+bg)(\gamma)<0$ implies $f(\gamma)<0$ or $g(\gamma)<0$. So $af+bg\in U'$.
+
+  *Step 7.* If $W$ is finite, then $U=V^*$, and for the infinite dihedral group $U$ is an open half-plane together with $0$. If $W$ is finite, there are only finitely many roots, so $U'=V^*$. Let $S=\{s,t\}$ with $m(s,t)=\infty$, and let $\kappa=\alpha_s+\alpha_t$. Then $\beta(x\alpha_s+y\alpha_t,\,x\alpha_s+y\alpha_t)=(x-y)^2$, which is $0$ for $\kappa$. So $\beta$ is not positive definite. We have $\beta(\kappa,\alpha_s)=\beta(\kappa,\alpha_t)=0$, so $s$ and $t$ fix $\kappa$. From $s\alpha_t=\alpha_t+2\alpha_s=\kappa+\alpha_s$ and $t\alpha_s=\kappa+\alpha_t$ it follows that the positive roots are $k\kappa+\alpha_s$ and $k\kappa+\alpha_t$ with $k\ge0$. If $f(\kappa)>0$, then $f$ is negative on only finitely many of them, and if $f(\kappa)<0$, on infinitely many. If $f(\kappa)=0$ and $f\ne0$, then $f(\alpha_t)=-f(\alpha_s)\ne0$, and $f$ is negative on infinitely many. So $U=\{f:f(\kappa)>0\}\cup\{0\}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
   original: true
@@ -85,6 +87,12 @@ steps:
   after:
   - s3
   - s5
+- id: s7
+  output: If $W$ is finite, then $U=V^*$, and for the infinite dihedral group $U$ is an open half-plane together
+    with $0$.
+  title: Finite groups and the infinite dihedral group
+  after:
+  - s6
 hypotheses:
 - hypothesis: S is finite
   used_in:
@@ -95,3 +103,11 @@ techniques:
   span:
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/Buildings/TitsCone.lean
+  declaration: Arche.Lessons.Buildings.TitsCone.titsCone
+  scope: 'Parts (a), (b) and (c) for every Coxeter system by the six steps of the text: rotations in the plane of
+    two basis vectors, the coset argument for the signs of the coefficients, and the finite number of positive roots
+    on which a functional is negative. The set S need not be finite, except for the matrix group. The two final
+    remarks, on finite W and on the infinite dihedral group, are also proved, although the text gives no proof of
+    them.'

@@ -12,7 +12,7 @@ body: |-
 
   *A test for free subgroups*
 
-  Let elements $u_j=g_j^{-1}z_jg_j$ be given in a free product of groups. Suppose that for $j\ne l$ and all $k,k'\ne0$ the reduced sequences of the three factors of
+  Let elements $u_j=g_j^{-1}z_jg_j$ be given in a free product of groups. Suppose that $z_j^k\ne1$ for all $j$ and all $k\ne0$, and that for $j\ne l$ and all $k,k'\ne0$ the reduced sequences of the three factors of
   $$z_j^k\cdot(g_jg_l^{-1})\cdot z_l^{k'}$$
   are not empty and give a reduced sequence when they are put one after another. Then the $u_j$ are a basis of a free subgroup.
 
@@ -90,3 +90,11 @@ hypotheses:
 - hypothesis: E is a Markov property
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Undecidable/AdianRabin.lean
+  declaration: Arche.Lessons.Undecidable.AdianRabin.adianRabin
+  scope: For a Markov property no computable function decides for each finite list of generators and relations whether
+    the group has the property; the cases of the trivial group and of the isomorphism of two groups are included.
+    The proof builds the groups of the text by explicit presentations, shows that they collapse or contain the given
+    group, and uses the certified theorem of Novikov and Boone; homomorphisms to iterated amalgams replace the identification
+    of the presented group with the amalgam, and the test for free subgroups is proved for at least two elements.

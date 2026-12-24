@@ -1,0 +1,25 @@
+id: top.symbolic.sturmian
+kind: statement
+cluster: top-symbolic
+status: draft
+title: Sequences from rotations
+gist: The integer parts of the multiples of an irrational number give sequences with the lowest possible complexity.
+body: |-
+  Let $0<\alpha<1$ be irrational and $\beta$ real. For $n\ge0$ let
+  $$x_n=\lfloor(n+1)\alpha+\beta\rfloor-\lfloor n\alpha+\beta\rfloor.$$
+
+  (a) $x_n\in\{0,1\}$, and $x$ has the complexity $p_x(n)=n+1$ for all $n\ge0$.
+
+  (b) Two words of the same length in $x$ contain numbers of ones that differ by at most $1$. For the number $s(k,n)$ of the ones in $x_kx_{k+1}\cdots x_{k+n-1}$ we have $|s(k,n)-n\alpha|<1$. So the ones have the frequency $\alpha$, uniformly in $k$.
+
+  (c) $x$ is not periodic from any place on. By [[top.symbolic.morse-hedlund]] no such sequence has a lower complexity than $x$ for any $n$.
+
+  A sequence in $\{0,1\}^{\mathbb N}$ with $p_x(n)=n+1$ for all $n$ is called *Sturmian*. The converse, that all Sturmian sequences come from rotations in this way, if one also allows the smallest integers above in place of the integer parts, is true and not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.morse-hedlund
+  capability: read
+  reason: Know the complexity of a sequence.

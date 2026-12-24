@@ -1,0 +1,80 @@
+id: grp.permutation-groups.jordan.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Points that share a short cycle
+gist: Being moved together by a transposition or 3-cycle of the group is an equivalence relation that the group
+  preserves.
+body: |-
+  *The idea*
+
+  Call two points related if some transposition in $G$ exchanges them, or if some $3$-cycle in $G$ moves both. Conjugation shows that this is an invariant equivalence relation. A primitive group has only two of these.
+
+  *The argument*
+
+  We use that $g(x_1\,\ldots\,x_r)g^{-1}=(gx_1\,\ldots\,gx_r)$, by [[grp.permutations.conjugation-relabels]]. This is stated there for finite sets. It holds for every $X$, because the left side sends $gx_i$ to $gx_{i+1}$ and $gx_r$ to $gx_1$, and fixes all other points.
+
+  *Step 1.* Part (a) holds. Write $x\sim y$ if $x=y$ or $(x\,y)\in G$. This relation is reflexive and symmetric. It is transitive, since $(y\,z)(x\,y)(y\,z)^{-1}=(x\,z)$ for different $x,y,z$. It is preserved by $G$, since $g(x\,y)g^{-1}=(gx\,gy)$. So its classes form an invariant partition. As $G$ contains a transposition, some class has two points. As $G$ is primitive, there is only one class, and $G$ contains all transpositions. (The edges $\{x,y\}$ with $(x\,y)\in G$ form the graph of [[grp.permutations.transposition-graph]].) For finite $X$ the transpositions generate $\operatorname{Sym}(X)$ by [[grp.permutations.standard-transpositions-generate-sn]].
+
+  *Step 2.* If $G$ contains a $3$-cycle, then for any two different points $x,y$ there is a point $z$ with $(x\,y\,z)\in G$. Write $x\approx y$ if $x=y$ or if there is such a $z$. The relation is symmetric, because $(x\,y\,z)^{-1}=(y\,x\,z)$. It is preserved by $G$. We show that it is transitive. Let $a=(x\,y\,z)$ and $b=(y\,w\,u)$ be in $G$ with $w\ne x$. If $w=z$, then $(z\,x\,y)=a$ shows $z\approx x$. If $w\ne z$, then $a^{-1}$ fixes $w$ and sends $y$ to $x$. So $a^{-1}ba=(x\,w\,a^{-1}u)\in G$ and $x\approx w$. Hence the classes form an invariant partition, and some class has at least two points. As $G$ is primitive, there is only one class.
+
+  *Step 3.* Part (b) holds. Let $x,y,w$ be three different points. By Step 2 there is $z$ with $a=(x\,y\,z)\in G$. If $z=w$, we are done. Otherwise there is $u$ with $c=(z\,w\,u)\in G$, again by Step 2.
+
+  - If $u\notin\{x,y\}$, then $c$ fixes $x$ and $y$, and $cac^{-1}=(x\,y\,w)$.
+  - If $u=x$, then $c^{-1}$ sends $x\mapsto w$, $z\mapsto x$ and fixes $y$. So $c^{-1}ac=(w\,y\,x)$, whose inverse is $(x\,y\,w)$.
+  - If $u=y$, then $c^{-1}$ sends $y\mapsto w$, $z\mapsto y$ and fixes $x$. So $c^{-1}ac=(x\,w\,y)$, whose inverse is $(x\,y\,w)$.
+
+  In all cases $(x\,y\,w)\in G$. So $G$ contains all $3$-cycles. For finite $X$ these generate $\operatorname{Alt}(X)$ by [[grp.permutations.three-cycles-generate-an]], where $|X|\ge3$ because there is a $3$-cycle. A group between $\operatorname{Alt}(X)$ and $\operatorname{Sym}(X)$ is one of the two, since the index is $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.jordan
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Compute conjugates of cycles by relabelling.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: apply
+  reason: Generate the symmetric group by transpositions.
+- atom: grp.permutations.three-cycles-generate-an
+  capability: apply
+  reason: Generate the alternating group by 3-cycles.
+- atom: grp.permutations.transposition-graph
+  capability: recognise
+  reason: Compare with the graph of the transpositions in a group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Transpositions
+- id: s2
+  output: If $G$ contains a $3$-cycle, then for any two different points $x,y$ there is a point $z$ with $(x\,y\,z)\in
+    G$.
+  title: The relation for 3-cycles
+- id: s3
+  output: Part (b) holds.
+  title: All 3-cycles
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is primitive
+  used_in:
+  - s1
+  - s2
+- hypothesis: X is finite, for the statements on Sym(X) and Alt(X)
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Jordan.lean
+  declaration: Arche.Lessons.PermutationGroups.Jordan.jordan
+  scope: Both parts for a primitive group of permutations of any set with at least two points, with the conclusions
+    on Sym(X) and Alt(X) for finite X. The proof uses the two invariant relations of the text and the same conjugations
+    by the 3-cycles a and c, with the three cases for u; Mathlib supplies the generation of Sym by transpositions
+    and of Alt by 3-cycles and the index of Alt, and nothing of its own Jordan theorem is used. The remark on prime
+    degree is not formalised.

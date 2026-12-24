@@ -1,0 +1,72 @@
+id: ana.sparse.duality.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: Extend a function from the kernel
+gist: A certificate proves the bound by one line of products, and the theorem of Hahn and Banach finds it.
+body: |-
+  *The idea*
+
+  The vector $u=A^{\mathsf T}w$ has the product $\langle u,z\rangle=\langle w,Az\rangle$ with $z$. So this product is the same for all $z$ with the same measurements. If all $|u_i|\le1$, it is a lower bound for $\|z\|_1$.
+
+  *The argument*
+
+  Put $\varepsilon_i=\frac{x_i}{|x_i|}$ for $i\in S$.
+
+  *Step 1.* If $w$ is as in (a), then $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$. Let $u=A^{\mathsf T}w$, so $u_i=\langle a_i,w\rangle$. Then $|u_i|\le1$ for all $i$, and
+  $$\|z\|_1\ge\sum_iu_iz_i=\langle w,Az\rangle=\langle w,Ax\rangle=\sum_{i\in S}\varepsilon_ix_i=\|x\|_1.$$
+
+  *Step 2.* Part (b) holds. Let $Az=Ax$ and $\|z\|_1=\|x\|_1$. Then equality holds in Step 1, so $\sum_i(|z_i|-u_iz_i)=0$. No term is negative, so each is $0$. For $i\notin S$ we have $|u_i|<1$, and so $z_i=0$. So $z-x$ is $0$ outside $S$, and $\sum_{i\in S}(z_i-x_i)a_i=0$. By independence $z=x$.
+
+  *Step 3.* If $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$, then $-\sum_{i\in S}\varepsilon_ih_i\le\sum_{i\notin S}|h_i|$ for all $h$ with $Ah=0$. For small $t>0$ the numbers $x_i+th_i$ with $i\in S$ have the same signs as $x_i$. So
+  $$\|x\|_1\le\|x+th\|_1=\|x\|_1+t\sum_{i\in S}\varepsilon_ih_i+t\sum_{i\notin S}|h_i|.$$
+
+  *Step 4.* If $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$, then there is $w$ as in (a). Let $U=\ker A$, $f(h)=-\sum_{i\in S}\varepsilon_ih_i$ on $U$, and $p(h)=\sum_{i\notin S}|h_i|$ on $\mathbb R^n$. By Step 3 $f\le p$ on $U$. By [[ana.measure.hahn-banach]] there is a linear $F(h)=\sum_ic_ih_i$ on $\mathbb R^n$ with $F=f$ on $U$ and $F\le p$. Insert the vectors with one entry $\pm1$ and zeros elsewhere. This gives $c_i=0$ for $i\in S$ and $|c_i|\le1$ for $i\notin S$. Let $u_i=\varepsilon_i$ for $i\in S$ and $u_i=c_i$ for $i\notin S$. Then $\langle u,h\rangle=F(h)-f(h)=0$ for all $h\in U$. So $u$ is perpendicular to $\ker A$. The vectors $A^{\mathsf T}w$ are perpendicular to $\ker A$ too, and they form a space whose dimension is the rank of $A$ by [[lin.rank.row-is-column]]. By [[grp.linear.rank-nullity]] this is also the dimension of the space of all vectors perpendicular to $\ker A$. So $u=A^{\mathsf T}w$ for some $w$, and this $w$ is as required. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.duality
+requires:
+- atom: ana.measure.hahn-banach
+  capability: apply
+  reason: Extend a linear function on the kernel to the whole space with the same bound.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The rows of a matrix span a space whose dimension is the rank.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compare the dimensions of the kernel and of the space spanned by the rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w$ is as in (a), then $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$.
+  title: A certificate proves the bound
+- id: s2
+  output: Part (b) holds.
+  title: A strict certificate and independence prove uniqueness
+  after:
+  - s1
+- id: s3
+  output: If $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$, then $-\sum_{i\in S}\varepsilon_ih_i\le\sum_{i\notin
+    S}|h_i|$ for all $h$ with $Ah=0$.
+  title: The inequality on the kernel
+- id: s4
+  output: If $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$, then there is $w$ as in (a).
+  title: The certificate exists
+  after:
+  - s3
+hypotheses:
+- hypothesis: The columns $a_i$ with $i\in S$ are independent, in part (b).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Sparse/Duality.lean
+  declaration: Arche.Lessons.Sparse.Duality.duality
+  scope: 'Both directions of (a), and (b). The steps are those of the text: the products with u = A^T w, equality
+    term by term, a small step along the kernel, and the extension of the functional from the kernel. Mathlib supplies
+    the theorem of Hahn and Banach, the equality of row and column rank, and rank plus nullity, which the text cites.'

@@ -1,0 +1,33 @@
+id: logic.termination.fast-growing
+kind: definition
+cluster: logic-termination
+status: draft
+title: The fast-growing hierarchy
+gist: Each function repeats the one before it, and at a limit ordinal the argument itself decides how high to go.
+body: |-
+  Let $\varepsilon_0$ be the least ordinal $\varepsilon$ with $\omega^\varepsilon=\varepsilon$. By [[logic.sets.normal-form]] every ordinal $\alpha$ with $0<\alpha<\varepsilon_0$ has exactly one form
+  $$\alpha=\omega^{\beta_1}+\omega^{\beta_2}+\cdots+\omega^{\beta_k}\qquad\text{with }k\ge1,\ \alpha>\beta_1\ge\beta_2\ge\cdots\ge\beta_k.$$
+  Let $\gamma=\omega^{\beta_1}+\cdots+\omega^{\beta_{k-1}}$. If $\beta_k=0$, then $\alpha=\gamma+1$ is a successor. Otherwise $\alpha$ is a limit ordinal. Its *fundamental sequence* $\alpha[0]<\alpha[1]<\cdots$ is defined by recursion on $\alpha$:
+  $$\alpha[n]=\gamma+\omega^\delta(n+1)\ \text{ if }\beta_k=\delta+1,\qquad\alpha[n]=\gamma+\omega^{\beta_k[n]}\ \text{ if }\beta_k\text{ is a limit ordinal}.$$
+  All $\alpha[n]$ are less than $\alpha$, and for each $\eta<\alpha$ there is $n$ with $\eta<\alpha[n]$. For example $\omega[n]=n+1$ and $\omega^\omega[n]=\omega^{n+1}$.
+
+  The *fast-growing hierarchy* consists of the functions $f_\alpha:\mathbb N\to\mathbb N$ for $\alpha<\varepsilon_0$ with
+  $$f_0(n)=n+1,\qquad f_{\alpha+1}(n)=f_\alpha^n(n),\qquad f_\alpha(n)=f_{\alpha[n]}(n)\ \text{ for limit ordinals }\alpha.$$
+  Here $f_\alpha^n$ is $f_\alpha$ applied $n$ times. So $f_1(n)=2n$, $f_2(n)=2^nn$ and $f_\omega(n)=f_{n+1}(n)$.
+
+  Let $f,g:\mathbb N\to\mathbb N$. The function $g$ *dominates* $f$ if there is $N$ with $f(n)<g(n)$ for all $n\ge N$. Other choices of the sequences $\alpha[n]$ give other functions.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Know the normal form of an ordinal.
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Know successor and limit ordinals.
+relations:
+- relation: same-idea-as
+  target: logic.diagonal.ackermann
+  reason: There each row also repeats the one before it.

@@ -16,3 +16,16 @@ references:
 - grp.cosets.false-centre-of-quotient
 - grp.cosets.quotient-inherits
 - grp.nilpotent.upper-central-series
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Its commutators [r, g] are e or r^2, so r becomes central in the quotient.
+- atom: grp.cosets.eg-quotients-by-centre-d4-q8
+  capability: apply
+  reason: Shows that D_4 modulo its centre is a four-group.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: 'Minimality: the centre of S_3 is trivial.'
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Run through the groups of order less than 8 to see that none of them is a witness.

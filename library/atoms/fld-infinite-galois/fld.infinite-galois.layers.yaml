@@ -1,0 +1,22 @@
+id: fld.infinite-galois.layers
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Finite pieces and extension of automorphisms
+gist: An infinite Galois extension is a union of finite ones, and automorphisms of a part extend to the whole.
+body: |-
+  Let $L/K$ be a Galois extension.
+
+  (a) Every finite subset of $L$ is contained in an intermediate field $E$ for which $E/K$ is finite and Galois.
+
+  (b) Let $M$ be an intermediate field and let $\tau:M\to L$ be a homomorphism of fields that fixes $K$. Then $\tau$ is the restriction of an element of $\operatorname{Gal}(L/K)$.
+
+  (c) Let $M$ be an intermediate field for which $M/K$ is Galois. Then $\sigma(M)=M$ for all $\sigma\in\operatorname{Gal}(L/K)$, and the restriction $\operatorname{Gal}(L/K)\to\operatorname{Gal}(M/K)$ is a surjective homomorphism with the kernel $\operatorname{Gal}(L/M)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.infinite-galois.group
+  capability: read
+  reason: Know the definition of a Galois extension of any degree.

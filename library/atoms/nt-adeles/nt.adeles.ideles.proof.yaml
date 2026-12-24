@@ -1,0 +1,71 @@
+id: nt.adeles.ideles.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Make an idele and its inverse small
+gist: Numbers of the field bring both an idele and its inverse into one compact set, and only finitely many corrections
+  are possible.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $a\mapsto(a,a^{-1})$ is a homeomorphism from $J$ onto the closed subset $\{(x,y):xy=1\}$ of $\mathbb A\times\mathbb A$. The image is this set by the definition of $J$, and it is closed, because the multiplication is continuous and $\mathbb A$ is a Hausdorff space. The inclusion $J\to\mathbb A$ is continuous: if $a\in J$ lies in $\prod_vU_v$ with $U_v=\mathcal O_v$ for $v$ outside of a finite set $T$, enlarge $T$ until $a_v\in\mathcal O_v^\times$ for $v\notin T$; then the ideles with $b_v\in U_v$ for $v\in T$ and $b_v\in\mathcal O_v^\times$ for $v\notin T$ form an open set in $J$. The map $a\mapsto a^{-1}$ is continuous on $J$. Conversely, let $\prod_vU_v$ be a basic open set in $J$ with $U_v=\mathcal O_v^\times$ for $v$ outside of a finite set $T$ that contains the infinite places. It consists of the ideles $b$ with $b_v\in U_v$ for $v\in T$ and with $b_v\in\mathcal O_v$ and $(b^{-1})_v\in\mathcal O_v$ for $v\notin T$. These are open conditions on $b$ and $b^{-1}$ in $\mathbb A$.
+
+  *Step 2.* $J^1$ is closed in $J$, and $K^\times$ is discrete in $J^1$. The map $a\mapsto|a|$ is continuous, because each idele has a neighbourhood on which $|b_v|_v=1$ outside of a fixed finite set of places. So $J^1$ is closed. By [[nt.adeles.adeles]] $K$ is discrete in $\mathbb A$, and by the first step $J\to\mathbb A$ is continuous.
+
+  *Step 3.* There are a compact set $W\subseteq\mathbb A$ and a finite set $T\subseteq K^\times$ such that for every $a\in J^1$ there is $x\in K^\times$ with $xa\in W$ and $(xa)^{-1}\in T^{-1}W$. Take $c$ from [[nt.adeles.minkowski]], and choose an idele $b$ with $|b|\ge c$. Let $W$ be the set of all adeles $w$ with $|w_v|_v\le|b_v|_v$ for all $v$. It is a product of compact sets, almost all of them equal to $\mathcal O_v$. So it is compact. The set $WW$ of all products of two elements of $W$ is compact too. Let $T$ be the set of the elements $\ne0$ of $K\cap WW$. By [[nt.adeles.adeles]] (b) it is finite. Let $a\in J^1$. As $|a^{-1}b|=|ab|=|b|\ge c$, there are $x,y\in K^\times$ with $|x|_v\le|a_v^{-1}b_v|_v$ and $|y|_v\le|a_vb_v|_v$ for all $v$. So $xa\in W$ and $ya^{-1}\in W$. The product $xy=(xa)(ya^{-1})$ is in $T$. Finally $(xa)^{-1}=(xy)^{-1}\,(ya^{-1})\in T^{-1}W$.
+
+  *Step 4.* There is a compact set $E\subseteq J^1$ with $J^1=K^\times E$. Let $E$ be the set of all $e\in J^1$ with $e\in W$ and $e^{-1}\in T^{-1}W$. The set $T^{-1}W$ is a finite union of compact sets. By the first two steps $E$ is homeomorphic to a closed subset of the compact set $W\times T^{-1}W$. So $E$ is compact. By the third step each $a\in J^1$ is $x^{-1}e$ with $x\in K^\times$ and $e\in E$. $\blacksquare$
+
+  *Remarks*
+
+  The whole quotient $J/K^\times$ is not compact, because $a\mapsto|a|$ maps it onto all positive real numbers: change one infinite component.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.ideles
+requires:
+- atom: nt.adeles.minkowski
+  capability: apply
+  reason: Find a number of the field that makes a given idele small.
+- atom: nt.adeles.adeles
+  capability: apply
+  reason: Use that a compact set contains only finitely many principal adeles.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $a\mapsto(a,a^{-1})$ is a homeomorphism from $J$ onto the closed subset $\{(x,y):xy=1\}$ of $\mathbb
+    A\times\mathbb A$.
+  title: The topology of the ideles
+- id: s2
+  output: $J^1$ is closed in $J$, and $K^\times$ is discrete in $J^1$.
+  title: Closed and discrete
+  after:
+  - s1
+- id: s3
+  output: There are a compact set $W\subseteq\mathbb A$ and a finite set $T\subseteq K^\times$ such that for every
+    $a\in J^1$ there is $x\in K^\times$ with $xa\in W$ and $(xa)^{-1}\in T^{-1}W$.
+  title: Two small elements
+- id: s4
+  output: There is a compact set $E\subseteq J^1$ with $J^1=K^\times E$.
+  title: The compact set
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $|a|=1$
+  used_in:
+  - s3
+  note: Then an idele and its inverse can both be made small by the same bound.
+lean:
+  path: lean/Arche/Lessons/Adeles/Ideles.lean
+  declaration: Arche.Lessons.Adeles.Ideles.ideles
+  scope: Parts (a) and (b), with the compactness of the quotient, for the unit group of the adele ring of a number
+    field. The four steps are followed; step 1 is the pair of theorems ideleHomeo, which identifies the topology
+    of the unit group with the restricted product topology of the definition, and isClosedEmbedding_pair, and the
+    remark that J modulo the field is not compact is the theorem not_compact in the same file. It uses only that the
+    absolute value is not bounded (exists_large), not that it takes every positive value.

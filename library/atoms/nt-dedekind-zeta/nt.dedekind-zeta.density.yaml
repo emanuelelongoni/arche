@@ -1,0 +1,25 @@
+id: nt.dedekind-zeta.density
+kind: definition
+cluster: nt-dedekind-zeta
+status: draft
+title: The Dirichlet density of a set of prime ideals
+gist: The density compares a sum over the primes in a set with the logarithm that belongs to all primes.
+body: |-
+  Let $K$ be a number field and $M$ a set of prime ideals of its ring of integers. For real $s>1$ the sum $\sum_{P\in M}N(P)^{-s}$ is a part of the convergent series $\zeta_K(s)$. The set $M$ has the *Dirichlet density* $\delta$ if
+  $$\sum_{P\in M}\frac1{N(P)^s}\Big/\ln\frac1{s-1}\to\delta\qquad(s\to1,\ s>1).$$
+
+  Here $\ln\frac1{s-1}\to\infty$. So two sets have the same density, if they have one, whenever the sum over the prime ideals that belong to only one of them stays bounded for $s\to1$. In particular a finite set has the density $0$, and a set with a positive density is infinite. If $M\subseteq M'$ have the densities $\delta$ and $\delta'$, then $\delta\le\delta'$.
+
+  For $K=\mathbb Q$ these are sets of prime numbers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know prime ideals and their norms.
+relations:
+- relation: generalises
+  target: nt.frobenius.density
+  reason: There such limits are used for sets of prime numbers.

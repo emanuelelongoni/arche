@@ -1,0 +1,25 @@
+id: geo.manifolds.one-manifolds-boundary
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: The connected curves with ends
+gist: A connected manifold of dimension one with a nonempty boundary is an interval with one or two ends.
+body: |-
+  Let $M$ be a connected manifold with boundary of dimension $1$, and let $\partial M$ be nonempty. If $M$ is compact, it is diffeomorphic to $[0,1]$. If $M$ is not compact, it is diffeomorphic to $[0,1)$.
+
+  So every compact manifold with boundary of dimension $1$ has an even number of boundary points. It has finitely many components, and each has two boundary points or none.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know manifolds with boundary.
+- atom: geo.manifolds.one-manifolds
+  capability: read
+  reason: The case without boundary is settled there.
+relations:
+- relation: contrasts-with
+  target: geo.manifolds.one-manifolds
+  reason: There no point has a neighbourhood that looks like the end of an interval.

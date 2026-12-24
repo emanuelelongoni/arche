@@ -1,0 +1,19 @@
+id: geo.triangles.false-isosceles
+kind: refuted-claim
+cluster: geo-triangles
+status: draft
+title: Is every triangle isosceles?
+gist: A drawing that is slightly wrong hides the only mistake in an argument where every congruence is right.
+body: |-
+  Every triangle $ABC$ has $|AB|=|AC|$.
+
+  The following argument is given. If the bisector of the angle at $A$ is perpendicular to $BC$, this is clear. Otherwise the bisector meets the perpendicular bisector of $BC$ in a point $K$. Let $E$ and $F$ be the feet of the perpendiculars from $K$ to the lines $AB$ and $AC$. Then $|AE|=|AF|$ and $|KE|=|KF|$, because $K$ is on the bisector. Also $|KB|=|KC|$. So the triangles $KEB$ and $KFC$, which have right angles at $E$ and $F$, are congruent, and $|EB|=|FC|$. Therefore
+  $$|AB|=|AE|+|EB|=|AF|+|FC|=|AC|.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the sides and the bisectors of a triangle.

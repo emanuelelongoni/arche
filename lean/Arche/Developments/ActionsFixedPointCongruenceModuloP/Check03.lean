@@ -1,53 +1,55 @@
+import Mathlib.Data.Set.Card
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Data.ZMod.Basic
 
 namespace Arche.Developments.ActionsFixedPointCongruenceModuloP.Check03
 open MulAction
 
-open scoped Classical
+-- Translation in each block. The generator advances one place cyclically.
+def FreeExample (n : ℕ) {Y : Type} (size : ℕ) (f : ZMod n → Y → Y) : Prop :=
+  Nat.card (ZMod n) = n ∧ Nat.card Y = size ∧
+  (∀ x, f 0 x = x) ∧ (∀ i j x, f (i+j) x = f i (f j x)) ∧ ∀ x, f 1 x ≠ x
 
-variable (P X : Type*) [Group P] [MulAction P X]
-local notation "Ω" => orbitRel.Quotient P X
+def shift {n p : ℕ} (h : p ∣ n) (i : ZMod n) (x : ZMod p) :=
+  ZMod.castHom h (ZMod p) i + x
 
--- Adapted from Arche.FixedPoints.removeOnce, without finiteness of P.
-theorem removeOnce [Fintype X] : Nat.card X = Nat.card (fixedPoints P X) +
-    ∑ w : Ω with Nat.card w.orbit ≠ 1, Nat.card w.orbit := by
-  have one (x : X) : Nat.card (orbit P x) = 1 ↔ x ∈ fixedPoints P X := by
-    rw [Nat.card_eq_fintype_card, mem_fixedPoints_iff_card_orbit_eq_one]
-  have singles : (∑ w : Ω with Nat.card w.orbit = 1, Nat.card w.orbit) =
-      Nat.card (fixedPoints P X) := by
-    rw [Nat.card_eq_fintype_card (α := ↥(fixedPoints P X)), ← Finset.card_univ, Finset.card_eq_sum_ones]
-    symm
-    refine Finset.sum_bij (fun x _ => ⟦x.val⟧) ?_ ?_ ?_ ?_
-    · intro x _
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (one x.val).mpr x.property⟩
-    · intro x _ y _ same
-      exact Subtype.ext (mem_fixedPoints'.mp y.property x.val (Quotient.exact same))
-    · intro w hw
-      obtain ⟨x, rfl⟩ := Quotient.exists_rep w
-      exact ⟨⟨x, (one x).mp (Finset.mem_filter.mp hw).2⟩, Finset.mem_univ _, rfl⟩
-    · intro x _
-      exact ((one x.val).mpr x.property).symm
-  have partition := (Nat.card_congr (selfEquivSigmaOrbits' P X)).trans Nat.card_sigma
-  rw [← Finset.sum_filter_add_sum_filter_not _ (fun w : Ω => Nat.card w.orbit = 1),
-    singles] at partition
-  exact partition
+theorem blocks {n p : ℕ} [NeZero n] [NeZero p] (hne : (1 : ZMod p) ≠ 0)
+    (h : p ∣ n) (k : ℕ) :
+    FreeExample n (k*p) (fun i (x : Fin k × ZMod p) => (x.1, shift h i x.2)) := by
+  refine ⟨by simp [Nat.card_eq_fintype_card, ZMod.card],
+    by simp [Nat.card_eq_fintype_card, ZMod.card], ?_, ?_, ?_⟩
+  · simp [shift]
+  · simp [shift, -ZMod.castHom_apply, add_assoc]
+  · simp [shift, -ZMod.castHom_apply, hne]
 
-theorem certificate [Finite P] (m : ℕ) (hm : Nat.card P = m) :
-    (∀ x : X, Finite (orbit P x) ∧ Nat.card (orbit P x) =
-      m / Nat.card (stabilizer P x)) ∧
-    (∀ p n d : ℕ, p.Prime → d ∣ p^n → ∃ t ≤ n, d = p^t) ∧
-    (2 ∣ (4:ℕ)^1 ∧ ¬ 4 ∣ (2:ℕ) ∧ ∀ t : ℕ, 2 ≠ 4^t) ∧
-    (∀ [Fintype X], Nat.card X = Nat.card (fixedPoints P X) +
-      ∑ w : Ω with Nat.card w.orbit ≠ 1, Nat.card w.orbit) := by
-  refine ⟨fun x => ⟨Finite.of_equiv _ (orbitEquivQuotientStabilizer P x).symm, ?_⟩, fun _ _ _ hp hd => (Nat.dvd_prime_pow hp).mp hd,
-    ⟨by decide, by decide, ?_⟩, fun [_] => removeOnce P X⟩
-  · rw [← hm, ← (stabilizer P x).index_mul_card, Nat.mul_div_cancel _ Nat.card_pos]
-    exact Nat.card_congr (orbitEquivQuotientStabilizer P x)
-  · rintro (_|t)
-    · decide
-    · intro h
-      exact (by decide : ¬ 4 ∣ (2:ℕ)) (by rw [h, pow_succ]; exact dvd_mul_left _ _)
+variable (G X : Type*) [Group G] [MulAction G X] [Finite X]
+
+theorem residue {p n : ℕ} (hp : p.Prime) (hg : Nat.card G = p^n) :
+    Nat.card X % p = Nat.card (fixedPoints G X) % p := by
+  let : Fact p.Prime := ⟨hp⟩
+  exact (IsPGroup.of_card hg).card_modEq_card_fixedPoints X
+
+theorem certificate :
+    (Nat.card G = 32 → Nat.card X = 45 → 1 ≤ Nat.card (fixedPoints G X)) ∧
+    FreeExample 27 12 (fun i (x : Fin 4 × ZMod 3) => (x.1, shift (by decide : 3 ∣ 27) i x.2)) ∧
+    (Nat.card G = 25 → Nat.card X = 37 → 2 ≤ Nat.card (fixedPoints G X)) ∧
+    FreeExample 49 14 (fun i (x : Fin 2 × ZMod 7) => (x.1, shift (by decide : 7 ∣ 49) i x.2)) ∧
+    (Nat.card G = 7 → Nat.card X = 6 → ∀ x : X, x ∈ fixedPoints G X) := by
+  refine ⟨?_, blocks (by decide) (by decide : 3 ∣ 27) 4, ?_, blocks (by decide) (by decide : 7 ∣ 49) 2, ?_⟩
+  · intro h hx
+    have := residue G X (n := 5) Nat.prime_two h
+    omega
+  · intro h hx
+    have := residue G X (p := 5) (n := 2) (by decide) h
+    omega
+  · intro h hx x
+    have := residue G X (p := 7) (n := 1) (by decide) h
+    have bound := Set.ncard_le_card (fixedPoints G X)
+    change Nat.card (fixedPoints G X) ≤ Nat.card X at bound
+    have all : fixedPoints G X = Set.univ := (Set.eq_univ_iff_ncard _).mpr
+      (show Nat.card (fixedPoints G X) = Nat.card X by omega)
+    rw [all]
+    trivial
 
 #print axioms certificate
 end Arche.Developments.ActionsFixedPointCongruenceModuloP.Check03

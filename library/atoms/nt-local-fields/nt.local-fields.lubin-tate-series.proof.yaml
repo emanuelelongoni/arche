@@ -1,0 +1,73 @@
+id: nt.local-fields.lubin-tate-series.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: One degree at a time
+gist: In each degree the correction is the solution of a linear equation, and the solution is integral because of
+  the Frobenius map.
+body: |-
+  *The idea*
+
+  Suppose that $\phi$ is known up to degree $m$. A correction of degree $m+1$ is multiplied by $\pi$ on the left side and by $\pi^{m+1}$ on the right side. So it is determined by the error, and we must divide by $\pi^{m+1}-\pi$.
+
+  *The argument*
+
+  Write $X=(X_1,\ldots,X_r)$ and $g(X)=(g(X_1),\ldots,g(X_r))$. For a polynomial $\phi$ without constant term let $E(\phi)=f(\phi(X))-\phi(g(X))$.
+
+  *Step 1.* Let $m\ge1$, let $\phi$ be a polynomial without constant term, and let $\Delta$ be a homogeneous polynomial of degree $m+1$. Then $E(\phi+\Delta)-E(\phi)-(\pi-\pi^{m+1})\Delta$ has only terms of degree at least $m+2$. Since $f-\pi X$ has only terms of degree at least $2$, the difference $f(\phi+\Delta)-f(\phi)-\pi\Delta$ is a sum of products of $\Delta$ with series without constant term. Since $g(X_i)-\pi X_i$ has only terms of degree at least $2$, the difference $\Delta(g(X))-\Delta(\pi X)$ has only terms of degree at least $m+2$, and $\Delta(\pi X)=\pi^{m+1}\Delta(X)$.
+
+  *Step 2.* For every polynomial $\phi$ over $\mathcal O$ without constant term all coefficients of $E(\phi)$ are divisible by $\pi$. Modulo $\pi$ we have $f(\phi(X))\equiv\phi(X)^q$ and $\phi(g(X))\equiv\phi(X_1^q,\ldots,X_r^q)$. By [[ring.characteristic.additive-power]] the $q$-th power of a sum is the sum of the $q$-th powers modulo $\pi$, and $a^q\equiv a$ for $a\in\mathcal O$ [[fld.finite.quoted-power-identity]]. So both are congruent.
+
+  *Step 3.* There is exactly one $\phi$. Let $\phi_1=a_1X_1+\cdots+a_rX_r$. Then $E(\phi_1)$ has only terms of degree at least $2$, because its linear part is $\pi\phi_1-\phi_1(\pi X)=0$. Suppose that a polynomial $\phi_m$ of degree at most $m$ is found such that $E(\phi_m)$ has only terms of degree at least $m+1$, and that $\phi_m$ is the only one with this property and the linear part $\phi_1$. Let $E_{m+1}$ be the part of $E(\phi_m)$ of degree $m+1$. By the first step $\phi_m+\Delta$ has the property for $m+1$ if and only if
+  $$\Delta=\frac{E_{m+1}}{\pi^{m+1}-\pi}=-\frac1{1-\pi^m}\cdot\frac{E_{m+1}}\pi.$$
+  By the second step this has coefficients in $\mathcal O$. So $\phi_{m+1}=\phi_m+\Delta$ exists and is unique. The $\phi_m$ are the truncations of one power series $\phi$, and $\phi$ is the only solution, since the truncations of a solution have the stated property. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.lubin-tate-series
+requires:
+- atom: nt.local-fields.lubin-tate-series
+  capability: read
+  reason: Know the two conditions on $\phi$.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Know that $a^q-a$ is divisible by $\pi$.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Take the $q$-th power of a polynomial modulo $\pi$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $m\ge1$, let $\phi$ be a polynomial without constant term, and let $\Delta$ be a homogeneous polynomial
+    of degree $m+1$.
+  title: The equation for one degree
+- id: s2
+  output: For every polynomial $\phi$ over $\mathcal O$ without constant term all coefficients of $E(\phi)$ are
+    divisible by $\pi$.
+  title: The error is divisible by π
+- id: s3
+  output: There is exactly one $\phi$.
+  title: Existence and uniqueness
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: f and g start with πX
+  used_in:
+  - s1
+- hypothesis: f and g are X^q modulo π
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/LocalFields/LubinTateSeries.lean
+  declaration: Arche.Lessons.LocalFields.LubinTateSeries.lubinTateSeries
+  scope: For a local field K with a uniformiser π, f and g in 𝓕_π and a_1, …, a_r in 𝒪 there is exactly one series
+    over 𝒪 with the given linear part and f(φ(X)) = φ(g(X)). The three steps of the text are error_step, error_dvd
+    and existsUnique, proved for a commutative ring with the properties of π that are used and then applied to 𝒪;
+    the approximations and corrections are series instead of polynomials, which changes no argument. The two examples
+    πX + X^q and (1+X)^p - 1 are example_binomial and example_power.

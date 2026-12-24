@@ -1,0 +1,91 @@
+id: top.characterisations.cantor.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Halve again and again
+gist: Every clopen piece can be cut into any large enough number of small pieces, in particular into a power of
+  two.
+body: |-
+  *The idea*
+
+  We give every point of $X$ an address, a sequence of zeros and ones. The first digit says in which half of $X$ the point lies, the next one in which half of this half, and so on.
+
+  *The argument*
+
+  Fix a metric on $X$.
+
+  *Step 1.* For each nonempty clopen set $C\subseteq X$ and each $\varepsilon>0$ there is $n\ge1$ such that $C$ is the union of $2^n$ pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$. By [[top.characterisations.partition]] $C$ is the union of finitely many sets with these properties, say of $m$ sets. A nonempty clopen set has at least two points, because $X$ has no isolated points. So by the same statement with a smaller bound for the diameter it can be split into two disjoint nonempty clopen sets. In this way the number of the sets can be increased by $1$ again and again, until it is a power $2^n\ge\max(m,2)$.
+
+  *Step 2.* There are nonempty clopen sets $C_s$, one for each finite sequence $s$ of zeros and ones, such that $C_\varnothing=X$, each $C_s$ is the disjoint union of $C_{s0}$ and $C_{s1}$, and for each sequence $a\in\{0,1\}^{\mathbb N}$ the diameters of $C_{(a_1,\ldots,a_k)}$ tend to $0$. Suppose that $C_s$ is defined and has to be cut. Take $2^n$ sets as in the first step with $\varepsilon=\frac1{j}$, where $j$ is the number of the present round. Name them $C_{st}$ with the $2^n$ sequences $t$ of length $n$. For a shorter sequence $t$ let $C_{st}$ be the union of all $C_{stu}$ with $u$ of the missing length. In the next round treat all the sets $C_{st}$ with $t$ of length $n$ in the same way with $\frac1{j+1}$.
+
+  *Step 3.* For each $a\in\{0,1\}^{\mathbb N}$ the intersection of the sets $C_{(a_1,\ldots,a_k)}$ contains exactly one point $f(a)$, and $f:\{0,1\}^{\mathbb N}\to X$ is a homeomorphism. The intersection of a decreasing sequence of nonempty closed sets in a compact space is not empty. As the diameters tend to $0$, it has only one point. For each $k$ every $x\in X$ lies in exactly one $C_s$ with $s$ of length $k$, and these $s$ continue each other. So $f$ is bijective. If $f(a)\in O$ with $O$ open, then $C_{(a_1,\ldots,a_k)}\subseteq O$ for some $k$. All sequences that begin with $a_1,\ldots,a_k$ are mapped to $O$, so $f$ is continuous. A continuous bijection from a compact space to a metric space is a homeomorphism, because it maps closed sets, which are compact, to compact sets, which are closed. $\blacksquare$
+
+  *Remarks*
+
+  The examples have the four properties. Let $F$ be a finite set with at least two elements, such as $\{0,1\}$ or $\{0,1,2\}$. By [[top.compact.countable-product]] $F^{\mathbb N}$ is compact and metrizable. The set of all sequences that begin with a given finite sequence is clopen, because its complement is a union of finitely many sets of this kind. Two different sequences are separated by such a set, so $F^{\mathbb N}$ is totally disconnected. No point is isolated, because one can change a later member of the sequence.
+
+  For the numbers $h(a)=\sum_{n\ge1}\frac{2a_n}{3^n}$ with $a\in\{0,1\}^{\mathbb N}$ the homeomorphism is $h$ itself. The series converges uniformly, so $h$ is continuous. If $a$ and $b$ differ for the first time at the place $n$, the terms with this number differ by $\frac2{3^n}$, and all later terms together differ by at most $\sum_{k>n}\frac2{3^k}=\frac1{3^n}$. So $h(a)\ne h(b)$. A continuous bijection from a compact space to a metric space is a homeomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.cantor
+requires:
+- atom: top.characterisations.cantor
+  capability: read
+  reason: Know the four properties.
+- atom: top.characterisations.partition
+  capability: apply
+  reason: Cut the space into finitely many small clopen sets.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that products of finite spaces are compact and metrizable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each nonempty clopen set $C\subseteq X$ and each $\varepsilon>0$ there is $n\ge1$ such that $C$ is
+    the union of $2^n$ pairwise disjoint nonempty clopen sets of diameter at most $\varepsilon$.
+  title: A power of two
+- id: s2
+  output: There are nonempty clopen sets $C_s$, one for each finite sequence $s$ of zeros and ones, such that $C_\varnothing=X$,
+    each $C_s$ is the disjoint union of $C_{s0}$ and $C_{s1}$, and for each sequence $a\in\{0,1\}^{\mathbb N}$ the
+    diameters of $C_{(a_1,\ldots,a_k)}$ tend to $0$.
+  title: A tree of clopen sets
+  after:
+  - s1
+- id: s3
+  output: For each $a\in\{0,1\}^{\mathbb N}$ the intersection of the sets $C_{(a_1,\ldots,a_k)}$ contains exactly
+    one point $f(a)$, and $f:\{0,1\}^{\mathbb N}\to X$ is a homeomorphism.
+  title: The homeomorphism
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $X$ is totally disconnected.
+  used_in:
+  - s1
+- hypothesis: $X$ has no isolated points.
+  used_in:
+  - s1
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Recognition/Cantor.lean
+  declaration: Arche.Lessons.Recognition.Cantor.cantor
+  scope: 'Brouwer''s theorem, the properties of the Cantor space, and both examples. As in the prose: the number
+    of pieces is raised by one until it is a power of two, the tree of clopen sets is built in rounds (the number
+    of digits of a round may depend on the set), and the point in the intersection of a branch gives a continuous
+    bijection from a compact space. For the set of the sums of 2a_n/3^n the homeomorphism is given directly by the
+    continuous injective sum map (uniqueness of the digits from Mathlib), not by checking the properties. Mathlib''s
+    homeomorphism of its Cantor set and TauCeti''s Brouwer theorem are not used. Common lemmas on addresses are
+    in Scheme.lean.'

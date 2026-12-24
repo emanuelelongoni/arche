@@ -20,3 +20,13 @@ refutes: grp.cosets.false-centraliser-is-abelian
 references:
 - grp.actions.class-size-finite-order
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: List the eight permutations that commute with (1 2)(3 4) and find two that do not commute.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugacy classes of S_4 are its cycle types.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The order of the centraliser is 24 divided by the size of the class.

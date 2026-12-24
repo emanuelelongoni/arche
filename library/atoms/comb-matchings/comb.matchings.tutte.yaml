@@ -1,0 +1,17 @@
+id: comb.matchings.tutte
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Tutte's theorem on perfect matchings
+gist: The only obstacle to a perfect matching is a set of vertices whose removal leaves too many odd pieces.
+body: |-
+  Let $G$ be a graph with the set $V$ of vertices. It has a perfect matching if and only if
+  $$o(G-S)\le|S|\qquad\text{for all }S\subseteq V.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know the number of odd components.

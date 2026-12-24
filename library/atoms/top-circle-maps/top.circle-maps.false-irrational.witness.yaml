@@ -1,0 +1,41 @@
+id: top.circle-maps.false-irrational.witness
+kind: witness
+cluster: top-circle-maps
+status: draft
+title: A map that skips an arc
+gist: Denjoy's map with rotation number the square root of two has no dense orbit, and every map that is conjugate
+  to this rotation has one.
+body: |-
+  By [[top.circle-maps.counterexample]] there is a lift $F$ with $\rho(F)=\sqrt2$ such that no orbit of $f$ is dense. Suppose that there is a homeomorphism $\varphi$ as in the claim. Then $\varphi$ maps the orbit of a point $x$ under $f$ to the orbit of $\varphi(x)$ under the rotation by $\sqrt2$. This orbit is dense by [[nt.approx.kronecker]]. So the orbit of $x$ is dense, a contradiction.
+
+  *What is true*
+
+  By [[top.circle-maps.semiconjugacy]] there is always a continuous map onto the circle with this equation. By [[top.circle-maps.denjoy]] the claim holds if $F'>0$ is continuous and has bounded variation.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.circle-maps.false-irrational
+requires:
+- atom: top.circle-maps.counterexample
+  capability: apply
+  reason: Take a map without dense orbits.
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: Know that the orbits of an irrational rotation are dense.
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: Know what is true in general.
+- atom: top.circle-maps.denjoy
+  capability: read
+  reason: Know when the claim is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CircleMaps/FalseIrrational.lean
+  declaration: Arche.Lessons.CircleMaps.FalseIrrational.falseIrrational
+  scope: 'The negation of the claim: it is not true that for every lift F with irrational ρ(F) there is a homeomorphism
+    φ of ℝ/ℤ with φ(f(x)) = φ(x)+ρ(F). As in the prose: the certified counterexample with ρ(F) = √2, and a homeomorphism
+    that carries an orbit of f to an orbit of the rotation, which is dense by the certified theorem of Kronecker.
+    The paragraph "What is true" only cites other theorems and is not repeated.'

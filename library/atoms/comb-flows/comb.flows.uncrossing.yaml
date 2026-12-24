@@ -1,0 +1,25 @@
+id: comb.flows.uncrossing
+kind: statement
+cluster: comb-flows
+status: draft
+title: Smallest cuts need not cross
+gist: In an undirected network a smallest cut inside a part can be chosen so that it respects the cheapest division.
+body: |-
+  Let $V$ be a finite set with a capacity $c$ that is *symmetric*: $c(x,y)=c(y,x)$ for all $x,y$. For $S\subseteq V$ let $d(S)=c(S,V\setminus S)$.
+
+  (a) For all $S,T\subseteq V$
+  $$d(S)=d(V\setminus S)\qquad\text{and}\qquad d(S\cap T)+d(S\cup T)\le d(S)+d(T).$$
+
+  (b) Let $d$ be any real function on the subsets of $V$ with the two properties in (a). A set $S\subseteq V$ *separates* $u$ and $v$ if it contains exactly one of them. For $u\ne v$ let $\lambda(u,v)$ be the smallest value $d(S)$ of a set $S$ that separates $u$ and $v$. A set $S$ *divides* $R\subseteq V$ if $R\cap S$ and $R\setminus S$ are not empty. Let $U$ divide $R$, and let $d(U)\le d(S)$ for all sets $S$ that divide $R$. Then for any two different points $u,v\in R\cap U$ there is a set $W\subseteq U$ that separates $u$ and $v$ with $d(W)=\lambda(u,v)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.network
+  capability: read
+  reason: Know capacities and sums between two sets.
+relations:
+- relation: same-idea-as
+  target: comb.matroids.rank
+  reason: The rank of a matroid satisfies the same inequality for intersections and unions.

@@ -1,0 +1,29 @@
+id: prob.ising.curie-weiss
+kind: statement
+cluster: prob-ising
+status: draft
+title: The model in which every spin sees all others
+gist: If each spin interacts equally with all others, the mean spin settles at the solutions of one equation.
+body: |-
+  Let $\beta\ge0$ and let $h$ be real. For $n\ge1$ give each configuration of $n$ spins the weight
+  $$w(\sigma)=\exp\Bigl(\frac\beta{2n}(\sigma_1+\cdots+\sigma_n)^2+h(\sigma_1+\cdots+\sigma_n)\Bigr).$$
+  Up to the constant factor $e^{\beta/2}$ this is the Ising model with the coupling $\frac\beta n$ between any two spins. Let $Z_n$ be the sum of the weights and $M_n=\frac1n(\sigma_1+\cdots+\sigma_n)$. For $-1\le m\le1$ let
+  $$s(m)=-\frac{1+m}2\log\frac{1+m}2-\frac{1-m}2\log\frac{1-m}2,\qquad\varphi(m)=\frac{\beta m^2}2+hm+s(m),$$
+  where $0\log0=0$.
+
+  (a) For $n\to\infty$ we have $\frac1n\log Z_n\to\max_{-1\le m\le1}\varphi(m)$.
+
+  (b) Let $h=0$ and $\beta\le1$. Then for each $\varepsilon>0$ the probability of $|M_n|>\varepsilon$ tends to $0$.
+
+  (c) Let $h=0$ and $\beta>1$. There is exactly one $m^*$ with $0<m^*<1$ and $m^*=\tanh(\beta m^*)$. For each $\varepsilon>0$ the probability of $\bigl||M_n|-m^*\bigr|>\varepsilon$ tends to $0$. If $\varepsilon<m^*$, each of the events $|M_n-m^*|\le\varepsilon$ and $|M_n+m^*|\le\varepsilon$ has a probability that tends to $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know weights, the partition function and averages.
+- atom: prob.finite.space
+  capability: read
+  reason: Know probabilities of events on a finite set.

@@ -1,0 +1,25 @@
+id: ana.cstar.wold
+kind: statement
+cluster: ana-cstar
+status: draft
+title: The structure of an isometry
+gist: An operator that preserves lengths is a unitary operator next to copies of the shift.
+body: |-
+  Let $H$ be a complex Hilbert space. An *isometry* is a linear map $V:H\to H$ with $\|Vx\|=\|x\|$ for all $x$. This means $V^*V=1$. It is unitary if it is also onto.
+
+  (Wold) Let $V$ be an isometry on $H$, and let $L=\{x\in H:V^*x=0\}$ be the orthogonal complement of $V(H)$. Then the subspaces $L,V(L),V^2(L),\ldots$ are pairwise orthogonal, and
+  $$H=H_u\oplus H_s,\qquad H_u=\bigcap_{n\ge0}V^n(H),\qquad H_s=L\oplus V(L)\oplus V^2(L)\oplus\cdots$$
+  is an orthogonal decomposition. Both parts are mapped to themselves by $V$ and by $V^*$. The restriction of $V$ to $H_u$ is unitary. Every $x\in H_s$ is $\sum_{n\ge0}V^nl_n$ with exactly one sequence $l_n\in L$ with $\sum\|l_n\|^2<\infty$, and $V$ sends $(l_0,l_1,\ldots)$ to $(0,l_0,l_1,\ldots)$.
+
+  $V$ is unitary if and only if $L=0$. If $l\in L$ has the length $1$, then $l,Vl,V^2l,\ldots$ is an orthonormal family on which $V$ acts as the shift.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: x.ana.hilbert.shift
+  capability: read
+  reason: Know the shift on sequences.
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know the adjoint of a bounded operator.

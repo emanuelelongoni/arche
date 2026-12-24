@@ -1,0 +1,81 @@
+id: grp.modular-representations.finite-type.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Jordan blocks of one matrix
+gist: Modules of a cyclic p-group are direct sums of Jordan blocks, and every module of the group is a summand of a module induced
+  from such blocks.
+body: |-
+  *The idea*
+
+  A generator $g$ of a cyclic group of order $q=p^a$ satisfies $(g-1)^q=0$ in characteristic $p$. So a module is a vector space with one nilpotent map.
+
+  *The argument*
+
+  Let $P$ be a Sylow $p$-subgroup of $G$, of order $q$.
+
+  *Step 1.* Every $K[P]$-module of finite dimension is a direct sum of modules isomorphic to $N_j=K[x]/(x^j)$ with $1\le j\le q$. Let $g$ generate $P$. As $(g-1)^q=g^q-1=0$, the map $x\mapsto g-1$ gives an isomorphism $K[x]/(x^q)\cong K[P]$. The dimensions are equal, and the powers of $g-1$ span. By [[mod.pid.structure]] a $K[x]$-module of finite dimension on which $x^q$ acts as $0$ is a direct sum of modules $K[x]/(x^j)$ with $j\le q$.
+
+  *Step 2.* Every $K[G]$-module $M$ of finite dimension is isomorphic to a direct summand of a finite direct sum of modules $X_j=K[G]\otimes_{K[P]}N_j$. By [[grp.modular-representations.relative]] $M$ is a direct summand of $K[G]\otimes_{K[P]}M$. By the first step $M$ is over $K[P]$ a direct sum of modules $N_j$. The tensor product commutes with direct sums.
+
+  *Step 3.* If $M$ is indecomposable of finite dimension and isomorphic to a direct summand of $Y_1\oplus\cdots\oplus Y_n$, then it is isomorphic to a direct summand of some $Y_i$. Let $\varphi:M\to M$ be linear over $K[G]$. For large $r$ we have $M=\ker\varphi^r\oplus\varphi^r(M)$. So $\varphi$ is nilpotent or bijective. If $\varphi$ is not bijective, then neither is $\psi\varphi$ for any $\psi$, so $\psi\varphi$ is nilpotent and $1-\psi\varphi$ is bijective. So if $\varphi+\varphi'$ is bijective, one of $\varphi$ and $\varphi'$ is. Let $\iota_i:M\to Y_i$ and $\pi_i:Y_i\to M$ be the components of the inclusion and the projection. As $\sum_i\pi_i\iota_i=1$, some $\pi_i\iota_i$ is bijective. Then $Y_i=\iota_i(M)\oplus\ker\pi_i$.
+
+  *Step 4.* The theorem holds. Write each $X_j$ as a direct sum of indecomposable modules. This is possible because its dimension is finite. In total these are finitely many modules $Y_1,\ldots,Y_n$. An indecomposable module $M$ of finite dimension is by the second step a summand of a direct sum of copies of the $Y_i$. By the third step it is a summand of some $Y_i$, and so it is isomorphic to $Y_i$. Its dimension is at most $\dim X_j=[G:P]\,j\le|G|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.finite-type
+requires:
+- atom: grp.modular-representations.relative
+  capability: apply
+  reason: Write a module as a summand of an induced module.
+- atom: mod.pid.structure
+  capability: apply
+  reason: Classify the modules of a cyclic group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $K[P]$-module of finite dimension is a direct sum of modules isomorphic to $N_j=K[x]/(x^j)$ with
+    $1\le j\le q$.
+  title: The cyclic group
+- id: s2
+  output: Every $K[G]$-module $M$ of finite dimension is isomorphic to a direct summand of a finite direct sum of
+    modules $X_j=K[G]\otimes_{K[P]}N_j$.
+  title: Summands of induced modules
+  after:
+  - s1
+- id: s3
+  output: If $M$ is indecomposable of finite dimension and isomorphic to a direct summand of $Y_1\oplus\cdots\oplus
+    Y_n$, then it is isomorphic to a direct summand of some $Y_i$.
+  title: Indecomposable summands
+- id: s4
+  output: The theorem holds.
+  title: Finitely many
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: the Sylow p-subgroups are cyclic
+  used_in:
+  - s1
+- hypothesis: K has characteristic p
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/FiniteType.lean
+  declaration: Arche.Lessons.ModularRepresentations.FiniteType.finiteType
+  scope: 'For every field K of characteristic p and every finite group G whose Sylow p-subgroups are cyclic: there
+    is a finite list of indecomposable K[G]-modules such that every indecomposable module of finite dimension is
+    isomorphic to a member, and its dimension is at most |G|. As in the prose: K[x]/(x^q) ≅ K[P], the sum of modules
+    K[x]/(x^j) by Mathlib''s theorem on torsion modules over a principal ideal domain, the certified criterion of
+    Higman, induction of finite direct sums, Fitting''s lemma (Mathlib) and the summand of one term, and a decomposition
+    of each X_j into indecomposable submodules. Direct sums are handled through the components of the inclusion
+    and the projection; j = 0 is allowed, which adds only the module 0; for the dimension of X_j only the bound
+    by [G:P] j is proved. The remark that there are infinitely many modules if the Sylow subgroups are not cyclic
+    is not proved in the atom and is not formalised.'

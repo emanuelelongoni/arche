@@ -1,0 +1,37 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-05
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.preimage.proof
+capability: explain
+form: choice
+question: |-
+  Let $I$ and $J$ be *left* ideals of a ring $R$ with $I + J = R$, and let $1 = a + b$ with $a \in I$ and $b \in J$. Which of these statements hold for all such $R$, $I$, $J$, $a$ and $b$? Choose every one.
+choice:
+  multiple: true
+  options:
+  - 'For all $r, s \in R$ the element $x = rb + sa$ satisfies $x - r \in I$ and $x - s \in J$.'
+  - 'For all $r, s \in R$ the element $x = br + as$ satisfies $x - r \in I$ and $x - s \in J$.'
+  - 'If $x$ and $y$ both have remainder $r$ modulo $I$ and $s$ modulo $J$, then $x - y \in I \cap J$.'
+  - 'If $r - r'' \in I$ and $t - t'' \in I$, then $rt - r''t'' \in I$, so that the cosets of $I$ can be multiplied through their names.'
+  answer: [0, 2]
+explanation: |-
+  The first holds: $x - r = r(b - 1) + sa = -ra + sa = (s - r)a$, and $I$ absorbs multiplication on the left. In the same way $x - s = (r - s)b$ lies in $J$.
+
+  The third holds because $x - y = (x - r) - (y - r)$ lies in $I$, and $x - y = (x - s) - (y - s)$ lies in $J$. Only subtraction is used.
+
+  The other two can fail. In the ring of $2 \times 2$ integer matrices let $I$ be the set of matrices whose first column is zero and $J$ the set of matrices whose second column is zero. These are left ideals, and $1 = a + b$ with
+  $$\begin{aligned}
+  a &= \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \in I, \\
+  b &= \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \in J .
+  \end{aligned}$$
+
+  For the second statement take $r = 0$ and $s = N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. Then $br + as = aN = N$, and $N - r = N$ does not lie in $I$, since its first column is not zero.
+
+  For the fourth take $r = a$, $r' = 0$ and $t = t' = N$. Then $r - r' = a$ and $t - t' = 0$ lie in $I$, and $rt - r't' = aN = N$ does not. So $R/I$ is not a ring under this rule, and the second part of the theorem needs two-sided ideals.
+lean:
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check05.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check05.certificate
+  scope: "Proves statements 1 and 3 for every ring R (any universe, not assumed commutative), all left ideals I, J and all a ∈ I, b ∈ J with 1 = a + b, and all r, s (and all x, y). Proves that statements 2 and 4 each fail for some ring, left ideals I, J and a ∈ I, b ∈ J with 1 = a + b (the 2 × 2 integer matrices with zero first column and zero second column, as in the explanation)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

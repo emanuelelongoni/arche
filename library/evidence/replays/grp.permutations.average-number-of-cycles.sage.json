@@ -1,0 +1,39 @@
+{
+  "path": "library/evidence/replays/grp.permutations.average-number-of-cycles.sage.py",
+  "sha256": "d7bc374e2a0e42d4782cc3708d9f1a517a31f573bc1f6ba370683c33f7781e24",
+  "exit": 0,
+  "output_lines": 17,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 /usr/local/bin/sage -python library/evidence/replays/grp.permutations.average-number-of-cycles.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.average-number-of-cycles",
+    "grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first",
+    "grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k",
+    "grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k.comparison",
+    "grp.permutations.eg-cycle-statistics-of-s4",
+    "grp.permutations.false-average-number-of-cycles-in-an",
+    "grp.permutations.false-average-number-of-cycles-in-an.witness"
+  ],
+  "scope": "Enumerates S_n for n = 1 through 7 for all cycle totals n!/k (1 <= k <= n), fixed total n!, total n! H_n, sign (-1)^(n-c) for every permutation and absence of n-1 fixed points. Checks H_4 and H_10 including H_10 < 3, S_1 through S_3 cycle distributions and totals, all S_4 table rows and totals, cycle and fixed-point distributions and each point's four length frequencies. Checks A_1 and A_2 directly, A_3 shapes, length totals, even and odd means versus H_3, A_4 shapes and mean versus H_4, the signed difference (-1)^n/(n(n-1)) from H_n for A_2 through A_8 and fixed-point mean 1 for A_3 through A_8. This finite replay does not test the general statement or the proofs.",
+  "output": [
+    "Sage 10.10",
+    "H4 = 25/12, H10 = 7381/2520 < 3",
+    "S1: totals [1], sum 1, sign and fixed points OK",
+    "S2: totals [2, 1], sum 3, sign and fixed points OK",
+    "A2: mean 2, difference 1/2, fixed mean 2",
+    "S3: totals [6, 3, 2], sum 11, sign and fixed points OK",
+    "A3: mean 5/3, difference -1/6, fixed mean 1",
+    "S4: totals [24, 12, 8, 6], sum 50, sign and fixed points OK",
+    "S4: five rows, columns, both distributions and all four points OK",
+    "A4: mean 13/6, difference 1/12, fixed mean 1",
+    "S5: totals [120, 60, 40, 30, 24], sum 274, sign and fixed points OK",
+    "A5: mean 67/30, difference -1/20, fixed mean 1",
+    "S6: totals [720, 360, 240, 180, 144, 120], sum 1764, sign and fixed points OK",
+    "A6: mean 149/60, difference 1/30, fixed mean 1",
+    "S7: totals [5040, 2520, 1680, 1260, 1008, 840, 720], sum 13068, sign and fixed points OK",
+    "A7: mean 1079/420, difference -1/42, fixed mean 1",
+    "A8: mean 383/140, difference 1/56, fixed mean 1"
+  ]
+}

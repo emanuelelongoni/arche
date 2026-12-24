@@ -1,0 +1,22 @@
+id: prob.ising.griffiths
+kind: statement
+cluster: prob-ising
+status: draft
+title: The inequalities of Griffiths
+gist: If all interactions favour agreement, products of spins have nonnegative averages and nonnegative correlations.
+body: |-
+  (Griffiths, Kelly, Sherman) Let $V$ be a finite set with an interaction $J$ such that $J_C\ge0$ for all $C$. For the Ising model this means nonnegative couplings and nonnegative fields. Let $A,B\subseteq V$.
+
+  (a) $\langle\sigma^A\rangle\ge0$.
+
+  (b) $\langle\sigma^A\sigma^B\rangle\ge\langle\sigma^A\rangle\langle\sigma^B\rangle$.
+
+  (c) If $J'$ is another interaction with $J'_C\ge J_C$ for all $C$, then $\langle\sigma^A\rangle_{J'}\ge\langle\sigma^A\rangle_J$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know interactions between arbitrary sets of spins.

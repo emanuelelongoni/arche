@@ -1,0 +1,59 @@
+id: x.comb.hypergeometric.companion.solution
+kind: solution
+cluster: comb-hypergeometric
+status: draft
+title: Read the pair in the other direction
+gist: The equation for the pair follows from Pascal's rule, and the companion identity for one value of the second
+  variable is the series.
+body: |-
+  *The answer*
+
+  (a) follows from Pascal's rule, and (b) is the companion identity for $k=1$.
+
+  *The argument*
+
+  *Step 1.* The two functions satisfy $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$ for all $n,k\ge0$. Let $u=\binom nk$ and $v=\binom n{k-1}$. Then $\binom{n+1}k=u+v$ and $(n+1-k)v=ku$. This also holds for $k=0$ and for $k>n$. As $\binom{2n+2}{n+1}=\frac{2(2n+1)}{n+1}\binom{2n}n$, multiplication of the equation by $2(2n+1)\binom{2n}n$ gives the equivalent equation
+  $$(n+1)(u+v)^2-2(2n+1)u^2=-(3n+1-2k)u^2+(3n+3-2k)v^2.$$
+  The difference of the two sides is $-2ku^2+2(n+1)uv-2(n+1-k)v^2$. With $(n+1-k)v^2=kuv$ it is $-2ku^2+2(n+1-k)uv=-2ku^2+2ku^2=0$.
+
+  *Step 2.* We have $\sum_k\binom nk^2=\binom{2n}n$. Here $G(n,0)=0$, and $G(n,k)=0$ for $k>n+1$. The sum $\sum_kF(0,k)$ is $1$. By (b) of [[comb.hypergeometric.wz]] $\sum_kF(n,k)=1$ for all $n$.
+
+  *Step 3.* Part (b) holds. For a fixed $k$ the number $\binom nk^2$ is at most $n^{2k}$, and $\binom{2n}n\ge2^n$. So $f_k=\lim_nF(n,k)=0$. By (c) of [[comb.hypergeometric.wz]] with $L=1$ we get $\sum_nG(n,1)=-F(0,0)=-1$. As $G(n,1)=-\frac{3n+1}{2(2n+1)}\binom{2n}n^{-1}$, multiplication by $-2$ gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.hypergeometric.companion
+requires:
+- atom: comb.hypergeometric.wz
+  capability: apply
+  reason: Get one identity from each direction.
+- atom: comb.count.pascal
+  capability: apply
+  reason: Express the next binomial coefficient by two earlier ones.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two functions satisfy $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$ for all $n,k\ge0$.
+  title: The pair
+- id: s2
+  output: We have $\sum_k\binom nk^2=\binom{2n}n$.
+  title: The finite sum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The series
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Companion.lean
+  declaration: Arche.Lessons.Hypergeometric.Companion.certificate
+  scope: The equation of the pair from Pascal's rule and the relation (n+1-k)v = ku, the sum of the squares of the
+    binomial coefficients from part (b) of the certified WZ theorem, and the value 2 of the series from the companion
+    identity with L = 1. The recursion for central binomial coefficients and the limit of n^j/2^n are taken from
+    Mathlib; Mathlib's sum of squares is not used.

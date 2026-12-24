@@ -1,0 +1,27 @@
+id: prob.ising.phase-transition
+kind: statement
+cluster: prob-ising
+status: draft
+title: The phase transition in the plane
+gist: With growing boxes the mean spin at the centre has a limit, which is zero at high temperatures and positive
+  at low ones.
+body: |-
+  Let $d\ge1$ and $\Lambda_n=\{-n,\ldots,n\}^d$.
+
+  (a) Let $\beta\ge0$, let $\Lambda\subseteq\Lambda'$ be finite subsets of $\mathbb Z^d$, and let $A\subseteq\Lambda$. Then $\langle\sigma^A\rangle^+_{\Lambda',\beta}\le\langle\sigma^A\rangle^+_{\Lambda,\beta}$. For $0\le\beta\le\beta'$ we have $\langle\sigma^A\rangle^+_{\Lambda,\beta}\le\langle\sigma^A\rangle^+_{\Lambda,\beta'}$.
+
+  (b) So the *spontaneous magnetisation* $m(\beta)=\lim_{n\to\infty}\langle\sigma_0\rangle^+_{\Lambda_n,\beta}$ exists for all $\beta\ge0$. It satisfies $0\le m(\beta)\le1$ and does not decrease when $\beta$ grows. If $2d\tanh\beta<1$, then $m(\beta)=0$.
+
+  (c) For $d=2$ there is a number $\beta_c$ with $\frac14\le\beta_c\le1$ such that $m(\beta)=0$ for $0\le\beta<\beta_c$ and $m(\beta)>0$ for $\beta>\beta_c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know plus boundary conditions.
+relations:
+- relation: contrasts-with
+  target: prob.ising.false-finite
+  reason: The transition belongs to the limit of growing boxes and not to one box.

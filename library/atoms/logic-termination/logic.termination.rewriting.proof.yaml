@@ -1,0 +1,64 @@
+id: logic.termination.rewriting.proof
+kind: proof
+cluster: logic-termination
+status: draft
+title: Elements from which every sequence ends
+gist: Show by induction that adding one element to a multiset from which every sequence ends does not change this
+  property.
+body: |-
+  *The idea*
+
+  A single step can make the multiset much larger, so its size does not help. But the new elements are smaller, and for smaller elements we may use induction.
+
+  *The argument*
+
+  Write $M\to N$ if $N$ arises from $M$ by one step as in (a). Call $M$ *good* if no infinite sequence $M\to M_1\to M_2\to\cdots$ starts at $M$. So $M$ is good if and only if all $N$ with $M\to N$ are good. Write $M+x$ if one occurrence of $x$ is added to $M$.
+
+  We use induction in this form. Let $Y$ be a set with a relation $<$ without an infinite decreasing sequence, and let a property hold for $y\in Y$ whenever it holds for all $z<y$. Then it holds for all $y\in Y$. For if it failed for $y_0$, it would fail for some $y_1<y_0$, then for some $y_2<y_1$, and so on. This is [[grp.order.well-founded-induction]] for a relation that need not be transitive.
+
+  *Step 1.* If $M$ is good, then $M+x$ is good for every $x\in X$. We use induction on $x$, so let this be true for all $y<x$ and all good multisets. For fixed $x$ we use a second induction, on the set of the good multisets, where $N$ counts as smaller than $M$ if $M\to N$. There is no infinite decreasing sequence, by the definition of good. So we may assume that $N+x$ is good for all $N$ with $M\to N$. Consider a step from $M+x$. If it takes out an element of $M$, the result is $N+x$ with $M\to N$, which is good. If it takes out $x$, the result is $M+y_1+\cdots+y_s$ with $y_i<x$. By the first induction $M+y_1$ is good, then $M+y_1+y_2$, and so on. So every step from $M+x$ leads to a good multiset, and $M+x$ is good.
+
+  *Step 2.* Part (a) holds. The empty multiset is good, since no step starts there. Every finite multiset arises from it by adding elements one at a time, so it is good by the first step.
+
+  *Step 3.* Part (b) holds. For a word $w$ let $M(w)$ be the multiset that contains, for each letter $a$ in $w$, the number of the letters $b$ to the left of it. When $ba$ is replaced by $a^rb$, the element $s\ge1$ of this $a$ is taken out and $r$ elements $s-1$ are added. For all other letters $a$ the number does not change. So $M(w)\to M(w')$ on $X=\mathbb N$, and by (a) there are only finitely many steps. A word without a $b$ directly before an $a$ has all its letters $a$ before all its letters $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.termination.rewriting
+requires:
+- atom: grp.order.well-founded-induction
+  capability: read
+  reason: Know induction over an order without infinite decreasing sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $M$ is good, then $M+x$ is good for every $x\in X$.
+  title: Adding one element
+- id: s2
+  output: Part (a) holds.
+  title: All finite multisets
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The words
+  after:
+  - s2
+hypotheses:
+- hypothesis: there is no infinite decreasing sequence in X
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Termination/Rewriting.lean
+  declaration: Arche.Lessons.Termination.Rewriting.rewriting
+  scope: '(a) For every relation without an infinite decreasing sequence (it need not be transitive) there is no
+    infinite sequence of finite multisets in which each step takes out one occurrence of some x and adds a finite
+    multiset of elements below x. (b) There is no infinite sequence of replacements of b a by a^r b; no replacement
+    is possible at a word exactly if it is a^m b^n; and whatever choices are made, such a word is reached. As in
+    the prose: good multisets, the double induction for adding one element, then the multiset that contains for
+    each letter a the number of letters b to its left. Mathlib''s Relation.CutExpand is not used.'

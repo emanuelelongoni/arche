@@ -1,0 +1,34 @@
+id: geo.tropical.curve
+kind: definition
+cluster: geo-tropical
+status: draft
+title: Plane tropical curves
+gist: A plane tropical curve consists of the points where a minimum of affine functions is attained at least twice,
+  and its edges have integer weights.
+body: |-
+  Let $A\subset\mathbb Z^2$ be a finite nonempty set, let $a_u\in\mathbb R$ for $u\in A$, and let
+  $$f(w)=\min_{u\in A}(a_u+u\cdot w)\qquad(w\in\mathbb R^2),$$
+  where $u\cdot w=u_1w_1+u_2w_2$. For $w\in\mathbb R^2$ let $A_w$ be the set of all $u\in A$ for which the minimum is attained at $w$, and let $\Delta_w=\operatorname{conv}(A_w)$. The *tropical curve* of $f$ is
+  $$C_f=\{w\in\mathbb R^2:A_w\text{ has at least two elements}\}.$$
+
+  A vector $d\in\mathbb Z^2$, $d\ne0$, is *primitive* if its coordinates have the greatest common divisor $1$. Every nonzero vector of $\mathbb Z^2$ is $\ell d$ with exactly one integer $\ell\ge1$ and exactly one primitive $d$. If $\Delta_w$ is a segment with the ends $u$ and $u'$, let $\ell(\Delta_w)$ be the number $\ell$ for $u-u'$, the *lattice length* of $\Delta_w$.
+
+  *Edges and vertices*
+
+  A point $w\in C_f$ is a *vertex* of $C_f$ if $\Delta_w$ is not contained in a line. Otherwise $\Delta_w$ is a segment, and $\ell(\Delta_w)$ is called the *weight* of $C_f$ at $w$. Near such a point $C_f$ is a line through $w$ that is perpendicular to $\Delta_w$.
+
+  The polynomial $f$ has the *degree* $d\ge1$ if $A\subseteq\{(i,j):i,j\ge0,\ i+j\le d\}$ and $A$ contains $(0,0)$, $(d,0)$ and $(0,d)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.semiring
+  capability: read
+  reason: Know tropical polynomials.
+- atom: geo.convex.hull
+  capability: read
+  reason: Know the convex hull of a finite set.
+parts:
+- id: edges-and-vertices
+  title: Edges and vertices

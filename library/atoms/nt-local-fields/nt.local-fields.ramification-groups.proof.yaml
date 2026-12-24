@@ -1,0 +1,107 @@
+id: nt.local-fields.ramification-groups.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: Follow the uniformiser
+gist: An element of the inertia group is determined by what it does to one uniformiser.
+body: |-
+  *The idea*
+
+  The group $G_0$ is the group of a totally ramified extension, and there $\pi$ generates all integers. So everything can be read off from the quotient $\frac{\sigma(\pi)}\pi$, which is a unit. For $\sigma\in G_1$ it is near $1$.
+
+  *The argument*
+
+  *Step 1.* The $G_i$ are normal subgroups with $G_{-1}=G$ and $G_{i+1}\subseteq G_i$, and $G_i=1$ for large $i$. The group $G$ respects $v_L$, so it acts on the ring $\mathcal O_L/\mathfrak p_L^{i+1}$, and $G_i$ is the kernel of this action. If $\sigma\ne1$, then $\sigma(x)\ne x$ for some $x\in\mathcal O_L$, because every element of $L$ is a quotient of two integers. So $\sigma\notin G_i$ for large $i$. The group $G$ is finite.
+
+  *Step 2.* The fixed field of $G_0$ is the largest unramified extension $K'$ of $K$ in $L$, the action on $k_L$ gives $G/G_0\cong\operatorname{Gal}(k_L/k_K)$, and $|G_0|=e(L/K)$. By [[nt.local-fields.unramified]] $K'$ has degree $f$ over $K$, it is Galois over $K$, and its residue field is $k_L$. The restriction $G\to\operatorname{Gal}(K'/K)$ is surjective with the kernel $\operatorname{Gal}(L/K')$ [[fld.galois.normal-subgroups]]. By [[nt.local-fields.unramified]] the reduction $\operatorname{Gal}(K'/K)\to\operatorname{Gal}(k_L/k_K)$ is an isomorphism. So $\sigma\in G$ acts as the identity on $k_L$ if and only if it fixes $K'$. This means $G_0=\operatorname{Gal}(L/K')$. Its order is $[L:K']=e(L/K)$.
+
+  *Step 3.* For $\sigma\in G_0$ and $i\ge0$ we have $\sigma\in G_i$ if and only if $v_L\bigl(\frac{\sigma(\pi)}\pi-1\bigr)\ge i$. By the second step $\sigma$ fixes $K'$, and $L/K'$ is totally ramified. So $\mathcal O_L=\mathcal O_{K'}[\pi]$ by [[nt.local-fields.totally]]. Hence $\sigma$ acts as the identity on $\mathcal O_L/\mathfrak p_L^{i+1}$ if and only if it fixes the class of $\pi$, that is if $v_L(\sigma(\pi)-\pi)\ge i+1$.
+
+  *Step 4.* The class of $\frac{\sigma(\pi)}\pi$ defines an injective homomorphism from $G_0/G_1$ to the multiplicative group of $k_L$, and $G_0/G_1$ is cyclic of an order not divisible by $p$. For $\sigma,\tau\in G_0$ we have
+  $$\frac{\sigma\tau(\pi)}\pi=\sigma\Bigl(\frac{\tau(\pi)}\pi\Bigr)\cdot\frac{\sigma(\pi)}\pi.$$
+  Since $\sigma$ acts as the identity on $k_L$, the first factor has the same class as $\frac{\tau(\pi)}\pi$. So the class is multiplicative. By the third step it is $1$ exactly for $\sigma\in G_1$. The multiplicative group of $k_L$ is cyclic [[grp.abelian.finite-subgroup-of-field-cyclic]], and its order $|k_L|-1$ is not divisible by $p$.
+
+  *Step 5.* For $i\ge1$ the class of $\frac1{\pi^i}\bigl(\frac{\sigma(\pi)}\pi-1\bigr)$ defines an injective homomorphism from $G_i/G_{i+1}$ to the additive group of $k_L$. Let $\sigma,\tau\in G_i$, and write $\frac{\sigma(\pi)}\pi=1+a\pi^i$ and $\frac{\tau(\pi)}\pi=1+b\pi^i$ with $a,b\in\mathcal O_L$. Then $\sigma(b)-b\in\mathfrak p_L$ and $\frac{\sigma(\pi^i)}{\pi^i}-1\in\mathfrak p_L$, because $i\ge1$. So
+  $$\frac{\sigma\tau(\pi)}\pi=\bigl(1+\sigma(b)\,\sigma(\pi)^i\bigr)(1+a\pi^i)=1+(a+b+c)\pi^i\qquad\text{with }c\in\mathfrak p_L.$$
+  Hence the class is additive. By the third step it is $0$ exactly for $\sigma\in G_{i+1}$. In $k_L$ the sum of $p$ equal elements is $0$.
+
+  *Step 6.* The order of $G_1$ is a power of $p$, $[G_0:G_1]$ is the part of $e(L/K)$ that is not divisible by $p$, and $G$ is solvable. By the fifth step all $|G_i/G_{i+1}|$ with $i\ge1$ are powers of $p$, and $G_i=1$ for large $i$. So $|G_1|$ is a power of $p$. By the second step $|G_0|=e(L/K)$, and by the fourth step $[G_0:G_1]$ is not divisible by $p$. The chain $G\supseteq G_0\supseteq G_1\supseteq\cdots$ of normal subgroups has abelian quotients and ends with $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.ramification-groups
+requires:
+- atom: nt.local-fields.ramification-groups
+  capability: read
+  reason: Know the filtration and the five assertions.
+- atom: nt.local-fields.unramified
+  capability: apply
+  reason: Identify the inertia group with the group over the largest unramified subextension.
+- atom: nt.local-fields.totally
+  capability: apply
+  reason: Generate the integers by a uniformiser.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: Restrict automorphisms to a Galois subextension.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: See that $G_0/G_1$ is cyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $G_i$ are normal subgroups with $G_{-1}=G$ and $G_{i+1}\subseteq G_i$, and $G_i=1$ for large $i$.
+  title: Normal subgroups
+- id: s2
+  output: The fixed field of $G_0$ is the largest unramified extension $K'$ of $K$ in $L$, the action on $k_L$ gives
+    $G/G_0\cong\operatorname{Gal}(k_L/k_K)$, and $|G_0|=e(L/K)$.
+  title: The inertia group
+- id: s3
+  output: For $\sigma\in G_0$ and $i\ge0$ we have $\sigma\in G_i$ if and only if $v_L\bigl(\frac{\sigma(\pi)}\pi-1\bigr)\ge
+    i$.
+  title: The uniformiser decides
+  after:
+  - s2
+- id: s4
+  output: The class of $\frac{\sigma(\pi)}\pi$ defines an injective homomorphism from $G_0/G_1$ to the multiplicative
+    group of $k_L$, and $G_0/G_1$ is cyclic of an order not divisible by $p$.
+  title: The first quotient
+  after:
+  - s3
+- id: s5
+  output: For $i\ge1$ the class of $\frac1{\pi^i}\bigl(\frac{\sigma(\pi)}\pi-1\bigr)$ defines an injective homomorphism
+    from $G_i/G_{i+1}$ to the additive group of $k_L$.
+  title: The other quotients
+  after:
+  - s3
+- id: s6
+  output: The order of $G_1$ is a power of $p$, $[G_0:G_1]$ is the part of $e(L/K)$ that is not divisible by $p$,
+    and $G$ is solvable.
+  title: The orders
+  after:
+  - s1
+  - s2
+  - s4
+  - s5
+hypotheses:
+- hypothesis: L/K is a finite Galois extension
+  used_in:
+  - s1
+  - s2
+- hypothesis: the residue field is finite
+  used_in:
+  - s2
+  - s4
+  - s6
+lean:
+  path: lean/Arche/Lessons/LocalFields/RamificationGroups.lean
+  declaration: Arche.Lessons.LocalFields.RamificationGroups.ramificationGroups
+  scope: All parts (a) to (e) for a finite Galois extension L/K of local fields and all i in ℤ, with the homomorphisms
+    in (c) and (d) given by the formulas of the text for every uniformiser π. G_i is defined as the kernel of the
+    action on 𝒪_L/𝔭_L^(i+1), and the description by values is the first clause. The six steps follow the text; only
+    the surjectivity of G → Gal(k_L/k_K) is obtained by comparing orders, from |G_0| = e, instead of by restriction
+    to K'.

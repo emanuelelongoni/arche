@@ -16,3 +16,13 @@ source:
   last: 286
 references:
 - grp.cosets.false-modular-law-for-joins
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute the products that place five subgroups of the symmetry group of the square in a pentagon.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The law is verified on H, K and L.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The joins of K with H and with L are computed.

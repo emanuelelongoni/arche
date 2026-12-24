@@ -1,0 +1,31 @@
+id: nt.local-fields.field
+kind: definition
+cluster: nt-local-fields
+status: draft
+title: Local fields
+gist: A local field measures divisibility by one element, has limits, and has only finitely many residues.
+body: |-
+  A *local field* is a field $K$ with a valuation $v:K\to\mathbb Z\cup\{\infty\}$ that takes the value $1$ and has the following two properties.
+
+  - $K$ is complete: if $v(x_{n+1}-x_n)\to\infty$, there is $x\in K$ with $v(x-x_n)\to\infty$. We then write $x_n\to x$.
+  - The quotient of the ring $\{x:v(x)\ge0\}$ by the ideal $\{x:v(x)\ge1\}$ is finite.
+
+  We use the following notation, with the index $K$ if several fields occur.
+
+  - $\mathcal O=\{x\in K:v(x)\ge0\}$ is the ring of *integers* of $K$.
+  - $\mathfrak p=\{x\in K:v(x)\ge1\}$ is its maximal ideal, because the elements of $\mathcal O\setminus\mathfrak p$, those with $v(x)=0$, are the units of $\mathcal O$.
+  - $k=\mathcal O/\mathfrak p$ is the *residue field*, $q$ is the number of its elements, and $p$ is its characteristic.
+  - A *uniformiser* is an element $\pi$ with $v(\pi)=1$. Then $\mathfrak p^m=\pi^m\mathcal O=\{x:v(x)\ge m\}$ for $m\ge0$.
+
+  The field $\mathbb Q_p$ with $v(x)=-\log_p|x|_p$ for $x\ne0$ and $v(0)=\infty$ is a local field with $k=\mathbb F_p$. The field $\mathbb F_q((t))$ of the series $\sum_{i\ge m}a_it^i$ with $m\in\mathbb Z$ and $a_i\in\mathbb F_q$ is a local field, where $v$ is the smallest index $i$ with $a_i\ne0$, and $\infty$ for the series $0$. Its residue field is $\mathbb F_q$. In this family the real and the complex numbers are not called local fields.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Know what a valuation is.
+- atom: nt.padic.numbers
+  capability: recognise
+  reason: See the $p$-adic numbers as the first example.

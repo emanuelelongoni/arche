@@ -1,0 +1,31 @@
+id: ana.interpolation.hausdorff-young
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: The Fourier transform on spaces between one and two
+gist: For exponents between one and two the Fourier transform extends to all functions of the space, with values
+  in the space with the dual exponent.
+body: |-
+  (Hausdorff, Young) Let $1\le p\le2$ and $\frac1p+\frac1{p'}=1$, with $p'=\infty$ for $p=1$. Let $\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}\,dx$ for $f\in L^1(\mathbb R)$.
+
+  (a) There is exactly one continuous linear map $F_p:L^p(\mathbb R)\to L^{p'}(\mathbb R)$ with $F_pf=\hat f$ for all $f\in L^1(\mathbb R)\cap L^p(\mathbb R)$. It satisfies $\|F_pf\|_{p'}\le\|f\|_p$ for all $f\in L^p(\mathbb R)$.
+
+  (b) For $f\in L^p(\mathbb R)$ and $R>0$ let $g_R(\xi)=\int_{-R}^Rf(x)e^{-2\pi ix\xi}\,dx$. Then $\|g_R-F_pf\|_{p'}\to0$ for $R\to\infty$.
+
+  (c) If $1\le p,s\le2$ and $f\in L^p(\mathbb R)\cap L^s(\mathbb R)$, then $F_pf=F_sf$ almost everywhere.
+
+  So every $f\in L^p(\mathbb R)$ with $1\le p\le2$ has one Fourier transform. By [[x.ana.sobolev.hausdorff-young]] there is no inequality of this kind for $p>2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the Fourier transform of square-integrable functions.
+- atom: ana.transform.integrable
+  capability: read
+  reason: Know the Fourier transform of integrable functions.
+- atom: x.ana.sobolev.hausdorff-young
+  capability: read
+  reason: Know the inequality for functions with finitely many values.

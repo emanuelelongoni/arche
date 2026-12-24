@@ -1,0 +1,37 @@
+id: grp.modular-representations.false-degree.witness
+kind: witness
+cluster: grp-modular-representations
+status: draft
+title: A module of dimension five
+gist: The group of two by two matrices of determinant one over the field with seven elements has a simple module
+  of dimension five.
+body: |-
+  Let $K$ be an algebraically closed field of characteristic $7$ and $G=SL_2(\mathbb F_7)$. By [[grp.modular-representations.sl-two]] the forms of degree $4$ in two variables are a simple $K[G]$-module of dimension $5$. The order of $G$ is $(7^2-1)\cdot7=336$, because the first column can be any of the $48$ nonzero vectors, and then the second column can be chosen in $7$ ways. But $5$ does not divide $336$.
+
+  *What is true*
+
+  Over the complex numbers the claim is [[grp.chars.degree-divides]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.modular-representations.false-degree
+requires:
+- atom: grp.modular-representations.sl-two
+  capability: apply
+  reason: Know the simple modules of this group in characteristic seven.
+- atom: grp.chars.degree-divides
+  capability: read
+  reason: Compare with the complex numbers.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/FalseDegree.lean
+  declaration: Arche.Lessons.ModularRepresentations.FalseDegree.refuted
+  scope: 'The claim, for all algebraically closed fields K, all finite groups G and all simple K[G]-modules, is
+    false. The theorem witness gives the example of the prose over every algebraically closed field of characteristic
+    7: the forms of degree 4 are a simple module of dimension 5 of SL₂(F_7), whose order 336 is counted by the columns
+    (48 nonzero vectors, then 7 second columns), and 5 does not divide 336. The refutation takes the algebraic closure
+    of F_7. The remark "What is true" on the complex numbers is grp.chars.degree-divides and is not part of this
+    theorem.'

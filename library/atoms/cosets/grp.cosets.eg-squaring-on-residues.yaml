@@ -22,6 +22,12 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Two integers name the same coset of the even integers exactly when they differ by an even integer.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part 4 says when two representatives name the same coset.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The rules are tested on cosets of the even integers.
 relations:
 - relation: illuminates
   target: tech.check-well-definedness

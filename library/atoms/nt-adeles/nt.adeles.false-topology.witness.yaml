@@ -1,0 +1,47 @@
+id: nt.adeles.false-topology.witness
+kind: witness
+cluster: nt-adeles
+status: draft
+title: One prime in one place
+gist: The ideles with the component p at the prime p and one elsewhere converge to one as adeles, but their inverses
+  do not.
+body: |-
+  *The example*
+
+  Let $K=\mathbb Q$. For a prime $p$ let $a^{(p)}$ be the idele with the component $p$ at the place $p$ and all other components equal to $1$.
+
+  *In the adeles* the sequence $a^{(2)},a^{(3)},a^{(5)},\ldots$ converges to $1$. Let $\prod_vU_v$ be a basic open set that contains $1$. For almost all $p$ we have $U_p=\mathbb Z_p$, and then $a^{(p)}$ is in this set.
+
+  *In the ideles* it does not converge to $1$. The set $(0,\infty)\times\prod_p\mathbb Z_p^\times$ is open in $J$ and contains $1$. It contains none of the $a^{(p)}$, because $|p|_p\ne1$.
+
+  So the two topologies are different. In the topology of $\mathbb A$ the map $a\mapsto a^{-1}$ is not even continuous on $J$. The component of $(a^{(p)})^{-1}$ at the place $p$ is $\frac1p\notin\mathbb Z_p$. So no $(a^{(p)})^{-1}$ is in the open set $\mathbb R\times\prod_p\mathbb Z_p$, which contains $1$.
+
+  *What is true*
+
+  The topology of $J$ is the one that it gets from $\mathbb A\times\mathbb A$ by the map $a\mapsto(a,a^{-1})$. This is the first step in [[nt.adeles.ideles.proof]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.adeles.false-topology
+requires:
+- atom: nt.adeles.ring
+  capability: apply
+  reason: Compare the basic open sets of the two topologies.
+relations:
+- relation: illuminates
+  target: nt.adeles.ideles.proof
+  reason: Its first step describes the topology of the ideles by an idele and its inverse.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Adeles/FalseTopology.lean
+  declaration: Arche.Lessons.Adeles.FalseTopology.witness
+  scope: 'The ideles of the rational numbers with the component p at the place p, in the order of the primes: they
+    converge to 1 in the adele ring and not in the idele group, the two topologies differ, and the inversion is
+    not continuous for the topology of the adele ring. The open sets of the text are used, (0,∞) × ∏ ℤ_pˣ and ℝ
+    × ∏ ℤ_p, and the negation of the claim is the theorem refuted. The last paragraph, on what is true, is certified
+    in Ideles.lean.'

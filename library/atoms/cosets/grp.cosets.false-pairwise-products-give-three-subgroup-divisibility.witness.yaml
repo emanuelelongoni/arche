@@ -21,3 +21,13 @@ references:
 - grp.products.direct-product
 - x.grp.cosets.poincare.12
 - grp.cosets.index-of-intersection-divides
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The subgroups A and C are built from the transpositions (1 2) and (1 3).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness lives among pairs of permutations multiplied entry by entry.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the sizes of the three product sets.

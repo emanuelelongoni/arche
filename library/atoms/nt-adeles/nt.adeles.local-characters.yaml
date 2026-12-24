@@ -1,0 +1,26 @@
+id: nt.adeles.local-characters
+kind: statement
+cluster: nt-adeles
+status: draft
+title: The p-adic numbers are their own dual group
+gist: Every continuous homomorphism from the p-adic numbers to the circle comes from one standard homomorphism by
+  multiplying the argument.
+body: |-
+  Let $p$ be a prime and $S^1=\{z\in\mathbb C:|z|=1\}$. A *character* of a topological group $G$ is a continuous homomorphism $G\to S^1$. If $G$ is abelian, the characters form a group $\widehat G$, the *dual group*. A set of characters is a neighbourhood of a character $\chi_0$ if for some compact $C\subseteq G$ and some $\varepsilon>0$ it contains all $\chi$ with $|\chi(x)-\chi_0(x)|<\varepsilon$ for all $x\in C$.
+
+  (a) For every $x\in\mathbb Q_p$ there is a rational number $r$ whose denominator is a power of $p$ and with $x-r\in\mathbb Z_p$. The number $\psi_p(x)=e^{2\pi ir}$ depends only on $x$. The map $\psi_p$ is a character of $\mathbb Q_p$ with the kernel $\mathbb Z_p$.
+
+  (b) For every character $\chi$ of $\mathbb Q_p$ there is exactly one $y\in\mathbb Q_p$ with $\chi(x)=\psi_p(xy)$ for all $x\in\mathbb Q_p$.
+
+  (c) The map that sends $y$ to the character $x\mapsto\psi_p(xy)$ is a homeomorphism from $\mathbb Q_p$ to its dual group.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the p-adic numbers.
+- atom: top.groups.definition
+  capability: read
+  reason: Know topological groups.

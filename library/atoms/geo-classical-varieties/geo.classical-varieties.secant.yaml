@@ -1,0 +1,24 @@
+id: geo.classical-varieties.secant
+kind: statement
+cluster: geo-classical-varieties
+status: draft
+title: Chords of the twisted cubic
+gist: Through every point of space outside the twisted cubic goes exactly one line that joins two of its points
+  or touches it.
+body: |-
+  Let $K$ be algebraically closed of characteristic $0$. Let $\nu(s,t)=(s^3,s^2t,st^2,t^3)$, and let $C\subset\mathbb P^3$ be the set of all points $[\nu(s,t)]$, the *twisted cubic*. A *chord* of $C$ is a line through two different points of $C$, or the *tangent* at a point $[\nu(s,t)]$, which is the line through the points $\partial_s\nu(s,t)$ and $\partial_t\nu(s,t)$. It contains $[\nu(s,t)]$.
+
+  (a) Every point of $\mathbb P^3$ that is not on $C$ lies on exactly one chord.
+
+  (b) Let $P=[p_0:p_1:p_2:p_3]$ not be on $C$. The chord through $P$ is a tangent if and only if
+  $$(p_0p_3-p_1p_2)^2=4(p_0p_2-p_1^2)(p_1p_3-p_2^2).$$
+
+  (c) A chord through two different points of $C$ contains no third point of $C$, and a tangent contains only one point of $C$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.veronese
+  capability: read
+  reason: Know the twisted cubic as a map of the projective line.

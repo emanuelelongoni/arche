@@ -1,0 +1,22 @@
+id: comb.hypergeometric.finite
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: How fast Apéry's numbers grow
+gist: The growth of Apéry's numbers is read off from their recurrence, up to one constant.
+body: |-
+  Let $A_n=\sum_k\binom nk^2\binom{n+k}k^2$ and $\lambda=(1+\sqrt2)^4=17+12\sqrt2$.
+
+  (a) $\displaystyle\frac{A_{n+1}}{A_n}=\lambda\Bigl(1-\frac3{2n}\Bigr)+O\Bigl(\frac1{n^2}\Bigr)$. In particular $\dfrac{A_{n+1}}{A_n}\to\lambda$.
+
+  (b) There is a constant $C>0$ with $A_n\,\lambda^{-n}\,n^{3/2}\to C$ for $n\to\infty$.
+
+  The recurrence alone does not give the value of $C$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.apery
+  capability: read
+  reason: Know the recurrence.

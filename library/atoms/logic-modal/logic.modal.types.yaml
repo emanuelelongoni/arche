@@ -1,0 +1,29 @@
+id: logic.modal.types
+kind: statement
+cluster: logic-modal
+status: draft
+title: Finitely many types
+gist: With respect to a finite set of formulas there are only finitely many kinds of states, and this is enough
+  to find all states that must be seen.
+body: |-
+  Let $L$ be a normal logic and $\Phi$ a finite set of modal formulas that contains with $A\to B$ also $A$ and $B$, and with $\Box A$ also $A$. A formula $B$ is *consistent* if $\neg B\notin L$. For $\Delta\subseteq\Phi$ let $\chi_\Delta$ be the conjunction of all $A\in\Delta$ and all $\neg A$ with $A\in\Phi\setminus\Delta$. If $\chi_\Delta$ is consistent, $\Delta$ is called a *type*. So there are at most $2^{|\Phi|}$ types.
+
+  (a) If $B$ is consistent, there is a type $\Delta$ for which $\chi_\Delta\land B$ is consistent.
+
+  (b) Let $\Delta$ be a type. A formula $A\in\Phi$ is in $\Delta$ if and only if $\chi_\Delta\to A\in L$. We have $\bot\notin\Delta$, and $A\to B\in\Phi$ is in $\Delta$ if and only if $A\notin\Delta$ or $B\in\Delta$.
+
+  (c) Let $\Delta$ be a type and $C,D$ formulas with $\chi_\Delta\to\Box C\in L$ and $\chi_\Delta\to\Box D\notin L$. Then there is a type $\Theta$ for which $\chi_\Theta\land C\land\neg D$ is consistent.
+
+  (d) Let $\Theta$ be a type for which $\chi_\Theta\land C$ is consistent. Then every $A\in\Phi$ with $C\to A\in L$ is in $\Theta$, and every $A\in\Phi$ with $C\to\neg A\in L$ is not in $\Theta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know normal logics and their rules.
+relations:
+- relation: same-idea-as
+  target: logic.lambda.kripke.proof
+  reason: There the states are sets of parts of a formula as well.

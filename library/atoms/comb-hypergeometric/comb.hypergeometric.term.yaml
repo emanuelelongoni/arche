@@ -1,0 +1,37 @@
+id: comb.hypergeometric.term
+kind: definition
+cluster: comb-hypergeometric
+status: draft
+title: Hypergeometric terms
+gist: A sequence is a hypergeometric term if the quotient of neighbouring terms is a rational function.
+body: |-
+  Let $K$ be a field of characteristic $0$. For $a\in K$ and $k\ge0$ let
+  $$(a)_k=a(a+1)\cdots(a+k-1),\qquad(a)_0=1.$$
+  So $(1)_k=k!$, and $(-m)_k=(-1)^k\,\frac{m!}{(m-k)!}$ for integers $0\le k\le m$, and $(-m)_k=0$ for $k>m$.
+
+  *Terms*
+
+  Let $t(k)\in K$ be given for all large integers $k$. The sequence $t$ is a *hypergeometric term* if $t(k)\ne0$ for all large $k$ and there is a rational function $r\in K(x)$ with
+  $$t(k+1)=r(k)\,t(k)\qquad\text{for all large }k.$$
+  The function $r$ is determined by $t$, because two rational functions that agree at infinitely many places are equal. Examples are $k!$, $x^k$ for $x\ne0$, $\binom{2k}k$, each rational function that is not $0$, and products and quotients of such terms.
+
+  A series $\sum_kt(k)$ with $t(0)=1$ and
+  $$(k+1)(c_1+k)\cdots(c_q+k)\,t(k+1)=z\,(a_1+k)\cdots(a_p+k)\,t(k)$$
+  has the terms $t(k)=\frac{(a_1)_k\cdots(a_p)_k}{(c_1)_k\cdots(c_q)_k}\frac{z^k}{k!}$. It is called a *hypergeometric series*. No $c_i$ may be one of the numbers $0,-1,-2,\ldots$, unless the sum ends before a denominator is $0$.
+
+  *Factorials of negative numbers*
+
+  For an integer $m<0$ we put $\frac1{m!}=0$. Then $\frac1{m!}=\frac{m+1}{(m+1)!}$ holds for all integers $m$. For $m=-1$ both sides are $0$. For integers $n\ge0$ and all integers $k$ we have $\binom nk=\frac{n!}{k!\,(n-k)!}$, and this is $0$ for $k<0$ and for $k>n$. So a sum over all integers $k$ of such products has only finitely many terms that are not $0$, and one need not write the bounds.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know binomial coefficients and factorials.
+parts:
+- id: terms
+  title: Terms
+- id: factorials-of-negative-numbers
+  title: Factorials of negative numbers

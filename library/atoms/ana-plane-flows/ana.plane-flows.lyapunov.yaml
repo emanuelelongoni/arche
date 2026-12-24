@@ -1,0 +1,26 @@
+id: ana.plane-flows.lyapunov
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: Stability without solving the equation
+gist: An equilibrium is stable if some function with a strict minimum there does not increase along solutions.
+body: |-
+  (Lyapunov) Let $U\subseteq\mathbb R^n$ be open, let $f:U\to\mathbb R^n$ be continuously differentiable, and let $f(p)=0$. Let $V:U\to\mathbb R$ be continuously differentiable with $V(p)=0$ and $V(x)>0$ for all $x\ne p$. Put
+  $$\dot V(x)=\langle\nabla V(x),f(x)\rangle.$$
+
+  (a) If $\dot V(x)\le0$ for all $x\in U$, then $p$ is stable.
+
+  (b) If $\dot V(x)<0$ for all $x\in U$ with $x\ne p$, then $p$ is asymptotically stable.
+
+  The function $\dot V$ is computed from $f$ and $V$ without knowing any solution. For a solution $x(t)$ the chain rule gives $\frac d{dt}V(x(t))=\dot V(x(t))$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know stable and asymptotically stable equilibria.
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative of a function of several variables along a curve.

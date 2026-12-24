@@ -1,0 +1,27 @@
+id: geo.conics.normal-form
+kind: statement
+cluster: geo-conics
+status: draft
+title: One equation for all conics with a smooth point
+gist: Every irreducible conic with a smooth point over the base field becomes y² = xz in suitable coordinates.
+body: |-
+  Let $K$ be a field and let $Q\in K[x,y,z]$ be homogeneous of degree two and not a product of two linear forms over $K$. Let $p$ be a point of $P^2(K)$ with $Q(p)=0$ at which not all partial derivatives of $Q$ are $0$.
+
+  (a) There are an invertible linear change of coordinates and a constant $\lambda\ne0$ after which $Q=\lambda(y^2-xz)$.
+
+  (b) In these coordinates $(s:t)\mapsto(s^2:st:t^2)$ is a bijection from $P^1(K)$ to the set of points with $Q=0$.
+
+  (c) In these coordinates the line through the points of two different parameters $(s:t)$ and $(s':t')$ is
+  $$tt'\,x-(st'+s't)\,y+ss'\,z=0.$$
+  No three points with $Q=0$ lie on one line.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.plane-over-field
+  capability: read
+  reason: Know points and lines in homogeneous coordinates.
+- atom: geo.projective.conic-parametrised
+  capability: recognise
+  reason: Compare with the parametrisation in the original coordinates.

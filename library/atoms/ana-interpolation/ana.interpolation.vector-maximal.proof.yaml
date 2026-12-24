@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The inequality holds for $p>r$. Let $g=\sum_j|f_j|^r$ and $h=\sum_j(Mf_j)^r$. Let $\frac1s+\frac rp=1$, so $1<s<\infty$. Let $w\ge0$ be measurable with finite values and $\|w\|_s\le1$. By [[ana.measure.monotone]], (b) of [[ana.interpolation.weighted-maximal]] and Hölder's inequality
   $$\int hw=\sum_j\int(Mf_j)^rw\le C_1\sum_j\int|f_j|^r\,Mw=C_1\int g\,Mw\le C_1\|g\|_{p/r}\,\|Mw\|_s\le C_1C_2\,\|g\|_{p/r},$$
-  where $C_2$ is the constant of (b) of [[ana.sobolev.marcinkiewicz]] for the exponent $s$. The supremum over all these $w$ is $\|h\|_{p/r}$, also if this is $\infty$, because the Lebesgue measure is $\sigma$-finite. So $\|h\|_{p/r}\le C_1C_2\|g\|_{p/r}$. The $r$-th root is the claim, with $C=(C_1C_2)^{1/r}$. $\blacksquare$
+  where $C_2$ is the constant of (b) of [[ana.sobolev.marcinkiewicz]] for the exponent $s$. The supremum over all these $w$ is at least $\|h\|_{p/r}$, also if this is $\infty$. To see this, let $q=\frac pr$, and let $v_j=\min(h,j)$ on the ball $B(0,j)$ and $v_j=0$ elsewhere. If $\|v_j\|_q>0$, take $w=v_j^{q-1}/\|v_j\|_q^{q-1}$. Then $\|w\|_s=1$, because $(q-1)s=q$, and $\int hw\ge\int v_jw=\|v_j\|_q$. By [[ana.measure.monotone]] $\|v_j\|_q$ increases to $\|h\|_q$. So $\|h\|_{p/r}\le C_1C_2\|g\|_{p/r}$. The $r$-th root is the claim, with $C=(C_1C_2)^{1/r}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

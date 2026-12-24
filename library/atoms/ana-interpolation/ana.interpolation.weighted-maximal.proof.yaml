@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The set $\{Mf>t\}$ is open. Let $E$ be a compact subset. For each $x\in E$ there is a ball $B$ around $x$ with $\int_B|f|>t\,\lambda(B)$. Finitely many of these balls cover $E$. By [[ana.lebesgue.vitali]] there are disjoint balls $B_1,\ldots,B_m$ among them such that the tripled balls cover $E$. Let $B_i$ have the centre $x_i$ and the radius $r_i$, and let $y\in B_i$. Then $3B_i=B(x_i,3r_i)\subseteq B(y,4r_i)$, so
+  *Step 1.* Part (a) holds. The set $\{Mf>t\}$ is open. To see this, let $f_j=\min(|f|,j)$ on $B(0,j)$ and $f_j=0$ elsewhere. These functions are integrable, so $\{Mf_j>t\}$ is open by [[ana.lebesgue.maximal]]. By [[ana.measure.monotone]] the integrals of $f_j$ over a ball increase to that of $|f|$, so $\{Mf>t\}$ is the union of these open sets. Let $E$ be a compact subset. For each $x\in E$ there is a ball $B$ around $x$ with $\int_B|f|>t\,\lambda(B)$. Finitely many of these balls cover $E$. By [[ana.lebesgue.vitali]] there are disjoint balls $B_1,\ldots,B_m$ among them such that the tripled balls cover $E$. Let $B_i$ have the centre $x_i$ and the radius $r_i$, and let $y\in B_i$. Then $3B_i=B(x_i,3r_i)\subseteq B(y,4r_i)$, so
   $$\int_{3B_i}w\le\int_{B(y,4r_i)}w\le4^n\lambda(B_i)\,Mw(y).$$
   Multiply by $|f(y)|$ and integrate over $y\in B_i$. As $\int_{B_i}|f|>t\,\lambda(B_i)$, we get $t\int_{3B_i}w\le4^n\int_{B_i}|f|\,Mw$. If $\int_{B_i}|f|=\infty$ and $\int_{3B_i}w>0$, then $Mw$ is bounded below by a positive number on $B_i$, and the right side is infinite, so the inequality also holds. The sum over $i$ gives
   $$\int_Ew\le\sum_i\int_{3B_i}w\le\frac{4^n}t\int|f|\,Mw.$$
@@ -31,8 +31,11 @@ requires:
   capability: apply
   reason: Choose disjoint balls whose enlargements cover all.
 - atom: ana.lebesgue.maximal
-  capability: recognise
-  reason: Follow the argument without a weight.
+  capability: apply
+  reason: Show that the sets on which the maximal function is large are open.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Approximate a function by integrable ones.
 - atom: ana.sobolev.marcinkiewicz
   capability: apply
   reason: Interpolate between the weak bound and the trivial bound.

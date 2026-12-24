@@ -12,6 +12,8 @@ body: |-
 
   *The argument*
 
+  We use Hölder's inequality for integrals. Let $1<s,s'<\infty$ with $\frac1s+\frac1{s'}=1$, and let $F,G\ge0$ be measurable. Then $\int FG\le\|F\|_s\|G\|_{s'}$. If one of the norms is $0$, then $FG=0$ almost everywhere. If both are positive and one is infinite, there is nothing to show. Otherwise we may divide $F$ and $G$ by their norms, and integrate $FG\le\frac1sF^s+\frac1{s'}G^{s'}$ from [[ana.ineq.young]]. If $s=1$ and $s'=\infty$, the inequality holds because $G\le\|G\|_\infty$ almost everywhere. For three factors with exponents whose reciprocals have the sum $1$, use the inequality twice, first for one factor and the product of the two others.
+
   *Step 1.* The theorem holds for $r=\infty$. In this case $\frac1p+\frac1q=1$. Hölder's inequality gives $\int|f(y)||g(x-y)|\,dy\le\|f\|_p\|g\|_q$ for every $x$, since $y\mapsto g(x-y)$ has the same norm as $g$.
 
   *Step 2.* For $r<\infty$ and every $x$ we have
@@ -20,7 +22,7 @@ body: |-
   $$\frac1r,\qquad\frac1p-\frac1r=\frac{r-p}{pr},\qquad\frac1q-\frac1r=\frac{r-q}{qr}$$
   are not negative, and their sum is $1$. We write
   $$|f(y)||g(x-y)|=\bigl(|f(y)|^p|g(x-y)|^q\bigr)^{1/r}\cdot|f(y)|^{1-p/r}\cdot|g(x-y)|^{1-q/r}$$
-  and use Hölder's inequality with the exponents $r$, $\frac{pr}{r-p}$ and $\frac{qr}{r-q}$. If $p=r$, the second factor is $1$ and is left out. If $q=r$, the third one is left out. The norm of the second factor is $\|f\|_p^{(r-p)/r}$, and that of the third one is $\|g\|_q^{(r-q)/r}$. The $r$-th power is the claim.
+  and use Hölder's inequality with the exponents $r$, $\frac{pr}{r-p}$ and $\frac{qr}{r-q}$. If $p=r$, the second factor is $1$ and is left out. If $q=r$, the third one is left out. For $p=q=r=1$ only the first factor remains, and the claim is an equation. The norm of the second factor is $\|f\|_p^{(r-p)/r}$, and that of the third one is $\|g\|_q^{(r-q)/r}$. The $r$-th power is the claim.
 
   *Step 3.* The theorem holds for $r<\infty$. We integrate the inequality of Step 2 over $x$. By [[ana.measure.fubini]]
   $$\iint|f(y)|^p|g(x-y)|^q\,dy\,dx=\|f\|_p^p\,\|g\|_q^q.$$
@@ -33,7 +35,10 @@ proves: ana.interpolation.young
 requires:
 - atom: ana.ineq.holder
   capability: recognise
-  reason: Know Hölder's inequality, which holds in the same form for integrals.
+  reason: Know Hölder's inequality for finite sums.
+- atom: ana.ineq.young
+  capability: apply
+  reason: Derive Hölder's inequality for integrals.
 - atom: ana.measure.fubini
   capability: apply
   reason: Integrate the first factor over both variables.

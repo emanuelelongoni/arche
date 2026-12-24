@@ -11,6 +11,8 @@ body: |-
 
   *The argument*
 
+  We use Hölder's inequality for integrals. Let $1<s,s'<\infty$ with $\frac1s+\frac1{s'}=1$, and let $F,G\ge0$ be measurable. Then $\int FG\le\|F\|_s\|G\|_{s'}$. If one of the norms is $0$, then $FG=0$ almost everywhere. If both are positive and one is infinite, there is nothing to show. Otherwise we may divide $F$ and $G$ by their norms, and integrate $FG\le\frac1sF^s+\frac1{s'}G^{s'}$ from [[ana.ineq.young]].
+
   *Step 1.* For almost all $x$
   $$\Bigl(\int K(x,y)|f(y)|\,d\nu(y)\Bigr)^p\le A^{p/p'}u(x)^p\int K(x,y)\,\frac{|f(y)|^p}{w(y)^p}\,d\nu(y).$$
   Write $K|f|=\bigl(K^{1/p'}w\bigr)\cdot\bigl(K^{1/p}\frac{|f|}w\bigr)$. By Hölder's inequality the left side is at most
@@ -28,7 +30,10 @@ proves: ana.interpolation.schur-test
 requires:
 - atom: ana.ineq.holder
   capability: recognise
-  reason: Know Hölder's inequality, which holds in the same form for integrals.
+  reason: Know Hölder's inequality for finite sums.
+- atom: ana.ineq.young
+  capability: apply
+  reason: Derive Hölder's inequality for integrals.
 - atom: ana.measure.fubini
   capability: apply
   reason: Exchange the order of integration.

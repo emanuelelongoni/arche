@@ -2,7 +2,7 @@ id: fld.embeddings.splitting-unique
 kind: statement
 cluster: fld-embeddings
 status: draft
-title: The splitting field is unique, the isomorphism is not
+title: The splitting field is unique, the isomorphism need not be
 gist: Two splitting fields of one polynomial are isomorphic, and the isomorphisms between them form a torsor under
   the automorphisms.
 body: |-
@@ -12,9 +12,9 @@ body: |-
 
   (b) Every embedding $L\to L'$ that extends $\varphi$ is an isomorphism.
 
-  (c) Let $I$ be the set of the isomorphisms $L\to L'$ that extend $\varphi$. The group $\operatorname{Aut}(L/K)$ acts on $I$ by $\sigma\cdot\tau=\tau\circ\sigma^{-1}$, and $I$ is a torsor under this group: for any two $\tau,\tau'\in I$ there is exactly one $\sigma$ with $\tau'=\sigma\cdot\tau$.
+  (c) Let $I$ be the set of the isomorphisms $L\to L'$ that extend $\varphi$. Let $\operatorname{Aut}(L/K)$ be the group of the automorphisms of $L$ that fix each element of $K$. It acts on $I$ by $\sigma\cdot\tau=\tau\circ\sigma^{-1}$, and $I$ is a torsor under this group: $I$ is not empty, and for any two $\tau,\tau'\in I$ there is exactly one $\sigma$ with $\tau'=\sigma\cdot\tau$. (The inverse is needed for the rule $(\sigma_1\sigma_2)\cdot\tau=\sigma_1\cdot(\sigma_2\cdot\tau)$.)
 
-  So one may speak of "the" splitting field of a polynomial. But an identification of two copies is a choice, and there are as many choices as $\operatorname{Aut}(L/K)$ has elements.
+  So one may speak of "the" splitting field of a polynomial. But an identification of two copies is a choice as soon as $\operatorname{Aut}(L/K)$ has more than one element, and there are as many choices as this group has elements.
 source:
   path: docs/commissions/first-words/README.md
   original: true

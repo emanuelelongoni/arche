@@ -4,7 +4,7 @@ cluster: fld-embeddings
 status: draft
 title: Three ways to say normal
 gist: 'An irreducible polynomial has all of its roots in the field or none, the field is a splitting field, and
-  the field has only one possible position in any larger field: for finite extensions this is the same.'
+  the field has only one possible image in any larger field: for finite extensions this is the same.'
 body: |-
   Let $L/K$ be a finite extension of fields. The following are equivalent.
 
@@ -14,9 +14,9 @@ body: |-
 
   (c) For every field $\Omega$ and all embeddings $\sigma,\tau:L\to\Omega$ that agree on $K$, the images $\sigma(L)$ and $\tau(L)$ are the same subfield of $\Omega$.
 
-  Condition (b) is a property of one polynomial, and by (a) it then holds for all irreducible polynomials that have a root in $L$. This is why it is useful.
+  Condition (b) needs only one polynomial. By (a) it follows that every irreducible polynomial over $K$ with a root in $L$ splits over $L$. This is why it is useful. In (c) it is enough to take one extension $\Omega$ of $L$ in which the minimal polynomials of finitely many generators split, as the proof shows.
 
-  For example, every extension of degree $2$ is normal: a quadratic polynomial with one root in $L$ has the other one there too, because their sum is a coefficient. The extension $\mathbb Q(\sqrt[3]2)/\mathbb Q$ is not normal. In $\mathbb C$ it has three positions, $\mathbb Q(\sqrt[3]2)$, $\mathbb Q(\omega\sqrt[3]2)$ and $\mathbb Q(\omega^2\sqrt[3]2)$ with $\omega=e^{2\pi i/3}$.
+  For example, every extension $L/K$ of degree $2$ is normal. Take $a\in L$ with $a\notin K$ and its minimal polynomial $X^2+bX+c$. The other root is $-b-a$, which lies in $L$ too. So $L$ is a splitting field of this polynomial. The extension $\mathbb Q(\sqrt[3]2)/\mathbb Q$ is not normal. In $\mathbb C$ it has three images, $\mathbb Q(\sqrt[3]2)$, $\mathbb Q(\omega\sqrt[3]2)$ and $\mathbb Q(\omega^2\sqrt[3]2)$ with $\omega=e^{2\pi i/3}$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

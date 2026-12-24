@@ -132,7 +132,7 @@ Take $g = (1\,2\,3)$. It carries $Q$ to the subgroup of $(2\,3)(1\,4)$, which is
 
 ## What the parts leave out
 
-Return to $C_6$ and $S_3$. In both, the subgroup of order $3$ is normal, and an element of order $2$ moves it by conjugation. In $C_6$ it moves nothing. In $S_3$ it exchanges the two elements of order $3$. That is all the difference there is.
+Return to $C_6$ and $S_3$. In both, the subgroup of order $3$ is normal, and an element of order $2$ acts on it by conjugation. In $C_6$ it moves nothing. In $S_3$ it exchanges the two elements of order $3$. That is all the difference there is.
 
 In $S_3$ the part at $3$ is normal and the part at $2$ is not, and the action goes one way. In $A_4$ it is the part at $2$ that is normal, and an element of order $3$ turns its three elements of order $2$ round. In $A_5$ [no part is normal][^afive], and then one cannot even say which part acts on which. So the Sylow subgroups are what a group is made of, one prime at a time, and what they leave out is how the primes act on each other. A nilpotent group is one in which they do not.
 

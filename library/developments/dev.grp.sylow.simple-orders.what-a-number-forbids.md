@@ -25,7 +25,7 @@ How many numbers behave like this? Try some.
 
 ::live counts n=20
 
-A prime number never forbids: the group $C_p$ is simple, and it is the only group of its order. A higher power of a prime always does, because the centre of such a group is not trivial. A group with other elements than those of its centre has the centre as a normal subgroup, and an abelian group has too many subgroups.
+A prime number never forbids: the group $C_p$ is simple, and it is the only group of its order. A higher power of a prime always does. The centre of such a group is not trivial. Either it is smaller than the group, and then it is a normal subgroup of the kind we want, or the group is abelian, and then all its subgroups are normal and there are some besides the two trivial ones.
 
 For the numbers that are left, below $60$, the counts usually settle the matter as they did for $20$: [for some prime only $1$ is allowed][^largest]. There are six exceptions,
 
@@ -109,7 +109,7 @@ By showing one. The even permutations of five things form the group $A_5$, with 
 
 $$1, \quad 12, \quad 12, \quad 15, \quad 20$$
 
-elements. A normal subgroup contains the class of $e$ and perhaps some of the others, and its order divides $60$. Try the sums that begin with $1$: they are $13$, $16$, $21$, $25$, $28$, $33$, $36$, $40$, $45$, $48$ and $60$. Of these only $60$ divides $60$. So [$A_5$ is simple][^simple].
+elements. The order of a normal subgroup is a sum of some of these numbers with the $1$ among them, and it divides $60$. Apart from $1$ alone and all five together, no such sum does. So [$A_5$ is simple][^simple].
 :::
 
 [^simple]: See [[grp.permutations.a5-simple]], where there are other proofs.

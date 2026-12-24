@@ -51,7 +51,7 @@ Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prim
 
 ## What follows
 
-A *Sylow $p$-subgroup* of $G$ is a $p$-subgroup that is not contained in a larger one. Write $|G| = p^n m$, where $p$ does not divide $m$. We know that there is a subgroup $P$ of order $p^n$. Now let $H$ be any Sylow $p$-subgroup. It lies in some $gPg^{-1}$. That is again a $p$-subgroup, and $H$ does not lie in a larger one. So $H = gPg^{-1}$.
+A *$p$-subgroup* of $G$ is a subgroup whose order is a power of $p$. A *Sylow $p$-subgroup* is a $p$-subgroup that is not contained in a larger one. Write $|G| = p^n m$, where $p$ does not divide $m$. We know that there is a subgroup $P$ of order $p^n$. Now let $H$ be any Sylow $p$-subgroup. It lies in some $gPg^{-1}$. That is again a $p$-subgroup, and $H$ does not lie in a larger one. So $H = gPg^{-1}$.
 
 :::atom grp.sylow.maximal-has-full-order | The full order
 Every Sylow $p$-subgroup of a group of order $p^n m$, where $p$ does not divide $m$, has order $p^n$.

@@ -126,7 +126,7 @@ This is remarkable. A cyclic group has one such subgroup, because it is so simpl
 
 ## Smaller powers
 
-Did we need $p^n$ to be the full power? If $p^k$ divides $|G|$ with $k < n$, one can translate the subsets of size $p^k$. The number of them is divisible by $p$ now, but not by a higher power of $p$ than one expects, and with some care the argument goes through.
+Did we need $p^n$ to be the full power? If $p^k$ divides $|G|$ with $k < n$, one can translate the subsets of size $p^k$. Now $p$ divides the number of them, but it does so exactly $n - k$ times. So the size of some orbit contains the factor $p$ at most $n - k$ times. That leaves at least $p^k$ for the order of the stabiliser, and the stabiliser of a set with $p^k$ elements cannot be larger.
 
 :::atom grp.sylow.prime-power-subgroups | Every power of a prime
 If a power $p^k$ of a prime divides the order of a finite group, then the group has a subgroup of order $p^k$.

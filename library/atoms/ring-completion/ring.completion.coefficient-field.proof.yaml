@@ -2,24 +2,29 @@ id: ring.completion.coefficient-field.proof
 kind: proof
 cluster: ring-completion
 status: draft
-title: A largest field
-gist: If a largest subfield did not reach every residue class, one more element could be added to it.
+title: A maximal field
+gist: If a subfield that is maximal under inclusion did not reach every residue class, one more element could be
+  added to it.
 body: |-
   *The idea*
 
-  The rational numbers are in $R$. So there are fields in $R$, and we take a largest one. A residue class that it does not reach is either transcendental over it, and then any lift can be added, or it is algebraic, and then Hensel's lemma finds the right lift.
+  The rational numbers are in $R$. So there are fields in $R$, and we take one that is not contained in a larger one. A residue class that it does not reach is either transcendental over it, and then any lift can be added, or it is algebraic, and then Hensel's lemma finds the right lift.
 
   *The argument*
 
-  *Step 1.* There is a subring $K$ of $R$ that is a field and is not contained in a larger such subring. Every nonzero integer has a nonzero class in $R/\mathfrak m$, so it is a unit of $R$. So $R$ contains the field $\mathbb Q$. The union of a chain of fields in $R$ is a field in $R$. So Zorn's lemma gives a largest one.
+  *Step 1.* There is a subring $K$ of $R$ that is a field and is not contained in a larger such subring. Every nonzero integer has a nonzero class in $R/\mathfrak m$, so it is a unit of $R$. So $R$ contains the field $\mathbb Q$. The union of a nonempty chain of fields in $R$ is a field in $R$. So Zorn's lemma gives a field that is maximal under inclusion.
 
   The reduction is injective on $K$, because a nonzero element of $K$ is a unit of $R$. Let $\bar K$ be the image of $K$ in $R/\mathfrak m$.
 
   *Step 2.* Every element of $R/\mathfrak m$ is algebraic over $\bar K$. Suppose that the class of $t\in R$ is transcendental over $\bar K$. Then a nonzero polynomial in $t$ with coefficients in $K$ has a nonzero class, so it is a unit of $R$. So $R$ contains the field of all quotients of such polynomials. It is larger than $K$, a contradiction.
 
-  *Step 3.* Every element $\alpha$ of $R/\mathfrak m$ that is algebraic over $\bar K$ is in $\bar K$. Let $p\in K[X]$ be the monic polynomial whose image is the minimal polynomial of $\alpha$ over $\bar K$. It is irreducible. Because the characteristic is $0$, the root $\alpha$ is simple [[ring.multiple.characteristic-zero]]. By [[ring.completion.hensel]] there is $a\in R$ with $p(a)=0$ and the class $\alpha$. The ring $K[a]$ is a quotient of $K[X]/(p)$, which is a field, so $K[a]$ is a field in $R$. Since $K$ is a largest one, $a\in K$, and $\alpha\in\bar K$.
+  *Step 3.* Every element $\alpha$ of $R/\mathfrak m$ that is algebraic over $\bar K$ is in $\bar K$. Let $p\in K[X]$ be the monic polynomial whose image is the minimal polynomial of $\alpha$ over $\bar K$. It is irreducible. Because the characteristic is $0$, the root $\alpha$ is simple [[ring.multiple.characteristic-zero]]. By [[ring.completion.hensel]] there is $a\in R$ with $p(a)=0$ and the class $\alpha$. The ring $K[a]$ is a quotient of $K[X]/(p)$, which is a field, so $K[a]$ is a field in $R$. Since $K$ is maximal, $a\in K$, and $\alpha\in\bar K$.
 
   *Step 4.* The reduction maps $K$ bijectively to $R/\mathfrak m$. It is injective, and by the second and the third step $\bar K=R/\mathfrak m$. $\blacksquare$
+
+  *Remarks*
+
+  A maximal field need not contain all others, and a coefficient field need not be unique. In $R=\mathbb Q(t)[\![X]\!]$ both $\mathbb Q(t)$ and $\mathbb Q(t+X)$ are coefficient fields. No field in $R$ contains both of them, because it would contain $X$, which is not $0$ and not a unit.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -40,10 +45,12 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: There is a subring $K$ of $R$ that is a field and is not contained in a larger such subring.
-  title: There is a largest subfield
+  title: There is a maximal subfield
 - id: s2
   output: Every element of $R/\mathfrak m$ is algebraic over $\bar K$.
   title: No transcendental class is missing

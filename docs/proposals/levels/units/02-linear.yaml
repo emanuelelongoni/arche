@@ -7,6 +7,7 @@ treatises:
     title: Spaces and maps
     about: What a basis allows one to say, and what it hides.
     inquiries:
+      - id: adding-scaling
       - id: basis
         question: What does a choice of basis let one say, and what does it hide?
         readings:
@@ -73,12 +74,9 @@ treatises:
               - lin.dimension.union
               - grp.linear.rank-nullity
               - grp.linear.range-basis-from-kernel
+              - lin.further.basis-size
             nearby:
               - grp.linear.orthogonal-complement-decomposition
-            missing:
-              - kind: proof
-                what: Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports
-                why: coordinates and s/47 cover the finite case.
       - id: dual
         question: What do the linear measurements of a space know about it?
         readings:
@@ -108,14 +106,8 @@ treatises:
               - lin.maps.dual-kernel
               - mod.free.dual
               - mod.free.dual-sum
-            missing:
-              - kind: statement
-                what: 'Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0
-                  + W^0$, $U^{00} = U$ in finite dimension'
-                why: The reading's main theorem. The library has the kernel of the dual map only.
-              - kind: refuted-claim
-                what: Every infinite-dimensional space is isomorphic to its double dual by evaluation
-                why: The witness (cardinality of the dual) closes the reading.
+              - lin.further.annihilators
+              - lin.further.false-double-dual
   - id: elimination-t
     title: Elimination and rank
     about: One procedure, and what stays the same while it runs.
@@ -305,11 +297,7 @@ treatises:
             role: tangent
             atoms:
               - lin.operator.commutant
-            missing:
-              - kind: statement
-                what: 'Schur''s bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4
-                  \rfloor + 1$'
-                why: The tangent asks for this number.
+              - lin.further.commuting-bound
       - id: exponential
         question: What does it mean to take the exponential of an operator?
         readings:
@@ -321,12 +309,9 @@ treatises:
               - ana.ode.determinant
               - ana.ode.constant-coefficients
               - ana.ode.variation
+              - lin.further.exponential-parts
             nearby:
               - ana.ode.logarithm
-            missing:
-              - kind: statement
-                what: The Jordan–Chevalley parts of an operator and of its exponential correspond
-                why: Joins the exponential to normal forms.
           - id: what-powers-matrix-long-run
             question: What do the powers of a matrix do in the long run?
             role: spine
@@ -502,14 +487,8 @@ treatises:
               - lin.forms.extension
               - lin.forms.reflections-move
               - lin.second.witt
-            missing:
-              - kind: definition
-                what: The Witt ring of a field
-                why: What is left becomes a ring, and the inquiry on fields needs it.
-              - kind: statement
-                what: 'Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of
-                  hyperbolic planes and an anisotropic form, unique up to isometry'
-                why: Cancellation is in the library; the decomposition itself is not stated.
+              - lin.witt.decomposition
+              - lin.witt.ring-laws
       - id: symplectic
         question: How does an alternating form pair off the vectors?
         readings:
@@ -565,15 +544,7 @@ treatises:
               - mod.tensor.hom
               - lin.singular.classify
               - lin.singular.tensor
-            missing:
-              - kind: statement
-                what: A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes
-                  W$ in finite dimension
-                why: tensor/1,2 span and separate; the basis is not stated.
-              - kind: example
-                what: A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$
-                  matrices is at most $7$
-                why: Joins tensors to Strassen's algorithm.
+              - lin.multilinear.tensor-basis
       - id: grassmann
         question: How can a whole subspace be written as one vector?
         readings:
@@ -603,11 +574,7 @@ treatises:
             atoms:
               - grp.symmetric.schur-weyl
               - comb.tableaux.schur
-            missing:
-              - kind: construction
-                what: 'Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions
-                  by semistandard tableaux'
-                why: The bridge uses them without a name.
+              - lin.multilinear.schur-dimension
   - id: order-positivity
     title: Inequalities and positivity
     about: Linear algebra over an ordered field.
@@ -701,13 +668,7 @@ treatises:
             role: spine
             atoms:
               - ana.approx.power-iteration
-            missing:
-              - kind: statement
-                what: 'The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute
-                  values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below
-                  the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep
-                  changing phase'
-                why: The library has the power method only.
+              - lin.further.qr
           - id: how-large-system-solved-by
             question: How is a large system solved by walking downhill?
             role: spine

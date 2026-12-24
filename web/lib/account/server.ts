@@ -56,6 +56,10 @@ export const ready = () =>
         id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(),
         exercise text, source text, remarks json, outcome text, disputed boolean not null default false, used json)`,
       sql()`create index if not exists study_reviews_last on study_reviews (reader, asked)`,
+      // Counts for the daily limit. Neither the pictures nor what was read is kept here.
+      sql()`create table if not exists study_handwriting (
+        id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), used json)`,
+      sql()`create index if not exists study_handwriting_last on study_handwriting (reader, asked)`,
     ])
     .catch((e: unknown) => {
       tables = null;

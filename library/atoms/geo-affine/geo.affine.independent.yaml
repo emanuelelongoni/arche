@@ -1,0 +1,45 @@
+id: geo.affine.independent
+kind: definition
+cluster: geo-affine
+status: draft
+title: Independent points and frames
+gist: Points are independent if none of them is an average of the others, and a frame is a list of as many independent
+  points as the space allows.
+body: |-
+  *Independent points*
+
+  Points $P_0,P_1,\ldots,P_m$ of an affine space over a field $K$ are *independent* if the vectors $P_1-P_0,\ldots,P_m-P_0$ are linearly independent. This does not depend on which point is written first, because it is equivalent to the following symmetric condition:
+
+  If $\lambda_0+\cdots+\lambda_m=0$ and $\lambda_0P_0+\cdots+\lambda_mP_m=0$, then $\lambda_0=\cdots=\lambda_m=0$.
+
+  Here the second sum is a vector, since the numbers add up to $0$. Computed from the origin $P_0$ it is $\lambda_1(P_1-P_0)+\cdots+\lambda_m(P_m-P_0)$. The numbers $\lambda_1,\ldots,\lambda_m$ can be chosen freely, and $\lambda_0$ is then determined. So the two conditions say the same.
+
+  One point is always independent. Two points are independent if they are different, and three different points if they do not lie on one line.
+
+  *Frames*
+
+  A *frame* of an affine space $X$ of finite dimension $n$ is a list $P_0,\ldots,P_n$ of $n+1$ independent points. Then the vectors $P_i-P_0$ with $1\le i\le n$ form a basis of the direction of $X$. Every such space has frames: take any point $P_0$ and a basis $v_1,\ldots,v_n$, and put $P_i=P_0+v_i$. In $K^n$ the *standard frame* consists of $0$ and the vectors $e_1,\ldots,e_n$ of the standard basis.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.average
+  capability: read
+  reason: The symmetric form of the definition uses sums of points whose weights add up to 0.
+- atom: lin.coords.basis
+  capability: read
+  reason: Independence of points is independence of the shifts from one of them.
+- atom: lin.systems.rank
+  capability: read
+  reason: The dimension says how many points a frame has.
+relations:
+- relation: same-idea-as
+  target: lin.coords.basis
+  reason: A frame does for points what a basis does for vectors, and it needs one point more because no zero is
+    given.
+parts:
+- id: independent-points
+  title: Independent points
+- id: frames
+  title: Frames

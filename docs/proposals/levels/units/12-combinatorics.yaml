@@ -6,6 +6,7 @@ treatises:
     title: Counting
     about: Without making a list.
     inquiries:
+      - id: counting-means
       - id: count-first
         question: What can be counted without making a list?
         readings:
@@ -363,10 +364,9 @@ treatises:
               - comb.minors.grid
               - comb.minors.subtrees
               - comb.minors.chordal
-            missing:
-              - kind: statement
-                what: The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal
-                why: logic-termination/3 proves the case of trees; the two trees of the library do not know each other.
+              - comb.wqo.trees
+              - comb.wqo.obstructions
+              - comb.wqo.graph-minors
       - id: planar
         question: When can a graph be drawn without crossings?
         readings:
@@ -407,6 +407,10 @@ treatises:
               - comb.spectra.cheeger
               - comb.spectra.laplace
               - comb.spectra.mixing
+              - comb.expanders.boundary
+              - comb.expanders.zig-zag
+              - comb.expanders.base
+              - comb.expanders.family
           - id: what-electricity-know-about-spanning
             question: What does electricity know about spanning trees?
             role: spine
@@ -415,10 +419,6 @@ treatises:
               - comb.spectra.resistance
               - comb.spectra.tree-eigenvalues
               - comb.graphs.matrix-tree
-            missing:
-              - kind: example
-                what: An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap
-                why: Expanders are used and none is shown.
   - id: extremal-t
     title: How much disorder is possible?
     about: Large structures contain small orderly ones.

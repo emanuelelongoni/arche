@@ -1,0 +1,20 @@
+id: fld.extensions.false-same-polynomial
+kind: refuted-claim
+cluster: fld-extensions
+status: draft
+title: Do two roots of one irreducible polynomial generate the same field?
+gist: The claim confuses fields that are isomorphic with fields that are equal inside a larger one.
+body: Let $L/K$ be an extension of fields. If $a,b\in L$ are algebraic over $K$ and have the same minimal polynomial
+  over $K$, then $K(a)=K(b)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: The claim speaks of two elements with one minimal polynomial.
+relations:
+- relation: illuminates
+  target: fld.extensions.one-element
+  reason: That statement gives an isomorphism between the two fields, which is less than the claim.

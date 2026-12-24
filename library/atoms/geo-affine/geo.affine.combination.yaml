@@ -1,0 +1,26 @@
+id: geo.affine.combination
+kind: statement
+cluster: geo-affine
+status: draft
+title: Which sums of points make sense
+gist: Whether a sum of multiples of points is a point, a shift or neither can be read from the sum of the numbers
+  alone.
+body: |-
+  Let $X$ be an affine space over a field $K$ with the direction $V$, and suppose that $X$ has more than one point. Let $P_1,\ldots,P_n$ be points and $\lambda_1,\ldots,\lambda_n$ elements of $K$ with the sum $s=\lambda_1+\cdots+\lambda_n$, where $n\ge1$. For a point $O$ put
+  $$v(O)=\lambda_1(P_1-O)+\cdots+\lambda_n(P_n-O)\in V,\qquad S(O)=O+v(O)\in X.$$
+
+  (a) The point $S(O)$ is the same for all $O\in X$ if and only if $s=1$.
+
+  (b) The vector $v(O)$ is the same for all $O\in X$ if and only if $s=0$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.space
+  capability: read
+  reason: The points have differences, and only these can be added.
+relations:
+- relation: illuminates
+  target: grp.actions.torsor-difference-laws
+  reason: The change from one origin to another enters through the rule for composing differences.

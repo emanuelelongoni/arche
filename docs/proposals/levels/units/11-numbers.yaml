@@ -221,10 +221,8 @@ treatises:
               - nt.ideals.forms
               - nt.ideals.five
               - geo.lattice.reduced-basis
-            missing:
-              - kind: statement
-                what: 'Gauss''s composition and genus theory: which classes a congruence can separate'
-                why: The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$.
+              - nt.genus.composition
+              - nt.genus.classes
   - id: approximation
     title: Fractions close to numbers
     about: How well can a fraction imitate an irrational number?
@@ -303,10 +301,8 @@ treatises:
             atoms:
               - comb.hypergeometric.apery
               - comb.hypergeometric.finite
-            missing:
-              - kind: statement
-                what: 'Apéry''s theorem: $\zeta(3)$ is irrational'
-                why: The library has the recurrence and the growth of the numbers and not the conclusion.
+              - nt.approx.zeta-three
+              - nt.approx.zeta-three-integrals
       - id: thue
         question: When does good approximation bound the number of solutions?
         readings:
@@ -459,11 +455,9 @@ treatises:
             role: tangent
             atoms:
               - nt.elementary-primes.remainder
-            missing:
-              - kind: statement
-                what: The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2
-                  x)$
-                why: The zeros are named in the reading and nothing links them to the count.
+              - nt.explicit.formula
+              - nt.explicit.riemann-hypothesis
+              - nt.explicit.zeros
       - id: progressions
         question: How are the primes shared among the classes?
         readings:
@@ -678,10 +672,9 @@ treatises:
             atoms:
               - nt.adeles.characters
               - nt.adeles.local-characters
-            missing:
-              - kind: statement
-                what: Tate's functional equation for the zeta function of a number field
-                why: The family's natural summit; self-duality is held.
+              - nt.tate.functional-equation
+              - nt.tate.dedekind
+              - nt.tate.poisson
       - id: padic-analysis
         question: What is analysis when large powers of $p$ are small?
         readings:
@@ -742,10 +735,9 @@ treatises:
               - nt.local-fields.lubin-tate
               - nt.local-fields.lubin-tate-group
               - nt.local-fields.lubin-tate-series
-            missing:
-              - kind: statement
-                what: 'Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions)'
-                why: The question itself.
+              - nt.lcf.reciprocity
+              - nt.lcf.lubin-tate-norms
+              - nt.lcf.existence
   - id: elliptic
     title: Curves and forms
     about: Cubic curves and functions with many symmetries.
@@ -775,18 +767,14 @@ treatises:
               - nt.elliptic.descent
               - nt.elliptic.height
               - nt.elliptic.mordell
-            missing:
-              - kind: example
-                what: 'The rank of three curves computed by descent: $0$, $1$ and $2$'
-                why: The second and third reading prove finiteness and never compute a group.
+              - nt.elliptic.rank
+              - nt.elliptic.eg-three-ranks
           - id: how-many-points-modulo-prime
             question: How many points are there modulo a prime?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Hasse's bound $|\#E(\mathbb{F}_p) - p - 1|\le 2\sqrt p$ for every elliptic curve
-                why: The library counts points for special curves; the general bound is what cryptography and modularity use.
+            atoms:
+              - nt.elliptic.hasse
+              - nt.elliptic.frobenius-degrees
       - id: modular-forms
         question: What do the coefficients of a modular form count?
         readings:
@@ -817,13 +805,10 @@ treatises:
           - id: which-forms-multiplicative
             question: Which forms have multiplicative coefficients?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there
-                  is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the
-                  primes
-                why: nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent.
+            atoms:
+              - nt.modforms.self-adjoint
+              - nt.modforms.eigenforms
+              - nt.modforms.petersson
       - id: partitions-q
         question: What does a product over all powers know?
         readings:

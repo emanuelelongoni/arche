@@ -1,0 +1,17 @@
+id: comb.tally.false-divide
+kind: refuted-claim
+cluster: comb-tally
+status: draft
+title: Can one always divide by the number of orders?
+gist: Dividing the number of words by the number of orders is tempting, also when letters may repeat.
+body: 'Let $n\ge1$ and $k\ge0$. The number of selections with repetition of $k$ elements out of $n$ elements is
+  $\frac{n^k}{k!}$: there are $n^k$ words of length $k$, and each selection belongs to $k!$ words, one for each
+  order of its elements.'
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.words
+  capability: read
+  reason: The claim is about selections with repetition.

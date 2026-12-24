@@ -1,0 +1,52 @@
+id: geo.affine.space
+kind: definition
+cluster: geo-affine
+status: draft
+title: Affine spaces
+gist: An affine space is a set of points on which vectors act as shifts, so that from any point to any other there
+  is exactly one shift.
+body: |-
+  *Points and shifts*
+
+  Let $K$ be a field and $V$ a vector space over $K$. An *affine space* with the *direction* $V$ is a non-empty set $X$ together with a point $P+v$ for every $P\in X$ and every $v\in V$, such that
+
+  (a) $P+0=P$ and $(P+v)+w=P+(v+w)$ for all $P\in X$ and $v,w\in V$;
+
+  (b) for all $P,Q\in X$ there is exactly one $v\in V$ with $P+v=Q$.
+
+  The elements of $X$ are called *points*, those of $V$ *vectors* or *shifts*. The vector $v$ in (b) is written $Q-P$. So $P+(Q-P)=Q$, and $(R-Q)+(Q-P)=R-P$ for any three points. The *dimension* of $X$ is the dimension of $V$.
+
+  In the language of [[grp.actions.torsor]] the set $X$ is a torsor under the additive group of $V$. The word "affine" adds that the differences of points can be multiplied by the elements of $K$.
+
+  *Vectors as points*
+
+  Every vector space $V$ is an affine space with the direction $V$, where $P+v$ is the sum of vectors. In this role the vector $0$ is a point like any other. In particular $K^n$ is an affine space of dimension $n$.
+
+  Conversely, if a point $O$ of $X$ is chosen, then $P\mapsto P-O$ is a bijection $X\to V$. Such a choice is called a choice of an *origin*. Another point $O'$ gives another bijection, and $P-O'=(P-O)-(O'-O)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The shifts can be added and multiplied by numbers, as these laws say.
+- atom: grp.actions.torsor
+  capability: read
+  reason: Without the multiplication by numbers, an affine space is a torsor under the additive group of its vectors.
+- atom: lin.systems.rank
+  capability: read
+  reason: The dimension of an affine space is that of its space of vectors.
+relations:
+- relation: specialises
+  target: grp.actions.torsor
+  reason: The group is the additive group of a vector space, and the numbers of its field act on the differences.
+- relation: generalises
+  target: grp.actions.eg-linear-equation-as-a-torsor
+  reason: There the space consists of the solutions of one equation. Here nothing is said about where the points
+    come from.
+parts:
+- id: points-and-shifts
+  title: Points and shifts
+- id: vectors-as-points
+  title: Vectors as points

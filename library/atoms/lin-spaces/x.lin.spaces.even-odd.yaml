@@ -1,0 +1,31 @@
+id: x.lin.spaces.even-odd
+kind: problem
+cluster: lin-spaces
+status: draft
+title: Even and odd parts of a function
+gist: A symmetry of a set splits the functions on it into two kinds, if the field allows it.
+body: |-
+  Let $K$ be a field, let $X$ be a set, and let $\tau\colon X\to X$ be a map with $\tau(\tau(x))=x$ for all $x$. Call a function $f\colon X\to K$ *even* if $f(\tau(x))=f(x)$ for all $x$, and *odd* if $f(\tau(x))=-f(x)$ for all $x$. Let $E$ and $O$ be the sets of the even and of the odd functions.
+
+  (a) Show that $E$ and $O$ are subspaces of $K^X$.
+
+  (b) Let $1+1\ne0$ in $K$. Show that $K^X=E\oplus O$, and find the two parts of the function $f(x)=\frac1{1-x}$ on the rational numbers other than $1$ and $-1$, with $\tau(x)=-x$.
+
+  (c) Let $1+1=0$ in $K$. What are $E$ and $O$ now? Show that $E+O\ne K^X$ if $\tau$ is not the identity.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.sum
+  capability: read
+  reason: Know when a sum of subspaces is direct.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Add and scale functions value by value.
+exercises:
+- atom: lin.spaces.sum
+  capability: apply
+cue: hinted
+difficulty:
+- idea

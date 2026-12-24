@@ -1,0 +1,28 @@
+id: comb.tally.rules
+kind: statement
+cluster: comb-tally
+status: draft
+title: The rules of sum, part, fibre and product
+gist: Sets are counted in pieces, and equal pieces turn the sum into a product.
+body: |-
+  (a) *Sum.* If $A$ and $B$ are finite sets without a common element, then $A\cup B$ is finite and $|A\cup B|=|A|+|B|$.
+
+  (b) *Part.* If $B$ is a finite set and $A\subseteq B$, then $A$ is finite and $|A|\le|B|$. If $|A|=|B|$, then $A=B$.
+
+  (c) *Fibre.* Let $f:A\to B$ be a map to a finite set, and for $b\in B$ let the fibre $f^{-1}(b)=\{a\in A:f(a)=b\}$ be finite. Then $A$ is finite and
+  $$|A|=\sum_{b\in B}|f^{-1}(b)|.$$
+  The sum has one term for each $b\in B$, and it is $0$ if $B$ is empty. In particular $|A|=k\,|B|$ if every fibre has $k$ elements.
+
+  (d) *Product.* If $A$ and $B$ are finite sets, then the set $A\times B$ of pairs is finite and $|A\times B|=|A|\cdot|B|$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.number
+  capability: read
+  reason: All four rules speak of numbers of elements.
+relations:
+- relation: generalises
+  target: grp.order.uniform-fibres
+  reason: The fibres may have different sizes here, and equal sizes are the special case.

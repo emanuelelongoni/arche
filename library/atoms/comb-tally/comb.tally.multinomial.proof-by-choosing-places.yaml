@@ -1,0 +1,62 @@
+id: comb.tally.multinomial.proof-by-choosing-places
+kind: proof
+cluster: comb-tally
+status: draft
+title: Choose the places of one letter after another
+gist: A word is built by choosing places for each letter, and almost all factorials cancel.
+body: |-
+  *The idea*
+
+  First choose the places for the letter $r$. What is left is a shorter word with fewer letters.
+
+  *The argument*
+
+  *Step 1.* For $r\ge2$ we have $\binom n{k_1,\ldots,k_r}=\binom n{k_r}\binom{n-k_r}{k_1,\ldots,k_{r-1}}$. Send a word to the set of the $k_r$ places of the letter $r$. Every subset with $k_r$ elements occurs, because the other numbers add up to $n-k_r$. The fibre over a subset consists of the ways to fill the other $n-k_r$ places with the letters $1,\ldots,r-1$ in the prescribed numbers. Reading these places from left to right gives a word of length $n-k_r$. So all fibres have $\binom{n-k_r}{k_1,\ldots,k_{r-1}}$ elements.
+
+  *Step 2.* The formula holds. Use induction on $r$. For $r=1$ there is one word, and $\frac{n!}{n!}=1$. For $r\ge2$ the first step and the induction give
+  $$\binom n{k_1,\ldots,k_r}=\frac{n!}{k_r!\,(n-k_r)!}\cdot\frac{(n-k_r)!}{k_1!\cdots k_{r-1}!}=\frac{n!}{k_1!\cdots k_r!}.$$
+  So all factorials $(n-k_r)!$ that arise on the way have cancelled. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.multinomial
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: It counts the ways to choose the places of one letter, as a quotient of factorials.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of ways to fill the other places is the same for every choice of the places of the last letter.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $r\ge2$ we have $\binom n{k_1,\ldots,k_r}=\binom n{k_r}\binom{n-k_r}{k_1,\ldots,k_{r-1}}$.
+  title: Split off the last letter
+- id: s2
+  output: The formula holds.
+  title: The factorials cancel
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers $k_i$ add up to $n$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: The places are chosen letter by letter
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Multinomial.lean
+  declaration: Arche.Lessons.First.W9Counting.Multinomial.formula_by_places
+  scope: 'The same formula for the alphabet with r+1 letters, r ≥ 0, by a different proof: words are mapped to the
+    set of places of the last letter, each fibre is matched with the shorter words read from left to right on the
+    other places, and induction on the number of letters cancels the factorials. The number of subsets of given
+    size and its quotient of factorials are taken from Mathlib. That every subset occurs is not a separate statement;
+    it is not needed for the count by equal fibres.'

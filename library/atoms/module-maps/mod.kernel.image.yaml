@@ -2,8 +2,10 @@ id: mod.kernel.image
 kind: statement
 cluster: module-maps
 status: draft
+title: A linear map through its kernel
+gist: A linear map is a projection, then an isomorphism, then an inclusion.
 body: |-
-  **A linear map through its kernel.** Let $R$ be a ring with $1$, let $f \colon M \to P$ be a linear map of left $R$-modules, and let $K = \ker f$. Let $\pi \colon M \to M/K$ be the projection onto the quotient module and $\iota \colon \operatorname{im} f \to P$ the inclusion.
+  Let $R$ be a ring with $1$, let $f \colon M \to P$ be a linear map of left $R$-modules, and let $K = \ker f$. Let $\pi \colon M \to M/K$ be the projection onto the quotient module and $\iota \colon \operatorname{im} f \to P$ the inclusion.
 
   1. There is exactly one map $\tilde f \colon M/K \to \operatorname{im} f$ with $f = \iota \circ \tilde f \circ \pi$. It is given by $\tilde f(m + K) = f(m)$.
 
@@ -35,9 +37,9 @@ requires:
 relations:
 - relation: specialises
   target: cat.quotients.comparison
-  reason: On the underlying sets this is the decomposition of the function f, since two elements have the same value under
-    f exactly when they lie in the same class modulo K. The linearity of the maps is what is new here.
+  reason: On the underlying sets this is the decomposition of the function f, since two elements have the same value
+    under f exactly when they lie in the same class modulo K. The linearity of the maps is what is new here.
 - relation: same-idea-as
   target: grp.homs.first-isomorphism
-  reason: On the additive groups this is the isomorphism from M/ker f to im f. Here the isomorphism also respects scalars,
-    and the third part of that theorem, on images and quotients, is not treated.
+  reason: On the additive groups this is the isomorphism from M/ker f to im f. Here the isomorphism also respects
+    scalars, and the third part of that theorem, on images and quotients, is not treated.

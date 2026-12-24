@@ -2,6 +2,11 @@ id: fields
 title: Fields
 shape: A tree from ruler and compass to groups of infinite extensions, with division algebras as its last branch.
 treatises:
+  - id: small-fields-large-fields
+    title: Small fields in large ones
+    about: Where the subject begins. A larger field is a space over a smaller one, and it is known by its places in a still larger one.
+    inquiries:
+      - id: seen-from-below
   - id: adjoining
     title: Adjoining numbers
     about: Degrees, roots and what a drawing can reach.
@@ -144,11 +149,8 @@ treatises:
               - fld.choices.square-law
               - fld.choices.roots
               - ring.differentials.separable
-            missing:
-              - kind: statement
-                what: Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted
-                  Lie subalgebras of derivations
-                why: The tangent's question. The library has derivations of fields and no correspondence.
+              - fld.inseparable.derivations
+              - fld.inseparable.jacobson
   - id: correspondence
     title: Fields and groups
     about: 'Reversal: small group, large field.'
@@ -205,11 +207,7 @@ treatises:
               - grp.order.galois-closed-elements-correspond
               - grp.order.galois-closure
               - cat.adjunction.posets
-            missing:
-              - kind: proof
-                what: The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on
-                  which the group acts (Grothendieck's form)
-                why: The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof.
+              - fld.descent.split-algebras
       - id: group-of-equation
         question: What does the group of an equation do to its roots?
         readings:
@@ -285,15 +283,11 @@ treatises:
           - id: what-roots-do-round-loop
             question: What do the roots do when the coefficients go round a loop?
             role: spine
-            atoms: []
-            missing:
-              - kind: refuted-claim
-                what: There is a formula for the roots of a quintic using radicals and also continuous single-valued functions
-                why: Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New
-                  and independent of fields.
-              - kind: proof
-                what: Abel–Ruffini by the monodromy of the coefficients (Arnold)
-                why: See the line before; joins fields to coverings.
+            atoms:
+              - fld.parameter.loops
+              - fld.parameter.false-formula
+              - fld.parameter.no-formula
+              - fld.parameter.abel-ruffini
       - id: kummer
         question: What does a field that contains the roots of unity know about its $n$th roots?
         readings:
@@ -324,11 +318,7 @@ treatises:
               - ring.roots.cyclotomic-prime-power
               - nt.frobenius.quadratic
               - fld.infinite-galois.cyclotomic-tower
-            missing:
-              - kind: proof
-                what: The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised)
-                why: nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are
-                  proved; the last steps are missing.
+              - nt.kronecker-weber.theorem
       - id: inverse-galois
         question: Which finite groups are Galois groups over $\mathbb{Q}$?
         readings:
@@ -340,14 +330,9 @@ treatises:
               - fld.inverse-galois.quaternion
               - fld.inverse-galois.noether
               - fld.galois.abelian-inverse
-            missing:
-              - kind: statement
-                what: Hilbert's irreducibility theorem over $\mathbb{Q}$
-                why: The atlas's question "how can a parameter be given a value without losing the group?" has no atom.
-              - kind: statement
-                what: Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over
-                  $\mathbb{C}(t)$
-                why: Uses the coverings of the topology tree.
+              - fld.parameter.hilbert
+              - fld.parameter.riemann-existence
+              - fld.parameter.complex-groups
   - id: finite-and-infinite
     title: Finite fields and infinite extensions
     about: Where one automorphism generates everything, and what continuity adds.
@@ -520,14 +505,10 @@ treatises:
           - id: which-integrals-have-no-formula
             question: Which integrals have no formula?
             role: tangent
-            atoms: []
-            missing:
-              - kind: statement
-                what: Liouville's theorem on elementary antiderivatives
-                why: The question of an atlas inquiry; no atom.
-              - kind: example
-                what: $e^{-x^2}$ has no elementary antiderivative
-                why: The first use.
+            atoms:
+              - fld.liouville.theorem
+              - fld.liouville.exponential-times-rational
+              - fld.liouville.eg-gaussian
       - id: ordered
         question: When can a field be ordered?
         readings:
@@ -576,13 +557,8 @@ treatises:
               - ring.simple-algebras.brauer
               - ring.simple-algebras.exponent
               - ring.simple-algebras.norm
-            missing:
-              - kind: statement
-                what: The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure
-                why: The library has crossed products and cocycles in different trees; this statement joins them.
-              - kind: statement
-                what: The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$
-                why: Uses unramified extensions, now in the library.
+              - fld.descent.brauer-cohomology
+              - fld.descent.brauer-local
           - id: how-one-built-from-cyclic
             question: How is one built from a cyclic extension?
             role: spine
@@ -605,11 +581,5 @@ treatises:
             atoms:
               - ring.simple-algebras.conic
               - cat.monads.descent
-            missing:
-              - kind: statement
-                what: 'Galois descent for vector spaces: semilinear actions and forms correspond'
-                why: The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side
-                  of it.
-              - kind: statement
-                what: Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms
-                why: The general statement behind quaternions, conics and quadratic forms.
+              - fld.descent.vector-spaces
+              - fld.descent.forms

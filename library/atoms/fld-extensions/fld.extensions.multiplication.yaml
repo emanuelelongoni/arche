@@ -1,0 +1,33 @@
+id: fld.extensions.multiplication
+kind: statement
+cluster: fld-extensions
+status: draft
+title: An element as a matrix
+gist: Multiplication by an element of a finite extension is a matrix over the small field, whose minimal polynomial
+  is that of the element and whose characteristic polynomial is a power of it.
+body: |-
+  Let $L/K$ be an extension of finite degree $n$. For $a\in L$ let $T_a:L\to L$ be the map $T_a(x)=ax$, which is linear over $K$. Fix a basis of $L$ over $K$, and let $M_a$ be the $n$ by $n$ matrix of $T_a$ in this basis. Its columns are the coordinates of the products of $a$ with the basis elements.
+
+  (a) We have $M_{a+b}=M_a+M_b$ and $M_{ab}=M_aM_b$ for $a,b\in L$, the matrix $M_c$ is $cI$ for $c\in K$, and $M_a=0$ only for $a=0$. So $a\mapsto M_a$ is an isomorphism from $L$ to a ring of $n$ by $n$ matrices over $K$.
+
+  (b) The minimal polynomial of the matrix $M_a$ is the minimal polynomial $m$ of $a$ over $K$.
+
+  (c) The characteristic polynomial of $M_a$ is $m^{\,n/d}$, where $d$ is the degree of $m$.
+
+  For $L=\mathbb C$, $K=\mathbb R$ and the basis $1,i$ the matrix of $p+qi$ is
+  $$\begin{pmatrix}p&-q\\q&p\end{pmatrix}.$$
+  Its characteristic polynomial is $X^2-2pX+p^2+q^2$. For $q\ne0$ this is the minimal polynomial of $p+qi$. For $q=0$ it is $(X-p)^2$, the square of the minimal polynomial.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The minimal and the characteristic polynomial of a matrix are compared with those of the element.
+- atom: fld.choices.generator
+  capability: read
+  reason: $m$ is the minimal polynomial of $a$ over $K$.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: $n$ is the degree of $L$ over $K$.

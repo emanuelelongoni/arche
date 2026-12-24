@@ -1,0 +1,29 @@
+id: fld.infinite-galois.group
+kind: definition
+cluster: fld-infinite-galois
+status: draft
+title: Galois extensions of any degree and the Krull topology
+gist: For an infinite extension the group of automorphisms carries a topology in which automorphisms are close if
+  they agree on many elements.
+body: |-
+  An extension $L/K$ of fields is called *Galois* if every element of $L$ is algebraic and separable over $K$ and its minimal polynomial over $K$ splits into linear factors over $L$. The degree $[L:K]$ may be infinite. For finite extensions this is the usual notion by [[fld.galois.equivalent]]. The group $\operatorname{Gal}(L/K)=\operatorname{Aut}(L/K)$ is the *Galois group*.
+
+  A field $E$ with $K\subseteq E\subseteq L$ is called an *intermediate field*. If $L/K$ is Galois, then $L/E$ is Galois too, because the minimal polynomial over $E$ divides the one over $K$. We write $\operatorname{Gal}(L/E)$ for the subgroup of all $\sigma\in\operatorname{Gal}(L/K)$ that fix every element of $E$.
+
+  In the *Krull topology* a set $U\subseteq\operatorname{Gal}(L/K)$ is open if for every $\sigma\in U$ there is an intermediate field $E$ of finite degree over $K$ with $\sigma\operatorname{Gal}(L/E)\subseteq U$. The set $\sigma\operatorname{Gal}(L/E)$ consists of all automorphisms that agree with $\sigma$ on $E$.
+
+  If $[L:K]$ is finite, one can take $E=L$, and the topology is discrete.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know the automorphisms over a base field and separable elements.
+- atom: top.groups.definition
+  capability: read
+  reason: Know what a topological group is.
+- atom: fld.galois.equivalent
+  capability: read
+  reason: Compare with the equivalent forms of the definition for finite extensions.

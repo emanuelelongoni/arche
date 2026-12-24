@@ -1,0 +1,23 @@
+id: nt.thue.two-approximations
+kind: statement
+cluster: nt-thue
+status: draft
+title: Two very good approximations cannot be far apart
+gist: If one fraction with a large denominator is very close to an algebraic number, it limits the denominators
+  of all others.
+body: |-
+  Let $\alpha$ be a real number that is a zero of an irreducible polynomial of degree $d\ge2$ with integer coefficients and the leading coefficient $1$. Let $\kappa>\frac d2+1$. Call an integer $q\ge1$ *good* if there is an integer $p$ with
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{q^\kappa}.$$
+  There are a number $Q$ and a function $R$ from the integers $q\ge Q$ to the real numbers such that the following holds: if $q_1$ and $q_2$ are good and $q_1\ge Q$, then $q_2<R(q_1)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Know the weaker inequality of Liouville.
+relations:
+- relation: contrasts-with
+  target: nt.approx.liouville
+  reason: There one fraction alone gives a contradiction. Here two are needed.

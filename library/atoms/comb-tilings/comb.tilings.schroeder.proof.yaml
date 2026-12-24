@@ -27,3 +27,11 @@ steps:
 - id: s1
   output: For $k\ge1$ there are as many paths with a level step on the axis as without one.
   title: A bijection
+lean:
+  path: lean/Arche/Lessons/Tilings/Schroeder.lean
+  declaration: Arche.Lessons.Tilings.Schroeder.certificate
+  scope: Paths are the words in U, D, F of width 2k that end at height 0 and have no beginning of negative height;
+    r_k and s_k are the cardinalities of the sets of these words, all of them and those without a level step on
+    the axis. Proved are r_0 = s_0 = 1 and r_k = 2 s_k for k >= 1, by the two bijections (A,B) -> AFB (last level
+    step on the axis) and (A,B) -> UADB (first return). The start (a,0) is dropped, since translation does not change
+    the word.

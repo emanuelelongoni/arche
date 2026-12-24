@@ -1,0 +1,29 @@
+id: grp.hyperbolic.dehn
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Dehn's algorithm
+gist: In a hyperbolic group a word with the value e can be shortened by looking only at pieces of bounded length.
+body: |-
+  Let $G$ be a group with a finite generating set $S$ whose word metric is $\delta$-hyperbolic. A *word* is a finite sequence of elements of $S$ and their inverses, and its *value* is the product in $G$. Let $K=2\lfloor2\delta\rfloor+2$.
+
+  (a) Every nonempty word with the value $e$ contains a subword $u$ of length at most $K$ for which there is a shorter word $v$ with the same value.
+
+  (b) Let $R$ be the finite set of the words $uv^{-1}$ where $u$ has a length of at most $K$, $v$ is shorter, and both have the same value. Then $G$ has the presentation with the generators $S$ and the relators $R$. In the free group on $S$ every word of length $n$ with the value $e$ is a product of at most $n$ conjugates of elements of $R$.
+
+  (c) There is a program that decides for every word whether its value is $e$. It makes at most $n$ replacements for a word of length $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know what it means that a word metric is hyperbolic.
+- atom: grp.free.presentation
+  capability: read
+  reason: Know presentations of groups.
+relations:
+- relation: contrasts-with
+  target: grp.geometric.word-problem
+  reason: There finite quotients decide the word problem, without a bound for the time.

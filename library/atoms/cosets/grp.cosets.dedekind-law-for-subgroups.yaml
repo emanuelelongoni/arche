@@ -3,6 +3,12 @@ kind: statement
 cluster: cosets
 status: draft
 body: If H, K and L are subgroups of G and H ≤ L, then H(K ∩ L) = HK ∩ L and (K ∩ L)H = KH ∩ L.
+lean:
+  path: lean/Arche/Lessons/Cosets/DedekindLaw.lean
+  declaration: Arche.Lessons.Cosets.DedekindLaw.dedekindByChasingAnElement
+  scope: This takes subgroups H, K and L of an arbitrary group and assumes H ≤ L. It states both Dedekind identities
+    as equalities of pointwise set products and intersections, using the underlying set of a subgroup meet for K
+    ∩ L.
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 118

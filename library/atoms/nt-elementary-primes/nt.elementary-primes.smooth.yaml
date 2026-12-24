@@ -1,0 +1,24 @@
+id: nt.elementary-primes.smooth
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: Numbers with only small prime factors
+gist: The share of the numbers up to x without a prime factor above a fixed root of x tends to a value given by
+  Dickman's function.
+body: |-
+  For real $x,y\ge1$ let $\Psi(x,y)$ be the number of positive integers $n\le x$ all of whose prime factors are at most $y$. *Dickman's function* $\rho$ is given for $0\le u\le2$ by
+  $$\rho(u)=1\quad(0\le u\le1),\qquad\rho(u)=1-\ln u\quad(1\le u\le2).$$
+
+  There is a number $C$ such that for all $x\ge2$ and all $u$ with $0<u\le2$
+  $$\Bigl|\Psi\bigl(x,x^{1/u}\bigr)-\rho(u)\,x\Bigr|\le\frac{Cx}{\ln x}.$$
+  In particular $\frac1x\Psi(x,x^{1/u})\to\rho(u)$ for $x\to\infty$.
+
+  For $u=2$ the limit is $1-\ln2=0.306\ldots$. So about $31$ percent of the numbers up to $x$ have no prime factor greater than $\sqrt x$, if $x$ is large. For $u>2$ the limit exists as well and is given by a more complicated function, which is not treated here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.mertens
+  capability: read
+  reason: Know the sum of the reciprocals of the primes.

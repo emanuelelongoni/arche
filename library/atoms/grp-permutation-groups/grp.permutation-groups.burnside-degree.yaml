@@ -1,0 +1,23 @@
+id: grp.permutation-groups.burnside-degree
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Transitive groups of prime degree
+gist: A transitive group on a prime number of points is 2-transitive, or it consists of maps ax+b over the field
+  with p elements.
+body: |-
+  (Burnside) Let $p$ be a prime, let $X$ be a set with $p$ elements, and let $G\le\operatorname{Sym}(X)$ be transitive. Suppose that $G$ is not $2$-transitive. Then there are a bijection from $X$ to $\mathbb F_p$ and a subgroup $D$ of $\mathbb F_p^\times$ with $D\ne\mathbb F_p^\times$ such that $G$ becomes the group of all maps
+  $$x\mapsto ax+b\qquad(a\in D,\ b\in\mathbb F_p).$$
+
+  So in this case $|G|=pd$ for a divisor $d<p-1$ of $p-1$, every element of $G$ except $1$ fixes at most one point, and the translations form a normal subgroup with a cyclic quotient. In particular $G$ is solvable.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.orbitals
+  capability: read
+  reason: Know orbitals.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know 2-transitive actions.

@@ -8,6 +8,7 @@ import "./globals.css";
 import "./reading.css";
 import "./study.css";
 import { Study } from "../components/study/Study";
+import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
 const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--loaded-mono" });
@@ -15,6 +16,7 @@ const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--load
 export const metadata: Metadata = {
   title: { default: "Archē", template: "%s · Archē" },
   description: "An open mathematical library for long-term study.",
+  ...(SEARCH_ENGINES_MAY_LIST ? {} : { robots: { index: false } }),
 };
 export const viewport: Viewport = { themeColor: "#FAFCF7" };
 

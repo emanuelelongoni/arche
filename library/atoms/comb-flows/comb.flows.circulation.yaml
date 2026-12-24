@@ -1,0 +1,22 @@
+id: comb.flows.circulation
+kind: statement
+cluster: comb-flows
+status: draft
+title: Circulations with lower bounds
+gist: A flow without source and sink that obeys lower and upper bounds exists unless some set of points must take
+  in more than it can give away.
+body: |-
+  (Hoffman) Let $V$ be a finite set, and let $l$ and $c$ be real functions on $V\times V$ with $l(x,y)\le c(x,y)$ for all $x,y$. A *circulation* is a function $f$ on $V\times V$ with $l\le f\le c$ and $\partial f(x)=0$ for all $x\in V$.
+
+  (a) There is a circulation if and only if for every $S\subseteq V$
+  $$l(V\setminus S,S)\le c(S,V\setminus S).$$
+
+  (b) If there is a circulation and all values of $l$ and $c$ are integers, there is a circulation whose values are integers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.network
+  capability: read
+  reason: Know the balance of a function at a point and sums between two sets.

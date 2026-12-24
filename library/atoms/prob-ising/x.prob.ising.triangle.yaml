@@ -1,0 +1,28 @@
+id: x.prob.ising.triangle
+kind: problem
+cluster: prob-ising
+status: draft
+title: Three spins that want to differ
+gist: On a triangle not all three pairs of neighbours can have opposite spins.
+body: |-
+  Let $V$ have three points $1,2,3$, let $J_{12}=J_{23}=J_{13}=-K$ with $K>0$, and let there be no fields.
+
+  (a) Compute $\langle\sigma_1\sigma_2\rangle$.
+
+  (b) Decide for each of the two inequalities $\langle\sigma^A\rangle\ge0$ and $\langle\sigma^A\sigma^B\rangle\ge\langle\sigma^A\rangle\langle\sigma^B\rangle$ whether it holds here for all $A,B$.
+
+  (c) What happens for $K\to\infty$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.griffiths
+  capability: read
+  reason: Know the two inequalities that are tested here.
+exercises:
+- atom: prob.ising.model
+  capability: apply
+cue: named
+difficulty:
+- idea

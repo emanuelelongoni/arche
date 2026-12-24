@@ -1,0 +1,101 @@
+id: nt.continued-fractions.markov.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Three kinds of tails
+gist: Large digits are good, a two before a one is good enough, and a tail of twos is the border case.
+body: |-
+  *The idea*
+
+  By the formula for the error, we need $\alpha_{k+1}+\beta_k>\sqrt8=2.828\ldots$ for infinitely many $k$. A digit $3$ gives this at once. For digits $1$ and $2$ one looks at the neighbours.
+
+  *The argument*
+
+  Put $\lambda_k=\alpha_{k+1}+\beta_k$. By (a) of [[nt.continued-fractions.error]] the convergent $\frac{p_k}{q_k}$ satisfies the inequality in (a) exactly if $\lambda_k>\sqrt8$.
+
+  *Step 1.* If $a_k\ge3$ for infinitely many $k$, then $\lambda_k>\sqrt8$ for infinitely many $k$. For $a_{k+1}\ge3$ we have $\lambda_k>a_{k+1}\ge3>\sqrt8$.
+
+  *Step 2.* If $a_k\le2$ from some place on, and both $1$ and $2$ occur infinitely often, then $\lambda_k>\sqrt8$ for infinitely many $k$. A $2$ is followed directly by a $1$ infinitely often. Let $a_{k+1}=2$ and $a_{k+2}=1$ with $k\ge3$ so large that $a_k\le2$. Then $\alpha_{k+2}<2$, so $\alpha_{k+1}=2+\frac1{\alpha_{k+2}}>2+\frac12$. By (b) of [[nt.continued-fractions.error]] we have $\frac1{\beta_k}=a_k+\beta_{k-1}<3$, so $\beta_k>\frac13$. Therefore
+  $$\lambda_k>2+\frac12+\frac13=\frac{17}6>\sqrt8,$$
+  since $\frac{289}{36}>8$.
+
+  *Step 3.* If $a_k=2$ from some place on, then $\lambda_k>\sqrt8$ for infinitely many $k$. For large $k$ the number $\alpha_{k+1}$ has only partial quotients $2$. So it is the number $\sqrt2+1$, since $\sqrt2+1=2+\frac1{\sqrt2+1}$ and by [[nt.continued-fractions.every-sequence]] the partial quotients determine the number. The condition $\lambda_k>\sqrt8$ says $\beta_k>\sqrt2-1$. We have $\beta_{k+1}=\frac1{2+\beta_k}$ and $\sqrt2-1=\frac1{2+(\sqrt2-1)}$. So if $\beta_k<\sqrt2-1$, then $\beta_{k+1}>\sqrt2-1$. Equality is impossible, because $\beta_k$ is rational. So at least one of any two consecutive large $k$ has the property.
+
+  *Step 4.* Part (a) holds. One of the three cases must occur. If only finitely many $a_k$ are at least $3$, then all are $1$ or $2$ from some place on. By assumption $2$ occurs infinitely often, and $1$ occurs infinitely often or not. In every case there are infinitely many convergents as claimed.
+
+  *Step 5.* Part (b) holds. For a pair as in (b) write $p=q\sqrt2+\frac\theta q$ with $|\theta|<\frac1c$. The integer $p^2-2q^2$ is not $0$, so
+  $$1\le|p-q\sqrt2|\,|p+q\sqrt2|=\Bigl|\frac\theta q\Bigr|\cdot\Bigl|2\sqrt2\,q+\frac\theta q\Bigr|\le\frac{\sqrt8}c+\frac1{c^2q^2}.$$
+  Since $\frac{\sqrt8}c<1$, this bounds $q$, and for each $q$ there are only finitely many $p$. $\blacksquare$
+
+  *Remarks*
+
+  For an irrational number $\alpha$ let $\|q\alpha\|$ be the distance of $q\alpha$ from the nearest integer, and let $M(\alpha)=\limsup_{q\to\infty}\frac1{q\|q\alpha\|}$, which may be $\infty$. For $0<c<M(\alpha)$ there are infinitely many fractions with $\bigl|\alpha-\frac pq\bigr|<\frac1{cq^2}$, and for $c>M(\alpha)$ only finitely many. The smallest values of $M(\alpha)$ are $\sqrt5$, $\sqrt8$ and $\frac{\sqrt{221}}5$. By a theorem of Markov the values below $3$ are exactly the numbers $\sqrt{9-\frac4{z^2}}$, where $z$ runs through the numbers that occur in the solutions of [[nt.diophantine.markov]]. For $z=1,2,5$ these are the three values above. The cited atom describes only the solutions of the equation. The theorem on the values is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.markov
+requires:
+- atom: nt.continued-fractions.markov
+  capability: read
+  reason: Know the condition on the partial quotients.
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: Show $\alpha_{k+1}+\beta_k>\sqrt8$ for infinitely many $k$.
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: Recognise the number whose digits are all $2$.
+relations:
+- relation: illuminates
+  target: nt.diophantine.markov
+  reason: The remark names the constants that belong to the numbers in the solutions of the equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $a_k\ge3$ for infinitely many $k$, then $\lambda_k>\sqrt8$ for infinitely many $k$.
+  title: Large digits
+- id: s2
+  output: If $a_k\le2$ from some place on, and both $1$ and $2$ occur infinitely often, then $\lambda_k>\sqrt8$
+    for infinitely many $k$.
+  title: Twos and ones
+- id: s3
+  output: If $a_k=2$ from some place on, then $\lambda_k>\sqrt8$ for infinitely many $k$.
+  title: Only twos
+- id: s4
+  output: Part (a) holds.
+  title: Part (a) holds
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The square root of two allows no more
+hypotheses:
+- hypothesis: $a_k\ge2$ for infinitely many $k$.
+  used_in:
+  - s4
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $c>\sqrt8$ in (b).
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Markov.lean
+  declaration: Arche.Lessons.ContinuedFractions.Markov.markov
+  scope: '(a) For every irrational number with a_k ≥ 2 for infinitely many k the set of fractions with the constant
+    √8 is infinite; (b) for √2 and every real c > √8 the set of pairs is finite; and, from the consequence stated
+    after (b), that √8 is possible for every irrational number whose partial quotients are not all 1 from some place
+    on. The proof follows the five steps: digits at least 3, a 2 directly before a 1, a tail of twos with α_{k+1}
+    = √2+1 by the certified uniqueness of the digits, the three cases, and the nonzero integer p²-2q² (the helper
+    Pairs.lean with A = 0, B = 2). Not formalised: the counterexample in the statement to the version for three
+    successive convergents, and the remark on Markov''s further constants.'

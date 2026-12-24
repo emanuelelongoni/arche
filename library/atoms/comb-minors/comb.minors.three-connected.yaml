@@ -1,0 +1,21 @@
+id: comb.minors.three-connected
+kind: statement
+cluster: comb-minors
+status: draft
+title: A contraction that does no harm
+gist: Every graph that two vertices cannot cut has an edge that can be contracted so that this remains true, if
+  it has at least five vertices.
+body: |-
+  A set $X$ of vertices *separates* a graph if the graph without the vertices of $X$ has at least two components. A graph is *$3$-connected* if it has at least $4$ vertices and no set with at most $2$ vertices separates it. The empty set is included, so the graph is connected. A graph with $4$ vertices is $3$-connected exactly if any two of its vertices are neighbours.
+
+  (Tutte) Every $3$-connected graph $G$ with at least $5$ vertices has an edge $e$ for which $G/e$ is $3$-connected.
+
+  So every $3$-connected graph can be contracted, one edge after another, to the graph $K_4$ with $4$ vertices in which any two are neighbours, and all graphs on the way are $3$-connected.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know the contraction of an edge.

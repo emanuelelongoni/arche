@@ -1,32 +1,14 @@
-import Mathlib
+import Arche.Lessons.Additive.IncrementPartition
+
+/-! Step 4 of nt.additive.increment.proof and the increment lemma. Steps 1 and 2 are in
+IncrementFourier.lean, step 3 is in IncrementPartition.lean. -/
 
 open Finset
 namespace Arche.Lessons.Additive.Increment
 
 noncomputable section
 
-/-- nt.additive.increment.proof, step 1, the Cauchy–Schwarz estimate after
-permuting the factors to put the chosen transform first. -/
-theorem spectral {ι : Type} (s : Finset ι) (a b c : ι → ℂ) (M B : ℝ)
-    (hm : 0 ≤ M) (ha : ∀ i ∈ s, ‖a i‖ ≤ M)
-    (hb : ∑ i ∈ s, ‖b i‖^2 ≤ B) (hc : ∑ i ∈ s, ‖c i‖^2 ≤ B) :
-    ‖∑ i ∈ s, a i * b i * c i‖ ≤ M * B := by
-  have bp : 0 ≤ B := le_trans (by positivity) hb
-  calc
-    _ ≤ ∑ i ∈ s, ‖a i * b i * c i‖ := norm_sum_le _ _
-    _ ≤ M * ∑ i ∈ s, ‖b i‖ * ‖c i‖ := by
-      rw [mul_sum]
-      refine sum_le_sum fun i hi => ?_
-      rw [norm_mul, norm_mul, mul_assoc]
-      exact mul_le_mul_of_nonneg_right (ha i hi) (by positivity)
-    _ ≤ M * B := by
-      apply mul_le_mul_of_nonneg_left _ hm
-      refine (Real.sum_mul_le_sqrt_mul_sqrt s (fun i => ‖b i‖) (fun i => ‖c i‖)).trans ?_
-      exact (mul_le_mul (Real.sqrt_le_sqrt hb) (Real.sqrt_le_sqrt hc)
-        (by positivity) (by positivity)).trans_eq (Real.mul_self_sqrt bp)
-
-def balance (A : Finset ℕ) (δ : ℝ) (x : ℕ) : ℝ :=
-  (if x ∈ A then 1 else 0) - δ
+open IncrementFourier IncrementPartition
 
 private lemma mass (A P : Finset ℕ) (δ : ℝ) :
     ∑ x ∈ P, balance A δ x = ((A ∩ P).card : ℝ) - δ * P.card := by
@@ -95,15 +77,6 @@ theorem denser (A I : Finset ℕ) (S : Finset (Finset ℕ))
   rw [mass] at hf
   exact ⟨P,hP,by linarith⟩
 
-/-- nt.additive.increment.proof, step 2, the numerical deduction from
-the seven error terms and the diagonal count. -/
-theorem coefficient (N δ M : ℝ) (hn : 0 < N) (hd : 0 < δ)
-    (large : 4 / δ^3 ≤ N) (count : δ^3 * N^2 / 2 ≤ N + 7*N*M) :
-    δ^3 / 28 * N ≤ M := by
-  have h := (div_le_iff₀ (by positivity : 0 < δ^3)).mp large
-  apply le_of_mul_le_mul_left _ hn
-  linarith [mul_le_mul_of_nonneg_right h hn.le]
-
 /-- nt.additive.increment.proof, final rounding of the progression length.
 The threshold works uniformly for actual densities at least δ. -/
 theorem lengthBound (δ : ℝ) (hd : 0 < δ) :
@@ -130,6 +103,68 @@ theorem lengthBound (δ : ℝ) (hd : 0 < δ) :
   linarith [mul_lt_mul_of_pos_left q (by positivity : 0 < δ^3),
     mul_lt_mul_of_pos_left Real.pi_lt_d4 (by positivity : 0 < L+1),
     pow_pos hd 3]
+
+/-- nt.additive.increment.proof. There is `N₀`, depending only on `δ`, such that for `N ≥ N₀`
+every `A ⊆ {1, …, N}` with at least `δN` elements and without `x, x+d, x+2d`, `d ≥ 1`, has
+density at least `δ + δ³/112` on a progression of length at least `(δ³/800) √N`. -/
+theorem increment (δ : ℝ) (hd : 0 < δ) (_hu : δ ≤ 1) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ A ⊆ Icc 1 N, δ * N ≤ A.card →
+      (¬ ∃ x d : ℕ, 1 ≤ d ∧ x ∈ A ∧ x+d ∈ A ∧ x+2*d ∈ A) →
+      ∃ a q l : ℕ, 1 ≤ q ∧ prog a q l ⊆ Icc 1 N ∧ δ^3 / 800 * Real.sqrt N ≤ l ∧
+        (δ + δ^3 / 112) * l ≤ ((A ∩ prog a q l).card : ℝ) := by
+  obtain ⟨N₁, h₁⟩ := lengthBound δ hd
+  obtain ⟨N₂, h₂⟩ := exists_nat_gt (4 / δ^3)
+  refine ⟨max 1 (max N₁ N₂), fun N hN A sub dense free => ?_⟩
+  have one : 1 ≤ N := (le_max_left _ _).trans hN
+  have hN₁ : N₁ ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
+  have hN₂ : (N₂:ℝ) ≤ N := by
+    exact_mod_cast (le_max_right N₁ N₂).trans ((le_max_right _ _).trans hN)
+  have Np : (0:ℝ) < N := by exact_mod_cast one
+  -- the exact density `t = |A|/N`
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, t = A.card / N := ⟨_, rfl⟩
+  have card : (A.card : ℝ) = t * N := by rw [ht]; field_simp
+  have dt : δ ≤ t := by rwa [ht, le_div_iff₀ Np]
+  have tp := hd.trans_le dt
+  have t1 : t ≤ 1 := by
+    rw [ht, div_le_one Np]
+    have := card_le_card sub
+    rw [Nat.card_Icc] at this
+    exact_mod_cast this
+  have cube : δ^3 ≤ t^3 := pow_le_pow_left₀ hd.le dt 3
+  have big : 4 / t^3 ≤ N :=
+    (div_le_div_of_nonneg_left (by norm_num) (by positivity) cube).trans (h₂.le.trans hN₂)
+  obtain ⟨k, corr⟩ := large N one A sub t tp t1 big free
+  have len := h₁ N hN₁ t dt
+  set Q := ⌊Real.sqrt N⌋₊ with hQ
+  set L := ⌊t^3 / 28 * (Q:ℝ) / (8 * Real.pi)⌋₊ with hL
+  have Lpos : 1 ≤ L := by
+    have : (0:ℝ) < L := lt_of_lt_of_le (by positivity) len
+    exact_mod_cast this
+  have η1 : t^3 / 28 ≤ 1 := by
+    have : t^3 ≤ 1 := pow_le_one₀ tp.le t1
+    linarith
+  obtain ⟨S, dis, cover, form⟩ := slowWaves N k (t^3/28) (by positivity) η1 Q L hQ hL Lpos
+  have hs : S.Nonempty := by
+    rw [← ne_empty_iff_nonempty]
+    rintro rfl
+    have : (1:ℕ) ∈ Icc 1 N := mem_Icc.mpr ⟨le_rfl, one⟩
+    rw [← cover] at this
+    simp at this
+  obtain ⟨P, hP, gain⟩ := denser A (Icc 1 N) S hs dis cover sub t (t^3/28) tp.le t1
+    (by positivity) (by rw [card, Nat.card_Icc]; simp) (wave N k)
+    (fun P hP => by
+      obtain ⟨a, q, l, hq, hl, _, e, slow⟩ := form P hP
+      refine ⟨?_, wave N k a, norm_wave N k a, slow⟩
+      rw [← card_pos, e, card_prog a q l hq]
+      omega)
+    (by rw [Nat.card_Icc]; simpa [hat] using corr)
+  obtain ⟨a, q, l, hq, hl, _, rfl, _⟩ := form P hP
+  refine ⟨a, q, l, hq, ?_, len.trans (by exact_mod_cast hl), ?_⟩
+  · rw [← cover]
+    exact subset_biUnion_of_mem (fun P => P) hP
+  · rw [card_prog a q l hq] at gain
+    refine le_trans (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg l)) gain
+    linarith
 
 end
 

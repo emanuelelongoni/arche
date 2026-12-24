@@ -1,0 +1,59 @@
+id: nt.elementary-primes.mangoldt-sums.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: Factorise the factorial
+gist: Every prime power up to x is counted by the number of its multiples up to x.
+body: |-
+  *The idea*
+
+  The sum of $\ln n$ for $n\le x$ is easy to estimate. Because of $\ln=\Lambda*\mathbf 1$ it is also a sum over prime powers.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $x<2$ we have $\psi(x)=0$. Let $x\ge2$. Each of the $\pi(x)$ primes up to $x$ contributes at most $\ln x$ to $\psi(x)$. So $\psi(x)\le\pi(x)\ln x\le5x$ by [[nt.functions.chebyshev-order]].
+
+  *Step 2.* Part (b) holds. From $\ln=\Lambda*\mathbf 1$ we get
+  $$\sum_{m\le x}\ln m=\sum_{nd\le x}\Lambda(d)=\sum_{n\le x}\psi\Bigl(\frac xn\Bigr).$$
+  Let $T$ be this number, let $N=\lfloor x\rfloor$ and $f(t)=t\ln t-t$. The function $\ln$ increases, so $\int_1^N\ln t\,dt\le T\le\int_1^N\ln t\,dt+\ln N$, that is, $f(N)+1\le T\le f(N)+1+\ln N$. As $f'=\ln$, we have $0\le f(x)-f(N)\le\ln x$. So $f(x)-\ln x\le T\le f(x)+1+\ln x$.
+
+  *Step 3.* Part (c) holds. The integer $d$ has $\lfloor\frac xd\rfloor$ multiples up to $x$. So $T=\sum_{d\le x}\Lambda(d)\lfloor\frac xd\rfloor$. Let $S=\sum_{d\le x}\frac{\Lambda(d)}d$. Then $xS-\psi(x)\le T\le xS$. We use the second step, the first step, and $\frac{1+\ln x}x\le1$. This gives $S\ge\frac Tx\ge\ln x-1-\frac{\ln x}x\ge\ln x-2$ and
+  $$S\le\frac{T+\psi(x)}x\le\ln x-1+\frac{1+\ln x}x+5\le\ln x+5.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.mangoldt-sums
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: apply
+  reason: Write the logarithm as a sum over divisors.
+- atom: nt.functions.chebyshev-order
+  capability: apply
+  reason: Bound the number of primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The size of the weighted count
+- id: s2
+  output: Part (b) holds.
+  title: The sum of the logarithms
+- id: s3
+  output: Part (c) holds.
+  title: The weighted reciprocals
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/MangoldtSums.lean
+  declaration: Arche.Lessons.ElementaryPrimes.MangoldtSums.mangoldtSums
+  scope: 'All three parts for every real x ≥ 1 with the constants of the text, with Mathlib''s Λ and ψ. The proof
+    follows the prose: ψ(x) ≤ π(x) ln x (a Mathlib lemma) with the certified bound for π(x), the rearrangement of
+    ln = Λ*1, the comparison of the sum of the logarithms with the integral, and the removal of the floors.'

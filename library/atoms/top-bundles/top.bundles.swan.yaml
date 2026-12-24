@@ -1,0 +1,26 @@
+id: top.bundles.swan
+kind: statement
+cluster: top-bundles
+status: draft
+title: Swan's theorem
+gist: Vector bundles over a compact Hausdorff space are the same as finitely generated projective modules over the
+  ring of continuous functions.
+body: |-
+  Let $X$ be a compact Hausdorff space, and let $C(X)$ be the ring of the continuous functions $X\to K$. The sections of a vector bundle $E$ over $X$ form a module $\Gamma(E)$ over $C(X)$.
+
+  (a) $\Gamma(E)$ is a finitely generated projective module.
+
+  (b) For vector bundles $E$ and $F$ over $X$ and every $C(X)$-linear map $\Phi:\Gamma(E)\to\Gamma(F)$ there is exactly one bundle map $\varphi:E\to F$ with $\Phi(s)=\varphi\circ s$ for all $s\in\Gamma(E)$. So $E\cong F$ if and only if $\Gamma(E)$ and $\Gamma(F)$ are isomorphic modules.
+
+  (c) Every finitely generated projective module over $C(X)$ is isomorphic to $\Gamma(E)$ for some vector bundle $E$ over $X$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.projections
+  capability: read
+  reason: Know the bundle of a family of projections.
+- atom: mod.exact.projective
+  capability: read
+  reason: Know projective modules.

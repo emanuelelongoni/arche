@@ -1,0 +1,28 @@
+id: grp.root-systems.cartan-matrix
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: The Cartan matrix determines the root system
+gist: The integers attached to pairs of simple roots contain all the information, except for the scale of each irreducible
+  part.
+body: |-
+  Let $\Phi$ be a root system with the simple roots $\alpha_1,\ldots,\alpha_r$. The matrix with the entries $a_{ij}=n(\alpha_i,\alpha_j)$ is called its *Cartan matrix*.
+
+  (a) Up to a permutation of the numbers $1,\ldots,r$ the Cartan matrix does not depend on the choice of the positive roots.
+
+  (b) Let $\Phi'$ be a root system in $E'$ with simple roots $\alpha_1',\ldots,\alpha_r'$ and the same Cartan matrix. Then the linear map $\varphi:E\to E'$ with $\varphi(\alpha_i)=\alpha'_i$ is an isomorphism from $\Phi$ to $\Phi'$.
+
+  (c) If in (b) $\Phi$ is irreducible, there is $c>0$ with $(\varphi x,\varphi y)=c\,(x,y)$ for all $x,y\in E$.
+
+  Without irreducibility (c) fails: the systems $\{\pm e_1,\pm e_2\}$ and $\{\pm e_1,\pm2e_2\}$ have the same Cartan matrix, twice the identity matrix.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.simple
+  capability: read
+  reason: Know simple roots.
+- atom: grp.root-systems.system
+  capability: read
+  reason: Know isomorphisms of root systems.

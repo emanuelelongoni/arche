@@ -1,0 +1,69 @@
+id: geo.conics.confocal.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Squares that split into a sum
+gist: The square of the distance from the centre is a function of u plus a function of v, and the scalar product
+  is symmetric.
+body: |-
+  *The idea*
+
+  To compare two distances, expand the squares $|X-X'|^2=|X|^2+|X'|^2-2\langle X,X'\rangle$. When $v$ and $v'$ are exchanged, neither the sum of the first two terms nor the last term changes.
+
+  *The argument*
+
+  *Step 1.* The curves with fixed $u>0$ and the curves with fixed $v$, not a multiple of $\frac\pi2$, have the equations of the statement and the foci $(\pm c,0)$. The equations follow from $\cos^2v+\sin^2v=1$ and $\cosh^2u-\sinh^2u=1$. Every point of the ellipse occurs, because every pair of real numbers with the sum of squares $1$ is $(\cos v,\sin v)$ for some $v$. For the ellipse $c^2\cosh^2u-c^2\sinh^2u=c^2$, and for the hyperbola $c^2\cos^2v+c^2\sin^2v=c^2$. So [[geo.conics.focal]] gives the foci $(\pm c,0)$.
+
+  *Step 2.* The vectors $\frac{\partial P}{\partial u}$ and $\frac{\partial P}{\partial v}$ are orthogonal. They are $c(\sinh u\cos v,\ \cosh u\sin v)$ and $c(-\cosh u\sin v,\ \sinh u\cos v)$. Their scalar product is $0$. Both have the length $c\sqrt{\sinh^2u+\sin^2v}$, which is not $0$ for $u\ne0$. So they are tangent vectors of the two curves through the point, and the curves meet at right angles.
+
+  *Step 3.* We have $|P(u,v)|^2=c^2(\cosh^2u+\cos^2v-1)$. Indeed
+  $$\cosh^2u\cos^2v+\sinh^2u\sin^2v=\cosh^2u\cos^2v+(\cosh^2u-1)(1-\cos^2v)=\cosh^2u+\cos^2v-1.$$
+
+  *Step 4.* The distances in (b) are equal. By the third step $|P(u,v)|^2+|P(u',v')|^2$ and $|P(u,v')|^2+|P(u',v)|^2$ are the same sum. The scalar product
+  $$\langle P(u,v),P(u',v')\rangle=c^2(\cosh u\cosh u'\cos v\cos v'+\sinh u\sinh u'\sin v\sin v')$$
+  does not change when $v$ and $v'$ are exchanged. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.confocal
+requires:
+- atom: geo.conics.confocal
+  capability: read
+  reason: Know the coordinates $u$ and $v$.
+- atom: geo.conics.focal
+  capability: apply
+  reason: Read the foci from the half axes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The curves with fixed $u>0$ and the curves with fixed $v$, not a multiple of $\frac\pi2$, have the equations
+    of the statement and the foci $(\pm c,0)$.
+  title: The curves and their foci
+- id: s2
+  output: The vectors $\frac{\partial P}{\partial u}$ and $\frac{\partial P}{\partial v}$ are orthogonal.
+  title: Right angles
+- id: s3
+  output: We have $|P(u,v)|^2=c^2(\cosh^2u+\cos^2v-1)$.
+  title: The squares of the lengths
+- id: s4
+  output: The distances in (b) are equal.
+  title: The diagonals
+  after:
+  - s3
+hypotheses:
+- hypothesis: c > 0
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Conics/Confocal.lean
+  declaration: Arche.Lessons.Conics.Confocal.confocal
+  scope: 'For c > 0: the points with fixed u > 0 are the whole ellipse, those with fixed v lie on the hyperbola,
+    both have the foci (c,0) and (-c,0) by Focal.lean, the two partial derivatives are orthogonal, and the diagonals
+    are equal for all real u, u'', v, v''. The four steps of the prose are followed. This includes that every point
+    of the ellipse is reached and that both derivatives are different from 0 for u different from 0. The angle between
+    the curves is formalised only by these tangent vectors.'

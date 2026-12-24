@@ -1,0 +1,26 @@
+id: geo.tropical.determinant
+kind: statement
+cluster: geo-tropical
+status: draft
+title: The tropical determinant
+gist: The cheapest assignment of rows to columns has a dual description by prices, and it bounds the valuation of
+  a determinant.
+body: |-
+  Let $n\ge1$, and let $M=(a_{ij})$ be a matrix of real numbers with $n$ rows and $n$ columns. Its *tropical determinant* is
+  $$\operatorname{tdet}M=\bigoplus_\sigma a_{1\sigma(1)}\odot\cdots\odot a_{n\sigma(n)}=\min_\sigma\sum_{i=1}^na_{i\sigma(i)},$$
+  where $\sigma$ runs through all permutations of $\{1,\ldots,n\}$. If $a_{ij}$ is the cost of giving the task $j$ to the worker $i$, this is the least total cost.
+
+  (a) $\operatorname{tdet}M$ is the largest value of $\sum_iy_i+\sum_jz_j$ for real numbers $y_i,z_j$ with $y_i+z_j\le a_{ij}$ for all $i,j$. This largest value is attained.
+
+  (b) Let $v$ be a valuation of a field $K$ with values in $\mathbb R\cup\{\infty\}$, and let $B=(b_{ij})$ be a matrix over $K$ with $v(b_{ij})=a_{ij}$ for all $i,j$. Then $v(\det B)\ge\operatorname{tdet}M$, with equality if the minimum is attained for only one $\sigma$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.semiring
+  capability: read
+  reason: Know the two tropical operations.
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Know valuations.

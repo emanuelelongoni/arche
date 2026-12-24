@@ -25,6 +25,18 @@ requires:
 - atom: grp.cosets.factorisation-reverses
   capability: apply
   reason: Gives A_5 = CA from A_5 = AC.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: A_5 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Gives the order of A_5 as 60.
 parts:
 - id: factors
   title: The factors

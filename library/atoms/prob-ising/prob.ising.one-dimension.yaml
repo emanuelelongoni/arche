@@ -1,0 +1,32 @@
+id: prob.ising.one-dimension
+kind: statement
+cluster: prob-ising
+status: draft
+title: No phase transition on a line
+gist: A two by two matrix describes the whole chain, and its largest eigenvalue depends analytically on temperature
+  and field.
+body: |-
+  Let $K$ and $h$ be real numbers. For $n\ge3$ consider the points $1,\ldots,n$ in a circle, with the coupling $K$ between neighbours, no other couplings, and the field $h$ at each point. Let $Z_n$ be its partition function, and let
+  $$\lambda_\pm=e^K\cosh h\pm R,\qquad R=\sqrt{e^{2K}\sinh^2h+e^{-2K}}.$$
+
+  (a) $Z_n=\lambda_+^n+\lambda_-^n$ and $|\lambda_-|<\lambda_+$. So $\frac1n\log Z_n\to\log\lambda_+$, and the limit is a real analytic function of $(K,h)$ on all of $\mathbb R^2$.
+
+  (b) For $n\to\infty$ the mean spin satisfies
+  $$\langle\sigma_1\rangle\to\frac{\sinh h}{\sqrt{\sinh^2h+e^{-4K}}}.$$
+  This is a continuous function of $h$ with the value $0$ at $h=0$, for each $K$.
+
+  (c) Let $h=0$ and $t=\tanh K$. For $1\le i<j\le n$ and $k=j-i$
+  $$\langle\sigma_i\sigma_j\rangle=\frac{t^k+t^{n-k}}{1+t^n},$$
+  which tends to $t^k$ for fixed $k$ and $n\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know the Ising model on a finite graph and its averages.
+relations:
+- relation: contrasts-with
+  target: prob.ising.peierls
+  reason: In the plane the spins keep a common direction at low temperatures.

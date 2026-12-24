@@ -1,0 +1,81 @@
+id: top.circle-maps.distortion.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: Intervals that do not overlap
+gist: The logarithm of the product is a sum of changes over intervals between points of one orbit, and at a closest
+  return these intervals do not overlap.
+body: |-
+  *The idea*
+
+  The derivative of $F^q$ at $x$ is a product over $q$ points of the orbit, and so is the derivative of $F^q$ at $F^{-q}(x)$. Compare the factors in pairs.
+
+  *The argument*
+
+  *Step 1.* We have
+  $$\log\bigl((F^q)'(x)\cdot(F^{-q})'(x)\bigr)=\sum_{k=0}^{q-1}\bigl(\log F'(F^k(x))-\log F'(F^{k-q}(x))\bigr).$$
+  By the chain rule $(F^q)'(x)=\prod_{k=0}^{q-1}F'(F^k(x))$. The derivative of the inverse map is $(F^{-q})'(x)=\frac1{(F^q)'(y)}$ with $y=F^{-q}(x)$, and $(F^q)'(y)=\prod_{k=0}^{q-1}F'(F^{k-q}(x))$.
+
+  *Step 2.* For $0\le k<q$ let $K_k$ be the closed interval with the ends $F^k(x)$ and $F^{k-q}(x)+p$. If $(k,m)\ne(j,l)$, then $K_k+m$ and $K_j+l$ have no common inner points. By the first step in [[top.circle-maps.semiconjugacy.proof]] the map $F^n(x)+m\mapsto n\alpha+m$ is increasing. It maps the ends of $K_k+m$ to $k\alpha+m$ and $(k-q)\alpha+p+m$. The interval between these two numbers has the length $\delta=|q\alpha-p|$, and $k\alpha+m$ is its right end for all $k,m$ or its left end for all $k,m$. If two of the intervals $K_k+m$ and $K_j+l$ had common inner points, so would the two intervals of the numbers, because this depends only on the order of the four ends. Then $|(k-j)\alpha+m-l|<\delta$. For $k=j$ this gives $m=l$, since $\delta<1$. For $k\ne j$ it contradicts the choice of $q$, because $|k-j|<q$.
+
+  *Step 3.* The bound holds. Let $c$ be the left end of $K_0$. The intervals $K_0+1$ and $K_0$ do not overlap. So we can move each $K_k$ by an integer into $[c,c+1]$, and there they do not overlap either. The function $\log F'$ has period $1$, so its sum of changes over intervals in $[c,c+1]$ that do not overlap is at most $V$, as for $[0,1]$. Hence the sum in the first step lies between $-V$ and $V$.
+
+  *Step 4.* There are infinitely many $q$ as required. Let $\delta_q$ be the distance from $q\alpha$ to the nearest integer. It is positive and less than $\frac12$, and by [[nt.approx.kronecker]] the numbers $\delta_1,\delta_2,\ldots$ come arbitrarily close to $0$. So infinitely often $\delta_q$ is smaller than all numbers before it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.distortion
+requires:
+- atom: top.circle-maps.semiconjugacy.proof
+  capability: apply
+  reason: Compare the order of an orbit with the order of the multiples of the rotation number.
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: Know that the multiples of the rotation number come close to integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\log\bigl((F^q)'(x)\cdot(F^{-q})'(x)\bigr)=\sum_{k=0}^{q-1}\bigl(\log F'(F^k(x))-\log F'(F^{k-q}(x))\bigr)$.
+  title: The product as a sum of differences
+- id: s2
+  output: 'For $0\le k<q$ let $K_k$ be the closed interval with the ends $F^k(x)$ and $F^{k-q}(x)+p$; if
+    $(k,m)\ne(j,l)$, then $K_k+m$ and $K_j+l$ have no common inner points.'
+  title: The intervals do not overlap
+- id: s3
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There are infinitely many $q$ as required.
+  title: Infinitely many closest returns
+hypotheses:
+- hypothesis: F has a continuous positive derivative
+  used_in:
+  - s1
+- hypothesis: the rotation number is irrational
+  used_in:
+  - s2
+  - s4
+- hypothesis: no smaller multiple of the rotation number is so close to an integer
+  used_in:
+  - s2
+- hypothesis: the variation of the logarithm of the derivative is finite
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Distortion.lean
+  declaration: Arche.Lessons.CircleMaps.Distortion.distortion
+  scope: 'For a lift F of class C¹ with F'' > 0 and irrational rotation number α, and any V that bounds the sums
+    of changes of log F'' over subdivisions of [0,1]: both bounds for (F^q)''(x)·(F^(-q))''(x) at every x, for all
+    q ≥ 1 and p with |qα-p| smaller than 1/2 and than all |jα-m| with 1 ≤ j < q; and the set of such q is infinite.
+    As in the prose: the chain rule and the derivative of the inverse give the sum of differences, the order of
+    the orbit shows that the intervals between F^k(x) and F^(k-q)(x)+p with their integer translates do not overlap,
+    they are moved into [c,c+1], where the variation of a function of period 1 is that on [0,1], and Kronecker''s
+    theorem gives infinitely many record values of the distance from qα to the integers.'

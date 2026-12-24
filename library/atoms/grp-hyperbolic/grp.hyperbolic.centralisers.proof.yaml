@@ -1,0 +1,74 @@
+id: grp.hyperbolic.centralisers.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: A line that is moved to itself
+gist: An element that commutes with g moves the line of the powers of g to a line with ends at a bounded distance,
+  so to a line nearby.
+body: |-
+  *The idea*
+
+  If two long geodesics have their ends at a distance of at most $c$, then in the middle their distance is bounded by a number that does not depend on $c$.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic.
+
+  *Step 1.* $E(g)$ is a subgroup of $G$ that contains the centraliser of $g$. It contains the centraliser, and so $e$, with $i=j=1$. If $xg^ix^{-1}=g^j$, then $x^{-1}g^jx=g^i$. If also $yg^ky^{-1}=g^l$, then $yx\,g^{ik}\,(yx)^{-1}=yg^{jk}y^{-1}=g^{jl}$. Here $ik$ and $jl$ are not $0$.
+
+  *Step 2.* There is a number $\varrho$ such that each $x\in E(g)$ is $g^kb$ with an integer $k$ and $|b|\le\varrho$; so the powers of $g$ have at most $b(\varrho)$ cosets in $E(g)$. By [[grp.hyperbolic.infinite-order]] the sequence $g^{-n},\ldots,g^{-1},e,g,\ldots,g^n$ is a $(\lambda,c)$-quasi-geodesic with constants that do not depend on $n$, since $d(g^i,g^j)=|g^{j-i}|$. Let $R$ be the number of [[grp.hyperbolic.quasi-geodesics]] for them, and $\varrho=2R+6\delta+1$. Let $x\in E(g)$ with $xg^ix^{-1}=g^j$. We may assume $i>0$, since $xg^{-i}x^{-1}=g^{-j}$. Let $m\ge1$. A geodesic from $g^{-im}$ to $g^{im}$ has a point $p$ with $|p|\le R$. The point $z=xp$ satisfies $d(z,x)\le R$ and lies on a geodesic from $xg^{-im}=g^{-jm}x$ to $xg^{im}=g^{jm}x$. The distances of these ends from $g^{-jm}$ and $g^{jm}$ are $|x|$. Their distances from $z$ are at least $|g^{im}|-R$. For large $m$ this is greater than $|x|+2\delta$. So part (c) of [[grp.hyperbolic.chains]] with $e=0$ gives $(g^{-jm}|g^{jm})_z\le2\delta$. By part (a) there, a geodesic from $g^{-jm}$ to $g^{jm}$ has a point at a distance of at most $6\delta+1$ from $z$. If $j<0$, run through this geodesic backwards; it is one from $g^{-|j|m}$ to $g^{|j|m}$. So this point has a distance of at most $R$ from some $g^k$. So $|g^{-k}x|=d(g^k,x)\le R+6\delta+1+R=\varrho$.
+
+  *Step 3.* $G$ has no subgroup that is isomorphic to $\mathbb Z^2$. In such a subgroup $U$ let $g$ belong to $(1,0)$. It has infinite order, and $U$ is contained in the centraliser of $g$. By the second step the powers of $g$ would have finite index in $U$. But the elements that belong to $(0,k)$, $k\in\mathbb Z$, lie in different cosets. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.centralisers
+requires:
+- atom: grp.hyperbolic.infinite-order
+  capability: apply
+  reason: The powers of g are a quasi-geodesic.
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: apply
+  reason: They stay near geodesics.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Geodesics with near ends are near each other in the middle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E(g)$ is a subgroup of $G$ that contains the centraliser of $g$.
+  title: A subgroup
+- id: s2
+  output: There is a number $\varrho$ such that each $x\in E(g)$ is $g^kb$ with an integer $k$ and $|b|\le\varrho$;
+    so the powers of $g$ have at most $b(\varrho)$ cosets in $E(g)$.
+  title: Finite index
+  after:
+  - s1
+- id: s3
+  output: $G$ has no subgroup that is isomorphic to $\mathbb Z^2$.
+  title: No free abelian subgroup of rank two
+  after:
+  - s2
+hypotheses:
+- hypothesis: $g$ has infinite order
+  used_in:
+  - s2
+  note: For $g=e$ the centraliser is $G$.
+- hypothesis: $G$ is hyperbolic
+  used_in:
+  - s2
+  note: In $\mathbb Z^2$ all elements commute.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Centralisers.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Centralisers.certificate
+  scope: Parts (a) and (b) for every group with a finite generating family whose word metric is δ-hyperbolic. E(g)
+    is constructed as a subgroup with the stated elements; it contains the powers of g with finite index and the
+    centraliser of g, in which the powers have finite index too. The route is that of the text, with the point z
+    = xp on the translated geodesic and the radius 2R+6δ+1; the case of a negative exponent j, where the two ends
+    change places, is included. The bound of the index by the size of the ball is replaced by the statement that
+    every coset meets a finite ball.

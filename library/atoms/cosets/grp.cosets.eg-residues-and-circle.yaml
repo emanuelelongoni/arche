@@ -40,19 +40,22 @@ parts:
 requires:
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Cosets are added through representatives, and two numbers name one coset exactly when they differ
-    by an integer.
+  reason: Cosets are added through representatives, and two numbers name one coset exactly when they differ by an integer.
 - atom: grp.cosets.order-in-quotient
   capability: apply
-  reason: The order of $x + \mathbb{Z}$ is the least $k \ge 1$ with $kx \in \mathbb{Z}$, or infinite if there
-    is none; it is found for $1/2$, $\sqrt{2}$ and $a/b$.
+  reason: The order of $x + \mathbb{Z}$ is the least $k \ge 1$ with $kx \in \mathbb{Z}$, or infinite if there is none; it is found for $1/2$, $\sqrt{2}$ and $a/b$.
 - atom: grp.cosets.abelian-all-normal
   capability: apply
-  reason: The groups $\mathbb{Z}$, $\mathbb{R}$ and $\mathbb{Q}$ are abelian, so the subgroups $n\mathbb{Z}$
-    and $\mathbb{Z}$ are normal with nothing to check.
+  reason: The groups $\mathbb{Z}$, $\mathbb{R}$ and $\mathbb{Q}$ are abelian, so the subgroups $n\mathbb{Z}$ and $\mathbb{Z}$ are normal with nothing to check.
 - atom: grp.cosets.quotient-of-cyclic
   capability: read
   reason: It is cited for the fact that $\mathbb{Z}/n\mathbb{Z}$ is cyclic of order $n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example computes orders of cosets.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Q is called torsion-free and Q/Z periodic.
 relations:
 - relation: illuminates
   target: grp.zoo.q-and-q-mod-z

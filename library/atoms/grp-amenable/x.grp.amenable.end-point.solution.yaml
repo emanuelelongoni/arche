@@ -16,12 +16,19 @@ body: |-
 
   *Remarks*
 
-  A paradox would give two copies of the interval, and this is excluded by [[grp.amenable.solvable]].
+  A paradox would give two copies of the interval. By (c) of [[grp.amenable.solvable]] $[0,1)$ is not paradoxical, even if reflections are allowed. As $[0,1]\sim[0,1)$, $[0,1]$ is not paradoxical by (c) of [[grp.amenable.equidecomposable]].
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
 solves: x.grp.amenable.end-point
+requires:
+- atom: grp.amenable.equidecomposable
+  capability: apply
+  reason: A paradox would pass from one interval to the other.
+- atom: grp.amenable.solvable
+  capability: apply
+  reason: The half-open interval has no paradox.
 parts:
 - id: answer
   title: The answer
@@ -33,3 +40,11 @@ steps:
 - id: s1
   output: There is a piecewise motion from $[0,1]$ onto $[0,1)$ with three pieces.
   title: The motion
+lean:
+  path: lean/Arche/Lessons/Amenable/EndPoint.lean
+  declaration: Arche.Lessons.Amenable.EndPoint.endPoint
+  scope: 'The interval [0,1] is cut into three pieces that translations move onto [0,1), and both sets have length
+    one. The motion is that of the prose for the irrational number sqrt 2 - 1: the point 1 goes to the first point
+    of the sequence, each point of the sequence to the next, and the others stay, with the translations by alpha
+    - 1, alpha and 0. The remark that the line has no paradox is quoted from grp.amenable.solvable and is not formalised
+    here.'

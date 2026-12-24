@@ -1,0 +1,23 @@
+id: geo.inversion.coaxal
+kind: statement
+cluster: geo-inversion
+status: draft
+title: Pencils of circles
+gist: Two circles span a pencil, and an inversion turns it into lines through a point, parallel lines or concentric
+  circles.
+body: |-
+  Let $K_1\ne K_2$ be generalised circles, let $v_1,v_2$ be oriented circles with $K_{v_i}=K_i$, and put $g=\langle v_1,v_2\rangle$. The number $|g|$ does not depend on the choice of the orientations.
+
+  (a) The number of common points of $K_1$ and $K_2$ in $\hat{\mathbb C}$ is $2$ if $|g|<1$, it is $1$ if $|g|=1$, and it is $0$ if $|g|>1$.
+
+  (b) There is a map $J$, which is the identity or an inversion in a circle, such that $J(K_1)$ and $J(K_2)$ are two lines that cross in $\mathbb C$ if $|g|<1$, two parallel lines if $|g|=1$, and two circles with the same centre if $|g|>1$.
+
+  (c) The *pencil* of $K_1$ and $K_2$ is the set of all $K_u$ where $u$ is an oriented circle in the plane $P=\mathbb Rv_1+\mathbb Rv_2$ of $E$. Let $z\in\hat{\mathbb C}$ be a point that is not on both circles. Then $z$ lies on exactly one member of the pencil, or $p(z)\in P$ and $z$ lies on none. Points of the second kind are the *limiting points*. There are two of them if $|g|>1$, and none if $|g|\le1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.oriented
+  capability: read
+  reason: Describe circles by vectors.

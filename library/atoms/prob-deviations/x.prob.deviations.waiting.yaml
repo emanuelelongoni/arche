@@ -1,0 +1,27 @@
+id: x.prob.deviations.waiting
+kind: problem
+cluster: prob-deviations
+status: draft
+title: Long and short waiting times
+gist: Compare how likely it is that a mean of waiting times is too large and that it is too small by the same amount.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent waiting times with the density $e^{-x}$ for $x>0$. So $E(X_i)=1$ and $\operatorname{Var}(X_i)=1$. Let $M_n=\frac{X_1+\cdots+X_n}n$ and $0<u<1$.
+
+  (a) Find $\lim\frac1n\ln P(M_n\ge1+u)$ and $\lim\frac1n\ln P(M_n\le1-u)$.
+
+  (b) Which of the two events is more likely for large $n$?
+
+  (c) Compare both rates with the rate $\frac{u^2}2$ that normal variables with the same mean and variance have.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+exercises:
+- atom: prob.deviations.cramer
+  capability: apply
+- atom: prob.deviations.rate
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- length

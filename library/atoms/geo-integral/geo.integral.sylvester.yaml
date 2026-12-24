@@ -1,0 +1,25 @@
+id: geo.integral.sylvester
+kind: statement
+cluster: geo-integral
+status: draft
+title: Four random points
+gist: The probability that one of four random points lies in the triangle of the others is one third in a triangle
+  and smaller in a disc.
+body: |-
+  Let $K\subseteq\mathbb R^2$ be compact and convex with interior points. Choose four points of $K$ independently and uniformly. Let $p(K)$ be the probability that one of them lies in the triangle formed by the other three. For the line through two of the points let $F$ be the area of the part of $K$ on one of its sides, divided by $A(K)$. The value of $F(1-F)$ does not depend on the choice of the side.
+
+  (a) We have $p(K)=12\,E\bigl(F(1-F)\bigr)-2$.
+
+  (b) If $K$ is a triangle, then $p(K)=\frac13$.
+
+  (c) If $K$ is a disc, then $p(K)=\dfrac{35}{12\pi^2}=0.2955\ldots$
+
+  So four random points form a convex quadrilateral with the probability $\frac23$ in a triangle and with the probability $0.7044\ldots$ in a disc.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.santalo
+  capability: read
+  reason: Know the distribution of the line through two random points.

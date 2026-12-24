@@ -12,7 +12,7 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-private theorem leftAndRightNormalCosets (N : Subgroup G) [nNormal : N.Normal] (g : G) :
+theorem leftAndRightNormalCosets (N : Subgroup G) [nNormal : N.Normal] (g : G) :
     g • (N : Set G) = op g • (N : Set G) := by
   ext x
   constructor
@@ -26,7 +26,7 @@ private theorem leftAndRightNormalCosets (N : Subgroup G) [nNormal : N.Normal] (
       simpa only [inv_inv] using nNormal.conj_mem n hn g⁻¹
     exact Set.mem_smul_set.mpr ⟨g⁻¹ * n * g, stays, by change g * (g⁻¹ * n * g) = n * g; group⟩
 
-private theorem productUnionLeftCosets (H K : Subgroup G) :
+theorem productUnionLeftCosets (H K : Subgroup G) :
     (H : Set G) * (K : Set G) = ⋃ h ∈ (H : Set G), h • (K : Set G) := by
   ext x
   simp only [Set.mem_iUnion, Set.mem_mul]
@@ -37,7 +37,7 @@ private theorem productUnionLeftCosets (H K : Subgroup G) :
     obtain ⟨k, hk, eq⟩ := Set.mem_smul_set.mp mem
     exact ⟨h, hh, k, hk, eq⟩
 
-private theorem productUnionRightCosets (H K : Subgroup G) :
+theorem productUnionRightCosets (H K : Subgroup G) :
     (K : Set G) * (H : Set G) = ⋃ h ∈ (H : Set G), op h • (K : Set G) := by
   ext x
   simp only [Set.mem_iUnion, Set.mem_mul]
@@ -393,9 +393,9 @@ section
 open Subgroup Finset
 open scoped Pointwise
 
-private def ncConj {G : Type*} [Group G] (g x : G) : G := g * x * g⁻¹
+def ncConj {G : Type*} [Group G] (g x : G) : G := g * x * g⁻¹
 
-private def ncCarrierSubgroup {G : Type*} [Group G] [DecidableEq G] (S : Finset G)
+def ncCarrierSubgroup {G : Type*} [Group G] [DecidableEq G] (S : Finset G)
     (one : 1 ∈ S) (step : ∀ x ∈ S, ∀ y ∈ S, x * y⁻¹ ∈ S) : Subgroup G :=
   Subgroup.ofDiv S ⟨1, one⟩ (fun x hx y hy => step x hx y hy)
 
@@ -424,18 +424,18 @@ private theorem ncCarrierAbelian {G : Type*} [Group G] (H : Subgroup G) (S : Fin
   rw [commute _ (hS g) _ (hS x), mul_inv_cancel_right]
   exact hx
 
-private abbrev NC4 := DihedralGroup 4
-private def ncR : NC4 := .r 1
-private def ncS : NC4 := .sr 0
-private def ncD4K : Finset NC4 := {1, ncS}
+abbrev NC4 := DihedralGroup 4
+def ncR : NC4 := .r 1
+def ncS : NC4 := .sr 0
+def ncD4K : Finset NC4 := {1, ncS}
 private def ncD4K' : Finset NC4 := {1, ncR ^ 2 * ncS}
 private def ncD4Z : Finset NC4 := {1, ncR ^ 2}
-private def ncD4R : Finset NC4 := {1, ncR, ncR ^ 2, ncR ^ 3}
-private def ncD4V : Finset NC4 := {1, ncR ^ 2, ncS, ncR ^ 2 * ncS}
-private def ncD4V' : Finset NC4 := {1, ncR ^ 2, ncR * ncS, ncR ^ 3 * ncS}
-private def ncD4Reflection : Subgroup NC4 := ncCarrierSubgroup ncD4K (by decide) (by decide)
-private def ncD4Middle : Subgroup NC4 := ncCarrierSubgroup ncD4V (by decide) (by decide)
-private def ncD4Rotation : Subgroup NC4 := ncCarrierSubgroup ncD4R (by decide) (by decide)
+def ncD4R : Finset NC4 := {1, ncR, ncR ^ 2, ncR ^ 3}
+def ncD4V : Finset NC4 := {1, ncR ^ 2, ncS, ncR ^ 2 * ncS}
+def ncD4V' : Finset NC4 := {1, ncR ^ 2, ncR * ncS, ncR ^ 3 * ncS}
+def ncD4Reflection : Subgroup NC4 := ncCarrierSubgroup ncD4K (by decide) (by decide)
+def ncD4Middle : Subgroup NC4 := ncCarrierSubgroup ncD4V (by decide) (by decide)
+def ncD4Rotation : Subgroup NC4 := ncCarrierSubgroup ncD4R (by decide) (by decide)
 
 -- The labels, the two distinct diagonal reflection subgroups, and the conjugating identity.
 theorem normalCalculusSquareRelabelling :
@@ -717,24 +717,24 @@ section
 open Subgroup Finset
 open scoped Pointwise
 
-private structure NCAff8 where
+structure NCAff8 where
   shift : ZMod 8
   scaled : Bool
   deriving DecidableEq
 
-private def ncAff8Pair : NCAff8 ≃ (ZMod 8 × Bool) where
+def ncAff8Pair : NCAff8 ≃ (ZMod 8 × Bool) where
   toFun x := (x.shift, x.scaled)
   invFun x := ⟨x.1, x.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-private instance : Fintype NCAff8 := Fintype.ofEquiv _ ncAff8Pair.symm
+instance : Fintype NCAff8 := Fintype.ofEquiv _ ncAff8Pair.symm
 
-private def ncScale : Bool → ZMod 8
+def ncScale : Bool → ZMod 8
   | false => 1
   | true => 5
 
-private instance : Group NCAff8 where
+instance : Group NCAff8 where
   one := ⟨0, false⟩
   mul x y := ⟨x.shift + ncScale x.scaled * y.shift, x.scaled.xor y.scaled⟩
   inv x := ⟨-(ncScale x.scaled * x.shift), x.scaled⟩
@@ -787,13 +787,13 @@ private theorem ncTinjective : Function.Injective ncT := by
   subst j
   rfl
 
-private def ncAff8A : NCAff8 := ⟨1, false⟩
-private def ncAff8B : NCAff8 := ⟨0, true⟩
-private def ncAff8Rot (i : Fin 8) : NCAff8 := ncAff8A ^ i.val
-private def ncAff8Ref (i : Fin 8) : NCAff8 := ncAff8Rot i * ncAff8B
-private def ncAffConj {G : Type*} [Group G] (g x : G) : G := g * x * g⁻¹
-private def ncAff8BF : Finset NCAff8 := {1, ncAff8B}
-private def ncAff8BSub : Subgroup NCAff8 where
+def ncAff8A : NCAff8 := ⟨1, false⟩
+def ncAff8B : NCAff8 := ⟨0, true⟩
+def ncAff8Rot (i : Fin 8) : NCAff8 := ncAff8A ^ i.val
+def ncAff8Ref (i : Fin 8) : NCAff8 := ncAff8Rot i * ncAff8B
+def ncAffConj {G : Type*} [Group G] (g x : G) : G := g * x * g⁻¹
+def ncAff8BF : Finset NCAff8 := {1, ncAff8B}
+def ncAff8BSub : Subgroup NCAff8 where
   carrier := ncAff8BF
   one_mem' := by decide
   mul_mem' := by
@@ -818,11 +818,11 @@ theorem normalCalculusModular16AffineDescription :
   have ob : orderOf ncAff8B = 2 := orderOf_eq_prime (p := 2) (by decide) (by decide)
   exact ⟨by decide, ncTinjective, ncTmul, by decide, oa, ob, by decide, by decide⟩
 
-private theorem ncAff8RotationConjugation (i : Fin 8) :
+theorem ncAff8RotationConjugation (i : Fin 8) :
     ncAffConj ncAff8B (ncAff8Rot i) = (ncAff8Rot i) ^ 5 :=
   (by decide : ∀ i : Fin 8, ncAffConj ncAff8B (ncAff8Rot i) = (ncAff8Rot i) ^ 5) i
 
-private theorem ncAff8ReflectionsTable :
+theorem ncAff8ReflectionsTable :
     ∀ i : Fin 8,
       let u := ncAff8Ref i
       ncAffConj ncAff8B u = ncAff8A ^ (5 * i.val) * ncAff8B ∧

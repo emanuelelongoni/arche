@@ -1,0 +1,32 @@
+{
+  "path": "library/evidence/replays/grp.linear.reflections-generate-orthogonal-groups.sage.py",
+  "sha256": "e0dd842c701bd0fb53f873db0f9c4bb11561e0da6ba2526d8ef6cc679b10aa1e",
+  "exit": 0,
+  "output_lines": 13,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage sage -python library/evidence/replays/grp.linear.reflections-generate-orthogonal-groups.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.linear.reflection-in-a-hyperplane",
+    "grp.linear.reflections-generate-orthogonal-groups",
+    "grp.linear.reflections-generate-orthogonal-groups.proof-reflect-a-vector-back-and-induct",
+    "grp.linear.eg-reflection-lengths-in-o2-and-o3"
+  ],
+  "scope": "Exact QQ samples only. The first-moved-basis-vector reduction checks all 2, 8, 48 and 384 signed permutation matrices in dimensions 1, 2, 3 and 4 respectively. Table fixed spaces and products are checked for O(2) identity, reflection along (2,1) and rotation with cosine 3/5 and sine 4/5, and O(3) identity, reflection normal to (1,1,1), diag(1,-1,-1), -I and (x,y,z) ↦ (-y,x,-z). The general statement for real orthogonal groups is not tested.",
+  "output": [
+    "Sage 10.10",
+    "n=1: all 2 signed permutation matrices passed",
+    "n=2: all 8 signed permutation matrices passed",
+    "n=3: all 48 signed permutation matrices passed",
+    "n=4: all 384 signed permutation matrices passed",
+    "O(2) I: fixed dimension 2, length 0, det 1",
+    "O(2) Ref along (2,1): fixed dimension 1, length 1, det -1",
+    "O(2) Rot(3/5,4/5): fixed dimension 0, length 2, det 1",
+    "O(3) I: fixed dimension 3, length 0, det 1",
+    "O(3) s_(1,1,1): fixed dimension 2, length 1, det -1",
+    "O(3) half turn: fixed dimension 1, length 2, det 1",
+    "O(3) -I: fixed dimension 0, length 3, det -1",
+    "O(3) quarter turn and reflection: fixed dimension 0, length 3, det -1"
+  ]
+}

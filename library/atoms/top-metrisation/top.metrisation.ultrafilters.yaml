@@ -1,0 +1,31 @@
+id: top.metrisation.ultrafilters
+kind: statement
+cluster: top-metrisation
+status: draft
+title: The space of ultrafilters
+gist: For a set without a topology the largest compactification consists of the ultrafilters on the set.
+body: |-
+  Let $X$ be a set, and let $\beta X$ be the set of all ultrafilters on $X$. For $A\subseteq X$ let $\widehat A=\{\mathcal U\in\beta X:A\in\mathcal U\}$, and for $x\in X$ let $e(x)$ be the ultrafilter of all subsets that contain $x$.
+
+  (a) The sets $\widehat A$ are a basis of a topology on $\beta X$, and each of them is open and closed. With this topology $\beta X$ is a compact Hausdorff space.
+
+  (b) The map $e:X\to\beta X$ is injective, its image is dense, and each set $\{e(x)\}$ is open. So $e$ is an embedding of the discrete space $X$.
+
+  (c) For every map $f$ from $X$ to a compact Hausdorff space $K$ there is exactly one continuous $\bar f:\beta X\to K$ with $\bar f\circ e=f$. The value $\bar f(\mathcal U)$ is the only point $y$ such that $f^{-1}(V)\in\mathcal U$ for every open $V$ that contains $y$.
+
+  So $\beta X$ with $e$ is the Stone–Čech compactification of the discrete space $X$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.ultrafilter
+  capability: read
+  reason: Know ultrafilters and what their convergence means.
+- atom: top.metrisation.stone-cech
+  capability: read
+  reason: Compare with the general theorem, which is applied to a discrete space.
+relations:
+- relation: uses
+  target: cat.monads.compact
+  reason: There the same space appears as the free compact Hausdorff space on a set.

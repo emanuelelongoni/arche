@@ -1,0 +1,32 @@
+id: prob.gaussian.vector
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Gaussian vectors
+gist: A mean and a table of covariances determine one Gaussian law, even when the table is singular.
+body: |-
+  Let $Z=(Z_1,\ldots,Z_k)$ have independent coordinates with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Such a vector is called *standard*. Let $\mu\in\mathbb R^m$, and let $C$ be a real symmetric positive semidefinite $m$ by $m$ matrix. A random vector $X$ in $\mathbb R^m$ is *Gaussian with the mean $\mu$ and the covariance matrix $C$* if there are $k\ge1$ and a real $m$ by $k$ matrix $A$ with $AA^{\mathsf T}=C$ such that $X$ has the same distribution as $\mu+AZ$.
+
+  (a) For all $\mu$ and $C$ there is such an $X$. We have $E(X_i)=\mu_i$ and $E((X_i-\mu_i)(X_j-\mu_j))=C_{ij}$. The distribution of $X$ depends only on $\mu$ and $C$. It is denoted by $N(\mu,C)$.
+
+  (b) If $X$ has the distribution $N(\mu,C)$, then $E(e^{i\langle t,X\rangle})=e^{i\langle t,\mu\rangle-\frac12\langle t,Ct\rangle}$ for all $t\in\mathbb R^m$.
+
+  (c) A random vector $X$ in $\mathbb R^m$ is Gaussian if and only if for each $t\in\mathbb R^m$ the number $\langle t,X\rangle$ is a normal random variable or almost surely constant.
+
+  (d) If $C$ is invertible, $N(\mu,C)$ has the density
+  $$\frac1{(2\pi)^{m/2}\sqrt{\det C}}\exp\Bigl(-\frac12\langle x-\mu,C^{-1}(x-\mu)\rangle\Bigr)\qquad(x\in\mathbb R^m).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know Gaussian vectors with mean zero.
+- atom: lin.spectral.positive
+  capability: read
+  reason: Know which symmetric matrices can be covariance matrices.
+relations:
+- relation: generalises
+  target: prob.brownian.gaussian
+  reason: There the mean is zero, and densities and characteristic functions are not treated.

@@ -1,0 +1,33 @@
+id: prob.deviations.rate
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The rate function of a random variable
+gist: The logarithm of the exponential moments and its Legendre transform control how rarely a variable is far from
+  its mean.
+body: |-
+  Let $X$ be a real random variable and
+  $$\Lambda(t)=\ln E(e^{tX})\in(-\infty,\infty]\qquad(t\in\mathbb R).$$
+  Suppose that there is $\tau>0$ with $\Lambda(t)<\infty$ for $|t|<\tau$. Then $E|X|<\infty$. Let $m=E(X)$. The *rate function* of $X$ is the Legendre transform
+  $$I(x)=\sup_{t\in\mathbb R}\bigl(tx-\Lambda(t)\bigr).$$
+
+  (a) $\Lambda$ is convex and lower semicontinuous, and $\Lambda(0)=0$. At each inner point $t$ of the interval $\{\Lambda<\infty\}$ the function $\Lambda$ is differentiable, with
+  $$\Lambda'(t)=\frac{E(Xe^{tX})}{E(e^{tX})}.$$
+  In particular $\Lambda'(0)=m$.
+
+  (b) $I$ is a convex function $\mathbb R\to[0,\infty]$, the sets $\{I\le c\}$ with real $c$ are compact, and $I(x)=0$ holds only for $x=m$. Moreover $\Lambda(t)=\sup_x(tx-I(x))$.
+
+  (c) For $x\ge m$ we have $I(x)=\sup_{t\ge0}(tx-\Lambda(t))$, and for $x\le m$ we have $I(x)=\sup_{t\le0}(tx-\Lambda(t))$.
+
+  (d) (Chernoff) $P(X\ge x)\le e^{-I(x)}$ for $x\ge m$, and $P(X\le x)\le e^{-I(x)}$ for $x\le m$. Here $e^{-\infty}=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.deviations.legendre
+  capability: read
+  reason: Know the transform that turns exponential moments into a rate.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know random variables and expectations.

@@ -1,0 +1,31 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-03
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.preimage
+capability: apply
+form: blanks
+question: |-
+  From $1 = 21 - 20$ one can solve every pair of congruences modulo $7$ and modulo $4$. For integers $p$ and $q$ put $x = 21p - 20q$.
+blanks:
+  text: |-
+    For all integers $p$ and $q$, the number $x$ has the same remainder modulo $7$ as {{1}} and the same remainder modulo $4$ as {{2}}. The integer from $0$ to $27$ that has remainder $5$ modulo $7$ and remainder $2$ modulo $4$ is {{3}}.
+  items:
+  - options: ['$p$', '$q$']
+    answer: 1
+  - options: ['$p$', '$q$']
+    answer: 0
+  - options: ['$9$', '$19$', '$26$']
+    answer: 2
+explanation: |-
+  Here $a = 21 \in (7)$ and $b = -20 \in (4)$. The number $21$ is $0$ modulo $7$, and $-20 = 1 - 21$ is $1$ modulo $7$. So $x$ and $q$ have the same remainder modulo $7$. Modulo $4$ it is the other way round: $-20$ is $0$ and $21$ is $1$, so $x$ and $p$ have the same remainder.
+
+  For remainder $5$ modulo $7$ and $2$ modulo $4$ take $q = 5$ and $p = 2$. This gives $x = 42 - 100 = -58$, and $-58 + 3 \cdot 28 = 26$. Indeed $26 = 3 \cdot 7 + 5 = 6 \cdot 4 + 2$.
+
+  If $p$ and $q$ are exchanged, the result is $105 - 40 = 65$, which is $9$ modulo $28$. It has remainder $2$ modulo $7$ and $1$ modulo $4$. The number $19$ has remainder $5$ modulo $7$, but $3$ modulo $4$.
+lean:
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check03.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check03.certificate
+  scope: "Proves that for all integers p and q the number 21p - 20q has the remainder of q modulo 7 and of p modulo 4; that it does not always have the remainder of p modulo 7, nor that of q modulo 4; and that an integer n from 0 to 27 has n % 7 = 5 and n % 4 = 2 if and only if n = 26."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

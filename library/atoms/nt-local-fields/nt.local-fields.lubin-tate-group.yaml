@@ -1,0 +1,29 @@
+id: nt.local-fields.lubin-tate-group
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: The formal group of Lubin and Tate
+gist: Each lift of the Frobenius map defines an addition by power series, and the integers of the field act on it.
+body: |-
+  Let $K$ be a local field with a uniformiser $\pi$, and let $f\in\mathcal F_\pi$. By [[nt.local-fields.lubin-tate-series]] there is exactly one series $F\in\mathcal O[\![X,Y]\!]$ with constant term $0$, linear part $X+Y$ and $f(F(X,Y))=F(f(X),f(Y))$. For each $a\in\mathcal O$ there is exactly one series $[a]\in\mathcal O[\![X]\!]$ with constant term $0$, linear part $aX$ and $f([a](X))=[a](f(X))$.
+
+  (a) $F(X,0)=X$, $F(X,Y)=F(Y,X)$, $F(F(X,Y),Z)=F(X,F(Y,Z))$ and $F(X,[-1](X))=0$.
+
+  (b) For $a,b\in\mathcal O$
+  $$[a](F(X,Y))=F([a](X),[a](Y)),\quad[a+b](X)=F([a](X),[b](X)),\quad[ab](X)=[a]([b](X)),$$
+  and $[1](X)=X$, $[\pi](X)=f(X)$.
+
+  (c) Let $L$ be a finite extension of $K$ with the maximal ideal $\mathfrak p_L$. For $x,y\in\mathfrak p_L$ and $a\in\mathcal O$ the series $F(x,y)$ and $[a](x)$ converge to elements of $\mathfrak p_L$. With the sum $F(x,y)$ and the products $[a](x)$ the set $\mathfrak p_L$ is a module over $\mathcal O$.
+
+  For $K=\mathbb Q_p$ and $f=(1+X)^p-1$ we have $F(X,Y)=(1+X)(1+Y)-1$ and $[m](X)=(1+X)^m-1$ for integers $m\ge0$. So here the addition is the multiplication of the principal units $1+x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.lubin-tate-series
+  capability: read
+  reason: Know the set $\mathcal F_\pi$ and the uniqueness of the series $\phi$.
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know the maximal ideal of a finite extension.

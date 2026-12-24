@@ -25,3 +25,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/SimplicialSets/FalseHorn.lean
+  declaration: Arche.Lessons.SimplicialSets.FalseHorn.falseHorn
+  scope: In the nerve of the ordered set 0 < 1 every inner horn has a filler, the edges x_01 = f and x_02 = 1_0
+    form a horn at the corner 0 without a filler, because it would contain an arrow from 1 to 0, and so the claim
+    is false. The inner fillers, which the prose cites from cat.simplicial.nerve, are proved directly for the nerve
+    of any ordered set. Of the remarks under "What is true" only the fact that Kan complexes have inner fillers
+    is formalised (kan_hasInnerFillers).

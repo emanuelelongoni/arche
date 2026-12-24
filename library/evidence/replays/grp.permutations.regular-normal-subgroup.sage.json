@@ -1,0 +1,34 @@
+{
+  "path": "library/evidence/replays/grp.permutations.regular-normal-subgroup.sage.py",
+  "sha256": "fdeb2bbac10e86f88ff519f4d356e5f890785938860971db0baf6e6a4ab8e77d",
+  "exit": 0,
+  "output_lines": 16,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 /usr/local/bin/sage -python library/evidence/replays/grp.permutations.regular-normal-subgroup.sage.py",
+  "version": "Sage 10.10; GAP 4.15.1",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.regular-normal-subgroup",
+    "grp.permutations.regular-normal-subgroup.proof-identify-n-with-the-points",
+    "grp.permutations.eg-regular-normal-subgroups-in-small-degrees"
+  ],
+  "scope": "All transitive subgroups up to conjugacy in degrees 3 through 7 by subgroup classes and 8 and 9 via transgrp, with every regular normal subgroup. Checks bijectivity and equivariance at 1 and the conclusions for 2-, 3- and 4-transitive groups. Separately excludes regular normal subgroups of S5, S6 and S7 and checks the labels, stabilisers, conjugates and transitivity of A3 in S3, V in A4 and S4, translations in the affine group modulo 5 and rotations in the square group. The general statement, in particular for infinite X, is not tested by this replay.",
+  "output": [
+    "Sage 10.10; GAP 4.15.1",
+    "n=3: 2 groups, pairs (all, 2-, 3-, 4-transitive) = [2, 1, 1, 0]",
+    "n=4: 5 groups, pairs (all, 2-, 3-, 4-transitive) = [6, 2, 1, 1]",
+    "n=5: 5 groups, pairs (all, 2-, 3-, 4-transitive) = [3, 1, 0, 0]",
+    "n=6: 16 groups, pairs (all, 2-, 3-, 4-transitive) = [7, 0, 0, 0]",
+    "n=7: 7 groups, pairs (all, 2-, 3-, 4-transitive) = [4, 1, 0, 0]",
+    "n=8: 50 groups, pairs (all, 2-, 3-, 4-transitive) = [74, 3, 1, 0]",
+    "n=9: 34 groups, pairs (all, 2-, 3-, 4-transitive) = [26, 5, 0, 0]",
+    "S5: no regular normal subgroup",
+    "S6: no regular normal subgroup",
+    "S7: no regular normal subgroup",
+    "A3 in S3: x=1, |G|=6, |N|=3, |G_x|=2, maximal k=3",
+    "V in A4: x=1, |G|=12, |N|=4, |G_x|=3, maximal k=2",
+    "V in S4: x=1, |G|=24, |N|=4, |G_x|=6, maximal k=4",
+    "translations: x=0, |G|=20, |N|=5, |G_x|=4, maximal k=2",
+    "rotations: x=1, |G|=8, |N|=4, |G_x|=2, maximal k=1"
+  ]
+}

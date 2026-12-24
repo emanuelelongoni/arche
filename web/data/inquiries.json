@@ -41,11 +41,10 @@
       "question": "When, and why, does a number prove that a thing is there?",
       "place": { "wide": [-1330, -640], "tall": [-330, -1010] },
       "written": {
-        "equation": "dev.grp.actions.orbit-equation.size-and-orbits",
         "classes": "dev.grp.actions.class-equation.conjugating-itself",
         "congruence": "dev.grp.actions.fixed-point-congruence.modulo-p",
-        "centre": "dev.grp.pgroups.centre.fixed-by-conjugation",
         "cauchy": "dev.grp.actions.cauchy.rotating-tuples",
+        "numbers": "dev.grp.actions.lucas-congruence.rings-of-beads",
         "sylow-exists": "dev.grp.sylow.existence.full-power-subgroup",
         "sylow-conjugate": "dev.grp.sylow.conjugacy.conjugate-and-counted"
       }
@@ -98,6 +97,21 @@
       }
     },
     {
+      "tree": "group-theory",
+      "name": "one-prime",
+      "map": "docs/vision/maps/one-prime.md",
+      "title": "One prime at a time",
+      "question": "How much of a finite group does its order already decide?",
+      "place": { "wide": [-1330, -1800], "tall": [-320, -2900] },
+      "written": {
+        "see": "dev.grp.sylow.flags.what-each-one-belongs-to",
+        "fifteen": "dev.grp.sylow.order-pq.how-many-groups",
+        "product": "dev.grp.sylow.all-normal.product-of-its-sylows",
+        "forbids": "dev.grp.sylow.simple-orders.what-a-number-forbids",
+        "sixty": "dev.grp.sylow.order-sixty.only-one-simple-group"
+      }
+    },
+    {
       "tree": "ring-theory",
       "name": "forcing",
       "map": "docs/vision/maps/ring-forcing.md",
@@ -135,7 +149,7 @@
     }
   ],
   "between": [
-    { "from": "uniform-fibres", "needs": "orbit", "to": "orbit-sums", "for": "equation" },
+    { "from": "uniform-fibres", "needs": "orbit", "to": "orbit-sums", "for": "congruence" },
     { "from": "uniform-fibres", "needs": "hk-size", "to": "orbit-sums", "for": "sylow-conjugate" },
     { "from": "uniform-fibres", "needs": "lagrange", "to": "quotients", "for": "quotient" },
     { "from": "uniform-fibres", "needs": "orbit", "to": "quotients", "for": "any-map" },
@@ -145,7 +159,10 @@
     { "from": "quotients", "needs": "quotient", "to": "complements", "for": "copy" },
     { "from": "quotients", "needs": "correspondence", "to": "orbit-sums", "for": "induction" },
     { "from": "coset-actions", "needs": "transitive", "to": "complements", "for": "stabiliser" },
-    { "from": "orbit-sums", "needs": "sylow-conjugate", "to": "complements", "for": "coprime" }
+    { "from": "orbit-sums", "needs": "sylow-conjugate", "to": "complements", "for": "coprime" },
+    { "from": "orbit-sums", "needs": "sylow-conjugate", "to": "one-prime", "for": "see" },
+    { "from": "coset-actions", "needs": "factorial", "to": "one-prime", "for": "forbids" },
+    { "from": "quotients", "needs": "first-iso", "to": "one-prime", "for": "sixty" }
   ],
   "across": [
     { "from": "quotients", "to": "forcing", "for": "kill", "kind": "need", "row": "Quotients" },

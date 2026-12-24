@@ -73,6 +73,12 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: recognise
   reason: Condition 4, that every left coset is a right coset, is read off from the two lists of cosets.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute the eight symmetries of the square as permutations of its corners.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
 relations:
 - relation: illuminates
   target: grp.cosets.index-two-normal

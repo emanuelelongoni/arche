@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  Let $c=\pi\sqrt{\frac23}$, so $\frac{c^2}4=\frac{\pi^2}6$. We use the bound $p(n)\le e^{c\sqrt n}$ of [[comb.partitions.growth]]. Let $P(t)=\sum p(n)e^{-nt}=\prod_{m\ge1}\frac1{1-e^{-mt}}$ for $t>0$.
+  Let $c=\pi\sqrt{\frac23}$, so $\frac{c^2}4=\frac{\pi^2}6$. We use the bound $p(n)\le e^{c\sqrt n}$ of [[comb.partitions.growth]]. Let $P(t)=\sum p(n)e^{-nt}$ for $t>0$. Then $P(t)=\prod_{m\ge1}\frac1{1-e^{-mt}}$. Indeed, for each $L$ the product of the factors with $m\le L$ is the sum of $e^{-|\lambda|t}$ over all partitions $\lambda$ as in [[comb.partitions.series]] whose parts are at most $L$: write each factor as $1+e^{-mt}+e^{-2mt}+\cdots$ and multiply these finitely many series with positive terms. For $L\to\infty$ these sums increase to the sum over all partitions, which is $P(t)$.
 
-  *Step 1.* $t\ln P(t)\to\frac{c^2}4$ for $t\to0$. We have $\ln P(t)=\sum_m\sum_k\frac{e^{-mkt}}k=\sum_{k\ge1}\frac1{k(e^{kt}-1)}$. So $t\ln P(t)=\sum_k\frac1{k^2}\cdot\frac{kt}{e^{kt}-1}$. Each factor $\frac{kt}{e^{kt}-1}$ lies between $0$ and $1$ and tends to $1$. So the sum tends to $\sum\frac1{k^2}=\frac{\pi^2}6$.
+  *Step 1.* $t\ln P(t)\to\frac{c^2}4$ for $t\to0$. We have $\ln P(t)=\sum_m\sum_k\frac{e^{-mkt}}k=\sum_{k\ge1}\frac1{k(e^{kt}-1)}$. So $t\ln P(t)=\sum_k\frac1{k^2}\cdot\frac{kt}{e^{kt}-1}$. Each factor $\frac{kt}{e^{kt}-1}$ lies between $0$ and $1$ and tends to $1$. As $\sum\frac1{k^2}$ converges, the terms with large $k$ are small for all $t$ at once. So the sum tends to $\sum\frac1{k^2}=\frac{\pi^2}6$ by [[ana.series.basel]].
 
   *Step 2.* Let $0<\delta<1$, and let $M=\frac{c^2}{4t^2}$. For small $t$ the terms with $|n-M|\le\delta M$ contribute at least $\frac12P(t)$. We have $c\sqrt n-nt=\frac{c^2}{4t}-t(\sqrt n-\sqrt M)^2$. For $|n-M|>\delta M$ $(\sqrt n-\sqrt M)^2\ge\eta\max(n,M)$ with some $\eta>0$ that depends only on $\delta$. So these terms contribute at most
   $$\sum_ne^{\frac{c^2}{4t}-\frac{t\eta}2(M+n)}\le e^{\frac{c^2}{4t}(1-\eta/2)}\cdot\frac1{1-e^{-t\eta/2}}.$$
@@ -25,7 +25,7 @@ body: |-
 
   *Remarks*
 
-  Hardy and Ramanujan found the much finer result that $p(n)$ divided by $\frac1{4n\sqrt3}e^{c\sqrt n}$ tends to $1$. This needs complex analysis.
+  Hardy and Ramanujan found the much finer result that $p(n)$ divided by $\frac1{4n\sqrt3}e^{c\sqrt n}$ tends to $1$. We quote this without proof.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -35,6 +35,12 @@ requires:
 - atom: comb.partitions.growth
   capability: apply
   reason: Bound the terms far away from the greatest one.
+- atom: comb.partitions.series
+  capability: read
+  reason: Know partitions and their size.
+- atom: ana.series.basel
+  capability: apply
+  reason: Evaluate the sum of the reciprocal squares.
 parts:
 - id: idea
   title: The idea
@@ -56,3 +62,12 @@ steps:
   title: The lower bound
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/QSeries/Growth.lean
+  declaration: Arche.Lessons.QSeries.Growth.growth
+  scope: 'The full limit, with p(n) the number of Mathlib''s partitions of n. The three steps are those of the prose:
+    t ln P(t) tends to c²/4 by the double sum and dominated convergence (the product for P(t) is proved too, by
+    removing one part size after another), the terms with |n-M| ≤ δM give at least P(t)/2 with η = δ²/16, and the
+    largest N with N ≤ (1+δ)M gives the lower bound; here M is chosen so that (1+δ)M = N exactly. The upper bound
+    for p(n) is imported from the certificate of comb.partitions.growth; the remark on Hardy and Ramanujan is not
+    formalised.'

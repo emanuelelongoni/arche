@@ -1,0 +1,54 @@
+id: ana.wavelets.concentration.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Cut off twice
+gist: After cutting off in time the transform is bounded, and after cutting off in frequency little energy is left.
+body: |-
+  *The idea*
+
+  Compare $\hat f$ with the part on $W$ of the transform of the part of $f$ on $T$.
+
+  *The argument*
+
+  Let $f_T$ be $f$ on $T$ and $0$ elsewhere, let $u=\widehat{f_T}$, and let $u_W$ be $u$ on $W$ and $0$ elsewhere.
+
+  *Step 1.* We have $\|u_W\|\le\sqrt{|T||W|}\,\|f\|$. By the inequality of Cauchy and Schwarz $\int|f_T|\le\sqrt{|T|}\,\|f\|$. So $f_T$ is integrable, and $|u(\xi)|\le\sqrt{|T|}\,\|f\|$ for almost all $\xi$. Integrate $|u|^2$ over $W$.
+
+  *Step 2.* We have $\|\hat f-u_W\|\le(\varepsilon+\eta)\|f\|$, and so $1-\varepsilon-\eta\le\sqrt{|T||W|}$. Let $\hat f_W$ be $\hat f$ on $W$ and $0$ elsewhere. Then $\|\hat f-\hat f_W\|\le\eta\|\hat f\|=\eta\|f\|$. And $\|\hat f_W-u_W\|\le\|\hat f-u\|=\|f-f_T\|\le\varepsilon\|f\|$. So
+  $$\|f\|=\|\hat f\|\le\|u_W\|+(\varepsilon+\eta)\|f\|\le\bigl(\sqrt{|T||W|}+\varepsilon+\eta\bigr)\|f\|.$$
+  Divide by $\|f\|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.concentration
+requires:
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: The transform preserves the norm, and for integrable functions it is given by the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|u_W\|\le\sqrt{|T||W|}\,\|f\|$.
+  title: Two cuts are small
+- id: s2
+  output: We have $\|\hat f-u_W\|\le(\varepsilon+\eta)\|f\|$, and so $1-\varepsilon-\eta\le\sqrt{|T||W|}$.
+  title: Two cuts lose little
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ and $W$ have finite measure
+  used_in:
+  - s1
+  note: Otherwise the claim is clear for sets of positive measure.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Concentration.lean
+  declaration: Arche.Lessons.Wavelets.Concentration.donohoStark
+  scope: 'The inequality for all ε, η ≥ 0 and measurable sets T, W of finite measure, and the special case |T||W|
+    ≥ 1. The proof cuts off twice as in the text: Cauchy and Schwarz on T, the bound of the transform by the integral,
+    and the triangle inequality with Plancherel''s theorem.'

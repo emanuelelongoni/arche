@@ -1,0 +1,61 @@
+id: top.intersections.whitney-graustein.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by mixing the angles of the tangents
+gist: Mix the angles of the two tangents linearly, and subtract the mean value of the tangent so that the curve
+  closes.
+body: |-
+  *The idea*
+
+  A curve that is run through with the speed $1$ is determined by the angle of its tangent. The mixture of two angles gives a curve that does not close in general, but this can be repaired.
+
+  *The argument*
+
+  *Step 1.* If there is a regular homotopy, the rotation indices agree. The closed paths $\gamma_u'$ avoid $0$ and depend continuously on $u$. Use (d) of [[top.intersections.rotation]].
+
+  *Step 2.* Each closed regular curve $\gamma$ is regularly homotopic to one with $\gamma(0)=0$ and $\gamma'(t)=e^{i\theta(t)}$, where $\theta$ is continuous and $\theta(0)=0$. If the rotation index is $0$, one can also achieve $\theta\le0$. Regular homotopies can be run through one after the other. A translation and a change of size by positive factors make $\gamma(0)=0$ and the length $1$. Let $\sigma(t)=\int_0^t|\gamma'|$. This function has a continuous positive derivative, and $\sigma(t+1)=\sigma(t)+1$. Its inverse $\tau$ has the same properties, and $\gamma((1-u)t+u\tau(t))$ leads to a curve with the speed $1$. If the index is $0$, a continuous angle $\theta$ of $\gamma'$ has the period $1$, so it has a largest value at some $t_0$. Otherwise let $t_0=0$. The homotopy $e^{-iu\theta(t_0)}\bigl(\gamma(t+ut_0)-\gamma(ut_0)\bigr)$ begins with $\gamma$. It ends with a curve that is $0$ at $t=0$ and has the angle $\theta(t+t_0)-\theta(t_0)$. This angle is $0$ at $t=0$, and it is never positive if the index is $0$.
+
+  *Step 3.* Two curves $\gamma_0,\gamma_1$ as in the second step with the same rotation index $m$ are regularly homotopic. Let $\theta_0,\theta_1$ be their angles, and let $\theta_u=(1-u)\theta_0+u\theta_1$. Then $\theta_u(t+1)=\theta_u(t)+2\pi m$. Let
+  $$c_u=\int_0^1e^{i\theta_u(t)}dt,\qquad\gamma_u(t)=\int_0^t\bigl(e^{i\theta_u(x)}-c_u\bigr)dx.$$
+  Then $\gamma_u$ has the period $1$, and for $u=0$ and $u=1$ we get the given curves, because $c_0=c_1=0$ as they are closed. It remains to show $|c_u|<1$, since then $\gamma_u'\ne0$. As $e^{i\theta_u}$ is continuous with absolute value $1$, it is enough that it is not constant, that is, that $\theta_u$ is not constant. For $m\ne0$ this is clear. Let $m=0$. As $\gamma_0$ and $\gamma_1$ are closed, $\theta_0$ and $\theta_1$ are not constant. For $u=1$ this is the claim. For $u<1$ let $\theta_0(t)<0$. Then $\theta_u(t)\le(1-u)\theta_0(t)<0=\theta_u(0)$.
+
+  *Step 4.* The curves for all integers exist. For $m\ne0$ the derivative $2\pi im\,e^{2\pi imt}$ has the rotation $m$. The curve $(\sin2\pi t,\sin4\pi t)$ has the derivative $2\pi(\cos2\pi t,2\cos4\pi t)$, which is never $0$. With $x=\cos2\pi t$ this is $2\pi(x,4x^2-2)$. So it runs forwards and backwards along the same path, and the rotation is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.whitney-graustein
+requires:
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Use a continuous angle and the invariance of the rotation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a regular homotopy, the rotation indices agree.
+  title: The condition is necessary
+- id: s2
+  output: Each closed regular curve $\gamma$ is regularly homotopic to one with $\gamma(0)=0$ and $\gamma'(t)=e^{i\theta(t)}$,
+    where $\theta$ is continuous and $\theta(0)=0$.
+  title: Normal forms
+- id: s3
+  output: Two curves $\gamma_0,\gamma_1$ as in the second step with the same rotation index $m$ are regularly homotopic.
+  title: The mixture
+  after:
+  - s2
+- id: s4
+  output: The curves for all integers exist.
+  title: The curves of the statement
+lean:
+  path: lean/Arche/Lessons/VectorFields/WhitneyGraustein.lean
+  declaration: Arche.Lessons.VectorFields.WhitneyGraustein.whitneyGraustein
+  scope: 'Both directions for all closed regular curves of class C¹ with the period 1, and for every integer a curve
+    with this rotation index: the circle run through m times for m ≠ 0 and the figure eight for m = 0. The four
+    steps are those of the prose, with the change of parameter to the length of the arc, the choice of the starting
+    point where the angle is largest if the index is 0, the mixture of the two angles, and the correction by the
+    mean value c_u, for which |c_u| < 1 is proved.'

@@ -1,0 +1,25 @@
+id: ana.plane-flows.poincare-bendixson
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: Closed orbits appear in the limit
+gist: If a solution in the plane stays in a compact set and does not come close to an equilibrium again and again,
+  then it approaches a closed orbit.
+body: |-
+  (Poincaré, Bendixson) Let $U\subseteq\mathbb R^2$ be open, and let $f:U\to\mathbb R^2$ be continuously differentiable. Let $x$ be a solution of $x'=f(x)$ that exists for all $t\ge0$ and stays in a compact set $K\subseteq U$. If $\omega(x)$ contains no equilibrium, then $\omega(x)$ is a closed orbit.
+
+  So a nonempty compact positively invariant set $K\subseteq U$ without equilibria contains a closed orbit.
+
+  The condition on $\omega(x)$ is needed. [[ana.plane-flows.false-bounded]] shows a bounded solution whose limit set is neither an equilibrium nor a closed orbit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know solutions, closed orbits and limit sets.
+relations:
+- relation: contrasts-with
+  target: ana.plane-flows.false-bounded
+  reason: There the limit set contains an equilibrium, and the conclusion fails.

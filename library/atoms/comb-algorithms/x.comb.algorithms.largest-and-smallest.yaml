@@ -1,0 +1,28 @@
+id: x.comb.algorithms.largest-and-smallest
+kind: problem
+cluster: comb-algorithms
+status: draft
+title: The largest and the smallest at once
+gist: Two searches share some of their comparisons, and the question is how many.
+body: |-
+  Given are $n=2m$ different real numbers, with $m\ge1$. Both the largest and the smallest of them are to be found by comparisons. Finding the largest with $n-1$ comparisons and then the smallest of the others with $n-2$ needs $4m-3$ comparisons.
+
+  (a) Find a method that needs only $3m-2$ comparisons.
+
+  (b) Can another method always do it with fewer?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Know what a comparison is and what the worst case means.
+exercises:
+- atom: comb.algorithms.model
+  capability: apply
+- atom: logic.complexity.sorting.proof
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

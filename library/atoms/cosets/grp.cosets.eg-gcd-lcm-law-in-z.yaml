@@ -14,3 +14,13 @@ source:
   last: 277
 references:
 - grp.cosets.pair-multiples-and-dihedral-in-s4
+requires:
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: The identity of whole numbers is the law read in Z.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: Translate the three subgroups H, K and L into positive integers a, b and c.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Turn Dedekind's law into an identity between gcd and lcm.

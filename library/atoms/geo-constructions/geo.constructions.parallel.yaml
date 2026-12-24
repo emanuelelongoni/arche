@@ -1,0 +1,18 @@
+id: geo.constructions.parallel
+kind: statement
+cluster: geo-constructions
+status: draft
+title: A parallel with the ruler
+gist: If the midpoint of a segment is known, one can draw parallels to it without a compass.
+body: |-
+  Let $A\ne B$, let $M$ be the midpoint of $AB$, and let $P$ be a point outside the line $AB$. If $A$, $M$, $B$ and $P$ are marked, one can mark a second point $R$ of the parallel to $AB$ through $P$ with a ruler.
+
+  The point $R$ depends on the choice of an auxiliary point. So the exact meaning is this. Let $S$ contain $A$, $M$, $B$ and $P$, and let $q$ be a point that can be constructed from $S\cup\{R\}$ for every point $R\ne P$ of the parallel. Then $q$ can be constructed from $S$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.ruler
+  capability: read
+  reason: Know how free choices are treated.

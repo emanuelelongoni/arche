@@ -1,0 +1,72 @@
+id: top.characterisations.line.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: Match the countable parts and fill the gaps
+gist: The countable dense part is a copy of the rational numbers, and both orders are its completion.
+body: |-
+  *The idea*
+
+  A point of $X$ is known from the elements of $D$ that lie below it. The same is true for a real number and the rational numbers below it.
+
+  *The argument*
+
+  *Step 1.* There is a bijection $\varphi:D\to\mathbb Q$ that preserves the order. By (3) the set $D$ is dense. For $d\in D$ there are $y<d<z$ in $X$, and by (3) there are elements of $D$ between $y$ and $d$ and between $d$ and $z$. So $D$ has no ends, and it is not empty. Use [[logic.models.dense-orders]].
+
+  *Step 2.* The formula $f(x)=\sup\{\varphi(d):d\in D,\ d<x\}$ defines a map $f:X\to\mathbb R$ with $f(x)<f(y)$ for $x<y$. As in the first step there are elements of $D$ below and above $x$. So the set is not empty, and it is bounded by $\varphi(e)$ for each $e\in D$ with $e>x$. Let $x<y$. Choose $d,e\in D$ with $x<d<e<y$. Then $f(x)\le\varphi(d)<\varphi(e)\le f(y)$.
+
+  *Step 3.* The map $f$ is surjective. Let $r\in\mathbb R$. The set $\{d\in D:\varphi(d)<r\}$ is not empty and is bounded by any $e\in D$ with $\varphi(e)>r$. By (2) it has a least upper bound $x$. Let $s<r$ be rational, and choose a rational $t$ with $s<t<r$. Then $\varphi^{-1}(s)<\varphi^{-1}(t)\le x$, so $s\le f(x)$. Let $s>r$ be rational. Then $\varphi^{-1}(s)$ is an upper bound of the set, so $x\le\varphi^{-1}(s)$, and every $d\in D$ with $d<x$ satisfies $\varphi(d)<s$. So $f(x)\le s$. Together $f(x)=r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.line
+requires:
+- atom: top.characterisations.line
+  capability: read
+  reason: Know the three properties.
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: Find an isomorphism from $D$ to $\mathbb Q$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a bijection $\varphi:D\to\mathbb Q$ that preserves the order.
+  title: The countable part
+- id: s2
+  output: The formula $f(x)=\sup\{\varphi(d):d\in D,\ d<x\}$ defines a map $f:X\to\mathbb R$ with $f(x)<f(y)$ for
+    $x<y$.
+  title: The map
+  after:
+  - s1
+- id: s3
+  output: The map $f$ is surjective.
+  title: The map is onto
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ has no ends.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is complete.
+  used_in:
+  - s3
+- hypothesis: $D$ is countable and lies between any two points.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Recognition/Line.lean
+  declaration: Arche.Lessons.Recognition.Line.line
+  scope: 'Every nonempty linear order without ends, in which every nonempty subset with an upper bound has a least
+    upper bound and which has a countable subset between any two points, has a bijection f to ℝ with x < y if and
+    only if f(x) < f(y). The proof follows the three steps: D is isomorphic to ℚ (Cantor''s theorem on countable
+    dense orders, cited by the prose, is taken from Mathlib), f(x) is the supremum of the values at the elements
+    of D below x, and surjectivity comes from the least upper bound of the elements with value less than r.'

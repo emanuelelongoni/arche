@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $\cosh r\le\frac32$. By [[geo.hyperbolic.area]] the triangle has an area of at most $\pi$. By [[geo.hyperbolic.circles]] the disc has the area $2\pi(\cosh r-1)$. So $2(\cosh r-1)\le1$. $\blacksquare$
+  *Step 1.* We have $\cosh r\le\frac32$. For $r=0$ this holds because $\cosh0=1$. Let $r>0$. By [[geo.hyperbolic.area]] the triangle has an area of at most $\pi$. By [[geo.hyperbolic.circles]] the disc has the area $2\pi(\cosh r-1)$. So $2(\cosh r-1)\le1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -33,3 +33,9 @@ steps:
 - id: s1
   output: We have $\cosh r\le\frac32$.
   title: The bound
+lean:
+  path: lean/Arche/Lessons/Hyperbolic/Thin.lean
+  declaration: Arche.Lessons.Hyperbolic.Thin.thin
+  scope: If a disc of radius r ≥ 0 for the hyperbolic distance lies in a triangle with any three corners, in ℍ or
+    ideal, that are not on one hyperbolic line, then cosh r ≤ 3/2. As in the prose, the area 2π(cosh r-1) of the
+    disc is compared with the area of the triangle, which is at most π.

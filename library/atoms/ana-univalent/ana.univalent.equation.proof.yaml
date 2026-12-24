@@ -1,0 +1,74 @@
+id: ana.univalent.equation.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Successive approximation inside the disc
+gist: The factor in the equation has a positive real part, so all approximations stay in the disc and are holomorphic
+  in the starting point.
+body: |-
+  *The argument*
+
+  Let $P(w)=\frac{1+w}{1-w}$. For $|w|<1$ we have $\operatorname{Re}P(w)=\frac{1-|w|^2}{|1-w|^2}>0$.
+
+  *Step 1.* The functions $g_0(t,z)=z$ and
+  $$g_{n+1}(t,z)=z\exp\Bigl(-\int_0^tP\bigl(\kappa(s)g_n(s,z)\bigr)ds\Bigr)$$
+  are defined on $[0,T]\times D$, continuous, holomorphic in $z$, and $|g_n(t,z)|\le|z|$. For each $r<1$ they converge uniformly for $0\le t\le T$ and $|z|\le r$. The first claims follow by induction, because $\operatorname{Re}P>0$. Let $|z|\le r$. For $|w|,|w'|\le r$ we have $|P(w)-P(w')|\le\frac{2|w-w'|}{(1-r)^2}$. If $\operatorname{Re}u,\operatorname{Re}v\ge0$, then $|e^{-u}-e^{-v}|\le|u-v|$. So with $C=\frac2{(1-r)^2}$
+  $$|g_{n+1}(t,z)-g_n(t,z)|\le C\int_0^t|g_n(s,z)-g_{n-1}(s,z)|ds.$$
+  As $|g_1-g_0|\le2$, induction gives $|g_{n+1}-g_n|\le2\frac{(Ct)^n}{n!}$, and the sum of these bounds converges.
+
+  *Step 2.* Part (a) holds, and the solution satisfies $|g(t,z)|\le|z|$ and
+  $$g(t,z)=z\exp\Bigl(-\int_0^tP\bigl(\kappa(s)g(s,z)\bigr)ds\Bigr).\qquad(*)$$
+  The limit $g$ of the first step satisfies $(*)$. So it is differentiable in $t$ and solves the equation. It is holomorphic in $z$ as a locally uniform limit of holomorphic functions [[ana.complex.morera]]. A solution with values in $D$ stays in a smaller closed disc for $0\le t\le T$ by compactness. There the right side of the equation satisfies a Lipschitz condition. So by [[ana.contract.dependence]] two solutions that agree at one time agree at all later times. The substitution of $-t$ for $t$ gives the same for all earlier times.
+
+  *Step 3.* Part (b) holds. If $g(t,z)=g(t,w)$ for some $t$, then the two solutions agree at the time $0$ as well, and $z=w$. By $(*)$ $g(t,0)=0$, and the derivative of $g(t,\cdot)$ at $0$ is $\exp(-\int_0^tP(0)ds)=e^{-t}$.
+
+  *Step 4.* Part (c) holds. Write $g(s,z)=e^{-s}(z+a_2(s)z^2+\cdots)$. We have $P(w)=1+2w+2w^2+\cdots$. By $(*)$
+  $$f_t(z)=z\exp\Bigl(-\int_0^t\bigl(2\kappa g+2\kappa^2g^2+\cdots\bigr)ds\Bigr).$$
+  Let $I(t)=\int_0^t\kappa(s)e^{-s}ds$ and $J(t)=\int_0^t\kappa(s)^2e^{-2s}ds$. The exponent is $-2I(t)z-2z^2\bigl(\int_0^tI'(s)a_2(s)ds+J(t)\bigr)$ up to terms with $z^3$. So $a_2(t)=-2I(t)$, and $\int_0^tI'a_2\,ds=-I(t)^2$. Hence
+  $$a_3(t)=\frac{(2I)^2}2+2I^2-2J=4I(t)^2-2J(t).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.equation
+requires:
+- atom: ana.contract.dependence
+  capability: apply
+  reason: Know that solutions with different starting values never meet.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that uniform limits of holomorphic functions are holomorphic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $g_0(t,z)=z$ and $g_{n+1}(t,z)=z\exp\Bigl(-\int_0^tP\bigl(\kappa(s)g_n(s,z)\bigr)ds\Bigr)$
+    are defined on $[0,T]\times D$, continuous, holomorphic in $z$, and $|g_n(t,z)|\le|z|$. For each $r<1$ they converge
+    uniformly for $0\le t\le T$ and $|z|\le r$.
+  title: Approximations
+- id: s2
+  output: Part (a) holds, and the solution satisfies $|g(t,z)|\le|z|$ and $g(t,z)=z\exp\Bigl(-\int_0^tP\bigl(\kappa(s)g(s,z)\bigr)ds\Bigr).\qquad(*)$.
+  title: Existence and uniqueness
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Injective functions
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The coefficients
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Univalent/Equation.lean
+  declaration: Arche.Lessons.Univalent.Equation.equation
+  scope: Existence and uniqueness on [0,T] for every starting point, membership in the class S, both coefficient
+    formulas, and the remark on the constant -1 with its image. Successive approximation and the certified dependence
+    theorem in both directions of time follow the prose. The approximations are shown to be continuous in the time
+    and holomorphic in the starting point separately, and the coefficients come from expansions whose error terms
+    are uniform in the time.

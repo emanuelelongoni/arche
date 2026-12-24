@@ -1,0 +1,28 @@
+id: dev.grp.actions.lucas-congruence.rings-of-beads.check-03
+development: dev.grp.actions.lucas-congruence.rings-of-beads
+about:
+  atom: grp.foundations.wilson-theorem
+capability: explain
+form: table
+question: |-
+  Count the tours of seven points on a circle and the tours of six points, and in each case the tours that do not change when the circle is turned by one place.
+table:
+  columns: ['Tours', 'Tours that do not change']
+  rows:
+  - label: 'Seven points'
+    answers: [720, 6]
+  - label: 'Six points'
+    answers: [120, 2]
+explanation: |-
+  There are $6! = 720$ tours of seven points and $5! = 120$ of six.
+
+  A tour that does not change has equal steps of $k$ places. With seven points, each of $k = 1, \dots, 6$ gives a tour. With six points, steps of $2$ or $4$ places return after three points, and steps of $3$ places return after two. Only $k = 1$ and $k = 5$ are left.
+
+  For seven, $720 - 6 = 714$ is a multiple of $7$. For six, $120 - 2 = 118$ is not a multiple of $6$, so for a number that is not prime the count proves nothing of the kind.
+lean:
+  path: lean/Arche/Developments/ActionsLucasCongruenceRingsOfBeads/Check03.lean
+  declaration: Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check03.certificate
+  scope: "A tour of n points is a permutation of Z/n that is a single cycle and moves every point, and the turn acts on it by conjugation with x -> x + 1. There are 720 tours of seven points, 6 of them unchanged, and 120 tours of six points, 2 of them unchanged. The number of all tours comes from Mathlib's count of permutations by cycle type; an unchanged tour is shown to have equal steps, and the lengths of step that give a tour are found by trying each."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

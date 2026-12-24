@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* $H_M=\frac{q(t)}{(1-t)^n}$ with $q\in\mathbb Z[t]$. The number of monomials of degree $d$ in $n$ variables is the coefficient of $t^d$ in $(1+t+t^2+\cdots)^n$. So $H_S=(1-t)^{-n}$. A free module with one homogeneous basis element of the degree $e$ has the series $t^eH_S$. In an exact sequence of finite-dimensional vector spaces the alternating sum of the dimensions is $0$. Applied to each degree of the resolution in [[mod.homological.syzygy]] this gives $H_M=\sum_i(-1)^iH_{F_i}$, and each $H_{F_i}$ is a sum of finitely many $t^eH_S$.
 
-  *Step 2.* For $M=S/(f,g)$ we get $q=1-t^a-t^b+t^{a+b}$. The sequence $f,g$ is regular on $S$: $f\ne0$, and if $gh$ is a multiple of $f$, then $h$ is, as $S$ has unique factorisation and $f$ and $g$ have no common factor. So the Koszul complex $0\to S\to S^2\to S\to M\to0$ is exact. Its maps preserve degrees if the basis elements have the degrees $a+b$, then $a$ and $b$, then $0$. $\blacksquare$
+  *Step 2.* For $M=S/(f,g)$ we get $q=1-t^a-t^b+t^{a+b}$. The sequence $f,g$ is regular on $S$: $f\ne0$, since otherwise $g$ would divide both $f$ and $g$ and be a common factor that is not a unit; and if $gh$ is a multiple of $f$, then $h$ is, as $S$ has unique factorisation and $f$ and $g$ have no common factor. So the Koszul complex $0\to S\to S^2\to S\to M\to0$ is exact. Its maps preserve degrees if the basis elements have the degrees $a+b$, then $a$ and $b$, then $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -42,3 +42,13 @@ steps:
   title: Two polynomials
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Homological/HilbertSeries.lean
+  declaration: Arche.Lessons.Homological.HilbertSeries.certificate
+  scope: 'For every finitely generated graded module M=⨁M_d over k[x_1,…,x_n] all M_d have finite dimension and
+    (∑dim(M_d)t^d)(1−t)^n is a polynomial with integer coefficients, as an identity of power series over ℤ; for
+    M=S/(f,g) with f, g homogeneous of positive degrees a, b without a common factor and the grading induced from
+    S it is (1−t^a)(1−t^b). As in the prose: H_S=(1−t)^{−n} by counting monomials in (1+t+⋯)^n, t^eH_S for a basis
+    element of degree e, the alternating sum of dimensions in each degree of the finite graded resolution (taken
+    from the second proof of the syzygy theorem), then the regularity of f,g by unique factorisation and the Koszul
+    complex with degrees a+b; a, b; 0.'

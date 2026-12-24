@@ -1,0 +1,21 @@
+id: prob.ising.consistent
+kind: statement
+cluster: prob-ising
+status: draft
+title: Probabilities for finitely many spins define a measure
+gist: If the chances for each finite set of spins fit together, there is exactly one probability measure for all
+  spins.
+body: |-
+  Let $S$ be a countable set and $\Omega$ the set of all functions $\omega:S\to\{1,-1\}$. A *cylinder* is a set
+  $$[\varepsilon]=\{\omega\in\Omega:\omega_x=\varepsilon_x\text{ for all }x\in A\},$$
+  where $A\subseteq S$ is finite and $\varepsilon:A\to\{1,-1\}$. Let $\mathcal F$ be the smallest set of subsets of $\Omega$ that contains all cylinders and is closed under complements and countable unions. For each finite $A\subseteq S$ let $p_A$ be a probability on the finite set of the functions $A\to\{1,-1\}$. Suppose that for $A\subseteq B$ and each $\varepsilon:A\to\{1,-1\}$ the number $p_A(\varepsilon)$ is the sum of $p_B(\varepsilon')$ over all $\varepsilon'$ that extend $\varepsilon$.
+
+  Then there is exactly one measure $\mu$ on $\mathcal F$ with $\mu([\varepsilon])=p_A(\varepsilon)$ for all finite $A$ and all $\varepsilon:A\to\{1,-1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Know measures and measurable sets.

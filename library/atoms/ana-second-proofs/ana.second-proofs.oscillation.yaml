@@ -1,0 +1,24 @@
+id: ana.second-proofs.oscillation
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: How far a function is from being continuous
+gist: The oscillation at a point measures the jump there, and the points with a large oscillation form a closed
+  set.
+body: |-
+  Let $a<b$ and let $f:[a,b]\to\mathbb R$ be bounded. For $x\in[a,b]$ and $\delta>0$ let $\omega(x,\delta)$ be the least upper bound of the numbers $|f(y)-f(z)|$ with $y,z\in[a,b]$, $|y-x|<\delta$ and $|z-x|<\delta$. It does not increase if $\delta$ becomes smaller. The *oscillation* of $f$ at $x$ is
+  $$\omega(x)=\inf_{\delta>0}\omega(x,\delta).$$
+
+  (a) $f$ is continuous at $x$ if and only if $\omega(x)=0$.
+
+  (b) For every $\varepsilon>0$ the set $D_\varepsilon=\{x\in[a,b]:\omega(x)\ge\varepsilon\}$ is closed.
+
+  (c) If $\omega(x)<\varepsilon$ for all $x$ in an interval $[c,d]\subseteq[a,b]$ with $c<d$, then $[c,d]$ can be divided into finitely many intervals $[x_{i-1},x_i]$ on each of which any two values of $f$ differ by at most $\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know continuity at a point.

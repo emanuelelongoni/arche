@@ -1,0 +1,30 @@
+id: geo.classical-varieties.cubic-parametric
+kind: statement
+cluster: geo-classical-varieties
+status: draft
+title: Which plane cubics have a parametrisation
+gist: An irreducible plane cubic can be described by polynomials in a parameter exactly if it has a singular point.
+body: |-
+  Let $K$ be algebraically closed of characteristic $0$, and let $F\in K[x,y,z]$ be an irreducible form of degree $3$. A point $P\in\mathbb P^2$ is *singular* for $F$ if all partial derivatives of $F$ are $0$ at $P$. The following are equivalent.
+
+  (1) $F$ has a singular point.
+
+  (2) There are polynomials $u,v,w\in K[t]$, not all constant and without a common zero, such that $F(u,v,w)=0$.
+
+  (3) There are forms $u,v,w\in K[s,t]$ of degree $3$ without a common zero except $(0,0)$ such that $[s:t]\mapsto[u:v:w]$ maps $\mathbb P^1$ onto the set of zeros of $F$ in $\mathbb P^2$.
+
+  If (1) holds, there is only one singular point $P$, and the map in (3) can be chosen such that every zero of $F$ other than $P$ is the image of exactly one point of $\mathbb P^1$.
+
+  For curves in space this is different. The twisted cubic $[s^3:s^2t:st^2:t^3]$ has a parametrisation, and it has no singular point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.no-parametrisation
+  capability: read
+  reason: Know that smooth plane curves of degree three have no parametrisation.
+relations:
+- relation: illuminates
+  target: geo.plane-curves.no-parametrisation
+  reason: It shows that for cubics the singular point is the only way to a parametrisation.

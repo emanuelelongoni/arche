@@ -1,0 +1,19 @@
+id: dev.grp.sylow.order-sixty.only-one-simple-group.check-04
+development: dev.grp.sylow.order-sixty.only-one-simple-group
+about:
+  atom: grp.sylow.simple-embeds-in-alternating
+capability: apply
+form: number
+question: |-
+  A simple group with $360$ elements has a subgroup of index $k > 1$. What is the smallest $k$ that this allows, if you use only that the group acts on the $k$ cosets by even permutations?
+number:
+  answer: 6
+explanation: |-
+  Only $e$ leaves all the cosets in place, so $360$ divides $k!/2$. For $k = 5$ this is $60$, which is too small. For $k = 6$ it is $360$, and then the group is all of $A_6$.
+lean:
+  path: lean/Arche/Developments/SylowOrderSixtyOnlyOneSimpleGroup/Check04.lean
+  declaration: Arche.Developments.SylowOrderSixtyOnlyOneSimpleGroup.Check04.certificate
+  scope: "For every simple group of order 360 and every subgroup of index k > 1, the action on the cosets by even permutations gives that 360 divides k!/2. The least k > 1 with this property is 6 (k = 5 gives 60, k = 6 gives 360). If the index is 6 the group is isomorphic to A6, and A6 is simple of order 360 and has a subgroup of index 6."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

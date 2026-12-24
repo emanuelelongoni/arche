@@ -1,0 +1,25 @@
+id: prob.ising.duality
+kind: statement
+cluster: prob-ising
+status: draft
+title: The duality of Kramers and Wannier
+gist: The high temperature sum for free boundaries is the low temperature sum for plus boundaries on the dual box.
+body: |-
+  Let $a,b\ge1$ and $\Lambda=\{1,\ldots,a\}\times\{1,\ldots,b\}\subset\mathbb Z^2$. Let $G$ be the graph with the $(a+1)(b+1)$ vertices $(i+\frac12,j+\frac12)$, $0\le i\le a$, $0\le j\le b$, in which two vertices at distance $1$ are joined. It has $e=a(b+1)+b(a+1)$ edges. Let $Z_G(K)$ be the partition function of the Ising model on $G$ with the coupling $K$ on each edge and without fields. Let $Z^+_\Lambda(K)$ be the partition function for $\Lambda$ with plus boundary conditions and $\beta=K$.
+
+  (a) Let $K>0$, and let $K^*>0$ be the number with $e^{-2K^*}=\tanh K$. Then
+  $$Z_G(K)=2^{(a+1)(b+1)}\Bigl(\frac{\sinh2K}2\Bigr)^{e/2}Z^+_\Lambda(K^*).$$
+
+  (b) For $K,L>0$ we have $L=K^*$ exactly if $\sinh2K\,\sinh2L=1$. So $(K^*)^*=K$, a larger $K$ has a smaller $K^*$, and $K=K^*$ holds only for $K=\frac12\log(1+\sqrt2)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know partition functions with free and with plus boundary conditions.
+relations:
+- relation: illuminates
+  target: prob.ising.phase-transition
+  reason: Duality exchanges high and low temperatures and singles out one value of the inverse temperature.

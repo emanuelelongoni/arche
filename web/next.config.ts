@@ -20,7 +20,7 @@ const config: NextConfig = {
   // What the server reads at run time, for a deployment that has only the files it is given.
   // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/*", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/index/**/*.json"],
+    "/**": [".pack/*", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/placement/*", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/index/**/*.json"],
   },
   async redirects() {
     return moved().map(([source, destination]) => ({ source, destination, permanent: false }));

@@ -1508,3 +1508,162 @@ ul.finder {
     display: none;
   }
 }
+
+/* ── What next ───────────────────────────────────────────────────────────────────────────── */
+.next section:first-child {
+  margin-top: 28px;
+}
+.next section:focus {
+  outline: none;
+}
+.next__talk input {
+  accent-color: var(--canopy);
+}
+.next__talk fieldset {
+  margin: 28px 0 0;
+  padding: 0;
+  border: 0;
+}
+.next__talk legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-style: italic;
+  font-size: 21px;
+}
+.page .next__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  margin: 8px 0 0;
+}
+.page .next__talk .next__acts {
+  margin-top: 28px;
+}
+.page .next__hint {
+  margin-top: 16px;
+  font-size: 16.5px;
+}
+.next__offers .next__title {
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.25;
+}
+.next__offers [data-first] {
+  border-top: 0;
+}
+.next__offers [data-first] .next__title {
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+.page .next__offers .why {
+  max-width: var(--measure);
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+.next__offers .why a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.page .next h2 {
+  font-style: italic;
+}
+.page .next__goal {
+  margin-top: 26px;
+}
+.next__goal select {
+  max-width: 100%;
+  min-height: 42px;
+  padding: 4px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+.next .rows .rows__let {
+  margin-left: 14px;
+}
+.next .next__acts .rows__let {
+  margin-left: 0;
+  min-height: 34px;
+}
+.next__all {
+  margin-top: 18px;
+}
+.next__all > summary {
+  cursor: pointer;
+}
+.page .next__all h3 {
+  margin: 26px 0 6px;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+}
+.next__shown > li {
+  margin: 0;
+  padding: 24px 0;
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+.page .next__foot {
+  margin-top: 40px;
+  font-size: 16px;
+}
+.grown {
+  margin: 0;
+}
+.grown > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.grown__stem {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.3;
+}
+.grown__stem[data-lit] {
+  stroke: var(--moss);
+  stroke-width: 2.6;
+}
+.grown__leaf path {
+  fill: var(--air);
+  stroke: var(--sage);
+  stroke-width: 1.1;
+  transition: fill 0.2s;
+}
+.grown__leaf[data-kind="have"] path {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.grown__leaf[data-kind="perhaps"] path {
+  fill: var(--canopy-tint);
+  stroke: var(--moss);
+}
+.grown__leaf[data-kind="next"] path {
+  fill: var(--mastery-learning);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.grown a:is(:hover, :focus-visible) path {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.grown figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.grown figcaption svg {
+  vertical-align: -4px;
+}
+@media (max-width: 720px) {
+  .grown a g path {
+    scale: 1.6;
+  }
+}

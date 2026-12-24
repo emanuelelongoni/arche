@@ -12,6 +12,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/next` | What to read next, what to come back to, and where one is. At first, at most 16 questions that find it. |
 | `/find` | The whole library by name. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. An atom without a title is not found here. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -117,6 +118,13 @@ A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`A
 - there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
+
+## What next
+
+- **One proposal, large, with its reason in words**, then two others. The reason names what the choice was made by: what the reading needs and whether the reader seems to have it, what stands on it, the aim if there is one. No percentage, no score, no time, no streak.
+- **A question of the placement says nothing about the answer**: no verdict, no colour. All answers and explanations are at the end, folded. *Not sure* stands beside *Answer*, as large.
+- **The plant** (`study/Grown.tsx`) is the plan of the readings, the needed below. A full leaf is had, a pale one uncertain, a bright one proposed, an outline later. Every leaf is a link: nothing is locked, and nothing is greyed so that it looks locked.
+- **The reader may contradict it** everywhere: *I know this*, *I do not*, *Not this week*.
 
 ## A theorem
 

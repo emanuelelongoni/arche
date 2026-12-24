@@ -93,6 +93,8 @@ The owner ruled on 24 December 2026, after the prototype on cosets: every readin
 - once, let the reader make an example, if a program can test any answer;
 - end with one proof from memory, and with problems that test what the reading promises.
 
+**Two questions for the placement.** Name in [library/placement](../placement/README.md) two questions that somebody who has this reading can answer on another day, without the page, and hardly anybody else can. They may be drills of the page if their words stand alone.
+
 **Where they are written.** In `library/drills/<reading id>.yaml`, in piles, and a line `::drills <pile>` where each stands in the text. Every drill has its marks.
 
 **The old checks.** One that still teaches something becomes an entry `check: <id>` in a pile and keeps its file, its id and its certificate. One that only asks the reader to recall what stands a few lines above is left out of the piles.

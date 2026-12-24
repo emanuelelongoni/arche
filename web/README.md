@@ -25,6 +25,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
+| `library/placement/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
 The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
@@ -42,6 +43,8 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 **Branches and roots.** Within a tree a branch is a need from one inquiry to another. Between trees a strand is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan.
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
+
+**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers in this browser, `lib/next.ts` works out at build what the page needs, and `/next/questions/<reading>` gives the questions of one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`.
 
 ## Checks
 

@@ -20,6 +20,7 @@ import Arche.Lessons.First.W9Graphs.Complement
 import Arche.Lessons.First.W9Graphs.Connected
 import Arche.Lessons.First.W9Graphs.CountClaim
 import Arche.Lessons.First.W9Graphs.Dominoes
+import Arche.Lessons.First.W9Graphs.FourPoints
 import Arche.Lessons.First.W9Graphs.Knights
 import Arche.Lessons.First.W9Graphs.Minimal
 import Arche.Lessons.First.W9Graphs.OpenEuler

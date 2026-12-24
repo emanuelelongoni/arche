@@ -1,8 +1,10 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.List.Cycle
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic
+import Arche.Lessons.First.W9Graphs.Connected
 
 namespace Arche.Lessons.First.W9Graphs.Knights
 
@@ -218,15 +220,151 @@ lemma lap_moves : ∀ (n : ℕ) (h : n < 17), Moves n start (lap ⟨n, h⟩)
 /-- At the end each knight stands at the opposite place of the ring. -/
 lemma lap_end : ∀ k, number (lap 16 k) = (![9, 3, 1, 7] : Fin 4 → ℕ) k := by decide
 
+/-! ### The graph of positions -/
+
+/-- The positions with all four knights on the ring. -/
+abbrev OnRing := {p : Position // ∀ k, ∃ i, p k = ring i}
+
+lemma move_symm {p q : Position} (m : Move p q) : Move q p := by
+  obtain ⟨k, jump, empty, stay⟩ := m
+  have back : ∀ c d, Jump c d → Jump d c := by decide
+  refine ⟨k, back _ _ jump, fun j h => ?_, fun j hj => (stay j hj).symm⟩
+  by_cases hj : j = k
+  · subst hj; exact empty j h.symm
+  · rw [stay j hj] at h; exact hj (p.injective h)
+
+/-- Two positions are joined if one move leads from one to the other. -/
+def positions : SimpleGraph OnRing where
+  Adj p q := Move p.1 q.1
+  symm := ⟨fun _ _ => move_symm⟩
+  loopless := ⟨fun _ ⟨k, _, empty, _⟩ => empty k rfl⟩
+
+instance : DecidablePred White := fun _ => by unfold White; infer_instance
+
+/-- What stands on a cell: `true` for white, `false` for black, `none` for an empty cell. -/
+def content (p : Position) (c : Cell) : Option Bool :=
+  if ∃ k, White k ∧ p k = c then some true else if ∃ k, p k = c then some false else none
+
+/-- The colours that one meets on a round of the ring from the place `i` on. -/
+def round (p : Position) (i : ZMod 8) : List Bool :=
+  (List.range 8).filterMap fun n : ℕ => content p (ring (i + n))
+
+/-- The order of the colours around the ring, without a first place. -/
+def colours (p : Position) : Cycle Bool := round p 0
+
+/-- It does not matter where the round begins. -/
+lemma round_eq (p : Position) (i : ZMod 8) : (round p i : Cycle Bool) = colours p := by
+  have next (i : ZMod 8) : (round p (i + 1) : Cycle Bool) = round p i := by
+    rw [Cycle.coe_eq_coe]
+    have first : round p i = (content p (ring i)).toList ++
+        (List.range 7).filterMap (fun n : ℕ => content p (ring (i + 1 + n))) := by
+      rw [round, List.range_succ_eq_map, List.filterMap_cons, List.filterMap_map]
+      have : (fun n : ℕ => content p (ring (i + 1 + n))) =
+          (fun n : ℕ => content p (ring (i + n))) ∘ Nat.succ := by
+        funext n
+        simp only [Function.comp, Nat.cast_succ, add_assoc, add_comm (1 : ZMod 8)]
+      rw [this]
+      cases h : content p (ring i) <;> simp [h]
+    have last : round p (i + 1) =
+        (List.range 7).filterMap (fun n : ℕ => content p (ring (i + 1 + n))) ++
+          (content p (ring i)).toList := by
+      have eight : i + 1 + 7 = i := by clear * -; revert i; decide
+      rw [round, List.range_succ, List.filterMap_append]
+      cases h : content p (ring i) <;> simp [eight, h]
+    rw [first, last]
+    exact List.isRotated_append
+  have all (n : ℕ) : (round p n : Cycle Bool) = colours p := by
+    induction n with
+    | zero => simp [colours]
+    | succ n ih => rw [Nat.cast_succ, next, ih]
+  simpa using all i.val
+
+/-- A move to the next place: a round that begins at the old place meets the same colours. -/
+lemma colours_forward {p q : Position} {k : Knight} {i : ZMod 8} (old : p k = ring i)
+    (new : q k = ring (i + 1)) (empty : ∀ j, p j ≠ q k) (stay : ∀ j, j ≠ k → q j = p j) :
+    colours p = colours q := by
+  have pi : content p (ring (i + 1)) = none := by
+    have free (j : Knight) : p j ≠ ring (i + 1) := new ▸ empty j
+    simp [content, free]
+  have away (j : Knight) : q j ≠ ring i := by
+    by_cases hj : j = k
+    · subst hj; rw [← old]; exact (empty j).symm
+    · rw [stay j hj, ← old]; exact fun h => hj (p.injective h)
+  have qi : content q (ring i) = none := by simp [content, away]
+  have same : content q (ring (i + 1)) = content p (ring i) := by
+    simp [content, ← old, ← new]
+  have rest (n : ZMod 8) (h0 : n ≠ 0) (h1 : n ≠ 1) :
+      content p (ring (i + n)) = content q (ring (i + n)) := by
+    have iff (j : Knight) : p j = ring (i + n) ↔ q j = ring (i + n) := by
+      by_cases hj : j = k
+      · subst hj
+        rw [old, new, ring_injective.eq_iff, ring_injective.eq_iff]
+        simp [h0, h1.symm]
+      · rw [stay j hj]
+    simp only [content, iff]
+  rw [← round_eq p i, ← round_eq q i]
+  congr 1
+  have r2 := rest 2 (by decide) (by decide)
+  have r3 := rest 3 (by decide) (by decide)
+  have r4 := rest 4 (by decide) (by decide)
+  have r5 := rest 5 (by decide) (by decide)
+  have r6 := rest 6 (by decide) (by decide)
+  have r7 := rest 7 (by decide) (by decide)
+  simp only [round, List.filterMap_nil, show List.range 8 = [0, 1, 2, 3, 4, 5, 6, 7] from rfl, List.filterMap_cons,
+    Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, add_zero, pi, qi, same, r2, r3, r4, r5, r6, r7]
+
+/-- The order of the colours has the same value at neighbours. -/
+lemma colours_move {p q : OnRing} (e : positions.Adj p q) : colours p.1 = colours q.1 := by
+  have m := e
+  obtain ⟨k, jump, empty, stay⟩ := m
+  obtain ⟨i, hi⟩ := p.2 k
+  obtain ⟨j, hj⟩ := q.2 k
+  have step := jump
+  rw [hi, hj, ring_jump] at step
+  rcases step with rfl | rfl
+  · exact colours_forward hi hj empty stay
+  · -- the move back goes to the next place
+    have old : ∀ l, q.1 l ≠ p.1 k := fun l h => by
+      by_cases hl : l = k
+      · subst hl; exact empty l h.symm
+      · rw [stay l hl] at h; exact hl (p.1.injective h)
+    exact (colours_forward hj (by rw [hi, sub_add_cancel]) old
+      fun l hl => (stay l hl).symm).symm
+
+/-- The first position. -/
+def begin : OnRing := ⟨start, by decide⟩
+
+/-- White on `1` and `9`, black on `7` and `3`. -/
+def crossed : OnRing := ⟨⟨![(0, 0), (2, 0), (0, 2), (2, 2)], by decide⟩, by decide⟩
+
+/-- White, black, black, white at the beginning, and alternating colours in the other position. -/
+lemma colours_values : colours begin.1 = ([true, false, false, true] : List Bool) ∧
+    colours crossed.1 = ([true, false, true, false] : List Bool) := by decide
+
+lemma colours_differ : colours begin.1 ≠ colours crossed.1 := by
+  rw [colours_values.1, colours_values.2]
+  decide
+
+/-- By part (c) of `comb.walks.connected` the graph of positions is not connected. -/
+lemma not_connected : ¬positions.Connected := by
+  intro con
+  have : Nonempty OnRing := ⟨begin⟩
+  have c : Connected.OnlyConstant.{0, 0} positions :=
+    ((Connected.three positions).out 1 3).mp con.preconnected
+  exact colours_differ (c _ (fun p => colours p.1) (fun _ _ => colours_move) begin crossed)
+
 /-- `comb.walks.eg-knights`. The exchange is possible in `16` moves and not in fewer; when the
 colours are exchanged, each knight stands on the opposite corner; and equal colours never stand in
-opposite corners. -/
+opposite corners. In the graph of positions on the ring, the order of the colours has the same value at
+neighbours and is not constant, and the graph is not connected. -/
 theorem knights :
     (∃ p, Exchanged p ∧ Moves 16 start p) ∧
     (∀ n p, Moves n start p → Exchanged p → 16 ≤ n ∧ p = lap 16) ∧
-    ∀ n p, Moves n start p → ¬Crossed p := by
+    (∀ n p, Moves n start p → ¬Crossed p) ∧
+    (∀ p q, positions.Adj p q → colours p.1 = colours q.1) ∧
+    (∃ p q : OnRing, colours p.1 ≠ colours q.1) ∧ ¬positions.Connected := by
   refine ⟨⟨lap 16, ?_, lap_moves 16 (by omega)⟩, fun n p m e => ⟨sixteen m e, ?_⟩,
-    fun n p => never⟩
+    fun n p => never, fun _ _ => colours_move, ⟨begin, crossed, colours_differ⟩, not_connected⟩
   · constructor
     · rintro k (rfl | rfl) <;> simp [lap_end]
     · rintro k (rfl | rfl) <;> simp [lap_end]

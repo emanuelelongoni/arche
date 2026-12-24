@@ -1,0 +1,28 @@
+id: ana.sparse.spark
+kind: statement
+cluster: ana-sparse
+status: draft
+title: When a sparse solution is the only one
+gist: Different vectors with few nonzero entries have different measurements exactly when small sets of columns
+  are independent.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix and $s\ge0$ an integer. The following are equivalent.
+
+  (a) If $x$ and $z$ are $s$-sparse and $Ax=Az$, then $x=z$.
+
+  (b) The only $2s$-sparse vector $v$ with $Av=0$ is $v=0$.
+
+  (c) Every set of at most $2s$ columns of $A$, taken at different places, is linearly independent.
+
+  If these conditions hold and $2s\le n$, then $m\ge2s$. Conversely, let $2s\le m$, let $t_1,\ldots,t_n$ be different real numbers, and let $A$ have the entry $t_j^{\,i-1}$ in row $i$ and column $j$. Then the conditions hold, however large $n$ is.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.setting
+  capability: read
+  reason: Know what sparse vectors and their measurements are.
+- atom: lin.dimension.injective-iff-surjective
+  capability: read
+  reason: Independent columns are a matter of dimension.

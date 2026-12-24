@@ -1,0 +1,19 @@
+id: logic.termination.false-bound
+kind: refuted-claim
+cluster: logic-termination
+status: draft
+title: Is the running time of a halting program primitive recursive
+gist: Perhaps a program that halts for every input has a running time that can be bounded by nested loops with known
+  lengths.
+body: |-
+  A *while-program* uses finitely many variables with values in $\mathbb N$. It is built from the assignments $x:=0$, $x:=y$, $x:=y+1$ and $x:=\max(y-1,0)$, where $x$ and $y$ may be the same variable, by three constructions: "$P$; $Q$", "if $x=0$ then $P$ else $Q$" and "while $x\ne0$ do $P$". Each assignment and each test of a condition counts as one step. At the start one variable has the value $n$, the *input*, and all others are $0$.
+
+  Let $P$ be a while-program that halts for every input $n$. Then there is a primitive recursive function $g$ such that $P$ makes at most $g(n)$ steps for every input $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know primitive recursive functions.

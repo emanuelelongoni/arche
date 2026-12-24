@@ -1,0 +1,44 @@
+id: geo.schemes.false-points.witness
+kind: witness
+cluster: geo-schemes
+status: draft
+title: Many schemes with one point
+gist: The spectra of all fields have one point, and so has the spectrum of the dual numbers.
+body: |-
+  A field has only one prime ideal. So $\operatorname{Spec}\mathbb Q$ and $\operatorname{Spec}\mathbb R$ are spaces with one point, and they are homeomorphic. An isomorphism of schemes would give an isomorphism of their rings of global sections. But $\mathbb Q$ is countable and $\mathbb R$ is not. So the schemes are not isomorphic.
+
+  *A nilpotent function*
+
+  The ring $\mathbb Q[\varepsilon]$ of dual numbers also has only one prime ideal, namely $(\varepsilon)$. So $\operatorname{Spec}\mathbb Q[\varepsilon]$ has one point too. It is not isomorphic to the spectrum of a field, because its ring has the nilpotent element $\varepsilon\ne0$.
+
+  *What is true*
+
+  A scheme consists of its space and its sheaf of rings. By [[geo.schemes.functor]] an affine scheme is determined by its ring of global sections.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.schemes.false-points
+requires:
+- atom: geo.schemes.false-points
+  capability: read
+  reason: Test the claim on schemes with one point.
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Compare affine schemes by their rings.
+- atom: geo.schemes.nilpotent
+  capability: read
+  reason: Know the dual numbers.
+parts:
+- id: a-nilpotent-function
+  title: A nilpotent function
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Schemes/FalsePoints.lean
+  declaration: Arche.Lessons.Schemes.FalsePoints.witness
+  scope: 'Spec Q and Spec R have one point each, are homeomorphic and not isomorphic, because an isomorphism would
+    give a bijection of Q and R by the global sections; hence the negation of the claim in every universe. Spec
+    Q[e] has the one point (e) and is homeomorphic but not isomorphic to the spectrum of any field. The section
+    "What is true" is proved as: affine schemes with isomorphic rings of global sections are isomorphic, from the
+    certificate of geo.schemes.functor.'

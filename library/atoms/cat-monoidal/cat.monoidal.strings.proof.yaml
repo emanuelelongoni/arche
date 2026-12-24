@@ -1,0 +1,63 @@
+id: cat.monoidal.strings.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: One move is one interchange
+gist: The two orders of the boxes are the two ways to write one tensor product as a composition.
+body: |-
+  *The idea*
+
+  For $f:X\to X'$ and $g:Y\to Y'$ the interchange law says $(1_{X'}\otimes g)\circ(f\otimes1_Y)=f\otimes g=(f\otimes1_{Y'})\circ(1_X\otimes g)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. It is enough to consider one move, since the other layers do not change. The values of the two pairs of layers are
+  $$\bigl(1_{[u]}\otimes1_{[b(g)]}\otimes1_{[v]}\otimes[h]\otimes1_{[w]}\bigr)\circ\bigl(1_{[u]}\otimes[g]\otimes1_{[v]}\otimes1_{[a(h)]}\otimes1_{[w]}\bigr)$$
+  and the same with the two factors in the other order and $a(g)$, $b(h)$ in the places of $b(g)$, $a(h)$. By the interchange law both are $1_{[u]}\otimes[g]\otimes1_{[v]}\otimes[h]\otimes1_{[w]}$.
+
+  *Step 2.* The value of the two diagrams side by side is $[D]\otimes[E]$. If one adds $x$ on the right in all layers of $D$, each value $d$ is replaced by $d\otimes1_{[x]}$, and by the interchange law the composition is $[D]\otimes1_{[x]}$. In the same way the layers of $E$ give $1_{[w']}\otimes[E]$. The composition is $[D]\otimes[E]$.
+
+  *Step 3.* The two orders are connected by moves. Let $D$ have $m$ layers and $E$ have $n$ layers. The last layer of $D$ and the first layer of $E$ are consecutive, and they have the form $(u,g,v\,a(h)\,w)$, $(u\,b(g)\,v,h,w)$. So a move exchanges them. After $mn$ such moves all layers of $E$ come before those of $D$: each move exchanges one layer of $D$ with one of $E$ and does not change the order inside of $D$ or of $E$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.strings
+requires:
+- atom: cat.monoidal.strings
+  capability: read
+  reason: Know layers, moves and values.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Use the interchange law.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One move
+- id: s2
+  output: The value of the two diagrams side by side is $[D]\otimes[E]$.
+  title: Side by side
+  after:
+  - s1
+- id: s3
+  output: The two orders are connected by moves.
+  title: Moving a whole diagram
+hypotheses:
+- hypothesis: $\mathcal C$ is a strict monoidal category, so the interchange law holds.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monoidal/Strings.lean
+  declaration: Arche.Lessons.Monoidal.Strings.strings
+  scope: Parts (a) and (b) in full, for layers and diagrams as sequences of triples (u, g, v) with words as lists,
+    the move as an inductive relation and the equivalence relation it generates. Follows the three steps of the
+    prose; the theorem exchange in the file gives the exact number mn of moves of step 3. A strict monoidal category
+    is a Mathlib monoidal category whose products of objects are strictly associative and unital and whose α, λ,
+    ρ are the arrows given by these equalities; values are therefore compared after the identification of equal
+    objects.

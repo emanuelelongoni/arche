@@ -12,17 +12,17 @@ body: |-
 
   *The argument*
 
-  Let $F=a_0(x)y^d+\cdots+a_d(x)$ with $a_0\ne0$. By Gauss's lemma $F$ is irreducible in $\mathbb C(x)[y]$. So it has no common factor with its derivative $F_y$, and there are polynomials $A,B\in\mathbb C[x,y]$ with $AF+BF_y=r(x)\ne0$. Let $S$ be the finite set of the zeros of $a_0r$ together with $\infty$.
+  Let $F=a_0(x)y^d+\cdots+a_d(x)$ with $a_0\ne0$. By [[ring.content.criterion]], a form of Gauss's lemma, $F$ is irreducible in $\mathbb C(x)[y]$. So it has no common factor with its derivative $F_y$, and there are polynomials $A,B\in\mathbb C[x,y]$ with $AF+BF_y=r(x)\ne0$. Let $S$ be the finite set of the zeros of $a_0r$ together with $\infty$.
 
   *Step 1.* The set $E=\{(a,b)\in C:a\notin S\}$ is a covering of $\widehat{\mathbb C}\setminus S$ with $d$ sheets, where the sheets are given by holomorphic functions $y_i(a)$. For $a\notin S$ the polynomial $F(a,y)$ has the degree $d$ and no multiple zeros, as $F$ and $F_y$ have no common zero over $a$. Near each of the $d$ solutions the equation can be solved for $y$ by a differentiable function of $a$, by [[ana.contract.implicit-function]]. Its derivative $-F_x/F_y$ is complex linear, so it is holomorphic.
 
-  *Step 2.* $E$ is connected. Let $E_1$ be a component, a covering with $m$ sheets, $1\le m\le d$. The coefficients of $G=\prod_{(a,b)\in E_1}(Y-b)$ are holomorphic functions of $a\notin S$. The number $c=a_0(a)b$ satisfies $c^d+a_1c^{d-1}+a_0a_2c^{d-2}+\cdots=0$. So $|c|\le1+|a_1|+|a_0a_2|+\cdots$. So near a point of $S$ the solutions $b$ grow at most like a power of the distance, and the coefficients of $G$ have at most poles. By [[geo.riemann-surfaces.sphere]] they are rational functions of $a$. So $G$ divides $F$ in $\mathbb C(x)[Y]$, and so $m=d$.
+  *Step 2.* $E$ is connected. Let $E_1$ be a component, a covering with $m$ sheets, $1\le m\le d$. For fixed $a\notin S$ let $G=\prod_b(Y-b)$, where $b$ runs through the $m$ numbers with $(a,b)\in E_1$. The coefficients of $G$ are holomorphic functions of $a\notin S$. The number $c=a_0(a)b$ satisfies $c^d+a_1c^{d-1}+a_0a_2c^{d-2}+\cdots=0$. So $|c|\le1+|a_1|+|a_0a_2|+\cdots$. So near a point $s\in S$ the solutions $b$ are at most a constant times a power of $\frac1{|a-s|}$, or of $|a|$ for $s=\infty$. The same holds for the coefficients of $G$. Multiplied by a high power of $a-s$, or of $\frac1a$, they are bounded, and by [[ana.complex.removable]] they extend to $s$. So they have at most poles. By [[geo.riemann-surfaces.sphere]] they are rational functions of $a$. So $G$ divides $F$ in $\mathbb C(x)[Y]$, and so $m=d$.
 
   *Step 3.* Parts (a) and (b) hold. Complete $E$ by [[geo.riemann-surfaces.punctures]] to a compact surface $X$ with $x:X\to\widehat{\mathbb C}$ of degree $d$. By the bound in the second step $y$ has at most poles at the added points. $F(x,y)=0$ holds on $E$ and so on $X$. The sets $X\setminus E$ and $C\setminus E$ are finite: for $a\in\mathbb C$ the polynomial $F(a,y)$ is not $0$, since $F$ is irreducible and $d\ge1$.
 
   *Step 4.* Part (c) holds. Let $h$ be meromorphic on $X$. For $a\notin S$, except for finitely many values with a pole of $h$, let $P_1,\ldots,P_d$ be the points over $a$ and $b_i=y(P_i)$. Let
   $$G(a,Y)=\sum_{i=1}^dh(P_i)\frac{F(a,Y)}{Y-b_i}.$$
-  This is a polynomial in $Y$, whose coefficients do not depend on the numbering of the points. As before they are rational functions of $a$. For $Y=b_j$ only the term with $i=j$ remains, and it is $h(P_j)F_y(a,b_j)$. So $h=\frac{G(x,y)}{F_y(x,y)}$. $\blacksquare$
+  This is a polynomial in $Y$, whose coefficients do not depend on the numbering of the points. We show that they are rational functions of $a$. They are holomorphic outside a finite set. Let $s$ be one of the values left out, and let $P$ be a point of $X$ over it. There is a chart $u$ at $P$ with $x-s=u^e$, or $\frac1x=u^e$ for $s=\infty$. As $h$ has at most a pole at $P$, $|h|$ is near $P$ at most a constant times a power of $\frac1{|u|}$, and so a constant times a power of $\frac1{|x-s|}$, or of $|x|$. The same holds for $y$. So the coefficients of $G$ also grow at most like a power near $s$, and as in the second step they have at most poles. By [[geo.riemann-surfaces.sphere]] they are rational. For $Y=b_j$ only the term with $i=j$ remains, and it is $h(P_j)F_y(a,b_j)$. So $h=\frac{G(x,y)}{F_y(x,y)}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -38,6 +38,12 @@ requires:
 - atom: ana.contract.implicit-function
   capability: apply
   reason: Solve the equation near a simple solution.
+- atom: ring.content.criterion
+  capability: apply
+  reason: Pass from polynomials in two variables to polynomials over a field.
+- atom: ana.complex.removable
+  capability: apply
+  reason: See that bounded functions extend and that slow growth means a pole.
 parts:
 - id: idea
   title: The idea
@@ -64,3 +70,12 @@ steps:
   title: All functions
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/RiemannSurfaces/Algebraic.lean
+  declaration: Arche.Lessons.RiemannSurfaces.Algebraic.algebraic
+  scope: 'Parts (a), (b), (c) for an irreducible F in ℂ[x][y] of degree d ≥ 1 in y, with meromorphic functions as
+    holomorphic maps to the sphere that are not constantly ∞: F(x,y)=0 wherever both values are finite, a bijection
+    of the surface without a finite set to the curve without a finite set, x of degree d, and each meromorphic h
+    equal to G(x,y)/H(x,y) off a finite set with H(x,y) not 0 there. The proof follows the four steps (covering,
+    connectedness by symmetric functions, completion by the theorem on punctures, interpolation of h); in step 2
+    the polynomial of a component is compared with F by its common zeros and the degree, not by a division.'

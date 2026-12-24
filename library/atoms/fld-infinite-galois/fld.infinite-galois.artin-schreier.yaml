@@ -1,0 +1,29 @@
+id: fld.infinite-galois.artin-schreier
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Abelian extensions of exponent p in characteristic p
+gist: In characteristic p the roots of x^p − x = a take the place of p-th roots.
+body: |-
+  Let $K$ be a field of characteristic $p>0$, and let $\Omega$ be an algebraic closure of $K$. Put $\wp(x)=x^p-x$. This is an additive map, and $\wp(x)=0$ exactly for $x\in\mathbb F_p$. For an additive group $\Delta$ with $\wp(K)\subseteq\Delta\subseteq K$ let $L_\Delta\subseteq\Omega$ be the field generated over $K$ by all $\alpha\in\Omega$ with $\wp(\alpha)\in\Delta$.
+
+  (a) The extension $L_\Delta/K$ is Galois, its group $G$ is abelian, and $\sigma^p=1$ for all $\sigma\in G$.
+
+  (b) The map $\Delta\mapsto L_\Delta$ is a bijection from the set of all additive groups between $\wp(K)$ and $K$ to the set of all fields $L$ with $K\subseteq L\subseteq\Omega$ for which $L/K$ is Galois with an abelian group in which $\sigma^p=1$ for all $\sigma$. The inverse map sends $L$ to $\Delta(L)=K\cap\wp(L)$.
+
+  (c) For $a\in\Delta$ choose $\alpha\in L_\Delta$ with $\wp(\alpha)=a$ and put $\chi_a(\sigma)=\sigma(\alpha)-\alpha$. This does not depend on $\alpha$, and $a\mapsto\chi_a$ defines an isomorphism from $\Delta/\wp(K)$ to the group of all continuous homomorphisms from $G$ to the additive group $\mathbb F_p$.
+
+  (d) If $\Delta/\wp(K)$ is finite, then $[L_\Delta:K]=|\Delta/\wp(K)|$.
+
+  For $K=\mathbb F_p$ we have $\wp(K)=0$. So there are exactly two groups $\Delta$, and exactly one extension of $\mathbb F_p$ in $\Omega$ with a group of order $p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.infinite-galois.kummer
+  capability: recognise
+  reason: Compare with the case where $n$ is not divisible by the characteristic.
+- atom: fld.galois.artin-schreier
+  capability: recognise
+  reason: See the cyclic extensions of degree $p$ as a special case.

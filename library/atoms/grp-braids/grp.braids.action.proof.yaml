@@ -1,0 +1,52 @@
+id: grp.braids.action.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Remove one strand after the other
+gist: A braid that acts trivially is a product of a free part and a braid with fewer strands, and both parts are
+  trivial.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. We use induction on $n$. For $n=1$ the group is trivial. Let $n\ge2$, and let $\beta\in B_n$ act trivially on $F_n$. As $\beta(x_i)$ is a conjugate of $x_{p(\beta)(i)}$, and different generators are not conjugate, $p(\beta)=1$. By part (a) of [[grp.braids.combing]] $\beta=u\beta'$ with $u\in U$ and $\beta'\in B'$. The elements of $B'$ fix $x_n$, so $u=\beta\beta'^{-1}$ fixes $x_n$ as well. By part (d) of [[grp.braids.combing]] $u=1$. So $\beta=\beta'$ is the image of some $\gamma\in B_{n-1}$. The action of $\gamma$ on $F_{n-1}$ is the restriction of the action of $\beta'$, so it is trivial. By induction $\gamma=1$, and $\beta=1$.
+
+  *Step 2.* Part (b) holds. If $\gamma\in B_{n-1}$ is mapped to $1$, then $\gamma$ acts trivially on $F_{n-1}\subseteq F_n$. By (a) $\gamma=1$.
+
+  *Step 3.* Part (c) holds. By (b) we may regard $B_1\subseteq B_2\subseteq\cdots\subseteq B_n$ as subgroups. Let $N_k=P_k$ for $1\le k\le n$. For $k\ge2$ we have $U\subseteq P_k$ for the group $U$ of [[grp.braids.combing]] with $k$ in place of $n$, because $p(\sigma_j^2)=1$. An element $u\beta'$ with $u\in U$ and $\beta'\in B_{k-1}$ belongs to $P_k$ exactly if $\beta'\in P_{k-1}$. So $P_k=U\cdot P_{k-1}$ with $U\cap P_{k-1}=\{1\}$ and $U$ normal and free of rank $k-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.action
+requires:
+- atom: grp.braids.combing
+  capability: apply
+  reason: Split off the movement of the last strand.
+- atom: grp.braids.automorphisms
+  capability: apply
+  reason: Know the images of the generators up to conjugation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Faithfulness
+- id: s2
+  output: Part (b) holds.
+  title: Fewer strands
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Pure braids
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Braids/Action.lean
+  declaration: Arche.Lessons.Braids.Action.action
+  scope: Part (a) with the isomorphism onto a group of automorphisms; the word problem as an equivalence between
+    equal braids and equal effects of two words on all generators, where the effect is computed letter by letter;
+    part (b); part (c) with the chain, N_k ≅ P_k, and N_k as the internal semidirect product of a normal subgroup,
+    free of rank k-1, and N_{k-1}. The steps follow the prose. That the comparison is an algorithm is not a separate
+    statement.

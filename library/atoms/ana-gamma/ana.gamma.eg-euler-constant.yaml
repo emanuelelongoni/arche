@@ -18,3 +18,12 @@ requires:
 - atom: ana.gamma.euler-maclaurin
   capability: apply
   reason: Compare a sum with an integral.
+lean:
+  path: lean/Arche/Lessons/Examples/EulerConstant.lean
+  declaration: Arche.Lessons.Examples.EulerConstant.example_euler_constant
+  scope: 'For every n ≥ 1 the formula for γ with the corrections and the remainder R as an integral over (n,∞),
+    obtained as in the text: the certified formula of Euler and Maclaurin for 1/x on [n,n+N] with m = 4, then N
+    → ∞. Also B₄(x) = x²(1−x)² − 1/30 and |B₄| ≤ 1/30 on [0,1], |R| ≤ 1/(120n⁴), H₁₀ = 7381/2520, the digits of
+    H₁₀ and ln 10, 0.5772148 < γ < 0.5772165, and the uncorrected value between 0.626 and 0.627. γ is Mathlib''s
+    constant, defined as the limit of H_n − ln(n+1), and its convergence for H_n − ln n is Mathlib''s; none of Mathlib''s
+    numerical bounds of γ is used.'

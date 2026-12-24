@@ -1,0 +1,87 @@
+id: nt.local-fields.monogenic.proof
+kind: proof
+cluster: nt-local-fields
+status: draft
+title: A root of unity plus a uniformiser
+gist: The sum of a root of unity and a uniformiser generates the residue field, and a polynomial in it is a uniformiser.
+body: |-
+  *The idea*
+
+  To generate $\mathcal O_L$ one needs the residue field and a uniformiser. A root of unity $\zeta$ gives the first one. If we move $\zeta$ a little, the new element still generates the residue field, and the minimal polynomial of $\zeta$ has a small value at it.
+
+  *The argument*
+
+  Let $e=e(L/K)$, $f=f(L/K)$, and let $\pi_K$ and $\pi_L$ be uniformisers.
+
+  *Step 1.* There are $\zeta\in\mathcal O_L$ and a monic polynomial $g\in\mathcal O_K[X]$ with $g(\zeta)=0$ and $g'(\zeta)\notin\mathfrak p_L$ such that the class of $\zeta$ generates $k_L$ over $k_K$. By [[nt.local-fields.unramified]] $L$ contains a root of unity $\zeta$ of order $q^f-1$, and $K(\zeta)$ has degree $f$ over $K$. The class of $\zeta$ generates $k_L$, since its powers are all nonzero elements. Let $g$ be the minimal polynomial of $\zeta$ over $K$. Its coefficients are in $\mathcal O_K$, since they are integral over $\mathcal O_K$. The class of $g$ in $k_K[X]$ has degree $f$ and vanishes at the class of $\zeta$, which has degree $f$ over $k_K$. So it is the minimal polynomial of this class. By [[ring.multiple.finite]] its roots are simple, and $g'(\zeta)\notin\mathfrak p_L$.
+
+  *Step 2.* For $\alpha=\zeta+\pi_L$ we have $v_L(g(\alpha))=1$. The binomial formula gives $g(\alpha)=g(\zeta)+g'(\zeta)\pi_L+c\pi_L^2$ with $c\in\mathcal O_L$. The first term is $0$, and the second one has the value $1$.
+
+  *Step 3.* If the class of $\alpha\in\mathcal O_L$ generates $k_L$ over $k_K$ and $\mathcal O_K[\alpha]$ contains an element $h$ with $v_L(h)=1$, then $\mathcal O_L=\mathcal O_K[\alpha]$. Let $M=\mathcal O_K[\alpha]$. For every $x\in\mathcal O_L$ there is $y\in M$ with $x-y\in\mathfrak p_L=h\mathcal O_L$. So $\mathcal O_L=M+h\mathcal O_L$. Insert this formula into itself $e$ times. This gives $\mathcal O_L=M+h^e\mathcal O_L=M+\pi_K\mathcal O_L$, since $v_L(h^e)=e=v_L(\pi_K)$. The $\mathcal O_K$-module $\mathcal O_L$ is finitely generated [[nt.local-fields.extension]]. So $M=\mathcal O_L$ by [[ring.comm.nakayama]]. With the second step this proves the theorem.
+
+  *Step 4.* If $L/K$ is unramified, then $\mathcal O_L=\mathcal O_K[\zeta]$, and if it is totally ramified, then $\mathcal O_L=\mathcal O_K[\pi_L]$. In the unramified case use the third step with $\alpha=\zeta$ and $h=\pi_K$. The other case is part of [[nt.local-fields.totally]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.local-fields.monogenic
+requires:
+- atom: nt.local-fields.monogenic
+  capability: read
+  reason: Know what has to be generated.
+- atom: nt.local-fields.unramified
+  capability: apply
+  reason: Generate the residue field by a root of unity.
+- atom: ring.multiple.finite
+  capability: apply
+  reason: Know that irreducible polynomials over a finite field have simple roots.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Conclude from generators modulo a uniformiser of the base.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: Know that the integers are a finitely generated module.
+- atom: nt.local-fields.totally
+  capability: apply
+  reason: Treat the totally ramified case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\zeta\in\mathcal O_L$ and a monic polynomial $g\in\mathcal O_K[X]$ with $g(\zeta)=0$ and $g'(\zeta)\notin\mathfrak
+    p_L$ such that the class of $\zeta$ generates $k_L$ over $k_K$.
+  title: A polynomial that vanishes at a root of unity
+- id: s2
+  output: For $\alpha=\zeta+\pi_L$ we have $v_L(g(\alpha))=1$.
+  title: A generator that also gives a uniformiser
+  after:
+  - s1
+- id: s3
+  output: If the class of $\alpha\in\mathcal O_L$ generates $k_L$ over $k_K$ and $\mathcal O_K[\alpha]$ contains
+    an element $h$ with $v_L(h)=1$, then $\mathcal O_L=\mathcal O_K[\alpha]$.
+  title: The generated ring is everything
+  after:
+  - s2
+- id: s4
+  output: If $L/K$ is unramified, then $\mathcal O_L=\mathcal O_K[\zeta]$, and if it is totally ramified, then $\mathcal
+    O_L=\mathcal O_K[\pi_L]$.
+  title: The unramified and the totally ramified case
+  after:
+  - s3
+hypotheses:
+- hypothesis: the residue field is finite
+  used_in:
+  - s1
+- hypothesis: '[L:K] is finite'
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/Monogenic.lean
+  declaration: Arche.Lessons.LocalFields.Monogenic.monogenic
+  scope: For every finite extension L/K of local fields there is α with 𝒪_L = 𝒪_K[α]; in the unramified case every
+    root of unity of order |k_L| - 1 has this property and there is one, in the totally ramified case every uniformiser
+    has it. The steps are step1, step2 and step3 as in the text, with α = ζ + π_L and Nakayama's lemma. The transfer
+    of the theorem on unramified extensions from subfields of Ω to an arbitrary L is in UnramifiedPart.lean.

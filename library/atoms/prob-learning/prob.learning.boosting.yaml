@@ -1,0 +1,29 @@
+id: prob.learning.boosting
+kind: statement
+cluster: prob-learning
+status: draft
+title: AdaBoost and its margins
+gist: Rules that are slightly better than chance can be combined into a vote in which almost all examples have a
+  clear majority.
+body: |-
+  Let $x_1,\ldots,x_n$ be points of a set $X$ with labels $y_1,\ldots,y_n\in\{1,-1\}$, where $n\ge1$. Let $D_1(i)=\frac1n$ for all $i$. For $t=1,\ldots,T$, with $T\ge1$, a function $h_t:X\to\{1,-1\}$ is given whose weighted error
+  $$\varepsilon_t=\sum_{i:\,h_t(x_i)\ne y_i}D_t(i)$$
+  satisfies $0<\varepsilon_t<\frac12$. Put
+  $$\alpha_t=\frac12\ln\frac{1-\varepsilon_t}{\varepsilon_t},\qquad D_{t+1}(i)=\frac{D_t(i)e^{-\alpha_ty_ih_t(x_i)}}{Z_t},\qquad Z_t=\sum_iD_t(i)e^{-\alpha_ty_ih_t(x_i)}.$$
+  The *margin* of the example $i$ is $m_i=\dfrac{y_i\sum_t\alpha_th_t(x_i)}{\sum_t\alpha_t}\in[-1,1]$. It is positive if and only if the sign of $\sum_t\alpha_th_t(x_i)$ is $y_i$.
+
+  (a) For every real $\theta$ the share of the examples with $m_i\le\theta$ is at most
+  $$\prod_{t=1}^T2\sqrt{\varepsilon_t^{1-\theta}(1-\varepsilon_t)^{1+\theta}}.$$
+
+  (b) Suppose that there is $\gamma$ with $0<\gamma<\frac12$ and $\varepsilon_t\le\frac12-\gamma$ for all $t$. Let $0\le\theta\le\gamma$. Then this share is at most $\rho^T$ with
+  $$\rho=\sqrt{(1-2\gamma)^{1-\theta}(1+2\gamma)^{1+\theta}}<1.$$
+
+  So $m_i>\theta$ for all examples as soon as $\rho^T<\frac1n$. For $\theta=0$ we have $\rho=\sqrt{1-4\gamma^2}\le e^{-2\gamma^2}$, and all examples are classified correctly for $T>\frac{\ln n}{2\gamma^2}$. If some $\varepsilon_t$ is $0$, the single function $h_t$ is right on all examples, and the procedure stops.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know weights with the sum one on a finite set.

@@ -1,0 +1,87 @@
+id: prob.ising.peierls.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Remove a contour and count
+gist: A minus spin is enclosed by a contour, and turning over everything inside gains a factor for each unit of
+  its length.
+body: |-
+  *The idea*
+
+  Draw the border between plus and minus. It consists of closed curves in the dual grid. A long curve costs much weight, and there are only about $3^\ell$ curves of length $\ell$ near a given place.
+
+  *The argument*
+
+  Extend each configuration by $\sigma_y=1$ for $y\notin\Lambda$. The dual grid and its cycles are those of [[prob.percolation.contours]]. By part (a) there, a cycle $\gamma$ in the dual grid gives a function $h_\gamma:\mathbb Z^2\to\{0,1\}$ that is $0$ outside a finite set and that changes exactly at the edges crossed by $\gamma$. The cycle surrounds $x$ if $h_\gamma(x)=1$. Let $|\gamma|$ be the number of its edges, and let $P$ be the probability for plus boundary conditions.
+
+  *Step 1.* For each cycle $\gamma$ in the dual grid, the probability that the two ends of each edge crossed by $\gamma$ have different spins is at most $e^{-2\beta|\gamma|}$. Suppose that there is such a configuration. Then each crossed edge has an end in $\Lambda$. The points outside the box $\Lambda$ are connected with each other by edges outside, so $h_\gamma$ is constant there, and this constant is $0$. For a configuration $\sigma$ of the kind described let $\sigma'_y=-\sigma_y$ if $h_\gamma(y)=1$ and $\sigma'_y=\sigma_y$ otherwise. Then $\sigma'$ is $1$ outside $\Lambda$. The ends of the crossed edges have equal spins now, and for all other edges the product of the spins at the ends has not changed. Let $S$ be the sum of $\sigma_y\sigma_z$ over the edges $yz$ with an end in $\Lambda$. The weight is $e^{\beta S}$, and $S$ has grown by $2|\gamma|$. So $w(\sigma)=e^{-2\beta|\gamma|}w(\sigma')$. Different $\sigma$ give different $\sigma'$. Add over all such $\sigma$ and divide by $Z$.
+
+  *Step 2.* If $\sigma_x=-1$, there is a cycle $\gamma$ in the dual grid that surrounds $x$ and crosses only edges whose ends have different spins. Let $F$ be the set of the dual edges that cross edges with different spins at the ends. It is finite. Around a unit square the spin changes an even number of times, so each dual vertex lies on an even number of edges of $F$. As long as $F$ is not empty, it contains a cycle: start with an edge of $F$ and go on along edges of $F$ without turning back, which is possible because no dual vertex lies on exactly one edge. At the first return to a dual vertex a cycle is closed. When its edges are removed all degrees stay even. So $F$ is a disjoint union of cycles $\gamma_1,\ldots,\gamma_m$. The function that is $1$ at the minus spins and $0$ at the plus spins changes exactly at the edges crossed by $F$. The sum $h_{\gamma_1}+\cdots+h_{\gamma_m}$ modulo $2$ does the same, and both are $0$ outside a finite set. By uniqueness they agree. At $x$ the value is $1$, so $h_{\gamma_i}(x)=1$ for some $i$.
+
+  *Step 3.* There are at most $\frac\ell2\,3^{\ell-1}$ cycles of length $\ell$ in the dual grid that surround $x$, and there are none with $\ell<4$. Here two cycles with the same set of edges count as one, since the event in the first step depends only on this set. A cycle in the grid has at least four edges. Let $\gamma$ surround $x=(x_1,x_2)$. Along the row of $x$ the function $h_\gamma$ is $1$ at $x$ and $0$ far away on both sides. So $\gamma$ crosses an edge from $(x_1+k,x_2)$ to $(x_1+k+1,x_2)$ with some $k\ge0$, and also an edge of the row to the left of $x$. The first crossing happens at the first coordinate $x_1+k+\frac12$, the second one at most at $x_1-\frac12$. Going from one to the other and back takes at least $2(k+1)$ horizontal steps. So $k+1\le\frac\ell2$. For a given $k$ start with the dual edge that crosses there, upwards. At each of the other $\ell-1$ steps the cycle does not turn back, so there are at most three choices. A cycle can be run through from any of its edges and in either direction, so each cycle around $x$ is counted for some $k$.
+
+  *Step 4.* We have $\langle\sigma_x\rangle^+_{\Lambda,\beta}\ge1-\frac{q^4(4-3q)}{3(1-q)^2}$ for $q=3e^{-2\beta}<1$, and this is at least $\frac9{10}$ for $\beta\ge1$. By the first three steps
+  $$P(\sigma_x=-1)\le\sum_{\ell\ge4}\frac\ell2\,3^{\ell-1}e^{-2\beta\ell}=\frac16\sum_{\ell\ge4}\ell q^\ell=\frac{q^4(4-3q)}{6(1-q)^2}.$$
+  The last equation follows from $(1-q)\sum_{\ell\ge4}\ell q^\ell=4q^4+q^5+q^6+\cdots=4q^4+\frac{q^5}{1-q}$. Now $\langle\sigma_x\rangle=1-2P(\sigma_x=-1)$. For $\beta\to\infty$ we have $q\to0$, and the bound tends to $1$. For $\beta\ge1$ we have $q\le3e^{-2}<0.407$. The sum $\sum\ell q^\ell$ grows with $q$, and for $q=0.407$ the right side is less than $0.037<\frac1{20}$. So $\langle\sigma_x\rangle\ge\frac9{10}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.peierls
+requires:
+- atom: prob.percolation.contours
+  capability: apply
+  reason: A finite even set of dual edges has a well defined inside.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know degrees and cycles in a graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each cycle $\gamma$ in the dual grid, the probability that the two ends of each edge crossed by $\gamma$
+    have different spins is at most $e^{-2\beta|\gamma|}$.
+  title: A given contour is unlikely
+- id: s2
+  output: If $\sigma_x=-1$, there is a cycle $\gamma$ in the dual grid that surrounds $x$ and crosses only edges
+    whose ends have different spins.
+  title: A minus spin has a contour around it
+- id: s3
+  output: There are at most $\frac\ell2\,3^{\ell-1}$ cycles of length $\ell$ in the dual grid that surround $x$,
+    and there are none with $\ell<4$.
+  title: The number of contours
+- id: s4
+  output: We have $\langle\sigma_x\rangle^+_{\Lambda,\beta}\ge1-\frac{q^4(4-3q)}{3(1-q)^2}$ for $q=3e^{-2\beta}<1$,
+    and this is at least $\frac9{10}$ for $\beta\ge1$.
+  title: The sum
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\Lambda$ is a box
+  used_in:
+  - s1
+  note: Its complement is connected, so a contour inside cannot enclose points outside.
+- hypothesis: $q=3e^{-2\beta}<1$
+  used_in:
+  - s4
+  note: So the series converges.
+- hypothesis: All spins outside $\Lambda$ are $1$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/IsingModel/Peierls.lean
+  declaration: Arche.Lessons.IsingModel.Peierls.certificate
+  scope: 'For every box of the plane and every point of it: the bound for each beta > 0 with q = 3 exp(-2 beta)
+    < 1, its limit 1 for beta to infinity, and 9/10 for beta >= 1. The four steps are those of the prose: turning
+    over the spins inside a cycle (unlikely), a cycle around each minus spin (has_contour), at most (l/2) 3^(l-1)
+    cycles of length l, none shorter than 4 (Cycles.number, Cycles.four_le), and the series (series). A cycle is
+    the set of edges of a cycle in the dual grid, a graph on Z x Z. The inside of a finite even set of dual edges
+    is proved in Contours.lean: the parity of the crossings to the right in the row, instead of the deformation
+    of closed walks. That it is 0 outside the box is seen by going to infinity along rows instead of using that
+    the complement is connected.'

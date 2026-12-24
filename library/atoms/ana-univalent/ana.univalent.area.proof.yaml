@@ -1,0 +1,80 @@
+id: ana.univalent.area.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Compare the image with a filled ellipse
+gist: The image of a ring lies inside a set that is almost an ellipse, and both areas can be computed.
+body: |-
+  *The idea*
+
+  The omitted set of $g$ has an area that is not negative. To avoid a discussion of curves, look at the image of a ring $\{s<|z|<1\}$. It is contained in a nearly elliptical set whose area is known up to a small error.
+
+  *The argument*
+
+  We may assume $b_0=0$. For $0<s<1$ let $K_s=\{|z|=s\}$.
+
+  *Step 1.* If a closed convex set $E\subseteq\mathbb C$ contains $g(K_s)$, then every $w\notin E$ is a value $g(z)$ with $0<|z|<s$. Suppose it is not. Then $h=\frac1{g-w}$ is holomorphic for $0<|z|<s$ and on $K_s$. It tends to $0$ for $z\to0$, so by [[ana.complex.removable]] it is holomorphic near the closed disc of radius $s$ with $h(0)=0$. Since $E$ is closed and convex, there is $c$ with $|c|=1$ and $\operatorname{Re}\bigl(c(u-w)\bigr)>0$ for all $u\in E$. If $\operatorname{Re}\zeta>0$, then $\operatorname{Re}\frac1\zeta>0$. So $\operatorname{Re}\frac{h}{c}>0$ on $K_s$. By [[ana.complex.cauchy-formula]] the mean of $\frac hc$ over $K_s$ is $\frac{h(0)}c=0$, a contradiction.
+
+  *Step 2.* There is $C$ such that for all sufficiently small $s$ the set $g(K_s)$ is contained in a closed convex set $E_s$ with the area $\pi\bigl(\frac1s+Cs^2\bigr)^2(1-|b_1|^2s^4)$. Let $s\le\frac12$ and $|b_1|s^2\le\frac12$, and let $L(u)=u+b_1s^2\bar u$. This is a real linear map with the determinant $1-|b_1|^2s^4>0$, and $|L(u)|\ge\frac12|u|$. For $|z|=s$ we have $\bar u=\frac z{s^2}$ with $u=\frac1z$, so $\frac1z+b_1z=L(\frac1z)$. The rest $b_2z^2+b_3z^3+\cdots$ is at most $C_1s^2$ for $s\le\frac12$. So $|L^{-1}(g(z))|\le\frac1s+2C_1s^2$. Let $C=2C_1$, and let $E_s$ be the image of the closed disc with the radius $\frac1s+Cs^2$ under $L$.
+
+  *Step 3.* For all small $s$ and all $r$ with $s<r<1$ we have
+  $$\pi\Bigl(\frac1{s^2}-\frac1{r^2}\Bigr)+\pi\sum_{n\ge1}n|b_n|^2(r^{2n}-s^{2n})\le\pi\Bigl(\frac1s+Cs^2\Bigr)^2.$$
+  Let $A=\{s<|z|<r\}$. Since $g$ is injective, no point of $g(A)$ is a value of $g$ for $0<|z|<s$. So $g(A)\subseteq E_s$ by the first step. As $g$ is injective and its real Jacobian determinant is $|g'|^2$, the area of $g(A)$ is $\int_A|g'|^2$ by [[ana.lebesgue.change-of-variables]]. In polar coordinates $g'(z)=-z^{-2}+\sum_{n\ge1}nb_nz^{n-1}$, and the integrals of products of different powers over a circle are $0$. So the area is
+  $$2\pi\int_s^r\Bigl(\varrho^{-4}+\sum_{n\ge1}n^2|b_n|^2\varrho^{2n-2}\Bigr)\varrho\,d\varrho,$$
+  which is the left side.
+
+  *Step 4.* The theorem holds. The right side of the third step is $\pi\bigl(\frac1{s^2}+2Cs+C^2s^4\bigr)$. Subtract $\frac\pi{s^2}$ and let $s\to0$. For every $N$ this gives $\sum_{n=1}^Nn|b_n|^2r^{2n}\le\frac1{r^2}$. Let $r\to1$ and then $N\to\infty$. If $|b_1|=1$, all other terms of the sum are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.area
+requires:
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the area of the image of an injective map.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Know that the value at the centre is the mean over a circle.
+- atom: ana.complex.removable
+  capability: apply
+  reason: Extend a bounded function to the centre.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a closed convex set $E\subseteq\mathbb C$ contains $g(K_s)$, then every $w\notin E$ is a value $g(z)$
+    with $0<|z|<s$.
+  title: Points outside a convex set are attained near the pole
+- id: s2
+  output: There is $C$ such that for all sufficiently small $s$ the set $g(K_s)$ is contained in a closed convex
+    set $E_s$ with the area $\pi\bigl(\frac1s+Cs^2\bigr)^2(1-|b_1|^2s^4)$.
+  title: The image of a small circle
+- id: s3
+  output: For all small $s$ and all $r$ with $s<r<1$ we have $\pi\Bigl(\frac1{s^2}-\frac1{r^2}\Bigr)+\pi\sum_{n\ge1}n|b_n|^2(r^{2n}-s^{2n})\le\pi\Bigl(\frac1s+Cs^2\Bigr)^2$.
+  title: Two areas
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s3
+hypotheses:
+- hypothesis: $g$ is injective.
+  used_in:
+  - s3
+  note: Without injectivity the integral counts parts of the image several times.
+lean:
+  path: lean/Arche/Lessons/Univalent/Area.lean
+  declaration: Arche.Lessons.Univalent.Area.area
+  scope: 'For g injective on the punctured disc with g(z) - 1/z equal to a convergent power series: the sum of n|b_n|²
+    converges and is at most 1, |b_1| ≤ 1, and |b_1| = 1 forces g(z) = 1/z + b_0 + b_1 z. The four steps are those
+    of the prose: a mean value argument for closed convex sets, the filled ellipse with its exact area, the comparison
+    of two areas with Mathlib''s formula for injective maps and polar coordinates, and the two limits. In step 1
+    the function 1/(g-w) is written as z/(1+z(ψ(z)-w)), so that no removable singularity occurs, and step 3 is stated
+    for the partial sums.'

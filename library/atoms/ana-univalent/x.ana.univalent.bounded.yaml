@@ -1,0 +1,26 @@
+id: x.ana.univalent.bounded
+kind: problem
+cluster: ana-univalent
+status: draft
+title: The second coefficient of a bounded function
+gist: An injective function whose image lies in a given disc cannot have a second coefficient near two.
+body: |-
+  Let $f\in S$, $f(z)=z+a_2z^2+\cdots$, and let $M$ be a number with $|f(z)|<M$ for all $z\in D$. Show that
+  $$|a_2|\le2\Bigl(1-\frac1M\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know what $f\in S$ means.
+- atom: ana.univalent.bieberbach-two
+  capability: read
+  reason: Know the bound for the second coefficient.
+exercises:
+- atom: ana.univalent.bieberbach-two
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

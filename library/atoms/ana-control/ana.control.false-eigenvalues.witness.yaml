@@ -1,0 +1,45 @@
+id: ana.control.false-eigenvalues.witness
+kind: witness
+cluster: ana-control
+status: draft
+title: A matrix that turns
+gist: The matrix turns with the solution, so that the solution always stays in the direction in which it is stretched.
+body: |-
+  (Markus and Yamabe) Let
+  $$A(t)=\begin{pmatrix}-1+\frac32\cos^2t&1-\frac32\sin t\cos t\\-1-\frac32\sin t\cos t&-1+\frac32\sin^2t\end{pmatrix}.$$
+
+  *The eigenvalues.* The trace is $-2+\frac32=-\frac12$. The determinant is
+  $$1-\tfrac32+\tfrac94\sin^2t\cos^2t+\bigl(1-\tfrac32\sin t\cos t\bigr)\bigl(1+\tfrac32\sin t\cos t\bigr)=\tfrac12.$$
+  So for every $t$ the eigenvalues are the zeros of $\lambda^2+\frac12\lambda+\frac12$, that is $\frac{-1\pm i\sqrt7}4$. Their real part is $-\frac14$.
+
+  *A solution that grows.* Let $x(t)=e^{t/2}\begin{pmatrix}-\cos t\\\sin t\end{pmatrix}$. The first component of $e^{-t/2}A(t)x(t)$ is
+  $$\cos t-\tfrac32\cos^3t+\sin t-\tfrac32\sin^2t\cos t=-\tfrac12\cos t+\sin t,$$
+  and the second is
+  $$\cos t+\tfrac32\sin t\cos^2t-\sin t+\tfrac32\sin^3t=\cos t+\tfrac12\sin t.$$
+  These are the components of $e^{-t/2}x'(t)$. So $x'=A(t)x$, but $|x(t)|=e^{t/2}\to\infty$.
+
+  *What is true*
+
+  For a constant matrix the eigenvalues decide [[ana.ode.stability]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.control.false-eigenvalues
+requires:
+- atom: ana.control.false-eigenvalues
+  capability: read
+  reason: The eigenvalues are the same for all times.
+- atom: ana.ode.stability
+  capability: read
+  reason: It is the true statement for constant matrices.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Control/FalseEigenvalues.lean
+  declaration: Arche.Lessons.Control.FalseEigenvalues.witness
+  scope: 'The matrix of Markus and Yamabe in full: trace, determinant, the two complex eigenvalues with real part
+    -1/4 for every t, the solution with Euclidean norm e^{t/2}, and the negation of the claim for all real n×n matrices
+    with continuous entries. The final remark on constant matrices is not part of the counterexample and is not
+    formalised.'

@@ -1,0 +1,23 @@
+id: top.dimension.small-inductive
+kind: definition
+cluster: top-dimension
+status: draft
+title: Inductive dimension
+gist: A space has dimension at most n if every point has small neighbourhoods with a boundary of dimension at most
+  n-1.
+body: |-
+  For a subset $V$ of a metric space $X$ let $\partial V=\overline V\cap\overline{X\setminus V}$ be its *boundary*. If $V$ is open, then $\partial V=\overline V\setminus V$.
+
+  The *small inductive dimension* $\operatorname{ind}X$ is defined by induction. We write $\operatorname{ind}X\le-1$ if $X$ is empty. For $n\ge0$ we write $\operatorname{ind}X\le n$ if for every $x\in X$ and every open set $U$ with $x\in U$ there is an open set $V$ with
+  $$x\in V\subseteq U\qquad\text{and}\qquad\operatorname{ind}\partial V\le n-1.$$
+  $\operatorname{ind}X$ is the smallest such $n$, and $\infty$ if there is none.
+
+  So $\operatorname{ind}X\le0$ means that the sets that are open and closed form a base. This is the idea of Poincaré: a curve is cut by points, a surface by curves, and space by surfaces.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: recognise
+  reason: Compare with the definition by coverings.

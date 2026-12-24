@@ -1,121 +1,16 @@
 import Mathlib
+import Arche.Lessons.ModularForms.FourSquaresQuotient
+
 open UpperHalfPlane hiding I
 open ModularForm ModularGroup Complex EisensteinSeries
-open scoped Real
+open scoped Real MatrixGroups
 namespace Arche.Lessons.ModularForms.FourSquares
+open HalfPlane (HP)
+open FourSquaresTheta (θ r4 up)
+open FourSquaresEisenstein FourSquaresQuotient Filter Topology
 noncomputable section
 
-/-- nt.modforms.four-squares.proof, step 1. Nonvanishing of the product
-on the right of the specialized triple-product identity. -/
-theorem product_ne_zero (p : ℂ) (hp : ‖p‖ < 1) :
-    (∏' m : ℕ, (1 - p^(2*m+2)) * (1+p^(2*m+1))^2) ≠ 0 := by
-  let a := fun m : ℕ => -(p^(2*m+2))
-  let b := fun m : ℕ => p^(2*m+1)
-  have geom := summable_norm_geometric_of_norm_lt_one hp
-  have sa : Summable (fun m => ‖a m‖) := by
-    simp only [a,norm_neg]
-    exact geom.comp_injective (show Function.Injective (fun m : ℕ => 2*m+2) by intro i j e; dsimp at e; omega)
-  have sb : Summable (fun m => ‖b m‖) :=
-    geom.comp_injective (show Function.Injective (fun m : ℕ => 2*m+1) by intro i j e; dsimp at e; omega)
-  have nz (x : ℂ) (hx : ‖x‖ < 1) : 1 + x ≠ 0 := by
-    intro he
-    have : x = -1 := by linear_combination he
-    simp [this] at hx
-  have na : ∀ m, 1 + a m ≠ 0 := by
-    intro m
-    apply nz
-    simp only [a,norm_neg,norm_pow]
-    exact pow_lt_one₀ (norm_nonneg _) hp (by omega)
-  have nb : ∀ m, 1 + b m ≠ 0 := by
-    intro m
-    apply nz
-    simp only [b,norm_pow]
-    exact pow_lt_one₀ (norm_nonneg _) hp (by omega)
-  have pa := tprod_one_add_ne_zero_of_summable na sa
-  have pb := tprod_one_add_ne_zero_of_summable nb sb
-  have ma := multipliable_one_add_of_summable sa
-  have mb := multipliable_one_add_of_summable sb
-  simp only [sub_eq_add_neg,sq]
-  rw [ma.tprod_mul (mb.mul mb),mb.tprod_mul mb]
-  exact mul_ne_zero pa (mul_ne_zero pb pb)
-
-def F := E2 ∘ ofComplex
-def E (z : ℂ) := (4 * F (2*z) - F (z/2))/3
-
-lemma period : Function.Periodic F 1 := E2_periodic
-
-lemma invert (z : ℂ) (hz : 0 < z.im) :
-    F (-1/z) = z^2 * F z + 6*z/(π*I) := by
-  let w : ℍ := ⟨z,hz⟩
-  have inv : -1/z = ((S • w : ℍ) : ℂ) := by
-    rw [modular_S_smul]
-    simp [w,div_eq_mul_inv]
-  rw [inv,show z = (w : ℂ) from rfl]
-  simp only [F,Function.comp_apply,ofComplex_apply,E2,Pi.smul_apply,smul_eq_mul,riemannZeta_two]
-  rw [G2_S_transform w]
-  have hw := ne_zero w
-  have hp : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  field_simp
-  linear_combination -2 * (π : ℂ) * w * Complex.I_sq
-
-lemma shift2 (z : ℂ) : F (z+2) = F z := by
-  rw [show z+2=z+1+1 by ring,period,period]
-
-lemma halfInv (z : ℂ) (hz : 0 < z.im) :
-    F (-2/z) = z^2/4 * F (z/2) + 3*z/(π*I) := by
-  have hh : 0 < (z/2).im := by simp; positivity
-  rw [show -2/z = -1/(z/2) by ring, invert _ hh]
-  ring
-
-/-- nt.modforms.four-squares.proof, step 2. Cancellation of both correction terms. -/
-theorem transforms (z : ℂ) (hz : 0 < z.im) :
-    E (z+2) = E z ∧ E (-1/z) = -z^2 * E z := by
-  constructor
-  · unfold E
-    rw [show 2*(z+2)=2*z+2+2 by ring,shift2,shift2,
-        show (z+2)/2=z/2+1 by ring,period]
-  · have hd : 0 < (2*z).im := by simp; positivity
-    unfold E
-    rw [show 2*(-1/z) = -2/z by ring,halfInv _ hz,
-        show -1/z/2 = -1/(2*z) by ring,invert _ hd]
-    ring
-
-/-- nt.modforms.four-squares.proof, step 3. Two inversions with intervening translation. -/
-theorem cusp (z : ℂ) (hz : 0 < z.im) :
-    3 * E (1-1/z) = z^2 * (F (z/2) - F ((z-1)/2)) := by
-  let w := (z-1)/2
-  have hw : 0 < w.im := by simp [w,div_eq_mul_inv]; positivity
-  have wn : w ≠ 0 := fun e => by simp [e] at hw
-  let u := -2-1/w
-  have hu : 0 < u.im := by
-    have pos := (UpperHalfPlane.mk w hw).im_inv_neg_coe_pos
-    simpa [u,sub_eq_add_neg] using pos
-  have uw : u*w = -z := by unfold u; field_simp; unfold w; ring
-  have uu : u^2*w+u = 2*z := by
-    calc
-      _ = u*(u*w+1) := by ring
-      _ = u*(-2*w) := by rw [uw]; unfold w; ring
-      _ = 2*z := by linear_combination -2*uw
-  have un : u ≠ 0 := fun e => by simp [e] at hu
-  have zn : z ≠ 0 := fun e => by simp [e] at hz
-  have frac : (1-1/z)/2 = -1/u := by
-    calc
-      _ = w/z := by unfold w; field_simp
-      _ = -1/u := by rw [div_eq_div_iff zn un,mul_comm w,uw,neg_one_mul]
-  have trans : F u = F (-1/w) := by
-    rw [← shift2 u,show u+2 = -1/w by unfold u; ring]
-  have evalF : F ((1-1/z)/2) = z^2 * F w + 12*z/(π*I) := by
-    rw [frac,invert _ hu,trans,invert _ hw]
-    have sq : u^2*w^2 = z^2 := by rw [← mul_pow,uw,neg_sq]
-    linear_combination F w * sq + (6/(π*I))*uu
-  unfold E
-  rw [show 2*(1-1/z) = -2/z+2 by ring,shift2,halfInv _ hz,evalF]
-  change _ = z^2 * (F (z/2) - F w)
-  ring
-
-open Finset
-def sigma (n : ℕ) : ℤ := ∑ d ∈ n.divisors, (d : ℤ)
-
+open Finset in
 /-- nt.modforms.four-squares.proof, step 5. Remove the multiples of four
 by the bijection d ↦ 4d. -/
 theorem coefficient (n : ℕ) (hn : 0 < n) :
@@ -148,6 +43,83 @@ theorem coefficient (n : ℕ) (hn : 0 < n) :
       exact h (dvd_trans b (Nat.mem_divisors.mp a).1)
     rw [empty,sum_empty,zero_add] at split
     rw [ite_eq_right h,sub_zero,split]
+
+/-! The coefficients. -/
+
+/-- The coefficients of `E` in the powers of `e^(πiz)`. -/
+def b (n : ℕ) : ℂ := (4 * (if 4 ∣ n then a (n/4) else 0) - a n)/3
+
+/-- nt.modforms.four-squares.proof, step 5: the expansion of `E`. -/
+lemma E_sum {z : ℂ} (hz : 0 < z.im) : HasSum (fun n => b n * cexp (π*I*z)^n) (E z) := by
+  have s1 := F_sum (z := z/2) (by simpa using hz)
+  rw [show 2*π*I*(z/2) = π*I*z by ring] at s1
+  have s2 := F_sum (z := 2*z) (by simpa using hz)
+  have i : Function.Injective fun m : ℕ => 4*m := fun x y h => by simpa using h
+  have s3 : HasSum (fun n : ℕ => (if 4 ∣ n then a (n/4) else 0) * cexp (π*I*z)^n) (F (2*z)) := by
+    refine (i.hasSum_iff fun n hn => ?_).mp ?_
+    · rw [ite_eq_right, zero_mul]
+      rintro ⟨k,rfl⟩
+      exact hn ⟨k,rfl⟩
+    · refine Eq.mp ?_ s2
+      congr 1
+      funext m
+      simp only [Function.comp_apply, dvd_mul_right, ite_true, Nat.mul_div_cancel_left m (by decide : 0 < 4)]
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
+      congr 2; push_cast; ring
+  refine Eq.mp ?_ (((s3.mul_left 4).sub s1).div_const 3)
+  congr 1
+  funext n
+  rw [b]; ring
+
+lemma b_eq (n : ℕ) (hn : 0 < n) :
+    b n = ((8 * ∑ d ∈ n.divisors with ¬ 4 ∣ d, (d : ℤ) : ℤ) : ℂ) := by
+  have an : a n = -24 * (sigma n : ℂ) := by simp [a, hn.ne']
+  rw [← coefficient n hn, b, an]
+  by_cases q : 4 ∣ n
+  · have : n/4 ≠ 0 := by omega
+    simp only [q, ite_true, a, this, ite_false]
+    push_cast; ring
+  · simp only [q, ite_false]
+    push_cast; ring
+
+/-- nt.modforms.four-squares.proof. For `n ≥ 1` the number of the representations of `n` as a sum
+of four squares is `8` times the sum of the divisors of `n` that are not divisible by `4`. -/
+theorem fourSquares (n : ℕ) (hn : 1 ≤ n) :
+    r4 n = 8 * ∑ d ∈ n.divisors with ¬ 4 ∣ d, d := by
+  let f : ℍ → ℂ := fun z => θ z^4
+  have par (z : ℍ) : Function.Periodic.qParam 2 z = cexp (π*I*z) := by
+    rw [Function.Periodic.qParam]; congr 1; push_cast; ring
+  have h1 (z : ℍ) : HasSum (fun n : ℕ => (r4 n : ℂ) • Function.Periodic.qParam 2 z^n) (f z) := by
+    simp only [par, smul_eq_mul]
+    exact FourSquaresTheta.θ_four z.im_pos
+  have h2 (z : ℍ) : HasSum (fun n : ℕ => b n • Function.Periodic.qParam 2 z^n) (f z) := by
+    simp only [par, smul_eq_mul, f, ← E_eq z.im_pos]
+    exact E_sum z.im_pos
+  have per : Function.Periodic (f ∘ ofComplex) (2:ℝ) := by
+    intro z
+    by_cases hz : 0 < z.im
+    · have hz' : 0 < (z + (2:ℝ)).im := by simpa using hz
+      simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz, ofComplex_apply_of_im_pos hz', f]
+      push_cast
+      rw [FourSquaresTheta.θ_two]
+    · have hz' : (z + (2:ℝ)).im ≤ 0 := by simpa using not_lt.mp hz
+      simp only [Function.comp_apply, ofComplex_apply_of_im_nonpos (not_lt.mp hz),
+        ofComplex_apply_of_im_nonpos hz']
+  have hol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) f := by
+    rw [UpperHalfPlane.mdifferentiable_iff]
+    refine (FourSquaresTheta.θ_holo.pow 4).congr fun z hz => ?_
+    simp [f, ofComplex_apply_of_im_pos hz]
+  have bdd : IsBoundedAtImInfty f :=
+    (tendsto_atImInfty_of_hasSum_qExpansion two_pos h1).isBigO_one ℝ
+  have an := analyticAt_cuspFunction_zero two_pos per hol bdd
+  have u := (qExpansion_coeff_unique two_pos an h1 n).trans
+    (qExpansion_coeff_unique two_pos an h2 n).symm
+  rw [b_eq n hn] at u
+  have v : (r4 n : ℤ) = 8 * ∑ d ∈ n.divisors with ¬ 4 ∣ d, (d : ℤ) := by exact_mod_cast u
+  apply Nat.cast_injective (R := ℤ)
+  rw [v]
+  push_cast
+  rfl
 
 end
 end Arche.Lessons.ModularForms.FourSquares

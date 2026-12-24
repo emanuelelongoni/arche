@@ -1,0 +1,87 @@
+id: grp.braids.combing.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Count cosets, and watch the last generator
+gist: A list of n cosets is closed under multiplication, and the image of the last free generator records the word
+  in the generators A.
+body: |-
+  *The idea*
+
+  In $U$ only the last strand moves. If the other strands are kept straight, the way of the last strand is an element of a free group. The action on $F_n$ makes this precise: an element of $U$ conjugates $x_n$ by an element that spells its own word.
+
+  *The argument*
+
+  *Step 1.* In $B_n$ we have $c_k\sigma_i=\sigma_ic_k$ for $i\le k-2$ and $c_k\sigma_i=\sigma_{i-1}c_k$ for $k<i\le n-1$. The first claim holds because $\sigma_i$ commutes with all factors of $c_k$. For the second one $c_k$ contains $\sigma_i\sigma_{i-1}$. Move $\sigma_i$ to the left up to this place, use $\sigma_i\sigma_{i-1}\sigma_i=\sigma_{i-1}\sigma_i\sigma_{i-1}$, and move $\sigma_{i-1}$ further to the left.
+
+  *Step 2.* For $1\le i\le n-2$ we have $\sigma_iU\sigma_i^{-1}=U$. If $i\le k-2$ or if $i\ge k+1$, then $\sigma_iA_k\sigma_i^{-1}=A_k$. In the first case $\sigma_i$ commutes with all factors. Let $i\ge k+1$. By the first step $\sigma_ic_{k+1}=c_{k+1}\sigma_{i+1}$, and $\sigma_{i+1}$ commutes with $\sigma_k$. There remain $k=i$ and $k=i+1$. Let $a=\sigma_i$, $b=\sigma_{i+1}$ and $c=c_{i+2}$, which commutes with $a$. Then $A_i=c\,ba^2b^{-1}c^{-1}$ and $A_{i+1}=c\,b^2c^{-1}$. From $aba=bab$ we get $bab^{-1}=a^{-1}ba$, so $ba^2b^{-1}=a^{-1}b^2a$. Hence $\sigma_iA_i\sigma_i^{-1}=A_{i+1}$. Also $ba^2b\cdot a=ba\cdot bab=aba\cdot ab=a\cdot ba^2b$. So $\sigma_i$ commutes with $A_iA_{i+1}=c\,ba^2b\,c^{-1}$. This gives
+  $$\sigma_iA_{i+1}\sigma_i^{-1}=A_{i+1}^{-1}A_iA_{i+1}.$$
+  So $\sigma_iU\sigma_i^{-1}$ contains $A_{i+1}$ and then $A_i$, and it is equal to $U$.
+
+  *Step 3.* Part (c) holds, $D=U\cdot B'$, and $U$ is normal in $D$. By the second step $H=UB'$ is a group in which $U$ is normal. The map $p(c_k)$ sends $k$ to $n$. As the generators of $H$ belong to $D$, we have $H\subseteq D$. So the cosets $Hc_1,\ldots,Hc_n$ are different, and different ones lie in different cosets of $D$. By the first step $Hc_k\sigma_i=Hc_k$ for $i\ne k-1,k$. Clearly $c_k\sigma_{k-1}=c_{k-1}$, and $c_k\sigma_k=c_{k+1}\sigma_k^2=A_kc_{k+1}$. So multiplication by $\sigma_i$ from the right permutes the $n$ cosets, and so does multiplication by $\sigma_i^{-1}$. Hence their union is $B_n$. A coset $Hc_k$ with $k\ne n$ does not meet $D$. So $D=H$.
+
+  *Step 4.* Each $A_k$ maps the normal closure $N$ of $x_n$ in $F_n$ onto itself, and it acts trivially on $F_n/N$. We identify $F_n/N$ with the free group $F_{n-1}$. Moreover
+  $$A_k(x_n)=(x_kx_n)^{-1}x_n(x_kx_n).$$
+  We have $s_k^2(x_k)=x_{k+1}^{-1}x_kx_{k+1}$ and $s_k^2(x_{k+1})=(x_kx_{k+1})^{-1}x_{k+1}(x_kx_{k+1})$. The automorphism $c_{k+1}$ maps $x_{k+1}$ to $x_n$, fixes $x_1,\ldots,x_k$, and maps $x_{j+1}$ to $x_n^{-1}x_jx_n$ for $k<j<n$. So $A_k(x_n)=c_{k+1}(s_k^2(x_{k+1}))$ is as stated, and $A_k$ maps $N$ to $N$. Furthermore $A_k$ fixes $x_j$ for $j<k$, and $A_k(x_k)=x_n^{-1}x_kx_n$. For $k<j<n$ let $g=c_{k+1}^{-1}(x_n)=x_{k+1}$. Then $c_{k+1}^{-1}(x_j)=gx_{j+1}g^{-1}$. So $A_k(x_j)$ is the conjugate of $x_n^{-1}x_jx_n$ by $A_k(x_n)\in N$. In all cases $A_k(x_j)$ and $x_j$ agree modulo $N$. If $A_k(w)\in N$, then $w\in N$, so $A_k(N)=N$.
+
+  *Step 5.* Part (b) holds. For $u\in U$ the element $u(x_n)$ is $g^{-1}x_ng$ with some $g\in F_n$. By [[grp.free.centralisers-cyclic]] $g$ is determined up to a power of $x_n$ on the left. So its image $\lambda(u)$ in $F_n/N=F_{n-1}$ is determined by $u$. If $v(x_n)=h^{-1}x_nh$, then
+  $$(uv)(x_n)=u(h)^{-1}g^{-1}x_ng\,u(h).$$
+  By the fourth step $u(h)$ and $h$ agree modulo $N$. So $\lambda(uv)=\lambda(u)\lambda(v)$. Thus $\lambda:U\to F_{n-1}$ is a homomorphism with $\lambda(A_k)=x_k$. A reduced word in the $A_k$ that is not empty is mapped to the same word in the $x_k$, which is not $1$. So the $A_k$ form a basis of $U$.
+
+  *Step 6.* Part (d) holds, and $U\cap B'=\{1\}$. If $u\in U$ fixes $x_n$, then $\lambda(u)=1$, and $u=1$ because $\lambda$ is injective by the fifth step. The elements of $B'$ fix $x_n$. This completes (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.combing
+requires:
+- atom: grp.braids.automorphisms
+  capability: apply
+  reason: Compute the action of the elements $A_k$.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: Know which elements commute with a generator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $B_n$ we have $c_k\sigma_i=\sigma_ic_k$ for $i\le k-2$ and $c_k\sigma_i=\sigma_{i-1}c_k$ for $k<i\le
+    n-1$.
+  title: Moving a generator through the product
+- id: s2
+  output: For $1\le i\le n-2$ we have $\sigma_iU\sigma_i^{-1}=U$.
+  title: Conjugates of the generators A
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds, $D=U\cdot B'$, and $U$ is normal in $D$.
+  title: The cosets
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Each $A_k$ maps the normal closure $N$ of $x_n$ in $F_n$ onto itself, and it acts trivially on $F_n/N$.
+  title: The action of the generators A
+- id: s5
+  output: Part (b) holds.
+  title: The word is recorded
+  after:
+  - s4
+- id: s6
+  output: Part (d) holds, and $U\cap B'=\{1\}$.
+  title: The intersection
+  after:
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/Braids/Combing.lean
+  declaration: Arche.Lessons.Braids.Combing.combing
+  scope: For every n ≥ 2 all of (a) to (d), with U generated by the elements A_k, the isomorphism from the free
+    group with x_k ↦ A_k, the index n and unique representatives. The action on the free group is constructed in
+    SharedB.lean, with the proofs that each β(x_i) is a conjugate of the generator with number p(β)(i) and that
+    the product of all generators is fixed. The steps follow the prose. The quotient by the normal closure of x_n
+    is the homomorphism to the smaller free group that sends x_n to 1, and that A_k acts trivially there is checked
+    on the generators c_{k+1}(x_j).

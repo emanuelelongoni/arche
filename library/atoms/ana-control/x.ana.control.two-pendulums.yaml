@@ -1,0 +1,23 @@
+id: x.ana.control.two-pendulums
+kind: problem
+cluster: ana-control
+status: draft
+title: Two pendulums on one cart
+gist: Two swinging bodies feel the same push, and one asks whether they can be moved independently.
+body: Two bodies satisfy $y_1''=-\alpha_1y_1+u$ and $y_2''=-\alpha_2y_2+u$ with positive numbers $\alpha_1,\alpha_2$
+  and the same control $u$. For which $\alpha_1,\alpha_2$ is this system with the state $(y_1,y_1',y_2,y_2')$ controllable?
+  If it is not, describe the states that can be reached from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.hautus
+  capability: read
+  reason: Know the tests for controllable pairs.
+exercises:
+- atom: ana.control.hautus
+  capability: apply
+cue: named
+difficulty:
+- idea

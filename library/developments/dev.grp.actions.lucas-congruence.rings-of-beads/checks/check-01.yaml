@@ -1,0 +1,30 @@
+id: dev.grp.actions.lucas-congruence.rings-of-beads.check-01
+development: dev.grp.actions.lucas-congruence.rings-of-beads
+about:
+  atom: grp.actions.fermat-congruence-by-rotating-words
+capability: explain
+form: table
+question: |-
+  Now take four beads, each red or white, on a ring that may be turned. There are $2^4 = 16$ arrangements. Sort them by the size of the family they belong to, and count the different rings.
+table:
+  columns: ['Number']
+  rows:
+  - label: 'Arrangements in a family of one'
+    answers: [2]
+  - label: 'Arrangements in a family of two'
+    answers: [2]
+  - label: 'Arrangements in a family of four'
+    answers: [12]
+  - label: 'Different rings'
+    answers: [6]
+explanation: |-
+  The arrangements of one colour are alone. If a half turn brings an arrangement back but a quarter turn does not, opposite beads are alike and neighbours are not. There are two such arrangements, and each turns into the other. The other $12$ make three families of four. So there are $2 + 1 + 3 = 6$ rings.
+
+  Here $2^4 - 2 = 14$ is not a multiple of $4$. The family of two is to blame. For a prime number of beads there is no such family.
+lean:
+  path: lean/Arche/Developments/ActionsLucasCongruenceRingsOfBeads/Check01.lean
+  declaration: Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check01.certificate
+  scope: "The group Z/4 turns the 16 arrangements of two colours on four places. Two arrangements lie in an orbit of one member, two in an orbit of two and twelve in an orbit of four, and there are six orbits; the counts are found by listing all arrangements."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

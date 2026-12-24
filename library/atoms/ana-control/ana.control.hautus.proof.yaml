@@ -1,0 +1,44 @@
+id: ana.control.hautus.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: An invariant space contains an eigenvector
+gist: The row vectors that the control does not reach form a space that the matrix maps to itself.
+body: |-
+  *The argument*
+
+  *Step 1.* The conditions (1) and (2) are equivalent. Let $N$ be the space of the $y\in\mathbb C^n$ with $y^TA^kB=0$ for $0\le k<n$. A real matrix has the same rank over $\mathbb R$ and over $\mathbb C$. So by [[ana.control.kalman]] (1) means $N=0$. If $y$ is as in (2), then $y^TA^kB=\lambda^ky^TB=0$, so $y\in N$. Conversely let $N\ne0$. By [[lin.charpoly.cayley-hamilton]] $y^TA^kB=0$ for $y\in N$ and all $k\ge0$. So the linear map $y\mapsto A^Ty$ maps $N$ to itself. As $N$ is a complex vector space of positive dimension, this map has an eigenvector $y$ in $N$. Then $y^TA=\lambda y^T$ and $y^TB=0$.
+
+  *Step 2.* The conditions (2) and (3) are equivalent, and in (3) the eigenvalues of $A$ are enough. The rank of $(A-\lambda\,|\,B)$ is less than $n$ exactly if there is $y\ne0$ in $\mathbb C^n$ with $y^T(A-\lambda)=0$ and $y^TB=0$. If $\lambda$ is no eigenvalue of $A$, the block $A-\lambda$ alone has the rank $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.hautus
+requires:
+- atom: ana.control.kalman
+  capability: apply
+  reason: The pair is controllable exactly if no row vector is perpendicular to all blocks.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: All powers of the matrix are combinations of the first n powers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The conditions (1) and (2) are equivalent.
+  title: Eigenvectors
+- id: s2
+  output: The conditions (2) and (3) are equivalent, and in (3) the eigenvalues of $A$ are enough.
+  title: Ranks
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Control/Hautus.lean
+  declaration: Arche.Lessons.Control.Hautus.hautus
+  scope: 'The equivalence of (1), (2), (3) and that in (3) the zeros of the characteristic polynomial of A are enough.
+    Controllable means that [A|B] has the rank n, which the certified theorem of Kalman identifies with steering
+    in the time T. The proof is that of the text: the complex space N of row vectors orthogonal to all blocks is
+    invariant under the transposed matrix and contains an eigenvector if it is not 0. That the rank n is the same
+    over the real and the complex numbers is proved with real and imaginary parts.'

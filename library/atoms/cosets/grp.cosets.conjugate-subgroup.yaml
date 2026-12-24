@@ -22,6 +22,16 @@ body: |-
   *4. Conjugacy of subgroups is an equivalence relation*
 
   "$K = g H g^{-1}$ for some $g \in G$" is an equivalence relation on the set of subgroups of $G$. Its classes are the *conjugacy classes of subgroups*.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/ConjugateSubgroup.lean
+  declaration: Arche.Lessons.Cosets.Statements.ConjugateSubgroup.conjugateSubgroup
+  scope: For any group, subgroup H and element g, the theorem exhibits a subgroup K with carrier gHg⁻¹ and a multiplicative
+    equivalence H ≃* K acting by conjugation; it also equates their orders as cardinals. Left cosets are subsets
+    obtained by pointwise multiplication of the subgroup by a singleton on the left, and the theorem gives the coset
+    bijection X ↦ gXg⁻¹, its formula on representatives and preservation of exhaustive lists of distinct cosets.
+    The two indices are compared as cardinalities of the left-coset types, so the equality includes infinite indices.
+    Existence of a conjugator taking H to K is an equivalence relation on subgroups, whose classes are the subgroup
+    conjugacy classes.
 source:
   path: lessons/groups/cosets/07-conjugation.md
   first: 199
@@ -47,3 +57,19 @@ parts:
   title: 3. The same index
 - id: equivalence
   title: 4. Conjugacy of subgroups is an equivalence relation
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The subgroup gHg^{-1} is a conjugate of a subset.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part 3 matches the left cosets of H with those of its conjugate.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 concludes that the two indices are equal.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 concludes that H and its conjugate are isomorphic.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part 4 says that conjugacy of subgroups is an equivalence relation.

@@ -1,0 +1,30 @@
+id: ana.wavelets.balian-low
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: No good window for a basis of shifted waves
+gist: Shifts of one window in time and in frequency by whole steps can be a basis, but then the window is badly
+  concentrated in time or in frequency.
+body: |-
+  For $g\in L^2(\mathbb R)$ and integers $m,n$ let $g_{m,n}(x)=e^{2\pi imx}g(x-n)$.
+
+  (a) For the function $g$ that is $1$ on $[0,1)$ and $0$ elsewhere, the $g_{m,n}$ with $m,n\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$.
+
+  (b) If the $g_{m,n}$ with $m,n\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$, then
+  $$\int x^2|g(x)|^2dx=\infty\qquad\text{or}\qquad\int\xi^2|\hat g(\xi)|^2d\xi=\infty.$$
+  (Balian and Low)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: The condition on the window uses its transform.
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal bases.
+relations:
+- relation: contrasts-with
+  target: ana.wavelets.daubechies
+  reason: For wavelets there are continuous functions with bounded support that give a basis.

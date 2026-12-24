@@ -1,0 +1,27 @@
+id: ana.plane-flows.lienard
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: One limit cycle
+gist: An oscillation that is driven at small amplitudes and damped at large ones has exactly one closed orbit, and
+  all motions except the state of rest approach it.
+body: |-
+  (Liénard, Levinson and Smith) Let $F:\mathbb R\to\mathbb R$ be continuously differentiable with $F(-x)=-F(x)$ for all $x$. Suppose that there is $a>0$ with
+
+  1. $F(x)<0$ for $0<x<a$,
+  2. $F(x)>0$ for $x>a$, and $F$ is nondecreasing on $[a,\infty)$,
+  3. $F(x)\to\infty$ for $x\to\infty$.
+
+  Then the system
+  $$x'=y-F(x),\qquad y'=-x$$
+  has exactly one closed orbit $\gamma$. Every solution with $(x(0),y(0))\ne(0,0)$ exists for all $t\ge0$ and has the limit set $\gamma$.
+
+  If $x$ is twice differentiable, the system is the same as the equation $x''+F'(x)\,x'+x=0$ with $y=x'+F(x)$. The term $F'(x)x'$ is a friction whose sign may depend on $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know closed orbits and limit sets.

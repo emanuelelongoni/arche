@@ -40,3 +40,22 @@ references:
 - grp.cosets.subgroup-times-normal
 - grp.cosets.normality-is-relative
 - grp.cosets.false-normality-transitive
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both cases are towers of normal inclusions.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Read off its five classes to see that a reflection moves.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Conjugate (2 4) and (1 2)(3 4) inside the two towers.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian middle group is normal in it.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the classes of D_4, of which V is a union.
+- atom: x.grp.cosets.normal-subgroups.07.solution
+  capability: apply
+  reason: Shows that V_4 is normal in A_4.

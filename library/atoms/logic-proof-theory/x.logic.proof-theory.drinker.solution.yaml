@@ -43,3 +43,12 @@ steps:
 - id: s3
   output: There is no intuitionistic proof in the language with $P$ and $c$.
   title: No intuitionistic proof
+lean:
+  path: lean/Arche/Lessons/ProofTheory/Drinker.lean
+  declaration: Arche.Lessons.ProofTheory.Drinker.certificate
+  scope: 'All three parts for the sentence itself: P(c) → P(f(c)) or P(f(c)) → P(f(f(c))) is true for all truth
+    values of the closed atoms, for each closed term t the single instance P(t) → P(f(t)) is false for some truth
+    values, and in the language with only P and c the sentence has no intuitionistic proof. Follows the three steps
+    and uses the certified theorems of Herbrand and on existence; the truth of the sentence in all structures is
+    derived from (a) and Herbrand''s theorem (stated for structures on types of the lowest universe). The last step
+    uses the structure with two elements and soundness.'

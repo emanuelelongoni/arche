@@ -1,0 +1,66 @@
+id: ana.sparse.matrix.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: Compare with one good combination
+gist: The projection is at least as good as every other combination of the columns, and one of them can be written
+  down.
+body: |-
+  *The idea*
+
+  We do not compute $P$. The columns of $A\Omega X$ are combinations of the columns of $A\Omega$ for every matrix $X$. So $A-PA$ is at most as large as $A-A\Omega X$, and we may choose $X$.
+
+  *The argument*
+
+  *Step 1.* For every $\ell$ by $n$ matrix $X$ we have $\|A-PA\|_F\le\|A-A\Omega X\|_F$. The $j$-th column of $PA$ is the point of the space spanned by the columns of $A\Omega$ that is nearest to the $j$-th column of $A$. The $j$-th column of $A\Omega X$ is another point of this space. Compare the columns one by one and add the squares.
+
+  *Step 2.* Part (a) holds. Take $X=RV^{\mathsf T}$. As $A=AVV^{\mathsf T}+B$ and $V^{\mathsf T}\Omega R=I$,
+  $$A\Omega X=AV(V^{\mathsf T}\Omega R)V^{\mathsf T}+B\Omega RV^{\mathsf T}=AVV^{\mathsf T}+B\Omega RV^{\mathsf T}.$$
+  So $A-A\Omega X=B-CV^{\mathsf T}$ with $C=B\Omega R$. We have $BV=AV-AVV^{\mathsf T}V=0$. So each row of $B$ is perpendicular to the columns of $V$, while the rows of $CV^{\mathsf T}$ are combinations of these columns. By the theorem of Pythagoras, for each row, $\|B-CV^{\mathsf T}\|_F^2=\|B\|_F^2+\|CV^{\mathsf T}\|_F^2$. Since the columns of $V$ are orthonormal, $\|CV^{\mathsf T}\|_F=\|C\|_F$. Now use Step 1.
+
+  *Step 3.* Part (b) holds. Let $v_1,\ldots,v_n$ and $u_1,\ldots,u_m$ be the bases of the decomposition. The square $\|B\|_F^2$ is the sum of the squared lengths of the rows of $B$. This is $\sum_j|Bv_j|^2$, because the length of a row can be computed in the basis $v_1,\ldots,v_n$. Now $VV^{\mathsf T}v_j$ is $v_j$ for $j\le k$ and $0$ for $j>k$. So $Bv_j=0$ for $j\le k$ and $Bv_j=Av_j$ for $j>k$. The vector $Av_j$ is $\sigma_ju_j$ for $j\le p$ and $0$ for $j>p$. This gives $\|B\|_F^2=\sum_{i>k}\sigma_i^2$. If $A$ has rank at most $k$, then $\sigma_i=0$ for $i>k$, and so $B=0$. By (a) $A=PA$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.matrix
+requires:
+- atom: ana.measure.projection
+  capability: apply
+  reason: The projection gives the nearest point for each column.
+- atom: lin.svd.existence
+  capability: apply
+  reason: Compute the remaining part in the bases of the decomposition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\ell$ by $n$ matrix $X$ we have $\|A-PA\|_F\le\|A-A\Omega X\|_F$.
+  title: Every combination is a bound
+- id: s2
+  output: Part (a) holds.
+  title: A combination that keeps the main part
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The size of the rest
+  after:
+  - s2
+hypotheses:
+- hypothesis: $V^{\mathsf T}\Omega R=I$.
+  used_in:
+  - s2
+- hypothesis: The columns of $V$ are orthonormal.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Sparse/RangeFinder.lean
+  declaration: Arche.Lessons.Sparse.RangeFinder.range_of_products
+  scope: 'Everything: (a), (b) for every singular value decomposition as in lin.svd.existence, and the remark that
+    PA has rank at most ℓ. P is the matrix of the orthogonal projection onto the span of the columns of AΩ. The
+    proof compares column by column with A - AΩX, takes X = RVᵀ and Pythagoras for each row, and computes the rest
+    in the basis v; Mathlib supplies only the nearest-point property of the projection.'

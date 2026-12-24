@@ -1,0 +1,17 @@
+id: comb.matchings.berge
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Augmenting paths
+gist: A matching that is not as large as possible can be enlarged along a single path.
+body: (Berge) Let $M$ be a matching in a graph $G$. A path $v_0,\ldots,v_k$ in $G$ with $k\ge1$ is *augmenting*
+  for $M$ if $M$ misses $v_0$ and $v_k$ and exactly every second edge $v_1v_2,v_3v_4,\ldots$ of the path belongs
+  to $M$. The matching $M$ is a maximum matching if and only if there is no augmenting path for $M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know what a maximum matching is.

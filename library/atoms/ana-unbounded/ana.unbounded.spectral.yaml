@@ -1,0 +1,25 @@
+id: ana.unbounded.spectral
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: The spectral theorem for self-adjoint operators
+gist: Every self-adjoint operator is multiplication by a real variable, on exactly the largest possible domain.
+body: |-
+  Let $(\mu_i)_{i\in I}$ be a family of finite measures on the Borel sets of $\mathbb R$ and $K=\bigoplus_iL^2(\mu_i)$ the Hilbert space of all families $f=(f_i)$ with $f_i\in L^2(\mu_i)$ and $\sum_i\int|f_i|^2d\mu_i<\infty$. Let $T$ be the operator in $K$ with
+  $$(Tf)_i(t)=t\,f_i(t),\qquad D(T)=\Bigl\{f\in K:\sum_i\int t^2|f_i(t)|^2d\mu_i(t)<\infty\Bigr\}.$$
+
+  (a) $T$ is self-adjoint.
+
+  (b) Let $A$ be a self-adjoint operator in the complex Hilbert space $H$. There are a family $(\mu_i)$ of finite measures on $\mathbb R$ and a unitary map $\Phi:H\to K$ with $\Phi(D(A))=D(T)$ and $\Phi Ax=T\Phi x$ for all $x\in D(A)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.operator
+  capability: read
+  reason: Know self-adjoint operators and their domains.
+relations:
+- relation: generalises
+  target: ana.hilbert.spectral
+  reason: There the operator is compact and defined everywhere.

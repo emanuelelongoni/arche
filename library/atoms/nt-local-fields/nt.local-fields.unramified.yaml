@@ -1,0 +1,28 @@
+id: nt.local-fields.unramified
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: One unramified extension for each degree
+gist: The unramified extensions of a local field correspond to the extensions of its residue field and are generated
+  by roots of unity.
+body: |-
+  Let $K$ be a local field with an algebraic closure $\Omega$, and let $n\ge1$.
+
+  (a) There is exactly one field $K_n\subseteq\Omega$ that is an unramified extension of $K$ of degree $n$. It is generated over $K$ by a root of unity of order $q^n-1$, and it contains exactly $q^n$ elements $x$ with $x^{q^n}=x$.
+
+  (b) $K_n/K$ is Galois with a cyclic group. A generator $\varphi$ is determined by $\varphi(x)-x^q\in\mathfrak p$ for all integers $x$ of $K_n$, where $\mathfrak p$ is the maximal ideal of the integers of $K_n$. It satisfies $\varphi(\zeta)=\zeta^q$ if $\zeta^{q^n-1}=1$. Reduction modulo $\mathfrak p$ is an isomorphism from $\operatorname{Gal}(K_n/K)$ to the group of the extension of residue fields.
+
+  (c) Let $L\subseteq\Omega$ be a finite extension of $K$ with the residue degree $f$. Then $K_n\subseteq L$ if and only if $n$ divides $f$. The extension $L/K_f$ is totally ramified, of degree $e(L/K)$.
+
+  The generator $\varphi$ is called the *Frobenius automorphism*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know what unramified means.
+- atom: nt.local-fields.hensel
+  capability: read
+  reason: Know the Teichmüller representatives.

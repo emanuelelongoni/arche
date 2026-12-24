@@ -1,0 +1,26 @@
+id: grp.braids.garside
+kind: statement
+cluster: grp-braids
+status: draft
+title: Garside's theorem
+gist: Positive braids can be cancelled and have least common multiples, and the braid group consists of their quotients.
+body: |-
+  Let $x,y\in B_n^+$. We say that $x$ *divides* $y$, written $x\mid y$, if $y=xz$ with some $z\in B_n^+$. Let $\Delta=r(w_0)$, the *half twist*.
+
+  (a) If $xy=xz$ or $yx=zx$ in $B_n^+$, then $y=z$.
+
+  (b) If $\sigma_i\mid x$ and $\sigma_j\mid x$ with $i\ne j$, then $r(\Delta_{ij})\mid x$.
+
+  (c) $\sigma_i\Delta=\Delta\sigma_{n-i}$ for all $i$. Every $x$ divides $\Delta^k$ if $k$ is at least the length of $x$.
+
+  (d) The homomorphism $B_n^+\to B_n$ with $\sigma_i\mapsto\sigma_i$ is injective. Every element of $B_n$ has the form $\Delta^{-2k}x$ with $k\ge0$ and $x\in B_n^+$.
+
+  (e) For $a,b\in B_n$ write $a\le b$ if $a^{-1}b\in B_n^+$. This is a partial order on $B_n$ with $ca\le cb$ whenever $a\le b$. Any two elements have a least upper bound and a greatest lower bound.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.simple
+  capability: read
+  reason: Know permutation braids and their order.

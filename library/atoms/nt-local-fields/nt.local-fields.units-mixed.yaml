@@ -1,0 +1,28 @@
+id: nt.local-fields.units-mixed
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Principal units in characteristic zero
+gist: In characteristic zero the principal units are a finite group of roots of unity times finitely many copies
+  of the p-adic integers.
+body: |-
+  Let $K$ be a local field of characteristic $0$ with the residue characteristic $p$, and let $n=[K:\mathbb Q_p]$. The roots of unity of $p$-power order in $K$ form a finite cyclic group. Let $p^a$ be its order.
+
+  (a) As a $\mathbb Z_p$-module $U_1\cong\mathbb Z/p^a\times\mathbb Z_p^n$. So the group $K^*$ of nonzero elements satisfies
+  $$K^*\cong\mathbb Z\times\mathbb Z/(q-1)\times\mathbb Z/p^a\times\mathbb Z_p^n.$$
+
+  (b) For $m\ge1$ let $K^{*m}$ be the group of all $m$-th powers, and let $r_m$ be the number of $x\in K$ with $x^m=1$. Then
+  $$[K^*:K^{*m}]=m\cdot r_m\cdot q^{v(m)}.$$
+
+  For example $\mathbb Q_2$ has $2\cdot2\cdot2=8$ classes of nonzero elements modulo squares, and $\mathbb Q_p$ with an odd $p$ has $2\cdot2\cdot1=4$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.units
+  capability: read
+  reason: Know the group $U_1$ as a module over $\mathbb Z_p$.
+- atom: nt.local-fields.classification
+  capability: read
+  reason: Know that $K$ is a finite extension of $\mathbb Q_p$.

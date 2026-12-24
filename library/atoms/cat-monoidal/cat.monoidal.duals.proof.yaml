@@ -1,0 +1,79 @@
+id: cat.monoidal.duals.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Pull the string straight
+gist: The triangle identities say that a string with two bends is a straight string, and this gives all inverse
+  maps.
+body: |-
+  *The idea*
+
+  Draw $\mathrm{coev}$ and $\mathrm{ev}$ as two bends of a string. The triangle identities say that a string in the form of an S can be pulled straight.
+
+  *The argument*
+
+  *Step 1.* There is exactly one $\varphi:X^*\to X'$ with $\mathrm{ev}'\circ(\varphi\otimes1_X)=\mathrm{ev}$, namely $\varphi=(\mathrm{ev}\otimes1_{X'})\circ(1_{X^*}\otimes\mathrm{coev}')$. If $\varphi$ has the property, insert the second triangle identity for $X'$ and use interchange:
+  $$\varphi=(\mathrm{ev}'\otimes1_{X'})(1_{X'}\otimes\mathrm{coev}')\,\varphi=(\mathrm{ev}'\otimes1_{X'})(\varphi\otimes1_X\otimes1_{X'})(1_{X^*}\otimes\mathrm{coev}')=(\mathrm{ev}\otimes1_{X'})(1_{X^*}\otimes\mathrm{coev}').$$
+  This arrow has the property, by interchange and the first triangle identity for $X'$:
+  $$\mathrm{ev}'\,(\varphi\otimes1_X)=\mathrm{ev}\,\bigl(1_{X^*}\otimes[(1_X\otimes\mathrm{ev}')(\mathrm{coev}'\otimes1_X)]\bigr)=\mathrm{ev}.$$
+
+  *Step 2.* Part (a) holds. Exchange the two duals. This gives $\psi:X'\to X^*$ with $\mathrm{ev}\circ(\psi\otimes1_X)=\mathrm{ev}'$. Then $\psi\varphi$ satisfies $\mathrm{ev}\circ(\psi\varphi\otimes1_X)=\mathrm{ev}$, and so does $1_{X^*}$. By the uniqueness in the first step $\psi\varphi=1$, and in the same way $\varphi\psi=1$. With the formula for $\varphi$ and the first triangle identity for $X^*$ we get
+  $$(1_X\otimes\varphi)\,\mathrm{coev}=\bigl([(1_X\otimes\mathrm{ev})(\mathrm{coev}\otimes1_X)]\otimes1_{X'}\bigr)\,\mathrm{coev}'=\mathrm{coev}'.$$
+
+  *Step 3.* Part (b) holds, and the inverse map sends $g:Y\to X\otimes Z$ to $(\mathrm{ev}\otimes1_Z)\circ(1_{X^*}\otimes g)$. If one begins with $f$, the result is
+  $$(\mathrm{ev}\otimes1_Z)(1_{X^*}\otimes1_X\otimes f)(1_{X^*}\otimes\mathrm{coev}\otimes1_Y)=f\,\bigl([(\mathrm{ev}\otimes1_{X^*})(1_{X^*}\otimes\mathrm{coev})]\otimes1_Y\bigr)=f.$$
+  If one begins with $g$, the result is $\bigl([(1_X\otimes\mathrm{ev})(\mathrm{coev}\otimes1_X)]\otimes1_Z\bigr)\,g=g$.
+
+  *Step 4.* Part (c) holds. Let $V$ have the basis $e_1,\ldots,e_n$, and let $e_1^*,\ldots,e_n^*$ be the coordinate functions. Let $V^*$ be the space of linear maps $V\to k$, $\mathrm{ev}(\xi\otimes v)=\xi(v)$ and $\mathrm{coev}(1)=\sum e_i\otimes e_i^*$. The triangle identities say $v=\sum_ie_i^*(v)e_i$ and $\xi=\sum_i\xi(e_i)e_i^*$. If on the other side $V$ has any left dual $(V^*,\mathrm{ev},\mathrm{coev})$, write $\mathrm{coev}(1)=\sum_{i=1}^nv_i\otimes\xi_i$ with finitely many terms. The first triangle identity says $v=\sum_i\mathrm{ev}(\xi_i\otimes v)\,v_i$ for all $v\in V$. So $v_1,\ldots,v_n$ generate $V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.duals
+requires:
+- atom: cat.monoidal.duals
+  capability: read
+  reason: Know the three claims.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Write the coevaluation of a vector space in a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $\varphi:X^*\to X'$ with $\mathrm{ev}'\circ(\varphi\otimes1_X)=\mathrm{ev}$, namely
+    $\varphi=(\mathrm{ev}\otimes1_{X'})\circ(1_{X^*}\otimes\mathrm{coev}')$.
+  title: The arrow between two duals
+- id: s2
+  output: Part (a) holds.
+  title: An isomorphism
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds, and the inverse map sends $g:Y\to X\otimes Z$ to $(\mathrm{ev}\otimes1_Z)\circ(1_{X^*}\otimes
+    g)$.
+  title: The bijection
+- id: s4
+  output: Part (c) holds.
+  title: Vector spaces
+hypotheses:
+- hypothesis: The two triangle identities hold for each left dual.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: For one direction of (c), the dimension of $V$ is finite.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Monoidal/Duals.lean
+  declaration: Arche.Lessons.Monoidal.Duals.duals
+  scope: All three parts, in the order of the prose. Mathlib's ExactPairing X Y has coev from 1 to X ⊗ Y and ev
+    from Y ⊗ X to 1 with the same two triangle identities, so it says that Y is a left dual of X in the sense of
+    the atom (Mathlib calls it a right dual). Parts (a) and (b) hold in any monoidal category, with brackets and
+    units inserted; part (c) is for vector spaces over any field in the same universe as the field, with the dual
+    basis in one direction and a finite expression of coev(1) in the other.

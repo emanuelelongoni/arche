@@ -1,0 +1,30 @@
+id: cat.abelian.krull-schmidt
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Unique decomposition for finite length
+gist: An object of finite length is a direct sum of indecomposable objects, which are determined up to isomorphism
+  and order.
+body: |-
+  Let $X$ be an object of finite length in an abelian category. An object is *indecomposable* if it is not $0$ and not isomorphic to a direct sum of two objects that are not $0$.
+
+  (a) (Fitting) For each $f:X\to X$ there is $m\ge1$ such that $X$ is the direct sum of the kernel and the image of $f^m$: the morphism $\ker f^m\oplus\operatorname{im}f^m\to X$ given by the two inclusions is an isomorphism.
+
+  (b) Let $X$ be indecomposable. Each $f:X\to X$ is an isomorphism or satisfies $f^m=0$ for some $m\ge1$. The sum of two morphisms $X\to X$ that are no isomorphisms is none either.
+
+  (c) (Krull, Remak, Schmidt) $X$ is a direct sum of finitely many indecomposable objects. If $V_1\oplus\cdots\oplus V_r\cong W_1\oplus\cdots\oplus W_s$ with indecomposable objects of finite length, then $r=s$ and $V_i\cong W_i$ after a change of the order.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.jordan-hoelder
+  capability: state
+  reason: Know objects of finite length.
+- atom: cat.biproduct.comparison
+  capability: apply
+  reason: Use finite direct sums.
+relations:
+- relation: generalises
+  target: ring.quivers.krull-schmidt
+  reason: Representations of a quiver of finite dimension are an example.

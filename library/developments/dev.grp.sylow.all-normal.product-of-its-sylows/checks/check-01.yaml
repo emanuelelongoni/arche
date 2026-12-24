@@ -1,0 +1,26 @@
+id: dev.grp.sylow.all-normal.product-of-its-sylows.check-01
+development: dev.grp.sylow.all-normal.product-of-its-sylows
+about:
+  atom: grp.sylow.all-sylow-normal
+capability: apply
+form: choice
+question: |-
+  Which of these groups are the direct product of their Sylow subgroups? Here $D_n$ is the group of the $2n$ symmetries of a regular polygon with $n$ sides.
+choice:
+  multiple: true
+  options:
+  - '$D_4 \times C_3$'
+  - '$A_4$'
+  - '$D_6$'
+  - '$C_{30}$'
+  - '$D_{15}$'
+  answer: [0, 3]
+explanation: |-
+  $D_4 \times C_3$ is given as a product of a group of order $8$ and one of order $3$. In $C_{30}$, as in every abelian group, all subgroups are normal. In $A_4$ there are four subgroups of order $3$. In $D_6$ and in $D_{15}$ a reflection and a rotation of order $3$ have orders without a common factor and do not commute.
+lean:
+  path: lean/Arche/Developments/SylowAllNormalProductOfItsSylows/Check01.lean
+  declaration: Arche.Developments.SylowAllNormalProductOfItsSylows.Check01.certificate
+  scope: "Being the direct product of the Sylow subgroups means: for each choice of one Sylow subgroup for each prime divisor of the order there is an isomorphism from their direct product to the group that is the inclusion on each factor. This is proved for D4 x C3 and C30, and refuted for A4, D6 and D15 by an element of order 2 and one of order 3 that do not commute."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

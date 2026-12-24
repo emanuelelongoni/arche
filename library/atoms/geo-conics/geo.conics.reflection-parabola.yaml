@@ -1,0 +1,22 @@
+id: geo.conics.reflection-parabola
+kind: statement
+cluster: geo-conics
+status: draft
+title: Parallel rays meet in the focus of a parabola
+gist: The tangent of a parabola is the line of points equally far from the focus and from one point of the directrix.
+body: |-
+  Let $f>0$, and let $P=(x_0,y_0)$ be a point of the parabola $y^2=4fx$ with the focus $F=(f,0)$ and the directrix $x=-f$. Its *tangent* $\ell$ at $P$ is the line $y_0y=2f(x+x_0)$. Let $G=(-f,y_0)$ be the point of the directrix that is nearest to $P$.
+
+  (a) The line $\ell$ is the set of all points with the same distance from $F$ and $G$. So $F$ and $G$ are mirror images in $\ell$.
+
+  (b) Every point $X\ne P$ of $\ell$ has a smaller distance from the directrix than from $F$.
+
+  So the line $PF$ and the line through $P$ parallel to the axis have the same angle with $\ell$. Rays that come in parallel to the axis are reflected into the focus.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: Know the focus and the directrix.

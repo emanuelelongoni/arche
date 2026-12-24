@@ -1,0 +1,28 @@
+id: x.geo.lattice-polytopes.octahedron
+kind: problem
+cluster: geo-lattice-polytopes
+status: draft
+title: Lattice points in an octahedron
+gist: Count the integer points whose coordinates have absolute values with a bounded sum.
+body: |-
+  Let $n\ge1$, and let $P$ be the set of all $x\in\mathbb R^n$ with $|x_1|+\cdots+|x_n|\le1$. This is a lattice polytope with the vertices $\pm e_1,\ldots,\pm e_n$.
+
+  (a) Find a formula for $L_P(t)$ by sorting the lattice points by the set of their coordinates that are not $0$. Write the polynomial for $n=3$.
+
+  (b) How many lattice points are in the interior of $tP$ for $t\ge1$? Which equation for the polynomial $L_P$ follows from the reciprocity theorem?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.reciprocity
+  capability: read
+  reason: Know what the values at negative numbers mean.
+exercises:
+- atom: geo.lattice-polytopes.reciprocity
+  capability: apply
+- atom: comb.count.stars-and-bars
+  capability: apply
+cue: hinted
+difficulty:
+- idea

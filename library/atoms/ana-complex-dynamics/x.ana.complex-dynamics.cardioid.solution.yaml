@@ -1,0 +1,49 @@
+id: x.ana.complex-dynamics.cardioid.solution
+kind: solution
+cluster: ana-complex-dynamics
+status: draft
+title: Use the multiplier as a parameter
+gist: The multiplier of a fixed point is 2z and that of a cycle with two elements is 4(c+1).
+body: |-
+  *The answer*
+
+  (a) The numbers $c=\frac\mu2-\frac{\mu^2}4$ with $|\mu|<1$. They are the inner points of a heart-shaped curve. (b) The numbers with $|c+1|<\frac14$, an open disc.
+
+  *The argument*
+
+  *Step 1.* A fixed point $z$ of $f_c$ with $f_c'(z)=\mu$ exists if and only if $c=\frac\mu2-\frac{\mu^2}4$. We have $f_c'(z)=2z$, so $z=\frac\mu2$. The equation $f_c(z)=z$ says $c=z-z^2$.
+
+  *Step 2.* There are $z_1\ne z_2$ as in (b) if and only if $|c+1|<\frac14$. Let $f_c(z_1)=z_2$, $f_c(z_2)=z_1$ and $z_1\ne z_2$. Subtracting the equations gives $z_1^2-z_2^2=z_2-z_1$, so $z_1+z_2=-1$. Then $z_1^2+c=z_2=-1-z_1$, so $z_1$ is a zero of $z^2+z+c+1$, and in the same way so is $z_2$. So $z_1z_2=c+1$. By the chain rule $(f_c^2)'(z_1)=2z_2\cdot2z_1=4(c+1)$. So $|c+1|<\frac14$. Conversely let $|c+1|<\frac14$. The two zeros $z_1,z_2$ of $z^2+z+c+1$ are different, because $1-4(c+1)\ne0$. From $z_1^2+c=-1-z_1=z_2$ and $z_2^2+c=z_1$ we see that they have the claimed properties.
+
+  *Step 3.* Part (c) holds. In both cases there is an attracting cycle. By [[ana.complex-dynamics.critical]] it attracts a zero of $f_c'(z)=2z$, which can only be $0$. So $f_c^{kn}(0)$ converges for $k=1$ or $k=2$, and the orbit of $0$ is bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.complex-dynamics.cardioid
+requires:
+- atom: ana.complex-dynamics.critical
+  capability: apply
+  reason: Conclude that the orbit of 0 is attracted.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A fixed point $z$ of $f_c$ with $f_c'(z)=\mu$ exists if and only if $c=\frac\mu2-\frac{\mu^2}4$.
+  title: Fixed points
+- id: s2
+  output: There are $z_1\ne z_2$ as in (b) if and only if $|c+1|<\frac14$.
+  title: Cycles with two elements
+- id: s3
+  output: Part (c) holds.
+  title: The Mandelbrot set
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Cardioid.lean
+  declaration: Arche.Lessons.ComplexDynamics.Cardioid.cardioid
+  scope: The answers to (a) and (b) as equalities of sets, the statement of step 1 for each multiplier μ, and part
+    (c), which uses the certificate of the critical atom. In (c) the boundedness of the whole orbit of 0 follows
+    from that of every k-th term by the equality of the filled Julia sets of P and P^k. That the set in (a) is the
+    inside of a heart-shaped curve is a description and is not formalised.

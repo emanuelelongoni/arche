@@ -1,0 +1,25 @@
+id: ana.cstar.coburn
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Coburn's theorem
+gist: All isometries that are not unitary generate the same C*-algebra.
+body: |-
+  For a bounded operator $T$ on a complex Hilbert space $H\ne0$ let $C^*(T)$ be the smallest closed set of bounded operators on $H$ that contains $1$, $T$ and $T^*$ and is closed under sums, products and multiples. It is a $C^*$-algebra. Let $S$ be the shift $S(a_0,a_1,a_2,\ldots)=(0,a_0,a_1,\ldots)$ on $\ell^2$.
+
+  (a) Let $V$ be an isometry on $H$. There is exactly one homomorphism of $C^*$-algebras $C^*(S)\to C^*(V)$ that sends $S$ to $V$.
+
+  (b) If $V$ is not unitary, this homomorphism is an isomorphism and preserves the norm.
+
+  If $V$ is unitary, then $C^*(V)$ is commutative and the homomorphism is not injective, because $S^*S\ne SS^*$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.wold
+  capability: read
+  reason: Know the structure of an isometry.
+- atom: ana.cstar.identity
+  capability: read
+  reason: Know homomorphisms of $C^*$-algebras.

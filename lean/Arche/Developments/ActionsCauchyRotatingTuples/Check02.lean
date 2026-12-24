@@ -1,21 +1,30 @@
 import Mathlib.GroupTheory.PGroup
+import Mathlib.Algebra.Group.Fin.Basic
 
 namespace Arche.Developments.ActionsCauchyRotatingTuples.Check02
 
-open Equiv.Perm
+abbrev C (n : ℕ) := Multiplicative (Fin n)
+abbrev V := C 2 × C 2
+abbrev T := V × V × V × V
 
-theorem certificate (G : Type*) [Group G] [Fintype G] :
-    (∀ n, Fintype.card (vectorsProdEqOne G n) = Fintype.card G ^ (n - 1)) ∧
-    Fintype.card (vectorsProdEqOne (Equiv.Perm (Fin 3)) 2) = 6 ∧
-    Fintype.card (vectorsProdEqOne (Equiv.Perm (Fin 3)) 3) = 36 ∧
-    (Fintype.card G = 2 → Fintype.card (vectorsProdEqOne G 4) = 8) ∧
-    (Fintype.card G = 5 → Fintype.card (vectorsProdEqOne G 1) = 1) := by
-  refine ⟨fun n => VectorsProdEqOne.card G n, ?_, ?_, ?_, ?_⟩ <;>
-    rw [VectorsProdEqOne.card]
-  · rw [Fintype.card_perm, Fintype.card_fin]; decide
-  · rw [Fintype.card_perm, Fintype.card_fin]; decide
-  · intro h; rw [h]; decide
-  · intro h; rw [h]; decide
+def good (t : T) : Prop := t.1 * t.2.1 * t.2.2.1 * t.2.2.2 = 1
+instance (t : T) : Decidable (good t) := by unfold good; infer_instance
+
+def X := Finset.univ.filter good
+def r (t : T) : T := (t.2.1, t.2.2.1, t.2.2.2, t.1)
+
+def orbit (t : T) : Finset T := {t, r t, r (r t), r (r (r t))}
+def count (k : ℕ) := (X.filter fun t => (orbit t).card = k).card
+
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 2000000 in
+theorem certificate :
+    X.card = 64 ∧ count 1 = 4 ∧ count 2 = 12 ∧ count 4 = 48 ∧
+    (∀ t : T, good t → good (r t)) ∧
+    (∀ t : T, r (r (r (r t))) = t) ∧
+    (∀ t : T, (orbit t).card = 2 ↔ r (r t) = t ∧ r t ≠ t) := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, fun _ => rfl, by decide +kernel⟩
 
 #print axioms certificate
 

@@ -3,7 +3,7 @@ kind: proof
 cluster: logic-types
 status: draft
 title: Move one new element to another
-gist: Any two transcendental elements of a large closed field are exchanged by an automorphism, while different
+gist: Any transcendental element of a large closed field is mapped to any other one by an automorphism, while different
   cuts are told apart by a rational number.
 body: |-
   *The idea*
@@ -18,13 +18,16 @@ body: |-
 
   *Remarks*
 
-  Theories with few types over all countable sets are called stable in countable cardinality. Shelah showed that counting types separates theories whose models can be classified from those with too many models.
+  A complete theory in a countable language is called stable in countable cardinality if over every countable subset of each of its models there are at most countably many complete $1$-types. Shelah showed that counting types separates theories whose models can be classified from those with too many models.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
 proves: logic.types.counting
 requires:
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Find a large elementary extension.
 - atom: logic.types.type
   capability: apply
   reason: Realise types in elementary extensions.
@@ -42,3 +45,14 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Cuts
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Counting.lean
+  declaration: Arche.Lessons.TypesOfModels.Counting.counting
+  scope: 'Parts (a) and (b). (a) The complete 1-types over K are the types of the elements of K and exactly one
+    more, which is the type of every transcendental element of every elementary extension and is not the type of
+    an element of K; for countable K there are countably many. As in the prose: an equation in the type gives a
+    factor x - k; two types without equations are realised in one large elementary extension (certified lemma Realising.extension,
+    then Löwenheim–Skolem from Mathlib), and the isomorphism, taken between the rings K[a] and K[b] instead of their
+    fraction fields, extends by transcendence bases of equal size to an automorphism; existence is by finitely many
+    conditions g(x) ≠ 0. (b) The cuts of the real numbers give at least continuum many complete 1-types over the
+    ordered set of rationals. The remarks on stability are not formalised.'

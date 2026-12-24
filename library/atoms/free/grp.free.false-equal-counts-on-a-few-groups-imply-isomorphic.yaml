@@ -9,7 +9,7 @@ body: |-
 
   *Witness 1.* $D_4 = \langle r, s \mid r^4, s^2, srsr \rangle$ and $Q_8 = \langle a, b \mid a^4, a^2b^{-2}, bab^{-1}a \rangle$. Both have largest abelian quotient $V_4$ ([[grp.free.eg-largest-abelian-quotients]]). Each has $4$ homomorphisms to $C_2$, $1$ to $C_3$ and $10$ to $S_3$ (the script counts the solutions of the relators). They are not isomorphic: $D_4$ has five elements of order $2$ and $Q_8$ has one. The counts into $D_4$ itself do differ: $36$ for $D_4$ and $28$ for $Q_8$.
 
-  *Witness 2.* The additive group $\mathbb{Q}$ and the trivial group. Let $f \colon \mathbb{Q} \to H$ be a homomorphism to a finite group, and let $n$ be the order of the image $f(\mathbb{Q})$. Every $q \in \mathbb{Q}$ is $n$ times $q/n$ ([[grp.zoo.q-and-q-mod-z]]), so $f(q) = f(q/n)^n = e$, the $n$-th power of an element of a group of order $n$. So $\mathbb{Q}$ has exactly one homomorphism into every finite group, as the trivial group has, and its largest finite quotient is trivial. ($\mathbb{Q}$ is not finitely generated; finitely presented witnesses exist but are not proved here, see [[grp.free.higman-relations-no-finite-quotients]].)
+  *Witness 2.* The additive group $\mathbb{Q}$ and the trivial group. Let $f \colon \mathbb{Q} \to H$ be a homomorphism to a finite group, and let $n$ be the order of the image $f(\mathbb{Q})$. Every $q \in \mathbb{Q}$ is $n$ times $q/n$ ([[grp.zoo.q-and-q-mod-z]]), so $f(q) = f(q/n)^n = e$, the $n$-th power of an element of a group of order $n$. So $\mathbb{Q}$ has exactly one homomorphism into every finite group, as the trivial group has, and its largest finite quotient is trivial. ($\mathbb{Q}$ is not finitely generated; a finitely presented witness is Higman's group on four generators, which has only the trivial homomorphism into every finite group by [[grp.free.higman-relations-no-finite-quotients]]; that it is not trivial is quoted without proof in [[grp.free.eg-higman-group-on-four-generators]].)
 
   *Where the argument fails.* A finite list of invariants separates only what it separates. Equal values prove nothing; a difference proves non-isomorphism. For *finite* groups the full list of counts, into every finite group, does determine the group ([[x.grp.free.tietze.17]]), and Witness 1 is consistent with this: the two groups differ at the target $D_4$.
 source:
@@ -18,6 +18,7 @@ source:
   last: 605
 references:
 - grp.free.eg-largest-abelian-quotients
+- grp.free.eg-higman-group-on-four-generators
 - grp.free.eg-telling-apart-by-counting
 - grp.free.higman-relations-no-finite-quotients
 - grp.zoo.q-and-q-mod-z

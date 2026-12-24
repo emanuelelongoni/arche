@@ -1,0 +1,22 @@
+id: logic.termination.hierarchy
+kind: statement
+cluster: logic-termination
+status: draft
+title: A larger ordinal gives a faster function
+gist: Every function of the hierarchy increases, and it dominates all functions with smaller ordinals.
+body: |-
+  Let $\alpha<\varepsilon_0$, and let $f_\alpha$ be the function in [[logic.termination.fast-growing]].
+
+  (a) We have $f_\alpha(n)<f_\alpha(n+1)$ for all $n\ge0$, $f_\alpha(n)\ge n$ for all $n\ge0$, and $f_\alpha(n)>n$ for $n\ge1$.
+
+  (b) If $\alpha<\beta<\varepsilon_0$, then $f_\beta$ dominates $f_\alpha$.
+
+  The inequality $f_\alpha(n)<f_\beta(n)$ need not hold for small $n$. For example $f_5(2)>f_\omega(2)=f_3(2)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.termination.fast-growing
+  capability: read
+  reason: Know the functions and the fundamental sequences.

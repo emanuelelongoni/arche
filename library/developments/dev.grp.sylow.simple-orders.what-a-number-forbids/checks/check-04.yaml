@@ -1,0 +1,29 @@
+id: dev.grp.sylow.simple-orders.what-a-number-forbids.check-04
+development: dev.grp.sylow.simple-orders.what-a-number-forbids
+about:
+  atom: grp.sylow.no-simple-below-60
+capability: explain
+form: match
+question: |-
+  Each of these orders is excluded for a different reason. Match them. A prime here is always one that divides the order.
+match:
+  left:
+  - '$30$'
+  - '$36$'
+  - '$40$'
+  - '$56$'
+  right:
+  - 'only one Sylow 5-subgroup is allowed'
+  - 'the group would have more elements than there are permutations of its Sylow 3-subgroups'
+  - 'two primes would need more elements than there are'
+  - 'one prime leaves room for a single Sylow subgroup of the other'
+  answer: [2, 1, 0, 3]
+explanation: |-
+  $40 = 8 \cdot 5$, and no divisor of $8$ except $1$ is $1$ modulo $5$. For $36$ there would be four Sylow $3$-subgroups, and $S_4$ has only $24$ elements. For $30$ the elements of order $5$ and $3$ would be $24 + 20$. For $56$ the elements of order $7$ would be $48$, and eight are left.
+lean:
+  path: lean/Arche/Developments/SylowSimpleOrdersWhatANumberForbids/Check04.lean
+  declaration: Arche.Developments.SylowSimpleOrdersWhatANumberForbids.Check04.certificate
+  scope: "Each of the four reasons, written as a condition on the order alone in which every prime it speaks of must divide the order, holds at its keyed order and at none of the other three. In its keyed place it is also proved for every group of that order: 30, several Sylow subgroups for 5 and for 3 would hold 24 and 20 elements, so one of the two numbers is 1; 36, several Sylow 3-subgroups are four, with 24 permutations, fewer than the group has elements; 40, there is one Sylow 5-subgroup; 56, eight Sylow 7-subgroups leave eight elements, which are the only Sylow 2-subgroup; and no group of these orders is simple. The conditions on the order are the certificate's reading of the four phrases."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

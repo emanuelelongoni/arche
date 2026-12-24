@@ -1,0 +1,28 @@
+id: fld.transcendental.derivation-extension
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Extending a derivation by one element
+gist: Over a transcendental element a derivation can be extended freely, and over a separable one in exactly one
+  way.
+body: |-
+  Let $L$ be a field and $M\subseteq L$ a subfield. A *derivation* $D:M\to L$ is a map with $D(a+b)=D(a)+D(b)$ and $D(ab)=a\,D(b)+b\,D(a)$ for all $a,b\in M$. Let $D:M\to L$ be a derivation and $x\in L$.
+
+  (a) If $x$ is transcendental over $M$, then for every $u\in L$ there is exactly one derivation $D':M(x)\to L$ that extends $D$ and has $D'(x)=u$.
+
+  (b) If $x$ is algebraic and separable over $M$, then there is exactly one derivation $D':M(x)\to L$ that extends $D$.
+
+  (c) If $x$ is algebraic and not separable over $M$, and $D=0$, then for every $u\in L$ there is exactly one derivation $D':M(x)\to L$ that extends $D$ and has $D'(x)=u$.
+
+  For example, let $L=\mathbb Q(\sqrt2)$ and $M=\mathbb Q$. The only derivation $M\to L$ is $0$, since $D(1)=2D(1)$. If $D'$ is a derivation $L\to L$, then $0=D'(2)=2\sqrt2\,D'(\sqrt2)$, and so $D'=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know separable elements.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Tell algebraic from transcendental elements.

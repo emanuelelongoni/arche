@@ -1,0 +1,74 @@
+id: top.dimension.maps.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Walls are zeros of coordinate functions
+gist: Walls without a common point give a map without zeros, and it can be glued to any extension of the given map.
+body: |-
+  *The idea*
+
+  We replace the sphere by the boundary $Q$ of a cube. For a map to $Q$ the coordinates $1$ and $-1$ describe pairs of disjoint closed sets, and a wall between them is the set where a coordinate function is $0$.
+
+  *The argument*
+
+  For $y\in\mathbb R^{n+1}$ let $\|y\|=\max_i|y_i|$, and let $Q=\{y:\|y\|=1\}$.
+
+  *Step 1.* Condition (b) is equivalent to the same condition with $Q$ in place of $S^n$. The maps $y\mapsto\frac y{\|y\|}$ from $S^n$ to $Q$ and $y\mapsto\frac y{|y|}$ from $Q$ to $S^n$ are continuous and inverse to each other.
+
+  *Step 2.* If $\dim X\le n$, then every continuous map $f:A\to Q$ from a closed subset $A$ extends to a continuous map $X\to Q$. Let $f_0,\ldots,f_n$ be the coordinates of $f$. The sets $A_i=\{x\in A:f_i(x)=1\}$ and $B_i=\{x\in A:f_i(x)=-1\}$ are closed in $X$ and disjoint. By [[top.dimension.walls]] there are walls $L_i=X\setminus(V_i\cup W_i)$ between them without a common point. There is a continuous function $g_i:X\to[-1,1]$ that is $1$ on $A_i$, $-1$ on $B_i$ and $0$ exactly on $L_i$: by [[top.compact.urysohn-metric]] there are functions for the disjoint closed sets $X\setminus V_i$ and $A_i$ and for $X\setminus W_i$ and $B_i$, and $g_i$ is the difference of these two functions. If one of the closed sets is empty, a function of this kind is still easy to find. So $g=(g_0,\ldots,g_n)$ has no zero. By [[top.compact.tietze]] $f$ extends to a continuous map $F:X\to[-1,1]^{n+1}$. Let $x\in A$ and $0\le t\le1$. Some coordinate $f_i(x)$ is $1$ or $-1$, and $g_i(x)$ is the same number. So $(1-t)F(x)+tg(x)\ne0$. The set $P$ of all $x\in X$ with $(1-t)F(x)+tg(x)=0$ for some $t\in[0,1]$ is closed, because $[0,1]$ is compact, and it does not meet $A$. Let $u:X\to[0,1]$ be continuous, $0$ on $A$ and $1$ on $P$. Then $k=(1-u)F+ug$ has no zero: on $P$ it is $g$, and outside of $P$ this follows from the definition of $P$. On $A$ it is $f$. So $\frac k{\|k\|}:X\to Q$ is the extension.
+
+  *Step 3.* If every continuous map from a closed subset to $Q$ extends to $X$, then $\dim X\le n$. We show condition (b) of [[top.dimension.walls]]. Let $A_i$ and $B_i$ be disjoint closed sets for $i=0,\ldots,n$. There are continuous functions $f_i:X\to[-1,1]$ that are $1$ on $A_i$ and $-1$ on $B_i$. Let $A$ be the set of all $x$ with $\max_i|f_i(x)|=1$. It is closed, and $f=(f_0,\ldots,f_n)$ maps $A$ to $Q$. Let $h:X\to Q$ be an extension of $f$ restricted to $A$. Let $V_i=\{h_i>0\}$ and $W_i=\{h_i<0\}$. These sets are open and disjoint. On $A_i$ we have $f_i=1$, so $A_i\subseteq A$ and $h_i=1$. Hence $A_i\subseteq V_i$, and in the same way $B_i\subseteq W_i$. The walls are the sets $\{h_i=0\}$. They have no common point, because $h$ is never $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.maps
+requires:
+- atom: top.dimension.maps
+  capability: read
+  reason: Know the extension property.
+- atom: top.dimension.walls
+  capability: apply
+  reason: Express the dimension by walls between closed sets.
+- atom: top.compact.tietze
+  capability: apply
+  reason: Extend real functions from a closed set.
+- atom: top.compact.urysohn-metric
+  capability: apply
+  reason: Find a function that is $0$ on one closed set and $1$ on another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Condition (b) is equivalent to the same condition with $Q$ in place of $S^n$.
+  title: Another form of the sphere
+- id: s2
+  output: If $\dim X\le n$, then every continuous map $f:A\to Q$ from a closed subset $A$ extends to a continuous
+    map $X\to Q$.
+  title: From dimension to extensions
+  after:
+  - s1
+- id: s3
+  output: If every continuous map from a closed subset to $Q$ extends to $X$, then $\dim X\le n$.
+  title: From extensions to dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: X is separable
+  used_in:
+  - s2
+- hypothesis: A is closed
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Maps.lean
+  declaration: Arche.Lessons.CoveringDimension.Maps.maps
+  scope: 'The equivalence of (a) and (b) for separable metric spaces and n ≥ 0, and the example: the ball in n+1
+    coordinates has dimension n+1, and the identity of the sphere has no continuous extension to the ball. It follows
+    the three steps, with the boundary Q of the cube in the maximum norm and the gluing of a Tietze extension to
+    a map without zeros. Brouwer''s and Tietze''s theorems are imported from the library''s own files. The prose
+    takes the dimension of the ball from top.dimension.invariance; here it is computed directly from the space of
+    n+1 coordinates and a small cube in the ball.'

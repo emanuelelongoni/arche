@@ -1,0 +1,19 @@
+id: geo.convex-bodies.false-ball
+kind: refuted-claim
+cluster: geo-convex-bodies
+status: draft
+title: The unit ball grows with the dimension
+gist: A claim that each new dimension adds volume to the unit ball, as it does in the first few dimensions.
+body: Let $V_n$ be the volume of the closed unit ball in $\mathbb R^n$. Then $V_{n+1}>V_n$ for all $n\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.gamma.ball
+  capability: recognise
+  reason: Know that the volumes of the unit balls are the numbers in question.
+relations:
+- relation: illuminates
+  target: x.ana.gamma.largest-ball
+  reason: There the dimension with the largest volume is found.

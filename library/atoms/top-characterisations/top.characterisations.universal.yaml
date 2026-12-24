@@ -1,0 +1,27 @@
+id: top.characterisations.universal
+kind: statement
+cluster: top-characterisations
+status: draft
+title: One space that contains all others
+gist: Every separable metric space is a subspace of a cube with countably many dimensions.
+body: |-
+  The *Hilbert cube* is the space $Q=[0,1]^{\mathbb N}$ of all sequences of numbers in $[0,1]$ with the product topology. It is compact and metrizable.
+
+  (a) (Urysohn) A topological space is separable and metrizable if and only if it is homeomorphic to a subspace of $Q$.
+
+  (b) A topological space is compact and metrizable if and only if it is homeomorphic to a closed subspace of $Q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.characterisations.words
+  capability: read
+  reason: Know separable metrizable spaces.
+- atom: top.compact.countable-product
+  capability: read
+  reason: Know the metric on a countable product.
+relations:
+- relation: same-idea-as
+  target: top.compact.metrisation
+  reason: There countably many functions as coordinates give a metric, here they give an embedding.

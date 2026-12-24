@@ -1,0 +1,22 @@
+id: prob.statistics.stein-paradox
+kind: statement
+cluster: prob-statistics
+status: draft
+title: Stein's paradox
+gist: To estimate three or more means at once, it is better to shrink the observed vector towards zero than to take
+  it as it is.
+body: |-
+  (James and Stein) Let $d\ge3$ and $\sigma>0$ be known, and let $\theta\in\mathbb R^d$ be unknown. Let $X=(X_1,\ldots,X_d)$, where the $X_i$ are independent and $X_i$ is normally distributed with the mean $\theta_i$ and the variance $\sigma^2$. Let $|x|$ be the Euclidean length, and let
+  $$\delta(x)=\Bigl(1-\frac{(d-2)\sigma^2}{|x|^2}\Bigr)x\quad\text{for }x\ne0,\qquad\delta(0)=0.$$
+  Then $0<E_\theta\bigl(|X|^{-2}\bigr)<\infty$, and for every $\theta\in\mathbb R^d$
+  $$E_\theta\bigl(|\delta(X)-\theta|^2\bigr)=d\sigma^2-(d-2)^2\sigma^4\,E_\theta\Bigl(\frac1{|X|^2}\Bigr)<d\sigma^2=E_\theta\bigl(|X-\theta|^2\bigr).$$
+
+  So the obvious estimator $X$ for the vector $\theta$ is worse than $\delta(X)$ for every $\theta$, if the errors of all coordinates are added up. This holds even if the $d$ coordinates have nothing to do with each other.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know estimators and their errors.

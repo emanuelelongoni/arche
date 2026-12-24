@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Each claim is about conjugate elements.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) is set in D_n.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (b) is set in A_4.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (b) relabels (1 2 3) into (1 3 2), and part (c) compares two shapes of order 2.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) compares elements of the same order.

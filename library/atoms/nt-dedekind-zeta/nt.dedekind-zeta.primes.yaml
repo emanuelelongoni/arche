@@ -1,0 +1,24 @@
+id: nt.dedekind-zeta.primes
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: Almost all prime ideals have degree one
+gist: In the sum over the prime ideals only those matter whose norm is a prime number.
+body: |-
+  Let $K$ be a number field.
+
+  (a) For $1<s\le2$ we have $\displaystyle\sum_P\frac1{N(P)^s}=\ln\frac1{s-1}+O(1)$, where the sum is over all prime ideals $P$. So the set of all prime ideals has the density $1$.
+
+  (b) The sum of $N(P)^{-s}$ over all $P$ whose norm is not a prime number is bounded for $s\ge1$. So the prime ideals whose norm is a prime number have the density $1$, too. In particular there are infinitely many of them.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.density
+  capability: read
+  reason: Know the density of a set of prime ideals.
+relations:
+- relation: generalises
+  target: nt.analytic.dirichlet
+  reason: The case of the rational numbers is the case of the modulus one.

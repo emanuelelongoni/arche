@@ -1,0 +1,17 @@
+id: logic.lower-bounds.de-morgan
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Formulas
+gist: In a formula every intermediate result is used once, so its size is the number of times the variables are
+  written.
+body: |-
+  Let $n\ge1$. A *formula* for the variables $x_1,\ldots,x_n$ is defined step by step. The *literals* $x_i$ and $\neg x_i$ are formulas. If $\varphi$ and $\psi$ are formulas, so are $(\varphi\wedge\psi)$ and $(\varphi\vee\psi)$. A formula defines a function $\{0,1\}^n\to\{0,1\}$. It is *monotone* if it contains no literal $\neg x_i$.
+
+  The *size* is the number of the literals in it, counted with repetitions. The *depth* of a literal is $0$, and the depth of $(\varphi\wedge\psi)$ and $(\varphi\vee\psi)$ is $1$ more than the larger depth of $\varphi$ and $\psi$. By induction a formula of the depth $c$ has a size of at most $2^c$.
+
+  By the rules $\neg(\varphi\wedge\psi)=\neg\varphi\vee\neg\psi$ and $\neg(\varphi\vee\psi)=\neg\varphi\wedge\neg\psi$ one can move a negation to the variables. So the negation of a formula is again given by a formula with the same size and the same depth.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

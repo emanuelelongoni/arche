@@ -1,0 +1,31 @@
+id: grp.permutation-groups.base
+kind: definition
+cluster: grp-permutation-groups
+status: draft
+title: Bases of permutation groups
+gist: A base is a set of points such that only the identity fixes all of them.
+body: |-
+  Let $G$ be a group of permutations of a finite set $X$. A subset $B\subseteq X$ is a *base* for $G$ if $1$ is the only element of $G$ that fixes every point of $B$. The whole set $X$ is a base. The least number of elements of a base is the *base size* $b(G)$. It is $0$ exactly if $G=1$.
+
+  If $g,h\in G$ agree on a base $B$, then $g^{-1}h$ fixes every point of $B$, so $g=h$. So a permutation in $G$ is known if its values on a base are known. If $B$ is a base and $g\in G$, then $gB$ is also a base, because the elements that fix $gB$ pointwise are the conjugates $ghg^{-1}$ of those that fix $B$ pointwise.
+
+  *The support*
+
+  The *support* of a permutation $g$ of $X$ is the set of all points $x$ with $gx\ne x$. A set $B$ is a base exactly if it meets the support of every element of $G$ other than $1$.
+
+  *Examples*
+
+  For $\operatorname{Sym}(X)$ with $|X|=n\ge1$ the bases are the sets that leave out at most one point, and the base size is $n-1$. The group of all invertible linear maps of a vector space $V$ of finite dimension at least $2$ over a finite field acts on the vectors. A subset of $V$ is a base exactly if it spans $V$, and the base size is the dimension.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Know the points fixed by an element.
+parts:
+- id: the-support
+  title: The support
+- id: examples
+  title: Examples

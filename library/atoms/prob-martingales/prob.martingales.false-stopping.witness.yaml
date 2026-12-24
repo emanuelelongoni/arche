@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  With a limit for the debts, or with bounded stakes and a finite mean duration, [[prob.martingales.stopping]] shows that the claim is right.
+  If the absolute value of the capital stays below a fixed bound until one stops, or if the stakes are bounded and the mean duration is finite, [[prob.martingales.stopping]] shows that the claim is right. A limit for the debts alone is not enough. The capital $-M_{\min(n,\tau)}$ of the opponent is never less than $-1$. But at the end it is $-1$, and its mean at the beginning is $0$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -26,3 +26,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Martingales/FalseStopping.lean
+  declaration: Arche.Lessons.Martingales.FalseStopping.refuted
+  scope: 'Independent signs are constructed on the space of infinitely many throws of a fair coin, and the claim
+    is refuted there. Every assertion of the example is proved for any such signs (Doubling): the martingale, the
+    stopping time, P(τ > n) = 2^(-n), E(τ) = 2, the final value 1, the two values of the stopped game with their
+    probabilities and its mean 0, the tail means tending to 1 for r ≥ 1, and the failure of uniform integrability.
+    The first sentence of the closing
+    remark is prob.martingales.stopping; the capital of the opponent is not formalised.'

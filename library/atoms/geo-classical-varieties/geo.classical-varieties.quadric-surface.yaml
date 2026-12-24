@@ -1,0 +1,31 @@
+id: geo.classical-varieties.quadric-surface
+kind: statement
+cluster: geo-classical-varieties
+status: draft
+title: The two rulings of a quadric
+gist: A smooth quadric surface carries exactly two families of lines, and through every point goes one line of each.
+body: |-
+  Let $K$ be algebraically closed of characteristic $0$. Let $q$ be a quadratic form on $K^4$ whose partial derivatives have no common zero except $0$. The surface $Q=\{q=0\}\subset\mathbb P^3$ is called a *smooth quadric*.
+
+  (a) There are linear coordinates in which $q=x_0x_3-x_1x_2$.
+
+  (b) In these coordinates the lines on $Q$ are exactly the lines
+  $$R_{[a:b]}=\{(av,bv):v\in K^2\},\qquad C_{[v]}=\{(av,bv):(a,b)\in K^2\},$$
+  where $[a:b]$ and $[v]$ run through $\mathbb P^1$, and $(x_0,x_1,x_2,x_3)$ is written as the pair of $(x_0,x_1)$ and $(x_2,x_3)$. Different parameters give different lines, and no $R_{[a:b]}$ is a $C_{[v]}$.
+
+  (c) Two different lines of the same family have no common point. A line $R_{[a:b]}$ and a line $C_{[v]}$ have exactly one common point. Every point of $Q$ lies on exactly one line of each family.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know points and lines of projective space.
+- atom: lin.forms.diagonal
+  capability: read
+  reason: Know that a quadratic form can be written as a sum of squares.
+relations:
+- relation: generalises
+  target: geo.varieties.segre
+  reason: There two families are found on one quadric, and it is not shown that they contain all lines.

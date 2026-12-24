@@ -1,0 +1,25 @@
+id: nt.dedekind-zeta.gauss-sum
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: Gauss sums of primitive characters
+gist: The finite Fourier transform of a primitive character is the conjugate character times a number of known size.
+body: |-
+  Let $\chi$ be a primitive Dirichlet character modulo $m\ge1$, and let
+  $$g(\chi)=\sum_{a=1}^m\chi(a)\,e^{2\pi ia/m}.$$
+
+  (a) For every integer $n$, coprime to $m$ or not, $\displaystyle\sum_{a=1}^m\chi(a)\,e^{2\pi ina/m}=\overline{\chi(n)}\,g(\chi).$
+
+  (b) $|g(\chi)|=\sqrt m$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.primitive
+  capability: read
+  reason: Know when a character is primitive.
+relations:
+- relation: generalises
+  target: nt.reciprocity.gauss-sum-square
+  reason: There the modulus is a prime and the character is the Legendre symbol.

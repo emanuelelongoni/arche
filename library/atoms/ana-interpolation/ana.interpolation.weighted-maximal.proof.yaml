@@ -1,0 +1,81 @@
+id: ana.interpolation.weighted-maximal.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Compare a ball with balls around its points
+gist: The weight of an enlarged ball is at most the volume of the ball times the maximal function of the weight
+  at any of its points.
+body: |-
+  *The idea*
+
+  In the usual proof the volume of a tripled ball is $3^n$ times the volume of the ball. With a weight there is no such relation. But the average of $w$ over a ball that is not much larger is at most $Mw$ at each point of the ball.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The set $\{Mf>t\}$ is open. To see this, let $f_j=\min(|f|,j)$ on $B(0,j)$ and $f_j=0$ elsewhere. These functions are integrable, so $\{Mf_j>t\}$ is open by [[ana.lebesgue.maximal]]. By [[ana.measure.monotone]] the integrals of $f_j$ over a ball increase to that of $|f|$, so $\{Mf>t\}$ is the union of these open sets. Let $E$ be a compact subset. For each $x\in E$ there is a ball $B$ around $x$ with $\int_B|f|>t\,\lambda(B)$. Finitely many of these balls cover $E$. By [[ana.lebesgue.vitali]] there are disjoint balls $B_1,\ldots,B_m$ among them such that the tripled balls cover $E$. Let $B_i$ have the centre $x_i$ and the radius $r_i$, and let $y\in B_i$. Then $3B_i=B(x_i,3r_i)\subseteq B(y,4r_i)$, so
+  $$\int_{3B_i}w\le\int_{B(y,4r_i)}w\le4^n\lambda(B_i)\,Mw(y).$$
+  Multiply by $|f(y)|$ and integrate over $y\in B_i$. As $\int_{B_i}|f|>t\,\lambda(B_i)$, we get $t\int_{3B_i}w\le4^n\int_{B_i}|f|\,Mw$. If $\int_{B_i}|f|=\infty$ and $\int_{3B_i}w>0$, then $Mw$ is bounded below by a positive number on $B_i$, and the right side is infinite, so the inequality also holds. The sum over $i$ gives
+  $$\int_Ew\le\sum_i\int_{3B_i}w\le\frac{4^n}t\int|f|\,Mw.$$
+  The open set $\{Mf>t\}$ is the union of an increasing sequence of compact sets, and the claim follows.
+
+  *Step 2.* Part (b) holds if $w$ is bounded. If $w=0$ almost everywhere, there is nothing to show. Otherwise $0<Mw(x)<\infty$ for all $x$. Let $\mu$ and $\nu$ be the measures with the densities $Mw$ and $w$. They are $\sigma$-finite. Sets with $\mu(A)=0$ are the null sets of the Lebesgue measure, so $\|Mf\|_{L^\infty(\nu)}\le\|f\|_{L^\infty(\mu)}$. By (a) $\nu(\{Mf>t\})\le\frac{4^n}t\|f\|_{L^1(\mu)}$. Also $M(f+g)\le Mf+Mg$. For $f\in L^1(\mu)$ or $f\in L^\infty(\mu)$ the function $Mf$ is finite almost everywhere for $\nu$, by the two bounds. So [[ana.sobolev.marcinkiewicz]] applies with $A=4^n$ and $B=1$. In Step 3 of [[ana.sobolev.marcinkiewicz.proof]] the constant is $\frac{2Ar(2B)^{r-1}}{r-1}=\frac{4^n2^rr}{r-1}$. If $\int|f|^r\,d\mu=\infty$, there is nothing to show.
+
+  *Step 3.* Part (b) holds for all $w$. Let $w_k=\min(w,k)$. By Step 2 $\int(Mf)^rw_k\le C\int|f|^rMw_k\le C\int|f|^rMw$. For $k\to\infty$ the left side increases to $\int(Mf)^rw$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.weighted-maximal
+requires:
+- atom: ana.lebesgue.vitali
+  capability: apply
+  reason: Choose disjoint balls whose enlargements cover all.
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: Show that the sets on which the maximal function is large are open.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Approximate a function by integrable ones.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Interpolate between the weak bound and the trivial bound.
+- atom: ana.sobolev.marcinkiewicz.proof
+  capability: apply
+  reason: Read off the constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The weak bound
+- id: s2
+  output: Part (b) holds if $w$ is bounded.
+  title: Bounded weights
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds for all $w$.
+  title: All weights
+  after:
+  - s2
+hypotheses:
+- hypothesis: w and f are measurable, and w has finite values
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: r is greater than 1, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/WeightedMaximal.lean
+  declaration: Arche.Lessons.Interpolation.WeightedMaximal.certificate
+  scope: Both inequalities on real n-space for every measurable weight w with values in [0,infinity) and every measurable
+    complex f, with the constants 4^n and 4^n 2^r r/(r-1), and M1 = 1. Part (a) uses compact subsets of the open
+    level set, disjoint balls whose triples cover (the certified Vitali lemma), and the comparison with balls of
+    four times the radius; (b) is Marcinkiewicz for the measures with densities Mw and w if w is bounded, and monotone
+    convergence for min(w,k). The case r = infinity of Marcinkiewicz with its constant is proved in SharedB.lean.
+    Products in [0,infinity] make the case of an infinite integral over a ball of Step 1 unnecessary.

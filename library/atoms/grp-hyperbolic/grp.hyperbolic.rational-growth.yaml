@@ -1,0 +1,25 @@
+id: grp.hyperbolic.rational-growth
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: The growth of a hyperbolic group is rational
+gist: The first shortest words for the elements of a hyperbolic group can be recognised by a machine with finitely
+  many states.
+body: |-
+  Let $G$ be a hyperbolic group with a finite generating set $S$, and let $\Sigma$ be the set of the elements of length $1$. Choose an order of $\Sigma$. Among the shortest words with letters in $\Sigma$ whose value is $g\in G$, let $w(g)$ be the first one in the lexicographic order.
+
+  (a) The set of the words $w(g)$, $g\in G$, is a regular language.
+
+  (b) Let $s(n)$ be the number of the elements of length $n$ in $G$. There are polynomials $P,Q$ with integer coefficients and $Q(0)=1$ such that as power series
+  $$\sum_{n\ge0}s(n)X^n=\frac{P(X)}{Q(X)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic groups with a chosen generating set.
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know automata and regular languages.

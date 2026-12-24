@@ -1,0 +1,22 @@
+id: prob.ising.peierls
+kind: statement
+cluster: prob-ising
+status: draft
+title: At low temperatures the boundary is felt everywhere
+gist: In the plane a plus boundary keeps most spins at plus, however far away it is.
+body: |-
+  (Peierls) Let $\Lambda$ be a box in $\mathbb Z^2$ and $x\in\Lambda$. Let $\beta>0$ with $q=3e^{-2\beta}<1$. Then
+  $$\langle\sigma_x\rangle^+_{\Lambda,\beta}\ge1-\frac{q^4(4-3q)}{3(1-q)^2}.$$
+  This bound does not depend on $\Lambda$ and $x$, and it tends to $1$ for $\beta\to\infty$. For $\beta\ge1$ it gives $\langle\sigma_x\rangle^+_{\Lambda,\beta}\ge\frac9{10}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know boxes and plus boundary conditions.
+relations:
+- relation: same-idea-as
+  target: prob.percolation.bounds
+  reason: Long contours are unlikely, and there are not too many of them.

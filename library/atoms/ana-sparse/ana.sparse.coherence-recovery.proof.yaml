@@ -1,0 +1,65 @@
+id: ana.sparse.coherence-recovery.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: No kernel vector has a large entry
+gist: Each entry of a kernel vector is a combination of the others with small coefficients, so it is a small part
+  of the whole.
+body: |-
+  *The idea*
+
+  If $\sum_jv_ja_j=0$, take the product with $a_i$. This expresses $v_i$ through the other entries.
+
+  *The argument*
+
+  Let $\mu=\mu(A)$, and let $a_1,\ldots,a_n$ be the columns.
+
+  *Step 1.* If $Av=0$, then $|v_i|\le\frac{\mu}{1+\mu}\|v\|_1$ for every $i$. From $0=\langle Av,a_i\rangle=v_i+\sum_{j\ne i}v_j\langle a_j,a_i\rangle$ we get $|v_i|\le\mu(\|v\|_1-|v_i|)$. Collect the terms with $|v_i|$.
+
+  *Step 2.* If $Av=0$ and $v\ne0$, then $\|v_S\|_1<\|v_{S^c}\|_1$ for every set $S$ of at most $s$ indices. By Step 1 $\|v_S\|_1\le\frac{s\mu}{1+\mu}\|v\|_1$. The hypothesis says $2s\mu<1+\mu$. So $\|v_S\|_1<\frac12\|v\|_1$, and the rest of the sum, $\|v_{S^c}\|_1$, is more than half.
+
+  *Step 3.* Every $s$-sparse $x$ is recovered, and it is the only $s$-sparse vector with its measurements. The first assertion is [[ana.sparse.null-space]] with Step 2. If $x$ and $z$ were different $s$-sparse vectors with $Ax=Az$, then $\|z\|_1>\|x\|_1$ and $\|x\|_1>\|z\|_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.coherence-recovery
+requires:
+- atom: ana.sparse.null-space
+  capability: apply
+  reason: It is enough to bound the part of a kernel vector on few places.
+- atom: ana.sparse.coherence
+  capability: apply
+  reason: Bound the products of different columns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Av=0$, then $|v_i|\le\frac{\mu}{1+\mu}\|v\|_1$ for every $i$.
+  title: One entry
+- id: s2
+  output: If $Av=0$ and $v\ne0$, then $\|v_S\|_1<\|v_{S^c}\|_1$ for every set $S$ of at most $s$ indices.
+  title: Few entries
+  after:
+  - s1
+- id: s3
+  output: Every $s$-sparse $x$ is recovered, and it is the only $s$-sparse vector with its measurements.
+  title: Conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: The columns have length $1$.
+  used_in:
+  - s1
+- hypothesis: $(2s-1)\mu(A)<1$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Sparse/CoherenceRecovery.lean
+  declaration: Arche.Lessons.Sparse.CoherenceRecovery.coherenceRecovery
+  scope: Recovery of every s-sparse vector and its uniqueness among s-sparse vectors, by the three steps of the
+    text and the certified null space theorem. The coherence is a number that is the largest |<a_i,a_j>| with i
+    != j; a lemma shows that it exists for n >= 2. The hypothesis s >= 1 is not needed and is left out.

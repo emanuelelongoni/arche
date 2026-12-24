@@ -1,0 +1,79 @@
+id: top.circle-maps.denjoy.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: The images of an interval cannot all be short
+gist: An interval that is never revisited has images whose lengths have a finite sum, but the inequality keeps infinitely
+  many of them long.
+body: |-
+  *The idea*
+
+  If $f$ is not conjugate to the rotation, there is an arc whose images are pairwise disjoint. So the images must become short, both forwards and backwards. The product of the two derivatives is bounded from below, so this is impossible.
+
+  *The argument*
+
+  *Step 1.* The function $\log F'$ has bounded variation on $[0,1]$. Let $c>0$ be the least value of $F'$. Then $|\log F'(s)-\log F'(t)|\le\frac1c|F'(s)-F'(t)|$. So $V=\frac Wc$ satisfies the condition in [[top.circle-maps.distortion]].
+
+  *Step 2.* If $f$ is not conjugate to the rotation, there is $I=[a,b]$ with $a<b$ such that the lengths of $F^n(I)$, $n\in\mathbb Z$, have a sum at most $1$. By [[top.circle-maps.semiconjugacy]] the function $h$ there is constant on some $[a,b]$ with $a<b$. It has the value $h(a)+n\alpha+m$ on $F^n(I)+m$. So these intervals have no common inner points for different pairs $(n,m)$. In the circle the arcs of finitely many of the $F^n(I)$ do not overlap, and the sum of their lengths is at most $1$.
+
+  *Step 3.* The map $f$ is conjugate to the rotation, and all orbits are dense. Suppose that $f$ is not conjugate to the rotation, and let $I$ be as in the second step. For the infinitely many $q$ in [[top.circle-maps.distortion]] we have
+  $$|F^q(I)|+|F^{-q}(I)|=\int_a^b\bigl((F^q)'(x)+(F^{-q})'(x)\bigr)dx\ge\int_a^b2\sqrt{(F^q)'(x)(F^{-q})'(x)}\,dx\ge2e^{-V/2}(b-a).$$
+  But by the second step the left side tends to $0$ for $q\to\infty$, a contradiction. So $f$ is conjugate to the rotation, and by [[top.circle-maps.semiconjugacy]] (c) all orbits are dense.
+
+  *Step 4.* If $F''$ is continuous, $F'$ has bounded variation. By the mean value theorem $W=\max_{[0,1]}|F''|$ is possible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.denjoy
+requires:
+- atom: top.circle-maps.distortion
+  capability: apply
+  reason: Bound the derivatives of an iterate and its inverse from below.
+- atom: top.circle-maps.semiconjugacy
+  capability: apply
+  reason: Reduce the claim to intervals on which the change of variable is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\log F'$ has bounded variation on $[0,1]$.
+  title: The variation of the logarithm
+- id: s2
+  output: 'If $f$ is not conjugate to the rotation, there is $I=[a,b]$ with $a<b$ such that the lengths of
+    $F^n(I)$, $n\in\mathbb Z$, have a sum at most $1$.'
+  title: An interval with disjoint images
+- id: s3
+  output: 'The map $f$ is conjugate to the rotation, and all orbits are dense.'
+  title: Conjugate to the rotation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $F''$ is continuous, $F'$ has bounded variation.
+  title: Two continuous derivatives
+hypotheses:
+- hypothesis: the derivative has bounded variation
+  used_in:
+  - s1
+- hypothesis: the derivative is positive and continuous
+  used_in:
+  - s1
+  - s3
+- hypothesis: the rotation number is irrational
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Denjoy.lean
+  declaration: Arche.Lessons.CircleMaps.Denjoy.denjoy
+  scope: 'For a lift F with F'' > 0 and irrational rotation number α, of class C¹ with the sums of changes of F''
+    over subdivisions of [0,1] bounded by some W: a homeomorphism of the circle ℝ/ℤ turns f into the rotation by
+    α, and every forward orbit is dense; the same if F has two continuous derivatives. As in the prose: log F''
+    has variation at most W/c; if h were constant on [a,b], the integer translates of all F^n([a,b]) would not overlap,
+    so finitely many lengths have a sum at most 1; the integral of the two derivatives with the inequality between
+    the means and Denjoy''s inequality keeps |F^q(I)|+|F^(-q)(I)| above a positive constant for infinitely many
+    q; the mean value theorem gives the case of two derivatives.'

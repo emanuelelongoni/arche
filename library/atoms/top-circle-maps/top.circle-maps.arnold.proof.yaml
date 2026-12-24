@@ -1,0 +1,90 @@
+id: top.circle-maps.arnold.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: No iterate is a translation
+gist: If a rational value belonged to a single parameter, an iterate would be a translation, but for 0 < b ≤ 1
+  the derivative of the map has a complex zero.
+body: |-
+  *The idea*
+
+  At the two ends of the interval for $r=\frac pq$ the function $F^q(x)-x-p$ is $\le0$ and $\ge0$. If both ends are equal, it is $0$ for all $x$. The function is analytic, so the equation also holds for complex $x$. This is impossible if $b>0$. For $b=0$ it really happens: the map is a translation, and each value belongs to one parameter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $F_{a,b}'(x)=1+b\cos2\pi x\ge1-b$. For $b\le1$ this is $\ge0$ and it is $0$ at most for $x\in\frac12+\mathbb Z$. So $F_{a,b}$ is strictly increasing. For $b>1$ the derivative at $\frac12$ is negative.
+
+  *Step 2.* Part (b) holds. If $a<a'$, then $F_{a,b}<F_{a',b}$ everywhere, and the difference is $a'-a$. So $\rho_b$ is nondecreasing and continuous by [[top.circle-maps.continuity]] (b) and (d). Since $F_{a+1,b}=F_{a,b}+1$, we have $\rho_b(a+1)=\rho_b(a)+1$. By [[ana.cont.intermediate]] every value is taken.
+
+  *Step 3.* Part (c) holds. If $\rho_b(a)=\alpha$ is irrational and $a<a'$, then $\rho_b(a)<\rho_b(a')$ by [[top.circle-maps.continuity]] (c).
+
+  *Step 4.* Part (d) holds. By (b) the set is not empty, closed, bounded, and with two numbers it contains all numbers between them. So it is $[a_-,a_+]$. Let $r=\frac pq$ with $q\ge1$. For $a<a_-$ we have $\rho_b(a)<r$, so $F_{a,b}^q(x)<x+p$ for all $x$ by [[top.circle-maps.continuity]] (a). Let $a\to a_-$ to get $F_{a_-,b}^q(x)\le x+p$ for all $x$. In the same way $F_{a_+,b}^q(x)\ge x+p$ for all $x$. Suppose that $a_-=a_+$, and write $F$ for $F_{a_-,b}$. Then $F^q(x)=x+p$ for all real $x$. The formula for $F$ defines an analytic function on $\mathbb C$, and so does $F^q$. The functions $F^q(z)$ and $z+p$ agree at the points $\frac1n$, which tend to $0$. By [[ana.complex.identity]] $F^q(z)=z+p$ for all $z\in\mathbb C$. The chain rule gives
+  $$\prod_{k=0}^{q-1}F'(F^k(z))=1,$$
+  so $F'(z)\ne0$ for all $z$. But $F'(z)=1+b\cos2\pi z$, and for $z=\frac12+iy$ this is $1-b\cosh2\pi y$. As $0<b\le1$, there is $y\ge0$ with $\cosh2\pi y=\frac1b$. This is a contradiction.
+
+  *Step 5.* Part (e) holds. By [[top.circle-maps.continuity]] (a) with $q=1$ and $p=0$ we have $\rho_b(a)=0$ if and only if $F_{a,b}(x)-x$ is neither positive for all $x$ nor negative for all $x$. This function has the values from $a-\frac b{2\pi}$ to $a+\frac b{2\pi}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.arnold
+requires:
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: Use continuity, monotonicity, and the comparison with fractions.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a parameter for every value.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry an equation from the real line to the complex plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Increasing functions
+- id: s2
+  output: Part (b) holds.
+  title: The rotation number as a function of a
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One parameter for an irrational value
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: An interval for a rational value
+  after:
+  - s2
+- id: s5
+  output: Part (e) holds.
+  title: The value zero
+  after:
+  - s1
+hypotheses:
+- hypothesis: b is positive
+  used_in:
+  - s4
+- hypothesis: b is at most one
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Arnold.lean
+  declaration: Arche.Lessons.CircleMaps.Arnold.arnold
+  scope: 'All five parts for F_{a,b}(x) = x+a+(b/2π) sin 2πx: (a) for all real a and b ≥ 0; for 0 ≤ b ≤ 1 the function
+    ρ_b is continuous, nondecreasing, commutes with the translation by 1 and takes every value (b), takes each irrational
+    value exactly once (c), takes each rational value, for b > 0, exactly on a compact interval [a₋,a₊] with a₋
+    < a₊ (d), and is 0 exactly for |a| ≤ b/2π (e). As in the prose: the sign and the zeros of the derivative, the
+    certified theorem on the continuity of the rotation number, the limits a → a₋ and a → a₊ of the inequalities
+    for F^q, and for a₋ = a₊ the identity theorem for F^q on ℂ, the chain rule as a product of q factors, and a
+    complex zero of 1+b cos 2πz. The name "tongue" for the region in the plane is not formalised.'

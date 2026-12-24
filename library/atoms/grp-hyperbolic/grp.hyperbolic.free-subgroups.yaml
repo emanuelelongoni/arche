@@ -1,0 +1,27 @@
+id: grp.hyperbolic.free-subgroups
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: High powers generate free groups
+gist: Two elements of infinite order without common powers have powers that are a basis of a free group.
+body: |-
+  Let $G$ be a hyperbolic group.
+
+  (a) Let $g,h\in G$ have infinite order, and suppose that $g^i=h^j$ holds only for $i=j=0$. Then there is $N$ such that for all $m,n\ge N$ the elements $g^m$ and $h^n$ are a basis of a free subgroup of $G$.
+
+  (b) $G$ is finite, or it has a subgroup of finite index that is isomorphic to $\mathbb Z$, or it has a subgroup that is a free group with a basis of two elements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know which groups are called hyperbolic.
+- atom: grp.free.free-group
+  capability: read
+  reason: Know free groups and their bases.
+relations:
+- relation: same-idea-as
+  target: grp.free.sanov-subgroup
+  reason: There two matrices play the game on vectors of the plane.

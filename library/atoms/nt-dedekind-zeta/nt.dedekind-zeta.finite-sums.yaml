@@ -1,0 +1,22 @@
+id: nt.dedekind-zeta.finite-sums
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: The class number as a finite sum
+gist: For an imaginary quadratic field the class number is found by adding finitely many signs.
+body: |-
+  (Dirichlet) Let $K$ be an imaginary quadratic field with the discriminant $D$, $m=|D|$, the class number $h$ and $w$ roots of unity. Let $\chi=\chi_D$ be its character.
+
+  (a) $\displaystyle h=\frac w{2m}\,\Bigl|\sum_{a=1}^{m-1}a\,\chi(a)\Bigr|.$
+
+  (b) $\displaystyle h=\frac w{2\,(2-\chi(2))}\,\Bigl|\sum_{1\le a<m/2}\chi(a)\Bigr|.$
+
+  So $w=2$ for $m>4$, and then $h=\frac1{2-\chi(2)}\bigl|\sum_{a<m/2}\chi(a)\bigr|$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.quadratic
+  capability: read
+  reason: Know the character of a quadratic field.

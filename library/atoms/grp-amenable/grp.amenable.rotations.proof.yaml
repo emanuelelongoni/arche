@@ -3,7 +3,8 @@ kind: proof
 cluster: grp-amenable
 status: draft
 title: Calculate modulo five
-gist: Without the denominators the four matrices have rank one modulo five, and products of them do not vanish.
+gist: Without the denominators the four matrices have rank one modulo five, and the product along a nonempty reduced
+  word does not vanish.
 body: |-
   *The idea*
 
@@ -36,3 +37,11 @@ steps:
   title: Reduced words
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Amenable/Rotations.lean
+  declaration: Arche.Lessons.Amenable.Rotations.rotations
+  scope: The two matrices are elements of SO(3), they fix the third and the first basis vector, and the subgroup
+    that they generate has them as a free basis. As in the prose, the integral matrices 5A, 5A^-1, 5B and 5B^-1
+    have the stated form of rank one modulo five, the numbers between neighbours of a reduced word do not vanish,
+    and so a reduced word of length n at least 1 gives a matrix that is not zero modulo five after multiplication
+    by 5^n. The finite tables modulo five are checked by evaluation.

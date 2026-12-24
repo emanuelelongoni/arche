@@ -1,0 +1,44 @@
+id: ana.sparse.null-space.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: Move along the kernel
+gist: On the support a change can lower the sum by at most its own size there, and outside it always raises the
+  sum.
+body: |-
+  *The idea*
+
+  A change $v$ of $x$ inside the kernel raises the sum by $\|v_{S^c}\|_1$ outside the support $S$. On the support it can lower the sum by at most $\|v_S\|_1$.
+
+  *The argument*
+
+  *Step 1.* Condition (b) implies (a). Let $x$ be $s$-sparse with the support $S$, let $z\ne x$ and $Az=Ax$. Put $v=z-x$. Then $v\ne0$ and $Av=0$. Since $x$ is $0$ outside $S$,
+  $$\|z\|_1=\|x+v_S\|_1+\|v_{S^c}\|_1\ge\|x\|_1-\|v_S\|_1+\|v_{S^c}\|_1>\|x\|_1.$$
+
+  *Step 2.* Condition (a) implies (b). Let $v\ne0$, $Av=0$, and let $S$ have at most $s$ elements. Then $v_S$ is $s$-sparse, and $Av_S=A(-v_{S^c})$. The vectors $v_S$ and $-v_{S^c}$ are different: they have disjoint supports, so if they were equal, both would be $0$, and $v$ too. By (a), applied to $x=v_S$ and $z=-v_{S^c}$, we have $\|v_{S^c}\|_1>\|v_S\|_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.null-space
+requires:
+- atom: ana.sparse.setting
+  capability: apply
+  reason: Compute the sum of absolute values on the support and outside it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Condition (b) implies (a).
+  title: The kernel condition gives recovery
+- id: s2
+  output: Condition (a) implies (b).
+  title: Recovery gives the kernel condition
+lean:
+  path: lean/Arche/Lessons/Sparse/NullSpace.lean
+  declaration: Arche.Lessons.Sparse.NullSpace.nullSpace
+  scope: The full equivalence with the three quantifiers of the text. Step 1 moves from x to z = x + v and splits
+    the sum over the support and its complement; Step 2 compares v_S with -v_{S^c}.

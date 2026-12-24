@@ -1,0 +1,65 @@
+id: comb.flows.uncrossing.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: Intersect with the cheapest division
+gist: Of two crossing cuts the union is too expensive to be better, so the intersection is as good as the original.
+body: |-
+  *The idea*
+
+  Let $W$ be a smallest cut for $u$ and $v$ that crosses $U$. The two properties say that $W\cap U$ and $W\cup U$ together are not more expensive than $W$ and $U$ together. If the union is at least as expensive as $U$, the intersection is at most as expensive as $W$.
+
+  *The argument*
+
+  *Step 1.* The function $d(S)=c(S,V\setminus S)$ has both properties in (a). The first one is $c(S,V\setminus S)=c(V\setminus S,S)$, which holds as $c$ is symmetric. For the second one count how often $c(x,y)$ occurs on each side. It occurs in $d(S)$ if $x\in S$ and $y\notin S$. Suppose that it occurs in $d(S\cap T)$. Then $x$ is in both sets, and $y$ is missing in at least one of them. So it occurs on the right side at least once, and twice if $y$ is in neither set. It occurs in $d(S\cup T)$ if $x$ is in at least one of the sets and $y$ in none. Then it also occurs on the right side. If it occurs in both terms on the left side, then $x$ is in both sets and $y$ in none, and it occurs twice on the right side. As $c\ge0$, the inequality follows.
+
+  *Step 2.* If $d$ has the two properties and $U$ is a cheapest set that divides $R$, any two points $u,v\in R\cap U$ are separated by a set $W\subseteq U$ with $d(W)=\lambda(u,v)$. As $U$ divides $R$, there is $s\in R\setminus U$. Let $S$ separate $u$ and $v$ with $d(S)=\lambda(u,v)$. The set $V\setminus S$ has the same two properties. So we may assume that $s\notin S$. Let $W=S\cap U$. As $u,v\in U$, the set $W$ also separates $u$ and $v$. The set $S\cup U$ contains $u\in R$ and does not contain $s\in R$. So it divides $R$, and $d(S\cup U)\ge d(U)$. By the second property
+  $$d(W)\le d(S)+d(U)-d(S\cup U)\le d(S)=\lambda(u,v).$$
+  As $W$ separates $u$ and $v$, also $d(W)\ge\lambda(u,v)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.uncrossing
+requires:
+- atom: comb.flows.network
+  capability: apply
+  reason: The capacity of a cut is a sum over pairs, and these pairs are compared for four cuts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $d(S)=c(S,V\setminus S)$ has both properties in (a).
+  title: Two properties of cuts
+- id: s2
+  output: If $d$ has the two properties and $U$ is a cheapest set that divides $R$, any two points $u,v\in R\cap
+    U$ are separated by a set $W\subseteq U$ with $d(W)=\lambda(u,v)$.
+  title: A cut inside
+  after:
+  - s1
+hypotheses:
+- hypothesis: $c$ is symmetric
+  used_in:
+  - s1
+  note: It is used for the first property only.
+- hypothesis: $c\ge0$
+  used_in:
+  - s1
+  note: It is used for the second property only.
+- hypothesis: $V$ is finite
+  used_in:
+  - s2
+  note: So the smallest value $\lambda(u,v)$ exists.
+- hypothesis: $d(U)$ is smallest among the sets that divide $R$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/Uncrossing.lean
+  declaration: Arche.Lessons.NetworkFlows.Uncrossing.uncrossing
+  scope: Part (a) for every symmetric nonnegative real capacity on a finite set, by comparing how often each pair
+    is counted; part (b) for every real function on the subsets with the two properties. As in the prose, a smallest
+    cut S is replaced by its complement if it contains the point s of R outside U, and then cut down to its intersection
+    with U. The number lambda(u,v) is proved to be attained. That c(x,x)=0 is not needed and not assumed.

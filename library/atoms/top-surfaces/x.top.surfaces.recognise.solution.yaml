@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Write $x_-$ and $x_+$ for the start and the end of the letter $x$ in its own direction. Two sides that follow each other give an equation between such points.
+  Write $x_-$ and $x_+$ for the start and the end of the letter $x$ in its own direction. Two sides that follow each other give an equation between such points. By [[top.surfaces.normal-form]] and [[top.surfaces.classification]] the characteristic and the exponents decide which surface it is.
 
   *Step 1.* The first word gives $S_2$. The corners give $a_+=b_-$, $b_+=c_-$, $c_+=d_-$, $d_+=a_+$, $a_-=b_+$, $b_-=c_+$, $c_-=d_+$, $d_-=a_-$. So $a_+=b_-=c_+=d_-=a_-=b_+=c_-=d_+$. There is one class, and $\chi=1-4+1=-2$. All letters occur with both exponents.
 
@@ -24,6 +24,9 @@ source:
 references: []
 solves: x.top.surfaces.recognise
 requires:
+- atom: top.surfaces.normal-form
+  capability: apply
+  reason: Know that each surface is in the list.
 - atom: top.surfaces.classification
   capability: apply
   reason: Conclude from characteristic and orientability.
@@ -42,3 +45,9 @@ steps:
 - id: s3
   output: The third word gives $N_1$.
   title: Six sides with equal exponents
+lean:
+  path: lean/Arche/Lessons/SurfaceWords/Recognise.lean
+  declaration: Arche.Lessons.SurfaceWords.Recognise.recognise
+  scope: The whole answer S₂, S₁, N₁ with the numbers of classes 1, 2, 3 and the characteristics -2, 0, 1. The classes
+    come from the equations between corners as in the text; that they are different is shown with labels that the
+    gluing respects. The last step uses the normal form theorem together with the invariants.

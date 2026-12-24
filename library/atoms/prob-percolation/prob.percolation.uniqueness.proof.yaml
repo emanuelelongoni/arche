@@ -14,13 +14,13 @@ body: |-
 
   Let $0<p<1$, because the other cases are clear. Let $N\in\{0,1,2,\ldots,\infty\}$ be the number of infinite clusters.
 
-  *Step 1.* Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$. So $N$ is almost surely constant. For $\varepsilon>0$ there is an event $B$ that depends on finitely many edges with $P(A\triangle B)\le\varepsilon$. For a large translation $t$ the events $B$ and $tB$ depend on different edges, so $P(B\cap tB)=P(B)^2$. As $tA=A$, $|P(A)-P(B\cap tB)|\le2\varepsilon$. So $|P(A)-P(A)^2|\le4\varepsilon$ for each $\varepsilon$.
+  *Step 1.* Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$. So $N$ is almost surely constant. For $\varepsilon>0$ there is an event $B$ that depends on finitely many edges with $P(A\triangle B)\le\varepsilon$. For the events $A$ with this property for every $\varepsilon$ form a $\sigma$-algebra that contains the events that depend on finitely many edges. For a large translation $t$ the events $B$ and $tB$ depend on different edges, so $P(B\cap tB)=P(B)^2$. As $tA=A$, $|P(A)-P(B\cap tB)|\le2\varepsilon$. So $|P(A)-P(A)^2|\le4\varepsilon$ for each $\varepsilon$.
 
   *Step 2.* $N$ cannot be a finite number $k\ge2$. If $N=k$ almost surely, there is a box $S$ that meets all infinite clusters with positive probability. If all edges in $S$ are opened then, there is exactly one infinite cluster. The states of the finitely many edges in $S$ are independent of the others. So $N=1$ would have a positive probability.
 
-  *Step 3.* Suppose $N=\infty$ almost surely. Call a box $S$ a *junction* if all its edges are open and at least three infinite connected parts of the open graph on the vertices outside of $S$ are joined to $S$ by open edges. For some box size the probability $c$ of this event is positive. For a large box $S$ at least three infinite clusters meet $S$ with positive probability. Each of them, without the vertices of $S$, falls into finitely many parts, since $S$ has finitely many neighbours. One of these parts is infinite, and it is joined to $S$. This property does not depend on the edges in $S$. So with positive probability it holds and all edges of $S$ are open.
+  *Step 3.* If $N=\infty$ almost surely, then for some size a box is a *junction* with a positive probability $c$. Here a box $S$ is called a junction if all its edges are open and at least three infinite connected parts of the open graph on the vertices outside of $S$ are joined to $S$ by open edges. For a large box $S$ at least three infinite clusters meet $S$ with positive probability. Each of them, without the vertices of $S$, falls into finitely many parts, since $S$ has finitely many neighbours. One of these parts is infinite, and it is joined to $S$. This property does not depend on the edges in $S$. So with positive probability it holds and all edges of $S$ are open.
 
-  *Step 4.* Let $\Lambda$ be a large box that contains $m$ disjoint junctions in its interior, and let $\partial\Lambda$ be the set of its border points. Then $m\le|\partial\Lambda|$. Let $K$ be the graph of the open edges in $\Lambda$ with each junction contracted to a point. If a junction is removed, at least three of the arising parts contain points of $\partial\Lambda$, since infinite connected parts must leave $\Lambda$. Consider one connected part of $K$ that contains junctions, take a tree that contains all its vertices, and remove again and again vertices of degree $1$ that are not in $\partial\Lambda$. In the remaining tree each junction has a degree at least $3$, since the tree connects the three parts only through it. A tree with vertices of degree $\ge3$ at $m'$ places has at least $m'+2$ vertices of degree $1$. These lie in $\partial\Lambda$. Sum over the connected parts.
+  *Step 4.* If a box $\Lambda$ contains $m$ disjoint junctions in its interior, then $m\le|\partial\Lambda|$, where $\partial\Lambda$ is the set of its border points. Let $K$ be the graph of the open edges in $\Lambda$ with each junction contracted to a point. If a junction is removed, at least three of the arising parts contain points of $\partial\Lambda$, since infinite connected parts must leave $\Lambda$. Consider one connected part of $K$ that contains junctions, take a tree that contains all its vertices, and remove again and again vertices of degree $1$ that are not in $\partial\Lambda$. In the remaining tree each junction has a degree at least $3$, since the tree connects the three parts only through it. A tree with vertices of degree $\ge3$ at $m'$ places has at least $m'+2$ vertices of degree $1$. These lie in $\partial\Lambda$. Sum over the connected parts.
 
   *Step 5.* This is a contradiction. Fill a box $\Lambda$ of side $n$ with disjoint boxes of the size in the third step. Their number is at least $c'n^d$ with $c'>0$ for large $n$. The expected number of junctions among them is at least $cc'n^d$. But by the fourth step it is at most $|\partial\Lambda|\le2dn^{d-1}$. $\blacksquare$
 source:
@@ -47,13 +47,13 @@ steps:
   after:
   - s1
 - id: s3
-  output: Suppose $N=\infty$ almost surely.
+  output: If $N=\infty$ almost surely, then for some size a box is a *junction* with a positive probability $c$.
   title: Junctions are frequent
   after:
   - s2
 - id: s4
-  output: Let $\Lambda$ be a large box that contains $m$ disjoint junctions in its interior, and let $\partial\Lambda$
-    be the set of its border points.
+  output: If a box $\Lambda$ contains $m$ disjoint junctions in its interior, then $m\le|\partial\Lambda|$, where $\partial\Lambda$
+    is the set of its border points.
   title: Junctions need space
 - id: s5
   output: This is a contradiction.
@@ -61,3 +61,17 @@ steps:
   after:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Percolation/Uniqueness.lean
+  declaration: Arche.Lessons.Percolation.Uniqueness.uniqueness
+  scope: 'For every d ≥ 1 and every p in [0,1] the set of the infinite clusters of ℤ^d has almost surely at most
+    one element. The five steps are those of the prose: the zero-one law for translation-invariant events by approximation
+    with events on finitely many edges (Invariant.lean), so that the number N of the infinite clusters is almost
+    surely constant (N is expressed by the events N ≥ k, that k vertices lie in different infinite clusters, for
+    every k); N is not a finite k ≥ 2, by opening the edges of a box (Number.lean); so N is infinite and boxes are
+    junctions with a positive probability; disjoint junctions in a box number at most its border points (TreeLeaves.lean,
+    Junctions.lean); the volume grows faster than the border. Step 4 replaces the contraction and the tree by an
+    equivalent count: each junction splits the border points of its cluster into at least three classes, for two
+    junctions some class of the one and some class of the other cover all these points, and removing one border
+    point after the other, as leaves of the tree, costs at most one junction each, which gives |∂Λ| ≥ m + 2 in each
+    connected part. The connected parts are taken in the open graph on ℤ^d instead of the one inside Λ.'

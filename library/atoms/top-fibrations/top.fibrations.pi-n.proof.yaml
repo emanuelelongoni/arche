@@ -3,7 +3,7 @@ kind: proof
 cluster: top-fibrations
 status: draft
 title: Count the points over one point
-gist: Every map can be deformed until it is constant outside of small cubes on which it is standard, and an integral
+gist: Every map can be deformed until it is constant outside of small sets on which it is standard, and the degree
   counts them.
 body: |-
   *The idea*
@@ -12,31 +12,49 @@ body: |-
 
   *The argument*
 
-  For $n=1$ the claim is known. Let $n\ge2$. Identify $S^n\setminus\{e\}$ with $\mathbb R^n$ by the projection from $e$.
+  Let $S^n\subset\mathbb R^n\times\mathbb R$ and $e=(0,1)$. For a vector $z\ne0$ let $[z]=\frac z{|z|}$. For $v\in\mathbb R^n$ let
+  $$P(v)=\bigl(2(1-|v|)v,\ 2|v|-1\bigr)\ \text{ for }|v|<1,\qquad P(v)=(0,1)\ \text{ otherwise}.$$
+  This is continuous and never $0$, and $v\mapsto[P(v)]$ maps the open unit ball homeomorphically to $S^n\setminus\{e\}$: the projection from $e$ sends $[P(v)]$ to $\frac v{1-|v|}$. The *standard map* is $\iota(x)=[P(2(x-m))]$ with the centre $m$ of $I^n$.
 
-  *Step 1.* Each $f$ is homotopic to a map that is $e$ outside of finitely many disjoint small cubes $Q_i$, and that is on $Q_i$ a linear isomorphism $A_i$ followed by the map $\iota$. As in [[top.fibrations.low-spheres.proof]] let $f=\frac g{|g|}$ with $g$ affine on the simplices of a triangulation. The faces of dimension less than $n$, and those simplices whose image spans a space of dimension at most $n$, are sent into finitely many proper subspaces. Let $q\ne e$ be outside of these. Then $q$ has only finitely many inverse images $p_i$, each inside a simplex, where $f$ is smooth and has an invertible derivative $A_i$ at $p_i$. For $0<s\le1$ let $\varphi_s(x)=\frac{f(p_i+sx)-q}s$ and $\varphi_0(x)=A_ix$. This is continuous in $(s,x)$ for small $x$. There are a small cube $Q_i$ around $p_i$ and $c>0$ with $|\varphi_s(x)|\ge c|x|$ for $p_i+x\in Q_i$ and all $s$. For $\rho>0$ let
-  $$r_u(q+y)=q+\frac{y}{1-u|y|/\rho}\ \text{ for }u|y|<\rho,\qquad r_u=e\ \text{ otherwise}.$$
-  So $r_0$ is the identity, and $r_1$ enlarges the ball with the radius $\rho$ around $q$ to $\mathbb R^n$. If $\rho$ is small, $r_1f$ is $e$ outside of the cubes $Q_i$ and on their borders. Then $r_1(q+\varphi_s)$ is a homotopy on $Q_i$ from $r_1f$ to the map with $\varphi_0=A_i$, and it is $e$ on the border.
+  *Step 1.* Each $f$ is homotopic to a map that consists of finitely many pieces: there are points $p_i$ inside $I^n$ and linear isomorphisms $A_i$ such that the sets $Q_i=\{x:|A_i(x-p_i)|<1\}$ are disjoint and inside $I^n$, and the map is $[P(A_i(x-p_i))]$ on $Q_i$ and $e$ elsewhere. By the first step of [[top.fibrations.low-spheres.proof]], which does not use that the dimension of the cube is smaller, let $f=[g]$ with $g=(w,h):I^n\to(\mathbb R^n\times\mathbb R)\setminus\{0\}$ affine on the simplices of a triangulation and $g=e$ on the border.
 
-  *Step 2.* The class of $\iota$ generates $\pi_n(S^n)$. An invertible matrix can be moved through invertible matrices to $1$ or to the reflection of the first coordinate, according to the sign of its determinant. So each piece is homotopic to $\iota$ on $Q_i$, or to $\iota$ with the first coordinate reversed. As $n\ge2$, the cubes $Q_i$ can be made smaller and moved without meeting until they lie side by side in the direction of the first coordinate. Then the map is a product of factors $[\iota]$ and $[\iota]^{-1}$.
+  Consider the faces of dimension less than $n$, and those simplices whose image under $g$ spans a space of dimension at most $n$. Their images lie in finitely many proper subspaces of $\mathbb R^{n+1}$. By [[lin.dimension.union]] these subspaces and $\mathbb R^n\times\{0\}$ do not cover $\mathbb R^{n+1}$. So one can choose $q\in\mathbb R^n$ such that $(q,-1)$ is in none of them, and let $a=w+hq$. If $a(p)=0$, then $g(p)=-h(p)\,(q,-1)$. So $p$ is inside of one of the other simplices, and there $a(x)=A(x-p)$ with a linear map $A$. It is injective: otherwise $g(p)$ and the linear part of $g$ would span a space of dimension at most $n$. So $a$ has only finitely many zeros. Let $p_1,\ldots,p_r$ be those with $h(p_i)<0$, and $A_i$ the linear maps that belong to them.
 
-  *Step 3.* There is a homomorphism $\deg:\pi_n(S^n)\to\mathbb R$ with $\deg[\iota]=1$. In $U=\mathbb R^{n+1}\setminus\{0\}$ let
-  $$\omega=c\,|x|^{-n-1}\sum_{i=0}^n(-1)^ix_i\,dx_0\wedge\cdots\widehat{dx_i}\cdots\wedge dx_n.$$
-  We have $d\omega=0$, since $\sum_i\partial_i(x_i|x|^{-n-1})=0$. Each class contains a smooth map that is constant near the border: make the map constant near the border first and then smooth it by averages over small balls; the straight line between both stays in $U$. Let $\deg[f]=\int_f\omega$. A homotopy can be made smooth in the same way. Stokes' theorem for it, a cube of degree $n+1$ in $U$, gives $\int_{f_1}\omega-\int_{f_0}\omega=0$, because it is constant on all other faces. The integral of a product $f\cdot g$ is the sum. Let $\iota$ be smooth with an invertible derivative inside its ball. There $\iota^*\omega=c\det(\iota,\partial_1\iota,\ldots,\partial_n\iota)\,dt$ has no zero, so the integral is not $0$, and $c$ can be chosen such that it is $1$.
+  Now change $g$ in three steps, always through vectors that are not $0$ and that are positive multiples of $e$ on the border. First go along straight lines from $(w,h)$ to $(\max(-h,0)\,w,\ |w|+h)$. If the first component is $0$ on the way, then $w=0$ and the second one is $h\ne0$, or one is at the end with $h\ge0$ and $w\neq0$, where the second one is positive. Then replace $w$ by $w+thq$ for $0\le t\le1$. This gives the map $b=(\max(-h,0)\,a,\ |a|+h)$. Thirdly, choose $c>0$ so large that the sets $Q_i$ with $cA_i$ in place of $A_i$ are disjoint and contained in the simplices around $p_i$, and that $h<0$ on all of them. This is possible, as $h(p_i)<0$. Go along straight lines from $b$ to the vectors $P(cA_i(x-p_i))$ on $Q_i$ and $(0,1)$ elsewhere. On $Q_i$ the first component is on the way a positive multiple of $a$. It is $0$ only at $p_i$, where the second one is negative. Outside of these sets the second component is positive if $h\ge0$. If $h<0$, then $a\ne0$, and the first component is not $0$ until the end.
 
-  *Step 4.* $\pi_n(S^n)\cong\mathbb Z$. The group is generated by $[\iota]$, and by the third step no power of $[\iota]$ with an exponent different from $0$ is trivial. $\blacksquare$
+  *Step 2.* The class of $\iota$ generates $\pi_n(S^n)$. Suppose that there are at least two pieces. The centres of two of them differ in one of the coordinates $x_j$. Each piece can be made smaller by replacing $A_i$ by $cA_i$ with growing $c\ge1$. Then a plane $x_j=a$ separates these two and meets no piece. Move the plane to $x_j=\frac12$ by stretching both sides. This shows the map as a product in the direction of $x_j$ of two maps with fewer pieces. The product $f_1*f_2$ in the direction of $x_j$ with $j\ne1$ has the class $[f_1][f_2]$: let $k$ be the constant map to $e$. Then $f_1\cdot k$ is homotopic to $f_1$ and $k\cdot f_2$ to $f_2$, so $f_1*f_2$ is homotopic to $(f_1\cdot k)*(k\cdot f_2)$. Both sides of
+  $$(f_1\cdot k)*(k\cdot f_2)=(f_1*k)\cdot(k*f_2)$$
+  are the same map, given by $f_1$ and $f_2$ on two opposite quarters of the cube and by $e$ on the two others. The right side is homotopic to $f_1\cdot f_2$. So by induction $[f]$ is a product of classes of maps with a single piece.
+
+  Let $f$ have the single piece with the centre $p$ and the matrix $A$, so $f(x)=[P(A(x-p))]$ on the whole cube. By [[grp.lie.polar]] there is a path of invertible matrices $A(t)$, $0\le t\le1$, from $A$ to $1$ or to the reflection $\rho$ of the first coordinate, according to the sign of $\det A$. Let $p(t)$ go along a straight line from $p$ to $m$, and let $d>0$ be smaller than the distance of all $p(t)$ from the border of the cube. As $[0,1]$ is compact, there is $C\ge2$ with $C>\frac1d|A(t)^{-1}v|$ for all $t$ and all unit vectors $v$. So $|CA(t)(x-p(t))|\ge1$ for all $x$ on the border and all $t$. First replace $A$ by $sA$, where $s$ goes from $1$ to $C$. This makes the piece smaller. Then take the maps $[P(CA(t)(x-p(t)))]$ for $0\le t\le1$. At the end the matrix is $C$ or $C\rho$ and the centre is $m$. Now let the factor $C$ go down to $2$. The piece is then always a ball around $m$ with a radius of at most $\frac12$. In all three homotopies the border goes to $e$. The last map is $\iota(x)$ or $\iota(1-x_1,x_2,\ldots,x_n)$. So its class is $[\iota]$ or $[\iota]^{-1}$.
+
+  *Step 3.* There is a homomorphism $\delta:\pi_n(S^n)\to\mathbb Z$ with $\delta[\iota]=\pm1$. For $f:I^n\to S^n$ with the value $e$ on the border let
+  $$F_f(t,x)=(1-t)f(x)+te,\qquad (t,x)\in[0,1]\times I^n.$$
+  On the border of $\Omega=(0,1)^{n+1}$ this is $f(x)$ or $e$, so it is not $0$. Let $\delta[f]=\deg(F_f,\Omega,0)$ be the number from [[top.degree.degree]]. By (b) there it depends only on the class of $f$.
+
+  For a product $f\cdot g$ there are no zeros with $x_1=\frac12$. So by (c) $\delta[f\cdot g]$ is the sum of the degrees on the two halves of $\Omega$. The first one is $\delta[f]$: for $1\le\lambda\le2$ replace $x_1$ in $F_f$ by $\min(\lambda x_1,1)$. This is a homotopy without zeros on the border. For $\lambda=2$ it has no zeros with $x_1\ge\frac12$, and for $x_1\le\frac12$ it agrees with $F_{f\cdot g}$. The second half is similar.
+
+  For $\iota$ write $v=2(x-m)$. Let $L(t,x)=(2(x-m),\,2t-1)$ and $G_s=(1-s)F_\iota+sL$ with $0\le s\le1$. Let $G_s(t,x)=0$. If $\iota(x)=e$, then $(1-s)e+sL(t,x)=0$, so $s\ne0$ and $x=m$, but $\iota(m)=-e$. Otherwise the first component is a multiple of $v$ with a factor that is positive, except for $s=0$ and $t=1$, where $G_s=e$. So $v=0$, and the last component is $2t-1$. So the only zero of $G_s$ is $(\frac12,m)$. By (a) and (b) $\delta[\iota]=\deg(L,\Omega,0)$ is the sign of $\det L\ne0$.
+
+  *Step 4.* $\pi_n(S^n)\cong\mathbb Z$, and each map $\iota$ as in the statement gives a generator. For the standard map $\iota$ the group is generated by $[\iota]$, and by the third step no power of $[\iota]$ with an exponent different from $0$ is trivial. Let $\iota'$ be another such map, with the ball $B$. Let $\iota_B(x)=[P(v)]$, where $v$ is $x$ minus the centre of $B$, divided by the radius. Moving and enlarging the ball gives $[\iota_B]=[\iota]$. Both $\iota'$ and $\iota_B$ map the compact cube onto $S^n$, are injective on $B$ and send the rest to $e$. So there is a homeomorphism $\theta$ of $S^n$ with $\iota'=\theta\circ\iota_B$ and $\theta(e)=e$. Since $\theta_*$ is an isomorphism, $[\iota']=\theta_*[\iota]$ is a generator. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.fibrations.pi-n
 requires:
-- atom: ana.forms.stokes
+- atom: top.fibrations.low-spheres.proof
   capability: apply
-  reason: Show that an integral does not change in a homotopy.
-- atom: top.coverings.examples
+  reason: Replace the map by one that is affine on simplices, with the border held fixed.
+- atom: grp.lie.polar
   capability: apply
-  reason: Know the case of the circle.
+  reason: Know that the sign of the determinant decides which invertible matrices can be joined by a path.
+- atom: top.degree.degree
+  capability: apply
+  reason: Count zeros with signs, without a change in a homotopy.
+- atom: lin.dimension.union
+  capability: apply
+  reason: Find a direction outside of the finitely many subspaces that contain the images of the small faces.
 parts:
 - id: idea
   title: The idea
@@ -44,8 +62,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Each $f$ is homotopic to a map that is $e$ outside of finitely many disjoint small cubes $Q_i$, and that
-    is on $Q_i$ a linear isomorphism $A_i$ followed by the map $\iota$.
+  output: 'Each $f$ is homotopic to a map that consists of finitely many pieces: there are points $p_i$ inside $I^n$
+    and linear isomorphisms $A_i$ such that the sets $Q_i=\{x:|A_i(x-p_i)|<1\}$ are disjoint and inside $I^n$, and
+    the map is $[P(A_i(x-p_i))]$ on $Q_i$ and $e$ elsewhere.'
   title: Finitely many standard pieces
 - id: s2
   output: The class of $\iota$ generates $\pi_n(S^n)$.
@@ -53,11 +72,17 @@ steps:
   after:
   - s1
 - id: s3
-  output: There is a homomorphism $\deg:\pi_n(S^n)\to\mathbb R$ with $\deg[\iota]=1$.
+  output: There is a homomorphism $\delta:\pi_n(S^n)\to\mathbb Z$ with $\delta[\iota]=\pm1$.
   title: The degree
 - id: s4
-  output: $\pi_n(S^n)\cong\mathbb Z$.
+  output: $\pi_n(S^n)\cong\mathbb Z$, and each map $\iota$ as in the statement gives a generator.
   title: Conclusion
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Fibrations/PiN.lean
+  declaration: Arche.Lessons.Fibrations.PiN.piN
+  scope: 'For every n ≥ 1 and every base point e: maps ι exist that map an open ball in the cube homeomorphically
+    to Sⁿ without e and the rest of the cube to e, and for each such ι an isomorphism of π_n(Sⁿ) with ℤ sends the
+    class of ι to 1. The four steps follow the prose.'

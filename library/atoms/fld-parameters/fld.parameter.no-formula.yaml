@@ -1,0 +1,23 @@
+id: fld.parameter.no-formula
+kind: statement
+cluster: fld-parameters
+status: draft
+title: No formula for the roots from degree five on
+gist: Root signs and continuous functions, nested in any way, cannot give a root of the general equation of degree
+  five for every choice of their values.
+body: |-
+  (Abel, in the form of Arnold) Let $n\ge5$, let $f_a=x^n+a_1x^{n-1}+\cdots+a_n$ for $a\in\mathbb C^n$, and let $B$ be a set of coefficients as in [[fld.parameter.loops]]: all $a$ for which $f_a$ has $n$ different roots and a given nonzero polynomial $P$ does not vanish.
+
+  A *formula with roots* on $B$ consists of the following. Let $Y_0=B$. For $i=1,\ldots,N$ there are an integer $m_i\ge1$ and a continuous function $g_i:Y_{i-1}\to\mathbb C$, and
+  $$Y_i=\{(y,\rho)\in Y_{i-1}\times\mathbb C:\rho^{m_i}=g_i(y)\}.$$
+  Finally there is a continuous function $h:Y_N\to\mathbb C$. The functions $g_i$ and $h$ are arbitrary continuous functions with one value at each point. They may contain exponentials, sines, absolute values and complex conjugates. A point of $Y_N$ over $a$ is a choice of all the roots $\rho_1,\ldots,\rho_N$ in the formula.
+
+  There is no formula with roots on $B$ such that $f_a(h(y))=0$ for all $a\in B$ and all points $y\in Y_N$ over $a$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.loops
+  capability: read
+  reason: Know the space of coefficients and how its loops move the roots.

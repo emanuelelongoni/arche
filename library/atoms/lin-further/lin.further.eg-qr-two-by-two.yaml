@@ -1,0 +1,45 @@
+id: lin.further.eg-qr-two-by-two
+kind: example
+cluster: lin-further
+status: draft
+title: Two steps of the QR iteration
+gist: A symmetric matrix with the eigenvalues 3 and 1 becomes almost diagonal after a few steps.
+body: |-
+  Let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Its eigenvalues are $3$ and $1$.
+
+  *The first step*
+
+  The first column has the length $\sqrt5$. So
+  $$Q_1=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad R_1=Q_1^{\mathsf T}A=\frac1{\sqrt5}\begin{pmatrix}5&4\\0&3\end{pmatrix},\qquad A_2=R_1Q_1=\frac15\begin{pmatrix}14&3\\3&6\end{pmatrix}.$$
+  The trace is still $4$ and the determinant is still $3$.
+
+  *The next step*
+
+  The same computation with $A_2=\begin{pmatrix}2.8&0.6\\0.6&1.2\end{pmatrix}$ gives
+  $$A_3=\frac1{41}\begin{pmatrix}122&9\\9&42\end{pmatrix}\approx\begin{pmatrix}2.976&0.220\\0.220&1.024\end{pmatrix}.$$
+
+  *The speed*
+
+  The entries outside the diagonal are $1$, $0.6$, $0.2195\ldots$. In the long run each step multiplies them by about $\frac13$, the quotient of the eigenvalues. The errors on the diagonal are multiplied by about $\frac19$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.further.qr
+  capability: apply
+  reason: Follow the iteration with numbers.
+parts:
+- id: the-first-step
+  title: The first step
+- id: the-next-step
+  title: The next step
+- id: the-speed
+  title: The speed
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Linear/QRExample.lean
+  declaration: Arche.Lessons.MissingAlgebra.Linear.QRExample.twoSteps
+  scope: Eigenvectors for 3 and 1, both factors of the first step, the second and third matrix, trace, determinant
+    and the rounded entries, for the iteration of the certificate of the theorem. The speed is proved as limits
+    1/3 and 1/9 of the quotients of successive terms, from a closed form of all the matrices that the prose does
+    not give.

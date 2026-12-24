@@ -13,12 +13,17 @@ body: |-
 
   *Step 1.* The map $U$ does not exist. Let $z=\langle v,w\rangle$. As $U$ preserves inner products, $z=\langle Uv,Uw\rangle=z^2\langle k,k'\rangle$. So $|z|\le|z|^2$, which is false for $0<|z|<1$.
 
-  *Step 2.* The statement on bases holds. The vectors $e_i\otimes e_i$ are orthonormal, so $U$ preserves inner products. And $U\frac{e_1+e_2}{\sqrt2}=\frac{e_1\otimes e_1+e_2\otimes e_2}{\sqrt2}$. This is not a product, as shown in [[ana.quantum.eg-qubit]]. $\blacksquare$
+  *Step 2.* The statement on bases holds. The vectors $e_i\otimes e_i$ are orthonormal, so $U$ preserves inner products. And $U\frac{e_1+e_2}{\sqrt2}=\frac{e_1\otimes e_1+e_2\otimes e_2}{\sqrt2}$. This is not a product $a\otimes b$. As in [[ana.quantum.eg-qubit]], the coordinates of a product with the indices $1$ and $2$ satisfy $(a_1b_1)(a_2b_2)=(a_1b_2)(a_2b_1)$, but here the two sides are $\frac12$ and $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
 proves: ana.quantum.no-cloning
+requires:
+- atom: ana.quantum.eg-qubit
+  capability: apply
+  reason: Use the equation between four coordinates of a product to see that the image of the sum of two basis
+    vectors is not one.
 parts:
 - id: idea
   title: The idea
@@ -31,3 +36,9 @@ steps:
 - id: s2
   output: The statement on bases holds.
   title: Basis vectors
+lean:
+  path: lean/Arche/Lessons/Quantum/NoCloning.lean
+  declaration: Arche.Lessons.Quantum.NoCloning.no_cloning
+  scope: Both parts in coordinates, with tensor products as functions on pairs and triples of indices, by the steps
+    of the text. The second part is for any orthonormal basis and any two different basis vectors, and shows that
+    the image of (e_a+e_b)/√2 is not a product of any two vectors.

@@ -22,6 +22,13 @@ source:
   original: true
 references: []
 proves: nt.padic-analysis.mahler
+requires:
+- atom: nt.padic-analysis.sums
+  capability: apply
+  reason: Collect the coefficients of each binomial function from all the corrections.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: See that a continuous function to a finite field depends only on finitely many digits.
 parts:
 - id: idea
   title: The idea
@@ -39,4 +46,14 @@ steps:
   output: The representation exists.
   title: Approximation in steps
   after:
+  - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/Mahler.lean
+  declaration: Arche.Lessons.PadicAnalysis.Mahler.mahler
+  scope: Existence, uniqueness, the formula for a_n and the equality of the two maxima, which are attained; the
+    binomial coefficient is the quotient x(x-1)…(x-n+1)/n!, and that it lies in ℤ_p is the lemma `Shared.binom_norm`.
+    As in this proof the coefficients are determined by Δ, the functions to 𝔽_p are written in the basis of the
+    p^k binomial functions, and the error is corrected step by step, where the coefficients are collected with the
+    theorem on double series. Mathlib's theorem of Mahler is not used; the equality of the maxima and a_n = (Δ^n
+    f)(0) are lemmas in Shared.lean that both proofs use.

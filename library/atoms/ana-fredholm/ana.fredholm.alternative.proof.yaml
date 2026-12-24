@@ -1,0 +1,51 @@
+id: ana.fredholm.alternative.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: The index of the identity minus a compact operator is zero
+gist: The index does not notice the compact operator, and the image is closed.
+body: |-
+  *The argument*
+
+  *Step 1.* The kernels of $1-K$ and $1-K^*$ have the same finite dimension. By [[ana.fredholm.perturbation]] (a) $1-K$ is a Fredholm operator with the index $\operatorname{ind}1=0$. By [[ana.fredholm.index]] (b) this index is $\dim\ker(1-K)-\dim\ker(1-K^*)$.
+
+  *Step 2.* The equation $x-Kx=y$ has a solution if and only if $y$ is perpendicular to $\ker(1-K^*)$. By [[ana.fredholm.atkinson]] the image of $1-K$ is closed. So it consists of all vectors that are perpendicular to its perpendicular complement. A vector $z$ is perpendicular to the image if and only if $\langle x,(1-K^*)z\rangle=0$ for all $x$, which means $(1-K^*)z=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.alternative
+requires:
+- atom: ana.fredholm.perturbation
+  capability: apply
+  reason: Compute the index of the identity minus a compact operator.
+- atom: ana.fredholm.index
+  capability: apply
+  reason: Express the codimension of the image by the adjoint.
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Know that the image is closed.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Describe a closed subspace by its perpendicular complement.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernels of $1-K$ and $1-K^*$ have the same finite dimension.
+  title: Equal dimensions
+- id: s2
+  output: The equation $x-Kx=y$ has a solution if and only if $y$ is perpendicular to $\ker(1-K^*)$.
+  title: The condition
+hypotheses:
+- hypothesis: $K$ is compact
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Alternative.lean
+  declaration: Arche.Lessons.FredholmOperators.Alternative.alternative
+  scope: 'Parts (a) and (b) by the two steps of the text: the index of 1-K is that of 1 by the certified perturbation
+    theorem and is the difference of the two dimensions, and the closed image is the perpendicular complement of
+    ker(1-K*). Mathlib''s theorems on the Fredholm alternative are not used.'

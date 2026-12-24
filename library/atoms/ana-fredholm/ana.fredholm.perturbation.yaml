@@ -1,0 +1,22 @@
+id: ana.fredholm.perturbation
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The index does not change under small and compact perturbations
+gist: Adding a compact operator or an operator of small norm keeps an operator Fredholm and keeps its index.
+body: |-
+  Let $T$ be a Fredholm operator on $H$.
+
+  (a) If $K$ is a compact operator, then $T+K$ is a Fredholm operator, and $\operatorname{ind}(T+K)=\operatorname{ind}T$.
+
+  (b) There is $\varepsilon>0$ such that for every operator $A$ with $\|A\|<\varepsilon$ the operator $T+A$ is a Fredholm operator with $\operatorname{ind}(T+A)=\operatorname{ind}T$.
+
+  (c) If $t\mapsto T_t$ is a map from $[0,1]$ to the Fredholm operators that is continuous for the norm, then $\operatorname{ind}T_0=\operatorname{ind}T_1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know Fredholm operators and the index.

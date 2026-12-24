@@ -1,0 +1,62 @@
+id: grp.braids.polynomial-symmetry.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Turn the braid around
+gist: Up to the order of the coordinates, the inverse of a Burau matrix is the matrix, with the inverse variable,
+  of the braid whose generators are numbered from the other side and whose word is read backwards.
+body: |-
+  *The argument*
+
+  Let $s_n(t)=1+t+\cdots+t^{n-1}$. So $\det(1-\bar B(\beta))=s_n(t)P_\beta(t)$.
+
+  *Step 1.* Part (b) holds. The block of $B(\sigma_i)$ has the determinant $-t$. So $\det B(\beta)=(-t)^e$. The vector $\mathbf1$ is fixed, so $\det\bar B(\beta)=(-t)^e$ as well. We have
+  $$1-\bar B(\beta^{-1})=-\bar B(\beta)^{-1}\bigl(1-\bar B(\beta)\bigr),$$
+  and these matrices have $n-1$ rows. So $s_nP_{\beta^{-1}}=(-1)^{n-1}(-t)^{-e}s_nP_\beta$. Divide by $s_n$.
+
+  *Step 2.* Part (a) holds. Let $\beta'$ be the braid that arises from $\beta$ if each $\sigma_i$ is replaced by $\sigma_{n-i}$, and let $\beta^r$ be the braid $\beta$ read from right to left. Let $W$ be the permutation matrix that reverses the order of the coordinates, and let $\overline{\phantom{x}}$ be the substitution $t\mapsto t^{-1}$ in all entries of a matrix. The inverse of the block of $B(\sigma_i)$ is
+  $$\begin{pmatrix}1-t^{-1}&t^{-1}\\1&0\end{pmatrix},$$
+  which is the block with $t^{-1}$ in place of $t$ and with both rows and both columns exchanged. So $B(\sigma_i)^{-1}=W\,\overline{B(\sigma_{n-i})}\,W$. Hence $B(\beta)^{-1}=W\,\overline{B((\beta')^r)}\,W$: the inverse of a product is the product of the inverses in the opposite order. As $W\mathbf1=\mathbf1$, the reduced matrices satisfy $\det(1-\bar B(\beta^{-1}))=\overline{\det(1-\bar B((\beta')^r))}$, that is,
+  $$s_n(t)\,P_{\beta^{-1}}(t)=s_n(t^{-1})\,P_{(\beta')^r}(t^{-1}).$$
+  By part (c) of [[grp.braids.garside]] $\beta'=\Delta^{-1}\beta\Delta$ with the half twist $\Delta$. So $P_{\beta'}=P_\beta$ by part (c) of [[grp.braids.burau]]. By the second step of [[grp.braids.link-polynomial.proof]] $P_{(\beta')^r}=P_{\beta'}$. With $s_n(t^{-1})=t^{1-n}s_n(t)$ we get $P_\beta(t^{-1})=t^{n-1}P_{\beta^{-1}}(t)$. Now use (b).
+
+  *Step 3.* Part (c) holds. For $t=1$ the block of $B(\sigma_i)$ is $\begin{pmatrix}0&1\\1&0\end{pmatrix}$. So $B(\beta)$ becomes the matrix of a permutation with the same cycle lengths as $p(\beta)$. Let $l_1,\ldots,l_k$ be the lengths of its cycles, where a fixed point counts as a cycle of length $1$. Then $\det(X-B(\beta))$ becomes $\prod_i(X^{l_i}-1)$ for $t=1$, and this is $(X-1)\det(X-\bar B(\beta))$. So $nP_\beta(1)$ is the value of $\frac1{X-1}\prod_i(X^{l_i}-1)$ at $X=1$. For $k\ge2$ this is $0$. For $k=1$ it is the value of $1+X+\cdots+X^{n-1}$, which is $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.polynomial-symmetry
+requires:
+- atom: grp.braids.burau
+  capability: apply
+  reason: Express the polynomial by the reduced matrices.
+- atom: grp.braids.garside
+  capability: apply
+  reason: Reverse the order of the strands by the half twist.
+- atom: grp.braids.link-polynomial.proof
+  capability: apply
+  reason: Use that a braid read backwards has the same polynomial.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: The inverse braid ;
+- id: s2
+  output: Part (a) holds.
+  title: The inverse variable
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The value at one ;
+lean:
+  path: lean/Arche/Lessons/Braids/PolynomialSymmetry.lean
+  declaration: Arche.Lessons.Braids.PolynomialSymmetry.polynomial_symmetry
+  scope: 'All three parts and the remark on knots, for every n = m+1 ≥ 1, by the steps of the prose: the determinant
+    of the inverse; the reversal of the strands with the half twist and P(β^r) = P(β), which is proved in Reverse.lean;
+    the permutation matrix at t = 1. "A cycle of length n" means that the permutation is one cycle on all strands,
+    with n = 1 included. That the characteristic polynomial of a permutation matrix is the product of the factors
+    X^l - 1, which the prose states without proof, is taken from the library TauCeti; the value of the quotient
+    by X - 1 at 1 is read off from the derivative.'

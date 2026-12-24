@@ -7,7 +7,7 @@ gist: Complete the squares in the quadratic form of a star with three rays and l
 body: |-
   *The answer*
 
-  There are nine: eight with $\dim U=1$ and one with $\dim U=2$.
+  There are nine up to isomorphism: eight with $\dim U=1$ and one with $\dim U=2$.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
   $$c^2+\sum d_i^2-c\sum d_i=\sum_i\Bigl(d_i-\frac c2\Bigr)^2+\frac{c^2}4=1.$$
   So $c\le2$. For $c=0$ exactly one $d_i$ is $1$. For $c=1$ we get $\sum d_i(d_i-1)=0$, so all $d_i\in\{0,1\}$, and these are $8$ vectors. For $c=2$ all $d_i=1$.
 
-  *Step 2.* Exactly nine of them are triples of subspaces. A triple is a representation in which all maps are injective, and all summands have the same property. The three representations with $c=0$ do not have it. For $c=1$ the maps are the identity of $K$ or start at $0$. For $c=2$ the spaces are three different lines in a plane: if the maps were not injective or two lines were equal, the representation would be a sum. For the inclusions $U_i\to U$ the decomposition of the representation is the claimed one. $\blacksquare$
+  *Step 2.* Exactly nine of them are triples of subspaces. A triple is a representation in which all maps are injective, and all summands have the same property. The three representations with $c=0$ do not have it. For $c=1$ each map starts at $0$ or is a map $K\to K$. The second kind is not $0$, because otherwise the space at its start would be a summand. For $c=2$ the spaces are three different lines in a plane: if the maps were not injective or two lines were equal, the representation would be a sum. For the inclusions $U_i\to U$ the decomposition of the representation by [[ring.quivers.krull-schmidt]] is the claimed one. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -25,6 +25,9 @@ requires:
 - atom: ring.quivers.gabriel
   capability: apply
   reason: List the dimension vectors.
+- atom: ring.quivers.krull-schmidt
+  capability: apply
+  reason: Decompose the representation that three subspaces give.
 parts:
 - id: answer
   title: The answer
@@ -39,3 +42,14 @@ steps:
   title: Triples of subspaces
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Quivers/ThreeSubspaces.lean
+  declaration: Arche.Lessons.Quivers.ThreeSubspaces.three_subspaces
+  scope: 'Over any field, a space of finite dimension with three subspaces is a direct sum of subspaces of dimension
+    1 and 2 such that each of the three is the direct sum of its intersections with them; up to isomorphism there
+    are exactly nine indecomposable triples, eight with dim U = 1 and one with dim U = 2; and the quiver has twelve
+    classes of indecomposable representations. The proof follows the prose: the completed squares and the certificate
+    of ring.quivers.gabriel give the twelve vectors, the nine with c > 0 are the ones with injective maps, and the
+    decomposition of the representation of the inclusions is the claimed one (Triples.lean relates triples and representations).
+    Injectivity is proved for c = 1 and c = 2 together: a vector in the kernel of a map would split off as a summand.
+    That the triple with dim U = 2 consists of three different lines is not stated separately.'

@@ -1,0 +1,29 @@
+id: x.geo.lattice-polytopes.brion-triangle
+kind: problem
+cluster: geo-lattice-polytopes
+status: draft
+title: Three corners of a triangle
+gist: Write the lattice points of a triangle as a sum of three rational functions, and get a product formula from
+  it.
+body: |-
+  Let $t\ge1$ be an integer and let $P\subseteq\mathbb R^2$ be the triangle with the vertices $(0,0)$, $(t,0)$, $(0,t)$. Write $x,y$ for the variables $z_1,z_2$.
+
+  (a) Compute the value $\sigma([T_v])$ for each of the three vertices and write down Brion's formula for $P$.
+
+  (b) Show that
+  $$\sum_{\substack{a,b\ge0\\a+b\le t}}q^{a+2b}=\frac{(1-q^{t+1})(1-q^{t+2})}{(1-q)(1-q^2)}$$
+  as an equation between rational functions of $q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.brion
+  capability: read
+  reason: Know the formula with the tangent cones.
+exercises:
+- atom: geo.lattice-polytopes.brion
+  capability: apply
+cue: named
+difficulty:
+- length

@@ -1,0 +1,58 @@
+id: top.knots.code.twice.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: A kink in a kink
+gist: The second kink is added to the loop of the first one.
+body: |-
+  *The idea*
+
+  In (b) the crossing $b$ has two neighbouring ends that are joined to each other. So it is a kink, and without it $a$ is a kink too.
+
+  *The argument*
+
+  *Step 1.* Claim (a) holds. In the kink (K) the ends of an edge play different roles, but each end of the edge may be called $h$. If the names $h$ and $h'$ are exchanged, the edges of (K) are those in (a).
+
+  *Step 2.* Claim (b) holds. Add the kink $a$ to the edge with the ends $h$ and $h'$. This gives the edges $h-(a,0)$, $h'-(a,1)$ and $(a,2)-(a,3)$. Then add the kink $b$ to the edge $(a,3)-(a,2)$, where $(a,3)$ plays the role of $h$ and $(a,2)$ that of $h'$. It is replaced by $(a,3)-(b,0)$, $(a,2)-(b,1)$ and $(b,2)-(b,3)$. This is the list in (b). In a kink the number $\varepsilon$ is arbitrary, so we can take $\varepsilon_b=1-\varepsilon_a$. As $h$ is any end of the edge, the names may be exchanged.
+
+  *Step 3.* Claim (c) holds. The first kink is added to a free circle. This gives the edges $(a,0)-(a,1)$ and $(a,2)-(a,3)$. The second one is added as before. A direction of an edge or of a circle determines the directions of the new edges, because a strand keeps its direction at a crossing. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.code.twice
+requires:
+- atom: top.knots.code.twice
+  capability: read
+  reason: Know the lists of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Claim (a) holds.
+  title: The other loop
+- id: s2
+  output: Claim (b) holds.
+  title: Two kinks
+- id: s3
+  output: Claim (c) holds.
+  title: The free circle
+lean:
+  path: lean/Arche/Lessons/Knots/CodeMoves.lean
+  declaration: Arche.Lessons.Knots.CodeMoves.codeMoves
+  scope: 'For oriented TauCeti codes. The claims are the cases `loopClockwise`, `edgeTwice`, `edgeTwiceReversed`
+    and `circleTwice` of `LocalPicture`: each is the list of edges of the atom, `lists_exist` gives a code with
+    it, and every such code is related to the old one by the steps (K), (C), (T), their reverses and new names,
+    which are the generators of TauCeti''s `ReidemeisterEquiv`. As in the prose, (a) exchanges the two ends of the
+    edge and (b) and (c) use a kink on a kink. One more argument is needed for a free circle: TauCeti gives it one
+    of two direction labels, the theorem allows either label for the old circle whatever the direction of the new
+    edges is, and a kink with renamed ends (`CodeRename.circle_reverse`) shows that both labels give related codes.
+    So the relation is proved for either label, but no point of the removed circle is followed. The theorem contains
+    more than the atom: it treats in the same way the other lists that arise from moves I, II and III (clasps of
+    two edges under the condition on the corners, of an edge and a free circle in both positions and of two free
+    circles, and the triangle with its six outer ends), and chains of all of these. It is about lists of edges,
+    not about drawings: that a move of a drawing gives such a list is argued in top.knots.code.moves.proof and is
+    not formalised.'

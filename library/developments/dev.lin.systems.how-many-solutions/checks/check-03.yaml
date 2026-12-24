@@ -1,0 +1,28 @@
+id: dev.lin.systems.how-many-solutions.check-03
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.line
+capability: apply
+form: table
+question: |-
+  Take the equations $x + y + z = 0$, $\ y - z = 1$, $\ x + 2y = 1$ over the field $\mathbb{F}_p$. How many solutions $(x, y, z)$ are there?
+table:
+  columns: ["Solutions"]
+  rows:
+  - label: "$p = 2$"
+    answers: [2]
+  - label: "$p = 3$"
+    answers: [3]
+  - label: "$p = 5$"
+    answers: [5]
+explanation: |-
+  The third equation is the sum of the first two. The second gives $y = z + 1$, and then the first gives $x = -2z - 1$. So there is one solution for each $z$ in $\mathbb{F}_p$, and there are $p$ of them. For $p = 2$ they are $(1, 1, 0)$ and $(1, 0, 1)$.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check03.lean
+  declaration: Arche.Developments.LinearSystems.Check03.certificate
+  scope: >-
+    For every prime p the system has exactly p solutions over the field with p elements, one for each z, namely
+    (-2z - 1, z + 1, z). This gives 2, 3 and 5, and the two solutions named for p = 2.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

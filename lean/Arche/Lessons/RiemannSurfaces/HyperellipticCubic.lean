@@ -73,7 +73,7 @@ theorem torus : Good (cubic L) ∧ ∃ x y : Tor L.lattice → OnePoint ℂ, Mod
     intro a ha
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp ha
     rw [Multiset.mem_toFinset, mem_roots c0, IsRoot, cubic_eval]
-    exact (Elliptic.Equation.halfRoot L _ (hp_out L i) (hp_two L i)).2
+    exact (Elliptic.Equation.root L (hp_out L i) (hp_two L i)).2
   have cd : (Finset.univ.image fun i => ℘[L] (hp L i)).card = 3 := by
     rw [Finset.card_image_of_injective _ inj]; rfl
   have c1 := Multiset.toFinset_card_le (cubic L).roots

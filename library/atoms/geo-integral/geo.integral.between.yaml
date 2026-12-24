@@ -1,0 +1,18 @@
+id: geo.integral.between
+kind: statement
+cluster: geo-integral
+status: draft
+title: A polyhedron between a body and a larger copy
+gist: Every convex body can be enclosed by a polyhedron that is hardly larger than the body.
+body: |-
+  Let $n\ge1$, let $K\subseteq\mathbb R^n$ be compact and convex, and let $0$ be an interior point of $K$. Let $\varepsilon>0$. There is a bounded set $Q$, the intersection of finitely many closed half-spaces, with
+  $$K\subseteq Q\subseteq(1+\varepsilon)K.$$
+  Here $(1+\varepsilon)K=\{(1+\varepsilon)x:x\in K\}$. The set $\frac1{1+\varepsilon}Q$ is also such an intersection, and it lies in $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets.

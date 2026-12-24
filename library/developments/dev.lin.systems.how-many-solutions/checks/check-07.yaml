@@ -1,0 +1,32 @@
+id: dev.lin.systems.how-many-solutions.check-07
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.obstruction
+capability: apply
+form: table
+question: |-
+  Over the rational numbers the system
+  $$x + y = 1, \qquad y + z = 1, \qquad z + w = 1, \qquad w + x = 0$$
+  has no solution. Show this with a row $\ell$: take the first equation once, and find how often the others must be taken so that the left sides add up to $0$. Then add up the right sides in the same way.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "$y + z = 1$ is taken"
+    answers: [-1]
+  - label: "$z + w = 1$ is taken"
+    answers: [1]
+  - label: "$w + x = 0$ is taken"
+    answers: [-1]
+  - label: "Sum of the right sides"
+    answers: [1]
+explanation: |-
+  The first equation contains $y$ once, and only the second contains it too. So the second is taken $-1$ times. Then $z$ has to disappear, so the third is taken once. Then $w$ has to disappear, so the fourth is taken $-1$ times. Now $x$ disappears as well. The right sides give $1 - 1 + 1 - 0 = 1$. So the four equations together say $0 = 1$.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check07.lean
+  declaration: Arche.Developments.LinearSystems.Check07.certificate
+  scope: >-
+    Over the rational numbers, with the first equation taken once, the left sides add up to 0 exactly when the
+    others are taken -1, 1 and -1 times. The right sides then add up to 1, and the system has no solution.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

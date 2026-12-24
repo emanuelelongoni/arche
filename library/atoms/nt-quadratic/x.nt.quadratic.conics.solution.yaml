@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The equations (a) and (c) have no solutions. Take a solution without a common factor. In (a) let $3$ divide $5y^2-7z^2$. Then $y^2\equiv5\cdot7z^2\equiv2z^2\pmod3$, because $5\cdot5\equiv1$. As $2$ is not a square modulo $3$, $3$ divides $y$ and $z$, then $9\mid3x^2$ and $3\mid x$. In (c) $x^2\equiv-y^2\pmod3$. As $-1$ is not a square modulo $3$, $3$ divides $x$ and $y$, then $9\mid21z^2$ and $3\mid z$.
 
-  *Step 2.* The equation (b) has a solution. Modulo $5$ we need that $2\cdot13=26\equiv1$ is a square, and modulo $13$ that $-2\cdot5\equiv3\equiv4^2$ is one. Both hold. The real numbers give no obstacle. So at all places except perhaps $2$ the equation has solutions, and by [[nt.quadratic.ternary]] it has a rational one. One finds $2\cdot4+5=13$. $\blacksquare$
+  *Step 2.* The equation (b) has a solution. Modulo $5$ we need that $2\cdot13=26\equiv1$ is a square, and modulo $13$ that $-2\cdot5\equiv3\equiv4^2$ is one. Both hold. By [[nt.quadratic.formulas]] these conditions are also enough, and at the other odd primes there is no condition. The real numbers give no obstacle. So at all places except perhaps $2$ the equation has solutions, and by [[nt.quadratic.ternary]] it has a rational one. One finds $2\cdot4+5=13$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,9 @@ requires:
 - atom: nt.quadratic.ternary
   capability: apply
   reason: Conclude from the conditions at the primes.
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: Turn the conditions modulo 5 and 13 into solutions at all odd primes.
 parts:
 - id: answer
   title: The answer
@@ -35,3 +38,10 @@ steps:
 - id: s2
   output: The equation (b) has a solution.
   title: A solution
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Exercises.lean
+  declaration: Arche.Lessons.QuadraticForms.Exercises.conics
+  scope: Equations (a) and (c) have only the zero solution in integers, by division by the common factor and remainders
+    modulo 3. For (b), written as z² = 26x²+65y², the symbols at all places except 2 are computed to be one, with
+    the squares 1 modulo 5 and 3 = 4² modulo 13 of the text, and the certified theorem on conics gives a rational
+    solution; the solution (2,1,1) is checked too.

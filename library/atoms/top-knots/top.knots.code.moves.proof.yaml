@@ -1,0 +1,91 @@
+id: top.knots.code.moves.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: What a small disc can contain
+gist: The only move that is not on the list is the second move of a strand with itself, and it consists of two kinks.
+body: |-
+  *The idea*
+
+  Outside a small disc nothing changes. So one looks at the ends that lead out of the disc and at the crossings inside.
+
+  *The argument*
+
+  *Step 1.* A deformation of the plane does not change the code. This is [[top.knots.code.deformation]].
+
+  *Step 2.* Move I is a step (K) or its reverse. Let the strand get a loop with the crossing $c$. The strand is a part of an edge or of a free circle. Choose a direction on it. The strand comes to $c$, runs through the loop and leaves $c$. Suppose first that the loop runs counterclockwise. Let $(c,0)$ be the end by which the strand arrives. It goes on at the opposite end $(c,2)$, comes back at $(c,3)$ and leaves at $(c,1)$. For an edge from $h$ to $h'$ this gives the edges $h-(c,0)$, $h'-(c,1)$ and $(c,2)-(c,3)$, as in (K). If the loop runs clockwise, the strand arrives at $(c,1)$, goes on at $(c,3)$, comes back at $(c,2)$ and leaves at $(c,0)$. This is the first claim of [[top.knots.code.twice]]. Each value of $\varepsilon_c$ is allowed in (K). For a free circle the ends $(c,0)$ and $(c,1)$ are joined to each other.
+
+  *Step 3.* Move II is a step (C) or its reverse if the two strands belong to different edges, to an edge and a free circle, or to two free circles. Draw the disc such that before the move the two strands run from the bottom to the top, one on the left and one on the right. After the move they cross at a lower point $a$ and at an upper point $b$. Let the left strand belong to the edge with the ends $p$ and $p'$, where one comes from the bottom of the disc to $p$ and from the top to $p'$. In the same way let $q$ and $q'$ belong to the right strand. We number the ends at $a$ and $b$ counterclockwise. At $a$ we begin at the lower left and at $b$ also at the lower left. So $(a,0)$ and $(a,1)$ lead down, to $p$ and $q$, and $(a,2)$ and $(a,3)$ lead up, on the right and on the left. At $b$ the ends $(b,0)$ and $(b,1)$ lead down, on the left and on the right, and $(b,2)$ and $(b,3)$ lead up, to $q'$ and $p'$. Between $a$ and $b$ the edges are $(a,2)-(b,1)$ and $(a,3)-(b,0)$. This is the list in (C). One strand is above the other at both crossings. At $a$ the left strand has the ends $0,2$ and at $b$ the ends $1,3$. So $\varepsilon_b=1-\varepsilon_a$.
+
+  It remains to check the condition for two edges in the same connected part $K$. If one runs along the left strand upwards, that is from $p$ to $p'$, the place between the strands is on the right, and one comes along it to the corner of $p'$. If one runs along the right strand downwards, that is from $q'$ to $q$, this place is again on the right, and one comes to the corner of $q$. So the two corners can be joined by a path that runs along the two edges and crosses the disc between the strands. This path does not meet $K$. By [[top.knots.code.faces]] the two corners belong to the same face walk.
+
+  For a free circle in the place of an edge, the ends that would be joined to $p$ and $p'$ are joined to each other, and there is no condition.
+
+  *Step 4.* Move II consists of two steps (K) or of their reverses if both strands belong to the same edge or to the same free circle. Let first both strands belong to the edge from $h$ to $h'$, and follow the edge in this direction. The place between the strands lies on one side of the first strand and on one side of the second one. If it were on the left of the one and on the right of the other, then as in the third step the face walks on both sides of the edge would be the same. By [[top.knots.code.faces]] this is impossible. So it lies on the same side, and if we reverse the direction if necessary, it lies on the right. Draw the disc such that the strand that is met first is the left one and runs upwards. With the names of the third step the edge runs from $h$ to the bottom of the left strand, through it to the top, then to the top of the right strand, through it to the bottom and to $h'$. The edge does not meet anything between the two strands. So after the move the edges are
+  $$h-(a,0),\quad h'-(a,1),\quad (a,2)-(b,1),\quad (a,3)-(b,0),\quad (b,2)-(b,3),$$
+  and $\varepsilon_b=1-\varepsilon_a$. By [[top.knots.code.twice]] this code arises by two kinks.
+
+  For a free circle with both strands the argument is the same. The colouring of the plane by the circle in [[top.knots.code.parity]] shows that the place between the strands lies on the same side of both. The ends $(a,0)$ and $(a,1)$ are joined to each other, and again [[top.knots.code.twice]] gives the claim.
+
+  *Step 5.* Move III is a step (T) or its reverse. Before the move the three strands cross in pairs in the disc, each pair once, and the three crossings are the corners of a triangle. Let $a,c,b$ be these corners in counterclockwise order. At each of them number the ends such that the triangle lies between $(a,1)$ and $(a,2)$, between $(c,3)$ and $(c,0)$, and between $(b,0)$ and $(b,1)$. At each corner the first of the two ends leads to the next corner in counterclockwise order. So the edges of the triangle are $(a,1)-(c,0)$, $(c,3)-(b,1)$ and $(b,0)-(a,2)$, as in (T). The ends that lead out of the disc are, in counterclockwise order,
+  $$(a,3),\ (a,0),\ (c,1),\ (c,2),\ (b,2),\ (b,3).$$
+  The strands are $S_1$ through $a$ and $b$, $S_2$ through $a$ and $c$, and $S_3$ through $b$ and $c$. Before the move $S_1$ and $S_2$ cross near the place where their ends $(a,3)$ and $(a,0)$ lead out as neighbours. After the move they cross near the opposite place, where they lead out as neighbours again. We call this crossing $c$, that of $S_2$ and $S_3$ now $a$, and that of $S_1$ and $S_3$ again $b$. The new triangle has the corners $a,b,c$ in counterclockwise order. Number the ends such that it lies between $(a,1)$ and $(a,2)$, between $(b,2)$ and $(b,3)$ and between $(c,3)$ and $(c,0)$. Then its edges are $(a,1)-(b,3)$, $(b,2)-(c,0)$ and $(c,3)-(a,2)$, and the ends that lead out are, in counterclockwise order and beginning at the same place of the disc as before,
+  $$(a,0),\ (b,0),\ (b,1),\ (c,1),\ (c,2),\ (a,3).$$
+  A comparison of the two lists gives the new names in (T). At the crossing of $S_1$ and $S_2$ the strand $S_1$ has the ends $0,2$ before and after the move, and the same holds for $S_2$ at the crossing with $S_3$. So the number $\varepsilon$ goes with the pair of strands, and $\varepsilon_a$ and $\varepsilon_c$ are exchanged. The crossing $b$ keeps its number for the same reason. As the strands lie above each other in some order, one of them is above both others.
+
+  *Step 6.* The codes of equivalent diagrams are related. By definition an equivalence consists of finitely many deformations and moves I, II and III in small discs, and each of them was treated. A strand keeps its direction outside the disc, and inside the disc the directions of the new edges follow from this. So the directions are carried along. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.code.moves
+requires:
+- atom: top.knots.code.moves
+  capability: read
+  reason: Know what has to be shown.
+- atom: top.knots.code.deformation
+  capability: apply
+  reason: Know that a deformation keeps the code.
+- atom: top.knots.code.faces
+  capability: apply
+  reason: Find the face walk on which two strands lie side by side.
+- atom: top.knots.code.twice
+  capability: apply
+  reason: Treat loops in both directions and a strand that is pushed over itself.
+- atom: top.knots.code.parity
+  capability: apply
+  reason: See on which side of a circle the place between two of its pieces lies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A deformation of the plane does not change the code.
+  title: Deformations
+- id: s2
+  output: Move I is a step (K) or its reverse.
+  title: The first move
+- id: s3
+  output: Move II is a step (C) or its reverse if the two strands belong to different edges, to an edge and a free
+    circle, or to two free circles.
+  title: Two different strands
+- id: s4
+  output: Move II consists of two steps (K) or of their reverses if both strands belong to the same edge or to the
+    same free circle.
+  title: One strand twice
+  after:
+  - s3
+- id: s5
+  output: Move III is a step (T) or its reverse.
+  title: The third move
+- id: s6
+  output: The codes of equivalent diagrams are related.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

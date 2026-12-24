@@ -4,7 +4,7 @@ import Arche.Lessons.Geometric.Amenable
 namespace Arche.Lessons.Amenable.Kesten
 
 open KestenNorm MeasureTheory Filter Topology
-open Geometric.Amenable (Amen loss)
+open Geometric.FreeNotAmenable (Amen loss)
 open scoped Classical InnerProductSpace ENNReal
 
 noncomputable section

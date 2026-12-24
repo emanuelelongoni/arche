@@ -1,0 +1,31 @@
+id: grp.braids.link-group
+kind: statement
+cluster: grp-braids
+status: draft
+title: The group of a closed braid
+gist: The group of a closed braid has one generator for each strand, and the relations say that the braid changes
+  nothing.
+body: |-
+  Let $n\ge1$, and let $w$ be a word in $\sigma_1,\ldots,\sigma_{n-1}$ and their inverses, with the value $\beta\in B_n$. We draw $w$ with $n$ strands that run from left to right, and count the positions from the bottom to the top. At a letter $\sigma_i$ the strands in the positions $i$ and $i+1$ cross, and the strand that goes down lies above the other one. This is a positive crossing. At a letter $\sigma_i^{-1}$ the strand that goes up lies above the other one. Join the right end of each strand to the left end in the same position by curves without crossings. The result is an oriented diagram $D_w$, the *closed braid*.
+
+  Let $F_n$ be the free group on $x_1,\ldots,x_n$, on which $B_n$ acts as in [[grp.braids.automorphisms]], and let
+  $$G_\beta=\langle x_1,\ldots,x_n\mid\beta(x_1)=x_1,\ \ldots,\ \beta(x_n)=x_n\rangle.$$
+
+  (a) (Artin) The group $\pi(D_w)$ of the diagram is isomorphic to $G_\beta$. An isomorphism sends the generator of the arc that contains the left end in the position $i$ to $x_i^{-1}$, for all $i$.
+
+  (b) One of the $n$ relations, for instance the last one, follows from the others.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.automorphisms
+  capability: read
+  reason: Know the action of a braid on the free group.
+- atom: top.knots.group
+  capability: read
+  reason: Know the group of an oriented diagram.
+relations:
+- relation: illuminates
+  target: grp.braids.action
+  reason: There the braid is determined by its automorphism, and here the closed braid gets its group from it.

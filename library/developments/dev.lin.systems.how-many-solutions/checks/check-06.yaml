@@ -1,0 +1,29 @@
+id: dev.lin.systems.how-many-solutions.check-06
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.count
+capability: apply
+form: table
+question: |-
+  A system of $4$ equations for $5$ unknowns over the field with $3$ elements has a matrix of rank $3$. There are $3^4 = 81$ right sides.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Right sides that have a solution"
+    answers: [27]
+  - label: "Right sides that have none"
+    answers: [54]
+  - label: "Solutions for each right side that has one"
+    answers: [9]
+explanation: |-
+  The image has dimension $3$, so it has $3^3 = 27$ elements, and $81 - 27 = 54$ right sides are not reached. The space $N$ has dimension $5 - 3 = 2$, so there are $3^2 = 9$ solutions whenever there is one. Together these are $27 \cdot 9 = 243 = 3^5$, the number of all columns.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check06.lean
+  declaration: Arche.Developments.LinearSystems.Check06.certificate
+  scope: >-
+    For every field with 3 elements and every matrix with 4 rows, 5 columns and rank 3, of the 81 right sides 27
+    have a solution and 54 have none, and each of the 27 has exactly 9 solutions. Such a field and such a matrix
+    exist.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

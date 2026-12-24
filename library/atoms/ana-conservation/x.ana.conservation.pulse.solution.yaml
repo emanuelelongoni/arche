@@ -73,6 +73,8 @@ lean:
     equal to it almost everywhere, and its least upper bound at the time t is 1 for t ≤ 2 and √(2/t) for t > 2,
     which tends to 0. As in the prose, the inequality is proved around x = 0, x = t and the jump with the certified
     statement on jumps, a finite partition of the test function joins the parts, the point (2,2) is removed with
-    a cut-off of radius δ, and uniqueness is the certified theorem of Kruzhkov. On the line x = t the function has
-    the value 1 of both sides, a null set. That √(2t) solves s' = s/(2t), and that the area stays 1, are the separate
-    theorems `front_deriv` and `front`.
+    a cut-off of radius δ, and uniqueness is the certified theorem of Kruzhkov. On the line x = t with 0 < t < 2
+    the function has the value 1 of both sides, and at (2,2) the value 1 of the left side. That it is continuous
+    outside of the jump and has a one-sided limit on it, as the problem asks, is read off from the formula and is
+    not part of the theorem. That √(2t) solves s' = s/(2t), and that the area stays 1, are the separate theorems
+    `front_deriv` and `front`.

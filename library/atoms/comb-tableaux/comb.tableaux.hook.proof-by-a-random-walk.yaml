@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $F(\lambda)=n!/\prod_bh(b)$, and let $h_{ab}$ be the size of the hook of the box in row $a$ and column $b$. A *corner* is a box whose hook has size $1$. Choose a box, all with the same probability. As long as the box is not a corner, choose one of the other $h_{ab}-1$ boxes of its hook with equal probabilities and go there.
+  Let $F(\lambda)=n!/\prod_bh(b)$, and let $h_{ab}$ be the size of the hook of the box in row $a$ and column $b$. For $n=0$ both numbers are $1$. Let $n\ge1$. A *corner* is a box whose hook has size $1$. Choose a box, all with the same probability. As long as the box is not a corner, choose one of the other $h_{ab}-1$ boxes of its hook with equal probabilities and go there. Each jump makes the sum of the row and the column larger, so the walk ends.
 
   *Step 1.* It is enough to show that the walk ends in the corner $(\alpha,\beta)$ with the probability $F(\mu)/F(\lambda)$, where $\mu$ is $\lambda$ without this corner. The walk ends in some corner. So then $\sum_{\mu\lessdot\lambda}F(\mu)=F(\lambda)$ for $n\ge1$. The numbers $f^\lambda$ satisfy the same recursion, and $F(\varnothing)=f^\varnothing=1$. If one removes the corner, only the hooks of the boxes in its row and its column change. They become smaller by $1$. So
   $$\frac{F(\mu)}{F(\lambda)}=\frac1n\prod_{i<\alpha}\frac{h_{i\beta}}{h_{i\beta}-1}\prod_{j<\beta}\frac{h_{\alpha j}}{h_{\alpha j}-1}.$$

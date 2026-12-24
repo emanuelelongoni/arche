@@ -11,7 +11,9 @@ body: |-
 
   *The argument*
 
-  Fix $t$ with $1\le t<m$. The cases of one row and one column follow from the definition: a row is a list $t_1\le\cdots\le t_k$, and each monomial of degree $k$ comes from exactly one such list; a column is a list $t_1<\cdots<t_k$, and each product of $k$ different variables comes from exactly one.
+  The cases of one row and one column follow from the definition: a row is a list $t_1\le\cdots\le t_k$, and each monomial of degree $k$ comes from exactly one such list; a column is a list $t_1<\cdots<t_k$, and each product of $k$ different variables comes from exactly one.
+
+  For $m=1$ there is only one permutation of the variables, so nothing is left to show. Let $m\ge2$, and fix $t$ with $1\le t<m$.
 
   *Step 1.* In a semistandard tableau call an entry $t$ or $t+1$ *bound* if the other one of the two numbers stands directly below or above it in the same column, and otherwise *free*. In each row the free entries $t$ and $t+1$ stand in neighbouring boxes. A column contains each number at most once, and if it contains $t$ and $t+1$, they are neighbours. In a row the entries $t$ with a $t+1$ below them stand to the left of the free entries $t$. For if $t$ in column $c$ has a $t+1$ below it, each earlier $t$ in the row has below it a number that is greater than $t$ and at most $t+1$. In the same way the entries $t+1$ with a $t$ above them stand to the right of the free entries $t+1$. So the free ones are neighbours.
 
@@ -47,5 +49,5 @@ lean:
     proof is the exchange of Bender and Knuth: bound and free entries, the free entries of a row stand in neighbouring
     boxes, the free part of each row is read from the other end with t and t+1 exchanged (so a, b become b, a),
     the result is semistandard with the same free entries, the operation is an involution, bound entries are paired
-    in columns, and neighbouring exchanges generate all permutations. The cases of one row and one column, which
-    the prose calls clear, are proved by sorting.'
+    in columns, and neighbouring exchanges generate all permutations. The cases of one row and one column
+    are proved by sorting, which makes precise that each monomial comes from exactly one list.'

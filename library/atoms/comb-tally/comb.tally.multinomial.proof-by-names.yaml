@@ -1,0 +1,52 @@
+id: comb.tally.multinomial.proof-by-names
+kind: proof
+cluster: comb-tally
+status: draft
+title: Give equal letters different names
+gist: With names on all letters there are too many words, and every true word appears equally often.
+body: |-
+  *The idea*
+
+  If all letters were different, there would be $n!$ arrangements. Make them different by numbering equal letters, and ask afterwards how much was counted too often.
+
+  *The argument*
+
+  *Step 1.* Let $Z$ be the set of the $n$ pairs $(i,j)$ with $1\le i\le r$ and $1\le j\le k_i$; there are $n!$ arrangements of all elements of $Z$. This is [[comb.tally.maps]], since $|Z|=k_1+\cdots+k_r=n$. Think of $(i,j)$ as the letter $i$ with the name $j$.
+
+  *Step 2.* Forgetting the names maps these arrangements to the words that are to be counted, and every fibre has $k_1!\cdots k_r!$ elements. In such a word the letter $i$ has $k_i$ places. To give names to these places means to choose a bijection from them to $\{1,\ldots,k_i\}$, and there are $k_i!$ of these. The choices for different letters are independent of each other, so their numbers are multiplied. By [[comb.tally.rules]] we get $n!=k_1!\cdots k_r!\cdot\binom n{k_1,\ldots,k_r}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.multinomial
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: It counts the arrangements of all named letters, and the ways to give the names.
+- atom: comb.tally.rules
+  capability: apply
+  reason: All fibres of the map that forgets the names have the same size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $Z$ be the set of the $n$ pairs $(i,j)$ with $1\le i\le r$ and $1\le j\le k_i$; there are $n!$ arrangements
+    of all elements of $Z$.
+  title: Count with names
+- id: s2
+  output: Forgetting the names maps these arrangements to the words that are to be counted, and every fibre has
+    $k_1!\cdots k_r!$ elements.
+  title: Every word comes from equally many
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers $k_i$ add up to $n$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-by-fibres
+  citation: Forgetting the names is a map with equal fibres
+  span: whole

@@ -1,0 +1,33 @@
+id: comb.tally.false-divide.witness
+kind: witness
+cluster: comb-tally
+status: draft
+title: Two letters, two places
+gist: Four words give three selections, because a repeated letter has only one order.
+body: |-
+  Let $n=k=2$, with the elements $a$ and $b$. The claim gives $\frac{2^2}{2!}=2$. But there are three selections with repetition: $a$ twice, $b$ twice, and $a$ and $b$ once each.
+
+  *Where the argument breaks*
+
+  The words $ab$ and $ba$ belong to one selection, but $aa$ alone belongs to "$a$ twice". Exchanging two equal letters gives the same word and not a second one. So the fibres of the map from words to selections have the sizes $1,2,1$, and one may divide by the size of the fibres only if all are equal. For $n=2$ and $k=3$ the claim gives $\frac86$, which is not even a whole number.
+
+  *What is true*
+
+  The selection in which the $i$-th element occurs $m_i$ times belongs to $\frac{k!}{m_1!\cdots m_n!}$ words [[comb.tally.multinomial]]. The number of selections is $\binom{n+k-1}{n-1}$ [[comb.count.stars-and-bars]]. For $n=k=2$ this is $\binom31=3$. The division by $k!$ is right for selections without repetition, where one starts from the $n^{\underline k}$ arrangements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.tally.false-divide
+requires:
+- atom: comb.tally.words
+  capability: apply
+  reason: It lists the words and the selections for two letters.
+- atom: comb.count.stars-and-bars
+  capability: apply
+  reason: It gives the true number.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,40 @@
+id: comb.tally.eg-knockout
+kind: example
+cluster: comb-tally
+status: draft
+title: How many games does a knockout tournament have?
+gist: Every game has one loser, so the games are counted by counting the people who go home.
+body: |-
+  *The question*
+
+  A thousand players enter a tournament. In each game two of them play, there is no draw, and the loser leaves. The tournament ends when one player is left. How many games are played?
+
+  *Round by round*
+
+  If as many games as possible are played in each round, their numbers are
+  $$500+250+125+62+31+16+8+4+2+1=999.$$
+  In the fourth and the fifth round one player has to wait.
+
+  *With a bijection*
+
+  Send each game to its loser. No two games have the same loser, because the loser of a game leaves and never plays again. Every player except the winner loses a game, for otherwise this player would still be there. So the games are matched with the players other than the winner, and there are $1000-1=999$ of them.
+
+  The second way works for every number $n\ge1$ of players and gives $n-1$. It also shows more: the number does not depend on who plays against whom, nor on the order of the games.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.number
+  capability: apply
+  reason: A bijection between games and losers replaces the count of the games.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Removing the winner leaves one player fewer.
+parts:
+- id: the-question
+  title: The question
+- id: round-by-round
+  title: Round by round
+- id: with-a-bijection
+  title: With a bijection

@@ -1,0 +1,26 @@
+id: x.comb.tally.divisors
+kind: problem
+cluster: comb-tally
+status: draft
+title: The average number of divisors
+gist: The divisors of single numbers behave wildly, but their average over an initial stretch can be estimated.
+body: |-
+  For a whole number $k\ge1$ let $d(k)$ be the number of its positive divisors. The values $1,2,2,3,2,4,2,4,3,4$ for $k=1,\ldots,10$ show no simple rule. Let $n\ge1$ and $H_n=1+\frac12+\frac13+\cdots+\frac1n$.
+
+  (a) Compute $d(1)+d(2)+\cdots+d(100)$ without finding the divisors of any number. Which sum has to be added up?
+
+  (b) Show that the average $\frac{d(1)+\cdots+d(n)}n$ lies between $H_n-1$ and $H_n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Divisibility is a table with rows and columns.
+exercises:
+- atom: comb.tally.double-count
+  capability: select
+cue: unnamed
+difficulty:
+- idea

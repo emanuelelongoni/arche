@@ -1,0 +1,33 @@
+id: comb.tally.eg-ball
+kind: example
+cluster: comb-tally
+status: draft
+title: Two averages that cannot differ
+gist: An answer in a survey can be refuted without asking anyone again.
+body: |-
+  *The report*
+
+  At a ball there are $100$ people who lead and $100$ who follow. Every dance is danced by one leader and one follower. Afterwards all are asked with how many different partners they danced. The leaders name $7$ on average, and the followers $4$.
+
+  *Why it cannot be true*
+
+  Make a table with a row for each leader and a column for each follower, and mark the pairs that danced together at least once. The sum of the true answers of the leaders is the number of marks, and so is the sum of the true answers of the followers. Both sums belong to $100$ people. So the two true averages are equal. The reported sums are $700$ and $400$, so some people gave a wrong number.
+
+  *With groups of different size*
+
+  With $m\ge1$ leaders and $n\ge1$ followers and $M$ marks the averages are $\frac Mm$ and $\frac Mn$. Their quotient is $\frac nm$, whatever happened at the ball, as long as anybody danced. So if there were $100$ leaders and $175$ followers, the averages $7$ and $4$ would fit together.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Couples that danced are the marks in a table.
+parts:
+- id: the-report
+  title: The report
+- id: why-it-cannot-be-true
+  title: Why it cannot be true
+- id: with-groups-of-different-size
+  title: With groups of different size

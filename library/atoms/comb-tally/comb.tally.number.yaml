@@ -1,0 +1,28 @@
+id: comb.tally.number
+kind: definition
+cluster: comb-tally
+status: draft
+title: The number of elements of a finite set
+gist: To count a set is to match it with the first numbers, and the last number used is the answer.
+body: |-
+  Let $n\ge0$ be a whole number. A *count* of a set $X$ up to $n$ is a bijection
+  $$c:\{1,\ldots,n\}\to X.$$
+  For $n=0$ the set $\{1,\ldots,n\}$ is empty, so only the empty set has a count up to $0$. A set is *finite* if it has a count, and *infinite* otherwise.
+
+  If $X$ has a count up to $n$, then $n$ is called the *number of elements* of $X$ and is written $|X|$. This needs a proof, because one set has many counts: somebody else may begin with another element. That two counts of the same set always end with the same number is shown in [[comb.tally.well-defined]].
+
+  Two finite sets have the same number of elements exactly if there is a bijection between them. If $c$ is a count of $X$ up to $n$ and $f:X\to Y$ is a bijection, then $f\circ c$ is a count of $Y$ up to $n$. If $c$ and $d$ are counts of $X$ and $Y$ up to the same $n$, then $d\circ c^{-1}$ is a bijection from $X$ to $Y$. So a bijection can replace a count.
+
+  No count of a set with at least two elements is better than the others. But any two of them, $c$ and $c'$, differ by exactly one permutation $s=c^{-1}\circ c'$ of $\{1,\ldots,n\}$, since $c'=c\circ s$. In this sense the counts of $X$ form a torsor under the permutations of $\{1,\ldots,n\}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: read
+  reason: A count is a map that is injective and surjective at once.
+relations:
+- relation: specialises
+  target: set.size.same-size
+  reason: For finite sets the size becomes a whole number.

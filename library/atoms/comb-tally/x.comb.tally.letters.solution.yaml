@@ -1,0 +1,40 @@
+id: x.comb.tally.letters.solution
+kind: solution
+cluster: comb-tally
+status: draft
+title: First the others, then the S
+gist: The letters without a condition are written first, and the others go into different gaps.
+body: |-
+  *The answer*
+
+  (a) There are $34650$ words. (b) In $7350$ of them no two letters S are neighbours.
+
+  *The argument*
+
+  *Step 1.* There are $\frac{11!}{1!\,4!\,4!\,2!}=34650$ words with these letters. This is [[comb.tally.multinomial]] for the numbers $1,4,4,2$.
+
+  *Step 2.* There are $\frac{7!}{1!\,4!\,2!}\cdot\binom84=105\cdot70=7350$ words without neighbouring letters S. Delete the letters S. A word with the seven letters M, I, I, I, I, P, P remains, and there are $\frac{7!}{1!\,4!\,2!}=105$ of these. Such a word has eight gaps: one before the first letter, six between letters, and one after the last. No two letters S are neighbours exactly if each gap contained at most one of them. So the word is recovered from the seven letters and from the set of the four gaps that contained an S, and every set of four gaps is possible. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.tally.letters
+requires:
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: It counts the words of all letters, and those of the letters other than S.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The letters S occupy four of the eight gaps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\frac{11!}{1!\,4!\,4!\,2!}=34650$ words with these letters.
+  title: All words
+- id: s2
+  output: There are $\frac{7!}{1!\,4!\,2!}\cdot\binom84=105\cdot70=7350$ words without neighbouring letters S.
+  title: Words with separated letters S

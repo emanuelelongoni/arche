@@ -1,0 +1,60 @@
+id: comb.tally.double-count.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: Two projections of the same set
+gist: The set of marks is mapped to the rows and to the columns, and each map counts it.
+body: |-
+  *The idea*
+
+  Think of a table with a row for each $x$, a column for each $y$, and a mark at each pair in $R$. The number of marks does not depend on how one goes through the table.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $R\to X$ that sends $(x,y)$ to $x$ has the fibre $\{x\}\times\{y:(x,y)\in R\}$ over $x$, with $r(x)$ elements. By [[comb.tally.rules]] the numbers $r(x)$ add up to $|R|$. In the same way the map $R\to Y$ shows that the numbers $c(y)$ add up to $|R|$.
+
+  *Step 2.* Part (b) holds. By the first step $a\,|X|\le\sum_xr(x)=\sum_yc(y)\le b\,|Y|$.
+
+  *Step 3.* Part (c) holds. If every $c(y)$ were smaller than $\frac{|R|}{|Y|}$, then the sum of these $|Y|$ numbers would be smaller than $|R|$, since there is at least one of them. If every $c(y)$ were larger, the sum would be larger than $|R|$. Both contradict the first step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.double-count
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The marks are counted by the fibres of two maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rows and columns
+- id: s2
+  output: Part (b) holds.
+  title: Bounds on both sides
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The average is reached from both sides
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both sets are finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The set of columns is not empty in (c).
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: The marks are counted by rows and by columns
+  span:
+  - s1

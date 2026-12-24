@@ -1,0 +1,34 @@
+id: comb.tally.words
+kind: definition
+cluster: comb-tally
+status: draft
+title: Words, arrangements and selections
+gist: Four kinds of choice differ in whether order matters and whether something may be chosen twice.
+body: |-
+  Let $X$ be a set and $k\ge0$ a whole number.
+
+  A *word* of length $k$ with letters in $X$ is a map $\{1,\ldots,k\}\to X$. It is written $x_1x_2\ldots x_k$, where $x_i$ is the value at $i$. There is exactly one word of length $0$, the empty word.
+
+  An *arrangement* of $k$ elements of $X$ is a word of length $k$ in which no letter occurs twice, that is, an injective map $\{1,\ldots,k\}\to X$.
+
+  A *selection* of $k$ elements of $X$ is a subset with $k$ elements. A *selection with repetition* says only how often each element is taken: it is a function $m$ that assigns to each $x\in X$ a whole number $m(x)\ge0$, where only finitely many are not $0$ and their sum is $k$.
+
+  A *permutation* of $X$ is a bijection $X\to X$.
+
+  For whole numbers $n,k\ge0$ the *falling product* is
+  $$n^{\underline k}=n(n-1)\cdots(n-k+1),$$
+  with $k$ factors. It is $1$ for $k=0$, and it is $0$ for $k>n$, because $0$ is then one of the factors. The *factorial* is $n!=n^{\underline n}=n(n-1)\cdots2\cdot1$, and $0!=1$.
+
+  For $X=\{a,b\}$ and $k=2$ there are four words $aa,ab,ba,bb$, two arrangements $ab,ba$, one selection $\{a,b\}$, and three selections with repetition: $a$ twice, $b$ twice, or each once.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.number
+  capability: read
+  reason: The things to choose from form a finite set.
+relations:
+- relation: illuminates
+  target: grp.order.multiset
+  reason: A selection with repetition is a finite multiset.

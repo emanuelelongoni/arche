@@ -1,0 +1,54 @@
+id: comb.tally.multinomial-theorem.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: Multiply out and collect
+gist: Every word of indices gives one product, and equal products are collected.
+body: |-
+  *The idea*
+
+  To multiply out $n$ equal brackets means to choose one term from each. The choices form a word. If the elements commute, only the number of times each term was chosen matters.
+
+  *The argument*
+
+  *Step 1.* We have $(x_1+\cdots+x_r)^n=\sum_wx_{w_1}x_{w_2}\cdots x_{w_n}$, where $w=w_1\ldots w_n$ runs over all words of length $n$ with letters in $\{1,\ldots,r\}$. For $n=0$ both sides are $1$, since there is one empty word with the empty product. The step from $n$ to $n+1$ is the distributive law: a word of length $n+1$ is a word of length $n$ followed by a letter.
+
+  *Step 2.* The formula holds. Let the letter $i$ occur $k_i$ times in $w$. Since the $x_i$ commute, the product that belongs to $w$ is $x_1^{k_1}\cdots x_r^{k_r}$. Sort the words by the numbers $(k_1,\ldots,k_r)$. By definition $\binom n{k_1,\ldots,k_r}$ words have given numbers.
+
+  *Step 3.* The coefficients add up to $r^n$. Take the ring of integers and $x_1=\cdots=x_r=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.multinomial-theorem
+requires:
+- atom: comb.tally.multinomial-coefficient
+  capability: apply
+  reason: It counts the words that lead to one and the same product.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The words are sorted by how often each index occurs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(x_1+\cdots+x_r)^n=\sum_wx_{w_1}x_{w_2}\cdots x_{w_n}$, where $w=w_1\ldots w_n$ runs over all
+    words of length $n$ with letters in $\{1,\ldots,r\}$.
+  title: Multiply out
+- id: s2
+  output: The formula holds.
+  title: Collect equal products
+  after:
+  - s1
+- id: s3
+  output: The coefficients add up to $r^n$.
+  title: The sum of the coefficients
+  after:
+  - s2
+hypotheses:
+- hypothesis: The elements commute with each other.
+  used_in:
+  - s2

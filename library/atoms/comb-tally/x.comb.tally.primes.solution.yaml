@@ -1,0 +1,39 @@
+id: x.comb.tally.primes.solution
+kind: solution
+cluster: comb-tally
+status: draft
+title: Sixteen terms
+gist: Each product of some of the four primes contributes one rounded quotient.
+body: |-
+  *The answer*
+
+  (a) There are $27$ such numbers. (b) There are $30$ primes up to $120$.
+
+  *The argument*
+
+  *Step 1.* Exactly $27$ of the numbers from $1$ to $120$ are divisible by none of $2,3,5,7$. For a prime $p$ let $A_p$ be the set of the numbers up to $120$ that $p$ divides. A number lies in $A_p$ for all $p$ in a set $I$ of primes exactly if the product $m$ of these primes divides it, and there are $\lfloor\frac{120}m\rfloor$ such numbers. The single primes give $60+40+24+17=141$. The products $6,10,14,15,21,35$ give $20+12+8+8+5+3=56$. The products $30,42,70,105$ give $4+2+1+1=8$, and $210$ gives $0$. By [[comb.count.inclusion-exclusion]] the number is $120-141+56-8+0=27$.
+
+  *Step 2.* There are $27-1+4=30$ primes up to $120$. A number $k>1$ that is not prime is a product $ab$ with $1<a\le b$, so $a^2\le k$. If $k\le120$, then $a\le10$, and $a$ has a prime factor among $2,3,5,7$. So the $27$ numbers are $1$ and the primes from $11$ to $120$. The four primes $2,3,5,7$ have to be added. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.tally.primes
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The sum runs over the sets of primes among the four.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Exactly $27$ of the numbers from $1$ to $120$ are divisible by none of $2,3,5,7$.
+  title: Numbers without a small prime factor
+- id: s2
+  output: There are $27-1+4=30$ primes up to $120$.
+  title: These numbers are 1 and the larger primes
+  after:
+  - s1

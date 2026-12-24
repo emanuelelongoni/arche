@@ -1,0 +1,69 @@
+id: comb.tally.exactly.proof
+kind: proof
+cluster: comb-tally
+status: draft
+title: Ask how often one element is counted
+gist: An element in d sets is counted once for each choice among them, and the signs settle the rest.
+body: |-
+  *The idea*
+
+  All formulas are sums over $X$. So it is enough to look at one element $x$ and to know in how many of the sets it lies.
+
+  *The argument*
+
+  *Step 1.* For $x\in X$ let $d(x)$ be the number of the sets that contain $x$; then $S_j=\sum_{x\in X}\binom{d(x)}j$. Consider the pairs $(x,I)$ with $|I|=j$ and $x\in A_I$. For given $I$ there are $|A_I|$ of them. For given $x$ they are the sets of $j$ indices among the $d(x)$ indices of the sets that contain $x$.
+
+  *Step 2.* Part (a) holds. By the first step it is enough to show that for every $d$ with $0\le d\le n$ the number
+  $$\sum_{j=m}^n(-1)^{j-m}\binom jm\binom dj$$
+  is $1$ for $d=m$ and $0$ otherwise. If $d<m$, all $\binom dj$ are $0$. Let $d\ge m$. Then $\binom dj\binom jm=\binom dm\binom{d-m}{j-m}$ for $j\ge m$: both sides count the pairs of a set of $j$ elements in a set with $d$ elements and a subset of it with $m$ elements, where on the right the smaller set is chosen first. So the sum is $\binom dm\sum_{i\ge0}(-1)^i\binom{d-m}i$. By [[comb.count.even-odd]] this is $0$ for $d>m$, and for $d=m$ it is $1$.
+
+  *Step 3.* For $d\ge1$ and $r\ge0$ we have $\sum_{j=0}^r(-1)^j\binom dj=(-1)^r\binom{d-1}r$. For $r=0$ both sides are $1$. In the step from $r$ to $r+1$ the left side changes by $(-1)^{r+1}\binom d{r+1}$. By [[comb.count.pascal]] this is $(-1)^{r+1}\bigl(\binom{d-1}r+\binom{d-1}{r+1}\bigr)$, and adding it to $(-1)^r\binom{d-1}r$ leaves $(-1)^{r+1}\binom{d-1}{r+1}$.
+
+  *Step 4.* Part (b) holds. By the first step $S_0-S_1+\cdots+(-1)^rS_r$ is the sum of the numbers $\sum_{j=0}^r(-1)^j\binom{d(x)}j$ over all $x$. For $d(x)=0$ this number is $1$. These elements give $E_0$. For $d(x)\ge1$ it is $(-1)^r\binom{d(x)-1}r$ by the third step. This is at least $0$ for even $r$ and at most $0$ for odd $r$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.tally.exactly
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: It makes the partial sums with alternating signs collapse.
+- atom: comb.count.even-odd
+  capability: apply
+  reason: A nonempty set has as many even subsets as odd ones.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The sums are counted element by element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in X$ let $d(x)$ be the number of the sets that contain $x$; then $S_j=\sum_{x\in X}\binom{d(x)}j$.
+  title: The sums, element by element
+- id: s2
+  output: Part (a) holds.
+  title: Exactly m sets
+  after:
+  - s1
+- id: s3
+  output: For $d\ge1$ and $r\ge0$ we have $\sum_{j=0}^r(-1)^j\binom dj=(-1)^r\binom{d-1}r$.
+  title: Partial sums with alternating signs
+- id: s4
+  output: Part (b) holds.
+  title: The bounds
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The set is finite.
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-two-ways
+  citation: Pairs of an element and a set of indices
+  span:
+  - s1

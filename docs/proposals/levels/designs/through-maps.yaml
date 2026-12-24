@@ -1,0 +1,206 @@
+title: Seen through maps
+question: What can be seen of a thing through its maps?
+answer: >-
+  Everything that is the same for isomorphic things, and nothing else. A category keeps the things, the maps between them and how maps are composed, and
+  forgets what the things are made of. Being the same becomes a statement about maps: there is one that can be undone. Injective and
+  surjective become statements about cancelling, which agree with the old ones for sets and not everywhere. All maps into a thing, together with
+  their composition, determine it up to one isomorphism. A thing with only its maps to itself is a monoid, and a group if each of them can be undone.
+belongs: >-
+  A reading belongs if it needs no more than objects, arrows and composition, and shows what a familiar notion becomes in this language. Maps
+  between categories belong to the next inquiry, and objects described by a best map belong to the one after it.
+readings:
+  - id: what-maps-must-do
+    question: What must maps do before one can reason with nothing else?
+    role: spine
+    answer: >-
+      They must have ends, one must be able to put them after one another without brackets mattering, and each thing needs a map that changes
+      nothing. That is a category. For sets with structure two checks are enough, and most subjects begin with such a category. But the arrows may also be matrices, relations or the comparisons of
+      an order. How arrows are composed is part of the data and cannot be read off a list of arrows.
+    opening: >-
+      Two tables of numbers could be multiplied entry by entry. Everyone multiplies rows by columns, a rule that nobody would guess. Read a table with $n$ rows and $m$ columns as an arrow
+      from $m$ to $n$, and ask what it must mean to do one after the other.
+    able:
+      - decide whether given objects and arrows form a category, and name the condition that fails if they do not
+      - turn an order into a category, and tell which categories arise in this way
+      - give two categories with the same objects, arrows and identities that differ in one composite
+      - prove that an object has only one identity arrow
+    needs:
+      group-laws/doing-and-undoing: Composition of maps, and what a neutral element does.
+    helps:
+      homs/isomorphism: Homomorphisms, the arrows of the most used example.
+    atoms: [cat.examples.concrete-laws, cat.examples.matrices, cat.order.thin, cat.examples.relations, cat.iso.identity-unique]
+    shows:
+      terms: [cat.products.arrows, cat.examples.concrete, cat.examples.monotone-maps]
+      proofs: [cat.examples.concrete-laws.proof, cat.order.thin.proof, cat.iso.identity-unique.proof]
+      refutes: [cat.group.composition-is-data]
+    leaves:
+      cat.arrows.composite: The case of groups, one line of the two checks.
+      cat.arrows.idle: The case of groups again.
+      cat.arrows.laws: The case of groups again.
+      cat.arrows.regroup: Composition of functions is associative, used without comment.
+      cat.examples.orders: Orders as objects, one more case of the two checks.
+      cat.examples.partial-functions: One more category whose arrows are not functions. Relations are enough here.
+      cat.examples.rings-and-boolean-algebras: One more case of the two checks.
+      cat.examples.choices-of-groups: One collection of objects with several sensible choices of arrows. A line after the refuted claim.
+      cat.examples.entailment: Statements and proofs from one to another, an order met again in logic.
+      cat.examples.operations: One more case of the two checks.
+      cat.order.antisymmetry: When isomorphic elements of an order are equal, a line in the next reading.
+      cat.graphs.category: One more case of the two checks.
+      cat.graphs.underlying: What is left of a category without composition. An exercise after the refuted claim.
+    leads:
+      elimination/same-form: An invertible matrix is an isomorphism between two numbers.
+      through-maps/group-category: What is a category with a single object?
+    note: >-
+      Facts from elsewhere that the page may use: functions between sets and their composition, what a homomorphism of groups is, and that a matrix acts on columns. For matrices take real numbers. The atom allows a
+      commutative ring, a word that belongs to rings. Relations are composed through a middle element. The picture: three columns of points joined by lines, where a way through the middle column gives one line of the composite. Problems:
+      x.cat.maps.is-it-a-category, and x.cat.group.one-object as a first look ahead. Leave the size of the collection of objects to one sentence with a link to the inquiry on size.
+
+  - id: when-same
+    question: When are two things the same?
+    role: spine
+    answer: >-
+      When an arrow between them can be undone on both sides. Then each arrow at one of them has a partner at the other. For sets and groups a bijective arrow is enough. For
+      spaces and orders it is not, because the inverse function need not be allowed. A round trip that ends well in one direction only proves less.
+    opening: >-
+      Bend the interval from $0$ to $1$, without its right end, round a circle. Each point of the circle is hit exactly once, and nothing was torn. Yet the way back tears the circle.
+      Can this happen to groups?
+    able:
+      - prove that an arrow with a left inverse and a right inverse is an isomorphism, and that the inverse is unique
+      - decide whether a bijective arrow is an isomorphism in a given category of sets with structure
+      - explain why homomorphisms need no condition on the inverse, and continuous maps do
+      - find an arrow with a left inverse that is not an isomorphism
+    needs:
+      through-maps/what-maps-must-do: Composition and identities, in which the definition is written.
+    helps:
+      homs/isomorphism: The case of groups, with what an isomorphism keeps.
+      opens/what-open-sets-keep: Continuous maps, for the example of the circle.
+    atoms: [cat.iso.inverse-unique, cat.iso.closure, cat.iso.equivalence-relation, cat.iso.concrete, cat.arrows.reversible]
+    shows:
+      terms: [cat.iso.isomorphic, cat.iso.category-of-functions, top.limits.continuity]
+      proofs: [cat.iso.inverse-unique.proof, cat.iso.concrete.proof, cat.arrows.reversible.proof]
+      examples: [cat.arrows.continuous.witness, cat.arrows.one-way.witness]
+      refutes: [cat.arrows.continuous, cat.arrows.one-way]
+    leaves:
+      cat.iso.isomorphic-examples: Three cases of the criterion for functions. The two intervals are an exercise.
+      cat.iso.arrows-only-equivalent: A definition of category without objects. It changes nothing in this reading.
+      cat.forget.conservative: The same fact about groups, said of a functor.
+      cat.iso.hom-bijections: The next reading but one begins with it.
+    leads:
+      through-maps/group-category: The isomorphisms between two objects are as many as the symmetries of either. None of them is the first.
+      through-maps/what-can-cancelled: An isomorphism can be cancelled on both sides. Is the converse true?
+    note: >-
+      The opening is part 3 of cat.cancel.unbalanced-functions. The page may show the wrapped interval and prove the refuted claim with the two topologies on two points, which needs nothing but
+      the definition of continuous. The picture: the interval wound round the circle, with a small arc through the joint whose inverse image falls into two pieces. The tempting argument for spaces breaks where the inverse function is said to be continuous because it is a
+      function. For groups that step is a computation: $f(r(a)r(b))=ab$. Problems: x.cat.maps.two-out-of-six and x.cat.iso.composites-and-one-sided-inverses.
+
+  - id: what-can-cancelled
+    question: Can one see without elements that a map is injective?
+    role: spine
+    answer: >-
+      Among sets, yes: injective functions are those that can be cancelled when they come last, and surjective ones those that can be cancelled when they come first. The two definitions are one
+      definition read in both directions, and this is the first duality. In other categories cancelling is its own notion. The whole numbers among the fractions can be cancelled on both sides although they are
+      not all of them. For groups epic still means surjective, but this needs a construction.
+    opening: >-
+      A homomorphism on the positive fractions under multiplication is known from its values at $1,2,3,\ldots$, since the value at $\frac12$ must undo the value at $2$. So the inclusion of the
+      whole numbers behaves like a surjective map, and it misses almost everything.
+    able:
+      - prove that monic means injective and epic means surjective for sets
+      - decide which arrow of a composite inherits monic, and which inherits epic
+      - pass from a statement to its dual by reversing arrows, and say what that proves
+      - give arrows that are monic and epic and not isomorphisms
+    needs:
+      through-maps/when-same: Isomorphisms, with which cancelling is compared.
+    atoms: [cat.cancel.injective, cat.cancel.surjective, cat.cancel.monic-rules, cat.cancel.retraction, cat.cancel.iso-criteria, cat.cancel.unbalanced-functions,
+      cat.square.opposite-laws, cat.duality.notions, cat.group.epis]
+    shows:
+      terms: [cat.cancel.mono, cat.cancel.epi, cat.cancel.section, cat.square.opposite, cat.cancel.balanced, cat.cancel.initial]
+      proofs: [cat.cancel.injective.proof, cat.cancel.surjective.proof, cat.cancel.monic-rules.proof, cat.cancel.iso-criteria.proof]
+      examples: [cat.cancel.epic-not-surjective.witness]
+      refutes: [cat.cancel.epic-not-surjective, cat.cancel.monic-not-injective]
+    leaves:
+      cat.cancel.epic-rules: The mirror image of the rules for monic arrows, a problem.
+      cat.cancel.loop: The mirror image of the statement on retractions.
+      cat.cancel.thin-arrows: In an order everything can be cancelled, a line in the text.
+      cat.cancel.edges: The empty set as a test of the definitions, an exercise.
+      cat.cancel.set: That sets are balanced follows from the first two statements.
+      cat.cancel.monic-groups: Monic homomorphisms are injective, by the kernel. An exercise.
+    leads:
+      forgetting/what-turning-all-arrows-round: The exchange of monic and epic, made into a principle.
+      through-maps/known-by-maps: Cancelling tests two arrows at a time. What do all arrows together know?
+    note: >-
+      Nine statements, but the page proves only four. The statement on epimorphisms of groups is quoted with its idea (let the group move the cosets of the image and one more point) and a link, because its proof is a page of its own. Name duality here as an idea that returns with
+      dual spaces, annihilators and polarities, and say that this one is exact: each proof in all categories has a mirror image. Write monoid once as "a group without inverses". The picture: a fork of two parallel arrows before $f$, and the same picture in a mirror. The tempting
+      argument for the first refuted claim breaks where a function that differs only outside the image is taken: in the category of monoids it is not an arrow. Problems: x.cat.cancel.epic-rules and x.cat.cancel.even-integers.
+
+  - id: known-by-maps
+    question: Do all the maps into a thing together determine it?
+    role: spine
+    answer: >-
+      Yes, up to one isomorphism, if one knows not only the maps but also how they are composed. The isomorphism is what belongs to the identity. If one knows only how many maps there are from each object, two
+      different objects may agree. Finite groups are a case where counting is enough after all.
+    opening: >-
+      Hide a group and answer only one kind of question: which homomorphisms lead into it from a given group? The questioner may ask about every group, also about the hidden
+      one. One question decides everything. Which?
+    able:
+      - build the isomorphism from a matching of maps, by asking for the image of the identity
+      - tell a matching that respects composition from a mere count
+      - say why an object plays the part of its own best witness
+    needs:
+      through-maps/when-same: The conclusion is an isomorphism.
+    helps:
+      through-maps/what-can-cancelled: The language of testing an arrow by arrows put before it.
+      homs/out-of-cyclic: The maps from the integers into a group are its elements.
+    atoms: [cat.iso.hom-bijections, cat.points.all-probes, cat.maps.known-by-maps, grp.products.hom-counts-determine-group]
+    shows:
+      terms: [cat.points.generalised]
+      proofs: [cat.maps.known-by-maps.proof, cat.points.all-probes.proof]
+      examples: [cat.maps.false-counting.witness]
+      refutes: [cat.maps.false-counting]
+    leaves:
+      cat.points.groups: One test object is enough or not, depending on the category. The next inquiry in this treatise asks this.
+      cat.points.sets: The same for sets.
+    leads:
+      arrows-first/why-knowing-all-maps-out: The same argument for every functor to sets. This is Yoneda's lemma.
+      uniqueness/product-by-its-arrows: A product is described by the maps into it, and this theorem says why that is enough.
+      direct/cancelling: Counting homomorphisms decides that a common finite factor may be cancelled.
+    note: >-
+      The proof of the theorem on counts is not given here. It stands with products of groups, and the page says only that it counts injective homomorphisms. The picture: an object in the middle, arrows arriving from all sides, and the loop of the identity drawn heavily. The tempting argument
+      for the refuted claim breaks at one place: from equal numbers one may choose a bijection for each $X$, but the chosen bijections need not respect composition, so the arrow that belongs to the identity need not have an inverse. The hypothesis that all counts are finite makes the
+      claim stronger and it still fails.
+
+  - id: group-category
+    question: What is a group, seen from further away?
+    role: spine
+    answer: >-
+      A category with one object, in which every arrow can be undone. With several objects the same condition gives a groupoid: the objects are things of one kind, the arrows all the ways to match them. The ways to match two things are a torsor under
+      the symmetries of either. An action of a group is such a groupoid, with the orbits as classes of isomorphic points and the stabilisers as symmetries.
+    opening: >-
+      Three cups fit on three saucers in six ways. Three cups can also change places in six ways. One of the changes of place does nothing. Which of the ways to put cups on saucers does nothing?
+    able:
+      - read a monoid as a category with one object, and a group as one in which every arrow is an isomorphism
+      - find all isomorphisms between two things from one of them, and count them
+      - translate orbit, stabiliser and coset into the language of a groupoid
+      - explain why isomorphic things have isomorphic groups of symmetries, and why the converse fails
+    needs:
+      through-maps/when-same: Isomorphisms, their composites and inverses.
+      fibres/orbit-map: Orbits, stabilisers and the coset of all elements that carry one point to another.
+    helps:
+      affine/averages-need-no-origin: Torsors, met there with points and shifts.
+      fibres/origin: A group that has forgotten its identity.
+    atoms: [cat.group.one-object, cat.group.monoid, cat.group.invertible, cat.maps.isomorphisms-torsor, cat.maps.action-groupoid]
+    shows:
+      terms: [cat.maps.groupoid, grp.actions.torsor, grp.foundations.monoid, grp.actions.orbit, grp.actions.stabiliser]
+      proofs: [cat.maps.isomorphisms-torsor.proof, cat.maps.action-groupoid.proof]
+      examples: [cat.maps.eg-cups, cat.maps.false-symmetries.witness]
+      refutes: [cat.maps.false-symmetries]
+    leaves:
+      cat.group.functors: Homomorphisms as maps between such categories, shown in the next inquiry.
+      grp.actions.action-as-functor: An action as a functor, shown in the next inquiry.
+    leads:
+      coverings/how-coverings-match-subgroups: The paths in a space, up to homotopy, form a groupoid. Its groups of symmetries are the fundamental groups, and a change of the base point is a choice of matching.
+      fibres/transversals: Choosing one matching for each object is choosing a point in every coset.
+      through-maps/known-by-maps: With one object the theorem says that a group is known by its action on itself.
+    note: >-
+      Torsors are met here for the second time, or for the first if the reader comes from sets. Say it: a set of matchings is a group that has forgotten its identity, and choosing one matching is choosing an origin. The arrows of the category made from a group are its elements, and composition is
+      multiplication in the same order. The picture: two sets of three points with the six matchings, and beside it the action groupoid of $S_3$ on three points, three dots with two loops at each. The tempting argument in the refuted claim breaks where an arrow
+      between two objects is wanted and only a map between two groups is there. State that finite sets with at least one element are an exception. Problems: x.cat.maps.count-arrows, x.cat.group.one-object.

@@ -164,7 +164,7 @@ How large, in what order, and at what price.
 2. **How are two injections turned into a bijection?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice) · [What is missing between the fractions?](analysis.md#line-gaps) · [What fits into a list?](#sizes)
 3. **What is always larger?** 3 atoms.
-   - *Needs, traced:* [Do points see everything?](categories.md#arrows-first) · [What does it take to name a function?](categories.md#functions-objects) · [How are two injections turned into a bijection?](#sizes)
+   - *Needs, traced:* [What does it take to name a function?](categories.md#functions-objects) · [How are two injections turned into a bijection?](#sizes) · [Do all the maps into a thing together determine it?](categories.md#through-maps)
 
 <a id="choice"></a>
 

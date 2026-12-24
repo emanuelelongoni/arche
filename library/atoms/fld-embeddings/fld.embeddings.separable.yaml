@@ -25,3 +25,10 @@ requires:
 - atom: fld.indets.algebraic
   capability: read
   reason: Only algebraic elements can be separable.
+relations:
+- relation: illuminates
+  target: fld.embeddings.perfect
+  reason: It decides over which fields the definition is needed at all.
+- relation: illuminates
+  target: fld.embeddings.false-count.witness
+  reason: The standard element that is not separable.

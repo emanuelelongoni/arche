@@ -1,0 +1,21 @@
+id: geo.affine.grouping
+kind: statement
+cluster: geo-affine
+status: draft
+title: Averages can be taken step by step
+gist: Some of the points may first be replaced by their own average, which then carries their whole weight.
+body: |-
+  Let $P_1,\ldots,P_n$ be points of an affine space over a field $K$, and let $\lambda_1,\ldots,\lambda_n$ be weights with the sum $1$. Divide the indices into disjoint non-empty sets $I_1,\ldots,I_k$, and let $\mu_j=\sum_{i\in I_j}\lambda_i$. Suppose that $\mu_j\ne0$ for all $j$, and let $M_j$ be the average of the points $P_i$ with $i\in I_j$, taken with the weights $\frac{\lambda_i}{\mu_j}$. Then
+  $$\lambda_1P_1+\cdots+\lambda_nP_n=\mu_1M_1+\cdots+\mu_kM_k.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.average
+  capability: read
+  reason: Both sides of the equation are averages.
+relations:
+- relation: illuminates
+  target: geo.plane.ceva
+  reason: If an average is grouped in three ways, three lines through it appear.

@@ -6,7 +6,7 @@ title: Check or explain
 gist: The certificate is short to check, and the constant term shows where the three factors and the symmetry come
   from.
 body: |-
-  The first proof needs one function $G$. Such a function is found by Gosper's method, applied to the combination $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)$ with $a,b,c$ as unknowns. After that, the proof is one identity between polynomials. It treats $a$ differently from $b$ and $c$, and it needs the right side in advance.
+  The first proof needs one function $G$. Such a function is found by Gosper's method, applied to the combination $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)$ with $a,b,c$ as unknowns, that is, over a field of rational functions in $a,b,c$. For fixed integers $a,b,c$ the terms are $0$ for large $k$, so the method does not apply to them directly. The function $G$ that it finds is used for integers only after the equation has been checked for all $k$, also at the ends of the range. This check is one identity between polynomials. It treats $a$ differently from $b$ and $c$, and it needs the right side in advance.
 
   The second proof keeps the symmetry. The sum appears as a constant term, and the recurrence is that of the multinomial coefficients. The same argument works for any number of variables: the constant term of $\prod_{i\ne j}(1-\frac{x_i}{x_j})^{a_i}$ is $\frac{(a_1+\cdots+a_n)!}{a_1!\cdots a_n!}$. For more than three variables this is no longer a sum over one variable, and a certificate is harder to find.
 source:

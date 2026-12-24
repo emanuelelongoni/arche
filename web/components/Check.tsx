@@ -35,8 +35,8 @@ export function Check({ check, plain, onDone }: { check: CheckView; plain?: bool
     const input = form.current?.querySelector<HTMLInputElement>(".expr");
     const out = form.current?.querySelector(".preview");
     if (!input || !out) return;
-    const { default: katex } = await import("katex");
-    out.innerHTML = input.value.trim() ? katex.renderToString(asTex(input.value), { throwOnError: false, strict: "ignore" }) : "";
+    const { set } = await import("../lib/study/words");
+    out.innerHTML = input.value.trim() ? set(asTex(input.value)) : "";
   };
 
   const press = (e: MouseEvent | KeyboardEvent) => {

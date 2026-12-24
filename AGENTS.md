@@ -33,6 +33,8 @@ Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the m
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
+A review can also be asked for on GitHub, without the owner carrying a prompt to Codex: once the PR is finished and its checks pass, comment `@codex review for false or overstated mathematics in` and at most three readings by path, or as much of anything else. Add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. For a larger PR ask again for the next three when a review has arrived. The size matters: on nine readings with known errors one request found 1 of about 19, and a request for three of them, worded like this, found 4 of 7 ([PR 1237](https://github.com/emanuelelongoni/arche/pull/1237)). So a review without findings does not show that the text is right. It follows "Code Review Rules" below. Ask once per finished state, not per commit, since each one uses the owner's allowance, and check each finding before you act on it. It is posted by `chatgpt-codex-connector` and does not say which model ran, so record it as "Codex review on GitHub, model not stated". Until the owner rules otherwise it comes on top of GPT-6.3 Astra's review and does not replace it.
+
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
 ## One topic, one branch, one worktree, one PR
@@ -85,6 +87,30 @@ Fix every error, and every warning your change introduced. Computational evidenc
 Open it as a draft against `main` and link the ticket. Put first every judgment call a reviewer should check: scope decisions, items split or merged, prerequisites you were unsure of, evidence gaps. Then the source blueprint item, the atom IDs, the commands you ran, and "Noticed, not changed" for problems outside your ticket.
 
 Keep the owner's personal details out of everything public: files, commit messages, issues, PR text and briefs to other agents. That includes home-directory paths.
+
+## Code Review Rules
+
+These rules are for a review of a pull request on GitHub, started with `@codex review`. Such a review posts only P0 and P1 findings. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
+
+### Mathematics (`library/`, `docs/proposals/`)
+
+- P1: any mathematical sentence that is false or claims more than is proved, wherever it stands: a statement, a proof step, an explanation, a margin note, a caption, a takeaway. Most errors found so far were in the prose around correct theorems, not in the theorems. Rederive each statement, proof step and answer before you read the reason given for it, and try it on the trivial group, equal subgroups, the empty set, an infinite group and a non-abelian one, or the like in the subject at hand.
+- P1: a missing hypothesis (finite, proper, non-empty, distinct, normal in which group), "is not" where only "need not be" was shown, one direction given for an equivalence, an invalid reason for a true conclusion, or a step that uses what the page neither states, links nor assumes.
+- P1: a question whose key is wrong or incomplete, or that has another answer under a second honest reading. Work it out before you open the key.
+- P1: a prerequisite or citation that does not contain what is taken from it. Open the atom.
+- In each finding give the file, the ID, the sentence, a concrete counterexample or the failing step, and a replacement. Report every instance, and read every changed file to its end.
+- Leave out taste in wording, and anything the validators check.
+
+### Lean and computed evidence (`lean/`, `library/evidence/`)
+
+- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for CI.
+- P1: `sorry`, `native_decide` or a new axiom behind a claim presented as proved.
+
+### Code (`web/`, `tools/`)
+
+- P0: anything that can lose, overwrite or show to someone else what a reader has written. Answers are kept under their names, so renaming a `:::write` or the key of a stored answer loses them.
+- P1: text that a reader typed, LaTeX included, reaching the page as HTML without being escaped or sanitised.
+- P1: a validator, test or linter made weaker so that content passes, unless the pull request says so and why.
 
 ## Skills
 

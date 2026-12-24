@@ -22,7 +22,7 @@ body: |-
   | $1$ | $0$ | $1$ | $0$ | $1$ | $1$ |
   | $1$ | $1$ | $0$ | $1$ | $1$ | $0$ |
 
-  As a circuit this needs four gates, since the output of the gate for $u$ can be used twice.
+  Four gates are enough for this circuit, since the output of the gate for $u$ can be used twice.
 
   *Only "and" and "or"*
 
@@ -48,3 +48,13 @@ parts:
   title: The exclusive or
 - id: only-and-and-or
   title: Only "and" and "or"
+lean:
+  path: lean/Arche/Lessons/First/W2Laws/Circuits.lean
+  declaration: Arche.Lessons.First.W2Laws.Circuits.eg_circuits
+  scope: 'All claims, with {0,1} as Fin 2: the meanings of the gates, the four rows of the table, the formula for
+    the exclusive or read off from the rows and written as a term, the 16 maps, the closedness of the four operations
+    under joining and meeting, the induction on terms by which they are exactly the term operations with two places
+    for "and" and "or", that they are four different maps and respect the order, and that the exclusive or does
+    not, with the inputs (1,0) and (1,1). A circuit is a list of gates whose outputs can be used again; that four
+    gates suffice is shown by the circuit of the prose, and that three do not, which the prose does not argue, by
+    listing all circuits with at most three gates. Without using an output twice the term has five gates.'

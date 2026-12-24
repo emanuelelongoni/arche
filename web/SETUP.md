@@ -1,6 +1,6 @@
 # Accounts and review: what the owner sets up
 
-Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Part 1 was done on 24 December 2026, and the site is deployed (see "Online" in [README.md](README.md)). Nobody has followed parts 2 and 3 yet, and the code that uses them is not written.** Today everything a reader writes stays in their browser, and `/api/review` answers 501.
+Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **The code for part 1 is written (see "Online" in [README.md](README.md)). Nobody has followed parts 2 and 3 yet, and the code that uses them is not written.** Today everything a reader writes stays in their browser, and `/api/review` answers 501.
 
 Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment details and secrets. They take one sitting. Part 4 is for the agent who writes the code afterwards.
 
@@ -8,7 +8,10 @@ Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment det
 
 ## 1. Vercel: a project that can build `web/`
 
-Done. The project is `arche`, with Root Directory `web` and files outside it included in the build.
+The project is `arche`. In **Settings → Build and Deployment**:
+
+1. **Root Directory**: `web`, with files outside it included in the build step.
+2. **Ignored Build Step**: only build production. Older branches have no `web/vercel.json` to say so.
 
 ## 2. Neon: the database and the accounts
 

@@ -7,7 +7,7 @@ gist: The clauses and variables are represented by small graphs that force the r
 body: |-
   *The idea*
 
-  Both problems are in $\mathbf{NP}$, since a set of vertices or a colouring is a certificate. So one has to translate formulas into graphs. Clauses with one or two literals are filled up by repeating a literal. If there is a clause without literals, the formula cannot be made true. Then translate it into one fixed instance with the answer no: a graph with one vertex and the number $2$ for cliques, and four vertices joined to each other for colourings.
+  Both problems are in $\mathbf{NP}$, since a set of vertices or a colouring is a certificate. So one has to translate formulas into graphs. Clauses with one or two literals are filled up by repeating a literal. If there is a clause without literals, the formula cannot be made true. Then translate it into one fixed instance with the answer no: a graph with one vertex and the number $2$ for cliques, and four vertices joined to each other for colourings. The graphs below have $3m$ vertices and $3+2n+6m$ vertices for $m$ clauses in $n$ variables, and the rules for their edges are simple. So they can be written down in polynomial time.
 
   *The argument*
 
@@ -41,3 +41,17 @@ steps:
   title: Colours
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Complexity/Graphs.lean
+  declaration: Arche.Lessons.Complexity.Graphs.graphs
+  scope: 'Both parts: CLIQUE and 3-COL are NP-complete for actual machines, Mathlib''s finite machines with several
+    stacks (FinTM2) with TauCeti''s classes, not machines with tapes. A graph with the vertices 0, ..., N-1 is written
+    as the list of the N rows of its adjacency matrix, each row delimited; for CLIQUE the number k stands before
+    it in binary form. The proof is that of the prose: certificates are a set of vertices and a colouring, checked
+    by a machine; clauses are filled up to three literals; the 3m pairs (clause, place) with the edges of step 1;
+    the gadget and the graph of steps 2 and 3 with the vertices B, T, F, the literals and two gadgets for each clause.
+    The fixed instances with the answer no (one vertex and k = 2; four vertices joined to each other) are also used
+    for words that are not codes of 3-SAT formulas. That both graphs are written in polynomial time is proved. The
+    NP-completeness of 3-SAT is taken from ThreeSat.lean; there a clause is a list with at most three different
+    literals, and repetitions are removed before filling up. The class P for these machines is the same as for the
+    tape machines of the atom logic.complexity.machine (Models.inP_iff in Models.lean).'

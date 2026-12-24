@@ -54,6 +54,8 @@ test("nothing is said about an answer during the questions, and one may stop", a
   await begin(page, 2);
   const drill = page.locator(".drill");
   await expect(drill).toBeVisible();
+  // The question is drawn a moment after its frame; until then there is nothing to count.
+  await expect(drill.locator("input, .drill__opts button").first()).toBeVisible();
   if (await drill.locator("input").count()) for (const i of await drill.locator("input").all()) await i.fill("1");
   else await drill.locator(".drill__opts button").first().click();
   await page.getByRole("button", { name: "Answer", exact: true }).click();

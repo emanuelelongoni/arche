@@ -1,0 +1,69 @@
+id: nt.elliptic.hasse.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: A quadratic polynomial that is never negative
+gist: Degrees are not negative, so a quadratic polynomial has no negative value at an integer, and its discriminant
+  is bounded.
+body: |-
+  *The idea*
+
+  This is Manin's elementary form of the proof. The numbers $n^2+cn+q$ are degrees of polynomials. A quadratic polynomial that is not negative at any integer has almost no room for two real roots.
+
+  *The argument*
+
+  Let $c=q+1-|E(F)|$ and $e(n)=n^2+cn+q$.
+
+  *Step 1.* We have $c^2\le4q$. By [[nt.elliptic.frobenius-degrees]] $e(n)$ is a degree for every integer $n$, so $e(n)\ge0$. Suppose that $c^2-4q>0$. Then $e$ has two real roots $\alpha<\beta$ and is negative between them. So no integer lies between $\alpha$ and $\beta$, and $\beta-\alpha\le1$. As $(\beta-\alpha)^2=c^2-4q$ is a positive integer, $c^2-4q=1$. So $c$ is odd and $4q=(c-1)(c+1)$ is a product of two consecutive even numbers. Such a product is divisible by $8$, so $q$ is even, a contradiction.
+
+  *Step 2.* Part (a) holds. By Step 1 $|c|\le2\sqrt q$, and $|c|$ is the difference in question.
+
+  *Step 3.* Part (b) holds for $p\ge5$. The substitution $y=y'-\frac{a_1x+a_3}2$ turns the equation into $y'^2=x^3+a_2'x^2+a_4'x+a_6'$, and $x=x'-\frac{a_2'}3$ turns this into $y'^2=x'^3+ax'+b$. Both substitutions are bijections of $\mathbb F_p^2$, so the number of solutions does not change. They are invertible and linear up to constants, so they send singular points to singular points. If $e$ were a multiple root of $x'^3+ax'+b$ in a larger field, both partial derivatives of $y'^2-x'^3-ax'-b$ would vanish at the point $(e,0)$ of the curve. So there is no multiple root, and part (a) can be used with $q=p$.
+
+  *Step 4.* Part (b) holds for $p=2$ and $p=3$. For each of the $p$ values of $x$ the equation is quadratic in $y$ and has at most two solutions. So $1\le N\le2p+1$ and $|N-(p+1)|\le p$. For $p\le4$ we have $p\le2\sqrt p$. $\blacksquare$
+
+  *Remarks*
+
+  The bound is an equality only if $4q$ is a square, so never for a prime $q$. The theorem holds also for finite fields with $2^k$ elements. The proof given here does not cover them for $k\ge2$, since it divides by $2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.elliptic.hasse
+requires:
+- atom: nt.elliptic.frobenius-degrees
+  capability: apply
+  reason: It writes degrees as the values of a quadratic polynomial with the wanted coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $c^2\le4q$.
+  title: The discriminant
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds for $p\ge5$.
+  title: Large primes
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds for $p=2$ and $p=3$.
+  title: The primes 2 and 3
+hypotheses:
+- hypothesis: $q$ is odd
+  used_in:
+  - s1
+  - s2
+- hypothesis: The curve $C$ has no singular point
+  used_in:
+  - s3
+  note: For $p=2$ and $p=3$ the bound holds for every cubic of this form.

@@ -1,0 +1,49 @@
+id: x.nt.elliptic.no-other-point.solution
+kind: solution
+cluster: nt-elliptic
+status: draft
+title: Only three elements
+gist: For five or more elements the lower bound exceeds one, and for three elements a cubic with constant values
+  gives an example.
+body: |-
+  *The answer*
+
+  This happens only for $q=3$. An example is $y^2=x^3-x-1$ over $\mathbb F_3$.
+
+  *The argument*
+
+  *Step 1.* For $q\ge5$ there is a solution. The equation defines an elliptic curve $E$. By [[nt.elliptic.hasse]]
+  $$|E(F)|\ge q+1-2\sqrt q=(\sqrt q-1)^2\ge(\sqrt5-1)^2>1.$$
+  So $E(F)$ contains a point different from $O$.
+
+  *Step 2.* For $q=3$ the equation $y^2=x^3-x-1$ has no solution. We have $x^3=x$ for all $x\in\mathbb F_3$. So the right side is always $-1$, and $-1$ is not a square modulo $3$. The condition holds, since $4a^3+27b^2=-4\ne0$ in $\mathbb F_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+solves: x.nt.elliptic.no-other-point
+requires:
+- atom: nt.elliptic.hasse
+  capability: apply
+  reason: Its lower bound is the square of $\sqrt q-1$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $q\ge5$ there is a solution.
+  title: At least five elements
+- id: s2
+  output: For $q=3$ the equation $y^2=x^3-x-1$ has no solution.
+  title: Three elements
+hypotheses:
+- hypothesis: $q$ is odd
+  used_in:
+  - s1
+  note: So $q\ge5$ or $q=3$.
+- hypothesis: $4a^3+27b^2\ne0$
+  used_in:
+  - s1
+  - s2

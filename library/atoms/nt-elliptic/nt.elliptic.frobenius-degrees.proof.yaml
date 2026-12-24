@@ -1,0 +1,112 @@
+id: nt.elliptic.frobenius-degrees.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: No cancellation in the product, and cancellation at the points
+gist: The quadratic equation for two neighbours has coprime coefficients, and the degree at −1 is found by cancelling
+  one linear factor after the other.
+body: |-
+  *The idea*
+
+  The first coordinates of $P_{n+1}$ and $P_{n-1}$ are the two roots of a quadratic equation over $F[t]$. If its coefficients have no common factor, the numerators and the denominators can be read off from it without loss, and so can the degrees. At $n=-1$ one linear factor $t-c$ is cancelled for each $c\in F$ as often as $c$ fails to give two points.
+
+  *The argument*
+
+  The *degree* of a quotient $\frac uv$ of polynomials is $\deg u-\deg v$. The degree of a product is the sum of the degrees. The degree of a sum is at most the larger degree, with equality if the two degrees differ. The map $z\mapsto z^q$ respects sums and products in $L$ and fixes $F$. So $P_0$ lies on the curve, since $Q$ does.
+
+  *Step 1.* If $P_n\ne O$, the first coordinate of $P_n$ belongs to $K$. Let $z\mapsto\bar z$ be the automorphism of $L$ over $K$ with $\bar s=-s$. It acts on the coordinates of points, and it respects the addition, because the addition is given by formulas with coefficients in $F$. So the points $P$ with $\bar P=-P$ form a subgroup of $E(L)$. It contains $Q$, and it contains $P_0$, since $s^q=f(t)^{(q-1)/2}s$. So it contains $P_n$. The first coordinates of $\bar P_n$ and $-P_n$ are equal, so the first coordinate of $P_n$ is fixed by the automorphism.
+
+  *Step 2.* Part (a) holds: if $P_n\ne O$, the first coordinate of $P_n$ has a positive degree. This is true for $n=0$. We show that it passes from $n$ to $n+1$ and to $n-1$. If $P_n=O$, then $P_{n\pm1}=\pm Q$ has the first coordinate $t$. If $P_n=\pm Q$, one of the neighbours is $O$ and the other is $\pm2Q$. By [[nt.elliptic.two-torsion]] its first coordinate is $\frac{t^4-2at^2-8bt+a^2}{4f(t)}$, of degree $1$. In all other cases the first coordinate $x$ of $P_n$ is different from $t$. Let $\delta\ge1$ be its degree, and let $x_+$, $x_-$ be the first coordinates of $P_{n+1}$, $P_{n-1}$. By [[nt.elliptic.sum-and-difference]]
+  $$x_++x_-=\frac{2(x+t)(xt+a)+4b}{(x-t)^2},\qquad x_+x_-=\frac{(xt-a)^2-4b(x+t)}{(x-t)^2}.$$
+  The second numerator has the degree $2\delta+2$, the first one at most $2\delta+1$, and the denominator at most $2\delta$. So the degree of $x_+x_-$ is at least $2$, and it is larger than the degree of $x_++x_-$. Suppose that one of the two, say $x_+$, had a degree $\le0$. Then $x_-$ would have a degree at least that of $x_+x_-$, so a positive one, and $x_++x_-$ would have the same degree as $x_-$. This is a contradiction.
+
+  *Step 3.* Let $g,h\in F[t]$ be coprime, $h\ne0$. Then the three polynomials
+  $$A=(g-th)^2,\qquad B=2(g+th)(tg+ah)+4bh^2,\qquad C=(tg-ah)^2-4bh(g+th)$$
+  have no common factor of positive degree. Suppose that an irreducible polynomial $\pi$ divides all three. Modulo $\pi$ we have $g\equiv th$. So $\pi$ does not divide $h$, since it would divide $g$ as well. Insert $g\equiv th$. Then
+  $$B\equiv h^2\bigl(4t(t^2+a)+4b\bigr)=4h^2f(t),\qquad C\equiv h^2\bigl((t^2-a)^2-8bt\bigr)=h^2\bigl(f'(t)^2-8tf(t)\bigr).$$
+  As $4\ne0$ in $F$, $\pi$ divides $f(t)$, and then it divides $f'(t)$. But $f$ has no multiple root, so $f$ and $f'$ are coprime.
+
+  *Step 4.* Part (b) holds. If $P_n=O$, then $P_{n\pm1}=\pm Q$ and $1+1=2\cdot0+2$. If $P_n=\pm Q$, one of the neighbours is $O$. The other is $\pm2Q$ with the first coordinate $\frac{f'(t)^2-8tf(t)}{4f(t)}$, which is in lowest terms, since $f$ and $f'$ are coprime. So $0+4=2\cdot1+2$. In all other cases let $\frac gh$, $\frac{g_+}{h_+}$, $\frac{g_-}{h_-}$ be the first coordinates of $P_n$, $P_{n+1}$, $P_{n-1}$ in lowest terms. Multiply numerators and denominators in the formulas of Step 2 by $h^2$. With the polynomials of Step 3
+  $$AZ^2-BZ+C=A\Bigl(Z-\frac{g_+}{h_+}\Bigr)\Bigl(Z-\frac{g_-}{h_-}\Bigr).$$
+  So $AZ^2-BZ+C$ and $(h_+Z-g_+)(h_-Z-g_-)$ differ by a factor from $K$. The coefficients of the first polynomial are coprime by Step 3. Those of the second are coprime by [[ring.content.gauss-ufd]], because $h_\pm$ and $g_\pm$ are coprime. So the factor is a constant from $F$, and $\deg g_++\deg g_-=\deg C$. As $\deg g>\deg h$ by Step 2, $(tg-ah)^2$ has the degree $2\deg g+2$, and $4bh(g+th)$ has a smaller one. So $\deg C=2\deg g+2$.
+
+  *Step 5.* We have $d_{-1}=|E(F)|$. The first coordinates $t^q$ of $P_0$ and $t$ of $-Q=(t,-s)$ are different. With $m=\frac{q-1}2$ and $s^q=f(t)^ms$ the addition formula gives for $P_{-1}=P_0-Q$ the first coordinate
+  $$\Bigl(\frac{s^q+s}{t^q-t}\Bigr)^2-t^q-t=\frac{f(t)(f(t)^m+1)^2-(t^q+t)(t^q-t)^2}{(t^q-t)^2}.$$
+  In the numerator $f(t)\cdot f(t)^{2m}=f(t)^q=t^{3q}+at^q+b$, and $(t^q+t)(t^q-t)^2=t^{3q}-t^{2q+1}-t^{q+2}+t^3$. The powers $t^{3q}$ cancel. The remaining terms are $t^{2q+1}$ and terms of a degree at most $\max\bigl(q+2,\frac{3(q+1)}2,3\bigr)<2q+1$. So the numerator has the degree $2q+1$, and it is not $0$.
+
+  By [[fld.finite.quoted-power-identity]] every $c\in F$ is a root of $t^q-t$, so $t^q-t=\prod_{c\in F}(t-c)$. We determine for each $c\in F$ how many factors $t-c$ cancel. The second term of the numerator is divisible by $(t-c)^2$. The value $f(c)^m$ is $1$ if $f(c)$ is a square different from $0$, because $u^{2m}=u^{q-1}=1$ for $u\ne0$. There are $m$ such squares, and the polynomial $z^m-1$ has no more than $m$ roots. So $f(c)^m=-1$ if $f(c)$ is not a square, since its square is $1$.
+
+  - Let $f(c)=0$. Then $t-c$ divides $f(t)$ exactly once and does not divide $f(t)^m+1$. So one factor cancels, and $c$ gives one point $(c,0)$.
+  - Let $f(c)$ be a square different from $0$. Then the numerator has the value $4f(c)\ne0$ at $c$. No factor cancels, and $c$ gives two points.
+  - Let $f(c)$ be no square. Then $t-c$ divides $f(t)^m+1$, so $(t-c)^2$ divides the numerator. Two factors cancel, and $c$ gives no point.
+
+  So in each case the number of factors that cancel and the number of points have the sum $2$. In total $2q-(|E(F)|-1)$ factors cancel, where $1$ is subtracted for $O$. The degree of the numerator in lowest terms is $2q+1-2q+|E(F)|-1=|E(F)|$. This is not $0$, so it agrees with $d_{-1}$ also by the convention for $O$.
+
+  *Step 6.* Part (c) holds. We have $d_0=q$, since $P_0$ has the first coordinate $t^q$. The sequence $e_n=n^2+cn+q$ satisfies $e_{n+1}+e_{n-1}=2e_n+2$, and $e_0=q=d_0$, $e_{-1}=1-c+q=|E(F)|=d_{-1}$. The recursion of Step 4 determines all values, in both directions, from two neighbouring ones. So $d_n=e_n$ for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.elliptic.frobenius-degrees
+requires:
+- atom: nt.elliptic.group
+  capability: apply
+  reason: It makes the points over the larger field a group, on which the conjugation acts.
+- atom: nt.elliptic.sum-and-difference
+  capability: apply
+  reason: It gives the equation whose roots are the first coordinates of two neighbours.
+- atom: nt.elliptic.two-torsion
+  capability: apply
+  reason: It gives the first coordinate of $2Q$.
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: It shows that a product of two primitive linear polynomials is primitive.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: It factors $t^q-t$ and evaluates $f(t)^{(q-1)/2}$ at the elements of the field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P_n\ne O$, the first coordinate of $P_n$ belongs to $K$.
+  title: Coordinates in the smaller field
+- id: s2
+  output: 'Part (a) holds: if $P_n\ne O$, the first coordinate of $P_n$ has a positive degree.'
+  title: The degree of numerator and denominator
+  after:
+  - s1
+- id: s3
+  output: Let $g,h\in F[t]$ be coprime, $h\ne0$.
+  title: A coprimality
+- id: s4
+  output: Part (b) holds.
+  title: The recursion
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $d_{-1}=|E(F)|$.
+  title: The value at minus one
+  after:
+  - s1
+- id: s6
+  output: Part (c) holds.
+  title: The formula
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $q$ is odd
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: In Step 5 the exponent $\frac{q-1}2$ is an integer.
+- hypothesis: $f$ has no multiple root
+  used_in:
+  - s3
+  - s5

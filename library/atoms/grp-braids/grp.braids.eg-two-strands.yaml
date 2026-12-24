@@ -1,0 +1,32 @@
+id: grp.braids.eg-two-strands
+kind: example
+cluster: grp-braids
+status: draft
+title: Closed braids with two strands
+gist: For the powers of one crossing of two strands the group has one relation and the polynomial has alternating
+  signs.
+body: |-
+  Let $m\ge1$ and $\beta=\sigma_1^m\in B_2$. For $m=1$ the closed braid is a trivial knot, for $m=2$ it is the Hopf link, and for $m=3$ a trefoil. It has one component if $m$ is odd and two components if $m$ is even.
+
+  *The polynomial.* The reduced Burau matrix of $\sigma_1$ is the number $-t$. So $1-(-t)^m=(1+t)P_\beta$ and
+  $$P_\beta=1-t+t^2-\cdots+(-t)^{m-1}.$$
+  At $t=1$ the value is $1$ for odd $m$ and $0$ for even $m$.
+
+  *The group.* Let $c=x_1x_2$. This element is fixed by $\sigma_1$. We have $\sigma_1^2(x_1)=x_2^{-1}x_1x_2=c^{-1}x_1c$, and since $c$ is fixed, $\sigma_1^2(x_2)=c^{-1}x_2c$. So $\sigma_1^{2k}(w)=c^{-k}wc^k$ for all $w\in F_2$. By part (b) of [[grp.braids.link-group]] one relation is enough:
+  $$G_\beta=\langle x_1,x_2\mid c^kx_1=x_1c^k\rangle\ \ (m=2k),\qquad G_\beta=\langle x_1,x_2\mid c^kx_1=x_2c^k\rangle\ \ (m=2k+1).$$
+  For $m=2$ the relation is $x_1x_2=x_2x_1$, so the group of the Hopf link is $\mathbb Z^2$. For $m=3$ it is $x_1x_2x_1=x_2x_1x_2$, the relation of the trefoil group.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.link-group
+  capability: apply
+  reason: Write down the group of a closed braid.
+- atom: grp.braids.burau
+  capability: apply
+  reason: Compute the polynomial for two strands.
+relations:
+- relation: generalises
+  target: grp.braids.eg-trefoil
+  reason: The trefoil is the case of three crossings.

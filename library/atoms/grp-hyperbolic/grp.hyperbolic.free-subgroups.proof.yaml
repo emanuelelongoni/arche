@@ -23,6 +23,10 @@ body: |-
   So $a^kx\in U$. In the same way $b^kU\subseteq V$ for all $k\ne0$. By part 1 of [[grp.free.ping-pong]] the homomorphism from the free group with the basis $x,y$ to $G$ with $x\mapsto a$, $y\mapsto b$ is injective.
 
   *Step 3.* If $G$ is infinite, it has a subgroup of finite index that is isomorphic to $\mathbb Z$, or a free subgroup with a basis of two elements. By part (c) of [[grp.hyperbolic.cone-types]] there is $g\in G$ of infinite order. If $E(g)=G$ in the notation of [[grp.hyperbolic.centralisers]], the powers of $g$ have finite index in $G$. Otherwise let $x\in G\setminus E(g)$ and $h=xgx^{-1}$. If $g^j=h^i$, then $xg^ix^{-1}=g^j$. As $x\notin E(g)$, one of $i,j$ is $0$, and then both are, since $g$ and $h$ have infinite order. So the second step applies to $g$ and $h$. $\blacksquare$
+
+  *Remarks*
+
+  The game is played on the points of $G$ itself. The words about directions in the idea are only a picture: the action of $G$ on the boundary, and the claim that the powers of $g$ move its points towards one of two limits, are not used and not proved here.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -37,7 +41,7 @@ requires:
   reason: Powers are near the geodesic to a high power.
 - atom: grp.hyperbolic.chains
   capability: apply
-  reason: A small Gromov product gives a point of the geodesic nearby.
+  reason: Along a chain with three links the Gromov product loses at most twice the constant.
 - atom: grp.free.ping-pong
   capability: apply
   reason: Its first part turns the inclusions into a free group.
@@ -52,6 +56,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: There is $\beta$ with $(g^m|h^n)\le\beta$ for all $m,n\in\mathbb Z$.
@@ -84,4 +90,5 @@ lean:
     basis of a free subgroup means that the homomorphism from the free group on two letters is injective. Step 1
     is the counting argument of the text for exponents that are not negative, applied to g, h and their inverses;
     step 2 has the two sets U and V and the number M = β+δ+1. The two-set form of ping-pong is derived from Mathlib's
-    lemma for free products, and the element of infinite order in (b) comes from ConeTypes.lean.
+    lemma for free products, and the element of infinite order in (b) comes from ConeTypes.lean. The game is played
+    in G, as in the text. The action on the boundary and the limits of the powers there are not formalised.

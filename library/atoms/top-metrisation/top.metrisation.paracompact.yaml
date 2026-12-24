@@ -1,0 +1,25 @@
+id: top.metrisation.paracompact
+kind: statement
+cluster: top-metrisation
+status: draft
+title: Metric spaces are paracompact
+gist: Every open covering of a metric space can be refined to one in which each point sees only finitely many sets.
+body: |-
+  (A. H. Stone) Let $X$ be a metric space, and let $(C_\alpha)_{\alpha\in I}$ be a family of open sets that covers $X$. There are open sets $D_{\alpha,n}\subseteq C_\alpha$ for $\alpha\in I$ and $n=1,2,\ldots$ that cover $X$ and have the following properties.
+
+  (a) Every point of $X$ has a neighbourhood that meets $D_{\alpha,n}$ for only finitely many pairs $(\alpha,n)$.
+
+  (b) For each $n$ and all $\alpha\ne\beta$ we have $d(p,q)\ge2^{-n}$ for $p\in D_{\alpha,n}$ and $q\in D_{\beta,n}$.
+
+  By (a), $X$ is paracompact.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.weights.refinement
+  capability: read
+  reason: Know refinements and paracompact spaces.
+- atom: top.weights.finite
+  capability: read
+  reason: Know locally finite families.

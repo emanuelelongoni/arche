@@ -1,0 +1,17 @@
+id: comb.matchings.deficiency
+kind: statement
+cluster: comb-matchings
+status: draft
+title: The formula of Tutte and Berge
+gist: How many vertices a maximum matching misses, as a maximum over sets of vertices.
+body: |-
+  Let $G$ be a graph with the set $V$ of vertices. Then
+  $$\operatorname{def}(G)=\max_{S\subseteq V}\bigl(o(G-S)-|S|\bigr),\qquad\nu(G)=\min_{S\subseteq V}\tfrac12\bigl(|V|+|S|-o(G-S)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know the deficiency and the number of odd components.

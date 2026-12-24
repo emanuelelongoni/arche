@@ -1,4 +1,4 @@
-import Arche.Lessons.Computation.LcmBound
+import Arche.Lessons.ElementaryPrimes.Chebyshev
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Data.ZMod.Units
 import Mathlib.Data.Nat.Factorization.Basic
@@ -137,10 +137,15 @@ theorem step_four {n e : ℕ} (hn : 2 ≤ n) (he : 1 ≤ e) (hne : n ≤ 2 ^ e) 
     ∃ r, 2 ≤ r ∧ r ≤ e ^ 5 + 5 ∧ Suitable n (e ^ 2) r := by
   by_contra none
   push Not at none
-  have all : LcmBound.d (e ^ 5 + 5) ∣ n ^ expo e * Q n (e ^ 2) :=
-    LcmBound.d_dvd fun v h1 hv => step_one (bound_le e he) none h1 hv
+  have all : (Icc 1 (e ^ 5 + 5)).lcm id ∣ n ^ expo e * Q n (e ^ 2) :=
+    Finset.lcm_dvd fun v hv =>
+      step_one (bound_le e he) none (mem_Icc.1 hv).1 (mem_Icc.1 hv).2
   obtain ⟨pos, small⟩ := step_two (expo e) hn hne (Nat.one_le_pow 2 e he)
-  have large := (LcmBound.lcm_nat (B := e ^ 5 + 5) (by omega)).trans (Nat.le_of_dvd pos all)
+  have bound : 2 ^ (e ^ 5 + 5 - 2) ≤ (Icc 1 (e ^ 5 + 5)).lcm id := by
+    have h := (ElementaryPrimes.Chebyshev.chebyshev (e ^ 5 + 5) (by omega)).2.1.1
+    rw [show ((e ^ 5 + 5 : ℕ) : ℤ) - 2 = ((e ^ 5 + 5 - 2 : ℕ) : ℤ) by omega, zpow_natCast] at h
+    exact_mod_cast h
+  have large := bound.trans (Nat.le_of_dvd pos all)
   have := Nat.pow_le_pow_right two_pos (step_three e he)
   omega
 

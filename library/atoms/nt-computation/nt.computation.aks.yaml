@@ -26,3 +26,8 @@ requires:
 - atom: nt.computation.power
   capability: apply
   reason: Compute the powers of polynomials in the test with few multiplications.
+relations:
+- relation: contrasts-with
+  target: logic.complexity.miller-rabin
+  reason: That test uses random numbers and can miss a composite number with a small probability. This one always
+    decides correctly.

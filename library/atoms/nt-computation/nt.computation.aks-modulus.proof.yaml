@@ -21,7 +21,7 @@ body: |-
   *Step 3.* The exponents satisfy $e\bigl(k+\frac{L(L+1)}2\bigr)\le B-2$. The left side is $ek+\frac{e^5+e^3}2$, and the right side is $e^5+3$. For $e=1$ this says $3+1\le4$. For $e=2$ it says $12+20\le35$. For $e\ge3$ we have $e^2\le\frac{e^5}{27}$ and $e^3\le\frac{e^5}9$, so
   $$5e^2+\frac{e^5+e^3}2\le\Bigl(\frac5{27}+\frac12+\frac1{18}\Bigr)e^5<e^5.$$
 
-  *Step 4.* There is a suitable $r$ with $2\le r\le B$. Otherwise all of $1,\ldots,B$ divide the positive number $n^kQ$, and so does their least common multiple. By [[nt.computation.lcm]] this gives $n^kQ\ge2^{B-2}$. But the other steps give $n^kQ<2^{B-2}$. $\blacksquare$
+  *Step 4.* There is a suitable $r$ with $2\le r\le B$. Otherwise all of $1,\ldots,B$ divide the positive number $n^kQ$, and so does their least common multiple. By part (b) of [[nt.elementary-primes.chebyshev]] this gives $n^kQ\ge2^{B-2}$. But the other steps give $n^kQ<2^{B-2}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -31,7 +31,7 @@ requires:
 - atom: nt.computation.aks-modulus
   capability: read
   reason: Know what a suitable modulus is.
-- atom: nt.computation.lcm
+- atom: nt.elementary-primes.chebyshev
   capability: apply
   reason: Bound from below a number that all integers up to $e^5+5$ divide.
 parts:
@@ -72,5 +72,5 @@ lean:
   declaration: Arche.Lessons.Computation.AksModulus.aks_modulus
   scope: The full statement, with the order as the order of the class of n in Z/r and also in the form n^i not congruent
     to 1 for 1 <= i <= e^2. The proof uses the same number n^k Q, the same k (3, 6 or 5e) and the four steps of
-    the prose, with the lower bound for the least common multiple from LcmBound.lean. The remarks on the number
-    of binary digits and on n = 2 are not formalised.
+    the prose, with the lower bound for the least common multiple from the certificate of nt.elementary-primes.chebyshev.proof.
+    The remarks on the number of binary digits and on n = 2 are not formalised.

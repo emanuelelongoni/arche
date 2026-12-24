@@ -6,7 +6,6 @@ import Arche.Lessons.Computation.AksModulus
 import Arche.Lessons.Computation.Collision
 import Arche.Lessons.Computation.Cycle
 import Arche.Lessons.Computation.GiantSteps
-import Arche.Lessons.Computation.LcmBound
 import Arche.Lessons.Computation.Power
 import Arche.Lessons.Computation.Pratt
 import Arche.Lessons.Computation.PrattSize

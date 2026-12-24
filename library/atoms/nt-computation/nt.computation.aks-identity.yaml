@@ -19,6 +19,11 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.poly.quotients
-  capability: recognise
-  reason: Read an identity whose coefficients are residues modulo $n$.
+- atom: ring.poly.degree
+  capability: read
+  reason: Know when two polynomials over a ring are equal, here with residues modulo $n$ as coefficients.
+relations:
+- relation: contrasts-with
+  target: nt.modular.korselt
+  reason: The congruence $a^n\equiv a$ for all integers $a$ also holds for some composite $n$, and the identity
+    of polynomials does not.

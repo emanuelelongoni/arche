@@ -17,7 +17,7 @@ body: |-
 
   *What is true*
 
-  If both spaces have geodesics, the claim holds [[grp.hyperbolic.invariant]]. In $X$ there is no geodesic from $(-n,n)$ to $(n,n)$ for large $n$.
+  If both spaces have geodesics, the claim holds [[grp.hyperbolic.invariant]]. In $X$ there is no geodesic from $(-n,n)$ to $(n,n)$ if $n\ge1$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -33,3 +33,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/FalsePaths.lean
+  declaration: Arche.Lessons.HyperbolicGroups.FalsePaths.witness
+  scope: 'The refutation in full: the bent line with the distance of the plane, the bijection to the line with the
+    bounds 1 and √2, the line is 0-hyperbolic by the computation of its Gromov products, and the bent line is not
+    hyperbolic by the four points of the prose with ε = 2+√2-√10. The closing remark that no geodesic of the bent
+    line joins (-n,n) and (n,n) is proved for every real n ≥ 1; the true statement for spaces with geodesics is
+    the certified theorem of grp.hyperbolic.invariant.'

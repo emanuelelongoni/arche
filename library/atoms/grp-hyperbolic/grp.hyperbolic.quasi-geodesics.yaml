@@ -18,6 +18,8 @@ requires:
 - atom: grp.hyperbolic.space
   capability: read
   reason: Know hyperbolic spaces and geodesics.
-- atom: grp.hyperbolic.thin
-  capability: read
-  reason: It is the case of two sides of a triangle.
+relations:
+- relation: contrasts-with
+  target: grp.hyperbolic.thin
+  reason: Two sides of a triangle need not form a quasi-geodesic, and there the third side may stay away from the
+    corner between them.

@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The two statements of (a) hold. By [[geo.hyperbolic.geodesics]] $2\sinh^2\frac{d(z,w)}2=\cosh d(z,w)-1=\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$. We have
+  *Step 1.* The two statements of (a) hold, and $\kappa$ is a bijection onto the disc. By [[geo.hyperbolic.geodesics]] $2\sinh^2\frac{d(z,w)}2=\cosh d(z,w)-1=\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$. We have
   $$1-|u|^2=\frac{|z+i|^2-|z-i|^2}{|z+i|^2}=\frac{4\operatorname{Im}z}{|z+i|^2},\qquad|u-v|=\frac{2|z-w|}{|z+i||w+i|}.$$
-  So $\frac{|u-v|^2}{(1-|u|^2)(1-|v|^2)}=\frac{|z-w|^2}{4\operatorname{Im}z\operatorname{Im}w}$, and this is the first formula. For $w=i$ it gives $\sinh^2\frac{d(z,i)}2=\frac{|u|^2}{1-|u|^2}$, and so $e^{d(z,i)}=\frac{1+|u|}{1-|u|}$. From $4\sinh^2\frac d2=e^d-2+e^{-d}$ we get $4\sinh^2\frac d2\le e^d\le4\sinh^2\frac d2+2$ for $d\ge0$. Now $e^{-2(z|w)_i}=e^{d(z,w)}\frac{(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}$. So
+  So $\frac{|u-v|^2}{(1-|u|^2)(1-|v|^2)}=\frac{|z-w|^2}{4\operatorname{Im}z\operatorname{Im}w}$, and this is the first formula. The equation for $1-|u|^2$ shows $|u|<1$. Conversely if $|u|<1$, then $z=i\frac{1+u}{1-u}$ has the imaginary part $\frac{1-|u|^2}{|1-u|^2}>0$, and it is the only solution of $\kappa(z)=u$. For $w=i$ it gives $\sinh^2\frac{d(z,i)}2=\frac{|u|^2}{1-|u|^2}$, and so $e^{d(z,i)}=\frac{1+|u|}{1-|u|}$. From $4\sinh^2\frac d2=e^d-2+e^{-d}$ we get $4\sinh^2\frac d2\le e^d\le4\sinh^2\frac d2+2$ for $d\ge0$. Now $e^{-2(z|w)_i}=e^{d(z,w)}\frac{(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}$. So
   $$\frac{4|u-v|^2}{(1+|u|)^2(1+|v|)^2}\le e^{-2(z|w)_i}\le\frac{4|u-v|^2}{(1+|u|)^2(1+|v|)^2}+\frac{2(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}.$$
   As $1\le1+|u|\le2$ and the same holds for $v$, this gives the second statement.
 
@@ -42,7 +42,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The two statements of (a) hold.
+  output: The two statements of (a) hold, and $\kappa$ is a bijection onto the disc.
   title: The formula in the disc
 - id: s2
   output: $\mathbb H$ is a hyperbolic space.
@@ -61,3 +61,11 @@ hypotheses:
   - s1
   - s2
   note: By isometries the inequality for one base point gives the one for all.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Plane.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Plane.plane
+  scope: 'All parts, for the upper half-plane with the metric of Mathlib, which the lemma `metric` identifies with
+    the infimum of the lengths of paths of geo.hyperbolic.half-plane: κ is a bijection onto the open disc, the formula
+    and both bounds of (a), the inequality for four points with δ = log 12, and convergence to infinity (for every
+    base point) as convergence of κ(z_j) to a point of the circle, which gives a bijection from the boundary to
+    the circle. The three steps are those of the prose, with the same μ and the constants 1/2, 3, 2 and 12.'

@@ -53,3 +53,15 @@ hypotheses:
   - s2
   - s3
   note: Without them the condition on triangles may be empty.
+- hypothesis: $X$ is $\delta$-hyperbolic in (a), and triangles are $\eta$-thin in (b)
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Thin.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Thin.certificate
+  scope: Parts (a) and (b) with the constants 4δ+1 and 3η+2, for triangles whose sides are any geodesics with any
+    admissible parameters, in either direction. The three steps are those of the text; the place where the side
+    changes its neighbour comes from the two covering sets of parameters. Part (b) is stated for η ≥ 0 or a space
+    that is not empty (then η ≥ 0 follows), since for the empty space and negative η it would be false.

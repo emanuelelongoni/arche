@@ -65,3 +65,14 @@ hypotheses:
   used_in:
   - s1
   note: The group ℤ² with its usual generators has long loops all of whose short pieces are shortest.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Dehn.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Dehn.dehn
+  scope: All parts with K = 2⌊2δ⌋+2, for a finite generating family. (a) by the farthest point of the loop; (b)
+    the set R is finite, its normal closure in the free group on the family is the kernel, the presented group is
+    isomorphic to G, and a word of length n with the value e is a product of at most n conjugates of elements of
+    R. (c) "There is a program" is formalised as an explicit recursive function on words, `run`, which takes the
+    finite list of the pairs (u,v) as its input, replaces the first occurrence of some u by v as long as there is
+    one, and counts the replacements; it is proved that such a list exists, that the last word is empty exactly
+    if the value is e, and that there are at most n replacements. The function is computable in Lean by its definition;
+    no statement about Turing machines or recursive functions in the formal sense is made.

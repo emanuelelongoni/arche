@@ -72,3 +72,16 @@ hypotheses:
   used_in:
   - s1
   note: If $g$ and $h$ have a common power, no powers of them are a basis of a free group.
+- hypothesis: $G$ is hyperbolic, and $g$ and $h$ have infinite order
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/FreeSubgroups.lean
+  declaration: Arche.Lessons.HyperbolicGroups.FreeSubgroups.certificate
+  scope: Parts (a) and (b) for every group with a finite generating family whose word metric is δ-hyperbolic; a
+    basis of a free subgroup means that the homomorphism from the free group on two letters is injective. Step 1
+    is the counting argument of the text for exponents that are not negative, applied to g, h and their inverses;
+    step 2 has the two sets U and V and the number M = β+δ+1. The two-set form of ping-pong is derived from Mathlib's
+    lemma for free products, and the element of infinite order in (b) comes from ConeTypes.lean.

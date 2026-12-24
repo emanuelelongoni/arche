@@ -1,0 +1,50 @@
+id: ana.conservation.entropy
+kind: definition
+cluster: ana-conservation
+status: draft
+title: Entropy solutions
+gist: Among the weak solutions one selects those that satisfy an inequality for the distance to every constant.
+body: |-
+  (Kruzhkov) Let $f:\mathbb R\to\mathbb R$ be continuously differentiable and $u_0:\mathbb R\to\mathbb R$ bounded and measurable. For real $a,b$ let $\operatorname{sgn}(a)$ be $1$, $0$ or $-1$ for $a>0$, $a=0$, $a<0$, and
+  $$q(a,b)=\operatorname{sgn}(a-b)\,\bigl(f(a)-f(b)\bigr).$$
+  A bounded measurable $u:\mathbb R\times(0,\infty)\to\mathbb R$ is an *entropy solution* of $u_t+f(u)_x=0$ with the initial values $u_0$ if
+
+  (a) for every $k\in\mathbb R$ and every $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$ with $\varphi\ge0$
+  $$\int_0^\infty\int_{\mathbb R}\bigl(|u-k|\,\varphi_t+q(u,k)\,\varphi_x\bigr)\,dx\,dt\ge0,\quad\text{and}$$
+
+  (b) there is a set $N\subset(0,\infty)$ of measure $0$ such that $\int_{-R}^R|u(x,t)-u_0(x)|\,dx\to0$ for $t\to0$, $t\notin N$, for each $R>0$.
+
+  *An entropy solution is a weak solution*
+
+  Take $k\ge\sup u$. Then $|u-k|=k-u$ and $q(u,k)=f(k)-f(u)$. The constants contribute $0$, since the integrals of $\varphi_t$ and $\varphi_x$ are $0$. So (a) says $\int\int(u\varphi_t+f(u)\varphi_x)\le0$. With $k\le\inf u$ one gets $\ge0$. So the integral is $0$ for all $\varphi\ge0$. Every real test function $\varphi$ is a difference of two test functions $\ge0$, namely $\varphi+C\chi$ and $C\chi$, where $\chi\ge0$ is a test function that is $1$ on the support of $\varphi$ and $C$ is large. Together with (b) this gives the weak form by the remark on initial values in [[ana.conservation.weak]].
+
+  *The meaning*
+
+  If $\int|u-k|\,dx$ is finite, it may decrease in the course of time, but it is not created. For a continuously differentiable solution there is equality in (a).
+
+  The inequality also holds for limits of solutions with a small viscosity. For $\varepsilon>0$ let $u_\varepsilon$ be a smooth solution of $u_t+f(u)_x=\varepsilon u_{xx}$ for $t>0$. For $\varepsilon\to0$ let the $u_\varepsilon$ be bounded together on each compact subset of $\mathbb R\times(0,\infty)$ and converge to $u$ in $L^1$ on each of them. For a smooth convex function $\eta$ and $Q$ with $Q'=\eta'f'$ we have
+  $$\eta(u_\varepsilon)_t+Q(u_\varepsilon)_x=\varepsilon\,\eta(u_\varepsilon)_{xx}-\varepsilon\,\eta''(u_\varepsilon)\,(u_\varepsilon)_x^2.$$
+  The last term is $\le0$ and can be left out. Multiply by $\varphi\ge0$ and move the derivatives to $\varphi$. This gives $\int\int\bigl(\eta(u_\varepsilon)\varphi_t+Q(u_\varepsilon)\varphi_x\bigr)\ge-\varepsilon\int\int\eta(u_\varepsilon)\varphi_{xx}$, and the right side tends to $0$. So the left side with $u$ in place of $u_\varepsilon$ is $\ge0$. For $\eta(a)=\sqrt{(a-k)^2+\delta^2}$ and $\delta\to0$ this becomes (a). Which jumps are allowed is said by [[ana.conservation.entropy-jump]], and that there is at most one entropy solution by [[ana.conservation.kruzhkov]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.weak
+  capability: read
+  reason: Know weak solutions and why the initial values can be understood in the mean.
+- atom: ana.conservation.false-unique
+  capability: recognise
+  reason: See why a further condition is needed.
+relations:
+- relation: illuminates
+  target: ana.conservation.entropy-jump
+  reason: That statement says which jumps satisfy the inequality.
+- relation: illuminates
+  target: ana.conservation.kruzhkov
+  reason: That theorem says that the condition leaves at most one solution.
+parts:
+- id: an-entropy-solution-is-a-weak-solution
+  title: An entropy solution is a weak solution
+- id: the-meaning
+  title: The meaning

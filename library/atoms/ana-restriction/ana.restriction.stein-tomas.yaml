@@ -1,0 +1,43 @@
+id: ana.restriction.stein-tomas
+kind: statement
+cluster: ana-restriction
+status: draft
+title: The restriction theorem of Stein and Tomas for the circle
+gist: The Fourier transform of a function with a finite norm of exponent at most six fifths has well-defined values
+  on the unit circle, although the circle has measure zero.
+body: |-
+  Let $S=\{\omega\in\mathbb R^2:|\omega|=1\}$, and let $\sigma$ be the arc length on $S$. For $f\in\mathcal S(\mathbb R^2)$ let $\hat f(\xi)=\int f(x)e^{-2\pi ix\cdot\xi}\,dx$.
+
+  (a) For $1\le p\le\frac65$ there is a number $C$ with
+  $$\Bigl(\int_S|\hat f(\omega)|^2\,d\sigma(\omega)\Bigr)^{1/2}\le C\|f\|_p\qquad\text{for all }f\in\mathcal S(\mathbb R^2).$$
+
+  (b) There is a number $C$ such that for all $g\in L^2(\sigma)$ the function $Eg(x)=\int_Sg(\omega)e^{2\pi ix\cdot\omega}\,d\sigma(\omega)$ satisfies
+  $$\Bigl(\int_{\mathbb R^2}|Eg(x)|^6\,dx\Bigr)^{1/6}\le C\Bigl(\int_S|g|^2\,d\sigma\Bigr)^{1/2}.$$
+
+  *What (a) means*
+
+  The transform of a function in $L^p(\mathbb R^2)$ with $1<p\le2$ is defined only up to sets of measure $0$, and $S$ is such a set. By (a) the map $f\mapsto\hat f|_S$ extends from $\mathcal S(\mathbb R^2)$ to a continuous map $L^p(\mathbb R^2)\to L^2(\sigma)$ for $p\le\frac65$. So the values on $S$ have a meaning. For a straight segment instead of the circle this fails for every $p>1$: see [[ana.restriction.false-segment]]. The curvature of $S$ is what makes it work.
+
+  *Other dimensions*
+
+  For the unit sphere in $\mathbb R^n$ with $n\ge2$ the theorem holds with $p\le\frac{2(n+1)}{n+3}$. It is quoted here without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the Fourier transform in the plane.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know norms with exponent p.
+relations:
+- relation: contrasts-with
+  target: ana.restriction.false-segment
+  reason: Without curvature no exponent greater than one is possible.
+parts:
+- id: what-a-means
+  title: What (a) means
+- id: other-dimensions
+  title: Other dimensions

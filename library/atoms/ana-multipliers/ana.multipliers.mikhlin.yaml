@@ -1,0 +1,28 @@
+id: ana.multipliers.mikhlin
+kind: statement
+cluster: ana-multipliers
+status: draft
+title: The multiplier theorem of Mikhlin and Hörmander
+gist: Multiplying the frequencies by a function that is smooth at every scale is a bounded operation for all exponents
+  between one and infinity.
+body: |-
+  Let $n\ge1$, and let $k$ be an integer with $k>\frac n2$. Let $m:\mathbb R^n\setminus\{0\}\to\mathbb C$ have continuous partial derivatives up to the order $k$, and let $M\ge0$ be a number with
+  $$R^{2|\alpha|-n}\int_{R<|\xi|<2R}|\partial^\alpha m(\xi)|^2\,d\xi\le M^2\qquad\text{for all }R>0\text{ and }|\alpha|\le k.$$
+  Then $m$ is bounded. For $f\in\mathcal S(\mathbb R^n)$ let $T_mf\in L^2(\mathbb R^n)$ be the function whose Fourier transform is $m\hat f$. For $1<p<\infty$ there is a number $C$ that depends only on $n,k,p,M$ with
+  $$\|T_mf\|_p\le C\|f\|_p\qquad\text{for all }f\in\mathcal S(\mathbb R^n).$$
+
+  The condition of Mikhlin is simpler and stronger: if
+  $$|\partial^\alpha m(\xi)|\le M'|\xi|^{-|\alpha|}\qquad\text{for all }\xi\ne0\text{ and }|\alpha|\le k,$$
+  then the integral condition holds with an $M$ that depends only on $n,k,M'$, since the shell $R<|\xi|<2R$ has the measure $c_nR^n$. This covers every $m$ that is smooth away from $0$ and satisfies $m(t\xi)=m(\xi)$ for $t>0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the transform on square integrable functions.
+relations:
+- relation: illuminates
+  target: ana.sobolev.hilbert-transform
+  reason: Part (c) there is the case of a factor on the line that is constant on each half line.

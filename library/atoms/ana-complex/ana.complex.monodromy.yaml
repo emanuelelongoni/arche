@@ -1,0 +1,26 @@
+id: ana.complex.monodromy
+kind: statement
+cluster: ana-complex
+status: draft
+title: The monodromy theorem
+gist: Continuation along two paths gives the same function if one path can be deformed into the other and nothing
+  obstructs the continuation on the way.
+body: |-
+  (a) Let $f$ be holomorphic near $\gamma(0)$. Two continuations of $f$ along the same path $\gamma$ have the same result: they agree near $\gamma(1)$.
+
+  Let $U\subseteq\mathbb C$ be open, let $a\in U$, and let $f$ be holomorphic near $a$. Suppose that $f$ has an analytic continuation along every path in $U$ that begins at $a$.
+
+  (b) If two paths in $U$ from $a$ to $b$ are homotopic in $U$ with fixed ends, then the results of the continuation of $f$ along them agree near $b$.
+
+  (c) If $U$ is simply connected, there is exactly one holomorphic $F:U\to\mathbb C$ with $F=f$ near $a$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.continuation
+  capability: read
+  reason: Know what the continuation along a path and its result are.
+- atom: top.loops.group
+  capability: read
+  reason: Know homotopic paths and simply connected spaces.

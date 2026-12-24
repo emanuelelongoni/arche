@@ -1,0 +1,37 @@
+id: ana.complex.continuation
+kind: definition
+cluster: ana-complex
+status: draft
+title: Analytic continuation along a path
+gist: A function is carried along a path by a chain of discs on which neighbouring functions agree.
+body: |-
+  Let $\gamma:[0,1]\to\mathbb C$ be a path, which means a continuous map, and let $f$ be holomorphic on an open disc with the centre $\gamma(0)$.
+
+  An *analytic continuation* of $f$ along $\gamma$ assigns to each $t\in[0,1]$ an open disc $D_t$ with the centre $\gamma(t)$ and a holomorphic function $f_t:D_t\to\mathbb C$ such that
+
+  - $f_0=f$ near $\gamma(0)$, and
+  - for each $t$ there is $\delta>0$ such that for all $s\in[0,1]$ with $|s-t|<\delta$ we have $\gamma(s)\in D_t$, and $f_s=f_t$ near $\gamma(s)$.
+
+  Here "near $c$" means on some disc with the centre $c$. By [[ana.complex.identity]] the second condition says that $f_s=f_t$ on all of $D_s\cap D_t$, since this set is convex and so connected.
+
+  The *result* of the continuation is the function $f_1$ near the end $\gamma(1)$. The size of the discs does not matter. Smaller discs with the same functions give a continuation too, if they do not shrink to nothing near any $t$.
+
+  *Two examples*
+
+  If $F$ is holomorphic on an open set $U$ that contains the path, then $F$ on discs in $U$ is a continuation of $F$ along $\gamma$. So continuation asks nothing new inside a region where the function is already known.
+
+  Let $f(z)=\sum_{k\ge0}z^k$ for $|z|<1$. It agrees with $\frac1{1-z}$. So it can be continued along every path that begins at $0$ and avoids $1$, for example along paths to $2$, where the series diverges. Along the segment from $0$ to $1$ there is no continuation, because $f(x)$ is not bounded for $x\to1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.identity
+  capability: read
+  reason: See why an agreement near one point is an agreement on a whole disc.
+- atom: top.loops.group
+  capability: read
+  reason: Know paths and homotopies with fixed ends.
+parts:
+- id: two-examples
+  title: Two examples

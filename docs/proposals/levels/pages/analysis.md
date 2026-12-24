@@ -24,7 +24,7 @@ The source.
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [Which tests decide?](#series)
 3. **What does a power series do at its border?** 5 atoms.
 4. **What is $e$?** 4 atoms.
-   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
+   - *Needs, traced:* [What is missing between the fractions, and how is it added?](logic.md#numbers)
 5. **How far can a divergent series be summed?** *(tangent)* 7 atoms.
    - *Needs, traced:* [Can polynomials imitate every function?](#function-limits)
 
@@ -145,7 +145,7 @@ The second channel.
 1. **Why are area and slope inverse to each other?** 6 atoms.
    - *Needs, traced:* [What does a closed interval give?](#continuity)
 2. **What can be calculated?** 4 atoms.
-   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [What are the rules?](#derivative-first) · [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions, and how is it added?](logic.md#numbers) · [Why are area and slope inverse to each other?](#riemann-integral)
 3. **How is a sum compared with an integral?** 5 atoms.
    - *Needs, traced:* [What can be calculated?](#riemann-integral)
 

@@ -13,7 +13,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $n\ge8$ is payable. We have $8=3+5$, $9=3\cdot3$ and $10=5\cdot2$. Let $n\ge11$ and suppose that every number $m$ with $8\le m<n$ is payable. Then $n-3\ge8$, so $n-3=3a+5b$, and $n=3(a+1)+5b$. By strong induction the claim holds for every $n\ge8$.
+  *Step 1.* Every $n\ge8$ is payable. We have $8=3+5$, $9=3\cdot3$ and $10=5\cdot2$. Let $n\ge11$ and suppose that every number $m$ with $8\le m<n$ is payable. Then $n-3\ge8$, so $n-3=3a+5b$, and $n=3(a+1)+5b$. By strong induction, applied to the property "$n<8$, or $n$ is payable", the claim holds for every $n\ge8$.
 
   *Step 2.* Among the numbers below $8$ exactly $1$, $2$, $4$ and $7$ are not payable. The numbers $0$, $3$, $5=5\cdot1$ and $6=3\cdot2$ are payable. If $n=3a+5b\le7$, then $b\le1$. For $b=0$ the number is a multiple of $3$, and for $b=1$ it is $5$, since $5+3>7$. So $1$, $2$, $4$ and $7$ do not occur.
 
@@ -35,10 +35,10 @@ parts:
 steps:
 - id: s1
   output: Every $n\ge8$ is payable.
-  title: From eight on ;
+  title: From eight on
 - id: s2
   output: Among the numbers below $8$ exactly $1$, $2$, $4$ and $7$ are not payable.
-  title: Below eight ;
+  title: Below eight
 - id: s3
   output: The argument in (c) says nothing for $n=8,9,10$.
   title: The gap
@@ -49,3 +49,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Least.lean
+  declaration: Arche.Lessons.First.W1Numbers.Least.stamps_solution
+  scope: 'Parts (a), (b) and (c), by the certified strong induction and the three cases of the text. For (c): the
+    assumption covers n-3 except for n = 8, 9, 10, the step is right from 11 on, and the same step with 7 in place
+    of 8 is right from 10 on although 7 is not payable. Nothing is left out.'

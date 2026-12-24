@@ -26,7 +26,7 @@ requires:
 steps:
 - id: s1
   output: Statement (b) holds.
-  title: Strong induction ;
+  title: Strong induction
 - id: s2
   output: Statement (a) holds.
   title: Least elements
@@ -44,3 +44,9 @@ hypotheses:
 - hypothesis: in (a), the set is not empty
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Least.lean
+  declaration: Arche.Lessons.First.W1Numbers.Least.least_proof
+  scope: 'Parts (a), (b) and (c) for sets, properties and sequences of natural numbers. The route is that of the
+    prose: ordinary induction gives strong induction, this gives least elements, and these exclude endless descent.
+    Nothing is left out.'

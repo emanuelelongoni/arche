@@ -22,7 +22,7 @@ requires:
 steps:
 - id: s1
   output: The set $N$ contains $e$, and $t(x)\in N$ for every $x\in N$.
-  title: The part is closed ;
+  title: The part is closed
 - id: s2
   output: Zero is not a successor, and elements with the same successor are equal.
   title: Three and four
@@ -40,3 +40,10 @@ hypotheses:
 - hypothesis: $e$ is not a value of $t$
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.exists_numbers
+  scope: 'The whole statement: the intersection N of all closed subsets contains e, t maps N to itself, and N with
+    e and the restricted map satisfies the postulates, with the three steps of the prose. The companion numbers_of_infinite
+    draws the conclusion for a set with an injective map to itself that is not surjective. The remark that the axiom
+    of infinity cannot be proved from finite sets is not formalised.'

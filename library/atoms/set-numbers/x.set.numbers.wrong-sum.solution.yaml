@@ -33,13 +33,13 @@ parts:
 steps:
 - id: s1
   output: The class of $(a,b)\oplus(c,d)$ depends on the pairs and not only on their classes.
-  title: It depends on the fraction ;
+  title: It depends on the fraction
 - id: s2
   output: If $\frac ab<\frac cd$, then $\frac ab<\frac{a+c}{b+d}<\frac cd$.
-  title: Between the two ;
+  title: Between the two
 - id: s3
   output: Every $z$ with $x<z<y$ occurs.
-  title: Every number between ;
+  title: Every number between
 hypotheses:
 - hypothesis: the denominators are positive
   used_in:
@@ -49,3 +49,8 @@ hypotheses:
 - hypothesis: $x<z<y$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Rationals.lean
+  declaration: Arche.Lessons.First.W1Numbers.Rationals.wrong_sum_solution
+  scope: Parts (a), (b) and (c), with the numbers and the weights v/u = (z-x)/(y-z) of the text. The rational numbers
+    here are Lean's own, not the classes built for set.numbers.rationals-work. Nothing is left out.

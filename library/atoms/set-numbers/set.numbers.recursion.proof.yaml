@@ -39,7 +39,7 @@ steps:
 - id: s1
   output: There is a smallest set $R\subseteq N\times Y$ that contains $(0,c)$ and contains with each pair $(n,y)$
     also the pair $(s(n),g(n,y))$.
-  title: The forced pairs ;
+  title: The forced pairs
 - id: s2
   output: For every $n\in N$ there is at least one $y$ with $(n,y)\in R$.
   title: Every number has a value
@@ -50,6 +50,7 @@ steps:
   title: No number has two
   after:
   - s1
+  - s2
 - id: s4
   output: There is a map $r$ with the two equations.
   title: The map
@@ -58,7 +59,7 @@ steps:
   - s3
 - id: s5
   output: There is only one such map.
-  title: No other map ;
+  title: No other map
 hypotheses:
 - hypothesis: $0$ is not a successor
   used_in:
@@ -71,3 +72,10 @@ hypotheses:
   - s2
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.recursion
+  scope: 'The whole statement, for an arbitrary type N with 0 and s that satisfies the postulates (induction for
+    subsets) and for arbitrary Y, c and g : N × Y → Y. The proof does not use Lean''s recursor: as in the prose,
+    R is the intersection of all closed sets of pairs, and a second value is excluded by removing a pair from R.
+    The example with the product 1·2⋯n is the companion product_example, for Lean''s natural numbers.'

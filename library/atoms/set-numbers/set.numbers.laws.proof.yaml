@@ -33,10 +33,10 @@ requires:
 steps:
 - id: s1
   output: $(k+m)+n=k+(m+n)$ for all $k,m,n$.
-  title: Brackets in a sum ;
+  title: Brackets in a sum
 - id: s2
   output: $m+n=n+m$ for all $m,n$.
-  title: Order in a sum ;
+  title: Order in a sum
 - id: s3
   output: If $m+k=n+k$, then $m=n$, and if $m+n=0$, then $m=n=0$.
   title: Cancelling
@@ -71,6 +71,7 @@ hypotheses:
 - hypothesis: $0$ is not a successor
   used_in:
   - s3
+  - s7
 - hypothesis: numbers with the same successor are equal
   used_in:
   - s3
@@ -82,3 +83,10 @@ hypotheses:
   - s4
   - s5
   - s6
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Laws.lean
+  declaration: Arche.Lessons.First.W1Numbers.Laws.laws
+  scope: All parts (a) to (d), for an arbitrary type with the postulates and any two operations that satisfy the
+    four defining equations; 1 is s(0), m ≤ n means that m + k = n for some k, and m < n means m ≤ n and m ≠ n.
+    The companion sum_and_product shows by the certified recursion theorem that exactly one such pair of operations
+    exists on every system. The lemmas follow the seven steps of the prose and use no arithmetic of Lean.

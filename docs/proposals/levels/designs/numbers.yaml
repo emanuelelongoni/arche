@@ -4,7 +4,8 @@ answer: >-
   From counting. A first element, a next one for each, and no way back: this describes the natural numbers completely,
   and sums, products and order are defined from it. Integers are differences, written as pairs of natural numbers, and
   rational numbers are quotients, written as pairs of integers. In both cases pairs with the same value are declared
-  equal. A real number is a sequence of fractions whose members come together. Each step repairs something that could
+  equal. A real number is what a sequence of fractions approaches when its members come together, and sequences that
+  approach the same are declared equal. Each step repairs something that could
   not be done before, and the last one closes the gaps in the line.
 belongs: >-
   A reading belongs if it makes a number system or shows what a proof by induction may do. What the integers have to
@@ -16,7 +17,8 @@ readings:
     answer: >-
       A first element, a successor for each element, no return and nothing left over. These few postulates fix the
       natural numbers up to the names of the elements. They also allow to define a sequence by its first value and a
-      rule for the next, which is less obvious than it looks: on a circle, induction holds and such definitions fail.
+      rule for the next. This is less obvious than it looks: on a circle, induction holds and such a definition can
+      contradict itself.
     opening: >-
       Put $1\cdot2\cdot3\cdots n$ into words without the three dots. You will say "multiply on, one number after the
       other". Is this a definition, and for which $n$ have you finished?
@@ -72,7 +74,7 @@ readings:
         The laws of brackets and of the element that changes nothing are kept when numbers are replaced by other things
         that can be combined.
     note: >-
-      Do not go through all laws at the same pace. Prove the two for sums in full, with a picture of two rows of
+      The sign $\cdot$ is left out where nothing can be mistaken. Do not go through all laws at the same pace. Prove the two for sums in full, with a picture of two rows of
       points for each, then the distributive law with a rectangle, and give the rest as a list with the number on
       which one inducts. The gain is not certainty about $2 + 2 = 4$. It is that all rules come from two lines, and
       that one sees which rules do not. Let the reader prove $k^{m+n} = k^m k^n$. In the false claim the replacement
@@ -82,9 +84,9 @@ readings:
     question: What can a proof by induction use?
     role: spine
     answer: >-
-      Everything that has been proved for smaller numbers. This stronger form follows from the ordinary one, and it
-      says the same as two other facts: every nonempty set of natural numbers has a least element, and nobody can go
-      down for ever. Whatever form is used, the step must be right for every number, the small ones too.
+      Everything that has been proved for smaller numbers. This stronger form follows from the ordinary one, and two
+      other facts follow from it: every nonempty set of natural numbers has a least element, and nobody can go down
+      for ever. Whatever form is used, the step must be right for every number, the small ones too.
     opening: >-
       Take any two people: they have the same birthday. Proof: one person alone has the same birthday as himself or
       herself. If it is true for groups of $n$, take a group of $n + 1$. The first $n$ agree, the last $n$ agree, and
@@ -108,7 +110,7 @@ readings:
       The problem `x.set.numbers.stamps` carries the reading: do the first part together with the statement on strong
       induction, and let the reader find what is missing in part (c). Show each of the three forms on one example, that
       every number greater than $1$ is divisible by a prime. The false claim in the text is about numbers, and the
-      birthdays are the same argument. It breaks at the step from one to two, where nobody is in the middle.
+      birthdays are the same argument. Return to the birthdays when the mistake is found. It breaks at the step from one to two, where nobody is in the middle.
 
   - id: pairs-as-numbers
     question: What is a negative number, and what is a fraction?
@@ -146,43 +148,75 @@ readings:
       That zero may be a denominator is refuted where the proof of transitivity cancels the middle denominator.
 
   - id: filling-the-gaps
-    question: Where do the real numbers come from?
+    question: What is missing between the fractions, and how is it added?
     role: spine
     answer: >-
-      From sequences of fractions whose members come arbitrarily close to each other. Some of them approach a fraction,
-      and some approach a gap. If every such sequence is declared to be a number, and sequences that come together the
-      same number, then the gaps are filled and no new ones appear. The result is an ordered field in which every
-      bounded nonempty set has a least upper bound, and there is only one.
+      Some sequences of fractions come closer and closer together and approach no fraction. If every such sequence is
+      declared to be a number, and sequences that approach each other the same number, then the gaps are filled and
+      no new ones appear. The result is an ordered field in which every nonempty set with an upper bound has a least
+      one.
     opening: >-
       Is $0.999\ldots$ equal to $1$, or a little less? Most people have an opinion. Before one can decide, one has to
       say what the three dots stand for, and that means to say what a real number is.
     able:
       - show that a set of rational numbers has no least upper bound among the rational numbers
       - decide whether two sequences of fractions define the same real number
-      - say which properties of the real numbers may be used without knowing how they were made
-      - find the numbers with two decimal expansions
+      - calculate with real numbers through sequences, and say why one may divide
     needs:
       numbers/pairs-as-numbers: The members of the sequences are rational numbers, and the laws of an ordered field are the same.
       maps/forget: A real number is a class.
       numbers/least: The nearest fraction with a given denominator is found by a least element.
-    atoms: [nt.approx.root-two, set.numbers.reals-work, ana.line.equivalent-forms, ana.line.unique]
+    atoms: [nt.approx.root-two, ana.line.monotone, ana.line.equivalent-forms, set.numbers.reals-work]
     shows:
       terms: [ana.line.supremum, set.numbers.reals]
-      proofs: [nt.approx.root-two.proof, set.numbers.reals-work.proof, ana.line.equivalent-forms.proof, ana.line.unique.proof]
+      proofs: [nt.approx.root-two.proof-by-parity, ana.line.monotone.proof, ana.line.equivalent-forms.proof, set.numbers.reals-work.proof]
       refutes: [ana.line.false-rational-supremum, set.numbers.false-nines]
     leads:
       contraction/why-has-contraction-fixed-point: >-
         The same completion works for any set with a distance, and in a complete space one can find solutions as limits.
-      compactness/what-compactness-what-build: >-
-        There are ordered fields with numbers larger than all natural numbers. They satisfy the laws of calculation and
-        have gaps of another kind.
     note: >-
-      Begin with $\sqrt2$, which is approached by fractions and is none. Say what a least upper bound is for: it turns
-      "approached from below" into a number. Then the construction. The main points of its proof are two. A Cauchy
-      sequence that is not a null sequence stays away from zero, so one can divide. And a sequence of real numbers can
-      be followed by a sequence of fractions, so the process need not be repeated. Another way to make the real numbers
-      is to take the sets of fractions below them, called cuts. Say this in two sentences, and that by the uniqueness
-      theorem it gives the same. The proof that four descriptions of completeness agree is long. Show the part from (d)
-      to (a), which halves an interval again and again, and leave the rest to the inquiry on the line. Problem to use:
-      `x.set.numbers.two-decimals`. The argument for $0.999\ldots < 1$ breaks where it passes from all members to the
-      limit.
+      The order of the page: $\sqrt2$, which is approached by fractions and is none; the set of fractions without a
+      least upper bound, and what a least upper bound is for, namely to turn "approached from below" into a number;
+      the construction; the answer to the opening; and only then the proofs. Speak of an ordered field first and of
+      the real numbers when they have been made. The proof has two main points. A Cauchy sequence that is not a null
+      sequence stays away from zero, so one can divide. And a sequence of real numbers can be followed by a sequence
+      of fractions, so the process need not be repeated. That four descriptions of completeness agree has a long
+      proof. The construction needs the part from (d) to (a), which halves an interval again and again. Show it, and
+      put the rest at the end. An interval is closed if its ends belong to it, and intervals are nested if each lies
+      in the one before. The argument for $0.999\ldots < 1$ breaks where it passes from all members to the limit.
+
+  - id: only-one-line
+    question: What must one remember about the real numbers?
+    role: spine
+    answer: >-
+      Only that they are an ordered field in which every nonempty set with an upper bound has a least one. From this
+      follow the square roots, the fact that no number is larger than all natural numbers, and the decimals. And two
+      systems with this property differ only in the names of their elements. So one may forget how they were made.
+    opening: >-
+      One book makes the real numbers from sequences of fractions, another cuts the line of fractions into two parts,
+      a third writes infinite decimals. Do the three books speak of the same numbers? How could one ever check?
+    able:
+      - prove that a number exists by describing the set of numbers below it
+      - say which properties of the real numbers may be used without knowing how they were made
+      - find the numbers with two decimal expansions
+    needs:
+      numbers/filling-the-gaps: There is a complete ordered field.
+      numbers/pairs-as-numbers: Every ordered field contains the rational numbers.
+    helps:
+      numbers/counting-on: There the same was shown for the natural numbers.
+    atoms: [ana.line.archimedean, ana.line.square-root, ana.line.unique]
+    shows:
+      proofs: [ana.line.archimedean.proof, ana.line.square-root.proof, ana.line.unique.proof]
+    leads:
+      line-gaps/what-missing-between-fractions: What else follows from the absence of gaps, for intervals, sequences and coverings.
+      compactness/what-compactness-what-build: >-
+        There are ordered fields with numbers larger than all natural numbers. They satisfy the laws of calculation,
+        and some bounded sets in them have no least upper bound.
+    note: >-
+      Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the
+      numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the
+      picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is
+      known from the fractions below it. Square roots are needed at its end, to see that a map that respects sums and
+      products also respects the order, since the positive numbers are the squares of the others. This is an idea that
+      returns: what looks like an additional structure may be hidden in the calculation. Problem to use:
+      `x.set.numbers.two-decimals`.

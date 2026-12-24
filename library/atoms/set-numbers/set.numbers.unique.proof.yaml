@@ -21,7 +21,7 @@ steps:
 - id: s1
   output: There is exactly one map $\varphi:N\to M$ with the two equations, and exactly one map $\psi:M\to N$ with
     $\psi(e)=0$ and $\psi(t(m))=s(\psi(m))$.
-  title: The two maps ;
+  title: The two maps
 - id: s2
   output: The maps $\varphi$ and $\psi$ are inverse to each other.
   title: There and back
@@ -32,3 +32,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Numbers/Recursion.lean
+  declaration: Arche.Lessons.First.W1Numbers.Recursion.unique_system
+  scope: 'The whole statement for two arbitrary systems with the postulates: there is exactly one map that respects
+    zero and successor, and it is bijective. Both maps come from the certified recursion theorem, and its uniqueness
+    shows that they are inverse to each other, as in the prose. The remark that a statement about zero and successor
+    is true in both systems or in none is not formalised.'

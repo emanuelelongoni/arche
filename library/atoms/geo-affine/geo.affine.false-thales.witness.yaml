@@ -3,7 +3,7 @@ kind: witness
 cluster: geo-affine
 status: draft
 title: Two rulers with different units
-gist: The same ratio occurs on two lines whose units have nothing to do with each other.
+gist: The same ratio occurs on two lines, but the step on the second line is twice the step on the first.
 body: |-
   Let
   $$A=(0,0),\quad B=(1,0),\quad C=(2,0),\qquad A'=(0,1),\quad B'=(2,1),\quad C'=(4,1).$$
@@ -11,7 +11,9 @@ body: |-
 
   *What is true*
 
-  If two of the three lines are parallel, so is the third. Let $t$ be the common ratio, so that $C=(1-t)A+tB$ and $C'=(1-t)A'+tB'$. Then $C'-C=(1-t)(A'-A)+t(B'-B)$. If $A'-A$ and $B'-B$ have the same direction, $C'-C$ has it too. In [[geo.affine.thales]] (b) the third line has shrunk to the point $O$, which belongs to every direction.
+  If two of the three lines are parallel, so is the third. Suppose that $AA'$ and $BB'$ are parallel. Let $t$ be the common ratio, so that $C=(1-t)A+tB$ and $C'=(1-t)A'+tB'$. Then $C'-C=(1-t)(A'-A)+t(B'-B)$. Since $A'-A$ and $B'-B$ are multiples of one vector, $C'-C$ is a multiple of it too. The other two cases follow from the same formula, because $t\ne0$ and $1-t\ne0$.
+
+  In [[geo.affine.thales]] (b) one has $C=C'=O$. Then the left side is $0$, and the formula makes $A'-A$ and $B'-B$ multiples of each other.
 source:
   path: docs/commissions/first-words/README.md
   original: true

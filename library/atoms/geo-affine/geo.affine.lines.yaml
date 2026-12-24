@@ -3,13 +3,14 @@ kind: statement
 cluster: geo-affine
 status: draft
 title: The fundamental theorem of affine geometry
-gist: A bijection that sends lines to lines is affine up to an automorphism of the numbers.
+gist: In dimension at least two, over a field with more than two elements, a bijection that sends lines to lines
+  is affine up to an isomorphism of the fields.
 body: |-
   Let $X$ and $Y$ be affine spaces over the fields $K$ and $K'$, with the directions $V$ and $V'$. Suppose that $\dim V\ge2$ and that $K$ has more than two elements.
 
   (a) Let $f:X\to Y$ be a bijection such that the image of every line of $X$ is a line of $Y$. Then there are an isomorphism of fields $\sigma:K\to K'$ and a map $g:V\to V'$ with
   $$f(P+v)=f(P)+g(v),\qquad g(v+w)=g(v)+g(w),\qquad g(\lambda v)=\sigma(\lambda)g(v)$$
-  for all $P\in X$, $v,w\in V$ and $\lambda\in K$.
+  for all $P\in X$, $v,w\in V$ and $\lambda\in K$. Here an isomorphism of fields is a bijection with $\sigma(\lambda+\mu)=\sigma(\lambda)+\sigma(\mu)$ and $\sigma(\lambda\mu)=\sigma(\lambda)\sigma(\mu)$. If $K=K'$, it is called an automorphism of $K$.
 
   (b) Conversely, every bijection $f$ for which there are such $\sigma$ and $g$ sends lines to lines.
 

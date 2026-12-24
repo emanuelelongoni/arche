@@ -1,8 +1,8 @@
 title: Points without an origin
 question: What is geometry before anyone has chosen an origin?
 answer: >-
-  The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. Nothing else can be formed
-  from points alone, and this is enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as
+  The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. No other sum of multiples of points
+  has a meaning, and these are enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as
   coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
 belongs: >-
   A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be
@@ -39,12 +39,12 @@ readings:
     question: When do two flat pieces of a space meet?
     role: spine
     answer: >-
-      A flat is one point moved along a subspace. Two flats meet when the shift from one to the other can be made of a shift inside the first and a shift
-      inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being
+      A flat is one point moved along a subspace. Two flats meet when the shift from a point of the first to a point of the second, whichever points one takes, can be made of a shift
+      inside the first and a shift inside the second. If the two directions together fill the space, this is always so. If not, the flats may miss each other without being
       parallel. And every flat of $K^n$ is the set of solutions of linear equations, one for each dimension that is lost.
     opening: >-
       Two different planes in space that have one point in common have a whole line in common. Can two planes ever have exactly one common point? In space
-      they cannot. In four dimensions they usually do.
+      they cannot. In four dimensions they can.
     able:
       - find the direction of a flat, and see whether two flats meet and in what
       - compute the dimension of the smallest flat around two others, whether they meet or not
@@ -66,18 +66,19 @@ readings:
     note: >-
       Picture: a line and a plane in space, and two skew lines drawn at two heights. For the argument that is refuted: in the plane "no common point" gives "parallel"
       because the two directions would fill the plane; the witness shows the place where this fails. Tools from elsewhere: subspaces, their sum, dimension, rank and nullity.
-      Say that the field with two elements needs averages of three points, and do not dwell on it. Problem: x.geo.affine.planes-in-four.
+      Say that the field with two elements needs averages of three points, and do not dwell on it. The first part of geo.affine.flat-averages is a solved problem
+      of the first reading: recall it, and spend the time on the test by lines. Problem: x.geo.affine.planes-in-four.
 
   - id: three-points
     question: How much of a map must one know to know all of it?
     role: spine
     answer: >-
       In the plane, the images of three points that are not on one line. They may be chosen freely, because every point has exactly one name made of three
-      weights, and the map must send it to the point with the same name. So exactly one invertible map leads from any triangle to any other: the triangles are a torsor
-      under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
+      weights, and the map must send it to the point with the same name. So exactly one invertible affine map sends the corners of one triangle, in a given order, to those of
+      another: the triangles with ordered corners are a torsor under the affine group. After a point has been chosen, but not before, such a map splits into a linear map and a shift.
     opening: >-
-      A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room. On the plan the same corners are marked. Where on the plan is
-      the spot on the photograph?
+      A photograph of a flat floor, taken from far above and at an angle, shows three corners of a room and a coin that lies on the floor. On the plan the three corners are
+      marked, and the coin is not. Can you mark it?
     able:
       - find the barycentric coordinates of a point, and the image of a point from them
       - write down the affine map with three given images
@@ -85,8 +86,7 @@ readings:
       - find the fixed points of an affine map, or show that there are none
     needs:
       affine/averages-need-no-origin: Affine maps respect averages.
-    helps:
-      affine/flats: The points at which one coordinate is 0 form a hyperplane.
+      affine/flats: The points at which one coordinate is 0, and the fixed points of a map, form flats.
     atoms: [geo.affine.coordinates, geo.affine.determined, geo.affine.group, geo.affine.fixed]
     shows:
       terms: [geo.affine.independent, geo.affine.map, grp.actions.torsor]
@@ -98,8 +98,8 @@ readings:
       contraction/why-has-contraction-fixed-point: A fixed point found by repetition instead of by an equation.
     note: >-
       Picture: two triangles with the same net of parallels drawn into them, and one point marked in both. The torsor is met here for the second time in this inquiry: first
-      the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening assumes
-      that the camera is far away; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
+      the points under the shifts, now the frames under the affine group. Tools from elsewhere: bases, and a linear map given on a basis. The opening needs a sentence on why the photograph
+      respects averages: from far away the rays are nearly parallel, and a projection along parallels is an affine map; from near by the map is projective, and that is the subject of `projective`. Problem: x.geo.affine.midpoints.
 
   - id: ratios
     question: What can be measured without a ruler?
@@ -108,8 +108,8 @@ readings:
       Shifts in one direction can be compared, and shifts in different directions cannot. Parallel lines carry such a comparison from one line to
       another. This is the theorem of Thales, and its proof forgets everything that happens along the parallels.
     opening: >-
-      The shadow of a tree is five times as long as the shadow of a stick beside it. You know that the tree is five times as high, although nobody has said in what
-      unit, and although shadow and stick have different directions.
+      Is this street longer than that tower is high? Without a ruler, and without turning anything, the question has no answer. Is the tree five times as high as the stick? That
+      question has one, and the two shadows on the ground tell it.
     able:
       - say which ratios have a meaning in an affine space
       - prove the theorem of Thales by disregarding one direction
@@ -117,9 +117,9 @@ readings:
       - prove that points lie on one line with the help of homotheties
     needs:
       affine/averages-need-no-origin: Affine maps and their linear part.
+      affine/flats: Lines, directions and parallels.
     helps:
       affine/three-points: Fixed points of affine maps, used in the problem.
-      affine/flats: Parallel lines and directions.
     atoms: [geo.affine.thales]
     shows:
       terms: [geo.affine.ratio]
@@ -132,8 +132,8 @@ readings:
       projective/what-point-at-infinity: If the lines of light come from a lamp, ratios change, and a ratio of ratios is kept.
     note: >-
       Picture: three parallels across two lines, and beside it what is left when the direction of the parallels is forgotten, a single line with three points. "To disregard
-      a direction" is a quotient, met here in its simplest case; name it. The tempting converse breaks where one passes from "the same ratio" to "the same unit": two lines
-      have no common unit unless they meet or are joined by parallels. Problem: x.geo.affine.trapezium.
+      a direction" is a quotient, met here in its simplest case; name it. The tempting converse breaks where one passes from "the same ratio" to "the same unit": equal
+      ratios on two lines do not say that parallels carry the unit of one line to the unit of the other. Define a homothety here. For the opening, move the stick until the tips of the two shadows are one point. Problem: x.geo.affine.trapezium.
 
   - id: lines-that-meet
     question: When do three lines meet, and what if they are parallel?
@@ -181,12 +181,12 @@ readings:
     question: Must a map that keeps straight lines be linear?
     role: spine
     answer: >-
-      Up to a shift, yes, if the numbers allow it. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it
+      For a bijection in dimension at least 2 over a field with more than two elements: up to a shift and an automorphism of the numbers, yes. A bijection that sends lines to lines keeps parallels, so it keeps parallelograms, so it keeps sums. Then it
       treats the multiples of every vector by one and the same rule, and this rule is an automorphism of the field. The real numbers have no automorphism except the identity. The complex
       numbers have others, and conjugation keeps all complex lines.
     opening: >-
       Someone rearranges the points of the plane. No point is lost or used twice, and the points of every straight line form a straight line again. Nothing is said
-      about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree.
+      about distances, and not even that neighbouring points stay near each other. Yet the new places are given by two formulas of the first degree. Why?
     able:
       - prove that parallels go to parallels, and find where a third number is needed
       - get a sum from a parallelogram and an automorphism from the multiples of a vector
@@ -196,6 +196,7 @@ readings:
       affine/averages-need-no-origin: What an affine map is.
       affine/flats: Two lines of a plane without a common point are parallel.
     helps:
+      affine/three-points: Counting the affine maps of a plane with four points.
       affine/numbers-from-parallels: There the numbers are made from the lines, so that it is less surprising that the lines keep them.
     atoms: [geo.affine.lines]
     shows:
@@ -209,4 +210,4 @@ readings:
     note: >-
       Picture: the plane of two crossing lines, with a third point caught on a line through both; this is the step that needs a third number. Tools from elsewhere: what an
       automorphism of a field is, with conjugation as the example, and that between two real numbers lies a rational one. The proof is long. Divide it as the
-      atom does, and let the reader do the case of dependent vectors.
+      atom does, and let the reader do the case of dependent vectors. A second exercise: which bijections of a line keep its only line? This shows why the dimension must be at least 2.

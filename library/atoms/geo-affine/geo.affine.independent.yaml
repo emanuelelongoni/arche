@@ -3,7 +3,8 @@ kind: definition
 cluster: geo-affine
 status: draft
 title: Independent points and frames
-gist: Points are independent if none of them is an average of the others, and a frame is a largest set of such points.
+gist: Points are independent if none of them is an average of the others, and a frame is a list of as many independent
+  points as the space allows.
 body: |-
   *Independent points*
 
@@ -13,7 +14,7 @@ body: |-
 
   Here the second sum is a vector, since the numbers add up to $0$. Computed from the origin $P_0$ it is $\lambda_1(P_1-P_0)+\cdots+\lambda_m(P_m-P_0)$. The numbers $\lambda_1,\ldots,\lambda_m$ can be chosen freely, and $\lambda_0$ is then determined. So the two conditions say the same.
 
-  One point is always independent. Two points are independent if they are different, and three points if they do not lie on one line.
+  One point is always independent. Two points are independent if they are different, and three different points if they do not lie on one line.
 
   *Frames*
 

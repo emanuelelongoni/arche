@@ -47,7 +47,7 @@ A homomorphism from $C_2$ to a group is given by the image $x$ of the generator,
 
 ## Why the projections are enough
 
-The last sentence of the statement is worth a proof. Suppose that somebody shows us a group $P$ with two homomorphisms $q_1 : P \to G$ and $q_2 : P \to H$. We do not know what its elements are. We know only that for all $\alpha : K \to G$ and $\beta : K \to H$ there is exactly one homomorphism $\psi : K \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$. Then $P$ is the direct product.
+The last sentence of the statement is worth a proof. Suppose that somebody shows us a group $P$ with two homomorphisms $q_1 : P \to G$ and $q_2 : P \to H$. We do not know what its elements are. We know only that for all $\alpha : K \to G$ and $\beta : K \to H$ there is exactly one homomorphism $\psi : K \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$. Then $P$ is isomorphic to $G \times H$, and the isomorphism carries $q_1$ and $q_2$ to the projections.
 
 For we can use the property of each of the two groups on the other one.
 
@@ -89,7 +89,7 @@ The two agree because $\alpha(g')$ and $\beta(h)$ commute.
 If $K$ is abelian, the condition always holds. Then the product sends as freely as it receives.
 
 :::atom grp.products.eg-hom-counts-of-cyclic-products | Counting with cyclic groups
-There are $\gcd(m, k)$ homomorphisms from $C_m$ to $C_k$: the generator can go to any $x$ with $x^m = e$. So there are
+There are $\gcd(m, k)$ homomorphisms from $C_m$ to $C_k$: the generator can go to any $x$ with $x^m = e$. These $x$ have an order that divides $m$ and $k$, so they form the subgroup of $C_k$ with $\gcd(m, k)$ elements. So there are
 
 $$\gcd(m, k) \cdot \gcd(n, k)$$
 
@@ -99,7 +99,7 @@ homomorphisms from $C_m \times C_n$ to $C_k$. For instance there are $4 \cdot 2 
 :::atom grp.products.false-homs-out-are-pairs | Without the condition
 *"Any two homomorphisms $G \to K$ and $H \to K$ come from a homomorphism $G \times H \to K$."*
 
-This fails even for the group $C_2 \times C_2$. Send the generator of the first factor to $(1\,2)$ and that of the second to $(1\,3)$, in $S_3$. Then $(1, 1)$, an element of order two, would have to go to $(1\,2)(1\,3)$, which has order three.
+This fails even for the group $C_2 \times C_2$. Send the generator of the first factor to $(1\,2)$ and that of the second to $(1\,3)$, in $S_3$. Write the group with addition, so that these generators are $(1, 0)$ and $(0, 1)$. Their sum $(1, 1)$ has order two. But it would have to go to $(1\,2)(1\,3)$, which has order three.
 :::
 
 :::pause
@@ -129,7 +129,7 @@ For $(a, b)(g, h) = (g, h)(a, b)$ says that $ag = ga$ and $bh = hb$, and $g$ and
 
 ## Problems
 
-A group is *simple* if it has more than one element and no normal subgroup except $\lbrace e \rbrace$ and itself.
+A group is *simple* if it has more than one element and no normal subgroup except $\lbrace e \rbrace$ and itself. In $G \times 1$ and $1 \times H$ the $1$ stands for the subgroup $\lbrace e \rbrace$.
 
 ::problem x.grp.products.homs-and-automorphisms-of-products.02
 

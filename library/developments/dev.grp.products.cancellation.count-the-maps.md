@@ -113,9 +113,9 @@ So $K$ [swallows a factor $\mathbb{Z}$][^shift]. With $A = \mathbb{Z}$, $G = K$ 
   To make room for one more entry, move all the others by one place.
 
 :::pause
-Where does the proof stop? Look at the number of homomorphisms from $\mathbb{Z}$ to $K$.
+Where does the proof stop? Look first at $\hom(L, K)$ for a finite group $L$, and then at $L = \mathbb{Z}$.
 +++
-A homomorphism from $\mathbb{Z}$ to $K$ can send $1$ to any element of $K$. So there are infinitely many, and one cannot divide by an infinite number.
+In $K$ and in $\mathbb{Z}$ no element except the identity has finite order. So if $L$ is finite, there is only the trivial homomorphism into $K$, into $\mathbb{Z}$ and into the trivial group. The numbers are all $1$, and they do not see any difference. At the end the proof takes for $L$ the group itself, and this would have to be $\mathbb{Z}$. But a homomorphism from $\mathbb{Z}$ to $K$ can send $1$ to any element of $K$. So there are infinitely many, and one cannot divide by an infinite number.
 :::
 
 This group $K$ is large. Perhaps only such groups make trouble? The smallest infinite group that one can think of is $\mathbb{Z}$.
@@ -123,7 +123,7 @@ This group $K$ is large. Perhaps only such groups make trouble? The smallest inf
 :::atom grp.products.false-infinite-cyclic-is-cancellable | Not even $\mathbb{Z}$
 *"If $A \times \mathbb{Z} \cong B \times \mathbb{Z}$, then $A \cong B$."*
 
-For a number $k$ that is not divisible by $11$ let $G_k$ be the set of pairs $(x, j)$ with $x$ modulo $11$ and an integer $j$, with the multiplication
+For a number $k$ that is not divisible by $11$ let $G_k$ be the set of pairs $(x, j)$ with $x$ modulo $11$ and an integer $j$. For negative $j$ let $k^j$ be a power of the inverse of $k$ modulo $11$. The multiplication is
 
 $$(x, j)(x', j') = (x + k^jx',\ j + j') .$$
 
@@ -154,6 +154,8 @@ One further factor $\mathbb{Z}$ gives room for a change of coordinates that $\ma
 - To show that two groups are not isomorphic, find a description that every isomorphism must respect, such as the elements of finite order and how the others move them.
 
 ## Problems
+
+We write $V_4$ for $C_2 \times C_2$. An abelian group, written with addition, is the *internal direct product* of two subgroups $A$ and $G$ if $A + G$ is the whole group and $A \cap G = \lbrace 0 \rbrace$. Then it is isomorphic to $A \times G$, by $(a, g) \mapsto a + g$.
 
 ::problem x.grp.products.homs-and-automorphisms-of-products.17
 

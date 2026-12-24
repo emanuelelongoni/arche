@@ -30,6 +30,8 @@ If $\alpha$ is an automorphism of $G$ and $\beta$ one of $H$, then $(g, h) \maps
 The automorphisms $(g, h) \mapsto (\alpha(g), \beta(h))$ form a subgroup of $\operatorname{Aut}(G \times H)$ that is isomorphic to $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$. It consists of those automorphisms that carry $G$ into $G$ and $H$ into $H$.
 :::
 
+For let $\varphi$ carry $G$ into $G$ and $H$ into $H$. Then $\varphi(g, e) = (\alpha(g), e)$ and $\varphi(e, h) = (e, \beta(h))$ with homomorphisms $\alpha$ and $\beta$, and $\varphi(g, h) = (\alpha(g), \beta(h))$. As $\varphi$ is bijective, $\alpha$ and $\beta$ are bijective too.
+
 So whenever we can recognise the two factors inside the product without looking at the pairs, there are no other automorphisms.
 
 :::pause
@@ -43,7 +45,7 @@ Let $G$ and $H$ be finite groups whose orders have no common divisor except $1$.
 :::
 
 :::atom grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic | An equation for each factor
-Let $n = |G|$. For $(g, h)$ we have $(g, h)^n = (e, h^n)$. If this is the identity, the order of $h$ divides $n$ and $|H|$, so it is $1$. So $G$ consists of all $x$ with $x^n = e$, and every automorphism carries it to itself. The same holds for $H$, with $|H|$ in place of $n$.
+This is the argument with $4$ and $9$. For $n = |G|$, the group $G$ consists of all $x$ with $x^n = e$, and every automorphism carries it to itself. The same holds for $H$, with $|H|$ in place of $n$.
 :::
 
 For instance $C_2 \times C_3$ has $1 \cdot 2 = 2$ automorphisms. The group is cyclic with six elements, and they are $x \mapsto x$ and $x \mapsto -x$.
@@ -56,6 +58,8 @@ In $C_2 \times C_2$ there is the automorphism that keeps $a$ and sends $b$ to $a
 Let $f : H \to G$ be a homomorphism. When is $(g, h) \mapsto (g\,f(h), h)$ a homomorphism?
 +++
 The elements $(g, e)$ go to $(g, e)$, and the elements $(e, h)$ go to $(f(h), h)$. The images must commute: $(g, e)(f(h), h) = (f(h), h)(g, e)$ for all $g$ and $h$. So every $f(h)$ must commute with every $g$. In other words, $f$ must go into the centre of $G$.
+
+This is also enough. For then $gg'f(h)f(h') = g\,f(h) \cdot g'f(h')$.
 :::
 
 :::atom grp.products.central-automorphisms-of-product | A shear for each homomorphism into the centre
@@ -73,13 +77,13 @@ The centre of $S_3$ is trivial, so $C_2$ cannot push $S_3$. But the centre of $C
 
 $$\psi(g, c) = (g,\ c + \operatorname{sgn} g) ,$$
 
-where the sign is $0$ for even and $1$ for odd permutations. Together with the six automorphisms of $S_3$ one gets twelve automorphisms, and there are no others.
+where the sign is $0$ for even and $1$ for odd permutations. An automorphism of $S_3$ permutes the three transpositions, and these generate $S_3$. So there are at most six, and conjugations give six. With $\psi$ one gets twelve automorphisms, and there are no others.
 :::
 
 [^shear]: ![shear]
   The twelve elements of $S_3 \times C_2$, the even permutations at the left and the odd ones at the right. The shear exchanges the two rows at the odd ones. The dark elements form the factor $S_3$, the framed ones its image.
 
-Why are there no others? An automorphism carries the centre, which is the factor $C_2$, to itself. It carries the factor $S_3$ to a subgroup $T$ that is isomorphic to $S_3$ and meets the centre only in the identity. So $T$ contains for each $g$ exactly one $(g, f(g))$, and $f$ is a homomorphism from $S_3$ to $C_2$. There are only two, the trivial one and the sign. So $T$ is $S_3$, or $\psi$ carries it back to $S_3$.
+Why are there no others? An automorphism carries the centre, which is the factor $C_2$, to itself. It carries the factor $S_3$ to a subgroup $T$ that is isomorphic to $S_3$ and meets the centre only in the identity. So $T$ contains for each $g$ exactly one $(g, f(g))$, and $f$ is a homomorphism from $S_3$ to $C_2$. There are only two, the trivial one and the sign. So $T$ is $S_3$, or $\psi$ carries it back to $S_3$. In both cases six automorphisms are possible, those that come from $S_3$, with $\psi$ after them in the second case. This makes $6 + 6 = 12$.
 
 ## Exchanges
 
@@ -88,14 +92,14 @@ If $G = H$, one can also exchange the two entries. This needs no centre.
 :::atom grp.products.false-centreless-product-aut | If the centres are trivial
 *"If $G$ and $H$ have trivial centres, then $\operatorname{Aut}(G \times H) \cong \operatorname{Aut}(G) \times \operatorname{Aut}(H)$."*
 
-There are no shears then. But for $G = H = S_3$ there is the exchange $(g, h) \mapsto (h, g)$. The group $\operatorname{Aut}(S_3) \times \operatorname{Aut}(S_3)$ has $36$ elements, and $\operatorname{Aut}(S_3 \times S_3)$ has $72$.
+There are no shears then. But for $G = H = S_3$ there is the exchange $(g, h) \mapsto (h, g)$. The group $\operatorname{Aut}(S_3) \times \operatorname{Aut}(S_3)$ has $36$ elements, and $\operatorname{Aut}(S_3 \times S_3)$ has $72$, as a problem below shows.
 :::
 
 :::atom grp.products.aut-of-power | Several equal factors
 Let $G$ be a group that is not abelian and has no normal subgroup except $\lbrace e \rbrace$ and $G$. Then every automorphism of $G^n = G \times \cdots \times G$ permutes the $n$ entries and applies an automorphism of $G$ to each. If $G$ is finite, there are $|\operatorname{Aut}(G)|^n \cdot n!$ of them.
 :::
 
-For $n = 2$ one can see this quickly, if one knows the normal subgroups of $G \times G$. There are only four: the trivial one, the two factors, and the whole group. So an automorphism either keeps both factors or exchanges them.
+For $n = 2$ one can see this quickly, if one knows the normal subgroups of $G \times G$. There are only four: the trivial one, the two factors, and the whole group. So an automorphism either keeps both factors or exchanges them. For larger $n$ it is known that every normal subgroup of $G^n$ is the product of some of the factors. So the factors are the smallest normal subgroups except the trivial one, and an automorphism permutes them.
 
 ## Abelian factors: matrices
 
@@ -161,6 +165,8 @@ Conversely, if both conditions hold, only $(0, 0)$ goes to $(0, 0)$: let $(s, t)
 - For abelian groups, write a homomorphism as a matrix whose entries are homomorphisms. Then count the possible entries first, and ask afterwards which matrices can be inverted.
 
 ## Problems
+
+An *endomorphism* is a homomorphism from a group to itself. The map $(g, h) \mapsto (\alpha(g), \beta(h))$ is written $\alpha \times \beta$, and $G \times 1$, $1 \times H$ are the two factors. The projection to the first entry is $p_1$. For a matrix with the rows $(a, b)$ and $(c, d)$ the determinant is $ad - bc$.
 
 ::problem x.grp.products.homs-and-automorphisms-of-products.05
 

@@ -63,7 +63,7 @@ The second way has the advantage that $u$ and $v$ need to be found only once. Th
 Let $G_1, \ldots, G_r$ be finite groups. Their product is cyclic exactly when all of them are cyclic and no two of the orders have a common divisor except $1$.
 :::
 
-It is necessary to look at any two of the orders. That there is no divisor common to all is not enough.
+This follows by adding one factor after the other. If two of the orders have a common divisor, already the product of these two factors is not cyclic. It is necessary to look at any two of the orders. That there is no divisor common to all is not enough.
 
 :::pause
 Is $C_6 \times C_{10} \times C_{15}$ cyclic? No number except $1$ divides all of $6$, $10$ and $15$. What is the largest order of an element?
@@ -76,13 +76,13 @@ It is not cyclic, for $6$ and $10$ have the common divisor $2$. Every element is
 Read the theorem from right to left: a cyclic group whose order is $mn$, with $m$ and $n$ as above, is a product of two smaller ones. Where are they?
 
 :::atom grp.products.eg-cyclic-coprime-factors | The residues modulo $12$
-The multiples of $4$ form the subgroup $\lbrace 0, 4, 8 \rbrace$, and the multiples of $3$ the subgroup $\lbrace 0, 3, 6, 9 \rbrace$. They meet only in $0$, and together they give everything: every residue is $4a + 3b$ with exactly one $a$ from $0$ to $2$ and one $b$ from $0$ to $3$.
+The multiples of $4$ form the subgroup $\lbrace 0, 4, 8 \rbrace$, and the multiples of $3$ the subgroup $\lbrace 0, 3, 6, 9 \rbrace$. They meet only in $0$, and together they give everything: every residue is $4s + 3t$ with exactly one $s$ from $0$ to $2$ and one $t$ from $0$ to $3$.
 :::
 
 For one element this says the following. Let $a$ have order $12$. As $1 = 4 - 3$, we have $a = a^4 \cdot a^{-3}$. The first factor has order $3$, the second has order $4$, and the two commute.
 
 :::atom grp.products.cyclic-coprime-splitting | Splitting an element
-Let $a$ have order $d = d_1d_2 \cdots d_r$, where no two of the $d_i$ have a common divisor except $1$. Put $a_i = a^{d/d_i}$. Then $a_i$ has order $d_i$, and $\langle a \rangle$ is the direct product of its subgroups $\langle a_1 \rangle, \ldots, \langle a_r \rangle$.
+Let $a$ have order $d = d_1d_2 \cdots d_r$, where no two of the $d_i$ have a common divisor except $1$. Put $a_i = a^{d/d_i}$. Then $a_i$ has order $d_i$, and every element of $\langle a \rangle$ is in exactly one way a product $x_1x_2 \cdots x_r$ with $x_i$ in $\langle a_i \rangle$. So $\langle a \rangle \cong \langle a_1 \rangle \times \cdots \times \langle a_r \rangle$.
 :::
 
 :::atom grp.products.cyclic-coprime-splitting.proof-bezout-map | Write $1$ as a sum
@@ -104,7 +104,7 @@ Can one go on? The group $C_4$ is not a product of two smaller groups. These wou
 :::pause
 Why can $C_{p^k}$ never be split, if $p$ is a prime and $k \ge 1$?
 +++
-Let it be the product of two subgroups that are not $\lbrace e \rbrace$. Both have an order divisible by $p$, so both contain a subgroup with $p$ elements. But a cyclic group has only one such subgroup. So the two factors do not meet only in $e$.
+Suppose that it is isomorphic to $G \times H$, where both groups have more than one element. The elements $(g, e)$ and the elements $(e, h)$ form two subgroups that have only $(e, e)$ in common. Both have an order divisible by $p$, so both contain a subgroup with $p$ elements. But a cyclic group has only one such subgroup. So the two subgroups would have $p$ elements in common.
 :::
 
 ## Wheels that do not see everything
@@ -112,7 +112,7 @@ Let it be the product of two subgroups that are not $\lbrace e \rbrace$. Both ha
 Come back to the wheels with four and six teeth. Which twelve positions are seen? After $k$ steps the residues are $k$ modulo $4$ and $k$ modulo $6$. Both are [even or both are odd][^six].
 
 [^six]: ![six]
-  Wheels with four teeth (upwards) and six teeth (to the right). The dark positions are seen.
+  Wheels with six teeth (to the right) and four teeth (upwards). The dark positions are seen.
 
 :::atom grp.products.crt-general-gcd | Any two moduli
 Let $g = \gcd(m, n)$ and $l = \operatorname{lcm}(m, n)$.
@@ -154,4 +154,4 @@ Every group with four elements is abelian, but $C_2 \times C_2$ is not cyclic.
 
 ::problem x.grp.products.crt.01
 
-::problem x.grp.products.crt.20
+::problem x.grp.products.crt.18

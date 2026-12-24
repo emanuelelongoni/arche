@@ -13,6 +13,7 @@ import { inline, plainText } from "../../../lib/render";
 
 type Props = { params: Promise<{ id: string }> };
 
+export const dynamicParams = false;
 export const generateStaticParams = () => [...developments().keys(), ...gathered().keys()].map((id) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

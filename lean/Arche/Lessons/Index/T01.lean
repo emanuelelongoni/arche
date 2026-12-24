@@ -2,6 +2,7 @@ import Arche.Lessons.Cells.Extension
 import Arche.Lessons.Cells.Trefoil
 import Arche.Lessons.Cells.Whitehead
 import Arche.Lessons.CharacteristicClasses.Cohomology
+import Arche.Lessons.CharacteristicClasses.CohomologyFull
 import Arche.Lessons.CharacteristicClasses.LineClasses
 import Arche.Lessons.Coverings.Equivalence
 import Arche.Lessons.LieStructure.HighestWeight

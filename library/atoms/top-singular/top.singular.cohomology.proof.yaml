@@ -66,14 +66,17 @@ hypotheses:
   - s5
   note: It is needed for the product, because small simplices must be enough for $A\cup B$.
 lean:
-  path: lean/Arche/Lessons/CharacteristicClasses/Cohomology.lean
-  declaration: Arche.Lessons.CharacteristicClasses.Cohomology.certificate
-  scope: 'Parts (a) to (e) in full, by Steps 1 to 5, spread over Cochains, Relative, Cup and Cohomology in the same
-    folder, on the singular chains of the certified files on homology (Mathlib''s singular (co)homology is not used):
-    the contraction s of an exact complex of projective modules, small simplices, the sequence of a triple, excision
-    and Mayer and Vietoris for cochains, the cancelling terms of the product, the reversal ρ with the operator D
-    from acyclic models, the rules for the connecting maps, and the mapping cone for (ℝᵐ, ℝᵐ∖0). Differences: Step
-    1 is applied to the kernel of a restriction, so excision and the comparison for A ∪ B need no five lemma, and
-    Hom(C^U(X),R) is the module of the pairs of cochains on U and V that agree on U ∩ V. In the files the index
-    k counts corners, so degree n has the index n+1, and the product in H(X, A ∪ B) is characterised by its image
-    in the cohomology of the cochains that vanish on the simplices of A and of B.'
+  path: lean/Arche/Lessons/CharacteristicClasses/CohomologyFull.lean
+  declaration: Arche.Lessons.CharacteristicClasses.CohomologyFull.certificate
+  scope: 'Parts (a) to (e) in full, by Steps 1 to 5, spread over Cochains, Relative, Cup, Cohomology and Cross in
+    the same folder and collected in CohomologyFull, on the singular chains of the certified files on homology (Mathlib''s
+    singular (co)homology is not used): the contraction s of an exact complex of projective modules, small simplices,
+    the sequence of a triple, excision and Mayer and Vietoris for cochains, the cancelling terms of the product,
+    the comparison of the cochains for A ∪ B with those for A and B, the associativity of the product of relative
+    classes for three open sets by representatives changed by coboundaries in the cochains that vanish on all three
+    sets, the reversal ρ with the operator D from acyclic models, the rules for the connecting maps, and the mapping
+    cone for (ℝᵐ, ℝᵐ∖0). Differences: Step 1 is applied to the kernel of a restriction, so excision and the comparisons
+    for A ∪ B and A ∪ B ∪ D need no five lemma, and Hom(C^U(X),R) is the module of the pairs of cochains on U and
+    V that agree on U ∩ V. In the files the index k counts corners, so degree n has the index n+1, and the product
+    in H(X, A ∪ B) is characterised by its image in the cohomology of the cochains that vanish on the simplices
+    of A and of B.'

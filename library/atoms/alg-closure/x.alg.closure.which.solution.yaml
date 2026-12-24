@@ -1,0 +1,56 @@
+id: x.alg.closure.which.solution
+kind: solution
+cluster: alg-closure
+status: draft
+title: Intersect, and then look at finite parts
+gist: Four of the families are closed under intersection, and two of these four come from operations or rules with
+  finitely many inputs.
+body: |-
+  *Answer*
+
+  (a) and (f): yes, and algebraic. (b) and (d): yes, and not algebraic. (c) and (e): no.
+
+  *The argument*
+
+  *Step 1.* The families (a) and (f) belong to algebraic closure operators. Both are given by rules with two premises. For (a) the rules are "if $p$ and $q$ are present, so is each point of the segment from $p$ to $q$". For (f) they are "if $(x,y)$ and $(y,z)$ are present, so is $(x,z)$".
+
+  *Step 2.* The families (b) and (d) are intersection-closed, and the closure operators are not algebraic. In (b) a convergent sequence in an intersection lies in each member, and so does its limit. The closure of $\{1,\frac12,\frac13,\ldots\}$ contains $0$. But finite sets are closed, so no closure of a finite subset contains $0$. In (d) an intersection of members is $\mathbb N$, if all members are $\mathbb N$, and otherwise it is contained in a finite set. The closure of the set of even numbers is $\mathbb N$, since this is the only member that contains it. The closures of its finite subsets are these subsets, and $1$ lies in none of them.
+
+  *Step 3.* The families (c) and (e) are not intersection-closed. The intersection of the open intervals $(-\frac1n,\frac1n)$ for $n\ge1$ is $\{0\}$, which is not open. The intersection of the empty family of subsets of $S\times S$ is $S\times S$. For $x\ne y$ in $S$ this relation contains $(x,y)$ and $(y,x)$, so it is not a partial order. $\blacksquare$
+
+  *Remarks*
+
+  The intersection of a nonempty family of partial orders is a partial order. In (e) only the whole set is missing. That is why there is no least partial order that contains both $(x,y)$ and $(y,x)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.closure.which
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The families of closed sets are the intersection-closed families.
+- atom: grp.order.algebraic-closure-operator
+  capability: apply
+  reason: Closures given by rules with finitely many premises are algebraic.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The families (a) and (f) belong to algebraic closure operators.
+  title: Two algebraic closures
+- id: s2
+  output: The families (b) and (d) are intersection-closed, and the closure operators are not algebraic.
+  title: Two closures that are not algebraic
+- id: s3
+  output: The families (c) and (e) are not intersection-closed.
+  title: Two families without a closure
+hypotheses:
+- hypothesis: S has at least two elements, in (e)
+  used_in:
+  - s3

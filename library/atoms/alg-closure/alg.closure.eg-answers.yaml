@@ -1,0 +1,55 @@
+id: alg.closure.eg-answers
+kind: example
+cluster: alg-closure
+status: draft
+title: One question, many tables
+gist: Divisors, perpendicular lines, bounds, laws and symmetries are all of the form "everything on the other side
+  that fits all of these".
+body: |-
+  *Divisors and multiples*
+
+  Let $X=Y=\{1,2,3,\ldots\}$, and let $a\mathrel Rb$ mean that $a$ divides $b$. For a set $B\ne\varnothing$, $\lambda(B)$ is the set of common divisors of $B$, and these are the divisors of $\gcd(B)$. So the closed sets on the left are the sets $D(n)$ of all divisors of a number $n$, and the whole set, which is $\lambda(\varnothing)$. For $A=\{4,6\}$ the answer $\rho(A)$ is the set of multiples of $12$, and $\lambda\rho(A)=D(12)=\{1,2,3,4,6,12\}$.
+
+  *Perpendicular vectors*
+
+  Let $X=Y=\mathbb R^n$, and let $x\mathrel Ry$ mean $x\cdot y=0$. The closed sets are the subspaces, and $\lambda\rho(A)$ is the subspace that $A$ spans. In $\mathbb R^3$ a line and the plane perpendicular to it answer each other.
+
+  *Bounds of fractions*
+
+  Let $X=Y=\mathbb Q$ with the relation $\le$. Then $\rho(A)$ is the set of upper bounds of $A$, and $\lambda\rho(A)$ the set of lower bounds of these. The closed sets are $\varnothing$, $\mathbb Q$ and the sets $\{x\in\mathbb Q:x\le r\}$ for real numbers $r$. So the closed sets of fractions are the real numbers, with $-\infty$ and $+\infty$ added.
+
+  *Further tables*
+
+  | Left | Right | $x$ and $y$ fit if | Closed on the left |
+  |---|---|---|---|
+  | elements of a group | the same elements | $xy=yx$ | centralisers |
+  | elements of a set | permutations in a group | $y$ fixes $x$ | sets of common fixed points |
+  | points | polynomials | $y(x)=0$ | algebraic sets |
+  | algebras | identities | $y$ holds in $x$ | [[alg.closure.models-laws]] |
+  | operations | relations | $x$ preserves $y$ | [[alg.closure.pol-inv]] |
+
+  To know that two orders answer each other costs nothing. To say which sets are closed is, in each line, a theorem or a definition.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Form the two maps of a relation.
+- atom: grp.order.galois-closure
+  capability: recognise
+  reason: The closed sets on both sides correspond to each other.
+relations:
+- relation: illuminates
+  target: alg.closure.from-relation
+  reason: Each line of the table is one relation.
+parts:
+- id: divisors-and-multiples
+  title: Divisors and multiples
+- id: perpendicular-vectors
+  title: Perpendicular vectors
+- id: bounds-of-fractions
+  title: Bounds of fractions
+- id: further-tables
+  title: Further tables

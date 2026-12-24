@@ -1,0 +1,62 @@
+id: alg.closure.pol-inv.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: The table of an operation as one long row
+gist: The value tables of the operations with n places in the clone form an invariant relation, and any operation
+  that preserves it is itself in the table.
+body: |-
+  *The argument*
+
+  *Step 1.* $\operatorname{Pol}(\Gamma)$ is a clone. A projection sends $n$ rows of $\rho$ to one of them. If $f$ with $n$ places and $g_1,\ldots,g_n$ with $m$ places preserve $\rho$, apply $g_1,\ldots,g_n$ to $m$ rows of $\rho$. This gives $n$ rows of $\rho$, and $f$ sends them to a row of $\rho$. This row is the one that $f(g_1,\ldots,g_n)$ gives.
+
+  *Step 2.* For $n\ge1$ we define a relation $\rho_n$ with $k=|A|^n$ places. Let $u_1,\ldots,u_k$ be all elements of $A^n$ in some order. Let
+  $$\rho_n=\{(g(u_1),\ldots,g(u_k)):g\in C\text{ with $n$ places}\}.$$
+  The row of $g$ is its table of values, so different operations have different rows.
+
+  *Step 3.* Each $h\in C$ preserves $\rho_n$. Let $h$ have $m$ places, and take the rows of $g_1,\ldots,g_m\in C$. Applying $h$ place by place gives the row of the composite $h(g_1,\ldots,g_m)$, which belongs to $C$.
+
+  *Step 4.* An operation $f$ with $n$ places that preserves $\rho_n$ belongs to $C$. The projections $p^n_1,\ldots,p^n_n$ belong to $C$, so their rows are in $\rho_n$. In the place $j$ these rows have the entries $p^n_1(u_j),\ldots,p^n_n(u_j)$, and together these are the $n$ components of $u_j$. So $f$ sends the rows to $(f(u_1),\ldots,f(u_k))$, the row of $f$. It belongs to $\rho_n$, so it is the row of some $g\in C$, and $f=g$.
+
+  If $f\notin C$, then $f$ does not preserve $\rho_n$, although $\rho_n\in\operatorname{Inv}(C)$. So $\operatorname{Pol}(\operatorname{Inv}(C))\subseteq C$. The other inclusion is clear. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.pol-inv
+requires:
+- atom: alg.laws.clone
+  capability: apply
+  reason: A clone contains the projections and is closed under composition.
+- atom: alg.closure.invariant
+  capability: apply
+  reason: Apply an operation to rows, place by place.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\operatorname{Pol}(\Gamma)$ is a clone.
+  title: The operations that preserve relations form a clone
+- id: s2
+  output: For $n\ge1$ we define a relation $\rho_n$ with $k=|A|^n$ places.
+  title: The relation of the tables
+- id: s3
+  output: Each $h\in C$ preserves $\rho_n$.
+  title: The clone preserves it
+  after:
+  - s2
+- id: s4
+  output: An operation $f$ with $n$ places that preserves $\rho_n$ belongs to $C$.
+  title: Only the clone preserves it
+  after:
+  - s2
+hypotheses:
+- hypothesis: A is finite
+  used_in:
+  - s2
+  note: It makes the rows finite.
+- hypothesis: A is not empty
+  used_in:
+  - s2
+  note: So that a row has at least one place.

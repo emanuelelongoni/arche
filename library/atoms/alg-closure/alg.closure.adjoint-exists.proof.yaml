@@ -1,0 +1,43 @@
+id: alg.closure.adjoint-exists.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: Take the supremum of all that fits
+gist: The best answer must be the supremum of all admissible ones, and the map must preserve suprema so that this
+  supremum is itself admissible.
+body: |-
+  *The argument*
+
+  *Step 1.* If $g$ is as in (a), then $f(\sup S)$ is the supremum of $f(S)$ for each $S\subseteq L$. For $y\in Q$ we have
+  $$f(\sup S)\le y\iff\sup S\le g(y)\iff x\le g(y)\text{ for all }x\in S\iff f(x)\le y\text{ for all }x\in S.$$
+  So the upper bounds of $f(S)$ are exactly the elements $y$ with $f(\sup S)\le y$. This says that $f(\sup S)$ is the least of them.
+
+  *Step 2.* If $g$ is as in (a), then $g(y)$ is the greatest element of $S_y=\{x\in L:f(x)\le y\}$. By (a) $S_y$ consists of the $x$ with $x\le g(y)$. So $g(y)$ belongs to $S_y$ and is above all its elements. In particular $g(y)=\sup S_y$, and $g$ is determined by $f$.
+
+  *Step 3.* If $f$ preserves suprema, then $g(y)=\sup S_y$ satisfies (a). First, $f$ preserves the order: if $x\le x'$, then $x'=\sup\{x,x'\}$, so $f(x')$ is the supremum of $f(x)$ and $f(x')$, and $f(x)\le f(x')$. Now let $f(x)\le y$. Then $x\in S_y$, and so $x\le g(y)$. Conversely let $x\le g(y)$. Then $f(x)\le f(g(y))=\sup f(S_y)\le y$, because $y$ is an upper bound of $f(S_y)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.adjoint-exists
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: Compare a supremum with other bounds.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g$ is as in (a), then $f(\sup S)$ is the supremum of $f(S)$ for each $S\subseteq L$.
+  title: From an adjoint to suprema
+- id: s2
+  output: If $g$ is as in (a), then $g(y)$ is the greatest element of $S_y=\{x\in L:f(x)\le y\}$.
+  title: The formula for the adjoint
+- id: s3
+  output: If $f$ preserves suprema, then $g(y)=\sup S_y$ satisfies (a).
+  title: From suprema to an adjoint
+hypotheses:
+- hypothesis: every subset of L has a supremum
+  used_in:
+  - s3

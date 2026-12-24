@@ -1,0 +1,48 @@
+id: alg.closure.congruences.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: Pairs calculate as well
+gist: Being reflexive, symmetric and transitive can be written as closure under operations on pairs.
+body: |-
+  *The argument*
+
+  *Step 1.* The intersection $\delta$ of a family of congruences is a congruence, and it is the infimum of the family. It is an equivalence relation. If $a_j\mathrel\delta b_j$ for $j=1,\ldots,n$, then these pairs are in each member of the family, so $s(a_1,\ldots,a_n)$ and $s(b_1,\ldots,b_n)$ are related by each member. Any congruence contained in all members is contained in $\delta$. As every subset of $\operatorname{Con}(A)$ has an infimum, $\operatorname{Con}(A)$ is a complete lattice. This proves (a).
+
+  *Step 2.* The relation $\chi$ given by chains as in (b) is the supremum of the $\alpha_i$. It is an equivalence relation, because chains may be empty, reversed and joined. Let $a=c_0,\ldots,c_k=b$ be a chain. If one inserts its members into one place of an operation $s$ and keeps the other places fixed, one gets a chain again, since each $\alpha_i$ is a congruence. So $\chi$ is respected in one place at a time, and it is a congruence. It contains each $\alpha_i$. A congruence that contains all $\alpha_i$ contains each step of a chain, and by transitivity the pair $(a,b)$.
+
+  *Step 3.* The congruences are the subalgebras of the following algebra on $A\times A$. It has the operations of $A$, applied in both components, and moreover
+
+  - for each $a\in A$ the element $(a,a)$, as an operation with no place,
+  - the operation $(x,y)\mapsto(y,x)$,
+  - the operation that sends $(x,y),(z,w)$ to $(x,w)$ if $y=z$, and to $(x,y)$ otherwise.
+
+  A subset of $A\times A$ is closed under the operations of the list exactly if it is reflexive, symmetric and transitive. It is closed under the operations of $A$ exactly if it is respected by them. So the subalgebras are the congruences, and the closure operator of the subalgebras is algebraic. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.congruences
+requires:
+- atom: alg.structures.quotient
+  capability: apply
+  reason: An equivalence relation that is respected in one place at a time is a congruence.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: An ordered set in which every subset has an infimum is a complete lattice.
+- atom: alg.closure.subalgebras
+  capability: apply
+  reason: The subalgebras of an algebra are the closed sets of an algebraic closure operator.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The intersection $\delta$ of a family of congruences is a congruence, and it is the infimum of the family.
+  title: Intersections
+- id: s2
+  output: The relation $\chi$ given by chains as in (b) is the supremum of the $\alpha_i$.
+  title: Chains
+- id: s3
+  output: The congruences are the subalgebras of the following algebra on $A\times A$.
+  title: Operations on pairs

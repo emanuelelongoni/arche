@@ -1,0 +1,26 @@
+id: alg.closure.from-relation
+kind: statement
+cluster: alg-closure
+status: draft
+title: Behind every such pair stands a table
+gist: Two families of subsets answer each other only by way of a relation between the elements, and each closure
+  and each complete lattice can be obtained in this way.
+body: |-
+  For a relation $R\subseteq X\times Y$ let $\rho(A)=\{y:a\mathrel Ry\text{ for all }a\in A\}$ and $\lambda(B)=\{x:x\mathrel Rb\text{ for all }b\in B\}$.
+
+  (a) For each Galois connection $(f,g)$ between $\mathcal P(X)$ and $\mathcal P(Y)$ there is exactly one relation $R\subseteq X\times Y$ with $f=\rho$ and $g=\lambda$. It is given by $x\mathrel Ry\iff y\in f(\{x\})$.
+
+  (b) Each closure operator $c$ on a set $X$ is $\lambda\rho$ for a relation: take for $Y$ the set of all closed sets, and for $R$ the relation $x\in C$.
+
+  (c) Let $L$ be a complete lattice, and let $R$ be the relation $\le$ on $X=Y=L$. The closed sets of $\lambda\rho$ are the sets $\{x:x\le u\}$ with $u\in L$, and $u\mapsto\{x:x\le u\}$ is an order isomorphism from $L$ to the lattice of closed sets.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Use the maps that a relation gives between subsets.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Use closure operators and their closed sets.

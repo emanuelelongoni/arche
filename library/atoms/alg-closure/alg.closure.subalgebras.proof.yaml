@@ -1,0 +1,59 @@
+id: alg.closure.subalgebras.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: One operation for each element of a finite closure
+gist: If an element belongs to the closure of a finite list, an operation can be made that produces it from this
+  list and does nothing new elsewhere.
+body: |-
+  *The argument*
+
+  *Step 1.* The subalgebras of $A$ are intersection-closed, and the closure operator is algebraic. Intersections of subalgebras are subalgebras, and the intersection of the empty family is $A$. So $\langle S\rangle$, the intersection of all subalgebras that contain $S$, is the closure of $S$. Each element of $\langle S\rangle$ lies in $\langle F\rangle$ for a finite $F\subseteq S$.
+
+  *Step 2.* We define an algebra with the set $X$. For each $n\ge0$, each list $u=(u_1,\ldots,u_n)$ of elements of $X$ and each $b\in c(\{u_1,\ldots,u_n\})$ take a symbol $s_{u,b}$ with $n$ places. For $n=0$ its value is $b$, which is an element of $c(\varnothing)$. For $n\ge1$ let
+  $$s_{u,b}(x_1,\ldots,x_n)=\begin{cases}b&\text{if }(x_1,\ldots,x_n)=u,\\x_1&\text{otherwise.}\end{cases}$$
+
+  *Step 3.* Every closed set $C$ of $c$ is a subalgebra. Let $x_1,\ldots,x_n\in C$. The value $s_{u,b}(x_1,\ldots,x_n)$ is $x_1\in C$, or it is $b$ and $x=u$. In the second case, and also for $n=0$, we have $b\in c(\{x_1,\ldots,x_n\})\subseteq c(C)=C$.
+
+  *Step 4.* Every subalgebra $U$ is a closed set of $c$. Let $b\in c(U)$. As $c$ is algebraic, there are $u_1,\ldots,u_n\in U$ with $b\in c(\{u_1,\ldots,u_n\})$. So $b=s_{u,b}(u_1,\ldots,u_n)\in U$. Hence $c(U)=U$.
+
+  By Steps 3 and 4 the subalgebras are the closed sets of $c$. The least closed set that contains $S$ is therefore the least subalgebra that contains $S$, that is, $c(S)=\langle S\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.subalgebras
+requires:
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: Intersections of subalgebras are subalgebras.
+- atom: alg.laws.values
+  capability: apply
+  reason: Each element of a generated subalgebra needs finitely many generators.
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: An intersection-closed family gives the least closed set around each subset.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subalgebras of $A$ are intersection-closed, and the closure operator is algebraic.
+  title: Subalgebras
+- id: s2
+  output: We define an algebra with the set $X$.
+  title: The operations
+- id: s3
+  output: Every closed set $C$ of $c$ is a subalgebra.
+  title: Closed sets are subalgebras
+  after:
+  - s2
+- id: s4
+  output: Every subalgebra $U$ is a closed set of $c$.
+  title: Subalgebras are closed sets
+  after:
+  - s2
+hypotheses:
+- hypothesis: c is algebraic, in (b)
+  used_in:
+  - s4

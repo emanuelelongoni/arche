@@ -1,0 +1,49 @@
+id: alg.closure.from-relation.proof
+kind: proof
+cluster: alg-closure
+status: draft
+title: Ask about one element at a time
+gist: A set is the union of its elements, so the answer to a set is the intersection of the answers to its elements.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $(f,g)$ be a Galois connection and $x\mathrel Ry\iff y\in f(\{x\})$. Then $f=\rho$ and $g=\lambda$. A set $A$ is the union of the sets $\{a\}$ for $a\in A$. So $f(A)=\bigcap_{a\in A}f(\{a\})=\rho(A)$. For $g$ note that
+  $$x\in g(B)\iff\{x\}\subseteq g(B)\iff B\subseteq f(\{x\})\iff x\in\lambda(B).$$
+
+  *Step 2.* The relation is determined by $f$. If $f=\rho$ for a relation $R$, then $f(\{x\})=\{y:x\mathrel Ry\}$. This proves (a).
+
+  *Step 3.* For the relation $x\in C$ between $X$ and the set of closed sets of $c$ we have $\lambda\rho=c$. Here $\rho(A)$ is the set of all closed sets that contain $A$, and $\lambda$ sends it to their intersection, which is $c(A)$.
+
+  *Step 4.* For the relation $\le$ on $L$ we have $\lambda\rho(A)=\{x:x\le\sup A\}$. The set $\rho(A)$ consists of the upper bounds of $A$, that is, of all $y\ge\sup A$. The elements $x$ that are below all these $y$ are the $x\le\sup A$, since $\sup A$ is one of the $y$. So closed sets have the form $\{x:x\le u\}$, and each such set is closed, as its supremum is $u$. If $u\le v$, then $\{x:x\le u\}\subseteq\{x:x\le v\}$, and conversely this inclusion gives $u\le v$, because $u$ belongs to the first set. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.closure.from-relation
+requires:
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: A map of a Galois connection sends a union to an intersection.
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The closure is the intersection of the closed sets around a subset.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $(f,g)$ be a Galois connection and $x\mathrel Ry\iff y\in f(\{x\})$.
+  title: The relation
+- id: s2
+  output: The relation is determined by $f$.
+  title: Uniqueness
+- id: s3
+  output: For the relation $x\in C$ between $X$ and the set of closed sets of $c$ we have $\lambda\rho=c$.
+  title: Closure operators
+- id: s4
+  output: For the relation $\le$ on $L$ we have $\lambda\rho(A)=\{x:x\le\sup A\}$.
+  title: Complete lattices
+hypotheses:
+- hypothesis: L is complete, in (c)
+  used_in:
+  - s4

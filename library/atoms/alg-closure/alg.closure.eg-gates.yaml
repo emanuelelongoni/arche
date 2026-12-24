@@ -1,0 +1,44 @@
+id: alg.closure.eg-gates
+kind: example
+cluster: alg-closure
+status: draft
+title: No "not" from "and" and "or"
+gist: Three small relations say exactly which maps of zeros and ones can be built from minimum and maximum.
+body: |-
+  Let $A=\{0,1\}$, and let $C$ be the clone of all operations that can be composed from $\wedge$ (minimum) and $\vee$ (maximum).
+
+  *Three relations*
+
+  Consider the order $\le$, that is, the set $\{(0,0),(0,1),(1,1)\}$, and the two relations $\{0\}$ and $\{1\}$ with one place. The operations $\wedge$ and $\vee$ preserve all three: they respect the order, $0\wedge0=0\vee0=0$ and $1\wedge1=1\vee1=1$.
+
+  *They suffice*
+
+  Let $f$ preserve the three relations. Then $f$ respects the order, $f(0,\ldots,0)=0$ and $f(1,\ldots,1)=1$. So $f$ is not constant, and by the description of the term operations it belongs to $C$. Hence $C=\operatorname{Pol}(\{\le,\{0\},\{1\}\})$.
+
+  *Negation*
+
+  The map $x\mapsto1-x$ sends the member $(0,1)$ of $\le$ to $(1,0)$, which is not a member. So "not" cannot be built from "and" and "or". The constant $0$ respects the order, but not the relation $\{1\}$. So it cannot be built either.
+
+  *Majority*
+
+  Let $m(x,y,z)$ be the value that occurs at least twice. It preserves the three relations, so it can be built: $m(x,y,z)=(x\wedge y)\vee(x\wedge z)\vee(y\wedge z)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.closure.pol-inv
+  capability: recognise
+  reason: It says that such relations exist for every clone on a finite set.
+- atom: alg.laws.boolean-operations
+  capability: apply
+  reason: It describes the term operations of minimum and maximum.
+parts:
+- id: three-relations
+  title: Three relations
+- id: they-suffice
+  title: They suffice
+- id: negation
+  title: Negation
+- id: majority
+  title: Majority

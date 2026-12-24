@@ -1,0 +1,33 @@
+id: alg.closure.invariant
+kind: definition
+cluster: alg-closure
+status: draft
+title: Operations that preserve a relation
+gist: An operation preserves a relation if it can be applied to several members of the relation, place by place,
+  without leading out of it.
+body: |-
+  Let $A$ be a set. A *relation with $k$ places* on $A$, for $k\ge1$, is a subset $\rho$ of $A^k$. An operation $f:A^n\to A$ with $n\ge1$ *preserves* $\rho$ if the following holds: whenever the $n$ rows
+  $$(a_{11},\ldots,a_{1k}),\ \ldots,\ (a_{n1},\ldots,a_{nk})$$
+  belong to $\rho$, the row
+  $$\bigl(f(a_{11},\ldots,a_{n1}),\ldots,f(a_{1k},\ldots,a_{nk})\bigr)$$
+  belongs to $\rho$. One also says that $\rho$ is *invariant* under $f$. In other words, $\rho$ is a subalgebra of the $k$-th power of the algebra $A$ with the one operation $f$.
+
+  For a set $\Gamma$ of relations let $\operatorname{Pol}(\Gamma)$ be the set of all operations that preserve all relations in $\Gamma$. For a set $C$ of operations let $\operatorname{Inv}(C)$ be the set of all relations that are preserved by all operations in $C$. This is the Galois connection that belongs to the relation "$f$ preserves $\rho$".
+
+  *Familiar cases*
+
+  - A subset of $A$ is a relation with one place. It is invariant if it is closed under $f$.
+  - If $\rho$ is an order $\le$, the operation $f$ preserves $\rho$ if $f(a_1,\ldots,a_n)\le f(b_1,\ldots,b_n)$ whenever $a_i\le b_i$ for all $i$.
+  - An equivalence relation on an algebra is invariant under its operations exactly if it is a congruence.
+  - The graph $\{(a,h(a)):a\in A\}$ of a map $h:A\to A$ is invariant under the operations of an algebra $A$ with no symbols with $0$ places exactly if $h$ is a homomorphism.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.clone
+  capability: read
+  reason: Use operations with at least one place on a set.
+parts:
+- id: familiar-cases
+  title: Familiar cases

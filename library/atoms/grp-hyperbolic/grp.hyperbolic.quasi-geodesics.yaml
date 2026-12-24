@@ -1,0 +1,23 @@
+id: grp.hyperbolic.quasi-geodesics
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Rough shortest paths stay near geodesics
+gist: In a hyperbolic space a path that is efficient up to constants cannot leave the neighbourhood of a shortest
+  path.
+body: |-
+  Let $\lambda\ge1$ and $c\ge0$. A sequence $q_0,\ldots,q_n$ of points of a metric space is called a *$(\lambda,c)$-quasi-geodesic* if
+  $$\tfrac1\lambda|i-j|-c\le d(q_i,q_j)\le\lambda|i-j|+c\qquad\text{for all }i,j.$$
+
+  For all $\delta,\lambda,c$ there is a number $R$ such that the following holds in every $\delta$-hyperbolic space. Let $q_0,\ldots,q_n$ be a $(\lambda,c)$-quasi-geodesic and $\gamma$ a geodesic from $q_0$ to $q_n$. Then every point of $\gamma$ has a distance of at most $R$ from some $q_i$, and every $q_i$ has a distance of at most $R$ from some point of $\gamma$. (Morse)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic spaces and geodesics.
+- atom: grp.hyperbolic.thin
+  capability: read
+  reason: It is the case of two sides of a triangle.

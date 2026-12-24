@@ -1,0 +1,54 @@
+id: grp.hyperbolic.free.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Compare beginnings
+gist: Of three words the two shortest common beginnings always have the same length.
+body: |-
+  *The idea*
+
+  If two words agree with a third one in the first $m$ letters, they agree with each other there.
+
+  *The argument*
+
+  *Step 1.* We have $(x|y)_e=c(x,y)$, and $F$ is $0$-hyperbolic. The length $|x|$ is the number of the letters of the reduced word for $x$. Let $x=uv$ and $y=uv'$ with the longest common beginning $u$ as reduced words. Then $v^{-1}v'$ is reduced, since the first letters of $v$ and $v'$ are different or one of them is empty. So $d(x,y)=|x^{-1}y|=|v|+|v'|=|x|+|y|-2c(x,y)$. If $x$ and $z$ agree in the first $m$ letters, and $z$ and $y$ too, then so do $x$ and $y$. So $c(x,y)\ge\min(c(x,z),c(z,y))$. This is the inequality with $\delta=0$ and $w=e$. For other $w$ multiply all points by $w^{-1}$ from the left.
+
+  *Step 2.* The infinite reduced words correspond to the points of $\partial F$. For an infinite reduced word we have $c(x_i,x_j)=\min(i,j)$, so $(x_i)$ converges to infinity. If two infinite words differ in the letter with the number $m$, then $c(x_i,y_i)<m$ for all $i$, so their classes are different. Let $(z_i)$ be any sequence that converges to infinity. For each $m$ there is $i_m$ such that all $z_i$ with $i\ge i_m$ have at least $m$ letters and agree in the first $m$ letters. We may assume $i_m\ge m$. These letters, for all $m$, form an infinite reduced word, and its beginnings $x_i$ satisfy $c(x_i,z_i)\ge m$ for all $i\ge i_m$. So $(z_i)$ belongs to its class.
+
+  *Step 3.* The boundary is empty for $|S|=0$, has two points for $|S|=1$, and is not countable for $|S|\ge2$. For $S=\{s\}$ the infinite reduced words are $s,s,\ldots$ and $s^{-1},s^{-1},\ldots$. If $s\ne t$ are in $S$, all sequences of the letters $s$ and $t$ are infinite reduced words, and there are uncountably many. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.free
+requires:
+- atom: grp.hyperbolic.boundary
+  capability: apply
+  reason: Use the definition with the base point e.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: In a product of two reduced words the common part cancels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(x|y)_e=c(x,y)$, and $F$ is $0$-hyperbolic.
+  title: The product at e
+- id: s2
+  output: The infinite reduced words correspond to the points of $\partial F$.
+  title: Infinite words
+  after:
+  - s1
+- id: s3
+  output: The boundary is empty for $|S|=0$, has two points for $|S|=1$, and is not countable for $|S|\ge2$.
+  title: The size of the boundary
+  after:
+  - s2
+hypotheses:
+- hypothesis: $S$ is a basis
+  used_in:
+  - s1
+  note: For another generating set the group is hyperbolic with another constant.

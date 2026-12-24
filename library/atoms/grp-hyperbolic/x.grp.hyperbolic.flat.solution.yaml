@@ -1,0 +1,45 @@
+id: x.grp.hyperbolic.flat.solution
+kind: solution
+cluster: grp-hyperbolic
+status: draft
+title: The corners of a square
+gist: In a square both diagonals are longer than every pair of opposite sides.
+body: |-
+  *The answer*
+
+  Exactly for $n\le1$.
+
+  *The argument*
+
+  *Step 1.* The groups $\mathbb Z^0$ and $\mathbb Z$ are $0$-hyperbolic for the usual generators. For one point this is clear. In $\mathbb Z$ with the generator $1$ the distance is $|x-y|$. Order four points as $a\le b\le c\le d$. The three sums of distances are $(b-a)+(d-c)$, $(c-a)+(d-b)$ and $(d-a)+(c-b)$. The last two are equal, and the first is not greater. So each sum is at most the greater one of the other two.
+
+  *Step 2.* For $n\ge2$ the group $\mathbb Z^n$ is not hyperbolic. By [[grp.hyperbolic.invariant]] we may take the unit vectors as generators. Then $d(x,y)=\sum_i|x_i-y_i|$. Let $m\ge1$, $x=0$, $y=m(e_1+e_2)$, $z=me_1$ and $w=me_2$. Then $d(x,y)+d(z,w)=4m$, but $d(x,z)+d(y,w)=2m$ and $d(y,z)+d(x,w)=2m$. So the inequality gives $4m\le2m+2\delta$, and this is false for $m>\delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.hyperbolic.flat
+requires:
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: Test the inequality at the corners of a square.
+- atom: grp.hyperbolic.invariant
+  capability: apply
+  reason: One generating set is enough.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The groups $\mathbb Z^0$ and $\mathbb Z$ are $0$-hyperbolic for the usual generators.
+  title: Small rank
+- id: s2
+  output: For $n\ge2$ the group $\mathbb Z^n$ is not hyperbolic.
+  title: Rank at least two
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s2
+  note: So there are two independent directions.

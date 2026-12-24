@@ -1,0 +1,55 @@
+id: grp.hyperbolic.thin.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: The place where the side changes its neighbour
+gist: Somewhere on a side the neighbour changes from one of the other sides to the other, and there the distance
+  from the third corner is the Gromov product.
+body: |-
+  *The idea*
+
+  In a tree the three sides meet in one point. In a thin triangle there is a point on each side that is near both other sides, and it plays this role.
+
+  *The argument*
+
+  *Step 1.* In a $\delta$-hyperbolic space all triangles are $(4\delta+1)$-thin. Let $p$ be a point of the side from $x$ to $y$. By part (a) of [[grp.hyperbolic.chains]] $(x|y)_p=0$. So $(x|z)_p\le\delta$ or $(z|y)_p\le\delta$. By the same part, with $e=\delta$, there is a point on the side from $x$ to $z$, or on that from $z$ to $y$, at a distance of at most $4\delta+1$ from $p$.
+
+  *Step 2.* If all triangles are $\eta$-thin, then on each geodesic $\gamma$ from $x$ to $y$ there is a point $p$ with $d(w,p)\le(x|y)_w+2\eta+2$, for each $w$. Choose geodesics from $w$ to $x$ and from $w$ to $y$. Let $T_1$ be the set of the $t\in T$ for which $\gamma(t)$ has a distance of at most $\eta$ from a point of the first one, and $T_2$ the same for the second one. Then $T=T_1\cup T_2$, $0\in T_1$ and $L\in T_2$. By part (d) of [[grp.hyperbolic.chains]] there are $t_1\in T_1$ and $t_2\in T_2$ with $|t_1-t_2|\le2$. Let $p=\gamma(t_1)$. There are $a$ on the geodesic from $w$ to $x$ with $d(p,a)\le\eta$, and $b$ on that from $w$ to $y$ with $d(p,b)\le\eta+2$. So
+  $$d(w,x)=d(w,a)+d(a,x)\ge d(w,p)+d(p,x)-2\eta,\qquad d(w,y)\ge d(w,p)+d(p,y)-2\eta-4.$$
+  Add these and use $d(p,x)+d(p,y)=d(x,y)$. This gives $2(x|y)_w\ge2d(w,p)-4\eta-4$.
+
+  *Step 3.* If $X$ has geodesics and all triangles are $\eta$-thin, then $(x|y)_w\ge\min((x|z)_w,(z|y)_w)-3\eta-2$ for all $x,y,z,w$. Take a triangle with the corners $x,y,z$ and the point $p$ of the second step on the side from $x$ to $y$. There is a point $q$ with $d(p,q)\le\eta$ on one of the other sides, say on that from $x$ to $z$. By part (a) of [[grp.hyperbolic.chains]], in which this statement needs no hyperbolicity, $(x|z)_w\le d(w,q)\le d(w,p)+\eta\le(x|y)_w+3\eta+2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.thin
+requires:
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Points with a small Gromov product are near the geodesic, and two sets that cover a geodesic come close.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a $\delta$-hyperbolic space all triangles are $(4\delta+1)$-thin.
+  title: From four points to triangles
+- id: s2
+  output: If all triangles are $\eta$-thin, then on each geodesic $\gamma$ from $x$ to $y$ there is a point $p$
+    with $d(w,p)\le(x|y)_w+2\eta+2$, for each $w$.
+  title: The distance from a corner to the opposite side
+- id: s3
+  output: If $X$ has geodesics and all triangles are $\eta$-thin, then $(x|y)_w\ge\min((x|z)_w,(z|y)_w)-3\eta-2$
+    for all $x,y,z,w$.
+  title: From triangles to four points
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ has geodesics
+  used_in:
+  - s2
+  - s3
+  note: Without them the condition on triangles may be empty.

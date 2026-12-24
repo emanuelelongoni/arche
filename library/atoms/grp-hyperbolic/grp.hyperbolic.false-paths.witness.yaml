@@ -1,0 +1,35 @@
+id: grp.hyperbolic.false-paths.witness
+kind: witness
+cluster: grp-hyperbolic
+status: draft
+title: A line with a corner
+gist: Seen from the plane, a bent line has shortcuts that no path in it can use.
+body: |-
+  Let $Y=\mathbb R$, and let $X=\{(t,|t|):t\in\mathbb R\}$ with the distance of the plane. For $f(t,|t|)=t$ we have
+  $$|t-t'|\le d\bigl((t,|t|),(t',|t'|)\bigr)\le\sqrt2\,|t-t'|.$$
+  So $f$ is a bijective quasi-isometry.
+
+  *The line is hyperbolic.* For $x,y,w\in\mathbb R$ the product $(x|y)_w$ is $0$ if $w$ lies between $x$ and $y$, and otherwise the smaller one of $|x-w|$ and $|y-w|$. If $x$ and $y$ are on different sides of $w$, then $z$ is not on the same side as both, and one of $(x|z)_w,(z|y)_w$ is $0$. If they are on the same side, the smaller one of these numbers is at most $\min(|x-w|,|y-w|)$. So $\mathbb R$ is $0$-hyperbolic.
+
+  *The bent line is not.* For $n\ge1$ let $o=(0,0)$, $x=(-n,n)$, $y=(n,n)$ and $z=(2n,2n)$. Then
+  $$d(x,y)+d(z,o)=(2+2\sqrt2)n,\quad d(x,z)+d(y,o)=(\sqrt{10}+\sqrt2)n,\quad d(y,z)+d(x,o)=2\sqrt2\,n.$$
+  We have $\sqrt{10}<2+\sqrt2$, since $10<6+4\sqrt2$. So the first sum exceeds the other two by at least $\varepsilon n$ with $\varepsilon=2+\sqrt2-\sqrt{10}>0$. If $X$ were $\delta$-hyperbolic, $\varepsilon n\le2\delta$ would hold for all $n$.
+
+  *What is true*
+
+  If both spaces have geodesics, the claim holds [[grp.hyperbolic.invariant]]. In $X$ there is no geodesic from $(-n,n)$ to $(n,n)$ for large $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.hyperbolic.false-paths
+requires:
+- atom: grp.hyperbolic.false-paths
+  capability: read
+  reason: The bent line and the straight line are quasi-isometric.
+- atom: grp.hyperbolic.invariant
+  capability: read
+  reason: It shows which assumption is missing.
+parts:
+- id: what-is-true
+  title: What is true

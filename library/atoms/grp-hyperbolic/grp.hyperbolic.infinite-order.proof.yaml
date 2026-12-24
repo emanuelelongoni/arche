@@ -1,0 +1,75 @@
+id: grp.hyperbolic.infinite-order.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: A shift along a long geodesic
+gist: Far from both ends of a long geodesic from e to a power of g, small powers of g act nearly as shifts, and
+  one of them shifts far enough to be iterated.
+body: |-
+  *The idea*
+
+  If an isometry moves $x_0$ to $x_1$ and $x_1$ to $x_2$, and $x_2$ is clearly farther from $x_0$ than $x_1$ is, then the orbit never turns back. To find a power of $g$ with this property one looks at the middle of a long geodesic that $g$ almost preserves.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic.
+
+  *Step 1.* Let $f,p\in G$ and $a_n=d(p,f^np)$; if $a_2\ge a_1+2\delta+1$, then $a_n\ge n$ for all $n\ge0$. We show $a_{n+1}\ge a_n+1$ for $n\ge1$ by induction. For $n=1$ this is the assumption. Let $n\ge2$ and $x_i=f^ip$. The inequality for $x_0,x_2,x_1,x_{n+1}$ gives
+  $$a_2+a_n\le\max(a_1+a_{n-1},\;a_{n+1}+a_1)+2\delta.$$
+  So $a_n+1\le\max(a_{n-1},a_{n+1})$. As $a_{n-1}<a_n$, we get $a_{n+1}\ge a_n+1$. Also $a_1\ge1$, since $a_1=0$ would give $a_2=0$.
+
+  *Step 2.* Let $K\ge1$, $A=\max_{0\le i\le2K}|g^i|$, $y=g^N$ and $L=|y|$, let $p$ be a point on a geodesic from $e$ to $y$ with $s=|p|\ge2A+3\delta+1$ and $L-s\ge2A+3\delta+1$, and for $0\le i\le K$ let $f=g^i$ and $\sigma=|fp|-s$; then
+  $$d(p,fp)\le|\sigma|+6\delta\qquad\text{and}\qquad\bigl||f^2p|-s-2\sigma\bigr|\le2\delta.$$
+  We have $|f|\le A$ and $d(y,fy)=|g^{-N}g^ig^N|=|f|\le A$. The point $fp$ lies on a geodesic from $f$ to $fy$, so $(f|fy)_{fp}=0$. By part (c) of [[grp.hyperbolic.chains]] with $e=0$ we get $(e|y)_{fp}\le2\delta$, that is $|fp|+d(fp,y)\le L+4\delta$. So $d(fp,y)\le L-s-\sigma+4\delta$. The inequality for $p,fp,e,y$ gives
+  $$d(p,fp)+L\le\max\bigl(s+d(fp,y),\;|fp|+d(p,y)\bigr)+2\delta\le L+|\sigma|+6\delta.$$
+  This is the first claim. For the second one consider the points $z=fp$, $z'=f^2p$, $e$ and $f$. We have $d(z',f)=|fp|=s+\sigma$ and $d(z,f)=s$. The three sums are
+  $$d(z',e)+d(z,f)=|f^2p|+s,\qquad d(z,e)+d(z',f)=2(s+\sigma),\qquad d(z,z')+d(e,f)\le|\sigma|+6\delta+A.$$
+  Here $|\sigma|\le|f|\le A$ and $|f^2p|\ge s-|f^2|\ge s-A$. So the first two sums are at least $2s-2A$, and the third is at most $2A+6\delta\le2s-2A$. By the inequality for four points the first two sums differ by at most $2\delta$.
+
+  *Step 3.* There are $i\ge1$ and $p\in G$ such that $f=g^i$ satisfies $d(p,f^2p)\ge d(p,fp)+2\delta+1$. Let $K=b(16\delta+1)$. The balls are finite and the powers of $g$ are different, so there is $N$ for which $L=|g^N|$ is so large that a point $p$ as in the second step exists. The $K+1$ elements $p^{-1}g^ip$ with $0\le i\le K$ are different. So one of them has a length greater than $16\delta+1$. For this $i$ the second step gives $|\sigma|>10\delta+1$, and so
+  $$d(p,f^2p)\ge\bigl||f^2p|-|p|\bigr|\ge2|\sigma|-2\delta\ge|\sigma|+8\delta+1\ge d(p,fp)+2\delta+1.$$
+
+  *Step 4.* There are $\lambda\ge1$ and $c\ge0$ with $\frac1\lambda|n|-c\le|g^n|\le\lambda|n|$ for all $n$. The upper bound holds with $\lambda\ge|g|$. As $|g^{-n}|=|g^n|$, let $n\ge0$. By the first and the third step $d(p,g^{im}p)\ge m$, so $|g^{im}|\ge m-2|p|$ for all $m\ge0$. For $n=im+r$ with $0\le r<i$ we get $|g^n|\ge m-2|p|-i|g|\ge\frac ni-1-2|p|-i|g|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.infinite-order
+requires:
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Moving the end points of a geodesic a little does not matter far from the ends.
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: The other estimates use the inequality for four points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f,p\in G$ and $a_n=d(p,f^np)$; if $a_2\ge a_1+2\delta+1$, then $a_n\ge n$ for all $n\ge0$.
+  title: Displacements that grow
+- id: s2
+  output: Let $K\ge1$, $A=\max_{0\le i\le2K}|g^i|$, $y=g^N$ and $L=|y|$, let $p$ be a point on a geodesic from $e$
+    to $y$ with $s=|p|\ge2A+3\delta+1$ and $L-s\ge2A+3\delta+1$, and for $0\le i\le K$ let $f=g^i$ and $\sigma=|fp|-s$;
+    then $d(p,fp)\le|\sigma|+6\delta\qquad\text{and}\qquad\bigl||f^2p|-s-2\sigma\bigr|\le2\delta$.
+  title: Small powers are shifts
+- id: s3
+  output: There are $i\ge1$ and $p\in G$ such that $f=g^i$ satisfies $d(p,f^2p)\ge d(p,fp)+2\delta+1$.
+  title: A large shift
+  after:
+  - s2
+- id: s4
+  output: There are $\lambda\ge1$ and $c\ge0$ with $\frac1\lambda|n|-c\le|g^n|\le\lambda|n|$ for all $n$.
+  title: All powers
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $g$ has infinite order
+  used_in:
+  - s2
+  - s3
+  note: So the powers leave every finite ball, and there are more of them than elements in a ball.

@@ -1,0 +1,25 @@
+id: grp.hyperbolic.free
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Free groups and their boundary
+gist: A free group is hyperbolic with the constant zero, and its boundary consists of the infinite reduced words.
+body: |-
+  Let $F$ be a free group with the finite basis $S$. For $x,y\in F$ let $c(x,y)$ be the length of the longest common beginning of the two reduced words.
+
+  (a) $(x|y)_e=c(x,y)$ for the word metric $d_S$, and $F$ is $0$-hyperbolic.
+
+  (b) An *infinite reduced word* is a sequence $s_1,s_2,\ldots$ of elements of $S$ and their inverses in which $s_{i+1}\ne s_i^{-1}$ for all $i$. If one assigns to it the class of the sequence $x_i=s_1\cdots s_i$, one gets a bijection from the set of the infinite reduced words to $\partial F$.
+
+  So the boundary is empty if $S$ is empty, it has two points if $S$ has one element, and it is not countable if $S$ has at least two elements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.boundary
+  capability: read
+  reason: Know the boundary.
+- atom: grp.free.free-group
+  capability: read
+  reason: Know reduced words.

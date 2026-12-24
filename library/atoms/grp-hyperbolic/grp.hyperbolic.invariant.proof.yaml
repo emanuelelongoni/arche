@@ -1,0 +1,58 @@
+id: grp.hyperbolic.invariant.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Carry a triangle over
+gist: The images of the sides are quasi-geodesics, and these run near the sides of a thin triangle.
+body: |-
+  *The idea*
+
+  Thin triangles can be carried over, since only distances up to constants matter for them.
+
+  *The argument*
+
+  *Step 1.* If $f:X\to Y$ satisfies the inequalities with the constant $C$ and $Y$ is $\delta$-hyperbolic, then $X$ is hyperbolic. Let $\gamma:T\to X$ be a geodesic from $x$ to $y$ with $L=d(x,y)$, and let $n$ be the least integer with $n\ge L$. Let $t_0=0$, $t_n=L$, and for $0<i<n$ let $t_i\in T$ with $i-1\le t_i\le i$. Then $\bigl||t_i-t_j|-|i-j|\bigr|\le1$ for all $i,j$. So the points $f(\gamma(t_i))$ form a $(C,2C)$-quasi-geodesic: the distances are at most $C(|i-j|+1)+C$ and at least $\frac1C(|i-j|-1)-C$. Let $R$ be the number of [[grp.hyperbolic.quasi-geodesics]] for $\delta$ and these constants. Consider a triangle in $X$ and a point $p=\gamma(t)$ of one side. There is $i$ with $|t-t_i|\le1$. In $Y$ take a triangle whose corners are the images of the three corners. The point $f(\gamma(t_i))$ has a distance of at most $R$ from a point of a side of it. This has a distance of at most $4\delta+1$ from a point of another side, by [[grp.hyperbolic.thin]]. And this has a distance of at most $R$ from the image $f(q)$ of a point $q$ of another side of the triangle in $X$. So $d(\gamma(t_i),q)\le C(2R+4\delta+1+C)$, and $d(p,q)$ is at most $1$ more. So all triangles in $X$ are thin with one constant, and $X$ is hyperbolic by part (b) of [[grp.hyperbolic.thin]].
+
+  *Step 2.* Hyperbolicity of a group does not depend on the generating set, passes to and from subgroups of finite index, and follows from an action on a hyperbolic space as in (c). Groups with word metrics have geodesics. For two generating sets the identity satisfies the inequalities in both directions by [[grp.geometric.generators]]. If $H$ has finite index, it is finitely generated, and the inclusion $H\to G$ is a quasi-isometry by [[grp.geometric.finite-index]]. So if $G$ is hyperbolic, then so is $H$. Conversely choose for each $g\in G$ an element $h(g)\in H$ whose distance from $g$ is at most a fixed number $C$. The map $g\mapsto h(g)$ satisfies inequalities of the same kind with a larger constant. So if $H$ is hyperbolic, then so is $G$. In (c) let $\gamma$ be a geodesic from $x$ to $y$ as stated and $L=d(x,y)$. The points $\gamma(k)$ for the integers $k<L$ together with $y$ form a chain with steps of length at most $1$ and at most $L+1$ links. So the assumptions of [[grp.geometric.milnor-schwarz]] hold. So $g\mapsto go$ is a quasi-isometry, and $G$ is hyperbolic by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.invariant
+requires:
+- atom: grp.hyperbolic.thin
+  capability: apply
+  reason: Pass between four points and triangles in both directions.
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: apply
+  reason: The image of a geodesic runs near a geodesic.
+- atom: grp.geometric.generators
+  capability: apply
+  reason: Two word metrics differ by a bounded factor.
+- atom: grp.geometric.finite-index
+  capability: apply
+  reason: The inclusion of a subgroup of finite index is a quasi-isometry.
+- atom: grp.geometric.milnor-schwarz
+  capability: apply
+  reason: A group that acts in this way is quasi-isometric to the space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f:X\to Y$ satisfies the inequalities with the constant $C$ and $Y$ is $\delta$-hyperbolic, then $X$
+    is hyperbolic.
+  title: Spaces
+- id: s2
+  output: Hyperbolicity of a group does not depend on the generating set, passes to and from subgroups of finite
+    index, and follows from an action on a hyperbolic space as in (c).
+  title: Groups
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ and $Y$ have geodesics
+  used_in:
+  - s1
+  note: Without them the statement is false.

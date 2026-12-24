@@ -1,0 +1,74 @@
+id: grp.hyperbolic.free-subgroups.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Ping-pong in the directions of the powers
+gist: The points that lie in the direction of the powers of g and those in the direction of the powers of h are
+  the two sides of the table.
+body: |-
+  *The idea*
+
+  Let $G$ act on itself by left multiplication. A high power of $g$ sends each point that does not look towards $g^{-\infty}$ to a point that looks towards $g^{\infty}$.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic, and write $(x|y)$ for $(x|y)_e$.
+
+  *Step 1.* There is $\beta$ with $(g^m|h^n)\le\beta$ for all $m,n\in\mathbb Z$. The assumption also holds for $g^{\pm1}$ and $h^{\pm1}$. So let $m,n\ge0$. By [[grp.hyperbolic.infinite-order]] and [[grp.hyperbolic.quasi-geodesics]] there is $R$ such that for all $m$ the powers $e,g,\ldots,g^m$ have a distance of at most $R$ from each geodesic from $e$ to $g^m$, and the points of this geodesic have a distance of at most $R$ from these powers, and the same holds for $h$. Let $I=b(2R+4\delta)$ and $\beta=R+\max_{0\le i\le I}|g^i|$. Suppose that $r=(g^m|h^n)>\beta$. Then $|g^m|\ge r>\beta$, so $m>I$. Let $0\le i\le I$. There is a point $p$ on a geodesic from $e$ to $g^m$ with $d(g^i,p)\le R$. So $|p|\le|g^i|+R\le\beta<r\le|h^n|$. Let $q$ be the point on a geodesic from $e$ to $h^n$ with $|q|=|p|$. We have $(p|g^m)=|p|$ and $(h^n|q)=|q|$. The chain $p,g^m,h^n,q$ has three links, and part (b) of [[grp.hyperbolic.chains]] gives $(p|q)\ge|p|-2\delta$. So $d(p,q)=2|p|-2(p|q)\le4\delta$. As $q$ has a distance of at most $R$ from some $h^j$, we get $|g^{-i}h^j|\le2R+4\delta$. This holds for $I+1$ values of $i$. So there are $i\ne i'$ with $g^{-i}h^j=g^{-i'}h^{j'}$. Then $g^{i'-i}=h^{j'-j}$ with $i'-i\ne0$, a contradiction.
+
+  *Step 2.* There is $N$ such that for $m,n\ge N$ the elements $a=g^m$ and $b=h^n$ are a basis of a free subgroup. Let $M=\beta+\delta+1$. By [[grp.hyperbolic.infinite-order]] there is $N$ with $|g^k|\ge M+\beta+\delta$ and $|h^k|\ge M+\beta+\delta$ for all $k$ with $|k|\ge N$. Let
+  $$U=\{x\in G:(x|a^k)\ge M\text{ for some }k\ne0\},\qquad V=\{x\in G:(x|b^k)\ge M\text{ for some }k\ne0\}.$$
+  They are not empty, since $(a|a)=|a|\ge M$. If $x\in U\cap V$, then $(a^k|b^l)\ge M-\delta>\beta$ for some $k,l$, against the first step. Let $x\in V$ and $k\ne0$. There is $l$ with $(x|b^l)\ge M$. From $\beta\ge(a^{-k}|b^l)\ge\min((a^{-k}|x),(x|b^l))-\delta$ we get $(x|a^{-k})\le\beta+\delta$. Left multiplication by $a^{-k}$ keeps distances, so
+  $$(a^kx|a^k)_e=(x|e)_{a^{-k}}=|a^{-k}|-(x|a^{-k})_e\ge M+\beta+\delta-(\beta+\delta)=M.$$
+  So $a^kx\in U$. In the same way $b^kU\subseteq V$ for all $k\ne0$. By part 1 of [[grp.free.ping-pong]] the homomorphism from the free group with the basis $x,y$ to $G$ with $x\mapsto a$, $y\mapsto b$ is injective.
+
+  *Step 3.* If $G$ is infinite, it has a subgroup of finite index that is isomorphic to $\mathbb Z$, or a free subgroup with a basis of two elements. By part (c) of [[grp.hyperbolic.cone-types]] there is $g\in G$ of infinite order. If $E(g)=G$ in the notation of [[grp.hyperbolic.centralisers]], the powers of $g$ have finite index in $G$. Otherwise let $x\in G\setminus E(g)$ and $h=xgx^{-1}$. If $g^j=h^i$, then $xg^ix^{-1}=g^j$. As $x\notin E(g)$, one of $i,j$ is $0$, and then both are, since $g$ and $h$ have infinite order. So the second step applies to $g$ and $h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.free-subgroups
+requires:
+- atom: grp.hyperbolic.infinite-order
+  capability: apply
+  reason: The powers form quasi-geodesics and leave every ball.
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: apply
+  reason: Powers are near the geodesic to a high power.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: A small Gromov product gives a point of the geodesic nearby.
+- atom: grp.free.ping-pong
+  capability: apply
+  reason: Its first part turns the inclusions into a free group.
+- atom: grp.hyperbolic.cone-types
+  capability: apply
+  reason: An infinite hyperbolic group has an element of infinite order.
+- atom: grp.hyperbolic.centralisers
+  capability: apply
+  reason: The elements that keep some power of g among the powers form a small subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $\beta$ with $(g^m|h^n)\le\beta$ for all $m,n\in\mathbb Z$.
+  title: Powers of g and of h go in different directions
+- id: s2
+  output: There is $N$ such that for $m,n\ge N$ the elements $a=g^m$ and $b=h^n$ are a basis of a free subgroup.
+  title: Ping-pong
+  after:
+  - s1
+- id: s3
+  output: If $G$ is infinite, it has a subgroup of finite index that is isomorphic to $\mathbb Z$, or a free subgroup
+    with a basis of two elements.
+  title: Three kinds of groups
+  after:
+  - s2
+hypotheses:
+- hypothesis: $g^i=h^j$ only for $i=j=0$
+  used_in:
+  - s1
+  note: If $g$ and $h$ have a common power, no powers of them are a basis of a free group.

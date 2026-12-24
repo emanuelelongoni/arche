@@ -1,0 +1,59 @@
+id: grp.hyperbolic.chains.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Halve the chain
+gist: Each halving of a chain costs the constant once, so a chain of N links costs it about log N times.
+body: |-
+  *The idea*
+
+  Everything is a direct use of the inequality for four points, each time for the right four points.
+
+  *The argument*
+
+  *Step 1.* If $p$ is a point of a geodesic from $x$ to $y$, then $(x|y)_p=0$ and $(x|y)_w\le d(w,p)$, and if $(x|y)_w\le e$, some $p$ has $d(w,p)\le2e+2\delta+1$. The first statement is $d(x,p)+d(p,y)=d(x,y)$. The second follows from $d(x,w)\le d(x,p)+d(p,w)$ and $d(y,w)\le d(y,p)+d(p,w)$ by addition. Now let $(x|y)_w\le e$, that is $d(x,w)+d(w,y)\le L+2e$ with $L=d(x,y)$. Let $s=d(x,w)$. If $s>L$, then $d(w,y)<2e$, and $p=y$ will do. Otherwise choose $t\in T$ with $|s-t|\le1$ and $p=\gamma(t)$. This is possible: if $L\ge1$, $s$ lies in a closed interval of length $1$ in $[0,L]$, and if $L<1$ take $t=0$. The inequality for four points gives
+  $$d(w,p)+L\le\max\bigl(d(x,w)+d(p,y),\;d(w,y)+d(x,p)\bigr)+2\delta.$$
+  The first sum is $s+L-t\le L+1$. The second is at most $L+2e-s+t\le L+2e+1$. So $d(w,p)\le2e+1+2\delta$.
+
+  *Step 2.* For $1\le N\le2^k$ we have $(x_0|x_N)_w\ge\min_i(x_{i-1}|x_i)_w-k\delta$. We use induction on $k$. For $k=0$ we have $N=1$, and both sides are equal. Let $k\ge1$. If $N\le2^{k-1}$, the claim holds by induction, since $\delta\ge0$. Otherwise let $M=2^{k-1}$. The chains $x_0,\ldots,x_M$ and $x_M,\ldots,x_N$ have at most $2^{k-1}$ links. So $(x_0|x_M)_w$ and $(x_M|x_N)_w$ are at least the minimum minus $(k-1)\delta$, and $(x_0|x_N)_w$ is at least the smaller one of them minus $\delta$.
+
+  *Step 3.* If $(x|y)_w\le e$, and $d(w,x)-d(x,x')$ and $d(w,y)-d(y,y')$ are greater than $e+2\delta$, then $(x'|y')_w\le e+2\delta$. We have $(x|x')_w\ge d(w,x)-d(x,x')$, since $d(w,x')\ge d(w,x)-d(x,x')$. The same holds for $y$. The chain $x,x',y',y$ has $3\le2^2$ links. By the second step the smallest of $(x|x')_w,(x'|y')_w,(y'|y)_w$ is at most $e+2\delta$. It is not the first or the last one.
+
+  *Step 4.* If $T=T_1\cup T_2$ with $0\in T_1$ and $L\in T_2$, there are $t_1\in T_1$ and $t_2\in T_2$ with $|t_1-t_2|\le2$. Let $u$ be the least upper bound of $T_1$, and choose $t_1\in T_1$ with $t_1\ge u-\frac12$. All points of $T$ that are greater than $u$ lie in $T_2$. If $u+\frac32\ge L$, take $t_2=L$. Otherwise $T$ has a point $t_2$ in $[u+\frac12,u+\frac32]$. In both cases $0\le t_2-t_1\le2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.chains
+requires:
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: Use the inequality in both forms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p$ is a point of a geodesic from $x$ to $y$, then $(x|y)_p=0$ and $(x|y)_w\le d(w,p)$, and if $(x|y)_w\le
+    e$, some $p$ has $d(w,p)\le2e+2\delta+1$.
+  title: A point near a geodesic
+- id: s2
+  output: For $1\le N\le2^k$ we have $(x_0|x_N)_w\ge\min_i(x_{i-1}|x_i)_w-k\delta$.
+  title: Halving
+- id: s3
+  output: If $(x|y)_w\le e$, and $d(w,x)-d(x,x')$ and $d(w,y)-d(y,y')$ are greater than $e+2\delta$, then $(x'|y')_w\le
+    e+2\delta$.
+  title: Moving the end points
+  after:
+  - s2
+- id: s4
+  output: If $T=T_1\cup T_2$ with $0\in T_1$ and $L\in T_2$, there are $t_1\in T_1$ and $t_2\in T_2$ with $|t_1-t_2|\le2$.
+  title: Two sets that cover
+hypotheses:
+- hypothesis: $T$ meets every closed interval of length $1$
+  used_in:
+  - s1
+  - s4
+  note: For sparser sets the constants get larger.

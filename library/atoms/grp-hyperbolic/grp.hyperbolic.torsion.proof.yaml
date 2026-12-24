@@ -1,0 +1,55 @@
+id: grp.hyperbolic.torsion.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: The centres of a finite set
+gist: The points from which a finite set looks smallest lie close together, and a symmetry of the set moves each
+  of them only a little.
+body: |-
+  *The idea*
+
+  In the plane a bounded set lies in exactly one smallest disc, and a symmetry of the set fixes its centre. In a hyperbolic space the centre is determined up to a bounded error.
+
+  *The argument*
+
+  *Step 1.* For a finite nonempty set $H\subseteq G$ let $r(x)=\max_{h\in H}d(x,h)$, let $r$ be the least value of this function on $G$, and call $x$ a centre if $r(x)=r$; then any two centres have a distance of at most $4\delta+1$. The values are integers, so there is a least one. Let $x$ and $y$ be centres and $l=d(x,y)$. On a geodesic from $x$ to $y$ there is a point $m$ with $d(x,m)\le\frac{l+1}2$ and $d(m,y)\le\frac{l+1}2$. There is $h\in H$ with $d(m,h)\ge r$. So
+  $$l+r\le d(x,y)+d(m,h)\le\max\bigl(d(x,m)+d(y,h),\;d(y,m)+d(x,h)\bigr)+2\delta\le\tfrac{l+1}2+r+2\delta.$$
+  This gives $l\le4\delta+1$.
+
+  *Step 2.* If $H$ is a finite subgroup, there is $x\in G$ with $|x^{-1}hx|\le4\delta+1$ for all $h\in H$. Let $x$ be a centre of the set $H$. For $h\in H$ we have $hH=H$, and left multiplication by $h$ keeps distances. So $hx$ is a centre too. By the first step $|x^{-1}hx|=d(x,hx)\le4\delta+1$.
+
+  *Step 3.* The finite subgroups form finitely many conjugacy classes, and so do the elements of finite order. The ball of radius $4\delta+1$ is a finite set with $b(4\delta+1)$ elements, and it has finitely many subsets. By the second step each finite subgroup is conjugate to one that is contained in it. An element of finite order lies in the finite subgroup that it generates, so it is conjugate to an element of the ball. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.torsion
+requires:
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: Use the inequality for two centres, a point between them and a point of the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a finite nonempty set $H\subseteq G$ let $r(x)=\max_{h\in H}d(x,h)$, let $r$ be the least value of
+    this function on $G$, and call $x$ a centre if $r(x)=r$; then any two centres have a distance of at most $4\delta+1$.
+  title: Centres are close together
+- id: s2
+  output: If $H$ is a finite subgroup, there is $x\in G$ with $|x^{-1}hx|\le4\delta+1$ for all $h\in H$.
+  title: Conjugation into a ball
+  after:
+  - s1
+- id: s3
+  output: The finite subgroups form finitely many conjugacy classes, and so do the elements of finite order.
+  title: Finitely many classes
+  after:
+  - s2
+hypotheses:
+- hypothesis: $H$ is finite
+  used_in:
+  - s1
+  note: So the greatest distance from a point to $H$ is defined.

@@ -1123,6 +1123,7 @@ constructible/what-can-one-tool-alone:
 separable/what-derivative-detect:
   first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
 separable/what-replaces-symmetry-when-there:
+  adjoin/what-one-algebraic-number-generate: fld.inseparable.derivations uses fld.choices.powers
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
   galois/what-group-automorphisms-fix: ring.differentials.separable uses fld.galois.equivalent
   separable/what-derivative-detect: ring.differentials.separable uses ring.multiple.irreducible
@@ -1169,6 +1170,11 @@ radicals/which-equations-prime-degree-can:
   orbit-counting/classes-in-a-normal-subgroup: fld.inverse-galois.affine-group uses grp.actions.normal-subgroup-orbits-equal-size
   radicals/why-fifth-degree-fail: fld.inverse-galois.prime-degree uses fld.galois.radicals
   solvable/which-groups-built-from-abelian: fld.inverse-galois.affine-group uses grp.solvable.closure-properties
+radicals/what-roots-do-round-loop:
+  coverings/what-can-lifted: fld.parameter.loops uses top.coverings.homotopy-lifting, and 1 more
+  implicit/what-invertible-derivative-give: fld.parameter.loops uses ana.contract.implicit-function
+  polynomials/when-two-polynomials-share-root: fld.parameter.loops uses ring.roots.discriminant
+  radicals/why-fifth-degree-fail: fld.parameter.abel-ruffini uses fld.galois.quintic
 kummer/which-extensions-made-nth-roots:
   galois/what-group-automorphisms-fix: fld.galois.artin-schreier uses fld.galois.equivalent, and 2 more
   infinite-galois/what-profinite-group: fld.infinite-galois.artin-schreier uses fld.infinite-galois.duality, and 1 more
@@ -1181,17 +1187,10 @@ kummer/what-can-said-about-element:
 kummer/which-fields-made-roots-unity:
   polynomials/what-content-polynomial-carry: fld.galois.cyclotomic uses ring.content.gauss, and 1 more
 inverse-galois/which-groups-come-easily:
-  coset-actions/kernel: fld.inverse-galois.symmetric uses grp.permutations.cayley
-  cyclic/units-prime: fld.galois.abelian-inverse uses grp.foundations.units-mod-prime-cyclic
-  fg-abelian/why-every-finite-abelian-group: fld.galois.abelian-inverse uses grp.abelian.finite-structure
-  finite-fields/which-contains-which: fld.inverse-galois.symmetric uses fld.finite.fixed-field
-  galois/what-group-automorphisms-fix: fld.inverse-galois.noether uses fld.galois.equivalent, and 1 more
+  galois/what-group-automorphisms-fix: fld.inverse-galois.noether uses fld.galois.equivalent, and 2 more
   galois/why-nothing-lost-either-direction: fld.galois.abelian-inverse uses fld.galois.normal-subgroups, and 1 more
-  group-of-equation/how-can-group-found-without: fld.inverse-galois.symmetric uses fld.inverse-galois.discriminant
-  kummer/which-fields-made-roots-unity: fld.galois.abelian-inverse uses fld.galois.cyclotomic
-  primes-first/which-classes-contain-infinitely-many: fld.galois.abelian-inverse uses nt.primes.one-mod-n
-  separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive
-  split-ring/many-ideals: fld.inverse-galois.symmetric uses ring.crt.family
+  riemann-surfaces/what-counting-branch-points-give: fld.parameter.complex-groups uses geo.riemann-surfaces.monodromy, and 1 more
+  separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive, and 2 more
 finite-fields/why-there-one-field-for:
   adjoin/how-degrees-multiply: fld.finite.prime-base uses fld.tower.count
   first-rings/what-characteristic: ring.multiple.field-size uses ring.characteristic.divisibility
@@ -1232,6 +1231,8 @@ transcendence/what-derivations-see:
   adjoin/how-degrees-multiply: fld.transcendental.derivations uses fld.tower.degree
   adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
+transcendence/which-integrals-have-no-formula:
+  galois/what-group-automorphisms-fix: fld.liouville.theorem uses fld.galois.equivalent
 ordered/what-prevents-order:
   choice/how-many-forms-choice-appear: logic.real.orders uses grp.order.zorn
 ordered/what-special-about-real-numbers:
@@ -1249,14 +1250,15 @@ ordered/when-function-never-negative-sum:
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
   ordered/what-special-about-real-numbers: logic.real.positivstellensatz uses logic.real.closure, and 1 more
 brauer/how-they-form-group:
-  annihilate/why-operator-satisfy-own-polynomial: ring.simple-algebras.norm uses lin.charpoly.cayley-hamilton
-  brauer/what-central-simple-algebra: ring.simple-algebras.brauer uses ring.noncomm.central-tensor, and 2 more
+  brauer/how-one-built-from-cyclic: fld.descent.brauer-cohomology uses ring.simple-algebras.crossed, and 2 more
+  brauer/what-central-simple-algebra: fld.descent.brauer-cohomology uses ring.simple-algebras.splitting, and 4 more
 brauer/how-one-built-from-cyclic:
-  brauer/how-they-form-group: ring.simple-algebras.crossed uses ring.simple-algebras.brauer
   brauer/what-central-simple-algebra: ring.simple-algebras.crossed uses ring.noncomm.skolem-noether, and 1 more
 descent/what-form-object-look-like:
   brauer/how-one-built-from-cyclic: ring.simple-algebras.conic uses geo.quaternions.general
+  galois/what-group-automorphisms-fix: fld.descent.vector-spaces uses fld.galois.artin
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck
+  tensors/what-tensor: fld.descent.vector-spaces uses lin.multilinear.tensor-basis
 exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:
@@ -1760,6 +1762,7 @@ projective/what-pappus-desargues-know-about:
   gl/how-group-act-on-lines: geo.projective.quadrilateral uses grp.linear.projective-frames
   projective/what-point-at-infinity: geo.projective.moulton uses geo.projective.completion
 projective/when-plane-made-only-points:
+  affine/numbers-from-parallels: geo.coordinates.theorem uses geo.coordinates.rigid
   projective/what-pappus-desargues-know-about: geo.projective.moulton uses geo.plane.desargues
   projective/what-point-at-infinity: comb.designs.latin uses geo.projective.completion, and 2 more
   sums-squares/when-prime-sum-two-squares: geo.projective.bruck-ryser uses nt.squares.which
@@ -1804,7 +1807,10 @@ riemannian/what-curvature-say-about-whole:
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
 riemannian/what-can-heard-shape:
+  distributions/what-weak-derivative-worth: geo.drums.transplant uses ana.sobolev.weak
+  distributions/when-weak-solution-exist: geo.drums.tones uses ana.sobolev.dirichlet
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
+  fourier-transform/how-function-recovered-from-transform: geo.drums.weyl uses ana.transform.plancherel
 hyperbolic/what-hyperbolic-plane-look-like:
   circles/which-maps-sphere-these: geo.hyperbolic.geodesics uses geo.projective.mobius-circles
 hyperbolic/what-angles-determine:
@@ -1817,15 +1823,8 @@ hyperbolic/what-motions:
   hyperbolic/what-hyperbolic-plane-look-like: geo.hyperbolic.classification uses geo.hyperbolic.geodesics
 hyperbolic/which-triangles-tile-which-surface:
   cycles/what-generates-symmetric-group: grp.free.polyhedral-presentations uses grp.permutations.generators-of-sn, and 1 more
-  euler/why-count-not-depend-on: top.surfaces.symmetries uses comb.graphs.genus
-  fibres/equal-cosets: grp.free.polyhedral-presentations uses grp.cosets.coset-equality
-  homs/out-of-cyclic: grp.free.triangle-presentation-symmetry uses grp.homs.determined-on-generators
-  larger-specimens/what-tetrahedron-show: grp.free.polyhedral-presentations uses grp.zoo.a4-generators-and-presentation
-  no-simple-order/order-sixty: grp.free.polyhedral-presentations uses grp.zoo.a5-normal-subgroups
-  presentations/how-familiar-group-recognised-from: grp.free.polyhedral-presentations uses grp.free.dihedral-presentation
+  inside-surface/what-not-change-when-surface: geo.tilings.spherical uses geo.surfaces.girard, and 1 more
   presentations/what-largest-group-obeys-given: grp.free.polyhedral-presentations uses grp.free.presentation-recognition, and 1 more
-  presentations/when-table-cosets-come-end: grp.free.polyhedral-presentations uses grp.free.coset-count-bound
-  subgroups/generate: grp.free.triangle-presentation-symmetry uses grp.foundations.check-on-generators
 helly/when-can-wall-put-between:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 lattice-points/what-good-basis-lattice:
@@ -1855,9 +1854,10 @@ cut-and-paste/when-frame-stand-still:
   rank/why-row-rank-column-rank: geo.rigidity.maxwell uses lin.rank.row-is-column
 cut-and-paste/can-closed-surface-move:
   cut-and-paste/when-frame-stand-still: geo.rigidity.convex uses geo.rigidity.maxwell
-  euler/why-count-not-depend-on: geo.rigidity.convex uses geo.polytopes.euler
+  euler/why-count-not-depend-on: geo.cauchy.rigidity uses geo.polytopes.euler, and 1 more
   implicit/what-invertible-derivative-give: geo.rigidity.convex uses ana.contract.implicit-function
-  polytopes/what-face: geo.rigidity.convex uses geo.polytopes.faces
+  polytopes/what-face: geo.cauchy.rigidity uses geo.polytopes.faces, and 1 more
+  polytopes/which-counts-possible: geo.cauchy.rigidity uses geo.polytopes.balinski
 isoperimetric/why-circle:
   fourier-series/what-smoothness-coefficients: ana.fourier.isoperimetric uses ana.fourier.smooth, and 1 more
   fourier-series/why-coefficients-determine-function: ana.fourier.isoperimetric uses ana.fourier.parseval, and 1 more
@@ -1898,10 +1898,7 @@ varieties-dict/which-classical-curves-surfaces-should:
 bezout/what-many-common-points-force:
   bezout/how-one-count-meeting-point: geo.plane-curves.inflection uses geo.plane-curves.bezout, and 2 more
 bezout/what-curve-look-like-at:
-  completion/what-completion: ring.completion.node uses ring.completion.exact
   completion/when-factorisation-lift: ring.completion.node uses ring.completion.hensel, and 1 more
-  polynomials/what-content-polynomial-carry: ring.completion.node uses ring.content.ufd
-  polynomials/why-unique-factorisation-pass-polynomials: ring.completion.node uses ring.content.inheritance
 cubic-group/why-addition-associative:
   bezout/how-one-count-meeting-point: geo.plane-curves.nine-points uses geo.plane-curves.bezout
   bezout/what-many-common-points-force: geo.plane-curves.nine-points uses geo.plane-curves.noether
@@ -1919,6 +1916,17 @@ riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
   coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion, and 1 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
+riemann-surfaces/what-corrects-count:
+  residues/what-happens-near-hole: geo.riemann-roch.principal-parts uses ana.complex.residue
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.theorem uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.principal-parts uses geo.riemann-surfaces.residues, and 2 more
+riemann-surfaces/which-points-are-zeros-and-poles:
+  holomorphic/how-rigid-such-function: geo.riemann-roch.jacobian uses ana.complex.open-mapping
+  implicit/what-invertible-derivative-give: geo.riemann-roch.jacobian uses ana.contract.inverse-function
+  residues/what-happens-near-hole: geo.riemann-roch.abel uses ana.complex.residue
+  riemann-surfaces/what-corrects-count: geo.riemann-roch.jacobian uses geo.riemann-roch.theorem
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.abel uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.abel uses geo.riemann-surfaces.degree, and 1 more
 schemes/what-affine-scheme:
   sheaves/what-sheaf: geo.schemes.closed-immersions uses top.sheaves.stalks, and 1 more
 schemes/what-scheme-known-by:

@@ -1,0 +1,54 @@
+id: x.geo.cauchy.octahedron.solution
+kind: solution
+cluster: geo-cauchy
+status: draft
+title: Find the pattern, then use rigidity
+gist: Counting shows that there are six vertices, and the pattern of the octahedron is the only possible one.
+body: |-
+  *The answer*
+
+  (a) $P$ has six vertices, and its pattern is that of the octahedron, so it is congruent to the regular octahedron with side $1$. (b) Apply the theorem to $P$ and $P$ itself.
+
+  *The argument*
+
+  *Step 1.* $P$ has $6$ vertices, $12$ edges and $8$ facets. Four facets meet at each vertex, so four edges do too. So $2E=4V$ and $3F=2E=4V$. With $V-E+F=2$ this gives $V-2V+\frac43V=2$, so $V=6$.
+
+  *Step 2.* The pattern of edges and facets is that of an octahedron. Each vertex has four neighbours among the five other vertices, so there is exactly one vertex to which it is not joined. So the vertices form three pairs $\{a,a'\},\{b,b'\},\{c,c'\}$, and two vertices are joined exactly if they are not a pair. A facet consists of three vertices that are joined to each other, so it has one from each pair. There are $8$ such triples and $8$ facets. So all of them are facets.
+
+  *Step 3.* Part (a) holds. By Step 2 there is a bijection from the vertices of $P$ to those of the regular octahedron with side $1$ that respects edges and facets. All edges have the length $1$. By [[geo.cauchy.rigidity]] it comes from an isometry.
+
+  *Step 4.* Part (b) holds. Let $\psi$ be a bijection of the vertices of $P$ that respects edges and facets and preserves the lengths of the edges. Any two vertices of a triangle are joined by an edge. So $\psi$ preserves all distances within the facets, and [[geo.cauchy.rigidity]] with $P'=P$ gives an isometry that agrees with $\psi$ on the vertices. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.cauchy.octahedron
+requires:
+- atom: geo.cauchy.rigidity
+  capability: apply
+  reason: Pass from the pattern and the faces to the solid.
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: Count vertices, edges and facets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $P$ has $6$ vertices, $12$ edges and $8$ facets.
+  title: The numbers
+- id: s2
+  output: The pattern of edges and facets is that of an octahedron.
+  title: The pattern
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Conclusion
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Symmetries

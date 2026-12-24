@@ -1,0 +1,27 @@
+id: prob.donsker.theorem
+kind: statement
+cluster: prob-donsker
+status: draft
+title: Donsker's theorem
+gist: Seen from far away a random walk with independent steps that have the same distribution with mean zero and
+  variance one looks like Brownian motion, and this holds for whole paths.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent with the same distribution, $E(X_i)=0$ and $E(X_i^2)=1$. Let $W_n$ be the rescaled walks and $B$ a Brownian motion with continuous paths, both regarded as random elements of the space $C$ of the continuous functions on $[0,1]$ with the maximum norm.
+
+  Let $F:C\to\mathbb R$ be a bounded Borel function, and suppose that almost surely $F$ is continuous at the point $B$ of $C$. Then
+  $$E(F(W_n))\to E(F(B)).$$
+  In particular this holds for every bounded continuous $F$.
+
+  So if $\Phi:C\to\mathbb R$ is a Borel function that is almost surely continuous at $B$, then $\Phi(W_n)$ converges in distribution to $\Phi(B)$. The limit does not depend on the distribution of the steps.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: prob.donsker.path
+  capability: read
+  reason: Know the rescaled walk as a random element of a space of functions.
+relations:
+- relation: generalises
+  target: prob.limits.clt
+  reason: The central limit theorem is the statement for the value at the time one.

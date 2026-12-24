@@ -1,0 +1,28 @@
+id: geo.drums.transplant
+kind: statement
+cluster: geo-drums
+status: draft
+title: Transplanting a vibration
+gist: If two drums are made of copies of one triangle, a matrix that respects the gluing carries the vibrations
+  of one to the other.
+body: |-
+  Let $\Delta$ be a closed triangle in the plane with the sides $a,b,c$. Let $D$ be the interior of a union of $n$ triangles $\Delta_1,\ldots,\Delta_n$ without common inner points, with isometries $g_i:\Delta\to\Delta_i$. For each side $s$ let $\pi_s$ be a permutation of $\{1,\ldots,n\}$ with $\pi_s^2=1$ such that
+
+  - if $\pi_s(i)=j\ne i$, then $g_i=g_j$ on $s$, and the inner points of the segment $g_i(s)$ belong to $D$,
+  - if $\pi_s(i)=i$, then $g_i(s)$ lies in the border of $D$.
+
+  Let $A_s$ be the matrix with the entry $1$ at $(i,\pi_s(i))$ if $\pi_s(i)\ne i$, the entry $-1$ at $(i,i)$ if $\pi_s(i)=i$, and $0$ elsewhere. Let $D'$ be a second domain made in this way from $n$ copies $g'_j(\Delta)$ of the same triangle, with the matrices $B_s$.
+
+  If there is an invertible real matrix $T$ with $TA_s=B_sT$ for the three sides $s$, then $D$ and $D'$ have the same tones with the same multiplicities.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.drums.tones
+  capability: read
+  reason: Know what the tones of a domain are.
+relations:
+- relation: same-idea-as
+  target: comb.spectra.false-isospectral
+  reason: There, too, one linear map exchanges the solutions of two problems.

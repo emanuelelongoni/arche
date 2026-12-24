@@ -1,0 +1,26 @@
+id: geo.tilings.triangle
+kind: statement
+cluster: geo-tilings
+status: draft
+title: Triangles with angles that divide a straight angle
+gist: Three whole numbers decide whether the triangle with the corresponding angles lives on the sphere, in the
+  plane or in the hyperbolic plane.
+body: |-
+  Let $p\ge q\ge r\ge2$ be integers and $S=\frac1p+\frac1q+\frac1r$.
+
+  (a) There is a triangle with the angles $\frac\pi p,\frac\pi q,\frac\pi r$ on the unit sphere if $S>1$, in the Euclidean plane if $S=1$, and in the hyperbolic plane if $S<1$. In each case there is none in the other two geometries.
+
+  (b) $S>1$ holds exactly for $(p,q,r)=(n,2,2)$ with $n\ge2$ and for $(3,3,2)$, $(4,3,2)$, $(5,3,2)$. $S=1$ holds exactly for $(3,3,3)$, $(4,4,2)$, $(6,3,2)$.
+
+  On the sphere and in the hyperbolic plane the triangle is determined up to an isometry. In the Euclidean plane it is determined up to a similarity.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.girard
+  capability: read
+  reason: Know spherical triangles and their angles.
+- atom: geo.hyperbolic.angles
+  capability: read
+  reason: Know which angles occur in the hyperbolic plane.

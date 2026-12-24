@@ -1,0 +1,48 @@
+id: comb.wqo.graph-minors
+kind: statement
+cluster: comb-wqo
+status: draft
+title: The graph minor theorem
+gist: In every infinite list of finite graphs one of them can be obtained from a later one by deleting and contracting.
+body: |-
+  (Robertson and Seymour) Let $G_1,G_2,\ldots$ be an infinite sequence of finite graphs. There are $i<j$ such that $G_i$ is a minor of $G_j$.
+
+  By [[comb.wqo.obstructions]] this says: for every property of finite graphs that is inherited by minors there are finitely many graphs $H_1,\ldots,H_k$ such that a graph has the property exactly if it has none of the $H_i$ as a minor.
+
+  *Status*
+
+  This theorem is quoted and not proved here. The proof of N. Robertson and P. D. Seymour appeared in the series *Graph Minors* I to XX, for the most part in the Journal of Combinatorial Theory, Series B, between 1983 and 2004. The statement on sequences of graphs is the main result of part XX, *Wagner's conjecture* (2004).
+
+  *What the proof has to do with trees*
+
+  Kruskal's theorem settles trees. In part IV of the series Robertson and Seymour extend it to all graphs whose tree-width is at most a fixed number: such a graph is arranged along a tree, and its bags play the role of labels. If the tree-widths in the sequence are not bounded, some graph in it contains a large grid as a minor, and with it every planar graph up to a certain size. So if $G_1$ is planar, it is a minor of a later graph. The main part of the work concerns sequences in which no graph is planar. There the graphs without a fixed minor are described by surfaces.
+
+  *An example of a finite test*
+
+  For the property of being planar the finite list consists of two graphs, by [[comb.minors.wagner]]. For other properties the theorem says that a finite list exists, but its proof does not produce the list.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know minors.
+- atom: comb.wqo.obstructions
+  capability: read
+  reason: Know why the theorem gives finite tests.
+relations:
+- relation: illuminates
+  target: comb.minors.wagner
+  reason: It says that a finite list like the one for planar graphs exists for every property that is inherited
+    by minors.
+- relation: generalises
+  target: comb.wqo.trees
+  reason: For minors, trees are a case in which a short proof is known.
+parts:
+- id: status
+  title: Status
+- id: what-the-proof-has-to-do-with-trees
+  title: What the proof has to do with trees
+- id: an-example-of-a-finite-test
+  title: An example of a finite test

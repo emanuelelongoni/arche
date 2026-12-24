@@ -1,0 +1,36 @@
+id: geo.coordinates.desargues
+kind: definition
+cluster: geo-coordinates
+status: draft
+title: Desargues's theorem as a property of a plane
+gist: In a plane without coordinates the theorem of Desargues is not a theorem but a condition, which a plane may
+  or may not satisfy.
+body: |-
+  Let $\mathcal A$ be an affine plane. We say that *the theorem of Desargues holds in* $\mathcal A$ if the following two conditions are satisfied for all points $A,B,C,A',B',C'$ of $\mathcal A$.
+
+  (D1) Let $a,b,c$ be three different parallel lines with $A,A'\in a$, $B,B'\in b$, $C,C'\in c$. If $AB\parallel A'B'$ and $AC\parallel A'C'$, then $BC\parallel B'C'$.
+
+  (D2) Let $a,b,c$ be three different lines through a point $O$ with $A,A'\in a$, $B,B'\in b$, $C,C'\in c$, all six points different from $O$. If $AB\parallel A'B'$ and $AC\parallel A'C'$, then $BC\parallel B'C'$.
+
+  *Where this comes from*
+
+  In the projective plane that arises from $\mathcal A$ by adding points at infinity, the theorem of Desargues says that two triangles in perspective from a point have corresponding sides that meet on one line. The conditions (D1) and (D2) are the case in which this line is the line at infinity: corresponding sides are parallel. In (D1) the centre of the perspective is itself at infinity.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.projective.completion
+  capability: read
+  reason: Know affine planes and parallel lines.
+relations:
+- relation: illuminates
+  target: geo.plane.desargues
+  reason: There the statement is proved from coordinates; here it is an assumption from which coordinates will be
+    made.
+- relation: contrasts-with
+  target: geo.projective.moulton
+  reason: In that plane the condition fails.
+parts:
+- id: where-this-comes-from
+  title: Where this comes from

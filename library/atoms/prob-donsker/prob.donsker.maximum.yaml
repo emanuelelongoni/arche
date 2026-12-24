@@ -1,0 +1,18 @@
+id: prob.donsker.maximum
+kind: statement
+cluster: prob-donsker
+status: draft
+title: The highest point of a long random walk
+gist: The limit distribution of the maximum of a random walk is computed on Brownian motion, where symmetry gives
+  it at once.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent with the same distribution, $E(X_i)=0$, $E(X_i^2)=1$, and $S_k=X_1+\cdots+X_k$, $S_0=0$. For every $x\ge0$
+  $$P\Bigl(\max_{0\le k\le n}S_k\le x\sqrt n\Bigr)\to\sqrt{\frac2\pi}\int_0^xe^{-s^2/2}\,ds.$$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: prob.donsker.theorem
+  capability: read
+  reason: Know that rescaled walks converge to Brownian motion.

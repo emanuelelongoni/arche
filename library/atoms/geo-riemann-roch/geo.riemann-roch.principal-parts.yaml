@@ -1,0 +1,26 @@
+id: geo.riemann-roch.principal-parts
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: Functions and forms with prescribed poles
+gist: Poles can be prescribed on a compact surface as long as the sums of residues that must vanish do vanish.
+body: |-
+  Let $X$ be a compact Riemann surface. At each point $x$ of a finite set $S\subset X$ let a meromorphic function $r_x$ and a meromorphic form $s_x$ be given on a neighbourhood of $x$, holomorphic except at $x$.
+
+  (a) There is a meromorphic function $f$ on $X$, holomorphic outside $S$, such that $f-r_x$ is holomorphic at each $x\in S$, if and only if
+  $$\sum_{x\in S}\operatorname{Res}_x(r_x\omega)=0\qquad\text{for all }\omega\in\Omega(X).$$
+
+  (b) There is a meromorphic form $s$ on $X$, holomorphic outside $S$, such that $s-s_x$ is holomorphic at each $x\in S$, if and only if $\sum_{x\in S}\operatorname{Res}_xs_x=0$.
+
+  In particular there are meromorphic functions on $X$ that are not constant, and for $x\ne y$ there is a form whose only poles are simple ones at $x$ and $y$, with the residues $1$ and $-1$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-surfaces.residues
+  capability: read
+  reason: Know that the residues of a form add up to zero.
+- atom: geo.riemann-roch.dbar
+  capability: read
+  reason: Know the space of holomorphic forms.

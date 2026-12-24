@@ -1991,6 +1991,7 @@ import Arche.Lessons.Transform.Sampling
 import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Index.C25
 import Arche.Lessons.Index.C26
+import Arche.Lessons.Index.MissingGeometry
 import Arche.Lessons.Index.L01
 import Arche.Lessons.Index.U24
 import Arche.Lessons.Index.W17

@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* The homomorphism exists with the stated properties. For $f\in C(\sigma(a))$ the function $\chi\mapsto f(\chi(a))$ is continuous on $X_B$. Let $f(a)$ be the element of $B$ whose transform it is. The Gelfand transform preserves products, conjugation and norms. For $f(z)=z$ we get $a$. The spectrum of $f(a)$ is the set of the values of its transform.
 
-  *Step 4.* There is only one such homomorphism. Its values are determined on all polynomials in $z$ and $\bar z$, and these are dense in $C(\sigma(a))$ by the theorem of Stone and Weierstrass. $\blacksquare$
+  *Step 4.* There is only one such homomorphism. Its values are determined on all polynomials in $z$ and $\bar z$, and these are dense in $C(\sigma(a))$ by [[top.compact.stone-weierstrass]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -28,6 +28,12 @@ requires:
 - atom: ana.banach-algebras.c-star
   capability: apply
   reason: Identify a commutative algebra with continuous functions.
+- atom: ana.banach-algebras.characters
+  capability: apply
+  reason: Every spectral value is the value of a character.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Polynomials in $z$ and its conjugate are dense in the continuous functions.
 parts:
 - id: idea
   title: The idea
@@ -52,3 +58,11 @@ steps:
   title: Only one
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/BanachAlgebras/Calculus.lean
+  declaration: Arche.Lessons.BanachAlgebras.Calculus.calculus
+  scope: 'Existence and uniqueness of the continuous *-homomorphism from C(σ(a)) with z sent to a, the norm as an
+    attained maximum, and the spectrum as the set of values. All four steps are followed: inverses stay in B by
+    the shift b + it and then by b*b, the characters of B are homeomorphic to σ(a), the homomorphism is the inverse
+    Gelfand transform of B, and Stone-Weierstrass gives uniqueness. It uses the certified commutative case from
+    CStar.lean and not the functional calculus of Mathlib.'

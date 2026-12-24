@@ -1,0 +1,18 @@
+id: comb.matchings.gallai
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Gallai's lemma
+gist: If every vertex can be left over, then exactly one vertex is left over.
+body: |-
+  A graph $K$ is *factor-critical* if for every vertex $v$ of $K$ the graph $K-v$ has a perfect matching.
+
+  Let $G$ be a connected graph with at least one vertex, and suppose that for every vertex $v$ some maximum matching misses $v$. Then every maximum matching of $G$ misses exactly one vertex. So $G$ is factor-critical, and the number of its vertices is odd.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know maximum matchings and the vertices that they miss.

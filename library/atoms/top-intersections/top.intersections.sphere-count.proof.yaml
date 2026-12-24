@@ -1,0 +1,77 @@
+id: top.intersections.sphere-count.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by a form with a pole that is almost there
+gist: The area form of the sphere differs from a form concentrated near one point only by a derivative.
+body: |-
+  *The idea*
+
+  Let $e=(0,0,1)$. The area form of $S^2$ is not a derivative, but it becomes one if one subtracts a form of the same total mass that is concentrated near $e$.
+
+  *The argument*
+
+  For $f=(x,y,z)$ with values in $S^2$ let $J=\det(f,\partial_sf,\partial_tf)$. As $\partial_sf$ and $\partial_tf$ are perpendicular to $f$, we have $\partial_sf\times\partial_tf=Jf$. So the forms $dx\wedge dy$, $dy\wedge dz$ and $dz\wedge dx$ become $zJ$, $xJ$ and $yJ$ times $ds\wedge dt$.
+
+  *Step 1.* Let $e=(0,0,1)$. For every $\varepsilon>0$
+  $$\sum_i\iint J_i\,ds\,dt=(2\varepsilon+\varepsilon^2)\sum_i\iint\frac{J_i}{(1-z_i+\varepsilon)^2}\,ds\,dt.$$
+  Take the form $\beta=\frac{x\,dy-y\,dx}{1-z+\varepsilon}$. Let $w=1-z$. Then $x^2+y^2=w(2-w)$, and $d\beta$ becomes $J\,ds\wedge dt$ times
+  $$\frac{2z}{w+\varepsilon}-\frac{x^2+y^2}{(w+\varepsilon)^2}=\frac{2(1-w)(w+\varepsilon)-w(2-w)}{(w+\varepsilon)^2}=\frac{2\varepsilon+\varepsilon^2}{(w+\varepsilon)^2}-1.$$
+  By the fundamental theorem of calculus the integral of $d\beta$ over a square is the integral of $\beta$ over its border, counterclockwise. Paired sides are mapped to the same curve with opposite directions. So the sum over all squares is $0$.
+
+  *Step 2.* Part (a) holds. After a rotation of $\mathbb R^3$, which does not change $J$, let $e=(0,0,1)$. At a solution $(s_0,t_0)$ of $f_i=e$ the map $(x,y)$ has the determinant $J_i\ne0$. By [[ana.contract.inverse-function]] it is bijective from a neighbourhood $U$ to a disc $x^2+y^2<\eta^2$. So the solutions are isolated, and as $I\times Q$ is compact, there are finitely many. Choose the $U$ disjoint, inside the squares, with $z>0$ and $J_i\ne0$. Outside of them $1-z_i$ has a positive minimum. So the contribution of this part to the right side of the first step tends to $0$ for $\varepsilon\to0$. On $U$ we use [[ana.lebesgue.change-of-variables]] with $dx\,dy=z|J_i|\,ds\,dt$ and then polar coordinates, where $r\,dr=-z\,dz$. If $z_0=\sqrt{1-\eta^2}$, the contribution of $U$ is the sign of $J_i$ times
+  $$(2\varepsilon+\varepsilon^2)\,2\pi\int_{z_0}^1\frac{dz}{(1-z+\varepsilon)^2}=2\pi(2\varepsilon+\varepsilon^2)\Bigl(\frac1\varepsilon-\frac1{1-z_0+\varepsilon}\Bigr)\to4\pi.$$
+
+  *Step 3.* Part (b) holds. Let $W\subseteq S^2$ be open and not empty. After a rotation and after replacing $W$ by a smaller set let $z>0$ on $W$. Then $W$ is mapped bijectively to an open set $W'$ of the plane by $(x,y)$. On the open set where $z_i>0$ the map $(x_i,y_i)$ has the determinant $z_iJ_i$. So by [[top.morse.sard]] the $(x,y)$ of the points $f_i(s,t)$ with $z_i>0$ and $J_i(s,t)=0$ form a set of measure $0$. The same theorem for the maps $(u,u')\mapsto(x_i,y_i)(c_k(u))$, whose determinant is $0$, shows that the images of the sides have measure $0$. So $W'$ contains a point outside of all these sets. It belongs to a regular point.
+
+  *Step 4.* Part (c) holds. The integrand is continuous on the compact set of all $(u,s,t)$. So $A(f^u)$ depends continuously on $u$, and it is an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.sphere-count
+requires:
+- atom: top.intersections.squares
+  capability: apply
+  reason: Cancel the integrals along paired sides.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the map near a point where the determinant is not zero.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Replace an integral over the square by one over a part of the sphere.
+- atom: top.morse.sard
+  capability: apply
+  reason: Find points that are not images of critical points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $e=(0,0,1)$.
+  title: The form
+- id: s2
+  output: Part (a) holds.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Regular points
+- id: s4
+  output: Part (c) holds.
+  title: Deformations
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorFields/SphereCount.lean
+  declaration: Arche.Lessons.VectorFields.SphereCount.sphereCount
+  scope: 'Parts (a), (b), (c) for a finite family of maps on unit squares with paired sides, twice continuously
+    differentiable on open sets containing the square, with values in the sphere on the square. As in the prose:
+    the form (x dy - y dx)/(1 - z + ε) and the border integrals that cancel (SphereArea.lean), the inverse function
+    theorem, change of variables and polar coordinates near the solutions, null sets of critical values for the
+    regular points, and continuity of an integer. Finiteness of the solutions, existence of regular points and integrality
+    are proved.'

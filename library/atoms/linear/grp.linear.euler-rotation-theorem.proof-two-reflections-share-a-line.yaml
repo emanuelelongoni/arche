@@ -1,0 +1,106 @@
+id: grp.linear.euler-rotation-theorem.proof-two-reflections-share-a-line
+kind: proof
+cluster: linear
+status: draft
+proves: grp.linear.euler-rotation-theorem
+title: Two reflections share a line
+gist: A rotation of space is a product of two reflections, and the line common to the two mirrors is fixed.
+body: |-
+  *The idea*
+
+  An element of $SO(3)$ is a product of two reflections, each in a plane through $0$. Two planes through $0$ in $\mathbb{R}^3$ have a line in common. Both reflections fix every vector of that line, so their product does too.
+
+  *Notation*
+
+  For a non-zero vector $a \in \mathbb{R}^3$, $a^\perp$ is the plane of vectors $x$ with $x \cdot a = 0$, and $s_a$ is the reflection in that plane ([[grp.linear.reflection-in-a-hyperplane]]). $|x| = \sqrt{x \cdot x}$ is the length of $x$.
+
+  *The argument*
+
+  *Step 1.* Two mirrors. By part 4 of [[grp.linear.reflections-generate-orthogonal-groups]], every element of $SO(3)$ is a product of two reflections. So there are non-zero vectors $a, b \in \mathbb{R}^3$ with $A = s_a s_b$.
+
+  *Step 2.* The two mirrors have a line in common, and $A$ fixes it. The mirrors are the planes $a^\perp$ and $b^\perp$. Consider the linear map
+
+  $$T \colon \mathbb{R}^3 \to \mathbb{R}^2, \qquad T(x) = (x \cdot a,\; x \cdot b) .$$
+
+  Its kernel is the set of $x$ with $x \cdot a = 0$ and $x \cdot b = 0$, which is $a^\perp \cap b^\perp$. Its image is a subspace of $\mathbb{R}^2$, so it has dimension at most $2$. By [[grp.linear.rank-nullity]],
+
+  $$\dim (a^\perp \cap b^\perp) = 3 - \dim \operatorname{im} T \ge 3 - 2 = 1 .$$
+
+  So there is a non-zero vector $x$ with $x \cdot a = 0$ and $x \cdot b = 0$. A reflection fixes every vector of its mirror (part 1 of [[grp.linear.reflection-in-a-hyperplane]]), so $s_b(x) = x$ and $s_a(x) = x$. Hence
+
+  $$Ax = s_a(s_b(x)) = s_a(x) = x .$$
+
+  Put $u = x/|x|$, which is possible because $x \ne 0$. Then $|u| = 1$ and $Au = Ax/|x| = u$. This is part 1.
+
+  *Step 3.* The rotation about $u$; parts 2 to 4. Let $u$ be any unit vector with $Au = u$, and apply [[grp.linear.rotation-about-a-fixed-unit-vector]] to $A$ and $u$.
+
+  - *Part 2* is part 1 of that proposition.
+  - *Part 3.* Its part 3 is $\operatorname{tr} A = 1 + 2\cos t$, so $\cos t = (\operatorname{tr} A - 1)/2$ is determined by $A$. If $A = I$ then $\operatorname{tr} A = 3$. Conversely, if $\operatorname{tr} A = 3$ then $\cos t = 1$, hence $\sin t = 0$, and the two equations of part 2 read $Av = v$ and $Aw = w$. So $A$ fixes the three vectors $u, v, w$ of a basis, and $A = I$.
+  - *Part 4.* Let $A \ne I$. By its part 4 the vectors fixed by $A$ are the multiples of $u$. The unit vectors among the multiples $cu$ are those with $|c| = 1$, namely $u$ and $-u$; so a fixed unit vector is determined up to sign. By its part 2 the number $t$ is determined by $A$ and $u$ up to a multiple of $2\pi$, and by its part 5 the vector $-u$ goes with the number $-t$. $\blacksquare$
+
+  *Remarks*
+
+  *Where the hypotheses were used.* That $A$ lies in $SO(3)$, orthogonal with determinant $1$, is what makes it a product of two reflections in Step 1: an orthogonal matrix of determinant $-1$ is a product of one or three reflections. The dimension $3$ enters in Step 2: two planes in a space of dimension $3$ meet in dimension at least $3 - 2 = 1$. In the plane the two mirrors are lines, which meet only in $0$ unless they are equal.
+
+  *No circle.* The theorem on reflections is proved by induction on the codimension of the fixed space and by the determinant; it does not use the present theorem.
+parts:
+- id: idea
+  title: The idea
+- id: notation
+  title: Notation
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: two-mirrors
+  title: Two mirrors
+  output: A is a product of two reflections, in the planes perpendicular to a and to b.
+- id: common-line
+  title: The two mirrors have a line in common, and $A$ fixes it
+  output: 'Core step: the intersection of the two planes is the kernel of a linear map to R², so it contains
+    a non-zero vector, which both reflections fix; so A fixes a unit vector u.'
+  after:
+  - two-mirrors
+- id: normal-form
+  title: The rotation about $u$; parts 2 to 4
+  output: In a positive orthonormal basis beginning with u, A is the rotation by t of the plane perpendicular
+    to u; the trace, the axis and the angle follow.
+  after:
+  - common-line
+hypotheses:
+- hypothesis: A lies in SO(3)
+  used_in:
+  - two-mirrors
+  - normal-form
+  note: It is then a product of two reflections.
+- hypothesis: The dimension is 3
+  used_in:
+  - common-line
+  note: Two planes through 0 meet in at least a line.
+requires:
+- atom: grp.linear.reflections-generate-orthogonal-groups
+  capability: apply
+  reason: Part 4 writes every element of SO(3) as a product of two reflections.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: apply
+  reason: Part 1 says that a reflection fixes every vector of its hyperplane, so both reflections fix
+    the common vector.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: The intersection of two planes through 0 in a space of dimension 3 is the kernel of a linear
+    map to R^2, so it has dimension at least 1.
+- atom: grp.linear.rotation-about-a-fixed-unit-vector
+  capability: apply
+  reason: Once a fixed unit vector is found, that proposition gives the rotation of the perpendicular
+    plane, the trace formula and the uniqueness of the axis and the angle.
+references:
+- grp.linear.reflection-in-a-hyperplane
+- grp.linear.reflections-generate-orthogonal-groups
+- grp.linear.rank-nullity
+- grp.linear.rotation-about-a-fixed-unit-vector
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 660
+  last: 660
+scope_review: reconciled

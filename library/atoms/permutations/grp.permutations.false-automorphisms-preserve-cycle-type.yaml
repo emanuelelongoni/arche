@@ -1,0 +1,32 @@
+id: grp.permutations.false-automorphisms-preserve-cycle-type
+kind: refuted-claim
+cluster: permutations
+status: draft
+title: 'False: automorphisms of a symmetric group preserve cycle type'
+gist: Conjugations preserve cycle type, but in degree 6 there are automorphisms that are not conjugations.
+body: |-
+  *The false claim*
+
+  An automorphism of $S_n$ carries every permutation to a permutation of the same cycle type.
+
+  *Why it is tempting*
+
+  Conjugation by a permutation relabels the points and keeps the cycle type ([[grp.permutations.conjugation-relabels]]), and the cycle type seems to be part of the group structure: it determines the order of the element and the size of its conjugacy class.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim is about every automorphism of S_n.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The claim is that the cycle type is preserved.
+references:
+- grp.permutations.conjugation-relabels
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 799
+  last: 799

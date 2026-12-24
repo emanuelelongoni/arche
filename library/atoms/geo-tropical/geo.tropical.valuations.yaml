@@ -1,0 +1,29 @@
+id: geo.tropical.valuations
+kind: statement
+cluster: geo-tropical
+status: draft
+title: Tropical roots are valuations of roots
+gist: Taking valuations of the coefficients turns a product of linear factors into a tropical product, so the tropical
+  roots are the valuations of the roots.
+body: |-
+  Let $K$ be a field with a valuation $v:K\to\mathbb R\cup\{\infty\}$. For a polynomial $F=\sum_ic_iX^i\ne0$ over $K$ let
+  $$\operatorname{trop}(F)(x)=\min_i(v(c_i)+ix)\qquad(x\in\mathbb R).$$
+
+  (a) For nonzero polynomials $F,G$ we have $\operatorname{trop}(FG)=\operatorname{trop}(F)+\operatorname{trop}(G)$.
+
+  (b) If $F=c\,(X-\alpha_1)\cdots(X-\alpha_n)$ with $c\ne0$, then the tropical roots of $\operatorname{trop}(F)$ are $v(\alpha_1),\ldots,v(\alpha_n)$, with the right multiplicities.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Know valuations of a field.
+- atom: geo.tropical.roots
+  capability: read
+  reason: Know the roots of a tropical polynomial.
+relations:
+- relation: same-idea-as
+  target: nt.padic-analysis.newton-polygon
+  reason: There the same numbers are read off as slopes of a polygon.

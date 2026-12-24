@@ -200,7 +200,7 @@ theorem transversalProductByTwoFactorisations (H K : Subgroup G) (contained : K 
     rw [mul_inv_cancel_left])
   exact congrArg (fun q : S × T × C => product (q.1, q.2.1)) (first.trans second.symm)
 
-private def relativeIndexInsideLargerSubgroup (A B C : Subgroup G) (hBC : B ≤ C) :
+def relativeIndexInsideLargerSubgroup (A B C : Subgroup G) (hBC : B ≤ C) :
     (B.subgroupOf C ⧸ (A.subgroupOf C).subgroupOf (B.subgroupOf C)) ≃ (B ⧸ A.subgroupOf B) where
   toFun := Quotient.map' (Subgroup.subgroupOfEquivOfLe hBC) (by
     intro x y he

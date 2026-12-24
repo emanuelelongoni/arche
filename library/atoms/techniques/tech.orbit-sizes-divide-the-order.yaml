@@ -36,6 +36,7 @@ details:
   - grp.sylow.counting
   - grp.actions.orbit
   - grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
+  - x.grp.actions.orbit-stabiliser.04.solution
   near:
   - tech.count-fixed-points-mod-p
   - tech.count-two-ways
@@ -57,7 +58,8 @@ references:
 relations:
 - relation: catalogue-instance
   target: grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
-  reason: The proof writes the size of the set as a sum of orbit sizes and finds a term that a power of $p$ does not divide.
+  reason: The proof writes the size of the set as a sum of orbit sizes and finds a term that a power of
+    $p$ does not divide.
 - relation: catalogue-instance
   target: grp.actions.class-equation
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -81,7 +83,8 @@ relations:
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.count-fixed-points-mod-p
-  reason: That technique is this one for a group of prime power order, where every divisor but $1$ is a multiple of $p$ and the sum is reduced modulo $p$; here no modulus is given in advance.
+  reason: That technique is this one for a group of prime power order, where every divisor but $1$ is
+    a multiple of $p$ and the sum is reduced modulo $p$; here no modulus is given in advance.
 - relation: confusable-with
   target: tech.count-two-ways
   reason: The technique catalogue identifies these moves as easily confused.
@@ -90,10 +93,17 @@ relations:
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.sum-over-orbits
-  reason: Both split a set into its orbits; that technique evaluates a sum orbit by orbit and ends in an equation, and this one uses only that each orbit size divides the group order and ends in the existence of an orbit.
+  reason: Both split a set into its orbits; that technique evaluates a sum orbit by orbit and ends in
+    an equation, and this one uses only that each orbit size divides the group order and ends in the existence
+    of an orbit.
+- relation: catalogue-instance
+  target: x.grp.actions.orbit-stabiliser.04.solution
+  reason: Step divisors writes 7 as a sum of orbit sizes that divide 15, which forces an orbit of size
+    1.
 grain: tactic
 title: Writing the set as a sum of divisors of the group order
-gist: A group of known order acting on a set of known size leaves few ways for the orbit sizes to add up.
+gist: A group of known order acting on a set of known size leaves few ways for the orbit sizes to add
+  up.
 parts:
 - id: move
   title: The move

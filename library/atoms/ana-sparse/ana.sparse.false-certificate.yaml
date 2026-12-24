@@ -1,0 +1,17 @@
+id: ana.sparse.false-certificate
+kind: refuted-claim
+cluster: ana-sparse
+status: draft
+title: A strict certificate alone
+gist: Perhaps a strict certificate outside the support is enough to make a solution the only one.
+body: Let $A$ be a real $m$ by $n$ matrix with the columns $a_1,\ldots,a_n$, and let $x\in\mathbb R^n$ have the
+  support $S$. If there is $w\in\mathbb R^m$ with $\langle a_i,w\rangle=\frac{x_i}{|x_i|}$ for $i\in S$ and $|\langle
+  a_i,w\rangle|<1$ for $i\notin S$, then $\|z\|_1>\|x\|_1$ for every $z\ne x$ with $Az=Ax$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.duality
+  capability: read
+  reason: Know what a certificate is and what it proves.

@@ -1,0 +1,39 @@
+id: logic.modal.provability
+kind: statement
+cluster: logic-modal
+status: draft
+title: The logic of provability and finite trees
+gist: The logic with Löb's formula as its axiom consists of the formulas that are true in all finite trees in which
+  each node sees everything above it.
+body: |-
+  A *finite tree* is here a finite set $W$ with a transitive relation $<$ for which $w<w$ never holds, with an element $r$, the *root*, such that $r<w$ for all $w\ne r$, and such that any two different elements $u,v$ with $u<w$ and $v<w$ satisfy $u<v$ or $v<u$. It is a frame in which $w$ sees all $v$ with $w<v$, not only the next ones.
+
+  (Segerberg) For a modal formula $A$ with $n$ different parts the following are equivalent.
+
+  (a) $A\in\mathrm{GL}$.
+
+  (b) $A$ is valid in all finite transitive frames in which no state sees itself.
+
+  (c) $A$ is valid in all frames of this kind with at most $2^n$ states.
+
+  (d) $A$ is true at the root of every model on a finite tree.
+
+  By (c) it can be decided whether $A\in\mathrm{GL}$.
+
+  *Without proof*
+
+  (Solovay) Let sentences of arithmetic be put in place of the variables, and let $\Box$ be read as provability in Peano arithmetic. Then $A\in\mathrm{GL}$ if and only if every sentence that arises from $A$ in this way can be proved in Peano arithmetic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know the logic GL.
+- atom: logic.modal.loeb
+  capability: explain
+  reason: See why Löb's formula describes provability.
+parts:
+- id: without-proof
+  title: Without proof

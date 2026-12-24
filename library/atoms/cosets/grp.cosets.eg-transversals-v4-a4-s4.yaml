@@ -13,3 +13,16 @@ source:
 references:
 - grp.cosets.transversal-product
 - grp.cosets.pair-two-towers-of-index-six
+requires:
+- atom: grp.cosets.transversal-product
+  capability: apply
+  reason: The products of the two transversals form a transversal.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Multiply the representatives (1 2) and (1 2 3) to get a transversal of the four-group in S_4.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: One even and one odd permutation represent the two cosets of A_4.
+- atom: grp.cosets.pair-two-towers-of-index-six
+  capability: apply
+  reason: Its second table lists the left cosets of V_4 in A_4.

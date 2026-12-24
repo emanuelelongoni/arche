@@ -49,3 +49,15 @@ requires:
 - atom: grp.cosets.set-product
   capability: read
   reason: For each pair one decides whether the product set is all of $S_4$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Each part asks whether the product set is S_4.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Find which powers of (1 2 3 4) fix 4 or are even.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: A_4 is one of the subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Three of the subgroups are given by generators.

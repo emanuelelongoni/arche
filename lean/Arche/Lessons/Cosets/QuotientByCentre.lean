@@ -19,7 +19,7 @@ theorem subgroupOfCentreNormalByConjugation (N : Subgroup G) (central : N ≤ ce
     rw [mem_center_iff.mp (central hz) g, mul_inv_cancel_right]
     exact hz
 
-private theorem elementIsGeneratorPowerTimesKernel (N : Subgroup G) [N.Normal]
+theorem elementIsGeneratorPowerTimesKernel (N : Subgroup G) [N.Normal]
     (g : G) (generate : zpowers (g : G ⧸ N) = ⊤) (x : G) :
     ∃ i : ℤ, ∃ z ∈ N, x = g ^ i * z := by
   have xPow : (x : G ⧸ N) ∈ zpowers (g : G ⧸ N) := generate.symm ▸ mem_top _
@@ -98,7 +98,7 @@ theorem cyclicQuotientByCentreByGeneratorCentraliser (cyclic : IsCyclic (G ⧸ c
 
 -- Products of powers of g and central elements can be rearranged with the
 -- central factors on the right, and these normal forms are a subgroup.
-private def powersTimesCentre (g : G) : Subgroup G where
+def powersTimesCentre (g : G) : Subgroup G where
   carrier := {x | ∃ i : ℤ, ∃ z ∈ center G, x = g ^ i * z}
   one_mem' := ⟨0, 1, (center G).one_mem, by simp⟩
   mul_mem' {x y} := by
@@ -342,7 +342,7 @@ variable {G : Type*} [Group G]
 theorem centreIndexNotPrimeByCentraliser : ¬ Nat.Prime (center G).index :=
   CentreAndCentralisers.centreExercise14IndexNotPrime
 
-private abbrev CommutingPairs (G : Type*) [Group G] := {p : G × G // p.1 * p.2 = p.2 * p.1}
+abbrev CommutingPairs (G : Type*) [Group G] := {p : G × G // p.1 * p.2 = p.2 * p.1}
 
 theorem centrePairsByFirstCoordinate [Fintype G] :
     Nat.card (CommutingPairs G) =
@@ -404,7 +404,7 @@ private theorem twiceCentraliserCardPointwiseSharp [Fintype G] (x : G)
     exact (by simp [central] : Nat.card G = Nat.card G + if x ∈ center G then Nat.card G else 0) ▸
       (idx ▸ C.index_mul_card)
 
-private theorem centreSumOfPointwiseBounds [Fintype G] :
+theorem centreSumOfPointwiseBounds [Fintype G] :
     (∑ x : G, (Nat.card G + if x ∈ center G then Nat.card G else 0)) =
       Nat.card G * (Nat.card G + Nat.card (center G)) := by
   classical

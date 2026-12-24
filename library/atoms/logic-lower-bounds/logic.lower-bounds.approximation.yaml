@@ -1,0 +1,19 @@
+id: logic.lower-bounds.approximation
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Wide circuits are close to polynomials of low degree
+gist: A circuit with few layers agrees at most inputs with a polynomial whose degree is small.
+body: |-
+  (Razborov) Let $F=\{0,1,-1\}$ be the field with three elements. Let $f:\{0,1\}^n\to\{0,1\}$ be computed by a wide circuit of the size $s$ and with a depth of at most $d$, and let $t\ge1$ be an integer. There is a polynomial $P$ over $F$ in $x_1,\ldots,x_n$ of degree at most $(2t)^d$ with
+  $$P(x)=f(x)\qquad\text{for all }x\in\{0,1\}^n\text{ up to at most }s\cdot2^{n-t}.$$
+
+  The bound for the degree does not contain the number of the gates or the number of the entries that a gate combines.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: read
+  reason: Know the size and the depth of a wide circuit.

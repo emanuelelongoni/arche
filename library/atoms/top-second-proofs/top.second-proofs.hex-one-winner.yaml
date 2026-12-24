@@ -1,0 +1,18 @@
+id: top.second-proofs.hex-one-winner
+kind: statement
+cluster: top-second-proofs
+status: draft
+title: Only one player wins at Hex
+gist: The connections that the two players want exclude each other.
+body: |-
+  Let $n\ge1$, and let every cell of the board $\{1,\ldots,n\}^2$ of [[top.second-proofs.hex]] be red or blue. There cannot be both a red sequence of neighbours from the column $x=1$ to the column $x=n$ and a blue sequence of neighbours from the row $y=1$ to the row $y=n$.
+
+  Together with [[top.second-proofs.hex]] this says that exactly one of the two sequences exists.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.second-proofs.hex
+  capability: read
+  reason: Know the board, the colours and the two kinds of connection.

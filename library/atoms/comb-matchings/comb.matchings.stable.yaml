@@ -1,0 +1,23 @@
+id: comb.matchings.stable
+kind: statement
+cluster: comb-matchings
+status: draft
+title: The lattice of the stable matchings
+gist: Of two stable matchings everyone on one side can take the better one, and then everyone on the other side
+  has the worse one.
+body: |-
+  Let $A$ be a set of $n$ applicants and $B$ a set of $n$ places. Each applicant has a strict order of preference for all places, and each place has one for all applicants. *Stable* bijections $A\to B$ are defined in [[comb.order.stable]]. For stable bijections $f$ and $g$ let $f\vee g$ give each applicant $a$ the place that $a$ prefers among $f(a)$ and $g(a)$, and let $f\wedge g$ give $a$ the other one. If $f(a)=g(a)$, both give this place. We write $f\ge g$ if no applicant prefers $g(a)$ to $f(a)$.
+
+  (a) $f\vee g$ and $f\wedge g$ are stable bijections.
+
+  (b) With the order $\ge$ the stable bijections form a distributive lattice with the operations $\vee$ and $\wedge$.
+
+  (c) $f\ge g$ holds if and only if no place prefers its applicant in $f$ to its applicant in $g$. So the stable bijection that is best for all applicants is the worst one for all places.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.order.stable
+  capability: read
+  reason: Know what a stable bijection is.

@@ -1,3 +1,10 @@
+import Arche.Lessons.KTheory.Exact
+import Arche.Lessons.KTheory.FalseInjective
+import Arche.Lessons.KTheory.Maps
+import Arche.Lessons.KTheory.Ring
+import Arche.Lessons.KTheory.Sphere
+import Arche.Lessons.KTheory.SplitSphere
+import Arche.Lessons.KTheory.Tensor
 import Arche.Lessons.VectorBundles.Circle
 import Arche.Lessons.VectorBundles.Classifying
 import Arche.Lessons.VectorBundles.Clutching

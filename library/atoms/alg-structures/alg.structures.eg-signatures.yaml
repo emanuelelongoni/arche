@@ -16,7 +16,7 @@ body: |-
   | lattice | $\wedge$ (2), $\vee$ (2) | a sublattice |
   | module over a ring $R$ | $+$ (2), $-$ (1), $0$ (0), and for each $r\in R$ the operation $x\mapsto rx$ (1) | a submodule |
 
-  The last line has as many symbols as $R$ has elements. A field is not in the table: $x\mapsto x^{-1}$ is not defined at $0$, so it is not an operation on the field.
+  The last line has one symbol for each element of $R$, besides $+$, $-$ and $0$. A field is not in the table: $x\mapsto x^{-1}$ is not defined at $0$, so it is not an operation on the field.
 
   *The integers with different symbols*
 
@@ -46,3 +46,10 @@ parts:
   title: The integers with different symbols
 - id: homomorphisms
   title: Homomorphisms
+lean:
+  path: lean/Arche/Lessons/First/W2Structures/Signatures.lean
+  declaration: Arche.Lessons.First.W2Structures.Signatures.example_signatures
+  scope: 'The six lines of the table (subalgebras are the subsets, submonoids, subgroups, subrings with the same
+    1, sublattices, submodules), the subalgebras of ℤ for the three signatures, inverses as powers in a finite group,
+    the map x ↦ (x,0) with and without the symbol 1, and multiplicative maps between groups. Not formalised: the
+    remarks on the number of symbols for modules and on fields.'

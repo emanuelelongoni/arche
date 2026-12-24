@@ -3,6 +3,7 @@
 
     python3 tools/astra.py queue [--ref REF]                 what Astra has not read in its present wording
     python3 tools/astra.py batch [--size N] [--ref REF]      the next N units, for a session in Codex
+    python3 tools/astra.py want --pr N                       put the atoms a pull request changes into the queue
     python3 tools/astra.py post UNIT --sha SHA --file FILE   post a review written in Codex, and record it
     python3 tools/astra.py mark UNIT ... --sha SHA --note T  record units that were read before this tool existed
     python3 tools/astra.py api --pr N | UNIT ...             have units read through the API (needs OPENAI_API_KEY)
@@ -362,25 +363,37 @@ def changed_units(tree, base):
     return units + [f"atom:{a}" for a, p in sorted(tree.atoms.items()) if old.files.get(p) != tree.files[p]]
 
 
+def pull_units(number):
+    """The pull request's tree, and the units it changes."""
+    pull = gh(f"pulls/{number}")
+    if (pull["head"]["repo"] or {}).get("full_name") != REPO:
+        sys.exit("astra: a pull request from a fork is not sent")
+    git("fetch", "-q", "origin", pull["head"]["sha"], pull["base"]["sha"])
+    tree = Tree(pull["head"]["sha"])
+    return tree, changed_units(tree, pull["base"]["sha"])
+
+
+def want(units, pr=None):
+    """Mark the atoms among these units as asked for, so that the queue holds them. Returns how many."""
+    atoms = [u for u in units if u.startswith("atom:")]
+    for i in range(0, len(atoms), 500):
+        some = atoms[i:i + 500]
+        comment(LEDGER, f"Asked for in #{pr}: {len(some)} atoms.\n" if pr else "Asked for.\n",
+                f"<!-- astra-wanted {json.dumps(some)} -->")
+    return len(atoms)
+
+
 def api(args):
     if args.pr:
-        pull = gh(f"pulls/{args.pr}")
-        if (pull["head"]["repo"] or {}).get("full_name") != REPO:
-            sys.exit("astra: a pull request from a fork is not sent")
-        git("fetch", "-q", "origin", pull["head"]["sha"], pull["base"]["sha"])
-        tree = Tree(pull["head"]["sha"])
-        units = changed_units(tree, pull["base"]["sha"])
+        tree, units = pull_units(args.pr)
     else:
         tree, units = Tree(args.ref), args.units
     done = {(r["unit"], r["text"]) for r in records()[0]}
     todo = [u for u in units if (u, tree.fingerprint(u)) not in done]
     print(f"{len(units)} units, {len(units) - len(todo)} of them read before in this wording", flush=True)
     place = args.pr or LEDGER
-    atoms = [u for u in todo if u.startswith("atom:")]
-    if atoms and not args.dry_run:
-        for i in range(0, len(atoms), 500):
-            comment(LEDGER, f"Asked for in #{args.pr}: {len(atoms[i:i + 500])} atoms.\n" if args.pr else "Asked for.\n",
-                    f"<!-- astra-wanted {json.dumps(atoms[i:i + 500])} -->")
+    if not args.dry_run:
+        want(todo, args.pr)
     spent, unread, stop = 0.0, [], ""
     for some in portions(todo):
         size = tokens(bundle(tree, some)) + 3000
@@ -425,11 +438,13 @@ def api(args):
 def main(argv=None):
     top = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = top.add_subparsers(dest="command", required=True)
-    for name in ("queue", "batch", "post", "mark", "api"):
+    for name in ("queue", "batch", "want", "post", "mark", "api"):
         p = sub.add_parser(name)
         p.add_argument("--ref", default="origin/main")
         if name == "batch":
             p.add_argument("--size", type=int, default=6)
+        if name == "want":
+            p.add_argument("--pr", type=int, required=True)
         if name in ("post", "mark"):
             p.add_argument("units", nargs="+")
             p.add_argument("--sha", required=True)
@@ -453,6 +468,9 @@ def main(argv=None):
         if not args.pr and not args.units:
             top.error("name units, or a pull request with --pr")
         return api(args)
+    if args.command == "want":
+        print(f"{want(pull_units(args.pr)[1], args.pr)} atoms asked for; the queue holds them once they are merged")
+        return 0
     if args.command in ("post", "mark"):
         tree = Tree(args.sha)
         if args.command == "mark":

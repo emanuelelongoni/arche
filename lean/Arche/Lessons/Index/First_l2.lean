@@ -1,0 +1,1 @@
+-- Certificates of lane l2 of docs/commissions/first-words. `tools/lean_accept.py --attach First_l2` writes the imports.

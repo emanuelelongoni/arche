@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  $S$ is the surface of a convex polyhedron, and $S'$ is not. Cauchy's theorem says that $S'$ cannot be made convex in another way. Each of the two surfaces is still rigid under continuous motions, as all its faces apart from the squares are triangles joined to a rigid frame. There are also closed surfaces that are not convex and can be moved continuously with rigid faces, but these are harder to find.
+  $S$ is the surface of a convex polyhedron, and $S'$ is not. By Cauchy's theorem every convex surface with these faces, joined in this way, is congruent to $S$. Each of the two surfaces is still rigid under continuous motions, as all its faces apart from the squares are triangles joined to a rigid frame. There are also closed surfaces that are not convex and can be moved continuously with rigid faces, but these are harder to find.
 source:
   path: docs/commissions/atoms-2026-12/n-missing-geometry.md
   original: true
@@ -24,3 +24,8 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/GeoCauchy/Roof.lean
+  declaration: Arche.Lessons.GeoCauchy.Roof.refuted
+  scope: 'The cube with the roof outside and inside: both are closed polyhedral surfaces with corresponding congruent
+    faces, and no isometry sends one to the other. The remarks under "What is true" are not formalised.'

@@ -20,9 +20,9 @@ body: |-
   $$4V\le N\le4E-4F.$$
   Hence $V-E+F\le0$, but $V-E+F=2$ for genus $0$.
 
-  *Step 2.* If one removes an edge from a map of genus $0$, together with the vertices that then have no edge, each part of what remains that is connected and has an edge is again a map of genus $0$. Let $d$ and $e=\alpha(d)$ be the darts of the edge, let $D$ be the set of all darts, and let $\sigma'$ be the permutation of $D\setminus\{d,e\}$ that arises from $\sigma$ by skipping $d$ and $e$ in their cycles. For a permutation $\pi$ of $D$ let $z(\pi)$ be the number of its cycles. The new faces are the cycles of $\varphi'=\sigma'\alpha$, while the old ones are those of $\varphi=\sigma\alpha$. Where an old face runs through $d$, the new walk goes on with $\varphi(e)$ in place of $d$, and where it runs through $e$, the new walk goes on with $\varphi(d)$. So if $d$ and $e$ lie in two different faces, these are joined to one face. If they lie in one face $(d,A,e,B)$, where $A$ and $B$ are lists of darts, this face is divided into the faces $(A)$ and $(B)$, where an empty list gives no face. The list $A$ is empty exactly if $\varphi(d)=e$, that is, if $e$ is the only dart at its vertex, and similarly for $B$ and $d$.
+  *Step 2.* If one removes an edge from a map of genus $0$ in which no edge joins a vertex to itself, together with the vertices that then have no edge, each part of what remains that is connected and has an edge is again a map of genus $0$. Let $d$ and $e=\alpha(d)$ be the darts of the edge, let $D$ be the set of all darts, and let $\sigma'$ be the permutation of $D\setminus\{d,e\}$ that arises from $\sigma$ by skipping $d$ and $e$ in their cycles. For a permutation $\pi$ of $D$ let $z(\pi)$ be the number of its cycles. The new faces are the cycles of $\varphi'=\sigma'\alpha$, while the old ones are those of $\varphi=\sigma\alpha$. Where an old face runs through $d$, the new walk goes on with $\varphi(e)$ in place of $d$, and where it runs through $e$, the new walk goes on with $\varphi(d)$. So if $d$ and $e$ lie in two different faces, these are joined to one face. If they lie in one face $(d,A,e,B)$, where $A$ and $B$ are lists of darts, this face is divided into the faces $(A)$ and $(B)$, where an empty list gives no face. The list $A$ is empty exactly if $\varphi(d)=e$, that is, if $e$ is the only dart at its vertex, and similarly for $B$ and $d$.
 
-  In the first case the rest is connected, since one can go around the edge along the rest of one of the two faces, and the numbers change from $V,E,F$ to $V,E-1,F-1$: here no vertex disappears, as a vertex whose only dart is $d$ has $\varphi(e)=\sigma(d)=d$, so that $d$ and $e$ lie in one face. So the Euler number is still $2$. In the second case let $c$ be the number of the connected parts that remain and have an edge, and $V',F'$ the numbers of their vertices and faces. If the edge has at both ends further darts, then $V'=V$ and both lists are nonempty, so $V'-(E-1)+F'=V-E+F+2=4$. By [[comb.graphs.genus]] each connected part contributes at most $2$, and $c\le2$. So $c=2$ and both have genus $0$. If one end has no further dart, then this vertex disappears, one of the two lists is empty, and $V'-(E-1)+F'=(V-1)-(E-1)+F=2$ with $c=1$. If neither end has a further dart, nothing remains.
+  In the first case the rest is connected, since one can go around the edge along the rest of one of the two faces, and the numbers change from $V,E,F$ to $V,E-1,F-1$: here no vertex disappears, as a vertex whose only dart is $d$ has $\varphi(e)=\sigma(d)=d$, so that $d$ and $e$ lie in one face, and a vertex with the darts $d$ and $e$ alone does not occur, as the edge has two different ends. So the Euler number is still $2$. In the second case let $c$ be the number of the connected parts that remain and have an edge, and $V',F'$ the numbers of their vertices and faces. If the edge has at both ends further darts, then $V'=V$ and both lists are nonempty, so $V'-(E-1)+F'=V-E+F+2=4$. By [[comb.graphs.genus]] each connected part contributes at most $2$, and $c\le2$. So $c=2$ and both have genus $0$. If one end has no further dart, then this vertex disappears, one of the two lists is empty, and $V'-(E-1)+F'=(V-1)-(E-1)+F=2$ with $c=1$. If neither end has a further dart, nothing remains.
 
   *Step 3.* The second claim holds. Remove all edges without a mark one after the other. By Step 2 each connected part that remains and has an edge is a map of genus $0$. It belongs to a graph, as $M$ does, and all its edges are marked. At each of its vertices the order of the edges is that of $M$ with the edges without a mark skipped. Apply Step 1 to one of these parts. $\blacksquare$
 source:
@@ -47,8 +47,9 @@ steps:
   output: The first claim holds.
   title: All edges marked
 - id: s2
-  output: If one removes an edge from a map of genus $0$, together with the vertices that then have no edge, each
-    part of what remains that is connected and has an edge is again a map of genus $0$.
+  output: If one removes an edge from a map of genus $0$ in which no edge joins a vertex to itself, together with
+    the vertices that then have no edge, each part of what remains that is connected and has an edge is again a
+    map of genus $0$.
   title: Removing an edge
 - id: s3
   output: The second claim holds.
@@ -65,8 +66,16 @@ hypotheses:
 - hypothesis: The map belongs to a graph
   used_in:
   - s1
-  note: It excludes faces with one or two darts.
+  - s2
+  - s3
+  note: It excludes loops and faces with one or two darts.
 - hypothesis: At least one edge is marked
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/GeoCauchy/Count.lean
+  declaration: Arche.Lessons.GeoCauchy.Count.count
+  scope: Both claims, for a map given by permutations of the darts, with genus 0 stated through the numbers of cycles.
+    Edges are removed one by one as in the prose; the parts are then counted together by one inequality instead
+    of being shown to have genus 0 one by one.

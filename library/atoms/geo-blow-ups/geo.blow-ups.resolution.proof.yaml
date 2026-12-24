@@ -68,6 +68,8 @@ steps:
   output: The strict transform of a reduced function is reduced at each point of $E$ at which it has a positive
     order.
   title: Multiple parts do not appear
+  after:
+  - s1
 - id: s5
   output: The theorem holds.
   title: The end
@@ -87,3 +89,11 @@ hypotheses:
   - s1
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Resolution.lean
+  declaration: Arche.Lessons.GeoBlowUps.Resolution.resolution
+  scope: 'The full statement: a number of steps after which no point over 0 has an order of 2 or more, finitely
+    many points in each step, and a coordinate where the order is 1. The five steps follow the prose, with the preparation
+    theorem proved in Preparation.lean, and the discriminant (as the resultant with the derivative) and Gauss''s
+    lemma in Multiple.lean. Termination follows one nonzero coefficient, whose order drops by i in each step, instead
+    of the minimum that defines the slope. The remark on characteristic p is not formalised.'

@@ -7,11 +7,33 @@ import Arche.Lessons.CombWqo.FalseSubgraphs
 import Arche.Lessons.CombWqo.Obstructions
 import Arche.Lessons.CombWqo.PathsAndCycles
 import Arche.Lessons.CombWqo.Trees
+import Arche.Lessons.GeoBlowUps.Crossings
+import Arche.Lessons.GeoBlowUps.Cusp
+import Arche.Lessons.GeoBlowUps.Euclid
+import Arche.Lessons.GeoBlowUps.Orders
+import Arche.Lessons.GeoBlowUps.Resolution
+import Arche.Lessons.GeoBlowUps.Touching
+import Arche.Lessons.GeoCauchy.Arm
+import Arche.Lessons.GeoCauchy.Count
+import Arche.Lessons.GeoCauchy.FourChanges
+import Arche.Lessons.GeoCauchy.Polygon
+import Arche.Lessons.GeoCauchy.Roof
 import Arche.Lessons.GeoCoordinates.Finite
 import Arche.Lessons.GeoCoordinates.FourPoints
 import Arche.Lessons.GeoCoordinates.Plane
 import Arche.Lessons.GeoCoordinates.Scalars
 import Arche.Lessons.GeoCoordinates.Theorem
 import Arche.Lessons.GeoCoordinates.Translations
+import Arche.Lessons.GeoPlane.Corners
+import Arche.Lessons.GeoPlane.FalseHear
+import Arche.Lessons.GeoPlane.FalseRational
+import Arche.Lessons.GeoPlane.Poincare
+import Arche.Lessons.GeoPlane.Rectangles
+import Arche.Lessons.GeoPlane.Smallest
+import Arche.Lessons.GeoPlane.Spherical
+import Arche.Lessons.GeoPlane.Tones
+import Arche.Lessons.GeoPlane.Transplant
+import Arche.Lessons.GeoPlane.TriangleAngles
+import Arche.Lessons.GeoPlane.Weyl
 
 

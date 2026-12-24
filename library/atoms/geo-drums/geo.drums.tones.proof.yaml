@@ -7,7 +7,7 @@ gist: A function without components along the low tones has too much energy.
 body: |-
   *The argument*
 
-  For $u\in H^1_0(\Omega)$ let $c_k=\int ue_k$. Then $a(u,e_k)=\lambda_kc_k$.
+  For $u\in H^1_0(\Omega)$ let $c_k=\int ue_k$. Then $a(u,e_k)=\lambda_kc_k$. For test functions $u$ this is the equation for $e_k$ in [[ana.sobolev.dirichlet]], and both sides are continuous in $u$ for the norm of $H^1$, in which the test functions are dense.
 
   *Step 1.* Part (a) holds. Let $a(u,v)=\lambda\int uv$ for all $v$. With $v=e_k$ we get $\lambda_kc_k=\lambda c_k$. So $c_k=0$ for all $k$ with $\lambda_k\ne\lambda$, and $u=\sum c_ke_k$ is a combination of the finitely many $e_k$ with $\lambda_k=\lambda$. Conversely, these combinations satisfy the equation, and they are linearly independent.
 
@@ -43,3 +43,9 @@ hypotheses:
   used_in:
   - s2
   note: Only part (b) assumes this.
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Tones.lean
+  declaration: Arche.Lessons.GeoPlane.Tones.tones
+  scope: H¹₀ is the closure of the pairs (φ, ∇φ) of test functions in L² × L², and the statement holds for every
+    list of tones with the properties that ana.sobolev.dirichlet supplies; that such a list exists is cited, not
+    proved. The steps are those of the prose.

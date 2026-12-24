@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For a smooth function $u$ with compact support in $D$ the functions $u_i$ are smooth on $\Delta$, and $u_i(x)=\sum_k(A_s)_{ik}u_k(x)$ for all $x\in s$. If $\pi_s(i)=j\ne i$, then $u_i=u_j$ on $s$, since $g_i=g_j$ there. If $\pi_s(i)=i$, the segment $g_i(s)$ lies in the border, where $u=0$, and $u_i=-u_i$ holds on $s$.
 
-  *Step 2.* For such $u$ let $v_j=\sum_iT_{ji}u_i$; then the $v_j$ are the pieces of a function $v\in H^1_0(D')$. On the side $s$ we have $v=Tu=TA_su=B_sTu=B_sv$ for the lists. So if $\pi'_s(j)=k\ne j$, then $v_j=v_k$ on $s$, and if $\pi'_s(j)=j$, then $v_j=0$ on $s$. Two of the triangles of $D'$ that meet in points of $D'$ inside a side are glued along this side, and at a corner that belongs to $D'$ the triangles around it are glued one to the next. So there is a function $v$ on $D'$ with these pieces, and it is continuous. With the value $0$ outside $D'$ it is continuous on $\mathbb R^2$ and is Lipschitz continuous, because it is smooth on each closed triangle.
+  *Step 2.* For such $u$ let $v_j=\sum_iT_{ji}u_i$; then the $v_j$ are the pieces of a function $v\in H^1_0(D')$. On the side $s$ we have $v=Tu=TA_su=B_sTu=B_sv$ for the lists. So if $\pi'_s(j)=k\ne j$, then $v_j=v_k$ on $s$, and if $\pi'_s(j)=j$, then $v_j=0$ on $s$. Two of the triangles of $D'$ that meet in points of $D'$ inside a side are glued along this side, and at a corner that belongs to $D'$ the triangles around it are glued one to the next. So there is a function $v$ on $D'$ with these pieces, and it is continuous. At a corner $z$ on the border of $D'$ the triangles that contain $z$ form chains, in which each triangle is glued to the next along a side through $z$. Such a chain does not close up, because its triangles would then cover a neighbourhood of $z$. So it ends at sides on the border, where $v=0$. So all pieces have the value $0$ at $z$. With the value $0$ outside $D'$ it is continuous on $\mathbb R^2$ and is Lipschitz continuous, because it is smooth on each closed triangle.
 
   It remains to see that $v\in H^1_0(D')$. For $\varepsilon>0$ let $v^\varepsilon$ be $v-\varepsilon$ where $v>\varepsilon$, $v+\varepsilon$ where $v<-\varepsilon$, and $0$ elsewhere. This function is Lipschitz continuous, and it is $0$ outside a compact subset of $D'$. Convolution with smooth functions with small support gives test functions on $D'$ that converge to $v^\varepsilon$ in $H^1$. So $v^\varepsilon\in H^1_0(D')$. For $\varepsilon\to0$ we have $v^\varepsilon\to v$ uniformly, and $\nabla v-\nabla v^\varepsilon$ is $\nabla v$ on the set where $0<|v|\le\varepsilon$ and $0$ almost everywhere else. The area of this set tends to $0$. So $v^\varepsilon\to v$ in $H^1$.
 
@@ -70,6 +70,7 @@ hypotheses:
 - hypothesis: $TA_s=B_sT$ for the three sides
   used_in:
   - s2
+  - s3
   - s4
 - hypothesis: $D$ and $D'$ are made of copies of the same triangle
   used_in:
@@ -77,3 +78,10 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Transplant.lean
+  declaration: Arche.Lessons.GeoPlane.Transplant.transplant
+  scope: 'For two drums glued from copies of one triangle by two plans and an invertible matrix T that intertwines
+    them: the transplanted functions lie in H¹₀, the eigenspaces for every number are isomorphic, and the lists
+    of tones agree. The corners of the triangles, which the prose treats by chains of glued triangles, are avoided
+    by a density argument.'

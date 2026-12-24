@@ -14,7 +14,7 @@ body: |-
 
   *Step 2.* Let $C$ be smooth at $q$, and let $D$ be another smooth curve through $q$ with the contact $k\geq 1$; after blowing up $q$ the transform $C'$ meets $E$ in one point $q'$ with the contact $1$, and the transform $D'$ passes through $q'$ exactly if $k\ge2$, and then its contact with $C'$ is $k-1$. Choose coordinates in which $C$ is $y=0$, and let $D$ be given by $h=0$. Then $h(x,0)$ has a zero of order $k$. The transform $C'$ is $t=0$, with $q'$ at $x=t=0$. The transform $D'$ is given by $h'$ with $h(x,xt)=xh'(x,t)$. So $h'(x,0)=\frac{h(x,0)}x$ has a zero of order $k-1$ at $0$.
 
-  *Step 3.* The statement holds. By [[geo.blow-ups.resolution]] we get (a), and by Step 1 (b) holds then and later on. At a point $q$ of $C$ over $0$ one or two exceptional curves pass. Let $k$ be the largest of their contacts with $C$. If (c) fails at $q$, blow up $q$. Over $q$ the transform of $C$ has one point $q'$. By Step 2 the new exceptional curve has the contact $1$ with $C$ there, and the old ones have the contact at most $k-1$ or do not pass through $q'$. After $k$ such steps only the newest exceptional curve passes through the point of $C$, with the contact $1$. $C$ has only finitely many points over $0$, and blowing up one of them does not change the neighbourhoods of the others. $\blacksquare$
+  *Step 3.* The statement holds. By [[geo.blow-ups.resolution]] we get (a), and by Step 1 (b) holds then and later on. At a point $q$ of $C$ over $0$ one or two exceptional curves pass. None of them is contained in $C$ near $q$. For a new exceptional curve this holds because the strict transform satisfies $F'(0,t)=F_m(1,t)$, which is not the zero polynomial; the other chart is similar. It remains true later, since a common part of two transforms would come from a common part of the two curves. So the contacts with $C$ are finite. Let $k$ be the largest of them. If (c) fails at $q$, blow up $q$. Over $q$ the transform of $C$ has one point $q'$. By Step 2 the new exceptional curve has the contact $1$ with $C$ there, and the old ones have the contact at most $k-1$ or do not pass through $q'$. After $k$ such steps only the newest exceptional curve passes through the point of $C$, with the contact $1$. $C$ has only finitely many points over $0$, and blowing up one of them does not change the neighbourhoods of the others. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/n-missing-geometry.md
   original: true
@@ -50,3 +50,9 @@ hypotheses:
   used_in:
   - s3
   note: It is used through the resolution.
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Crossings.lean
+  declaration: Arche.Lessons.GeoBlowUps.Crossings.crossings
+  scope: The full statement, as conditions (a), (b), (c) at every point over 0 after finitely many blow-ups. Steps
+    1 to 3 follow the prose, but with the lifted parametrisation of the curve instead of coordinates in which it
+    is y = 0. That no branch of the strict transform is an exceptional curve is carried along as an invariant.

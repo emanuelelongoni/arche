@@ -1,0 +1,29 @@
+id: top.nearness.eg-three-points
+kind: example
+cluster: top-nearness
+status: draft
+title: The twenty-nine topologies on three points
+gist: Counting topologies on a small set becomes counting ways to compare its elements.
+body: |-
+  By [[top.nearness.preorders]] the topologies on $\{1,2,3\}$ correspond to the preorders on this set. A preorder consists of the equivalence relation "$x\le y$ and $y\le x$" and a partial order on its classes. So we count by the number of classes.
+
+  - *Three classes.* We count partial orders on three elements. There is one without any relation $x<y$. There are $6$ with exactly one relation $x<y$. With exactly two relations there are $3$ in which one element is below the two others and $3$ in which one element is above the two others. There are $6$ total orders, with three relations. Together these are $19$.
+  - *Two classes.* There are $3$ ways to choose the element that stands alone. The two classes may be incomparable, or one of the two may be the smaller one. This gives $3\cdot3=9$.
+  - *One class.* There is $1$ preorder, and it gives the indiscrete topology.
+
+  So there are $19+9+1=29$ topologies on three points. The $19$ of the first kind are the ones with the property $T_0$. Only one of all these topologies comes from a metric, namely the discrete one: in a finite metric space the ball around a point whose radius is the smallest distance to another point contains no other point.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.preorders
+  capability: apply
+  reason: Count preorders instead of topologies.
+- atom: grp.order.preorder-quotient
+  capability: apply
+  reason: A preorder is an equivalence relation with a partial order on its classes.
+relations:
+- relation: illuminates
+  target: top.nearness.preorders
+  reason: The correspondence is used to count.

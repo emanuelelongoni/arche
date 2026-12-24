@@ -1,0 +1,33 @@
+id: top.nearness.false-union-base.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Two sets that share one point
+gist: The common point of two sets has to have a set of its own in the family.
+body: |-
+  Let $X=\{1,2,3\}$ and $\mathcal B=\{\{1,2\},\{2,3\}\}$. The unions of members are $\varnothing$, $\{1,2\}$, $\{2,3\}$ and $X$. The intersection $\{1,2\}\cap\{2,3\}=\{2\}$ is not among them. So they do not form a topology.
+
+  *Where the argument breaks*
+
+  Unions of members are closed under unions. For the intersection of two unions one needs, around each common point of two members, a member that lies in both. No member around $2$ lies in $\{1,2\}$ and in $\{2,3\}$.
+
+  *What is true*
+
+  As a subbase every family is good enough. Here one has to add $\{2\}$, and the open sets are $\varnothing,\{2\},\{1,2\},\{2,3\},X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-union-base
+requires:
+- atom: top.nearness.false-union-base
+  capability: read
+  reason: Find a family for which an intersection is not a union of members.
+- atom: top.nearness.generated
+  capability: read
+  reason: Any family generates a topology if finite intersections are added first.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

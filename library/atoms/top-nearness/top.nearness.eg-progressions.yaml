@@ -1,0 +1,56 @@
+id: top.nearness.eg-progressions
+kind: example
+cluster: top-nearness
+status: draft
+title: The integers with arithmetic progressions as a base
+gist: In this space the factorials converge to 0, and every nonempty open set is infinite.
+body: |-
+  For integers $a$ and $n\ge1$ let $P(a,n)=\{a+kn:k\in\mathbb Z\}$.
+
+  *A base*
+
+  Every integer $a$ lies in $P(a,1)=\mathbb Z$. If $x\in P(a,m)\cap P(b,n)$, then $P(a,m)=P(x,m)$ and $P(b,n)=P(x,n)$, and so $x\in P(x,mn)\subseteq P(a,m)\cap P(b,n)$. By [[top.nearness.base-criterion]] the progressions are a base of a topology on $\mathbb Z$. Every nonempty open set contains a progression, so it is infinite.
+
+  *Open and closed*
+
+  The complement of $P(a,n)$ is the union of the progressions $P(a+1,n),\dots,P(a+n-1,n)$. For $n=1$ this union is empty. So each $P(a,n)$ is open and closed.
+
+  *The factorials converge*
+
+  The sequence $0!,1!,2!,\dots$ converges to $0$ in this space. An open set that contains $0$ contains a progression that contains $0$, and this is $P(0,m)$ for some $m\ge1$. For $n\ge m$ the number $n!$ is a multiple of $m$. The sequence converges to no other integer $k$. Let $m=|k|+1$. Then $P(k,m)$ is open and contains $k$. For $n\ge m$ the number $n!$ is a multiple of $m$, but $k$ is not, since $0<|k|<m$. So $n!\notin P(k,m)$.
+
+  *All points look alike*
+
+  For each integer $t$ the map $x\mapsto x+t$ is a homeomorphism of this space, because it sends $P(a,n)$ to $P(a+t,n)$, and its inverse is $x\mapsto x-t$.
+
+  This topology was used by Fürstenberg to prove that there are infinitely many primes, see [[nt.primes.infinite.proof-topology-on-the-integers]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.base-criterion
+  capability: apply
+  reason: Check that a common point of two progressions has a progression around it in both.
+- atom: top.infinity.tail
+  capability: apply
+  reason: Test the convergence of a sequence with open sets.
+- atom: top.infinity.embedding
+  capability: recognise
+  reason: Shifting the integers matches the open sets.
+relations:
+- relation: illuminates
+  target: top.nearness.base-criterion
+  reason: The base consists of sets that are infinite in both directions.
+- relation: illuminates
+  target: nt.primes.infinite.proof-topology-on-the-integers
+  reason: That proof reads the infinity of the primes from this space.
+parts:
+- id: a-base
+  title: A base
+- id: open-and-closed
+  title: Open and closed
+- id: the-factorials-converge
+  title: The factorials converge
+- id: all-points-look-alike
+  title: All points look alike

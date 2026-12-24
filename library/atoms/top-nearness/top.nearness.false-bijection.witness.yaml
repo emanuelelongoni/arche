@@ -1,0 +1,39 @@
+id: top.nearness.false-bijection.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Forgetting open sets
+gist: The identity of a set is continuous whenever the target has fewer open sets.
+body: |-
+  Let $X=\{0,1\}$ with the discrete topology and $Y=\{0,1\}$ with the indiscrete topology. The identity $X\to Y$ is a continuous bijection, since every subset of $X$ is open. Its inverse is not continuous, because $\{0\}$ is open in $X$ and not in $Y$.
+
+  An example with familiar spaces is the map that winds the interval $[0,1)$ once around the circle, [[top.compact.eg-circle]].
+
+  *Where the argument breaks*
+
+  For groups, the equation $f(ab)=f(a)f(b)$ can be read backwards, and it says that the inverse respects products. Continuity is not an equation. It says that open sets of $Y$ give open sets of $X$, and it allows $X$ to have more of them.
+
+  *What is true*
+
+  A continuous bijection is a homeomorphism if it is an open map or a closed map. If $X$ is compact and $Y$ is a Hausdorff space, this always holds, by [[top.infinity.bijection]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-bijection
+requires:
+- atom: top.nearness.false-bijection
+  capability: read
+  reason: Find a bijection that loses open sets.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The identity is continuous exactly if the topology of the source is finer.
+relations:
+- relation: contrasts-with
+  target: top.infinity.bijection
+  reason: From a compact space to a Hausdorff space the claim is true.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

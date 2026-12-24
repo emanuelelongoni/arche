@@ -1,0 +1,43 @@
+id: top.nearness.base-criterion.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: Let the unions be open
+gist: The open sets have to be the unions of members, and only the intersection of two of them needs a condition.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\mathcal B$ is a base of a topology, then (a) and (b) hold. The sets $X$ and $B\cap B'$ are open. Apply the definition of a base to them and the point $x$.
+
+  *Step 2.* If (a) and (b) hold, the unions of members of $\mathcal B$ form a topology with the base $\mathcal B$. The empty union is $\varnothing$, and by (a) the union of all members is $X$. A union of unions of members is a union of members. Let $U$ and $V$ be unions of members, and $x\in U\cap V$. There are $B,B'\in\mathcal B$ with $x\in B\subseteq U$ and $x\in B'\subseteq V$. By (b) there is $C_x\in\mathcal B$ with $x\in C_x\subseteq B\cap B'\subseteq U\cap V$. So $U\cap V$ is the union of these sets $C_x$. The members of $\mathcal B$ are open, and if $x$ lies in a union of members, it lies in one of them. So $\mathcal B$ is a base.
+
+  *Step 3.* If $\mathcal B$ is a base of a topology, the open sets are the unions of members of $\mathcal B$. Members are open, so their unions are. If $U$ is open, each $x\in U$ lies in a member that is contained in $U$, and $U$ is the union of all members contained in $U$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.base-criterion
+requires:
+- atom: top.base.lists
+  capability: apply
+  reason: An open set is the union of the members of a base that lie in it.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mathcal B$ is a base of a topology, then (a) and (b) hold.
+  title: The conditions are necessary
+- id: s2
+  output: If (a) and (b) hold, the unions of members of $\mathcal B$ form a topology with the base $\mathcal B$.
+  title: They are sufficient
+- id: s3
+  output: If $\mathcal B$ is a base of a topology, the open sets are the unions of members of $\mathcal B$.
+  title: Uniqueness
+hypotheses:
+- hypothesis: Each point lies in a member
+  used_in:
+  - s2
+- hypothesis: There is room in intersections
+  used_in:
+  - s2

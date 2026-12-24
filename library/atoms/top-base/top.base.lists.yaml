@@ -2,10 +2,14 @@ id: top.base.lists
 kind: definition
 cluster: top-base
 status: draft
-body: Countable means at most countable. A base is a family of open sets such that for every
-  open U and x ∈ U some member V satisfies x ∈ V ⊆ U. A countable one makes X second countable.
-  A local base at x consists of open neighbourhoods of x meeting the test at x. Having a countable
-  local base at each x makes X first countable.
+title: Bases, and spaces with countable bases
+gist: A base is a supply of open sets from which all others are unions; two axioms ask for a countable supply.
+body: |-
+  *Countable* means finite or countably infinite. Let $X$ be a topological space.
+
+  A *base* of the topology is a family of open sets such that for every open set $U$ and every $x\in U$ some member $V$ of the family satisfies $x\in V\subseteq U$. In other words, every open set is a union of members of the family. If there is a countable base, $X$ is *second countable*.
+
+  Let $x\in X$. A *local base* at $x$ is a family of open sets that contain $x$, such that every open set $U$ with $x\in U$ contains a member of the family. If each point has a countable local base, $X$ is *first countable*.
 source:
   path: library/evidence/countable-base.md
   original: true
@@ -16,6 +20,5 @@ requires:
   reason: Read the tests in a fixed topology.
 annotations:
   quoted:
-  - Definition 0.2, PDF 4, and Definition 3.3, PDF 59. Require every local entry to contain
-    x. Use isTopologicalBasis_of_isOpen_of_nhds and IsTopologicalBasis.exists_subset_of_mem_open
-    for the open refinement criterion.
+  - Definition 0.2, PDF 4, and Definition 3.3, PDF 59. Require every local entry to contain x. Use isTopologicalBasis_of_isOpen_of_nhds
+    and IsTopologicalBasis.exists_subset_of_mem_open for the open refinement criterion.

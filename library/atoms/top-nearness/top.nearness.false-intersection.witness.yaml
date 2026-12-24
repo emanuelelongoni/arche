@@ -1,0 +1,37 @@
+id: top.nearness.false-intersection.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: Two intervals with a common end
+gist: The two sets come close to one point from two sides and have nothing in common.
+body: |-
+  In the real line let $A=(0,1)$ and $B=(1,2)$. Then $A\cap B=\varnothing$, so $\overline{A\cap B}=\varnothing$. But $\overline A=[0,1]$ and $\overline B=[1,2]$, and so $\overline A\cap\overline B=\{1\}$.
+
+  *Where the argument breaks*
+
+  If $x\in\overline A\cap\overline B$, then each neighbourhood of $x$ contains a point of $A$ and a point of $B$. Nothing says that it contains one point that lies in both.
+
+  *What is true*
+
+  The inclusion $\overline{A\cap B}\subseteq\overline A\cap\overline B$ always holds. The right side is closed and contains $A\cap B$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-intersection
+requires:
+- atom: top.nearness.false-intersection
+  capability: read
+  reason: Find two sets for which the closures meet too much.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Find the closure of an interval by looking at small balls.
+relations:
+- relation: contrasts-with
+  target: top.nearness.kuratowski
+  reason: Closure respects unions of two sets, but not intersections.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

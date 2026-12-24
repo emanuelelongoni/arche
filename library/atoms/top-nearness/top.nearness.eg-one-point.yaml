@@ -1,0 +1,42 @@
+id: top.nearness.eg-one-point
+kind: example
+cluster: top-nearness
+status: draft
+title: A function that is continuous at one point only
+gist: Continuity at a point says nothing about the points nearby, however close they are.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be given by $f(x)=x$ for rational $x$ and $f(x)=0$ for irrational $x$.
+
+  *Continuous at $0$*
+
+  We have $|f(x)-f(0)|\le|x|$ for all $x$. So for each $\varepsilon>0$ one may take $\delta=\varepsilon$.
+
+  *Nowhere else*
+
+  Let $a\ne0$. Suppose first that $a$ is rational, so $f(a)=a$. Every interval around $a$ contains an irrational $x$, and $|f(x)-f(a)|=|a|$. Suppose now that $a$ is irrational, so $f(a)=0$. Every interval around $a$ contains a rational $x$ with $|x|>\frac{|a|}2$, and $|f(x)-f(a)|=|x|>\frac{|a|}2$. In both cases no $\delta$ works for $\varepsilon=\frac{|a|}2$.
+
+  *What the inverse image looks like*
+
+  The set $f^{-1}((-1,1))$ contains all rational numbers between $-1$ and $1$ and all irrational numbers. It is a neighbourhood of $0$, since it contains $(-1,1)$. It is not open, because it contains $\sqrt5$ but no interval around $\sqrt5$. This is why the definition at a point speaks of neighbourhoods and not of open sets.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.at-a-point
+  capability: apply
+  reason: Test continuity at each point with ε and δ.
+- atom: ana.line.dense
+  capability: apply
+  reason: Every interval contains rational and irrational numbers.
+relations:
+- relation: illuminates
+  target: top.nearness.at-a-point
+  reason: The inverse image of an open interval is a neighbourhood of 0 and is not open.
+parts:
+- id: continuous-at-0
+  title: Continuous at $0$
+- id: nowhere-else
+  title: Nowhere else
+- id: what-the-inverse-image-looks-like
+  title: What the inverse image looks like

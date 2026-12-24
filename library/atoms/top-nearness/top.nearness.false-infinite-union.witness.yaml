@@ -1,0 +1,33 @@
+id: top.nearness.false-infinite-union.witness
+kind: witness
+cluster: top-nearness
+status: draft
+title: One point after the other
+gist: Infinitely many single points can approach a point that none of them touches.
+body: |-
+  In the real line let $A_n=\{\frac1n\}$ for $n=1,2,3,\dots$ Each $A_n$ is closed, so the union of the closures is $\{1,\frac12,\frac13,\dots\}$. It does not contain $0$. But each ball around $0$ contains some $\frac1n$, so $0$ lies in the closure of the union.
+
+  *Where the argument breaks*
+
+  For finitely many sets one argues like this. If $x$ touches none of the sets, there is an open set $U_i$ around $x$ that avoids $A_i$, for each $i$, and the intersection of the $U_i$ avoids the union. The intersection of infinitely many open sets need not be open. Here the largest ball around $0$ that avoids $A_n$ has the radius $\frac1n$, and only $0$ lies in all these balls.
+
+  *What is true*
+
+  The inclusion $\bigcup_i\overline{A_i}\subseteq\overline{\bigcup_iA_i}$ always holds, since the right side is a closed set that contains each $A_i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: top.nearness.false-infinite-union
+requires:
+- atom: top.nearness.false-infinite-union
+  capability: read
+  reason: Find infinitely many closed sets whose union is not closed.
+- atom: top.nearness.touching
+  capability: apply
+  reason: Decide with balls whether 0 lies in a closure.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

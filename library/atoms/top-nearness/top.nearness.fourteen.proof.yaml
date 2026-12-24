@@ -1,0 +1,41 @@
+id: top.nearness.fourteen.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: Squeeze a set between open and closed
+gist: An open set lies in the interior of its closure, a closed set contains the closure of its interior, and this
+  makes long words collapse.
+body: |-
+  *The argument*
+
+  *Step 1.* For every $A$ we have $kikiA=kiA$ and $ikikA=ikA$. Closure and interior respect inclusion, since $A\subseteq B\subseteq\overline B$ and $A^\circ\subseteq A\subseteq B$. The set $iA$ is open and lies in $kiA$, so $iA\subseteq ikiA$. Taking closures gives $kiA\subseteq kikiA$. Conversely $ikiA\subseteq kiA$, and $kiA$ is closed, so $kikiA\subseteq kiA$. For the second identity note that $ikA\subseteq kikA$ and $ikA$ is open, so $ikA\subseteq ikikA$. Conversely $ikA\subseteq kA$ and $kA$ is closed, so $kikA\subseteq kA$, and taking interiors gives $ikikA\subseteq ikA$.
+
+  *Step 2.* Every set that arises from $A$ by $k$ and $i$ is one of the seven. We have $kkA=kA$ and $iiA=iA$, so only words in which $k$ and $i$ alternate matter. By Step 1 a word that contains $kiki$ or $ikik$ can be shortened by two letters. A word of four or more alternating letters contains one of these. The alternating words with at most three letters are the empty word, $k$, $i$, $ik$, $ki$, $kik$ and $iki$.
+
+  *Step 3.* Closure and complement give at most these seven sets and their complements. Write $cA=X\setminus A$. The rules $kcA=ciA$ and $icA=ckA$ hold by [[top.nearness.touching]] (a). We show that the closure and the complement of a set on the list of fourteen are again on the list. This is clear for the complement, because $ccB=B$. If $B$ is one of the seven sets, then $kB$ is one of them by Step 2, and $kcB=ciB$ is the complement of one of them. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.fourteen
+requires:
+- atom: top.nearness.touching
+  capability: apply
+  reason: Complement exchanges closure and interior, and both respect inclusion.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $A$ we have $kikiA=kiA$ and $ikikA=ikA$.
+  title: The two identities
+- id: s2
+  output: Every set that arises from $A$ by $k$ and $i$ is one of the seven.
+  title: Seven sets
+  after:
+  - s1
+- id: s3
+  output: Closure and complement give at most these seven sets and their complements.
+  title: Complements
+  after:
+  - s2

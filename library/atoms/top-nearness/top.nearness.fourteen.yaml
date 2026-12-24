@@ -1,0 +1,27 @@
+id: top.nearness.fourteen
+kind: statement
+cluster: top-nearness
+status: draft
+title: At most fourteen sets from one
+gist: Taking closures and complements of a set again and again leads back after a few steps.
+body: |-
+  Let $X$ be a topological space. For $A\subseteq X$ write $kA=\overline A$ and $iA=A^\circ$.
+
+  (a) $k\,i\,k\,i\,A=k\,i\,A$ and $i\,k\,i\,k\,A=i\,k\,A$ for all $A\subseteq X$.
+
+  (b) Starting from $A$, repeated use of $k$ and $i$ gives at most the seven sets
+  $$A,\quad kA,\quad iA,\quad ikA,\quad kiA,\quad kikA,\quad ikiA.$$
+
+  (c) Starting from $A$, repeated use of closure and complement gives at most fourteen sets, namely these seven and their complements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: Take closures and interiors in turn.
+relations:
+- relation: uses
+  target: grp.order.closure-operator
+  reason: Closure after interior and interior after closure are operations that do nothing new when repeated.

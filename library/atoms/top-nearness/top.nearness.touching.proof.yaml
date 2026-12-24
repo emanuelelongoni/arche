@@ -1,0 +1,59 @@
+id: top.nearness.touching.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: A point outside has room of its own
+gist: A point fails to touch a set exactly if some open set around the point avoids the set.
+body: |-
+  *The argument*
+
+  *Step 1.* The closure is the smallest closed set that contains $A$, the interior is the largest open set in $A$, and $X\setminus\overline A=(X\setminus A)^\circ$. The complement of an intersection of closed sets is a union of open sets. So $\overline A$ is closed, and it lies in every closed set that contains $A$. A union of open sets is open, so $A^\circ$ is open, and it contains every open set in $A$. The closed sets that contain $A$ are the complements of the open sets in $X\setminus A$. So the complement of the intersection of the first is the union of the second. If $A$ is closed, it is itself the smallest closed set that contains $A$, and if $\overline A=A$, it is closed. The same argument holds for open sets and the interior.
+
+  *Step 2.* We have $x\in A^\circ$ if and only if $A$ is a neighbourhood of $x$, and $x\in\overline A$ if and only if every neighbourhood of $x$ meets $A$. The first claim is the definition of a neighbourhood, since $A^\circ$ is the union of the open sets in $A$. By Step 1 the point $x$ lies outside $\overline A$ exactly if $X\setminus A$ is a neighbourhood of $x$. If this is so, it is a neighbourhood of $x$ without a point of $A$. Conversely, if a neighbourhood $N$ of $x$ contains no point of $A$, then $N\subseteq X\setminus A$, and $X\setminus A$ is a neighbourhood of $x$.
+
+  *Step 3.* A point lies in $\partial A$ if and only if all its neighbourhoods meet $A$ and $X\setminus A$. By definition $x\in\partial A$ means $x\in\overline A$ and $x\notin A^\circ$. By Step 1, applied to $X\setminus A$, the second condition says $x\in\overline{X\setminus A}$. Now use Step 2 for both sets.
+
+  *Step 4.* In a metric space $x\in\overline A$ if and only if each ball $B(x,r)$ with $r>0$ meets $A$. Balls around $x$ are neighbourhoods of $x$, and each neighbourhood contains a ball. So the condition in Step 2 needs to be checked for balls only. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.touching
+requires:
+- atom: top.nearness.closure-interior
+  capability: apply
+  reason: Closure is an intersection of closed sets and interior a union of open sets.
+- atom: top.nearness.metric-topology
+  capability: apply
+  reason: In a metric space each neighbourhood contains a ball.
+- atom: top.nearness.neighbourhood
+  capability: apply
+  reason: Between a point and its neighbourhood lies an open set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The closure is the smallest closed set that contains $A$, the interior is the largest open set in $A$,
+    and $X\setminus\overline A=(X\setminus A)^\circ$.
+  title: Smallest and largest
+- id: s2
+  output: We have $x\in A^\circ$ if and only if $A$ is a neighbourhood of $x$, and $x\in\overline A$ if and only
+    if every neighbourhood of $x$ meets $A$.
+  title: The tests for a point
+  after:
+  - s1
+- id: s3
+  output: A point lies in $\partial A$ if and only if all its neighbourhoods meet $A$ and $X\setminus A$.
+  title: The boundary
+  after:
+  - s2
+- id: s4
+  output: In a metric space $x\in\overline A$ if and only if each ball $B(x,r)$ with $r>0$ meets $A$.
+  title: Metric spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: X is a metric space (in part d)
+  used_in:
+  - s4

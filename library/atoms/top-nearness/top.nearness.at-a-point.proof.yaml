@@ -1,0 +1,43 @@
+id: top.nearness.at-a-point.proof
+kind: proof
+cluster: top-nearness
+status: draft
+title: Pull the neighbourhoods back
+gist: An open set is a neighbourhood of all its points, so the conditions at the single points add up.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $f$ is continuous if and only if it is continuous at every point. Let $f$ be continuous and $N$ a neighbourhood of $f(x)$. There is an open $V$ with $f(x)\in V\subseteq N$. Then $f^{-1}(V)$ is open and $x\in f^{-1}(V)\subseteq f^{-1}(N)$. Conversely, let $f$ be continuous at every point and $V\subseteq Y$ open. For each $x\in f^{-1}(V)$ the set $V$ is a neighbourhood of $f(x)$, so $f^{-1}(V)$ is a neighbourhood of $x$. A set that is a neighbourhood of each of its points is open.
+
+  *Step 2.* In metric spaces continuity at $x$ is the condition with $\varepsilon$ and $\delta$. This condition says that each ball $B(f(x),\varepsilon)$ has an inverse image that contains some ball $B(x,\delta)$. By [[top.nearness.metric-topology]] (b) it says that the inverse image of each ball around $f(x)$ is a neighbourhood of $x$. Every neighbourhood of $f(x)$ contains such a ball, and a set that contains a neighbourhood of $x$ is one. So the inverse image of every neighbourhood of $f(x)$ is a neighbourhood of $x$. Conversely balls around $f(x)$ are neighbourhoods of $f(x)$.
+
+  *Step 3.* The composite $g\circ f$ is continuous at $x$. Let $N$ be a neighbourhood of $g(f(x))$. Then $g^{-1}(N)$ is a neighbourhood of $f(x)$, and $(g\circ f)^{-1}(N)=f^{-1}(g^{-1}(N))$ is a neighbourhood of $x$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: top.nearness.at-a-point
+requires:
+- atom: top.nearness.neighbourhood
+  capability: apply
+  reason: An inverse image is open if it is a neighbourhood of each of its points.
+- atom: top.nearness.metric-topology
+  capability: apply
+  reason: Replace neighbourhoods in metric spaces by balls.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $f$ is continuous if and only if it is continuous at every point.
+  title: Continuous maps
+- id: s2
+  output: In metric spaces continuity at $x$ is the condition with $\varepsilon$ and $\delta$.
+  title: Metric spaces
+- id: s3
+  output: The composite $g\circ f$ is continuous at $x$.
+  title: Composites
+hypotheses:
+- hypothesis: X and Y are metric spaces (in part b)
+  used_in:
+  - s2

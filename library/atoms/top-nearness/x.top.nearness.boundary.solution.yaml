@@ -1,0 +1,50 @@
+id: x.top.nearness.boundary.solution
+kind: solution
+cluster: top-nearness
+status: draft
+title: A boundary of a closed set has no interior
+gist: After one step the set is closed, after two steps it has no interior points, and then nothing changes.
+body: |-
+  *The answer*
+
+  (b) For $A=\mathbb Q$ we have $\partial A=\mathbb R$ and $\partial\partial A=\varnothing$.
+
+  *The argument*
+
+  *Step 1.* We have $\partial A=\varnothing$ if and only if $A$ is open and closed. Since $A^\circ\subseteq A\subseteq\overline A$, the set $\overline A\setminus A^\circ$ is empty exactly if $A^\circ=A=\overline A$.
+
+  *Step 2.* The set $\partial A$ is closed, and $\partial\partial A\subseteq\partial A$. It is the intersection of the closed sets $\overline A$ and $X\setminus A^\circ$. For every closed set $F$ we have $\partial F=F\setminus F^\circ\subseteq F$.
+
+  *Step 3.* For $A=\mathbb Q$ in the real line $\partial\partial A\ne\partial A$. Every interval contains rational and irrational numbers. So $\overline{\mathbb Q}=\mathbb R$ and $\mathbb Q^\circ=\varnothing$, which gives $\partial\mathbb Q=\mathbb R$. The set $\mathbb R$ is open and closed in $\mathbb R$, so its boundary is empty.
+
+  *Step 4.* If $F$ is closed, then $G=\partial F$ has empty interior and $\partial G=G$. We have $G=F\setminus F^\circ$. The set $G^\circ$ is an open set in $F$, so $G^\circ\subseteq F^\circ$. But $G$ contains no point of $F^\circ$. Hence $G^\circ=\varnothing$. As $G$ is closed by Step 2, $\partial G=G\setminus\varnothing=G$.
+
+  *Step 5.* We have $\partial\partial\partial A=\partial\partial A$. Apply Step 4 to $F=\partial A$, which is closed by Step 2. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.top.nearness.boundary
+requires:
+- atom: top.nearness.touching
+  capability: apply
+  reason: Closed sets equal their closure, open sets their interior.
+- atom: ana.line.dense
+  capability: apply
+  reason: The rational numbers and their complement are dense.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\partial A=\varnothing$ if and only if $A$ is open and closed.
+- id: s2
+  output: The set $\partial A$ is closed, and $\partial\partial A\subseteq\partial A$.
+- id: s3
+  output: For $A=\mathbb Q$ in the real line $\partial\partial A\ne\partial A$.
+- id: s4
+  output: If $F$ is closed, then $G=\partial F$ has empty interior and $\partial G=G$.
+- id: s5
+  output: We have $\partial\partial\partial A=\partial\partial A$.

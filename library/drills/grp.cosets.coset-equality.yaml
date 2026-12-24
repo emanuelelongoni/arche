@@ -1,0 +1,213 @@
+owner: grp.cosets.coset-equality
+piles:
+- name: test
+  title: One product decides
+  show: 5
+  note: This is a tool, so it has to be quick. The groups change, and the elements are not listed as cosets.
+  items:
+  - family: same
+- name: share
+  title: What do they share?
+  show: 4
+  items:
+  - id: grp.cosets.coset-equality/share-circle
+    marks:
+      purpose: what-a-coset-shares
+      capability: apply
+      about:
+      - grp.cosets.coset-equality
+      needs:
+      - complex-numbers
+      world: C*
+      load: 2
+      belief: To know a coset one has to list it.
+    form: choice
+    question: '$G$ is the non-zero complex numbers under multiplication and $H$ is the circle $|z| = 1$. When is
+      $zH = wH$?'
+    options:
+    - '$|z| = |w|$'
+    - '$z$ and $w$ point in the same direction'
+    - '$z = \pm w$'
+    - '$z + w$ is on the circle'
+    notes:
+    - ''
+    - That is the criterion for another subgroup, the positive real numbers.
+    - 'Then they are in one coset, but $z$ and $\mathrm{i}z$ are too.'
+    - 'The operation here is multiplication, so the test is made with $z^{-1}w$.'
+    answer: 0
+    explanation: '$z^{-1}w$ is on the circle exactly when $|w|/|z| = 1$. The cosets are the circles around $0$,
+      and what the elements of one coset share is their distance from $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadingShare.lean
+      declaration: Arche.Drills.Items.ReadingShare.share_circle
+      scope: For non-zero complex numbers, zH = wH exactly when |z| = |w|, and zH is the circle around 0 through
+        z. Pointing in the same direction is the criterion for the positive reals and does not suffice for the circle.
+        z = w or z = -w gives equal cosets, but so do z and iz for every z; z + w on the circle is neither sufficient
+        nor necessary.
+  - use: dev.grp.cosets.lagrange.equal-cosets/share-determinant
+  - use: dev.grp.cosets.lagrange.equal-cosets/share-fraction
+  - use: dev.grp.cosets.lagrange.equal-cosets/share-where-four-goes
+  - use: dev.grp.cosets.lagrange.equal-cosets/share-parallel-lines
+  - id: grp.cosets.coset-equality/share-derivative
+    marks:
+      purpose: what-a-coset-shares
+      capability: apply
+      about:
+      - grp.cosets.coset-equality
+      needs:
+      - derivatives
+      world: functions
+      load: 2
+      belief: Agreeing at one point is enough.
+    form: choice
+    question: '$G$ is the differentiable functions on $\mathbb{R}$ under addition and $H$ is the constant functions.
+      When is $F + H = K + H$?'
+    options:
+    - '$F(0) = K(0)$'
+    - '$F$ and $K$ have the same derivative'
+    - '$F$ and $K$ are equal somewhere'
+    - '$F$ and $K$ are both constant'
+    notes:
+    - 'Then $F - K$ is $0$ at one point, and need not be $0$ elsewhere.'
+    - ''
+    - '$x$ and $x^2$ are equal at $0$, and their difference is not constant.'
+    - 'Then both cosets are $H$. The other cosets are missed.'
+    answer: 1
+    explanation: '$F - K$ is constant exactly when its derivative is $0$. The coset $F + H$ is what is written $F(x)
+      + C$ in a table of integrals.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadingShare.lean
+      declaration: Arche.Drills.Items.ReadingShare.share_derivative
+      scope: For differentiable functions on the real line, F + H = K + H exactly when the derivatives are equal,
+        and F + H is the set of functions F(x) + C. Equal values at 0 or somewhere do not suffice (x and x^2) and
+        are not needed. If F is constant its coset is H, and there are non-constant functions with equal cosets.
+- name: fault
+  title: Find the line that fails
+  show: 2
+  items:
+  - id: grp.cosets.coset-equality/fault-cancel
+    marks:
+      purpose: find-the-fault
+      capability: explain
+      about:
+      - grp.cosets.coset-equality
+      needs: []
+      world: any
+      load: 2
+      belief: Equal sets agree element by element under the same name.
+    form: fault
+    question: 'Someone claims: *if $aH = bH$, then $a = b$.* Which is the first line that does not follow?'
+    lines:
+    - 'Let $h \in H$. Then $ah \in aH = bH$.'
+    - 'So $ah = bh''$ for some $h'' \in H$.'
+    - 'Since $h$ was any element of $H$, we may take $h'' = h$.'
+    - 'Then $ah = bh$, and cancelling $h$ gives $a = b$.'
+    answer: 2
+    explanation: '$h''$ depends on $h$, and we do not get to choose it. Equal sets need not match element by element
+      under the same name. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ take $a = e$ and $b = (1\,2)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Equality.lean
+      declaration: Arche.Drills.Items.Equality.fault_cancel
+      scope: 'In every group with aH = bH the first two lines hold and the fourth follows from the third. In S3
+        with H = {e, (1 2)}, a = e, b = (1 2), the claim fails and ah differs from bh for every h in H. The explanation
+        gives no counterexample; this one was chosen for the certificate.'
+  - id: grp.cosets.coset-equality/fault-inverses
+    marks:
+      purpose: find-the-fault
+      capability: explain
+      about:
+      - grp.cosets.coset-equality
+      needs: []
+      world: any
+      load: 3
+      belief: Taking inverses keeps left cosets left.
+    form: fault
+    question: 'Someone claims: *if $aH = bH$, then $a^{-1}H = b^{-1}H$.* Which is the first line that does not follow?'
+    lines:
+    - 'Since $aH = bH$, we have $a^{-1}b \in H$.'
+    - 'The inverse is in $H$ too: $b^{-1}a \in H$.'
+    - 'This is the test for $a^{-1}H$ and $b^{-1}H$.'
+    - 'So $a^{-1}H = b^{-1}H$.'
+    answer: 2
+    explanation: 'The test for $a^{-1}H = b^{-1}H$ is $(a^{-1})^{-1}b^{-1} = ab^{-1} \in H$. What was shown gives
+      $Ha^{-1} = Hb^{-1}$ instead: taking inverses turns left cosets into right ones. In $S_3$ with $H = \lbrace
+      e, (1\,2) \rbrace$ take $a = (1\,3)$ and $b = (1\,2\,3)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Equality.lean
+      declaration: Arche.Drills.Items.Equality.fault_inverses
+      scope: 'In every group with aH = bH the first two lines hold; the test for a^-1H = b^-1H is ab^-1 in H, and
+        b^-1a in H is equivalent to Ha^-1 = Hb^-1. The inverse of the set aH is Ha^-1. In S3 with H = {e, (1 2)},
+        a = (1 3), b = (1 2 3), the third line and the claim fail.'
+- name: welldefined
+  title: Is it a rule?
+  show: 2
+  items:
+  - id: grp.cosets.coset-equality/rules-on-cosets
+    marks:
+      purpose: well-defined-or-not
+      capability: apply
+      about:
+      - grp.cosets.coset-equality
+      - tech.check-well-definedness
+      - grp.cosets.false-gh-to-hg-well-defined
+      needs:
+      - permutations
+      world: any
+      load: 3
+      belief: A formula in g is a rule on gH.
+    form: choice
+    question: 'Let $H \le G$. Which of these depend only on the coset $gH$, for every $G$ and $H$?'
+    options:
+    - '$gH \mapsto Hg^{-1}$'
+    - '$gH \mapsto Hg$'
+    - '$gH \mapsto gHg^{-1}$'
+    - '$gH \mapsto g^2H$'
+    answer:
+    - 0
+    - 2
+    many: true
+    explanation: 'Put $b = ah$. Then $Hb^{-1} = Hh^{-1}a^{-1} = Ha^{-1}$, and $bHb^{-1} = a(hHh^{-1})a^{-1} = aHa^{-1}$.
+      But $Hb = Hah$ and $b^2H = ahaH$ have an $h$ in the middle, where nothing absorbs it. In $S_3$ with $H = \lbrace
+      e, (1\,2) \rbrace$ both of these fail.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Equality.lean
+      declaration: Arche.Drills.Items.Equality.rules_on_cosets
+      scope: 'In every group Hg^-1 and gHg^-1 depend only on gH. In S3 with H = {e, (1 2)}, Hg and g^2H do not:
+        g = (1 3) and g = (1 3)(1 2) give one left coset and different values for both. The equations with b = ah
+        in the explanation are certified.'
+  - id: grp.cosets.coset-equality/rules-on-remainders
+    marks:
+      purpose: well-defined-or-not
+      capability: apply
+      about:
+      - grp.cosets.coset-equality
+      - tech.check-well-definedness
+      needs:
+      - remainders
+      world: Z/n
+      load: 1
+      belief: A formula in g is a rule on gH.
+    form: choice
+    question: 'On $\mathbb{Z}/6$, whose elements are the cosets $a + 6\mathbb{Z}$, which rule makes sense?'
+    options:
+    - '$a + 6\mathbb{Z} \mapsto a + 4\mathbb{Z}$'
+    - '$a + 6\mathbb{Z} \mapsto a + 3\mathbb{Z}$'
+    - '$a + 6\mathbb{Z} \mapsto a + 12\mathbb{Z}$'
+    notes:
+    - '$0$ and $6$ name the same coset, and $6 \notin 4\mathbb{Z}$.'
+    - ''
+    - '$0$ and $6$ name the same coset, and $6 \notin 12\mathbb{Z}$.'
+    answer: 1
+    explanation: 'A difference in $6\mathbb{Z}$ has to be in the new subgroup, and $6\mathbb{Z} \subseteq 3\mathbb{Z}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Equality.lean
+      declaration: Arche.Drills.Items.Equality.rules_on_remainders
+      scope: The rule from a + 6Z to a + 3Z is a function on cosets, and the rules to a + 4Z and to a + 12Z are
+        not, since 0 and 6 name the same coset. For every whole n the rule to a + nZ makes sense exactly when 6Z
+        is contained in nZ.

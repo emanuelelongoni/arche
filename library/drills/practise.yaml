@@ -1,0 +1,161 @@
+owner: practise
+tools:
+- The criterion for equal cosets
+- Translation is a bijection
+- The cosets partition the group
+- Counting by uniform fibres
+- Lagrange’s theorem
+piles:
+- name: tools
+  title: Which fact opens this?
+  show: 7
+  note: Asked away from every page, because a page names its own tool.
+  items:
+  - id: practise/eight-and-fifteen
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.lagrange
+      - grp.cosets.coprime-order-intersection
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: 'Two subgroups have $8$ and $15$ elements. Show that they have only $e$ in common.'
+    answer: 4
+    explanation: '$H \cap K$ is a subgroup of both, so its order divides $8$ and $15$. The step that one has to
+      see is to apply the theorem to $H \cap K$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.eight_and_fifteen
+      scope: In every group, finite or not, the order of the intersection of subgroups with 8 and 15 elements divides
+        both numbers, and the only common element is e. That this option is the right choice of tool or proof is
+        a judgement and is not proved.
+  - id: practise/name-does-not-matter
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.coset-equality
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: 'Show that $gH \mapsto gHg^{-1}$ gives the same result for every name of the coset $gH$.'
+    answer: 0
+    explanation: 'Suppose $aH = bH$. The criterion turns this into $b = ah$ with $h \in H$, and then $bHb^{-1} =
+      ahHh^{-1}a^{-1} = aHa^{-1}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.name_does_not_matter
+      scope: 'In every group, if aH = bH then b = ah with h in H, by the criterion for equal cosets, and aHa^{-1}
+        = bHb^{-1}. That this option is the right choice of tool or proof is a judgement and is not proved.'
+  - id: practise/level
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.order.uniform-fibres
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: How many different words can be made from the letters of LEVEL?
+    answer: 3
+    explanation: 'Send each of the $5! = 120$ orderings of L, E, V, E′, L′ to the word one reads. Each word comes
+      from $2 \cdot 2 = 4$ orderings, so there are $30$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.level_words
+      scope: The five marked letters have 120 orderings, each word that arises comes from exactly 4 of them, and
+        there are 30 different words. That this option is the right choice of tool or proof is a judgement and is
+        not proved.
+  - id: practise/two-infinite-cosets
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.cosets-same-size
+      needs:
+      - infinite-sets
+      world: any
+      load: 2
+    form: tool
+    question: '$H$ is an infinite subgroup and $aH \ne bH$. Show that there is a bijection between $aH$ and $bH$.'
+    answer: 1
+    explanation: '$x \mapsto ba^{-1}x$, with inverse $y \mapsto ab^{-1}y$. That the cosets are different plays no
+      part.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.two_infinite_cosets
+      scope: 'For every group, subgroup H and all a, b, the map x ↦ ba^{-1}x is a bijection from aH to bH with inverse
+        y ↦ ab^{-1}y. Neither that H is infinite nor that the cosets differ is used. That this option is the right
+        choice of tool or proof is a judgement and is not proved.'
+  - id: practise/index-two-both-sides
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.left-cosets-partition
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: '$H$ has index $2$ in $G$. Show that $gH = Hg$ for every $g$.'
+    answer: 2
+    explanation: 'If $g \in H$ both are $H$. If not, $gH$ is the other left coset, so it is everything outside $H$,
+      and so is $Hg$. All that is used is that the two cosets on each side fill the group without overlapping.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.index_two_both_sides
+      scope: 'For every group, finite or not, and every subgroup H of index 2: gH and Hg are both H if g is in H,
+        both the complement of H if not, and so gH = Hg for every g. That this option is the right choice of tool
+        or proof is a judgement and is not proved.'
+  - id: practise/thirty-five-and-twelve
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.lagrange
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: 'A group has $35$ elements. Show that $g^{12} = e$ only when $g = e$.'
+    answer: 4
+    explanation: 'The order of $g$ divides $35$ and $12$, so it is $1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.thirty_five_and_twelve
+      scope: In every group with 35 elements, g^12 = e forces the order of g to divide 35 and 12 and so to be 1.
+        No g other than e satisfies the equation. That this option is the right choice of tool or proof is a judgement
+        and is not proved.
+  - id: practise/values-and-cosets
+    marks:
+      purpose: choose-the-tool
+      capability: select
+      about:
+      - grp.cosets.coset-equality
+      needs: []
+      world: any
+      load: 2
+    form: tool
+    question: '$H$ is a subgroup of $G$, which may be infinite. A map $f$ is defined on $G$, and $f(a) = f(b)$ exactly
+      when $a^{-1}b \in H$. Show that $f$ takes as many values as $H$ has cosets.'
+    answer: 0
+    explanation: 'The hypothesis is the criterion: $f(a) = f(b)$ exactly when $aH = bH$. So $gH \mapsto f(g)$ is
+      well defined and injective, and it reaches each value of $f$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Practise.lean
+      declaration: Arche.Drills.Items.Practise.values_and_cosets
+      scope: 'For every group, finite or not, and every such f: f(a) = f(b) exactly when aH = bH, and gH ↦ f(g)
+        is a well-defined bijection from the set of left cosets to the set of values of f. That this option is the
+        right choice of tool or proof is a judgement and is not proved.'

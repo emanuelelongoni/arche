@@ -1,0 +1,34 @@
+family: missed
+title: Points that are not reached
+marks:
+  purpose: image-not-target
+  capability: apply
+  about:
+  - grp.order.uniform-fibres
+  needs_by_world:
+    any: []
+  load: 1
+  belief: The rule counts the target of the map.
+form: numbers
+cases: m runs over 2 to 6, i over 3 to 7, r over 1 to 4. |X| = m i and |Y| = i + r.
+slots:
+  X: m i
+  Y: i + r
+  m: m
+  i: i
+  r: r
+rows:
+- 'Points of $Y$ that $f$ does not reach'
+answer: '[r]'
+question: 'A map $f : X \to Y$ has $|X| = {X}$ and $|Y| = {Y}$. Every fibre that is not empty has ${m}$ elements.'
+explanation: 'The image has ${X} / {m} = {i}$ points. What is left is ${Y} - {i} = {r}$. The rule counts the image;
+  it says nothing about the rest of $Y$.'
+correct: For every map f between finite sets with |X| = m i, m > 0, |Y| = i + r and all non-empty fibres of size
+  m, exactly r points of Y are not in the image. Such a map exists for every case.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Missed.lean
+  declaration: Arche.Drills.Missed.certificate
+  scope: For every map between finite sets with |X| = mi, m > 0, |Y| = i + r and all non-empty fibres of size m,
+    the image has i points and exactly r points are missed. For each of the 100 rows the key is that number for
+    every such map, and such a map exists. The printed text of the rows is not part of the theorem.

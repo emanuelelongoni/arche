@@ -1,0 +1,37 @@
+family: place
+title: Which coset, and where in it
+marks:
+  purpose: coordinates
+  capability: apply
+  about:
+  - grp.cosets.transversal-unique-factorisation
+  needs_by_world:
+    Z: []
+  load: 2
+  belief: A transversal is the set of remainders.
+form: numbers
+cases: '(T, m) in ({0, 1, -1}, 3), ({0, 1, 2, -1}, 4), ({5, 1, 3}, 3), ({0, 7}, 2), ({10, 11, 12, 13, 14}, 5); g
+  from -20 to 20 outside T.'
+slots:
+  m: m
+  T: the elements of T
+  g: g
+  t: t
+  h: h
+rows:
+- '$t$'
+- '$h$'
+answer: '[t, h]'
+question: 'In $\mathbb{Z}$ take $H = {m}\mathbb{Z}$, with one element from each coset collected in $T = \lbrace
+  {T} \rbrace$. Write ${g} = t + h$ with $t \in T$ and $h \in H$.'
+explanation: '$t$ is the element of $T$ in the coset of ${g}$, so it differs from ${g}$ by a multiple of ${m}$:
+  $t = {t}$. Then $h$ has no freedom left: $h = {g} - ({t}) = {h}$.'
+correct: In each case T contains exactly one element of each coset of mZ, and for each row (t, h) is the only pair
+  with t in T, h in mZ and t + h = g.
+lean:
+  status: certified
+  path: lean/Arche/Drills/Place.lean
+  declaration: Arche.Drills.Place.certificate
+  scope: Whenever T has exactly one element in each coset of mZ, every integer is t + h with t in T and h in mZ
+    in exactly one way. For each of the 188 rows T is such a set and the key (t, h) is the only such pair for g.
+    The printed text of the rows is not part of the theorem.

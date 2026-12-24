@@ -1,0 +1,205 @@
+owner: grp.cosets.lagrange
+piles:
+- name: use
+  title: What orders are left?
+  show: 4
+  items:
+  - family: squeeze
+- name: limits
+  title: What it does not say
+  show: 4
+  note: The theorem is so convenient that it is quoted for things it does not say. These four are the ones that
+    turn up in written work.
+  items:
+  - id: grp.cosets.lagrange/twelve-and-six
+    marks:
+      purpose: what-lagrange-does-not-say
+      capability: explain
+      about:
+      - grp.cosets.lagrange
+      - grp.cosets.false-converse-of-lagrange
+      needs: []
+      world: any
+      load: 1
+      belief: Every divisor of the order belongs to a subgroup.
+    form: choice
+    question: '$G$ has $12$ elements. What does the theorem say about subgroups with $6$ elements?'
+    options:
+    - There is one.
+    - There is at most one.
+    - If there is one, it has two cosets.
+    - There is none.
+    notes:
+    - 'Not in $A_4$, which has $12$ elements.'
+    - 'The theorem does not count subgroups. The group of symmetries of a regular hexagon has $12$ elements and
+      three subgroups with $6$.'
+    - ''
+    - '$\mathbb{Z}/12$ has one.'
+    answer: 2
+    explanation: The theorem starts from a subgroup. It never produces one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.twelve_and_six
+      scope: 'In every group with 12 elements a subgroup with 6 has exactly two cosets. The three other options
+        are refuted: A_4 has no such subgroup, the dihedral group with 12 elements has exactly three, and Z/12 has
+        one. The dihedral group is Mathlib''s; that it is the symmetry group of a regular hexagon is taken as known.'
+  - id: grp.cosets.lagrange/size-of-hk
+    marks:
+      purpose: what-lagrange-does-not-say
+      capability: explain
+      about:
+      - grp.cosets.lagrange
+      - grp.cosets.product-formula
+      needs:
+      - permutations
+      world: S3
+      load: 2
+      belief: Every set made from subgroups has a size that divides the order.
+    form: yesno
+    question: '$H$ and $K$ are subgroups of a finite group $G$. Must $|HK|$ divide $|G|$, where $HK = \lbrace hk
+      \rbrace$?'
+    answer: false
+    explanation: '$HK$ need not be a subgroup. In $S_3$ take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e,
+      (1\,3) \rbrace$. Then $HK$ has $4$ elements, and $4$ does not divide $6$. What $|HK|$ is a multiple of is
+      $|H|$ and $|K|$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.size_of_hk
+      scope: '|HK| need not divide |G|: in S_3 with the H and K of the text HK has 4 elements, 4 does not divide
+        6, and HK is no subgroup. In every group |HK| is a multiple of |H| and of |K| (for an infinite HK Lean counts
+        0, and the statement is empty).'
+  - id: grp.cosets.lagrange/size-of-a-subset
+    marks:
+      purpose: what-lagrange-does-not-say
+      capability: explain
+      about:
+      - grp.cosets.lagrange
+      needs:
+      - remainders
+      world: Z/n
+      load: 1
+      belief: A set of the right size is a subgroup.
+    form: yesno
+    question: '$S$ is a subset of $G$ containing $e$, and $|S|$ divides $|G|$. Must $S$ be a subgroup?'
+    answer: false
+    explanation: '$\lbrace 0, 1 \rbrace$ in $\mathbb{Z}/4$. Divisibility is a necessary condition only.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.size_of_a_subset
+      scope: 'It is false that every subset containing e whose size divides |G| is a subgroup: {0, 1} in Z/4 has
+        2 elements and is no subgroup.'
+  - id: grp.cosets.lagrange/sixth-power
+    marks:
+      purpose: what-lagrange-does-not-say
+      capability: reconstruct
+      about:
+      - grp.cosets.lagrange
+      - grp.foundations.order-divides-group-order
+      needs:
+      - permutations
+      world: S4
+      load: 2
+      belief: Every divisor of the order kills every element.
+    form: make
+    question: 'Find an element $g$ of $S_4$ with $g^6 \ne e$, and so see that $g^m = e$ for all $g$ is not promised
+      by every divisor $m$ of $|G|$.'
+    make: power6
+    explanation: 'Any cycle of length $4$ will do: its order $4$ does not divide $6$. Lagrange promises $g^{24}
+      = e$, and here even $g^{12} = e$ holds for all $g$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.sixth_power
+      scope: In S_4 the elements with g^6 not e are exactly the cycles of length 4, so the test accepts exactly
+        these. They have order 4, 6 divides 24 = |S_4|, and g^24 = e and g^12 = e hold for every g. The program
+        that tests the reader's answer is not covered.
+- name: carry
+  title: Which proof would you take along?
+  show: 3
+  items:
+  - id: grp.cosets.lagrange/seven-elements-move
+    marks:
+      purpose: choose-the-proof
+      capability: select
+      about:
+      - grp.cosets.lagrange.proof-free-action
+      needs:
+      - actions
+      world: any
+      load: 2
+    form: choice
+    question: 'A group with $7$ elements moves a finite set, and no element except $e$ leaves any point where it
+      is. Which proof shows, word for word, that the number of points is a multiple of $7$?'
+    options:
+    - Equal pieces
+    - Moving the cosets
+    - Moving the elements
+    answer: 2
+    explanation: 'There is no larger group here of which the seven elements are a subgroup. The set is cut into
+      orbits, and each has $7$ points: the third proof, word for word.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.seven_elements_move
+      scope: For every action of a group with 7 elements on a finite set in which only e fixes a point, each orbit
+        has 7 points and the number of points is 7 times the number of orbits. That this option is the right choice
+        of tool or proof is a judgement and is not proved.
+  - id: grp.cosets.lagrange/conjugates-of-h
+    marks:
+      purpose: choose-the-proof
+      capability: select
+      about:
+      - grp.cosets.lagrange.proof-action-on-the-coset-space
+      needs:
+      - actions
+      world: any
+      load: 2
+    form: choice
+    question: '$H$ is a subgroup of a finite group $G$. Show that the number of different subgroups $gHg^{-1}$ divides
+      $|G|$.'
+    options:
+    - Equal pieces
+    - Moving the cosets
+    - Moving the elements
+    answer: 1
+    explanation: 'They are one orbit: $G$ moves its subgroups by $K \mapsto gKg^{-1}$. In the second proof the size
+      of an orbit times the size of a stabiliser is $|G|$, whatever is moved.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.conjugates_of_h
+      scope: 'For every finite group G and subgroup H, the number of conjugates of H times the number of g with
+        gHg^{-1} = H is |G|, so the number of conjugates divides |G|. It is proved by the action on subgroups, and
+        uses that G is finite, as the question says. That this option is the right choice of tool or
+        proof is a judgement and is not proved.'
+  - id: grp.cosets.lagrange/infinite-coordinates
+    marks:
+      purpose: choose-the-proof
+      capability: select
+      about:
+      - grp.cosets.lagrange.proof-cosets-equal-size
+      - grp.cosets.transversal-unique-factorisation
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    question: '$G$ is infinite and $H \le G$. Find a set $T$ such that every $g \in G$ is $th$ in exactly one way,
+      with $t \in T$ and $h \in H$.'
+    options:
+    - Equal pieces
+    - Moving the cosets
+    - Moving the elements
+    answer: 0
+    explanation: 'Choose one element $t$ in each left coset. Every $g$ is $th$ in exactly one way. The first proof
+      uses finiteness only to turn this into numbers. (The third would give $g = ht$, with one element from each
+      right coset.)'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Lagrange.lean
+      declaration: Arche.Drills.Items.Lagrange.infinite_coordinates
+      scope: For every group, finite or not, and every subgroup H there is a set T with one element in each left
+        coset; every g is th in exactly one way, and G is in bijection with T × H. The same is proved with right
+        cosets and H × T. That this option is the right choice of tool or proof is a judgement and is not proved.

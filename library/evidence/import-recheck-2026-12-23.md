@@ -40,3 +40,16 @@ are the same: monic means injective, and epic means surjective, among sets. No p
   not against the whole library. Exit code 0, and the axioms are among the three standard ones.
 
 Run by Opus 5.6.
+
+## Six records renewed after a change of wording, second inquiry of lane w3, 24 December 2026
+
+The records of `cat.forget.laws.proof`, `cat.forget.faithful.proof`, `cat.forget.conservative.proof`,
+`cat.forget.post.proof`, `cat.bidual.variance.proof` and `cat.bidual.square.proof` went stale because their
+statements, and three of the proofs, were written as full sentences. The claims are the same.
+
+- Commit: `f52924023c3dae3f9a1d1d5e0c2a27be90c5b167`.
+- Comparison: the new wording was read against the declarations that the records name.
+- Test: `tests/forget.lean` and `tests/bidual.lean` were compiled with the line `import Arche` replaced by the module
+  they test. Exit code 0, and the axioms are among the three standard ones.
+
+Run by Opus 5.6.

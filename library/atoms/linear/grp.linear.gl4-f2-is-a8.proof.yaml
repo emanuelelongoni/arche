@@ -1,0 +1,90 @@
+id: grp.linear.gl4-f2-is-a8.proof
+kind: proof
+cluster: linear
+status: draft
+title: Two groups act on one quadratic form
+gist: Even subsets of eight points and bivectors of a four-dimensional space carry the same quadratic form, and
+  both groups have index at most two in its symmetry group.
+body: |-
+  *Setting*
+
+  A *quadratic form* on a vector space $V$ over $\mathbb F_2$ is here a map $q:V\to\mathbb F_2$ with $q(0)=0$ for which $\beta(v,w)=q(v+w)+q(v)+q(w)$ is bilinear. Then $\beta(v,v)=0$. Let $\dim V=6$. A *hyperbolic basis* is a basis $e_1,f_1,e_2,f_2,e_3,f_3$ with $q(e_i)=q(f_i)=0$ and $\beta(e_i,f_i)=1$ such that $\beta$ is $0$ for all other pairs of basis vectors. Six vectors with these properties are always a basis, because the values of $\beta$ show that they are independent. If $(V,q)$ and $(V',q')$ have hyperbolic bases, the linear map that carries one to the other also carries $q$ to $q'$.
+
+  *The argument*
+
+  *Step 1.* The group $S_8$ is isomorphic to a subgroup of the group $O$ of all linear maps that preserve a certain quadratic form with a hyperbolic basis. The subsets of $\{1,\ldots,8\}$ with an even number of elements form a vector space over $\mathbb F_2$ of dimension $7$, with the symmetric difference as addition. Let $V$ be its quotient by $\{\varnothing,\{1,\ldots,8\}\}$. So $\dim V=6$, and a subset and its complement give the same element. Let $q(S)=\frac{|S|}2$ modulo $2$. The complement has $\frac{8-|S|}2=4-\frac{|S|}2$, so $q$ is well defined on $V$. From $|S+T|=|S|+|T|-2|S\cap T|$ we get $\beta(S,T)=|S\cap T|$ modulo $2$, which is bilinear.
+
+  We write $1234$ for the subset $\{1,2,3,4\}$. The subsets
+  $$e_1=1234,\ f_1=1235,\ e_2=1267,\ f_2=1268,\ e_3=1378,\ f_3=2378$$
+  form a hyperbolic basis. All have four elements. The intersections $e_i\cap f_i$ have three elements, and all other intersections of two of them have two elements.
+
+  Permutations act on $V$ and preserve $q$. If a permutation acts trivially, it maps each subset $\{i,j\}$ to itself, because the complement has six elements. So it is the identity, since $i$ is the only element of $\{i,j\}\cap\{i,k\}$. Hence $S_8$ is a subgroup of $O$.
+
+  *Step 2.* Let $U=\mathbb F_2^4$. On $V'=\Lambda^2U$ there is a quadratic form $q'$ with a hyperbolic basis that is preserved by $GL_4(\mathbb F_2)$. Let $u_1,\ldots,u_4$ be the standard basis of $U$, and $u_{ij}=u_i\wedge u_j$. For $\omega=\sum_{i<j}p_{ij}u_{ij}$ let
+  $$q'(\omega)=p_{12}p_{34}+p_{13}p_{24}+p_{14}p_{23}.$$
+  Then $u_{12},u_{34},u_{13},u_{24},u_{14},u_{23}$ is a hyperbolic basis.
+
+  We show that $q'(\omega)=0$ holds exactly for the $\omega$ of the form $v\wedge w$ with $v,w\in U$. For $\omega=v\wedge w$ we have $p_{ij}=v_iw_j+v_jw_i$, and expanding the products gives $q'(\omega)=0$. By [[lin.exterior.decomposable]] the nonzero elements $v\wedge w$ correspond to the subspaces of $U$ of dimension $2$, because the only nonzero scalar is $1$. There are $\frac{15\cdot14}{3\cdot2}=35$ such subspaces. On the other hand, the number of $\omega\ne0$ with $q'(\omega)=0$ is also $35$. The product $ab$ with $a,b\in\mathbb F_2$ is $0$ for three pairs and $1$ for one pair. The sum of three such products is $0$ in $27+3\cdot3=36$ cases, and one of them is $\omega=0$.
+
+  A matrix $g\in GL_4(\mathbb F_2)$ acts on $V'$ by $v\wedge w\mapsto gv\wedge gw$, and it permutes the elements of the form $v\wedge w$. So $q'(g\omega)=0$ if and only if $q'(\omega)=0$. As $q'$ has only the values $0$ and $1$, it follows that $q'(g\omega)=q'(\omega)$ for all $\omega$.
+
+  *Step 3.* The group $O$ has at most $40320$ elements. An element of $O$ is determined by the image of one hyperbolic basis, which is again a hyperbolic basis. So we count the possible hyperbolic bases. Let $V$ have dimension $2k$ and a hyperbolic basis. The number of $v\ne0$ with $q(v)=0$ is $s_3=35$ for $k=3$. The same count gives $s_2=9+1-1=9$ for $k=2$ and $s_1=2$ for $k=1$. Such a $v$ can be chosen as $e_1$. The number of $w$ with $\beta(e_1,w)=1$ is $2^{2k-1}$. For these $w$ we have $q(w+e_1)=q(w)+0+1$, so exactly half of them, $2^{2k-2}$, satisfy $q(w)=0$. One of them is $f_1$. The remaining vectors of the basis lie in the space $V_1$ of all vectors orthogonal to $e_1$ and $f_1$, and they form a hyperbolic basis of it. So the number of hyperbolic bases is at most
+  $$(35\cdot16)\cdot(9\cdot4)\cdot(2\cdot1)=40320.$$
+  Here $V_1$ has dimension $2k-2$. If it has no hyperbolic basis, the choice of $e_1,f_1$ gives none, and if it has one, the count applies to it.
+
+  *Step 4.* The action of $GL_4(\mathbb F_2)$ on $V'$ is faithful. If $g$ fixes all $v\wedge w$, it maps every subspace of $U$ of dimension $2$ to itself. Each subspace of dimension $1$ is an intersection of two of these. So $g$ maps every $\{0,v\}$ to itself, and $g=1$.
+
+  *Step 5.* The groups are isomorphic. By the first and the third step $S_8$, which has $40320$ elements, is all of $O$. By the second step a linear map that carries one hyperbolic basis to the other identifies $(V',q')$ with $(V,q)$. So by the fourth step $GL_4(\mathbb F_2)$ is isomorphic to a subgroup of $O\cong S_8$. Its order is $15\cdot14\cdot12\cdot8=20160$, so the index is $2$. A subgroup of index $2$ in $S_8$ is the kernel of a homomorphism onto a group of order $2$. All transpositions are conjugate, so they have the same image, and this is not $1$ because they generate $S_8$. So the homomorphism is the sign, and the subgroup is $A_8$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.linear.gl4-f2-is-a8
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: The second exterior power of a space of dimension four has dimension six.
+- atom: lin.exterior.decomposable
+  capability: apply
+  reason: A product of two vectors determines the plane that they span.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of the matrix group is used.
+parts:
+- id: setting
+  title: Setting
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $S_8$ is isomorphic to a subgroup of the group $O$ of all linear maps that preserve a certain
+    quadratic form with a hyperbolic basis.
+  title: Eight points give a quadratic form
+- id: s2
+  output: Let $U=\mathbb F_2^4$.
+  title: Bivectors give the same quadratic form
+  after:
+  - s1
+- id: s3
+  output: The group $O$ has at most $40320$ elements.
+  title: The symmetry group has at most 40320 elements
+  after:
+  - s1
+- id: s4
+  output: The action of $GL_4(\mathbb F_2)$ on $V'$ is faithful.
+  title: The matrix group acts faithfully
+  after:
+  - s2
+- id: s5
+  output: The groups are isomorphic.
+  title: The comparison
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: the field has two elements
+  used_in:
+  - s2
+  - s4

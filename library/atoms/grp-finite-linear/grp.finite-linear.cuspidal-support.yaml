@@ -1,0 +1,35 @@
+id: grp.finite-linear.cuspidal-support
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: Every irreducible representation comes from a cuspidal one
+gist: The irreducible representations of the general linear groups over a finite field are found inside the representations
+  induced from cuspidal ones of smaller groups.
+body: |-
+  Let $F$ be a finite field, $G=GL_n(F)$, and let $V$ be an irreducible representation of $G$.
+
+  (a) There are a parabolic subgroup $P$ of $G$ with the Levi subgroup $L=GL_{n_1}(F)\times\cdots\times GL_{n_k}(F)$ and cuspidal irreducible representations $W_i$ of $GL_{n_i}(F)$ such that $V$ is isomorphic to a subrepresentation of
+  $$\operatorname{Ind}_P^G(W_1\otimes\cdots\otimes W_k).$$
+
+  (b) $V$ is cuspidal if and only if $V$ is not isomorphic to a subrepresentation of any $\operatorname{Ind}_P^GW$ with a proper parabolic subgroup $P$ and an irreducible representation $W$ of its Levi subgroup.
+
+  *The case of size two*
+
+  For $n=2$ the irreducible representations are those in the principal series, with $k=2$, and the cuspidal ones, with $k=1$. For general $n$ there is one kind for each way to write $n$ as a sum, and at one end stand the representations with $n_i=1$ for all $i$. They are induced from the group of the upper triangular matrices.
+
+  *What is quoted*
+
+  The pairs $(n_i,W_i)$ are determined by $V$ up to their order. This is a theorem of Harish-Chandra, and it is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.parabolic
+  capability: read
+  reason: Know parabolic induction and cuspidal representations.
+parts:
+- id: the-case-of-size-two
+  title: The case of size two
+- id: what-is-quoted
+  title: What is quoted

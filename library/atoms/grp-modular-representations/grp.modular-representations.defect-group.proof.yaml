@@ -1,0 +1,57 @@
+id: grp.modular-representations.defect-group.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Products of traces
+gist: A product of two traces is a sum of traces from intersections, and a primitive idempotent in a sum of ideals
+  lies in one of them.
+body: |-
+  *The argument*
+
+  *Step 1.* If a block idempotent $b$ lies in a sum $I_1+\cdots+I_k$ of ideals of $Z(A)$, then $b$ lies in one $I_j$. Let $b=x_1+\cdots+x_k$ with $x_j\in I_j$. Then $b=bx_1+\cdots+bx_k$. The elements $bx_j$ are in the commutative ring $bZ(A)$, in which each element is nilpotent or invertible. A sum of nilpotent elements is nilpotent, and $b$ is not nilpotent. So some $bx_j$ is invertible in $bZ(A)$, and $b=y\,bx_j\in I_j$ with some $y$.
+
+  *Step 2.* For subgroups $H,Q$ of $G$ we have
+  $$A_H^G\cdot A_Q^G\subseteq\sum_{g\in G}A_{H\cap gQg^{-1}}^G.$$
+  Let $a\in A^H$ and $a'\in A^Q$. Since $\operatorname{Tr}_Q^G(a')$ is in the centre, $\operatorname{Tr}_H^G(a)\operatorname{Tr}_Q^G(a')=\operatorname{Tr}_H^G\bigl(a\operatorname{Tr}_Q^G(a')\bigr)$. The group $H$ acts on the cosets $gQ$ from the left. The stabiliser of $gQ$ in $H$ is $H\cap gQg^{-1}$. So $\operatorname{Tr}_Q^G(a')$ is the sum over the orbits of the elements $\operatorname{Tr}_{H\cap gQg^{-1}}^H(ga'g^{-1})$. As $a$ is fixed by $H$, it can be moved into the trace. By transitivity of traces we get a sum of elements $\operatorname{Tr}_{H\cap gQg^{-1}}^G(a\,ga'g^{-1})$.
+
+  *Step 3.* Part (a) holds. Let $P$ be a Sylow $p$-subgroup of $D$. For $a\in A^D$ we have $\operatorname{Tr}_P^D(a)=[D:P]\,a$, and $[D:P]$ is invertible in $K$. So $A_P^G=A_D^G$, and by the choice of $D$ we get $P=D$.
+
+  Let $b\in A_H^G$. Then $b=b\cdot b\in A_D^G\cdot A_H^G$. By the first two steps there is $g\in G$ with $b\in A_{D\cap gHg^{-1}}^G$. By the choice of $D$ we have $D\cap gHg^{-1}=D$, so $g^{-1}Dg\subseteq H$. If $H$ also has the minimal property, the two groups have the same order, and $H=g^{-1}Dg$.
+
+  *Step 4.* Part (b) holds. Let $b=\operatorname{Tr}_D^G(a)$ with $a\in A^D$, and let $M$ belong to $b$. Multiplication by $a$ is a $K[D]$-linear map $\theta:M\to M$. The map $\sum_gg\theta g^{-1}$, where $g$ runs through representatives of the cosets $gD$, is multiplication by $b$, which is the identity. By [[grp.modular-representations.relative]] $M$ is relatively $D$-projective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.modular-representations.defect-group
+requires:
+- atom: grp.modular-representations.blocks
+  capability: apply
+  reason: In the centre of a block every element is nilpotent or invertible.
+- atom: grp.modular-representations.relative
+  capability: apply
+  reason: Use the criterion of Higman.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a block idempotent $b$ lies in a sum $I_1+\cdots+I_k$ of ideals of $Z(A)$, then $b$ lies in one $I_j$.
+  title: An idempotent in a sum of ideals
+- id: s2
+  output: For subgroups $H,Q$ of $G$ we have $A_H^G\cdot A_Q^G\subseteq\sum_{g\in G}A_{H\cap gQg^{-1}}^G$.
+  title: Products of traces
+- id: s3
+  output: Part (a) holds.
+  title: The defect group
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Modules
+hypotheses:
+- hypothesis: K is algebraically closed of characteristic p
+  used_in:
+  - s1
+  - s3

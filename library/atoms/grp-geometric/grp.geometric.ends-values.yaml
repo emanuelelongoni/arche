@@ -1,0 +1,28 @@
+id: grp.geometric.ends-values
+kind: statement
+cluster: grp-geometric
+status: draft
+title: A group has none, one, two or infinitely many ends
+gist: If a group has three ends, it has infinitely many, because a finite set that separates them can be moved far
+  away and used again.
+body: |-
+  Let $G$ be a group with a finite generating set $S$.
+
+  (a) The number of ends $e(G)$ is the supremum of the numbers $c(K)$ for all finite sets $K\subseteq G$, where $c(K)$ is the number of infinite components of the Cayley graph without $K$. So this supremum does not depend on $S$.
+
+  (b) $e(G)$ is $0$, $1$, $2$ or $\infty$. (Freudenthal and Hopf)
+
+  *Which groups occur*
+
+  $e(G)=0$ holds exactly for finite groups. By [[grp.geometric.two-ends]] $e(G)=2$ holds exactly for groups with an infinite cyclic subgroup of finite index. By a theorem of Stallings a group has infinitely many ends if and only if it is an amalgam or an HNN extension over a finite subgroup and does not have at most two ends. This last statement is quoted.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.ends
+  capability: read
+  reason: Know the number of ends and the numbers c(K).
+parts:
+- id: which-groups-occur
+  title: Which groups occur

@@ -1,0 +1,26 @@
+id: grp.undecidable.novikov-boone
+kind: statement
+cluster: grp-undecidable
+status: draft
+title: A group with an undecidable word problem
+gist: There is a group given by finitely many generators and relations for which no program can decide whether a
+  word is trivial.
+body: |-
+  There are a finite set of generators and a finite set of relations such that for the group $G$ that they define no program decides for each word in the generators and their inverses whether it is $1$ in $G$. (Novikov, Boone)
+
+  By [[grp.geometric.word-problem]] such a group is not residually finite.
+
+  *Which half of the problem can be solved*
+
+  A program can list all words that are $1$ in $G$, by forming all consequences of the relations. So for a word that is $1$ one finds this out after some time. What no program can do is to recognise the words that are not $1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-problem
+  capability: recognise
+  reason: Know the word problem and a class of groups for which it can be decided.
+parts:
+- id: which-half-of-the-problem-can-be-solved
+  title: Which half of the problem can be solved

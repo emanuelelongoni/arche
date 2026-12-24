@@ -1,0 +1,74 @@
+id: grp.congruence.not-every-subgroup.proof
+kind: proof
+cluster: grp-congruence
+status: draft
+title: An alternating group that no congruence can produce
+gist: The modular group has the alternating group of degree nine as a quotient, but groups of matrices modulo m
+  have quotients with much simpler Sylow 3-subgroups.
+body: |-
+  *The argument*
+
+  *Step 1.* The permutations
+  $$x=(1\,2)(3\,4)(5\,6)(7\,8),\qquad y=(1\,3\,6)(2\,4\,9)(5\,8\,7)$$
+  generate $A_9$. Both are even, so they generate a subgroup $H$ of $A_9$. Applying first $x$ and then $y$ gives the permutation
+  $$z=(1\,4\,6\,8\,5)(2\,3\,9)(7).$$
+  The cycles of $z$ together with $x$, which exchanges $1$ with $2$ and $7$ with $8$, show that $H$ is transitive.
+
+  We show that $H$ is primitive. Suppose that $\{1,\ldots,9\}$ is divided into blocks that $H$ permutes, and that the blocks have neither $1$ nor $9$ elements. As $H$ is transitive, the blocks have the same size, so there are three blocks with three elements. The element $z^6=(1\,4\,6\,8\,5)$ has the order $5$. It fixes every block, because $S_3$ has no element of order $5$. For the same reason it fixes every element of each block. This is a contradiction.
+
+  The group $H$ contains the $3$-cycle $z^{10}=(2\,3\,9)$. By Jordan's theorem $A_9\le H$.
+
+  *Step 2.* There is a surjective homomorphism $f:SL_2(\mathbb Z)\to A_9$. By [[grp.free.psl2z-is-free-product]] the quotient $PSL_2(\mathbb Z)$ of $SL_2(\mathbb Z)$ is the free product of a group of order $2$ and a group of order $3$. We send a generator of the first to $x$ and a generator of the second to $y$.
+
+  *Step 3.* If the kernel of $f$ contained $\Gamma_2(m)$, there would be a prime $p$ and a surjective homomorphism $SL_2(\mathbb Z/p)\to A_9$. The case $m=1$ is excluded because $A_9\ne1$. By [[grp.congruence.reduction]] $f$ would give a surjective homomorphism $g:SL_2(\mathbb Z/m)\to A_9$. Let $m=p_1^{k_1}\cdots p_r^{k_r}$. By the Chinese remainder theorem $SL_2(\mathbb Z/m)$ is the direct product of the groups $SL_2(\mathbb Z/p_i^{k_i})$. The images of these factors are normal subgroups of $A_9$ that commute with each other and generate $A_9$. As $A_9$ is simple and not abelian, exactly one of them is $A_9$ and the others are trivial. So for one prime power $p^k$ there is a surjective homomorphism $SL_2(\mathbb Z/p^k)\to A_9$.
+
+  The kernel $Q$ of $SL_2(\mathbb Z/p^k)\to SL_2(\mathbb Z/p)$ consists of matrices $1+pB$, so $|Q|$ is a power of $p$. Its image in $A_9$ is a normal subgroup whose order is a power of $p$, so it is trivial. Hence the homomorphism factors through $SL_2(\mathbb Z/p)$.
+
+  *Step 4.* There is no surjective homomorphism $SL_2(\mathbb Z/p)\to A_9$. Suppose that there is one. Its image of a Sylow $3$-subgroup is a Sylow $3$-subgroup of $A_9$. This has the order $81$ and contains the two commuting elements $(1\,2\,3)$ and $(4\,5\,6)$ up to conjugation, so it is not cyclic. We have $|SL_2(\mathbb Z/p)|=p(p-1)(p+1)$. For $p=3$ this is $24$, which is not divisible by $81$.
+
+  Let $p\ne3$. Then $3$ divides exactly one of the numbers $p-1$ and $p+1$. The group $SL_2(\mathbb Z/p)$ contains the diagonal matrices of determinant $1$, which form a cyclic group of order $p-1$. It also contains a cyclic group of order $p+1$: in the field $E$ with $p^2$ elements, the elements $a$ with $a^{p+1}=1$ act on $E\cong(\mathbb Z/p)^2$ by multiplication, and the determinant of this map is the norm $a^{p+1}=1$. So one of the two cyclic groups contains a Sylow $3$-subgroup of $SL_2(\mathbb Z/p)$. Thus the Sylow $3$-subgroups are cyclic, and so are their images. This is a contradiction. So the kernel of $f$ is not a congruence subgroup. Its index is $|A_9|=\frac{9!}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.congruence.not-every-subgroup
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: Homomorphisms out of a free product can be chosen on the factors.
+- atom: grp.permutation-groups.jordan
+  capability: apply
+  reason: A primitive group with a 3-cycle contains the alternating group.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The alternating group of degree nine is simple.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: Sylow subgroups are carried onto Sylow subgroups by a surjective homomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The permutations $x=(1\,2)(3\,4)(5\,6)(7\,8),\qquad y=(1\,3\,6)(2\,4\,9)(5\,8\,7)$.
+  title: Two permutations
+- id: s2
+  output: There is a surjective homomorphism $f:SL_2(\mathbb Z)\to A_9$.
+  title: A homomorphism onto the alternating group
+  after:
+  - s1
+- id: s3
+  output: If the kernel of $f$ contained $\Gamma_2(m)$, there would be a prime $p$ and a surjective homomorphism
+    $SL_2(\mathbb Z/p)\to A_9$.
+  title: Reduction to one prime
+  after:
+  - s2
+- id: s4
+  output: There is no surjective homomorphism $SL_2(\mathbb Z/p)\to A_9$.
+  title: Sylow 3-subgroups
+  after:
+  - s3
+hypotheses:
+- hypothesis: matrices of size two, whose reductions have cyclic Sylow 3-subgroups
+  used_in:
+  - s4

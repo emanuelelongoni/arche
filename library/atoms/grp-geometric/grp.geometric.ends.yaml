@@ -1,0 +1,31 @@
+id: grp.geometric.ends
+kind: definition
+cluster: grp-geometric
+status: draft
+title: The ends of a group
+gist: The ends of a group are the different directions in which one can go to infinity in it.
+body: |-
+  Let $G$ be a finitely generated group. A set $A\subseteq G$ is *almost invariant* if for every $g\in G$ the sets $A$ and $Ag$ differ in only finitely many elements. The almost invariant sets form a vector space over the field $\mathbb F_2$, with the symmetric difference as addition. The finite sets form a subspace. The *number of ends* $e(G)$ of $G$ is the dimension of the quotient space. It is $0,1,2,\ldots$ or $\infty$.
+
+  This definition does not mention generators. If $G$ is finite, $e(G)=0$. If $G$ is infinite, the set $G$ itself is not finite, so $e(G)\ge1$.
+
+  *In the Cayley graph*
+
+  Let $S$ be a finite generating set of $G$, and let $X$ be the graph with the vertex set $G$ in which $g$ and $gs$ are joined for $g\in G$ and $s\in S$. For a finite set $K\subseteq G$ let $c(K)$ be the number of infinite connected components of the graph that remains if the vertices in $K$ are removed from $X$. By [[grp.geometric.ends-values]] $e(G)$ is the supremum of all $c(K)$. So one counts into how many infinite parts the graph can be divided by a finite set.
+
+  *Examples*
+
+  The integers have two ends: the graph for $S=\{1\}$ is a line, and $\{0,1,2,\ldots\}$ is an almost invariant set. The group $\mathbb Z^2$ has one end, because outside a large square any two points of the grid are joined by a path that avoids the square. The free group of rank $2$ has infinitely many ends. Its graph is a tree in which each vertex has four neighbours, and removing the ball of radius $n$ leaves $4\cdot3^n$ infinite parts.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-metric
+  capability: recognise
+  reason: Know the graph that belongs to a finite generating set.
+parts:
+- id: in-the-cayley-graph
+  title: In the Cayley graph
+- id: examples
+  title: Examples

@@ -35,12 +35,12 @@ What must a set $P$ have, so that its elements can stand for the pairs of an $x$
 It depends on the two questions. Each is a map: $p$ tells the first remainder, $q$ the second.
 
 :::atom cat.pairing.product-of-sets | Products of sets
-A set $P$ with two maps $p : P \to X$ and $q : P \to Y$ is a *product* of the sets $X$ and $Y$ if for every $x$ in $X$ and every $y$ in $Y$ there is exactly one element of $P$ with $p = x$ and $q = y$.
+A set $P$ with two maps $p : P \to X$ and $q : P \to Y$ is a *product* of the sets $X$ and $Y$ if for every $x$ in $X$ and every $y$ in $Y$ there is exactly one element $e$ of $P$ with $p(e) = x$ and $q(e) = y$.
 :::
 
 The set of ordered pairs $(x, y)$ is a product, with $p(x,y) = x$ and $q(x,y) = y$. The numbers from $0$ to $5$ with their two remainders are another. The numbers from $0$ to $99$, with their two digits, are a third. The definition does not say what the elements are. It says how they answer.
 
-"Exactly one" is two demands in one. *At least one* means that no pair of answers is missing. *At most one* means that nothing in $P$ escapes the two questions.
+"Exactly one" is two demands in one. *At least one* means that no pair of answers is missing. *At most one* means that no two elements of $P$ give the same two answers.
 
 ## From points to arrows
 
@@ -89,13 +89,13 @@ Among the real numbers, with an arrow from $a$ to $b$ when $a \le b$, the produc
 
 ::drills elsewhere
 
-Now to groups. Let $X$ and $Y$ be groups, and suppose that the pairs $(x, y)$ with some multiplication form a group for which both projections are homomorphisms. Then the first entry of a product must be the product of the first entries, and so for the second:
+Now to groups. Let $X$ and $Y$ be groups, and suppose that the pairs $(x, y)$ with some multiplication form a group for which both projections are homomorphisms. When two pairs are multiplied, their first entries are then multiplied, and so are the second:
 
 $$(x, y)(x', y') = (xx', yy') .$$
 
 That one multiplies entry by entry is not a convention. The projections leave no other choice. And [this group is a product](/atom/grp.products.product-universal-property): if $a$ and $b$ are homomorphisms, so is $s \mapsto (a(s), b(s))$.
 
-For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
+A [space](/read/dev.top.limits.continuity.open-sets-only) is a set in which some subsets are called open. A map is continuous if, for every open set, the points that it sends there form an open set. For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
 
 :::pause
 Take the plane as the set of pairs of real numbers, and declare *every* subset open. The projections are continuous. Which motion with continuous shadows is no longer continuous?
@@ -137,11 +137,11 @@ The words "with $p' \circ f = p$ and $q' \circ f = q$" matter. Two sets with six
 
 The argument was so short that one suspects it has little to do with products. Let us look for what it really uses.
 
-Fix $X$ and $Y$. Consider as a new kind of object everything that competes with a product: an object $S$ together with an arrow $a$ to $X$ and an arrow $b$ to $Y$. An arrow from one competitor to another is an arrow $u : S \to S'$ with $a' \circ u = a$ and $b' \circ u = b$. In this new category, a product is an object that receives exactly one arrow from every object. One calls that a *terminal* object.
+Fix $X$ and $Y$. Consider as a new kind of object everything that competes with a product: an object $S$ together with an arrow $a$ to $X$ and an arrow $b$ to $Y$. An arrow from $(S, a, b)$ to another competitor $(S', a', b')$ is an arrow $u : S \to S'$ with $a' \circ u = a$ and $b' \circ u = b$. In this new category, a product is an object that receives exactly one arrow from every object. One calls that a *terminal* object.
 
 And two terminal objects $P$ and $Q$ are always isomorphic, by one isomorphism only. There is one arrow $P \to Q$ and one arrow $Q \to P$. There and back is an arrow $P \to P$, and there is only one of those, which must be $1_P$.
 
-The second proof is the first one with everything irrelevant removed. The first shows what happens to the projections. The second can be used again for every construction that is described as the best competitor of some kind. There are many: quotients, free groups, limits. None of them needs a new proof that it leaves nothing to choose.
+The second proof is the first one with everything irrelevant removed. The first shows what happens to the projections. The second can be used again, sometimes with all arrows turned round, for every construction that is described as the best competitor of some kind. There are many: quotients, free groups, limits. None of them needs a new proof that it leaves nothing to choose.
 
 ## What does it know of its factors?
 
@@ -149,7 +149,7 @@ A set with six elements, taken alone, knows nothing. It is a product of $2$ and 
 
 Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered: its elements are the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
 
-What the product knows completely is how things map *into* it. That is all we asked for. How things map *out* of it is another question, to which the two factors alone give no answer.
+What the product knows completely is how things map *into* it. That is all we asked for. Maps *out* of it are another matter. They are not pairs of maps out of the factors.
 
 ::drills factors
 
@@ -172,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To define a thing, one may say what it does for all others, and leave open what it is made of.
 - "There is one" and "there is at most one" do different work. Ask of each proof which of the two it uses.
-- When two things have the same property, let each apply the property to the other.
+- When two things have the same property, apply the property of each to the other.
 - A construction is an object together with its arrows. Without them it has lost its meaning.
 - When a rule looks like a convention, such as multiplying pairs entry by entry, ask whether something forces it.
 :::

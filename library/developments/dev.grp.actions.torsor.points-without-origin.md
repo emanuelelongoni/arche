@@ -32,7 +32,7 @@ Points of the plane cannot be added. But there is something that can: *shifts*. 
 What matters is that from any point to any other there is exactly one shift.
 
 :::atom grp.actions.torsor | Points that a vector space moves
-Let $V$ be a vector space. An *affine space* for $V$ is a non-empty set of points on which $V$ acts, so that $P + 0 = P$ and $(P + v) + w = P + (v + w)$, and such that for any two points $P$ and $Q$ there is exactly one $v$ in $V$ with $P + v = Q$. This $v$ is written $Q - P$.
+Let $V$ be a vector space. An *affine space* for $V$ is a non-empty set of points, with a point $P + v$ for every point $P$ and every $v$ in $V$, so that $P + 0 = P$ and $(P + v) + w = P + (v + w)$, and such that for any two points $P$ and $Q$ there is exactly one $v$ in $V$ with $P + v = Q$. This $v$ is written $Q - P$.
 :::
 
 The same can be said with any group in place of $V$, and then one speaks of a [torsor](/atom/grp.actions.torsor). What is special here is that shifts can also be multiplied by numbers. We let the numbers be real for now, though they may come from any field.
@@ -73,12 +73,12 @@ Let $S$ be the average. Everybody may take any origin, so take $S$ itself. Then 
 
 $$\lambda_1(P_1 - S) + \cdots + \lambda_n(P_n - S) = 0 .$$
 
-And $S$ is the only point with this property, because from any origin $O$ one can solve for $S$. If the weights are masses, this is the point in which [the whole can be supported][^balance]: the pulls to all sides cancel.
+And $S$ is the only point with this property, because the weights add up to $1$, and so the equation becomes $S = O + \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O)$ for any origin $O$. If the weights are masses, this is the point in which [the whole can be supported][^balance]: the pulls to all sides cancel.
 
 [^balance]: ![balance]
   One mass on the left, three on the right. The shift to the left is three times as long, and it counts once.
 
-One can now put masses together step by step. *Replace some of the points by their own average, and give it their total weight, if that is not $0$. The average of the whole stays the same.* For if $M$ is the balance point of the masses $a$ in $A$ and $b$ in $B$, then $M = \frac{a}{a+b}A + \frac{b}{a+b}B$, and in every sum $aA + bB$ may be replaced by $(a + b)M$.
+Masses need not add up to $1$. Divide each by the total mass, if that is not $0$, and then they do. The average with these weights is the *balance point*. One can now put masses together step by step. *Replace some of the points by their own average, and give it their total weight, if that is not $0$. The average of the whole stays the same.* For if $M$ is the balance point of the masses $a$ in $A$ and $b$ in $B$, then $M = \frac{a}{a+b}A + \frac{b}{a+b}B$, and inside every average $aA + bB$ may be replaced by $(a + b)M$.
 
 :::pause
 Let $A$, $B$, $C$ have the mass $1$ each. Put $B$ and $C$ together first. What do you learn about the triangle?
@@ -101,7 +101,7 @@ $$P = aA + bB + cC , \qquad a + b + c = 1 .$$
 Each point has exactly one such triple. None of the three corners is special, and none is zero: their triples are $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. [The signs tell where the point lies][^signs]. On the line $BC$ one has $a = 0$, on the side of $A$ it is positive, and on the other side negative.
 
 [^signs]: ![signs]
-  The signs of $a$, $b$, $c$. Which three signs occur nowhere?
+  The signs of $a$, $b$, $c$. Which combination of signs occurs nowhere?
 
 ::drills triples
 
@@ -123,7 +123,7 @@ $O + \lambda v = \lambda(O + v) + (1 - \lambda)O$, so $f(O + \lambda v) - f(O) =
 It does not even matter which $O$ was chosen. For a point $P = O + u$ we have $f(P + v) - f(P) = L(u + v) - L(u) = L(v)$.
 :::
 
-So every affine map has the form $f(P + v) = f(P) + L(v)$ with one linear map $L$, its *linear part*. Conversely every map of this form is affine. We asked only that averages be respected, and linear algebra came out by itself.
+So every affine map has the form $f(P + v) = f(P) + L(v)$ with one linear map $L$, its *linear part*. Conversely every map of this form is affine: write each $P_i$ as $O + v_i$, and use that $L$ is linear. We asked only that averages be respected, and linear algebra came out by itself.
 
 ::drills maps
 
@@ -141,7 +141,7 @@ Take one dimension more. Choose an origin for a moment, and put the plane into s
 [^height]: ![height]
   Seen from the side. The points lie at the height $1$, the shifts at the height $0$, and $A + B$ at the height $2$.
 
-The rule that we found by calculation is now a fact one can see. The set of points is the set of all vectors with the height $1$, and the height is a linear map. This was no accident. If $T$ is any linear map and the equation $T(x) = b$ has a solution, then [its solutions form an affine space](/atom/grp.actions.eg-linear-equation-as-a-torsor) for the vector space of all $v$ with $T(v) = 0$. None of the solutions is zero, unless $b$ is. Averages of solutions are solutions, and sums are not. We have been studying the solutions of linear equations all along.
+The rule that we found by calculation is now a fact one can see. The set of points is the set of all vectors with the height $1$, and the height is a linear map. This was no accident. If $T$ is any linear map and the equation $T(x) = b$ has a solution, then [its solutions form an affine space](/atom/grp.actions.eg-linear-equation-as-a-torsor) for the vector space of all $v$ with $T(v) = 0$. Averages of solutions are solutions. If $b \ne 0$, none of the solutions is zero, and the sum of two solutions is not a solution. We have been studying the solutions of linear equations all along.
 
 ::drills height
 

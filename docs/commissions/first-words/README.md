@@ -40,6 +40,8 @@ The last five come from the author of the first thirty readings.
 
 **Write no readings yet.** The owner is about to study four sample readings outside group theory. What is learned there goes into the rules for readings, and then the same lanes write theirs.
 
+**Three inquiries in your trees are designed already**, because the sample needed them: `uniqueness` (w3, *Nothing left to choose*), `opens` (w4) and `contraction` (w5), in `docs/proposals/levels/designs/`. Lead to them and do not design them again. `opens` already holds what a topology is and why it is defined by open sets, so the first inquiry of w4 begins with the other ways to say it: neighbourhoods, closure, bases. `contraction` introduces metric, Cauchy sequence and completeness where it needs them, and the first inquiry of w5 treats them in their own right. A fourth, `affine`, is new in `09-geometry`, which is not yours; torsors are met there. If you see a better order inside one of the three, say so in your pull request.
+
 ## The lanes
 
 ### w1. Sets, logic and types (`07-logic`)

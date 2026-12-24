@@ -42,7 +42,7 @@ The shape does not matter. [Every disc contains a square with the same centre, a
 
 [^nested]: ![nested]
 
-Let us say that a set $U$ *surrounds* the point $p$ if it contains some ball around $p$. On this all four agree. And let us call a set *open* if it surrounds each of its points. A disc without its rim is open. With its rim it is not, for it does not surround a point on the rim.
+Let us say that a set $U$ *surrounds* the point $p$ if it contains some ball around $p$. On this all four agree, for the clerk's balls of radius at most $1$ are the crow's. And let us call a set *open* if it surrounds each of its points. A disc without its rim is open. With its rim it is not, for it does not surround a point on the rim.
 
 :::pause
 Is a ball open? It surrounds its centre, by definition. Does it surround its other points?
@@ -70,7 +70,7 @@ Suppose this holds at every point, and let $V$ be an open set in $Y$. [Where doe
 [^strip]: ![strip]
   $f(x) = x^2$, and the numbers between $1$ and $4$. The places that land there form two open intervals.
 
-Conversely, suppose that $f^{-1}(V)$ is open for each open $V$. Given $p$ and $\varepsilon$, let $V$ be the ball $B(f(p), \varepsilon)$. Then $f^{-1}(V)$ is open and contains $p$, so it contains a ball around $p$. Its radius is the $\delta$ we were asked for.
+Conversely, suppose that $f^{-1}(V)$ is open for each open $V$. Given $p$ and $\varepsilon$, let $V$ be the ball $B(f(p), \varepsilon)$. A ball is open, so $f^{-1}(V)$ is open, and it contains $p$, so it contains a ball around $p$. Its radius is the $\delta$ we were asked for.
 
 > $f$ is continuous exactly when $f^{-1}(V)$ is open for every open $V$.
 
@@ -120,7 +120,7 @@ $$h(x) = \frac{x}{1 + |x|} .$$
 [^squeeze]: ![squeeze]
   Above, the numbers from $-6$ to $6$. Below, where $h$ sends them. All others find room outside, short of $\pm1$.
 
-It maps the real numbers one to one onto the numbers between $-1$ and $1$. It is continuous, and so is the way back, $y \mapsto \frac{y}{1 - |y|}$. A map like this is called a *homeomorphism*. It matches the points of two spaces, and it matches their open sets. Whoever sees only open sets cannot tell the line from the interval.
+It maps the real numbers one to one onto the numbers between $-1$ and $1$. It is continuous, and so is the way back, $y \mapsto \frac{y}{1 - |y|}$. Both are quotients of continuous functions, and no denominator is $0$. A map that is one to one and onto, and continuous in both directions, is called a *homeomorphism*. It matches the points of two spaces, and it matches their open sets. Whoever sees only open sets cannot tell the line from the interval.
 
 But the line is unbounded, and the interval is not. In the line every sequence whose terms crowd together, every [Cauchy sequence][^cauchy], converges. In the interval $\tfrac12, \tfrac23, \tfrac34, \dots$ crowd together at an end that is not there. So "bounded" and "complete" are not words about open sets.
 
@@ -158,13 +158,13 @@ For every space $X$, taking a map $f : X \to S$ to the set $f^{-1}(\{1\})$ is a 
 So an open set of $X$ *is* a continuous map from $X$ to one particular space. The monster is the space that knows what "open" means. Even continuity can be tested by it.
 
 :::atom top.sierpinski.audit | Two points are enough
-Let $X$ and $Y$ be spaces. A map $h : X \to Y$ is continuous if and only if $f \circ h$ is continuous for every continuous $f : Y \to S$.
+Let $X$ and $Y$ be spaces. A map $g : X \to Y$ is continuous if and only if $f \circ g$ is continuous for every continuous $f : Y \to S$.
 :::
 
 :::pause
 Why?
 +++
-The set where $f \circ h$ is $1$ is $h^{-1}(f^{-1}(\{1\}))$. When $f$ runs through the continuous maps from $Y$ to $S$, the set $f^{-1}(\{1\})$ runs through all open sets $V$ of $Y$. So the condition says that $h^{-1}(V)$ is open for every open $V$.
+The set where $f \circ g$ is $1$ is $g^{-1}(f^{-1}(\{1\}))$. When $f$ runs through the continuous maps from $Y$ to $S$, the set $f^{-1}(\{1\})$ runs through all open sets $V$ of $Y$. So the condition says that $g^{-1}(V)$ is open for every open $V$.
 :::
 
 That is an answer to our question. Of the distance there remains, for each space, the collection of its continuous maps to $S$. To know a thing by its maps to others, or from others, is a thought that goes far beyond spaces. [Products](/atom/cat.products.binary) can be understood in this way, and much else.
@@ -218,7 +218,7 @@ For $0 < r < 1$ we have $\frac{t}{1+t} < r$ exactly when $t < \frac{r}{1-r}$. So
 :::
 
 :::write limits proof | How many limits?
-Suppose that any two different points of $X$ lie in two open sets that have no point in common. Show that a sequence in $X$ converges to at most one point. Then take an infinite set $X$, and let the open sets be $\varnothing$ and the sets that leave out only finitely many points. Check that this is a topology. Where does a sequence of points that are all different converge to?
+Suppose that for any two different points of $X$ there are two open sets without a common point, one around each. Show that a sequence in $X$ converges to at most one point. Then take an infinite set $X$, and let the open sets be $\varnothing$ and the sets that leave out only finitely many points. Check that this is a topology. Where does a sequence of points that are all different converge to?
 +++ hint
 If a sequence converged to $p$ and to $q$, where would its terms be from some place on?
 +++

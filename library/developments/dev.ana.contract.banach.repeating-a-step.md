@@ -60,7 +60,7 @@ A set with a metric is a *metric space*.
 The points of a line, of the plane or of ordinary space, with the usual distance, are metric spaces. So is any subset of them.
 
 :::atom ana.contract.contraction | Contractions
-Let $X$ be a metric space. A map $T : X \to X$ is a *contraction* if there is one number $q$ with $0 \le q < 1$ such that, for all $x$ and $y$ in $X$,
+Let $X$ be a metric space, and write $Tx$ for $T(x)$. A map $T : X \to X$ is a *contraction* if there is one number $q$ with $0 \le q < 1$ such that, for all $x$ and $y$ in $X$,
 
 $$d(Tx, Ty) \le q\,d(x, y).$$
 
@@ -81,7 +81,7 @@ A number that is at most $q$ times itself, with $q < 1$, is not positive. So $d(
 
 ## Will the walk arrive?
 
-Let one walker start at $x$, and write $x_n$ for the place after $n$ steps. Let $c = d(x, Tx)$ be the length of the first step.
+Let one walker start at $x$, and write $x_n$ or $T^n x$ for the place after $n$ steps. Let $c = d(x, Tx)$ be the length of the first step.
 
 Here is a small trick. The walker who is one step ahead is also a walker. The two begin at $x$ and $Tx$, at the distance $c$. So after one step their distance is at most $qc$, after two at most $q^2c$, and
 
@@ -131,7 +131,7 @@ With all real numbers there is something in the hole: $\frac{1 + \sqrt5}2 = 1.61
 The walk from $2$, coming from both sides in turn. Among the fractions there is nothing where it closes in.
 :::
 
-A metric space is *complete* if every Cauchy sequence in it converges to a point of it. The line, the plane and ordinary space are complete, and so is [every closed part of them][^closed]: the numbers from $\tfrac32$ to $2$, for example, both ends included.
+A metric space is *complete* if every Cauchy sequence in it *converges* to a point of it: the distances to that point tend to $0$. The line, the plane and ordinary space are complete, and so is [every closed part of them][^closed]: the numbers from $\tfrac32$ to $2$, for example, both ends included.
 
 [^closed]: A part is *closed* if it contains the limit of every sequence in it that converges.
 
@@ -147,7 +147,7 @@ Why should $Tp = p$?
 Send a walker from $p$ as well. The distance of $x_{n+1} = Tx_n$ from $Tp$ is at most $q\,d(x_n, p)$, which tends to $0$. So the walk converges to $Tp$. It also converges to $p$. A sequence cannot converge to two different points, since by the triangle inequality they would be at the distance $0$. So $Tp = p$.
 :::
 
-And how far is it from $x_n$ to $p$? No farther than all that is still to come.
+And how far is it from $x_n$ to $p$? All later places are within the bound for what is still to come, and they come as near to $p$ as we like. So $p$ is within this bound too.
 
 :::atom ana.contract.banach | Banach’s fixed point theorem
 Let $X$ be a complete metric space that is not empty, and let $T : X \to X$ be a contraction with the factor $q$. Then $T$ has exactly one fixed point $p$. From every starting point $x$ the walk converges to $p$, and
@@ -178,15 +178,15 @@ The walk from $1$. Its steps become as short as you like, and it still passes ev
 
 What does the walker do? The steps $\frac1x$ get shorter and shorter, but not fast enough. Since $(Tx)^2 = x^2 + 2 + \frac1{x^2}$, the square of the place grows by more than $2$ at each step. So the walk leaves every bounded region. And the factor $1 - \frac1{xy}$ is below $1$ for each pair, but far to the right it comes as near to $1$ as you like. No single $q$ serves for all pairs.
 
-:::atom ana.contract.false-weak | Coming closer is not enough
-There is a complete metric space $X$ that is not empty and a map $T : X \to X$ with $d(Tx, Ty) < d(x, y)$ for all $x \ne y$, and without a fixed point.
+:::atom ana.contract.false-weak | Is it enough to come closer?
+Let $X$ be a complete metric space that is not empty, and let $T : X \to X$ satisfy $d(Tx, Ty) < d(x, y)$ for all $x \ne y$. Then $T$ has a fixed point.
 :::
 
 ::drills weak
 
 ## A second proof: those who hardly move
 
-The walk gives the solution and a recipe for it. Here is another thought, which begins with no walk at all.
+The walk gives the solution and a recipe for it. Here is another thought, which does not begin with a walk.
 
 Look for points that $T$ hardly moves. A fixed point is one that it does not move. Suppose $x$ and $y$ both hardly move. Go from $x$ to $y$ by the detour through $Tx$ and $Ty$:
 
@@ -201,7 +201,7 @@ So [points that hardly move are close together][^still]. If neither moves at all
 [^still]: ![still]
   If $x$ and $y$ were far apart, $T$ would bring them visibly closer, and for that one of them would have to move.
 
-There are points that move as little as we like, since $T^n x$ moves by at most $q^n c$. Choose $y_1, y_2, \dots$ so that $y_n$ moves by at most $\frac1n$. By the inequality they crowd together, and in a complete space they converge to a point $p$. That $p$ does not move follows as before.
+There are points that move as little as we like, since $T^n x$ moves by at most $q^n c$. Choose $y_1, y_2, \dots$ so that $y_n$ moves by at most $\frac1n$. By the inequality they crowd together, and in a complete space they converge to a point $p$. The images $Ty_n$ are within $\frac1n$ of the $y_n$, so they converge to $p$ too. But they also converge to $Tp$, as before. So $Tp = p$.
 
 Which proof is better? They need the same things, one factor and no holes. But the second leaves behind an inequality that knows nothing of any walk. Put the fixed point $p$ in place of $x$:
 

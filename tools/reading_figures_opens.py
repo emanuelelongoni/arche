@@ -117,6 +117,6 @@ with Fig("squeeze", 128) as f:
 
 # The space S with its open sets.
 with Fig("two", 110) as f:
-    f.box(38, 12, 180, 84, "wash", r=40); f.box(134, 24, 70, 60, "wash", r=30)
+    f.box(38, 12, 180, 84, "wash", r=40); f.box(134, 24, 70, 60, "l", r=30)
     f.dot(84, 54); f.dot(169, 54)
     f.text(84, 76, "0"); f.text(169, 76, "1")

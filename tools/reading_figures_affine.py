@@ -87,7 +87,7 @@ with Fig("signs", 196) as f:
     f.text(A[0] + 16, A[1] + 1, "_A_"); f.text(B[0] - 6, B[1] - 10, "_B_"); f.text(C[0] + 10, C[1] - 8, "_C_")
     for w in ((1 / 3, 1 / 3, 1 / 3), (-.62, .81, .81), (.8, -.7, .9), (.8, .9, -.7), (1.75, -.375, -.375), (-.35, 1.7, -.35), (-.35, -.35, 1.7)):
         x, y = mix(*zip(w, (A, B, C)))
-        f.text(x, y + 5, "".join("+" if v > 0 else "−" for v in w), size=12.5)
+        f.text(x, y + 5, "".join("+" if v > 0 else "−" for v in w), size=15)
 
 # Heights 0, 1, 2 seen from the side.
 with Fig("height", 184) as f:

@@ -108,9 +108,9 @@ with Fig("still", 98) as f:
 # From one step to the error: p lies in the disc.
 with Fig("verdict", 120) as f:
     f.raw('<circle class="wash" cx="128" cy="58" r="50"/>')
-    f.dot(128, 58, "a"); f.dot(145, 51, "b"); f.dot(100, 34, "c")
-    f.line(133, 56, 140, 53)
-    f.text(120, 74, "_y_"); f.text(157, 50, "_Ty_"); f.text(90, 32, "_p_")
+    f.dot(128, 58, "a"); f.dot(112, 47, "b"); f.dot(98, 32, "c")
+    f.line(124, 55, 116, 50)
+    f.text(134, 76, "_y_"); f.text(108, 66, "_Ty_"); f.text(112, 28, "_p_")
 
 # The first three functions of the walk on [0, 1/2], and the largest gap between the first two.
 with Fig("gap", 158) as f:

@@ -177,7 +177,7 @@ const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down
 /** Between two crowns, and how deep the soil is drawn, in units. */
 const GAP = { wide: 300, tall: 130 };
 /** The least a tree takes up, so that the names under two small ones keep apart. */
-const GIRTH = { wide: 2100, tall: 1150 };
+const GIRTH = { wide: 2100, tall: 1700 };
 const SOIL = { wide: 860, tall: 1500 };
 
 export function layoutPlant(data: PlantIn, screen: Screen): Scene {
@@ -369,7 +369,9 @@ function trunksOf(data: PlantIn, scene: Scene): Scene["trunks"] {
     }
   }
   const all = [...links.values()];
-  const reaches = (a: number, b: number, skip: object): boolean => all.some((l) => l !== skip && !l.slight && l.from === a && (l.to === b || reaches(l.to, b, skip)));
+  // Readings never need each other in a circle, but two inquiries may each take something from the other.
+  const reaches = (a: number, b: number, skip: object, seen = new Set<number>()): boolean =>
+    !seen.has(a) && !!seen.add(a) && all.some((l) => l !== skip && !l.slight && l.from === a && (l.to === b || reaches(l.to, b, skip, seen)));
   return all.flatMap((l) => {
     const root = scene.devs[lowest(scene.canopies[l.to].devs, scene)].at;
     const path = bough(l.start.at, root, `${l.from}>${l.to}`, l.slight);

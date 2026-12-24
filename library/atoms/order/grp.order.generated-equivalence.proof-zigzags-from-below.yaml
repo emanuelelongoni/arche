@@ -33,5 +33,13 @@ annotations:
 requires:
 - atom: grp.order.equivalence-relation
   capability: apply
-  reason: Empty, reversed and concatenated zigzags verify the axioms, and every larger equivalence relation
-    is closed under each zigzag step.
+  reason: Empty, reversed and concatenated zigzags verify the axioms, and every larger equivalence relation is closed
+    under each zigzag step.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedQuotients.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedQuotients.generated_by_zigzags
+  scope: 'The statement that the proof names as its target, grp.order.generated-equivalence-by-zigzags: a least
+    equivalence relation containing R exists, is unique, and relates x and y exactly when a zigzag of some length
+    n ≥ 0 joins them. A zigzag is a sequence indexed by the natural numbers of which only the terms 0 to n count.
+    The proof reverses and joins zigzags and then inducts on the length. Statements 1 and 3 of the parent theorem
+    belong to its other proof and are not here.'

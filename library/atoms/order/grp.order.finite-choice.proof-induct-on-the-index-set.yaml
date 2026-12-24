@@ -26,8 +26,8 @@ annotations:
   uses_note:
   - '[[grp.order.cartesian-product]], [[grp.order.product-empty-cases]].'
   packaging:
-  - Induction on the number of indices. The two uses of "pick" (an index $k$, an element $y$) are single
-    choices from non-empty sets, which logic allows.
+  - Induction on the number of indices. The two uses of "pick" (an index $k$, an element $y$) are single choices
+    from non-empty sets, which logic allows.
 requires:
 - atom: grp.order.product-empty-cases
   capability: apply
@@ -35,3 +35,10 @@ requires:
 - atom: grp.order.family
   capability: apply
   reason: Adding the last indexed pair to a choice family produces exactly one member at every index.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedChoice.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedChoice.finite_choice
+  scope: The whole statement, for a family of non-empty subsets of any set over a finite index set, with the choice
+    function as an actual function. The induction removes one index and adds one value, as in the prose. Classical.choice
+    is not used (the only axiom is Quot.sound). It is a proof in Lean's type theory, not a formal derivation in
+    ZF.

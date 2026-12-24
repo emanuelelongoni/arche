@@ -24,11 +24,15 @@ scope_review: reconciled
 references: []
 annotations:
   uses_note:
-  - That a finite set is the disjoint union of the fibres of a map out of it, so its size is the sum of
-    theirs.
+  - That a finite set is the disjoint union of the fibres of a map out of it, so its size is the sum of theirs.
   packaging:
   - Direct count; each direction by contradiction on one term of the sum.
 requires:
 - atom: grp.order.binary-relation
   capability: apply
   reason: Each point belongs to a single fibre since a map assigns a unique output.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedInverses.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedInverses.finite_by_fibres
+  scope: The whole statement for finite sets with equal numbers of elements, including the empty ones. The sizes
+    of the fibres are summed to n, and one term 0 or one term at least 2 contradicts the sum, as in the prose.

@@ -48,8 +48,7 @@ references:
 - grp.order.quotient-set
 annotations:
   uses_note:
-  - '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
-    [[grp.order.kernel-of-a-map]].'
+  - '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]], [[grp.order.kernel-of-a-map]].'
   packaging:
   - 'Direct: the map is built as a set of pairs, and its existence is a property of that set.'
 requires:
@@ -65,3 +64,9 @@ requires:
 - atom: grp.order.kernel-of-a-map
   capability: apply
   reason: Equality of output values is the kernel relation and gives the injectivity criterion.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedQuotients.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedQuotients.well_defined_map
+  scope: All three statements, with X/∼ the set of literal classes. The set Γ of pairs ([x], f(x)) is shown to be
+    total, to be single-valued exactly when f is constant on classes, and to be the graph of every candidate. No
+    representative is chosen; Lean's choice axiom only turns the total single-valued relation into a function.

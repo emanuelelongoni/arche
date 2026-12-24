@@ -36,8 +36,7 @@ references:
 - grp.order.well-defined-map
 annotations:
   uses_note:
-  - '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]],
-    [[grp.order.counting-by-classes]].'
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.well-defined-map]], [[grp.order.equivalence-and-partition]], [[grp.order.counting-by-classes]].'
   packaging:
   - Direct.
 requires:
@@ -50,3 +49,10 @@ requires:
 - atom: grp.order.counting-by-classes
   capability: apply
   reason: The fibre sizes add to the cardinality of a finite domain.
+lean:
+  path: lean/Arche/Lessons/First/W1Maps/InheritedQuotients.lean
+  declaration: Arche.Lessons.First.W1Maps.InheritedQuotients.canonical_factorisation
+  scope: 'The whole statement: β with β([x]) = f(x) is a bijection onto the image, f = ι ∘ β ∘ π, the classes are
+    the non-empty fibres, β sends the fibre over y to y, and the sizes of the fibres over the image add up to |X|
+    when X is finite. β comes from the theorem on maps on classes; the count goes through the disjoint union of
+    the classes.'

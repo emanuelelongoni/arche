@@ -22,9 +22,8 @@ What a basis allows one to say, and what it hides.
 ### Why do all bases have the same size?
 
 1. **How is one basis exchanged for another?** 5 atoms.
-2. **What does equal dimension buy?** 5 atoms.
+2. **What does equal dimension buy?** 6 atoms.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension)
-   - *Missing, proof:* Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports. coordinates and s/47 cover the finite case.
 
 <a id="dual"></a>
 
@@ -34,10 +33,8 @@ What a basis allows one to say, and what it hides.
    - *Needs, traced:* [What may a map do on a basis?](#basis)
 2. **Why does only the second dual come for free?** 6 atoms.
    - *Needs, traced:* [Which basis measures a basis?](#dual)
-3. **What does a subspace become among the measurements?** 3 atoms.
-   - *Needs, traced:* [What if the scalars cannot be divided?](#basis)
-   - *Missing, statement:* Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension. The reading's main theorem. The library has the kernel of the dual map only.
-   - *Missing, refuted-claim:* Every infinite-dimensional space is isomorphic to its double dual by evaluation. The witness (cardinality of the dual) closes the reading.
+3. **What does a subspace become among the measurements?** 5 atoms.
+   - *Needs, traced:* [What if the scalars cannot be divided?](#basis) · [How is one basis exchanged for another?](#dimension)
 
 ## Elimination and rank
 
@@ -148,7 +145,7 @@ What an operator keeps, and the few numbers that name it.
 1. **What do commuting operators share?** 4 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [How is rank seen without choosing?](#rank) · [What do commuting operators share?](#several)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [How is rank seen without choosing?](#rank) · [What do commuting operators share?](#several)
 
 <a id="exponential"></a>
 

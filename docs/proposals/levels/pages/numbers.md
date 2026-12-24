@@ -85,9 +85,8 @@ Equations of degree two and what follows.
 
 1. **What are the first cases?** 3 atoms.
    - *Needs, traced:* [Which primes stay prime?](rings.md#gaussian) · [Which numbers are squares?](#reciprocity) · [When is a prime a sum of two squares?](#sums-squares)
-2. **How do forms and ideals correspond?** 3 atoms.
-   - *Needs, traced:* [How do primes split in a larger ring?](rings.md#dedekind) · [How many classes of ideals are there?](#ideals) · [What are the integers of a field?](#ideals) · [What does volume force?](geometry.md#lattice-points) · [How does one see the law of quadratic reciprocity?](#reciprocity)
-   - *Missing, statement:* Gauss's composition and genus theory: which classes a congruence can separate. The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$.
+2. **How do forms and ideals correspond?** 5 atoms.
+   - *Needs, traced:* [How do primes split in a larger ring?](rings.md#dedekind) · [What are the integers of a field?](#ideals)
 
 ## Fractions close to numbers
 
@@ -115,8 +114,8 @@ How well can a fraction imitate an irrational number?
 3. **Which numbers are not algebraic?** 5 atoms.
 4. **What did Lindemann and Weierstrass prove?** 2 atoms.
    - *Needs, traced:* [Why is nothing lost in either direction?](fields.md#galois) · [What is an integral element?](rings.md#integral)
-5. **Why is $\zeta(3)$ irrational?** *(bridge)* 2 atoms.
-   - *Missing, statement:* Apéry's theorem: $\zeta(3)$ is irrational. The library has the recurrence and the growth of the numbers and not the conclusion.
+5. **Why is $\zeta(3)$ irrational?** *(bridge)* 4 atoms.
+   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [How does analysis return to counting?](#pnt)
 
 <a id="thue"></a>
 
@@ -169,9 +168,8 @@ How many, how far apart, and in which classes.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [What are the three theorems?](analysis.md#limit-integral) · [What does the zeta function know?](#pnt) · [What does a binomial coefficient know about primes?](#primes-first)
 3. **Can it be done without complex numbers?** *(tangent)* 3 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does Möbius undo?](#arithmetic-functions) · [How many are there up to $x$?](#primes-first)
-4. **What does the best known remainder say?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [Can it be done without complex numbers?](#pnt)
-   - *Missing, statement:* The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2 x)$. The zeros are named in the reading and nothing links them to the count.
+4. **What does the best known remainder say?** *(tangent)* 4 atoms.
+   - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does complex differentiability say about directions?](analysis.md#holomorphic) · [Can it be done without complex numbers?](#pnt) · [What does the zeta function know?](#pnt) · [What happens near a hole?](analysis.md#residues) · [How many zeros can a bounded function have?](analysis.md#zeros)
 
 <a id="progressions"></a>
 
@@ -256,9 +254,7 @@ Ideals, units and the way primes behave.
    - *Needs, traced:* [Which rings have this property?](rings.md#dedekind) · [What are the integers of a field?](#ideals)
 2. **Why do finiteness theorems become compactness?** 3 atoms.
    - *Needs, traced:* [What is an adele?](#adeles) · [Why are products of compact spaces compact?](topology.md#compact) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What are the integers of a field?](#ideals) · [What does volume force?](geometry.md#lattice-points) · [What do many coprime ideals give?](rings.md#split-ring)
-3. **What are the characters of the adeles?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What is an adele?](#adeles) · [What is a $p$-adic number?](#hasse)
-   - *Missing, statement:* Tate's functional equation for the zeta function of a number field. The family's natural summit; self-duality is held.
+3. **What are the characters of the adeles?** *(tangent)* 5 atoms.
 
 <a id="padic-analysis"></a>
 
@@ -279,9 +275,8 @@ Ideals, units and the way primes behave.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings)
 2. **Which extensions are tame?** 8 atoms.
    - *Needs, traced:* [What does a group of automorphisms fix?](fields.md#galois) · [What are all local fields?](#local-global) · [What does the derivative detect?](fields.md#separable)
-3. **What does a formal group generate?** 3 atoms.
-   - *Needs, traced:* [Why is there one field for every prime power?](fields.md#finite-fields) · [What is the characteristic?](rings.md#first-rings) · [What are all local fields?](#local-global) · [Which extensions are tame?](#local-global)
-   - *Missing, statement:* Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions). The question itself.
+3. **What does a formal group generate?** 6 atoms.
+   - *Needs, traced:* [What are all local fields?](#local-global) · [Which extensions are tame?](#local-global)
 
 ## Curves and forms
 
@@ -295,11 +290,10 @@ Cubic curves and functions with many symmetries.
    - *Needs, traced:* [Which triples are Pythagorean?](#diophantine)
 2. **What are the points of finite order?** 3 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Which numbers are squares?](#reciprocity)
-3. **Why do finitely many points generate all?** 3 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves)
-   - *Missing, example:* The rank of three curves computed by descent: $0$, $1$ and $2$. The second and third reading prove finiteness and never compute a group.
-4. **How many points are there modulo a prime?** 0 atoms.
-   - *Missing, statement:* Hasse's bound $|\#E(\mathbb{F}_p) - p - 1|\le 2\sqrt p$ for every elliptic curve. The library counts points for special curves; the general bound is what cryptography and modularity use.
+3. **Why do finitely many points generate all?** 5 atoms.
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [One theorem, two uses: abelian groups and operators](rings.md#pid-modules)
+4. **How many points are there modulo a prime?** 2 atoms.
+   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What does the content of a polynomial carry?](rings.md#polynomials)
 
 <a id="modular-forms"></a>
 
@@ -311,8 +305,8 @@ Cubic curves and functions with many symmetries.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [Why has the zeta function a symmetry?](analysis.md#continuation) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms) · [How is a product turned into a sum?](#partitions-q)
 3. **What do lattices have to do with it?** 3 atoms.
    - *Needs, traced:* [What does double periodicity force?](analysis.md#elliptic-functions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How rigid is such a function?](analysis.md#holomorphic) · [What are all modular forms?](#modular-forms)
-4. **Which forms have multiplicative coefficients?** 0 atoms.
-   - *Missing, statement:* On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes. nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent.
+4. **Which forms have multiplicative coefficients?** 3 atoms.
+   - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic) · [What are all modular forms?](#modular-forms) · [Which identities follow from a small space?](#modular-forms) · [What does the zeta function know?](#pnt) · [What do commuting operators share?](linear.md#several)
 
 <a id="partitions-q"></a>
 

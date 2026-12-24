@@ -749,13 +749,14 @@ larger-specimens/what-plane-with-seven-points:
   presentations/what-largest-group-obeys-given: grp.zoo.psl2-f7-fano-model uses grp.free.von-dyck, and 1 more
   quotient-group/testing-normality: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.normal-union-of-classes
 dimension/what-equal-dimension-buy:
-  dimension/how-one-basis-exchanged-for: grp.linear.rank-nullity uses grp.series.finite-bases-have-the-same-cardinality, and 1 more
+  dimension/how-one-basis-exchanged-for: grp.linear.rank-nullity uses grp.series.finite-bases-have-the-same-cardinality, and 2 more
 dual/which-basis-measures-basis:
   basis/what-may-map-on-basis: cat.bidual.invertible uses lin.maps.agreement, and 1 more
 dual/why-only-second-dual-come:
   dual/which-basis-measures-basis: cat.bidual.natural uses cat.bidual.finite, and 1 more
 dual/what-subspace-become-among-measurements:
   basis/what-if-scalars-cannot-divided: mod.free.dual uses mod.free.coordinates
+  dimension/how-one-basis-exchanged-for: lin.further.annihilators uses lin.dimension.grassmann
 rank/why-row-rank-column-rank:
   dimension/what-equal-dimension-buy: lin.rank.normal-form uses grp.linear.range-basis-from-kernel
 rank/how-rank-behave-under-sums:
@@ -790,6 +791,7 @@ several/what-commuting-operators-share:
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
 several/how-large-can-commuting-family:
   adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
   rank/how-rank-seen-without-choosing: lin.further.commuting-bound uses lin.rank.extension-field
   several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
@@ -2362,11 +2364,8 @@ binary-forms/what-first-cases:
   reciprocity/which-numbers-squares: nt.squares.form-two uses nt.reciprocity.half, and 1 more
   sums-squares/when-prime-sum-two-squares: nt.squares.form-three uses nt.squares.thue, and 2 more
 binary-forms/how-forms-ideals-correspond:
-  dedekind/how-primes-split-larger-ring: nt.ideals.five uses nt.ideals.split
-  ideals/how-many-classes-ideals-there: nt.ideals.five uses nt.ideals.small-elements
-  ideals/what-integers-field: nt.ideals.forms uses nt.ideals.norm
-  lattice-points/what-volume-force: geo.lattice.reduced-basis uses geo.lattice.discrete
-  reciprocity/how-one-see-law-quadratic: nt.ideals.five uses nt.reciprocity.reciprocity
+  dedekind/how-primes-split-larger-ring: nt.genus.classes uses nt.ideals.split, and 1 more
+  ideals/what-integers-field: nt.genus.classes uses nt.ideals.norm, and 2 more
 continued/which-numbers-resist:
   continued/what-continued-fraction-give: nt.continued-fractions.bounded uses nt.continued-fractions.error, and 2 more
   ergodic/which-digits-typical: nt.continued-fractions.bounded uses ana.ergodic.digits
@@ -2380,6 +2379,10 @@ irrational/why-root-integer-or-irrational:
 irrational/what-did-lindemann-weierstrass-prove:
   galois/why-nothing-lost-either-direction: nt.transc.lindemann-weierstrass uses fld.galois.correspondence
   integral/what-integral-element: nt.transc.lindemann-weierstrass uses ring.comm.integral-closure
+irrational/why-zeta3-irrational:
+  limit-integral/may-one-integrate-either-order: nt.approx.zeta-three-integrals uses ana.measure.fubini
+  limit-integral/what-three-theorems: nt.approx.zeta-three-integrals uses ana.measure.monotone
+  pnt/how-analysis-return-counting: nt.approx.zeta-three uses nt.analytic.prime-number-theorem
 spread/how-evenness-tested:
   continuity/what-closed-interval-give: ana.fourier.weyl uses ana.cont.uniform
   fourier-series/why-coefficients-determine-function: ana.fourier.weyl uses ana.fourier.fejer
@@ -2413,7 +2416,13 @@ pnt/can-done-without-complex-numbers:
   primes-first/how-many-there-up-x: nt.elementary-primes.mangoldt-sums uses nt.functions.chebyshev-order
 pnt/what-best-known-remainder-say:
   arithmetic-functions/how-large-typical-value: nt.elementary-primes.remainder uses nt.functions.harmonic-sum
+  holomorphic/how-rigid-such-function: nt.explicit.riemann-hypothesis uses ana.complex.identity, and 1 more
+  holomorphic/what-circle-know-about-inside: nt.explicit.zeros uses ana.complex.analytic
+  holomorphic/what-complex-differentiability-say-about: nt.explicit.formula uses ana.complex.goursat, and 1 more
   pnt/can-done-without-complex-numbers: nt.elementary-primes.remainder uses nt.elementary-primes.mangoldt-sums
+  pnt/what-zeta-function-know: nt.explicit.formula uses nt.analytic.zeta, and 2 more
+  residues/what-happens-near-hole: nt.explicit.formula uses ana.complex.residue
+  zeros/how-many-zeros-can-bounded: nt.explicit.zeros uses ana.conformal.jensen
 progressions/what-character-for:
   duality-ab/how-many-characters-has-finite: grp.abelian.orthogonality-relations uses grp.abelian.character-extension
   holomorphic/how-rigid-such-function: nt.analytic.landau uses ana.complex.identity
@@ -2491,9 +2500,6 @@ adeles/why-finiteness-theorems-become-compactness:
   ideals/what-integers-field: nt.adeles.adeles uses nt.units.integers
   lattice-points/what-volume-force: nt.adeles.finiteness uses geo.lattice.discrete
   split-ring/many-ideals: nt.adeles.adeles uses ring.crt.family
-adeles/what-characters-adeles:
-  adeles/what-adele: nt.adeles.characters uses nt.adeles.rationals
-  hasse/what-p-adic-number: nt.adeles.local-characters uses nt.padic.expansion
 padic-analysis/what-take-for-series-p:
   hasse/what-p-adic-number: nt.padic-analysis.mahler uses nt.padic.inverse-limit, and 1 more
 padic-analysis/where-zeros:
@@ -2513,18 +2519,21 @@ local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
   separable/what-derivative-detect: nt.local-fields.different uses ring.multiple.finite, and 1 more
 local-global/what-formal-group-generate:
-  finite-fields/why-there-one-field-for: nt.local-fields.lubin-tate-series uses fld.finite.quoted-power-identity
-  first-rings/what-characteristic: nt.local-fields.lubin-tate-series uses ring.characteristic.additive-power
-  local-global/what-all-local-fields: nt.local-fields.lubin-tate uses nt.local-fields.expansion, and 1 more
-  local-global/which-extensions-tame: nt.local-fields.lubin-tate uses nt.local-fields.totally
+  local-global/what-all-local-fields: nt.lcf.existence uses nt.local-fields.expansion, and 3 more
+  local-global/which-extensions-tame: nt.lcf.reciprocity uses nt.local-fields.norm, and 1 more
 elliptic-curves/what-group-cubic:
   diophantine/which-triples-pythagorean: nt.elliptic.congruent uses nt.squares.pythagorean
 elliptic-curves/what-points-finite-order:
   elliptic-curves/what-group-cubic: nt.elliptic.torsion uses nt.elliptic.two-torsion
   reciprocity/which-numbers-squares: nt.elliptic.count uses nt.reciprocity.minus-one
 elliptic-curves/why-finitely-many-points-generate:
-  elliptic-curves/what-group-cubic: nt.elliptic.descent uses nt.elliptic.group, and 1 more
+  elliptic-curves/what-group-cubic: nt.elliptic.descent uses nt.elliptic.group, and 2 more
   elliptic-curves/what-points-finite-order: nt.elliptic.descent uses nt.elliptic.reduction, and 1 more
+  pid-modules/one-theorem-two-uses-abelian: nt.elliptic.rank uses grp.abelian.finitely-generated-structure
+elliptic-curves/how-many-points-modulo-prime:
+  elliptic-curves/what-group-cubic: nt.elliptic.frobenius-degrees uses nt.elliptic.group
+  finite-fields/why-there-one-field-for: nt.elliptic.frobenius-degrees uses fld.finite.quoted-power-identity
+  polynomials/what-content-polynomial-carry: nt.elliptic.frobenius-degrees uses ring.content.gauss-ufd
 modular-forms/what-all-modular-forms:
   continuation/what-functions-with-given-zeros: nt.modforms.delta uses ana.conformal.products, and 1 more
   holomorphic/how-rigid-such-function: nt.modforms.eisenstein uses ana.complex.identity, and 1 more
@@ -2539,6 +2548,12 @@ modular-forms/what-lattices-have-with:
   fourier-series/why-coefficients-determine-function: nt.modforms.theta-lattices uses ana.fourier.unique
   holomorphic/how-rigid-such-function: nt.modforms.j uses ana.complex.local-form
   modular-forms/what-all-modular-forms: nt.modforms.e8 uses nt.modforms.eisenstein, and 2 more
+modular-forms/which-forms-multiplicative:
+  hyperbolic/what-angles-determine: nt.modforms.petersson uses geo.hyperbolic.area, and 1 more
+  modular-forms/what-all-modular-forms: nt.modforms.eigenforms uses nt.modforms.structure, and 1 more
+  modular-forms/which-identities-follow-from-small: nt.modforms.self-adjoint uses nt.modforms.hecke
+  pnt/what-zeta-function-know: nt.modforms.eigenforms uses nt.analytic.zeta
+  several/what-commuting-operators-share: nt.modforms.eigenforms uses lin.spectral.commuting
 partitions-q/how-fast-partitions-grow-which:
   partitions-q/how-product-turned-into-sum: nt.q-series.congruences uses comb.partitions.pentagonal
 generating/how-series-inverted:

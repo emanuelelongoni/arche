@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Copy } from "./Copy";
 import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 import { hrefOf, placesOf } from "./Board";
@@ -121,11 +122,12 @@ export function Desk() {
       )}
       {answers.length > 0 && (
         <section>
-          <h2 className="t-h2">Your solutions</h2>
+          <h2 className="t-h2">Your solutions and answers</h2>
           <ul className="solutions">
             {answers.map((p) => (
               <li key={p.id}>
-                <Link href={`/atom/${p.id.slice(7)}`}>{p.title}</Link>
+                <Link href={p.ask?.page ?? `/atom/${p.id.slice(7)}`}>{p.title}</Link>
+                {p.ask?.question && <div dangerouslySetInnerHTML={{ __html: wordsToHtml(p.ask.question) }} />}
                 {p.answer?.source.trim() && <div dangerouslySetInnerHTML={{ __html: wordsToHtml(p.answer.source) }} />}
                 {p.answer?.hand && <HandView hand={p.answer.hand} />}
               </li>
@@ -134,7 +136,7 @@ export function Desk() {
         </section>
       )}
       {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and reading you keep, will be here.</p>}
-      <p className="draft">All of this is kept in this browser only, until there are accounts.</p>
+      <Copy papers={papers} />
     </div>
   );
 }

@@ -2288,3 +2288,4 @@ import Arche.Lessons.Index.W25
 import Arche.Lessons.Index.W27
 import Arche.Lessons.Index.W28
 import Arche.Lessons.Index.K1
+import Arche.Lessons.Index.Readings

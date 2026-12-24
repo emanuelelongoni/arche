@@ -1,0 +1,89 @@
+id: lin.pivot.permuted-lu.proof
+kind: proof
+cluster: pivots
+status: draft
+title: Clear the first column and exchange the smaller rows afterwards
+gist: A later exchange of rows also exchanges the multipliers that are already written down.
+body: |-
+  *The idea*
+
+  An invertible matrix has a nonzero entry in its first column. Bring it to the top, clear the column, and treat the smaller matrix that is left in the same way. If its rows have to be exchanged later, the multipliers standing beside them are exchanged too.
+
+  *The argument*
+
+  *Step 1.* If $n\ge2$, there are a permutation matrix $Q$, a number $p\ne0$, a row $x$, a column $y$ and a square matrix $S$ of size $n-1$ with
+  $$QA=\begin{pmatrix}1&0\\y/p&I\end{pmatrix}\begin{pmatrix}p&x\\0&S\end{pmatrix}.$$
+  The first column of $A$ is not zero, because $A$ is invertible. So an exchange of two rows, or none, brings a number $p\ne0$ to the top left corner. Write the result as $\begin{pmatrix}p&x\\y&C\end{pmatrix}$ and put $S=C-\frac1p\,yx$. Multiplying out confirms the equation.
+
+  *Step 2.* The matrix $S$ is invertible. The left factor of the product only adds multiples of the first row to lower rows, so $\det(QA)=\det\begin{pmatrix}p&x\\0&S\end{pmatrix}=p\det S$. The left side is $\pm\det A\ne0$. So $\det S\ne0$.
+
+  *Step 3.* For every $n\ge1$ and every invertible $A$ there is a permutation matrix $P$ such that $PA=LU$ with $L$ unit lower triangular and $U$ upper triangular. For $n=1$ take $P=L=(1)$ and $U=A$. Let $n\ge2$ and suppose this holds for the size $n-1$. Then there is a permutation matrix $P'$ with $P'S=L'U'$. Put $P=\begin{pmatrix}1&0\\0&P'\end{pmatrix}Q$. This is a permutation matrix, and
+  $$PA=\begin{pmatrix}1&0\\P'y/p&P'\end{pmatrix}\begin{pmatrix}p&x\\0&S\end{pmatrix}=\begin{pmatrix}p&x\\P'y&P'yx/p+L'U'\end{pmatrix}=\begin{pmatrix}1&0\\P'y/p&L'\end{pmatrix}\begin{pmatrix}p&x\\0&U'\end{pmatrix}.$$
+  The two factors on the right have the required shapes.
+
+  *Step 4.* If $PA=LU$ and $P$ is made from the identity matrix by $s$ exchanges of two rows, then $\det A=(-1)^su_{11}\cdots u_{nn}$. Every permutation matrix is made in this way: exchange rows of the identity matrix until the first row is right, then the second, and so on. The same exchanges make $PA$ from $A$, and each changes the sign of the determinant. So $\det(PA)=(-1)^s\det A$. On the other side $\det(LU)=\det L\det U=u_{11}\cdots u_{nn}$, because both factors are triangular and $L$ has ones on its diagonal.
+
+  *Step 5.* The matrix with rows $(1,0)$ and $(1,1)$ has a factorisation in either order of its rows. The two products in (c) show it: the second row of the first is $1\cdot(1,0)+1\cdot(0,1)=(1,1)$, and the second row of the second is $1\cdot(1,1)+1\cdot(0,-1)=(1,0)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+proves: lin.pivot.permuted-lu
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiply matrices that are divided into blocks.
+- atom: lin.pivot.exchange
+  capability: apply
+  reason: Count one change of sign for every exchange of rows.
+- atom: lin.pivot.adjust
+  capability: apply
+  reason: Clear the first column without changing the determinant.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Compute the determinants of $L$ and $U$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n\ge2$, there are a permutation matrix $Q$, a number $p\ne0$, a row $x$, a column $y$ and a square
+    matrix $S$ of size $n-1$ with $QA=\begin{pmatrix}1&0\\y/p&I\end{pmatrix}\begin{pmatrix}p&x\\0&S\end{pmatrix}$.
+  title: Clear the first column
+- id: s2
+  output: The matrix $S$ is invertible.
+  title: The smaller matrix is invertible
+  after:
+  - s1
+- id: s3
+  output: For every $n\ge1$ and every invertible $A$ there is a permutation matrix $P$ such that $PA=LU$ with $L$
+    unit lower triangular and $U$ upper triangular.
+  title: Factor the smaller matrix and put the pieces together
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $PA=LU$ and $P$ is made from the identity matrix by $s$ exchanges of two rows, then $\det A=(-1)^su_{11}\cdots
+    u_{nn}$.
+  title: Compute the determinant
+- id: s5
+  output: The matrix with rows $(1,0)$ and $(1,1)$ has a factorisation in either order of its rows.
+  title: Two orders of the same rows
+hypotheses:
+- hypothesis: $A$ is invertible.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Linear/PermutedLU.lean
+  declaration: Arche.Lessons.Linear.PermutedLU.permuted_lu
+  scope: All three parts for every field and every n ≥ 1; a permutation matrix is defined by its entries, and Made
+    s P says that P arises from the identity by s exchanges of two rows. The lemmas first, det_clear and smaller,
+    isPermutation_blocks and factor, det_value, twoOrders are steps 1 to 5, and the companion theorem rows says
+    that PA has the rows of A in another order. For the sign ± of an arbitrary P the file also proves, in made_iff,
+    that every permutation matrix is made by exchanges.

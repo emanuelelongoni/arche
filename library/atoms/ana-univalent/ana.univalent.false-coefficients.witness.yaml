@@ -1,0 +1,38 @@
+id: ana.univalent.false-coefficients.witness
+kind: witness
+cluster: ana-univalent
+status: draft
+title: A polynomial of degree two
+gist: The function z plus twice its square takes the value zero twice in the disc.
+body: |-
+  Let $f(z)=z+2z^2$. Then $a_2=2$ and $a_n=0$ for $n\ge3$, so all conditions hold. But $f(0)=0$ and $f\bigl(-\frac12\bigr)=-\frac12+2\cdot\frac14=0$. So $f$ is not injective.
+
+  This also follows from [[ana.conformal.injective]], since $f'(z)=1+4z$ is $0$ at $z=-\frac14$. Near this point $f$ takes every value that is sufficiently close to $-\frac18$ and different from it at two points: $f\bigl(-\frac14+h\bigr)=-\frac18+2h^2$.
+
+  *What is true*
+
+  If $\sum_{n\ge2}n|a_n|\le1$, then $f$ is injective. For $z\ne w$ in the disc
+  $$\Bigl|\frac{f(z)-f(w)}{z-w}-1\Bigr|\le\sum_{n\ge2}|a_n|\,\bigl|z^{n-1}+z^{n-2}w+\cdots+w^{n-1}\bigr|<1,$$
+  or all $a_n$ are $0$ and $f(z)=z$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.univalent.false-coefficients
+requires:
+- atom: ana.univalent.false-coefficients
+  capability: read
+  reason: Compare the example with the claim.
+- atom: ana.conformal.injective
+  capability: read
+  reason: Know that the derivative of an injective function has no zeros.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Univalent/FalseCoefficients.lean
+  declaration: Arche.Lessons.Univalent.FalseCoefficients.falseCoefficients
+  scope: The refutation of the claim by z + 2z², with its coefficients, the zeros 0 and -1/2, the critical point
+    -1/4 and the identity f(-1/4+h) = -1/8+2h². The sufficient condition, the sum of n|a_n| over n ≥ 2 at most 1,
+    is included; there the strict inequality comes from a radius smaller than 1 and not from a separate case f(z)
+    = z.

@@ -1,0 +1,68 @@
+id: nt.elementary-primes.hardy-ramanujan.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: The mean square of the deviation
+gist: Counting pairs of primes that divide the same number bounds the variance, and a small variance leaves few
+  exceptions.
+body: |-
+  *The idea*
+
+  For a random number $n\le x$ the events "$p$ divides $n$" are almost independent for different primes. So the variance of $\omega(n)$ is about as large as its mean, and the standard deviation is much smaller than the mean.
+
+  *The argument*
+
+  Let $x\ge3$, $L=\ln\ln x>0$ and $P=\sum_{p\le x}\frac1p$. By [[nt.analytic.mertens]] there is a number $c\ge1$ with $|P-L|\le c$ for all $x\ge3$.
+
+  *Step 1.* We have $\sum_{n\le x}\omega(n)\ge xL-(c+1)x$ and $\sum_{n\le x}\omega(n)^2\le x(L+c)^2+x(L+c)$. The first sum is $\sum_{p\le x}\lfloor\frac xp\rfloor\ge xP-x$. The number $\omega(n)^2$ counts the pairs $(p,q)$ of primes that divide $n$. For $p\ne q$ both divide $n$ exactly if $pq$ does. So the second sum is at most
+  $$\sum_{p\ne q}\frac x{pq}+\sum_{p\le x}\frac xp\le xP^2+xP.$$
+
+  *Step 2.* Part (a) holds. Expand the square and use $\lfloor x\rfloor\le x$ for the constant term. By the first step the sum is at most
+  $$x(L+c)^2+x(L+c)-2L\bigl(xL-(c+1)x\bigr)+xL^2=x\bigl((4c+3)L+c^2+c\bigr).$$
+  For $x\ge3$ the number $L$ is at least $\ln\ln3>0$, so the constant $c^2+c$ is at most a multiple of $L$.
+
+  *Step 3.* Part (b) holds. By (a) the number of $n\le x$ with $|\omega(n)-L|>\varepsilon L$ is at most $\frac{CxL}{\varepsilon^2L^2}=\frac{Cx}{\varepsilon^2L}$. Divided by $x$ this tends to $0$. This is the version with $\ln\ln x$. For $\sqrt x<n\le x$ we have $L-\ln2\le\ln\ln n\le L$. If $|\omega(n)-\ln\ln n|>\varepsilon\ln\ln n$ for such an $n$, then $|\omega(n)-L|>\varepsilon(L-\ln2)-\ln2$, and for large $x$ this is at least $\frac\varepsilon2L$. So there are at most $\frac{4Cx}{\varepsilon^2L}$ such $n$. The numbers $n\le\sqrt x$ are at most $\sqrt x$ in number.
+
+  *Step 4.* Part (c) holds. We have
+  $$\sum_{n\le x}\bigl(\Omega(n)-\omega(n)\bigr)=\sum_p\sum_{k\ge2}\Bigl\lfloor\frac x{p^k}\Bigr\rfloor\le x\sum_p\frac1{p(p-1)}\le x.$$
+  So the number of $n\le x$ with $\Omega(n)-\omega(n)>\varepsilon L$ is at most $\frac x{\varepsilon L}$. For all other $n\le x$ outside the exceptional set of (b), $|\Omega(n)-L|\le2\varepsilon L$. This is the version with $\ln\ln x$, for $2\varepsilon$. The other version follows as in the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.hardy-ramanujan
+requires:
+- atom: nt.analytic.mertens
+  capability: apply
+  reason: Evaluate the sum of the reciprocals of the primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{n\le x}\omega(n)\ge xL-(c+1)x$ and $\sum_{n\le x}\omega(n)^2\le x(L+c)^2+x(L+c)$.
+  title: The first two moments
+- id: s2
+  output: Part (a) holds.
+  title: The mean square
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Few exceptions
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Prime factors with multiplicity
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/HardyRamanujan.lean
+  declaration: Arche.Lessons.ElementaryPrimes.HardyRamanujan.hardy_ramanujan
+  scope: 'Parts (a), (b) and (c) over real x, with both versions (ln ln n and ln ln x) of (b) and of (c), for the
+    integers 3 ≤ n ≤ x; ω and Ω are Mathlib''s functions. The proof follows the four steps of the prose: the two
+    moments, the mean square, Chebyshev''s inequality with the passage from ln ln x to ln ln n, and the sum of Ω
+    - ω. The value ln ln 10^100 = 5.43… is the theorem googol in the same file.'

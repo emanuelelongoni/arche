@@ -1,0 +1,25 @@
+id: ana.inequalities-two.carleman
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Carleman's inequality
+gist: The geometric means of a summable sequence are summable, and their sum grows by a factor less than e.
+body: |-
+  Let $a_1,a_2,\ldots\ge0$ be real numbers, not all $0$, for which $\sum a_n$ converges. Then
+  $$\sum_{n=1}^\infty(a_1a_2\cdots a_n)^{1/n}<e\sum_{n=1}^\infty a_n.$$
+
+  The constant $e$ is the best possible. If $C$ is a real number with $\sum(a_1\cdots a_n)^{1/n}\le C\sum a_n$ for all sequences with only finitely many $a_n\ne0$, then $C\ge e$.
+
+  The arithmetic means would not do. If $a_1=1$ and all other terms are $0$, the arithmetic means are $\frac1n$, and their sum diverges.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.amgm
+  capability: read
+  reason: Know the geometric mean of finitely many numbers.
+relations:
+- relation: same-idea-as
+  target: ana.inequalities-two.hardy-series
+  reason: Both bound a series of means by the series itself, here for geometric and there for arithmetic means.

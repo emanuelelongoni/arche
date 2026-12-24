@@ -51,7 +51,7 @@ A system therefore has no solution, or as many as $N$ has elements. The set $N$ 
 
 ## Can there be exactly two?
 
-Let $u$ and $v$ be two different solutions. Then $v - u$ is in $N$, and so is every multiple of it. So two solutions bring others with them.
+Let $u$ and $v$ be two different solutions. Then $v - u$ is in $N$, and so is every multiple of it. So two solutions can bring others with them.
 
 :::atom lin.systems.line | Two solutions give a whole line
 Let $u \neq v$ be solutions of one system over $K$. Then $u + t(v - u)$ is a solution for every $t$ in $K$, and different $t$ give different solutions.

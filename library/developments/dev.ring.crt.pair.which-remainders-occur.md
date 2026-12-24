@@ -60,7 +60,7 @@ Pairs are added and multiplied one coordinate at a time, so $\varphi$ respects s
 
 So two elements have the same pair of remainders exactly when they differ by an element of $I \cap J$. For $(8)$ and $(12)$ this ideal is $(24)$.
 
-And what takes the place of $4$? The elements $i + j$ with $i \in I$ and $j \in J$ form an ideal $I + J$, [the smallest one that contains both](/atom/ring.ideals.binary-sum). If $x$ has the remainders $r$ and $s$, then
+And what takes the place of $4$? The elements $i + j$ with $i \in I$ and $j \in J$ form an ideal $I + J$, [the smallest one that contains both](/atom/ring.ideals.join). If $x$ has the remainders $r$ and $s$, then
 
 $$r - s = (x - s) - (x - r),$$
 
@@ -133,7 +133,7 @@ $$mu - nv = s - r,$$
 by $x = r + mu = s + nv$. There is a solution exactly when the greatest common divisor of $m$ and $n$ divides $r - s$.
 :::
 
-For the remainders $3$ and $7$ modulo $8$ and $12$ the equation is $8u - 12v = 4$. One solution is $u = 2$ and $v = 1$, which gives $19$. For $3$ and $5$ it is $8u - 12v = 2$, and the left side is always divisible by $4$. Over a field one could divide by $8$. Over the integers, divisibility can stand in the way.
+For the remainders $3$ and $7$ modulo $8$ and $12$ the equation is $8u - 12v = 4$. One solution is $u = 2$ and $v = 1$, which gives $19$. For $3$ and $5$ it is $8u - 12v = 2$, and the left side is always divisible by $4$. Over the rational numbers one could divide by $8$. Over the integers, divisibility can stand in the way.
 
 ::check check-04
 

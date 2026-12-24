@@ -1,0 +1,24 @@
+id: comb.expanders.false-connected.witness
+kind: witness
+cluster: comb-expanders
+status: draft
+title: Long odd cycles
+gist: On a long cycle a slow wave is hardly changed by the mean over the two neighbours.
+body: |-
+  Let $G_n$ be the cycle with $2n+1$ vertices $0,1,\ldots,2n$, of degree $2$. The function $f(x)=\cos\frac{2\pi kx}{2n+1}$ satisfies $\frac{f(x-1)+f(x+1)}2=\cos\frac{2\pi k}{2n+1}\,f(x)$, and the same holds with the sine. These functions for $0\le k\le n$ span all functions. So the eigenvalues of $M$ are the numbers $\cos\frac{2\pi k}{2n+1}$, and the eigenvalue $1$ belongs only to the constants. No eigenvalue is $-1$, because $2n+1$ is odd. So $\lambda(G_n)<1$. But $\lambda(G_n)\ge\cos\frac{2\pi}{2n+1}\to1$.
+
+  *What is true*
+
+  For a family of expanders the gap must have a lower bound that does not depend on the graph. Such families of fixed degree exist, but they have to be constructed with some care, or chosen at random.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: comb.expanders.false-connected
+requires:
+- atom: comb.expanders.false-connected
+  capability: read
+  reason: Test the claim on cycles.
+parts:
+- id: what-is-true
+  title: What is true

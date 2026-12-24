@@ -1,0 +1,56 @@
+id: comb.expanders.zig-zag.proof
+kind: proof
+cluster: comb-expanders
+status: draft
+title: Split a function into its means and the rest
+gist: On functions that are constant on each cloud the large graph acts, and on functions with mean zero on each
+  cloud the small graph makes everything smaller.
+body: |-
+  *The idea*
+
+  Think of the vertices $(v,i)$ with fixed $v$ as a cloud of $D$ points around $v$. A step in $H$ moves within the cloud. The step in $G$ moves from cloud to cloud and is a permutation of all points. If a function is uneven within the clouds, the small graph evens it out. If it is constant on the clouds, the middle step acts as the graph $G$.
+
+  *The argument*
+
+  *Step 1.* $G\diamond H$ is a labelled graph, and its operator is $M=BPB$, where $B$ and $P$ are symmetric, $(Bf)(v,i)=(M_Hf(v,\cdot))(i)$ and $(Pf)(v,i)=f(\rho(v,i))$. The three steps can be undone in the opposite order: from $(w,j)$ the edge $b'$ leads to $j'$ with the number $b$, then $\rho(w,j')=(v,i')$, and the edge $a'$ leads from $i'$ to $i$ with the number $a$. So the product is a labelled graph. The mean over $a$ gives $B$, the middle step gives $P$, and the mean over $b$ gives $B$. $B$ is symmetric because $M_H$ is, and $P$ is symmetric because $\rho$ is its own inverse. As $\rho$ is a permutation, $|Pf|=|f|$.
+
+  *Step 2.* Let $f\perp\mathbf 1$ be a function on $V\times I$ and write $f=g+h$, where $g(v,i)=\bar f(v)$ is the mean of $f(v,\cdot)$; then $|f|^2=|g|^2+|h|^2$, $Bg=g$, $|Bh|\le\lambda(H)|h|$ and $|\langle Pg,g\rangle|\le\lambda(G)|g|^2$. For each $v$ the function $h(v,\cdot)$ has the sum $0$, so $g$ and $h$ are orthogonal and $|Bh|\le\lambda(H)|h|$. The operator $M_H$ fixes constants, so $Bg=g$. The function $\bar f$ on $V$ has the sum $0$, and
+  $$\langle Pg,g\rangle=\sum_{(v,i)}\bar f(w)\bar f(v)=D\langle M_G\bar f,\bar f\rangle,\qquad\rho(v,i)=(w,j).$$
+  Since $|g|^2=D|\bar f|^2$, the last estimate follows.
+
+  *Step 3.* The bound for $\lambda(G\diamond H)$ holds. Let $\mu=\lambda(G)$ and $\nu=\lambda(H)$. As $B$ is symmetric,
+  $$\langle Mf,f\rangle=\langle PBf,Bf\rangle=\langle Pg,g\rangle+2\langle Pg,Bh\rangle+\langle PBh,Bh\rangle.$$
+  So $|\langle Mf,f\rangle|\le\mu|g|^2+2\nu|g||h|+\nu^2|h|^2\le(\mu+\nu+\nu^2)|f|^2$, where we used $2|g||h|\le|g|^2+|h|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: comb.expanders.zig-zag
+requires:
+- atom: comb.expanders.graph
+  capability: apply
+  reason: Use both descriptions of the number lambda.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G\diamond H$ is a labelled graph, and its operator is $M=BPB$, where $B$ and $P$ are symmetric, $(Bf)(v,i)=(M_Hf(v,\cdot))(i)$
+    and $(Pf)(v,i)=f(\rho(v,i))$.
+  title: The operator
+- id: s2
+  output: Let $f\perp\mathbf 1$ be a function on $V\times I$ and write $f=g+h$, where $g(v,i)=\bar f(v)$ is the
+    mean of $f(v,\cdot)$; then $|f|^2=|g|^2+|h|^2$, $Bg=g$, $|Bh|\le\lambda(H)|h|$ and $|\langle Pg,g\rangle|\le\lambda(G)|g|^2$.
+  title: Two parts of a function
+- id: s3
+  output: The bound for $\lambda(G\diamond H)$ holds.
+  title: The estimate
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The vertices of $H$ are the labels of $G$
+  used_in:
+  - s1

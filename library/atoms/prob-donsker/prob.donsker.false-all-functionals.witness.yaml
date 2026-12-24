@@ -1,0 +1,27 @@
+id: prob.donsker.false-all-functionals.witness
+kind: witness
+cluster: prob-donsker
+status: draft
+title: Paths of finite length
+gist: Each path of a walk consists of finitely many segments, but Brownian paths have infinite length.
+body: |-
+  For $w\in C$ let $L(w)=\sup_m\sum_{j=1}^{2^m}|w(\frac j{2^m})-w(\frac{j-1}{2^m})|$, a Borel function with values in $[0,\infty]$. Let $F(w)=1$ if $L(w)<\infty$, and $F(w)=0$ otherwise. The path $W_n$ consists of $n$ segments, so $L(W_n)\le\frac1{\sqrt n}\sum_{k=1}^n|X_k|<\infty$ and $F(W_n)=1$. By [[prob.brownian.quadratic]] almost surely $L(B)=\infty$, so $F(B)=0$. So $E(F(W_n))=1$ for all $n$, while $E(F(B))=0$.
+
+  *What is true*
+
+  The function must be continuous at almost all paths of $B$. The function $F$ here is continuous at no point: near each continuous function there are functions of finite and of infinite length.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: prob.donsker.false-all-functionals
+requires:
+- atom: prob.donsker.false-all-functionals
+  capability: read
+  reason: Test the claim on one function of paths.
+- atom: prob.brownian.quadratic
+  capability: apply
+  reason: Know that Brownian paths have infinite length.
+parts:
+- id: what-is-true
+  title: What is true

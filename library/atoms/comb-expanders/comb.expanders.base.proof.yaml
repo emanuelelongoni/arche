@@ -1,0 +1,52 @@
+id: comb.expanders.base.proof
+kind: proof
+cluster: comb-expanders
+status: draft
+title: Characters diagonalise the graph
+gist: Each character of the group is an eigenvector, and its eigenvalue counts the zeros of a polynomial.
+body: |-
+  *The argument*
+
+  *Step 1.* $\rho$ is a labelled graph. Applying $\rho$ twice adds $y(1,x,\ldots,x^k)$ and then $-y(1,x,\ldots,x^k)$ and restores $y$.
+
+  *Step 2.* Let $\zeta=e^{2\pi i/q}$, and for $c=(c_0,\ldots,c_k)\in V$ let $\chi_c(a)=\zeta^{c_0a_0+\cdots+c_ka_k}$; these $q^{k+1}$ functions are an orthogonal basis of the complex functions on $V$, and each of them is an eigenvector of $M$. For $c\ne c'$ the sum of $\chi_c\overline{\chi_{c'}}$ over $V$ contains the factor $\sum_{t\in\mathbb F_q}\zeta^{(c_j-c'_j)t}=0$ for an index $j$ with $c_j\ne c'_j$. So the functions are orthogonal, and their number is the dimension. With $p_c(x)=c_0+c_1x+\cdots+c_kx^k$ we have
+  $$(M\chi_c)(a)=\frac1{q^2}\sum_{x,y}\chi_c(a)\,\zeta^{y\,p_c(x)}=\mu_c\,\chi_c(a),\qquad\mu_c=\frac1{q^2}\sum_x\sum_y\zeta^{y\,p_c(x)}.$$
+
+  *Step 3.* $\mu_c$ is $\frac1q$ times the number of the zeros of $p_c$ in $\mathbb F_q$, and the theorem follows. The inner sum is $q$ if $p_c(x)=0$, and $0$ otherwise. For $c=0$ we get $\mu_0=1$ with the eigenvector $\mathbf 1$. For $c\ne0$ the polynomial $p_c$ is not $0$ and has at most $k$ zeros, so $0\le\mu_c\le\frac kq$. The functions $\chi_c$ with $c\ne0$ span the complex functions with the sum $0$. So the eigenvalues of $M$ on $\mathbf 1^\perp$ are the $\mu_c$ with $c\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: comb.expanders.base
+requires:
+- atom: comb.expanders.graph
+  capability: apply
+  reason: Compute the operator of the graph.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\rho$ is a labelled graph.
+  title: The graph
+- id: s2
+  output: Let $\zeta=e^{2\pi i/q}$, and for $c=(c_0,\ldots,c_k)\in V$ let $\chi_c(a)=\zeta^{c_0a_0+\cdots+c_ka_k}$;
+    these $q^{k+1}$ functions are an orthogonal basis of the complex functions on $V$, and each of them is an eigenvector
+    of $M$.
+  title: Eigenvectors
+  after:
+  - s1
+- id: s3
+  output: $\mu_c$ is $\frac1q$ times the number of the zeros of $p_c$ in $\mathbb F_q$, and the theorem follows.
+  title: Eigenvalues
+  after:
+  - s2
+hypotheses:
+- hypothesis: $q$ is a prime number
+  used_in:
+  - s2
+  - s3
+  note: It is used in the form that the integers modulo $q$ are a field.
+- hypothesis: $k\ge1$
+  used_in:
+  - s3

@@ -1,0 +1,50 @@
+id: comb.wqo.obstructions.proof
+kind: proof
+cluster: comb-wqo
+status: draft
+title: The least graphs outside the property
+gist: The finitely many tests are a finite set of graphs below all graphs that fail.
+body: |-
+  *The argument*
+
+  *Step 1.* The relation $\preceq$ is a partial order on $\mathcal G$. It is reflexive. If $B_h$ are branch sets for $H$ in $G$, and $C_g$ are branch sets for $G$ in $F$, then the unions $\bigcup_{g\in B_h}C_g$ are branch sets for $H$ in $F$: they are disjoint, they are connected since neighbours in $G$ have sets joined by an edge, and the edges between them exist. So $\preceq$ is transitive. If $H\preceq G$, then $H$ has at most as many vertices as $G$ and at most as many edges. If also $G\preceq H$, both numbers agree. Then all branch sets have one element and all edges of $G$ are used, so $H$ and $G$ are isomorphic.
+
+  *Step 2.* (a) implies (b). Let $\mathcal P\subseteq\mathcal C$ be closed under minors and $M=\mathcal C\setminus\mathcal P$. By [[logic.termination.well-quasi-order]] (c) there is a finite subset $\{H_1,\ldots,H_k\}$ of $M$ such that every $G\in M$ has some $H_i$ as a minor. If $G\in\mathcal P$, no $H_i$ is a minor of $G$, since $H_i\notin\mathcal P$.
+
+  *Step 3.* (b) implies (a). Let $G_1,G_2,\ldots$ be a sequence in $\mathcal C$, and let $\mathcal P$ be the set of all $G\in\mathcal C$ of which no $G_i$ is a minor. By transitivity $\mathcal P$ is closed under minors, as $\mathcal C$ is. Let $H_1,\ldots,H_k$ be as in (b). No $H_l$ is in $\mathcal P$, because $H_l\preceq H_l$. So each $H_l$ has some $G_{i_l}$ as a minor. Let $j$ be larger than all $i_l$. As $G_j\notin\mathcal P$, some $H_l$ is a minor of $G_j$, and then $G_{i_l}\preceq G_j$ with $i_l<j$. If $k=0$, then $\mathcal P=\mathcal C$, which is impossible as $G_1\notin\mathcal P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: comb.wqo.obstructions
+requires:
+- atom: logic.termination.well-quasi-order
+  capability: apply
+  reason: Pass between infinite sequences and finite subsets.
+- atom: comb.minors.minor
+  capability: apply
+  reason: Compose branch sets and count vertices and edges.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $\preceq$ is a partial order on $\mathcal G$.
+  title: A partial order
+- id: s2
+  output: (a) implies (b).
+  title: From sequences to tests
+  after:
+  - s1
+- id: s3
+  output: (b) implies (a).
+  title: From tests to sequences
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mathcal C$ is closed under minors
+  used_in:
+  - s3
+- hypothesis: All graphs are finite
+  used_in:
+  - s1

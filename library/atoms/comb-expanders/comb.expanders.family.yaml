@@ -1,0 +1,30 @@
+id: comb.expanders.family
+kind: statement
+cluster: comb-expanders
+status: draft
+title: An explicit family of expanders
+gist: Squaring makes the gap larger and the zig-zag product brings the degree back, so a small graph grows to a
+  family.
+body: |-
+  (Reingold, Vadhan and Wigderson) For a labelled graph $G$ of degree $D$ with the labels $I$, given by $\rho$, let $G^2$ be the labelled graph with the labels $I\times I$ whose edges are the walks of two steps: if $\rho(v,i)=(u,i')$ and $\rho(u,j)=(w,j')$, the edge $(i,j)$ leads from $v$ to $w$ and has there the number $(j',i')$.
+
+  Let $q\ge37$ be a prime number, $H=H_{q,7}$ and $d=q^2$. So $H$ has the degree $d$ and $q^8=d^4$ vertices. Let
+  $$G_1=H^2,\qquad G_{t+1}=G_t^2\diamond H\quad(t\ge1),$$
+  where the labels of $G_t^2$ are numbered by the vertices of $H$ in any fixed way. Then $G_t$ has $d^{4t}$ vertices, the degree $d^2$, and $\lambda(G_t)\le\frac25$ for all $t$.
+
+  So the $G_t$ are a family of expanders. In $G_t$ at least $\frac3{10}d^2|S|$ edges lead out of every set $S$ with at most half of the vertices.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.expanders.zig-zag
+  capability: read
+  reason: Know the product and its bound.
+- atom: comb.expanders.base
+  capability: read
+  reason: Know the small graph from which one starts.
+relations:
+- relation: illuminates
+  target: comb.spectra.cheeger
+  reason: It gives graphs of fixed degree in which no set has a small boundary.

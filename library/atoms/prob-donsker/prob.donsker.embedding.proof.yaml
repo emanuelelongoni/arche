@@ -1,0 +1,75 @@
+id: prob.donsker.embedding.proof
+kind: proof
+cluster: prob-donsker
+status: draft
+title: Choose an interval at random and wait
+gist: A distribution with mean zero is a mixture of distributions on two points, and these arise when Brownian motion
+  leaves an interval.
+body: |-
+  *The idea*
+
+  If $X$ has only the two values $-a$ and $b$, let $T_1$ be the time at which $B$ leaves the interval from $-a$ to $b$. In general, first choose the interval at random.
+
+  *The argument*
+
+  Let $\mu$ be the distribution of $X$, let $x^+=\max(x,0)$, $x^-=\max(-x,0)$, and $c=E(X^+)$. As $E(X)=0$, also $E(X^-)=c$. As $E(X^2)=1$, we have $X\neq 0$ with positive probability, so $c>0$.
+
+  *Step 1.* The formula
+  $$P\bigl((U,V)\in A\bigr)=\frac1c\iint_{u\le0<v}1_A(u,v)\,(v-u)\,d\mu(u)\,d\mu(v)$$
+  defines the distribution of a pair $(U,V)$ with $U\le0<V$. The integral for the set of all pairs is
+  $$\int_{v>0}v\,d\mu(v)\cdot P(X\le0)+P(X>0)\cdot\int_{u\le0}(-u)\,d\mu(u)=c\,P(X\le0)+c\,P(X>0)=c.$$
+
+  *Step 2.* For numbers $u\le0<v$ let $\tau(u,v)$ be the first time at which a Brownian motion $B$ is $u$ or $v$; if $(U,V)$ is as in Step 1 and independent of $B$ and $\tau=\tau(U,V)$, then $B_\tau$ has the distribution of $X$ and $E(\tau)=1$. For $u<0$ [[prob.brownian.exit]] says that $B_{\tau(u,v)}$ is $u$ with the probability $\frac v{v-u}$ and $v$ with the probability $\frac{-u}{v-u}$, and that $E(\tau(u,v))=-uv$. For $u=0$ we have $\tau=0$ and $B_\tau=0$, and the same formulas hold. Let $g:\mathbb R\to\mathbb R$ be bounded and measurable. As $(U,V)$ is independent of $B$,
+  $$E(g(B_\tau))=\frac1c\iint_{u\le0<v}\bigl(v\,g(u)-u\,g(v)\bigr)d\mu(u)\,d\mu(v)=\int_{u\le0}g\,d\mu+\int_{v>0}g\,d\mu=E(g(X)).$$
+  In the same way
+  $$E(\tau)=\frac1c\iint_{u\le0<v}(-uv)(v-u)\,d\mu(u)\,d\mu(v)=\frac1c\Bigl(E(X^-)\,E(X^2;X>0)+E(X^+)\,E(X^2;X\le0)\Bigr)=E(X^2)=1.$$
+
+  *Step 3.* The theorem holds. Take a Brownian motion $B$ with all paths continuous and, independent of it, independent pairs $(U_1,V_1),(U_2,V_2),\ldots$ with the distribution of Step 1. Let $T_0=0$, and let $T_k$ be the first time $t\ge T_{k-1}$ at which $B_t-B_{T_{k-1}}$ is $U_k$ or $V_k$. These times are finite almost surely; change them on a set of probability $0$, if necessary.
+
+  First let the pairs be constant numbers $(u_k,v_k)$. Then the $T_k$ are stopping times of $B$. By [[prob.brownian.markov]] (a) the process $B_{T_{k-1}+t}-B_{T_{k-1}}$ is a Brownian motion that is independent of everything that happened up to the time $T_{k-1}$. So the pairs $(B_{T_k}-B_{T_{k-1}},\,T_k-T_{k-1})$ are independent for different $k$, and each is distributed as $(B_\tau,\tau)$ with $\tau=\tau(u_k,v_k)$. For the random pairs we integrate over their values, which is possible because they are independent of $B$: for bounded measurable functions $g_1,\ldots,g_m$ the mean of $\prod_kg_k(B_{T_k}-B_{T_{k-1}},T_k-T_{k-1})$ is the mean of $\prod_kG_k(U_k,V_k)$ with $G_k(u,v)=E(g_k(B_{\tau(u,v)},\tau(u,v)))$. As the pairs $(U_k,V_k)$ are independent, this is the product of the means. So the pairs $(B_{T_k}-B_{T_{k-1}},T_k-T_{k-1})$ are independent and have the distribution of $(B_\tau,\tau)$ in Step 2. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: prob.donsker.embedding
+requires:
+- atom: prob.brownian.exit
+  capability: apply
+  reason: Know the probabilities and the mean time for a fixed interval.
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Start afresh after each exit.
+- atom: prob.brownian.construction
+  capability: apply
+  reason: Have a Brownian motion at all.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula $P\bigl((U,V)\in A\bigr)=\frac1c\iint_{u\le0<v}1_A(u,v)\,(v-u)\,d\mu(u)\,d\mu(v)$.
+  title: Two numbers chosen at random
+- id: s2
+  output: For numbers $u\le0<v$ let $\tau(u,v)$ be the first time at which a Brownian motion $B$ is $u$ or $v$;
+    if $(U,V)$ is as in Step 1 and independent of $B$ and $\tau=\tau(U,V)$, then $B_\tau$ has the distribution of
+    $X$ and $E(\tau)=1$.
+  title: Mixtures of exits
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: One interval after the other
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $E(X)=0$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $E(X^2)=1$
+  used_in:
+  - s2
+  note: It gives the mean waiting time.

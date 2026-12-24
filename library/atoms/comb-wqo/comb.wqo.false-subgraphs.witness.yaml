@@ -1,0 +1,24 @@
+id: comb.wqo.false-subgraphs.witness
+kind: witness
+cluster: comb-wqo
+status: draft
+title: Two forks at a growing distance
+gist: Two vertices of degree three keep their distance in a subgraph of a tree.
+body: |-
+  For $n\ge1$ let $T_n$ consist of a path $v_0,v_1,\ldots,v_n$ and four more vertices, two of which are joined to $v_0$ and two to $v_n$. So $v_0$ and $v_n$ have three neighbours, and all other vertices have one or two. Suppose that $T_m$ is isomorphic to a subgraph of $T_n$. The two vertices of $T_m$ with three neighbours go to vertices with at least three neighbours, so to $v_0$ and $v_n$. The path of length $m$ between them goes to a path of length $m$ from $v_0$ to $v_n$. In a tree there is only one path between two vertices, and it has the length $n$. So $m=n$.
+
+  *What is true*
+
+  For $m\le n$ the tree $T_n$ is a subdivision of $T_m$: the edge $v_{m-1}v_m$ is replaced by a longer path. Among infinitely many trees one always finds two such that the later one contains a subdivision of the earlier one.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: comb.wqo.false-subgraphs
+requires:
+- atom: comb.wqo.false-subgraphs
+  capability: read
+  reason: Test the claim on one sequence.
+parts:
+- id: what-is-true
+  title: What is true

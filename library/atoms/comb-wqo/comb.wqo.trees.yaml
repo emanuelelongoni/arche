@@ -1,0 +1,27 @@
+id: comb.wqo.trees
+kind: statement
+cluster: comb-wqo
+status: draft
+title: Among infinitely many trees one lies in a later one
+gist: Kruskal's theorem on rooted trees shows that graphs without cycles have no infinite list in which no tree
+  is contained in a later one.
+body: (Kruskal) Let $T_1,T_2,\ldots$ be an infinite sequence of finite trees, regarded as graphs. There are $i<j$
+  such that $T_j$ contains a subdivision of $T_i$. In particular $T_i$ is a minor of $T_j$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know subdivisions and minors.
+- atom: comb.graphs.tree
+  capability: read
+  reason: Know trees as graphs.
+relations:
+- relation: specialises
+  target: comb.wqo.graph-minors
+  reason: It is the case of trees, which has a short proof.
+- relation: illuminates
+  target: logic.termination.kruskal
+  reason: The trees with a root and an order of the branches are the trees of graph theory with additional information.

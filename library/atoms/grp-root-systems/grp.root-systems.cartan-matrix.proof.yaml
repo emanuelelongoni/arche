@@ -60,6 +60,14 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: The scale
+hypotheses:
+- hypothesis: For (b), $\Phi$ and $\Phi'$ have the same Cartan matrix.
+  used_in:
+  - s2
+  - s4
+- hypothesis: For (c), $\Phi$ is irreducible.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/RootSystems/CartanMatrix.lean
   declaration: Arche.Lessons.RootSystems.CartanMatrix.cartan_matrix

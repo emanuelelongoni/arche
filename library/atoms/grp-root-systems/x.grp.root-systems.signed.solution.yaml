@@ -51,6 +51,17 @@ steps:
   title: The Coxeter element
   after:
   - s1
+hypotheses:
+- hypothesis: $\Phi$ consists of the vectors $\pm e_i$ and $\pm e_i\pm e_j$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The simple reflections are multiplied in the given order.
+  used_in:
+  - s3
+- hypothesis: $r\ge2$.
+  used_in: []
+  note: For $r=1$ the system is $\{\pm e_1\}$, and the answers remain true.
 lean:
   path: lean/Arche/Lessons/RootSystems/Signed.lean
   declaration: Arche.Lessons.RootSystems.Signed.signed

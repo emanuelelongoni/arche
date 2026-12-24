@@ -7,7 +7,7 @@ gist: Heaps give a product of two geometric series, and rows give one geometric 
 body: |-
   *The answer*
 
-  (a) There are $\lfloor\frac n2\rfloor+1$ ways, where $\lfloor x\rfloor$ is the largest whole number that is at most $x$, and the series is $\frac1{(1-X)(1-X^2)}$. (b) There are $F_{n+1}$ ways, where $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$, and the series is $\frac1{1-X-X^2}$.
+  (a) There are $\lfloor\frac n2\rfloor+1$ ways, where $\lfloor x\rfloor$ is the largest whole number that is at most $x$, and the series is $\frac1{(1-X)(1-X^2)}$. (b) There are $F_{n+1}$ ways, where $F_0=0$, $F_1=1$ and $F_{n+1}=F_n+F_{n-1}$ for $n\ge1$, and the series is $\frac1{1-X-X^2}$.
 
   *The argument*
 
@@ -38,3 +38,10 @@ steps:
 - id: s2
   output: The numbers in (b) are $F_{n+1}$ with the series $\frac1{1-X-X^2}$.
   title: Rows
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Change.lean
+  declaration: Arche.Lessons.First.W9Series.Change.change
+  scope: For every n ≥ 0 both counts, ⌊n/2⌋+1 for heaps (pairs of numbers of coins) and F_{n+1} for rows (lists
+    of the numbers 1 and 2 with sum n), and both series identities in ℤ[[X]], written as product with the denominator
+    equal to 1. The series come from the theorem on pairs and sequences; rows are matched with the tilings counted
+    in comb.count.fibonacci by an explicit bijection, laid from the right end of the strip.

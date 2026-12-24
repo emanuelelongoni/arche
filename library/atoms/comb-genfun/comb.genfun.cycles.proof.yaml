@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Take a permutation $\sigma$ of $\{1,\ldots,n+1\}$ with $k+1$ cycles. If $n+1$ is fixed, the others form a permutation with $k$ cycles. Otherwise take $n+1$ out of its cycle: the element $i$ with $\sigma(i)=n+1$ is now sent to $\sigma(n+1)$. A permutation of $\{1,\ldots,n\}$ with $k+1$ cycles remains. From it and from $i$ one can recover $\sigma$, and all $n$ values of $i$ are possible.
 
-  *Step 2.* Part (b) holds. For $n=0$ both sides are $1$. Multiply the equation for $n$ by $x+n$. For $k\ge0$ the coefficient of $x^{k+1}$ on the right becomes $c(n,k)+n\,c(n,k+1)$, which is $c(n+1,k+1)$ by the first step. The constant coefficient becomes $n\,c(n,0)$. This is $0$ like $c(n+1,0)$, because $c(n,0)=0$ for $n\ge1$.
+  *Step 2.* Part (b) holds. For $n=0$ both sides are $1$. Multiply the equation for $n$ by $x+n$, and note that $c(n,n+1)=0$, because $n$ elements have at most $n$ cycles. For $k\ge0$ the coefficient of $x^{k+1}$ on the right becomes $c(n,k)+n\,c(n,k+1)$, which is $c(n+1,k+1)$ by the first step. The constant coefficient becomes $n\,c(n,0)$. This is $0$ like $c(n+1,0)$, because $c(n,0)=0$ for $n\ge1$.
 
   *Step 3.* We have $x(x-1)\cdots(x-n+1)=\sum_{k=0}^n(-1)^{n-k}c(n,k)\,x^k$. Put $-x$ for $x$ in the second step, and multiply by $(-1)^n$.
 
@@ -56,3 +56,11 @@ steps:
   title: Change there and back
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Cycles.lean
+  declaration: Arche.Lessons.First.W9Series.Cycles.cycles
+  scope: Parts (a), (b), (c) for all n, k, m ≥ 0, with c(n,k) the number of permutations of an n-element set with
+    k classes under "carried into each other", fixed points included. As in the text, (a) comes from the bijection
+    that inserts a new element alone or directly behind an old element i, (b) by induction on n, and (c) from x
+    ↦ -x and the independence of the falling products; the expansion of powers is imported from the certificate
+    of comb.count.stirling.

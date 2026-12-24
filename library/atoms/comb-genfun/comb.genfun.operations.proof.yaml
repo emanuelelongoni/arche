@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. The pairs of size $n$ fall into $n+1$ sorts according to the size $i$ of $a$. There are $a_ib_{n-i}$ pairs of the $i$-th sort. So their number is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, the coefficient of $X^n$ in $AB$.
 
-  *Step 3.* Part (c) holds. By the second step, used again and again, the sequences of length $k$ have the generating function $A^k$; for $k=0$ there is only the empty sequence, of size $0$. A sequence of length $k$ has at least the size $k$. So a sequence of size $n$ has at most the length $n$, and there are finitely many. Their number is the coefficient of $X^n$ in $1+A+\cdots+A^n$. By [[comb.genfun.invertible]] this is the coefficient in $\frac1{1-A}$. $\blacksquare$
+  *Step 3.* Part (c) holds. By the second step, used again and again, the sequences of length $k$ have the generating function $A^k$; for $k=0$ there is only the empty sequence, of size $0$. A sequence of length $k$ has at least the size $k$. So a sequence of size $n$ has at most the length $n$, and there are finitely many. Sorted by their length, by the first step, they are counted by the coefficient of $X^n$ in $1+A+\cdots+A^n$. By [[comb.genfun.invertible]] this is the coefficient in $\frac1{1-A}$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -53,3 +53,10 @@ hypotheses:
 - hypothesis: In (c) every object has a positive size.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Operations.lean
+  declaration: Arche.Lessons.First.W9Series.Operations.operations
+  scope: A class is a type with a size function of which every value is taken finitely often; in (a) the classes
+    are disjoint subsets of one set. All three parts, each with the proof that the new objects form a class. Pairs
+    are sorted by the size of the first part, and sequences (lists) by their length k ≤ n, with the series Aᵏ by
+    induction. In (c) the result reads (1−A)·S = 1.

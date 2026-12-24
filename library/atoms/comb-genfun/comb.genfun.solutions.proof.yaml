@@ -48,12 +48,12 @@ steps:
   output: For a root $\lambda$ of the characteristic polynomial the sequence $1,\lambda,\lambda^2,\ldots$ is a solution
     of the homogeneous recurrence.
   title: Geometric sequences are solutions
+  after:
+  - s2
 - id: s4
   output: For all $b_0,\ldots,b_{r-1}\in R$ there are unique $u_1,\ldots,u_r$ with $\sum_iu_i\lambda_i^n=b_n$ for
     $0\le n<r$.
   title: The first terms can be matched
-  after:
-  - s3
 - id: s5
   output: Part (c) holds.
   title: The formula
@@ -68,3 +68,10 @@ hypotheses:
 - hypothesis: In (c) the ring is a field.
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Recurrence.lean
+  declaration: Arche.Lessons.First.W9Series.Recurrence.solutions
+  scope: All three parts, over every commutative ring in (a) and (b) and every field in (c), with the converse in
+    (c); the order r = 0 is allowed too. The five steps are those of the text, with the polynomial ∏(T − λ_i) over
+    i ≠ j in the fourth; the only cited fact is that an injective linear map of a finite-dimensional space to itself
+    is surjective. The remark that the solutions form a torsor is covered only as the unique h in (b).

@@ -3,7 +3,8 @@ kind: proof
 cluster: comb-genfun
 status: draft
 title: Who is not in the block of the last element?
-gist: The elements outside one block form a smaller partition, and the resulting equation has only one solution.
+gist: The elements outside one block form a smaller partition, and the resulting equation has only one solution
+  that begins with 1.
 body: |-
   *The idea*
 
@@ -52,7 +53,7 @@ steps:
   title: The right side satisfies the same equation
 - id: s4
   output: We have $B=E$.
-  title: The equation has one solution
+  title: One solution begins with 1
   after:
   - s2
   - s3
@@ -62,3 +63,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Bell.lean
+  declaration: Arche.Lessons.First.W9Series.Bell.bell_recursion
+  scope: Both parts and the values B_0,…,B_6. B_n is the number of partitions (Finpartition) of the set of n numbers,
+    shown equal for every set with n elements; Mathlib's recursively defined Nat.bell is not used. The recursion
+    comes from the bijection of the text, which sends a partition to the set K outside the block of the last element
+    and the partition of K; then B' = exp(X)B, exp(A)' = A'exp(A) from the finite partial sums of A^n/n!, and uniqueness
+    by comparing coefficients.

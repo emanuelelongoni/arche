@@ -14,11 +14,11 @@ body: |-
 
   *Step 1.* The function $\log F'$ has bounded variation on $[0,1]$. Let $c>0$ be the least value of $F'$. Then $|\log F'(s)-\log F'(t)|\le\frac1c|F'(s)-F'(t)|$. So $V=\frac Wc$ satisfies the condition in [[top.circle-maps.distortion]].
 
-  *Step 2.* Suppose that $f$ is not conjugate to the rotation. Then there is $I=[a,b]$ with $a<b$ such that the lengths of $F^n(I)$, $n\in\mathbb Z$, have a sum at most $1$. By [[top.circle-maps.semiconjugacy]] the function $h$ there is constant on some $[a,b]$ with $a<b$. It has the value $h(a)+n\alpha+m$ on $F^n(I)+m$. So these intervals have no common inner points for different pairs $(n,m)$. In the circle the arcs of finitely many of the $F^n(I)$ do not overlap, and the sum of their lengths is at most $1$.
+  *Step 2.* If $f$ is not conjugate to the rotation, there is $I=[a,b]$ with $a<b$ such that the lengths of $F^n(I)$, $n\in\mathbb Z$, have a sum at most $1$. By [[top.circle-maps.semiconjugacy]] the function $h$ there is constant on some $[a,b]$ with $a<b$. It has the value $h(a)+n\alpha+m$ on $F^n(I)+m$. So these intervals have no common inner points for different pairs $(n,m)$. In the circle the arcs of finitely many of the $F^n(I)$ do not overlap, and the sum of their lengths is at most $1$.
 
-  *Step 3.* This is a contradiction. For the infinitely many $q$ in [[top.circle-maps.distortion]] we have
+  *Step 3.* The map $f$ is conjugate to the rotation, and all orbits are dense. Suppose that $f$ is not conjugate to the rotation, and let $I$ be as in the second step. For the infinitely many $q$ in [[top.circle-maps.distortion]] we have
   $$|F^q(I)|+|F^{-q}(I)|=\int_a^b\bigl((F^q)'(x)+(F^{-q})'(x)\bigr)dx\ge\int_a^b2\sqrt{(F^q)'(x)(F^{-q})'(x)}\,dx\ge2e^{-V/2}(b-a).$$
-  But by the second step the left side tends to $0$ for $q\to\infty$. So $f$ is conjugate to the rotation, and all orbits are dense.
+  But by the second step the left side tends to $0$ for $q\to\infty$, a contradiction. So $f$ is conjugate to the rotation, and by [[top.circle-maps.semiconjugacy]] (c) all orbits are dense.
 
   *Step 4.* If $F''$ is continuous, $F'$ has bounded variation. By the mean value theorem $W=\max_{[0,1]}|F''|$ is possible. $\blacksquare$
 source:
@@ -43,11 +43,12 @@ steps:
   output: The function $\log F'$ has bounded variation on $[0,1]$.
   title: The variation of the logarithm
 - id: s2
-  output: Suppose that $f$ is not conjugate to the rotation.
+  output: 'If $f$ is not conjugate to the rotation, there is $I=[a,b]$ with $a<b$ such that the lengths of
+    $F^n(I)$, $n\in\mathbb Z$, have a sum at most $1$.'
   title: An interval with disjoint images
 - id: s3
-  output: This is a contradiction.
-  title: The contradiction
+  output: 'The map $f$ is conjugate to the rotation, and all orbits are dense.'
+  title: Conjugate to the rotation
   after:
   - s1
   - s2
@@ -58,6 +59,14 @@ hypotheses:
 - hypothesis: the derivative has bounded variation
   used_in:
   - s1
+- hypothesis: the derivative is positive and continuous
+  used_in:
+  - s1
+  - s3
+- hypothesis: the rotation number is irrational
+  used_in:
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/CircleMaps/Denjoy.lean
   declaration: Arche.Lessons.CircleMaps.Denjoy.denjoy

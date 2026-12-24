@@ -43,7 +43,8 @@ steps:
   output: We have $\log\bigl((F^q)'(x)\cdot(F^{-q})'(x)\bigr)=\sum_{k=0}^{q-1}\bigl(\log F'(F^k(x))-\log F'(F^{k-q}(x))\bigr)$.
   title: The product as a sum of differences
 - id: s2
-  output: For $0\le k<q$ let $K_k$ be the closed interval with the ends $F^k(x)$ and $F^{k-q}(x)+p$.
+  output: 'For $0\le k<q$ let $K_k$ be the closed interval with the ends $F^k(x)$ and $F^{k-q}(x)+p$; if
+    $(k,m)\ne(j,l)$, then $K_k+m$ and $K_j+l$ have no common inner points.'
   title: The intervals do not overlap
 - id: s3
   output: The bound holds.
@@ -55,6 +56,13 @@ steps:
   output: There are infinitely many $q$ as required.
   title: Infinitely many closest returns
 hypotheses:
+- hypothesis: F has a continuous positive derivative
+  used_in:
+  - s1
+- hypothesis: the rotation number is irrational
+  used_in:
+  - s2
+  - s4
 - hypothesis: no smaller multiple of the rotation number is so close to an integer
   used_in:
   - s2

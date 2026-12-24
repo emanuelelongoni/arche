@@ -3,12 +3,12 @@ kind: proof
 cluster: top-circle-maps
 status: draft
 title: No iterate is a translation
-gist: If a rational value belonged to a single parameter, an iterate would be a translation, but the derivative
-  of the map has a complex zero.
+gist: If a rational value belonged to a single parameter, an iterate would be a translation, but for 0 < b ≤ 1
+  the derivative of the map has a complex zero.
 body: |-
   *The idea*
 
-  At the two ends of the interval for $r=\frac pq$ the function $F^q(x)-x-p$ is $\le0$ and $\ge0$. If both ends are equal, it is $0$ for all $x$. The function is analytic, so the equation also holds for complex $x$.
+  At the two ends of the interval for $r=\frac pq$ the function $F^q(x)-x-p$ is $\le0$ and $\ge0$. If both ends are equal, it is $0$ for all $x$. The function is analytic, so the equation also holds for complex $x$. This is impossible if $b>0$. For $b=0$ it really happens: the map is a translation, and each value belongs to one parameter.
 
   *The argument*
 
@@ -18,9 +18,9 @@ body: |-
 
   *Step 3.* Part (c) holds. If $\rho_b(a)=\alpha$ is irrational and $a<a'$, then $\rho_b(a)<\rho_b(a')$ by [[top.circle-maps.continuity]] (c).
 
-  *Step 4.* Part (d) holds. By (b) the set is not empty, closed, bounded, and with two numbers it contains all numbers between them. So it is $[a_-,a_+]$. Let $r=\frac pq$ with $q\ge1$. For $a<a_-$ we have $\rho_b(a)<r$, so $F_{a,b}^q(x)<x+p$ for all $x$ by [[top.circle-maps.continuity]] (a). Let $a\to a_-$ to get $F_{a_-,b}^q(x)\le x+p$ for all $x$. In the same way $F_{a_+,b}^q(x)\ge x+p$ for all $x$. Suppose that $a_-=a_+$, and write $F$ for $F_{a_-,b}$. Then $F^q(x)=x+p$ for all real $x$. The formula for $F$ defines an analytic function on $\mathbb C$, and so does $F^q$. By the identity theorem $F^q(z)=z+p$ for all $z\in\mathbb C$. The chain rule gives
+  *Step 4.* Part (d) holds. By (b) the set is not empty, closed, bounded, and with two numbers it contains all numbers between them. So it is $[a_-,a_+]$. Let $r=\frac pq$ with $q\ge1$. For $a<a_-$ we have $\rho_b(a)<r$, so $F_{a,b}^q(x)<x+p$ for all $x$ by [[top.circle-maps.continuity]] (a). Let $a\to a_-$ to get $F_{a_-,b}^q(x)\le x+p$ for all $x$. In the same way $F_{a_+,b}^q(x)\ge x+p$ for all $x$. Suppose that $a_-=a_+$, and write $F$ for $F_{a_-,b}$. Then $F^q(x)=x+p$ for all real $x$. The formula for $F$ defines an analytic function on $\mathbb C$, and so does $F^q$. The functions $F^q(z)$ and $z+p$ agree at the points $\frac1n$, which tend to $0$. By [[ana.complex.identity]] $F^q(z)=z+p$ for all $z\in\mathbb C$. The chain rule gives
   $$\prod_{k=0}^{q-1}F'(F^k(z))=1,$$
-  so $F'(z)\ne0$ for all $z$. But $F'(z)=1+b\cos2\pi z$, and the cosine takes every complex value, also $-\frac1b$. This is a contradiction.
+  so $F'(z)\ne0$ for all $z$. But $F'(z)=1+b\cos2\pi z$, and for $z=\frac12+iy$ this is $1-b\cosh2\pi y$. As $0<b\le1$, there is $y\ge0$ with $\cosh2\pi y=\frac1b$. This is a contradiction.
 
   *Step 5.* Part (e) holds. By [[top.circle-maps.continuity]] (a) with $q=1$ and $p=0$ we have $\rho_b(a)=0$ if and only if $F_{a,b}(x)-x$ is neither positive for all $x$ nor negative for all $x$. This function has the values from $a-\frac b{2\pi}$ to $a+\frac b{2\pi}$. $\blacksquare$
 source:
@@ -35,6 +35,9 @@ requires:
 - atom: ana.cont.intermediate
   capability: apply
   reason: Find a parameter for every value.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry an equation from the real line to the complex plane.
 parts:
 - id: idea
   title: The idea

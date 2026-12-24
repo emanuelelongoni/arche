@@ -48,7 +48,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The formula $A(x)=\frac x6+\sum_{n\in\mathbb Z}\ell_n\bigl(\lceil x-n\alpha\rceil-\lceil-n\alpha\rceil\bigr)$.
+  output: 'The formula $A(x)=\frac x6+\sum_{n\in\mathbb Z}\ell_n\bigl(\lceil
+    x-n\alpha\rceil-\lceil-n\alpha\rceil\bigr)$ defines a strictly increasing function with $A(0)=0$,
+    $A(x+1)=A(x)+1$ and $A(y)-A(x)=\frac{y-x}6+\sum_{n\in\mathbb Z}\ell_n\cdot\#\{m\in\mathbb Z:x\le n\alpha+m<y\}$
+    for $x<y$.'
   title: A function with jumps
 - id: s2
   output: There is a continuous function $g>0$ with period $1$ that is $1$ outside of all $I_{n,m}$ and has the
@@ -57,7 +60,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $F(t)=A(\alpha)+\int_0^tg(u)\,du$.
+  output: 'The function $F(t)=A(\alpha)+\int_0^tg(u)\,du$ is a lift with the continuous derivative $g>0$, and
+    $F(A(x))=A(x+\alpha)$ for all $x$.'
   title: The map moves the function by alpha
   after:
   - s1
@@ -78,9 +82,9 @@ lean:
   scope: 'For every irrational α there is a lift F with a continuous derivative F'' > 0 and ρ(F) = α such that no
     forward orbit of the homeomorphism of ℝ/ℤ is dense, and no homeomorphism of ℝ/ℤ carries f to a rotation by any
     angle. As in the prose: ℓ_n = 1/((|n|+2)(|n|+3)) with sum 5/6, the series A with the count of the points nα+m,
-    the function g = 1+Σφ_n as a uniform limit with one term not zero at each point, F(t) = A(α)+∫_0^t g with F(A(x))
+    the function g = 1+Σφ_n as a uniform limit with at most one term not zero at each point, F(t) = A(α)+∫_0^t g with F(A(x))
     = A(x+α), |A(x)-x| ≤ 1, the arc of (0,ℓ_0) that the orbit of 0 avoids, and the certified theorem of Poincaré
-    for all other orbits. The integral over [A(x),A(y)] is computed for each φ_n and summed by dominated convergence,
-    a step that the prose does not mention. For rotations by a rational angle, which the prose does not discuss,
-    a short argument (a power of f would be the identity) is added. The last sentence of the statement, that F''
+    for all other orbits. Rotations by a rational angle are excluded as in the
+    prose, because a power of f would be the identity. One difference: the integral over [A(x),A(y)] is summed over
+    the φ_n by dominated convergence, and in the prose by uniform convergence. The last sentence of the statement, that F''
     cannot have bounded variation, only cites Denjoy''s theorem and is not formalised here.'

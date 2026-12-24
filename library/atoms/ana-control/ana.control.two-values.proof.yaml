@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-control
 status: draft
 title: A corner of the set of all solutions
-gist: The controls that reach the point form a compact convex set, and a control that is not extreme in value somewhere
-  is the middle of two others.
+gist: The classes of the controls that reach the point form a convex set that is compact in the weak topology, and
+  a control with a component strictly inside the bounds on a set of positive measure is the middle of two others.
 body: |-
   *The idea*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $T>0$; for $T=0$ we have $y=0$, and every control will do. Let $H=L^2([0,T],\mathbb R^m)$. The columns of $e^{-sA}B$ are written $f_1(s),\ldots,f_m(s)$. So the integral in (a) is $\sum_i\int_0^Tu_i(s)f_i(s)\,ds$.
+  Let $T>0$; for $T=0$ we have $y=0$, and one can take the control whose components are all constant with the value $1$. Let $H=L^2([0,T],\mathbb R^m)$. The columns of $e^{-sA}B$ are written $f_1(s),\ldots,f_m(s)$. So the integral in (a) is $\sum_i\int_0^Tu_i(s)f_i(s)\,ds$.
 
   *Step 1.* For $y\in K(T)$ let $F\subseteq H$ be the set of the classes of the admissible controls $u$ with $\int_0^Te^{-sA}Bu(s)\,ds=y$; it is nonempty, convex and compact in the weak topology of $H$. It is nonempty by the choice of $y$, and it is convex, since the conditions $|u_i|\le1$ and the equation hold for $(1-t)u+tv$ with $0\le t\le1$ if they hold for $u$ and $v$. By [[ana.measure.riesz]] the functions $v\mapsto\langle v,u\rangle$ with $u\in H$ are all continuous linear functions on $H$, and the norm of such a function is $\|u\|$. So $H$ is its own dual space, and the weak-star topology is the weak one. We have $\|u\|\le\sqrt{mT}$ for $u\in F$. By [[ana.duality.alaoglu]] the ball with this radius is compact in the weak topology. A class $u\in H$ contains an admissible control if and only if
   $$-|E|\le\int_Eu_i\le|E|\qquad\text{for all measurable }E\subseteq[0,T]\text{ and all }i.$$

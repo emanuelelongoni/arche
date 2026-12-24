@@ -8,13 +8,13 @@ gist: The slower component determines the time and its own control, and only the
 body: |-
   *The answer*
 
-  The least time is $1$. A control is optimal exactly if $u_1=-1$ almost everywhere and $\int_0^1u_2=-\frac12$. With only the values $1$ and $-1$ and as few jumps as possible, $u_2$ is $-1$ up to the time $\frac34$ and then $1$, or it is $1$ up to the time $\frac14$ and then $-1$. The possible vectors are $\eta=(\eta_1,0)$ with $\eta_1<0$.
+  The least time is $1$. A control is optimal exactly if $u_1=-1$ almost everywhere and $\int_0^1u_2=-\frac12$. In (b) $u_1=-1$ almost everywhere, and $u_2$ is $-1$ on $(0,\frac34)$ and $1$ on $(\frac34,1)$, or it is $1$ on $(0,\frac14)$ and $-1$ on $(\frac14,1)$. The possible vectors are $\eta=(\eta_1,0)$ with $\eta_1<0$.
 
   *The argument*
 
   *Step 1.* The least time is $1$, and an admissible control on $[0,1]$ is optimal if and only if $u_1=-1$ almost everywhere and $\int_0^1u_2=-\frac12$. As $x(T)=x(0)+\int_0^Tu$, a control that steers to $(0,0)$ in the time $T$ has $\int_0^Tu_1=-1$ and $\int_0^Tu_2=-\frac12$. As $u_1\ge-1$, we get $T\ge1$. For $T=1$ the function $u_1+1\ge0$ has the integral $0$, so it is $0$ almost everywhere. Conversely such controls steer to $(0,0)$, and there are some, for example $u=(-1,-\frac12)$.
 
-  *Step 2.* If $u_2$ has only the values $1$ and $-1$ and is constant on $[0,\tau)$ and on $[\tau,1]$ for some $\tau\in[0,1]$, then $\int_0^1u_2=-\frac12$ holds exactly for $u_2=-1$ on $[0,\frac34)$ and $1$ on $[\frac34,1]$, and for $u_2=1$ on $[0,\frac14)$ and $-1$ on $[\frac14,1]$. Without a jump the integral is $1$ or $-1$. If $u_2$ is $-1$ first and then $1$, the integral is $1-2\tau$, and $\tau=\frac34$. In the other case it is $2\tau-1$, and $\tau=\frac14$. At the time $\tau$ itself the value does not matter.
+  *Step 2.* If $u$ is optimal and has only the values $1$ and $-1$, then $u_2$ is not constant on $(0,1)$; and if $u_2$ is constant on $(0,\tau)$ and on $(\tau,1)$ with $0<\tau<1$, then either $\tau=\frac34$ and the values are $-1$ and then $1$, or $\tau=\frac14$ and the values are $1$ and then $-1$. By the first step $\int_0^1u_2=-\frac12$. If $u_2$ is constant on $(0,1)$, the integral is $1$ or $-1$. If $u_2$ is $-1$ first and then $1$, the integral is $1-2\tau$, and $\tau=\frac34$. In the other case it is $2\tau-1$, and $\tau=\frac14$. The values at $0$, $\tau$ and $1$ do not matter. Conversely both functions have the integral $-\frac12$, so with $u_1=-1$ almost everywhere they give optimal controls.
 
   *Step 3.* For an optimal control $u$ the vectors $\eta\ne0$ with the property in part (b) of [[ana.control.bang-bang]] are exactly the $(\eta_1,0)$ with $\eta_1<0$. Here $A=0$, and $b_1,b_2$ are the unit vectors. So $\eta^Te^{-tA}b_i=\eta_i$. If $\eta_2$ were not $0$, then $u_2$ would be constant with the value $1$ or $-1$ almost everywhere, and its integral would not be $-\frac12$. So $\eta_2=0$ and $\eta_1\ne0$. As $u_1=-1$, $\eta_1<0$. Conversely these vectors have the property. $\blacksquare$
 
@@ -43,9 +43,9 @@ steps:
     everywhere and $\int_0^1u_2=-\frac12$.
   title: The optimal controls
 - id: s2
-  output: If $u_2$ has only the values $1$ and $-1$ and is constant on $[0,\tau)$ and on $[\tau,1]$ for some $\tau\in[0,1]$,
-    then $\int_0^1u_2=-\frac12$ holds exactly for $u_2=-1$ on $[0,\frac34)$ and $1$ on $[\frac34,1]$, and for $u_2=1$
-    on $[0,\frac14)$ and $-1$ on $[\frac14,1]$.
+  output: If $u$ is optimal and has only the values $1$ and $-1$, then $u_2$ is not constant on $(0,1)$; and if
+    $u_2$ is constant on $(0,\tau)$ and on $(\tau,1)$ with $0<\tau<1$, then either $\tau=\frac34$ and the values
+    are $-1$ and then $1$, or $\tau=\frac14$ and the values are $1$ and then $-1$.
   title: Two values
   after:
   - s1
@@ -62,5 +62,5 @@ lean:
     characterised; no optimal control with only the values 1 and -1 has a second component that is constant on (0,1),
     those with one jump of the second component are exactly the two of the solution, and both are given explicitly;
     the vectors η are exactly those with η₁ < 0 and η₂ = 0, for every optimal control. The steps are those of the
-    prose. The number of jumps is not defined in general: the theorem treats no jump and one jump, and with one
+    prose. With one
     jump the values at 0, at the jump and at 1 are left open.'

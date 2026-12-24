@@ -21,7 +21,7 @@ body: |-
 
   *Remarks*
 
-  If some $(A,b_i)$ is not controllable, (b) says nothing about $u_i$ where its function is $0$. There is then still a control with the least time that has only the values $1$ and $-1$, but this needs another argument, and not every control with the least time is of this kind.
+  If some $(A,b_i)$ is not controllable, (b) says nothing about $u_i$ where its function is $0$. By [[ana.control.two-values]] there is then still a control with the least time that has only the values $1$ and $-1$, but this needs another argument. The controls with the least time need not all have these values almost everywhere; [[x.ana.control.two-carts.solution]] is an example.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -43,6 +43,13 @@ requires:
 - atom: lin.charpoly.cayley-hamilton
   capability: apply
   reason: The function satisfies a differential equation of the order n.
+relations:
+- relation: contrasts-with
+  target: ana.control.two-values
+  reason: There no pair has to be controllable, and some control with the least time has only the values 1 and -1.
+- relation: illuminates
+  target: x.ana.control.two-carts.solution
+  reason: In that example the condition of part (c) fails, and one component of an optimal control is almost free.
 parts:
 - id: argument
   title: The argument

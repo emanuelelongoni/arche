@@ -1,0 +1,28 @@
+id: ana.control.gramian
+kind: statement
+cluster: ana-control
+status: draft
+title: Steering with the least energy
+gist: One symmetric matrix tells which states can be reached and how much energy it takes.
+body: |-
+  Let $T>0$ and
+  $$W_T=\int_0^Te^{sA}BB^Te^{sA^T}ds.$$
+  This is a symmetric matrix with $y^TW_Ty\ge0$ for all $y\in\mathbb R^n$.
+
+  (a) The states to which $0$ can be steered in the time $T$ are exactly the vectors $W_Ty$ with $y\in\mathbb R^n$. So the system is controllable in the time $T$ if and only if $W_T$ is invertible.
+
+  (b) Let $W_T$ be invertible, $x_0,x_1\in\mathbb R^n$ and $z=x_1-e^{TA}x_0$. The control
+  $$u_*(t)=B^Te^{(T-t)A^T}W_T^{-1}z$$
+  steers $x_0$ to $x_1$ in the time $T$, and $\int_0^T|u_*|^2dt=z^TW_T^{-1}z$. Every control $u$ that steers $x_0$ to $x_1$ in the time $T$ satisfies
+  $$\int_0^T|u|^2dt=z^TW_T^{-1}z+\int_0^T|u-u_*|^2dt.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know controls and what it means to steer a system.
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the exponential of a matrix.

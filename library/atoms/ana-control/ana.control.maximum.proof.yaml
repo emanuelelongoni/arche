@@ -1,0 +1,90 @@
+id: ana.control.maximum.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: Vary the control along a line
+gist: The derivative of the cost in the direction of another control is one integral over the control alone, because
+  the adjoint equation removes the state.
+body: |-
+  *The idea*
+
+  (Pontryagin) The function $p$ is made so that the effect of a change of the control on the state costs can be read off at the time of the change.
+
+  *The argument*
+
+  Let $v$ be a control and $y$ the difference of its state and $x$. So $y'=Ay+B(v-u)$ almost everywhere and $y(0)=0$.
+
+  *Step 1.* We have $\int_0^T\nabla f(x)^Ty\,dt+\nabla h(x(T))^Ty(T)=-\int_0^Tp^TB(v-u)\,dt$. For almost all $t$
+  $$(p^Ty)'=\bigl(-A^Tp+\nabla f(x)\bigr)^Ty+p^T\bigl(Ay+B(v-u)\bigr)=\nabla f(x)^Ty+p^TB(v-u).$$
+  Integrate and use $y(0)=0$ and $p(T)=-\nabla h(x(T))$.
+
+  *Step 2.* If the condition holds for almost all $t$, then $J(u)\le J(v)$. For a convex function with continuous partial derivatives $f(x+y)-f(x)\ge\nabla f(x)^Ty$. So by the first step
+  $$J(v)-J(u)\ge\int_0^T\bigl(g(v)-g(u)-p^TB(v-u)\bigr)dt.$$
+  By the condition the function under the integral is at least $0$ almost everywhere.
+
+  *Step 3.* If $J(u)\le J(v)$ for all controls $v$, then $\int_0^T\bigl(g(v)-g(u)-p^TB(v-u)\bigr)dt\ge0$ for all controls $v$. For $0<\varepsilon\le1$ the function $u+\varepsilon(v-u)$ is a control with the state $x+\varepsilon y$, and $g(u+\varepsilon(v-u))\le g(u)+\varepsilon(g(v)-g(u))$. So
+  $$0\le\int_0^T\Bigl(\frac{f(x+\varepsilon y)-f(x)}\varepsilon+g(v)-g(u)\Bigr)dt+\frac{h(x(T)+\varepsilon y(T))-h(x(T))}\varepsilon.$$
+  For $\varepsilon\to0$ the quotients converge to $\nabla f(x)^Ty$ and $\nabla h(x(T))^Ty(T)$. The first ones have a common bound, since $x$ and $y$ are bounded and $\nabla f$ is bounded on bounded sets. So one can take the limit under the integral. Now use the first step.
+
+  *Step 4.* If the integrals of the third step are nonnegative for all $v$, then the condition holds for almost all $t$. Let $H(t,w)=p(t)^TBw-g(w)$ for $w\in U$. For a fixed $w\in U$ let $E$ be the set of the $t$ with $H(t,w)>H(t,u(t))$. Let $v=w$ on $E$ and $v=u$ elsewhere. The third step gives $\int_E(H(t,u(t))-H(t,w))dt\ge0$, so $E$ has the measure $0$. Let $w$ run through a countable dense subset of $U$. Outside a set of measure $0$ we have $H(t,w)\le H(t,u(t))$ for all $w$ in this subset. As $H(t,w)$ is continuous in $w$, this holds for all $w\in U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.maximum
+requires:
+- atom: ana.ode.variation
+  capability: apply
+  reason: It gives the solution of the adjoint equation and the change of the state.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int_0^T\nabla f(x)^Ty\,dt+\nabla h(x(T))^Ty(T)=-\int_0^Tp^TB(v-u)\,dt$.
+  title: The change of the state
+- id: s2
+  output: If the condition holds for almost all $t$, then $J(u)\le J(v)$.
+  title: The condition is sufficient
+  after:
+  - s1
+- id: s3
+  output: If $J(u)\le J(v)$ for all controls $v$, then $\int_0^T\bigl(g(v)-g(u)-p^TB(v-u)\bigr)dt\ge0$ for all controls
+    $v$.
+  title: An inequality for integrals
+  after:
+  - s1
+- id: s4
+  output: If the integrals of the third step are nonnegative for all $v$, then the condition holds for almost all
+    $t$.
+  title: An inequality for almost all times
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$, $g$ and $h$ are convex
+  used_in:
+  - s2
+  - s3
+  note: For other costs the condition is only necessary.
+- hypothesis: $U$ is convex
+  used_in:
+  - s3
+  note: So the controls between two controls are controls.
+- hypothesis: The final state is free
+  used_in:
+  - s1
+  note: This is why the value $p(T)$ is prescribed.
+lean:
+  path: lean/Arche/Lessons/Control/Maximum.lean
+  declaration: Arche.Lessons.Control.Maximum.maximum
+  scope: 'The equivalence in full, for controls that are almost everywhere strongly measurable with values in U
+    at every t in [0,T], together with existence and uniqueness of the solution p of the adjoint equation on [0,T].
+    The functions f and h are convex and of class C¹ (this is how continuous partial derivatives are expressed),
+    and the gradient is the vector of partial derivatives. The four steps are those of the text: the product rule
+    for pᵀy, the inequality for tangents, variation along the line to v with dominated convergence, and a countable
+    dense subset of U.'

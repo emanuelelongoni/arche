@@ -1,0 +1,879 @@
+id: categories
+title: Category theory
+shape: A turntable. It has few theorems of its own at the start; other trees are placed on it and turned.
+treatises:
+  - id: arrows
+    title: Arrows
+    about: Thinking with arrows only.
+    inquiries:
+      - id: arrows-first
+        question: Is an object anything more than the arrows into it?
+        after:
+          - homs
+        with:
+          - forgetting
+          - uniqueness
+        readings:
+          - id: what-arrows-allowed
+            question: What are arrows allowed to be?
+            role: spine
+            atoms:
+              - cat.arrows.composite
+              - cat.arrows.idle
+              - cat.arrows.laws
+              - cat.arrows.regroup
+              - cat.arrows.reversible
+              - cat.examples.concrete-laws
+              - cat.examples.matrices
+              - cat.examples.orders
+              - cat.examples.partial-functions
+              - cat.examples.relations
+              - cat.examples.rings-and-boolean-algebras
+              - cat.order.thin
+            nearby:
+              - cat.examples.choices-of-groups
+              - cat.examples.entailment
+              - cat.examples.operations
+              - cat.order.antisymmetry
+          - id: what-can-cancelled
+            question: What can be cancelled?
+            role: spine
+            atoms:
+              - cat.cancel.epic-rules
+              - cat.cancel.injective
+              - cat.cancel.iso-criteria
+              - cat.cancel.loop
+              - cat.cancel.monic-rules
+              - cat.cancel.retraction
+              - cat.cancel.surjective
+              - cat.cancel.thin-arrows
+              - cat.cancel.unbalanced-functions
+            nearby:
+              - cat.cancel.edges
+              - cat.cancel.set
+          - id: points-see-everything
+            question: Do points see everything?
+            role: spine
+            atoms:
+              - cat.points.all-probes
+              - cat.points.compare
+              - cat.points.groups
+              - cat.points.sets
+              - cat.cancel.monic-by-points
+              - cat.cancel.monic-groups
+              - cat.group.epis
+            nearby:
+              - cat.cancel.by-underlying-function
+              - cat.cancel.integers-in-reals
+              - cat.cancel.singleton
+              - cat.receipts.detect
+          - id: why-knowing-all-maps-out
+            question: Why does knowing all maps out of an object mean knowing the object?
+            role: spine
+            atoms:
+              - cat.yoneda.build
+              - cat.yoneda.core
+              - cat.yoneda.hom
+              - cat.yoneda.prepend
+              - cat.yoneda.read
+              - cat.yoneda.recover
+              - cat.yoneda.restricted
+            nearby:
+              - cat.forget.post
+              - cat.yoneda.forced
+              - cat.yoneda.repairs
+              - cat.yoneda.singleton
+      - id: forgetting
+        question: What does a category forget about its objects?
+        after:
+          - arrows-first
+          - order-laws
+        readings:
+          - id: when-two-objects-same
+            question: When are two objects the same?
+            role: spine
+            atoms:
+              - cat.iso.concrete
+              - cat.iso.equivalence-relation
+              - cat.iso.hom-bijections
+              - cat.iso.identity-unique
+              - cat.iso.inverse-unique
+              - cat.iso.isomorphic-examples
+              - cat.forget.conservative
+              - cat.forget.faithful
+              - cat.forget.laws
+            nearby:
+              - cat.forget.marked
+              - cat.forget.paths
+              - cat.forget.routes
+              - cat.forget.unit
+              - cat.iso.arrows-only-equivalent
+              - cat.iso.closure
+          - id: when-two-categories-same
+            question: When are two categories the same?
+            role: spine
+            atoms:
+              - cat.adjunction.equivalence
+              - cat.adjunction.skeleton
+              - cat.examples.opposite-of-sets
+              - cat.examples.preimages
+              - cat.bidual.undo
+            nearby:
+              - cat.examples.atoms
+          - id: group-category
+            question: Is a group a category?
+            role: spine
+            atoms:
+              - cat.group.functors
+              - cat.group.invertible
+              - cat.group.monoid
+              - cat.group.one-object
+              - cat.graphs.category
+              - cat.graphs.underlying
+              - grp.actions.action-as-functor
+          - id: what-turning-all-arrows-round
+            question: What does turning all the arrows round prove?
+            role: tangent
+            atoms:
+              - cat.duality.axioms
+              - cat.duality.derivations
+              - cat.duality.notions
+              - cat.duality.opposite-reading
+              - cat.duality.principle
+              - cat.square.opposite-laws
+              - cat.square.twice
+      - id: size
+        question: How large may a category be?
+        after:
+          - uniqueness
+        readings:
+          - id: which-collections-too-large-sets
+            question: Which collections are too large to be sets?
+            role: spine
+            atoms:
+              - cat.size.diagonal
+              - cat.size.no-graph
+              - cat.size.russell
+              - cat.size.sources
+              - cat.families.size-limit
+            nearby:
+              - cat.size.groups
+              - cat.size.pool
+            missing:
+              - kind: definition
+                what: A Grothendieck universe, and what each convention on size allows
+                why: cat.size proves the obstructions; the choice of convention is explained nowhere.
+      - id: build-cats
+        question: How are new categories made from old ones?
+        after:
+          - forgetting
+        readings:
+          - id: what-slices-products-quotients-categories
+            question: What are slices, products and quotients of categories?
+            role: spine
+            atoms:
+              - cat.build.homotopy
+              - cat.build.monoid-quotient
+              - cat.build.product
+              - cat.build.quotient
+              - cat.build.subcategory-laws
+              - cat.slices.arrow-laws
+              - cat.slices.pointed
+              - cat.slices.slice-laws
+              - cat.square.initial
+              - cat.square.terminal
+            nearby:
+              - cat.classifiers.pairs
+  - id: universal-constructions
+    title: Universal constructions
+    about: One pattern, met as product, kernel, gluing and limit.
+    inquiries:
+      - id: uniqueness
+        question: Why does a universal property leave nothing to choose?
+        after:
+          - arrows-first
+          - forgetting
+          - homs
+        readings:
+          - id: what-end-category
+            question: What is an end of a category?
+            role: spine
+            atoms:
+              - cat.terminal.any-number
+              - cat.terminal.closed-under-iso
+              - cat.terminal.monic
+              - cat.terminal.trivial-group
+              - cat.ends-examples.algebras
+              - cat.ends-examples.graph
+              - cat.ends-examples.null-objects
+              - cat.ends-examples.preorder
+              - cat.quotients.initial-iso
+            nearby:
+              - cat.cancel.empty
+              - cat.ends-examples.arrow-category
+              - cat.ends-examples.sentences
+              - cat.quotients.compare-initial
+              - cat.quotients.comparison
+              - cat.quotients.image-law
+              - cat.terminal.arrows-to-initial
+          - id: why-products-unique-what-sense
+            question: Why are products unique, and in what sense?
+            role: spine
+            atoms:
+              - cat.products.comparison
+              - cat.products.copy
+              - cat.products.crossed
+              - cat.products.empty-terminal
+              - cat.pairing.components
+              - cat.pairing.interchange
+              - cat.pairing.scheme-laws
+              - cat.pairing.times-after-pair
+              - cat.families.comparison
+              - cat.families.finite-products
+            nearby:
+              - cat.closed.same-exponent
+              - cat.families.finite-coproducts
+              - cat.families.one-more-factor
+              - cat.families.regroup
+              - cat.product-examples.idempotents
+              - cat.products.order
+              - cat.terminal.point-twice
+          - id: what-product-look-like-twelve
+            question: What does a product look like in twelve places?
+            role: spine
+            atoms:
+              - cat.product-examples.disjoint-union
+              - cat.product-examples.entailment
+              - cat.product-examples.finite-ordinals
+              - cat.product-examples.graphs
+              - cat.product-examples.ordered-sets
+              - cat.product-examples.preorder
+              - cat.product-examples.slice
+              - cat.families.rings-and-spaces
+              - cat.families.sets
+            nearby:
+              - cat.product-examples.box-product
+          - id: what-can-pair-encode
+            question: What can a pair encode?
+            role: tangent
+            atoms:
+              - cat.pairing.cantor
+              - cat.pairing.kuratowski
+              - cat.pairing.two-arguments
+              - cat.pairing.diagonal-laws
+              - cat.pairing.swap-natural
+              - cat.pairing.precompose
+              - cat.pairing.functor
+              - cat.pairing.group-product
+            nearby:
+              - cat.pairing.scheme-comparison
+              - cat.pairing.scheme-test
+              - cat.size.graph-codes
+      - id: matching
+        question: From which few constructions do all limits come?
+        after:
+          - uniqueness
+          - arrows-first
+          - homs
+        readings:
+          - id: where-two-maps-agree
+            question: Where do two maps agree?
+            role: spine
+            atoms:
+              - cat.equalisers.epic
+              - cat.equalisers.equal-pair
+              - cat.equalisers.subset
+              - cat.equalisers.unique
+              - cat.equaliser-examples.kernel
+              - cat.equaliser-examples.monoids
+              - cat.equaliser-examples.spaces
+              - cat.forks.equaliser
+            nearby:
+              - cat.equaliser-examples.arrows-and-slices
+              - cat.equalisers.group
+              - cat.group.monoids
+              - cat.group.nat-int
+              - cat.pullback.cancel
+              - cat.pushouts.image
+          - id: what-pullback
+            question: What is a pullback?
+            role: spine
+            atoms:
+              - cat.pullback.book
+              - cat.pullback.group
+              - cat.pullback.kernel
+              - cat.pullback.square
+              - cat.pullback.two-forms
+              - cat.pullback-laws.in-two-steps
+              - cat.pullback-laws.monic
+              - cat.pullback-laws.pasting
+              - cat.pullback-laws.sets
+              - cat.pullback-laws.over-terminal
+            nearby:
+              - cat.classifiers.transport
+              - cat.pullback-laws.monic-test
+              - cat.pullback-laws.unique
+              - cat.pullback.stages
+              - cat.pushouts.dual
+          - id: how-all-limits-built-from
+            question: How are all limits built from two?
+            role: spine
+            atoms:
+              - cat.complete.equaliser-of-products
+              - cat.complete.finite-limits
+              - cat.complete.small-limits
+              - cat.complete.standard
+              - cat.limits.arrows-into
+              - cat.limits.familiar
+              - cat.limits.unique
+              - cat.pullback-laws.equalisers
+            nearby:
+              - cat.complete.algebras
+              - cat.complete.corner-of-three
+              - cat.complete.finite-sets
+              - cat.complete.poset
+              - cat.limits.cone-category
+              - cat.limits.exponentials-apart
+          - id: which-part-diagram-matters
+            question: Which part of a diagram matters?
+            role: tangent
+            atoms:
+              - cat.diagram-size.closure-laws
+              - cat.diagram-size.first-index
+              - cat.diagram-size.same-cones
+              - cat.cofinal.extension
+              - cat.cofinal.restriction
+              - cat.cofinal.factorials
+              - cat.cofinal.fields
+              - cat.diagrams.pasting
+              - cat.diagrams.polygons
+            nearby:
+              - fld.finite.quoted-divides-power
+      - id: gluing-cats
+        question: How is something made by setting things equal?
+        after:
+          - matching
+          - forgetting
+          - quotient-group
+          - arrows-first
+          - homs
+          - gluing-spaces
+        readings:
+          - id: what-cost-force-agreement
+            question: What does it cost to force an agreement?
+            role: spine
+            atoms:
+              - cat.forks.coequaliser
+              - cat.forks.descent
+              - cat.forks.labels
+              - cat.forks.respects
+              - cat.coequalisers.epic
+              - cat.coequalisers.groups
+              - cat.coequalisers.groups-quotient
+              - cat.coequalisers.spaces
+            nearby:
+              - cat.coequalisers.quotients-compared
+              - cat.coequalisers.unique
+              - cat.forks.folders
+              - cat.forks.kernel-pair
+              - cat.quotients.class-law
+              - cat.quotients.class-test
+              - top.limits.kernel-pair.underlying
+          - id: what-glued-along-what
+            question: What is glued along what?
+            role: spine
+            atoms:
+              - cat.pushouts.corner-colimit
+              - cat.pushouts.from-coproduct
+              - cat.pushouts.groups
+              - cat.pushouts.sets
+              - cat.pushouts.union
+              - top.limits.pushout.factor
+              - top.limits.pushout.finest
+              - top.limits.pushout.test
+          - id: how-all-colimits-built
+            question: How are all colimits built?
+            role: spine
+            atoms:
+              - cat.cocomplete.abelian
+              - cat.cocomplete.disjoint-unions
+              - cat.cocomplete.few-colimits
+              - cat.cocomplete.free-ring
+              - cat.cocomplete.monoids
+              - cat.cocomplete.rings
+              - cat.cocomplete.standard
+              - cat.limits.dual
+              - cat.limits.familiar-dual
+            nearby:
+              - cat.limits.copy
+      - id: factorise
+        question: When is a map a quotient followed by an inclusion?
+        after:
+          - matching
+          - arrows-first
+          - gluing-cats
+          - forgetting
+        readings:
+          - id: what-image-without-elements
+            question: What is an image without elements?
+            role: spine
+            atoms:
+              - cat.factor.sets-unique
+              - cat.factor.through-image
+              - cat.subobjects.image-of-function
+              - cat.subobjects.image-unique
+              - cat.subobjects.order
+              - cat.forks.exact-kernel
+              - cat.forks.image-scheme
+              - grp.order.canonical-factorisation
+            nearby:
+              - cat.cancel.mutual-factors
+              - cat.forks.scheme-coequaliser
+          - id: what-needed-linear-algebra-without
+            question: What is needed to do linear algebra without vectors?
+            role: spine
+            atoms:
+              - cat.abelian.exactness
+              - cat.abelian.elements
+              - cat.abelian.five
+              - cat.abelian.snake
+              - cat.biproduct.comparison
+          - id: what-can-ignored
+            question: What can be ignored?
+            role: spine
+            atoms:
+              - cat.abelian.quotients
+              - cat.abelian.jordan-hoelder
+          - id: there-enough-objects-catch-every
+            question: Are there enough objects that catch every map?
+            role: spine
+            atoms:
+              - cat.abelian.injective-hull
+              - cat.abelian.injectives
+              - mod.exact.baer
+              - mod.exact.enough-injectives
+            missing:
+              - kind: statement
+                what: The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what
+                  it allows)
+                why: The question "what does chasing a diagram really prove?" ends here.
+  - id: adjunction
+    title: Adjunction
+    about: The one pattern behind free groups, closures and function spaces.
+    inquiries:
+      - id: adjoint-order
+        question: What does an adjunction look like when there is at most one arrow each way?
+        after:
+          - order-laws
+        readings:
+          - id: what-any-relation-between-two
+            question: What does any relation between two sets give?
+            role: spine
+            atoms:
+              - cat.polarity.adjunction
+              - cat.polarity.bounds
+              - cat.polarity.chart
+              - cat.polarity.closures
+              - cat.polarity.complement
+              - cat.polarity.dual
+              - cat.polarity.halfway
+              - cat.polarity.images
+              - cat.polarity.interior
+              - cat.polarity.lists
+              - cat.polarity.monad
+              - cat.polarity.rectangle
+              - cat.polarity.reflect
+              - cat.polarity.reversing
+              - cat.polarity.triangles
+              - cat.adjunction.posets
+          - id: where-has-this-been-met
+            question: Where has this been met before?
+            role: spine
+            atoms:
+              - grp.order.galois-closed-elements-correspond
+              - grp.order.galois-closure
+              - fld.fixing.checklist
+              - fld.fixing.reverse
+              - grp.abelian.annihilator-correspondence
+              - geo.vanish.reversal
+              - fld.return.triple
+      - id: free-forget
+        question: What do free groups, discrete spaces and function sets have in common?
+        after:
+          - arrows-first
+        readings:
+          - id: what-mean-free-on-something
+            question: What does it mean to be free on something?
+            role: spine
+            atoms:
+              - cat.adjunction.four-forms
+              - cat.adjunction.unique
+              - cat.adjunction.reflective
+              - grp.free.universal-property
+              - grp.free.free-group-needs-rank-generators
+              - cat.cocomplete.free-ring
+          - id: what-right-adjoint-preserve
+            question: What does a right adjoint preserve?
+            role: spine
+            atoms:
+              - cat.adjunction.limits
+              - cat.adjunction.kleisli
+              - cat.adjoint.unit
+          - id: when-functor-have-adjoint
+            question: When does a functor have an adjoint?
+            role: spine
+            atoms:
+              - cat.adjunction.freyd
+              - cat.adjunction.initial
+      - id: monads
+        question: What does a round trip leave behind?
+        after:
+          - free-forget
+        readings:
+          - id: what-algebra-for-monad
+            question: What is an algebra for a monad?
+            role: spine
+            atoms:
+              - cat.adjunction.monad
+              - cat.adjunction.to-algebras
+              - cat.monads.extremes
+              - cat.monads.varieties
+              - cat.monads.power-sets
+          - id: how-one-recognise-category-algebras
+            question: How does one recognise a category of algebras?
+            role: spine
+            atoms:
+              - cat.monads.beck
+              - cat.monads.split
+              - cat.monads.compact
+              - cat.monads.limits
+          - id: what-algebra-monad-have-with
+            question: What does an algebra of a monad have to do with descent?
+            role: tangent
+            atoms:
+              - cat.monads.descent
+              - cat.monads.distributive
+              - cat.monads.idempotent
+      - id: yoneda-density
+        question: How is every set-valued functor glued from representable ones?
+        after:
+          - free-forget
+        readings:
+          - id: what-presheaves-for
+            question: What are presheaves for?
+            role: spine
+            atoms:
+              - cat.adjunction.density
+              - cat.adjunction.cocompletion
+              - cat.yoneda.contravariant
+              - cat.yoneda.restricted
+          - id: what-best-way-extend-functor
+            question: What is the best way to extend a functor beyond where it was defined?
+            role: spine
+            atoms:
+              - cat.adjunction.kan
+              - grp.chars.frobenius
+          - id: which-limits-commute-with-which
+            question: Which limits commute with which colimits?
+            role: spine
+            atoms:
+              - cat.adjunction.filtered
+            missing:
+              - kind: statement
+                what: Kan extensions as adjoints, and induction, coinduction and geometric realisation as three
+                  examples
+                why: The library has the pointwise formula only, and three trees need the examples.
+  - id: cats-as-worlds
+    title: Categories as places to do mathematics
+    about: What sets supply, and which categories supply it.
+    inquiries:
+      - id: functions-objects
+        question: When can functions themselves be an object?
+        after:
+          - uniqueness
+          - forgetting
+          - opens
+          - arrows-first
+        readings:
+          - id: what-take-name-function
+            question: What does it take to name a function?
+            role: spine
+            atoms:
+              - cat.transpose.correspondence
+              - cat.transpose.fixed-point
+              - cat.transpose.name-value
+              - cat.transpose.points
+              - cat.transpose.unique
+              - cat.exponentials.set
+              - cat.exponentials.graphs
+              - cat.exponentials.ordered-sets
+              - cat.exponentials.entailment
+            nearby:
+              - cat.exponentials.countable
+              - cat.exponentials.finite
+              - cat.exponentials.preorder
+              - cat.exponentials.trips
+              - cat.transpose.terminal
+          - id: which-laws-exponents-survive
+            question: Which laws of exponents survive?
+            role: spine
+            atoms:
+              - cat.closed.examples
+              - cat.closed.initial
+              - cat.closed.power-of-power
+              - cat.closed.power-of-product
+              - cat.closed.collapse
+              - cat.transpose.co-exponential-laws
+              - cat.transpose.exchange
+              - cat.transpose.trivial
+            nearby:
+              - cat.classifiers.no-quotient-classifier
+              - cat.closed.strict
+              - cat.exponentials.idempotents
+          - id: which-spaces-have-function-spaces
+            question: Which spaces have function spaces?
+            role: bridge
+            joins:
+              - function-spaces
+            atoms:
+              - cat.exponentials.rationals
+              - cat.exponentials.spaces
+              - top.exponential.composite
+              - top.exponential.identity
+              - top.exponential.left
+              - top.exponential.natural
+              - top.exponential.right
+              - top.exponential.trips
+              - top.family.evaluate
+              - top.family.join
+              - top.family.reverse
+          - id: why-one-diagonal-argument-prove
+            question: Why does one diagonal argument prove so much?
+            role: bridge
+            joins:
+              - sizes
+              - one-argument
+              - size
+            atoms:
+              - cat.transpose.cantor
+              - cat.transpose.diagonal-scheme
+              - cat.transpose.fixed-point
+              - logic.diagonal.tarski
+              - logic.diagonal.halting
+              - cat.size.russell
+      - id: toposes
+        question: What must a category have to do the work of sets?
+        after:
+          - matching
+          - arrows-first
+          - uniqueness
+          - factorise
+          - forgetting
+          - functions-objects
+        readings:
+          - id: what-part-object
+            question: What is a part of an object?
+            role: spine
+            atoms:
+              - cat.subobjects.inclusions
+              - cat.subobjects.monics-first
+              - cat.subobjects.order
+              - cat.subobjects.subgroups-and-subspaces
+              - cat.receipts.image
+              - cat.receipts.meet
+              - cat.receipts.meet-classes
+            nearby:
+              - cat.subobjects.singleton
+          - id: what-classifies-parts
+            question: What classifies the parts?
+            role: spine
+            atoms:
+              - cat.classifiers.equaliser
+              - cat.classifiers.graphs
+              - cat.classifiers.groups
+              - cat.classifiers.idempotents
+              - cat.classifiers.matching
+              - cat.classifiers.none
+              - cat.classifiers.test
+              - cat.classifiers.unique
+            nearby:
+              - cat.classifiers.pointed
+              - cat.classifiers.some-sets
+              - cat.classifiers.terminal-monic
+              - cat.ends-examples.structured-sets
+              - cat.numbers.induction-with-classifier
+              - cat.pullback-laws.isomorphism
+          - id: what-power-object
+            question: What is a power object?
+            role: spine
+            atoms:
+              - cat.power-objects.from-classifier
+              - cat.power-objects.give-classifier
+              - cat.power-objects.give-exponentials
+              - cat.power-objects.matching
+              - cat.power-objects.singleton
+              - cat.power-objects.unique
+              - cat.cues.classifier
+              - cat.cues.dictionary
+              - cat.cues.power
+            nearby:
+              - cat.classifiers.terminal-source
+              - cat.cues.square
+              - cat.pullback-laws.copy
+              - cat.terminal.product-with-terminal
+          - id: what-logic-lives-inside-category
+            question: What logic lives inside a category?
+            role: bridge
+            joins:
+              - proofs-programs
+              - cut
+            atoms:
+              - cat.receipts.excluded
+              - cat.receipts.implication
+              - cat.receipts.lattice
+              - cat.receipts.set
+              - cat.classifiers.true-and-false
+              - logic.lambda.curry-howard
+              - logic.lambda.kripke
+            nearby:
+              - cat.receipts.order
+              - cat.receipts.probes
+              - cat.receipts.terminal
+            missing:
+              - kind: definition
+                what: An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples
+                why: cat.power-objects.give-exponentials names it in passing and no atom shows a second example.
+              - kind: statement
+                what: The slice of a topos is a topos; the fundamental theorem
+                why: First theorem about them.
+      - id: numbers-cat
+        question: Can the numbers be defined by what one can do with them?
+        after:
+          - uniqueness
+          - arrows-first
+          - matching
+          - gluing-cats
+          - toposes
+          - functions-objects
+        readings:
+          - id: what-natural-numbers-object
+            question: What is a natural numbers object?
+            role: spine
+            atoms:
+              - cat.numbers.induction
+              - cat.numbers.peano
+              - cat.numbers.sets
+              - cat.numbers.unique
+              - cat.recursion.addition
+              - cat.recursion.iterator
+              - cat.recursion.parameter
+              - cat.recursion.rows
+            nearby:
+              - cat.numbers.integers-in-sets
+              - cat.numbers.sequences
+              - cat.recursion.numbers
+          - id: when-numbers-collapse
+            question: When do the numbers collapse?
+            role: spine
+            atoms:
+              - cat.numbers.finite-ordinals
+              - cat.numbers.finitely-many-points
+              - cat.numbers.infinite
+              - cat.numbers.infinite-with-product
+              - cat.numbers.not-trivial
+              - cat.numbers.trivial
+              - cat.numbers.predecessor
+            nearby:
+              - cat.subobjects.least
+      - id: internal
+        question: Can a group be made of something other than elements?
+        after:
+          - gluing-spaces
+          - interchange
+        readings:
+          - id: what-group-inside-category
+            question: What is a group inside a category?
+            role: spine
+            atoms:
+              - cat.internal.groups-in-groups
+              - cat.internal.homomorphism-in-sets
+              - cat.internal.return
+              - cat.internal.set
+              - cat.internal.smooth
+              - cat.internal.top
+              - cat.internal.unique
+              - top.groups.euclidean
+              - top.groups.general-linear
+            nearby:
+              - cat.internal.point
+              - cat.internal.regroup
+              - fld.frobenius.indexed-product
+          - id: what-groups-inside-groups-turn
+            question: What do groups inside groups turn out to be?
+            role: spine
+            atoms:
+              - cat.internal.groups-in-groups
+              - top.interchange.laws
+              - top.interchange.units-agree
+              - top.interchange.double
+  - id: higher
+    title: More than arrows
+    about: Tensor products, weights and shapes.
+    inquiries:
+      - id: monoidal
+        question: Why may brackets be ignored?
+        after:
+          - arrows-first
+        readings:
+          - id: what-coherence-say
+            question: What does coherence say?
+            role: spine
+            atoms:
+              - cat.monoidal.coherence
+              - cat.monoidal.monoids
+              - cat.monoidal.unit-endomorphisms
+              - cat.monoidal.strings
+          - id: what-mean-for-object-have
+            question: What does it mean for an object to have a dual?
+            role: spine
+            atoms:
+              - cat.monoidal.duals
+              - cat.monoidal.traces
+              - cat.monoidal.frobenius
+          - id: what-if-arrows-form-number
+            question: What if the arrows form a number?
+            role: tangent
+            atoms:
+              - cat.monoidal.enriched
+              - cat.monoidal.day
+      - id: simplicial-cats
+        question: How does a category become a space?
+        after:
+          - forgetting
+          - free-forget
+        readings:
+          - id: what-simplicial-set
+            question: What is a simplicial set?
+            role: spine
+            atoms:
+              - cat.simplicial.nerve
+              - cat.simplicial.realisation
+              - cat.simplicial.fundamental-group
+          - id: what-groups-modules-among-simplicial
+            question: What are groups and modules among simplicial sets?
+            role: spine
+            atoms:
+              - cat.simplicial.groups
+              - cat.simplicial.dold-kan
+            missing:
+              - kind: definition
+                what: A model category, and the homotopy category of simplicial sets
+                why: The atlas's "what survives when some arrows are declared invertible?".
+              - kind: statement
+                what: Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors
+                  with their unit)
+                why: cat-simplicial/5 has the adjunction.
+              - kind: definition
+                what: A two-category, with categories, functors and natural transformations as the example, and
+                  the interchange law
+                why: Several atoms use the law; none states the structure.

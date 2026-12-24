@@ -1,0 +1,674 @@
+id: fields
+title: Fields
+shape: A tree from ruler and compass to groups of infinite extensions, with division algebras as its last branch.
+treatises:
+  - id: adjoining
+    title: Adjoining numbers
+    about: Degrees, roots and what a drawing can reach.
+    inquiries:
+      - id: adjoin
+        question: What does it cost to give a polynomial a root?
+        after:
+          - polynomials
+          - kill
+          - unique-factorisation
+          - basis
+        readings:
+          - id: how-degrees-multiply
+            question: How do degrees multiply?
+            role: spine
+            atoms:
+              - fld.tower.arbitrary-bases
+              - fld.tower.count
+              - fld.tower.degree
+              - fld.tower.independent
+              - fld.tower.product
+              - fld.tower.spanning
+              - fld.tower.obstruction
+            nearby:
+              - fld.tower.regroup
+              - fld.tower.steps
+          - id: what-one-algebraic-number-generate
+            question: What does one algebraic number generate?
+            role: spine
+            atoms:
+              - fld.choices.powers
+              - fld.choices.binomial
+              - fld.finite.quoted-simple
+              - ring.splitting.quotient
+              - ring.splitting.root
+            nearby:
+              - fld.choices.cube-test
+              - fld.draw.step
+          - id: when-two-ways-adding-roots
+            question: When are two ways of adding the roots the same?
+            role: spine
+            atoms:
+              - fld.choices.closed
+              - fld.choices.count
+              - fld.choices.forced
+              - fld.choices.product
+              - fld.choices.remainder
+              - fld.choices.unique
+              - ring.splitting.determined
+              - ring.splitting.inside
+              - ring.splitting.least
+              - ring.splitting.one
+            nearby:
+              - fld.choices.field-map
+              - fld.choices.split
+              - ring.splitting.binary
+              - ring.splitting.cube
+              - ring.splitting.family
+              - ring.splitting.quartic
+              - ring.splitting.rounds
+          - id: there-field-where-nothing-missing
+            question: Is there a field where nothing is missing?
+            role: spine
+            atoms:
+              - fld.galois.closure
+              - ring.splitting.all-polynomials
+              - ring.splitting.closures
+              - ring.splitting.complex
+              - ana.complex.fundamental-algebra
+      - id: constructible
+        question: What can be drawn with a ruler and a compass?
+        after:
+          - adjoin
+        readings:
+          - id: what-each-stroke-pencil-solve
+            question: What does each stroke of the pencil solve?
+            role: spine
+            atoms:
+              - fld.draw.circles
+              - fld.draw.cross
+              - fld.draw.cut
+              - fld.draw.join
+              - fld.draw.swing
+              - fld.draw.arithmetic
+              - geo.constructions.carlyle
+              - geo.constructions.coordinates
+              - geo.constructions.invariant
+            nearby:
+              - fld.draw.forward
+              - fld.draw.square
+              - fld.draw.tile
+          - id: which-lengths-out-reach
+            question: Which lengths are out of reach?
+            role: spine
+            atoms:
+              - fld.draw.criterion
+              - fld.draw.order
+              - fld.draw.required
+              - fld.draw.resolvent
+              - fld.draw.size
+              - fld.draw.block
+              - geo.constructions.marked-ruler
+            nearby:
+              - fld.draw.quartic
+              - fld.draw.reverse
+          - id: which-polygons-can-drawn
+            question: Which polygons can be drawn?
+            role: spine
+            atoms:
+              - fld.galois.polygons
+              - geo.constructions.gauss-wantzel
+              - geo.constructions.seventeen
+          - id: what-can-one-tool-alone
+            question: What can one tool do alone?
+            role: tangent
+            atoms:
+              - geo.constructions.poncelet-steiner
+              - geo.constructions.ruler-only
+              - geo.constructions.parallel
+              - geo.constructions.origami
+              - geo.inversion.mohr-mascheroni
+      - id: separable
+        question: How can an irreducible polynomial have a repeated root?
+        after:
+          - polynomials
+          - first-rings
+        readings:
+          - id: what-derivative-detect
+            question: What does the derivative detect?
+            role: spine
+            atoms:
+              - ring.multiple.characteristic-zero
+              - ring.multiple.finite
+              - ring.multiple.irreducible
+              - ring.multiple.shape
+              - ring.multiple.support
+              - ring.multiple.test
+              - ring.multiple.zero-example
+          - id: when-one-element-enough-generate
+            question: When is one element enough to generate an extension?
+            role: spine
+            atoms:
+              - fld.galois.primitive
+              - fld.finite.quoted-primitive
+          - id: what-replaces-symmetry-when-there
+            question: What replaces symmetry when there are no automorphisms?
+            role: tangent
+            atoms:
+              - fld.choices.pure-test
+              - fld.choices.square-law
+              - fld.choices.roots
+              - ring.differentials.separable
+            missing:
+              - kind: statement
+                what: Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields
+                  and restricted Lie subalgebras of derivations
+                why: The tangent's question. The library has derivations of fields and no correspondence.
+  - id: correspondence
+    title: Fields and groups
+    about: 'Reversal: small group, large field.'
+    inquiries:
+      - id: galois
+        question: How do the fields in between match the subgroups?
+        after:
+          - adjoin
+        readings:
+          - id: what-group-automorphisms-fix
+            question: What does a group of automorphisms fix?
+            role: spine
+            atoms:
+              - fld.galois.artin
+              - fld.galois.equivalent
+              - fld.galois.independence
+              - fld.fixing.checklist
+              - fld.fixing.degree
+              - fld.fixing.generator
+              - fld.fixing.index
+          - id: why-nothing-lost-either-direction
+            question: Why is nothing lost in either direction?
+            role: spine
+            atoms:
+              - fld.galois.correspondence
+              - fld.galois.normal-subgroups
+              - fld.fixing.bounds
+              - fld.fixing.degree-index
+              - fld.fixing.fields
+              - fld.fixing.groups
+              - fld.fixing.reverse
+          - id: what-all-eighth-roots-unity
+            question: What do all eighth roots of unity look like at once?
+            role: spine
+            atoms:
+              - fld.fixing.bounds
+              - fld.fixing.fields
+              - fld.fixing.groups
+              - fld.fixing.rows
+              - fld.fixing.signs
+              - fld.fixing.squares
+          - id: what-common-all-such-reversals
+            question: What is common to all such reversals?
+            role: bridge
+            joins:
+              - adjoint-order
+              - duality-ab
+            atoms:
+              - cat.polarity.adjunction
+              - cat.polarity.bounds
+              - cat.polarity.closures
+              - cat.polarity.halfway
+              - cat.polarity.images
+              - grp.abelian.annihilator-correspondence
+              - grp.abelian.double-annihilator
+              - grp.order.galois-closed-elements-correspond
+              - grp.order.galois-closure
+              - cat.adjunction.posets
+            missing:
+              - kind: proof
+                what: The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite
+                  sets on which the group acts (Grothendieck's form)
+                why: The atlas asks what a field looks like as a set on which a group acts. A second, conceptual
+                  proof.
+      - id: group-of-equation
+        question: What does the group of an equation do to its roots?
+        after:
+          - adjoin
+          - galois
+          - separable
+          - cycles
+          - homs
+          - fibres
+        readings:
+          - id: what-cubic-show
+            question: What does the cubic show?
+            role: spine
+            atoms:
+              - fld.cube.action
+              - fld.cube.all
+              - fld.cube.faithful
+              - fld.cube.home
+              - fld.cube.middle
+              - fld.cube.series
+              - fld.cube.swap
+              - fld.cube.translations
+              - fld.galois.cubic
+            nearby:
+              - fld.cube.degrees
+              - fld.cube.least
+              - fld.cube.recover
+              - fld.cube.roots
+          - id: how-can-group-found-without
+            question: How can the group be found without finding the roots?
+            role: spine
+            atoms:
+              - fld.inverse-galois.discriminant
+              - fld.inverse-galois.resolvent
+              - nt.frobenius.cycle-type
+          - id: which-expressions-survive-when-roots
+            question: Which expressions survive when the roots are permuted?
+            role: spine
+            atoms:
+              - fld.symm.symmetric-leading-is-decreasing
+              - ring.roots.discriminant
+              - fld.transcendental.symmetric
+      - id: radicals
+        question: Which equations can be solved by radicals?
+        after:
+          - galois
+          - solvable
+          - homs
+          - group-of-equation
+        readings:
+          - id: what-radical-step-look-like
+            question: What does a radical step look like in the group?
+            role: spine
+            atoms:
+              - fld.radical.step-embeds-in-roots-of-unity
+              - fld.radical.step-quotient-abelian
+              - fld.galois.kummer
+              - fld.galois.theorem-90
+              - fld.galois.artin-schreier
+            nearby:
+              - fld.unity.separable-iff
+          - id: why-fifth-degree-fail
+            question: Why does the fifth degree fail?
+            role: spine
+            atoms:
+              - fld.galois.quintic
+              - fld.galois.radicals
+              - grp.solvable.sn-and-an-nonsolvable-for-degree-at-least-five
+            nearby:
+              - grp.solvable.an-perfect
+          - id: why-must-cubic-equations-with
+            question: Why must cubic equations with real roots pass through complex numbers?
+            role: tangent
+            atoms:
+              - fld.inverse-galois.casus
+              - fld.cubic.depress
+              - fld.cubic.depress-roots
+              - fld.cubic.shift
+          - id: which-equations-prime-degree-can
+            question: Which equations of prime degree can be solved?
+            role: tangent
+            atoms:
+              - fld.inverse-galois.affine-group
+              - fld.inverse-galois.prime-degree
+            missing:
+              - kind: refuted-claim
+                what: There is a formula for the roots of a quintic using radicals and also continuous single-valued
+                  functions
+                why: Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients.
+                  New and independent of fields.
+              - kind: proof
+                what: Abel–Ruffini by the monodromy of the coefficients (Arnold)
+                why: See the line before; joins fields to coverings.
+      - id: kummer
+        question: What does a field that contains the roots of unity know about its $n$th roots?
+        after:
+          - infinite-galois
+          - galois
+          - polynomials
+          - radicals
+        readings:
+          - id: which-extensions-made-nth-roots
+            question: Which extensions are made of $n$th roots?
+            role: spine
+            atoms:
+              - fld.infinite-galois.kummer
+              - fld.infinite-galois.artin-schreier
+              - fld.infinite-galois.normal-basis
+              - fld.galois.kummer
+              - fld.galois.artin-schreier
+            nearby:
+              - fld.galois.normal-basis
+          - id: what-can-said-about-element
+            question: What can be said about an element of norm one?
+            role: spine
+            atoms:
+              - fld.galois.theorem-90
+              - fld.infinite-galois.hilbert-ninety
+              - grp.extensions.h1-of-cyclic
+          - id: which-fields-made-roots-unity
+            question: Which fields are made of roots of unity?
+            role: spine
+            atoms:
+              - fld.galois.cyclotomic
+              - fld.galois.abelian-inverse
+              - ring.roots.cyclotomic-prime-power
+              - nt.frobenius.quadratic
+              - fld.infinite-galois.cyclotomic-tower
+            missing:
+              - kind: proof
+                what: The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised)
+                why: nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions
+                  are proved; the last steps are missing.
+      - id: inverse-galois
+        question: Which finite groups are Galois groups over $\mathbb{Q}$?
+        after:
+          - galois
+          - homs
+          - group-of-equation
+        readings:
+          - id: which-groups-come-easily
+            question: Which groups come easily?
+            role: spine
+            atoms:
+              - fld.inverse-galois.symmetric
+              - fld.inverse-galois.quaternion
+              - fld.inverse-galois.noether
+              - fld.galois.abelian-inverse
+            missing:
+              - kind: statement
+                what: Hilbert's irreducibility theorem over $\mathbb{Q}$
+                why: The atlas's question "how can a parameter be given a value without losing the group?" has no
+                  atom.
+              - kind: statement
+                what: Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois
+                  group over $\mathbb{C}(t)$
+                why: Uses the coverings of the topology tree.
+  - id: finite-and-infinite
+    title: Finite fields and infinite extensions
+    about: Where one automorphism generates everything, and what continuity adds.
+    inquiries:
+      - id: finite-fields
+        question: Which finite fields are there, and how do they sit inside one another?
+        after:
+          - first-rings
+          - adjoin
+          - group-laws
+          - subgroups
+          - order-of-element
+        readings:
+          - id: why-there-one-field-for
+            question: Why is there one field for every prime power?
+            role: spine
+            atoms:
+              - fld.finite.prime-base
+              - fld.finite.quoted-cardinality
+              - fld.finite.quoted-characteristic
+              - fld.finite.quoted-frobenius
+              - fld.finite.quoted-power-identity
+              - fld.finite.quoted-root-count
+              - ring.multiple.field-size
+            nearby:
+              - lin.swap.basis
+              - lin.swap.complement
+              - lin.swap.derivative
+              - lin.swap.lines
+              - lin.swap.separable
+          - id: which-contains-which
+            question: Which contains which?
+            role: spine
+            atoms:
+              - fld.finite.divisors
+              - fld.finite.fixed-field
+              - fld.finite.inclusion
+              - fld.finite.lists
+              - fld.finite.splits-in-multiple
+            nearby:
+              - fld.finite.quoted-embedding
+              - fld.finite.quoted-tower
+              - fld.finite.relative
+          - id: what-orbits-frobenius-count
+            question: What do the orbits of Frobenius count?
+            role: spine
+            atoms:
+              - nt.functions.irreducible-count
+              - fld.frobenius.algebraic
+              - fld.frobenius.finite
+            nearby:
+              - fld.frobenius.fixed
+          - id: why-finite-division-ring-commutative
+            question: Why is a finite division ring commutative?
+            role: bridge
+            atoms:
+              - ring.witt.centraliser-division
+              - ring.witt.centre-field
+              - ring.witt.centre-subring
+              - ring.witt.equation
+              - ring.witt.prime
+              - ring.witt.wedderburn
+            nearby:
+              - ring.witt.centraliser-subring
+              - ring.witt.centre-intersection
+              - ring.witt.integral
+              - ring.witt.product
+              - ring.witt.quotient
+              - ring.witt.read-exponents
+              - ring.witt.sixty-four
+              - ring.witt.small-divisor
+              - ring.witt.square
+      - id: infinite-galois
+        question: What does an infinite extension know that its finite parts do not?
+        after:
+          - finite-fields
+          - galois
+          - compact
+          - duality-ab
+          - gluing-spaces
+          - group-laws
+        readings:
+          - id: why-topology-needed
+            question: Why is a topology needed?
+            role: spine
+            atoms:
+              - fld.infinite-galois.krull
+              - fld.infinite-galois.layers
+              - fld.infinite-galois.profinite
+              - fld.frobenius.cube
+              - fld.frobenius.dense
+              - fld.frobenius.strict
+            nearby:
+              - fld.frobenius.divide-family
+              - fld.frobenius.separate
+              - fld.frobenius.unit
+          - id: what-all-automorphisms-algebraic-closure
+            question: What are all automorphisms of the algebraic closure of a finite field?
+            role: spine
+            atoms:
+              - fld.infinite-galois.absolute-finite
+              - fld.finite.capture
+              - fld.finite.coefficient-stage
+              - fld.finite.cofinality
+              - fld.finite.factorials
+              - fld.finite.generator
+              - fld.finite.locate
+              - fld.frobenius.factorials
+              - fld.frobenius.group
+              - fld.frobenius.krull
+              - fld.frobenius.towers
+              - fld.return.krull
+              - fld.return.match
+              - fld.return.recover
+              - fld.return.stage
+            nearby:
+              - fld.finite.union-field
+              - fld.frobenius.continuity
+              - fld.frobenius.cube-onto
+              - fld.frobenius.extend
+              - fld.frobenius.restriction
+              - fld.return.comparison
+              - fld.return.cubic
+              - ring.residues.restriction
+          - id: what-profinite-group
+            question: What is a profinite group?
+            role: spine
+            atoms:
+              - fld.infinite-galois.profinite-groups
+              - fld.infinite-galois.duality
+          - id: which-fields-almost-algebraically-closed
+            question: Which fields are almost algebraically closed?
+            role: tangent
+            atoms:
+              - fld.infinite-galois.real-closed
+              - logic.real.adjoin-i
+  - id: field-kinds
+    title: Fields with extra structure
+    about: Free parameters, orders, valuations.
+    inquiries:
+      - id: transcendence
+        question: How many free parameters does a field have?
+        after:
+          - sizes
+          - polynomials
+          - choice
+          - adjoin
+        readings:
+          - id: what-algebraic-independence
+            question: What is algebraic independence?
+            role: spine
+            atoms:
+              - fld.indets.basis
+              - fld.indets.exchange
+              - fld.indets.generating
+              - fld.indets.right
+              - fld.indets.tower
+              - fld.transcendental.basis
+              - fld.transcendental.degree
+            nearby:
+              - fld.indets.criterion
+              - fld.indets.fixed
+              - fld.indets.left
+              - fld.indets.original
+              - fld.indets.remaining
+              - fld.indets.shift
+              - fld.indets.single
+          - id: what-all-algebraically-closed-fields
+            question: What do all algebraically closed fields have in common?
+            role: spine
+            atoms:
+              - fld.transcendental.closed-extension
+              - fld.transcendental.complex-automorphisms
+              - fld.transcendental.steinitz
+              - logic.models.closed-fields
+          - id: every-field-between-k-kt
+            question: Is every field between $k$ and $k(t)$ again a field of rational functions?
+            role: spine
+            atoms:
+              - fld.transcendental.function-degree
+              - fld.transcendental.lueroth
+          - id: what-derivations-see
+            question: What do derivations see?
+            role: spine
+            atoms:
+              - fld.transcendental.derivation-extension
+              - fld.transcendental.derivations
+          - id: which-integrals-have-no-formula
+            question: Which integrals have no formula?
+            role: tangent
+            atoms: []
+            missing:
+              - kind: statement
+                what: Liouville's theorem on elementary antiderivatives
+                why: The question of an atlas inquiry; no atom.
+              - kind: example
+                what: $e^{-x^2}$ has no elementary antiderivative
+                why: The first use.
+      - id: ordered
+        question: When can a field be ordered?
+        after:
+          - choice
+        with:
+          - definable
+        readings:
+          - id: what-prevents-order
+            question: What prevents an order?
+            role: spine
+            atoms:
+              - logic.real.odd-degree
+              - logic.real.orders
+              - logic.real.closed
+          - id: what-special-about-real-numbers
+            question: What is special about the real numbers among all fields?
+            role: spine
+            atoms:
+              - logic.real.adjoin-i
+              - logic.real.closure
+              - ana.line.unique
+          - id: when-function-never-negative-sum
+            question: When is a function that is never negative a sum of squares?
+            role: spine
+            atoms:
+              - logic.real.seventeen
+              - logic.real.positivstellensatz
+              - ring.roots.sum-squares
+  - id: division
+    title: Division algebras
+    about: Objects that become matrices over a larger field.
+    inquiries:
+      - id: brauer
+        question: Which division rings have a given centre?
+        after:
+          - semisimple
+        readings:
+          - id: what-central-simple-algebra
+            question: What is a central simple algebra?
+            role: spine
+            atoms:
+              - ring.noncomm.central-tensor
+              - ring.noncomm.maximal-subfield
+              - ring.noncomm.simple-algebra
+              - ring.noncomm.skolem-noether
+              - ring.simple-algebras.centraliser
+              - ring.simple-algebras.splitting
+          - id: how-they-form-group
+            question: How do they form a group?
+            role: spine
+            atoms:
+              - ring.simple-algebras.brauer
+              - ring.simple-algebras.exponent
+              - ring.simple-algebras.norm
+          - id: how-one-built-from-cyclic
+            question: How is one built from a cyclic extension?
+            role: spine
+            atoms:
+              - ring.simple-algebras.crossed
+              - ring.simple-algebras.cyclic
+              - geo.quaternions.general
+          - id: which-there-over-real-numbers
+            question: Which are there over the real numbers?
+            role: spine
+            atoms:
+              - ring.noncomm.frobenius
+              - geo.quaternions.algebra
+            missing:
+              - kind: statement
+                what: The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable
+                  closure
+                why: The library has crossed products and cocycles in different trees; this statement joins them.
+              - kind: statement
+                what: The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$
+                why: Uses unramified extensions, now in the library.
+      - id: descent
+        question: Which objects become the same over a larger field?
+        after:
+          - brauer
+        readings:
+          - id: what-form-object-look-like
+            question: What does a form of an object look like?
+            role: spine
+            atoms:
+              - ring.simple-algebras.conic
+              - cat.monads.descent
+            missing:
+              - kind: statement
+                what: 'Galois descent for vector spaces: semilinear actions and forms correspond'
+                why: The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on
+                  either side of it.
+              - kind: statement
+                what: Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms
+                why: The general statement behind quaternions, conics and quadratic forms.

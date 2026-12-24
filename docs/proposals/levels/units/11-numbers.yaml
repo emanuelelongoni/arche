@@ -1,0 +1,947 @@
+id: numbers
+title: Numbers
+shape: 'A delta fed by all the others: congruences, squares, sizes of primes, ideals, and the places where a number
+  can be looked at.'
+treatises:
+  - id: congruences
+    title: Remainders
+    about: What can be decided by finitely many cases.
+    inquiries:
+      - id: remainders
+        question: What do remainders know about an equation?
+        after:
+          - kill
+          - cyclic
+          - group-laws
+        with:
+          - gauss-sums
+        readings:
+          - id: what-powers-modulo-n
+            question: What do powers do modulo $n$?
+            role: spine
+            atoms:
+              - nt.modular.korselt
+              - nt.modular.linear-factors
+              - nt.modular.power-sum
+              - grp.cosets.fermat-euler
+              - grp.foundations.units-mod-n-form-a-group
+          - id: how-many-solutions-must-there
+            question: How many solutions must there be?
+            role: spine
+            atoms:
+              - nt.modular.warning-count
+              - nt.finite-equations.diagonal
+              - nt.finite-equations.stepanov
+              - nt.finite-equations.zeta
+          - id: what-sum-n-them-know
+            question: What does a sum of $n$ of them know?
+            role: tangent
+            atoms:
+              - nt.modular.egz
+              - nt.modular.egz-prime
+              - comb.ramsey.subset-sum
+            nearby:
+              - nt.modular.chevalley-warning
+          - id: which-congruences-hold-better-than
+            question: Which congruences hold better than they should?
+            role: tangent
+            atoms:
+              - nt.modular.wolstenholme
+              - nt.modular.lucas
+      - id: reciprocity
+        question: Why do two primes know about each other?
+        after:
+          - cycles
+          - group-laws
+          - order-of-element
+        readings:
+          - id: which-numbers-squares
+            question: Which numbers are squares?
+            role: spine
+            atoms:
+              - nt.reciprocity.euler-criterion
+              - nt.reciprocity.gauss-lemma
+              - nt.reciprocity.half
+              - nt.reciprocity.minus-one
+              - nt.reciprocity.two
+          - id: how-one-see-law-quadratic
+            question: How does one see the law of quadratic reciprocity?
+            role: spine
+            atoms:
+              - nt.reciprocity.reciprocity
+              - nt.reciprocity.gauss-sum-square
+              - nt.reciprocity.circle-count
+              - nt.reciprocity.sphere-count
+              - nt.reciprocity.zolotarev
+              - nt.reciprocity.jacobi
+          - id: how-far-least-nonsquare
+            question: How far is the least nonsquare?
+            role: tangent
+            atoms:
+              - nt.reciprocity.least-nonresidue
+              - nt.reciprocity.local-global-square
+              - nt.sieves.linnik
+              - nt.functions.liouville-square
+      - id: gauss-sums
+        question: What do sums of roots of unity count?
+        after:
+          - arithmetic-functions
+          - reciprocity
+        readings:
+          - id: what-gauss-jacobi-sums
+            question: What are Gauss and Jacobi sums?
+            role: spine
+            atoms:
+              - nt.finite-equations.gauss-sums
+              - nt.finite-equations.jacobi-sums
+              - nt.finite-equations.hasse-davenport
+              - nt.finite-equations.diagonal
+          - id: how-many-points-has-curve
+            question: How many points has a curve modulo $p$?
+            role: spine
+            atoms:
+              - nt.finite-equations.cubic
+              - nt.finite-equations.zeta
+              - nt.finite-equations.kloosterman
+              - nt.elliptic.count
+              - nt.second-proofs.gauss-congruence
+            nearby:
+              - nt.second-proofs.chebyshev-points
+  - id: squares-t
+    title: Sums and shapes
+    about: Equations of degree two and what follows.
+    inquiries:
+      - id: diophantine
+        question: What can be done with an equation in integers?
+        after:
+          - arithmetic-functions
+        readings:
+          - id: which-triples-pythagorean
+            question: Which triples are Pythagorean?
+            role: spine
+            atoms:
+              - nt.squares.pythagorean
+              - nt.squares.triples
+              - nt.squares.coprime-factors
+              - nt.squares.fermat-four
+          - id: how-factors-decide-equation
+            question: How do factors decide an equation?
+            role: spine
+            atoms:
+              - nt.diophantine.eight-nine
+              - nt.diophantine.factor
+              - nt.diophantine.ramanujan-nagell
+              - nt.diophantine.square-plus
+              - nt.diophantine.cube-form
+              - nt.diophantine.three
+              - nt.ideals.mordell
+          - id: which-chains-solutions-grow-from
+            question: Which chains of solutions grow from one?
+            role: tangent
+            atoms:
+              - nt.diophantine.markov
+              - nt.diophantine.double-cube
+              - nt.functions.cubes
+      - id: hasse
+        question: When does an equation of degree two have a rational solution?
+        after:
+          - reciprocity
+          - completion
+          - quadratic
+          - remainders
+          - witt
+        readings:
+          - id: what-p-adic-number
+            question: What is a $p$-adic number?
+            role: spine
+            atoms:
+              - nt.padic.expansion
+              - nt.padic.inverse-limit
+              - nt.padic.no-order
+              - nt.padic.ultrametric
+              - nt.padic.ostrowski
+          - id: when-approximate-root-become-root
+            question: When does an approximate root become a root?
+            role: spine
+            atoms:
+              - nt.padic.hensel
+              - nt.padic.simple-root
+              - nt.padic.squares
+              - nt.padic.equations-modulo-powers
+              - nt.padic.roots-of-unity
+          - id: local-solutions-fit-together
+            question: Do local solutions fit together?
+            role: spine
+            atoms:
+              - nt.quadratic.ternary
+              - nt.quadratic.hasse-minkowski
+              - nt.quadratic.local
+              - nt.quadratic.representing
+              - nt.quadratic.invariant
+          - id: what-all-places-together-know
+            question: What do all places together know?
+            role: spine
+            atoms:
+              - nt.quadratic.formulas
+              - nt.quadratic.product
+              - nt.padic.product-formula
+          - id: where-principle-fail
+            question: Where does the principle fail?
+            role: tangent
+            atoms:
+              - nt.padic.local-global-fails
+              - fld.galois.theorem-90
+      - id: sums-squares
+        question: Which numbers are sums of squares?
+        after:
+          - hasse
+          - partitions-q
+          - gl
+        readings:
+          - id: when-prime-sum-two-squares
+            question: When is a prime a sum of two squares?
+            role: spine
+            atoms:
+              - nt.squares.which
+              - nt.squares.unique
+              - nt.squares.brahmagupta
+              - nt.squares.thue
+              - ring.gauss.fermat
+              - ring.gauss.alternative
+          - id: why-four-squares-suffice
+            question: Why do four squares suffice?
+            role: spine
+            atoms:
+              - nt.squares.four-squares
+              - nt.squares.euler-four
+              - nt.squares.minkowski
+              - geo.quaternions.composition
+          - id: what-about-three
+            question: What about three?
+            role: spine
+            atoms:
+              - nt.squares.not-three
+              - nt.quadratic.three-squares
+              - nt.quadratic.triangular
+          - id: how-many-ways
+            question: In how many ways?
+            role: tangent
+            atoms:
+              - nt.q-series.two-squares
+              - nt.modforms.four-squares
+      - id: binary-forms
+        question: Which numbers does a binary quadratic form represent?
+        after:
+          - reciprocity
+          - ideals
+          - sums-squares
+        readings:
+          - id: what-first-cases
+            question: What are the first cases?
+            role: spine
+            atoms:
+              - nt.squares.form-three
+              - nt.squares.form-two
+              - nt.squares.which
+          - id: how-forms-ideals-correspond
+            question: How do forms and ideals correspond?
+            role: spine
+            atoms:
+              - nt.ideals.forms
+              - nt.ideals.five
+              - geo.lattice.reduced-basis
+            missing:
+              - kind: statement
+                what: 'Gauss''s composition and genus theory: which classes a congruence can separate'
+                why: The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$.
+  - id: approximation
+    title: Fractions close to numbers
+    about: How well can a fraction imitate an irrational number?
+    inquiries:
+      - id: continued
+        question: How well can a fraction imitate an irrational number?
+        after:
+          - ideals
+        with:
+          - irrational
+        readings:
+          - id: what-continued-fraction-give
+            question: What does a continued fraction give?
+            role: spine
+            atoms:
+              - nt.continued-fractions.best
+              - nt.continued-fractions.error
+              - nt.continued-fractions.every-sequence
+              - nt.approx.convergents
+              - nt.approx.criterion
+              - nt.approx.dirichlet
+              - nt.units.half-square
+          - id: which-numbers-resist
+            question: Which numbers resist?
+            role: spine
+            atoms:
+              - nt.continued-fractions.bounded
+              - nt.continued-fractions.hurwitz
+              - nt.continued-fractions.markov
+              - nt.diophantine.markov
+          - id: when-repeat
+            question: When does it repeat?
+            role: spine
+            atoms:
+              - nt.units.periodic
+              - nt.units.pell-fraction
+              - nt.units.real-quadratic
+              - nt.approx.pell
+              - nt.approx.pell-all
+          - id: what-continued-fraction-e
+            question: What is the continued fraction of $e$?
+            role: spine
+            atoms:
+              - nt.continued-fractions.e
+      - id: irrational
+        question: How does one prove that a number is irrational?
+        after:
+          - constructible
+          - series
+        readings:
+          - id: why-root-integer-or-irrational
+            question: Why is a root an integer or irrational?
+            role: spine
+            atoms:
+              - nt.approx.rational-root
+              - nt.approx.root-n
+              - nt.approx.root-two
+          - id: what-about-e-pi
+            question: What about $e$ and $\pi$?
+            role: spine
+            atoms:
+              - nt.approx.e
+              - nt.approx.e-squared
+              - nt.approx.pi
+          - id: which-numbers-not-algebraic
+            question: Which numbers are not algebraic?
+            role: spine
+            atoms:
+              - nt.approx.liouville
+              - nt.approx.liouville-number
+              - nt.approx.transcendental-count
+              - nt.transc.e
+              - nt.transc.values
+          - id: what-did-lindemann-weierstrass-prove
+            question: What did Lindemann and Weierstrass prove?
+            role: spine
+            atoms:
+              - nt.transc.lindemann-weierstrass
+              - nt.transc.siegel
+          - id: why-zeta3-irrational
+            question: Why is $\zeta(3)$ irrational?
+            role: bridge
+            atoms:
+              - comb.hypergeometric.apery
+              - comb.hypergeometric.finite
+            missing:
+              - kind: statement
+                what: 'Apéry''s theorem: $\zeta(3)$ is irrational'
+                why: The library has the recurrence and the growth of the numbers and not the conclusion.
+      - id: thue
+        question: When does good approximation bound the number of solutions?
+        after:
+          - irrational
+        readings:
+          - id: how-polynomial-made-vanish
+            question: How is a polynomial made to vanish?
+            role: spine
+            atoms:
+              - nt.thue.auxiliary
+              - nt.thue.wronskian
+              - nt.thue.nonvanishing
+              - nt.transc.siegel
+          - id: why-there-finitely-many-solutions
+            question: Why are there finitely many solutions?
+            role: spine
+            atoms:
+              - nt.thue.counting
+              - nt.thue.thue
+              - nt.thue.thue-equation
+              - nt.thue.two-approximations
+              - nt.diophantine.thue
+      - id: spread
+        question: Where do the multiples of an irrational number fall?
+        after:
+          - fourier-series
+        readings:
+          - id: they-come-near-every-place
+            question: Do they come near every place?
+            role: spine
+            atoms:
+              - nt.approx.kronecker
+              - nt.approx.equidistribution
+              - nt.approx.line-subgroups
+              - nt.approx.beatty
+              - nt.equidistribution.three-gaps
+          - id: how-evenness-tested
+            question: How is evenness tested?
+            role: spine
+            atoms:
+              - ana.fourier.weyl
+              - ana.fourier.differences
+              - nt.equidistribution.polynomials
+              - nt.equidistribution.champernowne
+          - id: how-even-can-points
+            question: How even can points be?
+            role: tangent
+            atoms:
+              - nt.equidistribution.erdos-turan
+              - nt.equidistribution.koksma
+              - nt.equidistribution.roth
+  - id: primes
+    title: The primes
+    about: How many, how far apart, and in which classes.
+    inquiries:
+      - id: primes-first
+        question: How are the primes spread among the numbers?
+        after:
+          - group-laws
+          - order-of-element
+          - series
+          - cyclic
+          - jordan-holder
+        with:
+          - arithmetic-functions
+        readings:
+          - id: why-they-never-end
+            question: Why do they never end?
+            role: spine
+            atoms:
+              - nt.primes.infinite
+              - nt.primes.fermat-coprime
+              - nt.primes.euler-product
+              - nt.primes.prime-divisor
+              - nt.primes.reciprocals
+          - id: what-binomial-coefficient-know-about
+            question: What does a binomial coefficient know about primes?
+            role: spine
+            atoms:
+              - nt.primes.central-binomial
+              - nt.primes.chebyshev-upper
+              - nt.primes.kummer
+              - nt.primes.legendre
+              - nt.primes.bertrand
+          - id: how-many-there-up-x
+            question: How many are there up to $x$?
+            role: spine
+            atoms:
+              - nt.functions.chebyshev-order
+              - nt.functions.mertens-first
+              - nt.elementary-primes.chebyshev
+              - nt.elementary-primes.equivalents
+              - nt.elementary-primes.mangoldt-sums
+              - nt.elementary-primes.mertens
+          - id: which-classes-contain-infinitely-many
+            question: Which classes contain infinitely many?
+            role: spine
+            atoms:
+              - nt.primes.mod-four
+              - nt.primes.one-mod-four
+              - nt.primes.one-mod-n
+              - nt.primes.cyclotomic-divisor
+          - id: how-large-can-gap
+            question: How large can a gap be?
+            role: tangent
+            atoms:
+              - nt.primes.gaps
+              - nt.primes.bounds
+              - nt.primes.no-polynomial
+      - id: arithmetic-functions
+        question: What is the average of something irregular?
+        after:
+          - primes-first
+          - unique-factorisation
+        readings:
+          - id: what-mobius-undo
+            question: What does Möbius undo?
+            role: spine
+            atoms:
+              - nt.functions.convolution
+              - nt.functions.divisor-functions
+              - nt.functions.divisor-lattice
+              - nt.functions.mobius
+              - nt.functions.mobius-sum
+              - nt.functions.multiplicative
+              - nt.functions.poset-inversion
+          - id: how-large-typical-value
+            question: How large is a typical value?
+            role: spine
+            atoms:
+              - nt.functions.divisor-average
+              - nt.functions.divisor-average-hyperbola
+              - nt.functions.harmonic-sum
+              - nt.functions.squarefree-density
+              - nt.functions.reciprocal-squares
+              - nt.functions.perfect
+              - nt.elementary-primes.hardy-ramanujan
+      - id: pnt
+        question: Why is the prime number theorem true?
+        after:
+          - arithmetic-functions
+          - primes-first
+          - holomorphic
+        readings:
+          - id: what-zeta-function-know
+            question: What does the zeta function know?
+            role: spine
+            atoms:
+              - nt.analytic.zeta
+              - nt.analytic.zeta-strip
+              - nt.analytic.line-one
+          - id: how-analysis-return-counting
+            question: How does analysis return to counting?
+            role: spine
+            atoms:
+              - nt.analytic.newman
+              - nt.analytic.prime-number-theorem
+              - nt.analytic.theta-integral
+              - ana.tauberian.dirichlet-series
+          - id: can-done-without-complex-numbers
+            question: Can it be done without complex numbers?
+            role: tangent
+            atoms:
+              - nt.elementary-primes.selberg
+              - nt.elementary-primes.equivalents
+              - nt.elementary-primes.mangoldt-sums
+          - id: what-best-known-remainder-say
+            question: What does the best known remainder say?
+            role: tangent
+            atoms:
+              - nt.elementary-primes.remainder
+            missing:
+              - kind: statement
+                what: The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the
+                  error $O(\sqrt{x}\log^2 x)$
+                why: The zeros are named in the reading and nothing links them to the count.
+      - id: progressions
+        question: How are the primes shared among the classes?
+        after:
+          - holomorphic
+          - duality-ab
+          - pnt
+        readings:
+          - id: what-character-for
+            question: What is a character for?
+            role: spine
+            atoms:
+              - nt.analytic.characters
+              - nt.analytic.landau
+              - grp.abelian.orthogonality-relations
+          - id: why-there-no-zero-at
+            question: Why is there no zero at one?
+            role: spine
+            atoms:
+              - nt.analytic.l-one
+              - nt.analytic.dirichlet
+              - nt.analytic.mertens
+      - id: sieves
+        question: How much can one count by striking out?
+        after:
+          - inequalities-ana
+          - progressions
+          - primes-first
+        readings:
+          - id: what-simplest-sieve-give
+            question: What does the simplest sieve give?
+            role: spine
+            atoms:
+              - nt.sieves.legendre
+              - nt.sieves.pure
+              - nt.additive.brun
+              - nt.elementary-primes.smooth
+          - id: how-better-sieve-chosen
+            question: How is a better sieve chosen?
+            role: spine
+            atoms:
+              - nt.sieves.selberg
+              - nt.sieves.brun-titchmarsh
+              - nt.sieves.twins
+          - id: what-many-moduli-say-at
+            question: What do many moduli say at once?
+            role: spine
+            atoms:
+              - nt.sieves.large
+              - nt.sieves.large-arithmetic
+              - nt.sieves.gallagher
+              - nt.sieves.linnik
+      - id: additive
+        question: What must a dense set contain?
+        after:
+          - continued
+          - duality-ab
+        readings:
+          - id: how-one-find-three-row
+            question: How does one find three in a row?
+            role: spine
+            atoms:
+              - nt.additive.roth
+              - nt.additive.increment
+              - nt.additive.behrend
+              - ana.finfourier.three-terms
+              - comb.extremal.removal
+          - id: what-few-sums-force
+            question: What do few sums force?
+            role: spine
+            atoms:
+              - nt.sumsets.balog-szemeredi-gowers
+              - nt.sumsets.bogolyubov
+              - nt.sumsets.freiman-small
+              - nt.sumsets.kneser
+              - nt.sumsets.model
+              - nt.sumsets.progressions
+              - comb.incidence.plunnecke
+              - comb.incidence.ruzsa
+            nearby:
+              - comb.incidence.torsion
+          - id: which-sums-all-different
+            question: Which sums are all different?
+            role: tangent
+            atoms:
+              - nt.additive.schnirelmann
+              - nt.additive.sidon
+              - ana.finfourier.cauchy-davenport
+              - ana.finfourier.sum-free
+          - id: can-sums-products-both-few
+            question: Can sums and products both be few?
+            role: tangent
+            atoms:
+              - nt.sumsets.solymosi
+              - comb.incidence.sum-product
+              - nt.sumsets.bohr
+              - nt.sumsets.chang
+  - id: algebraic-numbers
+    title: Larger rings of numbers
+    about: Ideals, units and the way primes behave.
+    inquiries:
+      - id: ideals
+        question: How do primes behave in larger rings of numbers?
+        after:
+          - integral
+          - lattice-points
+        with:
+          - dedekind
+        readings:
+          - id: what-integers-field
+            question: What are the integers of a field?
+            role: spine
+            atoms:
+              - nt.ideals.integers
+              - nt.ideals.not-euclidean
+              - nt.ideals.norm
+              - nt.units.integers
+          - id: what-becomes-prime-number
+            question: What becomes of a prime number?
+            role: spine
+            atoms:
+              - nt.ideals.split
+              - nt.ideals.factorisation
+              - nt.frobenius.factorisation
+              - nt.frobenius.discriminant
+          - id: how-many-classes-ideals-there
+            question: How many classes of ideals are there?
+            role: spine
+            atoms:
+              - nt.ideals.class-finite
+              - nt.ideals.small-elements
+              - nt.ideals.rabinowitsch
+              - nt.ideals.five
+              - nt.units.minkowski
+          - id: how-many-units
+            question: How many units?
+            role: spine
+            atoms:
+              - nt.units.dirichlet
+              - nt.units.real-quadratic
+              - nt.units.pell-fraction
+      - id: cyclotomic
+        question: What do the roots of unity teach?
+        after:
+          - ideals
+          - kummer
+        readings:
+          - id: what-integers-cyclotomic-field
+            question: What are the integers of a cyclotomic field?
+            role: spine
+            atoms:
+              - nt.units.cyclotomic-integers
+              - nt.units.kummer-lemma
+              - nt.frobenius.cyclotomic
+              - nt.frobenius.quadratic
+              - ring.roots.cyclotomic-prime-power
+          - id: how-did-kummer-attack-fermat
+            question: How did Kummer attack Fermat?
+            role: spine
+            atoms:
+              - nt.units.kummer
+              - nt.diophantine.three
+      - id: frobenius
+        question: How often does a prime split completely?
+        after:
+          - ideals
+          - integral
+        with:
+          - zeta-fields
+        readings:
+          - id: what-frobenius-element-prime
+            question: What is the Frobenius element of a prime?
+            role: spine
+            atoms:
+              - nt.frobenius.element
+              - nt.frobenius.cycle-type
+              - nt.frobenius.cyclotomic
+              - nt.frobenius.density
+          - id: how-field-known-from-primes
+            question: How is a field known from its primes?
+            role: spine
+            atoms:
+              - nt.dedekind-zeta.primes
+              - nt.dedekind-zeta.split
+              - nt.frobenius.hermite
+            missing:
+              - kind: proof
+                what: Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic
+                  ones
+                why: nt.frobenius.density states it without proof; the cyclotomic case is proved.
+      - id: zeta-fields
+        question: What does the zeta function of a field count?
+        after:
+          - ideals
+          - dedekind
+          - progressions
+          - cyclotomic
+          - holomorphic
+          - measure
+        readings:
+          - id: how-many-ideals-have-given
+            question: How many ideals have a given norm?
+            role: spine
+            atoms:
+              - nt.dedekind-zeta.count
+              - nt.dedekind-zeta.lattice-points
+              - nt.dedekind-zeta.euler
+              - nt.dedekind-zeta.class-number-formula
+          - id: what-give-for-quadratic-cyclotomic
+            question: What does it give for quadratic and cyclotomic fields?
+            role: spine
+            atoms:
+              - nt.dedekind-zeta.quadratic
+              - nt.dedekind-zeta.cyclotomic
+              - nt.dedekind-zeta.finite-sums
+              - nt.dedekind-zeta.gauss-sum
+              - nt.dedekind-zeta.primitive
+              - nt.units.class-number-formula
+      - id: adeles
+        question: What is gained by looking at all places at once?
+        after:
+          - ideals
+          - dedekind
+          - hasse
+          - compact
+          - lattice-points
+        readings:
+          - id: what-adele
+            question: What is an adele?
+            role: spine
+            atoms:
+              - nt.adeles.completions
+              - nt.adeles.product-formula
+              - nt.adeles.rationals
+              - nt.adeles.minkowski
+              - nt.adeles.strong-approximation
+          - id: why-finiteness-theorems-become-compactness
+            question: Why do finiteness theorems become compactness?
+            role: spine
+            atoms:
+              - nt.adeles.adeles
+              - nt.adeles.finiteness
+              - nt.adeles.ideles
+          - id: what-characters-adeles
+            question: What are the characters of the adeles?
+            role: tangent
+            atoms:
+              - nt.adeles.characters
+              - nt.adeles.local-characters
+            missing:
+              - kind: statement
+                what: Tate's functional equation for the zeta function of a number field
+                why: The family's natural summit; self-duality is held.
+      - id: padic-analysis
+        question: What is analysis when large powers of $p$ are small?
+        after:
+          - hasse
+        readings:
+          - id: what-take-for-series-p
+            question: What does it take for a series of $p$-adic numbers to converge?
+            role: spine
+            atoms:
+              - nt.padic-analysis.sums
+              - nt.padic-analysis.logarithm
+              - nt.padic-analysis.mahler
+              - nt.padic-analysis.strassmann
+              - nt.padic-analysis.skolem
+          - id: where-zeros
+            question: Where are the zeros?
+            role: spine
+            atoms:
+              - nt.padic-analysis.newton-polygon
+              - nt.padic-analysis.extension
+              - nt.padic-analysis.not-complete
+          - id: what-bernoulli-numbers-know
+            question: What do Bernoulli numbers know?
+            role: tangent
+            atoms:
+              - nt.padic-analysis.gamma
+              - nt.padic-analysis.von-staudt
+              - ana.gamma.bernoulli
+              - nt.padic.harmonic
+      - id: local-global
+        question: Can the abelian extensions of a local field be listed from within?
+        after:
+          - cyclic
+          - finite-fields
+          - first-rings
+          - galois
+          - hasse
+          - integral
+        readings:
+          - id: what-all-local-fields
+            question: What are all local fields?
+            role: spine
+            atoms:
+              - nt.local-fields.classification
+              - nt.local-fields.expansion
+              - nt.local-fields.extension
+              - nt.local-fields.hensel
+              - nt.local-fields.units
+              - nt.local-fields.units-equal
+              - nt.local-fields.units-mixed
+          - id: which-extensions-tame
+            question: Which extensions are tame?
+            role: spine
+            atoms:
+              - nt.local-fields.unramified
+              - nt.local-fields.totally
+              - nt.local-fields.norm
+              - nt.local-fields.different
+              - nt.local-fields.monogenic
+              - nt.local-fields.ramification-groups
+              - nt.local-fields.finitely-many
+              - nt.local-fields.krasner
+          - id: what-formal-group-generate
+            question: What does a formal group generate?
+            role: spine
+            atoms:
+              - nt.local-fields.lubin-tate
+              - nt.local-fields.lubin-tate-group
+              - nt.local-fields.lubin-tate-series
+            missing:
+              - kind: statement
+                what: 'Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate
+                  extensions)'
+                why: The question itself.
+  - id: elliptic
+    title: Curves and forms
+    about: Cubic curves and functions with many symmetries.
+    inquiries:
+      - id: elliptic-curves
+        question: How many rational points does a curve have?
+        after:
+          - cubic-group
+        readings:
+          - id: what-group-cubic
+            question: What is the group of a cubic?
+            role: spine
+            atoms:
+              - nt.elliptic.group
+              - nt.elliptic.two-torsion
+              - nt.elliptic.singular
+              - nt.elliptic.congruent
+          - id: what-points-finite-order
+            question: What are the points of finite order?
+            role: spine
+            atoms:
+              - nt.elliptic.torsion
+              - nt.elliptic.reduction
+              - nt.elliptic.count
+          - id: why-finitely-many-points-generate
+            question: Why do finitely many points generate all?
+            role: spine
+            atoms:
+              - nt.elliptic.descent
+              - nt.elliptic.height
+              - nt.elliptic.mordell
+            missing:
+              - kind: statement
+                what: Hasse's bound $|\#E(\mathbb{F}_p) - p - 1|\le 2\sqrt p$ for every elliptic curve
+                why: The library counts points for special curves; the general bound is what cryptography and modularity
+                  use.
+              - kind: example
+                what: 'The rank of three curves computed by descent: $0$, $1$ and $2$'
+                why: The second and third reading prove finiteness and never compute a group.
+      - id: modular-forms
+        question: What do the coefficients of a modular form count?
+        after:
+          - continuation
+          - holomorphic
+          - integer-matrices
+          - elliptic-functions
+        readings:
+          - id: what-all-modular-forms
+            question: What are all modular forms?
+            role: spine
+            atoms:
+              - nt.modforms.eisenstein
+              - nt.modforms.generators
+              - nt.modforms.structure
+              - nt.modforms.valence
+              - nt.modforms.delta
+          - id: which-identities-follow-from-small
+            question: Which identities follow from a small space?
+            role: spine
+            atoms:
+              - nt.modforms.four-squares
+              - nt.modforms.sigma-seven
+              - nt.modforms.hecke
+              - nt.modforms.eisenstein-two
+          - id: what-lattices-have-with
+            question: What do lattices have to do with it?
+            role: spine
+            atoms:
+              - nt.modforms.theta-lattices
+              - nt.modforms.e8
+              - nt.modforms.j
+            missing:
+              - kind: statement
+                what: On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint,
+                  so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform
+                  is a product over the primes
+                why: nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent.
+      - id: partitions-q
+        question: What does a product over all powers know?
+        after:
+          - partitions
+          - series
+        readings:
+          - id: how-product-turned-into-sum
+            question: How is a product turned into a sum?
+            role: spine
+            atoms:
+              - nt.q-series.binomial
+              - nt.q-series.cube
+              - nt.q-series.gauss
+              - nt.q-series.rogers-ramanujan
+              - comb.partitions.pentagonal
+              - comb.partitions.triple-product
+          - id: how-fast-partitions-grow-which
+            question: How fast do partitions grow and which are divisible?
+            role: spine
+            atoms:
+              - nt.q-series.congruences
+              - nt.q-series.growth
+              - comb.partitions.growth

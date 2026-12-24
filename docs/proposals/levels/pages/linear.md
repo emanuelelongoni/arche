@@ -299,10 +299,69 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 
 ### Which polynomial equations does an operator satisfy?
 
-1. **Why does an operator satisfy its own polynomial?** 5 atoms.
-2. **What do the powers of a nilpotent matrix show?** 5 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](#annihilate) · [What does equal dimension buy?](#dimension)
-3. **When does one vector carry the whole operator?** 6 atoms.
+An operator can be put into a polynomial, and in finite dimension some nonzero polynomial gives zero. All such polynomials are multiples of one, the minimal polynomial. Its roots are the eigenvalues, and its constant term decides whether there is an inverse. The characteristic polynomial is one of these multiples. If polynomials are read as scalars, the space with its operator becomes a module, and one vector may be enough to generate it.
+
+*What belongs here.* A reading belongs if it draws conclusions from an equation $f(T)=0$, or finds one. Splitting the space by the factors of the polynomial, and normal forms, belong with canonical. Modules over other principal ideal domains belong with pid-modules. Power series of an operator belong with exponential.
+
+1. **What does one equation tell about an operator?** 1 atoms.
+   - *Answer:* Which numbers can be eigenvalues, and how to write the inverse. An equation means $f(T)=0$ with a nonzero polynomial $f$. If it holds, every eigenvalue is a root of $f$. If the constant term of $f$ is not zero, solving the equation for it gives the inverse as a polynomial in $T$. If $T$ has an equation, it has a smallest one, all others are multiples of it, and all of its roots in the field are eigenvalues. In finite dimension there is always an equation. In infinite dimension there may be none, even if each vector has one of its own.
+   - *Opening:* An operator satisfies $T^2=T+1$. What is its inverse? What can its eigenvalues be? Nothing else about it is known, not even the space.
+   - *Afterwards the reader can* find the inverse and all possible eigenvalues from an equation
+   - *Afterwards the reader can* prove that a polynomial vanishes at an operator exactly when the minimal polynomial divides it
+   - *Afterwards the reader can* describe all operators with $T^2=T$, in any dimension
+   - *Afterwards the reader can* give an operator without an equation, and one for which each vector has an equation and the operator has none
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvalues and eigenvectors.
+   - *Helped by* [When is there a basis of eigenvectors?](#invariant): The minimal polynomial is met there for a matrix.
+   - *Leads to* [Is there a field where nothing is missing?](fields.md#adjoin): The same division by a smallest polynomial describes a number that satisfies an equation over a smaller field. A theorem joins the two, since multiplication by the number is an operator.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): An equation that can be written down without searching.
+   - *For the writer:* The picture shows a projection of the plane onto a line along another line, with one vector and its two parts. The page says in a line that polynomials in one operator commute with each other, since everything rests on that. It recalls the trace, and has one paragraph on dividing polynomials: division with remainder, irreducible and coprime polynomials, and unique factorisation, beside the same facts on whole numbers. The minimal polynomial of a matrix is that of the operator $x\mapsto Ax$.
+2. **Why does an operator satisfy its own polynomial?** 2 atoms.
+   - *Answer:* Because $\chi_A(t)$ times the identity is a multiple of $tI-A$, if polynomials with matrices as coefficients are allowed. The other factor is the adjugate. Comparing coefficients and adding up makes everything cancel in pairs. This works over every commutative ring. Over a field it follows that the minimal polynomial has at most the degree $n$, and it has the same irreducible factors as the characteristic polynomial. One must not put the matrix for the variable inside the determinant.
+   - *Opening:* For a two by two matrix, compute $A^2-(a+d)A+(ad-bc)I$. All four entries are zero, whatever the numbers were. The quick reason, that $\det(A\cdot I-A)=\det 0=0$, is wrong.
+   - *Afterwards the reader can* use the characteristic polynomial to compute high powers and the inverse of a matrix
+   - *Afterwards the reader can* say what is wrong with putting the matrix into the determinant, and give a function for which the same words prove something false
+   - *Afterwards the reader can* find the minimal polynomial by testing the products of the factors of the characteristic polynomial
+   - *Afterwards the reader can* bound the number of different powers of a matrix over a finite field
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The minimal polynomial and what it says.
+   - *Needs* [What does a determinant say where one cannot divide?](#determinant): The adjugate, and determinants over a commutative ring.
+   - *Leads to* [How do the factors of a polynomial split a space?](#canonical): Different irreducible factors cut the space into pieces.
+   - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The powers of an invertible matrix over a finite field form a cyclic group, and the problem of this page bounds its order.
+   - *For the writer:* The picture shows the $n+1$ equations between coefficients, one below the other, with the terms that cancel joined by lines. The page mentions the proof over the complex numbers by triangular matrices, which was met with the triangles. Problem x.lin.annihilate.finite-field belongs here.
+3. **What do the powers of a nilpotent matrix show?** 3 atoms.
+   - *Answer:* Nilpotent means that some power is zero. Then the power $n$ is already zero, the characteristic polynomial is $t^n$, and zero is the only eigenvalue if the space is not zero. In characteristic zero the traces of the first $n$ powers are zero only for nilpotent matrices. The trace also shows that no two matrices of size at least 1 have $AB-BA=I$ in characteristic zero, while differentiation and multiplication by $x$ satisfy this equation in infinite dimension.
+   - *Opening:* A matrix of size 2 has its hundredth power equal to zero. Must its square be zero? And what if its entries are remainders modulo 4?
+   - *Afterwards the reader can* decide whether a matrix is nilpotent, by its characteristic polynomial or by traces
+   - *Afterwards the reader can* give a matrix that is not nilpotent although all its powers have trace zero, over a field of characteristic $p$
+   - *Afterwards the reader can* prove that the identity of size at least 1 is not a commutator of matrices in characteristic zero, and give two operators for which it is
+   - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The two polynomials have the same irreducible factors.
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): The trace is the sum over two parts of the space.
+   - *Leads to* [What are the chains of a nilpotent operator?](#canonical): The ranks of the powers describe a nilpotent operator completely.
+   - *Leads to* [What do the two central series count?](groups.md#nilpotent): Only alike. A nilpotent group also reaches the trivial group after finitely many steps, but the steps are quotients by centres and not powers of one map.
+   - *For the writer:* The picture shows a strictly triangular matrix whose zeros grow by one diagonal with each power. The page says what the characteristic of a field is. In the witness on commutators it takes the matrices of size $p$ directly, without a quotient. Problem x.lin.charpoly.two-by-two answers the opening. That the traces of $AB$ and $BA$ agree was proved with the determinant.
+4. **When does one vector carry the whole operator?** 4 atoms.
+   - *Answer:* If the vector and its images span the space. In finite dimension such a vector exists exactly when the minimal and the characteristic polynomial agree. In any case some vector has the minimal polynomial of the operator as its own. The matrix in the basis $v,Tv,T^2v,\ldots$ is then the companion matrix, which consists of ones, zeros and the coefficients of the polynomial with a minus sign, and only polynomials in $T$ commute with $T$.
+   - *Opening:* The sequence $0,1,5,19,65,\ldots$ obeys $x_{m+2}=5x_{m+1}-6x_m$. Move it one place to the left, and again. Every solution of the recurrence is a combination of the sequence and its first shift.
+   - *Afterwards the reader can* find a vector that generates the space under an operator, or prove that there is none
+   - *Afterwards the reader can* write the operator in that basis, and read its polynomial from the matrix
+   - *Afterwards the reader can* solve a recurrence whose polynomial has different roots in the field
+   - *Afterwards the reader can* describe everything that commutes with an operator that has such a vector
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The minimal polynomial.
+   - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The minimal polynomial divides the characteristic polynomial.
+   - *Leads to* [Is there a normal form over every field?](#canonical): Every space of finite dimension with an operator is a direct sum of pieces that one vector carries.
+   - *Leads to* [How is a linear law of change solved?](#exponential): A linear differential equation with constant coefficients is the same story, with differentiation in the place of the shift.
+   - *Leads to* [How large can a commuting family be?](#several): How many operators can commute with each other.
+   - *For the writer:* The page proves in a line that the matrix of $T$ in the basis $v,Tv,\ldots,T^{n-1}v$ is the companion matrix of $\mu_v$: the last image $T^nv$ is the combination that $\mu_v(T)v=0$ gives. The older entries write $x$ for the variable, and the page writes $t$ throughout. The picture shows a chain of arrows from $v$ to $Tv$ to $T^2v$, with a last arrow that returns to a combination. The proof that some vector has the whole minimal polynomial is the longest. Do it first for a polynomial with two different irreducible factors. The word cyclic is the one used for groups, and the next page says why.
+5. **What if polynomials are the scalars?** 4 atoms.
+   - *Answer:* Then a space with an operator is one object, a module over $K[t]$. The variable acts as the operator, and every operator gives such a module and every module such an operator. Kept subspaces are the submodules, the subspace generated by one vector is a quotient of $K[t]$, and similar matrices are isomorphic modules. So a question about matrices can be answered by a theorem about modules over a ring in which one can divide with remainder.
+   - *Opening:* An abelian group is a module over the integers. Multiplying by 3 means adding three times. What is a module over $K[t]$? One must be able to multiply by numbers, and by $t$.
+   - *Afterwards the reader can* pass from an operator to a module and back, and translate kept subspace, similar, and generated by one vector
+   - *Afterwards the reader can* prove that a map is linear over the polynomials exactly when it respects the operators
+   - *Afterwards the reader can* say which modules over $K[t]$ have finite dimension over $K$
+   - *Needs* [When does one vector carry the whole operator?](#annihilate): The subspace that one vector generates.
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): Kept subspaces.
+   - *Leads to* [One theorem, two uses: abelian groups and operators](rings.md#pid-modules): One theorem classifies the finitely generated modules over the integers and over $K[t]$. For the integers it gives the finite abelian groups, and here it gives normal forms of matrices.
+   - *Leads to* [What are the subgroups of the integers?](groups.md#cyclic): A cyclic group is the integers with the multiples of one number identified. A cyclic subspace is the polynomials with the multiples of one polynomial identified. One theorem on modules with a single generator contains both.
+   - *For the writer:* The picture is a table with two columns, one for abelian groups and one for operators: finite and of finite dimension, order of an element and minimal polynomial of a vector, exponent and minimal polynomial of the operator, order of the group and characteristic polynomial, cyclic group and cyclic subspace. The statement that operators and module structures are the same is a universal property of $K[t]$: a homomorphism of $K$-algebras out of it is given by the image of $t$, and this image can be chosen freely. A line says what a $K$-algebra is. The page explains the idea in this example. Lane w6 defines rings and modules. The page says in a line what an ideal is and what a quotient ring is, and that $\operatorname{ann}(v)$ consists of the multiples of $\mu_v$. It speaks of $K[t]$ only and leaves the generality of the statements, rings that need not commute, to the entries.
 
 <a id="canonical"></a>
 

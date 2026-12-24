@@ -7,6 +7,7 @@ treatises:
     title: Spaces and maps
     about: What a basis allows one to say, and what it hides.
     inquiries:
+      - id: adding-scaling
       - id: basis
         question: What does a choice of basis let one say, and what does it hide?
         readings:
@@ -73,12 +74,9 @@ treatises:
               - lin.dimension.union
               - grp.linear.rank-nullity
               - grp.linear.range-basis-from-kernel
+              - lin.further.basis-size
             nearby:
               - grp.linear.orthogonal-complement-decomposition
-            missing:
-              - kind: proof
-                what: Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports
-                why: coordinates and s/47 cover the finite case.
       - id: dual
         question: What do the linear measurements of a space know about it?
         readings:
@@ -108,14 +106,8 @@ treatises:
               - lin.maps.dual-kernel
               - mod.free.dual
               - mod.free.dual-sum
-            missing:
-              - kind: statement
-                what: 'Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0
-                  + W^0$, $U^{00} = U$ in finite dimension'
-                why: The reading's main theorem. The library has the kernel of the dual map only.
-              - kind: refuted-claim
-                what: Every infinite-dimensional space is isomorphic to its double dual by evaluation
-                why: The witness (cardinality of the dual) closes the reading.
+              - lin.further.annihilators
+              - lin.further.false-double-dual
   - id: elimination-t
     title: Elimination and rank
     about: One procedure, and what stays the same while it runs.

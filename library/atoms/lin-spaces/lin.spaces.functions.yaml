@@ -1,0 +1,29 @@
+id: lin.spaces.functions
+kind: statement
+cluster: lin-spaces
+status: draft
+title: Functions with values in a vector space
+gist: Adding and scaling value by value makes a vector space of all functions on a set, and most examples are of
+  this kind.
+body: |-
+  Let $V$ be a vector space over a field $K$ and let $X$ be a set. For functions $f,g\colon X\to V$ and $r\in K$ define functions $f+g$ and $rf$ by
+  $$(f+g)(x)=f(x)+g(x),\qquad(rf)(x)=r\,f(x)\qquad(x\in X).$$
+
+  (a) With these operations the set $V^X$ of all functions $X\to V$ is a vector space over $K$. Its zero is the function with the value $0$ everywhere.
+
+  (b) The functions $f$ with $f(x)\ne0$ for only finitely many $x$ form a subspace of $V^X$, written $V^{(X)}$.
+
+  (c) For each $x\in X$ the map $V^X\to V$, $f\mapsto f(x)$, is linear.
+
+  If $X=\{1,\ldots,n\}$ and $V=K$, a function is a column with $n$ entries, and $V^X$ is $K^n$. If $X=\mathbb N$, it is a sequence. If $X$ is empty, there is exactly one function, and $V^X$ is the zero space.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know what has to be checked for functions.
+- atom: lin.maps.linear
+  capability: read
+  reason: Know what it means that taking the value at a point is linear.

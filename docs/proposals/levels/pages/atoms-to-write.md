@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-144 atoms that the proposed readings need and the library does not hold: 106 statement, 16 definition, 7 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
+131 atoms that the proposed readings need and the library does not hold: 97 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -44,7 +44,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-12 atoms.
+9 atoms.
 
 ### Groups in iteration 4
 
@@ -52,14 +52,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
-
-### Linear algebra in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports | What does equal dimension buy? | coordinates and s/47 cover the finite case. |
-| statement | Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension | What does a subspace become among the measurements? | The reading's main theorem. The library has the kernel of the dual map only. |
-| refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
 
 ### Homological algebra, Lie algebras and their relatives in iteration 4
 
@@ -80,7 +72,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-124 atoms.
+114 atoms.
 
 ### Groups
 
@@ -213,22 +205,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Gauss's composition and genus theory: which classes a congruence can separate | How do forms and ideals correspond? | The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$. |
-| statement | Apéry's theorem: $\zeta(3)$ is irrational | Why is $\zeta(3)$ irrational? | The library has the recurrence and the growth of the numbers and not the conclusion. |
-| statement | The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2 x)$ | What does the best known remainder say? | The zeros are named in the reading and nothing links them to the count. |
 | proof | Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones | How often does each symmetry occur as a Frobenius element? | nt.frobenius.density states it without proof; the cyclotomic case is proved. |
-| statement | Tate's functional equation for the zeta function of a number field | What are the characters of the adeles? | The family's natural summit; self-duality is held. |
-| statement | Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions) | What does a formal group generate? | The question itself. |
-| example | The rank of three curves computed by descent: $0$, $1$ and $2$ | Why do finitely many points generate all? | The second and third reading prove finiteness and never compute a group. |
-| statement | Hasse's bound $\|\#E(\mathbb{F}_p) - p - 1\|\le 2\sqrt p$ for every elliptic curve | How many points are there modulo a prime? | The library counts points for special curves; the general bound is what cryptography and modularity use. |
-| statement | On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes | Which forms have multiplicative coefficients? | nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent. |
-
-### Combinatorics
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal | How much is a graph like a tree? | logic-termination/3 proves the case of trees; the two trees of the library do not know each other. |
-| example | An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap | What does electricity know about spanning trees? | Expanders are used and none is shown. |
 
 ### Probability
 

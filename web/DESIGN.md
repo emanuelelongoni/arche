@@ -72,9 +72,9 @@ A small key names them when level 0 is reached.
 
 **Wind.** After a movement the leaves sway by a degree or two and come to rest in a few seconds, after which nothing is drawn. Under `prefers-reduced-motion` there is no wind, no inertia, and flights become a short cross-fade to the new place.
 
-**The list.** The same content as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
+**The list.** The inquiries and readings as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
 
-**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/engine.ts`) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
+**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/layout.ts`; while it is off, the page does not carry that level either) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
 
 ## Reading
 
@@ -153,7 +153,7 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header and the key; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header and the key; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
 New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading.
 

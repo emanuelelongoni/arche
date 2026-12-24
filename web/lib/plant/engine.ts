@@ -2,7 +2,7 @@
 // Everything drawn is a function of the view (and of the wind); nothing here decides where things
 // stand (layout.ts) or what a mark looks like (paint.ts).
 import { clamp, lerp, onCubic, smooth, turn, type Cubic, type P } from "./geometry";
-import { SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
+import { INTO_READINGS, SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
 import { SHAPES, closed, css, hair, lookOf, mix, readPalette, taper, type Palette, type Rgb } from "./paint";
 import { fly, type Flight, type View } from "./flight";
 
@@ -34,12 +34,6 @@ interface Label {
   shown: boolean;
 }
 
-/**
- * Whether one can go into a reading and see what it is built from. Not now: a reading is the smallest
- * thing of the tree and opens as a page. The opened form is kept for when there are levels above the
- * inquiries, and everything moves one step in.
- */
-const INTO_READINGS: boolean = false;
 const HEADER = 56;
 const same = (a: Spot | null, b: Spot | null) => a === b || (!!a && !!b && a.type === b.type && a.index === b.index);
 

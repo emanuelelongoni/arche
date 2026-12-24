@@ -111,7 +111,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   if (!a) notFound();
   const near = incoming(id);
   const devs = shownIn(id);
-  const plans = [...gathered().values()].filter((d) => d.shows.includes(id));
+  const plans = [...gathered().values()].filter((d) => d.has(id));
   const inPlant = devs.length + plans.length > 0;
   const reading = from ? developments().get(from) : undefined;
   const places = entriesOf(id);

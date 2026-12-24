@@ -1238,7 +1238,7 @@ extensions-modules/what-pair-extensions-add-up:
   factorise/what-needed-linear-algebra-without: cat.abelian.yoneda-ext uses cat.abelian.elements
   k0/which-projective-modules-not-free: mod.exact.extensions uses mod.exact.projective
 extensions-modules/what-tor-ext-continue:
-  exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
+  exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 1 more
 extensions-modules/what-common-extensions-modules-groups:
   cocycle/what-section-fail-by: grp.extensions.split-iff-class-zero uses grp.extensions.factor-set
   cocycle/why-coprime-orders-always-split: grp.extensions.split-iff-class-zero uses grp.extensions.normalised-cochains-compute-second-cohomology
@@ -1379,6 +1379,8 @@ yoneda-density/what-presheaves-for:
   free-forget/what-mean-free-on-something: cat.adjunction.cocompletion uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.cocompletion uses cat.adjunction.limits
 yoneda-density/what-best-way-extend-functor:
+  free-forget/what-mean-free-on-something: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
+  free-forget/what-right-adjoint-preserve: cat.adjunction.kan-adjoint uses cat.adjunction.limits
   induction/what-adjoint-restriction: grp.chars.frobenius uses grp.chars.induced-formula
 functions-objects/what-take-name-function:
   uniqueness/what-product-look-like-twelve: cat.exponentials.entailment uses cat.product-examples.entailment, and 2 more
@@ -1413,6 +1415,9 @@ monoidal/what-coherence-say:
   internal/what-groups-inside-groups-turn: cat.monoidal.unit-endomorphisms uses top.interchange.laws
 monoidal/what-mean-for-object-have:
   yang-baxter/what-braiding: cat.monoidal.traces uses cat.monoidal.braided
+simplicial-cats/when-two-worlds-same-homotopy:
+  forgetting/when-two-categories-same: cat.model.homotopy-category uses cat.adjunction.equivalence
+  simplicial-cats/what-simplicial-set: cat.model.quillen-equivalence uses cat.simplicial.realisation
 truth/why-consistent-theory-have-model:
   categorical/how-one-go-back-forth: logic.models.vaught uses logic.models.dense-orders
   choice/how-many-forms-choice-appear: logic.models.boolean-ultrafilter uses grp.order.zorn
@@ -2857,6 +2862,10 @@ lower/what-almost-all-functions-need:
   lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
 coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
+  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
+  order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
+  polynomials/which-values-determine-polynomial: nt.computation.aks-counting uses ring.poly.root-bound
+  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler
 coins-help/what-function-with-yes-no:
   entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
   independence/why-may-expectations-always-added: comb.boolean.noise uses prob.finite.expectation
@@ -2868,7 +2877,15 @@ coins-help/which-coordinates-matter:
 nearly-best/when-simple-rule-come-close:
   independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 1 more
 share-secret/why-decryption-give-message-back:
+  direct/cyclic: nt.computation.rsa uses grp.products.crt
+  elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
   group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
+  polynomials/which-values-determine-polynomial: nt.computation.secret uses ring.interpolation.lagrange
+  remainders/what-powers-modulo-n: nt.computation.rsa uses grp.cosets.fermat-euler
+share-secret/how-large-prime-found-certified:
+  cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
+  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
+  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
 convince/what-interactive-proof-add:
   polynomials/which-values-determine-polynomial: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand

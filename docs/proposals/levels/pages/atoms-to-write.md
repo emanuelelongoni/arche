@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-188 atoms that the proposed readings need and the library does not hold: 135 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+180 atoms that the proposed readings need and the library does not hold: 131 statement, 14 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -50,7 +50,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-20 atoms.
+19 atoms.
 
 ### Groups in iteration 4
 
@@ -91,15 +91,9 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The two spectral sequences of a double complex, and the balance of Tor from them | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
 | statement | The Lyndon–Hochschild–Serre spectral sequence in low degrees (inflation–restriction with five terms) | What does a filtered complex converge to? | Joins it to group extensions. |
 
-### Category theory in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows) | What is needed to do linear algebra without vectors? | The question "what does chasing a diagram really prove?" ends here. |
-
 ## Later
 
-159 atoms.
+152 atoms.
 
 ### Groups
 
@@ -200,18 +194,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The quantum group $U_q(\mathfrak{sl}_2)$, its two-dimensional module and its $R$-matrix | How does a knot get a polynomial? | The link between Hopf algebras and the bracket polynomial; both ends are held. |
 | statement | Birkhoff's theorem: varieties are the classes closed under homomorphic images, subalgebras and products | Why do the isomorphism theorems hold everywhere? | The inquiry has no theorem. |
 | statement | Mal'cev's condition for permuting congruences | Why do the isomorphism theorems hold everywhere? | The atlas asks what commuting congruences mean; groups are the example held. |
-
-### Category theory
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | A Grothendieck universe, and what each convention on size allows | Which collections are too large to be sets? | cat.size proves the obstructions; the choice of convention is explained nowhere. |
-| statement | Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples | What is the best way to extend a functor beyond where it was defined? | The library has the pointwise formula only, and three trees need the examples. |
-| definition | An elementary topos, with sets, $G$-sets, graphs and sheaves on a space as examples | What logic lives inside a category? | cat.power-objects.give-exponentials names it in passing and no atom shows a second example. |
-| statement | The slice of a topos is a topos; the fundamental theorem | What logic lives inside a category? | First theorem about them. |
-| definition | A model category, and the homotopy category of simplicial sets | When do two worlds have the same homotopy theory? | The atlas's "what survives when some arrows are declared invertible?". |
-| statement | Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit) | When do two worlds have the same homotopy theory? | cat-simplicial/5 has the adjunction. |
-| definition | A two-category, with categories, functors and natural transformations as the example, and the interchange law | What lies between two functors? | Several atoms use the law; none states the structure. |
 
 ### Logic and sets
 

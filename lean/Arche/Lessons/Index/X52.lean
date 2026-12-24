@@ -5,6 +5,7 @@ import Arche.Lessons.Sumsets.Chang
 import Arche.Lessons.Sumsets.FalseEnergy
 import Arche.Lessons.Sumsets.FarPoint
 import Arche.Lessons.Sumsets.FreimanSmall
+import Arche.Lessons.Sumsets.GraphLemma
 import Arche.Lessons.Sumsets.Kneser
 import Arche.Lessons.Sumsets.Model
 import Arche.Lessons.Sumsets.Progressions

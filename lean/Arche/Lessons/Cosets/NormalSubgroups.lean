@@ -13,7 +13,7 @@ def normalityConjugation (g x : G) : G := g * x * g⁻¹
 def normalityImage (g : G) (s : Set G) : Set G := normalityConjugation g '' s
 def normalityClass (x : G) : Set G := Set.range (fun g => normalityConjugation g x)
 
-private theorem normalityConjugationOne (x : G) : normalityConjugation 1 x = x := by
+theorem normalityConjugationOne (x : G) : normalityConjugation 1 x = x := by
   simp [normalityConjugation]
 
 private theorem normalityConjugationMul (g x y : G) :
@@ -26,23 +26,23 @@ private theorem normalityConjugationInverse (g x : G) :
   unfold normalityConjugation
   group
 
-private theorem normalityConjugationProduct (g h x : G) :
+theorem normalityConjugationProduct (g h x : G) :
     normalityConjugation (g * h) x = normalityConjugation g (normalityConjugation h x) := by
   unfold normalityConjugation
   group
 
-private theorem normalityImageOne (S : Set G) : normalityImage 1 S = S := by
+theorem normalityImageOne (S : Set G) : normalityImage 1 S = S := by
   unfold normalityImage
   rw [show normalityConjugation (1 : G) = id from funext normalityConjugationOne, Set.image_id]
 
-private theorem normalityImageProduct (g h : G) (S : Set G) :
+theorem normalityImageProduct (g h : G) (S : Set G) :
     normalityImage (g * h) S = normalityImage g (normalityImage h S) := by
   simp only [normalityImage, Set.image_image]
   congr 1
   funext x
   exact normalityConjugationProduct g h x
 
-private theorem conjugationInclusionsGiveEquality {H : Subgroup G} {g : G}
+theorem conjugationInclusionsGiveEquality {H : Subgroup G} {g : G}
     (forward : normalityImage g (H : Set G) ⊆ H)
     (backward : normalityImage g⁻¹ (H : Set G) ⊆ H) :
     normalityImage g (H : Set G) = H := by
@@ -59,7 +59,7 @@ theorem movePastNormalBySolving (H : Subgroup G) [H.Normal] (a : G) {n : G} (hn 
   refine ⟨⟨by group, normal.conj_mem n hn a⟩, ?_⟩
   exact ⟨by group, by simpa only [inv_inv] using normal.conj_mem n hn a⁻¹⟩
 
-private theorem normalityTwoToOne (H : Subgroup G) (h : H.Normal) :
+theorem normalityTwoToOne (H : Subgroup G) (h : H.Normal) :
     ∀ g, normalityImage g (H : Set G) = H := by
   intro g
   apply conjugationInclusionsGiveEquality
@@ -68,7 +68,7 @@ private theorem normalityTwoToOne (H : Subgroup G) (h : H.Normal) :
   · rintro _ ⟨x, hx, rfl⟩
     exact h.conj_mem x hx g⁻¹
 
-private theorem normalityOneToThree (H : Subgroup G) (h : ∀ g, normalityImage g (H : Set G) = H) :
+theorem normalityOneToThree (H : Subgroup G) (h : ∀ g, normalityImage g (H : Set G) = H) :
     ∀ g : G, g • (H : Set G) = op g • (H : Set G) := by
   intro g
   have same : g • (H : Set G) = op g • normalityImage g (H : Set G) := by
@@ -84,13 +84,13 @@ private theorem normalityOneToThree (H : Subgroup G) (h : ∀ g, normalityImage 
   rw [h] at same
   exact same
 
-private theorem pointThroughLeftCoset (H : Subgroup G) (a : G) : a ∈ a • (H : Set G) :=
+theorem pointThroughLeftCoset (H : Subgroup G) (a : G) : a ∈ a • (H : Set G) :=
   Set.mem_smul_set.mpr ⟨1, H.one_mem, mul_one _⟩
 
-private theorem pointThroughRightCoset (H : Subgroup G) (a : G) : a ∈ op a • (H : Set G) :=
+theorem pointThroughRightCoset (H : Subgroup G) (a : G) : a ∈ op a • (H : Set G) :=
   Set.mem_smul_set.mpr ⟨1, H.one_mem, one_mul _⟩
 
-private theorem normalityFourLeftToThree (H : Subgroup G)
+theorem normalityFourLeftToThree (H : Subgroup G)
     (h : ∀ g : G, ∃ k : G, g • (H : Set G) = op k • (H : Set G)) :
     ∀ g : G, g • (H : Set G) = op g • (H : Set G) := by
   intro g
@@ -100,7 +100,7 @@ private theorem normalityFourLeftToThree (H : Subgroup G)
   rw [e, rightCoset_eq_iff H]
   exact (mem_rightCoset_iff k).mp hg
 
-private theorem normalityFourRightToThree (H : Subgroup G)
+theorem normalityFourRightToThree (H : Subgroup G)
     (h : ∀ g : G, ∃ k : G, op g • (H : Set G) = k • (H : Set G)) :
     ∀ g : G, g • (H : Set G) = op g • (H : Set G) := by
   intro g
@@ -110,7 +110,7 @@ private theorem normalityFourRightToThree (H : Subgroup G)
   rw [e, eq_comm, leftCoset_eq_iff H]
   exact (mem_leftCoset_iff k).mp hg
 
-private theorem normalityThreeToTwo (H : Subgroup G)
+theorem normalityThreeToTwo (H : Subgroup G)
     (h : ∀ g : G, g • (H : Set G) = op g • (H : Set G)) : H.Normal := by
   constructor
   intro x hx g
@@ -118,21 +118,21 @@ private theorem normalityThreeToTwo (H : Subgroup G)
   rw [h] at mem
   exact (mem_rightCoset_iff g).mp mem
 
-private theorem normalityTwoToSix (H : Subgroup G) (h : H.Normal) :
+theorem normalityTwoToSix (H : Subgroup G) (h : H.Normal) :
     ∀ a b : G, a * b ∈ H ↔ b * a ∈ H := by
   have swap (a b : G) (hm : a * b ∈ H) : b * a ∈ H := by
     have mem := h.conj_mem (a * b) hm a⁻¹
     simpa only [inv_inv, inv_mul_cancel_left] using mem
   exact fun a b => ⟨swap a b, swap b a⟩
 
-private theorem normalitySixToTwo (H : Subgroup G) (h : ∀ a b : G, a * b ∈ H ↔ b * a ∈ H) :
+theorem normalitySixToTwo (H : Subgroup G) (h : ∀ a b : G, a * b ∈ H ↔ b * a ∈ H) :
     H.Normal := by
   constructor
   intro x hx g
   have mem : (x * g⁻¹) * g ∈ H := by simpa only [inv_mul_cancel_right] using hx
   simpa only [← mul_assoc] using (h _ _).mp mem
 
-private theorem normalityThreeCosetProduct (H : Subgroup G)
+theorem normalityThreeCosetProduct (H : Subgroup G)
     (h : ∀ g : G, g • (H : Set G) = op g • (H : Set G)) (a b : G) :
     (a • (H : Set G)) * (b • (H : Set G)) = (a * b) • (H : Set G) := by
   let : H.Normal := normalityThreeToTwo H h
@@ -153,7 +153,7 @@ private theorem normalityThreeCosetProduct (H : Subgroup G)
     exact Set.mem_mul.mpr ⟨a, pointThroughLeftCoset H a, b * v, Set.mem_smul_set.mpr ⟨v, hv, rfl⟩,
       (mul_assoc a b v).symm⟩
 
-private theorem normalitySevenToTwo (H : Subgroup G)
+theorem normalitySevenToTwo (H : Subgroup G)
     (h : ∀ a b : G, ∃ c : G, (a • (H : Set G)) * (b • (H : Set G)) = c • (H : Set G)) :
     H.Normal := by
   constructor
@@ -229,7 +229,7 @@ private abbrev subgroupConjugate (g : G) (H : Subgroup G) :=
 private theorem coeSubgroupConjugate (g : G) (H : Subgroup G) :
     (subgroupConjugate g H : Set G) = normalityImage g (H : Set G) := rfl
 
-private theorem containsConjugateOfGenerated (S : Set G) (g : G)
+theorem containsConjugateOfGenerated (S : Set G) (g : G)
     (test : ∀ s ∈ S, normalityConjugation g s ∈ closure S) :
     normalityImage g (closure S : Set G) ⊆ closure S := by
   change (closure S).map (MulAut.conj g).toMonoidHom ≤ closure S
@@ -238,7 +238,7 @@ private theorem containsConjugateOfGenerated (S : Set G) (g : G)
   exact test s hs
 
 -- grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup
-private def normalizingConjugators (H : Subgroup G) : Subgroup G where
+def normalizingConjugators (H : Subgroup G) : Subgroup G where
   carrier := {g | normalityImage g (H : Set G) = H}
   one_mem' := normalityImageOne (H : Set G)
   mul_mem' := by
@@ -275,7 +275,7 @@ theorem normalityOnGeneratorsByNormalizer (S T : Set G) (gen : closure T = ⊤) 
       (containsConjugateOfGenerated S t (fun s hs => (test t ht s hs).1))
       (containsConjugateOfGenerated S t⁻¹ (fun s hs => (test t ht s hs).2))
 
-private theorem preservingProduct (H : Subgroup G) {g h : G}
+theorem preservingProduct (H : Subgroup G) {g h : G}
     (pg : normalityImage g (H : Set G) ⊆ H) (ph : normalityImage h (H : Set G) ⊆ H) :
     normalityImage (g * h) (H : Set G) ⊆ H := by
   rw [normalityImageProduct]
@@ -322,7 +322,7 @@ theorem normalityOnGeneratorsWithInverses (S T : Set G) (gen : closure T = ⊤)
   intro t ht
   exact ⟨[t⁻¹], by simpa using back t ht, by simp⟩
 
-private theorem subgroupConjugateCard (g : G) (H : Subgroup G) :
+theorem subgroupConjugateCard (g : G) (H : Subgroup G) :
     Nat.card (subgroupConjugate g H) = Nat.card H :=
   Nat.card_congr (H.equivMapOfInjective (MulAut.conj g).toMonoidHom (MulAut.conj g).injective).symm.toEquiv
 
@@ -471,10 +471,10 @@ theorem subgroupWithoutRivalsIsNormal (H : Subgroup G) :
     fun h => byFixedAutomorphisms (uniqueCardinalIndexSubgroupIsFixedByAutomorphisms H h),
     fun h => byFixedAutomorphisms (uniqueGroupTypeSubgroupIsFixedByAutomorphisms H h)⟩
 
-private theorem normalityClassContainsOwnPoint (x : G) : x ∈ normalityClass x :=
+theorem normalityClassContainsOwnPoint (x : G) : x ∈ normalityClass x :=
   ⟨1, normalityConjugationOne x⟩
 
-private theorem normalityClassRenamed {x y : G} (hy : y ∈ normalityClass x) :
+theorem normalityClassRenamed {x y : G} (hy : y ∈ normalityClass x) :
     normalityClass y = normalityClass x := by
   obtain ⟨g, rfl⟩ := hy
   ext z
@@ -486,10 +486,10 @@ private theorem normalityClassRenamed {x y : G} (hy : y ∈ normalityClass x) :
     change normalityConjugation (h * g⁻¹) (normalityConjugation g x) = normalityConjugation h x
     rw [← normalityConjugationProduct, mul_assoc, inv_mul_cancel, mul_one]
 
-private abbrev internalClasses (H : Subgroup G) : Set (Set G) :=
+abbrev internalClasses (H : Subgroup G) : Set (Set G) :=
   Set.range (fun x : H => normalityClass x.val)
 
-private theorem normalityClassOfIdentity : normalityClass (1 : G) = {1} := by
+theorem normalityClassOfIdentity : normalityClass (1 : G) = {1} := by
   ext x
   constructor
   · rintro ⟨g, rfl⟩
@@ -516,7 +516,7 @@ theorem normalSubgroupDisjointUnionOfClasses (H : Subgroup G) (hn : H.Normal) :
     intro z za zb
     exact neq ((normalityClassRenamed za).symm.trans (normalityClassRenamed zb))
 
-private noncomputable def normalSubgroupClassPartition (H : Subgroup G) (hn : H.Normal) :
+noncomputable def normalSubgroupClassPartition (H : Subgroup G) (hn : H.Normal) :
     (Σ C : internalClasses H, ↥C.val) ≃ H :=
   Equiv.ofBijective
     (fun x => ⟨x.2.val, by

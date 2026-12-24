@@ -1,0 +1,22 @@
+id: ring.hopf.hopf-modules
+kind: statement
+cluster: ring-hopf
+status: draft
+title: The fundamental theorem on Hopf modules
+gist: Every Hopf module is a free module, and its coinvariants are the space of its generators.
+body: |-
+  Let $H$ be a Hopf algebra over a field and $M$ a right Hopf module over $H$. The map
+  $$\alpha:M^{\mathrm{co}}\otimes H\to M,\qquad\alpha(n\otimes h)=nh$$
+  is bijective. It respects the action of $H$ and the maps $\rho$.
+
+  Let $P(m)=\sum m_0S(m_1)$ for $m\in M$. Then $P(m)\in M^{\mathrm{co}}$ for all $m$, and the inverse of $\alpha$ is $m\mapsto\sum P(m_0)\otimes m_1$.
+
+  In particular a basis of the vector space $M^{\mathrm{co}}$ is a basis of $M$ as a module over $H$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-module
+  capability: read
+  reason: Know the two structures and the coinvariants.

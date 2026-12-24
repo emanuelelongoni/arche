@@ -10,6 +10,13 @@ body: |-
   3. If $n \ge 1$ and $x^n = e$ for every $x$ outside $Z(G)$, then $x^n = e$ for every $x \in G$.
 
   The hypothesis $Z(G) \ne G$ cannot be dropped: in the abelian group $\mathbb{Z}$ no element lies outside the centre, so the condition in part 2 holds with nothing to check, and $\mathbb{Z}$ is not periodic. Nor can $Z(G)$ be replaced by an arbitrary proper subgroup ([[grp.cosets.false-periodic-outside-a-proper-subgroup]]).
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PeriodicOutsideCentre.lean
+  declaration: Arche.Lessons.Cosets.Statements.PeriodicOutsideCentre.periodicOutsideCentre
+  scope: Assuming a proper centre, each central z and noncentral y give the commuting factors zy and y⁻¹, both outside
+    the centre, whose product is z. When zy and y have finite order the certificate gives finite order of z and
+    the least-common-multiple bound on its order. It also gives the implications for periodicity and for every positive
+    exponent n.
 source:
   path: lessons/groups/cosets/13-quotient-by-centre.md
   first: 184
@@ -17,3 +24,13 @@ source:
 references:
 - grp.cosets.false-periodic-outside-a-proper-subgroup
 - grp.foundations.torsion
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis is on the elements outside the centre.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions are about orders of elements.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part 2 concludes that the group is periodic.

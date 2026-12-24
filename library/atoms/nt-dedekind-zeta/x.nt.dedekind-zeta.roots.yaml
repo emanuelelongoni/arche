@@ -1,0 +1,29 @@
+id: x.nt.dedekind-zeta.roots
+kind: problem
+cluster: nt-dedekind-zeta
+status: draft
+title: How many roots modulo a prime?
+gist: On the average over all primes an irreducible polynomial has exactly one root.
+body: |-
+  Let $f\in\mathbb Z[x]$ be a monic irreducible polynomial of degree $n\ge1$. For a prime $p$ let $r(p)$ be the number of the roots of $f$ in $\mathbb F_p$.
+
+  (a) Show that $\displaystyle\sum_p\frac{r(p)}{p^s}\Big/\ln\frac1{s-1}\to1$ for $s\to1$, $s>1$. Which prime ideals correspond to the roots?
+
+  (b) Let $n\ge2$. Show that there are infinitely many primes $p$ such that $f$ has no root in $\mathbb F_p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.primes
+  capability: read
+  reason: Know the density of the prime ideals of degree one.
+- atom: nt.dedekind-zeta.split
+  capability: read
+  reason: Know the density of the primes that split completely.
+exercises:
+- atom: nt.dedekind-zeta.primes
+  capability: apply
+cue: hinted
+difficulty:
+- idea

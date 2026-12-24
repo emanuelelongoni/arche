@@ -17,3 +17,13 @@ source:
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.zoo.dn
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example computes conjugates and classes.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Conjugate rotations and reflections with the rule that s inverts r.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: 'Part 3: a conjugate of a power is the power of the conjugate.'

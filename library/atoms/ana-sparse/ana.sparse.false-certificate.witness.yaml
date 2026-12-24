@@ -1,0 +1,33 @@
+id: ana.sparse.false-certificate.witness
+kind: witness
+cluster: ana-sparse
+status: draft
+title: Two equal columns
+gist: If two columns in the support are equal, a part of one entry can be moved to the other at no cost.
+body: |-
+  Let $A=\begin{pmatrix}1&1&0\end{pmatrix}$ and $x=(1,1,0)$. The support is $S=\{1,2\}$. For $w=1$ the products with the columns are $1,1,0$. So they are the signs of $x_1$ and $x_2$ on $S$, and $|0|<1$ outside. But $z=(2,0,0)$ has $Az=2=Ax$ and $\|z\|_1=2=\|x\|_1$.
+
+  *What is true*
+
+  The certificate proves that $2$ is the smallest sum. It also forces every other solution with this sum to be $0$ outside $S$. To exclude those as well, the columns in $S$ must be independent. By (b) of [[ana.sparse.duality]] this is enough. It is also necessary. If the columns in $S$ are dependent, there is $h\ne0$ with $Ah=0$ that is $0$ outside $S$. The certificate $w$ gives
+  $$\sum_{i\in S}\frac{x_i}{|x_i|}h_i=\langle Ah,w\rangle=0.$$
+  For small $t\ne0$ the numbers $x_i+th_i$ with $i\in S$ have the same signs as $x_i$. So $\|x+th\|_1=\|x\|_1+t\sum_{i\in S}\frac{x_i}{|x_i|}h_i=\|x\|_1$, and $A(x+th)=Ax$. In the example $h=(1,-1,0)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.sparse.false-certificate
+requires:
+- atom: ana.sparse.duality
+  capability: apply
+  reason: Compare with the condition on the columns in the support.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Sparse/Refuted.lean
+  declaration: Arche.Lessons.Sparse.Refuted.falseCertificate
+  scope: 'The matrix (1 1 0), x = (1,1,0), w = 1 and z = (2,0,0) with all the values of the text, and the negation
+    of the general claim. Also what is true: a strict certificate proves that the sum is least and forces every
+    other solution with this sum to be zero outside the support, and x is then recovered exactly when the columns
+    on the support are independent.'

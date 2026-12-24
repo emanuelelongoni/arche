@@ -14,3 +14,10 @@ source:
   last: 409
 references:
 - grp.linear.centre-of-gl
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The example computes a centraliser.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The centraliser is taken in the group of invertible matrices.

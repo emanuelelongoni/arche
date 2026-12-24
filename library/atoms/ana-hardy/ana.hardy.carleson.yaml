@@ -1,0 +1,25 @@
+id: ana.hardy.carleson
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Carleson measures
+gist: A measure on the disc is controlled by the norms of all Hardy spaces if each small region at the circle has
+  a mass at most proportional to its size.
+body: |-
+  (Carleson) Let $\mu$ be a finite positive measure on the Borel sets of $D$. For $\zeta\in\mathbb T$ and $0<h\le2$ let $S(\zeta,h)=\{z\in D:|z-\zeta|<h\}$. The following are equivalent.
+
+  (1) There is $C$ with $\mu(S(\zeta,h))\le Ch$ for all $\zeta\in\mathbb T$ and $0<h\le2$.
+
+  (2) For every $p$ with $0<p<\infty$ there is $C_p$ with $\displaystyle\int_D|f|^pd\mu\le C_p\|f\|_p^p$ for all $f\in H^p$.
+
+  (3) For one $p$ with $0<p<\infty$ there is such a number $C_p$.
+
+  In this case $\mu$ is called a *Carleson measure*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the Hardy spaces.

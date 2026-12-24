@@ -1,0 +1,76 @@
+id: top.intersections.self-intersection.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by the directions of the chords
+gist: The direction of the chord is a function on a triangle, and it turns once around each double point.
+body: |-
+  *The idea*
+
+  This extends the argument of Hopf in [[geo.curves.rotation-index.proof]]. The chord from $\gamma(s)$ to $\gamma(t)$ now vanishes at the double points.
+
+  *The argument*
+
+  Let the curve lie on the left of the tangent at $\gamma(0)$. After a motion let $\gamma(0)=0$ and let $\gamma'(0)$ be a positive multiple of $(1,0)$. So the second coordinate of $\gamma$ is never negative. Let $\Delta=\{(s,t):0\le s\le t\le L\}$.
+
+  *Step 1.* The function
+  $$g(s,t)=\frac{\gamma(t)-\gamma(s)}{(t-s)(L-(t-s))},\qquad g(s,s)=\frac{\gamma'(s)}L,\qquad g(0,L)=-\frac{\gamma'(0)}L$$
+  is continuous on $\Delta$. Near the diagonal use $\gamma(t)-\gamma(s)=(t-s)\int_0^1\gamma'(s+u(t-s))\,du$. Near $(0,L)$ use $\gamma(t)-\gamma(s)=-(\gamma(s+L)-\gamma(t))$, where $s+L-t$ is small and not negative.
+
+  *Step 2.* The zeros of $g$ are the pairs $s<t$ in $(0,L)$ with $\gamma(s)=\gamma(t)$. They are finitely many, and the rotation of $g$ along a small circle around such a zero is $\operatorname{sgn}\det(\gamma'(t),\gamma'(s))$. If $\gamma(t)=\gamma(0)=0$ for some $t\in(0,L)$, the second coordinate has a minimum at $t$, so $\gamma'(t)$ is parallel to $\gamma'(0)$. This is excluded. So no zero lies on the border of $\Delta$. The map $(s,t)\mapsto\gamma(t)-\gamma(s)$ has the derivative with the columns $-\gamma'(s)$ and $\gamma'(t)$, whose determinant is $\det(\gamma'(t),\gamma'(s))\ne0$. A positive factor does not change the rotation. So (b) of [[top.intersections.index]] gives the rotation. In particular the zeros are isolated, and they form a compact set.
+
+  *Step 3.* The formula holds. Let $\Phi(a,b)=(abL,bL)$ for $(a,b)\in[0,1]^2$. This map sends the side $b=0$ to the point $(0,0)$ and the rest of the square bijectively to the rest of $\Delta$. In the interior its determinant is $bL^2>0$. So $g\circ\Phi$ has at its zeros the same rotations as $g$: apply (b) of [[top.intersections.index]] to $(\gamma(t)-\gamma(s))\circ\Phi$. By [[top.intersections.rotation-sum]] the rotation of $g\circ\Phi$ along the border of the square is the sum in the statement. The side $b=0$ contributes $0$. The side $a=1$ is the diagonal from $(0,0)$ to $(L,L)$ and contributes $m$. The side $b=1$ leads from $(L,L)$ to $(0,L)$. There $g$ is a positive multiple of $-\gamma(s)$, whose second coordinate is $\le0$, and its direction begins at $(1,0)$ and ends at $(-1,0)$. So the angle goes from $0$ to $-\pi$, and the contribution is $-\frac12$. The side $a=0$ leads from $(0,L)$ to $(0,0)$. There $g$ is a positive multiple of $\gamma(t)$, whose second coordinate is $\ge0$, and its direction goes from $(-1,0)$ to $(1,0)$, so the angle goes from $\pi$ to $0$. The contribution is $-\frac12$ again. So $m-1$ is the sum in the statement.
+
+  *Step 4.* The statement for curves on the right of the tangent holds. Apply the third step to the reflected curve $\bar\gamma$. Its rotation index is $-m$, and all determinants change their signs. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.self-intersection
+requires:
+- atom: top.intersections.rotation-sum
+  capability: apply
+  reason: Express the rotation along the border by the zeros.
+- atom: top.intersections.index
+  capability: apply
+  reason: Read off the rotation around a zero from the derivative.
+relations:
+- relation: generalises
+  target: geo.curves.rotation-index.proof
+  reason: That proof treats the case without double points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $g(s,t)=\frac{\gamma(t)-\gamma(s)}{(t-s)(L-(t-s))},\qquad g(s,s)=\frac{\gamma'(s)}L,\qquad
+    g(0,L)=-\frac{\gamma'(0)}L$.
+  title: The chords
+- id: s2
+  output: The zeros of $g$ are the pairs $s<t$ in $(0,L)$ with $\gamma(s)=\gamma(t)$.
+  title: The double points
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The border
+  after:
+  - s1
+- id: s4
+  output: The statement for curves on the right of the tangent holds.
+  title: The other side
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorFields/SelfIntersection.lean
+  declaration: Arche.Lessons.VectorFields.SelfIntersection.selfIntersection
+  scope: 'For every L > 0 and every closed regular curve of class C¹ with transversal double points: the finiteness
+    of the double points, the formula with 1 for a curve on the left of its tangent and with -1 on the right, that
+    the rotation index is an integer, and that each point with the smallest second coordinate, which exists, has
+    one of the two properties. The steps are those of the prose, with the function g on the triangle, the map Φ
+    from the square and the four sides; g is taken from the certificate of the theorem on simple closed curves,
+    up to the factor L, and instead of moving the curve the chord is multiplied by the conjugate of γ''(0). The
+    remark that the sign of a double point depends on the starting point is not formalised.'

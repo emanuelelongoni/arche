@@ -50,3 +50,13 @@ steps:
   title: Three cases
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Complexity/MillerRabin.lean
+  declaration: Arche.Lessons.Complexity.MillerRabin.millerRabin
+  scope: 'For odd n ≥ 3 with n-1 = 2^s m and m odd, one theorem gives all parts with the atom''s definition of a
+    witness: none for a prime, at least 3/4 (n-1) witnesses in 1, …, n-1 for a composite n, and a proportion of
+    at most 4^(-k) of the k-tuples without a witness, which is the probability for independent uniform choices.
+    The proof follows the four steps: the last power different from 1, the subgroup B, its size by cyclic groups
+    of units and the Chinese remainder theorem, and the cases r ≥ 3, r = 2, r = 1 with n = 9 apart (steps 2 and
+    3 are in MillerRabinSubgroup.lean). That units modulo an odd prime power form a cyclic group is taken from Mathlib,
+    as the prose cites it.'

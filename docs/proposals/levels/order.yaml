@@ -749,13 +749,14 @@ larger-specimens/what-plane-with-seven-points:
   presentations/what-largest-group-obeys-given: grp.zoo.psl2-f7-fano-model uses grp.free.von-dyck, and 1 more
   quotient-group/testing-normality: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.normal-union-of-classes
 dimension/what-equal-dimension-buy:
-  dimension/how-one-basis-exchanged-for: grp.linear.rank-nullity uses grp.series.finite-bases-have-the-same-cardinality, and 1 more
+  dimension/how-one-basis-exchanged-for: grp.linear.rank-nullity uses grp.series.finite-bases-have-the-same-cardinality, and 2 more
 dual/which-basis-measures-basis:
   basis/what-may-map-on-basis: cat.bidual.invertible uses lin.maps.agreement, and 1 more
 dual/why-only-second-dual-come:
   dual/which-basis-measures-basis: cat.bidual.natural uses cat.bidual.finite, and 1 more
 dual/what-subspace-become-among-measurements:
   basis/what-if-scalars-cannot-divided: mod.free.dual uses mod.free.coordinates
+  dimension/how-one-basis-exchanged-for: lin.further.annihilators uses lin.dimension.grassmann
 rank/why-row-rank-column-rank:
   dimension/what-equal-dimension-buy: lin.rank.normal-form uses grp.linear.range-basis-from-kernel
 rank/how-rank-behave-under-sums:
@@ -788,8 +789,13 @@ canonical/which-operators-have-square-roots:
 several/what-commuting-operators-share:
   spectral/what-adjoint-operator: lin.spectral.commuting uses lin.spectral.self-adjoint-real, and 1 more
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
+several/how-large-can-commuting-family:
+  adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
+  rank/how-rank-seen-without-choosing: lin.further.commuting-bound uses lin.rank.extension-field
+  several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
-  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels
+  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels, and 1 more
 exponential/what-powers-matrix-long-run:
   canonical/how-factors-polynomial-split-space: ana.ode.stability uses lin.operator.jordan-chevalley
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
@@ -836,7 +842,7 @@ quadratic/what-signs-real-form-mean:
 quadratic/what-forms-over-finite-field:
   quadratic/how-form-made-diagonal: lin.forms.finite-classification uses lin.forms.orthogonal-split, and 1 more
 witt/when-may-part-cancelled:
-  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 3 more
+  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 5 more
 symplectic/why-there-only-even-dimensions:
   quadratic/how-form-made-diagonal: lin.forms.alternating uses lin.forms.orthogonal-split
 symplectic/what-symplectic-matrices-preserve:
@@ -854,8 +860,13 @@ grassmann/what-product-vectors-remember:
 grassmann/how-many-lines-meet-four:
   grassmann/what-product-vectors-remember: geo.classical-varieties.four-lines uses geo.varieties.grassmannian
 tensor-symmetry/what-permutations-factors-see:
-  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke
+  characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
+  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
+  invariant/when-there-basis-eigenvectors: lin.multilinear.schur-dimension uses lin.charpoly.triangular
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
+  symmetric-reps/how-their-characters-computed: lin.multilinear.schur-dimension uses grp.symmetric.frobenius
+  symmetric-reps/where-irreducible-ones-live: lin.multilinear.schur-dimension uses grp.symmetric.classification
+  tableaux/how-many-tableaux-there: lin.multilinear.schur-dimension uses comb.tableaux.jacobi-trudi
 inequalities/what-certifies-there-none:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 inequalities/what-best-value-linear-function:
@@ -872,6 +883,8 @@ numerics/how-errors-enlarged:
   svd/which-axes-map-prefer: ana.approx.condition uses lin.svd.existence
 numerics/how-can-eigenvalues-found-at:
   exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
+  invariant/when-there-basis-eigenvectors: lin.further.qr uses lin.operator.diagonalisable
+  nearest/how-shadow-vector-computed: lin.further.qr uses lin.spectral.orthonormal-basis
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
@@ -913,6 +926,9 @@ gaussian/which-quadratic-rings-allow-division:
   first-rings/what-can-said-from-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
 spectrum/which-functions-vanish-everywhere:
   spectrum/what-seen-at-prime: ring.nilradical.jacobson uses ring.spec.maximal, and 2 more
+spectrum/what-open-sets-mean:
+  spectrum/what-seen-at-prime: ring.primary.spectrum-topology uses ring.spec.maximal
+  spectrum/which-functions-vanish-everywhere: ring.primary.spectrum-topology uses ring.spec.radical
 spectrum/how-prime-ideals-treat-products:
   spectrum/what-seen-at-prime: ring.nilradical.divisors uses ring.spec.separation, and 1 more
 local/what-fraction:
@@ -929,7 +945,7 @@ noetherian/what-if-ideals-cannot-descend:
   noetherian/what-maximal-ideals-artinian-ring: ring.artinian.field uses ring.artinian.partition, and 3 more
 noetherian/what-replaces-prime-factorisation-for:
   local/which-properties-can-checked-at: ring.depth.associated uses ring.comm.fractions-exact
-  noetherian/what-finite-generation-give: ring.depth.associated uses ring.comm.noetherian-modules
+  noetherian/what-finite-generation-give: ring.depth.associated uses ring.comm.noetherian-modules, and 1 more
 noetherian/how-chain-conditions-pass-between:
   noetherian/what-finite-generation-give: ring.chains.field uses ring.chains.finite-ideals, and 2 more
 integral/what-integral-element:
@@ -1001,8 +1017,13 @@ depth/what-resolution-say-about-ring:
   local/when-generators-at-one-point: ring.depth.minimal uses ring.comm.nakayama, and 1 more
   syzygies/how-long-must-resolution: ring.depth.minimal uses mod.homological.dimension, and 2 more
 depth/when-ring-have-duality-with:
+  choice/how-many-forms-choice-appear: ring.primary.injective-hull uses grp.order.zorn
+  completion/what-completion: ring.primary.matlis uses ring.comm.artin-rees
+  exact/what-chasing-diagram-really-prove: ring.primary.matlis uses mod.exact.five
   exact/what-exact-sequence-say: ring.depth.gorenstein uses mod.exact.hom
-  exact/which-modules-lose-nothing: ring.depth.gorenstein uses mod.exact.baer
+  exact/which-modules-lose-nothing: ring.depth.gorenstein uses mod.exact.baer, and 1 more
+  local/when-generators-at-one-point: ring.primary.matlis uses ring.comm.nakayama
+  noetherian/what-finite-generation-give: ring.primary.matlis uses ring.comm.noetherian-modules
   noetherian/what-replaces-prime-factorisation-for: ring.depth.gorenstein uses ring.depth.associated
 dedekind/which-rings-have-this-property:
   completion/what-completion: ring.comm.valuation uses ring.comm.krull-intersection
@@ -1032,6 +1053,10 @@ k0/when-vector-bundle-module:
   bundles/where-all-bundles-come-from: top.bundles.swan uses top.bundles.complement
   implicit/what-invertible-derivative-give: top.bundles.projections uses ana.contract.perturbation
   k0/which-projective-modules-not-free: top.bundles.swan uses mod.exact.projective
+k0/what-measures-failure-to-be-free:
+  dedekind/which-rings-have-this-property: ring.projective.dedekind uses ring.valuations.dedekind
+  k0/which-projective-modules-not-free: ring.projective.dedekind uses mod.exact.projective, and 1 more
+  pid-modules/what-modules-over-principal-ideal: ring.projective.polynomial-rings uses mod.pid.torsion-free
 groebner/when-set-generators-good-enough:
   groebner/what-division-by-several-polynomials: ring.groebner.algorithm uses ring.groebner.basis, and 2 more
 groebner/how-unknowns-eliminated:
@@ -1068,6 +1093,10 @@ semisimple/when-group-algebra-fall-apart:
 radical/what-jacobson-radical:
   semisimple/what-schur-s-lemma-say: ring.noncomm.radical-algebra uses ring.noncomm.semisimple
   spectrum/which-functions-vanish-everywhere: ring.jacobson.units uses ring.maximal.above
+ore/when-every-element-fraction:
+  choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
+  complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
+  semisimple/what-schur-s-lemma-say: ring.ore.goldie uses ring.noncomm.semisimple
 adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
@@ -1096,6 +1125,7 @@ constructible/what-can-one-tool-alone:
 separable/what-derivative-detect:
   first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
 separable/what-replaces-symmetry-when-there:
+  adjoin/what-one-algebraic-number-generate: fld.inseparable.derivations uses fld.choices.powers
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
   galois/what-group-automorphisms-fix: ring.differentials.separable uses fld.galois.equivalent
   separable/what-derivative-detect: ring.differentials.separable uses ring.multiple.irreducible
@@ -1142,6 +1172,11 @@ radicals/which-equations-prime-degree-can:
   orbit-counting/classes-in-a-normal-subgroup: fld.inverse-galois.affine-group uses grp.actions.normal-subgroup-orbits-equal-size
   radicals/why-fifth-degree-fail: fld.inverse-galois.prime-degree uses fld.galois.radicals
   solvable/which-groups-built-from-abelian: fld.inverse-galois.affine-group uses grp.solvable.closure-properties
+radicals/what-roots-do-round-loop:
+  coverings/what-can-lifted: fld.parameter.loops uses top.coverings.homotopy-lifting, and 1 more
+  implicit/what-invertible-derivative-give: fld.parameter.loops uses ana.contract.implicit-function
+  polynomials/when-two-polynomials-share-root: fld.parameter.loops uses ring.roots.discriminant
+  radicals/why-fifth-degree-fail: fld.parameter.abel-ruffini uses fld.galois.quintic
 kummer/which-extensions-made-nth-roots:
   galois/what-group-automorphisms-fix: fld.galois.artin-schreier uses fld.galois.equivalent, and 2 more
   infinite-galois/what-profinite-group: fld.infinite-galois.artin-schreier uses fld.infinite-galois.duality, and 1 more
@@ -1154,17 +1189,10 @@ kummer/what-can-said-about-element:
 kummer/which-fields-made-roots-unity:
   polynomials/what-content-polynomial-carry: fld.galois.cyclotomic uses ring.content.gauss, and 1 more
 inverse-galois/which-groups-come-easily:
-  coset-actions/kernel: fld.inverse-galois.symmetric uses grp.permutations.cayley
-  cyclic/units-prime: fld.galois.abelian-inverse uses grp.foundations.units-mod-prime-cyclic
-  fg-abelian/why-every-finite-abelian-group: fld.galois.abelian-inverse uses grp.abelian.finite-structure
-  finite-fields/which-contains-which: fld.inverse-galois.symmetric uses fld.finite.fixed-field
-  galois/what-group-automorphisms-fix: fld.inverse-galois.noether uses fld.galois.equivalent, and 1 more
+  galois/what-group-automorphisms-fix: fld.inverse-galois.noether uses fld.galois.equivalent, and 2 more
   galois/why-nothing-lost-either-direction: fld.galois.abelian-inverse uses fld.galois.normal-subgroups, and 1 more
-  group-of-equation/how-can-group-found-without: fld.inverse-galois.symmetric uses fld.inverse-galois.discriminant
-  kummer/which-fields-made-roots-unity: fld.galois.abelian-inverse uses fld.galois.cyclotomic
-  primes-first/which-classes-contain-infinitely-many: fld.galois.abelian-inverse uses nt.primes.one-mod-n
-  separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive
-  split-ring/many-ideals: fld.inverse-galois.symmetric uses ring.crt.family
+  riemann-surfaces/what-counting-branch-points-give: fld.parameter.complex-groups uses geo.riemann-surfaces.monodromy, and 1 more
+  separable/when-one-element-enough-generate: fld.inverse-galois.symmetric uses fld.finite.quoted-primitive, and 2 more
 finite-fields/why-there-one-field-for:
   adjoin/how-degrees-multiply: fld.finite.prime-base uses fld.tower.count
   first-rings/what-characteristic: ring.multiple.field-size uses ring.characteristic.divisibility
@@ -1205,6 +1233,8 @@ transcendence/what-derivations-see:
   adjoin/how-degrees-multiply: fld.transcendental.derivations uses fld.tower.degree
   adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
+transcendence/which-integrals-have-no-formula:
+  galois/what-group-automorphisms-fix: fld.liouville.theorem uses fld.galois.equivalent
 ordered/what-prevents-order:
   choice/how-many-forms-choice-appear: logic.real.orders uses grp.order.zorn
 ordered/what-special-about-real-numbers:
@@ -1222,14 +1252,15 @@ ordered/when-function-never-negative-sum:
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
   ordered/what-special-about-real-numbers: logic.real.positivstellensatz uses logic.real.closure, and 1 more
 brauer/how-they-form-group:
-  annihilate/why-operator-satisfy-own-polynomial: ring.simple-algebras.norm uses lin.charpoly.cayley-hamilton
-  brauer/what-central-simple-algebra: ring.simple-algebras.brauer uses ring.noncomm.central-tensor, and 2 more
+  brauer/how-one-built-from-cyclic: fld.descent.brauer-cohomology uses ring.simple-algebras.crossed, and 2 more
+  brauer/what-central-simple-algebra: fld.descent.brauer-cohomology uses ring.simple-algebras.splitting, and 4 more
 brauer/how-one-built-from-cyclic:
-  brauer/how-they-form-group: ring.simple-algebras.crossed uses ring.simple-algebras.brauer
   brauer/what-central-simple-algebra: ring.simple-algebras.crossed uses ring.noncomm.skolem-noether, and 1 more
 descent/what-form-object-look-like:
   brauer/how-one-built-from-cyclic: ring.simple-algebras.conic uses geo.quaternions.general
+  galois/what-group-automorphisms-fix: fld.descent.vector-spaces uses fld.galois.artin
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck
+  tensors/what-tensor: fld.descent.vector-spaces uses lin.multilinear.tensor-basis
 exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:
@@ -1733,6 +1764,7 @@ projective/what-pappus-desargues-know-about:
   gl/how-group-act-on-lines: geo.projective.quadrilateral uses grp.linear.projective-frames
   projective/what-point-at-infinity: geo.projective.moulton uses geo.projective.completion
 projective/when-plane-made-only-points:
+  affine/numbers-from-parallels: geo.coordinates.theorem uses geo.coordinates.rigid
   projective/what-pappus-desargues-know-about: geo.projective.moulton uses geo.plane.desargues
   projective/what-point-at-infinity: comb.designs.latin uses geo.projective.completion, and 2 more
   sums-squares/when-prime-sum-two-squares: geo.projective.bruck-ryser uses nt.squares.which
@@ -1777,7 +1809,10 @@ riemannian/what-curvature-say-about-whole:
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
 riemannian/what-can-heard-shape:
+  distributions/what-weak-derivative-worth: geo.drums.transplant uses ana.sobolev.weak
+  distributions/when-weak-solution-exist: geo.drums.tones uses ana.sobolev.dirichlet
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
+  fourier-transform/how-function-recovered-from-transform: geo.drums.weyl uses ana.transform.plancherel
 hyperbolic/what-hyperbolic-plane-look-like:
   circles/which-maps-sphere-these: geo.hyperbolic.geodesics uses geo.projective.mobius-circles
 hyperbolic/what-angles-determine:
@@ -1790,15 +1825,8 @@ hyperbolic/what-motions:
   hyperbolic/what-hyperbolic-plane-look-like: geo.hyperbolic.classification uses geo.hyperbolic.geodesics
 hyperbolic/which-triangles-tile-which-surface:
   cycles/what-generates-symmetric-group: grp.free.polyhedral-presentations uses grp.permutations.generators-of-sn, and 1 more
-  euler/why-count-not-depend-on: top.surfaces.symmetries uses comb.graphs.genus
-  fibres/equal-cosets: grp.free.polyhedral-presentations uses grp.cosets.coset-equality
-  homs/out-of-cyclic: grp.free.triangle-presentation-symmetry uses grp.homs.determined-on-generators
-  larger-specimens/what-tetrahedron-show: grp.free.polyhedral-presentations uses grp.zoo.a4-generators-and-presentation
-  no-simple-order/order-sixty: grp.free.polyhedral-presentations uses grp.zoo.a5-normal-subgroups
-  presentations/how-familiar-group-recognised-from: grp.free.polyhedral-presentations uses grp.free.dihedral-presentation
+  inside-surface/what-not-change-when-surface: geo.tilings.spherical uses geo.surfaces.girard, and 1 more
   presentations/what-largest-group-obeys-given: grp.free.polyhedral-presentations uses grp.free.presentation-recognition, and 1 more
-  presentations/when-table-cosets-come-end: grp.free.polyhedral-presentations uses grp.free.coset-count-bound
-  subgroups/generate: grp.free.triangle-presentation-symmetry uses grp.foundations.check-on-generators
 helly/when-can-wall-put-between:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 lattice-points/what-good-basis-lattice:
@@ -1828,9 +1856,10 @@ cut-and-paste/when-frame-stand-still:
   rank/why-row-rank-column-rank: geo.rigidity.maxwell uses lin.rank.row-is-column
 cut-and-paste/can-closed-surface-move:
   cut-and-paste/when-frame-stand-still: geo.rigidity.convex uses geo.rigidity.maxwell
-  euler/why-count-not-depend-on: geo.rigidity.convex uses geo.polytopes.euler
+  euler/why-count-not-depend-on: geo.cauchy.rigidity uses geo.polytopes.euler, and 1 more
   implicit/what-invertible-derivative-give: geo.rigidity.convex uses ana.contract.implicit-function
-  polytopes/what-face: geo.rigidity.convex uses geo.polytopes.faces
+  polytopes/what-face: geo.cauchy.rigidity uses geo.polytopes.faces, and 1 more
+  polytopes/which-counts-possible: geo.cauchy.rigidity uses geo.polytopes.balinski
 isoperimetric/why-circle:
   fourier-series/what-smoothness-coefficients: ana.fourier.isoperimetric uses ana.fourier.smooth, and 1 more
   fourier-series/why-coefficients-determine-function: ana.fourier.isoperimetric uses ana.fourier.parseval, and 1 more
@@ -1871,10 +1900,7 @@ varieties-dict/which-classical-curves-surfaces-should:
 bezout/what-many-common-points-force:
   bezout/how-one-count-meeting-point: geo.plane-curves.inflection uses geo.plane-curves.bezout, and 2 more
 bezout/what-curve-look-like-at:
-  completion/what-completion: ring.completion.node uses ring.completion.exact
   completion/when-factorisation-lift: ring.completion.node uses ring.completion.hensel, and 1 more
-  polynomials/what-content-polynomial-carry: ring.completion.node uses ring.content.ufd
-  polynomials/why-unique-factorisation-pass-polynomials: ring.completion.node uses ring.content.inheritance
 cubic-group/why-addition-associative:
   bezout/how-one-count-meeting-point: geo.plane-curves.nine-points uses geo.plane-curves.bezout
   bezout/what-many-common-points-force: geo.plane-curves.nine-points uses geo.plane-curves.noether
@@ -1892,6 +1918,17 @@ riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
   coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion, and 1 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
+riemann-surfaces/what-corrects-count:
+  residues/what-happens-near-hole: geo.riemann-roch.principal-parts uses ana.complex.residue
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.theorem uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.principal-parts uses geo.riemann-surfaces.residues, and 2 more
+riemann-surfaces/which-points-are-zeros-and-poles:
+  holomorphic/how-rigid-such-function: geo.riemann-roch.jacobian uses ana.complex.open-mapping
+  implicit/what-invertible-derivative-give: geo.riemann-roch.jacobian uses ana.contract.inverse-function
+  residues/what-happens-near-hole: geo.riemann-roch.abel uses ana.complex.residue
+  riemann-surfaces/what-corrects-count: geo.riemann-roch.jacobian uses geo.riemann-roch.theorem
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.abel uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.abel uses geo.riemann-surfaces.degree, and 1 more
 schemes/what-affine-scheme:
   sheaves/what-sheaf: geo.schemes.closed-immersions uses top.sheaves.stalks, and 1 more
 schemes/what-scheme-known-by:
@@ -2568,7 +2605,8 @@ minors/what-minor:
   graphs-first/what-makes-graph-tree: comb.minors.ears uses comb.graphs.tree
   planar/which-only-obstacles: comb.minors.hadwiger-four uses comb.minors.three-connected
 minors/how-much-graph-like-tree:
-  graphs-first/what-makes-graph-tree: comb.minors.brambles uses comb.graphs.tree
+  minors/what-minor: comb.wqo.obstructions uses comb.minors.minor, and 1 more
+  strength/which-orders-have-no-infinite: comb.wqo.obstructions uses logic.termination.well-quasi-order, and 1 more
 planar/what-euler-s-formula-forbid:
   cycles/what-sign: comb.graphs.genus uses grp.permutations.cycle-as-transpositions
   fixed-hex/what-closed-curve-plane: top.second-proofs.wells uses top.second-proofs.even
@@ -2576,9 +2614,6 @@ planar/which-only-obstacles:
   planar/what-euler-s-formula-forbid: comb.minors.kuratowski uses comb.graphs.k5, and 1 more
 spectra/what-powers-matrix-count:
   perturb/how-extremal-principle-find-eigenvalue: comb.spectra.hoffman uses lin.spectral.courant-fischer, and 1 more
-spectra/how-well-graph-connected:
-  perturb/how-extremal-principle-find-eigenvalue: comb.spectra.cheeger uses lin.spectral.courant-fischer
-  spectral/why-has-symmetric-matrix-orthonormal: comb.spectra.mixing uses lin.spectral.real-spectral
 spectra/what-electricity-know-about-spanning:
   graphs-first/what-makes-graph-tree: comb.graphs.matrix-tree uses comb.graphs.tree
   spectra/how-well-graph-connected: comb.spectra.rayleigh uses comb.spectra.laplace, and 1 more

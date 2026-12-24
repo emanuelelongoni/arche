@@ -40,9 +40,8 @@ Degrees, roots and what a drawing can reach.
 1. **What does the derivative detect?** 7 atoms.
    - *Needs, traced:* [What is the characteristic?](rings.md#first-rings)
 2. **When is one element enough to generate an extension?** 2 atoms.
-3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [What does a group of automorphisms fix?](#galois) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable)
-   - *Missing, statement:* Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted Lie subalgebras of derivations. The tangent's question. The library has derivations of fields and no correspondence.
+3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 6 atoms.
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [What does Kähler's differential measure?](rings.md#dimension-ring) · [What does a group of automorphisms fix?](#galois) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable)
 
 ## Fields and groups
 
@@ -56,10 +55,9 @@ Reversal: small group, large field.
 2. **Why is nothing lost in either direction?** 7 atoms.
    - *Needs, traced:* [What do all eighth roots of unity look like at once?](#galois)
 3. **What do all eighth roots of unity look like at once?** 6 atoms.
-4. **What is common to all such reversals?** *(bridge)* 10 atoms.
+4. **What is common to all such reversals?** *(bridge)* 11 atoms.
    - *Needs, traced:* [What does any relation between two sets give?](categories.md#adjoint-order) · [What does every closed family of sets share?](logic.md#order-laws)
    - Joins: [What does an adjunction look like when there is at most one arrow each way?](categories.md#adjoint-order) · [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
-   - *Missing, proof:* The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on which the group acts (Grothendieck's form). The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof.
 
 <a id="group-of-equation"></a>
 
@@ -83,9 +81,8 @@ Reversal: small group, large field.
    - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What does the cubic show?](#group-of-equation)
 4. **Which equations of prime degree can be solved?** *(tangent)* 2 atoms.
    - *Needs, traced:* [How does turning a word round prove Cauchy's theorem?](groups.md#fixed-points) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [What becomes of a conjugacy class that lies in a normal subgroup?](groups.md#orbit-counting) · [Why does the fifth degree fail?](#radicals) · [Which groups are built from abelian layers?](groups.md#solvable)
-5. **What do the roots do when the coefficients go round a loop?** 0 atoms.
-   - *Missing, refuted-claim:* There is a formula for the roots of a quintic using radicals and also continuous single-valued functions. Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New and independent of fields.
-   - *Missing, proof:* Abel–Ruffini by the monodromy of the coefficients (Arnold). See the line before; joins fields to coverings.
+5. **What do the roots do when the coefficients go round a loop?** 4 atoms.
+   - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does an invertible derivative give?](analysis.md#implicit) · [When do two polynomials share a root?](rings.md#polynomials) · [Why does the fifth degree fail?](#radicals)
 
 <a id="kummer"></a>
 
@@ -95,18 +92,15 @@ Reversal: small group, large field.
    - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What is a profinite group?](#infinite-galois) · [Why is a topology needed?](#infinite-galois) · [What can be said about an element of norm one?](#kummer)
 2. **What can be said about an element of norm one?** 3 atoms.
    - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [What does dividing out the kernel leave?](groups.md#homs) · [Why is a topology needed?](#infinite-galois)
-3. **Which fields are made of roots of unity?** 5 atoms.
+3. **Which fields are made of roots of unity?** 6 atoms.
    - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials)
-   - *Missing, proof:* The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised). nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are proved; the last steps are missing.
 
 <a id="inverse-galois"></a>
 
 ### Which finite groups are Galois groups over $\mathbb{Q}$?
 
-1. **Which groups come easily?** 4 atoms.
-   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Why is every finite abelian group a sum of cyclic groups?](groups.md#fg-abelian) · [Which contains which?](#finite-fields) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [Which fields are made of roots of unity?](#kummer) · [Which classes contain infinitely many?](numbers.md#primes-first) · [When is one element enough to generate an extension?](#separable) · [What do many coprime ideals give?](rings.md#split-ring)
-   - *Missing, statement:* Hilbert's irreducibility theorem over $\mathbb{Q}$. The atlas's question "how can a parameter be given a value without losing the group?" has no atom.
-   - *Missing, statement:* Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over $\mathbb{C}(t)$. Uses the coverings of the topology tree.
+1. **Which groups come easily?** 7 atoms.
+   - *Needs, traced:* [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [What does counting branch points give?](geometry.md#riemann-surfaces) · [When is one element enough to generate an extension?](#separable)
 
 ## Finite fields and infinite extensions
 
@@ -152,9 +146,8 @@ Free parameters, orders, valuations.
    - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the content of a polynomial carry?](rings.md#polynomials)
 4. **What do derivations see?** 2 atoms.
    - *Needs, traced:* [How do degrees multiply?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [What is algebraic independence?](#transcendence)
-5. **Which integrals have no formula?** *(tangent)* 0 atoms.
-   - *Missing, statement:* Liouville's theorem on elementary antiderivatives. The question of an atlas inquiry; no atom.
-   - *Missing, example:* $e^{-x^2}$ has no elementary antiderivative. The first use.
+5. **Which integrals have no formula?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [What does a group of automorphisms fix?](#galois)
 
 <a id="ordered"></a>
 
@@ -176,19 +169,15 @@ Objects that become matrices over a larger field.
 ### Which division rings have a given centre?
 
 1. **What is a central simple algebra?** 6 atoms.
-2. **How do they form a group?** 3 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What is a central simple algebra?](#brauer)
-   - *Missing, statement:* The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure. The library has crossed products and cocycles in different trees; this statement joins them.
-   - *Missing, statement:* The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$. Uses unramified extensions, now in the library.
+2. **How do they form a group?** 5 atoms.
+   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What is a central simple algebra?](#brauer)
 3. **How is one built from a cyclic extension?** 3 atoms.
-   - *Needs, traced:* [How do they form a group?](#brauer) · [What is a central simple algebra?](#brauer)
+   - *Needs, traced:* [What is a central simple algebra?](#brauer)
 4. **Which are there over the real numbers?** 2 atoms.
 
 <a id="descent"></a>
 
 ### Which objects become the same over a larger field?
 
-1. **What does a form of an object look like?** 2 atoms.
-   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [How does one recognise a category of algebras?](categories.md#monads)
-   - *Missing, statement:* Galois descent for vector spaces: semilinear actions and forms correspond. The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side of it.
-   - *Missing, statement:* Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms. The general statement behind quaternions, conics and quadratic forms.
+1. **What does a form of an object look like?** 4 atoms.
+   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What does a group of automorphisms fix?](#galois) · [How does one recognise a category of algebras?](categories.md#monads) · [What is a tensor?](linear.md#tensors)

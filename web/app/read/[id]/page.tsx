@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GatheredAtoms } from "../../../components/Gathered";
+import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
 import { Header } from "../../../components/Mark";
-import { MemberLink } from "../../../components/Members";
+import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
 import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
-import { inline, plainText } from "../../../lib/render";
+import { inline, md, plainText } from "../../../lib/render";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -60,6 +61,12 @@ export default async function Read({ params }: Props) {
         <header className="page__head">
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
         </header>
+        {plan && (
+          <div className="prose">
+            <Html html={md(plan.opening)} />
+            <Html html={md(plan.answer)} />
+          </div>
+        )}
         {plan && <GatheredAtoms dev={plan} />}
         {reading && <Reading blocks={reading.blocks} id={id} />}
         {next && (
@@ -84,7 +91,17 @@ export default async function Read({ params }: Props) {
                 </ul>
               </>
             )}
-            {!next.spine.length && !next.side.length && <h2>This path ends here for now</h2>}
+            {next.leads.length > 0 && (
+              <>
+                <h2>In other inquiries</h2>
+                <ul className="rows">
+                  {next.leads.map((l) => (
+                    <TieRow key={`${l.to.name}.${l.end.handle}`} to={l.to} m={l.end} why={l.reason} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {!next.spine.length && !next.side.length && !next.leads.length && <h2>This path ends here for now</h2>}
           </nav>
         )}
         <footer className="colophon">

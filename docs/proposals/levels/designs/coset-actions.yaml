@@ -1,0 +1,178 @@
+title: Coset actions
+question: What does a group look like through its action on the cosets of a subgroup?
+answer: >-
+  Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitive: every transitive action is the
+  action on the cosets of a point stabiliser. Two subgroups give the same action exactly when they are conjugate. So to
+  know the ways in which $G$ can act is to know its subgroups up to conjugacy.
+belongs: >-
+  A reading belongs if its subject is the action of $G$ on $G/H$ itself: which actions arise so, when two are the same,
+  what the action hides, and what maps lead out of it. What follows from the size of $G/H$ belongs to the index. Other
+  actions, such as conjugation, are used here only as examples.
+readings:
+  - id: every-transitive-action
+    question: Is every transitive action an action on cosets?
+    role: spine
+    exists: dev.grp.actions.coset-action.every-transitive-action
+    answer: >-
+      Yes. The bijection $gG_x \mapsto g \cdot x$ respects the action, so a transitive action is known completely as soon
+      as one stabiliser is known.
+    opening: >-
+      The rotations of a cube move its faces, its corners and its four long diagonals. From which subgroup can each of
+      the three pictures be recovered?
+    able:
+      - check that left multiplication on left cosets is well defined, and show where it breaks on right cosets
+      - find the stabiliser of the coset $aH$
+      - describe a given transitive action by a subgroup, starting from any point
+    needs:
+      fibres/orbit-map: The bijection between cosets and points of an orbit is proved there. Here it is shown to respect the action.
+    atoms: [grp.actions.coset-action, grp.actions.left-coset-action-transitive, grp.actions.transitive-is-coset-action, grp.actions.right-cosets-need-the-inverse]
+    shows:
+      terms: [grp.actions.equivariant-map]
+      proofs: [grp.actions.coset-action.proof-well-defined-then-axioms, grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant]
+      examples: [grp.actions.eg-cube-and-its-coset-spaces, grp.actions.eg-lines-in-the-plane]
+    leaves:
+      grp.actions.transitive-orbit-stabiliser: The count for a single orbit, an exercise.
+      grp.actions.right-coset-action-transport: The careful form of the remark on right cosets.
+      grp.pointed.orbit: The same theorem with the point marked.
+      grp.pointed.realise: Every subgroup is a stabiliser. Said in one line.
+    leads:
+      coset-actions/kernel: Each coset has its stabiliser. Which elements leave all cosets where they are?
+      coverings/how-coverings-match-subgroups: A connected covering is the same thing for a space, and loops do the acting.
+
+  - id: kernel
+    question: What does the action on cosets forget?
+    role: spine
+    exists: dev.grp.actions.coset-spaces.kernel-is-the-core
+    answer: >-
+      The elements that lie in every conjugate of $H$. They form the core, the largest normal subgroup of $G$ inside $H$.
+      When $H$ is trivial nothing is forgotten, which is Cayley's theorem. When $H$ is normal, all of $H$ is.
+    opening: >-
+      $S_4$ acts on the three ways of splitting four things into two pairs. Four of its elements move nothing. Which
+      four, and how could one have known from the stabiliser of a single splitting?
+    able:
+      - compute the kernel of a transitive action from one stabiliser
+      - prove Cayley's theorem, and place it between the two extreme cases
+      - turn a faithful transitive action on $n$ points into a subgroup of index $n$ with trivial core, and back
+    needs:
+      coset-actions/every-transitive-action: The stabiliser of $aH$ is $aHa^{-1}$.
+      quotient-group/cosets-form-a-group: The group modulo the kernel acts, and nothing in it but the identity acts trivially.
+    helps:
+      homs/dividing-out-the-kernel: It says what $G$ modulo the core is.
+    atoms: [grp.actions.kernel-is-intersection-of-stabilisers, grp.actions.kernel-of-left-coset-action, grp.cosets.core,
+      grp.permutations.cayley, grp.actions.faithful-transitive-iff-trivial-core, grp.actions.quotient-acts-faithfully]
+    shows:
+      proofs: [grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions, grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside,
+        grp.permutations.cayley.proof-left-multiplication]
+      examples: [grp.actions.eg-s4-on-cosets-of-d4]
+      refutes: [grp.actions.false-kernel-of-coset-action-is-h, grp.actions.false-kernel-is-some-stabiliser]
+    leaves:
+      grp.actions.kernel-of-transitive-action: The same theorem for a transitive action that is not written as cosets.
+    leads:
+      index/small-index: The image lies in a group of order $n!$, and arithmetic begins.
+
+  - id: conjugate-subgroups
+    question: When do two subgroups give the same action?
+    role: spine
+    exists: dev.grp.actions.coset-spaces.conjugate-subgroups
+    answer: >-
+      Exactly when they are conjugate. Moving to another point of an orbit conjugates the stabiliser, and that is the
+      only freedom there is.
+    opening: >-
+      $S_3$ has three subgroups of order two. Let it act on the cosets of each. Are these three actions or one?
+    able:
+      - list the transitive actions of a small group from its subgroups
+      - decide whether two transitive actions are the same after renaming the points
+      - explain why isomorphic subgroups can give different actions
+    needs:
+      coset-actions/every-transitive-action: Each action is replaced by the cosets of a stabiliser.
+    atoms: [grp.actions.stabilisers-conjugate, grp.actions.stabilisers-under-equivariant-maps, grp.actions.coset-actions-isomorphic-iff-conjugate,
+      grp.actions.conjugation-on-subgroups, grp.actions.number-of-conjugates]
+    shows:
+      proofs: [grp.actions.stabilisers-conjugate.proof-move-the-condition, grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]
+      examples: [grp.actions.eg-transitive-actions-of-s3]
+      refutes: [grp.actions.false-isomorphic-stabilisers-isomorphic-actions]
+    leaves:
+      grp.actions.coset-actions-isomorphic-for-conjugate-subgroups: One half of the theorem, with the maps written out.
+      grp.cosets.conjugate-subgroup: The basic facts on conjugates, recalled in a note.
+      grp.pointed.marked: The version in which a point must go to a given point.
+      grp.pointed.unmarked: The version in which it need not.
+
+  - id: maps
+    question: Which maps respect the action?
+    role: spine
+    answer: >-
+      A map out of $G/H$ that respects the action is decided by the image of the coset $H$, and that image may be any
+      point which $H$ leaves alone. So maps out of $G/H$ are fixed points of $H$. The symmetries of $G/H$ are the maps
+      $gH \mapsto gn^{-1}H$ with $n$ in the normaliser of $H$, and they form the group $N_G(H)/H$.
+    opening: >-
+      The group of the square acts on the four corners. Which ways of exchanging corners commute with every symmetry
+      of the square?
+    able:
+      - find every equivariant map between two coset spaces by looking for fixed cosets, also when one starts from another coset $aH$, which is fixed by $aHa^{-1}$
+      - compute the automorphisms of a transitive action
+      - recognise the normality of $H$ in the action on $G/H$
+    needs:
+      coset-actions/every-transitive-action: The target may be replaced by cosets, orbit by orbit.
+      coset-actions/conjugate-subgroups: Stabilisers can only grow along such a map.
+      quotient-group/cosets-form-a-group: The normaliser modulo $H$ is a group.
+    atoms: [grp.actions.maps-between-coset-spaces, grp.actions.cosets-fixed-by-a-subgroup, grp.actions.automorphisms-of-a-coset-space, grp.actions.normality-on-the-coset-space]
+    shows:
+      proofs: [grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset,
+        grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition,
+        grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]
+      compares: [grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points.comparison, tech.determine-an-equivariant-map-at-one-point]
+      examples: [grp.actions.eg-cube-and-its-coset-spaces]
+    leaves:
+      grp.pointed.image: The same bijection between maps and points, for any transitive action.
+      grp.pointed.commands: Each element acts by a bijection. Known before this page.
+    leads:
+      fixed-points/congruence: Fixed points are now worth counting, for each of them is a map.
+      yoneda-density/what-presheaves-for: To know an object by the maps out of it, each fixed by one value, is the thought behind Yoneda's lemma.
+
+  - id: translations
+    question: What does Cayley's embedding look like among all permutations?
+    role: tangent
+    answer: >-
+      The left translations are a copy of $G$ in $\mathrm{Sym}(G)$ that moves every point freely and reaches every other.
+      The right translations are a second copy, and each of the two is everything that commutes with the other.
+    opening: >-
+      Write the multiplication table of $S_3$. Its rows are permutations and so are its columns. Every row permutation
+      commutes with every column permutation, although the elements of $S_3$ do not all commute.
+    able:
+      - recognise a regular action, and carry it to left multiplication by choosing a point
+      - prove that a permutation commuting with all left translations is a right translation
+    needs:
+      coset-actions/kernel: Cayley's theorem is proved there.
+    helps:
+      coset-actions/maps: The right translations are the automorphisms of the action, computed there in general.
+    atoms: [grp.actions.regular-criteria, grp.actions.regular-is-the-group-itself, grp.permutations.regular-representations-centralise]
+    shows:
+      proofs: [grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation]
+      examples: [grp.actions.eg-left-regular-action]
+      refutes: [grp.actions.false-equal-sizes-means-regular]
+    leaves:
+      grp.permutations.right-translations-centraliser-by-inversion: The second half, had from the first by inversion.
+    leads:
+      fibres/origin: A regular action is a torsor, looked at from inside the permutations.
+
+  - id: pieces
+    question: What is an arbitrary action made of?
+    role: tangent
+    answer: >-
+      Of coset spaces side by side, one for each orbit. Two actions are the same exactly when each class of conjugate
+      subgroups occurs equally often among the stabilisers, one orbit counted once.
+    opening: >-
+      In how many ways can $S_3$ act on four points, if one does not care how the points are named? There are only
+      four transitive actions to build with, of sizes $1$, $2$, $3$ and $6$.
+    able:
+      - split an action into orbits, and name each by a subgroup
+      - count the actions of a small group on a given number of points, up to renaming the points
+      - explain why equal numbers of fixed points for every element are not enough to make two actions the same
+    needs:
+      coset-actions/conjugate-subgroups: It classifies the pieces.
+    atoms: [grp.actions.decomposition-into-transitive-actions, grp.actions.decomposition-into-orbits]
+    shows:
+      proofs: [grp.actions.decomposition-into-orbits.proof-orbit-by-orbit]
+      refutes: [grp.actions.false-equal-fixed-point-counts-isomorphic]
+    leads:
+      complete-reducibility/what-averaging-buy: Linear actions of a finite group also fall into simplest pieces, but there the reason is an average.

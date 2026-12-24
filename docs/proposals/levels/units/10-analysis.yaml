@@ -1,0 +1,1197 @@
+id: analysis
+title: Analysis
+shape: 'A river: one source, the line without gaps; three channels, the derivative, the integral and the complex variable;
+  and a delta where the equations are.'
+treatises:
+  - id: line
+    title: The line and its limits
+    about: The source.
+    inquiries:
+      - id: line-gaps
+        question: What does it mean that the line has no gaps?
+        readings:
+          - id: what-missing-between-fractions
+            question: What is missing between the fractions?
+            role: spine
+            atoms:
+              - ana.line.archimedean
+              - ana.line.dense
+              - ana.line.square-root
+              - ana.line.monotone
+              - ana.line.nested
+              - nt.approx.root-two
+          - id: how-many-ways-can-one
+            question: In how many ways can one say it?
+            role: spine
+            atoms:
+              - ana.line.equivalent-forms
+              - ana.line.bolzano-weierstrass
+              - ana.line.cauchy
+              - ana.line.heine-borel
+              - ana.line.length-cover
+              - ana.line.unique
+      - id: series
+        question: When does an infinite sum have a value, and may its terms be moved?
+        readings:
+          - id: which-tests-decide
+            question: Which tests decide?
+            role: spine
+            atoms:
+              - ana.series.comparison-test
+              - ana.series.condensation
+              - ana.series.dirichlet-test
+              - ana.series.ratio-root
+              - ana.series.harmonic
+              - ana.series.telescoping
+              - ana.series.no-slowest
+            nearby:
+              - ana.series.basel
+              - nt.second-proofs.cotangent-sum
+          - id: may-terms-moved
+            question: May the terms be moved?
+            role: spine
+            atoms:
+              - ana.series.rearrangement
+              - ana.series.cauchy-product
+              - ana.second-proofs.rearrangement
+              - ana.second-proofs.levy-steinitz
+            nearby:
+              - ana.second-proofs.steinitz-lemma
+          - id: what-power-series-at-border
+            question: What does a power series do at its border?
+            role: spine
+            atoms:
+              - ana.series.radius
+              - ana.series.abel
+              - ana.series.cesaro
+              - ana.series.stolz
+              - ana.tauberian.tauber
+          - id: what-e
+            question: What is $e$?
+            role: spine
+            atoms:
+              - ana.series.compound-interest
+              - ana.series.e-limit
+              - ana.ineq.exponential-tangent
+              - nt.approx.e
+          - id: how-far-can-divergent-series
+            question: How far can a divergent series be summed?
+            role: tangent
+            atoms:
+              - ana.tauberian.borel
+              - ana.tauberian.cesaro
+              - ana.tauberian.dirichlet-series
+              - ana.tauberian.littlewood
+              - ana.tauberian.toeplitz
+              - ana.tauberian.gaps
+              - ana.tauberian.karamata
+      - id: continuity
+        question: What does continuity force?
+        readings:
+          - id: why-no-value-skipped
+            question: Why is no value skipped?
+            role: spine
+            atoms:
+              - ana.cont.intermediate
+              - ana.cont.fixed-point
+              - ana.cont.odd-degree
+              - ana.cont.universal-chord
+          - id: what-closed-interval-give
+            question: What does a closed interval give?
+            role: spine
+            atoms:
+              - ana.cont.extreme
+              - ana.cont.uniform
+          - id: how-bad-can-function
+            question: How bad can a function be?
+            role: tangent
+            atoms:
+              - ana.cont.additive
+              - ana.cont.continuous-at-irrationals
+              - ana.cont.injective-monotone
+              - ana.cont.monotone-jumps
+              - ana.second-proofs.oscillation
+              - ana.second-proofs.nowhere
+      - id: function-limits
+        question: What survives when functions converge, and what is lost?
+        readings:
+          - id: why-uniform-convergence-right-notion
+            question: Why is uniform convergence the right notion?
+            role: spine
+            atoms:
+              - ana.contract.sup-norm
+              - ana.integral.uniform-limit
+              - top.compact.dini
+          - id: can-polynomials-imitate-every-function
+            question: Can polynomials imitate every function?
+            role: spine
+            atoms:
+              - ana.integral.weierstrass
+              - ana.integral.moments
+              - top.compact.stone-weierstrass
+              - ana.approx.equioscillation
+              - ana.approx.jackson
+      - id: contraction
+        question: When does repeating a step lead to a solution?
+        readings:
+          - id: why-has-contraction-fixed-point
+            question: Why has a contraction a fixed point?
+            role: spine
+            atoms:
+              - ana.contract.banach
+              - ana.contract.compact-weak
+              - ana.contract.converse
+              - ana.contract.power
+          - id: how-newton-s-method-find
+            question: How does Newton's method find a root?
+            role: spine
+            atoms:
+              - ana.deriv.newton
+              - ana.complex-dynamics.newton
+              - nt.padic.simple-root
+          - id: when-law-change-fix-future
+            question: When does a law of change fix the future?
+            role: spine
+            atoms:
+              - ana.contract.picard
+              - ana.contract.peano
+              - ana.contract.dependence
+              - ana.contract.gronwall
+              - ana.contract.volterra
+          - id: how-many-theorems-one-contraction
+            question: How many theorems is one contraction?
+            role: bridge
+            joins:
+              - implicit
+              - completion
+              - fractals
+              - numerics
+            atoms:
+              - ana.contract.banach
+              - ana.contract.inverse-function
+              - ana.contract.picard
+              - ana.deriv.newton
+              - nt.padic.hensel
+              - ana.fractals.self-similar
+              - lin.positive.neumann
+  - id: derivative
+    title: The derivative
+    about: The first channel.
+    inquiries:
+      - id: derivative-first
+        question: What does the derivative know about the function?
+        readings:
+          - id: what-rules
+            question: What are the rules?
+            role: spine
+            atoms:
+              - ana.deriv.chain
+              - ana.deriv.inverse
+              - ana.deriv.leibniz
+              - ana.deriv.rolle
+              - ana.deriv.mean-value
+          - id: what-sign-say
+            question: What does its sign say?
+            role: spine
+            atoms:
+              - ana.deriv.sign
+              - ana.deriv.convex
+              - ana.deriv.darboux
+              - ana.deriv.mean-inequality
+              - ana.deriv.lhopital
+          - id: how-well-polynomial-follow-function
+            question: How well does a polynomial follow a function?
+            role: spine
+            atoms:
+              - ana.deriv.taylor
+              - ana.integral.taylor
+              - ana.second-proofs.bernstein
+      - id: implicit
+        question: When can an equation be solved for some of its variables?
+        readings:
+          - id: what-invertible-derivative-give
+            question: What does an invertible derivative give?
+            role: spine
+            atoms:
+              - ana.contract.inverse-function
+              - ana.contract.implicit-function
+              - ana.contract.implicit-plane
+              - ana.contract.perturbation
+          - id: what-best-point-on-surface
+            question: What is a best point on a surface?
+            role: spine
+            atoms:
+              - ana.contract.lagrange
+              - ana.optimisation.kkt
+      - id: inequalities-ana
+        question: Which inequalities are worth knowing by heart?
+        readings:
+          - id: what-convexity-give-for-nothing
+            question: What does convexity give for nothing?
+            role: spine
+            atoms:
+              - ana.ineq.amgm
+              - ana.ineq.amgm-two
+              - ana.ineq.jensen
+              - ana.ineq.power-convex
+              - ana.ineq.young
+              - ana.inequalities-two.jensen-gap
+              - ana.inequalities-two.power-means
+          - id: how-product-sums-bounded
+            question: How is a product of sums bounded?
+            role: spine
+            atoms:
+              - ana.ineq.cauchy-schwarz
+              - ana.ineq.holder
+              - ana.ineq.minkowski
+              - ana.ineq.chebyshev-sum
+              - ana.ineq.rearrangement
+              - ana.inequalities-two.rearrangement
+              - ana.inequalities-two.reverse-hoelder
+              - ana.inequalities-two.hoelder
+          - id: what-derivative-control
+            question: What does a derivative control?
+            role: tangent
+            atoms:
+              - ana.inequalities-two.hardy
+              - ana.inequalities-two.hardy-series
+              - ana.inequalities-two.opial
+              - ana.inequalities-two.carleman
+              - ana.inequalities-two.hilbert
+              - ana.ineq.bernoulli
+              - ana.ineq.nesbitt
+              - ana.ineq.schur
+          - id: how-many-inequalities-jensen-s
+            question: How many inequalities are Jensen's in disguise?
+            role: bridge
+            joins:
+              - entropy
+            atoms:
+              - ana.ineq.jensen
+              - ana.ineq.amgm
+              - ana.ineq.young
+              - prob.entropy.gibbs
+              - prob.finite.entropy
+  - id: integral-t
+    title: Measure and integral
+    about: The second channel.
+    inquiries:
+      - id: riemann-integral
+        question: What does an integral add up?
+        readings:
+          - id: why-area-slope-inverse-each
+            question: Why are area and slope inverse to each other?
+            role: spine
+            atoms:
+              - ana.integral.antiderivative
+              - ana.integral.fundamental-one
+              - ana.integral.fundamental-two
+              - ana.integral.continuous
+              - ana.integral.mean-value
+              - ana.integral.rules
+            nearby:
+              - ana.forms.no-retraction
+          - id: what-can-calculated
+            question: What can be calculated?
+            role: spine
+            atoms:
+              - ana.integral.parts
+              - ana.integral.fubini
+              - ana.integral.gaussian
+              - ana.integral.integral-test
+          - id: how-sum-compared-with-integral
+            question: How is a sum compared with an integral?
+            role: spine
+            atoms:
+              - ana.gamma.euler-maclaurin
+              - ana.gamma.bernoulli
+              - ana.gamma.stirling
+              - ana.series.stirling
+              - ana.series.wallis
+      - id: measure
+        question: What can be measured, and what cannot?
+        readings:
+          - id: what-length-for-complicated-set
+            question: What is length for a complicated set?
+            role: spine
+            atoms:
+              - ana.lebesgue.caratheodory
+              - ana.lebesgue.existence
+              - ana.lebesgue.unique
+              - ana.measure.cantor-set
+              - ana.measure.generator
+              - ana.measure.regular
+              - ana.measure.continuity
+          - id: which-sets-have-no-length
+            question: Which sets have no length?
+            role: spine
+            atoms:
+              - set.size.vitali
+              - ana.measure.steinhaus
+              - ana.measure.crowded
+              - grp.amenable.equidecomposable
+          - id: what-determinant-volume
+            question: What does a determinant do to volume?
+            role: spine
+            atoms:
+              - ana.lebesgue.linear
+              - ana.lebesgue.change-of-variables
+              - ana.lebesgue.polar
+          - id: how-large-set-measure-zero
+            question: How large is a set of measure zero?
+            role: tangent
+            atoms:
+              - ana.fractals.box
+              - ana.fractals.frostman
+              - ana.fractals.mass
+              - ana.fractals.rules
+              - ana.fractals.self-similar
+              - ana.fractals.projections
+      - id: limit-integral
+        question: When may a limit pass through an integral?
+        readings:
+          - id: what-three-theorems
+            question: What are the three theorems?
+            role: spine
+            atoms:
+              - ana.measure.monotone
+              - ana.measure.fatou
+              - ana.measure.dominated
+              - ana.measure.small-sets
+          - id: how-close-almost-everywhere-everywhere
+            question: How close is almost everywhere to everywhere?
+            role: spine
+            atoms:
+              - ana.measure.egorov
+              - ana.measure.lusin
+              - ana.measure.borel-cantelli
+              - ana.second-proofs.lebesgue-criterion
+          - id: may-one-integrate-either-order
+            question: May one integrate in either order?
+            role: spine
+            atoms:
+              - ana.measure.fubini
+              - ana.measure.continuous-dense
+              - ana.measure.lp
+              - ana.measure.radon-nikodym
+      - id: averages
+        question: When is a function recovered from its averages?
+        readings:
+          - id: what-small-averages-say
+            question: What do small averages say?
+            role: spine
+            atoms:
+              - ana.lebesgue.differentiation
+              - ana.lebesgue.maximal
+              - ana.lebesgue.vitali
+              - ana.lebesgue.rising-sun
+          - id: when-function-integral-derivative
+            question: When is a function the integral of its derivative?
+            role: spine
+            atoms:
+              - ana.lebesgue.absolutely-continuous
+              - ana.lebesgue.monotone
+  - id: complex
+    title: One complex variable
+    about: The third channel.
+    inquiries:
+      - id: holomorphic
+        question: Why does one complex derivative on an open set give all the others?
+        readings:
+          - id: what-complex-differentiability-say-about
+            question: What does complex differentiability say about directions?
+            role: spine
+            atoms:
+              - ana.complex.cauchy-riemann
+              - ana.complex.power-series
+              - ana.complex.goursat
+              - ana.complex.primitive
+          - id: what-circle-know-about-inside
+            question: What does a circle know about its inside?
+            role: spine
+            atoms:
+              - ana.complex.cauchy-formula
+              - ana.complex.analytic
+              - ana.complex.liouville
+              - ana.complex.fundamental-algebra
+              - ana.complex.morera
+          - id: how-rigid-such-function
+            question: How rigid is such a function?
+            role: spine
+            atoms:
+              - ana.complex.identity
+              - ana.complex.local-form
+              - ana.complex.open-mapping
+              - ana.complex.schwarz
+              - ana.complex.disc-automorphisms
+      - id: residues
+        question: What does an integral round a loop pick up?
+        readings:
+          - id: what-happens-near-hole
+            question: What happens near a hole?
+            role: spine
+            atoms:
+              - ana.complex.removable
+              - ana.complex.residue
+          - id: how-integral-count-zeros
+            question: How does an integral count zeros?
+            role: spine
+            atoms:
+              - ana.complex.argument
+              - ana.complex.rouche
+              - ana.conformal.hurwitz
+          - id: which-definite-integrals-fall-residues
+            question: Which definite integrals fall to residues?
+            role: tangent
+            atoms:
+              - ana.gamma.reflection
+              - ana.complex.residue
+            missing:
+              - kind: example
+                what: 'Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers'
+                why: The reading exists to teach a method and has no worked cases.
+      - id: continuation
+        question: How far can a function be continued beyond its power series?
+        readings:
+          - id: what-functions-with-given-zeros
+            question: What do functions with given zeros and poles look like?
+            role: spine
+            atoms:
+              - ana.conformal.mittag-leffler
+              - ana.conformal.products
+              - ana.conformal.weierstrass
+              - ana.conformal.star
+              - ana.gamma.cotangent
+              - ana.gamma.sine
+          - id: what-gamma-function
+            question: What is the Gamma function?
+            role: spine
+            atoms:
+              - ana.gamma.integral
+              - ana.gamma.beta
+              - ana.gamma.bohr-mollerup
+              - ana.gamma.duplication
+              - ana.gamma.ball
+          - id: why-has-zeta-function-symmetry
+            question: Why has the zeta function a symmetry?
+            role: spine
+            atoms:
+              - ana.gamma.theta
+              - ana.gamma.zeta-even
+              - ana.gamma.zeta-functional
+          - id: can-holomorphic-function-imitated-by
+            question: Can a holomorphic function be imitated by polynomials?
+            role: tangent
+            atoms:
+              - ana.conformal.runge
+          - id: when-two-paths-agree
+            question: When do two paths continue a function to the same value?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The monodromy theorem for analytic continuation along paths
+                why: The word "continued" in the question has no theorem.
+      - id: conformal
+        question: When can one region be carried onto another without changing angles?
+        readings:
+          - id: when-families-functions-have-limits
+            question: When do families of functions have limits?
+            role: spine
+            atoms:
+              - ana.conformal.montel
+              - ana.conformal.hurwitz
+              - ana.conformal.injective
+          - id: why-can-every-simply-connected
+            question: Why can every simply connected region become a disc?
+            role: spine
+            atoms:
+              - ana.conformal.riemann
+              - ana.conformal.annuli
+          - id: what-can-function-omit
+            question: What can a function omit?
+            role: spine
+            atoms:
+              - ana.conformal.bloch
+              - ana.conformal.picard
+              - ana.complex-dynamics.montel-two
+          - id: how-distorted-can-image-disc
+            question: How distorted can the image of a disc be?
+            role: spine
+            atoms:
+              - ana.univalent.area
+              - ana.univalent.bieberbach-two
+              - ana.univalent.distortion
+              - ana.univalent.koebe
+              - ana.univalent.operations
+              - ana.univalent.radius
+              - ana.univalent.starlike
+          - id: how-all-injective-functions-grown
+            question: How are all injective functions grown?
+            role: tangent
+            atoms:
+              - ana.univalent.approximation
+              - ana.univalent.caratheodory
+              - ana.univalent.equation
+              - ana.univalent.littlewood
+              - ana.univalent.loewner
+      - id: zeros
+        question: What do the zeros of a function say about it as a whole?
+        readings:
+          - id: how-many-zeros-can-bounded
+            question: How many zeros can a bounded function have?
+            role: spine
+            atoms:
+              - ana.conformal.jensen
+              - ana.hardy.blaschke
+              - ana.hardy.outer
+              - ana.hardy.means
+          - id: how-function-disc-factor
+            question: How does a function in the disc factor?
+            role: spine
+            atoms:
+              - ana.hardy.factorisation
+              - ana.hardy.boundary
+              - ana.hardy.poisson
+              - ana.hardy.beurling
+          - id: what-boundary-values-allow
+            question: What do boundary values allow?
+            role: tangent
+            atoms:
+              - ana.hardy.carleson
+              - ana.hardy.conjugate
+              - ana.hardy.nehari
+              - ana.hardy.pick
+              - ana.hardy.riesz
+              - ana.hardy.szego
+              - ana.conformal.three-lines
+          - id: what-growth-and-zeros-decide
+            question: How much of an entire function do its zeros and its growth decide?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Hadamard's factorisation of entire functions of finite order
+                why: Needed for the zeta function and for the sine; the library has Weierstrass products only.
+      - id: several-complex
+        question: What changes with a second complex variable?
+        readings:
+          - id: why-holes-filled-automatically
+            question: Why are holes filled automatically?
+            role: spine
+            atoms:
+              - ana.several-complex.cauchy
+              - ana.several-complex.dbar
+              - ana.several-complex.hartogs
+          - id: what-known-from-linear-part
+            question: What is known from the linear part?
+            role: tangent
+            atoms:
+              - ana.several-complex.cartan
+              - ana.several-complex.preparation
+      - id: elliptic-functions
+        question: Which functions repeat in two directions?
+        readings:
+          - id: what-double-periodicity-force
+            question: What does double periodicity force?
+            role: spine
+            atoms:
+              - ana.elliptic.liouville
+              - ana.elliptic.weierstrass
+              - ana.elliptic.equation
+              - ana.elliptic.field
+              - ana.elliptic.sigma
+          - id: how-did-gauss-compute-length
+            question: How did Gauss compute a length with two means?
+            role: bridge
+            atoms:
+              - ana.elliptic.agm
+  - id: frequency
+    title: Waves
+    about: Taking a function apart into frequencies.
+    inquiries:
+      - id: fourier-series
+        question: Of which pure waves is a function made?
+        readings:
+          - id: why-coefficients-determine-function
+            question: Why do the coefficients determine the function?
+            role: spine
+            atoms:
+              - ana.fourier.bessel
+              - ana.fourier.fejer
+              - ana.fourier.parseval
+              - ana.fourier.riemann-lebesgue
+              - ana.fourier.unique
+          - id: what-smoothness-coefficients
+            question: What does smoothness do to coefficients?
+            role: spine
+            atoms:
+              - ana.fourier.smooth
+              - ana.fourier.pointwise
+              - ana.fourier.wirtinger
+              - ana.fourier-pointwise.absolutely
+          - id: what-can-built-from-waves
+            question: What can be built from waves?
+            role: spine
+            atoms:
+              - ana.fourier.disc
+              - ana.fourier.heat
+              - ana.fourier.isoperimetric
+              - ana.fourier.weyl
+      - id: fourier-converge
+        question: When does a Fourier series give the function back?
+        readings:
+          - id: what-partial-sum-see
+            question: What does the partial sum see?
+            role: spine
+            atoms:
+              - ana.fourier-pointwise.kernel
+              - ana.fourier-pointwise.dini
+              - ana.fourier-pointwise.jordan
+              - ana.fourier-pointwise.gibbs
+          - id: what-can-go-wrong
+            question: What can go wrong?
+            role: spine
+            atoms:
+              - ana.fourier.divergence
+              - ana.fourier.uniform-boundedness
+              - ana.fourier-pointwise.fejer-lebesgue
+              - ana.fourier-pointwise.uniqueness
+            nearby:
+              - ana.fourier-pointwise.second-differences
+          - id: what-if-most-frequencies-missing
+            question: What if most frequencies are missing?
+            role: tangent
+            atoms:
+              - ana.fourier-pointwise.lacunary
+              - ana.fourier-pointwise.riesz-products
+              - ana.tauberian.gaps
+          - id: does-it-converge-almost-everywhere
+            question: Does the series converge at almost every point?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved)
+                why: The question's answer in the mean; the Hilbert transform is held.
+      - id: fourier-transform
+        question: What becomes of the waves on the whole line?
+        readings:
+          - id: how-function-recovered-from-transform
+            question: How is a function recovered from its transform?
+            role: spine
+            atoms:
+              - ana.transform.integrable
+              - ana.transform.inversion
+              - ana.transform.plancherel
+              - ana.transform.rules
+              - ana.transform.hermite
+          - id: what-summing-over-integers-connect
+            question: What does summing over the integers connect?
+            role: spine
+            atoms:
+              - ana.transform.poisson
+              - ana.transform.sampling
+              - ana.gamma.theta
+              - ana.wavelets.aliasing
+              - ana.wavelets.oversampling
+          - id: what-same-every-fourier-transform
+            question: What is the same in every Fourier transform?
+            role: bridge
+            joins:
+              - duality-ab
+              - fourier-series
+              - adeles
+            atoms:
+              - ana.finfourier.convolution
+              - ana.finfourier.poisson
+              - ana.finfourier.characters-basis
+              - ana.fourier.parseval
+              - ana.transform.plancherel
+              - ana.transform.poisson
+              - top.haar.peter-weyl
+              - nt.adeles.characters
+              - grp.abelian.double-dual
+            nearby:
+              - top.haar.circle
+              - top.haar.faithful
+      - id: uncertainty
+        question: Why can a function and its frequencies not both be concentrated?
+        readings:
+          - id: what-cost-narrow
+            question: What does it cost to be narrow?
+            role: spine
+            atoms:
+              - ana.hilbert.uncertainty
+              - ana.wavelets.uncertainty
+              - ana.wavelets.concentration
+              - ana.wavelets.balian-low
+          - id: what-happens-on-finite-group
+            question: What happens on a finite group?
+            role: bridge
+            joins:
+              - duality-ab
+            atoms:
+              - ana.finfourier.uncertainty
+              - ana.finfourier.prime-uncertainty
+              - ana.finfourier.prime-minors
+              - ana.finfourier.convolution
+      - id: wavelets
+        question: Is there a better alphabet than waves?
+        readings:
+          - id: what-wavelet
+            question: What does a wavelet do?
+            role: spine
+            atoms:
+              - ana.wavelets.haar
+              - ana.wavelets.multiresolution
+              - ana.wavelets.compression
+              - ana.wavelets.filter
+          - id: where-scaling-function-come-from
+            question: Where does a scaling function come from?
+            role: spine
+            atoms:
+              - ana.wavelets.compact
+              - ana.wavelets.daubechies
+              - ana.wavelets.daubechies-function
+              - ana.wavelets.derivative
+              - ana.wavelets.frames
+      - id: multipliers
+        question: Which operations on frequencies are bounded?
+        readings:
+          - id: how-one-operator-bound-follow
+            question: How does one operator bound follow from two others?
+            role: spine
+            atoms:
+              - ana.interpolation.stein
+              - ana.interpolation.vector-maximal
+              - ana.interpolation.weak-inclusions
+              - ana.interpolation.weighted-maximal
+              - ana.interpolation.hausdorff-young
+              - ana.sobolev.marcinkiewicz
+              - ana.sobolev.riesz-thorin
+          - id: what-simplest-singular-integral
+            question: What does the simplest singular integral do?
+            role: spine
+            atoms:
+              - ana.sobolev.calderon-zygmund
+              - ana.sobolev.hilbert-transform
+              - ana.hardy.conjugate
+          - id: how-bilinear-forms-bounded
+            question: How are bilinear forms bounded?
+            role: tangent
+            atoms:
+              - ana.interpolation.gaussian-signs
+              - ana.interpolation.grothendieck
+              - ana.interpolation.hardy-littlewood-sobolev
+              - ana.interpolation.lorentz
+              - ana.interpolation.schur-test
+              - ana.interpolation.young
+          - id: how-rough-may-multiplier-be
+            question: How rough may a multiplier be?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The multiplier theorem of Mikhlin and Hörmander
+                why: The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition.
+      - id: oscillation
+        question: What does curvature do to a wave?
+        readings:
+          - id: what-remains-when-everything-else
+            question: What remains when everything else cancels?
+            role: spine
+            atoms:
+              - ana.asymptotics.laplace
+              - ana.asymptotics.stationary-phase
+              - ana.asymptotics.van-der-corput
+              - ana.asymptotics.airy
+              - ana.asymptotics.watson
+          - id: how-large-coefficients-large-power
+            question: How large are the coefficients of a large power?
+            role: tangent
+            atoms:
+              - ana.asymptotics.large-powers
+              - ana.asymptotics.involutions
+              - comb.partitions.growth
+          - id: can-transform-be-restricted
+            question: Can a Fourier transform be restricted to a sphere?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The restriction theorem of Stein and Tomas for the circle or sphere
+                why: The atlas's question about curvature; oscillating integrals prepare it.
+  - id: infinite-dim
+    title: Infinitely many dimensions
+    about: Linear algebra with limits.
+    inquiries:
+      - id: banach
+        question: What goes wrong in infinitely many dimensions?
+        readings:
+          - id: what-no-longer-compact
+            question: What is no longer compact?
+            role: spine
+            atoms:
+              - top.compact.riesz-ball
+              - ana.hilbert.weak
+              - ana.duality.alaoglu
+              - ana.duality.schur
+          - id: what-completeness-force-on-family
+            question: What does completeness force on a family of operators?
+            role: spine
+            atoms:
+              - ana.measure.closed-graph
+              - ana.measure.open-mapping
+              - ana.fourier.uniform-boundedness
+          - id: there-enough-continuous-linear-measurements
+            question: Are there enough continuous linear measurements?
+            role: spine
+            atoms:
+              - ana.measure.hahn-banach
+              - ana.measure.riesz
+              - ana.measure.projection
+              - ana.duality.extension
+              - ana.duality.separation
+              - ana.duality.sequence-spaces
+              - ana.duality.reflexive
+              - ana.duality.banach-limit
+          - id: what-convex-compact-sets-look
+            question: What do convex compact sets look like?
+            role: spine
+            atoms:
+              - ana.duality.krein-milman
+              - ana.duality.markov-kakutani
+              - ana.duality.mazur
+              - ana.duality.schauder
+      - id: compact-operators
+        question: Which operators on a Hilbert space have enough eigenvectors?
+        readings:
+          - id: which-operators-almost-finite
+            question: Which operators are almost finite?
+            role: spine
+            atoms:
+              - ana.hilbert.compact
+              - ana.hilbert.integral-operators
+              - ana.hilbert.orthonormal
+              - ana.hilbert.spectral
+          - id: what-can-known-about-operator
+            question: What can be known about an operator by counting solutions?
+            role: spine
+            atoms:
+              - ana.hilbert.fredholm
+              - ana.fredholm.alternative
+              - ana.fredholm.atkinson
+              - ana.fredholm.index
+              - ana.fredholm.perturbation
+          - id: what-index-count
+            question: What does the index count?
+            role: tangent
+            atoms:
+              - ana.fredholm.toeplitz
+              - ana.fredholm.toeplitz-products
+              - ana.fredholm.commutator
+              - ana.fredholm.essential
+              - ana.fredholm.hilbert-schmidt
+              - ana.fredholm.trace
+      - id: spectral-ana
+        question: What replaces eigenvectors when there are none?
+        readings:
+          - id: why-spectrum-never-empty
+            question: Why is a spectrum never empty?
+            role: spine
+            atoms:
+              - ana.banach-algebras.algebra
+              - ana.banach-algebras.gelfand-mazur
+              - ana.banach-algebras.spectrum
+              - ana.hilbert.spectrum
+          - id: what-function-operator
+            question: What is a function of an operator?
+            role: spine
+            atoms:
+              - ana.banach-algebras.calculus
+              - ana.banach-algebras.characters
+              - ana.banach-algebras.c-star
+          - id: what-self-adjoint-operator-when
+            question: What is a self-adjoint operator when it is not bounded?
+            role: spine
+            atoms:
+              - ana.unbounded.closed
+              - ana.unbounded.adjoint
+              - ana.unbounded.self-adjoint
+              - ana.unbounded.deficiency
+              - ana.unbounded.cayley
+              - ana.unbounded.momentum
+          - id: what-spectral-theorem-say-for
+            question: What does the spectral theorem say for all of them?
+            role: spine
+            atoms:
+              - ana.unbounded.spectral
+              - ana.unbounded.unitary-model
+              - ana.unbounded.resolvent
+            nearby:
+              - ana.hilbert.von-neumann
+      - id: operator-algebras
+        question: When does an algebra of operators come from a space?
+        readings:
+          - id: when-algebra-come-from-functions
+            question: When does an algebra come from functions?
+            role: spine
+            atoms:
+              - ana.banach-algebras.c-star
+              - ana.banach-algebras.characters
+              - ana.banach-algebras.wiener
+              - ana.cstar.commutative
+              - ana.cstar.identity
+              - ana.cstar.monotone-squares
+          - id: what-positivity
+            question: What does positivity do?
+            role: spine
+            atoms:
+              - ana.cstar.positive
+              - ana.cstar.order
+              - ana.cstar.enough-states
+              - ana.cstar.representation
+              - ana.banach-algebras.states
+          - id: what-one-isometry-generate
+            question: What does one isometry generate?
+            role: spine
+            atoms:
+              - ana.cstar.wold
+              - ana.cstar.toeplitz
+              - ana.cstar.coburn
+          - id: what-commutants-see
+            question: What do commutants see?
+            role: tangent
+            atoms:
+              - ana.cstar.bicommutant
+              - ana.cstar.finite
+              - ana.cstar.stinespring
+              - ana.cstar.unitisation
+  - id: equations-of-change
+    title: The equations
+    about: 'The delta: differential equations and best functions.'
+    inquiries:
+      - id: heat-wave
+        question: How does heat forget, and how does a wave remember?
+        readings:
+          - id: what-boundary-know-about-inside
+            question: What does the boundary know about the inside?
+            role: spine
+            atoms:
+              - ana.pde.mean-value
+              - ana.pde.maximum
+              - ana.pde.harnack
+              - ana.pde.liouville
+              - ana.pde.poisson-ball
+              - ana.pde.weyl-lemma
+          - id: how-heat-spread
+            question: How does heat spread?
+            role: spine
+            atoms:
+              - ana.pde.heat-kernel
+              - ana.fourier.heat
+              - ana.semigroups.heat
+          - id: how-string-sound
+            question: How does a string sound?
+            role: spine
+            atoms:
+              - ana.pde.wave
+              - ana.pde.eigenvalues
+              - ana.ode.boundary
+          - id: when-smooth-solution-stop-being
+            question: When does a smooth solution stop being smooth?
+            role: spine
+            atoms:
+              - ana.pde.burgers
+            missing:
+              - kind: statement
+                what: 'Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed'
+                why: The last reading ends at the breaking and cannot go on.
+          - id: what-charge-want
+            question: What does a charge want?
+            role: tangent
+            atoms:
+              - ana.potential.capacity
+              - ana.potential.energy
+              - ana.potential.kelvin
+              - ana.potential.regular-points
+              - ana.potential.conjugate
+              - ana.potential.reflection
+              - ana.potential.removable
+            nearby:
+              - ana.potential.convergence
+              - ana.potential.maximum
+              - ana.potential.smoothing
+      - id: distributions
+        question: What can it mean to solve an equation without differentiating?
+        readings:
+          - id: what-distribution
+            question: What is a distribution?
+            role: spine
+            atoms:
+              - ana.distributions.constant
+              - ana.distributions.limits
+              - ana.distributions.point
+              - ana.distributions.rules
+              - ana.distributions.smoothing
+          - id: what-one-point-source-solve
+            question: What does one point source solve?
+            role: spine
+            atoms:
+              - ana.distributions.fundamental
+              - ana.distributions.principal-value
+              - ana.distributions.weyl
+            nearby:
+              - ana.forms.divergence
+          - id: what-weak-derivative-worth
+            question: What is a weak derivative worth?
+            role: spine
+            atoms:
+              - ana.sobolev.weak
+              - ana.sobolev.sobolev
+              - ana.sobolev.poincare
+              - ana.sobolev.trace
+          - id: when-weak-solution-exist
+            question: When does a weak solution exist?
+            role: spine
+            atoms:
+              - ana.hilbert.lax-milgram
+              - ana.sobolev.dirichlet
+              - ana.sobolev.rellich
+          - id: why-some-solutions-smoother-than
+            question: Why are some solutions smoother than anyone asked?
+            role: spine
+            atoms:
+              - ana.pde.weyl-lemma
+              - ana.distributions.weyl
+            missing:
+              - kind: statement
+                what: Interior regularity for weak solutions of the Laplace equation with a source in $H^k$
+                why: The last reading has the harmonic case only.
+      - id: evolution
+        question: When does an operator generate a motion?
+        readings:
+          - id: what-exponential-unbounded-operator
+            question: What is the exponential of an unbounded operator?
+            role: spine
+            atoms:
+              - ana.semigroups.semigroup
+              - ana.semigroups.hille-yosida
+              - ana.semigroups.dissipative
+              - ana.semigroups.products
+          - id: what-these-motions-long-run
+            question: What do these motions do in the long run?
+            role: spine
+            atoms:
+              - ana.semigroups.ergodic
+              - ana.semigroups.duhamel
+              - ana.semigroups.heat
+              - ana.semigroups.chernoff
+          - id: why-unitary-motions-come-from
+            question: Why do unitary motions come from self-adjoint operators?
+            role: spine
+            atoms:
+              - ana.semigroups.stone
+      - id: best-function
+        question: When is there a best function?
+        readings:
+          - id: what-equation-must-best-function
+            question: What equation must a best function satisfy?
+            role: spine
+            atoms:
+              - ana.variations.euler-lagrange
+              - ana.variations.lemma
+              - ana.variations.multiplier
+              - ana.variations.brachistochrone
+              - ana.variations.chain
+          - id: there-best-one-at-all
+            question: Is there a best one at all?
+            role: spine
+            atoms:
+              - ana.variations.direct
+              - ana.variations.convex
+              - ana.variations.jacobi
+          - id: when-continuous-symmetry-give-conserved
+            question: When does a continuous symmetry give a conserved quantity?
+            role: bridge
+            joins:
+              - conserved
+              - action
+            atoms:
+              - ana.variations.noether
+              - ana.variations.energy
+              - geo.mechanics.poisson
+      - id: control
+        question: How does one steer a system?
+        readings:
+          - id: what-can-reached-what-can
+            question: What can be reached and what can be seen?
+            role: spine
+            atoms:
+              - ana.control.kalman
+              - ana.control.observer
+              - ana.control.hautus
+              - ana.control.reachable
+              - ana.control.poles
+              - ana.control.routh-hurwitz
+          - id: what-cheapest-way
+            question: What is the cheapest way?
+            role: spine
+            atoms:
+              - ana.control.gramian
+              - ana.control.regulator
+              - ana.control.riccati
+          - id: what-fastest-way
+            question: What is the fastest way?
+            role: spine
+            atoms:
+              - ana.control.bang-bang
+              - ana.control.maximum
+              - ana.control.rocket
+      - id: optimise
+        question: How fast can one walk downhill?
+        readings:
+          - id: what-slope-promise
+            question: What does the slope promise?
+            role: spine
+            atoms:
+              - ana.optimisation.gradient
+              - ana.optimisation.bounds
+              - ana.optimisation.nesterov
+              - ana.optimisation.lower-bound
+          - id: what-can-done-with-noise
+            question: What can be done with noise?
+            role: tangent
+            atoms:
+              - ana.optimisation.stochastic
+              - ana.optimisation.weights
+      - id: orthogonal-polys
+        question: Which polynomials belong to a weight?
+        readings:
+          - id: how-orthogonality-make-recursion
+            question: How does orthogonality make a recursion?
+            role: spine
+            atoms:
+              - ana.orthogonal.christoffel
+              - ana.orthogonal.favard
+              - ana.orthogonal.recurrence
+              - ana.approx.legendre
+              - ana.approx.orthogonal
+              - ana.approx.gauss-quadrature
+          - id: what-moments-determine
+            question: What do moments determine?
+            role: spine
+            atoms:
+              - ana.orthogonal.hamburger
+              - ana.orthogonal.hausdorff
+              - ana.integral.moments
+          - id: where-should-one-sample-function
+            question: Where should one sample a function?
+            role: tangent
+            atoms:
+              - ana.approx.chebyshev
+              - ana.approx.interpolation
+              - ana.approx.runge
+              - ana.approx.splines
+              - ana.approx.euler-method

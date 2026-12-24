@@ -1,0 +1,148 @@
+title: Counting orbits
+question: How does one count things that a group confuses?
+answer: >-
+  By an average. Dividing by $|G|$ is right only if every orbit is as large as the group. In general one counts the
+  pairs of an element and a point it fixes, once by elements and once by points, and finds that the number of orbits
+  is the mean number of fixed points.
+belongs: >-
+  A reading belongs if it counts orbits, or reads something from the number of them. Sizes of single orbits belong to
+  the fibres. What the sizes say modulo a prime belongs to fixed points.
+readings:
+  - id: average
+    question: How do you count orbits when the stabilisers differ?
+    role: spine
+    exists: dev.grp.actions.burnside.counting-orbits
+    answer: >-
+      Let a finite group act on a finite set. Give each point the weight $1/|\text{its orbit}|$, which is $|G_x|/|G|$,
+      and add. The sum of the stabilisers counts the pairs $(g, x)$ with $g \cdot x = x$, and counted the other way it
+      is the sum of the fixed points.
+    opening: >-
+      Colour the corners of a square in two colours. There are sixteen colourings and four rotations, and yet there
+      are more than four kinds. Which colourings spoil the division?
+    able:
+      - prove the formula by counting pairs in two ways
+      - count orbits in a small case, with a check by listing
+      - say why $|X|/|G|$ is never too large, and when it is exact
+    needs:
+      fibres/orbit-map: The size of an orbit is the index of a stabiliser.
+    atoms: [grp.actions.orbit-counting, grp.actions.fixing-pairs-count, grp.actions.sum-of-stabilisers-on-an-orbit, grp.actions.weighted-orbit-counting]
+    shows:
+      proofs: [grp.actions.orbit-counting.proof-count-pairs-two-ways]
+      examples: [grp.actions.eg-graphs-on-four-vertices]
+      compares: [grp.actions.orbit-counting.proof-trace-of-the-averaging-operator.comparison]
+    leaves:
+      grp.actions.fixing-pairs-over-an-orbit: The pairs over one orbit, with coordinates.
+      grp.actions.stabiliser-fraction: The weight of a point, read on the diagonal of a projection.
+    leads:
+      complete-reducibility/what-averaging-buy: The averaging operator is a projection onto what is fixed, and the formula is its trace.
+
+  - id: colourings
+    question: How many necklaces, bracelets and coloured cubes are there?
+    role: spine
+    answer: >-
+      A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its
+      cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
+    opening: >-
+      How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A
+      rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube
+      unchanged. So only the first count is a plain division.
+    able:
+      - find the cycles of each symmetry of a figure, and from them the number of colourings
+      - count necklaces of any length with Euler's function
+      - count bracelets, and say where the parity of the length enters
+    needs:
+      orbit-counting/average: The formula is applied, not proved.
+    atoms: [grp.actions.colouring-count, grp.actions.necklace-count, grp.actions.bracelet-count, grp.actions.cube-colourings, grp.actions.distinct-colourings, grp.actions.polya-enumeration]
+    shows:
+      proofs: [grp.actions.colouring-count.proof-fixed-means-constant-on-cycles, grp.actions.necklace-count.proof-cycles-of-a-rotation, grp.actions.cube-colourings.proof-sort-the-rotations-by-axis]
+      examples: [grp.actions.eg-cube-numbers, grp.actions.eg-six-bead-inventory]
+      compares: [grp.actions.pair-necklaces-and-bracelets]
+    leads:
+      generating/what-species: Pólya's form of the count is a polynomial that lists the colourings by the number of beads of each colour.
+
+  - id: conjugates
+    question: How many conjugates has a subgroup or an element?
+    role: spine
+    answer: >-
+      As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup.
+      Hence the conjugates of a proper subgroup are too few to fill a finite group.
+    opening: >-
+      A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them?
+      For the rotations of space, those about one axis do.
+    able:
+      - compute the size of a conjugacy class from a centraliser
+      - prove that the conjugates of a proper subgroup do not cover a finite group, and name the infinite group that breaks this
+      - find, in any transitive action of a finite group on two points or more, an element that moves every point
+    needs:
+      fibres/orbit-map: Conjugation is an action, and the stabiliser gets a name.
+      orbit-counting/average: The mean number of fixed points is one, and the identity fixes more. So some element fixes none.
+    atoms: [grp.cosets.class-size-is-index, grp.cosets.class-of-central-element, grp.cosets.conjugates-of-subgroup-count, grp.actions.union-of-conjugates, grp.actions.derangement-exists]
+    shows:
+      proofs: [grp.cosets.class-size-is-index.proof-orbit-stabiliser, grp.actions.union-of-conjugates.proof-count-non-identity-elements, grp.actions.derangement-exists.proof-average-one-and-the-identity-fixes-more]
+      examples: [grp.cosets.eg-classes-of-small-groups]
+      refutes: [grp.actions.false-no-group-is-a-union-of-conjugates, grp.actions.false-derangement-in-infinite-groups]
+    leaves:
+      grp.actions.conjugates-count-by-normaliser-index: The count of conjugates again, with its bijection.
+      grp.actions.inverse-of-class-is-class: A remark on classes, used in the tangent on classes.
+      grp.actions.two-sided-stabiliser: The stabiliser behind double cosets.
+      grp.cosets.conjugacy-equivalence: Conjugacy sorts the elements. Known from orbits.
+      grp.cosets.conjugate-subgroup: The basic facts on conjugates.
+    leads:
+      frobenius/how-often-each-symmetry: Let a Galois group permute the roots of a polynomial. That an element without fixed points occurs as the Frobenius element of a good prime is a theorem of its own. Modulo such a prime the polynomial has no root.
+
+  - id: commuting
+    question: How likely is it that two elements commute?
+    role: tangent
+    answer: >-
+      The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most
+      five eighths, and a given number of classes is possible for finitely many finite groups only.
+    opening: >-
+      Pick two symmetries of a square at random, independently and each with the same chance. They commute with
+      probability exactly $5/8$. No finite group comes closer to being abelian without being so.
+    able:
+      - count commuting pairs through conjugacy classes
+      - prove the bound of five eighths, and say when it is reached
+      - find all finite groups with at most three classes
+    needs:
+      orbit-counting/average: It is the count of orbits for conjugation.
+      orbit-counting/conjugates: Class sizes are indices of centralisers.
+      quotient-group/lifting: The centre of a non-abelian group has index at least four.
+    atoms: [grp.actions.commuting-pairs, grp.cosets.commuting-probability, grp.actions.unit-fraction-equation-finite, grp.actions.finitely-many-groups-with-k-classes, grp.actions.few-classes]
+    shows:
+      proofs: [grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation, grp.cosets.commuting-probability.proof-bound-centralisers-and-centre, grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators]
+      examples: [grp.cosets.eg-commuting-fractions, grp.actions.eg-unit-fraction-solutions]
+    leaves:
+      grp.actions.commuting-probability-bound: The same bound with the centre in it.
+      grp.actions.two-conjugacy-classes: A case of the list of groups with few classes.
+
+  - id: classes-in-a-normal-subgroup
+    question: What becomes of a conjugacy class that lies in a normal subgroup?
+    role: tangent
+    answer: >-
+      Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one
+      size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are
+      only two cases: the class stays whole, or it falls into $p$ pieces.
+    opening: >-
+      The eight three-cycles of $S_4$ are one class. In $A_4$ they are two classes of four, and a three-cycle is no
+      longer conjugate to its inverse.
+    able:
+      - decide from a centraliser whether a class splits
+      - find the classes of $A_n$ for small $n$ from those of $S_n$
+      - show that a normal subgroup of a finite group $G$ is central if its order is the smallest prime that divides $|G|$
+    needs:
+      orbit-counting/conjugates: The size of a class is an index.
+      quotient-group/centralisers-and-normalisers: The product of a subgroup and a normal one is a subgroup.
+      homs/diamond: The index of $N$ in $N\,C_G(x)$, seen inside the centraliser.
+    helps:
+      quotient-group/blocks-that-multiply: A normal subgroup is a union of classes.
+    atoms: [grp.actions.normal-subgroup-orbits-equal-size, grp.actions.class-splitting-in-normal-subgroup, grp.actions.class-in-normal-subgroup-of-prime-index,
+      grp.actions.normal-of-smallest-prime-order-is-central, grp.actions.self-inverse-classes]
+    shows:
+      proofs: [grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit, grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything,
+        grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper]
+      examples: [grp.actions.eg-splitting-in-dihedral]
+      refutes: [grp.actions.false-subgroup-orbits-equal-size, grp.zoo.false-normal-subgroup-of-prime-order-is-central]
+    leaves:
+      grp.actions.class-in-finite-normal-subgroup-of-prime-index: The finite case, by comparing two class sizes.
+      grp.actions.normal-subgroup-orbit-sizes: The common size written as an index.
+      grp.actions.odd-element-orders-no-nontrivial-self-inverse-class: A corollary on groups of odd order.

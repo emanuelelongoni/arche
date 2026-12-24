@@ -1,5 +1,7 @@
 # Ring theory: the questions left by the writers of the atoms
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: gathered for ticket #475. This document proposes nothing and decides nothing.**
 
 The tickets of issue #408 turned one book on ring theory into atoms. GPT-6.3 Astra wrote those atoms, and ended each pull request with a section "For levels 1 and 2": questions that the material answers and that a development could take, places where two proofs of one result need different things, and connections to group theory. This document gathers those sections, sorts them, and merges the questions that ask the same thing. It also gathers the technique candidates that the same pull requests list. The grouping and the wording of the merged questions are the gatherer's.

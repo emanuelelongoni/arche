@@ -1,0 +1,640 @@
+id: combinatorics
+title: Combinatorics
+shape: 'A loom: the threads are ways of counting, and the pattern is graphs, orders and chance.'
+treatises:
+  - id: counting
+    title: Counting
+    about: Without making a list.
+    inquiries:
+      - id: count-first
+        question: What can be counted without making a list?
+        readings:
+          - id: how-two-counts-one-thing
+            question: How do two counts of one thing prove something?
+            role: spine
+            atoms:
+              - comb.count.binomial-theorem
+              - comb.count.cubes
+              - comb.count.even-odd
+              - comb.count.handshake
+              - comb.count.pascal
+              - comb.count.vandermonde
+              - comb.count.stars-and-bars
+          - id: what-words-never-go-below
+            question: What do words that never go below zero count?
+            role: spine
+            atoms:
+              - comb.count.ballot
+              - comb.count.catalan
+              - comb.count.cycle-lemma
+              - comb.paths.cycle
+              - comb.paths.narayana
+              - comb.paths.objects
+          - id: what-inclusion-exclusion-undo
+            question: What does inclusion and exclusion undo?
+            role: spine
+            atoms:
+              - comb.count.derangements
+              - comb.count.inclusion-exclusion
+              - comb.count.stirling
+              - comb.order.mobius
+              - nt.functions.poset-inversion
+          - id: what-fibonacci-s-numbers-count
+            question: What do Fibonacci's numbers count?
+            role: tangent
+            atoms:
+              - comb.count.cassini
+              - comb.count.fibonacci
+              - comb.count.zeckendorf
+      - id: generating
+        question: What does a whole sequence know as one function?
+        readings:
+          - id: what-recursion-as-function
+            question: What is a recursion as a function?
+            role: spine
+            atoms:
+              - comb.partitions.coins
+              - comb.partitions.many-coins
+              - comb.partitions.recurrence
+              - comb.partitions.substitution
+              - comb.partitions.exp-log
+          - id: how-series-inverted
+            question: How is a series inverted?
+            role: spine
+            atoms:
+              - comb.partitions.lagrange
+              - comb.partitions.exponential
+              - comb.graphs.cayley
+          - id: what-species
+            question: What is a species?
+            role: spine
+            atoms:
+              - comb.species.connected
+              - comb.species.dissymmetry
+              - comb.species.molecular
+              - comb.species.operations
+              - comb.species.plethysm
+              - comb.species.virtual
+      - id: partitions
+        question: How do partitions count?
+        readings:
+          - id: what-diagram-show
+            question: What does a diagram show?
+            role: spine
+            atoms:
+              - comb.partitions.diagrams
+              - comb.partitions.odd-distinct
+              - comb.partitions.pentagonal
+              - comb.partitions.recursion
+              - comb.partitions.triple-product
+          - id: what-q-add-binomial-coefficient
+            question: What does a $q$ add to a binomial coefficient?
+            role: spine
+            atoms:
+              - comb.partitions.gaussian
+              - comb.partitions.major
+              - grp.linear.counting-subspaces
+              - nt.q-series.binomial
+      - id: tableaux
+        question: Why do pairs of standard tableaux count permutations?
+        readings:
+          - id: how-permutation-become-two-tableaux
+            question: How does a permutation become two tableaux?
+            role: spine
+            atoms:
+              - comb.tableaux.square-sum
+              - comb.tableaux.symmetry
+              - comb.tableaux.growth
+              - comb.tableaux.longest
+          - id: how-many-tableaux-there
+            question: How many tableaux are there?
+            role: spine
+            atoms:
+              - comb.tableaux.hook
+              - comb.tableaux.paths
+              - comb.tableaux.jacobi-trudi
+          - id: what-schur-polynomial
+            question: What is a Schur polynomial?
+            role: spine
+            atoms:
+              - comb.tableaux.schur
+              - comb.tableaux.jacobi-trudi
+              - grp.symmetric.frobenius
+      - id: tilings
+        question: How many ways are there to tile a region?
+        readings:
+          - id: when-there-none
+            question: When is there none?
+            role: spine
+            atoms:
+              - comb.games.dominoes
+              - comb.games.integer-side
+              - comb.games.bars
+              - comb.tilings.trominoes
+          - id: how-determinant-count-tilings
+            question: How does a determinant count tilings?
+            role: spine
+            atoms:
+              - comb.tilings.determinant
+              - comb.tilings.rectangle
+              - comb.tilings.aztec
+              - comb.tilings.schroeder
+              - comb.paths.barriers
+              - comb.paths.hankel
+              - comb.paths.macmahon
+          - id: how-two-tilings-joined
+            question: How are two tilings joined?
+            role: spine
+            atoms:
+              - comb.tilings.flips
+              - comb.tilings.heights
+              - comb.tilings.squares
+      - id: closed-forms
+        question: When has a sum a closed form?
+        readings:
+          - id: how-machine-prove-identity
+            question: How does a machine prove an identity?
+            role: spine
+            atoms:
+              - comb.hypergeometric.gosper
+              - comb.hypergeometric.wz
+              - comb.hypergeometric.zeilberger
+          - id: which-classical-sums
+            question: Which are the classical sums?
+            role: spine
+            atoms:
+              - comb.hypergeometric.gauss
+              - comb.hypergeometric.saalschuetz
+              - comb.hypergeometric.vandermonde
+              - comb.hypergeometric.dixon
+              - comb.hypergeometric.q-analogue
+              - comb.hypergeometric.strehl
+              - comb.hypergeometric.franel
+  - id: orders
+    title: Orders and inversion
+    about: What is comparable, and what is not.
+    inquiries:
+      - id: orders-first
+        question: How can a sum over an order be undone?
+        readings:
+          - id: what-mobius-function-order
+            question: What is the Möbius function of an order?
+            role: spine
+            atoms:
+              - comb.order.mobius
+              - comb.order.birkhoff
+              - top.simplicial.hall
+          - id: how-wide-order
+            question: How wide is an order?
+            role: spine
+            atoms:
+              - comb.order.dilworth
+              - comb.order.sperner
+              - comb.order.erdos-ko-rado
+              - comb.ramsey.monotone
+            nearby:
+              - comb.order.littlewood-offord
+      - id: matching-c
+        question: When can everyone be matched?
+        readings:
+          - id: what-prevents-matching
+            question: What prevents a matching?
+            role: spine
+            atoms:
+              - comb.order.hall
+              - comb.order.hall-infinite
+              - comb.order.konig
+              - comb.order.menger
+              - comb.order.regular
+              - comb.order.common-representatives
+          - id: what-if-there-no-two
+            question: What if there are no two sides?
+            role: spine
+            atoms:
+              - comb.matchings.berge
+              - comb.matchings.deficiency
+              - comb.matchings.exchange
+              - comb.matchings.gallai
+              - comb.matchings.gallai-edmonds
+              - comb.matchings.tutte
+              - comb.matchings.petersen
+          - id: how-matching-found-by-algebra
+            question: How is a matching found by algebra?
+            role: spine
+            atoms:
+              - comb.matchings.pfaffian
+              - comb.matchings.tutte-matrix
+          - id: when-nobody-tempted-leave
+            question: When is nobody tempted to leave?
+            role: spine
+            atoms:
+              - comb.order.stable
+              - comb.matchings.stable
+              - comb.cooperation.assignment
+      - id: network
+        question: How much can flow through a network?
+        readings:
+          - id: why-largest-flow-smallest-cut
+            question: Why is the largest flow the smallest cut?
+            role: spine
+            atoms:
+              - comb.order.max-flow
+              - comb.order.menger
+              - comb.flows.circulation
+              - comb.flows.max-flow
+              - comb.flows.edmonds-karp
+          - id: how-many-smallest-cuts-there
+            question: How many smallest cuts are there?
+            role: spine
+            atoms:
+              - comb.flows.global-cut
+              - comb.flows.gomory-hu
+              - comb.flows.uncrossing
+          - id: when-flow-cheapest
+            question: When is a flow cheapest?
+            role: tangent
+            atoms:
+              - comb.flows.min-cost
+              - comb.flows.dual
+              - geo.convex.duality
+      - id: matroids
+        question: What do cycles in a graph share with dependent vectors?
+        readings:
+          - id: what-independence-without-vectors
+            question: What is independence without vectors?
+            role: spine
+            atoms:
+              - comb.matroids.bases
+              - comb.matroids.graphic
+              - comb.matroids.linear
+              - comb.matroids.rank
+              - comb.matroids.fano
+          - id: when-greed-succeed
+            question: When does greed succeed?
+            role: spine
+            atoms:
+              - comb.matroids.greedy
+              - comb.matroids.greedy-converse
+          - id: what-two-notions-independence-share
+            question: What do two notions of independence share?
+            role: spine
+            atoms:
+              - comb.matroids.intersection
+              - comb.matroids.rado
+              - comb.matroids.symmetric-exchange
+              - comb.matroids.tree-packing
+              - comb.matroids.union
+              - comb.matroids.dual
+              - comb.matroids.dual-linear
+  - id: graphs
+    title: Graphs
+    about: Points and lines, coloured, cut and drawn.
+    inquiries:
+      - id: graphs-first
+        question: What does one know of a graph from its degrees?
+        readings:
+          - id: what-makes-graph-tree
+            question: What makes a graph a tree?
+            role: spine
+            atoms:
+              - comb.graphs.tree
+              - comb.graphs.cayley
+              - comb.graphs.matrix-tree
+              - comb.count.handshake
+          - id: can-one-walk-along-every
+            question: Can one walk along every edge, or through every point?
+            role: spine
+            atoms:
+              - comb.graphs.eulerian
+              - comb.graphs.ore
+              - comb.minors.robbins
+          - id: how-many-friends-must-one
+            question: How many friends must one have?
+            role: spine
+            atoms:
+              - comb.graphs.friendship
+              - comb.graphs.friendship.regular
+              - comb.graphs.moore
+      - id: colouring
+        question: How many colours does a graph need?
+        readings:
+          - id: what-greedy-colours-cost
+            question: What do greedy colours cost?
+            role: spine
+            atoms:
+              - comb.graphs.bipartite
+              - comb.graphs.colouring
+              - comb.chromatic.brooks
+              - comb.chromatic.six
+              - comb.chromatic.vizing
+              - comb.chromatic.gallai-roy
+          - id: can-graph-need-many-colours
+            question: Can a graph need many colours without a reason one can see?
+            role: spine
+            atoms:
+              - comb.graphs.girth
+              - comb.graphs.mycielski
+              - comb.topological.schrijver
+              - geo.discrete.kneser
+          - id: what-chromatic-polynomial-count
+            question: What does the chromatic polynomial count?
+            role: spine
+            atoms:
+              - comb.graphs.chromatic-polynomial
+              - comb.chromatic.broken-circuits
+              - comb.chromatic.expansions
+              - comb.chromatic.reciprocity
+      - id: minors
+        question: What does it mean that one graph is inside another?
+        readings:
+          - id: what-minor
+            question: What is a minor?
+            role: spine
+            atoms:
+              - comb.minors.minor
+              - comb.minors.ears
+              - comb.minors.hadwiger-four
+          - id: how-much-graph-like-tree
+            question: How much is a graph like a tree?
+            role: spine
+            atoms:
+              - comb.minors.tree-width
+              - comb.minors.brambles
+              - comb.minors.grid
+              - comb.minors.subtrees
+              - comb.minors.chordal
+            missing:
+              - kind: statement
+                what: The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal
+                why: logic-termination/3 proves the case of trees; the two trees of the library do not know each other.
+      - id: planar
+        question: When can a graph be drawn without crossings?
+        readings:
+          - id: what-euler-s-formula-forbid
+            question: What does Euler's formula forbid?
+            role: spine
+            atoms:
+              - comb.graphs.genus
+              - comb.graphs.k5
+              - top.second-proofs.wells
+              - comb.minors.faces
+          - id: which-only-obstacles
+            question: Which are the only obstacles?
+            role: spine
+            atoms:
+              - comb.minors.wagner
+              - comb.minors.kuratowski
+              - comb.minors.lift
+              - comb.minors.planar
+              - comb.minors.surgery
+              - comb.minors.three-connected
+      - id: spectra
+        question: What do the eigenvalues of a graph know?
+        readings:
+          - id: what-powers-matrix-count
+            question: What do powers of the matrix count?
+            role: spine
+            atoms:
+              - comb.spectra.bipartite
+              - comb.spectra.largest
+              - comb.spectra.walks
+              - comb.spectra.wilf
+              - comb.spectra.hoffman
+          - id: how-well-graph-connected
+            question: How well is a graph connected?
+            role: spine
+            atoms:
+              - comb.spectra.cheeger
+              - comb.spectra.laplace
+              - comb.spectra.mixing
+          - id: what-electricity-know-about-spanning
+            question: What does electricity know about spanning trees?
+            role: spine
+            atoms:
+              - comb.spectra.rayleigh
+              - comb.spectra.resistance
+              - comb.spectra.tree-eigenvalues
+              - comb.graphs.matrix-tree
+            missing:
+              - kind: example
+                what: An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap
+                why: Expanders are used and none is shown.
+  - id: extremal-t
+    title: How much disorder is possible?
+    about: Large structures contain small orderly ones.
+    inquiries:
+      - id: ramsey
+        question: How much disorder is possible?
+        readings:
+          - id: why-must-six-people-contain
+            question: Why must six people contain three?
+            role: spine
+            atoms:
+              - comb.ramsey.six
+              - comb.ramsey.graphs
+              - comb.ramsey.pigeonhole
+              - comb.ramsey.schur
+              - comb.ramsey.divides
+              - comb.ramsey.lower
+          - id: what-happens-infinite-sets
+            question: What happens in infinite sets?
+            role: spine
+            atoms:
+              - comb.ramsey.infinite
+              - comb.ramsey.hypergraph
+              - comb.ramsey.konig
+          - id: which-patterns-survive-every-colouring
+            question: Which patterns survive every colouring?
+            role: spine
+            atoms:
+              - comb.ramsey.van-der-waerden
+              - comb.ramsey.hales-jewett
+              - comb.ramsey.hindman
+              - comb.ramsey.fermat
+          - id: how-many-points-force-convex
+            question: How many points force a convex polygon?
+            role: spine
+            atoms:
+              - comb.ramsey.happy-ending
+              - comb.ramsey.monotone
+              - comb.second-proofs.convex-polygon
+              - comb.second-proofs.cups-caps
+              - comb.second-proofs.cups-caps-sharp
+      - id: turan
+        question: How many edges can a graph have before a given piece must appear?
+        readings:
+          - id: when-triangle-appear
+            question: When does a triangle appear?
+            role: spine
+            atoms:
+              - comb.graphs.turan
+              - comb.graphs.mantel
+              - comb.extremal.motzkin-straus
+              - comb.extremal.cliques
+              - comb.extremal.stability
+          - id: what-about-other-pieces
+            question: What about other pieces?
+            role: spine
+            atoms:
+              - comb.extremal.erdos-stone
+              - comb.extremal.kovari
+              - comb.extremal.sidorenko
+          - id: what-every-large-graph-look
+            question: What does every large graph look like from afar?
+            role: spine
+            atoms:
+              - comb.extremal.regularity
+              - comb.extremal.removal
+              - comb.extremal.corners
+      - id: chance-exists
+        question: How can chance prove that a thing exists?
+        readings:
+          - id: what-average-guarantee
+            question: What does an average guarantee?
+            role: spine
+            atoms:
+              - prob.finite.independent-set
+              - prob.finite.max-cut
+              - prob.finite.source-coding
+              - prob.finite.tournament
+              - comb.probabilistic.alteration
+              - comb.probabilistic.derandomise
+              - comb.probabilistic.beck-fiala
+          - id: what-if-bad-events-hardly
+            question: What if bad events hardly depend on each other?
+            role: spine
+            atoms:
+              - prob.finite.local-lemma
+              - comb.probabilistic.local-lemma
+              - comb.probabilistic.resampling
+          - id: what-else-can-chance-made
+            question: What else can chance be made to do?
+            role: spine
+            atoms:
+              - comb.probabilistic.crossing
+              - comb.probabilistic.janson
+              - comb.probabilistic.random-choice
+              - comb.probabilistic.subset-sums
+      - id: algebra-counts
+        question: When does algebra bound a combinatorial quantity?
+        readings:
+          - id: why-clubs-need-members
+            question: Why do clubs need members?
+            role: spine
+            atoms:
+              - comb.algebraic.eventown
+              - comb.algebraic.oddtown
+              - comb.algebraic.fisher
+              - comb.algebraic.graham-pollak
+              - comb.algebraic.equiangular
+              - comb.algebraic.two-distances
+            nearby:
+              - geo.discrete.no-right-angles
+          - id: when-polynomial-have-nonzero-value
+            question: When does a polynomial have a nonzero value?
+            role: spine
+            atoms:
+              - comb.algebraic.few-zeros
+              - comb.algebraic.nullstellensatz
+              - comb.algebraic.cube-planes
+              - comb.algebraic.kakeya
+              - comb.algebraic.cap-set
+            nearby:
+              - comb.incidence.nikodym
+          - id: which-families-sets-avoid-pattern
+            question: Which families of sets avoid a pattern?
+            role: tangent
+            atoms:
+              - comb.incidence.sunflower
+              - comb.incidence.three-petals
+              - comb.order.erdos-ko-rado
+              - comb.second-proofs.kneser-spectrum
+  - id: even
+    title: Perfectly even arrangements
+    about: Designs, codes, squares.
+    inquiries:
+      - id: designs
+        question: Which arrangements are perfectly even?
+        readings:
+          - id: when-may-design-exist
+            question: When may a design exist?
+            role: spine
+            atoms:
+              - comb.designs.fisher
+              - comb.designs.parameters
+              - comb.designs.steiner
+              - comb.designs.symmetric
+              - comb.designs.difference-sets
+          - id: what-orthogonal-squares
+            question: What are orthogonal squares?
+            role: spine
+            atoms:
+              - comb.designs.latin
+              - comb.designs.product-squares
+              - comb.order.regular
+          - id: what-matrices-signs-give
+            question: What do matrices of signs give?
+            role: spine
+            atoms:
+              - comb.algebraic.hadamard
+              - comb.designs.hadamard
+          - id: which-designs-exceptions
+            question: Which designs are the exceptions?
+            role: tangent
+            atoms:
+              - comb.designs.golay
+              - comb.designs.golay-steiner
+              - comb.designs.strongly-regular
+      - id: games
+        question: Who wins?
+        readings:
+          - id: when-has-game-winner-before
+            question: When has a game a winner before it begins?
+            role: spine
+            atoms:
+              - comb.games.zermelo
+              - comb.games.chomp
+              - comb.games.open-games
+          - id: why-every-impartial-game-heap
+            question: Why is every impartial game a heap?
+            role: spine
+            atoms:
+              - comb.games.nim
+              - comb.games.sprague-grundy
+              - comb.games.wythoff
+          - id: what-invariant-forbid
+            question: What does an invariant forbid?
+            role: tangent
+            atoms:
+              - comb.games.fifteen
+              - comb.games.soldiers
+              - comb.games.solitaire
+      - id: together-c
+        question: How do many people decide?
+        readings:
+          - id: can-votes-added-up-fairly
+            question: Can votes be added up fairly?
+            role: spine
+            atoms:
+              - comb.choices.arrow
+              - comb.choices.manipulation
+              - comb.choices.may
+              - comb.choices.median
+          - id: what-stable-bargain
+            question: What is a stable bargain?
+            role: spine
+            atoms:
+              - comb.cooperation.convex
+              - comb.cooperation.core
+              - comb.cooperation.proportional
+              - comb.cooperation.assignment
+              - comb.choices.congestion
+              - comb.choices.shapley
+          - id: what-makes-honesty-pay
+            question: What makes honesty pay?
+            role: tangent
+            atoms:
+              - comb.cooperation.groves
+              - comb.cooperation.revenue
+              - comb.cooperation.jury
+              - comb.cooperation.envy-free

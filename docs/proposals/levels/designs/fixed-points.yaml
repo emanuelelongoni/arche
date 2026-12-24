@@ -1,0 +1,128 @@
+title: Fixed points
+question: When, and why, does a number prove that a thing is there?
+answer: >-
+  When a remainder separates none from some. A finite set on which a group acts is a sum of orbits. If the group has
+  prime power order, every orbit but a fixed point is a multiple of $p$, so the fixed points alone survive modulo $p$.
+  To prove that a thing exists one chooses a group and a set in which a fixed point is that thing.
+belongs: >-
+  A reading belongs if a sum of orbit sizes is read modulo a prime and the remainder says that something exists or how
+  many there are. Counting orbits is another question. The subgroups that the count produces have their own inquiry, on
+  what is seen at one prime.
+readings:
+  - id: congruence
+    question: What does a prime see of a group action?
+    role: spine
+    exists: dev.grp.actions.fixed-point-congruence.modulo-p
+    answer: >-
+      Only the fixed points. The orbits of a group of order $p^n$ have sizes $1, p, p^2, \dots$, so $|X^G| \equiv |X|
+      \pmod p$. Whichever side is known, the other follows modulo $p$. When both are $0$ this alone does not show a
+      fixed point, but if one is known, there are at least $p$.
+    opening: >-
+      A group of order $9$ acts on a set of $20$ points. Nothing more is said, and yet at least two of the points do not
+      move.
+    able:
+      - write the size of a set as a sum of orbit sizes, and strike out what a prime does not see
+      - use the congruence in each of its three directions, and say which one a problem calls for
+      - find an orbit of size prime to $p$, and so a large stabiliser, when the group is not a $p$-group
+    needs:
+      fibres/orbit-map: The size of an orbit divides the order of the group.
+    atoms: [grp.actions.orbits-partition, grp.actions.orbit-stabiliser-finite-count, grp.actions.orbit-equation, grp.actions.fixed-point-congruence,
+      grp.actions.fixed-point-exists, grp.actions.orbit-of-size-prime-to-p]
+    shows:
+      proofs: [grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p, grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes]
+      refutes: [grp.actions.false-congruence-for-any-group, grp.actions.false-elementwise-fixed-points-give-common-one]
+      compares: [grp.actions.fixed-point-counts-compared]
+    leaves:
+      grp.actions.orbit-stabiliser-index: The count for infinite groups.
+      grp.actions.orbit-size-divides-group-order: Said in passing.
+      grp.actions.p-group-fixed-point-congruence: The congruence for infinite $p$-groups.
+      grp.actions.p-group-fixed-point-count-congruence: The congruence again, proved one central step at a time.
+      grp.actions.fixed-points-divisibility: The form with any number that divides all larger orbits.
+    leads:
+      sylow/existence: The orbit of size prime to $p$ is the whole proof that Sylow subgroups exist.
+
+  - id: cauchy
+    question: How does turning a word round prove Cauchy's theorem?
+    role: spine
+    exists: dev.grp.actions.cauchy.rotating-tuples
+    answer: >-
+      Let $G$ be finite and let the prime $p$ divide $|G|$. Write $p$ elements in a ring so that their product is $e$.
+      The ring may be turned, and it stays such a ring. The fixed rings are the constant ones, which are the solutions
+      of $x^p = e$. Their number is a multiple of $p$. One of them is $e$ itself, so there are others.
+    opening: >-
+      In a group of even order pair each element with its inverse. The identity is its own partner, so some other
+      element is too, and it has order two. What replaces the pairing for the prime three?
+    able:
+      - build the set and the group for which the fixed points are the elements sought
+      - prove Cauchy's theorem, and count the elements of order $p$ modulo $p$
+      - say what a ring of composite length still shows, and why it does not give an element of exactly that order, as four does not in $V_4$
+    needs:
+      fixed-points/congruence: The count of fixed rings.
+    atoms: [grp.actions.cauchy, grp.actions.solutions-of-x-to-the-p, grp.actions.count-of-elements-of-order-p, grp.actions.prime-power-order-by-elements]
+    shows:
+      proofs: [grp.actions.cauchy.proof-rotate-tuples-with-product-e, grp.actions.count-of-elements-of-order-p.proof-partition-by-generated-subgroup]
+      refutes: [grp.actions.false-element-of-every-divisor-order, grp.actions.false-solutions-of-x-to-the-p-form-a-subgroup]
+
+  - id: conjugating-itself
+    question: What does a group learn by conjugating itself?
+    role: spine
+    exists: dev.grp.actions.class-equation.conjugating-itself
+    answer: >-
+      Its order is the size of its centre plus a sum of indices. The sizes alone can rule out normal subgroups, though
+      they never prove that one exists. In a nontrivial group of prime power order they force a centre with at least
+      $p$ elements.
+    opening: >-
+      The class equation of $A_4$ is $12 = 1 + 3 + 4 + 4$. Could $A_4$ have a subgroup of order six? It would have
+      index two, so it would be normal, so it would be a union of classes.
+    able:
+      - write the class equation of a small group
+      - use class sizes to list the only orders that normal subgroups can have
+      - prove that a nontrivial finite $p$-group has a nontrivial centre, and that every nontrivial normal subgroup meets it in more than the identity
+    needs:
+      fixed-points/congruence: The class equation is the orbit equation, and the centre is the set of fixed points.
+      index/index-two: A subgroup of index two is normal.
+      quotient-group/cosets-form-a-group: The chain of central steps is built by dividing by the centre.
+      quotient-group/lifting: A group that is cyclic modulo a central subgroup is abelian. This settles order $p^2$.
+    atoms: [grp.actions.class-equation, grp.actions.class-size-finite-order, grp.actions.normal-subgroup-is-union-of-classes, grp.pgroups.centre-nontrivial,
+      grp.pgroups.normal-meets-centre, grp.pgroups.order-p-squared, grp.pgroups.central-chain]
+    shows:
+      proofs: [grp.actions.class-equation.proof-orbit-equation-for-conjugation, grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]
+      examples: [grp.actions.eg-class-equation-of-a4, grp.actions.eg-conjugation-in-s4]
+      refutes: [grp.actions.false-class-equation-determines-group, grp.pgroups.false-infinite-p-group-has-centre]
+    leaves:
+      grp.actions.class-size-is-centraliser-index: The bijection behind the sizes.
+      grp.actions.conjugacy-class-properties: Known from orbits.
+      grp.actions.conjugation-action-properties: Known from orbits.
+      grp.actions.fixed-points-constant-on-classes: Used when orbits are counted.
+      grp.pgroups.class-number-congruence: A finer count of classes, for the inquiry on $p$-groups.
+      grp.pgroups.class-sizes-powers-of-p: Said in one line.
+    leads:
+      nilpotent/what-two-central-series-count: Divide by the centre and begin again. The group is climbed in central steps.
+
+  - id: beads
+    question: What do rings of beads know about prime numbers?
+    role: tangent
+    exists: dev.grp.actions.lucas-congruence.rings-of-beads
+    answer: >-
+      Fermat's congruence, Lucas's congruence and more. Turn a ring of $p$ beads, or the columns of an array with $p$
+      rows, and the arrangements that do not change are few and easily counted. For Lucas's congruence in full one
+      leaves a few further places unturned.
+    opening: >-
+      Make all rings of five beads in three colours. Of the $243$ words, three have one colour only. The other $240$
+      fall into groups of five.
+    able:
+      - prove $a^p \equiv a$ by turning words
+      - reduce a binomial coefficient modulo a prime, one digit at a time
+      - recognise a congruence modulo $p$ as a count of what does not move
+    needs:
+      fixed-points/congruence: Each congruence is this one, with a set chosen.
+    helps:
+      fixed-points/cauchy: Rings are turned there for the first time.
+    atoms: [grp.actions.fermat-congruence-by-rotating-words, grp.actions.lucas-congruence, grp.sylow.binomial-congruence, nt.modular.lucas]
+    shows:
+      proofs: [grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words, grp.actions.lucas-congruence.proof-rotate-the-columns]
+      refutes: [grp.sylow.false-binomial-congruence-for-any-modulus]
+    leaves:
+      grp.sylow.binomial-full-prime-power-mod-prime: The case that Sylow's theorem needs, a line in the text.
+    leads:
+      remainders/which-congruences-hold-better-than: The same congruences by arithmetic, where one learns what else they imply.

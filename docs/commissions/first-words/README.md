@@ -28,7 +28,6 @@ All of these are under `docs/proposals/levels/`. `order.yaml` and `pages/` are g
 - `needs` may name a reading in any tree. `leads` names at least one place in another subject where the same idea returns, and says whether a theorem carries it across or the two are only alike.
 - For each definition the design says what it is for: which attempt fails without it, or which theorem forces it.
 - Where torsors, universal properties, closure, quotients, duality, or passing from places to the whole appear, name the idea in the reading where it is first met.
-
 - Name the facts from elsewhere that a page may use. Readers stumble most over a tool nobody introduced.
 - Choose an opening that takes one minute and whose answer surprises, or raises the question of the title.
 - Three to six statements with proofs are enough for one reading. Choose its problems too, and read their solutions.
@@ -45,7 +44,7 @@ The last five come from the author of the first thirty readings.
 
 ### w1. Sets, logic and types (`07-logic`)
 
-Start with the first two inquiries, since every other lane cites them. Merge them before the rest.
+Start with the first two inquiries, since every other lane cites them. Open their pull requests first and ask the owner to merge them early. Until then other lanes name their atoms in the pull request text.
 
 - *What can be said with sets and maps alone?* Injective, surjective, bijective; image and preimage; fibres; equivalence relations as maps out of a set; products and disjoint unions by the maps into and out of them; families; what a choice function gives.
 - *How are the numbers made?* The natural numbers by recursion and induction, with well-ordering; the integers and rationals as quotients; the real numbers as the complete ordered field, joined to `ana.line`.

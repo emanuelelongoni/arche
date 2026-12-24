@@ -53,6 +53,16 @@ steps:
   title: A small solution
   after:
   - s2
+hypotheses:
+- hypothesis: $\alpha$ is a zero of $f$, and $f$ has integer coefficients and the leading coefficient $1$.
+  used_in:
+  - s1
+- hypothesis: $0<\delta<1$.
+  used_in:
+  - s3
+- hypothesis: $f$ is irreducible.
+  used_in: []
+  note: The proof is valid for a zero of any polynomial with integer coefficients and the leading coefficient $1$.
 lean:
   path: lean/Arche/Lessons/Thue/Auxiliary.lean
   declaration: Arche.Lessons.Thue.Auxiliary.auxiliary

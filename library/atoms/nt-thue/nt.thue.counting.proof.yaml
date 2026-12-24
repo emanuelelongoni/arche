@@ -37,6 +37,19 @@ steps:
   title: A chain of fractions
   after:
   - s1
+hypotheses:
+- hypothesis: The fractions satisfy the inequality with $\frac1{2q^\kappa}$.
+  used_in:
+  - s1
+- hypothesis: The fractions are different.
+  used_in:
+  - s1
+- hypothesis: $\kappa>2$.
+  used_in:
+  - s2
+- hypothesis: $Y\ge2$.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Thue/Counting.lean
   declaration: Arche.Lessons.Thue.Counting.counting

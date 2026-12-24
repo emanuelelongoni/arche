@@ -50,6 +50,34 @@ steps:
   title: The derivative
   after:
   - s2
+hypotheses:
+- hypothesis: $f$ is irreducible of degree $d\ge2$, so $\alpha$ is irrational and $f$ has no rational zero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ and $B$ have degrees at most $\frac12(1+\delta)dk$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P_j(\alpha,\alpha)=0$ for $0\le j<k$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P\ne0$.
+  used_in:
+  - s1
+- hypothesis: $\delta<1$.
+  used_in:
+  - s1
+- hypothesis: $r_1$ is rational.
+  used_in:
+  - s2
+- hypothesis: $\delta>0$.
+  used_in: []
+  note: The argument does not use this condition. It is needed for the existence of the auxiliary polynomial.
+- hypothesis: $f$ has the leading coefficient $1$.
+  used_in: []
+  note: It is enough that $f$ is irreducible over $\mathbb Q$.
 lean:
   path: lean/Arche/Lessons/Thue/Nonvanishing.lean
   declaration: Arche.Lessons.Thue.Nonvanishing.nonvanishing

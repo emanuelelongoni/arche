@@ -50,6 +50,13 @@ steps:
   title: The leading coefficient
   after:
   - s2
+hypotheses:
+- hypothesis: $K$ has the characteristic $0$.
+  used_in:
+  - s3
+- hypothesis: For one direction, $f_1,\ldots,f_n$ are linearly independent.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Thue/Wronskian.lean
   declaration: Arche.Lessons.Thue.Wronskian.linearIndependent_iff_wronskian_ne_zero

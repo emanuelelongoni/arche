@@ -3,16 +3,16 @@ kind: proof
 cluster: nt-thue
 status: draft
 title: A fraction that is too small to be different from zero
-gist: The auxiliary polynomial at the two approximations is a nonzero fraction with a known denominator, and it
-  is smaller than one over this denominator.
+gist: Some derivative of the auxiliary polynomial is not zero at the two approximations; if both denominators were
+  too large, its value would be smaller than one over its denominator.
 body: |-
   *The idea*
 
-  Let $P(X,Y)=A(X)+YB(X)$ be the auxiliary polynomial. Its value at $\bigl(\frac{p_1}{q_1},\frac{p_2}{q_2}\bigr)$ is small, because both fractions are close to $\alpha$. As a fraction with the denominator $q_1^mq_2$ it cannot be very small without being $0$. The order $k$ of vanishing is chosen such that $q_1^k$ is about as large as $q_2$.
+  Let $P(X,Y)=A(X)+YB(X)$ be the auxiliary polynomial. It can be $0$ at $\bigl(\frac{p_1}{q_1},\frac{p_2}{q_2}\bigr)$, but one of its first derivatives $P_j$ is not. The value of $P_j$ there is small, because both fractions are close to $\alpha$ and $j$ is much smaller than the order $k$ of vanishing. As a fraction with the denominator $q_1^mq_2$ it cannot be very small without being $0$. The order $k$ is chosen such that $q_1^k$ is about as large as $q_2$. If $q_1$ and $k$ were both large, we would get a contradiction. So $k$ is bounded.
 
   *The argument*
 
-  *Step 1.* Let $\kappa=\frac d2+1+\varepsilon$ with $\varepsilon>0$ and $\delta=\frac\varepsilon{d(1+2\kappa)}$; let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, and let $k\ge1$ be the integer with $q_1^k\le q_2<q_1^{k+1}$. As $\kappa>\varepsilon$, we have $\delta d<\frac12$, so also $\delta<1$. Let $P=A+YB$, $m$ and $C$ be as in [[nt.thue.auxiliary]] for these $\delta$ and $k$. Let $r_1=\frac{p_1}{q_1}$ and $r_2=\frac{p_2}{q_2}$. By [[nt.thue.nonvanishing]] there is $j\le\delta dk+d+1$ with $P_j(r_1,r_2)\ne0$. If $k\ge2d+2$, then $j<\frac12k+d+1\le k$. We assume this from now on.
+  *Step 1.* Let $\kappa=\frac d2+1+\varepsilon$ with $\varepsilon>0$ and $\delta=\frac\varepsilon{d(1+2\kappa)}$; let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, let $r_1=\frac{p_1}{q_1}$ and $r_2=\frac{p_2}{q_2}$, let $k\ge1$ be the integer with $q_1^k\le q_2<q_1^{k+1}$, and let $P=A+YB$, $m$ and $C$ be as in [[nt.thue.auxiliary]] for these $\delta$ and $k$; then there is an integer $j$ with $0\le j\le\delta dk+d+1$ and $P_j(r_1,r_2)\ne0$, and if $k\ge2d+2$, then $j<k$. As $\kappa>\varepsilon$, we have $\delta d<\frac12$, so also $\delta<1$, and [[nt.thue.auxiliary]] can be used. The number $j$ exists by [[nt.thue.nonvanishing]]. If $k\ge2d+2$, then $j<\frac12k+d+1\le k$. We assume this from now on.
 
   *Step 2.* We have $|P_j(r_1,r_2)|\ge\frac1{q_1^mq_2}$. The polynomial $P_j$ has integer coefficients, the degree at most $m$ in $X$ and at most $1$ in $Y$. So $q_1^mq_2P_j(r_1,r_2)$ is an integer, and it is not $0$.
 
@@ -30,7 +30,9 @@ body: |-
 
   *Remarks*
 
-  All numbers in this proof can be computed from $\alpha$ and $\kappa$, in particular $Q$ and $R(q_1)$. But a bound for all good $q$ follows only if one good $q_1\ge Q$ is known.
+  The numbers $Q$ and $R(q_1)$ can be computed, and they can be chosen as integers. For this let $\alpha$ be given by its polynomial and an interval with rational ends that contains no other zero, and let $\kappa$ be rational. If $\kappa$ is not rational, a rational number $\kappa'$ with $\frac d2+1<\kappa'<\kappa$ must be known. Every $q$ that is good for $\kappa$ is good for $\kappa'$, so we can use $\kappa'$ instead. Then $\varepsilon$ and $\delta$ are rational. The numbers $C$, $C_1$, $Q$ and $k_0$ can be replaced by larger ones, so at each place we take an integer that is certainly larger. It is not necessary to find the least one. With such an integer $k_0$ also $R(q_1)=q_1^{k_0+1}$ is an integer.
+
+  But a bound for all good $q$ follows only if one good $q_1\ge Q$ is known.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -56,8 +58,10 @@ parts:
 steps:
 - id: s1
   output: Let $\kappa=\frac d2+1+\varepsilon$ with $\varepsilon>0$ and $\delta=\frac\varepsilon{d(1+2\kappa)}$;
-    let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, and let $k\ge1$ be the integer with $q_1^k\le
-    q_2<q_1^{k+1}$.
+    let $q_1\ge2$ and $q_2\ge q_1$ be good, with the numerators $p_1,p_2$, let $r_1=\frac{p_1}{q_1}$ and $r_2=\frac{p_2}{q_2}$,
+    let $k\ge1$ be the integer with $q_1^k\le q_2<q_1^{k+1}$, and let $P=A+YB$, $m$ and $C$ be as in [[nt.thue.auxiliary]]
+    for these $\delta$ and $k$; then there is an integer $j$ with $0\le j\le\delta dk+d+1$ and $P_j(r_1,r_2)\ne0$,
+    and if $k\ge2d+2$, then $j<k$.
   title: The choice of the numbers
 - id: s2
   output: We have $|P_j(r_1,r_2)|\ge\frac1{q_1^mq_2}$.
@@ -75,6 +79,21 @@ steps:
   after:
   - s2
   - s3
+hypotheses:
+- hypothesis: $\kappa>\frac d2+1$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $\alpha$ is a zero of an irreducible polynomial of degree $d\ge2$ with integer coefficients and the
+    leading coefficient $1$.
+  used_in:
+  - s1
+- hypothesis: $q_1$ and $q_2$ are good.
+  used_in:
+  - s3
+- hypothesis: $q_1\ge Q$.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Thue/TwoApproximations.lean
   declaration: Arche.Lessons.Thue.TwoApproximations.two_approximations

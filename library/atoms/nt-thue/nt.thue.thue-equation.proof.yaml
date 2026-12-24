@@ -41,6 +41,15 @@ steps:
 - id: s2
   output: For $m\ne0$ there are only finitely many solutions.
   title: Other values
+hypotheses:
+- hypothesis: $F$ is irreducible over $\mathbb Q$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge3$.
+  used_in:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Thue/ThueEquation.lean
   declaration: Arche.Lessons.Thue.ThueEquation.thue_equation

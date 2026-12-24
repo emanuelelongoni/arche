@@ -58,6 +58,17 @@ steps:
   title: Liouville's inequality
   after:
   - s2
+hypotheses:
+- hypothesis: For (b), $y\ne0$.
+  used_in:
+  - s3
+- hypothesis: For (b), $\varepsilon>0$.
+  used_in:
+  - s3
+- hypothesis: For (b), $\varepsilon<\frac12$.
+  used_in: []
+  note: For larger $\varepsilon$ the exponent is not positive, and the inequality is clear, since $x^3-2y^3$ is
+    an integer different from $0$.
 lean:
   path: lean/Arche/Lessons/Thue/Cubes.lean
   declaration: Arche.Lessons.Thue.Cubes.cubes

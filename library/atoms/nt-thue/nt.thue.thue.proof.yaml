@@ -49,6 +49,18 @@ steps:
   title: The constant
   after:
   - s2
+hypotheses:
+- hypothesis: $\alpha$ is algebraic of degree $d$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $d\ge2$, so $\alpha$ is irrational.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varepsilon>0$.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Thue/ThueTheorem.lean
   declaration: Arche.Lessons.Thue.ThueTheorem.thue

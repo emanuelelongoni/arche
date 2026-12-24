@@ -1,86 +1,12 @@
 # The mathematics that the prototype states in its own words, outside the drills, and that no atom was found to hold.
 # Each needs a certificate (R16). `where` is the page or problem. When a page moves to its final place, its claims
-# move with it: those of the reading to the reading's mathematics.yaml, the others to atoms.
-- id: only-cosets
-  where: page Coset, "There is no other way"
-  claim: Let ~ be an equivalence relation on a group G such that a ~ b implies ga ~ gb for all g. Then the class
-    of e is a subgroup H, and the class of every a is the left coset aH. Conversely, for each subgroup H the relation
-    aH = bH is such a relation.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.only_cosets
-    scope: 'Proved for every group and every equivalence relation that left multiplication respects: the class of
-      e is a subgroup H and the class of each a is aH. Conversely, for every subgroup H the relation aH = bH is
-      an equivalence relation, is respected by left multiplication, and has aH as the class of a.'
-- id: left-is-right
-  where: page Coset, problem "Every left coset is a right coset"
-  claim: For H ≤ G and g in G, the only subgroup K with gH = Kg is gHg⁻¹.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.left_is_right
-    scope: For every group G, subgroup H and element g, the set gHg⁻¹ is a subgroup K with gH = Kg, and every subgroup
-      K with gH = Kg is equal to it as a set.
-- id: coset-without-subgroup
-  where: page Coset, neighbours
-  claim: A non-empty subset S of a group is a left coset of some subgroup exactly when ab⁻¹c is in S for all a,
-    b, c in S, and then s⁻¹S is that subgroup for every s in S.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.coset_without_subgroup
-    scope: 'For every non-empty subset S of every group: S is a left coset of some subgroup exactly when ab⁻¹c is
-      in S for all a, b, c in S. In that case s⁻¹S is a subgroup of which S is the left coset by s, for every s
-      in S. If S is a left coset of H, then s⁻¹S = H for every s in S.'
-- id: not-a-fibre
-  where: page Coset, neighbours
-  claim: Every non-empty fibre of a group homomorphism is a left coset of its kernel. If H ≤ G is not normal, then
-    no left coset of H is a fibre of a homomorphism from G.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.not_a_fibre
-    scope: For every homomorphism between any two groups, each non-empty fibre is a left coset of the kernel. If
-      H is not normal in G, no left coset of H is a fibre of any homomorphism from G to any group.
-- id: carried-onto-itself
-  where: page Same size, problem
-  claim: If S is a finite non-empty subset of a group and gS = S, then g has finite order and this order divides
-    |S|.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Actions.lean
-    declaration: Arche.Drills.Claims.Actions.carried_onto_itself
-    scope: 'For every group, every finite non-empty subset S and every g with gS = S: g has finite order, and this
-      order divides the number of elements of S.'
-- id: two-cuts
-  where: page Partition, problem "Two cuts at once"
-  claim: For subgroups H, K of G and a, b in G, the intersection of aH and bK is empty or a left coset of H ∩ K.
-    In Z the intersection of 4Z and 6Z is 12Z, and a class modulo 4 and a class modulo 6 meet exactly when their
-    remainders are both even or both odd.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Actions.lean
-    declaration: Arche.Drills.Claims.Actions.two_cuts
-    scope: For any subgroups H, K of any group and any a, b, the intersection of aH and bK is empty or a left coset
-      of H ∩ K. In Z, 4Z ∩ 6Z = 12Z, and a + 4Z meets b + 6Z exactly when the two remainders are both even or both
-      odd. When they meet, they meet in one class modulo 12.
-- id: double-cosets-partition
-  where: page Partition, "Which proof carries over?"
-  claim: For subgroups H, K of G, the group H × K acts on G by (h, k)·g = hgk⁻¹, the orbit of g is HgK, and so the
-    double cosets partition G. In S3 with H = K = {e, (1 2)} the double cosets have 2 and 4 elements.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Actions.lean
-    declaration: Arche.Drills.Claims.Actions.double_cosets_partition
-    scope: For any subgroups H, K of any group, (h, k)·g = hgk⁻¹ is an action of H × K, the orbit of g is HgK, and
-      the double cosets partition G. In S3 with H = K = {e, (1 2)} the double cosets are H, with 2 elements, and
-      its complement, with 4. That this proof needs the fewest changes is a judgement and is not certified.
+# move with it: those of the reading to the reading's mathematics.yaml, those of the six level-0 pages to
+# library/pages/<atom>.mathematics.yaml, where they now are.
 - id: odd-integers
   where: the reading, problem "The odd integers"
-  claim: Let O be the set of odd integers. Its translates n + O are exactly O (n even) and the even integers (n
-    odd), they are disjoint and cover Z. For every a, the set of b with b + O = a + O is not a + O, and a is not
-    in a + O.
+  claim: Let O be the set of odd integers. Its translates n + O are exactly O (n even) and the even integers (n odd),
+    they are disjoint and cover Z. For every a, the set of b with b + O = a + O is not a + O, and a is not in a +
+    O.
   lean:
     status: certified
     path: lean/Arche/Drills/Claims/Cosets.lean
@@ -98,13 +24,13 @@
     path: lean/Arche/Drills/Claims/Cosets.lean
     declaration: Arche.Drills.Claims.Cosets.never_overlap
     scope: 'For every group and every non-empty subset S: any two left translates of S are equal or disjoint exactly
-      when S is a left coset of a subgroup. If S contains e, this holds exactly when S is a subgroup (this part
-      reuses Claim4 of the reading).'
+      when S is a left coset of a subgroup. If S contains e, this holds exactly when S is a subgroup (this part reuses
+      Claim4 of the reading).'
 - id: index-n
   where: the reading, problem "From two to n"
   claim: Let H be a subgroup of finite index n in a group G, which may be infinite. For each g in G one of g, g²,
-    …, gⁿ is in H. Hence g^(n!) is in H, and so is g^L with L the least common multiple of 1, …, n. For H = {e,
-    (1 2)} in S3, of index 3, the smallest N > 0 with g^N in H for all g is 6.
+    …, gⁿ is in H. Hence g^(n!) is in H, and so is g^L with L the least common multiple of 1, …, n. For H = {e, (1
+    2)} in S3, of index 3, the smallest N > 0 with g^N in H for all g is 6.
   lean:
     status: certified
     path: lean/Arche/Drills/Claims/Lagrange.lean
@@ -120,58 +46,8 @@
     path: lean/Arche/Drills/Claims/Lagrange.lean
     declaration: Arche.Drills.Claims.Lagrange.prime_order
     scope: In every group whose number of elements is a prime, every element is a power, with an exponent that is
-      a natural number, of any given g ≠ e. The proof uses Mathlib's form of Lagrange's theorem, as the reading
-      does with its own.
-- id: free-action
-  where: page Lagrange, the third proof and the comparison
-  claim: If a finite group G acts on a finite set X and no element except e fixes any point, then |G| divides |X|.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Actions.lean
-    declaration: Arche.Drills.Claims.Actions.free_action
-    scope: For every action of a finite group G on a finite set X in which only e fixes a point, |G| divides |X|.
-      The empty set is allowed.
-- id: below-six
-  where: page Lagrange, problem
-  claim: Every group with fewer than six elements is commutative, and S3 is not.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Lagrange.lean
-    declaration: Arche.Drills.Claims.Lagrange.below_six
-    scope: Every finite group with fewer than six elements is commutative, and S3 has six elements and is not commutative.
-- id: round-table
-  where: page Uniform fibres, "In one case"
-  claim: Call two of the 24 seatings of four people on chairs numbered 0 to 3 alike when a rotation of the chairs
-    carries one to the other. Every class has 4 elements, and there are 6 classes.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Counting.lean
-    declaration: Arche.Drills.Claims.Counting.round_table
-    scope: There are 24 seatings of four people on four numbered chairs. Being alike by a rotation of the chairs
-      is an equivalence relation, each class has 4 elements, and there are 6 classes.
-- id: three-pairs
-  where: page Uniform fibres, "Find the map"
-  claim: The map that sends an ordering of six people to the split {first two, next two, last two} has 48 orderings
-    over each split that it reaches, it reaches every split of the six into three pairs, and there are 15 of them.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Counting.lean
-    declaration: Arche.Drills.Claims.Counting.three_pairs
-    scope: The map from the 720 orderings of six people to {first two, next two, last two} reaches exactly the sets
-      of three disjoint pairs, there are 15 of these, and the fibre over each has 48 = 2³·3! orderings. The 15 are
-      listed by computation, and 48 follows because renaming the people carries fibres onto each other. The page's
-      own count of a fibre, by exchanges within pairs and of pairs, is not formalised.
-- id: necklaces
-  where: page Uniform fibres, problem
-  claim: Of the 16 strings of four beads in two colours, taken up to rotation, there are 6 classes, of sizes 1,
-    1, 2, 4, 4, 4. The four rotations leave 16, 2, 4 and 2 strings alone, and a quarter of the sum is 6.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Counting.lean
-    declaration: Arche.Drills.Claims.Counting.necklaces
-    scope: Of the 16 strings of four beads in two colours there are 6 classes under rotation, with 1, 1, 2, 4, 4
-      and 4 elements. The rotations by 0, 1, 2 and 3 places leave 16, 2, 4 and 2 strings alone, and the sum is 4·6.
-      All by computation. The general reason given in the solution, by weights, is not formalised.
+      a natural number, of any given g ≠ e. The proof uses Mathlib's form of Lagrange's theorem, as the reading does
+      with its own.
 - id: lines-in-a-plane
   where: assignment "Every quotient hides a map"
   claim: Over a field with p elements a two-dimensional space has (p² − 1)/(p − 1) = p + 1 lines through the origin,
@@ -180,9 +56,9 @@
     status: certified
     path: lean/Arche/Drills/Claims/Counting.lean
     declaration: Arche.Drills.Claims.Counting.lines_in_a_plane
-    scope: 'For every finite field with p elements, p prime or not, and every space of dimension 2 over it: each
-      line through the origin has p − 1 non-zero vectors, there are (p² − 1)/(p − 1) lines, the division is exact,
-      and the quotient is p + 1. The proof counts the fibres of the map from a non-zero vector to its line.'
+    scope: 'For every finite field with p elements, p prime or not, and every space of dimension 2 over it: each line
+      through the origin has p − 1 non-zero vectors, there are (p² − 1)/(p − 1) lines, the division is exact, and
+      the quotient is p + 1. The proof counts the fibres of the map from a non-zero vector to its line.'
 - id: tiles
   where: assignment "Which sets tile?"
   claim: Exactly 16 subsets of Z/12 of the form {0, x, y} with three elements tile Z/12, that is, some four translates
@@ -194,88 +70,19 @@
     declaration: Arche.Drills.Claims.Tiles.certificate
     scope: 'Exactly 16 subsets of Z/12 with three elements, one of them 0, tile Z/12 by four translates: those whose
       elements leave three different remainders modulo 3. {0, 1, 2} tiles and {0, 1, 3} does not. In every tiling
-      S + T with such an S, T has four elements and one of S and T equals its translate by some t ≠ 0. The proof
-      uses a finite search checked by the kernel. Tilings with other S are not covered.'
-- id: not-a-subgroup-no-relation
-  where: page Coset, table of rivals
-  claim: For a subset S of a group, if “a⁻¹b is in S” is an equivalence relation then S is a subgroup.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.not_a_subgroup_no_relation
-    scope: 'For every subset S of every group: if "a⁻¹b is in S" is an equivalence relation, then S is a subgroup.
-      If S is not a subgroup, at least one of reflexivity, symmetry and transitivity fails.'
-- id: two-sided
-  where: page Coset
-  claim: If an equivalence relation on a group is respected by multiplication on both sides, then the class of e
-    is a normal subgroup.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.two_sided
-    scope: For every equivalence relation on a group that multiplication on both sides respects, the class of e
-      is a normal subgroup N, and the class of each a is aN. That the classes can then be multiplied is not part
-      of the theorem.
-- id: infinite-fibres
-  where: page Uniform fibres
-  claim: 'If every non-empty fibre of f : X → Y is in bijection with F, there is a bijection X → f(X) × F whose
-    first coordinate is f.'
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.infinite_fibres
-    scope: For every map f from X to Y, finite or not, whose non-empty fibres are each in bijection with F, there
-      is a bijection from X to f(X) × F whose first coordinate is f. It uses the axiom of choice to choose a bijection
-      for each fibre, as the page does.
-- id: left-right-pairing
-  where: page Lagrange, third proof
-  claim: gH ↦ Hg⁻¹ is a well defined bijection from the left to the right cosets of H.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.left_right_pairing
-    scope: For every subgroup H of every group, finite or not, aH = bH implies Ha⁻¹ = Hb⁻¹, and gH ↦ Hg⁻¹ is a bijection
-      from the set of left cosets to the set of right cosets.
-- id: image-and-kernel
-  where: page Uniform fibres, neighbours
-  claim: For a homomorphism f from a finite group G, |G| = |ker f| · |f(G)|.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.image_and_kernel
-    scope: For every homomorphism f from a finite group to any group, each non-empty fibre has |ker f| elements,
-      and |G| = |ker f| · |f(G)|, by counting the fibres.
-- id: subsets
-  where: page Uniform fibres
-  claim: For 0 ≤ k ≤ n, the map from the orderings of n things to the set of the first k has k!(n−k)! orderings
-    over each set of k things.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.subsets
-    scope: 'For every set of n things and every k ≤ n: the first k things of an ordering form a set with k elements,
-      and exactly k!(n − k)! orderings give each set with k elements. The resulting number of subsets is not stated.'
-- id: hexagon
-  where: page Lagrange
-  claim: The symmetry group of a regular hexagon has 12 elements and exactly three subgroups with 6 elements.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.hexagon
-    scope: The dihedral group with 12 elements has exactly three subgroups with 6 elements (the proof is that of
-      the drill twelve-and-six). The group is Mathlib's DihedralGroup 6; that it is the symmetry group of a regular
-      hexagon is taken as known.
+      S + T with such an S, T has four elements and one of S and T equals its translate by some t ≠ 0. The proof uses
+      a finite search checked by the kernel. Tilings with other S are not covered.'
 - id: seventy-two
   where: assignment "Which sets tile?", note
-  claim: In Z/72 the sets S = {0, 8, 16, 18, 26, 34} and T = {0, 1, 5, 24, 25, 29, 30, 36, 49, 53, 60, 66} form
-    a tiling, and neither is periodic.
+  claim: In Z/72 the sets S = {0, 8, 16, 18, 26, 34} and T = {0, 1, 5, 24, 25, 29, 30, 36, 49, 53, 60, 66} form a
+    tiling, and neither is periodic.
   lean:
     status: certified
     path: lean/Arche/Drills/Claims/Tiles.lean
     declaration: Arche.Drills.Claims.Tiles.seventy_two
-    scope: Every element of Z/72 is s + t in exactly one way, and neither set equals its translate by any x ≠ 0.
-      By computation checked by the kernel. That no smaller n has such a tiling is quoted (Sands 1962, by way of
-      MathWorld, “Hajós Group”) and not covered.
+    scope: Every element of Z/72 is s + t in exactly one way, and neither set equals its translate by any x ≠ 0. By
+      computation checked by the kernel. That no smaller n has such a tiling is quoted (Sands 1962, by way of MathWorld,
+      “Hajós Group”) and not covered.
 - id: union-of-cosets
   where: assignment "Which sets tile?", part 3
   claim: If a shift by t leaves a set T in a commutative group as it is, then T is a union of cosets of the subgroup
@@ -284,9 +91,9 @@
     status: certified
     path: lean/Arche/Drills/Claims/Tiles.lean
     declaration: Arche.Drills.Claims.Tiles.union_of_cosets
-    scope: For every subset T of every group and every t, tT = T exactly when T is the union of the right cosets
-      Cg, g in T, of the subgroup C of all powers of t. In a commutative group, tT = T makes T the union of the
-      cosets gC. That C has more than one element when t ≠ e is not stated.
+    scope: For every subset T of every group and every t, tT = T exactly when T is the union of the right cosets Cg,
+      g in T, of the subgroup C of all powers of t. In a commutative group, tT = T makes T the union of the cosets
+      gC. That C has more than one element when t ≠ e is not stated.
 - id: shifts-tile
   where: assignment "Which sets tile?", part 2
   claim: In a commutative group, S tiles with the shifts T exactly when every element is t + s in exactly one way;
@@ -295,51 +102,9 @@
     status: certified
     path: lean/Arche/Drills/Claims/Tiles.lean
     declaration: Arche.Drills.Claims.Tiles.shifts_tile
-    scope: 'For any subsets S, T of any commutative group, finite or not: (s, t) ↦ s + t is a bijection from S ×
-      T to G exactly when the translates t + S, t in T, cover G and those for different t are disjoint. Then S and
-      T are not empty, and the same holds with S and T exchanged.'
-- id: product-map
-  where: page Uniform fibres, table and neighbours
-  claim: For subgroups H, K of a group, the fibre of (h, k) ↦ hk over ab consists of the pairs (ax, x⁻¹b) with x
-    in H ∩ K. The map is a homomorphism exactly when every element of H commutes with every element of K.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Remarks.lean
-    declaration: Arche.Drills.Claims.Remarks.product_map
-    scope: For any subgroups H, K of any group, the fibre over ab consists exactly of these pairs, and x ↦ (ax,
-      x⁻¹b) is a bijection from H ∩ K to it. The map is a homomorphism exactly when every element of H commutes
-      with every element of K. The formula |HK| · |H ∩ K| = |H| · |K| is not stated.
-- id: conjugates
-  where: pages Coset and Same size
-  claim: All conjugates gHg⁻¹ contain e, and they partition G exactly when H = G. And haH = aH exactly when a⁻¹ha
-    is in H.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.conjugates
-    scope: 'For every subgroup H of every group: all conjugates contain e, so no two are disjoint; they partition
-      G exactly when H = G; and haH = aH exactly when a⁻¹ha is in H. That a conjugate is a subgroup is proved in
-      left_is_right.'
-- id: right-mirror
-  where: page Coset, table of rivals
-  claim: Let ~ be an equivalence relation on a group that right multiplication respects. Then its classes are the
-    right cosets of a subgroup, and conversely. Left multiplication need not respect them.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.right_mirror
-    scope: For every group and every equivalence relation that right multiplication respects, the class of e is
-      a subgroup H and the class of each a is Ha. Conversely, for every subgroup H the relation Ha = Hb is such
-      a relation. For H = {e, (1 2)} in S3 left multiplication does not respect it.
-- id: meet-then-equal
-  where: page When equal, neighbours
-  claim: If x lies in aH and in bH, then aH = xH = bH.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Cosets.lean
-    declaration: Arche.Drills.Claims.Cosets.disjoint_iff_criterion
-    scope: 'For every subgroup H of every group: if x is in aH and in bH, then aH = xH = bH. So two left cosets
-      are equal exactly when they are not disjoint.'
+    scope: 'For any subsets S, T of any commutative group, finite or not: (s, t) ↦ s + t is a bijection from S × T
+      to G exactly when the translates t + S, t in T, cover G and those for different t are disjoint. Then S and T
+      are not empty, and the same holds with S and T exchanged.'
 - id: some-map
   where: assignment "Every quotient hides a map", part 3
   claim: If m > 0 divides |X| for a finite set X, some map from X has fibres that all have m elements.
@@ -347,17 +112,6 @@
     status: certified
     path: lean/Arche/Drills/Claims/Counting.lean
     declaration: Arche.Drills.Claims.Counting.model
-    scope: For every finite set X and every m > 0 that divides |X| there is a map from X onto a finite set with
-      m elements in every fibre. If every non-empty fibre of a map from X has m elements, then m · |f(X)| = |X|.
-      Whether a natural map exists is not addressed.
-- id: counts-back
-  where: page Lagrange, neighbours
-  claim: If finitely many subsets cover a finite set and their sizes add up to its size, any two of them are disjoint.
-  lean:
-    status: certified
-    path: lean/Arche/Drills/Claims/Counting.lean
-    declaration: Arche.Drills.Claims.Counting.counts_back
-    scope: If finitely many subsets cover a finite set and their sizes add up to its size, any two with different
-      indices are disjoint. Hence, for every subset S of a finite group G, if the number of different left translates
-      of S times |S| is |G|, then different translates are disjoint. That the hypothesis holds for a subgroup (Lagrange)
-      is not proved here.
+    scope: For every finite set X and every m > 0 that divides |X| there is a map from X onto a finite set with m
+      elements in every fibre. If every non-empty fibre of a map from X has m elements, then m · |f(X)| = |X|. Whether
+      a natural map exists is not addressed.

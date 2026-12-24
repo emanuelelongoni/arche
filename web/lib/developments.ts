@@ -35,6 +35,10 @@ export type Block =
   | { type: "pile"; pile: PileView }
   /** A question to answer in writing, with hints and one good answer. */
   | { type: "write"; id: string; name: string; size: "line" | "short" | "proof"; title: string; plain: string; html: string; hints: string[]; model: string; signs: string }
+  /** A statement that no atom holds, with its proof folded away. `name` is its entry in the page's mathematics. */
+  | { type: "claim"; name: string; title: string; html: string; proof: string }
+  /** The neighbours of the page's atom, or the techniques at work in it: only on the page of an atom (lib/pages.ts). */
+  | { type: "neighbours" | "techniques" }
   /** What was written under `id`, shown again. */
   | { type: "recall"; id: string; html: string }
   | { type: "proofs"; view: ProofMapView }
@@ -46,8 +50,9 @@ const DIRECTIVE = /^::(atom|problem|check|proofs|drills)\s+(\S+)\s*$/;
 /** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
 const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
 const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
-/** `:::atom <id> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
-const FENCE = /^:::(atom|pause|note|write|recall)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
+const PLACE = /^::(neighbours|techniques)\s*$/;
+/** `:::atom <id> | <title>`, `:::claim <name> | <title>`, `:::pause`, `:::pause yes`, `:::note`, `:::write <name> <size> | <title>` and `:::recall <name>`, each closed by a line `:::`. */
+const FENCE = /^:::(atom|pause|note|write|recall|claim)(?:\s+([^\s|]+))?(?:\s+(line|short|proof))?(?:\s*\|\s*(.+?))?\s*$/;
 
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
 
@@ -92,12 +97,21 @@ const figure = (dev: string, name: string) => {
 };
 
 /** The figures of a reading, and those of the drills. */
-const figures = (dev: string) => (name: string) => figure(dev, name) ?? drillFigure(name);
+export const figures = (dev: string) => (name: string) => figure(dev, name) ?? drillFigure(name);
+
+/** What is written in the form of a reading: a reading, or the page of an atom. */
+export interface Written {
+  id: string;
+  title: string;
+  source: string;
+  /** The reading whose figures it may use, if that is not itself. */
+  figuresOf?: string;
+}
 
 /** A renderer that sets each note beside the phrase it belongs to, and the source without the notes. */
-function notesOf(dev: Development) {
+function notesOf(dev: Written) {
   const notes = new Map<string, string>();
-  const pic = figures(dev.id);
+  const pic = figures(dev.figuresOf ?? dev.id);
   const source = dev.source.replace(NOTE, (_, name: string, text: string) => {
     notes.set(name, text.replace(/^ {2}/gm, ""));
     return "";
@@ -139,9 +153,9 @@ function sectionsIn(html: string, sections: Section[]): string {
   });
 }
 
-export function readingOf(dev: Development): { blocks: Block[]; sections: Section[] } {
+export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] } {
   const { source, render } = notesOf(dev);
-  const pic = figures(dev.id);
+  const pic = figures(dev.figuresOf ?? dev.id);
   const blocks: Block[] = [];
   const sections: Section[] = [];
   let prose: string[] = [];
@@ -171,6 +185,11 @@ export function readingOf(dev: Development): { blocks: Block[]; sections: Sectio
         blocks.push({ type: "recall", id: `${dev.id}/${f[2]}`, html: render(text) });
         continue;
       }
+      if (f[1] === "claim") {
+        const [says, proof = ""] = text.split(/^\+\+\+$/m);
+        blocks.push({ type: "claim", name: f[2] ?? "", title: inline(f[4] ?? ""), html: render(says), proof: render(proof) });
+        continue;
+      }
       if (f[1] === "write") {
         // The question, then hints after `+++ hint`, then one good answer after `+++`.
         const [ask, ...rest] = text.split(/^(?=\+\+\+)/m);
@@ -182,6 +201,12 @@ export function readingOf(dev: Development): { blocks: Block[]; sections: Sectio
       const a = f[2] ? loadAtom(f[2]) : null;
       if (!a) blocks.push({ type: "missing", what: f[2] ?? "an atom without a name" });
       else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[4] ?? ""), html: render(shape(text)) });
+      continue;
+    }
+    const place = PLACE.exec(lines[i]);
+    if (place) {
+      flush();
+      blocks.push({ type: place[1] as "neighbours" | "techniques" });
       continue;
     }
     const live = LIVE.exec(lines[i]);

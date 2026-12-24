@@ -1,12 +1,14 @@
 import type { Block } from "../lib/developments";
+import type { PageView } from "../lib/pages";
 import type { ProofMapView } from "../lib/proofmap";
 import { plainTitle } from "../lib/render";
 import { kindName, loadAtom } from "../lib/repo";
 import { signsIn } from "../lib/study/words";
-import { AtomBlock } from "./Atom";
+import { AtomBlock, Lean } from "./Atom";
 import { Recall, YesNo } from "./Ask";
 import { Check } from "./Check";
 import { Html } from "./Html";
+import { Neighbours, Techniques } from "./Neighbours";
 import { Pile } from "./Pile";
 import { Answer } from "./study/Answer";
 import { Live } from "./study/Live";
@@ -52,7 +54,8 @@ function ProofMap({ view }: { view: ProofMapView }) {
   );
 }
 
-export function Reading({ blocks, id }: { blocks: Block[]; id?: string }) {
+/** A reading, or with `page` the page of an atom, which is written in the same form. */
+export function Reading({ blocks, id, page }: { blocks: Block[]; id?: string; page?: PageView }) {
   return (
     <article>
       {blocks.map((b, i) => {
@@ -78,6 +81,24 @@ export function Reading({ blocks, id }: { blocks: Block[]; id?: string }) {
             return <div key={i} className="beside" dangerouslySetInnerHTML={{ __html: b.html }} />;
           case "pile":
             return <Pile key={i} pile={b.pile} />;
+          case "neighbours":
+            return page && <Neighbours key={i} page={page} />;
+          case "techniques":
+            return page && <Techniques key={i} page={page} />;
+          case "claim":
+            return (
+              <section key={i} className="atom atom--told" id={b.name || undefined}>
+                <h3 className="atom__title" dangerouslySetInnerHTML={{ __html: b.title }} />
+                <Html className="atom__body" html={b.html} />
+                {b.proof && (
+                  <details>
+                    <summary>Proof</summary>
+                    <Html html={b.proof} />
+                  </details>
+                )}
+                <Lean lean={page?.claims.get(b.name)?.lean} />
+              </section>
+            );
           case "recall":
             return <Recall key={i} id={b.id} title={blocks.flatMap((x) => (x.type === "write" && x.id === b.id ? [x.plain] : []))[0] ?? ""} html={b.html} />;
           case "write":

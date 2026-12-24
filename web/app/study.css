@@ -359,6 +359,66 @@
   }
 }
 
+/* An atom whose page teaches is set as a reading. What the library lists about it stands below, and takes the margin too. */
+.page--taught > :is(.folio__part, .colophon) {
+  clear: both;
+}
+.page--taught > .folio__part {
+  margin-right: calc(-1 * (var(--aside) + var(--gap, 0px)));
+}
+.page--taught > .more {
+  margin-top: 10px;
+}
+.taught__from {
+  margin-top: 64px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.kin__group h3 {
+  margin: 34px 0 10px;
+  padding-top: 14px;
+  border-top: var(--hairline) solid var(--rule-strong);
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.kin {
+  margin: 0 0 1em;
+}
+.kin > div {
+  margin: 0 0 16px;
+}
+.kin dt {
+  font-size: 1.04em;
+  line-height: 1.35;
+}
+.kin dt b {
+  font-weight: 400;
+}
+/* Under a formula the browser draws no line. */
+.kin dt a:has(> .katex:only-child) {
+  border-bottom: 1px solid var(--moss);
+}
+.page--taught h3.atom__title {
+  margin: 0 0 12px;
+  font-weight: 400;
+}
+.kin dt i {
+  margin-left: 10px;
+  font-size: 15.5px;
+  color: var(--canopy);
+}
+.kin dd {
+  margin: 3px 0 0;
+  color: var(--ink-2, var(--ink));
+  text-wrap: pretty;
+}
+/* What needs the reader's hand does not live in a sheet. */
+.sheet :is(.pile, .write, .recall, .beside, .bubble) {
+  display: none;
+}
+
 /* A theorem in a reading: its name is the way to its page. */
 .page .atom__open {
   display: inline-block;

@@ -18,6 +18,8 @@ const clusters = readdirSync(path.join(root, "library/atoms"), { withFileTypes: 
 );
 const each = Math.ceil(want / clusters.length);
 const atoms = clusters.flatMap((c) => Array.from({ length: Math.min(each, c.length) }, (_, i) => c[Math.floor(((i + 0.5) * c.length) / Math.min(each, c.length))]));
+// The atoms whose page teaches.
+const taught = readdirSync(path.join(root, "library/pages")).filter((f) => /^(?!README).*\.md$/.test(f)).map((f) => `/atom/${f.slice(0, -3)}`);
 const garden = JSON.parse(readFileSync(path.join(web, "data/garden.json"), "utf8"));
 const plan = readPlan(root);
 const all = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries));
@@ -51,14 +53,14 @@ function early(html) {
 
 const wrong = {
   "KaTeX error": /katex-error/,
-  "directive not resolved": /(?:>|\n):::?(?:atom|problem|check|drills|note|write|recall|pause)\b/,
+  "directive not resolved": /(?:>|\n):::?(?:atom|problem|check|drills|note|write|recall|pause|claim|neighbours|techniques)\b/,
   "something missing": /is not in the library at present|Missing (?:note|figure):|has a form the reader does not know/,
   "raw [[": /\[\[[a-z]+\.[a-z]/,
   "placeholder left": /@@[MN]\d+@@|\]\[\^|\{\{\d+\}\}/,
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", "/plan", ...trees, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
+const queue = ["/", "/library", "/plan", ...trees, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();
@@ -77,6 +79,7 @@ await Promise.all(
       const seen = text.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<annotation[\s\S]*?<\/annotation>/g, "");
       if (!/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
       if (url === "/library") for (const f of families) if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
+      if (taught.includes(url) && !(seen.includes('class="pile"') && seen.includes('class="kin"'))) bad.push(`${url}: does not show its drills and neighbours`);
       if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);
       if (gathered.includes(url)) {
         const { ids, wrongly } = early(seen);

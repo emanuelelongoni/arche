@@ -1,0 +1,28 @@
+id: x.comb.cooperation.followers
+kind: problem
+cluster: comb-cooperation
+status: draft
+title: Jurors who follow a leader
+gist: Five jurors, of whom some may copy the decision of another one, are compared with three and with one.
+body: |-
+  Each of five jurors is right with the probability $p=\frac35$.
+
+  (a) How probable is it that the majority is right if the five decide independently? How probable is it for three independent jurors?
+
+  (b) Jurors $2$ and $3$ admire juror $1$ and always vote as juror $1$ does. The decisions of the jurors $1$, $4$ and $5$ are independent. How probable is it now that the majority of the five is right?
+
+  (c) In (b) every single juror is still right with the probability $\frac35$. Which assumption of the theorem on juries is violated?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.cooperation.jury
+  capability: state
+  reason: Know what is claimed for independent jurors.
+exercises:
+- atom: comb.cooperation.jury
+  capability: apply
+cue: named
+difficulty:
+- idea

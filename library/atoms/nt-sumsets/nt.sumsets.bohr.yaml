@@ -1,0 +1,23 @@
+id: nt.sumsets.bohr
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Progressions in Bohr sets
+gist: The numbers that are almost periods of a few characters form a large set that contains a long progression
+  around 0.
+body: |-
+  For $t\in\mathbb R$ let $\|t\|$ be the distance of $t$ from the nearest integer. Let $N\ge1$ be an integer, $\Gamma\subseteq\mathbb Z/N$ a set with $k\ge1$ elements, and $0<\varrho<\frac12$. The *Bohr set* with these data is
+  $$B(\Gamma,\varrho)=\Bigl\{x\in\mathbb Z/N:\Bigl\|\frac{\xi x}N\Bigr\|\le\varrho\text{ for all }\xi\in\Gamma\Bigr\}.$$
+  The number $\|\frac{\xi x}N\|$ does not depend on the integers that represent $\xi$ and $x$.
+
+  (a) $|B(\Gamma,\varrho)|\ge\varrho^kN$.
+
+  (b) If $N=p$ is a prime, there is $q\ne0$ in $\mathbb Z/p$ and an integer $l\ge0$ such that the $2l+1$ elements $jq$ with $-l\le j\le l$ are different and lie in $B(\Gamma,\varrho)$, and $2l+1\ge\varrho\,(p^{1/k}-1)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.dirichlet
+  capability: recognise
+  reason: Compare with the approximation of one number by fractions.

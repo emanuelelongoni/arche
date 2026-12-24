@@ -1,0 +1,23 @@
+id: comb.cooperation.core
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: When nobody wants to leave
+gist: A division that satisfies every group exists exactly if no balanced mixture of groups gains more than all
+  players together.
+body: |-
+  Let $N$ be a finite nonempty set of players and $v$ a *game*: a function from the subsets of $N$ to $\mathbb R$ with $v(\varnothing)=0$. For $x\in\mathbb R^N$ and $S\subseteq N$ write $x(S)=\sum_{i\in S}x_i$. The *core* of $v$ is the set of all $x\in\mathbb R^N$ with
+  $$x(N)=v(N)\qquad\text{and}\qquad x(S)\ge v(S)\ \text{ for all }S\subseteq N.$$
+  So $x$ divides what all players gain together, and no group would gain more by itself.
+
+  A family of numbers $w_S\ge0$ for the nonempty sets $S\subseteq N$ is *balanced* if $\sum_{S\ni i}w_S=1$ for each player $i$.
+
+  (Bondareva and Shapley) The core of $v$ is not empty if and only if $\sum_Sw_Sv(S)\le v(N)$ for every balanced family $w$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.choices.shapley
+  capability: recognise
+  reason: 'Know what a game is: a number for every group of players.'

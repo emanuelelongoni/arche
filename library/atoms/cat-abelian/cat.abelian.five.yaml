@@ -1,0 +1,29 @@
+id: cat.abelian.five
+kind: statement
+cluster: cat-abelian
+status: draft
+title: The five lemma in an abelian category
+gist: A morphism between exact sequences of five objects is an isomorphism in the middle if it is one at the four
+  other places.
+body: |-
+  Let the diagram
+  $$\begin{array}{ccccccccc}A_1&\xrightarrow{a_1}&A_2&\xrightarrow{a_2}&A_3&\xrightarrow{a_3}&A_4&\xrightarrow{a_4}&A_5\\\downarrow{\scriptstyle\varphi_1}&&\downarrow{\scriptstyle\varphi_2}&&\downarrow{\scriptstyle\varphi_3}&&\downarrow{\scriptstyle\varphi_4}&&\downarrow{\scriptstyle\varphi_5}\\B_1&\xrightarrow{b_1}&B_2&\xrightarrow{b_2}&B_3&\xrightarrow{b_3}&B_4&\xrightarrow{b_4}&B_5\end{array}$$
+  in an abelian category commute and have exact rows.
+
+  (a) If $\varphi_1$ is an epimorphism and $\varphi_2$ and $\varphi_4$ are monomorphisms, then $\varphi_3$ is a monomorphism.
+
+  (b) If $\varphi_5$ is a monomorphism and $\varphi_2$ and $\varphi_4$ are epimorphisms, then $\varphi_3$ is an epimorphism.
+
+  (c) If $\varphi_1$ is an epimorphism, $\varphi_2$ and $\varphi_4$ are isomorphisms and $\varphi_5$ is a monomorphism, then $\varphi_3$ is an isomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: state
+  reason: Know exact sequences in an abelian category.
+relations:
+- relation: generalises
+  target: mod.exact.five
+  reason: The held theorem is the case of modules.

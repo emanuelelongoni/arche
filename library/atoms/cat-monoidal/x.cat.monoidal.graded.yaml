@@ -1,0 +1,33 @@
+id: x.cat.monoidal.graded
+kind: problem
+cluster: cat-monoidal
+status: draft
+title: A dimension that can be negative
+body: |-
+  Let $k$ be a field. The objects of a category are the vector spaces $V=V_0\oplus V_1$ over $k$ of finite dimension with a fixed decomposition into two subspaces, and the arrows are the linear maps $f$ with $f(V_i)\subseteq W_i$ for $i=0,1$. For $v\in V_i$, $v\ne0$, write $|v|=i$. The tensor product has $(V\otimes W)_0=V_0\otimes W_0\oplus V_1\otimes W_1$ and $(V\otimes W)_1=V_0\otimes W_1\oplus V_1\otimes W_0$. The unit is $k$ with $k_1=0$. For $v\in V_i$ and $w\in W_j$ let
+  $$c(v\otimes w)=w\otimes v,\qquad c'(v\otimes w)=(-1)^{ij}\,w\otimes v.$$
+
+  (a) Show that $c$ and $c'$ are both symmetric braidings.
+
+  (b) Compute the trace of $f:V\to V$ for both.
+
+  (c) What is the dimension of $V$ in the two cases?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.traces
+  capability: read
+  reason: Know the trace and the dimension.
+- atom: cat.monoidal.braided
+  capability: read
+  reason: Know braidings.
+exercises:
+- atom: cat.monoidal.traces
+  capability: apply
+- atom: cat.monoidal.braided
+  capability: apply
+cue: named
+difficulty:
+- idea

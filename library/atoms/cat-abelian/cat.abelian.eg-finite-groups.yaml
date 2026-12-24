@@ -1,0 +1,38 @@
+id: cat.abelian.eg-finite-groups
+kind: example
+cluster: cat-abelian
+status: draft
+title: No injective finite abelian groups except 0
+gist: The finite abelian groups form an abelian category in which only the zero group is injective.
+body: |-
+  Let $\mathcal A$ be the category of finite abelian groups and their homomorphisms. Direct sums, subgroups and quotients of finite abelian groups are finite. So kernels and cokernels are those of abelian groups, monomorphisms are the injective and epimorphisms the surjective homomorphisms, and $\mathcal A$ is abelian.
+
+  Let $I$ be a finite abelian group with $I\ne0$, let $a\in I$ have the order $m>1$, and let $N$ be the order of $I$. The homomorphism $i:\mathbb Z/m\to\mathbb Z/mN$ with $i(1)=N$ is injective. Let $f:\mathbb Z/m\to I$ be the homomorphism with $f(1)=a$. If $gi=f$ for some $g:\mathbb Z/mN\to I$, then
+  $$a=g(N)=N\,g(1)=0,$$
+  a contradiction. So $I$ is not injective.
+
+  So only $0$ is injective, and no group except $0$ has a monomorphism into an injective object of $\mathcal A$. Extensions still exist: $0\to\mathbb Z/2\to\mathbb Z/4\to\mathbb Z/2\to0$ is exact in $\mathcal A$ and does not split.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.injectives
+  capability: apply
+  reason: Test an object for injectivity.
+- atom: cat.abelian.exactness
+  capability: recognise
+  reason: Check the definition of an abelian category.
+relations:
+- relation: contrasts-with
+  target: mod.exact.enough-injectives
+  reason: All abelian groups together have enough injectives, but those that are not 0 are infinite.
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/FiniteGroups.lean
+  declaration: Arche.Lessons.AbelianCategories.FiniteGroups.finite_groups
+  scope: 'All claims of the example, for the full subcategory of the finite groups in the category of abelian groups
+    (in the lowest universe): it is abelian, its inclusion preserves kernels and cokernels, monomorphisms are the
+    injective and epimorphisms the surjective homomorphisms, the homomorphism Z/m → I does not extend along the
+    injective homomorphism Z/m → Z/mN, exactly the groups with one element are injective, only these embed into
+    an injective object, and 0 → Z/2 → Z/4 → Z/2 → 0 is exact and does not split. That the category is abelian uses
+    Mathlib''s theorem on full subcategories closed under kernels, cokernels and finite products.'

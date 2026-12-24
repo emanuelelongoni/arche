@@ -1,0 +1,19 @@
+id: ana.complex-dynamics.false-interior
+kind: refuted-claim
+cluster: ana-complex-dynamics
+status: draft
+title: Julia sets contain no disc
+gist: A claim that extends a property of the Julia sets of polynomials to all rational maps.
+body: 'Let $\widehat{\mathbb C}=\mathbb C\cup\{\infty\}$ be the sphere, with the distance $\chi(z,w)=\frac{2|z-w|}{\sqrt{1+|z|^2}\sqrt{1+|w|^2}}$
+  for $z,w\in\mathbb C$ and $\chi(z,\infty)=\frac2{\sqrt{1+|z|^2}}$. Let $R:\widehat{\mathbb C}\to\widehat{\mathbb
+  C}$ be a rational map of degree at least $2$. Let $J(R)$ be the set of the points $z_0$ at which the iterates
+  are not equicontinuous: there is $\varepsilon>0$ such that for every $\delta>0$ there are $z$ and $n\ge1$ with
+  $\chi(z,z_0)<\delta$ and $\chi(R^n(z),R^n(z_0))\ge\varepsilon$. Then $J(R)$ has no interior points.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.perfect
+  capability: recognise
+  reason: Know that the claim is true for polynomials.

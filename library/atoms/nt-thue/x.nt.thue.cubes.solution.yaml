@@ -1,0 +1,77 @@
+id: x.nt.thue.cubes.solution
+kind: solution
+cluster: nt-thue
+status: draft
+title: Divide by the factor that is not small
+gist: One of the two factors of the form is as large as the square of y, and the other one is an approximation.
+body: |-
+  *The answer*
+
+  (a) Add up the finitely many solutions for $|m|\le M$. (b) Use Thue's theorem with the exponent $\frac52+\varepsilon$. (c) Only $|x^3-2y^3|\ge c$, which is trivial.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The form $x^3-2y^3$ is irreducible over $\mathbb Q$, since $t^3-2$ has no rational zero. By [[nt.thue.thue-equation]] the equation $x^3-2y^3=m$ has finitely many solutions for each of the finitely many integers $m$ with $|m|\le M$.
+
+  *Step 2.* With $\theta=\sqrt[3]2$ we have $|x^3-2y^3|\ge y^2\,|x-\theta y|$ for all integers $x,y$. We have $x^3-2y^3=(x-\theta y)(x^2+\theta xy+\theta^2y^2)$, and the second factor is $\bigl(x+\frac\theta2y\bigr)^2+\frac34\theta^2y^2\ge\frac34\theta^2y^2$. Here $\frac34\theta^2>1$, because $\theta^6=4>\bigl(\frac43\bigr)^3=\frac{64}{27}$.
+
+  *Step 3.* Part (b) holds. The number $\theta$ is algebraic of degree $3$. By [[nt.thue.thue]] with $\kappa=\frac52+\varepsilon$ there is $c>0$ with $\bigl|\theta-\frac pq\bigr|\ge cq^{-\kappa}$ for all $p$ and $q\ge1$. Use this for $\frac xy$, written with the denominator $|y|$. So $|x-\theta y|\ge c|y|^{1-\kappa}$, and by the second step $|x^3-2y^3|\ge c|y|^{3-\kappa}=c|y|^{1/2-\varepsilon}$.
+
+  *Step 4.* Part (c) is answered by $|x^3-2y^3|\ge c$ with some $c>0$. By [[nt.approx.liouville]] the third step can be done with $\kappa=3$, and this gives the exponent $3-\kappa=0$. This is clear anyway, since $x^3-2y^3$ is an integer different from $0$ for $y\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.thue.cubes
+requires:
+- atom: x.nt.thue.cubes
+  capability: read
+  reason: Know the questions.
+- atom: nt.thue.thue-equation
+  capability: apply
+  reason: Count the solutions for each single value.
+- atom: nt.thue.thue
+  capability: apply
+  reason: Bound the distance of a fraction from the cube root of two.
+- atom: nt.approx.liouville
+  capability: apply
+  reason: Compare with the older inequality.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finitely many pairs
+- id: s2
+  output: With $\theta=\sqrt[3]2$ we have $|x^3-2y^3|\ge y^2\,|x-\theta y|$ for all integers $x,y$.
+  title: The factorisation
+- id: s3
+  output: Part (b) holds.
+  title: The inequality
+  after:
+  - s2
+- id: s4
+  output: Part (c) is answered by $|x^3-2y^3|\ge c$ with some $c>0$.
+  title: Liouville's inequality
+  after:
+  - s2
+hypotheses:
+- hypothesis: For (b), $y\ne0$.
+  used_in:
+  - s3
+- hypothesis: For (b), $\varepsilon>0$.
+  used_in:
+  - s3
+- hypothesis: For (b), $\varepsilon<\frac12$.
+  used_in: []
+  note: For larger $\varepsilon$ the exponent is not positive, and the inequality is clear, since $x^3-2y^3$ is
+    an integer different from $0$.
+lean:
+  path: lean/Arche/Lessons/Thue/Cubes.lean
+  declaration: Arche.Lessons.Thue.Cubes.cubes
+  scope: Parts (a), (b) and (c). In (b) the factor x² + θxy + θ²y² ≥ y² and Thue's inequality with the exponent
+    5/2 + ε are used as in the prose. In (c) the same step with Liouville's inequality gives a constant lower bound,
+    and the trivial bound 1 is proved beside it; that Liouville's theorem cannot give more is not formalised.

@@ -1,0 +1,75 @@
+id: cat.abelian.krull-schmidt.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: Exchanging one summand
+gist: A high power of an endomorphism splits the object, and then one summand of the first decomposition can replace
+  a summand of the second.
+body: |-
+  *The idea*
+
+  This is the proof for representations of quivers. Vectors are replaced by generalised elements, and the dimension is replaced by the length.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The kernels of $f,f^2,\ldots$ form an increasing chain and the images a decreasing chain of subobjects. By [[cat.abelian.jordan-hoelder]] there is $m\ge1$ such that $f^m$ and $f^{2m}$ have the same kernel and the same image. Let $x:T\to X$ belong to the kernel and to the image of $f^m$. There are an epimorphism $p$ and $y$ with $xp=f^my$. Then $f^{2m}y=f^mxp=0$, so $f^my=0$, $xp=0$ and $x=0$. So $\ker f^m\oplus\operatorname{im}f^m\to X$ is a monomorphism: if $u+v=0$ with $u$ in the kernel and $v$ in the image, then $v=-u$ belongs to both. Now let $x:T\to X$ be arbitrary. As $f^mx$ belongs to the image of $f^{2m}$, there are an epimorphism $p$ and $y$ with $f^mxp=f^{2m}y$. So $xp=(xp-f^my)+f^my$ with the first summand in the kernel and the second in the image. So the morphism is also an epimorphism by [[cat.abelian.elements]].
+
+  *Step 2.* Part (b) holds. By the first step $\ker f^m$ or $\operatorname{im}f^m$ is $0$. If the image is $0$, then $f^m=0$. If the kernel is $0$, then the image is $X$, so $f^m$ is an isomorphism and $f$ is one too. Let $f+g=h$ be an isomorphism, and let $f$ be none. Then $n=h^{-1}f$ is no isomorphism, so $n^m=0$ for some $m$, and $1-n$ has the inverse $1+n+\cdots+n^{m-1}$. As $1-n=h^{-1}g$, the morphism $g$ is an isomorphism.
+
+  *Step 3.* Each object $X$ of finite length is a direct sum of finitely many indecomposable objects. If $X=0$, the sum is empty. If $X\ne0$ is not indecomposable, it is a direct sum of two objects that are not $0$. Their lengths are smaller by [[cat.abelian.jordan-hoelder]]. Use induction on the length.
+
+  *Step 4.* Let $V_1\oplus\cdots\oplus V_r=X=W_1\oplus\cdots\oplus W_s$ with $r\ge1$ and indecomposable objects of finite length. After a change of the order of the $W_j$ we have $V_1\cong W_1$ and $V_2\oplus\cdots\oplus V_r\cong W_2\oplus\cdots\oplus W_s$. Let $\iota_i,\pi_i$ and $\iota_j',\pi_j'$ be the injections and projections. The identity of $V_1$ is $\sum_j\pi_1\iota_j'\pi_j'\iota_1$. By the second step some summand is an isomorphism, say the one for $j=1$. Let $\alpha=\pi_1'\iota_1:V_1\to W_1$ and $\beta=\pi_1\iota_1':W_1\to V_1$. So $\beta\alpha$ is an isomorphism. No power of $\alpha\beta$ is $0$, because $\beta(\alpha\beta)^m\alpha=(\beta\alpha)^{m+1}$ is an isomorphism of $V_1\ne0$. So $\alpha\beta$ is an isomorphism by the second step, and hence $\alpha$ is one. Let $W'=W_2\oplus\cdots\oplus W_s$ with its injection $\kappa:W'\to X$, which is a kernel of $\pi_1'$. For a generalised element $x$ of $X$ the element $x-\iota_1\alpha^{-1}\pi_1'x$ is killed by $\pi_1'$, so it belongs to $W'$. And $\iota_1v+\kappa w=0$ gives $\alpha v=0$, so $v=0$ and $w=0$. So $V_1\oplus W'\to X$, given by $\iota_1$ and $\kappa$, is an isomorphism. A cokernel of $\iota_1$ is therefore $W'$, and it is also $V_2\oplus\cdots\oplus V_r$.
+
+  *Step 5.* Part (c) holds. The existence is the third step. For the uniqueness use induction on $r$. If $r=0$, then $X=0$ and $s=0$, because indecomposable objects are not $0$. If $r\ge1$, then $X\ne0$ and $s\ge1$, and the fourth step reduces $r$ and $s$ by $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.krull-schmidt
+requires:
+- atom: cat.abelian.jordan-hoelder
+  capability: apply
+  reason: Bound chains of subobjects and use induction on the length.
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Check a monomorphism and an epimorphism on generalised elements.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Conclude that a morphism is an isomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Powers split the object
+- id: s2
+  output: Part (b) holds.
+  title: Endomorphisms of indecomposable objects
+  after:
+  - s1
+- id: s3
+  output: Each object $X$ of finite length is a direct sum of finitely many indecomposable objects.
+  title: A decomposition exists
+- id: s4
+  output: Let $V_1\oplus\cdots\oplus V_r=X=W_1\oplus\cdots\oplus W_s$ with $r\ge1$ and indecomposable objects of
+    finite length.
+  title: One summand is exchanged
+  after:
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: The decomposition is unique
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/KrullSchmidt.lean
+  declaration: Arche.Lessons.AbelianCategories.KrullSchmidt.krull_schmidt
+  scope: Parts (a), (b), (c) in the five steps of the prose, with generalised elements for Fitting's lemma. Direct
+    sums are biproducts over Fin r and Fin s, and the uniqueness gives r = s and a bijection of the indices with
+    isomorphic summands. That the kernels and images of the powers become constant is derived from the strict growth
+    of the length of subobjects, which is bounded by the length of X, and not from part (c) of the Jordan-Hölder
+    atom directly.

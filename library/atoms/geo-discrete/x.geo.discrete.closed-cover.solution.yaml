@@ -36,3 +36,9 @@ steps:
 - id: s2
   output: $S^d$ is the union of $d+2$ closed sets without opposite points.
   title: One set more
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/ClosedCover.lean
+  declaration: Arche.Lessons.DiscreteGeometry.ClosedCover.closed_cover
+  scope: Both parts and the answer that d+2 is the least number. Step 1 uses the distances to the first d sets and
+    the certified Borsuk-Ulam theorem, with empty sets replaced by a point; Step 2 uses the simplex with vertices
+    e_0, ..., e_d and minus their sum and the half-lines through its sides.

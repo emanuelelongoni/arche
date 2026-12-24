@@ -1,0 +1,103 @@
+id: ana.conservation.kruzhkov.proof
+kind: proof
+cluster: ana-conservation
+status: draft
+title: Double the variables
+gist: Each solution is compared with the values of the other one as constants, and then the two sets of variables
+  are brought together.
+body: |-
+  *The idea*
+
+  If $v$ were a constant $k$, the entropy inequality for $u$ would be the claim in differential form. So one takes for $k$ the value of $v$ at another point $(y,\tau)$, and then lets $(y,\tau)$ tend to $(x,t)$.
+
+  *The argument*
+
+  Let $q(a,b)=\operatorname{sgn}(a-b)(f(a)-f(b))$. For $a,b\in[-M,M]$ we have $|q(a,b)|\le L|a-b|$, and $q$ is Lipschitz continuous with the constant $L$ in each variable: for fixed $b$ the function $a\mapsto q(a,b)$ is continuous and has the derivative $\pm f'(a)$ for $a\ne b$, and $q(a,b)=q(b,a)$.
+
+  *Step 1.* For every $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$ with $\varphi\ge0$ we have
+  $$\int_0^\infty\int_{\mathbb R}\bigl(|u-v|\,\varphi_t+q(u,v)\,\varphi_x\bigr)\,dx\,dt\ge0.$$
+  Let $\rho\ge0$ be a smooth function on $\mathbb R$ with $\int\rho=1$, $\rho(-r)=\rho(r)$ and $\rho(r)=0$ for $|r|\ge1$, and let $\rho_\delta(r)=\frac1\delta\rho\bigl(\frac r\delta\bigr)$. For small $\delta>0$
+  $$\Phi(x,t,y,\tau)=\varphi\Bigl(\frac{x+y}2,\frac{t+\tau}2\Bigr)\,\rho_\delta\Bigl(\frac{x-y}2\Bigr)\,\rho_\delta\Bigl(\frac{t-\tau}2\Bigr)$$
+  is a test function of $(x,t)$ for fixed $(y,\tau)$, and the other way round, and it is $0$ unless $t,\tau>0$. Use the inequality for $u$ with $k=v(y,\tau)$ and integrate over $(y,\tau)$. Use the one for $v$ with $k=u(x,t)$ and integrate over $(x,t)$. The sum is
+  $$\int\int\int\int\bigl(|u(x,t)-v(y,\tau)|\,(\Phi_t+\Phi_\tau)+q(u(x,t),v(y,\tau))\,(\Phi_x+\Phi_y)\bigr)\,dx\,dt\,dy\,d\tau\ge0.$$
+  In $\Phi_t+\Phi_\tau$ the derivatives of $\rho_\delta$ cancel, and what is left is $\varphi_t\rho_\delta\rho_\delta$. In the same way $\Phi_x+\Phi_y=\varphi_x\rho_\delta\rho_\delta$. Substitute $x=X+r$, $y=X-r$, $t=T+\theta$, $\tau=T-\theta$. Up to the factor $4$ the integral is
+  $$\int\int\rho_\delta(r)\rho_\delta(\theta)\,g(r,\theta)\,dr\,d\theta$$
+  with
+  $$g(r,\theta)=\int\int\bigl(|u(X+r,T+\theta)-v(X-r,T-\theta)|\,\varphi_t(X,T)+q\bigl(u(X+r,T+\theta),v(X-r,T-\theta)\bigr)\varphi_x(X,T)\bigr)\,dX\,dT.$$
+  The function $g$ is continuous at $(0,0)$. For this, $|a-b|$ and $q(a,b)$ are Lipschitz continuous, and shifts of a function that is integrable over bounded sets are continuous in the mean on bounded sets, by the second step of [[ana.sobolev.weak.proof]]. So for $\delta\to0$ the integral tends to $g(0,0)$, and $g(0,0)\ge0$ is the claim.
+
+  Let $R,T>0$, let $\gamma:\mathbb R\to[0,1]$ be smooth and not increasing, $1$ for $r\le0$ and $0$ for large $r$, and for $0<t<T$ let $a(t)=\int|u(x,t)-v(x,t)|\,\gamma\bigl(|x|-R-L(T-t)\bigr)\,dx$.
+
+  *Step 2.* There is a set $N$ of measure $0$ with $a(t_2)\le a(t_1)$ for all $t_1<t_2$ in $(0,T)\setminus N$. Let $h\ge0$ be in $\mathcal D((0,T))$. The function $\varphi(x,t)=h(t)\gamma(|x|-R-L(T-t))$ is a test function: near $x=0$ it does not depend on $x$. We have
+  $$\varphi_t=h'\gamma+hL\gamma',\qquad\varphi_x=h\gamma'\operatorname{sgn}(x).$$
+  As $\gamma'\le0$ and $|q(u,v)|\le L|u-v|$, we have $|u-v|\,hL\gamma'+q(u,v)\,h\gamma'\operatorname{sgn}(x)\le0$. So the first step gives $\int_0^Ta(t)h'(t)\,dt\ge0$. For $t_1<t_2$ take for $h$ a smooth function that rises from $0$ to $1$ on $[t_1,t_1+\delta]$ and falls to $0$ on $[t_2,t_2+\delta]$, with $|h'|\le\frac2\delta$; more exactly $h(t)=\int_0^t\bigl(\beta_\delta(r-t_1)-\beta_\delta(r-t_2)\bigr)dr$ with $\beta_\delta\ge0$ smooth, $\beta_\delta\le\frac2\delta$, $\beta_\delta=0$ outside of $[0,\delta]$ and $\int\beta_\delta=1$. For $\delta\to0$ the integral tends to $a(t_1)-a(t_2)$ for almost all $t_1$ and $t_2$, namely if the averages of $|a(t)-a(t_i)|$ over $[t_i,t_i+\delta]$ tend to $0$.
+
+  *Step 3.* The theorem holds. In the second step let $t_1\to0$ outside of a set of measure $0$. By the condition on the initial values, the numbers $a(t_1)$ tend to $\int|u_0-v_0|\,\gamma(|x|-R-LT)\,dx$. So for almost all $t\in(0,T)$
+  $$\int|u(x,t)-v(x,t)|\,\gamma\bigl(|x|-R-L(T-t)\bigr)\,dx\le\int|u_0(x)-v_0(x)|\,\gamma(|x|-R-LT)\,dx.$$
+  Choose a sequence of such $\gamma$ that decreases to the function that is $1$ for $r\le0$ and $0$ for $r>0$. Then for almost all $t\in(0,T)$
+  $$\int_{-R}^R|u(x,t)-v(x,t)|\,dx\le\int_{-R-LT}^{R+LT}|u_0(x)-v_0(x)|\,dx.$$
+  This holds outside of one set of measure $0$ for all rational $R>0$ and all rational $T>t$ at once. Let $T$ decrease to $t$ through rational numbers. This gives the inequality with $R+Lt$ for rational $R$, and by continuity in $R$ for all $R>0$. If $u_0=v_0$, then $u=v$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.conservation.kruzhkov
+requires:
+- atom: ana.conservation.entropy
+  capability: apply
+  reason: Use the inequality with a value of the other solution as the constant.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the variables of both solutions.
+- atom: ana.sobolev.weak.proof
+  capability: apply
+  reason: Use that shifts are continuous in the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$ with $\varphi\ge0$ we have $\int_0^\infty\int_{\mathbb
+    R}\bigl(|u-v|\,\varphi_t+q(u,v)\,\varphi_x\bigr)\,dx\,dt\ge0$.
+  title: An inequality for the difference
+- id: s2
+  output: There is a set $N$ of measure $0$ with $a(t_2)\le a(t_1)$ for all $t_1<t_2$ in $(0,T)\setminus N$.
+  title: The difference on a shrinking interval
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The initial values
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuously differentiable
+  used_in:
+  - s1
+- hypothesis: $L$ is the maximum of $|f'|$ on $[-M,M]$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $u$ and $v$ satisfy the inequality for all constants
+  used_in:
+  - s1
+- hypothesis: $u$ and $v$ have the initial values $u_0$ and $v_0$
+  used_in:
+  - s3
+- hypothesis: $|u|,|v|\le M$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ConservationLaws/Kruzhkov.lean
+  declaration: Arche.Lessons.ConservationLaws.Kruzhkov.kruzhkov
+  scope: 'The inequality for almost every t > 0 and all R > 0, the uniqueness of the entropy solution, and for almost
+    every t > 0 and all R > 0 the equality of two solutions almost everywhere on [-R,R] at the time t if u₀ = v₀
+    on [-R-Lt,R+Lt] (in Lean at every point of this interval, in the prose almost everywhere); L is the maximum
+    of |f''| on [-M,M]. All three steps follow the prose: the doubled variables with the kernel ρ_δρ_δ and the substitution
+    (Doubling.lean), the test function h(t)γ(|x|-R-L(T-t)) with the Lebesgue points of a (Shrinking.lean), and t₁
+    → 0, the decreasing γ, rational R and T. The function h is a difference of two smooth steps, whose derivative
+    is bounded by a constant times 1/δ in place of 2/δ. Existence, which the statement quotes without proof, is
+    not formalised.'

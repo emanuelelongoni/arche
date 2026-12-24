@@ -1,0 +1,32 @@
+id: nt.tate.measure
+kind: statement
+cluster: nt-tate
+status: draft
+title: Integration over the ideles
+gist: The idele group has an invariant measure, the ideles of absolute value one modulo the field have a finite
+  volume, and the zeta integral converges for exponents above one.
+body: |-
+  Let $K$ be a number field of degree $n$ with the idele group $J$ and the group $J^1$ of the ideles of absolute value $1$. Let $J_f$ be the group of the finite parts of ideles, $\widehat{\mathcal O}^\times=\prod_{v\text{ finite}}\mathcal O_v^\times$ and $K_\infty^\times=\prod_{v\text{ infinite}}K_v^\times$, so that $J=K_\infty^\times\times J_f$. For $t>0$ let $\iota(t)$ be the idele with the component $t^{1/n}$ at all infinite places and $1$ at all finite places.
+
+  On $K_\infty^\times$ let $d^\times x$ be the product of the measures $\frac{dx}{|x|}$ for the real places and $\frac{2\,du\,dv}{u^2+v^2}$ with $x=u+iv$ for the complex ones.
+
+  (a) There is exactly one measure on $J_f$ that is invariant under translations and for which $\widehat{\mathcal O}^\times$ has the measure $1$. The product with $d^\times x$ is an invariant measure $d^\times a$ on $J$.
+
+  (b) Every idele is $a=b\,\iota(t)$ with exactly one $b\in J^1$ and one $t>0$, and $t=|a|$. There is an invariant measure $db$ on $J^1$ with $d^\times a=db\,\frac{dt}t$. The map $b\mapsto b^{-1}$ preserves it.
+
+  (c) There is a Borel set $F\subseteq J^1$ that contains exactly one element of each coset of $K^\times$. Its measure $\kappa$ is positive and finite and does not depend on the choice of $F$.
+
+  (d) For $f\in\mathcal S(\mathbb A)$ and $\operatorname{Re}s>1$ the integral
+  $$Z(f,s)=\int_Jf(a)\,|a|^s\,d^\times a$$
+  converges absolutely.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the idele group and the absolute value.
+- atom: nt.tate.schwartz
+  capability: read
+  reason: Know Schwartz functions on the adeles.

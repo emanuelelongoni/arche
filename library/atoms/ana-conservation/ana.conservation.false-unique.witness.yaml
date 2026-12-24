@@ -1,0 +1,58 @@
+id: ana.conservation.false-unique.witness
+kind: witness
+cluster: ana-conservation
+status: draft
+title: A fan, a jump, and something from nothing
+gist: From the same step one can start a jump or a fan, and even the zero function can split into three jumps.
+body: |-
+  Let $f(u)=\frac{u^2}2$. By [[ana.conservation.jump]] a jump from $u_-$ to $u_+$ has to move with the speed $\frac{u_-+u_+}2$.
+
+  *Two solutions for a step*
+
+  Let $u_0(x)=0$ for $x<0$ and $u_0(x)=1$ for $x>0$. The first solution is the *jump*
+  $$u(x,t)=0\ \text{ for }x<\frac t2,\qquad u(x,t)=1\ \text{ for }x>\frac t2.$$
+  The second one is the *fan*
+  $$v(x,t)=0\ \text{ for }x\le0,\qquad v(x,t)=\frac xt\ \text{ for }0\le x\le t,\qquad v(x,t)=1\ \text{ for }x\ge t.$$
+  In the fan $v_t+v\,v_x=-\frac x{t^2}+\frac xt\cdot\frac1t=0$, and $v$ is continuous for $t>0$, so the jump condition holds on the lines $x=0$ and $x=t$. The condition of [[ana.conservation.jump]] is local. With a partition of the test function into finitely many parts, each of which meets at most one of the lines, it gives the weak form for all test functions that are $0$ near $t=0$. For $t\to0$ both functions differ from $u_0$ only on an interval of length at most $t$. So by the remark on initial values in [[ana.conservation.weak]] both are weak solutions.
+
+  *Something from nothing*
+
+  Let $u_0=0$. One weak solution is $0$. Another one is
+  $$w(x,t)=-1\ \text{ for }-\frac t2<x<0,\qquad w(x,t)=1\ \text{ for }0<x<\frac t2,\qquad w(x,t)=0\ \text{ for }|x|>\frac t2.$$
+  The jump from $0$ to $-1$ moves with the speed $-\frac12$, the one from $-1$ to $1$ with the speed $0$, and the one from $1$ to $0$ with the speed $\frac12$, as it must be.
+
+  *What is missing*
+
+  The jumps from $0$ to $1$ and from $-1$ to $1$ go upwards. Near them the lines $x=x_0+ct$, on which a value $c$ travels, come out of the jump. So the values next to the jump are not determined by the initial values, and the jump invents them. An additional condition has to exclude this: see [[ana.conservation.entropy]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.conservation.false-unique
+requires:
+- atom: ana.conservation.jump
+  capability: apply
+  reason: Check the speeds of all jumps.
+- atom: ana.conservation.weak
+  capability: apply
+  reason: Reduce the initial values to convergence in the mean.
+relations:
+- relation: contrasts-with
+  target: ana.conservation.entropy
+  reason: The condition defined there excludes the superfluous solutions.
+parts:
+- id: two-solutions-for-a-step
+  title: Two solutions for a step
+- id: something-from-nothing
+  title: Something from nothing
+- id: what-is-missing
+  title: What is missing
+lean:
+  path: lean/Arche/Lessons/ConservationLaws/FalseUnique.lean
+  declaration: Arche.Lessons.ConservationLaws.FalseUnique.false_unique
+  scope: For the flux u²/2 the jump and the fan are weak solutions for the same step, 0 and the function with three
+    jumps are weak solutions for u₀ = 0, both pairs differ on a set of positive measure, and so the claim is refuted.
+    As in the prose, each line is treated by the certified jump condition, a finite partition of the test function
+    joins the local statements, and the initial values are handled by the remark in ana.conservation.weak, which
+    is proved in Shared.lean. On the lines themselves the functions get one of the two neighbouring values. The
+    remarks in the part "What is missing" are not formalised.

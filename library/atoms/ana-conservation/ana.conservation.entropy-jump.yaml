@@ -1,0 +1,26 @@
+id: ana.conservation.entropy-jump
+kind: statement
+cluster: ana-conservation
+status: draft
+title: Which jumps are allowed
+gist: A jump satisfies the entropy condition exactly if the graph of the flux lies on the right side of its chord.
+body: |-
+  Let $f$, $s$, $V$, $u$, $u_-$ and $u_+$ be as in [[ana.conservation.jump]]: $f$ is a continuously differentiable flux, the curve $x=s(t)$ divides the open set $V$ into two parts, and $u$ is continuously differentiable on each part with the limits $u_-(t)$ from the left and $u_+(t)$ from the right. Suppose that $u_t+f(u)_x=0$ in both parts and that $s'(u_+-u_-)=f(u_+)-f(u_-)$ on the curve. For fixed $t$ with $u_-(t)\ne u_+(t)$ let $\ell$ be the linear function with $\ell(u_\pm)=f(u_\pm)$, whose slope is $s'(t)$.
+
+  (a) The inequality
+  $$\int\int_V\bigl(|u-k|\,\varphi_t+\operatorname{sgn}(u-k)(f(u)-f(k))\,\varphi_x\bigr)\,dx\,dt\ge0$$
+  holds for all $k\in\mathbb R$ and all $\varphi\in\mathcal D(V)$ with $\varphi\ge0$ if and only if for every $t$ with $u_-(t)\ne u_+(t)$ and every $k$ between $u_-(t)$ and $u_+(t)$
+  $$f(k)\ge\ell(k)\ \text{ in the case }u_-<u_+,\qquad f(k)\le\ell(k)\ \text{ in the case }u_->u_+.$$
+
+  (b) If $f$ is strictly convex, this says that $u_-(t)\ge u_+(t)$ for all $t$: only jumps downwards are allowed.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.entropy
+  capability: read
+  reason: Know the inequality for the distance to a constant.
+- atom: ana.conservation.jump
+  capability: read
+  reason: Know the situation near a jump and its speed.

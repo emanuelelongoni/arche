@@ -1,0 +1,28 @@
+id: nt.tate.transform
+kind: statement
+cluster: nt-tate
+status: draft
+title: The Fourier transform on the adeles
+gist: The transform is well defined, applying it twice reverses the sign of the argument, and stretching by an idele
+  has the expected effect.
+body: |-
+  Let $K$ be a number field with the discriminant $d$, and use the notation of [[nt.tate.schwartz]].
+
+  (a) The function $\psi_K$ is well defined. It is a continuous homomorphism from $\mathbb A$ to the circle, and $\psi_K(x)=1$ for all $x\in K$.
+
+  (b) For every fractional ideal $I$ the set $I^\vee$ is a fractional ideal, $(I^\vee)^\vee=I$ and $N(I)\,N(I^\vee)=\frac1{|d|}$. An element $y\in\mathbb A_f$ satisfies $\psi_f(xy)=1$ for all $x\in\widehat I$ if and only if $y\in\widehat{I^\vee}$.
+
+  (c) If $f\in\mathcal S(\mathbb A)$, then $\hat f$ is well defined, $\hat f\in\mathcal S(\mathbb A)$, and $\hat{\hat f}(x)=f(-x)$ for all $x\in\mathbb A$.
+
+  (d) Let $f\in\mathcal S(\mathbb A)$, let $a$ be an idele and $f_a(x)=f(ax)$. Then $f_a\in\mathcal S(\mathbb A)$ and $\hat f_a(y)=|a|^{-1}\hat f(a^{-1}y)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.tate.schwartz
+  capability: read
+  reason: Know the character, the measure and the functions.
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the absolute value of an idele.

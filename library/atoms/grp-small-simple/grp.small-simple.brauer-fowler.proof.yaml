@@ -1,0 +1,68 @@
+id: grp.small-simple.brauer-fowler.proof
+kind: proof
+cluster: grp-small-simple
+status: draft
+title: Count the products of two involutions
+gist: The products of two conjugate involutions are so many that some element must be such a product very often,
+  and then its centraliser is large.
+body: |-
+  *The argument*
+
+  Let $K$ be the conjugacy class of $t$, and let $n=|K|=\frac{|G|}m$. Since $t$ is not central, $n\ge2$.
+
+  *Step 1.* For each $g\in G$ there are at most $|C_G(g)|$ pairs $(x,y)$ in $K\times K$ with $xy=g$. If $xy=g$, then $x^{-1}gx=yx=(xy)^{-1}=g^{-1}$, since $x$ and $y$ are their own inverses. If $(x',y')$ is another such pair, then $x$ and $x'$ both conjugate $g$ to $g^{-1}$, so $x'x^{-1}$ commutes with $g$. So there are at most $|C_G(g)|$ possible $x$, and $y=x^{-1}g$ is determined by $x$.
+
+  *Step 2.* Part (a) holds. There are $n(n-1)$ pairs $(x,y)$ in $K\times K$ with $x\ne y$, and for them $xy\ne1$. Let $c$ be the greatest value of $|C_G(g)|$ for $g\ne1$. By the first step $n(n-1)\le(|G|-1)c<|G|c$. So
+  $$\frac{|G|}c<\frac{|G|^2}{n(n-1)}=\frac{m^2n}{n-1}\le2m^2,$$
+  because $n\ge2$. For $g\ne1$ with $|C_G(g)|=c$ we have $[G:C_G(g)]=\frac{|G|}c<2m^2$.
+
+  *Step 3.* Part (b) holds. Let $G$ be simple. As $t$ is not central, $G$ is not abelian, and its centre is trivial. So $C_G(g)\ne G$ for the element $g$ of (a). Let $k=[G:C_G(g)]\le2m^2-1$. The action of $G$ on the $k$ cosets of $C_G(g)$ is a homomorphism $G\to S_k$. Its kernel is contained in $C_G(g)$, so it is not $G$, and it is trivial since $G$ is simple. So $|G|\le k!\le(2m^2-1)!$.
+
+  The last statement follows. If $t$ is central in a simple group, the group has the order $2$. Otherwise $m=|C|$, the order of $G$ is bounded, and there are only finitely many groups of each order. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.small-simple.brauer-fowler
+requires:
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The number of conjugates of the involution is an index.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A simple group acts faithfully on the cosets of a proper subgroup.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $g\in G$ there are at most $|C_G(g)|$ pairs $(x,y)$ in $K\times K$ with $xy=g$.
+  title: How often an element is a product
+- id: s2
+  output: Part (a) holds.
+  title: An element with a large centraliser
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The bound for simple groups
+  after:
+  - s2
+hypotheses:
+- hypothesis: t is an involution
+  used_in:
+  - s1
+- hypothesis: t is not central
+  used_in:
+  - s2
+- hypothesis: G is simple, in (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/CountingInvolutions/BrauerFowler.lean
+  declaration: Arche.Lessons.CountingInvolutions.BrauerFowler.brauerFowler
+  scope: 'Parts (a) and (b) for a finite group with a noncentral involution, by the three steps of the prose: at
+    most |C(g)| pairs in the class of t have the product g, the count of the pairs of different elements, and the
+    action on the cosets of the centraliser. The last statement says that for each finite group C a finite list
+    of groups contains, up to isomorphism, every finite simple group with an involution whose centraliser is isomorphic
+    to C. The history and the numbers for A5 are not formalised.'

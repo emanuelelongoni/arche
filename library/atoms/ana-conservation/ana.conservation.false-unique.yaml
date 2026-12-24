@@ -1,0 +1,21 @@
+id: ana.conservation.false-unique
+kind: refuted-claim
+cluster: ana-conservation
+status: draft
+title: A weak solution is not determined by its initial values
+gist: The weak form alone allows several solutions with the same initial values.
+body: Let $f:\mathbb R\to\mathbb R$ be continuously differentiable and $u_0:\mathbb R\to\mathbb R$ bounded and measurable.
+  Then there is at most one weak solution of $u_t+f(u)_x=0$ with the initial values $u_0$, up to a set of measure
+  $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.weak
+  capability: read
+  reason: Know the notion of solution that is used.
+relations:
+- relation: contrasts-with
+  target: ana.pde.burgers
+  reason: A smooth solution is determined by its initial values.

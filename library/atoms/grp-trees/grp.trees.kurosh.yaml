@@ -1,0 +1,20 @@
+id: grp.trees.kurosh
+kind: statement
+cluster: grp-trees
+status: draft
+title: Kurosh's theorem
+gist: Each subgroup of a free product is a free product of a free group and of conjugates of subgroups of the factors.
+body: |-
+  Let $P$ be the free product of a family of groups $(A_i)_{i\in I}$, and let $H$ be a subgroup of $P$. Then $H$ is a free product
+  $$H=F*\mathop{\ast}_{k}\,H_k,$$
+  where $F$ is a free group and each $H_k$ has the form $H\cap xA_ix^{-1}$ with some $i\in I$ and $x\in P$. More precisely, for each $i$ one can take one $x$ from each double coset $HxA_i$, if it is chosen suitably.
+
+  So a subgroup of $P$ that contains no conjugate of an element different from $1$ of a factor is free. For example, the kernel of the homomorphism $A*B\to A\times B$ is free.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.free.free-product-normal-form
+  capability: recognise
+  reason: Know free products and their reduced sequences.

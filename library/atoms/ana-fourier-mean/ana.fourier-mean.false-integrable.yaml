@@ -1,0 +1,20 @@
+id: ana.fourier-mean.false-integrable
+kind: refuted-claim
+cluster: ana-fourier-mean
+status: draft
+title: Partial sums do not always converge in the mean of order one
+gist: The theorem of M. Riesz does not extend to integrable functions.
+body: Let $f:\mathbb R\to\mathbb C$ be periodic with the period $1$ and integrable over $[0,1]$, and let $S_Nf(x)=\sum_{|n|\le
+  N}\hat f(n)e^{2\pi inx}$. Then $\int_0^1|S_Nf(x)-f(x)|\,dx\to0$ for $N\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums.
+relations:
+- relation: contrasts-with
+  target: ana.hardy.conjugate
+  reason: There the exponent is greater than one, and the conclusion is true.

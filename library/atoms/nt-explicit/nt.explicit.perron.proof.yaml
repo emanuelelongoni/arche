@@ -1,0 +1,65 @@
+id: nt.explicit.perron.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: Close the path on the side where the power is small
+gist: The segment is completed to a rectangle and to a circle, and each gives one of the two bounds.
+body: |-
+  *The idea*
+
+  For $y>1$ the function $y^s$ is small on the left, and the only pole $s=0$ is there. For $y<1$ it is small on the right, where no pole is.
+
+  *The argument*
+
+  The residue of $\frac{y^s}s$ at $0$ is $1$. We use [[ana.complex.residue]] also for rectangles and for parts of circles cut off by a line. Its proof is valid for them: after the term $\frac1s$ is subtracted, the function is holomorphic on $\mathbb C$, and the integral of $\frac1s$ along such a path around $0$ is $2\pi i$, since the angle grows by $2\pi$.
+
+  *Step 1.* We have $|I(y,T)-\delta(y)|\le\frac{y^c}{\pi T|\ln y|}$ for $y\ne1$. Let $y>1$ and $U>0$. The rectangle with the corners $c\pm iT$ and $-U\pm iT$ contains $0$. On the left side $\bigl|\frac{y^s}s\bigr|\le\frac{y^{-U}}U$, and the length is $2T$. So its contribution tends to $0$ for $U\to\infty$. On each horizontal side $|s|\ge T$, so the contribution is at most $\frac1{2\pi}\int_{-\infty}^c\frac{y^\sigma}Td\sigma=\frac{y^c}{2\pi T\ln y}$. For $y<1$ use the corners $U\pm iT$ on the right. There is no pole inside, and the same estimates hold with $\int_c^\infty y^\sigma d\sigma=\frac{y^c}{|\ln y|}$.
+
+  *Step 2.* We have $|I(y,T)-\delta(y)|\le y^c$ for $y\ne1$. Let $r=|c+iT|$. The circle around $0$ with the radius $r$ passes through $c\pm iT$. For $y>1$ complete the segment by the arc on the left. On it $|y^s|\le y^c$ and $\bigl|\frac1s\bigr|=\frac1r$, and its length is at most $2\pi r$. The closed path contains the pole. For $y<1$ use the arc on the right, where again $|y^s|\le y^c$, and there is no pole inside.
+
+  *Step 3.* For $y=1$ the bound holds. We have
+  $$I(1,T)=\frac1{2\pi}\int_{-T}^T\frac{dt}{c+it}=\frac1{2\pi}\int_{-T}^T\frac{c\,dt}{c^2+t^2}=\frac1\pi\arctan\frac Tc=\frac12-\frac1\pi\arctan\frac cT.$$
+  And $0<\arctan u<u$ for $u>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.explicit.perron
+requires:
+- atom: ana.complex.residue
+  capability: apply
+  reason: It evaluates the integral along the closed paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|I(y,T)-\delta(y)|\le\frac{y^c}{\pi T|\ln y|}$ for $y\ne1$.
+  title: The bound with the logarithm
+- id: s2
+  output: We have $|I(y,T)-\delta(y)|\le y^c$ for $y\ne1$.
+  title: The bound without the logarithm
+- id: s3
+  output: For $y=1$ the bound holds.
+  title: The case of one
+hypotheses:
+- hypothesis: $y\ne1$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $c>0$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: The pole lies to the left of the segment.
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/Perron.lean
+  declaration: Arche.Lessons.ExplicitFormula.Perron.perron
+  scope: 'Both bounds for all c, T, y > 0, with the integral along the segment written as an integral over t in
+    [-T,T], s = c+it. The three steps are those of the prose: the rectangles to -U and to U with U → ∞, the left
+    and the right arc of the circle through c ± iT, and the arctangent for y = 1. The residue theorem for rectangles
+    is proved in Shared.lean (polar parts subtracted, the integral of 1/s by branches of the logarithm); for the
+    arcs 1/s is subtracted and the entire rest has a primitive.'

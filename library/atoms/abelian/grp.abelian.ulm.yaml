@@ -1,0 +1,38 @@
+id: grp.abelian.ulm
+kind: statement
+cluster: abelian
+status: draft
+title: Ulm's theorem
+gist: A countable abelian p-group without divisible subgroups is determined by its Ulm invariants.
+body: |-
+  Let $p$ be a prime number, and let $A$ and $B$ be countable reduced abelian $p$-groups. Then $A\cong B$ if and only if $f_\sigma(A)=f_\sigma(B)$ for all ordinals $\sigma$. (Ulm)
+
+  *Two consequences*
+
+  If $p^nA=0$ for some $n$ and $A$ is countable, then $f_k(A)=0$ for $k\ge n$ and for infinite ordinals. The direct sum of $f_k(A)$ cyclic groups of order $p^{k+1}$ for $k<n$ has the same invariants, and it is countable because the numbers $f_k(A)$ are countable. So $A$ is a direct sum of cyclic groups.
+
+  If $A$ and $B$ are countable abelian $p$-groups that need not be reduced, they are isomorphic exactly if their reduced parts have the same Ulm invariants and their divisible parts have the same number of summands $\mathbb Z(p^\infty)$. By [[grp.abelian.divisible-and-reduced-parts]] each group determines its divisible part and, up to isomorphism, its reduced part. By [[grp.abelian.divisible-p-group-is-sum-of-prufer-groups]] the divisible part $D$ is a direct sum of groups $\mathbb Z(p^\infty)$, and their number is the dimension of $\{x\in D:px=0\}$ over $\mathbb F_p$, so $D$ determines it.
+
+  *The limits*
+
+  The word countable cannot be omitted. There are uncountable reduced $p$-groups with the same Ulm invariants that are not isomorphic. We quote this without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.ulm-invariants
+  capability: read
+  reason: Know heights and the invariants.
+relations:
+- relation: uses
+  target: grp.abelian.divisible-and-reduced-parts
+  reason: The divisible part is split off with this result, and the theorem treats the reduced part.
+- relation: uses
+  target: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+  reason: It gives the number of summands of the divisible part.
+parts:
+- id: two-consequences
+  title: Two consequences
+- id: the-limits
+  title: The limits

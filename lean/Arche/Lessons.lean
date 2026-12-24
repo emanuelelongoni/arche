@@ -1951,7 +1951,9 @@ import Arche.Lessons.Index.X76
 import Arche.Lessons.Index.X77
 import Arche.Lessons.Index.X78
 import Arche.Lessons.Index.X79
+import Arche.Lessons.Index.MissingNumbers
 import Arche.Lessons.Index.X80
+import Arche.Lessons.Index.MissingAnalysis
 import Arche.Lessons.Colourings.Brooks
 import Arche.Lessons.Colourings.Vizing
 import Arche.Lessons.Haar.ClosedSubgroups
@@ -1989,6 +1991,7 @@ import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Index.C25
 import Arche.Lessons.Index.C26
 import Arche.Lessons.Index.L81
+import Arche.Lessons.Index.L01
 import Arche.Lessons.Index.U24
 import Arche.Lessons.Index.W17
 import Arche.Lessons.Index.W13

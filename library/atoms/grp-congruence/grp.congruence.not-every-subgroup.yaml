@@ -1,0 +1,24 @@
+id: grp.congruence.not-every-subgroup
+kind: statement
+cluster: grp-congruence
+status: draft
+title: Not every subgroup of finite index is a congruence subgroup
+gist: There is a normal subgroup of finite index in the group of integer matrices of size two that contains no principal
+  congruence subgroup.
+body: |-
+  There is a surjective homomorphism $f:SL_2(\mathbb Z)\to A_9$. Its kernel has the finite index $\frac{9!}2$ in $SL_2(\mathbb Z)$, and it is not a congruence subgroup. (Fricke and Klein)
+
+  *For larger matrices*
+
+  For $n\ge3$ every subgroup of finite index in $SL_n(\mathbb Z)$ is a congruence subgroup. This is a theorem of Bass, Lazard and Serre and of Mennicke, and it is quoted here. The two cases differ because $SL_2(\mathbb Z)$ has a free subgroup of finite index. It therefore has many more finite quotients than the groups $SL_2(\mathbb Z/m)$ provide.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.congruence.reduction
+  capability: read
+  reason: Know principal congruence subgroups and congruence subgroups.
+parts:
+- id: for-larger-matrices
+  title: For larger matrices

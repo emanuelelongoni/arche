@@ -1,0 +1,21 @@
+id: grp.covers.universal
+kind: definition
+cluster: grp-covers
+status: draft
+title: Universal central extensions
+gist: A central extension is universal if it maps to every other central extension of the same group in exactly
+  one way.
+body: |-
+  Let $G$ be a group. In this definition a *central extension* of $G$ is a surjective homomorphism $p:X\to G$ whose kernel is contained in the centre of $X$. A *map* from $p:X\to G$ to $p':X'\to G$ is a homomorphism $f:X\to X'$ with $p'f=p$.
+
+  A central extension $\pi:E\to G$ is *universal* if for every central extension $p:X\to G$ there is exactly one map from $\pi$ to $p$.
+
+  If $\pi:E\to G$ and $\pi':E'\to G$ are both universal, there are maps $f:E\to E'$ and $f':E'\to E$. Then $f'f$ and the identity are two maps from $\pi$ to $\pi$, so they are equal, and in the same way $ff'$ is the identity. So a universal central extension is unique up to exactly one isomorphism that is compatible with the maps to $G$, if it exists.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Know what a central extension is.

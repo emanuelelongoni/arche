@@ -11,6 +11,14 @@ body: |-
   So the compatible partitions of $G$ correspond to the normal subgroups of $G$, each partition to the block of $e$. The hypothesis that $G$ is a group cannot be weakened to a monoid ([[grp.cosets.false-compatible-partition-in-a-monoid]]).
 
   This is the theorem in the language of partitions. The same theorem in the language of equivalence relations that respect the multiplication is [[grp.order.congruence-on-group]], which has proofs of its own.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CompatiblePartitionIsNormalCosets.lean
+  declaration: Arche.Lessons.Cosets.Statements.CompatiblePartitionIsNormalCosets.compatiblePartitionIsNormalCosets
+  scope: A partition is represented by a setoid and multiplication compatibility means multiplication respects its
+    equivalence relation in both arguments. For a normal subgroup the left-coset relation is compatible, and the
+    canonical equivalence from its blocks to the quotient preserves the product of blocks and sends each block to
+    the coset of its representative. Conversely, for a compatible setoid the identity block determines a unique
+    normal subgroup, and membership in the left and right cosets is stated explicitly.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 192

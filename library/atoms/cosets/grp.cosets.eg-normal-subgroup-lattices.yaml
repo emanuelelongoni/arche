@@ -20,3 +20,25 @@ references:
 - grp.cosets.eg-normal-subgroups-of-s4
 - grp.cosets.normal-lattice-modular
 - x.grp.cosets.normal-subgroups.02
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Draw the lattice of its six normal subgroups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: All its subgroups are normal, so its lattice has the three groups of order 4 side by side.
+- atom: grp.cosets.normal-lattice-modular
+  capability: apply
+  reason: The modular law is checked in each lattice.
+- atom: x.grp.cosets.normal-subgroups.02.solution
+  capability: apply
+  reason: Finds the six normal subgroups of D_4.
+- atom: grp.cosets.false-all-subgroups-normal-implies-abelian.witness
+  capability: apply
+  reason: Shows that all six subgroups of Q_8 are normal.
+- atom: grp.cosets.eg-normal-subgroups-of-s4
+  capability: apply
+  reason: Gives the four normal subgroups of S_4.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the size of a product of two subgroups of order 4.

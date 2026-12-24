@@ -1,0 +1,21 @@
+id: geo.riemannian.shortest-loop
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Every class of loops has a shortest geodesic
+gist: On a compact manifold a loop that cannot be contracted can be pulled tight to a closed geodesic.
+body: Let $M$ be a compact connected Riemannian manifold. Two loops $[0,1]\to M$ belong to the same *class* if there
+  is a homotopy through loops between them. Let $\mathcal C$ be a class that contains no constant loop. Then among
+  all curves in $\mathcal C$ there is one of least length. With constant speed it is a closed geodesic, that is,
+  a geodesic $c:\mathbb R\to M$ with a period, and its length is positive.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.geodesics
+  capability: read
+  reason: Know minimal curves and their relation to geodesics.
+- atom: geo.riemannian.hopf-rinow
+  capability: read
+  reason: Know the similar result for two given points.

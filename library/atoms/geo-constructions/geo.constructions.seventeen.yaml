@@ -1,0 +1,35 @@
+id: geo.constructions.seventeen
+kind: statement
+cluster: geo-constructions
+status: draft
+title: The polygon with seventeen sides
+gist: Four circles lead from the numbers 1 and 4 to the cosine of a seventeenth of the full angle.
+body: |-
+  (Gauss) Let
+  $$A=\frac{-1+\sqrt{17}}2,\quad B=\frac{-1-\sqrt{17}}2,\quad a=\frac{A+\sqrt{A^2+4}}2,\quad b=\frac{B+\sqrt{B^2+4}}2.$$
+  Then
+  $$2\cos\frac{2\pi}{17}=\frac{a+\sqrt{a^2-4b}}2.$$
+
+  So one can construct this number from the unit length by four circles as in [[geo.constructions.carlyle]]. Each has a diameter that begins at $(0,1)$, and one marks where it meets the horizontal axis:
+
+  (1) The circle for the diameter to $(-1,-4)$ gives $A>0$ and $B<0$.
+
+  (2) The circle for the diameter to $(A,-1)$ gives $a$ as the positive number.
+
+  (3) The circle for the diameter to $(B,-1)$ gives $b$ as the positive number.
+
+  (4) The circle for the diameter to $(a,b)$ gives $2\cos\frac{2\pi}{17}$ as the larger number.
+
+  Half of this number is the first coordinate of a vertex next to $(1,0)$ of the regular polygon with $17$ sides in the unit circle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.carlyle
+  capability: read
+  reason: Read each step as the solution of a quadratic equation by a circle.
+relations:
+- relation: illuminates
+  target: fld.galois.polygons
+  reason: There one sees that a construction exists, and here it is written down.

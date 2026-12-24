@@ -7,7 +7,11 @@ gist: The larger sieve combines the primes, and a rough bound for the sum of the
 body: |-
   *The answer*
 
-  The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is almost $N$.
+  The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is at least $\frac N{\sqrt y}=\frac N{48\ln N}$ and so far larger than a multiple of $\ln N$.
+
+  No better argument with one prime $p\le y$ can help. Let $p\le N$, and let $A$ consist of the numbers of $\lfloor\sqrt p\rfloor$ classes modulo $p$ in the $\lfloor\frac Np\rfloor$ full blocks of $p$ consecutive numbers $1,\ldots,p$ and so on up to $N$. The condition at $p$ holds, and
+  $$|A|=\lfloor\sqrt p\rfloor\Bigl\lfloor\frac Np\Bigr\rfloor\ge\frac{\sqrt p}2\cdot\frac N{2p}=\frac N{4\sqrt p}\ge\frac N{192\ln N}.$$
+  For large $N$ we have $y\le N$, so this applies to every prime $p\le y$.
 
   *The argument*
 
@@ -42,3 +46,9 @@ steps:
   title: The bound
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SieveMethods/FewClasses.lean
+  declaration: Arche.Lessons.SieveMethods.FewClasses.solution
+  scope: The bound C ln N for all N ≥ 2, from the certified larger sieve and Archē's certificate of Chebyshev's
+    bounds, with the same two estimates for the sum of the logarithms. For one prime p the bound √p(N/p+1) is proved,
+    and a set in at most √p classes with ⌊√p⌋⌊N/p⌋ elements shows that one prime gives no more.

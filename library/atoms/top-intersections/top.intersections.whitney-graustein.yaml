@@ -1,0 +1,21 @@
+id: top.intersections.whitney-graustein
+kind: statement
+cluster: top-intersections
+status: draft
+title: Whitney–Graustein theorem
+gist: Two closed plane curves can be deformed into each other without corners exactly if their tangents turn equally
+  often.
+body: |-
+  A *closed regular curve* is a continuously differentiable $\gamma:\mathbb R\to\mathbb R^2$ with the period $1$ and $\gamma'(t)\ne0$ for all $t$. A *regular homotopy* from $\gamma_0$ to $\gamma_1$ is a family of closed regular curves $\gamma_u$, $0\le u\le1$, beginning with $\gamma_0$ and ending with $\gamma_1$, such that $\gamma_u(t)$ and $\gamma_u'(t)$ are continuous functions of $(u,t)$.
+
+  (Whitney, Graustein) There is a regular homotopy from $\gamma_0$ to $\gamma_1$ if and only if $\gamma_0$ and $\gamma_1$ have the same rotation index $\operatorname{rot}(\gamma'|_{[0,1]})$.
+
+  For every integer $m$ there is a closed regular curve with the rotation index $m$. For $m\ne0$ take the circle $e^{2\pi imt}$, and for $m=0$ a figure eight.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.self-intersection
+  capability: read
+  reason: Know the rotation index of a closed plane curve.

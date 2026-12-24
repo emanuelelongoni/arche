@@ -56,3 +56,35 @@ requires:
 - atom: grp.permutations.normal-subgroups-of-sn
   capability: apply
   reason: Every nontrivial normal subgroup of the symmetric group of degree six is too large to lie in the subgroup of order 120.
+steps:
+- id: index
+  output: H = PGL₂(𝔽₅) has index 6 in S₆, is isomorphic to S₅ and is transitive on the six points.
+- id: coset-action
+  inputs:
+  - the set X of the six left cosets of H
+  output: Left multiplication is a homomorphism θ from S₆ to Sym(X) whose kernel K is a normal subgroup
+    of S₆ contained in H.
+  after:
+  - index
+  technique: tech.act-on-cosets
+- id: kernel
+  inputs:
+  - the normal subgroups of S₆ are 1, A₆ and S₆
+  - '|K| ≤ 120 < 360'
+  output: K is trivial. So θ is injective and, as both groups have 720 elements, an isomorphism.
+  after:
+  - coset-action
+  technique: tech.list-the-possible-kernels
+- id: stabiliser
+  output: θ(H) is the stabiliser of the point H of X. With H numbered 1, α(H) is the stabiliser of 1 in
+    S₆.
+  after:
+  - kernel
+- id: not-inner
+  inputs:
+  - a conjugate of the transitive subgroup H is transitive
+  - a transitive subgroup fixes no point
+  output: α is not inner.
+  after:
+  - index
+  - stabiliser

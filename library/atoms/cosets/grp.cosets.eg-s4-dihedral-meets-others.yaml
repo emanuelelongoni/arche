@@ -19,3 +19,19 @@ source:
   last: 329
 references:
 - grp.cosets.coprime-indices
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Intersect the listed symmetries of the square with the two other subgroups.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Sort the eight symmetries of the square by parity.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The first of the two subgroups that meet the dihedral one is the group of even permutations.
+- atom: grp.cosets.index
+  capability: read
+  reason: The example compares indices.
+- atom: grp.cosets.coprime-indices
+  capability: apply
+  reason: Coprime indices give the index of the intersection and the factorisation.

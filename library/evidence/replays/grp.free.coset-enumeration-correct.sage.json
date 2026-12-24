@@ -1,0 +1,42 @@
+{
+  "path": "library/evidence/replays/grp.free.coset-enumeration-correct.sage.py",
+  "sha256": "db03469a9a9de9d4b82599fe5ea186addd49667366babfdcd4aa923619f621c3",
+  "exit": 0,
+  "output_lines": 18,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 sage -python library/evidence/replays/grp.free.coset-enumeration-correct.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.free.coset-enumeration-correct",
+    "grp.free.coset-enumeration-tables-are-sound",
+    "grp.free.sound-closed-coset-table",
+    "grp.free.coset-enumeration-terminates",
+    "grp.free.eg-coset-enumeration-three-runs",
+    "grp.free.false-closed-coset-table-gives-the-index",
+    "grp.free.false-closed-coset-table-gives-the-index.witness",
+    "grp.free.false-every-coset-enumeration-stops",
+    "grp.free.false-every-coset-enumeration-stops.witness"
+  ],
+  "scope": "One hand run (limit 100000) and 20 random runs (seed 153, limit 5000 each) for each of 14 cases. Uppercase denotes inverse. For a,b with aa,bbb,(ab)^n: n=2 with <a>, <b>, trivial, n=3 with <b>, trivial, n=4 with <ab>, n=5 with <ab>, trivial. Trivial subgroup for a,b with aaaa,aaBB,baBa, for a with aa,aaa and for a,b with abABB,baBAA. For a with aaaaaa use <aa> and <aaa>. For a,b,c with aa,bb,cc,ababab,bcbcbc,acac use <a,b>. Checked (T), connectedness and GAP right coset equations at every table, index, bijection and generator permutations at closure. Reproduced examples 1 and 2, the first 60 treated rows of example 3, the one-row table for <aa> in the rank-one free group, the first 200 definitions for a with aa and trivial subgroup, and both witness hand runs. The termination theorem is tested only by the listed fair hand runs having stopped. The general statements are not tested by this replay.",
+  "output": [
+    "Sage 10.10",
+    "GAP 4.15.1",
+    "Examples 1, 2 and 3 (60 rows treated) passed",
+    "Both witnesses passed (200 definitions, both hand runs closed at index 2)",
+    "('ab', ['aa', 'bbb', 'abab'], ['a']) index 3 steps 9 peak 3 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'abab'], ['b']) index 2 steps 6 peak 2 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'abab'], []) index 6 steps 20 peak 6 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'ababab'], ['b']) index 4 steps 14 peak 4 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'ababab'], []) index 12 steps 52 peak 14 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'abababab'], ['ab']) index 6 steps 26 peak 7 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'ababababab'], ['ab']) index 12 steps 62 peak 15 random closed 20 / 20",
+    "('ab', ['aa', 'bbb', 'ababababab'], []) index 60 steps 331 peak 69 random closed 20 / 20",
+    "('ab', ['aaaa', 'aaBB', 'baBa'], []) index 8 steps 26 peak 9 random closed 20 / 20",
+    "('a', ['aa', 'aaa'], []) index 1 steps 4 peak 2 random closed 20 / 20",
+    "('ab', ['abABB', 'baBAA'], []) index 1 steps 26 peak 9 random closed 20 / 20",
+    "('a', ['aaaaaa'], ['aa']) index 2 steps 3 peak 2 random closed 20 / 20",
+    "('a', ['aaaaaa'], ['aaa']) index 3 steps 5 peak 3 random closed 20 / 20",
+    "('abc', ['aa', 'bb', 'cc', 'ababab', 'bcbcbc', 'acac'], ['a', 'b']) index 4 steps 30 peak 5 random closed 20 / 20"
+  ]
+}

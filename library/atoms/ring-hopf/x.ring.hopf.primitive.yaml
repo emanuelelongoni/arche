@@ -1,0 +1,26 @@
+id: x.ring.hopf.primitive
+kind: problem
+cluster: ring-hopf
+status: draft
+title: Elements that behave like a derivative
+gist: In characteristic zero a Hopf algebra of finite dimension has no nonzero primitive elements.
+body: |-
+  Let $H$ be a Hopf algebra over a field $k$. An element $x\in H$ is called *primitive* if $\Delta(x)=x\otimes1+1\otimes x$.
+
+  (a) Let $k$ have characteristic $0$, and let the dimension of $H$ be finite. Show that $0$ is the only primitive element. Look at the powers of $x$.
+
+  (b) Let $k$ have characteristic $p>0$. Give a Hopf algebra of dimension $p$ with a primitive element that is not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know that the comultiplication respects products.
+exercises:
+- atom: ring.hopf.hopf-algebra
+  capability: apply
+cue: hinted
+difficulty:
+- idea

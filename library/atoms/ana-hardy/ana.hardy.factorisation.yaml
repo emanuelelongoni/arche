@@ -1,0 +1,29 @@
+id: ana.hardy.factorisation
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Zeros, a singular part and an outer part
+gist: Every nonzero function in a Hardy space is a product of three factors of different kinds, and the factors
+  are determined.
+body: |-
+  Let $0<p\le\infty$, and let $f\in H^p$ be not constant $0$.
+
+  (a) We have
+  $$f=B\cdot S\cdot F,$$
+  where $B$ is the Blaschke product of the zeros of $f$, $S$ is an inner function without zeros, and $F$ is an outer function in $H^p$ with $|F^*|=|f^*|$ almost everywhere. If also $f=B_1S_1F_1$ with a Blaschke product $B_1$, an inner function $S_1$ without zeros and an outer function $F_1$, then $B_1=B$, and there is a constant $c$ with $|c|=1$, $S_1=cS$ and $F_1=\bar cF$.
+
+  (b) For every inner function $S$ without zeros there are a number $c$ with $|c|=1$ and a finite positive measure $\sigma$ on $\mathbb T$ that is concentrated on a set of $m$-measure $0$, such that
+  $$S(z)=c\,\exp\Bigl(-\int_{\mathbb T}\frac{\zeta+z}{\zeta-z}\,d\sigma(\zeta)\Bigr)\qquad(z\in D).$$
+
+  One calls $BS$ the *inner factor* of $f$, $S$ the *singular* and $F$ the *outer factor*. So $f$ is the product of an inner function and an outer function, and these two are unique up to a constant.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.inner-outer
+  capability: read
+  reason: Know inner and outer functions.
+- atom: ana.hardy.blaschke
+  capability: read
+  reason: Know the product that belongs to the zeros.

@@ -12,3 +12,10 @@ source:
   last: 446
 refutes: grp.cosets.false-conjugate-in-subgroup
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Relabel (1 2 3) by (2 3) to get its inverse.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a cycle is found by relabelling its entries.

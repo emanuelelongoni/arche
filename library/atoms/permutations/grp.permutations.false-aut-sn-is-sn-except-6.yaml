@@ -1,0 +1,30 @@
+id: grp.permutations.false-aut-sn-is-sn-except-6
+kind: refuted-claim
+cluster: permutations
+status: draft
+title: 'False: degree 6 is the only one where the automorphism group is not the symmetric group'
+gist: Degree 2 is a second exception, since conjugation there is trivial.
+body: |-
+  *The false claim*
+
+  $\mathrm{Aut}(S_n)$ is isomorphic to $S_n$ for every $n$ other than $6$.
+
+  *Why it is tempting*
+
+  For $n \ne 6$ every automorphism of $S_n$ is inner ([[grp.permutations.aut-of-sn]]), so $\sigma \mapsto (x \mapsto \sigma x \sigma^{-1})$ maps $S_n$ onto $\mathrm{Aut}(S_n)$, and $6$ is remembered as the only exceptional degree.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.permutations.aut-of-sn
+  capability: read
+  reason: The claim is the conclusion of part 2 of the theorem with the hypothesis that n is not 2 left
+    out.
+references:
+- grp.permutations.aut-of-sn
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 798
+  last: 798

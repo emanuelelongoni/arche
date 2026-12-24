@@ -16,3 +16,19 @@ source:
   first: 260
   last: 269
 references: []
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every order of a subgroup divides the order of the group.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_3, like D_4 here, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Name generators for the subgroups of S_3, D_4 and A_4 that are counted.
+- atom: grp.zoo.q8
+  capability: read
+  reason: 'Count its subgroups: one of order 2 and three of order 4.'
+- atom: grp.zoo.a4
+  capability: read
+  reason: Count its subgroups and notice that the order 6 is missing.

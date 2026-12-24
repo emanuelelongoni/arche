@@ -1,0 +1,25 @@
+id: ana.sparse.duality
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Certificates for a smallest sum
+gist: One vector in the space of the measurements can prove that a solution has the smallest sum of absolute values.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix with the columns $a_1,\ldots,a_n$, and let $x\in\mathbb R^n$ have the support $S$.
+
+  (a) We have $\|x\|_1\le\|z\|_1$ for all $z$ with $Az=Ax$ if and only if there is $w\in\mathbb R^m$ with
+  $$\langle a_i,w\rangle=\frac{x_i}{|x_i|}\ \text{ for }i\in S,\qquad|\langle a_i,w\rangle|\le1\ \text{ for }i\notin S.$$
+
+  (b) If there is such a $w$ with $|\langle a_i,w\rangle|<1$ for all $i\notin S$, and if the columns $a_i$ with $i\in S$ are independent, then $\|x\|_1<\|z\|_1$ for all $z\ne x$ with $Az=Ax$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.setting
+  capability: read
+  reason: Know the problem that the certificate settles.
+relations:
+- relation: same-idea-as
+  target: geo.convex.duality
+  reason: A solution of the dual problem proves that a value is best possible.

@@ -1,0 +1,72 @@
+id: comb.approx.metric-tour.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Walk along each edge, then take shortcuts
+gist: A connected figure with even degrees can be walked in one stroke, and shortcuts turn the walk into a tour
+  without making it longer.
+body: |-
+  *The idea*
+
+  A tour contains a tree: leave out one step. So the shortest tree is a lower bound for the shortest tour, and it is easy to find. A walk around the tree visits all cities, but some of them several times. By the triangle inequality one may skip cities already visited.
+
+  *The argument*
+
+  *Step 1.* We have $d(T)\le\operatorname{opt}$. If one leaves out one of the $n$ steps of a shortest tour, the other steps form a path through all cities. This is a tree with all cities as vertices, and its length is at most $\operatorname{opt}$.
+
+  *Step 2.* Let $F$ be a list of pairs of different cities, in which a pair may occur several times. Suppose that one can go from each city to each other one along pairs in $F$, and that each city belongs to an even number of members of $F$. Then there is a tour whose length is at most the sum $d(F)$ of the distances of all members of $F$. For each member of $F$, say $x,y$, take a new vertex $z$ and the two edges $xz$ and $zy$. This gives a graph with the cities and the new vertices. It is connected, and all degrees are even: a new vertex has the degree $2$. By [[comb.graphs.eulerian]] it has a closed walk that uses every edge exactly once. It passes through each new vertex once. So it is a closed walk through the cities in which each member of $F$ is used once, and its length is $d(F)$. It visits all cities. Write down the cities in the order in which they are visited for the first time. This is a tour. Between two consecutive cities of the tour, and from the last one back to the first, the walk goes along some way. By the triangle inequality this way is at least as long as the direct distance. These ways are different parts of the closed walk. So the tour is not longer than $d(F)$.
+
+  *Step 3.* Part (a) holds. Let $F$ contain each edge of $T$ twice. Then the conditions of Step 2 hold, and $d(F)=2\,d(T)$. So there is a tour of length at most $2\,d(T)$. By Step 1 $2\,d(T)\le2\operatorname{opt}$.
+
+  *Step 4.* Part (b) holds. The sum of all degrees in $T$ is twice the number of edges, so the number of the cities with odd degree is even. It is not $0$, because $T$ has a leaf. Let $F$ consist of the edges of $T$ and the pairs in $M$. If a pair is in both, it occurs twice. Each city in $O$ gets one more pair, so all numbers are even. By Step 2 there is a tour of length at most $d(T)+d(M)$.
+
+  It remains to show $d(M)\le\frac12\operatorname{opt}$. Go along a shortest tour and write down only the cities in $O$, as $o_1,o_2,\ldots,o_{2r}$ in this order. By the triangle inequality
+  $$d(o_1,o_2)+d(o_2,o_3)+\cdots+d(o_{2r-1},o_{2r})+d(o_{2r},o_1)\le\operatorname{opt}.$$
+  The first, third, fifth, … of these $2r$ distances belong to a perfect matching of $O$, and the others also. One of the two matchings has at most half of the whole length. As $M$ is as short as possible, $d(M)\le\frac12\operatorname{opt}$. With Step 1 we get $d(T)+d(M)\le\frac32\operatorname{opt}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: comb.approx.metric-tour
+requires:
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: Walk through all edges of a connected graph with even degrees.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Use that a tree with two or more vertices has a leaf.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $d(T)\le\operatorname{opt}$.
+  title: A lower bound
+- id: s2
+  output: Let $F$ be a list of pairs of different cities, in which a pair may occur several times.
+  title: Shortcuts
+- id: s3
+  output: Part (a) holds.
+  title: Doubling the tree
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Repairing the odd degrees
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The distances satisfy the triangle inequality
+  used_in:
+  - s2
+  - s4
+- hypothesis: $T$ is as short as possible
+  used_in:
+  - s1
+- hypothesis: $M$ is as short as possible
+  used_in:
+  - s4

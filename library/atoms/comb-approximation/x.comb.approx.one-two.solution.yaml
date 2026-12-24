@@ -1,0 +1,44 @@
+id: x.comb.approx.one-two.solution
+kind: solution
+cluster: comb-approximation
+status: draft
+title: A small gap instead of a large one
+gist: Edges get the distance one and other pairs the distance two, and a tour of length n is a Hamilton cycle.
+body: |-
+  *The answer*
+
+  (a) Two distances have a sum of at least $2$, and every tour has a length between $n$ and $2n$. (b) A graph has a Hamilton cycle exactly if a tour of length $n$ exists for the distances that are $1$ on edges and $2$ elsewhere. (c) The two cases have lengths $n$ and at least $n+1$, and these are not separated by a factor.
+
+  *The argument*
+
+  *Step 1.* The triangle inequality holds, and every tour has at most the length $2\operatorname{opt}$. We have $d(x,z)\le2\le d(x,y)+d(y,z)$. A tour consists of $n$ distances, so its length is at least $n$ and at most $2n$. So $\operatorname{opt}\ge n$, and every length is at most $2n\le2\operatorname{opt}$.
+
+  *Step 2.* The problem in (b) is NP-complete. A tour is a certificate that can be checked quickly, so the problem is in $\mathbf{NP}$. Let $G$ be a graph with $n\ge3$ vertices. Let $d(x,y)=1$ if $xy$ is an edge and $d(x,y)=2$ otherwise, and let $L=n$. A tour has a length of at most $n$ exactly if all its $n$ distances are $1$, that is, if it is a Hamilton cycle of $G$. So the problem in part (b) of [[logic.complexity.hamilton-cycle]] is reduced to this one in polynomial time.
+
+  *Step 3.* The construction does not exclude a factor $\alpha>1$ for large $n$. In the proof of [[comb.approx.tour-hardness]] a single wrong pair costs more than $\alpha$ times the whole length of a Hamilton cycle. Here a wrong pair costs only $1$ more. A graph without a Hamilton cycle can have a tour of length $n+1$, for instance a path with $n$ vertices. For $n\ge\frac1{\alpha-1}$ this is at most $\alpha n$. So an algorithm with the factor $\alpha$ may return a tour of length $n+1$ also when a Hamilton cycle exists. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+solves: x.comb.approx.one-two
+requires:
+- atom: logic.complexity.hamilton-cycle
+  capability: apply
+  reason: Reduce the question for a Hamilton cycle to the question for a short tour.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The triangle inequality holds, and every tour has at most the length $2\operatorname{opt}$.
+  title: Part (a)
+- id: s2
+  output: The problem in (b) is NP-complete.
+  title: Part (b)
+- id: s3
+  output: The construction does not exclude a factor $\alpha>1$ for large $n$.
+  title: Part (c)
+  after:
+  - s2

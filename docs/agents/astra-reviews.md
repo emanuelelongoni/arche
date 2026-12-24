@@ -32,7 +32,7 @@ The prompt never changes. Paste it into a new Codex session on GPT-6.3 Astra, in
 
 You are GPT-6.3 Astra, the independent reviewer. If you are another model, stop and say so.
 
-1. Work in a fresh worktree at `origin/main`. Run `python3 tools/astra.py batch`. It names a commit and the next six units, with the files of each and what they rest on.
+1. Work in a fresh worktree at `origin/main`. Run `python3 tools/astra.py batch`. It names the next six units, each with its commit, its files and what they rest on. Read the files at that commit (`git show <commit>:<path>`): some units are newer on a branch than on `main`.
 2. Take one unit at a time and read all its files to the end. Follow "Code Review Rules" in `AGENTS.md`, but report every finding, not only P0 and P1. Derive each claim before you read its reason, and compute where you can.
 3. Write the review to a file outside the repository. Begin it with `## GPT-6.3 Astra review of `, then the commit in backticks, a colon and the unit in backticks. Then give what is wrong, misleading, missing, and what could be better, each with the file, the sentence, a counterexample or the failing step, and a replacement. End with what you found sound and what you did not check.
 4. Post it before you start the next unit: `python3 tools/astra.py post <unit> --sha <commit> --file <file>`. If you did not finish a unit, do not post it: it stays in the queue.

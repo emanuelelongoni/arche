@@ -3,7 +3,8 @@ kind: statement
 cluster: fld-transcendental
 status: draft
 title: A bijection of bases extends to closed fields
-gist: Two algebraically closed fields are isomorphic as soon as their transcendence bases can be matched.
+gist: An isomorphism of the base fields and a bijection of transcendence bases extend together to an isomorphism
+  of algebraically closed fields.
 body: |-
   Let $L/K$ and $M/K'$ be extensions of fields, and let $L$ and $M$ be algebraically closed. Let $B$ be a transcendence basis of $L/K$ and $C$ a transcendence basis of $M/K'$. Let $\sigma:K\to K'$ be an isomorphism and $\beta:B\to C$ a bijection. Then there is an isomorphism $\tau:L\to M$ with $\tau(a)=\sigma(a)$ for $a\in K$ and $\tau(b)=\beta(b)$ for $b\in B$.
 
@@ -19,3 +20,7 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Know algebraically closed fields and algebraic closures.
+relations:
+- relation: generalises
+  target: fld.galois.closure
+  reason: For empty bases and the identity on $K$ this is part (b) there, the uniqueness of the algebraic closure.

@@ -65,6 +65,18 @@ steps:
   title: All finite groups
   after:
   - s2
+hypotheses:
+- hypothesis: $x_1,\ldots,x_n$ are variables over $K$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $s_1,\ldots,s_n$ are the elementary symmetric polynomials in them.
+  used_in:
+  - s1
+  - s2
+- hypothesis: For (d), the group is finite.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Transcendental/SymmetricFunctions.lean
   declaration: Arche.Lessons.Transcendental.SymmetricFunctions.symmetric

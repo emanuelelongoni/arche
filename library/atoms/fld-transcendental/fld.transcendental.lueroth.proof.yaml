@@ -61,6 +61,15 @@ steps:
   title: Compare the fields
   after:
   - s3
+hypotheses:
+- hypothesis: $L\ne K$.
+  used_in:
+  - s1
+- hypothesis: $K\subseteq L\subseteq K(x)$.
+  used_in:
+  - s1
+  - s2
+  - s4
 lean:
   path: lean/Arche/Lessons/Transcendental/Luroth.lean
   declaration: Arche.Lessons.Transcendental.Luroth.luroth

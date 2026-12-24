@@ -2,7 +2,7 @@ id: fld.transcendental.closed-extension.proof
 kind: proof
 cluster: fld-transcendental
 status: draft
-title: A largest partial isomorphism
+title: A maximal partial isomorphism
 gist: As long as a partial isomorphism is not defined everywhere, one more element can be sent to a root of the
   transported equation.
 body: |-
@@ -46,7 +46,7 @@ steps:
 - id: s2
   output: Among the pairs $(E,\varphi)$ of a field $E$ with $K(B)\subseteq E\subseteq L$ and a homomorphism of fields
     $\varphi:E\to M$ that extends $\varphi_0$ there is a maximal one.
-  title: A largest one
+  title: A maximal one
   after:
   - s1
 - id: s3
@@ -59,6 +59,27 @@ steps:
   title: It is surjective
   after:
   - s3
+hypotheses:
+- hypothesis: $\sigma:K\to K'$ is an isomorphism.
+  used_in:
+  - s1
+- hypothesis: $\beta:B\to C$ is a bijection.
+  used_in:
+  - s1
+- hypothesis: $B$ is a transcendence basis of $L/K$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $C$ is a transcendence basis of $M/K'$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $M$ is algebraically closed.
+  used_in:
+  - s3
+- hypothesis: $L$ is algebraically closed.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Transcendental/ClosedExtension.lean
   declaration: Arche.Lessons.Transcendental.ClosedExtension.closed_extension

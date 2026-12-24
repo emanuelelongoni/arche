@@ -46,6 +46,14 @@ steps:
   title: Irreducible
   after:
   - s1
+hypotheses:
+- hypothesis: $r\notin K$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p$ and $q$ have no common divisor of positive degree.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Transcendental/FunctionDegree.lean
   declaration: Arche.Lessons.Transcendental.FunctionDegree.function_degree

@@ -64,6 +64,22 @@ steps:
   title: Countable fields
   after:
   - s1
+hypotheses:
+- hypothesis: For (a), $L$ is uncountable.
+  used_in:
+  - s2
+- hypothesis: For (a), $B$ is a transcendence basis of $L$ over its prime field.
+  used_in:
+  - s2
+- hypothesis: For (b), both fields are algebraically closed.
+  used_in:
+  - s3
+- hypothesis: For (b), both fields have the same characteristic.
+  used_in:
+  - s3
+- hypothesis: For (b), both fields are uncountable and have the same size.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Transcendental/Steinitz.lean
   declaration: Arche.Lessons.Transcendental.Steinitz.steinitz

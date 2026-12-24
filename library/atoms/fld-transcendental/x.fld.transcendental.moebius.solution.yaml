@@ -46,6 +46,13 @@ steps:
   title: When two formulas agree
   after:
   - s2
+hypotheses:
+- hypothesis: The automorphisms are the identity on $K$.
+  used_in:
+  - s1
+- hypothesis: $ad-bc\ne0$ for both formulas that are compared.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Transcendental/Moebius.lean
   declaration: Arche.Lessons.Transcendental.Moebius.automorphisms

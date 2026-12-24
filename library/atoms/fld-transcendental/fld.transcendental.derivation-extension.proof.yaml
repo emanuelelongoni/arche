@@ -57,6 +57,19 @@ steps:
   title: The three cases
   after:
   - s2
+hypotheses:
+- hypothesis: $D:M\to L$ is a derivation.
+  used_in:
+  - s2
+- hypothesis: For (a), $x$ is transcendental over $M$.
+  used_in:
+  - s3
+- hypothesis: For (b), $x$ is algebraic and separable over $M$.
+  used_in:
+  - s3
+- hypothesis: For (c), $x$ is algebraic and not separable over $M$, and $D=0$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Transcendental/DerivationExtension.lean
   declaration: Arche.Lessons.Transcendental.DerivationExtension.derivation_extension

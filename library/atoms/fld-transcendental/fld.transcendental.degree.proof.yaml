@@ -47,6 +47,17 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: $B$ is a transcendence basis of $L/K$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $C$ is a transcendence basis of $M/L$.
+  used_in:
+  - s1
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Transcendental/Degree.lean
   declaration: Arche.Lessons.Transcendental.Degree.degree

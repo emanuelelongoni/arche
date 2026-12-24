@@ -1,6 +1,6 @@
 // A copy of everything written, as a file, and the way back. Nothing here touches the browser's
 // database: store.ts does. Bringing a copy back only ever adds, so it cannot cost the reader anything.
-import type { Hand, Paper, Pt, Stroke, Thing, Written } from "./store";
+import type { Ask, Hand, Paper, Pt, Stroke, Thing, Written } from "./store";
 
 /** The form of a record. Raise it when the form changes, and add to `upgrade` the step from the one before. */
 export const VERSION = 1;
@@ -29,9 +29,10 @@ const isText = (x: unknown): x is string => typeof x === "string";
 const isPts = (x: unknown): x is Pt[] => Array.isArray(x) && x.length > 0 && x.every((p) => Array.isArray(p) && p.length === 3 && p.every(isNumber));
 /** A place on this site, and nothing that a browser would take for another. */
 const isPlace = (x: unknown): x is string => isText(x) && /^\/(?![/\\])/.test(x);
-const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|answer:[\w.-]+)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
+const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
 const isHand = (x: unknown): x is Hand => isRaw(x) && isNumber(x.width) && isNumber(x.height) && Array.isArray(x.strokes) && x.strokes.every(isPts);
 const isAnswer = (x: unknown): x is Written => isRaw(x) && isText(x.source) && (x.hand === null || isHand(x.hand));
+const isAsk = (x: unknown): x is Ask => isRaw(x) && isPlace(x.page) && (x.size === "line" || x.size === "short" || x.size === "proof") && (x.question === undefined || isText(x.question));
 const isPlaced = (x: unknown): x is Raw => isRaw(x) && isText(x.id) && isText(x.at) && (x.quote === undefined || isText(x.quote));
 const isStroke = (x: unknown): x is Stroke =>
   isPlaced(x) && (x.tool === "pen" || x.tool === "marker") && (x.ink === "ink" || x.ink === "canopy" || x.ink === "clay") && isNumber(x.size) && isPts(x.pts);
@@ -73,6 +74,7 @@ export function fromFile(text: string): Read {
     if (isText(p.kind)) paper.kind = p.kind;
     if (isAnswer(p.answer)) paper.answer = p.answer;
     else if (p.answer !== undefined) lost++;
+    if (isAsk(p.ask)) paper.ask = p.ask;
     papers.push(upgrade(paper));
   }
   return { papers, lost };

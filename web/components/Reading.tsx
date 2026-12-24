@@ -1,7 +1,8 @@
 import type { Block } from "../lib/developments";
 import type { ProofMapView } from "../lib/proofmap";
 import { plainTitle } from "../lib/render";
-import { kindName } from "../lib/repo";
+import { kindName, loadAtom } from "../lib/repo";
+import { signsIn } from "../lib/study/words";
 import { AtomBlock } from "./Atom";
 import { Check } from "./Check";
 import { Html } from "./Html";
@@ -85,7 +86,7 @@ export function Reading({ blocks, id }: { blocks: Block[]; id?: string }) {
           default:
             return (
               <AtomBlock key={i} id={b.id} kind={b.kind} html={b.html}>
-                {b.type === "problem" && <Answer problem={b.id} title={plainTitle(b.id)} />}
+                {b.type === "problem" && <Answer id={b.id} title={plainTitle(b.id)} signs={signsIn(loadAtom(b.id)?.body ?? "")} />}
                 {b.solution && (
                   <details className="solution">
                     <summary>Show a solution</summary>

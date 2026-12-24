@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { boundsOf, outline } from "../../lib/study/ink.ts";
 import { boardSpace, type Matrix } from "../../lib/study/space.ts";
-import { asTyped, hasMath, wordsToHtml } from "../../lib/study/words.ts";
+import { asTyped, COMMON, FORMS, hasMath, KEYBOARD, piecesOf, pieceToHtml, signsIn, wordsToHtml } from "../../lib/study/words.ts";
 
 test("a stroke has an outline, and strokes have bounds", () => {
   assert.match(outline([[0, 0, 0.5], [10, 3, 0.6], [20, 0, 0.7]], 2.6), /^M[-\d.]+ [-\d.]+Q.*Z$/);
@@ -35,4 +35,24 @@ test("typed text is set as mathematics and cannot carry markup", () => {
   const html = wordsToHtml('<img src=x onerror="alert(1)"> $\\href{javascript:alert(1)}{x}$');
   assert.ok(!html.includes("<img"));
   assert.ok(!/href="javascript/.test(html));
+});
+
+test("mathematics is found where it stands, marked or not", () => {
+  const text = "Let h ∈ H, so $h^{-1}k$.\n\n\\[x\\] and $y";
+  assert.deepEqual(piecesOf(text).map((p) => [text.slice(p.from, p.to), p.display]), [["h ∈ H", false], ["$h^{-1}k$", false], ["\\[x\\]", true]]);
+});
+
+test("every sign and form of the keyboard can be set", () => {
+  for (const tex of [...COMMON, ...KEYBOARD.flatMap(([, s]) => s), ...FORMS.map((f) => f.show)]) assert.ok(pieceToHtml({ tex, display: false }), tex);
+  assert.equal(pieceToHtml({ tex: "\\frac{", display: false }), null);
+});
+
+test("the signs of a question are found in it", () => {
+  assert.deepEqual(signsIn("Let $H \\le G$, $g \\in G$, $gHg^{-1}$ and $\\mathbb{Z}/n$"), ["∈", "≤", "ℤ", "⁻¹"]);
+});
+
+test("a long word does not stop the page", () => {
+  const t = performance.now();
+  wordsToHtml(`${"a".repeat(3000)}#`);
+  assert.ok(performance.now() - t < 500);
 });

@@ -8,7 +8,8 @@ interface Rec {
   title: string;
   strokes: { id: string; pts: number[][] }[];
   things: { type: string; source?: string }[];
-  answer?: { source: string };
+  answer?: { source: string; hand: { strokes: unknown[] } | null };
+  ask?: unknown;
 }
 
 const papers = (page: Page) =>
@@ -151,12 +152,59 @@ test("a typed note is set as mathematics and kept", async ({ page }) => {
   await page.getByRole("button", { name: "Type a note" }).click();
   await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", x: 300, y: 500, button: "left", buttons: 1, clickCount: 1 });
   await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: 300, y: 500, button: "left", clickCount: 1 });
-  await page.getByPlaceholder("A note").fill("Here $x \\in G$");
+  await expect(page.locator(".typed .cm-focused")).toBeVisible();
+  await page.keyboard.type("Here $x \\in G$");
   await page.locator(".board__stage").click({ position: { x: 700, y: 900 } });
   await expect(page.locator(".card__text .katex")).toBeVisible();
   await expect.poll(async () => (await papers(page)).flatMap((p) => p.things).map((t) => t.source)).toEqual(["Here $x \\in G$"]);
   await page.reload();
   await expect(page.locator(".card__text .katex")).toBeVisible();
+});
+
+const PROBLEM = "x.grp.cosets.index.04";
+test("an answer: typed with formulas set in place, by keyboard and by hand, and all of it kept", async ({ page }) => {
+  await page.goto(`/atom/${PROBLEM}`);
+  await page.getByText("Write your solution").click();
+  await page.locator(".typed .cm-content").click();
+  await page.keyboard.type("If $h^{-1}k \\in H$ then ");
+  const formulas = page.locator(".typed .katex");
+  await expect(formulas).toHaveCount(1);
+  // The caret goes back into the formula: it opens, and closes again.
+  for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowLeft");
+  await expect(formulas).toHaveCount(0);
+  await page.keyboard.press("Control+End");
+  await expect(formulas).toHaveCount(1);
+  await page.keyboard.type("k \\in H, and ");
+  await expect(formulas).toHaveCount(2);
+  await page.getByRole("group", { name: "Symbols" }).getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Fraction" }).click();
+  await page.keyboard.type("m");
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("n");
+  await page.keyboard.press("Tab");
+  await page.getByRole("group", { name: "Sets" }).getByRole("button", { name: "∩" }).click();
+  const source = "If $h^{-1}k \\in H$ then k ∈ H, and $\\frac{m}{n}$∩";
+  await page.keyboard.press("Control+z");
+  await page.keyboard.press("Control+y");
+  await page.getByRole("button", { name: "By hand" }).click();
+  const pad = (await page.locator(".pad svg").boundingBox())!;
+  await page.mouse.move(pad.x + 40, pad.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(pad.x + 160, pad.y + 90, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator(".pad__acts")).toBeVisible();
+  const kept = async () => (await papers(page)).find((p) => p.id === `answer:${PROBLEM}`);
+  await expect.poll(async () => (await kept())?.answer?.hand?.strokes.length).toBe(1);
+  const record = (await kept())!;
+  expect(record.answer!.source).toBe(source);
+  expect(record.ask).toEqual({ page: `/atom/${PROBLEM}`, size: "proof" });
+  await page.reload();
+  await page.getByText("Your solution", { exact: true }).click();
+  await expect(formulas).toHaveCount(4);
+  await page.goto("/desk");
+  await expect(page.locator(".solutions .katex")).toHaveCount(4);
+  await expect(page.locator(".solutions .handview")).toBeVisible();
+  await expect(page.locator(".solutions a")).toHaveAttribute("href", `/atom/${PROBLEM}`);
 });
 
 test("two windows on one page do not undo each other", async ({ page, context }) => {

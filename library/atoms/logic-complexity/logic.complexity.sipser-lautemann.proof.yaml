@@ -1,0 +1,77 @@
+id: logic.complexity.sipser-lautemann.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: A few copies of a large set cover everything
+gist: A set that contains almost all words covers all words with few translates, and a very small set does not.
+body: |-
+  *The idea*
+
+  Let $A$ be the set of the lists of coin results that lead to the answer yes. For $x\in L$ it is almost everything, and for $x\notin L$ it is almost nothing. To tell the two cases apart without counting, shift $A$ by several words $u_1,\ldots,u_r$. If $A$ is large, then for suitable shifts the copies cover all words. If $A$ is small, then no choice of shifts does. "There are shifts such that every word is covered" has the form that is wanted.
+
+  *The argument*
+
+  For words $u,v$ of the same length let $u+v$ be their sum mod $2$, letter by letter. Let $L\in\mathbf{BPP}$.
+
+  *Step 1.* There are $R'\in\mathbf P$ and $r(n)=C'(n+1)^{k'}$ with integers $C'\ge1$, $k'\ge0$ such that with $r(n)$ random bits the answer given by $R'$ at each $x$ of length $n$ has an error less than $\frac1{r(n)}$ and less than $\frac12$. Let $m(n)=C(n+1)^k$ be the number of random bits in the definition of $L\in\mathbf{BPP}$. By [[logic.complexity.bpp-amplify]] with $p(n)=D(n+1)$ and an integer $D\ge1$, one gets an error of at most $2^{-D(n+1)}$ with $r(n)=18\,D(n+1)\,m(n)$ random bits. Let $y=D(n+1)$. Then $r(n)\le18C\,y^{k+1}$, because $D\ge1$. For all $y$ from some number on $18C\,y^{k+1}<2^y$. Choose $D$ at least as large as this number. Then $r(n)<2^{D(n+1)}$ for all $n\ge0$. Since $r(n)\ge18$, the error is also less than $\frac12$.
+
+  For a word $x$ of length $n$ let $r=r(n)$ and $A=\{w\in\{0,1\}^r:(x,w)\in R'\}$.
+
+  *Step 2.* If $x\in L$, there are $u_1,\ldots,u_r\in\{0,1\}^r$ such that for every $v\in\{0,1\}^r$ at least one of the words $v+u_1,\ldots,v+u_r$ is in $A$. Choose $u_1,\ldots,u_r$ independently and uniformly. For a fixed $v$ the words $v+u_i$ are independent and uniform. So each of them is outside $A$ with a probability less than $\frac12$, and all are outside $A$ with a probability less than $2^{-r}$. There are $2^r$ words $v$. So the probability that for some $v$ all words $v+u_i$ are outside $A$ is less than $1$. Hence some choice of $u_1,\ldots,u_r$ has the property.
+
+  *Step 3.* If $x\notin L$, then for all $u_1,\ldots,u_r\in\{0,1\}^r$ there is $v\in\{0,1\}^r$ such that none of the words $v+u_1,\ldots,v+u_r$ is in $A$. The word $v+u_i$ is in $A$ for exactly $|A|$ words $v$. So at most $r|A|$ words $v$ have some $v+u_i$ in $A$. By Step 1 we have $|A|<\frac{2^r}r$, so these are fewer than $2^r$ words.
+
+  *Step 4.* We have $\mathbf{BPP}\subseteq\mathbf\Sigma_2\cap\mathbf\Pi_2$, and $\mathbf P=\mathbf{NP}$ implies $\mathbf{BPP}=\mathbf P$. By Steps 2 and 3
+  $$x\in L\iff\text{there is }(u_1,\ldots,u_r)\text{ such that for all }v\text{ some }(x,v+u_i)\text{ is in }R'.$$
+  The words $u_1\cdots u_r$ have length $r(n)^2$ and the words $v$ have length $r(n)$. The condition after the quantifiers consists of $r(n)$ tests that can be carried out in polynomial time. So $L\in\mathbf\Sigma_2$. The complement of $L$ is also in $\mathbf{BPP}$, so it is in $\mathbf\Sigma_2$ as well, and $L\in\mathbf\Pi_2$. If $\mathbf P=\mathbf{NP}$, then $\mathbf\Sigma_2=\mathbf P$ by [[logic.complexity.sigma-two]], and so $\mathbf{BPP}\subseteq\mathbf P$. The other inclusion holds always. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.complexity.sipser-lautemann
+requires:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+  reason: Make the error smaller than one over the number of coins.
+- atom: logic.complexity.sigma-two
+  capability: apply
+  reason: Recognise the form of the condition and use what follows from P = NP.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $R'\in\mathbf P$ and $r(n)=C'(n+1)^{k'}$ with integers $C'\ge1$, $k'\ge0$ such that with $r(n)$
+    random bits the answer given by $R'$ at each $x$ of length $n$ has an error less than $\frac1{r(n)}$ and less
+    than $\frac12$.
+  title: A small error
+- id: s2
+  output: If $x\in L$, there are $u_1,\ldots,u_r\in\{0,1\}^r$ such that for every $v\in\{0,1\}^r$ at least one of
+    the words $v+u_1,\ldots,v+u_r$ is in $A$.
+  title: Large sets cover
+  after:
+  - s1
+- id: s3
+  output: If $x\notin L$, then for all $u_1,\ldots,u_r\in\{0,1\}^r$ there is $v\in\{0,1\}^r$ such that none of the
+    words $v+u_1,\ldots,v+u_r$ is in $A$.
+  title: Small sets do not cover
+  after:
+  - s1
+- id: s4
+  output: We have $\mathbf{BPP}\subseteq\mathbf\Sigma_2\cap\mathbf\Pi_2$, and $\mathbf P=\mathbf{NP}$ implies $\mathbf{BPP}=\mathbf
+    P$.
+  title: The two classes
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: For each input the error is at most $\frac13$
+  used_in:
+  - s1
+- hypothesis: The test $R$ is in $\mathbf P$
+  used_in:
+  - s1
+  - s4
+  note: Step 1 uses it through the test with a small error.

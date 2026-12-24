@@ -1,0 +1,39 @@
+id: logic.complexity.sigma-two
+kind: definition
+cluster: logic-complexity
+status: draft
+title: There is a move that beats every reply
+gist: The second level of the polynomial hierarchy consists of the questions with one "there is" followed by one
+  "for all" before a fast test.
+body: |-
+  $\mathbf\Sigma_2$ is the set of all problems $L$ for which there are a problem $R\in\mathbf P$ of triples of words and functions $a(n)=C(n+1)^k$, $b(n)=C'(n+1)^{k'}$ with positive integers $C,C'$ and integers $k,k'\ge0$ such that for all words $x$ of any length $n$
+  $$x\in L\iff\text{there is }u\in\{0,1\}^{a(n)}\text{ such that for all }v\in\{0,1\}^{b(n)}\text{ we have }(x,u,v)\in R.$$
+
+  $\mathbf\Pi_2$ is the set of the complements of these problems. Here "for all $u$ there is $v$" stands before the test.
+
+  *An example*
+
+  Let two players each choose truth values: the first player for the variables $u_1,\ldots,u_r$, and then the second one for $v_1,\ldots,v_r$. The first player wins if a given formula becomes true. The question whether the first player can choose values that win against every reply is in $\mathbf\Sigma_2$.
+
+  *The place of these classes*
+
+  A test may ignore $v$ or $u$. So $\mathbf{NP}$ and the complements of the problems in $\mathbf{NP}$ are contained in $\mathbf\Sigma_2$ and in $\mathbf\Pi_2$. With more alternating quantifiers one gets the further levels of the *polynomial hierarchy*.
+
+  *If P were equal to NP*
+
+  If $\mathbf P=\mathbf{NP}$, then $\mathbf\Sigma_2=\mathbf\Pi_2=\mathbf P$. Let $L\in\mathbf\Sigma_2$ with $R$, $a$, $b$. The set of the pairs $(x,u)$ with $|u|=a(|x|)$ for which there is $v\in\{0,1\}^{b(|x|)}$ with $(x,u,v)\notin R$ is in $\mathbf{NP}$, so by assumption in $\mathbf P$. Then the set $Q$ of the pairs $(x,u)$ with $|u|=a(|x|)$ for which no such $v$ exists is in $\mathbf P$ too. And $x\in L$ exactly if there is $u$ with $(x,u)\in Q$. So $L\in\mathbf{NP}=\mathbf P$. The class $\mathbf P$ contains with a problem also its complement, and so $\mathbf\Pi_2=\mathbf P$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Compare with the class that has only one quantifier.
+parts:
+- id: an-example
+  title: An example
+- id: the-place-of-these-classes
+  title: The place of these classes
+- id: if-p-were-equal-to-np
+  title: If P were equal to NP

@@ -1,0 +1,68 @@
+id: logic.complexity.p-circuits.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: One small circuit for each cell and each moment
+gist: The table of the computation is filled by copies of one small circuit, since each entry depends on three entries
+  of the row before.
+body: |-
+  *The idea*
+
+  What a machine writes in a cell at one moment depends only on what stood in this cell and its two neighbours one moment before. This dependence is the same everywhere. So one small circuit, copied for every cell and every moment, carries out the whole computation.
+
+  *The argument*
+
+  *Step 1.* There are a polynomial $N=N(n)\ge n$ with values in the positive integers and a finite set $E$ such that the computation on a word $x$ of length $n$ is described by a table with entries in $E$, rows $0,\ldots,N$ and columns $-N,\ldots,N$, in which each entry of a row $i+1$ is a fixed function of the three entries over it. As in the proof of [[logic.complexity.cook-levin]] we may assume that $L$ is decided by a machine with one tape, which contains $x$ in the cells $1,\ldots,n$ at the beginning, in time $N(n)$: several tapes can be written on one tape, and each step is then simulated by a run over the tape. The entry $(i,j)$ is the symbol in cell $j$ at time $i$ together with the state if the head is there. A machine that has stopped keeps its configuration. The head moves by at most one cell in a step. So the entry $(i+1,j)$ is $F(a,b,c)$, where $a,b,c$ are the entries $(i,j-1),(i,j),(i,j+1)$ and $F:E^3\to E$ depends only on the machine. In $N$ steps the head does not leave the columns $-N,\ldots,N$, if it begins in cell $0$. Entries outside the table are therefore blank.
+
+  *Step 2.* The entries of row $0$ can be computed with at most $b(2N+1)$ gates, where $b\ge1$ is an integer with $|E|\le2^b$. Write each element of $E$ as a word of $b$ bits. The entry $(0,j)$ with $1\le j\le n$ is one of two elements of $E$, depending on $x_j$. So each of its bits is a constant, $x_j$ or the negation of $x_j$, and this is one gate. The other entries of row $0$ do not depend on $x$, and their bits are constant gates.
+
+  *Step 3.* There is a constant $K$ such that each row $i+1$ can be computed from row $i$ with at most $K(2N+3)$ gates. The function $F$ gives $b$ functions of $3b$ bits. By part (b) of [[logic.lower-bounds.shannon]] each of them has a circuit with at most $2^{3b+1}$ gates. So $K=b\,2^{3b+1}$ gates are enough for one entry. For the entries at the two ends, one entry outside the table is needed. Its bits are constant, and $2b\le2K$ gates provide them.
+
+  *Step 4.* There is a circuit for the words of length $n$ in $L$ with at most $C(n+1)^k$ gates, where $C$ and $k$ do not depend on $n$. The word $x$ is in $L$ exactly if some entry of row $N$ contains the accepting state. For one entry this is a function of $b$ bits, computed with at most $K$ gates. The $2N+1$ results are combined by $2N$ disjunctions, and the last of these gates is the last gate of the circuit. By Steps 2 and 3 the number of gates is at most
+  $$b(2N+1)+NK(2N+3)+K(2N+1)+2N,$$
+  and this is at most a polynomial in $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.complexity.p-circuits
+requires:
+- atom: logic.complexity.cook-levin
+  capability: read
+  reason: Meet the table of a computation, which is described there by clauses and here by gates.
+- atom: logic.lower-bounds.shannon
+  capability: apply
+  reason: Compute each function of a fixed number of bits with a fixed number of gates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a polynomial $N=N(n)\ge n$ with values in the positive integers and a finite set $E$ such that
+    the computation on a word $x$ of length $n$ is described by a table with entries in $E$, rows $0,\ldots,N$ and
+    columns $-N,\ldots,N$, in which each entry of a row $i+1$ is a fixed function of the three entries over it.
+  title: The table
+- id: s2
+  output: The entries of row $0$ can be computed with at most $b(2N+1)$ gates, where $b\ge1$ is an integer with
+    $|E|\le2^b$.
+  title: The first row
+  after:
+  - s1
+- id: s3
+  output: There is a constant $K$ such that each row $i+1$ can be computed from row $i$ with at most $K(2N+3)$ gates.
+  title: The other rows
+  after:
+  - s1
+- id: s4
+  output: There is a circuit for the words of length $n$ in $L$ with at most $C(n+1)^k$ gates, where $C$ and $k$
+    do not depend on $n$.
+  title: The answer
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $L$ is decided by a machine in polynomial time
+  used_in:
+  - s1

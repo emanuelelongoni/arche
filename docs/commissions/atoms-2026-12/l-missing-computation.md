@@ -1,0 +1,7 @@
+# Missing atoms: computation
+
+Five items of the list "atoms to write" (draft pull request 1169) under computation, with the IDs they received. Written by Opus 5.6 on 24 December 2026. Two items of the same list are left out here: the group of an elliptic curve in key exchange with the bound for generic methods, and Shor's algorithm.
+
+## The items
+
+- BPP: `logic.complexity.bpp`, `logic.complexity.bpp-amplify`, `logic.complexity.p-circuits`, `logic.complexity.adleman`, `logic.complexity.sigma-two`, `logic.complexity.sipser-lautemann`, and the problem `x.logic.complexity.np-in-bpp`.

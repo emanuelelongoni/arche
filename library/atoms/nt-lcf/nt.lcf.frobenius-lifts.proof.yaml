@@ -1,0 +1,57 @@
+id: nt.lcf.frobenius-lifts.proof
+kind: proof
+cluster: nt-lcf
+status: draft
+title: Work in a finite layer
+gist: In a large finite extension the lift generates a cyclic group whose order is known, and Galois theory gives
+  the degree of its fixed field.
+body: |-
+  *The argument*
+
+  Let $f$ be the residue degree of $L/K$. Then $L\cap K^{ur}=K_f$ by [[nt.local-fields.unramified]]. For a multiple $m$ of $f$ let $L_m=LK_m$. As $L\cap K_m=K_f$, the elements of $\operatorname{Gal}(L_m/K)$ correspond to the pairs of elements of $\operatorname{Gal}(L/K)$ and $\operatorname{Gal}(K_m/K)$ that agree on $K_f$. So $[L_m:K_m]=[L:K_f]=e$ and $[L_m:K]=me$. The field $L^{ur}$ is the union of the $L_m$.
+
+  *Step 1.* Part (a) holds. Going to the union, the automorphisms of $L^{ur}$ over $K$ correspond to the pairs of an element of $\operatorname{Gal}(L/K)$ and an automorphism of $K^{ur}$ over $K$ that agree on $K_f$. So $I$ corresponds to $\operatorname{Gal}(L/K_f)$, a group with $e$ elements. An element of $\operatorname{Gal}(L/K)$ is on $K_f$ a power $\varphi_K^j$ with $j\ge1$, and together with $\varphi_K^j$ it gives a Frobenius lift.
+
+  *Step 2.* Part (b) holds. Let $r$ be the order of $\tau$ on $L$, and let $m=js$ where $s$ is a multiple of $rf$. On $K_m$ the automorphism $\varphi_K^j$ has the order $s$, and on $L$ the order of $\tau$ divides $s$. So $\tau$ has the order $s$ on $L_m$. The fixed field of $\tau$ in $L_m$ has the degree $\frac{me}s=je$ over $K$. This number does not depend on $s$, and the fields $L_m$ for all such $s$ have the union $L^{ur}$: any two of them are contained in a third. So $\Sigma_\tau$ is the fixed field in each $L_m$, and $[\Sigma_\tau:K]=je$. The elements of $K^{ur}$ that are fixed by $\varphi_K^j$ form the field $K_j$. So $\Sigma_\tau\cap K^{ur}=K_j$, the residue degree is $j$, and the ramification index is $e$. A power of $\tau$ that is the identity on $K_m$ is the identity on $L_m$. So $\Sigma_\tau K_m=L_m$ by [[fld.galois.correspondence]], and $\Sigma_\tau K^{ur}=L^{ur}$.
+
+  *Step 3.* Part (c) holds. It is enough to show that the $je$ homomorphisms $\rho\varphi^i:\Sigma_\tau\to L^{ur}$ over $K$ are different, since $[\Sigma_\tau:K]=je$ and $\Sigma_\tau/K$ is separable as a part of a Galois extension $L_m/K$. Let $\rho\varphi^i=\rho'\varphi^{i'}$ on $\Sigma_\tau$ with $i\ge i'$. On $K_j\subseteq\Sigma_\tau$ this says $\varphi_K^{i-i'}=1$, so $i=i'$. Then $\rho'^{-1}\rho$ is the identity on $\varphi^i(\Sigma_\tau)$ and on $K^{ur}$. By (b) $\varphi^i(\Sigma_\tau)K^{ur}=\varphi^i(L^{ur})=L^{ur}$. So $\rho=\rho'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.lcf.frobenius-lifts
+requires:
+- atom: nt.local-fields.unramified
+  capability: apply
+  reason: It describes the unramified subfields and their groups.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: It gives the degree of a fixed field.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Restrictions
+- id: s2
+  output: Part (b) holds.
+  title: The fixed field
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The norm
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $L/K$ is a finite Galois extension
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\tau$ has the degree $j\ge1$
+  used_in:
+  - s2
+  - s3

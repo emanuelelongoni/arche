@@ -1,0 +1,72 @@
+id: nt.lcf.existence.proof
+kind: proof
+cluster: nt-lcf
+status: draft
+title: Compare with the norms that are known
+gist: Every open subgroup of finite index contains the norm group of a known extension, and Galois theory inside
+  this extension finds the field.
+body: |-
+  *The argument*
+
+  Write $\mathcal N_L=N_{L/K}L^\times$.
+
+  *Step 1.* Part (b) holds, and the map in (a) is injective. The field $LM$ is abelian over $K$. An automorphism of $LM$ is the identity if and only if its restrictions to $L$ and $M$ are. So by part (b) of [[nt.lcf.reciprocity]] $(x,LM/K)=1$ if and only if $(x,L/K)=1$ and $(x,M/K)=1$. This says $\mathcal N_{LM}=\mathcal N_L\cap\mathcal N_M$. If $L\subseteq M$, then $LM=M$ and $\mathcal N_M\subseteq\mathcal N_L$. Conversely let $\mathcal N_M\subseteq\mathcal N_L$. Then $\mathcal N_{LM}=\mathcal N_M$. By [[nt.lcf.reciprocity]] the index of $\mathcal N_{LM}$ is $[LM:K]$ and that of $\mathcal N_M$ is $[M:K]$. So $LM=M$ and $L\subseteq M$. If $\mathcal N_L=\mathcal N_M$, both inclusions hold.
+
+  *Step 2.* For every finite abelian extension $L$ the group $\mathcal N_L$ is open and has a finite index. The index is $[L:K]$. Let $U_L$ and $U_K$ be the groups of units. If the norm of $y\in L^\times$ is a unit, then $y$ is a unit. So $\mathcal N_L\cap U_K=N_{L/K}(U_L)$, and this has a finite index in $U_K$. By [[nt.local-fields.expansion]] every sequence in $U_L$ has a convergent subsequence. As the norm is continuous, $N_{L/K}(U_L)$ contains the limits of its convergent sequences, so it is closed in $U_K$. Its complement in $U_K$ is a union of finitely many cosets, so it is closed too. Hence $N_{L/K}(U_L)$ contains a neighbourhood of $1$, that is, some $U_m$.
+
+  *Step 3.* For every open subgroup $H$ of finite index in $K^\times$ there is a finite abelian extension $L$ with $\mathcal N_L=H$. There is $m$ with $U_m\subseteq H$, and $\pi^n\in H$ for $n=[K^\times:H]$. Let $E=K_{\pi,m}K_n$, an abelian extension of $K$ by [[nt.local-fields.lubin-tate]]. By [[nt.lcf.lubin-tate-norms]] $\mathcal N_E$ consists of the products of powers of $\pi^n$ and elements of $U_m$. So $\mathcal N_E\subseteq H$. The elements $(x,E/K)$ with $x\in H$ form a subgroup of $\operatorname{Gal}(E/K)$. Let $L$ be its fixed field. For $x\in K^\times$ the restriction $(x,L/K)$ of $(x,E/K)$ is the identity if and only if $(x,E/K)=(y,E/K)$ for some $y\in H$, by [[fld.galois.correspondence]]. This means $xy^{-1}\in\mathcal N_E\subseteq H$, that is, $x\in H$. So $\mathcal N_L=H$.
+
+  *Step 4.* Part (c) holds. Let $L$ be a finite abelian extension of $K$. By Step 2 there are $m$ and $n$ with $U_m\subseteq\mathcal N_L$ and $\pi^n\in\mathcal N_L$. For $E=K_{\pi,m}K_n$ we have $\mathcal N_E\subseteq\mathcal N_L$ by [[nt.lcf.lubin-tate-norms]]. By Step 1 $L\subseteq E$. $\blacksquare$
+
+  *Remarks*
+
+  Together with [[nt.local-fields.units]] the theorem reduces questions on abelian extensions of $K$ to the group $\mathbb Z\times\mathbb Z/(q-1)\times U_1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.lcf.existence
+requires:
+- atom: nt.lcf.reciprocity
+  capability: apply
+  reason: It identifies norm groups with kernels of restriction maps.
+- atom: nt.lcf.lubin-tate-norms
+  capability: apply
+  reason: It gives extensions with norm groups as small as one wants.
+- atom: nt.local-fields.units
+  capability: apply
+  reason: It describes the multiplicative group by a uniformiser and units.
+- atom: nt.local-fields.expansion
+  capability: apply
+  reason: It says that sequences of integers have convergent subsequences.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: It gives a field for each subgroup of the Galois group.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (b) holds, and the map in (a) is injective.
+  title: Inclusions
+- id: s2
+  output: For every finite abelian extension $L$ the group $\mathcal N_L$ is open and has a finite index.
+  title: Norm groups are open
+- id: s3
+  output: For every open subgroup $H$ of finite index in $K^\times$ there is a finite abelian extension $L$ with
+    $\mathcal N_L=H$.
+  title: Every subgroup occurs
+- id: s4
+  output: Part (c) holds.
+  title: The largest abelian extension
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $L$ and $M$ are finite abelian extensions of $K$
+  used_in:
+  - s1
+  - s2
+  - s4

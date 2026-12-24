@@ -1,0 +1,83 @@
+id: nt.lcf.lubin-tate-norms.proof
+kind: proof
+cluster: nt-lcf
+status: draft
+title: The fixed field is the extension for another uniformiser
+gist: The lift that acts on torsion points by the inverse of a unit fixes the torsion points that belong to the
+  changed uniformiser.
+body: |-
+  *The idea*
+
+  By definition the reciprocity map is computed from uniformisers of fixed fields of Frobenius lifts. The norm of a uniformiser of $K_{\pi',m}$ is $\pi'$. So we look for the lift that has $K_{\pi',m}$ as its fixed field.
+
+  *The argument*
+
+  Let $E=K_{\pi,m}$ and $e=[E:K]=q^{m-1}(q-1)$. By [[nt.local-fields.lubin-tate]] $E/K$ is totally ramified. So $E\cap K^{ur}=K$, and there is a Frobenius lift $\sigma_u$ of degree $1$ on $E^{ur}=EK^{ur}$ with $\sigma_u(\lambda)=[u^{-1}](\lambda)$ for all $\lambda\in\Lambda_m$. Let $\Sigma$ be its fixed field. By [[nt.lcf.frobenius-lifts]] $\Sigma/K$ is totally ramified of degree $e$. Let $\widehat E$ be the completion of $E^{ur}$. As $\sigma_u$ respects the valuation, it extends to $\widehat E$. Let $\pi'=u\pi$, and take $\theta$, $f$ and $f'$ from [[nt.lcf.change-uniformiser]].
+
+  *Step 1.* For $\lambda\in\Lambda_m$ the series $\theta(\lambda)$ converges in $\widehat E$, $\sigma_u(\theta(\lambda))=\theta(\lambda)$, and the elements $\theta(\lambda)$ are the $q^m$ roots of the $m$-fold iterate $f'_m$ of $f'$. The coefficients of $\theta$ are integers of $\widehat K\subseteq\widehat E$ and $\lambda$ has a positive valuation. So $\theta(\lambda)$ converges to an element of positive valuation. We have
+  $$\sigma_u(\theta(\lambda))=\theta^\varphi(\sigma_u(\lambda))=\theta\bigl([u]([u^{-1}](\lambda))\bigr)=\theta(\lambda).$$
+  As $f'\circ\theta=\theta\circ[\pi']$, $f'_m(\theta(\lambda))=\theta([u^m\pi^m](\lambda))=\theta([u^m](0))=0$. The series $\theta$ has an inverse series over the integers of $\widehat K$, so $\theta$ is injective on the elements of positive valuation. The polynomial $f'_m$ has the degree $q^m$, and $\Lambda_m$ has $q^m$ elements.
+
+  *Step 2.* The field $\Sigma$ is generated over $K$ by the roots of $f'_m$, so $\Sigma=K_{\pi',m}$. Let $F\subseteq\widehat E$ be the field generated over $\Sigma$ by all $\theta(\lambda)$. It is a finite extension of $K$, and $\sigma_u$ is the identity on $F$. Suppose that the residue degree $j$ of $F/K$ were larger than $1$. By [[nt.local-fields.hensel]] $F$ would contain a root of unity $\zeta$ of order $q^j-1$. All roots of $X^{q^j}-X$ are in $K_j$, so $\zeta\in K_j$ and $\sigma_u(\zeta)=\zeta^q\ne\zeta$, a contradiction. So $F/K$ is totally ramified. The values of the valuation on $\widehat E$ are those on $E^{ur}$. So the ramification index of $F/K$ is at most $e$, and $[F:K]\le e=[\Sigma:K]$. Hence $F=\Sigma$. The field generated over $K$ by the roots of $f'_m$ is a part of $\Sigma$, and by [[nt.local-fields.lubin-tate]] for $\pi'$ it has the degree $e$ too.
+
+  *Step 3.* Part (a) holds. By [[nt.local-fields.lubin-tate]] $\Sigma=K_{\pi',m}$ has a uniformiser with the norm $\pi'$. So $r_{E/K}(\sigma_u|_E)$ is the class of $\pi'=u\pi$, that is, $(u\pi,E/K)=\sigma_u|_E$. For $u=1$ this says that $(\pi,E/K)$ is the identity on $\Lambda_m$, and so on $E$. Hence $(u,E/K)=(u\pi,E/K)$ for every unit $u$, and it acts on $\Lambda_m$ by $[u^{-1}]$.
+
+  *Step 4.* Parts (b) and (c) hold. By [[nt.lcf.reciprocity]] the norms from $E$ are the $x=\pi^ku$ with $(x,E/K)=1$. By (a) and [[nt.local-fields.lubin-tate]] this means that $u^{-1}$ has the class $1$ in $\mathcal O/\mathfrak p^m$, that is $u\in U_m$. An element $x$ is a norm from $EK_n$ if and only if $(x,EK_n/K)=1$. By parts (b) and (c) of [[nt.lcf.reciprocity]] this means $(x,E/K)=1$ and $\varphi^{v_K(x)}=1$ on $K_n$, that is $u\in U_m$ and $n\mid k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.lcf.lubin-tate-norms
+requires:
+- atom: nt.lcf.change-uniformiser
+  capability: apply
+  reason: It maps the torsion points for one uniformiser to those for another.
+- atom: nt.lcf.frobenius-lifts
+  capability: apply
+  reason: It gives the degree of the fixed field of a lift.
+- atom: nt.lcf.reciprocity
+  capability: apply
+  reason: It turns the action of an element into a statement on norms.
+- atom: nt.local-fields.lubin-tate
+  capability: apply
+  reason: It gives the group of the extension, its degree and the norm of a uniformiser.
+- atom: nt.local-fields.hensel
+  capability: apply
+  reason: It provides roots of unity in a field with a large residue field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\lambda\in\Lambda_m$ the series $\theta(\lambda)$ converges in $\widehat E$, $\sigma_u(\theta(\lambda))=\theta(\lambda)$,
+    and the elements $\theta(\lambda)$ are the $q^m$ roots of the $m$-fold iterate $f'_m$ of $f'$.
+  title: A lift that fixes other torsion points
+- id: s2
+  output: The field $\Sigma$ is generated over $K$ by the roots of $f'_m$, so $\Sigma=K_{\pi',m}$.
+  title: The fixed field
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The action
+  after:
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The norms
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\pi$ is a uniformiser of $K$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $u$ is a unit
+  used_in:
+  - s1
+  - s2
+  - s3

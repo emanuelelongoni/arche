@@ -1,0 +1,26 @@
+id: nt.lcf.reciprocity
+kind: statement
+cluster: nt-lcf
+status: draft
+title: The local reciprocity law
+gist: The Galois group of an abelian extension of a local field is the multiplicative group modulo the norms.
+body: |-
+  Let $K$ be a local field with an algebraic closure $\Omega$, and let $L\subseteq\Omega$ be a finite Galois extension of $K$ with an abelian group.
+
+  (a) The homomorphism of [[nt.lcf.reciprocity-homomorphism]] is an isomorphism
+  $$r_{L/K}:\operatorname{Gal}(L/K)\to K^\times/N_{L/K}L^\times.$$
+  For $x\in K^\times$ let $(x,L/K)\in\operatorname{Gal}(L/K)$ be the element that is sent to the class of $x$. So $x\mapsto(x,L/K)$ is a homomorphism from $K^\times$ onto $\operatorname{Gal}(L/K)$ with the kernel $N_{L/K}L^\times$.
+
+  (b) If $K\subseteq M\subseteq L$, then $(x,M/K)$ is the restriction of $(x,L/K)$ to $M$.
+
+  (c) If $L/K$ is unramified, then $(x,L/K)=\varphi^{v_K(x)}$ with the Frobenius automorphism $\varphi$.
+
+  Let $K^{ab}\subseteq\Omega$ be the union of all finite abelian extensions of $K$. By (b) the elements $(x,L/K)$ for all $L$ are restrictions of one automorphism $(x,K)$ of $K^{ab}$. The homomorphism $x\mapsto(x,K)$ from $K^\times$ to the group of all automorphisms of $K^{ab}$ over $K$ is the *reciprocity map* of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.lcf.reciprocity-homomorphism
+  capability: read
+  reason: Know the homomorphism that is defined by norms of uniformisers.

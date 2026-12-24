@@ -1,0 +1,25 @@
+id: nt.lcf.change-uniformiser
+kind: statement
+cluster: nt-lcf
+status: draft
+title: Two uniformisers and one group
+gist: Over the completion of the largest unramified extension the formal groups for two uniformisers become isomorphic,
+  by a series on which the Frobenius map acts in a simple way.
+body: |-
+  Let $K$ be a local field with the integers $\mathcal O$. Let $\widehat K$ be the completion of $K^{ur}=\bigcup K_n$, let $\widehat{\mathcal O}$ be its ring of integers, and let $\varphi$ be the continuous automorphism of $\widehat K$ that is the Frobenius automorphism on each $K_n$. For a power series $\theta$ over $\widehat{\mathcal O}$ let $\theta^\varphi$ be the series with $\varphi$ applied to the coefficients.
+
+  Let $\pi$ be a uniformiser of $K$, $u$ a unit of $\mathcal O$ and $\pi'=u\pi$. Let $f=\pi X+X^q$ and $f'=\pi'X+X^q$, and let $[a]$ for $a\in\mathcal O$ be the series that belong to $f$.
+
+  There is a power series $\theta=\varepsilon X+\cdots$ over $\widehat{\mathcal O}$ with a unit $\varepsilon$ and
+  $$\theta^\varphi=\theta\circ[u],\qquad f'\circ\theta=\theta\circ[\pi'].$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.lubin-tate-group
+  capability: read
+  reason: Know the series $[a]$ of a formal group of Lubin and Tate.
+- atom: nt.local-fields.unramified
+  capability: read
+  reason: Know the unramified extensions and the Frobenius automorphism.

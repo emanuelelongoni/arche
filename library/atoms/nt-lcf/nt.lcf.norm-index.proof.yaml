@@ -1,0 +1,92 @@
+id: nt.lcf.norm-index.proof
+kind: proof
+cluster: nt-lcf
+status: draft
+title: Units have as many obstructions of one kind as of the other
+gist: A subgroup of the units without cohomology reduces the units to a finite group, and the valuation contributes
+  the degree.
+body: |-
+  *The idea*
+
+  Let $G$ be cyclic with the generator $\sigma$. For a $G$-module $A$, written multiplicatively, there are two groups that measure how far $A$ is from being simple: $A^G/N A$ and $\{x\in A:N(x)=1\}/\{\frac{\sigma(y)}y:y\in A\}$. By [[grp.cohomology.cyclic]] they are $H^{2k}(G,A)$ and $H^{2k-1}(G,A)$ for all $k\ge1$. For $A=L^\times$ the second one is trivial by Hilbert's Theorem 90, and the first one is $K^\times/N L^\times$.
+
+  *The argument*
+
+  Let $n=[L:K]$, let $U_L$ be the group of units of $\mathcal O_L$, and let $\pi$ be a uniformiser of $K$.
+
+  *Step 1.* If $G$ is cyclic, there is a subgroup $V$ of finite index in $U_L$ with $\sigma(V)=V$ and $H^k(G,V)=1$ for all $k\ge1$. By [[fld.galois.normal-basis]] there is $w\in L$ such that its conjugates form a basis of $L$ over $K$. We may multiply $w$ by a power of $\pi$ and assume $w\in\mathcal O_L$. Let $M$ be the set of the combinations of the conjugates of $w$ with coefficients in $\mathcal O_K$. Then $M\subseteq\mathcal O_L$, and there is $c\ge0$ with $\pi^c\mathcal O_L\subseteq M$. Let $k_0>c$ and $V_j=1+\pi^{k_0+j}M$ for $j\ge0$. As $\pi^{2(k_0+j)}MM\subseteq\pi^{2(k_0+j)-c}M\subseteq\pi^{k_0+j+1}M$, the set $V_j$ is closed under multiplication, and by the geometric series under inversion. So $V_j$ is a group, and $1+\pi^{k_0+j}m\mapsto m$ gives an isomorphism of $G$-modules $V_j/V_{j+1}\cong M/\pi M$. The module $M/\pi M$ has a basis over $k=\mathcal O_K/\mathfrak p_K$ that $G$ permutes simply transitively. An element $\sum a_i\sigma^i(w)$ of it is invariant only if all $a_i$ are equal, and then it is the norm, written additively, of $a_0w$. It has the norm $0$ only if $\sum a_i=0$, and then it is $\sigma(y)-y$ for some $y$: these differences contain all $\sigma^{i+1}(w)-\sigma^i(w)$, which span the space of all elements with $\sum a_i=0$.
+
+  Let $V=V_0$, and let $x\in V$ be invariant. There is $y_0\in V_0$ with $xN(y_0)^{-1}\in V_1$. This element is again invariant, so there is $y_1\in V_1$ with $xN(y_0y_1)^{-1}\in V_2$, and so on. The product $y=y_0y_1\cdots$ converges in $V$, and $x=N(y)$. In the same way an $x\in V$ with $N(x)=1$ is $\frac{\sigma(y)}y$ with $y\in V$. The group $V$ contains $1+\pi^{k_0+c}\mathcal O_L$, so its index in $U_L$ is finite.
+
+  *Step 2.* If $G$ is cyclic, $H^1(G,U_L)$ and $H^2(G,U_L)$ are finite and have the same number of elements. Let $Q=U_L/V$. By Step 1 and [[grp.cohomology.long-sequence]] $H^k(G,U_L)\cong H^k(G,Q)$ for $k\ge1$. The group $Q$ is finite. The homomorphism $y\mapsto\frac{\sigma(y)}y$ of $Q$ has the kernel $Q^G$, and $N$ has the image $NQ$. So
+  $$|Q|=|Q^G|\cdot\bigl|\{\tfrac{\sigma(y)}y\}\bigr|=|\{x\in Q:N(x)=1\}|\cdot|NQ|.$$
+  This says that the two quotients for $Q$ have the same number of elements.
+
+  *Step 3.* Part (a) holds. The valuation gives an exact sequence $1\to U_L\to L^\times\to\mathbb Z\to0$ of $G$-modules, where $G$ acts trivially on $\mathbb Z$. The norm on $\mathbb Z$ is the multiplication by $n$. So $H^1(G,\mathbb Z)=0$ and $H^2(G,\mathbb Z)\cong\mathbb Z/n$. By [[fld.galois.theorem-90]] $H^1(G,L^\times)=1$, and so $H^3(G,L^\times)=1$. The long exact sequence contains
+  $$1\to H^2(G,U_L)\to H^2(G,L^\times)\to\mathbb Z/n\to H^3(G,U_L)\to1.$$
+  By Step 2 $H^3(G,U_L)\cong H^1(G,U_L)$ has as many elements as $H^2(G,U_L)$. So $H^2(G,L^\times)=K^\times/N L^\times$ has $n$ elements.
+
+  *Step 4.* Part (b) holds. We use induction on $n$. For $n>1$ choose a field $M$ between $K$ and $L$ such that $M/K$ is cyclic and $M\ne K$. The index $[K^\times:N_{M/K}M^\times]$ is $[M:K]$ by Step 3. By induction $[M^\times:N_{L/M}L^\times]\le[L:M]$. The homomorphism $N_{M/K}$ maps $M^\times$ onto $N_{M/K}M^\times$ and $N_{L/M}L^\times$ onto $N_{L/K}L^\times$. So $[N_{M/K}M^\times:N_{L/K}L^\times]\le[L:M]$. Multiply.
+
+  *Step 5.* Part (c) holds. By [[fld.galois.theorem-90]] $x=\frac{\sigma(z)}z$ with $z\in L^\times$. As $L/K$ is unramified, $\pi$ is a uniformiser of $L$, and $z=\pi^iy$ with a unit $y$. Since $\sigma(\pi)=\pi$, $x=\frac{\sigma(y)}y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.lcf.norm-index
+requires:
+- atom: fld.galois.normal-basis
+  capability: apply
+  reason: It provides a lattice in $L$ on which the group permutes a basis.
+- atom: fld.galois.theorem-90
+  capability: apply
+  reason: It says that elements of norm one are quotients of conjugates.
+- atom: grp.cohomology.cyclic
+  capability: apply
+  reason: It identifies the cohomology of a cyclic group with two explicit quotients.
+- atom: grp.cohomology.long-sequence
+  capability: apply
+  reason: It connects the cohomology of a subgroup, of the group and of the quotient.
+- atom: nt.local-fields.extension
+  capability: apply
+  reason: It relates the valuations of an element and of its norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is cyclic, there is a subgroup $V$ of finite index in $U_L$ with $\sigma(V)=V$ and $H^k(G,V)=1$
+    for all $k\ge1$.
+  title: Units without cohomology
+- id: s2
+  output: If $G$ is cyclic, $H^1(G,U_L)$ and $H^2(G,U_L)$ are finite and have the same number of elements.
+  title: The two quotients for the units
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The index for cyclic groups
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Abelian groups
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Units of norm one
+hypotheses:
+- hypothesis: $G$ is cyclic
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $G$ is abelian
+  used_in:
+  - s4
+- hypothesis: $L/K$ is unramified
+  used_in:
+  - s5

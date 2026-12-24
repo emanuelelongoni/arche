@@ -1,0 +1,27 @@
+id: x.comb.genfun.bell-triangle
+kind: problem
+cluster: comb-genfun
+status: draft
+title: A triangle that adds up to partitions
+gist: A table built only by additions is to be explained by partitions.
+body: |-
+  Write down $1$. Begin each new row with the last number of the row before. Each further number is the sum of its left neighbour and of the number above this left neighbour. The first rows are
+  $$\begin{array}{llll}1\\1&2\\2&3&5\\5&7&10&15\end{array}$$
+
+  Number the rows and the places in a row by $0,1,2,\ldots$, so that row $n$ has the places $0,\ldots,n$. Show that row $n$ begins with the Bell number $B_n$ and ends with $B_{n+1}$. Find a formula for the number at place $k$ of row $n$ in terms of Bell numbers.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.bell-recursion
+  capability: apply
+  reason: The recursion of the Bell numbers is hidden in the table.
+exercises:
+- atom: comb.genfun.bell-recursion
+  capability: apply
+- atom: comb.count.pascal
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

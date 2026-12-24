@@ -1,0 +1,63 @@
+id: x.lin.spaces.even-odd.solution
+kind: solution
+cluster: lin-spaces
+status: draft
+title: Average a function with its mirror image
+gist: Half the sum and half the difference with the mirror image are the two parts.
+body: |-
+  *The answer*
+
+  (b) The parts of $f$ are $\frac{f(x)+f(\tau(x))}2$ and $\frac{f(x)-f(\tau(x))}2$. For $\frac1{1-x}$ they are $\frac1{1-x^2}$ and $\frac x{1-x^2}$. (c) $E=O$, and a function that differs at $x$ and at $\tau(x)$ for some $x$ is not in $E+O=E$.
+
+  *The argument*
+
+  *Step 1.* The sets $E$ and $O$ are subspaces of $K^X$. The zero function is in both. If $f$ and $g$ are even and $r\in K$, then $(f+rg)(\tau(x))=f(x)+rg(x)$. If they are odd, then $(f+rg)(\tau(x))=-(f(x)+rg(x))$. The test [[lin.spaces.subspace-test]] applies.
+
+  *Step 2.* If $1+1\ne0$ in $K$, then $E\cap O=\{0\}$. If $f$ is even and odd, then $f(x)=f(\tau(x))=-f(x)$, so $(1+1)f(x)=0$ and $f(x)=0$ for every $x$.
+
+  *Step 3.* If $1+1\ne0$ in $K$, then $K^X=E\oplus O$. Write $2=1+1$ and $f'(x)=f(\tau(x))$. Then $(f')'=f$, because $\tau(\tau(x))=x$. So $\frac12(f+f')$ is even and $\frac12(f-f')$ is odd, and their sum is $f$. By the second step and [[lin.spaces.sum]] the sum is direct. For $f(x)=\frac1{1-x}$ we have $f'(x)=\frac1{1+x}$. Half the sum is $\frac1{1-x^2}$, and half the difference is $\frac x{1-x^2}$.
+
+  *Step 4.* If $1+1=0$ in $K$ and $\tau$ is not the identity, then $E+O=E\ne K^X$. In $K$ we have $-1=1$, so odd means the same as even, and $E+O=E$. Take $x_0$ with $\tau(x_0)\ne x_0$, and let $f(x_0)=1$ and $f(x)=0$ for all other $x$. Then $f(\tau(x_0))=0\ne f(x_0)$, so $f$ is not even. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.spaces.even-odd
+requires:
+- atom: lin.spaces.sum
+  capability: apply
+  reason: Conclude that the parts are unique because the subspaces share only zero.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Check that both sets are subspaces.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $E$ and $O$ are subspaces of $K^X$.
+  title: Two subspaces
+- id: s2
+  output: If $1+1\ne0$ in $K$, then $E\cap O=\{0\}$.
+  title: Only zero is even and odd
+  after:
+  - s1
+- id: s3
+  output: If $1+1\ne0$ in $K$, then $K^X=E\oplus O$.
+  title: The two parts
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $1+1=0$ in $K$ and $\tau$ is not the identity, then $E+O=E\ne K^X$.
+  title: When two is zero
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.even_odd
+  scope: Parts (a), (b), (c) for any field, set and involution, by the four steps of the prose, with the two parts
+    of a function given by formula and shown to be the only ones. The example 1/(1-x) is treated on the rational
+    numbers other than 1 and -1.

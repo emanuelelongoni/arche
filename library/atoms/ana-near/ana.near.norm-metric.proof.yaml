@@ -1,0 +1,76 @@
+id: ana.near.norm-metric.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: The length of a shift is how far it moves a point
+gist: Since all points are moved equally far by a shift, the distance from a point to its image depends on the vector
+  alone.
+body: |-
+  *The idea*
+
+  Points have no length, but differences of points do. A shift by $v$ moves $P$ to $P+v$. If the distance does not change under shifts, then every point is moved equally far, and this number is the length of $v$.
+
+  *The argument*
+
+  *Step 1.* If $\|\cdot\|$ is a norm on $V$, then $d(P,Q)=\|Q-P\|$ is a distance on $X$ with the two properties. We have $d(P,Q)=0$ only for $Q-P=0$, that is $P=Q$. Symmetry follows from $P-Q=-(Q-P)$ and $\|-v\|=\|v\|$, and the triangle inequality from $R-P=(R-Q)+(Q-P)$. The first property holds because $(Q+v)-(P+v)=Q-P$, and the second because $(P+tv)-P=tv$.
+
+  *Step 2.* Let $d$ be a distance on $X$ that does not change under shifts. Then $d(P,P+v)$ depends only on $v$. For another point $Q$ let $u=Q-P$. Then $d(Q,Q+v)=d(P+u,(P+v)+u)=d(P,P+v)$. Write $\|v\|$ for this number. It is defined, because $X$ has a point.
+
+  *Step 3.* If $d$ also grows in proportion, then $\|\cdot\|$ is a norm. We have $\|v\|=0$ only if $P=P+v$, that is $v=0$. The second property says $\|tv\|=|t|\,\|v\|$. For the triangle inequality go from $P$ to $P+v+w$ through $P+v$. By Step 2 this gives $\|v+w\|\le d(P,P+v)+d(P+v,(P+v)+w)=\|v\|+\|w\|$.
+
+  *Step 4.* The norm of Step 3 gives back $d$, no other norm does, and the statement for vector spaces follows. We have $d(P,Q)=d(P,P+(Q-P))=\|Q-P\|$. If a norm $\|\cdot\|'$ gives $d$, then $\|v\|'=d(P,P+v)=\|v\|$. Now let $X=V$. If $d(v+u,w+u)=d(v,w)$ for all $u,v,w$, the condition $d(tv,tw)=|t|\,d(v,w)$ for all $v,w$ is equivalent to $d(v,v+tw)=|t|\,d(v,v+w)$ for all $v,w$, since after a shift both say $d(0,tw)=|t|\,d(0,w)$ for all $w$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.norm-metric
+requires:
+- atom: geo.affine.space
+  capability: apply
+  reason: Compute with differences of points.
+- atom: ana.near.norm
+  capability: apply
+  reason: Check the three laws of a norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\|\cdot\|$ is a norm on $V$, then $d(P,Q)=\|Q-P\|$ is a distance on $X$ with the two properties.
+  title: A norm gives such a distance
+- id: s2
+  output: Let $d$ be a distance on $X$ that does not change under shifts.
+  title: Such a distance gives a function on vectors
+- id: s3
+  output: If $d$ also grows in proportion, then $\|\cdot\|$ is a norm.
+  title: This function is a norm
+  after:
+  - s2
+- id: s4
+  output: The norm of Step 3 gives back $d$, no other norm does, and the statement for vector spaces follows.
+  title: Uniqueness and vector spaces
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The distance does not change under shifts
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: The distance grows in proportion
+  used_in:
+  - s3
+  - s4
+- hypothesis: $X$ is not empty
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W5Near/NormMetric.lean
+  declaration: Arche.Lessons.First.W5Near.NormMetric.normMetric
+  scope: 'Parts (a) and (b) for every affine space over ℝ or ℂ, and the criterion for a distance on a vector space,
+    with norms and distances as real functions that obey the laws. The proof follows Steps 1 to 4: the length of
+    v is the distance from a point to its image under the shift by v. Nothing is left out.'

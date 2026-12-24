@@ -1,0 +1,123 @@
+owner: dev.grp.cosets.product-formula.size
+piles:
+- name: all-products
+  title: All products
+  show: 2
+  place: before the four products
+  note: '*Form them all, once.* Later a formula will do it. With sums of numbers it is easy to see which of the products
+    fall together.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-01
+    marks: {purpose: form-a-product-set, needs: [permutations], world: S3, load: 1}
+  - id: dev.grp.cosets.product-formula.size/sums-of-sets
+    marks: {purpose: form-a-product-set, capability: apply, about: [grp.cosets.set-product], needs: [], world: integers,
+      load: 1, belief: There are as many products as pairs.}
+    form: numbers
+    question: For sets $S$ and $T$ of integers let $S + T$ be the set of all sums $s + t$. How many elements has it?
+    rows:
+    - $S = T = \lbrace 0, 1 \rbrace$
+    - $S = \lbrace 0, 1 \rbrace$, $T = \lbrace 0, 5 \rbrace$
+    - $S = T = \lbrace 0, 1, 2 \rbrace$
+    answer:
+    - 3
+    - 4
+    - 5
+    explanation: The sets are $\lbrace 0, 1, 2 \rbrace$, $\lbrace 0, 1, 5, 6 \rbrace$ and $\lbrace 0, 1, 2, 3, 4 \rbrace$.
+      There are $4$, $4$ and $9$ sums to form, but in the first and the last case some of them agree.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSize.lean
+      declaration: Arche.Drills.Items.ProductSize.sums_of_sets
+      scope: The three sets of sums are {0, 1, 2}, {0, 1, 5, 6} and {0, 1, 2, 3, 4}, with 3, 4 and 5 elements, from 4, 4
+        and 9 pairs. Different pairs have the same sum in the first and the last case only.
+- name: four-rows
+  title: Four pairs of subgroups
+  show: 1
+  place: before the question how the sizes come out
+  note: '*Look for the rule before you read it.* Fill in the numbers and leave them standing. The pattern is easier to find
+    in a table that one has made oneself.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-02
+    marks: {purpose: sizes-by-trying, needs: [], world: S3 and D4, load: 2}
+- name: slabs
+  title: Which names belong to one slab?
+  show: 2
+  place: after the slabs of a group of twelve
+  note: '*Two elements may name one slab.* Write the slabs down and see which names go together. Later there is nothing
+    to write down, only numbers.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-03
+    marks: {purpose: names-of-a-slab, needs: [remainders], world: Z/n, load: 1}
+  - id: dev.grp.cosets.product-formula.size/count-the-slabs
+    marks: {purpose: names-of-a-slab, capability: apply, about: [grp.cosets.product-formula], needs: [], world: any, load: 2,
+      belief: Different elements of H give different cosets.}
+    form: numbers
+    question: $H$ and $K$ are subgroups of a group. $H$ has $12$ elements, $K$ has $6000$, and $H \cap K$ has $3$.
+    rows:
+    - How many different cosets $hK$ with $h \in H$ are there?
+    - How many elements of $H$ name each of these cosets?
+    - How many elements has $HK$?
+    answer:
+    - 4
+    - 3
+    - 24000
+    explanation: The elements of $H$ that name one coset $hK$ form a coset of $H \cap K$ in $H$, so each coset has $3$ names.
+      The $12$ elements of $H$ name $12 / 3 = 4$ cosets, each with $6000$ elements. For the number of cosets the size of
+      $K$ did not matter.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSize.lean
+      declaration: Arche.Drills.Items.ProductSize.count_the_slabs
+      scope: If |H| = 12 and |H ∩ K| = 3, then for every K, finite or not, there are 4 different cosets hK with h in H,
+        each named by 3 elements of H, which form a coset of H ∩ K; and if |K| = 6000, then HK has 24000 elements. Such
+        subgroups exist. With |K| = 5000 they do not, because 3 does not divide 5000.
+- name: what-was-used
+  title: What was used?
+  show: 3
+  place: after the formula
+  note: '*Which hypothesis does the work?* A formula is easy to remember with too much or too little attached. So look at
+    each step of the proof, and change what is given.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-04
+    marks: {purpose: hypotheses-of-the-formula, needs: [], world: any, load: 2}
+  - use: grp.cosets.product-formula/no-common-divisor
+  - use: grp.cosets.product-formula/any-subsets
+- name: fill-in
+  title: Three numbers out of four
+  show: 1
+  place: after the remark on the whole group
+  note: '*Solve for what is missing.* One of the four numbers is not always given. Sometimes it can be found all the same,
+    from what the orders of $H$ and $K$ allow.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-06
+    marks: {purpose: use-the-formula, needs: [], world: any, load: 1}
+- name: two-orders
+  title: HK and KH
+  show: 3
+  place: after the statement when a product is a subgroup
+  note: '*An equation between sets.* The letters may change when the order does. Even a true statement can be proved with
+    one line that is wrong.'
+  items:
+  - use: grp.cosets.product-is-subgroup/other-order
+  - use: grp.cosets.product-is-subgroup/one-inclusion
+  - use: grp.cosets.product-is-subgroup/fault-same-letters
+- name: no-room
+  title: No room
+  show: 1
+  place: after the remark on subgroups that are too large
+  note: '*A set inside a group cannot be larger than the group.* It sounds like nothing. Together with the theorem of Lagrange
+    it often leaves one possibility only.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-07
+    marks: {purpose: squeezed-by-size, needs: [], world: any, load: 2}
+- name: what-numbers-say
+  title: What do the numbers allow?
+  show: 3
+  place: after the question whether the count always decides
+  note: '*Three possible verdicts.* Compute $|HK|$ and compare it with $|G|$. Sometimes this settles everything, and sometimes
+    it is only a reason to go on looking.'
+  items:
+  - check: dev.grp.cosets.product-formula.size.check-08
+    marks: {purpose: what-a-count-decides, needs: [], world: any, load: 2}
+  - use: grp.cosets.product-is-subgroup/size-says-no
+  - use: grp.cosets.product-is-subgroup/size-says-yes

@@ -1,0 +1,43 @@
+id: nt.division.congruence
+kind: definition
+cluster: nt-division
+status: draft
+title: Congruence of integers
+gist: Two integers are congruent for a modulus if they leave the same remainder, and this relation respects sums
+  and products.
+body: |-
+  Let $m\ge1$ be an integer, the *modulus*. Integers $a$ and $b$ are *congruent modulo $m$*, written $a\equiv b\pmod m$, if $m\mid a-b$. This is the case exactly if $a$ and $b$ leave the same remainder on division by $m$. Indeed, let $a=qm+r$ and $b=q'm+r'$ with $0\le r,r'<m$. Then $m\mid a-b$ holds if and only if $m\mid r-r'$, and since $|r-r'|<m$ this means $r=r'$.
+
+  *It is an equivalence relation*
+
+  Every $a$ satisfies $a\equiv a$. From $a\equiv b$ follows $b\equiv a$. From $a\equiv b$ and $b\equiv c$ follows $a\equiv c$, because $a-c=(a-b)+(b-c)$. The *class* of an integer $r$ is the set $r+m\mathbb Z$ of all integers $r+mk$, which are the integers congruent to $r$. Every integer belongs to exactly one of the $m$ classes of $0,1,\ldots,m-1$.
+
+  *It respects addition and multiplication*
+
+  If $a\equiv a'$ and $b\equiv b'\pmod m$, then $a+b\equiv a'+b'$ and $ab\equiv a'b'\pmod m$. The second holds because $ab-a'b'=(a-a')b+a'(b-b')$. So in a calculation with sums and products every number may be replaced by a congruent one at any time. If $f$ is a polynomial with integer coefficients, then $a\equiv b$ implies $f(a)\equiv f(b)$.
+
+  *What it is for*
+
+  An equation between integers remains true as a congruence for every modulus. So an equation that has no solution modulo one single $m$ has no solution in integers. For example, a square leaves the remainder $0$ or $1$ on division by $4$. So $x^2=4y+3$ has no solution in integers, although the equation has infinitely many real solutions. For each modulus only finitely many cases have to be tried.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: Congruence says that the modulus divides a difference.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Each class contains exactly one remainder.
+relations:
+- relation: illuminates
+  target: ring.residues.classes
+  reason: There the classes of this relation are made into a ring.
+parts:
+- id: it-is-an-equivalence-relation
+  title: It is an equivalence relation
+- id: it-respects-addition-and-multiplication
+  title: It respects addition and multiplication
+- id: what-it-is-for
+  title: What it is for

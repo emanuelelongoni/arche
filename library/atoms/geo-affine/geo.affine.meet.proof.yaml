@@ -1,0 +1,74 @@
+id: geo.affine.meet.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Solve one equation between vectors
+gist: A common point is the same as a way to write the vector from P to Q as a sum of a vector of U and a vector
+  of W.
+body: |-
+  *The idea*
+
+  A common point is $P+u=Q+w$ with $u\in U$ and $w\in W$. This is an equation between vectors.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The equation $P+u=Q+w$ says $u-w=Q-P$. Since $-w$ runs through $W$ with $w$, it has a solution if and only if $Q-P\in U+W$. If $R$ is a common point, then $F=R+U$ and $G=R+W$. A point $R+v$ lies in both exactly if $v\in U$ and $v\in W$. So $F\cap G=R+(U\cap W)$.
+
+  *Step 2.* Part (b) holds. Let $T=U+W+K(Q-P)$. The flat $P+T$ contains $F$, because $U\subseteq T$. It contains $Q+w=P+\bigl((Q-P)+w\bigr)$ for every $w\in W$, so it contains $G$. Now let $H$ be a flat that contains $F$ and $G$. Its direction contains all differences of its points, so it contains $U$, $W$ and $Q-P$, and hence $T$. As $P\in H$, the flat $H$ contains $P+T$.
+
+  *Step 3.* Part (c) holds. The linear map $U\times W\to V$, $(u,w)\mapsto u-w$, takes exactly the values in $U+W$. It is $0$ exactly at the pairs $(u,u)$ with $u\in U\cap W$, and these form a space of the dimension of $U\cap W$. The space $U\times W$ has the dimension $\dim U+\dim W$. By [[grp.linear.rank-nullity]] $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$. If $F$ and $G$ have a common point, then $Q-P\in U+W$ by Step 1, so $T=U+W$. If they have none, then $Q-P\notin U+W$. In this case a basis of $U+W$ together with $Q-P$ is a basis of $T$, and $\dim T=\dim(U+W)+1$.
+
+  *Step 4.* Part (d) holds. If $U+W=V$, then $Q-P\in U+W$, and Step 1 applies. Let $G$ be a hyperplane and $F$ a line that is not parallel to $G$. Then $U\not\subseteq W$. As $\dim U=1$, we have $U\cap W=\{0\}$. The subspace $U+W$ is larger than $W$, and $\dim W=\dim V-1$, so $U+W=V$. So there is a common point, and by Step 1 the intersection is a flat with the direction $\{0\}$, which is one point. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.meet
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: Write both flats from a point that they have in common, and recognise flats by their directions.
+- atom: lin.systems.rank
+  capability: apply
+  reason: Compare dimensions of subspaces.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: It gives the dimension of a sum of two subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: When there is a common point
+- id: s2
+  output: Part (b) holds.
+  title: The smallest flat around both
+- id: s3
+  output: Part (c) holds.
+  title: The dimensions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Directions that fill the space
+  after:
+  - s1
+hypotheses:
+- hypothesis: $U$ and $W$ have finite dimension, in part (c).
+  used_in:
+  - s3
+- hypothesis: $X$ has finite dimension, in the second half of part (d).
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Meet.lean
+  declaration: Arche.Lessons.First.G1Affine.Meet.meet
+  scope: 'All four parts for the flats P+U and Q+W of an affine space over any field, by the four steps of the prose:
+    the equation u-w=Q-P, the smallest flat around both, rank and nullity for (u,w) ↦ u-w on U×W, and a line and
+    a hyperplane whose directions span V. The space V may have infinite dimension except in the second half of (d);
+    in (c) only U and W are assumed finite-dimensional. Dimension formulas are written as sums, so dim(U∩W) stands
+    on the left side.'

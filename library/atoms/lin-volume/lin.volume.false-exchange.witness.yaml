@@ -1,0 +1,38 @@
+id: lin.volume.false-exchange.witness
+kind: witness
+cluster: lin-volume
+status: draft
+title: Multiplying in the field with two elements
+gist: Where minus one equals one, a symmetric product changes its sign without changing.
+body: |-
+  Let $K=\mathbb F_2=\{0,1\}$, $V=K$ and $f(x,y)=xy$. This is linear in each argument. In $K$ we have $-1=1$, so
+  $$f(x,y)=xy=yx=-f(y,x).$$
+  But $f(1,1)=1\ne0$.
+
+  *Where the argument breaks*
+
+  Putting $v=w$ gives $f(v,v)=-f(v,v)$, that is, $2f(v,v)=0$. To conclude $f(v,v)=0$ one divides by $2$, and in $K$ we have $2=0$.
+
+  *What is true*
+
+  If $2\ne0$ in $K$, the claim holds. In every field the converse holds: if $f(v,v)=0$ for all $v$, then $f(v,w)=-f(w,v)$. This is why volumes are defined by the value $0$ for equal vectors and not by the change of sign.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.volume.false-exchange
+requires:
+- atom: lin.volume.false-exchange
+  capability: read
+  reason: Know the claim that is refuted.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Basics.lean
+  declaration: Arche.Lessons.First.L2Volume.Basics.false_exchange
+  scope: 'Multiplication on the field with two elements is bilinear, changes its sign and has the value 1 at (1,1),
+    so the claim fails. Also formalised: 2f(v,v) = 0 in general, 2 = 0 in this field, the claim when 2 is not 0,
+    and the converse in every field.'

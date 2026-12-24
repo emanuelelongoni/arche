@@ -1,0 +1,26 @@
+id: x.lin.volume.neighbours
+kind: problem
+cluster: lin-volume
+status: draft
+title: Adding each vector to the next one
+gist: Going once round a circle of basis vectors, the sums of neighbours may or may not form a basis.
+body: |-
+  Let $K$ be a field, $n\ge2$, and let $v_1,\ldots,v_n$ be a basis of a vector space $V$ over $K$. Consider the $n$ vectors
+  $$v_1+v_2,\quad v_2+v_3,\quad\ldots,\quad v_{n-1}+v_n,\quad v_n+v_1.$$
+  For which $n$ and which fields $K$ do they form a basis of $V$? Compute the value of a volume.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.volume.units
+  capability: read
+  reason: Know that a volume tells whether vectors form a basis.
+exercises:
+- atom: lin.volume.units
+  capability: apply
+- atom: lin.volume.exchange
+  capability: apply
+cue: hinted
+difficulty:
+- idea

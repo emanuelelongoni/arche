@@ -1,0 +1,62 @@
+id: mod.first.quotient-ring.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: The action itself passes to the quotient
+gist: An action is a ring map, and a ring map factors through the quotient by I exactly when it kills I.
+body: |-
+  *The argument*
+
+  *Step 1.* An $R/I$-module structure with $(r+I)m=rm$ exists exactly if $I$ kills $M$, and each $R/I$-module comes from exactly one $R$-module. Let $\lambda:R\to\operatorname{End}(M)$ be the ring homomorphism of the action [[mod.first.action]]. By [[ring.forced.descent]] there is a ring homomorphism $\bar\lambda:R/I\to\operatorname{End}(M)$ with $\bar\lambda(r+I)=\lambda(r)$ exactly if $\lambda(a)=0$ for all $a\in I$. This says $am=0$ for all $a\in I$ and $m\in M$. Conversely an $R/I$-module becomes an $R$-module by $rm=(r+I)m$, since $r\mapsto r+I$ is a ring homomorphism. This is the only $R$-module structure with that property.
+
+  *Step 2.* For modules that $I$ kills, linear maps and submodules are the same over $R$ and over $R/I$. The conditions $f(rm)=rf(m)$ and $rm\in L$ for all $r\in R$ say the same as $f((r+I)m)=(r+I)f(m)$ and $(r+I)m\in L$ for all classes $r+I$, because $r$ and $r+I$ act by the same map and every class has the form $r+I$.
+
+  *Step 3.* The module $M/IM$ is killed by $I$, and each linear map from $M$ to a module that $I$ kills factors through it in exactly one way. For $a\in I$ we have $a(m+IM)=am+IM=0$. So Step 1 applies. If $f:M\to N$ is linear and $I$ kills $N$, then $f(am)=af(m)=0$ for $a\in I$. So the kernel of $f$ contains the generators of $IM$, and hence $IM$. If $m-m'\in IM$, then $f(m)=f(m')$. Therefore $\bar f(m+IM)=f(m)$ is well defined, and it is linear because $f$ is. Its values are prescribed, so it is the only one. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.quotient-ring
+requires:
+- atom: mod.first.action
+  capability: apply
+  reason: Replace the action by a ring map into the additive maps of M.
+- atom: ring.forced.descent
+  capability: apply
+  reason: Let this ring map descend to the quotient ring.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: Form the quotient module by IM.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An $R/I$-module structure with $(r+I)m=rm$ exists exactly if $I$ kills $M$, and each $R/I$-module comes
+    from exactly one $R$-module.
+  title: The ring that acts can be made smaller
+- id: s2
+  output: For modules that $I$ kills, linear maps and submodules are the same over $R$ and over $R/I$.
+  title: Maps and submodules
+  after:
+  - s1
+- id: s3
+  output: The module $M/IM$ is killed by $I$, and each linear map from $M$ to a module that $I$ kills factors through
+    it in exactly one way.
+  title: The largest quotient that I kills
+  after:
+  - s1
+hypotheses:
+- hypothesis: $I$ is a two-sided ideal
+  used_in:
+  - s1
+- hypothesis: $N$ is killed by $I$ (in part c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/QuotientRing.lean
+  declaration: Arche.Lessons.First.W6Modules.QuotientRing.certificate
+  scope: All parts (a) to (c), for a two-sided ideal of a ring that need not be commutative, by the three steps
+    of the prose. Module structures are compared on a fixed additive group. The descent of the action to the quotient
+    ring uses the lift of ring homomorphisms in Mathlib, as the prose cites it. Uniqueness of the structure in the
+    first sentence of (a) is proved in addition.

@@ -52,7 +52,18 @@ const blend = (a: number, b: number, k: number) => {
   return Math.min(a, b) - (h * h * h * k) / 6;
 };
 
+const g = globalThis as typeof globalThis & { __archeMaps?: Map<string, ProofMapView> };
+
+/** Computed once for each description, and kept. */
 export function proofMap(spec: ProofMapSpec, figure: (name: string) => string | null): ProofMapView {
+  g.__archeMaps ??= new Map();
+  const key = JSON.stringify(spec);
+  const view = g.__archeMaps.get(key) ?? compute(spec, figure);
+  g.__archeMaps.set(key, view);
+  return view;
+}
+
+function compute(spec: ProofMapSpec, figure: (name: string) => string | null): ProofMapView {
   return { alt: spec.alt, caption: spec.caption ? inline(spec.caption) : "", sizes: [grow(spec, "wide", figure), grow(spec, "narrow", figure)] };
 }
 
@@ -97,7 +108,12 @@ function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string
         });
       }),
     );
-  const all = [...struts.map((s) => ({ s, k: fillet })), ...roots.map((s) => ({ s, k: 15 }))];
+  // With the box round each: a point too far from it is not measured, since a page of an atom computes this while its reader waits.
+  const all = [...struts.map((s) => ({ s, k: fillet })), ...roots.map((s) => ({ s, k: 15 }))].map(({ s, k }) => {
+    const wide = Math.max(...s.map((q) => q[2])) + 2 * fillet;
+    const [xs, ys] = [s.map((q) => q[0]), s.map((q) => q[1])];
+    return { s, k, box: [Math.min(...xs) - wide, Math.max(...xs) + wide, Math.min(...ys) - wide, Math.max(...ys) + wide] };
+  });
   const depth = (x: number, y: number) => {
     let d = 1e6;
     for (const r of Object.values(rooms)) {
@@ -109,7 +125,8 @@ function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string
       const slope = k < 1e-6 ? 1 : Math.hypot((u / k) ** (SQUARE - 1) / (r.w / 2), (v / k) ** (SQUARE - 1) / (r.h / 2));
       d = blend(d, (k - 1) / slope, fillet);
     }
-    for (const { s, k } of all) {
+    for (const { s, k, box } of all) {
+      if (x < box[0] || x > box[1] || y < box[2] || y > box[3]) continue;
       let e = 1e6;
       for (let i = 1; i < s.length; i++) {
         const [ax, ay, ar] = s[i - 1];
@@ -117,7 +134,9 @@ function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string
         const vx = bx - ax;
         const vy = by - ay;
         const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
-        e = Math.min(e, Math.hypot(x - ax - t * vx, y - ay - t * vy) - (ar + (br - ar) * t));
+        const px = x - ax - t * vx;
+        const py = y - ay - t * vy;
+        e = Math.min(e, Math.sqrt(px * px + py * py) - (ar + (br - ar) * t));
       }
       if (e < d + k) d = blend(d, e, k);
     }

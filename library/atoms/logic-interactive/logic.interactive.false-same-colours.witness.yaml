@@ -23,3 +23,12 @@ refutes: logic.interactive.false-same-colours
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/ThreeColouring.lean
+  declaration: Arche.Lessons.ZeroKnowledge.ThreeColouring.same_colours_false
+  scope: 'The claim that the pairs seen with one permutation are distributed like independent uniform pairs is refuted
+    on the path with two edges: the colours seen at y agree with probability 1, against 1/3 for independent pairs,
+    although each single pair is uniform. Also proved: the verifier sees whether x and z have the same colour, and
+    in a graph without isolated vertices at most as many edges as vertices show the whole colouring. The theorem
+    what_is_true in the same file proves the independence for new permutations at given edges. That no simulator
+    exists for the changed protocol is not claimed, neither here nor in the witness.'

@@ -57,3 +57,13 @@ hypotheses:
 - hypothesis: $b$ and $\sigma$ are uniform and independent
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/NonIsomorphismIP.lean
+  declaration: Arche.Lessons.ZeroKnowledge.NonIsomorphismIP.graph_non_isomorphism
+  scope: 'The full statement: the prover who tries all permutations, probability exactly 1/2 for isomorphic graphs
+    by the bijection of permutations, also for provers with random choices, the bound 2^(-t) for t rounds, and membership
+    in IP, defined in SumCheck/IP.lean with verifiers computed by machines in polynomial time. For IP the pairs
+    of graphs are written as adjacency matrices, the verifier plays two rounds and accepts pairs of isomorphic graphs
+    with probability at most 1/4. He forms the permutation vertex by vertex with uniform choices among the vertices
+    left; for this verifier the proof uses that the mean over the choices is unchanged when the vertices are renamed,
+    which is the bijection of the prose.'

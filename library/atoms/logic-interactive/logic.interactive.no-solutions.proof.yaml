@@ -59,3 +59,14 @@ hypotheses:
 - hypothesis: $L\in\mathbf{NP}$
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/SumCheck/NoSolutions.lean
+  declaration: Arche.Lessons.SumCheck.NoSolutions.no_solutions
+  scope: 'The full statement for the class IP of the atom logic.interactive.proof, defined in IP.lean: one verifier
+    whose actions are computed by a finite stack machine in polynomial time, with conversations of polynomial length,
+    accepts words outside L with probability 1 for a suitable prover and words of L with probability at most 1/8
+    for every prover. The steps are those of the prose (3-SAT, cleaning of the clauses, a number p with 2^K < p
+    < 2^(K+1), two Miller-Rabin tests, the protocol for c = 0 with the certificate of logic.interactive.counting).
+    Two differences of form: the prover sends each coefficient in a message of its own, and the verifier does the
+    Miller-Rabin tests and the tests of the rounds together at the end, which does not change whether he accepts.
+    The arithmetic modulo p on binary numbers is proved to be polynomial in Modular.lean.'

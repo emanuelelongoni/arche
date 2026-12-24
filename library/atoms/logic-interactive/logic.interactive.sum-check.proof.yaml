@@ -68,3 +68,12 @@ hypotheses:
 - hypothesis: The verifier chooses $r_i$ after he has received $s_i$
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/SumCheck/Protocol.lean
+  declaration: Arche.Lessons.SumCheck.Protocol.sum_check
+  scope: All three parts by the five steps of the prose, for every finite field. A prover is an arbitrary function
+    of the earlier random values with d+1 coefficients as its value, and probabilities are counted over uniform
+    elements of F^n; provers with random numbers of their own are included, with a finite uniform set of values.
+    In (c) the verifier is an explicit procedure written for an abstract type of elements, so that each addition,
+    multiplication and comparison is counted; it is proved to decide as the protocol says with at most n(3d+2)+1
+    <= 5nd+5n operations when the value of g is given.

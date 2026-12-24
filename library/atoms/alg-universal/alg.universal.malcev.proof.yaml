@@ -22,6 +22,9 @@ source:
 references: []
 proves: alg.universal.malcev
 requires:
+- atom: alg.universal.birkhoff
+  capability: apply
+  reason: A variety contains the subalgebras and products of its members.
 - atom: alg.universal.free
   capability: apply
   reason: The free algebra on three generators belongs to the variety, and maps out of it can be prescribed on the
@@ -42,3 +45,10 @@ hypotheses:
 - hypothesis: Condition (a) for the free algebra on three generators
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/Malcev.lean
+  declaration: Arche.Lessons.UniversalAlgebra.Malcev.malcev
+  scope: The equivalence of (a) and (b) for a variety and the smallest congruence, by Steps 1 to 3, with the kernels
+    of the two maps from the free algebra on x, y, z to that on u, v. Two examples of the statement are proved beside
+    it, the term xy⁻¹z for groups (group_term) and the chain 0 < 1 < 2 for lattices (no_lattice_term); those on
+    normal subgroups, rings and modules, and the remarks, are not formalised.

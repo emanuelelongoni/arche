@@ -24,7 +24,7 @@ body: |-
 
   *Remarks*
 
-  Neither the characteristic nor the size of $K$ matters, and complete reducibility is not used. Condition 2 is needed: without it the families form the group algebra $K[G]$. There are groups that are not isomorphic but have the same table of characters. So the characters contain less than the system of representations with its tensor products.
+  Neither the characteristic nor the size of $K$ matters, and complete reducibility is not used. Condition 2 is needed: with condition 1 alone the families form the group algebra $K[G]$, and with 1 and 3 they are its elements whose coefficients have the sum $1$. There are groups that are not isomorphic but have the same table of characters. So the characters contain less than the system of representations with its tensor products.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -48,3 +48,9 @@ steps:
   output: $\eta_V(v)=gv$ for every representation $V$.
 - id: s5
   output: The element $g$ is unique, and the families form a group isomorphic to $G$.
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/Tannaka.lean
+  declaration: Arche.Lessons.UniversalAlgebra.Tannaka.tannaka
+  scope: Existence and uniqueness of g for each family with the three properties, and the isomorphism from G to
+    the group of all families, by Steps 1 to 5 with the functions on G, without Mathlib's Tannaka duality. The group,
+    the field and the representations lie in one universe. The remarks are not formalised.

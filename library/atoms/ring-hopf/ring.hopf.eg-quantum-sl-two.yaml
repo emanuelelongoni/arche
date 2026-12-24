@@ -41,7 +41,7 @@ body: |-
 
   *Read as a picture*
 
-  Draw $1$ as two vertical strands and $U$ as a cup over a cap. Then $\sigma=A\cdot1+A^{-1}U$ is the rule of [[top.knots.bracket]] for a crossing, and a closed curve counts $\delta$. A diagram, cut into cups, caps and crossings, becomes a composition of the maps $\omega$, $\theta$ and $\sigma^{\pm1}$, and this is a number $k\to k$. By the same rules it is $\delta\langle D\rangle$. So the bracket is computed by homomorphisms of modules, and the moves II and III are the equations $\sigma\sigma^{-1}=1$ and $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$. The operator $\sigma$ is, up to a scalar and an exchange of the factors, the action of an element called the *universal $R$-matrix*, which lies in a completion of $U_q(\mathfrak{sl}_2)\otimes U_q(\mathfrak{sl}_2)$. Its existence is quoted here from Drinfeld and is not used.
+  Draw $1$ as two vertical strands and $U$ as a cup over a cap. Then $\sigma=A\cdot1+A^{-1}U$ is the rule of [[top.knots.bracket]] for a crossing, and a closed curve counts $\delta$. A diagram, cut into cups, caps and crossings, becomes a composition of the maps $\omega$, $\theta$ and $\sigma^{\pm1}$, and this is a number $k\to k$. For a diagram that is not empty, by the same rules it is $\delta\langle D\rangle$. So the bracket is computed by homomorphisms of modules, and the moves II and III are the equations $\sigma\sigma^{-1}=1$ and $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$. The operator $\sigma$ is, up to a scalar and an exchange of the factors, the action of an element called the *universal $R$-matrix*, which lies in a completion of $U_q(\mathfrak{sl}_2)\otimes U_q(\mathfrak{sl}_2)$. Its existence is quoted here from Drinfeld and is not used.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -49,7 +49,7 @@ references: []
 requires:
 - atom: ring.hopf.hopf-algebra
   capability: read
-  reason: The four families of formulas are checked against its axioms.
+  reason: The formulas for the three structure maps are checked against its axioms.
 - atom: ring.hopf.representations
   capability: apply
   reason: The tensor square of the module is again a module.
@@ -67,3 +67,13 @@ parts:
   title: The operator of a crossing
 - id: read-as-a-picture
   title: Read as a picture
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/QuantumSlTwo.lean
+  declaration: Arche.Lessons.UniversalAlgebra.QuantumSlTwo.quantumSlTwo
+  scope: 'All formulas of the example over any field: the Hopf algebra from generators and relations (QuantumHopf.lean),
+    the module V, the homomorphisms ω and θ with the two equations for a bend, and σ with its matrix, its inverse
+    and the relation σ₁σ₂σ₁ = σ₂σ₁σ₂. For the picture, a diagram is a finite list of slices, each with one cup,
+    cap or crossing; its value is computed in the coordinates of ω and θ, closed curves are followed from slice
+    to slice, and the value of a nonempty diagram without ends is δ times the sum over its states (QuantumPicture.lean).
+    That every knot diagram can be cut into such slices, and the quoted remark on the universal R-matrix, are not
+    formalised.'

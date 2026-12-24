@@ -15,7 +15,7 @@ body: |-
   - The centre of $M_n(R)$ is isomorphic to the centre of $R$. It consists of the matrices $zI$ with $z\in Z(R)$.
   - $M_2(k)$ and $k$ are Morita equivalent and not isomorphic. So part (c) of the statement on centres needs both rings to be commutative.
 
-  *What does not follow.* The number of elements, the dimension over $k$, and the property of having no zero divisors are not preserved. The module $R$ itself does not go to $S$, but to $R^n$, one row.
+  *What does not follow.* The number of elements, the dimension over $k$, and the property of having no zero divisors are not preserved. The module $R$ itself goes to $R^n$, one row, and in general this is not isomorphic to $S$. For a field and $n\ge2$ it has a smaller dimension.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -27,3 +27,12 @@ requires:
 - atom: ring.morita.centre
   capability: apply
   reason: It says what the centre of a matrix ring must be.
+lean:
+  path: lean/Arche/Lessons/Morita/Matrices.lean
+  declaration: Arche.Lessons.Morita.Matrices.matrices
+  scope: 'For every ring R and n ≥ 1: R^n is a progenerator with endomorphism ring M_n(R), Hom(R^n, M) is the module
+    of rows M^n, and M ↦ M^n is an equivalence by the certified theorem of Morita; the isomorphism N → (N E₁₁)^n
+    has the stated inverse. Modules over M_n(k) are direct sums of copies of the rows, which are the only simple
+    module (proved from N → (N E₁₁)^n and a basis of N E₁₁), and the centre is {zI}. For M_2(k) and k: Morita equivalent,
+    not isomorphic, with different dimension, different number of elements for finite k, and zero divisors only
+    in M_2(k). That R does not go to S is proved for a field and n = 2 only; for some rings it is false.'

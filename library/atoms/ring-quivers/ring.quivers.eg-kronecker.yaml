@@ -16,7 +16,7 @@ body: |-
 
   *Dimension vector $(n,n)$*
 
-  Let $n\ge1$ and $\lambda\in K$. Let $R_n(\lambda)$ have $V_1=V_2=K^n$, $A=I$ and $B=J_n(\lambda)$, the Jordan block with $\lambda$ on the diagonal and $1$ next to it. An endomorphism of $R_n(\lambda)$ is a pair $(Q,P)$ with $P=Q$, because of $A=I$, and $PJ_n(\lambda)=J_n(\lambda)P$. So $P$ is a polynomial in $N=J_n(0)$. If $P$ is a projection, $P^2=P$, then its constant coefficient $c$ satisfies $c^2=c$. For $c=0$ the matrix $P$ is nilpotent, so $P=P^n=0$. For $c=1$ the same applies to $I-P$, and $P=I$. So $R_n(\lambda)$ is indecomposable. An isomorphism $R_n(\lambda)\cong R_n(\mu)$ gives a matrix $P$ with $PJ_n(\lambda)P^{-1}=J_n(\mu)$, so $\lambda=\mu$. We get one family with a parameter for each $n$. The point of the projective line that is missing belongs to $A=J_n(0)$, $B=I$.
+  Let $n\ge1$ and $\lambda\in K$. Let $R_n(\lambda)$ have $V_1=V_2=K^n$, $A=I$ and $B=J_n(\lambda)$, the Jordan block with $\lambda$ on the diagonal and $1$ next to it. An endomorphism of $R_n(\lambda)$ is a pair $(Q,P)$ with $P=Q$, because of $A=I$, and $PJ_n(\lambda)=J_n(\lambda)P$. So $P$ commutes with $N=J_n(0)$. The last basis vector $v$ and its images under the powers of $N$ generate $K^n$. So $Pv=p(N)v$ for a polynomial $p$, and then $P=p(N)$, because both sides commute with $N$. If $P$ is a projection, $P^2=P$, then its constant coefficient $c$ satisfies $c^2=c$. For $c=0$ the matrix $P$ is nilpotent, so $P=P^n=0$. For $c=1$ the same applies to $I-P$, and $P=I$. So $R_n(\lambda)$ is indecomposable. An isomorphism $R_n(\lambda)\cong R_n(\mu)$ gives a matrix $P$ with $PJ_n(\lambda)P^{-1}=J_n(\mu)$, so $\lambda=\mu$. We get one family with a parameter for each $n$. The point of the projective line that is missing belongs to $A=J_n(0)$, $B=I$.
 
   *The other ones*
 
@@ -47,3 +47,12 @@ parts:
   title: Dimension vector $(n,n)$
 - id: the-other-ones
   title: The other ones
+lean:
+  path: lean/Arche/Lessons/Morita/Kronecker.lean
+  declaration: Arche.Lessons.Morita.Kronecker.kronecker
+  scope: 'For any field: the form and its zero at (1,1); the representations of dimension vector (1,1), their isomorphisms,
+    and the bijection of the indecomposable ones up to isomorphism with the points of the projective line, infinite
+    or q+1 in number; the indecomposability of R_n(λ) by polynomials in N and projections, R_n(λ) ≅ R_n(μ) only
+    for λ = μ, and the same facts for R_n(∞). The maps of P_n and I_n are given by their matrices, and the vectors
+    with q(d) = 1 and q(d) = 0 are determined. The quoted classification of Kronecker, with the indecomposability
+    of P_n and I_n, is not formalised.'

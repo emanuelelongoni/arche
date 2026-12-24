@@ -21,7 +21,7 @@ body: |-
 
   *Remarks*
 
-  The proof does not say which larger set is chosen for $S$. The proof [[comb.order.sperner.proof-by-symmetric-chains]] constructs the chains. In exchange, the argument works for every ordered set with levels for which some weighted raising operator is injective below the middle, also when no explicit matching is known.
+  The proof does not say which larger set is chosen for $S$. The proof [[comb.order.sperner.proof-by-symmetric-chains]] constructs the chains. In exchange, the argument works for every ordered set with levels for which some weighted raising operator is injective below the middle and surjective from the middle on, also when no explicit matching is known.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -50,3 +50,9 @@ steps:
 - id: s4
   output: A family $\mathcal F$ in which no member contains another one has at most $\binom n{\lfloor n/2\rfloor}$
     members.
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/SpernerRaising.lean
+  declaration: Arche.Lessons.UniversalAlgebra.SpernerRaising.sperner
+  scope: 'The bound and the case of equality, by Steps 1 to 4: independent columns or rows of the inclusion matrix,
+    a square submatrix with a nonzero term in its determinant, the injective maps φ and ψ, and the division into
+    chains, one through each set of the middle level (the theorem chains). The remarks are not formalised.'

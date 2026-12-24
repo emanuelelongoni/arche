@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  For each single space there are many isomorphisms with the dual, one for each basis, for example. For the second dual the evaluations fit all linear maps [[cat.bidual.square]].
+  For a single finite-dimensional space every basis gives an isomorphism with the dual [[cat.bidual.matching]]. For the second dual the evaluations fit all linear maps [[cat.bidual.square]].
 source:
   path: library/sources/S.p305-308.bidual.json
   part: detour.witness
@@ -26,6 +26,16 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Compare the composite with the identity at 1.
+- atom: cat.bidual.split
+  capability: apply
+  reason: Conclude that a map compatible with the choice could be undone on one side.
+- atom: cat.bidual.matching
+  capability: read
+  reason: Know the isomorphism that a basis gives.
+relations:
+- relation: contrasts-with
+  target: cat.bidual.square
+  reason: The evaluations into the second dual fit all linear maps.
 steps:
 - id: zero
   output: Choose the zero endomorphism of ℝ.

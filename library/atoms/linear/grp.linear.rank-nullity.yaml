@@ -1,13 +1,15 @@
 id: grp.linear.rank-nullity
 kind: statement
-title: Rank and nullity
-gist: The dimension of a space is shared between what a linear map sends to zero and what it reaches.
 cluster: linear
 status: draft
+title: The dimensions of kernel and image
+gist: The dimension of a space is shared between what a linear map sends to zero and what it reaches.
+body: |-
+  Let $V$ and $Y$ be vector spaces over the same field, let $V$ have finite dimension, and let $T\colon V\to Y$ be linear. Then the image of $T$ has finite dimension, and
+  $$\dim V=\dim\ker T+\dim\operatorname{im}T.$$
+  The dimension of the kernel is also called the *nullity* of $T$, and that of the image its *rank*.
 source:
   path: migration/source/groups/series/plan.yaml
-body: For a linear map T from a finite-dimensional vector space V to any vector space over the same field,
-  dim V = dim ker T + dim im T.
 references: []
 requires:
 - atom: grp.linear.vector-space-basis

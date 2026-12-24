@@ -25,6 +25,10 @@ requires:
 - atom: lin.bases.false-descending
   capability: read
   reason: Test the claim on a line.
+relations:
+- relation: contrasts-with
+  target: lin.coords.between
+  reason: Every spanning set still contains a basis, by growing an independent set inside it.
 parts:
 - id: the-sets
   title: The sets

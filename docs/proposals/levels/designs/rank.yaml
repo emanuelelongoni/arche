@@ -1,8 +1,8 @@
 title: Rank
 question: What is left of a map when both bases may be chosen?
 answer: >-
-  One number, the dimension of the image. With suitable bases the map keeps the first $r$ basis vectors and sends the others to zero. The same number $r$ counts independent columns, independent rows, and the products of a column and a row that one must add to get the matrix. It is the least width through which the map can be
-  led, and this explains how it behaves for products and sums.
+  One number, the dimension of the image. With suitable bases the map sends the first $r$ basis vectors of the source to the first $r$ of the target, and the others to zero. The same number $r$ counts independent columns, independent rows, and the products of a column and a row that one must add to get the matrix. It is the least dimension of a space through which the map can be
+  led. Counting what a map kills in a subspace explains how it behaves for products.
 belongs: >-
   A reading belongs if it concerns linear maps up to a change of both bases, or the rank of a matrix. Procedures for finding the rank belong with elimination.
 readings:
@@ -16,7 +16,7 @@ readings:
     able:
       - decide from kernels whether one map determines another, and find the formula
       - decide from images whether one map can be produced through another
-      - construct one-sided inverses, and say how many choices there are
+      - construct a map that undoes a given one on one side, and find all such maps
       - explain why a one-sided inverse is an inverse if the dimensions are finite and equal
     needs:
       adding-scaling/make-it-zero: Kernels, images and complements.
@@ -25,13 +25,12 @@ readings:
     shows:
       proofs: [lin.factor.same-loss.proof, lin.factor.same-reach.proof, lin.factor.one-sided.proof]
       examples: [lin.exchange.false-shift.witness]
-    helps:
-      dual/what-subspace-become-among-measurements: An equation that follows from others is a combination of them.
     leads:
+      dual/what-subspace-become-among-measurements: For functionals this says that an equation that follows from others is a combination of them.
       kill/maps-out: In every group and ring a map factors through a quotient if it is trivial on what is divided out. What is special here is that it extends from the image to the whole target.
       first-rings/what-one-sided-inverse-allow: The linear maps of a space to itself form a ring, and the shift is an element with an inverse on one side only.
     note: >-
-      The two statements are partners under duality: turn all arrows round and exchange kernel and image. Say so. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
+      The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
       is the shift of sequences, where $S\circ T$ is the identity and $T\circ S$ is not. The reader may be asked for all $R$ with $R\circ T=\mathrm{id}$ for $T(x)=(x,2x)$. Picture: $V$, $Y$ and $Z$ as three discs, with the kernel of $T$ inside that of $S$.
 
   - id: what-two-free-bases-leave
@@ -40,27 +39,28 @@ readings:
     answer: >-
       Only the rank. Begin with a basis of the image, take originals, and add a basis of the kernel. In these bases the matrix has $r$ ones on the diagonal and zeros elsewhere. So two maps between the same spaces are the same up to isomorphisms of source and target exactly if their ranks agree, and the $m$ by $n$ matrices fall into $\min(m,n)+1$ classes.
     opening: >-
-      Over the field with two elements there are $16$ matrices with two rows and two columns. Allow row and column operations. How many matrices remain different? Three: nothing, a single one, and two ones on the diagonal. The numbers in the classes are $1$, $9$ and $6$.
+      Over the field with two elements there are $16$ matrices with two rows and two columns. Allow row and column operations. Count two as the same if such operations lead from one to the other. How many are left? Guess before you read on. There are three: no one at all, one $1$ in the corner, and two on the diagonal. The three classes have $1$, $9$ and $6$ members.
     able:
       - find bases that make a given map as simple as possible
       - decide whether two matrices describe the same map in different bases
-      - say what is lost if source and target must use the same basis
+      - give two square matrices of the same rank whose squares have different ranks
       - count the matrices of each rank over a finite field
     needs:
       dimension/what-equal-dimension-buy: The count of kernel and image.
       basis/matrix-two-bases: The matrix of a map, and how it changes.
       elimination/same-form: What remains if only row operations are allowed.
-    atoms: [lin.factor.normal-form, lin.rank.normal-form, lin.rank.equivalence, lin.rank.count]
+    atoms: [lin.factor.normal-form, lin.rank.normal-form, lin.rank.equivalence]
     shows:
       terms: [lin.systems.rank]
-      proofs: [lin.factor.normal-form.proof, lin.rank.normal-form.proof-by-row-and-column-operations, lin.rank.equivalence.proof, lin.rank.count.proof]
+      proofs: [lin.factor.normal-form.proof, lin.rank.normal-form.proof-by-row-and-column-operations, lin.rank.equivalence.proof]
       compares: [lin.rank.normal-form.comparison]
+    leaves:
+      lin.rank.count: The count for any size and any finite field. Its proof uses the equality of row and column rank, which comes later.
     leads:
       pid-modules/which-matrices-equivalent-over-integers: Over the integers the ones on the diagonal become numbers that divide each other.
       invariant/what-eigenvalue-depend-on: With one basis for source and target the rank is only the beginning.
     note: >-
-      This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The proof of the count uses the number of independent lists over a finite
-      field. The page may leave it to the reader after the case of $2$ by $2$ matrices. Picture: the same map drawn twice, once with arbitrary arrows between basis vectors and once with $r$ parallel arrows and the rest going to zero.
+      This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The statement for matrices is the statement for maps read in the standard bases, and the page says so. The proof by adapted bases that the comparison names is the proof shown for maps. Its remark on the integers can be left out. The numbers $1$, $9$, $6$ are found by hand: a matrix of rank $1$ is a nonzero column times a nonzero row, and there are $3\cdot3$ of them. Picture: the same map drawn twice, once with each basis vector sent to a combination and once with $r$ parallel arrows and the rest going to zero.
 
   - id: why-row-rank-column-rank
     question: Why is the row rank the column rank?
@@ -68,10 +68,10 @@ readings:
     answer: >-
       Because both are the least number of products of a column and a row whose sum is the matrix, and this number treats rows and columns alike. A second reason uses functionals: the rows span the image of the dual map, and its rank is that of the map. Rows and columns live in different spaces, and the statement is a theorem.
     opening: >-
-      Write a table with a thousand rows and a thousand columns and the number $(i+j)^2$ in row $i$ and column $j$. Among its million numbers there are three columns from which all the others are combined, and three rows as well. Three is no accident, and neither is the equality.
+      Write a table with a thousand rows and a thousand columns and the number $(i+j)^2$ in row $i$ and column $j$. Then three columns are enough to combine all the others, because $(i+j)^2=i^2\cdot1+2i\cdot j+1\cdot j^2$. Three rows are enough as well. Here one sees why the numbers agree. Do they agree for a table without a formula?
     able:
       - write a matrix of rank $r$ as a product through a space of dimension $r$
-      - find the rank of a table from a formula for its entries
+      - bound the rank of a table by a formula for its entries
       - prove the equality of the two ranks in two ways, and say what each proof explains
     needs:
       rank/when-map-computed-from-another: Leading one map through another space.
@@ -84,43 +84,43 @@ readings:
     leads:
       svd/how-well-can-matrix-compressed: A table of measured numbers rarely has small rank, but it may be close to one that has.
     note: >-
-      The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs real numbers and a length. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns is stored in $r(m+n)$ numbers. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
+      The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs real numbers and a length. The page can shorten the comparison to the first three. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns can be stored in $r(m+n)$ numbers, which saves space if $r$ is small. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
       thin rectangle times a low wide one.
 
   - id: how-rank-behave-under-sums
     question: How does rank behave under sums and products?
     role: spine
     answer: >-
-      A product has at most the rank of each factor, and it loses at most what the middle space allows. A sum has at most the sum of the ranks. Frobenius's inequality compares what a factor costs in front of a smaller and of a larger image, and it makes the drops in the ranks of $A,A^2,A^3,\ldots$ shrink. The ranks of $AB$ and $BA$ can differ.
+      A product has at most the rank of each factor, and it loses at most what the middle space allows. A sum has at most the sum of the ranks. Frobenius's inequality compares what a factor costs in front of a smaller and of a larger image, and it says that the drops in the ranks of $A,A^2,A^3,\ldots$ never grow from one step to the next. The ranks of $AB$ and $BA$ can differ.
     opening: >-
-      A $5$ by $5$ matrix has rank $3$, its square has rank $2$. Can its cube be zero? Among the powers the ranks go down, and one may think that they can go down in any way. They cannot, and here the cube has rank at least $1$.
+      A square matrix $A$ has rank $3$, and its square has rank $2$. Can its cube be zero? $A$ takes its image, of dimension $3$, to the image of $A^2$, of dimension $2$. So it kills only one dimension there. In the smaller image of $A^2$ it kills at most one as well, and the cube has rank at least $1$.
     able:
       - bound the rank of a product and of a sum from both sides
-      - decide which lists can be the ranks of the powers of a matrix
-      - recognise a projection by two ranks
+      - rule out lists that cannot be the ranks of the powers of a matrix
+      - recognise a matrix with $A^2=A$ by two ranks
       - give two matrices for which $AB$ and $BA$ have different ranks
     needs:
       rank/what-two-free-bases-leave: Rank as the dimension of the image.
       dimension/how-two-subspaces-meet: The formula for two subspaces.
-    atoms: [lin.rank.product, lin.rank.sum, lin.rank.frobenius]
+    atoms: [lin.rank.frobenius, lin.rank.product, lin.rank.sum]
     shows:
-      proofs: [lin.rank.product.proof, lin.rank.sum.proof, lin.rank.frobenius.proof]
+      proofs: [lin.rank.frobenius.proof, lin.rank.product.proof, lin.rank.sum.proof]
       examples: [lin.rank.false-ab-ba.witness]
       refutes: [lin.rank.false-ab-ba]
     leads:
       annihilate/what-powers-nilpotent-matrix-show: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
     note: >-
-      The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same trace. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
+      The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same sum of diagonal entries. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
 
   - id: how-rank-seen-without-choosing
     question: How does the rank show without any choice?
     role: tangent
     answer: >-
-      In the determinants of the square parts of the matrix: the rank is the size of the largest one that is not zero. Determinants are computed from the entries alone, so the rank does not change if one allows more scalars. A system with rational coefficients that has a real solution has a rational one.
+      In the determinants of the square parts of the matrix: the rank is the size of the largest square part whose determinant is not zero. Determinants are computed from the entries alone, so the rank does not change if one allows more scalars. If $Av=0$ has rational coefficients and a nonzero real solution, it has a nonzero rational one.
     opening: >-
       The equations $Av=0$ have rational coefficients, and someone has found a solution with $\sqrt2$ in it. Then there is one with fractions only, other than zero. The number $\sqrt2$ helped to find something that was there without it.
     able:
-      - find the rank from determinants, and know when this is a good idea
+      - find the rank of a small matrix from determinants
       - carry a statement about solutions from a larger field to a smaller one
     needs:
       determinant/what-map-do-to-volume: A square matrix is invertible exactly if its determinant is not zero.
@@ -131,4 +131,4 @@ readings:
     leads:
       seen-from-below/a-space-with-a-product: A larger field seen from a smaller one, with multiplication as a linear map.
     note: >-
-      The set of matrices of rank at most $r$ is given by equations, all determinants of size $r+1$. Say this in one line, because it makes rank a matter of geometry. The reader may be asked for which numbers $t$ the matrix with rows $(1,t)$ and $(t,1)$ has rank $1$. Picture: a matrix with one square part marked in it.
+      This reading comes after the inquiry on determinants. The proof shown for the larger field uses elimination, which never leaves the smaller field. The argument with determinants is a second proof in one line. The set of matrices of rank at most $r$ is given by equations, all determinants of size $r+1$. Say this in one line, because it makes rank a matter of geometry. The reader may be asked for which numbers $t$ the matrix with rows $(1,t)$ and $(t,1)$ has rank $1$. Picture: a matrix with one square part marked in it.

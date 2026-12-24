@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* If $Y=\bigcap_nG_n$ with open $G_n$, then the following metric defines the topology of $Y$:
   $$d'(x,y)=d(x,y)+\sum_n2^{-n}\min\bigl(1,|h_n(x)-h_n(y)|\bigr),\qquad h_n(x)=\frac1{d(x,X\setminus G_n)},$$
-  where we put $h_n=0$ if $G_n=X$. The set $X\setminus G_n$ is closed, so $d(x,X\setminus G_n)>0$ for $x\in Y$, and $h_n$ is continuous on $Y$. It is clear that $d'$ is a metric. As $d\le d'$, a sequence that converges for $d'$ converges for $d$. If $x_k\to x$ in $Y$ for $d$, then $h_n(x_k)\to h_n(x)$ for all $n$, and so $d'(x_k,x)\to0$, since the sum converges uniformly.
+  where we put $h_n=0$ if $G_n=X$. If $G_n\ne X$, the set $X\setminus G_n$ is closed and not empty, so $0<d(x,X\setminus G_n)<\infty$ for $x\in Y$, and $h_n$ is continuous on $Y$. If $G_n=X$, this is clear. It is clear that $d'$ is a metric. As $d\le d'$, a sequence that converges for $d'$ converges for $d$. If $x_k\to x$ in $Y$ for $d$, then $h_n(x_k)\to h_n(x)$ for all $n$, and so $d'(x_k,x)\to0$, since the sum converges uniformly.
 
   *Step 2.* Condition (b) implies (a). Let $(x_k)$ be a Cauchy sequence for the metric $d'$ of Step 1. It is one for $d$, so it has a limit $x\in X$. For each $n$ with $G_n\ne X$ the numbers $h_n(x_k)$, $k=1,2,\ldots$, form a Cauchy sequence, so they are bounded. So the numbers $d(x_k,X\setminus G_n)$ have a positive lower bound, and $d(x,X\setminus G_n)>0$. Hence $x\in G_n$ for all $n$, which means $x\in Y$, and $x_k\to x$ for $d'$ by Step 1. So $d'$ is complete. Moreover $X$ has a countable basis by [[top.base.construct]]. The intersections of its sets with $Y$ are a countable basis of $Y$. Choose a point in each of them that is not empty. These points are dense in $Y$.
 
@@ -40,7 +40,7 @@ parts:
 steps:
 - id: s1
   output: 'If $Y=\bigcap_nG_n$ with open $G_n$, then the following metric defines the topology of $Y$: $d''(x,y)=d(x,y)+\sum_n2^{-n}\min\bigl(1,|h_n(x)-h_n(y)|\bigr),\qquad
-    h_n(x)=\frac1{d(x,X\setminus G_n)}$.'
+    h_n(x)=\frac1{d(x,X\setminus G_n)}$, where we put $h_n=0$ if $G_n=X$.'
   title: A new metric on an intersection of open sets
 - id: s2
   output: Condition (b) implies (a).

@@ -5,6 +5,8 @@
     python3 tools/levels.py --write    # also renew docs/proposals/levels/pages
     python3 tools/levels.py --order    # trace the order of the undesigned readings again, into order.yaml
     python3 tools/levels.py --why fibres/equal-cosets    # every link that the proofs give one reading
+    python3 tools/levels.py --ready [linear topology]    # the readings that can be written now, the lowest first
+    python3 tools/levels.py --joined [linear topology]   # how the written readings are joined to other trees, the loneliest first
 
 Reads docs/proposals/levels/units/*.yaml (trees, treatises, inquiries, readings), designs/*.yaml (inquiries
 designed in full, one file each), order.yaml (the traced order) and arcs.yaml (arcs, turns, iterations).
@@ -37,7 +39,7 @@ def read(path):
     return yaml.load(path.read_text(encoding="utf-8"), Loader)
 
 
-def load(here=HERE):
+def load(here=HERE, traced=True):
     """(trees, plan). A file designs/<inquiry>.yaml supplies everything about its inquiry but the place."""
     trees, plan = [read(f) for f in sorted((here / "units").glob("*.yaml"))], read(here / "arcs.yaml")
     designs = {f.stem: read(f) for f in sorted((here / "designs").glob("*.yaml"))}
@@ -46,8 +48,8 @@ def load(here=HERE):
             s["inquiries"] = [{"id": q["id"], "designed": True, **designs.pop(q["id"])} if q["id"] in designs else q
                               for q in s["inquiries"]]
     plan["homeless"] = sorted(designs)
-    traced = here / "order.yaml"
-    plan["order"] = (read(traced) or {}) if traced.exists() else {}
+    old = here / "order.yaml"
+    plan["order"] = (read(old) or {}) if traced and old.exists() else {}
     return trees, plan
 
 
@@ -359,8 +361,63 @@ def pages(trees, plan):
     return out
 
 
+def ready(trees, plan, only=()):
+    """(height, tree, name, question) of every reading that is designed, has its atoms, and stands on written readings alone.
+
+    The height is the number of readings one below the other that lead to it, over all trees, so the lowest come first.
+    """
+    links = needs(trees, plan)
+    designed = {name(q, r): (t, r) for t, _, q in walk(trees) if q.get("designed") for r in q["readings"]}
+    high = {}
+
+    def height(n):
+        if n not in high:
+            high[n] = 1 + max((height(m) for m in links.get(n, ())), default=-1)
+        return high[n]
+
+    return sorted((height(n), t["id"], n, r["question"]) for n, (t, r) in designed.items()
+                  if (not only or t["id"] in only) and not r.get("exists") and not r.get("missing")
+                  and all(designed.get(m, (0, {}))[1].get("exists") for m in links[n]))
+
+
+def joined(trees, only=()):
+    """(number, tree, name, out, in): the readings of other trees to which a written reading points, and those that point to it.
+
+    A need, a help, a lead and a link in the text each count, and the same pair counts once.
+    """
+    home = {name(q, r): t["id"] for t, _, q in walk(trees) for r in q["readings"]}
+    pages = {r["exists"]: name(q, r) for *_, q in walk(trees) for r in q["readings"] if "exists" in r}
+    pairs = {(m, name(q, r)) for *_, q in walk(trees) for r in q["readings"] for key in ("needs", "helps") for m in r.get(key) or {}}
+    pairs |= {(name(q, r), m) for *_, q in walk(trees) for r in q["readings"] for m in r.get("leads") or {}}
+    for page, me in pages.items():
+        path = ROOT / "library/developments" / (page + ".md")
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        pairs |= {(me, pages[x]) for x in re.findall(r"\(/read/([\w.-]+?)(?:#[\w-]+)?\)", text) if x in pages}
+    across = {(a, b) for a, b in pairs if a in home and b in home and home[a] != home[b]}
+    rows = []
+    for me in pages.values():
+        if not only or home[me] in only:
+            out, back = sorted(b for a, b in across if a == me), sorted(a for a, b in across if b == me)
+            rows.append((len({*out, *back}), home[me], me, out, back))
+    return sorted(rows)
+
+
 def main(argv):
-    trees, plan = load()
+    trees, plan = load(traced="--order" not in argv)
+    for flag in ("--ready", "--joined"):
+        if flag in argv:
+            only = argv[argv.index(flag) + 1:]
+            wrong = set(only) - {t["id"] for t in trees}
+            if wrong:
+                print("no such tree:", ", ".join(sorted(wrong)))
+                return 1
+            if flag == "--ready":
+                for high, tree, me, question in ready(trees, plan, only):
+                    print(f"{high:3}  {tree:14} {me}: {question}")
+            else:
+                for n, tree, me, out, back in joined(trees, only):
+                    print(f"{n:3}  {tree:14} {me}: to {', '.join(out) or 'none'}; from {', '.join(back) or 'none'}")
+            return 0
     library = atoms()
     if "--why" in argv:
         links, proved = trace(trees, library)

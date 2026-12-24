@@ -1,6 +1,6 @@
 // The readings that can be placed, from library/placement and the plan. Imports only types of ours, so that
 // the simulation reads it with the same code.
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import type { Plan, PlanInquiry, PlanReading } from "./plan";
@@ -20,9 +20,15 @@ export interface Placed {
   questions: Asked[];
 }
 
+/** What the YAML files of a folder say, one file for each tree of the plan. */
+function files<T>(...folder: string[]): T[] {
+  const at = path.join(...folder);
+  return existsSync(at) ? readdirSync(at).filter((f) => f.endsWith(".yaml")).sort().map((f) => parse(readFileSync(path.join(at, f), "utf8")) as T) : [];
+}
+
 /** Every reading that has questions, each after the readings it needs. */
 export function placed(root: string, plan: Plan): Placed[] {
-  const file = parse(readFileSync(path.join(root, "library", "placement", "groups.yaml"), "utf8")) as { readings: Record<string, Asked[]> };
+  const asked: Record<string, Asked[]> = Object.assign({}, ...files<{ readings: Record<string, Asked[]> }>(root, "library", "placement").map((f) => f.readings));
   const all = new Map<string, { inquiry: PlanInquiry; reading: PlanReading }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((inquiry) => inquiry.readings.map((reading) => [`${inquiry.id}/${reading.id}`, { inquiry, reading }] as const)))));
   const out: Placed[] = [];
   const add = (id: string): number => {
@@ -30,10 +36,10 @@ export function placed(root: string, plan: Plan): Placed[] {
     if (at >= 0) return at;
     const r = all.get(id);
     if (!r) throw new Error(`library/placement: the plan has no reading ${id}`);
-    const needs = Object.keys(r.reading.needs).filter((n) => file.readings[n]).map(add);
-    return out.push({ id, ...r, needs, questions: file.readings[id] }) - 1;
+    const needs = Object.keys(r.reading.needs).filter((n) => asked[n]).map(add);
+    return out.push({ id, ...r, needs, questions: asked[id] }) - 1;
   };
-  Object.keys(file.readings).forEach(add);
+  Object.keys(asked).forEach(add);
   return out;
 }
 
@@ -65,7 +71,7 @@ interface Written {
 
 /** The steps that are written for the readings, and those that follow an idea of the plan into another tree. */
 export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
-  const file = parse(readFileSync(path.join(root, "library", "placement", "steps", "groups.yaml"), "utf8")) as Record<Step["kind"], Record<string, Written[]>>;
+  const lists = files<Partial<Record<Step["kind"], Record<string, Written[]>>>>(root, "library", "placement", "steps");
   const at = (id: string) => {
     const i = readings.findIndex((r) => r.id === id);
     if (i < 0) throw new Error(`library/placement/steps: ${id} is not placed`);
@@ -73,7 +79,7 @@ export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
   };
   const planned = new Map<string, { ask: string; in: string }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((q) => q.readings.map((r) => [`${q.id}/${r.id}`, { ask: r.question, in: t.title }] as const)))));
   const written = (["deepen", "expand"] as const).flatMap((kind) =>
-    Object.entries(file[kind]).flatMap(([id, list]) =>
+    lists.flatMap((file) => Object.entries(file[kind] ?? {})).flatMap(([id, list]) =>
       list.map(({ after = [], needs = [], ...s }): Step => {
         const ask = s.ask ?? planned.get(s.to)?.ask;
         if (!ask) throw new Error(`library/placement/steps: ${s.to} has no question`);

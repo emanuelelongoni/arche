@@ -167,6 +167,21 @@ lemma exists_coordinate (n : ℕ) (t : I) : ∃ x ∈ limit, x n = t := by
       show k + 1 - n = (k - n).succ by omega, Function.iterate_succ_apply']
     exact tent_low _
 
+/-- top.characterisations.tent-limit.proof. The inverse limit of the tent map is compact, connected
+and metrizable, it has more than one point, and every number in `[0,1]` is the coordinate `n` of one
+of its points, for every `n`. -/
+theorem tent_limit :
+    (CompactSpace limit ∧ ConnectedSpace limit ∧ MetrizableSpace limit ∧ Nontrivial limit) ∧
+    ∀ (n : ℕ) (t : I), ∃ x ∈ limit, x n = t := by
+  refine ⟨⟨isCompact_iff_compactSpace.mp limit_closed.isCompact,
+    isConnected_iff_connectedSpace.mp limit_connected, inferInstance, ?_⟩, exists_coordinate⟩
+  obtain ⟨x, hx, x₀⟩ := exists_coordinate 0 0
+  obtain ⟨y, hy, y₀⟩ := exists_coordinate 0 1
+  refine ⟨⟨x, hx⟩, ⟨y, hy⟩, fun e => ?_⟩
+  have : x = y := congrArg Subtype.val e
+  rw [this, y₀] at x₀
+  exact one_ne_zero x₀
+
 /-! ### Step 2. Smaller continua are seen in the coordinates -/
 
 lemma image_step {A : Set (ℕ → I)} (sub : A ⊆ limit) (k : ℕ) :
@@ -234,7 +249,7 @@ lemma two_parts {A B : Set (ℕ → I)} (cA : IsClosed A) (cB : IsClosed B) (pA 
   have qA := pA.image (fun x => x (n + 1)) (continuous_apply (n + 1)).continuousOn
   have qB := pB.image (fun x => x (n + 1)) (continuous_apply (n + 1)).continuousOn
   have cover (t : I) : t ∈ (fun x => x (n + 1)) '' A ∨ t ∈ (fun x => x (n + 1)) '' B := by
-    obtain ⟨x, hx, hxt⟩ := exists_coordinate (n + 1) t
+    obtain ⟨x, hx, hxt⟩ := tent_limit.2 (n + 1) t
     rw [← e] at hx
     exact hx.imp (fun h => ⟨x, h, hxt⟩) fun h => ⟨x, h, hxt⟩
   have noA := fun h => nA (onto_of_two qA h)
@@ -246,22 +261,13 @@ lemma two_parts {A B : Set (ℕ → I)} (cA : IsClosed A) (cB : IsClosed B) (pA 
 
 /-- top.characterisations.indecomposable.proof. The inverse limit of the tent map is a continuum
 with more than one point that is not the union of two smaller continua, that is, it is
-indecomposable. The interval is not. -/
+indecomposable. The interval is not. The first part is `tent_limit`. -/
 theorem indecomposable :
     (CompactSpace limit ∧ ConnectedSpace limit ∧ MetrizableSpace limit ∧ Nontrivial limit) ∧
     (∀ A B : Set limit, IsCompact A → IsConnected A → IsCompact B → IsConnected B →
       A ∪ B = univ → A = univ ∨ B = univ) ∧
     IsIndecomposable limit ∧ ¬ IsIndecomposable I := by
-  have partA : CompactSpace limit ∧ ConnectedSpace limit ∧ MetrizableSpace limit ∧
-      Nontrivial limit := by
-    refine ⟨isCompact_iff_compactSpace.mp limit_closed.isCompact,
-      isConnected_iff_connectedSpace.mp limit_connected, inferInstance, ?_⟩
-    obtain ⟨x, hx, x₀⟩ := exists_coordinate 0 0
-    obtain ⟨y, hy, y₀⟩ := exists_coordinate 0 1
-    refine ⟨⟨x, hx⟩, ⟨y, hy⟩, fun e => ?_⟩
-    have : x = y := congrArg Subtype.val e
-    rw [this, y₀] at x₀
-    exact one_ne_zero x₀
+  have partA := tent_limit.1
   have partB : NotTwoParts limit := by
     intro A B cA nA cB nB e
     have full {C : Set limit} (h : Subtype.val '' C = limit) : C = univ :=

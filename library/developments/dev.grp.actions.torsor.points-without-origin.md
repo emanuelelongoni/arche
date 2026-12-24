@@ -50,7 +50,7 @@ $$O + \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O) .$$
 
 Somebody else has the origin $O' = O + c$. Since $P_i - O' = (P_i - O) - c$, the second person ends at
 
-$$O + c + \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O) - (\lambda_1 + \cdots + \lambda_n)\,c .$$
+$$\begin{aligned} O + c &+ \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O) \\ &- (\lambda_1 + \cdots + \lambda_n)\,c . \end{aligned}$$
 
 The two results differ by the shift $\bigl(1 - (\lambda_1 + \cdots + \lambda_n)\bigr)\,c$. So they agree, for all origins, if the numbers add up to $1$. And if they do not, then some $c$ shows the difference, unless the space is a single point.
 
@@ -109,7 +109,7 @@ Each point has exactly one such triple. None of the three corners is special, an
 
 Which maps should we allow between affine spaces? Those that respect what can be done there. Call $f$ *affine* if
 
-$$f(\lambda_1P_1 + \cdots + \lambda_nP_n) = \lambda_1f(P_1) + \cdots + \lambda_nf(P_n)$$
+$$\begin{aligned} f(\lambda_1P_1 &+ \cdots + \lambda_nP_n) \\ &= \lambda_1f(P_1) + \cdots + \lambda_nf(P_n) \end{aligned}$$
 
 for all points and all weights with the sum $1$. The passage from Celsius to Fahrenheit, $x \mapsto \tfrac95x + 32$, is one. That is why the mean could be taken in either scale.
 
@@ -135,7 +135,7 @@ Take one dimension more. Choose an origin for a moment, and put the plane into s
 
 - point minus point has the height $0$, and is a shift;
 - shift plus point has the height $1$, and is a point;
-- point plus point has the height $2$. It is no point, but [the line from $0$ to it][^height] meets the plane of points, at the midpoint;
+- point plus point has the height $2$. It is no point, but the line from $0$ to it meets the plane of points, at the midpoint;
 - an average has the height $\lambda_1 + \cdots + \lambda_n = 1$, and so it is a point.
 
 [^height]: ![height]
@@ -152,7 +152,7 @@ Let $O' = O + c$ and express $P_i - O'$ by $P_i - O$ and $c$.
 +++
 Let $s = \lambda_1 + \cdots + \lambda_n$, let $O' = O + c$, and let $S$ and $S'$ be the two results. Since $O + (P_i - O) = P_i = O' + (P_i - O') = O + c + (P_i - O')$, we have $P_i - O' = (P_i - O) - c$. So
 
-$$S' = O + c + \sum\lambda_i(P_i - O) - sc = S + (1 - s)c .$$
+$$\begin{aligned} S' &= O + c + \sum\lambda_i(P_i - O) - sc \\ &= S + (1 - s)c . \end{aligned}$$
 
 If $s = 1$, then $S' = S$ for every $c$. If $s \ne 1$, choose $c \ne 0$, which is possible because there are two different points. Then $(1 - s)c \ne 0$, and $S' \ne S$.
 :::

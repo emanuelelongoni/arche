@@ -76,11 +76,12 @@ with Fig("medians", 176) as f:
 # The seven regions with the signs of the weights.
 with Fig("signs", 196) as f:
     A, B, C = (124, 62), (78, 134), (184, 126)
-    f.raw('<clipPath id="frame"><rect x="2" y="2" width="252" height="192"/></clipPath><g clip-path="url(#frame)">')
     poly(f, (A, B, C), "wash")
     for P, Q in ((A, B), (B, C), (C, A)):
-        f.line(*mix((4, P), (-3, Q)), *mix((-3, P), (4, Q)))
-    f.raw("</g>")
+        # Cut each line at the frame here: a clipPath is lost where the page hides the first copy of the figure.
+        d = (Q[0] - P[0], Q[1] - P[1])
+        t = sorted((edge - P[i]) / d[i] for i, edge in ((0, 2), (0, 254), (1, 2), (1, 194)))[1:3]
+        f.line(*(P[i] + t[0] * d[i] for i in (0, 1)), *(P[i] + t[1] * d[i] for i in (0, 1)))
     for p in (A, B, C):
         f.dot(*p)
     f.text(A[0] + 16, A[1] + 1, "_A_"); f.text(B[0] - 6, B[1] - 10, "_B_"); f.text(C[0] + 10, C[1] - 8, "_C_")

@@ -229,7 +229,7 @@ $$(Tf)(t) = 1 + \int_0^t f(s)\,ds .$$
 
 If two functions differ by at most $D$ everywhere, their integrals from $0$ to $t$ differ by at most $tD \le \tfrac12D$. So $T$ is a contraction with $q = \tfrac12$. Begin with the function $1$, and the walk is
 
-$$1,\qquad 1 + t,\qquad 1 + t + \tfrac{t^2}2,\qquad 1 + t + \tfrac{t^2}2 + \tfrac{t^3}6,\ \dots$$
+$$1,\ \ 1 + t,\ \ 1 + t + \tfrac{t^2}2,\ \ 1 + t + \tfrac{t^2}2 + \tfrac{t^3}6,\ \dots$$
 
 It converges to the one function with $f(t) = 1 + \int_0^t f(s)\,ds$. This says that $f(0) = 1$ and that $f' = f$: something that grows at a rate equal to its size. We have not guessed the exponential function. We have shown that there must be one, at least for a short time, and only one. The same step, with another law of growth inside the integral, shows that [a law of change and a starting point determine what follows](/atom/ana.contract.picard).
 

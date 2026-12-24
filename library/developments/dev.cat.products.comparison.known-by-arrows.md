@@ -113,7 +113,7 @@ Let $P$ with $p, q$ and $Q$ with $p', q'$ both be products of $X$ and $Y$. We kn
 
 $P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$. In the same way there is $g : Q \to P$ with $p \circ g = p'$ and $q \circ g = q'$. Now [go there and back][^round]:
 
-$$p \circ (g \circ f) = p' \circ f = p , \qquad q \circ (g \circ f) = q' \circ f = q .$$
+$$\begin{aligned} p \circ (g \circ f) &= p' \circ f = p , \\ q \circ (g \circ f) &= q' \circ f = q . \end{aligned}$$
 
 [^round]: ![round]
 

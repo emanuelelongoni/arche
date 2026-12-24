@@ -55,7 +55,7 @@ with Fig("cone", 168) as f:
     f.arrow(*S, *A, cut=(13, 14), bend=26, k="h"); f.arrow(*S, *B, cut=(13, 14), bend=-26, k="h")
     for (x, y), s in ((S, "_S_"), (P, "_P_"), (A, "_X_"), (B, "_Y_")):
         f.text(x, y + 5, s, size=16)
-    f.text(137, 56, "_u_", "start"); f.text(93, 109, "_p_"); f.text(163, 109, "_q_")
+    f.text(137, 56, "_u_", "start"); f.text(96, 134, "_p_"); f.text(160, 134, "_q_")
     f.text(56, 68, "_a_"); f.text(200, 68, "_b_")
 
 # The numbers that divide 12 or 18; a line for each step by one prime.

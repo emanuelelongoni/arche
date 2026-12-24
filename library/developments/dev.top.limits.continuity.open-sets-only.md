@@ -212,7 +212,7 @@ For $0 < r < 1$, the ball of radius $r$ for $d'$ is a ball for $d$. Of which rad
 +++
 Only the triangle inequality needs work. Let $a = d(x,y)$, $b = d(x,z)$, $c = d(z,y)$, so $a \le b + c$. Since $\frac{t}{1+t} = 1 - \frac1{1+t}$ increases,
 
-$$\frac{a}{1+a} \le \frac{b+c}{1+b+c} = \frac{b}{1+b+c} + \frac{c}{1+b+c} \le \frac{b}{1+b} + \frac{c}{1+c} .$$
+$$\begin{aligned} \frac{a}{1+a} &\le \frac{b+c}{1+b+c} \\ &= \frac{b}{1+b+c} + \frac{c}{1+b+c} \\ &\le \frac{b}{1+b} + \frac{c}{1+c} . \end{aligned}$$
 
 For $0 < r < 1$ we have $\frac{t}{1+t} < r$ exactly when $t < \frac{r}{1-r}$. So the ball of radius $r$ for $d'$ is the ball of radius $\frac{r}{1-r}$ for $d$. Conversely the ball of radius $s$ for $d$ is the ball of radius $\frac{s}{1+s}$ for $d'$. So a set surrounds a point for $d$ exactly when it does for $d'$.
 :::

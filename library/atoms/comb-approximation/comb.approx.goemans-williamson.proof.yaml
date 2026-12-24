@@ -8,7 +8,7 @@ gist: A random hyperplane separates two vectors with a probability proportional 
 body: |-
   *The idea*
 
-  A cut gives each vertex one of two opposite vectors. Allow all unit vectors instead. Then the best value can only grow, but the problem becomes smooth and convex. To come back, cut the space by a random hyperplane through the origin. Vectors that point in nearly opposite directions contribute most to $W(v)$, and these are separated most often.
+  A cut gives each vertex one of two opposite vectors. Allow all unit vectors instead. Then the best value can only grow. But now $W(v)$ is a linear function of the scalar products $\langle v_x,v_y\rangle$, and the matrices of these scalar products form a convex set. To come back, cut the space by a random hyperplane through the origin. Vectors that point in nearly opposite directions contribute most to $W(v)$, and these are separated most often.
 
   *The argument*
 
@@ -27,6 +27,15 @@ body: |-
   *Remarks*
 
   The best constant that this argument gives is the minimum of $\frac{2\theta}{\pi(1-\cos\theta)}$ for $0<\theta\le\pi$. It is $0.87856\ldots$, attained near $\theta=2.331$, that is, near $134$ degrees.
+
+  The algorithm in the statement also works with finitely many coin tosses in place of $g$. Let the weights be rational, and let $w$ be their sum. If $w=0$, every cut is a best one. Let $w>0$. A cut that puts each vertex on one of the two sides by a fair coin separates each edge with probability $\frac12$, so $w\le2\operatorname{mc}(G)$.
+
+  *A better constant.* For $0\le\theta\le\pi$ we have $\frac\theta\pi\ge0.8782\cdot\frac{1-\cos\theta}2$. On $[0,\frac\pi2]$ this holds even with $1$ in place of $0.8782$, by the convexity used in Step 3. On $[\frac\pi2,\pi]$ Step 3 gives $f(\theta)>0.0008$, so $\frac\theta\pi-0.878\cdot\frac{1-\cos\theta}2=\frac{f(\theta)}\pi>0.0002\ge0.0002\cdot\frac{1-\cos\theta}2$. So the random cut of part (b) has an expected weight of at least $0.8782\,W(v)$.
+
+  *An approximation of $g$.* Let $\eta=10^{-5}n^{-2}$. There is a random vector $h$ with rational coordinates that can be computed from coin tosses in polynomial time, and that can be thought of as chosen together with $g$ such that $|h_i-g_i|\le\eta$ for all $i$, except with probability at most $\eta$. Let $\Phi$ be the distribution function of the standard normal distribution, and let $U$ be uniform in $[0,1]$. Then $\Phi^{-1}(U)$ has this distribution, and we take it as $g_i$. Choose $T\ge1$ with $ne^{-T^2/2}\le\eta$. As $|g_i|>T$ has probability at most $e^{-T^2/2}$, all $|g_i|$ are at most $T$ except with probability at most $\eta$. On $[-T-1,T+1]$ the derivative of $\Phi$ is at least $\lambda=\frac1{\sqrt{2\pi}}e^{-(T+1)^2/2}$. Choose $k$ with $2^{-k}\le\frac{\lambda\eta}2$. The first $k$ binary digits of $U$ are $k$ coin tosses. Let $U'$ be the number with these digits, and if it is $0$, take $2^{-k}$ instead. Then $|U-U'|\le2^{-k}$, and for $|g_i|\le T$ we get $|\Phi^{-1}(U')-g_i|\le\frac\eta2$. Let $h_i$ be a rational number that differs from $\Phi^{-1}(U')$ by at most $\frac\eta2$. One can take $T^2$ and $k$ of the order of $\log(n+1)$ here, and so $h_i$ is found by numerical computation of $\Phi$ in polynomial time.
+
+  *The error.* Let $u_x$ and $v_x$ be the vectors from the quoted algorithm for $\delta=10^{-4}$. The algorithm returns the cut into the vertices with $\langle h,u_x\rangle>0$ and the others. The sign of $\langle h,u_x\rangle$ is that of $\langle h,v_x\rangle$. If $|h_i-g_i|\le\eta$ for all $i$, then $|\langle h,v_x\rangle-\langle g,v_x\rangle|\le|h-g|\le\sqrt n\,\eta$. So the vertex $x$ can be on different sides for $g$ and for $h$ only if $|\langle g,v_x\rangle|\le\sqrt n\,\eta$. The number $\langle g,v_x\rangle$ has the standard normal distribution, whose density is less than $\frac12$, so this has probability at most $\sqrt n\,\eta$. Hence the two cuts are different with probability at most $\eta+n\sqrt n\,\eta\le2n^2\eta$. If they are different, their weights differ by at most $w\le2\operatorname{mc}(G)$. With $\sigma(G)\ge\operatorname{mc}(G)$ the expected weight of the cut that is returned is at least
+  $$0.8782\,(1-\delta)\,\sigma(G)-4n^2\eta\operatorname{mc}(G)\ge(0.8782-0.0001-0.00004)\operatorname{mc}(G)>0.878\operatorname{mc}(G).$$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
@@ -74,9 +83,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Approximate/GoemansWilliamson.lean
   declaration: Arche.Lessons.Approximate.GoemansWilliamson.goemansWilliamson
-  scope: 'Parts (a), (b) and (c), with nonnegative weights on the edges, unit vectors in R^n for n vertices, and
-    a random vector with independent standard normal coordinates. The steps are those of the prose: compactness;
-    the probability θ/π (in RandomPlane.lean) from two uncorrelated Gaussian variables, polar coordinates and two
-    arcs of length θ; the inequality with 0.878 by the chord and the tangent at 2.33; the sum over the edges. The
-    section on the algorithm (semidefinite programs, running time) and the remark on the best constant 0.87856 are
-    not formalised.'
+  scope: 'Parts (a), (b) and (c), with nonnegative weights on the edges, unit vectors in R^n for n vertices, and a random vector with independent standard normal coordinates. The steps are those of the prose: compactness; the probability θ/π (in RandomPlane.lean) from two uncorrelated Gaussian variables, polar coordinates and two arcs of length θ; the inequality with 0.878 by the chord and the tangent at 2.33; the sum over the edges. The section on the algorithm and the remarks (the best constant 0.87856, finitely many coin tosses) are not formalised.'

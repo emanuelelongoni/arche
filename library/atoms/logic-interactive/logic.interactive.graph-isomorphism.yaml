@@ -22,7 +22,9 @@ body: |-
 
   (b) If they are not isomorphic, he accepts with probability at most $2^{-t}$, whatever the prover does.
 
-  (c) The proof has perfect zero knowledge. In particular a verifier learns nothing about $\varphi$, even if he does not follow the rules.
+  (c) Let the number of rounds be $t=T(|x|)$ with a polynomial $T$, for instance a constant, where $x$ is the word for the two graphs. Then the conversation has perfect zero knowledge. In particular a verifier learns nothing about $\varphi$, even if he does not follow the rules.
+
+  For $t\ge2$ the probability in (b) is at most $\frac14\le\frac13$. So with such a $T$ this is an interactive proof with perfect zero knowledge. One round is not enough for this: a prover who sends $H=G_0$ and answers with the identity is accepted with probability $\frac12$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true

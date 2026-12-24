@@ -19,7 +19,9 @@ body: |-
 
   *The algorithm*
 
-  The numbers $\langle v_x,v_y\rangle$ are the entries of a symmetric matrix that has ones on the diagonal and only nonnegative eigenvalues, and each such matrix arises in this way. So $\sigma(G)$ is the largest value of a linear function on a convex set of matrices. That such a *semidefinite program* can be solved in polynomial time up to an arbitrarily small relative error is quoted here without proof. The proof of (b) gives a constant slightly larger than $0.878$, and this makes up for the error. Together with random choices of $g$ one obtains cuts with an expected weight of at least $0.878\operatorname{mc}(G)$ in polynomial time.
+  The numbers $\langle v_x,v_y\rangle$ are the entries of a symmetric matrix that has ones on the diagonal and only nonnegative eigenvalues, and each such matrix arises in this way. So $\sigma(G)$ is the largest value of a linear function on a convex set of matrices. Such a problem is called a *semidefinite program*.
+
+  Let the weights now be rational numbers, written with numerator and denominator in binary form. The following is quoted here without proof: for a fixed rational $\delta>0$ one can compute in polynomial time vectors $u_x\ne0$ with rational coordinates such that the unit vectors $v_x=u_x/|u_x|$ satisfy $W(v)\ge(1-\delta)\sigma(G)$. An algorithm can also not choose a normally distributed number exactly, but only a rational approximation with finitely many coin tosses. The proof of (b) gives a constant slightly larger than $0.878$, and this makes up for both errors. So there is an algorithm with random choices that finds in polynomial time a cut with an expected weight of at least $0.878\operatorname{mc}(G)$. The remarks after the proof give the details.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true

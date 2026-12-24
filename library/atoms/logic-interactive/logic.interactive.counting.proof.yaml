@@ -20,7 +20,7 @@ body: |-
 
   *Remarks*
 
-  The verifier works with numbers of about $n$ digits and carries out a number of operations that is bounded by a polynomial in $n$ and $m$. The honest prover has to compute sums with up to $2^{n-1}$ terms. If $\frac{nm}p$ is not small enough, one takes a larger prime. By [[nt.primes.bertrand]] there is a prime between any number and its double.
+  The verifier works with numbers that have at most as many binary digits as $p$, and he carries out a number of operations that is bounded by a polynomial in $n$ and $m$. So the number of his steps is bounded by a polynomial in $n$, $m$ and $\log p$. The honest prover has to compute sums with up to $2^{n-1}$ terms. By [[nt.primes.bertrand]] there is a prime $p$ with $2^n<p\le2^{n+1}$, and it has at most $n+2$ digits. If a wrong value is to be accepted with probability at most $\varepsilon<1$, one takes an integer $M$ with $M\ge2^n$ and $M\ge\frac{nm}\varepsilon$, as small as possible, and a prime $p$ with $M<p\le2M$. It has at most $n+\log_2\frac{nm}\varepsilon+3$ digits.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true

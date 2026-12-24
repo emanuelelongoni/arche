@@ -8,7 +8,7 @@ gist: A fast verifier with random choices questions a prover without limits, and
 body: |-
   A *verifier* $V$ is an algorithm that takes part in a conversation about a word $x$, which is known to both sides. He makes random choices, and nobody else sees them unless he tells. From $x$, his random choices and the messages received so far he computes his next message, or he ends the conversation and accepts or rejects. We require that there is a polynomial $q$ such that for each $x$ and all messages he may receive he makes at most $q(|x|)$ steps in the whole conversation. So the number of the messages that he reads and their lengths are bounded too.
 
-  A *prover* $P$ is an arbitrary function that gives an answer for $x$ and the list of the messages sent so far. No bound is put on the difficulty of computing it.
+  A *prover* $P$ is an arbitrary function that gives an answer for $x$ and the list of the messages sent so far. No bound is put on the difficulty of computing it. We also allow that $P$ makes random choices of his own, which the verifier does not see. They are described by a random value $\rho$ that is chosen before the conversation, independently of the choices of $V$, and the answers may depend on $\rho$ too. For each value of $\rho$ one gets a prover without random choices.
 
   $\mathbf{IP}$ is the set of all problems $L$ for which there is a verifier $V$ such that
 
@@ -16,7 +16,7 @@ body: |-
 
   (b) for each $x\notin L$ and *every* prover $V$ accepts $x$ with probability at most $\frac13$.
 
-  One calls (a) *completeness* and (b) *soundness*. The probability refers to the choices of $V$. The conversation with the verifier $V$ is an *interactive proof* for $L$.
+  One calls (a) *completeness* and (b) *soundness*. The probability refers to the choices of $V$ and, if there are any, to those of $P$. In (a) and (b) it is enough to consider provers without random choices. For the probability of acceptance is the mean of its values for fixed $\rho$. A bound that holds for each $\rho$ holds for the mean, and some $\rho$ gives at least the mean. The conversation with the verifier $V$ is an *interactive proof* for $L$.
 
   *Random choices*
 

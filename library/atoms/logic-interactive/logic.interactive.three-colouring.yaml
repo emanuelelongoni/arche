@@ -22,7 +22,9 @@ body: |-
 
   (b) If $G$ has no such colouring, then every prover is accepted with probability at most $\bigl(1-\frac1m\bigr)^t$. For $t\ge ms$ this is at most $e^{-s}$.
 
-  (c) The proof has perfect zero knowledge.
+  (c) Let the number of rounds be $t=T(|x|)$ with a polynomial $T$, where $x$ is the word for the graph. Then the conversation has perfect zero knowledge.
+
+  For $t\ge2m$ the probability in (b) is at most $e^{-2}<\frac13$. As $m\le|x|$, one can take $t=2|x|$. So with locked boxes this is an interactive proof with perfect zero knowledge. A single round is in general not enough.
 
   *Without boxes*
 

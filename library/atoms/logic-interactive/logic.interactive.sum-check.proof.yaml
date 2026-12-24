@@ -3,12 +3,11 @@ kind: proof
 cluster: logic-interactive
 status: draft
 title: A lie has to be continued
-gist: A false claim forces a false polynomial, and a false polynomial is almost surely false at a random point,
-  which is the next false claim.
+gist: A false claim forces a false polynomial, and this agrees with the right one at a random point only with a small probability if the field is large.
 body: |-
   *The idea*
 
-  The first round turns a claim about a sum over $n$ variables into a claim about a sum over $n-1$ variables, in which $X_1$ has the random value $r_1$. If the first claim was false, the second one is almost surely false too. At the end no variable is left, and the verifier can test the claim himself.
+  The first round turns a claim about a sum over $n$ variables into a claim about a sum over $n-1$ variables, in which $X_1$ has the random value $r_1$. If the first claim was false, then the second one is false too, except with a probability of at most $\frac dq$. At the end no variable is left, and the verifier can test the claim himself.
 
   *The argument*
 
@@ -23,7 +22,7 @@ body: |-
 
   *Step 4.* Part (b) holds. Fix $i$ and the values $r_1,\ldots,r_{i-1}$. Then $s_i$ and $g_i$ are determined, and $r_i$ is still uniform. By Step 2 the event that $s_i\ne g_i$ and $s_i(r_i)=g_i(r_i)$ has a probability of at most $\frac dq$. This holds for all $r_1,\ldots,r_{i-1}$, so also without fixing them. By Step 3 the verifier accepts a false claim only if this event occurs for some $i\in\{1,\ldots,n\}$. So the probability is at most $\frac{nd}q$. If the prover also uses random numbers, this bound holds for each of their values, and so on average.
 
-  *Step 5.* Part (c) holds. A polynomial of degree at most $d$ has $d+1$ coefficients. In one round the verifier computes $s_i(0)$, which is a coefficient, and $s_i(1)$ with $d$ additions. One more addition and one comparison finish the test. The value $s_i(r_i)$ needs $d$ multiplications and $d$ additions, if one begins with the highest coefficient. These are $3d+2$ operations in each round, and one comparison follows at the end. The total $n(3d+2)+1$ is at most $5nd+5n$. $\blacksquare$
+  *Step 5.* Part (c) holds. There are at most $n$ rounds, and exactly $n$ if the verifier does not reject before. A polynomial of degree at most $d$ has $d+1$ coefficients. In one round the verifier computes $s_i(0)$, which is a coefficient, and $s_i(1)$ with $d$ additions. One more addition and one comparison finish the test. The value $s_i(r_i)$ needs $d$ multiplications and $d$ additions, if one begins with the highest coefficient. These are $3d+2$ operations in each round, and one comparison follows at the end. The total is at most $n(3d+2)+1\le5nd+5n$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-computation.md
   original: true
@@ -71,9 +70,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/SumCheck/Protocol.lean
   declaration: Arche.Lessons.SumCheck.Protocol.sum_check
-  scope: All three parts by the five steps of the prose, for every finite field. A prover is an arbitrary function
-    of the earlier random values with d+1 coefficients as its value, and probabilities are counted over uniform
-    elements of F^n; provers with random numbers of their own are included, with a finite uniform set of values.
-    In (c) the verifier is an explicit procedure written for an abstract type of elements, so that each addition,
-    multiplication and comparison is counted; it is proved to decide as the protocol says with at most n(3d+2)+1
-    <= 5nd+5n operations when the value of g is given.
+  scope: All three parts by the five steps of the prose, for every finite field. A prover is an arbitrary function of the earlier random values with d+1 coefficients as its value, and probabilities are counted over uniform elements of F^n; provers with random numbers of their own are included, with a finite uniform set of values. In (c) the messages are counted for all n rounds, also after a failed test, which gives the upper bound of the prose, and the verifier is an explicit procedure written for an abstract type of elements, so that each addition, multiplication and comparison is counted; it is proved to decide as the protocol says with at most n(3d+2)+1 <= 5nd+5n operations when the value of g is given.

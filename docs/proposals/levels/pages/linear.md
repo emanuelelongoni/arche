@@ -24,7 +24,7 @@ Columns of numbers, functions, sequences with a linear rule, the solutions of an
    - *Afterwards the reader can* decide with one condition whether a subset is a subspace
    - *Afterwards the reader can* see a larger field as a space over a smaller one, and say what is lost
    - *Leads to* [What can be reached from a few vectors?](#adding-scaling): A subspace is closed. One asks how to close a set that is not.
-   - *Leads to* [What if the scalars cannot be divided?](#basis): The rule that a product is zero only if a factor is zero is the first to fail when scalars have no inverses.
+   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): The rule that a product is zero only if a factor is zero is the first to fail when scalars have no inverses.
    - *For the writer:* What the definition is for: without the law $1v=v$ one could let every scalar give zero. The problem x.lin.spaces.unit-law shows what the law excludes: a part of the space on which every scalar gives zero. The other problem is x.lin.spaces.positive-numbers, the positive numbers with multiplication as addition. Facts from elsewhere that the page may use: what a field is, with $\mathbb Q$, $\mathbb R$, $\mathbb C$ and the integers modulo a prime as examples; what a commutative group is; functions between sets. Say once that $0$ stands for the scalar and for the vector. The formula for the Fibonacci numbers modulo 11 takes up the opening: with $4$ and $8$ in the place of the golden ratio nobody has to know square roots. The claim about groups makes a second small puzzle, best put as a question before its answer: the hours $0,1,2,3$ on a clock that starts again after 4, and the pairs of bits, are both commutative groups with four elements, and only one of them can be scaled by a field. Picture: these two groups, each with an arrow from $v$ to $v+v$. On the clock $1\to2\to0$, among the pairs of bits every arrow ends at $0$.
 2. **What can be reached from a few vectors?** 3 atoms.
    - *Answer:* All finite combinations of them, and this is the smallest subspace that contains them. Two subspaces reach together the sums $u+w$. Such a sum shows its two parts exactly if the subspaces share only zero. The union is in general smaller, and it is a subspace only if one of the two contains the other.
@@ -60,37 +60,172 @@ Columns of numbers, functions, sequences with a linear rule, the solutions of an
    - *Needs* [What can be reached from a few vectors?](#adding-scaling): Sums and complements.
    - *Helped by* [When do blocks multiply?](groups.md#quotient-group): The same construction for groups, where the subgroup must be normal.
    - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): In a ring one makes an ideal zero in the same way, and a theorem says what the maps out of the result are.
-   - *Leads to* [How is one basis exchanged for another?](#dimension): The quotient has a dimension, and it is the difference.
-   - *Leads to* [What does a subspace become among the measurements?](#dual): The functionals on a quotient are the functionals that vanish on the subspace.
+   - *Leads to* [How much must two subspaces share?](#dimension): The quotient has a dimension, and it is the difference.
+   - *Leads to* [What does a map become among the measurements?](#dual): The functionals on a quotient are the functionals that vanish on the subspace.
    - *For the writer:* A universal property is met here: to know the maps out of the quotient is to know the quotient. State it in words before the letters $\bar T$ and $\pi$. The refuted claim is tempting because every two complements are isomorphic. The break is that an isomorphism between two copies does not choose one of them. The technique tech.factor-through-the-quotient is written for groups. Say it here for spaces: to define a linear map out of $V/W$, define one on $V$ and check that it is zero on $W$. Problem: x.lin.spaces.quotient-twice, whose point is to find a map and not to compare cosets. Picture: the cube from the corner, and beside it the plane with parallels that become points of a line, with two different lines across them as complements.
 
 <a id="basis"></a>
 
 ### What does a choice of basis let one say, and what does it hide?
 
-1. **When does a family give every vector exactly one name?** 7 atoms.
-2. **Why is there always a basis?** 7 atoms.
-3. **What may a map do on a basis?** 6 atoms.
-4. **What if the scalars cannot be divided?** 6 atoms.
+A basis gives every vector one finite list of coordinates, and every linear map one matrix. A linear map may be given any values on it. Every space has a basis, though for some spaces nobody can write one down. What a basis hides is that it was chosen. Another basis gives other coordinates and another matrix, and a statement about the space or the map must survive the change.
+
+*What belongs here.* A reading belongs if it needs a basis or coordinates to say what it says. That all bases have the same number of vectors belongs with dimension, and what is true with other scalars belongs with modules.
+
+1. **When does a family give every vector exactly one name?** 4 atoms.
+   - *Answer:* When it spans, so that there is at least one name, and is independent, so that there is at most one. The name is the list of coefficients, and only finitely many of them are not zero. A family is dependent exactly if one of its vectors can be reached from the others. Taking coordinates is an isomorphism with a space of lists.
+   - *Opening:* What is $0^2+1^2+2^2+\cdots+99^2$? Differences are easier than sums, so look for polynomials with easy differences. For $\binom x2=\frac{x(x-1)}2$ the difference $\binom{x+1}2-\binom x2$ is $x$, and for $\binom x3$ it is $\binom x2$. Since $x^2=x+2\binom x2$, the sum is $\binom{100}2+2\binom{100}3$. The powers of $x$ are one way to name polynomials. Here another way did the work.
+   - *Afterwards the reader can* decide whether a family is independent, spans, or is a basis, for columns, polynomials and sequences
+   - *Afterwards the reader can* find the coordinates of a vector, and say what each of them means
+   - *Afterwards the reader can* explain why the sequences $e_0,e_1,e_2,\ldots$ are not a basis of all sequences
+   - *Afterwards the reader can* choose a basis that suits a question
+   - *Needs* [What can be reached from a few vectors?](#adding-scaling): Spans, and why they are made of finite sums.
+   - *Needs* [What does one solution of a linear equation tell about all the others?](#adding-scaling): Linear maps, and the kernel as the test for injectivity.
+   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): The definitions make sense with integers as scalars, but the first theorem fails. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
+   - *Leads to* [Which measurements read off the coordinates?](#dual): Each coordinate is a linear map to the scalars, and one asks what these maps are among all such maps.
+   - *For the writer:* What the definition is for: with a basis one can compute with numbers. Say early that a family may have infinitely many members and that each sum is finite. Settings are the word of the older atom for a list of coefficients with finitely many nonzero entries. The page may say "coefficients". Facts from elsewhere that the page may use: polynomials over a field and their degree, binomial coefficients, induction. In the example on binomial polynomials the sum telescopes, and the page writes this out. Problem: x.lin.bases.geometric, the geometric sequences, which are independent for all ratios at once. It uses the shift of sequences, known from adding-scaling. Picture: the plane with two different lattices of coordinate lines, and one point with its two names.
+2. **Why is there always a basis?** 6 atoms.
+   - *Answer:* Because an independent set that cannot be enlarged must span, and there always is one. With finitely many spanning vectors one goes through the list and keeps each vector that is new. For arbitrary spaces Zorn's lemma gives the set, without a way to find it. Every independent set can be completed to a basis, and every spanning set contains one.
+   - *Opening:* Is there a function $f\colon\mathbb R\to\mathbb R$ with $f(x+y)=f(x)+f(y)$ for all $x$ and $y$, with $f(1)=1$ and $f(\sqrt2)=0$? On $m+n\sqrt2$ with whole numbers $m$ and $n$ it must have the value $m$. Nobody can write such a function down for all real numbers, and yet it exists.
+   - *Afterwards the reader can* find a basis inside a finite list, and complete an independent list to a basis
+   - *Afterwards the reader can* prove that maximal independent sets and minimal spanning sets are the same as bases
+   - *Afterwards the reader can* use Zorn's lemma for independent sets, and say why the same argument fails for spanning sets
+   - *Afterwards the reader can* say which bases can be written down and which are only known to exist
+   - *Needs* [When does a family give every vector exactly one name?](#basis): Independence, spans and bases.
+   - *Leads to* [How is one basis exchanged for another?](#dimension): There are many bases, and one asks what two of them have in common.
+   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): The one place where a scalar is inverted is the step that adds a vector. Over the integers it fails, and many modules have no basis.
+   - *For the writer:* Bases of families and bases of sets are both used. Say once that a set is the family of its own members. Zorn's lemma is quoted: if every chain of an ordered set has an upper bound, there is a maximal member. State it for sets ordered by inclusion and do not prove it. The refuted claim breaks because a vector can be spanned by each set of a descending chain through ever new combinations, so that nothing is left in the intersection. A relation needs finitely many vectors at one time, and that is why the ascending chain works. The function of the opening is settled in the next reading. The proofs of the last two statements may be left to the reader. Problem: x.lin.bases.choose. Picture: a list of columns with a mark on each that is kept, read once from the left and once from the right.
+3. **What may a linear map do on a basis?** 6 atoms.
+   - *Answer:* Anything. The images of the basis vectors can be chosen freely, and they decide the map. This property singles out bases among all families: independence says that every choice of values extends to a linear map, and spanning says that it extends in at most one way. The map is injective, surjective or an isomorphism exactly if the images are independent, span, or are a basis.
+   - *Opening:* Someone names three vectors in the plane and lets you choose a number for each. Is there a linear map with these values? With $(1,0)$, $(0,1)$ and $(1,1)$ you may choose two of the numbers, and then the third is known. With two suitable vectors every choice works. When does every choice work, and when does it leave no freedom?
+   - *Afterwards the reader can* define a linear map by its values on a basis, also when the basis is infinite
+   - *Afterwards the reader can* read off from the images of a basis whether a map is injective or surjective
+   - *Afterwards the reader can* construct a map that respects sums and is not a multiple of the identity on $\mathbb R$
+   - *Afterwards the reader can* recognise a basis by the maps out of the space
+   - *Needs* [When does a family give every vector exactly one name?](#basis): Coordinates.
+   - *Needs* [Why is there always a basis?](#basis): Completing an independent set to a basis.
+   - *Helped by* [What does a product know of its factors?](categories.md#uniqueness): A product is known by the maps into it, and a space with a basis by the maps out of it.
+   - *Leads to* [Which maps does a free group allow?](groups.md#free): A group with the same property, in which any choice of images extends to a homomorphism. The property is the same, and the groups are not vector spaces.
+   - *Leads to* [What does a matrix know about a map?](#basis): If the images are written in coordinates too, a map becomes a table of numbers.
+   - *For the writer:* A universal property is met here again. A space with a basis is free on it: maps from the basis as a mere set are the same as linear maps from the space. The refuted claim breaks at the relation $v_1+v_2-v_3=0$, which the values must satisfy too. The function of the last opening is built here from a basis of $\mathbb R$ over $\mathbb Q$. The page needs that $\sqrt2$ is irrational. That a continuous map with this property is a multiple of the identity is said in one line. The reader may be asked to define the shift, the derivative of polynomials and a rotation by the images of a basis. Picture: arrows from two basis vectors to any two places, and the grid that follows.
+4. **What does a matrix know about a map?** 3 atoms.
+   - *Answer:* Everything, once two bases are named. The columns are the images of the first basis in the coordinates of the second. The product of matrices is what it is because maps are composed. If the bases change, the matrix is multiplied by two invertible matrices. If source and target are the same space with one basis, it changes to $P^{-1}AP$.
+   - *Opening:* Reflect the plane in the line through $(0,0)$ and $(1,2)$. Where does $(1,0)$ go? With the vectors $(1,2)$ and $(2,-1)$ as a basis the answer is easy to say: the first stays, the second changes its sign. The numbers that belong to $(1,0)$ and $(0,1)$ then follow by calculation.
+   - *Afterwards the reader can* write the matrix of a map for two given bases, and read a map from a matrix
+   - *Afterwards the reader can* explain the rule for the product of matrices
+   - *Afterwards the reader can* change bases without confusing $P$ and $P^{-1}$
+   - *Afterwards the reader can* tell a property of a map from a property of one of its matrices
+   - *Needs* [What may a linear map do on a basis?](#basis): A linear map is given by the images of a basis.
+   - *Helped by* [Why does every road lead to the same reduced matrix?](#elimination): Row operations multiply a matrix from the left by an invertible matrix.
+   - *Leads to* [What is left when both bases are free?](#rank): With two bases to choose the matrix becomes as simple as one can wish, and one number is left.
+   - *Leads to* [What does an eigenvalue depend on?](#invariant): With one basis for source and target much more is left, and one asks what it is.
+   - *Leads to* [When does a module have a basis?](rings.md#ring-actions): Matrices describe maps between modules that have bases, over any commutative ring.
+   - *For the writer:* The set of ordered bases is a torsor under the invertible matrices: exactly one of them leads from any basis to any other, and no basis is singled out. State this from grp.linear.ordered-bases-are-a-torsor in these words and do not presuppose groups acting on sets. The refuted claim is tempting because with two bases one always gets ones and zeros on the diagonal. The break is that the vector $T(b_2)=b_1$ is asked to be in two places of the same basis. Say which way $P$ goes with the sentence: the columns of $P$ are the new vectors in old coordinates. Problem: x.lin.bases.mirror. Picture: the reflection with both pairs of vectors, and the two matrices beside them.
 
 <a id="dimension"></a>
 
 ### Why do all bases have the same size?
 
-1. **How is one basis exchanged for another?** 5 atoms.
-2. **What does equal dimension buy?** 6 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](#dimension)
+Because an independent list is never longer than a spanning one. One proves it by exchanging vectors one by one, or by solving equations with more unknowns than equations. So a space has a size, its dimension, and over a given field two spaces are isomorphic exactly if their dimensions agree. In finite dimension counting replaces half of many proofs: a map between spaces of equal dimension that loses nothing reaches everything.
+
+*What belongs here.* A reading belongs if it draws a conclusion from the number of vectors in a basis. What a rank says about one map belongs with rank.
+
+1. **How is one basis exchanged for another?** 4 atoms.
+   - *Answer:* One vector at a time. If a vector is reached only with the help of another, the two can change places. So independent vectors can be put into a spanning list, each in the place of one of its members, and there are never more of them than places. Hence all finite bases have the same number of vectors, and the same holds for infinite bases.
+   - *Opening:* In the space of the polynomials of degree at most $2$ the three polynomials $1,x,x^2$ reach everything. Can you find four polynomials there of which none is a combination of the others? You may try as long as you like. What makes it impossible for every choice, and not only for those you have tried?
+   - *Afterwards the reader can* exchange a vector of a basis, and see from its coordinates which places are possible
+   - *Afterwards the reader can* prove in two ways that independent lists are not longer than spanning lists
+   - *Afterwards the reader can* find the dimension of a space from any one basis
+   - *Afterwards the reader can* check only half of the definition of a basis if the number of vectors is right
+   - *Needs* [When does a family give every vector exactly one name?](#basis): Bases and coordinates.
+   - *Needs* [Why is there always a basis?](#basis): Adding a vector to an independent set.
+   - *Leads to* [How many elements does a basis have?](rings.md#ring-actions): Over a commutative ring the number of basis vectors is still fixed, but the exchange fails and one needs another reason.
+   - *Leads to* [How many solutions does a system of linear equations have?](#elimination): The second proof solves equations by removing unknowns, and this can be made into a procedure.
+   - *Leads to* [How do degrees multiply?](fields.md#adjoin): A larger field is a space over a smaller one, and its dimension has a name and a product rule.
+   - *For the writer:* Dimension is defined after the theorem that makes the definition possible. The definition shown also defines the rank of a matrix, which is not needed here. The proof for infinite bases is linked and not shown. It counts how many finite sets there are. The two proofs of the main theorem should both be read, since they carry over to different places: the exchange to other kinds of closure, the equations to a procedure. The reader may be asked to exchange $(1,1,0)$ into the standard basis of $K^3$, and to say which vectors it can replace. Picture: a row of places, with vectors of one colour taking the places of another colour.
+2. **What does equal dimension buy?** 3 atoms.
+   - *Answer:* An isomorphism, and in finite dimension a saving of work. Over a given field spaces with bases of the same size are isomorphic. The dimension of a space is shared between the kernel and the image of a map. So a linear map between spaces of the same finite dimension is injective exactly if it is surjective, and one proves existence by proving uniqueness. In infinite dimension this is false.
+   - *Opening:* Is there a polynomial of degree at most $4$ with the values $3,1,4,1,5$ at $0,1,2,3,4$? Two such polynomials would have a difference with five roots and degree at most $4$, so there is at most one. From this alone it follows that there is one, for these five values and for any others.
+   - *Afterwards the reader can* decide whether two spaces are isomorphic by comparing two numbers
+   - *Afterwards the reader can* get the dimension of a kernel from that of the image, and the other way round
+   - *Afterwards the reader can* prove that a problem has a solution by proving that it has at most one
+   - *Afterwards the reader can* say where this argument needs finite dimension
+   - *Needs* [How is one basis exchanged for another?](#dimension): Dimension, and subspaces of full dimension.
+   - *Needs* [What may a linear map do on a basis?](#basis): Isomorphisms carry bases to bases.
+   - *Leads to* [Why does only the second dual come for free?](#dual): A space and its dual have the same dimension, so they are isomorphic. One asks whether there is an isomorphism that nobody has to choose.
+   - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): If a space of finite dimension has a commutative product with a one and without zero divisors, multiplication by a nonzero element is injective, hence surjective. So every nonzero element has an inverse.
+   - *For the writer:* An isomorphism of spaces with equal dimension exists, but it depends on a choice of bases. Say this here, since the second dual later comes without a choice. The refuted claim breaks at the sentence that a subspace with a basis of the same size is everything. For an infinite basis the size does not change if one vector is left out. The same is known from finite and infinite sets: an injective map of a finite set to itself is surjective. The page uses that a nonzero polynomial has at most as many roots as its degree. Problem: x.lin.exchange.magic, the magic squares, where a choice of three entries is an isomorphism. Picture: the shift, with every entry moved one place on and the first place empty.
+3. **How much must two subspaces share?** 4 atoms.
+   - *Answer:* At least $\dim U+\dim W-\dim V$ dimensions, because $\dim(U+W)+\dim(U\cap W)=\dim U+\dim W$. A quotient has the dimension of the space minus that of the subspace, which is also the dimension of every complement. For three subspaces there is no such formula. Dimension can even be read off from the subspaces alone, as the length of the longest chain of them.
+   - *Opening:* Two planes through the origin in ordinary space share at least a line. In a space of four dimensions two planes can meet in a single point. Two three-dimensional subspaces there must share at least a plane. How can one know this without seeing it?
+   - *Afterwards the reader can* compute the dimension of an intersection, or bound it from below
+   - *Afterwards the reader can* find the dimension of a quotient in two ways
+   - *Afterwards the reader can* show by three lines in a plane that inclusion and exclusion fail for subspaces
+   - *Afterwards the reader can* define dimension without naming a vector
+   - *Needs* [How is one basis exchanged for another?](#dimension): Dimension of subspaces, and completing a basis.
+   - *Needs* [What does equal dimension buy?](#dimension): The count of kernel and image.
+   - *Needs* [How can a whole subspace be made zero?](#adding-scaling): Quotients and complements.
+   - *Leads to* [Do two complete dismantlings give the same pieces?](groups.md#jordan-holder): Groups have chains of subgroups too, and there one asks which parts all longest chains share.
+   - *Leads to* [When do two flat pieces of a space meet?](geometry.md#affine): Without an origin two planes in space can miss each other, and the count needs one more case.
+   - *For the writer:* The proof with pairs is the count of kernel and image for the map $(u,w)\mapsto u-w$, and it shows why the intersection appears. The refuted claim is tempting because the formula for two looks like the count of a union. It breaks where one would replace $W\cap(U+V)$ by $(W\cap U)+(W\cap V)$, the law that was refuted in the inquiry on adding and scaling. Say that the chain of subspaces is a definition of dimension that needs no scalars, and that other subjects define dimension by chains because they have no bases. The proof of the statement on chains may be left to the reader. Problem: x.lin.dimension.planes. Picture: two planes in space with their line, and beside them the diagram of the four subspaces $U\cap W$, $U$, $W$, $U+W$ with the dimensions as heights.
 
 <a id="dual"></a>
 
 ### What do the linear measurements of a space know about it?
 
-1. **Which basis measures a basis?** 5 atoms.
-   - *Needs, traced:* [What may a map do on a basis?](#basis)
-2. **Why does only the second dual come for free?** 6 atoms.
-   - *Needs, traced:* [Which basis measures a basis?](#dual)
-3. **What does a subspace become among the measurements?** 5 atoms.
-   - *Needs, traced:* [What if the scalars cannot be divided?](#basis) · [How is one basis exchanged for another?](#dimension)
+Everything that can be said about vectors and subspaces. A vector outside a subspace is found out by a measurement that is zero on the subspace. In finite dimension subspaces and their annihilators correspond to each other with inclusions reversed, and injective maps become surjective ones. A space is not its own dual without a choice, but each vector is a measurement of measurements without any choice, and in finite dimension these are all of them.
+
+*What belongs here.* A reading belongs if it learns something about vectors, subspaces or maps from linear functionals. Functionals that come from a length or an angle belong with inner products.
+
+1. **Which measurements read off the coordinates?** 2 atoms.
+   - *Answer:* The dual vectors of the basis, one for each coordinate. If the basis is finite, they are a basis of the space of all linear functionals. Other bases of measurements are possible: on polynomials of degree less than $n$ the values at $n$ points are one, so every linear measurement of such a polynomial is a weighted sum of samples. A dual vector belongs to the whole basis and not to one vector.
+   - *Opening:* You want the area under a parabola between $0$ and $1$, and you may measure its height at three places. Take the heights at $0$, at $\frac12$ and at $1$, count the middle one four times, and divide the sum by $6$. This is the exact area for every parabola. Why can three heights know an area?
+   - *Afterwards the reader can* find the dual basis of a given basis, and expand a functional in it
+   - *Afterwards the reader can* find weights for a rule that computes an integral or a derivative from samples
+   - *Afterwards the reader can* explain why a single vector has no dual vector
+   - *Needs* [What may a linear map do on a basis?](#basis): A linear map with prescribed values on a basis.
+   - *Needs* [What does equal dimension buy?](#dimension): The polynomial with given values.
+   - *Leads to* [Why does only the second dual come for free?](#dual): The matching of a basis with its dual basis depends on the basis. One asks whether anything can be matched without a choice.
+   - *Leads to* [Why do the coefficients determine the function?](analysis.md#fourier-series): On a space of functions the coefficients are measurements too, and one asks which measurements recover the function.
+   - *For the writer:* What the definition is for: a functional is a question about a vector that has a number as its answer, and the questions can themselves be added and scaled. For an infinite basis the dual vectors are independent and do not span. The statement mod.free.dual says so for modules, and the page reads it for spaces: replace the ring by a field. The refuted claim breaks when the unit of length is doubled: the dual vector is then halved, and the two changes do not cancel. The integral of a polynomial is school mathematics. Problem: x.lin.dual.two-readings. Picture: two bases of the plane with the same first vector, and the lines on which the first dual vector is $0$, $1$ and $2$ for each of them.
+2. **What does a subspace become among the measurements?** 4 atoms.
+   - *Answer:* The space of the measurements that vanish on it, its annihilator. Every subspace is recovered as the set of their common zeros. One functional other than zero cuts out a hyperplane and is known from it up to a factor. An equation follows from finitely many others only if it is a combination of them. In finite dimension this gives a correspondence between subspaces of $V$ and of $V^*$ that turns inclusions round.
+   - *Opening:* A plane through the origin in space can be given by two vectors that span it or by one equation. A line can be given by one vector or by two equations. The shorter one description is, the longer is the other. How far does this exchange go?
+   - *Afterwards the reader can* pass from spanning vectors to equations and back
+   - *Afterwards the reader can* show that a vector is not in a subspace by one functional
+   - *Afterwards the reader can* decide whether an equation follows from others
+   - *Afterwards the reader can* translate a statement on sums of subspaces into one on intersections
+   - *Needs* [Which measurements read off the coordinates?](#dual): The dual space and dual vectors.
+   - *Needs* [Why is there always a basis?](#basis): Completing an independent set to a basis.
+   - *Needs* [How much must two subspaces share?](#dimension): Dimensions of subspaces and quotients.
+   - *Leads to* [What is a point at infinity?](geometry.md#projective): In the projective plane points and lines can change places in every theorem on incidence. For three-dimensional spaces the annihilator is what makes them do so.
+   - *Leads to* [Why is nothing lost in either direction?](fields.md#galois): Subgroups and fields correspond with inclusions reversed. The form is the same, and it is proved by other means.
+   - *For the writer:* Duality is met here by name: a statement about subspaces has a partner about annihilators, with sums and intersections exchanged and inclusions reversed. The refuted claim is true for a space of functionals of finite dimension. It breaks because a combination of the entries looks at finitely many places, and the sum of all entries looks at all of them, although it is a finite sum for each single sequence. The proof on combinations uses that one map can be computed from another if it is zero where the other is zero, lin.factor.same-loss. The page proves it on the spot or quotes it, and it returns in the inquiry on rank. The reader may be asked for the equations of the span of $(1,1,0)$ and $(0,1,1)$. Picture: subspaces of $V$ and of $V^*$ as two ladders side by side, one upside down.
+3. **What does a map become among the measurements?** 3 atoms.
+   - *Answer:* A map in the other direction: first apply the map, then measure. Its kernel consists of the measurements that vanish on the image, and its image of those that vanish on the kernel. So injective and surjective change places, and the dual of a quotient is a subspace of the dual. In coordinates the matrix is transposed. That a system of equations has a solution can be tested among the measurements.
+   - *Opening:* Lamps stand in a hall, each with a button. Pressing a button switches its own lamp and those of its neighbours. All lamps are off. Can one always reach the state in which all are on, whatever the arrangement of neighbours? The answer is yes, and the proof never says which buttons to press.
+   - *Afterwards the reader can* describe the kernel and the image of the dual map
+   - *Afterwards the reader can* prove that a system can be solved by looking for an obstruction and finding none
+   - *Afterwards the reader can* identify the functionals on a subspace and on a quotient
+   - *Afterwards the reader can* transpose a matrix and say what was done to the map
+   - *Needs* [What does a subspace become among the measurements?](#dual): Annihilators, and functionals that separate.
+   - *Needs* [How can a whole subspace be made zero?](#adding-scaling): Maps out of a quotient.
+   - *Helped by* [What prevents a system from being solvable?](#elimination): A system without solutions contains a combination of its equations that says $0=1$.
+   - *Leads to* [Why is the row rank the column rank?](#rank): The matrix of the dual map is the transposed one, and the two maps have the same rank.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Turning all arrows round is a step that can be taken in any category, and maps into a thing become maps out of it.
+   - *For the writer:* The page derives that the matrix of the dual map in the dual bases is the transpose, in three lines: the coefficient of $b_j^*$ in $T^*(c_i^*)$ is $c_i^*(T(b_j))=a_{ij}$. The problem is x.lin.dual.lights. Its solution uses lin.systems.obstruction, which the page may state as the case of a matrix of the statement on the kernel of the dual map together with the separation of a vector from a subspace. The field with two elements must be recalled there, with $1+1=0$. Picture: $V\to Y$ over $V^*\leftarrow Y^*$, with kernel and image in matching colours; and a small graph with lit and unlit lamps.
+4. **Why does only the second dual come for free?** 5 atoms.
+   - *Answer:* A vector can be evaluated by every functional, and this makes it a functional on functionals. No basis is chosen, and the rule fits every linear map. In finite dimension it is an isomorphism $V\to V^{**}$. A matching of $V$ with $V^*$ needs a choice, and no family of choices fits even the zero map of a line. In infinite dimension evaluation is injective and not surjective.
+   - *Opening:* A price list gives a number for every basket of goods. A basket also gives a number for every price list. So baskets measure price lists, and price lists measure baskets. But which price list belongs to a given basket? Nothing decides that.
+   - *Afterwards the reader can* define the evaluation map and prove that it is linear, without a basis
+   - *Afterwards the reader can* check that it fits a linear map, by testing with one functional
+   - *Afterwards the reader can* show that no choice of matchings with the first dual fits all maps
+   - *Afterwards the reader can* describe a functional on $V^*$ that is no evaluation
+   - *Needs* [Which measurements read off the coordinates?](#dual): The dual basis, and its dependence on the basis.
+   - *Needs* [What does a map become among the measurements?](#dual): The dual map.
+   - *Leads to* [When are two categories the same?](categories.md#forgetting): A passage between categories that can be undone up to such matchings is an equivalence, and the second dual is the first example of a matching that nobody has to choose.
+   - *Leads to* [Why does the double dual give the group back?](groups.md#duality-ab): For finite abelian groups the roots of unity take the place of the field, and again the second dual gives the group back by evaluation. The pattern is the same, and the theorem is another one.
+   - *For the writer:* Say that a map is called natural if it fits all maps in this way, and leave the general definition to categories. The first refuted claim breaks at the zero map, or at any map that is not injective. The second breaks because there is a functional on $V^*$ with the value $0$ at all coordinate functionals and $1$ at the sum of the coordinates. Its witness uses Zorn's lemma. The part on countable sets may be left out. The reader may be asked to try the same with invertible maps only, and to test the map $x\mapsto2x$ on a line. Picture: the square of $f$ and $f^{**}$ with the evaluations as its vertical sides.
 
 ## Elimination and rank
 
@@ -142,12 +277,66 @@ Whether a system of linear equations over a field has a solution, and what all s
 
 ### What is left of a map when both bases may be chosen?
 
-1. **Why is the row rank the column rank?** 4 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](#dimension)
-2. **How does rank behave under sums and products?** 3 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [What does equal dimension buy?](#dimension)
-3. **How is rank seen without choosing?** 3 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
+One number, the dimension of the image. With suitable bases the map keeps the first $r$ basis vectors and sends the others to zero. The same number $r$ counts independent columns, independent rows, and the products of a column and a row that one must add to get the matrix. It is the least width through which the map can be led, and this explains how it behaves for products and sums.
+
+*What belongs here.* A reading belongs if it concerns linear maps up to a change of both bases, or the rank of a matrix. Procedures for finding the rank belong with elimination.
+
+1. **When can one map be computed from another?** 3 atoms.
+   - *Answer:* $S$ can be computed from $T$, as $S=R\circ T$, exactly if $S$ forgets all that $T$ forgets, that is, $\ker T\subseteq\ker S$. It can be produced through $T$, as $S=T\circ R$, exactly if $T$ reaches all that $S$ reaches. With the identity for $S$ this says that an injective linear map can be undone afterwards, and that a surjective one can be prepared beforehand.
+   - *Opening:* Someone tells you $x+y$ and $y+z$ for three unknown numbers. Can you compute $x-z$? And $x+y+z$? The first is the difference of the two. For the second, $(0,0,0)$ and $(1,-1,1)$ give the same two sums and different totals, so nobody can. Is there always either a formula or such a pair?
+   - *Afterwards the reader can* decide from kernels whether one map determines another, and find the formula
+   - *Afterwards the reader can* decide from images whether one map can be produced through another
+   - *Afterwards the reader can* construct one-sided inverses, and say how many choices there are
+   - *Afterwards the reader can* explain why a one-sided inverse is an inverse if the dimensions are finite and equal
+   - *Needs* [How can a whole subspace be made zero?](#adding-scaling): Kernels, images and complements.
+   - *Needs* [What may a linear map do on a basis?](#basis): A linear map may be chosen on a basis.
+   - *Helped by* [What does a subspace become among the measurements?](#dual): An equation that follows from others is a combination of them.
+   - *Leads to* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): In every group and ring a map factors through a quotient if it is trivial on what is divided out. What is special here is that it extends from the image to the whole target.
+   - *Leads to* [What does a one-sided inverse allow?](rings.md#first-rings): The linear maps of a space to itself form a ring, and the shift is an element with an inverse on one side only.
+   - *For the writer:* The two statements are partners under duality: turn all arrows round and exchange kernel and image. Say so. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example is the shift of sequences, where $S\circ T$ is the identity and $T\circ S$ is not. The reader may be asked for all $R$ with $R\circ T=\mathrm{id}$ for $T(x)=(x,2x)$. Picture: $V$, $Y$ and $Z$ as three discs, with the kernel of $T$ inside that of $S$.
+2. **What is left when both bases are free?** 4 atoms.
+   - *Answer:* Only the rank. Begin with a basis of the image, take originals, and add a basis of the kernel. In these bases the matrix has $r$ ones on the diagonal and zeros elsewhere. So two maps between the same spaces are the same up to isomorphisms of source and target exactly if their ranks agree, and the $m$ by $n$ matrices fall into $\min(m,n)+1$ classes.
+   - *Opening:* Over the field with two elements there are $16$ matrices with two rows and two columns. Allow row and column operations. How many matrices remain different? Three: nothing, a single one, and two ones on the diagonal. The numbers in the classes are $1$, $9$ and $6$.
+   - *Afterwards the reader can* find bases that make a given map as simple as possible
+   - *Afterwards the reader can* decide whether two matrices describe the same map in different bases
+   - *Afterwards the reader can* say what is lost if source and target must use the same basis
+   - *Afterwards the reader can* count the matrices of each rank over a finite field
+   - *Needs* [What does equal dimension buy?](#dimension): The count of kernel and image.
+   - *Needs* [What does a matrix know about a map?](#basis): The matrix of a map, and how it changes.
+   - *Needs* [Why does every road lead to the same reduced matrix?](#elimination): What remains if only row operations are allowed.
+   - *Leads to* [Which matrices are equivalent over the integers?](rings.md#pid-modules): Over the integers the ones on the diagonal become numbers that divide each other.
+   - *Leads to* [What does an eigenvalue depend on?](#invariant): With one basis for source and target the rank is only the beginning.
+   - *For the writer:* This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The proof of the count uses the number of independent lists over a finite field. The page may leave it to the reader after the case of $2$ by $2$ matrices. Picture: the same map drawn twice, once with arbitrary arrows between basis vectors and once with $r$ parallel arrows and the rest going to zero.
+3. **Why is the row rank the column rank?** 2 atoms.
+   - *Answer:* Because both are the least number of products of a column and a row whose sum is the matrix, and this number treats rows and columns alike. A second reason uses functionals: the rows span the image of the dual map, and its rank is that of the map. Rows and columns live in different spaces, and the statement is a theorem.
+   - *Opening:* Write a table with a thousand rows and a thousand columns and the number $(i+j)^2$ in row $i$ and column $j$. Among its million numbers there are three columns from which all the others are combined, and three rows as well. Three is no accident, and neither is the equality.
+   - *Afterwards the reader can* write a matrix of rank $r$ as a product through a space of dimension $r$
+   - *Afterwards the reader can* find the rank of a table from a formula for its entries
+   - *Afterwards the reader can* prove the equality of the two ranks in two ways, and say what each proof explains
+   - *Needs* [When can one map be computed from another?](#rank): Leading one map through another space.
+   - *Needs* [What does a map become among the measurements?](#dual): The dual map and its kernel and image.
+   - *Leads to* [How well can a matrix be compressed?](#svd): A table of measured numbers rarely has small rank, but it may be close to one that has.
+   - *For the writer:* The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs real numbers and a length. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns is stored in $r(m+n)$ numbers. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall thin rectangle times a low wide one.
+4. **How does rank behave under sums and products?** 3 atoms.
+   - *Answer:* A product has at most the rank of each factor, and it loses at most what the middle space allows. A sum has at most the sum of the ranks. Frobenius's inequality compares what a factor costs in front of a smaller and of a larger image, and it makes the drops in the ranks of $A,A^2,A^3,\ldots$ shrink. The ranks of $AB$ and $BA$ can differ.
+   - *Opening:* A $5$ by $5$ matrix has rank $3$, its square has rank $2$. Can its cube be zero? Among the powers the ranks go down, and one may think that they can go down in any way. They cannot, and here the cube has rank at least $1$.
+   - *Afterwards the reader can* bound the rank of a product and of a sum from both sides
+   - *Afterwards the reader can* decide which lists can be the ranks of the powers of a matrix
+   - *Afterwards the reader can* recognise a projection by two ranks
+   - *Afterwards the reader can* give two matrices for which $AB$ and $BA$ have different ranks
+   - *Needs* [What is left when both bases are free?](#rank): Rank as the dimension of the image.
+   - *Needs* [How much must two subspaces share?](#dimension): The formula for two subspaces.
+   - *Leads to* [What do the powers of a nilpotent matrix show?](#annihilate): The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
+   - *For the writer:* The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same trace. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
+5. **How does the rank show without any choice?** *(tangent)* 2 atoms.
+   - *Answer:* In the determinants of the square parts of the matrix: the rank is the size of the largest one that is not zero. Determinants are computed from the entries alone, so the rank does not change if one allows more scalars. A system with rational coefficients that has a real solution has a rational one.
+   - *Opening:* The equations $Av=0$ have rational coefficients, and someone has found a solution with $\sqrt2$ in it. Then there is one with fractions only, other than zero. The number $\sqrt2$ helped to find something that was there without it.
+   - *Afterwards the reader can* find the rank from determinants, and know when this is a good idea
+   - *Afterwards the reader can* carry a statement about solutions from a larger field to a smaller one
+   - *Needs* [What does a linear map do to every volume?](#determinant): A square matrix is invertible exactly if its determinant is not zero.
+   - *Needs* [Why is the row rank the column rank?](#rank): Choosing independent rows and independent columns.
+   - *Leads to* [What does a small field see in a larger one?](fields.md#seen-from-below): A larger field seen from a smaller one, with multiplication as a linear map.
+   - *For the writer:* The set of matrices of rank at most $r$ is given by equations, all determinants of size $r+1$. Say this in one line, because it makes rank a matter of geometry. The reader may be asked for which numbers $t$ the matrix with rows $(1,t)$ and $(t,1)$ has rank $1$. Picture: a matrix with one square part marked in it.
 
 <a id="determinant"></a>
 
@@ -323,7 +512,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 1. **What do commuting operators share?** 4 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [How is rank seen without choosing?](#rank) · [What do commuting operators share?](#several)
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [What does a small field see in a larger one?](fields.md#seen-from-below) · [What do commuting operators share?](#several)
 
 <a id="exponential"></a>
 
@@ -357,7 +546,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 2. **Why has a symmetric matrix an orthonormal basis of eigenvectors?** 8 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
 3. **What does an orthogonal map look like?** 4 atoms.
-   - *Needs, traced:* [What may a map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [How is the shadow of a vector computed?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What may a linear map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [How is the shadow of a vector computed?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 4. **What is the square root of a positive operator?** 3 atoms.
    - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 
@@ -374,7 +563,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 ### How far can eigenvalues move when a matrix moves?
 
 1. **How does an extremal principle find an eigenvalue?** 4 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
 3. **Where must the eigenvalues lie?** 4 atoms.
    - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [When does a chain settle?](#positive-matrices)
@@ -390,7 +579,7 @@ Pairings without length: squares, signs and symplectic pairs.
 1. **How is a form made diagonal?** 3 atoms.
    - *Needs, traced:* [What does equal dimension buy?](#dimension)
 2. **What do the signs of a real form mean?** 2 atoms.
-   - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [How is a form made diagonal?](#quadratic)
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [How is a form made diagonal?](#quadratic)
 3. **What are the forms over a finite field?** 3 atoms.
    - *Needs, traced:* [How is a form made diagonal?](#quadratic)
 

@@ -268,7 +268,7 @@ Flat walls and what they force.
 1. **Is equal area enough?** 2 atoms.
    - *Needs, traced:* [What is a face?](#polytopes)
 2. **When does a frame stand still?** 4 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [How is rank seen without choosing?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
+   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
 3. **Can a closed surface move?** 3 atoms.
    - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes) · [Which counts are possible?](#polytopes)
 

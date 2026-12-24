@@ -2,14 +2,20 @@ id: cat.bidual.detour.witness
 kind: witness
 cluster: cat-bidual
 status: draft
-body: Take the zero endomorphism of the real line. It is linear and would have a linear left
-  inverse by the detour equation. At 1 their composite returns 0 instead of 1, for every choice
-  of the component.
+title: The zero map fits no matching
+gist: A choice that fits a map makes the map injective, and the zero map of a line is not injective.
+body: |-
+  Let $V=W=\mathbb R$ and let $f$ be the zero map. If the equation held, then by [[cat.bidual.split]] there would be a linear map $r\colon\mathbb R\to\mathbb R$ with $r(f(x))=x$ for all $x$. But $r(f(1))=r(0)=0\ne1$. So no choice of $\varphi_{\mathbb R}$ satisfies the equation for this one map.
+
+  *What is true*
+
+  For each single space there are many isomorphisms with the dual, one for each basis, for example. For the second dual the evaluations fit all linear maps [[cat.bidual.square]].
 source:
   path: library/sources/S.p305-308.bidual.json
   part: detour.witness
 references:
 - arche.bidual.single.answer
+refutes: cat.bidual.detour
 requires:
 - atom: cat.bidual.split.proof
   capability: apply
@@ -20,7 +26,6 @@ requires:
 - atom: cat.products.arrows
   capability: apply
   reason: Compare the composite with the identity at 1.
-refutes: cat.bidual.detour
 steps:
 - id: zero
   output: Choose the zero endomorphism of ℝ.

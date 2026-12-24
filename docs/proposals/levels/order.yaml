@@ -746,24 +746,6 @@ larger-specimens/what-plane-with-seven-points:
   no-simple-order/two-models: grp.zoo.psl2-f7-classes-and-simplicity uses grp.zoo.two-by-two-normal-form
   presentations/what-largest-group-obeys-given: grp.zoo.psl2-f7-fano-model uses grp.free.von-dyck, and 1 more
   quotient-group/testing-normality: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.normal-union-of-classes
-dimension/what-equal-dimension-buy:
-  dimension/how-one-basis-exchanged-for: grp.linear.rank-nullity uses grp.series.finite-bases-have-the-same-cardinality, and 2 more
-dual/which-basis-measures-basis:
-  basis/what-may-map-on-basis: cat.bidual.finite uses lin.maps.agreement, and 2 more
-dual/why-only-second-dual-come:
-  dual/which-basis-measures-basis: cat.bidual.natural uses cat.bidual.finite, and 1 more
-dual/what-subspace-become-among-measurements:
-  basis/what-if-scalars-cannot-divided: mod.free.dual uses mod.free.coordinates
-  dimension/how-one-basis-exchanged-for: lin.further.annihilators uses lin.dimension.grassmann
-rank/why-row-rank-column-rank:
-  dimension/what-equal-dimension-buy: lin.rank.normal-form uses grp.linear.range-basis-from-kernel
-rank/how-rank-behave-under-sums:
-  dimension/how-one-basis-exchanged-for: lin.rank.sum uses lin.dimension.grassmann
-  dimension/what-equal-dimension-buy: lin.rank.frobenius uses grp.linear.rank-nullity
-rank/how-rank-seen-without-choosing:
-  determinant/what-without-division: lin.rank.minors uses lin.pivot.unit
-  elimination/how-many-solutions: lin.rank.extension-field uses lin.systems.pivots-count-rank
-  rank/why-row-rank-column-rank: lin.rank.count uses lin.rank.row-is-column, and 1 more
 annihilate/what-powers-nilpotent-matrix-show:
   annihilate/why-operator-satisfy-own-polynomial: lin.charpoly.nilpotent uses lin.charpoly.cayley-hamilton, and 1 more
   dimension/what-equal-dimension-buy: lin.charpoly.nilpotent-traces uses grp.linear.rank-nullity, and 1 more
@@ -781,7 +763,7 @@ several/what-commuting-operators-share:
 several/how-large-can-commuting-family:
   adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
   dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
-  rank/how-rank-seen-without-choosing: lin.further.commuting-bound uses lin.rank.extension-field
+  seen-from-below/a-space-with-a-product: lin.further.commuting-bound uses lin.rank.extension-field
   several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
   canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels, and 1 more
@@ -818,7 +800,7 @@ svd/which-axes-map-prefer:
   perturb/how-extremal-principle-find-eigenvalue: lin.svd.uniqueness uses lin.spectral.courant-fischer
   spectral/what-square-root-positive-operator: lin.svd.polar uses lin.spectral.square-root
 perturb/how-extremal-principle-find-eigenvalue:
-  dimension/how-one-basis-exchanged-for: lin.spectral.courant-fischer uses lin.dimension.grassmann
+  dimension/how-two-subspaces-meet: lin.spectral.courant-fischer uses lin.dimension.grassmann
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
 perturb/where-must-eigenvalues-lie:
   determinant/what-without-division: lin.positive.dominant uses lin.pivot.unit
@@ -826,7 +808,7 @@ perturb/where-must-eigenvalues-lie:
 quadratic/how-form-made-diagonal:
   dimension/what-equal-dimension-buy: lin.forms.orthogonal-split uses grp.linear.rank-nullity
 quadratic/what-signs-real-form-mean:
-  dimension/how-one-basis-exchanged-for: lin.forms.inertia uses lin.dimension.grassmann
+  dimension/how-two-subspaces-meet: lin.forms.inertia uses lin.dimension.grassmann
   quadratic/how-form-made-diagonal: lin.forms.definite-minors uses lin.forms.diagonal
 quadratic/what-forms-over-finite-field:
   quadratic/how-form-made-diagonal: lin.forms.finite-classification uses lin.forms.orthogonal-split, and 1 more
@@ -1733,7 +1715,7 @@ fibrations/what-long-sequence-compute:
 fibrations/what-maps-between-spheres-count:
   bracket/how-group-matrices-become-vector: top.fibrations.pi-n uses grp.lie.polar
   degree/how-often-map-cover-sphere: top.fibrations.pi-n uses top.degree.degree
-  dimension/what-equal-dimension-buy: top.fibrations.low-spheres uses lin.dimension.union, and 1 more
+  dimension/how-two-subspaces-meet: top.fibrations.low-spheres uses lin.dimension.union, and 1 more
 fibrations/what-homotopy-groups-know:
   exact/what-chasing-diagram-really-prove: top.cells.homology uses mod.exact.five
   exact/what-exact-sequence-say: top.cells.homology uses mod.exact.euler
@@ -2617,7 +2599,7 @@ tableaux/what-schur-polynomial:
 tilings/how-determinant-count-tilings:
   tableaux/how-many-tableaux-there: comb.paths.macmahon uses comb.tableaux.paths, and 1 more
 tilings/how-two-tilings-joined:
-  dimension/how-one-basis-exchanged-for: comb.tilings.squares uses lin.dimension.complement
+  dimension/how-two-subspaces-meet: comb.tilings.squares uses lin.dimension.complement
 closed-forms/how-machine-prove-identity:
   elimination/how-many-solutions: comb.hypergeometric.zeilberger uses lin.systems.pivots-count-rank
   series/which-tests-decide: comb.hypergeometric.wz uses ana.series.telescoping
@@ -2935,7 +2917,7 @@ hard/what-program-prove:
   proofs-programs/what-term-compute: logic.lambda.normalisation uses logic.lambda.church-rosser
 lower/why-can-few-layers-not:
   count-first/how-two-counts-one-thing: logic.lower-bounds.parity-degree uses comb.count.binomial-theorem
-  dimension/how-one-basis-exchanged-for: logic.lower-bounds.cube uses lin.dimension.grassmann
+  dimension/how-two-subspaces-meet: logic.lower-bounds.cube uses lin.dimension.grassmann
 lower/what-almost-all-functions-need:
   lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
 coins-help/how-can-one-test-with:
@@ -3015,7 +2997,7 @@ relativity/what-four-vectors-circles-spinors:
   circles/which-maps-sphere-these: geo.inversion.moebius uses grp.linear.mobius-fixed-points-from-eigenlines
   clifford/how-sign-rule-make-rotations: ring.clifford.spin uses ring.clifford.universal
   coverings/where-coverings-come-from: ring.clifford.spin uses top.coverings.free-quotient
-  dimension/how-one-basis-exchanged-for: lin.forms.inertia uses lin.dimension.grassmann
+  dimension/how-two-subspaces-meet: lin.forms.inertia uses lin.dimension.grassmann
   form-symmetries/how-many-mirrors-symmetry-need: ring.clifford.spin uses lin.second.reflections
   homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
   rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem

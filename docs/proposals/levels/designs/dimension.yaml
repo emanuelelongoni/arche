@@ -1,0 +1,102 @@
+title: Dimension
+question: Why do all bases have the same size?
+answer: >-
+  Because an independent list is never longer than a spanning one. One proves it by exchanging vectors one by one, or by solving equations with more unknowns than equations. So a space has a size, its dimension, and over a given field two spaces are isomorphic exactly if their dimensions agree. In finite dimension
+  counting replaces half of many proofs: a map between spaces of equal dimension that loses nothing reaches everything.
+belongs: >-
+  A reading belongs if it draws a conclusion from the number of vectors in a basis. What a rank says about one map belongs with rank.
+readings:
+  - id: how-one-basis-exchanged-for
+    question: How is one basis exchanged for another?
+    role: spine
+    answer: >-
+      One vector at a time. If a vector is reached only with the help of another, the two can change places. So independent vectors can be put into a spanning list, each in the place of one of its members, and there are never more of them than places. Hence all finite bases have the same number of vectors, and the
+      same holds for infinite bases.
+    opening: >-
+      In the space of the polynomials of degree at most $2$ the three polynomials $1,x,x^2$ reach everything. Can you find four polynomials there of which none is a combination of the others? You may try as long as you like. What makes it impossible for every choice, and not only for those you have tried?
+    able:
+      - exchange a vector of a basis, and see from its coordinates which places are possible
+      - prove in two ways that independent lists are not longer than spanning lists
+      - find the dimension of a space from any one basis
+      - check only half of the definition of a basis if the number of vectors is right
+    needs:
+      basis/when-family-give-every-vector: Bases and coordinates.
+      basis/why-there-always-basis: Adding a vector to an independent set.
+    atoms: [lin.exchange.one, lin.exchange.steinitz, lin.exchange.subspace, lin.further.basis-size]
+    shows:
+      terms: [lin.systems.rank]
+      proofs: [lin.exchange.one.proof, lin.exchange.steinitz.proof-by-exchange, lin.exchange.steinitz.proof-by-equations, lin.exchange.subspace.proof]
+      compares: [lin.exchange.steinitz.comparison]
+    leaves:
+      grp.series.finite-bases-have-the-same-cardinality: The last sentence of the theorem on independent and spanning lists.
+    leads:
+      ring-actions/how-many-basis-elements: Over a commutative ring the number of basis vectors is still fixed, but the exchange fails and one needs another reason.
+      elimination/how-many-solutions: The second proof solves equations by removing unknowns, and this can be made into a procedure.
+      adjoin/how-degrees-multiply: A larger field is a space over a smaller one, and its dimension has a name and a product rule.
+    note: >-
+      Dimension is defined after the theorem that makes the definition possible. The definition shown also defines the rank of a matrix, which is not needed here. The proof for infinite bases is linked and not shown. It counts how many finite sets there are. The two proofs of the main theorem should both be read, since they carry over to different
+      places: the exchange to other kinds of closure, the equations to a procedure. The reader may be asked to exchange $(1,1,0)$ into the standard basis of $K^3$, and to say which vectors it can replace. Picture: a row of places, with vectors of one colour taking the places of another colour.
+
+  - id: what-equal-dimension-buy
+    question: What does equal dimension buy?
+    role: spine
+    answer: >-
+      An isomorphism, and in finite dimension a saving of work. Over a given field spaces with bases of the same size are isomorphic. The dimension of a space is shared between the kernel and the image of a map. So a linear map between spaces of the same finite dimension is injective exactly if it is surjective, and one proves existence by proving uniqueness.
+      In infinite dimension this is false.
+    opening: >-
+      Is there a polynomial of degree at most $4$ with the values $3,1,4,1,5$ at $0,1,2,3,4$? Two such polynomials would have a difference with five roots and degree at most $4$, so there is at most one. From this alone it follows that there is one, for these five values and for any others.
+    able:
+      - decide whether two spaces are isomorphic by comparing two numbers
+      - get the dimension of a kernel from that of the image, and the other way round
+      - prove that a problem has a solution by proving that it has at most one
+      - say where this argument needs finite dimension
+    needs:
+      dimension/how-one-basis-exchanged-for: Dimension, and subspaces of full dimension.
+      basis/what-may-map-on-basis: Isomorphisms carry bases to bases.
+    atoms: [lin.exchange.isomorphic, grp.linear.rank-nullity, lin.dimension.injective-iff-surjective]
+    shows:
+      proofs: [lin.exchange.isomorphic.proof, grp.linear.rank-nullity.proof-extend-a-kernel-basis, lin.dimension.injective-iff-surjective.proof]
+      examples: [lin.exchange.eg-interpolation, lin.exchange.false-shift.witness]
+      refutes: [lin.exchange.false-shift]
+    leaves:
+      grp.linear.range-basis-from-kernel: The step in the count of kernel and image that finds a basis of the image.
+      grp.linear.orthogonal-complement-decomposition: It needs lengths and belongs with them.
+    leads:
+      dual/why-only-second-dual-come: A space and its dual have the same dimension, so they are isomorphic. One asks whether there is an isomorphism that nobody has to choose.
+      seen-from-below/a-space-with-a-product: If a space of finite dimension has a commutative product with a one and without zero divisors, multiplication by a nonzero element is injective, hence surjective. So every nonzero element has an inverse.
+    note: >-
+      An isomorphism of spaces with equal dimension exists, but it depends on a choice of bases. Say this here, since the second dual later comes without a choice. The refuted claim breaks at the sentence that a subspace with a basis of the same size is everything. For an infinite basis the size does not change if one vector is left out. The same is known from finite and infinite sets: an injective map of a finite set to itself
+      is surjective. The page uses that a nonzero polynomial has at most as many roots as its degree. Problem: x.lin.exchange.magic, the magic squares, where a choice of three entries is an isomorphism. Picture: the shift, with every entry moved one place on and the first place empty.
+
+  - id: how-two-subspaces-meet
+    question: How much must two subspaces share?
+    role: spine
+    answer: >-
+      At least $\dim U+\dim W-\dim V$ dimensions, because $\dim(U+W)+\dim(U\cap W)=\dim U+\dim W$. A quotient has the dimension of the space minus that of the subspace, which is also the dimension of every complement. For three subspaces there is no such formula. Dimension can even be read off from the
+      subspaces alone, as the length of the longest chain of them.
+    opening: >-
+      Two planes through the origin in ordinary space share at least a line. In a space of four dimensions two planes can meet in a single point. Two three-dimensional subspaces there must share at least a plane. How can one know this without seeing it?
+    able:
+      - compute the dimension of an intersection, or bound it from below
+      - find the dimension of a quotient in two ways
+      - show by three lines in a plane that inclusion and exclusion fail for subspaces
+      - define dimension without naming a vector
+    needs:
+      dimension/how-one-basis-exchanged-for: Dimension of subspaces, and completing a basis.
+      dimension/what-equal-dimension-buy: The count of kernel and image.
+      adding-scaling/make-it-zero: Quotients and complements.
+    atoms: [lin.dimension.complement, lin.dimension.quotient, lin.dimension.grassmann, lin.exchange.chains]
+    shows:
+      proofs: [lin.dimension.complement.proof, lin.dimension.quotient.proof-by-the-projection, lin.dimension.grassmann.proof-by-the-map-of-pairs, lin.dimension.grassmann.proof-by-a-common-basis, lin.exchange.chains.proof]
+      examples: [lin.dimension.false-three-subspaces.witness]
+      refutes: [lin.dimension.false-three-subspaces]
+      compares: [lin.dimension.grassmann.comparison]
+    leaves:
+      lin.dimension.complement-count: How many complements there are over a finite field, a count for the reader who wants one.
+      lin.dimension.union: Finitely many proper subspaces do not fill a space over an infinite field. It is about the size of the field and not about dimension.
+    leads:
+      jordan-holder/two-complete-dismantlings-give-same: Groups have chains of subgroups too, and there one asks which parts all longest chains share.
+      affine/flats: Without an origin two planes in space can miss each other, and the count needs one more case.
+    note: >-
+      The proof with pairs is the count of kernel and image for the map $(u,w)\mapsto u-w$, and it shows why the intersection appears. The refuted claim is tempting because the formula for two looks like the count of a union. It breaks where one would replace $W\cap(U+V)$ by $(W\cap U)+(W\cap V)$, the law that was refuted in the inquiry on adding and scaling.
+      Say that the chain of subspaces is a definition of dimension that needs no scalars, and that other subjects define dimension by chains because they have no bases. The proof of the statement on chains may be left to the reader. Problem: x.lin.dimension.planes. Picture: two planes in space with their line, and beside them the diagram of the four subspaces $U\cap W$, $U$, $W$, $U+W$ with the dimensions as heights.

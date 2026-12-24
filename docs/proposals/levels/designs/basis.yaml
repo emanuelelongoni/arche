@@ -1,0 +1,138 @@
+title: Bases
+question: What does a choice of basis let one say, and what does it hide?
+answer: >-
+  A basis gives every vector one finite list of coordinates, and every linear map one matrix. A linear map may be given any values on it. Every space has a basis, though for some spaces nobody can write one down.
+  What a basis hides is that it was chosen. Another basis gives other coordinates and another matrix, and a statement about the space or the map must survive the change.
+belongs: >-
+  A reading belongs if it needs a basis or coordinates to say what it says. That all bases have the same number of vectors belongs with dimension, and what is true with other scalars belongs with modules.
+readings:
+  - id: when-family-give-every-vector
+    question: When does a family give every vector exactly one name?
+    role: spine
+    answer: >-
+      When it spans, so that there is at least one name, and is independent, so that there is at most one. The name is the list of coefficients, and only finitely many of them are not zero. A family is dependent exactly if one of its vectors can be reached from the others. Taking
+      coordinates is an isomorphism with a space of lists.
+    opening: >-
+      What is $0^2+1^2+2^2+\cdots+99^2$? Differences are easier than sums, so look for polynomials with easy differences. For $\binom x2=\frac{x(x-1)}2$ the difference $\binom{x+1}2-\binom x2$ is $x$, and for $\binom x3$ it is $\binom x2$. Since
+      $x^2=x+2\binom x2$, the sum is $\binom{100}2+2\binom{100}3$. The powers of $x$ are one way to name polynomials. Here another way did the work.
+    able:
+      - decide whether a family is independent, spans, or is a basis, for columns, polynomials and sequences
+      - find the coordinates of a vector, and say what each of them means
+      - explain why the sequences $e_0,e_1,e_2,\ldots$ are not a basis of all sequences
+      - choose a basis that suits a question
+    needs:
+      adding-scaling/what-is-reached: Spans, and why they are made of finite sums.
+      adding-scaling/one-solution-gives-all: Linear maps, and the kernel as the test for injectivity.
+    atoms: [lin.bases.dependent, lin.coords.test, lin.bases.coordinate-map, lin.bases.staircase]
+    shows:
+      terms: [lin.coords.basis]
+      proofs: [lin.bases.dependent.proof, lin.coords.test.proof, lin.bases.coordinate-map.proof, lin.bases.staircase.proof]
+      examples: [lin.coords.settings, lin.bases.eg-binomials, lin.bases.eg-sequences]
+    leaves:
+      lin.coords.desks: The same facts told of a room with desks. The statements shown say them for every space.
+      lin.coords.independent: A single case, told in the same room.
+      lin.coords.missed: A single case, told in the same room.
+      lin.coords.recover: A single case, told in the same room.
+      lin.coords.solo: A single case, told in the same room.
+      lin.coords.tracks: A single case, told in the same room.
+      lin.coords.empty: That the empty family is a basis of the zero space is said in the definition.
+    leads:
+      ring-actions/what-ring-has-a-basis: The definitions make sense with integers as scalars, but the first theorem fails. In $2\cdot3-3\cdot2=0$ neither of the numbers 2 and 3 is an integer multiple of the other.
+      dual/which-basis-measures-basis: Each coordinate is a linear map to the scalars, and one asks what these maps are among all such maps.
+    note: >-
+      What the definition is for: with a basis one can compute with numbers. Say early that a family may have infinitely many members and that each sum is finite. Settings are the word of the older atom for a list of coefficients with finitely many nonzero entries. The page may say "coefficients". Facts from elsewhere that the page may use: polynomials over a
+      field and their degree, binomial coefficients, induction. In the example on binomial polynomials the sum telescopes, and the page writes this out. Problem: x.lin.bases.geometric, the geometric sequences, which are independent for all ratios at once. It uses the shift of sequences, known from adding-scaling. Picture: the plane with two different lattices of coordinate lines, and one point with its two names.
+
+  - id: why-there-always-basis
+    question: Why is there always a basis?
+    role: spine
+    answer: >-
+      Because an independent set that cannot be enlarged must span, and there always is one. With finitely many spanning vectors one goes through the list and keeps each vector that is new. For arbitrary spaces Zorn's lemma gives the set, without a way to find it. Every independent set can be completed to a basis, and every
+      spanning set contains one.
+    opening: >-
+      Is there a function $f\colon\mathbb R\to\mathbb R$ with $f(x+y)=f(x)+f(y)$ for all $x$ and $y$, with $f(1)=1$ and $f(\sqrt2)=0$? On $m+n\sqrt2$ with whole numbers $m$ and $n$ it must have the value $m$. Nobody can write such a function down for all real numbers, and yet it exists.
+    able:
+      - find a basis inside a finite list, and complete an independent list to a basis
+      - prove that maximal independent sets and minimal spanning sets are the same as bases
+      - use Zorn's lemma for independent sets, and say why the same argument fails for spanning sets
+      - say which bases can be written down and which are only known to exist
+    needs:
+      basis/when-family-give-every-vector: Independence, spans and bases.
+    atoms: [lin.coords.adjoin, lin.bases.finite-selection, lin.coords.gather, lin.coords.between, lin.coords.maximal, lin.coords.minimal]
+    shows:
+      terms: [grp.linear.linear-independence, grp.linear.vector-space-basis]
+      proofs: [lin.coords.adjoin.proof, lin.bases.finite-selection.proof, lin.coords.gather.proof, lin.coords.between.proof, lin.coords.maximal.proof, lin.coords.minimal.proof]
+      examples: [lin.bases.false-descending.witness]
+      refutes: [lin.bases.false-descending]
+      compares: [tech.extend-to-a-basis]
+    leads:
+      dimension/how-one-basis-exchanged-for: There are many bases, and one asks what two of them have in common.
+      ring-actions/what-ring-has-a-basis: The one place where a scalar is inverted is the step that adds a vector. Over the integers it fails, and many modules have no basis.
+    note: >-
+      Bases of families and bases of sets are both used. Say once that a set is the family of its own members. Zorn's lemma is quoted: if every chain of an ordered set has an upper bound, there is a maximal member. State it for sets ordered by inclusion and do not prove it. The refuted claim breaks because a vector can be spanned by each set of a
+      descending chain through ever new combinations, so that nothing is left in the intersection. A relation needs finitely many vectors at one time, and that is why the ascending chain works. The function of the opening is settled in the next reading. The proofs of the last two statements may be left to the reader. Problem: x.lin.bases.choose. Picture: a list of columns with a mark on each that is kept, read once
+      from the left and once from the right.
+
+  - id: what-may-map-on-basis
+    question: What may a linear map do on a basis?
+    role: spine
+    answer: >-
+      Anything. The images of the basis vectors can be chosen freely, and they decide the map. This property singles out bases among all families: independence says that every choice of values extends to a linear map, and spanning says that it extends in at most one way. The map is injective, surjective or an isomorphism exactly if the images are independent,
+      span, or are a basis.
+    opening: >-
+      Someone names three vectors in the plane and lets you choose a number for each. Is there a linear map with these values? With $(1,0)$, $(0,1)$ and $(1,1)$ you may choose two of the numbers, and then the third is known. With two suitable vectors every choice works. When does every choice work, and when does it leave no freedom?
+    able:
+      - define a linear map by its values on a basis, also when the basis is infinite
+      - read off from the images of a basis whether a map is injective or surjective
+      - construct a map that respects sums and is not a multiple of the identity on $\mathbb R$
+      - recognise a basis by the maps out of the space
+    needs:
+      basis/when-family-give-every-vector: Coordinates.
+      basis/why-there-always-basis: Completing an independent set to a basis.
+    atoms: [lin.maps.agreement, lin.maps.existence, lin.maps.extension, lin.bases.map-on-basis, lin.bases.free, lin.bases.additive-not-linear]
+    shows:
+      proofs: [lin.maps.agreement.proof, lin.maps.extension.proof, lin.bases.map-on-basis.proof, lin.bases.free.proof, lin.bases.additive-not-linear.proof]
+      examples: [lin.maps.false-spanning.witness]
+      refutes: [lin.maps.false-spanning]
+    leaves:
+      lin.maps.concatenate: Two bases side by side, a step in the count of dimensions.
+      lin.maps.glue: The same freedom for two summands, which follows by choosing bases of them.
+      lin.maps.directions: The value of a map does not depend on the basis used to compute it. It is used without being named.
+    helps:
+      uniqueness/product-by-its-arrows: A product is known by the maps into it, and a space with a basis by the maps out of it.
+    leads:
+      free/which-maps-free-group-allow: A group with the same property, in which any choice of images extends to a homomorphism. The property is the same, and the groups are not vector spaces.
+      basis/matrix-two-bases: If the images are written in coordinates too, a map becomes a table of numbers.
+    note: >-
+      A universal property is met here again. A space with a basis is free on it: maps from the basis as a mere set are the same as linear maps from the space. The refuted claim breaks at the relation $v_1+v_2-v_3=0$, which the values must satisfy too. The function of the last opening is built here from a basis of $\mathbb R$ over $\mathbb Q$. The page needs that $\sqrt2$ is irrational. That a continuous map with
+      this property is a multiple of the identity is said in one line. The reader may be asked to define the shift, the derivative of polynomials and a rotation by the images of a basis. Picture: arrows from two basis vectors to any two places, and the grid that follows.
+
+  - id: matrix-two-bases
+    question: What does a matrix know about a map?
+    role: spine
+    answer: >-
+      Everything, once two bases are named. The columns are the images of the first basis in the coordinates of the second. The product of matrices is what it is because maps are composed. If the bases change, the matrix is multiplied by two invertible matrices. If source and target are the same space with one basis, it changes to $P^{-1}AP$.
+    opening: >-
+      Reflect the plane in the line through $(0,0)$ and $(1,2)$. Where does $(1,0)$ go? With the vectors $(1,2)$ and $(2,-1)$ as a basis the answer is easy to say: the first stays, the second changes its sign. The numbers that belong to $(1,0)$ and $(0,1)$ then follow by calculation.
+    able:
+      - write the matrix of a map for two given bases, and read a map from a matrix
+      - explain the rule for the product of matrices
+      - change bases without confusing $P$ and $P^{-1}$
+      - tell a property of a map from a property of one of its matrices
+    needs:
+      basis/what-may-map-on-basis: A linear map is given by the images of a basis.
+    helps:
+      elimination/same-form: Row operations multiply a matrix from the left by an invertible matrix.
+    atoms: [lin.bases.matrix-laws, lin.bases.change, grp.linear.ordered-bases-are-a-torsor]
+    shows:
+      terms: [lin.bases.matrix, lin.pivot.invertible]
+      proofs: [lin.bases.matrix-laws.proof, lin.bases.change.proof]
+      examples: [lin.pivot.product, lin.bases.eg-shift, lin.bases.false-one-basis.witness]
+      refutes: [lin.bases.false-one-basis]
+    leads:
+      rank/what-two-free-bases-leave: With two bases to choose the matrix becomes as simple as one can wish, and one number is left.
+      invariant/what-eigenvalue-depend-on: With one basis for source and target much more is left, and one asks what it is.
+      ring-actions/what-ring-has-a-basis: Matrices describe maps between modules that have bases, over any commutative ring.
+    note: >-
+      The set of ordered bases is a torsor under the invertible matrices: exactly one of them leads from any basis to any other, and no basis is singled out. State this from grp.linear.ordered-bases-are-a-torsor in these words and do not presuppose groups acting on sets. The refuted claim is tempting because with two bases one always gets ones and zeros on the diagonal. The break is that the vector $T(b_2)=b_1$ is asked to be in
+      two places of the same basis. Say which way $P$ goes with the sentence: the columns of $P$ are the new vectors in old coordinates. Problem: x.lin.bases.mirror. Picture: the reflection with both pairs of vectors, and the two matrices beside them.

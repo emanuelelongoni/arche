@@ -1,6 +1,6 @@
 import Mathlib
 import Arche.Lessons.AnalyticPrimes.PrimeNumberTheorem
-import Arche.Lessons.AnalyticPrimes.Shared
+import Arche.Lessons.AnalyticPrimes.LogRatio
 
 namespace Arche.Lessons.AnalyticPrimes.FirstDigits
 open Real Chebyshev Finset Filter Topology
@@ -31,7 +31,7 @@ theorem ratio {d : ℝ} (hd : 1 < d) :
   have hd0 : 0 < d := by linarith
   have h := PrimeNumberTheorem.primeNumberTheorem.1
   have h' := h.comp (tendsto_id.const_mul_atTop hd0)
-  have logs := Shared.logRatio hd0
+  have logs := LogRatio.logRatio hd0
   have q := ((h'.div h one_ne_zero).const_mul d).mul logs
   simp only [div_one, mul_one] at q
   refine q.congr' ?_

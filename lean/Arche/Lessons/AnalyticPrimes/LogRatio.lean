@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arche.Lessons.AnalyticPrimes.Shared
+namespace Arche.Lessons.AnalyticPrimes.LogRatio
 open Real Filter Topology
 noncomputable section
 
@@ -17,4 +17,4 @@ theorem logRatio {d : ℝ} (hd : 0 < d) :
   field_simp
 
 end
-end Arche.Lessons.AnalyticPrimes.Shared
+end Arche.Lessons.AnalyticPrimes.LogRatio

@@ -1,6 +1,6 @@
 import Mathlib
 import Arche.Lessons.AnalyticPrimes.PrimeNumberTheorem
-import Arche.Lessons.AnalyticPrimes.Shared
+import Arche.Lessons.AnalyticPrimes.LogRatio
 
 namespace Arche.Lessons.AnalyticPrimes.BlockSums
 open Real Finset Filter Topology MeasureTheory
@@ -16,7 +16,7 @@ lemma count_mono : Monotone count := fun _ _ h =>
 theorem scaled {d : ℝ} (hd : 0 < d) :
     Tendsto (fun x : ℝ => count (d*x) * log x / x) atTop (𝓝 d) := by
   have h := PrimeNumberTheorem.primeNumberTheorem.1.comp (tendsto_id.const_mul_atTop hd)
-  have logs := Shared.logRatio hd
+  have logs := LogRatio.logRatio hd
   have q := (h.const_mul d).mul logs
   simp only [mul_one] at q
   refine q.congr' ?_

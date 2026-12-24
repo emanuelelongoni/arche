@@ -1,7 +1,7 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
-import { drilled, saidAt, toldKept, type Logged } from "./drilled";
-import { believe, comeBack, proposals, type Answer, type Belief, type Evidence } from "./known";
+import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
+import { believe, comeBack, DAY, proposals, type Answer, type Belief, type Evidence } from "./known.ts";
 import type { Reader } from "./reader";
 
 export interface NextReading {
@@ -22,8 +22,23 @@ export interface NextReading {
   questions: { id: string; guess: number; needs: string[] }[];
   at: [number, number];
 }
+/** A step from what the reader has: deeper into it, or into another subject. */
+export interface Further {
+  kind: "deepen" | "expand";
+  /** An atom, or a reading as `inquiry/reading`. Under this name it is set aside or known, as a reading is. */
+  id: string;
+  href: string;
+  /** Its question and what leads to it, as HTML. */
+  title: string;
+  why: string;
+  from: number[];
+  needs: string[];
+  in?: string;
+  idea?: string;
+}
 export interface NextData {
   readings: NextReading[];
+  further: Further[];
   inquiries: { id: string; title: string }[];
   /** The place of the reading to which a drill or a family of drills belongs. */
   owner: Record<string, number>;
@@ -134,6 +149,35 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
   for (const i of [...rest.filter((i) => d.readings[i].inquiry !== d.readings[first].inquiry), ...rest])
     if (out.length < 3 && !out.includes(i) && (out.length < 2 || d.readings[i].inquiry !== d.readings[out[1]].inquiry || rest.length < 3)) out.push(i);
   return out;
+}
+
+/** So much must speak for a reading before something is built on it that is not on the way through the plan. */
+const FIRM = 0.7;
+/** A number from 0 to 1 that stays the same for a day, so that a proposal does not change while one looks at it. */
+function lot(id: string, day: number) {
+  let h = 2166136261 ^ day;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+}
+/**
+ * One step deeper, or into another subject: from readings the reader firmly has, rather from those they were at
+ * lately or that lie on the way to their aim. Among equals the day decides, so that all of them have their turn.
+ */
+export function further(d: NextData, b: Belief, log: Logged[], s: Said, now: number, kind: Further["kind"]): Further | null {
+  const way = s.goal ? wayTo(d, s.goal) : null;
+  const lately = new Set(log.slice(-12).filter((l) => l.result !== "wrong").map((l) => readingOf(d, l.drill)));
+  const day = Math.floor((now - new Date(now).getTimezoneOffset() * 60_000) / DAY);
+  let best: Further | null = null;
+  let most = 0;
+  for (const f of d.further) {
+    if (f.kind !== kind || s.says[f.id]?.has || (s.later[f.id] ?? 0) > now || f.needs.some((n) => s.lacks.includes(n))) continue;
+    const firm = Math.min(...f.from.map((i) => b.held[i]));
+    if (firm < FIRM) continue;
+    const worth = firm * (f.from.some((i) => lately.has(i)) ? 1.3 : 1) * (way && f.from.some((i) => way.has(i)) ? 1.3 : 1) * (0.6 + 0.8 * lot(f.id, day));
+    if (worth > most) [best, most] = [f, worth];
+  }
+  return best;
 }
 
 /** Readings to be asked about again, the longest overdue first. */

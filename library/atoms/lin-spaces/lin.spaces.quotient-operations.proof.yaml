@@ -1,0 +1,77 @@
+id: lin.spaces.quotient-operations.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Change the vector and see what changes
+gist: Another vector in the same coset changes the result by a vector of the subspace.
+body: |-
+  *The idea*
+
+  Two vectors lie in one coset if their difference is in $W$. So one has to see that the difference of the results is in $W$ as well.
+
+  *The argument*
+
+  *Step 1.* If $W$ is a subspace, $v_1+W=v+W$ and $v_1'+W=v'+W$, then $(v_1+v_1')+W=(v+v')+W$ and $rv_1+W=rv+W$. Let $v_1=v+w$ and $v_1'=v'+w'$ with $w,w'\in W$. Then $(v_1+v_1')-(v+v')=w+w'\in W$ and $rv_1-rv=rw\in W$.
+
+  *Step 2.* If $W$ is a subspace, then $V/W$ is a vector space over $K$. Each law for cosets is the law for the chosen vectors. For example $r((v+W)+(v'+W))=r(v+v')+W=(rv+rv')+W=r(v+W)+r(v'+W)$. The zero is $0+W$, and the negative of $v+W$ is $(-v)+W$.
+
+  *Step 3.* The projection $\pi$ is linear and surjective, and $\ker\pi=W$. The definition of the operations says that $\pi(v+v')=\pi(v)+\pi(v')$ and $\pi(rv)=r\pi(v)$. Every coset is $\pi(v)$ for some $v$. We have $\pi(v)=0+W$ if and only if $v-0\in W$.
+
+  *Step 4.* If $W$ is closed under addition and negatives, contains $0$, and scaling of cosets by the rule in (c) is independent of the choice, then $W$ is a subspace. Under these assumptions two cosets $v+W$ and $v'+W$ are still equal exactly if $v-v'\in W$, because this uses only sums, negatives and $0$. Let $w\in W$ and $r\in K$. Then $w+W=0+W$. So $rw+W=r0+W=W$, which means $rw\in W$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.quotient-operations
+requires:
+- atom: lin.spaces.quotient
+  capability: apply
+  reason: Decide when two cosets are equal.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Carry the laws from vectors to cosets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $W$ is a subspace, $v_1+W=v+W$ and $v_1'+W=v'+W$, then $(v_1+v_1')+W=(v+v')+W$ and $rv_1+W=rv+W$.
+  title: Independence of the choice
+- id: s2
+  output: If $W$ is a subspace, then $V/W$ is a vector space over $K$.
+  title: The laws
+  after:
+  - s1
+- id: s3
+  output: The projection $\pi$ is linear and surjective, and $\ker\pi=W$.
+  title: The projection
+  after:
+  - s2
+- id: s4
+  output: If $W$ is closed under addition and negatives, contains $0$, and scaling of cosets by the rule in (c)
+    is independent of the choice, then $W$ is a subspace.
+  title: Only subspaces work
+hypotheses:
+- hypothesis: $W$ is a subspace.
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: In the last step this is the conclusion.
+- hypothesis: The rule for scaling depends only on the coset.
+  used_in:
+  - s4
+techniques:
+- atom: tech.check-well-definedness
+  citation: Replace the chosen vectors by others from the same cosets.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Quotients.lean
+  declaration: Arche.Lessons.First.L1Spaces.Quotients.quotient_operations
+  scope: All three parts, with the quotient built as the set of the cosets {v + w | w in W}, not Mathlib's quotient.
+    Sums and multiples are shown independent of the representatives, the vector space laws are carried over from
+    representatives, and the projection is linear, surjective, with kernel W; in (c) W is an additive subgroup and
+    well-defined scaling makes it a subspace.

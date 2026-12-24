@@ -3,7 +3,7 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  (a) Suppose $\gcd(n, N) = 1$. By Bézout's identity there are integers $u, v$ with $un + vN = 1$. For every $y \in G$ the order of $y$ divides $N$ ([[grp.cosets.lagrange]]), so $y^N = e$ ([[grp.foundations.order-of-element]]). Let $f(x) = x^n$ and $g(y) = y^u$. By the laws of exponents, for every $x \in G$
+  (a) Suppose $\gcd(n, N) = 1$. By Bézout's identity there are integers $u, v$ with $un + vN = 1$. For every $y \in G$ the order of $y$ divides $N$, so $y^N = e$ ([[grp.foundations.order-divides-group-order]]). Let $f(x) = x^n$ and $g(y) = y^u$. By the laws of exponents, for every $x \in G$
 
   $$g(f(x)) = (x^n)^u = x^{un} = x^{1 - vN} = x\,(x^N)^{-v} = x ,$$
 
@@ -11,7 +11,7 @@ body: |-
 
   (b) Let $p$ be a prime dividing both $n$ and $N$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $y$ of order $p$. Then $y^n = (y^p)^{n/p} = e = e^n$ with $y \ne e$, so $x \mapsto x^n$ is not injective.
 
-  For $n = 2$ and $N$ odd this gives Exercise 12 again, with the root $y^u$ where $2u + vN = 1$.
+  For $n = 2$ and $N$ odd this says that every element of a group of odd order has exactly one square root, $y^u$ with $2u + vN = 1$.
 source:
   path: lessons/groups/foundations/05-exponents.md
   first: 781

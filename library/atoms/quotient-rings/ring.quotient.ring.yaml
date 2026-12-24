@@ -4,14 +4,10 @@ cluster: quotient-rings
 status: draft
 title: The quotient ring and its kernel
 gist: Cosets of a two-sided ideal form a ring and the natural projection has precisely that ideal as kernel.
-body: 'Let $R$ be a ring with identity, possibly noncommutative or zero, and $I$ a two-sided ideal. Congruence
-  modulo $I$ is an equivalence relation with classes $[a]=a+I$ that partition $R$. It respects addition,
-  negation and multiplication. The set $R/I$ of these cosets is a ring under
-
+body: |-
+  Let $R$ be a ring with identity, possibly noncommutative or zero, and $I$ a two-sided ideal. Call $a$ and $b$ *congruent modulo* $I$ if $a-b\in I$. This is an equivalence relation with classes $[a]=a+I$ that partition $R$. It respects addition, negation and multiplication. The set $R/I$ of these cosets is a ring under
   $$[a]+[b]=[a+b],\qquad -[a]=[-a],\qquad [a][b]=[ab],$$
-
-  with zero $[0]$ and identity $[1]$. The **natural projection**, also called the **canonical projection**, $\pi_I(a)=[a]$ (or $\pi(a)$ when $I$ is clear) is a surjective unital ring map with
-  kernel $I$. Thus every two-sided ideal occurs as a kernel.'
+  with zero $[0]$ and identity $[1]$. The **natural projection**, also called the **canonical projection**, $\pi_I(a)=[a]$ (or $\pi(a)$ when $I$ is clear) is a surjective unital ring map with kernel $I$. Thus every two-sided ideal occurs as a kernel.
 source:
   path: library/evidence/quotient-rings.md
   original: true

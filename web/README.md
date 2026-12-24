@@ -25,7 +25,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
-| `library/placement/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
+| `library/placement/groups.yaml`, `library/placement/steps/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
 The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
@@ -76,6 +76,10 @@ A reader may ask for a review of a typed answer. A model looks for faults in it.
 - `node scripts/eval-review.mjs` runs the same code on answers whose faults are known, and says first what that would cost. See [docs/proposals/ai-review](../docs/proposals/ai-review/README.md). Run it whenever the model or the instructions change.
 
 The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
+
+## The connector
+
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
 
 ## Accounts
 

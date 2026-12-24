@@ -1,0 +1,35 @@
+id: x.lin.spaces.quotient-twice
+kind: problem
+cluster: lin-spaces
+status: draft
+title: Dividing twice
+gist: Two ways of forgetting in steps are compared with forgetting at once.
+body: |-
+  Let $U$ and $W$ be subspaces of a vector space $V$ over a field.
+
+  (a) Let $U\subseteq W$. Show that $W/U$ is a subspace of $V/U$ and that $(V/U)/(W/U)\cong V/W$.
+
+  (b) Now let $U$ and $W$ be any two subspaces. Show that $W/(U\cap W)\cong(U+W)/U$.
+
+  (c) In $K^3$ let $U=\{(x,y,z):z=0\}$ and $W=\{(x,y,z):x=0\}$. What are the two quotients in (b)?
+
+  In both cases find a linear map with the right kernel. No coset has to be compared by hand.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know quotient spaces and cosets.
+- atom: lin.spaces.isomorphism
+  capability: read
+  reason: Know how a quotient is identified with an image.
+exercises:
+- atom: lin.spaces.isomorphism
+  capability: select
+- atom: lin.spaces.quotient-maps
+  capability: apply
+cue: hinted
+difficulty:
+- idea

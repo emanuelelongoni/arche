@@ -2,19 +2,13 @@
 
 # Atoms still to be written
 
-133 atoms that the proposed readings need and the library does not hold: 99 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
+130 atoms that the proposed readings need and the library does not hold: 96 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
 ## Iteration 2: The inquiries that already hold readings, complete
 
-3 atoms.
-
-### Groups in iteration 2
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Brauer and Fowler: the order of a non-abelian finite simple group is bounded by a function of the order of the centraliser of any of its involutions. Hence only finitely many such groups have an involution with a given centraliser. An explicit function is not asked for | What does one involution know about a simple group? | The first step from counting to the classification. The atlas asks for it. |
+2 atoms.
 
 ### Linear algebra in iteration 2
 
@@ -53,7 +47,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
 
-### Homological algebra, Lie algebras and their relatives in iteration 4
+### Algebras in iteration 4
 
 | Kind | What | For | Why |
 |---|---|---|---|
@@ -72,7 +66,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-116 atoms.
+114 atoms.
 
 ### Groups
 
@@ -114,7 +108,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
 
-### Homological algebra, Lie algebras and their relatives
+### Algebras
 
 | Kind | What | For | Why |
 |---|---|---|---|
@@ -184,8 +178,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | A combination of points is the same point for every origin exactly when the weights have the sum 1 | What can one do with points when none of them is zero? | The first theorem of the subject. It is proved on the page and certified there, and should be an atom. |
-| statement | A map between affine spaces respects all averages exactly when it is linear up to a shift | What can one do with points when none of them is zero? | It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom. |
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |

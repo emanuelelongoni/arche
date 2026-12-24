@@ -1,0 +1,58 @@
+id: fld.extensions.minimal-polynomial.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Each property is compared with the generator
+gist: The polynomials that vanish at the element are the multiples of one of them, and each condition says that
+  the given polynomial is that one.
+body: |-
+  *The idea*
+
+  Let $m$ be the monic polynomial whose multiples are exactly the polynomials that vanish at $a$. Then $p=mh$ for some $h$. Each of the four conditions forces $h=1$.
+
+  *The argument*
+
+  Since $p\ne0$ vanishes at $a$, the element $a$ is algebraic. Let $m$ be its minimal polynomial.
+
+  *Step 1.* The polynomial $m$ divides $p$, and $m$ satisfies (a), (b), (c) and (d). This is part (b) of [[fld.extensions.one-element]].
+
+  *Step 2.* If $p$ satisfies one of the four conditions, then $p=m$. Write $p=mh$. Both $p$ and $m$ are monic, so $h$ is monic. If (a) holds, then $\deg p\le\deg m$, so $h$ is constant and $h=1$. If (b) holds, then $p$ divides $m$, so again $\deg p\le\deg m$ and $h=1$. If (c) holds, then $h$ is constant, because $m$ is not, and so $h=1$. If (d) holds, then $\deg p=[K(a):K]=\deg m$ and $h=1$.
+
+  So if one condition holds for $p$, then $p=m$, and all four hold. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.minimal-polynomial
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: Take the generator $m$ of all polynomials that vanish at $a$, its irreducibility and its degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $m$ divides $p$, and $m$ satisfies (a), (b), (c) and (d).
+  title: The generator satisfies all four conditions
+- id: s2
+  output: If $p$ satisfies one of the four conditions, then $p=m$.
+  title: Each condition makes the polynomial equal to the generator
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is monic and $p(a)=0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ and $L$ are fields.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/MinimalPolynomial.lean
+  declaration: Arche.Lessons.First.W7Extensions.MinimalPolynomial.minimal_polynomial
+  scope: The equivalence of (a) to (d) for a monic p with p(a) = 0, by writing p = mh with the generator m of one-element
+    and showing h = 1 from each condition; also that condition (a) says p is Mathlib's minpoly. The examples in
+    the statement atom are not part of this theorem.

@@ -1076,9 +1076,11 @@ invariants/what-invariants-solids-matrices:
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
   adjoin/there-field-where-nothing-missing: ring.roots.sum-squares uses ana.complex.fundamental-algebra
-modules-first/what-maps-quotients-modules:
-  homs/isomorphism: mod.kernel.image uses grp.homs.hom-preserves-structure, and 1 more
-  quotient-group/cosets-form-a-group: mod.kernel.image uses grp.cosets.quotient-group, and 1 more
+modules-first/what-modules-know-of-ring:
+  exact/what-chasing-diagram-really-prove: ring.morita.theorem uses mod.exact.five
+  k0/which-projective-modules-not-free: ring.morita.theorem uses mod.exact.projective
+  modules-first/what-tensor-product-keep-what: ring.morita.theorem uses mod.tensor.curry
+  ring-actions/what-one-element-generates: mod.first.natural uses mod.first.cyclic
 pid-modules/which-matrices-equivalent-over-integers:
   infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
   pid-modules/what-modules-over-principal-ideal: mod.pid.smith uses mod.pid.submodule-free
@@ -1101,6 +1103,7 @@ adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
   polynomials/what-can-divided-when-coefficients: ring.splitting.root uses ring.poly.product-degree
+  ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
 adjoin/when-two-ways-adding-roots:
   adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
 adjoin/there-field-where-nothing-missing:
@@ -1112,7 +1115,7 @@ adjoin/there-field-where-nothing-missing:
   unique-factorisation/what-prime-what-only-irreducible: ring.splitting.all-polynomials uses ring.factors.pid-prime
   unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-unique
 constructible/which-lengths-out-reach:
-  adjoin/how-degrees-multiply: fld.draw.block uses fld.tower.obstruction, and 2 more
+  seen-from-below/why-sums-stay-algebraic: fld.draw.block uses fld.tower.obstruction, and 1 more
 constructible/which-polygons-can-drawn:
   constructible/what-each-stroke-pencil-solve: geo.constructions.seventeen uses geo.constructions.carlyle
   constructible/which-lengths-out-reach: fld.galois.polygons uses fld.draw.criterion
@@ -1125,9 +1128,9 @@ constructible/what-can-one-tool-alone:
 separable/what-derivative-detect:
   first-rings/what-characteristic: ring.multiple.characteristic-zero uses ring.characteristic.divisibility, and 3 more
 separable/what-replaces-symmetry-when-there:
-  adjoin/what-one-algebraic-number-generate: fld.inseparable.derivations uses fld.choices.powers
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.separable uses ring.differentials.kaehler
   galois/what-group-automorphisms-fix: ring.differentials.separable uses fld.galois.equivalent
+  seen-from-below/one-equation-or-none: fld.inseparable.derivations uses fld.choices.powers
   separable/what-derivative-detect: ring.differentials.separable uses ring.multiple.irreducible
   separable/when-one-element-enough-generate: ring.differentials.separable uses fld.galois.primitive
 galois/why-nothing-lost-either-direction:
@@ -1143,11 +1146,11 @@ group-of-equation/how-can-group-found-without:
   galois/why-nothing-lost-either-direction: fld.inverse-galois.resolvent uses fld.galois.correspondence
   sylow/conjugacy: fld.inverse-galois.resolvent uses grp.sylow.conjugacy
 group-of-equation/which-expressions-survive-when-roots:
-  adjoin/how-degrees-multiply: fld.transcendental.symmetric uses fld.tower.degree
   coset-actions/kernel: fld.transcendental.symmetric uses grp.permutations.cayley
   galois/what-group-automorphisms-fix: fld.transcendental.symmetric uses fld.galois.artin
   invariants/which-polynomials-survive-every-permutation: fld.symm.symmetric-leading-is-decreasing uses fld.symm.lex-total
   polynomials/when-two-polynomials-share-root: ring.roots.discriminant uses ring.roots.resultant
+  seen-from-below/a-space-with-a-product: fld.transcendental.symmetric uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.symmetric uses fld.transcendental.basis
 radicals/what-radical-step-look-like:
   galois/what-group-automorphisms-fix: fld.galois.artin-schreier uses fld.galois.equivalent, and 1 more
@@ -1227,11 +1230,11 @@ transcendence/what-all-algebraically-closed-fields:
   transcendence/what-algebraic-independence: fld.transcendental.steinitz uses fld.transcendental.basis
   truth/why-consistent-theory-have-model: logic.models.closed-fields uses logic.models.vaught
 transcendence/every-field-between-k-kt:
-  adjoin/how-degrees-multiply: fld.transcendental.lueroth uses fld.tower.degree
   polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.gauss-ufd
+  seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
 transcendence/what-derivations-see:
-  adjoin/how-degrees-multiply: fld.transcendental.derivations uses fld.tower.degree
   adjoin/when-two-ways-adding-roots: fld.transcendental.derivations uses fld.choices.count
+  seen-from-below/a-space-with-a-product: fld.transcendental.derivations uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
 transcendence/which-integrals-have-no-formula:
   galois/what-group-automorphisms-fix: fld.liouville.theorem uses fld.galois.equivalent
@@ -1281,7 +1284,7 @@ extensions-modules/what-common-extensions-modules-groups:
   quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
-  modules-first/what-maps-quotients-modules: mod.resolution.start uses mod.kernel.quotient
+  ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
 resolutions/what-length-measure:
   extensions-modules/what-tor-ext-continue: mod.homological.dimension uses mod.homological.long
   syzygies/how-long-must-resolution: mod.homological.polynomial uses mod.homological.koszul
@@ -1304,7 +1307,7 @@ krull-schmidt/why-local-endomorphism-rings-enough:
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
 morita/why-matrices-have-modules-their:
   kill/units: ring.ideals.simple-matrices uses ring.ideals.unit
-  kill/what-else-becomes-zero: ring.ideals.matrix-quotient uses ring.quotient.ring
+  ring-actions/what-one-element-generates: ring.ideals.matrix-quotient uses ring.quotient.ring
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -1907,7 +1910,7 @@ cubic-group/why-addition-associative:
 cubic-group/what-doubly-periodic-functions-have:
   holomorphic/what-circle-know-about-inside: ana.elliptic.liouville uses ana.complex.liouville, and 1 more
 cubic-group/which-curves-can-drawn-by:
-  adjoin/how-degrees-multiply: fld.transcendental.lueroth uses fld.tower.degree
+  seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
   transcendence/every-field-between-k-kt: fld.transcendental.lueroth uses fld.transcendental.function-degree
 riemann-surfaces/what-one-complex-coordinate-force:
   holomorphic/how-rigid-such-function: geo.riemann-surfaces.degree uses ana.complex.identity

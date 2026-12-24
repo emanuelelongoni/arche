@@ -1,0 +1,34 @@
+id: fld.extensions.finite-domain
+kind: statement
+cluster: fld-extensions
+status: draft
+title: A finite-dimensional ring without zero divisors is a field
+gist: Over a field, finite dimension and the absence of zero divisors already force every nonzero element to have
+  an inverse.
+body: |-
+  Let $K$ be a field, and let $A$ be a commutative ring that contains $K$ as a subring with the same $1$. Suppose that
+
+  (a) $A$ has no zero divisors: if $ab=0$ with $a,b\in A$, then $a=0$ or $b=0$,
+
+  (b) $A$, as a vector space over $K$, has finite dimension.
+
+  Then $A$ is a field [[ring.witt.field]].
+
+  For example, let $A$ be the set of the real numbers $a+b\sqrt2+c\sqrt3+d\sqrt6$ with rational $a,b,c,d$. Sums and products of such numbers are again such numbers, and there are no zero divisors, since all of this happens in $\mathbb R$. So the inverse of each such number except $0$ can be written in the same form, without roots in a denominator.
+
+  Neither hypothesis can be left out. The ring $K[X]$ satisfies (a) and is not a field. The ring $K\times K$ satisfies (b), where $K$ is embedded by $c\mapsto(c,c)$, and it is not a field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The base $K$ is a field, and the conclusion is that $A$ is one.
+- atom: lin.coords.basis
+  capability: read
+  reason: The hypothesis on $A$ is that it has a finite basis over $K$.
+relations:
+- relation: illuminates
+  target: ring.maximal.field
+  reason: A quotient of $K[X]$ by a nonzero prime ideal is a field for this reason too.

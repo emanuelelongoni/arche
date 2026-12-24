@@ -3,7 +3,7 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  By part 1 of [[grp.foundations.order-of-commuting-product]], $k$ divides $L$; so $v_q(k) \le v_q(L)$ for every prime $q$.
+  By [[grp.foundations.order-of-commuting-product]], $k$ divides $L$; so $v_q(k) \le v_q(L)$ for every prime $q$.
 
   (a) The hypotheses are symmetric in $a$ and $b$ (and $|ab| = |ba|$ since $ab = ba$), so we may assume $s = v_p(m) > t = v_p(n)$. Then $v_p(L) = \max(s, t) = s$, and $s \ge 1$. Suppose, for a contradiction, that $v_p(k) \le s - 1$. Then $k$ divides $L/p$: for a prime $q \ne p$, $v_q(k) \le v_q(L) = v_q(L/p)$, and $v_p(k) \le s - 1 = v_p(L/p)$. Hence $(ab)^{L/p} = e$, and since $a, b$ commute,
 
@@ -11,7 +11,7 @@ body: |-
 
   Also $n$ divides $L/p$: for $q \ne p$, $v_q(n) \le v_q(L) = v_q(L/p)$, and $v_p(n) = t \le s - 1 = v_p(L/p)$. So $b^{L/p} = e$, and therefore $a^{L/p} = e$. By the criterion of [[grp.foundations.order-of-element]], $m$ divides $L/p$. But $v_p(m) = s > s - 1 = v_p(L/p)$, a contradiction. So $v_p(k) = s = v_p(L)$.
 
-  (b) By part 2 of [[grp.foundations.order-of-commuting-product]], $k$ is a multiple of $L/d$, where $d = \gcd(m, n)$: $k = (L/d) j$ with $j \ge 1$. Since $k$ divides $L$, $j$ divides $d$, and $L/k = d/j$ is a divisor of $d$. Let $p$ be a prime factor of $L/k$. Then $v_p(k) < v_p(L)$, so by (a) $v_p(m) = v_p(n)$. And $p$ divides $d$, so $p$ divides both $m$ and $n$: the common value is at least $1$.
+  (b) By [[grp.foundations.order-of-commuting-product]], $k$ is a multiple of $L/d$, where $d = \gcd(m, n)$: $k = (L/d) j$ with $j \ge 1$. Since $k$ divides $L$, $j$ divides $d$, and $L/k = d/j$ is a divisor of $d$. Let $p$ be a prime factor of $L/k$. Then $v_p(k) < v_p(L)$, so by (a) $v_p(m) = v_p(n)$. And $p$ divides $d$, so $p$ divides both $m$ and $n$: the common value is at least $1$.
 
   (c) For $(4, 6)$: $\gcd = 2$, and $v_2(4) = 2 \ne 1 = v_2(6)$. So no prime can divide $L/k$, and $k = L = 12$. For $(12, 18)$: $\gcd = 6$, with $v_2(12) = 2 \ne 1 = v_2(18)$ and $v_3(12) = 1 \ne 2 = v_3(18)$. Again $L/k = 1$ and $k = 36$. So in any group, commuting elements of orders $4$ and $6$ have a product of order $12$, and commuting elements of orders $12$ and $18$ a product of order $36$.
 

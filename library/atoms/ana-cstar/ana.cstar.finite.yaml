@@ -1,0 +1,25 @@
+id: ana.cstar.finite
+kind: statement
+cluster: ana-cstar
+status: draft
+title: C*-algebras of finite dimension
+gist: They are the finite products of full matrix algebras, and the sizes are determined.
+body: |-
+  For $n\ge1$ let $M_n$ be the $C^*$-algebra of complex $n$ by $n$ matrices with the operator norm on $\mathbb C^n$ and the adjoint matrix as $a^*$. The product $M_{n_1}\times\cdots\times M_{n_k}$ with the maximum of the norms is a $C^*$-algebra.
+
+  Let $A$ be a $C^*$-algebra of finite dimension. Then there are $k\ge1$ and $n_1,\ldots,n_k\ge1$ and an isomorphism of $C^*$-algebras
+  $$A\cong M_{n_1}\times\cdots\times M_{n_k}.$$
+  The numbers $n_1,\ldots,n_k$ are determined by $A$ up to their order.
+
+  In particular $\dim A=n_1^2+\cdots+n_k^2$. If $A$ is commutative, all $n_i$ are $1$, and $A\cong\mathbb C^k$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.representation
+  capability: read
+  reason: Know that the algebra acts on a Hilbert space.
+- atom: ring.noncomm.double-centraliser
+  capability: recognise
+  reason: See the algebraic background.

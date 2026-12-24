@@ -1,0 +1,89 @@
+id: ana.cstar.positive.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: A product with its adjoint cannot be negative
+gist: A distance condition shows that sums are positive, and with sums one shows that x*x has no negative part.
+body: |-
+  *The idea*
+
+  That a sum of positive elements is positive is not clear from the spectrum. But positivity can be expressed by the norm, and the norm of a sum is under control. The assertion on $x^*x$ then follows by an argument with its negative part.
+
+  *The argument*
+
+  *Step 1.* For $a=a^*$ and $t\ge\|a\|$ we have $a\ge0$ if and only if $\|t-a\|\le t$. The spectrum of $a$ lies in $[-t,t]$. By [[ana.banach-algebras.calculus]] $\|t-a\|$ is the maximum of $t-\lambda$ for $\lambda\in\sigma(a)$. It is at most $t$ if and only if all $\lambda$ are $\ge0$.
+
+  *Step 2.* The assertions in (b) hold. Let $a,b\ge0$, $s=\|a\|$ and $t=\|b\|$. By the first step
+  $$\|(s+t)-(a+b)\|\le\|s-a\|+\|t-b\|\le s+t,$$
+  and $s+t\ge\|a+b\|$. So $a+b\ge0$ by the first step. For $sa$ look at the spectrum. If $a\ge0$ and $-a\ge0$, then $\sigma(a)=\{0\}$ and $\|a\|=0$. Let $a_n\ge0$ and $a_n\to a$. Then $a=a^*$. Let $t$ be larger than all $\|a_n\|$. Then $\|a\|\le t$ and $\|t-a\|=\lim\|t-a_n\|\le t$.
+
+  *Step 3.* Every $a\ge0$ has exactly one square root $\sqrt a\ge0$, and every $a=a^*$ is $a_+-a_-$ with $a_+,a_-\ge0$ and $a_+a_-=0$. Insert $a$ in the functions $\sqrt\lambda$, $\max(\lambda,0)$ and $\max(-\lambda,0)$ [[ana.banach-algebras.calculus]]. Let $b\ge0$ with $b^2=a$. Let $p_n$ be polynomials that converge to $\sqrt\lambda$ uniformly on $\sigma(a)$. The numbers in $\sigma(a)$ are the $\mu^2$ with $\mu\in\sigma(b)$. So $p_n(\mu^2)\to\mu$ uniformly on $\sigma(b)$. Hence $p_n(a)=p_n(b^2)\to b$. As $p_n(a)\to\sqrt a$, we get $b=\sqrt a$.
+
+  *Step 4.* For $x,y\in A$ the sets $\sigma(xy)$ and $\sigma(yx)$ have the same elements different from $0$. Let $\lambda\ne0$, and let $\lambda-xy$ have the inverse $c$. Then $\lambda^{-1}(1+ycx)$ is the inverse of $\lambda-yx$: from $xyc=\lambda c-1$ we get
+  $$(\lambda-yx)(1+ycx)=\lambda-yx+\lambda ycx-y(xyc)x=\lambda,$$
+  and the product in the other order is computed in the same way.
+
+  *Step 5.* For every $x\in A$ we have $x^*x\ge0$, and the three conditions in (c) are equivalent. Let $c=x^*x=c_+-c_-$ as in the third step, and let $y=xc_-$. Then
+  $$y^*y=c_-cc_-=-c_-^3,$$
+  since $c_-c_+=0$. So $-y^*y\ge0$. By the fourth step $\sigma(yy^*)$ also lies in $(-\infty,0]$, so $-yy^*\ge0$. Write $y=h+ik$ with $h=\frac{y+y^*}2$ and $k=\frac{y-y^*}{2i}$, which are self-adjoint. Then $y^*y+yy^*=2h^2+2k^2$. By the second step this is positive, and $y^*y=2h^2+2k^2+(-yy^*)$ is positive too. So $y^*y=0$ by the second step. Hence $c_-^3=0$, and $c_-=0$, because the spectrum of $c_-$ is $\{0\}$. So $x^*x=c_+\ge0$. If $a\ge0$, then $a=b^2$ with $b=\sqrt a$, and $b^2=b^*b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.positive
+requires:
+- atom: ana.cstar.positive
+  capability: read
+  reason: Know the five assertions.
+- atom: ana.banach-algebras.calculus
+  capability: apply
+  reason: Compute the norm and the spectrum of a function of an element.
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Know that self-adjoint elements have a real spectrum and a norm equal to the spectral radius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a=a^*$ and $t\ge\|a\|$ we have $a\ge0$ if and only if $\|t-a\|\le t$.
+  title: The distance condition
+- id: s2
+  output: The assertions in (b) hold.
+  title: Sums, limits and opposite signs
+  after:
+  - s1
+- id: s3
+  output: Every $a\ge0$ has exactly one square root $\sqrt a\ge0$, and every $a=a^*$ is $a_+-a_-$ with $a_+,a_-\ge0$
+    and $a_+a_-=0$.
+  title: Square roots and positive parts
+- id: s4
+  output: For $x,y\in A$ the sets $\sigma(xy)$ and $\sigma(yx)$ have the same elements different from $0$.
+  title: x*x and xx* have the same spectrum, up to zero
+- id: s5
+  output: For every $x\in A$ we have $x^*x\ge0$, and the three conditions in (c) are equivalent.
+  title: x*x is positive
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: a = a*
+  used_in:
+  - s1
+  - s3
+- hypothesis: A is a C*-algebra
+  used_in:
+  - s1
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Positive.lean
+  declaration: Arche.Lessons.CStarAlgebras.Positive.positive
+  scope: 'Parts (a) to (e) and the assertion that <= is an order on the self-adjoint elements, with positivity defined
+    as self-adjoint with spectrum in [0,oo). The five steps are followed: distance condition, sums and limits, the
+    square root as a limit of polynomials in a and its uniqueness, the explicit inverse of z - yx, and x*x through
+    its negative part and y = h + ik. No order instance and no positivity or square root theorem of Mathlib is used;
+    the functional calculus is cited.'

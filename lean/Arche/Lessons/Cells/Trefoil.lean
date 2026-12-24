@@ -4,7 +4,9 @@ import Arche.Lessons.Cells.AlexanderValues
 
 set_option autoImplicit false
 
-namespace Arche.Lessons.Cells.Alexander
+namespace Arche.Lessons.Cells.Trefoil
+
+open Arche.Lessons.Cells.Alexander
 open Arche.Lessons.Knots Diagram Colouring
 open AlexanderModule KnotPlane
 open scoped LaurentPolynomial Matrix
@@ -221,4 +223,4 @@ theorem certificate :
     obtain ⟨σ, hs⟩ := cofactor_minor (trefoil s) v a e
     rw [hs]; exact trefoil_minor s σ v
 end
-end Arche.Lessons.Cells.Alexander
+end Arche.Lessons.Cells.Trefoil

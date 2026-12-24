@@ -29,7 +29,7 @@ body: |-
 
   *Remarks*
 
-  For an irrational number $\alpha$ let $\|q\alpha\|$ be the distance of $q\alpha$ from the nearest integer, and let $M(\alpha)=\limsup_{q\to\infty}\frac1{q\|q\alpha\|}$, which may be $\infty$. For $c<M(\alpha)$ there are infinitely many fractions with $\bigl|\alpha-\frac pq\bigr|<\frac1{cq^2}$, and for $c>M(\alpha)$ only finitely many. The smallest values of $M(\alpha)$ are $\sqrt5$, $\sqrt8$ and $\frac{\sqrt{221}}5$. By a theorem of Markov the values below $3$ are exactly the numbers $\sqrt{9-\frac4{z^2}}$, where $z$ runs through the numbers that occur in the solutions of [[nt.diophantine.markov]]. For $z=1,2,5$ these are the three values above. The cited atom describes only the solutions of the equation. The theorem on the values is not proved here.
+  For an irrational number $\alpha$ let $\|q\alpha\|$ be the distance of $q\alpha$ from the nearest integer, and let $M(\alpha)=\limsup_{q\to\infty}\frac1{q\|q\alpha\|}$, which may be $\infty$. For $0<c<M(\alpha)$ there are infinitely many fractions with $\bigl|\alpha-\frac pq\bigr|<\frac1{cq^2}$, and for $c>M(\alpha)$ only finitely many. The smallest values of $M(\alpha)$ are $\sqrt5$, $\sqrt8$ and $\frac{\sqrt{221}}5$. By a theorem of Markov the values below $3$ are exactly the numbers $\sqrt{9-\frac4{z^2}}$, where $z$ runs through the numbers that occur in the solutions of [[nt.diophantine.markov]]. For $z=1,2,5$ these are the three values above. The cited atom describes only the solutions of the equation. The theorem on the values is not proved here.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -93,8 +93,9 @@ lean:
   path: lean/Arche/Lessons/ContinuedFractions/Markov.lean
   declaration: Arche.Lessons.ContinuedFractions.Markov.markov
   scope: '(a) For every irrational number with a_k ≥ 2 for infinitely many k the set of fractions with the constant
-    √8 is infinite; (b) for √2 and every real c > √8 the set of pairs is finite; and, from the closing sentence
-    of the statement, that √8 is possible for every irrational number whose partial quotients are not all 1 from
-    some place on. The proof follows the five steps: digits at least 3, a 2 directly before a 1, a tail of twos
-    with α_{k+1} = √2+1 by the certified uniqueness of the digits, the three cases, and the nonzero integer p²-2q²
-    (the helper Pairs.lean with A = 0, B = 2). Not formalised: the remark on Markov''s further constants.'
+    √8 is infinite; (b) for √2 and every real c > √8 the set of pairs is finite; and, from the consequence stated
+    after (b), that √8 is possible for every irrational number whose partial quotients are not all 1 from some place
+    on. The proof follows the five steps: digits at least 3, a 2 directly before a 1, a tail of twos with α_{k+1}
+    = √2+1 by the certified uniqueness of the digits, the three cases, and the nonzero integer p²-2q² (the helper
+    Pairs.lean with A = 0, B = 2). Not formalised: the counterexample in the statement to the version for three
+    successive convergents, and the remark on Markov''s further constants.'

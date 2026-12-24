@@ -1,0 +1,27 @@
+id: top.intersections.self-intersection
+kind: statement
+cluster: top-intersections
+status: draft
+title: Whitney's formula for closed plane curves
+gist: The number of turns of the tangent of a closed plane curve can be read off from its double points.
+body: |-
+  Let $L>0$, and let $\gamma:\mathbb R\to\mathbb R^2$ be continuously differentiable with the period $L$ and $\gamma'(t)\ne0$ for all $t$. The *rotation index* of $\gamma$ is the integer $m=\operatorname{rot}(\gamma'|_{[0,L]})$.
+
+  Suppose that $\gamma'(s)$ and $\gamma'(t)$ are linearly independent for all $0\le s<t<L$ with $\gamma(s)=\gamma(t)$. Suppose further that the whole curve lies on the left of its tangent at $\gamma(0)$, that is, $\det(\gamma'(0),\gamma(t)-\gamma(0))\ge0$ for all $t$. Then there are only finitely many pairs $s<t$ in $[0,L)$ with $\gamma(s)=\gamma(t)$, and
+  $$m=1+\sum_{\substack{0\le s<t<L\\\gamma(s)=\gamma(t)}}\operatorname{sgn}\det(\gamma'(t),\gamma'(s)).$$
+
+  If the whole curve lies on the right of its tangent at $\gamma(0)$, the same holds with $-1$ in place of $1$.
+
+  A starting point with one of these properties always exists, for example a point where the second coordinate is smallest. The sign of a double point depends on the starting point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.rotation
+  capability: read
+  reason: Know the rotation of a path in the punctured plane.
+relations:
+- relation: generalises
+  target: geo.curves.rotation-index
+  reason: That is the case of a curve without double points.

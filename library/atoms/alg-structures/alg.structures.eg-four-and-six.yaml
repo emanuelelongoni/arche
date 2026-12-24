@@ -1,0 +1,37 @@
+id: alg.structures.eg-four-and-six
+kind: example
+cluster: alg-structures
+status: draft
+title: Four stays whole and six falls apart
+gist: In the group with four elements two different elements are glued by every proper identification, and in the
+  group with six elements there is no such pair.
+body: |-
+  *The group with four elements*
+
+  The congruences on $\mathbb Z/4$ belong to the subgroups $\{0\}$, $\{0,2\}$ and $\mathbb Z/4$. Every subgroup except $\{0\}$ contains $2$. So every congruence except equality relates $0$ and $2$, and the one that belongs to $\{0,2\}$ is the least of them. Hence $\mathbb Z/4$ is subdirectly irreducible. It has a proper quotient with two elements, but no family of proper quotients tells $0$ and $2$ apart.
+
+  *The group with six elements*
+
+  In $\mathbb Z/6$ the subgroups $\{0,3\}$ and $\{0,2,4\}$ have only $0$ in common. So the intersection of the two congruences is equality and neither is equality. Hence $\mathbb Z/6$ is not subdirectly irreducible. The remainders modulo $3$ and modulo $2$ determine an element.
+
+  *Two chains*
+
+  The lattice $\{0,1\}$ with $0<1$ has only two congruences, equality and the relation that holds always. So it is subdirectly irreducible. In the chain $0<1<2$ one may glue $0$ and $1$, or $1$ and $2$, and the two congruences have only equality in common. So this chain sits inside $\{0,1\}\times\{0,1\}$, as $(0,0),(0,1),(1,1)$, with both components surjective. As $3$ is a prime number, it is not isomorphic to a product of two algebras with at least two elements each. So it cannot be split in the strict sense, and yet it is put together from smaller pieces, because the place $(1,0)$ may stay empty.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.subdirect
+  capability: apply
+  reason: Decide whether an algebra is subdirectly irreducible.
+- atom: alg.structures.irreducible-pieces
+  capability: apply
+  reason: Look for a least congruence other than equality.
+parts:
+- id: the-group-with-four-elements
+  title: The group with four elements
+- id: the-group-with-six-elements
+  title: The group with six elements
+- id: two-chains
+  title: Two chains

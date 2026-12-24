@@ -50,4 +50,13 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, search, comments, analytics, dark mode, deployment. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md). The root `vercel.json` still turns off automatic Git deployments. To deploy to Vercel, the project's Root Directory must be `web`, and the server needs `library/` at run time, which has not been set up.
+Accounts, progress, search, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+
+## Online
+
+The site is the Vercel project `arche`, at <https://www.arche.academy>; <https://arche.academy> leads there. The project's Root Directory is `web`.
+
+- **What is deployed.** Every push to `main`, and nothing else: [`vercel.json`](vercel.json) says so, and previews are also off in the project's settings, because most branches change only the library and a day has 100 deployments. If a build fails, the site stays as it was.
+- **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`), and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
+- **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.
+- **Search engines** are asked not to list the site. One value decides this, `SEARCH_ENGINES_MAY_LIST` in [`lib/site.ts`](lib/site.ts): set it to `true` and deploy to undo it. There is deliberately no `robots.txt` that keeps crawlers out; the file says why.

@@ -1,6 +1,6 @@
 # Accounts and review: what the owner sets up
 
-Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Nobody has followed these steps yet, and the code that uses them is not written.** Today everything a reader writes stays in their browser, and `/api/review` answers 501.
+Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **The code for part 1 is written (see "Online" in [README.md](README.md)). Nobody has followed parts 2 and 3 yet, and the code that uses them is not written.** Today everything a reader writes stays in their browser, and `/api/review` answers 501.
 
 Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment details and secrets. They take one sitting. Part 4 is for the agent who writes the code afterwards.
 
@@ -8,10 +8,10 @@ Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment det
 
 ## 1. Vercel: a project that can build `web/`
 
-1. In the Vercel dashboard open the project that belongs to this repository. If there is none, choose **Create New → Project** and import the repository. If the old one is paused, resume it.
-2. **Settings → Build and Deployment → Root Directory**: enter `web`. Leave **Include files outside the root directory in the Build Step** on, because the pages are made from `library/`, `docs/` and `design/`, which lie beside `web/`.
-3. On the same page set **Node.js Version** to 24.x.
-4. Do not deploy yet. The app needs a change before it can find `library/` on Vercel (part 4).
+The project is `arche`. In **Settings → Build and Deployment**:
+
+1. **Root Directory**: `web`, with files outside it included in the build step.
+2. **Ignored Build Step**: only build production. Older branches have no `web/vercel.json` to say so.
 
 ## 2. Neon: the database and the accounts
 
@@ -56,7 +56,7 @@ This is billed to a Claude Console account, separately from a claude.ai plan.
 
 Tell the agent: "the three parts of `web/SETUP.md` are done", with the region and the address of the site. No values. The agent then has this to do, as the production ticket sets out:
 
-- **Deploying.** The root `vercel.json` turns automatic deployments off, and is no longer read once the Root Directory is `web`: decide in `web/vercel.json` which branches deploy. Give the server the files it reads at run time with `outputFileTracingIncludes` in `next.config.ts` (`library/` is about 135 MB and a function may hold 250 MB, so leave out what no page reads, or build an index instead). Set the functions' region beside the database.
+- **Deploying.** Done. When the database exists, set `regions` in `web/vercel.json` to the region beside it; it is Frankfurt now.
 - **Accounts.** `@neon/auth` (0.9.0 today, for Next 16 or later; `@neondatabase/auth` is the older name): `lib/auth/server.ts`, `lib/auth/client.ts`, `app/api/auth/[...path]/route.ts`, pages to sign in and out. Reading never needs an account.
 - **Keeping the work.** A table of papers by user and paper ID, with the time of the last change. `lib/study/store.ts` stays what the page talks to; the browser's copy remains, so that everything works offline, and is sent when there is a connection. On the first sign-in, what is in the browser is offered to the account, never dropped. A reader can take everything out and delete everything.
 - **Review.** `app/api/review/route.ts` with `@anthropic-ai/sdk`, `claude-opus-5-6`, an explicit effort, structured output in the shape of `lib/study/review.ts`, and server-side fallbacks. Only for someone signed in, with a number of reviews per day and a limit on size. Handle a refusal, a reply that was cut off and one that breaks the schema as "no review this time". The page keeps saying that a machine wrote it.

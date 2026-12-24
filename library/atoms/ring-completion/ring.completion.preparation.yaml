@@ -1,0 +1,22 @@
+id: ring.completion.preparation
+kind: statement
+cluster: ring-completion
+status: draft
+title: The preparation theorem of Weierstrass
+gist: Up to a unit, a power series with a finite order modulo the maximal ideal is a polynomial.
+body: |-
+  Let $R$ be a local ring that is complete with respect to its maximal ideal $\mathfrak m$, and let $f\in R[\![X]\!]$ have the finite order $n$ modulo $\mathfrak m$. A *distinguished polynomial* of degree $n$ is a polynomial $X^n+p_{n-1}X^{n-1}+\cdots+p_0$ with all $p_i\in\mathfrak m$.
+
+  (a) There are exactly one unit $u\in R[\![X]\!]$ and exactly one distinguished polynomial $P$ of degree $n$ with $f=uP$.
+
+  (b) The inclusion $R[X]\to R[\![X]\!]$ gives an isomorphism $R[X]/(P)\cong R[\![X]\!]/(f)$.
+
+  The condition on $f$ is needed. If all coefficients of $f$ are in $\mathfrak m$, then $f$ is not a unit times a distinguished polynomial.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.division
+  capability: read
+  reason: Know the order of a series modulo $\mathfrak m$.

@@ -1,0 +1,49 @@
+id: geo.infinity.space
+kind: definition
+cluster: geo-infinity
+status: draft
+title: Projective spaces
+gist: The points of a projective space are the lines through the zero of a vector space, that is, the vectors different
+  from 0 up to a factor.
+body: |-
+  *Points*
+
+  Let $W$ be a vector space over a field $K$. The *projective space* $\mathbb P(W)$ is the set of all subspaces of $W$ of dimension $1$. They are called its *points*. Each vector $w\ne0$ gives the point $Kw$, and $Kw=Kw'$ exactly if $w'=\lambda w$ with $\lambda\ne0$. If $W$ has the finite dimension $n+1$, one says that $\mathbb P(W)$ has the *dimension* $n$. So $\mathbb P(\{0\})$ is empty and has the dimension $-1$, and $\mathbb P(K)$ is one point.
+
+  *Homogeneous coordinates*
+
+  If $w_0,\ldots,w_n$ is a basis of $W$, the point $K(x_0w_0+\cdots+x_nw_n)$ is written $[x_0:\cdots:x_n]$. The numbers are not all $0$, and they are determined up to a common factor different from $0$. They are called the *homogeneous coordinates* of the point. For $W=K^{n+1}$ with the standard basis one writes $\mathbb P^n(K)$ for $\mathbb P(W)$.
+
+  *Flats*
+
+  For a subspace $U$ of $W$ the set $\mathbb P(U)$ consists of the points $Kw$ with $w\in U$. Such sets are called *flats* of $\mathbb P(W)$. The flat $\mathbb P(U)$ determines $U$, because $U$ is the union of its points and $\{0\}$. The empty set is also counted as a flat here, with $U=\{0\}$. Flats of dimension $1$ are called *lines*, those of dimension $2$ *planes*. If $U$ is the kernel of a linear map $W\to K$ that is not $0$, then $\mathbb P(U)$ is called a *hyperplane*. In finite dimension these are the flats of dimension $n-1$.
+
+  Through two different points $Kv$ and $Kw$ there is exactly one line, $\mathbb P(Kv+Kw)$. Its points are $Kv$ and the points $K(\lambda v+w)$ with $\lambda\in K$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The points are made from the subspaces of a vector space.
+- atom: lin.systems.rank
+  capability: read
+  reason: The dimension of a projective space is counted from that of the vector space.
+relations:
+- relation: generalises
+  target: geo.projective.plane
+  reason: For a space of dimension 3 one gets the projective plane over the field.
+- relation: generalises
+  target: grp.linear.projective-space-action
+  reason: There the vector space is $F^n$, and the group of matrices acts on the points.
+- relation: contrasts-with
+  target: geo.affine.space
+  reason: An affine space has a vector for every two points. In a projective space nothing can be subtracted.
+parts:
+- id: points
+  title: Points
+- id: homogeneous-coordinates
+  title: Homogeneous coordinates
+- id: flats
+  title: Flats

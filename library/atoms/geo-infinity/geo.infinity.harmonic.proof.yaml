@@ -1,0 +1,79 @@
+id: geo.infinity.harmonic.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: One relation between four vectors
+gist: Choose vectors for the four corners with the sum 0; then all other points can be read off as sums and differences.
+body: |-
+  *The idea*
+
+  A point is a vector up to a factor. The factors can be chosen so that the four vectors of the corners have the sum $0$.
+
+  *The argument*
+
+  *Step 1.* There are vectors $a,b,c,d$ with $A=Ka$, $B=Kb$, $C=Kc$, $D=Kd$ and $a+b+c+d=0$, and any three of them form a basis of $W$. Take any vectors for the four points. Since $\dim W=3$, there is a relation between them that is not trivial. No coefficient in it is $0$, since otherwise three of the points would lie on one line. Take the multiples that occur in the relation as the new vectors.
+
+  *Step 2.* We have $P=Kp$ and $Q=Kq$ with $p=a+b$ and $q=b+c$. The vector $p=-(c+d)$ is a combination of $a,b$ and also of $c,d$, and it is not $0$. The lines $AB$ and $CD$ are different, so $Kp$ is their only common point. In the same way $q=-(a+d)$ belongs to $BC$ and to $AD$. The vectors $p=a+b$ and $q=b+c$ are linearly independent, so $P\ne Q$.
+
+  *Step 3.* We have $R=K(p-q)$ and $S=K(p+q)$. The points of the line $PQ$ belong to the vectors $\alpha p+\beta q=\alpha a+(\alpha+\beta)b+\beta c$. Such a vector is a combination of $a$ and $c$ exactly if $\beta=-\alpha$. So $PQ$ and $AC$ have the only common point $K(p-q)$, with $p-q=a-c$. Next, $d=-(a+b+c)$, so a combination $\beta'b+\delta d$ is $-\delta a+(\beta'-\delta)b-\delta c$. It has the form $\alpha p+\beta q$ exactly if $\alpha=\beta=-\delta$. So $PQ$ and $BD$ have the only common point $K(p+q)$, with $p+q=b-d$. In particular $PQ$ is different from $AC$ and $BD$.
+
+  *Step 4.* Part (a) holds. The vectors $p$ and $-q$ belong to $P$ and $Q$, and their sum belongs to $R$. So $P,Q,R$ are different, and $p,-q$ are suitable for the definition of the cross ratio. Since $S=K(p+q)=K\bigl((-1)p+(-q)\bigr)$, the cross ratio is $-1$. Also $S\ne P$, because $q\ne0$ is not a multiple of $p$.
+
+  *Step 5.* Part (b) holds. By part (b) of [[geo.infinity.cross-ratio-kept]] $\frac{S-Q}{R-Q}=-1$. So $S-Q=-(R-Q)$, and $Q=\frac12R+\frac12S$. $\blacksquare$
+
+  *Remarks*
+
+  Four points $P,Q,R,S$ of a line with $\operatorname{cr}(P,Q,R,S)=-1$ are called *harmonic*. The point $S$ is determined by the other three. The figure constructs it with a ruler alone.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.harmonic
+requires:
+- atom: geo.infinity.cross-ratio
+  capability: apply
+  reason: Compute the cross ratio from two vectors.
+- atom: geo.infinity.dimension
+  capability: apply
+  reason: Two lines of a projective plane meet.
+- atom: geo.infinity.cross-ratio-kept
+  capability: apply
+  reason: With one point at infinity the cross ratio is a ratio on an affine line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are vectors $a,b,c,d$ with $A=Ka$, $B=Kb$, $C=Kc$, $D=Kd$ and $a+b+c+d=0$, and any three of them
+    form a basis of $W$.
+  title: Vectors with the sum 0
+- id: s2
+  output: We have $P=Kp$ and $Q=Kq$ with $p=a+b$ and $q=b+c$.
+  title: The points P and Q
+  after:
+  - s1
+- id: s3
+  output: We have $R=K(p-q)$ and $S=K(p+q)$.
+  title: The points R and S
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The cross ratio
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: One point at infinity
+  after:
+  - s4
+hypotheses:
+- hypothesis: No three of the four points lie on one line.
+  used_in:
+  - s1
+  - s2
+  - s3

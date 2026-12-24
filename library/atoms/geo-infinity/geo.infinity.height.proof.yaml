@@ -1,0 +1,68 @@
+id: geo.infinity.height.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Ask for the height of a vector
+gist: A line through 0 either contains exactly one vector of height 1 or lies in the vectors of height 0.
+body: |-
+  *The idea*
+
+  Call $t$ the *height* of the vector $(t,v)\in W$. The points of $X$ are the vectors of height $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $w=(t,v)\ne0$. If $t\ne0$, then $Kw$ contains exactly one vector of height $1$, namely $(1,t^{-1}v)=\iota(O+t^{-1}v)$. So $Kw=\hat P$ for exactly one $P$. If $t=0$, all vectors of $Kw$ have the height $0$, and $Kw=K(0,v)$ is in $H_\infty$.
+
+  *Step 2.* The points of $\hat F$ are as described in (b). Let $F=P+U$. The vectors of $K\iota(P)+(\{0\}\times U)$ have the form $(t,t(P-O)+u)$ with $t\in K$, $u\in U$. For $t=1$ this is $\iota(P+u)$. So the points of $\hat F$ that are not at infinity are the points $\hat Q$ with $Q\in F$. For $t=0$ it is $(0,u)$.
+
+  *Step 3.* The map $F\mapsto\hat F$ is a bijection onto the flats that are not contained in $H_\infty$. By Step 2 and Step 1 the flat $\hat F$ determines the set $F$. Let $\mathbb P(T)$ be a flat that is not contained in $H_\infty$. Then $T$ contains a vector of height $1$, say $\iota(P)$. Let $U=\{v\in V:(0,v)\in T\}$. This is a subspace. For $(t,v)\in T$ the vector $(t,v)-t\iota(P)$ is in $T$ and has the height $0$, so it is $(0,u)$ with $u\in U$. Hence $T=K\iota(P)+(\{0\}\times U)$, and $\mathbb P(T)=\hat F$ for $F=P+U$.
+
+  *Step 4.* Part (c) holds. Let $U$ and $U'$ be the directions of $F$ and $G$. By Step 2 the flat $\hat G$ contains all points at infinity of $\hat F$ exactly if $U\subseteq U'$. So the condition says that one direction contains the other. A line has exactly one point at infinity, and this is its direction.
+
+  *Step 5.* Part (d) holds. The map $T$ is linear, and $(t,v)\mapsto(t,v-t(O-O'))$ is its inverse. We have $T(1,P-O)=(1,(P-O)+(O-O'))=(1,P-O')$ and $T(0,v)=(0,v)$. $\blacksquare$
+
+  *Remarks*
+
+  By (d) the projective space with its hyperplane at infinity belongs to $X$, and not to the origin. From now on we call it the *projective completion* of $X$, and we write $P$ also for the point $\hat P$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.height
+requires:
+- atom: geo.infinity.space
+  capability: apply
+  reason: Points and flats are described by vectors and subspaces.
+- atom: geo.affine.flat
+  capability: apply
+  reason: Compare the directions of flats of the affine space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Points
+- id: s2
+  output: The points of $\hat F$ are as described in (b).
+  title: Flats of the affine space
+  after:
+  - s1
+- id: s3
+  output: The map $F\mapsto\hat F$ is a bijection onto the flats that are not contained in $H_\infty$.
+  title: Every other flat comes from the affine space
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Parallel flats
+  after:
+  - s2
+- id: s5
+  output: Part (d) holds.
+  title: Another origin

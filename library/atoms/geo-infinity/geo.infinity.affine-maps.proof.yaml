@@ -1,0 +1,62 @@
+id: geo.infinity.affine-maps.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Matrices with one row 1, 0, ..., 0
+gist: A linear map that keeps the height 0 can be divided by a number so that it keeps every height, and then it
+  is an affine map at the height 1.
+body: |-
+  *The idea*
+
+  Choose origins $O\in X$ and $O'\in Y$. Then $\overline X=\mathbb P(K\times V)$ and $\overline Y=\mathbb P(K\times V')$, and a point $O+v$ is the point $K(1,v)$.
+
+  *The argument*
+
+  *Step 1.* Every bijective affine map $f$ has an extension as in (a). Let $f(O)=O'+c$, so $f(O+v)=O'+c+L(v)$. The map $A(t,v)=(t,tc+L(v))$ is linear. It is bijective, because $L$ is bijective: the inverse sends $(t,v')$ to $(t,L^{-1}(v'-tc))$. We have $A(1,v)=(1,c+L(v))$ and $A(0,v)=(0,L(v))$. So $\mathbb P(A)$ agrees with $f$ on $X$ and sends $K(0,v)$ to $K(0,L(v))$.
+
+  *Step 2.* There is only one extension. Let $\mathbb P(A)$ and $\mathbb P(B)$ agree on $X$, and let $C=B^{-1}A$. Then $C(1,v)=\lambda_v(1,v)$ for every $v\in V$, with $\lambda_v\in K$ different from $0$. We show $\lambda_v=\lambda_0$ for every $v\ne0$. If $K$ has only two elements, both are $1$. Otherwise choose $\mu\in K$ different from $0$ and $1$. From $(1,\mu v)=(1-\mu)(1,0)+\mu(1,v)$ we get
+  $$C(1,\mu v)=\bigl((1-\mu)\lambda_0+\mu\lambda_v,\ \mu\lambda_vv\bigr).$$
+  This is a multiple of $(1,\mu v)$, so $(1-\mu)\lambda_0+\mu\lambda_v=\lambda_v$, and $(1-\mu)(\lambda_0-\lambda_v)=0$. So $\lambda_v=\lambda_0$. The vectors $(1,v)$ generate $K\times V$. Therefore $C$ is the multiplication by $\lambda_0$, and $\mathbb P(A)=\mathbb P(B)$.
+
+  *Step 3.* Part (b) holds. Let $g=\mathbb P(A)$. By assumption $A$ maps $\{0\}\times V$ onto $\{0\}\times V'$, so $A(0,v)=(0,L(v))$ with a linear bijection $L:V\to V'$. The vector $A(1,0)=(s,c)$ is not in $\{0\}\times V'$, because $A$ is injective and the whole of $\{0\}\times V'$ is already reached from $\{0\}\times V$. So $s\ne0$. The map $s^{-1}A$ gives the same projective map. So we may assume $s=1$. Then $A(1,v)=(1,c+L(v))$, and $g$ sends $O+v$ to $O'+c+L(v)$. This is a bijective affine map $f$, and $g=\overline f$ by Step 2. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.affine-maps
+requires:
+- atom: geo.infinity.height
+  capability: apply
+  reason: Points of the affine space are vectors of height 1.
+- atom: geo.infinity.map
+  capability: apply
+  reason: A projective map is given by a linear bijection.
+- atom: geo.affine.map
+  capability: apply
+  reason: Recognise an affine map from its equation at one point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every bijective affine map $f$ has an extension as in (a).
+  title: An affine map has an extension
+- id: s2
+  output: There is only one extension.
+  title: There is only one extension
+- id: s3
+  output: Part (b) holds.
+  title: A map that keeps infinity is affine
+hypotheses:
+- hypothesis: $f$ is bijective.
+  used_in:
+  - s1
+- hypothesis: The dimension is at least $1$.
+  used_in:
+  - s2
+  note: Otherwise there are no points at infinity, and the statement is trivial.
+- hypothesis: $g$ keeps the points at infinity.
+  used_in:
+  - s3

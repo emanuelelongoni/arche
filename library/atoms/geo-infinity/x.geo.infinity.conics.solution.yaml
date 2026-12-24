@@ -1,0 +1,61 @@
+id: x.geo.infinity.conics.solution
+kind: solution
+cluster: geo-infinity
+status: draft
+title: One curve and three lines
+gist: A difference of two squares is a product, and this changes the equation of the circle into the other two.
+body: |-
+  *The answer*
+
+  (a) $C$ is the circle $x^2+y^2=1$, $P$ the parabola $y=x^2$ and $H$ the hyperbola $xy=1$. They have none, one and two points at infinity.
+
+  (b) $[x:y:z]\mapsto[z-y:z+y:x]$ sends $C$ onto $H$, and $[x:y:z]\mapsto[x:z+y:z-y]$ sends $C$ onto $P$. In the first case $(0,1)$ and $(0,-1)$ go to infinity, in the second only $(0,1)$.
+
+  (c) No.
+
+  *The argument*
+
+  *Step 1.* Put $z=1$ to get the curves in $\mathbb R^2$. Put $z=0$ to get the points at infinity. For $C$ this gives $x^2+y^2=0$, so $x=y=0$, which is not a point. For $P$ it gives $x=0$, so the only point is $[0:1:0]$. For $H$ it gives $xy=0$, so there are the two points $[1:0:0]$ and $[0:1:0]$.
+
+  *Step 2.* The linear map $(x,y,z)\mapsto(X,Y,Z)=(z-y,z+y,x)$ is invertible, since $x=Z$, $z=\frac12(X+Y)$ and $y=\frac12(Y-X)$. We have $XY-Z^2=z^2-y^2-x^2$. So a point lies on $C$ exactly if its image lies on $H$. The image is at infinity if $x=0$, and on the circle this holds for $(0,1)$ and $(0,-1)$. For the second map $(X,Y,Z)=(x,z+y,z-y)$, and $YZ-X^2=z^2-y^2-x^2$. The image is at infinity if $y=z$, and then $x=0$. This is the point $(0,1)$.
+
+  *Step 3.* By [[geo.infinity.affine-maps]] the extension of a bijective affine map sends points at infinity to points at infinity, and the others to others. So a curve and its image have the same number of points at infinity. By Step 1 these numbers are different for the three curves. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.infinity.conics
+requires:
+- atom: geo.infinity.map
+  capability: apply
+  reason: A projective map is given by an invertible matrix.
+- atom: geo.infinity.affine-maps
+  capability: apply
+  reason: The extension of an affine map keeps the line at infinity.
+relations:
+- relation: illuminates
+  target: geo.projective.conic-parametrised
+  reason: There a conic with a point is matched with a line. Here three conics are matched with each other.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Put $z=1$ to get the curves in $\mathbb R^2$.
+  title: Points at infinity
+- id: s2
+  output: The linear map $(x,y,z)\mapsto(X,Y,Z)=(z-y,z+y,x)$ is invertible, since $x=Z$, $z=\frac12(X+Y)$ and $y=\frac12(Y-X)$.
+  title: The two maps
+- id: s3
+  output: By [[geo.infinity.affine-maps]] the extension of a bijective affine map sends points at infinity to points
+    at infinity, and the others to others.
+  title: Affine maps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is the field of real numbers.
+  used_in:
+  - s1
+  note: Over the complex numbers the circle has two points at infinity.

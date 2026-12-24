@@ -1,0 +1,94 @@
+id: geo.infinity.lines.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Remove a hyperplane
+gist: Outside a hyperplane the map is a map of affine spaces that keeps lines, and the theorem is known there.
+body: |-
+  *The idea*
+
+  Choose a hyperplane as the hyperplane at infinity. What remains is an affine space, and $f$ sends its lines to lines.
+
+  *The argument*
+
+  If $p$ and $q$ are different points, the image of the line through $p$ and $q$ is the line through $f(p)$ and $f(q)$. So the inverse of $f$ also sends lines to lines.
+
+  *Step 1.* Part (a) holds if $K$ has only two elements. A line of $\mathbb P(W)$ then has three points, so the lines of $\mathbb P(W')$ have three points and $K'$ has two elements. A point is the same as a vector different from $0$. Let $g(0)=0$ and let $g(w)$ be the vector of the point $f(Kw)$. For different $v,w\ne0$ the third point of the line through $v$ and $w$ is $v+w$. Its image is the third point of the line through $g(v)$ and $g(w)$, so $g(v+w)=g(v)+g(w)$. If $v=w$ or if one of them is $0$, this is clear. Take the only map $\sigma$ with $\sigma(0)=0$, $\sigma(1)=1$.
+
+  From now on let $K$ have more than two elements. Let $U$ be the kernel of a linear map $W\to K$ that is not $0$.
+
+  *Step 2.* The image $f(\mathbb P(U))$ is a hyperplane $\mathbb P(U')$. Let $U'$ be the set of all vectors in the points of $f(\mathbb P(U))$, together with $0$. With two different points the set $f(\mathbb P(U))$ contains the line through them. So $U'$ is a subspace, and $f(\mathbb P(U))=\mathbb P(U')$. It is not all of $\mathbb P(W')$. Every line of $\mathbb P(W)$ meets $\mathbb P(U)$, because a linear map to $K$ has a zero different from $0$ on each subspace of dimension $2$. So every line of $\mathbb P(W')$ meets $\mathbb P(U')$. Let $w'\in W'$ be outside $U'$. For every vector $x\in W'$ that is not a multiple of $w'$ the line through $K'w'$ and $K'x$ has a point in $\mathbb P(U')$. So $x$ is in $K'w'+U'$. Hence $W'=K'w'\oplus U'$, and $U'$ is the kernel of a linear map to $K'$.
+
+  *Step 3.* Choose $w\in W$ outside $U$ and $w'$ with $f(Kw)=K'w'$. Then $w'\notin U'$. The sets $X=w+U$ and $X'=w'+U'$ are affine spaces with the directions $U$ and $U'$. By [[geo.infinity.height]] the points of $\mathbb P(W)$ outside $\mathbb P(U)$ correspond to the elements of $X$, and in the same way for $X'$. So $f$ gives a bijection $h:X\to X'$ with $h(w)=w'$. The lines of $X$ are the lines of $\mathbb P(W)$ that are not contained in $\mathbb P(U)$, without their point in $\mathbb P(U)$. So $h$ sends lines to lines. Since $\dim U\ge2$, [[geo.affine.lines]] gives an isomorphism $\sigma:K\to K'$ and an additive map $g_0:U\to U'$ with $g_0(\lambda u)=\sigma(\lambda)g_0(u)$ and
+  $$f(K(w+u))=K'(w'+g_0(u))\qquad\text{for all }u\in U.$$
+  Since $h$ is a bijection, $g_0$ is a bijection.
+
+  *Step 4.* Define $g(tw+u)=\sigma(t)w'+g_0(u)$ for $t\in K$, $u\in U$. This is a bijection $W\to W'$ with the first two properties in (a). For $t\ne0$ we have $g(tw+u)=\sigma(t)\bigl(w'+g_0(t^{-1}u)\bigr)$. So $K'g(tw+u)=f(K(w+t^{-1}u))=f(K(tw+u))$.
+
+  *Step 5.* Let $u\in U$, $u\ne0$. The point $Ku$ is the common point of $\mathbb P(U)$ and the line through $Kw$ and $K(w+u)$. So $f(Ku)$ is the common point of $\mathbb P(U')$ and the line through $K'w'$ and $K'(w'+g_0(u))$. This is $K'g_0(u)=K'g(u)$. This completes the proof of (a).
+
+  *Step 6.* Part (b) holds. In this case $\sigma$ is the identity, so $g$ is a linear bijection and $f=\mathbb P(g)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.lines
+requires:
+- atom: geo.affine.lines
+  capability: apply
+  reason: It describes the map outside a hyperplane if the field has more than two elements.
+- atom: geo.infinity.height
+  capability: apply
+  reason: The points outside a hyperplane form an affine space.
+- atom: geo.infinity.dimension
+  capability: apply
+  reason: A line and a hyperplane always meet.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds if $K$ has only two elements.
+  title: Two elements
+- id: s2
+  output: The image $f(\mathbb P(U))$ is a hyperplane $\mathbb P(U')$.
+  title: The image of a hyperplane is a hyperplane
+- id: s3
+  output: Choose $w\in W$ outside $U$ and $w'$ with $f(Kw)=K'w'$.
+  title: The affine part
+  after:
+  - s2
+- id: s4
+  output: Define $g(tw+u)=\sigma(t)w'+g_0(u)$ for $t\in K$, $u\in U$.
+  title: One map for all vectors
+  after:
+  - s3
+- id: s5
+  output: Let $u\in U$, $u\ne0$.
+  title: Points in the hyperplane
+  after:
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: Fields without other automorphisms
+  after:
+  - s1
+  - s5
+hypotheses:
+- hypothesis: $\dim W\ge3$.
+  used_in:
+  - s3
+  note: On a projective line the condition says nothing.
+- hypothesis: $f$ is a bijection.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The image of every line is a line.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5

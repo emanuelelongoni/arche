@@ -1,0 +1,62 @@
+id: geo.infinity.projection.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Subtract a multiple of the eye
+gist: Two vectors lie on one ray from the eye if they differ by a multiple of the eye's vector, and removing this
+  multiple is a linear operation.
+body: |-
+  *The idea*
+
+  Let $z=Ke$. The points on the line through $z$ and $Ku$ are $z$ and the points $K(u+\lambda e)$. We look for the $\lambda$ for which $u+\lambda e$ lies in $U'$.
+
+  *The argument*
+
+  *Step 1.* For every $u\in U$ there is exactly one $\pi(u)\in U'$ with $\pi(u)-u\in Ke$, and $\pi:U\to U'$ is a linear bijection. Let $h:W\to K$ be linear with the kernel $U'$. As $z\notin\mathbb P(U')$, we have $h(e)\ne0$. The vector $u+\lambda e$ is in $U'$ exactly for $\lambda=-\frac{h(u)}{h(e)}$. So $\pi(u)=u-\frac{h(u)}{h(e)}e$, and this is linear in $u$. In the same way there is for each $u'\in U'$ exactly one vector of $U$ that differs from $u'$ by a multiple of $e$. So $\pi$ is a bijection.
+
+  *Step 2.* The point $p'$ exists and is unique, and $p'=\mathbb P(\pi)(p)$. Let $p=Ku$ with $u\in U$. The points on the line through $z$ and $p$ are $z$, which is not in $\mathbb P(U')$, and the points $K(u+\lambda e)$. Exactly one of these is in $\mathbb P(U')$, namely $K\pi(u)$. Here $\pi(u)\ne0$, because $\pi$ is injective.
+
+  *Step 3.* If $u\in U\cap U'$, then $\pi(u)=u$. So common points are fixed.
+
+  *Step 4.* Let the hyperplanes be the completions of hyperplanes $E,E'$ of an affine space $X$, and let $z$ be a point at infinity. If $p$ is a point at infinity, the line through $z$ and $p$ lies in the hyperplane at infinity, so $p'$ is at infinity, too. The same holds for the inverse map, which is the central projection from $z$ in the other direction. So the map sends the points at infinity of $E$ onto those of $E'$. By part (b) of [[geo.infinity.affine-maps]] it is affine on $E$. If $E$ has dimension $0$, this is trivial. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.projection
+requires:
+- atom: geo.infinity.map
+  capability: apply
+  reason: Recognise a projective map from a linear bijection.
+- atom: geo.infinity.affine-maps
+  capability: apply
+  reason: A projective map that keeps infinity is affine.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $u\in U$ there is exactly one $\pi(u)\in U'$ with $\pi(u)-u\in Ke$, and $\pi:U\to U'$ is a linear
+    bijection.
+  title: The linear map
+- id: s2
+  output: The point $p'$ exists and is unique, and $p'=\mathbb P(\pi)(p)$.
+  title: It describes the picture
+  after:
+  - s1
+- id: s3
+  output: If $u\in U\cap U'$, then $\pi(u)=u$.
+  title: Common points
+- id: s4
+  output: Let the hyperplanes be the completions of hyperplanes $E,E'$ of an affine space $X$, and let $z$ be a
+    point at infinity.
+  title: Parallel rays
+  after:
+  - s2
+hypotheses:
+- hypothesis: $z$ does not lie on $\mathbb P(U)$ or $\mathbb P(U')$.
+  used_in:
+  - s1
+  - s2

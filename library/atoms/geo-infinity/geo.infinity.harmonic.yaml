@@ -1,0 +1,27 @@
+id: geo.infinity.harmonic
+kind: statement
+cluster: geo-infinity
+status: draft
+title: The fourth point from a quadrilateral
+gist: Four points of a plane and the lines between them mark four points on a line whose cross ratio is always -1,
+  whatever the figure looks like.
+body: |-
+  Let $A,B,C,D$ be four points of a projective plane $\mathbb P(W)$ over a field $K$ of which no three lie on one line. Let $P$ be the common point of the lines $AB$ and $CD$, and $Q$ that of $AD$ and $BC$. Then $P\ne Q$, and the line $PQ$ is different from $AC$ and from $BD$. Let $R$ be the common point of $PQ$ and $AC$, and $S$ that of $PQ$ and $BD$.
+
+  (a) The points $P,Q,R$ are different, $S\ne P$, and
+  $$\operatorname{cr}(P,Q,R,S)=-1.$$
+
+  (b) Suppose that $1+1\ne0$ in $K$, and that the plane is the completion of an affine plane in which $P$ is at infinity and $Q,R,S$ are not. So $AB$ and $CD$ are parallel. Then $Q$ is the midpoint of $R$ and $S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.cross-ratio
+  capability: read
+  reason: The four points on the line have a cross ratio.
+relations:
+- relation: illuminates
+  target: geo.projective.quadrilateral
+  reason: If 1+1=0, the numbers 1 and -1 are equal, two of the four points coincide, and the three diagonal points
+    lie on one line.

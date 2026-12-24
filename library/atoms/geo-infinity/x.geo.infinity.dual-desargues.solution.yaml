@@ -1,0 +1,52 @@
+id: x.geo.infinity.dual-desargues.solution
+kind: solution
+cluster: geo-infinity
+status: draft
+title: Read lines as points
+gist: Name the sides of the triangles by the opposite corners, and let the theorem speak about the sides.
+body: |-
+  *The answer*
+
+  (a) The common point of $a$ and $b$ and the common point of $a'$ and $b'$ lie on exactly one line, and the same holds for $b,c$ and $b',c'$, and for $c,a$ and $c',a'$. These three lines have a common point.
+
+  (b) Apply (a) to the sides.
+
+  *The argument*
+
+  *Step 1.* By [[geo.infinity.duality]] the lines of the plane are the points of a projective plane over the same field, and a line of that plane consists of all lines through one point. In that plane $o$ is a point, and there are three different lines through it. The first contains the points $a,a'$, the second $b,b'$ and the third $c,c'$. So the conditions of [[geo.infinity.desargues]] hold. The "line through $a$ and $b$" is there the common point of $a$ and $b$. The "common point of the lines $ab$ and $a'b'$" is the line through these two points. The three "points on one line" are three lines through one point. This is the statement in (a).
+
+  *Step 2.* Let $a$ be the line $BC$, $b$ the line $CA$ and $c$ the line $AB$, and in the same way $a',b',c'$. Let $o$ be the line that contains the three common points. By assumption $a\ne a'$, and $o$ is different from both, and the same holds for the other two pairs. So (a) applies. The common point of $a$ and $b$ is $C$, since the lines $BC$ and $CA$ are different, and that of $a'$ and $b'$ is $C'$. By (a) there is exactly one line through these two points, so they are different and the line is $CC'$. In the same way one gets $AA'$ and $BB'$. By (a) they have a common point. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.infinity.dual-desargues
+requires:
+- atom: geo.infinity.duality
+  capability: apply
+  reason: A theorem on all projective planes over the field also holds with points and lines exchanged.
+- atom: geo.infinity.desargues
+  capability: apply
+  reason: It is used in the dual plane.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[geo.infinity.duality]] the lines of the plane are the points of a projective plane over the same
+    field, and a line of that plane consists of all lines through one point.
+  title: The dual statement
+- id: s2
+  output: Let $a$ be the line $BC$, $b$ the line $CA$ and $c$ the line $AB$, and in the same way $a',b',c'$.
+  title: The sides of the triangles
+  after:
+  - s1
+hypotheses:
+- hypothesis: The three common points are different.
+  used_in:
+  - s2
+- hypothesis: Corresponding sides are different, and the line through the common points is not a side.
+  used_in:
+  - s2

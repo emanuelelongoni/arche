@@ -1,0 +1,36 @@
+id: geo.infinity.false-midpoint.witness
+kind: witness
+cluster: geo-infinity
+status: draft
+title: The more distant half looks shorter
+gist: Two halves of equal length on a road have pictures of different length, because one of them is farther away.
+body: |-
+  In the plane $\mathbb R^2$ let $Z=(0,1)$, let $\ell$ be the line $y=0$ and $\ell'$ the line $y=x$. The point $Z$ lies on neither of them. The points on the line from $Z$ to $(t,0)$ are $(st,1-s)$. For $t\ge0$ this point is on $\ell'$ if $s=\frac1{1+t}$. So
+  $$(t,0)\ \mapsto\ \Bigl(\frac t{1+t},\frac t{1+t}\Bigr).$$
+  The points $A=(0,0)$, $M=(1,0)$ and $B=(2,0)$ go to the points of $\ell'$ with the first coordinates $0$, $\frac12$ and $\frac23$. The midpoint of $A'$ and $B'$ has the first coordinate $\frac13$, and not $\frac12$.
+
+  *Where the argument breaks*
+
+  If $\ell'$ were parallel to $\ell$, the map would be the restriction of a homothety with the centre $Z$, and it would keep midpoints. Here the point at infinity of $\ell$ goes to the point $(1,1)$ of $\ell'$, which is at a finite place.
+
+  *What is true*
+
+  Central projection keeps the cross ratio of four points [[geo.infinity.cross-ratio-kept]]. The midpoint is described by a cross ratio with three other points: $A$, $B$ and the point at infinity of $\ell$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.infinity.false-midpoint
+requires:
+- atom: geo.infinity.projection
+  capability: apply
+  reason: Compute the picture of a point.
+relations:
+- relation: contrasts-with
+  target: geo.affine.ratio
+  reason: Affine maps keep ratios on a line. Central projections do not.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,63 @@
+id: geo.infinity.desargues.proof
+kind: proof
+cluster: geo-infinity
+status: draft
+title: Write the centre in three ways
+gist: The vector of the centre is a sum of the vectors of each pair of corners, and the differences of the corners
+  then add up to 0.
+body: |-
+  *The idea*
+
+  A vector is determined by its point only up to a factor. Use this freedom to make one vector of $O$ the sum of the vectors for $A$ and $A'$, for $B$ and $B'$, and for $C$ and $C'$.
+
+  *The argument*
+
+  *Step 1.* Let $O=Ko$. There are vectors with $A=Ka$, $A'=Ka'$, $B=Kb$, $B'=Kb'$, $C=Kc$, $C'=Kc'$ and
+  $$o=a+a'=b+b'=c+c'.$$
+  The point $O$ lies on the line through $A$ and $A'$. So $o$ is a combination of any two vectors for $A$ and $A'$. Neither coefficient is $0$, because $O\ne A'$ and $O\ne A$. Take the two terms as $a$ and $a'$. Do the same for the other two lines.
+
+  *Step 2.* We have $R=K(a-b)$, $P=K(b-c)$ and $Q=K(c-a)$. From $a+a'=b+b'$ we get $a-b=b'-a'$. This vector is not $0$, because $A\ne B$: the lines $OA$ and $OB$ are different and have only the point $O$ in common. So $K(a-b)$ is a common point of $AB$ and $A'B'$. These lines are different. If they were equal, this line would contain $A$ and $A'$, so it would be the line $OA$, and it would also be the line $OB$. Two different lines have at most one common point. The other two cases are the same.
+
+  *Step 3.* The three points lie on one line, because $(a-b)+(b-c)+(c-a)=0$. So $c-a$ is a combination of $a-b$ and $b-c$. $\blacksquare$
+
+  *Remarks*
+
+  The triangles may lie in one plane or in two different planes. The proof does not notice the difference. The points $A,B,C$ may even lie on one line.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.infinity.desargues
+requires:
+- atom: geo.infinity.space
+  capability: apply
+  reason: Choose suitable vectors for the points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $O=Ko$.
+  title: Vectors for the points
+- id: s2
+  output: We have $R=K(a-b)$, $P=K(b-c)$ and $Q=K(c-a)$.
+  title: The common points of the sides
+  after:
+  - s1
+- id: s3
+  output: The three points lie on one line, because $(a-b)+(b-c)+(c-a)=0$.
+  title: They lie on one line
+  after:
+  - s2
+hypotheses:
+- hypothesis: The three lines through $O$ are different.
+  used_in:
+  - s2
+- hypothesis: On each line the three points are different.
+  used_in:
+  - s1
+  - s2

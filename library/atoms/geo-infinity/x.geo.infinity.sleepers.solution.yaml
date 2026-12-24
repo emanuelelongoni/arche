@@ -1,0 +1,50 @@
+id: x.geo.infinity.sleepers.solution
+kind: solution
+cluster: geo-infinity
+status: draft
+title: Three pictures determine all others
+gist: The number of a sleeper is its cross ratio with the point at infinity and the first two sleepers, and the
+  photograph keeps this number.
+body: |-
+  *The answer*
+
+  (a) At $18$ millimetres. (b) At $30$ millimetres.
+
+  *The argument*
+
+  *Step 1.* Let $h$ be the place on the photograph of the point at infinity of the rail. The rail with its point at infinity is mapped to the line in the picture by a projective map. Number the sleepers $0,1,2,\ldots$. By part (b) of [[geo.infinity.cross-ratio-kept]] the point at infinity and the sleepers $0,1,k$ have the cross ratio $k$. If $h$ is not at infinity and $x_k$ is the place of the sleeper $k$, part (c) says
+  $$k=\frac{x_k-0}{10-0}\cdot\frac{10-h}{x_k-h}.$$
+  For $k=2$ we have $x_2=15$, so $20(15-h)=15(10-h)$ and $h=30$. If $h$ were at infinity, the photograph would keep ratios, and $x_2$ would be $20$. So $h=30$.
+
+  *Step 2.* With $h=30$ the equation becomes $k(x_k-30)=-2x_k$, so $x_k=\frac{30k}{k+2}$. This gives $x_1=10$, $x_2=15$ and $x_3=18$. The numbers $x_k$ grow with $k$ and approach $30$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.infinity.sleepers
+requires:
+- atom: geo.infinity.cross-ratio-kept
+  capability: apply
+  reason: The photograph keeps cross ratios, and with the point at infinity a cross ratio is a ratio.
+- atom: geo.infinity.projection
+  capability: apply
+  reason: A photograph is a central projection.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $h$ be the place on the photograph of the point at infinity of the rail.
+  title: The horizon
+- id: s2
+  output: With $h=30$ the equation becomes $k(x_k-30)=-2x_k$, so $x_k=\frac{30k}{k+2}$.
+  title: The other sleepers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sleepers have equal distances.
+  used_in:
+  - s1
+  - s2

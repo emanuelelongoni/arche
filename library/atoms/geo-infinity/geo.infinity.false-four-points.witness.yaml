@@ -1,0 +1,33 @@
+id: geo.infinity.false-four-points.witness
+kind: witness
+cluster: geo-infinity
+status: draft
+title: A square and a kite
+gist: An affine map sends a parallelogram to a parallelogram, and most quadrilaterals are not parallelograms.
+body: |-
+  In $\mathbb R^2$ let $A,B,C,D$ be $(0,0),(1,0),(0,1),(1,1)$ and $A',B',C',D'$ be $(0,0),(1,0),(0,1),(2,2)$. No three points of either list lie on one line. We have $D=B+C-A$. This is an average with the weights $1$, $1$ and $-1$, so an affine map $f$ with $f(A)=A'$, $f(B)=B'$, $f(C)=C'$ has $f(D)=B'+C'-A'=(1,1)$, by [[geo.affine.map-averages]]. This is not $D'$.
+
+  *What is true*
+
+  There is exactly one projective map of the completed planes that sends the first four points to the second four, by [[grp.linear.projective-frames]]. In the example it is
+  $$(x,y)\mapsto\Bigl(\frac{2x}{3-x-y},\ \frac{2y}{3-x-y}\Bigr).$$
+  It sends the line $x+y=3$ to infinity.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.infinity.false-four-points
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: The fourth corner of a parallelogram is an average of the other three.
+relations:
+- relation: contrasts-with
+  target: geo.affine.determined
+  reason: The images of three points already determine the map.
+- relation: contrasts-with
+  target: grp.linear.projective-frames
+  reason: For projective maps four points can be moved freely.
+parts:
+- id: what-is-true
+  title: What is true

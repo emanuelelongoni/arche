@@ -133,7 +133,7 @@ This is what you guessed before the proofs. Would you still say so?
 :::
 
 :::pause yes
-Could some other set do as well? Let $S$ be a subset of a group that contains $e$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
+Could some other set do as well? Let $G$ be a group and $e \in S \subseteq G$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
 +++
 It must. Let $s \in S$. The translate $s^{-1}S$ contains $s^{-1}s = e$, and so does $S$. They overlap, so they are the same set: $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s$ and $t$ in $S$, which is enough for a subgroup.
 
@@ -265,11 +265,11 @@ The group $A_4$, of the even permutations of four things, has order $12$. Suppos
 
 Take an element $g$ outside $H$. The other coset is $gH$. Where is $g^2H$? It is not $gH$, for that would put $g^{-1}g^2 = g$ into $H$. So it is $H$, and $g^2$ lies in $H$. If $g$ lies in $H$ to begin with, so does $g^2$. We see that $H$ contains the square of every element.
 
-Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But there are eight of them, and $H$ has room for six elements.
-
 :::note
 ![room]
 :::
+
+Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But there are eight of them, and $H$ has room for six elements.
 
 :::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
 The group $A_4$ has order $12$ and no subgroup of order $6$.

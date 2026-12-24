@@ -167,6 +167,8 @@ test("a whiteboard thrown away goes everywhere, and deleting everything empties 
   await pad.goto("/account");
   await pad.getByRole("button", { name: "Delete everything I have written" }).click();
   await pad.getByRole("button", { name: "Delete all of it for good" }).click();
+  // The page loads itself again once the account is empty. Leaving before that would cross with it.
+  await expect(pad.getByRole("button", { name: "Delete all of it for good" })).toHaveCount(0);
   await expect(async () => {
     await look(mac);
     await expect(mac.locator(".boards__face")).toHaveCount(0, { timeout: 500 });
@@ -218,6 +220,8 @@ test("answers to exercises are the same on every device, and leave with their re
   await pad.goto("/account");
   await pad.getByRole("button", { name: "Delete everything I have written" }).click();
   await pad.getByRole("button", { name: "Delete all of it for good" }).click();
+  // The page loads itself again once the account is empty. Leaving before that would cross with it.
+  await expect(pad.getByRole("button", { name: "Delete all of it for good" })).toHaveCount(0);
   await expect(pad.getByRole("button", { name: "Delete everything I have written" })).toBeVisible();
   await settled(mac);
   await mac.goto(READING);

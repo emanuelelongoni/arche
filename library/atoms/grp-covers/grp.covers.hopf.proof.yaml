@@ -53,10 +53,13 @@ steps:
     to $G$.
   title: Two presentations
 - id: s2
-  output: Let $A=C_2/\partial_3C_3$, and let $c(g,h)\in A$ be the class of $[g|h]$.
+  output: With $A=C_2/\partial_3C_3$ and the class $c(g,h)\in A$ of $[g|h]$ the set $E=A\times G$ with the product
+    $(a,g)(b,h)=(a+b+c(g,h),gh)$ is a group, $a\mapsto(a-c(1,1),1)$ is an injective homomorphism from $A$ to the
+    centre of $E$, and $(a,g)\mapsto g$ is a surjective homomorphism with the image of $A$ as kernel.
   title: An extension built from chains
 - id: s3
-  output: Let $F$ be the free group with one generator $x_g$ for each $g\in G$, let $\pi(x_g)=g$, and let $R=\ker\pi$.
+  output: For the free group $F$ with one generator $x_g$ for each $g\in G$, the map $\pi(x_g)=g$ and $R=\ker\pi$
+    there is an isomorphism $\theta:A\to R/[F,R]$ that sends $c(g,h)$ to the class of $x_gx_hx_{gh}^{-1}$.
   title: The two extensions agree
   after:
   - s2

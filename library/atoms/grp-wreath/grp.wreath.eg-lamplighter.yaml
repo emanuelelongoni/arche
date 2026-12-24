@@ -10,7 +10,7 @@ body: |-
   $$(f,m)(g,n)=(f+g(\cdot-m),\,m+n),$$
   where the values are added modulo $2$.
 
-  *The picture.* At each integer stands a lamp. The pair $(f,n)$ is a state: the lamps with $f(x)=1$ are lit, and a lamplighter stands at $n$. Let $t=(0,1)$ and let $a$ be the pair of the function that is $1$ only at $0$, and of the number $0$. Multiplication from the right by $t$ moves the lamplighter one step to the right. Multiplication from the right by $a$ changes the lamp where the lamplighter stands. Every state can be reached from the dark street with the lamplighter at $0$. So $a$ and $t$ generate $L$.
+  *The picture.* At each integer stands a lamp. The pair $(f,n)$ is a state: the lamps with $f(x)=1$ are lit, and a lamplighter stands at $n$. Let $t=(0,1)$ and let $a$ be the pair of the function that is $1$ only at $0$, and of the number $0$. Multiplication from the right by $t$ moves the lamplighter one step to the right. Multiplication from the right by $a$ changes the lamp where the lamplighter stands. Every state can be reached by these moves and their inverses from the dark street with the lamplighter at $0$. So $a$ and $t$ generate $L$.
 
   *A presentation.* The element $t^kat^{-k}$ is the pair of the function that is $1$ only at $k$, and of $0$. These elements commute. The proof of [[grp.wreath.baumslag]] gives
   $$L=\langle a,t\mid a^2=1,\ [t^kat^{-k},a]=1\ (k\ge1)\rangle.$$
@@ -18,7 +18,7 @@ body: |-
 
   *Two more facts.* All lamp states with the lamplighter at $0$ form an abelian normal subgroup in which every element except the identity has the order $2$, and its quotient is $\mathbb Z$. So $L$ is solvable. This subgroup is not finitely generated, because finitely many elements of it reach only finitely many lamps. So a subgroup of a finitely generated solvable group need not be finitely generated.
 
-  The number of elements that are products of at most $3n$ factors from $\{a,t\}$ is at least $2^n$: walk from $0$ to $n-1$ and switch any choice of the $n$ lamps on the way, which takes at most $2n-1$ steps. So the growth is exponential.
+  Let $n\ge1$. The number of elements that are products of at most $3n$ factors from $\{a,t\}$ is at least $2^n$: walk from $0$ to $n-1$ and switch any choice of the $n$ lamps on the way, which takes at most $2n-1$ steps. So the growth is exponential.
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
   original: true

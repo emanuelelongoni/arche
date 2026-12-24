@@ -11,7 +11,7 @@ body: |-
 
   If $p^nA=0$ for some $n$ and $A$ is countable, then $f_k(A)=0$ for $k\ge n$ and for infinite ordinals. The direct sum of $f_k(A)$ cyclic groups of order $p^{k+1}$ for $k<n$ has the same invariants, and it is countable because the numbers $f_k(A)$ are countable. So $A$ is a direct sum of cyclic groups.
 
-  If $A$ and $B$ are countable abelian $p$-groups that need not be reduced, they are isomorphic exactly if their reduced parts have the same Ulm invariants and their divisible parts have the same number of summands $\mathbb Z(p^\infty)$, by [[grp.abelian.divisible-and-reduced-parts]].
+  If $A$ and $B$ are countable abelian $p$-groups that need not be reduced, they are isomorphic exactly if their reduced parts have the same Ulm invariants and their divisible parts have the same number of summands $\mathbb Z(p^\infty)$. By [[grp.abelian.divisible-and-reduced-parts]] each group determines its divisible part and, up to isomorphism, its reduced part. By [[grp.abelian.divisible-p-group-is-sum-of-prufer-groups]] the divisible part $D$ is a direct sum of groups $\mathbb Z(p^\infty)$, and their number is the dimension of $\{x\in D:px=0\}$ over $\mathbb F_p$, so $D$ determines it.
 
   *The limits*
 
@@ -28,6 +28,9 @@ relations:
 - relation: uses
   target: grp.abelian.divisible-and-reduced-parts
   reason: The divisible part is split off with this result, and the theorem treats the reduced part.
+- relation: uses
+  target: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+  reason: It gives the number of summands of the divisible part.
 parts:
 - id: two-consequences
   title: Two consequences

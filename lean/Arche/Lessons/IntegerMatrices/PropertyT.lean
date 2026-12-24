@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 namespace Arche.Lessons.IntegerMatrices.PropertyT
 
-open Geometric.Amenable (Amen loss)
+open Geometric.FreeNotAmenable (Amen loss)
 open scoped ENNReal Classical
 
 universe u

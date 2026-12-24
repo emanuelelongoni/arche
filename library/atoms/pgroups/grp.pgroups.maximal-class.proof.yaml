@@ -12,7 +12,7 @@ body: |-
 
   *Step 2.* Part (b) holds. The group $G/\gamma_2$ has the order $p^2$ and is not cyclic, so it is elementary abelian. The Frattini subgroup $\Phi(G)$ is the smallest normal subgroup with an elementary abelian quotient, and such a subgroup contains $\gamma_2$. So $\Phi(G)=\gamma_2$. Elements generate $G$ exactly if their images generate $G/\Phi(G)\cong C_p\times C_p$. So two elements are enough, and one is not.
 
-  *Step 3.* Part (c) holds. Let $N$ be a normal subgroup of index $p^k$ with $2\le k\le n$. By the first step $G/N$ has a class of at most $k-1$. The image of $\gamma_k$ in $G/N$ is the $k$-th term of the lower central series of $G/N$, so it is trivial. Hence $\gamma_k\le N$. Both groups have the index $p^k$, so $N=\gamma_k$. A subgroup of index $p$ in a $p$-group is normal and contains $\Phi(G)$. So these subgroups correspond to the $p+1$ subgroups of order $p$ in $C_p\times C_p$.
+  *Step 3.* Part (c) holds. Let $N$ be a normal subgroup of index $p^k$ with $2\le k\le n$. By the first step $G/N$ has a class of at most $k-1$. A surjective homomorphism $f$ from $G$ to a group $H$ maps $\gamma_i(G)$ onto $\gamma_i(H)$ for all $i$. This is clear for $i=1$, and $f([G,\gamma_i(G)])=[f(G),f(\gamma_i(G))]=[H,\gamma_i(H)]$ gives the induction, by part 5 of [[grp.nilpotent.commutator-subgroup-basics]]. So the image of $\gamma_k$ in $G/N$ is the $k$-th term of the lower central series of $G/N$, and it is trivial. Hence $\gamma_k\le N$. Both groups have the index $p^k$, so $N=\gamma_k$. A subgroup of index $p$ in a $p$-group is normal and contains $\Phi(G)$. So these subgroups correspond to the $p+1$ subgroups of order $p$ in $C_p\times C_p$.
 
   *Step 4.* Part (d) holds. Let $Z_j$ be the $j$-th term of the upper central series. Because the class is $n-1$, we have $1=Z_0<Z_1<\cdots<Z_{n-1}=G$ with strict inclusions. The quotient $G/Z_{n-2}$ is the last factor, and it is not cyclic, since $G/Z_{n-3}$ is not abelian and a group is abelian if its quotient by the centre is cyclic. So $|G/Z_{n-2}|\ge p^2$, and the other $n-2$ factors have at least the order $p$. As $|G|=p^n$, the factor $Z_j/Z_{j-1}$ has the order $p$ for $1\le j\le n-2$. So $Z_j$ is a normal subgroup of order $p^j$ and index $p^{n-j}\ge p^2$. By the third step $Z_j=\gamma_{n-j}$. For $j=1$ this is the centre. $\blacksquare$
 source:
@@ -33,6 +33,9 @@ requires:
 - atom: grp.nilpotent.lower-centralises-upper
   capability: recognise
   reason: Compare the lower and the upper central series.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: A homomorphism maps the commutator of two subgroups onto the commutator of their images.
 parts:
 - id: argument
   title: The argument

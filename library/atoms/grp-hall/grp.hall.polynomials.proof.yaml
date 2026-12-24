@@ -26,7 +26,7 @@ body: |-
 
   Otherwise we choose $N\cap S_i$ step by step, beginning with large $i$, where $S_i=0$. Let $N_{i+1}=N\cap S_{i+1}$ be given. We need the subspaces $N_i$ of $S_i$ of dimension $d_i$ with $N_i\cap S_{i+1}=N_{i+1}$. The image of $N_i$ in $S_i/S_{i+1}$ is a subspace of dimension $d_i-d_{i+1}$. If this image $I$ is given, the possible $N_i/N_{i+1}$ are the graphs of linear maps from $I$ to $S_{i+1}/N_{i+1}$, after a complement of $S_{i+1}$ has been chosen. So the number of choices is
   $$\binom{s_i-s_{i+1}}{d_i-d_{i+1}}_{\!p}\;p^{(d_i-d_{i+1})(s_{i+1}-d_{i+1})},$$
-  where the first factor is the number of subspaces of dimension $d_i-d_{i+1}$ in a space of dimension $s_i-s_{i+1}$. It is a polynomial in $p$ with integer coefficients. The product over all $i$ is the polynomial $f(p)$.
+  where the first factor is the number of subspaces of dimension $d_i-d_{i+1}$ in a space of dimension $s_i-s_{i+1}$. By [[comb.partitions.gaussian]] it is the value at $p$ of a Gaussian binomial coefficient, which is a polynomial with integer coefficients. The product over all $i$ is the polynomial $f(p)$.
 
   *Step 4.* Part (b) holds. By the third step the coefficients of $e_ru_\mu$ are polynomials in $p$ with integer coefficients. If we multiply step by step, the same follows for the coefficients of all $e_\kappa$ with respect to the basis of the $u_\mu$. The matrix in the second step is triangular with ones on the diagonal, so the entries of its inverse are also such polynomials. So $u_\mu$ and $u_\nu$ are combinations of monomials $e_\kappa$ with such coefficients. The product of two monomials is a monomial. If we express it again by the $u_\lambda$, we get $u_\mu u_\nu=\sum_\lambda g^\lambda_{\mu\nu}(p)u_\lambda$ with polynomials $g^\lambda_{\mu\nu}$ that do not depend on $p$. $\blacksquare$
 source:
@@ -38,9 +38,9 @@ requires:
 - atom: grp.hall.algebra
   capability: apply
   reason: Products count chains, and the order of the factors does not matter.
-- atom: grp.linear.counting-subspaces
+- atom: comb.partitions.gaussian
   capability: apply
-  reason: The number of subspaces of given dimension is a polynomial in p.
+  reason: The number of subspaces of a given dimension is the value of a polynomial with integer coefficients.
 parts:
 - id: idea
   title: The idea
@@ -81,5 +81,4 @@ lean:
     is bijective; (b) for all partitions there is one integer polynomial whose value at every prime p is the Hall
     number. The four steps of the prose are followed: the leading term by the subgroups killed by p^i, the triangular
     matrix, the subspaces of M[p] counted by their intersections with a flag, and the induction with polynomial
-    coefficients in all H(p) at once. Step 3 treats separately the case that the orders do not fit, which the prose
-    omits; the remark on symmetric functions is not formalised.'
+    coefficients in all H(p) at once. The remark on symmetric functions is not formalised.'

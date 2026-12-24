@@ -46,7 +46,8 @@ steps:
   output: If $P$ contains only rotations, it is cyclic of order $1$, $2$, $3$, $4$ or $6$.
   title: The rotations
 - id: s2
-  output: Let $\varrho$ generate $P$ with order $n$.
+  output: If $\varrho$ generates $P$ and has the order $n$, then in a suitable basis of $L$ the matrix of $\varrho$
+    (for $n\ge3$ of the rotation by $\frac{2\pi}n$) depends only on $n$.
   title: The lattice as a module for a rotation
   after:
   - s1
@@ -57,7 +58,8 @@ steps:
   - s1
   - s2
 - id: s4
-  output: Let $P=\{1,\sigma\}$ with a reflection $\sigma$.
+  output: If $P=\{1,\sigma\}$ with a reflection $\sigma$, then $L$ has either a basis $a,b$ with $\sigma a=a$ and
+    $\sigma b=-b$, or a basis $c,d$ with $\sigma c=d$ and $\sigma d=c$, and not both.
   title: The lattice as a module for a reflection
 - id: s5
   output: Up to isomorphism there are at most two groups with the first lattice and at most one with the second.

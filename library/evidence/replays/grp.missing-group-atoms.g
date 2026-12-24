@@ -71,6 +71,71 @@ od;
 Check("pocket cube: level 7 is trivial", IsTrivial(stab));
 Check("pocket cube: |G| = 3674160 = 7! 3^6",
   Size(G) = 3674160 and Size(G) = Product(orbs) and Size(G) = Factorial(7)*3^6);
+# the run of the algorithm: input R, U, F, U'RU, v, w, c, t
+inp := [R,U,F,U^-1*R*U,v,w,c,t];
+S := [inp, [R,U,U^-1*R*U,v,w,c,t], [R,U^-1*R*U,v,w,c,t], [R,v,w,c,t], [v,w,c,t], [c,t]];
+Check("pocket cube, run: the eight generators are distinct", IsDuplicateFreeList(inp));
+for i in [1..6] do
+  Check(Concatenation("pocket cube, run: S_", String(i), " consists of the generators that fix the first ", String(i-1), " points"),
+    Set(S[i]) = Set(Filtered(inp, g -> ForAll(base{[1..i-1]}, b -> b^g = b))));
+  Check(Concatenation("pocket cube, run: the orbit under S_", String(i), " has length ", String(orbs[i])),
+    Length(Orbit(Group(S[i]), base[i])) = orbs[i]);
+od;
+# level 6, transcribed from the table: point, word
+tab6 := [["r:RFD",()], ["r:RFU",c], ["f:RFD",t], ["f:RFU",c*t], ["u:RFU",t*c], ["d:RFD",t*t]];
+words6 := List(tab6, x -> x[2]);
+Check("pocket cube, run: level 6, the six words carry r:RFD to the stated points",
+  ForAll(tab6, x -> St("r:RFD")^x[2] = St(x[1])) and Length(Set(tab6, x -> x[1])) = 6);
+Check("pocket cube, run: level 6, c^2 = 1, t^3 = 1, ctc = tt", c^2 = () and t^3 = () and c*t*c = t*t);
+Check("pocket cube, run: level 6, the six words form a group",
+  Length(Set(words6)) = 6 and Set(words6) = Set(Elements(Group(c,t))));
+# level 5, transcribed from the table: point, word, entries for s = v, w, c, t
+tab5 := [
+  ["r:RBU", (),  [(),  (),  c,   t  ]],
+  ["r:RFD", v,   [(),  (),  (),  () ]],
+  ["u:RFU", w,   [(),  (),  c*t, c*t]],
+  ["u:RBU", v*v, [c,   c,   c,   t  ]],
+  ["d:RFD", v*w, [c,   t,   c,   t*c]],
+  ["r:RFU", v*c, [(),  c,   (),  t  ]],
+  ["f:RFD", v*t, [t*t, c*t, c*t, t*c]],
+  ["f:RFU", w*v, [c,   c,   c,   t*c]],
+  ["b:RBU", w*w, [t,   c,   c,   t  ]]];
+Check("pocket cube, run: level 5, the nine words carry r:RBU to the stated points",
+  ForAll(tab5, x -> St("r:RBU")^x[2] = St(x[1])) and Length(Set(tab5, x -> x[1])) = 9);
+rep5 := function(p) return First(tab5, x -> St(x[1]) = p)[2]; end;
+for x in tab5 do
+  for j in [1..4] do
+    Check(Concatenation("pocket cube, run: level 5, entry for ", x[1], " and s = ", ["v","w","c","t"][j]),
+      x[2]*S[5][j]*rep5(St(x[1])^S[5][j])^-1 = x[3][j]);
+  od;
+od;
+# representatives for all levels: breadth first for levels 1 to 4, the tables for levels 5 and 6
+rep := List([1..6], i -> []);
+for i in [1..4] do
+  rep[i][base[i]] := (); queue := [base[i]];
+  for p in queue do for s in S[i] do
+    if not IsBound(rep[i][p^s]) then rep[i][p^s] := rep[i][p]*s; Add(queue, p^s); fi;
+  od; od;
+od;
+for x in tab5 do rep[5][St(x[1])] := x[2]; od;
+for x in tab6 do rep[6][St(x[1])] := x[2]; od;
+# returns [level where the sifting stops, remaining element]
+Sift := function(g, j)
+  while j <= 6 do
+    if not IsBound(rep[j][base[j]^g]) then return [j, g]; fi;
+    g := g*rep[j][base[j]^g]^-1; j := j+1;
+  od;
+  return [7, g];
+end;
+number := [168,126,90,60,36,12];
+for i in [6,5..1] do
+  res := [];
+  for p in [1..21] do if IsBound(rep[i][p]) then for s in S[i] do
+    Add(res, Sift(rep[i][p]*s*rep[i][p^s]^-1, i+1));
+  od; fi; od;
+  Check(Concatenation("pocket cube, run: level ", String(i), ", ", String(Length(res)), " elements sifted, all with result 1 at level 7"),
+    Length(res) = number[i] and ForAll(res, r -> r = [7, ()]));
+od;
 
 # ---- grp.congruence.not-every-subgroup.proof ----
 x := (1,2)(3,4)(5,6)(7,8);; y := (1,3,6)(2,4,9)(5,8,7);;

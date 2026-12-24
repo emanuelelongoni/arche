@@ -3,19 +3,21 @@ kind: statement
 cluster: grp-finite-linear
 status: draft
 title: Every irreducible representation comes from a cuspidal one
-gist: The irreducible representations of the general linear groups over a finite field are found inside the representations
-  induced from cuspidal ones of smaller groups.
+gist: Every irreducible representation of a general linear group over a finite field is cuspidal or is a constituent
+  of a representation induced from cuspidal ones of smaller groups.
 body: |-
   Let $F$ be a finite field, $G=GL_n(F)$, and let $V$ be an irreducible representation of $G$.
 
   (a) There are a parabolic subgroup $P$ of $G$ with the Levi subgroup $L=GL_{n_1}(F)\times\cdots\times GL_{n_k}(F)$ and cuspidal irreducible representations $W_i$ of $GL_{n_i}(F)$ such that $V$ is isomorphic to a subrepresentation of
   $$\operatorname{Ind}_P^G(W_1\otimes\cdots\otimes W_k).$$
 
+  Here $k=1$ and $P=L=G$ are allowed. This is the case in which $V$ is itself cuspidal, and for $n=1$ it is the only one.
+
   (b) $V$ is cuspidal if and only if $V$ is not isomorphic to a subrepresentation of any $\operatorname{Ind}_P^GW$ with a proper parabolic subgroup $P$ and an irreducible representation $W$ of its Levi subgroup.
 
   *The case of size two*
 
-  For $n=2$ the irreducible representations are those in the principal series, with $k=2$, and the cuspidal ones, with $k=1$. For general $n$ there is one kind for each way to write $n$ as a sum, and at one end stand the representations with $n_i=1$ for all $i$. They are induced from the group of the upper triangular matrices.
+  For $n=2$ the irreducible representations are the irreducible constituents of the representations in the principal series, with $k=2$, and the cuspidal ones, with $k=1$. A constituent need not be the whole induced representation: the trivial representation has the degree $1$ and is a constituent of a representation of degree $|F|+1$. For general $n$ there is one kind for each way to write $n$ as a sum, up to the order of the summands. At one end stand the representations with $n_i=1$ for all $i$. They are the irreducible constituents of the representations that are induced from the group of the upper triangular matrices, from homomorphisms to $\mathbb C\setminus\{0\}$ that are trivial on the matrices with ones on the diagonal.
 
   *What is quoted*
 

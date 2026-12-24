@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-congruence
 status: draft
 title: An alternating group that no congruence can produce
-gist: The modular group has the alternating group of degree nine as a quotient, but groups of matrices modulo m
-  have quotients with much simpler Sylow 3-subgroups.
+gist: The modular group has the alternating group of degree nine as a quotient, but the groups of matrices modulo
+  a prime have cyclic Sylow 3-subgroups, and this excludes every congruence subgroup.
 body: |-
   *The argument*
 
@@ -54,7 +54,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The permutations $x=(1\,2)(3\,4)(5\,6)(7\,8),\qquad y=(1\,3\,6)(2\,4\,9)(5\,8\,7)$.
+  output: The permutations $x=(1\,2)(3\,4)(5\,6)(7\,8)$ and $y=(1\,3\,6)(2\,4\,9)(5\,8\,7)$ generate $A_9$.
   title: Two permutations
 - id: s2
   output: There is a surjective homomorphism $f:SL_2(\mathbb Z)\to A_9$.
@@ -73,7 +73,7 @@ steps:
   after:
   - s3
 hypotheses:
-- hypothesis: matrices of size two, whose reductions have cyclic Sylow 3-subgroups
+- hypothesis: matrices of size two, whose reductions modulo a prime have cyclic Sylow 3-subgroups
   used_in:
   - s4
 lean:

@@ -8,13 +8,13 @@ gist: If all products made from the generators sift to the identity, the next gr
 body: |-
   *The argument*
 
-  *Step 1.* Let $g$ be sifted through the levels $i,\ldots,m$, where $g$ fixes $b_1,\ldots,b_{i-1}$, and let the result be $h$ at level $j$; then $g=u_ih'$ with $h'=u_{i+1}\cdots u_{j-1}h$ for some of the chosen elements $u_l$ of the levels $l$, and $h$ fixes $b_1,\ldots,b_{j-1}$. At each level $l$ the element $g$ is replaced by $u_{l,\delta}^{-1}g$ with $\delta=gb_l$. The new element fixes $b_l$. It also fixes the earlier points, because $u_{l,\delta}\in H_l$ fixes them. Multiplying back gives the formula. If $i=j$, nothing was replaced, and $h=g$.
+  *Step 1.* Let $g$ be sifted through the levels $i,\ldots,m$, where $g$ fixes $b_1,\ldots,b_{i-1}$, and let the result be $h$ at level $j$; then $g=u_iu_{i+1}\cdots u_{j-1}h$ with one of the chosen elements $u_l$ for each level $l$ with $i\le l<j$, and $h$ fixes $b_1,\ldots,b_{j-1}$. At each level $l$ the element $g$ is replaced by $u_{l,\delta}^{-1}g$ with $\delta=gb_l$. The new element fixes $b_l$. It also fixes the earlier points, because $u_{l,\delta}\in H_l$ fixes them. Multiplying back gives the formula. If $i=j$, nothing was replaced, the product of the $u_l$ is empty, and $h=g$. This includes $i=m+1$, where there is no level to go through.
 
   *Step 2.* The invariants (I1) and (I2) hold all the time. They hold at the beginning by the choice of the list. Let $h$ be added. It comes from $u_{i,s\delta}^{-1}su_{i,\delta}$, which is in $H_i$, and it was multiplied by elements of $H_l$ with $l>i$. By (I1) $H_l\le H_i$. So $h\in H_i$. Therefore $H_1,\ldots,H_i$ do not change, and $h$ is added to $S_{i+1},\ldots,S_j$. So $S_{l+1}\subseteq H_l$ still holds for all $l$. By the first step $h$ fixes $b_1,\ldots,b_{j-1}$, so it can be in $S_l$ for $l\le j$. If $j\le m$, then $hb_j\notin\Delta_j$, so $h$ moves $b_j$. If $j=m+1$, a new point is added that $h$ moves. So (I2) holds.
 
   *Step 3.* The algorithm stops. We show that whenever $h$ is added, either the list of points becomes longer or $H_j$ becomes larger, where $j$ is the level at which $h$ stopped. If $j\le m$, then $hb_j\notin H_jb_j$, so $h\notin H_j$, and $H_j$ becomes larger. No group $H_l$ ever becomes smaller. The points in the list are different, so the list has at most $|X|$ points and grows at most $|X|$ times. While its length is $m$, each of the finitely many groups $H_1,\ldots,H_m$ of permutations of a finite set can grow only finitely often. So elements are added only finitely often. After the last addition the number $i$ only decreases, and each level needs finitely many sifts.
 
-  *Step 4.* If level $i$ is complete, then $H_{i+1}$ is the stabiliser of $b_i$ in $H_i$. The elements $u_{i,\delta}$ with $\delta\in\Delta_i$ represent the left cosets of the stabiliser of $b_i$ in $H_i$, and $u_{i,b_i}=1$. By Schreier's lemma the elements $u_{i,s\delta}^{-1}su_{i,\delta}$ with $s\in S_i$ and $\delta\in\Delta_i$ generate this stabiliser. If they all sift to $1$, then by the first step each of them is a product of elements $u_l\in H_l$ with $l>i$, so it is in $H_{i+1}$. Conversely $H_{i+1}\le H_i$ by (I1), and $H_{i+1}$ fixes $b_i$ by (I2).
+  *Step 4.* If level $i$ is complete, then $H_{i+1}$ is the stabiliser of $b_i$ in $H_i$. The elements $u_{i,\delta}$ with $\delta\in\Delta_i$ represent the left cosets of the stabiliser of $b_i$ in $H_i$, and $u_{i,b_i}=1$. By Schreier's lemma the elements $u_{i,s\delta}^{-1}su_{i,\delta}$ with $s\in S_i$ and $\delta\in\Delta_i$ generate this stabiliser. The lemma in [[grp.free.schreier-lemma]] is stated for right cosets, and we apply it to the inverses: the elements $u_{i,\delta}^{-1}$ represent the right cosets, and the elements $s^{-1}$ generate $H_i$. The representative of the right coset of $u_{i,\delta}^{-1}s^{-1}$ is $u_{i,s\delta}^{-1}$. So the lemma gives the generators $u_{i,\delta}^{-1}s^{-1}u_{i,s\delta}$, and their inverses are the elements above. If they all sift to $1$, then by the first step each of them is a product of elements $u_l\in H_l$ with $l>i$, so it is in $H_{i+1}$. Conversely $H_{i+1}\le H_i$ by (I1), and $H_{i+1}$ fixes $b_i$ by (I2).
 
   A level that was complete stays complete as long as the sets of this level and of the later levels do not change. When $h$ is added, the changed levels are $i+1,\ldots,j$, and the algorithm goes back to level $j$. The levels after $j$ are not changed. So at the end all levels are complete.
 
@@ -39,8 +39,8 @@ parts:
 steps:
 - id: s1
   output: Let $g$ be sifted through the levels $i,\ldots,m$, where $g$ fixes $b_1,\ldots,b_{i-1}$, and let the result
-    be $h$ at level $j$; then $g=u_ih'$ with $h'=u_{i+1}\cdots u_{j-1}h$ for some of the chosen elements $u_l$ of
-    the levels $l$, and $h$ fixes $b_1,\ldots,b_{j-1}$.
+    be $h$ at level $j$; then $g=u_iu_{i+1}\cdots u_{j-1}h$ with one of the chosen elements $u_l$ for each level
+    $l$ with $i\le l<j$, and $h$ fixes $b_1,\ldots,b_{j-1}$.
   title: Sifting stays in the group
 - id: s2
   output: The invariants (I1) and (I2) hold all the time.

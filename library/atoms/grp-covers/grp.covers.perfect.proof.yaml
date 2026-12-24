@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-covers
 status: draft
 title: Commutators do not see central factors
-gist: A commutator does not change if its entries are multiplied by central elements, so a perfect group has at
-  most one map to a central extension, and the commutators of a free group provide one.
+gist: A commutator does not change if its entries are multiplied by central elements, so a map from a perfect group
+  has at most one lift to a central extension, and the commutators of a free group provide one.
 body: |-
   *The argument*
 
@@ -42,7 +42,8 @@ steps:
   output: If $G$ has a universal central extension $\pi:E\to G$, then $G$ is perfect.
   title: Perfect is necessary
 - id: s2
-  output: Let $G$ be perfect, and let $E=[F,F]/[F,R]$.
+  output: If $G$ is perfect and $E=[F,F]/[F,R]$, then $\pi$ induces a surjective homomorphism $E\to G$ with the
+    central kernel $(R\cap[F,F])/[F,R]$.
   title: The candidate
 - id: s3
   output: The group $E$ is perfect.

@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-permutation-groups
 status: draft
 title: Count a class and its centraliser
-gist: The class of an element without fixed points is as large as the set of all such elements, and this makes the
-  set a group.
+gist: The class of a certain element without fixed points consists of all such elements, and together with the identity
+  they form a group.
 body: |-
   *The argument*
 
@@ -52,9 +52,9 @@ steps:
   after:
   - s1
 - id: s3
-  output: Choose two different points $0$ and $1$ in $X$; for $b\in X$ let $\tau_b\in N$ be the element with $\tau_b(0)=b$,
-    and for $a\in X\setminus\{0\}$ let $\mu_a\in G_0$ be the element with $\mu_a(1)=a$; then the operations $b+c=\tau_b(c),\qquad
-    ab=\mu_a(b)\ (a\ne0),\qquad0b=0$.
+  output: For two different points $0$ and $1$ of $X$ let $\tau_b\in N$ be the element with $\tau_b(0)=b$, and for
+    $a\ne0$ let $\mu_a\in G_0$ be the element with $\mu_a(1)=a$; then $X$ is a near-field with the operations $b+c=\tau_b(c)$,
+    $ab=\mu_a(b)$ for $a\ne0$, and $0b=0$, and $\tau_{b+c}=\tau_b\tau_c$ and $\mu_{ab}=\mu_a\mu_b$.
   title: The operations
   after:
   - s2
@@ -82,6 +82,6 @@ techniques:
 lean:
   path: lean/Arche/Lessons/PermutationAlgorithms/SharplyTwoTransitive.lean
   declaration: Arche.Lessons.PermutationAlgorithms.SharplyTwoTransitive.sharplyTwoTransitive
-  scope: Parts (a) and (b), with the stabilizer of each point isomorphic to the multiplicative group of the field,
+  scope: Parts (a) and (b), with the stabilizer of each point isomorphic to the multiplicative group of the near-field,
     by the steps of the prose; the converse for affine groups is affine_sharp. The quoted list of Zassenhaus is
     not formalised.

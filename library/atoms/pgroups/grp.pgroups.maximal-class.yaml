@@ -18,6 +18,8 @@ body: |-
 
   (d) For $1\le j\le n-1$ the $j$-th term of the upper central series is $\gamma_{n-j}$ if $j\le n-2$, and $G$ if $j=n-1$. The centre has the order $p$.
 
+  The orders of the terms and the comparison of the two central series in (a), (c) and (d) are also stated in [[grp.nilpotent.maximal-class-series]], which includes $n=2$. Here we add the Frattini subgroup and the number of generators in (b) and the count of the normal subgroups of index $p$ in (c).
+
   For example, the dihedral group of order $2^n$ with $n\ge3$ has maximal class. Its normal subgroups of index at least $4$ are the subgroups of the rotations of index at least $2$ in the group of rotations.
 source:
   path: docs/commissions/atoms-2026-12/l-group-atoms.md
@@ -30,3 +32,8 @@ requires:
 - atom: grp.nilpotent.generators-modulo-frattini
   capability: recognise
   reason: Know that generators can be tested modulo the Frattini subgroup.
+relations:
+- relation: same-idea-as
+  target: grp.nilpotent.maximal-class-series
+  reason: It states the orders of the terms and that both central series are the same chain; generators and the
+    subgroups of index p are added here.

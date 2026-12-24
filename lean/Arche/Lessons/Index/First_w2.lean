@@ -1,3 +1,12 @@
+import Arche.Lessons.First.W2Closure.Adjoint
+import Arche.Lessons.First.W2Closure.Answers
+import Arche.Lessons.First.W2Closure.Congruences
+import Arche.Lessons.First.W2Closure.Families
+import Arche.Lessons.First.W2Closure.Gates
+import Arche.Lessons.First.W2Closure.Models
+import Arche.Lessons.First.W2Closure.PolInv
+import Arche.Lessons.First.W2Closure.Relation
+import Arche.Lessons.First.W2Closure.Subalgebras
 import Arche.Lessons.First.W2Laws.Boolean
 import Arche.Lessons.First.W2Laws.Clone
 import Arche.Lessons.First.W2Laws.Derivation
@@ -11,12 +20,14 @@ import Arche.Lessons.First.W2Laws.Reading
 import Arche.Lessons.First.W2Laws.Values
 import Arche.Lessons.First.W2Laws.WhichClasses
 import Arche.Lessons.First.W2Structures.Basic
+import Arche.Lessons.First.W2Structures.Clock
 import Arche.Lessons.First.W2Structures.Cycle
 import Arche.Lessons.First.W2Structures.Diamond
 import Arche.Lessons.First.W2Structures.Distributive
 import Arche.Lessons.First.W2Structures.IrreducibleGroups
 import Arche.Lessons.First.W2Structures.Isomorphisms
 import Arche.Lessons.First.W2Structures.OneClass
+import Arche.Lessons.First.W2Structures.Pieces
 import Arche.Lessons.First.W2Structures.Products
 import Arche.Lessons.First.W2Structures.Signatures
 import Arche.Lessons.First.W2Structures.Subdirect

@@ -1,0 +1,50 @@
+id: alg.laws.eg-circuits
+kind: example
+cluster: alg-laws
+status: draft
+title: Circuits for zero and one
+gist: One gate builds the exclusive or, while "and" and "or" with two inputs build only four of the sixteen maps.
+body: |-
+  *Gates*
+
+  Let $0$ stand for "false" and $1$ for "true". Then "$x$ and $y$" is the minimum $x\wedge y$, "$x$ or $y$" is the maximum $x\vee y$, and "not $x$" is $1-x$. The operation $x\mid y=1-xy$ says "not both".
+
+  *The exclusive or*
+
+  Let $x\oplus y$ be $1$ if exactly one of $x,y$ is $1$, and $0$ otherwise. With $u=x\mid y$ we have
+  $$x\oplus y=(x\mid u)\mid(y\mid u).$$
+  The four rows show it.
+
+  | $x$ | $y$ | $u=x\mid y$ | $x\mid u$ | $y\mid u$ | $(x\mid u)\mid(y\mid u)$ |
+  |---|---|---|---|---|---|
+  | $0$ | $0$ | $1$ | $1$ | $1$ | $0$ |
+  | $0$ | $1$ | $1$ | $1$ | $0$ | $1$ |
+  | $1$ | $0$ | $1$ | $0$ | $1$ | $1$ |
+  | $1$ | $1$ | $0$ | $1$ | $1$ | $0$ |
+
+  As a circuit this needs four gates, since the output of the gate for $u$ can be used twice.
+
+  *Only "and" and "or"*
+
+  There are $2^4=16$ maps $\{0,1\}^2\to\{0,1\}$. From $\wedge$ and $\vee$ one gets only four of them:
+  $$x,\quad y,\quad x\wedge y,\quad x\vee y.$$
+  The two projections are there. If one joins or meets any two of the four, the result is again one of the four, for instance $x\vee(x\wedge y)=x$. So no further operation with two places arises, however long the term is. All four increase or stay when an input is raised, and the exclusive or does not: it goes from $1$ to $0$ when $(1,0)$ is changed to $(1,1)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.clone
+  capability: apply
+  reason: Compose operations and recognise term operations.
+relations:
+- relation: illuminates
+  target: alg.laws.boolean-operations
+  reason: Two inputs are enough to see both cases of the theorem.
+parts:
+- id: gates
+  title: Gates
+- id: the-exclusive-or
+  title: The exclusive or
+- id: only-and-and-or
+  title: Only "and" and "or"

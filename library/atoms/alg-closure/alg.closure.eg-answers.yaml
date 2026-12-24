@@ -42,6 +42,12 @@ requires:
   reason: The closed sets on both sides correspond to each other.
 relations:
 - relation: illuminates
+  target: alg.closure.pol-inv
+  reason: One line of the table, in which operations face relations.
+- relation: illuminates
+  target: alg.closure.models-laws
+  reason: One line of the table, in which algebras face identities.
+- relation: illuminates
   target: alg.closure.from-relation
   reason: Each line of the table is one relation.
 parts:
@@ -53,3 +59,13 @@ parts:
   title: Bounds of fractions
 - id: further-tables
   title: Further tables
+lean:
+  path: lean/Arche/Lessons/First/W2Closure/Answers.lean
+  declaration: Arche.Lessons.First.W2Closure.Answers.eg_answers
+  scope: 'The three examples in full. Divisors: the common divisors of a nonempty set are the divisors of its greatest
+    common divisor, the closed sets, and the sets for {4,6}. Perpendicular vectors in ℝⁿ: the closed sets are the
+    subspaces, λρ(A) is the span of A, and in ℝ³ a line and its perpendicular plane answer each other. Fractions:
+    the closed sets, and an order isomorphism from the real numbers with -∞ and +∞ onto them. The table is only
+    a list of references; its first three lines are certified separately in the same file as commuting, fixed and
+    zeros, where the closed sets are shown to be the centralisers, the sets of common fixed points and the sets
+    of common zeros of polynomials over a field. Its last two lines and the closing remark are not formalised.'

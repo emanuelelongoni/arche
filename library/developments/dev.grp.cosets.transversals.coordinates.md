@@ -18,7 +18,7 @@ It is ten to ten. In twenty-five minutes, what time is it?
 One adds the minutes, $50 + 25 = 75$, and gets a number that no clock shows. So sixty of them [turn into an hour][^clock], and it is a quarter past ten.
 
 [^clock]: ![clock]
-  Each row is an hour, and each column a number of minutes. Twenty-five steps to the right from $9{:}50$ lead over the edge and into the next row.
+  Each row is an hour, and each column a number of minutes. The dots are five minutes apart. Five steps to the right from $9{:}50$ lead over the edge and into the next row.
 
 Counted in minutes from midnight, the times are integers, and the whole hours are the subgroup $H = 60\mathbb{Z}$. Its cosets are the times with the same number of minutes past the hour. In each coset we have picked one number to stand for it, the one from $0$ to $59$. Then every integer is a picked number plus a whole number of hours, in one way only.
 
@@ -34,7 +34,7 @@ Mark an element $t$ in the coset $gH$. How do you say where $g$ lies, seen from 
 Since $g$ lies in $tH$, it is $th$ for some $h$ in $H$, and $h = t^{-1}g$ is the only one that will do. So $h$ tells where $g$ lies.
 :::
 
-If two points of one coset were marked, an element would get two names. If none were, it would get no name. So we ask for exactly one.
+If two points of one coset were marked, an element would get two names. If none were, it would get no name. If exactly one is, then $t$ is the marked point of $gH$ and $h$ is $t^{-1}g$, so the name is unique. This is what we ask for.
 
 :::atom grp.cosets.transversal | Transversal
 Let $H$ be a subgroup of $G$. A *left transversal* of $H$ in $G$ is a set $T \subseteq G$ that contains exactly one element of each left coset $gH$. A *right transversal* contains exactly one element of each right coset $Hg$.
@@ -44,7 +44,7 @@ Let $H$ be a subgroup of $G$. A *left transversal* of $H$ in $G$ is a set $T \su
 A set $T \subseteq G$ is a left transversal of $H$ exactly when every $g$ in $G$ can be written $g = th$ with $t \in T$ and $h \in H$ in one way only.
 :::
 
-This is why the definition says what it says: "one from each coset" is unique naming, seen in the set $T$. We have shown one half. For the other half, suppose that every $g$ has exactly one name $th$. The names tell us that $g$ lies in $tH$, so each coset contains some $t$. And if $t$ and $t'$ lie in the same coset, then $t' = th$ for some $h$. So $t'$ has the names $t' \cdot e$ and $t \cdot h$, and they must agree. Hence $t = t'$.
+So the definition asks for just what is needed: one point in each coset means one name for each element. We have shown one half. For the other half, suppose that every $g$ has exactly one name $th$. The names tell us that $g$ lies in $tH$, so each coset contains some $t$. And if $t$ and $t'$ lie in the same coset, then $t' = th$ for some $h$. So $t'$ has the names $t' \cdot e$ and $t \cdot h$, and they must agree. Hence $t = t'$.
 
 One may always choose. If there are infinitely many cosets and no rule picks the points, one needs the axiom of choice for it. For the integers there is a rule, and it is division with remainder.
 
@@ -60,6 +60,8 @@ Let $K \le H \le G$. Each coset of $H$ is a union of [cosets of $K$][^nested].
 :::atom grp.cosets.coset-map-through-a-subgroup | The small cosets in a large one
 Let $K \le H \le G$ and $g \in G$. The cosets of $K$ that lie in $gH$ are the $ghK$ with $h \in H$. Different cosets $hK$ in $H$ give different cosets $ghK$, so $hK \mapsto ghK$ is a bijection from the cosets of $K$ in $H$ to the cosets of $K$ in $gH$.
 :::
+
+For every element of $gH$ is some $gh$, and from $ghK = gh'K$ one can cancel $g$.
 
 So a choice of points in $H$ can be carried into every coset of $H$. For this one needs a point in that coset to start from, and that is the first choice.
 
@@ -77,12 +79,12 @@ If $st = s't'$, then this element has the names $s \cdot t \cdot e$ and $s' \cdo
 
 When the numbers are finite, counting both sides gives $[G : K] = [G : H]\,[H : K]$. But we have more than the count. We have the elements.
 
-Let us try this on the permutations of $1, 2, 3, 4$. Those that leave $4$ in place form a subgroup, and we call it $S_3$. In it lies $S_2$, made of the permutations that also leave $3$ in place.
+Let us try this on the permutations of $1, 2, 3, 4$. We multiply them from right to left. Those that leave $4$ in place form a subgroup, and we call it $S_3$. In it lies $S_2$, made of the permutations that also leave $3$ in place.
 
 :::pause
 When do two permutations $\sigma$ and $\tau$ lie in the same left coset of $S_3$ in $S_4$? Find a transversal that is easy to remember.
 +++
-They do if $\sigma^{-1}\tau$ leaves $4$ in place, and that says $\sigma(4) = \tau(4)$. So there are four cosets, one for each place to which $4$ can go. The transposition $(i\,4)$ sends $4$ to $i$. A transversal is $\lbrace (1\,4), (2\,4), (3\,4), e \rbrace$.
+Exactly when $\sigma^{-1}\tau$ leaves $4$ in place, and that says $\sigma(4) = \tau(4)$. So there are four cosets, one for each place to which $4$ can go. The transposition $(i\,4)$ sends $4$ to $i$. A transversal is $\lbrace (1\,4), (2\,4), (3\,4), e \rbrace$.
 :::
 
 In the same way $\lbrace (1\,3), (2\,3), e \rbrace$ is a transversal of $S_2$ in $S_3$, and $S_2 = \lbrace e, (1\,2) \rbrace$. So every permutation of four things is a product $abc$ in one way only, with
@@ -90,7 +92,7 @@ In the same way $\lbrace (1\,3), (2\,3), e \rbrace$ is a transversal of $S_2$ in
 $$\begin{aligned} a &\in \lbrace (1\,4), (2\,4), (3\,4), e \rbrace, \\ b &\in \lbrace (1\,3), (2\,3), e \rbrace, \\ c &\in \lbrace (1\,2), e \rbrace . \end{aligned}$$
 
 :::pause
-Find $a$, $b$ and $c$ for the permutation $\sigma = (1\,2\,3\,4)$. We multiply permutations from right to left.
+Find $a$, $b$ and $c$ for the permutation $\sigma = (1\,2\,3\,4)$.
 +++
 $\sigma$ sends $4$ to $1$, so $a = (1\,4)$. What is left is $a^{-1}\sigma = (1\,4)(1\,2\,3\,4) = (1\,2\,3)$. This sends $3$ to $1$, so $b = (1\,3)$. What is left is $(1\,3)(1\,2\,3) = (1\,2)$. Hence
 
@@ -128,7 +130,7 @@ Back to the clock. The sum of two picked numbers need not be a picked number. In
 
 $$(th)(t'h') = t\,(h\,t')\,h' .$$
 
-To read off the name of the product, one must first write $ht'$ with the point in front, and then the product of two points as a point times an element of $H$. The second step is the carrying. It would never happen if $T$ were closed under multiplication.
+To read off the name of the product, one must first write $ht'$ with the point in front, and then the product of two points as a point times an element of $H$. The second step is the carrying. It would never happen if $T$ were a subgroup.
 
 :::pause
 Is there a transversal of $60\mathbb{Z}$ in $\mathbb{Z}$ that is a subgroup? You may pick any sixty numbers, one from each coset.
@@ -151,10 +153,10 @@ For a transversal that is a subgroup must contain $e$, which is the point it has
 [^four]: ![four]
   Two cosets in each group, the subgroup $N$ on the left. An arc joins $x$ to $x^2$, or to $2x$ if we write a sum. A dark dot outside $N$ goes to the neutral element.
 
-The sizes do not decide it: $\mathbb{Z}/6$ and $S_3$ have the same size, and so have the two subgroups.
+The sizes do not decide how many there are: $\mathbb{Z}/6$ and $S_3$ have the same size, and so have the two subgroups.
 
 :::pause
-Suppose that $T$ is a transversal and a subgroup, as $\lbrace e, (1\,2) \rbrace$ in $S_3$. Then nothing is carried. Do the coordinates now multiply one by one, so that $(th)(t'h') = (tt')(hh')$?
+Suppose that a transversal $T$ of $H$ is a subgroup, as $\lbrace e, (1\,2) \rbrace$ is for $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$. Then nothing is carried. Do the coordinates now multiply one by one, so that $(th)(t'h') = (tt')(hh')$?
 +++
 Not in general, because $h$ still has to pass $t'$. In $S_3$ take $t = e$, $h = (1\,2\,3)$, $t' = (1\,2)$ and $h' = e$. If the rule held, we would have $(1\,2\,3)(1\,2) = (1\,2)(1\,2\,3)$. But the left side is $(1\,3)$ and the right side is $(2\,3)$.
 
@@ -173,7 +175,7 @@ $$T = \lbrace e, (1\,3), (1\,3\,2) \rbrace .$$
 This $T$ contains one element of each left coset of $H$. But $(1\,3)$ and $(1\,3\,2)$ lie in the same right coset, $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$, and no element of $T$ lies in the right coset $\lbrace (2\,3), (1\,2\,3) \rbrace$.
 :::
 
-The number of cosets is the same on both sides, but [the cosets are not][^sides]. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
+The number of cosets is the same on both sides, but [the cosets themselves differ][^sides]. With some care one point can serve for both: $\lbrace e, (1\,3), (2\,3) \rbrace$ is a transversal on the left and on the right. What one can always do is to invert. If $g^{-1} = th$, then $g = h^{-1}t^{-1}$. So the inverses of the points in a left transversal form a right transversal.
 
 [^sides]: ![sides]
   The four elements of $S_3$ outside $H$. The rows are left cosets, the columns right cosets. The dark dots are those of $T$: one in each row, but both in one column.
@@ -182,7 +184,7 @@ The number of cosets is the same on both sides, but [the cosets are not][^sides]
 
 - One point in each coset gives every element a name $th$, and only one. A proof about all of $G$ can then go through the names.
 - For a chain of subgroups, choose step by step and multiply. The large step comes first.
-- If something is written in too many ways, choose representatives for what is ambiguous, here $H \cap K$, and the repetition is gone.
+- If something is written in too many ways, find what can move from one factor to the other, here $H \cap K$, and choose one element from each of its cosets in $H$.
 - Do not expect the names to multiply like the elements. Ask two things: is the product of two chosen points again chosen, and do the points commute with $H$?
 
 ## Problems

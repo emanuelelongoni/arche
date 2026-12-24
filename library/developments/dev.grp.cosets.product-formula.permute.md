@@ -10,25 +10,34 @@ purpose: >-
 assumes:
   - {atom: grp.cosets.product-is-subgroup, capability: apply}
   - {atom: grp.cosets.product-formula, capability: apply}
+  - {atom: grp.cosets.index-multiplicative, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}
 ---
 
 Two mirrors stand upright and meet along an edge. Reflect something in the first and then in the second. The result is a rotation, by twice the angle between the mirrors. Reflect in the other order, and it turns by the same angle the other way.
 
-Let the mirrors be axes of a square, with the corners $1, 2, 3, 4$ in order. Write $r = (1\,2\,3\,4)$ for the quarter turn and $s = (2\,4)$ for the reflection in one diagonal. The reflection $sr = (1\,4)(2\,3)$ has an axis at [half a right angle][^mirrors] to it. We multiply from right to left, so $s \cdot sr = r$, but $sr \cdot s = r^{-1}$. For the subgroups $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$ this gives
+Let the mirrors be axes of a square, with the corners $1, 2, 3, 4$ in order. Its eight symmetries form the group $D_4$. Write $r = (1\,2\,3\,4)$ for the quarter turn and $s = (2\,4)$ for the reflection in one diagonal. The reflection $sr = (1\,4)(2\,3)$ has an axis at [half a right angle][^mirrors] to it. We multiply from right to left, so $s \cdot sr = r$, but $sr \cdot s = r^{-1}$. For the subgroups $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$ this gives
 
 $$HK = \lbrace e, s, sr, r \rbrace, \qquad KH = \lbrace e, s, sr, r^{-1} \rbrace .$$
 
 [^mirrors]: ![mirrors]
   On the left the axes of $s$ and $sr$. On the right the axes of $s$ and $sr^2$, which stand at a right angle.
 
-These are different sets. If the axes stand at a right angle, as for $s$ and $sr^2 = (1\,3)$, both orders give the half turn, for a half turn to the left is a half turn to the right. Then $HK = KH$.
+These are different sets. If the axes stand at a right angle, as for $s$ and $sr^2 = (1\,3)$, both orders give the half turn, for a half turn to the left is a half turn to the right. So with $K' = \lbrace e, sr^2 \rbrace$ we have $HK' = K'H$.
 
-So $HK = KH$ is sometimes true. It happens exactly when $HK$ is a subgroup. What does the equation say about the elements, and what is it good for?
+So the two products are sometimes equal. When, and what is it good for?
 
 ## An equation between sets
 
-We say that $H$ and $K$ *permute* if $HK = KH$. This does not say that $hk = kh$. It says that every $hk$ is some $k'h'$, with other letters.
+We say that $H$ and $K$ *permute* if $HK = KH$. This does not say that $hk = kh$. It says that every $hk$ is some $k'h'$, where $h'$ and $k'$ may be different from $h$ and $k$.
+
+:::atom grp.cosets.product-is-subgroup | Permuting and subgroups
+Let $H$ and $K$ be subgroups of $G$. Then $HK = KH$ exactly when $HK$ is a subgroup of $G$.
+:::
+
+If $HK$ is a subgroup, it contains the inverse of each of its elements, and $(hk)^{-1} = k^{-1}h^{-1}$. So taking inverses maps $HK$ onto itself, and it maps $HK$ onto $KH$. Conversely, if $HK = KH$, then a product of two elements of $HK$ is $h(kh_1)k_1 = h(h_2k_2)k_1$, and this is in $HK$ again. The inverses lie in $KH$, which is $HK$.
+
+It is then the smallest subgroup that contains $H$ and $K$, since each such subgroup contains all products $hk$.
 
 In $D_4$ let $R = \lbrace e, r, r^2, r^{-1} \rbrace$ be the rotations. Then $s$ does not commute with $r$, but $sr = r^{-1}s$. So a rotation can pass $s$ if it is changed on the way, and $H$ permutes with $R$.
 
@@ -48,9 +57,9 @@ But $hS$ contains the permutations that send $4$ to $1$, and $Sh$ those that sen
 
 ## A subgroup in between
 
-Suppose that $G = HK$, so that every element is a product $hk$. Let $L$ be a subgroup that contains $H$. Are the elements of $L$ products of the same kind?
+Suppose that $G = HK$, so that every element is a product $hk$. Let $L$ be a subgroup that contains $H$. Are the elements of $L$ products of the same kind, with both factors in $L$?
 
-Take $x$ in $L$ and write $x = hk$. Here $h$ lies in $H$, and so in $L$. Then $k = h^{-1}x$ [lies in $L$ too][^band].
+It is no harder to ask this for any $x$ that lies both in $HK$ and in $L$. Write $x = hk$. Here $h$ lies in $H$, and so in $L$. Then $k = h^{-1}x$ [lies in $L$ too][^band].
 
 [^band]: ![band]
   $HK$ as a grid, drawn for the case $H \cap K = \lbrace e \rbrace$. In each column $k$ is fixed. A subgroup $L$ in $HK$ that contains $H$ consists of whole columns.
@@ -62,7 +71,7 @@ $$H(K \cap L) = HK \cap L .$$
 :::
 
 :::pause
-We have shown that the right side lies in the left side. Show the other half. Then say where $H \le L$ was used.
+We have just shown that the right side lies in the left side. Show the other half. Then say where $H \le L$ was used.
 +++
 Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x$ lies in $HK$. And $h$ and $k$ both lie in $L$, so $x$ does too.
 
@@ -95,12 +104,12 @@ $$\gcd(a, \mathrm{lcm}(b, c)) = \mathrm{lcm}(\gcd(a, b), c) .$$
 
 This is Dedekind's law for $H = a\mathbb{Z}$, $K = b\mathbb{Z}$ and $L = c\mathbb{Z}$. For $a = 24$, $b = 18$ and $c = 4$ both sides are $12$.
 
-One can see it for each prime by itself. Let the prime occur $\alpha$ times in $a$, $\beta$ times in $b$ and $\gamma$ times in $c$. The gcd takes the smaller number, the lcm the larger one, and $\gamma \le \alpha$ since $c$ divides $a$. Then both sides say: take $\beta$, but [push it into the interval][^clamp] from $\gamma$ to $\alpha$.
+One can see it for each prime by itself. Let the prime occur $\alpha$ times in $a$, $\beta$ times in $b$ and $\gamma$ times in $c$. The gcd takes the smaller number, the lcm the larger one, and $\gamma \le \alpha$ since $c$ divides $a$. Then both sides say: take $\beta$, but if it lies outside the interval from $\gamma$ to $\alpha$, [push it to the nearest end][^clamp].
 
 [^clamp]: ![clamp]
   The dark dot is $\min(\alpha, \max(\beta, \gamma))$, and also $\max(\min(\alpha, \beta), \gamma)$. It does not matter which end one looks at first.
 
-So $H \le L$ gives an interval, and $K$ is pushed into it from outside, from above and from below. The law says that the order of the two pushes does not matter.
+The same can be said of subgroups. $H$ and $L$ are the ends of an interval, and $K$ is brought into it in two steps. To multiply by $H$ brings it above $H$, and to intersect with $L$ brings it below $L$. The law says that the order of the two steps does not matter.
 
 ## Products and joins
 
@@ -109,7 +118,7 @@ The subgroups of $G$ are ordered by inclusion. Two of them have a largest subgro
 *If $H \le L$, then $\langle H, K \cap L \rangle = \langle H, K \rangle \cap L$.* This is false in general, and the two mirrors show it.
 
 :::atom grp.cosets.eg-pentagon-in-d4 | Five subgroups of $D_4$
-Let $H = \lbrace e, s \rbrace$, $K = \lbrace e, sr \rbrace$ and $L = \lbrace e, s, r^2, sr^2 \rbrace$. Then $H$ lies in $L$, and $K$ meets both only in $e$. The join of $K$ with $H$ is $D_4$, and so is the join with $L$.
+Besides $\lbrace e \rbrace$ and $D_4$, take $H = \lbrace e, s \rbrace$, $K = \lbrace e, sr \rbrace$ and $L = \lbrace e, s, r^2, sr^2 \rbrace$. Then $H$ lies in $L$, and $K$ meets both only in $e$. The join of $K$ with $H$ is $D_4$, and so is the join with $L$.
 :::
 
 Here $\langle H, K \cap L \rangle = H$, but $\langle H, K \rangle \cap L = L$. The inclusions form a [pentagon][^pentagon].
@@ -131,7 +140,7 @@ Prove it from Dedekind's law. Begin with the question which of the sets are subg
 As $H$ and $K$ permute, $HK$ is a subgroup, and so $HK = \langle H, K \rangle$. Then $HK \cap L$ is a subgroup too. By Dedekind's law it is $H(K \cap L)$. So this product is a subgroup. Hence its factors permute, and it is their join.
 :::
 
-With products instead of joins, $H$ and $L$ can always be told apart.
+With products instead of joins there is no pentagon. Two subgroups $H < L$ differ in their intersection with $K$ or in their product with it.
 
 :::atom grp.cosets.dedekind-cancellation | Cancelling $K$
 Let $H \le L$. If $H \cap K = L \cap K$ and $HK = LK$, then $H = L$.
@@ -184,11 +193,11 @@ Let $g$ be in $X$ with $v$ odd. Then $g^2$ sends $t$ to $u^2t + (u + 1)v = t + (
 Hence $bXb^{-1}$ lies in $X$. It has as many elements, so it is $X$. This says $bX = Xb$, and therefore $BX = XB$.
 :::
 
-So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every element of $G$. To permute is a relation between two subgroups, and it does not say which of them holds the other one still.
+So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every element of $G$. That two subgroups permute may have different reasons. Here $B$ moves each $X$ to itself. In $S_4$, for $D$ and $S$, neither moves the other to itself, and they permute because there is room for all products.
 
 ## What to take with you
 
-- An equation between sets allows the letters to change. From $HK = KH$ one gets $hk = k'h'$, and no more.
+- An equation between sets allows the letters to change. From $HK = KH$ one gets $hk = k'h'$, and not $hk = kh$.
 - If $x = hk$ and two of the three lie in a subgroup, then so does the third. This is the whole proof of Dedekind's law.
 - If $H \le L$, then $L \cap HK$ splits as $H(L \cap K)$. Look for this when a subgroup lies above one factor.
 - Before you replace a product by a join, ask whether the factors permute.
@@ -199,6 +208,6 @@ So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every e
 
 ::problem x.grp.cosets.dedekind-law.04
 
-::problem x.grp.cosets.dedekind-law.10
+::problem x.grp.cosets.dedekind-law.08
 
-::problem x.grp.cosets.dedekind-law.14
+::problem x.grp.cosets.dedekind-law.10

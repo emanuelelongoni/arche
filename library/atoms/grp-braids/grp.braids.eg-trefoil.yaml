@@ -17,7 +17,7 @@ body: |-
   $$\operatorname{tr}_2(\theta(\beta))=A^3\delta^2-A^{-9}-A^3=A^7+A^3+A^{-1}-A^{-9}.$$
   Since $e(\beta)=3$, we divide by $-A^9\delta$. The result is
   $$J(\beta)=A^{-4}+A^{-12}-A^{-16}.$$
-  With $A=t^{-1/4}$ this is $t+t^3-t^4$. It changes if $A$ is replaced by $A^{-1}$. So this trefoil is not equivalent to its mirror image.
+  With $A=t^{-1/4}$ this is $t+t^3-t^4$. It changes if $A$ is replaced by $A^{-1}$. So this trefoil is not equivalent to its mirror image. The same value is found in [[top.knots.two-trefoils]] by opening the crossings of a diagram.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -29,3 +29,7 @@ requires:
 - atom: grp.braids.jones
   capability: apply
   reason: Compute a trace for a braid with two strands.
+relations:
+- relation: same-idea-as
+  target: top.knots.two-trefoils
+  reason: The same polynomial is computed there from a diagram and here from a trace.

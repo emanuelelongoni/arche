@@ -13,7 +13,7 @@ body: |-
 
   Let $n=k+h$ be the number of atoms and $m$ the number of bonds.
 
-  *Step 1.* The least number of bonds that must be removed so that no ring is left is $m-(n-1)$. By [[comb.graphs.tree]] a graph with $n$ vertices and no cycle has $n$ minus the number of its components many edges, so at most $n-1$. So at least $m-(n-1)$ bonds must be removed. This is enough, since a connected graph has a spanning tree, and this has $n-1$ edges.
+  *Step 1.* The least number of bonds that must be removed so that no ring is left is $m-(n-1)$. By [[comb.graphs.tree]] a graph with $n$ vertices, no cycle and $c$ components has $n-c$ edges, so at most $n-1$. So at least $m-(n-1)$ bonds must be removed. This is enough, since a connected graph has a spanning tree, and this has $n-1$ edges.
 
   *Step 2.* We have $m-(n-1)=k+1-\frac h2$. By [[comb.count.handshake]] $2m=4k+h$. So $m-n+1=2k+\frac h2-k-h+1$. This is (c). There is no ring exactly if this number is $0$, that is, $h=2k+2$. For $k=6$ and $h=12$ the number is $1$. $\blacksquare$
 source:

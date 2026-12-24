@@ -17,9 +17,13 @@ body: |-
 
   *The answers*
 
-  At the beginning the corners $1,7,9,3$ are met in this order around the ring, with the colours white, black, black, white. If each knight moves four places forward, white stands on $9$ and $7$ and black on $3$ and $1$. This is the first position. It can be reached in $16$ moves: let all knights in turn move by one place, and do this four times. It cannot be done in fewer moves. The order around the ring tells which knight ends where, and each one ends at the opposite place of the ring, which is four moves away.
+  At the beginning the corners $1,7,9,3$ are met in this order around the ring, with the colours white, black, black, white. If each knight moves four places forward, white stands on $9$ and $7$ and black on $3$ and $1$. This is the first of the two positions in question. It can be reached in $16$ moves: let all knights in turn move by one place, and do this four times. It cannot be done in fewer moves. At the beginning the two white knights follow each other on the ring, from $3$ to $1$, with no black one between them, and the black ones from $7$ to $9$. At the end the white corners follow each other in the order $7,9$ and the black ones in the order $3,1$. So the knight on $3$ goes to $7$, the one on $1$ to $9$, the one on $7$ to $3$ and the one on $9$ to $1$. Each one ends at the opposite place of the ring, which is four moves away.
 
-  In the second position the colours around the ring alternate, white, black, white, black. The order never changes, so this position cannot be reached.
+  If equal colours stand in opposite corners, the colours around the ring alternate, white, black, white, black. The order never changes, so such a position cannot be reached.
+
+  *A second graph*
+
+  Take all positions of the four knights on the ring as vertices, and join two positions if one move leads from one to the other. The order of the colours around the ring is a function on this graph that has the same value at neighbours. It is not constant. So by part (c) of [[comb.walks.connected]] the graph of positions is not connected.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,6 +32,9 @@ requires:
 - atom: comb.graphs.graph
   capability: read
   reason: The cells are vertices, and the moves of a knight are edges.
+- atom: comb.walks.connected
+  capability: apply
+  reason: A function that no move changes shows that some positions cannot be reached.
 parts:
 - id: the-question
   title: The question
@@ -35,6 +42,8 @@ parts:
   title: The graph
 - id: the-answers
   title: The answers
+- id: a-second-graph
+  title: A second graph
 lean:
   path: lean/Arche/Lessons/First/W9Graphs/Knights.lean
   declaration: Arche.Lessons.First.W9Graphs.Knights.knights

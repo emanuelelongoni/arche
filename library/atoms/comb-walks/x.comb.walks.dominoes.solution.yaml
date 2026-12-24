@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The least number of lines that contain all tiles is the least number of walks that together use every edge of the complete graph with the vertices $0,\ldots,q$ exactly once, if $q\ge1$. A tile with two different numbers is an edge. A line of tiles, without those with equal numbers, is a walk. Conversely, walks of length $0$ can be left out, and from the others one gets lines, and the tile with the number $i$ twice can be put in at any place where a walk visits $i$. Every vertex is visited, since it has an edge. A line that contains only tiles with equal numbers consists of one tile, and it can be put into another line. So such lines do not make the number smaller.
+  *Step 1.* The least number of lines that contain all tiles is, for $q\ge1$, the least number of walks that together use every edge of the complete graph with the vertices $0,\ldots,q$ exactly once. First put the tiles with two equal numbers aside; they are inserted at the end. A tile with two different numbers is an edge. A line of tiles, without those with equal numbers, is a walk. Conversely, walks of length $0$ can be left out, and from the others one gets lines, and the tile with the number $i$ twice can be put in at any place where a walk visits $i$. Every vertex is visited, since it has an edge. A line that contains only tiles with equal numbers consists of one tile, and it can be put into another line. So such lines do not make the number smaller.
 
   *Step 2.* For $q=6$ all tiles fit into one line, and its ends are equal. The complete graph with $7$ vertices is connected, and all degrees are $6$. By [[comb.graphs.eulerian]] there is a closed walk that uses every edge once. If a line contains all tiles, its walk uses every edge once. If its ends were different, their degrees would be odd.
 
@@ -38,8 +38,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: The least number of lines that contain all tiles is the least number of walks that together use every
-    edge of the complete graph with the vertices $0,\ldots,q$ exactly once, if $q\ge1$.
+  output: The least number of lines that contain all tiles is, for $q\ge1$, the least number of walks that together
+    use every edge of the complete graph with the vertices $0,\ldots,q$ exactly once.
   title: Lines are walks
 - id: s2
   output: For $q=6$ all tiles fit into one line, and its ends are equal.

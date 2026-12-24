@@ -6,14 +6,14 @@ import { Header } from "../../../../components/Mark";
 import { titleOf } from "../../../../components/Members";
 import { entryName, shelves, type Entry } from "../../../../lib/chapters";
 import { developments } from "../../../../lib/developments";
-import { inquiries, pageOf } from "../../../../lib/inquiries";
+import { designed, pageOf } from "../../../../lib/inquiries";
 import { inline } from "../../../../lib/render";
 import { loadAtom } from "../../../../lib/repo";
 
 type Props = { params: Promise<{ tree: string; chapter: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => [...shelves().values()].flatMap((s) => s.chapters.map((c) => ({ tree: s.tree, chapter: c.key })));
+export const generateStaticParams = () => [...shelves().values()].flatMap((s) => s.chapters.map((c) => ({ tree: s.name, chapter: c.key })));
 
 const find = async (params: Props["params"]) => {
   const { tree, chapter } = await params;
@@ -40,7 +40,7 @@ export default async function ChapterPage({ params }: Props) {
   const f = await find(params);
   if (!f) notFound();
   const { shelf, at, chapter } = f;
-  const members = inquiries().flatMap((q) => q.members.flatMap((m) => (pageOf(m) ? [{ m, page: pageOf(m)!, shows: new Set(m.gathered?.shows ?? developments().get(m.dev!)?.shows) }] : [])));
+  const members = designed().flatMap((q) => q.members.flatMap((m) => (pageOf(m) ? [{ m, page: pageOf(m)!, shows: new Set(m.gathered?.shows ?? developments().get(m.dev!)?.shows) }] : [])));
   const beside = [shelf.chapters[at - 1], shelf.chapters[at + 1]];
   return (
     <>
@@ -50,7 +50,7 @@ export default async function ChapterPage({ params }: Props) {
             Back to the plant
           </Link>
           <i aria-hidden="true" className="crumbs__last" />
-          <Link href={`/library/${shelf.tree}`}>{shelf.title} by subject</Link>
+          <Link href={`/library/${shelf.name}`}>{shelf.title} by subject</Link>
         </nav>
       </Header>
       <main className="page">
@@ -87,7 +87,7 @@ export default async function ChapterPage({ params }: Props) {
               (c, i) =>
                 c && (
                   <li key={c.key}>
-                    <Link href={`/library/${shelf.tree}/${c.key}`} prefetch={false}>
+                    <Link href={`/library/${shelf.name}/${c.key}`} prefetch={false}>
                       {c.title}
                     </Link>
                     <span className="tag">{i ? "next" : "before"}</span>

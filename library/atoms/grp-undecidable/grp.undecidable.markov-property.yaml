@@ -1,0 +1,42 @@
+id: grp.undecidable.markov-property
+kind: definition
+cluster: grp-undecidable
+status: draft
+title: Markov properties of groups
+gist: A property of finitely presented groups is a Markov property if some group has it and some group cannot even
+  be a subgroup of one that has it.
+body: |-
+  A group is *finitely presented* if it can be given by finitely many generators and finitely many relations. Let $E$ be a property of finitely presented groups that is preserved by isomorphisms. It is called a *Markov property* if there are two finitely presented groups $G_+$ and $G_-$ such that
+
+  1. $G_+$ has the property $E$;
+  2. $G_-$ is not isomorphic to a subgroup of any finitely presented group that has the property $E$.
+
+  *Examples*
+
+  | property | $G_+$ | $G_-$ |
+  |---|---|---|
+  | trivial | $1$ | $\mathbb Z/2$ |
+  | finite | $1$ | $\mathbb Z$ |
+  | abelian | $1$ | $S_3$ |
+  | nilpotent, solvable | $1$ | $A_5$ |
+  | free, torsion-free | $1$ | $\mathbb Z/2$ |
+  | the word problem is decidable | $1$ | a group with an undecidable word problem |
+
+  In each of these cases the property passes to subgroups with finitely many generators. So any finitely presented group without the property can be taken as $G_-$.
+
+  *A property that is not of this kind*
+
+  The property $G=G'$ is not a Markov property, because each finitely presented group is a subgroup of a finitely presented group with this property. This is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: recognise
+  reason: Know groups given by generators and relations.
+parts:
+- id: examples
+  title: Examples
+- id: a-property-that-is-not-of-this-kind
+  title: A property that is not of this kind

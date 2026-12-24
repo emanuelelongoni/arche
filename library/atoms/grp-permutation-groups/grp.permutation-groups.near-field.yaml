@@ -1,0 +1,40 @@
+id: grp.permutation-groups.near-field
+kind: definition
+cluster: grp-permutation-groups
+status: draft
+title: Near-fields
+gist: A near-field satisfies the rules of a field, except that multiplication need not be commutative and only one
+  distributive law is required.
+body: |-
+  A *near-field* is a set $F$ with two operations $+$ and $\cdot$ and two different elements $0$ and $1$ such that
+
+  1. $(F,+)$ is an abelian group with the identity $0$,
+  2. $F\setminus\{0\}$ is a group under multiplication with the identity $1$, and $0\cdot a=a\cdot0=0$ for all $a$,
+  3. $a(b+c)=ab+ac$ for all $a,b,c\in F$.
+
+  The other distributive law $(a+b)c=ac+bc$ is not required. If it holds, $F$ is a division ring, and a finite one is a field.
+
+  From 3 we get $a(-b)=-(ab)$.
+
+  *The affine group*
+
+  For $a\in F\setminus\{0\}$ and $b\in F$ consider the map $x\mapsto ax+b$. Since $a(cx+d)+b=(ac)x+(ad+b)$, these maps form a group $\operatorname{Aff}(F)$ of permutations of $F$. It is sharply $2$-transitive: let $x\ne y$ and $u\ne v$. If $ax+b=u$ and $ay+b=v$, then $a(x-y)=u-v$. So $a=(u-v)(x-y)^{-1}$ and $b=u-ax$, and these values are a solution.
+
+  *A near-field with nine elements that is not a field*
+
+  Let $\mathbb F_9$ be the field with $9$ elements. Its nonzero squares form a group of order $4$. Keep the addition, and define
+  $$a\circ b=\begin{cases}ab&\text{if }a\text{ is }0\text{ or a square},\\ab^3&\text{if }a\text{ is not a square}.\end{cases}$$
+  Since $b\mapsto b^3$ is an automorphism of $\mathbb F_9$, condition 3 holds. An element is a square exactly if its cube is one. So $a\circ b$ with $a,b\ne0$ is a square exactly if both or none of $a$ and $b$ are squares. This gives $(a\circ b)\circ c=a\circ(b\circ c)$: on both sides $c$ is cubed as often as there are non-squares among $a,b$, where $c^9=c$, and $b$ is cubed if $a$ is not a square. The identity is $1$. Each equation $a\circ b=1$ with $a\ne0$ has a solution $b$, so $F\setminus\{0\}$ is a group. If $a$ is not a square, $a\circ a=a^4=-1$. So the group has order $8$ and at least $4$ elements whose square is $-1$ besides the two elements of order $4$ among the squares. So $-1$ is the only element of order $2$, and the group is the quaternion group. In particular the multiplication is not commutative.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.multiply-transitive
+  capability: recognise
+  reason: Know sharply 2-transitive actions, for which these structures are made.
+parts:
+- id: the-affine-group
+  title: The affine group
+- id: a-near-field-with-nine-elements-that-is-not-a-field
+  title: A near-field with nine elements that is not a field

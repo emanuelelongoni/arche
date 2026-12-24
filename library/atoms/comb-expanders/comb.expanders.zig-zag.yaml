@@ -1,0 +1,28 @@
+id: comb.expanders.zig-zag
+kind: statement
+cluster: comb-expanders
+status: draft
+title: The zig-zag product
+gist: A large graph of large degree and a small graph can be combined to a large graph of small degree that is almost
+  as good.
+body: |-
+  Let $G$ be a labelled graph of degree $D\ge2$ on $V$ with the labels $I$, given by $\rho$. Let $H$ be a labelled graph of degree $d$ whose set of vertices is $I$, with the labels $J$, given by $\tau$. The *zig-zag product* $G\diamond H$ has the vertices $V\times I$ and the labels $J\times J$. The edge at $(v,i)$ with the number $(a,b)$ is found in three steps:
+
+  (1) go in $H$ from $i$ along the edge $a$: $\tau(i,a)=(i',a')$;
+
+  (2) go in $G$ from $v$ along the edge $i'$: $\rho(v,i')=(w,j')$;
+
+  (3) go in $H$ from $j'$ along the edge $b$: $\tau(j',b)=(j,b')$.
+
+  It leads to $(w,j)$ and has there the number $(b',a')$.
+
+  This is a labelled graph of degree $d^2$ with $|V|\cdot D$ vertices, and
+  $$\lambda(G\diamond H)\le\lambda(G)+\lambda(H)+\lambda(H)^2.$$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.expanders.graph
+  capability: read
+  reason: Know labelled graphs, their operators and the number lambda.

@@ -1,0 +1,35 @@
+id: grp.modular-representations.defect-group
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: The defect group of a block
+gist: To each block belongs a p-subgroup, unique up to conjugation, that measures how far the block is from being
+  a ring of matrices.
+body: |-
+  Let $K$ be an algebraically closed field of characteristic $p>0$, $G$ a finite group and $A=K[G]$. For a subgroup $H$ let $A^H=\{a\in A:hah^{-1}=a\text{ for all }h\in H\}$, and for $Q\le H$ let
+  $$\operatorname{Tr}_Q^H:A^Q\to A^H,\qquad\operatorname{Tr}_Q^H(a)=\sum_{h}hah^{-1},$$
+  where $h$ runs through representatives of the cosets $hQ$ in $H$. The image is denoted by $A_Q^H$. So $A^G=Z(A)$, and $A_Q^G$ is an ideal of $Z(A)$.
+
+  Let $b$ be a block idempotent of $G$.
+
+  (a) Let $D$ be a subgroup with $b\in A_D^G$ such that no proper subgroup of $D$ has this property. Then $D$ is a $p$-group. Every subgroup $H$ with $b\in A_H^G$ contains a conjugate of $D$. So $D$ is unique up to conjugation. It is called a *defect group* of $b$.
+
+  (b) Each module that belongs to $b$ is relatively $D$-projective.
+
+  *Examples*
+
+  If $D=1$, all modules in the block are relatively projective for the trivial subgroup, so they are projective. For $G=S_3$, $p=2$ and $c=(1\,2\,3)$ we have $\operatorname{Tr}_1^G(c)=3(c+c^2)=c+c^2$. So the block $c+c^2$ has the defect group $1$. The block $b=1+c+c^2$ has a Sylow $2$-subgroup as its defect group. The trivial module belongs to it, and it is not projective because $2$ divides $|G|$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.blocks
+  capability: read
+  reason: Know block idempotents.
+- atom: grp.modular-representations.relative
+  capability: recognise
+  reason: Know what it means that a module is relatively projective.
+parts:
+- id: examples
+  title: Examples

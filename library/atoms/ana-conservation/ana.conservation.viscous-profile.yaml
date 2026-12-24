@@ -1,0 +1,29 @@
+id: ana.conservation.viscous-profile
+kind: statement
+cluster: ana-conservation
+status: draft
+title: Jumps as limits of waves with viscosity
+gist: A jump between two values is the limit of travelling waves of the equation with a small viscosity exactly
+  if the graph of the flux stays strictly on the right side of the chord.
+body: |-
+  Let $f:\mathbb R\to\mathbb R$ be continuously differentiable, let $u_-\ne u_+$ and $c$ be real numbers, and let $\ell$ be the linear function with $\ell(u_-)=f(u_-)$ and $\ell(u_+)=f(u_+)$. The following are equivalent.
+
+  (a) There is a twice continuously differentiable $w:\mathbb R\to\mathbb R$ with $w(y)\to u_-$ for $y\to-\infty$ and $w(y)\to u_+$ for $y\to\infty$ such that for every $\varepsilon>0$ the function $u_\varepsilon(x,t)=w\bigl(\frac{x-ct}\varepsilon\bigr)$ satisfies
+  $$u_t+f(u)_x=\varepsilon\,u_{xx}.$$
+
+  (b) $c$ is the slope of $\ell$, and for every $k$ strictly between $u_-$ and $u_+$ we have $f(k)>\ell(k)$ if $u_-<u_+$, and $f(k)<\ell(k)$ if $u_->u_+$.
+
+  In this case $u_\varepsilon(x,t)\to u_-$ for $x<ct$ and $u_\varepsilon(x,t)\to u_+$ for $x>ct$, for $\varepsilon\to0$.
+
+  For $f(u)=\frac{u^2}2$ the condition (b) says that $u_->u_+$ and $c=\frac{u_-+u_+}2$. For $u_-=1$, $u_+=-1$ and $c=0$ a wave is $w(y)=-\frac{e^{y/2}-e^{-y/2}}{e^{y/2}+e^{-y/2}}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.entropy-jump
+  capability: recognise
+  reason: Compare the condition here with the one for entropy solutions.
+- atom: ana.conservation.jump
+  capability: read
+  reason: Know the speed of a jump.

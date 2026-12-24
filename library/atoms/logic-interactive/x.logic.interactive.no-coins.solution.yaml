@@ -1,0 +1,45 @@
+id: x.logic.interactive.no-coins.solution
+kind: solution
+cluster: logic-interactive
+status: draft
+title: The prover can write down everything in advance
+gist: Without random choices all questions can be foreseen, so the whole conversation is a certificate.
+body: |-
+  *The answer*
+
+  Exactly the problems in $\mathbf{NP}$ have such proofs.
+
+  *The argument*
+
+  *Step 1.* If $L$ has an interactive proof with a verifier $V$ without random choices, then $L\in\mathbf{NP}$. For a given $x$ and a given prover the whole conversation is determined, and $V$ accepts with probability $0$ or $1$. So for $x\in L$ there is a prover with whom he accepts, and for $x\notin L$ there is none. Take as certificate the list $a_1,\ldots,a_k$ of the answers of the prover that $V$ reads. Its length is bounded by a polynomial in $|x|$. To check it, carry out the algorithm of $V$ on $x$ and give him $a_i$ as the $i$-th answer. Accept if he accepts. This takes polynomial time. If $x\in L$, the answers of a suitable prover are a certificate. Conversely, if a list $a_1,\ldots,a_k$ is accepted, then $V$ accepts $x$ with the prover whose $i$-th answer is $a_i$, whatever has been said. So $x\in L$.
+
+  *Step 2.* Every problem in $\mathbf{NP}$ has such a proof. The prover sends a certificate, and the verifier checks it. He rejects a word that is longer than the bound for certificates. If $x\in L$, some message is accepted. If $x\notin L$, none is. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+solves: x.logic.interactive.no-coins
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L$ has an interactive proof with a verifier $V$ without random choices, then $L\in\mathbf{NP}$.
+  title: The conversation as a certificate
+- id: s2
+  output: Every problem in $\mathbf{NP}$ has such a proof.
+  title: The other direction
+hypotheses:
+- hypothesis: The verifier makes no random choices
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/NoCoins.lean
+  declaration: Arche.Lessons.ZeroKnowledge.NoCoins.solution
+  scope: 'The full answer: a problem has an interactive proof with a verifier who never makes a random choice if
+    and only if it is in NP, with IP as defined in SumCheck/IP.lean and NP with certificates of polynomial length
+    checked in polynomial time on machines. Both steps are those of the prose; the certificate is the list of answers
+    that the verifier reads, its length is bounded, and the check that carries out the verifier''s algorithm is
+    proved to run in polynomial time.'

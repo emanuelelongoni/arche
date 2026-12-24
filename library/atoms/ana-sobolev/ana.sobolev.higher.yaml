@@ -1,0 +1,48 @@
+id: ana.sobolev.higher
+kind: definition
+cluster: ana-sobolev
+status: draft
+title: Weak derivatives of higher order
+gist: The spaces of functions with several square integrable weak derivatives measure smoothness in the mean.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $k\ge0$ an integer. Functions may have complex values. For a list $\alpha=(\alpha_1,\ldots,\alpha_n)$ of integers $\alpha_j\ge0$ let $|\alpha|=\alpha_1+\cdots+\alpha_n$ and $\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$. A function $g\in L^2(U)$ is the *weak derivative* $\partial^\alpha f$ of $f\in L^2(U)$ if
+  $$\int_Uf\,\partial^\alpha\varphi=(-1)^{|\alpha|}\int_Ug\,\varphi\qquad\text{for all }\varphi\in\mathcal D(U).$$
+  This says that $g$ is the derivative of $f$ in the sense of distributions. The *Sobolev space* $H^k(U)$ consists of the $f\in L^2(U)$ for which $\partial^\alpha f\in L^2(U)$ exists for all $|\alpha|\le k$, with the norm
+  $$\|f\|_{H^k(U)}=\Bigl(\sum_{|\alpha|\le k}\|\partial^\alpha f\|_{L^2(U)}^2\Bigr)^{1/2}.$$
+  So $H^0(U)=L^2(U)$, and the real functions in $H^1(U)$ form the space of this name in [[ana.sobolev.weak]], with an equivalent norm.
+
+  *Completeness*
+
+  $H^k(U)$ is complete. If $(f_j)$ is a Cauchy sequence, then $f_j\to f$ and $\partial^\alpha f_j\to g_\alpha$ in $L^2(U)$. The equation in the definition passes to the limit for each $\varphi$. So $g_\alpha=\partial^\alpha f$.
+
+  *The local spaces*
+
+  Let $H^k_{loc}(U)$ be the set of the measurable functions on $U$ that belong to $H^k(V)$ for each open $V$ whose closure is a compact subset of $U$. We write $V\Subset U$ for such $V$. A smooth function belongs to $H^k_{loc}(U)$ for all $k$, however fast it grows near the boundary of $U$.
+
+  *Products with smooth functions*
+
+  If $f\in H^k_{loc}(U)$ and $\chi\in\mathcal D(U)$, then $\chi f$, extended by $0$, belongs to $H^k(\mathbb R^n)$, and its derivatives follow the product rule. For $k=1$ this is the rule $\partial_i(\chi f)=(\partial_i\chi)f+\chi\,\partial_if$ of [[ana.distributions.rules]] (b), and one repeats it.
+
+  *An example*
+
+  On $U=(-1,1)$ the function $|x|$ is in $H^1(U)$ with the derivative $\operatorname{sgn}x$. It is not in $H^2(U)$, because the derivative of $\operatorname{sgn}x$ is $2\delta$, and this is not given by a function.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.weak
+  capability: read
+  reason: Know weak derivatives of the first order.
+- atom: ana.distributions.rules
+  capability: read
+  reason: Know that derivatives of distributions can be taken in any order.
+parts:
+- id: completeness
+  title: Completeness
+- id: the-local-spaces
+  title: The local spaces
+- id: products-with-smooth-functions
+  title: Products with smooth functions
+- id: an-example
+  title: An example

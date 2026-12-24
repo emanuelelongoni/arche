@@ -1,0 +1,57 @@
+id: nt.kronecker-weber.eg-cubic
+kind: example
+cluster: nt-kronecker-weber
+status: draft
+title: Three cubic fields made of roots of unity
+gist: The roots of three cubic equations with cyclic groups are written as sums of ninth, seventh and thirteenth
+  roots of unity.
+body: |-
+  *The family*
+
+  For every integer $a$ the polynomial $f_a=x^3-ax^2-(a+3)x-1$ is irreducible over $\mathbb Q$, and its group is cyclic of order $3$. Its discriminant is $(a^2+3a+9)^2$. By the theorem of Kronecker and Weber its roots lie in a field $\mathbb Q(e^{2\pi i/n})$. Let $n$ be as small as possible. Then each prime $p$ that divides $n$ is ramified, so it divides $a^2+3a+9$. To see this, write $n=p^km$ with $p\nmid m$. By [[nt.frobenius.cyclotomic]] $p$ is unramified in $\mathbb Q(e^{2\pi i/m})$, and the inertia group of $p$ in $\mathbb Q(e^{2\pi i/n})$ has $\varphi(p^k)$ elements. So this inertia group is the group of all automorphisms that fix $\mathbb Q(e^{2\pi i/m})$. If $p$ is unramified in the cubic field, this group fixes the cubic field by [[nt.kronecker-weber.inertia]]. Then the cubic field lies in $\mathbb Q(e^{2\pi i/m})$, and $n$ is not the smallest number.
+
+  *Ninth roots*
+
+  For $a=0$ we have $f_0=x^3-3x-1$ and the discriminant $3^4$. Put $x=2\cos\varphi$. Then $x^3-3x=2\cos3\varphi$, so the roots are $2\cos\varphi$ with $\cos3\varphi=\frac12$, that is, with $\varphi=\frac\pi9,\frac{7\pi}9,\frac{13\pi}9$. With $\zeta=e^{2\pi i/9}$ we have $2\cos\frac\pi9=-2\cos\frac{8\pi}9=-(\zeta^4+\zeta^5)$.
+
+  *Seventh roots*
+
+  For $a=-1$ we have $f_{-1}=x^3+x^2-2x-1$ and the discriminant $7^2$. With $\zeta=e^{2\pi i/7}$ the roots are $\zeta+\zeta^{-1}$, $\zeta^2+\zeta^{-2}$ and $\zeta^3+\zeta^{-3}$. For $x=\zeta+\zeta^{-1}$ we have $x^2=\zeta^2+2+\zeta^{-2}$ and $x^3=\zeta^3+\zeta^{-3}+3x$. So $x^3+x^2-2x-1$ is the sum of all seven seventh roots of unity, which is $0$.
+
+  *Thirteenth roots*
+
+  For $a=1$ we have $f_1=x^3-x^2-4x-1$ and the discriminant $13^2$. The cubes in $(\mathbb Z/13)^\times$ are $1,5,8,12$. With $\zeta=e^{2\pi i/13}$ the roots of $f_1$ are the negatives of the three sums
+  $$\zeta+\zeta^5+\zeta^8+\zeta^{12},\qquad\zeta^2+\zeta^{10}+\zeta^3+\zeta^{11},\qquad\zeta^4+\zeta^7+\zeta^6+\zeta^9.$$
+  To check this let $A,B,C$ be the three sums. Then $A+B+C=-1$. In $AB$ there are $16$ products, none of them is $1$, and counting them gives $AB=A+2B+C$. The two similar formulas arise from this by $\zeta\mapsto\zeta^2$, which sends $A$ to $B$, $B$ to $C$ and $C$ to $A$. So $AB+BC+CA=4(A+B+C)=-4$, and $ABC=(A+2B+C)C=(B-1)C=BC-C$. By the second formula $BC=A+B+2C$, so $ABC=A+B+C=-1$. So $-A,-B,-C$ are the roots of $x^3-x^2-4x+c$ with $c=-(-A)(-B)(-C)=ABC=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: nt.kronecker-weber.theorem
+  capability: apply
+  reason: Expect that the roots are combinations of roots of unity.
+- atom: nt.kronecker-weber.inertia
+  capability: apply
+  reason: Follow an inertia group to the cubic field.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Know the inertia groups of a cyclotomic field.
+- atom: fld.parameter.eg-specialise
+  capability: apply
+  reason: Take three members of a family of cubics with cyclic groups.
+parts:
+- id: the-family
+  title: The family
+- id: ninth-roots
+  title: Ninth roots
+- id: seventh-roots
+  title: Seventh roots
+- id: thirteenth-roots
+  title: Thirteenth roots
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/KroneckerWeber/EgCubic.lean
+  declaration: Arche.Lessons.MissingAlgebra.KroneckerWeber.EgCubic.egCubic
+  scope: 'All four parts. The family (Cubics.lean): irreducible, cyclic of order 3, discriminant (a²+3a+9)², roots
+    in some ℚ(ζ_n) by our own Kronecker–Weber theorem, and each prime divisor of the smallest n is ramified and
+    divides a²+3a+9 (proved through inertia groups). The roots for a = 0, −1, 1 are as in the text.'

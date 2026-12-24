@@ -1,0 +1,99 @@
+id: geo.blow-ups.resolution.proof
+kind: proof
+cluster: geo-blow-ups
+status: draft
+title: Remove the second coefficient and watch the slopes
+gist: In good coordinates each blow-up lowers all slopes by one as long as the order stays the same, so the order
+  must drop.
+body: |-
+  *The idea*
+
+  The order cannot grow. It could stay the same for ever, if the curve remained concentrated in one point. In suitable coordinates the curve is given by a polynomial $y^m+a_2(x)y^{m-2}+\cdots+a_m(x)$ without the term $y^{m-1}$. Blowing up divides $a_i$ by $x^i$, and this can be repeated only finitely often.
+
+  *The argument*
+
+  *Step 1.* There are coordinates $x,y$ at $0$ and a unit $U$ such that
+  $$F=U\cdot P,\qquad P=y^m+a_2(x)y^{m-2}+a_3(x)y^{m-3}+\cdots+a_m(x),$$
+  where each $a_i$ is $0$ or has at $x=0$ a zero of order at least $i$. By a linear change of coordinates we get $F_m(0,1)\ne0$. Then $y\mapsto F(0,y)$ has a zero of order $m$ at $0$. By [[ana.several-complex.preparation]] $F=U\cdot(y^m+a_1(x)y^{m-1}+\cdots+a_m(x))$. Use $y+\frac{a_1(x)}m$ as a new coordinate in place of $y$. Then the coefficient of $y^{m-1}$ becomes $0$. By [[geo.blow-ups.orders]] (c) the order of $P$ is still $m$. So each term $a_i(x)y^{m-i}$ has the order at least $m$, which is the claim on $a_i$.
+
+  *Step 2.* If $m\ge2$, not all $a_i$ are $0$. Otherwise $F=Uy^m$ is divisible by $y^2$. So the *slope* $\nu=\min_i\frac{\operatorname{ord}a_i}i$, taken over the $i$ with $a_i\ne0$, is a finite number, and $\nu\ge1$.
+
+  *Step 3.* Let $m\ge2$, and let the strict transform have the order $m$ at a point $q$ of $E$; then $q$ is the point $x=t=0$, and there the strict transform has a normal form as in Step 1 with the slope $\nu-1$. As $U(x,xt)$ is a unit, we may work with $P$. The lowest form of $P$ at $(0,1)$ is $1$, so the strict transform does not pass through the direction $(0:1)$. In the other coordinates
+  $$P(x,xt)=x^m\Bigl(t^m+\frac{a_2(x)}{x^2}t^{m-2}+\cdots+\frac{a_m(x)}{x^m}\Bigr).$$
+  Let $q=(0,c)$. By [[geo.blow-ups.orders]] (a) $c$ is an $m$-fold zero of the polynomial in brackets for $x=0$, so this polynomial is $(t-c)^m$. The coefficient of $t^{m-1}$ is $-mc$, and it is $0$. So $c=0$. The coefficients $\frac{a_i}{x^i}$ have the orders $\operatorname{ord}a_i-i$. So the slope is $\nu-1$.
+
+  *Step 4.* The strict transform of a reduced function is reduced at each point of $E$ at which it has a positive order. Let $q=(0,c)$, let $F'$ be the strict transform, and suppose that $F'=G^2H$ near $q$ with $G(q)=0$. We have $G(0,t)\ne0$ for some $t$ near $c$, since otherwise $F'(0,t)=F_m(1,t)$ would be $0$ for all $t$. So by the preparation theorem $t\mapsto G(x,t)$ has a zero near $c$ for each small $x$, and at this zero $t\mapsto F(x,xt)=x^mG^2H$ has a zero of order at least $2$. With $y=xt$ this means: for each small $x\ne0$ the polynomial $P(x,y)$ in $y$ has a multiple zero. So its discriminant, a holomorphic function of $x$, is $0$ for all small $x$. The holomorphic functions near $0\in\mathbb C$ form a ring in which every element $\ne0$ is a unit times a power of $x$, so it is a principal ideal domain. By Gauss's lemma $P$, whose discriminant is $0$, is divisible by the square of a monic polynomial $Q$ of positive degree with coefficients in this ring. The product of $Q(0,y)^2$ with another polynomial is $P(0,y)=y^m$. So $Q(0,y)$ is a power of $y$, and $Q(0)=0$. Then $F$ is divisible by $Q^2$ and is not reduced.
+
+  *Step 5.* The theorem holds. We use induction on $m$. For $m=1$ nothing has to be done: the first blow-up gives the order at most $1$ everywhere. Let $m\ge2$. In each step at most one point over $0$ has the order $m$, by [[geo.blow-ups.orders]] (b). As long as there is such a point, the slope decreases by $1$ in each step, by Step 3, and it is always at least $1$. So after at most $\nu$ steps, rounded down, all orders over $0$ are less than $m$. The points with an order $\ge2$ that have appeared are finitely many, since in each step the sum of the orders over one point is at most the order there. By Step 4 the strict transform is reduced at each of them, and by the induction hypothesis finitely many further steps are enough. If the order of $F'$ at a point is $1$, one of its partial derivatives is not $0$ there, so $F'$ itself can be used as a coordinate. $\blacksquare$
+
+  *Remarks*
+
+  The proof divides by $m$ when it removes the coefficient $a_1$. In characteristic $p$ the theorem is still true, but this step fails if $p$ divides $m$, and one needs another way to measure the progress.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.blow-ups.resolution
+requires:
+- atom: geo.blow-ups.orders
+  capability: apply
+  reason: Bound the orders and change coordinates.
+- atom: ana.several-complex.preparation
+  capability: apply
+  reason: Replace the function by a polynomial in one variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are coordinates $x,y$ at $0$ and a unit $U$ such that $F=U\cdot P,\qquad P=y^m+a_2(x)y^{m-2}+a_3(x)y^{m-3}+\cdots+a_m(x)$.
+  title: A normal form
+- id: s2
+  output: If $m\ge2$, not all $a_i$ are $0$.
+  title: The slope
+  after:
+  - s1
+- id: s3
+  output: Let $m\ge2$, and let the strict transform have the order $m$ at a point $q$ of $E$; then $q$ is the point
+    $x=t=0$, and there the strict transform has a normal form as in Step 1 with the slope $\nu-1$.
+  title: One blow-up
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The strict transform of a reduced function is reduced at each point of $E$ at which it has a positive
+    order.
+  title: Multiple parts do not appear
+  after:
+  - s1
+- id: s5
+  output: The theorem holds.
+  title: The end
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $F$ is reduced
+  used_in:
+  - s2
+  - s4
+  - s5
+  note: Otherwise the slope can be infinite.
+- hypothesis: $F$ has the order $m\ge1$
+  used_in:
+  - s1
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Resolution.lean
+  declaration: Arche.Lessons.GeoBlowUps.Resolution.resolution
+  scope: 'The full statement: a number of steps after which no point over 0 has an order of 2 or more, finitely
+    many points in each step, and a coordinate where the order is 1. The five steps follow the prose, with the preparation
+    theorem proved in Preparation.lean, and the discriminant (as the resultant with the derivative) and Gauss''s
+    lemma in Multiple.lean. Termination follows one nonzero coefficient, whose order drops by i in each step, instead
+    of the minimum that defines the slope. The remark on characteristic p is not formalised.'

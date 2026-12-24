@@ -1,0 +1,51 @@
+id: geo.drums.tones.proof
+kind: proof
+cluster: geo-drums
+status: draft
+title: Compare components
+gist: A function without components along the low tones has too much energy.
+body: |-
+  *The argument*
+
+  For $u\in H^1_0(\Omega)$ let $c_k=\int ue_k$. Then $a(u,e_k)=\lambda_kc_k$. For test functions $u$ this is the equation for $e_k$ in [[ana.sobolev.dirichlet]], and both sides are continuous in $u$ for the norm of $H^1$, in which the test functions are dense.
+
+  *Step 1.* Part (a) holds. Let $a(u,v)=\lambda\int uv$ for all $v$. With $v=e_k$ we get $\lambda_kc_k=\lambda c_k$. So $c_k=0$ for all $k$ with $\lambda_k\ne\lambda$, and $u=\sum c_ke_k$ is a combination of the finitely many $e_k$ with $\lambda_k=\lambda$. Conversely, these combinations satisfy the equation. So they are exactly the space of solutions. The $e_k$ with $\lambda_k=\lambda$ are linearly independent, since they are orthonormal. So the dimension of this space is the number of the $k$ with $\lambda_k=\lambda$.
+
+  *Step 2.* Part (b) holds. The functions $\lambda_k^{-1/2}e_k$ are orthonormal for the inner product $a$, since $a(e_k,e_l)=\lambda_k\int e_ke_l$. So Bessel's inequality gives $a(u,u)\ge\sum_k\lambda_kc_k^2$. Suppose that $\dim E>N_\Omega(\lambda)$. Then there is $u\in E$, $u\ne0$, that satisfies the $N_\Omega(\lambda)$ linear equations $c_k=0$ for $\lambda_k\le\lambda$. So
+  $$a(u,u)\ge\sum_{\lambda_k>\lambda}\lambda_kc_k^2>\lambda\sum_kc_k^2=\lambda\int u^2,$$
+  because not all $c_k$ are $0$. This contradicts the assumption on $E$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.drums.tones
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: apply
+  reason: Expand functions in the orthonormal basis of eigenfunctions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiplicities
+- id: s2
+  output: Part (b) holds.
+  title: Spaces with little energy
+hypotheses:
+- hypothesis: $\Omega$ is open, bounded and not empty
+  used_in:
+  - s1
+  - s2
+  note: It is used through the existence of the eigenfunctions.
+- hypothesis: $a(u,u)\le\lambda\int u^2$ on $E$
+  used_in:
+  - s2
+  note: Only part (b) assumes this.
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Tones.lean
+  declaration: Arche.Lessons.GeoPlane.Tones.tones
+  scope: H¹₀ is the closure of the pairs (φ, ∇φ) of test functions in L² × L², and the statement holds for every
+    list of tones with the properties that ana.sobolev.dirichlet supplies; that such a list exists is cited, not
+    proved. The steps are those of the prose.

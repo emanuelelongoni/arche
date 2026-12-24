@@ -1,5 +1,7 @@
 # A map of the inquiry "one prime at a time"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 24 December 2026. Written by Opus 5.6, at the owner's request, together with the five readings of its spine. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of "orbit sums"](orbit-sums.md), and it begins where that map stops: "what is done with the Sylow counts once they are known" is there named as a neighbour and left out.
 
 Each development has a short handle in bold. The handles are for this document and for the garden only.

@@ -1,0 +1,28 @@
+id: geo.coordinates.scalars
+kind: statement
+cluster: geo-coordinates
+status: draft
+title: The division ring of a plane
+gist: The numbers of a plane are the maps of its translations that keep every direction, and each number except
+  zero is a stretching.
+body: |-
+  Let $\mathcal A$ be an affine plane in which (D1) holds. We write the commutative group $T$ of its translations additively, so $\tau+\rho$ is the composition and $0$ is the identity. Let $K$ be the set of all homomorphisms $\alpha:T\to T$ with $\alpha(T_\pi)\subseteq T_\pi$ for every class $\pi$ of parallel lines.
+
+  (a) With $(\alpha+\beta)(\tau)=\alpha(\tau)+\beta(\tau)$ and $(\alpha\beta)(\tau)=\alpha(\beta(\tau))$ the set $K$ is a ring with $0\ne1$, and $T$ is a left module over $K$.
+
+  (b) Let $P$ be a point. For each $\alpha\in K$, $\alpha\ne0$, there is exactly one dilatation $\sigma$ with $\sigma(P)=P$ and $\alpha(\tau)=\sigma\tau\sigma^{-1}$ for all $\tau\in T$. Every dilatation that fixes $P$ belongs in this way to some $\alpha\ne0$.
+
+  (c) $K$ is a division ring: every $\alpha\ne0$ in $K$ has an inverse in $K$. If $\alpha(\tau)=0$, then $\alpha=0$ or $\tau=0$.
+
+  (d) If also (D2) holds, then for each class $\pi$ and all $\tau,\rho\in T_\pi$ with $\tau\ne0$ there is exactly one $\alpha\in K$ with $\alpha(\tau)=\rho$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.coordinates.translations
+  capability: read
+  reason: Know that the translations form a commutative group that moves every point to every other point.
+- atom: geo.coordinates.rigid
+  capability: read
+  reason: Know the subgroups of translations with a given direction.

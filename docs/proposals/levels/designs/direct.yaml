@@ -1,0 +1,229 @@
+title: Direct products
+question: When is a group a product of two of its subgroups?
+answer: >-
+  When both subgroups are normal, meet only in the identity and together fill the group. Then their elements commute
+  and every element is a pair. The product keeps no trace of any relation between the two, and yet it has subgroups,
+  symmetries and even second factorisations that neither factor shows.
+belongs: >-
+  A reading belongs if two groups stand side by side without acting on one another. If one of them acts on the other,
+  the question is one of complements. Products of many modules, or of rings, have their own inquiries.
+readings:
+  - id: from-inside
+    question: How does one recognise a direct product from inside?
+    role: spine
+    exists: dev.grp.products.direct.normal-complement
+    answer: >-
+      Look for two normal subgroups with trivial intersection that fill the group. A commutator of an element of one
+      with an element of the other lies in both. So trivial intersection makes the factors commute, and it also makes
+      the expression $hk$ unique. Nothing more is needed.
+    opening: >-
+      Six of the twelve symmetries of a hexagon keep an inscribed triangle in place. The half-turn does not, and it
+      commutes with everything. Each symmetry is one of the six, followed or not by the half-turn.
+    able:
+      - recognise a direct product from conditions on two subgroups
+      - prove that normal subgroups with trivial intersection commute
+      - turn a retraction onto a normal subgroup into a second factor
+      - show that a given group has no such factorisation
+    needs:
+      quotient-group/blocks-that-multiply: Both subgroups must be normal.
+      fibres/product-size: Uniqueness of $hk$ is the case of trivial intersection.
+      homs/kernels: A retraction is a homomorphism, and its kernel is the second factor.
+    helps:
+      quotient-group/centralisers-and-normalisers: Normal subgroups that meet trivially commute.
+    atoms: [grp.products.internal-direct-product, grp.products.internal-direct-product-equivalents, grp.products.normal-trivial-intersection-commute,
+      grp.products.multiplication-homomorphism-iff-commute, grp.products.retraction-gives-direct-factor, grp.products.unique-representation-iff-trivial-intersection]
+    shows:
+      proofs: [grp.products.normal-trivial-intersection-commute.proof-commutator-in-both, grp.products.internal-direct-product.proof-multiplication-map]
+      examples: [grp.products.eg-s3-times-c2-is-d6, grp.products.eg-q8-no-pair]
+      refutes: [grp.products.false-dihedral-is-direct, grp.products.false-retraction-without-normality, grp.abelian.false-pairwise-trivial-intersections]
+    leaves:
+      grp.products.internal-direct-product-multiplication-isomorphism: The same theorem in one line.
+      grp.products.retraction-onto-normal-subgroup-product: One half of the statement on retractions.
+
+  - id: in-and-out
+    question: What does a product receive, and what does it send?
+    role: spine
+    answer: >-
+      It receives pairs: a homomorphism into $G \times H$ is one into $G$ and one into $H$, chosen freely. It sends
+      pairs with a condition: a homomorphism out of $G \times H$ is one from each factor, and their images must
+      commute.
+    opening: >-
+      From two copies of the identity map of $S_3$ one makes at once a homomorphism from $S_3$ to $S_3 \times S_3$.
+      Try to make one from $S_3 \times S_3$ to $S_3$ that is the identity on each factor.
+    able:
+      - build and count homomorphisms into and out of a product
+      - explain where the condition that images commute comes from, and why it disappears for abelian targets
+      - characterise the product by its projections alone
+    needs:
+      direct/from-inside: The two factors commute inside the product.
+    helps:
+      homs/out-of-cyclic: Its counts are combined here.
+    atoms: [grp.products.product-universal-property, grp.products.homs-out-of-product, grp.products.product-centre-coordinatewise]
+    shows:
+      proofs: [grp.products.homs-out-of-product.proof-restrict-to-factors]
+      examples: [grp.products.eg-hom-counts-of-cyclic-products]
+      refutes: [grp.products.false-homs-out-are-pairs]
+    leaves:
+      grp.products.maps-into-product: The property for two factors, in other words.
+      grp.products.product-unique-with-projections: Follows from the property, twice.
+      grp.products.product-abelian-iff: Read off the centre.
+    leads:
+      direct/infinitely-many: With infinitely many factors, receiving and sending part ways.
+      free/which-maps-free-group-allow: Some groups send maps with no condition at all.
+
+  - id: infinitely-many
+    question: What changes when there are infinitely many factors?
+    role: tangent
+    answer: >-
+      The product still receives families of maps, but what a homomorphism does on the single factors no longer
+      determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates
+      different from the identity. Every family of homomorphisms from the factors whose images commute in pairs
+      extends to the sum, in exactly one way.
+    opening: >-
+      Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other,
+      but you must stop at some time. Which states of the row can you reach?
+    able:
+      - tell the sum from the product, and say which one a universal property describes
+      - find a homomorphism out of an infinite product that is trivial on every factor but not on the product
+    needs:
+      direct/in-and-out: The case of two factors.
+    atoms: [grp.products.product-universal-property-family, grp.products.homs-from-sum-commuting-images]
+    shows:
+      proofs: [grp.products.homs-from-sum-commuting-images.proof-multiply-over-the-support]
+      refutes: [grp.products.false-sum-is-coproduct-of-groups, grp.products.false-map-out-of-product-determined-by-factors]
+    note: >-
+      The two refutations say different things. One has images that do not commute. The other divides the product of
+      infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
+
+  - id: cyclic
+    question: When is a product of cyclic groups cyclic?
+    role: spine
+    answer: >-
+      For finitely many finite cyclic groups, when no two of the orders have a common factor. In $C_m \times C_n$ the
+      element $(1,1)$ has order $\operatorname{lcm}(m,n)$, which is $mn$ just when $m$ and $n$ are coprime. So a
+      finite cyclic group is the product of its parts at each prime, and these parts cannot be split further.
+    opening: >-
+      Two wheels with three and four teeth turn together, and one tooth of each is marked. The marks meet again after
+      twelve steps. With four and six teeth they also meet after twelve, not twenty-four.
+    able:
+      - decide whether a product of cyclic groups is cyclic, also for three orders like $6$, $10$ and $15$ that have no factor common to all, and compute the largest order of an element
+      - split an element of finite order into commuting powers of coprime orders
+      - solve two congruences, also when the moduli are not coprime
+    needs:
+      direct/from-inside: A cyclic group is recognised as a product of two of its subgroups.
+      order-of-element/commuting: The order of a product of commuting elements.
+    atoms: [grp.products.crt, grp.products.crt-prime-powers, grp.products.cyclic-coprime-splitting, grp.products.product-of-cyclics-cyclic-iff, grp.products.crt-general-gcd]
+    shows:
+      proofs: [grp.products.crt.proof-order-of-one-one, grp.products.cyclic-coprime-splitting.proof-bezout-map, grp.products.crt-general-gcd.proof-count-then-regroup]
+      examples: [grp.products.eg-cyclic-coprime-factors, grp.products.eg-roots-of-unity]
+      refutes: [grp.classification.false-all-abelian-means-cyclic]
+    leaves:
+      grp.products.crt-two-moduli-isomorphism-criterion: The first theorem as a criterion.
+      grp.products.noncoprime-cyclic-factors-product-noncyclic: The other direction, by counting elements of order $p$.
+    leads:
+      split-ring/which-remainders-occur: The isomorphism also respects multiplication, and then it is about rings.
+
+  - id: subgroups
+    question: Which subgroups does a product have besides the obvious ones?
+    role: spine
+    answer: >-
+      Those that match a quotient of a subgroup of one factor with a quotient of a subgroup of the other. A subgroup
+      of $G \times H$ is given by $A_0 \trianglelefteq A \le G$, by $B_0 \trianglelefteq B \le H$ and by an
+      isomorphism from $A/A_0$ to $B/B_0$. It consists of the pairs in $A \times B$ whose cosets correspond. If $G$
+      and $H$ have no isomorphic sections except trivial ones, every subgroup is a product $A \times B$.
+    opening: >-
+      The group $C_2 \times C_2$ has five subgroups. Four are products of subgroups of the factors. The fifth is
+      $\{(0,0),(1,1)\}$, the graph of an isomorphism.
+    able:
+      - list and count the subgroups of a small product
+      - find the two sections and the isomorphism that belong to a given subgroup
+      - build groups by gluing along a common quotient
+    needs:
+      homs/dividing-out-the-kernel: Each projection of the subgroup is divided by its kernel.
+      direct/from-inside: The factors as normal subgroups.
+    atoms: [grp.products.goursat, grp.products.diagonal-subgroup, grp.products.subdirect-is-fibre-product, grp.products.fibre-product,
+      grp.products.normal-subgroup-meeting-factors-trivially]
+    shows:
+      proofs: [grp.products.goursat.proof-graph-of-an-isomorphism, grp.products.diagonal-subgroup.proof-shear-to-a-product]
+      examples: [grp.products.eg-subgroups-of-c2-times-c4, grp.products.eg-equal-sign-pairs, grp.products.eg-a5-times-a4-no-subdirect]
+      refutes: [grp.products.false-subdirect-of-simple-is-everything, grp.products.false-goursat-quotient-is-a-common-quotient]
+    leaves:
+      grp.products.goursat-common-quotient: One direction of the lemma.
+      grp.products.diagonal-overgroups-correspondence: The statement on the diagonal as a correspondence.
+
+  - id: symmetries
+    question: What are the symmetries of a product?
+    role: spine
+    answer: >-
+      At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into
+      the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when
+      every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors
+      the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
+    opening: >-
+      A group with two elements has no symmetry but the identity. The product of two such groups has six.
+    able:
+      - decide when the automorphism group of a product is the product of automorphism groups
+      - write an automorphism of a product of abelian groups as a matrix, and count them in small cases
+      - find a shear, and say which homomorphism into a centre it comes from
+    needs:
+      direct/in-and-out: An endomorphism of a product is a matrix of maps in and out.
+    atoms: [grp.products.aut-of-product-factorwise, grp.products.aut-of-coprime-product, grp.products.aut-of-power, grp.products.endomorphisms-as-matrices,
+      grp.products.central-automorphisms-of-product]
+    shows:
+      proofs: [grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic, grp.products.endomorphisms-as-matrices.proof-both-universal-properties]
+      examples: [grp.products.eg-aut-of-s3-times-c2, grp.products.pair-klein-and-c2-c3, grp.products.eg-aut-of-c4-times-c2]
+      refutes: [grp.products.false-centreless-product-aut]
+    leaves:
+      grp.products.automorphisms-become-inner: Belongs with the semidirect product by the whole automorphism group.
+      grp.products.coordinate-factor-quotients: Known from the first reading.
+      grp.pgroups.central-shear-automorphisms: The same shear in a $p$-group that is not a product.
+
+  - id: cancelling
+    question: May a common factor be cancelled?
+    role: tangent
+    answer: >-
+      Yes for finite groups: if $A \times G \cong B \times G$ then $A \cong B$. A finite group is determined by the
+      number of homomorphisms into it from every finite group, and these numbers multiply. For infinite groups it is
+      false, even when $G$ is infinite cyclic.
+    opening: >-
+      Suppose $A \times G$ and $B \times G$ are isomorphic. The isomorphism may mix the coordinates, and it need not
+      carry $A$ to $B$ or $G$ to $G$. How can $A$ be recovered from the product?
+    able:
+      - deduce an isomorphism of finite groups from equal counts of homomorphisms
+      - explain why the proof stops at infinite groups
+    needs:
+      direct/in-and-out: Maps into a product are pairs, so their numbers multiply.
+      homs/dividing-out-the-kernel: Homomorphisms are sorted by their kernels, and each is an injective map of a quotient.
+    atoms: [grp.products.cancellation, grp.products.hom-counts-determine-group]
+    shows:
+      proofs: [grp.products.cancellation.proof-divide-the-hom-counts, grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms]
+      refutes: [grp.products.false-cancellation-for-infinite-groups, grp.products.false-infinite-cyclic-is-cancellable]
+    leaves:
+      grp.products.cancellation-forms-equivalent: Three ways to say the same.
+      grp.series.krull-remak-schmidt: The other proof, by uniqueness of indecomposable factors.
+
+  - id: central-product
+    question: What is a central product?
+    role: tangent
+    answer: >-
+      Two groups that commute, generate the whole and share a central subgroup. It is $G \times H$ divided by the
+      pairs $(a, \theta(a)^{-1})$, where the isomorphism $\theta$ matches a piece of one centre with a piece of the
+      other. The factors are no longer determined: $D_4$ and $D_4$ give the same group as $Q_8$ and $Q_8$.
+    opening: >-
+      Adjoin to $Q_8$ a new element $c$ that commutes with everything and has $c^2 = -1$. The eight old elements and
+      their eight products with $c$ make sixteen. Do the same to $D_4$, with $c^2$ equal to the half-turn. Are the two
+      groups of order sixteen the same?
+    able:
+      - build a central product, find its order and its centre in small cases
+      - tell the mixed product of $D_4$ and $Q_8$ from the two unmixed ones by counting involutions
+      - prove that the two unmixed ones are isomorphic, by choosing new generators
+    needs:
+      direct/subgroups: What is divided out is the graph of an isomorphism, followed by inversion.
+    atoms: [grp.products.commuting-subgroups-product, grp.products.central-product-depends-on-amalgam,
+      grp.products.central-products-of-d4-and-q8-involutions, grp.products.d4-c4-is-q8-c4, grp.products.d4-d4-is-q8-q8]
+    shows:
+      proofs: [grp.products.d4-c4-is-q8-c4.proof-replace-the-reflection,
+        grp.products.central-products-of-d4-and-q8-involutions.proof-count-pairs-with-matching-squares,
+        grp.products.d4-d4-is-q8-q8.proof-regroup-the-generators]
+      refutes: [grp.products.false-central-product-determines-factors]
+      terms: [grp.pgroups.central-product]

@@ -1,0 +1,38 @@
+id: grp.hall.numbers
+kind: definition
+cluster: grp-hall
+status: draft
+title: Hall numbers
+gist: They count the subgroups of a finite abelian p-group for which both the subgroup and the quotient have a given
+  shape.
+body: |-
+  Let $p$ be a prime number. For a partition $\lambda=(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_l>0)$ let
+  $$M_\lambda=\mathbb Z/p^{\lambda_1}\oplus\cdots\oplus\mathbb Z/p^{\lambda_l}.$$
+  Every finite abelian $p$-group is isomorphic to $M_\lambda$ for exactly one partition $\lambda$, its *type*. A decomposition into cyclic groups exists by [[grp.abelian.finite-structure]], and the partition is unique by [[grp.abelian.type-of-p-group-unique]]. The order of $M_\lambda$ is $p^{|\lambda|}$ with $|\lambda|=\lambda_1+\cdots+\lambda_l$. The trivial group has the empty partition as its type. We write $(1^r)$ for the partition with $r$ parts $1$. The groups of this type are the elementary abelian groups of order $p^r$.
+
+  For partitions $\lambda,\mu,\nu$ the *Hall number* $G^\lambda_{\mu\nu}(p)$ is the number of subgroups $N$ of $M_\lambda$ such that $N$ has the type $\mu$ and $M_\lambda/N$ has the type $\nu$. It is $0$ unless $|\lambda|=|\mu|+|\nu|$.
+
+  *A first table*
+
+  Let $\lambda=(2,1)$, so that $M_\lambda=\mathbb Z/p^2\oplus\mathbb Z/p$. The elements of order $1$ or $p$ form a group of order $p^2$, so there are $p+1$ subgroups of order $p$. The subgroup $pM_\lambda$ has a quotient of type $(1,1)$. Any other subgroup $N$ of order $p$ does not contain $pM_\lambda$, so the quotient has an element of order $p^2$ and the type $(2)$. Hence
+  $$G^{(2,1)}_{(1)\,(1,1)}(p)=1,\qquad G^{(2,1)}_{(1)\,(2)}(p)=p.$$
+
+  For fixed $\lambda,\mu,\nu$ the number $G^\lambda_{\mu\nu}(p)$ is a polynomial in $p$ with integer coefficients. This is a theorem, stated in [[grp.hall.polynomials]], and the polynomial is called the *Hall polynomial*.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.type-of-p-group-unique
+  capability: read
+  reason: Know that a finite abelian p-group is described by one partition.
+relations:
+- relation: illuminates
+  target: grp.hall.polynomials
+  reason: The numbers are values of polynomials at the prime.
+- relation: uses
+  target: grp.abelian.finite-structure
+  reason: Every finite abelian group is a direct sum of cyclic groups of prime power order.
+parts:
+- id: a-first-table
+  title: A first table

@@ -1951,7 +1951,10 @@ import Arche.Lessons.Index.X76
 import Arche.Lessons.Index.X77
 import Arche.Lessons.Index.X78
 import Arche.Lessons.Index.X79
+import Arche.Lessons.Index.MissingNumbers
 import Arche.Lessons.Index.X80
+import Arche.Lessons.Index.MissingComputation
+import Arche.Lessons.Index.MissingAnalysis
 import Arche.Lessons.Colourings.Brooks
 import Arche.Lessons.Colourings.Vizing
 import Arche.Lessons.Haar.ClosedSubgroups
@@ -1989,6 +1992,8 @@ import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Index.C25
 import Arche.Lessons.Index.C26
 import Arche.Lessons.Index.T01
+import Arche.Lessons.Index.MissingGeometry
+import Arche.Lessons.Index.L01
 import Arche.Lessons.Index.U24
 import Arche.Lessons.Index.W17
 import Arche.Lessons.Index.W13
@@ -2172,6 +2177,7 @@ import Arche.Lessons.Induction.NormalDegree
 import Arche.Lessons.Induction.Real
 import Arche.Lessons.Induction.Recognise
 import Arche.Lessons.Induction.Splitting
+import Arche.Lessons.Index.MissingAlgebra
 import Arche.Lessons.LieGroups.Bch
 import Arche.Lessons.LieGroups.Derivative
 import Arche.Lessons.LieGroups.FalseSurjective

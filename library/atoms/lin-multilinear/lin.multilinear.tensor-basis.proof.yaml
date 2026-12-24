@@ -1,0 +1,90 @@
+id: lin.multilinear.tensor-basis.proof
+kind: proof
+cluster: lin-multilinear
+status: draft
+title: Read off one coefficient by a bilinear map
+gist: A bilinear map that is one on a single pair of basis vectors and zero on all others proves independence.
+body: |-
+  *The idea*
+
+  To see that a coefficient in a combination of the $v_i\otimes w_j$ is determined, one needs a linear map on $V\otimes W$ that reads it. The universal property supplies it from a bilinear map.
+
+  *The argument*
+
+  *Step 1.* For each bilinear $f:V\times W\to X$ there is exactly one linear $\sigma:V\otimes W\to X$ with $\sigma(v\otimes w)=f(v,w)$. In [[lin.tensor.quotient]] $V\otimes W$ is the quotient of a space $\mathcal F$ with the basis $V\times W$ by the span $S$ of the relations. Let $F:\mathcal F\to X$ be the linear map with $F((v,w))=f(v,w)$. As $f$ is bilinear, $F$ vanishes on the generators of $S$. So $F$ induces $\sigma$. It is the only one, because the elementary tensors span $V\otimes W$ by [[lin.tensor.spans]].
+
+  *Step 2.* The vectors $v_i\otimes w_j$ are a basis of $V\otimes W$. If $v=\sum a_iv_i$ and $w=\sum b_jw_j$, then $v\otimes w=\sum a_ib_j\,v_i\otimes w_j$. So these vectors span the space. For $(k,l)\in I\times J$ the map $(v,w)\mapsto v_k^*(v)w_l^*(w)$, the product of two coefficients, is bilinear. By the first step it gives a linear map $V\otimes W\to K$ that is $1$ on $v_k\otimes w_l$ and $0$ on all other $v_i\otimes w_j$. If $\sum c_{ij}v_i\otimes w_j=0$, this map shows $c_{kl}=0$.
+
+  *Step 3.* The map $\Phi$ exists, and it is injective. The map that sends $(f,w)$ to the linear map $v\mapsto f(v)w$ is bilinear. By the first step it gives $\Phi$. Let $t\in V^*\otimes W$ with $\Phi(t)=0$. Collect the terms with the same $w_j$ to write $t=\sum_jf_j\otimes w_j$ with only finitely many $f_j\ne0$. For all $v$ we have $0=\Phi(t)(v)=\sum_jf_j(v)w_j$. As the $w_j$ are independent, $f_j(v)=0$ for all $j$ and $v$. So all $f_j=0$ and $t=0$.
+
+  *Step 4.* The image of $\Phi$ consists of the linear maps with an image of finite dimension. For $t=\sum_{m=1}^rf_m\otimes x_m$ the image of $\Phi(t)$ lies in the span of $x_1,\ldots,x_r$. Conversely let $T:V\to W$ be linear, and let $x_1,\ldots,x_r$ be a basis of its image. Write $T(v)=\sum_mf_m(v)x_m$. The coefficients $f_m$ are linear functions of $v$, so $T=\Phi(\sum f_m\otimes x_m)$.
+
+  *Step 5.* The map $\Phi$ is surjective if and only if $V$ or $W$ has finite dimension. If one of them does, then every linear map $V\to W$ has an image of finite dimension. If both $I$ and $J$ are infinite, choose different $i_1,i_2,\ldots$ in $I$ and different $j_1,j_2,\ldots$ in $J$. The linear map that sends $v_{i_m}$ to $w_{j_m}$ and the other basis vectors to $0$ has an image of infinite dimension. $\blacksquare$
+
+  *Remarks*
+
+  If $V=K^n$ and $W=K^m$ have their usual bases, $\Phi$ sends $e_j^*\otimes e_i$ to the matrix with a single $1$ in row $i$ and column $j$. So (a) says in this case that a matrix is determined by its entries.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.multilinear.tensor-basis
+requires:
+- atom: lin.tensor.universal
+  capability: apply
+  reason: Turn a bilinear map into a linear map on the tensor product.
+- atom: lin.tensor.quotient
+  capability: apply
+  reason: Check that a bilinear map vanishes on the relations.
+- atom: lin.tensor.spans
+  capability: apply
+  reason: Write every tensor as a sum of elementary ones.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Define linear maps by their values on a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each bilinear $f:V\times W\to X$ there is exactly one linear $\sigma:V\otimes W\to X$ with $\sigma(v\otimes
+    w)=f(v,w)$.
+  title: Bilinear maps factor
+- id: s2
+  output: The vectors $v_i\otimes w_j$ are a basis of $V\otimes W$.
+  title: The basis
+  after:
+  - s1
+- id: s3
+  output: The map $\Phi$ exists, and it is injective.
+  title: The map to linear maps is injective
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The image of $\Phi$ consists of the linear maps with an image of finite dimension.
+  title: The image
+  after:
+  - s3
+- id: s5
+  output: The map $\Phi$ is surjective if and only if $V$ or $W$ has finite dimension.
+  title: When it is everything
+  after:
+  - s4
+hypotheses:
+- hypothesis: The scalars form a field.
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Forms/TensorBasis.lean
+  declaration: Arche.Lessons.MissingAlgebra.Forms.TensorBasis.tensorBasis
+  scope: 'Parts (a), (b), (c) for all vector spaces over a field with arbitrary bases, for the tensor product defined
+    as the quotient of the free space on the pairs by the relations of bilinearity. Follows the five steps: a bilinear
+    map vanishes on the relations, the product of two coordinates reads off one coefficient, terms with the same
+    basis vector are collected, a basis of the image gives the preimage, and a map between two countable parts of
+    the bases has an infinite image. The remark on matrices is the companion remark.'

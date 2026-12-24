@@ -1,0 +1,19 @@
+id: logic.complexity.adleman
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Coins can be replaced by advice
+gist: For each length of the input one fixed list of coin results is right for all inputs, so problems in BPP have
+  small circuits.
+body: (Adleman) Every problem in $\mathbf{BPP}$ has polynomial circuits.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: read
+  reason: Know what an algorithm with coins has to achieve.
+- atom: logic.complexity.p-circuits
+  capability: state
+  reason: Know what it means that a problem has polynomial circuits.

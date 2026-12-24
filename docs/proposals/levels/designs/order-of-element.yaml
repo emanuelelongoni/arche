@@ -1,0 +1,204 @@
+title: The order of an element
+question: What does the order of one element know?
+answer: >-
+  Which powers of the element agree. If all are different, the order is infinite. If the order is $n$, then $g^i =
+  g^j$ exactly when $n$ divides $i - j$, so all questions about powers of $g$ are questions about integers modulo $n$.
+  In a finite group the order divides the number of elements. For two elements of finite orders that commute, the
+  orders nearly decide the order of the product. Without commuting these bounds are lost: two reflections of a line
+  have order two, and their product can be a translation, of infinite order.
+belongs: >-
+  A reading belongs if it starts from the orders of elements, and uses no more than powers, products and counting.
+  What all powers of one element together look like as a group belongs to the inquiry on one generator.
+readings:
+  - id: come-back
+    question: When do the powers of an element come back?
+    role: spine
+    answer: >-
+      Either never, and then all powers are different and the order is infinite, or for the first time after $n$
+      steps. Then $n$ is the order, $g^i = g^j$ exactly when $n$ divides $i - j$, and the order of $g^k$ is
+      $n/\gcd(n,k)$. In a finite group every element comes back.
+    opening: >-
+      Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit
+      before you are back at the start? Can you tell for steps of any length, without walking?
+    able:
+      - find the order of an element from one positive power that is $e$, by testing the divisors of the exponent
+      - compute the order of $g^k$ when $g$ has finite order, and decide whether $g^j$ and $g^k$ have the same powers
+      - count the solutions of $x^m = e$ among the powers of $g$
+    needs:
+      group-laws/brackets: Powers and the laws of exponents.
+    atoms: [grp.foundations.distinct-powers, grp.foundations.exponent-divisibility-criterion, grp.foundations.order-of-power,
+      grp.foundations.powers-of-a-power, grp.foundations.roots-of-identity-among-powers, grp.foundations.finite-group-is-torsion,
+      grp.foundations.exponent-and-element-orders]
+    shows:
+      terms: [grp.foundations.order-of-element, grp.foundations.torsion, grp.foundations.exponent-of-group]
+      proofs: [grp.foundations.distinct-powers.proof-reduce-to-one-power, grp.foundations.order-of-power.proof-solve-the-divisibility,
+        grp.foundations.finite-group-is-torsion.proof-two-powers-coincide]
+      examples: [grp.foundations.eg-orders-of-residues-mod-12, grp.foundations.eg-powers-of-an-element-of-order-100, grp.foundations.eg-quarter-turn-and-shear]
+      refutes: [grp.foundations.false-kth-power-trivial-means-order-k, grp.foundations.false-order-of-power-is-n-over-k,
+        grp.foundations.false-torsion-group-is-finite]
+    leaves:
+      grp.foundations.order-of-power-finite: Half of the statement on the order of a power.
+      grp.foundations.order-of-power-infinite: If all powers of $g$ are different, so are all powers of $g^k$ for $k \ne 0$. An exercise.
+      grp.foundations.powers-of-a-power-gcd: Part of the statement on the powers of a power.
+    leads:
+      cyclic/integers: The integers $k$ with $g^k = e$ are the multiples of one number. That is a fact about the integers.
+
+  - id: divides
+    question: Why does the order of an element divide the order of a finite group?
+    role: spine
+    answer: >-
+      Multiplying by $g$ moves the elements of a finite group round in circles. Every circle has $|g|$ elements,
+      because $g^k x = x$ happens only when $g^k = e$, wherever one starts. So the circles cut the group into parts of
+      equal size.
+    opening: >-
+      Take the eight residues $1, 2, 4, 7, 8, 11, 13, 14$ modulo fifteen. Draw an arrow from each to its double, and
+      follow the arrows. Start again, and multiply by $14$ instead. What do the circles of one picture have in common?
+    able:
+      - draw the circles of multiplication by an element, and read its order from them
+      - use $g^{|G|} = e$ in a finite group to compute a large power
+      - show that a group whose order is prime consists of the powers of any element other than $e$
+    needs:
+      order-of-element/come-back: The powers of $g$ and when they agree.
+      group-laws/table: Multiplying by $g$ is a bijection, and one may cancel.
+    atoms: [grp.foundations.order-divides-group-order]
+    shows:
+      proofs: [grp.foundations.order-divides-group-order.proof-cycles-of-translation]
+      examples: [grp.foundations.eg-translation-by-8-modulo-12, grp.foundations.eg-cycles-of-left-multiplication-in-s3]
+      refutes: [grp.foundations.false-element-of-group-order, grp.foundations.false-order-divisible-by-four-gives-order-four]
+    leaves:
+      grp.foundations.order-divides-abelian-group-order: For abelian groups there is a second proof, by multiplying all elements together. A good exercise.
+    leads:
+      fibres/equal-cosets: The circles are the cosets of the powers of $g$. Any subgroup cuts the group in this way.
+      remainders/what-powers-modulo-n: For the units modulo $n$ this is the theorem of Fermat and Euler.
+
+  - id: commuting
+    question: What is the order of a product of commuting elements?
+    role: spine
+    answer: >-
+      If the orders are finite, $m$ and $n$, it divides $\operatorname{lcm}(m,n)$ and is a multiple of
+      $\operatorname{lcm}(m,n)/\gcd(m,n)$. If $m$ and $n$ have no common factor, it is $mn$. In general it can be
+      smaller than the least common multiple, but some product of a power of one and a power of the other has exactly
+      that order.
+    opening: >-
+      Among the residues modulo twelve under addition, $4$ has order three and $6$ has order two. What order has their
+      sum? Now take $3$ and $9$, both of order four.
+    able:
+      - bound the order of a product of commuting elements, and compute it when the orders are coprime
+      - construct an element whose order is the least common multiple
+      - show with two transpositions that the upper bound fails when the elements do not commute, and with a transposition and a three-cycle that the lower bound fails
+    needs:
+      order-of-element/come-back: Orders are compared by divisibility.
+    atoms: [grp.foundations.commuting-powers, grp.foundations.commuting-coprime-orders, grp.foundations.order-of-commuting-product,
+      grp.foundations.element-of-lcm-order, grp.foundations.order-of-several-commuting-product, grp.foundations.pairwise-coprime-orders-product,
+      grp.foundations.product-order-forces-pairwise-coprime]
+    shows:
+      proofs: [grp.foundations.commuting-powers.proof-move-one-factor-at-a-time, grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor,
+        grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor,
+        grp.foundations.element-of-lcm-order.proof-split-the-lcm-into-coprime-parts]
+      examples: [grp.foundations.eg-sums-in-z12-against-the-bounds, grp.foundations.eg-element-of-order-12-from-orders-4-and-6]
+      refutes: [grp.foundations.false-commuting-product-order-is-lcm, grp.foundations.false-coprime-orders-without-commuting,
+        grp.foundations.false-product-of-finite-orders-finite]
+    leaves:
+      grp.foundations.commuting-coprime-product-order: Part of the statement on coprime orders.
+      grp.foundations.order-of-commuting-product-bounds: Part of the statement on two commuting elements.
+      grp.foundations.lcm-order-exists: The existence alone, without the recipe.
+    leads:
+      direct/cyclic: Two commuting elements of coprime orders give one element that generates both.
+
+  - id: pieces
+    question: How is an element made from pieces of prime power order?
+    role: spine
+    answer: >-
+      In one way only. If the order of $g$ is a product of factors that are coprime in pairs, then $g$ is a product of
+      commuting elements with these orders, and there is no second choice. The pieces are powers of $g$. So most
+      questions about one element can be asked for one prime at a time.
+    opening: >-
+      Let $g$ be a sixth of a turn. Find two powers of $g$, one of order two and one of order three, whose product is
+      $g$. Now suppose that $g$ lies in some large group. Could there be another such pair, not made of powers of $g$,
+      if the two must commute?
+    able:
+      - find the pieces of an element as powers of it
+      - prove that they are the only ones that commute
+      - give an example with two splittings when the pieces need not commute
+    needs:
+      order-of-element/commuting: The order of a product of commuting elements.
+    atoms: [grp.foundations.coprime-factorisation, grp.foundations.primary-factorisation-of-element]
+    shows:
+      proofs: [grp.foundations.coprime-factorisation.proof-bezout-split,
+        grp.foundations.primary-factorisation-of-element.proof-exponents-then-peel-off-one-factor]
+      examples: [grp.foundations.eg-order-30-split-into-three-factors]
+      refutes: [grp.foundations.false-factorisation-unique-without-commuting, grp.foundations.false-factorisation-without-coprimality]
+    leaves:
+      grp.foundations.coprime-factorisation-exists-unique: The theorem for two factors in short form.
+    leads:
+      sylow/all-normal: When can a whole finite group be split like this, one prime at a time?
+
+  - id: pairs
+    question: Why do elements of order two decide a parity?
+    role: spine
+    answer: >-
+      In a finite group put every element together with its inverse. Only the elements with $x^2 = e$ stay alone. So
+      their number is even or odd as $|G|$ is, and since $e$ is one of them, a group of even order has an element of
+      order two. In a finite abelian group the same pairs give the product of all elements. If there is exactly one
+      element of order two, the product is that element, and otherwise it is $e$. Modulo a prime this is Wilson's
+      theorem.
+    opening: >-
+      Compute $1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 \cdot 6$ modulo seven, but first look for factors that undo each
+      other. Which factors are left over?
+    able:
+      - prove that a finite group of even order has an odd number of elements of order two
+      - find the product of all elements of a finite abelian group
+      - prove for $n \ge 2$ that $(n-1)! \equiv -1$ modulo $n$ exactly when $n$ is prime
+    needs:
+      subgroups/test: Orders are known there. In an abelian group the elements with $x^2 = e$ form a subgroup, and one pairs its elements in a second way.
+    helps:
+      order-of-element/divides: 'The converse: an element of order two makes the order of the group even.'
+    atoms: [grp.foundations.even-order-has-involution, grp.foundations.order-of-conjugate, grp.foundations.unique-involution-central,
+      grp.foundations.product-of-all-elements, grp.foundations.wilson-theorem, grp.foundations.wilson-primality-criterion]
+    shows:
+      terms: [grp.foundations.involution]
+      proofs: [grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse,
+        grp.foundations.unique-involution-central.proof-conjugate-has-the-same-order,
+        grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation,
+        grp.foundations.wilson-theorem.proof-pair-residues-with-inverses, grp.foundations.wilson-primality-criterion.proof-proper-divisor]
+      examples: [grp.foundations.eg-products-of-all-elements]
+      refutes: [grp.foundations.false-every-involution-is-central, grp.foundations.false-wilson-for-composite]
+    leaves:
+      grp.foundations.involution-forces-even-order: The easy direction.
+    leads:
+      fixed-points/cauchy: For a prime $p$ in place of two, pairs become rings of $p$ elements that are turned.
+
+  - id: small-exponents
+    question: Which rules for powers make a group abelian?
+    role: tangent
+    answer: >-
+      If every element is its own inverse, or if $(ab)^2 = a^2b^2$ always holds, the group is abelian. The third power
+      is weaker: there are groups in which $x^3 = e$ for all $x$ and which are not abelian. If $(ab)^n = a^nb^n$ holds
+      for all $a$ and $b$ and three consecutive exponents, it is enough. Two consecutive exponents are in general not
+      enough, $3$ and $4$ for example, though a pair that contains $2$ is. A finite group in which every element is
+      its own inverse has $2^k$ elements.
+    opening: >-
+      Suppose every element of a group is its own inverse. Must $ab$ be equal to $ba$? And if instead $xxx = e$ for
+      every $x$?
+    able:
+      - turn a rule for powers into a rule for products by cancelling
+      - show that a finite group with $x^2 = e$ for all $x$ has $2^k$ elements
+      - name the example that stops the pattern at the third power
+    needs:
+      subgroups/test: The group of exponent two is built up from smaller subgroups. The laws of exponents and the orders of elements are known there.
+    helps:
+      quotient-group/centralisers-and-normalisers: If $(ab)^3 = a^3b^3$ for all $a$ and $b$, every cube lies in the centre.
+    atoms: [grp.foundations.exponent-two-abelian, grp.foundations.square-law-abelian, grp.foundations.shifted-power-law,
+      grp.foundations.three-consecutive-powers, grp.foundations.cube-law, grp.foundations.exponent-two-order]
+    shows:
+      proofs: [grp.foundations.exponent-two-abelian.proof-expand-the-square, grp.foundations.square-law-abelian.proof-cancel-outer-factors,
+        grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities,
+        grp.foundations.exponent-two-order.proof-each-new-generator-doubles]
+      refutes: [grp.foundations.false-exponent-three-abelian, grp.foundations.false-two-consecutive-powers,
+        grp.foundations.false-one-exponent-law-forces-abelian]
+      examples: [grp.foundations.eg-power-laws-in-s3]
+    leads:
+      direct/from-inside: A finite group of exponent two is a product of groups of order two.
+    note: >-
+      Give the group with $27$ elements as triples modulo three, with $(x,y,z)(x',y',z') = (x+x',\, y+y',\,
+      z+z'+xy')$. No matrices are needed.

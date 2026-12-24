@@ -1,0 +1,22 @@
+id: nt.elliptic.hasse
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Hasse's bound
+gist: The number of points of an elliptic curve over a field with q elements differs from q + 1 by at most twice
+  the square root of q.
+body: |-
+  (a) Let $F$ be a finite field with $q$ elements, $q$ odd, and let $E:y^2=x^3+ax+b$ be an elliptic curve over $F$. Then
+  $$\bigl||E(F)|-(q+1)\bigr|\le2\sqrt q.$$
+
+  (b) Let $p$ be a prime number, and let $C$ be a cubic curve
+  $$y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$$
+  with coefficients in $\mathbb F_p$ that has no singular point, also over larger fields. Let $N$ be the number of its solutions in $\mathbb F_p^2$, increased by $1$ for the point at infinity. Then $|N-(p+1)|\le2\sqrt p$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: read
+  reason: Know the points of an elliptic curve over a field.

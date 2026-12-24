@@ -1,0 +1,130 @@
+id: ring.ore.goldie.proof
+kind: proof
+cluster: ring-ore
+status: draft
+title: Essential left ideals contain regular elements
+gist: Partial maps on large left ideals form a ring, and the finiteness conditions put a regular element into each
+  of these ideals.
+body: |-
+  *The idea*
+
+  In a domain that satisfies Ore's condition all nonzero left ideals meet each other. With zero divisors this is too much to ask. The left ideals that meet every nonzero left ideal take their place. They are called *essential*. The main point is that each of them contains a regular element.
+
+  *The argument*
+
+  Let $R$ be prime and left Goldie. We write $l(a)$ for $l(\{a\})$. Finite intersections of essential left ideals are essential. If $E$ is essential and $f:L\to R$ is a homomorphism of left modules on a left ideal $L$, then the preimage $f^{-1}(E)$ meets every nonzero left ideal $N\subseteq L$: either $f(N)=0$, or $f(N)$ meets $E$. So for essential $L$ the preimage is essential.
+
+  *Step 1.* A left ideal $N$ in which every element is nilpotent is $0$. Suppose $N\ne0$. Choose $0\ne a\in N$ with $l(a)$ as large as possible. Let $x\in R$. We show $axa=0$. Suppose not. As $axa\in N$ and $l(axa)\supseteq l(a)$, we have $l(axa)=l(a)$. The element $xa\in N$ is nilpotent, so $(ax)^ja=a(xa)^j=0$ for some $j$. Take the least one. Then $j\ge2$ and $(ax)^{j-1}\cdot axa=(ax)^ja=0$. So $(ax)^{j-1}\in l(axa)=l(a)$ and $(ax)^{j-1}a=0$, a contradiction. So $aRa=0$, and $a=0$ since $R$ is prime.
+
+  *Step 2.* Every essential left ideal $E$ contains an element $c$ with $l(c)=0$. Every nonzero left ideal contains an element $a$ with $a\neq0$ and $l(a)=l(a^2)$: by the first step it contains an element $b$ that is not nilpotent, the left ideals $l(b)\subseteq l(b^2)\subseteq\cdots$ become constant, and a high power of $b$ is as wanted. Choose such an $a_1\in E$. If $E\cap l(a_1)\ne0$, choose such an $a_2$ in it. If $E\cap l(a_1)\cap l(a_2)\ne0$, choose $a_3$ in it, and so on. So $a_ja_i=0$ for $j>i$. The sum $Ra_1+Ra_2+\cdots$ is direct. For let $r_1a_1+\cdots+r_ka_k=0$. Multiply by $a_1$ from the right. This gives $r_1a_1^2=0$, so $r_1a_1=0$. Then multiply by $a_2$, and so on. As there are no infinite direct sums, the process stops with $E\cap l(a_1)\cap\cdots\cap l(a_k)=0$. As $E$ is essential, $l(a_1)\cap\cdots\cap l(a_k)=0$. Let $c=a_1+\cdots+a_k\in E$. If $rc=0$, then $ra_i=0$ for all $i$, because the sum is direct. So $r=0$.
+
+  *Step 3.* If $l(z)$ is essential, then $z=0$. Let $Z$ be the set of all such $z$. It is a left ideal: $l(z)\cap l(z')\subseteq l(z+z')$, and $l(rz)$ is the preimage of $l(z)$ under $x\mapsto xr$. Let $z\in Z$. The left ideals $l(z^n)$ become constant, say $l(z^n)=l(z^{n+1})$ with $n\geq1$. If $z^n\ne0$, there is $r$ with $0\ne rz^n\in l(z)$. So $rz^{n+1}=0$, but $rz^n\ne0$, a contradiction. So all elements of $Z$ are nilpotent, and $Z=0$ by the first step.
+
+  *Step 4.* If $l(c)=0$, then $Rc$ is essential and $c$ is regular. So every essential left ideal contains a regular element. Let $N$ be a left ideal with $N\cap Rc=0$. The sum $N+Nc+Nc^2+\cdots$ is direct: if $n_0+n_1c+\cdots+n_kc^k=0$, then $n_0\in N\cap Rc=0$, and one can cancel $c$ on the right, as $l(c)=0$. The left ideals $Nc^i$ are isomorphic to $N$. As there is no infinite direct sum, $N=0$. So $Rc$ is essential. If $cy=0$, then $Rc\subseteq l(y)$, so $l(y)$ is essential and $y=0$ by the third step. The last claim follows with the second step.
+
+  *Step 5.* $R$ has a ring $Q$ of left fractions. Consider the homomorphisms of left modules $f:E\to R$ on essential left ideals $E$, written on the right. Two of them are equivalent if they agree on an essential left ideal. The classes form a ring $Q$, where $x(f+g)=xf+xg$ and $x(fg)=(xf)g$. The sum is defined on the intersection of the domains and the product on the preimage of the domain of $g$, and these are essential. For $r\in R$ let $\varrho_r$ be the map $x\mapsto xr$. If $\varrho_r$ is $0$ on an essential left ideal $E$, then $E\subseteq l(r)$ and $r=0$ by the third step. So $r\mapsto\varrho_r$ embeds $R$ in $Q$. If $c$ is regular, then $xc\mapsto x$ is a homomorphism on the left ideal $Rc$, which is essential by the fourth step. It is inverse to $\varrho_c$. Finally let $f:E\to R$ be any of these maps. By the fourth step $E$ contains a regular $c$. With $b=cf$ we have $(xc)f=xb$ for all $x$, so $\varrho_cf=\varrho_b$ and $f=\varrho_c^{-1}\varrho_b$.
+
+  *Step 6.* $Q\cong M_n(D)$ with a division ring $D$. Finitely many elements of $Q$ have a common denominator: if they are given by maps $f_i$, take a regular $c$ in the intersection of the domains, so $\varrho_cf_i\in R$. Let $L$ be a left ideal of $Q$, and $N=L\cap R$. By Zorn's lemma [[grp.order.zorn]] there is a left ideal $N'$ of $R$ that is as large as possible with $N\cap N'=0$. Then $N+N'$ is essential, because a left ideal that does not meet it could be added to $N'$. So $N+N'$ contains a regular element, which is a unit of $Q$, and $L+QN'=Q$. If $q\in L\cap QN'$, write $q=\sum q_in_i$ with $n_i\in N'$. For a common denominator $c$ of the $q_i$ we get $cq\in N'\cap L=N'\cap N=0$, so $q=0$. So $Q=L\oplus QN'$. By [[ring.noncomm.semisimple]] $Q$ is semisimple. Let $T\ne0$ be a two-sided ideal of $Q$. Then $T\cap R\ne0$, as one sees by multiplying an element with its denominator. This two-sided ideal $T'$ of $R$ is essential: for a left ideal $N\ne0$ we have $0\ne T'N\subseteq T'\cap N$, because $R$ is prime. So $T$ contains a regular element, a unit of $Q$, and $T=Q$. A product of several matrix rings has other two-sided ideals. So by [[ring.noncomm.wedderburn]] $Q\cong M_n(D)$.
+
+  *Step 7.* If $R$ has a ring of left fractions $Q\cong M_n(D)$, then $R$ is prime and left Goldie. Let $\bigoplus N_i$ be a direct sum of left ideals of $R$. The sum of the $QN_i$ is direct as well, because a relation can be multiplied by a common denominator. Such a denominator exists: for $c_1^{-1}a_1$ and $c_2^{-1}a_2$ write $c_1c_2^{-1}=c^{-1}d$ in $Q$. Then $cc_1=dc_2$ is a unit of $Q$ in $R$, so it is regular, and it is a common denominator. Now $Q$ is a sum of $n$ simple left modules, so at most $n$ of the $N_i$ are not $0$. For $S\subseteq R$ the set $l(S)$ is the intersection of $R$ with the left annihilator of $S$ in $Q$. If $l(S)\subsetneq l(S')$, then with $S_1=\{s\in R:l(S)s=0\}$ and $S_1'=\{s\in R:l(S')s=0\}$ we have $l(S)=l(S_1)$, $l(S')=l(S'_1)$ and $S'_1\subseteq S_1$. So the annihilators of $S_1$ and $S_1'$ in $Q$ form a strictly ascending pair of left ideals of $Q$. So chains of left annihilators in $R$ have at most the length $n$.
+
+  Finally let $aRb=0$ with $a\ne0$. The set $J=\{r\in R:rRb=0\}$ is a two-sided ideal of $R$ that contains $a$. Let $c\in R$ be regular. As $Jc\subseteq J$, the left ideals $QJ\subseteq QJc^{-1}\subseteq QJc^{-2}\subseteq\cdots$ of $Q$ ascend. They become constant, so $QJc^{-k}=QJc^{-k-1}$ for some $k$, and $QJ=QJc^{-1}$. As every element of $Q$ is $c^{-1}r$ with $r\in R$, the left ideal $QJ$ is two-sided. As $Q$ is simple, $QJ=Q$. So $1=q_1j_1+\cdots+q_mj_m$ with $j_i\in J$, and a common denominator $c$ of the $q_i$ satisfies $c\in J$. So $cb=0$ and $b=0$. $\blacksquare$
+
+  *Remarks*
+
+  For a domain that satisfies Ore's condition every nonzero left ideal is essential and every nonzero element is regular. Then $Q$ is the division ring of fractions, and $n=1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.ore.goldie
+requires:
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Recognise a simple semisimple ring as a matrix ring.
+- atom: ring.noncomm.semisimple
+  capability: apply
+  reason: Show semisimplicity by finding complements of left ideals.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Choose a left ideal as large as possible beside a given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A left ideal $N$ in which every element is nilpotent is $0$.
+  title: Nil ideals vanish
+- id: s2
+  output: Every essential left ideal $E$ contains an element $c$ with $l(c)=0$.
+  title: Elements with no left annihilator
+  after:
+  - s1
+- id: s3
+  output: If $l(z)$ is essential, then $z=0$.
+  title: The singular ideal vanishes
+  after:
+  - s1
+- id: s4
+  output: If $l(c)=0$, then $Rc$ is essential and $c$ is regular.
+  title: Regular elements
+  after:
+  - s2
+  - s3
+- id: s5
+  output: $R$ has a ring $Q$ of left fractions.
+  title: The ring of fractions
+  after:
+  - s3
+  - s4
+- id: s6
+  output: $Q\cong M_n(D)$ with a division ring $D$.
+  title: It is a matrix ring
+  after:
+  - s4
+  - s5
+- id: s7
+  output: If $R$ has a ring of left fractions $Q\cong M_n(D)$, then $R$ is prime and left Goldie.
+  title: The converse
+hypotheses:
+- hypothesis: $R$ is prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: There is no infinite direct sum of left ideals.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: Left annihilators satisfy ACC.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: $R$ has a ring of left fractions that is isomorphic to $M_n(D)$.
+  used_in:
+  - s7
+  note: Only for the converse.
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Modules/Goldie.lean
+  declaration: Arche.Lessons.MissingAlgebra.Modules.Goldie.goldie
+  scope: 'Part (a), for every ring with 1 ≠ 0, by the seven steps of the prose (Steps 1 to 5 in Essential.lean):
+    nil left ideals, the sequence a_1, a_2, … with a_j a_i = 0, the singular ideal, the sum N + Nc + Nc² + …, the
+    ring of partial maps on essential left ideals, the complement QN′, and for the converse the ascending chain
+    QJc⁻ᵏ. Also that ACC on left ideals gives both finiteness conditions. In Step 7 the finiteness of direct sums
+    and of chains of annihilators is taken from the chain condition of Q; the bound n is not formalised. The common
+    denominator in Step 6 is the one of Step 7. Wedderburn''s theorem is our certificate. Part (b), the semiprime
+    case, is quoted in the atom and is not formalised.'

@@ -1,0 +1,29 @@
+id: nt.explicit.riemann-hypothesis
+kind: statement
+cluster: nt-explicit
+status: draft
+title: The Riemann hypothesis as a statement on primes
+gist: All nontrivial zeros lie on the critical line exactly if π(x) differs from li(x) by at most a constant times √x·ln x.
+body: |-
+  For $x\ge2$ let $\pi(x)$ be the number of primes $p\le x$, let $\psi(x)=\sum_{p^k\le x}\ln p$, where the sum is over the primes $p$ and the integers $k\ge1$, and let $\operatorname{li}(x)=\int_2^x\frac{du}{\ln u}$. The following statements are equivalent.
+
+  (a) (The Riemann hypothesis) Every zero $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ satisfies $\operatorname{Re}\rho=\frac12$.
+
+  (b) There is a constant $C$ with $|\psi(x)-x|\le C\sqrt x\,\ln^2x$ for all $x\ge2$.
+
+  (c) There is a constant $C$ with $|\pi(x)-\operatorname{li}(x)|\le C\sqrt x\,\ln x$ for all $x\ge2$.
+
+  (d) For every $a>\frac12$ there is a constant $C$ with $|\psi(x)-x|\le Cx^a$ for all $x\ge2$.
+
+  The theorem says only that the four statements stand or fall together. It does not say whether they are true.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.continuation
+  capability: state
+  reason: The hypothesis concerns the zeros in the critical strip.
+- atom: nt.explicit.formula
+  capability: recognise
+  reason: Each zero contributes a wave whose size is given by its real part.

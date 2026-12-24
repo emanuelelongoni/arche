@@ -1,0 +1,18 @@
+id: logic.interactive.false-same-colours
+kind: refuted-claim
+cluster: logic-interactive
+status: draft
+title: Locking the same colours again
+gist: Each round shows only two different colours, so it seems unnecessary to permute the colours anew.
+body: In the protocol of [[logic.interactive.three-colouring]] the prover may choose the permutation $\pi$ once
+  at the beginning and use it in all rounds. Since the pair of colours seen in each single round is still uniformly
+  distributed among the six pairs of different colours, the pairs seen in several rounds have the same distribution
+  as independent uniform pairs, and the proof keeps its perfect zero knowledge.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.three-colouring
+  capability: read
+  reason: Know the rounds and the reason for the random permutation.

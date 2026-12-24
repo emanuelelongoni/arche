@@ -1,0 +1,26 @@
+id: lin.further.exponential-parts
+kind: statement
+cluster: lin-further
+status: draft
+title: The two parts of an operator and of its exponential
+gist: The exponential respects the splitting into a diagonalisable and a nilpotent part, and it changes neither
+  the number nor the sizes of the Jordan blocks.
+body: |-
+  Let $T$ be an operator on a complex vector space $V$ of finite dimension, and let $T=D+N$ with $DN=ND$, $D$ diagonalisable and $N$ nilpotent. Let $e^T=\sum_{k\ge0}\frac{T^k}{k!}$. Then
+
+  (a) $e^T=e^D+e^D(e^N-1)$ is the splitting of $e^T$ into its diagonalisable part $e^D$ and its nilpotent part $e^D(e^N-1)$.
+
+  (b) $T$ is diagonalisable if and only if $e^T$ is diagonalisable.
+
+  (c) For $\mu\ne0$ and $m\ge1$ the number of the Jordan blocks of $e^T$ of size $m$ for $\mu$ is the number of all Jordan blocks of $T$ of size $m$ for eigenvalues $\lambda$ with $e^\lambda=\mu$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.jordan-chevalley
+  capability: read
+  reason: Know the only splitting into commuting diagonalisable and nilpotent parts.
+- atom: lin.operator.jordan
+  capability: read
+  reason: Know Jordan blocks and how their number is found.

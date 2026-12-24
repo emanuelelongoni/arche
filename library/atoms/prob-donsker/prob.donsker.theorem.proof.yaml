@@ -1,0 +1,98 @@
+id: prob.donsker.theorem.proof
+kind: proof
+cluster: prob-donsker
+status: draft
+title: Put the walk on a Brownian path
+gist: On a common probability space the walk is a Brownian path read at slightly wrong times, and continuity makes
+  the error small.
+body: |-
+  *The idea*
+
+  Realise the walk as $S_k=B_{T_k}$. By the law of large numbers $T_k$ is about $k$. So after rescaling the walk is a Brownian path whose clock is slightly wrong. A continuous path changes little if the time changes little.
+
+  *The argument*
+
+  *Step 1.* We may assume that $S_k=B_{T_k}$ with a Brownian motion $B$ and times $T_k$ as in the theorem on embedding; then with $B^{(n)}_t=\frac1{\sqrt n}B_{nt}$ we have $W_n\bigl(\frac kn\bigr)=B^{(n)}_{T_k/n}$, and each $B^{(n)}$ is a Brownian motion. The number $E(F(W_n))$ depends only on the distribution of $(X_1,\ldots,X_n)$. By [[prob.donsker.embedding]] the variables $B_{T_k}-B_{T_{k-1}}$ have the same distribution as the $X_k$. The process $B^{(n)}$ is a Brownian motion by [[prob.brownian.scaling]] (b).
+
+  *Step 2.* Almost surely $\delta_n=\max_{0\le k\le n}\bigl|\frac{T_k}n-\frac kn\bigr|\to0$. By [[prob.martingales.strong-law]] $\frac{T_k}k\to1$ almost surely. For such an outcome let $\varepsilon>0$ and choose $m$ with $|T_k-k|\le\varepsilon k$ for all $k\ge m$. Then $\delta_n\le\max\bigl(\varepsilon,\frac1n\max_{k<m}|T_k-k|\bigr)$, which is at most $\varepsilon$ for all large $n$.
+
+  *Step 3.* For every $\varepsilon>0$ we have $P(\|W_n-B^{(n)}\|\ge\varepsilon)\to0$, where $B^{(n)}$ is restricted to $[0,1]$. For a continuous function $w$ on $[0,2]$ and $h>0$ let $\omega(w,h)$ be the maximum of $|w(s)-w(t)|$ over all $s,t\in[0,2]$ with $|s-t|\le h$. Let $0<h\le1$ and suppose that $\delta_n+\frac1n\le h$. Let $t\in[\frac{k-1}n,\frac kn]$ with $1\le k\le n$. The value $W_n(t)$ lies between $B^{(n)}_{T_{k-1}/n}$ and $B^{(n)}_{T_k/n}$. Both times are in $[0,2]$ and differ from $t$ by at most $\delta_n+\frac1n\le h$. So $|W_n(t)-B^{(n)}_t|\le\omega(B^{(n)},h)$. As $B^{(n)}$ is distributed as $B$,
+  $$P(\|W_n-B^{(n)}\|\ge\varepsilon)\le P\bigl(\delta_n+\tfrac1n>h\bigr)+P(\omega(B,h)\ge\varepsilon).$$
+  For fixed $h$ the first term tends to $0$ by Step 2. The second one is as small as we like for small $h$, since the continuous paths of $B$ are uniformly continuous on $[0,2]$, so that $\omega(B,h)\to0$ for $h\to0$.
+
+  *Step 4.* $E(F(W_n))\to E(F(B))$. Let $|F|\le K$. For $w\in C$ and $\varepsilon>0$ let
+  $$m_\varepsilon(w)=\sup\{|F(w')-F(w'')|:\|w'-w\|<\varepsilon,\ \|w''-w\|<\varepsilon\}.$$
+  The set of the $w$ with $m_\varepsilon(w)>s$ is open for each real $s$, so $m_\varepsilon$ is a Borel function. It is at most $2K$, and $m_\varepsilon(w)\to0$ for $\varepsilon\to0$ if $F$ is continuous at $w$. So $E(m_\varepsilon(B))\to0$ by dominated convergence. Since $B^{(n)}$ is distributed as $B$,
+  $$|E(F(W_n))-E(F(B))|=|E(F(W_n)-F(B^{(n)}))|\le E(m_\varepsilon(B^{(n)}))+2K\,P(\|W_n-B^{(n)}\|\ge\varepsilon).$$
+  The first term is $E(m_\varepsilon(B))$. Choose $\varepsilon$ such that it is small, and then let $n\to\infty$ and use Step 3.
+
+  *Step 5.* If $\Phi:C\to\mathbb R$ is a Borel function that is almost surely continuous at $B$, then $\Phi(W_n)$ converges in distribution to $\Phi(B)$. For a bounded continuous $g:\mathbb R\to\mathbb R$ the function $F=g\circ\Phi$ satisfies the assumptions, so $E(g(\Phi(W_n)))\to E(g(\Phi(B)))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: prob.donsker.theorem
+requires:
+- atom: prob.donsker.embedding
+  capability: apply
+  reason: Realise the walk by the values of a Brownian motion at random times.
+- atom: prob.martingales.strong-law
+  capability: apply
+  reason: Show that the random times are close to the integers.
+- atom: prob.brownian.scaling
+  capability: apply
+  reason: Rescale the Brownian motion without changing its distribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $S_k=B_{T_k}$ with a Brownian motion $B$ and times $T_k$ as in the theorem on embedding;
+    then with $B^{(n)}_t=\frac1{\sqrt n}B_{nt}$ we have $W_n\bigl(\frac kn\bigr)=B^{(n)}_{T_k/n}$, and each $B^{(n)}$
+    is a Brownian motion.
+  title: The walk on a Brownian path
+- id: s2
+  output: Almost surely $\delta_n=\max_{0\le k\le n}\bigl|\frac{T_k}n-\frac kn\bigr|\to0$.
+  title: The times are nearly right
+  after:
+  - s1
+- id: s3
+  output: For every $\varepsilon>0$ we have $P(\|W_n-B^{(n)}\|\ge\varepsilon)\to0$, where $B^{(n)}$ is restricted
+    to $[0,1]$.
+  title: The paths are close
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $E(F(W_n))\to E(F(B))$.
+  title: Functions of paths
+  after:
+  - s3
+- id: s5
+  output: If $\Phi:C\to\mathbb R$ is a Borel function that is almost surely continuous at $B$, then $\Phi(W_n)$
+    converges in distribution to $\Phi(B)$.
+  title: The last statements
+  after:
+  - s4
+hypotheses:
+- hypothesis: The $X_i$ are independent with the same distribution
+  used_in:
+  - s1
+- hypothesis: $E(X_i)=0$ and $E(X_i^2)=1$
+  used_in:
+  - s1
+  - s2
+  note: They are needed for the embedding and give the mean waiting time one.
+- hypothesis: $F$ is bounded and almost surely continuous at $B$
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Donsker.lean
+  declaration: Arche.Lessons.ProbDonsker.Donsker.donsker_theorem
+  scope: 'Both statements, for any Brownian motion with continuous paths on any probability space: E(F(W_n)) → E(F(B))
+    for bounded Borel F almost surely continuous at B, and convergence in distribution of Φ(W_n). All five steps
+    follow the prose, with the embedding, the strong law, the modulus of continuity on [0,2] and the oscillation
+    m_ε; W_n is defined by a formula and shown to have the prescribed values at k/n and to be linear in between.
+    The path space is C([0,1]) with its Borel sets.'

@@ -1,0 +1,19 @@
+id: comb.expanders.base
+kind: statement
+cluster: comb-expanders
+status: draft
+title: A small graph with a large gap
+gist: Over a finite field, moving along the vectors of powers of one element mixes well, because a polynomial has
+  few zeros.
+body: |-
+  Let $q$ be a prime number and $k\ge1$. Let $V=\mathbb F_q^{k+1}$ and $I=\mathbb F_q\times\mathbb F_q$. For $a\in V$ and $(x,y)\in I$ let
+  $$\rho(a,(x,y))=\bigl(a+y\,(1,x,x^2,\ldots,x^k),\,(x,-y)\bigr).$$
+  This is a labelled graph $H_{q,k}$ of degree $q^2$ with $q^{k+1}$ vertices, and $\lambda(H_{q,k})\le\frac kq$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.expanders.graph
+  capability: read
+  reason: Know labelled graphs and the number lambda.

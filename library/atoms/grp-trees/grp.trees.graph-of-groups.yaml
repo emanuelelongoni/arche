@@ -1,0 +1,38 @@
+id: grp.trees.graph-of-groups
+kind: definition
+cluster: grp-trees
+status: draft
+title: Graphs of groups
+gist: A graph whose vertices and edges carry groups describes one group that is glued from the vertex groups along
+  the edge groups.
+body: |-
+  In this definition a *graph* $Y$ consists of a set of vertices, a set $E$ of oriented edges, two maps $o,t$ from $E$ to the vertices, and a map $e\mapsto\bar e$ on $E$ with $\bar{\bar e}=e\ne\bar e$ and $o(\bar e)=t(e)$. The edge $e$ leads from $o(e)$ to $t(e)$, and $\bar e$ is the same edge in the other direction. Let $Y$ be connected and not empty.
+
+  A *graph of groups* on $Y$ gives a group $G_v$ for each vertex $v$, a group $G_e=G_{\bar e}$ for each edge $e$, and an injective homomorphism $\alpha_e:G_e\to G_{t(e)}$ for each $e\in E$.
+
+  Let $F$ be the group that arises from the free product of all $G_v$ and the free group with the basis $E$ by the relations
+  $$\bar e=e^{-1},\qquad e\,\alpha_e(a)\,e^{-1}=\alpha_{\bar e}(a)\qquad(e\in E,\ a\in G_e).$$
+  Let $T$ be a *maximal subtree* of $Y$, that is, a subgraph that is a tree and contains all vertices. It exists by Zorn's lemma, because $Y$ is connected. The *fundamental group* of the graph of groups with respect to $T$ is the quotient
+  $$\pi=F/\langle\!\langle e:e\text{ is an edge of }T\rangle\!\rangle .$$
+
+  *Special cases*
+
+  Let all groups $G_e$ be trivial. Then the relations say only $\bar e=e^{-1}$. So $F$ is the free product of all $G_v$ and of the free group with one direction of each edge as a basis. In $\pi$ the edges of $T$ become $1$. So $\pi$ is the free product of all $G_v$ and of a free group, which has a basis of one direction of each edge outside $T$. If the groups $G_v$ are trivial too, $\pi$ is this free group.
+
+  Let $Y$ have two vertices $u,v$ and one edge $e$ between them. Then $e$ is in $T$, and the relations become $\alpha_e(a)=\alpha_{\bar e}(a)$ for $a\in G_e$. So $\pi$ is the amalgam $G_u*_{G_e}G_v$.
+
+  Let $Y$ have one vertex and one loop $e$. Then $T$ has no edge, and the relation $e\,\alpha_e(a)\,e^{-1}=\alpha_{\bar e}(a)$ is that of an HNN extension of the vertex group with the letter $e$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.amalgam
+  capability: recognise
+  reason: An amalgam belongs to a graph with one edge and two vertices.
+- atom: grp.trees.hnn
+  capability: recognise
+  reason: An HNN extension belongs to a graph with one loop.
+parts:
+- id: special-cases
+  title: Special cases

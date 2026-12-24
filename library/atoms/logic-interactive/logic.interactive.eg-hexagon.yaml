@@ -1,0 +1,37 @@
+id: logic.interactive.eg-hexagon
+kind: example
+cluster: logic-interactive
+status: draft
+title: A hexagon and two triangles
+gist: Two graphs with the same degrees are told apart in the blind test, and two drawings of the hexagon are not.
+body: |-
+  *Two different graphs*
+
+  Let $G_0$ be the hexagon with the edges $12,23,34,45,56,61$, and let $G_1$ consist of the triangles $123$ and $456$. Both have six vertices, six edges, and all degrees are $2$. Suppose that the verifier sends the graph $H$ with the edges
+  $$14,\ 46,\ 61,\ 23,\ 35,\ 52.$$
+  From $1$ one can only reach $4$ and $6$. So $H$ consists of two triangles, and the prover answers $b'=1$. He is right in every round, since each shuffled hexagon is connected and each shuffled pair of triangles is not.
+
+  *Two equal graphs*
+
+  Now let $G_1$ be the hexagon with the edges $13,35,52,26,64,41$. This is $\varphi(G_0)$ for the permutation $\varphi$ that sends $1,2,3,4,5,6$ to $1,3,5,2,6,4$. A hexagon $H$ on the six vertices is mapped to itself by $12$ permutations. So for each of the $\frac{720}{12}=60$ possible graphs $H$ there are $12$ permutations $\sigma$ with $\sigma(G_0)=H$ and $12$ with $\sigma(G_1)=H$. The prover sees $H$ and knows no more than before. In ten rounds he is always right with probability $2^{-10}<0.001$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.graph-non-isomorphism
+  capability: read
+  reason: Know the protocol for two graphs.
+parts:
+- id: two-different-graphs
+  title: Two different graphs
+- id: two-equal-graphs
+  title: Two equal graphs
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/Hexagon.lean
+  declaration: Arche.Lessons.ZeroKnowledge.Hexagon.example_hexagon
+  scope: 'All statements of the example, with the vertices 0 to 5 in place of 1 to 6: edges and degrees, the graph
+    H and what can be reached from 1, the answer of the prover who tests connectedness and his success in every
+    round, the permutation of the second hexagon, the 60 graphs with 12 permutations each, and the probability 2^(-10)
+    < 0.001 for every prover. The number 12 is proved by the images of two neighbouring vertices, which the prose
+    does not explain.'

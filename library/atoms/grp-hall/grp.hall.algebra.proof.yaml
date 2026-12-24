@@ -1,0 +1,60 @@
+id: grp.hall.algebra.proof
+kind: proof
+cluster: grp-hall
+status: draft
+title: Chains of subgroups and duality
+gist: Both ways to put brackets count chains of two subgroups, and the group of characters exchanges subgroups and
+  quotients.
+body: |-
+  *The argument*
+
+  *Step 1.* The product is associative, and the coefficient of $u_\lambda$ in a product of $s$ basis elements counts chains as stated. The coefficient of $u_\lambda$ in $(u_\mu u_\nu)u_\varrho$ is $\sum_\kappa G^\kappa_{\mu\nu}G^\lambda_{\kappa\varrho}$. The number $G^\lambda_{\kappa\varrho}$ counts the subgroups $N_2$ of $M_\lambda$ of type $\kappa$ with a quotient of type $\varrho$, and for each of them $G^\kappa_{\mu\nu}$ counts the subgroups $N_1$ of $N_2$ of type $\mu$ such that $N_2/N_1$ has the type $\nu$. So the sum is the number of chains $N_1\le N_2\le M_\lambda$ with quotients of the types $\mu,\nu,\varrho$ from the bottom to the top.
+
+  The coefficient of $u_\lambda$ in $u_\mu(u_\nu u_\varrho)$ is $\sum_\kappa G^\lambda_{\mu\kappa}G^\kappa_{\nu\varrho}$. Here we first choose $N_1$ of type $\mu$ with a quotient of type $\kappa$, and then a subgroup of type $\nu$ in $M_\lambda/N_1$ with a quotient of type $\varrho$. Such a subgroup is $N_2/N_1$ for exactly one $N_2$ with $N_1\le N_2\le M_\lambda$, and $(M_\lambda/N_1)/(N_2/N_1)\cong M_\lambda/N_2$. So the same chains are counted. The claim on longer products follows by induction on $s$, with $N_{s-1}$ in the role of $N_2$.
+
+  *Step 2.* The element $u_\varnothing$ is the identity. The only subgroup of $M_\lambda$ of type $\varnothing$ is $0$, and its quotient has the type $\lambda$. The only subgroup with a quotient of type $\varnothing$ is $M_\lambda$ itself.
+
+  *Step 3.* The product is commutative. For a finite abelian group $M$ let $M^*$ be the group of homomorphisms from $M$ to $\mathbb Q/\mathbb Z$. It is isomorphic to $M$. For a subgroup $N$ let $N^\perp$ be the group of all $\chi\in M^*$ that vanish on $N$. The map $N\mapsto N^\perp$ is a bijection from the subgroups of $M$ to the subgroups of $M^*$. The elements of $N^\perp$ are the characters of $M/N$, so $N^\perp\cong(M/N)^*\cong M/N$. Restriction to $N$ gives $M^*/N^\perp\cong N^*\cong N$, because every character of $N$ extends to $M$. So for $M=M_\lambda$ the subgroups of type $\mu$ with a quotient of type $\nu$ correspond to the subgroups of $M^*\cong M_\lambda$ of type $\nu$ with a quotient of type $\mu$. This gives $G^\lambda_{\mu\nu}(p)=G^\lambda_{\nu\mu}(p)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.hall.algebra
+requires:
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: Passing to annihilators exchanges a subgroup with its quotient.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: A finite abelian group is isomorphic to its group of characters.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of a quotient are subgroups that contain the kernel.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product is associative, and the coefficient of $u_\lambda$ in a product of $s$ basis elements counts
+    chains as stated.
+  title: Associativity and longer products
+- id: s2
+  output: The element $u_\varnothing$ is the identity.
+  title: The identity
+- id: s3
+  output: The product is commutative.
+  title: Commutativity
+hypotheses:
+- hypothesis: the groups are finite abelian p-groups
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/HallAlgebra/Algebra.lean
+  declaration: Arche.Lessons.HallAlgebra.Algebra.hallAlgebra
+  scope: The Hall product on the free abelian group with the basis u_mu is that of a commutative ring with the identity
+    of the empty partition, and the coefficients of a product of s basis elements count the chains of subgroups
+    with the given types. As in the prose, associativity compares two counts of chains N_1 <= N_2, commutativity
+    uses the dual group, and the general formula is an induction on s. The numerical example in the statement atom
+    is not formalised.

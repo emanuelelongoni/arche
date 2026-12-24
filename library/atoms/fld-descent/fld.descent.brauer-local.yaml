@@ -1,0 +1,29 @@
+id: fld.descent.brauer-local
+kind: statement
+cluster: fld-descent
+status: draft
+title: The Brauer group of a local field
+gist: Over a local field a central division algebra is determined by one fraction between zero and one.
+body: |-
+  Let $K$ be a local field with the valuation $v$ and a uniformiser $\pi$. For $n\ge1$ let $K_n$ be the unramified extension of $K$ of degree $n$, and let $\varphi$ be its Frobenius automorphism.
+
+  (a) Every central simple algebra of finite dimension over $K$ is split by some $K_n$. A central division algebra $D$ with $\dim_KD=n^2$ contains a field that is isomorphic to $K_n$.
+
+  (b) There is an isomorphism
+  $$\operatorname{inv}:\operatorname{Br}(K)\to\mathbb Q/\mathbb Z,\qquad[(K_n,\varphi,a)]\mapsto\frac{v(a)}n\ \text{ modulo }1.$$
+
+  (c) For each $n\ge1$ and each $r$ with $0<r\le n$ that is coprime to $n$ there is exactly one central division algebra of dimension $n^2$ with $\operatorname{inv}=\frac rn$ modulo $1$, namely $(K_n,\varphi,\pi^r)$, and these are all.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.unramified
+  capability: read
+  reason: Know the unramified extensions and the Frobenius automorphism.
+- atom: ring.simple-algebras.cyclic
+  capability: read
+  reason: Know cyclic algebras.
+- atom: ring.simple-algebras.brauer
+  capability: read
+  reason: Know the Brauer group.

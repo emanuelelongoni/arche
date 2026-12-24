@@ -1,0 +1,23 @@
+id: x.nt.elliptic.no-other-point
+kind: problem
+cluster: nt-elliptic
+status: draft
+title: Curves with one point only
+gist: Decide for which odd q an elliptic curve over a field with q elements can have no point except the one at
+  infinity.
+body: Let $F$ be a finite field with $q$ elements, $q$ odd, and let $a,b\in F$ with $4a^3+27b^2\ne0$. For which
+  $q$ can it happen that $y^2=x^3+ax+b$ has no solution $(x,y)$ in $F^2$?
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.hasse
+  capability: read
+  reason: Know the bound for the number of points.
+exercises:
+- atom: nt.elliptic.hasse
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

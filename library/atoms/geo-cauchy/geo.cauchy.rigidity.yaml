@@ -1,0 +1,22 @@
+id: geo.cauchy.rigidity
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: Cauchy's rigidity theorem
+gist: A convex polyhedron is determined by its faces and by the way they are joined.
+body: |-
+  (Cauchy 1813) Let $P$ and $P'$ be polytopes of dimension $3$ in $\mathbb R^3$. Let $\varphi$ be a bijection from the vertices of $P$ to those of $P'$ such that a set of vertices of $P$ is the set of the vertices of a facet or of an edge if and only if its image is one for $P'$. Suppose that for every facet $F$ of $P$ and all vertices $v,w$ of $F$
+  $$|\varphi(v)-\varphi(w)|=|v-w|.$$
+  Then there is an isometry $g$ of $\mathbb R^3$ with $g(v)=\varphi(v)$ for all vertices $v$. So $g(P)=P'$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know polytopes, their vertices, edges and facets.
+relations:
+- relation: contrasts-with
+  target: geo.surfaces.false-isometric
+  reason: Smooth pieces of surfaces can be bent, while a closed convex polyhedron cannot.

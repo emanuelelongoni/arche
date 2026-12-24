@@ -1,0 +1,96 @@
+id: fld.parameter.no-formula.proof
+kind: proof
+cluster: fld-parameters
+status: draft
+title: Commutators of commutators of loops
+gist: A commutator of two loops brings every root sign back to its old value, but it can still move the roots of
+  the equation.
+body: |-
+  *The idea*
+
+  (Arnold) If the coefficients run through a loop, a value of $\sqrt[m]{g(a)}$ is multiplied by a root of unity. Such factors commute. So along a commutator $\alpha\beta\alpha^{-1}\beta^{-1}$ of loops the value returns. With each further layer of root signs one takes commutators of commutators. The permutations of five or more points are so far from commuting that such nested commutators can still move points.
+
+  *The argument*
+
+  Fix $a_0\in B$. For a loop $\alpha$ write $\bar\alpha$ for the same loop backwards, and $\alpha\beta$ for $\alpha$ followed by $\beta$. Let $L_0$ be the set of all loops in $B$ at $a_0$, and for $i\ge1$ let $L_i$ be the set of all loops $\alpha\beta\bar\alpha\bar\beta$ with $\alpha,\beta\in L_{i-1}$. A *lift* of a loop $\alpha$ to $Y_i$ is a path in $Y_i$ whose first component is $\alpha$.
+
+  *Step 1.* For $m\ge1$, a continuous $c:[0,1]\to\mathbb C$ and a number $\rho_0$ with $\rho_0^m=c(0)$ there is a continuous $\rho:[0,1]\to\mathbb C$ with $\rho(0)=\rho_0$ and $\rho(s)^m=c(s)$ for all $s$. The set of all $s$ with $c(s)\ne0$ is a union of disjoint intervals that are open in $[0,1]$. On each of them there is a continuous root, by [[top.coverings.homotopy-lifting]] for the covering $z\mapsto z^m$ of the plane without $0$. If $0$ lies in one of the intervals, choose the root with the value $\rho_0$ there. Put $\rho(s)=0$ where $c(s)=0$. As $|\rho|=|c|^{1/m}$, the function $\rho$ is continuous at these points too.
+
+  *Step 2.* For $0\le i\le N$ and each point $y\in Y_i$ over $a_0$, every $\gamma\in L_i$ has a lift to $Y_i$ that begins and ends in $y$. For $i=0$ the loop is its own lift. Let $i\ge1$, $\gamma=\alpha\beta\bar\alpha\bar\beta$ and $y=(y',\rho_0)$ with $y'\in Y_{i-1}$. By induction $\alpha$ and $\beta$ have lifts $\alpha'$ and $\beta'$ to $Y_{i-1}$ that begin and end in $y'$. By the first step there are continuous functions $\rho_\alpha$ and $\rho_\beta$ that begin with $\rho_0$ and are $m_i$th roots of $g_i\circ\alpha'$ and $g_i\circ\beta'$. Their last values are $m_i$th roots of $g_i(y')=\rho_0^{m_i}$. So they are $\omega_\alpha\rho_0$ and $\omega_\beta\rho_0$ with $\omega_\alpha^{m_i}=\omega_\beta^{m_i}=1$. Over $\alpha'\beta'\bar\alpha'\bar\beta'$ take one after the other the roots
+  $$\rho_\alpha,\qquad\omega_\alpha\rho_\beta,\qquad\omega_\beta\rho_\alpha\text{ backwards},\qquad\rho_\beta\text{ backwards}.$$
+  The first goes from $\rho_0$ to $\omega_\alpha\rho_0$, the second from there to $\omega_\alpha\omega_\beta\rho_0$, the third from there to $\omega_\beta\rho_0$, and the fourth from there to $\rho_0$. So they fit together to a continuous root, and this gives a lift of $\gamma$ to $Y_i$ that begins and ends in $y$.
+
+  *Step 3.* If $n\ge5$, every cycle of length three on $n$ points is a commutator $\sigma\tau\sigma^{-1}\tau^{-1}$ of two cycles of length three. Let the cycle be $(1\,2\,3)$, and let $4$ and $5$ be two more points. Put $\sigma=(1\,2\,4)$ and $\tau=(1\,3\,5)$, and apply the right factor first. Then $\sigma\tau\sigma^{-1}=(2\,3\,5)$, and $(2\,3\,5)(1\,5\,3)$ sends $1\mapsto5\mapsto2$, $2\mapsto2\mapsto3$, $3\mapsto1\mapsto1$ and $5\mapsto3\mapsto5$. This is $(1\,2\,3)$.
+
+  *Step 4.* For every $i\ge0$ and every cycle $\kappa$ of length three on the roots of $f_{a_0}$ there is a loop in $L_i$ along which the roots move according to $\kappa$. For $i=0$ this is part (c) of [[fld.parameter.loops]]. Let $i\ge1$. If $\alpha$ and $\beta$ move the roots by $\pi_\alpha$ and $\pi_\beta$, then $\alpha\beta\bar\alpha\bar\beta$ moves them by $\pi_\beta^{-1}\pi_\alpha^{-1}\pi_\beta\pi_\alpha$. By the third step $\kappa=\sigma\tau\sigma^{-1}\tau^{-1}$ with cycles $\sigma$ and $\tau$ of length three. By induction there are $\alpha,\beta\in L_{i-1}$ with $\pi_\beta=\sigma^{-1}$ and $\pi_\alpha=\tau^{-1}$. The loop $\alpha\beta\bar\alpha\bar\beta\in L_i$ moves the roots by $\kappa$.
+
+  *Step 5.* A formula with roots as in the statement does not exist. Suppose there is one. Let $y\in Y_N$ be a point over $a_0$, which exists because complex numbers have roots, and let $x_0=h(y)$, a root of $f_{a_0}$. By the fourth step there is a loop $\gamma\in L_N$ along which $x_0$ moves to another root $x_1$. By the second step it has a lift $\gamma'$ to $Y_N$ that begins and ends in $y$. Then $s\mapsto h(\gamma'(s))$ is continuous, and its value at $s$ is a root of $f_{\gamma(s)}$. So it is the path of the root $x_0$ along $\gamma$, and it ends in $x_1$. But it ends in $h(y)=x_0$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  In degree $2$ the formula $\frac12\bigl(-a_1+\sqrt{a_1^2-4a_2}\bigr)$ has one root sign. A formula without a root sign does not exist, because a loop can exchange the two roots. In degrees $3$ and $4$ the third step fails, since commutators of the permutations of at most four points, taken three times, are trivial.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.parameter.no-formula
+requires:
+- atom: fld.parameter.loops
+  capability: apply
+  reason: Find loops that cause a given permutation of the roots.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Follow a root of a function that is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $m\ge1$, a continuous $c:[0,1]\to\mathbb C$ and a number $\rho_0$ with $\rho_0^m=c(0)$ there is a
+    continuous $\rho:[0,1]\to\mathbb C$ with $\rho(0)=\rho_0$ and $\rho(s)^m=c(s)$ for all $s$.
+  title: A continuous root along a path
+- id: s2
+  output: For $0\le i\le N$ and each point $y\in Y_i$ over $a_0$, every $\gamma\in L_i$ has a lift to $Y_i$ that
+    begins and ends in $y$.
+  title: Iterated commutators of loops
+  after:
+  - s1
+- id: s3
+  output: If $n\ge5$, every cycle of length three on $n$ points is a commutator $\sigma\tau\sigma^{-1}\tau^{-1}$
+    of two cycles of length three.
+  title: Three-cycles are commutators
+- id: s4
+  output: For every $i\ge0$ and every cycle $\kappa$ of length three on the roots of $f_{a_0}$ there is a loop in
+    $L_i$ along which the roots move according to $\kappa$.
+  title: A loop that moves a root
+  after:
+  - s3
+- id: s5
+  output: A formula with roots as in the statement does not exist.
+  title: The contradiction
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $n\ge5$.
+  used_in:
+  - s3
+- hypothesis: The functions $g_i$ and $h$ are continuous and have one value at each point.
+  used_in:
+  - s2
+  - s5
+- hypothesis: The formula gives a root for each choice of the root signs.
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Parameters/NoFormula.lean
+  declaration: Arche.Lessons.MissingAlgebra.Parameters.NoFormula.noFormula
+  scope: 'The full statement for every n ≥ 5, P ≠ 0 and every number N ≥ 0 of root signs, with arbitrary continuous
+    functions g_i and h on the spaces Y_i, which are built literally as in the atom. The five steps of the prose:
+    a continuous m-th root along a path that may pass through 0, lifts of iterated commutators of loops with the
+    four roots written out, (abc) as a commutator of (abd) and (ace), loops in L_i for each three-cycle, and the
+    contradiction by the unique following of a root. The remarks on degrees 2, 3 and 4 are not formalised.'

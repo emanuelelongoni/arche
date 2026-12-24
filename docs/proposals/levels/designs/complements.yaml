@@ -1,0 +1,259 @@
+title: Complements
+question: When does a subgroup map isomorphically onto the quotient?
+answer: >-
+  When it takes exactly one element from each coset of the normal subgroup $N$. Then the projection carries it
+  isomorphically onto $G/N$, and $G$ is known from $N$, the complement $H$ and the way $H$ conjugates $N$. A subgroup
+  that is only isomorphic to $G/N$ is not enough, for it may lie inside $N$. Some normal subgroups have no complement,
+  some have several, and the difference between two complements can be measured.
+belongs: >-
+  A reading belongs if it looks for a complement of a normal subgroup $N$ of $G$, or uses one. If there is no
+  complement and the question is how far one is from having one, it belongs with cocycles. If the complement is normal
+  too, the group is a direct product.
+readings:
+  - id: complement
+    question: What is a complement?
+    role: spine
+    exists: dev.grp.products.complement.transversal-subgroup
+    answer: >-
+      A subgroup that takes exactly one element from each coset of $N$. It is isomorphic to $G/N$, and every element of
+      $G$ is $nh$ in one way. In a finite group two of the three conditions, trivial intersection, product $G$ and
+      right order, imply the third.
+    opening: >-
+      Both $C_4$ and $S_3$ have a quotient of order two. In $S_3$ three subgroups of order two represent it. In $C_4$
+      the only subgroup of order two lies inside $N$.
+    able:
+      - find the complements of a normal subgroup in a small group, or show that there is none
+      - use the orders to check one condition fewer
+      - compute with elements written as $nh$
+    needs:
+      homs/diamond: It identifies $H$ with $HN/N$.
+    helps:
+      fibres/transversals: Most sets of representatives are no subgroups.
+    atoms: [grp.products.complement-is-transversal-subgroup, grp.products.finite-product-set-two-of-three, grp.products.semidirect-unique-factorisation,
+      grp.products.semidirect-projection-and-quotient]
+    shows:
+      proofs: [grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time, grp.products.semidirect-unique-factorisation.proof-project-onto-h]
+      examples: [grp.products.pair-c4-and-s3-over-c2, grp.products.eg-which-transversals-are-subgroups]
+      refutes: [grp.products.false-quotient-lifts-to-subgroup]
+    leaves:
+      grp.products.semidirect-finite-criterion: Two of three conditions once more, in the notation of the third reading.
+
+  - id: section
+    question: What makes a section a homomorphism?
+    role: spine
+    exists: dev.grp.products.complement.homomorphic-section
+    answer: >-
+      Its image must be a subgroup. Complements of $N$ are the same as homomorphisms $s \colon G/N \to G$ that choose an
+      element in each coset. If there is one, every element of the quotient has a representative of the same order.
+    opening: >-
+      The sign sends odd permutations to $-1$. Choose the identity for $1$ and a transposition for $-1$, and
+      multiplication is respected. Now send the integers to their remainders modulo two, and try to choose an odd
+      number that added to itself gives $0$.
+    able:
+      - pass between complements and homomorphic sections
+      - rule out a complement by comparing orders of elements
+    needs:
+      complements/complement: The image of the section is one.
+    atoms: [grp.products.split-iff-section, grp.products.complement-lifts-element-orders]
+    shows:
+      proofs: [grp.products.split-iff-section.proof-invert-the-restricted-projection,
+        grp.products.complement-lifts-element-orders.proof-restrict-the-projection]
+      examples: [tech.split-with-a-section.eg-sign]
+    leaves:
+      grp.products.complement-exists-iff-section-exists: One half of the first statement.
+    leads:
+      cocycle/what-section-fail-by: A section that is not a homomorphism fails by something definite.
+
+  - id: twist
+    question: What does the twist of a semidirect product do?
+    role: spine
+    exists: dev.grp.products.semidirect.conjugation-twist
+    answer: >-
+      It records how $H$ conjugates $N$: $(n,h)(n',h') = (n\,\varphi_h(n'),\,hh')$. Any homomorphism
+      $\varphi \colon H \to \operatorname{Aut}(N)$ will do, and gives a group in which $N$ is normal and $H$ is a
+      complement. The product is direct as a decomposition exactly when $\varphi$ is trivial.
+    opening: >-
+      Turn a pentagon and then reflect it, or reflect first and turn the other way. The reflection has reached past the
+      rotation and inverted it.
+    able:
+      - multiply in a semidirect product, and find the action inside a given group
+      - build non-abelian groups of a wanted order
+      - recognise a disguised direct product, when the action is by inner automorphisms that lift
+      - say when a complement is itself normal, by three equivalent tests
+    needs:
+      complements/complement: The unique form $nh$ gives the pairs.
+    helps:
+      direct/from-inside: The case without a twist.
+    atoms: [grp.products.semidirect-product-is-a-group, grp.products.internal-semidirect-product, grp.products.semidirect-by-retraction,
+      grp.products.semidirect-structure, grp.products.semidirect-direct-iff-trivial-action, grp.products.inner-action-gives-direct-product,
+      grp.products.normal-complement-criteria]
+    shows:
+      proofs: [grp.products.semidirect-product-is-a-group.proof-realise-as-permutations, grp.products.internal-semidirect-product.proof-move-h-past-n,
+        grp.products.inner-action-gives-direct-product.proof-shear-the-complement,
+        grp.products.normal-complement-criteria.proof-through-commuting-elements]
+      examples: [grp.products.pair-pentagon-and-affine-maps-of-z5, grp.products.eg-affine-maps, grp.products.eg-triangular-by-diagonal,
+        grp.products.eg-s4-over-klein]
+      refutes: [grp.products.false-trivial-intersection-not-needed, grp.products.false-inner-action-gives-direct-product]
+    leaves:
+      grp.products.internal-semidirect-multiplication-isomorphism: The internal theorem as a map.
+      grp.products.multiplication-from-semidirect: What survives when $H$ and $K$ overlap.
+      grp.products.normal-standard-complement-trivial-action: One of the three tests, for the standard complement.
+    leads:
+      wreath/what-symmetries-set-blocks: Let $H$ act by permuting copies of a group.
+
+  - id: how-many
+    question: How many complements are there?
+    role: spine
+    exists: dev.grp.products.complements.count-and-conjugacy
+    answer: >-
+      None, or as many as there are functions $d \colon H \to N$ with $d(hh') = d(h)\,\varphi_h(d(h'))$, where $H$ is
+      one complement, fixed once for all. Each $d$ measures how far another complement lies from $H$. Complements of
+      $N$ are always isomorphic, and need not be conjugate.
+    opening: >-
+      The rotations of a square have four complements among its symmetries, one for each reflection. Which of the four
+      can be carried into one another by a symmetry of the square?
+    able:
+      - count complements by solving the equation for $d$
+      - sort complements into conjugacy classes, and count those in each class
+      - cut a complement of $N$ down to a subgroup $K$ that contains $N$, and carry it to the quotient by a normal subgroup of $G$ inside $N$
+    needs:
+      complements/twist: The equation contains the action.
+      complements/section: Each $d$ corrects one section into another.
+    helps:
+      orbit-counting/conjugates: The number of conjugates is an index.
+    atoms: [grp.products.complements-and-crossed-homomorphisms, grp.products.conjugates-of-a-complement, grp.products.complements-are-isomorphic,
+      grp.products.complements-in-intermediate-and-quotient]
+    shows:
+      proofs: [grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section,
+        grp.products.conjugates-of-a-complement.proof-normalising-elements-centralise]
+      examples: [grp.products.eg-complements-in-d4, grp.products.eg-complements-of-klein-in-s4, grp.products.eg-homomorphic-sections-form-a-torsor]
+      refutes: [grp.products.false-complements-conjugate, grp.products.false-complement-passes-to-smaller-normal]
+    leaves:
+      grp.products.crossed-homomorphisms-parametrise-complements: The count without its companions.
+    leads:
+      cocycle/when-may-better-choice-made: The same measure, taken of sections that are not homomorphisms.
+
+  - id: no-copy
+    question: How does one show that a normal subgroup has no complement?
+    role: spine
+    exists: dev.grp.products.complements.no-copy-inside
+    answer: >-
+      By a subgroup that cannot be avoided, for instance. In $Q_8$ every nontrivial subgroup contains $-1$, so only
+      the trivial subgroup and the whole group have complements. The cause can also be subtler, and then the order of
+      an element or a count reveals it. A subgroup isomorphic to $G/N$ proves nothing by itself.
+    opening: >-
+      The group $Q_8$ has a quotient of order two and also a subgroup of order two. But that subgroup is $\{1,-1\}$, and it
+      lies inside every subgroup that it would have to avoid.
+    able:
+      - show that a group does not split over a given normal subgroup
+      - tell a complement from a subgroup that is only isomorphic to the quotient
+    needs:
+      complements/complement: What is shown not to exist.
+    helps:
+      complements/section: An order that cannot be lifted is the quickest reason.
+    atoms: [grp.products.no-complement-when-subgroups-all-meet, grp.products.q8-is-no-product]
+    shows:
+      proofs: [grp.products.no-complement-when-subgroups-all-meet.proof-the-complement-meets-the-subgroup,
+        grp.products.q8-is-no-product.proof-every-subgroup-contains-minus-one]
+      examples: [grp.products.eg-no-decomposition]
+      refutes: [grp.products.false-nonsimple-groups-split]
+    leads:
+      cocycle/why-coprime-orders-always-split: If $|N|$ and $|G/N|$ are coprime, there is always a copy.
+
+  - id: same-twist
+    question: When do two twists give the same group?
+    role: spine
+    answer: >-
+      Whenever one becomes the other by renaming $N$ and $H$. For finite cyclic $H$ it is enough that the two images
+      in $\operatorname{Aut}(N)$ are conjugate. Conversely, suppose an isomorphism keeps $N$ and carries $H$ to a
+      conjugate of $H$. Follow it by the conjugation that brings $H$ back, and the result is such a pair of renamings.
+      This always applies if the orders of $N$ and $H$ are coprime and $|H|$ is a power of a prime. In general quite
+      different actions, even a trivial and a nontrivial one, may give isomorphic groups.
+    opening: >-
+      Let $C_3$ act on $C_7$ by doubling, or by multiplying by four. Let $C_2$ act on $C_8$ by multiplying by $3$, by
+      $5$ or by $7$. How many different groups are these five?
+    able:
+      - prove two semidirect products isomorphic by an explicit map
+      - tell semidirect products apart by orders of elements and centres
+      - say when a non-abelian product $C_q \rtimes C_p$ exists for primes $p$ and $q$, and prove that any two of them are isomorphic
+    needs:
+      complements/how-many: The products that are compared are known there. For the converse one complement must be conjugate to another.
+      sylow/conjugacy: In the coprime case with $|H|$ a prime power, complements are Sylow subgroups and so conjugate.
+    helps:
+      homs/out-of-cyclic: An action of a cyclic group is one automorphism.
+    atoms: [grp.products.semidirect-isomorphism-criterion, grp.products.semidirect-isomorphism-converse, grp.products.semidirect-cyclic-acting-group,
+      grp.products.unique-nontrivial-action-of-prime, grp.products.metacyclic-equal-multiplier-subgroups, grp.products.metacyclic-invariants,
+      grp.products.order-pq-semidirect-nonabelian-unique, grp.products.order-pq-semidirect-nonabelian-criterion]
+    shows:
+      proofs: [grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map, grp.products.semidirect-cyclic-acting-group.proof-change-the-generator]
+      examples: [grp.products.pair-c7-by-c3-and-c8-by-c2, grp.products.eg-c3-squared-by-c2, grp.products.eg-a4-and-dic3]
+      refutes: [grp.products.false-isomorphic-forces-equivalent-actions, grp.products.false-same-image-same-product, grp.products.false-conjugate-images-infinite-cyclic]
+    leaves:
+      grp.products.equivalent-actions-give-isomorphism: The criterion without its cases.
+      grp.classification.split-data-determine-group: The criterion for groups already given.
+      grp.classification.twice-odd-with-cyclic-half: A family counted by the criterion.
+      grp.classification.twist-determines-the-group: The criterion for two cyclic groups.
+      grp.classification.pq-nontrivial-twists-give-isomorphic-groups: Order $pq$ again.
+    leads:
+      small-groups/order-pq: There it is shown that every group of order $pq$ is such a product.
+    note: >-
+      The isomorphism itself need not be a pair of renamings. Conjugation by a three-cycle in $S_3$ keeps $C_3$ and
+      moves the complement.
+
+  - id: centre-and-classes
+    question: What are the centre and the classes of a semidirect product?
+    role: spine
+    answer: >-
+      Both are read from the action. An element $(n,h)$ is central when $h$ is central in $H$, $n$ is fixed by $H$,
+      and $h$ acts on $N$ as conjugation by $n^{-1}$. Take the maps $x \mapsto cx + k$ modulo a prime $q$, with $c$ in
+      a group of $d$ multipliers. The translations other than the identity fall into $(q-1)/d$ classes of $d$
+      elements, and each multiplier other than $1$ gives one class of $q$ elements.
+    opening: >-
+      Let $C_4$ act on $C_5$ by inversion, or by doubling. Both groups have order $20$ and the same factors. In which
+      of them does something besides the identity commute with everything?
+    able:
+      - find the centre of a semidirect product, and compute powers in it
+      - write the class equation of an affine group and of a non-abelian group of order $pq$
+      - describe the subgroups that contain $N$
+    needs:
+      complements/twist: The rule of multiplication.
+      fixed-points/conjugating-itself: Classes and their sizes.
+      small-groups/order-pq: Every non-abelian group of order $pq$ is a group of affine maps, so its class equation is known.
+    atoms: [grp.products.semidirect-centre, grp.products.semidirect-inverse-and-powers, grp.products.affine-subgroup-conjugacy-classes,
+      grp.products.nonabelian-order-pq-class-equation, grp.products.semidirect-intermediate-subgroups]
+    shows:
+      proofs: [grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator, grp.products.affine-subgroup-conjugacy-classes.proof-conjugate-by-multipliers-and-by-translations]
+      examples: [grp.products.eg-c5-by-c4-actions, grp.products.eg-order-21]
+      refutes: [grp.products.false-subgroups-of-semidirect-split]
+    leaves:
+      grp.products.semidirect-abelian-iff: Read off the centre.
+      grp.products.finite-affine-conjugacy-classes: The full affine group, a case of the subgroups.
+      grp.products.semidirect-iterated: Splitting twice.
+
+  - id: point-stabiliser
+    question: For which $n$ does the stabiliser of a point in $S_n$ have a normal complement?
+    role: tangent
+    answer: >-
+      For $n \le 4$ only. A normal complement would have $n$ elements, one for each place to which the point can go.
+      For $n = 4$ the Klein group does this. From $n = 5$ on, the stabiliser would act on the complement by
+      automorphisms and still permute its elements other than the identity as it likes. But an automorphism that fixes
+      $a$ and $b$ must fix $ab$.
+    opening: >-
+      In $S_4$ exactly one of the identity and the three double transpositions takes $4$ to each chosen place. Four
+      elements replace the twenty-four as far as one point is concerned.
+    able:
+      - split $S_n$ over $A_n$, and $S_4$ over the Klein group
+      - use the automorphisms of a subgroup to prove that it does not exist
+    needs:
+      complements/twist: $S_4$ is the Klein group with $S_3$ acting on it.
+    helps:
+      alternating/which-normal-subgroups-has-symmetric: A second proof reads the answer from the list of normal subgroups.
+    atoms: [grp.products.point-stabiliser-normal-complement, grp.products.sn-as-semidirect]
+    shows:
+      proofs: [grp.products.point-stabiliser-normal-complement.proof-stabiliser-acts-on-the-complement, grp.products.sn-as-semidirect.proof-sign-and-centre]
+      examples: [grp.products.eg-complements-of-an-in-sn]
+    leaves:
+      grp.products.large-symmetric-point-stabiliser-no-normal-complement: The case $n \ge 5$ by itself.
+      grp.products.small-symmetric-point-stabiliser-normal-complement: The cases $n \le 4$ by themselves.
+      grp.products.symmetric-group-splits-over-alternating: Part of the statement on $S_n$.
+      grp.products.s4-and-a4-split-over-klein-four: Part of the same.

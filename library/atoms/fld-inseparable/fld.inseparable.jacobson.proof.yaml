@@ -1,0 +1,95 @@
+id: fld.inseparable.jacobson.proof
+kind: proof
+cluster: fld-inseparable
+status: draft
+title: Commuting derivations and a Taylor expansion
+gist: A suitable basis of the derivations behaves like partial derivatives, and Taylor's formula expresses every
+  element by constants and coordinates.
+body: |-
+  *The idea*
+
+  One would like to have elements $x_1,\ldots,x_n$ such that the derivations in $\mathfrak g$ are combinations of $\frac{\partial}{\partial x_1},\ldots,\frac\partial{\partial x_n}$. The two closure conditions make this possible.
+
+  *The argument*
+
+  *Step 1.* If $D$ and $E$ are derivations over $M$, then so are $[D,E]$ and $D^p$. For the commutator compute $DE(xy)=DE(x)y+E(x)D(y)+D(x)E(y)+xDE(y)$, and subtract the same with $D$ and $E$ exchanged. By induction $D^k(xy)=\sum_i\binom kiD^i(x)D^{k-i}(y)$. For $k=p$ all binomial coefficients with $0<i<p$ are $0$ in $L$.
+
+  Let $\mathfrak g$ be a restricted subalgebra over $L$, let $n=\dim_L\mathfrak g$, and let $M=L^{\mathfrak g}$. This is a field that contains $K$. The dimension is finite by [[fld.inseparable.derivations]].
+
+  *Step 2.* There are a basis $D_1,\ldots,D_n$ of $\mathfrak g$ and $x_1,\ldots,x_n\in L$ with $D_i(x_j)=1$ for $i=j$ and $0$ for $i\ne j$, and then $D_iD_j=D_jD_i$ and $D_i^p=0$. Let $E_1,\ldots,E_n$ be any basis. The vectors $(E_1(x),\ldots,E_n(x))$ with $x\in L$ span $L^n$. Otherwise there are $a_i\in L$, not all $0$, with $\sum a_iE_i(x)=0$ for all $x$, that is, $\sum a_iE_i=0$. So there are $x_1,\ldots,x_n$ for which the matrix $(E_i(x_j))$ is invertible. Multiply the basis by the inverse matrix. This gives the $D_i$. The derivations $[D_i,D_j]$ and $D_i^p$ lie in $\mathfrak g$, so they are combinations $\sum_ka_kD_k$. The coefficient $a_k$ is the value at $x_k$. Each value is $0$, because $D_i(x_k)$ is $0$ or $1$ and a derivation is $0$ on both.
+
+  *Step 3.* If $D$ is a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, then $1,x,\ldots,x^{p-1}$ is a basis of $L$ over $N=\{y:D(y)=0\}$. For $y\in L$ let
+  $$\varepsilon(y)=\sum_{j=0}^{p-1}\frac{(-x)^j}{j!}D^j(y).$$
+  Then $D(\varepsilon(y))=\sum_{j=1}^{p-1}-\frac{(-x)^{j-1}}{(j-1)!}D^j(y)+\sum_{j=0}^{p-1}\frac{(-x)^j}{j!}D^{j+1}(y)=\frac{(-x)^{p-1}}{(p-1)!}D^p(y)=0$. So $\varepsilon(y)\in N$. Moreover
+  $$\sum_{i=0}^{p-1}\frac{x^i}{i!}\,\varepsilon(D^i(y))=\sum_{m=0}^{p-1}\frac{D^m(y)}{m!}\sum_{i+j=m}\binom mix^i(-x)^j=y,$$
+  because $D^m(y)=0$ for $m\ge p$, and the inner sum is $(x-x)^m$, which is $0$ for $m\ge1$. So the powers of $x$ span $L$ over $N$. If $\sum_{i\le k}b_ix^i=0$ with $b_i\in N$, $k<p$ and $b_k\ne0$, then $D^k$ gives $k!\,b_k=0$, a contradiction.
+
+  *Step 4.* We have $[L:M]=p^n$. Let $N_i$ be the field of the elements that are killed by $D_1,\ldots,D_i$, so $N_0=L$ and $N_n=M$. As the $D_j$ commute, $D_{i+1}$ maps $N_i$ to itself. The element $x_{i+1}$ is in $N_i$. By the third step for the field $N_i$ with $D_{i+1}$ we get $[N_i:N_{i+1}]=p$.
+
+  *Step 5.* The two maps are inverse to each other. By [[fld.inseparable.derivations]] and the fourth step $\operatorname{Der}_M(L)$ has the dimension $n$ over $L$. It contains $\mathfrak g$, which has the same dimension. So $\operatorname{Der}_{L^{\mathfrak g}}(L)=\mathfrak g$. Conversely let $M$ be any field with $K\subseteq M\subseteq L$. By the first step $\operatorname{Der}_M(L)$ is a restricted subalgebra over $L$, and by [[fld.inseparable.derivations]] the elements that it kills are those of $M$. Both maps reverse inclusions by their definitions, and the formula for the degree is the fourth step. $\blacksquare$
+
+  *Remarks*
+
+  It is not enough to consider subspaces over $K$. The subfields are described by subspaces over $L$, just as in the theory of Galois a subgroup $H$ gives the subspace over $L$ of all combinations of elements of $H$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.inseparable.jacobson
+requires:
+- atom: fld.inseparable.derivations
+  capability: apply
+  reason: Count the derivations over a subfield and recover the subfield from them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $D$ and $E$ are derivations over $M$, then so are $[D,E]$ and $D^p$.
+  title: Commutators and p-th powers
+- id: s2
+  output: There are a basis $D_1,\ldots,D_n$ of $\mathfrak g$ and $x_1,\ldots,x_n\in L$ with $D_i(x_j)=1$ for $i=j$
+    and $0$ for $i\ne j$, and then $D_iD_j=D_jD_i$ and $D_i^p=0$.
+  title: A basis of partial derivatives
+- id: s3
+  output: If $D$ is a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, then $1,x,\ldots,x^{p-1}$ is
+    a basis of $L$ over $N=\{y:D(y)=0\}$.
+  title: One variable
+  after:
+  - s2
+- id: s4
+  output: We have $[L:M]=p^n$.
+  title: The degree
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The two maps are inverse to each other.
+  title: The correspondence
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $\mathfrak g$ is a subspace over $L$.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $\mathfrak g$ is closed under commutators and $p$-th powers.
+  used_in:
+  - s2
+- hypothesis: $L^p\subseteq K$ and $[L:K]$ is finite.
+  used_in:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Descent/Jacobson.lean
+  declaration: Arche.Lessons.MissingAlgebra.Descent.Jacobson.jacobson
+  scope: 'The whole statement: commutators and p-th powers of derivations are derivations, the two maps are well
+    defined, inverse and reverse inclusions, and [L : L^g] = p^dim g. Der_M(L) is written as the space of the derivations
+    over K that vanish on M, with its isomorphism to the derivations over M. Follows the five steps: Leibniz''s
+    formula, the dual basis D_i(x_j) = δ_ij, the projection ε with Taylor''s formula, the tower of the fields N_i,
+    and the comparison of dimensions. The remark is not formalised.'

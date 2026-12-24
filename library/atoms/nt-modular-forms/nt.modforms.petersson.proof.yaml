@@ -1,0 +1,89 @@
+id: nt.modforms.petersson.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Functions that do not see the group
+gist: The factor of automorphy of a cusp form is cancelled by a power of the imaginary part, and the area of the
+  domain is finite.
+body: |-
+  *The idea*
+
+  For $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ we have $f(\gamma z)=(cz+d)^kf(z)$ and $\operatorname{Im}\gamma z=\frac{y}{|cz+d|^2}$. In a product $f\bar g\,y^k$ the factors $|cz+d|^{2k}$ cancel.
+
+  *The argument*
+
+  *Step 1.* The function $\varphi(z)=y^{k/2}|f(z)|$ is invariant under $\Gamma$ and bounded. The invariance follows from the two formulas of the idea. The proof of [[nt.modforms.generators]] shows that every orbit of $\Gamma$ meets $\mathcal F$. So it is enough to bound $\varphi$ on $\mathcal F$. As $f$ is a cusp form, $f=q\cdot u(q)$ with a function $u$ that is holomorphic for $|q|<1$. On $\mathcal F$ we have $y\ge\frac{\sqrt3}2$, so $|q|\le e^{-\pi\sqrt3}$, and $u$ is bounded there. So $\varphi(z)\le C'y^{k/2}e^{-2\pi y}$ on $\mathcal F$, and this is bounded for $y\ge\frac{\sqrt3}2$.
+
+  *Step 2.* If $\varphi\le C''$ on $\mathbb H$, then $|a_n|\le e^{2\pi}C''n^{k/2}$ for all $n\ge1$. For each $y>0$ the coefficient is $a_n=\int_0^1f(x+iy)e^{-2\pi in(x+iy)}\,dx$. So $|a_n|\le C''y^{-k/2}e^{2\pi ny}$. Take $y=\frac1n$.
+
+  *Step 3.* Every subgroup $\Gamma'$ of finite index has a domain, and all its domains have finite area. We first treat $\Gamma'=\Gamma$. If $z$ and $\gamma z$ both lie in the interior of $\mathcal F$, then $\gamma=\pm I$. To see this, let $\operatorname{Im}\gamma z\ge\operatorname{Im}z$, which we may assume after exchanging $z$ and $\gamma z$. Then $|cz+d|\le1$. But in the interior $|cz+d|^2=c^2|z|^2+2cdx+d^2>c^2-|cd|+d^2\ge1$ if $c\ne0$ and $d\ne0$, and $|cz+d|=|c||z|>1$ if $c\neq0$ and $d=0$. So $c=0$, $\gamma z=z+n$ with an integer $n$, and $n=0$. The same holds if $z$ lies in the interior and $\gamma z$ on the border: the points near $z$ are also interior points, and $\gamma$ maps some of them to interior points, because every point of $\mathcal F$ is a limit of interior points. The border of $\mathcal F$ consists of parts of two lines and a circle. So it has area $0$, and its images under the countable group $\Gamma$ too. For each $z\in\mathcal F$ only finitely many points of $\Gamma z$ lie in $\mathcal F$, because $\operatorname{Im}\gamma z\ge\frac{\sqrt3}2$ leaves finitely many pairs $(c,d)$, and each pair determines $\gamma z$ up to a translation by an integer. Choose from them the point with the smallest pair $(x,y)$ in the lexicographic order. The chosen points form a domain $D$ for $\Gamma$ between the interior of $\mathcal F$ and $\mathcal F$. It is a Borel set, since it is $\mathcal F$ without the sets $\{z\in\mathcal F:\gamma z\in\mathcal F,\ \gamma z<z\}$ for $\gamma\in\Gamma$. Its area is at most
+  $$\mu(\mathcal F)\le\int_{-1/2}^{1/2}\int_{\sqrt3/2}^\infty\frac{dy\,dx}{y^2}=\frac2{\sqrt3}.$$
+  Now let $\Gamma'$ have finite index, and $\Gamma=\bigcup_{i=1}^m\Gamma'\gamma_i$. Each orbit of $\Gamma'$ meets the set $E=\bigcup_i\gamma_iD$. Keep from each orbit of $\Gamma'$ in $E$ only one point: with a fixed Borel order of $\mathbb H$, such as the lexicographic one, keep the smallest of the points of the orbit in $E$. These are at most $m$ points for each orbit of $\Gamma'$, because the points of $E$ in one orbit of $\Gamma$ are $\gamma_1z_0,\ldots,\gamma_mz_0$ with $z_0\in D$. The result is a domain for $\Gamma'$, and its area is at most $m\,\mu(D)$, as motions keep the area. Any other domain has the same area by the next step with $h=1$, whose argument needs no finiteness for functions $h\ge0$.
+
+  *Step 4.* If $D_1$ and $D_2$ are domains for $\Gamma'$ and $h$ is a Borel function that is invariant under $\Gamma'$, and is either non-negative or bounded, then $\int_{D_1}h\,d\mu=\int_{D_2}h\,d\mu$. Let $\delta_1,\delta_2,\ldots$ represent the different maps $z\mapsto\delta z$ with $\delta\in\Gamma'$. Let $A_j$ be the set of the $z\in D_1$ for which $\delta_jz\in D_2$ and $\delta_iz\notin D_2$ for $i<j$. The sets $A_j$ are disjoint with union $D_1$. The sets $\delta_jA_j$ are disjoint, because two points of $D_1$ in one orbit are equal, and their union is $D_2$. By [[geo.hyperbolic.area]] the map $\delta_j$ keeps $\mu$. So $\int_{A_j}h\,d\mu=\int_{\delta_jA_j}h\,d\mu$. Add these equations. For bounded $h$ the sums converge absolutely, because the areas are finite.
+
+  *Step 5.* The formula for $\langle f,g\rangle$ defines an inner product on $S_k$, and $D$ can be replaced by $\mathcal F$. The function $f\bar g\,y^k$ is invariant by the idea and bounded by Step 1. So the integral exists and does not depend on $D$. It is linear in $f$, and exchanging $f$ and $g$ conjugates it. We have $\langle f,f\rangle=\int_D|f|^2y^k\,d\mu\ge0$. If this is $0$, then $f=0$ almost everywhere on $D$, so on the interior of $\mathcal F$ for the domain of Step 3. As $f$ is continuous and holomorphic, $f=0$. The domain of Step 3 differs from $\mathcal F$ by a set of area $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.modforms.petersson
+requires:
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Its proof moves every point into the region with real part at most one half and absolute value at least
+    one.
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: The motions of the half-plane keep the area, so two domains can be compared piece by piece.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\varphi(z)=y^{k/2}|f(z)|$ is invariant under $\Gamma$ and bounded.
+  title: The bounded function
+- id: s2
+  output: If $\varphi\le C''$ on $\mathbb H$, then $|a_n|\le e^{2\pi}C''n^{k/2}$ for all $n\ge1$.
+  title: The size of the coefficients
+  after:
+  - s1
+- id: s3
+  output: Every subgroup $\Gamma'$ of finite index has a domain, and all its domains have finite area.
+  title: Domains
+- id: s4
+  output: If $D_1$ and $D_2$ are domains for $\Gamma'$ and $h$ is a Borel function that is invariant under $\Gamma'$,
+    and is either non-negative or bounded, then $\int_{D_1}h\,d\mu=\int_{D_2}h\,d\mu$.
+  title: Independence of the domain
+  after:
+  - s3
+- id: s5
+  output: The formula for $\langle f,g\rangle$ defines an inner product on $S_k$, and $D$ can be replaced by $\mathcal
+    F$.
+  title: The inner product
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $f$ and $g$ are cusp forms
+  used_in:
+  - s1
+  - s5
+- hypothesis: $\Gamma'$ has finite index in $\Gamma$
+  used_in:
+  - s3
+- hypothesis: $h$ is bounded and invariant under $\Gamma'$
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ModularForms/Petersson.lean
+  declaration: Arche.Lessons.ModularForms.Petersson.petersson
+  scope: 'Parts (a), (b), (c) for every integer weight, with Mathlib''s level-one cusp forms, its measure dx dy/y²
+    on the half-plane and its closed region F. The five steps are followed: f = q·u(q) on F, the coefficient integral
+    at y = 1/n, a domain as the set of lexicographically smallest orbit points in F and in the union of the translates
+    of it, the pieces A_j on which δ_j is the first map into D₂ (for functions with values in [0,∞] and for bounded
+    ones), and the inner product, whose definiteness uses the identity theorem. That every orbit meets F is taken
+    from our certificate of nt.modforms.generators, the invariance of the measure and the nullity of vertical lines
+    and circles from the libraries.'

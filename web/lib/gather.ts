@@ -1,19 +1,16 @@
-// A development that is planned and not written, but whose atoms are in the library: which they are,
+// A reading that is designed and not written, but whose atoms are in the library: which they are,
 // and in what order they can be read.
-import { resolve } from "./chapters";
-import type { Asked, MapMember } from "./maps";
+import type { PlanReading } from "./plan";
 import { hasAtom, incoming, loadAtom } from "./repo";
 
 export interface Gathered {
   id: string;
-  /** The question of the map, as Markdown. */
+  /** Its question, as Markdown. */
   title: string;
-  purpose: string;
-  assumes: string[];
+  answer: string;
+  opening: string;
   /** Atoms and problems, each after what it needs. Solutions stand with their problems and are not listed. */
   shows: string[];
-  /** How many atoms the map asks for that are not in the library. */
-  missing: number;
 }
 
 /** What an atom needs: what it requires or uses, and the statement, claim or problem it belongs to. */
@@ -25,20 +22,18 @@ export function needsOf(id: string): string[] {
   return [...new Set([...(a.requires ?? []).flatMap((r) => (r?.atom ? [r.atom] : [])), ...uses, ...own])].filter((x) => x !== id);
 }
 
-export function gather(m: MapMember, asked: Asked[]): Gathered | null {
-  const wanted = asked.filter((a) => a.for.includes(m.handle));
+export function gather(id: string, r: PlanReading): Gathered | null {
   const found: string[] = [];
-  const add = (id: string) => {
-    if (found.includes(id)) return;
-    found.push(id);
-    const near = incoming(id);
-    for (const x of [...near.proofs, ...near.witnesses, ...near.solutions]) add(x);
+  const add = (a: string) => {
+    if (found.includes(a) || !hasAtom(a)) return;
+    found.push(a);
+    incoming(a).witnesses.forEach(add);
   };
-  for (const name of m.names) resolve(name).forEach(add);
-  for (const a of wanted) if (hasAtom(a.id)) add(a.id);
-  if (!found.length || !m.proposed) return null;
-  const shows = found.filter((id) => loadAtom(id)?.kind !== "solution");
-  return { id: m.proposed, title: m.question, purpose: m.purpose, assumes: m.assumes.filter((x) => hasAtom(x) && !shows.includes(x)), shows: inOrder(shows), missing: wanted.filter((a) => !hasAtom(a.id)).length };
+  // The statements with the proofs the design chose. A statement for which it chose none brings all it has.
+  for (const a of [...r.atoms, ...r.shows]) add(a);
+  for (const a of r.atoms) if (hasAtom(a) && !incoming(a).proofs.some((p) => r.shows.includes(p))) incoming(a).proofs.forEach(add);
+  if (!found.length) return null;
+  return { id, title: r.question, answer: r.answer ?? "", opening: r.opening ?? "", shows: inOrder(found) };
 }
 
 /**

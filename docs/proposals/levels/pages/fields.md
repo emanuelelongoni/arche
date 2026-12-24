@@ -180,4 +180,4 @@ Objects that become matrices over a larger field.
 ### Which objects become the same over a larger field?
 
 1. **What does a form of an object look like?** 4 atoms.
-   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What does a group of automorphisms fix?](#galois) · [How does one recognise a category of algebras?](categories.md#monads)
+   - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What does a group of automorphisms fix?](#galois) · [How does one recognise a category of algebras?](categories.md#monads) · [What is a tensor?](linear.md#tensors)

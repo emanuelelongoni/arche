@@ -788,8 +788,12 @@ canonical/which-operators-have-square-roots:
 several/what-commuting-operators-share:
   spectral/what-adjoint-operator: lin.spectral.commuting uses lin.spectral.self-adjoint-real, and 1 more
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.channels.spectral, and 1 more
+several/how-large-can-commuting-family:
+  adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  rank/how-rank-seen-without-choosing: lin.further.commuting-bound uses lin.rank.extension-field
+  several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 exponential/how-linear-law-change-solved:
-  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels
+  canonical/how-factors-polynomial-split-space: ana.ode.constant-coefficients uses lin.operator.coprime-kernels, and 1 more
 exponential/what-powers-matrix-long-run:
   canonical/how-factors-polynomial-split-space: ana.ode.stability uses lin.operator.jordan-chevalley
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
@@ -836,7 +840,7 @@ quadratic/what-signs-real-form-mean:
 quadratic/what-forms-over-finite-field:
   quadratic/how-form-made-diagonal: lin.forms.finite-classification uses lin.forms.orthogonal-split, and 1 more
 witt/when-may-part-cancelled:
-  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 3 more
+  quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 5 more
 symplectic/why-there-only-even-dimensions:
   quadratic/how-form-made-diagonal: lin.forms.alternating uses lin.forms.orthogonal-split
 symplectic/what-symplectic-matrices-preserve:
@@ -854,8 +858,13 @@ grassmann/what-product-vectors-remember:
 grassmann/how-many-lines-meet-four:
   grassmann/what-product-vectors-remember: geo.classical-varieties.four-lines uses geo.varieties.grassmannian
 tensor-symmetry/what-permutations-factors-see:
-  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke
+  characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
+  complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
+  invariant/when-there-basis-eigenvectors: lin.multilinear.schur-dimension uses lin.charpoly.triangular
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
+  symmetric-reps/how-their-characters-computed: lin.multilinear.schur-dimension uses grp.symmetric.frobenius
+  symmetric-reps/where-irreducible-ones-live: lin.multilinear.schur-dimension uses grp.symmetric.classification
+  tableaux/how-many-tableaux-there: lin.multilinear.schur-dimension uses comb.tableaux.jacobi-trudi
 inequalities/what-certifies-there-none:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 inequalities/what-best-value-linear-function:
@@ -872,6 +881,8 @@ numerics/how-errors-enlarged:
   svd/which-axes-map-prefer: ana.approx.condition uses lin.svd.existence
 numerics/how-can-eigenvalues-found-at:
   exponential/what-powers-matrix-long-run: ana.approx.power-iteration uses lin.positive.powers-vanish
+  invariant/when-there-basis-eigenvectors: lin.further.qr uses lin.operator.diagonalisable
+  nearest/how-shadow-vector-computed: lin.further.qr uses lin.spectral.orthonormal-basis
 numerics/how-large-system-solved-by:
   optimise/what-slope-promise: ana.optimisation.gradient uses ana.optimisation.bounds
   orthogonal-polys/where-should-one-sample-function: ana.optimisation.conjugate uses ana.approx.chebyshev
@@ -913,6 +924,9 @@ gaussian/which-quadratic-rings-allow-division:
   first-rings/what-can-said-from-one: ring.quadratic.halves uses ring.divisors.field, and 1 more
 spectrum/which-functions-vanish-everywhere:
   spectrum/what-seen-at-prime: ring.nilradical.jacobson uses ring.spec.maximal, and 2 more
+spectrum/what-open-sets-mean:
+  spectrum/what-seen-at-prime: ring.primary.spectrum-topology uses ring.spec.maximal
+  spectrum/which-functions-vanish-everywhere: ring.primary.spectrum-topology uses ring.spec.radical
 spectrum/how-prime-ideals-treat-products:
   spectrum/what-seen-at-prime: ring.nilradical.divisors uses ring.spec.separation, and 1 more
 local/what-fraction:
@@ -929,7 +943,7 @@ noetherian/what-if-ideals-cannot-descend:
   noetherian/what-maximal-ideals-artinian-ring: ring.artinian.field uses ring.artinian.partition, and 3 more
 noetherian/what-replaces-prime-factorisation-for:
   local/which-properties-can-checked-at: ring.depth.associated uses ring.comm.fractions-exact
-  noetherian/what-finite-generation-give: ring.depth.associated uses ring.comm.noetherian-modules
+  noetherian/what-finite-generation-give: ring.depth.associated uses ring.comm.noetherian-modules, and 1 more
 noetherian/how-chain-conditions-pass-between:
   noetherian/what-finite-generation-give: ring.chains.field uses ring.chains.finite-ideals, and 2 more
 integral/what-integral-element:
@@ -1001,8 +1015,13 @@ depth/what-resolution-say-about-ring:
   local/when-generators-at-one-point: ring.depth.minimal uses ring.comm.nakayama, and 1 more
   syzygies/how-long-must-resolution: ring.depth.minimal uses mod.homological.dimension, and 2 more
 depth/when-ring-have-duality-with:
+  choice/how-many-forms-choice-appear: ring.primary.injective-hull uses grp.order.zorn
+  completion/what-completion: ring.primary.matlis uses ring.comm.artin-rees
+  exact/what-chasing-diagram-really-prove: ring.primary.matlis uses mod.exact.five
   exact/what-exact-sequence-say: ring.depth.gorenstein uses mod.exact.hom
-  exact/which-modules-lose-nothing: ring.depth.gorenstein uses mod.exact.baer
+  exact/which-modules-lose-nothing: ring.depth.gorenstein uses mod.exact.baer, and 1 more
+  local/when-generators-at-one-point: ring.primary.matlis uses ring.comm.nakayama
+  noetherian/what-finite-generation-give: ring.primary.matlis uses ring.comm.noetherian-modules
   noetherian/what-replaces-prime-factorisation-for: ring.depth.gorenstein uses ring.depth.associated
 dedekind/which-rings-have-this-property:
   completion/what-completion: ring.comm.valuation uses ring.comm.krull-intersection
@@ -1032,6 +1051,10 @@ k0/when-vector-bundle-module:
   bundles/where-all-bundles-come-from: top.bundles.swan uses top.bundles.complement
   implicit/what-invertible-derivative-give: top.bundles.projections uses ana.contract.perturbation
   k0/which-projective-modules-not-free: top.bundles.swan uses mod.exact.projective
+k0/what-measures-failure-to-be-free:
+  dedekind/which-rings-have-this-property: ring.projective.dedekind uses ring.valuations.dedekind
+  k0/which-projective-modules-not-free: ring.projective.dedekind uses mod.exact.projective, and 1 more
+  pid-modules/what-modules-over-principal-ideal: ring.projective.polynomial-rings uses mod.pid.torsion-free
 groebner/when-set-generators-good-enough:
   groebner/what-division-by-several-polynomials: ring.groebner.algorithm uses ring.groebner.basis, and 2 more
 groebner/how-unknowns-eliminated:
@@ -1068,6 +1091,10 @@ semisimple/when-group-algebra-fall-apart:
 radical/what-jacobson-radical:
   semisimple/what-schur-s-lemma-say: ring.noncomm.radical-algebra uses ring.noncomm.semisimple
   spectrum/which-functions-vanish-everywhere: ring.jacobson.units uses ring.maximal.above
+ore/when-every-element-fraction:
+  choice/how-many-forms-choice-appear: ring.ore.goldie uses grp.order.zorn
+  complete-reducibility/what-group-algebra: ring.ore.goldie uses ring.noncomm.wedderburn
+  semisimple/what-schur-s-lemma-say: ring.ore.goldie uses ring.noncomm.semisimple
 adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
@@ -1231,6 +1258,7 @@ descent/what-form-object-look-like:
   brauer/how-one-built-from-cyclic: ring.simple-algebras.conic uses geo.quaternions.general
   galois/what-group-automorphisms-fix: fld.descent.vector-spaces uses fld.galois.artin
   monads/how-one-recognise-category-algebras: cat.monads.descent uses cat.monads.beck
+  tensors/what-tensor: fld.descent.vector-spaces uses lin.multilinear.tensor-basis
 exact/which-modules-lose-nothing:
   infinite-abelian/which-abelian-groups-can-always: mod.exact.baer uses grp.abelian.homomorphisms-into-divisible-extend, and 1 more
 extensions-modules/what-pair-extensions-add-up:

@@ -1,0 +1,54 @@
+id: geo.integral.hausdorff-area.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Thin layers around a closed set
+gist: Sets with a positive distance from each other add up, and the layers in between become as small as one likes.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By part (a) of [[ana.fractals.rules]] $H^2$ is an outer measure, and $H^2(E\cup F)=H^2(E)+H^2(F)$ if $E$ and $F$ have a positive distance. By [[ana.lebesgue.caratheodory]] it is enough to show for every closed set $C\ne\emptyset$ and every set $A$ with $H^2(A)<\infty$ that $H^2(A\cap C)+H^2(A\setminus C)\le H^2(A)$. For $k\ge1$ let $A_k$ be the set of all $x\in A$ whose distance from $C$ is at least $\frac1k$. Then $A_k$ and $A\cap C$ have a positive distance, or one of them is empty, so $H^2(A\cap C)+H^2(A_k)\le H^2(A)$. It remains to show $H^2(A_k)\to H^2(A\setminus C)$. As $C$ is closed, $A\setminus C$ is the union of all $A_k$. Let $R_k=A_{k+1}\setminus A_k$. A point of $R_k$ belongs to $A_{k+1}$, so its distance from $C$ is at least $\frac1{k+1}$. For $j\ge k+2$ a point of $R_j$ does not belong to $A_j$, so its distance from $C$ is less than $\frac1j\le\frac1{k+2}$. The distances of two points from $C$ differ by at most the distance of the points. So for $j\ge k+2$ the distance of $R_k$ and $R_j$ is at least $\frac1{k+1}-\frac1{k+2}$, unless one of them is empty. Hence the sums of $H^2(R_k)$ over finitely many even $k$, and over finitely many odd $k$, are at most $H^2(A)$. So $\sum_kH^2(R_k)<\infty$, and $H^2(A\setminus C)\le H^2(A_k)+\sum_{j\ge k}H^2(R_j)$, where the last sum tends to $0$.
+
+  *Step 2.* Part (b) holds. A map that keeps distances keeps diameters, and in the definition of $H^2(E)$ one may replace each covering set by its intersection with $E$. So $H^2$ is the same in $\mathbb R^2$ and in every plane, and it does not change under translations. Let $W=[0,1)^2$. It is covered by $k^2$ squares with the diameter $\frac{\sqrt2}k$, so $H^2(W)\le2$. Now let $W\subseteq\bigcup U_i$ with sets $U_i\subseteq W$. Each nonempty $U_i$ lies in a closed square with the side $2|U_i|$. So $1\le\sum4|U_i|^2$, and $H^2(W)\ge\frac14$. By the first step and [[ana.lebesgue.unique]] $H^2=c\lambda$ on the Borel sets of $\mathbb R^2$ with $c=H^2(W)$.
+
+  *Step 3.* Part (c) holds. Let $\delta>0$, and let sets $U_i\subseteq E$ with $|U_i|\le\delta$ cover $E$. Then the sets $f(U_i)$ cover $f(E)$, and $|f(U_i)|\le q|U_i|\le q\delta$. So $H^2_{q\delta}(f(E))\le q^2\sum|U_i|^2$ if $q>0$. Take the infimum over all coverings, and let $\delta\to0$. For $q=0$ the set $f(E)$ has at most one point, and its measure is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.hausdorff-area
+requires:
+- atom: ana.fractals.rules
+  capability: apply
+  reason: Add the measures of countably many sets, and of two sets that are apart.
+- atom: ana.lebesgue.caratheodory
+  capability: apply
+  reason: Get a measure from an outer measure.
+- atom: ana.lebesgue.unique
+  capability: apply
+  reason: Recognise the area in a plane by its invariance.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Borel sets are measurable ;
+- id: s2
+  output: Part (b) holds.
+  title: Planes
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Maps that do not stretch ;
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/HausdorffArea.lean
+  declaration: Arche.Lessons.IntegralGeometry.HausdorffArea.hausdorff_area
+  scope: All three parts for H² defined on all subsets by countable coverings and squares of diameters; this H²
+    is shown to equal Mathlib's μH[2]. Step 1 proves with the layers of the prose that closed sets, and then all
+    Borel sets, are measurable in the sense of Carathéodory; subadditivity and additivity at a positive distance
+    come from the certified rules for Hausdorff measures. Step 2 shows invariance under maps that keep distances,
+    1/4 ≤ H²([0,1)²) ≤ 2, and the factor c = H²([0,1)²) for every plane by the certified uniqueness theorem; the
+    area H²/c is shown to agree with Mathlib's μHE[2] on all subsets of ℝ³. Part (c) is proved for all q ≥ 0 without
+    the hypothesis α(E) < ∞, with 0·∞ = 0.

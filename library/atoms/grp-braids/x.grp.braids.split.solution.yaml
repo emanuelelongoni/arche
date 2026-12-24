@@ -1,0 +1,52 @@
+id: x.grp.braids.split.solution
+kind: solution
+cluster: grp-braids
+status: draft
+title: A second fixed column
+gist: If the strands fall into two groups, each group has its own fixed column.
+body: |-
+  *The answer*
+
+  (a) $P_\beta=0$, because $1-B(\beta)$ maps two independent columns to $0$.
+
+  (b) The Hopf link has $P=1-t\ne0$, so it is not equivalent to a closed braid with $P=0$.
+
+  *The argument*
+
+  *Step 1.* We have $P_\beta=0$. Let $f$ be the column whose first $k$ entries are $1$ and whose other entries are $0$. For $j\ne k$ the entries $j$ and $j+1$ of $f$ are equal, and the rows of the block of $B(\sigma_j)$ have the sum $1$. So $B(\sigma_j)f=f$, and hence $B(\beta)f=f$. The matrix $1-B(\beta)$ maps $f$ and the column $\mathbf1$ to $0$. As $k<n$, the last entry of $f$ is $0$. Remove the last row and the last column from $1-B(\beta)$. The first $n-1$ entries of $f$ form a column that is not $0$, and the remaining matrix maps it to $0$. So its determinant is $0$. By part (b) of [[grp.braids.burau]] this determinant is $\pm t^mP_\beta$ with some $m\in\mathbb Z$. So $P_\beta=0$.
+
+  *Step 2.* The Hopf link is not equivalent to the closed braid of $\beta$. For $\sigma_1^2\in B_2$ the reduced Burau matrix is the number $t^2$. So $1-t^2=(1+t)P$ and $P=1-t\ne0$. By [[grp.braids.link-polynomial]] equivalent closed braids have polynomials that differ only by a factor $\pm t^m$. By the first step the closed braid of $\beta$ has the polynomial $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.braids.split
+requires:
+- atom: grp.braids.burau
+  capability: apply
+  reason: Relate the polynomial to the determinants of size n minus one.
+- atom: grp.braids.link-polynomial
+  capability: apply
+  reason: Compare the polynomials of equivalent closed braids.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P_\beta=0$.
+  title: Two fixed columns ;
+- id: s2
+  output: The Hopf link is not equivalent to the closed braid of $\beta$.
+  title: The Hopf link
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Braids/SplitLink.lean
+  declaration: Arche.Lessons.Braids.SplitLink.split
+  scope: 'Both parts, with the second fixed column and the determinant without the last row and column. "Not equivalent"
+    has two meanings, both proved: no isomorphism of the groups G of the two braids sends each x_i to a conjugate
+    of some x_j; and for all words for the two braids the closed diagrams are not connected by Reidemeister''s moves
+    in the form used by the certificate of top.knots.group. That these moves give such isomorphisms is proved in
+    Meridians.lean. Reidemeister''s theorem on curves in space is not used or proved.'

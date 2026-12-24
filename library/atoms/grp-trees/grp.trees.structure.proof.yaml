@@ -1,0 +1,89 @@
+id: grp.trees.structure.proof
+kind: proof
+cluster: grp-trees
+status: draft
+title: A closed path in a tree turns back
+gist: A word that becomes trivial in the group describes a closed path in the tree, and where this path turns back
+  the word can be shortened.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a subtree of $X$ that is mapped bijectively onto $T$. Consider the subtrees of $X$ that are mapped injectively into $T$. They are ordered by inclusion, and the union of a chain is again such a subtree. By Zorn's lemma there is a maximal one, $\tilde T$. Suppose that its image is not $T$. Since $T$ is connected, there is an edge $e$ of $T$ with $o(e)$ in the image and $t(e)$ not in the image; if all vertices of $T$ are in the image, all edges are, because $T$ has only one path between two vertices. Let $\tilde v$ be the vertex of $\tilde T$ over $o(e)$. Some edge over $e$ starts at $g\tilde v$ for some $g\in G$, so by applying $g^{-1}$ we get one that starts at $\tilde v$. Adding it and its end to $\tilde T$ gives a larger subtree, a contradiction. This is (a).
+
+  *Step 2.* For every oriented edge $e$ of $Y$ there are an edge $\tilde e$ of $X$ over $e$ and an element $\gamma_e\in G$ such that $\tilde e$ leads from $j(o(e))$ to $\gamma_ej(t(e))$, and $\gamma_{\bar e}=\gamma_e^{-1}$, and $\tilde{\bar e}=\gamma_e^{-1}\,\overline{\tilde e}$, and $\gamma_e=1$ if $e$ is in $T$. We have $e\ne\bar e$ in $Y$, because no edge of $X$ is carried to its reverse. Choose one direction of each edge. Let $e$ be a chosen direction. If $e$ is in $T$, let $\tilde e$ be the edge of the lifted tree, and $\gamma_e=1$. Otherwise there is, as in the first step, an edge $\tilde e$ over $e$ that starts at $j(o(e))$. Its end is over $t(e)$, so it is $\gamma_ej(t(e))$ with some $\gamma_e\in G$. For the other direction we use the two equations as definitions. Then $\tilde{\bar e}$ leads from $\gamma_e^{-1}\gamma_ej(t(e))=j(o(\bar e))$ to $\gamma_e^{-1}j(o(e))=\gamma_{\bar e}j(t(\bar e))$. The equations also hold with $e$ and $\bar e$ exchanged.
+
+  For a chosen direction $e$ let $G_e=G_{\bar e}$ be the stabiliser of $\tilde e$. An element that fixes $\tilde e$ fixes both ends. We define
+  $$\alpha_{\bar e}(a)=a\in G_{o(e)},\qquad\alpha_e(a)=\gamma_e^{-1}a\gamma_e\in G_{t(e)}\qquad(a\in G_e).$$
+  This is a graph of groups. For every $e$, chosen or not, the image of $\alpha_{\bar e}$ is the stabiliser of $\tilde e$. For the direction that was not chosen, the stabiliser of $\tilde{\bar e}=\gamma_e^{-1}\overline{\tilde e}$ is $\gamma_e^{-1}G_e\gamma_e$, which is the image of $\alpha_e$.
+
+  *Step 3.* There is a surjective homomorphism $\varphi:\pi\to G$ that is the inclusion on each $G_v$ and has $\varphi(e)=\gamma_e$. We have $\gamma_{\bar e}=\gamma_e^{-1}$. For a chosen $e$ we have $\gamma_e\alpha_e(a)\gamma_e^{-1}=a=\alpha_{\bar e}(a)$, and the relation for $\bar e$ follows from this one. For $e$ in $T$ we have $\gamma_e=1$. So all relations hold, and $\varphi$ exists.
+
+  Let $H$ be its image, and let $Z$ be the set of all vertices $hj(v)$ with $h\in H$. We show that $Z$ contains each neighbour of its elements. An edge that starts at $j(v)$ lies over an edge $e$ with $o(e)=v$, so it is $g\tilde e$ with $g\in G$. As $\tilde e$ starts at $j(v)$, we have $g\in G_v$. Its end is $g\gamma_ej(t(e))\in Z$. This is enough, because $H$ maps $Z$ to itself. Since $X$ is connected, $Z$ contains all vertices. Let $g\in G$ and let $v$ be a vertex of $Y$. Then $gj(v)=hj(v')$ with $h\in H$. The two vertices have the same image in $Y$, so $v=v'$ and $h^{-1}g\in G_v\subseteq H$. So $g\in H$.
+
+  *Step 4.* Fix a vertex $P$ of $Y$. Each element of $\pi$ is the class of a product
+  $$w=g_0e_1g_1e_2g_2\cdots e_ng_n$$
+  where $e_1,\ldots,e_n$ is a closed path in $Y$ from $P$ to $P$ with $n\ge0$, $g_0\in G_P$ and $g_i\in G_{t(e_i)}$. The products of this form are a subgroup of $F$. An element $g\in G_v$ has the same class as $c\,g\,c^{-1}$, where $c$ is the product of the edges of the path in $T$ from $P$ to $v$. An edge $e$ has the same class as $c\,e\,c'$ with paths $c$ and $c'$ in $T$ from $P$ to $o(e)$ and from $t(e)$ to $P$. So these products represent a set of generators of $\pi$.
+
+  To $w$ belongs a path in $X$. Let $h_i=g_0\gamma_{e_1}g_1\cdots\gamma_{e_i}g_i$ and $x_i=h_ij(t(e_i))$, and $h_0=g_0$ and $x_0=j(P)$. The edge $h_{i-1}\tilde e_i$ starts at $h_{i-1}j(o(e_i))=x_{i-1}$. It ends at $h_{i-1}\gamma_{e_i}j(t(e_i))=x_i$, because $g_i$ fixes $j(t(e_i))$. The path ends at $x_n=\varphi(w)j(P)$.
+
+  *Step 5.* If $\varphi(w)=1$, then $w=1$ in $F$, so $\varphi$ is injective. We use induction on $n$. For $n=0$ we have $w=g_0=\varphi(w)=1$. Let $n\ge1$. The path of the fourth step is closed. In a tree such a path turns back somewhere. So there is $i$ with $1\le i<n$ such that $h_i\tilde e_{i+1}$ is the reverse of $h_{i-1}\tilde e_i$. Write $e=e_i$ and $\gamma=\gamma_e$. Then $e_{i+1}=\bar e$, and
+  $$h_{i-1}\gamma g_i\,\tilde{\bar e}=h_{i-1}\,\overline{\tilde e}=h_{i-1}\gamma\,\tilde{\bar e}.$$
+  So $g_i$ fixes $\tilde{\bar e}$. By the second step $g_i=\alpha_e(a)$ with some $a\in G_e$. In $F$ we have $e\,g_i\,\bar e=\alpha_{\bar e}(a)\in G_{o(e)}$. We replace the part $g_{i-1}\,e\,g_i\,\bar e\,g_{i+1}$ of $w$ by the one element $g_{i-1}\alpha_{\bar e}(a)g_{i+1}$ of $G_{o(e)}$. The new product is equal to $w$ in $F$, and it has $n-2$ edges. By induction it is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.trees.structure
+requires:
+- atom: grp.trees.graph-of-groups
+  capability: apply
+  reason: A homomorphism from the fundamental group is defined by its values on generators.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a subtree of $X$ that is mapped bijectively onto $T$.
+  title: Lifting the tree
+- id: s2
+  output: For every oriented edge $e$ of $Y$ there are an edge $\tilde e$ of $X$ over $e$ and an element $\gamma_e\in
+    G$ such that $\tilde e$ leads from $j(o(e))$ to $\gamma_ej(t(e))$, and $\gamma_{\bar e}=\gamma_e^{-1}$, and
+    $\tilde{\bar e}=\gamma_e^{-1}\,\overline{\tilde e}$, and $\gamma_e=1$ if $e$ is in $T$.
+  title: The graph of groups
+  after:
+  - s1
+- id: s3
+  output: There is a surjective homomorphism $\varphi:\pi\to G$ that is the inclusion on each $G_v$ and has $\varphi(e)=\gamma_e$.
+  title: The homomorphism is surjective
+  after:
+  - s2
+- id: s4
+  output: For a fixed vertex $P$ of $Y$ each element of $\pi$ is the class of a product $w=g_0e_1g_1\cdots e_ng_n$,
+    where $e_1,\ldots,e_n$ is a closed path in $Y$ from $P$ to $P$, $g_0\in G_P$ and $g_i\in G_{t(e_i)}$, and to
+    $w$ belongs a path in $X$ with $n$ edges from $j(P)$ to $\varphi(w)j(P)$.
+  title: Words are paths
+  after:
+  - s2
+- id: s5
+  output: If $\varphi(w)=1$, then $w=1$ in $F$, so $\varphi$ is injective.
+  title: The homomorphism is injective
+  after:
+  - s4
+hypotheses:
+- hypothesis: X is connected
+  used_in:
+  - s3
+- hypothesis: X has no closed paths without turning back
+  used_in:
+  - s5
+- hypothesis: no edge is reversed
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/TreeActions/Structure.lean
+  declaration: Arche.Lessons.TreeActions.Structure.structureTheorem
+  scope: 'Parts (a) and (b) for each action without inversions on a nonempty tree and each maximal subtree of the
+    graph of the orbits, by the five steps of the text: Zorn''s lemma, the edges with their elements of G, surjectivity
+    from connectedness, words as paths, and shortening where a closed path turns back. Both consequences are included,
+    the amalgam for one edge with two vertices and freeness if only 1 fixes a vertex; the text does not prove them,
+    and here they are derived from (b).'

@@ -1,0 +1,67 @@
+id: x.grp.braids.four-crossings.solution
+kind: solution
+cluster: grp-braids
+status: draft
+title: One determinant with two rows
+gist: Up to a sign and a power of the variable the polynomial has the coefficients one, minus three and one, unlike
+  the polynomials of the circle and of the trefoils.
+body: |-
+  *The answer*
+
+  (a) $P_\beta=-t^{-2}(t^2-3t+1)$.
+
+  (b) The closed braid has one component. Its polynomial differs from those of the circle and of the trefoils by more than a factor $\pm t^k$.
+
+  *The argument*
+
+  *Step 1.* We have $P_\beta=-t^{-2}(t^2-3t+1)$. Let $u=t^{-1}$ and $p=(1-t)(1-u)=2-t-u$. The product of the matrices of $\sigma_1$ and $\sigma_2^{-1}$ is
+  $$C=\begin{pmatrix}0&1&0\\t&1-t&0\\0&0&1\end{pmatrix}\begin{pmatrix}1&0&0\\0&1-u&u\\0&1&0\end{pmatrix}=\begin{pmatrix}0&1-u&u\\t&p&u-1\\0&1&0\end{pmatrix}.$$
+  The first two rows and columns of $B(\beta)=C^2$ are
+  $$\begin{pmatrix}t-1&(1-u)p+u\\tp&p^2-p\end{pmatrix},$$
+  because $t(1-u)+(u-1)=t+u-2=-p$. By the second step in the proof of [[grp.braids.burau]] the determinant of $1-B(\beta)$ without the last row and the last column is $P_\beta$ itself, since the last entry of $(t^2,t,1)$ is $1$. So
+  $$P_\beta=(2-t)(1+p-p^2)-tp\bigl((1-u)p+u\bigr).$$
+  As $t(1-u)=t-1$ and $tu=1$, the last product is $(t-1)p^2+p$. So $P_\beta=2-t+p-tp-p^2$. With $tp=2t-t^2-1$ and $p^2=6+t^2+u^2-4t-4u$ this is
+  $$P_\beta=-1+3u-u^2=-t^{-2}(t^2-3t+1).$$
+
+  *Step 2.* The closed braid is a knot, and it is equivalent neither to a circle without crossings nor to a trefoil. The permutation of $\sigma_1\sigma_2^{-1}$ is a product of two different transpositions of neighbours, a cycle of length $3$, and so is its square. So the closed braid has one component. A circle without crossings is the closed braid of $1\in B_1$ with $P=1$. A trefoil has $P=1-t+t^2$, up to a sign and a power of $t$, for both of its mirror images. The three polynomials $1$, $t^2-t+1$ and $t^2-3t+1$ do not differ by factors $\pm t^k$. By [[grp.braids.link-polynomial]] the knots are not equivalent. The diagram has four arcs, and each of them is the upper one at one crossing. It is the diagram of the *figure-eight knot*. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.braids.four-crossings
+requires:
+- atom: grp.braids.burau
+  capability: apply
+  reason: Find the polynomial from a determinant with two rows.
+- atom: grp.braids.link-polynomial
+  capability: apply
+  reason: Conclude that the links are not equivalent.
+- atom: grp.braids.eg-trefoil
+  capability: read
+  reason: Know the polynomial of the trefoil.
+relations:
+- relation: same-idea-as
+  target: x.top.knots.figure-eight
+  reason: The same knot is separated from the trefoil there by colourings.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $P_\beta=-t^{-2}(t^2-3t+1)$.
+  title: The determinant ;
+- id: s2
+  output: The closed braid is a knot, and it is equivalent neither to a circle without crossings nor to a trefoil.
+  title: Three different knots
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Braids/FourCrossings.lean
+  declaration: Arche.Lessons.Braids.FourCrossings.four_crossings
+  scope: Both parts, with the matrices of the prose. "Not equivalent" has the two meanings of x.grp.braids.split.solution;
+    the circle is the closed braid of 1 in B_1 and also the diagram without crossings, and the trefoils are the
+    closed braids of σ_1³ and of its inverse. That no factor ±t^k connects the polynomials is seen from their values
+    5, 1 and 3 (up to sign) at t = -1, where the prose compares the coefficients. The remark that the diagram has
+    four arcs and is the figure-eight knot is not formalised.

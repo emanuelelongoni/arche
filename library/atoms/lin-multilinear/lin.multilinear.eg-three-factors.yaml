@@ -1,0 +1,46 @@
+id: lin.multilinear.eg-three-factors
+kind: example
+cluster: lin-multilinear
+status: draft
+title: The third tensor power of a plane and of space
+gist: Three partitions of three account for all tensors with three factors.
+body: |-
+  Let $K$ have characteristic $0$. The partitions of $3$ are $(3)$, $(2,1)$ and $(1,1,1)$, with $f^\lambda=1,2,1$.
+
+  *A space of dimension 3*
+
+  There are $\binom53=10$ semistandard tableaux of the shape $(3)$ with the entries $1,2,3$, since such a row is a choice of three numbers with repetitions. There is one of the shape $(1,1,1)$. For the shape $(2,1)$ write the first row as $a\,b$ and the number below $a$ as $c$, with $a\le b$ and $a<c$. For $a=1$ there are three values of $b$ and two of $c$. For $a=2$ there are two values of $b$ and one of $c$. This makes $6+2=8$. Indeed
+  $$3^3=1\cdot10+2\cdot8+1\cdot1=27.$$
+
+  *A space of dimension 2*
+
+  Now the numbers of tableaux are $4$, $2$ and $0$, and $2^3=1\cdot4+2\cdot2+1\cdot0=8$. The exterior power $\Lambda^3V$ is $0$, because $V$ has only the dimension $2$.
+
+  *What is new*
+
+  For two factors every tensor is a sum of a symmetric and an alternating one. For three factors this is false: the part that belongs to $(2,1)$ has the dimension $2\cdot8=16$ for $\dim V=3$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.multilinear.schur-dimension
+  capability: apply
+  reason: Count the tableaux with small entries.
+parts:
+- id: a-space-of-dimension-3
+  title: A space of dimension 3
+- id: a-space-of-dimension-2
+  title: A space of dimension 2
+- id: what-is-new
+  title: What is new
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Forms/ThreeFactors.lean
+  declaration: Arche.Lessons.MissingAlgebra.Forms.ThreeFactors.egThreeFactors
+  scope: The numbers of standard and semistandard tableaux of the three shapes with entries in 2 and 3 numbers,
+    both identities, Λ³V = 0 for dimension 2, symmetric plus alternating tensors for two factors and not for three.
+    The prose takes the dimensions of the parts from lin.multilinear.schur-dimension, which has no certificate;
+    here they are proved for every field of characteristic 0 by the two mean values over the exchanges and their
+    traces, where the part of (2,1) is the span of the images of all homomorphisms from the module of vectors of
+    K³ with sum 0. The counts are finite checks, with the count by the corner in the companion by_corner; that dim
+    𝕊_λ(V) is the number of tableaux is not formalised.

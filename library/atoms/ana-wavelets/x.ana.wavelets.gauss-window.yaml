@@ -1,0 +1,22 @@
+id: x.ana.wavelets.gauss-window
+kind: problem
+cluster: ana-wavelets
+status: draft
+title: The Gauss function as a window
+gist: The shifts of the best concentrated window just fail to give stable coordinates.
+body: Let $g(x)=e^{-\pi x^2}$ and $g_{m,n}(x)=e^{2\pi imx}g(x-n)$ for $m,n\in\mathbb Z$. Show that the span of the
+  $g_{m,n}$ is dense in $L^2(\mathbb R)$, but that they are not a frame. Find a zero of $Zg$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.zak-frames
+  capability: read
+  reason: Know what the Zak transform says about a window.
+exercises:
+- atom: ana.wavelets.zak-frames
+  capability: apply
+cue: named
+difficulty:
+- idea

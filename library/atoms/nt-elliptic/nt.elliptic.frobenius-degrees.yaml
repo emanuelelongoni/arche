@@ -1,0 +1,28 @@
+id: nt.elliptic.frobenius-degrees
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: Degrees along a line of points
+gist: Over the field of rational functions, the degrees of the points P₀ + nQ form a quadratic sequence whose value
+  at −1 is the number of points of the curve.
+body: |-
+  Let $F$ be a finite field with $q$ elements, $q$ odd, and let $E:y^2=f(x)=x^3+ax+b$ be an elliptic curve over $F$. Let $K=F(t)$ be the field of rational functions, and let $L=K(s)$ with $s^2=f(t)$. This is a quadratic extension of $K$, since $f(t)$ has an odd degree and is not a square in $K$.
+
+  The points $Q=(t,s)$ and $P_0=(t^q,s^q)$ belong to $E(L)$. For an integer $n$ let $P_n=P_0+nQ$.
+
+  (a) If $P_n\ne O$, the first coordinate of $P_n$ is $\frac{g_n}{h_n}$ with coprime polynomials $g_n,h_n\in F[t]$, and $\deg g_n>\deg h_n$.
+
+  (b) Let $d_n=\deg g_n$ if $P_n\ne O$, and $d_n=0$ if $P_n=O$. Then $d_{n+1}+d_{n-1}=2d_n+2$ for all integers $n$.
+
+  (c) We have $d_0=q$ and $d_{-1}=|E(F)|$. So $d_n=n^2+cn+q$ for all integers $n$, with $c=q+1-|E(F)|$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.group
+  capability: read
+  reason: Know that the points over a larger field form a group.
+- atom: fld.finite.quoted-power-identity
+  capability: read
+  reason: Know that $c^q=c$ for the elements $c$ of a field with $q$ elements.

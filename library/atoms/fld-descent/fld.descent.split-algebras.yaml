@@ -1,0 +1,33 @@
+id: fld.descent.split-algebras
+kind: statement
+cluster: fld-descent
+status: draft
+title: Split algebras and finite sets with a group action
+gist: The algebras that become a product of copies of the large field are the same as finite sets on which the Galois
+  group acts.
+body: |-
+  (Grothendieck) Let $E/k$ be a finite Galois extension with the group $G$. All algebras are commutative with identity and have finite dimension over $k$. An algebra $A$ over $k$ is *split* by $E$ if $E\otimes_kA\cong E^n$ as algebras over $E$, where $n=\dim_kA$. For such an $A$ let
+  $$X(A)=\{\text{homomorphisms }A\to E\text{ of algebras over }k\},$$
+  with the action $(\sigma x)(a)=\sigma(x(a))$ of $G$. For a finite set $X$ with an action of $G$ let
+  $$A(X)=\{f:X\to E:\ f(\sigma x)=\sigma(f(x))\text{ for all }\sigma\in G,\ x\in X\}.$$
+
+  (a) $X(A)$ has $\dim_kA$ elements, $A(X)$ is split by $E$, and $\dim_kA(X)=|X|$.
+
+  (b) The maps $A\to A(X(A))$, $a\mapsto(x\mapsto x(a))$ and $X\to X(A(X))$, $x\mapsto(f\mapsto f(x))$ are isomorphisms.
+
+  (c) Homomorphisms $A\to B$ of algebras correspond to the maps $X(B)\to X(A)$ that commute with $G$, by composition. Injective homomorphisms correspond to surjective maps.
+
+  (d) $A$ is a field if and only if $G$ has exactly one orbit on $X(A)$.
+
+  So $A\mapsto X(A)$ and $X\mapsto A(X)$ are inverse equivalences that reverse the arrows.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know finite Galois extensions and their groups.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Know orbits of a group action.

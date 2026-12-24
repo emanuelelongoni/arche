@@ -1,0 +1,44 @@
+id: grp.modular-representations.blocks
+kind: definition
+cluster: grp-modular-representations
+status: draft
+title: Blocks of a group algebra
+gist: The group algebra splits into the smallest possible two-sided factors, and each indecomposable module belongs
+  to exactly one of them.
+body: |-
+  Let $K$ be an algebraically closed field of characteristic $p>0$, let $G$ be a finite group, and let $A=K[G]$ with the centre $Z(A)$. An element $e$ of a ring is *idempotent* if $e^2=e$. An idempotent $e\ne0$ of $Z(A)$ is *primitive* if it is not a sum $e'+e''$ of two idempotents different from $0$ of $Z(A)$ with $e'e''=0$.
+
+  Since $Z(A)$ is commutative and has finite dimension, there are only finitely many primitive idempotents $b_1,\ldots,b_r$ in it. They satisfy
+  $$1=b_1+\cdots+b_r,\qquad b_ib_j=0\ (i\ne j).$$
+  To see this, divide $1$ into orthogonal idempotents as long as possible. If $e$ is a primitive idempotent, then $e=eb_1+\cdots+eb_r$, so exactly one $eb_i$ is not $0$, and $e=eb_i=b_i$.
+
+  The $b_i$ are called the *block idempotents* of $G$ over $K$, and the rings $Ab_i$ the *blocks*. So $A=Ab_1\times\cdots\times Ab_r$. One also calls $b_i$ itself a block.
+
+  *Modules in a block*
+
+  Each $A$-module $M$ is the direct sum of the submodules $b_iM$. So if $M$ is indecomposable, there is exactly one $i$ with $b_iM\ne0$, and then $b_i$ acts on $M$ as the identity. One says that $M$ *belongs* to this block. If $M$ and $M'$ belong to different blocks, every homomorphism from $M$ to $M'$ is $0$. So two simple modules that occur in the same indecomposable module belong to the same block.
+
+  *The centre of a block*
+
+  The ring $b_iZ(A)$ has only the idempotents $0$ and $b_i$. As it is commutative and of finite dimension over the algebraically closed field $K$, each of its elements is nilpotent or invertible in this ring.
+
+  *Examples*
+
+  If $p$ does not divide $|G|$, then $A$ is a product of matrix rings, and the blocks correspond to the simple modules. If $G$ is a $p$-group, the sum of the coefficients is the only homomorphism of rings from $Z(A)$ to $K$ that respects $K$, and there is only one block.
+
+  Let $G=S_3$, $p=2$ and $c=(1\,2\,3)$. In characteristic $2$ we have $(c+c^2)^2=c^2+c^4=c+c^2$. So $c+c^2$ and $1+c+c^2$ are idempotents in the centre with the sum $1$. They are the two block idempotents.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know modules over a ring.
+parts:
+- id: modules-in-a-block
+  title: Modules in a block
+- id: the-centre-of-a-block
+  title: The centre of a block
+- id: examples
+  title: Examples

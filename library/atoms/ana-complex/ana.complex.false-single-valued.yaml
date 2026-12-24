@@ -1,0 +1,21 @@
+id: ana.complex.false-single-valued
+kind: refuted-claim
+cluster: ana-complex
+status: draft
+title: Continuation along all paths does not give one function
+gist: Even if nothing stops the continuation in a connected region, different paths may lead to different functions.
+body: Let $U\subseteq\mathbb C$ be open and connected, let $a\in U$, and let $f$ be holomorphic near $a$. If $f$
+  has an analytic continuation along every path in $U$ that begins at $a$, then there is a holomorphic function
+  $F:U\to\mathbb C$ with $F=f$ near $a$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.continuation
+  capability: read
+  reason: Know what is assumed about each path.
+relations:
+- relation: contrasts-with
+  target: ana.complex.monodromy
+  reason: There the region is simply connected, and then the conclusion is true.

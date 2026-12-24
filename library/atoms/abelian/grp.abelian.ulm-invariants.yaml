@@ -1,0 +1,34 @@
+id: grp.abelian.ulm-invariants
+kind: definition
+cluster: abelian
+status: draft
+title: Heights and Ulm invariants
+gist: Count the elements of order p by how often they can be divided by p, where infinitely often is divided into
+  further levels.
+body: |-
+  Let $p$ be a prime number, and let $A$ be an abelian $p$-group, written additively. For each ordinal $\sigma$ define a subgroup $A_\sigma$ of $A$ by
+  $$A_0=A,\qquad A_{\sigma+1}=pA_\sigma,\qquad A_\sigma=\bigcap_{\varrho<\sigma}A_\varrho\ \text{ for a limit ordinal }\sigma.$$
+  These subgroups decrease. So there is a least $\tau$ with $A_{\tau+1}=A_\tau$. Then $A_\tau$ is divisible. The group $A$ is *reduced* if $0$ is its only divisible subgroup, and in this case $A_\tau=0$.
+
+  Let $A$ be reduced. The *height* $h(x)$ of an element $x\ne0$ is the ordinal $\sigma$ with $x\in A_\sigma$ and $x\notin A_{\sigma+1}$. It exists, because the least ordinal $\varrho$ with $x\notin A_\varrho$ is neither $0$ nor a limit. We put $h(0)=\infty$, larger than all ordinals. Then
+  $$h(x+y)\ge\min(h(x),h(y)),\quad\text{with equality if }h(x)\ne h(y),\qquad h(px)\ge h(x)+1.$$
+
+  Let $A_\sigma[p]=\{x\in A_\sigma:px=0\}$. The *Ulm invariant* of $A$ at $\sigma$ is the dimension
+  $$f_\sigma(A)=\dim_{\mathbb F_p}\bigl(A_\sigma[p]/A_{\sigma+1}[p]\bigr).$$
+
+  *Direct sums of cyclic groups*
+
+  If $A$ is a direct sum of cyclic groups of orders $p^{n_i}$, then $f_k(A)$ for a finite $k$ is the number of $i$ with $n_i=k+1$, and $f_\sigma(A)=0$ for all infinite $\sigma$. Indeed, a cyclic group of order $p^n$ has one subgroup of order $p$, and its elements different from $0$ have the height $n-1$. Heights in a direct sum are the least heights of the components.
+
+  So for a finite abelian $p$-group the finitely many nonzero Ulm invariants say how often each part occurs in the type.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: read
+  reason: Know that a group splits into a divisible part and a reduced part.
+parts:
+- id: direct-sums-of-cyclic-groups
+  title: Direct sums of cyclic groups

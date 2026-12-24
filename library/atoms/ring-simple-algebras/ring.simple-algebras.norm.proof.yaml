@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The coefficients lie in $K$. Let $\sigma$ be an automorphism of $L$ over $K$. Let $\psi(x)=\sigma\bigl(\varphi((1\otimes\sigma^{-1})(x))\bigr)$, where $\sigma$ acts on the entries of matrices. This is again an isomorphism of $L$-algebras, and $\psi(a\otimes1)=\sigma(\varphi(a\otimes1))$. By the first step $\sigma(\chi_a)=\chi_a$ for all $\sigma$.
 
-  *Step 3.* Part (b) holds. The first two claims hold for matrices. If $ab=1$, then $\operatorname{Nrd}(a)\operatorname{Nrd}(b)=1$. Let $c_0=\pm\operatorname{Nrd}(a)$ be the constant term of $\chi_a$. By the theorem of Cayley and Hamilton $\chi_a(a)=0$, so $a\,h(a)=-c_0$ for a polynomial $h$. If $c_0\ne0$, $a$ is a unit.
+  *Step 3.* Part (b) holds. The first two claims hold for matrices. If $ab=1$, then $\operatorname{Nrd}(a)\operatorname{Nrd}(b)=1$. Let $c_0=\pm\operatorname{Nrd}(a)$ be the constant term of $\chi_a$. By the theorem of Cayley and Hamilton, [[lin.charpoly.cayley-hamilton]], $\chi_a(a)=0$, so $a\,h(a)=-c_0$ for a polynomial $h$. If $c_0\ne0$, $a$ is a unit.
 
   *Step 4.* Part (c) holds. The characteristic polynomial does not change by an extension of the field. So one may take $A=M_n(L)$. As a module over itself this is the direct sum of the $n$ columns, and on each of them $a$ acts by its matrix. $\blacksquare$
 source:
@@ -25,6 +25,9 @@ source:
 references: []
 proves: ring.simple-algebras.norm
 requires:
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Write the constant term of the characteristic polynomial as a multiple of the element.
 - atom: ring.noncomm.skolem-noether
   capability: apply
   reason: Compare two isomorphisms to a matrix algebra.
@@ -50,3 +53,12 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Multiplication as a linear map
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Norm.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Norm.norm
+  scope: 'For a finite Galois extension L and φ : L⊗A ≅ M_n(L): one polynomial χ_a over K serves for L and for every
+    other finite Galois extension with an isomorphism to matrices; Nrd and Trd have values in K with the stated
+    properties; and the characteristic polynomial of x ↦ ax is χ_aⁿ. The steps are those of the prose (Skolem–Noether,
+    σ applied to the entries, Cayley–Hamilton, the n columns), where the isomorphism over a larger field and the
+    one twisted by σ are both built as the linear extension of a ↦ σ(φ(1⊗a)). The common Galois extension of two
+    fields is the separable closure of K, which is not finite.'

@@ -1,0 +1,91 @@
+id: ring.projective.polynomial-rings.proof
+kind: proof
+cluster: ring-projective
+status: draft
+title: Enlarge a free submodule one prime at a time
+gist: A free submodule that contains a multiple of the whole module can be enlarged until the multiple is the module
+  itself.
+body: |-
+  *The idea*
+
+  Let $P$ be the module. After division by a suitable $s\in R$ it becomes free. So there is a free module $F$ with $sP\subseteq F\subseteq P$. For each prime factor $p$ of $s$ one can enlarge $F$ and remove $p$ from $s$.
+
+  *The argument*
+
+  We show part (a). Let $A=R[t]$, let $K$ be the field of fractions of $R$, and let $P\ne0$ be a finitely generated projective $A$-module. As a submodule of a free module it is torsion-free.
+
+  *Step 1.* There are an element $s\ne0$ of $R$ and a free submodule $F\subseteq P$ with a finite basis such that $sP\subseteq F$. The module $P_K$ of the fractions $\frac xa$ with $x\in P$ and $0\ne a\in R$ is a finitely generated torsion-free module over the principal ideal domain $K[t]$. By [[mod.pid.torsion-free]] it has a basis. After multiplication by elements of $R$ the basis vectors $f_1,\ldots,f_r$ lie in $P$. Let $F$ be their span over $A$. Each of the finitely many generators of $P$ is a combination of the $f_i$ with coefficients in $K[t]$. Let $s$ be a common denominator of all these coefficients.
+
+  Let $s$ be chosen, among all possible pairs of $s$ and $F$, such that the number of its prime factors is as small as possible. Suppose that $s$ is divisible by a prime element $p$. Let $k$ be the field $R/pR$.
+
+  *Step 2.* $F$ has a basis $f_1,\ldots,f_r$ such that for some $j$ the elements $f_1,\ldots,f_j$ lie in $pP$ and the images of $f_{j+1},\ldots,f_r$ in $P/pP$ are linearly independent over $k[t]$. The module $P/pP$ is projective over $A/pA=k[t]$, so it is torsion-free. Consider the map $F/pF\to P/pP$. Its image is a finitely generated torsion-free module over $k[t]$, so it is free. By [[mod.exact.projective]] the kernel has a complement. Both are free, so there is a basis of $F/pF$ whose first $j$ elements span the kernel and whose other elements have independent images. We must lift it to a basis of $F$. Let $g$ be the matrix that expresses the new basis of $F/pF$ in the old one. Its determinant is a unit of $k[t]$, so a constant, and after multiplying one basis vector by a constant it is $1$. We claim that $g$ is a product of matrices that add a multiple of one row to another one. For $r=1$ we have $g=1$. Write $E_{12}(b)$ and $E_{21}(b)$ for the matrices of size $2$ that add $b$ times the second row to the first one, or $b$ times the first row to the second one. For a constant $a\ne0$ the product $w(a)=E_{12}(a)E_{21}(-a^{-1})E_{12}(a)$ is $\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix}$. So $w(1)$ exchanges two rows up to a sign, and $w(a)w(-1)$ is the diagonal matrix with the entries $a,a^{-1}$. As $k[t]$ has division with remainder, additions of rows and such exchanges bring $g$ to triangular form. The determinant is $1$, so the diagonal entries are constants different from $0$, and further additions of rows make the matrix diagonal. A diagonal matrix of constants with determinant $1$ is a product of diagonal matrices that have entries $a,a^{-1}$ at two places and $1$ elsewhere. This proves the claim. Each of these lifts to a matrix of the same kind over $A$. The product of the lifts is an invertible matrix over $A$, and it gives the wanted basis of $F$.
+
+  *Step 3.* If $s=ps'$, there is a free submodule $F'\subseteq P$ with a finite basis and $s'P\subseteq F'$. For $i\le j$ write $f_i=pg_i$ with $g_i\in P$. Let $F'$ be the span of $g_1,\ldots,g_j,f_{j+1},\ldots,f_r$. These elements are linearly independent, since the $f_i$ are and $P$ is torsion-free. Let $y\in P$ and $sy=\sum a_if_i$ with $a_i\in A$. In $P/pP$ the left side is $0$. So the images of $a_{j+1},\ldots,a_r$ in $k[t]$ are $0$, that is, $a_i=pb_i$ for $i>j$. So
+  $$p\,s'y=sy=p\Bigl(\sum_{i\le j}a_ig_i+\sum_{i>j}b_if_i\Bigr).$$
+  As $P$ is torsion-free, $s'y$ is the sum in parentheses, which lies in $F'$.
+
+  *Step 4.* $P$ is free. The third step contradicts the choice of $s$. So $s$ has no prime factor and is a unit. Then $P=sP\subseteq F\subseteq P$. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses the division with remainder in $k[t]$ to lift bases. For more variables this is not available. Quillen compares the module with one that comes from $R$ at each maximal ideal of $R$ and patches the local results together. Suslin shows directly that a row of polynomials that generate the unit ideal can be completed to an invertible matrix.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.projective.polynomial-rings
+requires:
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: Find bases over the polynomial ring in one variable over a field.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Reduce a projective module modulo a prime and split off a kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are an element $s\ne0$ of $R$ and a free submodule $F\subseteq P$ with a finite basis such that
+    $sP\subseteq F$.
+  title: A free submodule of finite index in the coefficients
+- id: s2
+  output: $F$ has a basis $f_1,\ldots,f_r$ such that for some $j$ the elements $f_1,\ldots,f_j$ lie in $pP$ and
+    the images of $f_{j+1},\ldots,f_r$ in $P/pP$ are linearly independent over $k[t]$.
+  title: A basis adapted to a prime
+- id: s3
+  output: If $s=ps'$, there is a free submodule $F'\subseteq P$ with a finite basis and $s'P\subseteq F'$.
+  title: A larger free submodule
+  after:
+  - s2
+- id: s4
+  output: $P$ is free.
+  title: The end
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $R$ is a principal ideal domain.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $P$ is finitely generated and projective.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Modules/PolynomialRings.lean
+  declaration: Arche.Lessons.MissingAlgebra.Modules.PolynomialRings.polynomialRings
+  scope: Part (a), Seshadri's theorem for every principal ideal domain R, with ℤ[t] and K[x, y] as cases, by the
+    four steps of the prose; Step 2 begins in PolynomialLift.lean. P_K is the span of P in K[t]ⁿ for P ⊆ R[t]ⁿ,
+    F/pF is k[t]ʳ, and that P/pP is torsion-free is shown on coordinates in R[t]ⁿ. That a matrix of determinant
+    1 over k[t] is a product of matrices of row operations is taken from TauCeti, while the prose proves it; the
+    lifting of these matrices is proved. Bases over K[t] and k[t] and the splitting come from our certificates of
+    mod.pid.torsion-free and mod.exact.projective. Part (b), the theorem of Quillen and Suslin, is quoted in the
+    atom and is not formalised.

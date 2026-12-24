@@ -1,0 +1,19 @@
+id: ana.restriction.knapp
+kind: statement
+cluster: ana-restriction
+status: draft
+title: Six fifths is the largest exponent
+gist: A function whose transform sits on a thin rectangle around a short arc shows that the exponent in the restriction
+  theorem cannot be larger.
+body: |-
+  Let $S$ be the unit circle in $\mathbb R^2$ with the arc length $\sigma$, and let $1\le p<\infty$. If there is a number $C$ with
+  $$\Bigl(\int_S|\hat f|^2\,d\sigma\Bigr)^{1/2}\le C\|f\|_p\qquad\text{for all }f\in\mathcal S(\mathbb R^2),$$
+  then $p\le\frac65$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.restriction.stein-tomas
+  capability: read
+  reason: Know the bound whose range is in question.

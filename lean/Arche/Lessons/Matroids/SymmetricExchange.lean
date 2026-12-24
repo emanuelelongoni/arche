@@ -1,15 +1,11 @@
 import Mathlib
+import Arche.Lessons.Matroids.Rado
 
 namespace Arche.Lessons.Matroids.SymmetricExchange
 open Finset
+open Rado (Rank)
 
 variable {E : Type} [DecidableEq E]
-
-structure Rank (E : Type) [DecidableEq E] where
-  r : Finset E → ℕ
-  bound : ∀ S, r S ≤ S.card
-  mono : ∀ {S T}, S ⊆ T → r S ≤ r T
-  sub : ∀ S T, r (S ∪ T) + r (S ∩ T) ≤ r S + r T
 
 variable (M : Rank E)
 

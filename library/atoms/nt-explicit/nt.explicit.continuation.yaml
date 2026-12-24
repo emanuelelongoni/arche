@@ -1,0 +1,38 @@
+id: nt.explicit.continuation
+kind: statement
+cluster: nt-explicit
+status: draft
+title: The zeta function in the whole plane
+gist: The zeta function is defined for all complex numbers except one, and a reflection links its values on the
+  two sides of the critical line.
+body: |-
+  (a) There is a function $\Gamma$ that is holomorphic on $\mathbb C$ without the points $0,-1,-2,\ldots$ and agrees with $\int_0^\infty t^{s-1}e^{-t}dt$ for real $s>0$. It has simple poles at these points and no zeros. With Euler's constant $\gamma_0=\lim\bigl(\sum_{n\le N}\frac1n-\ln N\bigr)$
+  $$\frac1{\Gamma(s)}=s\,e^{\gamma_0s}\prod_{n=1}^\infty\Bigl(1+\frac sn\Bigr)e^{-s/n},\qquad\frac{\Gamma'(s)}{\Gamma(s)}=-\gamma_0-\frac1s+\sum_{n=1}^\infty\frac s{n(n+s)}.$$
+
+  (b) The function $\zeta$ has a continuation that is holomorphic on $\mathbb C$ without the point $1$, where it has a simple pole with the residue $1$. For all $s$ at which both sides are defined
+  $$\zeta(s)=2^s\pi^{s-1}\sin\Bigl(\frac{\pi s}2\Bigr)\Gamma(1-s)\,\zeta(1-s).$$
+  Equivalently $\pi^{-s/2}\Gamma\bigl(\frac s2\bigr)\zeta(s)$ does not change if $s$ is replaced by $1-s$.
+
+  (c) The numbers $-2,-4,-6,\ldots$ are simple zeros of $\zeta$. They are called the *trivial zeros*. Every other zero $\rho$ satisfies $0<\operatorname{Re}\rho<1$, and then $\bar\rho$ and $1-\rho$ are zeros too, with the same order.
+
+  (d) There is a constant $C$ with $|\zeta(\sigma+it)|\le C|t|^6$ for $-4\le\sigma\le8$ and $|t|\ge1$.
+
+  (e) $\zeta(0)\ne0$ and $\dfrac{\zeta'(0)}{\zeta(0)}=\ln2\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.zeta
+  capability: state
+  reason: It defines the function by a series in a half-plane.
+- atom: ana.gamma.integral
+  capability: state
+  reason: It defines the Gamma function for positive numbers.
+relations:
+- relation: generalises
+  target: ana.gamma.zeta-functional
+  reason: The symmetry is extended from real to complex numbers.
+- relation: generalises
+  target: nt.analytic.zeta-strip
+  reason: The function is continued beyond the half-plane found there.

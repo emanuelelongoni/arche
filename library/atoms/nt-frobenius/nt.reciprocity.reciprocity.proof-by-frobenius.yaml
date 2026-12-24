@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac pq\bigr)\gamma$. By [[nt.frobenius.cyclotomic]] $\operatorname{Fr}_p=\sigma_p$.
 
-  *Step 3.* We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac{q^*}p\bigr)\gamma$. Let $Q$ be a prime ideal above $p$. Modulo $Q$ we have $\operatorname{Fr}_p(\gamma)\equiv\gamma^p=(q^*)^{(p-1)/2}\gamma\equiv\bigl(\frac{q^*}p\bigr)\gamma$ by Euler's criterion. Both sides are $\gamma$ or $-\gamma$. As $\gamma^2=q^*$ and $2$ are not in $Q$, $\gamma\not\equiv-\gamma$. So the congruence is an equality.
+  *Step 3.* We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac{q^*}p\bigr)\gamma$. Let $Q$ be a prime ideal above $p$. Modulo $Q$ we have $\operatorname{Fr}_p(\gamma)\equiv\gamma^p=(q^*)^{(p-1)/2}\gamma\equiv\bigl(\frac{q^*}p\bigr)\gamma$ by [[nt.reciprocity.euler-criterion]]. Both sides are $\gamma$ or $-\gamma$. As $\gamma^2=q^*$ and $2$ are not in $Q$, $\gamma\not\equiv-\gamma$. So the congruence is an equality.
 
   *Step 4.* The law holds. By the second and third step
   $$\Bigl(\frac pq\Bigr)=\Bigl(\frac{q^*}p\Bigr)=\Bigl(\frac{-1}p\Bigr)^{\frac{q-1}2}\Bigl(\frac qp\Bigr)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}\Bigl(\frac qp\Bigr),$$
@@ -40,6 +40,9 @@ requires:
 - atom: nt.reciprocity.minus-one
   capability: apply
   reason: Compute the symbol of minus one.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Turn a power of $q^*$ into the Legendre symbol.
 parts:
 - id: idea
   title: The idea
@@ -55,6 +58,8 @@ steps:
 - id: s2
   output: We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac pq\bigr)\gamma$.
   title: The first computation
+  after:
+  - s1
 - id: s3
   output: We have $\operatorname{Fr}_p(\gamma)=\bigl(\frac{q^*}p\bigr)\gamma$.
   title: The second computation
@@ -66,3 +71,10 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Frobenius/Reciprocity.lean
+  declaration: Arche.Lessons.Frobenius.Reciprocity.reciprocity
+  scope: The product law for different odd primes, by evaluating the Frobenius element of p in ℚ(exp(2πi/q)) on
+    the Gauss sum in two ways; the Gauss sum and the symbol of −1 come from their own certificates and no other
+    form of the law is used. The two cases (a) and (b) on squares are the companion theorem squareCases; the remark
+    on splitting and the numerical examples are not formalised.

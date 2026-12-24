@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* Part (a) holds. The algebra is the crossed product with $u_{\sigma^i}=u^i$ for $0\le i<n$ and $c_{\sigma^i,\sigma^j}=1$ for $i+j<n$ and $a$ otherwise. Conversely let $A\supseteq L$ be given, and let $u\in A$ be a unit with $uxu^{-1}=\sigma(x)$. Then $u^n$ commutes with $L$, so $u^n\in L$. It commutes with $u$ too, so it is fixed by $\sigma$ and lies in $K$. The elements $u^i$ can be taken as the symbols.
 
-  *Step 2.* Part (b) holds. If $a=N(x)b$ and $u$ is the symbol in $(L,\sigma,b)$, then $xu$ satisfies the rules for $(L,\sigma,a)$. Conversely an isomorphism can be changed by a conjugation such that it is the identity on $L$. Then the symbol $u$ of the first algebra goes to $xu'$ with $x\in L^\times$, and $a=N(x)b$. For $a=1$ the algebra acts on $L$ by the multiplications with elements of $L$ and by $\sigma$. So there is an injective homomorphism to the algebra of the $K$-linear maps of $L$, and the dimensions agree. So $(L,\sigma,1)\cong M_n(K)$.
+  *Step 2.* Part (b) holds. If $a=N(x)b$ and $u$ is the symbol in $(L,\sigma,b)$, then $xu$ satisfies the rules for $(L,\sigma,a)$. Conversely, by [[ring.noncomm.skolem-noether]] an isomorphism can be changed by a conjugation such that it is the identity on $L$. Then the symbol $u$ of the first algebra goes to $xu'$ with $x\in L^\times$, and $a=N(x)b$. For $a=1$ the algebra acts on $L$ by the multiplications with elements of $L$ and by $\sigma$. So there is an injective homomorphism to the algebra of the $K$-linear maps of $L$, and the dimensions agree. So $(L,\sigma,1)\cong M_n(K)$.
 
-  *Step 3.* Part (c) holds. Every central simple algebra over $\mathbb R$ is split by $\mathbb C$. The norms from $\mathbb C$ are the positive numbers. So there are two classes, for $a=1$ and $a=-1$. For $a=-1$ we have $i^2=u^2=-1$ and $ui=-iu$, and these are the quaternions. Over a finite field with $q$ elements each finite extension $L$ of degree $n$ is cyclic, with $\sigma(x)=x^q$. The norm is $x\mapsto x^{(q^n-1)/(q-1)}$. Its kernel on the cyclic group $L^\times$ has $\frac{q^n-1}{q-1}$ elements, so the image has $q-1$ elements, and all elements of $K^\times$ are norms. $\blacksquare$
+  *Step 3.* Part (c) holds. Every central simple algebra over $\mathbb R$ is split by $\mathbb C$. The norms from $\mathbb C$ are the positive numbers. So there are two classes, for $a=1$ and $a=-1$. For $a=-1$ we have $i^2=u^2=-1$ and $ui=-iu$, and these are the quaternions. Over a finite field each central simple algebra is split by some finite Galois extension $L$, by [[ring.simple-algebras.splitting]] (c). If the field has $q$ elements and $L$ has the degree $n$, then $L$ is cyclic, with $\sigma(x)=x^q$. The norm is $x\mapsto x^{(q^n-1)/(q-1)}$. Its kernel on the cyclic group $L^\times$ has $\frac{q^n-1}{q-1}$ elements, so the image has $q-1$ elements, and all elements of $K^\times$ are norms. $\blacksquare$
 
   *Remarks*
 
@@ -27,9 +27,15 @@ source:
 references: []
 proves: ring.simple-algebras.cyclic
 requires:
+- atom: ring.noncomm.skolem-noether
+  capability: apply
+  reason: Change an isomorphism so that it is the identity on the field.
 - atom: ring.simple-algebras.crossed
   capability: apply
   reason: Use symbols for the symmetries.
+- atom: ring.simple-algebras.splitting
+  capability: apply
+  reason: Find a cyclic extension that splits the algebra.
 parts:
 - id: idea
   title: The idea
@@ -51,3 +57,13 @@ steps:
   title: Examples
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Cyclic.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Cyclic.cyclic
+  scope: All three parts; steps 1 and 2 are in CyclicAlgebra. (L,σ,a) is the crossed product with the factor set
+    of step 1, and it is proved that every element is a unique sum of x_i u^i with 0 ≤ i < n, that ux = σ(x)u and
+    u^n = a (for n = 1 the element u is a itself). Part (b) uses (xu)^n = N(x)u^n and the action of (L,σ,1) on L.
+    In (c) Br(ℝ) consists of the two different classes of ℝ and of Mathlib's quaternions, and every class over a
+    finite field is that of K; the norms of a finite field are counted by the kernel of x ↦ x^s on the cyclic group
+    L^×, as in the prose. K, L and the algebras lie in one universe. The remarks on the theorems of Frobenius and
+    Wedderburn are not formalised.

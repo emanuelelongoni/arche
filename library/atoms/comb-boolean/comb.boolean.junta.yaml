@@ -1,0 +1,19 @@
+id: comb.boolean.junta
+kind: statement
+cluster: comb-boolean
+status: draft
+title: Friedgut's junta theorem
+gist: A yes-no function whose total influence is small is almost determined by a number of coordinates that does
+  not depend on n.
+body: |-
+  Let $n\ge0$, let $f:\{-1,1\}^n\to\{-1,1\}$, and let $0<\varepsilon\le1$. Then there are a set $J\subseteq\{1,\ldots,n\}$ with
+  $$|J|\le e^{10\,I(f)/\varepsilon}$$
+  and a function $g:\{-1,1\}^n\to\{-1,1\}$ whose value at $x$ depends only on the coordinates $x_i$ with $i\in J$, such that $P(f(x)\ne g(x))\le\varepsilon$ for a uniformly chosen point $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influences
+  capability: read
+  reason: Know the total influence.

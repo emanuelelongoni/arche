@@ -1,0 +1,19 @@
+id: fld.liouville.theorem
+kind: statement
+cluster: fld-liouville
+status: draft
+title: Liouville's theorem on elementary antiderivatives
+gist: If an antiderivative can be written with elementary functions, then new functions enter it only as a sum of
+  logarithms.
+body: |-
+  (Liouville) Let $F$ be a differential field and $\alpha\in F$. Suppose that $\alpha=y'$ for some $y$ in an elementary extension $E$ of $F$ in which every constant lies in $F$. Then there are $v\in F$, nonzero $u_1,\ldots,u_n\in F$ and constants $c_1,\ldots,c_n\in F$, $n\ge0$, with
+  $$\alpha=v'+\sum_{i=1}^nc_i\,\frac{u_i'}{u_i}.$$
+  In functions this says $\int\alpha=v+\sum c_i\log u_i$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.liouville.elementary
+  capability: read
+  reason: Know elementary extensions and constants.

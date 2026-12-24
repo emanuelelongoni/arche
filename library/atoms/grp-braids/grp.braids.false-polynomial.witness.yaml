@@ -1,0 +1,54 @@
+id: grp.braids.false-polynomial.witness
+kind: witness
+cluster: grp-braids
+status: draft
+title: The two trefoils again
+gist: Up to a sign and a power of the variable a braid and its inverse have the same polynomial, but the Jones polynomial
+  separates the two trefoils.
+body: |-
+  Let $\beta=\sigma_1^3$ and $\gamma=\sigma_1^{-3}$ in $B_2$. By [[grp.braids.eg-trefoil]] $P_\beta=1-t+t^2$, and by part (b) of [[grp.braids.polynomial-symmetry]] $P_\gamma=t^{-3}P_\beta$.
+
+  By [[grp.braids.eg-trefoil]] $J(\beta)=A^{-4}+A^{-12}-A^{-16}$. The inverse of $\theta(\sigma_1)=A+A^{-1}e_1$ is $A^{-1}+Ae_1$, and $\delta$ does not change if $A$ is replaced by $A^{-1}$. So $J(\gamma)$ arises from $J(\beta)$ by this substitution, and $J(\gamma)=A^4+A^{12}-A^{16}$. By part (d) of [[grp.braids.jones]] these are the Jones polynomials of the closed braids, which are equal for equivalent links. So the closed braids are not equivalent.
+
+  *What is true*
+
+  By [[grp.braids.link-polynomial]] equivalent closed braids have the same polynomial up to a sign and a power of $t$. The groups $G_\beta$ and $G_\gamma$ of the two trefoils are even equal, because $\beta(x_i)=x_i$ holds for all $i$ in a quotient of $F_2$ exactly if $\beta^{-1}$ has this property in the same quotient. So nothing that is computed from the group alone can separate them.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.braids.false-polynomial
+requires:
+- atom: grp.braids.false-polynomial
+  capability: read
+  reason: Test the claim on a braid and its inverse.
+- atom: grp.braids.polynomial-symmetry
+  capability: apply
+  reason: Compare the polynomials of a braid and its inverse.
+- atom: grp.braids.jones
+  capability: apply
+  reason: Separate the two closed braids.
+- atom: grp.braids.eg-trefoil
+  capability: read
+  reason: Know both polynomials of one trefoil.
+- atom: grp.braids.link-polynomial
+  capability: read
+  reason: Know which part of the claim is true.
+relations:
+- relation: same-idea-as
+  target: top.knots.two-trefoils
+  reason: There the two trefoils are compared by their diagrams.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Braids/FalsePolynomial.lean
+  declaration: Arche.Lessons.Braids.FalsePolynomial.false_polynomial
+  scope: 'Both polynomials of σ_1³ and of its inverse, and the equality of the two groups. "Not equivalent" is proved
+    for two relations, and the claim is refuted for both: Markov''s operations on braids, and Reidemeister''s moves
+    on oriented diagrams, given by PD codes as in the certificate of top.knots.two-trefoils. The closed braid of
+    a nonempty word in σ_1 and its inverse is defined as two parallel closed strands with one crossing for each
+    letter, σ_1 being a positive crossing; for σ_1³ and σ_1⁻³ these are the two trefoils of that certificate. For
+    every such word the Jones element is shown to be the normalised bracket of the diagram, for every unit A of
+    a commutative ring, so no two words for the two braids have diagrams connected by the moves. Diagrams of braids
+    with more than two strands, links in space, and the theorems of Markov and Reidemeister are not formalised.'

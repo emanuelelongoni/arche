@@ -1,0 +1,35 @@
+id: ring.primary.matlis
+kind: statement
+cluster: ring-primary
+status: draft
+title: Matlis duality
+gist: Maps into one special module exchange the finitely generated modules over a complete local ring with the Artinian
+  ones.
+body: |-
+  Let $R$ be a commutative Noetherian local ring with the maximal ideal $\mathfrak m$ and $k=R/\mathfrak m$. Suppose that $R$ is *complete*: the map from $R$ to the ring of all sequences $(a_n)$ with $a_n\in R/\mathfrak m^n$ and $a_{n+1}\mapsto a_n$ is bijective. Let $E$ be the injective hull of $k$, and for an $R$-module $M$ let $M^\vee=\operatorname{Hom}_R(M,E)$. Let $\varepsilon_M:M\to M^{\vee\vee}$ be the evaluation $x\mapsto(f\mapsto f(x))$.
+
+  A module is *Artinian* if every descending sequence of submodules becomes constant.
+
+  (a) Every linear map $E\to E$ is the multiplication by exactly one element of $R$. So $E^\vee\cong R$ and $R^\vee\cong E$.
+
+  (b) If $M$ is finitely generated, then $M^\vee$ is Artinian, and $\varepsilon_M$ is an isomorphism.
+
+  (c) If $M$ is Artinian, then $M^\vee$ is finitely generated, and $\varepsilon_M$ is an isomorphism.
+
+  (d) If $M$ has a composition series of finite length $l$, then so has $M^\vee$, with the same length $l$.
+
+  So $M\mapsto M^\vee$ is a duality between finitely generated and Artinian modules. It reverses arrows and preserves exact sequences.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.injective-hull
+  capability: read
+  reason: Know the module into which all maps go.
+- atom: ring.local
+  capability: read
+  reason: Know local rings and their maximal ideal.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know Noetherian rings.

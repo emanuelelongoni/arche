@@ -1,0 +1,20 @@
+id: ana.fredholm.commutator
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The index as the trace of a commutator
+gist: If an inverse is known up to trace class operators, the index is a difference of two traces.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset. Let $T$ and $S$ be operators on $H$ such that $1-ST$ and $1-TS$ are trace class operators. Then $T$ is a Fredholm operator, and
+  $$\operatorname{ind}T=\operatorname{tr}(1-ST)-\operatorname{tr}(1-TS)=\operatorname{tr}(TS-ST).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.trace
+  capability: read
+  reason: Know trace class operators and the trace.
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know the index.

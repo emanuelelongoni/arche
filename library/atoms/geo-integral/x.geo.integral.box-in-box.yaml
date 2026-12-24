@@ -1,0 +1,28 @@
+id: x.geo.integral.box-in-box
+kind: problem
+cluster: geo-integral
+status: draft
+title: A box in a box
+gist: Compare the edges of two boxes, one of which is packed into the other in any position.
+body: |-
+  A box with edges of the lengths $a,b,c>0$ lies, in any position, inside a box with edges of the lengths $a',b',c'$.
+
+  (a) Show that $ab+bc+ca\le a'b'+b'c'+c'a'$.
+
+  (b) An airline limits the sum of the length, the width and the height of a box. Show that nobody can cheat by packing a box into another one: $a+b+c\le a'+b'+c'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.nested
+  capability: read
+  reason: Know what happens to the surface area.
+exercises:
+- atom: geo.integral.nested
+  capability: apply
+- atom: geo.integral.surface-growth
+  capability: select
+cue: unnamed
+difficulty:
+- idea

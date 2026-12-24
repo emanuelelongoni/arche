@@ -12,6 +12,8 @@ import Arche.Lessons.Control.Regulator
 import Arche.Lessons.Control.Riccati
 import Arche.Lessons.Control.Rocket
 import Arche.Lessons.Control.RouthHurwitz
+import Arche.Lessons.Control.TwoCarts
 import Arche.Lessons.Control.TwoPendulums
+import Arche.Lessons.Control.TwoValues
 
 /-! The certificates of the cloud ticket X69. `tools/lean_accept.py --attach X69` adds the imports. -/

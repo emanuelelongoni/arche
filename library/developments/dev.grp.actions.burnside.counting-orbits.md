@@ -1,191 +1,194 @@
 ---
 id: dev.grp.actions.burnside.counting-orbits
-title: How do you count orbits when the stabilisers differ?
+title: How do you count orbits of different sizes?
 status: draft
+commission: reading 4 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.burnside.counting-orbits/checks/
 proof_structure: dev.grp.actions.burnside.counting-orbits/proof-structure.yaml
-purpose: >-
-  For a reader who can count the points of one orbit and has seen a group cut into double cosets
-  of unequal sizes: how to count the orbits themselves when no single division will do, why the
-  count is an average, where the uniform fibres went, and how many double cosets there are.
+mathematics: dev.grp.actions.burnside.counting-orbits/mathematics.yaml
 assumes:
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.double-coset, capability: read}
-  - {atom: grp.cosets.index, capability: read}
-  - {atom: grp.order.uniform-fibres, capability: state}
-  - {atom: grp.actions.fixed-points, capability: read}
   - {atom: grp.actions.conjugation-action, capability: read}
 ---
 
-You know how to count the points of one orbit. If a finite group $G$ acts on a set $X$ and $x$ is a point of $X$, then
+Paint each corner of a square black or white. There are $2^4 = 16$ ways to do it. Now let the square be turned, and count two colourings as one if a turn carries the first into the second. How many are left?
 
-$$|G| = |G \cdot x| \cdot |G_x| ,$$
+:::pause
+The square has four positions. Is the answer $16/4$? Decide first, and then draw them.
++++
+It is not. The square with four white corners looks the same after every turn, so it stands alone, and is not one of four. If you draw them all, you find six.
+:::
 
-so the orbit of $x$ has $|G| / |G_x|$ points. This development is about the question that comes next and is not answered by that formula: how many orbits are there?
+[Six are left][^six]. The four turns form a group. It acts on the sixteen colourings, and we have counted its orbits.
 
-The question has become pressing. The study of double cosets (`dev.grp.cosets.double-cosets.count`) cut a finite group $G$ into the sets $HgK$, and recognised each as the union of the cosets in one orbit of $H$ acting on the cosets of $K$. It found that they need not be all of one size: the double coset $HgK$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and the subgroup in the denominator can change with $g$, and its order with it. So $|G|$ is a sum of terms that may be unequal, and in general the number of terms cannot be found by dividing. How many double cosets there are was left open. We shall answer it here, by a method that has nothing in particular to do with cosets.
+[^six]: ![colourings]
+  One colouring of each kind. The number below it says how many of the sixteen are of this kind.
 
-One small example will be with us throughout. Let
+The points of one orbit are easy to count. If a finite group $G$ acts on a set and $x$ is a point, let $G_x$ be the stabiliser of $x$, which consists of the elements that leave $x$ alone. Then the orbit of $x$ has $|G| / |G_x|$ points. This is the [orbit–stabiliser formula](/atom/grp.actions.orbit-stabiliser-finite-count). The more elements leave a point alone, the smaller is its orbit.
 
-$$G = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4) \rbrace ,$$
+So the orbits have different sizes, and there is no size to divide by. How can one know their number without drawing them all?
 
-a group of order $4$, act on the set $X$ with elements $1, 2, 3, 4, 5$ by permuting them.
+## A grid of marks
+
+Here is an example in which everything can be seen at once. The group
+
+$$G = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4) \rbrace$$
+
+permutes the points $1, 2, 3, 4, 5$.
 
 ::check check-01
 
-The count that first comes to mind is a division.
+Again the orbits differ in size. Now make [a grid][^empty]. It has a row for each element of $G$ and a column for each point. Put a mark where the element leaves the point alone, that is, in the row of $g$ and the column of $x$ whenever $g \cdot x = x$.
 
-::atom grp.actions.false-orbits-number-size-over-order
+[^empty]: ![empty]
+  The element $e$ leaves every point alone. Its row is filled in, and the other three are left to you.
 
-::atom grp.actions.false-orbits-number-size-over-order.witness
-
-In our example the quotient is $5/4$. It would be a mistake, though, to think that the only trouble is a quotient that fails to be a whole number. Let the same group act on the four points $1, 2, 3, 4$ alone: then $|X| / |G| = 1$, and there are two orbits.
-
-The two examples fail in different ways, and it is worth keeping them apart. An orbit has $|G| / |G_x|$ points. To divide $|X|$ by $|G|$ is to suppose that every orbit has $|G|$ points, which requires every stabiliser to be trivial. On the four points every stabiliser has order $2$, so that supposition is false; but the stabilisers are all of one order, both orbits have $4/2 = 2$ points, and a division does count them: $|X| / 2 = 2$. Division by a common orbit size is available whenever the stabilisers have one order, and division by $|G|$ is the case in which that order is $1$. On the five points even this fails. The stabilisers have order $2$ at four of the points and order $4$ at the fifth, the orbits have $2$, $2$ and $1$ points, and there is no number to divide by. So there are three situations: free actions, actions whose orbits are of one size, and all the others. What we want is a count that does not care which of the three we are in.
-
-## 1. A grid of marks
-
-The condition $g \cdot x = x$ involves an element and a point, and it can be read from either side. You have met the definition that follows; read it again for its last paragraph.
-
-::atom grp.actions.fixed-points
-
-Draw a grid with a row for each element of $G$ and a column for each point of $X$, and put a mark in the row of $g$ and the column of $x$ whenever $g \cdot x = x$. The marks in the row of $g$ stand over the points of $\mathrm{Fix}(g)$. The marks in the column of $x$ stand beside the elements of $G_x$.
+The marks in the row of $g$ show the points that $g$ leaves alone, or *fixes*. We write $\mathrm{Fix}(g)$ for the set of [these points](/atom/grp.actions.fixed-points). The marks in the column of $x$ show the stabiliser $G_x$.
 
 ::check check-02
 
-The rows give $5 + 3 + 3 + 1 = 12$ marks and the columns give $2 + 2 + 2 + 2 + 4 = 12$. They must agree, since the same marks were counted twice. Stated in general:
+The rows give $5 + 3 + 3 + 1 = 12$ marks, and the columns give $2 + 2 + 2 + 2 + 4 = 12$. They have to agree. The same marks were counted twice.
 
-::atom grp.actions.fixing-pairs-count
+:::atom grp.actions.fixing-pairs-count | The same marks, counted twice
+Let a finite group $G$ act on a finite set $X$. The number of marks, that is, of pairs $(g, x)$ with $g \cdot x = x$, is
 
-::atom grp.actions.fixing-pairs-count.proof-sort-the-pairs
+$$\sum_{g \in G} |\mathrm{Fix}(g)| = \sum_{x \in X} |G_x| .$$
+:::
 
-Parts 1 and 2 are bookkeeping. They use nothing about groups, and would hold for any relation between two finite sets: the marks of a grid can be added by rows or by columns. The action enters only in part 3, through the one formula we began with.
+## What one orbit contributes
 
-Notice how the situation differs from those in which a quotient appeared. There a set was counted along a map all of whose fibres had one size, and the count was a product. The set $F$ of marks has two evident maps out of it, to $G$ by $(g, x) \mapsto g$ and to $X$ by $(g, x) \mapsto x$. The fibres of the first are the rows, of sizes $5, 3, 3, 1$ in the example. The fibres of the second are the columns, of sizes $2, 2, 2, 2, 4$. Neither map has uniform fibres, and accordingly we have two sums and no product.
-
-## 2. What one orbit contributes
-
-Look at the columns of the example once more, this time gathered by orbit. The columns of $1$ and $2$ hold $2 + 2$ marks. Those of $3$ and $4$ hold $2 + 2$. The column of $5$ holds $4$. Each orbit accounts for exactly four marks, and four is the order of the group.
+Take the columns once more, and put those of one orbit together. The columns of $1$ and $2$ have $2 + 2$ marks. Those of $3$ and $4$ have $2 + 2$. The column of $5$ has $4$. Each orbit has four marks, and $G$ has four elements. Is this an accident?
 
 ::check check-03
 
-So a large orbit has small stabilisers, in exact compensation: an orbit of $m$ points has $m$ columns of $|G| / m$ marks each. Every orbit, whatever its size, contributes $|G|$ marks, and the whole grid holds $|G|$ marks for each orbit. The number of orbits has appeared, and counting the same marks by rows turns it into something that can be computed.
+It holds for every orbit. If the orbit has $m$ points, each of them has a stabiliser of $|G|/m$ elements. So there are $m$ columns with $|G|/m$ marks in each. A large orbit has many columns with few marks, a small one has few columns with many, and [the product is always $|G|$][^marks].
 
-::atom grp.actions.orbit-counting
+[^marks]: ![marks]
+  The twelve marks. Each shaded strip is one orbit, and has four of them.
 
-::atom grp.actions.orbit-counting.proof-count-pairs-two-ways
+:::atom grp.actions.sum-of-stabilisers-on-an-orbit | Every orbit has equally many marks
+Let a finite group $G$ act on a set, and let $O$ be an orbit. Then
 
-Three remarks before we use it.
+$$\sum_{y \in O} |G_y| = |G| .$$
+:::
 
-First, the false count is a special case. If no element other than $e$ fixes any point, the only non-zero term of the sum is $|\mathrm{Fix}(e)| = |X|$, and the theorem says that there are $|X| / |G|$ orbits. The division was the theorem with every term but the first left out, and it is right exactly when those terms vanish.
+So the number that we are looking for was in the grid all the time. If there are $N$ orbits, there are $N \cdot |G|$ marks. And the marks can be counted by rows as well, where no orbit is mentioned.
 
-Secondly, the theorem asserts something that is not evident from its right-hand side: that the sum of the numbers $|\mathrm{Fix}(g)|$ is divisible by $|G|$. In the example $12$ is divisible by $4$. Had it not been, we should have known that a row had been miscounted.
+:::atom grp.actions.orbit-counting | Counting orbits by an average
+Let a finite group $G$ act on a finite set, with $N$ orbits. Then
 
-Thirdly, consider what is given and what is obtained. To apply the theorem we need not know a single orbit or a single stabiliser. We need to know, for each element of the group, how many points it fixes, and that is a question about one permutation at a time. Knowledge about the elements is traded for knowledge about the orbits.
+$$N = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)| .$$
 
-::atom tech.count-orbits-by-averaging
+The number of orbits is the average number of points that an element of $G$ leaves alone.
+:::
 
-Here is the use for which the theorem is best known. Colour each of the four corners of a square black or white. There are $2^4 = 16$ colourings. The four rotations of the square, through $0°$, $90°$, $180°$ and $270°$, form a group of order $4$ which acts on the colourings, and two colourings are in one orbit when one of them can be turned into the other. The orbits are the colourings that remain different when the square is free to turn. A rotation fixes a colouring when the colouring looks the same after the turn.
+In the example, $12/4 = 3$.
 
-::check check-04
-
-Sixteen is divisible by four, and the answer is not $16/4$.
-
-## 3. Where the uniformity went
-
-Before we look at the proof from further off, put it together once yourself.
-
-::check check-05
-
-We said that neither of the two maps out of $F$ has uniform fibres. There is a third map. Send the mark $(g, x)$ to the orbit of $x$:
-
-$$F \longrightarrow \lbrace \text{orbits} \rbrace, \qquad (g, x) \longmapsto G \cdot x .$$
+In the end we did divide. What was it that fell into equal parts?
 
 ::check check-06
 
-The fibre of the third map over an orbit $O$ consists of the marks in the columns of $O$, and section 2 found that there are $|G|$ of them, whatever the orbit. So the count of orbits is a count by uniform fibres after all, and the principle is the one that has served throughout.
+Send each mark to the orbit of its point. This map takes every value $|G|$ times, so the number of its values is [the number of marks divided by $|G|$](/atom/grp.order.uniform-fibres). The points could not be divided evenly among the orbits. The marks can.
 
-::atom grp.order.uniform-fibres
+## Back to the square
 
-The equation $|F| = N \cdot |G|$ is part 2 of the proposition, with $m = |G|$: a set, a map onto the set of orbits, and fibres all of one size. The map was simply not one of the two that the definition of $F$ offers. And the first projection, whose fibres are as irregular as one pleases, serves only to compute $|F|$.
+Does the average give six?
 
-It is worth asking how far the resemblance to the earlier quotients goes. There the fibres were not only equal in size: one subgroup, such as $H \cap K$ for the expressions of an element of $HK$, moved each fibre about freely and transitively, and it did so by a formula that the situation itself supplied. Here the situation supplies less.
+::check check-04
 
-The fibre over $O$ is the disjoint union of the stabilisers $G_y$ of the points $y$ of $O$, each tagged by its point. Fix a point $x$ of $O$. The group $G$ is also a disjoint union over the points of $O$: of the sets $\lbrace a \in G : a \cdot x = y \rbrace$, one for each $y \in O$, which are the fibres of the orbit map $a \mapsto a \cdot x$ and are the left cosets of $G_x$. If $t \cdot x = y$, then $g \mapsto gt$ carries $G_y$ bijectively onto $\lbrace a : a \cdot x = y \rbrace$. For if $g$ fixes $y$ then $gt \cdot x = g \cdot y = y$; and if $a \cdot x = y$ then $at^{-1}$ fixes $y$. So a choice of one such $t_y$ for every $y \in O$ gives a bijection
+We knew this from the drawing. Let us take a case in which drawing is tedious.
 
-$$b : \lbrace \text{marks over } O \rbrace \longrightarrow G, \qquad (g, y) \longmapsto g\,t_y .$$
+:::pause
+Each corner may now be black, white or red. That makes $3^4 = 81$ colourings. How many are left when the square may be turned?
++++
+There are $24$. A quarter turn leaves a colouring alone exactly if all four corners have one colour, which gives $3$. The half turn asks only that opposite corners agree, which gives $3 \cdot 3 = 9$. So the average is $(81 + 3 + 9 + 3)/4 = 96/4 = 24$.
+:::
 
-That is a family of bijections of the kind part 1 of the proposition speaks of. Through it, left multiplication in $G$ becomes an action of $G$ on the fibre, $a \cdot p = b^{-1}(a \, b(p))$, which is free and transitive because left multiplication is. So a single group, $G$ itself, can be made to act freely and transitively on every fibre. But this action was made by choosing: it depends on $x$ and on every $t_y$, and another choice gives another action.
+We did not have to find a single orbit. We asked of each element how many points it leaves alone, and this is a question about one permutation at a time. There is even a small check on the work: if the sum cannot be divided by $|G|$, some row has been miscounted.
 
-What the given action supplies without any choosing is different. $G$ acts on the marks by
+## When may one divide at once?
 
-$$a \cdot (g, y) = (aga^{-1},\ a \cdot y) ,$$
+Dividing the number of points by the number of elements was wrong for the square. When is it right?
 
-since $aga^{-1}$ fixes $a \cdot y$ when $g$ fixes $y$. This action carries each fibre to itself. It is free and transitive on the fibres when the original action is free, for then the marks over $O$ are the pairs $(e, y)$ and $a \cdot (e, y) = (e, a \cdot y)$. In general it is not transitive: it never carries a mark $(e, y)$ to a mark whose first entry is not $e$. In our example, where $G$ is abelian, it sends $(g, y)$ to $(g, a \cdot y)$, and over the orbit $\lbrace 1, 2 \rbrace$ the four marks fall into two orbits of two.
+The number of orbits is the average of the numbers $|\mathrm{Fix}(g)|$. The element $e$ leaves every point alone, so one of these numbers is $|X|$. If no other element leaves any point alone, all the others are $0$, and there are $|X| / |G|$ orbits. If some other element does leave a point alone, their sum is larger, and there are more orbits than $|X| / |G|$. It does not help if $|X| / |G|$ is a whole number. For the square it is $4$, and there are six orbits.
 
-So the fibres over the orbits are equal in size, and each can be identified with $G$; but the identification is chosen, and the action that comes with the data does not make it. The equality of sizes is orbit and stabiliser in balance at each point separately.
+There is a case in between. Suppose that all stabilisers have the same number $s$ of elements. Then every column has $s$ marks, and
 
-The theorem has a second proof, which begins from the third map and does not find it at the end.
+$$N = \frac{|X| \cdot s}{|G|} .$$
 
-::atom grp.actions.orbit-counting.proof-reduce-to-one-orbit
+All orbits have the same size $|G|/s$ here, and one divides by that size.
 
-In a transitive action the columns of the grid *are* uniform: every stabiliser has order $|G| / |X|$, and the count of marks is the product $|X| \cdot |G| / |X|$. That is the orbit–stabiliser formula and nothing more. The second proof shows that the general theorem is this formula used once in each orbit and the results added. Read for a transitive action, the theorem says that the average number of points fixed by an element is exactly $1$.
+## Double cosets
 
-## 4. The number of double cosets
+Let $H$ and $K$ be subgroups of a finite group $G$. The [double coset](/atom/grp.cosets.double-coset) of $g$ is the set $HgK$ of all products $hgk$ with $h$ in $H$ and $k$ in $K$. The double cosets divide $G$ into parts, and these may have different sizes. How many are there?
 
-We return to the question that sent us here. Let $H$ and $K$ be subgroups of $G$, and let $H$ act on the set $G/K$ of left cosets of $K$ by left multiplication. What the study of double cosets established is this.
+We can answer this if the parts are orbits of something.
 
-::atom grp.actions.orbits-on-cosets-are-double-cosets
+:::atom grp.actions.orbits-on-cosets-are-double-cosets | Double cosets as orbits
+Let $H$ act on the left cosets of $K$ by $h \cdot gK = hgK$. The cosets in the orbit of $gK$ together make up $HgK$. So there are as many double cosets as there are orbits.
+:::
 
-The orbit of $gK$ has $[H : H \cap gKg^{-1}]$ points, a number that can vary with $g$. It need not: when $K$ is normal in $G$ the subgroup $H \cap gKg^{-1}$ is $H \cap K$ for every $g$, and different subgroups may in any case have one order. But nothing ensures a common orbit size, and without one there is nothing by which to divide $[G : K]$. We no longer need the orbits to be of one size. We need to know how many cosets each element of $H$ fixes.
+Now we need to know which cosets an element of $H$ leaves alone.
 
 ::check check-07
 
-With that, the theorem of section 2 applies as it stands.
+:::atom grp.actions.double-cosets-by-orbit-counting | Counting double cosets
+For $h$ in $H$ let $f(h)$ be the number of left cosets $gK$ that $h$ leaves alone, that is, those with $g^{-1}hg \in K$. Then the number of double cosets is
 
-::atom grp.actions.double-cosets-by-orbit-counting
+$$\frac{1}{|H|} \sum_{h \in H} f(h) .$$
+:::
 
-::atom grp.actions.double-cosets-by-orbit-counting.proof-count-orbits-on-cosets
+So take the elements $h$ of $H$ one at a time, and for each go through the cosets $gK$ and see whether $g^{-1}hg$ is in $K$.
 
 ::check check-08
 
-In the first row there is a single double coset, which is to say $HK = G$. That agrees with the product formula: $|HK| = 3 \cdot 2 / 1 = 6$.
+In the first case no element of $H$ except $e$ leaves a coset alone. There is one double coset, and so $HK$ is the whole of $S_3$.
 
-Part 2 of the theorem deserves a second look, because $H$ and $K$ enter it more evenly than the derivation suggests. To give a pair $(h, g)$ with $g^{-1}hg \in K$ is to give a triple $(h, g, k)$ with $h \in H$, $k \in K$ and $hg = gk$; the element $k$ is $g^{-1}hg$. Now double cosets are orbits in a second way: the group $H \times K$ acts on $G$ by $(h, k) \cdot g = hgk^{-1}$, and the orbit of $g$ is $HgK$. This is an action, and the inverse is what makes it one:
+In the second case $e$ leaves all three cosets alone, and $(1\,2)$ leaves only the coset $\lbrace (2\,3), (1\,2\,3) \rbrace$ alone. This coset is an orbit by itself, and so it is a double coset with two elements. The other two cosets form an orbit together, and make a double coset with four. In general the orbit of $gK$ has $|H| / |H \cap gKg^{-1}|$ cosets, with $|K|$ elements each.
 
-$$(h_1, k_1) \cdot \bigl( (h_2, k_2) \cdot g \bigr) = h_1 (h_2 g k_2^{-1}) k_1^{-1} = (h_1 h_2)\, g\, (k_1 k_2)^{-1} = (h_1 h_2,\ k_1 k_2) \cdot g ,$$
+## Which elements commute?
 
-and $(e, e) \cdot g = g$. The orbit of $g$ is the set of all $hgk^{-1}$, which is $HgK$ because $k^{-1}$ runs over $K$ as $k$ does. For this action $(h, k)$ fixes $g$ exactly when $hgk^{-1} = g$, that is, when $hg = gk$. So the triples are the marks of the grid for $H \times K$ acting on $G$, and part 2 is the theorem of section 2 for that action, where the group has order $|H| \cdot |K|$. The two ways of seeing a double coset as an orbit lead to one count.
-
-::problem x.grp.actions.orbit-counting.09
-
-Part (a) of this problem is small enough to check by listing the six elements. Part (b) is the real exercise.
-
-## 5. The way out
-
-Two formulas now stand beside each other, and both are sums. The other is one you may have met as the plain statement that a set is the union of its orbits.
-
-::atom grp.actions.orbit-equation
-
-The orbit equation has one term for each orbit, and to write it down one must already know the orbits, or at least a representative of each. Orbit counting has one term for each element of the group, and asks nothing about the orbits. The first is of little use for counting orbits. Its strength lies elsewhere: every term divides $|G|$. When $|G|$ is a power of a prime $p$, each index in the second sum is therefore a power of $p$ and is at least $2$, so it is divisible by $p$, and the equation becomes the congruence $|X^G| \equiv |X| \pmod p$. If $p$ does not divide $|X|$, there must then be a fixed point. The condition is needed: a group of order $p$ acting on itself by left multiplication has none. That is another subject, and it begins where this one stops.
-
-The action that leads there is the action of a group on itself by conjugation, $g \cdot x = gxg^{-1}$. Its orbits are the conjugacy classes, and $g$ fixes $x$ exactly when $gx = xg$. Try the theorem on it.
+A group also acts on itself, by $g \cdot x = gxg^{-1}$. The orbits are the conjugacy classes. And $g$ leaves $x$ alone exactly when $gx = xg$. So a mark in this grid says that two elements commute.
 
 ::check check-09
 
-::atom grp.actions.commuting-pairs
+:::atom grp.actions.commuting-pairs | Counting commuting pairs
+Let $G$ be a finite group with $k$ conjugacy classes. Then there are $k \cdot |G|$ pairs $(x, y)$ of elements of $G$ with $xy = yx$.
+:::
 
-The grid for this action is square, with a row and a column for each element of $G$, and it is symmetric: the mark at $(g, x)$ says that $g$ and $x$ commute, which is the same as the mark at $(x, g)$. Rows and columns are then the same sets, the centralisers, and the two sums of section 1 are one sum. What the orbit equation says about the same action is the class equation.
+In $S_3$ there are $3 \cdot 6 = 18$ such pairs. [Half of all pairs commute][^commute].
 
-## Work
+[^commute]: ![commuting]
+  The grid of $S_3$, with a strip for each conjugacy class. The columns stand in the same order as the rows. The grid does not change when rows and columns are exchanged.
 
-The problems are in increasing order of demand. The first is practice with the average. The second asks you to find the error in an argument for the false count. In the third the theorem is run backwards, from the number of orbits to the fixed points. The fourth tests what the theorem does and does not imply. The last asks for an example and for a proof that none is smaller.
+## What did we use?
+
+That rows and columns give the same sum is true of any grid. A group was needed at two points. Since every move can be undone, the points fall into orbits that do not overlap. And in an orbit of $m$ points each column has $|G|/m$ marks.
+
+What happens without this? Take three points $p, q, r$ and three maps: the identity, the map $c_q$ that sends every point to $q$, and the map $c_r$ that sends every point to $r$. The last two cannot be undone, so the three maps are not a group. The identity leaves three points alone, and each of the others leaves one. That makes five marks for three maps, and $5/3$ is not the number of anything.
+
+What goes wrong first? From $p$ one can reach all three points, and from $q$ only $q$ and $r$. These two sets are different, and yet they overlap. The points do not fall into orbits, and there is nothing to be counted.
+
+## What to take with you
+
+- To count the orbits, ask of each element how many points it leaves alone, and take the average.
+- If pairs can be sorted by the first member or by the second, do both.
+- Before you divide, ask what falls into equal parts. If the points do not, something built on them may.
+
+## Problems
+
+First put the argument together once yourself. One of the problems contains a mistake that you are to find. In another the number of orbits is known, and the fixed points are wanted. An action is called [*transitive*](/atom/grp.actions.transitive-action) if it has only one orbit, and a *witness* is an example that shows a claim to be false.
+
+::check check-05
 
 ::problem x.grp.actions.orbit-counting.01
 
 ::problem x.grp.actions.orbit-counting.05
+
+::problem x.grp.actions.orbit-counting.09
 
 ::problem x.grp.actions.orbit-counting.02
 

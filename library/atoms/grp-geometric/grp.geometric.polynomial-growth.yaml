@@ -1,0 +1,35 @@
+id: grp.geometric.polynomial-growth
+kind: statement
+cluster: grp-geometric
+status: draft
+title: Which groups grow polynomially
+gist: Nilpotent groups grow polynomially, a solvable group without a nilpotent subgroup of finite index grows exponentially,
+  and Gromov's theorem says that nothing else grows polynomially.
+body: |-
+  Let $G$ be a group with a finite generating set $S$, and let $b(n)$ be the number of its elements of length at most $n$. $G$ has *polynomial growth* if there are $C$ and $d$ with $b(n)\le Cn^d$ for all $n\ge1$. It has *exponential growth* if there is $a>1$ with $b(n)\ge a^n$ for all $n\ge1$. These properties do not depend on $S$, because lengths with respect to two finite generating sets differ at most by a constant factor. A group is *virtually nilpotent* if it has a nilpotent subgroup of finite index.
+
+  (a) (Wolf) If $G$ is virtually nilpotent, it has polynomial growth.
+
+  (b) (Milnor and Wolf) If $G$ is solvable, it is virtually nilpotent or has exponential growth.
+
+  (c) (Gromov) If $G$ has polynomial growth, it is virtually nilpotent.
+
+  Parts (a) and (b) are proved in this library. Part (c) is quoted. For solvable groups it follows from (b).
+
+  *What is not covered*
+
+  There are groups whose growth is neither polynomial nor exponential. The first example was found by Grigorchuk. By (b) such a group has no solvable subgroup of finite index.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.geometric.word-metric
+  capability: read
+  reason: Know the growth function of a finitely generated group.
+- atom: grp.geometric.growth
+  capability: recognise
+  reason: Know examples of polynomial and of exponential growth.
+parts:
+- id: what-is-not-covered
+  title: What is not covered

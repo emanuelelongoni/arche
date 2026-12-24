@@ -1,0 +1,75 @@
+id: grp.wreath.embedding.proof
+kind: proof
+cluster: grp-wreath
+status: draft
+title: Record how an element moves the representatives
+gist: Choose one element of E above each element of Q and note the errors in N that appear when E permutes them.
+body: |-
+  *The idea*
+
+  The group $E$ permutes the cosets of $N$. If we choose a representative of each coset, an element of $E$ carries a representative to another one only up to a factor in $N$. These factors, one for each point of $Q$, are the function.
+
+  *The argument*
+
+  *Step 1.* Choose for each $x\in Q$ an element $s(x)\in E$ with $\pi(s(x))=x$. For $e\in E$ with $q=\pi(e)$ the formula
+  $$f_e(x)=s(x)^{-1}\,e\,s(q^{-1}x)$$
+  defines a function $f_e:Q\to N$. Indeed $\pi(f_e(x))=x^{-1}\,q\,q^{-1}x=1$.
+
+  *Step 2.* The map $\Phi:E\to W$ with $\Phi(e)=(f_e,\pi(e))$ is a homomorphism. Let $e,e'\in E$ with $\pi(e)=q$ and $\pi(e')=q'$. The first entry of $\Phi(e)\Phi(e')$ is the function
+  $$x\mapsto f_e(x)\,f_{e'}(q^{-1}x)=s(x)^{-1}\,e\,s(q^{-1}x)\;s(q^{-1}x)^{-1}\,e'\,s(q'^{-1}q^{-1}x)=s(x)^{-1}\,ee'\,s\bigl((qq')^{-1}x\bigr).$$
+  This is $f_{ee'}(x)$, and the second entry is $qq'=\pi(ee')$.
+
+  *Step 3.* The homomorphism $\Phi$ is injective, and $\Phi(N)=\Phi(E)\cap N^Q$. Suppose that $\Phi(e)=1$. Then $\pi(e)=1$, and $f_e(1)=s(1)^{-1}e\,s(1)=1$, so $e=1$. The second entry of $\Phi(e)$ is $\pi(e)$ by definition. So $\Phi(e)$ is in the base $N^Q$ exactly if $e\in N$. $\blacksquare$
+
+  *Remarks*
+
+  Another choice of the representatives $s$ changes $\Phi$ only by the conjugation with an element of $N^Q$. For $n\in N$ the function $f_n$ has the values $s(x)^{-1}ns(x)$. So the base records $n$ together with all its conjugates by representatives.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.wreath.embedding
+requires:
+- atom: grp.products.wreath-product
+  capability: apply
+  reason: Compare the calculation with the multiplication in the wreath product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $s(x)\in E$ with $\pi(s(x))=x$ is chosen for each $x\in Q$, then for $e\in E$ with $q=\pi(e)$ the formula
+    $f_e(x)=s(x)^{-1}\,e\,s(q^{-1}x)$ defines a function $f_e:Q\to N$.
+  title: The functions
+- id: s2
+  output: The map $\Phi:E\to W$ with $\Phi(e)=(f_e,\pi(e))$ is a homomorphism.
+  title: A homomorphism
+  after:
+  - s1
+- id: s3
+  output: The homomorphism $\Phi$ is injective, and $\Phi(N)=\Phi(E)\cap N^Q$.
+  title: The kernel and the base
+  after:
+  - s2
+hypotheses:
+- hypothesis: N is a normal subgroup of E with quotient Q
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.work-coordinatewise
+  citation: The product is checked at each point of Q.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Wreath/Embedding.lean
+  declaration: Arche.Lessons.Wreath.Embedding.krasnerKaloujnine
+  scope: For a normal subgroup N of E there is an injective homomorphism to Mathlib's unrestricted regular wreath
+    product of N by E/N that is compatible with the projections and has Φ(N) = Φ(E) ∩ N^Q; the order of the wreath
+    product is included for finite N and Q. The homomorphism is the one of the prose, built from chosen representatives.
+    The remark on another choice of representatives is the separate lemma Phi_choice.

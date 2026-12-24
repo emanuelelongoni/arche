@@ -3,7 +3,7 @@ import Arche.Lessons.Amenable.Kesten
 
 namespace Arche.Lessons.Amenable.FalseGrowthTrue
 
-open Geometric.Amenable (Amen loss)
+open Geometric.FreeNotAmenable (Amen loss)
 open FalseGrowth
 open scoped Classical
 

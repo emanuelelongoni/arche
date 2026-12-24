@@ -1,29 +1,10 @@
 import Mathlib
+import Arche.Lessons.Matroids.Bases
 
 namespace Arche.Lessons.Matroids.Rank
 open Finset
+open Bases (Rules Largest extend)
 variable {E : Type} [DecidableEq E] {I : Finset E → Prop}
-
-structure Rules (I : Finset E → Prop) : Prop where
-  empty : I ∅
-  down : ∀ {A B}, A ⊆ B → I B → I A
-  aug : ∀ {A B}, I A → I B → A.card < B.card → ∃ x ∈ B \ A, I (insert x A)
-
-def Largest (I : Finset E → Prop) (X A : Finset E) :=
-  A ⊆ X ∧ I A ∧ ∀ B, B ⊆ X → I B → B.card ≤ A.card
-
-lemma extend (h : Rules I) {S X : Finset E} (s : I S) (sx : S ⊆ X) :
-    ∃ A, S ⊆ A ∧ Largest I X A := by
-  classical
-  let F := X.powerset.filter fun A => S ⊆ A ∧ I A
-  obtain ⟨A, ha, m⟩ := exists_max_image F card ⟨S, by simp [F, sx, s]⟩
-  obtain ⟨ax, sa, ia⟩ := (show A ⊆ X ∧ S ⊆ A ∧ I A by simpa [F] using ha)
-  refine ⟨A, sa, ax, ia, fun B bx ib => le_of_not_gt fun lt => ?_⟩
-  obtain ⟨x, hx, hi⟩ := h.aug ia ib lt
-  obtain ⟨xb, xa⟩ := mem_sdiff.mp hx
-  have := m (insert x A) (mem_filter.mpr ⟨mem_powerset.mpr (insert_subset (bx xb) ax),
-    sa.trans (subset_insert _ _), hi⟩)
-  simp [xa] at this
 
 def IsRank (I : Finset E → Prop) (r : Finset E → ℤ) :=
   ∀ X A, Largest I X A → r X = A.card

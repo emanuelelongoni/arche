@@ -1,0 +1,91 @@
+id: ana.control.two-values.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: A corner of the set of all solutions
+gist: The classes of the controls that reach the point form a convex set that is compact in the weak topology, and
+  a control with a component strictly inside the bounds on a set of positive measure is the middle of two others.
+body: |-
+  *The idea*
+
+  Many controls reach the same point. Where a control stays away from its bounds, one can add a small function and subtract it, and only finitely many equations must stay true.
+
+  *The argument*
+
+  Let $T>0$; for $T=0$ we have $y=0$, and one can take the control whose components are all constant with the value $1$. Let $H=L^2([0,T],\mathbb R^m)$. The columns of $e^{-sA}B$ are written $f_1(s),\ldots,f_m(s)$. So the integral in (a) is $\sum_i\int_0^Tu_i(s)f_i(s)\,ds$.
+
+  *Step 1.* For $y\in K(T)$ let $F\subseteq H$ be the set of the classes of the admissible controls $u$ with $\int_0^Te^{-sA}Bu(s)\,ds=y$; it is nonempty, convex and compact in the weak topology of $H$. It is nonempty by the choice of $y$, and it is convex, since the conditions $|u_i|\le1$ and the equation hold for $(1-t)u+tv$ with $0\le t\le1$ if they hold for $u$ and $v$. By [[ana.measure.riesz]] the functions $v\mapsto\langle v,u\rangle$ with $u\in H$ are all continuous linear functions on $H$, and the norm of such a function is $\|u\|$. So $H$ is its own dual space, and the weak-star topology is the weak one. We have $\|u\|\le\sqrt{mT}$ for $u\in F$. By [[ana.duality.alaoglu]] the ball with this radius is compact in the weak topology. A class $u\in H$ contains an admissible control if and only if
+  $$-|E|\le\int_Eu_i\le|E|\qquad\text{for all measurable }E\subseteq[0,T]\text{ and all }i.$$
+  Take for the converse the set $E$ where $u_i>1$, or the one where $u_i<-1$: its measure must be $0$, and one can change $u$ there. These conditions and the $n$ equations contain only inner products of $u$ with fixed elements of $H$. So they define a closed set in the weak topology, and $F$ is a closed subset of a compact set.
+
+  *Step 2.* $F$ has an extreme point $u$, and $|u_i|=1$ almost everywhere for all $i$. There is an extreme point by [[ana.duality.krein-milman]]. Suppose that for some $i$ the set where $|u_i|<1$ has positive measure. Then there is $\varepsilon>0$ such that $E=\{t:|u_i(t)|\le1-\varepsilon\}$ has positive measure. The function $t\mapsto|E\cap[0,t]|$ is continuous. So one can cut $[0,T]$ into $n+1$ intervals each of which contains a part $E_j$ of $E$ with the measure $\frac{|E|}{n+1}$, $j=0,\ldots,n$. The $n+1$ vectors $\int_{E_j}f_i(s)\,ds$ in $\mathbb R^n$ are linearly dependent. So there are numbers $c_0,\ldots,c_n$, not all $0$, with $\sum_jc_j\int_{E_j}f_i=0$, and we may assume $|c_j|\le\varepsilon$. Let $h$ be the control whose component with the number $i$ is $c_j$ on $E_j$ and $0$ outside all $E_j$, and whose other components are $0$. Then $u+h$ and $u-h$ belong to $F$, they are different, and $u$ is their middle. So $u$ is not an extreme point.
+
+  *Step 3.* Parts (a) and (b) hold. Change the control of the second step on a set of measure $0$, so that all its values are $1$ and $-1$. This does not change the integral, and (a) is proved. In (b) there is a least time $T_*$ by part (a) of [[ana.control.bang-bang]], and $-x_0\in K(T_*)$ by part (a) of [[ana.control.reachable]]. Take the control of (a) for $y=-x_0$ and $T=T_*$. By part (a) of [[ana.control.reachable]] it steers $x_0$ to $0$ in the time $T_*$. $\blacksquare$
+
+  *Remarks*
+
+  The extreme points of $F$ are not unique in general, and (b) does not say that every optimal control has only the values $1$ and $-1$. The proof uses of the functions $f_i$ only that they are square integrable.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.two-values
+requires:
+- atom: ana.control.reachable
+  capability: apply
+  reason: Reaching the origin means that the integral has a certain value.
+- atom: ana.control.bang-bang
+  capability: apply
+  reason: There is a least time.
+- atom: ana.duality.alaoglu
+  capability: apply
+  reason: The unit ball of a dual space is compact in the weak-star topology.
+- atom: ana.duality.krein-milman
+  capability: apply
+  reason: A nonempty compact convex set has an extreme point.
+- atom: ana.measure.riesz
+  capability: apply
+  reason: A Hilbert space is its own dual.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $y\in K(T)$ let $F\subseteq H$ be the set of the classes of the admissible controls $u$ with $\int_0^Te^{-sA}Bu(s)\,ds=y$;
+    it is nonempty, convex and compact in the weak topology of $H$.
+  title: A compact convex set
+- id: s2
+  output: $F$ has an extreme point $u$, and $|u_i|=1$ almost everywhere for all $i$.
+  title: An extreme point
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: Conclusion
+  after:
+  - s2
+hypotheses:
+- hypothesis: There are only $n$ equations
+  used_in:
+  - s2
+  note: So a control that has values between the bounds on a set of positive measure can be changed in $n+1$ independent
+    ways.
+- hypothesis: $x_0\ne0$, and some admissible control steers $x_0$ to $0$
+  used_in:
+  - s3
+  note: Then there is a least time.
+lean:
+  path: lean/Arche/Lessons/Control/TwoValues.lean
+  declaration: Arche.Lessons.Control.TwoValues.twoValues
+  scope: 'Both parts, for every T ≥ 0 and all matrices A, B; in (b) the theorem also gives T > 0 and that T is the
+    least time. The proof follows the three steps: the classes of the admissible controls with the integral y form
+    a nonempty, convex, weakly compact set (the inequalities for the integrals over measurable sets, the n equations,
+    Riesz, Banach–Alaoglu), an extreme point exists by Krein–Milman, and a step function on n+1 parts of equal measure
+    with linearly dependent integrals shows that its values are 1 and -1 almost everywhere. L² of vector functions
+    is the Hilbert sum of m copies of L²([0,T]), and its weak topology is written as the weak-star topology of its
+    dual; Riesz, Banach–Alaoglu and Krein–Milman are taken from Mathlib, and no convexity theorem for vector measures
+    is used.'

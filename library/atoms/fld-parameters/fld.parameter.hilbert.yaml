@@ -1,0 +1,23 @@
+id: fld.parameter.hilbert
+kind: statement
+cluster: fld-parameters
+status: draft
+title: Hilbert's irreducibility theorem
+gist: If a parameter gets an integer value, an irreducible polynomial stays irreducible and a Galois group stays
+  the same, except for rare values.
+body: |-
+  Call a set $A$ of positive integers *thinly spread* if there are real numbers $C$ and $\delta>0$ such that $A$ has at most $C\,N^{1-\delta}$ elements that are $\le N$, for all $N\ge1$. A finite union of such sets is again one, and there are infinitely many positive integers outside of $A$.
+
+  (a) Let $f\in\mathbb Q(t)[x]$ be irreducible over the field $\mathbb Q(t)$ of rational functions. For all positive integers $a$ outside of a thinly spread set, $f(a,x)$ is defined, has the same degree as $f$ and is irreducible over $\mathbb Q$.
+
+  (b) Let $f\in\mathbb Q(t)[x]$ be nonconstant with a splitting field $L$ over $\mathbb Q(t)$. For all positive integers $a$ outside of a thinly spread set, $f(a,x)$ is defined, has the same degree as $f$, and its splitting field over $\mathbb Q$ has a Galois group isomorphic to $\operatorname{Gal}(L/\mathbb Q(t))$.
+
+  So if a finite group is the group of a Galois extension of $\mathbb Q(t)$, it is also the group of a Galois extension of $\mathbb Q$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.equivalent
+  capability: read
+  reason: Know splitting fields and their Galois groups.

@@ -1,0 +1,32 @@
+id: ana.complex.residue-paths
+kind: statement
+cluster: ana-complex
+status: draft
+title: The residue theorem for closed paths
+gist: Around any closed path in a star-shaped region, each pole counts as often as the path runs around it.
+body: |-
+  A *closed path* is here a continuous map $\gamma:[\alpha,\beta]\to\mathbb C$ with $\gamma(\alpha)=\gamma(\beta)$ that is continuously differentiable on each of finitely many closed intervals that make up $[\alpha,\beta]$. If $a\in\mathbb C$ is not on $\gamma$, let
+  $$n(\gamma,a)=\frac1{2\pi i}\int_\gamma\frac{dz}{z-a},$$
+  the *winding number* of $\gamma$ around $a$.
+
+  Let $U\subseteq\mathbb C$ be open, and let $c\in U$ be a point such that $U$ contains with each $z$ the segment from $c$ to $z$. Let $\gamma$ be a closed path in $U$.
+
+  (a) $n(\gamma,a)$ is an integer. It is constant for $a$ in a connected set that does not meet $\gamma$. For $a\notin U$ it is $0$.
+
+  (b) Let $a_1,\ldots,a_n\in U$ be different points that are not on $\gamma$, and let $f$ be holomorphic on $U$ without these points, with at most a pole at each of them. Then
+  $$\int_\gamma f(z)\,dz=2\pi i\sum_{j=1}^nn(\gamma,a_j)\operatorname{Res}_{a_j}f.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: read
+  reason: Know poles and residues, and the case in which the path is a circle.
+- atom: ana.conformal.star
+  capability: read
+  reason: Know regions that contain all segments from one point.
+relations:
+- relation: generalises
+  target: ana.complex.residue
+  reason: There the path is a circle, and it runs once around each point inside.

@@ -1,0 +1,30 @@
+id: nt.explicit.formula
+kind: statement
+cluster: nt-explicit
+status: draft
+title: The explicit formula for the primes
+gist: The weighted count of the primes is the simplest guess, corrected by one wave for each zero of the zeta function.
+body: |-
+  For $x\ge2$ let $\psi(x)=\sum_{n\le x}\Lambda(n)$, where $\Lambda(n)=\ln p$ if $n=p^k$ with a prime $p$ and $k\ge1$, and $\Lambda(n)=0$ otherwise. Let $\psi_0(x)=\psi(x)-\frac12\Lambda(x)$ if $x$ is an integer, and $\psi_0(x)=\psi(x)$ otherwise. Let $\langle x\rangle$ be the distance from $x$ to the nearest prime power other than $x$. Let $\rho=\beta+i\gamma$ run through the zeros of $\zeta$ with $0<\beta<1$, each as often as its order says.
+
+  (a) There is a constant $C$ such that for all $x\ge2$ and $T\ge10$
+  $$\psi_0(x)=x-\sum_{|\gamma|\le T}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln\Bigl(1-\frac1{x^2}\Bigr)+E(x,T),$$
+  $$|E(x,T)|\le C\Bigl(\frac{x\ln^2(xT)}T+\ln x\cdot\min\Bigl(1,\frac x{T\langle x\rangle}\Bigr)\Bigr).$$
+
+  (b) (von Mangoldt) For every $x\ge2$
+  $$\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\gamma|\le T}\frac{x^\rho}\rho-\ln2\pi-\frac12\ln\Bigl(1-\frac1{x^2}\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.continuation
+  capability: state
+  reason: It describes the zeros over which the sum is taken.
+- atom: nt.analytic.zeta
+  capability: state
+  reason: It defines the weights of the prime powers.
+relations:
+- relation: illuminates
+  target: nt.analytic.prime-number-theorem
+  reason: The real parts of the zeros decide how good this theorem is.

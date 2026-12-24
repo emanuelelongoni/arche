@@ -1,0 +1,77 @@
+id: geo.conics.poncelet-circles.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: A ratio that takes no value five times
+gist: The tangent map keeps a ratio of lengths, so a point that did not return would give infinitely many solutions
+  of an equation that has at most four.
+body: |-
+  *The idea*
+
+  Fix $P_0$ with $T^n(P_0)=P_0$. For any other point $P$ the points $P$ and $T^n(P)$ have the same ratio to $P_0$ in the sense of [[geo.conics.tangent-chords]]. So $T^n(P)$ is one of few points. As $T^n$ keeps the order of the points on the circle, it must be $P$ itself.
+
+  *The argument*
+
+  Let $S$ have the radius $R$ and the centre $0$, and let $D$ have the radius $r$ and the centre $M=(d,0)$ with $d\ge0$. So $d+r<R$. Let $e(\theta)=(\cos\theta,\sin\theta)$. For $P\in S$ let $t(P)=\sqrt{|P-M|^2-r^2}>0$, and for $P\ne Q$ in $S$ let
+  $$\varrho(P,Q)=\frac{|P-Q|}{t(P)+t(Q)}>0.$$
+
+  *Step 1.* There is a strictly increasing map $F:\mathbb R\to\mathbb R$ with $T(Re(\theta))=Re(F(\theta))$ and $F(\theta+2\pi)=F(\theta)+2\pi$ for all $\theta$. For $\psi\in\mathbb R$ let $\delta(\psi)\in(0,\pi)$ be the number with $R\cos\delta(\psi)=r+d\cos\psi$. The line $\langle X,e(\psi)\rangle=r+d\cos\psi$ is the tangent to $D$ that has $D$ on its left for the direction $(-\sin\psi,\cos\psi)$. It meets $S$ in the points with the angles $\alpha(\psi)=\psi-\delta(\psi)$ and $\beta(\psi)=\psi+\delta(\psi)$, in this order. We show that $\alpha$ and $\beta$ are strictly increasing. By differentiation $R\sin\delta(\psi)\,\delta'(\psi)=d\sin\psi$. Moreover
+  $$R^2\sin^2\delta-d^2\sin^2\psi=R^2-(r+d\cos\psi)^2-d^2\sin^2\psi=R^2-r^2-d^2-2rd\cos\psi\ge R^2-(r+d)^2>0.$$
+  So $|\delta'|<1$, and $\alpha'$ and $\beta'$ are positive. Since $\delta$ has the period $2\pi$, we have $\alpha(\psi+2\pi)=\alpha(\psi)+2\pi$, and the same for $\beta$. So $\alpha$ is a bijection of $\mathbb R$, and there is exactly one tangent of the required kind through each point of $S$. So $F=\beta\circ\alpha^{-1}$ has the properties.
+
+  *Step 2.* For $P\in S$ and $c>0$ there are at most four points $Q\in S$ with $Q\ne P$ and $\varrho(P,Q)=c$. Let $P=Re(\theta_0)$ and $Q=Re(\theta_0+2u)$ with $0<u<\pi$. Then $|P-Q|=2R\sin u$, and the condition is $2R\sin u-ct(P)=ct(Q)$. We square it and get
+  $$4R^2\sin^2u-4Rct(P)\sin u+c^2t(P)^2=c^2\bigl(R^2+d^2-r^2-2Rd\cos(\theta_0+2u)\bigr).$$
+  Let $z=\cos u+i\sin u$. Then $\sin u=\frac{z-z^{-1}}{2i}$, and $\sin^2u$ and $\cos(\theta_0+2u)$ are linear combinations of $z^2$, $1$ and $z^{-2}$. Multiply the equation by $z^2$. This gives a polynomial equation for $z$ of degree at most $4$. The coefficient of $z^3$ comes only from the term with $\sin u$, and it is $2iRct(P)\ne0$. So there are at most four solutions $z$, and $z$ determines $u$ and $Q$.
+
+  *Step 3.* If $T^n(P_0)=P_0$, then $T^n(P)=P$ for all $P\in S$. Let $P_0=Re(\theta_0)$. By the first step $F^n(\theta_0)=\theta_0+2\pi k$ with an integer $k$. Let $G(\theta)=F^n(\theta)-2\pi k$. This map is strictly increasing, and $G$ fixes $\theta_0$ and $\theta_0+2\pi$. So it maps the open interval $I$ between these two numbers into itself. Let $\theta\in I$, and suppose that $G(\theta)\ne\theta$. Then the sequence $\theta,G(\theta),G^2(\theta),\ldots$ in $I$ is strictly increasing or strictly decreasing, because $G$ is strictly increasing. So the points $Q_j=Re(G^j(\theta))=T^{nj}(P)$ with $P=Re(\theta)$ are different from each other and from $P_0$. By [[geo.conics.tangent-chords]] $\varrho(T(X),T(Y))=\varrho(X,Y)$ for all $X\ne Y$ in $S$; here $T(X)\ne T(Y)$, because $F$ is strictly increasing with $F(\theta+2\pi)=F(\theta)+2\pi$. We apply this $nj$ times to $P_0$ and $P$. As $T^{nj}(P_0)=P_0$, all the points $Q_j$ satisfy $\varrho(P_0,Q_j)=\varrho(P_0,P)$. This contradicts the second step. So $G(\theta)=\theta$ and $T^n(P)=P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.poncelet-circles
+requires:
+- atom: geo.conics.poncelet-circles
+  capability: read
+  reason: Know the tangent map and the claim.
+- atom: geo.conics.tangent-chords
+  capability: apply
+  reason: Compare the distances before and after one step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a strictly increasing map $F:\mathbb R\to\mathbb R$ with $T(Re(\theta))=Re(F(\theta))$ and $F(\theta+2\pi)=F(\theta)+2\pi$
+    for all $\theta$.
+  title: The tangent map moves all angles forward
+- id: s2
+  output: For $P\in S$ and $c>0$ there are at most four points $Q\in S$ with $Q\ne P$ and $\varrho(P,Q)=c$.
+  title: The ratio takes each value at most four times
+- id: s3
+  output: If $T^n(P_0)=P_0$, then $T^n(P)=P$ for all $P\in S$.
+  title: A point that does not return
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: D lies in the interior of S
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: T^n has a fixed point
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Conics/PonceletCircles.lean
+  declaration: Arche.Lessons.Conics.PonceletCircles.poncelet_circles
+  scope: 'For the same general circles: there is exactly one map T from S to S that sends P to another point of
+    S such that the line touches D and has D on its left, and if T^n fixes one point with n >= 1, then it fixes
+    all points. The proof follows the three steps: the strictly increasing lift F = beta o alpha^(-1) by derivatives
+    (lift), at most four points with a given ratio by a complex polynomial of degree at most 4 with a nonzero coefficient
+    at z^3 (at_most_four), and the strictly monotone orbit against this finite set (step_three), with the certificate
+    of tangent-chords for the invariant ratio. The centre of D is O + d e(phi) as there. No invariant measure is
+    used; from the older Poncelet file comes only the lemma that e(x) = e(y) means x - y is a multiple of 2 pi.
+    The remark that the polygon may run around D several times is not formalised.'

@@ -19,6 +19,21 @@ requires:
 - atom: geo.mechanics.false-volume
   capability: read
   reason: Test the claim on a diagonal matrix.
+relations:
+- relation: illuminates
+  target: geo.mechanics.eigenvalues
+  reason: The three equal eigenvalues violate the pairing that holds for symplectic matrices.
+- relation: illuminates
+  target: geo.mechanics.squeezing
+  reason: Preserving the volume is much weaker than what squeezing forbids.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Mechanics/FalseVolume.lean
+  declaration: Arche.Lessons.Mechanics.FalseVolume.witness
+  scope: 'The diagonal matrix with the entries 2, 2, 2, 1/8 has determinant 1, and an alternating bilinear form
+    that it preserves is 0 on all pairs of basis vectors, by the two equations with the factors 4 and 1/4. So the
+    claim, stated for all real 4 by 4 matrices with determinant 1, is false. Of the part "What is true" the first
+    sentence is formalised: for n = 1 a matrix is symplectic if and only if its determinant is 1. The two linked
+    results have their own certificates.'

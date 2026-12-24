@@ -78,9 +78,9 @@ lemma semiconj (u : ℂ) : W L (2*u) = ratMap (num L) (den L) (W L u) := by
     exact (ite_eq_left this).symm
   rw [W_not_mem hu, ratMap_coe, den_eval, num_eval]
   by_cases h2 : u+u ∈ L.lattice
-  · rw [W_mem h2, ite_eq_left (Elliptic.Equation.halfRoot L u hu h2).2]
+  · rw [W_mem h2, ite_eq_left (Elliptic.Equation.root L hu h2).2]
   · have dup := Doubling.duplication L hu h2
-    rw [Elliptic.Equation.cubic L u hu] at dup
+    rw [Elliptic.Equation.cubic L hu] at dup
     have ne : 4*℘[L] u^3 - L.g₂*℘[L] u - L.g₃ ≠ 0 := by
       intro h
       rw [h, mul_zero] at dup

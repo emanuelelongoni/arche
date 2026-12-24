@@ -1,0 +1,32 @@
+id: ana.control.two-values
+kind: statement
+cluster: ana-control
+status: draft
+title: Controls that always use the full force
+gist: Every point that bounded controls can reach is reached in the same time by a control that has only the two
+  extreme values.
+body: |-
+  Let $A,B$ be as in [[ana.control.reachable]] and $T\ge0$.
+
+  (a) For each $y\in K(T)$ there is an admissible control $u$ on $[0,T]$ such that $u_i(t)\in\{1,-1\}$ for all $t$ and all $i$, and
+  $$\int_0^Te^{-sA}Bu(s)\,ds=y.$$
+
+  (b) Let $x_0\ne0$. If some admissible control steers $x_0$ to $0$ in some time, then there is an admissible control with only the values $1$ and $-1$ that steers $x_0$ to $0$ in the least time $T_*$ of [[ana.control.bang-bang]].
+
+  (LaSalle)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.reachable
+  capability: read
+  reason: Know admissible controls and the set K(T).
+- atom: ana.control.bang-bang
+  capability: read
+  reason: Know the least time.
+relations:
+- relation: illuminates
+  target: ana.control.bang-bang
+  reason: There all optimal controls have the values 1 and -1 under a condition on the system, and here one of them
+    has them without a condition.

@@ -1,0 +1,37 @@
+id: geo.tilings.eg-smallest
+kind: example
+cluster: geo-tilings
+status: draft
+title: The triangle with the numbers 2, 3 and 7
+gist: Among all hyperbolic triangles whose reflections tile the plane, one has the least area.
+body: |-
+  Let $\Delta$ be the hyperbolic triangle with the angles $\frac\pi2,\frac\pi3,\frac\pi7$. Its area is $\pi\bigl(1-\frac12-\frac13-\frac17\bigr)=\frac\pi{42}$. Its mirror images tile the hyperbolic plane. Around a corner with the angle $\frac\pi7$ lie $14$ triangles. The side of $\Delta$ opposite to this corner ends at the right angle, and there it continues straight on into its mirror image. So the $14$ opposite sides form $7$ segments, and the triangles together form a regular polygon with seven sides, whose corners have the angle $\frac{2\pi}3$. Three such polygons meet at each corner. So the hyperbolic plane has a tiling by regular heptagons, three at each corner, while three regular heptagons do not fit around a point of the Euclidean plane: there the angle is $\frac{5\pi}7>\frac{2\pi}3$.
+
+  No triangle with angles $\frac\pi p,\frac\pi q,\frac\pi r$ in the hyperbolic plane has a smaller area. We have to see that the largest value of $S=\frac1p+\frac1q+\frac1r$ below $1$ is $\frac{41}{42}$. Let $p\ge q\ge r$.
+
+  - If $r\ge4$, then $S\le\frac34$. If $r=3$, then $p\ge4$ and $S\le\frac13+\frac13+\frac14=\frac{11}{12}$.
+  - If $r=q=2$, then $S>1$, and the triangle is not hyperbolic. If $r=2$ and $q\ge5$, then $S\le\frac9{10}$. If $r=2$ and $q=4$, then $p\ge5$ and $S\le\frac{19}{20}$.
+  - If $r=2$ and $q=3$, then $p\ge7$ and $S\le\frac{41}{42}$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.tilings.poincare
+  capability: recognise
+  reason: See the tiling of a concrete triangle.
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: Compute the area from the angles.
+relations:
+- relation: illuminates
+  target: top.surfaces.symmetries
+  reason: The number forty-two is behind the bound for the symmetries of a surface.
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Smallest.lean
+  declaration: Arche.Lessons.GeoPlane.Smallest.smallest
+  scope: The area π/42, the tiling, fourteen triangles at the corner π/7, whose union is the intersection of the
+    seven images of one half plane under a rotation of order 7, with seven corners and the angle 2π/3; the images
+    of this heptagon tile the plane with three at each corner, and no hyperbolic triangle with angles π/p, π/q,
+    π/r has a smaller area. Existence of the triangle is Smallest.exists_triangle. The heptagon is obtained from
+    a comparison of distances to its sides; the angle 5π/7 of the Euclidean heptagon enters as the number (7-2)π/7.

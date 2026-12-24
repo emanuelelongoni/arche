@@ -1,0 +1,55 @@
+id: x.geo.drums.rectangles.solution
+kind: solution
+cluster: geo-drums
+status: draft
+title: The lowest tone and the area
+gist: The sum and the product of two numbers determine them.
+body: |-
+  *The answer*
+
+  They are congruent. The area and the lowest tone are enough.
+
+  *The argument*
+
+  Let the sides be $s,t>0$.
+
+  *Step 1.* The tones determine $st$. This is [[geo.drums.weyl]] (b).
+
+  *Step 2.* The lowest tone and $st$ determine the rectangle up to a congruence. The lowest tone is $\lambda_1=\pi^2\bigl(\frac1{s^2}+\frac1{t^2}\bigr)$, as we now show for the rectangle $\Omega$ with $0<x<s$ and $0<y<t$. Let $w(x,y)=\sin\frac{\pi x}s\sin\frac{\pi y}t$. It is smooth, positive in $\Omega$ and $0$ on the border, and $-\Delta w=\lambda_1w$. It lies in $H^1_0(\Omega)$: cut off the values below $\varepsilon$, smooth the result, and let $\varepsilon\to0$. For a test function $\varphi$ integration by parts gives $\int\nabla w\cdot\nabla\varphi=\lambda_1\int w\varphi$, and by density this holds for all $\varphi\in H^1_0(\Omega)$. So $\lambda_1$ is a tone. No tone is lower: write a test function as $\varphi=w\psi$, where $\psi$ is again a test function. Then
+  $$\int|\nabla\varphi|^2=\int w^2|\nabla\psi|^2+\int\nabla w\cdot\nabla(w\psi^2)\ge\lambda_1\int w^2\psi^2=\lambda_1\int\varphi^2.$$
+  By density $a(u,u)\ge\lambda_1\int u^2$ for all $u\in H^1_0(\Omega)$, in particular for the eigenfunctions.
+
+  The numbers $\frac1{s^2}$ and $\frac1{t^2}$ have the sum $\frac{\lambda_1}{\pi^2}$ and the product $\frac1{(st)^2}$. So they are the two solutions of a quadratic equation, and they are determined up to their order. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.drums.rectangles
+requires:
+- atom: geo.drums.weyl
+  capability: apply
+  reason: Read off the area.
+- atom: ana.sobolev.weak
+  capability: apply
+  reason: Work with test functions and their limits.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tones determine $st$.
+  title: The product
+- id: s2
+  output: The lowest tone and $st$ determine the rectangle up to a congruence.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Rectangles.lean
+  declaration: Arche.Lessons.GeoPlane.Rectangles.solution
+  scope: 'Two rectangles, in any position, with the same tones are congruent: the area comes from Weyl''s law, the
+    lowest tone is π²(1/a² + 1/b²), and the two numbers determine the sides. The lowest tone is proved for the weak
+    eigenvalue problem in H¹₀, by completing squares with the logarithmic derivatives of the sine product; that
+    area and lowest tone suffice is Rectangles.area_and_lowest.'

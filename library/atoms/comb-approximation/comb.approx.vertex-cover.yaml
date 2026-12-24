@@ -1,0 +1,31 @@
+id: comb.approx.vertex-cover
+kind: statement
+cluster: comb-approximation
+status: draft
+title: Few vertices that touch all edges
+gist: Both ends of the edges of a matching that cannot be enlarged form a cover that is at most twice as large as
+  the best one.
+body: |-
+  Let $G$ be a graph with the finite vertex set $V$. A set $C\subseteq V$ is a *vertex cover* if every edge has at least one end in $C$. Let $\tau(G)$ be the least number of elements of a vertex cover.
+
+  (a) Let $M$ be a matching in $G$ to which no edge can be added, and let $C$ be the set of the ends of its edges. Then $C$ is a vertex cover and
+  $$|M|\le\tau(G)\le|C|=2|M|\le2\,\tau(G).$$
+  Such an $M$ is found by going through the edges once. So there is a $2$-approximation for the smallest vertex cover.
+
+  (b) For each $r\ge1$ there is a graph with $\tau(G)=r$ for which every choice of $M$ in (a) gives $|C|=2r$.
+
+  (c) The problem whether a given graph has a vertex cover with at most $k$ elements, for a given $k$, is NP-complete.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know what a matching is.
+- atom: comb.approx.algorithm
+  capability: read
+  reason: Know what an approximation with a factor is.
+- atom: logic.complexity.np
+  capability: read
+  reason: Know what NP-complete means in the last part.

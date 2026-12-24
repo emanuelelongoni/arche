@@ -1,0 +1,92 @@
+id: logic.complexity.hamilton-cycle.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Rows that can be crossed in two directions
+gist: Each variable becomes a row of vertices that is crossed from left to right or from right to left, and each
+  clause is a vertex that is visited on the way.
+body: |-
+  *The idea*
+
+  A row of vertices in which neighbours are joined in both directions can be crossed in two ways. This is the choice of a truth value. A clause becomes one more vertex. It can be visited by a short detour from the row of one of its variables, but only if this row is crossed in the direction that makes the literal true.
+
+  *The argument*
+
+  Both problems are in $\mathbf{NP}$, since the cyclic order is a certificate.
+
+  *Step 1.* From a finite set of clauses one can compute in polynomial time either the answer to the question whether they can be made true, or a directed graph $D$ of the following kind. Delete all clauses that contain a variable and its negation, since they are always true. If there is a clause without literals, the answer is no. If no clause is left, the answer is yes. In these two cases a fixed directed graph with the right answer is taken. Otherwise let $c_1,\ldots,c_m$ with $m\ge1$ be the clauses and $v_1,\ldots,v_n$ with $n\ge1$ the variables that occur in them. The vertices of $D$ are
+
+  (i) for each variable $v_i$ a vertex $s_i$ and a *row* of $3m+3$ vertices, which we call the places $0,1,\ldots,3m+2$ of the row $i$,
+
+  (ii) for each clause $c_j$ one vertex, also called $c_j$.
+
+  The arcs are
+
+  (iii) in each row arcs in both directions between the places $p$ and $p+1$ for $0\le p\le3m+1$,
+
+  (iv) from $s_i$ to the places $0$ and $3m+2$ of the row $i$, and from these two places to $s_{i+1}$, where $s_{n+1}=s_1$,
+
+  (v) if $v_i$ is a literal of $c_j$, the arcs from the place $3j-1$ of the row $i$ to $c_j$ and from $c_j$ to the place $3j$,
+
+  (vi) if $\overline{v_i}$ is a literal of $c_j$, the arcs from the place $3j$ of the row $i$ to $c_j$ and from $c_j$ to the place $3j-1$.
+
+  So the clause $c_j$ is linked only with the places $3j-1$ and $3j$. The places $1,4,7,\ldots,3m+1$ are never linked with a clause, and their only neighbours are the two places beside them.
+
+  *Step 2.* If all clauses can be made true, then $D$ has a Hamilton cycle. Go from $s_1$ through row $1$ to $s_2$, and so on, until $s_1$ is reached again. Cross the row $i$ from the place $0$ to the place $3m+2$ if $v_i$ is true, and in the other direction if $v_i$ is false. This passes through all vertices except the clauses. For each clause $c_j$ choose one true literal. If it is $v_i$, the row $i$ is crossed upwards, and the arc from $3j-1$ to $3j$ is replaced by the way over $c_j$. If it is $\overline{v_i}$, the row is crossed downwards, and the arc from $3j$ to $3j-1$ is replaced by the way over $c_j$. Different clauses use different arcs, so all these changes can be made together.
+
+  *Step 3.* If a Hamilton cycle $H$ of $D$ comes to $c_j$ from the row $i$, then it goes on to the row $i$, and to the other one of the two places $3j-1$, $3j$. The graph has more than two vertices, so $H$ never goes from $x$ to $y$ and then directly back to $x$. All places here are in the row $i$. First let $v_i$ be the literal in $c_j$. So $H$ goes from $a=3j-1$ to $c_j$. Suppose that it does not go on to $b=3j$. Arcs to $b$ come only from $a$, $c_j$ and $3j+1$. So $H$ comes to $b$ from $3j+1$. Arcs from $b$ lead only to $a$ and $3j+1$, as $c_j$ does not contain $\overline{v_i}$. So $H$ goes from $b$ to $a$. Consider the place $3j-2$. Its only neighbours are $3j-3$ and $a$. But $H$ comes to $a$ from $b$ and goes from $a$ to $c_j$. So $H$ comes to $3j-2$ from $3j-3$ and returns to $3j-3$, a contradiction. If $\overline{v_i}$ is the literal in $c_j$, the same argument holds with the order of the places reversed: $H$ goes from $b$ to $c_j$. If it did not go on to $a$, it would come to $a$ from $3j-2$ and go from $a$ to $b$, and the place $3j+1$ would be visited from $3j+2$ and left to $3j+2$.
+
+  *Step 4.* If $D$ has a Hamilton cycle $H$, then all clauses can be made true. By Step 3 each clause $c_j$ is visited between two neighbouring places of one row, and an arc leads directly from the first to the second. Leave out all clauses. The result is a cycle $H'$ through all other vertices that uses only the arcs (iii) and (iv). From $s_i$ it goes to the place $0$ or to the place $3m+2$ of the row $i$.
+
+  Suppose that it goes to the place $0$. If it went on from there to $s_{i+1}$, then the place $1$ could be neither reached from the place $0$ nor left to it, and it would be visited from the place $2$ and left to the place $2$, a contradiction. So $H'$ goes on to the place $1$. Each of the places $1,\ldots,3m+1$ has only the two places beside it as neighbours in $H'$, so $H'$ goes on in the same direction to the place $3m+2$. In the same way, if $H'$ goes from $s_i$ to the place $3m+2$, it crosses the row down to the place $0$. Let $v_i$ be true in the first case and false in the second.
+
+  Let $c_j$ be a clause, visited by $H$ from the row $i$. If $v_i$ is its literal, then $H'$ goes from the place $3j-1$ to the place $3j$, so the row is crossed upwards and $v_i$ is true. If $\overline{v_i}$ is its literal, then $H'$ goes from $3j$ to $3j-1$, and $v_i$ is false. In both cases $c_j$ is true. With Steps 1 and 2 this proves (a).
+
+  *Step 5.* Part (b) holds. We reduce the problem in (a) to the problem in (b). Let $D$ be a directed graph with at least two vertices. Let $G$ be the graph with three vertices $x_0,x_1,x_2$ for each vertex $x$ of $D$, the edges $x_0x_1$ and $x_1x_2$, and an edge $x_2y_0$ for each arc $x\to y$. A Hamilton cycle of $D$ gives one of $G$, if each $x$ is replaced by $x_0,x_1,x_2$. Conversely let $G$ have a Hamilton cycle. Since $x_1$ has only the neighbours $x_0$ and $x_2$, the vertices $x_0,x_1,x_2$ are consecutive in it for every $x$, in this order or in the reverse one. Choose the direction such that for one vertex $x$ the order is $x_0,x_1,x_2$. The next vertex is a neighbour of $x_2$ different from $x_1$, so it is $y_0$ with an arc $x\to y$. After it come $y_1$ and $y_2$. In this way one sees that every vertex of $D$ is passed in the order $0,1,2$ and that consecutive ones are linked by arcs. This is a Hamilton cycle of $D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.complexity.hamilton-cycle
+requires:
+- atom: logic.complexity.cook-levin
+  capability: apply
+  reason: Reduce the problem SAT to the problem of directed Hamilton cycles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: From a finite set of clauses one can compute in polynomial time either the answer to the question whether
+    they can be made true, or a directed graph $D$ of the following kind.
+  title: The directed graph
+- id: s2
+  output: If all clauses can be made true, then $D$ has a Hamilton cycle.
+  title: From truth values to a cycle
+  after:
+  - s1
+- id: s3
+  output: If a Hamilton cycle $H$ of $D$ comes to $c_j$ from the row $i$, then it goes on to the row $i$, and to
+    the other one of the two places $3j-1$, $3j$.
+  title: A detour returns to its row
+  after:
+  - s1
+- id: s4
+  output: If $D$ has a Hamilton cycle $H$, then all clauses can be made true.
+  title: From a cycle to truth values
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Without directions
+lean:
+  path: lean/Arche/Lessons/HardTours/HamiltonUndirected.lean
+  declaration: Arche.Lessons.HardTours.HamiltonUndirected.hamilton_cycle
+  scope: 'The full statement: both problems are NP-complete for finite stack machines in polynomial time (TauCeti''s
+    classes), with graphs written as adjacency matrices, at least two vertices in the directed case and at least
+    three in the other. The rows of 3m+3 places, the detours and all five steps are as in the prose (Steps 2 to
+    4 for finite sets in HamiltonRows, the reduction of SAT on a machine in HamiltonDirected). A cyclic order is
+    a list that contains each vertex once; the steps work with the function that maps each vertex to the next one.'

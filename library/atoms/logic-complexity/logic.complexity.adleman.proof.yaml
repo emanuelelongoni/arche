@@ -1,0 +1,69 @@
+id: logic.complexity.adleman.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: One list of coins for all inputs
+gist: If the error is smaller than one over the number of inputs, some list of coins makes no error at all.
+body: |-
+  *The idea*
+
+  There are $2^n$ inputs of length $n$. If for each of them fewer than a share $2^{-n}$ of all lists of coin results are bad, then the bad lists of all inputs together do not exhaust all lists. One list is left that is good for every input. It can be built into the circuit.
+
+  *The argument*
+
+  Let $L\in\mathbf{BPP}$.
+
+  *Step 1.* There are a problem $R'\in\mathbf P$, a function $m'(n)=C(n+1)^k$ with integers $C\ge1,k\ge0$, and for each $n\ge1$ a word $w_n\in\{0,1\}^{m'(n)}$ such that for all $x$ of length $n$ we have $x\in L$ exactly if $(x,w_n)\in R'$. By [[logic.complexity.bpp-amplify]] with $p(n)=n+1$ there are $R'$ and $m'$ for which the error at each $x$ of length $n$ is at most $2^{-(n+1)}$. Choose $w$ uniformly from $\{0,1\}^{m'(n)}$. The probability that there is an $x$ of length $n$ for which $w$ gives the wrong answer is at most the sum of the errors, so at most $2^n\cdot2^{-(n+1)}=\frac12$. So some word $w_n$ gives the right answer for all $x$ of length $n$.
+
+  *Step 2.* The problem $L$ has polynomial circuits. Write the pair $(x,w)$ as the word that arises from $x$ if each letter is doubled, followed by $01$ and by $w$. For $|x|=n$ and $|w|=m'(n)$ it has the length $M=2n+2+m'(n)$. By [[logic.complexity.p-circuits]] there is a circuit for the words of length $M$ of this form in $R'$, and the number of its gates is at most a polynomial in $M$, so in $n$. Each of its $M$ variables is now a bit of $x$, a fixed bit or a bit of $w_n$. Begin the list of gates with the two constant gates, and use them for the fixed bits and for the bits of $w_n$. The result is a circuit with the variables $x_1,\ldots,x_n$ and two more gates. By Step 1 it has the value $1$ exactly for the words of length $n$ in $L$. $\blacksquare$
+
+  *Remarks*
+
+  The proof shows that $w_n$ exists and gives no fast way to find it. This is why the conclusion is about circuits and not about $\mathbf P$. Whether $\mathbf{BPP}=\mathbf P$ is an open question.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.complexity.adleman
+requires:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+  reason: Make the error smaller than $2^{-n}$.
+- atom: logic.complexity.p-circuits
+  capability: apply
+  reason: Turn the test with fixed coins into a circuit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are a problem $R'\in\mathbf P$, a function $m'(n)=C(n+1)^k$ with integers $C\ge1,k\ge0$, and for
+    each $n\ge1$ a word $w_n\in\{0,1\}^{m'(n)}$ such that for all $x$ of length $n$ we have $x\in L$ exactly if
+    $(x,w_n)\in R'$.
+  title: A good word
+- id: s2
+  output: The problem $L$ has polynomial circuits.
+  title: Wiring it in
+  after:
+  - s1
+hypotheses:
+- hypothesis: For each input the error is at most $\frac13$
+  used_in:
+  - s1
+- hypothesis: The test $R$ is in $\mathbf P$
+  used_in:
+  - s1
+  - s2
+  note: s1 uses it through the test with a small error.
+lean:
+  path: lean/Arche/Lessons/RandomBits/Adleman.lean
+  declaration: Arche.Lessons.RandomBits.Adleman.adleman
+  scope: 'The full statement: every problem in BPP, defined with deterministic multi-tape Turing machines in polynomial
+    time, has circuits with at most C(n+1)^k gates for each n >= 1. Step 1 is the prose''s union bound with p(n)
+    = n+1. Step 2 differs in one point: instead of a circuit for R'' it takes the circuits for R from p-circuits,
+    wires the 18(n+1) pieces of the good word into copies of them and counts the accepting runs with explicit further
+    gates, so the running time of R'' is not needed.'

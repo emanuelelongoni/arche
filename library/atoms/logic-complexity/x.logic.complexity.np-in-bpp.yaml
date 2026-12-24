@@ -1,0 +1,27 @@
+id: x.logic.complexity.np-in-bpp
+kind: problem
+cluster: logic-complexity
+status: draft
+title: If coins decided all of NP
+gist: Suppose that satisfiability has a fast algorithm with coins, and remove one of the two kinds of error.
+body: |-
+  Suppose that SAT is in $\mathbf{BPP}$. Show that there is a polynomial-time algorithm with random bits that is given a finite set of clauses and does the following. If the clauses cannot be made true together, it always says no. If they can, then with probability at least $\frac23$ it writes down truth values that make them all true.
+
+  Use the way in which truth values are found from yes-or-no questions in [[logic.complexity.false-search.witness]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.cook-levin
+  capability: read
+  reason: Know the problem SAT.
+exercises:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+- atom: logic.complexity.false-search
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,33 @@
+id: geo.blow-ups.false-one.witness
+kind: witness
+cluster: geo-blow-ups
+status: draft
+title: Two branches with a long contact
+gist: Two smooth branches that touch each other stay together for some time.
+body: |-
+  Let $F=y^2-x^4=(y-x^2)(y+x^2)$. Its order is $2$. It is reduced, because its two factors have the order $1$ and are different up to units: they vanish on different curves. With $y=xt$
+  $$F(x,xt)=x^2(t^2-x^2).$$
+  At $x=t=0$ the strict transform $t^2-x^2$ has the order $2$ again.
+
+  *What is true*
+
+  The order does not increase, and it drops after finitely many blow-ups. Here the second blow-up separates the branches $t=x$ and $t=-x$. In general the slope of the curve in good coordinates bounds the number of steps until the order drops for the first time. Until all branches are separated, more steps may be needed.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+refutes: geo.blow-ups.false-one
+requires:
+- atom: geo.blow-ups.false-one
+  capability: read
+  reason: Test the claim on two curves that touch each other.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Touching.lean
+  declaration: Arche.Lessons.GeoBlowUps.Touching.refuted
+  scope: The order 2, the strict transform t^2 - x^2 with the order 2 again, the negation of the claim, and the
+    separation of the branches by the second blow-up. That the function is reduced is shown with the derivative
+    along the branch y = x^2, not with irreducible factors. The general remarks under "What is true" are not repeated
+    here; termination is geo.blow-ups.resolution, and the bound by the slope is not formalised.

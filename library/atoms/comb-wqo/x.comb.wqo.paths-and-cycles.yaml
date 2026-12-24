@@ -1,0 +1,29 @@
+id: x.comb.wqo.paths-and-cycles
+kind: problem
+cluster: comb-wqo
+status: draft
+title: Graphs with few branches
+gist: Find the forbidden minors for the graphs whose components are paths, and for those whose components are paths
+  or cycles.
+body: |-
+  Let $\mathcal P$ be the set of the finite graphs each of whose components is a path, where a single vertex is a path of length $0$. Let $\mathcal Q$ be the set of the finite graphs each of whose components is a path or a cycle.
+
+  (a) Show that $\mathcal P$ and $\mathcal Q$ are closed under minors.
+
+  (b) For each of the two sets find finitely many graphs such that a graph is in the set exactly if none of them is a minor of it.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.wqo.obstructions
+  capability: read
+  reason: Know what a finite test by minors is.
+exercises:
+- atom: comb.wqo.obstructions
+  capability: apply
+- atom: comb.minors.minor
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -1,0 +1,60 @@
+id: comb.approx.set-cover.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Each element pays its share
+gist: Every chosen set costs one, the new elements share this cost, and no set of the best cover has to pay much.
+body: |-
+  *The idea*
+
+  Distribute the cost of the greedy rule over the elements of $U$. Then ask how much the elements of one set $S_i$ pay together. If they paid a lot, then $S_i$ would have been a better choice at some time.
+
+  *The argument*
+
+  *Step 1.* One can give each $u\in U$ a price $p(u)>0$ such that $\sum_{u\in U}p(u)=g$. As long as an element is not covered, some set contains it, so the rule covers at least one new element in each step, and it stops. If a chosen set covers $r$ new elements, give each of them the price $\frac1r$. Then these elements pay $1$ together for this set. Each element is newly covered exactly once.
+
+  *Step 2.* For each $S=S_i$ with $s$ elements $\sum_{u\in S}p(u)\le1+\frac12+\cdots+\frac1s$. Let $u_1,\ldots,u_s$ be the elements of $S$ in the order in which they are covered, and in any order if they are covered in the same step. Consider the step in which $u_j$ is covered. Before it, the elements $u_j,u_{j+1},\ldots,u_s$ are not covered. These are $s-j+1$ elements of $S$. The rule could have chosen $S$. So the set it chooses covers at least $s-j+1$ new elements, and $p(u_j)\le\frac1{s-j+1}$. Add this for $j=1,\ldots,s$.
+
+  *Step 3.* The two inequalities of the theorem hold. Let $T_1,\ldots,T_k$ be $k$ of the given sets with the union $U$, and $H_d=1+\frac12+\cdots+\frac1d$. Each element is in at least one $T_i$. By Steps 1 and 2
+  $$g=\sum_{u\in U}p(u)\le\sum_{i=1}^k\sum_{u\in T_i}p(u)\le k\,H_d.$$
+  For $j\ge2$ we have $\frac1j\le\int_{j-1}^j\frac{dx}x$. So $H_d\le1+\ln d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: comb.approx.set-cover
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One can give each $u\in U$ a price $p(u)>0$ such that $\sum_{u\in U}p(u)=g$.
+  title: The prices
+- id: s2
+  output: For each $S=S_i$ with $s$ elements $\sum_{u\in S}p(u)\le1+\frac12+\cdots+\frac1s$.
+  title: What one set pays
+  after:
+  - s1
+- id: s3
+  output: The two inequalities of the theorem hold.
+  title: The best cover
+  after:
+  - s2
+hypotheses:
+- hypothesis: The union of the given sets is $U$
+  used_in:
+  - s1
+  note: So the rule covers at least one new element in each step and stops.
+- hypothesis: The rule takes a set with the most new elements
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximate/SetCover.lean
+  declaration: Arche.Lessons.Approximate.SetCover.greedy
+  scope: 'The full statement for every run of the greedy rule, whatever ties it breaks: the rule stops after at
+    most |U| steps, and g <= H_d k <= (1+ln d) k, also with |U| in place of d. The prices, the bound for one set
+    and the sum over the best cover are those of the prose; in Step 2 the elements of a set are grouped by the step
+    in which they are covered instead of being numbered. The inequality for the logarithm uses 1/j <= ln j - ln(j-1)
+    without an integral. The running time and the quoted theorem of Dinur and Steurer are not formalised.'

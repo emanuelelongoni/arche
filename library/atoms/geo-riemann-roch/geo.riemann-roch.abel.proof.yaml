@@ -1,0 +1,81 @@
+id: geo.riemann-roch.abel.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: A smooth function with the right zeros
+gist: Along a path one can write down a smooth function with one zero and one pole, and the integrals decide whether
+  it can be made holomorphic.
+body: |-
+  *The idea*
+
+  Near a path from $p$ to $q$ in a small disc the function $\frac{z-q}{z-p}$ has the right zero and pole. Outside the disc one can deform it smoothly to the constant $1$. The error can be corrected exactly if certain integrals vanish, and these are the integrals of the holomorphic forms along the path.
+
+  *The argument*
+
+  For a divisor $D$ we say that $f$ is a *smooth function with the divisor* $D$ if $f$ is smooth and without zeros outside the points with $D(x)\ne0$, and near each point $x$ it is $z^{D(x)}h$ with a chart $z$ at $x$ and a smooth function $h$ without zeros. Then $\frac{\bar\partial f}f=\frac{\bar\partial h}h$ near $x$, so $\frac{\bar\partial f}f$ extends to a smooth form on $X$.
+
+  *Step 1.* Let $\gamma$ be a path from $p$ to $q$, $p\ne q$, inside the disc $U=\{|z|<1\}$ of a chart; then there is a smooth function $f$ with the divisor $q-p$ such that $\frac{\bar\partial f}f$ extends to a smooth form on $X$ and $\int_X\frac{\bar\partial f}f\wedge\omega=2\pi i\int_\gamma\omega$ for all $\omega\in\Omega(X)$. Let $p,q$ lie in $|z|<r$ with $r<1$. For $r<|z|<1$ the function $\frac{z-q}{z-p}$ has a holomorphic logarithm $\lambda$, because it winds around $0$ exactly $1-1=0$ times along a circle. Let $r<r'<r''<1$ and let $\psi$ be a smooth function that is $1$ for $|z|\le r'$ and $0$ for $|z|\ge r''$. Put $f=\frac{z-q}{z-p}$ for $|z|\le r'$, $f=e^{\psi\lambda}$ for $r'\le|z|<1$, and $f=1$ outside $U$. Then $\frac{\bar\partial f}f=\lambda\,\bar\partial\psi$ in the ring and $0$ elsewhere.
+
+  In $U$ let $\omega=dG$ with a holomorphic function $G$. As $\bar\partial\psi\wedge\omega=d\psi\wedge\omega$ and $d(\lambda\omega)=0$, the integrand $\lambda\,\bar\partial\psi\wedge\omega$ is $d(\psi\lambda\omega)$. By Stokes' theorem for the ring $r'\le|z|\le r''$ the integral is minus the integral of $\lambda\,dG$ over the circle $|z|=r'$. Since $\lambda G$ is a function on this circle, partial integration gives
+  $$-\int_{|z|=r'}\lambda\,dG=\int_{|z|=r'}G\,d\lambda=\int_{|z|=r'}G\Bigl(\frac1{z-q}-\frac1{z-p}\Bigr)dz=2\pi i\,(G(q)-G(p))=2\pi i\int_\gamma\omega.$$
+
+  *Step 2.* For every chain $c$ there is a smooth function $f_c$ with the divisor $\partial c$ such that $\sigma=\frac{\bar\partial f_c}{f_c}$ extends to a smooth form on $X$ and $\int_X\sigma\wedge\omega=2\pi i\int_c\omega$ for all $\omega\in\Omega(X)$. Divide each path into pieces that lie in discs of charts. The integrals and the borders add up. We may omit pieces that begin and end at the same point, since their integrals over holomorphic forms are $0$ in a disc. Let $f_c$ be the product of the functions of Step 1 for the pieces, with the exponents $n_j$. Near a point $x$ each factor is a power of $z$ times a function that is smooth and without zeros, so the product is $z^{\partial c(x)}h$ with such a function $h$. In particular $f_c$ extends to a smooth function without zeros at points where the exponents add up to $0$. And $\frac{\bar\partial f_c}{f_c}$ is the sum of the smooth forms for the factors, each multiplied by its exponent.
+
+  *Step 3.* If $\partial c=D$ and $\int_c\omega=0$ for all $\omega\in\Omega(X)$, then $D$ is principal. By Step 2 and [[geo.riemann-roch.dbar]] (b) there is a smooth function $h$ on $X$ with $\bar\partial h=\sigma$. Let $f=e^{-h}f_c$. Outside the points of $D$ we have $\bar\partial f=e^{-h}(\bar\partial f_c-f_c\bar\partial h)=0$. So $f$ is holomorphic there and has no zeros. Near a point $x$ the function $z^{-D(x)}f$ is holomorphic except perhaps at $x$ and lies between two positive bounds. So it extends to a holomorphic function without a zero at $x$. So $f$ is meromorphic and $(f)=D$.
+
+  *Step 4.* If $D=(f)$, there is a chain $c$ with $\partial c=D$ and $\int_c\omega=0$ for all $\omega\in\Omega(X)$. If $f$ is constant, take $c=0$. Otherwise $f:X\to\widehat{\mathbb C}$ has a degree $d\ge1$. Let $S$ be the finite set of the values $f(x)$ with ramification index $e_x>1$. For $\omega\in\Omega(X)$ and an open set $W\subseteq\widehat{\mathbb C}\setminus S$ over which $X$ consists of $d$ sheets with the inverse maps $\tau_1,\ldots,\tau_d:W\to X$ let $\operatorname{Tr}\omega=\sum_i\tau_i^*\omega$. This does not depend on the numbering, so it is a holomorphic form on $\widehat{\mathbb C}\setminus S$. It extends to a holomorphic form on $\widehat{\mathbb C}$: let $x$ lie over $s\in S$, with charts such that $f$ is $w=z^e$, and $\omega=\sum_{n\ge0}a_nz^ndz$. As $dw=ez^{e-1}dz$, we have $z^ndz=\frac1ez^{n+1-e}dw$. The sum over the $e$ values $z\zeta$ with $\zeta^e=1$ is $0$ if $e$ does not divide $n+1$, and it is $w^{\frac{n+1}e-1}dw$ if $e$ divides $n+1$. So only nonnegative powers of $w$ appear. By [[geo.riemann-surfaces.canonical]] a form $\ne0$ on the sphere has the degree $-2$, so it has poles. Hence $\operatorname{Tr}\omega=0$.
+
+  Let $\Gamma$ be a smooth path on the sphere from $\infty$ to $0$ that meets $S$ at most at its ends. Near its ends let it run on a straight line in the coordinates $\frac1w$ and $w$, with the distance to the end proportional to $t^{N}$, or $(1-t)^N$, where $N$ is a common multiple of all ramification indices. Over the open interval $\Gamma$ has $d$ lifts to $X$. Near the ends a lift is given in a chart with $w=z^e$ by a constant multiple of $t^{N/e}$. So it extends to a path with continuous derivatives. Let $c$ be the sum of the $d$ lifts. At a zero $x$ of $f$ of order $e$ end exactly $e$ lifts, and at a pole of order $e$ begin $e$ of them. So $\partial c=(f)=D$. And $\int_c\omega=\int_\Gamma\operatorname{Tr}\omega=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.abel
+requires:
+- atom: geo.riemann-roch.dbar
+  capability: apply
+  reason: Correct a smooth function to a holomorphic one.
+- atom: geo.riemann-surfaces.degree
+  capability: apply
+  reason: Lift a path on the sphere to all sheets.
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Know that the sphere has no holomorphic form except zero.
+- atom: ana.complex.residue
+  capability: apply
+  reason: Evaluate an integral over a circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\gamma$ be a path from $p$ to $q$, $p\ne q$, inside the disc $U=\{|z|<1\}$ of a chart; then there
+    is a smooth function $f$ with the divisor $q-p$ such that $\frac{\bar\partial f}f$ extends to a smooth form
+    on $X$ and $\int_X\frac{\bar\partial f}f\wedge\omega=2\pi i\int_\gamma\omega$ for all $\omega\in\Omega(X)$.
+  title: One short path
+- id: s2
+  output: For every chain $c$ there is a smooth function $f_c$ with the divisor $\partial c$ such that $\sigma=\frac{\bar\partial
+    f_c}{f_c}$ extends to a smooth form on $X$ and $\int_X\sigma\wedge\omega=2\pi i\int_c\omega$ for all $\omega\in\Omega(X)$.
+  title: Any chain
+  after:
+  - s1
+- id: s3
+  output: If $\partial c=D$ and $\int_c\omega=0$ for all $\omega\in\Omega(X)$, then $D$ is principal.
+  title: The condition is sufficient
+  after:
+  - s2
+- id: s4
+  output: If $D=(f)$, there is a chain $c$ with $\partial c=D$ and $\int_c\omega=0$ for all $\omega\in\Omega(X)$.
+  title: The condition is necessary
+hypotheses:
+- hypothesis: $\deg D=0$
+  used_in:
+  - s3
+  - s4
+  note: It is necessary for both conditions and is used to have a chain with this border.
+- hypothesis: $X$ is compact
+  used_in:
+  - s3
+  - s4

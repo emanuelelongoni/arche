@@ -1,0 +1,64 @@
+id: ring.free.vanishing.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: As many roots as the degree allows
+gist: Every element of the field is a root of X^q − X, so a remainder of smaller degree that vanishes everywhere
+  must be zero.
+body: |-
+  *The argument*
+
+  *Step 1.* All $a\in F$ satisfy $a^q=a$, and $X^q-X$ is the product of all $X-a$. For $a=0$ the first claim is clear. The nonzero elements form a group with $q-1$ elements under multiplication, so $a^{q-1}=1$ by [[grp.foundations.order-divides-group-order]], and hence $a^q=a$. Let $g=(X^q-X)-\prod_{a\in F}(X-a)$. Both polynomials are monic of degree $q$, because $q\ge2$. So $g=0$ or $\deg g<q$. Each of the $q$ elements of $F$ is a root of $g$. By [[ring.poly.root-bound]] $g=0$.
+
+  *Step 2.* A polynomial vanishes at all elements of $F$ exactly if it is a multiple of $X^q-X$. Multiples of $X^q-X$ vanish everywhere by Step 1. Conversely let $f$ vanish everywhere. By [[ring.poly.division]] $f=u\cdot(X^q-X)+r$ with $r=0$ or $\deg r<q$. Then $r=f-u\cdot(X^q-X)$ vanishes at the $q$ elements of $F$ too. By the root bound $r=0$.
+
+  *Step 3.* Every function is given by exactly one polynomial that is $0$ or has degree less than $q$, and $F[X]/(X^q-X)\cong F^F$. By [[ring.free.values]] each function is given by some polynomial $f$. Its remainder after division by $X^q-X$ gives the same function. If two polynomials of degree less than $q$ give the same function, their difference is a multiple of $X^q-X$ by Step 2 and has degree less than $q$, so it is $0$. Sending a polynomial to its function is a surjective ring homomorphism $F[X]\to F^F$. By Step 2 it sends $f$ and $g$ to the same function exactly if they have the same class modulo $X^q-X$. So it gives a bijective ring homomorphism from the quotient ring. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.vanishing
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: In the group of the q − 1 nonzero elements the power q − 1 of each element is 1.
+- atom: ring.poly.division
+  capability: apply
+  reason: Divide by a monic polynomial.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Compare the number of roots with the degree.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Form the ring of classes modulo an ideal.
+- atom: ring.free.values
+  capability: apply
+  reason: Every function comes from a polynomial.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All $a\in F$ satisfy $a^q=a$, and $X^q-X$ is the product of all $X-a$.
+  title: Every element is a root
+- id: s2
+  output: A polynomial vanishes at all elements of $F$ exactly if it is a multiple of $X^q-X$.
+  title: What vanishes everywhere
+  after:
+  - s1
+- id: s3
+  output: Every function is given by exactly one polynomial that is $0$ or has degree less than $q$, and $F[X]/(X^q-X)\cong
+    F^F$.
+  title: Functions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $F$ is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $F$ is a field
+  used_in:
+  - s1
+  - s2

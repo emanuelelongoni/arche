@@ -1,0 +1,43 @@
+id: ring.free.ordered.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: Compare the largest exponents
+gist: The product of the two largest exponents occurs only once, and this term survives.
+body: |-
+  *The argument*
+
+  *Step 1.* If $M$ is ordered as in (a) and $u,v\ne0$, then $uv\ne0$. Let $m$ be the largest element of $M$ with a coefficient $a\ne0$ in $u$, and let $n$ be the largest with a coefficient $b\ne0$ in $v$. If $m'\le m$ and $n'\le n$, and one of the two is not an equality, then $m'n'<mn$. Indeed $m'n'\le mn'\le mn$, and one of these steps is strict. So $mn$ arises in $uv$ from the pair $(m,n)$ only, and its coefficient is $ab\ne0$.
+
+  *Step 2.* The monoids $\mathbb N^n$ and $\mathbb Z^n$ have orders as in (a). Put $d<d'$ if $d\ne d'$ and at the first place $i$ where they differ $d_i<d'_i$. Two different elements are comparable. If $d<d'$ and $d'<d''$, then at the first place where not all three agree $d_i\le d_i'\le d_i''$ with at least one strict inequality, so $d<d''$. Adding the same $e$ to $d$ and $d'$ changes neither the first place nor the inequality there.
+
+  *Step 3.* If $g\ne1$ has the order $n$, then $u=1-g$ and $v=1+g+\cdots+g^{n-1}$ are not $0$ and $uv=0$. The elements $1,g,\ldots,g^{n-1}$ are different, so the coefficients of $u$ and of $v$ at $1$ are $1\ne0$. The product is $1-g^n=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.ordered
+requires:
+- atom: ring.free.monoid
+  capability: apply
+  reason: Multiply two finite sums.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $M$ is ordered as in (a) and $u,v\ne0$, then $uv\ne0$.
+  title: Highest terms
+- id: s2
+  output: The monoids $\mathbb N^n$ and $\mathbb Z^n$ have orders as in (a).
+  title: Two orders
+- id: s3
+  output: If $g\ne1$ has the order $n$, then $u=1-g$ and $v=1+g+\cdots+g^{n-1}$ are not $0$ and $uv=0$.
+  title: An element of finite order
+hypotheses:
+- hypothesis: The order is total and multiplication respects it
+  used_in:
+  - s1
+- hypothesis: $R$ has no zero divisors
+  used_in:
+  - s1

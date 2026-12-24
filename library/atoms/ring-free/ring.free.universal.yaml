@@ -1,0 +1,34 @@
+id: ring.free.universal
+kind: statement
+cluster: ring-free
+status: draft
+title: A map out of a polynomial ring
+gist: To map a polynomial ring to another ring one chooses where the coefficients go and where X goes, and the only
+  condition is that they commute.
+body: |-
+  Let $\varphi:R\to S$ be a homomorphism of rings with $1$, not necessarily commutative, and let $s\in S$.
+
+  (a) There is a ring homomorphism $\Phi:R[X]\to S$ with $\Phi(r)=\varphi(r)$ for all $r\in R$ and $\Phi(X)=s$ if and only if $s\varphi(r)=\varphi(r)s$ for all $r\in R$. Then there is only one, namely
+  $$\Phi\Bigl(\sum_ia_iX^i\Bigr)=\sum_i\varphi(a_i)s^i.$$
+
+  (b) This property describes $R[X]$ up to one isomorphism. Let $\iota:R\to P$ be a ring homomorphism and $x\in P$ an element that commutes with all $\iota(r)$. Suppose that for each ring homomorphism $\varphi:R\to S$ and each $s\in S$ that commutes with all $\varphi(r)$ there is exactly one ring homomorphism $\Psi:P\to S$ with $\Psi\circ\iota=\varphi$ and $\Psi(x)=s$. Then there is exactly one isomorphism of rings $\theta:R[X]\to P$ with $\theta(r)=\iota(r)$ for all $r\in R$ and $\theta(X)=x$.
+
+  If $S$ is commutative, the condition in (a) always holds.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Compute with polynomials in an indeterminate that commutes with the coefficients.
+- atom: ring.forced.map
+  capability: state
+  reason: A ring homomorphism respects sums, products and 1.
+relations:
+- relation: generalises
+  target: ring.poly.evaluation
+  reason: The case of one variable, coefficients that stay where they are, and a commutative ring.
+- relation: same-idea-as
+  target: mod.free.extension
+  reason: There the images of a basis are free to choose, and here the image of X.

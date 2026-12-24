@@ -1,0 +1,59 @@
+id: ring.free.monoid.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: Everything reduces to single terms
+gist: Products are given by products of single terms, and there the laws are those of R and of M.
+body: |-
+  *The argument*
+
+  *Step 1.* $R[M]$ is a ring with the identity $1\cdot1$. The product of two finite sums is a finite sum, and terms with the same $mn$ are added. Both distributive laws hold, because each coefficient of the product is a sum of products $a_mb_n$. So the associative law has to be checked only for single terms, and
+  $$(am\cdot bn)\cdot cp=(ab)c\,(mn)p=a(bc)\,m(np)=am\cdot(bn\cdot cp).$$
+  Also $(1\cdot1)(am)=am=(am)(1\cdot1)$.
+
+  *Step 2.* The maps $r\mapsto r\cdot1$ and $m\mapsto1\cdot m$ respect products and identities, the first is additive and injective, the second is injective if $1\ne0$ in $R$, and $r$ commutes with $m$. We have $(r\cdot1)(s\cdot1)=rs\cdot1$ and $(1\cdot m)(1\cdot n)=1\cdot mn$. The coefficient of $r\cdot1$ at the neutral element is $r$. If $1\ne0$, then $1\cdot m$ is not $0$ at $m$ and at no other element. Finally $(r\cdot1)(1\cdot m)=rm=(1\cdot m)(r\cdot1)$, where $rm$ is the single term with the coefficient $r$ at $m$.
+
+  *Step 3.* There is exactly one ring homomorphism $\Phi$ with the prescribed values, and it is given by the formula. Since $\sum_ma_mm$ is the sum of the products of $a_m$ and $m$, the formula is forced. The function given by the formula is additive and sends $1\cdot1$ to $1$. For single terms
+  $$\Phi(am)\Phi(bn)=\varphi(a)\mu(m)\varphi(b)\mu(n)=\varphi(a)\varphi(b)\mu(m)\mu(n)=\varphi(ab)\mu(mn)=\Phi(am\cdot bn).$$
+  By the distributive laws $\Phi$ respects all products. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.monoid
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use the associative law and the neutral element of the monoid.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check the laws of a ring.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $R[M]$ is a ring with the identity $1\cdot1$.
+  title: The laws of a ring
+- id: s2
+  output: The maps $r\mapsto r\cdot1$ and $m\mapsto1\cdot m$ respect products and identities, the first is additive
+    and injective, the second is injective if $1\ne0$ in $R$, and $r$ commutes with $m$.
+  title: The two inclusions
+  after:
+  - s1
+- id: s3
+  output: There is exactly one ring homomorphism $\Phi$ with the prescribed values, and it is given by the formula.
+  title: Maps out
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The product of $M$ is associative
+  used_in:
+  - s1
+- hypothesis: $\varphi(r)$ and $\mu(m)$ commute (in part b)
+  used_in:
+  - s3
+- hypothesis: $R$ is commutative
+  used_in: []
+  note: Not assumed. In a product the coefficients keep their order.

@@ -1,0 +1,58 @@
+id: x.ring.free.substitutions.solution
+kind: solution
+cluster: ring-free
+status: draft
+title: Degrees multiply
+gist: Substitution multiplies degrees, so only degree one can be undone, and composition of substitutions reverses
+  the order of the maps.
+body: |-
+  *The answer*
+
+  (a) See the argument. (b) If $\ell_p$ denotes the map $x\mapsto p(x)$, then $\varphi_p\mapsto\ell_p^{-1}$ is an isomorphism.
+
+  *The argument*
+
+  By [[ring.free.universal]] $\varphi_p(f)=f(p)$, the polynomial that arises from $f$ by putting $p$ in place of $X$.
+
+  *Step 1.* If $\varphi_p$ is surjective, then $p$ has degree $1$. If $p$ is constant, then all values $f(p)$ are constants, and $X$ is not among them. If $\deg p=d\ge1$, then $\deg p^i=di$ by [[ring.poly.product-degree]]. For $f$ of degree $n\ge0$ the term with $p^n$ has a larger degree than the others, so $\deg f(p)=dn$. If $X=f(p)$, then $dn=1$ and hence $d=1$.
+
+  *Step 2.* If $p=aX+b$ with $a\ne0$, then $\varphi_p$ is bijective with the inverse $\varphi_q$ for $q=a^{-1}(X-b)$. Both composites fix $K$. We have $\varphi_p(q)=a^{-1}(aX+b-b)=X$ and $\varphi_q(p)=a\,a^{-1}(X-b)+b=X$. A homomorphism that fixes $K$ and $X$ is the identity map.
+
+  *Step 3.* On the bijective substitutions $\varphi_p\mapsto\ell_p^{-1}$ is an isomorphism onto the group of the maps $x\mapsto ax+b$ with $a\ne0$. These maps form a group, since composites and inverses have the same form. The map $\ell_p$ determines $b=\ell_p(0)$ and $a=\ell_p(1)-\ell_p(0)$, so $\varphi_p\mapsto\ell_p$ is bijective. The composite $\varphi_p\varphi_q$ sends $X$ to $\varphi_p(q)=q(p)$, and $\ell_{q(p)}=\ell_q\circ\ell_p$. So $\varphi_p\varphi_q$ is sent to $\ell_{q(p)}^{-1}=\ell_p^{-1}\circ\ell_q^{-1}$. Without the inverse the order would be reversed. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ring.free.substitutions
+requires:
+- atom: ring.free.universal
+  capability: apply
+  reason: Compare two homomorphisms by their values at X.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Over a field the degree of a product is the sum of the degrees.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\varphi_p$ is surjective, then $p$ has degree $1$.
+  title: Degrees
+- id: s2
+  output: If $p=aX+b$ with $a\ne0$, then $\varphi_p$ is bijective with the inverse $\varphi_q$ for $q=a^{-1}(X-b)$.
+  title: Degree one
+  after:
+  - s1
+- id: s3
+  output: On the bijective substitutions $\varphi_p\mapsto\ell_p^{-1}$ is an isomorphism onto the group of the maps
+    $x\mapsto ax+b$ with $a\ne0$.
+  title: The group
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field
+  used_in:
+  - s1
+  - s2

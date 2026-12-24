@@ -1,0 +1,32 @@
+id: ring.free.false-domain.witness
+kind: witness
+cluster: ring-free
+status: draft
+title: An element of order two
+gist: If g squared is 1, then 1 − g and 1 + g multiply to zero.
+body: |-
+  Let $G=\{1,g\}$ with $g^2=1$. In $K[G]$
+  $$(1-g)(1+g)=1-g^2=0.$$
+  Neither factor is $0$, since each has the coefficient $1$ at the neutral element.
+
+  *Where the argument breaks*
+
+  For polynomials one looks at the highest power of $X$. The highest powers of the two factors multiply to a term that nothing can cancel. In $G$ there is no highest element that multiplication respects. If $1<g$, then multiplying by $g$ would give $g<g^2=1$, and if $g<1$, it would give $1=g^2<g$.
+
+  *What is true*
+
+  By [[ring.free.ordered]] the claim holds if $G$ has a total order that multiplication respects, and it fails for every group with an element of finite order $n\ge2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.free.false-domain
+requires:
+- atom: ring.free.false-domain
+  capability: read
+  reason: Look for a group with an element of finite order.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

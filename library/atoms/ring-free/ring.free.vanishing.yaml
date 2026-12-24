@@ -1,0 +1,30 @@
+id: ring.free.vanishing
+kind: statement
+cluster: ring-free
+status: draft
+title: Polynomials that vanish on a finite field
+gist: Over the field with q elements, two polynomials define the same function exactly when their difference is
+  a multiple of X^q − X.
+body: |-
+  Let $F$ be a field with a finite number $q$ of elements.
+
+  (a) $a^q=a$ for all $a\in F$, and $X^q-X=\prod_{a\in F}(X-a)$.
+
+  (b) A polynomial $f\in F[X]$ satisfies $f(a)=0$ for all $a\in F$ if and only if it is a multiple of $X^q-X$.
+
+  (c) Each function $F\to F$ is given by exactly one polynomial that is $0$ or has degree less than $q$. The ring $F^F$ of all functions $F\to F$, with sums and products taken value by value, is isomorphic to $F[X]/(X^q-X)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: state
+  reason: A polynomial defines a function by substitution.
+- atom: ring.free.values
+  capability: read
+  reason: Every function on a finite field comes from a polynomial.
+relations:
+- relation: illuminates
+  target: ring.poly.false-evaluation
+  reason: It says which polynomials are invisible to their values.

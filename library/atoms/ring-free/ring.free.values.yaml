@@ -1,0 +1,27 @@
+id: ring.free.values
+kind: statement
+cluster: ring-free
+status: draft
+title: Over which rings is every function a polynomial function?
+gist: Every function from a ring to itself is given by a polynomial exactly when the ring is a finite field.
+body: |-
+  Let $R$ be a commutative ring with $1\ne0$. The following are equivalent.
+
+  (a) For every function $h:R\to R$ there is a polynomial $p\in R[X]$ with $p(a)=h(a)$ for all $a\in R$.
+
+  (b) $R$ is a field with finitely many elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: state
+  reason: A polynomial defines a function by substitution.
+- atom: ring.witt.field
+  capability: state
+  reason: Know what a field is.
+relations:
+- relation: illuminates
+  target: ring.interpolation.lagrange
+  reason: Interpolation through all points of the ring at once.

@@ -1,0 +1,33 @@
+id: ring.free.false-finite.witness
+kind: witness
+cluster: ring-free
+status: draft
+title: Twice a product of neighbours
+gist: Of two neighbouring numbers one is even, so twice their product is divisible by 4.
+body: |-
+  Let $R=\mathbb Z/4$ and $p=2X^2+2X=2X(X+1)$. Its degree is $2$, which is less than $4$, and it is not $0$. Its values are $p(0)=0$, $p(1)=4=0$, $p(2)=12=0$ and $p(3)=24=0$. So $p$ and the zero polynomial define the same function.
+
+  *Where the argument breaks*
+
+  For a field one counts roots: a nonzero polynomial has at most as many as its degree says. This uses that a product is $0$ only if one factor is. In $\mathbb Z/4$ we have $2\cdot2=0$, and a polynomial of degree $2$ has four roots.
+
+  *What is true*
+
+  For a finite field the claim holds, by [[ring.free.vanishing]]. By [[ring.poly.identity]] over a domain with infinitely many elements different polynomials always define different functions.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.free.false-finite
+requires:
+- atom: ring.free.false-finite
+  capability: read
+  reason: Look for a polynomial of small degree that vanishes everywhere.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute modulo 4.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

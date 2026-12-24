@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (a) asks for every centraliser.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (b) and (c) are about conjugacy classes.
+- atom: grp.zoo.dn
+  capability: read
+  reason: All parts are computed from the rule that moves s past a power of r.

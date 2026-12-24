@@ -9,6 +9,14 @@ body: |-
   (b) $[K : K \cap H] = 2$.
 
   In case (b), $K \cap H$ is normal in $K$, $KH = HK = G$, and $K \setminus H$ is the coset $k(K \cap H)$ for any $k \in K \setminus H$. If $K$ is finite, (b) says that $|K \cap H| = |K| / 2$: exactly half of the elements of $K$ lie in $H$.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexTwoMeetsSubgroup.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexTwoMeetsSubgroup.indexTwoMeetsSubgroup
+  scope: For arbitrary subgroups H and K with Subgroup.index of H equal to two, the index of the intersection inside
+    K equals two exactly when K is not contained in H. In that case the intersection is normal in K, both pointwise
+    products fill the ambient group, and every outside element of K translates the intersection to its complement
+    in K. When K is finite, twice the natural cardinality of the intersection equals the natural cardinality of
+    K.
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 178
@@ -18,3 +26,13 @@ relations:
 - relation: uses
   target: grp.cosets.index-of-intersection
   reason: 'Proof A bounds [K : K ∩ H] by [G:H] = 2 with the injection of cosets from that theorem.'
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Hypothesis and case (b) are about index 2.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Case (b) concludes that K ∩ H is normal in K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Case (b) concludes KH = HK = G.

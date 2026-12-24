@@ -404,7 +404,7 @@ theorem quotientCyclicGenerator (N : Subgroup G) [N.Normal] (g : G) (generates :
   simpa only [Set.image_singleton, _root_.QuotientGroup.mk'_apply] using
     quotientGeneratedByCosetsOfGenerators N {g} generates
 
-private theorem powersInCyclicSubgroupByExponent (g : G) {m : ℕ} (dv : m ∣ orderOf g)
+theorem powersInCyclicSubgroupByExponent (g : G) {m : ℕ} (dv : m ∣ orderOf g)
     (k : ℤ) : g ^ k ∈ zpowers (g ^ m) ↔ (m : ℤ) ∣ k := by
   constructor
   · intro hm
@@ -419,7 +419,7 @@ private theorem powersInCyclicSubgroupByExponent (g : G) {m : ℕ} (dv : m ∣ o
   · rintro ⟨j, rfl⟩
     exact mem_zpowers_iff.mpr ⟨j, by rw [zpow_mul, zpow_natCast]⟩
 
-private theorem quotientOrderOfCyclicGeneratorByLeastPower (g : G) {m : ℕ}
+theorem quotientOrderOfCyclicGeneratorByLeastPower (g : G) {m : ℕ}
     (dv : m ∣ orderOf g) (pos : 0 < m) [Knormal : (zpowers (g ^ m)).Normal] :
     orderOf (g : G ⧸ zpowers (g ^ m)) = m := by
   let K := zpowers (g ^ m)
@@ -432,7 +432,7 @@ private theorem quotientOrderOfCyclicGeneratorByLeastPower (g : G) {m : ℕ}
   intro j less jpos hj
   exact (not_le_of_gt less) (Nat.le_of_dvd jpos ((cond j).mp hj))
 
-private theorem cyclicQuotientCardFromGenerator (N : Subgroup G) [N.Normal] (g : G)
+theorem cyclicQuotientCardFromGenerator (N : Subgroup G) [N.Normal] (g : G)
     (generates : zpowers g = ⊤) :
     Nat.card (G ⧸ N) = orderOf (g : G ⧸ N) := by
   have gen := quotientCyclicGenerator N g generates

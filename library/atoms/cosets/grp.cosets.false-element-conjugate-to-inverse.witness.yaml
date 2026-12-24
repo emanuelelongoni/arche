@@ -13,3 +13,13 @@ source:
 refutes: grp.cosets.false-element-conjugate-to-inverse
 references:
 - grp.cosets.eg-classes-of-small-groups
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Modulo 3 the elements 1 and 2 are inverse to each other and not conjugate.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Relabel (1 2 3) by even permutations and see that its inverse never appears.
+- atom: grp.cosets.eg-classes-of-small-groups
+  capability: apply
+  reason: Gives the class of (1 2 3) in A_4.

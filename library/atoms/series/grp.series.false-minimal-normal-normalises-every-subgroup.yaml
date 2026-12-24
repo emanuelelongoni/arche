@@ -1,0 +1,36 @@
+id: grp.series.false-minimal-normal-normalises-every-subgroup
+kind: refuted-claim
+cluster: series
+status: draft
+title: A minimal normal subgroup normalises every subgroup
+gist: The theorem on subnormal subgroups fails for a subgroup that is not subnormal.
+body: |-
+  *The false claim*
+
+  "let $G$ be a finite group, $M$ a minimal normal subgroup of $G$ and $H$ any subgroup of $G$. Then $m H m^{-1} = H$ for every $m \in M$."
+
+  *Why it is tempting*
+
+  It is true when $H$ is subnormal in $G$ ([[grp.series.minimal-normal-normalises-subnormal]]), and the statement of that theorem is easy to remember without its hypothesis on $H$. It is also true, for any subgroup $H$, whenever $M$ is central in $G$, as in every non-trivial finite $p$-group with $M$ of order $p$ in the centre.
+
+  *What is true*
+
+  The hypothesis that $H$ is subnormal cannot be dropped: [[grp.series.false-minimal-normal-normalises-every-subgroup.witness]] gives a subgroup of order $3$ of $A_4$ that is not normalised by the minimal normal subgroup of $A_4$. Read the other way, the theorem is a test for subnormality: a subgroup that some minimal normal subgroup fails to normalise is not subnormal.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+- id: what-is-true
+  title: What is true
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The claim quantifies over minimal normal subgroups M of G.
+references:
+- grp.series.minimal-normal-normalises-subnormal
+- grp.series.false-minimal-normal-normalises-every-subgroup.witness
+source:
+  path: library/migration/source/blueprint/grp.series.yaml
+  first: 20
+  last: 20

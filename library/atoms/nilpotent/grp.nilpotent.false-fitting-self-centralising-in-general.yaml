@@ -1,0 +1,32 @@
+id: grp.nilpotent.false-fitting-self-centralising-in-general
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+title: Every finite group's Fitting subgroup contains its centraliser
+gist: Solvability cannot be dropped from the theorem on the centraliser of the Fitting subgroup.
+body: |-
+  *The false claim*
+
+  "in every finite group $G$, $C_G(F(G)) \le F(G)$."
+
+  *Why it is tempting*
+
+  The statement is true for finite solvable groups ([[grp.nilpotent.fitting-self-centralising]]), and the Fitting subgroup is defined for every group. But a finite group can have trivial Fitting subgroup without being trivial, and the centraliser of the trivial subgroup is the whole group.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.nilpotent.fitting-subgroup-definition
+  capability: read
+  reason: The claim is about F(G).
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The claim is an inclusion of the centraliser of F(G).
+references:
+- grp.nilpotent.fitting-self-centralising
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 591
+  last: 591

@@ -42,3 +42,16 @@ source:
   first: 80
   last: 115
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Both cases compute products of subgroups and intersect them.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The first case works with the multiples of 24, 4 and 18.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Find the sum and the intersection of these multiples by gcd and lcm.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: List the symmetries of the square and the permutations fixing 1, and multiply by (1 3).

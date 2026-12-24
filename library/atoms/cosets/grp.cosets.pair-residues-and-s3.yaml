@@ -57,3 +57,13 @@ relations:
 - relation: illuminates
   target: grp.cosets.left-right-bijection
   reason: Inversion exchanges the two columns.
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases shift a subgroup by the elements of the group.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The first case shifts the multiples of 3 by an integer.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute the six products gH and Hg with H = {e, (1 2)}.

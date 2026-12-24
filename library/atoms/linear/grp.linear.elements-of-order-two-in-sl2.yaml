@@ -1,0 +1,37 @@
+id: grp.linear.elements-of-order-two-in-sl2
+kind: statement
+cluster: linear
+status: draft
+title: The elements of order 2 in SL2
+gist: When 1 and -1 differ, -I is the only element of order 2 in SL2; when they agree, the elements of
+  order 2 are those of trace 0.
+body: |-
+  *The result*
+
+  Let $F$ be a field and let $A \in SL_2(F)$, with trace $\tau$.
+
+  1. Suppose $1 \ne -1$ in $F$. Then $A^2 = I$ if and only if $A = I$ or $A = -I$. So $-I$ is the only element of order $2$ in $SL_2(F)$, and every subgroup of $SL_2(F)$ has at most one element of order $2$.
+  2. Suppose $1 = -1$ in $F$. Then $A^2 = I$ if and only if $\tau = 0$. So the elements of order $2$ in $SL_2(F)$ are the matrices of determinant $1$ and trace $0$ other than $I$. If $F = \mathbb{F}_q$ with $q$ a power of $2$, there are exactly $q^2 - 1$ of them.
+
+  In both parts the element $-I$ is central. In part 2 it equals $I$, and the elements of order $2$ are not central: for $q = 2$ they are the three elements of order $2$ of $SL_2(\mathbb{F}_2)$, a group of order $6$.
+
+  *Where the hypotheses are used*
+
+  Assume $1 \ne -1$ in $F$, as in part 1. Determinant $1$ is needed: in $GL_2(F)$ the matrix $\operatorname{diag}(1, -1)$ has order $2$ and is not scalar. The size of the matrices is needed too: in $SL_3(F)$ the matrix $\operatorname{diag}(1, -1, -1)$ has order $2$.
+parts:
+- id: the-result
+  title: The result
+- id: where-the-hypotheses-are-used
+  title: Where the hypotheses are used
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The proposition is about the matrices of determinant 1.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion describes the elements of order 2.
+references: []
+source:
+  path: library/migration/source/blueprint/grp.linear.yaml
+  first: 501
+  last: 501

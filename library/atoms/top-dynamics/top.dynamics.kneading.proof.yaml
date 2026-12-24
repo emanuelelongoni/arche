@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $x<y$, let $n\ge0$, and suppose that $f^i(x)$ and $f^i(y)$ have the same letter, which is not $C$, for all $i<n$. If the number of the letters $R$ among these $n$ letters is even, then $f^n(x)<f^n(y)$, and if it is odd, then $f^n(x)>f^n(y)$. This is clear for $n=0$. In the step from $n$ to $n+1$ the points $f^n(x)\ne f^n(y)$ lie both in $[0,\frac12)$ or both in $(\frac12,1]$. In the first case $f$ keeps their order and the number of the $R$ does not change. In the second case $f$ reverses the order and the number grows by $1$.
+  *Step 1.* If $x<y$ and $f^i(x)$ and $f^i(y)$ have the same letter, which is not $C$, for all $i<n$, then $f^n(x)<f^n(y)$ if the number of the letters $R$ among these $n$ letters is even, and $f^n(x)>f^n(y)$ if it is odd. This is clear for $n=0$. In the step from $n$ to $n+1$ the points $f^n(x)\ne f^n(y)$ lie both in $[0,\frac12)$ or both in $(\frac12,1]$. In the first case $f$ keeps their order and the number of the $R$ does not change. In the second case $f$ reverses the order and the number grows by $1$.
 
   *Step 2.* Part (a) holds. Let $I(x)\prec I(y)$, and let $w$ be the common word at the beginning, of length $n$. It does not contain $C$, because an itinerary stops after $C$, and two itineraries that both begin with $w$ and end there would be equal. For the same reason both itineraries have a letter after $w$. These are the letters of $f^n(x)$ and $f^n(y)$, and they are different. We have $x\ne y$. Suppose that $y<x$. If $w$ has an even number of letters $R$, the first step gives $f^n(y)<f^n(x)$. So the letter of $f^n(y)$ is smaller than that of $f^n(x)$, which contradicts $I(x)\prec I(y)$. If the number is odd, $f^n(y)>f^n(x)$, and the letter of $f^n(y)$ is greater. This is again a contradiction. So $x<y$. For the second sentence note that for different itineraries $s,t$ we have $s\prec t$ or $t\prec s$.
 
@@ -47,8 +47,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $x<y$, let $n\ge0$, and suppose that $f^i(x)$ and $f^i(y)$ have the same letter, which is not $C$,
-    for all $i<n$.
+  output: If $x<y$ and $f^i(x)$ and $f^i(y)$ have the same letter, which is not $C$, for all $i<n$, then $f^n(x)<f^n(y)$
+    if the number of the letters $R$ among these $n$ letters is even, and $f^n(x)>f^n(y)$ if it is odd.
   title: The order along a common word
 - id: s2
   output: Part (a) holds.

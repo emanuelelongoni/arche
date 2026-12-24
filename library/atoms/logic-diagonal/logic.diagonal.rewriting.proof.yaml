@@ -28,7 +28,7 @@ body: |-
 
   *Step 2.* From the word for a line $i<l$ and contents $r_1,\ldots,r_k$ exactly one sequence of steps leads on, and it reaches the word for the next line and the new contents. The carriage $q_i$ becomes $p_{i,1}$ and moves to the right. It becomes $p_{i,c}$ when it has passed $c-1$ letters $\#$. As $p_{i,j}$ it stands directly before the block of $R_j$. There it adds a stroke, or removes one if there is one, or sees $\#$ and changes nothing. It becomes $b_a$ or $b_b$, moves to the left as far as $[$ and becomes $q_a$ or $q_b$. In each of these situations exactly one rule can be applied, because the carriage and its neighbours determine the rule.
 
-  *Step 3.* Let $w_x$ be the word for the line $1$ with $x$ in $R_1$ and $0$ in the other registers, and let $z=[\,q_l\,]$. Then $w_x\Rightarrow z$ holds exactly if the machine started with $x$ stops. If it stops, the second step leads to a word with $q_l$ after $[$. Then the last rules remove all letters between $q_l$ and $]$. If it does not stop, the only possible sequence of steps from $w_x$ goes through the words of all its situations without end, and the letter $q_l$ never occurs. As $w_x$ can be computed from $x$, an algorithm that decides whether $w\Rightarrow z$ would decide for which $x$ the machine stops. $\blacksquare$
+  *Step 3.* The machine started with $x$ stops exactly if $w_x\Rightarrow z$, where $w_x$ is the word for the line $1$ with $x$ in $R_1$ and $0$ in the other registers, and $z=[\,q_l\,]$. If it stops, the second step leads to a word with $q_l$ after $[$. Then the last rules remove all letters between $q_l$ and $]$. If it does not stop, the only possible sequence of steps from $w_x$ goes through the words of all its situations without end, and the letter $q_l$ never occurs. As $w_x$ can be computed from $x$, an algorithm that decides whether $w\Rightarrow z$ would decide for which $x$ the machine stops. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -58,7 +58,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $w_x$ be the word for the line $1$ with $x$ in $R_1$ and $0$ in the other registers, and let $z=[\,q_l\,]$.
+  output: The machine started with $x$ stops exactly if $w_x\Rightarrow z$, where $w_x$ is the word for the line
+    $1$ with $x$ in $R_1$ and $0$ in the other registers, and $z=[\,q_l\,]$.
   title: The end
   after:
   - s2

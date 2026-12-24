@@ -8,7 +8,7 @@ gist: A small program compares a term with a type, and everything else, above al
 body: |-
   *The kernel*
 
-  The proof assistant Lean is based on a system of dependent types. It has the types of [[logic.lambda.dependent-types]], a sequence of types of types, a special type of propositions in which any two proofs of the same proposition count as equal by computation, inductive types and quotients. A theorem is a pair: a type, the statement, and a term, the proof. Proofs are written with the help of programs, called tactics. These programs may be long and may contain errors. But they only produce a term. At the end the *kernel*, a comparatively small program, receives the term $t$ and the type $A$ and checks by the rules whether $t:A$. If a tactic makes a mistake, the kernel rejects the term.
+  The proof assistant Lean is based on a system of dependent types. It has the types of [[logic.lambda.dependent-types]], a sequence of types of types, a special type of propositions in which any two proofs of the same proposition count as equal by computation, inductive types and quotients. A theorem is a pair: a type, the statement, and a term, the proof. Proofs are written with the help of programs, called tactics. These programs may be long and may contain errors. But they only produce a term. At the end the *kernel*, a comparatively small program, receives the term $t$ and the type $A$ and checks by the rules whether $t:A$. If a tactic produces a term that does not have the type $A$ by the rules and the declarations known so far, the kernel rejects it. But a faulty tactic can also produce a term of the right type that uses an axiom one does not want. So the axioms have to be looked at too.
 
   *What one has to trust*
 
@@ -22,7 +22,7 @@ body: |-
 
   *What a certificate in this library means*
 
-  A certificate of an atom names a file, a theorem in it and a scope. It establishes that the kernel has accepted a proof of this formal statement from the axioms named. The scope says in words what the formal statement is, how the formal proof follows the written one, and what has been left out. The certificate does not establish that the text is free of errors, that the formal statement is the intended one, or that the explanations and remarks are right. For this the atom is read by someone who did not write it. An atom without a certificate is not wrong. Its proof has only been read and not been checked by a machine.
+  A certificate of an atom names a file, a declaration in it and a scope. The declaration is as a rule a theorem. Then the certificate establishes that the kernel has accepted a proof of this formal statement from the axioms on which it depends. For an atom that is a definition it can be the formal definition, and then the kernel has only accepted that it is well formed. The scope says in words what the formal statement is, how the formal proof follows the written one, and what has been left out. The certificate does not establish that the text is free of errors, that the formal statement is the intended one, or that the explanations and remarks are right. For this the atom is read by someone who did not write it. An atom without a certificate is not wrong. Its proof has only been read and not been checked by a machine.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true

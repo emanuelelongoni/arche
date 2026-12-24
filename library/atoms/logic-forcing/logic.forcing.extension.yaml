@@ -3,16 +3,16 @@ kind: statement
 cluster: logic-forcing
 status: draft
 title: The extension satisfies the axioms of set theory
-gist: If a generic filter is added to a countable model of set theory, the smallest model that contains both has
-  the same ordinals.
+gist: Among the models of set theory that include a given countable one and have a generic filter as an element
+  there is a smallest, and it has no new ordinals.
 body: |-
   Let $M$, $P$ be as in [[logic.forcing.names]], and let $G$ be generic over $M$. Then
 
-  (a) $M[G]$ is countable and transitive, contains $M$ and $G$, and has the same ordinals as $M$,
+  (a) $M[G]$ is countable and transitive, $M\subseteq M[G]$, $G\in M[G]$, and $M[G]$ has the same ordinals as $M$,
 
   (b) all axioms of $\mathrm{ZFC}$ are true in $M[G]$,
 
-  (c) every transitive set $N$ with $M\subseteq N$ and $G\in N$ in which the axioms of $\mathrm{ZFC}$ are true contains $M[G]$.
+  (c) every transitive set $N$ with $M\subseteq N$ and $G\in N$ in which the axioms of $\mathrm{ZFC}$ are true satisfies $M[G]\subseteq N$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* For each $w\in D_\rho$ the equation $\Psi(u)=w$ has only finitely many solutions, and each has a finite order. The set $F$ of the solutions is closed in the compact set $\{|\Psi|\le|w|\}$, so it is compact. If a solution has no finite order, then by [[ana.complex.local-form]] $\Psi=w$ on a disc around it. Let $F'$ be the set of the points that have a disc around them on which $\Psi=w$. It is open. It is also closed in $F$, because near a solution of finite order there is no other solution. So $F'$ is compact and open in $\mathbb C$. As $\mathbb C$ is connected and not compact, $F'=\varnothing$. So the solutions are isolated, and a compact set of isolated points is finite.
 
-  *Step 2.* Let $N(w)$ be the number of the solutions, counted with their orders. Each $w\in D_\rho$ has a neighbourhood on which $N$ is constant. Choose $s$ with $|w|<s<\rho$. Around the solutions $u_1,\ldots,u_r$ of $\Psi(u)=w$ choose disjoint closed discs $K_1,\ldots,K_r\subseteq W$, with centres $u_i$. The set of the $u\in W$ with $|\Psi(u)|\le s$ that lie in no open disc $K_i^\circ$ is compact, and $\Psi-w$ has no zero on it. So there is $\eta>0$ with $|\Psi(u)-w|\ge\eta$ on this set. We may assume $\eta\le s-|w|$. Then $|\Psi(u)-w|\ge\eta$ holds for all $u\in W$ that lie in no $K_i^\circ$. Let $|w'-w|<\eta$. All solutions of $\Psi(u)=w'$ lie in the open discs. On the boundary of $K_i$ we have $|w-w'|<|\Psi(u)-w|$. So by [[ana.complex.rouche]] $\Psi-w$ and $\Psi-w'=(\Psi-w)+(w-w')$ have the same number of zeros in $K_i$. Hence $N(w')=N(w)$.
+  *Step 2.* Each $w\in D_\rho$ has a neighbourhood on which $N$ is constant, where $N(w)$ is the number of the solutions of $\Psi(u)=w$, counted with their orders. Choose $s$ with $|w|<s<\rho$. Around the solutions $u_1,\ldots,u_r$ of $\Psi(u)=w$ choose disjoint closed discs $K_1,\ldots,K_r\subseteq W$, with centres $u_i$. The set of the $u\in W$ with $|\Psi(u)|\le s$ that lie in no open disc $K_i^\circ$ is compact, and $\Psi-w$ has no zero on it. So there is $\eta>0$ with $|\Psi(u)-w|\ge\eta$ on this set. We may assume $\eta\le s-|w|$. Then $|\Psi(u)-w|\ge\eta$ holds for all $u\in W$ that lie in no $K_i^\circ$. Let $|w'-w|<\eta$. All solutions of $\Psi(u)=w'$ lie in the open discs. On the boundary of $K_i$ we have $|w-w'|<|\Psi(u)-w|$. So by [[ana.complex.rouche]] $\Psi-w$ and $\Psi-w'=(\Psi-w)+(w-w')$ have the same number of zeros in $K_i$. Hence $N(w')=N(w)$.
 
   *Step 3.* The map $\Psi$ is bijective with a holomorphic inverse. The disc $D_\rho$ is connected, so $N$ is constant by the second step, and $N(0)=1$. So each $w\in D_\rho$ is the value at exactly one point. The inverse is holomorphic by [[ana.conformal.injective]]. As the continuous image of a disc, $W$ is connected. $\blacksquare$
 source:
@@ -42,7 +42,8 @@ steps:
     order.
   title: Finitely many solutions
 - id: s2
-  output: Let $N(w)$ be the number of the solutions, counted with their orders.
+  output: Each $w\in D_\rho$ has a neighbourhood on which $N$ is constant, where $N(w)$ is the number of the solutions
+    of $\Psi(u)=w$, counted with their orders.
   title: The number is locally constant
   after:
   - s1

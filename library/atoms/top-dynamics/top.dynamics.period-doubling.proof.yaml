@@ -3,12 +3,12 @@ kind: proof
 cluster: top-dynamics
 status: draft
 title: Divide by the solution one knows
-gist: The points of period two are the zeros of one function of two variables, which can be solved for the parameter
-  but not for the point.
+gist: Away from the fixed point, the points of period two are the zeros of one function of two variables, and this
+  equation can be solved for the parameter.
 body: |-
   *The idea*
 
-  A point of period $2$ solves $f(a,f(a,x))=x$. The fixed point solves this equation too. We move the fixed point to $0$ and divide by $x$. What is left has only the points of period $2$ as zeros.
+  A point of period $2$ solves $f(a,f(a,x))=x$. The fixed point solves this equation too. We move the fixed point to $0$ and divide by $x$. What is left has near $(0,0)$ only the points of period $2$ as zeros, and the point $(0,0)$ itself.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
   $$p'(a)=-\frac{F_a(a,p(a))}{F_x(a,p(a))}.$$
   The partial derivatives of $F$ are twice continuously differentiable. So if $p$ is $k$ times continuously differentiable with $k\le2$, the right side is too, and $p$ is $k+1$ times continuously differentiable. Now let $g(a,x)=f(a,p(a)+x)-p(a)$. This function is three times continuously differentiable near $(0,0)$, and $g(a,0)=0$. Adding $p(a)$ carries the orbits of $g(a,\cdot)$ to those of $f(a,\cdot)$. We have $g_x(a,0)=\lambda(a)$, and at $(0,0)$ the derivatives $g_{xx}$ and $g_{xxx}$ are those of $f$. So it is enough to prove (b) and (c) for $g$, with $p=0$. The condition $|x|<\delta$ is moved by $p(a)$, which tends to $0$ with $a$. So if the claims hold for $g$ with some $\delta$, they hold for $f$ with $\frac\delta2$ and a smaller $\eta$, because the points $x_\pm$ also tend to $0$.
 
-  *Step 2.* Let $h(a,x)=g(a,g(a,x))$ and
+  *Step 2.* The equation for the points with $g(a,g(a,x))=x$ can be divided by $x$, and the quotient $k$ satisfies $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$ and $k_{xx}=-2c$ at $(0,0)$. Let $h(a,x)=g(a,g(a,x))$ and
   $$k(a,x)=\int_0^1\bigl(h_x(a,tx)-1\bigr)\,dt.$$
   Then $h(a,x)-x=x\,k(a,x)$, the function $k$ is twice continuously differentiable near $(0,0)$, and at $(0,0)$ we have $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$, $k_{xx}=-2c$. The first claim holds because $h(a,0)=0$. The second holds because $h_x$ is twice continuously differentiable, and one may differentiate under the integral. By the chain rule $h_x(a,0)=\lambda(a)^2$. So $k(a,0)=\lambda(a)^2-1$, which is $0$ for $a=0$ and has the derivative $2\lambda(0)\lambda'(0)=-2\lambda'(0)$ there. Write $g',g'',g'''$ for the derivatives of $g(0,\cdot)$ at $0$, with $g'=-1$. Differentiating $g(g(x))$ twice and three times at $0$ gives
   $$h_{xx}=g''(g')^2+g'g''=0,\qquad h_{xxx}=g'''(g')^3+3g''g'g''+g'g'''=-2g'''-3(g'')^2=-6c.$$
@@ -34,7 +34,7 @@ body: |-
 
   *Remarks*
 
-  The equation $h(a,x)=x$ cannot be solved for $x$ near $(0,0)$, because the derivative of $h(a,x)-x$ with respect to $x$ is $0$ there. After the division it can be solved for $a$. The curve $a=\alpha(x)$ is close to a parabola, so the two points move apart like the square root of $|a|$.
+  For every small $a$ the equation $h(a,x)=x$ has the solution $x=0$. But all its solutions near $(0,0)$ together do not form the graph of one function of $a$, since by the fourth step there are three of them on one side of $a=0$. After the division the equation can be solved for $a$. The curve $a=\alpha(x)$ is close to a parabola, so the two points move apart like the square root of $|a|$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -56,7 +56,8 @@ steps:
   output: Part (a) holds, and we may assume that $p(a)=0$ for all $a$.
   title: The fixed point
 - id: s2
-  output: Let $h(a,x)=g(a,g(a,x))$ and $k(a,x)=\int_0^1\bigl(h_x(a,tx)-1\bigr)\,dt$.
+  output: The equation for the points with $g(a,g(a,x))=x$ can be divided by $x$, and the quotient $k$ satisfies
+    $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$ and $k_{xx}=-2c$ at $(0,0)$.
   title: The quotient
   after:
   - s1

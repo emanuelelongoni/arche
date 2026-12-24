@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The following can be done by programs, for different registers: set $R_i$ to $0$; copy $R_i$ to $R_j$ without changing $R_i$, with the help of an empty register $H$. For the first subtract $1$ until $R_i$ is $0$. For the second first clear $R_j$. Then subtract $1$ from $R_i$ and add $1$ to $R_j$ and to $H$ until $R_i$ is $0$, and finally subtract $1$ from $H$ and add $1$ to $R_i$ until $H$ is $0$. Programs are joined by letting the last line of the first one lead to the first line of the second one. A jump to $a$ without a change of a register is made by adding $1$ to a register and subtracting it again. In a line $R_j-1\to a\mid b$ where the same line is wanted in both cases, such a jump is used for one of them. If a machine computes $f$, there is one that computes $f$, does not change $R_1,\ldots,R_n$, and leaves all registers except $R_1,\ldots,R_{n+1}$ empty: copy the arguments to new registers, let the old program run there, copy the result to $R_{n+1}$ and clear all other registers.
+  *Step 1.* Registers can be cleared and copied by programs, programs can be joined, and for each machine that computes $f$ there is one that computes $f$, does not change the arguments and leaves all registers empty except those of the arguments and the result. For different registers the following can be done: set $R_i$ to $0$; copy $R_i$ to $R_j$ without changing $R_i$, with the help of an empty register $H$. For the first subtract $1$ until $R_i$ is $0$. For the second first clear $R_j$. Then subtract $1$ from $R_i$ and add $1$ to $R_j$ and to $H$ until $R_i$ is $0$, and finally subtract $1$ from $H$ and add $1$ to $R_i$ until $H$ is $0$. Programs are joined by letting the last line of the first one lead to the first line of the second one. A jump to $a$ without a change of a register is made by adding $1$ to a register and subtracting it again. In a line $R_j-1\to a\mid b$ where the same line is wanted in both cases, such a jump is used for one of them. For the last claim copy the arguments to new registers, let the old program run there, copy the result to $R_{n+1}$ and clear all other registers.
 
   *Step 2.* The functions $0$, $n\mapsto n+1$ and the projections are computed by register machines, and with $g$ and $h_1,\ldots,h_m$ also $g(h_1(x),\ldots,h_m(x))$. For the first functions copy an argument or nothing to the result and add $1$ if necessary. For the composition compute $h_1(x),\ldots,h_m(x)$ one after the other into separate registers, by clean programs that work in their own registers, and then compute $g$ of these values. If one of the values is not defined, the machine does not stop.
 
@@ -38,8 +38,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: 'The following can be done by programs, for different registers: set $R_i$ to $0$; copy $R_i$ to $R_j$
-    without changing $R_i$, with the help of an empty register $H$.'
+  output: Registers can be cleared and copied by programs, programs can be joined, and for each machine that computes
+    $f$ there is one that computes $f$, does not change the arguments and leaves all registers empty except those
+    of the arguments and the result.
   title: Clean programs
 - id: s2
   output: The functions $0$, $n\mapsto n+1$ and the projections are computed by register machines, and with $g$

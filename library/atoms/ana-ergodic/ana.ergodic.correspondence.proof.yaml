@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $X=\{0,1\}^{\mathbb N}$, let $T(x_0,x_1,\ldots)=(x_1,x_2,\ldots)$, and let $A=\{x:x_0=1\}$. There are a measure $\mu$ on the Borel sets of $X$ with $\mu(X)=1$ that $T$ preserves and numbers $N_1<N_2<\cdots$ such that $\mu(A)=\overline d(S)$, and such that for every set $B\subseteq X$ that is open and closed
+  *Step 1.* The shift on the sequences of zeros and ones has an invariant measure for which the size of each set that is open and closed is a limit of frequencies along the sequence of $S$, and the set of the sequences that begin with $1$ has the size $\overline d(S)$. Let $X=\{0,1\}^{\mathbb N}$, let $T(x_0,x_1,\ldots)=(x_1,x_2,\ldots)$, and let $A=\{x:x_0=1\}$. There are a measure $\mu$ on the Borel sets of $X$ with $\mu(X)=1$ that $T$ preserves and numbers $N_1<N_2<\cdots$ such that $\mu(A)=\overline d(S)$, and such that for every set $B\subseteq X$ that is open and closed
   $$\mu(B)=\lim_{j\to\infty}\frac{|\{i<N_j:T^is\in B\}|}{N_j},\qquad s=(s_0,s_1,\ldots),\quad s_i=1\text{ if }i\in S,\quad s_i=0\text{ if }i\notin S.$$
   The space $X$ is compact and metric, and $T$ is continuous. Choose $N_j$ with $\frac1{N_j}|S\cap\{0,\ldots,N_j-1\}|\to\overline d(S)$. By [[ana.ergodic.invariant-mean]] we may pass to a subsequence for which $\frac1{N_j}\sum_{i<N_j}f(T^is)$ converges for every continuous $f$ to an invariant mean $I(f)$. By Riesz's representation theorem, which we quote, $I(f)=\int f\,d\mu$ for exactly one measure $\mu$ on the Borel sets, and $\mu(X)=I(1)=1$. As $I(f\circ T)=I(f)$, the uniqueness shows that $T$ preserves $\mu$. The indicator function of a set that is open and closed is continuous. This gives the formula for $\mu(B)$. Since $T^is\in A$ exactly if $i\in S$, we have $\mu(A)=\overline d(S)$.
 
@@ -48,7 +48,9 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $X=\{0,1\}^{\mathbb N}$, let $T(x_0,x_1,\ldots)=(x_1,x_2,\ldots)$, and let $A=\{x:x_0=1\}$.
+  output: The shift on the sequences of zeros and ones has an invariant measure for which the size of each set that
+    is open and closed is a limit of frequencies along the sequence of $S$, and the set of the sequences that begin
+    with $1$ has the size $\overline d(S)$.
   title: The system and its measure
 - id: s2
   output: Part (a) holds.

@@ -140,20 +140,37 @@ lemma abstract (pa : ∀ E, IsAxiom E → T E) {P : Fm Empty 0 → Fm Empty 0} (
 
 /-! ### The other sentence that expresses consistency -/
 
-/-- `□'A`: there is a proof `p` of `A` such that no proof `q ≤ p` proves `0 = S0`. -/
+/-- `□'A`: there is a proof `p` of `A` such that no proof `q ≤ p` proves `0 = S0`.
+Here `q ≤ p` is written `q - p = 0`, and `sub (p, q)` is the symbol for `q - p`. -/
 def box' (t : Sym 1) (A : Fm Empty 0) : Fm Empty 0 :=
   .ex (.and (.eq (a1 (th t) (x_ 0)) (.num (numb A)))
-    (.all (.imp (.eq (a2 sub (x_ 1) (x_ 0)) .zero) (.ne (a1 (th t) (x_ 1)) (.num (numb bot))))))
+    (.all (.imp (.eq (a2 sub (x_ 0) (x_ 1)) .zero) (.ne (a1 (th t) (x_ 1)) (.num (numb bot))))))
 
 lemma holds_box' (A : Fm Empty 0) : I.Holds (box' t A) ↔ ∃ p, I.fn (th t) ![p] = I.num (numb A) ∧
-    ∀ q, I.fn sub ![q, p] = I.z → I.fn (th t) ![q] ≠ I.num (numb bot) := by
+    ∀ q, I.fn sub ![p, q] = I.z → I.fn (th t) ![q] ≠ I.num (numb bot) := by
   simp only [Interp.Holds, box', Interp.Sat, tm_a1, tm_num, I.sat_imp, tm_a2, tm_z]
   exact Iff.rfl
+
+/-- The condition on `q` in `□'` says `q ≤ p`. -/
+lemma guard_iff (p q : ℕ) : sub.ev ![p, q] = 0 ↔ q ≤ p := by
+  rw [Recognise.ev_sub]; exact Nat.sub_eq_zero_iff_le
+
+example : sub.ev ![2, 1] = 0 := (guard_iff 2 1).2 (by decide)
+example : sub.ev ![1, 2] ≠ 0 := fun h => absurd ((guard_iff 1 2).1 h) (by decide)
+
+/-- The meaning of `□'A` in the standard numbers: there is `p` with `th(p) = ⌜A⌝` such that
+`th(q) ≠ ⌜0 = S0⌝` for all `q ≤ p`. -/
+theorem standard_box' (A : Fm Empty 0) : N.Holds (box' t A) ↔
+    ∃ p, (th t).ev ![p] = numb A ∧ ∀ q ≤ p, (th t).ev ![q] ≠ numb bot := by
+  rw [holds_box', N_num, N_num]
+  exact exists_congr fun p => and_congr_right fun _ => forall_congr' fun q =>
+    imp_congr_left (guard_iff p q)
 
 /-- `logic.diagonal.second-incompleteness.proof`: let `T` contain the axioms of `PA`, and let the
 primitive recursive function `t` decide from the number of a sentence whether it belongs to `T`.
 Then `th` enumerates exactly the numbers of the provable sentences, (a), (b) and (c) hold, and the
-remark on the sentence `□'` holds. -/
+remark on the sentence `□'` holds. For the meaning of `□'` in the standard numbers see
+`standard_box'`. -/
 theorem secondIncompleteness (hT : Theory T t) :
     ((∀ p, ∃ A, Proves T A ∧ (th t).ev ![p] = numb A) ∧
       ∀ A, Proves T A ↔ ∃ p, (th t).ev ![p] = numb A) ∧
@@ -191,7 +208,7 @@ theorem secondIncompleteness (hT : Theory T t) :
     · rw [N_num] at hq; exact hq
     · have := h.1; rw [N_num] at this; exact this
   · refine (abstract hT.pa (.ex (.and (.eq (a1 (th t) (x_ 1)) (x_ 0)) (.all (.imp
-      (.eq (a2 sub (x_ 2) (x_ 1)) .zero) (.ne (a1 (th t) (x_ 2)) (.num (numb bot)))))))
+      (.eq (a2 sub (x_ 1) (x_ 2)) .zero) (.ne (a1 (th t) (x_ 2)) (.num (numb bot)))))))
       (fun I A => ?_) c').2 con (proves_of_pa hT.pa r)
     rw [holds_box', Interp.Holds, I.sat_at]
     simp only [Interp.Sat, tm_a1, tm_num, I.sat_imp, tm_a2, tm_z]; exact Iff.rfl

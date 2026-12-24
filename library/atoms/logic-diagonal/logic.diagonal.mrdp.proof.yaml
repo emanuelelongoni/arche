@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $a,b\in\mathbb N$ let $a\preceq b$ mean that each binary digit of $a$ is at most the corresponding digit of $b$. This relation is Diophantine. By [[nt.modular.lucas]] for the prime $2$ the number $\binom ba$ is congruent modulo $2$ to the product of the numbers $\binom{b_i}{a_i}$ for the binary digits. So $\binom ba$ is odd exactly if $a\preceq b$. It remains to see that $c=\binom ba$ is a Diophantine relation. Let $u=2^b+1$. In the expansion $(1+u)^b=\sum_k\binom bku^k$ all coefficients are smaller than $u$. So $c=\binom ba$ exactly if there are $v,w$ with
+  *Step 1.* The relation $a\preceq b$, which means that each binary digit of $a$ is at most the corresponding digit of $b$, is Diophantine. By [[nt.modular.lucas]] for the prime $2$ the number $\binom ba$ is congruent modulo $2$ to the product of the numbers $\binom{b_i}{a_i}$ for the binary digits. So $\binom ba$ is odd exactly if $a\preceq b$. It remains to see that $c=\binom ba$ is a Diophantine relation. Let $u=2^b+1$. In the expansion $(1+u)^b=\sum_k\binom bku^k$ all coefficients are smaller than $u$. So $c=\binom ba$ exactly if there are $v,w$ with
   $$(1+u)^b=v\,u^{a+1}+c\,u^a+w,\qquad c<u,\quad w<u^a.$$
   By [[logic.diagonal.exponential-diophantine]] this is Diophantine.
 
-  *Step 2.* Let $S$ be listable, and let a register machine with the registers $R_1,\ldots,R_k$ and the lines $1,\ldots,l$ stop for the input $x$ exactly if $x\in S$. We may assume $l\ge2$. We describe a run that stops. Suppose the machine, started with $x$, reaches the last line for the first time at time $s$. Let $r_{j,t}$ be the content of $R_j$ at time $t$, and let $l_{i,t}$ be $1$ if the machine is in line $i$ at time $t$, and $0$ otherwise, for $0\le t\le s$. Choose a power $B$ of $2$ with $B>l$ and $B>r_{j,t}$ for all $j,t$, and let
+  *Step 2.* Each run of a register machine that stops after $s$ steps gives numbers $B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ that satisfy six conditions, formed from polynomials, powers and $\preceq$. Let $S$ be listable, and let a register machine with the registers $R_1,\ldots,R_k$ and the lines $1,\ldots,l$ stop for the input $x$ exactly if $x\in S$. We may assume $l\ge2$. We describe a run that stops. Suppose the machine, started with $x$, reaches the last line for the first time at time $s$. Let $r_{j,t}$ be the content of $R_j$ at time $t$, and let $l_{i,t}$ be $1$ if the machine is in line $i$ at time $t$, and $0$ otherwise, for $0\le t\le s$. Choose a power $B$ of $2$ with $B>l$ and $B>r_{j,t}$ for all $j,t$, and let
   $$Q=2B,\quad I=\sum_{t=0}^sQ^t,\quad R_j=\sum_{t=0}^sr_{j,t}Q^t,\quad L_i=\sum_{t=0}^sl_{i,t}Q^t,\quad P_j=\sum_{t=0}^sp_{j,t}Q^t,$$
   where $p_{j,t}=1$ if $r_{j,t}>0$ and $p_{j,t}=0$ otherwise. For a line $i$ of the form $R_j-1\to a\mid b$ let $D_i=\sum_tl_{i,t}p_{j,t}Q^t$. Finally let $e_j=r_{j,s}$. Then the following conditions hold.
 
@@ -31,7 +31,7 @@ body: |-
 
   The first two are clear. As $Q$ is a power of $2$, the relation $\preceq$ can be checked for each digit in base $Q$ separately. In the third condition the digits are $r_{j,t}+B-1$, which is at least $B$ exactly if $r_{j,t}\ge1$, and is smaller than $2B$. The fourth and the fifth say in which line the machine is at time $t+1$. Here $l_{i,s}=0$ for $i<l$, so no digit is lost at the end. The sixth says how the contents change. At time $s$ nothing changes any more, which gives the term $e_jQ^{s+1}$.
 
-  *Step 3.* Conversely, let numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions. Then the machine started with $x$ stops after $s$ steps. By the first condition $I=\sum_{t\le s}Q^t$. By the second, third and fifth all numbers $R_j,L_i,P_j,T_j$ and $D_i$ have only digits at the places $0,\ldots,s$ in base $Q$. The digits $r_{j,t}$ of $R_j$ are smaller than $B$, and the digits $l_{i,t}$, $p_{j,t}$, $d_{i,t}$ of $L_i,P_j,D_i$ are $0$ or $1$. As $l<Q$, the digits of $L_1+\cdots+L_l$ are the sums of the digits. So for each $t$ exactly one $l_{i,t}$ is $1$. At $t=0$ this is $i=1$, at $t=s$ it is $i=l$, and at no other time it is $l$. Comparing digits in the third condition, where $r_{j,t}+B-1<Q$ and $Bp_{j,t}+(\text{digit of }T_j)<Q$, shows that $p_{j,t}=1$ exactly if $r_{j,t}\ge1$. By the fifth condition $d_{i,t}\le l_{i,t}$ and $d_{i,t}\le p_{j,t}$, and $l_{i,t}+p_{j,t}-d_{i,t}\le1$. So $d_{i,t}=l_{i,t}p_{j,t}$.
+  *Step 3.* Conversely, if numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions, then the machine started with $x$ stops after $s$ steps. By the first condition $I=\sum_{t\le s}Q^t$. By the second, third and fifth all numbers $R_j,L_i,P_j,T_j$ and $D_i$ have only digits at the places $0,\ldots,s$ in base $Q$. The digits $r_{j,t}$ of $R_j$ are smaller than $B$, and the digits $l_{i,t}$, $p_{j,t}$, $d_{i,t}$ of $L_i,P_j,D_i$ are $0$ or $1$. As $l<Q$, the digits of $L_1+\cdots+L_l$ are the sums of the digits. So for each $t$ exactly one $l_{i,t}$ is $1$. At $t=0$ this is $i=1$, at $t=s$ it is $i=l$, and at no other time it is $l$. Comparing digits in the third condition, where $r_{j,t}+B-1<Q$ and $Bp_{j,t}+(\text{digit of }T_j)<Q$, shows that $p_{j,t}=1$ exactly if $r_{j,t}\ge1$. By the fifth condition $d_{i,t}\le l_{i,t}$ and $d_{i,t}\le p_{j,t}$, and $l_{i,t}+p_{j,t}-d_{i,t}\le1$. So $d_{i,t}=l_{i,t}p_{j,t}$.
 
   We show by induction on $t$ that at time $t$ the machine is in the line $i$ with $l_{i,t}=1$ and has the contents $r_{j,t}$. The sixth condition gives $r_{j,0}=x_j$, since all other terms are divisible by $Q$ and both numbers are smaller than $Q$. So the claim holds for $t=0$. Let it hold for $t<s$. Conditions 4 and 5 give the line at time $t+1$: if $l_{i,t}=1$ for a line $R_j+1\to a$, then $l_{a,t+1}=1$, and for a line $R_j-1\to a\mid b$ it is $l_{a,t+1}=1$ if $r_{j,t}>0$ and $l_{b,t+1}=1$ otherwise. In the bracket of the sixth condition the digit at the place $t$ is $r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. At most one term of the two sums is not $0$, and $d_{i',t}=1$ only if $r_{j,t}\ge1$. So this number lies between $0$ and $B<Q$, and it is the digit indeed. Comparing the digits at the place $t+1\leq s$ on both sides gives $r_{j,t+1}=r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. This is the content at time $t+1$. So the machine is in the last line at time $s$.
 
@@ -75,17 +75,18 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: For $a,b\in\mathbb N$ let $a\preceq b$ mean that each binary digit of $a$ is at most the corresponding
-    digit of $b$.
+  output: The relation $a\preceq b$, which means that each binary digit of $a$ is at most the corresponding digit
+    of $b$, is Diophantine.
   title: Comparing digits
 - id: s2
-  output: Let $S$ be listable, and let a register machine with the registers $R_1,\ldots,R_k$ and the lines $1,\ldots,l$
-    stop for the input $x$ exactly if $x\in S$.
+  output: Each run of a register machine that stops after $s$ steps gives numbers $B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$
+    that satisfy six conditions, formed from polynomials, powers and $\preceq$.
   title: The numbers that describe a run
   after:
   - s1
 - id: s3
-  output: Conversely, let numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions.
+  output: Conversely, if numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions, then the machine
+    started with $x$ stops after $s$ steps.
   title: The conditions describe a run
   after:
   - s1

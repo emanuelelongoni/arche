@@ -113,7 +113,10 @@ lemma step_inv {P S : List Sign} {κ : Car prog.length k} {z}
   obtain rfl := List.map_injective_iff.mpr Sum.inl_injective h4
   exact ⟨P0, S0, l0, m0, l', κ₂, m', hr', rfl, rfl, by simp [W]⟩
 
-/-! ### Step 2: exactly one step is possible -/
+/-! ### Step 2: at most one step is possible
+
+From a word with one carriage there is at most one step. There may be none, as for the word `[q_l]`.
+Along the simulation of a line before the last a step exists. -/
 
 lemma one_way {P S : List Sign} {κ : Car prog.length k} {y z}
     (h : Step (rules k prog) (W P κ S) y) (h' : Step (rules k prog) (W P κ S) z) : y = z := by

@@ -3,11 +3,12 @@ kind: proof
 cluster: geo-lattice
 status: draft
 title: Balance the two coordinates
-gist: A good approximation is a vector that becomes short exactly at the time when its two coordinates are equal.
+gist: A vector whose two coordinates have a small product different from zero is shortest when their absolute values
+  are equal, and then it is short.
 body: |-
   *The idea*
 
-  For a vector of $\Lambda_t(x)$ the product of its two coordinates is $q(qx-p)$ at all times. While $t$ grows, the vector is first shortened and later stretched. It is shortest when both coordinates have the same absolute value, and then its length is determined by the product.
+  For a vector of $\Lambda_t(x)$ the product of its two coordinates is $q(qx-p)$ at all times. If the product is not $0$, the vector is shortest at the one real time at which both coordinates have the same absolute value, and then its length is determined by the product. Before this time it is shortened, and after it stretched. The time may be negative. If $qx=p$, the vector is shortened for ever.
 
   *The argument*
 
@@ -26,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  The fifth step shows more. If $x$ is irrational, there are arbitrarily large $t$ with $\lambda_t\ge1$. The times at which the shortest vector changes belong to the best approximations of $x$ by fractions.
+  The fifth step shows more. If $x$ is irrational, there are arbitrarily large $t$ with $\lambda_t\ge1$. The shortest vectors belong to best approximations in the following sense. If the vector for $q\ge1$ and $p$ is a shortest one at some time, then $|q'x-p'|>|qx-p|$ for all integers $p'$ and $1\le q'<q$. Otherwise the vector for $q'$ and $p'$ would be shorter. At the beginning a vector with $q=0$ may be the shortest.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true

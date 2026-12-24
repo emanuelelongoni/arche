@@ -26,13 +26,13 @@ body: |-
   $$m\,h_\mu(T)\le h_\mu(T^m)\le h(T^m)+\ln2+1\le m\,h(T)+\ln2+1.$$
   Divide by $m$ and let $m\to\infty$. If $h(T)=\infty$, nothing is to be shown.
 
-  *Step 4.* Let $\varepsilon>0$, let $E_n$ be a set of $s_n(\varepsilon)$ points any two of which are at some time $i<n$ at least $\varepsilon$ apart, let $\nu_n$ be the measure that gives each point of $E_n$ the weight $\frac1{s_n(\varepsilon)}$, and let
+  *Step 4.* Averages over the time of the measures with equal weights on largest separated sets $E_n$ converge along a sequence $n_1<n_2<\cdots$ to an invariant measure $\mu$, on every Borel set $A$ with $\mu(\partial A)=0$, and along this sequence $\frac{\ln s_n(\varepsilon)}n$ tends to its limit superior. In detail, let $\varepsilon>0$, let $E_n$ be a set of $s_n(\varepsilon)$ points any two of which are at some time $i<n$ at least $\varepsilon$ apart, let $\nu_n$ be the measure that gives each point of $E_n$ the weight $\frac1{s_n(\varepsilon)}$, and let
   $$\mu_n(A)=\frac1n\sum_{i=0}^{n-1}\nu_n(T^{-i}A).$$
   Then there are $n_1<n_2<\cdots$ and an invariant $\mu$ such that $\frac{\ln s_{n_j}(\varepsilon)}{n_j}$ tends to $\limsup_n\frac{\ln s_n(\varepsilon)}n$ and $\mu_{n_j}(A)\to\mu(A)$ for every Borel set $A$ whose boundary $\partial A$ has $\mu(\partial A)=0$. First choose a subsequence with the first property. The space $C(X)$ has a countable dense subset. So by [[ana.duality.alaoglu]] there is a further subsequence for which $\int g\,d\mu_{n_j}$ converges for all $g\in C(X)$. The limit is $\int g\,d\mu$ for a measure $\mu$. As $\left|\int g\circ T\,d\mu_n-\int g\,d\mu_n\right|\le\frac2n\|g\|$, the measure $\mu$ is invariant. For a closed set $F$ and the continuous functions $g_r(x)=\max(0,1-r\,d(x,F))$ we have
   $$\limsup_j\mu_{n_j}(F)\le\lim_j\int g_r\,d\mu_{n_j}=\int g_r\,d\mu\longrightarrow\mu(F)\qquad(r\to\infty),$$
   if $F$ is not empty. Apply this to the closure of $A$ and to the complement of its interior.
 
-  *Step 5.* Let $\xi$ be an observation with $k$ values such that every set $\xi^{-1}(s)$ has a diameter less than $\varepsilon$. Then for $1\le m\le n$
+  *Step 5.* If $\xi$ is an observation with $k$ values such that every set $\xi^{-1}(s)$ has a diameter less than $\varepsilon$, then for $1\le m\le n$
   $$\frac{\ln s_n(\varepsilon)}n\le\frac1mH_{\mu_n}(\xi_0^m)+\frac{2m\ln k}n.$$
   Two points of $E_n$ with the same name $\xi_0^n$ would be less than $\varepsilon$ apart at all times $i<n$. So $\xi_0^n$ takes different values at the points of $E_n$, and $H_{\nu_n}(\xi_0^n)=\ln s_n(\varepsilon)$. For $0\le r<m$ we cut the times $0,\ldots,n-1$ into blocks of length $m$ that begin at $r,r+m,r+2m,\ldots$, as long as they fit. Fewer than $2m$ times are left over at the two ends. The entropy of several observations is at most the sum of their entropies. So
   $$\ln s_n(\varepsilon)\le\sum_{j\ge0,\ r+jm+m\le n}H_{\nu_n}(\xi_0^m\circ T^{r+jm})+2m\ln k.$$
@@ -40,13 +40,13 @@ body: |-
   $$m\ln s_n(\varepsilon)\le\sum_{i=0}^{n-1}H_{\nu_n}(\xi_0^m\circ T^i)+2m^2\ln k.$$
   The distribution of $\xi_0^m$ under $\mu_n$ is the average of its distributions under the measures $A\mapsto\nu_n(T^{-i}A)$. The function $t\mapsto t\ln t$ is convex, so by [[ana.ineq.jensen]] the entropy of an average is at least the average of the entropies, and the sum is at most $n\,H_{\mu_n}(\xi_0^m)$. Divide by $mn$.
 
-  *Step 6.* Part (b) holds. Let $\mu$ be the measure of the fourth step. For $x\in X$ the boundaries of the balls $B(x,\rho)$ with $\frac\varepsilon4<\rho<\frac\varepsilon3$ are contained in the disjoint sets $\{y:d(x,y)=\rho\}$. Only countably many of these can have positive measure. So $X$ is covered by finitely many such balls $B_1,\ldots,B_k$ with $\mu(\partial B_i)=0$. Let $\xi(y)$ be the smallest $i$ with $y\in B_i$. The sets $\xi^{-1}(i)$ have diameters less than $\varepsilon$ and boundaries of measure $0$. A set on which $\xi_0^m$ is constant is an intersection of sets $T^{-i}(\xi^{-1}(s))$. Its boundary lies in the union of the sets $T^{-i}(\partial\,\xi^{-1}(s))$, which have measure $0$, because $\mu$ is invariant. So $H_{\mu_{n_j}}(\xi_0^m)\to H_\mu(\xi_0^m)$, and the fifth step gives
+  *Step 6.* Part (b) holds. Let $\mu$ be the measure of the fourth step. For $x\in X$ the boundaries of the balls $B(x,\rho)$ with $\frac\varepsilon4<\rho<\frac\varepsilon3$ are contained in the disjoint sets $\{y:d(x,y)=\rho\}$. Only countably many of these can have positive measure. So $X$ is covered by finitely many such balls $B_1,\ldots,B_k$ with $\mu(\partial B_i)=0$. Let $\xi(y)$ be the smallest $i$ with $y\in B_i$. The sets $\xi^{-1}(i)$ have diameters less than $\varepsilon$ and boundaries of measure $0$. The set of all points with a given value of $\xi_0^m$ is an intersection of sets $T^{-i}(\xi^{-1}(s))$. Its boundary lies in the union of the sets $T^{-i}(\partial\,\xi^{-1}(s))$, which have measure $0$, because $\mu$ is invariant. So $H_{\mu_{n_j}}(\xi_0^m)\to H_\mu(\xi_0^m)$, and the fifth step gives
   $$\limsup_{n\to\infty}\frac{\ln s_n(\varepsilon)}n\le\frac1mH_\mu(\xi_0^m)$$
   for each $m\ge1$. For $m\to\infty$ the right side tends to $h_\mu(T,\xi)\le h_\mu(T)$. This is (b). For $\varepsilon\to0$ it gives $\sup_\mu h_\mu(T)\ge h(T)$, and with (a) the two sides are equal. $\blacksquare$
 
   *Remarks*
 
-  The supremum need not be attained. If $T$ is the shift on the sequences of $k$ symbols, it is attained by the product measure with equal weights, and both sides are $\ln k$.
+  The supremum need not be attained. We only sketch an example. Let $X_n$ be the set of the sequences of zeros and ones for which there is $r$ such that all members with an index $i\equiv r$ modulo $n$ are $0$. The shift on it has the entropy $(1-\frac1n)\ln2$. Let $X$ consist of a fixed point and of copies of $X_1,X_2,\ldots$ whose diameters tend to $0$ and that converge to this point. An invariant measure is a mixture of measures on the copies and at the point. Its entropy is the corresponding average of numbers smaller than $\ln2$, and so it is smaller than $\ln2$, but the supremum is $\ln2$. If $T$ is the shift on the sequences of $k$ symbols, it is attained by the product measure with equal weights, and both sides are $\ln k$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -89,13 +89,14 @@ steps:
   - s1
   - s2
 - id: s4
-  output: Let $\varepsilon>0$, let $E_n$ be a set of $s_n(\varepsilon)$ points any two of which are at some time
-    $i<n$ at least $\varepsilon$ apart, let $\nu_n$ be the measure that gives each point of $E_n$ the weight $\frac1{s_n(\varepsilon)}$,
-    and let $\mu_n(A)=\frac1n\sum_{i=0}^{n-1}\nu_n(T^{-i}A)$.
+  output: Averages over the time of the measures with equal weights on largest separated sets $E_n$ converge along
+    a sequence $n_1<n_2<\cdots$ to an invariant measure $\mu$, on every Borel set $A$ with $\mu(\partial A)=0$,
+    and along this sequence $\frac{\ln s_n(\varepsilon)}n$ tends to its limit superior.
   title: The limit measure
 - id: s5
-  output: Let $\xi$ be an observation with $k$ values such that every set $\xi^{-1}(s)$ has a diameter less than
-    $\varepsilon$.
+  output: If $\xi$ is an observation with $k$ values such that every set $\xi^{-1}(s)$ has a diameter less than
+    $\varepsilon$, then for $1\le m\le n$ $\frac{\ln s_n(\varepsilon)}n\le\frac1mH_{\mu_n}(\xi_0^m)+\frac{2m\ln
+    k}n$.
   title: Cutting the time into blocks
 - id: s6
   output: Part (b) holds.

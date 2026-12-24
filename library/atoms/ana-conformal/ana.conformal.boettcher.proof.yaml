@@ -18,15 +18,15 @@ body: |-
   $$2^{-n-1}\log^+|f^{n+1}(z)|-2^{-n}\log^+|f^n(z)|=2^{-n-1}e(c,f^n(z)).$$
   So the sequence in (a) converges uniformly for $|c|\le A$ and $z\in\mathbb C$, its limit is continuous, and it differs from $\log^+|z|$ by at most $M\sum2^{-n-1}=M$. The equation $G(f(z))=2G(z)$ follows from the definition. If $f^n(z)$ is bounded, $G(z)=0$. If $G(z)=0$, then $G(f^n(z))=0$ for all $n$, so $\log^+|f^n(z)|\le M$.
 
-  *Step 2.* Let $A>0$ and $R=2+2A$. For $|c|\le A$ and $|z|>R$ the product
+  *Step 2.* For $A>0$, $R=2+2A$, $|c|\le A$ and $|z|>R$ there is a coordinate with $\varphi_c(f(z))=\varphi_c(z)^2$ and $\ln|\varphi_c(z)|=G_c(z)$, given by the product
   $$\varphi_c(z)=z\prod_{k=0}^\infty\Bigl(1+\frac c{f^k(z)^2}\Bigr)^{2^{-k-1}}$$
-  converges, where the powers are formed with the principal value of the logarithm. It is continuous in $(c,z)$, holomorphic in $z$ and in $c$, and we have $\varphi_c(f(z))=\varphi_c(z)^2$, $\frac{\varphi_c(z)}z\to1$ for $|z|\to\infty$, and $\ln|\varphi_c(z)|=G_c(z)$. Moreover $G_c(z)>G_c(0)$ for these $z$. For $|z|>R$ we have $|z^2+c|\ge|z|^2-A\ge2|z|-A>|z|$. So $f$ maps the set $|z|>R$ to itself, and $\left|\frac c{f^k(z)^2}\right|\le\frac A{R^2}<\frac12$. The logarithms of the factors are at most $2^{-k-1}$ in absolute value, because $|\ln(1+t)|\le2|t|$ for $|t|\le\frac12$. So the series of the logarithms converges uniformly, and by [[ana.complex.morera]] its sum is holomorphic in each variable. For $|z|\to\infty$ each term tends to $0$, so the sum does. The square of $\varphi_c(z)$ is
+  where the powers are formed with the principal value of the logarithm. We show that the product converges, that it is continuous in $(c,z)$, holomorphic in $z$ and in $c$, and that $\varphi_c(f(z))=\varphi_c(z)^2$, $\frac{\varphi_c(z)}z\to1$ for $|z|\to\infty$, and $\ln|\varphi_c(z)|=G_c(z)$. Moreover $G_c(z)>G_c(0)$ for these $z$. For $|z|>R$ we have $|z^2+c|\ge|z|^2-A\ge2|z|-A>|z|$. So $f$ maps the set $|z|>R$ to itself, and $\left|\frac c{f^k(z)^2}\right|\le\frac A{R^2}<\frac12$. The logarithms of the factors are at most $2^{-k-1}$ in absolute value, because $|\ln(1+t)|\le2|t|$ for $|t|\le\frac12$. So the series of the logarithms converges uniformly, and by [[ana.complex.morera]] its sum is holomorphic in each variable. For $|z|\to\infty$ each term tends to $0$, so the sum does. The square of $\varphi_c(z)$ is
   $$z^2\Bigl(1+\frac c{z^2}\Bigr)\prod_{k=1}^\infty\Bigl(1+\frac c{f^k(z)^2}\Bigr)^{2^{-k}}=f(z)\prod_{k=0}^\infty\Bigl(1+\frac c{f^k(f(z))^2}\Bigr)^{2^{-k-1}}=\varphi_c(f(z)).$$
   The absolute value of the product of the first $n$ factors with $z$ is $|f^n(z)|^{2^{-n}}$, because $|1+c/f^k(z)^2|=|f^{k+1}(z)|/|f^k(z)|^2$. Since $|f^n(z)|>1$, this gives $\ln|\varphi_c(z)|=G_c(z)$. The sum of the logarithms of the factors is at most $2\frac A{R^2}\le\frac18$ in absolute value, so $G_c(z)\ge\ln R-\frac18$. On the other hand $|z^2+c|+1+A\le(|z|+1+A)^2$ for every $z$, so $G_c(z)\le\ln(|z|+1+A)$, and $G_c(0)\le\ln(1+A)=\ln R-\ln2$.
 
-  *Step 3.* Fix $c$, take $A\ge|c|$ and $R$ from the second step, and let $\ln r>\ln R+M$. Then $\varphi=\varphi_c$ is a bijection from $V_r=\{z:G(z)>\ln r\}$ to $\{|w|>r\}$ with a holomorphic inverse. If $G(z)>\ln r$, then $\log^+|z|>\ln R$ by the first step, so $V_r$ lies in the set $|z|>R$. Let $W=\{u:u=0\text{ or }\frac1u\in V_r\}$ and $\Psi(u)=\frac1{\varphi(1/u)}$, $\Psi(0)=0$. The set $W$ is open, because $V_r$ is open and contains all $z$ with large $|z|$. For $u\to0$ we have $\frac{\Psi(u)}u\to1$. So $\Psi$ is holomorphic at $0$ too, by [[ana.complex.removable]], and it has there a zero of order $1$. It has no other one. For $0<s<\frac1r$ the set $\{u\in W:|\Psi(u)|\le s\}$ consists of $0$ and the $u$ with $G(\frac1u)\ge\ln\frac1s$. It is closed in $\mathbb C$, because $G$ is continuous and a point $u\ne0$ in its closure has the same property. It is bounded, because $V_r$ has a positive distance from $0$. So it is compact. By [[ana.conformal.proper]] $\Psi$ is a bijection from $W$ to the disc of radius $\frac1r$.
+  *Step 3.* For fixed $c$, $A\ge|c|$, $R$ from the second step and $\ln r>\ln R+M$ the function $\varphi=\varphi_c$ is a bijection from $V_r=\{z:G(z)>\ln r\}$ to $\{|w|>r\}$ with a holomorphic inverse. If $G(z)>\ln r$, then $\log^+|z|>\ln R$ by the first step, so $V_r$ lies in the set $|z|>R$. Let $W=\{u:u=0\text{ or }\frac1u\in V_r\}$ and $\Psi(u)=\frac1{\varphi(1/u)}$, $\Psi(0)=0$. The set $W$ is open, because $V_r$ is open and contains all $z$ with large $|z|$. For $u\to0$ we have $\frac{\Psi(u)}u\to1$. So $\Psi$ is holomorphic at $0$ too, by [[ana.complex.removable]], and it has there a zero of order $1$. It has no other one. For $0<s<\frac1r$ the set $\{u\in W:|\Psi(u)|\le s\}$ consists of $0$ and the $u$ with $G(\frac1u)\ge\ln\frac1s$. It is closed in $\mathbb C$, because $G$ is continuous and a point $u\ne0$ in its closure has the same property. It is bounded, because $V_r$ has a positive distance from $0$. So it is compact. By [[ana.conformal.proper]] $\Psi$ is a bijection from $W$ to the disc of radius $\frac1r$.
 
-  *Step 4.* Let $r\ge1$ with $\ln r\ge G(c)$, and let $\varphi$ be a bijective holomorphic map from $V_r$ to $\{|w|>r\}$ with $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$. Then there is a bijective holomorphic map $\varphi_1$ from $V_{\sqrt r}$ to $\{|w|>\sqrt r\}$ with $\varphi_1(z)^2=\varphi(f(z))$, $\ln|\varphi_1|=G$ and $\frac{\varphi_1(z)}z\to1$. As $G(f(z))=2G(z)$, we have $z\in V_{\sqrt r}$ exactly if $f(z)\in V_r$. The point $c$ is not in $V_r$. So $q(w)=\frac{\varphi(\zeta)}{\zeta-c}$ with $\zeta=\varphi^{-1}(\frac1w)$ is holomorphic without zeros for $0<|w|<\frac1r$, and $q(w)\to1$ for $w\to0$. By [[ana.complex.removable]] it extends to the disc with $q(0)=1$. By [[ana.conformal.star]] it is the square of a holomorphic function, and we choose the sign such that this function is $1$ at $0$. In terms of $\zeta$ this gives a holomorphic $s$ on $V_r$ with $s(\zeta)^2=\frac{\varphi(\zeta)}{\zeta-c}$ and $s(\zeta)\to1$ for $|\zeta|\to\infty$. Let
+  *Step 4.* If $r\ge1$, $\ln r\ge G(c)$, and $\varphi$ is a bijective holomorphic map from $V_r$ to $\{|w|>r\}$ with $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$, then there is a bijective holomorphic map $\varphi_1$ from $V_{\sqrt r}$ to $\{|w|>\sqrt r\}$ with $\varphi_1(z)^2=\varphi(f(z))$, $\ln|\varphi_1|=G$ and $\frac{\varphi_1(z)}z\to1$. As $G(f(z))=2G(z)$, we have $z\in V_{\sqrt r}$ exactly if $f(z)\in V_r$. The point $c$ is not in $V_r$. So $q(w)=\frac{\varphi(\zeta)}{\zeta-c}$ with $\zeta=\varphi^{-1}(\frac1w)$ is holomorphic without zeros for $0<|w|<\frac1r$, and $q(w)\to1$ for $w\to0$. By [[ana.complex.removable]] it extends to the disc with $q(0)=1$. By [[ana.conformal.star]] it is the square of a holomorphic function, and we choose the sign such that this function is $1$ at $0$. In terms of $\zeta$ this gives a holomorphic $s$ on $V_r$ with $s(\zeta)^2=\frac{\varphi(\zeta)}{\zeta-c}$ and $s(\zeta)\to1$ for $|\zeta|\to\infty$. Let
   $$\varphi_1(z)=z\,s(z^2+c)\qquad\text{for }z\in V_{\sqrt r}.$$
   Then $\varphi_1(z)^2=z^2\,\frac{\varphi(f(z))}{z^2}=\varphi(f(z))$, where $z\ne0$, because $f(0)=c\notin V_r$. So $\ln|\varphi_1(z)|=\frac12G(f(z))=G(z)$, and $\frac{\varphi_1(z)}z\to1$. We have $\varphi_1(-z)=-\varphi_1(z)$.
 
@@ -74,19 +74,23 @@ steps:
     $z$.
   title: The rate of escape
 - id: s2
-  output: Let $A>0$ and $R=2+2A$.
+  output: For $A>0$, $R=2+2A$, $|c|\le A$ and $|z|>R$ there is a coordinate with $\varphi_c(f(z))=\varphi_c(z)^2$
+    and $\ln|\varphi_c(z)|=G_c(z)$, given by the product $\varphi_c(z)=z\prod_{k=0}^\infty\Bigl(1+\frac c{f^k(z)^2}\Bigr)^{2^{-k-1}}$.
   title: The coordinate near infinity
   after:
   - s1
 - id: s3
-  output: Fix $c$, take $A\ge|c|$ and $R$ from the second step, and let $\ln r>\ln R+M$.
+  output: For fixed $c$, $A\ge|c|$, $R$ from the second step and $\ln r>\ln R+M$ the function $\varphi=\varphi_c$
+    is a bijection from $V_r=\{z:G(z)>\ln r\}$ to $\{|w|>r\}$ with a holomorphic inverse.
   title: It is a bijection near infinity
   after:
   - s1
   - s2
 - id: s4
-  output: Let $r\ge1$ with $\ln r\ge G(c)$, and let $\varphi$ be a bijective holomorphic map from $V_r$ to $\{|w|>r\}$
-    with $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$.
+  output: If $r\ge1$, $\ln r\ge G(c)$, and $\varphi$ is a bijective holomorphic map from $V_r$ to $\{|w|>r\}$ with
+    $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$, then there is a bijective holomorphic map
+    $\varphi_1$ from $V_{\sqrt r}$ to $\{|w|>\sqrt r\}$ with $\varphi_1(z)^2=\varphi(f(z))$, $\ln|\varphi_1|=G$
+    and $\frac{\varphi_1(z)}z\to1$.
   title: One step back
   after:
   - s3

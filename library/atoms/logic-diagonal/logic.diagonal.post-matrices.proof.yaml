@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a word $u=a_1\cdots a_r$ over $\{1,2\}$ let $|u|=r$ and $\sigma(u)=\sum_{i=1}^ra_i3^{r-i}$, with $\sigma=0$ for the empty word. Then $\sigma(uu')=\sigma(u)3^{|u'|}+\sigma(u')$, and different words have different numbers. The formula is clear. The number $\sigma(u)$ has the digits $a_1,\ldots,a_r$ in base $3$, and none of them is $0$. So it determines the word.
+  *Step 1.* For words over $\{1,2\}$ let $|a_1\cdots a_r|=r$ and $\sigma(a_1\cdots a_r)=\sum_{i=1}^ra_i3^{r-i}$, with $\sigma=0$ for the empty word; then $\sigma(uu')=\sigma(u)3^{|u'|}+\sigma(u')$, and different words have different numbers. The formula is clear. Let $u=a_1\cdots a_r$. The number $\sigma(u)$ has the digits $a_1,\ldots,a_r$ in base $3$, and none of them is $0$. So it determines the word.
 
-  *Step 2.* For words $u,v$ over $\{1,2\}$ let
+  *Step 2.* For words $u,v,u',v'$ over $\{1,2\}$ we have $M(u,v)M(u',v')=M(uu',vv')$, where
   $$M(u,v)=\begin{pmatrix}3^{|u|}&0&0\\0&3^{|v|}&0\\\sigma(u)&\sigma(v)&1\end{pmatrix}.$$
-  Then $M(u,v)M(u',v')=M(uu',vv')$. The last row of the product is $(\sigma(u)3^{|u'|}+\sigma(u'),\ \sigma(v)3^{|v'|}+\sigma(v'),\ 1)$, and the other rows are clear. Use the first step.
+  The last row of the product is $(\sigma(u)3^{|u'|}+\sigma(u'),\ \sigma(v)3^{|v'|}+\sigma(v'),\ 1)$, and the other rows are clear. Use the first step.
 
   *Step 3.* The theorem holds. Let a correspondence problem over $\{0,1\}$ be given. Write $1$ and $2$ for the letters $0$ and $1$, and let $M_i=M(u_i,v_i)$. By the second step $M_{i_1}\cdots M_{i_m}=M(u_{i_1}\cdots u_{i_m},v_{i_1}\cdots v_{i_m})$. The first two entries of its last row are equal exactly if the two words are equal, by the first step. So an algorithm as described would decide all correspondence problems over $\{0,1\}$, against [[logic.diagonal.post]]. $\blacksquare$
 
@@ -41,11 +41,12 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: For a word $u=a_1\cdots a_r$ over $\{1,2\}$ let $|u|=r$ and $\sigma(u)=\sum_{i=1}^ra_i3^{r-i}$, with $\sigma=0$
-    for the empty word.
+  output: For words over $\{1,2\}$ let $|a_1\cdots a_r|=r$ and $\sigma(a_1\cdots a_r)=\sum_{i=1}^ra_i3^{r-i}$, with
+    $\sigma=0$ for the empty word; then $\sigma(uu')=\sigma(u)3^{|u'|}+\sigma(u')$, and different words have different
+    numbers.
   title: Joining words
 - id: s2
-  output: For words $u,v$ over $\{1,2\}$ let $M(u,v)=\begin{pmatrix}3^{|u|}&0&0\\0&3^{|v|}&0\\\sigma(u)&\sigma(v)&1\end{pmatrix}$.
+  output: For words $u,v,u',v'$ over $\{1,2\}$ we have $M(u,v)M(u',v')=M(uu',vv')$, where $M(u,v)=\begin{pmatrix}3^{|u|}&0&0\\0&3^{|v|}&0\\\sigma(u)&\sigma(v)&1\end{pmatrix}$.
   title: The matrices
   after:
   - s1

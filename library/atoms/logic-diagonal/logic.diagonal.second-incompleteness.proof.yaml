@@ -18,12 +18,12 @@ body: |-
   - $\langle1,p,q\rangle$ is the proof of $B$ if $\operatorname{th}(p)=\operatorname{imp}(u,v)$ and $\operatorname{th}(q)=u$, where $v$ is the number of $B$,
   - $\langle2,a,x\rangle$ is the proof of $\forall z\,A(z)\to A(\overline x)$, where $a$ is the number of $A(z)$.
 
-  The third case is only a second way to write certain logical axioms. If none of the cases applies, $\operatorname{th}(p)$ is the number of $0=0$. The number of a tree is larger than the numbers of its parts. So $\operatorname{th}$ is defined by a recursion in which the value at $p$ depends on finitely many values at smaller numbers, and such a function is primitive recursive. By the choice of the function symbols its recursion equations can be proved in $\mathrm{PA}$. In particular
+  The third case is only a second way to write certain logical axioms. If none of the cases applies, $\operatorname{th}(p)$ is the number of $0=0$. The number of a tree is larger than the numbers of its parts. So $\operatorname{th}$ is defined by a recursion in which the value at $p$ depends on finitely many values at smaller numbers, and such a function is primitive recursive. To see that its recursion equations can be proved in $\mathrm{PA}$, compute by an ordinary primitive recursion the table of the values $\operatorname{th}(0),\ldots,\operatorname{th}(p)$, written as one number. $\mathrm{PA}$ proves by induction on $p$ that the member of this table with the index $q\le p$ is $\operatorname{th}(q)$, because a longer table continues the shorter ones. In particular
   $$\mathrm{PA}\vdash\operatorname{th}(p)=\operatorname{imp}(u,v)\land\operatorname{th}(q)=u\to\operatorname{th}(\langle1,p,q\rangle)=v.$$
 
   *Step 2.* The first two conditions hold, and also with free variables: if $\operatorname{Pr}(u)$ is the formula $\exists p\ \operatorname{th}(p)=u$, then $\mathrm{PA}\vdash\operatorname{Pr}(\operatorname{imp}(u,v))\land\operatorname{Pr}(u)\to\operatorname{Pr}(v)$. If $T\vdash A$, there is a proof with a number $p$, and the equation $\operatorname{th}(\overline p)=\ulcorner A\urcorner$ is true. By [[logic.diagonal.fixed-point]] it is provable in $\mathrm{PA}$, and so is $\Box A$. The second claim follows from the formula at the end of the first step. For the numbers of $A$ and $B$ it is the second condition.
 
-  *Step 3.* For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$, whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals are inserted one after another. $\mathrm{PA}$ proves by induction on the formula that inserting the numeral of $x$ in the number of a formula gives the number of a formula with one free variable less, so that the next insertion makes sense. For each function symbol $f$ we have
+  *Step 3.* $\mathrm{PA}$ proves for each function symbol $f$ and all $x$ that the equation $f(\overline x)=\overline y$ with $y=f(x)$ is provable from $T$. For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$, whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals are inserted one after another. $\mathrm{PA}$ proves by induction on the formula that inserting the numeral of $x$ in the number of a formula gives the number of a formula with one free variable less, so that the next insertion makes sense. In the same way it proves that inserting a numeral in the number of $\forall z\,\forall x\,A(z,x)$ without the first sign gives again the number of a sentence that begins with $\forall$, so that the third kind of proof can be used repeatedly. For each function symbol $f$ we have
   $$\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner f(\dot x)=\dot y\urcorner)\quad\text{for }y=f(x),$$
   where $x$ may stand for several variables. We first note: if $T\vdash\forall z\,A(z)$, then $\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner A(\dot x)\urcorner)$. This follows from the second step and the proof $\langle2,a,x\rangle$. Now we use induction on the way in which $f$ is built. The numeral of $Sx$ arises by writing $S$ before the numeral of $x$. So for $f=S$ the sentence in question is $S\overline x=S\overline x$, and it is an instance of the provable formula $\forall z\,Sz=Sz$. For the constant $0$ and the projections the defining equation is an axiom of $T$, and the first remark applies. Let $f(x)=g(h(x))$. By assumption $\mathrm{PA}$ proves $\operatorname{Pr}(\ulcorner h(\dot x)=\dot u\urcorner)$ for $u=h(x)$ and $\operatorname{Pr}(\ulcorner g(\dot u)=\dot y\urcorner)$ for $y=g(u)$. The formula $h(x)=u\land g(u)=y\to f(x)=y$ is provable in $T$ with $\forall$ in front. By the first remark and the second step the claim for $f$ follows. For several inner functions the reasoning is the same.
 
@@ -35,7 +35,7 @@ body: |-
 
   *Remarks*
 
-  The usual condition is only that the set of the axioms can be listed by a program. This is no real difference: if a program lists $A_0,A_1,\ldots$, one can replace $A_i$ by a longer sentence with the same meaning that contains a record of the computation, for example $A_i\land(\overline k=\overline k)$, where $k$ describes the computation. The new set of axioms is primitive recursive.
+  The usual condition is only that the set of the axioms can be listed by a program. This is no real difference: if a program lists $A_0,A_1,\ldots$, one can replace $A_i$ by a longer sentence with the same meaning that contains a record of the computation, for example $A_i\land(\overline k=\overline k)$, where $k$ describes the computation. The set that consists of the axioms of $\mathrm{PA}$ and of these longer sentences is primitive recursive, contains the axioms of $\mathrm{PA}$, and proves the same sentences if the listed ones include or prove these axioms.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -67,9 +67,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$,
-    whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals
-    are inserted one after another.
+  output: $\mathrm{PA}$ proves for each function symbol $f$ and all $x$ that the equation $f(\overline x)=\overline
+    y$ with $y=f(x)$ is provable from $T$.
   title: Provable computations
   after:
   - s1

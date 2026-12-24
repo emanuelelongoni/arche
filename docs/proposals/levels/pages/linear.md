@@ -94,17 +94,83 @@ Whether a system of linear equations over a field has a solution, and what all s
 2. **How does rank behave under sums and products?** 3 atoms.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [What does equal dimension buy?](#dimension)
 3. **How is rank seen without choosing?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
 
 <a id="determinant"></a>
 
 ### What does a determinant measure?
 
-1. **Why is there only one alternating volume?** 9 atoms.
-2. **How is a determinant computed cleverly?** 6 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
-3. **What if all the signs are plus?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does Shannon promise?](probability.md#noisy) · [How are two tilings joined?](combinatorics.md#tilings)
+By how much a linear map multiplies volume, with a sign. In a space of dimension $n$ a volume gives a number to every $n$ vectors, is linear in each and is zero when two agree. All volumes are multiples of one. So a map from the space to itself changes all of them by the same factor, whatever basis is used, and this factor is its determinant. None of this divides, so it holds over every commutative ring. There one sees apart what a field confuses: a determinant that is not zero, one that kills nothing, and one that can be inverted.
+
+*What belongs here.* A reading belongs if it treats the determinant as an alternating function or as a factor of volume, or computes it by these rules. Exterior powers, which hold the volumes of smaller lists of vectors, belong with grassmann. The measure of sets in real space belongs with measure, and the roots of $\det(t-A)$ with invariant.
+
+1. **Why must an area have a sign?** 2 atoms.
+   - *Answer:* Because areas over a common side are to be added. Then a side and its opposite must enclose areas that cancel. Two rules, that stretching a side stretches the area and that sliding a side along the other changes nothing, already force the area to be additive and fix it up to one factor. The same two rules work for $n$ vectors in $n$ dimensions.
+   - *Opening:* On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. If areas add up as the sides do, one of the squares has the area $-1$.
+   - *Afterwards the reader can* turn a parallelogram into a rectangle by slides and read off its area, with the sign
+   - *Afterwards the reader can* derive from stretching and sliding that exchanging two sides changes the sign
+   - *Afterwards the reader can* explain why a volume is defined by the value zero for equal vectors and not by the change of sign
+   - *Afterwards the reader can* decide whether a given function of $n$ vectors is a volume
+   - *Helped by* [How many solutions does a system of linear equations have?](#elimination): Slides and exchanges are the steps of elimination.
+   - *Leads to* [What does a determinant do to volume?](analysis.md#measure): There the area of a set in the plane is defined by covering it with boxes, and the theorem that a linear map multiplies it by the size of the determinant joins the two meanings.
+   - *Leads to* [Why is a subgroup of index two normal?](groups.md#index): The permutations with sign $1$ are a subgroup of index two, and such a subgroup is always normal.
+   - *For the writer:* The picture is a parallelogram that slides into a rectangle in two steps, beside two squares on either side of one line. Begin with two vectors and prove everything for two before the general list. The page uses that a vector space of dimension $n$ has a basis and that independent lists stay independent under slides (lane l1 shows both). It states the determinant for two vectors only, as $ad-bc$, and leaves the sum over permutations to the next page. The proof of the theorem on shears compares two functions that obey the same rules, which spares all bookkeeping of signs. Problem: which functions obey sliding, and $D(\ldots,cv_i,\ldots)=|c|D(\ldots,v_i,\ldots)$ in the real plane?
+2. **Why is there only one alternating volume?** 2 atoms.
+   - *Answer:* Expand all vectors in a basis. Every term in which a basis vector is repeated is zero, and the others differ from each other by exchanges. So the value at one basis decides all values, and the sum over permutations is what remains of the expansion. A list of more than $n$ vectors leaves no term at all, and therefore two bases have the same size, over any commutative ring in which $1\ne0$.
+   - *Opening:* Multiply out a volume of three vectors in space, each a combination of three basis vectors. There are 27 terms. Which of them can be different from zero?
+   - *Afterwards the reader can* find the formula with the sum over permutations by expanding, instead of remembering it
+   - *Afterwards the reader can* prove that two functions of matrices are equal by checking that both are volumes and agree at one basis
+   - *Afterwards the reader can* prove without dividing that a surjective linear map cannot raise the number of basis vectors
+   - *Needs* [Why must an area have a sign?](#determinant): What a volume is, and that exchanging two vectors changes the sign.
+   - *Needs* [What is the sign?](groups.md#cycles): Every permutation has one sign, however it is written as exchanges.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Again something is described by a property that leaves one choice free, here a factor and there an isomorphism.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): A unit of volume is chosen as an origin is chosen. The quotient of two volumes needs no choice.
+   - *For the writer:* The picture shows the 27 terms as cells of a cube, with the six that survive. That the sum over permutations is itself alternating is step 2 of the proof and must not be skipped, since otherwise there might be no volume except zero. The page meets a module with a basis for the first time. Say in one sentence that it is a vector space whose numbers come from a ring, and that lane w6 treats it. Problem x.lin.volume.neighbours suits the end of the next page or of this one.
+3. **What does a linear map do to every volume?** 4 atoms.
+   - *Answer:* It multiplies all of them by one number, the determinant of the map. The number can be computed in any basis, because its description mentions none. Two maps in a row multiply their numbers. If the map is applied to one vector at a time and the results are added, the factor is the trace. A map between two different spaces has a determinant only after a unit of volume was chosen in each.
+   - *Opening:* Multiplying by $3+\sqrt2$ is a linear map of the numbers $a+b\sqrt2$ with rational $a$ and $b$. In the basis $1,\sqrt2$ and in the basis $1,1+\sqrt2$ it has different matrices. Both have the determinant 7.
+   - *Afterwards the reader can* find the determinant and the trace of a map that is given without a matrix
+   - *Afterwards the reader can* prove that determinant and trace do not depend on the basis, without a formula for a change of basis
+   - *Afterwards the reader can* prove that determinants are multiplied, by looking at volumes
+   - *Afterwards the reader can* decide with a volume whether vectors form a basis, and whether two real bases have the same orientation
+   - *Needs* [Why is there only one alternating volume?](#determinant): All volumes are multiples of one.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Torsors. The volumes that see every basis are one.
+   - *Leads to* [How is a linear law of change solved?](#exponential): A theorem joins the two numbers. When a linear law moves space, the trace is the rate at which volume grows and the determinant is the factor reached.
+   - *Leads to* [How many ideals have a given norm?](numbers.md#zeta-fields): The determinant of multiplication by a number is its norm, and its size counts remainders.
+   - *Leads to* [What does a determinant do to volume?](analysis.md#measure): The factor for sets of real space is the absolute value.
+   - *For the writer:* The picture shows one map acting on three different parallelograms, each with its area before and after. Torsors are met here: volumes that are not zero have quotients and no preferred member. The invertibility part of lin.volume.units uses the adjugate matrix of the next page. Prove part (a) here for a field, where a dependent list has volume zero and an independent one does not by the first page, and complete it there. Problem x.lin.volume.neighbours belongs here.
+4. **What does a determinant say where one cannot divide?** 4 atoms.
+   - *Answer:* Replacing one column by the right side of a system multiplies the unknown by the determinant. No division is needed until the last step. So a square matrix over a commutative ring can be inverted exactly when its determinant can, and it loses a column that is not zero exactly when its determinant is killed by something that is not zero. Over a field the two conditions agree. Over the integers they do not.
+   - *Opening:* The matrix with the rows $(3,1)$ and $(1,2)$ has the determinant 5. Over the rational numbers it can be inverted. Over the integers it reaches one column in five. Modulo 5 it sends $(1,2)$ to zero, and modulo 7 it can be inverted again.
+   - *Afterwards the reader can* solve a system by Cramer's rule and say over which rings the answer makes sense
+   - *Afterwards the reader can* invert a matrix modulo $m$, or find a column that is sent to zero
+   - *Afterwards the reader can* prove that a surjective map of $R^n$ to itself is injective, and give an injective one that is not surjective
+   - *Needs* [Why is there only one alternating volume?](#determinant): Linearity in one column, and zero for two equal columns.
+   - *Needs* [What does a linear map do to every volume?](#determinant): The determinant of a product.
+   - *Leads to* [How does a matrix describe an abelian group?](groups.md#fg-abelian): The size of the determinant counts the columns that an integer matrix misses, up to those that it reaches.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The adjugate of $t-A$ proves that a matrix satisfies its own polynomial.
+   - *For the writer:* The picture is the grid of integer points with the points that are reached. The proof of lin.volume.kernel is the longest of the inquiry. Do it first for size two, where the row $(a,b)$ gives the column $(-b,a)$. Commutativity is used throughout. Say so, and do not claim anything about other rings.
+5. **How is a determinant computed cleverly?** 7 atoms.
+   - *Answer:* Hardly ever from the sum over permutations, which has $n!$ terms. Slides bring a matrix to triangular form, where the product of the diagonal is the answer. Blocks of zeros split the determinant. And if both sides of a supposed formula are volumes, or polynomials with the same zeros, it is enough to compare one value.
+   - *Opening:* A matrix of size 20 has more than two million million million permutations. A computer that adds a thousand million terms in a second would need about 77 years. Elimination needs less than three thousand multiplications and divisions.
+   - *Afterwards the reader can* compute a determinant by slides, and count the exchanges
+   - *Afterwards the reader can* split a determinant along a block of zeros
+   - *Afterwards the reader can* use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ is known by $n$ values
+   - *Afterwards the reader can* pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+   - *Needs* [What does a linear map do to every volume?](#determinant): Products, and comparing two volumes at one basis.
+   - *Needs* [What does a determinant say where one cannot divide?](#determinant): The adjugate matrix, for changing one column.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
+   - *Leads to* [How do the factors of a polynomial split a space?](#canonical): A block of zeros is an invariant subspace seen in a matrix.
+   - *For the writer:* The picture shows a block matrix with its zero corner and the permutations that avoid it. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more.
+6. **What if all the signs are plus?** *(tangent)* 3 atoms.
+   - *Answer:* The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it has none of the properties that made the determinant easy: it is not multiplied when matrices are, and slides change it. In some patterns the signs of a determinant can be chosen so that it counts all the same.
+   - *Opening:* Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
+   - *Afterwards the reader can* count perfect matchings of a small bipartite graph with a permanent
+   - *Afterwards the reader can* say which step of the proofs about determinants fails when the signs are gone
+   - *Needs* [Why is there only one alternating volume?](#determinant): The sum over permutations.
+   - *Helped by* [What does a linear map do to every volume?](#determinant): The rule for products, which fails here.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count of parts of a graph, where the signs do help.
+   - *For the writer:* The page tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.
 
 ## One operator
 
@@ -116,9 +182,9 @@ What an operator keeps, and the few numbers that name it.
 
 1. **What does an eigenvalue depend on?** 7 atoms.
 2. **When is there a basis of eigenvectors?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant)
 3. **Which triangles can be reached?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant)
 
 <a id="annihilate"></a>
 
@@ -170,7 +236,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 1. **How is the shadow of a vector computed?** 7 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
 2. **What does Gram and Schmidt's procedure give?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 3. **Which solution is best when none exists?** 2 atoms.
    - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [Which axes does a map prefer?](#svd)
 
@@ -202,7 +268,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
 3. **Where must the eigenvalues lie?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [When does a chain settle?](#positive-matrices)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [When does a chain settle?](#positive-matrices)
 
 ## Forms
 

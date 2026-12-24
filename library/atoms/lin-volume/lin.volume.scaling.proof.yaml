@@ -68,6 +68,8 @@ hypotheses:
 - hypothesis: $V$ has a basis of $n$ elements.
   used_in:
   - s1
+  - s3
+  - s4
 - hypothesis: $R$ is commutative.
   used_in:
   - s1
@@ -76,3 +78,10 @@ hypotheses:
   used_in:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Scaling.lean
+  declaration: Arche.Lessons.First.L2Volume.Scaling.scaling
+  scope: Existence and uniqueness of the factor, its equality with the determinant of the matrix in every basis
+    indexed by Fin n, and the rules for products and the identity, both for the factors and for the matrices. The
+    proof writes every volume as f(b) times the volume with value 1 at b, by the certificate of lin.exterior.characterised;
+    LinearMap.det is not used, and the ring may be zero.

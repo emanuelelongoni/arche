@@ -1,0 +1,184 @@
+title: Volume
+question: What does a determinant measure?
+answer: >-
+  By how much a linear map multiplies volume, with a sign. In a space of dimension $n$ a volume gives a number to every $n$ vectors, is linear in each and
+  is zero when two agree. All volumes are multiples of one. So a map from the space to itself changes all of them by the same factor, whatever basis is used,
+  and this factor is its determinant. None of this divides, so it holds over every commutative ring. There one sees apart what a field confuses: a determinant that is not zero, one that
+  kills nothing, and one that can be inverted.
+belongs: >-
+  A reading belongs if it treats the determinant as an alternating function or as a factor of volume, or computes it by these rules. Exterior powers, which hold the volumes of smaller lists of vectors, belong
+  with grassmann. The measure of sets in real space belongs with measure, and the roots of $\det(t-A)$ with invariant.
+readings:
+  - id: why-has-area-sign
+    question: Why must an area have a sign?
+    role: spine
+    answer: >-
+      Because areas over a common side are to be added. Then a side and its opposite must enclose areas that cancel. Two rules, that stretching a side stretches the area and that sliding a side
+      along the other changes nothing, already force the area to be additive and fix it up to one factor. The same two rules work for $n$ vectors in $n$ dimensions.
+    opening: >-
+      On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. If areas add up as the sides do, one of the squares has the area $-1$.
+    able:
+      - turn a parallelogram into a rectangle by slides and read off its area, with the sign
+      - derive from stretching and sliding that exchanging two sides changes the sign
+      - explain why a volume is defined by the value zero for equal vectors and not by the change of sign
+      - decide whether a given function of $n$ vectors is a volume
+    helps:
+      elimination/how-many-solutions: Slides and exchanges are the steps of elimination.
+    atoms: [lin.volume.shears, lin.volume.exchange]
+    shows:
+      terms: [lin.volume.volume]
+      proofs: [lin.volume.shears.proof, lin.volume.exchange.proof]
+      examples: [lin.volume.eg-parallelogram, lin.volume.false-unsigned.witness, lin.volume.false-exchange.witness]
+      refutes: [lin.volume.false-unsigned, lin.volume.false-exchange]
+    leads:
+      measure/what-determinant-volume: There the area of a set in the plane is defined by covering it with boxes, and the theorem that a linear map multiplies it by the size of the determinant joins the two meanings.
+      index/index-two: The permutations with sign $1$ are a subgroup of index two, and such a subgroup is always normal.
+    note: >-
+      The picture is a parallelogram that slides into a rectangle in two steps, beside two squares on either side of one line. Begin with two vectors and prove everything for two before the general list. The page uses that a vector space of
+      dimension $n$ has a basis and that independent lists stay independent under slides (lane l1 shows both). It states the determinant for two vectors only, as $ad-bc$, and leaves the sum over permutations to the next page.
+      The proof of the theorem on shears compares two functions that obey the same rules, which spares all bookkeeping of signs. Problem: which functions obey sliding, and $D(\ldots,cv_i,\ldots)=|c|D(\ldots,v_i,\ldots)$ in the real plane?
+
+  - id: why-there-only-one-alternating
+    question: Why is there only one alternating volume?
+    role: spine
+    answer: >-
+      Expand all vectors in a basis. Every term in which a basis vector is repeated is zero, and the others differ from each other by exchanges. So the value at one basis decides all values, and the sum over permutations is what remains of the expansion.
+      A list of more than $n$ vectors leaves no term at all, and therefore two bases have the same size, over any commutative ring in which $1\ne0$.
+    opening: >-
+      Multiply out a volume of three vectors in space, each a combination of three basis vectors. There are 27 terms. Which of them can be different from zero?
+    able:
+      - find the formula with the sum over permutations by expanding, instead of remembering it
+      - prove that two functions of matrices are equal by checking that both are volumes and agree at one basis
+      - prove without dividing that a surjective linear map cannot raise the number of basis vectors
+    needs:
+      determinant/why-has-area-sign: What a volume is, and that exchanging two vectors changes the sign.
+      cycles/what-sign: Every permutation has one sign, however it is written as exchanges.
+    atoms: [lin.exterior.characterised, lin.volume.size]
+    shows:
+      terms: [lin.exterior.determinant]
+      proofs: [lin.exterior.characterised.proof, lin.volume.size.proof]
+    leaves:
+      lin.pivot.alternating: The same for equal rows over a field, contained in the definition.
+      lin.pivot.linear: The same for rows over a field.
+      lin.pivot.scale: One half of linearity in a row.
+      lin.pivot.exchange: Exchanging rows, shown for any alternating function on the page before.
+      lin.pivot.two: Where $-1=1$ an exchange changes nothing. A line in the text beside the refuted claim of the page before.
+    leads:
+      uniqueness/product-by-its-arrows: Again something is described by a property that leaves one choice free, here a factor and there an isomorphism.
+      affine/averages-need-no-origin: A unit of volume is chosen as an origin is chosen. The quotient of two volumes needs no choice.
+    note: >-
+      The picture shows the 27 terms as cells of a cube, with the six that survive. That the sum over permutations is itself alternating is step 2 of the proof and must not be skipped, since otherwise there might be no volume except zero.
+      The page meets a module with a basis for the first time. Say in one sentence that it is a vector space whose numbers come from a ring, and that lane w6 treats it. Problem x.lin.volume.neighbours suits the end of the next page or of this one.
+
+  - id: what-map-do-to-volume
+    question: What does a linear map do to every volume?
+    role: spine
+    answer: >-
+      It multiplies all of them by one number, the determinant of the map. The number can be computed in any basis, because its description mentions none. Two maps in a row multiply their numbers. If the map is applied to one vector at a time and the results are added, the factor
+      is the trace. A map between two different spaces has a determinant only after a unit of volume was chosen in each.
+    opening: >-
+      Multiplying by $3+\sqrt2$ is a linear map of the numbers $a+b\sqrt2$ with rational $a$ and $b$. In the basis $1,\sqrt2$ and in the basis $1,1+\sqrt2$ it has different matrices. Both have the determinant 7.
+    able:
+      - find the determinant and the trace of a map that is given without a matrix
+      - prove that determinant and trace do not depend on the basis, without a formula for a change of basis
+      - prove that determinants are multiplied, by looking at volumes
+      - decide with a volume whether vectors form a basis, and whether two real bases have the same orientation
+    needs:
+      determinant/why-there-only-one-alternating: All volumes are multiples of one.
+    helps:
+      affine/averages-need-no-origin: Torsors. The volumes that see every basis are one.
+    atoms: [lin.volume.scaling, lin.exterior.multiplicative, lin.volume.trace, lin.volume.units]
+    shows:
+      proofs: [lin.volume.scaling.proof, lin.exterior.multiplicative.proof-by-uniqueness, lin.volume.trace.proof, lin.volume.units.proof]
+      examples: [lin.volume.eg-norm, lin.volume.false-two-spaces.witness]
+      refutes: [lin.volume.false-two-spaces]
+    leads:
+      exponential/how-linear-law-change-solved: A theorem joins the two numbers. When a linear law moves space, the trace is the rate at which volume grows and the determinant is the factor reached.
+      zeta-fields/how-many-ideals-have-given: The determinant of multiplication by a number is its norm, and its size counts remainders.
+      measure/what-determinant-volume: The factor for sets of real space is the absolute value.
+    note: >-
+      The picture shows one map acting on three different parallelograms, each with its area before and after. Torsors are met here: volumes that are not zero have quotients and no preferred member. The invertibility part of
+      lin.volume.units uses the adjugate matrix of the next page. Prove part (a) here for a field, where a dependent list has volume zero and an independent one does not by the first page, and complete it there.
+      Problem x.lin.volume.neighbours belongs here.
+
+  - id: what-without-division
+    question: What does a determinant say where one cannot divide?
+    role: spine
+    answer: >-
+      Replacing one column by the right side of a system multiplies the unknown by the determinant. No division is needed until the last step. So a square matrix over a commutative ring can be inverted exactly when its determinant can,
+      and it loses a column that is not zero exactly when its determinant is killed by something that is not zero. Over a field the two conditions agree. Over the integers they do not.
+    opening: >-
+      The matrix with the rows $(3,1)$ and $(1,2)$ has the determinant 5. Over the rational numbers it can be inverted. Over the integers it reaches one column in five. Modulo 5 it sends $(1,2)$ to zero, and modulo 7 it can be inverted again.
+    able:
+      - solve a system by Cramer's rule and say over which rings the answer makes sense
+      - invert a matrix modulo $m$, or find a column that is sent to zero
+      - prove that a surjective map of $R^n$ to itself is injective, and give an injective one that is not surjective
+    needs:
+      determinant/why-there-only-one-alternating: Linearity in one column, and zero for two equal columns.
+      determinant/what-map-do-to-volume: The determinant of a product.
+    atoms: [lin.exterior.adjugate, lin.volume.invertible, lin.volume.kernel, lin.exterior.surjective-injective]
+    shows:
+      proofs: [lin.exterior.adjugate.proof, lin.volume.invertible.proof, lin.volume.kernel.proof, lin.exterior.surjective-injective.proof-by-the-determinant]
+      examples: [lin.volume.eg-remainders, lin.exterior.false-injective-surjective.witness]
+      refutes: [lin.exterior.false-injective-surjective]
+    leaves:
+      lin.pivot.unit: The case of a field, contained in lin.volume.invertible.
+      grp.linear.determinant-laws: The laws over a field, all proved here over commutative rings.
+    leads:
+      fg-abelian/how-matrix-describe-abelian-group: The size of the determinant counts the columns that an integer matrix misses, up to those that it reaches.
+      annihilate/why-operator-satisfy-own-polynomial: The adjugate of $t-A$ proves that a matrix satisfies its own polynomial.
+    note: >-
+      The picture is the grid of integer points with the points that are reached. The proof of lin.volume.kernel is the longest of the inquiry. Do it first for size two, where the row $(a,b)$ gives the column $(-b,a)$. Commutativity is used throughout. Say so, and do not claim anything about other rings.
+
+  - id: how-determinant-computed-cleverly
+    question: How is a determinant computed cleverly?
+    role: spine
+    answer: >-
+      Hardly ever from the sum over permutations, which has $n!$ terms. Slides bring a matrix to triangular form, where the product of the diagonal is the answer. Blocks of zeros split the determinant. And if both sides of a supposed formula are volumes, or polynomials with the same zeros, it is enough to compare one value.
+    opening: >-
+      A matrix of size 20 has more than two million million million permutations. A computer that adds a thousand million terms in a second would need about 77 years. Elimination needs less than three thousand multiplications and divisions.
+    able:
+      - compute a determinant by slides, and count the exchanges
+      - split a determinant along a block of zeros
+      - use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ is known by $n$ values
+      - pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+    needs:
+      determinant/what-map-do-to-volume: Products, and comparing two volumes at one basis.
+      determinant/what-without-division: The adjugate matrix, for changing one column.
+    atoms: [lin.pivot.adjust, lin.pivot.triangle, lin.exterior.block-triangular, lin.exterior.vandermonde, lin.exterior.cauchy-binet, lin.exterior.weinstein, lin.exterior.rank-one-change]
+    shows:
+      proofs: [lin.exterior.block-triangular.proof, lin.exterior.vandermonde.proof-by-divisibility, lin.exterior.cauchy-binet.proof-by-expansion, lin.exterior.weinstein.proof, lin.exterior.rank-one-change.proof]
+    leaves:
+      lin.pivot.clear: One example of elimination with a parameter. It suits a drill.
+      lin.pivot.fall: The same example at the value where the determinant is zero.
+      lin.exterior.odd-alternating: Belongs with symplectic, where alternating matrices pair off the vectors.
+    leads:
+      spectra/what-electricity-know-about-spanning: The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
+      canonical/how-factors-polynomial-split-space: A block of zeros is an invariant subspace seen in a matrix.
+    note: >-
+      The picture shows a block matrix with its zero corner and the permutations that avoid it. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more.
+
+  - id: what-if-all-signs-plus
+    question: What if all the signs are plus?
+    role: tangent
+    answer: >-
+      The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it has none of the properties that made the determinant easy: it is not multiplied when matrices are, and slides change it. In some patterns the signs of a determinant can be
+      chosen so that it counts all the same.
+    opening: >-
+      Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
+    able:
+      - count perfect matchings of a small bipartite graph with a permanent
+      - say which step of the proofs about determinants fails when the signs are gone
+    needs:
+      determinant/why-there-only-one-alternating: The sum over permutations.
+    helps:
+      determinant/what-map-do-to-volume: The rule for products, which fails here.
+    atoms: [lin.exterior.permanent, comb.tilings.determinant, prob.entropy.permanent]
+    shows:
+      proofs: [lin.exterior.permanent.proof]
+      refutes: [lin.exterior.false-permanent-product]
+      examples: [lin.exterior.false-permanent-product.witness]
+    leads:
+      spectra/what-electricity-know-about-spanning: Another count of parts of a graph, where the signs do help.
+    note: >-
+      The page tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.

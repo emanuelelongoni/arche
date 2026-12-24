@@ -60,6 +60,7 @@ steps:
   title: The quotient of two values
   after:
   - s1
+  - s3
 - id: s5
   output: Statement (d) holds.
   title: Two orientations
@@ -71,11 +72,20 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
 - hypothesis: $R$ is commutative.
   used_in:
   - s1
   - s2
   - s3
+  - s4
 - hypothesis: $1\ne0$ in $R$.
   used_in: []
   note: It only excludes the zero module over the zero ring, where every element is invertible.
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Units.lean
+  declaration: Arche.Lessons.First.L2Volume.Units.units
+  scope: Parts (a) to (d), for any volume with the value 1 at the given basis, by the certified product rule and
+    adjugate as in the prose. Bases are ordered (indexed by Fin n), the quotient in (c) is multiplication by the
+    inverse unit, and (d) says that the relation on bases of a real space with n at least 1 is an equivalence relation
+    whose quotient has two elements. The hypothesis that 1 and 0 differ is not needed.

@@ -65,6 +65,7 @@ hypotheses:
   used_in:
   - s2
   - s3
+  - s4
 - hypothesis: $R$ is commutative.
   used_in:
   - s2
@@ -72,3 +73,10 @@ hypotheses:
 - hypothesis: $T$ is linear and maps $V$ to itself.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Scaling.lean
+  declaration: Arche.Lessons.First.L2Volume.Scaling.trace
+  scope: The sum over the places is built as an alternating map, with the exchange law taken from Mathlib; then
+    existence and uniqueness of the factor, the diagonal sum in every basis indexed by Fin n by expanding one argument,
+    linearity in T, equality for ST and TS, and the value 0 for n = 0. LinearMap.trace and Matrix.trace are not
+    used.

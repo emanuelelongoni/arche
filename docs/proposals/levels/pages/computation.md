@@ -16,7 +16,7 @@ From finite memory to all programs.
    - *Needs, traced:* [When is an automaton the smallest?](#finite-memory)
 2. **When is an automaton the smallest?** 3 atoms.
 3. **What is out of reach?** 4 atoms.
-   - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [Why is guessing not necessary?](#finite-memory) · [Which orders have no infinite bad sequence?](logic.md#strength)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why is guessing not necessary?](#finite-memory) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
 <a id="no-procedure"></a>
 

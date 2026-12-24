@@ -22,7 +22,11 @@ One adds the minutes, $50 + 25 = 75$, and gets a number that no clock shows. So 
 
 Counted in minutes from midnight, the times are integers, and the whole hours are the subgroup $H = 60\mathbb{Z}$. Its cosets are the times with the same number of minutes past the hour. In each coset we have picked one number to stand for it, the one from $0$ to $59$. Then every integer is a picked number plus a whole number of hours, in one way only.
 
-Nobody forced us to pick these. What does it bring to pick at all, and could one pick so well that nothing ever has to be carried?
+Nobody forced us to pick these. What does it bring to pick at all?
+
+:::write guess line | Could one pick better?
+You may pick any sixty numbers, one from each coset. Could one pick them so well that the sum of two picked numbers is always a picked number, and nothing ever has to be carried? What is your guess?
+:::
 
 ## Two coordinates
 
@@ -47,6 +51,8 @@ A set $T \subseteq G$ is a left transversal of $H$ exactly when every $g$ in $G$
 So the definition asks for just what is needed: one point in each coset means one name for each element. We have shown one half. For the other half, suppose that every $g$ has exactly one name $th$. The names tell us that $g$ lies in $tH$, so each coset contains some $t$. And if $t$ and $t'$ lie in the same coset, then $t' = th$ for some $h$. So $t'$ has the names $t' \cdot e$ and $t \cdot h$, and they must agree. Hence $t = t'$.
 
 One may always choose. If there are infinitely many cosets and no rule picks the points, one needs the axiom of choice for it. For the integers there is a rule, and it is division with remainder.
+
+::drills two-names
 
 ## A choice inside a choice
 
@@ -77,6 +83,8 @@ Take $g$ in $G$. It is $sh$ for exactly one $s$ in $S$ and $h$ in $H$. And this 
 If $st = s't'$, then this element has the names $s \cdot t \cdot e$ and $s' \cdot t' \cdot e$, so $s = s'$ and $t = t'$. Hence the products are all different, and every $g$ is a product $st$ times an element of $K$ in one way only.
 :::
 
+::drills along-a-chain
+
 When the numbers are finite, counting both sides gives $[G : K] = [G : H]\,[H : K]$. But we have more than the count. We have the elements.
 
 Let us try this on the permutations of $1, 2, 3, 4$. We multiply them from right to left. Those that leave $4$ in place form a subgroup, and we call it $S_3$. In it lies $S_2$, made of the permutations that also leave $3$ in place.
@@ -104,6 +112,8 @@ There are $4 \cdot 3 \cdot 2 = 24$ such products, as many as there are permutati
 [^sort]: ![sort]
   Four choices, then three, then two. The dark path is $(1\,2\,3\,4)$.
 
+::drills three-factors
+
 ## Products without repetition
 
 Let $H$ and $K$ now be two subgroups, neither in the other. The products $hk$ usually repeat, for an element $x$ of $H \cap K$ can move from one factor to the other, as $hk = (hx)(x^{-1}k)$. Choosing points puts an end to this.
@@ -122,6 +132,8 @@ Write $h = tx$ with $t \in T$ and $x \in H \cap K$. Then $hk = t(xk)$, and $xk$ 
 Now let $tk = t'k'$. Then $t^{-1}t' = kk'^{-1}$. The left side lies in $H$ and the right side in $K$, so both lie in $H \cap K$. Hence $t$ and $t'$ are in the same coset of $H \cap K$. As $T$ contains only one element of it, $t = t'$, and then $k = k'$.
 :::
 
+::drills each-once
+
 Take the symmetries $D$ of a square with the corners $1, 2, 3, 4$ in order, and again the permutations $S_3$ that leave $4$ in place. The numbers are $8$ and $6$, and $D \cap S_3 = \lbrace e, (1\,3) \rbrace$. In $S_3$ the three rotations $e$, $(1\,2\,3)$, $(1\,3\,2)$ form a left transversal of $\lbrace e, (1\,3) \rbrace$. So the $3 \cdot 8 = 24$ products of one of the three with a symmetry of the square are all different, and they are all of $S_4$.
 
 ## What the coordinates do not do
@@ -132,10 +144,14 @@ $$(th)(t'h') = t\,(h\,t')\,h' .$$
 
 To read off the name of the product, one must first write $ht'$ with the point in front, and then the product of two points as a point times an element of $H$. The second step is the carrying. It would never happen if $T$ were a subgroup.
 
-:::pause
+:::recall guess
+This is what you guessed about the clock.
+:::
+
+:::pause no
 Is there a transversal of $60\mathbb{Z}$ in $\mathbb{Z}$ that is a subgroup? You may pick any sixty numbers, one from each coset.
 +++
-No. A transversal has sixty elements, and a subgroup of $\mathbb{Z}$ with an element $x \neq 0$ contains all multiples of $x$, which are infinitely many. So there is no way to tell the time without carrying.
+A transversal has sixty elements, and a subgroup of $\mathbb{Z}$ with an element $x \neq 0$ contains all multiples of $x$, which are infinitely many. So there is no way to tell the time without carrying.
 :::
 
 Sometimes there is one. For a subgroup of index $2$ it is easy to find out.
@@ -152,6 +168,8 @@ For a transversal that is a subgroup must contain $e$, which is the point it has
 
 [^four]: ![four]
   Two cosets in each group, the subgroup $N$ on the left. An arc joins $x$ to $x^2$, or to $2x$ if we write a sum. A dark dot outside $N$ goes to the neutral element.
+
+::drills without-carrying
 
 The sizes do not decide how many there are: $\mathbb{Z}/6$ and $S_3$ have the same size, and so have the two subgroups.
 
@@ -180,12 +198,24 @@ The number of cosets is the same on both sides, but [the cosets themselves diffe
 [^sides]: ![sides]
   The four elements of $S_3$ outside $H$. The rows are left cosets, the columns right cosets. The dark dots are those of $T$: one in each row, but both in one column.
 
+::drills both-sides
+
 ## What to take with you
 
 - One point in each coset gives every element a name $th$, and only one. A proof about all of $G$ can then go through the names.
 - For a chain of subgroups, choose step by step and multiply. The large step comes first.
 - If something is written in too many ways, find what can move from one factor to the other, here $H \cap K$, and choose one element from each of its cosets in $H$.
 - Do not expect the names to multiply like the elements. Ask two things: is the product of two chosen points again chosen, and do the points commute with $H$?
+
+:::write whole-proof proof | One name each, with nothing in front of you
+Let $H$ be a subgroup of a group $G$, and let $T$ be a subset of $G$. Prove that $T$ contains exactly one element of each left coset of $H$ if and only if every $g$ in $G$ is $th$ with $t \in T$ and $h \in H$ in exactly one way.
++++ hint
+Translate "$g = th$ for some $h$ in $H$" into a statement about cosets.
++++
+That $g = th$ for some $h$ in $H$ says that $g \in tH$, or that $t$ lies in the coset $gH$. If so, $h$ is $t^{-1}g$, and there is no choice for it. So the ways to write $g$ as $th$ correspond to the elements of $T$ in the coset $gH$.
+
+Hence every $g$ has exactly one name if and only if every coset $gH$ contains exactly one element of $T$.
+:::
 
 ## Problems
 

@@ -49,3 +49,10 @@ import Arche.Drills.Items.RepeatingAStep
 import Arche.Drills.Items.OpenSetsOnly
 import Arche.Drills.Items.ProductByArrows
 import Arche.Drills.Items.PointsWithoutOrigin
+import Arche.Drills.Items.OrbitMapFibres
+import Arche.Drills.Items.TorsorFibre
+import Arche.Drills.Items.ProductSize
+import Arche.Drills.Items.ProductAmbiguity
+import Arche.Drills.Items.WithoutFiniteness
+import Arche.Drills.Items.SubgroupsPermute
+import Arche.Drills.Items.TransversalCoordinates

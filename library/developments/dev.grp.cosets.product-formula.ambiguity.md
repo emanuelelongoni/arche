@@ -21,11 +21,11 @@ assumes:
 
 Take two subgroups $H$ and $K$ of a group, and multiply every element of $H$ by every element of $K$. How many different elements come out?
 
-There are $|H| \cdot |K|$ products to form, and some of them may agree. Let us count in two small cases.
+There are $|H| \cdot |K|$ products to form, and some of them may agree. Let us count in small cases.
 
-::check check-01
+::drills pairs-and-products
 
-It is no surprise that some products agree. The surprise is [how evenly they do it][^even]: in the second case each of the three elements comes up three times, and none is favoured. Is that always so? Here is a place to try other groups. Point at an element to see where it occurs.
+It is no surprise that some products agree. The surprise is [how evenly they do it][^even]: for $H = K = A_3$ each of the three elements comes up three times, and none is favoured. Is that always so? Here is a place to try other groups. Point at an element to see where it occurs.
 
 ::live pairs group=z12 h=0 k=1
 
@@ -50,7 +50,7 @@ $$hk = h'k', \qquad h, h' \in H, \quad k, k' \in K .$$
 
 The letters of $H$ and of $K$ are mixed on both sides. Before trying anything clever, sort them.
 
-::check check-02
+::drills sort-letters
 
 Once sorted, the equation reads
 
@@ -81,11 +81,11 @@ So each element of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ can be 
 
 [^start]: To match the ways with the elements of $H \cap K$, first choose one way to start from; it is matched with $e$. Start from another and the matching changes. None of the ways is the first by right.
 
-::check check-03
+::drills all-from-one
 
 This settles both questions. We did use that $H$ and $K$ are subgroups, but only in passing. For $\lbrace 0, 1, 2 \rbrace$ the conclusion was false, so some step must break there. Here is the argument again, cut into its steps.
 
-::check check-04
+::drills where-subgroups
 
 The smallest failure shows it best.
 
@@ -124,7 +124,7 @@ We have been counting pairs, and have hardly looked at $HK$ itself. What is it m
 
 Fix $h$ and let $k$ run through $K$. The products fill the coset $hK$. So $HK$ is a union of cosets of $K$, one for each $h$ in $H$, and the only question is how many of them are different.
 
-::check check-05
+::drills cosets-in-hk
 
 Two cosets $hK$ and $h'K$ are equal exactly when $h^{-1}h'$ lies in $K$. It lies in $H$ in any case. So they are equal exactly when it lies in $H \cap K$, which is to say, when $h$ and $h'$ lie in the same coset of $H \cap K$. [Each coset of $H \cap K$ in $H$ gives one coset of $K$ in $HK$][^slabs], and all of them arise so.
 
@@ -175,7 +175,7 @@ So, when $H$ and $K$ are finite, $|H| \cdot |K| = |HK| \cdot |H \cap K|$.
 
 This time the evenness came first, before any two products had been compared. One thing is left to check. The orbit map sends $(h, k)$ to $hk^{-1}$, and we began with $hk$. Is it the same count?
 
-::check check-06
+::drills two-maps
 
 It is: turning $k$ into $k^{-1}$ carries the one to the other.
 
@@ -187,9 +187,13 @@ The same $x$ has now appeared three times: as what is passed across the gap, as 
 
 Let us make it change. Fix an element $g$ of the group, put it between the factors, and count the elements $hgk$. The set of them, $HgK$, is called a *double coset*. For $g = e$ it is $HK$. It is tempting to say that each element is again written $|H \cap K|$ times.
 
-::check check-07
+Is it?
 
-Sorting the letters works as it did before, but now they have to be carried past $g$:
+Sorting the letters works as it did before, but now they have to be carried past $g$. Try it.
+
+::drills past-g
+
+The equation becomes
 
 $$h^{-1}h' = g\,(k\,k'^{-1})\,g^{-1} .$$
 
@@ -216,6 +220,18 @@ In the language of the action: $HgK$ is the orbit of $g$, and the stabiliser of 
 - To count a set of products, ask how often each is written. The division is allowed because the answer is the same for all of them, and that is where the subgroups are needed.
 - $HK$ need not be a subgroup, but it is always made of whole cosets of $K$. This is true of infinite groups too.
 - If a map takes every value equally often, look for a group that acts. The evenness is then the evenness of cosets.
+
+:::write whole-proof proof | How often, with nothing in front of you
+Let $H$ and $K$ be subgroups of a group, and let $g = hk$ with $h \in H$ and $k \in K$. Prove that $g$ can be written as such a product in exactly as many ways as $H \cap K$ has elements. Then give two subsets of a group for which the ways are not equally many for all products.
++++ hint
+From $hk = h'k'$ bring the letters of $H$ to one side.
++++
+Let $hk = h'k'$. Then $h^{-1}h' = kk'^{-1}$. The left side lies in $H$ and the right side in $K$, because both are subgroups. Call this element $x$. It lies in $H \cap K$, and $h' = hx$, $k' = x^{-1}k$.
+
+Conversely let $x$ be any element of $H \cap K$. Then $hx \in H$ and $x^{-1}k \in K$, and $(hx)(x^{-1}k) = hk$. So $x \mapsto (hx, x^{-1}k)$ reaches every way to write $g$. Different $x$ give different $hx$, so it reaches each way once.
+
+For the set $\lbrace 0, 1 \rbrace$ of integers, taken twice, the sum $1$ is written in two ways, and the sum $0$ in one.
+:::
 
 ## Problems
 

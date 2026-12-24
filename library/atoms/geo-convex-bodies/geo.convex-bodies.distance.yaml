@@ -1,0 +1,18 @@
+id: geo.convex-bodies.distance
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: How different are two norms
+gist: The distance of two normed spaces measures how far a linear bijection must distort lengths.
+body: |-
+  Let $X$ and $Y$ be real normed spaces of the same finite dimension $n\ge1$. For a linear bijection $T:X\to Y$ let $\|T\|=\max_{\|x\|\le1}\|Tx\|$. The *Banach–Mazur distance* is
+  $$d(X,Y)=\inf_T\|T\|\,\|T^{-1}\|,$$
+  where $T$ runs through all linear bijections $X\to Y$. So $d(X,Y)\le c$ if there is a $T$ with $\|x\|\le\|Tx\|\le c\|x\|$ for all $x$. In terms of the unit balls $B_X$ and $B_Y$ this says $B_Y\subseteq TB_X\subseteq c\,B_Y$.
+
+  (a) The infimum is attained. We have $d(X,Y)\ge1$, with equality if and only if there is a linear bijection $T$ with $\|Tx\|=\|x\|$ for all $x$.
+
+  (b) $d(X,Y)=d(Y,X)$ and $d(X,Z)\le d(X,Y)\,d(Y,Z)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

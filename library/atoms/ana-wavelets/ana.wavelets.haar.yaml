@@ -1,0 +1,26 @@
+id: ana.wavelets.haar
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: The Haar basis
+gist: Jump functions on dyadic intervals are an orthonormal basis on the line, and together with the constant function
+  also on the unit interval.
+body: |-
+  Let $\varphi$ be the function that is $1$ on $[0,1)$ and $0$ elsewhere, and
+  $$\psi(x)=\begin{cases}1&0\le x<\frac12,\\-1&\frac12\le x<1,\\0&\text{otherwise.}\end{cases}$$
+
+  (a) The functions $\psi_{j,k}(x)=2^{j/2}\psi(2^jx-k)$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$.
+
+  (b) The function $1$ and the $\psi_{j,k}$ with $j\ge0$ and $0\le k<2^j$ are an orthonormal basis of $L^2([0,1])$.
+
+  (c) So for each $f\in L^2(\mathbb R)$ the series $\sum_{j,k}\langle f,\psi_{j,k}\rangle\psi_{j,k}$ converges to $f$ in $L^2(\mathbb R)$ in every order. For each choice of signs $\varepsilon_{j,k}\in\{1,-1\}$ the series $\sum_{j,k}\varepsilon_{j,k}\langle f,\psi_{j,k}\rangle\psi_{j,k}$ also converges, and its sum has the same norm as $f$.
+
+  (Haar)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.scaling
+  capability: read
+  reason: Know the notation for scaled and translated functions.

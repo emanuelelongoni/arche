@@ -1,0 +1,16 @@
+claims:
+- id: m1
+  place: "The same number once more"
+  claim: >-
+    Let G be a finite group of order p^n m, where p is a prime that does not divide m, and let G act by
+    left translation on its subsets of p^n elements. Let N be the number of subgroups of G of order p^n.
+    A subset lies in an orbit whose size p does not divide exactly when it is a left coset of a subgroup
+    of order p^n. There are m N such subsets, so m N is congruent to the number of subsets of p^n
+    elements modulo p, and N is congruent to 1 modulo p.
+  lean:
+    path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Claim01.lean
+    declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Claim01.certificate
+    scope: "For every finite group of order p^n m with p a prime not dividing m, acting by left translation on its subsets of p^n elements: a subset lies in an orbit whose size p does not divide exactly when it is a left coset of a subgroup of order p^n; there are mN such subsets, where N is the number of these subgroups; mN is congruent modulo p to the number of all the subsets, and N to 1. The proof follows the section, with one orbit of m members for each subgroup; the congruence for binomial coefficients is taken from Mathlib and iterated."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

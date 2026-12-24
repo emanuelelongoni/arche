@@ -99,3 +99,13 @@ source:
   first: 658
   last: 658
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.fixedVectors
+  scope: Proves the three implications for a real orthogonal matrix indexed by Fin n, by the steps of the atom in
+    order, each a block of the proof named by the id of the step. Step 1 is transposeIdentity, for ε = 1 or −1.
+    Step 2, the core step, is determinantEquation, det A · det(A − ε) = (−ε)^n det(A − ε), from Matrix.det_mul,
+    Matrix.det_transpose and Matrix.det_smul, which stand for the quoted laws of the determinant. Step 3 is threeCases,
+    substituting the sign, the determinant and the parity in that one equation. Step 4 is kernelVector, with Matrix.exists_mulVec_eq_zero_iff
+    for the quoted fact that a matrix of determinant 0 has a non-zero kernel. No step is left out. The declaration
+    also allows n = 0, where the hypotheses cannot hold. It is also the statement's certificate.

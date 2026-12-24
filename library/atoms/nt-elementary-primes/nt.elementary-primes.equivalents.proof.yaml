@@ -1,0 +1,90 @@
+id: nt.elementary-primes.equivalents.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: Inequalities and two convolutions
+gist: The three counts of primes differ by little, and the Möbius function is connected with them by convolution
+  in both directions.
+body: |-
+  *The idea*
+
+  From $\ln=\Lambda*\mathbf 1$ one gets $\mu\cdot\ln=-\mu*\Lambda$. So $M$ can be computed from $\psi$. In the other direction $\Lambda-\mathbf 1$ is, up to a small correction, the convolution of $\mu$ with a function whose sums are small.
+
+  *The argument*
+
+  *Step 1.* The statements (1) and (2) are equivalent. Let $0<\varepsilon<1$ and $x>1$. Clearly $\vartheta(x)\le\pi(x)\ln x$. The primes between $x^{1-\varepsilon}$ and $x$ show $\vartheta(x)\ge(1-\varepsilon)\ln x\,(\pi(x)-x^{1-\varepsilon})$. So
+  $$\frac{\vartheta(x)}x\le\frac{\pi(x)\ln x}x\le\frac1{1-\varepsilon}\cdot\frac{\vartheta(x)}x+\frac{\ln x}{x^\varepsilon}.$$
+  If one of the two quotients tends to $1$, let $x\to\infty$ and then $\varepsilon\to0$. The other one tends to $1$ too.
+
+  *Step 2.* The statements (2) and (3) are equivalent. In $\psi(x)-\vartheta(x)$ only the primes $p\le\sqrt x$ count, and each of them contributes at most $\ln x$. So $0\le\psi(x)-\vartheta(x)\le\sqrt x\ln x$. Divide by $x$.
+
+  *Step 3.* The statement (3) implies (4). For $x\ge1$ the sum $\sum_{n\le x}\mu(n)\lfloor\frac xn\rfloor$ is $1$ by [[nt.functions.mobius-sum]]. So $\bigl|x\sum_{n\le x}\frac{\mu(n)}n\bigr|\le1+x\le2x$. For $n\ge1$ we have
+  $$(\mu*\Lambda)(n)=-\mu(n)\ln n,$$
+  because $\sum_{d\mid n}\mu(d)\ln\frac nd=\Lambda(n)$, and with $\sum_{d\mid n}\mu(d)\ln n=0$ for $n>1$ this gives $\Lambda=-(\mu\ln)*\mathbf 1$. Now take the convolution with $\mu$. Summing over $n\le x$ gives
+  $$M(x)\ln x=\sum_{n\le x}\mu(n)\ln\frac xn-\sum_{n\le x}\mu(n)\,\psi\Bigl(\frac xn\Bigr).$$
+  The first sum is at most $\sum_{n\le x}\ln\frac xn\le\sum_{n\le x}\int_n^x\frac{dt}t=\int_1^x\frac{\lfloor t\rfloor}tdt\le x$. Let $\varepsilon>0$. By (3) and part (a) of [[nt.elementary-primes.mangoldt-sums]] there is $c$ with $|\psi(y)-y|\le\varepsilon y+c$ for all $y\ge1$. So the second sum is at most
+  $$\Bigl|\sum_{n\le x}\mu(n)\frac xn\Bigr|+\sum_{n\le x}\Bigl(\varepsilon\frac xn+c\Bigr)\le2x+\varepsilon x(1+\ln x)+cx.$$
+  Divide by $x\ln x$. The limit superior of $\frac{|M(x)|}x$ is at most $\varepsilon$.
+
+  *Step 4.* For $f(n)=\ln n-\tau(n)+2\gamma$ and $F(x)=\sum_{n\le x}f(n)$ there is $K$ with $|F(x)|\le K\sqrt x$ for all $x\ge1$. Here $\tau(n)$ is the number of divisors of $n$, and $\gamma$ is Euler's constant. By part (b) of [[nt.elementary-primes.mangoldt-sums]] the sum of the logarithms is $x\ln x-x$ up to $1+\ln x\le3\sqrt x$. By [[nt.functions.divisor-average-hyperbola]] the sum of $\tau(n)$ is $x\ln x+(2\gamma-1)x$ up to $6\sqrt x$. And $2\gamma\lfloor x\rfloor$ is $2\gamma x$ up to $2\gamma$. The main terms cancel.
+
+  *Step 5.* The statement (4) implies (3). From $\ln=\Lambda*\mathbf 1$ and $\tau=\mathbf 1*\mathbf 1$ we get $\mu*f=\Lambda-\mathbf 1+2\gamma\varepsilon_1$, where $\varepsilon_1(1)=1$ and $\varepsilon_1(n)=0$ for $n>1$. So for $x\ge1$
+  $$\psi(x)-\lfloor x\rfloor+2\gamma=\sum_{ab\le x}\mu(a)f(b).$$
+  Let $B\ge1$ be an integer and $x\ge B$. The pairs with $b\le B$ and those with $b>B$, where $a\le\frac xB$, give
+  $$\sum_{b\le B}f(b)M\Bigl(\frac xb\Bigr)+\sum_{a\le x/B}\mu(a)\Bigl(F\Bigl(\frac xa\Bigr)-F(B)\Bigr).$$
+  For fixed $B$ the first sum divided by $x$ tends to $0$ by (4). By the fourth step the second is at most
+  $$K\sum_{a\le x/B}\sqrt{\frac xa}+K\sqrt B\cdot\frac xB\le2K\sqrt x\sqrt{\frac xB}+\frac{Kx}{\sqrt B}=\frac{3Kx}{\sqrt B}.$$
+  So the limit superior of $\bigl|\frac{\psi(x)}x-1\bigr|$ is at most $\frac{3K}{\sqrt B}$ for every $B$, and it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.equivalents
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: apply
+  reason: Compare $\vartheta$ and $\psi$, and use $\ln=\Lambda*\mathbf 1$.
+- atom: nt.elementary-primes.mangoldt-sums
+  capability: apply
+  reason: Know the sum of the logarithms and that $\psi(x)$ is at most $5x$.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Invert convolutions with $\mathbf 1$.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Estimate sums of reciprocals.
+- atom: nt.functions.divisor-average-hyperbola
+  capability: apply
+  reason: Estimate the sum of the divisor function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The statements (1) and (2) are equivalent.
+  title: The first two forms
+- id: s2
+  output: The statements (2) and (3) are equivalent.
+  title: The second and the third form
+- id: s3
+  output: The statement (3) implies (4).
+  title: From the third form to the fourth
+- id: s4
+  output: For $f(n)=\ln n-\tau(n)+2\gamma$ and $F(x)=\sum_{n\le x}f(n)$ there is $K$ with $|F(x)|\le K\sqrt x$ for
+    all $x\ge1$.
+  title: A function with small sums
+- id: s5
+  output: The statement (4) implies (3).
+  title: From the fourth form to the third
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/Equivalents.lean
+  declaration: Arche.Lessons.ElementaryPrimes.Equivalents.equivalents
+  scope: 'The equivalence of the four statements over real x. As all four are true, the content is in six separate
+    theorems, each from its hypothesis alone and without any form of the prime number theorem: theta_of_pi, pi_of_theta,
+    theta_of_psi, psi_of_theta, moebius_of_psi, psi_of_moebius. They follow the five steps of the prose with its
+    inequalities and convolutions. One estimate differs: the sum of ln(x/n) is bounded by x through the certified
+    lower bound for the sum of the logarithms instead of the integral of ⌊t⌋/t.'

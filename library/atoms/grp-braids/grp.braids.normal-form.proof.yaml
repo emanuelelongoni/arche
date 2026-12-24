@@ -1,0 +1,60 @@
+id: grp.braids.normal-form.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Take the greatest permutation braid each time
+gist: The first factor is the greatest common divisor with the half twist, so it is determined, and cancellation
+  gives the next one.
+body: |-
+  *The argument*
+
+  For $x\in B_n^+$ let $\alpha(x)$ be the greatest $w\in S_n$ for $\preceq$ with $r(w)\mid x$. It exists, since by [[grp.braids.garside]] $x$ and $\Delta$ have a greatest common divisor $g$: the divisors of $\Delta$ are the $r(w)$, and $r(u)\mid r(w)$ holds exactly if $u\preceq w$. Indeed, if $r(w)=yz$, then the word for $yz$ arises from a reduced word by moves. So it is reduced, and $y=r(p(y))$ with $p(y)\preceq w$.
+
+  *Step 1.* If $(w_1,\ldots,w_m)$ is left-weighted and $m\ge1$, then $\alpha(r(w_1)\cdots r(w_m))=w_1$. We use induction on $m$. For $m=1$ this is clear. Let $y=r(w_2)\cdots r(w_m)$, so $\alpha(y)=w_2$. Let $v=\alpha(r(w_1)y)$. Then $w_1\preceq v$, so $v=w_1v'$ with $r(v)=r(w_1)r(v')$. By cancellation $r(v')\mid y$, so $v'\preceq w_2$. If $v'\ne1$, it has a prefix $s_i$. Then $s_i\preceq w_2$ and $w_1\preceq w_1s_i$, which contradicts the condition.
+
+  *Step 2.* For $n\ge2$ and each $b$ there are $k$ and a sequence as in (a). We use that for each $w$ and $i$ either $w\preceq ws_i$ or $\ell(ws_i)<\ell(w)$, depending on whether $w(i)<w(i+1)$. By [[grp.braids.garside]] $b=\Delta^{-2l}x$ with $x\in B_n^+$. Let $w_1=\alpha(x)$ and $x=r(w_1)x'$, and continue with $x'$ until the rest is $1$. If $x\ne1$, some $\sigma_i$ divides $x$, so $w_1\ne1$ and the lengths decrease. The sequence is left-weighted: if $s_i\preceq w_2$ and $w_1\preceq w_1s_i$, then $r(w_1s_i)=r(w_1)\sigma_i$ divides $x$, against the choice of $w_1$. If $w_{k+1}=w_0$, then all $s_i$ are prefixes of it. So $\ell(w_ks_i)<\ell(w_k)$ for all $i$, that is, $w_k$ is decreasing, and $w_k=w_0$. So all factors $w_0$ stand at the beginning, and they are absorbed into the power of $\Delta$.
+
+  *Step 3.* The integer $k$ and the sequence in (a) are determined by $b$. Let two such forms of $b$ be given. Multiply by a power of $\Delta$ such that both exponents are at least $0$. If powers of $\Delta$ are written as factors $w_0$, both forms are left-weighted sequences without $1$, because $\ell(w_0s_i)<\ell(w_0)$ for all $i$. By the first step they have the same first factor. Cancel it by part (a) of [[grp.braids.garside]] and continue. So the sequences are equal, and they contain the same number of factors $w_0$.
+
+  *Step 4.* Parts (b) and (c) hold. Part (b) is the injectivity of $B_n^+\to B_n$ in [[grp.braids.garside]]. For (c) replace every letter $\sigma_i^{-1}$ in both words by $\Delta^{-2}y_i$, where $y_i$ is a positive word for $\sigma_i^{-1}\Delta^2$. Move the powers of $\Delta^2$ to the front, and multiply both words by the same power of $\Delta^2$ until both are positive. If the two words have different lengths, they are different in $B_n$. Otherwise apply the relations to the first word in all possible ways. All words that arise have the same length, so there are only finitely many. Check whether the second word is among them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.normal-form
+requires:
+- atom: grp.braids.garside
+  capability: apply
+  reason: Take greatest common divisors, and cancel.
+- atom: grp.braids.simple
+  capability: apply
+  reason: Compare prefixes of permutations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(w_1,\ldots,w_m)$ is left-weighted and $m\ge1$, then $\alpha(r(w_1)\cdots r(w_m))=w_1$.
+  title: The first factor
+- id: s2
+  output: For $n\ge2$ and each $b$ there are $k$ and a sequence as in (a).
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: The integer $k$ and the sequence in (a) are determined by $b$.
+  title: Uniqueness
+  after:
+  - s1
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The word problem
+lean:
+  path: lean/Arche/Lessons/Braids/NormalForm.lean
+  declaration: Arche.Lessons.Braids.NormalForm.normalForm
+  scope: (a) For n ≥ 2 each braid has exactly one form Δ^k r(w_1)…r(w_m) with a left-weighted sequence without 1
+    and w_0. (b) Positive words are equal in B_n exactly if they are connected by Artin's relations inside positive
+    words. (c) An explicit computable Bool-valued function decides equality of two words in the letters σ_i and
+    their inverses, and is proved correct; it is the algorithm of the prose, which lists all words that arise from
+    a positive word. The existence of α(x) comes from step 1 of Garside's theorem instead of a greatest common divisor
+    with Δ.

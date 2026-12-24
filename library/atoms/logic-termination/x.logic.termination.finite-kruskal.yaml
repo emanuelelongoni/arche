@@ -1,0 +1,24 @@
+id: x.logic.termination.finite-kruskal
+kind: problem
+cluster: logic-termination
+status: draft
+title: A finite form of Kruskal's theorem
+gist: Show that a bad sequence of trees whose sizes grow slowly has a bounded length.
+body: |-
+  Consider finite trees with a root, with an order of the branches at every vertex and without labels, and the relation $\le$ in [[logic.termination.kruskal]]. Show: for every $k\ge1$ there is $n$ such that for every sequence $T_1,\ldots,T_n$ of trees, where $T_i$ has at most $k+i$ vertices, there are $i<j$ with $T_i\le T_j$.
+
+  Hint: suppose that there are counterexamples of every length for one $k$, and put them together.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.konig
+  capability: read
+  reason: Know infinite paths in trees with finite branching.
+exercises:
+- atom: logic.termination.kruskal
+  capability: apply
+cue: hinted
+difficulty:
+- idea

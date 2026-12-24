@@ -1,0 +1,27 @@
+id: ana.wavelets.daubechies
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: A continuous wavelet with bounded support
+gist: There is a wavelet that is continuous, lives on an interval of length three, and is perpendicular to all polynomials
+  of degree one.
+body: |-
+  Let $c_0,\ldots,c_3$ and $\varphi$ be as in [[ana.wavelets.daubechies-function]], and let
+  $$\psi(x)=c_1\,\varphi(2x)-c_0\,\varphi(2x-1)-c_2\,\varphi(2x+1)+c_3\,\varphi(2x+2).$$
+
+  (a) $\varphi$ is the scaling function of a multiresolution analysis.
+
+  (b) $\psi$ is continuous and $0$ outside $[-1,2]$, and the functions $2^{j/2}\psi(2^jx-k)$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$.
+
+  (c) $\int\psi(x)\,dx=0$ and $\int x\,\psi(x)\,dx=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.daubechies-function
+  capability: read
+  reason: Know the function and the four numbers.
+- atom: ana.wavelets.scaling
+  capability: read
+  reason: Know wavelets and scaling functions.

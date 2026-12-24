@@ -1,0 +1,81 @@
+id: geo.classical-varieties.four-lines.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: The complement of four vectors in a space of six dimensions
+gist: The lines sought are the zeros of a quadratic form on the vectors orthogonal to four given ones.
+body: |-
+  *The idea*
+
+  A line in space is a point of $\mathbb P^5$ on which the form $\langle p,p\rangle$ vanishes. To meet $L_i$ is one linear condition. Four independent conditions leave a plane in $K^6$, and on it a quadratic form in two variables. If the conditions are dependent, more is left, and there are infinitely many lines.
+
+  *The argument*
+
+  Let $W\subseteq K^6$ be spanned by $p_1,\ldots,p_4$, and let $U=\{p\in K^6:\langle p,p_i\rangle=0\text{ for }i=1,\ldots,4\}$.
+
+  *Step 1.* The lines that meet all $L_i$ correspond to the points $[p]$ with $p\in U$, $p\ne0$ and $\langle p,p\rangle=0$. By [[x.geo.varieties.skew-lines.solution]] two lines meet exactly if $\langle p,p'\rangle=0$. We have $\langle p,p\rangle=2(p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23})$. By [[geo.varieties.grassmannian]] the lines correspond to the points $[p]$ where this is $0$. The form is not degenerate on $K^6$, so $\dim U=6-\dim W$.
+
+  *Step 2.* Part (a) holds. If $\sum c_ip_i\in U$, then $Gc=0$, so $c=0$. So $p_1,\ldots,p_4$ are linearly independent, $W\cap U=0$, $\dim U=2$ and $K^6=W\oplus U$. A vector in $U$ that is orthogonal to $U$ is orthogonal to $K^6$, so it is $0$. So $\langle\ ,\ \rangle$ is not degenerate on $U$. Take a basis of $U$ in which $\langle p,p\rangle=c_1u^2+c_2v^2$. Then $c_1c_2\ne0$, and the zeros are given by $\frac uv=\pm\sqrt{-c_2/c_1}$. These are two different points.
+
+  *Step 3.* Part (b) holds. First let $p_1,\ldots,p_4$ be linearly dependent. Then $\dim U\ge3$. In every plane $E\subseteq U$ there is a vector $p\ne0$ with $\langle p,p\rangle=0$, because $K$ is algebraically closed. If only finitely many points $[p]$ of this kind existed, some plane in a subspace of $U$ of dimension three would contain none of them, because $K$ is infinite. So there are infinitely many. Now let $p_1,\ldots,p_4$ be independent. Then $\dim U=2$. Let $Gc=0$ with $c\ne0$. The vector $w=\sum c_ip_i$ is not $0$, lies in $U$ and is orthogonal to $U$, since $w\in W$. Complete it to a basis $w,w'$ of $U$. Then $\langle rw+sw',rw+sw'\rangle=s^2\langle w',w'\rangle$. This is $0$ only for $s=0$ or for all $r,s$. So there is one line or there are infinitely many.
+
+  *Step 4.* The formula for $\det G$ and the example are correct. The matrix $G$ is symmetric with zeros on the diagonal. The nonzero terms of the determinant belong to the permutations of four elements without fixed points. The three products of two exchanges give $a^2,b^2,c^2$. The six cycles of length four give $-2ab,-2bc,-2ca$. In the example the Plücker coordinates in the order $12,13,14,23,24,34$ are
+  $$(1,0,0,0,0,0),\quad(0,0,0,0,0,1),\quad(1,0,1,-1,0,1),\quad(1,2,0,0,-2,-4).$$
+  So $G_{12}=1$, $G_{34}=-3$, $G_{13}=1$, $G_{24}=1$, $G_{14}=-4$, $G_{23}=1$, and $a=-3$, $b=1$, $c=-4$. This gives $\det G=9+1+16+6+8-24=16$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.four-lines
+requires:
+- atom: x.geo.varieties.skew-lines.solution
+  capability: apply
+  reason: Translate meeting into orthogonality.
+- atom: geo.varieties.grassmannian
+  capability: apply
+  reason: Recognise the points of the space that are lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The lines that meet all $L_i$ correspond to the points $[p]$ with $p\in U$, $p\ne0$ and $\langle p,p\rangle=0$.
+  title: Translation
+- id: s2
+  output: Part (a) holds.
+  title: The determinant is not zero
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The determinant is zero
+  after:
+  - s1
+- id: s4
+  output: The formula for $\det G$ and the example are correct.
+  title: The formula and the example
+  after:
+  - s2
+hypotheses:
+- hypothesis: K is algebraically closed
+  used_in:
+  - s2
+  - s3
+- hypothesis: the characteristic is not two
+  used_in:
+  - s2
+- hypothesis: the determinant of G is not zero in (a)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/FourLines.lean
+  declaration: Arche.Lessons.ClassicalVarieties.FourLines.four_lines
+  scope: 'Plücker coordinates are the 2 by 2 minors of any basis of the plane. Proved: they exist and are unique
+    up to a factor, every p ≠ 0 with ⟨p,p⟩ = 0 belongs to exactly one line, and two lines meet if and only if ⟨p,p''⟩
+    = 0. For any four lines, which may meet or coincide: (a) det G ≠ 0 gives exactly two lines that meet all four,
+    (b) det G = 0 gives exactly one or infinitely many; the formula for det G in a, b, c; and the example with the
+    stated coordinates, det G = 16 and two transversals. The proof is that of the prose: U = W^⊥ in K⁶, W ∩ U =
+    0, a diagonal basis of U, and in (b) the two cases of dependent and independent p_i. In the dependent case the
+    plane that avoids finitely many points is taken in U itself, not in a subspace of dimension three.'

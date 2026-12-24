@@ -1,0 +1,29 @@
+id: x.prob.statistics.quiet-hour
+kind: problem
+cluster: prob-statistics
+status: draft
+title: The chance of an hour without calls
+gist: A crude estimator that looks at one hour only is improved until it uses all hours.
+body: |-
+  The numbers $X_1,\ldots,X_n$ of calls in $n\ge2$ hours are independent and have the Poisson distribution with the unknown parameter $\lambda>0$. Let $S$ be $1$ if $X_1=0$, and $0$ otherwise. This is an unbiased estimator for the chance $e^{-\lambda}$ of an hour without calls, but it ignores all hours except the first.
+
+  Find an unbiased estimator that depends only on $T=X_1+\cdots+X_n$ and has a smaller mean square error than $S$ for every $\lambda>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+  reason: Improve an estimator by averaging.
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the Poisson distribution.
+exercises:
+- atom: prob.statistics.rao-blackwell
+  capability: apply
+- atom: prob.statistics.sufficient
+  capability: apply
+cue: hinted
+difficulty:
+- idea

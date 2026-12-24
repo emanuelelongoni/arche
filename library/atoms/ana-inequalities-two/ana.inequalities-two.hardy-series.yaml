@@ -1,0 +1,21 @@
+id: ana.inequalities-two.hardy-series
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Hardy's inequality for series
+gist: The averages of a sequence are controlled by the sequence, with the same constant as for integrals.
+body: |-
+  Let $p>1$, let $a_1,a_2,\ldots\ge0$ be real numbers, and let $\alpha_n=\frac{a_1+\cdots+a_n}n$.
+
+  (a) If $\sum a_n^p$ converges, then $\sum\alpha_n^p$ converges, and
+  $$\sum_{n=1}^\infty\alpha_n^p\le\Bigl(\frac p{p-1}\Bigr)^p\sum_{n=1}^\infty a_n^p.$$
+
+  (b) The constant is the best possible. If $C$ is a real number with $\sum\alpha_n^p\le C\sum a_n^p$ for all sequences with only finitely many $a_n\ne0$, then $C\ge\bigl(\frac p{p-1}\bigr)^p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.inequalities-two.hardy
+  capability: read
+  reason: Compare with the inequality for integrals.

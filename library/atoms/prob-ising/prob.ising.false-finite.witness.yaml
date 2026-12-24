@@ -1,0 +1,39 @@
+id: prob.ising.false-finite.witness
+kind: witness
+cluster: prob-ising
+status: draft
+title: A finite sum of exponentials
+gist: For every finite graph all quantities are analytic, and the mean spin passes through zero smoothly.
+body: |-
+  Let the graph have the vertex set $V$ and the edge set $E$. Then
+  $$Z(\beta,h)=\sum_\sigma\exp\Bigl(\beta\sum_{xy\in E}\sigma_x\sigma_y+\beta h\sum_{x\in V}\sigma_x\Bigr)$$
+  is a sum of $2^{|V|}$ exponentials of polynomials in $\beta$ and $h$. It is real analytic on $\mathbb R^2$ and positive. So $\log Z$ is real analytic on $\mathbb R^2$. The mean spin $\langle\sigma_x\rangle$ is the quotient of a sum of the same kind and $Z$. So it is real analytic too, in particular continuous. For $h=0$ it is $0$, for every $\beta$, since $\sigma$ and $-\sigma$ have the same weight.
+
+  One vertex is enough to see how a jump is prepared. There $Z=2\cosh(\beta h)$ and $\langle\sigma_x\rangle=\tanh(\beta h)$. The slope at $h=0$ is $\beta$. For large $\beta$ the curve is steep, but it has no jump.
+
+  *What is true*
+
+  A limit of analytic functions need not be analytic, and a limit of continuous functions need not be continuous. So a transition can appear when the boxes grow. In the plane this happens [[prob.ising.phase-transition]]: with plus boundary conditions the limit of the mean spins is $0$ for small $\beta$ and positive for large $\beta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.ising.false-finite
+requires:
+- atom: prob.ising.false-finite
+  capability: read
+  reason: Every finite graph refutes the claim, and one point already shows what happens.
+- atom: prob.ising.phase-transition
+  capability: read
+  reason: It says for which limit there is a transition.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/IsingModel/FalseFinite.lean
+  declaration: Arche.Lessons.IsingModel.FalseFinite.certificate
+  scope: The claim is false. For every finite graph Z is positive, Z, log Z and all mean spins are real analytic
+    on the plane of (beta, h), and the mean spin is 0 for h = 0; for one vertex Z = 2 cosh(beta h), the mean spin
+    is tanh(beta h), with slope beta at h = 0. Under "What is true", the lemma jump shows for one vertex and beta
+    to infinity that a limit of such functions need not be continuous; the transition in the plane belongs to another
+    atom and is not formalised here.

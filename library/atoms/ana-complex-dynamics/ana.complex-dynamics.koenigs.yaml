@@ -1,0 +1,21 @@
+id: ana.complex-dynamics.koenigs
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Linear coordinates near a fixed point
+gist: Near a fixed point whose multiplier has an absolute value other than 0 and 1, a holomorphic map is a multiplication
+  in suitable coordinates.
+body: |-
+  Let $f$ be holomorphic on an open set that contains $0$, with $f(0)=0$ and $f'(0)=\lambda$, where $\lambda\ne0$ and $|\lambda|\ne1$.
+
+  (Koenigs) There is a holomorphic function $\varphi$ on a disc around $0$ with $\varphi(0)=0$, $\varphi'(0)=1$ and
+  $$\varphi(f(z))=\lambda\,\varphi(z)\quad\text{for all }z\text{ in a disc around }0.$$
+  Two functions with these properties agree on a disc around $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.power-series
+  capability: read
+  reason: Know power series of holomorphic functions.

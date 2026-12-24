@@ -1,0 +1,25 @@
+id: geo.classical-varieties.plane-sections
+kind: statement
+cluster: geo-classical-varieties
+status: draft
+title: Plane sections of a smooth cubic surface
+gist: A plane never cuts a smooth cubic surface in a double line, and lines on the surface lie in the tangent planes
+  of their points.
+body: |-
+  Let $K$ be algebraically closed of characteristic $0$. A form $F\in K[x_0,\ldots,x_3]$ of degree $3$ is *smooth* if its partial derivatives have no common zero except $0$. Then $S=\{F=0\}\subset\mathbb P^3$ is called a *smooth cubic surface*, and for $P=[p]\in S$ the plane $T_P=\{x:\sum_i\partial_iF(p)\,x_i=0\}$ is the *tangent plane* at $P$. It contains $P$.
+
+  Let $F$ be smooth.
+
+  (a) Every line on $S$ that contains $P$ lies in $T_P$.
+
+  (b) Let $E\subset\mathbb P^3$ be a plane. The restriction of $F$ to $E$ is not $0$, and it is not divisible by the square of a linear form.
+
+  (c) If two different lines of $S$ lie in the plane $E$, then $E$ contains exactly three lines of $S$, and the restriction of $F$ to $E$ is the product of three linear forms, which define these lines.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: Know forms and their zeros in projective space.

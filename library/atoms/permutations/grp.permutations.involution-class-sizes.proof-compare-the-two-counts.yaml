@@ -147,3 +147,18 @@ source:
   first: 789
   last: 789
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.involutionCompareCounts
+  scope: Proves parts 1 to 3 for Perm (Fin n), n at least 2, by the steps of the atom in order; part 3 is proved
+    both for the class sizes themselves and in the cancelled form, with the values 15, 15 (degree 6) and 3, 6 (degree
+    4). Step 1 is primeOrderCycleType, which argues from Equiv.Perm.lcm_cycleType that every part divides 2 and
+    that there is at least one part (Mathlib leaves fixed points out of the cycle type). Step 2 is repeatedCycleTypeClass,
+    quoting isConj_iff_cycleType_eq. Step 3 is repeatedCycleTypeCard and singleCycleTypeCard, quoting Equiv.Perm.card_of_cycleType_mul_eq.
+    Step 4 is classSizeQuotient, which cancels n! and shows that comparing the two class sizes is comparing (n-2)!
+    with 2^(k-1) k! (n-2k)!. Step 5 is fixedPointRatioGrowth (strict growth by cross multiplication for every m),
+    followed by growFixedPoints via nextAboveOne, the factor (2k-1+m)/(m+1) in multiplied form. Step 6, the core
+    step, is cycleCountRatioGrowth (strict growth by cross multiplication for k at least 2), followed by growCycleCount
+    via nextAboveOne with the exact factors 2k(2k-1) and 2(k+1), and the base values R(2,0) = 1/2 and R(3,0) = 1
+    inside involutionClassSizeComparison. Step 7 is the split k = 2, k = 3, k at least 4 in involutionClassSizeComparison.
+    No step is left out. The statement's declaration involutionClassSizes is now a projection of this one.

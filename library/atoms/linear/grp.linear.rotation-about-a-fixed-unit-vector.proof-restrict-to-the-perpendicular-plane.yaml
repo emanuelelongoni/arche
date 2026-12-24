@@ -169,3 +169,20 @@ source:
   first: 653
   last: 653
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/EulerRotation.lean
+  declaration: Arche.Lessons.Linear.EulerRotation.rotation
+  scope: 'Proves parts 1 to 5, collected in RotationFacts, for a real 3 by 3 matrix A in SO(3) and a vector u with
+    u . u = 1 and Au = u, by the steps of the atom in order; a positive orthonormal basis beginning with u is a
+    matrix P in SO(3) with first column u, and P⁻¹ is written Pᵀ. Step 1 is changeBasis with blockShape: PᵀAP lies
+    in SO(3), its first column is e₁, and its first row is e₁ because the transpose fixes e₁. Step 2, the core step,
+    is planeBlock: CᵀC = 1 from BᵀB = 1 read in the lower block, det C = 1 from det B = 1, then both alternatives
+    of planeAlternatives with the reflection excluded by its determinant. planeAlternatives is the quoted result
+    grp.linear.o2-rotations-and-reflections (parts 1 and 3) for a linear map of the plane, proved here from Complex.cos_arg
+    and Complex.sin_arg. Step 3 is readOff and columns, with Matrix.trace_mul_comm for the quoted invariance of
+    the trace. Step 4 is the block sameAngle with changeFrame, which applies blockShape and planeBlock to PᵀQ and
+    uses rotAdd (the quoted rule R1), and uniqueAngle for the angle modulo 2π in one basis. Step 5 is fixedLine
+    with axis: full turns give the identity, det(Rot(t) − 1) = 2 − 2cos t, and Matrix.exists_mulVec_eq_zero_iff.
+    Step 6 is the block opposite with reverseFrame, which multiplies P by the matrix of the sign change and the
+    exchange. No step is left out. The existence of a positive orthonormal basis beginning with u, which the statement
+    asserts and the proof atom does not prove, is the lemma frame. The declaration is also the statement''s certificate.'

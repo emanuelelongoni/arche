@@ -1,0 +1,27 @@
+id: ring.differentials.etale
+kind: statement
+cluster: ring-differentials
+status: draft
+title: Adjoin a simple root
+gist: If a polynomial has an invertible derivative at its root, the root moves in exactly one way when the ring
+  is enlarged by small elements.
+body: |-
+  Let $R$ be a ring, $f,g\in R[x]$ and $B=R[x,y]/(f(x),\,g(x)y-1)$. This is the ring that arises from $R$ by adjoining a root of $f$ at which $g$ is invertible. Suppose that $f'(x)$ is invertible in $B$. For monic $f$ such an algebra is called *standard étale*.
+
+  (a) $B$ is étale over $R$, and $\Omega_{B/R}=0$.
+
+  (b) Let $C$ be any ring, $N\subseteq C$ an ideal with $N^m=0$ for some $m\ge1$, $f\in C[x]$ and $a\in C$. If $f(a)\in N$ and the class of $f'(a)$ in $C/N$ is invertible, then there is exactly one $b\in C$ with $b-a\in N$ and $f(b)=0$.
+
+  (c) If $R=K$ is a field and $f\ne0$, then $B$ is isomorphic to a product of finitely many fields, each of which is a finite extension of $K$ with separable elements. The product may be empty, and then $B=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.derivation
+  capability: read
+  reason: Know liftings and étale algebras.
+relations:
+- relation: same-idea-as
+  target: nt.padic.hensel
+  reason: There the small elements are those with a small absolute value, and one needs infinitely many corrections.

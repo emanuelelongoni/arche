@@ -25,3 +25,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Extremal/FourCycles.lean
+  declaration: Arche.Lessons.Extremal.FourCycles.witness
+  scope: 'The claim is refuted by one edge, and also by the polarity graph of every prime q (constructed in Polarity.lean):
+    it has no cycle of length four and at least (n^(3/2)-n)/2 edges, its closed walks of length four have x1=x3
+    or x2=x4, and there are at most 2 sum d(z)^2 of them. The order n^2 is made explicit: n^2 <= 2 sum d(z)^2 <=
+    4n^2 and n^2/4 <= p^4 n^4 <= 4n^2. What is true is certified for every finite graph with n >= 1 vertices, at
+    least p^4 n^4 - 2n^3 families of different vertices, and the quotient of the two terms tends to 0 for fixed
+    p.'

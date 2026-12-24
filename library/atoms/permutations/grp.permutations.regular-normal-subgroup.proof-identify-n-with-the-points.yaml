@@ -129,3 +129,18 @@ source:
   first: 735
   last: 735
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/RegularNormalSubgroup.lean
+  declaration: Arche.Lessons.Permutations.RegularNormalSubgroup.regularNormalSubgroup
+  scope: 'Proves parts 1 to 4 for an arbitrary type X with a chosen point x, a subgroup G of its permutations and
+    a normal subgroup N of G that is transitive and in which only the identity fixes a point, by the steps of the
+    atom in order; nothing is assumed finite. Step 1 is the block bij: surjective by transitivity, injective by
+    applying freeness to b⁻¹a, and θ(1) = x. Step 2, the core step, is equivariance with conjugate (conjugation
+    restricted to N, defined by normality) and transport, which turns an element of G carrying one tuple of points
+    to another into an element fixing x that conjugates the labels. Step 3 is the block for pairs, with equal orders
+    from the repository''s conjugationPreservesStructure. Step 4 is three: a label c outside 1, a, a⁻¹ and the contradiction
+    with conjugation respecting inverses. Step 5 is four: triples are extended to quadruples, three gives that every
+    element squares to 1 since N does not have three elements, then 1, a, b, ab are different, a label c outside
+    them, and the contradiction with conjugation respecting products. No step is left out. k-transitive is TransitiveOnTuples:
+    an injection from Fin k into X exists and any injective k-tuple is carried to any other. The declaration is
+    also the statement''s certificate.'

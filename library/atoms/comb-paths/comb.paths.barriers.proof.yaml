@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The paths from $a$ to $b$ that touch $0$ correspond to all paths from $a$ to $-b$: reflect in $0$ the part after the first touch. Every path from $a$ to $-b$ touches $0$. So there are $N(n,-b-a)=N(n,a+b)$ of them.
 
-  *Step 2.* Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$. The reflections $x\mapsto-x$ and $x\mapsto2h-x$ map $E$ to itself and change the signs. The only element of $E$ between $0$ and $h$ is $b$, and $0,h\notin E$. This is immediate. The numbers $b+2kh$ and $-b+2lh$ are different, because $b$ is not a multiple of $h$.
+  *Step 2.* Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$, for integers $k$; then the reflections $x\mapsto-x$ and $x\mapsto2h-x$ map $E$ to itself and change the signs, the only element of $E$ between $0$ and $h$ is $b$, and $0,h\notin E$. The signs are well defined: the numbers $b+2kh$ and $-b+2lh$ are different, because $b$ is not a multiple of $h$. The two reflections send $b+2kh$ to $-b-2kh$ and to $-b+2(1-k)h$. Between $-h$ and $h$ the set $E$ has only the elements $b$ and $-b$, since its elements with the same sign differ by multiples of $2h$.
 
   *Step 3.* Part (b) holds. The sum in (b) counts all paths of $n$ steps from $a$ to points of $E$, with the sign of the end point. Pair the paths that touch $0$ or $h$: reflect the part after the first touch in the wall that is touched. The first touch is the same for the new path, so this is an involution, and it changes the sign. So these paths cancel. The others stay between $0$ and $h$, and so they end in $b$ with the sign $+$. $\blacksquare$
 source:
@@ -31,10 +31,20 @@ steps:
   output: Part (a) holds.
   title: One wall
 - id: s2
-  output: Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$.
+  output: Let $E$ be the set of all numbers $b+2kh$, with the sign $+$, and $-b+2kh$, with the sign $-$, for integers
+    $k$; then the reflections $x\mapsto-x$ and $x\mapsto2h-x$ map $E$ to itself and change the signs, the only element
+    of $E$ between $0$ and $h$ is $b$, and $0,h\notin E$.
   title: Images of the end point
 - id: s3
   output: Part (b) holds.
   title: Two walls
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LatticePaths/Barriers.lean
+  declaration: Arche.Lessons.LatticePaths.Barriers.barriers
+  scope: The closed form of N(n,d), part (a) and part (b), for paths as lists of n steps +1 or −1. The reflection
+    of all steps after the first touch is defined explicitly and proved to be an involution that keeps the first
+    touch and moves the end point to its mirror image in the touched wall. In (b) the sum over all integers k is
+    Mathlib's sum of a family with finite support, and the finiteness is part of the theorem; the signed set E of
+    the prose is the function sign, and the paths that touch a wall cancel in pairs.

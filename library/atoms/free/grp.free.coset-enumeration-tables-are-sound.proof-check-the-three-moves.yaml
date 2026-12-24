@@ -138,3 +138,16 @@ source:
   first: 764
   last: 764
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumeration.lean
+  declaration: Arche.Lessons.Free.CosetEnumeration.tablesAreSound
+  scope: All four steps, as an induction along Reachable. Step 1 is start_ok. Step 2 is Labels.walk for (i), Labels.fixes
+    for (ii), using PresentedGroup.one_of_mem for a relator and Subgroup.subset_closure for a subgroup generator
+    at row 1, and Labels.scan for (iii), which cancels the value of the part read backwards. Step 3 is Adds.labels
+    (both new entries are true) with the define and deduce cases of Step.sound and Step.connected; the label of
+    the new row is the coset of the old row times the letter. Step 4 is Merge.labels, where the relation of equal
+    labels is shown to be an equivalence relation containing the pair and closed under rule (C), so that it contains
+    the smallest such relation, together with Step.entry and Step.walk (a walk of the old table is a walk between
+    the survivors in the new one) and the coincide case of Step.connected. The formula and uniqueness at the end
+    of the prose are the blocks formula and the last lines of tablesAreSound. No step is omitted. The file specifies
+    the moves as relations and does not prove that a table satisfying the specification of a move exists.

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The map $A$ exists and is self-adjoint. As $|N|=1$, $N_u$ and $N_v$ are perpendicular to $N$, so they lie in the tangent plane. Differentiation of $\langle N,X_u\rangle=0$ and $\langle N,X_v\rangle=0$ gives
+  *Step 1.* The map $A$ exists and is self-adjoint. As $X$ has three continuous derivatives and $X_u\times X_v\ne0$, the normal $N$ has two. As $|N|=1$, $N_u$ and $N_v$ are perpendicular to $N$, so they lie in the tangent plane. Differentiation of $\langle N,X_u\rangle=0$ and $\langle N,X_v\rangle=0$ gives
   $$\langle AX_u,X_u\rangle=L,\quad\langle AX_u,X_v\rangle=M=\langle AX_v,X_u\rangle,\quad\langle AX_v,X_v\rangle=P.$$
 
   *Step 2.* The formulas for $K$ and $H$ hold. Let $a$ be the matrix of $A$ in the basis $X_u,X_v$. The first step says $\begin{pmatrix}E&F\\F&G\end{pmatrix}a=\begin{pmatrix}L&M\\M&P\end{pmatrix}$. Take determinants to get $K$. Multiply by the inverse matrix $\frac1{EG-F^2}\begin{pmatrix}G&-F\\-F&E\end{pmatrix}$ and take the trace to get $2H$.
@@ -46,3 +46,15 @@ steps:
   title: Curves
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Surfaces/Curvature.lean
+  declaration: Arche.Lessons.Surfaces.Curvature.curvature
+  scope: 'The whole statement for a C³ patch X on an open U, with N, E, F, G, L, M, P and the tangent plane as in
+    geo.surfaces.patch (Patch.lean): exactly one shape operator, self-adjoint, with two eigenvalues, K and H their
+    product and mean, both formulas, and for γ = X∘c with |γ''| = 1 on an open set of times the equality ⟨γ'''',N⟩
+    = ⟨Aγ'',γ''⟩ and Euler''s formula for the angle with any eigenvector for κ₁. As in the prose: N_u, N_v are tangent
+    since |N| = 1, ⟨N,X_u⟩ = ⟨N,X_v⟩ = 0 is differentiated, the Gram matrix times a is the matrix of the second
+    form (determinant, then trace with the inverse), and N'' = -Aγ'' along γ. The differentiability of N is proved
+    from the patch. A curve on the surface is X∘c with c twice continuously differentiable, as in the definition
+    of a patch; the spectral theorem is taken from Mathlib for the existence of the eigenvalues, and the second
+    eigenvector is the unit vector perpendicular to the given one.'

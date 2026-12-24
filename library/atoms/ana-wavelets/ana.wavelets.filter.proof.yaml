@@ -1,0 +1,61 @@
+id: ana.wavelets.filter.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Even and odd entries change places
+gist: In the partner sequence the entries at even places come from odd places, so each unit vector gets its full
+  length from both families together.
+body: |-
+  *The idea*
+
+  Only orthonormality needs a computation. For completeness it is enough to measure the unit vectors.
+
+  *The argument*
+
+  Let $h^{(k)}=(h_{n-2k})_n$ and $g^{(k)}=(g_{n-2k})_n$.
+
+  *Step 1.* The sequences $h^{(k)}$ and $g^{(k)}$, $k\in\mathbb Z$, are orthonormal. For the $h^{(k)}$ this is the assumption, after a translation. We have
+  $$\langle g^{(0)},g^{(k)}\rangle=\sum_n(-1)^n\overline{h_{1-n}}\,(-1)^{n-2k}h_{1-n+2k}=\sum_m\overline{h_m}\,h_{m+2k},$$
+  and this is the conjugate of $\langle h^{(0)},h^{(-k)}\rangle$. So it is $1$ for $k=0$ and $0$ otherwise. For the mixed products let
+  $$c=\langle h^{(0)},g^{(k)}\rangle=\sum_nh_n(-1)^{n-2k}h_{1-n+2k}.$$
+  Replace $n$ by $1-n+2k$. The two factors $h$ change places, and the sign changes, since $1-n+2k$ and $n$ have different parity. So $c=-c$ and $c=0$. The general case follows by translation by an even number.
+
+  *Step 2.* Each unit vector $e_m$ of $\ell^2(\mathbb Z)$ lies in the closed span of these sequences. The sum of the squares of its coefficients is
+  $$\sum_k|h_{m-2k}|^2+\sum_k|g_{m-2k}|^2=\sum_k|h_{m-2k}|^2+\sum_k|h_{1-m+2k}|^2=\sum_{n\in\mathbb Z}|h_n|^2=1,$$
+  because $m-2k$ runs through the numbers with the parity of $m$ and $1-m+2k$ through those with the other parity. Let $p$ be the projection of $e_m$ to the closed span. By [[ana.hilbert.orthonormal]] $\|p\|^2=1=\|e_m\|^2$, so $e_m=p$. The unit vectors span a dense subspace. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.filter
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: A vector whose coefficients have the full sum of squares lies in the closed span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequences $h^{(k)}$ and $g^{(k)}$, $k\in\mathbb Z$, are orthonormal.
+  title: Orthonormal
+- id: s2
+  output: Each unit vector $e_m$ of $\ell^2(\mathbb Z)$ lies in the closed span of these sequences.
+  title: Complete
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\sum_nh_n\overline{h_{n-2k}}$ is $1$ for $k=0$ and $0$ otherwise
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Wavelets/Filter.lean
+  declaration: Arche.Lessons.Wavelets.Filter.certificate
+  scope: 'The full statement in ℓ²(ℤ), for complex sequences: the family of the two kinds of translates has the
+    stated entries, is orthonormal, and its closed span is everything. The steps are those of the text: the products
+    of the partner sequences by the substitution 1-n, the mixed products by the substitution 1-n+2k that changes
+    the sign, and for completeness the squares of the coefficients of a unit vector, with the indices m-2k and 1-m+2k
+    running through ℤ.'

@@ -1,0 +1,19 @@
+id: geo.integral.steiner
+kind: statement
+cluster: geo-integral
+status: draft
+title: Steiner's formula in the plane
+gist: The area of the points within a given distance of a convex set is a quadratic polynomial in the distance.
+body: |-
+  For every nonempty compact convex set $K\subseteq\mathbb R^2$ and every $r\ge0$
+  $$A(K+rB)=A(K)+r\,P(K)+\pi r^2.$$
+
+  The set $K+rB$ consists of all points with a distance of at most $r$ from $K$. For a polygon the formula can be seen in a drawing. There is a rectangle of the height $r$ on each side, and the sectors at the corners form one disc.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.body
+  capability: read
+  reason: Know the sum of two convex sets and the perimeter.

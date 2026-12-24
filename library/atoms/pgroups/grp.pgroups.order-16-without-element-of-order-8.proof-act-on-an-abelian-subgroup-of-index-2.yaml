@@ -287,3 +287,22 @@ source:
   path: library/migration/source/blueprint/grp.pgroups.yaml
   first: 660
   last: 660
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16WithoutElementOfOrder8.lean
+  declaration: Arche.Lessons.PGroups.Order16WithoutElementOfOrder8.actOnAbelianSubgroup
+  scope: 'All seven steps, with no hypothesis beyond those of the statement. Step 1: collect and normalMap evaluate
+    normal forms and prove multiplicativity from the listed relations; recognizeBy4, recognizeShear, recognizeTimesD,
+    recognizeTimesQ and recognizeCentral get surjectivity from generation and bijectivity from the order 16 (lemma
+    onto). Step 2: the two inherited atoms have no certificate of their own, so what the step needs is proved in
+    the file. orderFourthAbelian (for grp.pgroups.order-p-fourth-abelian-subgroup, order 16 only) takes a normal
+    subgroup of order 4 from Mathlib, bounds the index of its centraliser (centralizerIndex) and proves commutativity
+    by a cyclic central quotient; abelianEight with basis42 (for grp.pgroups.abelian-order-p-cubed, the non-cyclic
+    case of order 8 only) splits off an element of order 4. Step 3: outsideElement and Outside.moves, Outside.twice,
+    Outside.fixes, Outside.squareFormula, Outside.replace are the four facts and the change of t. Step 4: elementaryBasis
+    makes the three choices of e_2, then elementaryCase, elementaryD and elementaryC treat the two squares. Step
+    5: Basis42.words, Basis42.changeA, Basis42.changeB and actions42 examine the eight candidates and make the two
+    changes of generators. Step 6: squares42 with formI, formII, formIII (and inversionB, centralCase, shearCase,
+    reversedCase) reduce the square and apply recognition in the six final cases. Step 7: exactlyOne, from the certificate
+    of grp.pgroups.order-16-invariants. In the recognition of model (b) the exponent of b is split into a power
+    of the central element b^2 and a binary exponent, and Mathlib''s normal forms of D_4 and Q_8 are translated
+    into those of the prose; these are changes of coordinates inside the same argument.'

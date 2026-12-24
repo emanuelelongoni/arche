@@ -1,0 +1,30 @@
+id: ana.univalent.equation
+kind: statement
+cluster: ana-univalent
+status: draft
+title: Loewner's equation
+gist: A differential equation with a moving point on the unit circle produces injective functions and shows their
+  first coefficients.
+body: |-
+  Let $T>0$, and let $\kappa:[0,T]\to\mathbb C$ be continuous with $|\kappa(t)|=1$ for all $t$.
+
+  (a) For each $z\in D$ there is exactly one differentiable function $t\mapsto g(t,z)$ from $[0,T]$ to $D$ with $g(0,z)=z$ and
+  $$\frac{\partial g}{\partial t}=-g\cdot\frac{1+\kappa(t)g}{1-\kappa(t)g}.$$
+
+  (b) For each $t$ the function $f_t(z)=e^tg(t,z)$ belongs to $S$.
+
+  (c) The second and the third coefficient of $f_t$ are
+  $$a_2(t)=-2\int_0^t\kappa(s)e^{-s}ds,\qquad a_3(t)=a_2(t)^2-2\int_0^t\kappa(s)^2e^{-2s}ds.$$
+
+  For the constant $\kappa=-1$ the solution is given by $k(g(t,z))=e^{-t}k(z)$ with the Koebe function $k$, since $\frac{k(g)}{k'(g)}=g\frac{1-g}{1+g}$. In this case $g(t,\cdot)$ for $t>0$ maps $D$ onto $D$ without a segment that starts at the point $-1$ of the circle. Loewner derived the equation for maps onto discs without a slit. That such maps satisfy it is not proved here and not used.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know the class $S$.
+- atom: ana.contract.picard
+  capability: read
+  reason: Know when a differential equation has exactly one solution.

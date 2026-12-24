@@ -1,0 +1,95 @@
+id: ana.cstar.monotone-squares.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: An inequality that improves itself
+gist: The rule gives an inequality between the real and the imaginary part of ab, and each use of it gives a better
+  constant.
+body: |-
+  *The idea*
+
+  Let $ab=c+id$ with self-adjoint $c$ and $d$. If $d=0$, then $ab=(ab)^*=ba$. The rule gives $d^2\le c^2$ for all positive $a$ and $b$. If we use this again for other elements, we get $\lambda d^2\le c^2$ with larger and larger $\lambda$.
+
+  *The argument*
+
+  *Step 1.* If $A$ is commutative, then $0\le a\le b$ implies $a^2\le b^2$. By [[ana.banach-algebras.c-star]] $A$ is an algebra of continuous functions, and positive elements are the functions with values in $[0,\infty)$.
+
+  From now on let the rule in (a) hold.
+
+  *Step 2.* For $a,b\ge0$ we have $ab+ba\ge0$. For every real $\varepsilon>0$ we have $0\le a\le a+\varepsilon b$. So $a^2\le(a+\varepsilon b)^2$, which means $\varepsilon(ab+ba)+\varepsilon^2b^2\ge0$. Divide by $\varepsilon$, and let $\varepsilon\to0$. The set of positive elements is closed [[ana.cstar.positive]].
+
+  *Step 3.* For $a,b\ge0$ let $ab=c+id$ with $c=\frac{ab+ba}2$ and $d=\frac{ab-ba}{2i}$. Then $c\ge0$ and $d^2\le c^2$. The first assertion is the second step. The element $bab$ is positive. So by the second step
+  $$0\le a(bab)+(bab)a=(ab)^2+(ba)^2=(c+id)^2+(c-id)^2=2(c^2-d^2).$$
+
+  *Step 4.* If $\lambda\ge1$ is a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$, then $\lambda'd^2\le c^2$ for all $a,b\ge0$, where $\lambda'=\sqrt{\lambda^2+2\lambda-1}$. The product of the positive elements $a$ and $bab$ is
+  $$(ab)^2=(c+id)^2=(c^2-d^2)+i(cd+dc).$$
+  So the hypothesis for $a$ and $bab$ gives $\lambda(cd+dc)^2\le(c^2-d^2)^2$. We have
+  $$(cd+dc)^2=cd^2c+dc^2d+\bigl(c(dcd)+(dcd)c\bigr).$$
+  The first term is positive. The bracket is positive by the second step, because $c\ge0$ and $dcd\ge0$. Since $c^2\ge\lambda d^2$, the second term satisfies $dc^2d\ge\lambda d^4$ [[ana.cstar.order]]. So $\lambda^2d^4\le(c^2-d^2)^2=c^4+d^4-(c^2d^2+d^2c^2)$. By the second step for $c^2-\lambda d^2$ and $d^2$ we have $c^2d^2+d^2c^2\ge2\lambda d^4$. Hence
+  $$(\lambda^2+2\lambda-1)\,d^4\le c^4.$$
+  Take square roots [[ana.cstar.order]].
+
+  *Step 5.* The algebra $A$ is commutative. By the third step the hypothesis of the fourth step holds for $\lambda=1$. For $\lambda\ge1$ we have $\lambda'\ge\sqrt{\lambda^2+1}$. So after $n$ steps the constant is at least $\sqrt{n+1}$. Hence $d^2\le\frac1{\sqrt{n+1}}c^2$ for all $n$, and $-d^2\ge0$, because the set of positive elements is closed. So $d^2=0$ and $d=0$. This means $ab=ba$ for all $a,b\ge0$. By [[ana.cstar.positive]] every self-adjoint element is a difference of positive elements, and every element is $h+ik$ with self-adjoint $h$ and $k$. So all elements commute. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.monotone-squares
+requires:
+- atom: ana.cstar.monotone-squares
+  capability: read
+  reason: Know the equivalence.
+- atom: ana.cstar.positive
+  capability: apply
+  reason: Take limits of positive elements and write elements by positive ones.
+- atom: ana.cstar.order
+  capability: apply
+  reason: Take square roots in an inequality and multiply from both sides.
+- atom: ana.banach-algebras.c-star
+  capability: apply
+  reason: Compare elements of a commutative algebra as functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is commutative, then $0\le a\le b$ implies $a^2\le b^2$.
+  title: The commutative case
+- id: s2
+  output: For $a,b\ge0$ we have $ab+ba\ge0$.
+  title: The real part of a product is positive
+- id: s3
+  output: For $a,b\ge0$ let $ab=c+id$ with $c=\frac{ab+ba}2$ and $d=\frac{ab-ba}{2i}$.
+  title: The first inequality
+  after:
+  - s2
+- id: s4
+  output: If $\lambda\ge1$ is a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$, then $\lambda'd^2\le
+    c^2$ for all $a,b\ge0$, where $\lambda'=\sqrt{\lambda^2+2\lambda-1}$.
+  title: A better constant
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The algebra $A$ is commutative.
+  title: Products commute
+  after:
+  - s4
+hypotheses:
+- hypothesis: A is commutative, in (b)
+  used_in:
+  - s1
+- hypothesis: 0 ≤ a ≤ b implies a² ≤ b²
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/MonotoneSquares.lean
+  declaration: Arche.Lessons.CStarAlgebras.MonotoneSquares.monotoneSquares
+  scope: 'The equivalence of the rule for squares and commutativity. The five steps are followed: functions on the
+    character space for a commutative algebra, ab + ba >= 0, d^2 <= c^2 from the elements a and bab, the better
+    constant sqrt(l^2 + 2l - 1), and the limit after n steps with the constant sqrt(n + 1). Gelfand duality for
+    unital commutative algebras is cited from Mathlib.'

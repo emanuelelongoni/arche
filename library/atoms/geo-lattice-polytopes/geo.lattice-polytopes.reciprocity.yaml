@@ -1,0 +1,22 @@
+id: geo.lattice-polytopes.reciprocity
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Reciprocity of Ehrhart and Macdonald
+gist: The counting polynomial at negative numbers counts the lattice points in the interior.
+body: |-
+  Let $P$ be a lattice polytope of dimension $d$ and $L_P$ its Ehrhart polynomial. For every integer $t\ge1$ the number of lattice points in the relative interior of $tP$ is
+  $$(-1)^dL_P(-t).$$
+
+  For the segment $P=[0,1]$ this says that $[0,t]$ has $t-1$ lattice points in its interior, and $L_P(-t)=-t+1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.ehrhart
+  capability: read
+  reason: Know the polynomial and its values at negative integers.
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know the relative interior of a polytope.

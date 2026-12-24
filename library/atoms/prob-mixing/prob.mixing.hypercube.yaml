@@ -1,0 +1,26 @@
+id: prob.mixing.hypercube
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Cutoff for the walk on the cube
+gist: A walk that renews one random coordinate in each step is far from uniform just before half of n log n steps,
+  and close to uniform just after.
+body: |-
+  Let $n\ge1$ and $S=\{0,1\}^n$. In each step choose one of the $n$ coordinates uniformly, and replace it by $0$ or $1$ with probability $\frac12$ each, independently of the past. So with probability $\frac12$ nothing changes. The uniform distribution $\pi$ on $S$ is stationary. By symmetry the distance $d(t)=\|P^t_x-\pi\|$ does not depend on the starting point $x$. Let $c\ge0$.
+
+  (a) If $t\ge\frac12n\log n+cn$, then $d(t)\le\frac12\bigl(e^{e^{-2c}}-1\bigr)^{1/2}$.
+
+  (b) If $n\ge2$ and $0\le t\le\frac12n\log n-cn$, then $d(t)\ge1-12\,e^{-2c}$.
+
+  For $c=3$ the first bound is less than $0.026$ and the second is more than $0.97$. The time between the two is $6n$ steps, which is short compared with $\frac12n\log n$ if $n$ is very large.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.distance
+  capability: read
+  reason: Know the total variation distance.
+- atom: prob.finite.space
+  capability: read
+  reason: Know expectation, variance and the uniform distribution.

@@ -1,0 +1,45 @@
+id: ana.univalent.koebe.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Send an omitted value to infinity
+gist: Two second coefficients differ by the reciprocal of the omitted value, and both are at most two.
+body: |-
+  *The argument*
+
+  *Step 1.* If $w$ is not a value of $f$, then $|w|\ge\frac14$. By part (d) of [[ana.univalent.operations]] the function $\frac{wf}{w-f}$ belongs to $S$ and has the second coefficient $a_2+\frac1w$. By [[ana.univalent.bieberbach-two]] $\bigl|a_2+\frac1w\bigr|\le2$ and $|a_2|\le2$. So $\frac1{|w|}\le4$.
+
+  *Step 2.* If $f$ omits $w$ with $|w|=\frac14$, then $f$ is a rotation of the Koebe function. In this case $\frac1{|w|}=4$, so $|a_2|=2$ in the estimate of the first step. Use the case of equality in [[ana.univalent.bieberbach-two]].
+
+  The statement for $h$ follows if the theorem is applied to $\frac{h-h(0)}{h'(0)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.koebe
+requires:
+- atom: ana.univalent.operations
+  capability: apply
+  reason: Change the second coefficient by the reciprocal of an omitted value.
+- atom: ana.univalent.bieberbach-two
+  capability: apply
+  reason: Bound both second coefficients.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w$ is not a value of $f$, then $|w|\ge\frac14$.
+  title: Omitted values are not small
+- id: s2
+  output: If $f$ omits $w$ with $|w|=\frac14$, then $f$ is a rotation of the Koebe function.
+  title: Equality
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Univalent/Quarter.lean
+  declaration: Arche.Lessons.Univalent.Quarter.quarter
+  scope: Every w with |w| < 1/4 is a value of every f in S; the Koebe function is in S and omits -1/4, so no greater
+    radius works; an omitted value with |w| = 1/4 occurs only for rotations of the Koebe function; and h(D) contains
+    the open disc around h(0) with radius |h'(0)|/4 for every injective holomorphic h. The proof compares the second
+    coefficients of f and wf/(w-f) as in the prose.

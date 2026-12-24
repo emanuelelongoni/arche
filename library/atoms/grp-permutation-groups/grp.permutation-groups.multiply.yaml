@@ -1,0 +1,26 @@
+id: grp.permutation-groups.multiply
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Regular normal subgroups of multiply transitive groups
+gist: If a group acts k-transitively on a finite set with k at least 2 and has a regular normal subgroup, this subgroup
+  is a vector space over a prime field, and k is at most 4.
+body: |-
+  Let $X$ be a finite set, let $k\ge2$, and let $G$ act $k$-transitively on $X$. Suppose that $G$ has a normal subgroup $N$ that acts regularly on $X$.
+
+  (a) $N$ is an elementary abelian $p$-group for a prime $p$. So $|X|=p^m$ with $m\ge1$.
+
+  (b) If $k\ge3$, then $p=2$ or $|X|=3$.
+
+  (c) If $k\ge4$, then $k=4$ and $|X|=4$, and $G$ induces all $24$ permutations of $X$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.multiply-transitive
+  capability: read
+  reason: Know k-transitive actions.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Know elementary abelian groups.

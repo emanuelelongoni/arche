@@ -1,0 +1,62 @@
+id: nt.continued-fractions.eg-pi
+kind: example
+cluster: nt-continued-fractions
+status: draft
+title: Fractions near pi
+gist: The partial quotient 292 explains why one old fraction for pi is so good.
+body: |-
+  *The digits*
+
+  From $\pi=3.14159265358979\ldots$ the rule with integral parts gives
+  $$\pi=[3;7,15,1,292,\ldots].$$
+
+  *The convergents*
+
+  The first convergents are
+  $$\frac31,\quad\frac{22}7,\quad\frac{333}{106},\quad\frac{355}{113},\quad\frac{103993}{33102}.$$
+
+  *A large digit*
+
+  The digit after the convergent $\frac{355}{113}$ is $292$. By [[nt.continued-fractions.error]] the error of this fraction is less than
+  $$\frac1{292\cdot113^2}<0.00000027.$$
+  For a general number one can only promise that some fraction with the denominator $113$ has an error of at most $\frac1{226}$. No fraction with a denominator less than $33102$ has a smaller value of $|q\pi-p|$ than $\frac{355}{113}$.
+
+  *Between three and twenty-two sevenths*
+
+  The intermediate fractions with $k=0$ are $\frac41,\frac72,\frac{10}3,\frac{13}4,\frac{16}5,\frac{19}6$. The first three are farther from $\pi$ than $3$. The fraction $\frac{13}4$ is closer to $\pi$ than $3$, and it is a best approximation of the first kind. It is not one of the second kind, because $|4\pi-13|>0.4$ and $|\pi-3|<0.2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: apply
+  reason: Compute partial quotients and convergents.
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: Estimate the error from the next partial quotient.
+- atom: nt.continued-fractions.best
+  capability: apply
+  reason: Compare convergents and intermediate fractions.
+- atom: nt.approx.pi
+  capability: apply
+  reason: Know that the expansion does not end.
+parts:
+- id: the-digits
+  title: The digits
+- id: the-convergents
+  title: The convergents
+- id: a-large-digit
+  title: A large digit
+- id: between-three-and-twenty-two-sevenths
+  title: Between three and twenty-two sevenths
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Pi.lean
+  declaration: Arche.Lessons.ContinuedFractions.Pi.pi_example
+  scope: 'All claims of the example: the partial quotients 3, 7, 15, 1, 292 by the rule with integral parts, from
+    Mathlib''s decimal bounds for π; the five convergents; the error of 355/113 below 1/(292·113²) by the certified
+    error formula, and this bound below 0.00000027; that 1/226 is the best general bound for the denominator 113;
+    that |vπ - u| ≥ |113π - 355| for every denominator v < 33102; the six intermediate fractions with k = 0; that
+    4/1, 7/2 and 10/3 are farther from π than 3; and that 13/4 is closer than 3 and best of the first but not of
+    the second kind, with the two numerical bounds. That 13/4 is best of the first kind is checked for the denominators
+    1 to 4 one by one.'

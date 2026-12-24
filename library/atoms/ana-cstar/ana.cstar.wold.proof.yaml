@@ -1,0 +1,76 @@
+id: ana.cstar.wold.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: What is not in the image
+gist: The part of the space that is lost by one step is moved on by the next steps, and what is never lost is the
+  unitary part.
+body: |-
+  *The idea*
+
+  The space is $L$ and $V(H)$. Apply this to $V(H)$ again: it is $V(L)$ and $V^2(H)$. After $n$ steps the space is $L\oplus\cdots\oplus V^{n-1}(L)\oplus V^n(H)$.
+
+  *The argument*
+
+  The image of a closed subspace under an isometry is complete, so it is closed.
+
+  *Step 1.* The subspaces $V^n(L)$ with $n\ge0$ are pairwise orthogonal, and for every $n\ge0$ the space $H$ is the orthogonal sum of $L,V(L),\ldots,V^{n-1}(L)$ and $V^n(H)$. For $n=1$ this is the definition of $L$: a vector $x$ is perpendicular to $V(H)$ if and only if $\langle V^*x,y\rangle=0$ for all $y$. Apply the isometry $V^n$ to $H=L\oplus V(H)$. It preserves the inner product, so $V^n(H)=V^n(L)\oplus V^{n+1}(H)$. The claim follows by induction.
+
+  *Step 2.* The orthogonal complement of $H_s$ is $H_u$. A vector is perpendicular to all $V^n(L)$ if and only if it is perpendicular to $L,\ldots,V^{n-1}(L)$ for every $n$. By the first step this means that it is in $V^n(H)$ for every $n$.
+
+  *Step 3.* The space $H_u$ is mapped to itself by $V$ and $V^*$, and $V$ is unitary on it. Since $V^{n+1}(H)\subseteq V^n(H)$, $V$ maps $H_u$ into itself. Let $x\in H_u$ and $n\ge0$. Then $x=V^{n+1}y$ for some $y$, and $V^*x=V^ny\in V^n(H)$. So $V^*x\in H_u$, and $x=VV^*x$, because $x\in V(H)$. So $V$ maps $H_u$ onto itself.
+
+  *Step 4.* The space $H_s$ is mapped to itself by $V$ and $V^*$, and $V$ acts on it as the shift of the sequences in $L$. By the third step the orthogonal complement of $H_u$ is mapped to itself by $V^*$ and $V$. Let $x\in H_s$, and let $x_n$ be its perpendicular projection to the closed subspace $V^n(L)$ [[ana.measure.projection]]. The $x_n$ are pairwise orthogonal, and $x-(x_0+\cdots+x_{n-1})$ is perpendicular to $x_0,\ldots,x_{n-1}$. So $\sum_{k<n}\|x_k\|^2\le\|x\|^2$ for every $n$, and the sum $\sum x_n$ converges in $H_s$. The vector $x-\sum x_n$ is in $H_s$ and perpendicular to every $V^n(L)$. So it is perpendicular to $H_s$, and it is $0$. If $x=\sum y_n$ with $y_n\in V^n(L)$, then $y_n$ is the projection $x_n$. So the sum is unique. We have $x_n=V^nl_n$ with exactly one $l_n\in L$, and $\|x_n\|=\|l_n\|$. Then $V\sum V^nl_n=\sum V^{n+1}l_n$. If $L=0$, then $H=V(H)$ and $V$ is unitary. If $V$ is unitary, then $V^*$ is injective and $L=0$. For $l\in L$ of length $1$ the vectors $V^nl$ are orthonormal by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.wold
+requires:
+- atom: ana.cstar.wold
+  capability: read
+  reason: Know the two parts.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Project on each of the orthogonal closed subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subspaces $V^n(L)$ with $n\ge0$ are pairwise orthogonal, and for every $n\ge0$ the space $H$ is the
+    orthogonal sum of $L,V(L),\ldots,V^{n-1}(L)$ and $V^n(H)$.
+  title: Orthogonal copies of L
+- id: s2
+  output: The orthogonal complement of $H_s$ is $H_u$.
+  title: The complement of the shift part
+  after:
+  - s1
+- id: s3
+  output: The space $H_u$ is mapped to itself by $V$ and $V^*$, and $V$ is unitary on it.
+  title: The unitary part
+- id: s4
+  output: The space $H_s$ is mapped to itself by $V$ and $V^*$, and $V$ acts on it as the shift of the sequences
+    in $L$.
+  title: The shift part
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: V preserves lengths
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Wold.lean
+  declaration: Arche.Lessons.CStarAlgebras.Wold.wold
+  scope: 'All assertions of the statement for a bounded linear V with |Vx| = |x|: L as the orthogonal complement
+    of V(H), the finite decompositions, H_u and H_s as orthogonal complements of each other, invariance under V
+    and V*, V unitary on H_u, the unique square summable sequence of components in H_s, the shift, V unitary if
+    and only if L = 0, and the orthonormal family of a unit vector of L. The four steps are those of the prose;
+    the sum of an orthogonal family of closed subspaces is Mathlib''s.'

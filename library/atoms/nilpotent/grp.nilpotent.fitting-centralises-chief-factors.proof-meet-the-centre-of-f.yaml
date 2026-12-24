@@ -164,3 +164,23 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 537
   last: 537
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingActions.lean
+  declaration: Arche.Lessons.Nilpotent.FittingActions.meetTheCentreOfF
+  scope: 'Proves all three parts for a finite group G by the five steps of the atom. MinimalNormal (non-trivial),
+    ChiefFactor, ChiefSeries (a chain indexed by Fin (n+1) from G to 1 whose steps are chief factors) and factorCentralizer
+    (the preimage of the centraliser of H/K in G/K, with the commutator test memFactor) are defined in the file
+    as in the quoted atoms. Step 1: insideOrApart, a proof in the file of part 1 of the quoted grp.series.minimal-normal-subgroups-commute;
+    in the case N ∩ F = 1 the two normal subgroups commute. Step 2, the core step: the second branch of minimalCase;
+    N ≤ F is a non-trivial normal subgroup of the nilpotent group F (repository certificate fittingSubgroup_isNilpotent),
+    so it meets Z(F) (Mathlib''s inf_center_ne_bot_of_normal, for the quoted grp.nilpotent.normal-meets-centre);
+    N ∩ Z(F) is normal in G because the centre is characteristic in F and F is normal; by minimality N ≤ Z(F). Step
+    3: chiefMinimal proves in the file the forward direction of the quoted grp.series.chief-iff-minimal-normal-factors;
+    quotientCase maps F into G/K, where its image is a nilpotent normal subgroup, so lies in F(G/K), and applies
+    minimalCase there. Step 4: factorNormal and the repository certificate normalIntersectionAndProduct make the
+    intersection I normal; seriesBound proves [I ∩ G_i, I] ≤ I ∩ G_{i+1} (with Subgroup.commutator_comm for the
+    order of the commutator), bounds the lower central series of I by induction and concludes that I is nilpotent,
+    so I ≤ F. Step 5: both inclusions for one chief series, then for the intersection over all chief factors; chainFrom
+    and existsSeries prove in the file that a finite group has a chief series (part 2 of the quoted grp.series.chief-series-exists),
+    including the trivial group. The older fitting_centralises_minimal_normal (part 1 only, through the p-cores)
+    is not used.'

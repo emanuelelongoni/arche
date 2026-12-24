@@ -1,0 +1,45 @@
+id: grp.permutation-groups.false-prime-order.witness
+kind: witness
+cluster: grp-permutation-groups
+status: draft
+title: Twelve lines in a plane of nine points
+gist: The maps az+b over the field with nine elements permute the twelve lines of this plane, and every element
+  of order 2 or 3 fixes a line.
+body: |-
+  Let $\mathbb F_9=\{a+bi:a,b\in\mathbb F_3\}$ with $i^2=-1$. We regard it as a plane over $\mathbb F_3$. Its lines are the sets $\{u+sv:s\in\mathbb F_3\}$ with $u,v\in\mathbb F_9$ and $v\ne0$. There are $\frac{9\cdot8}{3\cdot2}=12$ of them. Let $G$ be the group of the $72$ maps $z\mapsto az+b$ with $a,b\in\mathbb F_9$ and $a\ne0$. It permutes the lines.
+
+  *It is transitive.* The map $z\mapsto vz+u$ carries the line $\mathbb F_3$ to the line $\{u+sv\}$.
+
+  *Elements of prime order.* As $72=2^3\cdot3^2$, a prime order is $2$ or $3$. Let $g(z)=az+b$. Then $g^m(z)=a^mz+b(1+a+\cdots+a^{m-1})$.
+
+  - If $g$ has order $2$, then $a^2=1$. For $a=1$ we would have $g^3=1$, and $g$ would be $1$. So $a=-1$. Then $g$ fixes the point $w=-b$, because $-w+b=2b=-b=w$. For every $v\ne0$ it carries $w+sv$ to $w-sv$. So it fixes every line through $w$.
+  - If $g$ has order $3$, then $a^3=1$. As $a^8=1$, we get $a=1$, and $b\ne0$. So $g$ fixes the line $\{sb:s\in\mathbb F_3\}$.
+
+  So every element of prime order fixes a line, and the claim is false.
+
+  *What is true*
+
+  By [[grp.actions.derangement-exists]] some element of $G$ fixes no line. One example is $z\mapsto iz$, which has order $4$. It sends the direction $\{v,-v\}$ of a line to $\{iv,-iv\}$, and $iv\ne\pm v$. A theorem of Fein, Kantor and Schacher says that a finite transitive group on at least two points always contains an element of prime power order without fixed points. Its known proof uses the classification of the finite simple groups and is not given here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.permutation-groups.false-prime-order
+requires:
+- atom: grp.permutation-groups.false-prime-order
+  capability: read
+  reason: Test the claim on a set with twelve elements.
+- atom: grp.actions.derangement-exists
+  capability: recognise
+  reason: Compare with the statement without a condition on the order.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/FalsePrimeOrder.lean
+  declaration: Arche.Lessons.PermutationGroups.FalsePrimeOrder.witness
+  scope: 'The field with nine elements is built as pairs a + bi over the integers modulo 3 with i² = -1, and the
+    group of the 72 maps az+b acts on the set of lines. Proved as in the text: the order 72, transitivity, at least
+    two lines, that every element of prime order fixes a line (orders 2 and 3 separately, with a = -1 and a = 1),
+    that z ↦ iz has order 4 and fixes no line, and the negation of the claim. The number 12 of the lines and the
+    theorem of Fein, Kantor and Schacher are not formalised.'

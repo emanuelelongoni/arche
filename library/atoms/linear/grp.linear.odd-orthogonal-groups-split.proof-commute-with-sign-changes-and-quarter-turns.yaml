@@ -183,3 +183,22 @@ source:
   first: 654
   last: 654
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/OrthogonalSplit.lean
+  declaration: Arche.Lessons.Linear.OrthogonalSplit.commuteWithSignChanges
+  scope: Proves all four parts for real matrices indexed by Fin n, n at least 1, by the steps of the atom in order.
+    Step 1, the core step, is singleFlip (a matrix commuting with dᵢ has zero entry (k, i) for k ≠ i, read from
+    the commutation in that entry) and doubleFlip (for n at least 3, the same from dᵢdⱼ with j different from i
+    and k). Step 2 is quarterTurn (a diagonal matrix commuting with the quarter turn, written flipAt i * swap i
+    j, has equal entries i and j), scalar_sign (z² = 1), then centerOrthogonal, centerOrder and centerSpecial for
+    the two centres, with dimension 1 treated separately; plane_comm stands for the quoted commutativity of SO(2).
+    Step 3 is odd_split (normality, with the centre normal by the repository's centrePropertiesByCommuting; trivial
+    intersection; the two cases det A = 1 and det A = −1), evenMeet and meetIff for the converse, and factorIso,
+    which applies the repository's internalIsoByMultiplication, the quoted part 1 of grp.products.internal-direct-product.
+    Step 4 is distinguish (for n = 2 commutativity transported along the isomorphism against plane_noncommuting;
+    for even n at least 4 the centre of the product, by the repository's centreByTestingTheFactors, has 4 elements
+    against 2, with transportCentre) and excludeFactor (a complement K is in bijection with the cosets of SO(n),
+    whose index is 2 by rotationsIndex, proved here from the determinant; so K has two elements and is identified
+    with C₂ by mulEquivOfPrimeCardEq). No step is left out. The statement's earlier declarations noIso and noComplement,
+    which argue by two central elements and by commutators, remain in the file and are not used here. The remark
+    on the semidirect product is outside the declaration.

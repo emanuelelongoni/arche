@@ -1,0 +1,32 @@
+id: comb.flows.dual
+kind: statement
+cluster: comb-flows
+status: draft
+title: Flows in the plane are shortest ways between faces
+gist: If source and sink lie on a common face, the largest flow equals the length of a shortest way through the
+  faces.
+body: |-
+  Let $\sigma,\alpha$ be a map of genus $0$ on the set $D$ of darts. The vertex of a dart $d$ is the cycle of $\sigma$ that contains $d$; the dart leaves it. The face $F(d)$ is the cycle of $\varphi=\sigma\alpha$ that contains $d$. So the edge of $d$ lies between the faces $F(d)$ and $F(\alpha d)$. Let $\varepsilon$ be a dart whose vertex $s$ is different from the vertex $t$ of $\alpha\varepsilon$, and let a number $c(d)\ge0$ be given for every dart $d\ne\varepsilon,\alpha\varepsilon$.
+
+  The edge of $\varepsilon$ is an auxiliary one. If $F(\varepsilon)\ne F(\alpha\varepsilon)$, then without it $s$ and $t$ lie on one common face, and the edge splits this face into the two faces $F(\varepsilon)$ and $F(\alpha\varepsilon)$. If $F(\varepsilon)=F(\alpha\varepsilon)$, then without it no path of edges leads from $s$ to $t$, and the largest flow is $0$.
+
+  A *flow* from $s$ to $t$ is a function $g:D\to\mathbb R$ with $g(\alpha d)=-g(d)$ for all $d$ and $g(\varepsilon)=0$, with $g(d)\le c(d)$ for all $d\ne\varepsilon,\alpha\varepsilon$, and such that for each vertex $x\ne s,t$ the sum of $g(d)$ over the darts $d$ at $x$ is $0$. Here $g(d)$ is what goes along $d$ minus what comes back. The *value* of $g$ is the sum of $g(d)$ over the darts at $s$.
+
+  A *way* from the face $F(\varepsilon)$ to the face $F(\alpha\varepsilon)$ is a sequence of darts $d_1,\ldots,d_k$ different from $\varepsilon$ and $\alpha\varepsilon$ with $F(\alpha d_1)=F(\varepsilon)$, $F(d_i)=F(\alpha d_{i+1})$ for $i<k$ and $F(d_k)=F(\alpha\varepsilon)$. It crosses the edges of the $d_i$ one after the other. If $F(\varepsilon)=F(\alpha\varepsilon)$, the empty sequence is a way. A way from $F(\varepsilon)$ to any other face $u$ is defined in the same manner, with $F(d_k)=u$. The *length* of a way is $c(d_1)+\cdots+c(d_k)$.
+
+  There are a flow with the largest value and a way with the smallest length, and these two numbers are equal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.maps
+  capability: read
+  reason: Darts, vertices, edges and faces are given by two permutations.
+- atom: comb.graphs.genus
+  capability: read
+  reason: Genus zero is the combinatorial form of a drawing in the plane.
+relations:
+- relation: illuminates
+  target: comb.flows.max-flow
+  reason: A shortest way between the faces plays the part of the smallest cut.

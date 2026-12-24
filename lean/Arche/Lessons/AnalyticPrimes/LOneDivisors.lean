@@ -1,75 +1,11 @@
 import Mathlib
+import Arche.Lessons.AnalyticPrimes.DivisorSums
 
 namespace Arche.Lessons.AnalyticPrimes.LOneDivisors
-open ArithmeticFunction Filter
+open Filter DivisorSums
 open scoped ComplexOrder Topology
 
 variable {q : ℕ} (χ : DirichletCharacter ℂ q)
-
-lemma divisorSum (n : ℕ) :
-    χ.zetaMul n = ∑ d ∈ n.divisors, χ d := by
-  simp only [DirichletCharacter.zetaMul, coe_zeta_mul_apply]
-  apply Finset.sum_congr rfl
-  intro d hd
-  simp [toArithmeticFunction, (Nat.pos_of_mem_divisors hd).ne']
-
-private lemma localSum (h : χ.IsQuadratic) {p : ℕ} (hp : p.Prime) (e : ℕ) :
-    0 ≤ χ.zetaMul (p^e) ∧ (Even e → 1 ≤ χ.zetaMul (p^e)) := by
-  rw [divisorSum, Nat.sum_divisors_prime_pow hp]
-  simp only [Nat.cast_pow, map_pow]
-  rcases h p with H | H | H
-  · rw [Finset.sum_range_succ']
-    simp [H, pow_succ]
-  · simp only [H, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-    exact ⟨Nat.cast_nonneg _, fun _ => by exact_mod_cast Nat.succ_pos e⟩
-  · simp only [H, neg_one_geom_sum]
-    by_cases he : Even e <;> simp [Nat.even_add_one, he]
-
-lemma coefficients (h : χ.IsQuadratic) :
-    (∀ n, 0 ≤ χ.zetaMul n) ∧ (∀ k : ℕ, 0 < k → 1 ≤ χ.zetaMul (k^2)) := by
-  have mult : χ.zetaMul.IsMultiplicative :=
-    isMultiplicative_zeta.natCast.mul (DirichletCharacter.isMultiplicative_toArithmeticFunction χ)
-  constructor
-  · intro n
-    by_cases hn : n = 0
-    · simp [hn]
-    rw [mult.multiplicative_factorization χ.zetaMul hn]
-    exact Finset.prod_nonneg fun p hp => (localSum χ h (Nat.prime_of_mem_primeFactors hp) _).1
-  intro k hk
-  rw [mult.multiplicative_factorization _ (pow_ne_zero 2 hk.ne')]
-  refine Finset.one_le_prod₀ ?_
-  intro p hp
-  apply (localSum χ h (Nat.prime_of_mem_primeFactors hp) _).2
-  simp [Nat.factorization_pow, two_mul]
-
-/-- nt.analytic.l-one.proof-by-counting-divisors, step 2. Squares alone
-force the weighted divisor sums to grow without bound. -/
-theorem squareGrowth (h : χ.IsQuadratic) :
-    Tendsto (fun N : ℕ => ∑ n ∈ Finset.Icc 1 N,
-      (χ.zetaMul n).re / Real.sqrt n) atTop atTop := by
-  obtain ⟨pos, sq⟩ := coefficients χ h
-  refine tendsto_atTop.2 fun B => ?_
-  obtain ⟨m, hm⟩ := (Real.tendsto_sum_range_one_div_nat_succ_atTop.eventually
-    (eventually_ge_atTop B)).exists
-  filter_upwards [eventually_ge_atTop (m^2)] with N hN
-  let f := fun i : ℕ => (i+1)^2
-  have inj : Function.Injective f := by
-    intro i j e
-    have := Nat.pow_left_injective (by decide : 2 ≠ 0) e
-    omega
-  have sub : (Finset.range m).image f ⊆ Finset.Icc 1 N := by
-    intro n hn
-    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hn
-    exact Finset.mem_Icc.mpr ⟨by unfold f; exact Nat.one_le_pow _ _ (by omega),
-      (Nat.pow_le_pow_left (Finset.mem_range.mp hi) 2).trans hN⟩
-  refine hm.trans (le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg sub
-    (f := fun n => (χ.zetaMul n).re / Real.sqrt n)
-    (fun n _ _ => div_nonneg (Complex.nonneg_iff.mp (pos n)).1 (Real.sqrt_nonneg _))))
-  rw [Finset.sum_image inj.injOn]
-  apply Finset.sum_le_sum
-  intro i _
-  simp only [f, Nat.cast_pow, Nat.cast_add, Nat.cast_one, Real.sqrt_sq (show 0 ≤ (i : ℝ)+1 by positivity)]
-  exact div_le_div_of_nonneg_right (Complex.le_def.mp (sq (i+1) (by omega))).1 (by positivity)
 
 /-- Example in nt.analytic.l-one, accompanying nt.analytic.l-one.proof-by-counting-divisors.
 An independent alternating-series estimate gives a positive lower bound. -/
@@ -148,6 +84,106 @@ theorem productLower (q : ℕ) [NeZero q] {s : ℝ} (hs : 1 < s) :
     rw [e, ← Complex.ofReal_exp]
     exact_mod_cast Real.one_le_exp_iff.mpr hb
   exact bound _ (tsum_nonneg (atPrime (q := q) hs))
+
+lemma value_inv [NeZero q] (h : χ ≠ 1) :
+    Shared.value χ⁻¹ 1 = (starRingEnd ℂ) (Shared.value χ 1) := by
+  have h' : χ⁻¹ ≠ 1 := inv_ne_one.mpr h
+  refine tendsto_nhds_unique (Shared.value_one χ⁻¹ h') ?_
+  refine ((continuous_conj.tendsto _).comp (Shared.value_one χ h)).congr fun N => ?_
+  simp only [Function.comp_apply, map_sum, map_div₀, map_add, map_one, map_natCast]
+  exact Finset.sum_congr rfl fun n _ => by rw [← MulChar.star_apply' χ]; rfl
+
+/-- nt.analytic.l-one.proof-by-counting-divisors, step 1. A zero at a character with a
+nonreal value gives a second zero, and the single pole cannot compensate both. -/
+theorem complexCase [NeZero q] (h : χ ≠ 1) (a : ZMod q) (ha : (χ a).im ≠ 0) :
+    Shared.value χ 1 ≠ 0 := by
+  intro zero
+  have h' : χ⁻¹ ≠ 1 := inv_ne_one.mpr h
+  have ne : χ ≠ χ⁻¹ := by
+    intro e
+    apply ha
+    have := congrArg (fun ψ : DirichletCharacter ℂ q => ψ a) e
+    simp only [← MulChar.star_apply' χ] at this
+    exact Complex.conj_eq_iff_im.mp this.symm
+  have zero' : Shared.value χ⁻¹ 1 = 0 := by rw [value_inv χ h, zero, _root_.map_zero]
+  let T : Finset (DirichletCharacter ℂ q) := {1, χ, χ⁻¹}
+  let Φ : ℂ → ℂ := fun s => (∏ ψ ∈ Finset.univ \ T, Shared.value ψ s) *
+    (Shared.G q s * (dslope (Shared.value χ) 1 s * Shared.value χ⁻¹ s))
+  have mem1 : Shared.H ∈ 𝓝 (1 : ℂ) := Shared.openH.mem_nhds (by simp [Shared.H])
+  have diff (ψ : DirichletCharacter ℂ q) (hψ : ψ ≠ 1) :
+      DifferentiableAt ℂ (Shared.value ψ) 1 :=
+    (Shared.value_differentiableOn ψ hψ).differentiableAt mem1
+  have cont : ContinuousAt Φ 1 := by
+    refine ContinuousAt.mul (tendsto_finsetProd _ fun ψ hψ => (diff ψ ?_).continuousAt)
+      ((Shared.G_differentiableOn.differentiableAt mem1).continuousAt.mul
+        ((continuousAt_dslope_same.mpr (diff χ h)).mul (diff _ h').continuousAt))
+    rintro rfl
+    simp [T] at hψ
+  have val : Φ 1 = 0 := by simp [Φ, zero']
+  have eq (s : ℝ) (hs : 1 < s) : ∏ ψ : DirichletCharacter ℂ q, LSeries ↗ψ (s : ℂ) = Φ s := by
+    have hs' : 1 < (s : ℂ).re := hs
+    have hn : (s : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hs.ne')
+    rw [← Finset.prod_sdiff (Finset.subset_univ T)]
+    congr 1
+    · refine Finset.prod_congr rfl fun ψ hψ => Shared.value_eq ψ ?_ hs'
+      rintro rfl
+      simp [T] at hψ
+    · rw [Finset.prod_insert (by simp [h.symm, h'.symm]), Finset.prod_insert (by simpa using ne),
+        Finset.prod_singleton, Shared.value_eq χ h hs', Shared.value_eq χ⁻¹ h' hs',
+        Shared.G_eq hs', dslope_of_ne _ (sub_ne_zero.mp hn), slope_def_field, zero, sub_zero]
+      field_simp
+  have lim : Tendsto (fun s : ℝ => (Φ s).re) (𝓝[>] 1) (𝓝 0) := by
+    have := (continuous_re.tendsto _).comp (cont.tendsto.comp
+      ((continuous_ofReal.tendsto (1 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 1))))
+    simpa [val, Function.comp_def] using this
+  have low := ge_of_tendsto lim (b := 1) (by
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have := productLower q (s := s) hs
+    rw [eq s hs] at this
+    exact (Complex.le_def.mp this).1)
+  linarith
+
+/-- A character with real values has only the values 0, 1 and -1. -/
+private lemma quadratic (h : ∀ a, (χ a).im = 0) : χ.IsQuadratic := by
+  intro a
+  by_cases u : IsUnit a
+  · right
+    have n : ‖χ a‖ = 1 := χ.unit_norm_eq_one u.unit
+    have e : χ a = ((χ a).re : ℂ) := Complex.ext rfl (h a)
+    rw [e, norm_real, Real.norm_eq_abs] at n
+    rw [e]
+    rcases eq_or_eq_neg_of_abs_eq n with n | n <;> simp [n]
+  · exact .inl (χ.map_nonunit u)
+
+/-- nt.analytic.l-one.proof-by-counting-divisors, step 4. A zero would bound the divisor
+sums, against their growth along the squares. -/
+theorem realCase [NeZero q] (h : χ ≠ 1) (hr : χ.IsQuadratic) : Shared.value χ 1 ≠ 0 := by
+  intro zero
+  obtain ⟨C, hC⟩ := divisorAsymptotic χ h
+  obtain ⟨N, hN, h1⟩ := (((squareGrowth χ hr).eventually (eventually_gt_atTop C)).and
+    (eventually_ge_atTop 1)).exists
+  have b := hC N (by exact_mod_cast h1)
+  rw [zero, mul_zero, sub_zero, Nat.floor_natCast] at b
+  have := (re_le_norm _).trans b
+  rw [re_sum] at this
+  simp only [div_ofReal_re] at this
+  exact absurd (hN.trans_le this) (lt_irrefl _)
+
+/-- nt.analytic.l-one.proof-by-counting-divisors, the statement nt.analytic.l-one with its
+example: for a nonprincipal character the ordered series of χ(n)/n converges to a
+nonzero number, and so does the alternating series of the odd reciprocals. -/
+theorem lOne :
+    (∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
+      ∃ l : ℂ, Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, χ ((n : ZMod q)+1) / ((n : ℂ)+1))
+        atTop (𝓝 l) ∧ l ≠ 0) ∧
+    ∃ l : ℝ, Tendsto (fun n => ∑ i ∈ Finset.range n,
+      (-1 : ℝ)^i * (1 / (2*i+1 : ℝ))) atTop (𝓝 l) ∧ l ≠ 0 := by
+  refine ⟨fun q _ χ h => ⟨Shared.value χ 1, Shared.value_one χ h, ?_⟩, oddAlternating⟩
+  by_cases hr : ∀ a, (χ a).im = 0
+  · exact realCase χ h (quadratic χ hr)
+  · push Not at hr
+    obtain ⟨a, ha⟩ := hr
+    exact complexCase χ h a ha
 
 end
 end Arche.Lessons.AnalyticPrimes.LOneDivisors

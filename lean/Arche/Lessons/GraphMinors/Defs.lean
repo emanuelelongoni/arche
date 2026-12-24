@@ -80,7 +80,8 @@ def FlatPair (σ α : Perm D) : Prop :=
   α * α = 1 ∧ (∀ d, α d ≠ d) ∧ (cyc σ : ℤ) - cyc α + cyc (σ * α) = 2 * comps σ α
 end maps
 
-/-- Planar in the sense of the atom comb.minors.planar: the graph has a flat rotation. -/
+/-- Planar in the sense of the atom comb.minors.planar: the graph has a flat rotation. That this is
+equivalent to a drawing in the plane without crossings is not formalised here. -/
 def Planar (G : SimpleGraph V) : Prop :=
   ∃ σ : Perm G.Dart, Graphs.KFive.Rotation G σ ∧ FlatPair σ (Graphs.KFive.reversal G)
 

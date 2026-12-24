@@ -725,7 +725,7 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Needs* [How large is a product of two subgroups?](#fibres): Uniqueness of $hk$ is the case of trivial intersection.
    - *Needs* [Which subgroups are kernels?](#homs): A retraction is a homomorphism, and its kernel is the second factor.
    - *Helped by* [What do centralisers and normalisers hold?](#quotient-group): Normal subgroups that meet trivially commute.
-2. **What does a product receive, and what does it send?** 3 atoms.
+2. **What does a product receive, and what does it send?** **Exists:** `dev.grp.products.product-universal-property.in-and-out`. 3 atoms.
    - *Answer:* It receives pairs: a homomorphism into $G \times H$ is one into $G$ and one into $H$, chosen freely. It sends pairs with a condition: a homomorphism out of $G \times H$ is one from each factor, and their images must commute.
    - *Opening:* From two copies of the identity map of $S_3$ one makes at once a homomorphism from $S_3$ to $S_3 \times S_3$. Try to make one from $S_3 \times S_3$ to $S_3$ that is the identity on each factor.
    - *Afterwards the reader can* build and count homomorphisms into and out of a product
@@ -735,14 +735,14 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Helped by* [What are all the homomorphisms out of a cyclic group?](#homs): Its counts are combined here.
    - *Leads to* [What changes when there are infinitely many factors?](#direct): With infinitely many factors, receiving and sending part ways.
    - *Leads to* [Which maps does a free group allow?](#free): Some groups send maps with no condition at all.
-3. **What changes when there are infinitely many factors?** *(tangent)* 2 atoms.
+3. **What changes when there are infinitely many factors?** *(tangent)* **Exists:** `dev.grp.products.homs-from-sum-commuting-images.switches`. 2 atoms.
    - *Answer:* The product still receives families of maps, but what a homomorphism does on the single factors no longer determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates different from the identity. Every family of homomorphisms from the factors whose images commute in pairs extends to the sum, in exactly one way.
    - *Opening:* Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other, but you must stop at some time. Which states of the row can you reach?
    - *Afterwards the reader can* tell the sum from the product, and say which one a universal property describes
    - *Afterwards the reader can* find a homomorphism out of an infinite product that is trivial on every factor but not on the product
    - *Needs* [What does a product receive, and what does it send?](#direct): The case of two factors.
    - *For the writer:* The two refutations say different things. One has images that do not commute. The other divides the product of infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
-4. **When is a product of cyclic groups cyclic?** 5 atoms.
+4. **When is a product of cyclic groups cyclic?** **Exists:** `dev.grp.products.crt.two-wheels`. 5 atoms.
    - *Answer:* For finitely many finite cyclic groups, when no two of the orders have a common factor. In $C_m \times C_n$ the element $(1,1)$ has order $\operatorname{lcm}(m,n)$, which is $mn$ just when $m$ and $n$ are coprime. So a finite cyclic group is the product of its parts at each prime, and these parts cannot be split further.
    - *Opening:* Two wheels with three and four teeth turn together, and one tooth of each is marked. The marks meet again after twelve steps. With four and six teeth they also meet after twelve, not twenty-four.
    - *Afterwards the reader can* decide whether a product of cyclic groups is cyclic, also for three orders like $6$, $10$ and $15$ that have no factor common to all, and compute the largest order of an element
@@ -751,7 +751,7 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Needs* [How does one recognise a direct product from inside?](#direct): A cyclic group is recognised as a product of two of its subgroups.
    - *Needs* [What is the order of a product of commuting elements?](#order-of-element): The order of a product of commuting elements.
    - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The isomorphism also respects multiplication, and then it is about rings.
-5. **Which subgroups does a product have besides the obvious ones?** 5 atoms.
+5. **Which subgroups does a product have besides the obvious ones?** **Exists:** `dev.grp.products.goursat.matching-quotients`. 5 atoms.
    - *Answer:* Those that match a quotient of a subgroup of one factor with a quotient of a subgroup of the other. A subgroup of $G \times H$ is given by $A_0 \trianglelefteq A \le G$, by $B_0 \trianglelefteq B \le H$ and by an isomorphism from $A/A_0$ to $B/B_0$. It consists of the pairs in $A \times B$ whose cosets correspond. If $G$ and $H$ have no isomorphic sections except trivial ones, every subgroup is a product $A \times B$.
    - *Opening:* The group $C_2 \times C_2$ has five subgroups. Four are products of subgroups of the factors. The fifth is $\{(0,0),(1,1)\}$, the graph of an isomorphism.
    - *Afterwards the reader can* list and count the subgroups of a small product
@@ -759,21 +759,21 @@ When both subgroups are normal, meet only in the identity and together fill the 
    - *Afterwards the reader can* build groups by gluing along a common quotient
    - *Needs* [What does dividing out the kernel leave?](#homs): Each projection of the subgroup is divided by its kernel.
    - *Needs* [How does one recognise a direct product from inside?](#direct): The factors as normal subgroups.
-6. **What are the symmetries of a product?** 5 atoms.
+6. **What are the symmetries of a product?** **Exists:** `dev.grp.products.aut-of-product-factorwise.more-than-pairs`. 5 atoms.
    - *Answer:* At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when every automorphism keeps both factors, for instance when they are finite of coprime orders. For abelian factors the symmetries are the invertible matrices of homomorphisms, and they multiply as matrices do.
    - *Opening:* A group with two elements has no symmetry but the identity. The product of two such groups has six.
    - *Afterwards the reader can* decide when the automorphism group of a product is the product of automorphism groups
    - *Afterwards the reader can* write an automorphism of a product of abelian groups as a matrix, and count them in small cases
    - *Afterwards the reader can* find a shear, and say which homomorphism into a centre it comes from
    - *Needs* [What does a product receive, and what does it send?](#direct): An endomorphism of a product is a matrix of maps in and out.
-7. **May a common factor be cancelled?** *(tangent)* 2 atoms.
+7. **May a common factor be cancelled?** *(tangent)* **Exists:** `dev.grp.products.cancellation.count-the-maps`. 2 atoms.
    - *Answer:* Yes for finite groups: if $A \times G \cong B \times G$ then $A \cong B$. A finite group is determined by the number of homomorphisms into it from every finite group, and these numbers multiply. For infinite groups it is false, even when $G$ is infinite cyclic.
    - *Opening:* Suppose $A \times G$ and $B \times G$ are isomorphic. The isomorphism may mix the coordinates, and it need not carry $A$ to $B$ or $G$ to $G$. How can $A$ be recovered from the product?
    - *Afterwards the reader can* deduce an isomorphism of finite groups from equal counts of homomorphisms
    - *Afterwards the reader can* explain why the proof stops at infinite groups
    - *Needs* [What does a product receive, and what does it send?](#direct): Maps into a product are pairs, so their numbers multiply.
    - *Needs* [What does dividing out the kernel leave?](#homs): Homomorphisms are sorted by their kernels, and each is an injective map of a quotient.
-8. **What is a central product?** *(tangent)* 5 atoms.
+8. **What is a central product?** *(tangent)* **Exists:** `dev.grp.products.d4-c4-is-q8-c4.a-shared-centre`. 5 atoms.
    - *Answer:* Two groups that commute, generate the whole and share a central subgroup. It is $G \times H$ divided by the pairs $(a, \theta(a)^{-1})$, where the isomorphism $\theta$ matches a piece of one centre with a piece of the other. The factors are no longer determined: $D_4$ and $D_4$ give the same group as $Q_8$ and $Q_8$.
    - *Opening:* Adjoin to $Q_8$ a new element $c$ that commutes with everything and has $c^2 = -1$. The eight old elements and their eight products with $c$ make sixteen. Do the same to $D_4$, with $c^2$ equal to the half-turn. Are the two groups of order sixteen the same?
    - *Afterwards the reader can* build a central product, find its order and its centre in small cases

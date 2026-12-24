@@ -1,0 +1,32 @@
+id: nt.approx.eg-zeta-three
+kind: example
+cluster: nt-approximation
+status: draft
+title: The first fractions for ζ(3)
+gist: The first integrals of Beukers give fractions that agree with ζ(3) to many places, but their denominators
+  are not small enough for an easy proof.
+body: |-
+  Let $I_n=a_n\zeta(3)-b_n$ be the integrals of [[nt.approx.zeta-three-integrals]]. For $n=1$ we have $P_1=1-2x$ and
+  $$I_1=J_{00}-4J_{10}+4J_{11}=2\zeta(3)-4+8(\zeta(3)-1)=10\,\zeta(3)-12.$$
+  As $I_1$ is small, $\zeta(3)$ is near $\frac{12}{10}$. In the same way one finds the following values.
+
+  | $n$ | $a_n$ | $b_n$ | $\frac{b_n}{a_n}$ | $\zeta(3)-\frac{b_n}{a_n}$ | $d_n^3I_n$ |
+  |---|---|---|---|---|---|
+  | $1$ | $10$ | $12$ | $\frac65$ | $2.1\cdot10^{-3}$ | $0.021$ |
+  | $2$ | $146$ | $\frac{351}2$ | $\frac{351}{292}$ | $2.1\cdot10^{-6}$ | $0.0025$ |
+  | $3$ | $2890$ | $\frac{62531}{18}$ | $\frac{62531}{52020}$ | $2.0\cdot10^{-9}$ | $0.0012$ |
+  | $4$ | $66002$ | $\frac{11424695}{144}$ | $\frac{11424695}{9504288}$ | $1.8\cdot10^{-12}$ | $0.0002$ |
+
+  In the last column the denominators have been removed: $d_n^3I_n$ is $A\zeta(3)-B$ with integers $A$ and $B$. For $n=1$ these are $10$ and $12$, and for $n=2$ they are $8\cdot146=1168$ and $8\cdot\frac{351}2=1404$. The proof of irrationality needs that this column tends to $0$. The four values alone do not show it, because $d_n$ grows irregularly: it is multiplied by $p$ when $n$ is a power of a prime $p$, and it stays the same otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.zeta-three-integrals
+  capability: apply
+  reason: Its formulas for monomials give the numbers in the table.
+relations:
+- relation: illuminates
+  target: nt.approx.zeta-three
+  reason: The table shows the size of the numbers in the proof.

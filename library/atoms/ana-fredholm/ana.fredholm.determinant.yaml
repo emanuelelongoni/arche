@@ -1,0 +1,33 @@
+id: ana.fredholm.determinant
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The determinant of the identity plus a trace class operator
+gist: For a trace class operator T the determinants of the finite sections of 1 + T converge, the limit is the same
+  for every orthonormal basis, and it is multiplicative.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset.
+
+  (a) Let $F$ be an operator of finite rank on $H$, and let $W$ be a subspace of finite dimension that contains $FH$. Then $1+F$ maps $W$ to $W$. The determinant of this map $W\to W$ does not depend on $W$. It is called $\det(1+F)$.
+
+  (b) Let $T$ be a trace class operator. There is exactly one number $\det(1+T)$ such that $\det(1+F_n)\to\det(1+T)$ for every sequence of operators $F_n$ of finite rank with $\|F_n-T\|_1\to0$, and such sequences exist. If $T$ has finite rank, it is the number from (a).
+
+  (c) Let $e_1,e_2,\ldots$ be an orthonormal basis of $H$, where $\dim H=\infty$. For a trace class operator $T$
+  $$\det(1+T)=\lim_{n\to\infty}\det\bigl(\delta_{ij}+\langle Te_j,e_i\rangle\bigr)_{i,j\le n},$$
+  where $\delta_{ij}$ is $1$ for $i=j$ and $0$ otherwise.
+
+  (d) Let $S$ and $T$ be trace class operators. Then $(1+S)(1+T)-1$ is one, and $\det\bigl((1+S)(1+T)\bigr)=\det(1+S)\det(1+T)$.
+
+  (e) For trace class operators $S$ and $T$
+  $$|\det(1+S)-\det(1+T)|\le\|S-T\|_1\,e^{(2+\|S\|_1+\|T\|_1)^2/2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.trace-norm
+  capability: read
+  reason: Know the norm in which operators of finite rank approximate.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant of a matrix.

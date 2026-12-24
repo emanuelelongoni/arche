@@ -43,7 +43,7 @@ The short texts of the list were not checked by anyone but their author. Where t
 | geo-manifolds | `geo.manifolds.tangent-bundle`, `geo.manifolds.forms` | Tangent and cotangent bundles, the exterior derivative | |
 | geo-manifolds | `geo.manifolds.stokes` | Stokes's theorem | For forms with compact support, so also for compact manifolds. |
 | top-bundles | `top.bundles.characteristic-classes` | Stiefel–Whitney classes and the first Chern class with their axioms | All Chern classes, over compact Hausdorff spaces, with uniqueness. It rests on `top.singular.cohomology`, `top.bundles.line-classes` and `top.bundles.projective-bundle`, which are new too. |
-| top-bundles | `top.bundles.bott` | Bott periodicity (statement and spheres) | The periodicity is quoted. |
+| top-bundles | `top.bundles.bott` | Bott periodicity (statement and spheres) | The periodicity is quoted. The ring of bundles is `top.bundles.k-ring`, from pull request 1209. |
 | top-cells | `top.cells.whitehead` | Whitehead's theorem | |
 | top-cells | `top.cells.complex`, `top.cells.homology` | CW complexes and cellular homology | The tools on deformations are `top.cells.extension`. |
 | top-cells | `top.cells.hurewicz` | Hurewicz's theorem | |

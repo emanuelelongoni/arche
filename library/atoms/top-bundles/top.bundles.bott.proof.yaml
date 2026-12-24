@@ -2,20 +2,14 @@ id: top.bundles.bott.proof
 kind: proof
 cluster: top-bundles
 status: draft
-title: Rank and degree
-gist: Over the two-sphere a bundle is known from its rank and the degree of the determinant of its gluing map.
+title: Gluing maps for large matrices
+gist: Adding trivial bundles to a bundle over a sphere means adding ones to the diagonal of its gluing map.
 body: |-
   *The argument*
 
-  *Step 1.* We have $[E]=[F]$ in $K(X)$ if and only if $E\oplus n\cong F\oplus n$ for some $n$. The isomorphism classes with $\oplus$ form a commutative monoid. In the group of its differences $[E]=[F]$ means that $E\oplus G\cong F\oplus G$ for some $G$. By [[top.bundles.complement]] there is $G'$ with $G\oplus G'\cong n$. Add $G'$.
+  *Step 1.* Part (a) holds. We have $E_{g\oplus1}\cong E_g\oplus1$. So $g$ and $g\oplus1$ are sent to the same element, and by [[top.bundles.clutching]] homotopic maps are too. Let $[E_g]-k=[E_h]-l$. Then $[E_g\oplus l]=[E_h\oplus k]$, and by [[top.bundles.k-ring]] (b) $E_g\oplus l\oplus m\cong E_h\oplus k\oplus m$ for some $m$. By [[top.bundles.clutching]] (b) the maps $g$ and $h$ become homotopic after adding $l+m$ and $k+m$ ones. So the map is injective. Let $[E]-[F]\in\widetilde K(S^n)$. By [[top.bundles.complement]] choose $F'$ with $F\oplus F'\cong N$. The element is $[E\oplus F']-N$, and the rank of $E\oplus F'$ at the base point is $N$. If the rank is constant, $E\oplus F'\cong E_g$ for some $g$ by [[top.bundles.clutching]] (a). For $n\ge1$ the sphere $S^n$ is connected, so the rank is constant, and for $N=0$ one adds $1$. So the map is surjective.
 
-  *Step 2.* For $k\ge1$ each map $g:S^1\to\mathrm{GL}_k(\mathbb C)$ is homotopic to the map $z\mapsto\operatorname{diag}(z^j,1,\ldots,1)$, where $j$ is the degree of $\det g/|\det g|$. By the process of Gram and Schmidt $\mathrm{GL}_k(\mathbb C)$ can be deformed to the group $U(k)$ of the unitary matrices. The map $U(k)\to S^{2k-1}$ that sends a matrix to its last column is locally trivial with the fibre $U(k-1)$. For $k\ge2$ we have $\pi_2(S^{2k-1})=\pi_1(S^{2k-1})=0$ by [[top.fibrations.low-spheres]]. So by [[top.fibrations.sequence]] the inclusion gives $\pi_1(U(k-1))\cong\pi_1(U(k))$. As $U(k)$ is path connected, we may multiply $g$ by a constant matrix and assume that $g(1)=1$. So $g$ is homotopic to a loop in $U(1)$, and by [[top.loops.degree-homotopy]] to $z^j$ in the first place; the place does not matter, because permutation matrices can be joined to $1$. The determinant shows that $j$ is the stated degree.
-
-  *Step 3.* Part (a) holds. For a bundle $E\cong E_g$ over $S^2$ let $\deg E$ be the number $j$ in the second step. By [[top.bundles.clutching]] (b) it depends only on the class of $E$, and by the second step $E$ is determined by its rank and $\deg E$. We have $E_g\oplus E_h\cong E_{g\oplus h}$ with the block matrices $g\oplus h$, and the determinant is the product. So the degree is additive. For the rank $0$ it is $0$. So $E\mapsto(\operatorname{rank}E,\deg E)$ gives a homomorphism $K(S^2)\to\mathbb Z^2$. It is injective: every element is $[E]-[F]$, and if both have the same rank and degree, $E\cong F$; the rank $0$ causes no problem, since one may add $1$ to both. We have $1\mapsto(1,0)$ and $[L]\mapsto(1,-1)$. So it is bijective, and $1,[L]$ is a basis. The gluing map of $L\otimes L$ is $\bar z^2$. So $L\otimes L\oplus1$ and $L\oplus L$ both have the rank $2$ and the degree $-2$. So $[L]^2+1=2[L]$.
-
-  *Step 4.* Part (b) holds. We have $E_{g\oplus1}\cong E_g\oplus1$. So $g$ and $g\oplus1$ are sent to the same element, and by [[top.bundles.clutching]] homotopic maps are too. Let $[E_g]-k=[E_h]-l$. Then $[E_g\oplus l]=[E_h\oplus k]$, and by the first step $E_g\oplus l\oplus n\cong E_h\oplus k\oplus n$ for some $n$. By [[top.bundles.clutching]] (b) the maps $g$ and $h$ become homotopic after adding $l+n$ and $k+n$ ones. So the map is injective. Let $[E]-[F]\in\widetilde K(S^n)$. Choose $F'$ with $F\oplus F'\cong N$. The element is $[E\oplus F']-N$, and the rank of $E\oplus F'$ at the base point is $N$. If the rank is constant, $E\oplus F'\cong E_g$ for some $g$ by [[top.bundles.clutching]] (a). For $n\ge1$ the sphere $S^n$ is connected, so the rank is constant, and for $N=0$ one adds $1$. So the map is surjective.
-
-  *Step 5.* Part (c) holds. The space $S^0$ consists of two points. So $K(S^0)=\mathbb Z^2$ and $\widetilde K(S^0)\cong\mathbb Z$. For $n=1$ a map from $S^0$ to $\mathrm{GL}_k(\mathbb C)$ is homotopic to a constant map, because this group is path connected, as was shown in [[top.bundles.clutching.proof]]. So $\widetilde K(S^1)=0$ by (b). The quoted isomorphisms $\widetilde K(S^n)\cong\widetilde K(S^{n+2})$ give the other spheres. The statements on matrices follow from (b). $\blacksquare$
+  *Step 2.* Part (b) holds. The space $S^0$ consists of two points. So $K(S^0)=\mathbb Z^2$ and $\widetilde K(S^0)\cong\mathbb Z$. For $n=1$ a map from $S^0$ to $\mathrm{GL}_k(\mathbb C)$ is homotopic to a constant map, because this group is path connected, as was shown in [[top.bundles.clutching.proof]]. So $\widetilde K(S^1)=0$ by (a). The quoted isomorphisms $\widetilde K(S^n)\cong\widetilde K(S^{n+2})$ give the other spheres. The statements on matrices follow from (a). $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -27,16 +21,10 @@ requires:
   reason: It turns bundles over spheres into maps to matrices.
 - atom: top.bundles.complement
   capability: apply
-  reason: It reduces equality in K to adding a trivial bundle.
-- atom: top.fibrations.low-spheres
+  reason: It writes every class as a bundle minus a trivial one.
+- atom: top.bundles.k-ring
   capability: apply
-  reason: Loops and spheres in a sphere of larger dimension can be contracted.
-- atom: top.fibrations.sequence
-  capability: apply
-  reason: It computes the loops in the unitary groups.
-- atom: top.loops.degree-homotopy
-  capability: apply
-  reason: Loops in the circle are determined by the degree.
+  reason: It says when two bundles have the same class.
 relations:
 - relation: uses
   target: top.bundles.clutching.proof
@@ -46,13 +34,6 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: We have $[E]=[F]$ in $K(X)$ if and only if $E\oplus n\cong F\oplus n$ for some $n$.
-- id: s2
-  output: For $k\ge1$ each map $g:S^1\to\mathrm{GL}_k(\mathbb C)$ is homotopic to the map $z\mapsto\operatorname{diag}(z^j,1,\ldots,1)$,
-    where $j$ is the degree of $\det g/|\det g|$.
-- id: s3
   output: Part (a) holds.
-- id: s4
+- id: s2
   output: Part (b) holds.
-- id: s5
-  output: Part (c) holds.

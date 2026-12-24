@@ -5,27 +5,28 @@ status: draft
 title: Bott periodicity
 gist: Two more dimensions do not change the bundles over a space, if one counts bundles up to trivial summands.
 body: |-
-  All vector bundles here are complex. Let $X$ be a compact Hausdorff space. Let $K(X)$ be the abelian group with one generator $[E]$ for each isomorphism class of vector bundles over $X$ and the relations $[E\oplus F]=[E]+[F]$. Every element is a difference $[E]-[F]$, and $[E]=[F]$ holds if and only if $E\oplus n\cong F\oplus n$ for some $n$. The tensor product of the fibres, whose cocycles are the tensor products of the matrices, is associative, commutative and distributive up to isomorphism. So it makes $K(X)$ a commutative ring. For a point $x_0\in X$ let $\widetilde K(X)$ be the kernel of the map $K(X)\to K(\{x_0\})=\mathbb Z$ that sends $E$ to $\dim E_{x_0}$. Let $L$ be the line bundle over $S^2$ in [[top.bundles.eg-lines]].
+  All vector bundles here are complex. Let $X$ be a compact Hausdorff space, $K(X)$ the ring in [[top.bundles.k-ring]], and for a point $x_0\in X$ let $\widetilde K(X)$ be the kernel of the homomorphism $K(X)\to\mathbb Z$ with $[E]\mapsto\dim E_{x_0}$. By [[top.bundles.k-sphere]] (c) the group $K(S^2)$ has the basis $1,\varepsilon$ with $\varepsilon=[L]-1$ and $\varepsilon^2=0$, where $L$ is the line bundle in [[top.bundles.eg-lines]].
 
   *Quoted* (Bott). For every compact Hausdorff space $X$ the product
   $$K(X)\otimes K(S^2)\to K(X\times S^2)$$
-  is an isomorphism. In the form for spaces with a base point: the product with $[L]-1$ is an isomorphism $\widetilde K(X)\to\widetilde K(X\wedge S^2)$, where $X\wedge S^2$ arises from $X\times S^2$ by contracting $X\times\{s\}\cup\{x_0\}\times S^2$ to a point. For $X=S^n$ this is $\widetilde K(S^n)\cong\widetilde K(S^{n+2})$.
+  is an isomorphism. In the form for spaces with a base point: the product with $\varepsilon$ is an isomorphism $\widetilde K(X)\to\widetilde K(X\wedge S^2)$, where $X\wedge S^2$ arises from $X\times S^2$ by contracting $X\times\{s\}\cup\{x_0\}\times S^2$ to a point. For $X=S^n$ this is $\widetilde K(S^n)\cong\widetilde K(S^{n+2})$.
 
-  We prove the following. The parts (a) and (b) do not use the quoted theorem.
+  We prove the following. Part (a) does not use the quoted theorem.
 
-  (a) $K(S^2)$ is a free abelian group with the basis $1,[L]$, and $([L]-1)^2=0$.
+  (a) Let $n\ge1$. For $g:S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ let $g\oplus1$ be the map to $\mathrm{GL}_{k+1}(\mathbb C)$ with one more $1$ on the diagonal. The map $g\mapsto[E_g]-k$ induces a bijection from the set of all homotopy classes of maps $S^{n-1}\to\mathrm{GL}_k(\mathbb C)$, $k\ge1$, where $g$ is identified with $g\oplus1$, to $\widetilde K(S^n)$.
 
-  (b) Let $n\ge1$. For $g:S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ let $g\oplus1$ be the map to $\mathrm{GL}_{k+1}(\mathbb C)$ with one more $1$ on the diagonal. The map $g\mapsto[E_g]-k$ induces a bijection from the set of all homotopy classes of maps $S^{n-1}\to\mathrm{GL}_k(\mathbb C)$, $k\ge1$, where $g$ is identified with $g\oplus1$, to $\widetilde K(S^n)$.
-
-  (c) $\widetilde K(S^n)\cong\mathbb Z$ for even $n\ge0$, and $\widetilde K(S^n)=0$ for odd $n$. So for even $n-1$ every map $S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ becomes homotopic to a constant map after adding sufficiently many $1$ on the diagonal, and for odd $n-1$ the classes in (b) form a group isomorphic to $\mathbb Z$.
+  (b) $\widetilde K(S^n)\cong\mathbb Z$ for even $n\ge0$, and $\widetilde K(S^n)=0$ for odd $n$. So for even $n-1$ every map $S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ becomes homotopic to a constant map after adding sufficiently many $1$ on the diagonal, and for odd $n-1$ the classes in (a) form a group isomorphic to $\mathbb Z$.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
 references: []
 requires:
-- atom: top.bundles.bundle
+- atom: top.bundles.k-ring
   capability: state
-  reason: It defines vector bundles and their sums.
+  reason: It defines the ring K(X).
+- atom: top.bundles.k-sphere
+  capability: state
+  reason: It gives the element by which the periodicity multiplies.
 - atom: top.bundles.clutching
   capability: state
   reason: Bundles over spheres are given by gluing maps.

@@ -1,0 +1,33 @@
+id: x.ana.fredholm.cosine-kernel
+kind: problem
+cluster: ana-fredholm
+status: draft
+title: An integral equation with a cosine
+gist: For which parameters can an integral equation on the unit interval with the kernel cos 2π(s - t) be solved
+  for every right side?
+body: |-
+  On $L^2([0,1])$ let
+  $$(Tf)(s)=\int_0^1\cos\bigl(2\pi(s-t)\bigr)f(t)\,dt.$$
+
+  (a) Compute $\det(1+zT)$ for all $z\in\mathbb C$.
+
+  (b) For which $z$ does the equation $f+zTf=g$ have a solution $f$ for every $g\in L^2([0,1])$? Express $f$ by $g$ and $Tg$.
+
+  (c) For the other $z$ find all $g$ for which there is a solution, and all solutions.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.determinant-zero
+  capability: apply
+  reason: Decide by the determinant whether the equation can be solved.
+- atom: ana.fredholm.determinant
+  capability: apply
+  reason: Compute the determinant on a subspace of finite dimension.
+exercises:
+- atom: ana.fredholm.determinant-zero
+  capability: apply
+cue: named
+difficulty:
+- length

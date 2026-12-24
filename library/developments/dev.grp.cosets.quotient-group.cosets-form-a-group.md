@@ -20,13 +20,13 @@ assumes:
 Four things can be split into two pairs in [three ways][^splittings]. If the four things are permuted, the three splittings are permuted as well. The swap $(1\,2)$, for example, leaves the first splitting as it is and exchanges the other two.
 
 [^splittings]: ![splittings]
-  $1$ goes with $2$, or with $3$, or with $4$.
+  $1$ goes with $2$, or with $3$, or with $4$. Exchange the names $1$ and $2$ in each, and see what comes out.
 
 Now forget everything about a permutation except what it does to the splittings. How much is left of $S_4$?
 
 The permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ leave all three splittings as they are. They form a normal subgroup $V$ of $S_4$. If $v$ is one of them, then $a$ and $av$ do the same thing to the splittings. So all four members of a coset $aV$ do the same thing, and there are $24/4 = 6$ cosets.
 
-Three splittings can be rearranged in six ways, and [each of the six occurs][^six]. So different cosets do different things. We have forgotten that four elements are different from $e$, and what is left is six cosets, one for each rearrangement of three things.
+Three splittings can be rearranged in six ways, and [each of the six occurs][^six]. So different cosets do different things. For instance, everything in $(1\,2)V$ exchanges the last two splittings, and everything in $(1\,2\,3)V$ moves all three round. We no longer tell the four elements of $V$ apart, and what is left is six cosets, one for each rearrangement of three things.
 
 [^six]: The permutations $(1\,2)$ and $(2\,3)$ exchange two splittings each, and not the same two. From two different swaps of three things one can make all six rearrangements.
 
@@ -54,7 +54,7 @@ Let $N$ be a normal subgroup of $G$. The cosets of $N$ form a group $G/N$ with t
 $$(aN)(bN) = abN .$$
 
 - Its identity is $N$, the inverse of $aN$ is $a^{-1}N$, and $(aN)^k = a^kN$ for every integer $k$.
-- It has $[G:N]$ elements. If $G$ is finite, these are $|G| / |N|$.
+- It has as many elements as $N$ has cosets, $[G:N]$. If $G$ is finite, these are $|G| / |N|$.
 - $aN = bN$ exactly when $a^{-1}b$ lies in $N$. In particular, $aN$ is the identity exactly when $a$ lies in $N$.
 :::
 
@@ -70,11 +70,9 @@ For the subgroup $V$ of the four permutations that leave all splittings alone, $
 The even permutations alone give $A_4/V$, of order $12/4 = 3$. Its elements are $V$, $(1\,2\,3)V$ and $(1\,3\,2)V$.
 :::
 
-What is left of a group depends on what one forgets. In the group of invertible matrices one may set all matrices of determinant $1$ equal to the identity. What does a coset still know of a matrix?
+What is left of a group depends on what one forgets. In the group of invertible matrices one may set all matrices of determinant $1$ equal to the identity. Two matrices then become equal exactly when they have the same determinant. That is all that a coset still knows.
 
 ::check check-05
-
-It knows the determinant, and nothing else.
 
 ## The order of a coset
 
@@ -97,15 +95,15 @@ Let $N$ be a normal subgroup of $G$ and let $g$ be in $G$. The order of $gN$ is 
 
 ::check check-06
 
-The last statement can be used where nothing else is known, not even that the group is finite.
+That $g^n$ lies in $N$ can be used even where $G$ is infinite.
 
 ::check check-07
 
-It is a gift of the quotient group. We have only used that in a finite group the order of an element divides the order of the group. But we used it in $G/N$, and so it told us something about $G$.
+Why does the order of $gN$ divide $n$? In a finite group the order of an element divides the order of the group. We used this in $G/N$, which has $n$ elements, and it told us something about $G$, which may have infinitely many. This is a first example of what quotient groups are good for.
 
 ## What comes down
 
-Suppose that $ab = ba$ in $G$. Then $(aN)(bN) = (bN)(aN)$ in $G/N$. Any equation between members becomes an equation between their cosets. So whatever can be said by equations passes from a group to its quotients.
+Suppose that $ab = ba$ in $G$. Then $(aN)(bN) = (bN)(aN)$ in $G/N$. An equation that holds between members holds between their cosets too. So a law that all elements of $G$ obey is obeyed by all elements of its quotients.
 
 :::atom grp.cosets.quotient-inherits | What passes to a quotient
 Let $N$ be a normal subgroup of $G$.
@@ -113,6 +111,16 @@ Let $N$ be a normal subgroup of $G$.
 - If some elements generate $G$, their cosets generate $G/N$.
 - If $G$ is abelian, so is $G/N$. But $G/N$ may be abelian when $G$ is not. It is abelian exactly when $aba^{-1}b^{-1}$ lies in $N$ for all $a$ and $b$.
 - If $g^m = e$ for every $g$ in $G$, then the same holds in $G/N$.
+:::
+
+The condition for $G/N$ to be abelian is the equation $(aN)(bN) = (bN)(aN)$, with everything brought to one side.
+
+:::pause
+In $S_4$, let $a = (1\,2)$ and $b = (1\,2\,3)$. What do they say about $S_4/V$, and what about $S_4/A_4$?
++++
+One finds $aba^{-1} = (1\,3\,2)$. This times $b^{-1} = (1\,3\,2)$ is $(1\,2\,3)$, which is not in $V$. So $S_4/V$ is not abelian.
+
+It does lie in $A_4$. In fact $aba^{-1}b^{-1}$ is even for all $a$ and $b$, because each of the two occurs twice. So $S_4/A_4$ is abelian.
 :::
 
 :::atom grp.cosets.quotient-of-cyclic | Quotients of cyclic groups
@@ -123,7 +131,7 @@ If $G$ is cyclic of order $n$ and $d$ divides $n$, then the quotient of $G$ by i
 
 ## The way back
 
-To pass to $G/N$ is to forget. Suppose that we still know $N$, and that we know $G/N$. Together they have all the elements that there were. Can we say what $G$ was?
+To pass to $G/N$ is to forget. Suppose that we still know $N$, and that we know $G/N$. If they are finite, we know how many elements $G$ had, namely $|N| \cdot |G/N|$. Can we say what group it was?
 
 :::atom grp.cosets.false-abelian-by-abelian | A first hope
 *"If $N$ and $G/N$ are abelian, then $G$ is abelian."*
@@ -137,7 +145,7 @@ We know that the elements of $N$ commute with each other, and that the cosets co
 For example $(1\,2)$ and $(1\,2\,3)$. One lies in $N$ and the other does not. That $N$ is abelian says nothing about $(1\,2)$. And in the quotient, $(1\,2\,3)$ has become the identity, which commutes with everything.
 :::
 
-So perhaps one should ask for less. If two groups have the same $N$ and the same quotient, are they at least the same as each other?
+Perhaps we have only asked about the wrong property. If two groups have the same $N$ and the same quotient, are they at least the same as each other?
 
 :::atom grp.cosets.false-same-pieces-same-group | The same pieces
 *"If $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$."*
@@ -149,23 +157,23 @@ Take in both groups an element outside the subgroup. Its square falls into the s
 
 It even matters how $N$ lies in $G$, and not only what kind of group it is.
 
-:::atom grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients | The same subgroup in two places
+:::atom grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients | Two subgroups of one kind
 *"If $N$ and $M$ are normal in $G$ and $N \cong M$, then $G/N \cong G/M$."*
 
 In $\mathbb{Z}/4 \times \mathbb{Z}/2$ let $N$ be generated by $(2, 0)$ and $M$ by $(0, 1)$. Both have order two. Every element of the quotient by $N$ has order one or two, but in the quotient by $M$ the coset of $(1, 0)$ has order four.
 :::
 
-One more hope. Perhaps the quotient can at least be found again inside $G$, as a subgroup. In $S_4$ this is so: the permutations that leave $4$ in its place form a copy of $S_3$.
+One more hope. Perhaps the quotient can at least be found again inside $G$, as a subgroup. Sometimes this is so. In $S_4$ the permutations that leave $4$ in its place form a copy of $S_3$.
 
 ::check check-08
 
-So $G/N$ is a new group, made from $G$, and not a part of it.
+So one should think of $G/N$ as a new group made from $G$. If a copy of it lies in $G$, that is something special.
 
 ## What to take with you
 
 - To compute in a quotient, choose members, compute in $G$, and ask at the end whether the result lies in $N$.
 - An equation in $G/N$ is a membership in $G$. That $gN$ has order $k$ says that $g^k$ is the first power in $N$, and not that $g^k = e$.
-- What is said by equations comes down for nothing. Before you carry something up from $G/N$, ask what $N$ has swallowed.
+- A law for all elements comes down from $G$ to $G/N$ for nothing. Before you carry something up from $G/N$, ask what became invisible when $N$ was set equal to $e$.
 
 ## Problems
 

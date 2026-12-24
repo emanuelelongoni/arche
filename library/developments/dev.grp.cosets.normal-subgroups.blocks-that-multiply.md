@@ -29,10 +29,10 @@ To multiply two blocks, pick a member of each, multiply them, and see in which b
 [Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ this is [exactly what one sees][^good].
 
 [^bad]: ![bad]
-  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell is coloured by the block that holds the product, row times column.
+  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column: dark for $H$, light for $(1\,3)H$, empty for $(2\,3)H$.
 
 [^good]: ![good]
-  The same six elements in two blocks: the three even permutations, then the three swaps.
+  The same six elements in two blocks: the three even permutations, dark, then the three swaps, empty.
 
 :::pause
 Look at the first table once more, inside one of the nine squares. In which direction does the colour change, and in which does it not?
@@ -46,7 +46,11 @@ We can find out why. Let $H$ be any subgroup of any group. Pick two members of o
 
 The element $n'$ stands on the right, and there it does no harm. But $n$ stands on the wrong side of $b$. To bring it to the right of $b$ we have to pay:
 
-$$nb = b\,(b^{-1}nb), \qquad\text{so}\qquad an \cdot bn' = ab \cdot (b^{-1}nb)\,n' .$$
+$$nb = b\,(b^{-1}nb) .$$
+
+Then
+
+$$an \cdot bn' = ab \cdot (b^{-1}nb)\,n' .$$
 
 This lies in $abH$ exactly when $b^{-1}nb$ lies in $H$.
 
@@ -60,7 +64,7 @@ $$ghg^{-1} \in H \quad\text{for all } g \in G \text{ and } h \in H .$$
 One writes $H \trianglelefteq G$.
 :::
 
-Met without its history, this looks like one condition among many that one might put on a subgroup. We did not choose it. We wanted to multiply cosets, computed, and gave a name to what was left to ask.
+Met without its history, this looks like one condition among many that one might put on a subgroup. We did not choose it. We wanted to multiply cosets, and the computation told us what we need for that.
 
 :::atom grp.cosets.coset-multiplication-well-defined | When cosets multiply
 Let $H$ be a subgroup of a group. The rule
@@ -69,9 +73,10 @@ $$(aH)(bH) = abH$$
 
 gives the same answer for every choice of members exactly when $H$ is normal.
 
-It is enough to try the block $H$ itself, with $e$ and with any other member, against every single $b$.
+In fact $H$ is already normal if $ab$ and $a'b$ lie in the same block whenever $a$ and $a'$ are members of $H$ and $b$ is any element.
 :::
 
+The last sentence is worth a look. The products $eb$ and $hb$ lie in one block exactly when $b^{-1}hb$ lies in $H$. So these few cases already contain the whole condition.
 ::check check-03
 
 ::check check-02
@@ -79,12 +84,12 @@ It is enough to try the block $H$ itself, with $e$ and with any other member, ag
 In an abelian group $ghg^{-1} = h$, so there every subgroup is normal. This is why nobody has to think about it with odd and even.
 
 :::atom grp.cosets.pair-residues-quaternions-and-s3 | A group that is not abelian
-In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ take the blocks $\lbrace 1, -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$ and $\lbrace k, -k \rbrace$. A member of the second times a member of the third is $k$ or $-k$, and so lies in the fourth.
+In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ take the blocks $\lbrace 1, -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$ and $\lbrace k, -k \rbrace$. Here $ij = k$ and $ji = -k$. A member of the second times a member of the third is $k$ or $-k$, and so lies in the fourth.
 
 The subgroup $\lbrace 1, -1 \rbrace$ is normal, because $1$ and $-1$ commute with everything.
 :::
 
-What we have done with cosets can be done with any rule that is stated through names. Give the thing another name, and see whether the rule notices.
+A member of a coset is a name for it: $a$ is a name for $aH$. Many rules in mathematics are stated through a name, as ours was, and one can test them all in the same way. Give the thing another name, and see whether the answer changes.
 
 ::check check-04
 
@@ -94,7 +99,7 @@ If $H$ is normal, then $nb = b\,(b^{-1}nb)$ says that one may carry $n$ past $b$
 
 ::check check-06
 
-So $Hb$ and $bH$ are the same set, although their elements are written with different members of $H$. That is another way to say that $H$ is normal, and there are more.
+So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$. The two sets $Hb$ and $bH$ are the same, although a single element is written in them with different members of $H$. That is another way to say that $H$ is normal, and there are more.
 
 :::atom grp.cosets.normal-subgroup-equivalences | Ways to say that $H$ is normal
 Let $H$ be a subgroup of $G$. Each of these says that $H$ is normal in $G$:
@@ -103,7 +108,7 @@ Let $H$ be a subgroup of $G$. Each of these says that $H$ is normal in $G$:
 - $gHg^{-1} = H$ for every $g$ in $G$;
 - $gH = Hg$ for every $g$ in $G$;
 - every left coset of $H$ is a right coset of $H$;
-- with each of its elements, $H$ contains all the conjugates of that element;
+- with each element $h$, $H$ contains all its conjugates $ghg^{-1}$;
 - $ab$ lies in $H$ exactly when $ba$ does, for all $a$ and $b$ in $G$;
 - if all members of one left coset are multiplied by all members of another, the products make up a left coset again.
 :::
@@ -113,7 +118,17 @@ The first line asks for an inclusion, and the second for an equality. Why is the
 +++
 Because it is asked for every $g$. So it holds for $g^{-1}$ too: $g^{-1}Hg \subseteq H$. Multiply by $g$ on the left and by $g^{-1}$ on the right, and this becomes $H \subseteq gHg^{-1}$.
 
-For one single $g$ the inclusion [is not enough](/atom/grp.cosets.false-one-sided-containment).
+For one single $g$ the inclusion [is not enough][^one-g].
+:::
+
+[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment).
+
+:::pause
+Why does the sixth line say the same as the first? Compare $ab$ with $ba$.
++++
+They are conjugates: $ab = a\,(ba)\,a^{-1}$. So if $H$ is normal, it contains both or neither.
+
+In the other direction, let $h$ lie in $H$, and take $a = gh$ and $b = g^{-1}$. Then $ba = h$ lies in $H$, and so must $ab = ghg^{-1}$.
 :::
 
 Which form should one use? The one that fits what one knows. To compute, take the first. If the cosets are at hand, compare left with right. If the conjugates are known, see whether $H$ takes each family of them whole or not at all.
@@ -138,6 +153,8 @@ We were given no subgroup. If there is one, where should it be? A subgroup conta
 
 ::check check-08
 
+The last step can be taken backwards. If $a^{-1}b$ lies in $N$, multiply $e \sim a^{-1}b$ by $a$, and $a \sim b$ comes out. So the block of $a$ is the whole coset $aN$.
+
 :::atom grp.cosets.compatible-partition-is-normal-cosets | There are no other blocks
 Let a group be cut into blocks in such a way that the blocks multiply. Then the block of $e$ is a normal subgroup $N$, and the blocks are the cosets of $N$.
 
@@ -156,7 +173,7 @@ Where did we use that we are in a group? We multiplied by $x^{-1}$, by $g^{-1}$ 
 The natural numbers with addition refute this. The blocks $\lbrace 0 \rbrace$ and $\lbrace 1, 2, 3, \dots \rbrace$ can be added, but the translates of $\lbrace 0 \rbrace$ are single points.
 :::
 
-From $1 \sim 2$ one would like to subtract $1$, and there is no $-1$. So the block of $0$ never hears of it.
+The numbers $1$ and $2$ lie in one block. In a group we would multiply by an inverse and find this out from the block of the identity. Here there is no $-1$ to add, and the block of $0$ does not show it.
 
 ## What to take with you
 

@@ -1,0 +1,27 @@
+id: top.nearness.generated
+kind: statement
+cluster: top-nearness
+status: draft
+title: The topology that a family of sets generates
+gist: Any sets may be declared open; what has to be open with them are the unions of finite intersections, and maps
+  need to be tested on the given sets only.
+body: |-
+  Let $X$ be a set and $\mathcal S$ any family of subsets of $X$. Let $\mathcal B$ be the family of all intersections of finitely many members of $\mathcal S$. The intersection of no members is $X$.
+
+  (a) $\mathcal B$ is a base of a topology on $X$. This topology contains $\mathcal S$, and it is the coarsest topology that does: every topology on $X$ in which all members of $\mathcal S$ are open contains it.
+
+  (b) Let $Y$ be a topological space. A function $f:Y\to X$ is continuous for this topology if and only if $f^{-1}(S)$ is open in $Y$ for every $S\in\mathcal S$.
+
+  The family $\mathcal S$ is called a *subbase* of the topology, and the topology is *generated* by $\mathcal S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.base-criterion
+  capability: read
+  reason: The finite intersections form a base.
+relations:
+- relation: generalises
+  target: top.choice.initial
+  reason: There the given sets are the inverse images under two maps.

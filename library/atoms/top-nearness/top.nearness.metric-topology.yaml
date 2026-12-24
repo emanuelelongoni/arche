@@ -1,0 +1,31 @@
+id: top.nearness.metric-topology
+kind: statement
+cluster: top-nearness
+status: draft
+title: The open sets that a distance gives
+gist: Balls are open, they describe all neighbourhoods, and two distances give one topology when their balls fit
+  into each other.
+body: |-
+  Let $X$ be a set with a metric $d$. Call $U\subseteq X$ open if for each $x\in U$ there is $r>0$ with $B(x,r)\subseteq U$.
+
+  (a) These sets form a topology on $X$.
+
+  (b) Every ball $B(x,r)$ with $r>0$ is open. A set $N\subseteq X$ is a neighbourhood of $x$ if and only if it contains a ball $B(x,r)$ with $r>0$.
+
+  (c) Let $e$ be another metric on $X$. The metrics $d$ and $e$ give the same topology if and only if for all $x\in X$ and $r>0$ there is $s>0$ with
+  $$B_e(x,s)\subseteq B_d(x,r)\quad\text{and}\quad B_d(x,s)\subseteq B_e(x,r).$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Know a metric, its balls and the rule for open sets.
+- atom: top.nearness.neighbourhood
+  capability: read
+  reason: State which sets are neighbourhoods of a point.
+relations:
+- relation: illuminates
+  target: top.limits.continuity
+  reason: The open sets of a metric space are the first source of topologies.

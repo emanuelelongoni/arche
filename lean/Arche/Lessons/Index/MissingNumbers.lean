@@ -10,6 +10,7 @@ import Arche.Lessons.EllipticCurves.RankSix
 import Arche.Lessons.EllipticCurves.SumDifference
 import Arche.Lessons.EllipticCurves.ThreeRanks
 import Arche.Lessons.ExplicitFormula.Continuation
+import Arche.Lessons.ExplicitFormula.FirstZeros
 import Arche.Lessons.ExplicitFormula.Formula
 import Arche.Lessons.ExplicitFormula.Perron
 import Arche.Lessons.ExplicitFormula.RiemannHypothesis

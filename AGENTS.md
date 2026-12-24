@@ -98,7 +98,7 @@ These rules are for a review of a pull request on GitHub, started with `@codex r
 - P1: a missing hypothesis (finite, proper, non-empty, distinct, normal in which group), "is not" where only "need not be" was shown, one direction given for an equivalence, an invalid reason for a true conclusion, or a step that uses what the page neither states, links nor assumes.
 - P1: a question whose key is wrong or incomplete, or that has another answer under a second honest reading. Work it out before you open the key.
 - P1: a prerequisite or citation that does not contain what is taken from it. Open the atom.
-- In each finding give the file, the ID, the sentence, a concrete counterexample or the failing step, and a replacement. Report every instance, and in the summary name the files you did not read to the end.
+- In each finding give the file, the ID, the sentence, a concrete counterexample or the failing step, and a replacement. Report every instance, and read every changed file to its end.
 - Leave out taste in wording, and anything the validators check.
 
 ### Lean and computed evidence (`lean/`, `library/evidence/`)

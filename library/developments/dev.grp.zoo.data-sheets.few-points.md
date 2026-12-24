@@ -1,0 +1,191 @@
+---
+id: dev.grp.zoo.data-sheets.few-points
+title: What do the data sheets of small groups have in common?
+status: draft
+commission: data-sheets in docs/proposals/levels/designs/small-groups.yaml
+purpose: >-
+  For a reader who knows conjugacy classes, normal subgroups and the Sylow counts: one way to find all important facts
+  about a small group from an action on few points. It is carried out for a group with twenty elements and one with
+  twenty-one, and then for all permutations of five things.
+assumes:
+  - {atom: grp.cosets.normal-union-of-classes, capability: apply}
+  - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
+  - {atom: grp.sylow.counting, capability: apply}
+  - {atom: grp.sylow.conjugacy, capability: apply}
+---
+
+Take the maps $x \mapsto cx + k$ of the residues modulo $5$, where $c$ is not $0$. There are four choices for $c$ and five for $k$. So there are twenty maps. They form a group, which is called $F_{20}$.
+
+:::pause
+Which of these maps leave no point where it is? How many points do the others leave in their place?
++++
+If $c = 1$ and $k \neq 0$, the map is $x \mapsto x + k$, and it moves every point.
+
+If $c \neq 1$, then $cx + k = x$ means $(c - 1)x = -k$. One can divide by $c - 1$, so there is exactly one solution.
+
+And the identity moves nothing.
+:::
+
+Write $t_k$ for the map $x \mapsto x + k$. So the four maps $t_1, t_2, t_3, t_4$ move every point, and fifteen leave exactly one point in its place. How much of the group can we read off from this?
+
+## A group with twenty elements
+
+*Orders.* The maps $t_k$ with $k \neq 0$ have order $5$. If a map with the factor $c \neq 1$ leaves $z$ in its place, it is $x \mapsto z + c(x - z)$. It is the multiplication by $c$, seen from the point $z$. So its order is the order of $c$ modulo $5$. The powers of $2$ are $2$, $4$, $3$, $1$. So $2$ and $3$ have order $4$, and $4$ has order $2$.
+
+*Classes.* Two elements $f$ and $gfg^{-1}$ of a group are *conjugate*. The elements that are conjugate to $f$ form its *class*. The factors of a product of two maps are multiplied. So $gfg^{-1}$ has the same factor as $f$.
+
+:::pause
+Let $f$ have the factor $c \neq 1$ and the fixed point $z$. What is the fixed point of $gfg^{-1}$? Which maps are conjugate to $f$?
++++
+$gfg^{-1}$ sends $g(z)$ to $g(f(z)) = g(z)$. So its fixed point is $g(z)$. For $g$ we can take each of the $t_k$, so every point occurs. A map is determined by its factor and its fixed point. So all five maps with the factor $c$ are conjugate to each other.
+:::
+
+And the $t_k$ with $k \neq 0$ form one class. For let $g$ be the multiplication by $c$. Then $gt_kg^{-1}$ divides by $c$, adds $k$ and multiplies by $c$. This is $t_{ck}$.
+
+So we have [the classes][^twenty]. Their sizes must add up to the order of the group:
+$$20 = 1 + 4 + 5 + 5 + 5.$$
+
+[^twenty]: ![twenty]
+  The twenty maps $x \mapsto cx + k$, one row for each factor $c$. The frames are the classes.
+
+The maps $x \mapsto 2x$ and $x \mapsto 3x$ both have order $4$ and one fixed point. But they are not conjugate.
+
+*Normal subgroups.* A normal subgroup contains with an element its whole class. So it is a union of classes, $\lbrace e \rbrace$ is one of them, and the number of its elements divides $20$.
+
+:::pause
+Which sums of the numbers $1, 4, 5, 5, 5$ that contain the $1$ divide $20$? Which of the unions of classes are subgroups?
++++
+The sums are $1$, $5 = 1 + 4$, $10 = 1 + 4 + 5$ and $20$. The union for $5$ consists of the maps with the factor $1$, and this is a subgroup.
+
+For $10$ there are three unions, one for each factor $c = 2, 3, 4$. A subgroup that contains a map with the factor $2$ contains its square, with the factor $4$. For $3$ it is the same, since $3 \cdot 3 = 4$. So only $c = 4$ is possible. The maps with the factors $1$ and $4$ do form a subgroup, since $4 \cdot 4 = 1$.
+:::
+
+*Sylow subgroups.* The four elements of order $5$ and $e$ form the only subgroup of order $5$. The subgroups of order $4$ are conjugate to each other. One of them consists of the four maps that leave $0$ in its place. So the others belong to the other points, and there are five.
+
+:::atom grp.zoo.f20-data-sheet | The sheet of $F_{20}$
+| | |
+|---|---|
+| orders | $1$, $2$, $4$, $5$ occur $1$, $5$, $10$, $4$ times |
+| classes | $20 = 1 + 4 + 5 + 5 + 5$ |
+| centre | $\lbrace e \rbrace$ |
+| normal subgroups | orders $1$, $5$, $10$, $20$, one of each |
+| subgroups of order $4$ | five, one for each point |
+:::
+
+:::atom grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps | Why there are no others
+We have seen all entries but one. An element of the centre forms a class of its own, and only $e$ does so.
+:::
+
+## A second sheet
+
+Now take the residues modulo $7$ and the maps $x \mapsto cx + k$ in which $c$ is $1$, $2$ or $4$. As $2 \cdot 4 = 1$ and $2 \cdot 2 = 4$ modulo $7$, they form a group. It has $21$ elements and is called $C_7 \rtimes C_3$.
+
+:::pause
+Fill in its sheet: the orders, the classes and the normal subgroups. One thing is new. Which of the maps $t_k$ are conjugate?
++++
+The six maps $t_k$ with $k \neq 0$ have order $7$. The other fourteen besides $e$ have a factor $2$ or $4$, one fixed point and order $3$.
+
+The maps with the factor $2$ form a class with seven elements, and so do those with the factor $4$.
+
+Conjugation with a map that has the factor $c$ turns $t_k$ into $t_{ck}$. As $c$ is $1$, $2$ or $4$, the class of $t_1$ consists of $t_1$, $t_2$ and $t_4$. The [other three][^split] form another class. So
+$$21 = 1 + 3 + 3 + 7 + 7.$$
+
+The order of a normal subgroup is $1$, $3$, $7$ or $21$. The only sums with the $1$ are $1$, $7 = 1 + 3 + 3$ and $21$.
+:::
+
+[^split]: ![split]
+  The residues modulo $7$. Multiplication by $2$ moves the dark ones round, and the green ones too.
+
+:::atom grp.zoo.c7-c3-data-sheet | The sheet of $C_7 \rtimes C_3$
+| | |
+|---|---|
+| orders | $1$, $3$, $7$ occur $1$, $14$, $6$ times |
+| classes | $21 = 1 + 3 + 3 + 7 + 7$ |
+| centre | $\lbrace e \rbrace$ |
+| normal subgroups | orders $1$, $7$, $21$, one of each |
+| subgroups of order $3$ | seven, one for each point |
+:::
+
+The maps $t_1$ and $t_6$ are the inverses of each other. Both have order $7$ and no fixed point. But they are not conjugate in this group.
+
+## Five points, all permutations
+
+The group $S_5$ of all permutations of five things has $120$ elements. Here one sorts by cycles. In $S_5$ two permutations are conjugate exactly when they have cycles of the same lengths. For $gfg^{-1}$ has the cycles of $f$, with each number $i$ replaced by $g(i)$.
+
+:::pause
+How many five-cycles are there in $S_5$? How many permutations are like $(1\,2)(3\,4)$?
++++
+A five-cycle can be written with $1$ in front. Then there are $4 \cdot 3 \cdot 2 \cdot 1 = 24$ ways to go on.
+
+For $(1\,2)(3\,4)$ choose the number that stays, in five ways. The other four can be split into two pairs in three ways. This gives $15$.
+:::
+
+:::atom grp.zoo.s5-classes | The classes of $S_5$
+| | how many | order |
+|---|---|---|
+| $e$ | $1$ | $1$ |
+| $(1\,2)$ | $10$ | $2$ |
+| $(1\,2)(3\,4)$ | $15$ | $2$ |
+| $(1\,2\,3)$ | $20$ | $3$ |
+| $(1\,2\,3)(4\,5)$ | $20$ | $6$ |
+| $(1\,2\,3\,4)$ | $30$ | $4$ |
+| $(1\,2\,3\,4\,5)$ | $24$ | $5$ |
+:::
+
+The sum is $120$, as it must be. Which unions of classes can be normal subgroups? One finds $1 + 15 + 24 = 40$, and $40$ divides $120$. But this test is only necessary.
+
+:::pause
+Let $N$ consist of $e$, the permutations like $(1\,2)(3\,4)$ and the five-cycles. Find two elements of $N$ whose product is not in $N$.
++++
+For example $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$. In their product the two factors $(1\,2)$ cancel, and $(3\,4)(3\,5)$ is a three-cycle.
+:::
+
+So the sheet needs another argument. The even permutations form the group $A_5$ with $60$ elements. It is a normal subgroup of $S_5$.
+
+:::atom grp.zoo.a5-normal-subgroups | $A_5$ is simple
+The only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
+:::
+
+This too can be seen from the classes. In $A_5$ their sizes are $1$, $12$, $12$, $15$ and $20$, since the five-cycles split into two classes. No sum that contains the $1$ divides $60$, except $1$ and $60$ themselves.
+
+:::atom grp.zoo.s5-normal-subgroups-and-subgroups | Three normal subgroups
+The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$.
+
+And $S_5$ has exactly six subgroups of order $20$. Each of them consists of the $g$ with $gPg^{-1} = P$ for one of the six subgroups $P$ of order $5$.
+:::
+
+:::atom grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5 | Cut with $A_5$
+Let $N$ be normal in $S_5$. Then $N \cap A_5$ is normal in $A_5$. So it is $A_5$ or $\lbrace e \rbrace$.
+
+In the first case $N$ contains $A_5$. The order of $N$ is a multiple of $60$ and divides $120$. So $N$ is $A_5$ or $S_5$.
+
+In the second case $N$ contains no even permutation but $e$. The product of two odd permutations is even. So if $s$ and $t$ are in $N$ and not $e$, then $st = e$ and $ss = e$, and so $s = t$. So $N$ has at most two elements. If it had two, the one other than $e$ would form a class of its own. But there is no such class. So $N = \lbrace e \rbrace$.
+
+*The subgroups of order $20$.* Each subgroup $P$ of order $5$ contains four of the $24$ five-cycles. So there are six, and they are conjugate. So the $g$ with $gPg^{-1} = P$ form a subgroup with $120 : 6 = 20$ elements.
+
+Conversely, let $H$ have $20$ elements. The number of its subgroups of order $5$ divides $4$ and leaves the remainder $1$ on division by $5$. So there is one, $P$, and it is normal in $H$. So $H$ consists of the $g$ with $gPg^{-1} = P$.
+:::
+
+We know one of these six subgroups. Call the five things $0, 1, 2, 3, 4$ and calculate modulo $5$. Then $F_{20}$ consists of permutations of these five things. It is the subgroup that belongs to $P = \lbrace t_0, t_1, t_2, t_3, t_4 \rbrace$.
+
+## The order of the work
+
+In all three cases we did the same. Let the group act on few points. Sort the elements by what one sees, by the factor or by the cycles. Find out which elements of the same sort are conjugate. Check that the sizes of the classes add up. Look for normal subgroups among the unions of classes. Then take the Sylow subgroups, and use that they are conjugate.
+
+## What to take with you
+
+- In $gfg^{-1}$ the element $g$ carries the fixed points of $f$ to the fixed points of $gfg^{-1}$. So conjugate elements have equally many fixed points. The converse is false.
+- The class sizes add up to the order of the group, and each of them divides it. Use both as a check.
+- A union of classes whose size divides the order of the group is only a candidate for a normal subgroup. One must still test products.
+
+## Problems
+
+In the first two problems $\mathbb{F}_5$ stands for the residues modulo $5$. $D_5$ is the group of the symmetries of a regular pentagon, $C_{10}$ a cyclic group with ten elements, and $V_4$ the group with four elements in which $x^2 = e$ for all $x$. In the last one you may use that $A_5$ has no subgroup with $15$ or $30$ elements.
+
+::problem x.grp.zoo.small-nonabelian-semidirect-products.06
+
+::problem x.grp.zoo.small-nonabelian-semidirect-products.12
+
+::problem x.grp.zoo.a5-and-s5.03
+
+::problem x.grp.zoo.a5-and-s5.12

@@ -3,7 +3,9 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  Existence is in [[grp.classification.eg-order-45-and-75]]: the matrix $M$ of order $3$ there gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$. Uniqueness follows.
+  *Existence.* Let $M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ over the residues modulo $5$. Then $M^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}$ and $M^3 = I$. So a generator of $C_3$ can act on $C_5 \times C_5$ by $M$, and this gives a non-abelian group $(C_5 \times C_5) \rtimes C_3$ with $75$ elements ([[grp.classification.eg-order-45-and-75]]).
+
+  *Uniqueness.*
 
   Let $G$ be non-abelian of order $75$. Its subgroup $N$ of order $25$ is normal (the number of them divides $3$ and is $1$ modulo $5$), and with $H = \langle c \rangle$ of order $3$, $G \cong N \rtimes_\varphi H$ ([[grp.classification.order-p-squared-q-scheme]], part 1). As $G$ is not abelian, $\varphi$ is not trivial. If $N$ were $C_{25}$, $\varphi(c)$ would be an element of order $3$ in $\mathrm{Aut}(C_{25})$, which has order $20$; there is none. So $N = C_5 \times C_5$, $\mathrm{Aut}(N) = GL_2(\mathbb{F}_5)$, and $\varphi(H)$ is a subgroup of order $3$ of $GL_2(\mathbb{F}_5)$.
 

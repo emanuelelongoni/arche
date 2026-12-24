@@ -1351,7 +1351,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [Why are they all conjugate?](#sylow): The subgroup of order $q$ is the only one.
    - *Needs* [What does the twist of a semidirect product do?](#complements): The action turns numbers $t$ into groups.
    - *Helped by* [When do two twists give the same group?](#complements): The renaming of the generator is the simplest case of the criterion.
-2. **What are the groups of order $p^2q$?** 4 atoms.
+2. **What are the groups of order $p^2q$?** **Exists:** `dev.grp.classification.order-p-squared-q.two-runs`. 4 atoms.
    - *Answer:* For different primes $p$ and $q$ one of the two Sylow subgroups is normal and the other is a complement. So every such group is a semidirect product, and there are two runs: the normal subgroup has order $p^2$, or it has order $q$. In each run one counts the actions up to renaming. The two groups in which nothing acts turn up in both runs and are counted once.
    - *Opening:* Suppose a group of order twelve has four subgroups of order three. They contain eight elements of order three. The four elements left over can make only one subgroup of order four.
    - *Afterwards the reader can* prove by counting elements that one Sylow subgroup is normal
@@ -1363,7 +1363,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [How does one recognise a direct product from inside?](#direct): Two subgroups of order $p$ that meet trivially make such a group a product.
    - *Helped by* [Which group is the direct product of its Sylow subgroups?](#sylow): The case in which both are normal.
    - *Leads to* [What does a number forbid?](#no-simple-order): For three different primes the count of elements still gives a normal subgroup, and there it is used against simple groups.
-3. **What are the groups of order $4\ell$, and of order $18$?** 6 atoms.
+3. **What are the groups of order $4\ell$, and of order $18$?** **Exists:** `dev.grp.classification.order-4p.twenty-and-twenty-eight`. 6 atoms.
    - *Answer:* For a prime $\ell \ge 5$ the groups of order $4\ell$ are $C_{4\ell}$, $C_{2\ell} \times C_2$, the dihedral group $D_{2\ell}$, the dicyclic group and, exactly when four divides $\ell - 1$, a fifth. In it an element of order four acts on $C_\ell$ and no power of it but the identity does nothing. Of order $18$ there are always five: $C_{18}$, $C_6 \times C_3$, $D_9$, $S_3 \times C_3$ and the group in which an involution inverts all of $C_3 \times C_3$.
    - *Opening:* There is a group of order $20$ in which an element of order four turns a subgroup $C_5$ by $x \mapsto x^2$, and neither that element nor its square leaves $C_5$ in peace. Can one build such a group of order $28$, with $C_7$ in place of $C_5$?
    - *Afterwards the reader can* carry out the scheme for orders $4\ell$ and $18$
@@ -1372,7 +1372,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [Why are the units modulo a prime cyclic?](#cyclic): The automorphisms of $C_\ell$ form a cyclic group, and four divides its order or not.
    - *Needs* [When is a product of cyclic groups cyclic?](#direct): When a product of cyclic groups is cyclic.
    - *For the writer:* Two of the groups of order $18$ have nine involutions. Only $D_9$ has an element of order nine.
-4. **What are the groups of order up to fifteen?** 6 atoms.
+4. **What are the groups of order up to fifteen?** **Exists:** `dev.grp.classification.up-to-fifteen.twenty-eight-groups`. 6 atoms.
    - *Answer:* There are $28$ of them. Order by order one asks for a large cyclic or normal subgroup and for its complement. Orders $8$ and $12$, with five groups each, need the most care, and $Q_8$ and the dicyclic group of order twelve are the two surprises. With order $8$ worked out first, the rest fits into one table.
    - *Opening:* Before order six every group is commutative. How many groups that you have not met appear before order sixteen?
    - *Afterwards the reader can* name the group from a few computed facts, for any order up to fifteen
@@ -1383,21 +1383,21 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Helped by* [How does one show that a normal subgroup has no complement?](#complements): The group $Q_8$ is not made of smaller ones by a complement.
    - *Helped by* [What are the groups of order $4\ell$, and of order $18$?](#small-groups): The scheme at work on larger orders.
    - *For the writer:* Show that the groups in the list are different from their own data, such as orders of elements and centres. That such numbers always suffice up to order fifteen is proved only in the reading on telling groups apart.
-5. **Which orders allow only one group?** 2 atoms.
+5. **Which orders allow only one group?** **Exists:** `dev.grp.classification.cyclic-orders.only-one-group`. 2 atoms.
    - *Answer:* Exactly the $n$ that have no factor in common with $\varphi(n)$. If the square of a prime $p$ divides $n$, start from $C_p \times C_p$. If a prime factor $p$ divides $q - 1$ for another prime factor $q$, start from a non-abelian group of order $pq$. Multiplied by a cyclic group of the order that remains, either gives a second group. If neither happens, every group of order $n$ is cyclic.
    - *Opening:* Primes have one group. So have $15$, $33$, $35$ and $51$, but not $21$, $39$ or $55$.
    - *Afterwards the reader can* decide from the factorisation whether every group of order $n$ is cyclic
    - *Afterwards the reader can* follow a proof by a smallest counterexample
    - *Needs* [How many groups have order $pq$?](#small-groups): The obstruction for two primes.
    - *Needs* [When is a product of cyclic groups cyclic?](#direct): A product of cyclic groups of coprime orders is cyclic.
-6. **Which numbers tell two groups apart?** *(tangent)* 3 atoms.
+6. **Which numbers tell two groups apart?** *(tangent)* **Exists:** `dev.grp.classification.order-statistics.counting-orders`. 3 atoms.
    - *Answer:* Up to order fifteen it is enough to know how many elements there are of each order. At sixteen this fails: $C_4 \times C_4$ and $C_2 \times Q_8$ have the same numbers, and one is commutative.
    - *Opening:* Each of two groups of order sixteen has one element of order one, three of order two and twelve of order four. Are they the same?
    - *Afterwards the reader can* use the numbers of elements of each order to name a small group
    - *Afterwards the reader can* choose a further invariant when they agree
    - *Needs* [What does an isomorphism keep?](#homs): What an isomorphism must keep.
    - *Needs* [What are the groups of order up to fifteen?](#small-groups): The list that is compared.
-7. **What do the data sheets of small groups have in common?** *(tangent)* 5 atoms.
+7. **What do the data sheets of small groups have in common?** *(tangent)* **Exists:** `dev.grp.zoo.data-sheets.few-points`. 5 atoms.
    - *Answer:* One method. Let the group act on few points, and sort its elements by their cycles or their multipliers. Conjugation then gives the classes and the centralisers. A normal subgroup is a union of classes whose order divides that of the group, and the unions that pass this test still have to be shown to be subgroups. The Sylow subgroups come last.
    - *Opening:* Twenty maps $x \mapsto cx + k$ of the integers modulo five. Four of them move every point, and each of the other fifteen that are not the identity fixes exactly one. How much of the group can be read off this sentence, and what needs a closer look?
    - *Afterwards the reader can* fill in the sheet of an unfamiliar small group from an action

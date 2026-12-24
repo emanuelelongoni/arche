@@ -1,0 +1,26 @@
+id: geo.riemannian.exponential
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Geodesics and the exponential map
+gist: A point and a velocity determine a curve without acceleration, and these curves give a chart around every
+  point.
+body: |-
+  Let $M$ be a Riemannian manifold. A smooth curve $c:I\to M$ on an interval is a *geodesic* if $c''=(c')'=0$.
+
+  (a) The speed $|c'|$ of a geodesic is constant. For each $v\in T_pM$ there is exactly one geodesic $c_v$ with $c_v(0)=p$ and $c_v'(0)=v$ on a largest open interval around $0$. For $\lambda\in\mathbb R$ we have $c_{\lambda v}(t)=c_v(\lambda t)$ whenever one side is defined.
+
+  (b) Let $\mathcal E\subseteq TM$ be the set of all $v$ for which $c_v(1)$ is defined, and let $\exp(v)=c_v(1)$. The set $\mathcal E$ is open, it contains all zero vectors, and $\exp:\mathcal E\to M$ is smooth. Let $\exp_p$ be the restriction to $\mathcal E\cap T_pM$. Then $c_v(t)=\exp_p(tv)$, and the derivative of $\exp_p$ at $0$ is the identity of $T_pM$.
+
+  (c) Each point of $M$ has an open neighbourhood $W$ and a number $\varepsilon>0$ such that for every $q\in W$ the map $\exp_q$ is defined on the ball $\{v\in T_qM:|v|<\varepsilon\}$ and is a diffeomorphism from it onto an open set that contains $W$. The vector $v$ with $|v|<\varepsilon$ and $\exp_q(v)=q'$ depends smoothly on $(q,q')\in W\times W$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.parallel
+  capability: read
+  reason: Know the derivative of the velocity along a curve.
+- atom: geo.surfaces.geodesics
+  capability: read
+  reason: Know the special case of surfaces in space.

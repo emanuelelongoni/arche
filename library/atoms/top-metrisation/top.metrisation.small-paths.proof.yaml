@@ -1,0 +1,79 @@
+id: top.metrisation.small-paths.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Chains inside chains
+gist: Join the two points by a chain of small connected sets, refine the chain again and again, and pass to the
+  limit.
+body: |-
+  *The idea*
+
+  A connected open set allows no direct movement, but one can jump from $x$ to $y$ in finitely many small jumps. Each jump is then replaced by smaller ones inside a small connected set. The limit does not jump any more.
+
+  *The argument*
+
+  *Step 1.* Let $V\subseteq X$ be open and connected, $x,y\in V$ and $\eta>0$; then there are $r\ge1$, points $x=p_0,p_1,\ldots,p_r=y$ and connected open sets $V_1,\ldots,V_r\subseteq V$ in which two points always have a distance of at most $\eta$, such that $p_{i-1},p_i\in V_i$ for all $i$. Call such a system a chain from $x$ to $y$. Let $Z$ be the set of the points of $V$ to which a chain from $x$ exists. By [[top.windows.criterion]] every $z\in V$ lies in a connected open $W\subseteq V$ whose points have distances of at most $\eta$: take the component of $z$ in the intersection of $V$ with a small ball around $z$. If one point of $W$ is in $Z$, then all are, since one can add $W$ to the chain. So $Z$ and $V\setminus Z$ are open. As $x\in Z$ and $V$ is connected, $Z=V$.
+
+  *Step 2.* Let $V\subseteq X$ be open and connected and $x,y\in V$; then there are functions $g_1,g_2,\ldots:[0,1]\to V$ with $g_n(0)=x$, $g_n(1)=y$ and $d(g_n(t),g_{n+1}(t))\le2^{-n}$ for all $t$, such that every $t\in[0,1]$ has a neighbourhood in $[0,1]$ on which $d(g_n(s),g_n(t))\le2^{-n}$. Take a chain from $x$ to $y$ for $\eta=\frac12$, divide $[0,1]$ by points $0=t_0<t_1<\cdots<t_r=1$, and let $g_1(t)=p_{i-1}$ for $t_{i-1}\le t<t_i$, and $g_1(1)=y$. For the next function choose in each $V_i$ a chain from $p_{i-1}$ to $p_i$ for $\eta=\frac14$, divide the interval $[t_{i-1},t_i]$ correspondingly, and define $g_2$ in the same way. Go on like this, with $\eta=2^{-n}$ for $g_n$. For $t_{i-1}\le t<t_i$ both $g_n(t)=p_{i-1}$ and $g_{n+1}(t)$ lie in $V_i$, so their distance is at most $2^{-n}$. Near $t$ the function $g_n$ has only the values $p_{i-1}$ and, if $t=t_{i-1}$ and $i\ge2$, also $p_{i-2}$. Both lie in $V_{i-1}$. Near $t=1$ the values are $p_{r-1}$ and $p_r$ in $V_r$.
+
+  *Step 3.* Part (a) holds. For $m\ge n$ we have $d(g_n(t),g_m(t))\le2^{-n}+2^{-n-1}+\cdots=2\cdot2^{-n}$. As $X$ is complete, $f(t)=\lim_ng_n(t)$ exists, and $d(g_n(t),f(t))\le2\cdot2^{-n}$. For $s$ in the neighbourhood of $t$ that belongs to $n$, $d(f(s),f(t))\le2\cdot2^{-n}+2^{-n}+2\cdot2^{-n}=5\cdot2^{-n}$. So $f$ is continuous. Its values are limits of points of $V$, and $f(0)=x$, $f(1)=y$.
+
+  *Step 4.* Part (b) holds. The connected open sets in which two points always have a distance of at most $\varepsilon$ cover $X$, by [[top.windows.criterion]]. By [[top.compact.lebesgue-number]] there is $\delta>0$ such that every ball $B(x,\delta)$ lies in one of them, $V$. If $d(x,y)<\delta$, then $x,y\in V$. Apply (a); a compact metric space is complete. Two points of $\overline V$ also have a distance of at most $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.small-paths
+requires:
+- atom: top.windows.criterion
+  capability: apply
+  reason: Find connected open sets inside every neighbourhood.
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: Two near points lie in one small connected open set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $V\subseteq X$ be open and connected, $x,y\in V$ and $\eta>0$; then there are $r\ge1$, points $x=p_0,p_1,\ldots,p_r=y$
+    and connected open sets $V_1,\ldots,V_r\subseteq V$ in which two points always have a distance of at most $\eta$,
+    such that $p_{i-1},p_i\in V_i$ for all $i$.
+  title: Chains
+- id: s2
+  output: Let $V\subseteq X$ be open and connected and $x,y\in V$; then there are functions $g_1,g_2,\ldots:[0,1]\to
+    V$ with $g_n(0)=x$, $g_n(1)=y$ and $d(g_n(t),g_{n+1}(t))\le2^{-n}$ for all $t$, such that every $t\in[0,1]$
+    has a neighbourhood in $[0,1]$ on which $d(g_n(s),g_n(t))\le2^{-n}$.
+  title: Step functions
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The limit is a path
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Compact spaces
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is locally connected.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $X$ is complete.
+  used_in:
+  - s3
+- hypothesis: $X$ is compact, in part (b).
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Metrisation/SmallPaths.lean
+  declaration: Arche.Lessons.Metrisation.SmallPaths.smallPaths
+  scope: 'Parts (a) and (b), by the four steps of the text: chains of small connected open sets by an open and closed
+    set of reachable points, step functions refined inside the sets of the chain, their uniform limit, and the Lebesgue
+    number. A division of the interval with its chain is an inductive predicate instead of a list of indices, and
+    n is counted from 0.'

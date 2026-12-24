@@ -21,10 +21,10 @@ def diag (hp : p.Prime) : GL (Fin 2) ℝ :=
 lemma diag_det (hp : p.Prime) : (diag hp).det.val = p := by
   simp [diag, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
-lemma diag_smul (hp : p.Prime) (z : ℍ) : diag hp • z = Hecke.stretch p hp z := by
+lemma diag_smul (hp : p.Prime) (z : ℍ) : diag hp • z = Sublattices.stretch p hp z := by
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos (by rw [diag_det]; exact_mod_cast hp.pos)]
-  simp [diag, num, denom, Hecke.stretch, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [diag, num, denom, Sublattices.stretch, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 /-- The representatives `1` and `S T^j` of the cosets of `Γ₀(p)`: their lower rows `(0,1)` and
 `(1,j)` represent the lines modulo `p`. -/
@@ -112,7 +112,7 @@ def B (hp : p.Prime) (f : ModularForm 𝒮ℒ k) :
   (ModularForm.translate f (diag hp)).restrict (level hp)
 
 lemma B_apply (hp : p.Prime) (hk : 1 ≤ k) (f : ModularForm 𝒮ℒ k) (z : ℍ) :
-    B hp f z = (p : ℂ) ^ (k-1) * f (Hecke.stretch p hp z) := by
+    B hp f z = (p : ℂ) ^ (k-1) * f (Sublattices.stretch p hp z) := by
   change (⇑f ∣[(k : ℤ)] diag hp) z = _
   have h1 : denom (diag hp) z = 1 := by
     simp [diag, denom, Matrix.GeneralLinearGroup.mkOfDetNeZero]
@@ -162,17 +162,17 @@ lemma TM_cosets (hp : p.Prime) (f : ModularForm 𝒮ℒ k) (z : ℍ) :
 /-- The operator as a sum over the sublattices of index `p`, in the two forms used later. -/
 lemma TM_sum (hp : p.Prime) (hk : 1 ≤ k) (f : ModularForm 𝒮ℒ k) (z : ℍ) :
     TM hp f z = (p : ℂ) ^ (k-1) *
-      ∑ i, f (Hecke.stretch p hp (rep p i • z)) * denom (rep p i) z ^ (-(k : ℤ)) := by
+      ∑ i, f (Sublattices.stretch p hp (rep p i • z)) * denom (rep p i) z ^ (-(k : ℤ)) := by
   rw [TM_cosets, mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [SL_slash_apply, B_apply hp hk, mul_assoc]
 
 lemma TM_shift (hp : p.Prime) (hk : 1 ≤ k) (f : ModularForm 𝒮ℒ k) (z : ℍ) :
-    TM hp f z = (p : ℂ) ^ (k-1) * f (Hecke.stretch p hp z) +
-      (∑ b ∈ range p, f (Hecke.shift p hp z b)) / p := by
+    TM hp f z = (p : ℂ) ^ (k-1) * f (Sublattices.stretch p hp z) +
+      (∑ b ∈ range p, f (Sublattices.shift p hp z b)) / p := by
   have p0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne_zero
   rw [TM_sum hp hk, Fintype.sum_option, mul_add, sum_div, mul_sum, ← Fin.sum_univ_eq_sum_range
-    (fun b => f (Hecke.shift p hp z b) / p) p]
+    (fun b => f (Sublattices.shift p hp z b) / p) p]
   congr 1
   · simp [rep, denom]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -180,7 +180,7 @@ lemma TM_shift (hp : p.Prime) (hk : 1 ≤ k) (f : ModularForm 𝒮ℒ k) (z : �
     rw [ModularGroup.denom_apply, (rep_row j).1, (rep_row j).2]; simp
   have hz : (z : ℂ) + (j : ℕ) ≠ 0 := by
     rw [← hd]; exact denom_ne_zero _ _
-  have hs : Hecke.stretch p hp (rep p (some j) • z) = S • Hecke.shift p hp z j := by
+  have hs : Sublattices.stretch p hp (rep p (some j) • z) = S • Sublattices.shift p hp z j := by
     apply UpperHalfPlane.ext
     have e : ((rep p (some j) • z : ℍ) : ℂ) = -1 / (z + (j : ℕ)) := by
       have t : (T ^ (j : ℕ) • z : ℍ) = T ^ ((j : ℕ) : ℤ) • z := by rw [zpow_natCast]
@@ -191,9 +191,9 @@ lemma TM_shift (hp : p.Prime) (hk : 1 ≤ k) (f : ModularForm 𝒮ℒ k) (z : �
     change (p : ℂ) * ((rep p (some j) • z : ℍ) : ℂ) = (-(((z : ℂ) + (j : ℕ)) / p))⁻¹
     rw [e]; field_simp
   have hS := SlashInvariantForm.slash_action_eqn'' f
-    (MonoidHom.mem_range.mpr ⟨S, rfl⟩ : mapGL ℝ S ∈ 𝒮ℒ) (Hecke.shift p hp z j)
-  have hf : f (S • Hecke.shift p hp z j) =
-      (((z : ℂ) + (j : ℕ)) / p) ^ (k : ℤ) * f (Hecke.shift p hp z j) := by
+    (MonoidHom.mem_range.mpr ⟨S, rfl⟩ : mapGL ℝ S ∈ 𝒮ℒ) (Sublattices.shift p hp z j)
+  have hf : f (S • Sublattices.shift p hp z j) =
+      (((z : ℂ) + (j : ℕ)) / p) ^ (k : ℤ) * f (Sublattices.shift p hp z j) := by
     refine hS.trans ?_
     congr 2
     exact (denom_S _)

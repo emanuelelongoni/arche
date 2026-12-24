@@ -49,11 +49,11 @@ lemma commute {ℓ : ℕ} (hp : p.Prime) (hℓ : ℓ.Prime) (hk : 1 ≤ k) (f : 
 
 /-- The function `h(z) = f(pz) \overline{g(z)} y^k`. -/
 def h (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) (z : ℍ) : ℂ :=
-  f (Hecke.stretch p hp z) * conj (g z) * (z.im : ℂ) ^ k
+  f (Sublattices.stretch p hp z) * conj (g z) * (z.im : ℂ) ^ k
 
 /-- The value at `γz`: the lattice `ℤpu + ℤv` enters through `f(pγz) v^{-k}`. -/
 lemma h_smul (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) (γ : SL(2, ℤ)) (z : ℍ) :
-    h hp f g (γ • z) = f (Hecke.stretch p hp (γ • z)) * denom γ z ^ (-(k : ℤ)) *
+    h hp f g (γ • z) = f (Sublattices.stretch p hp (γ • z)) * denom γ z ^ (-(k : ℤ)) *
       (conj (g z) * (z.im : ℂ) ^ k) := by
   have hd : denom γ z ≠ 0 := denom_ne_zero _ _
   have hd' : conj (denom γ z) ≠ 0 := (map_ne_zero _).mpr hd
@@ -70,7 +70,7 @@ lemma h_invariant (hp : p.Prime) (hk : 1 ≤ k) (f g : CuspForm 𝒮ℒ k) (γ :
   have inv' : (⇑(B hp (up f)) ∣[(k : ℤ)] γ) z = B hp (up f) z := inv
   rw [SL_slash_apply, B_apply hp hk, B_apply hp hk, mul_assoc] at inv'
   have := mul_left_cancel₀ p0 inv'
-  rw [h_smul, show f (Hecke.stretch p hp (γ • z)) * _ = f (Hecke.stretch p hp z) from this, h,
+  rw [h_smul, show f (Sublattices.stretch p hp (γ • z)) * _ = f (Sublattices.stretch p hp z) from this, h,
     mul_assoc]
 
 /-- The product `(T_p f) \overline{g} y^k` as a sum over the cosets of `Γ₀(p)`. -/
@@ -84,11 +84,11 @@ lemma sum_cosets (hp : p.Prime) (hk : 1 ≤ k) (f g : CuspForm 𝒮ℒ k) (z : �
 
 /-! Step 3: one integral over a larger domain. -/
 
-lemma stretch_im (hp : p.Prime) (z : ℍ) : (Hecke.stretch p hp z).im = p * z.im := by
-  rw [← UpperHalfPlane.coe_im]; simp [Hecke.stretch]
+lemma stretch_im (hp : p.Prime) (z : ℍ) : (Sublattices.stretch p hp z).im = p * z.im := by
+  rw [← UpperHalfPlane.coe_im]; simp [Sublattices.stretch]
 
-lemma stretch_cont (hp : p.Prime) : Continuous (Hecke.stretch p hp) := by
-  have : Hecke.stretch p hp = fun z => diag hp • z := funext fun z => (diag_smul hp z).symm
+lemma stretch_cont (hp : p.Prime) : Continuous (Sublattices.stretch p hp) := by
+  have : Sublattices.stretch p hp = fun z => diag hp • z := funext fun z => (diag_smul hp z).symm
   rw [this]; exact continuous_const_smul _
 
 lemma h_measurable (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) : Measurable (h hp f g) := by
@@ -103,7 +103,7 @@ lemma h_bound (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) : ∃ C, ∀ z, ‖h hp 
   obtain ⟨C, hC⟩ := φ_bound g
   have p0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
   refine ⟨((p : ℝ) ^ ((k : ℝ)/2))⁻¹ * (A * C), fun z => ?_⟩
-  have e : ‖h hp f g z‖ = ((p : ℝ) ^ ((k : ℝ)/2))⁻¹ * (φ f (Hecke.stretch p hp z) * φ g z) := by
+  have e : ‖h hp f g z‖ = ((p : ℝ) ^ ((k : ℝ)/2))⁻¹ * (φ f (Sublattices.stretch p hp z) * φ g z) := by
     have r : z.im ^ ((k : ℝ)/2) * z.im ^ ((k : ℝ)/2) = z.im ^ k := by
       rw [← Real.rpow_add z.im_pos, add_halves, Real.rpow_natCast]
     have q := (Real.rpow_pos_of_pos p0 ((k : ℝ)/2)).ne'
@@ -277,7 +277,7 @@ lemma larger (hp : p.Prime) (hk : 1 ≤ k) (f g : CuspForm 𝒮ℒ k) {D D' : Se
 /-! Step 4: turn the pairs around. -/
 
 /-- The map `w(z) = -1/(pz)`. -/
-def w (hp : p.Prime) (z : ℍ) : ℍ := S • Hecke.stretch p hp z
+def w (hp : p.Prime) (z : ℍ) : ℍ := S • Sublattices.stretch p hp z
 
 lemma w_coe (hp : p.Prime) (z : ℍ) : (w hp z : ℂ) = -1 / (p * z) := by
   unfold w
@@ -311,7 +311,7 @@ lemma w_conj (hp : p.Prime) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 p) :
       simp [Matrix.SpecialLinearGroup.SL2_inv_expl, S, Matrix.mul_apply, Fin.sum_univ_two,
         Matrix.vecMul, dotProduct]
     rw [Gamma0_mem, this, b]; simp
-  · have h : Hecke.stretch p hp (γ • z) = g • Hecke.stretch p hp z := by
+  · have h : Sublattices.stretch p hp (γ • z) = g • Sublattices.stretch p hp z := by
       have := congrArg (fun m : GL (Fin 2) ℝ => m • z) e
       simp only [mul_smul, diag_smul] at this
       exact this
@@ -334,11 +334,11 @@ lemma turn (f : CuspForm 𝒮ℒ k) (z : ℍ) : f (S • z) = (z : ℂ) ^ k * f 
 
 /-- `h(w(z)) = f(z) \overline{g(pz)} y^k`. -/
 lemma h_w (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) (z : ℍ) :
-    h hp f g (w hp z) = f z * conj (g (Hecke.stretch p hp z)) * (z.im : ℂ) ^ k := by
+    h hp f g (w hp z) = f z * conj (g (Sublattices.stretch p hp z)) * (z.im : ℂ) ^ k := by
   have p0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne_zero
   have z0 : (z : ℂ) ≠ 0 := z.ne_zero
   have z0' : conj (z : ℂ) ≠ 0 := (map_ne_zero _).mpr z0
-  have s : Hecke.stretch p hp (w hp z) = S • z := by
+  have s : Sublattices.stretch p hp (w hp z) = S • z := by
     apply UpperHalfPlane.ext
     change (p : ℂ) * (w hp z : ℂ) = _
     rw [w_coe, modular_S_smul]
@@ -351,7 +351,7 @@ lemma h_w (hp : p.Prime) (f g : CuspForm 𝒮ℒ k) (z : ℍ) :
     change _ / ((p : ℂ) * z * conj ((p : ℂ) * z)) = _
     rw [map_mul, Complex.conj_natCast]
     push_cast; field_simp
-  have c : ((Hecke.stretch p hp z : ℍ) : ℂ) = p * z := rfl
+  have c : ((Sublattices.stretch p hp z : ℍ) : ℂ) = p * z := rfl
   unfold h
   rw [s, turn, i]
   unfold w

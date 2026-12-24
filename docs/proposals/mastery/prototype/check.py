@@ -1,171 +1,168 @@
-#!/usr/bin/env python3
-"""Checks the keys of the drills by a second computation that shares no code with them.
+"""Work the exercises out a second time, from the definitions, with none of the page's own code.
 
-    python3 docs/proposals/mastery/prototype/check.py        (needs node; a second or two)
-
-Every family that makes its own numbers is sampled, its question is read as a reader would read it,
-and the answer is found by brute force. The examples named in the written true-or-false items are
-computed too. The wording of those items, and the two proofs, are for a mathematical reviewer.
+    python3 check.py        needs node, which only prints the exercises as the page makes them
 """
-import itertools as it, json, math, os, re, subprocess
-from fractions import Fraction
-HERE = os.path.dirname(os.path.abspath(__file__))
-DUMP = "const D=require('./drills.js'),o=[];for(const s in D.sets)for(const f in D.sets[s])for(let i=0;i<250;i++)o.push({s,f,...D.sets[s][f].make()});console.log(JSON.stringify(o))"
-drills = json.loads(subprocess.run(["node", "-e", DUMP], cwd=HERE, capture_output=True, text=True, check=True).stdout)
+import itertools as it
+import json
+import math
+import pathlib
+import subprocess
 
-def mul(a, b): return tuple(a[x] for x in b)
-def inv(a): return tuple(sorted(range(len(a)), key=lambda i: a[i]))
-def gen(gs):
-    n = len(gs[0]); S = {tuple(range(n))}; todo = list(S)
-    while todo:
-        x = todo.pop()
-        for g in gs:
-            y = mul(g, x)
-            if y not in S: S.add(y); todo.append(y)
-    return S
-def perm(tex, n):
+HERE = pathlib.Path(__file__).parent
+N = 300
+JS = """
+globalThis.G=require('./groups.js');const F=require('./families.js');
+const out=[];for(const k in F)for(let i=0;i<%d;i++){const c=F[k]();out.push({k,key:c.key,rows:c.rows&&c.rows.map(r=>r.key),options:c.options,data:c.data});}
+process.stdout.write(JSON.stringify(out));
+""" % N
+cards = json.loads(subprocess.check_output(["node", "-e", JS], cwd=HERE))
+
+# Permutations as tuples of images of 0, 1, …; mul(a, b) does b first.
+mul = lambda a, b: tuple(a[b[i]] for i in range(len(b)))
+inv = lambda a: tuple(sorted(range(len(a)), key=lambda i: a[i]))
+sign = lambda a: (-1) ** sum(a[i] > a[j] for i, j in it.combinations(range(len(a)), 2))
+
+
+def cyc(text, n):
     p = list(range(n))
-    for c in re.findall(r"\(([\d\s\\,]+)\)", tex):
-        v = [int(x) - 1 for x in re.findall(r"\d+", c)]
-        for i, x in enumerate(v): p[x] = v[(i + 1) % len(v)]
+    for c in text.strip("()").split(")("):
+        v = [int(x) - 1 for x in c.split()]
+        for x, y in zip(v, v[1:] + v[:1]):
+            p[x] = y
     return tuple(p)
-Sym = lambda n: set(it.permutations(range(n)))
-even = lambda p: sum(p[i] > p[j] for i in range(len(p)) for j in range(i + 1, len(p))) % 2 == 0
-dih = lambda n: gen([tuple((i + 1) % n for i in range(n)), tuple(-i % n for i in range(n))])
-GR = {"S_3": (Sym(3), 3), "D_4": (dih(4), 4), "A_4": ({p for p in Sym(4) if even(p)}, 4), "S_4": (Sym(4), 4)}
-listed = lambda tex, n: [perm(x, n) for x in re.split(r",\\ ", re.search(r"\\\{(.*?)\\\}", tex).group(1))]
-normal = lambda G, H: all(mul(mul(g, h), inv(g)) in H for g in G for h in H)
-def subgroups(G): return {frozenset(gen([a, b])) for a in G for b in G}
-def classes(G): return {frozenset(mul(mul(g, h), inv(g)) for g in G) for h in G}
 
-# The rotations of a solid, found from the coordinates of its corners.
-phi = (1 + 5 ** .5) / 2
-corners = {"cube": list(it.product((-1, 1), repeat=3)), "regular tetrahedron": [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]}
-corners["regular dodecahedron"] = corners["cube"] + [t for a in (-1, 1) for b in (-1, 1) for t in ((0, a / phi, b * phi), (a / phi, b * phi, 0), (a * phi, 0, b / phi))]
-def solid(name):
-    V = corners[name]; dot = lambda a, b: sum(x * y for x, y in zip(a, b))
-    det = lambda a, b, c: a[0]*(b[1]*c[2]-b[2]*c[1]) - a[1]*(b[0]*c[2]-b[2]*c[0]) + a[2]*(b[0]*c[1]-b[1]*c[0])
-    d2 = lambda a, b: round(sum((x - y) ** 2 for x, y in zip(a, b)), 6)
-    m = min(d2(V[0], v) for v in V[1:]); n = len(V)
-    B = next(t for t in it.combinations(range(n), 3) if abs(det(*[V[i] for i in t])) > 1e-6)
-    dB = det(*[V[i] for i in B]); rots = []
-    prof = lambda t: {tuple(round(dot(V[i], V[b]), 6) for b in t): i for i in range(n)}
-    base = prof(B)
-    for t in it.permutations(range(n), 3):
-        if abs(det(*[V[i] for i in t]) - dB) < 1e-6:
-            q = prof(t)
-            if set(q) == set(base):
-                p = [0] * n
-                for k in base: p[base[k]] = q[k]
-                rots.append(tuple(p))
-    edges = [frozenset(e) for e in it.combinations(range(n), 2) if d2(V[e[0]], V[e[1]]) == m]
-    faces = set()
-    for a, b, c in it.combinations(range(n), 3):
-        for s in (1, -1):
-            nrm = [s * ((V[b][(i+1)%3]-V[a][(i+1)%3])*(V[c][(i+2)%3]-V[a][(i+2)%3]) - (V[b][(i+2)%3]-V[a][(i+2)%3])*(V[c][(i+1)%3]-V[a][(i+1)%3])) for i in range(3)]
-            top = max(dot(nrm, v) for v in V)
-            if abs(top - dot(nrm, V[a])) < 1e-6: faces.add(frozenset(i for i in range(n) if abs(dot(nrm, V[i]) - top) < 1e-6))
-    diag = [frozenset((i, j)) for i, j in it.combinations(range(n), 2) if all(abs(x + y) < 1e-6 for x, y in zip(V[i], V[j]))]
-    return rots, {"corner": [frozenset([i]) for i in range(n)], "edge": edges, "face": sorted(faces, key=sorted), "long diagonal": diag}
-SOLID = {k: solid(k) for k in corners}
-def stays(name, what):
-    R, P = SOLID[name]; x = P[what][0]
-    return len(R), len(P[what]), sum(frozenset(g[i] for i in x) == x for g in R)
 
-memo = {}
-def sym_stab(n, kind, k=2):
-    if (n, kind, k) not in memo:
-        tr = tuple([1, 0] + list(range(2, n))); full = tuple((i + 1) % n for i in range(n))
-        t = {"set": lambda p: set(p[:k]) == set(range(k)), "pair": lambda p: p[0] == 0 and p[1] == 1, "transp": lambda p: {p[0], p[1]} == {0, 1}, "cycle": lambda p: mul(p, full) == mul(full, p)}[kind]
-        memo[n, kind, k] = sum(map(t, it.permutations(range(n))))
-    return memo[n, kind, k]
-def size(q):
-    m = lambda r: re.search(r, q)
-    if m("subsets"): return sym_stab(int(m(r"S_\{(\d)\}")[1]), "set", int(m(r"with (\d) elements")[1]))
-    if m("ordered pairs"): return sym_stab(int(m(r"S_\{(\d)\}")[1]), "pair")
-    if m("conjugation"): return sym_stab(int(m(r"S_\{(\d)\}")[1]), "transp")
-    if m("polygon"):
-        n = int(m(r"with (\d+) sides")[1]); D = dih(n) if n > 2 else None
-        return sum({p[0], p[n // 2]} == {0, n // 2} for p in D) if m("diagonals") else sum(p[0] == 0 for p in D)
-    name = m("A (.*?) has")[1]; return stays(name, m("fix one (.*?)\\?")[1])[2]
-def reach(sizes, t):
-    S = {0}
-    for _ in range(t): S |= {s + d for s in S for d in sizes if s + d <= t}
-    return t in S
-colour = {}
-def cubes(k):
-    if k not in colour:
-        R, P = SOLID["cube"]; F = P["face"]; act = [[F.index(frozenset(g[i] for i in f)) for f in F] for g in R]
-        colour[k] = len({min(tuple(c[a[i]] for i in range(6)) for a in act) for c in it.product(range(k), repeat=6)})
-    return colour[k]
-def above(q):
-    n = [int(x) for x in re.findall(r"\d+", q)]
-    if "Two subgroups" in q: h, k, i = n[:3]; assert h % i == k % i == 0; return len({(x[0] + y[0]) % i * 10000 + x[1] * 100 + y[1] for x in it.product(range(i), range(h // i)) for y in it.product(range(i), range(k // i))})
-    if "Beads" in q: k, p = n[:2]; return len({min(c[r:] + c[:r] for r in range(p)) for c in it.product(range(k), repeat=p)})
-    if "turning it can bring" in q: N, m, s = stays(re.match("A (.*?) has", q)[1], re.search(r"is a given (.*?) where", q)[1]); assert [m, N] == n[:2]; return s
-    if "commute with the cycle" in q: return sym_stab(n[1], "cycle")
-    if "commute with $(1" in q: return sym_stab(n[1], "transp")
-    if "different sets $gH$" in q: h, N = n[:2]; return len({frozenset((g + N // h * i) % N for i in range(h)) for g in range(N)})
-    if "faces of a cube" in q: return cubes(n[0])
-    return None
+S = lambda n: set(it.permutations(range(n)))
+GROUPS = {"S3": S(3), "S4": S(4), "A4": {p for p in S(4) if sign(p) == 1},
+          "D4": {p for p in S(4) if all((p[i] - p[(i + 1) % 4]) % 4 in (1, 3) for i in range(4))}}
 
-seen, bad = {}, []
-for d in drills:
-    f, q, key = d["f"], d["q"], d.get("key"); ok = None
-    if f == "size": ok = size(q) == key
-    elif f == "possible": n, m = map(int, re.findall(r"\$(\d+)\$", q)); ok = (key == 0) == (Fraction(n, m).denominator == 1)
-    elif f == "fixed": n, t = map(int, re.findall(r"\$(\d+)\$", q)); ok = (key == 1) == reach([x for x in range(2, n + 1) if n % x == 0], t)
-    elif f == "fibre":
-        G, n = GR[re.search(r"\$([SDA]_\d)\$", q)[1]]; x, y = map(int, re.search(r"carries \$(\d)\$ to \$(\d)\$", q).groups()); E = [perm(o, n) for o in d["opts"]]
-        ok = set(E) == G and key == [i for i, g in enumerate(E) if g[x - 1] == y - 1]
-    elif f == "is": G, n = GR[re.search(r"\$([SDA]_\d)\$", q)[1]]; H = set(listed(q, n)); ok = H == gen(list(H)) and (key == 0) == normal(G, H)
-    elif f == "breaks":
-        G, n = GR[re.search(r"\$([SDA]_\d)\$", q)[1]]; H = set(listed(q, n)); h, g = d["H"][key[0]], d["el"][key[1]]
-        ok = {tuple(x) for x in d["el"]} == G and {tuple(x) for x in d["H"]} == H and mul(mul(g, h), inv(g)) not in H
-    elif f == "right":
-        G, n = GR[re.search(r"\$([SDA]_\d)\$", q)[1]]; H = listed(q, n); g = perm(re.search(r"\$g=\$ \$(.*?)\$", q)[1], n); E = [perm(o, n) for o in d["opts"]]
-        ok = set(E) == G and {E[i] for i in key} == {mul(h, g) for h in H} and set(listed(re.search(r"gH=\$ (.*?) Mark", q)[1], n)) == {mul(g, h) for h in H}
-    elif f == "sizes":
-        tx = re.search(r"classes of \$(._\d)\$", q)[1]; G = {**{k: v[0] for k, v in GR.items()}, "A_5": {p for p in Sym(5) if even(p)}, "D_5": dih(5)}[tx]; C = [len(c) for c in classes(G)]; N = len(G)
-        S = {1 + sum(c) for r in range(len(C)) for c in it.combinations(sorted(C)[1:], r)}; ok = sorted(C) == sorted(map(int, re.findall(r"\d+", q.split("have")[1].split("elements")[0]))) and {int(d["opts"][i].strip("$")) for i in key} == {s for s in S if N % s == 0}
-    elif f == "choose": ok = above(q) == key
-    if ok is not None:
-        seen.setdefault(f, set()).add(q)
-        if not ok: bad.append((f, q, key))
 
-# The examples that the written items rest on.
-S3, D4, A4, S4 = (GR[k][0] for k in ("S_3", "D_4", "A_4", "S_4")); p3, p4 = (lambda t: perm(t, 3)), (lambda t: perm(t, 4)); e3, e4 = p3(""), p4("")
-A3, T3, K = gen([p3("(1 2 3)")]), {e3, p3("(1 2)")}, {e4, p4("(1 3)")}; V = {e4, p4("(1 3)"), p4("(2 4)"), p4("(1 3)(2 4)")}
-Q = {(s, u) for s in (1, -1) for u in "1ijk"}; T = {"ij": (1, "k"), "jk": (1, "i"), "ki": (1, "j"), "ji": (-1, "k"), "kj": (-1, "i"), "ik": (-1, "j")}
-def qm(a, b):
-    s = a[0] * b[0]
-    if "1" in (a[1], b[1]): return (s, a[1] if b[1] == "1" else b[1])
-    return (-s, "1") if a[1] == b[1] else (s * T[a[1] + b[1]][0], T[a[1] + b[1]][1])
-qi = {a: b for a in Q for b in Q if qm(a, b) == (1, "1")}
-def qg(gs):
-    S = {(1, "1")}
-    while True:
-        N = S | {qm(a, b) for a in S for b in gs}
-        if N == S: return S
-        S = N
-D6 = dih(6); maps = [(0, 1, 2), (1, 1, 1), (2, 2, 2)]; half = p4("(1 3)(2 4)")
-facts = {
-    "A3 is normal in S3 and not central": normal(S3, A3) and any(mul(g, h) != mul(h, g) for g in S3 for h in A3),
-    "{e,(12)} is not normal in S3, and has index 3": not normal(S3, T3) and len(S3) // len(T3) == 3,
-    "normal in normal is not normal, in D4": V <= D4 and normal(V, K) and normal(D4, V) and not normal(D4, K),
-    "gK=Kg for the half turn, outside K": half not in K and {mul(half, k) for k in K} == {mul(k, half) for k in K},
-    "every subgroup of the quaternion group is normal, and it is not abelian": all(qm(qm(g, h), qi[g]) in S for a in Q for b in Q for S in [qg([a, b])] for g in Q for h in S) and qm((1, "i"), (1, "j")) != qm((1, "j"), (1, "i")),
-    "A4 has no subgroup of order 6": 6 not in map(len, subgroups(A4)),
-    "groups of order 12 have 0, 1 or 3 such subgroups": sum(len(H) == 6 for H in subgroups(gen([tuple((i + 1) % 12 for i in range(12))]))) == 1 and sum(len(H) == 6 for H in subgroups(D6)) == 3,
-    "e and the transpositions are four elements closed under conjugation": len({p for p in S3 if p == e3 or not even(p)}) == 4,
-    "stabilisers in S3 of 1 and of 2": {p for p in S3 if p[0] == 0} == {e3, p3("(2 3)")} and {p for p in S3 if p[1] == 1} == {e3, p3("(1 3)")},
-    "three maps: orbit 2, stabiliser 2": len({m[1] for m in maps}) == 2 and sum(m[1] == 1 for m in maps) == 2 and all(tuple(a[x] for x in b) in maps for a in maps for b in maps),
-    "the subset of S3 with uneven piles": sorted([p[0] for p in S3 if p == e3 or not even(p)]) == [0, 0, 1, 2],
-    "of A3 only e is central in S3": [h for h in A3 if all(mul(g, h) == mul(h, g) for g in S3)] == [e3],
-    "survivors in S3 with three cosets": len({frozenset(mul(g, h) for h in T3) for g in S3}) == 3 and all({mul(g, h) for h in T3} == T3 == {mul(h, g) for h in T3} for g in T3) and all({mul(g, h) for h in T3} != S3 - T3 for g in S3),
+def tex(p):
+    out, seen = "", set()
+    for i in range(len(p)):
+        c, j = [], i
+        while j not in seen:
+            seen.add(j); c.append(str(j + 1)); j = p[j]
+        if len(c) > 1:
+            out += "(" + "\\,".join(c) + ")"
+    return out or "e"
+
+
+def subgroup(H, G):
+    return H <= G and all(mul(a, inv(b)) in H for a in H for b in H)
+
+
+T = lambda xs: {tuple(x) for x in xs}
+count = {}
+for c in cards:
+    k, d = c["k"], c["data"]
+    key = set(c["key"]) if isinstance(c.get("key"), list) else c.get("key")
+    if "H" in d:
+        G, H = GROUPS[d["name"]], T(d["H"])
+        assert subgroup(H, G) and 1 < len(H) < len(G)
+    if k == "members":
+        g = tuple(d["g"])
+        C = {mul(g, h) if d["side"] == "left" else mul(h, g) for h in H}
+        assert {c["options"][i].strip("$") for i in key} == {tex(x) for x in C} and len(c["options"]) == len(G)
+    elif k == "count":
+        H = {x for x in range(d["n"]) if x % d["d"] == 0}
+        cs = {frozenset((x + h) % d["n"] for h in H) for x in range(d["n"])}
+        assert c["rows"] == [len(cs), len(H)]
+    elif k == "same":
+        a, b = tuple(d["a"]), tuple(d["b"])
+        assert ({mul(a, h) for h in H} == {mul(b, h) for h in H}) == (key == 0)
+    elif k == "apart":
+        g = tuple(d["g"])
+        sets = [{mul(g, h) for h in H}, {mul(h, g) for h in H}, {mul(mul(g, h), inv(g)) for h in H}]
+        shown = [set(o.strip("$").replace("\\lbrace ", "").replace(" \\rbrace", "").split(", ")) for o in c["options"]]
+        want = {tex(x) for x in sets[d["want"]]}
+        assert [s == want for s in shown] == [i == key for i in range(3)]
+    elif k == "relation":
+        n, R = d["n"], {(a, b) for a in range(6) for b in range(6) if (b - a) % 6 in d["S"]}
+        holds = [all((a, a) in R for a in range(n)), all((b, a) in R for a, b in R), all((a, z) in R for a, b in R for y, z in R if b == y)]
+        assert key == ({i for i in range(3) if holds[i]} or {3}), d
+    elif k == "missed":
+        f = [i // d["m"] for i in range(d["m"] * d["im"])]
+        assert c["rows"] == [d["im"] + d["miss"] - len(set(f))]
+    elif k == "uniform":
+        n = d["n"]
+        if "prime to" in d["text"]:
+            dom, f = [x for x in range(1, n) if math.gcd(x, n) == 1], lambda x: x * x % n
+        elif "x^2" in d["text"]:
+            dom, f = range(n), lambda x: x * x % n
+        else:
+            dom, f = range(n), lambda x: d["k"] * x % n
+        vals = [f(x) for x in dom]
+        assert (len({vals.count(v) for v in vals}) == 1) == (key == 0)
+    elif k == "squeeze":
+        ok = {m for m in range(1, d["n"] + 1) if d["n"] % m == 0 and m % d["a"] == 0 and m % d["b"] == 0}
+        assert {int(c["options"][i].strip("$")) for i in key} == ok
+    elif k == "tower":
+        a, b = d["a"], d["b"]
+        assert c["rows"] == [len({x % (a * b) for x in range(-300, 300) if x % a == 0}), len({x % (a * b) for x in range(-300, 300) if x % a == 1 % a})]
+    elif k == "place":
+        t, h = c["rows"]
+        assert t in d["T"] and h % d["m"] == 0 and t + h == d["g"] and len({x % d["m"] for x in d["T"]}) == len(d["T"]) == d["m"]
+    else:
+        raise SystemExit("no check for " + k)
+    count[k] = count.get(k, 0) + 1
+print(len(cards), "generated exercises agree:", ", ".join(count))
+
+# What the fixed texts say about finite groups.
+S3, S4, A4, e3 = GROUPS["S3"], GROUPS["S4"], GROUPS["A4"], (0, 1, 2)
+p = lambda t, n=3: cyc(t, n)
+H, a, b = {e3, p("(1 2)")}, p("(1 3)"), p("(1 2 3)")
+L = lambda g, X: frozenset(mul(g, x) for x in X)
+Rt = lambda X, g: frozenset(mul(x, g) for x in X)
+Cj = lambda g, X: frozenset(mul(mul(g, x), inv(g)) for x in X)
+say = {
+    "(1 2)K": L(p("(1 2)"), {e3, a}) == {p("(1 2)"), p("(1 3 2)")},
+    "gH, Hg, gHg^-1 on the coset page": (L(a, H), Rt(H, a), Cj(a, H)) == ({a, b}, {a, p("(1 3 2)")}, {e3, p("(2 3)")}),
+    "class of (1 2) has three elements": len({mul(mul(g, p("(1 2)")), inv(g)) for g in S3}) == 3,
+    "left equal, right not": L(a, H) == L(b, H) and Rt(H, a) != Rt(H, b),
+    "a^-1 b and ab^-1": (mul(inv(a), b), mul(a, inv(b))) == (p("(1 2)"), p("(2 3)")),
+    "only x -> ba^-1 x carries aH to bH": [all({f(x, g, h) for x in L(g, K)} == L(h, K) for K in (H, {e3, a}) for g in S3 for h in S3) for f in (
+        lambda x, g, h: mul(mul(x, inv(g)), h), lambda x, g, h: mul(mul(h, inv(g)), x), lambda x, g, h: mul(mul(inv(g), h), x), lambda x, g, h: mul(mul(h, x), inv(g)))] == [False, True, False, False],
+    "only x -> xa^-1 b carries Ha to Hb": [all({f(x, g, h) for x in Rt(H, g)} == Rt(H, h) for g in S3 for h in S3) for f in (
+        lambda x, g, h: mul(mul(h, inv(g)), x), lambda x, g, h: mul(mul(x, inv(g)), h), lambda x, g, h: mul(mul(x, h), inv(g)))] == [False, True, False],
+    "S4: aH = bH when 4 goes to the same place": all((L(g, K) == L(h, K)) == (g[3] == h[3]) and (Rt(K, g) == Rt(K, h)) == (inv(g)[3] == inv(h)[3]) for K in [{x for x in S4 if x[3] == 3}] for g in S4 for h in S4),
+    "well defined on gH": [all(f(g) == f(mul(g, h)) for g in S3 for h in H) for f in (lambda g: Rt(H, inv(g)), lambda g: Rt(H, g), lambda g: Cj(g, H), lambda g: L(mul(g, g), H))] == [True, False, True, False],
+    "sizes of HgH in S3": sorted({len({mul(mul(x, g), y) for x in H for y in H}) for g in S3}) == [2, 4],
+    "|HK| = 4": len({mul(x, y) for x in H for y in {e3, a}}) == 4,
+    "A4 has no subgroup of order 6, and squares fill it": not any(subgroup(set(c) | {(0, 1, 2, 3)}, A4) for c in it.combinations(sorted(A4 - {(0, 1, 2, 3)}), 5)) and sum(1 for g in A4 if g != (0, 1, 2, 3) and any(mul(x, x) == g for x in A4)) == 8,
+    "index 3, no power below 6": min(n for n in range(1, 13) if all(__import__("functools").reduce(mul, [g] * n) in H for g in S3)) == 6,
+    "S4: g^12 = e": all(__import__("functools").reduce(mul, [g] * 12) == (0, 1, 2, 3) for g in S4),
 }
-for f, qs in seen.items(): print(f"{f:9} {len(qs):4} different exercises")
-print(f"{len(facts)} examples")
-bad += [k for k, v in facts.items() if not v]
-print("All agree." if not bad else f"DISAGREE: {bad[:5]}")
-raise SystemExit(bool(bad))
+
+D6r = tuple((i + 1) % 6 for i in range(6)); D6s = tuple(-i % 6 for i in range(6)); D6 = {tuple(range(6))}
+while True:
+    new = D6 | {mul(x, y) for x in D6 for y in (D6r, D6s)}
+    if new == D6: break
+    D6 = new
+say["hexagon: three subgroups of order 6"] = len(D6) == 12 and sum(subgroup(set(c) | {tuple(range(6))}, D6) for c in it.combinations(sorted(D6 - {tuple(range(6))}), 5)) == 3
+say["LEVEL has 30 words"] = len(set(it.permutations("LEVEL"))) == 30
+say["six people in pairs: 15"] = len({frozenset(frozenset(q[i:i + 2]) for i in (0, 2, 4)) for q in it.permutations(range(6))}) == 15
+say["round table: 6"] = len({min(q[i:] + q[:i] for i in range(4)) for q in it.permutations(range(4))}) == 6
+strings = ["".join(s) for s in it.product("bw", repeat=4)]
+neck = [min(s[i:] + s[:i] for i in range(4)) for s in strings]
+say["necklaces: 1 1 2 4 4 4"] = sorted(neck.count(x) for x in set(neck)) == [1, 1, 2, 4, 4, 4]
+say["fixed strings 16 2 4 2"] = [sum(s == s[i:] + s[:i] for s in strings) for i in range(4)] == [16, 2, 4, 2]
+tr = lambda A, n: {frozenset((x + t) % n for x in A) for t in range(n)}
+say["{0,…,4} in Z/20 has 20 translates"] = len(tr(range(5), 20)) == 20
+part = lambda sets: all(not A & B for A, B in it.combinations(sets, 2))
+subs = lambda A, n: all((x - y) % n in A for x in A for y in A)
+say["translates never overlap exactly for cosets of subgroups"] = all(part(tr(A, n)) == subs({(x - A[0]) % n for x in A}, n) for n in (4, 6, 8, 12) for r in range(1, n + 1) for A in it.combinations(range(n), r))
+print("fails:", [k for k, v in say.items() if not v] or "none", "of", len(say), "statements")
+
+# The tilings of Z/12 by sets of three, for the assignment.
+Z = frozenset(range(12))
+tiles, periodic = [], True
+per = lambda A: any(frozenset((x + t) % 12 for x in A) == frozenset(A) for t in range(1, 12))
+for A in it.combinations(range(1, 12), 2):
+    A = (0,) + A
+    Ts = [T4 for T4 in it.combinations(range(12), 4) if len({(x + t) % 12 for x in A for t in T4}) == 12]
+    if Ts:
+        tiles.append(A)
+        periodic &= all(per(A) or per(t) for t in Ts)
+print(len(tiles), "sets {0, x, y} tile Z/12; in every tiling one side is periodic:", periodic, "; {0,1,2}:", (0, 1, 2) in tiles, "; {0,1,3}:", (0, 1, 3) in tiles)
+print(tiles)

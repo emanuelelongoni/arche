@@ -1,77 +1,79 @@
-# Drills, and pages that lead to mastery
+# What helps a learner here? One reading and six connected pages
 
-**Status: 24 December 2026. A proposal by Opus 5.6, with a working prototype. The owner asked for prototypes to compare and refine; nothing here is built into the site, and no page of the library has changed. The mathematics of the exercises has not been reviewed by another agent, and no exercise has a Lean certificate.**
+A teaching prototype by Opus 5.6, 24 December 2026. It asks what a learner needs at each place of a reading, and on a level-0 page to which they may have come from anywhere. To study it, open `prototype/index.html` through a local web server. *Teacher's notes*, at the top, shows why each thing stands where it stands.
 
-The prototype is in [`prototype/`](prototype/). Serve that folder (`python3 -m http.server` in it) and open the page.
+It replaces the comparison of three page designs that stood here first (in the history of this branch).
 
-## What each level is for
+## Rulings by the owner, 24 December 2026
 
-The seven [capabilities](../../vision/gluing-trial.md#the-capabilities-defined) divide the work by themselves, once one sees that a page about one thing has already named the tool.
+- A page is text first. A bench is for coming back. The third design, the leaf, is dropped.
+- Readings end with problems, inquiries with more open assignments. A quiz is good enough for plain knowledge.
+- Written input is received and stored in one way on the whole platform. The site's shared input provides it; what is used here is a stand-in with the same data, `{source, hand}` under a fixed id.
+- Level-0 pages need the techniques, a comparison of the proofs, and related concepts sorted by kind. Definitions need the reason why they are right, and how one may find them.
+- Drills inside a reading take little height: the next one lies behind the present one, and small circles show how many are done.
 
-| Level | It should leave the student able to | Its exercises |
+## The reading
+
+*Why do all the cosets of a subgroup have the same size?* (`dev.grp.cosets.lagrange.equal-cosets`, copied unchanged by `build.py` from PR 1218). Its text is good. What follows is where a learner may stall, guess wrong or believe too soon, and what was put there. These are judgements from working through the text; no learner has tried it yet.
+
+| Place | What may happen | What is added |
 |---|---|---|
-| 0, a page | **state** it, **recognise** it among near misses, **apply** it, **reconstruct** its proof, **explain** each assumption | Name the thing, vary the case |
-| 1, a reading | follow one question to its answer, and **select** the fact that a problem needs | Draw on several pages and do not say which. The student answers first and names the fact afterwards |
-| 2, an inquiry | see one idea in things that look different, and see where it stops | Set side by side what separate readings have shown |
+| The three cosets in $S_3$ | One nods, and finds out about the order of composition much later | Compute one coset by hand, at once |
+| The first pause | The guess is forgotten, and later the answer seems obvious | The guess is written down and shown again after the proofs |
+| Any subset has equal translates | "So sets that are no subgroups never tile" | Make a set that tiles and one that does not; the computer tests any answer |
+| The criterion | It is used to compare cosets, and not to see what they are | A worked passage (circles in the complex numbers), then four worlds in which the learner finds what a coset shares |
+| $hH = H$ | Half of it is proved | Find the faulty line in two proofs that look sound |
+| Two tellings of the cut | One reads past the point that both need the criterion | The one question to be answered in a few sentences |
+| Three properties, three conditions | One example does not show which pays for which | Several sets, each breaking something else |
+| After Lagrange's theorem | One learns what it forbids before it has done anything | Groups of prime order, in four sentences |
+| $A_4$ and index two | Every line is checked and the idea is missed | Change the two to a three, and find where the argument breaks |
+| Order five given lines of the proof | Can be solved from the grammar | Write the proof with nothing in front; the five lines are the last hint |
+| The list of lessons | One agrees and forgets | Say your own first, then see the list |
+| The problems | None asks for what the reading promises | The odd integers; from two to $n$ |
 
-So `select` is never recorded from a level-0 page. The `able` lines of the inquiry designs (pull request 1208, `docs/proposals/levels/designs/`) say what a reading should leave one able to do; they are the natural source of level-1 exercises, and nothing here replaces them.
+One exercise is taken out of the course (recalling the counting rule a few lines after reading it), and one is kept as a hint.
 
-## A drill is a family, not a list
+## Rules that seem to hold for every reading
 
-The prototype has 22 kinds of exercise. Ten are families: they make a new case on demand, with a key that is computed, a reason with the actual numbers in it, and a first hint. The other twelve are written: true-or-false claims, the two proofs, recall. Families answer three needs.
+1. An exercise stands where a definite wrong belief can arise, and the writer can say which.
+2. Repetition is for tools only. In this reading that is one tool, the criterion.
+3. After a tool is proved, show once what a master sees with it, and then take the help away step by step.
+4. Ask for one guess early, keep it, and show it again after the proof.
+5. After a proof, change a number or a hypothesis and ask which line breaks.
+6. At least once let the learner make an example, when a computer can test any answer.
+7. One question in words in the middle, one whole proof from memory at the end.
+8. A theorem first does something, and then we see what it does not do.
+9. The problems at the end test the promises of the reading (`able` in its design).
+10. Inquiries end with work that has no single answer. What good work does is stated, and no model answer is given.
 
-1. **Plenty.** Practice does not run out, and review meets a new case, not a remembered one ([exercises report](../../research/exercises.md), F14).
-2. **Certificates that keep pace.** A fixed exercise needs a certificate each. A family needs one theorem: for all values of its parameters the key is right. This is a proposal; none has been written.
-3. **Sharing.** Four small groups and a dozen forms of question serve most of elementary group theory. A new page mostly needs a choice of families, not new code.
+## The six pages
 
-The forms are: a number, a choice, several marks, lines to put in order (marked against what depends on what, so every sound order passes), a witness to construct, and recall compared by oneself.
+Coset, same size, when equal, partition, uniform fibres, Lagrange. They need each other, and the reader may arrive at any of them. So each page says in one line what one must know; opens with what the reader may know under another name, or with a use; and names the reading only at the end. They differ in length and in order on purpose. "All cosets have the same size" is short, because the fact is short.
 
-## What a page offers besides drills
+**Why a definition is right.** Three steps: the learner tries to make it from a case they know; what we want is stated as a demand; and a small theorem says that nothing else meets the demand. For cosets: the partitions of a group that left multiplication respects are exactly the partitions into left cosets of a subgroup. Then the rivals, each with what goes wrong.
 
-| Feature | Formula | Definition |
-|---|---|---|
-| A picture that computes | Each element of the group stands over the point it carries $x$ to | Rows are left cosets, colours are right cosets; normal means one colour in each row |
-| The proof, asked where an assumption is used | yes | yes |
-| Without a word | What is left of it when an assumption goes, with an example | What the definition becomes when a word changes |
-| Neighbours | What it is mistaken for, with the difference in a sentence | the same |
-| Recall | The page covers itself while one remembers | the same |
-| In your own words | One writes, then compares with three points | the same |
+**Comparing proofs.** The table asks the same questions of each proof, and ends in a judgement: which are one proof in two languages, where a circle threatens, and which one to take along to a new problem. That last is an exercise.
 
-## Three versions of the page
+**Neighbours.** Sorted by what the link claims:
 
-| Version | It bets that | It risks |
-|---|---|---|
-| **In the text** | Reading and practice belong together; each part asks before one goes on | A long page, exercises far apart |
-| **The bench** | Most of a sitting should be work; the system chooses and mixes, the page stands beside | Practising without having read |
-| **The leaf** | Seeing what mastery consists of tells one what is missing | A choice before every sitting |
+| Kind | Claim |
+|---|---|
+| The same, said differently | each follows from the other, here |
+| More general, a special case | one follows from the other; what is lost is said |
+| What rests on it | it is used there, with something else |
+| The same thing in another setting | with the sense in which it is the same (below) |
+| Easily confused with it | with an example in which the two differ |
 
-**Recommended:** *In the text* for the first visit and *The bench* from the second, on the same page and the same exercises. The leaf then serves as the small sign of what has been shown, in the list beside the bench and on the tree. The reasons are the report's findings that work teaches more than reading (F15) and that learners mostly take the order they are shown (learning-and-memory, A19); both come from other audiences and other material, so the owner's own use decides.
+"The same" has degrees, and the link names the degree: *a case of this*; *this is a case of it*; *carried over by* a named correspondence or choice, which may hold only under conditions (degrees of fields and indices, by Galois theory); *only alike*, with the place where the likeness ends. The library's relations (`same-idea-as`, `equivalent-to`, `generalises`, `confusable-with`) do not record this degree yet.
 
-## What is recorded
+**Choosing a tool** is not practised on these pages, because a page names its own tool. It is practised under *Practise*, mixed, with the source named only afterwards.
 
-Dated events, never a score (R6). *Shown alone* needs different exercises, right and without help, in a row: three for recognising and applying, two for stating, fewer where a family has few cases. A hint, a look at the covered page or a wrong answer starts the run again. One's own judgement is kept but does not count. The numbers are guesses. The prototype keeps the record in the browser and does not yet schedule review.
+## What was checked, and what was not
 
-## What the library can already supply
+`prototype/check.py` works out again, with its own code, 300 exercises from each of the ten generated families, 22 further statements about finite groups and counts, and the tilings of $\mathbb{Z}/12$. All agree. All exercises were answered once through the page itself.
 
-Counted on `main`, 24 December 2026, 31,922 atoms.
+Not checked by anyone else: the added mathematics, which needs the independent review, and Lean certificates, which none of the additions has. The remark that 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
 
-| | Statements | Definitions | Techniques |
-|---|---:|---:|---:|
-| In all | 6,400 | 973 | 279 |
-| Have a proof with three recorded steps or more: *put it together* | 3,246 | | |
-| Have a proof that says where each hypothesis is used: *where is it used?* | 2,289 | | |
-| Have a named near neighbour: *tell it apart* | 693 | 102 | 259 |
-| Have none of these, nor two proofs, a linked example or a linked false claim | 1,969 | 830 | 20 |
+## Files
 
-Two kinds of drill could therefore be made for about half and a third of the statements without writing anything new, though the recorded steps are summaries and each would have to be read before it is used as a line of a puzzle. Definitions are the gap: they need families that compute, and those have to be made field by field. 734 of the 5,300 problems say what they train.
-
-## What comes next
-
-1. The owner uses the versions and chooses.
-2. The chosen page, on ten atoms of the inquiry "Uniform fibres", with level-1 exercises for its written readings. A technique is among the ten, since neither page here is one.
-3. An independent review of the mathematics, and the first certificate of a whole family.
-4. Growth by the usual factor, along the inquiries as they are completed, and not across the whole library at once.
-
-## Checking
-
-`python3 docs/proposals/mastery/prototype/check.py` reads each generated question afresh and finds its answer by brute force, in Python, sharing no code with the page. It also computes the examples that the written items name. It does not judge wording, the authored verdicts beyond those examples, or the two proofs.
+`reading.js` what is added to the reading and why; `assignments.js` the end of the inquiry; `pages.js` the six pages; `families.js` exercises with changing numbers; `engine.js` the exercise, the pile, the input; `app.js` the rooms; `text.js` written by `build.py`; `check.py` the second computation.

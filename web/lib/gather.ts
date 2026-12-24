@@ -9,8 +9,10 @@ export interface Gathered {
   title: string;
   answer: string;
   opening: string;
-  /** Atoms and problems, each after what it needs. Solutions stand with their problems and are not listed. */
-  shows: string[];
+  /** Atoms and problems, each after what it needs. Solutions stand with their problems and are not listed. Put in order when first asked for: that reads them all. */
+  readonly shows: string[];
+  /** Whether it shows an atom. Reads nothing. */
+  has(atom: string): boolean;
 }
 
 /** What an atom needs: what it requires or uses, and the statement, claim or problem it belongs to. */
@@ -33,7 +35,17 @@ export function gather(id: string, r: PlanReading): Gathered | null {
   for (const a of [...r.atoms, ...r.shows]) add(a);
   for (const a of r.atoms) if (hasAtom(a) && !incoming(a).proofs.some((p) => r.shows.includes(p))) incoming(a).proofs.forEach(add);
   if (!found.length) return null;
-  return { id, title: r.question, answer: r.answer ?? "", opening: r.opening ?? "", shows: inOrder(found) };
+  let order: string[] | undefined;
+  return {
+    id,
+    title: r.question,
+    answer: r.answer ?? "",
+    opening: r.opening ?? "",
+    get shows() {
+      return (order ??= inOrder(found));
+    },
+    has: (atom) => found.includes(atom),
+  };
 }
 
 /**

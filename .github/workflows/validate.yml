@@ -35,6 +35,9 @@ jobs:
       - run: pip install pyyaml jsonschema pytest pytest-xdist
       - name: Validate group atoms
         run: python3 tools/validate_atoms.py
+
+      - name: Check the drills and the pages of atoms
+        run: python3 tools/drills.py && python3 tools/pages.py
       - name: Validate graph
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date

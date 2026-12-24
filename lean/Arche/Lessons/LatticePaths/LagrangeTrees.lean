@@ -886,12 +886,15 @@ lemma forestSum_eq {n k : ℕ} (hn : k ≤ n) (ψ : R⟦X⟧) :
 
 /-- comb.partitions.lagrange.proof-by-labelled-trees. There is exactly one `f` with constant
 coefficient `0` and `f = X φ(f)`, its powers have the coefficients of the formula, and it is the
-inverse of `X/φ` under substitution. -/
+inverse of `X/φ` under substitution: there is exactly one series `g` with `g φ = X`, its constant
+coefficient is `0`, and both `g(f) = X` and `f(g) = X`. -/
 theorem lagrange (φ : R⟦X⟧) (unit : IsUnit (constantCoeff φ)) :
     (∃! f, Sol φ f) ∧ (∀ f, Sol φ f → ∀ n k : ℕ, 1 ≤ k → k ≤ n →
       coeff n (f^k) = algebraMap ℚ R ((k : ℚ)/n) * coeff (n-k) (φ^n)) ∧
-    ∀ f, Sol φ f → ∀ g : R⟦X⟧, g * φ = X → g.subst f = X := by
-  refine ⟨step1 φ, fun f hf n k hk hn => ?_, fun f hf g hg => ?_⟩
+    (∃! g : R⟦X⟧, g * φ = X) ∧ ∀ f, Sol φ f → ∀ g : R⟦X⟧, g * φ = X →
+      constantCoeff g = 0 ∧ g.subst f = X ∧ f.subst g = X := by
+  have unitφ : IsUnit φ := isUnit_iff_constantCoeff.mpr unit
+  refine ⟨step1 φ, fun f hf n k hk hn => ?_, ?_, fun f hf g hg => ?_⟩
   · apply (factorial_unit (R := R) n).mul_left_cancel
     rw [step2 hf, forestSum_eq hn, ← mul_assoc, ← mul_assoc]
     congr 1
@@ -907,13 +910,19 @@ theorem lagrange (φ : R⟦X⟧) (unit : IsUnit (constantCoeff φ)) :
       exact_mod_cast e
     have := congrArg (algebraMap ℚ R) h1
     simpa only [map_mul, map_natCast] using this
-  · have hs := HasSubst.of_constantCoeff_zero' hf.1
+  · obtain ⟨u, rfl⟩ := unitφ
+    exact ⟨X * ((u⁻¹ : R⟦X⟧ˣ) : R⟦X⟧), u.inv_mul_cancel_right X, fun g hg => u.eq_mul_inv_iff_mul_eq.mpr hg⟩
+  · have hz : constantCoeff g = 0 := by
+      apply unit.mul_right_cancel
+      rw [← map_mul, hg, constantCoeff_X, zero_mul]
+    have hs := HasSubst.of_constantCoeff_zero' hf.1
     have t := congrArg (PowerSeries.subst f) hg
     rw [subst_mul hs, subst_X hs] at t
     have u : IsUnit (PowerSeries.subst f φ) := by
       rw [← coe_substAlgHom hs]
-      exact (isUnit_iff_constantCoeff.mpr unit).map _
-    exact u.mul_right_cancel (t.trans hf.2)
+      exact unitφ.map _
+    have e : g.subst f = X := u.mul_right_cancel (t.trans hf.2)
+    exact ⟨hz, e, ((Partitions.Substitution.inverse hz).2 f hf.1 e).1⟩
 end Formula
 end
 end Arche.Lessons.LatticePaths.LagrangeTrees

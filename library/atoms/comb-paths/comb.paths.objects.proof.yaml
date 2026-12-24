@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Fix one side of the polygon with $n+3$ vertices. It belongs to exactly one triangle, whose third vertex is one of the $n+1$ other vertices. On the two sides of this triangle there remain polygons with $i+2$ and $n-i+2$ vertices, where $0\le i\le n$. They are divided independently.
 
-  *Step 4.* Part (c) holds. Let $N_n$ be the number. In a noncrossing partition of $\{1,\ldots,n+1\}$ let $j$ be the greatest element smaller than $n+1$ in the block of $n+1$, and $j=0$ if there is none. No block contains an element of $\{1,\ldots,j\}$ and one of $\{j+1,\ldots,n\}$, since it would cross the block of $j$ and $n+1$. So the partition consists of a noncrossing partition of $\{j+1,\ldots,n\}$ and one of $\{1,\ldots,j\}$, where $n+1$ is added to the block of $j$. These two are arbitrary. So $N_{n+1}=\sum_{j=0}^nN_jN_{n-j}$. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $N_n$ be the number. In a noncrossing partition of $\{1,\ldots,n+1\}$ let $j$ be the greatest element smaller than $n+1$ in the block of $n+1$, and $j=0$ if there is none. No block contains an element of $\{1,\ldots,j\}$ and one of $\{j+1,\ldots,n\}$, since it would cross the block of $j$ and $n+1$. So the partition consists of a noncrossing partition of $\{j+1,\ldots,n\}$ and one of $\{1,\ldots,j\}$, where $n+1$ is added to the block of $j$. For $j=0$ there is no such block, and $\{n+1\}$ is a block of its own. The two smaller partitions are arbitrary. So $N_{n+1}=\sum_{j=0}^nN_jN_{n-j}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true

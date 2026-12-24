@@ -414,10 +414,16 @@ export class PlantEngine {
         const i = this.scene.trees.findIndex((t, i) => inLabel(`tree${i}`) || (w.x > t.box.x0 && w.x < t.box.x1 && w.y > t.box.y0 && w.y < this.scene.ground));
         return i >= 0 ? { type: "tree", index: i } : null;
       }
-      const i = this.scene.canopies.findIndex((_, i) => this.ctx.isPointInPath(this.canopyPaths[i], w.x, w.y));
+      const i = this.scene.canopies.findIndex((_, i) => this.inside(this.canopyPaths[i], w));
       if (i >= 0) return { type: "canopy", index: i };
     }
     return null;
+  }
+
+  private inside(path: Path2D, p: P) {
+    // The path would be taken through the transform that drawing left behind, and the point would not.
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    return this.ctx.isPointInPath(path, p.x, p.y);
   }
 
   private click(p: P, newTab: boolean) {

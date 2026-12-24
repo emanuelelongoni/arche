@@ -299,3 +299,18 @@ test("the first page stays light, and its list is complete", async ({ page }) =>
   await expect(page.locator("canvas").first()).toBeVisible();
   expect(await page.locator('.listing a[href^="/read/"]').count()).toBeGreaterThan(100);
 });
+
+test("on a sharp screen a canopy of the garden answers where it stands", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+  const page = await context.newPage();
+  await page.goto("/?in=groups");
+  const at = await page.waitForFunction(() => {
+    const { plant } = window as unknown as { plant?: { anchors(): { x: number; y: number }[] } };
+    return plant?.anchors().find((a) => a.x > 100 && a.x < 1180 && a.y > 120 && a.y < 700);
+  });
+  const { x, y } = (await at.jsonValue())!;
+  await page.waitForTimeout(500);
+  await page.mouse.move(x, y);
+  await expect.poll(() => page.locator(".plant canvas").evaluate((c: HTMLElement) => c.style.cursor)).toBe("pointer");
+  await context.close();
+});

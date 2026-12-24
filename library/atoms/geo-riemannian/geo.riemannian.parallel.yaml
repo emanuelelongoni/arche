@@ -1,0 +1,25 @@
+id: geo.riemannian.parallel
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Parallel transport
+gist: Along a curve a vector can be carried from one tangent space to another without turning or stretching it.
+body: |-
+  Let $M$ be a Riemannian manifold with the Levi-Civita connection $\nabla$, and let $c:I\to M$ be a smooth map on an interval. A *field along $c$* is a smooth map $V$ that assigns to each $t\in I$ a vector $V(t)\in T_{c(t)}M$.
+
+  (a) There is exactly one map $V\mapsto V'$ from the fields along $c$ to the fields along $c$ that is additive, satisfies $(fV)'=f'V+fV'$ for smooth functions $f$ on $I$, and gives $V'(t)=\nabla_{c'(t)}Y$ if $V(t)=Y(c(t))$ for a smooth vector field $Y$ on an open subset of $M$ and all $t$ in an open part of $I$. In a chart
+  $$(V')^k=\frac{dV^k}{dt}+\Gamma_{ij}^k(c)\,\frac{dc^i}{dt}\,V^j .$$
+
+  (b) $\langle V,W\rangle'=\langle V',W\rangle+\langle V,W'\rangle$ for two fields along $c$.
+
+  (c) A field with $V'=0$ is called *parallel*. For $t_0\in I$ and $v\in T_{c(t_0)}M$ there is exactly one parallel field along $c$ with $V(t_0)=v$. For $a,b\in I$ the map $T_{c(a)}M\to T_{c(b)}M$ that sends $V(a)$ to $V(b)$ for each parallel $V$ is linear, bijective and preserves inner products.
+
+  (d) Let $f$ be a smooth map from an open subset of the $(s,t)$-plane to $M$. Write $D_s$ and $D_t$ for the derivatives of fields along the curves $s\mapsto f(s,t)$ and $t\mapsto f(s,t)$. Then $D_s\,\partial_tf=D_t\,\partial_sf$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.connection
+  capability: read
+  reason: Know the derivative that is restricted to a curve here.

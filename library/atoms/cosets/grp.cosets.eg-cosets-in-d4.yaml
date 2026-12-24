@@ -18,3 +18,13 @@ source:
   last: 380
 references:
 - grp.foundations.conjugate-power
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example lists left and right cosets.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Write the quarter turn and the diagonal reflection as permutations of the corners and multiply them.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: A conjugate of a power is the power of the conjugate.

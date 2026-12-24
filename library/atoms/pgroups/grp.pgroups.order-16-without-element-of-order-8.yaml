@@ -1,0 +1,31 @@
+id: grp.pgroups.order-16-without-element-of-order-8
+kind: statement
+cluster: pgroups
+status: draft
+title: Non-abelian groups of order sixteen with no element of order eight
+gist: There are exactly five of them, and this is the part of the classification that needs an argument
+  of its own.
+body: |-
+  Let $G$ be a non-abelian group of order $16$ in which no element has order $8$. Then $G$ is isomorphic to exactly one of the five groups
+
+  $$C_4 \rtimes C_4, \qquad (C_4 \times C_2) \rtimes C_2, \qquad C_2 \times D_4, \qquad C_2 \times Q_8, \qquad C_4 \circ D_4,$$
+
+  in the models (b) to (e) of [[grp.pgroups.order-16-invariants]]. Conversely, each of these five is a non-abelian group of order $16$ with no element of order $8$.
+
+  A group of order $16$ has no element of order $8$ and none of order $16$ exactly when $g^4 = e$ for all $g$, since the order of an element divides $16$ ([[grp.cosets.order-of-element-divides]]). The non-abelian groups of order $16$ that do have an element of order $8$ are the four of [[grp.pgroups.cyclic-maximal-subgroup]]; the two results together are assembled in [[grp.pgroups.order-16-list]].
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The fourth-power criterion uses that every element order divides sixteen.
+- atom: grp.pgroups.order-16-invariants
+  capability: read
+  reason: Defines the five models by their product rules.
+references:
+- grp.pgroups.order-16-invariants
+- grp.cosets.order-of-element-divides
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.order-16-list
+source:
+  path: library/migration/source/blueprint/grp.pgroups.yaml
+  first: 660
+  last: 660

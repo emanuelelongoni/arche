@@ -1,0 +1,22 @@
+id: ring.depth.auslander-buchsbaum
+kind: statement
+cluster: ring-depth
+status: draft
+title: The formula of Auslander and Buchsbaum
+gist: Projective dimension and depth add up to the depth of the ring.
+body: |-
+  (Auslander, Buchsbaum) Let $R$ be a commutative Noetherian ring with exactly one maximal ideal, and let $M\ne0$ be a finitely generated $R$-module of finite projective dimension. Then
+  $$\operatorname{pd}M+\operatorname{depth}M=\operatorname{depth}R.$$
+
+  In particular $\operatorname{pd}M\le\operatorname{depth}R$. If $\operatorname{depth}R=0$, every such module is free.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.depth.depth
+  capability: read
+  reason: Know depth.
+- atom: mod.homological.dimension
+  capability: read
+  reason: Know projective dimension.

@@ -32,3 +32,13 @@ source:
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases multiply two subgroups.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Trace (1 2)(1 3) through the points 1, 2 and 3.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of 4 elements is not a subgroup of S_3.

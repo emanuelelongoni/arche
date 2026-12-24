@@ -1,0 +1,23 @@
+id: geo.constructions.poncelet-steiner
+kind: statement
+cluster: geo-constructions
+status: draft
+title: One circle is enough
+gist: If one circle with its centre is drawn, then a ruler can find every point that ruler and compass can find.
+body: |-
+  (Poncelet and Steiner) Let a circle $\Gamma$ be drawn, and let $D$ be a finite set of points that contains the centre of $\Gamma$. Let $p$ be a point that can be found from $D$ with ruler and compass. This means that there is a list of points $p_1,\ldots,p_m=p$, each of which lies in $D$ or is a common point of two different figures. The figures allowed for $p_i$ are the lines through two different points of $D\cup\{p_1,\ldots,p_{i-1}\}$ and the circles around one of these points through another one.
+
+  Then $p$ can be constructed from $D$ with a ruler, using the circle $\Gamma$.
+
+  One cannot draw the circles that belong to a construction with a compass. But one can find the points in which they meet other figures.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.ruler
+  capability: read
+  reason: Know the constructions with a ruler when a circle is drawn.
+- atom: fld.draw.rules
+  capability: read
+  reason: Know the constructions with ruler and compass.

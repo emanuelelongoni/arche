@@ -1,0 +1,30 @@
+id: top.intersections.index
+kind: statement
+cluster: top-intersections
+status: draft
+title: Index of an isolated zero
+gist: The number of turns of a vector field around an isolated zero does not depend on the circle or on the coordinates.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, $a\in U$, and let $v:U\setminus\{a\}\to\mathbb R^2$ be continuous and without zeros near $a$. Then
+  $$\operatorname{ind}_av=\operatorname{rot}\bigl(t\mapsto v(a+re^{it}),\ 0\le t\le2\pi\bigr)$$
+  is an integer that is the same for all small $r>0$. It is called the *index* of $v$ at $a$.
+
+  (a) Compare $v$ with the direction $e^{it}$ of the radius. Then $\operatorname{ind}_av=1+\operatorname{rot}\bigl(t\mapsto v(a+re^{it})\,e^{-it}\bigr)$.
+
+  (b) If $v$ is also defined at $a$ with $v(a)=0$ and has at $a$ a derivative $A$ with $\det A\ne0$, then $\operatorname{ind}_av$ is the sign of $\det A$.
+
+  (c) Let $\varphi:U\to U'$ be a bijection of open sets, continuously differentiable with $\det D\varphi\ne0$ everywhere. Let $w(\varphi(x))=D\varphi(x)v(x)$ be the field in the new coordinates. Then $\operatorname{ind}_{\varphi(a)}w=\operatorname{ind}_av$.
+
+  So the index is defined for isolated zeros of a tangent field on a surface, also if the surface is not oriented.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.rotation
+  capability: read
+  reason: Know the rotation of a path in the punctured plane.
+relations:
+- relation: illuminates
+  target: top.degree.degree
+  reason: In higher dimensions the degree on a small ball takes the place of the rotation.

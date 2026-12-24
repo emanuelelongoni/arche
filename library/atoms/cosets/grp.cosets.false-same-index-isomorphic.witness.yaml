@@ -18,3 +18,10 @@ references:
 - grp.cosets.prime-order-cyclic
 - grp.foundations.false-same-order-isomorphic
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Write the two subgroups of order 4 as permutations of the corners to compare the orders of elements.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Groups with different numbers of elements of some order are not isomorphic.

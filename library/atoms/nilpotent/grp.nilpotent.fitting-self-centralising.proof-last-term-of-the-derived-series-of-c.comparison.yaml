@@ -1,0 +1,34 @@
+id: grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+title: Two ways to find a subgroup of class two outside the Fitting subgroup
+gist: One proof looks for it at the bottom of a quotient and needs a finite group; the other finds it
+  in a derived series and does not.
+body: |-
+  Both find, under the assumption $C = C_G(F) \not\le F$, a normal subgroup of $G$ inside $C$ whose derived subgroup lies in $F$. Such a subgroup centralises its own derived subgroup, so it is nilpotent of class at most $2$ and lies in $F$. They differ in where the subgroup comes from.
+
+  - The proof [[grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f]] takes it from the bottom of $G/F$: a minimal normal subgroup $A/F$ of $G/F$ inside $CF/F$, cut down to $A \cap C$. It needs $G$ finite, to have a minimal normal subgroup, and $G/F$ solvable, to know that it is abelian.
+  - The proof [[grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c]] takes it from the derived series of $C$: the last term not inside $F$. It needs only that $C$ is solvable, and it works for infinite groups.
+
+  So the proof by the derived series proves more. The proof by a minimal normal subgroup shows the pattern that recurs for finite solvable groups: pass to a quotient and take a minimal normal subgroup there.
+requires:
+- atom: grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+  capability: read
+  reason: Know where it uses finiteness and the solvability of the quotient by F.
+- atom: grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c
+  capability: read
+  reason: Know that it uses only the solvability of the centraliser.
+references:
+- grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+- grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 585
+  last: 586
+compares:
+- grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+- grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c
+source_proof_group:
+- grp.nilpotent.fitting-self-centralising.proof-minimal-normal-subgroup-above-f
+- grp.nilpotent.fitting-self-centralising.proof-last-term-of-the-derived-series-of-c

@@ -9,9 +9,20 @@ body: |-
   2. If $G$ is finite and $H \ne G$, then $|H| \le |G| / 2$, with equality exactly when $[G:H] = 2$. So the subgroups of index $2$ of a finite group, if there are any, are its proper subgroups of the largest possible order.
 
   There may be none: $A_4$, of order $12$, has no subgroup of order $6$ ([[grp.cosets.false-even-order-has-index-two]]). In an infinite group, part 2 has no content: in $\mathbb{Z}$ the subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have index $2$ and $3$ and are both countably infinite.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexTwoLargestProper.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexTwoLargestProper.indexTwoLargestProper
+  scope: For every proper subgroup, the cardinality of the left-coset quotient, including infinite cardinality,
+    is at least two. For a finite ambient group, the bound is stated as twice the subgroup order at most the group
+    order, with equality equivalent to Subgroup.index = 2. When an index-two subgroup exists, a proper subgroup
+    has index two exactly when its order is at least that of every proper subgroup.
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 144
   last: 151
 references:
 - grp.cosets.false-even-order-has-index-two
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement bounds the index of a proper subgroup from below.

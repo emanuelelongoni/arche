@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For an input of length $n$ the machine has at most $2^{cs(n)}$ configurations, with a constant $c$. A *configuration* consists of the state, the positions of the heads and the contents of the work tapes. There are at most $n+2$ positions on the input tape, and $n+2\le2^{s(n)}$. The number of contents is at most exponential in $s(n)$. We may assume that there is only one accepting configuration $z$: let the machine erase its tapes at the end. So $x\in L$ exactly if there is a way of at most $2^{cs(n)}$ steps from the beginning $a$ to $z$.
+  *Step 1.* For an input of length $n$ the machine has at most $2^{cs(n)}$ configurations, with a constant $c$. A *configuration* consists of the state, the positions of the heads and the contents of the work tapes. There are at most $n+2$ positions on the input tape, and $n+2\le2^{s(n)}$. The number of contents is at most exponential in $s(n)$. So $x\in L$ exactly if for some accepting configuration $z$ there is a way of at most $2^{cs(n)}$ steps from the beginning $a$ to $z$, because a shortest way repeats no configuration.
 
-  *Step 2.* The theorem holds. Let $W(u,v,k)$ be the statement that there is a way of at most $2^k$ steps from $u$ to $v$. For $k=0$ it can be tested directly. For $k\ge1$ it holds exactly if there is a configuration $w$ with $W(u,w,k-1)$ and $W(w,v,k-1)$. So test all $w$ one after the other, first the one half and then in the same space the other one. For each level of this recursion one has to remember $u,v,w,k$ and which half is tested. This needs $C''s(n)$ cells. There are $cs(n)+1$ levels. $\blacksquare$
+  *Step 2.* The theorem holds. The deterministic machine first marks $s(n)$ cells, which is possible by the hypothesis. So it can go through all configurations in a fixed order, and it can count up to $2^{cs(n)}$. Let $W(u,v,k)$ be the statement that there is a way of at most $2^k$ steps from $u$ to $v$. For $k=0$ it can be tested directly. For $k\ge1$ it holds exactly if there is a configuration $w$ with $W(u,w,k-1)$ and $W(w,v,k-1)$. So test all $w$ one after the other, first the one half and then in the same space the other one. For each level of this recursion one has to remember $u,v,w,k$ and which half is tested. This needs $C''s(n)$ cells. There are $cs(n)+1$ levels. Test $W(a,z,cs(n))$ for all accepting $z$ one after the other. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -34,3 +34,14 @@ steps:
   title: The recursion
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/Savitch.lean
+  declaration: Arche.Lessons.Complexity.Savitch.savitch
+  scope: 'A statement about Turing machines as the atom defines them (finite states and symbols, read-only input
+    between end marks, k work tapes, space = visited cells on each work tape in every possible computation): if
+    s(n) ≥ log₂(n+2), some deterministic machine marks exactly s(n) cells in space C s(n), and a nondeterministic
+    machine accepts L in space s, then some deterministic machine decides L in space C'' s(n)². As in the prose
+    the new machine marks the cells, writes configurations as words of that length, tries all accepting configurations
+    and computes "from u to v in at most 2^i steps" by the recursion over the middle point with a stack of frames;
+    the machine is compiled from a structured program (files Machine*.lean). "Marks s(n) cells" is read as: it stops,
+    and exactly s(n) cells of one work tape carry a given symbol.'

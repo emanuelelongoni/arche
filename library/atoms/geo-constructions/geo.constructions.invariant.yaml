@@ -1,0 +1,19 @@
+id: geo.constructions.invariant
+kind: statement
+cluster: geo-constructions
+status: draft
+title: Sets that a ruler cannot leave
+gist: If a dense set of points is closed under the drawing of lines, then a construction that starts in it can be
+  kept in it.
+body: |-
+  Let $M$ be a dense subset of the plane that contains the intersection of any two different lines that each pass through two different points of $M$. If a circle $\Gamma$ is drawn, suppose also that $M$ contains every point of $\Gamma$ on such a line, and that $M\cap\Gamma$ is dense in $\Gamma$.
+
+  If $S\subseteq M$ and $p$ can be constructed from $S$ with a ruler, then $p\in M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.ruler
+  capability: read
+  reason: Know the rules, in particular those with a free choice.

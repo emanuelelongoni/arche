@@ -8,6 +8,12 @@ body: |-
   $$a n = n' a \quad \text{with } n' = a n a^{-1} \in N, \qquad n a = a n'' \quad \text{with } n'' = a^{-1} n a \in N .$$
 
   So an element of $G$ can be carried from one side of an element of $N$ to the other, at the price of replacing that element of $N$ by a conjugate of it, which is again in $N$. In general $n' \ne n$ ([[grp.cosets.false-normal-means-elementwise-commuting]]). This is the elementwise form of condition 3 of [[grp.cosets.normal-subgroup]], and it is the step used whenever a product of elements has to be rearranged modulo $N$.
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalSubgroups.lean
+  declaration: Arche.Lessons.Cosets.NormalSubgroups.movePastNormalBySolving
+  scope: For a normal subgroup N of any group, the declaration takes arbitrary a in the group and n in N. It gives
+    both rearrangement equalities with the replacement elements written as explicit conjugates, and shows that both
+    conjugates lie in N. The linked counterexample about elementwise commutation is outside its scope.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 166

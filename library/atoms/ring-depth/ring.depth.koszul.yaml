@@ -1,0 +1,22 @@
+id: ring.depth.koszul
+kind: statement
+cluster: ring-depth
+status: draft
+title: The Koszul complex measures the depth
+gist: The highest degree with nonzero Koszul homology is the number of elements minus the depth.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, let $M\neq0$ be a finitely generated $R$-module, and let $\mathfrak m=(x_1,\ldots,x_n)$. Let $H_p(M)=H_p(K(x_1,\ldots,x_n;M))$ be the homology of the Koszul complex. Then
+  $$\operatorname{depth}M=n-\max\{p:H_p(M)\ne0\}.$$
+
+  So $H_p(M)=0$ for all $p>n-\operatorname{depth}M$ and $H_p(M)\neq0$ for $p=n-\operatorname{depth}M$. It is not necessary that $x_1,\ldots,x_n$ is a regular sequence or that $n$ is as small as possible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.depth.depth
+  capability: read
+  reason: Know what the depth of a module is.
+- atom: mod.homological.koszul
+  capability: read
+  reason: Know the Koszul complex of a sequence of elements.

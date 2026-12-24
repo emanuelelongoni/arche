@@ -42,3 +42,16 @@ source:
 references:
 - grp.cosets.index-multiplicative
 - grp.cosets.index-multiplicative.proof-refine-the-partition
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases sort cosets of a small subgroup into cosets of a larger one.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The first tower consists of the multiples of 6 inside the even integers.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: List the four-group and the representatives of its cosets in A_4 and S_4.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Parity separates the two cosets of A_4 in S_4.

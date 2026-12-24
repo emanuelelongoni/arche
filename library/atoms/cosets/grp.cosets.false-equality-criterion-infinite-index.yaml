@@ -13,3 +13,10 @@ source:
 references:
 - grp.cosets.index-of-intersection-equality
 - grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is an equality of indices, as cardinals.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The conclusion is HK = G.

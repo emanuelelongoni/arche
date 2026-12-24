@@ -37,6 +37,12 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The subgroup $\lbrace 0, 2 \rbrace$ has index $2$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Uses the residues modulo n under addition.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Groups with different numbers of elements of some order are not isomorphic.
 relations:
 - relation: same-idea-as
   target: grp.products.false-complemented-is-direct-factor.witness

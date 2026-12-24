@@ -1,0 +1,29 @@
+id: x.ana.plane-flows.annulus
+kind: problem
+cluster: ana-plane-flows
+status: draft
+title: Trapped between two circles
+gist: A plane system is examined on circles around the origin, and its closed orbit is found.
+body: |-
+  Consider the system
+  $$x'=x-y-x(x^2+2y^2),\qquad y'=x+y-y(x^2+2y^2).$$
+
+  (a) Show that every solution with $(x(0),y(0))\ne(0,0)$ exists for all $t\ge0$ and has a closed orbit as its limit set.
+
+  (b) Show that there is only one closed orbit, and that it is the ellipse $5x^2-2xy+7y^2=4$.
+
+  For (b) it can help to use the angle as variable and to write down the equation for $\frac1{x^2+y^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Follow the distance from the origin along a solution.
+exercises:
+- atom: ana.plane-flows.poincare-bendixson
+  capability: apply
+cue: hinted
+difficulty:
+- length

@@ -1,0 +1,81 @@
+id: geo.classical-varieties.chow.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: Two squares in a plane of quadratic forms
+gist: Restrict the conics to the line, and count the squares among the quadratic forms in two variables that remain.
+body: |-
+  *The idea*
+
+  The conics through four points form a plane $V$ of quadratic forms. On $\ell$ they become forms in two variables. A conic touches $\ell$ if its restriction is a square.
+
+  *The argument*
+
+  *Step 1.* There are coordinates in which the four points are $[1:0:0]$, $[0:1:0]$, $[0:0:1]$, $[1:1:1]$, and then the conics through them are the forms in $V=\{a\,yz+b\,zx+c\,xy:a+b+c=0\}$ other than $0$. Such coordinates exist by [[grp.linear.projective-frames]], because no three of the points lie on a line. A quadratic form is $0$ at the first three points if it has no terms $x^2,y^2,z^2$. It is $0$ at the fourth if the sum of the coefficients is $0$.
+
+  The four points are the only common zeros of all forms in $V$. For $z(x-y)$ and $x(y-z)$ are in $V$. If both are $0$, then $z=x=0$, or $z=0$ and $y=z$, or $x=y$ and $x=0$, or $x=y=z$.
+
+  *Step 2.* The restriction of forms to $\ell$ is injective on $V$, and the restricted forms have no common zero on $\ell$. By the first step and the assumption on $\ell$ there is no common zero of $V$ on $\ell$. Suppose that $q\ne0$ in $V$ is $0$ on $\ell$. Let $q'$ be a form in $V$ that is not a multiple of $q$. As $K$ is algebraically closed, $q'$ has a zero on $\ell$. It is a common zero of $V$, a contradiction.
+
+  *Step 3.* Part (a) holds. Let $s,t$ be coordinates on $\ell$, and let $V'$ be the space of the restricted forms, of dimension $2$. A form in $V'$ has exactly one zero if it is a square of a linear form up to a factor, that is, if its discriminant is $0$. Let $f,g$ be a basis of $V'$. The discriminant of $\lambda f+\mu g$ is a form of degree $2$ in $\lambda,\mu$ or $0$, so it has a zero $(\lambda,\mu)\ne(0,0)$. So $V'$ contains a square. Choose the coordinates such that it is $s^2$. A second element of a basis is $\beta st+\gamma t^2$, after a multiple of $s^2$ is subtracted. Here $\gamma\ne0$, since otherwise $(0,1)$ would be a common zero. The discriminant of $\lambda s^2+\mu(\beta st+\gamma t^2)$ is
+  $$\mu(\beta^2\mu-4\gamma\lambda).$$
+  It is $0$ for exactly two points $[\lambda:\mu]$, namely $[1:0]$ and $[\beta^2:4\gamma]$. By the second step they belong to exactly two conics.
+
+  *Step 4.* Part (b) holds. The partial derivatives of $a\,yz+b\,zx+c\,xy$ are $cy+bz$, $cx+az$ and $bx+ay$. The determinant of this linear system is $2abc$. So the conics in $V$ that are not smooth are, up to a factor, $x(y-z)$, $y(z-x)$ and $z(x-y)$. Each is a product of two lines, which join two pairs of the four points, and their common point is one of the three points in (b). By the second step neither line is $\ell$. So $\ell$ has only one point in common with the pair of lines exactly if it goes through the common point of the two lines. So at least one of the two conics is not smooth exactly if $\ell$ contains at least one of the three points. Both can fail to be smooth: in the coordinates of the first step the line $x=y+z$ contains $[1:0:1]$ and $[1:1:0]$, but none of the four points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.chow
+requires:
+- atom: grp.linear.projective-frames
+  capability: apply
+  reason: Move the four points to standard ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are coordinates in which the four points are $[1:0:0]$, $[0:1:0]$, $[0:0:1]$, $[1:1:1]$, and then
+    the conics through them are the forms in $V=\{a\,yz+b\,zx+c\,xy:a+b+c=0\}$ other than $0$.
+  title: The conics through the four points
+- id: s2
+  output: The restriction of forms to $\ell$ is injective on $V$, and the restricted forms have no common zero on
+    $\ell$.
+  title: Restriction to the line
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Two squares
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Smooth conics
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: no three of the four points lie on a line
+  used_in:
+  - s1
+- hypothesis: the line contains none of the four points
+  used_in:
+  - s2
+- hypothesis: K is algebraically closed of characteristic zero
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/Chow.lean
+  declaration: Arche.Lessons.ClassicalVarieties.Chow.chow
+  scope: 'For any four points of P², no three on a line, and any line ℓ that contains none of them: (a) the set
+    of the one-dimensional spaces spanned by a quadratic form q ≠ 0 that is 0 at the four points and touches ℓ (not
+    0 on ℓ, exactly one zero on ℓ) has exactly two elements; (b) all these q are smooth if and only if ℓ contains
+    none of the three intersections P_iP_j ∩ P_kP_l, each of which is proved to be one point. As in the prose: projective
+    frame (from the certified pencil of conics), the space a yz + b zx + c xy with a + b + c = 0, injective restriction
+    to ℓ, a square from the discriminant, the second one from μ(β²μ - 4αγλ), the determinant 2abc and the three
+    products of two lines. The square is α s² with α ≠ 0, not scaled to s².'

@@ -1,0 +1,89 @@
+id: nt.sumsets.balog-szemeredi-gowers.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Paths in the graph of popular differences
+gist: Two elements that are joined by many paths of popular differences have a difference that can be written in
+  many ways, and so there are few differences.
+body: |-
+  *The idea*
+
+  Join two elements of $A$ if their difference occurs often as a difference of elements of $A$. This graph has many edges. So there is a large set $A'$ of which any two elements are joined by many paths of length $4$. Each path writes a difference of two elements by eight elements of $A$ in many ways. As there are only $|A|^8$ choices of eight elements, there are few differences.
+
+  *The argument*
+
+  Let $n=|A|$ and $\delta=\frac1{2K}$. For $x\in G$ let $r(x)$ be the number of pairs $(a,b)\in A^2$ with $a-b=x$. Then $r(x)\le n$, $r(-x)=r(x)$ and $\sum_xr(x)=n^2$. As $a+b=c+d$ means $a-c=d-b$, we have $E(A)=\sum_xr(x)^2$. Let $S$ be the set of all $x$ with $r(x)\ge\delta n$.
+
+  *Step 1.* At least $\delta n^2$ pairs $(a,b)\in A^2$ have a difference $a-b$ in $S$. The number of these pairs is $\sum_{x\in S}r(x)$. The $x\notin S$ contribute at most $\delta n\sum_xr(x)=\delta n^3=\frac{n^3}{2K}$ to $E(A)$. So $\sum_{x\in S}r(x)^2\ge\frac{n^3}{2K}=\delta n^3$. Now use $r(x)^2\le n\,r(x)$.
+
+  *Step 2.* There are $A'\subseteq A$ and $m\ge\frac{\delta n}{\sqrt2}$ with $|A'|\ge\frac m2\ge\frac n{6K}$ such that for all $a,a'\in A'$ at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2$ triples $(b_1,z,b_2)\in A^3$ satisfy $a-b_1,\;z-b_1,\;z-b_2,\;a'-b_2\in S$. This is [[nt.sumsets.graph-lemma]] for the pairs of the first step. Moreover $\frac m2\ge\frac{\delta n}{2\sqrt2}=\frac n{4\sqrt2\,K}$, and $4\sqrt2<6$.
+
+  *Step 3.* We have $|A'-A'|\le2^{21}K^{10}|A'|$. Let $a,a'\in A'$. For each triple of the second step
+  $$a-a'=(a-b_1)-(z-b_1)+(z-b_2)-(a'-b_2),$$
+  and each of the four differences in brackets is in $S$, so it can be written in at least $\delta n$ ways as a difference of two elements of $A$. For given $a,a'$ the four differences determine $b_1$, $z$ and $b_2$. So the number of the $(x_1,\ldots,x_8)\in A^8$ with
+  $$a-a'=(x_1-x_2)-(x_3-x_4)+(x_5-x_6)-(x_7-x_8)$$
+  is at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2(\delta n)^4=\frac{m\,\delta^8n^6}{512}$. For different values of $a-a'$ these sets are disjoint, and all together have at most $n^8$ elements. So $|A'-A'|\le\frac{512\,n^2}{m\,\delta^8}$. With $|A'|\ge\frac m2$ and $m^2\ge\frac{\delta^2n^2}2$ we get
+  $$\frac{|A'-A'|}{|A'|}\le\frac{1024\,n^2}{m^2\delta^8}\le\frac{2048}{\delta^{10}}=2^{21}K^{10}.$$
+  $\blacksquare$
+
+  *Remarks*
+
+  With $L=2^{21}K^{10}$ the theorem [[comb.incidence.plunnecke]], for the sets $A'$ and $-A'$, also gives $|A'+A'|\le L^2|A'|$. The proof [[comb.incidence.plunnecke.proof]] chooses a subset with a minimal quotient. Part (a) of [[comb.incidence.ruzsa]] bounds a set of differences in the same way as the third step: each difference is written in many ways, and different differences give disjoint sets. Part (b) there covers a set by few translates of $A'-A'$. The energy itself is studied by characters in [[x.ana.finfourier.energy]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.balog-szemeredi-gowers
+requires:
+- atom: nt.sumsets.graph-lemma
+  capability: apply
+  reason: Find a large set whose elements are joined by many paths.
+relations:
+- relation: illuminates
+  target: comb.incidence.plunnecke
+  reason: Few differences of the part found here also give few sums of it.
+- relation: contrasts-with
+  target: comb.incidence.plunnecke.proof
+  reason: The argument of Petridis chooses a subset with a minimal quotient, while here a graph selects the subset.
+- relation: same-idea-as
+  target: comb.incidence.ruzsa
+  reason: Both bound a set of differences by writing each difference in many ways.
+- relation: same-idea-as
+  target: x.ana.finfourier.energy
+  reason: There the energy is written by Fourier coefficients, here by a graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: At least $\delta n^2$ pairs $(a,b)\in A^2$ have a difference $a-b$ in $S$.
+  title: Popular differences
+- id: s2
+  output: There are $A'\subseteq A$ and $m\ge\frac{\delta n}{\sqrt2}$ with $|A'|\ge\frac m2\ge\frac n{6K}$ such
+    that for all $a,a'\in A'$ at least $\frac m2\bigl(\frac{\delta^2n}{16}\bigr)^2$ triples $(b_1,z,b_2)\in A^3$
+    satisfy $a-b_1,\;z-b_1,\;z-b_2,\;a'-b_2\in S$.
+  title: The set A'
+  after:
+  - s1
+- id: s3
+  output: We have $|A'-A'|\le2^{21}K^{10}|A'|$.
+  title: Few differences
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $E(A)\ge\frac{|A|^3}K$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Sumsets/BalogSzemerediGowers.lean
+  declaration: Arche.Lessons.Sumsets.BalogSzemerediGowers.balog_szemeredi_gowers
+  scope: 'The bounds |A|² ≤ E(A) ≤ |A|³ and the theorem for any abelian group, finite nonempty A and real K ≥ 1,
+    with |A''| ≥ |A|/(6K) and |A''-A''| ≤ 2²¹K¹⁰|A''|. The three steps are those of the prose with δ = 1/(2K): at
+    least δn² pairs have a popular difference, the certified graph lemma for these pairs gives A'' and m, and the
+    representations by eight elements are counted. In Step 1 the sums over x are written as sums of r(a-b) over
+    the pairs (a,b) in A². The remarks, among them the bound for |A''+A''|, are not formalised.'

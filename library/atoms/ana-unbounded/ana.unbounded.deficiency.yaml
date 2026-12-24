@@ -1,0 +1,28 @@
+id: ana.unbounded.deficiency
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Von Neumann's extensions
+gist: The self-adjoint extensions of a symmetric operator are given by the unitary maps between two spaces.
+body: |-
+  Let $A$ be a closed symmetric operator in the complex Hilbert space $H$, and let
+  $$K_+=\{u\in D(A^*):A^*u=iu\},\qquad K_-=\{v\in D(A^*):A^*v=-iv\}.$$
+  The dimensions $n_+$ and $n_-$ of $K_+$ and $K_-$ are the *deficiency indices* of $A$.
+
+  (a) Every element of $D(A^*)$ can be written as $x+u+v$ with $x\in D(A)$, $u\in K_+$ and $v\in K_-$ in exactly one way.
+
+  (b) For each linear bijection $W:K_+\to K_-$ with $\|Wu\|=\|u\|$ let
+  $$D(A_W)=\{x+u-Wu:x\in D(A),\ u\in K_+\},\qquad A_W(x+u-Wu)=Ax+iu+iWu.$$
+  Then $A_W$ is a self-adjoint extension of $A$, and $W\mapsto A_W$ is a bijection from the set of these $W$ to the set of all self-adjoint extensions of $A$.
+
+  (c) $A$ is self-adjoint if and only if $n_+=n_-=0$. If $n_+$ and $n_-$ are finite, $A$ has a self-adjoint extension if and only if $n_+=n_-$. If only one of the indices is finite, there is no self-adjoint extension.
+
+  The operator $A$ is closed here. For a symmetric operator that is not closed, use its closure, which has the same self-adjoint extensions.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.cayley
+  capability: read
+  reason: Know the Cayley transform.

@@ -17,3 +17,10 @@ source_proof_group:
 - grp.cosets.centraliser.proof-fixed-points-of-conjugation
 references:
 - grp.actions.stabiliser
+requires:
+- atom: grp.cosets.centraliser.proof-subgroup-test
+  capability: read
+  reason: Know the argument by subgroup test that is weighed here.
+- atom: grp.cosets.centraliser.proof-fixed-points-of-conjugation
+  capability: read
+  reason: Know the argument by fixed points of conjugation that is weighed here.

@@ -1,0 +1,25 @@
+id: prob.statistics.maximum
+kind: statement
+cluster: prob-statistics
+status: draft
+title: The parameter that explains the data best
+gist: If finitely many different laws are possible, the one that gives the observations the greatest density is
+  the true one, except with an exponentially small chance.
+body: |-
+  Let $\Theta$ be finite, and let the laws $P_\theta$ on $\mathcal X$ have the densities $p_\theta$ for a $\sigma$-finite measure $\mu$. Let $\theta_0\in\Theta$ with $P_\theta\ne P_{\theta_0}$ for all $\theta\ne\theta_0$, and let $X_1,X_2,\ldots$ be independent with the law $P_{\theta_0}$. For $n\ge1$ let
+  $$L_n(\theta)=p_\theta(X_1)\cdots p_\theta(X_n),$$
+  and let $\hat\theta_n$ be the first element of $\Theta$, in a fixed order, at which $L_n$ has its greatest value. It is called the *maximum likelihood estimator*. With the affinity $\rho_\theta<1$ of $P_{\theta_0}$ and $P_\theta$:
+
+  (a) $P(\hat\theta_n\ne\theta_0)\le\sum_{\theta\ne\theta_0}\rho_\theta^n$ for all $n\ge1$.
+
+  (b) Almost surely there is $n_0$ such that $L_n(\theta)<L_n(\theta_0)$ for all $n\ge n_0$ and all $\theta\ne\theta_0$. In particular $\hat\theta_n=\theta_0$ for all $n\ge n_0$, and the rule for ties does not matter.
+
+  If $P_\theta=P_{\theta_0}$ for some $\theta\ne\theta_0$, no estimator can tell the two parameters apart, because all observations have the same law for both.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.affinity
+  capability: read
+  reason: Know the affinity of two laws.

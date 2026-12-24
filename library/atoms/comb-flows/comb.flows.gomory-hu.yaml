@@ -1,0 +1,27 @@
+id: comb.flows.gomory-hu
+kind: statement
+cluster: comb-flows
+status: draft
+title: One tree for all smallest cuts
+gist: The smallest cuts between all pairs of points of an undirected network can be read off from a single tree.
+body: |-
+  (Gomory, Hu) Let $V$ be a finite set with $n\ge1$ points and a symmetric capacity $c$. For $S\subseteq V$ let $d(S)=c(S,V\setminus S)$, and for $u\ne v$ let $\lambda(u,v)$ be the smallest value $d(S)$ of a set $S$ that contains exactly one of $u$ and $v$. For an edge $xy$ of a tree $T$ let $T_{xy}$ be the set of the points that are connected with $x$ after the edge $xy$ is removed.
+
+  (a) There is a tree $T$ with the set of vertices $V$ such that $d(T_{xy})=\lambda(x,y)$ for each edge $xy$ of $T$.
+
+  (b) Let $T$ be such a tree and let $u\ne v$ be points of $V$. Then $\lambda(u,v)$ is the smallest one of the numbers $\lambda(x,y)$ for the edges $xy$ on the path from $u$ to $v$ in $T$. If $xy$ is an edge of this path where the smallest number occurs, $T_{xy}$ separates $u$ and $v$ with $d(T_{xy})=\lambda(u,v)$.
+
+  (c) The function $\lambda$ has at most $n-1$ different values.
+
+  The edges of $T$ need not be pairs with a positive capacity. The same holds for every real function $d$ on the subsets of $V$ with $d(S)=d(V\setminus S)$ and $d(S\cap T)+d(S\cup T)\le d(S)+d(T)$ for all $S,T$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.uncrossing
+  capability: read
+  reason: Know the function $d$ and the numbers $\lambda(u,v)$.
+- atom: comb.graphs.tree
+  capability: read
+  reason: In a tree two points are joined by exactly one path.

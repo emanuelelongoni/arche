@@ -19,7 +19,7 @@ body: |-
 
   *Step 3.* Part (a) holds. There are at most $\kappa$ of these dense sets. Let $G$ be a filter that meets all of them, and $X=\bigcup\{s:(s,F)\in G\}$. For $a\in\mathcal A\setminus\mathcal B$ the set $X\cap a$ has at least $n$ elements for every $n$. Let $a\in\mathcal B$ and $(s,F)\in G$ with $a\in F$. For $(s',F')\in G$ there is a common $(s'',F'')\in G$ below both. So $s'\cap a\subseteq s''\cap a\subseteq s$. So $X\cap a\subseteq s$ is finite.
 
-  *Step 4.* Part (b) holds. By (a) of the theorem on the continuum $\kappa<2^{\aleph_0}$. By [[set.size.almost-disjoint]] there is an almost disjoint family with $2^{\aleph_0}$ elements; take $\kappa$ of them as $\mathcal A$. By (a) different $\mathcal B\subseteq\mathcal A$ have different sets $X$. So $2^\kappa\le2^{\aleph_0}$. $\blacksquare$
+  *Step 4.* Part (b) holds. By [[logic.forcing.continuum]] we have $\kappa<2^{\aleph_0}$. By [[set.size.almost-disjoint]] there is an almost disjoint family with $2^{\aleph_0}$ elements; take $\kappa$ of them as $\mathcal A$. By (a) different $\mathcal B\subseteq\mathcal A$ have different sets $X$. So $2^\kappa\le2^{\aleph_0}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: set.size.almost-disjoint
   capability: apply
   reason: Find an almost disjoint family of the required size.
+- atom: logic.forcing.continuum
+  capability: apply
+  reason: Know that the cardinal number is smaller than the continuum.
 parts:
 - id: idea
   title: The idea
@@ -53,3 +56,10 @@ steps:
   title: Counting
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Forcing/AlmostDisjoint.lean
+  declaration: Arche.Lessons.Forcing.AlmostDisjoint.almost_disjoint
+  scope: 'For infinite κ with MA for κ: part (a) for every almost disjoint family of at most κ infinite sets of
+    natural numbers and every part of it, and part (b), 2^κ = 2^ℵ₀. The conditions (s, F), the dense sets and the
+    count are those of the prose; κ < 2^ℵ₀ is imported from the certificate of logic.forcing.continuum, and the
+    family of size continuum from that of set.size.almost-disjoint.'

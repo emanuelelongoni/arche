@@ -1,0 +1,32 @@
+id: nt.adeles.characters
+kind: statement
+cluster: nt-adeles
+status: draft
+title: The adeles of the rational numbers are their own dual group
+gist: One character that is trivial on the rational numbers gives all characters of the adeles, and those that are
+  trivial on the rational numbers belong to rational numbers.
+body: |-
+  Let $\mathbb A$ be the adele ring of $\mathbb Q$. For $x\in\mathbb A$ let
+  $$\psi(x)=e^{-2\pi ix_\infty}\prod_p\psi_p(x_p),$$
+  where almost all factors are $1$.
+
+  (a) $\psi$ is a character of $\mathbb A$, and $\psi(q)=1$ for all $q\in\mathbb Q$.
+
+  (b) For every character $\chi$ of $\mathbb A$ there is exactly one $y\in\mathbb A$ with $\chi(x)=\psi(xy)$ for all $x\in\mathbb A$. The map that sends $y$ to this character is a homeomorphism from $\mathbb A$ to its dual group.
+
+  (c) The character $x\mapsto\psi(xy)$ is trivial on $\mathbb Q$ if and only if $y\in\mathbb Q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.local-characters
+  capability: read
+  reason: Know characters, dual groups and the standard character of the p-adic numbers.
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the adele ring.
+relations:
+- relation: generalises
+  target: nt.adeles.local-characters
+  reason: All places are treated together.

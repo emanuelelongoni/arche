@@ -1,0 +1,32 @@
+id: top.metrisation.completely-regular
+kind: statement
+cluster: top-metrisation
+status: draft
+title: Completely regular spaces
+gist: The spaces with enough continuous functions to the unit interval are exactly the subspaces of compact Hausdorff
+  spaces.
+body: |-
+  A topological space $X$ is *completely regular* if its points are closed and if for every closed set $A\subseteq X$ and every $x\in X\setminus A$ there is a continuous $f:X\to[0,1]$ with $f(x)=1$ and $f=0$ on $A$. It is *normal* if disjoint closed sets always have disjoint open neighbourhoods.
+
+  (a) Every normal space whose points are closed is completely regular. In particular, compact Hausdorff spaces and metric spaces are completely regular.
+
+  (b) Subspaces and products of completely regular spaces are completely regular.
+
+  (c) (Tychonoff) The following are equivalent: $X$ is completely regular; there is an embedding of $X$ in a cube $[0,1]^I$, where $I$ is a set; there is an embedding of $X$ in a compact Hausdorff space.
+
+  For (c) one can take for $I$ the set of all continuous functions $X\to[0,1]$ and the map $e:X\to[0,1]^I$ with $e(x)=(f(x))_{f\in I}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.embedding
+  capability: read
+  reason: Know what an embedding of one space in another is.
+- atom: top.dyadic.separator
+  capability: read
+  reason: Know normal spaces and functions that separate closed sets.
+relations:
+- relation: generalises
+  target: top.compact.metrisation
+  reason: Countably many functions give a metric there, and here any number of functions gives a place in a cube.

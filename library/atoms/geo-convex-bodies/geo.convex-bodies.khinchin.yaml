@@ -1,0 +1,24 @@
+id: geo.convex-bodies.khinchin
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: Sums with random signs
+gist: A sum of numbers with random signs has the size of the root of the sum of squares, whichever mean one uses.
+body: |-
+  Let $n\ge1$, $a_1,\ldots,a_n\in\mathbb R$ and $|a|=\sqrt{a_1^2+\cdots+a_n^2}$. Let $\varepsilon_1,\ldots,\varepsilon_n$ be independent random signs, each $1$ or $-1$ with probability $\frac12$, and let $S=\varepsilon_1a_1+\cdots+\varepsilon_na_n$.
+
+  (Khinchin)
+
+  (a) $E(S^2)=|a|^2$, and $E(S^{2m})\le\dfrac{(2m)!}{2^m\,m!}\,|a|^{2m}$ for each integer $m\ge1$. For $m=2$ the factor is $3$.
+
+  (b) $\dfrac1{\sqrt3}\,|a|\le E(|S|)\le|a|$.
+
+  The constants do not depend on $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Use expectations over the finitely many choices of signs.

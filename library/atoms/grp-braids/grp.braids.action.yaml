@@ -1,0 +1,24 @@
+id: grp.braids.action
+kind: statement
+cluster: grp-braids
+status: draft
+title: Braids act faithfully on the free group
+gist: A braid is determined by the automorphism of the free group that belongs to it.
+body: |-
+  Let $n\ge1$.
+
+  (a) If $\beta\in B_n$ satisfies $\beta(x_i)=x_i$ for all $i$, then $\beta=1$. So $B_n$ is isomorphic to a group of automorphisms of $F_n$.
+
+  (b) For $n\ge2$ the homomorphism $B_{n-1}\to B_n$ with $\sigma_i\mapsto\sigma_i$ is injective.
+
+  (c) The pure braid group $P_n$ has a chain of subgroups $P_n=N_n\supseteq N_{n-1}\supseteq\cdots\supseteq N_1=\{1\}$ such that each $N_k$ is isomorphic to $P_k$, and $N_k$ is the semidirect product of a normal subgroup, which is free of rank $k-1$, and $N_{k-1}$.
+
+  In (a) one also gets a solution of the word problem: two words describe the same braid exactly if they have the same effect on $x_1,\ldots,x_n$, and this can be computed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.automorphisms
+  capability: read
+  reason: Know the action of $B_n$ on $F_n$.

@@ -1,0 +1,25 @@
+id: ana.wavelets.compact
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: When a function with bounded support is a scaling function
+gist: For a bounded function that vanishes outside an interval, three equations are enough for a multiresolution
+  analysis.
+body: |-
+  Let $N\ge1$ be an integer and $\varphi:\mathbb R\to\mathbb C$ a bounded measurable function that is $0$ outside $[0,N]$. Suppose:
+
+  1. there are numbers $c_0,\ldots,c_N$ with $\varphi(x)=\sum_{n=0}^Nc_n\,\varphi(2x-n)$ for almost all $x$,
+  2. $\sum_{k\in\mathbb Z}\varphi(x-k)=1$ for almost all $x$,
+  3. the functions $\varphi(x-k)$, $k\in\mathbb Z$, are orthonormal.
+
+  For $j\in\mathbb Z$ let $V_j$ be the closed span of the $\varphi_{j,k}$, $k\in\mathbb Z$. Then the $V_j$ and $\varphi$ are a multiresolution analysis, and
+  $$\psi(x)=\sum_n(-1)^n\,\overline{c_{1-n}}\;\varphi(2x-n)$$
+  is a wavelet that is $0$ outside a bounded interval, where $c_n=0$ for $n<0$ and $n>N$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.scaling
+  capability: read
+  reason: Know the properties that have to be shown.

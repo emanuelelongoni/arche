@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  In a reflexive space both kinds of convergence agree, because every $\psi\in X^{**}$ is the evaluation at a point of $X$. For linear functions on a space that is not reflexive, weak convergence is the stronger condition.
+  If $X$ is reflexive, both kinds of convergence in $X^*$ agree, because every $\psi\in X^{**}$ is the evaluation at a point of $X$. If $X$ is not reflexive, some $\psi\in X^{**}$ is no such evaluation. It is continuous for the weak topology of $X^*$ and not for the weak-star topology, so the weak topology has more open sets. This is a statement on topologies. The convergent sequences can still be the same, as Grothendieck proved for $X=\ell^\infty$; this is quoted here.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -27,3 +27,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Duality/FalseWeakStar.lean
+  declaration: Arche.Lessons.Duality.FalseWeakStar.counterexample
+  scope: The negation of the claim for all real Banach spaces, by the tails of the constant sequence 1 as functions
+    on ℓ^1 and an extension of the limit to ℓ^∞ (`example_tails`). The remark that both kinds of convergence agree
+    in a reflexive space is the separate theorem `reflexive_case`. The comparison of the two topologies for a space
+    that is not reflexive, and Grothendieck's theorem on ℓ^∞, are not formalised.

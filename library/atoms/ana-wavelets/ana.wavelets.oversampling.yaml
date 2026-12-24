@@ -1,0 +1,29 @@
+id: ana.wavelets.oversampling
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Sampling a little faster makes the reconstruction stable
+gist: With a sampling rate above the critical one there is a kernel that decays fast enough to keep small errors
+  small.
+body: |-
+  Let $\lambda>1$, and let
+  $$K(x)=\frac{\sin(\pi\lambda x)\,\sin(\pi(\lambda-1)x)}{\pi^2(\lambda-1)\,x^2}\quad(x\ne0),\qquad K(0)=\lambda.$$
+
+  (a) Let $g\in L^2(\mathbb R)$ be $0$ outside $[-\frac12,\frac12]$ and $f(x)=\int g(\xi)e^{2\pi ix\xi}\,d\xi$. Then for all $x\in\mathbb R$, with an absolutely convergent series,
+  $$f(x)=\frac1\lambda\sum_{n\in\mathbb Z}f\Bigl(\frac n\lambda\Bigr)K\Bigl(x-\frac n\lambda\Bigr).$$
+
+  (b) There is a number $C_\lambda$ such that for all bounded sequences $(e_n)_{n\in\mathbb Z}$ and all $x$
+  $$\Bigl|\frac1\lambda\sum_{n\in\mathbb Z}e_n\,K\Bigl(x-\frac n\lambda\Bigr)\Bigr|\le C_\lambda\sup_n|e_n|.$$
+  So errors of at most $\varepsilon$ in the samples change the reconstructed function by at most $C_\lambda\varepsilon$, and $|f(x)|\le C_\lambda\sup_n|f(\frac n\lambda)|$ for all $f$ as in (a).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.sampling
+  capability: read
+  reason: Know the reconstruction at the critical rate.
+relations:
+- relation: contrasts-with
+  target: ana.wavelets.false-sampling
+  reason: At the critical rate bounded errors can grow without bound.

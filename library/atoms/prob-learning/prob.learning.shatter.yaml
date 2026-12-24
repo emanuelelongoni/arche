@@ -1,0 +1,26 @@
+id: prob.learning.shatter
+kind: definition
+cluster: prob-learning
+status: draft
+title: Shattered sets and the dimension of a class
+gist: The dimension of a class of sets is the size of the largest finite set from which it cuts out every subset.
+body: |-
+  Let $X$ be a set and let $\mathcal C$ be a nonempty class of subsets of $X$. The *trace* of $\mathcal C$ on a set $S\subseteq X$ is
+  $$\mathcal C|_S=\{A\cap S:A\in\mathcal C\}.$$
+  The class *shatters* a finite set $S$ if $\mathcal C|_S$ contains all $2^{|S|}$ subsets of $S$. Every subset of a shattered set is shattered, and the empty set is always shattered.
+
+  The *dimension* of $\mathcal C$, named after Vapnik and Chervonenkis, is the greatest $d$ for which some set with $d$ elements is shattered. It is $\infty$ if there is no greatest $d$. The *growth function* is
+  $$\pi_{\mathcal C}(n)=\max\bigl\{\bigl|\mathcal C|_S\bigr|:S\subseteq X,\ |S|\le n\bigr\}\qquad(n\ge0).$$
+  So $1\le\pi_{\mathcal C}(n)\le2^n$. For points $x_1,\ldots,x_n$, which may be repeated, the vectors $\bigl(1_A(x_1),\ldots,1_A(x_n)\bigr)$ with $A\in\mathcal C$ take at most $\pi_{\mathcal C}(n)$ different values.
+
+  A function $h:X\to\{0,1\}$ is identified with the set $\{h=1\}$. So the same words are used for classes of such functions.
+
+  For example, the intervals of $\mathbb R$ shatter every set of two points. They shatter no set of three points $r<s<t$, because an interval that contains $r$ and $t$ contains $s$. Their dimension is $2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Count the subsets of a finite set.

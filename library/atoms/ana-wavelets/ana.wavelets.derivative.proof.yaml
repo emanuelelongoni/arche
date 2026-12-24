@@ -1,0 +1,64 @@
+id: ana.wavelets.derivative.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Transform an interval
+gist: The integral of the derivative over an interval is an inner product with the function that is one there, and
+  both can be transformed.
+body: |-
+  *The idea*
+
+  The derivative should have the transform $2\pi i\xi\hat f(\xi)$. Take the function with this transform and integrate it.
+
+  *The argument*
+
+  *Step 1.* The function $\hat f$ is integrable, and $f_0(x)=\int\hat f(\xi)e^{2\pi ix\xi}\,d\xi$ is continuous, tends to $0$ at infinity and is equal to $f$ almost everywhere. By the inequality of Cauchy and Schwarz
+  $$\Bigl(\int|\hat f|\Bigr)^2\le\int(1+\xi^2)|\hat f(\xi)|^2d\xi\cdot\int\frac{d\xi}{1+\xi^2}<\infty.$$
+  So $f_0$ is continuous and tends to $0$ by [[ana.transform.integrable]]. By [[ana.transform.plancherel]], applied to $\hat f\in L^1\cap L^2$, the function $x\mapsto f_0(-x)$ is the transform of $\hat f$. The square of the transform is the map $f(x)\mapsto f(-x)$, first for the functions in $\mathcal S$ by [[ana.transform.inversion]] and then for all of $L^2(\mathbb R)$ by continuity. So $f_0=f$ almost everywhere.
+
+  *Step 2.* The function $k\in L^2(\mathbb R)$ with the transform $2\pi i\xi\hat f(\xi)$ satisfies $f_0(y)-f_0(x)=\int_x^yk$ for $x\le y$. It exists by Plancherel's theorem, and $\int|k|^2=\int|2\pi\xi\hat f(\xi)|^2d\xi$. Let $\chi$ be the function that is $1$ on $[x,y]$ and $0$ elsewhere. For $\xi\ne0$ the conjugate of $\hat\chi(\xi)$ is $\int_x^ye^{2\pi it\xi}dt=\frac{e^{2\pi iy\xi}-e^{2\pi ix\xi}}{2\pi i\xi}$. So
+  $$\int_x^yk=\int k\,\overline\chi=\int2\pi i\xi\hat f(\xi)\,\overline{\hat\chi(\xi)}\,d\xi=\int\hat f(\xi)\bigl(e^{2\pi iy\xi}-e^{2\pi ix\xi}\bigr)d\xi=f_0(y)-f_0(x).$$ $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.derivative
+requires:
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: The transform preserves inner products and is bijective.
+- atom: ana.transform.inversion
+  capability: apply
+  reason: Two transforms reflect a function.
+- atom: ana.transform.integrable
+  capability: apply
+  reason: The transform of an integrable function is continuous and tends to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\hat f$ is integrable, and $f_0(x)=\int\hat f(\xi)e^{2\pi ix\xi}\,d\xi$ is continuous, tends
+    to $0$ at infinity and is equal to $f$ almost everywhere.
+  title: A continuous representative
+- id: s2
+  output: The function $k\in L^2(\mathbb R)$ with the transform $2\pi i\xi\hat f(\xi)$ satisfies $f_0(y)-f_0(x)=\int_x^yk$
+    for $x\le y$.
+  title: The derivative
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\int\xi^2|\hat f|^2<\infty$
+  used_in:
+  - s1
+  - s2
+  note: For a function with a jump this integral is infinite.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Derivative.lean
+  declaration: Arche.Lessons.Wavelets.Derivative.derivative
+  scope: The whole statement for f in L², with the finiteness of the integral of ξ²|f̂|² as a lower Lebesgue integral.
+    The transform on L² is the extension constructed in Transform/Plancherel.lean. Step 1 has the estimate of Cauchy
+    and Schwarz and the square of the transform, which is the reflection by density of the Schwartz functions; step
+    2 transforms an interval, as in the text.

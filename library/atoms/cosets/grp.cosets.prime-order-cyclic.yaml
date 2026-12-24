@@ -5,6 +5,12 @@ status: draft
 body: '**Corollary (groups of prime order).** Let $G$ be a group of prime order $p$. Then $G$ is cyclic,
   each element of $G$ other than $e$ generates $G$, and the only subgroups of $G$ are $\lbrace e \rbrace$
   and $G$.'
+lean:
+  path: lean/Arche/Lessons/Cosets/Lagrange.lean
+  declaration: Arche.Lessons.Cosets.Lagrange.primeOrderBySubgroupDivisors
+  scope: The group is finite with cardinality p for a natural prime p, as in the prime-order hypothesis. The declaration
+    says that all subgroups are bottom or top, that the subgroup of integer powers of each nonidentity element is
+    the entire group, and that the group is cyclic.
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 141
@@ -15,3 +21,7 @@ relations:
   target: grp.foundations.no-proper-subgroups
   reason: The two are converse to each other; together they say that a non-trivial group has no subgroups
     but itself and the trivial one exactly when its order is prime.
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion is that the group is cyclic and names its generators.

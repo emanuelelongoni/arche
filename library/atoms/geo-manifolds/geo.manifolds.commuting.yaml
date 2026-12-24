@@ -1,0 +1,23 @@
+id: geo.manifolds.commuting
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Flows commute when the bracket vanishes
+gist: The bracket of two vector fields is zero exactly if one may move along the two fields in either order.
+body: |-
+  Let $X$ and $Y$ be smooth vector fields on a manifold $M$ with the flows $\varphi$ and $\psi$. The following are equivalent.
+
+  (a) $[X,Y]=0$.
+
+  (b) Each point of $M$ has a neighbourhood $W$ and a number $\varepsilon>0$ such that for all $q\in W$ and all $s,t\in(-\varepsilon,\varepsilon)$ the points $\varphi_t(\psi_s(q))$ and $\psi_s(\varphi_t(q))$ are defined and equal.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.flow
+  capability: read
+  reason: Know the flow of a vector field.
+- atom: geo.manifolds.bracket
+  capability: read
+  reason: Know the bracket.

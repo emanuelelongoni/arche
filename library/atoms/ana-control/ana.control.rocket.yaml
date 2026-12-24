@@ -1,0 +1,21 @@
+id: ana.control.rocket
+kind: statement
+cluster: ana-control
+status: draft
+title: Stop a rocket in the least time
+gist: The fastest way to bring a body to rest at a given place is to use full force in one direction and then in
+  the other.
+body: |-
+  A body on a line has the place $x$ and the velocity $v$, and $x''=u$ with $|u|\le1$. This is the system $x'=v$, $v'=u$. It is to be steered from $(x_0,v_0)\ne(0,0)$ to $(0,0)$ in the least time.
+
+  (a) This is possible, and the control with the least time is unique up to sets of measure $0$. There is a time such that it is almost everywhere constant before this time and after it, with the values $1$ or $-1$.
+
+  (b) If $x_0\ge-\frac12v_0|v_0|$, the control is first $-1$ for the time $v_0+\sqrt{x_0+\frac12v_0^2}$ and then $1$ for the time $\sqrt{x_0+\frac12v_0^2}$. So the least time is $v_0+2\sqrt{x_0+\frac12v_0^2}$. If $x_0\le-\frac12v_0|v_0|$, one has to replace $(x_0,v_0)$ by $(-x_0,-v_0)$ and $u$ by $-u$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.bang-bang
+  capability: read
+  reason: Know time-optimal controls.

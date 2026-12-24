@@ -1,0 +1,27 @@
+id: x.ana.interpolation.hilbert-kernel
+kind: problem
+cluster: ana-interpolation
+status: draft
+title: The kernel one over x plus y
+gist: The smallest constant for an integral operator on the half-line is to be found.
+body: |-
+  For $f\in L^2((0,\infty))$ let
+  $$(Tf)(x)=\int_0^\infty\frac{f(y)}{x+y}\,dy\qquad(x>0).$$
+
+  (a) Show that $\|Tf\|_2\le\pi\|f\|_2$.
+
+  (b) Show that no constant smaller than $\pi$ is possible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the space of square-integrable functions.
+exercises:
+- atom: ana.interpolation.schur-test
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

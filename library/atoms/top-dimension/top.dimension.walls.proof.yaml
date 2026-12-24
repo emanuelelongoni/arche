@@ -1,0 +1,77 @@
+id: top.dimension.walls.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: One part for each wall
+gist: Each wall can avoid one of the n+1 parts of dimension zero, and conversely walls make a covering with n+2
+  sets smaller until no point is in all sets.
+body: |-
+  *The idea*
+
+  A space of dimension $n$ is a union of $n+1$ parts of dimension $0$. The wall with the number $i$ avoids the part with the number $i$. For the converse the walls are used to remove the points that are in $n+2$ sets of a covering.
+
+  *The argument*
+
+  *Step 1.* Condition (a) implies (b). By [[top.dimension.inductive]] $X=Z_0\cup\cdots\cup Z_n$ with $\dim Z_i\le0$. By [[top.dimension.separation]] there are $V_i$ and $W_i$ with $Z_i\subseteq V_i\cup W_i$. So $L_i$ does not meet $Z_i$, and no point is on all walls.
+
+  *Step 2.* If (b) holds, then every open covering $U_0,\ldots,U_{n+1}$ of $X$ by $n+2$ sets has a shrinking $G_0,\ldots,G_{n+1}$ with $G_0\cap\cdots\cap G_{n+1}=\varnothing$. By [[top.dimension.shrinking]] there are closed sets $F_i\subseteq U_i$ that cover $X$. Apply (b) to $A_i=F_i$ and $B_i=X\setminus U_i$ for $i=0,\ldots,n$. Let $G_i=V_i$ for $i\le n$, and let $G_{n+1}=U_{n+1}\cap(W_0\cup\cdots\cup W_n)$. Then $G_i\subseteq U_i$, since $V_i$ does not meet $W_i\supseteq X\setminus U_i$. A point in all $G_i$ would be in all $V_i$ and in some $W_i$, but $V_i\cap W_i=\varnothing$. Let $x$ be a point in none of $V_0,\ldots,V_n$. Then $x$ is not in $F_0,\ldots,F_n$, so $x\in F_{n+1}\subseteq U_{n+1}$. As $x$ is not on all walls, it is in some $W_i$. So $x\in G_{n+1}$.
+
+  *Step 3.* Condition (b) implies (a). Let $U_1,\ldots,U_k$ be an open covering of $X$. If $k\le n+1$, there is nothing to show. Otherwise let $J$ be a set of $n+2$ indices, and let $l\in J$. The $n+2$ sets $U_j$ with $j\in J$, $j\ne l$, and $U_l\cup\bigcup_{i\notin J}U_i$ cover $X$. By the second step this covering has a shrinking $(G_j)_{j\in J}$ without a point in all sets. Replace $U_j$ by $G_j\cap U_j$ for $j\in J$, and keep $U_i$ for $i\notin J$. This is a shrinking of the covering, and no point is in all sets with an index in $J$. Do this for all $J$, one after the other. As the sets only become smaller, at the end no point is in $n+2$ sets.
+
+  *Step 4.* In $X=[0,1]^{n+1}$ all walls between the pairs $A_i=\{x_i=0\}$ and $B_i=\{x_i=1\}$ for $i=0,\ldots,n$ have a common point. Let $V_i$ and $W_i$ be as in (b), but suppose that the walls $L_i$ have no common point. Let $h_i(x)$ be the distance of $x$ from $L_i$ if $x\in V_i$, minus this distance if $x\in W_i$, and $0$ on $L_i$. If $L_i$ is empty, let $h_i=1$ on $V_i$ and $h_i=-1$ on $W_i$. The function $h_i$ is continuous, positive on $A_i$, negative on $B_i$ and $0$ exactly on $L_i$. So $M(x)=\max_i|h_i(x)|$ is positive everywhere. Let $f(x)$ be the point with the coordinates $\frac12\bigl(1+\frac{h_i(x)}{M(x)}\bigr)$. The map $f:X\to X$ is continuous, and by [[top.simplicial.brouwer]] there is $x$ with $f(x)=x$. For some $i$ we have $h_i(x)=\pm M(x)$. If $h_i(x)=M(x)$, then $x_i=1$ and $x\in B_i$, so $h_i(x)<0$. If $h_i(x)=-M(x)$, then $x_i=0$ and $x\in A_i$, so $h_i(x)>0$. Both are impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.walls
+requires:
+- atom: top.dimension.walls
+  capability: read
+  reason: Know the two conditions.
+- atom: top.dimension.inductive
+  capability: apply
+  reason: Divide a space in parts of dimension $0$.
+- atom: top.dimension.separation
+  capability: apply
+  reason: Find a wall that avoids a set of dimension $0$.
+- atom: top.dimension.shrinking
+  capability: apply
+  reason: Replace a covering by closed sets.
+- atom: top.simplicial.brouwer
+  capability: apply
+  reason: Find a fixed point of a map of the cube.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Condition (a) implies (b).
+  title: Walls without a common point
+- id: s2
+  output: If (b) holds, then every open covering $U_0,\ldots,U_{n+1}$ of $X$ by $n+2$ sets has a shrinking $G_0,\ldots,G_{n+1}$
+    with $G_0\cap\cdots\cap G_{n+1}=\varnothing$.
+  title: Coverings by n+2 sets
+- id: s3
+  output: Condition (b) implies (a).
+  title: All coverings
+  after:
+  - s2
+- id: s4
+  output: In $X=[0,1]^{n+1}$ all walls between the pairs $A_i=\{x_i=0\}$ and $B_i=\{x_i=1\}$ for $i=0,\ldots,n$
+    have a common point.
+  title: Opposite faces of a cube
+hypotheses:
+- hypothesis: X is separable
+  used_in:
+  - s1
+- hypothesis: dim X ≤ n
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Walls.lean
+  declaration: Arche.Lessons.CoveringDimension.Walls.walls
+  scope: The equivalence of (a) and (b) for separable metric spaces and n ≥ 0, the common point of all walls between
+    opposite faces of the cube, and the failure of (b) for the cube. It follows the four steps; the last one uses
+    the signed distances from the walls and the fixed point theorem of Brouwer from Simplicial/Brouwer.lean.

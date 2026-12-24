@@ -7,7 +7,7 @@ gist: Graphs without triangles can be amalgamated, but graphs without cycles can
 body: |-
   **Graphs without triangles.** Let $\mathcal K$ consist of the finite graphs without triangles. For $A\subseteq B$ and $A\subseteq C$ let $D$ be the union of $B$ and $C$ with exactly $A$ in common and no further edges. A triangle in $D$ would have one vertex in $B\setminus A$ and one in $C\setminus A$, and these are not joined. So amalgamation holds. The limit $H$ is called Henson's graph. In it, for disjoint finite sets $U,W$ of vertices such that no two vertices in $U$ are joined, there is a vertex joined to all of $U$ and to none of $W$. All countable graphs without triangles are induced subgraphs of $H$. The theory of $H$ has only one countable model.
 
-  **Graphs without cycles.** Let $\mathcal K$ consist of the finite graphs without cycles. Let $A$ consist of two vertices $a,b$ that are not joined. Let $B$ be the path $a,c,b$ and $C$ the path $a,d,e,b$. In a graph $D$ that contains both, with the same $a$ and $b$, there are two different paths from $a$ to $b$, because they have different lengths. So $D$ contains a cycle. So amalgamation fails, and by the theorem there is no countable graph whose finite induced subgraphs are exactly these graphs and in which every isomorphism of finite parts extends. The reason is that the distance of $a$ and $b$ is not visible in the substructure $\{a,b\}$.
+  **Graphs without cycles.** Let $\mathcal K$ consist of the finite graphs without cycles. Let $A$ consist of two vertices $a,b$ that are not joined. Let $B$ be the path $a,c,b$ and $C$ the path $a,d,e,b$. In a graph $D$ that contains both, with the same $a$ and $b$, there are two different paths from $a$ to $b$, because they have different lengths. So $D$ contains a cycle. So amalgamation fails. There is also no countable graph $F$ whose finite induced subgraphs are, up to isomorphism, exactly these graphs and in which every isomorphism of finite parts extends to an automorphism. Such an $F$ would contain copies of $B$ and of $C$. An automorphism of $F$ would move the ends of the copy of $C$ to those of the copy of $B$. Then the two copies together would be a finite part of $F$ that contains a cycle. The reason is that the distance of $a$ and $b$ is not visible in the substructure $\{a,b\}$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -16,3 +16,12 @@ requires:
 - atom: logic.types.fraisse
   capability: read
   reason: Know amalgamation and the limit of a class.
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Amalgamation.lean
+  declaration: Arche.Lessons.TypesOfModels.Amalgamation.gluing
+  scope: 'Both halves. For graphs without triangles: the union without further edges, all assumptions of the certified
+    theorem, a limit H, the vertex joined to all of U and none of W, all countable graphs without triangles as induced
+    subgraphs, and that every countable model of the theory of H is isomorphic to H. For graphs without cycles:
+    no acyclic graph contains the paths a,c,b and a,d,e,b with the same ends, amalgamation fails, no countable graph
+    has the two properties, and the distances of a and b are 2 and 3. The last nonexistence needs the converse of
+    the theorem (such a structure gives amalgamation), which is Fraisse.Limit.amalgamation.'

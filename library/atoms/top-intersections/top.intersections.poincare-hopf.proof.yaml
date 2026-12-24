@@ -1,0 +1,72 @@
+id: top.intersections.poincare-hopf.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by adding angles
+gist: The field turns by zero around each triangle without its corners, and the contributions of glued sides cancel.
+body: |-
+  *The idea*
+
+  Cut off the corners. On the rest of a triangle the field has a continuous angle, so it does not turn along the border. Compared with the directions of the sides and the radii this says how much the field turns at the corners.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Run through the corners $(T_1,p_1),\ldots,(T_n,p_n)$ of $P$ in their cyclic order, along the arcs of radius $r$, and begin counterclockwise in $T_1$. In $T_j$ let $w_j(x)=v_{T_j}(x)\overline{(x-p_j)}$. Passing a side we have $x'-p'=\vec\varphi(x-p)$ and $v'=\vec\varphi(v)$. If $\varphi$ preserves the orientation, $\vec\varphi$ is the multiplication by a number of absolute value $1$, so $w'=w$, and the direction of rotation in the next triangle is the same. Otherwise $\vec\varphi(z)=\alpha\bar z$, so $w'=\bar w$, and the direction changes. Let $W=w_j$ where one runs counterclockwise and $W=\overline{w_j}$ where one runs clockwise. Then $W$ is continuous along the whole path. The contribution of $T_j$ to its rotation is $\rho_r(T_j,p_j)$ in both cases. At the end one enters $T_1$ through the side where one began, so counterclockwise again, and $W$ has the first value. So $\sum\rho_r(T_j,p_j)$ is an integer. It depends continuously on $r$, so it is constant.
+
+  *Step 2.* Let $T$ be a triangle, let $r$ be less than the distance of each corner from the points where the inscribed circle touches the sides, and let $T_r$ be $T$ without the open discs of radius $r$ around the corners. Then there is a continuous $\Theta:T_r\to\mathbb R$ with $v_T=|v_T|e^{i\Theta}$. Let $c$ be the centre of the inscribed circle. For each $x\in T_r$ the segment from $c$ to $x$ is contained in $T_r$. For let $p$ be a corner and $e=\frac{x-p}{|x-p|}$. The angle between $e$ and $c-p$ is at most half of the angle at $p$, so $\langle c-p,e\rangle$ is at least the distance of $p$ from the points of contact, hence at least $r$. Also $\langle x-p,e\rangle\ge r$. So $\langle y-p,e\rangle\ge r$ for all $y$ on the segment. Now choose the angle at $c$ and continue it along each segment. The result is continuous as $v_T$ is uniformly continuous on the compact set $T_r$.
+
+  *Step 3.* For a side $s$ of $T$ let $A_T(s)$ be the change of $\Theta$ along $s\cap T_r$, run through such that $T$ lies on the left. If $s$ is glued to $s'$, then $A_T(s)+A_{T'}(s')=0$. If $\varphi$ preserves the orientation, $\varphi(T)$ lies on the left of the image of the direction of $s$, so $T'$ lies on the right. So $s'$ is run through in the opposite direction, and $\vec\varphi$ changes the angles only by a constant. If $\varphi$ reverses the orientation, $\varphi(T)$ lies on the right and $T'$ on the left. So the directions agree, and $\vec\varphi$ changes the sign of differences of angles.
+
+  *Step 4.* Part (b) holds. Run through the border of $T_r$ counterclockwise. It consists of the three pieces of the sides and of the three arcs, which are run through clockwise around the corners. Along the arc at $p$, counterclockwise, the angle of $x-p$ grows by the angle $\alpha_p$ of $T$ at $p$, so $\Theta$ grows by $\alpha_p+2\pi\rho_r(T,p)$. The total change of $\Theta$ is $0$, and $\sum_p\alpha_p=\pi$. So
+  $$\sum_sA_T(s)=\pi+2\pi\sum_p\rho_r(T,p).$$
+  Add this over all triangles. By the third step the left side becomes $0$. So $\sum\rho_r(T,p)=-\frac F2$, where the sum is over all corners of all triangles, and
+  $$\sum_P\operatorname{ind}_Pv=V-\tfrac F2=V-E+F,$$
+  because $3F=2E$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.poincare-hopf
+requires:
+- atom: top.intersections.triangles
+  capability: apply
+  reason: Compare the field on glued sides.
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Add rotations and use that closed paths have integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Integers
+- id: s2
+  output: Let $T$ be a triangle, let $r$ be less than the distance of each corner from the points where the inscribed
+    circle touches the sides, and let $T_r$ be $T$ without the open discs of radius $r$ around the corners.
+  title: One triangle
+- id: s3
+  output: For a side $s$ of $T$ let $A_T(s)$ be the change of $\Theta$ along $s\cap T_r$, run through such that
+    $T$ lies on the left.
+  title: Glued sides
+- id: s4
+  output: Part (b) holds.
+  title: The sum
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorFields/PoincareHopf.lean
+  declaration: Arche.Lessons.VectorFields.PoincareHopf.poincareHopf
+  scope: 'Parts (a) and (b) and the consequence for V - E + F ≠ 0, for every closed surface made of finitely many
+    triangles, orientable or not; paired sides may belong to one triangle. The surface is given by plane triangles
+    with corners numbered counterclockwise, an involution without fixed points on the sides and an isometry for
+    each pair of sides; its corners are the classes of the equivalence relation generated by the gluing (Surfaces.lean,
+    where it is also proved that exactly one isometry φ of the plane puts a triangle next to the paired one). Steps
+    2 to 4 are those of the prose, with the centre of the inscribed circle. In step 1 the two cases at a side (w''
+    = w or its conjugate) are those of the prose, but the corners of a class are not run through in their cyclic
+    order: the ends of the arcs are paired along the sides, and the directions at the two ends of a pair cancel
+    in the product.'

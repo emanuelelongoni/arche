@@ -1,0 +1,87 @@
+id: ana.unbounded.unitary-model.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: One vector gives one measure
+gist: The numbers that a vector forms with its images under all powers are the moments of a measure.
+body: |-
+  *The idea*
+
+  For $x\in H$ the vectors $\ldots,U^{-1}x,x,Ux,U^2x,\ldots$ span a subspace. All inner products between them are known from the numbers $\langle U^nx,x\rangle$. These are the integrals $\int z^nd\mu$ for a measure $\mu$.
+
+  *The argument*
+
+  A *Laurent polynomial* is a finite sum $p(z)=\sum_{n=-m}^mc_nz^n$. Let $p(U)=\sum c_nU^n$. On $S$ we have $\overline z=z^{-1}$, and also $U^*=U^{-1}$. So $\overline p$ is a Laurent polynomial on $S$, $\overline p(U)=p(U)^*$ and $(pq)(U)=p(U)q(U)$.
+
+  *Step 1.* We have $\|p(U)\|\le\max_S|p|$, and if $p\ge0$ on $S$, then $\langle p(U)x,x\rangle\ge0$ for all $x\in H$. Write $p(z)=z^{-m}q(z)$ with a polynomial $q$. As $U^{-m}$ is unitary, $\|p(U)\|=\|q(U)\|\le\max_S|q|=\max_S|p|$ by [[ana.hilbert.von-neumann]]. Let $p\ge0$ on $S$ and $c=\frac12\max_Sp$. Then $|p-c|\le c$ on $S$, so $|\langle p(U)x,x\rangle-c\|x\|^2|\le c\|x\|^2$. The number $\langle p(U)x,x\rangle$ is real, because $p(U)^*=\overline p(U)=p(U)$. So it is at least $0$.
+
+  *Step 2.* For each $x\in H$ there is a finite measure $\mu_x$ on $S$ with $\langle p(U)x,x\rangle=\int p\,d\mu_x$ for all Laurent polynomials $p$. By [[ana.fourier.fejer]] the Laurent polynomials are dense in the space $C(S)$ of the continuous functions with the maximum norm. By the first step $\Lambda(p)=\langle p(U)x,x\rangle$ satisfies $|\Lambda(p)|\le\|x\|^2\max_S|p|$. So $\Lambda$ extends to a continuous linear map on $C(S)$. If $f\ge0$ is continuous and $\varepsilon>0$, there is a real Laurent polynomial $p$ with $|f+\varepsilon-p|\le\varepsilon$ on $S$. Then $p\ge0$, so $\Lambda(p)\ge0$. For $\varepsilon\to0$ we get $\Lambda(f)\ge0$. By Riesz's theorem on positive linear functions on $C(S)$ there is a measure $\mu_x$ with $\Lambda(f)=\int f\,d\mu_x$.
+
+  *Step 3.* On the closure $H_x$ of $\{p(U)x\}$ there is a unitary map $\Phi_x:H_x\to L^2(\mu_x)$ that turns $U$ into the multiplication by $z$. For a Laurent polynomial $p$
+  $$\|p(U)x\|^2=\langle(\overline pp)(U)x,x\rangle=\int|p|^2d\mu_x.$$
+  So $p(U)x\mapsto p$ is well defined and preserves lengths. The Laurent polynomials are dense in $L^2(\mu_x)$ by [[ana.measure.continuous-dense]] and the density in $C(S)$. So the map extends to a unitary map $\Phi_x$. It sends $Up(U)x$ to $zp$. By continuity $\Phi_xUy=z\,\Phi_xy$ for all $y\in H_x$.
+
+  *Step 4.* The space $H$ is the direct sum of pairwise perpendicular subspaces of the form $H_x$. By Zorn's lemma there is a maximal set of vectors $x_i\ne0$ whose spaces $H_{x_i}$ are pairwise perpendicular. Let $K$ be the set of the vectors perpendicular to all $H_{x_i}$. The maps $U$ and $U^{-1}$ send each $H_{x_i}$ to itself, so they send $K$ to itself. If $K$ contained $x\ne0$, then $H_x\subseteq K$, and $x$ could be added to the set. So $K=0$, and the span of the $H_{x_i}$ is dense. Put the maps $\Phi_{x_i}$ together to $\Phi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.unitary-model
+requires:
+- atom: ana.unbounded.unitary-model
+  capability: read
+  reason: Know what has to be found.
+- atom: ana.hilbert.von-neumann
+  capability: apply
+  reason: Bound the norm of a polynomial in $U$.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate continuous functions on the circle by finite sums of powers of $z$.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate functions in $L^2(\mu)$ by continuous functions.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Split off closed subspaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|p(U)\|\le\max_S|p|$, and if $p\ge0$ on $S$, then $\langle p(U)x,x\rangle\ge0$ for all $x\in
+    H$.
+  title: Polynomials in U and its inverse
+- id: s2
+  output: For each $x\in H$ there is a finite measure $\mu_x$ on $S$ with $\langle p(U)x,x\rangle=\int p\,d\mu_x$
+    for all Laurent polynomials $p$.
+  title: The measure of a vector
+  after:
+  - s1
+- id: s3
+  output: On the closure $H_x$ of $\{p(U)x\}$ there is a unitary map $\Phi_x:H_x\to L^2(\mu_x)$ that turns $U$ into
+    the multiplication by $z$.
+  title: The space of a vector
+  after:
+  - s2
+- id: s4
+  output: The space $H$ is the direct sum of pairwise perpendicular subspaces of the form $H_x$.
+  title: Exhaust the Hilbert space
+  after:
+  - s3
+hypotheses:
+- hypothesis: $U$ is unitary.
+  used_in:
+  - s1
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Unbounded/UnitaryModel.lean
+  declaration: Arche.Lessons.Unbounded.UnitaryModel.unitaryModel
+  scope: 'For every surjective linear isometry U of a complex Hilbert space, separable or not: finite Borel measures
+    on the circle, indexed by a set of vectors of H, and a unitary map onto the ℓ²-sum of the spaces L²(μ_i) that
+    turns U into multiplication by z almost everywhere. The four steps of the prose are followed (bound and positivity
+    of p(U), Riesz''s theorem, the space H_x, Zorn''s lemma); von Neumann''s bound for the unitary U is taken from
+    Mathlib''s functional calculus, and the density of Laurent polynomials in C(S) from the Stone-Weierstrass theorem
+    instead of Fejér''s.'

@@ -39,3 +39,19 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.cosets.lagrange
 - grp.cosets.false-converse-of-lagrange
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Modulo 12 the subgroups are found from the divisors of 12.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its order.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Sort its twelve elements into the identity, double transpositions and 3-cycles.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Name the subgroups of the second group by their generators.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases list the cosets of a subgroup.

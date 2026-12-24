@@ -17,3 +17,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The identities tested are about set products.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (b) asks for sets of permutations of three points that are multiplied by {e, (1 2)}.

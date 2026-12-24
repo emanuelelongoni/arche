@@ -1,0 +1,28 @@
+id: nt.elementary-primes.remainder
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: Three bounds for the remainder
+gist: The relative error in the count of the primes is bounded by its own averages, it cannot grow quickly after
+  a zero, and its integrals are bounded.
+body: |-
+  For real $\xi\ge0$ let $V(\xi)=e^{-\xi}\,\psi(e^\xi)-1$. There is a number $K$ with the following properties.
+
+  (a) For all $\xi\ge0$
+  $$\xi^2\,|V(\xi)|\le2\int_0^\xi(\xi-\eta)\,|V(\eta)|\,d\eta+K(1+\xi).$$
+
+  (b) For all $\xi>0$ and $\tau\ge0$
+  $$|V(\xi+\tau)|\le|V(\xi)|+\tau+\frac K\xi.$$
+
+  (c) For all $0\le a\le b$
+  $$\Bigl|\int_a^bV(\eta)\,d\eta\Bigr|\le K.$$
+
+  The prime number theorem is the statement $V(\xi)\to0$ for $\xi\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: read
+  reason: Know the function $\psi$.

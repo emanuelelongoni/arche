@@ -1,0 +1,22 @@
+id: geo.conics.poncelet
+kind: statement
+cluster: geo-conics
+status: draft
+title: Poncelet's closed polygons
+gist: If one polygon between two ellipses closes after n sides, then every such polygon closes after n sides.
+body: |-
+  Let $S$ and $D$ be ellipses in $\mathbb R^2$, in any position, such that $D$ lies in the interior of $S$. For $P\in S$ there are two tangents to $D$ through $P$. Take the one that has $D$ on its left when one goes from $P$ along it into the interior of $S$, and let $T(P)$ be its second point on $S$. So $P,T(P),T^2(P),\ldots$ are the corners of a path of chords of $S$ that are tangent to $D$.
+
+  Let $n\ge1$. If $T^n(P_0)=P_0$ for one point $P_0\in S$, then $T^n(P)=P$ for all $P\in S$.
+
+  So the closing of the polygon after $n$ steps depends only on the two ellipses and not on the first point. The statement is made for one ellipse inside another. Poncelet's theorem also holds for other pairs of conics, which are not considered here.
+
+  For two circles with the same centre $T$ is a rotation, and the statement is clear.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: Know what an ellipse is.

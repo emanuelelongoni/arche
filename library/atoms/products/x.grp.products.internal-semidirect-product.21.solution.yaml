@@ -41,3 +41,30 @@ annotations:
   - The map $d$ is a crossed homomorphism, and complements of $N$ correspond to such maps ([[grp.products.complements-and-crossed-homomorphisms]]).
     The same averaging proves Maschke's theorem ([[grp.extensions.maschke]]) and the conjugacy half of
     [[grp.solvable.schur-zassenhaus]] when the normal subgroup is abelian.
+steps:
+- id: cocycle
+  inputs:
+  - K is a complement of N, so each coset Nh contains exactly one element d(h)h of K
+  output: d(hh′) = d(h) φ_h(d(h′)) for all h, h′ in H.
+  technique: tech.rewrite-to-a-normal-form
+- id: average
+  inputs:
+  - the identity for d
+  - N is abelian
+  - h′ ↦ hh′ is a bijection of H
+  output: With m = |H| and u the product of the d(h′) over h′ in H, d(h)^m = u φ_h(u)⁻¹ for every h in
+    H.
+  after:
+  - cocycle
+  technique: tech.average-over-the-group
+- id: root
+  inputs:
+  - gcd(|N|, m) = 1
+  output: n ↦ n^m is a bijection of N. With v^m = u, d(h) = v φ_h(v)⁻¹.
+  after:
+  - average
+- id: conjugate
+  output: The element of K in the coset Nh is vhv⁻¹, so K = vHv⁻¹.
+  after:
+  - cocycle
+  - root

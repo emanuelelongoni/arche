@@ -1,0 +1,96 @@
+id: top.characterisations.interval.proof
+kind: proof
+cluster: top-characterisations
+status: draft
+title: The cuts give an order
+gist: Say that one point comes before another if the cut at the second leaves the first on the side of the beginning.
+body: |-
+  *The idea*
+
+  In $[0,1]$ the point $x$ is before $y$ if $x$ and $0$ are on the same side of the cut at $y$. In $X$ we use this as the definition of an order.
+
+  *The argument*
+
+  Let $a$ and $b$ be the two points that are not cut points.
+
+  *Step 1.* For every $p\in X$ there are disjoint open sets $A_p$ and $B_p$ with $X\setminus\{p\}=A_p\cup B_p$, such that $A_p\cup\{p\}$ and $B_p\cup\{p\}$ are connected, $a\in A_p$ for $p\ne a$, and $b\in B_p$ for $p\ne b$. For $p=a$ take $A_a=\varnothing$ and $B_a=X\setminus\{a\}$, and for $p=b$ take $A_b=X\setminus\{b\}$ and $B_b=\varnothing$. For every other $p$ write $X\setminus\{p\}$ as a union of two disjoint nonempty open sets. By [[top.characterisations.non-cut]] each of them contains one of the points $a$ and $b$. Call the one with $a$ $A_p$ and the other one $B_p$. By (a) of the same statement the sets with $p$ added are connected.
+
+  *Step 2.* The definition $p<q$ if $p\in A_q$ makes $X$ a totally ordered set with the smallest element $a$ and the largest element $b$, and $B_p$ is the set of all $q$ with $p<q$. First we show for $p\ne q$: if $p\in A_q$, then $q\in B_p$ and $A_p\cup\{p\}\subseteq A_q$. As $p\in A_q$, we have $q\neq a$. If $q=b$, then $q\in B_p$, since $p\ne b$. Let $q\ne b$. The set $B_q\cup\{q\}$ is connected, does not contain $p$, and contains $b$. So $p\ne b$, and the set lies in $B_p$. In both cases $B_q\cup\{q\}\subseteq B_p$, and the complements give $A_p\cup\{p\}\subseteq A_q$. In the same way, with the two sides exchanged, $q\in B_p$ implies $p\in A_q$. So $B_p$ is the set of all $q$ with $p<q$. For $p\neq q$ exactly one of $p\in A_q$ and $p\in B_q$ holds, that is, exactly one of $p<q$ and $q<p$. If $p<q$ and $q<r$, then $p\in A_q\subseteq A_r$, so $p<r$.
+
+  *Step 3.* If $p<q$, then $B_p\cap A_q$, the set of the points between $p$ and $q$, contains an element of every dense subset of $X$. The set is open. If it were empty, then $A_q$ and $B_p$ would be disjoint open sets. They are not empty, because $p\in A_q$ and $q\in B_p$. Their union is $X$, since a point that is not less than $q$ is greater than $p$. This contradicts that $X$ is connected. As $X$ is compact and metrizable, it has a countable dense subset.
+
+  *Step 4.* Every nonempty subset $S\subseteq X$ has a least upper bound. If $S$ has a largest element, this is the least upper bound. Otherwise let $R$ be the set of all upper bounds, and $L=X\setminus R$. Then $L$ is the union of the sets $A_s$ with $s\in S$, so it is open, and $S\subseteq L$. If $R$ had no smallest element, it would be the union of the sets $B_r$ with $r\in R$, so it would be open too. Also $b\in R$. So $X$ would be the union of two disjoint nonempty open sets.
+
+  *Step 5.* $X$ is homeomorphic to $[0,1]$. The set $X'=X\setminus\{a,b\}$ is not empty by the third step. It satisfies the hypotheses of [[top.characterisations.line]]: it has no ends by the third step, and a nonempty subset with an upper bound in $X'$ has a least upper bound, which is in $X'$. So there is an order-preserving bijection from $X'$ to $\mathbb R$, and hence one to $(0,1)$. With $a\mapsto0$ and $b\mapsto1$ we get an order-preserving bijection $f:X\to[0,1]$. For $p\in X$ and $t=f(p)$ the inverse images of $[0,t)$ and $(t,1]$ are $A_p$ and $B_p$. They are open, so $f$ is continuous. As $X$ is compact, $f$ is a homeomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.characterisations.interval
+requires:
+- atom: top.characterisations.interval
+  capability: read
+  reason: Know the hypothesis about cut points.
+- atom: top.characterisations.non-cut
+  capability: apply
+  reason: Find an endpoint on each side of every cut.
+- atom: top.characterisations.line
+  capability: apply
+  reason: Recognise the order of the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $p\in X$ there are disjoint open sets $A_p$ and $B_p$ with $X\setminus\{p\}=A_p\cup B_p$, such
+    that $A_p\cup\{p\}$ and $B_p\cup\{p\}$ are connected, $a\in A_p$ for $p\ne a$, and $b\in B_p$ for $p\ne b$.
+  title: Every cut has two connected sides
+- id: s2
+  output: The definition $p<q$ if $p\in A_q$ makes $X$ a totally ordered set with the smallest element $a$ and the
+    largest element $b$, and $B_p$ is the set of all $q$ with $p<q$.
+  title: An order
+  after:
+  - s1
+- id: s3
+  output: If $p<q$, then $B_p\cap A_q$, the set of the points between $p$ and $q$, contains an element of every
+    dense subset of $X$.
+  title: The order is dense and has a countable dense part
+  after:
+  - s2
+- id: s4
+  output: Every nonempty subset $S\subseteq X$ has a least upper bound.
+  title: The order is complete
+  after:
+  - s2
+- id: s5
+  output: $X$ is homeomorphic to $[0,1]$.
+  title: The homeomorphism
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $X$ is connected.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $X$ is compact and metrizable.
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: Exactly two points are not cut points.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Recognition/Interval.lean
+  declaration: Arche.Lessons.Recognition.Interval.interval
+  scope: 'Every continuum in which the set of points that are not cut points has exactly two elements is homeomorphic
+    to the subspace [0,1] of ℝ; also the remarks that a continuum with more than one point has at least two such
+    points and that [0,1] has exactly two. The proof follows the five steps: the two connected sides of each cut
+    from the non-cut theorem of this folder, the total order p < q if p is on the first side of q, an element of
+    every dense set between two points, least upper bounds from connectedness, and the theorem of this folder on
+    the order of the line, applied to the space without its two ends. Cut points are as in NonCut.lean.'

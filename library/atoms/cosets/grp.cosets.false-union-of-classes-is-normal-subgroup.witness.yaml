@@ -13,3 +13,13 @@ source:
 refutes: grp.cosets.false-union-of-classes-is-normal-subgroup
 references:
 - grp.cosets.eg-classes-of-dn
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Modulo 4 the set {0, 1} is not closed, since 1 + 1 = 2.
+- atom: grp.zoo.dn
+  capability: read
+  reason: For n = 6 the classes of the twelve elements give the non-abelian witness.
+- atom: grp.cosets.eg-classes-of-dn
+  capability: apply
+  reason: Gives the rules for conjugating a reflection in D_n.

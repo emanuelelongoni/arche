@@ -1,0 +1,32 @@
+id: grp.modular-representations.relative
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Higman's criterion
+gist: Whether a module comes from a subgroup is decided by one equation for the trace of an endomorphism.
+body: |-
+  (D. Higman) Let $k$ be a commutative ring, $G$ a finite group, $H$ a subgroup, and $M$ a $k[G]$-module. For a $k[H]$-linear map $\theta:M\to M$ let
+  $$\operatorname{Tr}(\theta)=\sum_{i}g_i\,\theta\,g_i^{-1},$$
+  where $g_1,\ldots,g_n$ represent the cosets $gH$. This map does not depend on the choice of the $g_i$, and it is $k[G]$-linear. The following are equivalent.
+
+  (1) There is a $k[H]$-linear map $\theta:M\to M$ with $\operatorname{Tr}(\theta)=1$.
+
+  (2) If $\pi:X\to M$ is a surjective $k[G]$-linear map and there is a $k[H]$-linear map $\sigma$ with $\pi\sigma=1$, then there is a $k[G]$-linear map $\sigma'$ with $\pi\sigma'=1$.
+
+  (3) $M$ is isomorphic to a direct summand of $k[G]\otimes_{k[H]}M$.
+
+  (4) There is a $k[H]$-module $N$ such that $M$ is isomorphic to a direct summand of $k[G]\otimes_{k[H]}N$.
+
+  Then $M$ is called *relatively $H$-projective*. If the index $[G:H]$ is invertible in $k$, every $k[G]$-module is relatively $H$-projective. If $k$ is a field of characteristic $p$, this holds for every Sylow $p$-subgroup $H$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.maschke.proof
+  capability: read
+  reason: Know how a projection is averaged over a group.
+relations:
+- relation: generalises
+  target: ring.noncomm.maschke
+  reason: For the trivial subgroup and an invertible order it gives Maschke's theorem.

@@ -1,0 +1,88 @@
+id: nt.thue.nonvanishing.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: The Wronskian has no room for another zero
+gist: The Wronskian of the two parts already has so many zeros at the algebraic number and its conjugates that only
+  few are left for a rational number.
+body: |-
+  *The idea*
+
+  If $P_j(r_1,r_2)=0$ for many $j$, then the vector $(1,r_2)$ annihilates many derivatives of the pair $(A,B)$ at $r_1$. So the Wronskian of $A$ and $B$ vanishes at $r_1$ to a high order. But its degree is too small for this.
+
+  *The argument*
+
+  *Step 1.* The polynomials $A$ and $B$ are linearly independent over $\mathbb Q$. The polynomial $P(X,\alpha)=A+\alpha B$ has a zero of order at least $k$ at $\alpha$, since $P_j(\alpha,\alpha)=0$ for $j<k$. Suppose that $A$ and $B$ are dependent. Then $A=uG$ and $B=wG$ with a rational polynomial $G\ne0$ and rational numbers $u,w$, not both $0$, where $G$ is $A$ or $B$. So $A+\alpha B=(u+\alpha w)G$, and $u+\alpha w\ne0$, because $\alpha$ is irrational. So $G$ has a zero of order at least $k$ at $\alpha$. As $f$ is irreducible, it is the minimal polynomial of $\alpha$, and it has only simple zeros. So $f^k$ divides $G$, and $dk\le\deg G\le\frac12(1+\delta)dk<dk$. This is a contradiction.
+
+  *Step 2.* The Wronskian $W=AB'-A'B$ is not $0$, and its order of vanishing $\ell$ at $r_1$ is at most $\delta dk+d$. By [[nt.thue.wronskian]] $W\ne0$. Let $L=A+\alpha B$. Then $W=LB'-L'B$. As $L$ has a zero of order at least $k$ at $\alpha$, $W$ has a zero of order at least $k-1$ there. So $f^{k-1}$ divides $W$ in $\mathbb Q[X]$. The polynomial $f$ has no rational zero. So $(X-r_1)^\ell$ and $f^{k-1}$ have no common factor, and their product divides $W$. So $\ell+d(k-1)\le\deg W\le(1+\delta)dk$.
+
+  *Step 3.* There is $j\le\ell+1$ with $P_j(r_1,r_2)\ne0$. The derivative $W^{(\ell)}$ is a sum of integral multiples of the polynomials $A^{(i)}B^{(i')}-A^{(i')}B^{(i)}$ with $i+i'=\ell+1$. Suppose that $P_j(r_1,r_2)=0$ for all $j\le\ell+1$. Then $A^{(i)}(r_1)+r_2B^{(i)}(r_1)=0$ for all $i\le\ell+1$. So
+  $$A^{(i)}(r_1)B^{(i')}(r_1)-A^{(i')}(r_1)B^{(i)}(r_1)=-r_2B^{(i)}(r_1)B^{(i')}(r_1)+r_2B^{(i')}(r_1)B^{(i)}(r_1)=0.$$
+  So $W^{(\ell)}(r_1)=0$, which contradicts the definition of $\ell$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.nonvanishing
+requires:
+- atom: nt.thue.nonvanishing
+  capability: read
+  reason: Know the claim.
+- atom: nt.thue.wronskian
+  capability: apply
+  reason: Conclude from independence that the Wronskian is not zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials $A$ and $B$ are linearly independent over $\mathbb Q$.
+  title: The two parts are independent
+- id: s2
+  output: The Wronskian $W=AB'-A'B$ is not $0$, and its order of vanishing $\ell$ at $r_1$ is at most $\delta dk+d$.
+  title: Zeros of the Wronskian
+  after:
+  - s1
+- id: s3
+  output: There is $j\le\ell+1$ with $P_j(r_1,r_2)\ne0$.
+  title: The derivative
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is irreducible of degree $d\ge2$, so $\alpha$ is irrational and $f$ has no rational zero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ and $B$ have degrees at most $\frac12(1+\delta)dk$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P_j(\alpha,\alpha)=0$ for $0\le j<k$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $P\ne0$.
+  used_in:
+  - s1
+- hypothesis: $\delta<1$.
+  used_in:
+  - s1
+- hypothesis: $r_1$ is rational.
+  used_in:
+  - s2
+- hypothesis: $\delta>0$.
+  used_in: []
+  note: The argument does not use this condition. It is needed for the existence of the auxiliary polynomial.
+- hypothesis: $f$ has the leading coefficient $1$.
+  used_in: []
+  note: It is enough that $f$ is irreducible over $\mathbb Q$.
+lean:
+  path: lean/Arche/Lessons/Thue/Nonvanishing.lean
+  declaration: Arche.Lessons.Thue.Nonvanishing.nonvanishing
+  scope: 'The full statement, with P given by the rational polynomials A and B and P_j by Hasse derivatives. The
+    three steps are those of the prose: independence of A and B because f^k would divide G, the bound for the order
+    of the Wronskian at r_1 because (X-r_1)^l f^(k-1) divides it, and the derivatives of the Wronskian as sums of
+    the antisymmetric products. Independence gives a nonzero Wronskian by the family''s own theorem in Wronskian.lean.
+    The assumption δ > 0 is stated but not needed.'

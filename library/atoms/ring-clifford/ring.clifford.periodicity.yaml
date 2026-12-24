@@ -1,0 +1,29 @@
+id: ring.clifford.periodicity
+kind: statement
+cluster: ring-clifford
+status: draft
+title: Period eight and period two
+gist: Two more generators exchange the two real series, and after eight generators the same algebras return as matrices.
+body: |-
+  For a real algebra $A$ and $m\ge1$ let $M_m(A)$ be the algebra of the $m\times m$ matrices with entries in $A$. All tensor products are over $\mathbb R$ and have the usual product. For every $n\ge0$ there are isomorphisms of real algebras
+
+  (a) $C_{n+2}\cong C_n'\otimes\mathbb H$ and $C_{n+2}'\cong C_n\otimes M_2(\mathbb R)$,
+
+  (b) $C_{n+4}\cong C_n\otimes M_2(\mathbb H)$,
+
+  (c) $C_{n+8}\cong M_{16}(C_n)$,
+
+  and an isomorphism of complex algebras
+
+  (d) $C_{n+2}\otimes\mathbb C\cong M_2(C_n\otimes\mathbb C)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.algebra
+  capability: read
+  reason: Know the algebras $C_n$ and $C_n'$.
+- atom: geo.quaternions.algebra
+  capability: read
+  reason: Know the quaternions.

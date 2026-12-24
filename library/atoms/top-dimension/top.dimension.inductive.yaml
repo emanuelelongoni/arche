@@ -1,0 +1,33 @@
+id: top.dimension.inductive
+kind: statement
+cluster: top-dimension
+status: draft
+title: All definitions of dimension agree
+gist: For separable metric spaces dimension can be measured by coverings, by boundaries, or by a division in parts
+  of dimension zero.
+body: |-
+  Let $X$ be a separable metric space and $n\ge0$. The following are equivalent.
+
+  (a) $\dim X\le n$.
+
+  (b) $X$ is homeomorphic to a subset of $N_n$, the set of all points of $\mathbb R^{2n+1}$ with at most $n$ rational coordinates.
+
+  (c) $X$ is a union of $n+1$ subsets $Z_0,\ldots,Z_n$ with $\dim Z_i\le0$.
+
+  (d) $\operatorname{ind}X\le n$.
+
+  So $\dim X=\operatorname{ind}X$ for every separable metric space.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know the definition by open coverings.
+- atom: top.dimension.small-inductive
+  capability: read
+  reason: Know the inductive dimension.
+- atom: top.dimension.embedding
+  capability: read
+  reason: Know the space $N_n$.

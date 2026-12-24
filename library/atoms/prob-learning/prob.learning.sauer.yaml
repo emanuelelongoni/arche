@@ -1,0 +1,21 @@
+id: prob.learning.sauer
+kind: statement
+cluster: prob-learning
+status: draft
+title: The lemma of Sauer and Shelah
+gist: A family of sets that is larger than a certain sum of binomial coefficients shatters a set of the corresponding
+  size.
+body: |-
+  Let $S$ be a finite set with $n$ elements, let $\mathcal F$ be a family of subsets of $S$, and let $d\ge0$ be an integer. If
+  $$|\mathcal F|>\sum_{i=0}^d\binom ni,$$
+  then $\mathcal F$ shatters a subset of $S$ with $d+1$ elements.
+
+  The number cannot be made smaller for $d<n$. The family of all subsets with at most $d$ elements has exactly $\sum_{i\le d}\binom ni$ members. It does not shatter any set $T$ with $d+1$ elements, because $T$ is not contained in a member.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know what it means to shatter a set.

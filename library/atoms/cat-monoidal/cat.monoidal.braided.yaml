@@ -1,0 +1,30 @@
+id: cat.monoidal.braided
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: Braidings and the Yang–Baxter equation
+gist: If factors can be exchanged in a natural way, the exchange of three factors gives the relation between braids.
+body: |-
+  A *braiding* on a monoidal category is a family of isomorphisms $c_{X,Y}:X\otimes Y\to Y\otimes X$, natural in $X$ and $Y$, such that for all objects, with brackets left out,
+  $$c_{X\otimes Y,Z}=(c_{X,Z}\otimes1_Y)\circ(1_X\otimes c_{Y,Z}),\qquad c_{X,Y\otimes Z}=(1_Y\otimes c_{X,Z})\circ(c_{X,Y}\otimes1_Z).$$
+  These are the *hexagon equations*. The braiding is called *symmetric*, and the category a *symmetric monoidal category*, if $c_{Y,X}\circ c_{X,Y}=1_{X\otimes Y}$ for all $X,Y$.
+
+  (a) For all objects $X,Y,Z$ the two ways to reverse the order of three factors agree:
+  $$(c_{Y,Z}\otimes1_X)(1_Y\otimes c_{X,Z})(c_{X,Y}\otimes1_Z)=(1_Z\otimes c_{X,Y})(c_{X,Z}\otimes1_Y)(1_X\otimes c_{Y,Z}).$$
+
+  (b) Let $X$ be an object and $n\ge2$. The arrows $\sigma_i=1_{X^{\otimes(i-1)}}\otimes c_{X,X}\otimes1_{X^{\otimes(n-i-1)}}$ of $X^{\otimes n}$ to itself, $1\le i\le n-1$, satisfy
+  $$\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1},\qquad\sigma_i\sigma_j=\sigma_j\sigma_i\quad\text{for }|i-j|\ge2.$$
+
+  These are the relations of Artin's braid group with $n$ strings. So this group acts on $X^{\otimes n}$. If the braiding is symmetric, then $\sigma_i^2=1$, and the symmetric group acts.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.coherence
+  capability: read
+  reason: Know why brackets and units can be left out.
+relations:
+- relation: same-idea-as
+  target: grp.reflections.matsumoto
+  reason: The braid moves for three letters have the same form.

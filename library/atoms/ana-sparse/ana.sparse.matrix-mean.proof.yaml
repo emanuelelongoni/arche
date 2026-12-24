@@ -1,0 +1,110 @@
+id: ana.sparse.matrix-mean.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: The rows of a Gaussian matrix are not close to dependence
+gist: The error contains the inverse square of a distance, and the mean of this number is an elementary integral.
+body: |-
+  *The idea*
+
+  Turn the coordinates such that the main directions of $A$ are the first ones. Then $\Omega$ splits into two independent Gaussian matrices. One of them has to be inverted, and the inverse is large only if one row is close to the span of the other rows. But there are $q$ columns to spare, so this is rare.
+
+  *The argument*
+
+  Let $\ell=k+q$. Let $v_1,\ldots,v_n$ be the basis of $\mathbb R^n$ in a singular value decomposition of $A$, let $V$ have the columns $v_1,\ldots,v_k$, and let $W$ have the columns $v_{k+1},\ldots,v_n$. Put $\Omega_1=V^{\mathsf T}\Omega$ and $\Omega_2=W^{\mathsf T}\Omega$.
+
+  *Step 1.* The entries of $\Omega_1$ and $\Omega_2$ together are $n\ell$ independent standard Gaussian variables. A column of $\Omega$ has the density $(2\pi)^{-n/2}e^{-|x|^2/2}$, which depends only on $|x|$. The coordinates in another orthonormal basis have the same density. The columns are independent.
+
+  *Step 2.* With probability $1$ the $k$ rows $g_1,\ldots,g_k$ of $\Omega_1$ are independent vectors in $\mathbb R^\ell$. Fix $g_1,\ldots,g_{i-1}$. Their span is a subspace of dimension less than $k\le\ell$, so it has volume $0$, and $g_i$ lies in it with probability $0$. By [[ana.measure.fubini]] this holds without fixing the other rows. There are finitely many $i$.
+
+  *Step 3.* If $g_1,\ldots,g_k$ are independent, there is an $\ell$ by $k$ matrix $R$ with $\Omega_1R=I$ and $\|R\|_F^2=\sum_i\frac1{D_i^2}$, where $D_i>0$ is the distance of $g_i$ from the span $H_i$ of the other rows. Let $d_i$ be the part of $g_i$ perpendicular to $H_i$. So $|d_i|=D_i$, $\langle g_j,d_i\rangle=0$ for $j\ne i$ and $\langle g_i,d_i\rangle=D_i^2$. Let $R$ have the columns $\frac{d_i}{D_i^2}$, whose lengths are $\frac1{D_i}$.
+
+  *Step 4.* If $Q$ is the sum of the squares of $d\ge3$ independent standard Gaussian variables, then $E\bigl(\frac1Q\bigr)=\frac1{d-2}$. By [[prob.concentration.chi-square.proof]] $E(e^{-tZ^2})=(1+2t)^{-1/2}$ for each of the variables $Z$ and $t\ge0$, and so $E(e^{-tQ})=(1+2t)^{-d/2}$. Since $\frac1Q=\int_0^\infty e^{-tQ}\,dt$,
+  $$E\Bigl(\frac1Q\Bigr)=\int_0^\infty(1+2t)^{-d/2}dt=\frac1{d-2}.$$
+
+  *Step 5.* For the matrix $R$ of Step 3 we have $E(\|R\|_F^2)=\frac k{q-1}$. Fix all rows except $g_i$, such that they are independent. Then $H_i$ has the dimension $k-1$. Choose an orthonormal basis of $\mathbb R^\ell$ whose last $\ell-k+1=q+1$ vectors are perpendicular to $H_i$. In this basis the coordinates of $g_i$ are independent and standard Gaussian, and $D_i^2$ is the sum of the squares of the last $q+1$ of them. By Step 4 the mean of $\frac1{D_i^2}$ is $\frac1{q-1}$. It does not depend on the fixed rows. Add over $i$.
+
+  *Step 6.* The bound holds. Let $B=A-AVV^{\mathsf T}$. As $VV^{\mathsf T}+WW^{\mathsf T}=I$ and $BV=0$, we have $B\Omega R=BW\Omega_2R$ and $\|BW\|_F=\|B\|_F$. By [[ana.sparse.matrix]], with probability $1$,
+  $$\|A-PA\|_F^2\le\|B\|_F^2+\|BW\Omega_2R\|_F^2,\qquad\|B\|_F^2=\sum_{i>k}\sigma_i^2.$$
+  Fix $\Omega_1$, and so $R$. With $C=BW$ each entry $\sum_{a,b}c_{ia}\omega_{ab}r_{bj}$ of $C\Omega_2R$ is a sum of independent variables with mean $0$, and the mean of its square is $\sum_{a,b}c_{ia}^2r_{bj}^2$. Add over $i$ and $j$: the mean of $\|C\Omega_2R\|_F^2$ is $\|C\|_F^2\|R\|_F^2$. Now take the mean over $\Omega_1$ and use Step 5. $\blacksquare$
+
+  *Remarks*
+
+  The number $\|A-PA\|_F^2$ is a measurable function of $\Omega$. With $Y=A\Omega$, the matrix $P$ is the limit of $Y(Y^{\mathsf T}Y+\varepsilon I)^{-1}Y^{\mathsf T}$ for $\varepsilon\to0$, $\varepsilon>0$, because in an orthonormal basis of eigenvectors of $YY^{\mathsf T}$ this matrix is diagonal with the entries $\frac\lambda{\lambda+\varepsilon}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.matrix-mean
+requires:
+- atom: ana.sparse.matrix
+  capability: apply
+  reason: Bound the error for each value of the random matrix.
+- atom: prob.concentration.chi-square.proof
+  capability: apply
+  reason: Use the exponential mean of the square of a Gaussian variable.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Take the mean over some of the entries first, while the others are fixed.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Split a row into its part in a subspace and the perpendicular part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The entries of $\Omega_1$ and $\Omega_2$ together are $n\ell$ independent standard Gaussian variables.
+  title: Rotations
+- id: s2
+  output: With probability $1$ the $k$ rows $g_1,\ldots,g_k$ of $\Omega_1$ are independent vectors in $\mathbb R^\ell$.
+  title: The rows are independent
+  after:
+  - s1
+- id: s3
+  output: If $g_1,\ldots,g_k$ are independent, there is an $\ell$ by $k$ matrix $R$ with $\Omega_1R=I$ and $\|R\|_F^2=\sum_i\frac1{D_i^2}$,
+    where $D_i>0$ is the distance of $g_i$ from the span $H_i$ of the other rows.
+  title: The size of the right inverse
+  after:
+  - s2
+- id: s4
+  output: If $Q$ is the sum of the squares of $d\ge3$ independent standard Gaussian variables, then $E\bigl(\frac1Q\bigr)=\frac1{d-2}$.
+  title: The mean of an inverse square
+- id: s5
+  output: For the matrix $R$ of Step 3 we have $E(\|R\|_F^2)=\frac k{q-1}$.
+  title: The mean of the size
+  after:
+  - s3
+  - s4
+- id: s6
+  output: The bound holds.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+  - s5
+hypotheses:
+- hypothesis: The entries of $\Omega$ are independent and standard Gaussian.
+  used_in:
+  - s1
+  - s2
+  - s5
+  - s6
+- hypothesis: $q\ge2$.
+  used_in:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Sparse/RangeFinderMean.lean
+  declaration: Arche.Lessons.Sparse.RangeFinderMean.mean_error
+  scope: 'For every singular value decomposition and Ω distributed by the product of standard Gaussian laws, the
+    error is integrable and its mean satisfies the bound. All six steps and the remark on measurability are formalised,
+    in RangeFinderMeasurable (the limit of Y(YᵀY+εI)⁻¹Yᵀ), RangeFinderRows (Step 2), RangeFinderInverse (Steps 3
+    to 5, with the mean of 1/Q from the integral of exp(-tQ)) and RangeFinderMean (Steps 1 and 6). Differences:
+    the rotation invariance of the Gaussian law of one column is Mathlib''s lemma on the standard Gaussian measure
+    instead of the density argument, and a proper subspace has probability 0 because one coordinate in an adapted
+    orthonormal basis vanishes, instead of having volume 0. The factor 2 for q = k+1 is included.'

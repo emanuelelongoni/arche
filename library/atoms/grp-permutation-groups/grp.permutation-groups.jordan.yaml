@@ -1,0 +1,30 @@
+id: grp.permutation-groups.jordan
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Primitive groups with a very short cycle
+gist: A primitive group that contains a transposition or a 3-cycle contains all even permutations.
+body: |-
+  (Jordan) Let $X$ be a set with at least two points, and let $G$ be a group of permutations of $X$ that is primitive on $X$.
+
+  (a) If $G$ contains a transposition, then $G$ contains all transpositions of $X$. If $X$ is finite, then $G=\operatorname{Sym}(X)$.
+
+  (b) If $G$ contains a $3$-cycle, then $G$ contains all $3$-cycles of $X$. If $X$ is finite, then $\operatorname{Alt}(X)\le G$, so $G$ is $\operatorname{Alt}(X)$ or $\operatorname{Sym}(X)$.
+
+  The set $X$ may be infinite in the first sentences of (a) and (b).
+
+  A transitive group of prime degree is primitive, because the parts of an invariant partition have equal size. So (a) contains [[grp.permutations.prime-degree-with-a-transposition]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.prime-degree-with-a-transposition
+  capability: recognise
+  reason: Know the case of prime degree.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know primitive actions.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Know cycles and transpositions.

@@ -1,0 +1,70 @@
+id: top.hyperbolic-dynamics.splitting.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Factor the characteristic polynomial and change the norm
+gist: The two groups of eigenvalues belong to coprime factors, and a weighted sum of finitely many norms makes the
+  contraction visible in one step.
+body: |-
+  *The idea*
+
+  If the powers of a matrix tend to $0$, some power halves all vectors. By adding up the norms of the first few images one obtains a norm that becomes smaller in every single step.
+
+  *The argument*
+
+  *Step 1.* There are subspaces $V,V'$ with $E=V\oplus V'$ that are mapped onto themselves by $A$, such that all eigenvalues of $A$ on $V$ have an absolute value less than $1$ and those on $V'$ one greater than $1$. The characteristic polynomial of $A$ is a product $pq$, where $p$ contains the zeros with $|\mu|<1$ and $q$ those with $|\mu|>1$. Both are real, because the zeros occur in conjugate pairs. They have no common zero, so $ap+bq=1$ with real polynomials $a,b$. Let $V=\ker p(A)$ and $V'=\ker q(A)$. As $p(A)q(A)=0$, each $x$ is the sum of $b(A)q(A)x\in V$ and $a(A)p(A)x\in V'$, and $V\cap V'=\{0\}$. An eigenvalue of $A$ on $V$ is a zero of $p$, and one on $V'$ is a zero of $q$. As $A$ is invertible and commutes with $p(A)$ and $q(A)$, both spaces are mapped onto themselves.
+
+  *Step 2.* If $B$ is a linear map of a space $V$ of finite dimension and all entries of $B^k$ tend to $0$, there are a norm $|\cdot|'$ on $V$ and $\lambda<1$ with $|Bx|'\le\lambda|x|'$. Take any norm on $V$. There is $N\ge1$ with $|B^Nx|\le\frac12|x|$ for all $x$. Let $\lambda=2^{-1/N}$ and
+  $$|x|'=\sum_{k=0}^{N-1}\lambda^{-k}|B^kx|.$$
+  As $\lambda^{-N}=2$, we get
+  $$|Bx|'=\lambda\sum_{k=1}^{N}\lambda^{-k}|B^kx|\le\lambda\Bigl(\sum_{k=1}^{N-1}\lambda^{-k}|B^kx|+|x|\Bigr)=\lambda|x|'.$$
+
+  *Step 3.* The theorem holds. By [[lin.positive.powers-vanish]] the powers of $A$ on $V$ and those of $A^{-1}$ on $V'$ tend to $0$. Use the second step for both, with the larger one of the two numbers $\lambda$, and define $|x|=\max(|x_V|',|x_{V'}|')$. It remains to see that $V=E^s$ and $V'=E^u$. If $x=y+y'$ with $y\in V$ and $y'\in V'$, then $|A^ky|\le\lambda^k|y|$ and $|A^ky'|\ge\lambda^{-k}|y'|$. So $A^kx\to0$ exactly if $y'=0$. The proof for $E^u$ is the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.splitting
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know the claims.
+- atom: lin.positive.powers-vanish
+  capability: apply
+  reason: Conclude from the eigenvalues that the powers tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are subspaces $V,V'$ with $E=V\oplus V'$ that are mapped onto themselves by $A$, such that all eigenvalues
+    of $A$ on $V$ have an absolute value less than $1$ and those on $V'$ one greater than $1$.
+  title: Two subspaces
+- id: s2
+  output: If $B$ is a linear map of a space $V$ of finite dimension and all entries of $B^k$ tend to $0$, there
+    are a norm $|\cdot|'$ on $V$ and $\lambda<1$ with $|Bx|'\le\lambda|x|'$.
+  title: A norm for a contraction
+- id: s3
+  output: The theorem holds.
+  title: The adapted norm
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $A$ has no eigenvalue of absolute value $1$.
+  used_in:
+  - s1
+- hypothesis: $A$ is invertible.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Splitting.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Splitting.splitting_matrix
+  scope: 'The full statement for an invertible real matrix without a complex eigenvalue of modulus 1, with the stable
+    and the unstable space defined by the powers of the matrix; Splitting.splitting is the same for a linear map
+    of any finite-dimensional real normed space. The three steps are those of the prose: a real factorisation pq
+    of the characteristic polynomial with kernels of p(A) and q(A), the weighted sum of N norms with factor 2^(-1/N),
+    and the maximum of the two norms. The vanishing of the powers is taken from the family''s certificate for lin.positive.powers-vanish.'

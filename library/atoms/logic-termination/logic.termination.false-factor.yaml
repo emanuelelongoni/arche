@@ -1,0 +1,17 @@
+id: logic.termination.false-factor
+kind: refuted-claim
+cluster: logic-termination
+status: draft
+title: Words inside words without gaps
+gist: Perhaps among infinitely many words over a finite alphabet one always occurs as a connected piece of a later
+  one.
+body: 'Let $\Sigma$ be a finite alphabet, and write $u\preceq v$ if $v=puq$ for some words $p,q$. Then this is a
+  well-quasi-order: in every infinite sequence $w_1,w_2,\ldots$ of words there are $i<j$ with $w_i\preceq w_j$.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.higman
+  capability: read
+  reason: Know that this holds if letters may be left out anywhere.

@@ -1,0 +1,34 @@
+id: prob.deviations.false-gauss.witness
+kind: witness
+cluster: prob-deviations
+status: draft
+title: Only heads
+gist: The chance that a fair coin always shows heads is known exactly, and the normal law gives a wrong exponent.
+body: |-
+  Let $P(X_i=1)=P(X_i=0)=\frac12$ and $a=1$. Then $m=\frac12$ and $s^2=\frac14$, so the claimed rate is $\frac{(1/2)^2}{2/4}=\frac12$. But $M_n\ge1$ means that all $X_i$ are $1$, so $P(M_n\ge1)=2^{-n}$, and the limit is $-\ln2\approx-0.693$.
+
+  For $a>1$ the difference is even greater: the probability is $0$, and the claimed limit is a finite number.
+
+  *What is true*
+
+  The central limit theorem describes deviations of the size $\frac1{\sqrt n}$ from the mean, and by itself it says nothing about the relative error for probabilities of the size $e^{-cn}$. For observations that are normally distributed the claimed rate is right, but in general it is not. For the coin and $\frac12<a\le1$ the true rate is $D(a)\ge2(a-\frac12)^2$ by [[prob.deviations.coin]], and the right side is the rate of the normal law. For $a>1$ the probability is $0$, and the rate is $\infty$. The two rates have the same second derivative at $\frac12$, so they agree up to terms of higher order for $a\to\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.deviations.false-gauss
+requires:
+- atom: prob.deviations.coin
+  capability: explain
+  reason: Compare the true rate with the square.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/FalseGauss.lean
+  declaration: Arche.Lessons.LargeDeviations.FalseGauss.falseGauss
+  scope: 'The negation of the claim, with independent tosses of a fair coin that are shown to exist: mean 1/2, variance
+    1/4, claimed rate 1/2, the exact probability 2⁻ⁿ, the limit −ln 2 with its numerical value, and probability
+    0 for a > 1. From the paragraph on what is true: the rate D(a) ≥ 2(a − 1/2)², the common second derivative 4
+    at 1/2, and a difference of at most 11(a − 1/2)⁴ for |a − 1/2| ≤ 1/4. The remarks on the range and the error
+    of the central limit theorem are not formalised.'

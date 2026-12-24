@@ -1,0 +1,17 @@
+id: prob.central-limit.false-variance
+kind: refuted-claim
+cluster: prob-central-limit
+status: draft
+title: The square root without a variance
+gist: Perhaps a sum of independent equal variables with mean zero, divided by the square root of their number, always
+  has a limit law.
+body: Let $X_1,X_2,\ldots$ be independent random variables with the same distribution, $E(|X_1|)<\infty$ and $E(X_1)=0$.
+  Then $\frac{X_1+\cdots+X_n}{\sqrt n}$ converges in distribution to some random variable for $n\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know that a finite variance is assumed there.

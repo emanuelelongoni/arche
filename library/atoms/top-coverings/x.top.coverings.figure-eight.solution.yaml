@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The coverings correspond to the pairs $(\sigma,\tau)$ of permutations of $\{1,2,3\}$ that generate a transitive group, up to renaming the three numbers. By [[top.coverings.graph-free]] $\pi_1(X)$ is free on two generators. By [[top.coverings.classification]] coverings correspond to subgroups of index $3$ up to conjugation, so to transitive actions on three points up to isomorphism. An action of a free group is given by any two permutations.
+  *Step 1.* The coverings correspond to the pairs $(\sigma,\tau)$ of permutations of $\{1,2,3\}$ that generate a transitive group, up to renaming the three numbers. By [[top.coverings.graph-free]] $\pi_1(X)$ is free on two generators. The space $X$ is path connected, and every point has arbitrarily small contractible neighbourhoods. So by [[top.coverings.classification]] coverings correspond to subgroups of index $3$ up to conjugation, so to transitive actions on three points up to isomorphism. An action of a free group is given by any two permutations.
 
   *Step 2.* There are $7$ classes. A transitive group of permutations of three points is the group $A_3$ of the rotations or $S_3$. There are $3^2-1=8$ pairs that generate $A_3$. Renaming by a rotation does not change such a pair, since $A_3$ is commutative, and renaming by a transposition replaces both by their inverses. So each class has $2$ members, and there are $4$ classes. The pairs in $S_3$ that do not generate a transitive group are the pairs in one of the three groups of order two, and there are $1+3\cdot3=10$ of them. So $36-10-8=18$ pairs generate $S_3$. No renaming except the identity commutes with all of $S_3$, so each class has $6$ members, and there are $3$ classes. By [[top.coverings.deck]] a covering is normal if the deck transformations are transitive on the fibre. They are the renamings that commute with $\sigma$ and $\tau$. For $A_3$ these are the three rotations, and for $S_3$ only the identity. So $4$ coverings are normal. $\blacksquare$
 source:
@@ -20,6 +20,9 @@ source:
 references: []
 solves: x.top.coverings.figure-eight
 requires:
+- atom: top.coverings.graph-free
+  capability: apply
+  reason: Know that the fundamental group is free on the two loops.
 - atom: top.coverings.classification
   capability: apply
   reason: Translate coverings into subgroups up to conjugation.
@@ -44,3 +47,15 @@ steps:
   title: Count
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Coverings/FigureEight.lean
+  declaration: Arche.Lessons.Coverings.FigureEight.answer
+  scope: X is the quotient of two unit intervals with all four ends identified. There are seven path connected coverings
+    of X with three sheets, pairwise not isomorphic over X, such that every path connected covering with three sheets
+    is isomorphic to one of them, and exactly four are normal (deck transformations transitive on every fibre).
+    The seven total spaces lie in Type, and the covering to be recognised may lie in any universe. FigureEightSpace.lean
+    proves that the fundamental group is free on the two edges, by the action of the free group on the unfolded
+    tree, and that X meets the hypotheses of the classification. Coverings then become transitive pairs of permutations
+    up to renaming by the classification up to conjugacy, and deck transformations become the renamings that commute
+    with the pair. The count (10, 8 and 18 pairs, classes of 2 and 6 members) is a kernel computation on the 36
+    pairs, in place of the prose's short group theoretic argument for the class sizes.

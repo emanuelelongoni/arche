@@ -1,0 +1,31 @@
+id: ana.control.system
+kind: definition
+cluster: ana-control
+status: draft
+title: Linear systems with a control
+gist: A linear differential equation with an input that one may choose, and what it means to steer it.
+body: |-
+  Let $A$ be a real $n\times n$ matrix and $B$ a real $n\times m$ matrix, with $n,m\ge1$. We consider
+  $$x'(t)=Ax(t)+Bu(t).$$
+  The function $x$ with values in $\mathbb R^n$ is the *state*, and the function $u$ with values in $\mathbb R^m$ is the *control*. On an interval $[0,T]$ a control is a measurable function $u$ with $\int_0^T|u(t)|^2dt<\infty$. The state that belongs to $u$ and the starting point $x_0$ is
+  $$x(t)=e^{tA}x_0+\int_0^te^{(t-s)A}Bu(s)\,ds.$$
+  This is a continuous function with $x(0)=x_0$ and
+  $$x(t)=x_0+\int_0^t\bigl(Ax(s)+Bu(s)\bigr)ds\qquad\text{for }0\le t\le T,$$
+  and it is the only one. If $u$ is continuous, $x$ is differentiable, and the equation holds at every $t$. In general it holds for almost all $t$.
+
+  For continuous $u$ this is [[ana.ode.variation]]. In general $Bu$ is integrable on $[0,T]$. So the components of $y(t)=x_0+\int_0^te^{-sA}Bu(s)\,ds$ are absolutely continuous, and so are those of $x(t)=e^{tA}y(t)$. By [[ana.lebesgue.absolutely-continuous]] and the product rule $x'=Ax+Bu$ almost everywhere, and $x$ is the integral of its derivative. The difference $z$ of two continuous solutions of the integral equation satisfies $z(t)=\int_0^tAz(s)\,ds$. So $z'=Az$ and $z(0)=0$, the derivative of $e^{-tA}z(t)$ is $0$, and $z=0$.
+
+  The control $u$ *steers* $x_0$ to $x_1$ in the time $T$ if $x(T)=x_1$. The system, or the pair $(A,B)$, is *controllable in the time $T$* if for all $x_0,x_1\in\mathbb R^n$ there is a control that steers $x_0$ to $x_1$ in the time $T$.
+
+  A real or complex square matrix is called *stable* if all its complex eigenvalues have negative real parts. We write $M^T$ for the transposed matrix and $|x|$ for the Euclidean norm.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.variation
+  capability: read
+  reason: Know the formula for the solutions of a linear equation with a right side.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: read
+  reason: Know that an integral has almost everywhere the derivative one expects.

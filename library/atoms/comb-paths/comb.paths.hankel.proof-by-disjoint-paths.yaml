@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Take the points $(x,y)$ with integers $x$, $y\ge0$ as vertices and the edges $(x,y)\to(x+1,y\pm1)$, restricted to a finite part. Let $a_i=(-2i,0)$ and $b_j=(2j,0)$ for $0\le i,j<n$. The number of paths from $a_i$ to $b_j$ is $C_{i+j}$. By [[comb.tableaux.paths]] the determinant is the sum of the signs of all families of paths $p_i$ from $a_i$ to $b_{\sigma(i)}$ that are pairwise disjoint.
+  *Step 1.* For $0\le i,j<n$ let $a_i=(-2i,0)$ and $b_j=(2j,0)$ in the graph with the vertices $(x,y)$, for integers $x$ and $y\ge0$, and the edges $(x,y)\to(x+1,y\pm1)$, restricted to a finite part that contains all paths between these points; then $\det(C_{i+j})$ is the sum of the signs of all families of paths $p_i$ from $a_i$ to $b_{\sigma(i)}$ that are pairwise disjoint. The number of paths from $a_i$ to $b_j$ is $C_{i+j}$, so this is [[comb.tableaux.paths]] with all weights equal to $1$.
 
   *Step 2.* There is exactly one such family, and its permutation is the identity. The path $p_i$ has at $x=0$ an even height $2h_i$ with $h_i\le i$ and $h_i\le\sigma(i)$. The $h_i$ are different, since the paths are disjoint. From $h_i\le i$ for all $i$ it follows that $h_0=0$, $h_1=1$, and so on. So $h_i=i$, and $i\le\sigma(i)$ for all $i$, so $\sigma$ is the identity. A path from $a_i$ that has the height $2i$ at $x=0$ goes up only, and then down only. These paths are disjoint.
 
@@ -32,8 +32,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Take the points $(x,y)$ with integers $x$, $y\ge0$ as vertices and the edges $(x,y)\to(x+1,y\pm1)$, restricted
-    to a finite part.
+  output: For $0\le i,j<n$ let $a_i=(-2i,0)$ and $b_j=(2j,0)$ in the graph with the vertices $(x,y)$, for integers
+    $x$ and $y\ge0$, and the edges $(x,y)\to(x+1,y\pm1)$, restricted to a finite part that contains all paths between
+    these points; then $\det(C_{i+j})$ is the sum of the signs of all families of paths $p_i$ from $a_i$ to $b_{\sigma(i)}$
+    that are pairwise disjoint.
   title: The graph
 - id: s2
   output: There is exactly one such family, and its permutation is the identity.
@@ -45,3 +47,12 @@ steps:
   title: The second determinant
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LatticePaths/HankelPaths.lean
+  declaration: Arche.Lessons.LatticePaths.HankelPaths.hankel
+  scope: Both determinants are 1 for every n ≥ 1, with C_n = binom(2n,n)/(n+1). The graph of the prose is taken
+    on a finite square of points, the number of paths from a_i to b_j is C_{i+j+e} with e = 0 or 1 for the two determinants,
+    and the certified comb.tableaux.paths gives the signed sum over disjoint families. As in the prose, the heights
+    at the abscissa 0 are 2h_i+e with h_i ≤ i and h_i ≤ σ(i), so h_i = i and σ is the identity, and the only family
+    consists of nested mountains, which are shown to be disjoint. That C_n counts the Dyck paths is the cited fact
+    comb.count.catalan.

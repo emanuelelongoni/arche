@@ -1,0 +1,25 @@
+id: ring.clifford.hurwitz
+kind: statement
+cluster: ring-clifford
+status: draft
+title: The theorem of Hurwitz and Radon
+gist: A product of vectors that multiplies lengths and keeps the second dimension exists only up to a number that
+  grows very slowly.
+body: |-
+  Write an integer $n\ge1$ as $n=2^{4a+b}c$ with $a\ge0$, $0\le b\le3$ and an odd $c$, and let
+  $$\rho(n)=8a+2^b.$$
+  Let $r\ge1$. There is a bilinear map $f:\mathbb R^r\times\mathbb R^n\to\mathbb R^n$ with $|f(x,y)|=|x||y|$ for all $x,y$ if and only if $r\le\rho(n)$.
+
+  For odd $n$ we have $\rho(n)=1$. For $n=1,2,4,8,16,32$ the values are $1,2,4,8,9,10$. For $r=n$ the condition $n\le\rho(n)$ holds only for $n=1,2,4,8$. The theorem is about maps with values in a space of the same dimension $n$ as the second factor. It does not say which dimensions are possible for the values in general.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.composition
+  capability: read
+  reason: Know the case of equal dimensions.
+relations:
+- relation: generalises
+  target: geo.quaternions.composition
+  reason: The first factor may have a smaller dimension than the second.

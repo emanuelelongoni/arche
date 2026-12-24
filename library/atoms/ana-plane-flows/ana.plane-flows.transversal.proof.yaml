@@ -1,0 +1,113 @@
+id: ana.plane-flows.transversal.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: A closed curve from an arc and a segment
+gist: Between two crossings the solution and the segment form a closed curve, and the winding number around the
+  later points of the solution cannot change.
+body: |-
+  *The idea*
+
+  Consider the closed curve that follows the solution from $x(t_1)$ to $x(t_2)$ and then returns along $\Sigma$. After the time $t_2$ the solution is on one side of this curve. It cannot cross the first part, because solutions do not meet. It cannot cross the second part either, because there the field points to the wrong side.
+
+  *The argument*
+
+  We identify the plane with $\mathbb C$ and choose coordinates such that $\Sigma$ lies on the real axis and $e=i$. So $\operatorname{Im}f(w)>0$ for $w\in\Sigma$. If $x(t)\in\Sigma$, then $\operatorname{Im}x$ is negative shortly before $t$ and positive shortly after $t$.
+
+  *Step 1.* Part (a) holds. If $f(z)\ne0$, take $e=f(z)$ and a short segment through $z$ perpendicular to $e$. By continuity $\langle f(w),e\rangle>0$ on it. For the second claim let $h(w,t)=\operatorname{Im}\varphi_t(w)$. Then $h(z,0)=0$ and $\frac{\partial h}{\partial t}(z,0)=\operatorname{Im}f(z)>0$. By [[ana.contract.implicit-function]] there is a continuous function $t(w)$ near $z$ with $t(z)=0$ and $h(w,t(w))=0$. For $w$ close to $z$ the real point $\varphi_{t(w)}(w)$ is close to $z$, so it is in $\Sigma$.
+
+  *Step 2.* The winding number of the closed curve $J$ from the solution between $a=x(t_1)$ and $b=x(t_2)$ and the segment from $b$ to $a$ is one more just below the open segment than just above it, if $a<b$. In detail, let $J$ be the closed curve that consists of $x$ on $[t_1,t_2]$ and the segment from $b$ back to $a$. For $w\notin J$ let
+  $$N(w)=\frac1{2\pi i}\Bigl(\int_{t_1}^{t_2}\frac{x'(t)}{x(t)-w}\,dt+\operatorname{Log}\frac{a-w}{b-w}\Bigr),$$
+  where $\operatorname{Log}$ is the principal logarithm. We show that $N$ is an integer that is constant on every connected set disjoint from $J$, and that there are integers $c_+$ and $c_-=c_++1$ such that for each real $s$ with $a<s<b$ $N=c_+$ at all points just above $s$ and $N=c_-$ at all points just below $s$. If $a>b$, we first reflect the plane in the imaginary axis. This changes neither the assumptions nor the claim (b). So let $a<b$. The number $\frac{a-w}{b-w}$ is a negative real number or $0$ or undefined only for $w\in[a,b]$. So the second term is $\int_b^a\frac{ds}{s-w}$, and $N(w)$ is the winding number of $J$ around $w$. By [[ana.forms.winding]] it is an integer, and it is continuous outside $J$. Let $w=s+i\eta$ with $a<s<b$. The curve $x$ on $[t_1,t_2]$ does not meet the interval $(a,b)$, so the first integral is continuous near $s$. For $\eta\to0$ from above the logarithm has the imaginary part tending to $-\pi$, and from below to $\pi$. So the value below exceeds the value above by $1$. The value just above is locally constant in $s$, so it does not depend on $s$.
+
+  *Step 3.* We have $N=c_+$ at all points of $\Sigma$ to the right of $b$ and at all points $w$ close to $b$ with $\operatorname{Im}w>0$. We have $N=c_-$ at all points of $\Sigma$ to the left of $a$ and at all points $w$ close to $a$ with $\operatorname{Im}w<0$. We have $x(t)\ne b$ for $t_1\le t<t_2$, and $\operatorname{Im}x(t)<0$ for $t<t_2$ close to $t_2$. So in a small disc around $b$ the curve $J$ contains only points with a negative imaginary part and points of $[a,b]$. The rest of the disc that consists of the points above the real axis and the real points to the right of $b$ is connected and disjoint from $J$. It contains points just above $(a,b)$, so $N=c_+$ there. The part of $\Sigma$ to the right of $b$ is connected and disjoint from $J$, so $N=c_+$ on it. The argument at $a$ is the same with below and above exchanged, because $\operatorname{Im}x(t)>0$ for $t>t_1$ close to $t_1$.
+
+  *Step 4.* Part (b) holds: $x(t_3)>b$. First, $x(t)\notin J$ for $t_2<t<t_3$. Such a point is not in $\Sigma$. If $x(t)=x(s)$ with $t_1\le s\le t_2$, then $x$ has the period $p=t-s$, and $x(t_1+p)=a\in\Sigma$ with $t_1<t_1+p<t_3$. So $t_1+p=t_2$ and $a=b$, a contradiction. By Step 3 we have $N(x(t))=c_+$ for $t>t_2$ close to $t_2$, and so for all $t$ with $t_2<t<t_3$. Let $q=x(t_3)$.
+
+  - If $a\le q<b$, then for $t<t_3$ close to $t_3$ the point $x(t)$ is just below $q$. By Step 2, or by Step 3 for $q=a$, $N(x(t))=c_-$. This is a contradiction.
+  - If $q<a$, then $q\notin J$ and $N(q)=c_-$ by Step 3. But $N$ is continuous at $q$, so $N(q)=c_+$. This is a contradiction.
+  - If $q=b$, then $x$ has the period $p=t_3-t_2$, and $x(t_1+p)=a$ with $t_1<t_1+p<t_3$. So $t_1+p=t_2$ and $a=b$, a contradiction.
+
+  So $q>b$.
+
+  *Step 5.* The times $t\ge0$ with $x(t)\in\Sigma$ are finitely many, or they form a sequence $t_1<t_2<\cdots$ that tends to $\infty$, and then the points $x(t_k)$ are all equal or move along $\Sigma$ strictly in one direction. These times form a closed set, and they are isolated, since $\operatorname{Im}x$ is strictly increasing near each of them. If two successive points are equal, then $x$ is periodic with the period $t_{k+1}-t_k$, and all points are equal. Otherwise (b) shows that all steps have the same direction.
+
+  *Step 6.* Part (c) holds. Let $q\in\omega(x)$ be in the interior of $\Sigma$. Let $\varepsilon>0$. By (a) there are arbitrarily large times $t$ with $x(t)\in\Sigma$ and $|x(t)-q|<\varepsilon$. So the sequence in Step 5 is infinite, and $q$ is a limit of a subsequence of $x(t_k)$. A sequence that is constant or monotone on a segment has only one such limit. So $q$ is determined by $x$ and $\Sigma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.transversal
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Solve for the time of the crossing.
+- atom: ana.forms.winding
+  capability: apply
+  reason: Use that winding numbers are integers.
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Use that a solution that returns to a point is periodic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Points near a section
+- id: s2
+  output: The winding number of the closed curve $J$ from the solution between $a=x(t_1)$ and $b=x(t_2)$ and the
+    segment from $b$ to $a$ is one more just below the open segment than just above it, if $a<b$.
+  title: A closed curve and its winding numbers
+- id: s3
+  output: We have $N=c_+$ at all points of $\Sigma$ to the right of $b$ and at all points $w$ close to $b$ with
+    $\operatorname{Im}w>0$.
+  title: The two ends of the segment
+  after:
+  - s2
+- id: s4
+  output: 'Part (b) holds: $x(t_3)>b$.'
+  title: The next crossing
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The times $t\ge0$ with $x(t)\in\Sigma$ are finitely many, or they form a sequence $t_1<t_2<\cdots$ that
+    tends to $\infty$, and then the points $x(t_k)$ are all equal or move along $\Sigma$ strictly in one direction.
+  title: All crossings
+  after:
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: Limit points
+  after:
+  - s1
+  - s5
+hypotheses:
+- hypothesis: the space is a plane
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: the field crosses the section in one direction
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: the first two crossings are different points, in part (b)
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Transversal.lean
+  declaration: Arche.Lessons.PlaneFlows.Transversal.transversal
+  scope: 'Parts (a), (b) and (c) for every section in an open subset of the plane, written as the complex numbers.
+    Steps 2 to 4 are in Crossing.lean: the function N is defined by the formula of the text, is an integer, and
+    jumps by one across the segment. The two one-sided values are written with branches of the logarithm cut along
+    the imaginary axis instead of limits, and no Jordan theorem is used. In Step 1 the crossing time is found with
+    the intermediate value theorem in place of the implicit function theorem. Steps 5 and 6 as in the text, with
+    the crossing times listed as a sequence.'

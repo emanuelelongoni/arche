@@ -1,0 +1,33 @@
+id: fld.inverse-galois.discriminant
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: The Galois group as a group of permutations of the roots
+gist: Whether the group moves each root to each other root, and whether it contains odd permutations, can be read
+  off from the polynomial.
+body: |-
+  Let $K$ be a field, let $f$ be a separable polynomial of degree $n\ge1$ over $K$ with the leading coefficient $1$, and let $L$ be its splitting field with the roots $\alpha_1,\ldots,\alpha_n$ of $f$. Each $\sigma\in G=\operatorname{Aut}(L/K)$ permutes the roots, and it is determined by this permutation. So we consider $G$ as a subgroup of $S_n$ and call it the *Galois group of $f$*.
+
+  (a) $f$ is irreducible over $K$ if and only if $G$ is transitive, which means that for all $i,j$ there is $\sigma\in G$ with $\sigma(\alpha_i)=\alpha_j$.
+
+  (b) Let $n\ge2$, let the characteristic of $K$ be different from $2$, and let
+  $$\delta=\prod_{i<j}(\alpha_i-\alpha_j),\qquad D=\delta^2.$$
+  Then $D$ is an element of $K$ different from $0$, and $D$ is a square in $K$ if and only if $G\le A_n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know the Galois group and separable polynomials.
+- atom: fld.galois.equivalent
+  capability: state
+  reason: Know that a splitting field of a separable polynomial is a Galois extension.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Know the even permutations.
+relations:
+- relation: generalises
+  target: fld.galois.cubic
+  reason: There the degree is three, and the square decides between two groups.

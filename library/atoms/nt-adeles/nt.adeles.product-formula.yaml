@@ -1,0 +1,21 @@
+id: nt.adeles.product-formula
+kind: statement
+cluster: nt-adeles
+status: draft
+title: The product formula for number fields
+gist: The product of all normalised absolute values of a number different from zero is one.
+body: |-
+  Let $K$ be a number field and $x\in K$ with $x\ne0$. Then $|x|_v=1$ for all but finitely many places $v$, and
+  $$\prod_v|x|_v=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.places
+  capability: read
+  reason: Know the normalised absolute values.
+relations:
+- relation: generalises
+  target: nt.padic.product-formula
+  reason: This is the case of the rational numbers.

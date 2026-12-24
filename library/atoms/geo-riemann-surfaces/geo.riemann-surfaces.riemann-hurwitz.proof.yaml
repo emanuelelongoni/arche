@@ -15,7 +15,13 @@ body: |-
 
   *Step 2.* The formula holds. Let $Y$ have $v$ vertices, $k$ edges and $t$ triangles. $X$ has $dk$ edges and $dt$ triangles. Over a vertex $q$ there are $\sum_{f(p)=q}1=d-\sum_{f(p)=q}(e_p-1)$ vertices. So $\chi(X)=dv-\sum(e_p-1)-dk+dt$.
 
-  *Step 3.* The last claim holds. Let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function of degree $d$. The sphere can be divided into triangles with prescribed vertices, and $\chi(\widehat{\mathbb C})=2=-k(\widehat{\mathbb C})$. By the second step and [[geo.riemann-surfaces.canonical]] (c)
+  *Step 3.* For every division of $X$ into triangles, with $v$ vertices, $k$ edges and $t$ triangles, $X$ is homeomorphic to $|W|$ for a word $W$ as in [[top.surfaces.words]] whose number $\chi$ is $v-k+t$. So $v-k+t$ does not depend on the division, by [[top.surfaces.classification]] (b). Two triangles may have several edges or vertices in common here.
+
+  A point inside an edge has a neighbourhood that is a disc. So each edge is a side of exactly two triangles, or two sides of one triangle, and $3t=2k$. Take a graph with the $t$ triangles as vertices and with one edge for each edge of the division, which joins the triangles on its two sides. The surface $X$ without the finitely many vertices is connected, so this graph is connected. Choose a tree in it that contains all vertices. It has $t-1$ edges. Begin with one triangle and attach the others one after another along the edges of the tree. Each time a triangle is attached to a polygon along one side, and the result is a polygon again. At the end one has a polygon with $3t-2(t-1)=t+2$ sides, and its interior lies in $X$ without identifications.
+
+  The other $k-(t-1)=\frac{t+2}2$ edges each occur twice among the sides. So they give a word $W$ with $\frac{t+2}2$ letters, and a continuous map from $|W|$ onto $X$. It is injective. This is clear outside the vertices. Let two corners of triangles lie at the same vertex $q$. A small neighbourhood of $q$ without $q$ is connected. So one gets from one corner to the other through finitely many corners at $q$, where each one has a side in common with the next one. In $|W|$ these sides are identified, so the two corners are the same point of $|W|$. A bijective continuous map from a compact space to a Hausdorff space is a homeomorphism. So $X$ is homeomorphic to $|W|$, and the classes of corners of $W$ are the $v$ vertices. The number $\chi$ of $W$ is $v-(k-t+1)+1=v-k+t$.
+
+  *Step 4.* The last claim holds. Let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function of degree $d$. The sphere can be divided into triangles with prescribed vertices, and $\chi(\widehat{\mathbb C})=2=-k(\widehat{\mathbb C})$. The number $\chi(X)$ does not depend on the division, by the third step, so we may use the preimages of these triangles. By the second step and [[geo.riemann-surfaces.canonical]] (c)
   $$k(X)=-2d+\sum(e_p-1)=-\chi(X).$$
   So $k(X)=2g-2$. $\blacksquare$
 source:
@@ -30,6 +36,12 @@ requires:
 - atom: top.coverings.criterion
   capability: apply
   reason: Lift edges and triangles to the surface above.
+- atom: top.surfaces.words
+  capability: apply
+  reason: Describe the surface by a polygon with glued sides.
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Use that the Euler number does not depend on the triangles.
 parts:
 - id: idea
   title: The idea
@@ -46,7 +58,22 @@ steps:
   after:
   - s1
 - id: s3
+  output: For every division of $X$ into triangles, with $v$ vertices, $k$ edges and $t$ triangles, $X$ is homeomorphic
+    to $|W|$ for a word $W$ as in [[top.surfaces.words]] whose number $\chi$ is $v-k+t$.
+  title: The Euler number of a surface
+- id: s4
   output: The last claim holds.
   title: Forms
   after:
   - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/RiemannSurfaces/RiemannHurwitz.lean
+  declaration: Arche.Lessons.RiemannSurfaces.RiemannHurwitz.riemann_hurwitz
+  scope: Both claims. A division into triangles is a finite family of injective continuous images of the closed
+    triangle that cover the surface, whose open faces are equal or disjoint, so two triangles meet in a union of
+    common faces; the triangles are lifted through the covering outside the vertices and extended to the corners,
+    and vertices, edges and triangles are counted as in the prose. For the last claim an octahedron, z ↦ z^n and
+    a homeomorphism that moves points give a division of the sphere with prescribed vertices and χ = 2, and the
+    independence of χ of the division, which the third step derives from words, is proved here through a first cohomology group with
+    two coefficients.

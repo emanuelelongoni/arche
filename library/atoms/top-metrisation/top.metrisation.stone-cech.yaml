@@ -1,0 +1,27 @@
+id: top.metrisation.stone-cech
+kind: statement
+cluster: top-metrisation
+status: draft
+title: The Stone–Čech compactification
+gist: A completely regular space has a largest compactification, to which all continuous maps into compact Hausdorff
+  spaces extend.
+body: |-
+  Let $X$ be a completely regular space. There are a compact Hausdorff space $\beta X$ and an embedding $e:X\to\beta X$ with a dense image such that the following holds.
+
+  (a) For every continuous map $f:X\to K$ to a compact Hausdorff space $K$ there is exactly one continuous $\bar f:\beta X\to K$ with $\bar f\circ e=f$.
+
+  (b) If $e':X\to Z$ is another continuous map to a compact Hausdorff space with the property (a), there is exactly one homeomorphism $h:\beta X\to Z$ with $h\circ e=e'$.
+
+  In particular every bounded continuous function $X\to\mathbb R$ has exactly one continuous extension to $\beta X$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.completely-regular
+  capability: read
+  reason: Know the spaces to which the theorem applies.
+relations:
+- relation: contrasts-with
+  target: top.infinity.unique
+  reason: The one-point compactification adds as few points as possible, and this one as many as possible.

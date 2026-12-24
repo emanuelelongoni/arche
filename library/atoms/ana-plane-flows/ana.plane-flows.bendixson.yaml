@@ -1,0 +1,27 @@
+id: ana.plane-flows.bendixson
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: A field that spreads has no closed orbits
+gist: If the divergence of a field, perhaps after multiplication with a positive or negative function, does not
+  change its sign and is not zero on any open set, then no closed orbit exists whose inside is in the domain.
+body: |-
+  (Bendixson, Dulac) Let $U\subseteq\mathbb R^2$ be open, let $f:U\to\mathbb R^2$ and $b:U\to\mathbb R$ be continuously differentiable, and let
+  $$h=\frac{\partial(bf_1)}{\partial x_1}+\frac{\partial(bf_2)}{\partial x_2}.$$
+  Suppose that $h\ge0$ on $U$, or $h\le0$ on $U$, and that $h$ is not $0$ everywhere on any nonempty open subset of $U$.
+
+  (a) The system $x'=f(x)$ has no closed orbit whose inside is contained in $U$.
+
+  (b) If every connected component of $\mathbb R^2\setminus U$ is unbounded, then it has no closed orbit.
+
+  In (a) the condition on the inside is needed. On $U=\mathbb R^2\setminus\{0\}$ consider
+  $$x'=-y+x(1-r^2),\quad y'=x+y(1-r^2),\qquad b=\frac1{r^2},\quad r^2=x^2+y^2.$$
+  Here the unit circle is a closed orbit, and $h=-2$ on all of $U$. The point $0$ inside the circle is missing in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.inside
+  capability: read
+  reason: Know the inside of a closed orbit.

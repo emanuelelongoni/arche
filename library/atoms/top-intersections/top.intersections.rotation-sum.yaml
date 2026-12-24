@@ -1,0 +1,20 @@
+id: top.intersections.rotation-sum
+kind: statement
+cluster: top-intersections
+status: draft
+title: The rotation along the border counts the zeros
+gist: The rotation of a planar map along the border of a rectangle is the sum of its rotations around the zeros
+  inside.
+body: |-
+  Let $R\subset\mathbb R^2$ be a closed rectangle with sides parallel to the axes, and let $g:R\to\mathbb R^2$ be continuous with only finitely many zeros $z_1,\ldots,z_k$, all of them in the interior of $R$. Let $\rho>0$ be so small that the closed discs with the centres $z_j$ and the radius $\rho$ are disjoint and contained in the interior of $R$. Then the rotation of $g$ along the border of $R$, run through once counterclockwise, is
+  $$\sum_{j=1}^k\operatorname{rot}\bigl(t\mapsto g(z_j+\rho e^{it}),\ 0\le t\le2\pi\bigr).$$
+
+  In particular $g$ has a zero if its rotation along the border is not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.rotation
+  capability: read
+  reason: Know the rotation of a path in the punctured plane.

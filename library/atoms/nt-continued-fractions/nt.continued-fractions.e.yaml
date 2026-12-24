@@ -1,0 +1,23 @@
+id: nt.continued-fractions.e
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: The continued fraction of e
+gist: The digits of $e$ follow a simple rule, in contrast to its decimal digits.
+body: |-
+  The number $e=\sum_{k\ge0}\frac1{k!}$ is irrational, and its partial quotients are $a_0=2$ and, for $m\ge1$,
+  $$a_{3m-2}=1,\qquad a_{3m-1}=2m,\qquad a_{3m}=1.$$
+  So
+  $$e=[2;1,2,1,1,4,1,1,6,1,1,8,\ldots].$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know how partial quotients are computed.
+relations:
+- relation: implies-in-context
+  target: nt.approx.e
+  reason: An expansion that does not end belongs to an irrational number.

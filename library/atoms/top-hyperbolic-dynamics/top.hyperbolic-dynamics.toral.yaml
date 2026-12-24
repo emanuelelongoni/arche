@@ -1,0 +1,31 @@
+id: top.hyperbolic-dynamics.toral
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Hyperbolic automorphisms of the torus
+gist: An integral hyperbolic matrix gives a map of the torus with dense periodic points that mixes everything.
+body: |-
+  Let $A$ be a hyperbolic $n$ by $n$ matrix with integer entries and the determinant $1$ or $-1$. The map $f_A(x)=Ax$ on $\mathbb T^n=\mathbb R^n/\mathbb Z^n$ is a homeomorphism that preserves the Lebesgue measure.
+
+  (a) A point of $\mathbb T^n$ is periodic for $f_A$ exactly if its coordinates are rational. So the periodic points are dense.
+
+  (b) For $k\ge1$ the number of points $x$ with $f_A^k(x)=x$ is $|\det(A^k-I)|$.
+
+  (c) $f_A$ is mixing. So for any two nonempty open sets $U,V\subseteq\mathbb T^n$ the set $f_A^k(U)\cap V$ is not empty for all sufficiently large $k$.
+
+  For $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ the point $0$ is the only fixed point, since $\det(A-I)=-1$. As $\det(A^2-I)=-5$, there are four points with the least period $2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know hyperbolic matrices.
+- atom: ana.ergodic.mixing
+  capability: read
+  reason: Know mixing maps.
+relations:
+- relation: generalises
+  target: ana.ergodic.torus
+  reason: There the dimension is two and the determinant is one.

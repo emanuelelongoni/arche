@@ -1,0 +1,63 @@
+id: nt.adeles.strong-approximation.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Scale the compact set by a number of the field
+gist: A number that is small at all places but one makes the compact set for the quotient small, and elementary
+  matrices carry the result to the group.
+body: |-
+  *The argument*
+
+  *Step 1.* $K$ is dense in $\mathbb A^{v_0}$. Let $a\in\mathbb A^{v_0}$, let $T$ be a finite set of places different from $v_0$ that contains all other infinite places, and let $0<\varepsilon\le1$. Each open set that contains $a$ contains, for suitable $T$ and $\varepsilon$, all $b$ with $|b_v-a_v|_v\le\varepsilon$ for $v\in T$ and $b_v-a_v\in\mathcal O_v$ for $v\notin T$. So we have to find such a $b$ in $K$. By [[nt.adeles.adeles]] $\mathbb A=K+C$ with a compact set $C$. By the choice of $C$ there, $w_v\in\mathcal O_v$ for all $w\in C$ and all finite $v$; and there is $M\ge1$ with $|w_v|_v\le M$ for all $w\in C$ and all infinite $v$. Take $c$ from [[nt.adeles.minkowski]]. Choose an idele $h$ with $|h_v|_v\le\frac\varepsilon M$ for $v\in T$, with $h_v=1$ for $v\notin T$ and $v\ne v_0$, and with $|h_{v_0}|_{v_0}$ so large that $|h|\ge c$. There is $\lambda\in K^\times$ with $|\lambda|_v\le|h_v|_v$ for all $v$. Let $a_{v_0}=0$, so that $a$ is an element of $\mathbb A$. Write $\lambda^{-1}a=x+w$ with $x\in K$ and $w\in C$. Then $a-\lambda x=\lambda w$. Here $|\lambda w_v|_v\le\varepsilon$ for $v\in T$, and $|\lambda w_v|_v\le1$ for the other $v\ne v_0$. So $b=\lambda x$ is as required.
+
+  *Step 2.* Let $G$ be the closure of $\mathrm{SL}_2(K)$ in $\mathrm{SL}_2(\mathbb A^{v_0})$; if $g\in\mathrm{SL}_2(\mathbb A^{v_0})$ has only finitely many components $g_v$ different from the identity matrix, then $g\in G$. Products and inverses of matrices of determinant $1$ are given by polynomials in the entries. So they are continuous, and $G$ is a subgroup. By the first step $G$ contains the matrices
+  $$\begin{pmatrix}1&r\\0&1\end{pmatrix},\qquad\begin{pmatrix}1&0\\r&1\end{pmatrix}$$
+  for all $r\in\mathbb A^{v_0}$. It suffices to consider $g$ with only one component $g_v$ different from the identity. We use $r$ with only one component different from $0$. So we only have to show that each matrix in $\mathrm{SL}_2(K_v)$ is a product of matrices of these two forms with $r\in K_v$. If $\gamma\ne0$, then
+  $$\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}=\begin{pmatrix}1&\frac{\alpha-1}\gamma\\0&1\end{pmatrix}\begin{pmatrix}1&0\\\gamma&1\end{pmatrix}\begin{pmatrix}1&\frac{\delta-1}\gamma\\0&1\end{pmatrix}.$$
+  If $\gamma=0$, then $\alpha\ne0$. Multiply by $\begin{pmatrix}1&0\\1&1\end{pmatrix}$ from the left. The new matrix has the entry $\alpha$ in the place of $\gamma$.
+
+  *Step 3.* $\mathrm{SL}_2(K)$ is dense in $\mathrm{SL}_2(\mathbb A^{v_0})$. Let $g\in\mathrm{SL}_2(\mathbb A^{v_0})$, and let $U$ be an open set that contains $g$. There is a finite set $T$ of places such that $U$ contains every $h\in\mathrm{SL}_2(\mathbb A^{v_0})$ with $h_v=g_v$ for $v\in T$ and with all entries of $h_v$ in $\mathcal O_v$ for $v\notin T$. Take $h_v=g_v$ for $v\in T$ and let $h_v$ be the identity matrix for $v\notin T$. By the second step $h\in G$. So $G$ meets each open set $U$, and $G$ is the whole group. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.strong-approximation
+requires:
+- atom: nt.adeles.adeles
+  capability: apply
+  reason: Write an adele as a sum of a number and an element of a compact set.
+- atom: nt.adeles.minkowski
+  capability: apply
+  reason: Find a number that is small at all places but one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $K$ is dense in $\mathbb A^{v_0}$.
+  title: The field
+- id: s2
+  output: Let $G$ be the closure of $\mathrm{SL}_2(K)$ in $\mathrm{SL}_2(\mathbb A^{v_0})$; if $g\in\mathrm{SL}_2(\mathbb
+    A^{v_0})$ has only finitely many components $g_v$ different from the identity matrix, then $g\in G$.
+  title: Matrices with one component
+  after:
+  - s1
+- id: s3
+  output: $\mathrm{SL}_2(K)$ is dense in $\mathrm{SL}_2(\mathbb A^{v_0})$.
+  title: The group
+  after:
+  - s2
+hypotheses:
+- hypothesis: One place is left out
+  used_in:
+  - s1
+  note: There the number may be large.
+lean:
+  path: lean/Arche/Lessons/Adeles/StrongApproximation.lean
+  declaration: Arche.Lessons.Adeles.StrongApproximation.strongApproximation
+  scope: 'Parts (a) and (b) for every number field and every place v_0, finite or infinite. The adeles without v_0
+    are defined as the product of the completions at the other infinite places and of Mathlib''s restricted product
+    over the other finite places, with the restricted product topology. The three steps are followed: a small number
+    of the field scales the compact set of nt.adeles.adeles, elementary matrices give the matrices with finitely
+    many nontrivial components, and these come close to every matrix. The bounds at the finitely many places of
+    step 1 may differ from place to place instead of being one ε.'

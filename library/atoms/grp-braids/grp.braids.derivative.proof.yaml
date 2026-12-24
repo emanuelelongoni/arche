@@ -48,6 +48,20 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Isomorphisms ;
+hypotheses:
+- hypothesis: The values of $\varphi$ are powers of $t$, and $\varphi$ is a homomorphism.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $G$ has the generators $x_1,\ldots,x_n$ and the relations $R$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varphi'\psi=\varphi$.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Braids/Derivative.lean
   declaration: Arche.Lessons.Braids.Derivative.derivative

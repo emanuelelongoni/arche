@@ -38,6 +38,18 @@ steps:
   title: Two systems of generators
   after:
   - s2
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ generates the module of all relations.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $g_1,\ldots,g_n$ generate $M$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Braids/DeterminantIdeal.lean
   declaration: Arche.Lessons.Braids.DeterminantIdeal.determinant_ideal

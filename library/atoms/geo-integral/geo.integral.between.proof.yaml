@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* There are finitely many pairs $(u_i,c_i)$ such that $\langle u_i,y\rangle\le c_i$ for all $y\in K$ and all $i$, and such that each $x\in\partial K'$ satisfies $\langle u_i,x\rangle>c_i$ for some $i$. By the first step and part (a) of [[geo.convex.separation]] there are for each $x\in\partial K'$ a vector $u\ne0$ and a number $c$ with $\langle u,y\rangle<c<\langle u,x\rangle$ for all $y\in K$. The points $z$ with $\langle u,z\rangle>c$ form an open set that contains $x$. The set $\partial K'$ is compact, so finitely many of these open sets cover it.
 
-  *Step 3.* The set $Q$ of all $z$ with $\langle u_i,z\rangle\le c_i$ for all $i$ has the property in the claim. By the second step $K\subseteq Q$ and $Q\cap\partial K'=\emptyset$. Suppose that there is $z\in Q$ with $z\notin K'$. The segment from $0\in K'$ to $z$ contains a point of $\partial K'$. As $Q$ is convex and contains $0$ and $z$, this point lies in $Q$, a contradiction. So $Q\subseteq K'$, and $Q$ is bounded. If all points of $Q$ are divided by $1+\varepsilon$, the numbers $c_i$ are divided by $1+\varepsilon$ as well. $\blacksquare$
+  *Step 3.* The set $Q$ of all $z$ with $\langle u_i,z\rangle\le c_i$ for all $i$ has the property in the claim. By the second step $K\subseteq Q$ and $Q\cap\partial K'=\emptyset$. Suppose that there is $z\in Q$ with $z\notin K'$. The segment from $0$, which lies in $K\subseteq Q$ and in $K'$, to $z$ contains a point of $\partial K'$. As $Q$ is convex and contains $0$ and $z$, this point lies in $Q$, a contradiction. So $Q\subseteq K'$, and $Q$ is bounded. If all points of $Q$ are divided by $1+\varepsilon$, the numbers $c_i$ are divided by $1+\varepsilon$ as well. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -46,6 +46,10 @@ hypotheses:
   used_in:
   - s1
   - s3
+- hypothesis: $K$ is convex.
+  used_in:
+  - s1
+  - s2
 - hypothesis: $K$ is compact.
   used_in:
   - s2

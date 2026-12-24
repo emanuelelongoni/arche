@@ -3,7 +3,8 @@ kind: proof
 cluster: geo-integral
 status: draft
 title: Cancel a common summand
-gist: If two sums with the same bounded set are contained in each other, the set can be cancelled.
+gist: If a sum with a nonempty bounded set lies in the sum of a closed convex set with the same bounded set, then
+  the bounded set can be cancelled.
 body: |-
   *The argument*
 
@@ -42,6 +43,23 @@ steps:
   output: Part (c) holds.
   title: Convergence
   after:
+  - s2
+hypotheses:
+- hypothesis: $Y$ is closed and convex.
+  used_in:
+  - s1
+- hypothesis: $C$ is bounded and not empty.
+  used_in:
+  - s1
+- hypothesis: $K$ is convex and contains the ball $\varrho B$ with $\varrho>0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $L$ is compact and convex.
+  used_in:
+  - s2
+- hypothesis: $\eta<1$.
+  used_in:
   - s2
 lean:
   path: lean/Arche/Lessons/IntegralGeometry/SurfaceContinuous.lean

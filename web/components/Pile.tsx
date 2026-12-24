@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { caseOf, draw, type DrillView, type FamilyView, type PileView } from "../lib/drill";
-import { drilled, keep, type Result } from "../lib/study/drilled";
+import { drilled, keep, onDone as onArrival, type Result } from "../lib/study/drilled";
 import { Check } from "./Check";
 import { Drill } from "./Drill";
 
@@ -66,17 +66,24 @@ export function Pile({ pile: p }: { pile: PileView }) {
   const [at, go] = useState<{ n: number; again: boolean } | null>({ n: 0, again: false });
   const [done, setDone] = useState(false);
   const box = useRef<HTMLElement>(null);
+  // Until something is answered here, it also follows what comes from another device.
+  const touched = useRef(false);
   useEffect(() => {
-    const r = drilled().piles[p.id] ?? [];
-    if (!r.length) return;
-    setResults(r);
-    go(r.length >= p.show ? null : { n: r.length, again: false });
+    const look = () => {
+      const r = drilled().piles[p.id] ?? [];
+      if (touched.current || !r.length) return;
+      setResults(r);
+      go(r.length >= p.show ? null : { n: r.length, again: false });
+    };
+    look();
+    return onArrival(look);
   }, [p.id, p.show]);
 
   const item = at && (at.n < fixed.length ? fixed[at.n] : more.length ? more[(at.n - fixed.length) % more.length] : fixed[at.n % fixed.length]);
   const finished = at?.again ? at.n + 1 >= fixed.length : results.length >= p.show;
   const answered = (id: string, r: Result, given: unknown, which?: string) => {
     if (done) return;
+    touched.current = true;
     setDone(true);
     const next = at!.again ? results : [...results, r];
     setResults(next);

@@ -14,8 +14,8 @@ readings:
       Where a sequence settles, whether its members settle among themselves, and how a map treats points that are close together. A map can promise this at each point, everywhere at once, or in proportion. These are three different
       promises, and each is what one kind of argument needs.
     opening: >-
-      Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. Every
-      law that one uses for distances on the line holds here too.
+      Call two integers close if their difference can be halved many times without leaving the integers. Then $2,4,8,16,\ldots$ comes closer and closer to $0$, and the sums $1,\ 1+2,\ 1+2+4,\ldots$ come closer and closer to $-1$. The
+      three laws of a distance hold here too.
     able:
       - check that a given function of two points is a distance
       - prove that limits are unique and that convergent sequences are Cauchy sequences, in any metric space
@@ -23,7 +23,7 @@ readings:
       - decide whether two distances on a set have the same limits
     atoms: [ana.near.limits, ana.near.sequences, ana.near.same-limits]
     shows:
-      terms: [top.base.metric, top.baire.sequences, ana.near.maps]
+      terms: [top.base.metric, top.baire.sequences, top.baire.complete, ana.near.maps]
       proofs: [ana.near.limits.proof, ana.near.sequences.proof, ana.near.same-limits.proof]
       examples: [ana.near.eg-powers-of-two]
       refutes: [ana.near.false-cauchy-kept, ana.near.false-lipschitz]
@@ -32,23 +32,23 @@ readings:
       opens/what-open-sets-keep: Two distances with the same limits have the same open sets. This is a theorem, [[ana.near.same-limits]], and there one keeps the open sets and forgets the distance.
       hasse/what-p-adic-number: The distance of the opening, for any prime in the place of 2, leads to new numbers.
     note: >-
-      What the definitions are for: limits need continuity, Cauchy sequences need uniform continuity because the points move, and estimates of errors need a Lipschitz constant. Say this when the three are defined. In the example the definition uses the
-      largest power of two that divides an integer; say that it is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
+      What the definitions are for: for limits continuity is enough, uniform continuity is enough to keep Cauchy sequences although the points move, and a Lipschitz constant bounds errors in proportion. Say this when the three are defined. The word complete is explained here, because a witness uses it, and has its own reading later. Say what an open set is: around each of its points it contains a ball. In the example the definition uses the
+      largest power $2^v$ that divides an integer; say that $v$ is the number of halvings. Recall for the reader what a least upper bound is, and that a bounded set of real numbers has one. The square root breaks the bound in proportion at $0$, where the graph starts vertically. Picture: the integers
       from 0 to 15 as the leaves of a binary tree, in which two leaves are close if their paths from the root stay together for long. The paths read the binary digits from the last one on.
 
   - id: what-lengths-say
     question: When does a distance come from a length?
     role: spine
     answer: >-
-      When every shift moves all points equally far, and a multiple of a shift moves them the same multiple of the way. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension
+      When every shift moves all points equally far, and $t$ times a shift moves them $|t|$ times as far. The triangle inequality then says that the vectors of length at most one form a convex set. In finite dimension
       all lengths give the same limits, and in the space of continuous functions they do not.
     opening: >-
-      On a grid of streets one goes from a corner to another along the streets, and on a map with diagonal roads one may cut corners. The points within reach of one step form a diamond, or a hexagon, or a square. Which shapes can occur
-      as "everything within distance one"?
+      Walk on a grid of streets. The corners within ten steps of home fill a diamond. If there are also diagonal streets in one direction, they fill a hexagon, and with both diagonal directions a square. None of these has a dent.
+      Why can a star not occur as "everything within distance one"?
     able:
       - recognise the distances that come from a norm
-      - draw the unit ball of a norm in the plane, and decide from a drawing whether a formula is a norm
-      - compare two norms by constants, and prove in two ways that constants exist in finite dimension
+      - draw the unit ball of a norm in the plane, and decide from a drawing whether a formula that grows in proportion is a norm
+      - compare two norms by constants, and prove that constants exist in finite dimension
       - find two norms on a space of functions that disagree about limits
     needs:
       nearness/what-distances-say: Distances, limits, and two distances with the same limits.
@@ -67,16 +67,16 @@ readings:
       nearest/how-shadow-vector-computed: If the length comes from an inner product, the nearest point can be calculated.
       helly/what-few-points-decide: Convex sets in their own right.
     note: >-
-      Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance that respects the shifts amounts to. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence,
+      Name the torsor here. Points have no length, and their differences do, so a norm on the shifts is what a distance amounts to if it respects the shifts and grows in proportion. The page may say "affine space" and need not speak of groups; for readers who know groups the word torsor is explained in [[grp.actions.torsor]]. The proof by compactness uses that a bounded sequence of numbers has a convergent subsequence,
       [[ana.line.bolzano-weierstrass]]; say it in words before the proof. The second proof needs that complete subsets are closed, so it belongs to the next reading. Convexity is defined in the statement itself. The inequality of Cauchy and Schwarz gives the triangle inequality for the usual length and may be
-      quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve, and nothing else about it is used than that a positive continuous function has a positive one. Problem:
+      quoted ([[ana.ineq.cauchy-schwarz]]). The integral in the refuted claim is the area under a continuous curve. The page uses that it respects sums and multiples, that a larger function has a larger integral, that $\int_0^1x^n\,dx=\frac1{n+1}$, and that a continuous function $f\ge0$ which is not $0$ everywhere has a positive integral. Problem:
       x.ana.near.hexagon. Picture: the four sets of points at length at most one, drawn into each other.
 
   - id: what-is-complete
     question: What if points come closer and closer, and there is nothing where they should meet?
     role: spine
     answer: >-
-      Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges.
+      Then the space is not complete. Completeness can be said in three ways. Every Cauchy sequence has a limit. Nonempty closed sets that shrink to size zero, one inside the other, have a common point. In a normed space, every sum of vectors whose lengths have a finite sum converges.
       Inside a complete space the complete subsets are the closed ones.
     opening: >-
       Take ramps that rise from 0 to 1, always beginning at the middle of an interval, and make them steeper and steeper. The areas between any two late ramps are as small as one likes. The ramps ought to have a limit, and it has a jump. Among the continuous functions there is
@@ -85,6 +85,7 @@ readings:
       - decide for familiar spaces whether they are complete
       - pass from Cauchy sequences to shrinking sets and to series, and back
       - choose a subsequence with short steps, and turn it into a series
+      - prove in a second way that all norms on a space of finite dimension are equivalent, from the completeness of the scalars alone
       - explain why completeness is not decided by the limits alone
     needs:
       nearness/what-distances-say: Cauchy sequences.
@@ -100,10 +101,10 @@ readings:
     leads:
       nearness/how-gaps-are-filled: If something is missing, one can try to add it.
       contraction/why-has-contraction-fixed-point: Completeness gives an equation its solution.
-      baire/why-can-small-sets-not: Complete spaces are large. The proof builds shrinking balls and takes their common point.
+      baire/why-can-small-sets-not: A nonempty complete space is not a union of countably many sets that are small in a certain sense. The proof builds shrinking balls and takes their common point.
     note: >-
       Completeness is what one needs in order to define a point by approximation without knowing it beforehand. The attempt that fails without it is to take the limit of a Cauchy sequence, and the ramps show the failure. The proof by hyperplanes uses only that the scalars are complete. It is the reason to show the theorem on finite dimension a second time, and the
-      comparison says what each proof would need over other fields. Say what a closed set is by sequences: it contains the limits of its sequences. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
+      comparison says what each proof would need over other fields. Say what a closed set is by balls and by sequences, as [[ana.near.closed]] does. Problem: x.ana.near.nested-balls, where the radii need not tend to $0$. Picture: a nest of closed sets with the points of a sequence, and beside it the ramps with the jump.
 
   - id: how-gaps-are-filled
     question: Can what is missing be added?
@@ -126,14 +127,15 @@ readings:
       line-gaps/what-missing-between-fractions: The rational numbers are the oldest example.
     atoms: [top.compact.completion, top.compact.extension, ana.near.completion-arrows, top.compact.completion-unique, ana.near.completion-normed]
     shows:
+      terms: [top.base.dense]
       proofs: [top.compact.completion.proof-by-cauchy-sequences, top.compact.completion.proof-by-distance-functions, top.compact.extension.proof, ana.near.completion-arrows.proof, ana.near.completion-normed.proof]
       compares: [top.compact.completion.comparison]
       refutes: [ana.near.false-extends]
     leads:
       hasse/what-p-adic-number: Complete the rational numbers for the distance at a prime.
-      free-forget/what-mean-free-on-something: The completion is to complete spaces what a free group is to groups. By [[ana.near.completion-arrows]] both are known by the maps out of them.
+      free-forget/what-mean-free-on-something: By [[ana.near.completion-arrows]] the completion is known by the maps out of it, as a free group is.
       limit-integral/how-close-almost-everywhere-everywhere: The continuous functions with the integral as norm are completed there by functions one can describe.
     note: >-
-      Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that this property alone forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions
-      embeds a space into bounded functions, which form a complete space; its reason is in [[top.metrisation.kuratowski]]. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an
+      Two ideas are met here. The first is the universal property. A completion is known up to one isometry by the maps out of it, and [[ana.near.completion-arrows]] (b) says that for a distance-preserving map into a complete space this property forces the image to be dense. The second is that every step of the construction is a choice that does not matter in the end. The proof with functions
+      embeds a space into bounded functions, which form a complete space, as its first step shows. Explain "dense" by sequences: every point is a limit of points of the subset. Words such as "category" are not needed. Say that the first proof assumes the real numbers, so it does not make them out of nothing. Problem: x.ana.near.one-point, which is also the opening. Picture: the points $1,\frac12,\frac13,\ldots$ on a line with an
       empty circle at 0, and a second line with the graph of a function that jumps at $\sqrt2$.

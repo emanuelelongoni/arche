@@ -10,7 +10,7 @@ body: |-
 
   A *protocol* on $X\times Y$ is a finite tree in which every inner node has two children, one for the bit $0$ and one for the bit $1$. Every inner node belongs to Alice or to Bob. A node of Alice carries a function $X\to\{0,1\}$, and a node of Bob carries a function $Y\to\{0,1\}$. Every leaf carries an element of a set $Z$, its *label*. An input $(x,y)$ determines a path from the root to a leaf: at a node of Alice one goes to the child given by the value at $x$, and at a node of Bob to the child given by the value at $y$.
 
-  The *cost* of the protocol is the largest number of inner nodes on a path from the root to a leaf. This is the number of bits sent in the worst case.
+  The *cost* of the protocol is the largest number of inner nodes on a path from the root to a leaf. So at most this many bits are sent for each input. If $X$ and $Y$ are not empty and some branch is reached by no input, one can replace the node above it by its other child. This does not change the labels reached and does not increase the cost. When no such branch is left, the cost is exactly the number of bits sent in the worst case.
 
   The protocol *computes* $f:X\times Y\to Z$ if every input $(x,y)$ reaches a leaf with the label $f(x,y)$. More generally let $R\subseteq X\times Y\times Z$. The protocol *solves* $R$ if for every input $(x,y)$ the label $z$ of its leaf satisfies $(x,y,z)\in R$.
 

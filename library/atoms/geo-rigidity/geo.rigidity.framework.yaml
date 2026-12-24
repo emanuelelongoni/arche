@@ -1,0 +1,27 @@
+id: geo.rigidity.framework
+kind: definition
+cluster: geo-rigidity
+status: draft
+title: Frameworks of rods and joints
+gist: Rods of fixed length are joined at their ends, and one asks which velocities of the joints do not change the
+  lengths.
+body: |-
+  Let $d\ge1$, and let $G$ be a graph with the vertex set $V$ and the edge set $E$. A *framework* $(G,p)$ in $\mathbb R^d$ consists of $G$ and a map $p:V\to\mathbb R^d$. The points $p(x)$ are the *joints*, and the edges stand for *rods* between them. The map $p$ need not be injective.
+
+  An *infinitesimal motion* of $(G,p)$ is a map $u:V\to\mathbb R^d$ with
+  $$\langle p(x)-p(y),\,u(x)-u(y)\rangle=0\qquad\text{for all edges }xy.$$
+  It is *trivial* if there are a real matrix $A$ with $A^{\mathsf T}=-A$ and a vector $b$ such that $u(x)=Ap(x)+b$ for all $x\in V$. The framework is *infinitesimally rigid* if all its infinitesimal motions are trivial.
+
+  A *stress* of $(G,p)$ is a function $\omega:E\to\mathbb R$ with
+  $$\sum_{y:\,xy\in E}\omega_{xy}\,(p(x)-p(y))=0\qquad\text{for all }x\in V.$$
+  One may think of forces along the rods that are in balance at each joint.
+
+  The infinitesimal motions describe velocities. Suppose that the joints move, that $p_t(x)$ is differentiable in $t$ for each $x$, and that no rod changes its length. The derivative of $|p_t(x)-p_t(y)|^2$ is $0$ for each edge. So the velocities $u(x)=\frac{d}{dt}p_t(x)$ form an infinitesimal motion of $(G,p_t)$ at each time. If the whole space moves as a rigid body, $u$ is trivial.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know the vertices and the edges of a graph.

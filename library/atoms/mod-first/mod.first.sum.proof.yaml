@@ -1,0 +1,52 @@
+id: mod.first.sum.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Entries one way, finite sums the other
+gist: A map into a product is given by its entries, and a family with finite support is the sum of its entries.
+body: |-
+  *The argument*
+
+  *Step 1.* The only linear map $f:N\to\prod_iM_i$ with $p_i\circ f=f_i$ for all $i$ is $f(n)=(f_i(n))_{i\in I}$. The condition says what each entry of $f(n)$ is. The map given by this formula is linear, because sums and scalar multiples are formed in each entry.
+
+  *Step 2.* The only linear map $g:\bigoplus_iM_i\to N$ with $g\circ e_i=g_i$ for all $i$ is $g((m_i))=\sum_ig_i(m_i)$. Here only finitely many terms are not $0$. A family in the direct sum is the finite sum $\sum_ie_i(m_i)$ over the indices with $m_i\ne0$. So the conditions force the formula. The formula defines a linear map, since each $g_i$ is linear and finite sums may be rearranged. It satisfies $g(e_j(m))=g_j(m)$.
+
+  *Step 3.* The map $(a,b)\mapsto a+b$ from $A\oplus B$ to $M$ is bijective exactly if $M=A+B$ and $A\cap B=\{0\}$. It is linear by Step 2. Its image is $A+B$, so it is surjective exactly if $M=A+B$. Its kernel consists of the pairs $(a,b)$ with $a=-b$. For these $a\in A\cap B$, and conversely each $c\in A\cap B$ gives the pair $(c,-c)$ of the kernel. So the kernel is $0$ exactly if $A\cap B=\{0\}$.
+
+  *Step 4.* A basis $(b_i)_{i\in I}$ of $M$ gives an isomorphism $R^{(I)}\cong M$, and an isomorphism $R^{(I)}\cong M$ gives a basis indexed by $I$. The map $c\mapsto\sum_ic_ib_i$ from $R^{(I)}$ to $M$ is linear, and it is bijective exactly if $(b_i)$ is a basis, by [[mod.free.coordinates]]. Conversely let $\theta:R^{(I)}\to M$ be an isomorphism, and put $b_i=\theta(e_i(1))$. Then $\theta(c)=\sum_ic_ib_i$, and since $\theta$ is bijective, $(b_i)$ is a basis. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.sum
+requires:
+- atom: mod.free.coordinates
+  capability: apply
+  reason: Coordinates with respect to a basis are an isomorphism onto families of finite support.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only linear map $f:N\to\prod_iM_i$ with $p_i\circ f=f_i$ for all $i$ is $f(n)=(f_i(n))_{i\in I}$.
+  title: Into the product
+- id: s2
+  output: The only linear map $g:\bigoplus_iM_i\to N$ with $g\circ e_i=g_i$ for all $i$ is $g((m_i))=\sum_ig_i(m_i)$.
+  title: Out of the sum
+- id: s3
+  output: The map $(a,b)\mapsto a+b$ from $A\oplus B$ to $M$ is bijective exactly if $M=A+B$ and $A\cap B=\{0\}$.
+  title: Two submodules
+  after:
+  - s2
+- id: s4
+  output: A basis $(b_i)_{i\in I}$ of $M$ gives an isomorphism $R^{(I)}\cong M$, and an isomorphism $R^{(I)}\cong
+    M$ gives a basis indexed by $I$.
+  title: Copies of the ring
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Sum.lean
+  declaration: Arche.Lessons.First.W6Modules.Sum.maps
+  scope: Parts (a) to (d) over any ring with 1, for any index set, with the formulas for the two maps, and the remark
+    that sum and product agree for a finite index set. The proof follows the four steps. The direct sum is the submodule
+    of the families of finite support, as in the text; in (c) the sum of the two submodules is the module of pairs,
+    so its map is checked to be linear directly and not by Step 2, and in (d) the criterion for a basis comes from
+    the certified mod.free.coordinates.

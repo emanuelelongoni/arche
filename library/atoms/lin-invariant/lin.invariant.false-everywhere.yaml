@@ -1,0 +1,19 @@
+id: lin.invariant.false-everywhere
+kind: refuted-claim
+cluster: lin-invariant
+status: draft
+title: Has every operator on a complex space an eigenvector?
+gist: The complex numbers supply the roots, but there must first be a polynomial.
+body: Every operator on a vector space $V\ne\{0\}$ over $\mathbb C$ has an eigenvector.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.eigen
+  capability: read
+  reason: Know what an eigenvector is.
+relations:
+- relation: contrasts-with
+  target: grp.linear.eigenvalue-over-algebraically-closed-field
+  reason: There the dimension is finite.

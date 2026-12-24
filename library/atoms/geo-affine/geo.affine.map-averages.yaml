@@ -1,0 +1,29 @@
+id: geo.affine.map-averages
+kind: statement
+cluster: geo-affine
+status: draft
+title: Affine maps are the maps that respect averages
+gist: The linear part need not be mentioned, because it appears as soon as averages are respected.
+body: |-
+  Let $X$ and $Y$ be affine spaces over a field $K$, and let $f:X\to Y$ be a map.
+
+  (a) The map $f$ is affine if and only if
+  $$f(\lambda_1P_1+\cdots+\lambda_nP_n)=\lambda_1f(P_1)+\cdots+\lambda_nf(P_n)$$
+  for all $n\ge1$, all points $P_1,\ldots,P_n$ of $X$ and all $\lambda_1,\ldots,\lambda_n\in K$ with the sum $1$.
+
+  (b) If $K$ has more than two elements, it is enough that this holds for $n=2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.map
+  capability: read
+  reason: Know what the linear part of a map is.
+- atom: geo.affine.average
+  capability: read
+  reason: The condition speaks of averages.
+relations:
+- relation: same-idea-as
+  target: lin.maps.linear
+  reason: Linear maps respect all sums of multiples, and affine maps those that have a meaning for points.

@@ -61,6 +61,7 @@ Because it says that every competitor has exactly one arrow to the object, or fr
    - *Afterwards the reader can* state the definition with all arrows reversed and find what it describes
    - *Leads to* [What is an end of a category?](#uniqueness): The second proof, made into a subject of its own.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Open sets are maps to a space with two points. There too a thing is known by its maps.
+   - *For the writer:* What a category and an isomorphism are is recalled in the margin and not defined again (the owner, 24 December 2026). Once the inquiry on what is seen through maps has written readings, name the one that introduces them under `needs`.
 2. **What is an end of a category?** 9 atoms.
    - *Answer:* An object with exactly one arrow to every object, or from every object. Two such objects are isomorphic in exactly one way. In sets the ends are the empty set and the sets with one element. For groups they coincide. Rings start with the integers. An order may have no end, or many copies of one.
    - *Opening:* From the ring of integers there is exactly one homomorphism to any ring with identity. So the integers can be found among all rings without mentioning a number.

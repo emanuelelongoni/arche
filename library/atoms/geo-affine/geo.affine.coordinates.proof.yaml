@@ -1,0 +1,75 @@
+id: geo.affine.coordinates.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Coordinates from the first point of the frame
+gist: With one point of the frame as origin, the other weights are the coordinates for a basis, and the first weight
+  is what is left of 1.
+body: |-
+  *The idea*
+
+  Compute every average from the origin $P_0$. Then the weight of $P_0$ is no longer visible.
+
+  *The argument*
+
+  Let $v_i=P_i-P_0$ for $1\le i\le n$. If $\lambda_0+\cdots+\lambda_n=1$, then
+  $$\lambda_0P_0+\cdots+\lambda_nP_n=P_0+\lambda_1v_1+\cdots+\lambda_nv_n.\qquad(1)$$
+
+  *Step 1.* Part (a) holds. The vectors $v_1,\ldots,v_n$ are a basis. So there is exactly one list $\lambda_1,\ldots,\lambda_n$ with $P-P_0=\lambda_1v_1+\cdots+\lambda_nv_n$. By (1) the lists that are wanted arise from it by adding $\lambda_0=1-\lambda_1-\cdots-\lambda_n$.
+
+  *Step 2.* Part (b) holds. The point $P_0$ has the list $1,0,\ldots,0$. If $\mu_1v_1+\cdots+\mu_nv_n=0$, then by (1) the list $1-\mu_1-\cdots-\mu_n,\mu_1,\ldots,\mu_n$ also belongs to $P_0$. As there is only one, all $\mu_i$ are $0$. So the $n+1$ points are independent, and since $X$ has dimension $n$, they form a frame.
+
+  *Step 3.* Part (c) holds. The values at the points of the frame can be read off, since $P_i=1\cdot P_i$. For $i\ge1$ the number $\lambda_i(P)$ is the $i$-th coordinate of $P-P_0$ in the basis $v_1,\ldots,v_n$. So $\lambda_i(P+v)=\lambda_i(P)+\ell_i(v)$, where $\ell_i$ is the linear map that takes this coordinate. For $i=0$ the same holds with $\ell_0=-\ell_1-\cdots-\ell_n$. So all $\lambda_i$ are affine maps.
+
+  Let $n\ge1$, and let $H$ be the set of the points with $\lambda_i(P)=0$. It contains the $n$ points $P_j$ with $j\ne i$, so it is not empty. If $Q$ is one of them, then $H=Q+\ker\ell_i$. The map $\ell_i$ is not $0$, because $\lambda_i$ has the two values $0$ and $1$. So $\dim\ker\ell_i=n-1$, and $H$ is a hyperplane. It is the only one that contains these $n$ points: a hyperplane contains with them all their averages, by [[geo.affine.flat-averages]], and these are all the points of $H$. So it contains $H$, and it is equal to $H$ because both have the dimension $n-1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.coordinates
+requires:
+- atom: geo.affine.independent
+  capability: apply
+  reason: Pass between independent points and independent vectors.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Each vector has exactly one list of coordinates.
+- atom: geo.affine.map
+  capability: recognise
+  reason: See that a coordinate changes by a linear function of the shift.
+- atom: geo.affine.flat-averages
+  capability: apply
+  reason: The zeros of a coordinate contain all averages of the points at which it is 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence and uniqueness for a frame
+- id: s2
+  output: Part (b) holds.
+  title: The converse
+- id: s3
+  output: Part (c) holds.
+  title: The coordinates as maps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The points form a frame, in (a) and (c).
+  used_in:
+  - s1
+  - s3
+- hypothesis: The dimension of $X$ is $n$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Frames.lean
+  declaration: Arche.Lessons.First.G1Affine.Frames.coordinates
+  scope: 'Parts (a), (b) and (c) for n+1 points of an affine space of finite dimension n over any field, by the
+    steps of the prose: formula (1) computed from the first point, the basis of the vectors from it, uniqueness
+    of the list of the first point alone for (b), and the coordinate functionals for (c). That a flat contains the
+    averages of its points is proved in the file, in a form where points of weight 0 may lie outside the flat.'

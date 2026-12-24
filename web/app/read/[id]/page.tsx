@@ -104,7 +104,28 @@ export default async function Read({ params }: Props) {
                 </ul>
               </>
             )}
-            {!next.spine.length && !next.side.length && !next.leads.length && <h2>This path ends here for now</h2>}
+            {next.used.length > 0 && (
+              <>
+                <h2>Built on this elsewhere</h2>
+                <ul className="rows">
+                  {next.used.map((l) => (
+                    <TieRow key={`${l.to.name}.${l.end.handle}`} to={l.to} m={l.end} why={l.reason} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {/* The reason of such a link speaks from the other page, "here" and "there", so its question stands instead. */}
+            {next.from.length > 0 && (
+              <>
+                <h2>Other ways to this page</h2>
+                <ul className="rows">
+                  {next.from.map((l) => (
+                    <TieRow key={`${l.from.name}.${l.start.handle}`} to={l.from} m={l.start} why={l.start.question} />
+                  ))}
+                </ul>
+              </>
+            )}
+            {!next.spine.length && !next.side.length && !next.leads.length && !next.used.length && !next.from.length && <h2>This path ends here for now</h2>}
           </nav>
         )}
         <footer className="colophon">

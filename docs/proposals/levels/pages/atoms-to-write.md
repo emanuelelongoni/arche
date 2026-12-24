@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-190 atoms that the proposed readings need and the library does not hold: 137 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+181 atoms that the proposed readings need and the library does not hold: 130 statement, 18 definition, 12 example, 12 proof, 3 construction, 3 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -99,7 +99,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-161 atoms.
+152 atoms.
 
 ### Groups
 
@@ -254,18 +254,9 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | A combination of points is the same point for every origin exactly when the weights have the sum 1 | What can one do with points when none of them is zero? | The first theorem of the subject. It is proved on the page and certified there, and should be an atom. |
 | statement | A map between affine spaces respects all averages exactly when it is linear up to a shift | What can one do with points when none of them is zero? | It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom. |
-| construction | Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring | When does a plane made only of points and lines have coordinates? | geo.plane.pappus starts from coordinates; the question asks where they come from. |
-| statement | Weyl's law for the number of eigenvalues of the Laplacian of a plane domain | What can be heard of a shape? | The tangent has a rectangle only. |
-| refuted-claim | Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation) | What can be heard of a shape? | comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held. |
-| statement | Poincaré's polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane | Which triangles tile which surface? | The tangent's theorem; the library has the groups and not the tilings. |
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
-| statement | Cauchy's rigidity theorem for convex polyhedra | Can a closed surface move? | The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron, but not the theorem between them. |
-| statement | Resolution of a plane curve singularity by finitely many blow-ups | What does a curve look like at a bad point? | The question's natural end. |
-| statement | The theorem of Riemann and Roch for compact Riemann surfaces | What corrects the first count of functions with given poles? | The question itself. The library has degrees, residues and sheaves and not the theorem. |
-| statement | Serre duality on a compact Riemann surface | What corrects the first count of functions with given poles? | Its other half. |
-| statement | Abel's theorem and the Jacobian | Which points can be the zeros and poles of one function? | What the cubic becomes in higher genus. |
 
 ### Analysis
 

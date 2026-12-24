@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-manifolds
 status: draft
 title: Reduce the dimension until all derivatives vanish
-gist: At a critical point some derivative of some order is not zero, and it serves as a new coordinate that lowers
-  the dimension of the source.
+gist: Where some derivative is not zero, it gives a new coordinate that lowers the dimension of the source, and
+  where all derivatives up to a high order vanish, the image is small.
 body: |-
   *The idea*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* It is enough to prove the following statement $P(m)$ for all $m\ge0$: for every $n\ge0$, every open set $U\subseteq\mathbb R^m$ and every smooth $f:U\to\mathbb R^n$ the critical values of $f$ form a set of measure $0$. Cover $M$ by countably many domains of charts that $f$ maps into domains of charts of $N$. A critical value of $f$ is a critical value for one of these pieces. So the critical values form a union of countably many sets, each of which has measure $0$ in one chart. If a set has measure $0$ in one chart, it has measure $0$ in every other one, where both are defined: a smooth map between open sets of $\mathbb R^n$ stretches distances on a closed cube by a bounded factor, so it sends sets of measure $0$ to sets of measure $0$. The other claims follow. A nonempty open set does not have measure $0$, so it contains regular values. If $\dim M<\dim N$, no derivative is surjective, so all values are critical.
+  *Step 1.* It is enough to prove the following statement $P(m)$ for all $m\ge0$: for every $n\ge0$, every open set $U\subseteq\mathbb R^m$ and every smooth $f:U\to\mathbb R^n$ the critical values of $f$ form a set of measure $0$. Cover $M$ by countably many domains of charts that $f$ maps into domains of charts of $N$. A critical value of $f$ is a critical value for one of these pieces. So the critical values form a union of countably many sets, each of which has measure $0$ in one chart. If a set has measure $0$ in one chart, it has measure $0$ in every other one, where both are defined: a smooth map between open sets of $\mathbb R^n$ stretches distances on a closed cube by a bounded factor, so it sends sets of measure $0$ to sets of measure $0$. The other claims follow. A nonempty open set does not have measure $0$, so it contains regular values. If $\dim M<\dim N$, no derivative is surjective, so every point of $f(M)$ is a critical value.
 
   The statement $P(0)$ is true: for $n=0$ there are no critical points, and for $n\ge1$ the image has at most one point. Now let $m\ge1$, and assume $P(m-1)$. For $n=0$ there are no critical points, so let $n\ge1$. Let $C$ be the set of the critical points of $f:U\to\mathbb R^n$, and for $k\ge1$ let $C_k$ be the set of the points at which all partial derivatives of the orders $1,\ldots,k$ are $0$. Then $C\supseteq C_1\supseteq C_2\supseteq\cdots$.
 

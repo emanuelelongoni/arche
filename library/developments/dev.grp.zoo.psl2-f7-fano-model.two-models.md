@@ -19,7 +19,7 @@ Here are two groups. The first consists of the $2 \times 2$ matrices with determ
 :::pause
 How many elements has each?
 +++
-For an invertible matrix choose the columns one after the other. Over $\mathbb{F}_7$ the first is one of $48$ vectors that are not $0$, and the second is one of the $42$ that are not multiples of the first. The determinant takes each of the six non-zero values equally often, so $48 \cdot 42 / 6 = 336$ matrices have determinant $1$. In pairs $\pm A$ these are $168$.
+For an invertible matrix choose the columns one after the other. Over $\mathbb{F}_7$ the first is one of $48$ vectors that are not $0$, and the second is one of the $42$ that are not multiples of the first. If one multiplies the first column by a number, the determinant is multiplied by it. So the determinant takes each of the six non-zero values equally often, and $48 \cdot 42 / 6 = 336$ matrices have determinant $1$. In pairs $\pm A$ these are $168$.
 
 Over $\mathbb{F}_2$ there are $7$ first columns, then $6$, and then $4$ that are not a sum of multiples of the first two. And $7 \cdot 6 \cdot 4 = 168$.
 :::
@@ -62,10 +62,10 @@ Modulo $7$ the polynomial $x^2 - sx + 1$ has no root for $s = 0$ and $s = \pm 3$
 Now fix one matrix $g$. Its class has as many elements as the index of its centraliser, the group of the matrices that commute with $g$.
 
 :::atom grp.zoo.two-by-two-normal-form | What commutes with a $2 \times 2$ matrix
-Let $g$ be a $2 \times 2$ matrix over a field that is not a multiple of $I$, with trace $s$ and determinant $\delta$. The matrices that commute with $g$ are exactly the matrices $\alpha I + \beta g$, each for one pair $(\alpha, \beta)$. The determinant of $\alpha I + \beta g$ is $\alpha^2 + s\alpha\beta + \delta\beta^2$.
+Let $g$ be a $2 \times 2$ matrix over a field, with trace $s$ and determinant $\delta$. Suppose that $g$ is not a multiple of $I$. The matrices that commute with $g$ are exactly the matrices $\alpha I + \beta g$, each for one pair $(\alpha, \beta)$. The determinant of $\alpha I + \beta g$ is $\alpha^2 + s\alpha\beta + \delta\beta^2$.
 :::
 
-The reason is that for some vector $v$ the two vectors $v$ and $gv$ form a basis. A matrix $h$ that commutes with $g$ is known as soon as one knows $hv$, for $h(gv) = g(hv)$. If $hv = \alpha v + \beta gv$, then $h$ and $\alpha I + \beta g$ agree on $v$ and on $gv$.
+The reason is that for some vector $v$ the two vectors $v$ and $gv$ form a basis. Otherwise $g$ would send every vector to a multiple of itself, and then $g$ is a multiple of $I$. A matrix $h$ that commutes with $g$ is known as soon as one knows $hv$, for $h(gv) = g(hv)$. If $hv = \alpha v + \beta gv$, then $h$ and $\alpha I + \beta g$ agree on $v$ and on $gv$.
 
 So the centraliser of $g$ among the matrices with determinant $1$ has as many elements as the equation $\alpha^2 + s\alpha\beta + \beta^2 = 1$ has solutions.
 
@@ -88,9 +88,9 @@ In the same way one finds $6$ solutions for $s = \pm 1$ and $8$ for $s = \pm 3$.
 
 For the traces $0$, $\pm 1$ and $\pm 3$ one class takes up all matrices with this trace. For the trace $2$, and also for $-2$, there are two classes.
 
-Now we identify $A$ with $-A$. The traces $s$ and $-s$ come together. The class with trace $0$ is halved.
+Now we identify $A$ with $-A$. The traces $s$ and $-s$ come together, and a class with trace $s \neq 0$ becomes one with the class of the negative matrices. For the trace $0$ the matrices $g$ and $-g$ are in the same class. So this class is halved.
 
-:::atom grp.zoo.psl2-f7-classes-and-simplicity | Six classes, and no normal subgroup
+:::atom grp.zoo.psl2-f7-classes-and-simplicity | Six classes, and a simple group
 The group $PSL_2(\mathbb{F}_7)$ has six conjugacy classes, with $1$, $21$, $56$, $42$, $24$ and $24$ elements. Their elements have the orders $1$, $2$, $3$, $4$, $7$ and $7$. The group is simple.
 :::
 
@@ -116,13 +116,13 @@ If one adds $1$, one gets $22$, $25$, $43$, $46$, $49$, $57$, $64$, $67$, $70$, 
 
 ## A first comparison
 
-One can count the elements of each order in $GL_3(\mathbb{F}_2)$ as well.
+One can count the elements of each order in $GL_3(\mathbb{F}_2)$ as well. We do not carry out this count, and we shall not need it.
 
 :::atom grp.linear.eg-element-orders-in-the-groups-of-order-168 | The same numbers
 Both $PSL_2(\mathbb{F}_7)$ and $GL_3(\mathbb{F}_2)$ have $1$, $21$, $56$, $42$ and $48$ elements of the orders $1$, $2$, $3$, $4$ and $7$.
 :::
 
-This is a good reason to believe that the groups are isomorphic. It is not a proof. There are groups that are not isomorphic although these numbers agree.
+This is a good reason to believe that the groups are isomorphic. It is not a proof. For instance, there are two groups of order $16$, one abelian and one not, that both have $1$, $3$, $4$ and $8$ elements of the orders $1$, $2$, $4$ and $8$.
 
 If the numbers did not agree, we would be finished: the groups would be different. As they agree, we need a map.
 
@@ -160,7 +160,7 @@ For the first we use a fact on matrices.
 Over a field, every matrix with determinant $1$ is a product of matrices that have ones on the diagonal and at most one other entry that is not $0$.
 :::
 
-This is elimination. To multiply by such a matrix is to add a multiple of one row to another.
+This is elimination. To multiply by such a matrix from the left is to add a multiple of one row to another. For two rows: if the first column is not already $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$, make the lower entry non-zero, then the upper one $1$, then the lower one $0$. The determinant is still $1$, so the lower right entry is now $1$, and one more step gives $I$.
 
 :::atom grp.zoo.psl2-f7-presentation.proof-normal-form-and-count | At most $168$ words
 *Everything is reached.* The matrix with the rows $(1, x)$ and $(0, 1)$ is $t^x$. And $wt^{-x}w^{-1}$ has the rows $(1, 0)$ and $(x, 1)$. So $t$ and $w$ generate the group.
@@ -171,7 +171,7 @@ This is elimination. To multiply by such a matrix is to add a multiple of one ro
 
 $$\omega\tau\omega = \tau^{-1}\omega\tau^{-1}, \qquad \omega\tau^{-1}\omega = \tau\omega\tau .$$
 
-So $\omega\tau^k\omega$ lies in $B\omega B$ for $k = \pm 1$. The other residues except $0$ are $\pm 2$ and $\pm 4$. Here $\tau^{\pm 2} = \mu\tau^{\pm 1}\mu^{-1}$ and $\tau^{\pm 4} = \mu^2\tau^{\pm 1}\mu^{-2}$, and $\omega$ can be moved past the powers of $\mu$. So $\omega\tau^k\omega$ lies in $B\omega B$ for these as well.
+Let $B\omega B$ be the set of all products $b\omega b'$ with $b$ and $b'$ in $B$. So $\omega\tau^k\omega$ lies in $B\omega B$ for $k = \pm 1$. The other residues except $0$ are $\pm 2$ and $\pm 4$. Here $\tau^{\pm 2} = \mu\tau^{\pm 1}\mu^{-1}$ and $\tau^{\pm 4} = \mu^2\tau^{\pm 1}\mu^{-2}$, and $\omega$ can be moved past the powers of $\mu$. So $\omega\tau^k\omega$ lies in $B\omega B$ for these as well. For $k = 0$ it is $e$, which lies in $B$.
 
 *Two kinds of words.* Hence the set $B \cup B\omega B$ does not grow if one multiplies from the right by $\tau$, $\mu$ or $\omega$. It contains $e$, so it is all of $P$. In $\omega\tau^k\mu^j$ the power of $\mu$ can be moved to the left past $\tau$ and $\omega$. So the elements of $B\omega B$ have the form $\tau^i\mu^j\omega\tau^k$, and there are at most $21 \cdot 7 = 147$.
 
@@ -186,7 +186,7 @@ Take these matrices over $\mathbb{F}_2$:
 
 $$T = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \quad M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \quad W = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} .$$
 
-To see what they do, begin with $e_1$ and apply $T$ again and again. One gets
+Let $e_1$, $e_2$, $e_3$ be the vectors with a single $1$, in the first, second and third place. To see what the matrices do, begin with $e_1$ and apply $T$ again and again. One gets
 
 $$e_1,\ \ e_2,\ \ e_3,\ \ e_1 + e_2,\ \ e_2 + e_3,\ \ e_1 + e_2 + e_3,\ \ e_1 + e_3,$$
 
@@ -236,10 +236,10 @@ It acts transitively on both. So the stabiliser of one of the eight points has $
 
 ## Problems
 
-In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the full power of $p$ in $168$. In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, $I$ is the identity matrix.
+In the first problem the *Sylow $p$-subgroups* are the subgroups whose order is the full power of $p$ in $168$. In the second, $P^2(\mathbb{F}_2)$ is the Fano plane, $P^1(\mathbb{F}_7)$ is the projective line with eight points, and $A_n$ is the group of the even permutations of $n$ points. In the last, a vector is written without brackets and commas, so that $100$ stands for $e_1$.
 
 ::problem x.grp.linear.exceptional-isomorphisms.02
 
 ::problem x.grp.linear.exceptional-isomorphisms.10
 
-::problem x.grp.zoo.matrix-groups-over-small-fields.13
+::problem x.grp.linear.projective-space.07

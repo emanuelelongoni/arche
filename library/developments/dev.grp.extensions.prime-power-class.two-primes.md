@@ -37,7 +37,7 @@ The size of the class is the index of the centraliser of $c$ in $G$. [All of $Q$
 :::
 
 [^tower]: ![tower]
-  The centraliser of $c$ lies between $Q$ and $G$. The two indices have the product $p^a$, so each is a power of $p$.
+  The centraliser $C(c)$ lies between $Q$ and $G$. The index of $Q$ is $p^a$.
 
 If $k = 0$, then $c$ commutes with everything, and $G$ has a centre that is not $\lbrace e \rbrace$. If $k \ge 1$, there is a class whose size is a power of a prime and greater than $1$. We shall see that a simple group has no such class.
 
@@ -51,7 +51,7 @@ From this the answer to our question follows quickly.
 Let $p$ and $q$ be primes and $a, b \ge 0$. Every group of order $p^aq^b$ is solvable. So if it is simple, it is abelian.
 :::
 
-A group is *solvable* if it can be built up in steps from abelian groups. What we need is this: abelian groups are solvable, groups whose order is a power of a prime are solvable, and if a normal subgroup $N$ and the quotient $G/N$ are solvable, then so is $G$.
+A group $G$ is *solvable* if there are subgroups $\lbrace e \rbrace = G_0 \le G_1 \le \cdots \le G_r = G$, each normal in the next one, such that every quotient $G_{i+1}/G_i$ is abelian. So a simple group that is solvable is abelian. What we need is this: abelian groups are solvable, groups whose order is a power of a prime are solvable, and if a normal subgroup $N$ and the quotient $G/N$ are solvable, then so is $G$.
 
 :::atom grp.solvable.burnside-paqb.proof-prime-power-class | From classes to orders
 Suppose that some group of this kind is not solvable. Take one, $G$, of least order.
@@ -87,22 +87,22 @@ Let $n$ be the order of $c$. Then $\rho(c)^n$ is the identity. It is known that 
 
 $$\frac{\chi(c)}{\chi(e)} = \frac{\zeta_1 + \cdots + \zeta_d}{d}$$
 
-is the average of $d$ points of [the unit circle][^average]. If the points are not all equal, the average lies inside the circle.
+is the average of $d$ points of [the unit circle][^average]. If the points are not all equal, the average lies inside the circle. If they are all equal, $\rho(c)$ is a scalar.
 
 [^average]: ![average]
   Four points of the unit circle and their average, the light green point. It lies on the circle only if all four are equal.
 
 :::pause
-What does it mean for $\rho(c)$ if the average has absolute value $1$?
+Let $c$ have order $2$ and $\chi(e) = 3$. Which values can $\chi(c)$ have, and for which of them is $\rho(c)$ a scalar?
 +++
-Then all $\zeta_i$ are equal to one number $\zeta$. So the diagonal matrix is $\zeta$ times the identity, and $\rho(c)$ is a scalar.
+The entries are $1$ or $-1$. So $\chi(c)$ is $3$, $1$, $-1$ or $-3$. For $3$ and $-3$ all entries are equal, and $\rho(c)$ is a scalar. For $1$ and $-1$ the average is $\pm\frac13$, inside the circle, and $\rho(c)$ is not a scalar.
 :::
 
 ## Numbers that behave like integers
 
 An average of roots of unity can be any of a great many numbers. Now the arithmetic comes in.
 
-A complex number is an *algebraic integer* if it is a root of a polynomial with integer coefficients whose leading coefficient is $1$. Roots of unity are algebraic integers. For instance $\frac12$ is not one, and this is part of what we use. We take the following facts from the theory of characters, without proof.
+A complex number is an *algebraic integer* if it is a root of a polynomial with integer coefficients whose leading coefficient is $1$. Roots of unity are algebraic integers. For instance $\frac12$ is not one, and this is part of what we use. We take the following facts from algebra and from the theory of characters, without proof.
 
 1. Sums and products of algebraic integers are algebraic integers. A rational number is an algebraic integer only if it is an integer.
 2. If the average of some roots of unity is an algebraic integer, it is $0$, or the roots of unity are all equal.
@@ -123,7 +123,7 @@ $$\frac{\chi(c)}{\chi(e)} = a \cdot \frac{|C|\,\chi(c)}{\chi(e)} + b \cdot \chi(
 By the third fact the first fraction on the right is an algebraic integer. And $\chi(c)$ is a sum of roots of unity. So everything on the right is an algebraic integer.
 :::
 
-Here we see why the size of the class should be a power of one prime. If $|C| = p^k$, we only have to avoid the degrees that are divisible by $p$.
+Here we see why the size of the class should be a power of one prime. If $|C| = p^k$, we only have to avoid the degrees that are divisible by $p$, and the characters with $\chi(c) = 0$, which tell us nothing.
 
 :::atom grp.extensions.prime-power-class.proof | A character that is prime to $p$
 Let $C$ be a class with $p^k$ elements, $k \ge 1$, and let $c$ be in $C$. Then $c \neq e$.
@@ -163,12 +163,12 @@ Counting excludes one order after another. The characters exclude infinitely man
 
 - To prove something about all groups of a certain kind of order, take a counterexample of least order. Often it is simple, and that is a great deal of information.
 - To find a normal subgroup, look for a representation that is not trivial, and for an element that is seen in it as something simple.
-- If a number is an integer in a suitable sense and also small, there are few possibilities.
+- If an average of roots of unity is an algebraic integer, it is $0$, or the roots of unity are all equal.
 - To find an object with a good property, assume that all are bad, and add up.
 
 ## Problems
 
-In the second problem $[G : Z]$ is the index of the centre. It is known that $\sum_{g \in G} |\chi(g)|^2 = |G|$ for an irreducible character $\chi$, and this may be used. In the last, a *$p$-complement* of a finite group $G$ is a subgroup whose order is the largest divisor of $|G|$ that $p$ does not divide.
+In the second problem $[G : Z]$ is the index of the centre. The solution uses the group $D_4$ of the symmetries of a square, in which $r$ is a quarter turn, and the quaternion group $Q_8$ of order $8$. It is known that $\sum_{g \in G} |\chi(g)|^2 = |G|$ for an irreducible character $\chi$, and this may be used. In the last, a *$p$-complement* of a finite group $G$ is a subgroup whose order is the largest divisor of $|G|$ that $p$ does not divide.
 
 ::problem x.grp.solvable.orders-and-symmetric-groups.05
 

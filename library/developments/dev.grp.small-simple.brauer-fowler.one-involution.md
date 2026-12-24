@@ -14,7 +14,7 @@ assumes:
 
 An *involution* is an element of order $2$. In $A_5$ take $t = (1\,2)(3\,4)$. Which elements commute with it? Only four: $e$, $t$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$.
 
-Now forget $A_5$. Suppose that someone has a finite simple group $G$ and tells us only this: some involution in it commutes with exactly four elements. How large can $G$ be? Could it have a million elements? Or could we say that it is too large, without having seen it?
+Now forget $A_5$. Suppose that someone has a finite simple group $G$ and tells us only this: some involution in it commutes with exactly four elements. How large can $G$ be? Is there any limit at all?
 
 ## Few that commute, many that are conjugate
 
@@ -50,7 +50,7 @@ So all possible $x$ lie in one coset of the centraliser of $g$. And $y = x^{-1}g
 Here are the two sides of the count. If there are many involutions, there are very many pairs. If all centralisers $C_G(g)$ are small, each $g$ takes only [few of the pairs][^pairs]. Both cannot be true.
 
 [^pairs]: ![pairs]
-  Each pair of different involutions $(x, y)$ is assigned to its product $g \neq e$. If there are more pairs than elements, some element takes several, and then many elements commute with it.
+  Each pair of different involutions $(x, y)$ is assigned to its product $g \neq e$. If there are more pairs than elements, some element takes several. At least as many elements commute with it.
 
 :::pause
 In $A_5$ there are $15$ involutions, so $15 \cdot 14 = 210$ pairs of different ones. Conclude that some element $g \neq e$ commutes with at least four elements.
@@ -83,12 +83,12 @@ And $\frac{|G|}{c}$ is the index of the centraliser of the $g$ for which $c$ is 
 *The last sentence.* If $t$ is in the centre of a simple group, the group is abelian and has two elements. Otherwise the order is bounded by a number that depends only on $m = |C|$. And there are only finitely many groups of each order.
 :::
 
-For $m = 4$ the bound is $31!$. This is a number with $34$ digits. So one cannot search through all groups up to there. It is not the value of the bound that matters. What matters is that there is one.
+For $m = 4$ the bound is $31!$. This is a number with $34$ digits. So one cannot search through all groups up to there. It is not the value of the bound that matters. What matters is that there is one. We asked whether there is any limit. There is, and it depends only on $m$.
 
 :::pause
-Can an involution in a finite simple group that is not abelian commute with only two elements, $e$ and itself?
+Can an involution $t$ in a finite simple group that is not abelian commute with only two elements, $e$ and itself?
 +++
-No, and here a much better argument helps. Take a Sylow $2$-subgroup $S$ that contains $t$. The centre of $S$ has an element $z \neq e$. If $z \neq t$, then $e$, $t$, $z$ commute with $t$. If $z = t$, all of $S$ commutes with $t$. So $S$ has only two elements, and $|G|$ is twice an odd number. Such a group has a normal subgroup of index $2$. If this is $\lbrace e \rbrace$, then $G$ has two elements and is abelian.
+No. Here an argument helps that does not count pairs. Take a Sylow $2$-subgroup $S$ that contains $t$. The centre of $S$ has an element $z \neq e$. If $z \neq t$, then $e$, $t$, $z$ commute with $t$. If $z = t$, all of $S$ commutes with $t$. So $S$ has only two elements, and $|G|$ is twice an odd number. Such a group has a normal subgroup of index $2$. If this is $\lbrace e \rbrace$, then $G$ has two elements and is abelian. Otherwise $G$ is not simple.
 :::
 
 ## Why one began with involutions
@@ -97,9 +97,9 @@ The theorem is from 1955. It suggested a plan. Suppose that one wants to find al
 
 The plan needs an involution in the group. By Cauchy's theorem there is one if the order is even. Can the order of a finite simple group that is not abelian be odd? Burnside had asked this. In 1963 Feit and Thompson proved that it cannot. Their proof has more than $250$ pages. So the plan reaches every finite simple group that is not abelian.
 
-And it has worked in many cases. For instance it is known that $A_5$ is the only finite simple group with an involution whose centraliser has exactly four elements. Several of the exceptional simple groups were found in this way: one took a group $C$ that did not occur in any known simple group, and asked what a simple group with this centraliser would look like.
+And it has worked in many cases. For instance it is known that $A_5$ is the only finite simple group with an involution whose centraliser has exactly four elements. Several of the simple groups that belong to no infinite family, the *sporadic* ones, were found in this way: one took a possible group $C$ and asked what a simple group with this centraliser would look like.
 
-Why just involutions? The proof used it at one point only. If $x$ and $y$ are their own inverses, $x$ turns the product $xy$ into its inverse. For elements of order $3$ there is nothing like that.
+Why just involutions? The main point where the proof used it is this. If $x$ and $y$ are their own inverses, $x$ turns the product $xy$ into its inverse. For elements of order $3$ there is nothing like that.
 
 ## What to take with you
 

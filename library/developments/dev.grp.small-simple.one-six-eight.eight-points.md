@@ -21,14 +21,14 @@ on the eight points $0, 1, \ldots, 6, \infty$, where one computes modulo $7$. Is
 
 ## What the order gives
 
-The number of Sylow $7$-subgroups divides $24$ and is $1$ modulo $7$. So it is $1$ or $8$. If it were $1$, the subgroup would be normal. So there are eight. These are our eight things.
+Let $n_p$ be the number of Sylow $p$-subgroups. The number $n_7$ divides $24$ and is $1$ modulo $7$. So it is $1$ or $8$. If it were $1$, the subgroup would be normal. So there are eight. These are our eight things.
 
 The group $G$ moves them by conjugation. The elements that move none of them form a normal subgroup. It is not $G$, since any two Sylow subgroups are conjugate and there are eight. So it is $\lbrace e \rbrace$, and $G$ is a group of permutations of eight things.
 
 :::pause
 Why has $G$ no element of order $21$?
 +++
-The order of a permutation is the least common multiple of the lengths of its cycles. For the order $21$ one needs a cycle of length $7$, and another one of length $3$ or $6$. That takes at least ten points, and there are eight.
+The order of a permutation is the least common multiple of the lengths of its cycles. For the order $21$ some length must be a multiple of $7$. As there are only eight points, it is $7$ itself. Another length must be a multiple of $3$. But outside a cycle of length $7$ only one point is left.
 :::
 
 :::atom grp.sylow.simple-168-first-facts | First facts
@@ -45,12 +45,12 @@ Let $G$ be a simple group of order $168$, and let $P$ be a Sylow $7$-subgroup.
 
 *Part 2.* There are eight of them, and they are all conjugate. So the index of the normaliser is $8$.
 
-*Part 3.* A group with $21$ elements contains an element $x$ of order $7$ and an element $y$ of order $3$. If $N_G(P)$ were abelian, $xy$ would have order $21$. There is no such element. If an element outside $P$ commuted with all of $P$, then the centraliser of $P$ would be all of $N_G(P)$. So $y$ would commute with $x$, and $xy$ would again have order $21$.
+*Part 3.* A group with $21$ elements contains an element $x$ of order $7$ and an element $y$ of order $3$. If $N_G(P)$ were abelian, $xy$ would have order $21$. There is no such element. The elements that commute with all of $P$ form a subgroup of $N_G(P)$ that contains $P$. So it has $7$ or $21$ elements. If it had $21$, then $y$ would commute with $x$, and $xy$ would again have order $21$. So it is $P$.
 
 *Part 4.* The number of Sylow $3$-subgroups divides $56$ and is $1$ modulo $3$. So it is $1$, $4$, $7$ or $28$. It is not $1$, as $G$ is simple, and not $4$, by part 1. The number of Sylow $2$-subgroups divides $21$. It is not $1$ and not $3$ for the same reasons.
 :::
 
-Two questions are open: $7$ or $28$, and $7$ or $21$. Counting does not settle them at once. We leave them and look at the eight points.
+Two questions are open: $7$ or $28$, and $7$ or $21$. The order and these simple counts do not settle them. We leave them and look at the eight points.
 
 ## Seven points in a circle
 
@@ -67,7 +67,7 @@ Give one of the seven points the number $0$, and go on along the cycle. Then [$p
 [^circle]: ![circle]
   The subgroup $P$ fixes itself and turns the other seven round. The number $0$ can be given to any of them.
 
-The stabiliser of the point $\infty$ is the normaliser $N_G(P)$ with its $21$ elements. What are the other elements?
+The stabiliser of the point $\infty$ is the normaliser $N_G(P)$ with its $21$ elements. What are the elements outside $P$?
 
 :::pause
 Let $u$ be an element of $N_G(P)$, so that $upu^{-1} = p^a$ for some $a$. Show that $u$ is a map $z \mapsto az + b$.
@@ -94,9 +94,9 @@ $Q$ has order $3$, so it is one of them, and the others are its conjugates. Each
 So the normaliser $N_G(Q)$ has $168/28 = 6$ elements. It contains an element $t$ of order $2$. This $t$ carries the set $\lbrace 0, \infty \rbrace$ of the points fixed by $Q$ to itself. It does not fix both, since only $Q$ does this, and $Q$ has no element of order $2$. So $t$ [exchanges $0$ and $\infty$][^exchange].
 
 [^exchange]: ![exchange]
-  The two cycles of $q$, and an element $t$ that exchanges $0$ with $\infty$ and one cycle with the other. Its direction round the cycles is the opposite one.
+  The two cycles of $q$, and the two points that $q$ fixes. An element $t$ exchanges these two points.
 
-Does $t$ commute with $q$? Here we need a theorem of Burnside, which we use without proof. *If a Sylow subgroup $Q$ of a finite group lies in the centre of its normaliser, the elements of some normal subgroup, together with those of $Q$, make up the group, and the two have only $e$ in common.* If $t$ commuted with $q$, the group $N_G(Q)$ would be abelian. So $G$ would have a normal subgroup with $168/3 = 56$ elements. But $G$ is simple. So $tqt^{-1}$ is not $q$, and it must be $q^{-1}$.
+Does $t$ commute with $q$? Here we need a theorem of Burnside, which we use without proof. *Suppose that a Sylow subgroup $Q$ of a finite group $G$ lies in the centre of its normaliser. Then there is a normal subgroup $N$ with $N \cap Q = \lbrace e \rbrace$ such that every element of $G$ is a product $nq$ with $n$ in $N$ and $q$ in $Q$.* If $t$ commuted with $q$, the group $N_G(Q)$ would be abelian. So $G$ would have a normal subgroup with $168/3 = 56$ elements. But $G$ is simple. So $tqt^{-1}$ is not $q$, and it must be $q^{-1}$.
 
 :::atom grp.small-simple.one-six-eight | Only one group
 Every simple group of order $168$ is isomorphic to $PSL_2(\mathbb{F}_7)$. One can number its eight Sylow $7$-subgroups by $0, 1, \ldots, 6, \infty$ so that the group acts on them by conjugation as the group generated by
@@ -105,7 +105,7 @@ $$z \mapsto z + 1, \qquad z \mapsto 2z, \qquad z \mapsto -\frac{1}{z} .$$
 :::
 
 :::atom grp.small-simple.one-six-eight.proof | The last element is a fraction
-We have found $p$, $q$ and $t$. What is $t$ on the other six points? As $tqt^{-1} = q^{-1}$, it carries the two cycles of $q$ to the two cycles of $q$ and reverses their direction.
+We have found $p$, $q$ and $t$. What is $t$ on the other six points? As $tqt^{-1} = q^{-1}$, it carries each cycle of $q$ to a cycle of $q$ and reverses the direction of the arrows.
 
 *The two cycles are exchanged.* Every element of $G$ is an even permutation of the eight points, for the even ones form a subgroup of index $1$ or $2$, and $G$ has none of index $2$. If $t$ carried each of the two cycles to itself, it would reverse a circle of three points. So it would exchange two of them and fix the third, in each cycle. With $0$ and $\infty$ this makes three exchanged pairs, and $t$ would be odd.
 
@@ -113,10 +113,10 @@ We have found $p$, $q$ and $t$. What is $t$ on the other six points? As $tqt^{-1
 
 *The right number.* With $t$ also $tq$ and $tq^2$ are in $G$. They send $z$ to $\frac{a}{2z}$ and to $\frac{a}{4z}$. The numbers $a$, $\frac{a}{2}$ and $\frac{a}{4}$ are $3$, $5$ and $6$ in some order. And $6 = -1$. So $G$ contains $z \mapsto -\frac{1}{z}$.
 
-The three maps generate $PSL_2(\mathbb{F}_7)$, which has $168$ elements. So $G$ is this group.
+The maps $z \mapsto z + 1$ and $z \mapsto -\frac{1}{z}$ alone generate $PSL_2(\mathbb{F}_7)$. This is elimination for matrices with two rows. And $PSL_2(\mathbb{F}_7)$ has $168$ elements. So $G$ is this group.
 :::
 
-The group $GL_3(\mathbb{F}_2)$ is simple and has $168$ elements as well. So it is isomorphic to $PSL_2(\mathbb{F}_7)$. We have not used this, and no matrices over two elements have occurred.
+Let $GL_3(\mathbb{F}_2)$ be the group of the invertible $3 \times 3$ matrices with entries $0$ and $1$, where one computes modulo $2$. It has $168$ elements too, and it is known to be simple. So by the theorem it must be isomorphic to $PSL_2(\mathbb{F}_7)$, although it does not look like it.
 
 ## The question that was left
 
@@ -124,11 +124,13 @@ The group $GL_3(\mathbb{F}_2)$ is simple and has $168$ elements as well. So it i
 The order alone leaves $n_7 = 8$, and for $n_3$ the numbers $7$ and $28$, and for $n_2$ the numbers $7$ and $21$. In $PSL_2(\mathbb{F}_7)$ they are $n_7 = 8$, $n_3 = 28$ and $n_2 = 21$.
 :::
 
-For $n_2$ we could decide nothing as long as we knew only the order. Now that we know the group, it is enough to look. In the plane with seven points, a point together with a line through it is called a *flag*. There are $7 \cdot 3 = 21$ flags. In $GL_3(\mathbb{F}_2)$ the matrices that keep a given flag form a subgroup with $168/21 = 8$ elements, and one can show that different flags have different subgroups. So there are at least $21$ Sylow $2$-subgroups, and more are not possible.
+For $n_2$ the first facts left $7$ and $21$. Now that we know the group, it is enough to look, and the best place to look is $GL_3(\mathbb{F}_2)$. Take a vector $v \neq 0$ and a subspace of dimension two that contains it. Such a pair is called a *flag*. There are seven vectors $v$ and three subspaces for each, so there are $21$ flags. An invertible matrix can carry any flag to any other. So the matrices that keep a given flag form a subgroup with $168/21 = 8$ elements.
+
+Can two flags have the same subgroup? If the flag is $e_1$ and the span of $e_1$ and $e_2$, the subgroup consists of the upper triangular matrices. These fix no vector $v \neq 0$ except $e_1$, and they keep no subspace of dimension two except this one. So the subgroup determines the flag. So there are at least $21$ Sylow $2$-subgroups, and more are not possible.
 
 ## The plan in general
 
-It is the plan by which one also shows that a simple group with $60$ elements is $A_5$.
+We let the unknown group move something, and then we found out what the movements are. In the same way one shows that a simple group with $60$ elements is $A_5$.
 
 | | order $60$ | order $168$ |
 |---|---|---|
@@ -153,10 +155,10 @@ For the number eight. To see $G$ as a group of permutations. To exclude the indi
 
 ## Problems
 
-In the first problem you may use what has been shown on this page. For the last one, it helps to know that there is a field $\mathbb{F}_8$ with eight elements, in which $x + x = 0$ for all $x$.
+In the first problem you may use what has been shown on this page. The second is about a proof that is much shorter than ours. For the last one, it helps to know that there is a field $\mathbb{F}_8$ with eight elements, in which $x + x = 0$ for all $x$.
 
 ::problem x.grp.sylow.order-60-and-168.14
 
-::problem x.grp.zoo.matrix-groups-over-small-fields.16
+::problem x.grp.linear.exceptional-isomorphisms.05
 
 ::problem x.grp.classification.simple-groups-up-to-200.11

@@ -28,9 +28,9 @@ One can do this by hand, or let a computer do it. [Eight orders][^sieve] up to $
 $$56,\ 60,\ 105,\ 120,\ 132,\ 144,\ 168,\ 180 .$$
 
 [^sieve]: ![sieve]
-  The orders up to $200$ that pass the four tests. In the end only the two dark ones remain.
+  The orders between $50$ and $200$ that pass the four tests. For the two dark ones we know a simple group.
 
-We know a simple group with $60$ elements and one with $168$. What about the others?
+We know a simple group with $60$ elements, namely $A_5$, and one with $168$. The second is $PSL_2(\mathbb{F}_7)$, the group of the $2 \times 2$ matrices of determinant $1$ over the residues modulo $7$, where $A$ and $-A$ count as the same. What about the others?
 
 ## Is there room?
 
@@ -43,12 +43,12 @@ Two different subgroups of order $7$ have only $e$ in common. So there are $8 \c
 The same idea removes $105 = 3 \cdot 5 \cdot 7$. Here $n_7$ divides $15$ and is $1$ modulo $7$, so it would be $15$. And $n_5$ divides $21$ and is $1$ modulo $5$, so it would be $21$. That makes $15 \cdot 6 = 90$ elements of order $7$ and $21 \cdot 4 = 84$ of order $5$. [There is no room for them][^room].
 
 [^room]: ![room]
-  The elements of two different orders that a simple group would need, for the orders $105$ and $132$. The red line marks the elements that there are.
+  The elements of order $7$ and of order $5$ that a simple group of order $105$ would need. The red line marks how many elements there are.
 
 :::pause
 Remove $132 = 4 \cdot 3 \cdot 11$ in the same way.
 +++
-$n_{11}$ divides $12$ and is $1$ modulo $11$, so it is $12$. This gives $120$ elements of order $11$. And $n_3$ divides $44$ and is $1$ modulo $3$, so it is $1$, $4$ or $22$. It is not $1$. It is not $4$, for $132$ does not divide $\frac{4!}{2} = 12$. So it is $22$, and this gives $44$ elements of order $3$. Together these are more than $132$.
+$n_{11}$ divides $12$ and is $1$ modulo $11$, so it is $12$. This gives $120$ elements of order $11$. And $n_3$ divides $44$ and is $1$ modulo $3$, so it is $1$, $4$ or $22$. It is not $1$, as $G$ is simple. It is not $4$, for $132$ does not divide $\frac{4!}{2} = 12$. So it is $22$, and this gives $44$ elements of order $3$. Together these are more than $132$.
 :::
 
 This works well if a prime divides the order only once. For then two different Sylow subgroups have only $e$ in common, and one can count. The three orders that are left are harder: $120$, $144$ and $180$.
@@ -74,9 +74,9 @@ Suppose that $G$ is simple. Then $A_6$ has a subgroup $G'$ of index $3$. Let $A_
 The simple group that we wanted to exclude was not attacked directly. We placed it in a larger simple group, about which we know more, and the larger one refused.
 
 :::pause
-Which number replaces the $3$ if a simple group has a subgroup of index $k > 1$? Say in general what a simple group $A$ with more than two elements forbids.
+A simple group $A$ has a subgroup of index $k > 1$. What follows for the number of elements of $A$?
 +++
-If $A$ has a subgroup of index $k > 1$, then $A$ moves the $k$ cosets. As it is simple, it is isomorphic to a subgroup of $S_k$. So $|A|$ divides $k!$. For $|A| = 360$ this excludes $k = 2, 3, 4, 5$.
+$A$ moves the $k$ cosets, and not all its elements leave them in place. As it is simple, it is isomorphic to a subgroup of $S_k$. So $|A|$ divides $k!$. For $|A| = 360$ this excludes $k = 2, 3, 4, 5$.
 :::
 
 ## Look where two subgroups meet
@@ -104,14 +104,14 @@ Now look at [the normaliser of $D$][^meet]. Groups with nine elements are abelia
 No group of order $144$ is simple. For the normaliser $N$ of $D$ contains all products of an element of $P$ and one of $Q$. There are $\frac{9 \cdot 9}{3} = 27$ of them. The order of $N$ is a multiple of $9$, it divides $144$, and it is at least $27$. So it is $36$, $72$ or $144$. If it is $144$, then $D$ is normal in $G$. If not, $G$ has a subgroup of index $4$ or $2$, and then $144$ would have to divide $4!$ or $2!$.
 :::
 
-That is a new test. If two Sylow subgroups overlap, the overlap knows both of them, and its normaliser is too large.
+That is a new test. If two abelian Sylow subgroups have more than $e$ in common, the normaliser of the common part contains both of them. Often this is too large for a simple group.
 
 ## Two cases and two ideas
 
-For $180 = 4 \cdot 9 \cdot 5$ the number $n_5$ divides $36$ and is $1$ modulo $5$. So it is $6$ or $36$.
+Let $G$ be simple of order $180 = 4 \cdot 9 \cdot 5$. The number $n_5$ divides $36$ and is $1$ modulo $5$, and it is not $1$. So it is $6$ or $36$.
 
 :::pause
-Let $n_5 = 6$. Use the first of the two ideas.
+Let $n_5 = 6$. Look inside the alternating group.
 +++
 Then $G$ is isomorphic to a subgroup of $A_6$ of index $\frac{360}{180} = 2$. A subgroup of index $2$ is normal. But $A_6$ is simple.
 :::
@@ -123,7 +123,7 @@ No group of order $180$ is simple.
 :::
 
 :::atom grp.classification.no-simple-of-order-180.proof-sylow-3-intersection | First too many, then too large
-The case $n_5 = 6$ is done. Let $n_5 = 36$. The number $n_3$ divides $20$ and is $1$ modulo $3$. So it is $4$ or $10$, and it is not $4$, since $180$ does not divide $12$. So there are ten Sylow $3$-subgroups, each with nine elements.
+The case $n_5 = 6$ is done. Let $n_5 = 36$. The number $n_3$ divides $20$ and is $1$ modulo $3$. It is not $1$, so it is $4$ or $10$. And it is not $4$, since $180$ does not divide $12$. So there are ten Sylow $3$-subgroups, each with nine elements.
 
 If any two of them had only $e$ in common, there would be $10 \cdot 8 = 80$ elements of order $3$ or $9$. But only $35$ elements except $e$ are left. So there are two, $P$ and $Q$, for which $D = P \cap Q$ has three elements.
 
@@ -139,7 +139,7 @@ A simple group that is not abelian and has at most $200$ elements has $60$ or $1
 :::
 
 :::atom grp.classification.simple-up-to-200.proof-sieve-then-hand-cases | Sieve first, then work
-There is none with fewer than $60$ elements. From $60$ to $200$ only the orders $60$, $105$, $120$, $132$, $144$, $168$ and $180$ pass the four tests. For $105$ and $132$ there is no room, and the other three have just been removed. The groups $A_5$ and $PSL_2(\mathbb{F}_7)$ are simple.
+Fewer than $60$ elements: only the order $56$ passes the four tests, and it has been removed. From $60$ to $200$ only the orders $60$, $105$, $120$, $132$, $144$, $168$ and $180$ pass the four tests. For $105$ and $132$ there is no room, and the other three have just been removed. The groups $A_5$ and $PSL_2(\mathbb{F}_7)$ are simple.
 :::
 
 One can say more. Each of the two orders belongs to only one simple group. This needs its own proofs.
@@ -167,9 +167,9 @@ There is no fixed rule. If a prime divides the order just once, count its elemen
 
 ## Problems
 
-The third problem is about a group that is not simple, so that one can see where the argument for $180$ would break. Here $\operatorname{Syl}_p(G)$ is the set of the Sylow $p$-subgroups of $G$.
+The first problem gives a second way to begin with the order $144$. The third is about a group that is not simple, so that one can see where the argument for $180$ would break. Here $\operatorname{Syl}_p(G)$ is the set of the Sylow $p$-subgroups of $G$.
 
-::problem x.grp.classification.simple-groups-up-to-200.02
+::problem x.grp.classification.simple-groups-up-to-200.03
 
 ::problem x.grp.classification.simple-groups-up-to-200.06
 

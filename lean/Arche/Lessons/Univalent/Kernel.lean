@@ -382,14 +382,67 @@ lemma partB (hf : ∀ n, Riemann (f n) (U n)) (hρ : 0 < ρ) (disc : ∀ n, ball
   rw [unique hG hF (s hz)] at this
   exact not_lt.mpr le this
 
+/-! ### Step 6 -/
+
+/-- Part (c): the inverse functions converge uniformly on compact subsets of the image. The second
+step, applied on a small disc around `F⁻¹ w`, puts a neighbourhood of `w` into the image of this disc
+under `f n`. So `(f n)⁻¹` and `F⁻¹` both map this neighbourhood into the small disc. -/
+lemma partC (hf : ∀ n, Riemann (f n) (U n)) (hF : Riemann F W) (u : Uniform f F) (sub : C ⊆ W)
+    (cC : IsCompact C) :
+    TendstoUniformlyOn (fun n => invFunOn (f n) D) (invFunOn F D) atTop C := by
+  rw [← tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact cC,
+    Metric.tendstoLocallyUniformlyOn_iff]
+  intro ε e0 w hw
+  obtain ⟨z,hz,rfl⟩ := hF.bij.surjOn (sub hw)
+  obtain ⟨r,r0,hr⟩ := nhds_basis_closedBall.mem_iff.mp (nhds_D hz)
+  obtain ⟨δ,δ0,hδ⟩ := exists_between (lt_min r0 (half_pos e0))
+  have sD : closedBall z δ ⊆ D :=
+    (closedBall_subset_closedBall (hδ.le.trans (min_le_left _ _))).trans hr
+  -- the small disc as an image of `D`
+  let A : ℂ → ℂ := fun x => z + δ * x
+  have mA {x : ℂ} (hx : x ∈ D) : A x ∈ ball z δ := by
+    rw [mem_ball_iff_norm,add_sub_cancel_left,norm_mul,Complex.norm_real,
+      Real.norm_of_nonneg δ0.le]
+    exact mul_lt_of_lt_one_right δ0 (mem_D.mp hx)
+  have AD : MapsTo A D D := fun x hx => sD (ball_subset_closedBall (mA hx))
+  have dA : DifferentiableOn ℂ A D := by fun_prop
+  have iA : InjOn A D := fun x _ y _ e =>
+    mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr δ0.ne') (add_left_cancel e)
+  have dFA := hF.diff.comp dA AD
+  have iFA := hF.bij.injOn.comp iA AD
+  have uA : Uniform (fun n => f n ∘ A) (F ∘ A) := fun c s hs =>
+    ((u z δ sD).comp A).mono fun x hx => ball_subset_closedBall (mA (hs hx))
+  have m0 : F z ∈ (F ∘ A) '' D := ⟨0,zero_mem,by simp [A]⟩
+  obtain ⟨η,η0,hη⟩ := nhds_basis_closedBall.mem_iff.mp
+    ((Injective.injective open_D dFA iFA).2.1.mem_nhds m0)
+  refine ⟨_,mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds _ η0),?_⟩
+  -- both inverse functions have values in the small disc
+  have val {g : ℂ → ℂ} (ig : InjOn g D) {v : ℂ} (hv : v ∈ (g ∘ A) '' D) :
+      invFunOn g D v ∈ ball z δ := by
+    obtain ⟨x,hx,rfl⟩ := hv
+    rw [comp_apply,ig.leftInvOn_invFunOn (AD hx)]
+    exact mA hx
+  filter_upwards [step2 (fun n => (hf n).diff.comp dA AD) uA dFA iFA hη
+    (isCompact_closedBall _ _)] with n hn v hv
+  have a := mem_ball.mp (val hF.bij.injOn (hη hv))
+  have b := mem_ball.mp (val (hf n).bij.injOn (hn hv))
+  have h := hδ.trans_le (min_le_right _ _)
+  linarith [dist_triangle_right (invFunOn F D v) (invFunOn (f n) D v) z]
+
 /-- ana.univalent.caratheodory.proof. The kernel has the defining property. In (a) Rouché puts compact
 parts of the limit image into the `U n`, and limits of the inverse functions show that nothing more
 belongs to the kernel. In (b) the quarter theorem and the growth theorem give compactness, and
-the limit is unique. -/
+the limit is unique. In (c) the inverse functions are `Function.invFunOn _ D`, and Rouché on small discs
+gives their convergence. -/
 theorem caratheodory (hρ : 0 < ρ) (disc : ∀ n, ball (0:ℂ) ρ ⊆ U n) :
     Inner U (kernel U) ∧ ∀ f : ℕ → ℂ → ℂ, (∀ n, Riemann (f n) (U n)) →
       (∀ F, Uniform f F → (¬ ∃ c, ∀ z ∈ D, F z = c) → InjOn F D ∧ ConvergesTo U (F '' D)) ∧
-      ∀ W, ConvergesTo U W → W ≠ univ → ∃ F, Riemann F W ∧ Uniform f F :=
-  ⟨step1 disc hρ,fun _ hf => ⟨fun _ u nc => (partA hf u nc).2,fun _ cv ne => partB hf hρ disc cv ne⟩⟩
+      ∀ W, ConvergesTo U W → W ≠ univ → ∃ F, Riemann F W ∧ Uniform f F ∧
+        ∀ C ⊆ W, IsCompact C → (∀ᶠ n in atTop, C ⊆ U n) ∧
+          TendstoUniformlyOn (fun n => invFunOn (f n) D) (invFunOn F D) atTop C := by
+  refine ⟨step1 disc hρ,fun f hf => ⟨fun F u nc => (partA hf u nc).2,fun W cv ne => ?_⟩⟩
+  obtain ⟨F,hF,u⟩ := partB hf hρ disc cv ne
+  refine ⟨F,hF,u,fun C sub cC => ⟨(step1 disc hρ).comp C ?_ cC,partC hf hF u sub cC⟩⟩
+  exact sub.trans (cv id strictMono_id).symm.subset
 
 end Arche.Lessons.Univalent.Kernel

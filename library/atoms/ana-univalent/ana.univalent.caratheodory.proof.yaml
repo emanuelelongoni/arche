@@ -18,7 +18,7 @@ body: |-
 
   *Step 5.* Part (b) holds. By the fourth step and [[ana.univalent.distortion]] $|f_n(z)|\le\frac{B|z|}{(1-|z|)^2}$. By [[ana.conformal.montel]] every subsequence of $f_1,f_2,\ldots$ has a subsequence that converges to some $f$, uniformly on closed discs in $D$. By part (b) of [[ana.complex.morera]] $f$ is holomorphic, and $f'(0)\ge\varrho$ as a limit of the numbers $f_n'(0)$. So $f$ is not constant. By (a) $f:D\to U$ is bijective, and $f(0)=0$ and $f'(0)>0$. There is only one such function: if $f_*$ is another one, apply [[ana.complex.schwarz]] to $f_*^{-1}\circ f$ and to its inverse. Both derivatives at $0$ are positive and at most $1$, so both are $1$, and the map is $z\mapsto z$. So all convergent subsequences have the same limit $f$. Therefore the whole sequence converges to $f$, uniformly on every closed disc.
 
-  *Step 6.* Part (c) holds. By the first step $C\subseteq U_n$ for all large $n$. There is a domain $W$ with $C\cup\{0\}\subseteq W$ whose closure is a compact subset of $U$: a union of finitely many small discs that cover $C$ and paths from $0$ to their centres. For large $n$ the functions $g_n=f_n^{-1}$ are defined on $W$, holomorphic and bounded by $1$. Consider any subsequence of them. As in the third step it has a subsequence that converges to some $g:W\to D$, uniformly on closed discs in $W$, and $f(g(w))=w$ for all $w\in W$. So $g=f^{-1}$ on $W$. The limit does not depend on the subsequence. Therefore the whole sequence converges to $f^{-1}$, uniformly on every closed disc in $W$. Finitely many closed discs in $W$ cover $C$. $\blacksquare$
+  *Step 6.* Part (c) holds. By the first step $C\subseteq U_n$ for all large $n$. Consider a point $w=f(z)\in C$ and $\varepsilon>0$. Choose $\delta<\frac\varepsilon2$ such that the disc $|x-z|\le\delta$ lies in $D$, and let $B$ be the open disc $|x-z|<\delta$. By [[ana.complex.open-mapping]] $f(B)$ is open. So it contains a closed disc $E$ with centre $w$ and positive radius. The second step, applied to the functions $x\mapsto f_n(z+\delta x)$ on $D$ and their limit $x\mapsto f(z+\delta x)$, shows $E\subseteq f_n(B)$ for all large $n$. As $f_n$ and $f$ are injective, $f_n^{-1}$ and $f^{-1}$ both map $E$ into $B$. So they differ by less than $2\delta<\varepsilon$ on $E$. Finitely many of the open discs that belong to such $E$ cover the compact set $C$. Hence $|f_n^{-1}-f^{-1}|<\varepsilon$ on $C$ for all large $n$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -83,13 +83,17 @@ steps:
   title: The inverse functions
   after:
   - s1
-  - s3
+  - s2
   - s5
 lean:
   path: lean/Arche/Lessons/Univalent/Kernel.lean
   declaration: Arche.Lessons.Univalent.Kernel.caratheodory
-  scope: The kernel is the union of the domains in the definition, it has the defining property itself, and convergence
+  scope: 'The kernel is the union of the domains in the definition, it has the defining property itself, and convergence
     means that every subsequence has the same kernel. Both directions are proved with uniform convergence on all
     closed discs, by Rouché, limits of inverse functions, the quarter and growth theorems, Montel selection and
     uniqueness by Schwarz. That the sets are domains is not assumed separately, because it is not needed for the
-    kernel and follows from the bijections elsewhere. Part (c) is not in the certificate yet.
+    kernel and follows from the bijections elsewhere. Part (c) is stated for the limit function F of (b) and every
+    compact C in the kernel: C lies in U_n for all large n, and the inverse functions, written as Function.invFunOn
+    of f_n and of F on the open unit disc, converge uniformly on C. For a U_n that does not contain C the values
+    of invFunOn outside U_n are arbitrary, which concerns only finitely many n. The proof of (c) follows the sixth
+    step.'
